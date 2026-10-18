@@ -3,6 +3,12 @@
 Coverage and semantic changes, newest first, from the git history. Commit hashes are given where a change is
 one commit. Current counts are in [docs/PROGRESS.md](docs/PROGRESS.md).
 
+## 2026-10-18
+
+- **The second edition prints ✱22·84 and ✱22·85 with ∨ too** (docs/FIDELITY.md). In the 1963 impression of
+  Vol. I of the second edition (p. 211), ✱22·84 and ✱22·85 have the pointed ∨ between −α and −β, and ✱22·86
+  and ✱22·87 the rounded ∪, as in the 1910 print.
+
 ## 2026-10-17
 
 - **Universe levels ratcheted** (docs/KERNEL_CENSUS.md). `scripts/kernel_census/census.py --ratchet` now also

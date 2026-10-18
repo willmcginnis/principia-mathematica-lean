@@ -296,7 +296,8 @@ Following PM's lines line by line turned up these points. The errata themselves 
   pointed ∨ in both, distinct from the rounded ∪ of ✱22·86 and ✱22·87, so the transcription follows the
   print and this is a slip of the print, not of the transcription. The statements are formalized with ∪
   (`PM/Star22.lean`), a repair recorded in their docstrings and ledger rows: a disjunction of two classes
-  is not a formula. The 1925 second edition has not been checked.
+  is not a formula. The second edition prints the same: ∨ in ✱22·84 and ✱22·85, ∪ in ✱22·86 and ✱22·87
+  (p. 211 of the 1963 impression described below).
 - **Apparent slips in the 1910 print itself** (the ebook follows the print):
   - ✱4·32 (p. 123): line (1) cites ✱4·12 for a step that is in fact ✱2·03 taken both ways. Awaiting a
     human check. The second edition prints the same line (p. 118).
