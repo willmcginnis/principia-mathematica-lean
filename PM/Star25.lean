@@ -48,10 +48,12 @@ import PM.Star24
   statement) and ✱25·56 (∃̇!(R ⊍ S), with brackets), both on the text audit's list of errors for Vol I
   (entries 19, 20). At ✱25·37 and ✱25·412 the print has zRw for zSw and R ⪽ Q for S ⪽ Q, neither a theorem;
   the transcription has the corrected statements, the analogues of ✱24·37 and ✱24·412, and they are the ones
-  proved, as at ✱23·81. The source of these corrections is not yet identified: the Errata page bound into the
-  1910 print has no entry for p. 242, and the ebook's Transcriber's Note says only "All items in the Errata,
-  from all three volumes, have been added and corrected accordingly." One statement is printed otherwise than its
-  analogue, and is stated as printed: ✱25·313 has R ∸ S = R where ✱24·313 has α = α − β.
+  proved, as at ✱23·81. These corrections were published by Whitehead and Russell in Vol II and are applied
+  in the transcription: Whitehead and Russell's own "Additional Errata to Volume I", printed in Vol II
+  (1912), p. [viii], change zRw to zSw at ✱25·37 and R to S at ✱25·412 (both p. 242; checked against a scan
+  of Vol II: docs/FIDELITY.md); the Errata page bound into the 1910 print has no entry for p. 242. One
+  statement is printed otherwise than its analogue, and is stated as printed: ✱25·313 has R ∸ S = R where
+  ✱24·313 has α = α − β.
 
   Grouping, as in ✱24: an unbracketed product of three or more factors is grouped from the left, as PM's own
   definitions group R ∩̇ S ∩̇ T (✱23·53) and R ⊍ S ⊍ T (✱23·71); a chain of equivalences "A ≡ B ≡ C" (✱25·4) is
@@ -448,9 +450,10 @@ theorem q25_36 [Reducibility S] (R S' : V a → V b → QF V) : QThm S (imp (rel
 /-- ✱25·37 `⊢ :: R ∩̇ S = Λ̇ . ≡ :. xRy . zSw . ⊃_{x,y,z,w} : x ≠ z . ∨ . y ≠ w`, the statement as corrected
     in the Gutenberg transcription. The 1910 print has zRw for zSw (scan, p. 242), which is not a theorem:
     with S = Λ̇ and R holding between some x and y, the left side holds and the right fails at z = x, w = y.
-    The corrected statement is the analogue of ✱24·37, and is the one proved. The source of the correction
-    is not yet identified: the Errata page bound into the 1910 print has no entry for p. 242, and the
-    ebook's Transcriber's Note says only that all items in the Errata, from all three volumes, were applied.
+    The corrected statement is the analogue of ✱24·37, and is the one proved. The correction was published
+    by Whitehead and Russell in Vol II and is applied in the Gutenberg transcription: Whitehead and
+    Russell's own "Additional Errata to Volume I", printed in Vol II (1912), p. [viii], change zRw to zSw
+    at ✱25·37 (p. 242; checked against a scan of Vol II: docs/FIDELITY.md).
 
     (x, y, z, w) is (x, y) : (z, w), as ✱11·02 has (x, y, z) = (x) : (y, z), and ⊃_{x,y,z,w} is ✱11·05's
     pattern. As ✱24·37: ✱25·15 and ✱23·33 (under (x, y), ✱11·11·33); "[✱13·191]" is its two-variable form
@@ -614,9 +617,10 @@ theorem q25_411 [Reducibility S] (R S' : V a → V b → QF V) :
     transcription. The 1910 print has R ⪽ Q for S ⪽ Q (scan, p. 242), a hypothesis about a relation the conclusion does not
     mention, which is not a theorem: with Q = Λ̇, R = Λ̇ and P = S = V̇ the hypothesis holds, the left side is
     V̇ and the right Λ̇ (in non-empty types). The corrected statement is the analogue of ✱24·412, and is the
-    one proved. The source of the correction is not yet identified: the Errata page bound into the 1910
-    print has no entry for p. 242, and the ebook's Transcriber's Note says only that all items in the
-    Errata, from all three volumes, were applied.
+    one proved. The correction was published by Whitehead and Russell in Vol II and is applied in the
+    Gutenberg transcription: Whitehead and Russell's own "Additional Errata to Volume I", printed in Vol II
+    (1912), p. [viii], change R to S at ✱25·412 (p. 242; checked against a scan of Vol II:
+    docs/FIDELITY.md).
 
     As ✱24·412: the first line is ✱25·41 at P ∸ Q, S inside the sum (✱23·551). "[✱24·3·23]": (P ∸ Q) ∩̇ S is
     P ∩̇ (S ∸ Q) (✱23·52, ✱23·51), which is P ∩̇ Λ̇ by ✱25·3 and Hp, and Λ̇ by ✱25·23; the term Λ̇ is dropped

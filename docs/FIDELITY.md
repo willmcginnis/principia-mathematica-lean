@@ -315,10 +315,17 @@ Following PM's lines line by line turned up these points. The errata themselves 
 - **✱23·81** (p. 228), checked against the scan (2026-10-14): the 1910 print has
   `R ⪽ S . ≡ . ∸R ⪽ ∸S`, which is not a theorem (it fails when R is empty and S is not). The ebook applies
   a correction, `R ⪽ S . ≡ . ∸S ⪽ ∸R`, the analogue of ✱22·81, and that is the statement proved. The
-  source of the correction is not yet identified: the Errata page bound into the 1910 print (scan, djvu
-  page 15) has no entry for p. 228, and the ebook's Transcriber's Note says only "All items in the Errata,
-  from all three volumes, have been added and corrected accordingly." Which list has this entry has not
-  been checked.
+  correction was published by Whitehead and Russell in Vol II and is applied in the Gutenberg
+  transcription: Whitehead and Russell's own "Additional Errata to Volume I", printed in Vol II (1912),
+  p. [viii], change `∸R ⪽ ∸S` to `∸S ⪽ ∸R` at ✱23·81 (p. 228), and `zRw` to `zSw` at ✱25·37 and `R` to
+  `S` at ✱25·412 (both p. 242; see ✱25 below). How this was checked: on 2026-11-28 an AI model compared
+  these three entries in the Gutenberg transcription of Vol II (#78255) with the Wikimedia Commons DjVu
+  scan of Vol II ("Russell, Whitehead - Principia Mathematica, vol. II, 1912.djvu"), DjVu page 14, which
+  Gutenberg labels viii. That page of the Vol II scan carries no printed page number, at head or foot; it
+  follows p. vii (DjVu page 13), and the next printed number, x, is on DjVu page 16. The Errata page bound
+  into the 1910 print of Vol I (the Vol I scan, DjVu page 15) has no entry for p. 228; the Vol I ebook's
+  Transcriber's Note says "All items in the Errata, from all three volumes, have been added and corrected
+  accordingly."
 - **✱23·45** (p. 227). The print has `R ⪽ S . R ⪽ T . ⊃ . R ⪽ S ∩̇ T`, an implication, where its analogue
   ✱22·45 (p. 221) has ≡. Checked against the scan (2026-10-14); the ebook follows the print, so this is not
   a transcription error. The statement follows the print (`q23_45`). The equivalence is proved as a variant,
@@ -331,8 +338,9 @@ Following PM's lines line by line turned up these points. The errata themselves 
   (p. 242) the 1910 print has `xRy . zRw` and the hypothesis `R ⪽ Q`, neither a theorem (✱25·37 fails when
   S = Λ̇ and R is not null; ✱25·412 fails when Q = R = Λ̇ and P = S = V̇, its printed hypothesis not
   mentioning the S of its conclusion). The ebook applies corrections, `xRy . zSw` and `S ⪽ Q`, the
-  analogues of ✱24·37 and ✱24·412, and those are the statements proved, as at ✱23·81. As there, the source
-  of the corrections is not yet identified: the Errata page bound into the 1910 print has no entry for
-  p. 242, and the ebook's Transcriber's Note says only that all items in the Errata, from all three
-  volumes, were applied. ✱25·313 is printed `R ∩̇ S = Λ̇ . ≡ . R ∸ S = R`, the
-  identity turned from ✱24·313's α = α − β; it is formalized as printed.
+  analogues of ✱24·37 and ✱24·412, and those are the statements proved, as at ✱23·81. As there, the
+  corrections were published by Whitehead and Russell in Vol II and are applied in the Gutenberg
+  transcription: Whitehead and Russell's own "Additional Errata to Volume I", printed in Vol II (1912),
+  p. [viii], change `zRw` to `zSw` at ✱25·37 and `R` to `S` at ✱25·412 (both p. 242; checked as described
+  at ✱23·81). The Errata page bound into the 1910 print has no entry for p. 242. ✱25·313 is printed
+  `R ∩̇ S = Λ̇ . ≡ . R ∸ S = R`, the identity turned from ✱24·313's α = α − β; it is formalized as printed.

@@ -1771,7 +1771,7 @@
    "*11.33"
   ],
   "cited_unused": [],
-  "note": "PM prints no proof; as *22.81 (hint), translated; the 1910 print has ∸R ⪽ ∸S on the right (p. 228, checked against the scan), not a theorem; the statement is the transcription's correction ∸S ⪽ ∸R, the one proved; the source of the correction is not yet identified (the Errata page bound into the 1910 print has no entry for p. 228; the ebook's Transcriber's Note says only that all items in the Errata, from all three volumes, were applied)",
+  "note": "PM prints no proof; as *22.81 (hint), translated; the 1910 print has ∸R ⪽ ∸S on the right (p. 228, checked against the scan), not a theorem; the statement proved is the corrected one, ∸S ⪽ ∸R; the correction was published by Whitehead and Russell in Vol II and is applied in the Gutenberg transcription: Whitehead and Russell's own \"Additional Errata to Volume I\", printed in Vol II (1912), p. [viii], change ∸R ⪽ ∸S to ∸S ⪽ ∸R at *23.81 (p. 228; checked against a scan of Vol II: docs/FIDELITY.md); the Errata page bound into the 1910 print has no entry for p. 228",
   "fidelity": "pm-lines+extra",
   "pm_text": "analogue",
   "tacit": [
