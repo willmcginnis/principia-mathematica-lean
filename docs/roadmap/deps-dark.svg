@@ -3,52 +3,30 @@
 <desc id="desc">Every task of the roadmap in its group's column, at the level of its longest chain of hard dependencies; solid arrows are hard dependencies (gates), dashed arrows are placements by choice.</desc>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif}
-.bg{fill:#fcfcfb}
-.card{fill:#ffffff;stroke:#d6d5cf;stroke-width:1}
-.band{fill:#f3f3f0}
-.rule{stroke:#d6d5cf;stroke-width:1}
-.t1{fill:#0b0b0b}
-.t2{fill:#52514e}
-.t3{fill:#62615c}
-.st{fill:#52514e;stroke:#52514e}
-.sto{fill:none;stroke:#52514e;stroke-width:1.5}
-.edge{fill:none;stroke:#55544f;stroke-width:1.3}
-.choice{fill:none;stroke:#8a5a00;stroke-width:1.5;stroke-dasharray:5 3}
-.ah{fill:#55544f}
-.ahc{fill:#8a5a00}
-.ms{fill:#0b0b0b}
-.g0{fill:#2a78d6}
-.gs0{stroke:#2a78d6;stroke-width:2;fill:none}
-.g1{fill:#eb6834}
-.gs1{stroke:#eb6834;stroke-width:2;fill:none}
-.g2{fill:#1baf7a}
-.gs2{stroke:#1baf7a;stroke-width:2;fill:none}
-.g3{fill:#eda100}
-.gs3{stroke:#eda100;stroke-width:2;fill:none}
-@media (prefers-color-scheme: dark) {
-.bg{fill:#1a1a19}
-.card{fill:#232322;stroke:#45443f;stroke-width:1}
-.band{fill:#2b2b29}
-.rule{stroke:#45443f;stroke-width:1}
-.t1{fill:#ffffff}
-.t2{fill:#c3c2b7}
-.t3{fill:#b0afa5}
-.st{fill:#c3c2b7;stroke:#c3c2b7}
-.sto{fill:none;stroke:#c3c2b7;stroke-width:1.5}
-.edge{fill:none;stroke:#b8b7ad;stroke-width:1.3}
-.choice{fill:none;stroke:#e3b04b;stroke-width:1.5;stroke-dasharray:5 3}
-.ah{fill:#b8b7ad}
-.ahc{fill:#e3b04b}
-.ms{fill:#ffffff}
-.g0{fill:#3987e5}
-.gs0{stroke:#3987e5;stroke-width:2;fill:none}
-.g1{fill:#d95926}
-.gs1{stroke:#d95926;stroke-width:2;fill:none}
-.g2{fill:#199e70}
-.gs2{stroke:#199e70;stroke-width:2;fill:none}
-.g3{fill:#c98500}
-.gs3{stroke:#c98500;stroke-width:2;fill:none}
-}
+.bg{fill:#0d1117}
+.card{fill:#0d1117;stroke:#3d444d;stroke-width:1}
+.band{fill:#151b23}
+.rule{stroke:#3d444d;stroke-width:1}
+.t1{fill:#f0f6fc}
+.t2{fill:#9198a1}
+.t3{fill:#9198a1}
+.sd{fill:#0aac23;stroke:#0aac23}
+.sp{fill:#338ced;stroke:#338ced}
+.spo{fill:#0d1117;stroke:#338ced;stroke-width:1.5}
+.sno{fill:#0d1117;stroke:#8b949e;stroke-width:1.5}
+.edge{fill:none;stroke:#9198a1;stroke-width:1.3}
+.choice{fill:none;stroke:#9198a1;stroke-width:1.5;stroke-dasharray:5 3}
+.ah{fill:#9198a1}
+.ahc{fill:#9198a1}
+.ms{fill:#f0f6fc}
+.g0{fill:#9887ef}
+.gs0{stroke:#9887ef;stroke-width:2;fill:none}
+.g1{fill:#e76624}
+.gs1{stroke:#e76624;stroke-width:2;fill:none}
+.g2{fill:#d28e05}
+.gs2{stroke:#d28e05;stroke-width:2;fill:none}
+.g3{fill:#e24d8b}
+.gs3{stroke:#e24d8b;stroke-width:2;fill:none}
 </style>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker><marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahc"/></marker></defs>
 <rect x="0" y="0" width="1158" height="4903" class="bg"/>
@@ -167,12 +145,12 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="62.0" y="113.4" font-size="12" class="t2">hard dependency (gate)</text>
 <line x1="247.68" y1="109.44" x2="281.68" y2="109.44" class="choice" marker-end="url(#ahc)"/>
 <text x="289.7" y="113.4" font-size="12" class="t2">placed later by choice</text>
-<circle cx="480.4" cy="108.9" r="5" class="st"/>
+<circle cx="480.4" cy="108.9" r="5" class="sd"/>
 <text x="489.4" y="113.4" font-size="12" class="t2">done</text>
-<circle cx="540.1" cy="108.9" r="5" class="sto"/>
-<path d="M540.1,103.9 A5,5 0 0 0 540.1,113.9 Z" class="st"/>
+<circle cx="540.1" cy="108.9" r="4.25" class="spo"/>
+<path d="M540.1,103.9 A5,5 0 0 1 540.1,113.9 Z" class="sp"/>
 <text x="549.1" y="113.4" font-size="12" class="t2">in progress</text>
-<circle cx="652.0" cy="108.9" r="5" class="sto"/>
+<circle cx="652.0" cy="108.9" r="4.25" class="sno"/>
 <text x="661.0" y="113.4" font-size="12" class="t2">not started</text>
 <rect x="132.5" y="127.4" width="180.0" height="5.0" rx="2" class="g0"/>
 <text x="132.5" y="149.4" font-size="14" font-weight="700" class="t1">1  PM itself</text>
@@ -197,29 +175,29 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="20.0" y="4799.0" font-size="11.5" class="t3">level 9</text>
 <rect x="132.5" y="194.4" width="180.0" height="47.9" rx="6" class="card"/>
 <rect x="132.5" y="194.4" width="4.0" height="47.9" rx="2" class="g0"/>
-<circle cx="146.5" cy="209.4" r="4.5" class="st"/>
+<circle cx="146.5" cy="209.4" r="4.5" class="sd"/>
 <text x="155.5" y="213.9" font-size="11.5" font-weight="700" class="t1">✱1–✱5: the theory</text>
 <text x="155.5" y="228.9" font-size="11.5" font-weight="700" class="t1">of deduction</text>
 <rect x="132.5" y="250.3" width="180.0" height="77.8" rx="6" class="card"/>
 <rect x="132.5" y="250.3" width="4.0" height="77.8" rx="2" class="g0"/>
-<circle cx="146.5" cy="265.3" r="4.5" class="sto"/>
-<path d="M146.5,260.8 A4.5,4.5 0 0 0 146.5,269.8 Z" class="st"/>
+<circle cx="146.5" cy="265.3" r="3.75" class="spo"/>
+<path d="M146.5,260.8 A4.5,4.5 0 0 1 146.5,269.8 Z" class="sp"/>
 <text x="155.5" y="269.8" font-size="11.5" font-weight="700" class="t1">✱9–✱14: apparent</text>
 <text x="155.5" y="284.8" font-size="11.5" font-weight="700" class="t1">variables, types,</text>
 <text x="155.5" y="299.7" font-size="11.5" font-weight="700" class="t1">identity,</text>
 <text x="155.5" y="314.7" font-size="11.5" font-weight="700" class="t1">descriptions</text>
 <rect x="132.5" y="336.1" width="180.0" height="77.8" rx="6" class="card"/>
 <rect x="132.5" y="336.1" width="4.0" height="77.8" rx="2" class="g0"/>
-<circle cx="146.5" cy="351.1" r="4.5" class="sto"/>
-<path d="M146.5,346.6 A4.5,4.5 0 0 0 146.5,355.6 Z" class="st"/>
+<circle cx="146.5" cy="351.1" r="3.75" class="spo"/>
+<path d="M146.5,346.6 A4.5,4.5 0 0 1 146.5,355.6 Z" class="sp"/>
 <text x="155.5" y="355.6" font-size="11.5" font-weight="700" class="t1">✱9's method beside</text>
 <text x="155.5" y="370.6" font-size="11.5" font-weight="700" class="t1">✱10's, shown to</text>
 <text x="155.5" y="385.5" font-size="11.5" font-weight="700" class="t1">derive the same</text>
 <text x="155.5" y="400.5" font-size="11.5" font-weight="700" class="t1">results (p. 144)</text>
 <rect x="132.5" y="421.9" width="180.0" height="92.8" rx="6" class="card"/>
 <rect x="132.5" y="421.9" width="4.0" height="92.8" rx="2" class="g0"/>
-<circle cx="146.5" cy="436.9" r="4.5" class="sto"/>
-<path d="M146.5,432.4 A4.5,4.5 0 0 0 146.5,441.4 Z" class="st"/>
+<circle cx="146.5" cy="436.9" r="3.75" class="spo"/>
+<path d="M146.5,432.4 A4.5,4.5 0 0 1 146.5,441.4 Z" class="sp"/>
 <text x="155.5" y="441.4" font-size="11.5" font-weight="700" class="t1">✱9·31 and the</text>
 <text x="155.5" y="456.4" font-size="11.5" font-weight="700" class="t1">one-variable cases</text>
 <text x="155.5" y="471.3" font-size="11.5" font-weight="700" class="t1">of p. 142: derived</text>
@@ -227,7 +205,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="155.5" y="501.2" font-size="11.5" font-weight="700" class="t1">shown underivable</text>
 <rect x="132.5" y="522.7" width="180.0" height="107.7" rx="6" class="card"/>
 <rect x="132.5" y="522.7" width="4.0" height="107.7" rx="2" class="g0"/>
-<circle cx="146.5" cy="537.7" r="4.5" class="sto"/>
+<circle cx="146.5" cy="537.7" r="3.75" class="sno"/>
 <text x="155.5" y="542.2" font-size="11.5" font-weight="700" class="t1">A normal-form</text>
 <text x="155.5" y="557.1" font-size="11.5" font-weight="700" class="t1">proof of Rep:</text>
 <text x="155.5" y="572.1" font-size="11.5" font-weight="700" class="t1">✱1·2–✱1·6 for</text>
@@ -236,20 +214,20 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="155.5" y="616.9" font-size="11.5" font-weight="700" class="t1">142)</text>
 <rect x="132.5" y="638.4" width="180.0" height="47.9" rx="6" class="card"/>
 <rect x="132.5" y="638.4" width="4.0" height="47.9" rx="2" class="g0"/>
-<circle cx="146.5" cy="653.4" r="4.5" class="st"/>
+<circle cx="146.5" cy="653.4" r="4.5" class="sd"/>
 <text x="155.5" y="657.9" font-size="11.5" font-weight="700" class="t1">✱20–✱24: classes</text>
 <text x="155.5" y="672.8" font-size="11.5" font-weight="700" class="t1">and relations</text>
 <rect x="132.5" y="694.3" width="180.0" height="77.8" rx="6" class="card"/>
 <rect x="132.5" y="694.3" width="4.0" height="77.8" rx="2" class="g0"/>
-<circle cx="146.5" cy="709.3" r="4.5" class="sto"/>
-<path d="M146.5,704.8 A4.5,4.5 0 0 0 146.5,713.8 Z" class="st"/>
+<circle cx="146.5" cy="709.3" r="3.75" class="spo"/>
+<path d="M146.5,704.8 A4.5,4.5 0 0 1 146.5,713.8 Z" class="sp"/>
 <text x="155.5" y="713.8" font-size="11.5" font-weight="700" class="t1">Apparent classes of</text>
 <text x="155.5" y="728.7" font-size="11.5" font-weight="700" class="t1">classes and their</text>
 <text x="155.5" y="743.7" font-size="11.5" font-weight="700" class="t1">identity, needed</text>
 <text x="155.5" y="758.6" font-size="11.5" font-weight="700" class="t1">from ✱40 on</text>
 <rect x="132.5" y="780.1" width="180.0" height="92.8" rx="6" class="card"/>
 <rect x="132.5" y="780.1" width="4.0" height="92.8" rx="2" class="g0"/>
-<circle cx="146.5" cy="795.1" r="4.5" class="st"/>
+<circle cx="146.5" cy="795.1" r="4.5" class="sd"/>
 <text x="155.5" y="799.6" font-size="11.5" font-weight="700" class="t1">Extensionality of</text>
 <text x="155.5" y="814.5" font-size="11.5" font-weight="700" class="t1">every class and</text>
 <text x="155.5" y="829.5" font-size="11.5" font-weight="700" class="t1">relation</text>
@@ -257,21 +235,21 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="155.5" y="859.4" font-size="11.5" font-weight="700" class="t1">once (pp. 200, 213)</text>
 <rect x="132.5" y="880.8" width="180.0" height="77.8" rx="6" class="card"/>
 <rect x="132.5" y="880.8" width="4.0" height="77.8" rx="2" class="g0"/>
-<circle cx="146.5" cy="895.8" r="4.5" class="sto"/>
+<circle cx="146.5" cy="895.8" r="3.75" class="sno"/>
 <text x="155.5" y="900.3" font-size="11.5" font-weight="700" class="t1">A model that sees</text>
 <text x="155.5" y="915.3" font-size="11.5" font-weight="700" class="t1">orders: what</text>
 <text x="155.5" y="930.2" font-size="11.5" font-weight="700" class="t1">reducibility adds</text>
 <text x="155.5" y="945.2" font-size="11.5" font-weight="700" class="t1">(claim B11)</text>
 <rect x="132.5" y="966.6" width="180.0" height="62.9" rx="6" class="card"/>
 <rect x="132.5" y="966.6" width="4.0" height="62.9" rx="2" class="g0"/>
-<circle cx="146.5" cy="981.6" r="4.5" class="st"/>
+<circle cx="146.5" cy="981.6" r="4.5" class="sd"/>
 <text x="155.5" y="986.1" font-size="11.5" font-weight="700" class="t1">Claims checked</text>
 <text x="155.5" y="1001.1" font-size="11.5" font-weight="700" class="t1">with their</text>
 <text x="155.5" y="1016.0" font-size="11.5" font-weight="700" class="t1">chapters (✱1–✱21)</text>
 <rect x="132.5" y="1037.5" width="180.0" height="137.6" rx="6" class="card"/>
 <rect x="132.5" y="1037.5" width="4.0" height="137.6" rx="2" class="g0"/>
-<circle cx="146.5" cy="1052.5" r="4.5" class="sto"/>
-<path d="M146.5,1048.0 A4.5,4.5 0 0 0 146.5,1057.0 Z" class="st"/>
+<circle cx="146.5" cy="1052.5" r="3.75" class="spo"/>
+<path d="M146.5,1048.0 A4.5,4.5 0 0 1 146.5,1057.0 Z" class="sp"/>
 <text x="155.5" y="1057.0" font-size="11.5" font-weight="700" class="t1">Non-derivability</text>
 <text x="155.5" y="1071.9" font-size="11.5" font-weight="700" class="t1">and other</text>
 <text x="155.5" y="1086.9" font-size="11.5" font-weight="700" class="t1">metatheorems of</text>
@@ -282,29 +260,29 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="155.5" y="1161.6" font-size="11.5" font-weight="700" class="t1">variables</text>
 <rect x="132.5" y="1183.1" width="180.0" height="77.8" rx="6" class="card"/>
 <rect x="132.5" y="1183.1" width="4.0" height="77.8" rx="2" class="g0"/>
-<circle cx="146.5" cy="1198.1" r="4.5" class="sto"/>
-<path d="M146.5,1193.6 A4.5,4.5 0 0 0 146.5,1202.6 Z" class="st"/>
+<circle cx="146.5" cy="1198.1" r="3.75" class="spo"/>
+<path d="M146.5,1193.6 A4.5,4.5 0 0 1 146.5,1202.6 Z" class="sp"/>
 <text x="155.5" y="1202.6" font-size="11.5" font-weight="700" class="t1">Claims about the</text>
 <text x="155.5" y="1217.5" font-size="11.5" font-weight="700" class="t1">hierarchy of types</text>
 <text x="155.5" y="1232.5" font-size="11.5" font-weight="700" class="t1">(Introduction,</text>
 <text x="155.5" y="1247.4" font-size="11.5" font-weight="700" class="t1">✱12)</text>
 <rect x="132.5" y="1268.9" width="180.0" height="62.9" rx="6" class="card"/>
 <rect x="132.5" y="1268.9" width="4.0" height="62.9" rx="2" class="g0"/>
-<circle cx="146.5" cy="1283.9" r="4.5" class="sto"/>
-<path d="M146.5,1279.4 A4.5,4.5 0 0 0 146.5,1288.4 Z" class="st"/>
+<circle cx="146.5" cy="1283.9" r="3.75" class="spo"/>
+<path d="M146.5,1279.4 A4.5,4.5 0 0 1 146.5,1288.4 Z" class="sp"/>
 <text x="155.5" y="1288.4" font-size="11.5" font-weight="700" class="t1">Claims about</text>
 <text x="155.5" y="1303.3" font-size="11.5" font-weight="700" class="t1">descriptions left</text>
 <text x="155.5" y="1318.3" font-size="11.5" font-weight="700" class="t1">open (✱14)</text>
 <rect x="132.5" y="1339.7" width="180.0" height="77.8" rx="6" class="card"/>
 <rect x="132.5" y="1339.7" width="4.0" height="77.8" rx="2" class="g0"/>
-<circle cx="146.5" cy="1354.7" r="4.5" class="sto"/>
+<circle cx="146.5" cy="1354.7" r="3.75" class="sno"/>
 <text x="155.5" y="1359.2" font-size="11.5" font-weight="700" class="t1">Per-item list of</text>
 <text x="155.5" y="1374.2" font-size="11.5" font-weight="700" class="t1">Vol II, and its</text>
 <text x="155.5" y="1389.1" font-size="11.5" font-weight="700" class="t1">claims listed by</text>
 <text x="155.5" y="1404.1" font-size="11.5" font-weight="700" class="t1">reading</text>
 <rect x="132.5" y="1425.5" width="180.0" height="92.8" rx="6" class="card"/>
 <rect x="132.5" y="1425.5" width="4.0" height="92.8" rx="2" class="g0"/>
-<circle cx="146.5" cy="1440.5" r="4.5" class="sto"/>
+<circle cx="146.5" cy="1440.5" r="3.75" class="sno"/>
 <text x="155.5" y="1445.0" font-size="11.5" font-weight="700" class="t1">Record the edition</text>
 <text x="155.5" y="1460.0" font-size="11.5" font-weight="700" class="t1">differences, and</text>
 <text x="155.5" y="1474.9" font-size="11.5" font-weight="700" class="t1">the new</text>
@@ -312,7 +290,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="155.5" y="1504.8" font-size="11.5" font-weight="700" class="t1">claims</text>
 <rect x="403.0" y="194.4" width="180.0" height="92.8" rx="6" class="card"/>
 <rect x="403.0" y="194.4" width="4.0" height="92.8" rx="2" class="g1"/>
-<circle cx="417.0" cy="209.4" r="4.5" class="sto"/>
+<circle cx="417.0" cy="209.4" r="3.75" class="sno"/>
 <text x="426.0" y="213.9" font-size="11.5" font-weight="700" class="t1">Independent Lean</text>
 <text x="426.0" y="228.9" font-size="11.5" font-weight="700" class="t1">kernels re-check</text>
 <text x="426.0" y="243.8" font-size="11.5" font-weight="700" class="t1">the build in CI,</text>
@@ -320,7 +298,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="426.0" y="273.7" font-size="11.5" font-weight="700" class="t1">code family</text>
 <rect x="403.0" y="295.2" width="180.0" height="137.6" rx="6" class="card"/>
 <rect x="403.0" y="295.2" width="4.0" height="137.6" rx="2" class="g1"/>
-<circle cx="417.0" cy="310.2" r="4.5" class="sto"/>
+<circle cx="417.0" cy="310.2" r="3.75" class="sno"/>
 <text x="426.0" y="314.7" font-size="11.5" font-weight="700" class="t1">A small, readable</text>
 <text x="426.0" y="329.6" font-size="11.5" font-weight="700" class="t1">independent checker</text>
 <text x="426.0" y="344.6" font-size="11.5" font-weight="700" class="t1">written for this</text>
@@ -331,26 +309,26 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="426.0" y="419.3" font-size="11.5" font-weight="700" class="t1">clarity over speed</text>
 <rect x="403.0" y="440.8" width="180.0" height="62.9" rx="6" class="card"/>
 <rect x="403.0" y="440.8" width="4.0" height="62.9" rx="2" class="g1"/>
-<circle cx="417.0" cy="455.8" r="4.5" class="st"/>
+<circle cx="417.0" cy="455.8" r="4.5" class="sd"/>
 <text x="426.0" y="460.3" font-size="11.5" font-weight="700" class="t1">(a) Census of the</text>
 <text x="426.0" y="475.2" font-size="11.5" font-weight="700" class="t1">kernel features the</text>
 <text x="426.0" y="490.2" font-size="11.5" font-weight="700" class="t1">project exercises</text>
 <rect x="403.0" y="511.6" width="180.0" height="62.9" rx="6" class="card"/>
 <rect x="403.0" y="511.6" width="4.0" height="62.9" rx="2" class="g1"/>
-<circle cx="417.0" cy="526.6" r="4.5" class="sto"/>
+<circle cx="417.0" cy="526.6" r="3.75" class="sno"/>
 <text x="426.0" y="531.1" font-size="11.5" font-weight="700" class="t1">(b) Lean in Lean:</text>
 <text x="426.0" y="546.1" font-size="11.5" font-weight="700" class="t1">Lean4Lean</text>
 <text x="426.0" y="561.0" font-size="11.5" font-weight="700" class="t1">re-checks the build</text>
 <rect x="403.0" y="582.5" width="180.0" height="77.8" rx="6" class="card"/>
 <rect x="403.0" y="582.5" width="4.0" height="77.8" rx="2" class="g1"/>
-<circle cx="417.0" cy="597.5" r="4.5" class="sto"/>
+<circle cx="417.0" cy="597.5" r="3.75" class="sno"/>
 <text x="426.0" y="602.0" font-size="11.5" font-weight="700" class="t1">(g) Per-proof</text>
 <text x="426.0" y="616.9" font-size="11.5" font-weight="700" class="t1">translation of the</text>
 <text x="426.0" y="631.9" font-size="11.5" font-weight="700" class="t1">derivations from</text>
 <text x="426.0" y="646.8" font-size="11.5" font-weight="700" class="t1">Lean to set.mm</text>
 <rect x="403.0" y="668.3" width="180.0" height="92.8" rx="6" class="card"/>
 <rect x="403.0" y="668.3" width="4.0" height="92.8" rx="2" class="g1"/>
-<circle cx="417.0" cy="683.3" r="4.5" class="sto"/>
+<circle cx="417.0" cy="683.3" r="3.75" class="sno"/>
 <text x="426.0" y="687.8" font-size="11.5" font-weight="700" class="t1">Lean proves</text>
 <text x="426.0" y="702.7" font-size="11.5" font-weight="700" class="t1">Con(ZFC): existing</text>
 <text x="426.0" y="717.7" font-size="11.5" font-weight="700" class="t1">mechanizations</text>
@@ -358,7 +336,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="426.0" y="747.6" font-size="11.5" font-weight="700" class="t1">re-checked</text>
 <rect x="403.0" y="769.0" width="180.0" height="137.6" rx="6" class="card"/>
 <rect x="403.0" y="769.0" width="4.0" height="137.6" rx="2" class="g1"/>
-<circle cx="417.0" cy="784.0" r="4.5" class="sto"/>
+<circle cx="417.0" cy="784.0" r="3.75" class="sno"/>
 <text x="426.0" y="788.5" font-size="11.5" font-weight="700" class="t1">ZFC with</text>
 <text x="426.0" y="803.5" font-size="11.5" font-weight="700" class="t1">inaccessibles</text>
 <text x="426.0" y="818.4" font-size="11.5" font-weight="700" class="t1">proves Con(Lean's</text>
@@ -369,23 +347,23 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="426.0" y="893.2" font-size="11.5" font-weight="700" class="t1">re-checked</text>
 <rect x="669.0" y="194.4" width="180.0" height="77.8" rx="6" class="card"/>
 <rect x="669.0" y="194.4" width="4.0" height="77.8" rx="2" class="g2"/>
-<circle cx="683.0" cy="209.4" r="4.5" class="sto"/>
+<circle cx="683.0" cy="209.4" r="3.75" class="sno"/>
 <text x="692.0" y="213.9" font-size="11.5" font-weight="700" class="t1">Compare with</text>
 <text x="692.0" y="228.9" font-size="11.5" font-weight="700" class="t1">set.mm's own PM</text>
 <text x="692.0" y="243.8" font-size="11.5" font-weight="700" class="t1">theorems, chapter</text>
 <text x="692.0" y="258.8" font-size="11.5" font-weight="700" class="t1">by chapter</text>
 <rect x="669.0" y="280.2" width="180.0" height="77.8" rx="6" class="card"/>
 <rect x="669.0" y="280.2" width="4.0" height="77.8" rx="2" class="g2"/>
-<circle cx="683.0" cy="295.2" r="4.5" class="sto"/>
-<path d="M683.0,290.7 A4.5,4.5 0 0 0 683.0,299.7 Z" class="st"/>
+<circle cx="683.0" cy="295.2" r="3.75" class="spo"/>
+<path d="M683.0,290.7 A4.5,4.5 0 0 1 683.0,299.7 Z" class="sp"/>
 <text x="692.0" y="299.7" font-size="11.5" font-weight="700" class="t1">Compare other</text>
 <text x="692.0" y="314.7" font-size="11.5" font-weight="700" class="t1">formalizations of</text>
 <text x="692.0" y="329.6" font-size="11.5" font-weight="700" class="t1">PM, number by</text>
 <text x="692.0" y="344.6" font-size="11.5" font-weight="700" class="t1">number</text>
 <rect x="669.0" y="366.0" width="180.0" height="92.8" rx="6" class="card"/>
 <rect x="669.0" y="366.0" width="4.0" height="92.8" rx="2" class="g2"/>
-<circle cx="683.0" cy="381.0" r="4.5" class="sto"/>
-<path d="M683.0,376.5 A4.5,4.5 0 0 0 683.0,385.5 Z" class="st"/>
+<circle cx="683.0" cy="381.0" r="3.75" class="spo"/>
+<path d="M683.0,376.5 A4.5,4.5 0 0 1 683.0,385.5 Z" class="sp"/>
 <text x="692.0" y="385.5" font-size="11.5" font-weight="700" class="t1">Vol I and Vol II</text>
 <text x="692.0" y="400.5" font-size="11.5" font-weight="700" class="t1">transcriptions</text>
 <text x="692.0" y="415.4" font-size="11.5" font-weight="700" class="t1">checked against</text>
@@ -393,8 +371,8 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="692.0" y="445.3" font-size="11.5" font-weight="700" class="t1">reported</text>
 <rect x="669.0" y="466.8" width="180.0" height="92.8" rx="6" class="card"/>
 <rect x="669.0" y="466.8" width="4.0" height="92.8" rx="2" class="g2"/>
-<circle cx="683.0" cy="481.8" r="4.5" class="sto"/>
-<path d="M683.0,477.3 A4.5,4.5 0 0 0 683.0,486.3 Z" class="st"/>
+<circle cx="683.0" cy="481.8" r="3.75" class="spo"/>
+<path d="M683.0,477.3 A4.5,4.5 0 0 1 683.0,486.3 Z" class="sp"/>
 <text x="692.0" y="486.3" font-size="11.5" font-weight="700" class="t1">Vol III</text>
 <text x="692.0" y="501.2" font-size="11.5" font-weight="700" class="t1">transcription</text>
 <text x="692.0" y="516.2" font-size="11.5" font-weight="700" class="t1">proofread and</text>
@@ -402,8 +380,8 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="692.0" y="546.1" font-size="11.5" font-weight="700" class="t1">scans</text>
 <rect x="669.0" y="567.5" width="180.0" height="107.7" rx="6" class="card"/>
 <rect x="669.0" y="567.5" width="4.0" height="107.7" rx="2" class="g2"/>
-<circle cx="683.0" cy="582.5" r="4.5" class="sto"/>
-<path d="M683.0,578.0 A4.5,4.5 0 0 0 683.0,587.0 Z" class="st"/>
+<circle cx="683.0" cy="582.5" r="3.75" class="spo"/>
+<path d="M683.0,578.0 A4.5,4.5 0 0 1 683.0,587.0 Z" class="sp"/>
 <text x="692.0" y="587.0" font-size="11.5" font-weight="700" class="t1">✱1–✱5 as</text>
 <text x="692.0" y="602.0" font-size="11.5" font-weight="700" class="t1">transcribed: every</text>
 <text x="692.0" y="616.9" font-size="11.5" font-weight="700" class="t1">formula parses</text>
@@ -412,7 +390,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="692.0" y="661.8" font-size="11.5" font-weight="700" class="t1">derivable</text>
 <rect x="669.0" y="683.2" width="180.0" height="92.8" rx="6" class="card"/>
 <rect x="669.0" y="683.2" width="4.0" height="92.8" rx="2" class="g2"/>
-<circle cx="683.0" cy="698.2" r="4.5" class="st"/>
+<circle cx="683.0" cy="698.2" r="4.5" class="sd"/>
 <text x="692.0" y="702.7" font-size="11.5" font-weight="700" class="t1">Statement</text>
 <text x="692.0" y="717.7" font-size="11.5" font-weight="700" class="t1">mutation: are</text>
 <text x="692.0" y="732.6" font-size="11.5" font-weight="700" class="t1">statements tied to</text>
@@ -420,7 +398,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="692.0" y="762.5" font-size="11.5" font-weight="700" class="t1">PM?</text>
 <rect x="894.5" y="194.4" width="180.0" height="92.8" rx="6" class="card"/>
 <rect x="894.5" y="194.4" width="4.0" height="92.8" rx="2" class="g3"/>
-<circle cx="908.5" cy="209.4" r="4.5" class="sto"/>
+<circle cx="908.5" cy="209.4" r="3.75" class="sno"/>
 <text x="917.5" y="213.9" font-size="11.5" font-weight="700" class="t1">Adequacy, stage 1:</text>
 <text x="917.5" y="228.9" font-size="11.5" font-weight="700" class="t1">✱1–✱5, a finite</text>
 <text x="917.5" y="243.8" font-size="11.5" font-weight="700" class="t1">certificate format</text>
@@ -428,7 +406,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="917.5" y="273.7" font-size="11.5" font-weight="700" class="t1">translations</text>
 <rect x="894.5" y="295.2" width="180.0" height="167.5" rx="6" class="card"/>
 <rect x="894.5" y="295.2" width="4.0" height="167.5" rx="2" class="g3"/>
-<circle cx="908.5" cy="310.2" r="4.5" class="sto"/>
+<circle cx="908.5" cy="310.2" r="3.75" class="sno"/>
 <text x="917.5" y="314.7" font-size="11.5" font-weight="700" class="t1">Completeness of</text>
 <text x="917.5" y="329.6" font-size="11.5" font-weight="700" class="t1">✱9's working</text>
 <text x="917.5" y="344.6" font-size="11.5" font-weight="700" class="t1">reading C (the</text>
@@ -441,8 +419,8 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="917.5" y="449.2" font-size="11.5" font-weight="700" class="t1">theorem</text>
 <rect x="894.5" y="470.7" width="180.0" height="122.7" rx="6" class="card"/>
 <rect x="894.5" y="470.7" width="4.0" height="122.7" rx="2" class="g3"/>
-<circle cx="908.5" cy="485.7" r="4.5" class="sto"/>
-<path d="M908.5,481.2 A4.5,4.5 0 0 0 908.5,490.2 Z" class="st"/>
+<circle cx="908.5" cy="485.7" r="3.75" class="spo"/>
+<path d="M908.5,481.2 A4.5,4.5 0 0 1 908.5,490.2 Z" class="sp"/>
 <text x="917.5" y="490.2" font-size="11.5" font-weight="700" class="t1">Assumption</text>
 <text x="917.5" y="505.1" font-size="11.5" font-weight="700" class="t1">provenance: which</text>
 <text x="917.5" y="520.1" font-size="11.5" font-weight="700" class="t1">results use</text>
@@ -452,20 +430,20 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="917.5" y="579.9" font-size="11.5" font-weight="700" class="t1">axiom</text>
 <rect x="894.5" y="601.3" width="180.0" height="62.9" rx="6" class="card"/>
 <rect x="894.5" y="601.3" width="4.0" height="62.9" rx="2" class="g3"/>
-<circle cx="908.5" cy="616.3" r="4.5" class="sto"/>
+<circle cx="908.5" cy="616.3" r="3.75" class="sno"/>
 <text x="917.5" y="620.8" font-size="11.5" font-weight="700" class="t1">PRA, RCA₀ and</text>
 <text x="917.5" y="635.8" font-size="11.5" font-weight="700" class="t1">WKL₀ as formal</text>
 <text x="917.5" y="650.7" font-size="11.5" font-weight="700" class="t1">systems</text>
 <rect x="132.5" y="1601.8" width="180.0" height="77.8" rx="6" class="card"/>
 <rect x="132.5" y="1601.8" width="4.0" height="77.8" rx="2" class="g0"/>
-<circle cx="146.5" cy="1616.8" r="4.5" class="sto"/>
+<circle cx="146.5" cy="1616.8" r="3.75" class="sno"/>
 <text x="155.5" y="1621.3" font-size="11.5" font-weight="700" class="t1">Every theorem</text>
 <text x="155.5" y="1636.2" font-size="11.5" font-weight="700" class="t1">checked under both</text>
 <text x="155.5" y="1651.2" font-size="11.5" font-weight="700" class="t1">foundations, ✱9's</text>
 <text x="155.5" y="1666.1" font-size="11.5" font-weight="700" class="t1">and ✱10's</text>
 <rect x="132.5" y="1687.6" width="180.0" height="92.8" rx="6" class="card"/>
 <rect x="132.5" y="1687.6" width="4.0" height="92.8" rx="2" class="g0"/>
-<circle cx="146.5" cy="1702.6" r="4.5" class="st"/>
+<circle cx="146.5" cy="1702.6" r="4.5" class="sd"/>
 <text x="155.5" y="1707.1" font-size="11.5" font-weight="700" class="t1">✱25: the universal</text>
 <text x="155.5" y="1722.0" font-size="11.5" font-weight="700" class="t1">relation, the null</text>
 <text x="155.5" y="1737.0" font-size="11.5" font-weight="700" class="t1">relation, and the</text>
@@ -473,8 +451,8 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="155.5" y="1766.9" font-size="11.5" font-weight="700" class="t1">relations</text>
 <rect x="132.5" y="1788.3" width="180.0" height="92.8" rx="6" class="card"/>
 <rect x="132.5" y="1788.3" width="4.0" height="92.8" rx="2" class="g0"/>
-<circle cx="146.5" cy="1803.3" r="4.5" class="sto"/>
-<path d="M146.5,1798.8 A4.5,4.5 0 0 0 146.5,1807.8 Z" class="st"/>
+<circle cx="146.5" cy="1803.3" r="3.75" class="spo"/>
+<path d="M146.5,1798.8 A4.5,4.5 0 0 1 146.5,1807.8 Z" class="sp"/>
 <text x="155.5" y="1807.8" font-size="11.5" font-weight="700" class="t1">Claims about ✱9's</text>
 <text x="155.5" y="1822.8" font-size="11.5" font-weight="700" class="t1">method and its</text>
 <text x="155.5" y="1837.7" font-size="11.5" font-weight="700" class="t1">agreement with</text>
@@ -482,41 +460,41 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="155.5" y="1867.6" font-size="11.5" font-weight="700" class="t1">133–153)</text>
 <rect x="132.5" y="1889.1" width="180.0" height="77.8" rx="6" class="card"/>
 <rect x="132.5" y="1889.1" width="4.0" height="77.8" rx="2" class="g0"/>
-<circle cx="146.5" cy="1904.1" r="4.5" class="sto"/>
-<path d="M146.5,1899.6 A4.5,4.5 0 0 0 146.5,1908.6 Z" class="st"/>
+<circle cx="146.5" cy="1904.1" r="3.75" class="spo"/>
+<path d="M146.5,1899.6 A4.5,4.5 0 0 1 146.5,1908.6 Z" class="sp"/>
 <text x="155.5" y="1908.6" font-size="11.5" font-weight="700" class="t1">Claims about</text>
 <text x="155.5" y="1923.5" font-size="11.5" font-weight="700" class="t1">reducibility and</text>
 <text x="155.5" y="1938.5" font-size="11.5" font-weight="700" class="t1">orders (pp. 54–62,</text>
 <text x="155.5" y="1953.4" font-size="11.5" font-weight="700" class="t1">171–177)</text>
 <rect x="132.5" y="1974.9" width="180.0" height="77.8" rx="6" class="card"/>
 <rect x="132.5" y="1974.9" width="4.0" height="77.8" rx="2" class="g0"/>
-<circle cx="146.5" cy="1989.9" r="4.5" class="sto"/>
-<path d="M146.5,1985.4 A4.5,4.5 0 0 0 146.5,1994.4 Z" class="st"/>
+<circle cx="146.5" cy="1989.9" r="3.75" class="spo"/>
+<path d="M146.5,1985.4 A4.5,4.5 0 0 1 146.5,1994.4 Z" class="sp"/>
 <text x="155.5" y="1994.4" font-size="11.5" font-weight="700" class="t1">Formulas PM says</text>
 <text x="155.5" y="2009.3" font-size="11.5" font-weight="700" class="t1">are not theorems:</text>
 <text x="155.5" y="2024.3" font-size="11.5" font-weight="700" class="t1">countervaluations</text>
 <text x="155.5" y="2039.2" font-size="11.5" font-weight="700" class="t1">and counter-models</text>
 <rect x="132.5" y="2060.7" width="180.0" height="77.8" rx="6" class="card"/>
 <rect x="132.5" y="2060.7" width="4.0" height="77.8" rx="2" class="g0"/>
-<circle cx="146.5" cy="2075.7" r="4.5" class="sto"/>
+<circle cx="146.5" cy="2075.7" r="3.75" class="sno"/>
 <text x="155.5" y="2080.2" font-size="11.5" font-weight="700" class="t1">Per-item list of</text>
 <text x="155.5" y="2095.1" font-size="11.5" font-weight="700" class="t1">Vol III, and its</text>
 <text x="155.5" y="2110.1" font-size="11.5" font-weight="700" class="t1">claims listed by</text>
 <text x="155.5" y="2125.0" font-size="11.5" font-weight="700" class="t1">reading</text>
 <rect x="132.5" y="2146.5" width="180.0" height="47.9" rx="6" class="card"/>
 <rect x="132.5" y="2146.5" width="4.0" height="47.9" rx="2" class="g0"/>
-<circle cx="146.5" cy="2161.5" r="4.5" class="sto"/>
+<circle cx="146.5" cy="2161.5" r="3.75" class="sno"/>
 <text x="155.5" y="2166.0" font-size="11.5" font-weight="700" class="t1">✱8 and Appendix A,</text>
 <text x="155.5" y="2180.9" font-size="11.5" font-weight="700" class="t1">in place of ✱9</text>
 <rect x="132.5" y="2202.4" width="180.0" height="62.9" rx="6" class="card"/>
 <rect x="132.5" y="2202.4" width="4.0" height="62.9" rx="2" class="g0"/>
-<circle cx="146.5" cy="2217.4" r="4.5" class="sto"/>
+<circle cx="146.5" cy="2217.4" r="3.75" class="sno"/>
 <text x="155.5" y="2221.9" font-size="11.5" font-weight="700" class="t1">Appendix C:</text>
 <text x="155.5" y="2236.8" font-size="11.5" font-weight="700" class="t1">truth-functions and</text>
 <text x="155.5" y="2251.8" font-size="11.5" font-weight="700" class="t1">extensionality</text>
 <rect x="403.0" y="1601.8" width="180.0" height="92.8" rx="6" class="card"/>
 <rect x="403.0" y="1601.8" width="4.0" height="92.8" rx="2" class="g1"/>
-<circle cx="417.0" cy="1616.8" r="4.5" class="sto"/>
+<circle cx="417.0" cy="1616.8" r="3.75" class="sno"/>
 <text x="426.0" y="1621.3" font-size="11.5" font-weight="700" class="t1">pm.mm for ✱1–✱5,</text>
 <text x="426.0" y="1636.2" font-size="11.5" font-weight="700" class="t1">from the finite</text>
 <text x="426.0" y="1651.2" font-size="11.5" font-weight="700" class="t1">propositional core,</text>
@@ -524,7 +502,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="426.0" y="1681.1" font-size="11.5" font-weight="700" class="t1">Metamath verifiers</text>
 <rect x="403.0" y="1702.5" width="180.0" height="182.5" rx="6" class="card"/>
 <rect x="403.0" y="1702.5" width="4.0" height="182.5" rx="2" class="g1"/>
-<circle cx="417.0" cy="1717.5" r="4.5" class="sto"/>
+<circle cx="417.0" cy="1717.5" r="3.75" class="sno"/>
 <text x="426.0" y="1722.0" font-size="11.5" font-weight="700" class="t1">(b1) An</text>
 <text x="426.0" y="1737.0" font-size="11.5" font-weight="700" class="t1">instrumented</text>
 <text x="426.0" y="1751.9" font-size="11.5" font-weight="700" class="t1">independent checker</text>
@@ -538,7 +516,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="426.0" y="1871.5" font-size="11.5" font-weight="700" class="t1">constructor)</text>
 <rect x="403.0" y="1893.0" width="180.0" height="122.7" rx="6" class="card"/>
 <rect x="403.0" y="1893.0" width="4.0" height="122.7" rx="2" class="g1"/>
-<circle cx="417.0" cy="1908.0" r="4.5" class="st"/>
+<circle cx="417.0" cy="1908.0" r="4.5" class="sd"/>
 <text x="426.0" y="1912.5" font-size="11.5" font-weight="700" class="t1">(c) A restricted</text>
 <text x="426.0" y="1927.4" font-size="11.5" font-weight="700" class="t1">checker for that</text>
 <text x="426.0" y="1942.4" font-size="11.5" font-weight="700" class="t1">fragment, first</text>
@@ -548,7 +526,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="426.0" y="2002.2" font-size="11.5" font-weight="700" class="t1">re-check the build</text>
 <rect x="403.0" y="2023.6" width="180.0" height="107.7" rx="6" class="card"/>
 <rect x="403.0" y="2023.6" width="4.0" height="107.7" rx="2" class="g1"/>
-<circle cx="417.0" cy="2038.6" r="4.5" class="sto"/>
+<circle cx="417.0" cy="2038.6" r="3.75" class="sno"/>
 <text x="426.0" y="2043.1" font-size="11.5" font-weight="700" class="t1">(e) The fragment</text>
 <text x="426.0" y="2058.1" font-size="11.5" font-weight="700" class="t1">the derivations use</text>
 <text x="426.0" y="2073.0" font-size="11.5" font-weight="700" class="t1">is consistent</text>
@@ -557,7 +535,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="426.0" y="2117.9" font-size="11.5" font-weight="700" class="t1">in ZF</text>
 <rect x="403.0" y="2139.3" width="180.0" height="92.8" rx="6" class="card"/>
 <rect x="403.0" y="2139.3" width="4.0" height="92.8" rx="2" class="g1"/>
-<circle cx="417.0" cy="2154.3" r="4.5" class="sto"/>
+<circle cx="417.0" cy="2154.3" r="3.75" class="sno"/>
 <text x="426.0" y="2158.8" font-size="11.5" font-weight="700" class="t1">(f) Our restricted</text>
 <text x="426.0" y="2173.8" font-size="11.5" font-weight="700" class="t1">checker for that</text>
 <text x="426.0" y="2188.7" font-size="11.5" font-weight="700" class="t1">fragment: one</text>
@@ -565,8 +543,8 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="426.0" y="2218.6" font-size="11.5" font-weight="700" class="t1">every base below</text>
 <rect x="669.0" y="1601.8" width="180.0" height="92.8" rx="6" class="card"/>
 <rect x="669.0" y="1601.8" width="4.0" height="92.8" rx="2" class="g2"/>
-<circle cx="683.0" cy="1616.8" r="4.5" class="sto"/>
-<path d="M683.0,1612.3 A4.5,4.5 0 0 0 683.0,1621.3 Z" class="st"/>
+<circle cx="683.0" cy="1616.8" r="3.75" class="spo"/>
+<path d="M683.0,1612.3 A4.5,4.5 0 0 1 683.0,1621.3 Z" class="sp"/>
 <text x="692.0" y="1621.3" font-size="11.5" font-weight="700" class="t1">Export to</text>
 <text x="692.0" y="1636.2" font-size="11.5" font-weight="700" class="t1">formalization</text>
 <text x="692.0" y="1651.2" font-size="11.5" font-weight="700" class="t1">platforms, with a</text>
@@ -574,7 +552,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="692.0" y="1681.1" font-size="11.5" font-weight="700" class="t1">Prove2Me (✱1–✱5)</text>
 <rect x="894.5" y="1601.8" width="180.0" height="167.5" rx="6" class="card"/>
 <rect x="894.5" y="1601.8" width="4.0" height="167.5" rx="2" class="g3"/>
-<circle cx="908.5" cy="1616.8" r="4.5" class="sto"/>
+<circle cx="908.5" cy="1616.8" r="3.75" class="sno"/>
 <text x="917.5" y="1621.3" font-size="11.5" font-weight="700" class="t1">Adequacy, stage 2:</text>
 <text x="917.5" y="1636.2" font-size="11.5" font-weight="700" class="t1">a finite</text>
 <text x="917.5" y="1651.2" font-size="11.5" font-weight="700" class="t1">first-order core</text>
@@ -587,7 +565,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="917.5" y="1755.8" font-size="11.5" font-weight="700" class="t1">theorem)</text>
 <rect x="894.5" y="1777.3" width="180.0" height="92.8" rx="6" class="card"/>
 <rect x="894.5" y="1777.3" width="4.0" height="92.8" rx="2" class="g3"/>
-<circle cx="908.5" cy="1792.3" r="4.5" class="sto"/>
+<circle cx="908.5" cy="1792.3" r="3.75" class="sno"/>
 <text x="917.5" y="1796.8" font-size="11.5" font-weight="700" class="t1">PRA readings:</text>
 <text x="917.5" y="1811.7" font-size="11.5" font-weight="700" class="t1">which results have</text>
 <text x="917.5" y="1826.7" font-size="11.5" font-weight="700" class="t1">an arithmetic</text>
@@ -595,19 +573,19 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="917.5" y="1856.6" font-size="11.5" font-weight="700" class="t1">PRA</text>
 <rect x="894.5" y="1878.0" width="180.0" height="62.9" rx="6" class="card"/>
 <rect x="894.5" y="1878.0" width="4.0" height="62.9" rx="2" class="g3"/>
-<circle cx="908.5" cy="1893.0" r="4.5" class="sto"/>
+<circle cx="908.5" cy="1893.0" r="3.75" class="sno"/>
 <text x="917.5" y="1897.5" font-size="11.5" font-weight="700" class="t1">WKL₀ is</text>
 <text x="917.5" y="1912.5" font-size="11.5" font-weight="700" class="t1">Π⁰₂-conservative</text>
 <text x="917.5" y="1927.4" font-size="11.5" font-weight="700" class="t1">over PRA</text>
 <rect x="132.5" y="2348.7" width="180.0" height="47.9" rx="6" class="card"/>
 <rect x="132.5" y="2348.7" width="4.0" height="47.9" rx="2" class="g0"/>
-<circle cx="146.5" cy="2363.7" r="4.5" class="sto"/>
+<circle cx="146.5" cy="2363.7" r="3.75" class="sno"/>
 <text x="155.5" y="2368.2" font-size="11.5" font-weight="700" class="t1">✱30–✱38: the logic</text>
 <text x="155.5" y="2383.2" font-size="11.5" font-weight="700" class="t1">of relations</text>
 <rect x="132.5" y="2404.6" width="180.0" height="122.7" rx="6" class="card"/>
 <rect x="132.5" y="2404.6" width="4.0" height="122.7" rx="2" class="g0"/>
-<circle cx="146.5" cy="2419.6" r="4.5" class="sto"/>
-<path d="M146.5,2415.1 A4.5,4.5 0 0 0 146.5,2424.1 Z" class="st"/>
+<circle cx="146.5" cy="2419.6" r="3.75" class="spo"/>
+<path d="M146.5,2415.1 A4.5,4.5 0 0 1 146.5,2424.1 Z" class="sp"/>
 <text x="155.5" y="2424.1" font-size="11.5" font-weight="700" class="t1">Claims about</text>
 <text x="155.5" y="2439.1" font-size="11.5" font-weight="700" class="t1">classes and</text>
 <text x="155.5" y="2454.0" font-size="11.5" font-weight="700" class="t1">relations:</text>
@@ -617,7 +595,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="155.5" y="2513.8" font-size="11.5" font-weight="700" class="t1">✱22–✱25</text>
 <rect x="403.0" y="2348.7" width="180.0" height="122.7" rx="6" class="card"/>
 <rect x="403.0" y="2348.7" width="4.0" height="122.7" rx="2" class="g1"/>
-<circle cx="417.0" cy="2363.7" r="4.5" class="sto"/>
+<circle cx="417.0" cy="2363.7" r="3.75" class="sno"/>
 <text x="426.0" y="2368.2" font-size="11.5" font-weight="700" class="t1">pm.mm for</text>
 <text x="426.0" y="2383.2" font-size="11.5" font-weight="700" class="t1">✱9–✱14, from the</text>
 <text x="426.0" y="2398.1" font-size="11.5" font-weight="700" class="t1">finite first-order</text>
@@ -627,7 +605,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="426.0" y="2457.9" font-size="11.5" font-weight="700" class="t1">conditions</text>
 <rect x="403.0" y="2479.4" width="180.0" height="92.8" rx="6" class="card"/>
 <rect x="403.0" y="2479.4" width="4.0" height="92.8" rx="2" class="g1"/>
-<circle cx="417.0" cy="2494.4" r="4.5" class="sto"/>
+<circle cx="417.0" cy="2494.4" r="3.75" class="sno"/>
 <text x="426.0" y="2498.9" font-size="11.5" font-weight="700" class="t1">Rocq re-check: our</text>
 <text x="426.0" y="2513.8" font-size="11.5" font-weight="700" class="t1">own small checker</text>
 <text x="426.0" y="2528.8" font-size="11.5" font-weight="700" class="t1">for our certificate</text>
@@ -635,12 +613,12 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="426.0" y="2558.7" font-size="11.5" font-weight="700" class="t1">sound in Rocq</text>
 <rect x="403.0" y="2580.1" width="180.0" height="47.9" rx="6" class="card"/>
 <rect x="403.0" y="2580.1" width="4.0" height="47.9" rx="2" class="g1"/>
-<circle cx="417.0" cy="2595.1" r="4.5" class="sto"/>
+<circle cx="417.0" cy="2595.1" r="3.75" class="sno"/>
 <text x="426.0" y="2599.6" font-size="11.5" font-weight="700" class="t1">set.mm: replay</text>
 <text x="426.0" y="2614.6" font-size="11.5" font-weight="700" class="t1">✱1–✱5 inside ZFC</text>
 <rect x="403.0" y="2636.0" width="180.0" height="107.7" rx="6" class="card"/>
 <rect x="403.0" y="2636.0" width="4.0" height="107.7" rx="2" class="g1"/>
-<circle cx="417.0" cy="2651.0" r="4.5" class="sto"/>
+<circle cx="417.0" cy="2651.0" r="3.75" class="sno"/>
 <text x="426.0" y="2655.5" font-size="11.5" font-weight="700" class="t1">A model of PM's</text>
 <text x="426.0" y="2670.5" font-size="11.5" font-weight="700" class="t1">types in ZFC: each</text>
 <text x="426.0" y="2685.4" font-size="11.5" font-weight="700" class="t1">primitive</text>
@@ -649,7 +627,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="426.0" y="2730.3" font-size="11.5" font-weight="700" class="t1">once</text>
 <rect x="403.0" y="2751.7" width="180.0" height="122.7" rx="6" class="card"/>
 <rect x="403.0" y="2751.7" width="4.0" height="122.7" rx="2" class="g1"/>
-<circle cx="417.0" cy="2766.7" r="4.5" class="sto"/>
+<circle cx="417.0" cy="2766.7" r="3.75" class="sno"/>
 <text x="426.0" y="2771.2" font-size="11.5" font-weight="700" class="t1">(d) What the</text>
 <text x="426.0" y="2786.2" font-size="11.5" font-weight="700" class="t1">existing checker's</text>
 <text x="426.0" y="2801.1" font-size="11.5" font-weight="700" class="t1">correctness</text>
@@ -659,19 +637,19 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="426.0" y="2860.9" font-size="11.5" font-weight="700" class="t1">theorem audited</text>
 <rect x="403.0" y="2882.4" width="180.0" height="62.9" rx="6" class="card"/>
 <rect x="403.0" y="2882.4" width="4.0" height="62.9" rx="2" class="g1"/>
-<circle cx="417.0" cy="2897.4" r="4.5" class="sto"/>
+<circle cx="417.0" cy="2897.4" r="3.75" class="sno"/>
 <text x="426.0" y="2901.9" font-size="11.5" font-weight="700" class="t1">(f1) Its soundness</text>
 <text x="426.0" y="2916.8" font-size="11.5" font-weight="700" class="t1">against plain ZF,</text>
 <text x="426.0" y="2931.8" font-size="11.5" font-weight="700" class="t1">proved in Lean</text>
 <rect x="403.0" y="2953.2" width="180.0" height="62.9" rx="6" class="card"/>
 <rect x="403.0" y="2953.2" width="4.0" height="62.9" rx="2" class="g1"/>
-<circle cx="417.0" cy="2968.2" r="4.5" class="sto"/>
+<circle cx="417.0" cy="2968.2" r="3.75" class="sno"/>
 <text x="426.0" y="2972.7" font-size="11.5" font-weight="700" class="t1">(f2) The same</text>
 <text x="426.0" y="2987.7" font-size="11.5" font-weight="700" class="t1">soundness proved in</text>
 <text x="426.0" y="3002.6" font-size="11.5" font-weight="700" class="t1">Metamath's set.mm</text>
 <rect x="403.0" y="3024.1" width="180.0" height="92.8" rx="6" class="card"/>
 <rect x="403.0" y="3024.1" width="4.0" height="92.8" rx="2" class="g1"/>
-<circle cx="417.0" cy="3039.1" r="4.5" class="sto"/>
+<circle cx="417.0" cy="3039.1" r="3.75" class="sno"/>
 <text x="426.0" y="3043.6" font-size="11.5" font-weight="700" class="t1">(f3) The same</text>
 <text x="426.0" y="3058.5" font-size="11.5" font-weight="700" class="t1">soundness against</text>
 <text x="426.0" y="3073.5" font-size="11.5" font-weight="700" class="t1">PM's own ramified</text>
@@ -679,7 +657,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="426.0" y="3103.4" font-size="11.5" font-weight="700" class="t1">reducibility</text>
 <rect x="403.0" y="3124.8" width="180.0" height="92.8" rx="6" class="card"/>
 <rect x="403.0" y="3124.8" width="4.0" height="92.8" rx="2" class="g1"/>
-<circle cx="417.0" cy="3139.8" r="4.5" class="sto"/>
+<circle cx="417.0" cy="3139.8" r="3.75" class="sno"/>
 <text x="426.0" y="3144.3" font-size="11.5" font-weight="700" class="t1">(f4) The same</text>
 <text x="426.0" y="3159.3" font-size="11.5" font-weight="700" class="t1">soundness against</text>
 <text x="426.0" y="3174.2" font-size="11.5" font-weight="700" class="t1">PM's own ramified</text>
@@ -687,19 +665,19 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="426.0" y="3204.1" font-size="11.5" font-weight="700" class="t1">reducibility</text>
 <rect x="894.5" y="2348.7" width="180.0" height="77.8" rx="6" class="card"/>
 <rect x="894.5" y="2348.7" width="4.0" height="77.8" rx="2" class="g3"/>
-<circle cx="908.5" cy="2363.7" r="4.5" class="sto"/>
+<circle cx="908.5" cy="2363.7" r="3.75" class="sno"/>
 <text x="917.5" y="2368.2" font-size="11.5" font-weight="700" class="t1">Adequacy, stage 2,</text>
 <text x="917.5" y="2383.2" font-size="11.5" font-weight="700" class="t1">the converse: from</text>
 <text x="917.5" y="2398.1" font-size="11.5" font-weight="700" class="t1">QThm back to the</text>
 <text x="917.5" y="2413.1" font-size="11.5" font-weight="700" class="t1">finite core</text>
 <rect x="894.5" y="2434.5" width="180.0" height="47.9" rx="6" class="card"/>
 <rect x="894.5" y="2434.5" width="4.0" height="47.9" rx="2" class="g3"/>
-<circle cx="908.5" cy="2449.5" r="4.5" class="sto"/>
+<circle cx="908.5" cy="2449.5" r="3.75" class="sno"/>
 <text x="917.5" y="2454.0" font-size="11.5" font-weight="700" class="t1">Adequacy, stage 3:</text>
 <text x="917.5" y="2469.0" font-size="11.5" font-weight="700" class="t1">classes and beyond</text>
 <rect x="894.5" y="2490.4" width="180.0" height="137.6" rx="6" class="card"/>
 <rect x="894.5" y="2490.4" width="4.0" height="137.6" rx="2" class="g3"/>
-<circle cx="908.5" cy="2505.4" r="4.5" class="sto"/>
+<circle cx="908.5" cy="2505.4" r="3.75" class="sno"/>
 <text x="917.5" y="2509.9" font-size="11.5" font-weight="700" class="t1">PM as a</text>
 <text x="917.5" y="2524.9" font-size="11.5" font-weight="700" class="t1">many-sorted</text>
 <text x="917.5" y="2539.8" font-size="11.5" font-weight="700" class="t1">first-order theory</text>
@@ -710,13 +688,13 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="917.5" y="2614.6" font-size="11.5" font-weight="700" class="t1">library</text>
 <rect x="894.5" y="2636.0" width="180.0" height="62.9" rx="6" class="card"/>
 <rect x="894.5" y="2636.0" width="4.0" height="62.9" rx="2" class="g3"/>
-<circle cx="908.5" cy="2651.0" r="4.5" class="sto"/>
+<circle cx="908.5" cy="2651.0" r="3.75" class="sno"/>
 <text x="917.5" y="2655.5" font-size="11.5" font-weight="700" class="t1">Monadic</text>
 <text x="917.5" y="2670.5" font-size="11.5" font-weight="700" class="t1">first-order</text>
 <text x="917.5" y="2685.4" font-size="11.5" font-weight="700" class="t1">fragment</text>
 <rect x="132.5" y="3256.1" width="180.0" height="92.8" rx="6" class="card"/>
 <rect x="132.5" y="3256.1" width="4.0" height="92.8" rx="2" class="g0"/>
-<circle cx="146.5" cy="3271.1" r="4.5" class="sto"/>
+<circle cx="146.5" cy="3271.1" r="3.75" class="sno"/>
 <text x="155.5" y="3275.6" font-size="11.5" font-weight="700" class="t1">✱40–✱56: products</text>
 <text x="155.5" y="3290.5" font-size="11.5" font-weight="700" class="t1">and sums of</text>
 <text x="155.5" y="3305.5" font-size="11.5" font-weight="700" class="t1">classes; unit</text>
@@ -724,20 +702,20 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="155.5" y="3335.4" font-size="11.5" font-weight="700" class="t1">couples, to ✱54·43</text>
 <rect x="403.0" y="3256.1" width="180.0" height="62.9" rx="6" class="card"/>
 <rect x="403.0" y="3256.1" width="4.0" height="62.9" rx="2" class="g1"/>
-<circle cx="417.0" cy="3271.1" r="4.5" class="sto"/>
+<circle cx="417.0" cy="3271.1" r="3.75" class="sno"/>
 <text x="426.0" y="3275.6" font-size="11.5" font-weight="700" class="t1">pm.mm from ✱20</text>
 <text x="426.0" y="3290.5" font-size="11.5" font-weight="700" class="t1">on, chapter by</text>
 <text x="426.0" y="3305.5" font-size="11.5" font-weight="700" class="t1">chapter</text>
 <rect x="403.0" y="3326.9" width="180.0" height="77.8" rx="6" class="card"/>
 <rect x="403.0" y="3326.9" width="4.0" height="77.8" rx="2" class="g1"/>
-<circle cx="417.0" cy="3341.9" r="4.5" class="sto"/>
+<circle cx="417.0" cy="3341.9" r="3.75" class="sno"/>
 <text x="426.0" y="3346.4" font-size="11.5" font-weight="700" class="t1">Every exported</text>
 <text x="426.0" y="3361.4" font-size="11.5" font-weight="700" class="t1">derivation</text>
 <text x="426.0" y="3376.3" font-size="11.5" font-weight="700" class="t1">transferred through</text>
 <text x="426.0" y="3391.3" font-size="11.5" font-weight="700" class="t1">the model</text>
 <rect x="894.5" y="3256.1" width="180.0" height="92.8" rx="6" class="card"/>
 <rect x="894.5" y="3256.1" width="4.0" height="92.8" rx="2" class="g3"/>
-<circle cx="908.5" cy="3271.1" r="4.5" class="sto"/>
+<circle cx="908.5" cy="3271.1" r="3.75" class="sno"/>
 <text x="917.5" y="3275.6" font-size="11.5" font-weight="700" class="t1">Numbering of the</text>
 <text x="917.5" y="3290.5" font-size="11.5" font-weight="700" class="t1">core's formulas</text>
 <text x="917.5" y="3305.5" font-size="11.5" font-weight="700" class="t1">and derivations;</text>
@@ -745,7 +723,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="917.5" y="3335.4" font-size="11.5" font-weight="700" class="t1">of' representable</text>
 <rect x="132.5" y="3425.2" width="180.0" height="92.8" rx="6" class="card"/>
 <rect x="132.5" y="3425.2" width="4.0" height="92.8" rx="2" class="g0"/>
-<circle cx="146.5" cy="3440.2" r="4.5" class="sto"/>
+<circle cx="146.5" cy="3440.2" r="3.75" class="sno"/>
 <text x="155.5" y="3444.7" font-size="11.5" font-weight="700" class="t1">✱60–✱74:</text>
 <text x="155.5" y="3459.7" font-size="11.5" font-weight="700" class="t1">sub-classes,</text>
 <text x="155.5" y="3474.6" font-size="11.5" font-weight="700" class="t1">relative types;</text>
@@ -753,7 +731,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="155.5" y="3504.5" font-size="11.5" font-weight="700" class="t1">one-one relations</text>
 <rect x="132.5" y="3543.0" width="180.0" height="92.8" rx="6" class="card"/>
 <rect x="132.5" y="3543.0" width="4.0" height="92.8" rx="2" class="g0"/>
-<circle cx="146.5" cy="3558.0" r="4.5" class="sto"/>
+<circle cx="146.5" cy="3558.0" r="3.75" class="sno"/>
 <text x="155.5" y="3562.5" font-size="11.5" font-weight="700" class="t1">✱80–✱88:</text>
 <text x="155.5" y="3577.4" font-size="11.5" font-weight="700" class="t1">selections, with</text>
 <text x="155.5" y="3592.4" font-size="11.5" font-weight="700" class="t1">the multiplicative</text>
@@ -761,12 +739,12 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="155.5" y="3622.3" font-size="11.5" font-weight="700" class="t1">hypothesis</text>
 <rect x="132.5" y="3643.7" width="180.0" height="47.9" rx="6" class="card"/>
 <rect x="132.5" y="3643.7" width="4.0" height="47.9" rx="2" class="g0"/>
-<circle cx="146.5" cy="3658.7" r="4.5" class="sto"/>
+<circle cx="146.5" cy="3658.7" r="3.75" class="sno"/>
 <text x="155.5" y="3663.2" font-size="11.5" font-weight="700" class="t1">✱90–✱97: inductive</text>
 <text x="155.5" y="3678.2" font-size="11.5" font-weight="700" class="t1">relations</text>
 <rect x="132.5" y="3730.1" width="180.0" height="107.7" rx="6" class="card"/>
 <rect x="132.5" y="3730.1" width="4.0" height="107.7" rx="2" class="g0"/>
-<circle cx="146.5" cy="3745.1" r="4.5" class="sto"/>
+<circle cx="146.5" cy="3745.1" r="3.75" class="sno"/>
 <text x="155.5" y="3749.6" font-size="11.5" font-weight="700" class="t1">✱100–✱126 (Part</text>
 <text x="155.5" y="3764.6" font-size="11.5" font-weight="700" class="t1">III): cardinal</text>
 <text x="155.5" y="3779.5" font-size="11.5" font-weight="700" class="t1">arithmetic, to</text>
@@ -775,19 +753,19 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="155.5" y="3824.4" font-size="11.5" font-weight="700" class="t1">cardinals</text>
 <rect x="132.5" y="3845.8" width="180.0" height="62.9" rx="6" class="card"/>
 <rect x="132.5" y="3845.8" width="4.0" height="62.9" rx="2" class="g0"/>
-<circle cx="146.5" cy="3860.8" r="4.5" class="sto"/>
+<circle cx="146.5" cy="3860.8" r="3.75" class="sno"/>
 <text x="155.5" y="3865.3" font-size="11.5" font-weight="700" class="t1">✱150–✱186 (Part</text>
 <text x="155.5" y="3880.3" font-size="11.5" font-weight="700" class="t1">IV):</text>
 <text x="155.5" y="3895.2" font-size="11.5" font-weight="700" class="t1">relation-arithmetic</text>
 <rect x="132.5" y="3916.7" width="180.0" height="62.9" rx="6" class="card"/>
 <rect x="132.5" y="3916.7" width="4.0" height="62.9" rx="2" class="g0"/>
-<circle cx="146.5" cy="3931.7" r="4.5" class="sto"/>
+<circle cx="146.5" cy="3931.7" r="3.75" class="sno"/>
 <text x="155.5" y="3936.2" font-size="11.5" font-weight="700" class="t1">✱200–✱234 (Part</text>
 <text x="155.5" y="3951.1" font-size="11.5" font-weight="700" class="t1">V, first half):</text>
 <text x="155.5" y="3966.1" font-size="11.5" font-weight="700" class="t1">series</text>
 <rect x="132.5" y="3987.5" width="180.0" height="122.7" rx="6" class="card"/>
 <rect x="132.5" y="3987.5" width="4.0" height="122.7" rx="2" class="g0"/>
-<circle cx="146.5" cy="4002.5" r="4.5" class="sto"/>
+<circle cx="146.5" cy="4002.5" r="3.75" class="sno"/>
 <text x="155.5" y="4007.0" font-size="11.5" font-weight="700" class="t1">Appendix B (✱89,</text>
 <text x="155.5" y="4022.0" font-size="11.5" font-weight="700" class="t1">induction without</text>
 <text x="155.5" y="4036.9" font-size="11.5" font-weight="700" class="t1">reducibility):</text>
@@ -797,7 +775,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="155.5" y="4096.7" font-size="11.5" font-weight="700" class="t1">replacement</text>
 <rect x="132.5" y="4189.2" width="180.0" height="107.7" rx="6" class="card"/>
 <rect x="132.5" y="4189.2" width="4.0" height="107.7" rx="2" class="g0"/>
-<circle cx="146.5" cy="4204.2" r="4.5" class="sto"/>
+<circle cx="146.5" cy="4204.2" r="3.75" class="sno"/>
 <text x="155.5" y="4208.7" font-size="11.5" font-weight="700" class="t1">✱250–✱276 (Part</text>
 <text x="155.5" y="4223.6" font-size="11.5" font-weight="700" class="t1">V, continued):</text>
 <text x="155.5" y="4238.6" font-size="11.5" font-weight="700" class="t1">well-ordered</text>
@@ -806,7 +784,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="155.5" y="4283.4" font-size="11.5" font-weight="700" class="t1">continuous series</text>
 <rect x="132.5" y="4304.9" width="180.0" height="107.7" rx="6" class="card"/>
 <rect x="132.5" y="4304.9" width="4.0" height="107.7" rx="2" class="g0"/>
-<circle cx="146.5" cy="4319.9" r="4.5" class="sto"/>
+<circle cx="146.5" cy="4319.9" r="3.75" class="sno"/>
 <text x="155.5" y="4324.4" font-size="11.5" font-weight="700" class="t1">✱300–✱375 (Part</text>
 <text x="155.5" y="4339.3" font-size="11.5" font-weight="700" class="t1">VI): quantity:</text>
 <text x="155.5" y="4354.3" font-size="11.5" font-weight="700" class="t1">ratios, real</text>
@@ -815,12 +793,12 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="155.5" y="4399.1" font-size="11.5" font-weight="700" class="t1">cyclic families</text>
 <rect x="132.5" y="4420.6" width="180.0" height="47.9" rx="6" class="card"/>
 <rect x="132.5" y="4420.6" width="4.0" height="47.9" rx="2" class="g0"/>
-<circle cx="146.5" cy="4435.6" r="4.5" class="sto"/>
+<circle cx="146.5" cy="4435.6" r="3.75" class="sno"/>
 <text x="155.5" y="4440.1" font-size="11.5" font-weight="700" class="t1">Full second-edition</text>
 <text x="155.5" y="4455.0" font-size="11.5" font-weight="700" class="t1">pass</text>
 <rect x="669.0" y="4189.2" width="180.0" height="92.8" rx="6" class="card"/>
 <rect x="669.0" y="4189.2" width="4.0" height="92.8" rx="2" class="g2"/>
-<circle cx="683.0" cy="4204.2" r="4.5" class="sto"/>
+<circle cx="683.0" cy="4204.2" r="3.75" class="sno"/>
 <text x="692.0" y="4208.7" font-size="11.5" font-weight="700" class="t1">Cardinal</text>
 <text x="692.0" y="4223.6" font-size="11.5" font-weight="700" class="t1">arithmetic</text>
 <text x="692.0" y="4238.6" font-size="11.5" font-weight="700" class="t1">(✱100–✱126) agrees</text>
@@ -828,7 +806,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="692.0" y="4268.5" font-size="11.5" font-weight="700" class="t1">and Cardinal</text>
 <rect x="894.5" y="4189.2" width="180.0" height="182.5" rx="6" class="card"/>
 <rect x="894.5" y="4189.2" width="4.0" height="182.5" rx="2" class="g3"/>
-<circle cx="908.5" cy="4204.2" r="4.5" class="sto"/>
+<circle cx="908.5" cy="4204.2" r="3.75" class="sno"/>
 <text x="917.5" y="4208.7" font-size="11.5" font-weight="700" class="t1">Arithmetic</text>
 <text x="917.5" y="4223.6" font-size="11.5" font-weight="700" class="t1">interpreted inside</text>
 <text x="917.5" y="4238.6" font-size="11.5" font-weight="700" class="t1">the chosen PM</text>
@@ -842,13 +820,13 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="917.5" y="4358.2" font-size="11.5" font-weight="700" class="t1">theorem</text>
 <rect x="894.5" y="4379.6" width="180.0" height="62.9" rx="6" class="card"/>
 <rect x="894.5" y="4379.6" width="4.0" height="62.9" rx="2" class="g3"/>
-<circle cx="908.5" cy="4394.6" r="4.5" class="sto"/>
+<circle cx="908.5" cy="4394.6" r="3.75" class="sno"/>
 <text x="917.5" y="4399.1" font-size="11.5" font-weight="700" class="t1">Presburger</text>
 <text x="917.5" y="4414.1" font-size="11.5" font-weight="700" class="t1">arithmetic</text>
 <text x="917.5" y="4429.0" font-size="11.5" font-weight="700" class="t1">(addition only)</text>
 <rect x="669.0" y="4552.0" width="180.0" height="107.7" rx="6" class="card"/>
 <rect x="669.0" y="4552.0" width="4.0" height="107.7" rx="2" class="g2"/>
-<circle cx="683.0" cy="4567.0" r="4.5" class="sto"/>
+<circle cx="683.0" cy="4567.0" r="3.75" class="sno"/>
 <text x="692.0" y="4571.5" font-size="11.5" font-weight="700" class="t1">Relation-numbers</text>
 <text x="692.0" y="4586.4" font-size="11.5" font-weight="700" class="t1">(✱150–✱186) agree</text>
 <text x="692.0" y="4601.4" font-size="11.5" font-weight="700" class="t1">with Mathlib's</text>
@@ -857,40 +835,40 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="692.0" y="4646.2" font-size="11.5" font-weight="700" class="t1">well-orders</text>
 <rect x="669.0" y="4667.7" width="180.0" height="77.8" rx="6" class="card"/>
 <rect x="669.0" y="4667.7" width="4.0" height="77.8" rx="2" class="g2"/>
-<circle cx="683.0" cy="4682.7" r="4.5" class="sto"/>
+<circle cx="683.0" cy="4682.7" r="3.75" class="sno"/>
 <text x="692.0" y="4687.2" font-size="11.5" font-weight="700" class="t1">Series, ordinals</text>
 <text x="692.0" y="4702.1" font-size="11.5" font-weight="700" class="t1">and real numbers</text>
 <text x="692.0" y="4717.1" font-size="11.5" font-weight="700" class="t1">(Vol III) agree</text>
 <text x="692.0" y="4732.0" font-size="11.5" font-weight="700" class="t1">with Mathlib</text>
 <rect x="894.5" y="4552.0" width="180.0" height="77.8" rx="6" class="card"/>
 <rect x="894.5" y="4552.0" width="4.0" height="77.8" rx="2" class="g3"/>
-<circle cx="908.5" cy="4567.0" r="4.5" class="sto"/>
+<circle cx="908.5" cy="4567.0" r="3.75" class="sno"/>
 <text x="917.5" y="4571.5" font-size="11.5" font-weight="700" class="t1">Gödel's first</text>
 <text x="917.5" y="4586.4" font-size="11.5" font-weight="700" class="t1">theorem for PM, in</text>
 <text x="917.5" y="4601.4" font-size="11.5" font-weight="700" class="t1">the Gödel–Rosser</text>
 <text x="917.5" y="4616.3" font-size="11.5" font-weight="700" class="t1">form</text>
 <rect x="894.5" y="4637.8" width="180.0" height="62.9" rx="6" class="card"/>
 <rect x="894.5" y="4637.8" width="4.0" height="62.9" rx="2" class="g3"/>
-<circle cx="908.5" cy="4652.8" r="4.5" class="sto"/>
+<circle cx="908.5" cy="4652.8" r="3.75" class="sno"/>
 <text x="917.5" y="4657.3" font-size="11.5" font-weight="700" class="t1">Complete census of</text>
 <text x="917.5" y="4672.2" font-size="11.5" font-weight="700" class="t1">assumptions, all</text>
 <text x="917.5" y="4687.2" font-size="11.5" font-weight="700" class="t1">three volumes</text>
 <rect x="894.5" y="4708.6" width="180.0" height="47.9" rx="6" class="card"/>
 <rect x="894.5" y="4708.6" width="4.0" height="47.9" rx="2" class="g3"/>
-<circle cx="908.5" cy="4723.6" r="4.5" class="sto"/>
+<circle cx="908.5" cy="4723.6" r="3.75" class="sno"/>
 <text x="917.5" y="4728.1" font-size="11.5" font-weight="700" class="t1">Tarski: real closed</text>
 <text x="917.5" y="4743.1" font-size="11.5" font-weight="700" class="t1">fields</text>
 <rect x="132.5" y="4786.0" width="180.0" height="77.8" rx="6" class="card"/>
 <rect x="132.5" y="4786.0" width="4.0" height="77.8" rx="2" class="g0"/>
-<circle cx="146.5" cy="4801.0" r="4.5" class="sto"/>
-<path d="M146.5,4796.5 A4.5,4.5 0 0 0 146.5,4805.5 Z" class="st"/>
+<circle cx="146.5" cy="4801.0" r="3.75" class="spo"/>
+<path d="M146.5,4796.5 A4.5,4.5 0 0 1 146.5,4805.5 Z" class="sp"/>
 <text x="155.5" y="4805.5" font-size="11.5" font-weight="700" class="t1">Claims about the</text>
 <text x="155.5" y="4820.5" font-size="11.5" font-weight="700" class="t1">whole work,</text>
 <text x="155.5" y="4835.4" font-size="11.5" font-weight="700" class="t1">checked as the</text>
 <text x="155.5" y="4850.4" font-size="11.5" font-weight="700" class="t1">volumes are built</text>
 <rect x="894.5" y="4786.0" width="180.0" height="92.8" rx="6" class="card"/>
 <rect x="894.5" y="4786.0" width="4.0" height="92.8" rx="2" class="g3"/>
-<circle cx="908.5" cy="4801.0" r="4.5" class="sto"/>
+<circle cx="908.5" cy="4801.0" r="3.75" class="sno"/>
 <text x="917.5" y="4805.5" font-size="11.5" font-weight="700" class="t1">Gödel's second</text>
 <text x="917.5" y="4820.5" font-size="11.5" font-weight="700" class="t1">theorem for PM:</text>
 <text x="917.5" y="4835.4" font-size="11.5" font-weight="700" class="t1">derivability</text>

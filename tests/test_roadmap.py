@@ -1,15 +1,16 @@
 """The roadmap's charts and generated text equal what data/roadmap.json gives, and the charts pass check_svg.py.
 
 The roadmap is written once, as data, and drawn and listed from it by scripts/roadmap_chart.py: the SVG
-charts in docs/roadmap/, the overview and nested lists of README.md, and the tables, milestones and lists
-of docs/ROADMAP.md (the text between `<!-- generated:… -->` markers), with the counts its notes cite read
+charts in docs/roadmap/ (each a light and a dark file), the overview of README.md, and the tables,
+milestones, charts and lists of docs/ROADMAP.md (the text between `<!-- generated:… -->` markers), with the counts its notes cite read
 from docs/PROGRESS.md, docs/PM_CLAIMS.md and data/star9f_ledger.json. A hand edit of any of them, or a
 change to the data or to those counts without regenerating, would let the files drift apart.
 
 Here `roadmap_chart.py --check` regenerates everything in memory and fails if a committed file differs, or
 if docs/roadmap/ holds a chart the data does not give; and scripts/check_svg.py checks every committed chart
-on its own terms (well-formed XML, a dark-mode block, no scripts or external references, no text outside the
-image, no two texts overlapping, with width estimates independent of the drawing code's).
+on its own terms (well-formed XML, one theme of a light and dark pair with no media query, a background that
+suits the theme, the two files of a pair differing only in colour, no scripts or external references, no
+text outside the image, no two texts overlapping, with width estimates independent of the drawing code's).
 
 Dependencies are also stated in words in docs/ROADMAP.md ("the second stage gates pm.mm beyond ✱5", "are
 helped by the finite core"). `roadmap_chart.prose_deps_errors` reads every sentence of the page's hand-written
@@ -27,6 +28,7 @@ a done task, or checked throughout a task that is not done, makes the check fail
 """
 import copy
 import os
+import pathlib
 import re
 import sys
 import unittest
@@ -71,8 +73,34 @@ class Roadmap(unittest.TestCase):
         code, out = run([sys.executable, "scripts/check_svg.py", *svgs], timeout=300)
         self.assertEqual(code, 0, out)
         self.assertEqual(out.count("ok   "), len(svgs), out)
+        names = sorted({p.name.rsplit("-", 1)[0] for p in CHARTS.glob("*.svg")})
+        self.assertEqual(sorted(p.name for p in CHARTS.glob("*.svg")),
+                         sorted(f"{n}-{t}.svg" for n in names for t in ("light", "dark")))
         for p in CHARTS.glob("*.svg"):
-            self.assertIn("@media (prefers-color-scheme: dark)", p.read_text(encoding="utf-8"), p.name)
+            self.assertNotIn("@media", p.read_text(encoding="utf-8"), p.name)
+
+    def test_check_svg_fails_on_a_planted_fault(self):
+        """check_svg.py itself: a media query, a missing partner, a light background in a dark file, and texts
+        that differ between the two files of a pair each fail it."""
+        import tempfile
+        light = (CHARTS / "overview-light.svg").read_text(encoding="utf-8")
+        dark = (CHARTS / "overview-dark.svg").read_text(encoding="utf-8")
+        bg_dark = re.search(r"\.bg\{fill:(#[0-9a-f]{6})\}", dark).group(1)
+        bg_light = re.search(r"\.bg\{fill:(#[0-9a-f]{6})\}", light).group(1)
+        faults = {
+            "a media query": (light.replace("</style>", "@media (prefers-color-scheme: dark) {}\n</style>"), dark),
+            "a light background in the dark file": (light, dark.replace(f".bg{{fill:{bg_dark}}}", f".bg{{fill:{bg_light}}}")),
+            "texts differing in a pair": (light, dark.replace(">Roadmap<", ">Road map<", 1)),
+            "a missing partner": (light, None),
+        }
+        for what, (lt, dk) in faults.items():
+            with self.subTest(what), tempfile.TemporaryDirectory() as d:
+                (pathlib.Path(d) / "x-light.svg").write_text(lt, encoding="utf-8")
+                if dk is not None:
+                    (pathlib.Path(d) / "x-dark.svg").write_text(dk, encoding="utf-8")
+                files = [str(p) for p in sorted(pathlib.Path(d).glob("*.svg"))]
+                code, out = run([sys.executable, "scripts/check_svg.py", *files])
+                self.assertEqual(code, 1, f"{what}: {out}")
 
     def test_dependencies_stated_in_the_prose_match_the_data(self):
         text = PAGE.read_text(encoding="utf-8")

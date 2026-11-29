@@ -7,7 +7,12 @@ measured progress is in [PROGRESS.md](PROGRESS.md). This page was last revised o
 statuses of the commit that contains it; the counts in it are read from PROGRESS.md, PM_CLAIMS.md and the
 ✱9 ledger (data/star9f_ledger.json) when it is generated, not copied by hand.
 
-![Roadmap overview: four groups of work and five milestones](roadmap/overview.svg)
+<!-- generated:overviewchart:start -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="roadmap/overview-dark.svg">
+  <img alt="Roadmap overview: four groups of work (PM itself; Checking underneath; Comparing across; Results about PM) and six milestones (Vol I checked; Vol II checked; Vol III checked; First edition audited; Lean's kernel fragment verified; The derivations' fragment of Lean grounded in ZF)" src="roadmap/overview-light.svg">
+</picture>
+<!-- generated:overviewchart:end -->
 
 ## Principles
 
@@ -103,7 +108,10 @@ The tables, lists and charts on this page and in the README are generated from o
 
 Formalize the text, volume by volume and chapter by chapter, and check PM's claims about its own system as each chapter is reached.
 
-![Group 1, PM itself: its subgroups and tasks](roadmap/group-pm.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="roadmap/group-pm-dark.svg">
+  <img alt="Group 1, PM itself: its subgroups and tasks" src="roadmap/group-pm-light.svg">
+</picture>
 
 #### Vol I (1910)
 
@@ -223,7 +231,10 @@ Prior work:
 
 One source, many checkers: the same derivations re-checked by independent kernels, by Metamath and Rocq checkers, and in ZFC; and Lean's own kernel verified for the fragment the project uses.
 
-![Group 2, Checking underneath: its subgroups and tasks](roadmap/group-under.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="roadmap/group-under-dark.svg">
+  <img alt="Group 2, Checking underneath: its subgroups and tasks" src="roadmap/group-under-light.svg">
+</picture>
 
 #### Independent Lean kernels
 
@@ -315,7 +326,10 @@ Prior work:
 
 The same statements compared with other readings of PM, with mainstream mathematics, and with the printed text; and exported to formalization platforms, whose proofs come back to be checked here.
 
-![Group 3, Comparing across: its subgroups and tasks](roadmap/group-across.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="roadmap/group-across-dark.svg">
+  <img alt="Group 3, Comparing across: its subgroups and tasks" src="roadmap/group-across-light.svg">
+</picture>
 
 #### Other readings of PM
 
@@ -373,7 +387,10 @@ Prior work:
 
 Metatheorems about the formalized system: adequacy, incompleteness, the finitist audit, WKL₀ and decision procedures.
 
-![Group 4, Results about PM: its subgroups and tasks](roadmap/group-about.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="roadmap/group-about-dark.svg">
+  <img alt="Group 4, Results about PM: its subgroups and tasks" src="roadmap/group-about-light.svg">
+</picture>
 
 #### Finite syntax and adequacy
 
@@ -588,7 +605,12 @@ Every task in its group's column, at the level of its longest chain of hard depe
 nothing else). <!-- deps: none --> A solid arrow points from a task to one that needs it; a dashed arrow, to one placed after
 it by choice. <!-- deps: none --> The image is large; open it on its own to read it at full size.
 
-![Dependency view: every task, the hard dependencies between them, and the placements by choice](roadmap/deps.svg)
+<!-- generated:depschart:start -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="roadmap/deps-dark.svg">
+  <img alt="Dependency view: every task, the hard dependencies between them, and the placements by choice" src="roadmap/deps-light.svg">
+</picture>
+<!-- generated:depschart:end -->
 
 ## Incompleteness, consistency and related statements
 
@@ -865,6 +887,10 @@ PROGRESS.md or PM_CLAIMS.md change, run
 python3 scripts/roadmap_chart.py          # the charts in docs/roadmap/ and every generated region here and in the README
 python3 scripts/check_svg.py docs/roadmap/*.svg   # an independent check of the charts
 ```
+
+Each chart is drawn twice, `NAME-light.svg` and `NAME-dark.svg`, in the palette of
+[scripts/charts.py](../scripts/charts.py), and shown through a `<picture>` element, so GitHub shows the one
+that matches the reader's theme.
 
 `tests/test_roadmap.py` runs `python3 scripts/roadmap_chart.py --check` and `check_svg.py`, and fails if a
 committed chart or generated region differs from what the data gives. The chart script refuses to write a

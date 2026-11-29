@@ -9,14 +9,20 @@ Python 3 standard library only. Run from anywhere:
                                                 differs from what the data gives
     python3 scripts/roadmap_chart.py --lists    print the README's nested lists
     python3 scripts/roadmap_chart.py --tables   print the per-subgroup tables
+    python3 scripts/roadmap_chart.py --version  print the version
 
-Charts:
-  overview.svg       the four groups and the milestones
-  group-<id>.svg     one per group: its subgroups and tasks
-  deps.svg           every task, the hard dependencies (gates), and the places
+Charts, each drawn twice, NAME-light.svg and NAME-dark.svg, for GitHub's light and dark
+themes, and shown through a <picture> element whose dark source is chosen by
+prefers-color-scheme:
+  overview           the groups and the milestones
+  group-<id>         one per group: its subgroups and tasks
+  deps               every task, the hard dependencies (gates), and the places
                      where a task waits by choice
 
-Every SVG carries its own light and dark colours (prefers-color-scheme).
+The colours are the repository's one palette, scripts/charts.py's THEMES: a task's
+status is green, blue or gray (done, in progress, not started) and also a shape
+(filled disc, half disc, ring); the groups are violet, orange, yellow and magenta,
+and are also told apart by their names and places, never by colour alone.
 Before writing, the script checks the data (ids, dependencies, cycles, "by
 choice" placements, evidence levels of prior work, a source for every
 measured entry, each source pinned to a full commit or a version, recorded
@@ -38,11 +44,18 @@ data/star9f_ledger.json).
 """
 
 import json
+import logging
 import os
 import re
 import sys
 import xml.dom.minidom
 from xml.sax.saxutils import escape
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import charts  # noqa: E402  (the palette, scripts/charts.py)
+
+VERSION = "2.0.0"
+RELEASED = "2026-11-29"
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data", "roadmap.json")
@@ -60,41 +73,39 @@ EVIDENCE = {
 GENERIC = {"A", "An", "The", "No", "Not", "Nothing", "Two"}
 EFFECTS = ("reuse", "ideas", "check against", "nothing found", "not yet searched")
 
-FONT = "system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
+FONT = charts.FONT
 
-# Group colours: categorical slots 1-4 of a palette validated for colour-vision
-# deficiency, stepped separately for the light and the dark surface. Group
-# identity is also carried by names and position, never by colour alone.
-LIGHT = {
-    "bg": "#fcfcfb", "card": "#ffffff", "band": "#f3f3f0", "line": "#d6d5cf",
-    "t1": "#0b0b0b", "t2": "#52514e", "t3": "#62615c", "edge": "#55544f",
-    "choice": "#8a5a00", "groups": ["#2a78d6", "#eb6834", "#1baf7a", "#eda100"],
-}
-DARK = {
-    "bg": "#1a1a19", "card": "#232322", "band": "#2b2b29", "line": "#45443f",
-    "t1": "#ffffff", "t2": "#c3c2b7", "t3": "#b0afa5", "edge": "#b8b7ad",
-    "choice": "#e3b04b", "groups": ["#3987e5", "#d95926", "#199e70", "#c98500"],
-}
+# The palette of each theme, from scripts/charts.py: surfaces and inks, the state colours, and the
+# categorical colours given to the groups, in the groups' order.
+def palette(theme):
+    t = charts.THEMES[theme]
+    return {"bg": t["surface"], "card": t["card"], "band": t["band"], "line": t["line"],
+            "t1": t["ink"], "t2": t["ink2"], "t3": t["ink2"], "edge": t["ink2"], "choice": t["ink2"],
+            "done": t["done"], "progress": t["in progress"], "notstarted": t["not started"],
+            "surface": t["surface"], "groups": [t[c] for c in charts.GROUP_COLOURS]}
 
 
-def css():
-    def block(p):
-        rules = [
-            f".bg{{fill:{p['bg']}}}", f".card{{fill:{p['card']};stroke:{p['line']};stroke-width:1}}",
-            f".band{{fill:{p['band']}}}", f".rule{{stroke:{p['line']};stroke-width:1}}",
-            f".t1{{fill:{p['t1']}}}", f".t2{{fill:{p['t2']}}}", f".t3{{fill:{p['t3']}}}",
-            f".st{{fill:{p['t2']};stroke:{p['t2']}}}", f".sto{{fill:none;stroke:{p['t2']};stroke-width:1.5}}",
-            f".edge{{fill:none;stroke:{p['edge']};stroke-width:1.3}}",
-            f".choice{{fill:none;stroke:{p['choice']};stroke-width:1.5;stroke-dasharray:5 3}}",
-            f".ah{{fill:{p['edge']}}}", f".ahc{{fill:{p['choice']}}}",
-            f".ms{{fill:{p['t1']}}}",
-        ]
-        for i, c in enumerate(p["groups"]):
-            rules.append(f".g{i}{{fill:{c}}}")
-            rules.append(f".gs{i}{{stroke:{c};stroke-width:2;fill:none}}")
-        return "\n".join(rules)
-    return (f"text{{font-family:{FONT}}}\n" + block(LIGHT) +
-            "\n@media (prefers-color-scheme: dark) {\n" + block(DARK) + "\n}")
+def css(theme):
+    """One theme's rules: no media query, since each file is drawn for one theme."""
+    p = palette(theme)
+    rules = [
+        f"text{{font-family:{FONT}}}",
+        f".bg{{fill:{p['bg']}}}", f".card{{fill:{p['card']};stroke:{p['line']};stroke-width:1}}",
+        f".band{{fill:{p['band']}}}", f".rule{{stroke:{p['line']};stroke-width:1}}",
+        f".t1{{fill:{p['t1']}}}", f".t2{{fill:{p['t2']}}}", f".t3{{fill:{p['t3']}}}",
+        f".sd{{fill:{p['done']};stroke:{p['done']}}}",
+        f".sp{{fill:{p['progress']};stroke:{p['progress']}}}",
+        f".spo{{fill:{p['surface']};stroke:{p['progress']};stroke-width:1.5}}",
+        f".sno{{fill:{p['surface']};stroke:{p['notstarted']};stroke-width:1.5}}",
+        f".edge{{fill:none;stroke:{p['edge']};stroke-width:1.3}}",
+        f".choice{{fill:none;stroke:{p['choice']};stroke-width:1.5;stroke-dasharray:5 3}}",
+        f".ah{{fill:{p['edge']}}}", f".ahc{{fill:{p['choice']}}}",
+        f".ms{{fill:{p['t1']}}}",
+    ]
+    for i, c in enumerate(p["groups"]):
+        rules.append(f".g{i}{{fill:{c}}}")
+        rules.append(f".gs{i}{{stroke:{c};stroke-width:2;fill:none}}")
+    return "\n".join(rules)
 
 
 # ---------------------------------------------------------------- text metrics
@@ -186,13 +197,14 @@ class Canvas:
         self.texts.append({"box": (x0, y0, x1, y1), "s": f"[{label}]", "inside": None})
 
     def status_mark(self, cx, cy, status, r=5):
+        """The status in its colour and its shape: filled disc, half disc in a ring, ring."""
         if status == "done":
-            self.add(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r}" class="st"/>')
+            self.add(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r}" class="sd"/>')
         elif status == "in progress":
-            self.add(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r}" class="sto"/>')
-            self.add(f'<path d="M{cx:.1f},{cy - r:.1f} A{r},{r} 0 0 0 {cx:.1f},{cy + r:.1f} Z" class="st"/>')
+            self.add(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r - 0.75}" class="spo"/>')
+            self.add(f'<path d="M{cx:.1f},{cy - r:.1f} A{r},{r} 0 0 1 {cx:.1f},{cy + r:.1f} Z" class="sp"/>')
         else:
-            self.add(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r}" class="sto"/>')
+            self.add(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r - 0.75}" class="sno"/>')
         self.glyph(cx - r - 1, cy - r - 1, cx + r + 1, cy + r + 1, status)
 
     def check(self):
@@ -217,7 +229,7 @@ class Canvas:
         if errs:
             raise LayoutError(f"{self.name}:\n  " + "\n  ".join(errs))
 
-    def svg(self):
+    def svg(self, theme):
         h = round(self.h)
         defs = ('<defs>'
                 '<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" '
@@ -230,7 +242,7 @@ class Canvas:
             f'viewBox="0 0 {self.w} {h}" role="img" aria-labelledby="title desc">',
             f'<title id="title">{escape(self.title)}</title>',
             f'<desc id="desc">{escape(self.desc)}</desc>',
-            f"<style>\n{css()}\n</style>", defs,
+            f"<style>\n{css(theme)}\n</style>", defs,
             f'<rect x="0" y="0" width="{self.w}" height="{h}" class="bg"/>',
             *self.back, *self.front, "</svg>", ""])
 
@@ -574,8 +586,9 @@ def status_row(cv, x, y, c, size=12.5, inside=None):
 
 def overview(d, leaves, owner, W=900):
     M = 24
-    cv = Canvas("overview.svg", W, "Roadmap overview",
-                "The four groups of work, with their status, and the five milestones.")
+    cv = Canvas("overview", W, "Roadmap overview",
+                f"The {count_words(len(d['groups']))} groups of work, with their status, and the "
+                f"{count_words(len(d['milestones']))} milestones.")
     y = 42
     cv.text(M, y, "Roadmap", 24, bold=True)
     y = cv.para(M, y + 26, "Four groups of work run side by side. Each is split into subgroups and "
@@ -680,7 +693,7 @@ def lines_height(lines):
 
 def group_chart(d, leaves, gi, g, W=900):
     M, gap, ncol = 24, 12, 3
-    cv = Canvas(f"group-{g['id']}.svg", W, f"Group {gi + 1}: {g['name']}",
+    cv = Canvas(f"group-{g['id']}", W, f"Group {gi + 1}: {g['name']}",
                 f"The subgroups and tasks of the group {g['name']}, with status, size, "
                 "hard dependencies and placements by choice.")
     y = 30
@@ -852,7 +865,7 @@ def deps_routed(d, leaves, owner, colw, route, right_last):
             x += colw
     W = round(x + M)
 
-    cv = Canvas("deps.svg", W, "Roadmap: dependency view",
+    cv = Canvas("deps", W, "Roadmap: dependency view",
                 "Every task of the roadmap in its group's column, at the level of its longest chain of "
                 "hard dependencies; solid arrows are hard dependencies (gates), dashed arrows are "
                 "placements by choice.")
@@ -937,11 +950,37 @@ def dedupe(pts):
 
 # ---------------------------------------------------------------- main
 
-def svg_text(cv):
+def svg_text(cv, theme):
     cv.check()
-    s = cv.svg()
+    s = cv.svg(theme)
     xml.dom.minidom.parseString(s.encode("utf-8"))
     return s
+
+
+WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight"}
+
+
+def count_words(n):
+    return WORDS.get(n, str(n))
+
+
+def overview_alt(d):
+    """The overview chart's alternative text, from the data."""
+    return (f"Roadmap overview: {count_words(len(d['groups']))} groups of work "
+            f"({'; '.join(g['name'] for g in d['groups'])}) and {count_words(len(d['milestones']))} milestones "
+            f"({'; '.join(m['name'] for m in d['milestones'])})")
+
+
+def picture(name, alt, prefix):
+    """The <picture> pair of a chart: GitHub shows the file matching its theme."""
+    a = escape(alt, {'"': "&quot;"})
+    return "\n".join(["<picture>",
+                      f'  <source media="(prefers-color-scheme: dark)" srcset="{prefix}{name}-dark.svg">',
+                      f'  <img alt="{a}" src="{prefix}{name}-light.svg">',
+                      "</picture>"])
+
+
+DEPS_ALT = "Dependency view: every task, the hard dependencies between them, and the placements by choice"
 
 
 def names(leaves, ids):
@@ -1032,7 +1071,8 @@ def md_tables(d, leaves, owner):
     out = []
     for gi, g in enumerate(d["groups"]):
         out += [f"### {gi + 1}. {g['name']}", "", g["description"], "",
-                f"![Group {gi + 1}, {g['name']}: its subgroups and tasks](roadmap/group-{g['id']}.svg)", ""]
+                picture(f"group-{g['id']}", f"Group {gi + 1}, {g['name']}: its subgroups and tasks", "roadmap/"),
+                ""]
         for sg in g["subgroups"]:
             out += [f"#### {sg['name']}", "",
                     "| Task | Status | Size | Needs | Helped by | Order |", "|---|---|---|---|---|---|"]
@@ -1095,17 +1135,9 @@ def md_established(d):
 
 
 def md_readme(d, leaves, owner):
-    out = [f"![{d['meta']['overview_alt']}](docs/roadmap/overview.svg)", "", d["meta"]["readme_intro"], ""]
-    lists = md_lists(d, leaves, owner).split("\n")
-    for gi, g in enumerate(d["groups"]):
-        start = lists.index(f"<!-- group {gi + 1}: {g['name']} -->") + 1
-        end = lists.index("", start)
-        out += ["<details>",
-                f"<summary><b>{gi + 1}. {g['name']}</b>: {g['tagline']} "
-                f"({status_counts(counts(all_leaves(g)))})</summary>", "",
-                f"![Group {gi + 1}, {g['name']}: its subgroups and tasks](docs/roadmap/group-{g['id']}.svg)", ""]
-        out += lists[start:end] + ["", "</details>", ""]
-    return "\n".join(out).rstrip("\n")
+    """The README's region: the overview chart and a pointer to the plan. Its tasks and their status are
+    in docs/ROADMAP.md, so the README changes when the groups or the milestones do, not with each task."""
+    return "\n".join([picture("overview", overview_alt(d), "docs/roadmap/"), "", d["meta"]["readme_intro"]])
 
 
 def splice(text, name, body, path):
@@ -1118,15 +1150,18 @@ def splice(text, name, body, path):
 def outputs(d, leaves, owner):
     """Every generated file, as {path: content}."""
     try:
-        charts = [overview(d, leaves, owner)]
-        charts += [group_chart(d, leaves, gi, g) for gi, g in enumerate(d["groups"])]
-        charts.append(deps_chart(d, leaves, owner))
-        files = {os.path.join(OUTDIR, cv.name): svg_text(cv) for cv in charts}
+        drawn = [overview(d, leaves, owner)]
+        drawn += [group_chart(d, leaves, gi, g) for gi, g in enumerate(d["groups"])]
+        drawn.append(deps_chart(d, leaves, owner))
+        files = {os.path.join(OUTDIR, f"{cv.name}-{theme}.svg"): svg_text(cv, theme)
+                 for cv in drawn for theme in charts.THEMES}
     except LayoutError as e:
         raise SystemExit(f"layout check failed: {e}")
     files[README] = splice(read(README), "roadmap", md_readme(d, leaves, owner), README)
     s = read(ROADMAP)
-    for name, body in (("milestones", md_milestones(d)),
+    for name, body in (("overviewchart", picture("overview", overview_alt(d), "roadmap/")),
+                       ("depschart", picture("deps", DEPS_ALT, "roadmap/")),
+                       ("milestones", md_milestones(d)),
                        ("plan", md_tables(d, leaves, owner)), ("now", md_now(d, leaves)),
                        ("choice", md_choice(d, leaves)), ("moves", md_moves(d, leaves)),
                        ("established", md_established(d)), ("sources", md_sources(d)),
@@ -1137,7 +1172,13 @@ def outputs(d, leaves, owner):
 
 
 def main():
+    logging.basicConfig(level=logging.INFO, stream=sys.stderr, datefmt="%Y-%m-%dT%H:%M:%S%z",
+                        format="%(asctime)s %(levelname)s roadmap_chart.py: %(message)s")
+    log = logging.getLogger("roadmap_chart")
     args = sys.argv[1:]
+    if args == ["--version"]:
+        print(f"roadmap_chart.py {VERSION} (released {RELEASED})")
+        return
     d, leaves, owner = load()
     if args in (["--lists"], ["--tables"]):
         print(md_lists(d, leaves, owner) if args[0] == "--lists" else md_tables(d, leaves, owner))
@@ -1153,18 +1194,18 @@ def main():
         extra = [os.path.join(OUTDIR, f) for f in sorted(os.listdir(OUTDIR))
                  if f.endswith(".svg") and os.path.join(OUTDIR, f) not in files]
         for p in stale:
-            print(f"out of date: {os.path.relpath(p, ROOT)}")
+            log.error(f"out of date: {os.path.relpath(p, ROOT)}")
         for p in extra:
-            print(f"not generated from the data: {os.path.relpath(p, ROOT)}")
+            log.error(f"not generated from the data: {os.path.relpath(p, ROOT)}")
         if stale or extra:
             raise SystemExit("run python3 scripts/roadmap_chart.py to regenerate")
-        print(f"up to date: {len(files)} files")
+        log.info(f"up to date: {len(files)} files")
         return
     os.makedirs(OUTDIR, exist_ok=True)
     for p, s in files.items():
         with open(p, "w", encoding="utf-8") as f:
             f.write(s)
-        print(f"wrote {os.path.relpath(p, ROOT)}")
+        log.info(f"wrote {os.path.relpath(p, ROOT)}")
 
 
 if __name__ == "__main__":

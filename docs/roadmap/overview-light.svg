@@ -1,54 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="1002" viewBox="0 0 900 1002" role="img" aria-labelledby="title desc">
 <title id="title">Roadmap overview</title>
-<desc id="desc">The four groups of work, with their status, and the five milestones.</desc>
+<desc id="desc">The four groups of work, with their status, and the six milestones.</desc>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif}
-.bg{fill:#fcfcfb}
-.card{fill:#ffffff;stroke:#d6d5cf;stroke-width:1}
-.band{fill:#f3f3f0}
-.rule{stroke:#d6d5cf;stroke-width:1}
-.t1{fill:#0b0b0b}
-.t2{fill:#52514e}
-.t3{fill:#62615c}
-.st{fill:#52514e;stroke:#52514e}
-.sto{fill:none;stroke:#52514e;stroke-width:1.5}
-.edge{fill:none;stroke:#55544f;stroke-width:1.3}
-.choice{fill:none;stroke:#8a5a00;stroke-width:1.5;stroke-dasharray:5 3}
-.ah{fill:#55544f}
-.ahc{fill:#8a5a00}
-.ms{fill:#0b0b0b}
-.g0{fill:#2a78d6}
-.gs0{stroke:#2a78d6;stroke-width:2;fill:none}
-.g1{fill:#eb6834}
-.gs1{stroke:#eb6834;stroke-width:2;fill:none}
-.g2{fill:#1baf7a}
-.gs2{stroke:#1baf7a;stroke-width:2;fill:none}
-.g3{fill:#eda100}
-.gs3{stroke:#eda100;stroke-width:2;fill:none}
-@media (prefers-color-scheme: dark) {
-.bg{fill:#1a1a19}
-.card{fill:#232322;stroke:#45443f;stroke-width:1}
-.band{fill:#2b2b29}
-.rule{stroke:#45443f;stroke-width:1}
-.t1{fill:#ffffff}
-.t2{fill:#c3c2b7}
-.t3{fill:#b0afa5}
-.st{fill:#c3c2b7;stroke:#c3c2b7}
-.sto{fill:none;stroke:#c3c2b7;stroke-width:1.5}
-.edge{fill:none;stroke:#b8b7ad;stroke-width:1.3}
-.choice{fill:none;stroke:#e3b04b;stroke-width:1.5;stroke-dasharray:5 3}
-.ah{fill:#b8b7ad}
-.ahc{fill:#e3b04b}
-.ms{fill:#ffffff}
-.g0{fill:#3987e5}
-.gs0{stroke:#3987e5;stroke-width:2;fill:none}
-.g1{fill:#d95926}
-.gs1{stroke:#d95926;stroke-width:2;fill:none}
-.g2{fill:#199e70}
-.gs2{stroke:#199e70;stroke-width:2;fill:none}
-.g3{fill:#c98500}
-.gs3{stroke:#c98500;stroke-width:2;fill:none}
-}
+.bg{fill:#ffffff}
+.card{fill:#ffffff;stroke:#d1d9e0;stroke-width:1}
+.band{fill:#f6f8fa}
+.rule{stroke:#d1d9e0;stroke-width:1}
+.t1{fill:#1f2328}
+.t2{fill:#59636e}
+.t3{fill:#59636e}
+.sd{fill:#008a17;stroke:#008a17}
+.sp{fill:#257de0;stroke:#257de0}
+.spo{fill:#ffffff;stroke:#257de0;stroke-width:1.5}
+.sno{fill:#ffffff;stroke:#9c9c9c;stroke-width:1.5}
+.edge{fill:none;stroke:#59636e;stroke-width:1.3}
+.choice{fill:none;stroke:#59636e;stroke-width:1.5;stroke-dasharray:5 3}
+.ah{fill:#59636e}
+.ahc{fill:#59636e}
+.ms{fill:#1f2328}
+.g0{fill:#6a4ce2}
+.gs0{stroke:#6a4ce2;stroke-width:2;fill:none}
+.g1{fill:#f47230}
+.gs1{stroke:#f47230;stroke-width:2;fill:none}
+.g2{fill:#f2a600}
+.gs2{stroke:#f2a600;stroke-width:2;fill:none}
+.g3{fill:#ee7fac}
+.gs3{stroke:#ee7fac;stroke-width:2;fill:none}
 </style>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker><marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahc"/></marker></defs>
 <rect x="0" y="0" width="900" height="1002" class="bg"/>
@@ -72,12 +50,12 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="44.0" y="245.5" font-size="13" class="t1">Vol I (1910) · PM's claims about its own</text>
 <text x="44.0" y="262.7" font-size="13" class="t1">system · Vol II (1912) · Vol III (1913) · 1925</text>
 <text x="44.0" y="279.9" font-size="13" class="t1">second edition</text>
-<circle cx="49.0" cy="305.9" r="5" class="st"/>
+<circle cx="49.0" cy="305.9" r="5" class="sd"/>
 <text x="58.0" y="310.0" font-size="12.5" class="t2">5 done</text>
-<circle cx="125.5" cy="305.9" r="5" class="sto"/>
-<path d="M125.5,300.9 A5,5 0 0 0 125.5,310.9 Z" class="st"/>
+<circle cx="125.5" cy="305.9" r="4.25" class="spo"/>
+<path d="M125.5,300.9 A5,5 0 0 1 125.5,310.9 Z" class="sp"/>
 <text x="134.5" y="310.0" font-size="12.5" class="t2">12 in progress</text>
-<circle cx="264.0" cy="305.9" r="5" class="sto"/>
+<circle cx="264.0" cy="305.9" r="4.25" class="sno"/>
 <text x="273.0" y="310.0" font-size="12.5" class="t2">20 not started</text>
 <text x="478.0" y="139.8" font-size="18" font-weight="700" class="t1">2  Checking underneath</text>
 <text x="478.0" y="163.8" font-size="13.5" class="t2">One source, many checkers: the same</text>
@@ -88,12 +66,12 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="478.0" y="263.4" font-size="13" class="t1">Independent Lean kernels · Metamath and Rocq ·</text>
 <text x="478.0" y="280.5" font-size="13" class="t1">set.mm and ZFC · Lean's own kernel · Lean and</text>
 <text x="478.0" y="297.7" font-size="13" class="t1">ZFC: relative consistency</text>
-<circle cx="483.0" cy="323.7" r="5" class="st"/>
+<circle cx="483.0" cy="323.7" r="5" class="sd"/>
 <text x="492.0" y="327.8" font-size="12.5" class="t2">2 done</text>
-<circle cx="559.5" cy="323.7" r="5" class="sto"/>
-<path d="M559.5,318.7 A5,5 0 0 0 559.5,328.7 Z" class="st"/>
+<circle cx="559.5" cy="323.7" r="4.25" class="spo"/>
+<path d="M559.5,318.7 A5,5 0 0 1 559.5,328.7 Z" class="sp"/>
 <text x="568.5" y="327.8" font-size="12.5" class="t2">0 in progress</text>
-<circle cx="690.2" cy="323.7" r="5" class="sto"/>
+<circle cx="690.2" cy="323.7" r="4.25" class="sno"/>
 <text x="699.2" y="327.8" font-size="12.5" class="t2">21 not started</text>
 <text x="44.0" y="391.8" font-size="18" font-weight="700" class="t1">3  Comparing across</text>
 <text x="44.0" y="415.8" font-size="13.5" class="t2">The same statements compared with other</text>
@@ -104,12 +82,12 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="44.0" y="515.3" font-size="13" class="t1">Other readings of PM · Mainstream mathematics</text>
 <text x="44.0" y="532.5" font-size="13" class="t1">(Mathlib), in a separate package · The printed</text>
 <text x="44.0" y="549.6" font-size="13" class="t1">text · Formalization platforms</text>
-<circle cx="49.0" cy="575.6" r="5" class="st"/>
+<circle cx="49.0" cy="575.6" r="5" class="sd"/>
 <text x="58.0" y="579.8" font-size="12.5" class="t2">1 done</text>
-<circle cx="125.5" cy="575.6" r="5" class="sto"/>
-<path d="M125.5,570.6 A5,5 0 0 0 125.5,580.6 Z" class="st"/>
+<circle cx="125.5" cy="575.6" r="4.25" class="spo"/>
+<path d="M125.5,570.6 A5,5 0 0 1 125.5,580.6 Z" class="sp"/>
 <text x="134.5" y="579.8" font-size="12.5" class="t2">5 in progress</text>
-<circle cx="256.2" cy="575.6" r="5" class="sto"/>
+<circle cx="256.2" cy="575.6" r="4.25" class="sno"/>
 <text x="265.2" y="579.8" font-size="12.5" class="t2">4 not started</text>
 <text x="478.0" y="391.8" font-size="18" font-weight="700" class="t1">4  Results about PM</text>
 <text x="478.0" y="415.8" font-size="13.5" class="t2">Metatheorems about the formalized system:</text>
@@ -117,12 +95,12 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="478.0" y="451.4" font-size="13.5" class="t2">WKL₀ and decision procedures.</text>
 <text x="478.0" y="479.7" font-size="13" class="t1">Finite syntax and adequacy · Incompleteness ·</text>
 <text x="478.0" y="496.8" font-size="13" class="t1">Finitist audit · WKL₀ · Decision procedures</text>
-<circle cx="483.0" cy="522.8" r="5" class="st"/>
+<circle cx="483.0" cy="522.8" r="5" class="sd"/>
 <text x="492.0" y="527.0" font-size="12.5" class="t2">0 done</text>
-<circle cx="559.5" cy="522.8" r="5" class="sto"/>
-<path d="M559.5,517.8 A5,5 0 0 0 559.5,527.8 Z" class="st"/>
+<circle cx="559.5" cy="522.8" r="4.25" class="spo"/>
+<path d="M559.5,517.8 A5,5 0 0 1 559.5,527.8 Z" class="sp"/>
 <text x="568.5" y="527.0" font-size="12.5" class="t2">1 in progress</text>
-<circle cx="690.2" cy="522.8" r="5" class="sto"/>
+<circle cx="690.2" cy="522.8" r="4.25" class="sno"/>
 <text x="699.2" y="527.0" font-size="12.5" class="t2">17 not started</text>
 <text x="24.0" y="631.8" font-size="18" font-weight="700" class="t1">Milestones</text>
 <text x="24.0" y="653.8" font-size="13" class="t2">Each is named by what is true when it is reached. They are not walls between phases: the gates are</text>

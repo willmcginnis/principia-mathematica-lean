@@ -1,19 +1,30 @@
 #!/usr/bin/env python3
-"""Check written SVG files independently of the code that drew them.
+"""Check written SVG charts independently of the code that drew them.
 
     python3 check_svg.py FILE.svg ...
 
-For each file: well-formed XML; a prefers-color-scheme: dark block; no
-scripts, foreign objects or external references; every <text> inside the
-image; and no two <text> elements overlapping, using a uniform, generous
-width estimate (0.62 em per character, 0.68 em in bold; 1.0 em for wide
-symbols) that is deliberately different from the drawing code's.
+Every chart is a pair, NAME-light.svg and NAME-dark.svg, one for each of GitHub's themes. For each file:
+well-formed XML; its name ends in -light.svg or -dark.svg, and the other file of the pair exists; no media
+query (a file is drawn for one theme, and a <picture> element chooses between them); a background that is
+light in the light file and dark in the dark one; no scripts, foreign objects, images or external
+references; every <text> inside the image; and no two <text> elements overlapping, using a uniform,
+generous width estimate (0.62 em per character, 0.68 em in bold; 1.0 em for wide symbols) that is
+deliberately different from the drawing code's. For each pair: the same size and the same texts at the
+same places, so that the two files differ only in their colours.
+
+Exit codes: 0 every file passes · 1 a file fails · 2 usage.
 """
 
+import os
+import re
 import sys
 import xml.dom.minidom
 
+VERSION = "2.0.0"
+RELEASED = "2026-11-29"
+
 WIDE = set("✱⟷⊢≡—→")
+THEMES = ("light", "dark")
 
 
 def width(s, size, bold):
@@ -21,31 +32,74 @@ def width(s, size, bold):
     return sum(1.0 if c in WIDE else em for c in s) * size
 
 
+def luminance(colour):
+    channels = [int(colour[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    linear = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+    return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+
+
+def background(doc, raw, W, H):
+    """The fill of the first rectangle covering the whole image, from its attribute or its class."""
+    for r in doc.getElementsByTagName("rect"):
+        if (float(r.getAttribute("x") or 0), float(r.getAttribute("y") or 0)) != (0, 0):
+            continue
+        if (float(r.getAttribute("width") or 0), float(r.getAttribute("height") or 0)) != (W, H):
+            continue
+        fill = r.getAttribute("fill")
+        if not fill and r.getAttribute("class"):
+            m = re.search(r"\.%s\{fill:(#[0-9a-fA-F]{6})" % re.escape(r.getAttribute("class")), raw)
+            fill = m.group(1) if m else ""
+        return fill if re.fullmatch(r"#[0-9a-fA-F]{6}", fill or "") else None
+    return None
+
+
+def texts(doc):
+    out = []
+    for t in doc.getElementsByTagName("text"):
+        s = "".join(n.data for n in t.childNodes if n.nodeType == n.TEXT_NODE)
+        out.append((s, t.getAttribute("x"), t.getAttribute("y"), t.getAttribute("font-size"),
+                    t.getAttribute("font-weight"), t.getAttribute("text-anchor")))
+    return out
+
+
 def check(path):
-    errs = []
+    """(errors, number of texts, size, texts) for one file."""
     with open(path, encoding="utf-8") as f:
         raw = f.read()
     try:
         doc = xml.dom.minidom.parseString(raw.encode("utf-8"))
     except Exception as e:  # noqa: BLE001 - report any parse failure
-        return [f"not well-formed XML: {e}"]
+        return [f"not well-formed XML: {e}"], 0, None, []
+    errs = []
     root = doc.documentElement
-    if "prefers-color-scheme: dark" not in raw:
-        errs.append("no dark-mode block")
+    name = os.path.basename(path)
+    theme = next((t for t in THEMES if name.endswith(f"-{t}.svg")), None)
+    if theme is None:
+        errs.append("the name does not end in -light.svg or -dark.svg")
+    else:
+        other = path[:-len(f"-{theme}.svg")] + f"-{'dark' if theme == 'light' else 'light'}.svg"
+        if not os.path.exists(other):
+            errs.append(f"the other file of the pair is missing: {os.path.basename(other)}")
+    if "@media" in raw or "prefers-color-scheme" in raw:
+        errs.append("a media query: each file is drawn for one theme")
     for bad in ("script", "foreignObject", "image"):
         if doc.getElementsByTagName(bad):
             errs.append(f"contains <{bad}>")
     if "href=\"http" in raw or "url(http" in raw:
         errs.append("external reference")
     W, H = float(root.getAttribute("width")), float(root.getAttribute("height"))
+    bg = background(doc, raw, W, H)
+    if bg is None:
+        errs.append("no background rectangle covering the image")
+    elif theme == "light" and luminance(bg) < 0.8:
+        errs.append(f"background {bg} is not light")
+    elif theme == "dark" and luminance(bg) > 0.05:
+        errs.append(f"background {bg} is not dark")
     boxes = []
-    for t in doc.getElementsByTagName("text"):
-        s = "".join(n.data for n in t.childNodes if n.nodeType == n.TEXT_NODE)
-        x, y = float(t.getAttribute("x")), float(t.getAttribute("y"))
-        size = float(t.getAttribute("font-size"))
-        bold = t.getAttribute("font-weight") in ("bold", "700")
-        w = width(s, size, bold)
-        anchor = t.getAttribute("text-anchor") or "start"
+    for s, x, y, size, weight, anchor in texts(doc):
+        x, y, size = float(x), float(y), float(size)
+        w = width(s, size, weight in ("bold", "700"))
+        anchor = anchor or "start"
         x0 = x if anchor == "start" else (x - w / 2 if anchor == "middle" else x - w)
         b = (x0, y - 0.78 * size, x0 + w, y + 0.22 * size, s)
         if b[0] < 0 or b[1] < 0 or b[2] > W or b[3] > H:
@@ -58,26 +112,38 @@ def check(path):
                 break
             if a[1] < b[3] and b[1] < a[3]:
                 errs.append(f"overlap: {a[4]!r} / {b[4]!r}")
-    return errs, len(boxes), (W, H)
+    return errs, len(boxes), (W, H), texts(doc)
 
 
 def main():
+    args = sys.argv[1:]
+    if args == ["--version"]:
+        print(f"check_svg.py {VERSION} (released {RELEASED})")
+        return 0
+    if not args:
+        print(__doc__, file=sys.stderr)
+        return 2
     bad = 0
-    for path in sys.argv[1:]:
-        res = check(path)
-        if isinstance(res, list):
-            errs, n, size = res, 0, None
-        else:
-            errs, n, size = res
+    results = {path: check(path) for path in args}
+    for path, (errs, n, size, txt) in results.items():
+        if path.endswith("-light.svg"):
+            dark = path[:-len("-light.svg")] + "-dark.svg"
+            if os.path.exists(dark):
+                _, _, dsize, dtxt = results.get(dark) or check(dark)
+                if dsize != size:
+                    errs.append(f"the dark file is {dsize}, the light one {size}")
+                if dtxt != txt:
+                    errs.append("the dark file's texts differ from the light file's (wording or place)")
         if errs:
             bad += 1
             print(f"FAIL {path}")
             for e in errs:
                 print(f"  {e}")
         else:
-            print(f"ok   {path}: {size[0]:.0f}x{size[1]:.0f}, {n} texts, well-formed, dark mode, no overlaps")
-    sys.exit(1 if bad else 0)
+            print(f"ok   {path}: {size[0]:.0f}x{size[1]:.0f}, {n} texts, well-formed, one theme of a pair, "
+                  "no overlaps")
+    return 1 if bad else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
