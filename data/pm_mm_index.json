@@ -1,11 +1,11 @@
 {
  "tool": "scripts/pm_mm/pm_mm.py 0.1.0 (2026-11-29); ExportDerivations.lean 0.1.0",
  "lean": "4.34.1",
- "source_digest": "182132168563c7e35c0467d24cfa6012ba753008c3213f69a14889c5e7ec1ea6",
+ "source_digest": "840f20f921dab1ed26f799a1f6b21a588feb3b3c6e7fe4c0b6eaa9f07bb03d3f",
  "subject": {
   "file": "data/pm_mm_roots.txt",
-  "count": 10,
-  "exported": 8,
+  "count": 195,
+  "exported": 193,
   "not_exported": [
    {
     "lean": "PM.Pf.dist",
@@ -385,7 +385,7 @@
    "module": "PM.Replay",
    "file": "PM/Replay.lean",
    "line": 22,
-   "in_subject": false,
+   "in_subject": true,
    "lean_binders": [
     [
      "F",
@@ -439,7 +439,7 @@
    "module": "PM.Replay",
    "file": "PM/Replay.lean",
    "line": 26,
-   "in_subject": false,
+   "in_subject": true,
    "lean_binders": [
     [
      "F",
@@ -497,7 +497,7 @@
    "module": "PM.Replay",
    "file": "PM/Replay.lean",
    "line": 30,
-   "in_subject": false,
+   "in_subject": true,
    "lean_binders": [
     [
      "F",
@@ -555,7 +555,7 @@
    "module": "PM.Replay",
    "file": "PM/Replay.lean",
    "line": 34,
-   "in_subject": false,
+   "in_subject": true,
    "lean_binders": [
     [
      "F",
@@ -617,7 +617,7 @@
    "module": "PM.Replay",
    "file": "PM/Replay.lean",
    "line": 38,
-   "in_subject": false,
+   "in_subject": true,
    "lean_binders": [
     [
      "F",
@@ -700,7 +700,7 @@
    "module": "PM.Replay",
    "file": "PM/Replay.lean",
    "line": 56,
-   "in_subject": false,
+   "in_subject": true,
    "lean_binders": [
     [
      "F",
@@ -750,7 +750,7 @@
    "module": "PM.Replay",
    "file": "PM/Replay.lean",
    "line": 60,
-   "in_subject": false,
+   "in_subject": true,
    "lean_binders": [
     [
      "F",
@@ -804,7 +804,7 @@
    "module": "PM.Replay",
    "file": "PM/Replay.lean",
    "line": 64,
-   "in_subject": false,
+   "in_subject": true,
    "lean_binders": [
     [
      "F",
@@ -856,7 +856,7 @@
    "module": "PM.Replay",
    "file": "PM/Replay.lean",
    "line": 68,
-   "in_subject": false,
+   "in_subject": true,
    "lean_binders": [
     [
      "F",
@@ -906,7 +906,7 @@
    "module": "PM.Replay",
    "file": "PM/Replay.lean",
    "line": 72,
-   "in_subject": false,
+   "in_subject": true,
    "lean_binders": [
     [
      "F",
@@ -1014,6 +1014,69 @@
    }
   },
   {
+   "label": "t2_16",
+   "lean": "PM.t2_16",
+   "pm": "*2.16",
+   "pm_page": 107,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_16_transp",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 80,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p -> q ) -> ( -. q -> -. p ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-imp",
+    "t2_03",
+    "t2_05",
+    "t2_06",
+    "t2_12"
+   ],
+   "proof_letters": 438,
+   "doc": "*2.16 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
    "label": "t2_17",
    "lean": "PM.t2_17",
    "pm": "*2.17",
@@ -1023,7 +1086,7 @@
    "module": "PM.Replay",
    "file": "PM/Replay.lean",
    "line": 84,
-   "in_subject": false,
+   "in_subject": true,
    "lean_binders": [
     [
      "F",
@@ -1077,6 +1140,408 @@
    }
   },
   {
+   "label": "t2_18",
+   "lean": "PM.t2_18",
+   "pm": "*2.18",
+   "pm_page": 108,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_18",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 88,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( -. p -> p ) -> p )",
+   "definitional_steps": 9,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-imp",
+    "t2_01",
+    "t2_05",
+    "t2_12",
+    "t2_14"
+   ],
+   "proof_letters": 2103,
+   "doc": "*2.18 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t2_2",
+   "lean": "PM.t2_2",
+   "pm": "*2.2",
+   "pm_page": 108,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_2",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 92,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( p -> ( p \\/ q ) )",
+   "definitional_steps": 4,
+   "casts": 0,
+   "cites": [
+    "ax-add",
+    "ax-mp",
+    "ax-perm",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-imp",
+    "t2_06"
+   ],
+   "proof_letters": 382,
+   "doc": "*2.2 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t2_21",
+   "lean": "PM.t2_21",
+   "pm": "*2.21",
+   "pm_page": 108,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_21",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 96,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( -. p -> ( p -> q ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "cv-mp",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-imp",
+    "t2_2"
+   ],
+   "proof_letters": 64,
+   "doc": "*2.21 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t2_24",
+   "lean": "PM.t2_24",
+   "pm": "*2.24",
+   "pm_page": 108,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_24",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 100,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( p -> ( -. p -> q ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "t2_04",
+    "t2_21"
+   ],
+   "proof_letters": 34,
+   "doc": "*2.24 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t2_25",
+   "lean": "PM.t2_25",
+   "pm": "*2.25",
+   "pm_page": 109,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_25",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 104,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( p \\/ ( ( p \\/ q ) -> q ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "ax-assoc",
+    "ax-mp",
+    "cv-mp",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-imp",
+    "t2_1"
+   ],
+   "proof_letters": 117,
+   "doc": "*2.25 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t2_26",
+   "lean": "PM.t2_26",
+   "pm": "*2.26",
+   "pm_page": 109,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_26",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 108,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( -. p \\/ ( ( p -> q ) -> q ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-imp",
+    "t2_25"
+   ],
+   "proof_letters": 82,
+   "doc": "*2.26 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t2_27",
+   "lean": "PM.t2_27",
+   "pm": "*2.27",
+   "pm_page": 109,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_27",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 112,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( p -> ( ( p -> q ) -> q ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "cv-mp",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-imp",
+    "t2_26"
+   ],
+   "proof_letters": 30,
+   "doc": "*2.27 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
    "label": "t2_3",
    "lean": "PM.t2_3",
    "pm": "*2.3",
@@ -1086,7 +1551,7 @@
    "module": "PM.Replay",
    "file": "PM/Replay.lean",
    "line": 116,
-   "in_subject": false,
+   "in_subject": true,
    "lean_binders": [
     [
      "F",
@@ -1132,7 +1597,7 @@
    "module": "PM.Replay",
    "file": "PM/Replay.lean",
    "line": 120,
-   "in_subject": false,
+   "in_subject": true,
    "lean_binders": [
     [
      "F",
@@ -1198,7 +1663,7 @@
    "module": "PM.Replay",
    "file": "PM/Replay.lean",
    "line": 124,
-   "in_subject": false,
+   "in_subject": true,
    "lean_binders": [
     [
      "F",
@@ -1247,6 +1712,132 @@
    }
   },
   {
+   "label": "t2_36",
+   "lean": "PM.t2_36",
+   "pm": "*2.36",
+   "pm_page": 110,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_36",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 136,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( q -> r ) -> ( ( p \\/ q ) -> ( r \\/ p ) ) )",
+   "definitional_steps": 3,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "ax-perm",
+    "ax-sum",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-imp"
+   ],
+   "proof_letters": 545,
+   "doc": "*2.36 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-mp",
+     "ax-perm",
+     "ax-sum"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t2_37",
+   "lean": "PM.t2_37",
+   "pm": "*2.37",
+   "pm_page": 110,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_37",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 140,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( q -> r ) -> ( ( q \\/ p ) -> ( p \\/ r ) ) )",
+   "definitional_steps": 2,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "ax-perm",
+    "ax-sum",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-imp",
+    "t2_06"
+   ],
+   "proof_letters": 482,
+   "doc": "*2.37 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
    "label": "t2_38",
    "lean": "PM.t2_38",
    "pm": "*2.38",
@@ -1256,7 +1847,7 @@
    "module": "PM.Replay",
    "file": "PM/Replay.lean",
    "line": 145,
-   "in_subject": false,
+   "in_subject": true,
    "lean_binders": [
     [
      "F",
@@ -1305,6 +1896,759 @@
    }
   },
   {
+   "label": "t2_4",
+   "lean": "PM.t2_4",
+   "pm": "*2.4",
+   "pm_page": 111,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_4",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 164,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p \\/ ( p \\/ q ) ) -> ( p \\/ q ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "ax-taut",
+    "t2_05",
+    "t2_31",
+    "t2_38"
+   ],
+   "proof_letters": 48,
+   "doc": "*2.4 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t2_41",
+   "lean": "PM.t2_41",
+   "pm": "*2.41",
+   "pm_page": 111,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_41",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 168,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( q \\/ ( p \\/ q ) ) -> ( p \\/ q ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "ax-assoc",
+    "ax-mp",
+    "ax-sum",
+    "ax-taut",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-imp"
+   ],
+   "proof_letters": 219,
+   "doc": "*2.41 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-assoc",
+     "ax-mp",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t2_42",
+   "lean": "PM.t2_42",
+   "pm": "*2.42",
+   "pm_page": 111,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_42",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 172,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( -. p \\/ ( p -> q ) ) -> ( p -> q ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-imp",
+    "t2_4"
+   ],
+   "proof_letters": 87,
+   "doc": "*2.42 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t2_43",
+   "lean": "PM.t2_43",
+   "pm": "*2.43",
+   "pm_page": 111,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_43",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 176,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p -> ( p -> q ) ) -> ( p -> q ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-imp",
+    "t2_42"
+   ],
+   "proof_letters": 73,
+   "doc": "*2.43 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t2_45",
+   "lean": "PM.t2_45",
+   "pm": "*2.45",
+   "pm_page": 111,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_45",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 180,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( -. ( p \\/ q ) -> -. p )",
+   "definitional_steps": 6,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-imp",
+    "t2_16",
+    "t2_17",
+    "t2_2"
+   ],
+   "proof_letters": 975,
+   "doc": "*2.45 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t2_46",
+   "lean": "PM.t2_46",
+   "pm": "*2.46",
+   "pm_page": 111,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_46",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 184,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( -. ( p \\/ q ) -> -. q )",
+   "definitional_steps": 6,
+   "casts": 0,
+   "cites": [
+    "ax-add",
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-imp",
+    "t2_15",
+    "t2_16",
+    "t2_17"
+   ],
+   "proof_letters": 975,
+   "doc": "*2.46 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t2_47",
+   "lean": "PM.t2_47",
+   "pm": "*2.47",
+   "pm_page": 112,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_47",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 188,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( -. ( p \\/ q ) -> ( -. p \\/ q ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "t2_06",
+    "t2_2",
+    "t2_45"
+   ],
+   "proof_letters": 35,
+   "doc": "*2.47 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t2_48",
+   "lean": "PM.t2_48",
+   "pm": "*2.48",
+   "pm_page": 112,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_48",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 192,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( -. ( p \\/ q ) -> ( p \\/ -. q ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "ax-add",
+    "ax-mp",
+    "t2_06",
+    "t2_46"
+   ],
+   "proof_letters": 35,
+   "doc": "*2.48 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t2_49",
+   "lean": "PM.t2_49",
+   "pm": "*2.49",
+   "pm_page": 112,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_49",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 196,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( -. ( p \\/ q ) -> ( -. p \\/ -. q ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "t2_06",
+    "t2_2",
+    "t2_45"
+   ],
+   "proof_letters": 37,
+   "doc": "*2.49 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t2_5",
+   "lean": "PM.t2_5",
+   "pm": "*2.5",
+   "pm_page": 112,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_5",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 200,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( -. ( p -> q ) -> ( -. p -> q ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-imp",
+    "t2_47"
+   ],
+   "proof_letters": 105,
+   "doc": "*2.5 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t2_51",
+   "lean": "PM.t2_51",
+   "pm": "*2.51",
+   "pm_page": 112,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_51",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 204,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( -. ( p -> q ) -> ( p -> -. q ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-imp",
+    "t2_48"
+   ],
+   "proof_letters": 109,
+   "doc": "*2.51 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t2_52",
+   "lean": "PM.t2_52",
+   "pm": "*2.52",
+   "pm_page": 112,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_52",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 208,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( -. ( p -> q ) -> ( -. p -> -. q ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-imp",
+    "t2_49"
+   ],
+   "proof_letters": 110,
+   "doc": "*2.52 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t2_521",
+   "lean": "PM.t2_521",
+   "pm": "*2.521",
+   "pm_page": 112,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_521",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 212,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( -. ( p -> q ) -> ( q -> p ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "t2_05",
+    "t2_17",
+    "t2_52"
+   ],
+   "proof_letters": 38,
+   "doc": "*2.521 — FAITHFUL. PM: [✱2·52·17] (hint only); the two joined by the tacit Syll (✱2·05).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
    "label": "t2_53",
    "lean": "PM.t2_53",
    "pm": "*2.53",
@@ -1314,7 +2658,7 @@
    "module": "PM.Replay",
    "file": "PM/Replay.lean",
    "line": 220,
-   "in_subject": false,
+   "in_subject": true,
    "lean_binders": [
     [
      "F",
@@ -1365,6 +2709,922 @@
    }
   },
   {
+   "label": "t2_54",
+   "lean": "PM.t2_54",
+   "pm": "*2.54",
+   "pm_page": 112,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_54",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 225,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( -. p -> q ) -> ( p \\/ q ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-imp",
+    "t2_14",
+    "t2_38"
+   ],
+   "proof_letters": 153,
+   "doc": "*2.54 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t2_55",
+   "lean": "PM.t2_55",
+   "pm": "*2.55",
+   "pm_page": 112,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_55",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 229,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( -. p -> ( ( p \\/ q ) -> q ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "t2_04",
+    "t2_53"
+   ],
+   "proof_letters": 23,
+   "doc": "*2.55 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t2_56",
+   "lean": "PM.t2_56",
+   "pm": "*2.56",
+   "pm_page": 112,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_56",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 234,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( -. q -> ( ( p \\/ q ) -> p ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "ax-perm",
+    "t2_05",
+    "t2_06",
+    "t2_55"
+   ],
+   "proof_letters": 50,
+   "doc": "*2.56 — FAITHFUL. PM: [✱2·55 (q, p / p, q) . Perm] (hint only); Perm is applied to the antecedent\nby the tacit Syll (✱2·05, ✱2·06).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t2_6",
+   "lean": "PM.t2_6",
+   "pm": "*2.6",
+   "pm_page": 112,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_6",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 244,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( -. p -> q ) -> ( ( p -> q ) -> q ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "ax-taut",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-imp",
+    "t2_05",
+    "t2_06",
+    "t2_38"
+   ],
+   "proof_letters": 481,
+   "doc": "*2.6 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t2_61",
+   "lean": "PM.t2_61",
+   "pm": "*2.61",
+   "pm_page": 112,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_61",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 248,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p -> q ) -> ( ( -. p -> q ) -> q ) )",
+   "definitional_steps": 2,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-imp",
+    "t2_04",
+    "t2_6"
+   ],
+   "proof_letters": 398,
+   "doc": "*2.61 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t2_62",
+   "lean": "PM.t2_62",
+   "pm": "*2.62",
+   "pm_page": 112,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_62",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 252,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p \\/ q ) -> ( ( p -> q ) -> q ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-imp",
+    "t2_06",
+    "t2_53",
+    "t2_6"
+   ],
+   "proof_letters": 408,
+   "doc": "*2.62 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t2_621",
+   "lean": "PM.t2_621",
+   "pm": "*2.621",
+   "pm_page": 112,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_621",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 256,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p -> q ) -> ( ( p \\/ q ) -> q ) )",
+   "definitional_steps": 2,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-imp",
+    "t2_04",
+    "t2_62"
+   ],
+   "proof_letters": 323,
+   "doc": "*2.621 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t2_63",
+   "lean": "PM.t2_63",
+   "pm": "*2.63",
+   "pm_page": 112,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_63",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 260,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p \\/ q ) -> ( ( -. p \\/ q ) -> q ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-imp",
+    "t2_62"
+   ],
+   "proof_letters": 116,
+   "doc": "*2.63 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t2_67",
+   "lean": "PM.t2_67",
+   "pm": "*2.67",
+   "pm_page": 112,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_67",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 264,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( ( p \\/ q ) -> q ) -> ( p -> q ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-imp",
+    "t2_06",
+    "t2_24",
+    "t2_54"
+   ],
+   "proof_letters": 288,
+   "doc": "*2.67 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t2_68",
+   "lean": "PM.t2_68",
+   "pm": "*2.68",
+   "pm_page": 113,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_68",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 268,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( ( p -> q ) -> q ) -> ( p \\/ q ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-imp",
+    "t2_05",
+    "t2_54",
+    "t2_67"
+   ],
+   "proof_letters": 166,
+   "doc": "*2.68 — FAITHFUL. PM Dem.: ✱2·67 (∼p/p) (1); (1) . ✱2·54 (Syll tacit, ✱2·05).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t2_8",
+   "lean": "PM.t2_8",
+   "pm": "*2.8",
+   "pm_page": 113,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_8",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 275,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ],
+    [
+     "F",
+     "s"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( q \\/ r ) -> ( ( -. r \\/ s ) -> ( q \\/ s ) ) )",
+   "definitional_steps": 4,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "ax-perm",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-imp",
+    "t2_38",
+    "t2_53"
+   ],
+   "proof_letters": 703,
+   "doc": "*2.8 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t2_85",
+   "lean": "PM.t2_85",
+   "pm": "*2.85",
+   "pm_page": 113,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_85",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 279,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( ( p \\/ q ) -> ( p \\/ r ) ) -> ( p \\/ ( q -> r ) ) )",
+   "definitional_steps": 11,
+   "casts": 0,
+   "cites": [
+    "ax-add",
+    "ax-assoc",
+    "ax-mp",
+    "ax-sum",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-imp",
+    "t2_04",
+    "t2_05",
+    "t2_06",
+    "t2_54",
+    "t2_55"
+   ],
+   "proof_letters": 2484,
+   "doc": "*2.85 — REPAIRED (extra: *1.5, *1.6)",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t2_86",
+   "lean": "PM.t2_86",
+   "pm": "*2.86",
+   "pm_page": 113,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_86",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 283,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( ( p -> q ) -> ( p -> r ) ) -> ( p -> ( q -> r ) ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-imp",
+    "t2_85"
+   ],
+   "proof_letters": 181,
+   "doc": "*2.86 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t3_1",
+   "lean": "PM.t3_1",
+   "pm": "*3.1",
+   "pm_page": 116,
+   "kind": "PM proposition",
+   "export_name": "PM.star3_1",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 287,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p /\\ q ) -> -. ( -. p \\/ -. q ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-imp",
+    "t2_08"
+   ],
+   "proof_letters": 73,
+   "doc": "*3.1 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-mp",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t3_11",
+   "lean": "PM.t3_11",
+   "pm": "*3.11",
+   "pm_page": 116,
+   "kind": "PM proposition",
+   "export_name": "PM.star3_11",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 291,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( -. ( -. p \\/ -. q ) -> ( p /\\ q ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "cv-mp",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-imp",
+    "t2_08"
+   ],
+   "proof_letters": 65,
+   "doc": "*3.11 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-mp",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
    "label": "t3_12",
    "lean": "PM.t3_12",
    "pm": "*3.12",
@@ -1374,7 +3634,7 @@
    "module": "PM.Replay",
    "file": "PM/Replay.lean",
    "line": 295,
-   "in_subject": false,
+   "in_subject": true,
    "lean_binders": [
     [
      "F",
@@ -1423,6 +3683,136 @@
    }
   },
   {
+   "label": "t3_13",
+   "lean": "PM.t3_13",
+   "pm": "*3.13",
+   "pm_page": 116,
+   "kind": "PM proposition",
+   "export_name": "PM.star3_13",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 299,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( -. ( p /\\ q ) -> ( -. p \\/ -. q ) )",
+   "definitional_steps": 9,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-imp",
+    "t2_15",
+    "t2_16",
+    "t2_17",
+    "t3_11"
+   ],
+   "proof_letters": 1563,
+   "doc": "*3.13 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t3_14",
+   "lean": "PM.t3_14",
+   "pm": "*3.14",
+   "pm_page": 116,
+   "kind": "PM proposition",
+   "export_name": "PM.star3_14",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 303,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( -. p \\/ -. q ) -> -. ( p /\\ q ) )",
+   "definitional_steps": 9,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-imp",
+    "t2_15",
+    "t2_16",
+    "t2_17",
+    "t3_1"
+   ],
+   "proof_letters": 1566,
+   "doc": "*3.14 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
    "label": "t3_2",
    "lean": "PM.t3_2",
    "pm": "*3.2",
@@ -1432,7 +3822,7 @@
    "module": "PM.Replay",
    "file": "PM/Replay.lean",
    "line": 307,
-   "in_subject": false,
+   "in_subject": true,
    "lean_binders": [
     [
      "F",
@@ -1486,6 +3876,307 @@
    }
   },
   {
+   "label": "t3_21",
+   "lean": "PM.t3_21",
+   "pm": "*3.21",
+   "pm_page": 116,
+   "kind": "PM proposition",
+   "export_name": "PM.star3_21",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 311,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( q -> ( p -> ( p /\\ q ) ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-imp",
+    "t2_04",
+    "t3_2"
+   ],
+   "proof_letters": 301,
+   "doc": "*3.21 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t3_22",
+   "lean": "PM.t3_22",
+   "pm": "*3.22",
+   "pm_page": 116,
+   "kind": "PM proposition",
+   "export_name": "PM.star3_22",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 315,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p /\\ q ) -> ( q /\\ p ) )",
+   "definitional_steps": 11,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "ax-perm",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-imp",
+    "t2_03",
+    "t2_16",
+    "t2_17",
+    "t3_13",
+    "t3_14"
+   ],
+   "proof_letters": 1412,
+   "doc": "*3.22 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t3_24",
+   "lean": "PM.t3_24",
+   "pm": "*3.24",
+   "pm_page": 117,
+   "kind": "PM proposition",
+   "export_name": "PM.star3_24",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 319,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "-. ( p /\\ -. p )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "t2_11",
+    "t3_14"
+   ],
+   "proof_letters": 16,
+   "doc": "*3.24 — FAITHFUL. PM Dem.: ✱2·11 (∼p/p); ✱3·14 (∼p/q).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t3_26",
+   "lean": "PM.t3_26",
+   "pm": "*3.26",
+   "pm_page": 117,
+   "kind": "PM proposition",
+   "export_name": "PM.star3_26_simp",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 325,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p /\\ q ) -> p )",
+   "definitional_steps": 5,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-imp",
+    "t2_02",
+    "t2_31",
+    "t2_53"
+   ],
+   "proof_letters": 591,
+   "doc": "*3.26 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t3_27",
+   "lean": "PM.t3_27",
+   "pm": "*3.27",
+   "pm_page": 117,
+   "kind": "PM proposition",
+   "export_name": "PM.star3_27_simp",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 329,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p /\\ q ) -> q )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "t2_05",
+    "t3_22",
+    "t3_26"
+   ],
+   "proof_letters": 32,
+   "doc": "*3.27 — FAITHFUL. PM Dem.: ✱3·22; ✱3·26 (q, p / p, q), a ⊃-chain joined by the tacit Syll (✱2·05).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
    "label": "t3_31",
    "lean": "PM.t3_31",
    "pm": "*3.31",
@@ -1495,7 +4186,7 @@
    "module": "PM.Replay",
    "file": "PM/Replay.lean",
    "line": 338,
-   "in_subject": false,
+   "in_subject": true,
    "lean_binders": [
     [
      "F",
@@ -1542,6 +4233,2247 @@
     ],
     "pm_definitions": [
      "df-and",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t3_33",
+   "lean": "PM.t3_33",
+   "pm": "*3.33",
+   "pm_page": 118,
+   "kind": "PM proposition",
+   "export_name": "PM.star3_33_syll",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 357,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( ( p -> q ) /\\ ( q -> r ) ) -> ( p -> r ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-imp",
+    "t2_06",
+    "t3_31"
+   ],
+   "proof_letters": 401,
+   "doc": "*3.33 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t3_34",
+   "lean": "PM.t3_34",
+   "pm": "*3.34",
+   "pm_page": 118,
+   "kind": "PM proposition",
+   "export_name": "PM.star3_34_syll",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 361,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( ( q -> r ) /\\ ( p -> q ) ) -> ( p -> r ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-imp",
+    "t2_05",
+    "t3_31"
+   ],
+   "proof_letters": 401,
+   "doc": "*3.34 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t3_35",
+   "lean": "PM.t3_35",
+   "pm": "*3.35",
+   "pm_page": 118,
+   "kind": "PM proposition",
+   "export_name": "PM.star3_35_ass",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 365,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p /\\ ( p -> q ) ) -> q )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-imp",
+    "t2_27",
+    "t3_31"
+   ],
+   "proof_letters": 318,
+   "doc": "*3.35 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t3_4",
+   "lean": "PM.t3_4",
+   "pm": "*3.4",
+   "pm_page": 118,
+   "kind": "PM proposition",
+   "export_name": "PM.star3_4",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 369,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p /\\ q ) -> ( p -> q ) )",
+   "definitional_steps": 8,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-imp",
+    "t2_15",
+    "t2_16",
+    "t2_17",
+    "t2_51"
+   ],
+   "proof_letters": 1350,
+   "doc": "*3.4 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t3_41",
+   "lean": "PM.t3_41",
+   "pm": "*3.41",
+   "pm_page": 118,
+   "kind": "PM proposition",
+   "export_name": "PM.star3_41",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 373,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p -> r ) -> ( ( p /\\ q ) -> r ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-imp",
+    "t2_06",
+    "t3_26"
+   ],
+   "proof_letters": 261,
+   "doc": "*3.41 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t3_42",
+   "lean": "PM.t3_42",
+   "pm": "*3.42",
+   "pm_page": 118,
+   "kind": "PM proposition",
+   "export_name": "PM.star3_42",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 377,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( q -> r ) -> ( ( p /\\ q ) -> r ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-imp",
+    "t2_06",
+    "t3_27"
+   ],
+   "proof_letters": 261,
+   "doc": "*3.42 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t3_45",
+   "lean": "PM.t3_45",
+   "pm": "*3.45",
+   "pm_page": 119,
+   "kind": "PM proposition",
+   "export_name": "PM.star3_45_fact",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 381,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p -> q ) -> ( ( p /\\ r ) -> ( q /\\ r ) ) )",
+   "definitional_steps": 2,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-imp",
+    "t2_06",
+    "t2_16",
+    "t2_17"
+   ],
+   "proof_letters": 693,
+   "doc": "*3.45 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_1",
+   "lean": "PM.t4_1",
+   "pm": "*4.1",
+   "pm_page": 122,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_1_transp",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 385,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p -> q ) <-> ( -. q -> -. p ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "cv-mp",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "t2_16",
+    "t2_17",
+    "t3_2"
+   ],
+   "proof_letters": 215,
+   "doc": "*4.1 — FAITHFUL. PM: [✱2·16·17] (hint only); the two halves joined by the tacit ✱3·03 (by ✱3·2).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_13",
+   "lean": "PM.t4_13",
+   "pm": "*4.13",
+   "pm_page": 122,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_13",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 393,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( p <-> -. -. p )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "cv-mp",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "t2_12",
+    "t2_14",
+    "t3_2"
+   ],
+   "proof_letters": 197,
+   "doc": "*4.13 — FAITHFUL. PM: [✱2·12·14] (hint only); the two halves joined by the tacit ✱3·03 (by ✱3·2).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_2",
+   "lean": "PM.t4_2",
+   "pm": "*4.2",
+   "pm_page": 122,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_2",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 401,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( p <-> p )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "t2_08",
+    "t3_2"
+   ],
+   "proof_letters": 232,
+   "doc": "*4.2 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_21",
+   "lean": "PM.t4_21",
+   "pm": "*4.21",
+   "pm_page": 122,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_21",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 406,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p <-> q ) <-> ( q <-> p ) )",
+   "definitional_steps": 3,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "t3_2",
+    "t3_22"
+   ],
+   "proof_letters": 458,
+   "doc": "*4.21 — FAITHFUL. PM: [✱3·22] (hint only), taken both ways; the halves joined by the tacit ✱3·03\n(by ✱3·2).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_24",
+   "lean": "PM.t4_24",
+   "pm": "*4.24",
+   "pm_page": 123,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_24",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 414,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( p <-> ( p /\\ p ) )",
+   "definitional_steps": 2,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "t2_43",
+    "t3_2",
+    "t3_26"
+   ],
+   "proof_letters": 512,
+   "doc": "*4.24 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_25",
+   "lean": "PM.t4_25",
+   "pm": "*4.25",
+   "pm_page": 123,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_25",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 418,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( p <-> ( p \\/ p ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "ax-add",
+    "ax-mp",
+    "ax-taut",
+    "cv-mp",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "t3_2"
+   ],
+   "proof_letters": 198,
+   "doc": "*4.25 — FAITHFUL. PM: [Taut . Add (p/q)] (hint only); the halves joined by the tacit ✱3·03 (by ✱3·2).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_3",
+   "lean": "PM.t4_3",
+   "pm": "*4.3",
+   "pm_page": 123,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_3",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 427,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p /\\ q ) <-> ( q /\\ p ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "cv-mp",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "t3_2",
+    "t3_22"
+   ],
+   "proof_letters": 210,
+   "doc": "*4.3 — FAITHFUL. PM: [✱3·22] (hint only), taken both ways (PM's note to ✱4·3); the halves joined\nby the tacit ✱3·03 (by ✱3·2).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_31",
+   "lean": "PM.t4_31",
+   "pm": "*4.31",
+   "pm_page": 123,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_31",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 436,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p \\/ q ) <-> ( q \\/ p ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "ax-perm",
+    "cv-mp",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "t3_2"
+   ],
+   "proof_letters": 210,
+   "doc": "*4.31 — FAITHFUL. PM: [Perm] (hint only), taken both ways; the halves joined by the tacit ✱3·03\n(by ✱3·2).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_33",
+   "lean": "PM.t4_33",
+   "pm": "*4.33",
+   "pm_page": 123,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_33",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 444,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( ( p \\/ q ) \\/ r ) <-> ( p \\/ ( q \\/ r ) ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "cv-mp",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "t2_31",
+    "t2_32",
+    "t3_2"
+   ],
+   "proof_letters": 222,
+   "doc": "*4.33 — FAITHFUL. PM: [✱2·31·32] (hint only); the halves joined by the tacit ✱3·03 (by ✱3·2).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_5",
+   "lean": "PM.t4_5",
+   "pm": "*4.5",
+   "pm_page": 125,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_5",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 452,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p /\\ q ) <-> -. ( -. p \\/ -. q ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "t4_2"
+   ],
+   "proof_letters": 228,
+   "doc": "*4.5 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_51",
+   "lean": "PM.t4_51",
+   "pm": "*4.51",
+   "pm_page": 125,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_51",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 456,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( -. ( p /\\ q ) <-> ( -. p \\/ -. q ) )",
+   "definitional_steps": 3,
+   "casts": 0,
+   "cites": [
+    "ax-add",
+    "ax-mp",
+    "ax-taut",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "t2_11",
+    "t2_14",
+    "t3_2"
+   ],
+   "proof_letters": 516,
+   "doc": "*4.51 — REPAIRED (extra: *1.2, *1.3, *2.11, *2.14, *3.2)",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_54",
+   "lean": "PM.t4_54",
+   "pm": "*4.54",
+   "pm_page": 125,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_54",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 460,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( -. p /\\ q ) <-> -. ( p \\/ -. q ) )",
+   "definitional_steps": 4,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "t2_08",
+    "t2_16",
+    "t2_53",
+    "t2_54",
+    "t3_2"
+   ],
+   "proof_letters": 833,
+   "doc": "*4.54 — REPAIRED (extra: *2.08, *2.16, *2.53, *2.54, *3.2)",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_55",
+   "lean": "PM.t4_55",
+   "pm": "*4.55",
+   "pm_page": 125,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_55",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 464,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( -. ( -. p /\\ q ) <-> ( p \\/ -. q ) )",
+   "definitional_steps": 5,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "ax-perm",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "t2_08",
+    "t2_16",
+    "t2_53",
+    "t2_54",
+    "t3_2"
+   ],
+   "proof_letters": 892,
+   "doc": "*4.55 — REPAIRED (extra: *1.4, *2.08, *2.16, *2.53, *2.54, *3.2)",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_6",
+   "lean": "PM.t4_6",
+   "pm": "*4.6",
+   "pm_page": 126,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_6",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 468,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p -> q ) <-> ( -. p \\/ q ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "t4_2"
+   ],
+   "proof_letters": 226,
+   "doc": "*4.6 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_62",
+   "lean": "PM.t4_62",
+   "pm": "*4.62",
+   "pm_page": 126,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_62",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 472,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p -> -. q ) <-> ( -. p \\/ -. q ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "t4_6"
+   ],
+   "proof_letters": 4,
+   "doc": "*4.62 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_63",
+   "lean": "PM.t4_63",
+   "pm": "*4.63",
+   "pm_page": 126,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_63",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 476,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( -. ( p -> -. q ) <-> ( p /\\ q ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "t4_5"
+   ],
+   "proof_letters": 294,
+   "doc": "*4.63 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_64",
+   "lean": "PM.t4_64",
+   "pm": "*4.64",
+   "pm_page": 126,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_64",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 480,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( -. p -> q ) <-> ( p \\/ q ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "cv-mp",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "t2_53",
+    "t2_54",
+    "t3_2"
+   ],
+   "proof_letters": 214,
+   "doc": "*4.64 — FAITHFUL. PM: [✱2·53·54] (hint only); the halves joined by the tacit ✱3·03 (by ✱3·2).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_66",
+   "lean": "PM.t4_66",
+   "pm": "*4.66",
+   "pm_page": 126,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_66",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 488,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( -. p -> -. q ) <-> ( p \\/ -. q ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "t4_64"
+   ],
+   "proof_letters": 4,
+   "doc": "*4.66 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_67",
+   "lean": "PM.t4_67",
+   "pm": "*4.67",
+   "pm_page": 126,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_67",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 492,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( -. ( -. p -> -. q ) <-> ( -. p /\\ q ) )",
+   "definitional_steps": 2,
+   "casts": 0,
+   "cites": [
+    "ax-add",
+    "ax-mp",
+    "ax-taut",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "t2_08",
+    "t4_2"
+   ],
+   "proof_letters": 505,
+   "doc": "*4.67 — REPAIRED (extra: *1.2, *1.3, *2.08, *4.2)",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_8",
+   "lean": "PM.t4_8",
+   "pm": "*4.8",
+   "pm_page": 127,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_8",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 497,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p -> -. p ) <-> -. p )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "cv-mp",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "t2_01",
+    "t2_02",
+    "t3_2"
+   ],
+   "proof_letters": 208,
+   "doc": "*4.8 — FAITHFUL. PM: [✱2·01 . Simp] (hint only); Simp is ✱2·02; the halves joined by the tacit\n✱3·03 (by ✱3·2).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_81",
+   "lean": "PM.t4_81",
+   "pm": "*4.81",
+   "pm_page": 127,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_81",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 506,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( -. p -> p ) <-> p )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "cv-mp",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "t2_02",
+    "t2_18",
+    "t3_2"
+   ],
+   "proof_letters": 208,
+   "doc": "*4.81 — FAITHFUL. PM: [✱2·18 . Simp] (hint only); Simp is ✱2·02; the halves joined by the tacit\n✱3·03 (by ✱3·2).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t5_11",
+   "lean": "PM.t5_11",
+   "pm": "*5.11",
+   "pm_page": 129,
+   "kind": "PM proposition",
+   "export_name": "PM.star5_11",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 514,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p -> q ) \\/ ( -. p -> q ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-imp",
+    "t2_5",
+    "t2_54"
+   ],
+   "proof_letters": 201,
+   "doc": "*5.11 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t5_12",
+   "lean": "PM.t5_12",
+   "pm": "*5.12",
+   "pm_page": 129,
+   "kind": "PM proposition",
+   "export_name": "PM.star5_12",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 518,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p -> q ) \\/ ( p -> -. q ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-imp",
+    "t2_51",
+    "t2_54"
+   ],
+   "proof_letters": 203,
+   "doc": "*5.12 — FAITHFUL",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t5_13",
+   "lean": "PM.t5_13",
+   "pm": "*5.13",
+   "pm_page": 129,
+   "kind": "PM proposition",
+   "export_name": "PM.star5_13",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 522,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p -> q ) \\/ ( q -> p ) )",
+   "definitional_steps": 2,
+   "casts": 0,
+   "cites": [
+    "ax-add",
+    "ax-mp",
+    "ax-taut",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-imp",
+    "t2_521",
+    "t2_54"
+   ],
+   "proof_letters": 274,
+   "doc": "*5.13 — REPAIRED (extra: *1.2, *1.3, *2.54)",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t5_14",
+   "lean": "PM.t5_14",
+   "pm": "*5.14",
+   "pm_page": 129,
+   "kind": "PM proposition",
+   "export_name": "PM.star5_14",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 526,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p -> q ) \\/ ( q -> r ) )",
+   "definitional_steps": 2,
+   "casts": 0,
+   "cites": [
+    "ax-add",
+    "ax-assoc",
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-imp",
+    "t2_2",
+    "t2_32"
+   ],
+   "proof_letters": 265,
+   "doc": "*5.14 — REPAIRED (extra: *1.3, *1.5, *2.2, *2.32)",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t5_25",
+   "lean": "PM.t5_25",
+   "pm": "*5.25",
+   "pm_page": 130,
+   "kind": "PM proposition",
+   "export_name": "PM.star5_25",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 530,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p \\/ q ) <-> ( ( p -> q ) -> q ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "cv-mp",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "t2_62",
+    "t2_68",
+    "t3_2"
+   ],
+   "proof_letters": 215,
+   "doc": "*5.25 — FAITHFUL. PM: [✱2·62·68] (hint only); the halves joined by the tacit ✱3·03 (by ✱3·2).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t5_4",
+   "lean": "PM.t5_4",
+   "pm": "*5.4",
+   "pm_page": 130,
+   "kind": "PM proposition",
+   "export_name": "PM.star5_4",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 539,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p -> ( p -> q ) ) <-> ( p -> q ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "cv-mp",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "t2_02",
+    "t2_43",
+    "t3_2"
+   ],
+   "proof_letters": 213,
+   "doc": "*5.4 — FAITHFUL. PM: [Simp . ✱2·43] (hint only); Simp is ✱2·02; the halves joined by the tacit\n✱3·03 (by ✱3·2).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t5_62",
+   "lean": "PM.t5_62",
+   "pm": "*5.62",
+   "pm_page": 130,
+   "kind": "PM proposition",
+   "export_name": "PM.star5_62",
+   "module": "PM.Replay",
+   "file": "PM/Replay.lean",
+   "line": 547,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( ( p /\\ q ) \\/ -. q ) <-> ( p \\/ -. q ) )",
+   "definitional_steps": 3,
+   "casts": 0,
+   "cites": [
+    "ax-add",
+    "ax-mp",
+    "ax-taut",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "t2_62",
+    "t2_68",
+    "t3_2"
+   ],
+   "proof_letters": 718,
+   "doc": "*5.62 — REPAIRED (extra: *1.2, *1.3, *2.62, *2.68, *3.2)",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
      "df-imp"
     ],
     "scaffolding": [
@@ -1673,6 +6605,323 @@
    }
   },
   {
+   "label": "comm",
+   "lean": "PM.comm",
+   "pm": null,
+   "pm_page": null,
+   "kind": "derived rule (Lean helper, no PM number)",
+   "export_name": null,
+   "module": "PM.Derived",
+   "file": "PM/Derived.lean",
+   "line": 27,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "a"
+    ],
+    [
+     "F",
+     "b"
+    ],
+    [
+     "F",
+     "c"
+    ],
+    [
+     "Thm",
+     0
+    ]
+   ],
+   "hypotheses": [
+    "( a -> ( b -> c ) )"
+   ],
+   "statement": "( b -> ( a -> c ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "t2_04"
+   ],
+   "proof_letters": 16,
+   "doc": "✱2·04 (commutation) as a rule.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-assoc",
+     "ax-mp"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "sylMid",
+   "lean": "PM.sylMid",
+   "pm": null,
+   "pm_page": null,
+   "kind": "derived rule (Lean helper, no PM number)",
+   "export_name": null,
+   "module": "PM.Derived",
+   "file": "PM/Derived.lean",
+   "line": 31,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "a"
+    ],
+    [
+     "F",
+     "x"
+    ],
+    [
+     "F",
+     "y"
+    ],
+    [
+     "F",
+     "z"
+    ],
+    [
+     "Thm",
+     0
+    ],
+    [
+     "Thm",
+     1
+    ]
+   ],
+   "hypotheses": [
+    "( a -> ( x -> y ) )",
+    "( z -> x )"
+   ],
+   "statement": "( a -> ( z -> y ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "syl",
+    "t2_06"
+   ],
+   "proof_letters": 23,
+   "doc": "Replace the antecedent of a consequent: from `a ⊃ (x ⊃ y)` and `z ⊃ x` infer `a ⊃ (z ⊃ y)` (✱2·06).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-assoc",
+     "ax-mp",
+     "ax-sum"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "sylEnd",
+   "lean": "PM.sylEnd",
+   "pm": null,
+   "pm_page": null,
+   "kind": "derived rule (Lean helper, no PM number)",
+   "export_name": null,
+   "module": "PM.Derived",
+   "file": "PM/Derived.lean",
+   "line": 36,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "a"
+    ],
+    [
+     "F",
+     "x"
+    ],
+    [
+     "F",
+     "y"
+    ],
+    [
+     "F",
+     "z"
+    ],
+    [
+     "Thm",
+     0
+    ],
+    [
+     "Thm",
+     1
+    ]
+   ],
+   "hypotheses": [
+    "( a -> ( x -> y ) )",
+    "( y -> z )"
+   ],
+   "statement": "( a -> ( x -> z ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "syl",
+    "t2_05"
+   ],
+   "proof_letters": 23,
+   "doc": "Strengthen the consequent of a consequent: from `a ⊃ (x ⊃ y)` and `y ⊃ z` infer `a ⊃ (x ⊃ z)` (✱2·05).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-mp",
+     "ax-sum"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "sylAnt",
+   "lean": "PM.sylAnt",
+   "pm": null,
+   "pm_page": null,
+   "kind": "derived rule (Lean helper, no PM number)",
+   "export_name": null,
+   "module": "PM.Derived",
+   "file": "PM/Derived.lean",
+   "line": 41,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "a"
+    ],
+    [
+     "F",
+     "b"
+    ],
+    [
+     "F",
+     "c"
+    ],
+    [
+     "Thm",
+     0
+    ]
+   ],
+   "hypotheses": [
+    "( a -> b )"
+   ],
+   "statement": "( ( b -> c ) -> ( a -> c ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "t2_06"
+   ],
+   "proof_letters": 16,
+   "doc": "Syll (✱2·06) applied to an antecedent: from `a ⊃ b` infer `(b ⊃ c) ⊃ (a ⊃ c)`.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-assoc",
+     "ax-mp",
+     "ax-sum"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "sylCons",
+   "lean": "PM.sylCons",
+   "pm": null,
+   "pm_page": null,
+   "kind": "derived rule (Lean helper, no PM number)",
+   "export_name": null,
+   "module": "PM.Derived",
+   "file": "PM/Derived.lean",
+   "line": 45,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "a"
+    ],
+    [
+     "F",
+     "b"
+    ],
+    [
+     "F",
+     "c"
+    ],
+    [
+     "Thm",
+     0
+    ]
+   ],
+   "hypotheses": [
+    "( b -> c )"
+   ],
+   "statement": "( ( a -> b ) -> ( a -> c ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "t2_05"
+   ],
+   "proof_letters": 16,
+   "doc": "Syll (✱2·05) applied to a consequent: from `b ⊃ c` infer `(a ⊃ b) ⊃ (a ⊃ c)`.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-mp",
+     "ax-sum"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
    "label": "andIh",
    "lean": "PM.andIh",
    "pm": null,
@@ -1682,7 +6931,7 @@
    "module": "PM.Derived",
    "file": "PM/Derived.lean",
    "line": 49,
-   "in_subject": false,
+   "in_subject": true,
    "lean_binders": [
     [
      "F",
@@ -1738,6 +6987,126 @@
    }
   },
   {
+   "label": "andE1h",
+   "lean": "PM.andE1h",
+   "pm": null,
+   "pm_page": null,
+   "kind": "derived rule (Lean helper, no PM number)",
+   "export_name": null,
+   "module": "PM.Derived",
+   "file": "PM/Derived.lean",
+   "line": 51,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "a"
+    ],
+    [
+     "F",
+     "b"
+    ],
+    [
+     "Thm",
+     0
+    ]
+   ],
+   "hypotheses": [
+    "( a /\\ b )"
+   ],
+   "statement": "a",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "t3_26"
+   ],
+   "proof_letters": 9,
+   "doc": "✱3·26 as a rule.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "andE2h",
+   "lean": "PM.andE2h",
+   "pm": null,
+   "pm_page": null,
+   "kind": "derived rule (Lean helper, no PM number)",
+   "export_name": null,
+   "module": "PM.Derived",
+   "file": "PM/Derived.lean",
+   "line": 53,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "a"
+    ],
+    [
+     "F",
+     "b"
+    ],
+    [
+     "Thm",
+     0
+    ]
+   ],
+   "hypotheses": [
+    "( a /\\ b )"
+   ],
+   "statement": "b",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "t3_27"
+   ],
+   "proof_letters": 9,
+   "doc": "✱3·27 as a rule.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
    "label": "iffIh",
    "lean": "PM.iffIh",
    "pm": null,
@@ -1747,7 +7116,7 @@
    "module": "PM.Derived",
    "file": "PM/Derived.lean",
    "line": 56,
-   "in_subject": false,
+   "in_subject": true,
    "lean_binders": [
     [
      "F",
@@ -1809,6 +7178,976 @@
    }
   },
   {
+   "label": "iffMph",
+   "lean": "PM.iffMph",
+   "pm": null,
+   "pm_page": null,
+   "kind": "derived rule (Lean helper, no PM number)",
+   "export_name": null,
+   "module": "PM.Derived",
+   "file": "PM/Derived.lean",
+   "line": 58,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "a"
+    ],
+    [
+     "F",
+     "b"
+    ],
+    [
+     "Thm",
+     0
+    ]
+   ],
+   "hypotheses": [
+    "( a <-> b )"
+   ],
+   "statement": "( a -> b )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "andE1h",
+    "cv-mp",
+    "cv-refl",
+    "cv-trans",
+    "df-iff"
+   ],
+   "proof_letters": 28,
+   "doc": "✱4·01 + ✱3·26 as a rule.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "iffMprh",
+   "lean": "PM.iffMprh",
+   "pm": null,
+   "pm_page": null,
+   "kind": "derived rule (Lean helper, no PM number)",
+   "export_name": null,
+   "module": "PM.Derived",
+   "file": "PM/Derived.lean",
+   "line": 60,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "a"
+    ],
+    [
+     "F",
+     "b"
+    ],
+    [
+     "Thm",
+     0
+    ]
+   ],
+   "hypotheses": [
+    "( a <-> b )"
+   ],
+   "statement": "( b -> a )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "andE2h",
+    "cv-mp",
+    "cv-refl",
+    "cv-trans",
+    "df-iff"
+   ],
+   "proof_letters": 28,
+   "doc": "✱4·01 + ✱3·27 as a rule.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "iffSymmh",
+   "lean": "PM.iffSymmh",
+   "pm": null,
+   "pm_page": null,
+   "kind": "derived rule (Lean helper, no PM number)",
+   "export_name": null,
+   "module": "PM.Derived",
+   "file": "PM/Derived.lean",
+   "line": 63,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "a"
+    ],
+    [
+     "F",
+     "b"
+    ],
+    [
+     "Thm",
+     0
+    ]
+   ],
+   "hypotheses": [
+    "( a <-> b )"
+   ],
+   "statement": "( b <-> a )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "iffIh",
+    "iffMph",
+    "iffMprh"
+   ],
+   "proof_letters": 11,
+   "doc": "An asserted equivalence read right to left (✱4·01; its halves recombined by ✱3·03).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "iffTransh",
+   "lean": "PM.iffTransh",
+   "pm": null,
+   "pm_page": null,
+   "kind": "derived rule (Lean helper, no PM number)",
+   "export_name": null,
+   "module": "PM.Derived",
+   "file": "PM/Derived.lean",
+   "line": 65,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "a"
+    ],
+    [
+     "F",
+     "b"
+    ],
+    [
+     "F",
+     "c"
+    ],
+    [
+     "Thm",
+     0
+    ],
+    [
+     "Thm",
+     1
+    ]
+   ],
+   "hypotheses": [
+    "( a <-> b )",
+    "( b <-> c )"
+   ],
+   "statement": "( a <-> c )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "iffIh",
+    "iffMph",
+    "iffMprh",
+    "syl"
+   ],
+   "proof_letters": 27,
+   "doc": "PM's chain `⊢ : a . ≡ . b : ≡ . c`: the two halves joined by Syll, as for a `⊃`-chain.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "sylUnder",
+   "lean": "PM.sylUnder",
+   "pm": null,
+   "pm_page": null,
+   "kind": "derived rule (Lean helper, no PM number)",
+   "export_name": null,
+   "module": "PM.Derived",
+   "file": "PM/Derived.lean",
+   "line": 68,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "h"
+    ],
+    [
+     "F",
+     "y"
+    ],
+    [
+     "F",
+     "z"
+    ],
+    [
+     "F",
+     "x"
+    ],
+    [
+     "Thm",
+     0
+    ]
+   ],
+   "hypotheses": [
+    "( h -> ( y -> z ) )"
+   ],
+   "statement": "( h -> ( ( x -> y ) -> ( x -> z ) ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "syl",
+    "t2_05"
+   ],
+   "proof_letters": 17,
+   "doc": "Syll (✱2·05) applied to the consequent of a consequent, in a `⊃`-chain under a hypothesis `h`.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-mp",
+     "ax-sum"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "link1",
+   "lean": "PM.link1",
+   "pm": null,
+   "pm_page": null,
+   "kind": "derived rule (Lean helper, no PM number)",
+   "export_name": null,
+   "module": "PM.Derived",
+   "file": "PM/Derived.lean",
+   "line": 73,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "a"
+    ],
+    [
+     "F",
+     "b"
+    ],
+    [
+     "F",
+     "c"
+    ],
+    [
+     "Thm",
+     0
+    ]
+   ],
+   "hypotheses": [
+    "( ( a /\\ b ) /\\ c )"
+   ],
+   "statement": "a",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "andE1h"
+   ],
+   "proof_letters": 9,
+   "doc": "The links of a printed chain `⊢ : a . ≡ . b : ≡ . c : ≡ . d` (✱4·87), which Lean states as the\nconjunction `(a ≡ b . b ≡ c) . c ≡ d`.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "link2",
+   "lean": "PM.link2",
+   "pm": null,
+   "pm_page": null,
+   "kind": "derived rule (Lean helper, no PM number)",
+   "export_name": null,
+   "module": "PM.Derived",
+   "file": "PM/Derived.lean",
+   "line": 74,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "a"
+    ],
+    [
+     "F",
+     "b"
+    ],
+    [
+     "F",
+     "c"
+    ],
+    [
+     "Thm",
+     0
+    ]
+   ],
+   "hypotheses": [
+    "( ( a /\\ b ) /\\ c )"
+   ],
+   "statement": "b",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "andE1h",
+    "andE2h"
+   ],
+   "proof_letters": 9,
+   "doc": "",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "link3",
+   "lean": "PM.link3",
+   "pm": null,
+   "pm_page": null,
+   "kind": "derived rule (Lean helper, no PM number)",
+   "export_name": null,
+   "module": "PM.Derived",
+   "file": "PM/Derived.lean",
+   "line": 75,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "a"
+    ],
+    [
+     "F",
+     "b"
+    ],
+    [
+     "F",
+     "c"
+    ],
+    [
+     "Thm",
+     0
+    ]
+   ],
+   "hypotheses": [
+    "( ( a /\\ b ) /\\ c )"
+   ],
+   "statement": "c",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "andE2h"
+   ],
+   "proof_letters": 6,
+   "doc": "",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "iffSylAnt",
+   "lean": "PM.iffSylAnt",
+   "pm": null,
+   "pm_page": null,
+   "kind": "derived rule (Lean helper, no PM number)",
+   "export_name": null,
+   "module": "PM.Derived",
+   "file": "PM/Derived.lean",
+   "line": 77,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "a"
+    ],
+    [
+     "F",
+     "b"
+    ],
+    [
+     "F",
+     "c"
+    ],
+    [
+     "Thm",
+     0
+    ]
+   ],
+   "hypotheses": [
+    "( a <-> b )"
+   ],
+   "statement": "( ( a -> c ) <-> ( b -> c ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "iffIh",
+    "iffMph",
+    "iffMprh",
+    "sylAnt"
+   ],
+   "proof_letters": 23,
+   "doc": "An asserted equivalence applied, by Syll both ways, to an antecedent.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "iffSylCons",
+   "lean": "PM.iffSylCons",
+   "pm": null,
+   "pm_page": null,
+   "kind": "derived rule (Lean helper, no PM number)",
+   "export_name": null,
+   "module": "PM.Derived",
+   "file": "PM/Derived.lean",
+   "line": 80,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "a"
+    ],
+    [
+     "F",
+     "b"
+    ],
+    [
+     "F",
+     "c"
+    ],
+    [
+     "Thm",
+     0
+    ]
+   ],
+   "hypotheses": [
+    "( a <-> b )"
+   ],
+   "statement": "( ( c -> a ) <-> ( c -> b ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "iffIh",
+    "iffMph",
+    "iffMprh",
+    "sylCons"
+   ],
+   "proof_letters": 23,
+   "doc": "An asserted equivalence applied, by Syll both ways, to a consequent.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "pm2_73",
+   "lean": "PM.pm2_73",
+   "pm": "*2.73",
+   "pm_page": 113,
+   "kind": "PM proposition",
+   "export_name": null,
+   "module": "PM.Derived",
+   "file": "PM/Derived.lean",
+   "line": 86,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p -> q ) -> ( ( ( p \\/ q ) \\/ r ) -> ( q \\/ r ) ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "syl",
+    "t2_38",
+    "t2_621"
+   ],
+   "proof_letters": 24,
+   "doc": "✱2·73 [✱2·621, ✱2·38].",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   },
+   "same_pm_number_as": [
+    "t2_73"
+   ]
+  },
+  {
+   "label": "pm2_74",
+   "lean": "PM.pm2_74",
+   "pm": "*2.74",
+   "pm_page": 113,
+   "kind": "PM proposition",
+   "export_name": null,
+   "module": "PM.Derived",
+   "file": "PM/Derived.lean",
+   "line": 89,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( q -> p ) -> ( ( ( p \\/ q ) \\/ r ) -> ( p \\/ r ) ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "ax-perm",
+    "pm2_73",
+    "sylMid",
+    "t2_38"
+   ],
+   "proof_letters": 39,
+   "doc": "✱2·74 [✱2·73 (q,p/p,q), ✱1·4 under ✱2·38, ✱2·06].",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   },
+   "same_pm_number_as": [
+    "t2_74"
+   ]
+  },
+  {
+   "label": "pm2_75",
+   "lean": "PM.pm2_75",
+   "pm": "*2.75",
+   "pm_page": 113,
+   "kind": "PM proposition",
+   "export_name": null,
+   "module": "PM.Derived",
+   "file": "PM/Derived.lean",
+   "line": 93,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p \\/ q ) -> ( ( p \\/ ( q -> r ) ) -> ( p \\/ r ) ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "ax-perm",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-imp",
+    "pm2_74",
+    "syl",
+    "sylMid",
+    "t2_31",
+    "t2_53"
+   ],
+   "proof_letters": 163,
+   "doc": "✱2·75 [✱2·74 (∼q/q), ✱2·53, ✱2·31].",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   },
+   "same_pm_number_as": [
+    "t2_75"
+   ]
+  },
+  {
+   "label": "pm2_76",
+   "lean": "PM.pm2_76",
+   "pm": "*2.76",
+   "pm_page": 113,
+   "kind": "PM proposition",
+   "export_name": null,
+   "module": "PM.Derived",
+   "file": "PM/Derived.lean",
+   "line": 97,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p \\/ ( q -> r ) ) -> ( ( p \\/ q ) -> ( p \\/ r ) ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "comm",
+    "pm2_75"
+   ],
+   "proof_letters": 16,
+   "doc": "✱2·76 [✱2·75, ✱2·04].",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   },
+   "same_pm_number_as": [
+    "t2_76"
+   ]
+  },
+  {
+   "label": "pm2_77",
+   "lean": "PM.pm2_77",
+   "pm": "*2.77",
+   "pm_page": 113,
+   "kind": "PM proposition",
+   "export_name": null,
+   "module": "PM.Derived",
+   "file": "PM/Derived.lean",
+   "line": 100,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p -> ( q -> r ) ) -> ( ( p -> q ) -> ( p -> r ) ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-imp",
+    "pm2_76"
+   ],
+   "proof_letters": 181,
+   "doc": "✱2·77 [✱2·76 (∼p/p)] — Frege's S.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   },
+   "same_pm_number_as": [
+    "t2_77"
+   ]
+  },
+  {
    "label": "ofPf",
    "lean": "PM.ofPf",
    "pm": null,
@@ -1845,6 +8184,701 @@
    }
   },
   {
+   "label": "t2_64",
+   "lean": "PM.t2_64",
+   "pm": "*2.64",
+   "pm_page": 112,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_64",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 25,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p \\/ q ) -> ( ( p \\/ -. q ) -> p ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "ax-perm",
+    "syl",
+    "sylMid",
+    "t2_63"
+   ],
+   "proof_letters": 32,
+   "doc": "*2.64 — [✱1·4, ✱2·63 (q,p/p,q)]",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t2_65",
+   "lean": "PM.t2_65",
+   "pm": "*2.65",
+   "pm_page": 112,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_65",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 29,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p -> q ) -> ( ( p -> -. q ) -> -. p ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-imp",
+    "t2_64"
+   ],
+   "proof_letters": 152,
+   "doc": "*2.65 — [✱2·64 (∼p/p)]",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t2_69",
+   "lean": "PM.t2_69",
+   "pm": "*2.69",
+   "pm_page": 113,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_69",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 32,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( ( p -> q ) -> q ) -> ( ( q -> p ) -> p ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "ax-perm",
+    "syl",
+    "t2_62",
+    "t2_68"
+   ],
+   "proof_letters": 31,
+   "doc": "*2.69 — [✱2·68, ✱1·4, ✱2·62 (q,p/p,q)]",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t2_73",
+   "lean": "PM.t2_73",
+   "pm": "*2.73",
+   "pm_page": 113,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_73",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 36,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p -> q ) -> ( ( ( p \\/ q ) \\/ r ) -> ( q \\/ r ) ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "syl",
+    "t2_38",
+    "t2_621"
+   ],
+   "proof_letters": 24,
+   "doc": "*2.73 — PM: [✱2·621·38] (hint only).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   },
+   "same_pm_number_as": [
+    "pm2_73"
+   ]
+  },
+  {
+   "label": "t2_74",
+   "lean": "PM.t2_74",
+   "pm": "*2.74",
+   "pm_page": 113,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_74",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 45,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( q -> p ) -> ( ( ( p \\/ q ) \\/ r ) -> ( p \\/ r ) ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "ax-assoc",
+    "syl",
+    "sylMid",
+    "t2_31",
+    "t2_32",
+    "t2_73"
+   ],
+   "proof_letters": 51,
+   "doc": "*2.74 — PM: [✱2·73 (q,p/p,q) . Assoc . Syll].\nextra ✱2·31, ✱2·32: Assoc permutes `p ∨ (q ∨ r)`, but the statement has `p ∨ q ∨ r`, i.e.\n`(p ∨ q) ∨ r` (✱2·33); PM moves the brackets tacitly.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   },
+   "same_pm_number_as": [
+    "pm2_74"
+   ]
+  },
+  {
+   "label": "t2_75",
+   "lean": "PM.t2_75",
+   "pm": "*2.75",
+   "pm_page": 113,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_75",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 58,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p \\/ q ) -> ( ( p \\/ ( q -> r ) ) -> ( p \\/ r ) ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "ax-perm",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-imp",
+    "syl",
+    "sylMid",
+    "t2_31",
+    "t2_53",
+    "t2_74"
+   ],
+   "proof_letters": 163,
+   "doc": "*2.75 — PM: [✱2·74 (∼q/q) . ✱2·53·31] (hint only).\nextra ✱1·4: ✱2·53 turns `q ∨ p` into `∼q ⊃ p`; from the hypothesis `p ∨ q` this needs Perm first.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   },
+   "same_pm_number_as": [
+    "pm2_75"
+   ]
+  },
+  {
+   "label": "t2_76",
+   "lean": "PM.t2_76",
+   "pm": "*2.76",
+   "pm_page": 113,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_76",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 69,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p \\/ ( q -> r ) ) -> ( ( p \\/ q ) -> ( p \\/ r ) ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "t2_04",
+    "t2_75"
+   ],
+   "proof_letters": 30,
+   "doc": "*2.76 — PM: [✱2·75 . Comm] (hint only).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   },
+   "same_pm_number_as": [
+    "pm2_76"
+   ]
+  },
+  {
+   "label": "t2_77",
+   "lean": "PM.t2_77",
+   "pm": "*2.77",
+   "pm_page": 113,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_77",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 73,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p -> ( q -> r ) ) -> ( ( p -> q ) -> ( p -> r ) ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-imp",
+    "t2_76"
+   ],
+   "proof_letters": 181,
+   "doc": "*2.77 — [✱2·76 (∼p/p)]",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   },
+   "same_pm_number_as": [
+    "pm2_77"
+   ]
+  },
+  {
+   "label": "t2_81",
+   "lean": "PM.t2_81",
+   "pm": "*2.81",
+   "pm_page": 113,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_81",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 76,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ],
+    [
+     "F",
+     "s"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( q -> ( r -> s ) ) -> ( ( p \\/ q ) -> ( ( p \\/ r ) -> ( p \\/ s ) ) ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "ax-sum",
+    "syl",
+    "t2_05",
+    "t2_76"
+   ],
+   "proof_letters": 47,
+   "doc": "*2.81 — PM Dem.: Sum; ✱2·76 . Syll; (1) . (2).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t2_82",
+   "lean": "PM.t2_82",
+   "pm": "*2.82",
+   "pm_page": 113,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_82",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 88,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ],
+    [
+     "F",
+     "s"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( ( p \\/ q ) \\/ r ) -> ( ( ( p \\/ -. r ) \\/ s ) -> ( ( p \\/ q ) \\/ s ) ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "syl",
+    "sylEnd",
+    "sylMid",
+    "t2_31",
+    "t2_32",
+    "t2_8",
+    "t2_81"
+   ],
+   "proof_letters": 90,
+   "doc": "*2.82 — PM: [✱2·8 . ✱2·81 (q ∨ r, ∼r ∨ s, q ∨ s / q, r, s)] (hint only).\nextra ✱2·31, ✱2·32: ✱2·81 gives `p ∨ (q ∨ r) . ⊃ : p ∨ (∼r ∨ s) . ⊃ . p ∨ (q ∨ s)`; the statement\nbrackets `p ∨ q ∨ r` as `(p ∨ q) ∨ r` (✱2·33), which PM changes tacitly.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t2_83",
+   "lean": "PM.t2_83",
+   "pm": "*2.83",
+   "pm_page": 113,
+   "kind": "PM proposition",
+   "export_name": "PM.star2_83",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 98,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ],
+    [
+     "F",
+     "s"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p -> ( q -> r ) ) -> ( ( p -> ( r -> s ) ) -> ( p -> ( q -> s ) ) ) )",
+   "definitional_steps": 3,
+   "casts": 0,
+   "cites": [
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-imp",
+    "syl",
+    "sylEnd",
+    "sylMid",
+    "t2_31",
+    "t2_32",
+    "t2_82"
+   ],
+   "proof_letters": 463,
+   "doc": "*2.83 — PM: [✱2·82 (∼p,∼q/p,q)] (hint only).\nextra ✱2·31, ✱2·32: the instance of ✱2·82 is bracketed `(∼p ∨ ∼q) ∨ r`, the statement\n`∼p ∨ (∼q ∨ r)` (✱1·01); PM changes the brackets tacitly.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
    "label": "t3_3",
    "lean": "PM.t3_3",
    "pm": "*3.3",
@@ -1854,7 +8888,7 @@
    "module": "PM.Replay2",
    "file": "PM/Replay2.lean",
    "line": 107,
-   "in_subject": false,
+   "in_subject": true,
    "lean_binders": [
     [
      "F",
@@ -1916,6 +8950,2285 @@
    }
   },
   {
+   "label": "t3_37",
+   "lean": "PM.t3_37",
+   "pm": "*3.37",
+   "pm_page": 118,
+   "kind": "PM proposition",
+   "export_name": "PM.star3_37_transp",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 124,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( ( p /\\ q ) -> r ) -> ( ( p /\\ -. r ) -> -. q ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "syl",
+    "t2_05",
+    "t2_16",
+    "t3_3",
+    "t3_31"
+   ],
+   "proof_letters": 55,
+   "doc": "*3.37 — PM Dem.: Transp; Syll (1); Exp (2); Imp (3); (2) . (1) . (3) . Syll.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t3_43",
+   "lean": "PM.t3_43",
+   "pm": "*3.43",
+   "pm_page": 118,
+   "kind": "PM proposition",
+   "export_name": "PM.star3_43_comp",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 138,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( ( p -> q ) /\\ ( p -> r ) ) -> ( p -> ( q /\\ r ) ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "syl",
+    "t2_05",
+    "t2_77",
+    "t3_2",
+    "t3_31"
+   ],
+   "proof_letters": 56,
+   "doc": "*3.43 — Comp. PM Dem.: ✱3·2 (1); (1) . Syll; ✱2·77 (2); (2) . Imp.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t3_44",
+   "lean": "PM.t3_44",
+   "pm": "*3.44",
+   "pm_page": 118,
+   "kind": "PM proposition",
+   "export_name": "PM.star3_44",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 149,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( ( q -> p ) /\\ ( r -> p ) ) -> ( ( q \\/ r ) -> p ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "syl",
+    "sylMid",
+    "t2_04",
+    "t2_53",
+    "t2_6",
+    "t3_3",
+    "t3_31",
+    "t3_33"
+   ],
+   "proof_letters": 109,
+   "doc": "*3.44 — PM Dem.: Syll; ✱2·6 (1); (1) . Exp; Comm . Imp (2); (2) . Comm; ✱2·53 . Syll.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t3_47",
+   "lean": "PM.t3_47",
+   "pm": "*3.47",
+   "pm_page": 119,
+   "kind": "PM proposition",
+   "export_name": "PM.star3_47",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 167,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ],
+    [
+     "F",
+     "s"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( ( p -> r ) /\\ ( q -> s ) ) -> ( ( p /\\ q ) -> ( r /\\ s ) ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "syl",
+    "sylEnd",
+    "t2_83",
+    "t3_22",
+    "t3_26",
+    "t3_27",
+    "t3_45"
+   ],
+   "proof_letters": 100,
+   "doc": "*3.47 — PM Dem.: ✱3·26; Fact; ✱3·22 (1); ✱3·27; Fact; ✱3·22 (2); (1) . (2) . ✱3·03 . ✱2·83.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t3_48",
+   "lean": "PM.t3_48",
+   "pm": "*3.48",
+   "pm_page": 119,
+   "kind": "PM proposition",
+   "export_name": "PM.star3_48",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 187,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ],
+    [
+     "F",
+     "s"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( ( p -> r ) /\\ ( q -> s ) ) -> ( ( p \\/ q ) -> ( r \\/ s ) ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "ax-perm",
+    "ax-sum",
+    "syl",
+    "sylMid",
+    "t2_83",
+    "t3_26",
+    "t3_27"
+   ],
+   "proof_letters": 100,
+   "doc": "*3.48 — PM Dem.: ✱3·26; Sum; Perm (1); ✱3·27; Sum; Perm (2); (1) . (2) . ✱2·83.\nThe intermediate lines as transcribed (`p ∨ q . ⊃ . r ∨ q`, `q ∨ r . ⊃ . s ∨ r`) are not what Sum\ngives (`q ∨ p . ⊃ . q ∨ r`, `r ∨ q . ⊃ . r ∨ s`); with Perm on the antecedent the numbered lines\n(1) and (2) come out exactly as printed.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_11",
+   "lean": "PM.t4_11",
+   "pm": "*4.11",
+   "pm_page": 122,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_11_transp",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 204,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p <-> q ) <-> ( -. p <-> -. q ) )",
+   "definitional_steps": 4,
+   "casts": 0,
+   "cites": [
+    "andIh",
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "iffIh",
+    "syl",
+    "t2_16",
+    "t2_17",
+    "t3_22",
+    "t3_47"
+   ],
+   "proof_letters": 646,
+   "doc": "*4.11 — PM: [✱2·16·17 . ✱3·47·22] (hint only; the lines are reconstructed from it).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_12",
+   "lean": "PM.t4_12",
+   "pm": "*4.12",
+   "pm_page": 122,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_12",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 228,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p <-> -. q ) <-> ( q <-> -. p ) )",
+   "definitional_steps": 2,
+   "casts": 0,
+   "cites": [
+    "andIh",
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "iffIh",
+    "t2_03",
+    "t2_15",
+    "t3_47"
+   ],
+   "proof_letters": 476,
+   "doc": "*4.12 — PM: [✱2·03·15] (hint only).\nextra ✱3·47: ✱2·03 and ✱2·15 transform the two halves of each equivalence; carrying both\nthrough the product is ✱3·47, which PM leaves tacit.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_14",
+   "lean": "PM.t4_14",
+   "pm": "*4.14",
+   "pm_page": 122,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_14",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 244,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( ( p /\\ q ) -> r ) <-> ( ( p /\\ -. r ) -> -. q ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-imp",
+    "iffIh",
+    "iffMprh",
+    "sylCons",
+    "sylEnd",
+    "sylMid",
+    "t2_16",
+    "t3_37",
+    "t4_13"
+   ],
+   "proof_letters": 309,
+   "doc": "*4.14 — PM: [✱3·37 . ✱4·13] (hint only).\nextra ✱2·16: ✱3·37 (∼r,∼q/q,r) gives `p . ∼∼q . ⊃ . ∼∼r`; ✱4·13 turns `∼∼r` into `r` by Syll,\nbut replacing `∼∼q` by `q` inside the product `p . (…)` needs Transp, since\n`p . q = ∼(p ⊃ ∼q)` (✱3·01). PM leaves this replacement tacit.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_15",
+   "lean": "PM.t4_15",
+   "pm": "*4.15",
+   "pm_page": 122,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_15",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 263,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( ( p /\\ q ) -> -. r ) <-> ( ( q /\\ r ) -> -. p ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "iffIh",
+    "iffMph",
+    "iffSylAnt",
+    "iffSylCons",
+    "iffSymmh",
+    "iffTransh",
+    "t3_22",
+    "t4_11",
+    "t4_13",
+    "t4_14"
+   ],
+   "proof_letters": 753,
+   "doc": "*4.15 — PM: [✱3·22 . ✱4·13·14] (hint only).\nextra ✱4·11: ✱4·14 (q,p,∼r/p,q,r) gives `q . ∼∼r . ⊃ . ∼p`; replacing `∼∼r` by `r` inside the\nproduct `q . (…)` needs ✱4·11, since `q . r = ∼(q ⊃ ∼r)` (✱3·01). PM leaves this tacit.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_22",
+   "lean": "PM.t4_22",
+   "pm": "*4.22",
+   "pm_page": 122,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_22",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 277,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( ( p <-> q ) /\\ ( q <-> r ) ) -> ( p <-> r ) )",
+   "definitional_steps": 5,
+   "casts": 0,
+   "cites": [
+    "andIh",
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "syl",
+    "t2_83",
+    "t3_26",
+    "t3_27",
+    "t3_43"
+   ],
+   "proof_letters": 739,
+   "doc": "*4.22 — PM Dem.: ✱3·26 . ✱3·26 (1); ✱3·27 . ✱3·26 (2); (1) . (2) . ✱2·83 (3);\n✱3·27 . ✱3·27 (4); ✱3·26 . ✱3·27 (5); (4) . (5) . ✱2·83 (6); (3) . (6) . Comp.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_32",
+   "lean": "PM.t4_32",
+   "pm": "*4.32",
+   "pm_page": 123,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_32",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 306,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( ( p /\\ q ) /\\ r ) <-> ( p /\\ ( q /\\ r ) ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "iffIh",
+    "iffMph",
+    "iffTransh",
+    "t2_03",
+    "t4_11",
+    "t4_15"
+   ],
+   "proof_letters": 666,
+   "doc": "*4.32 — PM Dem.: ✱4·15; ✱4·12 (1); (1) . ✱4·11; (✱1·01 . ✱3·01).\nextra ✱2·03: the step `q . r . ⊃ . ∼p : ≡ : p . ⊃ . ∼(q . r)` cited as ✱4·12\n(`p ≡ ∼q . ≡ . q ≡ ∼p`) is not an instance of ✱4·12; it is ✱2·03 taken both ways (the\n⊃-analogue of ✱4·12). ✱4·12 itself cannot be used, so it stays uncited in the Lean proof.\nThe 1910 print (p. 123) reads `[✱4·12]` too, and no published erratum corrects it: PM's own slip.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_36",
+   "lean": "PM.t4_36",
+   "pm": "*4.36",
+   "pm_page": 124,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_36",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 318,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p <-> q ) -> ( ( p /\\ r ) <-> ( q /\\ r ) ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "andIh",
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "t3_45",
+    "t3_47"
+   ],
+   "proof_letters": 303,
+   "doc": "*4.36 — PM: [Fact . ✱3·47] (hint only).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_37",
+   "lean": "PM.t4_37",
+   "pm": "*4.37",
+   "pm_page": 124,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_37",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 328,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p <-> q ) -> ( ( p \\/ r ) <-> ( q \\/ r ) ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "andIh",
+    "ax-mp",
+    "ax-perm",
+    "ax-sum",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "sylEnd",
+    "sylMid",
+    "t3_47"
+   ],
+   "proof_letters": 359,
+   "doc": "*4.37 — PM: [Sum . ✱3·47] (hint only).\nextra ✱1·4: Sum adds the new disjunct on the left (`r ∨ p . ⊃ . r ∨ q`), but the statement has it\non the right (`p ∨ r . ≡ . q ∨ r`); Perm is needed at both ends (✱2·38 would replace Sum).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_38",
+   "lean": "PM.t4_38",
+   "pm": "*4.38",
+   "pm_page": 124,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_38",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 344,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ],
+    [
+     "F",
+     "s"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( ( p <-> r ) /\\ ( q <-> s ) ) -> ( ( p /\\ q ) <-> ( r /\\ s ) ) )",
+   "definitional_steps": 2,
+   "casts": 0,
+   "cites": [
+    "andIh",
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "iffMph",
+    "iffMprh",
+    "syl",
+    "t2_08",
+    "t3_22",
+    "t3_47",
+    "t4_32"
+   ],
+   "proof_letters": 919,
+   "doc": "*4.38 — PM: [✱3·47 . ✱4·32 . ✱3·22] (hint only).\nextra ✱2·08: ✱4·32 and ✱3·22 bring the hypothesis `(p ⊃ r . r ⊃ p) . (q ⊃ s . s ⊃ q)` into the\nform `(p ⊃ r . q ⊃ s) . (r ⊃ p . s ⊃ q)` only if they may be applied to one factor of a product;\nthat replacement is done here with ✱3·47 and Id.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_39",
+   "lean": "PM.t4_39",
+   "pm": "*4.39",
+   "pm_page": 124,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_39",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 376,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ],
+    [
+     "F",
+     "s"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( ( p <-> r ) /\\ ( q <-> s ) ) -> ( ( p \\/ q ) <-> ( r \\/ s ) ) )",
+   "definitional_steps": 2,
+   "casts": 0,
+   "cites": [
+    "andIh",
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "iffMph",
+    "iffMprh",
+    "syl",
+    "t2_08",
+    "t3_22",
+    "t3_47",
+    "t3_48",
+    "t4_32"
+   ],
+   "proof_letters": 919,
+   "doc": "*4.39 — PM: [✱3·48·47 . ✱4·32 . ✱3·22] (hint only).\nextra ✱2·08: as for ✱4·38, the hypothesis is rearranged by ✱4·32 and ✱3·22 inside a factor,\nwhich is done here with ✱3·47 and Id.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_4",
+   "lean": "PM.t4_4",
+   "pm": "*4.4",
+   "pm_page": 124,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_4",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 407,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p /\\ ( q \\/ r ) ) <-> ( ( p /\\ q ) \\/ ( p /\\ r ) ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "andIh",
+    "ax-mp",
+    "iffIh",
+    "syl",
+    "t3_2",
+    "t3_26",
+    "t3_27",
+    "t3_31",
+    "t3_43",
+    "t3_44",
+    "t3_48"
+   ],
+   "proof_letters": 174,
+   "doc": "*4.4 — PM Dem.: ✱3·2; Comp; ✱3·48 (1); (1) . Imp (2); ✱3·26; ✱3·44 (3); ✱3·27; ✱3·48 (4);\n(3) . (4) . Comp (5); (2) . (5).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_41",
+   "lean": "PM.t4_41",
+   "pm": "*4.41",
+   "pm_page": 124,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_41",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 436,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p \\/ ( q /\\ r ) ) <-> ( ( p \\/ q ) /\\ ( p \\/ r ) ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "andIh",
+    "ax-mp",
+    "ax-sum",
+    "iffIh",
+    "syl",
+    "t2_53",
+    "t2_54",
+    "t3_26",
+    "t3_27",
+    "t3_43",
+    "t3_47"
+   ],
+   "proof_letters": 145,
+   "doc": "*4.41 — PM Dem.: ✱3·26 . Sum (1); ✱3·27 . Sum (2); (1) . (2) . Comp (3); ✱2·53 . ✱3·47; Comp;\n✱2·54 (4); (3) . (4).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_42",
+   "lean": "PM.t4_42",
+   "pm": "*4.42",
+   "pm_page": 124,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_42",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 457,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( p <-> ( ( p /\\ q ) \\/ ( p /\\ -. q ) ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "iffIh",
+    "iffTransh",
+    "t2_11",
+    "t3_21",
+    "t3_26",
+    "t4_4"
+   ],
+   "proof_letters": 38,
+   "doc": "*4.42 — PM Dem.: ✱3·21; ✱2·11 (1); ✱3·26 (2); (1) . (2); ✱4·4.\nThe 1910 print (p. 124) cites ✱3·26 for line (2); the Gutenberg transcription drops that citation.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_43",
+   "lean": "PM.t4_43",
+   "pm": "*4.43",
+   "pm_page": 125,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_43",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 472,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( p <-> ( ( p \\/ q ) /\\ ( p \\/ -. q ) ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "andIh",
+    "ax-mp",
+    "iffIh",
+    "syl",
+    "sylEnd",
+    "t2_14",
+    "t2_2",
+    "t2_53",
+    "t2_65",
+    "t3_31",
+    "t3_43",
+    "t3_47"
+   ],
+   "proof_letters": 132,
+   "doc": "*4.43 — PM Dem.: ✱2·2; Comp (1); ✱2·65 (∼p/p); Imp; ✱2·53 . ✱3·47 (2); (1) . (2).\nextra ✱2·14: ✱2·65 (∼p/p) ends in `∼(∼p)`, not `p` as the line prints it; PM drops the\ndouble negation. The 1910 print (p. 125) also ends the line in `p`; no published erratum corrects it.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_44",
+   "lean": "PM.t4_44",
+   "pm": "*4.44",
+   "pm_page": 125,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_44",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 493,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( p <-> ( p \\/ ( p /\\ q ) ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "andIh",
+    "ax-mp",
+    "iffIh",
+    "t2_08",
+    "t2_2",
+    "t3_26",
+    "t3_44"
+   ],
+   "proof_letters": 37,
+   "doc": "*4.44 — PM Dem.: ✱2·2 (1); Id . ✱3·26; ✱3·44 (2); (1) . (2).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_45",
+   "lean": "PM.t4_45",
+   "pm": "*4.45",
+   "pm_page": 125,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_45",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 505,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( p <-> ( p /\\ ( p \\/ q ) ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "andIh",
+    "ax-mp",
+    "iffIh",
+    "t2_08",
+    "t2_2",
+    "t3_26",
+    "t3_43"
+   ],
+   "proof_letters": 37,
+   "doc": "*4.45 — PM: [✱3·26 . ✱2·2] (hint only).\nextra ✱3·43, ✱2·08: `p . ⊃ . p . p ∨ q` joins Id with ✱2·2 by Comp.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_52",
+   "lean": "PM.t4_52",
+   "pm": "*4.52",
+   "pm_page": 125,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_52",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 516,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p /\\ -. q ) <-> -. ( -. p \\/ q ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "iffMph",
+    "iffSylCons",
+    "iffSymmh",
+    "iffTransh",
+    "t4_11",
+    "t4_13",
+    "t4_5"
+   ],
+   "proof_letters": 609,
+   "doc": "*4.52 — PM: [✱4·5 (∼q/q) . ✱4·13] (hint only).\nextra ✱4·11: ✱4·5 (∼q/q) gives `∼(∼p ∨ ∼∼q)`; replacing `∼∼q` by `q` under the negation needs\n✱4·11 (inside `∼p ∨ (…)`, i.e. `p ⊃ (…)`, Syll suffices). PM leaves this tacit.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_53",
+   "lean": "PM.t4_53",
+   "pm": "*4.53",
+   "pm_page": 125,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_53",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 525,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( -. ( p /\\ -. q ) <-> ( -. p \\/ q ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "iffMph",
+    "iffSymmh",
+    "t4_12",
+    "t4_52"
+   ],
+   "proof_letters": 32,
+   "doc": "*4.53 — PM: [✱4·52·12] (hint only).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_56",
+   "lean": "PM.t4_56",
+   "pm": "*4.56",
+   "pm_page": 125,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_56",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 534,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( -. p /\\ -. q ) <-> -. ( p \\/ q ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "ax-sum",
+    "iffIh",
+    "iffMph",
+    "iffMprh",
+    "iffTransh",
+    "t4_11",
+    "t4_13",
+    "t4_54"
+   ],
+   "proof_letters": 83,
+   "doc": "*4.56 — PM: [✱4·54 (∼q/q) . ✱4·13] (hint only).\nextra ✱1·6, ✱4·11: ✱4·54 (∼q/q) gives `∼(p ∨ ∼∼q)`; replacing `∼∼q` by `q` inside `p ∨ (…)` needs\nSum, and under the negation ✱4·11. PM leaves this tacit.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_57",
+   "lean": "PM.t4_57",
+   "pm": "*4.57",
+   "pm_page": 125,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_57",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 545,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( -. ( -. p /\\ -. q ) <-> ( p \\/ q ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "iffMph",
+    "iffSymmh",
+    "t4_12",
+    "t4_56"
+   ],
+   "proof_letters": 32,
+   "doc": "*4.57 — PM: [✱4·56·12] (hint only).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_61",
+   "lean": "PM.t4_61",
+   "pm": "*4.61",
+   "pm_page": 126,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_61",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 552,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( -. ( p -> q ) <-> ( p /\\ -. q ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "iffMph",
+    "iffSymmh",
+    "iffTransh",
+    "t4_11",
+    "t4_52",
+    "t4_6"
+   ],
+   "proof_letters": 44,
+   "doc": "*4.61 — PM: [✱4·6·11·52] (hint only).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_65",
+   "lean": "PM.t4_65",
+   "pm": "*4.65",
+   "pm_page": 126,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_65",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 560,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( -. ( -. p -> q ) <-> ( -. p /\\ -. q ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "iffMph",
+    "iffSymmh",
+    "iffTransh",
+    "t4_11",
+    "t4_56",
+    "t4_64"
+   ],
+   "proof_letters": 46,
+   "doc": "*4.65 — PM: [✱4·64·11·56] (hint only).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_76",
+   "lean": "PM.t4_76",
+   "pm": "*4.76",
+   "pm_page": 127,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_76",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 634,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( ( p -> q ) /\\ ( p -> r ) ) <-> ( p -> ( q /\\ r ) ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "iffSymmh",
+    "t4_41"
+   ],
+   "proof_letters": 419,
+   "doc": "*4.76 — PM: [✱4·41 (∼p/p) . (✱1·01)] (hint only).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_77",
+   "lean": "PM.t4_77",
+   "pm": "*4.77",
+   "pm_page": 127,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_77",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 643,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( ( q -> p ) /\\ ( r -> p ) ) <-> ( ( q \\/ r ) -> p ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "andIh",
+    "ax-add",
+    "ax-mp",
+    "iffIh",
+    "sylAnt",
+    "t2_2",
+    "t3_43",
+    "t3_44"
+   ],
+   "proof_letters": 57,
+   "doc": "*4.77 — PM: [✱3·44 . Add . ✱2·2] (hint only).\nextra ✱3·43: from right to left, `q ∨ r . ⊃ . p` gives `q ⊃ p` (✱2·2) and `r ⊃ p` (Add); joining\nthem is Comp.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_82",
+   "lean": "PM.t4_82",
+   "pm": "*4.82",
+   "pm_page": 127,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_82",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 700,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( ( p -> q ) /\\ ( p -> -. q ) ) <-> -. p )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "andIh",
+    "ax-mp",
+    "iffIh",
+    "t2_21",
+    "t2_65",
+    "t3_31",
+    "t3_43"
+   ],
+   "proof_letters": 58,
+   "doc": "*4.82 — PM: [✱2·65 . Imp . ✱2·21 . Comp] (hint only).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_83",
+   "lean": "PM.t4_83",
+   "pm": "*4.83",
+   "pm_page": 127,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_83",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 711,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( ( p -> q ) /\\ ( -. p -> q ) ) <-> q )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "andIh",
+    "ax-mp",
+    "iffIh",
+    "t2_02",
+    "t2_61",
+    "t3_31",
+    "t3_43"
+   ],
+   "proof_letters": 56,
+   "doc": "*4.83 — PM: [✱2·61 . Imp . Simp . Comp] (hint only).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_84",
+   "lean": "PM.t4_84",
+   "pm": "*4.84",
+   "pm_page": 127,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_84",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 725,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p <-> q ) -> ( ( p -> r ) <-> ( q -> r ) ) )",
+   "definitional_steps": 2,
+   "casts": 0,
+   "cites": [
+    "andIh",
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "syl",
+    "t2_06",
+    "t3_22",
+    "t3_47"
+   ],
+   "proof_letters": 388,
+   "doc": "*4.84 — PM: [✱2·06 . ✱3·47] (hint only).\nextra ✱3·22: ✱2·06 pairs `p ⊃ q` with `q ⊃ r . ⊃ . p ⊃ r`, so ✱3·47 yields\n`p ≡ q . ⊃ : q ⊃ r . ⊃ . p ⊃ r : p ⊃ r . ⊃ . q ⊃ r`, the two halves of `p ⊃ r . ≡ . q ⊃ r` in the\nwrong order. (✱4·85, with ✱2·05, comes out in the right order.)",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_85",
+   "lean": "PM.t4_85",
+   "pm": "*4.85",
+   "pm_page": 127,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_85",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 736,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p <-> q ) -> ( ( r -> p ) <-> ( r -> q ) ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "andIh",
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "t2_05",
+    "t3_47"
+   ],
+   "proof_letters": 303,
+   "doc": "*4.85 — PM: [✱2·05 . ✱3·47] (hint only).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t4_86",
+   "lean": "PM.t4_86",
+   "pm": "*4.86",
+   "pm_page": 127,
+   "kind": "PM proposition",
+   "export_name": "PM.star4_86",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 746,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p <-> q ) -> ( ( p <-> r ) <-> ( q <-> r ) ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "andIh",
+    "ax-mp",
+    "cv-mp",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "iffMph",
+    "syl",
+    "t3_3",
+    "t3_43",
+    "t4_21",
+    "t4_22"
+   ],
+   "proof_letters": 303,
+   "doc": "*4.86 — PM: [✱4·21·22] (hint only).\nextra ✱3·3, ✱3·43: ✱4·22 is in conjunctive form; using it under the hypothesis `p ≡ q` needs Exp,\nand the two halves are joined under that hypothesis by Comp.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
    "label": "t4_87",
    "lean": "PM.t4_87",
    "pm": "*4.87",
@@ -1953,6 +11266,1054 @@
    ],
    "proof_letters": 69,
    "doc": "*4.87 — [✱3·3, ✱3·31, ✱2·04, ✱3·2]",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t5_1",
+   "lean": "PM.t5_1",
+   "pm": "*5.1",
+   "pm_page": 129,
+   "kind": "PM proposition",
+   "export_name": "PM.star5_1",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 764,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p /\\ q ) -> ( p <-> q ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "andIh",
+    "ax-mp",
+    "cv-mp",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "syl",
+    "t3_22",
+    "t3_4",
+    "t3_43"
+   ],
+   "proof_letters": 234,
+   "doc": "*5.1 — PM: [✱3·4·22] (hint only).\nextra ✱3·43: ✱3·4 and ✱3·22 give `p . q . ⊃ . p ⊃ q` and `p . q . ⊃ . q ⊃ p`; joining them into\n`p . q . ⊃ . p ≡ q` is Comp, which PM leaves tacit.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t5_21",
+   "lean": "PM.t5_21",
+   "pm": "*5.21",
+   "pm_page": 130,
+   "kind": "PM proposition",
+   "export_name": "PM.star5_21",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 869,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( -. p /\\ -. q ) -> ( p <-> q ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "iffMprh",
+    "syl",
+    "t4_11",
+    "t5_1"
+   ],
+   "proof_letters": 25,
+   "doc": "*5.21 — PM: [✱5·1 . ✱4·11] (hint only).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t5_22",
+   "lean": "PM.t5_22",
+   "pm": "*5.22",
+   "pm_page": 130,
+   "kind": "PM proposition",
+   "export_name": "PM.star5_22",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 875,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( -. ( p <-> q ) <-> ( ( p /\\ -. q ) \\/ ( q /\\ -. p ) ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "andIh",
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "iffTransh",
+    "t4_39",
+    "t4_51",
+    "t4_61"
+   ],
+   "proof_letters": 386,
+   "doc": "*5.22 — PM: [✱4·61·51·39] (hint only).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t5_3",
+   "lean": "PM.t5_3",
+   "pm": "*5.3",
+   "pm_page": 130,
+   "kind": "PM proposition",
+   "export_name": "PM.star5_3",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 916,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( ( p /\\ q ) -> r ) <-> ( ( p /\\ q ) -> ( p /\\ r ) ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "andIh",
+    "ax-mp",
+    "iffIh",
+    "syl",
+    "sylCons",
+    "t2_02",
+    "t2_08",
+    "t3_26",
+    "t3_27",
+    "t3_43"
+   ],
+   "proof_letters": 71,
+   "doc": "*5.3 — PM: [Simp . Comp . Syll] (hint only).\nextra ✱2·08: Comp joins `p . q ⊃ r . ⊃ . p . q ⊃ p` (Simp) with `p . q ⊃ r . ⊃ . p . q ⊃ r`, which\nis Id.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t5_31",
+   "lean": "PM.t5_31",
+   "pm": "*5.31",
+   "pm_page": 130,
+   "kind": "PM proposition",
+   "export_name": "PM.star5_31",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 931,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( r /\\ ( p -> q ) ) -> ( p -> ( q /\\ r ) ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "andIh",
+    "ax-mp",
+    "syl",
+    "t2_02",
+    "t3_26",
+    "t3_27",
+    "t3_43"
+   ],
+   "proof_letters": 57,
+   "doc": "*5.31 — PM: [Simp . Comp] (hint only).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t5_32",
+   "lean": "PM.t5_32",
+   "pm": "*5.32",
+   "pm_page": 130,
+   "kind": "PM proposition",
+   "export_name": "PM.star5_32",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 945,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p -> ( q <-> r ) ) <-> ( ( p /\\ q ) <-> ( p /\\ r ) ) )",
+   "definitional_steps": 2,
+   "casts": 0,
+   "cites": [
+    "andIh",
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "iffIh",
+    "iffSymmh",
+    "iffTransh",
+    "t3_3",
+    "t3_31",
+    "t4_38",
+    "t4_76",
+    "t5_3"
+   ],
+   "proof_letters": 874,
+   "doc": "*5.32 — PM: [✱4·76 . ✱3·3·31 . ✱5·3] (hint only).\nextra ✱4·38: ✱3·3·31 and ✱5·3 transform each factor of `p ⊃ (q ⊃ r) . p ⊃ (r ⊃ q)` separately;\nreplacing both factors of the product is ✱4·38, which PM leaves tacit.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t5_35",
+   "lean": "PM.t5_35",
+   "pm": "*5.35",
+   "pm_page": 130,
+   "kind": "PM proposition",
+   "export_name": "PM.star5_35",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 979,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( ( p -> q ) /\\ ( p -> r ) ) -> ( p -> ( q <-> r ) ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "syl",
+    "sylCons",
+    "t3_43",
+    "t5_1"
+   ],
+   "proof_letters": 31,
+   "doc": "*5.35 — PM: [Comp . ✱5·1] (hint only).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t5_36",
+   "lean": "PM.t5_36",
+   "pm": "*5.36",
+   "pm_page": 130,
+   "kind": "PM proposition",
+   "export_name": "PM.star5_36",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 990,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p /\\ ( p <-> q ) ) <-> ( q /\\ ( p <-> q ) ) )",
+   "definitional_steps": 2,
+   "casts": 0,
+   "cites": [
+    "andIh",
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "iffIh",
+    "syl",
+    "t3_26",
+    "t3_27",
+    "t3_35",
+    "t3_43"
+   ],
+   "proof_letters": 406,
+   "doc": "*5.36 — PM: [Ass . ✱4·38] (hint only).\nextra ✱3·26, ✱3·27, ✱3·43: the proof goes by Ass from `p . p ≡ q` to `q` (and back), which needs\n`p ⊃ q` out of `p ≡ q` (✱3·26/✱3·27 under the hypothesis) and Comp to rebuild the products.\n✱4·38 (p, p ≡ q, q, p ≡ q) would need the hypotheses `p ≡ q` and `(p ≡ q) ≡ (p ≡ q)` and is not\nused.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t5_41",
+   "lean": "PM.t5_41",
+   "pm": "*5.41",
+   "pm_page": 130,
+   "kind": "PM proposition",
+   "export_name": "PM.star5_41",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 1013,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( ( p -> q ) -> ( p -> r ) ) <-> ( p -> ( q -> r ) ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "iffIh",
+    "t2_77",
+    "t2_86"
+   ],
+   "proof_letters": 21,
+   "doc": "*5.41 — [✱2·86 (→), ✱2·77 (←)]",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t5_42",
+   "lean": "PM.t5_42",
+   "pm": "*5.42",
+   "pm_page": 130,
+   "kind": "PM proposition",
+   "export_name": "PM.star5_42",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 1016,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p -> ( q -> r ) ) <-> ( p -> ( q -> ( p /\\ r ) ) ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "iffSymmh",
+    "iffTransh",
+    "link1",
+    "t4_87",
+    "t5_3"
+   ],
+   "proof_letters": 82,
+   "doc": "*5.42 — PM: [✱5·3 . ✱4·87] (hint only).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t5_44",
+   "lean": "PM.t5_44",
+   "pm": "*5.44",
+   "pm_page": 130,
+   "kind": "PM proposition",
+   "export_name": "PM.star5_44",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 1028,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p -> q ) -> ( ( p -> r ) <-> ( p -> ( q /\\ r ) ) ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "iffIh",
+    "iffMph",
+    "iffMprh",
+    "syl",
+    "sylCons",
+    "t3_27",
+    "t4_76",
+    "t5_3",
+    "t5_32"
+   ],
+   "proof_letters": 111,
+   "doc": "*5.44 — PM: [✱4·76 . ✱5·3·32] (hint only).\nextra ✱3·27: by ✱5·32 the statement is `p ⊃ q . p ⊃ r : ≡ : p ⊃ q . p ⊃ q . r`; ✱4·76 and ✱5·3\ngive `⊃` from left to right, but from right to left `p ⊃ r` has to be taken back out of\n`p ⊃ q . r`, which is Simp (✱3·27).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t5_5",
+   "lean": "PM.t5_5",
+   "pm": "*5.5",
+   "pm_page": 130,
+   "kind": "PM proposition",
+   "export_name": "PM.star5_5",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 1046,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( p -> ( ( p -> q ) <-> q ) )",
+   "definitional_steps": 1,
+   "casts": 0,
+   "cites": [
+    "andIh",
+    "ax-mp",
+    "cv-mp",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "t2_02",
+    "t3_3",
+    "t3_35",
+    "t3_43"
+   ],
+   "proof_letters": 242,
+   "doc": "*5.5 — PM: [Ass . Exp . Simp] (hint only).\nextra ✱3·43: Ass . Exp give `p . ⊃ : p ⊃ q . ⊃ . q` and Simp gives `p . ⊃ : q . ⊃ . p ⊃ q`; joining\nthe two halves under the hypothesis `p` is Comp, which PM leaves tacit.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t5_501",
+   "lean": "PM.t5_501",
+   "pm": "*5.501",
+   "pm_page": 130,
+   "kind": "PM proposition",
+   "export_name": "PM.star5_501",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 1057,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( p -> ( q <-> ( p <-> q ) ) )",
+   "definitional_steps": 2,
+   "casts": 0,
+   "cites": [
+    "andIh",
+    "ax-mp",
+    "cv-mp",
+    "cv-neg",
+    "cv-or",
+    "cv-refl",
+    "cv-sym",
+    "cv-trans",
+    "df-and",
+    "df-iff",
+    "df-imp",
+    "sylMid",
+    "t3_26",
+    "t3_3",
+    "t3_35",
+    "t3_43",
+    "t5_1"
+   ],
+   "proof_letters": 398,
+   "doc": "*5.501 — PM: [✱5·1 . Exp . Ass] (hint only).\nextra ✱3·26, ✱3·43: Ass gives `p . ⊃ : p ⊃ q . ⊃ . q`, so `p ⊃ q` must first be taken out of\n`p ≡ q` (✱3·26); and the two halves are joined under the hypothesis `p` by Comp.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t5_53",
+   "lean": "PM.t5_53",
+   "pm": "*5.53",
+   "pm_page": 130,
+   "kind": "PM proposition",
+   "export_name": "PM.star5_53",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 1070,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ],
+    [
+     "F",
+     "s"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( ( ( p \\/ q ) \\/ r ) -> s ) <-> ( ( ( p -> s ) /\\ ( q -> s ) ) /\\ ( r -> s ) ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "iffSymmh",
+    "iffTransh",
+    "t4_36",
+    "t4_77"
+   ],
+   "proof_letters": 56,
+   "doc": "*5.53 — PM: [✱4·77] (hint only).\nextra ✱4·36: ✱4·77 is used twice, the second time inside the left factor of the product\n`p ∨ q . ⊃ . s : r ⊃ s`; that replacement is ✱4·36, left tacit by PM.",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t5_6",
+   "lean": "PM.t5_6",
+   "pm": "*5.6",
+   "pm_page": 130,
+   "kind": "PM proposition",
+   "export_name": "PM.star5_6",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 1127,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ],
+    [
+     "F",
+     "r"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( ( p /\\ -. q ) -> r ) <-> ( p -> ( q \\/ r ) ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "iffTransh",
+    "link1",
+    "t4_64",
+    "t4_85",
+    "t4_87"
+   ],
+   "proof_letters": 61,
+   "doc": "*5.6 — PM: [✱4·87 (∼q/q) . ✱4·64·85] (hint only).",
+   "axioms": {
+    "pm_primitive": [
+     "ax-add",
+     "ax-assoc",
+     "ax-mp",
+     "ax-perm",
+     "ax-sum",
+     "ax-taut"
+    ],
+    "pm_definitions": [
+     "df-and",
+     "df-iff",
+     "df-imp"
+    ],
+    "scaffolding": [
+     "cv-mp",
+     "cv-neg",
+     "cv-or",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans"
+    ]
+   }
+  },
+  {
+   "label": "t5_63",
+   "lean": "PM.t5_63",
+   "pm": "*5.63",
+   "pm_page": 131,
+   "kind": "PM proposition",
+   "export_name": "PM.star5_63",
+   "module": "PM.Replay2",
+   "file": "PM/Replay2.lean",
+   "line": 1156,
+   "in_subject": true,
+   "lean_binders": [
+    [
+     "F",
+     "p"
+    ],
+    [
+     "F",
+     "q"
+    ]
+   ],
+   "hypotheses": [],
+   "statement": "( ( p \\/ q ) <-> ( p \\/ ( -. p /\\ q ) ) )",
+   "definitional_steps": 0,
+   "casts": 0,
+   "cites": [
+    "ax-mp",
+    "ax-sum",
+    "iffIh",
+    "iffMph",
+    "iffMprh",
+    "iffSymmh",
+    "iffTransh",
+    "t3_22",
+    "t4_13",
+    "t4_31",
+    "t5_62"
+   ],
+   "proof_letters": 198,
+   "doc": "*5.63 — PM: [✱5·62 (∼p,q/q,p)] (hint only).\nextra ✱4·31, ✱1·6, ✱4·13, ✱3·22: the instance of ✱5·62 is `q . ∼p . ∨ . ∼∼p : ≡ . q ∨ ∼∼p`; it\nbecomes the statement only after `∼∼p` is replaced by `p` (✱4·13, inside a sum by Sum), the sums\nare permuted (✱4·31) and the product `q . ∼p` is commuted (✱3·22, inside a sum by Sum).",
    "axioms": {
     "pm_primitive": [
      "ax-add",

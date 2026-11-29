@@ -10,12 +10,22 @@ exporter. The generated index is [PM_MM_INDEX.md](PM_MM_INDEX.md) (and `data/pm_
 
 ## Status
 
-First stage: the pipeline end to end on ten roots (`data/pm_mm_roots.txt`), before the 195 of the first
-subject of `proof-checking-across-foundations`. **8 of the 10** are exported, with the 22 theorems their
-proofs cite: 30 theorems in all. Not exported: `PM.Pf.dist` and `PM.Pf.self_ctx`, schemas over a list of
-hypotheses `Γ : List F`, which no single Metamath statement expresses (a proof that uses one at a list
-written out gets it inlined). All six verifiers of set.mm's CI accept the database and reject a copy with
-one step of a proof altered.
+The subject is the first subject of `proof-checking-across-foundations`, so that the two lanes compare
+theorem for theorem: the 195 ✱1–✱5 theorems at 6b95af9 whose closure avoids `PM.Pf.hy`
+(`data/pm_mm_roots.txt`, a copy of its `subjects/star1-5-pin-6b95af9/star1-5-no-hy-195.txt`).
+**193 of the 195** are exported, and their proofs cite nothing outside the list: 193 theorems in all, 171
+of them PM propositions (✱2·73–✱2·77 twice: `t2_73 …` of PM/Replay2.lean and `pm2_73 …` of
+PM/Derived.lean) and 22 derived rules of PM/Derived.lean, which have no PM number. Not exported:
+`PM.Pf.dist` and `PM.Pf.self_ctx`, schemas over a list of hypotheses `Γ : List F`, which no single
+Metamath statement expresses; no exported proof uses them (one that used them at a list written out would
+get them inlined). All six verifiers of set.mm's CI accept the database and reject a copy with one step
+of a proof altered; metamath.exe and metamath-knife find, for every theorem, the axioms the index lists.
+
+The derivations are those of this branch's sources (public main e17bcd9), not of 6b95af9: the statements
+of all 193 are the same at both, and 20 proofs differ (commit 1b3c4e6 rewrote them to follow PM's lines):
+t2_08, t2_32, t2_38, t2_521, t2_56, t2_68, t3_27, t3_31, t4_1, t4_13, t4_21, t4_25, t4_3, t4_31, t4_33,
+t4_64, t4_8, t4_81, t5_25, t5_4 (measured 2026-11-29 by running the exporter on a `git archive` of
+6b95af9 and comparing the trees; that database, not committed, is also accepted by all six).
 
 ## Reproduce
 
