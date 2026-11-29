@@ -1,9 +1,9 @@
 {
  "meta": {
   "what": "Progress of the formalization at one commit, measured by scripts/progress.py from the files committed there (docs/PROGRESS.md). Every number is computed; none is entered by hand.",
-  "commit": "e0201b64ca347c0f19c66a3e4e45e9a9242330df",
+  "commit": "0ef53e0b36008cc88157124a8456a3915d082da8",
   "commit_date": "2026-11-29",
-  "measured_by": "scripts/progress.py 1.0.0",
+  "measured_by": "scripts/progress.py 1.1.0",
   "totals_from": [
    "data/vol1_items.json",
    "data/vol2_labels.json"
@@ -261,6 +261,8 @@
    "proved": 67,
    "followed": 67,
    "ledger": true,
+   "star10_method": false,
+   "own_method": null,
    "subject": "immediate consequences of the primitive propositions"
   },
   {
@@ -274,6 +276,8 @@
    "proved": 25,
    "followed": 25,
    "ledger": true,
+   "star10_method": false,
+   "own_method": null,
    "subject": "the logical product of two propositions"
   },
   {
@@ -287,6 +291,8 @@
    "proved": 58,
    "followed": 58,
    "ledger": true,
+   "star10_method": false,
+   "own_method": null,
    "subject": "equivalence and formal rules"
   },
   {
@@ -300,6 +306,8 @@
    "proved": 38,
    "followed": 38,
    "ledger": true,
+   "star10_method": false,
+   "own_method": null,
    "subject": "miscellaneous propositions"
   },
   {
@@ -313,6 +321,12 @@
    "proved": 4,
    "followed": 0,
    "ledger": false,
+   "star10_method": true,
+   "own_method": {
+    "dir": "PM/Found9/",
+    "ledger": "data/star9f_ledger.json",
+    "page": "docs/STAR9_READINGS.md"
+   },
    "subject": "extension of the theory of deduction from lower to higher types of propositions"
   },
   {
@@ -326,6 +340,8 @@
    "proved": 46,
    "followed": 0,
    "ledger": false,
+   "star10_method": true,
+   "own_method": null,
    "subject": "theory of propositions containing one apparent variable"
   },
   {
@@ -339,6 +355,8 @@
    "proved": 51,
    "followed": 51,
    "ledger": true,
+   "star10_method": false,
+   "own_method": null,
    "subject": "theory of two apparent variables"
   },
   {
@@ -352,6 +370,8 @@
    "proved": 25,
    "followed": 25,
    "ledger": true,
+   "star10_method": false,
+   "own_method": null,
    "subject": "identity"
   },
   {
@@ -365,6 +385,8 @@
    "proved": 47,
    "followed": 47,
    "ledger": true,
+   "star10_method": false,
+   "own_method": null,
    "subject": "descriptions"
   },
   {
@@ -378,6 +400,8 @@
    "proved": 53,
    "followed": 53,
    "ledger": true,
+   "star10_method": false,
+   "own_method": null,
    "subject": "general theory of classes"
   },
   {
@@ -391,6 +415,8 @@
    "proved": 46,
    "followed": 46,
    "ledger": true,
+   "star10_method": false,
+   "own_method": null,
    "subject": "general theory of relations"
   },
   {
@@ -404,6 +430,8 @@
    "proved": 72,
    "followed": 72,
    "ledger": true,
+   "star10_method": false,
+   "own_method": null,
    "subject": "calculus of classes"
   },
   {
@@ -417,6 +445,8 @@
    "proved": 72,
    "followed": 72,
    "ledger": true,
+   "star10_method": false,
+   "own_method": null,
    "subject": "calculus of relations"
   },
   {
@@ -430,6 +460,8 @@
    "proved": 70,
    "followed": 70,
    "ledger": true,
+   "star10_method": false,
+   "own_method": null,
    "subject": "the universal class, the null-class, and the existence of classes"
   },
   {
@@ -443,6 +475,8 @@
    "proved": 70,
    "followed": 70,
    "ledger": true,
+   "star10_method": false,
+   "own_method": null,
    "subject": "the universal relation, the null relation, and the existence of relations"
   }
  ],
@@ -492,6 +526,55 @@
     "data/star25_ledger.json": 70
    },
    "source": "the rows of data/star<N>_ledger.json for N from 11"
+  },
+  {
+   "id": "ledgercheck9",
+   "file": "Checks/LedgerCheck.lean",
+   "what": "rows of the ✱9 ledger (✱9 by its own method) checked against their proofs",
+   "total": 43,
+   "count": 36,
+   "not_stated": 7,
+   "open": 0,
+   "count_means": "rows checked, every row of data/star9f_ledger.json but the 7 not stated (built into the syntax)",
+   "source": "the rows of data/star9f_ledger.json, by their method"
   }
- ]
+ ],
+ "star9_own_method": {
+  "dir": "PM/Found9/",
+  "ledger": "data/star9f_ledger.json",
+  "page": "docs/STAR9_READINGS.md",
+  "numbered": 28,
+  "readings": [
+   {
+    "reading": "A",
+    "name": "as printed",
+    "derived": 27,
+    "not_derived": [
+     "*9.31"
+    ],
+    "as_printed": true
+   },
+   {
+    "reading": "C",
+    "name": "as printed + ✱8·13 (working, default)",
+    "derived": 28,
+    "not_derived": [],
+    "as_printed": false
+   },
+   {
+    "reading": "L",
+    "name": "Landini's ✱9+ (published variant, cross-check)",
+    "derived": 28,
+    "not_derived": [],
+    "as_printed": false
+   },
+   {
+    "reading": "B",
+    "name": "alternative convention (cross-check)",
+    "derived": 28,
+    "not_derived": [],
+    "as_printed": false
+   }
+  ]
+ }
 }

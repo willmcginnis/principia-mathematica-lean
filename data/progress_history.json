@@ -1,11 +1,11 @@
 {
  "meta": {
   "what": "Vol I's progress at each dated release of CHANGELOG.md, measured from git by scripts/progress.py (docs/HISTORY.md). No number is entered by hand.",
-  "through_commit": "e0201b64ca347c0f19c66a3e4e45e9a9242330df",
-  "measured_by": "scripts/progress.py 1.0.0, with the totals of data/vol1_items.json",
+  "through_commit": "0ef53e0b36008cc88157124a8456a3915d082da8",
+  "measured_by": "scripts/progress.py 1.1.0, with the totals of data/vol1_items.json",
   "rules": {
    "newest entry": "the last commit of the first-parent line whose CHANGELOG.md has this release as its newest entry",
-   "commit date": "for a release older than the first commit with a CHANGELOG.md: the last commit of the first-parent line whose commit date, as git records it, is on or before the release's date"
+   "commit date": "for a release older than the first commit with a CHANGELOG.md: the last commit of the first-parent line whose commit date, as git records it, in UTC, is on or before the release's date"
   }
  },
  "points": [
@@ -391,7 +391,7 @@
    "date": "2026-11-29",
    "version": "1.0.0",
    "rule": "newest entry",
-   "commit": "e0201b64ca347c0f19c66a3e4e45e9a9242330df",
+   "commit": "0ef53e0b36008cc88157124a8456a3915d082da8",
    "commit_date": "2026-11-29",
    "measured": true,
    "vol1": {
