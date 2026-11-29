@@ -18,48 +18,16 @@ checks the derivations; it is not used to prove PM's theorems directly.
 
 PM gives two ways of founding the theory of apparent variables, ✱9's and ✱10's (p. 144).
 The repository is built on ✱10's. Beside it, `PM/Found9/` builds ✱9's own method from
-✱9's primitive propositions and proves ✱9·2–✱9·521 along PM's lines: its Dem. lines for the 12
-of the 28 it demonstrates in full, our reconstructions of its hints for the other 16. ✱9's
-definitions of disjunction, as printed, do not support one step of PM's proof of ✱9·31, which cites
-only definitions; Landini found this flaw and published a repair (*History and Philosophy of Logic* 21,
-2000). Our repair carries over to ✱9 Russell's rule ✱8·13 of the second edition (1925, Vol. I,
-Appendix A, p. 636, page image), which Russell printed for the new ✱8 that replaces ✱9: "If all
-occurrences of x are separated from all occurrences of y by a certain stroke, we can change the order
-of x and y in the prefix ... and vice versa." The carry-over is ours (R1). So ✱9 is formalized
-under four readings, each registered as a repair or kept as printed ([docs/REPAIRS.md](docs/REPAIRS.md)):
-- A, as printed, kept and marked: 27 of the 28 numbered propositions, ✱9·31 open. ✱9 prints no
-  definition for two quantifiers of the same kind, which ✱9·3 and ✱9·31 need; A takes the left
-  side's first (R2), the order of PM's own last lines of ✱9·3 and ✱9·31 and of ✱8's rule. With
-  Landini's ✱9·yy and ✱9·zz instead, the same 27 propositions are derived, without Switch;
-- C, as printed + ✱8·13 (working, default): the printed definitions and Russell's ✱8·13 carried
-  over to ✱9: all 28. ✱8·13 takes one step of PM's proofs, the step of ✱9·31;
-- L, Landini's ✱9+ (a published variant, cross-check): the printed definitions with two for
-  quantifiers of the same kind (✱9·yy, from PM's Introduction, 1910 p. 49, second edition p. 47;
-  and ✱9·zz) and his rule Switch: all 28;
-- B, an alternative convention of our own (cross-check): all 28. It is kept to show that the
-  ambiguity at ✱9·31 is real, not as precedent.
-
-Across the readings, 8 of the 28 ledger rows record a proposition that the proof uses and PM does
-not cite there; under A, C and L it is 7 of the 28, under B 8 (counts of the proof terms'
-dependencies; the split by reading is assigned in the generator, `EXTRA_READINGS` in
-scripts/star9_readings.py, from the proof's branch structure, and Checks/LedgerCheck.lean checks the
-rows' constants pooled across the readings, not the split: ✱9·3's ✱2·08 comes in only through B's
-branch of `allImp`, by a general helper whose case for ✱9·3 is ∃-introduction alone).
-Of the 48 lines of the proofs that cite a definition,
-counted by the kind of proof (27 in PM's printed demonstrations, 20 in our reconstructions of hints,
-1 in our proof of ✱10·01), the definitional part checks under every reading's definitions on 47, on
-4 of them after the inference ✱9·1 or ✱9·13 cited on the same line and on 1 (✱9·25) as the instance
-of ✱9·23 that it cites. Under the definitions as printed the remaining one, ✱9·31 from line (3) to
-line (4), one of PM's printed lines, is not a definitional rewrite: the second of the two
-misapplications of ✱9·03 that Landini identified, his 4→5, which ✱8·13 takes in C
-([docs/STAR9_READINGS.md](docs/STAR9_READINGS.md)).
-
-The theorem `star9_iff_star10` states that ✱9's method and ✱10's agree. Every ✱9 theorem is a ✱10
-theorem, given a variable of every type. The converse holds given ✱1·2–✱1·6 for every ✱9
-proposition, which is PM's claim on p. 142 and is not proved. For one apparent variable per letter,
-the method of PM's ✱9·3–✱9·52 proves 50, 65, 63 and 67 of the 70 cases under A, C, L and B, 15 of C's
-with ✱8·13 ([docs/STAR9_READINGS.md](docs/STAR9_READINGS.md)). In a structure with no individuals, ✱9's method
-asserts an instance of ✱9·1 that is false there; ✱10's is sound in every structure. Details:
+✱9's primitive propositions. ✱9's definitions of disjunction, as printed, do not support one step of
+PM's proof of ✱9·31, which cites only definitions; Landini found this flaw and published a repair
+(*History and Philosophy of Logic* 21, 2000). So ✱9 is formalized under four readings, each registered as
+a repair or kept as printed ([docs/REPAIRS.md](docs/REPAIRS.md)): as printed, where ✱9·31 is not derived;
+with Russell's rule ✱8·13 of the second edition (1925) carried over to ✱9 for that step, the working
+reading (the carry-over is ours, R1); Landini's published variant, a cross-check; and an alternative
+convention of our own, a cross-check. What each reading derives along PM's lines (its Dem. lines where PM
+prints a demonstration, our reconstructions of its hints elsewhere), and how the lines of the proofs that
+cite a definition check under each reading's definitions: [docs/STAR9_READINGS.md](docs/STAR9_READINGS.md).
+How ✱9's method agrees with ✱10's, and under which assumptions:
 [docs/STAR9_FOUNDATION.md](docs/STAR9_FOUNDATION.md).
 
 The proofs aim to follow PM's own: one Lean line per line of PM's *Dem.*, or, where PM gives
@@ -82,32 +50,36 @@ carry over "by merely repeating previous proofs"), the assertion is checked in L
 two definitions of "predicative" (p. 56 and p. 172) disagree on some functions PM writes, though with the
 axiom of reducibility they derive the same theorems (row B4). What comes next is in the [roadmap](#roadmap) below and in [docs/ROADMAP.md](docs/ROADMAP.md).
 
-## Status at a glance (2026-10-14, commit `07f82e0`)
+## Where it stands
 
-| Part of Vol I | Chapters | Numbered assertions proved |
-|---|---|---|
-| Propositional logic | ✱1–✱5 | 188 of 188 |
-| Apparent variables | ✱9, ✱10, ✱11 | 4 of 28 (✱9 in part); 46 of 48; 51 of 51 |
-| Types and reducibility | ✱12 | no assertions: ✱12·1, ✱12·11 are rules |
-| Identity, descriptions | ✱13, ✱14 | 25 of 25; 47 of 47 (✱14·3 as a schema) |
-| Classes, relations | ✱20, ✱21 | 53 of 55; 46 of 48 |
-| Calculus of classes, of relations | ✱22, ✱23 | 72 of 72; 72 of 72 |
-| Universal class, null-class, existence of classes | ✱24 | 70 of 70 |
-| Universal relation, null relation, existence of relations | ✱25 | 70 of 70 |
-| **Vol I** | ✱1–✱97 | **744 of 3,231 (23.0%)** |
+<!-- generated:readme-milestones:start -->
+**0 of the 6 milestones** of the roadmap are met.
 
-Vols II and III are not started.
-Per-chapter tables, milestones and the units counted: [docs/PROGRESS.md](docs/PROGRESS.md).
-The two ✱10 assertions not counted (✱10·1, ✱10·12) are primitive rules here.
-✱9 is counted by ✱10's method; ✱9 by its own method (`PM/Found9/`) is not counted.
+Not met yet:
 
-Not yet done:
+- **Vol I checked**: ✱1–✱97 derived or listed; Vol I's claims checked or marked
+- **Vol II checked**: ✱100–✱234 the same
+- **Vol III checked**: ✱250–✱375 the same, from the proofread text
+- **First edition audited**: volumes, text, assumption census and comparisons complete
+- **Lean's kernel fragment verified**: the kernel fragment the project uses, re-checked by a checker proved correct
+- **The derivations' fragment of Lean grounded in ZF**: our restricted checker proved sound in ZF (Lean and set.mm) and in PM's ramified theory
 
-- ✱14·3 as printed: it needs a type of propositions, so it is proved as a schema,
-  one theorem per instance;
-- apparent classes of classes and their identity, needed from ✱40 on
-  ([docs/CLASSES_OF_CLASSES.md](docs/CLASSES_OF_CLASSES.md));
-- ✱30 onward; functions of three or more arguments; the 1925 second edition.
+A milestone is met when every task that reaches it is done; what each needs: [docs/ROADMAP.md](docs/ROADMAP.md#how-the-plan-is-organized).
+
+<sub>Generated from `data/roadmap.json` by `scripts/render.py`.</sub>
+<!-- generated:readme-milestones:end -->
+
+**The current figures are on [docs/PROGRESS.md](docs/PROGRESS.md)**: by volume, range, part and chapter
+of PM, what the standing checks cover, and what is not yet done; how they grew, release by release, is on
+[docs/HISTORY.md](docs/HISTORY.md). Those pages and the charts take each routine update; this page changes
+only at a major milestone ([docs/MAINTAINING.md](docs/MAINTAINING.md)).
+
+<!-- generated:chart-volumes:start -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/volumes-dark.svg">
+  <img alt="Bar chart: for Vol I, each range of Vol I and Vol II, the numbered assertions proved along PM&#x27;s lines, proved otherwise, stated only and not stated. The counts are in the tables of docs/PROGRESS.md." src="docs/charts/volumes-light.svg" width="880">
+</picture>
+<!-- generated:chart-volumes:end -->
 
 ## What the proofs establish
 
@@ -151,8 +123,8 @@ out, as CI does.
 
 ```
 lake build                      # builds and checks every file
-lake env lean AxiomCheck.lean   # 1715 of 1722 theorems and models use no axioms
-lake env lean AllAxioms.lean    # every declaration; lists the 40 that use one
+lake env lean AxiomCheck.lean   # which theorems and models use an axiom
+lake env lean AllAxioms.lean    # every declaration; lists those that use one
 lake env lean RedCheck.lean     # which rules each theorem uses, vs its signature
 lake env lean StyleCheck.lean   # every PM proposition, every style and system
 python3 data/fidelity_counts.py # fidelity counts from the ledgers
@@ -173,8 +145,8 @@ The expected output of each check is in [docs/VERIFICATION.md](docs/VERIFICATION
 | `PM/Models/` | the models: soundness, consistency, counter-models |
 | `*.lean` at the root, `Checks/` | the checks |
 | `tests/` | regression tests and `run_all.sh` ([tests/README.md](tests/README.md)) |
-| `data/` | fidelity ledgers, the parsed Vol I text ([data/README.md](data/README.md)) |
-| `scripts/` | statement parser, generators, progress counter ([scripts/README.md](scripts/README.md)) |
+| `data/` | fidelity ledgers, the parsed Vol I text, the progress record ([data/README.md](data/README.md)) |
+| `scripts/` | statement parser, generators, progress counter and charts ([scripts/README.md](scripts/README.md)) |
 | `docs/` | documentation ([index](docs/README.md)) |
 
 A file-by-file guide is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md),

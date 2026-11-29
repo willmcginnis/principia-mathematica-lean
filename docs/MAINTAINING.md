@@ -1,0 +1,78 @@
+# Maintaining this record
+
+[← back to the README](../README.md)
+
+Notes for whoever updates the repository's pages. They say which files an update touches, so that the
+README stays a front page that rarely moves and the pages under `docs/` carry the figures.
+
+## A routine update
+
+A routine update is new work in the Lean files or the ledgers, new results, new rows, a corrected wording:
+anything that changes a figure without meeting a milestone. It touches:
+
+- the Lean files, ledgers and data it is about, and the pages under `docs/` whose subject changed (and
+  their counts, which the tests in `tests/` compare with the files);
+- the generated files, by running, after committing the work (so that the measurement names a commit),
+
+  ```
+  python3 scripts/progress.py --update   # data/progress.json, data/progress_history.json, docs/PROGRESS.md's tables
+  python3 scripts/roadmap_chart.py       # docs/roadmap/, docs/ROADMAP.md and the README's roadmap region
+  python3 scripts/render.py              # docs/charts/ and the regions that show them
+  ```
+
+  in that order (the roadmap's notes cite counts from docs/PROGRESS.md, and the charts are drawn from
+  the record), and committing the result;
+- [CHANGELOG.md](../CHANGELOG.md), and the version and date in [CITATION.cff](../CITATION.cff) when it
+  starts a new release.
+
+It does **not** touch `README.md`. Check before committing: `git diff --stat` should not list it, and
+`python3 scripts/progress.py --check`, `python3 scripts/render.py --check` and
+`python3 scripts/roadmap_chart.py --check` must pass (all three are steps of `tests/run_all.sh`).
+`tests/test_progress_record.py` also fails if README.md states one of the record's routine figures.
+
+**A new dated release in CHANGELOG.md** makes `progress.py --check` fail until `progress.py --update` has
+been run at a commit that contains it, so the history ([docs/HISTORY.md](HISTORY.md)) cannot fall behind
+the changelog. Write the release's heading, commit, run the three commands above, and commit again. The
+figures are always those of the commit [data/progress.json](../data/progress.json) names, which must be
+HEAD or an ancestor of it: after a squash or a rebase that drops that commit, run the commands again.
+
+## A major milestone
+
+The README changes only at a major milestone:
+
+- **a milestone of the roadmap is met, set, renamed or redescribed** (`data/roadmap.json`). The
+  README's generated block shows how many milestones are met and which are not yet, with their short
+  descriptions; it changes exactly when one of those shown fields changes, and `render.py --check` fails
+  until it is re-rendered, which is the signal. A task changing status, or a milestone moving from *not
+  started* to *in progress*, leaves the README as it is;
+- **a change to what the proofs establish or to their limits**: the README's section of that name,
+  including the number of declarations that use an axiom (`tests/test_axiom_users.py` compares it with
+  `tests/expected_axiom_users.txt`), and the foundations described under *What this is*;
+- **a claim withdrawn** from the README's text (a major version, below).
+
+Edit the README's hand-written text at the same time only where the milestone makes it untrue. A new
+chapter, a new count or a new result is not a major milestone; it belongs on the progress page.
+
+The charts are files of their own, so a chart the README shows changes at every update without
+`README.md` itself changing. The alternative text the README gives a chart carries no routine figure;
+the milestones one carries only the number met.
+
+## Versions
+
+[CHANGELOG.md](../CHANGELOG.md) states the rule for the version of the record: **major** when a claim is
+withdrawn, **minor** for new results (new figures, rows or pages), **patch** for wording that changes no
+figure and no claim. A change to layout alone, with nothing withdrawn, is minor if it adds a page and a
+patch otherwise. The newest version and its date are copied into [CITATION.cff](../CITATION.cff), and
+`tests/test_record_version.py` checks the copy. The export names have their own versions
+([VERSIONING.md](VERSIONING.md)).
+
+## Which page takes what
+
+| Page | Takes | Changes |
+|---|---|---|
+| [README.md](../README.md) | what the project is, how far it is in one chart, the milestones, what the proofs establish, how to build | at a major milestone |
+| [PROGRESS.md](PROGRESS.md) | every current figure, with charts | at every routine update |
+| [HISTORY.md](HISTORY.md) | the figures at each dated release | at each new release |
+| [ROADMAP.md](ROADMAP.md) | the plan, its tasks and their status | when the plan or a task's status changes |
+| [VERIFICATION.md](VERIFICATION.md) | the checks and their expected output, with their counts | when a check or its output changes |
+| [CHANGELOG.md](../CHANGELOG.md) | what changed, release by release | at every release |

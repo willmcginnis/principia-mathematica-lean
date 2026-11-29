@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Progress of the formalization, for docs/PROGRESS.md. Reads only this repository's files.
+"""Progress of the formalization: the record in data/progress.json, its history in data/progress_history.json,
+and the generated tables of docs/PROGRESS.md. Reads only this repository's files.
 Done counts come from the committed files at a git revision (default HEAD: its PM/*.lean files and
 data/*_ledger.json), never the working tree; totals come from PM's own numbered items:
   Vol I   data/vol1_items.json (assertions, Df, Pp, rules in words, per range; scripts/vol1_items.py);
@@ -13,13 +14,30 @@ Done uses the rules of docs/FORMALIZATION_COMPARISON.md:
   followed stated and proved, with a per-proposition ledger row saying the proof follows PM's (pm-lines or
            pm-lines+extra; replay_ledger.json's FAITHFUL / REPAIRED); ranges without a ledger count 0 and are flagged.
 
-Usage: python3 scripts/progress.py [--ref REV] [--update] [--vol2-html PATH]
-  prints the tables; --update replaces the block between <!-- progress:start --> and <!-- progress:end -->
-  in docs/PROGRESS.md; --vol2-html PATH (pg78255-images.html) first rewrites data/vol2_labels.json from it."""
-import json, os, re, subprocess, sys
+The history: one point per dated release of CHANGELOG.md (a heading "## YYYY-MM-DD" or "## X.Y.Z — YYYY-MM-DD"),
+measured with this script, at a commit chosen from git alone (docs/HISTORY.md): the last commit of the
+first-parent line whose CHANGELOG.md has that release as its newest entry; for a release older than the
+first commit with a CHANGELOG.md, the last commit of the line whose commit date, as git records it, is on or
+before the release's date. A point that this script cannot measure at its commit is recorded as not
+measurable, with the reason; no number is ever entered by hand.
+
+Usage: python3 scripts/progress.py [--ref REV] [--update] [--check] [--vol2-html PATH] [--version]
+  prints the tables;
+  --update   writes data/progress.json and data/progress_history.json for REV (default HEAD), and the
+             generated regions of docs/PROGRESS.md (<!-- progress:… -->, <!-- progress-units:… -->,
+             <!-- progress-parts:… -->);
+  --check    writes nothing; exit 1 if data/progress.json, data/progress_history.json or those regions differ
+             from what git gives at the commit data/progress.json names, if that commit is not in HEAD's
+             history, or if CHANGELOG.md has a release that the history does not (then run --update);
+  --vol2-html PATH (pg78255-images.html) first rewrites data/vol2_labels.json from it.
+Exit codes: 0 ok · 1 --check found a difference · 2 usage or a file that cannot be read."""
+import json, logging, os, re, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen_axiomcheck import declared   # (full name, is theorem) of a Lean file's public declarations
+
+VERSION = "1.0.0"
+RELEASED = "2026-11-29"
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEAN_GIT = R
@@ -259,7 +277,10 @@ def compute():
     unit["proved_2_5"] = len([i for i in proved if 2 <= ch(i) <= 5])
     assert unit["proved"] + unit["proved_2_5"] == vol1["proved"], (unit, vol1["proved"])
 
-    return {"lean_ref": LEAN_REF, "lean_commit": git("rev-parse", "--short", LEAN_REF).strip(),
+    full = git("rev-parse", f"{LEAN_REF}^{{commit}}").strip()
+    for c in by_chapter:
+        c["subject"] = SUBJECT.get(c["chapter"], "")
+    return {"lean_ref": LEAN_REF, "lean_commit": full[:7], "commit": full,
             "check_unit": unit,
             "vol1": vol1, "vol1_by_range": by_range, "vol2": vol2, "vol3": vol3,
             "restated_primitives": sorted(restated, key=lambda i: [int(x) for x in i[1:].split(".")]), "ledgers": sorted(ledgers + ["data/replay_ledger.json",
@@ -398,8 +419,230 @@ def markdown(d):
     return "\n".join(out) + "\n"
 
 
+
+
+# ---------------------------------------------------------------- the part table (docs/PROGRESS.md)
+
+# Vol I by part, the grouping of the chapters formalized so far. Every chapter with a statement must be in a
+# part: a new chapter fails the run until it is placed here, rather than being left out of the table.
+PARTS = [("Propositional logic", (1, 2, 3, 4, 5), "range"),
+         ("Apparent variables", (9, 10, 11), "chapters"),
+         ("Types and reducibility", (12,), "chapters"),
+         ("Identity, descriptions", (13, 14), "chapters"),
+         ("Classes, relations", (20, 21), "chapters"),
+         ("Calculus of classes, of relations", (22, 23), "chapters"),
+         ("Universal class, null-class, existence of classes", (24,), "chapters"),
+         ("Universal relation, null relation, existence of relations", (25,), "chapters")]
+WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
+
+
+def markdown_parts(d):
+    """The table of Vol I by part, with its notes: generated, at the commit of the other tables."""
+    ids = json.load(open(IDS, encoding="utf-8"))
+    by_ch = {c["chapter"]: c for c in d["vol1_by_chapter"]}
+    placed = {c for _, cs, _ in PARTS for c in cs}
+    unplaced = sorted(set(by_ch) - placed)
+    if unplaced:
+        raise SystemExit(f"progress.py: chapters with a statement but no part in PARTS: {unplaced}; add them")
+    ms = {m["key"]: m for m in d["milestones"]}
+    schema = set(ms["descriptions"].get("as_schema", []))
+    L = [f"Generated by `scripts/progress.py` from the files at commit `{d['lean_commit']}`, with the tables "
+         "below. Numbered assertions proved, by part of Vol I; where a part has several chapters, one figure "
+         "per chapter.", "",
+         "| Part of Vol I | Chapters | Numbered assertions proved |", "|---|---|---|"]
+    for name, chs, how in PARTS:
+        cells = []
+        if how == "range":
+            A = [x for x in ids if x["cat"] == "assertion" and int(x["id"][1:].split(".")[0]) in chs]
+            proved = sum(by_ch[c]["proved"] for c in chs if c in by_ch)
+            cells.append(f"{proved} of {len(A)}")
+            label = f"✱{chs[0]}–✱{chs[-1]}"
+        else:
+            for c in chs:
+                if c in by_ch:
+                    x = by_ch[c]
+                    cell = f"{x['proved']} of {x['assertions']}"
+                    if any(i.startswith(f"*{c}.") for i in schema):
+                        cell += " (" + ", ".join(lbl(i) for i in sorted(schema) if i.startswith(f"*{c}.")) \
+                                + " as a schema)"
+                    cells.append(cell)
+                elif c == 12 and ms["types"]["status"] == "done":
+                    cells.append("no assertions: " + ", ".join(lbl(i) for i in ms["types"]["pp"]) + " are rules")
+                else:
+                    cells.append("not started")
+            label = ", ".join(f"✱{c}" for c in chs)
+        L.append(f"| {name} | {label} | {'; '.join(cells)} |")
+    v1 = d["vol1"]
+    L.append(f"| **Vol I** | ✱{v1['chapters'][0]}–✱{v1['chapters'][1]} | **{n(v1['proved'])} of "
+             f"{n(v1['assertions'])} ({v1['proved_pct']}%)** |")
+    L.append("")
+    v2, v3 = d["vol2"], d["vol3"]
+    if v2["stated"] == 0 and v3["stated"] == 0:
+        L.append("Vols II and III are not started.")
+    else:
+        L.append(f"Vol II: {v2['stated']} stated, {v2['proved']} proved; Vol III: {v3['stated']} stated, "
+                 f"{v3['proved']} proved.")
+    r10 = [i for i in d["restated_primitives"] if i.startswith("*10.")]
+    if r10:
+        L.append(f"The {WORDS.get(len(r10), str(len(r10)))} ✱10 assertions not counted "
+                 f"({', '.join(lbl(i) for i in r10)}) are primitive rules here.")
+    L.append("✱9 is counted by ✱10's method; ✱9 by its own method (`PM/Found9/`) is not counted.")
+    return "\n".join(L) + "\n"
+
+
+# ---------------------------------------------------------------- the checks, counted from files
+
+def checks():
+    """What the standing checks cover at LEAN_REF, counted from the files they read and the lists they are
+    compared with. tests/test_progress_record.py ties each count to the check's own output for the working
+    tree, so that a count defined here cannot drift from what the check does."""
+    expected = {}
+    for line in LG("tests/expected_axiom_users.txt").splitlines():
+        line = line.split("#")[0].split()
+        if line:
+            expected[line[0]] = line[1:]
+    printed = re.findall(r"^#print axioms (\S+)", LG("AxiomCheck.lean"), re.M)
+    with_axiom = [x for x in printed if x in expected]
+    ledgers = sorted((f for f in git("ls-tree", "-r", "--name-only", LEAN_REF, "data/").split()
+                      if re.fullmatch(r"data/star(\d+)_ledger\.json", f)
+                      and int(re.fullmatch(r"data/star(\d+)_ledger\.json", f).group(1)) >= 11),
+                     key=lambda f: int(re.search(r"\d+", f).group(0)))
+    rows = {f: len(json.loads(LG(f))) for f in ledgers}
+    return [
+        {"id": "axiomcheck", "file": "AxiomCheck.lean", "what": "theorems and models whose axioms it prints",
+         "total": len(printed), "count": len(printed) - len(with_axiom), "count_means": "use no axiom",
+         "with_axiom": sorted(with_axiom),
+         "source": "the #print axioms lines of AxiomCheck.lean; tests/expected_axiom_users.txt"},
+        {"id": "allaxioms", "file": "AllAxioms.lean", "what": "declarations that use one of Lean's axioms",
+         "count": len(expected), "count_means": "declarations, each listed with its axioms in "
+         "tests/expected_axiom_users.txt",
+         "source": "tests/expected_axiom_users.txt, which tests/test_axiom_users.py compares with AllAxioms.lean"},
+        {"id": "ledgercheck", "file": "Checks/LedgerCheck.lean",
+         "what": "rows of the ✱11–✱25 ledgers checked against their proofs",
+         "count": sum(rows.values()),
+         "count_means": f"rows, every row of the {len(ledgers)} files {ledgers[0]} to {ledgers[-1]}",
+         "rows_by_ledger": rows, "source": "the rows of data/star<N>_ledger.json for N from 11"},
+    ]
+
+
+# ---------------------------------------------------------------- the record and its history
+
+RECORD = os.path.join(R, "data", "progress.json")
+HISTORY = os.path.join(R, "data", "progress_history.json")
+PROGRESS_MD = os.path.join(R, "docs", "PROGRESS.md")
+CHANGELOG = os.path.join(R, "CHANGELOG.md")
+RELEASE = re.compile(r"^## (?:(\d+\.\d+\.\d+) — )?(\d{4}-\d{2}-\d{2})[ \t]*$", re.M)
+
+
+def releases(text):
+    """The dated releases of a CHANGELOG.md, newest first: (version or None, date)."""
+    out = [(v or None, day) for v, day in RELEASE.findall(text)]
+    if len(set(out)) != len(out):
+        raise SystemExit(f"progress.py: CHANGELOG.md repeats a release heading: {out}")
+    return out
+
+
+def record(d):
+    """data/progress.json: everything the tables and charts show, for one commit."""
+    out = {"meta": {"what": "Progress of the formalization at one commit, measured by scripts/progress.py from "
+                            "the files committed there (docs/PROGRESS.md). Every number is computed; none is "
+                            "entered by hand.",
+                    "commit": d["commit"],
+                    "commit_date": git("log", "-1", "--format=%cd", "--date=format:%Y-%m-%d",
+                                       d["commit"]).strip(),
+                    "measured_by": f"scripts/progress.py {VERSION}",
+                    "totals_from": ["data/vol1_items.json", "data/vol2_labels.json"]}}
+    for k, v in d.items():
+        if k not in ("lean_ref", "lean_commit", "commit"):
+            out[k] = v
+    out["checks"] = checks()
+    return out
+
+
+def why_not(e):
+    """The reason a commit cannot be measured, from what stopped the measurement."""
+    if isinstance(e, KeyError) and "/" in str(e.args[0]):
+        return f"the commit has no file {e.args[0]}, which the measurement reads"
+    if isinstance(e, KeyError):
+        return f"a record in the commit's files has no field {e.args[0]!r}, which the measurement reads"
+    if isinstance(e, subprocess.CalledProcessError):
+        m = re.search(r"path '([^']+)' does not exist", e.stderr or "")
+        if m:
+            return f"the commit has no file {m.group(1)}, which the measurement reads"
+    return f"the measurement stopped: {type(e).__name__}: {e}"
+
+
+def measure(ref):
+    """The Vol I counts at a commit, or the reason they cannot be measured there."""
+    global LEAN_REF
+    saved = LEAN_REF
+    LEAN_REF = ref
+    try:
+        d = compute()
+    except (KeyError, IndexError, TypeError, ValueError, AssertionError,
+            subprocess.CalledProcessError) as e:
+        return {"measured": False, "reason": why_not(e)}
+    finally:
+        LEAN_REF = saved
+    keep = ("assertions", "stated", "proved", "followed")
+    return {"measured": True, "vol1": {k: d["vol1"][k] for k in keep},
+            "by_range": {name: {k: c[k] for k in keep} for name, c in d["vol1_by_range"].items()}}
+
+
+def history(ref):
+    """data/progress_history.json for the releases in ref's CHANGELOG.md, from git alone."""
+    line = [x.split("\t") for x in git("log", "--first-parent", "--reverse", "--format=%H\t%cd",
+                                         "--date=format:%Y-%m-%d", ref).splitlines()]
+    newest, first_changelog = {}, None
+    for k, (c, _) in enumerate(line):
+        r = subprocess.run(["git", "-C", LEAN_GIT, "show", f"{c}:CHANGELOG.md"], capture_output=True, text=True)
+        if r.returncode:
+            continue
+        if first_changelog is None:
+            first_changelog = k
+        rel = releases(r.stdout)
+        if rel:
+            newest[rel[0]] = k
+    points = []
+    for version, day in reversed(releases(git("show", f"{ref}:CHANGELOG.md"))):
+        pt = {"date": day, "version": version}
+        if (version, day) in newest:
+            k, rule = newest[(version, day)], "newest entry"
+        elif first_changelog is not None and day < line[first_changelog][1]:
+            before = [k for k in range(first_changelog) if line[k][1] <= day]
+            k, rule = (before[-1] if before else None), "commit date"
+        else:
+            k, rule = None, "newest entry"
+        pt["rule"] = rule
+        if k is None:
+            pt.update({"commit": None, "commit_date": None, "measured": False,
+                       "reason": "no commit of the first-parent line can be chosen for this release by either "
+                                 "rule"})
+        else:
+            pt.update({"commit": line[k][0], "commit_date": line[k][1]})
+            pt.update(measure(line[k][0]))
+        points.append(pt)
+    return {"meta": {"what": "Vol I's progress at each dated release of CHANGELOG.md, measured from git by "
+                             "scripts/progress.py (docs/HISTORY.md). No number is entered by hand.",
+                     "through_commit": git("rev-parse", f"{ref}^{{commit}}").strip(),
+                     "measured_by": f"scripts/progress.py {VERSION}, with the totals of data/vol1_items.json",
+                     "rules": {"newest entry": "the last commit of the first-parent line whose CHANGELOG.md has "
+                                               "this release as its newest entry",
+                               "commit date": "for a release older than the first commit with a CHANGELOG.md: "
+                                              "the last commit of the first-parent line whose commit date, as "
+                                              "git records it, is on or before the release's date"}},
+            "points": points}
+
+
+def dumps(obj):
+    return json.dumps(obj, ensure_ascii=False, indent=1) + "\n"
+
+
+# ---------------------------------------------------------------- the regions of docs/PROGRESS.md
+
 REGION = ("<!-- progress:start -->\n", "<!-- progress:end -->")
 REGION_UNITS = ("<!-- progress-units:start -->\n", "<!-- progress-units:end -->")
+REGION_PARTS = ("<!-- progress-parts:start -->\n", "<!-- progress-parts:end -->")
 
 
 def region(t, r):
@@ -415,19 +658,82 @@ def replace_region(t, r, body):
     return t.split(a)[0] + a + body + b + t.split(b)[1]
 
 
+def progress_md(t, d):
+    for r, body in ((REGION, markdown(d)), (REGION_UNITS, markdown_units(d)), (REGION_PARTS, markdown_parts(d))):
+        t = replace_region(t, r, body)
+    return t
+
+
+def check():
+    """Every file this script writes is what git gives at the commit the record names; returns the problems."""
+    global LEAN_REF
+    problems = []
+    try:
+        rec = json.load(open(RECORD, encoding="utf-8"))
+        commit = rec["meta"]["commit"]
+    except (OSError, ValueError, KeyError) as e:
+        return [f"data/progress.json cannot be read: {e}"]
+    if subprocess.run(["git", "-C", LEAN_GIT, "merge-base", "--is-ancestor", commit, "HEAD"],
+                      capture_output=True).returncode:
+        return [f"data/progress.json measures {commit[:7]}, which is not HEAD or an ancestor of HEAD: run "
+                "python3 scripts/progress.py --update"]
+    LEAN_REF = commit
+    d = compute()
+    if dumps(record(d)) != open(RECORD, encoding="utf-8").read():
+        problems.append(f"data/progress.json differs from what progress.py measures at {commit[:7]}")
+    try:
+        on_disk = open(HISTORY, encoding="utf-8").read()
+    except OSError:
+        on_disk = None
+    if dumps(history(commit)) != on_disk:
+        problems.append(f"data/progress_history.json differs from what git gives through {commit[:7]}")
+    t = open(PROGRESS_MD, encoding="utf-8").read()
+    if progress_md(t, d) != t:
+        problems.append(f"a generated region of docs/PROGRESS.md differs from progress.py's at {commit[:7]}")
+    have = set(releases(git("show", f"{commit}:CHANGELOG.md")))
+    for rel in releases(open(CHANGELOG, encoding="utf-8").read()):
+        if rel not in have:
+            problems.append(f"CHANGELOG.md has the release {rel[0] or ''} {rel[1]}, which the history through "
+                            f"{commit[:7]} does not: commit it, then run python3 scripts/progress.py --update")
+    return problems
+
+
 if __name__ == "__main__":
-    args = sys.argv[1:]
-    if "--ref" in args:
-        LEAN_REF = args[args.index("--ref") + 1]
-    if "--vol2-html" in args:
-        write_vol2_labels(vol2_labels_from_html(args[args.index("--vol2-html") + 1]))
+    logging.basicConfig(level=logging.INFO, stream=sys.stderr, datefmt="%Y-%m-%dT%H:%M:%S%z",
+                        format="%(asctime)s %(levelname)s progress.py: %(message)s")
+    log = logging.getLogger("progress")
+    import argparse
+    ap = argparse.ArgumentParser(description="Progress of the formalization (docs/PROGRESS.md, docs/HISTORY.md).")
+    ap.add_argument("--ref", metavar="REV", help="the commit to measure (default HEAD)")
+    ap.add_argument("--update", action="store_true", help="write the record, its history and docs/PROGRESS.md")
+    ap.add_argument("--check", action="store_true", help="write nothing; exit 1 on any difference")
+    ap.add_argument("--vol2-html", metavar="PATH", help="first rewrite data/vol2_labels.json from this HTML")
+    ap.add_argument("--version", action="version", version=f"progress.py {VERSION} (released {RELEASED})")
+    opts = ap.parse_args()
+    if opts.check and (opts.update or opts.ref or opts.vol2_html):
+        ap.error("--check takes no other option: it measures the commit data/progress.json names")
+    if opts.check:
+        problems = check()
+        for problem in problems:
+            log.error(problem)
+        if problems:
+            sys.exit(1)
+        log.info("data/progress.json, data/progress_history.json and docs/PROGRESS.md match what git gives")
+        sys.exit(0)
+    if opts.ref:
+        LEAN_REF = opts.ref
+    if opts.vol2_html:
+        write_vol2_labels(vol2_labels_from_html(opts.vol2_html))
     d = compute()
     md, mu = markdown(d), markdown_units(d)
-    if "--update" in args:
-        p = os.path.join(R, "docs/PROGRESS.md")
-        t = open(p, encoding="utf-8").read()
-        t = replace_region(t, REGION, md)
-        t = replace_region(t, REGION_UNITS, mu)
-        open(p, "w", encoding="utf-8").write(t)
+    if opts.update:
+        t = open(PROGRESS_MD, encoding="utf-8").read()
+        open(PROGRESS_MD, "w", encoding="utf-8").write(progress_md(t, d))
+        open(RECORD, "w", encoding="utf-8").write(dumps(record(d)))
+        h = history(LEAN_REF)
+        open(HISTORY, "w", encoding="utf-8").write(dumps(h))
+        measured = sum(p["measured"] for p in h["points"])
+        log.info(f"wrote data/progress.json, data/progress_history.json ({measured} of {len(h['points'])} "
+                 f"releases measured) and docs/PROGRESS.md, at {d['lean_commit']}")
     print(mu)
     print(md)

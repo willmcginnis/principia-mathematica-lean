@@ -77,18 +77,10 @@ def hand_copied(c, ex):
     by_kind = (f"counted by the kind of proof ({c['lines_dem']} in PM's printed demonstrations, "
                f"{c['lines_hint']} in our reconstructions of hints, {c['lines_none']} in ")
     return {
-        "README.md": [
-            f"its Dem. lines for the {c['dem']} of the {n} it demonstrates in full, our reconstructions of "
-            f"its hints for the other {c['hint']}",
-            f"A, as printed, kept and marked: {a} of the {n} numbered propositions",
-            f"the same {a} propositions are derived, without Switch",
-            f"over to ✱9: all {n}", f"his rule Switch: all {n}", f"(cross-check): all {n}",
-            uncited + f"; under A, C and L it is {ea} of the {n}, under B {e}",
-            f"Of the {c['lines']} lines of the proofs that cite a definition, " + by_kind
-            + f"our proof of ✱10·01), the definitional part checks under every reading's definitions on "
-            f"{c['rewrites']}, on {c['after_inference']} of them after the inference ✱9·1 or ✱9·13 cited on "
-            f"the same line and on {c['of_cited']} (✱9·25)",
-        ],
+        # README.md states none of these counts (docs/STAR9_READINGS.md does, pinned by
+        # test_page_states_the_counts); it is listed so that a count copied back into it in a checked form
+        # (DEM_HINT, LINES) is still compared with COUNTS.
+        "README.md": [],
         "docs/ARCHITECTURE.md": [
             f"its Dem. lines for {c['dem']} of the {n}, our reconstructions of its hints for {c['hint']}",
         ],

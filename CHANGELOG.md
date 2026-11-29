@@ -1,7 +1,8 @@
 # Changelog
 
 Coverage and semantic changes, newest first, from the git history. Commit hashes are given where a change is
-one commit. Current counts are in [docs/PROGRESS.md](docs/PROGRESS.md).
+one commit. Current counts are in [docs/PROGRESS.md](docs/PROGRESS.md), and the counts at each dated release
+in [docs/HISTORY.md](docs/HISTORY.md).
 
 Releases carry a version from 1.0.0 on; the entries before it are dated only. It is the version of this
 record, not of the export names, which [docs/VERSIONING.md](docs/VERSIONING.md) numbers separately: **major**
@@ -12,6 +13,34 @@ changes no figure and no claim. The latest version and its date are also in [CIT
 
 - **A version for the record** (CHANGELOG.md, CITATION.cff): this entry is the first with a version, by the
   rule above; `tests/test_record_version.py` checks that CITATION.cff gives the newest version and its date.
+- **A front page that rarely moves** (README.md, docs/MAINTAINING.md, CONTRIBUTING.md, docs/README.md):
+  routine updates go to docs/PROGRESS.md and leave the README alone; docs/MAINTAINING.md says what a routine
+  update touches and what counts as a major milestone, and docs/README.md gives each page how often it
+  changes. Off the README: the counts of ✱9 under its four readings, which the README now summarizes without
+  counts, pointing to docs/STAR9_READINGS.md, where each was already stated and pinned (and to
+  docs/STAR9_FOUNDATION.md for the agreement with ✱10's method); the status table, now generated at the
+  commit of the other tables, with its notes and the list of what is not yet done, to docs/PROGRESS.md; the
+  check counts of "Build and check", already in docs/VERIFICATION.md; and the roadmap's lists of tasks,
+  already in the tables of docs/ROADMAP.md. The README shows how many of the roadmap's milestones are met,
+  generated from data/roadmap.json, and one chart. The tests that pinned README text pin the same
+  statements where they now are; `tests/test_progress_record.py` fails if the README states one of the
+  record's routine figures.
+- **The progress record as data, with charts** (data/progress.json, scripts/progress.py, scripts/render.py,
+  scripts/charts.py, docs/charts/, docs/PROGRESS.md): `progress.py --update` writes everything the tables
+  and charts show, for the commit it names, and what the standing checks cover, counted from the files they
+  read; `progress.py --check` fails if any of it differs from what git gives. Charts, each drawn for GitHub's
+  light and dark themes and shown through a `<picture>` element: Vol I, its ranges and Vol II; Vol I by
+  chapter; the standing checks; the roadmap's milestones. No figure changed: the tables now name the
+  current commit, with the same counts as at `22c5aff`.
+- **Progress over time** (data/progress_history.json, docs/HISTORY.md): Vol I's counts at each dated release
+  of this changelog, measured from git by `progress.py` at a commit chosen by rule, never typed;
+  2026-10-04 and 2026-10-08 cannot be measured by today's script, and are recorded with the reason. A new
+  dated release makes `progress.py --check` fail until it is measured.
+- **The roadmap's charts in the same palette, light and dark** (scripts/roadmap_chart.py, docs/roadmap/,
+  scripts/check_svg.py): each chart is a pair of files; a task's status has its colour as well as its
+  shape. The alternative text of the overview, which gave five milestones where the data has six, is now
+  generated from the data. `check_svg.py` checks that each file is one theme of a pair and that the two
+  differ only in colour.
 
 ## 2026-11-28
 

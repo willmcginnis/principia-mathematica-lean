@@ -8,7 +8,10 @@
 # (scripts/mutation/mutate.py --quick), the proofs re-checked by the external checkers con-leche and
 # nanoda (scripts/external_checkers.py; the first run fetches and builds them, about 3 min), and the
 # Python tests in tests/ (which also run AllAxioms.lean, AxiomCheck.lean, fidelity_counts.py and the
-# kernel census ratchet, scripts/kernel_census/census.py --ratchet). Exits nonzero if any of them fails.
+# kernel census ratchet, scripts/kernel_census/census.py --ratchet), and before them the progress record
+# (scripts/progress.py --check: data/progress.json, data/progress_history.json and the tables of
+# docs/PROGRESS.md are what git gives) and its charts (scripts/render.py --check). Exits nonzero if any of
+# them fails.
 # Not here: scripts/kernel_census/census.py --check and mutate.py --full; the long checks run before a
 # release are in scripts/release_check.sh.
 #
@@ -72,6 +75,12 @@ if [ -z "${SKIP_EXTERNAL:-}" ]; then
   step "external checkers: con-leche and nanoda (docs/VERIFICATION.md)"
   python3 scripts/external_checkers.py || fail "external checkers"
 fi
+
+step "progress record and its history (scripts/progress.py --check; docs/HISTORY.md)"
+python3 scripts/progress.py --check || fail "progress.py --check"
+
+step "progress charts and their regions (scripts/render.py --check)"
+python3 scripts/render.py --check || fail "render.py --check"
 
 step "Python tests"
 python3 -m unittest discover -s tests -v || fail "Python tests"

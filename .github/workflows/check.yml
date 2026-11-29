@@ -15,8 +15,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # the full history: tests/test_progress_units.py reads the tree of an earlier commit
-          # (the commit docs/PROGRESS.md's tables name), which a shallow checkout does not have
+          # the full history: tests/test_progress_units.py and scripts/progress.py --check read the tree
+          # of an earlier commit (the commit docs/PROGRESS.md's tables and data/progress.json name), and the
+          # history (data/progress_history.json) is measured at every dated release, which a shallow
+          # checkout does not have
           fetch-depth: 0
 
       - name: Install elan (the toolchain itself comes from lean-toolchain)
