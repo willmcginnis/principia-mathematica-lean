@@ -1,7 +1,7 @@
 {
  "meta": {
   "what": "Progress of the formalization at one commit, measured by scripts/progress.py from the files committed there (docs/PROGRESS.md). Every number is computed; none is entered by hand.",
-  "commit": "0ef53e0b36008cc88157124a8456a3915d082da8",
+  "commit": "1ca535a97c56a4700961dc0f6c83cf06e6950ae5",
   "commit_date": "2026-11-29",
   "measured_by": "scripts/progress.py 1.1.0",
   "totals_from": [
@@ -544,6 +544,8 @@
   "ledger": "data/star9f_ledger.json",
   "page": "docs/STAR9_READINGS.md",
   "numbered": 28,
+  "first": "*9.2",
+  "last": "*9.521",
   "readings": [
    {
     "reading": "A",
