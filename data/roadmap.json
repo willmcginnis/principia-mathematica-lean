@@ -1200,10 +1200,10 @@
       "what": "which checks the digital texts of PM against scans of the printed books"
     },
     {
-      "name": "proof-checking-across-foundations",
+      "name": "Proof checking across foundations",
       "url": "https://github.com/willmcginnis/proof-checking-across-foundations",
       "board": true,
-      "what": "whose board tracks the checking of this repository's derivations underneath Lean"
+      "what": "the progress record of a companion project that is building a small checker for the fragment of Lean these derivations use, with the aim of proving it sound; its README says what exists so far"
     }
   ],
   "sources": {

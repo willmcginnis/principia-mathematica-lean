@@ -4,7 +4,7 @@ Whitehead & Russell's *Principia Mathematica* (first edition, 1910),
 formalized in Lean 4 as a deep embedding.
 
 <!-- generated:readme-companions:start -->
-Companion repositories: [**Principia Mathematica text audit**](https://github.com/willmcginnis/principia-mathematica-text-audit), which checks the digital texts of PM against scans of the printed books; and [**proof-checking-across-foundations**](https://github.com/willmcginnis/proof-checking-across-foundations), whose board tracks the checking of this repository's derivations underneath Lean.
+Companion repositories: [**Principia Mathematica text audit**](https://github.com/willmcginnis/principia-mathematica-text-audit), which checks the digital texts of PM against scans of the printed books; and [**Proof checking across foundations**](https://github.com/willmcginnis/proof-checking-across-foundations), the progress record of a companion project that is building a small checker for the fragment of Lean these derivations use, with the aim of proving it sound; its README says what exists so far.
 
 <sub>Generated from `data/roadmap.json` by `scripts/render.py`.</sub>
 <!-- generated:readme-companions:end -->
