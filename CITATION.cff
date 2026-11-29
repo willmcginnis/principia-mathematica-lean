@@ -9,10 +9,15 @@ title: "Principia Mathematica in Lean 4"
 abstract: >-
   A deep embedding of Whitehead and Russell's Principia Mathematica (first
   edition, 1910) in Lean 4. Its proofs are derived from PM's own primitive
-  propositions. They aim to follow PM's Dem. lines where it prints them and
-  its bracketed hint where it gives only a hint, with the exceptions stated;
-  fidelity ledgers, for every chapter but ✱9–✱10 by ✱10's method, record per
-  proposition what else a proof uses. It covers propositional logic,
+  propositions, except where a registered repair adds a rule: in ✱9 by its
+  own method, the working reading carries Russell's ✱8·13 of the second
+  edition over to ✱9 and a cross-check uses Landini's rule Switch. The
+  proofs aim to follow PM's Dem. lines where it prints them and its
+  bracketed hint where it gives only a hint, with the exceptions stated.
+  Fidelity ledgers record per proposition what else a proof uses, for ✱2–✱5,
+  for ✱9 by its own method and for the formalized chapters from ✱11 through
+  ✱25; ✱1 (primitive propositions and a definition) and ✱9–✱10 by ✱10's
+  method have none. It covers propositional logic,
   apparent variables, ramified types with the axiom of reducibility,
   identity, descriptions, and most of the general theory of classes and
   relations (part of Volume I).

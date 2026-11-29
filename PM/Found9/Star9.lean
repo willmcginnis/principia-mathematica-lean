@@ -8,8 +8,11 @@ import PM.Found9.Base
   Dem. (12 of the 28 numbered propositions), the proof follows it line by line, except ✱9·3's line (3)
   (below); where PM gives only a hint (the other 16), our reconstruction of the hint (`pm_text` in
   data/star9f_ledger.json). A line justified by definitions ("[(4).(✱9·06)]") is stated in its printed
-  form, or in a reconstructed hint in ours, and its definitional part, after any rule cited with it, is
-  checked by Lean as the same proposition, since ✱9·01–✱9·08 are computed.
+  form, or in a reconstructed hint in ours, except ✱9·3's line (4): PM asserts the universal
+  (x) :. φx . ∨ . (y) . φy : ⊃ . φx, and the Lean line states it for each x (`∀ x`, x a real variable,
+  as `allImp` takes it), rewriting line (2) at that x. Its definitional part, after any rule cited
+  with it, is checked by Lean as the same proposition as the Lean line before, since ✱9·01–✱9·08 are
+  computed.
 
   Readings (docs/REPAIRS.md, docs/STAR9_READINGS.md). Every proof here except ✱9·31's is stated for
   every reading `R`, and takes each definitional step by `by_defs`, which checks it under the

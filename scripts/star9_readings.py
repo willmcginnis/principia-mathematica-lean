@@ -19,8 +19,9 @@ sources:
 - data/star9f_ledger.json, for what PM prints to follow (`pm_text`: a Dem., a hint or nothing) and for
   the propositions a proof uses that PM does not cite (`extra_used`, with the readings in which it is
   used: `EXTRA_READINGS`);
-- data/vol1.jsonl, for PM's printed hints (`inline_hint`), to tell which justifications in our
-  reconstructions of hints are PM's printed hint.
+- data/vol1.jsonl, for PM's printed hints (`inline_hint`), to tell which hints name their warrants
+  (checked to be used by the Lean proof) and which justifications in our reconstructions of hints are
+  PM's printed hint.
 
 Usage (from the repository root, after `lake build`):
   python3 scripts/star9_readings.py          write docs/STAR9_READINGS.md
@@ -39,10 +40,16 @@ STAR9 = ROOT / "PM" / "Found9" / "Star9.lean"
 LEDGER = ROOT / "data" / "star9f_ledger.json"
 VOL1 = ROOT / "data" / "vol1.jsonl"
 READINGS = ["A", "C", "L", "B"]
-# A ledger row's `extra_used` holds for every reading unless listed here. ✱9·3's ✱2·08 (Id) is used
-# only in B's branch of `allImp` (PM/Found9/Base.lean: `exI_or_convention`, through `allE` and `ai`);
-# the branch of A and C (the definitions as printed) and that of L are ✱9·13 and ✱9·1 alone. The
-# ledger row's `reason` says so; `extra_by_reading` checks that it still does.
+# A ledger row's `extra_used` lists the propositions PM does not cite that the proof term depends on,
+# as Checks/LedgerCheck.lean (check 3) follows the constants of a proof through its helpers; it holds
+# for every reading unless listed here. ✱9·3's ✱2·08 (Id) comes in only through B's branch of `allImp`
+# (PM/Found9/Base.lean), `exI_or_convention`: its case for a consequent that begins with a universal
+# quantifier calls `allE_or_convention`, then `allE` and `inst`, whose B branch is `ai_convention`,
+# whose case for an elementary proposition is Id (`eId`). ✱9·3's consequent is elementary, so the case
+# it takes is ∃-introduction (`exI`) alone: the counts 7/7/7/8 (A, C, L, B) are of the ledger's
+# proof-term dependencies, not of what that case runs. The branch of A and C (the definitions as
+# printed) and that of L are ✱9·13 and ✱9·1 alone. The ledger row's `reason` says so;
+# `extra_by_reading` checks that it still does.
 EXTRA_READINGS = {"*9.3": ("B",)}
 EXTRA_REASON = {"*9.3": ("Under the alternative convention B", "Id (*2.08)",
                          "as printed (A and C) and in *9+ (L) it does not")}
@@ -170,6 +177,49 @@ def printed_hints():
     return out
 
 
+# What a citation in a printed hint stands for in a Lean proof of PM/Found9/Star9.lean.
+HINT_TOKENS = {"Id": "eId", "✱9·13": "Thm9.gen", "✱9·21": "f9_21", "✱9·22": "f9_22", "✱9·23": "f9_23",
+               "(✱9·04)": "by_defs"}
+
+
+def hint_parts(h):
+    """The citations of a printed hint: "Id.✱9·13·21" is Id, ✱9·13, ✱9·21; "✱9·23.(✱9·04)" is ✱9·23,
+    (✱9·04)."""
+    out = []
+    for part in h.split("."):
+        m = re.fullmatch(r"(\(?)✱(\d+)((?:·\d+)+)(\)?)", part)
+        if not m:
+            out.append(part)
+            continue
+        for n in m.group(3).split("·")[1:]:
+            out.append(f"{m.group(1)}✱{m.group(2)}·{n}{m.group(4)}")
+    return out
+
+
+def proof_body(thm):
+    """The proof term of `theorem thm` in PM/Found9/Star9.lean, comments removed."""
+    lines = STAR9.read_text(encoding="utf-8").split("\n")
+    start = next(i for i, l in enumerate(lines) if re.match(rf"theorem {thm}\b", l))
+    body = []
+    for l in lines[start:]:
+        if body and (l.startswith(("theorem", "def", "/-", "abbrev")) or not l.strip()):
+            break
+        body.append(l.partition("--")[0])
+    return " ".join(body).split(":=", 1)[1]
+
+
+def warranted_hints(led):
+    """The numbered propositions PM proves by a hint that names its warrants ("Id.✱9·13·21"), not
+    "As above", "Proof as above" or "Similar proof"; checked that the Lean proof uses each."""
+    ph = printed_hints()
+    out = [i for i, r in led.items() if i.startswith("*9.") and r["pm_text"] == "hint" and "✱" in ph.get(i, "")]
+    for i in out:
+        body = proof_body("f" + i[1:].replace(".", "_"))
+        for part in hint_parts(ph[i]):
+            assert HINT_TOKENS[part] in body, f"{i}: the proof does not use {part} ({HINT_TOKENS[part]})"
+    return out
+
+
 def prop_of(thm):
     """The PM number a theorem of Star9.lean is a proof of, or a step of: `f9_31_dem` is "*9.31"."""
     m = re.match(r"f(\d+)_(\d+)", thm)
@@ -227,6 +277,14 @@ def render():
     hint_pm = [s for s in steps if led[prop_of(s[0])]["pm_text"] == "hint"
                and s[2].strip("[]") == ph.get(prop_of(s[0]))]
     hint_pm_txt = "; ".join(f"{star(prop_of(s[0]))}'s, `{s[2]}`" for s in hint_pm)
+    warranted = warranted_hints(led)
+    unwarranted = [i for i in hint if i not in warranted]
+    vague = sorted({ph[i] for i in unwarranted}, key=lambda h: h.lower())
+    assert all(i in ph for i in hint) and all("✱" not in h for h in vague), vague
+    warranted_txt = (", ".join(f"{star(i)}'s [{ph[i]}]" for i in warranted[:-1]) + f" and "
+                     f"{star(warranted[-1])}'s [{ph[warranted[-1]]}]")
+    vague_txt = ", ".join(f"\"{h}\"" for h in vague[:-1]) + f" or \"{vague[-1]}\""
+    by_text_hint = sum(led[prop_of(s[0])]["pm_text"] == "hint" for s in steps)
     readings_txt = lambda rs: ", ".join(rs[:-1]) + " and " + rs[-1] if len(rs) > 1 else rs[0]
     # Under L's definitions (✱9·yy, ✱9·zz in place of R2's order), the propositions derived under A are
     # the same propositions, and L's proofs of them use no Switch (table (b)).
@@ -252,7 +310,8 @@ def render():
     w("  PM printed stays visible.")
     w("- **C, as printed + ✱8·13 (working, default)**: the same definitions, and Russell's rule ✱8·13 of")
     w("  the second edition (1925, Vol. I, Appendix A, p. 636) carried over to ✱9 (`Reading.russell`,")
-    w("  `Thm9.exch`; R1, R2 in REPAIRS.md): the authors' own repair.")
+    w("  `Thm9.exch`; R1, R2 in REPAIRS.md). Russell printed ✱8·13 for the second edition's ✱8, which")
+    w("  replaces ✱9; carrying it over to ✱9 is our transposition (R1).")
     w("- **L, Landini's ✱9+ (published variant, cross-check)**: Landini's repair of ✱9 (2000, p. 64):")
     w("  ✱9·01–✱9·08 as printed, ✱9·yy and ✱9·zz for two quantifiers of the same kind (`PF.orPlus`), and")
     w("  the rule Switch (`Reading.withSwitch`; R3). Kept as a checked variant, credited; not the default.")
@@ -279,9 +338,13 @@ def render():
         f"{len(numbered)} numbered propositions ({stars(dem)}) and only a hint for the other {len(hint)}. "
         f"For the {len(dem)} the proofs follow PM's Dem. lines, one Lean step per line except at ✱9·3, "
         "whose Lean proof takes line (4) at each x from line (2) and so has no step for PM's line (3), "
-        f"which is line (2) under (x) by ✱9·13. For the {len(hint)} they follow our reconstruction of the hinted proof, so there the "
-        "lines are ours, not PM's, and so are their justifications, except "
-        f"{hint_pm_txt}, which is PM's printed hint. Of the "
+        f"which is line (2) under (x) by ✱9·13. For the {len(hint)} they follow our reconstruction of the "
+        "hinted proof, so there the lines are ours, not PM's. "
+        f"Of the {len(hint)} hints, {len(warranted)} name their warrants, {warranted_txt}, and the Lean "
+        f"proofs use them; the other {len(unwarranted)} say only {vague_txt} (`inline_hint` in "
+        "data/vol1.jsonl). "
+        f"Of the {by_text_hint} lines of these reconstructions that cite a definition, the "
+        f"justifications are ours, except {hint_pm_txt}, which is PM's printed hint. Of the "
         f"{len(dem_a) + len(hint_a)} derived under A, {len(dem_a)} follow a printed demonstration and "
         f"{len(hint_a)} a reconstructed hint.",
         f"- **Propositions PM does not cite.** Across the readings, {len(extra)} of the {len(numbered)} "
@@ -289,15 +352,19 @@ def render():
         f"({stars(extra)}; `extra_used` in the ledger). Under {readings_txt(less)} it is "
         f"{len(ex[less[0]])} of the {len(numbered)}: all but "
         + ", ".join(f"{star(i)}, whose " + ", ".join(star(e) for e in led[i]["extra_used"])
-                    + " (Id) is used only in the branch of `allImp` (PM/Found9/Base.lean) for "
-                    + readings_txt(list(EXTRA_READINGS[i]))
+                    + " (Id) the ledger counts under "
+                    + readings_txt(list(EXTRA_READINGS[i])) + " only"
                     for i in extra if i not in ex[less[0]])
-        + f"; under {readings_txt(full)}, {len(extra)}.",
+        + f"; under {readings_txt(full)}, {len(extra)}. These are counts of the proof terms' "
+        "dependencies, as Checks/LedgerCheck.lean follows them: ✱9·3's ✱2·08 comes in through B's branch "
+        "of `allImp` (PM/Found9/Base.lean), `exI_or_convention`, whose case for a consequent that begins "
+        "with a universal quantifier goes through `allE` and `inst`, whose B branch ends in Id; ✱9·3's consequent is "
+        "elementary, and the case it takes is ∃-introduction (✱9·1) alone.",
         f"Of the {len(steps)} lines of the proofs that cite a definition, counted by the kind of proof "
         f"({by_text['dem']} in PM's printed demonstrations, {by_text['hint']} in our reconstructions of "
         f"hints, {by_text['none']} in our proof of ✱10·01), the definitional part checks under the "
-        f"definitions of every reading on {len(checked)}: on {len(before)} the line is the line before, "
-        f"rewritten by definitions; on {len(infer)}, lines {infer_txt}, it is what ✱9·1 or ✱9·13, cited "
+        f"definitions of every reading on {len(checked)}: on {len(before)} the line is the line before in "
+        f"the Lean proof, rewritten by definitions (at ✱9·3's line (4), line (2) at the same x); on {len(infer)}, lines {infer_txt}, it is what ✱9·1 or ✱9·13, cited "
         f"on the same line, gives from the line before; on {len(cited)}, {cited_txt}. "
         "The remaining one, ✱9·31 from line (3) to line (4), one of PM's printed lines, is not a "
         "definitional rewrite under the definitions as printed (A, C), nor under L's: it is the second of "

@@ -25,7 +25,8 @@ print. Formulas are written in PM's notation; "…" marks an omission.
 
 "✱9's method" and "✱10's method" are PM's two ways of founding the theory of apparent variables (p. 144).
 This repository is built on ✱10's ([STAR9_DESIGN.md](STAR9_DESIGN.md)). A parallel foundation built from
-✱9's own primitive propositions is in `PM/Found9/` ([STAR9_FOUNDATION.md](STAR9_FOUNDATION.md)); rows A28
+✱9's own primitive propositions, with a registered added rule in two of its readings (✱8·13 carried over in
+C, Landini's Switch in L; [REPAIRS.md](REPAIRS.md)), is in `PM/Found9/` ([STAR9_FOUNDATION.md](STAR9_FOUNDATION.md)); rows A28
 and A29 give what it shows about the two methods.
 
 ## A. Deduction, ✱1–✱5, and the two methods of ✱9–✱10

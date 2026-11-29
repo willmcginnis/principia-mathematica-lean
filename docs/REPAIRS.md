@@ -135,8 +135,9 @@ context, the prefix. ✱8·13 adds the converse direction and the exchange of tw
 same kind, as primitive. So it is a new constructor of `Thm9` beside `switch`, sharing `Sep`; Switch
 stays as L's rule.
 
-**Why this repair.** It is the authors' own fix: Russell's rule for the chapter that replaces ✱9, as
-he stated it. It leaves the printed definitions ✱9·01–✱9·08 alone; the printed ✱9·07 and ✱9·08
+**Why this repair.** It is Russell's own rule, as he stated it: he printed ✱8·13 for the second
+edition's ✱8, the chapter that replaces ✱9 (Appendix A); carrying it over to ✱9 is our transposition
+(above). It leaves the printed definitions ✱9·01–✱9·08 alone; the printed ✱9·07 and ✱9·08
 consistently put the universal quantifier first, a deliberate pattern rather than a slip. Landini
 noted the connection (2000, §6, pp. 75–76, quoting ✱8·13: "This suggests that Russell himself had
 noticed the flaw of the original ✱9"); we have now read ✱8·13 in the second edition itself. Landini's
@@ -237,8 +238,8 @@ however, definitions dfs(P)p would be ambiguous" (Landini, p. 64).
 
 **Why it is kept, and why it is not the default.** It is a published repair, credited to Landini, who
 also found the flaw (§4), and it comes with his proof that ✱9+ is complete for first-order logic
-without identity (§5). It is not the authors' own fix, and it replaces the authors' order for two
-quantifiers of the same kind (R2) with ✱9·zz. Its completeness proof is not a reason to prefer it: the
+without identity (§5). Unlike ✱8·13, it is not a rule the authors printed, and it replaces the
+authors' order for two quantifiers of the same kind (R2) with ✱9·zz. Its completeness proof is not a reason to prefer it: the
 project proves such guarantees itself (R1, Status). It is kept as a checked variant: a second,
 independently published repair through which PM's proofs go.
 

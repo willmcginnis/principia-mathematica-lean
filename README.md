@@ -12,8 +12,9 @@ which checks the digital texts of PM against scans of the printed books.
 PM's formulas are a data type inside Lean, and PM's primitive propositions are the rules
 of an embedded proof system. Every PM theorem here is derived from those rules alone:
 ✱1·1–✱1·6, the primitive propositions of ✱10's alternative method, and from ✱12 on
-the axiom of reducibility (✱12·1, ✱12·11). Lean's own logic checks the derivations;
-it is not used to prove PM's theorems directly.
+the axiom of reducibility (✱12·1, ✱12·11); ✱9 by its own method, below, uses ✱9's primitive
+propositions, and in two of its readings a registered rule that ✱9 does not have. Lean's own logic
+checks the derivations; it is not used to prove PM's theorems directly.
 
 PM gives two ways of founding the theory of apparent variables, ✱9's and ✱10's (p. 144).
 The repository is built on ✱10's. Beside it, `PM/Found9/` builds ✱9's own method from
@@ -39,14 +40,15 @@ under four readings, each registered as a repair or kept as printed ([docs/REPAI
   ambiguity at ✱9·31 is real, not as precedent.
 
 Across the readings, 8 of the 28 ledger rows record a proposition that the proof uses and PM does
-not cite there; under A, C and L it is 7 of the 28, under B 8 (✱9·3's ✱2·08 is used in B's proof
-only). Of the 48 lines of the proofs that cite a definition, counted by the kind of proof (27 in PM's
-printed demonstrations, 20 in our reconstructions of hints, 1 in our proof of ✱10·01), the
-definitional part checks under every reading's definitions on 47, on 4 of them after the inference
-✱9·1 or ✱9·13 cited on the same line and on 1 (✱9·25) as the instance of ✱9·23 that it cites.
-Under the definitions as printed the remaining one, ✱9·31 from line (3) to line (4), one of PM's
-printed lines, is not a definitional rewrite: the second of the two misapplications of ✱9·03 that
-Landini identified, his 4→5, which ✱8·13 takes in C
+not cite there; under A, C and L it is 7 of the 28, under B 8 (counts of the proof terms'
+dependencies: ✱9·3's ✱2·08 comes in only through B's branch of `allImp`, by a general helper whose
+case for ✱9·3 is ∃-introduction alone). Of the 48 lines of the proofs that cite a definition,
+counted by the kind of proof (27 in PM's printed demonstrations, 20 in our reconstructions of hints,
+1 in our proof of ✱10·01), the definitional part checks under every reading's definitions on 47, on
+4 of them after the inference ✱9·1 or ✱9·13 cited on the same line and on 1 (✱9·25) as the instance
+of ✱9·23 that it cites. Under the definitions as printed the remaining one, ✱9·31 from line (3) to
+line (4), one of PM's printed lines, is not a definitional rewrite: the second of the two
+misapplications of ✱9·03 that Landini identified, his 4→5, which ✱8·13 takes in C
 ([docs/STAR9_READINGS.md](docs/STAR9_READINGS.md)).
 
 The theorem `star9_iff_star10` states that ✱9's method and ✱10's agree. Every ✱9 theorem is a ✱10
@@ -60,9 +62,13 @@ asserts an instance of ✱9·1 that is false there; ✱10's is sound in every st
 The proofs aim to follow PM's own: one Lean line per line of PM's *Dem.*, or, where PM gives
 only a bracketed hint, a proof built from the hint; the exceptions are named in the docstrings
 and ledgers (by ✱9's method, ✱9·3's Lean proof takes its line (4) from line (2), with no step for
-line (3)). Ledgers record, for each proposition of ✱1–✱5, of ✱9 by its own method and of ✱11–✱25,
-anything a proof needs that PM does not cite; ✱9–✱10 by ✱10's method have none, and their
-docstrings name the steps PM leaves tacit ([docs/FIDELITY.md](docs/FIDELITY.md)).
+line (3)). Ledgers record, for each proposition of ✱2–✱5, of ✱9 by its own method (with the four ✱10
+results it proves) and of the formalized chapters from ✱11 through ✱25 (✱11–✱14, ✱20–✱25), anything
+a proof needs that PM does not cite. ✱1, whose numbered items are primitive propositions and a
+definition, has no ledger rows; ✱9–✱10 by ✱10's method have no ledger, and their docstrings name the
+steps PM leaves tacit ([docs/FIDELITY.md](docs/FIDELITY.md)). Where a registered repair adds a rule
+(✱8·13 carried over in reading C, Landini's Switch in L; [docs/REPAIRS.md](docs/REPAIRS.md)), the
+proofs that use it are derived from PM's primitive propositions and that rule.
 
 The types are PM's 1910 ramified types, with functions of one and two arguments.
 

@@ -6,41 +6,53 @@ one commit. Current counts are in [docs/PROGRESS.md](docs/PROGRESS.md).
 ## 2026-11-28
 
 - **✱9 by its own method: the summary overstated what is checked against PM's text** (docs/STAR9_READINGS.md,
-  README.md, docs/REPAIRS.md, docs/STAR9_FOUNDATION.md, docs/ARCHITECTURE.md, docs/PM_CLAIMS.md, CITATION.cff,
-  data/star9f_ledger.json, and the docstrings of PM/Found9/Star9.lean, Syntax.lean and Equiv.lean). It said
-  that 27 of the 28 numbered ✱9 propositions are derived "along PM's Dem. lines" under the definitions as
-  printed, and that 47 of "the 48 steps PM justifies by definitions" are definitional rewrites. PM prints a
-  demonstration for 12 of the 28 (✱9·2, ✱9·21, ✱9·22, ✱9·3, ✱9·31, ✱9·32, ✱9·34, ✱9·36, ✱9·4, ✱9·5, ✱9·51,
-  ✱9·52) and only a hint for the other 16, whose proofs here are our reconstructions; of the 27 derived as
-  printed, 11 follow a printed demonstration and 16 a reconstructed hint. Across the readings, 8 of the 28
-  ledger rows record a proposition that the proof uses and PM does not cite there; under A, C and L it is 7,
-  under B 8 (✱9·3's ✱2·08 is used only in B's branch of `allImp`). Of the 48 lines that cite a definition,
-  counted by the kind of proof, 27 are in PM's printed demonstrations, 20 in our reconstructions of hints
-  (their justifications are ours, except ✱9·25's, `[✱9·23.(✱9·04)]`, which is PM's printed hint) and 1 in
-  ✱10·01. On 47 the definitional part checks under the definitions of every reading: on 42 the line is the
-  line before rewritten, on 4 (lines (2) and (3) of ✱9·5 and ✱9·501) what the rule ✱9·1 or ✱9·13 cited on
-  the same line gives from the line before, on 1 (✱9·25) the instance of ✱9·23 that it cites. Of PM's 27
-  printed lines it checks on 26 under the definitions as printed; the other is ✱9·31's line (4), the second of the two
-  misapplications of ✱9·03 that Landini (2000, §4) identified. The Lean proof of ✱9·3 takes its line (4)
-  from line (2), with no step for line (3); PM_CLAIMS A10 now gives its range as ✱9·3–✱9·521, 9
-  demonstrations and 13 hints. The four ✱10 results are derivations by ✱9's method, not along PM's lines:
-  PM gives no proof of ✱10·01 there, and ✱10·1's proof does not use the hinted ✱9·2. CITATION.cff now
-  describes following PM's Dem. lines and hints as the project's aim, with stated exceptions, and the
-  ledgers as covering every chapter but ✱9–✱10 by ✱10's method. ✱9 prints no definition for two
-  quantifiers of the same kind, which ✱9·3 and ✱9·31 need; the order used (R2) is that of PM's own last
-  lines of ✱9·3 and ✱9·31 and of ✱8, and with Landini's ✱9·yy and ✱9·zz instead the same 27 propositions
-  are derived, without Switch. The README now says that our repair carries Russell's ✱8·13 (second
-  edition, Appendix A) over to ✱9, rather than calling it the authors' fix. Also corrected: the restriction
-  on the side condition of ✱8·13 and Switch is not stated by the wording of ✱8·13 or by the sentence of
-  Switch quoted from Landini's p. 64, and whether the rest of his paper states it is not yet checked (the
-  docs had said "Landini's wording" without that limit); the claim that the restriction "holds of itself"
-  where every function has one variable is withdrawn, since (x) : (∃y) : (z) . (χx ≡ χz) ∨ (χy ≡ ∼χz) is
-  valid and the exchanged proposition is false for every χ that is not constant; the counterexample to the
-  unrestricted rule bound (z) twice in its prose; the census of PM/Found9 gave 3033 lines, not 3046.
-  `tests/test_star9_readings.py` now recomputes these counts from the ledger, data/vol1.jsonl and the
-  proofs, and pins each statement of them that README.md, docs/ARCHITECTURE.md, docs/REPAIRS.md,
-  docs/STAR9_FOUNDATION.md, docs/PM_CLAIMS.md, docs/ROADMAP.md, data/roadmap.json and PM/Found9/Star9.lean
-  copy by hand, so that changing any one of those numbers fails. No statement or proof changes.
+  README.md, docs/REPAIRS.md, docs/STAR9_FOUNDATION.md, docs/ARCHITECTURE.md, docs/PM_CLAIMS.md,
+  docs/NAMING.md, CITATION.cff, data/star9f_ledger.json, data/naming/readings.json, and the docstrings of
+  PM/Found9/Star9.lean, System.lean, Syntax.lean and Equiv.lean). It said that 27 of the 28 numbered ✱9
+  propositions are derived "along PM's Dem. lines" under the definitions as printed, and that 47 of "the 48
+  steps PM justifies by definitions" are definitional rewrites. PM prints a demonstration for 12 of the 28
+  (✱9·2, ✱9·21, ✱9·22, ✱9·3, ✱9·31, ✱9·32, ✱9·34, ✱9·36, ✱9·4, ✱9·5, ✱9·51, ✱9·52) and only a hint for the
+  other 16, whose proofs here are our reconstructions (three of those hints, at ✱9·23, ✱9·24 and ✱9·25, name
+  their warrants, and the proofs use them); of the 27 derived as printed, 11 follow a printed demonstration
+  and 16 a reconstructed hint. Across the readings, 8 of the 28 ledger rows record a proposition that the
+  proof uses and PM does not cite there; under A, C and L it is 7, under B 8, counts of the proof terms'
+  dependencies (✱9·3's ✱2·08 comes in only through B's branch of `allImp`, by a general helper whose case for
+  ✱9·3 is ∃-introduction alone). Of the 48 lines that cite a definition, counted by the kind of proof, 27 are
+  in PM's printed demonstrations, 20 in our reconstructions of hints (their justifications are ours, except
+  ✱9·25's, `[✱9·23.(✱9·04)]`, which is PM's printed hint) and 1 in ✱10·01. On 47 the definitional part checks
+  under the definitions of every reading: on 42 the line is the Lean proof's line before rewritten, on 4
+  (lines (2) and (3) of ✱9·5 and ✱9·501) what the rule ✱9·1 or ✱9·13 cited on the same line gives from the
+  line before, on 1 (✱9·25) the instance of ✱9·23 that it cites. Of PM's 27 printed lines it checks on 26
+  under the definitions as printed; the other is ✱9·31's line (4), the second of the two misapplications of
+  ✱9·03 that Landini (2000, §4) identified. The Lean proof of ✱9·3 takes its line (4) from line (2), with no
+  step for line (3), and states it for each x where PM asserts it as a universal, (x) :. φx . ∨ . (y) . φy : ⊃
+  . φx (the module docstring and STAR9_FOUNDATION §5 had said that every line citing a definition is stated in
+  its printed form); PM_CLAIMS A10 now gives its range as ✱9·3–✱9·521, 9 demonstrations and 13 hints. The four
+  ✱10 results are derived by ✱9's method: ✱10·11 by PM's hint, ✱9·13 (`Thm9.gen`); ✱10·01 with no proof of
+  PM's to follow there; ✱10·1 without the hinted ✱9·2, which ✱9 proves for elementary functions; ✱10·12
+  without the hinted ✱9·25, as Id for every function, its two sides being the same proposition by ✱9·04 (p.
+  146). CITATION.cff and README.md now describe following PM's Dem. lines and hints as the project's aim, with
+  stated exceptions; say that the proofs are derived from PM's primitive propositions except where a
+  registered repair adds a rule (✱8·13 carried over in C, Landini's Switch in L), as docs/PM_CLAIMS.md now
+  says of PM/Found9; and give the ledgers' coverage as ✱2–✱5, ✱9 by its own method and the formalized chapters
+  from ✱11 through ✱25 (✱1 has no ledger rows; ✱9–✱10 by ✱10's method have no ledger). ✱9 prints no definition
+  for two quantifiers of the same kind, which ✱9·3 and ✱9·31 need; the order used (R2) is that of PM's own
+  last lines of ✱9·3 and ✱9·31 and of ✱8, and with Landini's ✱9·yy and ✱9·zz instead the same 27 propositions
+  are derived, without Switch. README.md, docs/STAR9_READINGS.md, docs/REPAIRS.md, docs/STAR9_FOUNDATION.md,
+  docs/NAMING.md, data/naming/readings.json and PM/Found9/System.lean now say that Russell printed ✱8·13 for
+  the second edition's ✱8 (Appendix A) and that carrying it over to ✱9 is our transposition (R1), rather than
+  calling reading C the authors' own fix or repair. Also corrected: the restriction on the side condition of
+  ✱8·13 and Switch is not stated by the wording of ✱8·13 or by the sentence of Switch quoted from Landini's p.
+  64, and whether the rest of his paper states it is not yet checked (the docs had said "Landini's wording"
+  without that limit); the claim that the restriction "holds of itself" where every function has one variable
+  is withdrawn, since (x) : (∃y) : (z) . (χx ≡ χz) ∨ (χy ≡ ∼χz) is valid and the exchanged proposition is
+  false for every χ that is not constant; the counterexample to the unrestricted rule bound (z) twice in its
+  prose (docs/REPAIRS.md, docs/STAR9_FOUNDATION.md, Equiv.lean); the census of PM/Found9 gave 3033 lines, and
+  the files now have 3049. `tests/test_star9_readings.py` now recomputes these counts from the ledger,
+  data/vol1.jsonl and the proofs, and pins the statements of them that README.md, docs/ARCHITECTURE.md,
+  docs/REPAIRS.md, docs/STAR9_FOUNDATION.md, docs/PM_CLAIMS.md, docs/ROADMAP.md, data/roadmap.json,
+  data/README.md and PM/Found9/Star9.lean copy by hand, each listed in the test (`hand_copied`); changing any
+  number of a listed statement fails, which a test checks for each one. No statement or proof changes.
 
 - **The corrections at ✱23·81, ✱25·37 and ✱25·412 were published by Whitehead and Russell** (docs/FIDELITY.md).
   They are entries of Whitehead and Russell's own "Additional Errata to Volume I", printed in Vol II (1912),

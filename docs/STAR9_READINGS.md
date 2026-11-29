@@ -12,7 +12,8 @@ here is **[MEAS]**.
   PM printed stays visible.
 - **C, as printed + ✱8·13 (working, default)**: the same definitions, and Russell's rule ✱8·13 of
   the second edition (1925, Vol. I, Appendix A, p. 636) carried over to ✱9 (`Reading.russell`,
-  `Thm9.exch`; R1, R2 in REPAIRS.md): the authors' own repair.
+  `Thm9.exch`; R1, R2 in REPAIRS.md). Russell printed ✱8·13 for the second edition's ✱8, which
+  replaces ✱9; carrying it over to ✱9 is our transposition (R1).
 - **L, Landini's ✱9+ (published variant, cross-check)**: Landini's repair of ✱9 (2000, p. 64):
   ✱9·01–✱9·08 as printed, ✱9·yy and ✱9·zz for two quantifiers of the same kind (`PF.orPlus`), and
   the rule Switch (`Reading.withSwitch`; R3). Kept as a checked variant, credited; not the default.
@@ -39,25 +40,31 @@ What the first row of the table counts, with three qualifications (data/star9f_l
   only a hint for the other 16. For the 12 the proofs follow PM's Dem. lines, one Lean step per line
   except at ✱9·3, whose Lean proof takes line (4) at each x from line (2) and so has no step for
   PM's line (3), which is line (2) under (x) by ✱9·13. For the 16 they follow our reconstruction of
-  the hinted proof, so there the lines are ours, not PM's, and so are their justifications, except
-  ✱9·25's, `[✱9·23.(✱9·04)]`, which is PM's printed hint. Of the 27 derived under A, 11 follow a
-  printed demonstration and 16 a reconstructed hint.
+  the hinted proof, so there the lines are ours, not PM's. Of the 16 hints, 3 name their warrants,
+  ✱9·23's [Id.✱9·13·21], ✱9·24's [Id.✱9·13·22] and ✱9·25's [✱9·23.(✱9·04)], and the Lean proofs use
+  them; the other 13 say only "As above", "Proof as above" or "Similar proof" (`inline_hint` in
+  data/vol1.jsonl). Of the 20 lines of these reconstructions that cite a definition, the
+  justifications are ours, except ✱9·25's, `[✱9·23.(✱9·04)]`, which is PM's printed hint. Of the 27
+  derived under A, 11 follow a printed demonstration and 16 a reconstructed hint.
 - **Propositions PM does not cite.** Across the readings, 8 of the 28 ledger rows record a
   proposition that the proof uses and PM does not cite there (✱9·3, ✱9·33, ✱9·5, ✱9·501, ✱9·51,
   ✱9·511, ✱9·52, ✱9·521; `extra_used` in the ledger). Under A, C and L it is 7 of the 28: all but
-  ✱9·3, whose ✱2·08 (Id) is used only in the branch of `allImp` (PM/Found9/Base.lean) for B; under
-  B, 8.
+  ✱9·3, whose ✱2·08 (Id) the ledger counts under B only; under B, 8. These are counts of the proof
+  terms' dependencies, as Checks/LedgerCheck.lean follows them: ✱9·3's ✱2·08 comes in through B's
+  branch of `allImp` (PM/Found9/Base.lean), `exI_or_convention`, whose case for a consequent that
+  begins with a universal quantifier goes through `allE` and `inst`, whose B branch ends in Id;
+  ✱9·3's consequent is elementary, and the case it takes is ∃-introduction (✱9·1) alone.
 
 Of the 48 lines of the proofs that cite a definition, counted by the kind of proof (27 in PM's
 printed demonstrations, 20 in our reconstructions of hints, 1 in our proof of ✱10·01), the
 definitional part checks under the definitions of every reading on 47: on 42 the line is the line
-before, rewritten by definitions; on 4, lines (2) and (3) of ✱9·5 and of ✱9·501, it is what ✱9·1 or
-✱9·13, cited on the same line, gives from the line before; on 1, ✱9·25's line, where it is the
-instance of ✱9·23 that the line cites. The remaining one, ✱9·31 from line (3) to line (4), one of
-PM's printed lines, is not a definitional rewrite under the definitions as printed (A, C), nor under
-L's: it is the second of the two misapplications of ✱9·03 that Landini (2000, §4) identified, his
-4→5. In C, Russell's ✱8·13, carried over to ✱9 from Appendix A of the second edition, takes that
-step; in L, Switch.
+before in the Lean proof, rewritten by definitions (at ✱9·3's line (4), line (2) at the same x); on
+4, lines (2) and (3) of ✱9·5 and of ✱9·501, it is what ✱9·1 or ✱9·13, cited on the same line, gives
+from the line before; on 1, ✱9·25's line, where it is the instance of ✱9·23 that the line cites. The
+remaining one, ✱9·31 from line (3) to line (4), one of PM's printed lines, is not a definitional
+rewrite under the definitions as printed (A, C), nor under L's: it is the second of the two
+misapplications of ✱9·03 that Landini (2000, §4) identified, his 4→5. In C, Russell's ✱8·13, carried
+over to ✱9 from Appendix A of the second edition, takes that step; in L, Switch.
 
 | | A, as printed | C, as printed + ✱8·13 (working, default) | L, Landini's ✱9+ (published variant, cross-check) | B, alternative convention (cross-check) |
 |---|---|---|---|---|
@@ -203,7 +210,7 @@ proposition the line cites (1: ✱9·25's line):
 
 | Theorem | Line of Star9.lean | PM's justification | Checked under | Under the other definitions |
 |---|---|---|---|---|
-| `f9_31` | 210 | `[(3).(✱9·03·02)] (4)` | B | different propositions in A and C (`f9_31_step`) and in L (`f9_31_step_plus`); in C the step is taken by ✱8·13 (`f9_31_russell`), in L by Switch (`f9_31_switch`) |
+| `f9_31` | 213 | `[(3).(✱9·03·02)] (4)` | B | different propositions in A and C (`f9_31_step`) and in L (`f9_31_step_plus`); in C the step is taken by ✱8·13 (`f9_31_russell`), in L by Switch (`f9_31_switch`) |
 
 Every line whose definitional part is checked under all three definitions, by theorem:
 

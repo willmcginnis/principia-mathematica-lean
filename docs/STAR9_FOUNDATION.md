@@ -15,8 +15,9 @@ judgement.
 - The project checks such claims rather than adopting them. PM/Found9/ builds ✱9's method alongside the
   existing foundation (no file of ✱10's foundation is changed) and checks the agreement.
 - ✱9's definitions of disjunction, as printed, do not support one step of PM's own proof of ✱9·31
-  (§3). Landini found this flaw and published a repair (2000, §4; §10 below). The authors' own later
-  fix is a rule of the second edition, ✱8·13 (1925; §10). So ✱9 is formalized under four readings:
+  (§3). Landini found this flaw and published a repair (2000, §4; §10 below). Russell printed a rule,
+  ✱8·13, for the second edition's ✱8, which replaces ✱9 (1925; §10); carrying it over to ✱9 is our
+  transposition (R1 in REPAIRS.md). So ✱9 is formalized under four readings:
   - **A, as printed**: the definitions as printed, kept so that what PM printed stays visible;
   - **C, as printed + ✱8·13** (the working reading, the default): the same definitions and Russell's
     rule ✱8·13 of the second edition, carried over to ✱9;
@@ -207,11 +208,16 @@ Names: `PM.F9.f9_21` is ✱9·21 by ✱9's method; `PM.q9_21` (PM/Star10.lean) i
   lines for the 12 it demonstrates in full, along our reconstruction of the hint for the other 16
   (`pm_text` in the ledger). Across the readings, 8 of the 28 ledger rows record a proposition that
   the proof uses and PM does not cite there (`extra_used`); under A, C and L it is 7 of the 28, under
-  B 8 (✱9·3's ✱2·08 is used only in B's branch of `allImp`). Each line that cites a definition
-  ("[(4).(✱9·06)]") is stated in the form PM prints, or in a reconstructed hint in ours, and Lean
-  accepts it as the same proposition as the line before (on lines (2) and (3) of ✱9·5 and ✱9·501, as
-  what the rule ✱9·1 or ✱9·13 cited with it gives from the line before; on ✱9·25's, as the instance
-  of ✱9·23 it cites), except ✱9·31's line (4), which it accepts under B only.
+  B 8 (counts of the proof terms' dependencies: ✱9·3's ✱2·08 comes in only through B's branch of
+  `allImp`, by a general helper whose case for ✱9·3's elementary consequent is ∃-introduction alone).
+  Each line that cites a definition ("[(4).(✱9·06)]") is stated in the form PM prints, or in a
+  reconstructed hint in ours, except ✱9·3's line (4): PM asserts the universal
+  (x) :. φx . ∨ . (y) . φy : ⊃ . φx, and the Lean line states it for each x (a Lean "for all x", with
+  x a real variable, as ✱9·21's rule form `allImp` takes it), rewriting line (2) at that x. Lean
+  accepts each as the same proposition as the line before in the Lean proof (on lines (2) and (3) of
+  ✱9·5 and ✱9·501, as what the rule ✱9·1 or ✱9·13 cited with it gives from the line before; on
+  ✱9·25's, as the instance of ✱9·23 it cites), except ✱9·31's line (4), which it accepts under B
+  only.
 - **[MEAS]** By reading ([STAR9_READINGS.md](STAR9_READINGS.md)):
   - C: 28 of 28; ✱9·31 with its step (3)–(4) by ✱8·13 (`f9_31_russell`), the only step of PM's
     proofs that ✱8·13 takes. The other 27 are derived without it, each the same proposition as under
@@ -365,9 +371,9 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
   A = (z) . R(x, z) ∨ ∼R(y, z): its ∨ has every free x on one side and every free y on the other, as
   the sentence of Switch quoted from Landini's p. 64 asks and Russell's ("all occurrences of x are
   separated from all occurrences of y by a certain stroke") admits, but the quantified z occurs on both
-  sides. (x) : (∃y) : (z) . A is a theorem under every reading (y the x, ✱2·11); read with the wording
+  sides. (x) : (∃y) . A is a theorem under every reading (y the x, ✱2·11); read with the wording
   alone, Switch, or ✱8·13, would
-  give (∃y) : (x) : (z) . A, false where R is identity on two individuals (take z the y and x the
+  give (∃y) : (x) . A, false where R is identity on two individuals (take z the y and x the
   other). So `Sep` asks each quantifier of A to bind a variable of one side only, and does not hold for
   this A. **[MEAS]** Our notes quote Switch as stated on p. 64; whether Landini's paper restricts A
   elsewhere (for example in its definition of the formulas the rule applies to) is to be checked
@@ -438,10 +444,10 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
    ✱9's method as printed, already for one apparent variable per letter. *As it stands:* open
    ([PM_CLAIMS.md](PM_CLAIMS.md), A10, A28, partly checked).
 3. One step of PM's proof of ✱9·31, cited as definitional, is not a definitional rewrite under the
-   definitions as printed (§3; Landini 2000, §4). *As it stands:* repaired with the authors' own rule,
-   ✱8·13 of the second edition, carried over (C, R1); Landini's ✱9+ is kept as a checked variant (L,
-   R3). A is kept and its results are reported beside the others; B is kept as a cross-check (R4)
-   ([STAR9_READINGS.md](STAR9_READINGS.md)).
+   definitions as printed (§3; Landini 2000, §4). *As it stands:* repaired with Russell's ✱8·13, which
+   he printed for the second edition's ✱8, carried over to ✱9 by us (C, R1); Landini's ✱9+ is kept as
+   a checked variant (L, R3). A is kept and its results are reported beside the others; B is kept as
+   a cross-check (R4) ([STAR9_READINGS.md](STAR9_READINGS.md)).
 4. ✱8·13 and Switch as formalized (§4): their connective is the one that joins the two parts.
    Russell admits a stroke that is not the principal one (p. xxvi) and the sentence of Switch on
    Landini's p. 64 a connective deeper inside A, which might cover some of the cases of §7. *As it
@@ -464,7 +470,7 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
 
 ## 9. Measurements
 
-- Files: PM/Found9/*.lean (3046 lines with PM/Found9.lean), data/star9f_ledger.json; PM.lean imports
+- Files: PM/Found9/*.lean (3049 lines with PM/Found9.lean), data/star9f_ledger.json; PM.lean imports
   PM/Found9.lean. No file of ✱10's foundation was changed for it. **[MEAS]**
 - Each PM/Found9 file checks in under 11 s (PM/Found9/Simul.lean, the slowest, 10.8 s, searching five
   readings; the others under 2 s). **[MEAS]**
@@ -485,7 +491,7 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
   36 rows, 0 disagreements, none open. The 7 rows of ✱9·14, ✱9·15, ✱9·131, ✱9·6–✱9·63 have
   no declaration. **[MEAS]**
 - `Checks/Star9Readings.lean` and `tests/test_star9_readings.py`: the results of each reading, read
-  from the statements; the 48 definitional steps of PM/Found9/Star9.lean; and where C uses ✱8·13 and
+  from the statements; the 48 lines of PM/Found9/Star9.lean that cite a definition; and where C uses ✱8·13 and
   L uses Switch (STAR9_READINGS.md, "Where the exchange rule is used"). **[MEAS]**
 - RedCheck and StyleCheck read the `q…` theorems of ✱10's method only; the `PM.F9.f…` theorems are not
   among their 485 PM propositions. **[MEAS]**
@@ -510,8 +516,8 @@ photographic reprint of the 1925 text; documented there, not checked by us again
   layer): "The order of the variables in the prefix is indifferent whenever the occurrences of one
   variable are all on one side of a certain stroke, while those of the other are all on the other side
   of it."
-- Reading C carries ✱8·13 over to ✱9 (§4, R1). It is the authors' own repair, for the system that
-  replaces ✱9; we do not claim that ✱9 intended it, and the carry-over is our transposition. ✱8 itself
+- Reading C carries ✱8·13 over to ✱9 (§4, R1). Russell printed it for the system that replaces ✱9;
+  we do not claim that ✱9 intended it, and the carry-over is our transposition. ✱8 itself
   (the stroke, its definitions and its other primitive propositions) is not formalized.
 
 **Landini (2000).** G. Landini, "Quantification Theory in ✱9 of *Principia Mathematica*", *History and

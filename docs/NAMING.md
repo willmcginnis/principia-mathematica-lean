@@ -69,11 +69,11 @@ platform each card is a Lean `theorem`, and in this repository each is proved as
 | PM | Export name | Lean declaration | Proved |
 |---|---|---|---|
 | ✱9·12 | `PM.star9_12_rule` | `PM.q9_12`, [PM/Star10.lean:205](../PM/Star10.lean#L205) | the constructor `QThm.mp` (✱1·1, ✱9·12) |
-| ✱9·12, reading C | `PM.star9_12_rule_reading_russell` | `PM.F9.f9_12`, [PM/Found9/Star9.lean:50](../PM/Found9/Star9.lean#L50) | the constructor `Thm9.mp` |
+| ✱9·12, reading C | `PM.star9_12_rule_reading_russell` | `PM.F9.f9_12`, [PM/Found9/Star9.lean:53](../PM/Found9/Star9.lean#L53) | the constructor `Thm9.mp` |
 | ✱9·13 | `PM.star9_13_rule` | `PM.q9_13`, [PM/Star10.lean:209](../PM/Star10.lean#L209) | the constructor `QThm.gen` (✱10·11) |
-| ✱9·13, reading C | `PM.star9_13_rule_reading_russell` | `PM.F9.f9_13`, [PM/Found9/Star9.lean:55](../PM/Found9/Star9.lean#L55) | the constructor `Thm9.gen` |
+| ✱9·13, reading C | `PM.star9_13_rule_reading_russell` | `PM.F9.f9_13`, [PM/Found9/Star9.lean:58](../PM/Found9/Star9.lean#L58) | the constructor `Thm9.gen` |
 | ✱10·11 | `PM.star10_11_rule` | `PM.q10_11`, [PM/Star10.lean:44](../PM/Star10.lean#L44) | the constructor `QThm.gen` |
-| ✱10·11, reading C | `PM.star10_11_rule_reading_russell` | `PM.F9.f10_11`, [PM/Found9/Star9.lean:484](../PM/Found9/Star9.lean#L484) | the constructor `Thm9.gen` |
+| ✱10·11, reading C | `PM.star10_11_rule_reading_russell` | `PM.F9.f10_11`, [PM/Found9/Star9.lean:487](../PM/Found9/Star9.lean#L487) | the constructor `Thm9.gen` |
 | ✱10·13 | `PM.star10_13_rule` | `PM.q10_13`, [PM/Star10.lean:51](../PM/Star10.lean#L51) | derived, as PM does, from ✱2·11, ✱2·32 and ✱9·12 |
 | ✱11·07 | `PM.star11_07_rule` | `PM.q11_07`, [PM/Star11.lean:106](../PM/Star11.lean#L106) | derived from ✱11·1 and ✱10·11 (PM takes it as primitive) |
 | ✱11·11 | `PM.star11_11_rule` | `PM.q11_11`, [PM/Star11.lean:111](../PM/Star11.lean#L111) | derived: ✱10·11 twice, PM's Dem. |
@@ -237,7 +237,7 @@ rejects a signature that is not a type, or a declaration that does not state PM'
 | Tag | Word | What it is | Why this word |
 |---|---|---|---|
 | A | `printed` | ✱9's definitions as printed (1910) | says what it is: the text with no repair |
-| C | `russell` | the definitions as printed with Russell's ✱8·13 (1925); the working reading | the authors' own repair, so the author's name, as with `landini` |
+| C | `russell` | the definitions as printed with Russell's ✱8·13 (1925); the working reading | names whose rule it is, as `landini` does: Russell printed ✱8·13 for the second edition's ✱8; carrying it over to ✱9 is our transposition (docs/REPAIRS.md, R1) |
 | L | `landini` | Landini's ✱9+ (2000), a published variant kept as a cross-check | names whose repair it is; the Lean name `withSwitch` names only the mechanism |
 | B | `convention` | an alternative convention of this project's, a cross-check | the repository's own word (`Reading.convention`); says it is neither PM's text nor a published repair |
 | P | `prenex` | the definitions as printed with this project's prenex Switch (R5) | names the mechanism; it is our construction, with no author to name |

@@ -2,9 +2,11 @@
 line of the proofs that cites a definition has its definitional part checked under the working reading C
 except the one that C takes by ✱8·13, and where C uses ✱8·13 and L uses Switch is pinned. The counts of
 what PM prints (12 Dem., 16 hints; 8 ledger rows with a proposition PM does not cite, 7 under A, C and L;
-48 lines citing a definition, 27 of them in PM's Dem., 47 checked under every reading) are recomputed from
-the ledger, data/vol1.jsonl and the proofs, and every hand-copied statement of them in HAND_COPIED is
-pinned: changing any one of its numbers fails (`test_hand_copied_counts_catch_mutations`).
+48 lines citing a definition, 27 of them in PM's Dem., 47 checked under every reading; 3 hints that name
+their warrants) are recomputed from the ledger, data/vol1.jsonl and the proofs, and the statements of them
+that files copy by hand and `hand_copied` lists are pinned: changing any one number of a pinned statement
+fails (`test_hand_copied_counts_catch_mutations`). A statement of the counts that `hand_copied` does not
+list is not checked.
 
 An external review found that ✱9's disjunction did not follow ✱9·07·08 as printed; with the printed
 definitions, the step (3)–(4) of PM's proof of ✱9·31, cited as definitional, is not a definitional
@@ -56,17 +58,18 @@ ONE_READING_STEPS = [("f9_31", "[(3).(✱9·03·02)] (4)", "only:B")]
 COUNTS = {"numbered": 28, "dem": 12, "hint": 16, "dem_under_A": 11, "hint_under_A": 16,
           "lines": 48, "lines_dem": 27, "lines_hint": 20, "lines_none": 1, "rewrites": 47,
           "before": 42, "after_inference": 4, "of_cited": 1, "dem_lines_checked": 26,
-          "lines_hint_pm": 1, "range": 22, "range_dem": 9, "range_hint": 13}
+          "lines_hint_pm": 1, "range": 22, "range_dem": 9, "range_hint": 13, "hints_warranted": 3}
 EXTRA_USED = ["*9.3", "*9.33", "*9.5", "*9.501", "*9.51", "*9.511", "*9.52", "*9.521"]
 # The rows whose extra is used under each reading (✱9·3's ✱2·08 only under B: `EXTRA_READINGS`).
 EXTRA_BY_READING = {r: [i for i in EXTRA_USED if i != "*9.3"] for r in ("A", "C", "L")} | {"B": EXTRA_USED}
 NOT_UNDER_A = ["*9.31"]
-FOUND9_LINES = 3046  # PM/Found9/*.lean and PM/Found9.lean, as docs/STAR9_FOUNDATION.md §9 states
+FOUND9_LINES = 3049  # PM/Found9/*.lean and PM/Found9.lean, as docs/STAR9_FOUNDATION.md §9 states
 
 
 def hand_copied(c, ex):
-    """Every statement of the counts that a file copies by hand, as it must read (whitespace
-    normalized). A number changed in any of them fails `test_hand_copied_counts`."""
+    """The statements of the counts that files copy by hand and that are pinned, as each must read
+    (whitespace normalized), by file. A number changed in any of them fails `test_hand_copied_counts`;
+    a statement not listed here is not checked."""
     a = c["dem_under_A"] + c["hint_under_A"]
     n, e, ea = c["numbered"], len(ex["B"]), len(ex["A"])
     uncited = (f"Across the readings, {e} of the {n} ledger rows record a proposition that the proof uses "
@@ -116,13 +119,19 @@ def hand_copied(c, ex):
             + f"✱10·01), the definitional part checks under the definitions as printed on {c['rewrites']}, "
             f"on {c['after_inference']} after the rule ✱9·1 or ✱9·13",
             f"Ledger: {n} numbered ✱9 propositions, {n} proved in C",
+            f"✱10·11, ✱10·12), {n + 4} of {n + 4} proved",
             f"PM/Found9/*.lean ({FOUND9_LINES} lines with PM/Found9.lean)",
+            f"the {c['lines']} lines of PM/Found9/Star9.lean that cite a definition",
         ],
         "docs/PM_CLAIMS.md": [
             f"✱9·3–✱9·521 (`PM.F9.f9_3` … `PM.F9.f9_521`, `PM/Found9/Star9.lean`), {c['range']} propositions, "
             f"along PM's Dem. lines for the {c['range_dem']} it demonstrates (✱9·3, ✱9·31, ✱9·32, ✱9·34, "
             f"✱9·36, ✱9·4, ✱9·5, ✱9·51, ✱9·52) and along our reconstructions of its hints for the other "
             f"{c['range_hint']}",
+            f"carried over to ✱9, all {n} numbered ✱9 propositions",
+            f"a published variant kept as a cross-check), all {n}, the same step taken by Switch",
+            f"under the definitions as printed (A), {a}, ✱9·31 open",
+            f"under B, an alternative convention of our own kept as a cross-check, all {n} (`f9_31`)",
         ],
         "docs/ROADMAP.md": [
             f"{n} of {n} numbered ✱9 propositions proved by ✱9's own method, along PM's lines (its Dem. "
@@ -133,6 +142,10 @@ def hand_copied(c, ex):
             f"along PM's lines (its Dem. lines for {c['dem']}, our reconstructions of its hints for "
             f"{c['hint']})",
             f"; {a} under the definitions as printed (A,",
+        ],
+        "data/README.md": [
+            f"The {n + 4} assertions of `star9f` are the {n} numbered ✱9 propositions and four of ✱10",
+            f"with Russell's ✱8·13 carried over: {n + 4} of {n + 4}",
         ],
         "PM/Found9/Star9.lean": [
             f"Dem. ({c['dem']} of the {n} numbered propositions), the proof follows it line by line",
@@ -249,7 +262,8 @@ def counts():
             "lines_hint_pm": sum(led[prop(s[0])]["pm_text"] == "hint" and s[2].strip("[]") == ph.get(prop(s[0]))
                                  for s in steps),
             "range": len(rng), "range_dem": len([i for i in rng if i in dem]),
-            "range_hint": len([i for i in rng if i in hint])}, \
+            "range_hint": len([i for i in rng if i in hint]),
+            "hints_warranted": len(star9_readings.warranted_hints(led))}, \
         [i for i in numbered if led[i]["extra_used"]], star9_readings.extra_by_reading(led, numbered)
 
 
@@ -299,16 +313,21 @@ class Star9Counts(unittest.TestCase):
             f"Across the readings, {len(EXTRA_USED)} of the {c['numbered']} ledger rows record a proposition "
             f"that the proof uses and PM does not cite there",
             f"Under A, C and L it is {len(EXTRA_BY_READING['A'])} of the {c['numbered']}: all but ✱9·3, whose "
-            f"✱2·08 (Id) is used only in the branch of `allImp` (PM/Found9/Base.lean) for B; under B, "
-            f"{len(EXTRA_BY_READING['B'])}.",
+            f"✱2·08 (Id) the ledger counts under B only; under B, {len(EXTRA_BY_READING['B'])}. These are "
+            "counts of the proof terms' dependencies",
             f"Of the {c['lines']} lines of the proofs that cite a definition, counted by the kind of proof "
             f"({c['lines_dem']} in PM's printed demonstrations, {c['lines_hint']} in our reconstructions of "
             f"hints, {c['lines_none']} in our proof of ✱10·01), the definitional part checks under the "
-            f"definitions of every reading on {c['rewrites']}: on {c['before']} the line is the line before, "
-            f"rewritten by definitions; on {c['after_inference']}, lines (2) and (3) of ✱9·5 and of ✱9·501, "
+            f"definitions of every reading on {c['rewrites']}: on {c['before']} the line is the line before in "
+            f"the Lean proof, rewritten by definitions (at ✱9·3's line (4), line (2) at the same x); on {c['after_inference']}, lines (2) and (3) of ✱9·5 and of ✱9·501, "
             f"it is what ✱9·1 or ✱9·13, cited on the same line, gives from the line before; on "
             f"{c['of_cited']}, ✱9·25's line, where it is the instance of ✱9·23 that the line cites.",
             "except ✱9·25's, `[✱9·23.(✱9·04)]`, which is PM's printed hint",
+            f"Of the {c['hint']} hints, {c['hints_warranted']} name their warrants, ✱9·23's [Id.✱9·13·21], "
+            f"✱9·24's [Id.✱9·13·22] and ✱9·25's [✱9·23.(✱9·04)], and the Lean proofs use them; the other "
+            f"{c['hint'] - c['hints_warranted']} say only \"As above\", \"Proof as above\" or \"Similar proof\"",
+            f"Of the {c['lines_hint']} lines of these reconstructions that cite a definition, the "
+            "justifications are ours, except ✱9·25's",
             f"its Dem. lines for {c['dem']}, our reconstructions of its hints for {c['hint']}",
             f"With his definitions the {a} propositions derived under A "
             "are the same propositions, derived without Switch",
