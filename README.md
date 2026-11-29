@@ -17,14 +17,16 @@ it is not used to prove PM's theorems directly.
 
 PM gives two ways of founding the theory of apparent variables, ✱9's and ✱10's (p. 144).
 The repository is built on ✱10's. Beside it, `PM/Found9/` builds ✱9's own method from
-✱9's primitive propositions and proves ✱9·2–✱9·52 along PM's lines. ✱9's definitions of
-disjunction, as printed, do not support one step of PM's proof of ✱9·31, which cites only
-definitions; Landini found this flaw and published a repair (*History and Philosophy of Logic* 21,
+✱9's primitive propositions and proves ✱9·2–✱9·521 along PM's lines: its Dem. lines for the 12
+of the 28 it demonstrates in full, our reconstructions of its hints for the other 16. ✱9's
+definitions of disjunction, as printed, do not support one step of PM's proof of ✱9·31, which cites
+only definitions; Landini found this flaw and published a repair (*History and Philosophy of Logic* 21,
 2000). The authors' own later fix is Russell's rule ✱8·13 of the second edition (1925, Vol. I,
 p. 636, page image): "If all occurrences of x are separated from all occurrences of y by a certain
 stroke, we can change the order of x and y in the prefix ... and vice versa." So ✱9 is formalized
 under four readings, each registered as a repair or kept as printed ([docs/REPAIRS.md](docs/REPAIRS.md)):
-- A, as printed, kept and marked: 27 of the 28 numbered propositions, ✱9·31 open;
+- A, as printed, kept and marked: 27 of the 28 numbered propositions, ✱9·31 open. This rests on one
+  choice of ours that ✱9 leaves open, the order of two quantifiers of the same kind (R2);
 - C, as printed + ✱8·13 (working, default): the printed definitions and Russell's ✱8·13 carried
   over to ✱9: all 28. ✱8·13 takes one step of PM's proofs, the step of ✱9·31;
 - L, Landini's ✱9+ (a published variant, cross-check): the printed definitions with two for
@@ -32,6 +34,13 @@ under four readings, each registered as a repair or kept as printed ([docs/REPAI
   and ✱9·zz) and his rule Switch: all 28;
 - B, an alternative convention of our own (cross-check): all 28. It is kept to show that the
   ambiguity at ✱9·31 is real, not as precedent.
+
+In every reading, 8 of the 28 proofs also use a proposition that PM does not cite there. Of the 48
+lines of the proofs that cite a definition (27 in PM's printed demonstrations, 20 in our
+reconstructions of hints, 1 in our proof of ✱10·01), 47 are definitional rewrites under every
+reading's definitions; under the definitions as printed the remaining one, ✱9·31 from line (3) to
+line (4), is not: the step Landini identified, which ✱8·13 takes in C
+([docs/STAR9_READINGS.md](docs/STAR9_READINGS.md)).
 
 The theorem `star9_iff_star10` states that ✱9's method and ✱10's agree. Every ✱9 theorem is a ✱10
 theorem, given a variable of every type. The converse holds given ✱1·2–✱1·6 for every ✱9

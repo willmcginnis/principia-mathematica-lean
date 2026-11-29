@@ -39,7 +39,7 @@ judgement.
 | PM/Found9/Syntax.lean | elementary formulas `EF`, ✱9 propositions `PF`, ✱9·01–✱9·08 (`PF.neg`; `PF.orPrinted` as printed, `PF.orPlus` ✱9+, `PF.or` the alternative convention), readings (`Reading`, `Rule`), printed expressions and their prenex forms (`PE`, `Merge`, `Prenex`), the steps of ✱8·13 and of Switch (`Sep`, `ExchStep`, `SwitchStep`), translations `PF.toQ`, `QF.toF9` |
 | PM/Found9/System.lean | `Thm9 S R`: ✱1·2–✱1·6 for elementary propositions, ✱9·1, ✱9·11, ✱9·12, ✱9·13, ✱8·13 carried over (the rule of C), Switch (the rule of ✱9+), the opt-in rules (the prenex Switch among them); `by_defs` |
 | PM/Found9/Base.lean | tools from ✱9's primitives, for every reading: ✱9·2 and Id for every proposition (in L, ✱9·2 with Switch: `inst_plus`), ✱9·21 as a rule for every function, ✱9·25 for an elementary p; ✱9·22 as a rule as printed and in L; ✱9·25 for every p under B (`distrib_convention`) |
-| PM/Found9/Star9.lean | ✱9·1–✱9·52 along PM's Dem. lines, for every reading except ✱9·31 (C: `f9_31_russell`; L: `f9_31_switch`; B: `f9_31`); ✱10·01, ✱10·1, ✱10·11, ✱10·12 as ✱9 theorems |
+| PM/Found9/Star9.lean | ✱9·1–✱9·52 along PM's Dem. lines, or for the 16 propositions PM proves by a hint along our reconstruction of the hint, for every reading except ✱9·31 (C: `f9_31_russell`; L: `f9_31_switch`; B: `f9_31`); ✱10·01, ✱10·1, ✱10·11, ✱10·12 as ✱9 theorems |
 | PM/Found9/Switch.lean | the converse of Switch in L (`switch_converse`); a step of Switch at the front is a step of the prenex Switch (`switch_here_prenex`); with the prenex Switch, every reading's theorems (`Thm9.toSwitch`), ✱10·12 for every p (`distrib_switch`), the prenex form with universal quantifiers first (`PE.readU`) |
 | PM/Found9/Exch.lean | ✱8·13 and the other rules: "and vice versa" (`ExchStep.symm`); Switch is its (x)(∃y) direction and a derived rule of C (`switch_russell`); every step of it is derivable in L (`exch_plus`); every theorem of C is one with the prenex Switch (`Thm9.russell_toPrenex`) |
 | PM/Found9/SearchTactic.lean | `merge_split`, meta code for the proof search in C and L: it proposes the two parts of a merge for the side condition `Sep`; the proof is built from `Merge`'s constructors |
@@ -199,15 +199,20 @@ Names: `PM.F9.f9_21` is ✱9·21 by ✱9's method; `PM.q9_21` (PM/Star10.lean) i
 
 ## 5. ✱9's own development (PM/Found9/Star9.lean, data/star9f_ledger.json)
 
-- ✱9·2–✱9·521 are 28 numbered ✱9 propositions, proved along PM's Dem. lines, with φ, ψ elementary as
-  in ✱9. Each line that PM justifies by definitions ("[(4).(✱9·06)]") is stated in its printed form,
-  and Lean accepts it as the same proposition as the line before.
+- ✱9·2–✱9·521 are 28 numbered ✱9 propositions, proved with φ, ψ elementary as in ✱9: along PM's Dem.
+  lines for the 12 it demonstrates in full, along our reconstruction of the hint for the other 16
+  (`pm_text` in the ledger). 8 of the 28 proofs also use a proposition PM does not cite there
+  (`extra_used`). Each line that cites a definition ("[(4).(✱9·06)]") is stated in the form PM
+  prints, or in a reconstructed hint in ours, and Lean accepts it as the same proposition as the
+  line before.
 - **[MEAS]** By reading ([STAR9_READINGS.md](STAR9_READINGS.md)):
   - C: 28 of 28; ✱9·31 with its step (3)–(4) by ✱8·13 (`f9_31_russell`), the only step of PM's
     proofs that ✱8·13 takes. The other 27 are derived without it, each the same proposition as under
     A.
-  - A: 27 of 28. Every proof except ✱9·31's is stated for every reading. Of the 48 lines that cite a
-    definition, 47 are checked under all three definitions.
+  - A: 27 of 28, with R2's order for two quantifiers of the same kind, which ✱9 leaves undefined.
+    Every proof except ✱9·31's is stated for every reading. Of the 48 lines that cite a definition
+    (27 in PM's printed demonstrations, 20 in our reconstructions of hints, 1 in ✱10·01), 47 are
+    checked under all three definitions.
   - L: 28 of 28; ✱9·31 with the same step by Switch (`f9_31_switch`).
   - B: 28 of 28.
 - **✱9·31 under each reading.**

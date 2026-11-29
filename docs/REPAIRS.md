@@ -283,7 +283,8 @@ convention. It is kept as a cross-check:
   makes PM's proof go through (every step PM justifies by definitions is a definitional rewrite under B,
   **[MEAS]**, 48 of 48);
 - where B and C agree, neither repair changes anything beyond ✱9·31: both derive the 28 numbered
-  propositions and the four ✱10 assertions along PM's lines **[MEAS]**.
+  propositions and the four ✱10 assertions along PM's lines (its Dem. lines for 12 of the 28, our
+  reconstructions of its hints for 16) **[MEAS]**.
 
 **What it gives** (B only). **[MEAS]**: ✱9·31 by definitions (`f9_31`); p. 142, 67 of 70
 (`Convention.t1_2` …); ✱10·12 for every p from the primitive propositions (`distrib_convention`).

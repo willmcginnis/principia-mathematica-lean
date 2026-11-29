@@ -508,7 +508,7 @@
               "size": "M",
               "size_reason": "A second set of primitive propositions, ✱9's development and an equivalence theorem.",
               "status": "in progress",
-              "status_note": "Built (PM/Found9, docs/STAR9_FOUNDATION.md), under four readings (docs/REPAIRS.md, docs/STAR9_READINGS.md): {star9f} numbered ✱9 propositions proved by ✱9's own method, along PM's lines, in the working reading C (the definitions as printed with Russell's ✱8·13 carried over to ✱9), and in Landini's ✱9+ (L) and the cross-check B; 27 under the definitions as printed (A), where ✱9·31 is open. `star9_iff_star10` makes the agreement conditional on Rep (✱1·2–✱1·6 for every ✱9 proposition) and on a variable of every type (PM_CLAIMS A29: {claims:A29}).",
+              "status_note": "Built (PM/Found9, docs/STAR9_FOUNDATION.md), under four readings (docs/REPAIRS.md, docs/STAR9_READINGS.md): {star9f} numbered ✱9 propositions proved by ✱9's own method, along PM's lines (its Dem. lines for 12, our reconstructions of its hints for 16), in the working reading C (the definitions as printed with Russell's ✱8·13 carried over to ✱9), and in Landini's ✱9+ (L) and the cross-check B; 27 under the definitions as printed (A, with R2's order for two quantifiers of the same kind, which ✱9 leaves undefined), where ✱9·31 is open. `star9_iff_star10` makes the agreement conditional on Rep (✱1·2–✱1·6 for every ✱9 proposition) and on a variable of every type (PM_CLAIMS A29: {claims:A29}).",
               "hard_deps": [],
               "soft_deps": [],
               "order": "by dependency",
