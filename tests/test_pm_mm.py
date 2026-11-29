@@ -11,10 +11,9 @@ proof altered, must accept a proof of a falsehood from pm.mm with one false defi
 reject the same proof without the rule, and must accept both databases written from the theorems of
 TEST_DECLS; metamath.exe must also find, for every theorem, the axioms the index lists. Each verdict is read
 as that tool reports it (`verdict`), so a program that verifies nothing fails every test of the verifier
-it stands in for (metamath.exe, mmverify.py) or every rejection (checkmm). A verifier that is not named is
-skipped, unless
-PM_MM_REQUIRE_VERIFIERS=1 (as in CI): then a missing verifier, or one that does not identify itself as
-that verifier, fails the class's setup.
+it stands in for (metamath.exe, mmverify.py), or every test that needs a rejection (checkmm). A verifier
+that is not named is skipped, unless PM_MM_REQUIRE_VERIFIERS=1 (as in CI): then a missing verifier, or one
+that does not identify itself as that verifier, fails the class's setup.
 """
 import contextlib
 import hashlib
