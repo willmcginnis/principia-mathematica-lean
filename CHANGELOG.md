@@ -70,8 +70,8 @@ changes no figure and no claim. The latest version and its date are also in [CIT
   `roadmap_chart.py --check` is a step of `tests/run_all.sh`. docs/MAINTAINING.md: an update is two commits,
   the work and then the record, squashed or not. data/roadmap.json: the groups' unread `tagline` is gone (the
   moved group keeps its own, as it moved). docs/ROADMAP.md and docs/VERIFICATION.md no longer imply that the
-  checking underneath grounds the fragment in plain ZF first: the board that tracks it plans the first
-  soundness proof on a set theory with a chain of universes, con-leche's base.
+  checking underneath grounds the fragment in plain ZF first: the order of those steps, and which base comes
+  first, is on the board that tracks it.
 
 ## 2026-11-28
 
