@@ -20,7 +20,7 @@
 | `naming/definition_bundles.json` | the names of the definition bundles an export uploads (`PM_core_<words>`), one per source module, with what each holds ([docs/NAMING.md](../docs/NAMING.md)) | by hand |
 | `pm_mm_roots.txt` | the Lean theorems exported to `metamath/pm.mm`: the 195 of the first subject of proof-checking-across-foundations ([docs/PM_MM.md](../docs/PM_MM.md)) | by hand, copied from that project |
 | `pm_mm_sources.json` | PM's words for the items of pm.mm that `vol1.jsonl` has only as prose (✱1·1, ✱1·11, ✱1·7, ✱1·71, the paragraph on Df) and the notes on ✱1·1 and ✱1·4 | `scripts/pm_mm/pm_mm.py sources --html HTML`, notes by hand |
-| `pm_mm_index.json` | every `$a` and `$p` of `metamath/pm.mm`: PM number and page, Lean name and line, statement, the axioms, definitions and scaffolding it rests on; the roots not exported and why | `scripts/pm_mm/pm_mm.py` |
+| `pm_mm_index.json` | every `$a` and `$p` of `metamath/pm.mm`: PM number and page, Lean name and line, statement, the axioms, definitions and scaffolding it rests on; the roots not exported and why; the commit the sources were taken from; for `metamath/pm.mm` and `metamath/pm-unfolded.mm`, the sha256 and the `$a` statements by class | `scripts/pm_mm/pm_mm.py` |
 | `naming/pm_names.json` | PM's "Alphabetical list of propositions referred to by names" (Vol I front matter, Gutenberg eBook #78050) | `scripts/export_names.py --pm-names` |
 | `changes.tsv` | dated changes of export names: a statement superseded by `name_vN` ([docs/VERSIONING.md](../docs/VERSIONING.md)); header only until the first change | by hand, with the change |
 | `fidelity_counts.py` | the three fidelity counts per chapter, and consistency checks on the ledgers | — |
