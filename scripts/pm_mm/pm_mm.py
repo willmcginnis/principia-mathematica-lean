@@ -205,18 +205,15 @@ AXIOMS = {
 RULES = {"mp": ("ax-mp", ["p", "q"]), "taut": ("ax-taut", ["p"]), "add": ("ax-add", ["p", "q"]),
          "perm": ("ax-perm", ["p", "q"]), "assoc": ("ax-assoc", ["p", "q", "r"]),
          "sum": ("ax-sum", ["p", "q", "r"])}
-# Which PM item each `ax-`/`df-` statement renders, and the Lean declaration that is the same thing.
+# Which PM item each `ax-`/`df-` statement renders, and the Lean declaration that is the same thing. PM's
+# name for an item, where it has one, comes from data/naming/pm_names.json (PM's own list of propositions
+# referred to by names, in the transcription).
 PM_ITEMS = {
-    "ax-mp": ("*1.1", "PM.Thm.mp", "modus ponens; with *1.11 for assertions containing real variables"),
-    "ax-taut": ("*1.2", "PM.Thm.taut", "Taut"),
-    "ax-add": ("*1.3", "PM.Thm.add", "Add"),
-    "ax-perm": ("*1.4", "PM.Thm.perm", "Perm"),
-    "ax-assoc": ("*1.5", "PM.Thm.assoc", "Assoc"),
-    "ax-sum": ("*1.6", "PM.Thm.sum", "Sum"),
-    "df-imp": ("*1.01", "PM.F.imp", "implication"),
-    "df-and": ("*3.01", "PM.F.and", "the logical product"),
-    "df-iff": ("*4.01", "PM.F.iff", "equivalence"),
+    "ax-mp": ("*1.1", "PM.Thm.mp"), "ax-taut": ("*1.2", "PM.Thm.taut"), "ax-add": ("*1.3", "PM.Thm.add"),
+    "ax-perm": ("*1.4", "PM.Thm.perm"), "ax-assoc": ("*1.5", "PM.Thm.assoc"), "ax-sum": ("*1.6", "PM.Thm.sum"),
+    "df-imp": ("*1.01", "PM.F.imp"), "df-and": ("*3.01", "PM.F.and"), "df-iff": ("*4.01", "PM.F.iff"),
 }
+PM_NAMES = ROOT / "data" / "naming" / "pm_names.json"
 SCAFFOLD_WHY = {
     "wn": "syntax: -. p is a wff. PM's counterpart is *1.7 (if p is an elementary proposition, ~p is one), "
           "a primitive proposition about which signs are propositions; Metamath states formation as syntax "
@@ -377,6 +374,47 @@ class Builder:
         raise ExportError(f"{thm['lean']}: unknown node {sorted(j)}")
 
 
+def judgment_free(root, frames):
+    """No `ax-` step and no cited theorem is instantiated with a formula containing a judgment: then every
+    judgment of the proof is a `df-`/`cv-` step (docs/PM_MM.md, the proof-level argument)."""
+    seen, stack = set(), [root]
+    while stack:
+        n = stack.pop()
+        if n.key in seen:
+            continue
+        seen.add(n.key)
+        if n.label in frames and not n.label.startswith(("df-", "cv-")):
+            for k in n.kids[:len(frames[n.label][0])]:
+                if has_label(k, "wdf"):
+                    raise ExportError(f"{n.label} is instantiated with a judgment")
+        stack.extend(n.kids)
+
+
+def has_label(n, label):
+    return n.label == label or any(has_label(k, label) for k in n.kids)
+
+
+def term_match(t, cited):
+    """The rules and theorems the written proof cites, against those the Lean term names (`uses`, read by
+    the Lean exporter from the term, and through inlined theorems `uses_via_inlined`). Equal, unless a
+    theorem was inlined (a recursor's other branches name more): then the proof's must be among them."""
+    core = {c for c in cited if not c.startswith(("df-", "cv-"))}
+    rule_label = {f"PM.Thm.{r}": lab for r, (lab, _) in RULES.items()}
+
+    def lab(n):
+        return rule_label.get(n) or label_of(n)
+    direct = {lab(n) for n in t["uses"]}
+    via = {lab(n) for n in t["uses_via_inlined"]}
+    if not t["inlined"]:
+        if core != direct:
+            raise ExportError(f"{t['name']}: the proof cites {sorted(core - direct)} that the Lean term does not "
+                              f"name, and omits {sorted(direct - core)} that it does")
+        return "equal"
+    if not core <= direct | via:
+        raise ExportError(f"{t['name']}: the proof cites {sorted(core - direct - via)} that the Lean term does not name")
+    return "contained (inlined theorems)"
+
+
 def cited_labels(root, statements):
     """The $a and $p labels a proof cites (syntax, $f and $e excluded), read off the proof itself."""
     seen, out, stack = set(), set(), [root]
@@ -518,7 +556,8 @@ def load_export_names():
 def source_digest():
     h = hashlib.sha256()
     files = [ROOT / (m.replace(".", "/") + ".lean") for m in MODULES]
-    files += [LEAN_FILE, ROOTS_FILE, ROOT / "lean-toolchain", ROOT / "lakefile.toml"]
+    files += [LEAN_FILE, pathlib.Path(__file__).resolve(), ROOTS_FILE, SOURCES_FILE, VOL1, EXPORT_NAMES,
+              PM_NAMES, ROOT / "lean-toolchain", ROOT / "lakefile.toml"]
     for f in files:
         h.update(f.relative_to(ROOT).as_posix().encode() + b"\0" + f.read_bytes() + b"\0")
     return h.hexdigest()
@@ -616,6 +655,8 @@ def build(export, sources, digest):
             hyp_labels = [f"{lab}.{i + 1}" for i in range(len(thm["hyps"]))]
             mandatory = [f"w.{v}" for v in vs] + hyp_labels
             plist, letters = compress(node, mandatory)
+            judgment_free(node, b.frames)
+            match = term_match(t, cited_labels(node, set(b.frames)))
         except ExportError as e:
             failures.append({"lean": lean, "reason": str(e), "root": lean in root_set})
             log("warn", f"not exported: {lean}: {e}")
@@ -637,6 +678,7 @@ def build(export, sources, digest):
                              for bd in t["binders"]],
             "hypotheses": [mm(h) for h in thm["hyps"]], "statement": mm(thm["concl"]),
             "definitional_steps": stats["df_steps"], "casts": stats["casts"],
+            "inlined": t["inlined"], "lean_term_match": match,
             "cites": sorted(cited_labels(node, set(b.frames) | {lab})), "proof_letters": len(letters),
             "doc": t["doc"].strip(),
         })
@@ -696,6 +738,7 @@ def build(export, sources, digest):
 
 
 def base_entries(vol1, sources):
+    pm_names = json.loads(PM_NAMES.read_text(encoding="utf-8"))
     out = []
     q = sources["quotes"]
     for lab, f in SYNTAX:
@@ -710,8 +753,10 @@ def base_entries(vol1, sources):
     for lab, (hyps, concl) in AXIOMS.items():
         e = {"label": lab, "hypotheses": [mm(h) for h in hyps], "statement": mm(concl)}
         if lab in PM_ITEMS:
-            num, lean, name = PM_ITEMS[lab]
+            num, lean = PM_ITEMS[lab]
             row = vol1[num]
+            named = [n for n in pm_names["names"] if n["number"] == num]
+            name = named[0]["name"] if named else None
             e.update({"kind": "PM definition" if lab.startswith("df-") else "PM primitive proposition",
                       "from_pm": True, "pm": num, "pm_name": name, "page": row["page"],
                       "volume": "I (1910)", "lean": lean,
@@ -721,6 +766,9 @@ def base_entries(vol1, sources):
             note = sources["notes"].get(num)
             if note:
                 e["note"] = note
+            if named:
+                e["pm_names_list"] = {"name": name, "printed": named[0]["printed"],
+                                      "source": "data/naming/pm_names.json"}
             if lab == "ax-mp":
                 e["also"] = {"pm": "*1.11", "page": q["*1.11"]["page"], "transcription": q["*1.11"]["text"]}
         else:
@@ -736,7 +784,8 @@ def mm_text(base, blocks, order, index):
     H.append("   database, generated by scripts/pm_mm/pm_mm.py " + VERSION + " from the Lean derivations of")
     H.append("   the repository principia-mathematica-lean. Do not edit: regenerate (docs/PM_MM.md).")
     H.append("")
-    H.append("   Source digest (sha256 of the Lean files read, the exporter and the subject list):")
+    H.append("   Source digest (sha256 of every file the export reads: the Lean files, the two exporter")
+    H.append("   files, the subject list and the data files):")
     H.append("   " + index["source_digest"] + "; Lean " + ascii_text(index["lean"]) + ".")
     H.append(f"   Theorems: {len(index['theorems'])} ($p), of them {index['subject']['exported']} of the "
              f"{index['subject']['count']} in data/pm_mm_roots.txt;")
@@ -753,25 +802,31 @@ def mm_text(base, blocks, order, index):
     H.append("      (p. 98): a definiendum may always be replaced by its definiens. Metamath has no")
     H.append("      definitions, so the replacement is the judgment [ A =Df B ] (A and B are the same formula")
     H.append("      once *1.01, *3.01, *4.01 are unfolded) and cv-mp (from |- A and [ A =Df B ], |- B).")
-    H.append("   3. Substitution of formulas for p, q, r is Metamath's own (every $a is a schema), as it is")
-    H.append("      PM's (real variables, *1.11).")
+    H.append("   3. Substitution of formulas for p, q, r is Metamath's own: every $a is a schema. PM")
+    H.append("      states no substitution rule; it relies on real variables (*1.11).")
     H.append("")
-    H.append("   ASSUMED (an argument, not checked by any verifier): group 2 adds nothing. If pm.mm proves")
-    H.append("   |- A, A without [ =Df ], then PM's system (*1.1-*1.6, formulas in -. and \\/) proves A with")
-    H.append("   -> /\\ <-> unfolded by *1.01, *3.01, *4.01. Translate every step: unfold the defined signs;")
-    H.append("   a judgment [ B =Df C ] becomes ( -. t \\/ t ) for a fixed variable t when B and C unfold to")
-    H.append("   the same formula, -. ( -. t \\/ t ) when not. Each translated step is then provable in PM:")
-    H.append("   ax- steps are instances of PM's axioms or *1.1; df- and cv-refl are true judgments; cv-sym,")
-    H.append("   cv-trans, cv-neg, cv-or, cv-mp need true judgments as hypotheses, and a hypothesis whose")
-    H.append("   translation PM proves is true, since PM does not prove -. ( -. t \\/ t ) (it is sound for")
-    H.append("   truth tables: PM.sound in PM/Basic.lean); cited theorems have no judgments in their")
-    H.append("   statements, so their translations are substitution instances. docs/PM_MM.md has it in full.")
+    H.append("   Judgments are wffs (wdf) only because mmj2 and metamath-knife parse every |- statement as a")
+    H.append("   wff (a separate typecode was tried: mmj2 rejects it). So an ax- schema can be instantiated")
+    H.append("   with a judgment; no proof below does that (pm_mm.py checks it), and argument (B) in")
+    H.append("   docs/PM_MM.md covers proofs that would.")
     H.append("")
-    H.append("   Each $p is a proof written from the Lean proof term of the theorem of the same name (label")
-    H.append("   = Lean name without PM.), one Metamath step per node of the term, plus a definitional")
-    H.append("   step (cv-mp) wherever Lean's kernel unfolded a definition silently. No proof was searched")
-    H.append("   for. Labels: ax- PM's primitive propositions and rule, df- PM's definitions, cv- and w")
-    H.append("   scaffolding. $)")
+    H.append("   ASSUMED (arguments, not checked by any verifier; docs/PM_MM.md gives them in full):")
+    H.append("   (A) Every proof below is a derivation in PM's system once the definitions are unfolded: each")
+    H.append("       judgment in it is a df- or cv- step, so it relates two formulas with the same unfolding;")
+    H.append("       unfold every formula, drop the judgment steps, and each cv-mp step joins a formula to")
+    H.append("       itself, each ax- step is *1.1-*1.6 in -. and \\/, each cited theorem is (by induction)")
+    H.append("       a derivation from its unfolded hypotheses.")
+    H.append("   (B) The scaffolding adds no theorem, whatever the proof: give a judgment the value true")
+    H.append("       when its two sides unfold to the same formula; every $a is then truth-preserving under")
+    H.append("       every valuation, so every $p is; a $p with no $e and no judgment is a tautology, which")
+    H.append("       PM's system proves (PM.complete, PM/Complete.lean).")
+    H.append("")
+    H.append("   Each $p is written from the Lean proof term of the theorem of the same name (label = Lean")
+    H.append("   name without PM.), one Metamath step per node of the term, plus a definitional step (cv-mp)")
+    H.append("   wherever Lean's kernel unfolded a definition silently. The exporter searches for nothing;")
+    H.append("   many of the Lean terms it reads were themselves found by a search over PM's cited")
+    H.append("   propositions (PM/Replay.lean). Labels: ax- PM's primitive propositions and rule, df- PM's")
+    H.append("   definitions, cv- and w scaffolding. $)")
     out = ["\n".join(H), ""]
     out.append("$( ---- Not from PM's text: Metamath scaffolding (constants, variables, syntax). $)")
     out.append("$c ( ) -. \\/ -> /\\ <-> [ ] =Df wff |- $.")
@@ -806,8 +861,11 @@ def end_dot(s):
 
 def base_statement(e):
     if e.get("from_pm"):
-        c = (f"{e['label']}: PM {e['pm']} ({e['pm_name']}), Vol. I (1910) p. {e['page']}. "
-             f"Transcription: {e['transcription']}")
+        c = (f"{e['label']}: PM {e['pm']}" + (f" ({e['pm_name']})" if e["pm_name"] else "") +
+             f", Vol. I (1910) p. {e['page']}. Transcription: {e['transcription']}")
+        if e.get("pm_names_list"):
+            c += (f" In PM's list of propositions referred to by names: {e['pm_names_list']['name']}, "
+                  f"{e['pm_names_list']['printed']}.")
         if e.get("also"):
             c += f" PM {e['also']['pm']}, p. {e['also']['page']}: {e['also']['transcription']}"
         if e.get("note"):
@@ -836,7 +894,7 @@ def index_markdown(index):
          "| label | PM | name | Vol. I (1910) page | Lean | the transcription |", "|---|---|---|---|---|---|"]
     for e in index["base"]:
         if e.get("from_pm"):
-            L.append(f"| `{e['label']}` | {e['pm']} | {e['pm_name']} | {e['page']} | `{e['lean']}` | "
+            L.append(f"| `{e['label']}` | {e['pm']} | {e['pm_name'] or '—'} | {e['page']} | `{e['lean']}` | "
                      f"{md_cell(e['transcription'])}{(' ' + md_cell(e['note'])) if e.get('note') else ''} |")
     L += ["", "## Not from PM's text: Metamath scaffolding", "",
           "| label | statement | why it is there |", "|---|---|---|"]
@@ -885,7 +943,7 @@ def parse_mm_db(text):
             hyps_stack.append([])
         elif t == "$}":
             hyps_stack.pop()
-        elif i + 1 < len(toks) and toks[i + 1] in ("$e", "$p"):
+        elif i + 1 < len(toks) and (toks[i + 1] in ("$e", "$p") or (toks[i + 1] == "$a" and t in BASE_LEAN)):
             j = toks.index("$=" if toks[i + 1] == "$p" else "$.", i)
             body = toks[i + 2:j]
             if body[0] != "|-":
@@ -894,7 +952,7 @@ def parse_mm_db(text):
                 hyps_stack[-1].append(body[1:])
             else:
                 out[t] = ([h for frame in hyps_stack for h in frame], body[1:])
-            i = toks.index("$.", j)
+            i = toks.index("$.", j) if toks[j] == "$=" else j
         i += 1
     return out
 
@@ -939,6 +997,9 @@ def statements_lean(db_text, index):
         if e["label"] not in db:
             raise ExportError(f"{e['label']} is in the index but not in the database")
         hyps, concl = db[e["label"]]
+        nthm = sum(1 for kind, _ in e["lean_binders"] if kind == "Thm")
+        if len(hyps) != nthm:
+            raise ExportError(f"{e['label']}: {len(hyps)} $e in the database, {nthm} Thm binders in Lean")
         bs, args = [], []
         for kind, x in e["lean_binders"]:
             if kind == "F":
@@ -949,9 +1010,41 @@ def statements_lean(db_text, index):
                 args.append(f"h{x}")
         where[len(lines) + 1] = e["label"]
         lines.append(f"example {' '.join(bs)} : Thm {mm_to_lean(concl)} := @{e['lean']} {' '.join(args)}")
-    if len(db) != len(index["theorems"]):
-        raise ExportError(f"the database has {len(db)} $p, the index {len(index['theorems'])}")
+    if len(db) - len(BASE_LEAN) != len(index["theorems"]):
+        raise ExportError(f"the database has {len(db) - len(BASE_LEAN)} $p, the index {len(index['theorems'])}")
+    lines.append("")
+    for label, (binders, term) in BASE_LEAN.items():     # the base, as the database states it
+        hyps, concl = db[label]
+        where[len(lines) + 1] = label
+        if label.startswith("df-"):
+            lhs, rhs = judgment_sides(concl)
+            lines.append(f"example {binders} : {mm_to_lean(lhs)} = {mm_to_lean(rhs)} := rfl")
+        else:
+            hs = " ".join(f"(h{i} : Thm {mm_to_lean(h)})" for i, h in enumerate(hyps))
+            lines.append(f"example {binders} {hs} : Thm {mm_to_lean(concl)} := {term}")
     return "\n".join(lines) + "\n", where
+
+
+# The base statements the Lean check restates, with the Lean term that proves each (ax-) or `rfl` (df-).
+BASE_LEAN = {
+    "ax-mp": ("(p q : F)", "Thm.mp h0 h1"), "ax-taut": ("(p : F)", "Thm.taut p"),
+    "ax-add": ("(p q : F)", "Thm.add p q"), "ax-perm": ("(p q : F)", "Thm.perm p q"),
+    "ax-assoc": ("(p q r : F)", "Thm.assoc p q r"), "ax-sum": ("(p q r : F)", "Thm.sum p q r"),
+    "df-imp": ("(p q : F)", None), "df-and": ("(p q : F)", None), "df-iff": ("(p q : F)", None),
+}
+
+
+def judgment_sides(tokens):
+    """[ A =Df B ] -> (A, B), as token lists."""
+    if tokens[0] != "[" or tokens[-1] != "]":
+        raise ExportError(f"not a judgment: {' '.join(tokens)}")
+    depth = 0
+    for i, t in enumerate(tokens[1:-1], 1):
+        depth += t == "("
+        depth -= t == ")"
+        if t == "=Df" and depth == 0:
+            return tokens[1:i], tokens[i + 1:-1]
+    raise ExportError(f"no =Df in {' '.join(tokens)}")
 
 
 def check_statements(db_text, index):
@@ -966,7 +1059,8 @@ def check_statements(db_text, index):
     if p.returncode != 0 or bad:
         raise ExportError(f"Lean rejects the statements of {bad or 'the file'} (rc {p.returncode}): {out[-2000:]}")
     log("info", f"Lean accepts all {len(index['theorems'])} statements of the database as the statements of "
-                "their Lean theorems")
+                f"their Lean theorems, and the {len(BASE_LEAN)} ax-/df- statements as Thm's constructors and "
+                "F's definitions")
 
 
 # ---------------------------------------------------------------------------------------------- audit
@@ -1017,11 +1111,14 @@ def plant(text, label):
     if not m:
         raise ExportError(f"no compressed proof of {label}")
     letters = m.group(2)
-    i = next((k for k, ch in enumerate(letters) if ch == "A" and (k == 0 or letters[k - 1] not in "UVWXY")), None)
-    if i is None:
+    pos = [k for k, ch in enumerate(letters) if not ch.isspace()]   # letters may wrap mid-number
+    flat = "".join(letters[k] for k in pos)
+    j = next((k for k, ch in enumerate(flat) if ch == "A" and (k == 0 or flat[k - 1] not in "UVWXY")), None)
+    if j is None:
         raise ExportError(f"{label}'s proof never cites its first hypothesis alone")
+    i = pos[j]
     new = letters[:i] + "B" + letters[i + 1:]
-    what = (f"{label}: step {len(re.sub(r'[^A-T]', '', letters[:i])) + 1} of the compressed proof cites "
+    what = (f"{label}: step {len(re.sub(r'[^A-T]', '', flat[:j])) + 1} of the compressed proof cites "
             "mandatory hypothesis 2 instead of 1")
     return text[:m.start(2)] + new + text[m.end(2):], what
 
@@ -1069,10 +1166,12 @@ def sources_obj(quotes):
         "transcription_sha256": GUTENBERG_SHA256,
         "quotes": quotes,
         "notes": {
-            "*1.4": "data/vol1.jsonl (Gutenberg #78050) reads 'p v q . -> . p v p'; the 1910 print has "
-                    "'q v p', a one-letter slip of the transcription (PM/Star2.lean, "
-                    "star1_4_variant_not_a_theorem: the variant is not a theorem). pm.mm, like PM/Basic.lean, "
-                    "has q v p.",
+            "*1.4": "data/vol1.jsonl (Gutenberg #78050) reads 'p v q . -> . p v p' at *1.4; the 1910 print "
+                    "has 'q v p' (docs/FIDELITY.md, 'What the proofs found in the text': entry 1 of the text "
+                    "audit's Vol I list, confirmed by its human check), and the same transcription's list of "
+                    "propositions referred to by names (data/naming/pm_names.json) prints Perm with q v p. "
+                    "The transcribed variant is not a theorem (PM/Star2.lean, star1_4_variant_not_a_theorem). "
+                    "pm.mm, like PM/Basic.lean, has q v p.",
             "*1.1": "PM states *1.1 in words. pm.mm renders it, as PM/Basic.lean's Thm.mp does, as: from |- p and "
                     "|- ( p -> q ), |- q. *1.11 (p. 99) is the same rule for assertions containing real "
                     "variables; in pm.mm every statement is a schema, so ax-mp serves for both.",

@@ -29,7 +29,7 @@
   }
  },
  "notes": {
-  "*1.4": "data/vol1.jsonl (Gutenberg #78050) reads 'p v q . -> . p v p'; the 1910 print has 'q v p', a one-letter slip of the transcription (PM/Star2.lean, star1_4_variant_not_a_theorem: the variant is not a theorem). pm.mm, like PM/Basic.lean, has q v p.",
+  "*1.4": "data/vol1.jsonl (Gutenberg #78050) reads 'p v q . -> . p v p' at *1.4; the 1910 print has 'q v p' (docs/FIDELITY.md, 'What the proofs found in the text': entry 1 of the text audit's Vol I list, confirmed by its human check), and the same transcription's list of propositions referred to by names (data/naming/pm_names.json) prints Perm with q v p. The transcribed variant is not a theorem (PM/Star2.lean, star1_4_variant_not_a_theorem). pm.mm, like PM/Basic.lean, has q v p.",
   "*1.1": "PM states *1.1 in words. pm.mm renders it, as PM/Basic.lean's Thm.mp does, as: from |- p and |- ( p -> q ), |- q. *1.11 (p. 99) is the same rule for assertions containing real variables; in pm.mm every statement is a schema, so ax-mp serves for both."
  }
 }

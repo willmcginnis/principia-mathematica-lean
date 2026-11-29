@@ -73,11 +73,18 @@ class TestPmMm(unittest.TestCase):
         """Each $a from PM names its number and page, as data/vol1.jsonl has them; each other $a says why
         it is there; the database's comments say the same."""
         vol1 = pm_mm.load_vol1()
+        sources = json.loads((ROOT / "data" / "pm_mm_sources.json").read_text(encoding="utf-8"))["quotes"]
+        names = json.loads((ROOT / "data" / "naming" / "pm_names.json").read_text(encoding="utf-8"))["names"]
         text = db_text()
         for e in index()["base"]:
             if e["from_pm"]:
                 self.assertEqual(vol1[e["pm"]]["page"], e["page"], e["label"])
-                self.assertIn(f"{e['label']}: PM {e['pm']} ({e['pm_name']}), Vol. I (1910) p. {e['page']}.", text)
+                quoted = sources[e["pm"]]["text"] if e["pm"] in sources else vol1[e["pm"]]["statement"]
+                self.assertEqual(e["transcription"], quoted, e["label"])
+                self.assertIn(pm_mm.ascii_text(quoted), text, e["label"])
+                self.assertEqual(e["pm_name"], next((n["name"] for n in names if n["number"] == e["pm"]), None))
+                name = f" ({e['pm_name']})" if e["pm_name"] else ""
+                self.assertIn(f"{e['label']}: PM {e['pm']}{name}, Vol. I (1910) p. {e['page']}.", text)
                 self.assertTrue(e["label"].startswith(("ax-", "df-")), e["label"])
             else:
                 self.assertTrue(e["why"].strip(), e["label"])
@@ -92,6 +99,9 @@ class TestPmMm(unittest.TestCase):
         s = ix["subject"]
         self.assertIn(f"**{s['exported']} of the {s['count']}**", doc)
         self.assertIn(f"{len(ix['theorems'])} theorems", doc)
+        numbered = [e for e in ix["theorems"] if e["pm"]]
+        self.assertIn(f"{len(numbered)}\nof them PM propositions", doc)
+        self.assertIn(f"{len(ix['theorems']) - len(numbered)} derived rules", doc)
         for n in s["not_exported"]:
             self.assertIn(f"`{n['lean']}`", doc)
 
@@ -116,6 +126,54 @@ class TestPmMm(unittest.TestCase):
             p.write_text(pm_mm.plant(db_text(), "t2_02")[0], encoding="utf-8")
             ok, out = metamath_accepts(p)
             self.assertFalse(ok, out)
+            self.assertRegex(out, r'\?Error .* label\s+"t2_02"')      # read, and rejected at the altered proof
+
+    def test_exporter_paths(self):
+        """The exporter on theorems written for this test: a cast and two inlined theorems are exported;
+        a `sorry`, an axiom, a cast that unfolding cannot justify, and a theorem citing one of them are
+        listed as not exported, each with its reason. (The repository has no cast and inlines nothing.)"""
+        lean = (ROOT / "scripts" / "pm_mm" / "ExportDerivations.lean").read_text(encoding="utf-8")
+        cut = lean.index("open PMMM in\n#eval")
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            (d / "T.lean").write_text(lean[:cut] + TEST_DECLS + "\n" + lean[cut:], encoding="utf-8")
+            (d / "roots.txt").write_text("\n".join(f"PM.PMMMTest.{n}" for n in TEST_ROOTS) + "\n", encoding="utf-8")
+            env = dict(os.environ, PM_MM_ROOTS=str(d / "roots.txt"), PM_MM_OUT=str(d / "out.json"))
+            p = subprocess.run(["lake", "env", "lean", str(d / "T.lean")], cwd=ROOT, capture_output=True,
+                               text=True, env=env)
+            self.assertEqual(p.returncode, 0, p.stdout[-3000:] + p.stderr[-2000:])
+            export = json.loads((d / "out.json").read_text(encoding="utf-8"))
+            sources = json.loads((ROOT / "data" / "pm_mm_sources.json").read_text(encoding="utf-8"))
+            text, ix, _ = pm_mm.build(export, sources, "test")
+            got = {e["lean"]: e for e in ix["theorems"]}
+            why = {n["lean"]: n["reason"] for n in ix["not_exported"]}
+            self.assertEqual(got["PM.PMMMTest.castOk"]["casts"], 1)
+            self.assertIn("PM.Pf.intro", got["PM.PMMMTest.castOk"]["inlined"])
+            self.assertIn("PM.Pf.dist", got["PM.PMMMTest.distOk"]["inlined"])
+            self.assertIn("cannot read", why["PM.PMMMTest.withSorry"])
+            self.assertIn("cannot read", why["PM.PMMMTest.usesAx"])
+            self.assertIn("differ after unfolding", why["PM.PMMMTest.badCast"])
+            self.assertIn("not (yet) exported", why["PM.PMMMTest.citesBad"])
+            if METAMATH:
+                (d / "t.mm").write_text(text, encoding="utf-8")
+                ok, out = metamath_accepts(d / "t.mm")
+                self.assertTrue(ok, out)
+
+
+TEST_ROOTS = ["castOk", "distOk", "withSorry", "usesAx", "badCast", "citesBad"]
+TEST_DECLS = """
+namespace PM.PMMMTest
+open PM F
+theorem castOk (a b : F) (d : Pf [a] b) : Thm (imp a b) := Pf.intro (Γ := []) d
+theorem distOk (g a b : F) : Thm (imp (imp g (imp a b)) (imp (imp g a) (imp g b))) := Pf.dist [g] a b
+theorem withSorry (p : F) : Thm p := sorry
+axiom badAx (p : F) : Thm p
+theorem usesAx (p : F) : Thm (neg p) := badAx (neg p)
+axiom badEq (p : F) : p = neg p
+theorem badCast (p : F) (h : Thm p) : Thm (neg p) := Eq.mp (congrArg Thm (badEq p)) h
+theorem citesBad (p : F) : Thm (neg (neg p)) := usesAx (neg p)
+end PM.PMMMTest
+"""
 
 
 if __name__ == "__main__":

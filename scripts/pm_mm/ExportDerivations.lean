@@ -80,12 +80,38 @@ def isSchema (n : Name) : MetaM Bool := do
       unless t.isConstOf ``PM.F || (← thmArg? t).isSome do return false
     return (← thmArg? body).isSome
 
+/-- The value of a definition or theorem (never an `opaque` constant, which the kernel does not unfold). -/
+def valueOf? (info : ConstantInfo) : Option Expr :=
+  match info with
+  | .defnInfo v => some v.value
+  | .thmInfo v => some v.value
+  | _ => none
+
 /-- The value of a constant applied to arguments (delta, then beta). -/
 def delta? (e : Expr) : MetaM (Option Expr) := do
   let .const n us := e.getAppFn | return none
   let info ← getConstInfo n
-  let some v := info.value? (allowOpaque := true) | return none
+  let some v := valueOf? info | return none
   return some ((v.instantiateLevelParams info.levelParams us).beta e.getAppArgs)
+
+/-- The rules (constructors of `Thm`) and theorem schemas a constant's value names, and, through the
+    theorems of `PM` that are not schemas (which the export inlines), theirs: what the derivation uses,
+    read from the term directly, to compare with the steps the export writes. -/
+partial def usesOf (n : Name) (seen : NameSet := {}) : MetaM (NameSet × NameSet) := do
+  let some v := valueOf? (← getConstInfo n) | return ({}, {})
+  let mut direct : NameSet := {}
+  let mut via : NameSet := {}
+  let mut seen := seen.insert n
+  for c in v.getUsedConstants do
+    if primitives.any (·.1 == c) then direct := direct.insert c
+    else if (← getEnv).contains c && (`PM).isPrefixOf c && (← getConstInfo c) matches .thmInfo _ then
+      if ← isSchema c then direct := direct.insert c
+      else if !seen.contains c then
+        seen := seen.insert c
+        let (d, w) ← usesOf c seen
+        for x in d do via := via.insert x
+        for x in w do via := via.insert x
+  return (direct, via)
 
 structure St where
   hyps : Std.HashMap FVarId Nat := {}
@@ -149,7 +175,7 @@ partial def deriv (e : Expr) (fuel : Nat := 100000) : M Json := do
 /-- One theorem: binders, hypotheses, conclusion and proof. -/
 def exportThm (n : Name) : M Json := do
   let info ← getConstInfo n
-  let some v := info.value? (allowOpaque := true) | throwError "pm_mm: {n} has no value"
+  let some v := valueOf? info | throwError "pm_mm: {n} has no value"
   forallTelescope info.type fun xs body => do
     let mut vars : Array Json := #[]
     let mut hyps : Array Json := #[]
@@ -179,7 +205,11 @@ def exportThm (n : Name) : M Json := do
     let line := match ← findDeclarationRanges? n with
       | some r => r.selectionRange.pos.line
       | none => 0
+    let (direct, via) ← usesOf n
+    let names (s : NameSet) : Json := toJson (s.toList.map (·.toString) |>.toArray.qsort (· < ·))
     return Json.mkObj [("name", toJson n.toString), ("module", toJson mod), ("line", toJson line),
+      ("uses", names direct), ("uses_via_inlined", names via),
+      ("inlined", names (← get).inlined),
       ("doc", toJson (doc.getD "")), ("vars", Json.arr vars), ("hyps", Json.arr hyps), ("binders", Json.arr binders),
       ("concl", concl), ("proof", proof)]
 
@@ -204,7 +234,12 @@ def run (roots : List Name) : M Json := do
     if done.contains n then continue
     done := done.insert n
     modify fun s => { s with refs := {}, inlined := {} }
-    out := out.push (← exportThm n)
+    try
+      out := out.push (← exportThm n)
+    catch err =>
+      skipped := skipped.push (Json.mkObj [("name", toJson n.toString),
+        ("reason", toJson s!"the exporter cannot read it: {← err.toMessageData.toString}")])
+      continue
     let st ← get
     for m in st.inlined do inlined := inlined.insert m
     for m in st.refs do
