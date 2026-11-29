@@ -44,7 +44,7 @@ import subprocess
 import sys
 import tempfile
 
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 RELEASED = "2026-11-29"
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
@@ -595,7 +595,8 @@ def source_commit():
     source file is named only once it is committed (then regenerate and commit the outputs)."""
     rels = [f.relative_to(ROOT).as_posix() for f in source_files()]
     try:
-        commit = git("log", "-1", "--format=%H", "--", *rels)
+        # rev-list, not log: its output does not depend on the user's git config (log.showSignature, ...)
+        commit = git("rev-list", "-1", "HEAD", "--", *rels)
     except (OSError, ExportError) as e:
         return None, f"not read from git ({e})"
     if not re.fullmatch(r"[0-9a-f]{40}", commit):
@@ -904,9 +905,13 @@ def unfolded_text(base, units, order, index, frames):
          "   (( p <-> q ) is ( ( p -> q ) /\\ ( q -> p ) ), then unfolded). Each proof is pm.mm's, step",
          "   for step: a syntax step of ->, /\\ or <-> is written as the steps of its unfolding, and each",
          "   definitional step (a cv-mp and the judgment it uses) is replaced by the proof of its first",
-         "   premise, which has the same unfolding (pm_mm.py checks it); every other step is kept. A",
-         "   verifier that accepts this database has checked that each theorem of pm.mm, unfolded, follows",
-         "   from the statements above alone: argument (A) of docs/PM_MM.md. $)"]
+         "   premise, which has the same unfolding (pm_mm.py checks it); every other step is kept.",
+         "",
+         "   A verifier that accepts this database checks the theorems of this file only: that each",
+         "   follows from the statements above alone. That each statement and $e here is the one of",
+         "   pm.mm unfolded is checked by Lean when the two databases are generated: pm_mm.py has Lean",
+         "   check every statement and $e of both against its Lean theorem, up to unfolding. The two",
+         "   together are argument (A) of docs/PM_MM.md, for these theorems. $)"]
     out = ["\n".join(H), "", "$c ( ) -. \\/ wff |- $.", "$v " + " ".join(order) + " $."]
     out += [f"w.{v} $f wff {v} $." for v in order]
     for lab, f in SYNTAX:
@@ -1033,9 +1038,11 @@ def mm_text(base, blocks, order, index):
     H.append("   A verifier that accepts this database shows that each theorem follows from the $a statements")
     H.append("   below, not that they are PM's. That the scaffolding adds nothing to *1.1-*1.6 rests on two")
     H.append("   things (docs/PM_MM.md gives both in full):")
-    H.append("   (A) For the theorems below, a verifier that accepts metamath/pm-unfolded.mm checks it: that")
-    H.append("       database is written in the same run from the same proofs, with every formula unfolded")
-    H.append("       and every judgment step dropped, and derives each theorem from *1.1-*1.6 in -. and \\/.")
+    H.append("   (A) For the theorems below, through metamath/pm-unfolded.mm, written in the same run from the")
+    H.append("       same proofs with every formula unfolded and every judgment step dropped. A verifier that")
+    H.append("       accepts that file checks only its own theorems, each from *1.1-*1.6 in -. and \\/; that")
+    H.append("       each of its statements is the one below unfolded is checked by Lean when both databases")
+    H.append("       are generated (each statement of both against its Lean theorem, up to unfolding).")
     H.append("   (B) For any proof, an argument no program checks: give a judgment the value true when its")
     H.append("       two sides unfold to the same formula; every $a is then truth-preserving under every")
     H.append("       valuation, so every $p is; a $p with no $e and no judgment is a tautology, which PM's")
@@ -1332,9 +1339,10 @@ def check_statements(db_text, index, base=None, name="pm.mm"):
     if p.returncode != 0 or bad:
         raise ExportError(f"Lean rejects the statements of {bad or 'the file'} of {name} (rc {p.returncode}): "
                           f"{out[-2000:]}")
+    n_ax, n_df = (sum(1 for lab in base if lab.startswith(k)) for k in ("ax-", "df-"))
     log("info", f"Lean accepts all {len(index['theorems'])} statements of {name} as the statements of "
-                f"their Lean theorems, and its {len(base)} ax-/df- statements as Thm's constructors and "
-                "F's definitions")
+                f"their Lean theorems, its {n_ax} ax- statements as Thm's constructors" +
+                (f" and its {n_df} df- statements as F's definitions" if n_df else ""))
 
 
 # ---------------------------------------------------------------------------------------------- audit

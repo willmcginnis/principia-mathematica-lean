@@ -1,4 +1,5 @@
-# Builds the project and runs every check (tests/run_all.sh) on each push and pull request.
+# Builds the project and runs every check (tests/run_all.sh) on each push and pull request, with the three
+# Metamath verifiers of tests/test_pm_mm.py fetched, built and required.
 name: check
 
 on:
@@ -39,9 +40,25 @@ jobs:
         with:
           python-version: "3.x"
 
+      # Three Metamath verifiers for metamath/pm.mm and metamath/pm-unfolded.mm (tests/test_pm_mm.py), each
+      # at the commit scripts/pm_mm/fetch_verifiers.sh pins; the cache is keyed on that file.
+      - name: Cache the Metamath verifiers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pm-mm-verifiers
+          key: pm-mm-verifiers-${{ runner.os }}-${{ hashFiles('scripts/pm_mm/fetch_verifiers.sh') }}
+
+      - name: Fetch and build the Metamath verifiers
+        run: bash scripts/pm_mm/fetch_verifiers.sh "$HOME/.cache/pm-mm-verifiers"
+
       # The external checkers (scripts/external_checkers.py) build two kernels and re-check an export of
       # about 770 MB; they run in scripts/release_check.sh before every release, not here yet.
       - name: Run all checks
         env:
           SKIP_EXTERNAL: "1"
-        run: bash tests/run_all.sh
+          PM_MM_REQUIRE_VERIFIERS: "1"
+        run: |
+          export PM_MM_METAMATH="$HOME/.cache/pm-mm-verifiers/metamath"
+          export PM_MM_CHECKMM="$HOME/.cache/pm-mm-verifiers/checkmm"
+          export PM_MM_MMVERIFY="$HOME/.cache/pm-mm-verifiers/mmverify.py"
+          bash tests/run_all.sh

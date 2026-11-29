@@ -40,6 +40,7 @@ request. Each test was checked to fail when its mistake is put back.
 | The audit then remembered a subterm as checked before classifying it, for all mutants of a statement, while a failed classification made only that normal form fall back: a later mutant containing the subterm skipped it and audited clean, its normal forms containing a proof | the same planted cases: three propositions containing a subterm whose type cannot be inferred, normalized in one state in that order, must each fall back to the direct comparison; a copy of the tool that remembers the subterm first fails the run; `test_statement_mutation.py` pins the record of all three |
 | Ledger rows whose PM text refers to an earlier proof without naming a number ("Proof as above", "As above", "[Similar proof]") kept `hint` with no recorded reason after ruling 63 | `test_ledger_files.py`: every row whose hint in `data/vol1.jsonl` is such a reference is `analogue` or records the reason in its note |
 | The search for forbidden keywords exempted `unsafe def main` in any Lean file under scripts/, not only in scripts/prove2me/extract_commands.lean | `test_forbidden_keywords.py`: on scratch trees outside the repository, `tests/forbidden_keywords.sh` (the step of run_all.sh) passes the exempt line in its own file and finds the same line in four other files under scripts/ and one outside it, and any other `unsafe` line in the exempt file; the repository passes |
+| The Metamath verifier tests never ran in CI (they were skipped without `PM_MM_METAMATH`), the exporter's test passed without a verifier and said nothing, and with a program that verifies nothing (`PM_MM_METAMATH=/bin/true`) the false-rule test and the exporter's test still passed | `test_pm_mm.py`: with `PM_MM_REQUIRE_VERIFIERS=1`, as in CI, a verifier (`PM_MM_METAMATH`, `PM_MM_CHECKMM`, `PM_MM_MMVERIFY`) not named, or not printing its own banner or usage line, fails the class's setup; each verdict is read as the tool reports it (metamath.exe: its closing line and no `?` line; mmverify.py: exit 0 and `No errors were found.`; checkmm: exit 0 or 255), and the tests that accept the two databases and the false rule's proof also require a rejection (a planted copy of each; the same proof without the rule); with `PM_MM_METAMATH=/bin/true` every metamath.exe test fails |
 
 `test_statement_mutation.py` guards a tool rather than a past mistake: the source editor of the
 statement mutation (`scripts/mutation/mutate.py`, [docs/STATEMENT_MUTATION.md](../docs/STATEMENT_MUTATION.md)),
@@ -98,7 +99,10 @@ that no library file has an `example` (every check is a theorem `check_…`, whi
 ratchet's comparison on synthetic input.
 
 Run everything with `tests/run_all.sh` (`SKIP_SLOW=1` leaves out ClauseSearch, about a minute;
-`SKIP_EXTERNAL=1` the external checkers, about 3 min once built), or
+`SKIP_EXTERNAL=1` the external checkers, about 3 min once built; with `PM_MM_METAMATH`, `PM_MM_CHECKMM`
+and `PM_MM_MMVERIFY` set, as `scripts/pm_mm/fetch_verifiers.sh DIR` prints them, `test_pm_mm.py` also
+runs those three Metamath verifiers, and `PM_MM_REQUIRE_VERIFIERS=1`, as in CI, makes a missing one
+fail), or
 only the Python tests with `python3 -m unittest discover -s tests` once the project is built. The long
 checks run before a release are `scripts/release_check.sh`
 ([docs/VERIFICATION.md](../docs/VERIFICATION.md#before-a-release)): it runs `tests/run_all.sh` first, then

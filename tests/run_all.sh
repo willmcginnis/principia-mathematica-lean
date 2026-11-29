@@ -16,6 +16,9 @@
 #                                     checkers about 3 min once built)
 #   SKIP_SLOW=1 tests/run_all.sh      without ClauseSearch
 #   SKIP_EXTERNAL=1 tests/run_all.sh  without the external checkers
+#   PM_MM_METAMATH=… PM_MM_CHECKMM=… PM_MM_MMVERIFY=… PM_MM_REQUIRE_VERIFIERS=1 tests/run_all.sh
+#                                     with the Metamath verifiers of tests/test_pm_mm.py, required (as in CI;
+#                                     scripts/pm_mm/fetch_verifiers.sh DIR prints the three settings)
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
@@ -74,6 +77,20 @@ if [ -z "${SKIP_EXTERNAL:-}" ]; then
 fi
 
 step "Python tests"
+# tests/test_pm_mm.py runs the Metamath verifiers named by PM_MM_METAMATH, PM_MM_CHECKMM and PM_MM_MMVERIFY
+# (scripts/pm_mm/fetch_verifiers.sh DIR builds them and prints the settings); with PM_MM_REQUIRE_VERIFIERS=1
+# a verifier not named fails instead of being skipped.
+named=() unnamed=()
+for v in PM_MM_METAMATH PM_MM_CHECKMM PM_MM_MMVERIFY; do
+  if [ -n "${!v:-}" ]; then named+=("$v"); else unnamed+=("$v"); fi
+done
+if [ "${PM_MM_REQUIRE_VERIFIERS:-0}" != 0 ]; then
+  echo "Metamath verifier tests: required (PM_MM_REQUIRE_VERIFIERS); named: ${named[*]:-none}; not named, so failing: ${unnamed[*]:-none}"
+elif [ ${#named[@]} -eq 0 ]; then
+  echo "Metamath verifier tests: skipped (none of PM_MM_METAMATH, PM_MM_CHECKMM, PM_MM_MMVERIFY is set)"
+else
+  echo "Metamath verifier tests: running for ${named[*]}; skipped for ${unnamed[*]:-none}"
+fi
 python3 -m unittest discover -s tests -v || fail "Python tests"
 
 echo

@@ -1,11 +1,20 @@
 """pm.mm (docs/PM_MM.md): the committed databases (pm.mm and pm-unfolded.mm), index and table are what
 scripts/pm_mm/pm_mm.py writes from the Lean derivations, every statement of each database is its Lean
 theorem's (Lean checks it), pm-unfolded.mm is pm.mm unfolded and assumes only ~, v and *1.1-*1.6, the index
-names the commit the sources were taken from, and the counts docs/PM_MM.md gives are the index's. With
-PM_MM_METAMATH set to a metamath.exe binary, both databases also verify, a copy of each with one step of a
-proof altered does not, and pm.mm with one false definitional rule added proves a falsehood (skipped
-without it: the verifiers are not part of this repository; docs/PM_MM.md says how the six of set.mm's CI
-are run on them).
+names the commit the sources were taken from, and the counts docs/PM_MM.md gives are the index's.
+
+TestPmMmVerifiers runs three Metamath verifiers, each named by an environment variable:
+PM_MM_METAMATH (metamath.exe), PM_MM_CHECKMM (checkmm) and PM_MM_MMVERIFY (mmverify.py, run with this
+Python). scripts/pm_mm/fetch_verifiers.sh DIR fetches and builds them at the commits it pins and prints
+the three settings. Each verifier must accept both databases and reject a copy of each with one step of a
+proof altered, must accept a proof of a falsehood from pm.mm with one false definitional rule added and
+reject the same proof without the rule, and must accept both databases written from the theorems of
+TEST_DECLS; metamath.exe must also find, for every theorem, the axioms the index lists. Each verdict is read
+as that tool reports it (`verdict`), so a program that verifies nothing fails every test of the verifier
+it stands in for (metamath.exe, mmverify.py) or every rejection (checkmm). A verifier that is not named is
+skipped, unless
+PM_MM_REQUIRE_VERIFIERS=1 (as in CI): then a missing verifier, or one that does not identify itself as
+that verifier, fails the class's setup.
 """
 import contextlib
 import hashlib
@@ -25,7 +34,15 @@ from common import ROOT, run
 sys.path.insert(0, str(ROOT / "scripts" / "pm_mm"))
 import pm_mm  # noqa: E402
 
-METAMATH = os.environ.get("PM_MM_METAMATH")
+# The three verifiers, each named by an environment variable (scripts/pm_mm/fetch_verifiers.sh prints them).
+VERIFIERS = {"PM_MM_METAMATH": "metamath.exe", "PM_MM_CHECKMM": "checkmm", "PM_MM_MMVERIFY": "mmverify.py"}
+# Set (to anything but "" or "0"), a verifier that is not named, or not that verifier, fails; CI sets it.
+REQUIRE = os.environ.get("PM_MM_REQUIRE_VERIFIERS", "") not in ("", "0")
+FETCH_SCRIPT = ROOT / "scripts" / "pm_mm" / "fetch_verifiers.sh"
+# metamath.exe's closing line after `verify proof *`. It exits 0 whatever it finds, and prints this line
+# even after an error in a proof (measured on a planted pm-unfolded.mm), so an accept needs this line and
+# no line of its output starting with `?` (`?Error`, `?Warning`, `?Sorry, couldn't open the file`).
+METAMATH_DONE = "All proofs in the database were verified"
 
 
 def index():
@@ -40,9 +57,89 @@ def unfolded_text():
     return (ROOT / "metamath" / "pm-unfolded.mm").read_text(encoding="utf-8")
 
 
-def metamath_accepts(path):
-    p = subprocess.run([METAMATH, f'read "{path}"', "verify proof *", "quit"], capture_output=True, text=True)
-    return p.returncode == 0 and not re.search(r"\?(Error|Warning)", p.stdout + p.stderr), p.stdout[-1500:]
+def tool(argv, stdin=None):
+    """(exit code, stdout + stderr) of a verifier; stdin is closed unless text is given."""
+    p = subprocess.run([str(a) for a in argv], capture_output=True, text=True, timeout=600,
+                       **({"input": stdin} if stdin is not None else {"stdin": subprocess.DEVNULL}))
+    return p.returncode, p.stdout + p.stderr
+
+
+def identifies_itself(var):
+    """None if the program `var` names says it is that verifier, else why not."""
+    path = os.environ.get(var)
+    if not path:
+        return f"{var} is not set"
+    argv, expect = {"PM_MM_METAMATH": ([path], "Metamath - Version"),     # its banner, then `exit`
+                    "PM_MM_CHECKMM": ([path], "Syntax: checkmm <filename>"),  # its usage line
+                    "PM_MM_MMVERIFY": ([sys.executable, path, "-h"], "usage: mmverify.py")}[var]
+    try:
+        _, out = tool(argv, stdin="exit\n" if var == "PM_MM_METAMATH" else None)
+    except (OSError, subprocess.SubprocessError) as e:
+        return f"{var}={path}: {e}"
+    return None if expect in out else f"{var}={path} does not print {expect!r}: {out[-300:]!r}"
+
+
+def verdict(var, path):
+    """('accept' | 'reject' | 'unclear', output) of the verifier `var` names on the database `path`, read as
+    that verifier reports it (measured at the commits scripts/pm_mm/fetch_verifiers.sh pins):
+    metamath.exe by its output (it exits 0 either way), checkmm by its exit code (0, or 255 on an error),
+    mmverify.py by its exit code (0, or 1 on an MMError) and, for an accept, its line 'No errors were found.'.
+    Anything else (a crash, a missing file, no output) is 'unclear', which no test accepts."""
+    exe = os.environ[var]
+    if var == "PM_MM_METAMATH":
+        code, out = tool([exe, f'read "{path}"', "verify proof *", "quit"])
+        if code == 0 and METAMATH_DONE in out and not re.search(r"(?m)^\?", out):
+            return "accept", out
+        return ("reject" if code == 0 and re.search(r"(?m)^\?Error", out) else "unclear"), out
+    if var == "PM_MM_CHECKMM":
+        code, out = tool([exe, path])
+        return {0: "accept", 255: "reject"}.get(code, "unclear"), out
+    code, out = tool([sys.executable, exe, "-v", "1", path])
+    if code == 0 and "No errors were found." in out:
+        return "accept", out
+    return ("reject" if code == 1 and "MMError" in out else "unclear"), out
+
+
+def fetch_pins():
+    """The pins of scripts/pm_mm/fetch_verifiers.sh: {'METAMATH_EXE': {'REPO': ..., 'COMMIT': ...}, ...}."""
+    pins = {}
+    for m in re.finditer(r"(?m)^([A-Z_]+)_(REPO|COMMIT|SHA256)=(\S+)$", FETCH_SCRIPT.read_text(encoding="utf-8")):
+        pins.setdefault(m.group(1), {})[m.group(2)] = m.group(3)
+    return pins
+
+
+# pm.mm with one false definitional rule added proves -. ( p \/ -. p ) from t2_11 (p \/ -. p); without the
+# rule the same proof cites a label that does not exist and must be rejected.
+FALSE_RULE = "cv-bad $a |- [ ( p \\/ -. p ) =Df -. ( p \\/ -. p ) ] $.\n"
+FALSE_PROOF = "bad $p |- -. ( p \\/ -. p ) $= w.p w.p wn wo w.p w.p wn wo wn w.p t2_11 w.p cv-bad cv-mp $.\n"
+
+_built = []
+
+
+def built_test_export():
+    """pm.mm, its index and pm-unfolded.mm written by pm_mm.build from the theorems of TEST_DECLS (the
+    exporter's own file with them added, run once and kept)."""
+    if not _built:
+        code, out = run(["lake", "build"] + pm_mm.MODULES)
+        if code != 0:
+            raise RuntimeError(f"lake build failed:\n{out[-3000:]}")
+        lean = (ROOT / "scripts" / "pm_mm" / "ExportDerivations.lean").read_text(encoding="utf-8")
+        cut = lean.index("open PMMM in\n#eval")
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            (d / "T.lean").write_text(lean[:cut] + TEST_DECLS + "\n" + lean[cut:], encoding="utf-8")
+            (d / "roots.txt").write_text("\n".join(f"PM.PMMMTest.{n}" for n in TEST_ROOTS) + "\n", encoding="utf-8")
+            env = dict(os.environ, PM_MM_ROOTS=str(d / "roots.txt"), PM_MM_OUT=str(d / "out.json"))
+            p = subprocess.run(["lake", "env", "lean", str(d / "T.lean")], cwd=ROOT, capture_output=True,
+                               text=True, env=env)
+            if p.returncode != 0:
+                raise RuntimeError(f"the exporter failed on TEST_DECLS:\n{p.stdout[-3000:]}{p.stderr[-2000:]}")
+            export = json.loads((d / "out.json").read_text(encoding="utf-8"))
+        sources = json.loads((ROOT / "data" / "pm_mm_sources.json").read_text(encoding="utf-8"))
+        unfolded = []
+        text, ix, _ = pm_mm.build(export, sources, "test", unfolded=unfolded)
+        _built.append((text, ix, unfolded[0]))
+    return _built[0]
 
 
 class TestPmMm(unittest.TestCase):
@@ -139,8 +236,8 @@ class TestPmMm(unittest.TestCase):
         h = hashlib.sha256()
         for f in pm_mm.source_files():
             rel = f.relative_to(ROOT).as_posix()
-            blob = subprocess.run(["git", "-C", str(ROOT), "show", f"{sc['commit']}:{rel}"], capture_output=True,
-                                  check=True).stdout
+            blob = subprocess.run(["git", "-C", str(ROOT), "cat-file", "blob", f"{sc['commit']}:{rel}"],
+                                  capture_output=True, check=True).stdout
             h.update(rel.encode() + b"\0" + blob + b"\0")
         self.assertEqual(h.hexdigest(), index()["source_digest"])
         saved = pm_mm.source_files
@@ -281,65 +378,140 @@ class TestPmMm(unittest.TestCase):
         diff = [(a, b) for a, b in zip(text, bad) if a != b]
         self.assertEqual(diff, [("A", "B")], what)
 
-    @unittest.skipUnless(METAMATH, "PM_MM_METAMATH is not set")
-    def test_verifies_and_planted_fails(self):
-        for name, text in [("pm.mm", db_text()), ("pm-unfolded.mm", unfolded_text())]:
-            ok, out = metamath_accepts(ROOT / "metamath" / name)
-            self.assertTrue(ok, name + out)
-            with tempfile.TemporaryDirectory() as d:
-                p = pathlib.Path(d) / "planted.mm"
-                p.write_text(pm_mm.plant(text, "t2_02")[0], encoding="utf-8")
-                ok, out = metamath_accepts(p)
-                self.assertFalse(ok, name + out)
-                self.assertRegex(out, r'\?Error .* label\s+"t2_02"')      # read, and rejected at the altered proof
-
-    @unittest.skipUnless(METAMATH, "PM_MM_METAMATH is not set")
-    def test_false_rule_proves_a_falsehood(self):
-        """Why pm-unfolded.mm matters: pm.mm with one false definitional rule added proves -. ( p \\/ -. p ),
-        and the verifier accepts it. pm-unfolded.mm has no definitional rule to add one beside."""
-        text = db_text() + ("cv-bad $a |- [ ( p \\/ -. p ) =Df -. ( p \\/ -. p ) ] $.\n"
-                            "bad $p |- -. ( p \\/ -. p ) $= w.p w.p wn wo w.p w.p wn wo wn w.p t2_11 w.p cv-bad cv-mp $.\n")
-        self.assertIn("t2_11 $p |- ( p \\/ -. p ) $=", text)
-        with tempfile.TemporaryDirectory() as d:
-            p = pathlib.Path(d) / "false-rule.mm"
-            p.write_text(text, encoding="utf-8")
-            ok, out = metamath_accepts(p)
-        self.assertTrue(ok, out)
-
     def test_exporter_paths(self):
         """The exporter on theorems written for this test: a cast and two inlined theorems are exported
         (and unfolded for pm-unfolded.mm); a `sorry`, an axiom, a cast that unfolding cannot justify, and a
         theorem citing one of them are listed as not exported, each with its reason. (The repository has no
-        cast and inlines nothing.)"""
-        lean = (ROOT / "scripts" / "pm_mm" / "ExportDerivations.lean").read_text(encoding="utf-8")
-        cut = lean.index("open PMMM in\n#eval")
+        cast and inlines nothing.) TestPmMmVerifiers has the verifiers check the two databases written."""
+        _, ix, unfolded = built_test_export()
+        got = {e["lean"]: e for e in ix["theorems"]}
+        why = {n["lean"]: n["reason"] for n in ix["not_exported"]}
+        self.assertEqual(got["PM.PMMMTest.castOk"]["casts"], 1)
+        self.assertIn("PM.Pf.intro", got["PM.PMMMTest.castOk"]["inlined"])
+        self.assertIn("PM.Pf.dist", got["PM.PMMMTest.distOk"]["inlined"])
+        self.assertIn("cannot read", why["PM.PMMMTest.withSorry"])
+        self.assertIn("cannot read", why["PM.PMMMTest.usesAx"])
+        self.assertIn("differ after unfolding", why["PM.PMMMTest.badCast"])
+        self.assertIn("not (yet) exported", why["PM.PMMMTest.citesBad"])
+        self.assertIn("castOk $p", unfolded)
+
+    def test_verifier_pins_named_and_run_in_ci(self):
+        """docs/PM_MM.md names each verifier's repository and the commit scripts/pm_mm/fetch_verifiers.sh
+        pins (the pins are read from the script, so a new pin fails this until the page names it); each
+        file fetched by URL has its sha256 pinned; the CI workflow fetches them and runs every check with
+        all three named and required."""
+        pins = fetch_pins()
+        self.assertEqual(sorted(pins), ["CHECKMM", "METAMATH_EXE", "MMVERIFY"])
+        doc = (ROOT / "docs" / "PM_MM.md").read_text(encoding="utf-8")
+        for name, pin in pins.items():
+            self.assertRegex(pin["COMMIT"], r"\A[0-9a-f]{40}\Z", name)
+            self.assertIn(pin["REPO"].removeprefix("https://"), doc, name)
+            self.assertIn(f"`{pin['COMMIT']}`", doc, name)
+            if name != "METAMATH_EXE":      # fetched by git at the commit; the others by URL
+                self.assertRegex(pin.get("SHA256", ""), r"\A[0-9a-f]{64}\Z", name)
+        ci = (ROOT / ".github" / "workflows" / "check.yml").read_text(encoding="utf-8")
+        self.assertIn("bash scripts/pm_mm/fetch_verifiers.sh ", ci)
+        self.assertIn("hashFiles('scripts/pm_mm/fetch_verifiers.sh')", ci)
+        step = ci[ci.index("- name: Run all checks"):]
+        for var in list(VERIFIERS) + ["PM_MM_REQUIRE_VERIFIERS"]:
+            self.assertIn(var, step, var)
+        self.assertIn("bash tests/run_all.sh", step)
+
+
+class TestPmMmVerifiers(unittest.TestCase):
+    """The databases checked by the Metamath verifiers named in the environment (module docstring)."""
+
+    @classmethod
+    def setUpClass(cls):
+        if REQUIRE:
+            bad = [why for why in map(identifies_itself, VERIFIERS) if why]
+            if bad:
+                raise AssertionError("PM_MM_REQUIRE_VERIFIERS is set, so every verifier must be named and "
+                                     "identify itself: " + "; ".join(bad))
+
+    def need(self, var):
+        if not os.environ.get(var):
+            self.skipTest(f"{var} is not set ({VERIFIERS[var]})")
+
+    def assert_verdict(self, var, path, want, label=None):
+        got, out = verdict(var, path)
+        self.assertEqual(got, want, f"{VERIFIERS[var]} on {path}: {out[-2000:]}")
+        if label and var == "PM_MM_METAMATH":
+            self.assertRegex(out, rf'(?s)\?Error.*?label\s+"{label}"')     # rejected at the altered proof
+        elif label and var == "PM_MM_CHECKMM":
+            self.assertIn(f"theorem {label} ", out)
+
+    def check_databases(self, var):
+        """Both databases are accepted; a copy of each with one step of t2_02's proof altered is rejected."""
+        self.need(var)
+        for name, text in [("pm.mm", db_text()), ("pm-unfolded.mm", unfolded_text())]:
+            self.assert_verdict(var, ROOT / "metamath" / name, "accept")
+            with tempfile.TemporaryDirectory() as d:
+                p = pathlib.Path(d) / f"planted-{name}"
+                p.write_text(pm_mm.plant(text, "t2_02")[0], encoding="utf-8")
+                self.assert_verdict(var, p, "reject", "t2_02")
+
+    def check_false_rule(self, var):
+        """Why pm-unfolded.mm matters: pm.mm with one false definitional rule added proves -. ( p \\/ -. p ),
+        and the verifier accepts it; the same proof without the rule is rejected (the control: what is
+        accepted is the rule's doing). pm-unfolded.mm has no definitional rule to add one beside."""
+        self.need(var)
+        text = db_text()
+        self.assertIn("t2_11 $p |- ( p \\/ -. p ) $=", text)
         with tempfile.TemporaryDirectory() as d:
-            d = pathlib.Path(d)
-            (d / "T.lean").write_text(lean[:cut] + TEST_DECLS + "\n" + lean[cut:], encoding="utf-8")
-            (d / "roots.txt").write_text("\n".join(f"PM.PMMMTest.{n}" for n in TEST_ROOTS) + "\n", encoding="utf-8")
-            env = dict(os.environ, PM_MM_ROOTS=str(d / "roots.txt"), PM_MM_OUT=str(d / "out.json"))
-            p = subprocess.run(["lake", "env", "lean", str(d / "T.lean")], cwd=ROOT, capture_output=True,
-                               text=True, env=env)
-            self.assertEqual(p.returncode, 0, p.stdout[-3000:] + p.stderr[-2000:])
-            export = json.loads((d / "out.json").read_text(encoding="utf-8"))
-            sources = json.loads((ROOT / "data" / "pm_mm_sources.json").read_text(encoding="utf-8"))
-            unfolded = []
-            text, ix, _ = pm_mm.build(export, sources, "test", unfolded=unfolded)
-            got = {e["lean"]: e for e in ix["theorems"]}
-            why = {n["lean"]: n["reason"] for n in ix["not_exported"]}
-            self.assertEqual(got["PM.PMMMTest.castOk"]["casts"], 1)
-            self.assertIn("PM.Pf.intro", got["PM.PMMMTest.castOk"]["inlined"])
-            self.assertIn("PM.Pf.dist", got["PM.PMMMTest.distOk"]["inlined"])
-            self.assertIn("cannot read", why["PM.PMMMTest.withSorry"])
-            self.assertIn("cannot read", why["PM.PMMMTest.usesAx"])
-            self.assertIn("differ after unfolding", why["PM.PMMMTest.badCast"])
-            self.assertIn("not (yet) exported", why["PM.PMMMTest.citesBad"])
-            self.assertIn("castOk $p", unfolded[0])
-            if METAMATH:
-                for name, t in [("t.mm", text), ("t-unfolded.mm", unfolded[0])]:
-                    (d / name).write_text(t, encoding="utf-8")
-                    ok, out = metamath_accepts(d / name)
-                    self.assertTrue(ok, name + out)
+            p = pathlib.Path(d) / "false-rule.mm"
+            p.write_text(text + FALSE_RULE + FALSE_PROOF, encoding="utf-8")
+            self.assert_verdict(var, p, "accept")
+            p = pathlib.Path(d) / "no-rule.mm"
+            p.write_text(text + FALSE_PROOF, encoding="utf-8")
+            self.assert_verdict(var, p, "reject", "bad")
+
+    def check_test_theorems(self, var):
+        """Both databases written from the theorems of TEST_DECLS (a cast, two inlined theorems) verify."""
+        self.need(var)
+        text, _, unfolded = built_test_export()
+        with tempfile.TemporaryDirectory() as d:
+            for name, t in [("t.mm", text), ("t-unfolded.mm", unfolded)]:
+                (pathlib.Path(d) / name).write_text(t, encoding="utf-8")
+                self.assert_verdict(var, pathlib.Path(d) / name, "accept")
+
+    def test_metamath_databases(self):
+        self.check_databases("PM_MM_METAMATH")
+
+    def test_checkmm_databases(self):
+        self.check_databases("PM_MM_CHECKMM")
+
+    def test_mmverify_databases(self):
+        self.check_databases("PM_MM_MMVERIFY")
+
+    def test_metamath_false_rule(self):
+        self.check_false_rule("PM_MM_METAMATH")
+
+    def test_checkmm_false_rule(self):
+        self.check_false_rule("PM_MM_CHECKMM")
+
+    def test_mmverify_false_rule(self):
+        self.check_false_rule("PM_MM_MMVERIFY")
+
+    def test_metamath_test_theorems(self):
+        self.check_test_theorems("PM_MM_METAMATH")
+
+    def test_checkmm_test_theorems(self):
+        self.check_test_theorems("PM_MM_CHECKMM")
+
+    def test_mmverify_test_theorems(self):
+        self.check_test_theorems("PM_MM_MMVERIFY")
+
+    def test_metamath_axioms_agree_with_index(self):
+        """For every theorem of pm.mm, metamath.exe's `show trace_back ... /axioms` finds the ax-, df- and
+        cv- statements the index lists (pm_mm.py audit)."""
+        self.need("PM_MM_METAMATH")
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            code = pm_mm.audit(str(ROOT / "metamath" / "pm.mm"), os.environ["PM_MM_METAMATH"], None, index())
+        self.assertEqual(code, 0, err.getvalue()[-2000:])
+        n = len(index()["theorems"])
+        self.assertIn(f"metamath.exe trace_back: {n} of {n} theorems agree with the index", err.getvalue())
 
 
 TEST_ROOTS = ["castOk", "distOk", "withSorry", "usesAx", "badCast", "citesBad"]
