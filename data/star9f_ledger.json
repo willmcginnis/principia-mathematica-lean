@@ -394,7 +394,7 @@
   "cited_unused": [
    "*9.21"
   ],
-  "note": "one Lean step per Dem. line; definitional lines checked as the same proposition",
+  "note": "one Lean step per Dem. line except line (3), (2) under (x) by *9.13: the Lean proof takes line (4) at each x from (2), by the same definitions; definitional lines checked as the same proposition",
   "fidelity": "pm-lines+extra",
   "pm_text": "dem",
   "tacit": [

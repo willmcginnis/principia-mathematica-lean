@@ -105,8 +105,8 @@ inductive SepWide {V : Ty → Type} {τ σ : Ty} : (V τ → V σ → PF V) → 
       SepWide fun x y => .ex fun z => Z z x y
 
 /-- **Switch needs the restriction of `Sep`.** For A = (z) . R(x, z) ∨ ∼R(y, z) the ∨ has every free x
-    on its left and every free y on its right (`SepWide`), and (x) : (∃y) : (z) . A is a theorem of ✱9
-    under every reading (take y to be x; ✱2·11). But (∃y) : (x) : (z) . A is false where R is identity
+    on its left and every free y on its right (`SepWide`), and (x) : (∃y) . A is a theorem of ✱9
+    under every reading (take y to be x; ✱2·11). But (∃y) : (x) . A is false where R is identity
     on two individuals (take z to be y and x the other). So Switch read with the sentence quoted from
     Landini's p. 64 alone is unsound (whether the rest of his paper restricts A is not yet checked),
     and `Sep`, which asks each quantifier of A to bind a variable of one side only, does not hold for

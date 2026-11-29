@@ -4,7 +4,7 @@
 A, the definitions ✱9·01–✱9·08 as printed; C, the same definitions with Russell's ✱8·13 (second
 edition, 1925) carried over to ✱9, the working reading and the default; L, Landini's ✱9+ (2000): the
 definitions as printed with ✱9·yy, ✱9·zz and the rule Switch, a published variant kept as a
-cross-check; B, an alternative convention of our own, kept as a cross-check. The results come from two
+cross-check; B, an alternative convention of our own, kept as a cross-check. The results come from four
 sources:
 
 - Checks/Star9Readings.lean (run with `lake env lean`), which reads from the statements of the Lean
@@ -13,10 +13,14 @@ sources:
   Switch;
 - PM/Found9/Star9.lean, whose lines that cite a definition ("[(4).(✱9·06)]", in PM's Dem. lines or in
   our reconstruction of a hint) are listed with how Lean checks them: `by_defs` in a proof for every
-  reading checks the step under the definitions as printed (A and C), those of ✱9+ (L) and of B; a
-  plain step in a proof stated for one reading is checked under that reading only;
+  reading checks the definitional part of the step (after any inference or citation on the same line)
+  under the definitions as printed (A and C), those of ✱9+ (L) and of B; a plain step in a proof
+  stated for one reading is checked under that reading only;
 - data/star9f_ledger.json, for what PM prints to follow (`pm_text`: a Dem., a hint or nothing) and for
-  the propositions a proof uses that PM does not cite (`extra_used`).
+  the propositions a proof uses that PM does not cite (`extra_used`, with the readings in which it is
+  used: `EXTRA_READINGS`);
+- data/vol1.jsonl, for PM's printed hints (`inline_hint`), to tell which justifications in our
+  reconstructions of hints are PM's printed hint.
 
 Usage (from the repository root, after `lake build`):
   python3 scripts/star9_readings.py          write docs/STAR9_READINGS.md
@@ -33,7 +37,15 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "STAR9_READINGS.md"
 STAR9 = ROOT / "PM" / "Found9" / "Star9.lean"
 LEDGER = ROOT / "data" / "star9f_ledger.json"
+VOL1 = ROOT / "data" / "vol1.jsonl"
 READINGS = ["A", "C", "L", "B"]
+# A ledger row's `extra_used` holds for every reading unless listed here. ✱9·3's ✱2·08 (Id) is used
+# only in B's branch of `allImp` (PM/Found9/Base.lean: `exI_or_convention`, through `allE` and `ai`);
+# the branch of A and C (the definitions as printed) and that of L are ✱9·13 and ✱9·1 alone. The
+# ledger row's `reason` says so; `extra_by_reading` checks that it still does.
+EXTRA_READINGS = {"*9.3": ("B",)}
+EXTRA_REASON = {"*9.3": ("Under the alternative convention B", "Id (*2.08)",
+                         "as printed (A and C) and in *9+ (L) it does not")}
 NAMES = {"A": "A, as printed", "C": "C, as printed + ✱8·13 (working, default)",
          "L": "L, Landini's ✱9+ (published variant, cross-check)",
          "B": "B, alternative convention (cross-check)"}
@@ -68,6 +80,30 @@ def definitional_steps():
 
     A step is a line whose trailing comment cites a definition. The code of the step runs back to the
     line that starts it (`have`, `:=`, or the first line of the proof term)."""
+    return [s[:4] for s in _steps()]
+
+
+def step_kinds():
+    """[(theorem, line number, what the definitional part rewrites)] for the steps of
+    `definitional_steps`, in the same order: "before", the line before; "inference", what an inference
+    on the same line (✱9·1 by `exI`, ✱9·13 by `Thm9.gen`) gives from the line before; "cited", the
+    instance of a cited proposition (`f9_23` in ✱9·25)."""
+    out = []
+    for thm, ln, _, _, span in _steps():
+        assert span.count("by_defs") <= 1, f"Star9.lean:{ln}: more than one by_defs in a step"
+        m = re.search(r"by_defs\s+(\(\s*)?([\w.]+)", span)
+        arg = m.group(2) if m else None  # a plain step (no by_defs) takes the line before
+        if arg is None or re.fullmatch(r"h\d+", arg):
+            kind = "before"
+        elif arg in ("exI", "Thm9.gen"):
+            kind = "inference"
+        else:
+            kind = "cited"
+        out.append((thm, ln, kind))
+    return out
+
+
+def _steps():
     lines = STAR9.read_text(encoding="utf-8").split("\n")
     steps, thm, stmt, start, in_doc = [], None, "", 0, False
     for i, line in enumerate(lines):
@@ -96,7 +132,7 @@ def definitional_steps():
             how = "plain"  # checked by Lean for every reading without splitting: ✱9·01·02 only
         else:
             how = "only:" + ",".join(r for r in READINGS if STMT[r] in stmt)
-        steps.append((thm, i + 1, comment.strip(), how))
+        steps.append((thm, i + 1, comment.strip(), how, span))
     return steps
 
 
@@ -111,6 +147,27 @@ def code(n):
 def ledger():
     """The rows of data/star9f_ledger.json, by PM number ("*9.31")."""
     return {r["id"]: r for r in json.loads(LEDGER.read_text(encoding="utf-8"))}
+
+
+def extra_by_reading(led, numbered):
+    """For each reading, the numbered propositions whose proof under it uses a proposition PM does not
+    cite there: a row's `extra_used` counts for every reading, or for those of `EXTRA_READINGS`."""
+    for i, phrases in EXTRA_REASON.items():
+        assert all(p in led[i]["reason"] for p in phrases), f"{i}: the ledger's reason no longer says {phrases}"
+        assert led[i]["extra_used"] == ["*2.08"], (i, led[i]["extra_used"])
+    extra = [i for i in numbered if led[i]["extra_used"]]
+    return {r: [i for i in extra if r in EXTRA_READINGS.get(i, READINGS)] for r in READINGS}
+
+
+def printed_hints():
+    """PM's printed hint for each numbered ✱9 proposition that has one, as Star9.lean cites it:
+    "\\text{✱9·23.(✱9·04)}" in data/vol1.jsonl is "✱9·23.(✱9·04)"."""
+    out = {}
+    for line in VOL1.read_text(encoding="utf-8").splitlines():
+        r = json.loads(line)
+        if r["chapter"] == 9 and r.get("inline_hint"):
+            out[r["id"]] = re.sub(r"\\text\{(.*)\}", r"\1", r["inline_hint"]).replace("*", "✱")
+    return out
 
 
 def prop_of(thm):
@@ -139,11 +196,38 @@ def render():
     dem_a = [p["id"] for p in numbered if p["id"] in dem and "A" in p["readings"]]
     hint_a = [p["id"] for p in numbered if p["id"] in hint and "A" in p["readings"]]
     extra = [p["id"] for p in numbered if led[p["id"]]["extra_used"]]
+    ex = extra_by_reading(led, [p["id"] for p in numbered])
+    full = [r for r in READINGS if ex[r] == extra]
+    less = [r for r in READINGS if ex[r] != extra]
+    assert full and len({tuple(ex[r]) for r in less}) <= 1, ex
     by_text = {k: sum(led[prop_of(s[0])]["pm_text"] == k for s in steps) for k in ("dem", "hint", "none")}
     assert sum(by_text.values()) == len(steps), by_text
     assert [prop_of(s[0]) for s in steps if led[prop_of(s[0])]["pm_text"] == "none"] == ["*10.01"]
     disagree = [s for s in steps if s[3].startswith("only:")]
     assert [led[prop_of(s[0])]["pm_text"] for s in disagree] == ["dem"], disagree  # one of PM's own lines
+    kinds = step_kinds()
+    assert [(t, n) for t, n, _ in kinds] == [(s[0], s[1]) for s in steps]
+    kind_of = {(t, n): k for t, n, k in kinds}
+    checked = [s for s in steps if not s[3].startswith("only:")]
+    before = [s for s in checked if kind_of[s[:2]] == "before"]
+    infer = [s for s in checked if kind_of[s[:2]] == "inference"]
+    cited = [s for s in checked if kind_of[s[:2]] == "cited"]
+    label = lambda s: re.search(r"\((\d+)\)\s*$", s[2]).group(1)
+    infer_props = list(dict.fromkeys(prop_of(s[0]) for s in infer))
+    infer_labels = {p: [label(s) for s in infer if prop_of(s[0]) == p] for p in infer_props}
+    assert len({tuple(v) for v in infer_labels.values()}) == 1, infer_labels
+    assert all("✱9·1." in s[2] or "✱9·13." in s[2] for s in infer), infer
+    infer_txt = (" and ".join(f"({x})" for x in infer_labels[infer_props[0]]) + " of "
+                 + " and of ".join(star(p) for p in infer_props))
+    assert len(cited) == 1, cited
+    cited_txt = (f"{star(prop_of(cited[0][0]))}'s line, where it is the instance of "
+                 f"{re.search(r'✱[0-9]+·[0-9]+', cited[0][2]).group(0)} that the line cites")
+    # justifications in our reconstructions of hints that are PM's printed hint (data/vol1.jsonl)
+    ph = printed_hints()
+    hint_pm = [s for s in steps if led[prop_of(s[0])]["pm_text"] == "hint"
+               and s[2].strip("[]") == ph.get(prop_of(s[0]))]
+    hint_pm_txt = "; ".join(f"{star(prop_of(s[0]))}'s, `{s[2]}`" for s in hint_pm)
+    readings_txt = lambda rs: ", ".join(rs[:-1]) + " and " + rs[-1] if len(rs) > 1 else rs[0]
     # Under L's definitions (✱9·yy, ✱9·zz in place of R2's order), the propositions derived under A are
     # the same propositions, and L's proofs of them use no Switch (table (b)).
     l_use = {u["id"]: u for u in uses["L"]}
@@ -193,17 +277,29 @@ def render():
         "different propositions under the two choices.",
         f"- **Printed demonstrations and hints.** PM prints a demonstration for {len(dem)} of the "
         f"{len(numbered)} numbered propositions ({stars(dem)}) and only a hint for the other {len(hint)}. "
-        f"For the {len(dem)} the proofs follow PM's Dem. lines; for the {len(hint)} they follow our "
-        "reconstruction of the hinted proof, so there the lines are ours, not PM's. Of the "
+        f"For the {len(dem)} the proofs follow PM's Dem. lines, one Lean step per line except at ✱9·3, "
+        "whose Lean proof takes line (4) at each x from line (2) and so has no step for PM's line (3), "
+        f"which is line (2) under (x) by ✱9·13. For the {len(hint)} they follow our reconstruction of the hinted proof, so there the "
+        "lines are ours, not PM's, and so are their justifications, except "
+        f"{hint_pm_txt}, which is PM's printed hint. Of the "
         f"{len(dem_a) + len(hint_a)} derived under A, {len(dem_a)} follow a printed demonstration and "
         f"{len(hint_a)} a reconstructed hint.",
-        f"- **Propositions PM does not cite.** {len(extra)} of the {len(numbered)} proofs, under every "
-        f"reading, also use a proposition that PM does not cite there ({stars(extra)}; `extra_used` in "
-        "the ledger).",
-        f"Of the {len(steps)} lines of the proofs that cite a definition ({by_text['dem']} in PM's printed "
-        f"demonstrations, {by_text['hint']} in our reconstructions of hints, {by_text['none']} in our proof "
-        f"of ✱10·01), {len(steps) - len(disagree)} are definitional rewrites under the definitions of every "
-        "reading. The remaining one, ✱9·31 from line (3) to line (4), one of PM's printed lines, is not a "
+        f"- **Propositions PM does not cite.** Across the readings, {len(extra)} of the {len(numbered)} "
+        "ledger rows record a proposition that the proof uses and PM does not cite there "
+        f"({stars(extra)}; `extra_used` in the ledger). Under {readings_txt(less)} it is "
+        f"{len(ex[less[0]])} of the {len(numbered)}: all but "
+        + ", ".join(f"{star(i)}, whose " + ", ".join(star(e) for e in led[i]["extra_used"])
+                    + " (Id) is used only in the branch of `allImp` (PM/Found9/Base.lean) for "
+                    + readings_txt(list(EXTRA_READINGS[i]))
+                    for i in extra if i not in ex[less[0]])
+        + f"; under {readings_txt(full)}, {len(extra)}.",
+        f"Of the {len(steps)} lines of the proofs that cite a definition, counted by the kind of proof "
+        f"({by_text['dem']} in PM's printed demonstrations, {by_text['hint']} in our reconstructions of "
+        f"hints, {by_text['none']} in our proof of ✱10·01), the definitional part checks under the "
+        f"definitions of every reading on {len(checked)}: on {len(before)} the line is the line before, "
+        f"rewritten by definitions; on {len(infer)}, lines {infer_txt}, it is what ✱9·1 or ✱9·13, cited "
+        f"on the same line, gives from the line before; on {len(cited)}, {cited_txt}. "
+        "The remaining one, ✱9·31 from line (3) to line (4), one of PM's printed lines, is not a "
         "definitional rewrite under the definitions as printed (A, C), nor under L's: it is the second of "
         "the two misapplications of ✱9·03 that Landini (2000, §4) identified, his 4→5. In C, Russell's "
         "✱8·13, carried over to ✱9 from Appendix A of the second edition, "
@@ -239,7 +335,7 @@ def render():
     assert decls["PM.F9.star9_iff_star10"]["readings"] == READINGS
     w("| `star9_iff_star10` (✱9's method agrees with ✱10's) | " + cells_of(
         lambda r: "given a variable of every type and `Rep` of the reading") + " |")
-    w(f"| \"by definitions\" steps of the proofs ({len(steps)} lines citing a definition) that are not definitional rewrites under the reading's definitions | " + cells_of(
+    w(f"| \"by definitions\" steps of the proofs ({len(steps)} lines citing a definition) whose definitional part is not a rewrite under the reading's definitions | " + cells_of(
         lambda r: str(sum(r not in s[3] for s in disagree))) + " |")
 
     def rule_cell(r):
@@ -303,10 +399,17 @@ def render():
     w("## Lines that cite a definition")
     w("")
     by = {k: [s for s in steps if s[3] == k] for k in ("ACLB", "plain")}
-    w(f"PM/Found9/Star9.lean has {len(steps)} lines whose justification cites a definition (✱1·01,")
-    w(f"✱9·01–✱9·08): {by_text['dem']} in PM's printed demonstrations, where the justification is PM's, {by_text['hint']} in our")
-    w(f"reconstructions of its hints, where it is ours, and {by_text['none']} in our proof of ✱10·01. Lean checks each as")
-    w("\"the same proposition as the line before\":")
+    for para in (
+        f"PM/Found9/Star9.lean has {len(steps)} lines whose justification cites a definition (✱1·01, "
+        f"✱9·01–✱9·08). By the kind of proof they are in: {by_text['dem']} in PM's printed demonstrations, "
+        f"where the justification is PM's; {by_text['hint']} in our reconstructions of its hints, where it "
+        f"is ours except {hint_pm_txt}, which is PM's printed hint; and {by_text['none']} in our proof of "
+        "✱10·01. Lean checks the definitional part of each: that the line is the same proposition as the "
+        f"line before ({len(before) + len(disagree)}), as what ✱9·1 or ✱9·13, cited on the same line, gives "
+        f"from the line before ({len(infer)}: lines {infer_txt}), or as the instance of a proposition the "
+        f"line cites ({len(cited)}: {star(prop_of(cited[0][0]))}'s line):",
+    ):
+        w(textwrap.fill(para, 100, break_on_hyphens=False))
     w("")
     w(f"- {len(by['ACLB'])} with `by_defs`, in proofs stated for every reading: checked under the")
     w("  definitions as printed (A and C), those of L and those of B (the proof splits on the reading's")
@@ -325,9 +428,10 @@ def render():
             if thm == "f9_31" else "see the theorem"
         w(f"| `{thm}` | {ln} | `{cite}` | {how[5:]} | {other} |")
     w("")
-    w("Every step checked under all three definitions, by theorem:")
+    w("Every line whose definitional part is checked under all three definitions, by theorem:")
     w("")
-    w("| Theorem | PM prints | Justifications (PM's in a Dem., ours in a reconstructed hint) |")
+    w("| Theorem | PM prints | Justifications (PM's in a Dem.; ours in a reconstructed hint, except "
+      + ", ".join(star(prop_of(s[0])) + "'s" for s in hint_pm) + ", PM's printed hint) |")
     w("|---|---|---|")
     seen = {}
     for thm, ln, cite, how in steps:
@@ -369,8 +473,8 @@ def render_rules(w, uses, decls, combos):
             for i, d, k, ks in pm_steps) + ".")
     w("")
     w("Every other line of the proofs that cites a definition, in PM's Dem. lines or in our reconstruction")
-    w("of a hint, is a definitional rewrite under each reading's definitions (section \"Lines that cite a")
-    w("definition\").")
+    w("of a hint, has its definitional part checked as a rewrite under each reading's definitions, after the")
+    w("inference or citation on the same line where it has one (section \"Lines that cite a definition\").")
     w("")
     w("**(b) The numbered propositions and the ✱10 assertions.**")
     w("")

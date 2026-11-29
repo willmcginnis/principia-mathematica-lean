@@ -21,9 +21,10 @@ The repository is built on ✱10's. Beside it, `PM/Found9/` builds ✱9's own me
 of the 28 it demonstrates in full, our reconstructions of its hints for the other 16. ✱9's
 definitions of disjunction, as printed, do not support one step of PM's proof of ✱9·31, which cites
 only definitions; Landini found this flaw and published a repair (*History and Philosophy of Logic* 21,
-2000). The authors' own later fix is Russell's rule ✱8·13 of the second edition (1925, Vol. I,
-p. 636, page image): "If all occurrences of x are separated from all occurrences of y by a certain
-stroke, we can change the order of x and y in the prefix ... and vice versa." So ✱9 is formalized
+2000). Our repair carries over to ✱9 Russell's rule ✱8·13 of the second edition (1925, Vol. I,
+Appendix A, p. 636, page image), which Russell printed for the new ✱8 that replaces ✱9: "If all
+occurrences of x are separated from all occurrences of y by a certain stroke, we can change the order
+of x and y in the prefix ... and vice versa." The carry-over is ours (R1). So ✱9 is formalized
 under four readings, each registered as a repair or kept as printed ([docs/REPAIRS.md](docs/REPAIRS.md)):
 - A, as printed, kept and marked: 27 of the 28 numbered propositions, ✱9·31 open. ✱9 prints no
   definition for two quantifiers of the same kind, which ✱9·3 and ✱9·31 need; A takes the left
@@ -37,11 +38,14 @@ under four readings, each registered as a repair or kept as printed ([docs/REPAI
 - B, an alternative convention of our own (cross-check): all 28. It is kept to show that the
   ambiguity at ✱9·31 is real, not as precedent.
 
-In every reading, 8 of the 28 proofs also use a proposition that PM does not cite there. Of the 48
-lines of the proofs that cite a definition (27 in PM's printed demonstrations, 20 in our
-reconstructions of hints, 1 in our proof of ✱10·01), 47 are definitional rewrites under every
-reading's definitions; under the definitions as printed the remaining one, ✱9·31 from line (3) to
-line (4), one of PM's printed lines, is not: the second of the two misapplications of ✱9·03 that
+Across the readings, 8 of the 28 ledger rows record a proposition that the proof uses and PM does
+not cite there; under A, C and L it is 7 of the 28, under B 8 (✱9·3's ✱2·08 is used in B's proof
+only). Of the 48 lines of the proofs that cite a definition, counted by the kind of proof (27 in PM's
+printed demonstrations, 20 in our reconstructions of hints, 1 in our proof of ✱10·01), the
+definitional part checks under every reading's definitions on 47, on 4 of them after the inference
+✱9·1 or ✱9·13 cited on the same line and on 1 (✱9·25) as the instance of ✱9·23 that it cites.
+Under the definitions as printed the remaining one, ✱9·31 from line (3) to line (4), one of PM's
+printed lines, is not a definitional rewrite: the second of the two misapplications of ✱9·03 that
 Landini identified, his 4→5, which ✱8·13 takes in C
 ([docs/STAR9_READINGS.md](docs/STAR9_READINGS.md)).
 
@@ -53,9 +57,12 @@ with ✱8·13 ([docs/STAR9_READINGS.md](docs/STAR9_READINGS.md)). In a structure
 asserts an instance of ✱9·1 that is false there; ✱10's is sound in every structure. Details:
 [docs/STAR9_FOUNDATION.md](docs/STAR9_FOUNDATION.md).
 
-The proofs follow PM's own: one Lean line per line of PM's *Dem.*, or one step per
-proposition of its bracketed hint. A ledger records, for each proposition, anything a
-proof needs that PM does not cite.
+The proofs aim to follow PM's own: one Lean line per line of PM's *Dem.*, or, where PM gives
+only a bracketed hint, a proof built from the hint; the exceptions are named in the docstrings
+and ledgers (by ✱9's method, ✱9·3's Lean proof takes its line (4) from line (2), with no step for
+line (3)). Ledgers record, for each proposition of ✱1–✱5, of ✱9 by its own method and of ✱11–✱25,
+anything a proof needs that PM does not cite; ✱9–✱10 by ✱10's method have none, and their
+docstrings name the steps PM leaves tacit ([docs/FIDELITY.md](docs/FIDELITY.md)).
 
 The types are PM's 1910 ramified types, with functions of one and two arguments.
 

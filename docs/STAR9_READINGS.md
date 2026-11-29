@@ -36,20 +36,28 @@ What the first row of the table counts, with three qualifications (data/star9f_l
   the 70 combinations of p. 142, 5 are different propositions under the two choices.
 - **Printed demonstrations and hints.** PM prints a demonstration for 12 of the 28 numbered
   propositions (✱9·2, ✱9·21, ✱9·22, ✱9·3, ✱9·31, ✱9·32, ✱9·34, ✱9·36, ✱9·4, ✱9·5, ✱9·51, ✱9·52) and
-  only a hint for the other 16. For the 12 the proofs follow PM's Dem. lines; for the 16 they follow
-  our reconstruction of the hinted proof, so there the lines are ours, not PM's. Of the 27 derived
-  under A, 11 follow a printed demonstration and 16 a reconstructed hint.
-- **Propositions PM does not cite.** 8 of the 28 proofs, under every reading, also use a proposition
-  that PM does not cite there (✱9·3, ✱9·33, ✱9·5, ✱9·501, ✱9·51, ✱9·511, ✱9·52, ✱9·521; `extra_used`
-  in the ledger).
+  only a hint for the other 16. For the 12 the proofs follow PM's Dem. lines, one Lean step per line
+  except at ✱9·3, whose Lean proof takes line (4) at each x from line (2) and so has no step for
+  PM's line (3), which is line (2) under (x) by ✱9·13. For the 16 they follow our reconstruction of
+  the hinted proof, so there the lines are ours, not PM's, and so are their justifications, except
+  ✱9·25's, `[✱9·23.(✱9·04)]`, which is PM's printed hint. Of the 27 derived under A, 11 follow a
+  printed demonstration and 16 a reconstructed hint.
+- **Propositions PM does not cite.** Across the readings, 8 of the 28 ledger rows record a
+  proposition that the proof uses and PM does not cite there (✱9·3, ✱9·33, ✱9·5, ✱9·501, ✱9·51,
+  ✱9·511, ✱9·52, ✱9·521; `extra_used` in the ledger). Under A, C and L it is 7 of the 28: all but
+  ✱9·3, whose ✱2·08 (Id) is used only in the branch of `allImp` (PM/Found9/Base.lean) for B; under
+  B, 8.
 
-Of the 48 lines of the proofs that cite a definition (27 in PM's printed demonstrations, 20 in our
-reconstructions of hints, 1 in our proof of ✱10·01), 47 are definitional rewrites under the
-definitions of every reading. The remaining one, ✱9·31 from line (3) to line (4), one of PM's
-printed lines, is not a definitional rewrite under the definitions as printed (A, C), nor under L's:
-it is the second of the two misapplications of ✱9·03 that Landini (2000, §4) identified, his 4→5. In
-C, Russell's ✱8·13, carried over to ✱9 from Appendix A of the second edition, takes that step; in L,
-Switch.
+Of the 48 lines of the proofs that cite a definition, counted by the kind of proof (27 in PM's
+printed demonstrations, 20 in our reconstructions of hints, 1 in our proof of ✱10·01), the
+definitional part checks under the definitions of every reading on 47: on 42 the line is the line
+before, rewritten by definitions; on 4, lines (2) and (3) of ✱9·5 and of ✱9·501, it is what ✱9·1 or
+✱9·13, cited on the same line, gives from the line before; on 1, ✱9·25's line, where it is the
+instance of ✱9·23 that the line cites. The remaining one, ✱9·31 from line (3) to line (4), one of
+PM's printed lines, is not a definitional rewrite under the definitions as printed (A, C), nor under
+L's: it is the second of the two misapplications of ✱9·03 that Landini (2000, §4) identified, his
+4→5. In C, Russell's ✱8·13, carried over to ✱9 from Appendix A of the second edition, takes that
+step; in L, Switch.
 
 | | A, as printed | C, as printed + ✱8·13 (working, default) | L, Landini's ✱9+ (published variant, cross-check) | B, alternative convention (cross-check) |
 |---|---|---|---|---|
@@ -60,7 +68,7 @@ Switch.
 | not covered (forms of p, q, r) | ✱1·2 `x`; ✱1·3 `aa`; ✱1·4 `aa`, `xx`; ✱1·5 `aaa`, `aae`, `aax`, `axa`, `xxa`, `xxe`, `xxx`; ✱1·6 `aaa`, `aea`, `axa`, `axe`, `axx`, `xea`, `xxa`, `xxe`, `xxx` | ✱1·5 `axa`; ✱1·6 `aaa`, `axa`, `axx`, `xxx` | ✱1·5 `axa`; ✱1·6 `aaa`, `axa`, `axx`, `xae`, `xax`, `xxx` | ✱1·6 `axa`, `axe`, `axx` |
 | ✱10·12 (= ✱9·25) for every p | given `Rep` and a variable of every type (`Rep.distrib`) | given `Rep` and a variable of every type (`Rep.distrib`) | given `Rep` and a variable of every type (`Rep.distrib`) | yes, from the primitive propositions (`distrib_convention`) |
 | `star9_iff_star10` (✱9's method agrees with ✱10's) | given a variable of every type and `Rep` of the reading | given a variable of every type and `Rep` of the reading | given a variable of every type and `Rep` of the reading | given a variable of every type and `Rep` of the reading |
-| "by definitions" steps of the proofs (48 lines citing a definition) that are not definitional rewrites under the reading's definitions | 1 | 1 | 1 | 0 |
+| "by definitions" steps of the proofs (48 lines citing a definition) whose definitional part is not a rewrite under the reading's definitions | 1 | 1 | 1 | 0 |
 | exchange rule; steps of PM's own proofs it takes | none (no rule) | ✱8·13: 1 (✱9·31, (3)–(4)) | Switch: 1 (✱9·31, (3)–(4)) | none (no rule) |
 | results whose proofs use the rule | — | ✱9·31; 15 combinations of p. 142 | ✱9·31, ✱10·1; 15 combinations of p. 142 | — |
 
@@ -122,8 +130,8 @@ rules derive it by a longer route stays open.
 - L, Switch: 1. ✱9·31, step (3)–(4), in `f9_31_switch` (1 occurrence, 1 of (x)(∃y)).
 
 Every other line of the proofs that cites a definition, in PM's Dem. lines or in our reconstruction
-of a hint, is a definitional rewrite under each reading's definitions (section "Lines that cite a
-definition").
+of a hint, has its definitional part checked as a rewrite under each reading's definitions, after the
+inference or citation on the same line where it has one (section "Lines that cite a definition").
 
 **(b) The numbered propositions and the ✱10 assertions.**
 
@@ -179,10 +187,13 @@ open.
 
 ## Lines that cite a definition
 
-PM/Found9/Star9.lean has 48 lines whose justification cites a definition (✱1·01,
-✱9·01–✱9·08): 27 in PM's printed demonstrations, where the justification is PM's, 20 in our
-reconstructions of its hints, where it is ours, and 1 in our proof of ✱10·01. Lean checks each as
-"the same proposition as the line before":
+PM/Found9/Star9.lean has 48 lines whose justification cites a definition (✱1·01, ✱9·01–✱9·08). By
+the kind of proof they are in: 27 in PM's printed demonstrations, where the justification is PM's;
+20 in our reconstructions of its hints, where it is ours except ✱9·25's, `[✱9·23.(✱9·04)]`, which is
+PM's printed hint; and 1 in our proof of ✱10·01. Lean checks the definitional part of each: that the
+line is the same proposition as the line before (43), as what ✱9·1 or ✱9·13, cited on the same line,
+gives from the line before (4: lines (2) and (3) of ✱9·5 and of ✱9·501), or as the instance of a
+proposition the line cites (1: ✱9·25's line):
 
 - 47 with `by_defs`, in proofs stated for every reading: checked under the
   definitions as printed (A and C), those of L and those of B (the proof splits on the reading's
@@ -194,9 +205,9 @@ reconstructions of its hints, where it is ours, and 1 in our proof of ✱10·01.
 |---|---|---|---|---|
 | `f9_31` | 210 | `[(3).(✱9·03·02)] (4)` | B | different propositions in A and C (`f9_31_step`) and in L (`f9_31_step_plus`); in C the step is taken by ✱8·13 (`f9_31_russell`), in L by Switch (`f9_31_switch`) |
 
-Every step checked under all three definitions, by theorem:
+Every line whose definitional part is checked under all three definitions, by theorem:
 
-| Theorem | PM prints | Justifications (PM's in a Dem., ours in a reconstructed hint) |
+| Theorem | PM prints | Justifications (PM's in a Dem.; ours in a reconstructed hint, except ✱9·25's, PM's printed hint) |
 |---|---|---|
 | `f9_2` | Dem. | `[(3).(✱9·05)] (4)`; `[(4).(✱9·01.✱1·01)]` |
 | `f9_21` | Dem. | `[(4).(✱9·06)] (5)`; `[(5).(✱1·01.✱9·08)] (6)`; `[(6).(✱9·08)] (7)`; `[(7).(✱1·01)]` |

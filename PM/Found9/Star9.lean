@@ -5,17 +5,17 @@ import PM.Found9.Base
   As in ✱9, p, q, r are elementary propositions and φ, ψ elementary functions (p. 134: "the single
   letters p and q will represent elementary propositions, and so will "φx," "ψx," etc."): in Lean
   `p q r : EF V` and `φ ψ : V τ → EF V`; `Al φ` is (x) . φx and `Ex φ` is (∃x) . φx. Where PM prints a
-  Dem. (12 of the 28 numbered propositions), the proof follows it line by line; where PM gives only a
-  hint (the other 16), it follows our reconstruction of the hint (`pm_text` in
-  data/star9f_ledger.json). A line justified by definitions alone ("[(4).(✱9·06)]") is stated in its
-  printed form, or in a reconstructed hint in ours, and checked by Lean as the same proposition, since
-  ✱9·01–✱9·08 are computed.
+  Dem. (12 of the 28 numbered propositions), the proof follows it line by line, except ✱9·3's line (3)
+  (below); where PM gives only a hint (the other 16), our reconstruction of the hint (`pm_text` in
+  data/star9f_ledger.json). A line justified by definitions ("[(4).(✱9·06)]") is stated in its printed
+  form, or in a reconstructed hint in ours, and its definitional part, after any rule cited with it, is
+  checked by Lean as the same proposition, since ✱9·01–✱9·08 are computed.
 
   Readings (docs/REPAIRS.md, docs/STAR9_READINGS.md). Every proof here except ✱9·31's is stated for
   every reading `R`, and takes each definitional step by `by_defs`, which checks it under the
   definitions as printed (A, and C, which has the same), those of ✱9+ (L) and the alternative
-  convention (B). So ✱9·2–✱9·521 except ✱9·31, and ✱10·01, ✱10·1, ✱10·11, ✱10·12 for an elementary p,
-  are derived along PM's Dem. lines or our reconstructions of its hints under all four. ✱9·31: lines
+  convention (B). So ✱9·2–✱9·521 except ✱9·31 are derived along PM's Dem. lines or our reconstructions
+  of its hints under all four, and ✱10·01, ✱10·1, ✱10·11, ✱10·12 (elementary p) by ✱9's method. ✱9·31: lines
   (1)–(3) and the last step for every reading (`f9_31_dem`, `f9_31_last`); the step (3)–(4) is not a
   definitional rewrite under the definitions as printed (`f9_31_step`) or those of ✱9+
   (`f9_31_step_plus`); in C it is taken by ✱8·13 (`f9_31_russell`), in L by Switch (`f9_31_switch`);
@@ -280,7 +280,7 @@ theorem f9_34 (φ : V τ → EF V) (p : EF V) : Thm9 S R (R.imp (Al φ) (R.or (.
     Thm9.mp h2 (f9_21 φ fun x => .or p (φ x))                                    -- (2).✱9·21 (3)
   by_defs h3                                                                             -- (3).(✱9·04)
 
-/-- ✱9·35 `⊢ :. (∃x) . φx . ⊃ : p . ∨ . (∃x) . φx` [Proof as above: ✱9·22 for ✱9·21, ✱9·06 for ✱9·04] -/
+/-- ✱9·35 `⊢ :. (∃x) . φx . ⊃ : p . ∨ . (∃x) . φx` [Proof as above]: ✱9·22 for ✱9·21, ✱9·06 for ✱9·04 -/
 theorem f9_35 (φ : V τ → EF V) (p : EF V) : Thm9 S R (R.imp (Ex φ) (R.or (.el p) (Ex φ))) :=
   have h1 : ∀ x, Thm9 S R (.el (EF.imp (φ x) (.or p (φ x)))) := fun x => Thm9.add p (φ x)  -- ✱1·3 (1)
   have h2 : Thm9 S R (.all fun x => .el (EF.imp (φ x) (.or p (φ x)))) := Thm9.gen h1        -- (1).✱9·13 (2)

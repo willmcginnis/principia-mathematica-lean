@@ -63,10 +63,12 @@ different propositions (**[MEAS]** `f9_31_step`, PM/Found9/Star9.lean, given a v
 misapplies the definition ✱9.03" (G. Landini, "Quantification Theory in ✱9 of *Principia
 Mathematica*", *History and Philosophy of Logic* 21(1) (2000), 57–77, §4, pp. 63–64,
 doi:10.1080/01445340050044646) **[DOC]**, read in full. This repository's contribution is a
-machine-checked confirmation: of the 48 lines of the Lean proofs that cite a definition (27 in PM's
-printed demonstrations, 20 in our reconstructions of hints, 1 in ✱10·01), 47 are definitional rewrites
-under the definitions as printed, and the one that is not is this step of ✱9·31, one of PM's printed
-lines (so 26 of PM's 27 are) **[MEAS]**. [STAR9_FOUNDATION.md](STAR9_FOUNDATION.md) §5 relates
+machine-checked confirmation: of the 48 lines of the Lean proofs that cite a definition, counted by the
+kind of proof (27 in PM's printed demonstrations, 20 in our reconstructions of hints, 1 in ✱10·01), the
+definitional part checks under the definitions as printed on 47 (on 4, lines (2) and (3) of ✱9·5 and
+✱9·501, after the rule ✱9·1 or ✱9·13 cited on the same line; on 1, ✱9·25's, as the instance of ✱9·23
+it cites), and the one where it does not is this step of ✱9·31, one of PM's printed lines (so it checks
+on 26 of PM's 27, two of them, lines (2) and (3) of ✱9·5, after the rule cited with it) **[MEAS]**. [STAR9_FOUNDATION.md](STAR9_FOUNDATION.md) §5 relates
 Landini's line numbers to PM's: this step is his 4→5.
 
 ## R1. Russell's ✱8·13 carried over to ✱9 (the working repair, reading C)
@@ -118,8 +120,8 @@ Two points of reading, each marked:
   only. The wording of ✱8·13 does not state it, nor does the sentence of Switch quoted from Landini's
   p. 64; whether the rest of his paper restricts A is not yet checked (STAR9_FOUNDATION.md §6, §8).
   Read without it, take A = (z) . R(x, z) ∨ ∼R(y, z): the ∨ has every x on one side and every y on
-  the other, (x) : (∃y) : (z) . A is a theorem (y the x, ✱2·11), and exchanging (x) and (∃y) gives
-  (∃y) : (x) : (z) . A, which is false where R is identity on two individuals **[MEAS]**
+  the other, (x) : (∃y) . A is a theorem (y the x, ✱2·11), and exchanging (x) and (∃y) gives
+  (∃y) : (x) . A, which is false where R is identity on two individuals **[MEAS]**
   (`switch_wide_unsound`, PM/Found9/Equiv.lean, pinned; stated for Switch, whose step this is too).
 - **A narrowing.** The separating ∨ is the one that joins the two parts' matrices. Russell admits a
   stroke that is not the principal one (p. xxvi, quoted above); that is not formalized, since its
@@ -279,11 +281,12 @@ the case the note on ✱9·07·08 covers: for φx = (z) . R(x, z) and ψy = S(y)
 authors' and not precedent; it overrides the consistent pattern of the printed ✱9·07·08 with a
 convention. It is kept as a cross-check:
 - it shows that the ambiguity at ✱9·31 is real: a second, independent way of reading the text also
-  makes PM's proof go through (every line of the proofs that cites a definition is a definitional
-  rewrite under B, **[MEAS]**, 48 of 48, PM's 27 printed lines among them);
+  makes PM's proof go through (on every line of the proofs that cites a definition the definitional
+  part, after any rule cited with it, is a rewrite under B, **[MEAS]**, 48 of 48, PM's 27 printed
+  lines among them);
 - where B and C agree, neither repair changes anything beyond ✱9·31: both derive the 28 numbered
-  propositions and the four ✱10 assertions along PM's lines (its Dem. lines for 12 of the 28, our
-  reconstructions of its hints for 16) **[MEAS]**.
+  propositions along PM's lines (its Dem. lines for 12 of the 28, our reconstructions of its hints for
+  16) and the four ✱10 assertions by ✱9's method **[MEAS]**.
 
 **What it gives** (B only). **[MEAS]**: ✱9·31 by definitions (`f9_31`); p. 142, 67 of 70
 (`Convention.t1_2` …); ✱10·12 for every p from the primitive propositions (`distrib_convention`).

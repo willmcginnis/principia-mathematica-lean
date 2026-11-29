@@ -39,7 +39,7 @@ judgement.
 | PM/Found9/Syntax.lean | elementary formulas `EF`, ✱9 propositions `PF`, ✱9·01–✱9·08 (`PF.neg`; `PF.orPrinted` as printed, `PF.orPlus` ✱9+, `PF.or` the alternative convention), readings (`Reading`, `Rule`), printed expressions and their prenex forms (`PE`, `Merge`, `Prenex`), the steps of ✱8·13 and of Switch (`Sep`, `ExchStep`, `SwitchStep`), translations `PF.toQ`, `QF.toF9` |
 | PM/Found9/System.lean | `Thm9 S R`: ✱1·2–✱1·6 for elementary propositions, ✱9·1, ✱9·11, ✱9·12, ✱9·13, ✱8·13 carried over (the rule of C), Switch (the rule of ✱9+), the opt-in rules (the prenex Switch among them); `by_defs` |
 | PM/Found9/Base.lean | tools from ✱9's primitives, for every reading: ✱9·2 and Id for every proposition (in L, ✱9·2 with Switch: `inst_plus`), ✱9·21 as a rule for every function, ✱9·25 for an elementary p; ✱9·22 as a rule as printed and in L; ✱9·25 for every p under B (`distrib_convention`) |
-| PM/Found9/Star9.lean | ✱9·1–✱9·521 along PM's Dem. lines, or for the 16 propositions PM proves by a hint along our reconstruction of the hint, for every reading except ✱9·31 (C: `f9_31_russell`; L: `f9_31_switch`; B: `f9_31`); ✱10·01, ✱10·1, ✱10·11, ✱10·12 as ✱9 theorems |
+| PM/Found9/Star9.lean | the primitive propositions ✱9·1–✱9·13; ✱9·2–✱9·521 along PM's Dem. lines for the 12 it demonstrates, or for the 16 propositions PM proves by a hint along our reconstruction of the hint, for every reading except ✱9·31 (C: `f9_31_russell`; L: `f9_31_switch`; B: `f9_31`); ✱10·01, ✱10·1, ✱10·11, ✱10·12 as ✱9 theorems, derived by ✱9's method |
 | PM/Found9/Switch.lean | the converse of Switch in L (`switch_converse`); a step of Switch at the front is a step of the prenex Switch (`switch_here_prenex`); with the prenex Switch, every reading's theorems (`Thm9.toSwitch`), ✱10·12 for every p (`distrib_switch`), the prenex form with universal quantifiers first (`PE.readU`) |
 | PM/Found9/Exch.lean | ✱8·13 and the other rules: "and vice versa" (`ExchStep.symm`); Switch is its (x)(∃y) direction and a derived rule of C (`switch_russell`); every step of it is derivable in L (`exch_plus`); every theorem of C is one with the prenex Switch (`Thm9.russell_toPrenex`) |
 | PM/Found9/SearchTactic.lean | `merge_split`, meta code for the proof search in C and L: it proposes the two parts of a merge for the side condition `Sep`; the proof is built from `Merge`'s constructors |
@@ -197,17 +197,21 @@ Names: `PM.F9.f9_21` is ✱9·21 by ✱9's method; `PM.q9_21` (PM/Star10.lean) i
 - **`by_defs`**: a proof stated for every reading cannot use ✱9·03–✱9·08 silently, since `R.or` does
   not compute until the reading is known. Each line that cites a definition in a proof stated for
   every reading (in PM's Dem. lines or in our reconstruction of a hint) is taken by `by_defs`, which
-  checks it under the definitions as printed (A and C), L's and B's; the one other, ✱9·31's line (4)
-  in `f9_31`, is a plain step under B only (§5).
+  checks its definitional part, after any rule or citation on the same line, under the definitions as
+  printed (A and C), L's and B's; the one other, ✱9·31's line (4) in `f9_31`, is a plain step under B
+  only (§5).
 
 ## 5. ✱9's own development (PM/Found9/Star9.lean, data/star9f_ledger.json)
 
 - ✱9·2–✱9·521 are 28 numbered ✱9 propositions, proved with φ, ψ elementary as in ✱9: along PM's Dem.
   lines for the 12 it demonstrates in full, along our reconstruction of the hint for the other 16
-  (`pm_text` in the ledger). 8 of the 28 proofs also use a proposition PM does not cite there
-  (`extra_used`). Each line that cites a definition ("[(4).(✱9·06)]") is stated in the form PM
-  prints, or in a reconstructed hint in ours, and Lean accepts it as the same proposition as the
-  line before, except ✱9·31's line (4), which it accepts under B only.
+  (`pm_text` in the ledger). Across the readings, 8 of the 28 ledger rows record a proposition that
+  the proof uses and PM does not cite there (`extra_used`); under A, C and L it is 7 of the 28, under
+  B 8 (✱9·3's ✱2·08 is used only in B's branch of `allImp`). Each line that cites a definition
+  ("[(4).(✱9·06)]") is stated in the form PM prints, or in a reconstructed hint in ours, and Lean
+  accepts it as the same proposition as the line before (on lines (2) and (3) of ✱9·5 and ✱9·501, as
+  what the rule ✱9·1 or ✱9·13 cited with it gives from the line before; on ✱9·25's, as the instance
+  of ✱9·23 it cites), except ✱9·31's line (4), which it accepts under B only.
 - **[MEAS]** By reading ([STAR9_READINGS.md](STAR9_READINGS.md)):
   - C: 28 of 28; ✱9·31 with its step (3)–(4) by ✱8·13 (`f9_31_russell`), the only step of PM's
     proofs that ✱8·13 takes. The other 27 are derived without it, each the same proposition as under
@@ -215,9 +219,9 @@ Names: `PM.F9.f9_21` is ✱9·21 by ✱9's method; `PM.q9_21` (PM/Star10.lean) i
   - A: 27 of 28, with R2's order for two quantifiers of the same kind, which ✱9 leaves undefined;
     with Landini's ✱9·yy and ✱9·zz instead, the same 27 propositions are derived, without Switch
     (STAR9_READINGS.md, table (b)).
-    Every proof except ✱9·31's is stated for every reading. Of the 48 lines that cite a definition
-    (27 in PM's printed demonstrations, 20 in our reconstructions of hints, 1 in ✱10·01), 47 are
-    checked under all three definitions.
+    Every proof except ✱9·31's is stated for every reading. Of the 48 lines that cite a definition,
+    counted by the kind of proof (27 in PM's printed demonstrations, 20 in our reconstructions of
+    hints, 1 in ✱10·01), the definitional part of 47 is checked under all three definitions.
   - L: 28 of 28; ✱9·31 with the same step by Switch (`f9_31_switch`).
   - B: 28 of 28.
 - **✱9·31 under each reading.**
@@ -263,8 +267,9 @@ Names: `PM.F9.f9_21` is ✱9·21 by ✱9's method; `PM.q9_21` (PM/Star10.lean) i
   - ✱9·31, line (4): see §3 and above.
   - ✱9·33 ("Proof as above") cannot copy ✱9·32: the (∃x) analogue of its line (2) is not ✱9·25. The
     reconstruction uses ✱9·1 at a real variable, so the Lean statement takes one. **[MEAS]**
-  - PM's "(1).✱9·1.(✱9·06)" and "(2).✱9·13.(✱9·04)" in ✱9·5 and ✱9·501 each combine a rule with a
-    definition; the Lean line takes the rule, then the definition by `by_defs`.
+  - PM's "(1).✱9·1.(✱9·06)" and "(2).✱9·13.(✱9·04)" in ✱9·5, and the same citations in our
+    reconstruction of ✱9·501 (PM's hint is "As above"), each combine a rule with a definition; the
+    Lean line takes the rule, then the definition by `by_defs`.
   - ✱10·12 "is a mere example of "q ⊃ q"" by the definitions in ✱9 **[DOC] p. 146**: true for elementary
     p (`f9_25` is Id), under every reading. For a p with apparent variables the two sides can be the
     same proposition or differ. For p = (∃u) . χu and φ elementary both are (x) : (∃u) . χu ∨ φx,
@@ -459,7 +464,7 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
 
 ## 9. Measurements
 
-- Files: PM/Found9/*.lean (3033 lines with PM/Found9.lean), data/star9f_ledger.json; PM.lean imports
+- Files: PM/Found9/*.lean (3046 lines with PM/Found9.lean), data/star9f_ledger.json; PM.lean imports
   PM/Found9.lean. No file of ✱10's foundation was changed for it. **[MEAS]**
 - Each PM/Found9 file checks in under 11 s (PM/Found9/Simul.lean, the slowest, 10.8 s, searching five
   readings; the others under 2 s). **[MEAS]**
@@ -534,9 +539,10 @@ short quotations only. Landini cites PM by the pages of the second edition (Camb
   other side of a stroke." Landini: "This suggests that Russell himself had noticed the flaw of the
   original ✱9." His paraphrase agrees with the rule as printed (quoted above).
 - **What this repository adds** **[MEAS]**: a machine-checked confirmation of the flaw (of the 48
-  lines of the Lean proofs that cite a definition (27 in PM's printed demonstrations, 20 in our
-  reconstructions of hints, 1 in ✱10·01), 47 are definitional rewrites under the definitions as
-  printed; the one that is not is PM's line (4) of ✱9·31, `f9_31_step`); ✱8·13 carried over to ✱9 and
+  lines of the Lean proofs that cite a definition, counted by the kind of proof (27 in PM's printed
+  demonstrations, 20 in our reconstructions of hints, 1 in ✱10·01), the definitional part checks
+  under the definitions as printed on 47, on 4 after the rule ✱9·1 or ✱9·13 cited with it; the one
+  where it does not is PM's line (4) of ✱9·31, `f9_31_step`); ✱8·13 carried over to ✱9 and
   ✱9+ both formalized, each rule derived in ✱10 and shown sound, and each derivable in the other's
   system; the measured use of each rule (one step of PM's proofs in both; ✱10·1 for every function in L
   only; 15 of the 70 combinations of p. 142 in each); the coverage of p. 142 for one apparent variable

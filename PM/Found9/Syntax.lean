@@ -74,8 +74,8 @@ import PM.Quant
     p ∨ q with its quantifiers in front, take them out one at a time from the front of p or of q,
     keeping each side's own order: a universal quantifier before an existential one, and of two of the
     same kind, the one in p first. It is a precedence convention of our own, read off the order PM's
-    proofs use (✱9·31, line (4); the last lines of ✱9·3 and ✱9·31); every line of ✱9's proofs that
-    cites a definition, PM's printed lines among them, is a definitional rewrite under it. It departs
+    proofs use (✱9·31, line (4); the last lines of ✱9·3 and ✱9·31); on every line of ✱9's proofs that
+    cites a definition, PM's printed lines among them, the definitional part is a rewrite under it. It departs
     from the note on ✱9·07·08 for a function with an apparent variable: the example above is
     (x) : (z) : (∃y) here. It is kept to show that the ambiguity at ✱9·31 is real (a second,
     independent repair also makes PM's proof go through) and as a check that the repairs change
