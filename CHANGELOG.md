@@ -3,6 +3,16 @@
 Coverage and semantic changes, newest first, from the git history. Commit hashes are given where a change is
 one commit. Current counts are in [docs/PROGRESS.md](docs/PROGRESS.md).
 
+Releases carry a version from 1.0.0 on; the entries before it are dated only. It is the version of this
+record, not of the export names, which [docs/VERSIONING.md](docs/VERSIONING.md) numbers separately: **major**
+when a claim is withdrawn, **minor** for new results (new figures, rows or pages), **patch** for wording that
+changes no figure and no claim. The latest version and its date are also in [CITATION.cff](CITATION.cff).
+
+## 1.0.0 — 2026-11-29
+
+- **A version for the record** (CHANGELOG.md, CITATION.cff): this entry is the first with a version, by the
+  rule above; `tests/test_record_version.py` checks that CITATION.cff gives the newest version and its date.
+
 ## 2026-11-28
 
 - **✱9 by its own method: the summary overstated what is checked against PM's text** (docs/STAR9_READINGS.md,
