@@ -3,9 +3,8 @@
 Whitehead & Russell's *Principia Mathematica* (first edition, 1910),
 formalized in Lean 4 as a deep embedding.
 
-Companion repository: the
-[**Principia Mathematica text audit**](https://github.com/willmcginnis/principia-mathematica-text-audit),
-which checks the digital texts of PM against scans of the printed books.
+<!-- generated:readme-companions:start -->
+<!-- generated:readme-companions:end -->
 
 ## What this is
 
@@ -27,7 +26,8 @@ reading (the carry-over is ours, R1); Landini's published variant, a cross-check
 convention of our own, a cross-check. What each reading derives along PM's lines (its Dem. lines where PM
 prints a demonstration, our reconstructions of its hints elsewhere), and how the lines of the proofs that
 cite a definition check under each reading's definitions: [docs/STAR9_READINGS.md](docs/STAR9_READINGS.md).
-How ✱9's method agrees with ✱10's, and under which assumptions:
+✱9's method agrees with ✱10's (`star9_iff_star10`) only given a variable of every type and PM's claim of
+p. 142 that ✱1·2–✱1·6 hold for every ✱9 proposition (`Rep`), which is not proved, under any reading:
 [docs/STAR9_FOUNDATION.md](docs/STAR9_FOUNDATION.md).
 
 <!-- generated:star9-own-method:start -->

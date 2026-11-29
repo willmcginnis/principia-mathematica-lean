@@ -10,8 +10,8 @@
 # Python tests in tests/ (which also run AllAxioms.lean, AxiomCheck.lean, fidelity_counts.py and the
 # kernel census ratchet, scripts/kernel_census/census.py --ratchet), and before them the progress record
 # (scripts/progress.py --check: data/progress.json, data/progress_history.json and the tables of
-# docs/PROGRESS.md are what git gives) and its charts (scripts/render.py --check). Exits nonzero if any of
-# them fails.
+# docs/PROGRESS.md are what git gives), its charts (scripts/render.py --check) and the roadmap's charts and
+# generated text (scripts/roadmap_chart.py --check). Exits nonzero if any of them fails.
 # Not here: scripts/kernel_census/census.py --check and mutate.py --full; the long checks run before a
 # release are in scripts/release_check.sh.
 #
@@ -81,6 +81,9 @@ python3 scripts/progress.py --check || fail "progress.py --check"
 
 step "progress charts and their regions (scripts/render.py --check)"
 python3 scripts/render.py --check || fail "render.py --check"
+
+step "roadmap charts and generated text (scripts/roadmap_chart.py --check)"
+python3 scripts/roadmap_chart.py --check || fail "roadmap_chart.py --check"
 
 step "Python tests"
 python3 -m unittest discover -s tests -v || fail "Python tests"

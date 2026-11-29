@@ -691,8 +691,11 @@ ramified theory, with reducibility (f3) and without it (f4). The proofs against 
 and the model, those against PM's theory the checker.
 <!-- deps: gates lk-checker > lk-zf-lean lk-zf-setmm lk-ram-red lk-ram-nored; lk-consistency > lk-zf-lean lk-zf-setmm -->
 A translation of each derivation's proof from Lean to set.mm, task (g), comes after (f1) and (f2) by
-choice, not by need. <!-- deps: not lk-zf-lean lk-zf-setmm > lk-translate --> This work lives in a
-separate repository, not yet public; this roadmap records its tasks and their status.
+choice, not by need. <!-- deps: not lk-zf-lean lk-zf-setmm > lk-translate --> These tasks are kept here as
+they stood when the work moved to another repository's board ([Tracked elsewhere](#tracked-elsewhere)),
+which plans and tracks it now. There, the first soundness proof is planned on a set theory with a chain of universes, the
+base of con-leche's own proof, not on plain ZF; the tasks above, against ZF and set.mm, are not the first
+step.
 
 **WKL₀ and PRA.** RCA₀ is the usual base system of reverse mathematics; WKL₀ adds weak König's lemma.
 WKL₀ is Π⁰₂-conservative over primitive recursive arithmetic (PRA): every Π⁰₂ sentence of arithmetic that

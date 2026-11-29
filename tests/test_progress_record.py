@@ -8,7 +8,10 @@ are what scripts/render.py draws from those files and data/roadmap.json. `progre
 `render.py --check` (steps of tests/run_all.sh) must pass, and each planted difference below must make
 them fail: a number changed in the record, in a measured point of the history or in a generated region, a
 figure entered for a release that cannot be measured, a release added to CHANGELOG.md without measuring
-it, a record naming a commit outside HEAD's history, and an edited chart, region or data file.
+it, a record naming a commit outside HEAD's history, a file the record is measured from changed in a
+commit after the record's (in a scratch clone), a file the measurement reads left out of its INPUTS, a
+release that a committed history measured no longer measured, and an edited chart, region or data file.
+An error of the script itself is not recorded as a release that cannot be measured.
 
 The counts of the standing checks in the record are counted from files (progress.checks()); here each
 definition is compared with the check's own output for the working tree, so that a count cannot drift
@@ -19,6 +22,7 @@ import copy
 import html
 import importlib.util
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -105,6 +109,65 @@ class ProgressRecord(unittest.TestCase):
         problems = self.progress(RECORD=json.dumps(r, ensure_ascii=False, indent=1) + "\n").check()
         self.assertTrue(problems and "not HEAD or an ancestor of HEAD" in problems[0], problems)
 
+    def test_an_input_changed_after_the_record_fails(self):
+        """In a scratch clone, a commit after HEAD that changes one input of the measurement (a comment line
+        in tests/expected_axiom_users.txt) makes check() fail, naming the file, before anything else."""
+        head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True,
+                              check=True).stdout.strip()
+        with tempfile.TemporaryDirectory() as d:
+            clone = Path(d) / "clone"
+            subprocess.run(["git", "clone", "-q", "--shared", "--no-checkout", str(ROOT), str(clone)], check=True)
+            subprocess.run(["git", "-C", str(clone), "checkout", "-q", "--detach", head], check=True)
+            p = module("progress")
+            p.LEAN_GIT = str(clone)
+            self.assertEqual(p.changed_inputs(self.record["meta"]["commit"]), [])
+            target = clone / "tests" / "expected_axiom_users.txt"
+            target.write_text(target.read_text(encoding="utf-8") + "# planted\n", encoding="utf-8")
+            env = {"GIT_AUTHOR_NAME": "test", "GIT_AUTHOR_EMAIL": "test@example.invalid",
+                   "GIT_COMMITTER_NAME": "test", "GIT_COMMITTER_EMAIL": "test@example.invalid",
+                   "PATH": os.environ.get("PATH", "")}
+            subprocess.run(["git", "-C", str(clone), "commit", "-q", "-am", "planted"], check=True, env=env)
+            problems = p.check()
+            self.assertEqual(len(problems), 1, problems)
+            self.assertIn("tests/expected_axiom_users.txt", problems[0])
+            self.assertIn("run python3 scripts/progress.py --update", problems[0])
+
+    def test_a_read_left_out_of_the_inputs_fails(self):
+        p = module("progress")
+        p.INPUTS = [x for x in p.INPUTS if x != "docs/STAR9_READINGS.md"]
+        problems = p.check()
+        self.assertTrue(any("docs/STAR9_READINGS.md, which its INPUTS do not cover" in x for x in problems),
+                        problems)
+
+    def test_a_release_no_longer_measured_fails(self):
+        """A release that the committed history measures, turned into one that cannot be measured, fails both
+        as a difference and as a measurement lost; the measured releases never shrink."""
+        p = module("progress")
+        self.assertEqual(p.lost_measurements(self.history["points"]), {})
+        h = copy.deepcopy(self.history)
+        point = next(pt for pt in h["points"] if pt["measured"])
+        for k in ("vol1", "by_range"):
+            point.pop(k)
+        point.update({"measured": False, "reason": "planted"})
+        lost = p.lost_measurements(h["points"])
+        self.assertIn((point["version"], point["date"]), lost)
+        problems = self.progress(HISTORY=json.dumps(h, ensure_ascii=False, indent=1) + "\n").check()
+        self.assertTrue(any("no longer measures the release" in x and point["date"] in x for x in problems),
+                        problems)
+
+    def test_a_fault_of_the_script_is_not_a_release_not_measurable(self):
+        """Only a missing file or field, or a failed git command, makes a release not measurable; any other
+        error of compute() stops the measurement."""
+        p = module("progress")
+
+        def broken():
+            raise TypeError("planted")
+        p.compute = broken
+        with self.assertRaises(TypeError):
+            p.measure("HEAD")
+        p.compute = lambda: {}["vol1"]
+        self.assertEqual(p.measure("HEAD")["measured"], False)
+
     def test_history_follows_its_rules(self):
         p = module("progress")
         through = self.history["meta"]["through_commit"]
@@ -142,6 +205,12 @@ class ProgressRecord(unittest.TestCase):
         m = re.search(r"ledgers: (\d+) rows checked against their proofs", out)
         self.assertIsNotNone(m, out[-2000:])
         self.assertEqual(counted["ledgercheck"]["count"], int(m.group(1)))
+        m = re.search(r"✱9 ledger: (\d+) rows checked against their proofs \((\d+) rows not stated, built into "
+                      r"the syntax; (\d+) open", out)
+        self.assertIsNotNone(m, out[-2000:])
+        nine = counted["ledgercheck9"]
+        self.assertEqual((nine["count"], nine["not_stated"], nine["open"]), tuple(int(x) for x in m.groups()))
+        self.assertEqual(nine["total"], nine["count"] + nine["not_stated"] + nine["open"])
         expected = [l for l in (ROOT / "tests" / "expected_axiom_users.txt").read_text(encoding="utf-8").splitlines()
                     if l.split("#")[0].strip()]
         self.assertEqual(counted["allaxioms"]["count"], len(expected))  # test_axiom_users ties the list to AllAxioms

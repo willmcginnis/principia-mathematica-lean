@@ -172,6 +172,22 @@ def block_star9_own_method(depth: int) -> list[str]:
     return [star9_sentence(progress, depth)] + stamp(["progress"])
 
 
+def block_companions(depth: int) -> list[str]:
+    """The companion repositories: those listed in data/roadmap.json ("companions"), each address given there
+    once; the board of the work tracked elsewhere is the repository of tracked_elsewhere's base."""
+    _, _, roadmap = inputs()
+    te = roadmap.get("tracked_elsewhere") or {}
+    items = []
+    for c in roadmap.get("companions") or []:
+        if c.get("board") and not te.get("base", "").startswith(c["url"] + "/"):
+            raise DataError(f"companion {c['name']}: the board of tracked_elsewhere ({te.get('base')}) is not in "
+                            f"{c['url']}")
+        items.append(f"[**{c['name']}**]({c['url']}), {c['what']}")
+    if not items:
+        raise DataError("data/roadmap.json has no companions")
+    return [f"Companion repositories: {'; and '.join(items)}."] + stamp(["roadmap"])
+
+
 def block_checks_table(depth: int) -> list[str]:
     progress, _, _ = inputs()
     rows = []
@@ -248,12 +264,13 @@ BLOCKS = {
     "chart-history": chart_block("history"),
     "chart-milestones": chart_block("milestones"),
     "star9-own-method": block_star9_own_method,
+    "readme-companions": block_companions,
 }
 
 # Every file with regions of this script, and exactly the blocks it must carry, in order. A marker removed,
 # renamed, moved to another page or repeated fails the run, so a page cannot silently stop being checked.
 TARGETS = {
-    "README.md": ("star9-own-method", "readme-milestones", "chart-volumes"),
+    "README.md": ("readme-companions", "star9-own-method", "readme-milestones", "chart-volumes"),
     "docs/PROGRESS.md": ("chart-volumes", "chart-chapters", "star9-own-method", "chart-checks", "checks-table",
                          "chart-milestones", "milestones-table"),
     "docs/HISTORY.md": ("chart-history", "history-table"),

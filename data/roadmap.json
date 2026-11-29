@@ -93,6 +93,7 @@
       {
         "anchor": "#checking-work-for-the-principia-formalization",
         "summary": "The plan for checking this repository's derivations underneath Lean: independent Lean kernels, Metamath and Rocq checkers, ZFC, and Lean's own kernel verified for the fragment the project uses.",
+        "kept_here": "This repository builds the Metamath database pm.mm and its exporter; the other board tracks the checking of it.",
         "other_tasks_anchor": "#other-checking-work",
         "done_here": [
           {
@@ -1192,6 +1193,19 @@
       }
     ]
   },
+  "companions": [
+    {
+      "name": "Principia Mathematica text audit",
+      "url": "https://github.com/willmcginnis/principia-mathematica-text-audit",
+      "what": "which checks the digital texts of PM against scans of the printed books"
+    },
+    {
+      "name": "proof-checking-across-foundations",
+      "url": "https://github.com/willmcginnis/proof-checking-across-foundations",
+      "board": true,
+      "what": "whose board tracks the checking of this repository's derivations underneath Lean"
+    }
+  ],
   "sources": {
     "setmm": {
       "name": "metamath/set.mm",
@@ -2787,8 +2801,7 @@
             }
           ]
         }
-      ],
-      "tagline": "Vol I, Vol II, Vol III, the 1925 second edition"
+      ]
     },
     {
       "id": "across",
@@ -3249,8 +3262,7 @@
             }
           ]
         }
-      ],
-      "tagline": "other readings of PM, Mathlib, the printed text, formalization platforms"
+      ]
     },
     {
       "id": "about",
@@ -4112,8 +4124,7 @@
             }
           ]
         }
-      ],
-      "tagline": "adequacy, incompleteness, the finitist audit, WKL₀, decision procedures"
+      ]
     }
   ],
   "established": [

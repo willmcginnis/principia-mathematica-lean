@@ -436,7 +436,7 @@ def checks_chart(p: dict, theme: dict) -> str:
     body.append(label(16, y + 62, f"{num(ax['count'])} of {num(ax['total'])} {ax['count_means']}",
                       theme["ink2"], size=11))
     y += 82
-    for key in ("allaxioms", "ledgercheck"):
+    for key in ("allaxioms", "ledgercheck", "ledgercheck9"):
         c = checks[key]
         body.append(label(16, y + 12, f"{c['file']}: {c['what']}", theme["ink"], bold=True))
         for k, line in enumerate(wrap(f"{num(c['count'])} {c['count_means']}", 11, WIDTH - 32)):
@@ -445,7 +445,7 @@ def checks_chart(p: dict, theme: dict) -> str:
     description = (f"At commit {commit}. {ax['file']}: {num(ax['count'])} of {num(ax['total'])} "
                    f"{ax['what']} {ax['count_means']}. "
                    + " ".join(f"{checks[k]['file']}: {num(checks[k]['count'])} {checks[k]['what']}."
-                              for k in ("allaxioms", "ledgercheck")))
+                              for k in ("allaxioms", "ledgercheck", "ledgercheck9")))
     return document("What the standing checks cover", description, y + 2, body, theme)
 
 

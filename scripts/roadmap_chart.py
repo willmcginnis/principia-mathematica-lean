@@ -54,7 +54,7 @@ from xml.sax.saxutils import escape
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import charts  # noqa: E402  (the palette, scripts/charts.py)
 
-VERSION = "2.0.0"
+VERSION = "2.1.0"
 RELEASED = "2026-11-29"
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -1244,17 +1244,20 @@ def md_elsewhere(d, leaves):
                 f"{board_link(d, e['anchor'], te['board'])}, with its milestones {ms}. Its "
                 f"{len(tasks)} tasks, with the prior work found for each, are kept in "
                 "[data/roadmap.json](../data/roadmap.json) (`tracked_elsewhere`) as they stood when they moved, "
-                f"on {te['moved_on']}; they are not updated here.", ""]
+                f"on {te['moved_on']}; they are not updated here." + (f" {e['kept_here']}" if e.get("kept_here") else ""),
+                ""]
         if e.get("done_here"):
             out += ["Done, and documented in this repository:", ""]
             for x in e["done_here"]:
                 link = x["where"][len("docs/"):] if x["where"].startswith("docs/") else "../" + x["where"]
                 out.append(f"- {leaves[x['task']]['name']}: [{x['where']}]({link})")
             out.append("")
-        out += ["| Task | Tracked at |", "|---|---|"]
+        n = status_counts(counts(tasks))
+        out += [f"Their status, as kept when they moved: {n}.", "",
+                f"| Task | Status when it moved ({te['moved_on']}) | Tracked at |", "|---|---|---|"]
         for lf in tasks:
             at = where.get(lf["id"]) or [board_link(d, e["other_tasks_anchor"], "other checking work")]
-            out.append(f"| {lf['name']} | {'; '.join(at)} |")
+            out.append(f"| {lf['name']} | {lf['status']} | {'; '.join(at)} |")
     return "\n".join(out)
 
 

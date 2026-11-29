@@ -27,7 +27,8 @@ anything that changes a figure without meeting a milestone. It touches:
 
 It does **not** touch `README.md`. Check before committing: `git diff --stat` should not list it, and
 `python3 scripts/progress.py --check`, `python3 scripts/render.py --check` and
-`python3 scripts/roadmap_chart.py --check` must pass (all three are steps of `tests/run_all.sh`).
+`python3 scripts/roadmap_chart.py --check` must pass (all three are steps of `tests/run_all.sh`, and the last
+is also run by `tests/test_roadmap.py`).
 `tests/test_progress_record.py` also fails if README.md states one of the record's routine figures.
 
 **A new dated release in CHANGELOG.md** makes `progress.py --check` fail until `progress.py --update` has
@@ -35,6 +36,17 @@ been run at a commit that contains it, so the history ([docs/HISTORY.md](HISTORY
 the changelog. Write the release's heading, commit, run the three commands above, and commit again. The
 figures are always those of the commit [data/progress.json](../data/progress.json) names, which must be
 HEAD or an ancestor of it: after a squash or a rebase that drops that commit, run the commands again.
+`progress.py --check` also fails if a file the record is measured from (the Lean files, the ledgers,
+`AxiomCheck.lean`, `tests/expected_axiom_users.txt`, `docs/STAR9_READINGS.md`, `data/vol1_items.json`,
+`data/vol2_labels.json`: `INPUTS` in `scripts/progress.py`) changed between that commit and HEAD, and if a
+release that a committed version of the history measured is no longer measured.
+
+**Every update is two commits: the work, then the record.** The record names the commit it measures, and a
+commit cannot contain its own hash, so the record can never name the commit that contains it. The work
+commit holds the Lean files, ledgers, pages and changelog; the record commit holds only what the three
+commands write, and names the work commit. The same holds when publishing a squashed history: squash the
+work into one commit, then run the three commands and commit their output as a second, so that the
+published branch ends with the work and its record, the record naming the work.
 
 ## A major milestone
 

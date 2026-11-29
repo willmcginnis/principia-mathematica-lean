@@ -16,7 +16,8 @@ here is measured from git by `scripts/progress.py` and written to
   release as its newest entry ("newest entry" below). Releases older than the first commit with a
   CHANGELOG.md were written into it afterwards and were never its newest entry; for those, the last
   commit of the first-parent line whose commit date, as git records it, is on or before the release's
-  date ("commit date" below).
+  date ("commit date" below). The dates are those of UTC, the time zone git records for every commit of
+  this repository (`scripts/progress.py` reads them with `TZ=UTC`, so the rule holds for any commit).
 - **What is measured there.** The counts of the tables of [PROGRESS.md](PROGRESS.md): numbered assertions
   of Vol I stated, proved, and proved along PM's lines, by the rules `scripts/progress.py` applies today,
   read from the Lean files and ledgers committed at that commit, out of today's list of PM's numbered

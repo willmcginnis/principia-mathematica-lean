@@ -18,8 +18,9 @@ changes no figure and no claim. The latest version and its date are also in [CIT
   update touches and what counts as a major milestone, and docs/README.md gives each page how often it
   changes. Off the README: the detailed counts of ✱9 under its four readings, which stay on
   docs/STAR9_READINGS.md, where each was already stated and pinned; the README keeps one generated sentence
-  of what ✱9 by its own method derives under each reading, read from that page and the ledger (and points to
-  docs/STAR9_FOUNDATION.md for the agreement with ✱10's method); the status table, now generated at the
+  of what ✱9 by its own method derives under each reading, read from that page and the ledger, and the
+  condition under which ✱9's method agrees with ✱10's (a variable of every type and `Rep`, PM's claim of
+  p. 142, which is not proved; docs/STAR9_FOUNDATION.md); the status table, now generated at the
   commit of the other tables, with its notes and the list of what is not yet done, to docs/PROGRESS.md; the
   check counts of "Build and check", already in docs/VERIFICATION.md; and the roadmap's lists of tasks,
   already in the tables of docs/ROADMAP.md. The README shows how many of the roadmap's milestones are met,
@@ -49,7 +50,10 @@ changes no figure and no claim. The latest version and its date are also in [CIT
   four milestones, links each moved part to its place on that board (the address given once in the data),
   and keeps the moved tasks and milestones as they stood, with no state changed. What this repository has
   done of that work, the census of the kernel features it uses and the re-check of the build by con-leche,
-  stays documented here (docs/KERNEL_CENSUS.md, docs/VERIFICATION.md).
+  stays documented here (docs/KERNEL_CENSUS.md, docs/VERIFICATION.md). This repository builds the Metamath
+  database pm.mm and its exporter; the other board tracks the checking of it. The moved tasks' status, as
+  kept, is a column of docs/ROADMAP.md's table; the README names both companion repositories, from
+  data/roadmap.json.
 - **✱9 and ✱10 counted by ✱10's method, said so** (scripts/progress.py, scripts/charts.py, scripts/render.py,
   docs/PROGRESS.md, README.md): the chapter tables count ✱9 and ✱10 by ✱10's method (PM/Star10.lean), which
   keeps no per-proposition ledger; the chart, its labels and footnote a now say so, from flags in the record
@@ -57,6 +61,17 @@ changes no figure and no claim. The latest version and its date are also in [CIT
   data/star9f_ledger.json), which the tables do not count. README.md and docs/PROGRESS.md give what ✱9 by its
   own method derives under each reading, generated from the record (`star9_own_method`), which reads it from
   docs/STAR9_READINGS.md's summary table and the ledger; `tests/test_star9_readings.py` pins that sentence.
+- **The progress record checks more** (scripts/progress.py, tests/test_progress_record.py, tests/run_all.sh):
+  `progress.py --check` fails if a file the record is measured from changed after the commit it names, if
+  the measurement reads a file its list of inputs does not cover, and if a release a committed history
+  measured is no longer measured; only a missing file or field, or a failed `git` command, makes a release
+  not measurable, so a fault of the script stops the run. The ✱9 ledger's rows checked by
+  Checks/LedgerCheck.lean are a row of the checks, tied to that check's output. Commit dates are read in UTC.
+  `roadmap_chart.py --check` is a step of `tests/run_all.sh`. docs/MAINTAINING.md: an update is two commits,
+  the work and then the record, squashed or not. data/roadmap.json: the groups' unread `tagline` is gone (the
+  moved group keeps its own, as it moved). docs/ROADMAP.md and docs/VERIFICATION.md no longer imply that the
+  checking underneath grounds the fragment in plain ZF first: the board that tracks it plans the first
+  soundness proof on a set theory with a chain of universes, con-leche's base.
 
 ## 2026-11-28
 

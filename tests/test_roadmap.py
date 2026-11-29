@@ -27,6 +27,7 @@ below check that the data meets both rules, and that a claim left out, given to 
 a done task, or checked throughout a task that is not done, makes the check fail.
 """
 import copy
+import json
 import os
 import pathlib
 import re
@@ -232,6 +233,43 @@ class Roadmap(unittest.TestCase):
         for lid in roadmap_chart.MOVED:
             self.assertNotIn(lid, [x for g in d["groups"] for sg in g["subgroups"] for x in
                                    [lf["id"] for lf in sg["leaves"]]])
+
+    def test_tracked_elsewhere_gives_status_and_what_is_built_here(self):
+        """The section on the work tracked elsewhere gives each moved task's status as it was kept (a column
+        of the table, and the counts), and says what this repository builds of it (`kept_here`)."""
+        d, _, _ = roadmap_chart.load()
+        te = roadmap_chart.elsewhere(d)
+        section = PAGE.read_text(encoding="utf-8").split("### Tracked elsewhere", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("Their status, as kept when they moved: 2 done, 21 not started.", section)
+        self.assertIn("This repository builds the Metamath database pm.mm and its exporter; the other board "
+                      "tracks the checking of it.", section)
+        for e in te["groups"]:
+            self.assertIn(e["kept_here"], section)
+            for lf in [lf for sg in e["group"]["subgroups"] for lf in sg["leaves"]]:
+                row = next(l for l in section.splitlines() if l.startswith(f"| {lf['name']} |"))
+                self.assertEqual(row.split(" | ")[1], lf["status"], lf["id"])
+
+    def test_no_field_that_nothing_reads(self):
+        """The groups of this plan carry no "tagline", which nothing drew or listed (the moved group keeps its
+        own, as it moved)."""
+        d = roadmap_chart.load()[0]
+        self.assertEqual([g["id"] for g in d["groups"] if "tagline" in g], [])
+
+    def test_companions_are_given_once(self):
+        """README.md's line on the companion repositories is generated from data/roadmap.json ("companions"),
+        the board's repository is the one tracked_elsewhere's address is on, and every link of README.md to
+        a companion's repository uses the address the data gives."""
+        d = json.loads((ROOT / "data" / "roadmap.json").read_text(encoding="utf-8"))
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        line = readme.split("<!-- generated:readme-companions:start -->\n", 1)[1].split("\n", 1)[0]
+        boards = [c for c in d["companions"] if c.get("board")]
+        self.assertEqual(len(boards), 1)
+        self.assertTrue(d["tracked_elsewhere"]["base"].startswith(boards[0]["url"] + "/blob/"))
+        for c in d["companions"]:
+            self.assertIn(f"[**{c['name']}**]({c['url']})", line)
+            name = c["url"].rstrip("/").rsplit("/", 1)[1]
+            for url in re.findall(r"https://github\.com/[\w.-]+/" + re.escape(name) + r"(?=[)/#])", readme):
+                self.assertEqual(url, c["url"])
 
     def test_a_task_here_cannot_need_a_task_tracked_elsewhere(self):
         d, leaves, _ = roadmap_chart.load()

@@ -18,8 +18,10 @@ The history: one point per dated release of CHANGELOG.md (a heading "## YYYY-MM-
 measured with this script, at a commit chosen from git alone (docs/HISTORY.md): the last commit of the
 first-parent line whose CHANGELOG.md has that release as its newest entry; for a release older than the
 first commit with a CHANGELOG.md, the last commit of the line whose commit date, as git records it, is on or
-before the release's date. A point that this script cannot measure at its commit is recorded as not
-measurable, with the reason; no number is ever entered by hand.
+before the release's date (dates in UTC, as git records these commits). A point that this script cannot
+measure at its commit, because the commit lacks a file or a field the measurement reads or `git show`
+fails there, is recorded as not measurable, with the reason; any other error stops the run, and no number
+is ever entered by hand.
 
 Besides the counts, the record gives ✱9 by its own method (PM/Found9/), which the tables do not count:
 its numbered propositions from data/star9f_ledger.json and what each reading derives, read from the
@@ -32,7 +34,9 @@ Usage: python3 scripts/progress.py [--ref REV] [--update] [--check] [--vol2-html
              <!-- progress-parts:… -->);
   --check    writes nothing; exit 1 if data/progress.json, data/progress_history.json or those regions differ
              from what git gives at the commit data/progress.json names, if that commit is not in HEAD's
-             history, or if CHANGELOG.md has a release that the history does not (then run --update);
+             history, if a file the record is measured from (INPUTS) changed between that commit and HEAD,
+             if CHANGELOG.md has a release that the history does not (then run --update), or if a release
+             that a committed version of the history measured is no longer measured;
   --vol2-html PATH (pg78255-images.html) first rewrites data/vol2_labels.json from it.
 Exit codes: 0 ok · 1 --check found a difference · 2 usage or a file that cannot be read."""
 import json, logging, os, re, subprocess, sys
@@ -69,11 +73,23 @@ SUBJECT = {2: "immediate consequences of the primitive propositions", 3: "the lo
 OWN_METHOD = {9: {"dir": "PM/Found9/", "ledger": "data/star9f_ledger.json", "page": "docs/STAR9_READINGS.md"}}
 
 
+# Dates as git records the commits, in UTC (every commit of the repository is recorded at +0000; TZ=UTC with
+# format-local makes the rule hold for any commit).
+UTC_DAY = "--date=format-local:%Y-%m-%d"
+GIT_ENV = {**os.environ, "TZ": "UTC"}
+
+
 def git(*a):
-    return subprocess.run(["git", "-C", LEAN_GIT, *a], check=True, capture_output=True, text=True).stdout
+    return subprocess.run(["git", "-C", LEAN_GIT, *a], check=True, capture_output=True, text=True,
+                          env=GIT_ENV).stdout
+
+
+# Every path read with LG, so that check() can confirm INPUTS covers what the measurement reads.
+READ = set()
 
 
 def LG(path):
+    READ.add(path)
     return git("show", f"{LEAN_REF}:{path}")
 
 
@@ -547,6 +563,11 @@ def checks():
                       and int(re.fullmatch(r"data/star(\d+)_ledger\.json", f).group(1)) >= 11),
                      key=lambda f: int(re.search(r"\d+", f).group(0)))
     rows = {f: len(json.loads(LG(f))) for f in ledgers}
+    # the ✱9 ledger (✱9 by its own method): LedgerCheck checks every row except those it reports as "not
+    # stated, built into the syntax" (method "not stated") and as open (method "open")
+    star9 = OWN_METHOD[9]["ledger"]
+    led9 = json.loads(LG(star9))
+    skipped = {k: sum(r.get("method") == k for r in led9) for k in ("not stated", "open")}
     return [
         {"id": "axiomcheck", "file": "AxiomCheck.lean", "what": "theorems and models whose axioms it prints",
          "total": len(printed), "count": len(printed) - len(with_axiom), "count_means": "use no axiom",
@@ -561,6 +582,13 @@ def checks():
          "count": sum(rows.values()),
          "count_means": f"rows, every row of the {len(ledgers)} files {ledgers[0]} to {ledgers[-1]}",
          "rows_by_ledger": rows, "source": "the rows of data/star<N>_ledger.json for N from 11"},
+        {"id": "ledgercheck9", "file": "Checks/LedgerCheck.lean",
+         "what": "rows of the ✱9 ledger (✱9 by its own method) checked against their proofs",
+         "total": len(led9), "count": len(led9) - sum(skipped.values()), "not_stated": skipped["not stated"],
+         "open": skipped["open"],
+         "count_means": f"rows checked, every row of {star9} but the {skipped['not stated']} not stated (built "
+                        "into the syntax)" + (f" and the {skipped['open']} open" if skipped["open"] else ""),
+         "source": f"the rows of {star9}, by their method"},
     ]
 
 
@@ -624,8 +652,7 @@ def record(d):
                             "the files committed there (docs/PROGRESS.md). Every number is computed; none is "
                             "entered by hand.",
                     "commit": d["commit"],
-                    "commit_date": git("log", "-1", "--format=%cd", "--date=format:%Y-%m-%d",
-                                       d["commit"]).strip(),
+                    "commit_date": git("log", "-1", "--format=%cd", UTC_DAY, d["commit"]).strip(),
                     "measured_by": f"scripts/progress.py {VERSION}",
                     "totals_from": ["data/vol1_items.json", "data/vol2_labels.json"]}}
     for k, v in d.items():
@@ -637,16 +664,16 @@ def record(d):
 
 
 def why_not(e):
-    """The reason a commit cannot be measured, from what stopped the measurement."""
+    """The reason a commit cannot be measured, from what stopped the measurement: a KeyError (a file the
+    commit does not have, or a field a record of its files does not have) or a `git` command that failed."""
     if isinstance(e, KeyError) and "/" in str(e.args[0]):
         return f"the commit has no file {e.args[0]}, which the measurement reads"
     if isinstance(e, KeyError):
         return f"a record in the commit's files has no field {e.args[0]!r}, which the measurement reads"
-    if isinstance(e, subprocess.CalledProcessError):
-        m = re.search(r"path '([^']+)' does not exist", e.stderr or "")
-        if m:
-            return f"the commit has no file {m.group(1)}, which the measurement reads"
-    return f"the measurement stopped: {type(e).__name__}: {e}"
+    m = re.search(r"path '([^']+)' does not exist", e.stderr or "")
+    if m:
+        return f"the commit has no file {m.group(1)}, which the measurement reads"
+    return f"git failed at the commit: {' '.join(e.cmd[3:])}: {(e.stderr or '').strip().splitlines()[:1]}"
 
 
 def measure(ref):
@@ -656,8 +683,9 @@ def measure(ref):
     LEAN_REF = ref
     try:
         d = compute()
-    except (KeyError, IndexError, TypeError, ValueError, AssertionError,
-            subprocess.CalledProcessError) as e:
+    except (KeyError, subprocess.CalledProcessError) as e:
+        # only what means the commit lacks the data: a file `git show` cannot give, or a field a record of
+        # its files does not have. Any other error is a fault of this script and stops the run.
         return {"measured": False, "reason": why_not(e)}
     finally:
         LEAN_REF = saved
@@ -669,7 +697,7 @@ def measure(ref):
 def history(ref):
     """data/progress_history.json for the releases in ref's CHANGELOG.md, from git alone."""
     line = [x.split("\t") for x in git("log", "--first-parent", "--reverse", "--format=%H\t%cd",
-                                         "--date=format:%Y-%m-%d", ref).splitlines()]
+                                         UTC_DAY, ref).splitlines()]
     newest, first_changelog = {}, None
     for k, (c, _) in enumerate(line):
         r = subprocess.run(["git", "-C", LEAN_GIT, "show", f"{c}:CHANGELOG.md"], capture_output=True, text=True)
@@ -707,7 +735,7 @@ def history(ref):
                                                "this release as its newest entry",
                                "commit date": "for a release older than the first commit with a CHANGELOG.md: "
                                               "the last commit of the first-parent line whose commit date, as "
-                                              "git records it, is on or before the release's date"}},
+                                              "git records it, in UTC, is on or before the release's date"}},
             "points": points}
 
 
@@ -741,6 +769,43 @@ def progress_md(t, d):
     return t
 
 
+# The files the record is measured from, as git pathspecs: the Lean files compute() parses, the ledgers, the
+# files checks() counts from, the page star9_own_method() reads, and the item lists read from the working
+# tree. check() fails if any of them changed between the record's commit and HEAD, and also if the
+# measurement read a file (LG) that these do not cover. CHANGELOG.md is not among them: the history is
+# measured through the record's commit by design, and a release added after it fails check() on its own.
+INPUTS = [":(glob)PM/**/*.lean", ":(glob)data/*_ledger.json", "AxiomCheck.lean", "tests/expected_axiom_users.txt",
+          "docs/STAR9_READINGS.md", "data/vol1_items.json", "data/vol2_labels.json"]
+
+
+def changed_inputs(commit):
+    """The input files (INPUTS) that differ between `commit` and HEAD."""
+    return git("diff", "--name-only", commit, "HEAD", "--", *INPUTS).split()
+
+
+def uncovered_reads(commit):
+    """The files the measurement read with LG that INPUTS does not cover: a fault of this script."""
+    empty = git("hash-object", "-t", "tree", "/dev/null").strip()
+    covered = set(git("diff", "--name-only", empty, commit, "--", *INPUTS).split())
+    return sorted(READ - covered)
+
+
+def lost_measurements(points):
+    """The releases measured in a committed version of data/progress_history.json reachable from HEAD that
+    `points` does not measure: the set of measured releases may grow, never shrink."""
+    now = {(p["version"], p["date"]) for p in points if p["measured"]}
+    lost = {}
+    for c in git("log", "--format=%H", "HEAD", "--", "data/progress_history.json").split():
+        try:
+            old = json.loads(git("show", f"{c}:data/progress_history.json"))
+        except subprocess.CalledProcessError:
+            continue   # a commit that deleted the file
+        for p in old["points"]:
+            if p["measured"] and (p["version"], p["date"]) not in now:
+                lost.setdefault((p["version"], p["date"]), c)
+    return lost
+
+
 def check():
     """Every file this script writes is what git gives at the commit the record names; returns the problems."""
     global LEAN_REF
@@ -754,16 +819,33 @@ def check():
                       capture_output=True).returncode:
         return [f"data/progress.json measures {commit[:7]}, which is not HEAD or an ancestor of HEAD: run "
                 "python3 scripts/progress.py --update"]
+    changed = changed_inputs(commit)
+    if changed:
+        # nothing else is compared: the record is of an earlier state of its inputs
+        return [f"data/progress.json measures {commit[:7]}, but files it is measured from changed after it: "
+                f"{', '.join(changed)}; run python3 scripts/progress.py --update and commit the result"]
     LEAN_REF = commit
+    READ.clear()
     d = compute()
     if dumps(record(d)) != open(RECORD, encoding="utf-8").read():
         problems.append(f"data/progress.json differs from what progress.py measures at {commit[:7]}")
+    stray = uncovered_reads(commit)
+    if stray:
+        problems.append(f"progress.py read {', '.join(stray)}, which its INPUTS do not cover: add them to INPUTS")
     try:
         on_disk = open(HISTORY, encoding="utf-8").read()
     except OSError:
         on_disk = None
     if dumps(history(commit)) != on_disk:
         problems.append(f"data/progress_history.json differs from what git gives through {commit[:7]}")
+    try:
+        lost = lost_measurements(json.loads(on_disk)["points"]) if on_disk else {}
+    except (ValueError, KeyError) as e:
+        problems.append(f"data/progress_history.json cannot be read: {e}")
+        lost = {}
+    for (version, day), c in sorted(lost.items(), key=lambda x: x[0][1]):
+        problems.append(f"data/progress_history.json no longer measures the release {version or ''} {day}, "
+                        f"which it measured at {c[:7]}: a measurement that worked must keep working")
     t = open(PROGRESS_MD, encoding="utf-8").read()
     if progress_md(t, d) != t:
         problems.append(f"a generated region of docs/PROGRESS.md differs from progress.py's at {commit[:7]}")

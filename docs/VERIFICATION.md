@@ -220,9 +220,10 @@ They do not show:
 - that con-leche is consistent. Its repository proves, in Lean, that every environment it accepts in
   `--verified` mode has a model in a set theory, ZF without infinity or choice together with an ω-chain of
   Grothendieck universes, so that it accepts no proof of `False` (DOCUMENTED, its README; we build the
-  checker, not that proof, and have not checked it). That set theory is stronger than ZF; grounding the
-  fragment the derivations use in ZF itself is on the roadmap. Its arithmetic on numerals uses Lean's
-  runtime (DOCUMENTED);
+  checker, not that proof, and have not checked it). That set theory is stronger than ZF. The board that
+  plans the checking underneath ([ROADMAP.md](ROADMAP.md#tracked-elsewhere)) plans the first soundness
+  proof of the fragment the derivations use on a set theory of that kind, with a chain of universes, not
+  on plain ZF. con-leche's arithmetic on numerals uses Lean's runtime (DOCUMENTED);
 - anything of the kind for nanoda, which has no such proof; it reports its rejections by panicking;
 - anything about the declarations not exported (above), or about the compiler's attributes, which the
   export leaves out: the attribute check covers the repository's declarations only, not Lean core's,
