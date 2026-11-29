@@ -50,7 +50,9 @@ What the first row of the table counts, with three qualifications (data/star9f_l
   proposition that the proof uses and PM does not cite there (✱9·3, ✱9·33, ✱9·5, ✱9·501, ✱9·51,
   ✱9·511, ✱9·52, ✱9·521; `extra_used` in the ledger). Under A, C and L it is 7 of the 28: all but
   ✱9·3, whose ✱2·08 (Id) the ledger counts under B only; under B, 8. These are counts of the proof
-  terms' dependencies, as Checks/LedgerCheck.lean follows them: ✱9·3's ✱2·08 comes in through B's
+  terms' dependencies; the split by reading is assigned in the generator (`EXTRA_READINGS` in
+  scripts/star9_readings.py) from the proof's branch structure, and Checks/LedgerCheck.lean checks
+  the rows' constants pooled across the readings, not the split: ✱9·3's ✱2·08 comes in through B's
   branch of `allImp` (PM/Found9/Base.lean), `exI_or_convention`, whose case for a consequent that
   begins with a universal quantifier goes through `allE` and `inst`, whose B branch ends in Id;
   ✱9·3's consequent is elementary, and the case it takes is ∃-introduction (✱9·1) alone.

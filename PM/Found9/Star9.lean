@@ -11,8 +11,8 @@ import PM.Found9.Base
   form, or in a reconstructed hint in ours, except ✱9·3's line (4): PM asserts the universal
   (x) :. φx . ∨ . (y) . φy : ⊃ . φx, and the Lean line states it for each x (`∀ x`, x a real variable,
   as `allImp` takes it), rewriting line (2) at that x. Its definitional part, after any rule cited
-  with it, is checked by Lean as the same proposition as the Lean line before, since ✱9·01–✱9·08 are
-  computed.
+  with it, is checked by Lean as the same proposition as the Lean line before (at ✱9·25, whose
+  one-line proof rewrites the ✱9·23 instance it cites, as that instance), since ✱9·01–✱9·08 are computed.
 
   Readings (docs/REPAIRS.md, docs/STAR9_READINGS.md). Every proof here except ✱9·31's is stated for
   every reading `R`, and takes each definitional step by `by_defs`, which checks it under the

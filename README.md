@@ -41,8 +41,11 @@ under four readings, each registered as a repair or kept as printed ([docs/REPAI
 
 Across the readings, 8 of the 28 ledger rows record a proposition that the proof uses and PM does
 not cite there; under A, C and L it is 7 of the 28, under B 8 (counts of the proof terms'
-dependencies: ✱9·3's ✱2·08 comes in only through B's branch of `allImp`, by a general helper whose
-case for ✱9·3 is ∃-introduction alone). Of the 48 lines of the proofs that cite a definition,
+dependencies; the split by reading is assigned in the generator, `EXTRA_READINGS` in
+scripts/star9_readings.py, from the proof's branch structure, and Checks/LedgerCheck.lean checks the
+rows' constants pooled across the readings, not the split: ✱9·3's ✱2·08 comes in only through B's
+branch of `allImp`, by a general helper whose case for ✱9·3 is ∃-introduction alone).
+Of the 48 lines of the proofs that cite a definition,
 counted by the kind of proof (27 in PM's printed demonstrations, 20 in our reconstructions of hints,
 1 in our proof of ✱10·01), the definitional part checks under every reading's definitions on 47, on
 4 of them after the inference ✱9·1 or ✱9·13 cited on the same line and on 1 (✱9·25) as the instance
@@ -62,8 +65,8 @@ asserts an instance of ✱9·1 that is false there; ✱10's is sound in every st
 The proofs aim to follow PM's own: one Lean line per line of PM's *Dem.*, or, where PM gives
 only a bracketed hint, a proof built from the hint; the exceptions are named in the docstrings
 and ledgers (by ✱9's method, ✱9·3's Lean proof takes its line (4) from line (2), with no step for
-line (3)). Ledgers record, for each proposition of ✱2–✱5, of ✱9 by its own method (with the four ✱10
-results it proves) and of the formalized chapters from ✱11 through ✱25 (✱11–✱14, ✱20–✱25), anything
+line (3)). Ledgers record, for each proposition proved in ✱2–✱5, in ✱9 by its own method (with the four
+✱10 results it proves) and in the formalized chapters from ✱11 through ✱25 (✱11–✱14, ✱20–✱25), anything
 a proof needs that PM does not cite. ✱1, whose numbered items are primitive propositions and a
 definition, has no ledger rows; ✱9–✱10 by ✱10's method have no ledger, and their docstrings name the
 steps PM leaves tacit ([docs/FIDELITY.md](docs/FIDELITY.md)). Where a registered repair adds a rule

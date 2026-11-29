@@ -356,7 +356,10 @@ def render():
                     + readings_txt(list(EXTRA_READINGS[i])) + " only"
                     for i in extra if i not in ex[less[0]])
         + f"; under {readings_txt(full)}, {len(extra)}. These are counts of the proof terms' "
-        "dependencies, as Checks/LedgerCheck.lean follows them: ✱9·3's ✱2·08 comes in through B's branch "
+        "dependencies; the split by reading is assigned in the generator (`EXTRA_READINGS` in "
+        "scripts/star9_readings.py) from the proof's branch structure, and Checks/LedgerCheck.lean checks "
+        "the rows' constants pooled across the readings, not the split: ✱9·3's ✱2·08 comes in through "
+        "B's branch "
         "of `allImp` (PM/Found9/Base.lean), `exI_or_convention`, whose case for a consequent that begins "
         "with a universal quantifier goes through `allE` and `inst`, whose B branch ends in Id; ✱9·3's consequent is "
         "elementary, and the case it takes is ∃-introduction (✱9·1) alone.",

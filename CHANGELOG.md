@@ -16,8 +16,11 @@ one commit. Current counts are in [docs/PROGRESS.md](docs/PROGRESS.md).
   their warrants, and the proofs use them); of the 27 derived as printed, 11 follow a printed demonstration
   and 16 a reconstructed hint. Across the readings, 8 of the 28 ledger rows record a proposition that the
   proof uses and PM does not cite there; under A, C and L it is 7, under B 8, counts of the proof terms'
-  dependencies (✱9·3's ✱2·08 comes in only through B's branch of `allImp`, by a general helper whose case for
-  ✱9·3 is ∃-introduction alone). Of the 48 lines that cite a definition, counted by the kind of proof, 27 are
+  dependencies; the split by reading is assigned in the generator (`EXTRA_READINGS` in
+  scripts/star9_readings.py) from the proof's branch structure, and Checks/LedgerCheck.lean checks the
+  rows' constants pooled across the readings, not the split (✱9·3's ✱2·08 comes in only through B's branch
+  of `allImp`, by a general helper whose case for ✱9·3 is ∃-introduction alone).
+  Of the 48 lines that cite a definition, counted by the kind of proof, 27 are
   in PM's printed demonstrations, 20 in our reconstructions of hints (their justifications are ours, except
   ✱9·25's, `[✱9·23.(✱9·04)]`, which is PM's printed hint) and 1 in ✱10·01. On 47 the definitional part checks
   under the definitions of every reading: on 42 the line is the Lean proof's line before rewritten, on 4
@@ -28,9 +31,10 @@ one commit. Current counts are in [docs/PROGRESS.md](docs/PROGRESS.md).
   step for line (3), and states it for each x where PM asserts it as a universal, (x) :. φx . ∨ . (y) . φy : ⊃
   . φx (the module docstring and STAR9_FOUNDATION §5 had said that every line citing a definition is stated in
   its printed form); PM_CLAIMS A10 now gives its range as ✱9·3–✱9·521, 9 demonstrations and 13 hints. The four
-  ✱10 results are derived by ✱9's method: ✱10·11 by PM's hint, ✱9·13 (`Thm9.gen`); ✱10·01 with no proof of
-  PM's to follow there; ✱10·1 without the hinted ✱9·2, which ✱9 proves for elementary functions; ✱10·12
-  without the hinted ✱9·25, as Id for every function, its two sides being the same proposition by ✱9·04 (p.
+  ✱10 results are derived by ✱9's method: ✱10·11 by PM's hint, ✱9·13 (`Thm9.gen`); ✱10·01, for elementary
+  φ, with no proof of PM's to follow there; ✱10·1 without the hinted ✱9·2, which ✱9 proves for elementary
+  functions; ✱10·12 without the hinted ✱9·25, as Id for elementary p and every φ, its two sides being the
+  same proposition by ✱9·04 (p.
   146). CITATION.cff and README.md now describe following PM's Dem. lines and hints as the project's aim, with
   stated exceptions; say that the proofs are derived from PM's primitive propositions except where a
   registered repair adds a rule (✱8·13 carried over in C, Landini's Switch in L), as docs/PM_CLAIMS.md now

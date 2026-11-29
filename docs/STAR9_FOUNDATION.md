@@ -208,7 +208,10 @@ Names: `PM.F9.f9_21` is ✱9·21 by ✱9's method; `PM.q9_21` (PM/Star10.lean) i
   lines for the 12 it demonstrates in full, along our reconstruction of the hint for the other 16
   (`pm_text` in the ledger). Across the readings, 8 of the 28 ledger rows record a proposition that
   the proof uses and PM does not cite there (`extra_used`); under A, C and L it is 7 of the 28, under
-  B 8 (counts of the proof terms' dependencies: ✱9·3's ✱2·08 comes in only through B's branch of
+  B 8 (counts of the proof terms' dependencies; the split by reading is assigned in the generator,
+  `EXTRA_READINGS` in scripts/star9_readings.py, from the proof's branch structure, and
+  Checks/LedgerCheck.lean checks the rows' constants pooled across the readings, not the split: ✱9·3's
+  ✱2·08 comes in only through B's branch of
   `allImp`, by a general helper whose case for ✱9·3's elementary consequent is ∃-introduction alone).
   Each line that cites a definition ("[(4).(✱9·06)]") is stated in the form PM prints, or in a
   reconstructed hint in ours, except ✱9·3's line (4): PM asserts the universal

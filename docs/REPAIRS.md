@@ -239,7 +239,8 @@ however, definitions dfs(P)p would be ambiguous" (Landini, p. 64).
 **Why it is kept, and why it is not the default.** It is a published repair, credited to Landini, who
 also found the flaw (§4), and it comes with his proof that ✱9+ is complete for first-order logic
 without identity (§5). Unlike ✱8·13, it is not a rule the authors printed, and it replaces the
-authors' order for two quantifiers of the same kind (R2) with ✱9·zz. Its completeness proof is not a reason to prefer it: the
+authors' order for two quantifiers of the same kind (R2) with ✱9·yy for two universal quantifiers and
+✱9·zz for two existential ones. Its completeness proof is not a reason to prefer it: the
 project proves such guarantees itself (R1, Status). It is kept as a checked variant: a second,
 independently published repair through which PM's proofs go.
 
