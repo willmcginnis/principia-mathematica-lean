@@ -3,7 +3,7 @@
 | Page | What it covers | Changes |
 |---|---|---|
 | [PRINCIPLES.md](PRINCIPLES.md) | the project's standing design principles | rarely |
-| [ROADMAP.md](ROADMAP.md) | the plan: four groups of tasks, each with its status, size, dependencies, the prior work found for it and the reason for its place in the order; the statements about incompleteness and consistency, with their hypotheses; scope. Its tables and the charts in [roadmap/](roadmap/) are generated from [data/roadmap.json](../data/roadmap.json) | when the plan or a task's status changes |
+| [ROADMAP.md](ROADMAP.md) | the plan: three groups of tasks (a fourth, checking underneath, is planned on another repository's board, linked from the page), each with its status, size, dependencies, the prior work found for it and the reason for its place in the order; the statements about incompleteness and consistency, with their hypotheses; scope. Its tables and the charts in [roadmap/](roadmap/) are generated from [data/roadmap.json](../data/roadmap.json) | when the plan or a task's status changes |
 | [PM_CLAIMS.md](PM_CLAIMS.md) | PM's claims about its own system (Introduction, ✱1–✱21), each with its page and its status: checked in Lean, partly checked, assumed, in progress, not attempted, or shown not to hold as stated | when a claim is checked or added |
 | [PROGRESS.md](PROGRESS.md) | coverage by volume, range, part and chapter; what the standing checks cover; milestones; the units counted (generated tables and charts) | at every routine update |
 | [HISTORY.md](HISTORY.md) | the figures of PROGRESS.md at each dated release of the changelog, measured from git, and how each point is measured (generated) | at each new release |

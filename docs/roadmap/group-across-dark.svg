@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="1139" viewBox="0 0 900 1139" role="img" aria-labelledby="title desc">
-<title id="title">Group 3: Comparing across</title>
+<title id="title">Group 2: Comparing across</title>
 <desc id="desc">The subgroups and tasks of the group Comparing across, with status, size, hard dependencies and placements by choice.</desc>
 <style>
 text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif}
@@ -7,6 +7,7 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 .card{fill:#0d1117;stroke:#3d444d;stroke-width:1}
 .band{fill:#151b23}
 .rule{stroke:#3d444d;stroke-width:1}
+.cardx{fill:#0d1117;stroke:#9198a1;stroke-width:1.2;stroke-dasharray:5 4}
 .t1{fill:#f0f6fc}
 .t2{fill:#9198a1}
 .t3{fill:#9198a1}
@@ -31,26 +32,26 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker><marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahc"/></marker></defs>
 <rect x="0" y="0" width="900" height="1139" class="bg"/>
 <rect x="16.0" y="195.8" width="868.0" height="172.4" rx="8" class="band"/>
-<rect x="16.0" y="195.8" width="5.0" height="172.4" rx="2" class="g2"/>
+<rect x="16.0" y="195.8" width="5.0" height="172.4" rx="2" class="g1"/>
 <rect x="30.0" y="235.8" width="272.0" height="116.4" rx="6" class="card"/>
 <rect x="314.0" y="235.8" width="272.0" height="116.4" rx="6" class="card"/>
 <rect x="16.0" y="384.1" width="868.0" height="224.0" rx="8" class="band"/>
-<rect x="16.0" y="384.1" width="5.0" height="224.0" rx="2" class="g2"/>
+<rect x="16.0" y="384.1" width="5.0" height="224.0" rx="2" class="g1"/>
 <rect x="30.0" y="424.1" width="272.0" height="168.0" rx="6" class="card"/>
 <rect x="314.0" y="424.1" width="272.0" height="168.0" rx="6" class="card"/>
 <rect x="598.0" y="424.1" width="272.0" height="168.0" rx="6" class="card"/>
 <rect x="16.0" y="624.2" width="868.0" height="302.1" rx="8" class="band"/>
-<rect x="16.0" y="624.2" width="5.0" height="302.1" rx="2" class="g2"/>
+<rect x="16.0" y="624.2" width="5.0" height="302.1" rx="2" class="g1"/>
 <rect x="30.0" y="664.2" width="272.0" height="134.0" rx="6" class="card"/>
 <rect x="314.0" y="664.2" width="272.0" height="134.0" rx="6" class="card"/>
 <rect x="598.0" y="664.2" width="272.0" height="134.0" rx="6" class="card"/>
 <rect x="30.0" y="810.2" width="272.0" height="100.0" rx="6" class="card"/>
 <rect x="16.0" y="942.3" width="868.0" height="172.4" rx="8" class="band"/>
-<rect x="16.0" y="942.3" width="5.0" height="172.4" rx="2" class="g2"/>
+<rect x="16.0" y="942.3" width="5.0" height="172.4" rx="2" class="g1"/>
 <rect x="30.0" y="982.3" width="272.0" height="116.4" rx="6" class="card"/>
-<text x="24.0" y="30.0" font-size="12.5" class="t3">Group 3 of 4</text>
+<text x="24.0" y="30.0" font-size="12.5" class="t3">Group 2 of 3</text>
 <text x="40.0" y="60.0" font-size="22" font-weight="700" class="t1">Comparing across</text>
-<rect x="24.0" y="42.0" width="6.0" height="24.0" rx="2" class="g2"/>
+<rect x="24.0" y="42.0" width="6.0" height="24.0" rx="2" class="g1"/>
 <text x="24.0" y="86.0" font-size="13.5" class="t2">The same statements compared with other readings of PM, with mainstream mathematics, and with the</text>
 <text x="24.0" y="103.8" font-size="13.5" class="t2">printed text; and exported to formalization platforms, whose proofs come back to be checked here.</text>
 <circle cx="29.0" cy="124.6" r="5" class="sd"/>

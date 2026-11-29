@@ -3,12 +3,12 @@
     "title": "Roadmap: Principia Mathematica in Lean 4",
     "as_of": "2026-10-14",
     "status_source": "Statuses are read from the repository at the commit that contains this file: docs/PROGRESS.md (whose tables name the commit they measure), docs/PM_CLAIMS.md, docs/STAR9_FOUNDATION.md and data/star9f_ledger.json; counts in the notes are cited with {...} and filled in from those files by scripts/roadmap_chart.py. 'in progress' means some of the task's work is in the repository or under way in the companion text audit.",
-    "structure": "Four groups, each split into subgroups, each split into leaves (tasks). A leaf is a chapter-sized or stage-sized task.",
+    "structure": "Three groups, each split into subgroups, each split into leaves (tasks). A leaf is a chapter-sized or stage-sized task. A fourth group, with two milestones, is planned on another repository's board: tracked_elsewhere.",
     "deps": "hard_deps: leaves whose results this leaf's deliverable needs; these edges are the gates. soft_deps: leaves that help (shared infrastructure, comparisons, experience) but are not needed. Dependencies are on particular leaves, not on whole volumes or phases.",
     "order": "'by dependency': the task is placed as early as its hard dependencies allow. 'by choice': it is placed later than they require, after the tasks in placed_after, by the maintainer's order of priorities; order_reason says why. The order is a plan, not a contract: a task that moved records where it was and why in 'moved'.",
     "prior_work": "The first step of every task is a search for prior work, with several independent search tools whose findings are compared. Each entry has an evidence level: 'measured' (its source was inspected at a pinned commit, given in 'source' as repository, commit and file, with lines where useful; the repositories and their commits are listed once in 'sources'; nothing was built unless said), 'documented' (a paper or README says so; 'cite' gives the place where one is recorded), 'unverified' (reported, not checked), or 'from memory' (listed before the search reached this task). 'effect' says what the search found it good for: reuse (licensed code or data to import or depend on), ideas (read it, write our own), check against (an independent result to compare with), nothing found, or not yet searched. 'Not found' means not found by the searches so far, not that nothing exists. Code is never copied from unlicensed sources.",
     "sizes": "S: days to a few weeks; M: weeks to a few months; L: several months or more.",
-    "readme_intro": "The work is split into four groups that run side by side. Each group is split into subgroups, and each subgroup into chapter-sized or stage-sized tasks. Every task starts with a search for prior work. The full plan, with every task and its status, the reason each task waits (a dependency or a choice), the prior work found for it and the tasks that moved, is in [docs/ROADMAP.md](docs/ROADMAP.md), with the [dependency view](docs/ROADMAP.md#dependency-view).",
+    "readme_intro": "The work here is split into three groups that run side by side. Each group is split into subgroups, and each subgroup into chapter-sized or stage-sized tasks. Every task starts with a search for prior work. The full plan, with every task and its status, the reason each task waits (a dependency or a choice), the prior work found for it and the tasks that moved, is in [docs/ROADMAP.md](docs/ROADMAP.md), with the [dependency view](docs/ROADMAP.md#dependency-view).",
     "claims": "claims: the rows of docs/PM_CLAIMS.md a task checks, by row id. Every row belongs to exactly one task; a task with claims is done exactly when every claim it covers is checked (status 'checked', possibly qualified after a comma, with no open part after a semicolon). scripts/roadmap_chart.py refuses data that breaks either rule."
   },
   "milestones": [
@@ -82,33 +82,1116 @@
         "x-other",
         "cl-all"
       ]
-    },
-    {
-      "id": "ms-kernel",
-      "name": "Lean's kernel fragment verified",
-      "short": "the kernel fragment the project uses, re-checked by a checker proved correct",
-      "true_when": "The kernel features this project exercises are listed; a checker with a machine-checked correctness theorem for that fragment (an existing one, or our own restricted checker) re-checks the PM derivations and, if it accepts the three standard axioms, the whole build; and what that theorem covers, and what it does not, is stated.",
-      "reached_by": [
-        "lk-census",
-        "lk-restricted",
-        "lk-proof"
-      ]
-    },
-    {
-      "id": "ms-fragment-zf",
-      "name": "The derivations' fragment of Lean grounded in ZF",
-      "short": "our restricted checker proved sound in ZF (Lean and set.mm) and in PM's ramified theory",
-      "true_when": "Our restricted checker for the fragment the derivations use re-checks them; its soundness is proved against plain ZF in Lean and in set.mm, and against PM's ramified theory with and without reducibility (or the attempt without it shows where it fails); so the fragment is consistent relative to ZF. Full Lean4Lean is not required.",
-      "reached_by": [
-        "lk-consistency",
-        "lk-checker",
-        "lk-zf-lean",
-        "lk-zf-setmm",
-        "lk-ram-red",
-        "lk-ram-nored"
-      ]
     }
   ],
+  "tracked_elsewhere": {
+    "what": "Work of this plan that is planned and tracked on another repository's board. Its tasks and milestones are kept here as they stood when they moved (2026-11-29), for the record, and are not updated here; what this repository has done of them stays documented in its own pages (done_here). The board's address is given once (base), and each part's place on it once (anchor).",
+    "board": "proof-checking-across-foundations",
+    "base": "https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md",
+    "moved_on": "2026-11-29",
+    "groups": [
+      {
+        "anchor": "#checking-work-for-the-principia-formalization",
+        "summary": "The plan for checking this repository's derivations underneath Lean: independent Lean kernels, Metamath and Rocq checkers, ZFC, and Lean's own kernel verified for the fragment the project uses.",
+        "other_tasks_anchor": "#other-checking-work",
+        "done_here": [
+          {
+            "task": "lk-census",
+            "where": "docs/KERNEL_CENSUS.md"
+          },
+          {
+            "task": "lk-restricted",
+            "where": "docs/VERIFICATION.md#external-checkers"
+          }
+        ],
+        "group": {
+          "id": "under",
+          "name": "Checking underneath",
+          "description": "One source, many checkers: the same derivations re-checked by independent kernels, by Metamath and Rocq checkers, and in ZFC; and Lean's own kernel verified for the fragment the project uses.",
+          "subgroups": [
+            {
+              "id": "kernels",
+              "name": "Independent Lean kernels",
+              "leaves": [
+                {
+                  "id": "k-ci",
+                  "name": "Independent Lean kernels re-check the build in CI, one checker per code family",
+                  "short": "kernels in CI",
+                  "size": "S",
+                  "size_reason": "Existing checkers on the pinned toolchain: the official kernel, one checker of the nanoda family, con-leche (with a machine-checked theorem about what it accepts), and Tenet or eink0rn (separately written).",
+                  "status": "not started",
+                  "status_note": "CI builds and runs the project's own checks; it leaves out the external checkers (SKIP_EXTERNAL=1). Since 2026-10-15 scripts/release_check.sh, before every release, and tests/run_all.sh on the maintainer's machine re-check an export of the library and the pinned statements, Lean core included, with con-leche --verified (167,603 declarations accepted, measured on 8dbf6e2) and with nanoda (175,574 declarations checked; it counts an inductive's parts separately), at pinned commits (scripts/external_checkers.py; docs/VERIFICATION.md, External checkers). Still to do: the same in CI, and a separately written checker.",
+                  "hard_deps": [],
+                  "soft_deps": [],
+                  "order": "by dependency",
+                  "prior_work": {
+                    "effect": [
+                      "reuse"
+                    ],
+                    "note": "lean4lean and other checkers that follow the C++ kernel add little independence.",
+                    "known": [
+                      {
+                        "work": "Lean Kernel Arena: 26 checker descriptors, of which one (parse-only) only parses, so 25 checkers that type-check, 24 besides the official kernel, in about 7 code lineages by our reading of their READMEs; 25 tests that a checker must reject; its official checker on v4.34.1, this project's toolchain",
+                        "evidence": "measured",
+                        "source": [
+                          {
+                            "in": "arena",
+                            "path": "checkers"
+                          },
+                          {
+                            "in": "arena",
+                            "path": "checkers/official.yaml",
+                            "lines": "1"
+                          },
+                          {
+                            "in": "arena",
+                            "path": "checkers/parse-only.yaml",
+                            "lines": "1-13"
+                          },
+                          {
+                            "in": "arena",
+                            "path": "tests"
+                          }
+                        ]
+                      },
+                      {
+                        "work": "nanoda (Rust, Apache-2.0): an allow-list of permitted axioms",
+                        "evidence": "measured",
+                        "source": [
+                          {
+                            "in": "nanoda",
+                            "path": "README.md",
+                            "lines": "29-33"
+                          },
+                          {
+                            "in": "nanoda",
+                            "path": "LICENSE"
+                          }
+                        ]
+                      },
+                      {
+                        "work": "Tenet (C#, MIT or Apache-2.0): shares no code with Lean; by its own account the algorithm is not independent",
+                        "evidence": "measured",
+                        "source": [
+                          {
+                            "in": "tenet",
+                            "path": "README.md",
+                            "lines": "24-26"
+                          },
+                          {
+                            "in": "tenet",
+                            "path": "LICENSE-MIT"
+                          },
+                          {
+                            "in": "tenet",
+                            "path": "LICENSE-APACHE"
+                          }
+                        ]
+                      },
+                      {
+                        "work": "con-leche (Lean, Apache-2.0): accepts only the three standard axioms (it ignores `sorryAx` declarations unless used)",
+                        "evidence": "measured",
+                        "source": [
+                          {
+                            "in": "con-leche",
+                            "path": "README.md",
+                            "lines": "26-30"
+                          },
+                          {
+                            "in": "con-leche",
+                            "path": "LICENSE"
+                          }
+                        ]
+                      },
+                      {
+                        "work": "A kernel bug caught by nanoda in July 2026, and a nanoda bug fixed a week earlier: pin current versions",
+                        "evidence": "documented"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "mm",
+              "name": "Metamath and Rocq",
+              "leaves": [
+                {
+                  "id": "mm-verify",
+                  "name": "A small, readable independent checker written for this project (a Metamath verifier in a few hundred lines), chosen for clarity over speed",
+                  "short": "our Metamath verifier",
+                  "size": "S",
+                  "size_reason": "A few hundred lines against the Metamath specification, tested on set.mm and on the test files of existing verifiers; then one of the verifiers that check pm.mm.",
+                  "status": "not started",
+                  "hard_deps": [],
+                  "soft_deps": [],
+                  "order": "by dependency",
+                  "moved": {
+                    "from": "In the roadmap before the nested plan, a later item: \"A small, readable independent checker written for this project (a Metamath verifier in a few hundred lines), chosen for clarity over speed.\" The first nested plan left it out.",
+                    "why": "Restored as its own task. It needs nothing else and is small and independent, so it can start now; pm.mm for ✱1–✱5 is its first input from this project, and there it is one of the several verifiers."
+                  },
+                  "prior_work": {
+                    "effect": [
+                      "ideas",
+                      "check against"
+                    ],
+                    "known": [
+                      {
+                        "work": "mm-lean4: a Lean 4 Metamath verifier that checks set.mm; no LICENSE file, so ideas only",
+                        "evidence": "measured",
+                        "source": [
+                          {
+                            "in": "mm-lean4",
+                            "path": "README.md",
+                            "lines": "1-3"
+                          }
+                        ]
+                      },
+                      {
+                        "work": "Metamatix (Rocq, CC0): an unfinished Metamath checker, with no soundness theorem",
+                        "evidence": "measured",
+                        "source": [
+                          {
+                            "in": "metamatix",
+                            "path": "theories/soundness.v",
+                            "lines": "1-3"
+                          }
+                        ]
+                      },
+                      {
+                        "work": "metamath.exe, metamath-knife, mmverify.py, checkmm: verifiers to compare against",
+                        "evidence": "from memory"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "mm-1",
+                  "name": "pm.mm for ✱1–✱5, from the finite propositional core, checked by several Metamath verifiers",
+                  "short": "pm.mm ✱1–✱5",
+                  "size": "S",
+                  "size_reason": "Propositional formulas need no binding; the core's certificates are written out as Metamath; small verifiers of a few hundred lines each.",
+                  "status": "not started",
+                  "hard_deps": [
+                    "adq-1"
+                  ],
+                  "soft_deps": [
+                    "mm-verify"
+                  ],
+                  "order": "by dependency",
+                  "prior_work": {
+                    "effect": [
+                      "ideas",
+                      "reuse"
+                    ],
+                    "known": [
+                      {
+                        "work": "Metamath nf.mm states that all 194 of PM's ✱1·2–✱5·75 are axioms or proved in it; hol.mm, iset.mm (all CC0): database conventions to reuse",
+                        "evidence": "measured",
+                        "source": [
+                          {
+                            "in": "setmm",
+                            "path": "nf.mm",
+                            "lines": "437-438"
+                          },
+                          {
+                            "in": "setmm",
+                            "path": "LICENSE"
+                          }
+                        ]
+                      },
+                      {
+                        "work": "AML-Formalization: a proof-of-concept exporter from a deep embedding in Coq to Metamath (LGPL-2.1)",
+                        "evidence": "measured",
+                        "source": [
+                          {
+                            "in": "aml",
+                            "path": "README.md",
+                            "lines": "108"
+                          },
+                          {
+                            "in": "aml",
+                            "path": "LICENSE"
+                          }
+                        ]
+                      },
+                      {
+                        "work": "metamath.exe, metamath-knife, mmverify.py, checkmm",
+                        "evidence": "from memory"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "mm-2",
+                  "name": "pm.mm for ✱9–✱14, from the finite first-order core: binding, substitution, distinct-variable conditions",
+                  "short": "pm.mm ✱9–✱14",
+                  "size": "M",
+                  "size_reason": "Quantifiers and types need distinct-variable conditions and type checking in Metamath.",
+                  "status": "not started",
+                  "status_note": "A Metamath proof is finite and a `QThm` proof is not (`QThm.gen` has one premise for every variable), so pm.mm is built from the core, not exported from `QThm`.",
+                  "hard_deps": [
+                    "mm-1",
+                    "adq-2"
+                  ],
+                  "soft_deps": [],
+                  "order": "by dependency",
+                  "prior_work": {
+                    "effect": [
+                      "ideas"
+                    ],
+                    "known": [
+                      {
+                        "work": "Carneiro, conversion of HOL Light proofs into Metamath (2016)",
+                        "evidence": "documented"
+                      },
+                      {
+                        "work": "hol.mm: HOL's types as a Metamath typecode, with typing judgments (CC0)",
+                        "evidence": "measured",
+                        "source": [
+                          {
+                            "in": "setmm",
+                            "path": "hol.mm",
+                            "lines": "34-38"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "mm-3",
+                  "name": "pm.mm from ✱20 on, chapter by chapter",
+                  "short": "pm.mm from ✱20",
+                  "size": "M",
+                  "size_reason": "Defined notation for classes and relations; then incremental per chapter.",
+                  "status": "not started",
+                  "hard_deps": [
+                    "mm-2",
+                    "adq-3"
+                  ],
+                  "soft_deps": [],
+                  "order": "by dependency",
+                  "prior_work": {
+                    "effect": [
+                      "not yet searched"
+                    ],
+                    "known": []
+                  }
+                },
+                {
+                  "id": "rocq",
+                  "name": "Rocq re-check: our own small checker for our certificate format, proved sound in Rocq",
+                  "short": "Rocq re-check",
+                  "size": "M",
+                  "size_reason": "No ready tool of the strength wanted: moderate for ✱1–✱5, hard for ✱9–✱14 (side conditions, orders). The result states that proofs, not only statements, were checked.",
+                  "status": "not started",
+                  "hard_deps": [
+                    "adq-2"
+                  ],
+                  "soft_deps": [],
+                  "order": "by choice",
+                  "placed_after": [
+                    "mm-2"
+                  ],
+                  "order_reason": "The maintainer's order: after pm.mm, so the certificate format is settled on one consumer before a second is added.",
+                  "moved": {
+                    "from": "Needed pm.mm for ✱1–✱5 and re-checked exported derivation trees.",
+                    "why": "It now checks the finite core's certificates, so it waits for adequacy stage 2. Existing routes from Lean into Rocq weaken the check (definitional UIP, universe checks switched off), and no verified Metamath checker in Rocq was found, so the checker is our own."
+                  },
+                  "prior_work": {
+                    "effect": [
+                      "ideas"
+                    ],
+                    "known": [
+                      {
+                        "work": "rocq-lean-import (LGPL-2.1, alpha): runs Rocq with definitional UIP and without universe checks for some inductives; an optional extra, reported as such",
+                        "evidence": "measured",
+                        "source": [
+                          {
+                            "in": "rocq-lean-import",
+                            "path": "README.md",
+                            "lines": "7"
+                          },
+                          {
+                            "in": "rocq-lean-import",
+                            "path": "README.md",
+                            "lines": "262"
+                          },
+                          {
+                            "in": "rocq-lean-import",
+                            "path": "src/Lean.v",
+                            "lines": "11"
+                          }
+                        ]
+                      },
+                      {
+                        "work": "Metamatix, a Metamath checker in Rocq (CC0, last commit 2023): its soundness file is a three-line empty section, so it states no soundness theorem",
+                        "evidence": "measured",
+                        "source": [
+                          {
+                            "in": "metamatix",
+                            "path": "theories/soundness.v",
+                            "lines": "1-3"
+                          }
+                        ]
+                      },
+                      {
+                        "work": "LRAT (two certified checkers for one format) and SMTCoq: the pattern to follow",
+                        "evidence": "documented"
+                      },
+                      {
+                        "work": "coq-hol-light ships its theorems as Rocq axioms: why the result must say proofs were checked",
+                        "evidence": "measured",
+                        "source": [
+                          {
+                            "in": "coq-hol-light",
+                            "path": "README.md",
+                            "lines": "14"
+                          }
+                        ]
+                      },
+                      {
+                        "work": "MetaRocq, for trusting Rocq itself; its verified checker relies on a postulate of strong normalization",
+                        "evidence": "measured",
+                        "source": [
+                          {
+                            "in": "metarocq",
+                            "path": "README.md",
+                            "lines": "131-132"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "zfc",
+              "name": "set.mm and ZFC",
+              "leaves": [
+                {
+                  "id": "sm-1",
+                  "name": "set.mm: replay ✱1–✱5 inside ZFC",
+                  "short": "set.mm replay ✱1–✱5",
+                  "size": "S",
+                  "size_reason": "set.mm already proves PM's propositional primitives; a link file.",
+                  "status": "not started",
+                  "hard_deps": [
+                    "mm-1"
+                  ],
+                  "soft_deps": [],
+                  "order": "by dependency",
+                  "prior_work": {
+                    "effect": [
+                      "reuse",
+                      "check against"
+                    ],
+                    "known": [
+                      {
+                        "work": "Metamath set.mm: 280 theorems labelled with a PM number (labels matching `pm[0-9]+\\.`, `$p` statements only, comments excluded, counted by scripts/count_setmm.py), CC0",
+                        "evidence": "measured",
+                        "source": [
+                          {
+                            "in": "setmm",
+                            "path": "set.mm"
+                          },
+                          {
+                            "in": "setmm",
+                            "path": "LICENSE"
+                          }
+                        ]
+                      },
+                      {
+                        "work": "Carneiro's embedding of hol.mm in set.mm, as the template",
+                        "evidence": "documented"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "sm-2",
+                  "name": "A model of PM's types in ZFC: each primitive proposition and rule proved true once",
+                  "short": "ZFC model of PM's types",
+                  "size": "L",
+                  "size_reason": "A model of ramified types with reducibility, and a soundness induction.",
+                  "status": "not started",
+                  "hard_deps": [
+                    "adq-2"
+                  ],
+                  "soft_deps": [
+                    "v1-ord"
+                  ],
+                  "order": "by dependency",
+                  "prior_work": {
+                    "effect": [
+                      "ideas"
+                    ],
+                    "note": "With reducibility, an extensional model: moderate; with infinity: hard.",
+                    "known": [
+                      {
+                        "work": "Mares (2007); Fitch (1938); Lorenzen (1951)",
+                        "evidence": "documented"
+                      },
+                      {
+                        "work": "Isabelle AFP Q0_Metatheory and HOL_in_HOL_Deep: semantics, soundness and consistency for simple types",
+                        "evidence": "documented"
+                      },
+                      {
+                        "work": "Flypitch: a deep-embedded theory with a model, in Lean",
+                        "evidence": "measured",
+                        "source": [
+                          {
+                            "in": "flypitch",
+                            "path": "src/summary.lean",
+                            "lines": "77"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "sm-3",
+                  "name": "Every exported derivation transferred through the model",
+                  "short": "transfer through the model",
+                  "size": "M",
+                  "size_reason": "Automatic once the model and the quantified export exist.",
+                  "status": "not started",
+                  "hard_deps": [
+                    "sm-2",
+                    "mm-2"
+                  ],
+                  "soft_deps": [
+                    "mm-3"
+                  ],
+                  "order": "by dependency",
+                  "prior_work": {
+                    "effect": [
+                      "not yet searched"
+                    ],
+                    "known": []
+                  }
+                }
+              ]
+            },
+            {
+              "id": "leank",
+              "name": "Lean's own kernel",
+              "leaves": [
+                {
+                  "id": "lk-census",
+                  "name": "(a) Census of the kernel features the project exercises",
+                  "short": "kernel census",
+                  "size": "S",
+                  "size_reason": "An instrumented re-check of the build, extending the axiom reports, taken twice: for a restricted export of the PM derivations and for the whole build. The questions that decide stage (c): does the development, with what it imports, use nested inductives, or Nat and String literals (the orders of types use Nat, atoms use String)?",
+                  "status": "done",
+                  "status_note": "docs/KERNEL_CENSUS.md, generated by scripts/kernel_census/census.py, with a ratchet in tests. The closure of the derivation theorems needs no mutual inductive, quotient, axiom, opaque or partial/unsafe declaration; it needs indexed and reflexive families, K, large elimination, projections, universe polymorphism, and Nat and String literals; since the ruling of 2026-10-14 no nested type (the auto-params that brought Lean.Syntax are explicit arguments). The repository's metatheorems and models use the three standard axioms (40 declarations, docs/VERIFICATION.md). Every check of the build is a theorem check_…, counted as its own column. Scopes the restricted checker (its input: the closure of the derivation theorems); for the independent checkers, what the census cannot count (proof irrelevance, eta; lk-l4l-count).",
+                  "hard_deps": [],
+                  "soft_deps": [],
+                  "order": "by dependency",
+                  "prior_work": {
+                    "effect": [
+                      "reuse"
+                    ],
+                    "known": [
+                      {
+                        "work": "Lean Kernel Arena descriptors: which features each checker declines",
+                        "evidence": "measured",
+                        "source": [
+                          {
+                            "in": "arena",
+                            "path": "checkers"
+                          },
+                          {
+                            "in": "arena",
+                            "path": "checkers/metalean-slow.yaml",
+                            "lines": "3-6"
+                          },
+                          {
+                            "in": "arena",
+                            "path": "checkers/mini.yaml",
+                            "lines": "12-15"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "lk-l4l",
+                  "name": "(b) Lean in Lean: Lean4Lean re-checks the build",
+                  "short": "Lean4Lean run",
+                  "size": "M",
+                  "size_reason": "Others' implementation; our part is running it on this project and reading its scope.",
+                  "status": "not started",
+                  "status_note": "Lean4Lean itself is others' work, in progress. Its README says it follows the C++ kernel closely and is not really an independent implementation. Here it is a checker to run; proving all of Lean correct, the aim of the full Lean4Lean project, is not a goal of this roadmap (ruling 70): the soundness work below is for the fragment the derivations use.",
+                  "hard_deps": [],
+                  "soft_deps": [
+                    "k-ci"
+                  ],
+                  "order": "by dependency",
+                  "prior_work": {
+                    "effect": [
+                      "reuse"
+                    ],
+                    "note": "Used as a checker; not described as verification.",
+                    "known": [
+                      {
+                        "work": "Lean4Lean (Apache-2.0): derived from the C++ kernel; its metatheory is partial (27 `sorry` in its Theory and Verify parts; inductive types not yet specified)",
+                        "evidence": "measured",
+                        "source": [
+                          {
+                            "in": "lean4lean",
+                            "path": "README.md",
+                            "lines": "3-7"
+                          },
+                          {
+                            "in": "lean4lean",
+                            "path": "Lean4Lean/Theory/Inductive.lean",
+                            "lines": "5-7"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "lk-l4l-count",
+                  "name": "(b1) An instrumented independent checker that counts what a static census cannot (proof irrelevance, eta, unit-like types, K versus iota, literal to constructor)",
+                  "short": "instrumented checker",
+                  "size": "M",
+                  "size_reason": "A subtask of the Lean4Lean run: counters added to an independent checker where it applies each of these rules, run on the closure of the derivation theorems and on the whole build.",
+                  "status": "not started",
+                  "status_note": "The maintainer's ruling of 2026-10-14. docs/KERNEL_CENSUS.md lists what the kernel's own diagnostics cannot record (delta and iota only): definitional proof irrelevance, eta for functions and structures, unit-like types, K versus iota, the conversion of Nat and String literals to constructors. Its counts would tell the restricted checker which of these it must implement.",
+                  "hard_deps": [
+                    "lk-l4l"
+                  ],
+                  "soft_deps": [],
+                  "order": "by dependency",
+                  "prior_work": {
+                    "effect": [
+                      "reuse"
+                    ],
+                    "known": [
+                      {
+                        "work": "Lean4Lean (Apache-2.0), the checker of lk-l4l, written in Lean and so open to instrumentation",
+                        "evidence": "measured",
+                        "source": [
+                          {
+                            "in": "lean4lean",
+                            "path": "README.md",
+                            "lines": "3-7"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "lk-restricted",
+                  "name": "(c) A restricted checker for that fragment, first step: existing verified checkers (con-leche) re-check the build",
+                  "short": "existing verified checker",
+                  "size": "M",
+                  "size_reason": "Run an existing checker with a machine-checked theorem on an export of the build: con-leche --verified accepts this development as it is; metalean's slow checker declines Nat and String literals, which the closure of the derivations uses. Our own restricted checker is task (f).",
+                  "status": "done",
+                  "hard_deps": [
+                    "lk-census"
+                  ],
+                  "soft_deps": [
+                    "lk-l4l",
+                    "lk-l4l-count"
+                  ],
+                  "order": "by dependency",
+                  "moved": {
+                    "from": "Last, by choice: after Π⁰₂-conservativity and Tarski.",
+                    "why": "The maintainer's decision: a side task right after the census. Existing verified checkers make its first step small."
+                  },
+                  "prior_work": {
+                    "effect": [
+                      "reuse",
+                      "check against"
+                    ],
+                    "known": [
+                      {
+                        "work": "con-leche (Apache-2.0): a full checker with a machine-checked theorem that every environment it accepts has a set model",
+                        "evidence": "measured",
+                        "source": [
+                          {
+                            "in": "con-leche",
+                            "path": "ConLeche/MainTheorem.lean",
+                            "lines": "96"
+                          },
+                          {
+                            "in": "con-leche",
+                            "path": "ConLeche/MainTheorem.lean",
+                            "lines": "110"
+                          }
+                        ]
+                      },
+                      {
+                        "work": "metalean (Apache-2.0): a verified checker for an idealised Lean type theory; its slow checker declines Nat and String literals, and nested inductives, which it does not support, are filtered out before it runs, so it probably declines this development as it is",
+                        "evidence": "measured",
+                        "source": [
+                          {
+                            "in": "metalean",
+                            "path": "README.md",
+                            "lines": "5-7"
+                          },
+                          {
+                            "in": "arena",
+                            "path": "checkers/metalean-slow.yaml",
+                            "lines": "3-6"
+                          }
+                        ]
+                      },
+                      {
+                        "work": "mini-kernel, canonical-min: small kernels without a correctness proof, both incomplete by design",
+                        "evidence": "measured",
+                        "source": [
+                          {
+                            "in": "mini-kernel",
+                            "path": "README.md",
+                            "lines": "17"
+                          },
+                          {
+                            "in": "arena",
+                            "path": "checkers/canonical-min.yaml",
+                            "lines": "7-8"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "status_note": "scripts/external_checkers.py, a step of scripts/release_check.sh (and of tests/run_all.sh), which fails the release check if it fails: con-leche --verified (c26f793) accepts all 167,603 declarations of the export of PM and Checks.PinnedStatements, the whole library with Lean core, which contains the closure of the derivations; nanoda (e0d76f5) checks the same export, each count reconciled with the export's; a scan of the export (names compared as structured names), a check that no declaration of the repository has an implementation attribute, and ten negative controls run with them (measured 2026-10-15 on 8dbf6e2; docs/VERIFICATION.md, External checkers). A separate export of the closure alone was not needed. metalean's slow checker was not run."
+                },
+                {
+                  "id": "lk-proof",
+                  "name": "(d) What the existing checker's correctness theorem covers: con-leche's specification and theorem audited",
+                  "short": "audit of con-leche's theorem",
+                  "size": "M",
+                  "size_reason": "Read and audit its specification and theorem (`model_exists`, `no_False_declaration`) and say what it does not cover: the executable driver (neither con-leche's nor metalean's theorem covers it), the arithmetic on numerals done by Lean's runtime, and the set theory assumed (ZF without infinity or choice, with an ω-chain of Grothendieck universes). docs/VERIFICATION.md states these as documented, not checked. A proof about our own checker is task (f1) and the tasks beside it.",
+                  "status": "not started",
+                  "hard_deps": [
+                    "lk-restricted"
+                  ],
+                  "soft_deps": [
+                    "lk-l4l"
+                  ],
+                  "order": "by dependency",
+                  "prior_work": {
+                    "effect": [
+                      "reuse",
+                      "check against"
+                    ],
+                    "known": [
+                      {
+                        "work": "metalean: soundness against its own typing specification; consistency relative to ZFC with ω inaccessibles, its only axiom",
+                        "evidence": "measured",
+                        "source": [
+                          {
+                            "in": "metalean",
+                            "path": "Metalean/SetSemantics/Consistency/Main.lean",
+                            "lines": "42"
+                          },
+                          {
+                            "in": "metalean",
+                            "path": "Metalean/SetTheory/Cardinal/Inaccessible.lean",
+                            "lines": "16"
+                          }
+                        ]
+                      },
+                      {
+                        "work": "con-leche: `model_exists`",
+                        "evidence": "measured",
+                        "source": [
+                          {
+                            "in": "con-leche",
+                            "path": "ConLeche/MainTheorem.lean",
+                            "lines": "96"
+                          }
+                        ]
+                      },
+                      {
+                        "work": "MetaCoq's verified checker for Coq",
+                        "evidence": "from memory"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "lk-consistency",
+                  "name": "(e) The fragment the derivations use is consistent relative to plain ZF: a model of it in ZF",
+                  "short": "fragment consistent in ZF",
+                  "size": "L",
+                  "size_reason": "A model in ZF of the type theory the closure of the derivations uses. Measured on 8dbf6e2 by scripts/kernel_census/type_as_term.lean, over the kernel census's 1,289 derivation theorems and their closure (2,727 constants), with every universe parameter set to zero, so a syntactic measurement and not a bound on every instantiation: the closure uses no axioms (the census); the universe levels that occur are at most 2. Among the repository's own declarations in the closure, a statement binds a type below its leading parameters only in PM.Style and PM.Style.AdmitsPredApp, whose fields quantify over V (ruling 74 lets Style take V as a parameter); a value binds one only in Style's definitions, PM.OrderCheck, PM.matrix_adm1_le, PM.matrix_adm2_le, PM.trap_unit_compr_of and the generated .below and noConfusion of the syntaxes; elsewhere a type appears as a term only as a leading parameter (the schematic V : PM.Ty → Type, or a recursor's motive such as PM.Ty.rec's). Lean's library constants in the closure, which the script does not list, bind types too: for example HEq.rec, cast, eq_of_heq, Eq.mp, Eq.mpr, List.below, List.noConfusion, Nat.below and Prod.noConfusion. Measured again, by the same script and with the same qualifications, on the code that makes Style take V as a parameter (ruling 74): no repository statement in the closure binds a type below its leading parameters, no inductive type in the closure has a constructor field that holds a type, and a repository value binds one only in the generated .below of the syntaxes and PM.F9.PF.noConfusion. (An earlier measurement, on 6b95af9 by a script not in this repository, took the 1,240 such theorems of the derivation modules alone, and found only PM.Style and the generated .below.) This suggests that a short chain of universes may do, not the ω-chain of Grothendieck universes of the general models; but plain ZF does not prove that even one uncountable Grothendieck universe exists, and con-leche's README speaks of what Lean proves for each concrete length of chain. Building a model of this fragment in ZF is the research task, not something ZF provides.",
+                  "status": "not started",
+                  "status_note": "Ruling 69 (2); rulings 70–72 make plain ZF (ZFC if needed) the target. The work lives in a separate repository, not yet public (rulings 72 and 75); this roadmap records its tasks and their status.",
+                  "hard_deps": [
+                    "lk-census"
+                  ],
+                  "soft_deps": [],
+                  "order": "by dependency",
+                  "prior_work": {
+                    "effect": [
+                      "ideas"
+                    ],
+                    "known": [
+                      {
+                        "work": "con-leche: `model_exists`, every environment it accepts has a model in ZF without infinity or choice with an ω-chain of Grothendieck universes",
+                        "evidence": "measured",
+                        "source": [
+                          {
+                            "in": "con-leche",
+                            "path": "ConLeche/MainTheorem.lean",
+                            "lines": "96"
+                          }
+                        ]
+                      },
+                      {
+                        "work": "con-leche's README, future work: a stream that needs only k universes needs only a chain of k, which Lean proves to exist for each concrete k",
+                        "evidence": "documented"
+                      },
+                      {
+                        "work": "Carneiro, The Type Theory of Lean (2019): a model from ZFC with n inaccessibles",
+                        "evidence": "documented"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "lk-checker",
+                  "name": "(f) Our restricted checker for that fragment: one checker, shared by every base below",
+                  "short": "our restricted checker",
+                  "size": "L",
+                  "size_reason": "A small checker that accepts only the fragment the kernel census lists (no quotient, axiom, mutual or nested type; indexed and reflexive families, K, large elimination, projections, universe polymorphism, its levels at most 2 as measured with every universe parameter set to zero (a syntactic measurement, not a bound on every instantiation), Nat and String literals), run on the closure of the derivations. One implementation and one specification: the soundness proofs (f1)–(f4) are proofs about it.",
+                  "status": "not started",
+                  "status_note": "Rulings 71 and 72: one restricted checker, several bases. The work lives in a separate repository, not yet public (rulings 72 and 75); this roadmap records its tasks and their status.",
+                  "hard_deps": [
+                    "lk-census"
+                  ],
+                  "soft_deps": [
+                    "lk-restricted",
+                    "lk-l4l-count"
+                  ],
+                  "order": "by dependency",
+                  "prior_work": {
+                    "effect": [
+                      "ideas"
+                    ],
+                    "known": [
+                      {
+                        "work": "con-leche: a checker shaped so that its consistency proof is direct (extra comparisons, the 'certification tax')",
+                        "evidence": "measured",
+                        "source": [
+                          {
+                            "in": "con-leche",
+                            "path": "ConLeche/MainTheorem.lean",
+                            "lines": "110"
+                          }
+                        ]
+                      },
+                      {
+                        "work": "metalean: a verified checker for an idealised Lean type theory",
+                        "evidence": "measured",
+                        "source": [
+                          {
+                            "in": "metalean",
+                            "path": "README.md",
+                            "lines": "5-7"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "lk-zf-lean",
+                  "name": "(f1) Its soundness against plain ZF, proved in Lean",
+                  "short": "soundness in ZF, in Lean",
+                  "size": "L",
+                  "size_reason": "Every environment the checker accepts holds in the model of (e). What is then trusted is Lean itself, for this one proof, and ZF.",
+                  "status": "not started",
+                  "status_note": "Rulings 70 and 71: ZF (ZFC if needed) plus Lean itself; full Lean4Lean is not the goal. The work lives in a separate repository, not yet public (rulings 72 and 75); this roadmap records its tasks and their status.",
+                  "hard_deps": [
+                    "lk-checker",
+                    "lk-consistency"
+                  ],
+                  "soft_deps": [],
+                  "order": "by dependency",
+                  "prior_work": {
+                    "effect": [
+                      "ideas",
+                      "reuse"
+                    ],
+                    "known": [
+                      {
+                        "work": "con-leche: `model_exists`, every environment it accepts has a model in ZF without infinity or choice with an ω-chain of Grothendieck universes",
+                        "evidence": "measured",
+                        "source": [
+                          {
+                            "in": "con-leche",
+                            "path": "ConLeche/MainTheorem.lean",
+                            "lines": "96"
+                          }
+                        ]
+                      },
+                      {
+                        "work": "Mathlib's ZFSet",
+                        "evidence": "documented"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "lk-zf-setmm",
+                  "name": "(f2) The same soundness proved in Metamath's set.mm",
+                  "short": "soundness in ZF, in set.mm",
+                  "size": "L",
+                  "size_reason": "The checker's soundness against ZF stated and proved in set.mm, whose ZFC is checked by small Metamath verifiers, so that this proof does not rest on Lean.",
+                  "status": "not started",
+                  "status_note": "Ruling 71. The work lives in a separate repository, not yet public (rulings 72 and 75); this roadmap records its tasks and their status.",
+                  "hard_deps": [
+                    "lk-checker",
+                    "lk-consistency"
+                  ],
+                  "soft_deps": [
+                    "lk-zf-lean"
+                  ],
+                  "order": "by dependency",
+                  "prior_work": {
+                    "effect": [
+                      "reuse"
+                    ],
+                    "known": [
+                      {
+                        "work": "set.mm: ZFC and its set theory, checked by several Metamath verifiers",
+                        "evidence": "documented"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "lk-ram-red",
+                  "name": "(f3) The same soundness against PM's own ramified theory, with reducibility",
+                  "short": "soundness in PM, with reducibility",
+                  "size": "L",
+                  "size_reason": "A parallel base: the fragment interpreted in PM's ramified theory with the axioms of reducibility (✱12·1, ✱12·11), using only the part of PM it needs.",
+                  "status": "not started",
+                  "status_note": "Rulings 71 and 72: both forks, with and without reducibility, in parallel; either outcome is information. The work lives in a separate repository, not yet public (rulings 72 and 75); this roadmap records its tasks and their status.",
+                  "hard_deps": [
+                    "lk-checker"
+                  ],
+                  "soft_deps": [],
+                  "order": "by dependency",
+                  "prior_work": {
+                    "effect": [
+                      "not yet searched"
+                    ],
+                    "known": []
+                  }
+                },
+                {
+                  "id": "lk-ram-nored",
+                  "name": "(f4) The same soundness against PM's own ramified theory, without reducibility",
+                  "short": "soundness in PM, without reducibility",
+                  "size": "L",
+                  "size_reason": "As (f3), without the axioms of reducibility; it may fail, which is a result too.",
+                  "status": "not started",
+                  "status_note": "Rulings 71 and 72. The work lives in a separate repository, not yet public (rulings 72 and 75); this roadmap records its tasks and their status.",
+                  "hard_deps": [
+                    "lk-checker"
+                  ],
+                  "soft_deps": [],
+                  "order": "by dependency",
+                  "prior_work": {
+                    "effect": [
+                      "not yet searched"
+                    ],
+                    "known": []
+                  }
+                },
+                {
+                  "id": "lk-translate",
+                  "name": "(g) Per-proof translation of the derivations from Lean to set.mm",
+                  "short": "per-proof Lean → set.mm",
+                  "size": "L",
+                  "size_reason": "Each derivation's Lean proof term translated into a set.mm proof and checked there. Distinct from the transfer of PM's own derivations through pm.mm (sm-1 to sm-3).",
+                  "status": "not started",
+                  "status_note": "Ruling 71. The work lives in a separate repository, not yet public (rulings 72 and 75); this roadmap records its tasks and their status.",
+                  "hard_deps": [],
+                  "soft_deps": [],
+                  "order": "by choice",
+                  "placed_after": [
+                    "lk-zf-lean",
+                    "lk-zf-setmm"
+                  ],
+                  "order_reason": "Ruling 71: after the checker's soundness in ZF ('good, but to come after'). A choice, not a dependency: translating single proofs needs none of those proofs.",
+                  "prior_work": {
+                    "effect": [
+                      "not yet searched"
+                    ],
+                    "known": []
+                  }
+                }
+              ]
+            },
+            {
+              "id": "leanzfc",
+              "name": "Lean and ZFC: relative consistency",
+              "leaves": [
+                {
+                  "id": "lz-1",
+                  "name": "Lean proves Con(ZFC): existing mechanizations cited and re-checked",
+                  "short": "Lean proves Con(ZFC)",
+                  "size": "S",
+                  "size_reason": "Existing proofs are re-built on a pinned toolchain; the task states what each proves, for which encoding of ZFC.",
+                  "status": "not started",
+                  "hard_deps": [],
+                  "soft_deps": [],
+                  "order": "by dependency",
+                  "moved": {
+                    "from": "Build our own, after Gödel I, by choice.",
+                    "why": "Mechanizations exist, so citing and re-checking them is small; small, independent work goes early."
+                  },
+                  "prior_work": {
+                    "effect": [
+                      "check against",
+                      "reuse"
+                    ],
+                    "known": [
+                      {
+                        "work": "Flypitch (Lean 3, Apache-2.0): `ZFC_is_consistent` for its encoded ZFC; a Lean 4 port exists",
+                        "evidence": "measured",
+                        "source": [
+                          {
+                            "in": "flypitch",
+                            "path": "src/summary.lean",
+                            "lines": "77"
+                          },
+                          {
+                            "in": "flypitch4",
+                            "path": "flypitch4/Flypitch4/Summary.lean",
+                            "lines": "116"
+                          }
+                        ]
+                      },
+                      {
+                        "work": "Mathlib's ZFSet",
+                        "evidence": "documented"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "lz-2",
+                  "name": "ZFC with inaccessibles proves Con(Lean's type theory): existing mechanizations cited and re-checked",
+                  "short": "ZFC + inaccessibles proves Con(Lean)",
+                  "size": "S",
+                  "size_reason": "Existing proofs are re-built on a pinned toolchain; the task states, for each, in which system it is proved, from which hypotheses, and for which type theory.",
+                  "status": "not started",
+                  "hard_deps": [],
+                  "soft_deps": [
+                    "lz-1",
+                    "lk-l4l"
+                  ],
+                  "order": "by dependency",
+                  "moved": {
+                    "from": "Build our own, after Gödel I, by choice.",
+                    "why": "Two mechanizations for actual checkers exist, so citing and re-checking them is small; small, independent work goes early."
+                  },
+                  "prior_work": {
+                    "effect": [
+                      "check against",
+                      "reuse"
+                    ],
+                    "known": [
+                      {
+                        "work": "Carneiro, The Type Theory of Lean (2019): a paper proof for Lean 3 from ZFC with n inaccessibles; its repository has no license",
+                        "evidence": "documented"
+                      },
+                      {
+                        "work": "con-leche: `model_exists`, every environment it accepts has a set model",
+                        "evidence": "measured",
+                        "source": [
+                          {
+                            "in": "con-leche",
+                            "path": "ConLeche/MainTheorem.lean",
+                            "lines": "96"
+                          }
+                        ]
+                      },
+                      {
+                        "work": "metalean: `consistency`, relative to ZFC with ω inaccessibles, for an idealised type theory",
+                        "evidence": "measured",
+                        "source": [
+                          {
+                            "in": "metalean",
+                            "path": "Metalean/SetSemantics/Consistency/Main.lean",
+                            "lines": "42"
+                          }
+                        ]
+                      },
+                      {
+                        "work": "lean4lean-model: its main theorem is still `sorry`",
+                        "evidence": "measured",
+                        "source": [
+                          {
+                            "in": "l4l-model",
+                            "path": "README.md",
+                            "lines": "25"
+                          }
+                        ]
+                      },
+                      {
+                        "work": "Werner, 'Sets in types, types in sets' (1997), for Coq",
+                        "evidence": "from memory"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "tagline": "independent kernels, Metamath and Rocq, ZFC, Lean's own kernel"
+        }
+      }
+    ],
+    "milestones": [
+      {
+        "anchor": "#leans-kernel-fragment-verified",
+        "milestone": {
+          "id": "ms-kernel",
+          "name": "Lean's kernel fragment verified",
+          "short": "the kernel fragment the project uses, re-checked by a checker proved correct",
+          "true_when": "The kernel features this project exercises are listed; a checker with a machine-checked correctness theorem for that fragment (an existing one, or our own restricted checker) re-checks the PM derivations and, if it accepts the three standard axioms, the whole build; and what that theorem covers, and what it does not, is stated.",
+          "reached_by": [
+            "lk-census",
+            "lk-restricted",
+            "lk-proof"
+          ]
+        }
+      },
+      {
+        "anchor": "#the-derivations-fragment-of-lean-grounded-in-zf",
+        "milestone": {
+          "id": "ms-fragment-zf",
+          "name": "The derivations' fragment of Lean grounded in ZF",
+          "short": "our restricted checker proved sound in ZF (Lean and set.mm) and in PM's ramified theory",
+          "true_when": "Our restricted checker for the fragment the derivations use re-checks them; its soundness is proved against plain ZF in Lean and in set.mm, and against PM's ramified theory with and without reducibility (or the attempt without it shows where it fails); so the fragment is consistent relative to ZF. Full Lean4Lean is not required.",
+          "reached_by": [
+            "lk-consistency",
+            "lk-checker",
+            "lk-zf-lean",
+            "lk-zf-setmm",
+            "lk-ram-red",
+            "lk-ram-nored"
+          ]
+        }
+      }
+    ]
+  },
   "sources": {
     "setmm": {
       "name": "metamath/set.mm",
@@ -1706,1058 +2789,6 @@
         }
       ],
       "tagline": "Vol I, Vol II, Vol III, the 1925 second edition"
-    },
-    {
-      "id": "under",
-      "name": "Checking underneath",
-      "description": "One source, many checkers: the same derivations re-checked by independent kernels, by Metamath and Rocq checkers, and in ZFC; and Lean's own kernel verified for the fragment the project uses.",
-      "subgroups": [
-        {
-          "id": "kernels",
-          "name": "Independent Lean kernels",
-          "leaves": [
-            {
-              "id": "k-ci",
-              "name": "Independent Lean kernels re-check the build in CI, one checker per code family",
-              "short": "kernels in CI",
-              "size": "S",
-              "size_reason": "Existing checkers on the pinned toolchain: the official kernel, one checker of the nanoda family, con-leche (with a machine-checked theorem about what it accepts), and Tenet or eink0rn (separately written).",
-              "status": "not started",
-              "status_note": "CI builds and runs the project's own checks; it leaves out the external checkers (SKIP_EXTERNAL=1). Since 2026-10-15 scripts/release_check.sh, before every release, and tests/run_all.sh on the maintainer's machine re-check an export of the library and the pinned statements, Lean core included, with con-leche --verified (167,603 declarations accepted, measured on 8dbf6e2) and with nanoda (175,574 declarations checked; it counts an inductive's parts separately), at pinned commits (scripts/external_checkers.py; docs/VERIFICATION.md, External checkers). Still to do: the same in CI, and a separately written checker.",
-              "hard_deps": [],
-              "soft_deps": [],
-              "order": "by dependency",
-              "prior_work": {
-                "effect": [
-                  "reuse"
-                ],
-                "note": "lean4lean and other checkers that follow the C++ kernel add little independence.",
-                "known": [
-                  {
-                    "work": "Lean Kernel Arena: 26 checker descriptors, of which one (parse-only) only parses, so 25 checkers that type-check, 24 besides the official kernel, in about 7 code lineages by our reading of their READMEs; 25 tests that a checker must reject; its official checker on v4.34.1, this project's toolchain",
-                    "evidence": "measured",
-                    "source": [
-                      {
-                        "in": "arena",
-                        "path": "checkers"
-                      },
-                      {
-                        "in": "arena",
-                        "path": "checkers/official.yaml",
-                        "lines": "1"
-                      },
-                      {
-                        "in": "arena",
-                        "path": "checkers/parse-only.yaml",
-                        "lines": "1-13"
-                      },
-                      {
-                        "in": "arena",
-                        "path": "tests"
-                      }
-                    ]
-                  },
-                  {
-                    "work": "nanoda (Rust, Apache-2.0): an allow-list of permitted axioms",
-                    "evidence": "measured",
-                    "source": [
-                      {
-                        "in": "nanoda",
-                        "path": "README.md",
-                        "lines": "29-33"
-                      },
-                      {
-                        "in": "nanoda",
-                        "path": "LICENSE"
-                      }
-                    ]
-                  },
-                  {
-                    "work": "Tenet (C#, MIT or Apache-2.0): shares no code with Lean; by its own account the algorithm is not independent",
-                    "evidence": "measured",
-                    "source": [
-                      {
-                        "in": "tenet",
-                        "path": "README.md",
-                        "lines": "24-26"
-                      },
-                      {
-                        "in": "tenet",
-                        "path": "LICENSE-MIT"
-                      },
-                      {
-                        "in": "tenet",
-                        "path": "LICENSE-APACHE"
-                      }
-                    ]
-                  },
-                  {
-                    "work": "con-leche (Lean, Apache-2.0): accepts only the three standard axioms (it ignores `sorryAx` declarations unless used)",
-                    "evidence": "measured",
-                    "source": [
-                      {
-                        "in": "con-leche",
-                        "path": "README.md",
-                        "lines": "26-30"
-                      },
-                      {
-                        "in": "con-leche",
-                        "path": "LICENSE"
-                      }
-                    ]
-                  },
-                  {
-                    "work": "A kernel bug caught by nanoda in July 2026, and a nanoda bug fixed a week earlier: pin current versions",
-                    "evidence": "documented"
-                  }
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "id": "mm",
-          "name": "Metamath and Rocq",
-          "leaves": [
-            {
-              "id": "mm-verify",
-              "name": "A small, readable independent checker written for this project (a Metamath verifier in a few hundred lines), chosen for clarity over speed",
-              "short": "our Metamath verifier",
-              "size": "S",
-              "size_reason": "A few hundred lines against the Metamath specification, tested on set.mm and on the test files of existing verifiers; then one of the verifiers that check pm.mm.",
-              "status": "not started",
-              "hard_deps": [],
-              "soft_deps": [],
-              "order": "by dependency",
-              "moved": {
-                "from": "In the roadmap before the nested plan, a later item: \"A small, readable independent checker written for this project (a Metamath verifier in a few hundred lines), chosen for clarity over speed.\" The first nested plan left it out.",
-                "why": "Restored as its own task. It needs nothing else and is small and independent, so it can start now; pm.mm for ✱1–✱5 is its first input from this project, and there it is one of the several verifiers."
-              },
-              "prior_work": {
-                "effect": [
-                  "ideas",
-                  "check against"
-                ],
-                "known": [
-                  {
-                    "work": "mm-lean4: a Lean 4 Metamath verifier that checks set.mm; no LICENSE file, so ideas only",
-                    "evidence": "measured",
-                    "source": [
-                      {
-                        "in": "mm-lean4",
-                        "path": "README.md",
-                        "lines": "1-3"
-                      }
-                    ]
-                  },
-                  {
-                    "work": "Metamatix (Rocq, CC0): an unfinished Metamath checker, with no soundness theorem",
-                    "evidence": "measured",
-                    "source": [
-                      {
-                        "in": "metamatix",
-                        "path": "theories/soundness.v",
-                        "lines": "1-3"
-                      }
-                    ]
-                  },
-                  {
-                    "work": "metamath.exe, metamath-knife, mmverify.py, checkmm: verifiers to compare against",
-                    "evidence": "from memory"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "mm-1",
-              "name": "pm.mm for ✱1–✱5, from the finite propositional core, checked by several Metamath verifiers",
-              "short": "pm.mm ✱1–✱5",
-              "size": "S",
-              "size_reason": "Propositional formulas need no binding; the core's certificates are written out as Metamath; small verifiers of a few hundred lines each.",
-              "status": "not started",
-              "hard_deps": [
-                "adq-1"
-              ],
-              "soft_deps": [
-                "mm-verify"
-              ],
-              "order": "by dependency",
-              "prior_work": {
-                "effect": [
-                  "ideas",
-                  "reuse"
-                ],
-                "known": [
-                  {
-                    "work": "Metamath nf.mm states that all 194 of PM's ✱1·2–✱5·75 are axioms or proved in it; hol.mm, iset.mm (all CC0): database conventions to reuse",
-                    "evidence": "measured",
-                    "source": [
-                      {
-                        "in": "setmm",
-                        "path": "nf.mm",
-                        "lines": "437-438"
-                      },
-                      {
-                        "in": "setmm",
-                        "path": "LICENSE"
-                      }
-                    ]
-                  },
-                  {
-                    "work": "AML-Formalization: a proof-of-concept exporter from a deep embedding in Coq to Metamath (LGPL-2.1)",
-                    "evidence": "measured",
-                    "source": [
-                      {
-                        "in": "aml",
-                        "path": "README.md",
-                        "lines": "108"
-                      },
-                      {
-                        "in": "aml",
-                        "path": "LICENSE"
-                      }
-                    ]
-                  },
-                  {
-                    "work": "metamath.exe, metamath-knife, mmverify.py, checkmm",
-                    "evidence": "from memory"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "mm-2",
-              "name": "pm.mm for ✱9–✱14, from the finite first-order core: binding, substitution, distinct-variable conditions",
-              "short": "pm.mm ✱9–✱14",
-              "size": "M",
-              "size_reason": "Quantifiers and types need distinct-variable conditions and type checking in Metamath.",
-              "status": "not started",
-              "status_note": "A Metamath proof is finite and a `QThm` proof is not (`QThm.gen` has one premise for every variable), so pm.mm is built from the core, not exported from `QThm`.",
-              "hard_deps": [
-                "mm-1",
-                "adq-2"
-              ],
-              "soft_deps": [],
-              "order": "by dependency",
-              "prior_work": {
-                "effect": [
-                  "ideas"
-                ],
-                "known": [
-                  {
-                    "work": "Carneiro, conversion of HOL Light proofs into Metamath (2016)",
-                    "evidence": "documented"
-                  },
-                  {
-                    "work": "hol.mm: HOL's types as a Metamath typecode, with typing judgments (CC0)",
-                    "evidence": "measured",
-                    "source": [
-                      {
-                        "in": "setmm",
-                        "path": "hol.mm",
-                        "lines": "34-38"
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            {
-              "id": "mm-3",
-              "name": "pm.mm from ✱20 on, chapter by chapter",
-              "short": "pm.mm from ✱20",
-              "size": "M",
-              "size_reason": "Defined notation for classes and relations; then incremental per chapter.",
-              "status": "not started",
-              "hard_deps": [
-                "mm-2",
-                "adq-3"
-              ],
-              "soft_deps": [],
-              "order": "by dependency",
-              "prior_work": {
-                "effect": [
-                  "not yet searched"
-                ],
-                "known": []
-              }
-            },
-            {
-              "id": "rocq",
-              "name": "Rocq re-check: our own small checker for our certificate format, proved sound in Rocq",
-              "short": "Rocq re-check",
-              "size": "M",
-              "size_reason": "No ready tool of the strength wanted: moderate for ✱1–✱5, hard for ✱9–✱14 (side conditions, orders). The result states that proofs, not only statements, were checked.",
-              "status": "not started",
-              "hard_deps": [
-                "adq-2"
-              ],
-              "soft_deps": [],
-              "order": "by choice",
-              "placed_after": [
-                "mm-2"
-              ],
-              "order_reason": "The maintainer's order: after pm.mm, so the certificate format is settled on one consumer before a second is added.",
-              "moved": {
-                "from": "Needed pm.mm for ✱1–✱5 and re-checked exported derivation trees.",
-                "why": "It now checks the finite core's certificates, so it waits for adequacy stage 2. Existing routes from Lean into Rocq weaken the check (definitional UIP, universe checks switched off), and no verified Metamath checker in Rocq was found, so the checker is our own."
-              },
-              "prior_work": {
-                "effect": [
-                  "ideas"
-                ],
-                "known": [
-                  {
-                    "work": "rocq-lean-import (LGPL-2.1, alpha): runs Rocq with definitional UIP and without universe checks for some inductives; an optional extra, reported as such",
-                    "evidence": "measured",
-                    "source": [
-                      {
-                        "in": "rocq-lean-import",
-                        "path": "README.md",
-                        "lines": "7"
-                      },
-                      {
-                        "in": "rocq-lean-import",
-                        "path": "README.md",
-                        "lines": "262"
-                      },
-                      {
-                        "in": "rocq-lean-import",
-                        "path": "src/Lean.v",
-                        "lines": "11"
-                      }
-                    ]
-                  },
-                  {
-                    "work": "Metamatix, a Metamath checker in Rocq (CC0, last commit 2023): its soundness file is a three-line empty section, so it states no soundness theorem",
-                    "evidence": "measured",
-                    "source": [
-                      {
-                        "in": "metamatix",
-                        "path": "theories/soundness.v",
-                        "lines": "1-3"
-                      }
-                    ]
-                  },
-                  {
-                    "work": "LRAT (two certified checkers for one format) and SMTCoq: the pattern to follow",
-                    "evidence": "documented"
-                  },
-                  {
-                    "work": "coq-hol-light ships its theorems as Rocq axioms: why the result must say proofs were checked",
-                    "evidence": "measured",
-                    "source": [
-                      {
-                        "in": "coq-hol-light",
-                        "path": "README.md",
-                        "lines": "14"
-                      }
-                    ]
-                  },
-                  {
-                    "work": "MetaRocq, for trusting Rocq itself; its verified checker relies on a postulate of strong normalization",
-                    "evidence": "measured",
-                    "source": [
-                      {
-                        "in": "metarocq",
-                        "path": "README.md",
-                        "lines": "131-132"
-                      }
-                    ]
-                  }
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "id": "zfc",
-          "name": "set.mm and ZFC",
-          "leaves": [
-            {
-              "id": "sm-1",
-              "name": "set.mm: replay ✱1–✱5 inside ZFC",
-              "short": "set.mm replay ✱1–✱5",
-              "size": "S",
-              "size_reason": "set.mm already proves PM's propositional primitives; a link file.",
-              "status": "not started",
-              "hard_deps": [
-                "mm-1"
-              ],
-              "soft_deps": [],
-              "order": "by dependency",
-              "prior_work": {
-                "effect": [
-                  "reuse",
-                  "check against"
-                ],
-                "known": [
-                  {
-                    "work": "Metamath set.mm: 280 theorems labelled with a PM number (labels matching `pm[0-9]+\\.`, `$p` statements only, comments excluded, counted by scripts/count_setmm.py), CC0",
-                    "evidence": "measured",
-                    "source": [
-                      {
-                        "in": "setmm",
-                        "path": "set.mm"
-                      },
-                      {
-                        "in": "setmm",
-                        "path": "LICENSE"
-                      }
-                    ]
-                  },
-                  {
-                    "work": "Carneiro's embedding of hol.mm in set.mm, as the template",
-                    "evidence": "documented"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "sm-2",
-              "name": "A model of PM's types in ZFC: each primitive proposition and rule proved true once",
-              "short": "ZFC model of PM's types",
-              "size": "L",
-              "size_reason": "A model of ramified types with reducibility, and a soundness induction.",
-              "status": "not started",
-              "hard_deps": [
-                "adq-2"
-              ],
-              "soft_deps": [
-                "v1-ord"
-              ],
-              "order": "by dependency",
-              "prior_work": {
-                "effect": [
-                  "ideas"
-                ],
-                "note": "With reducibility, an extensional model: moderate; with infinity: hard.",
-                "known": [
-                  {
-                    "work": "Mares (2007); Fitch (1938); Lorenzen (1951)",
-                    "evidence": "documented"
-                  },
-                  {
-                    "work": "Isabelle AFP Q0_Metatheory and HOL_in_HOL_Deep: semantics, soundness and consistency for simple types",
-                    "evidence": "documented"
-                  },
-                  {
-                    "work": "Flypitch: a deep-embedded theory with a model, in Lean",
-                    "evidence": "measured",
-                    "source": [
-                      {
-                        "in": "flypitch",
-                        "path": "src/summary.lean",
-                        "lines": "77"
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            {
-              "id": "sm-3",
-              "name": "Every exported derivation transferred through the model",
-              "short": "transfer through the model",
-              "size": "M",
-              "size_reason": "Automatic once the model and the quantified export exist.",
-              "status": "not started",
-              "hard_deps": [
-                "sm-2",
-                "mm-2"
-              ],
-              "soft_deps": [
-                "mm-3"
-              ],
-              "order": "by dependency",
-              "prior_work": {
-                "effect": [
-                  "not yet searched"
-                ],
-                "known": []
-              }
-            }
-          ]
-        },
-        {
-          "id": "leank",
-          "name": "Lean's own kernel",
-          "leaves": [
-            {
-              "id": "lk-census",
-              "name": "(a) Census of the kernel features the project exercises",
-              "short": "kernel census",
-              "size": "S",
-              "size_reason": "An instrumented re-check of the build, extending the axiom reports, taken twice: for a restricted export of the PM derivations and for the whole build. The questions that decide stage (c): does the development, with what it imports, use nested inductives, or Nat and String literals (the orders of types use Nat, atoms use String)?",
-              "status": "done",
-              "status_note": "docs/KERNEL_CENSUS.md, generated by scripts/kernel_census/census.py, with a ratchet in tests. The closure of the derivation theorems needs no mutual inductive, quotient, axiom, opaque or partial/unsafe declaration; it needs indexed and reflexive families, K, large elimination, projections, universe polymorphism, and Nat and String literals; since the ruling of 2026-10-14 no nested type (the auto-params that brought Lean.Syntax are explicit arguments). The repository's metatheorems and models use the three standard axioms (40 declarations, docs/VERIFICATION.md). Every check of the build is a theorem check_…, counted as its own column. Scopes the restricted checker (its input: the closure of the derivation theorems); for the independent checkers, what the census cannot count (proof irrelevance, eta; lk-l4l-count).",
-              "hard_deps": [],
-              "soft_deps": [],
-              "order": "by dependency",
-              "prior_work": {
-                "effect": [
-                  "reuse"
-                ],
-                "known": [
-                  {
-                    "work": "Lean Kernel Arena descriptors: which features each checker declines",
-                    "evidence": "measured",
-                    "source": [
-                      {
-                        "in": "arena",
-                        "path": "checkers"
-                      },
-                      {
-                        "in": "arena",
-                        "path": "checkers/metalean-slow.yaml",
-                        "lines": "3-6"
-                      },
-                      {
-                        "in": "arena",
-                        "path": "checkers/mini.yaml",
-                        "lines": "12-15"
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            {
-              "id": "lk-l4l",
-              "name": "(b) Lean in Lean: Lean4Lean re-checks the build",
-              "short": "Lean4Lean run",
-              "size": "M",
-              "size_reason": "Others' implementation; our part is running it on this project and reading its scope.",
-              "status": "not started",
-              "status_note": "Lean4Lean itself is others' work, in progress. Its README says it follows the C++ kernel closely and is not really an independent implementation. Here it is a checker to run; proving all of Lean correct, the aim of the full Lean4Lean project, is not a goal of this roadmap (ruling 70): the soundness work below is for the fragment the derivations use.",
-              "hard_deps": [],
-              "soft_deps": [
-                "k-ci"
-              ],
-              "order": "by dependency",
-              "prior_work": {
-                "effect": [
-                  "reuse"
-                ],
-                "note": "Used as a checker; not described as verification.",
-                "known": [
-                  {
-                    "work": "Lean4Lean (Apache-2.0): derived from the C++ kernel; its metatheory is partial (27 `sorry` in its Theory and Verify parts; inductive types not yet specified)",
-                    "evidence": "measured",
-                    "source": [
-                      {
-                        "in": "lean4lean",
-                        "path": "README.md",
-                        "lines": "3-7"
-                      },
-                      {
-                        "in": "lean4lean",
-                        "path": "Lean4Lean/Theory/Inductive.lean",
-                        "lines": "5-7"
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            {
-              "id": "lk-l4l-count",
-              "name": "(b1) An instrumented independent checker that counts what a static census cannot (proof irrelevance, eta, unit-like types, K versus iota, literal to constructor)",
-              "short": "instrumented checker",
-              "size": "M",
-              "size_reason": "A subtask of the Lean4Lean run: counters added to an independent checker where it applies each of these rules, run on the closure of the derivation theorems and on the whole build.",
-              "status": "not started",
-              "status_note": "The maintainer's ruling of 2026-10-14. docs/KERNEL_CENSUS.md lists what the kernel's own diagnostics cannot record (delta and iota only): definitional proof irrelevance, eta for functions and structures, unit-like types, K versus iota, the conversion of Nat and String literals to constructors. Its counts would tell the restricted checker which of these it must implement.",
-              "hard_deps": [
-                "lk-l4l"
-              ],
-              "soft_deps": [],
-              "order": "by dependency",
-              "prior_work": {
-                "effect": [
-                  "reuse"
-                ],
-                "known": [
-                  {
-                    "work": "Lean4Lean (Apache-2.0), the checker of lk-l4l, written in Lean and so open to instrumentation",
-                    "evidence": "measured",
-                    "source": [
-                      {
-                        "in": "lean4lean",
-                        "path": "README.md",
-                        "lines": "3-7"
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            {
-              "id": "lk-restricted",
-              "name": "(c) A restricted checker for that fragment, first step: existing verified checkers (con-leche) re-check the build",
-              "short": "existing verified checker",
-              "size": "M",
-              "size_reason": "Run an existing checker with a machine-checked theorem on an export of the build: con-leche --verified accepts this development as it is; metalean's slow checker declines Nat and String literals, which the closure of the derivations uses. Our own restricted checker is task (f).",
-              "status": "done",
-              "hard_deps": [
-                "lk-census"
-              ],
-              "soft_deps": [
-                "lk-l4l",
-                "lk-l4l-count"
-              ],
-              "order": "by dependency",
-              "moved": {
-                "from": "Last, by choice: after Π⁰₂-conservativity and Tarski.",
-                "why": "The maintainer's decision: a side task right after the census. Existing verified checkers make its first step small."
-              },
-              "prior_work": {
-                "effect": [
-                  "reuse",
-                  "check against"
-                ],
-                "known": [
-                  {
-                    "work": "con-leche (Apache-2.0): a full checker with a machine-checked theorem that every environment it accepts has a set model",
-                    "evidence": "measured",
-                    "source": [
-                      {
-                        "in": "con-leche",
-                        "path": "ConLeche/MainTheorem.lean",
-                        "lines": "96"
-                      },
-                      {
-                        "in": "con-leche",
-                        "path": "ConLeche/MainTheorem.lean",
-                        "lines": "110"
-                      }
-                    ]
-                  },
-                  {
-                    "work": "metalean (Apache-2.0): a verified checker for an idealised Lean type theory; its slow checker declines Nat and String literals, and nested inductives, which it does not support, are filtered out before it runs, so it probably declines this development as it is",
-                    "evidence": "measured",
-                    "source": [
-                      {
-                        "in": "metalean",
-                        "path": "README.md",
-                        "lines": "5-7"
-                      },
-                      {
-                        "in": "arena",
-                        "path": "checkers/metalean-slow.yaml",
-                        "lines": "3-6"
-                      }
-                    ]
-                  },
-                  {
-                    "work": "mini-kernel, canonical-min: small kernels without a correctness proof, both incomplete by design",
-                    "evidence": "measured",
-                    "source": [
-                      {
-                        "in": "mini-kernel",
-                        "path": "README.md",
-                        "lines": "17"
-                      },
-                      {
-                        "in": "arena",
-                        "path": "checkers/canonical-min.yaml",
-                        "lines": "7-8"
-                      }
-                    ]
-                  }
-                ]
-              },
-              "status_note": "scripts/external_checkers.py, a step of scripts/release_check.sh (and of tests/run_all.sh), which fails the release check if it fails: con-leche --verified (c26f793) accepts all 167,603 declarations of the export of PM and Checks.PinnedStatements, the whole library with Lean core, which contains the closure of the derivations; nanoda (e0d76f5) checks the same export, each count reconciled with the export's; a scan of the export (names compared as structured names), a check that no declaration of the repository has an implementation attribute, and ten negative controls run with them (measured 2026-10-15 on 8dbf6e2; docs/VERIFICATION.md, External checkers). A separate export of the closure alone was not needed. metalean's slow checker was not run."
-            },
-            {
-              "id": "lk-proof",
-              "name": "(d) What the existing checker's correctness theorem covers: con-leche's specification and theorem audited",
-              "short": "audit of con-leche's theorem",
-              "size": "M",
-              "size_reason": "Read and audit its specification and theorem (`model_exists`, `no_False_declaration`) and say what it does not cover: the executable driver (neither con-leche's nor metalean's theorem covers it), the arithmetic on numerals done by Lean's runtime, and the set theory assumed (ZF without infinity or choice, with an ω-chain of Grothendieck universes). docs/VERIFICATION.md states these as documented, not checked. A proof about our own checker is task (f1) and the tasks beside it.",
-              "status": "not started",
-              "hard_deps": [
-                "lk-restricted"
-              ],
-              "soft_deps": [
-                "lk-l4l"
-              ],
-              "order": "by dependency",
-              "prior_work": {
-                "effect": [
-                  "reuse",
-                  "check against"
-                ],
-                "known": [
-                  {
-                    "work": "metalean: soundness against its own typing specification; consistency relative to ZFC with ω inaccessibles, its only axiom",
-                    "evidence": "measured",
-                    "source": [
-                      {
-                        "in": "metalean",
-                        "path": "Metalean/SetSemantics/Consistency/Main.lean",
-                        "lines": "42"
-                      },
-                      {
-                        "in": "metalean",
-                        "path": "Metalean/SetTheory/Cardinal/Inaccessible.lean",
-                        "lines": "16"
-                      }
-                    ]
-                  },
-                  {
-                    "work": "con-leche: `model_exists`",
-                    "evidence": "measured",
-                    "source": [
-                      {
-                        "in": "con-leche",
-                        "path": "ConLeche/MainTheorem.lean",
-                        "lines": "96"
-                      }
-                    ]
-                  },
-                  {
-                    "work": "MetaCoq's verified checker for Coq",
-                    "evidence": "from memory"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "lk-consistency",
-              "name": "(e) The fragment the derivations use is consistent relative to plain ZF: a model of it in ZF",
-              "short": "fragment consistent in ZF",
-              "size": "L",
-              "size_reason": "A model in ZF of the type theory the closure of the derivations uses. Measured on 8dbf6e2 by scripts/kernel_census/type_as_term.lean, over the kernel census's 1,289 derivation theorems and their closure (2,727 constants), with every universe parameter set to zero, so a syntactic measurement and not a bound on every instantiation: the closure uses no axioms (the census); the universe levels that occur are at most 2. Among the repository's own declarations in the closure, a statement binds a type below its leading parameters only in PM.Style and PM.Style.AdmitsPredApp, whose fields quantify over V (ruling 74 lets Style take V as a parameter); a value binds one only in Style's definitions, PM.OrderCheck, PM.matrix_adm1_le, PM.matrix_adm2_le, PM.trap_unit_compr_of and the generated .below and noConfusion of the syntaxes; elsewhere a type appears as a term only as a leading parameter (the schematic V : PM.Ty → Type, or a recursor's motive such as PM.Ty.rec's). Lean's library constants in the closure, which the script does not list, bind types too: for example HEq.rec, cast, eq_of_heq, Eq.mp, Eq.mpr, List.below, List.noConfusion, Nat.below and Prod.noConfusion. Measured again, by the same script and with the same qualifications, on the code that makes Style take V as a parameter (ruling 74): no repository statement in the closure binds a type below its leading parameters, no inductive type in the closure has a constructor field that holds a type, and a repository value binds one only in the generated .below of the syntaxes and PM.F9.PF.noConfusion. (An earlier measurement, on 6b95af9 by a script not in this repository, took the 1,240 such theorems of the derivation modules alone, and found only PM.Style and the generated .below.) This suggests that a short chain of universes may do, not the ω-chain of Grothendieck universes of the general models; but plain ZF does not prove that even one uncountable Grothendieck universe exists, and con-leche's README speaks of what Lean proves for each concrete length of chain. Building a model of this fragment in ZF is the research task, not something ZF provides.",
-              "status": "not started",
-              "status_note": "Ruling 69 (2); rulings 70–72 make plain ZF (ZFC if needed) the target. The work lives in a separate repository, not yet public (rulings 72 and 75); this roadmap records its tasks and their status.",
-              "hard_deps": [
-                "lk-census"
-              ],
-              "soft_deps": [],
-              "order": "by dependency",
-              "prior_work": {
-                "effect": [
-                  "ideas"
-                ],
-                "known": [
-                  {
-                    "work": "con-leche: `model_exists`, every environment it accepts has a model in ZF without infinity or choice with an ω-chain of Grothendieck universes",
-                    "evidence": "measured",
-                    "source": [
-                      {
-                        "in": "con-leche",
-                        "path": "ConLeche/MainTheorem.lean",
-                        "lines": "96"
-                      }
-                    ]
-                  },
-                  {
-                    "work": "con-leche's README, future work: a stream that needs only k universes needs only a chain of k, which Lean proves to exist for each concrete k",
-                    "evidence": "documented"
-                  },
-                  {
-                    "work": "Carneiro, The Type Theory of Lean (2019): a model from ZFC with n inaccessibles",
-                    "evidence": "documented"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "lk-checker",
-              "name": "(f) Our restricted checker for that fragment: one checker, shared by every base below",
-              "short": "our restricted checker",
-              "size": "L",
-              "size_reason": "A small checker that accepts only the fragment the kernel census lists (no quotient, axiom, mutual or nested type; indexed and reflexive families, K, large elimination, projections, universe polymorphism, its levels at most 2 as measured with every universe parameter set to zero (a syntactic measurement, not a bound on every instantiation), Nat and String literals), run on the closure of the derivations. One implementation and one specification: the soundness proofs (f1)–(f4) are proofs about it.",
-              "status": "not started",
-              "status_note": "Rulings 71 and 72: one restricted checker, several bases. The work lives in a separate repository, not yet public (rulings 72 and 75); this roadmap records its tasks and their status.",
-              "hard_deps": [
-                "lk-census"
-              ],
-              "soft_deps": [
-                "lk-restricted",
-                "lk-l4l-count"
-              ],
-              "order": "by dependency",
-              "prior_work": {
-                "effect": [
-                  "ideas"
-                ],
-                "known": [
-                  {
-                    "work": "con-leche: a checker shaped so that its consistency proof is direct (extra comparisons, the 'certification tax')",
-                    "evidence": "measured",
-                    "source": [
-                      {
-                        "in": "con-leche",
-                        "path": "ConLeche/MainTheorem.lean",
-                        "lines": "110"
-                      }
-                    ]
-                  },
-                  {
-                    "work": "metalean: a verified checker for an idealised Lean type theory",
-                    "evidence": "measured",
-                    "source": [
-                      {
-                        "in": "metalean",
-                        "path": "README.md",
-                        "lines": "5-7"
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            {
-              "id": "lk-zf-lean",
-              "name": "(f1) Its soundness against plain ZF, proved in Lean",
-              "short": "soundness in ZF, in Lean",
-              "size": "L",
-              "size_reason": "Every environment the checker accepts holds in the model of (e). What is then trusted is Lean itself, for this one proof, and ZF.",
-              "status": "not started",
-              "status_note": "Rulings 70 and 71: ZF (ZFC if needed) plus Lean itself; full Lean4Lean is not the goal. The work lives in a separate repository, not yet public (rulings 72 and 75); this roadmap records its tasks and their status.",
-              "hard_deps": [
-                "lk-checker",
-                "lk-consistency"
-              ],
-              "soft_deps": [],
-              "order": "by dependency",
-              "prior_work": {
-                "effect": [
-                  "ideas",
-                  "reuse"
-                ],
-                "known": [
-                  {
-                    "work": "con-leche: `model_exists`, every environment it accepts has a model in ZF without infinity or choice with an ω-chain of Grothendieck universes",
-                    "evidence": "measured",
-                    "source": [
-                      {
-                        "in": "con-leche",
-                        "path": "ConLeche/MainTheorem.lean",
-                        "lines": "96"
-                      }
-                    ]
-                  },
-                  {
-                    "work": "Mathlib's ZFSet",
-                    "evidence": "documented"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "lk-zf-setmm",
-              "name": "(f2) The same soundness proved in Metamath's set.mm",
-              "short": "soundness in ZF, in set.mm",
-              "size": "L",
-              "size_reason": "The checker's soundness against ZF stated and proved in set.mm, whose ZFC is checked by small Metamath verifiers, so that this proof does not rest on Lean.",
-              "status": "not started",
-              "status_note": "Ruling 71. The work lives in a separate repository, not yet public (rulings 72 and 75); this roadmap records its tasks and their status.",
-              "hard_deps": [
-                "lk-checker",
-                "lk-consistency"
-              ],
-              "soft_deps": [
-                "lk-zf-lean"
-              ],
-              "order": "by dependency",
-              "prior_work": {
-                "effect": [
-                  "reuse"
-                ],
-                "known": [
-                  {
-                    "work": "set.mm: ZFC and its set theory, checked by several Metamath verifiers",
-                    "evidence": "documented"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "lk-ram-red",
-              "name": "(f3) The same soundness against PM's own ramified theory, with reducibility",
-              "short": "soundness in PM, with reducibility",
-              "size": "L",
-              "size_reason": "A parallel base: the fragment interpreted in PM's ramified theory with the axioms of reducibility (✱12·1, ✱12·11), using only the part of PM it needs.",
-              "status": "not started",
-              "status_note": "Rulings 71 and 72: both forks, with and without reducibility, in parallel; either outcome is information. The work lives in a separate repository, not yet public (rulings 72 and 75); this roadmap records its tasks and their status.",
-              "hard_deps": [
-                "lk-checker"
-              ],
-              "soft_deps": [],
-              "order": "by dependency",
-              "prior_work": {
-                "effect": [
-                  "not yet searched"
-                ],
-                "known": []
-              }
-            },
-            {
-              "id": "lk-ram-nored",
-              "name": "(f4) The same soundness against PM's own ramified theory, without reducibility",
-              "short": "soundness in PM, without reducibility",
-              "size": "L",
-              "size_reason": "As (f3), without the axioms of reducibility; it may fail, which is a result too.",
-              "status": "not started",
-              "status_note": "Rulings 71 and 72. The work lives in a separate repository, not yet public (rulings 72 and 75); this roadmap records its tasks and their status.",
-              "hard_deps": [
-                "lk-checker"
-              ],
-              "soft_deps": [],
-              "order": "by dependency",
-              "prior_work": {
-                "effect": [
-                  "not yet searched"
-                ],
-                "known": []
-              }
-            },
-            {
-              "id": "lk-translate",
-              "name": "(g) Per-proof translation of the derivations from Lean to set.mm",
-              "short": "per-proof Lean → set.mm",
-              "size": "L",
-              "size_reason": "Each derivation's Lean proof term translated into a set.mm proof and checked there. Distinct from the transfer of PM's own derivations through pm.mm (sm-1 to sm-3).",
-              "status": "not started",
-              "status_note": "Ruling 71. The work lives in a separate repository, not yet public (rulings 72 and 75); this roadmap records its tasks and their status.",
-              "hard_deps": [],
-              "soft_deps": [],
-              "order": "by choice",
-              "placed_after": [
-                "lk-zf-lean",
-                "lk-zf-setmm"
-              ],
-              "order_reason": "Ruling 71: after the checker's soundness in ZF ('good, but to come after'). A choice, not a dependency: translating single proofs needs none of those proofs.",
-              "prior_work": {
-                "effect": [
-                  "not yet searched"
-                ],
-                "known": []
-              }
-            }
-          ]
-        },
-        {
-          "id": "leanzfc",
-          "name": "Lean and ZFC: relative consistency",
-          "leaves": [
-            {
-              "id": "lz-1",
-              "name": "Lean proves Con(ZFC): existing mechanizations cited and re-checked",
-              "short": "Lean proves Con(ZFC)",
-              "size": "S",
-              "size_reason": "Existing proofs are re-built on a pinned toolchain; the task states what each proves, for which encoding of ZFC.",
-              "status": "not started",
-              "hard_deps": [],
-              "soft_deps": [],
-              "order": "by dependency",
-              "moved": {
-                "from": "Build our own, after Gödel I, by choice.",
-                "why": "Mechanizations exist, so citing and re-checking them is small; small, independent work goes early."
-              },
-              "prior_work": {
-                "effect": [
-                  "check against",
-                  "reuse"
-                ],
-                "known": [
-                  {
-                    "work": "Flypitch (Lean 3, Apache-2.0): `ZFC_is_consistent` for its encoded ZFC; a Lean 4 port exists",
-                    "evidence": "measured",
-                    "source": [
-                      {
-                        "in": "flypitch",
-                        "path": "src/summary.lean",
-                        "lines": "77"
-                      },
-                      {
-                        "in": "flypitch4",
-                        "path": "flypitch4/Flypitch4/Summary.lean",
-                        "lines": "116"
-                      }
-                    ]
-                  },
-                  {
-                    "work": "Mathlib's ZFSet",
-                    "evidence": "documented"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "lz-2",
-              "name": "ZFC with inaccessibles proves Con(Lean's type theory): existing mechanizations cited and re-checked",
-              "short": "ZFC + inaccessibles proves Con(Lean)",
-              "size": "S",
-              "size_reason": "Existing proofs are re-built on a pinned toolchain; the task states, for each, in which system it is proved, from which hypotheses, and for which type theory.",
-              "status": "not started",
-              "hard_deps": [],
-              "soft_deps": [
-                "lz-1",
-                "lk-l4l"
-              ],
-              "order": "by dependency",
-              "moved": {
-                "from": "Build our own, after Gödel I, by choice.",
-                "why": "Two mechanizations for actual checkers exist, so citing and re-checking them is small; small, independent work goes early."
-              },
-              "prior_work": {
-                "effect": [
-                  "check against",
-                  "reuse"
-                ],
-                "known": [
-                  {
-                    "work": "Carneiro, The Type Theory of Lean (2019): a paper proof for Lean 3 from ZFC with n inaccessibles; its repository has no license",
-                    "evidence": "documented"
-                  },
-                  {
-                    "work": "con-leche: `model_exists`, every environment it accepts has a set model",
-                    "evidence": "measured",
-                    "source": [
-                      {
-                        "in": "con-leche",
-                        "path": "ConLeche/MainTheorem.lean",
-                        "lines": "96"
-                      }
-                    ]
-                  },
-                  {
-                    "work": "metalean: `consistency`, relative to ZFC with ω inaccessibles, for an idealised type theory",
-                    "evidence": "measured",
-                    "source": [
-                      {
-                        "in": "metalean",
-                        "path": "Metalean/SetSemantics/Consistency/Main.lean",
-                        "lines": "42"
-                      }
-                    ]
-                  },
-                  {
-                    "work": "lean4lean-model: its main theorem is still `sorry`",
-                    "evidence": "measured",
-                    "source": [
-                      {
-                        "in": "l4l-model",
-                        "path": "README.md",
-                        "lines": "25"
-                      }
-                    ]
-                  },
-                  {
-                    "work": "Werner, 'Sets in types, types in sets' (1997), for Coq",
-                    "evidence": "from memory"
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      ],
-      "tagline": "independent kernels, Metamath and Rocq, ZFC, Lean's own kernel"
     },
     {
       "id": "across",

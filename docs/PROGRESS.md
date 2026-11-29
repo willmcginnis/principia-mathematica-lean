@@ -183,7 +183,7 @@ milestones in PM's text above: each is reached by several tasks of the roadmap.
 <!-- generated:chart-milestones:start -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/milestones-dark.svg">
-  <img alt="Tile chart: the 6 roadmap milestones, 0 met, each with the tasks that reach it by status. The same is in the table below." src="charts/milestones-light.svg" width="880">
+  <img alt="Tile chart: the 4 roadmap milestones, 0 met, each with the tasks that reach it by status. The same is in the table below." src="charts/milestones-light.svg" width="880">
 </picture>
 <!-- generated:chart-milestones:end -->
 
@@ -194,10 +194,10 @@ milestones in PM's text above: each is reached by several tasks of the roadmap.
 | Vol II checked | not started | 4 | 0 | 0 | 4 |
 | Vol III checked | not started | 3 | 0 | 0 | 3 |
 | First edition audited | in progress | 9 | 0 | 4 | 5 |
-| Lean's kernel fragment verified | in progress | 3 | 2 | 0 | 1 |
-| The derivations' fragment of Lean grounded in ZF | not started | 6 | 0 | 0 | 6 |
 
 What each milestone needs, and its tasks: [docs/ROADMAP.md](ROADMAP.md#how-the-plan-is-organized).
+
+Tracked elsewhere: [Lean's kernel fragment verified](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#leans-kernel-fragment-verified) and [The derivations' fragment of Lean grounded in ZF](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#the-derivations-fragment-of-lean-grounded-in-zf), the milestones of [checking underneath](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#checking-work-for-the-principia-formalization), on the board of proof-checking-across-foundations.
 
 <sub>Generated from `data/roadmap.json` by `scripts/render.py`.</sub>
 <!-- generated:milestones-table:end -->

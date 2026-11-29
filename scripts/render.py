@@ -94,6 +94,18 @@ def stamp(sources: list[str]) -> list[str]:
     return ["", f"<sub>Generated from {names} by `scripts/render.py`.</sub>"]
 
 
+def elsewhere_milestones(roadmap: dict) -> str | None:
+    """A sentence on the milestones tracked on another board, linked there, or None."""
+    te = roadmap.get("tracked_elsewhere") or {}
+    ms = te.get("milestones") or []
+    if not ms:
+        return None
+    links = " and ".join(f"[{e['milestone']['name']}]({te['base']}{e['anchor']})" for e in ms)
+    return (f"Tracked elsewhere: {links}, the milestones of "
+            + " and ".join(f"[{g['group']['name'].lower()}]({te['base']}{g['anchor']})" for g in te["groups"])
+            + f", on the board of {te['board']}.")
+
+
 def page(path: str, depth: int, anchor: str = "") -> str:
     """A link to a repository file, given by its path from the root, from a file `depth` directories down."""
     target = path[len("docs/"):] if depth == 1 and path.startswith("docs/") else "../" * depth + path
@@ -120,6 +132,9 @@ def block_readme_milestones(depth: int) -> list[str]:
         out += ["", "Not met yet:", ""] + [f"- **{m['name']}**: {m['short']}" for m in open_]
     out += ["", (f"A milestone is met when every task that reaches it is done; what each needs: "
                  f"{page('docs/ROADMAP.md', depth, 'how-the-plan-is-organized')}.")]
+    other = elsewhere_milestones(roadmap)
+    if other:
+        out += ["", other]
     return out + stamp(["roadmap"])
 
 
@@ -142,8 +157,11 @@ def block_milestones_table(depth: int) -> list[str]:
         rows.append([m["name"], charts.milestone_state(m, leaves), len(states), states.count("done"),
                      states.count("in progress"), states.count("not started")])
     out = table(["Milestone", "State", "Tasks that reach it", "done", "in progress", "not started"], rows)
-    return out + ["", f"What each milestone needs, and its tasks: {page('docs/ROADMAP.md', depth, 'how-the-plan-is-organized')}."] \
-        + stamp(["roadmap"])
+    out += ["", f"What each milestone needs, and its tasks: {page('docs/ROADMAP.md', depth, 'how-the-plan-is-organized')}."]
+    other = elsewhere_milestones(roadmap)
+    if other:
+        out += ["", other]
+    return out + stamp(["roadmap"])
 
 
 def block_history_table(depth: int) -> list[str]:

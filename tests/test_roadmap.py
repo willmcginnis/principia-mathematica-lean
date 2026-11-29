@@ -188,6 +188,60 @@ class Roadmap(unittest.TestCase):
         leaves["v1-ext"]["status"] = "in progress"
         self.claims_fail(leaves, "v1-ext: every claim it covers is checked")
 
+    # Work tracked on another board ("tracked_elsewhere"): kept as it was, linked from one address.
+
+    def test_tracked_elsewhere_is_kept_as_it_moved(self):
+        """The group and the two milestones that moved are, field for field, those of the commit they were
+        copied from (e17bcd9), so no state was changed in moving them; they are not tasks or milestones here."""
+        import json
+        import subprocess
+        old = json.loads(subprocess.run(["git", "show", "e17bcd9:data/roadmap.json"], cwd=ROOT, capture_output=True,
+                                        text=True, check=True).stdout)
+        now = json.loads((ROOT / "data" / "roadmap.json").read_text(encoding="utf-8"))
+        te = now["tracked_elsewhere"]
+        self.assertEqual([e["group"] for e in te["groups"]], [g for g in old["groups"] if g["id"] == "under"])
+        self.assertEqual([e["milestone"] for e in te["milestones"]],
+                         [m for m in old["milestones"] if m["id"] in ("ms-kernel", "ms-fragment-zf")])
+        self.assertEqual([m["id"] for m in now["milestones"]], ["ms-vol1", "ms-vol2", "ms-vol3", "ms-ed1"])
+        self.assertNotIn("under", [g["id"] for g in now["groups"]])
+        moved = [lf for e in te["groups"] for sg in e["group"]["subgroups"] for lf in sg["leaves"]]
+        self.assertEqual(sorted(lf["status"] for lf in moved), ["done"] * 2 + ["not started"] * 21)
+
+    def test_the_board_address_is_given_once(self):
+        text = (ROOT / "data" / "roadmap.json").read_text(encoding="utf-8")
+        te = roadmap_chart.elsewhere(roadmap_chart.load()[0])
+        self.assertEqual(text.count("proof-checking-across-foundations/blob/"), 1)
+        for anchor in [e["anchor"] for e in te["groups"]] + [e["other_tasks_anchor"] for e in te["groups"]] + \
+                [e["anchor"] for e in te["milestones"]]:
+            self.assertEqual(text.count(f'"{anchor}"'), 1, anchor)
+
+    def test_every_moved_task_is_linked_to_its_place(self):
+        d, leaves, _ = roadmap_chart.load()
+        te = roadmap_chart.elsewhere(d)
+        page = PAGE.read_text(encoding="utf-8")
+        section = page.split("### Tracked elsewhere", 1)[1].split("\n## ", 1)[0]
+        for e in te["groups"]:
+            for sg in e["group"]["subgroups"]:
+                for lf in sg["leaves"]:
+                    anchors = [m["anchor"] for m in te["milestones"] if lf["id"] in m["milestone"]["reached_by"]]
+                    row = next(l for l in section.splitlines() if l.startswith(f"| {lf['name']} |"))
+                    for a in anchors or [e["other_tasks_anchor"]]:
+                        self.assertIn(te["base"] + a, row, lf["id"])
+            readme = (ROOT / "README.md").read_text(encoding="utf-8")
+            self.assertIn(te["base"] + e["anchor"], readme)
+        for lid in roadmap_chart.MOVED:
+            self.assertNotIn(lid, [x for g in d["groups"] for sg in g["subgroups"] for x in
+                                   [lf["id"] for lf in sg["leaves"]]])
+
+    def test_a_task_here_cannot_need_a_task_tracked_elsewhere(self):
+        d, leaves, _ = roadmap_chart.load()
+        here = copy.deepcopy(roadmap_chart.here(leaves))
+        moved = {k: v for k, v in leaves.items() if k in roadmap_chart.MOVED}
+        here["x-ml-1"]["hard_deps"] = ["sm-2"]
+        with self.assertRaises(SystemExit) as cm:
+            roadmap_chart.validate(d, here, moved)
+        self.assertIn("x-ml-1: hard_deps sm-2 is tracked elsewhere", str(cm.exception))
+
     def test_a_dependency_sentence_without_an_annotation_fails(self):
         self.assertFails(mutated("<!-- deps: gates v1-rep > v1-both -->", ""), "has no deps annotation")
         self.assertFails("A needs B, and C is helped by D.\n", "has no deps annotation")

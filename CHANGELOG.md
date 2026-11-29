@@ -41,6 +41,14 @@ changes no figure and no claim. The latest version and its date are also in [CIT
   shape. The alternative text of the overview, which gave five milestones where the data has six, is now
   generated from the data. `check_svg.py` checks that each file is one theme of a pair and that the two
   differ only in colour.
+- **Checking underneath is planned on its own board** (data/roadmap.json, docs/ROADMAP.md, README.md,
+  scripts/roadmap_chart.py, scripts/render.py): the roadmap's group "Checking underneath" and its two
+  milestones, Lean's kernel fragment verified and The derivations' fragment of Lean grounded in ZF, are
+  planned and tracked on the board of proof-checking-across-foundations. This plan keeps three groups and
+  four milestones, links each moved part to its place on that board (the address given once in the data),
+  and keeps the moved tasks and milestones as they stood, with no state changed. What this repository has
+  done of that work, the census of the kernel features it uses and the re-check of the build by con-leche,
+  stays documented here (docs/KERNEL_CENSUS.md, docs/VERIFICATION.md).
 
 ## 2026-11-28
 

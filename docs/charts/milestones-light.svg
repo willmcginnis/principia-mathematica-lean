@@ -1,87 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="489" viewBox="0 0 880 489" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="390" viewBox="0 0 880 390" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 <title>Roadmap milestones</title>
-<desc>0 of 6 roadmap milestones met. Vol I checked: in progress; 5 of 23 tasks done, 11 in progress, 7 not started; Vol II checked: not started; 0 of 4 tasks done, 0 in progress, 4 not started; Vol III checked: not started; 0 of 3 tasks done, 0 in progress, 3 not started; First edition audited: in progress; 0 of 9 tasks done, 4 in progress, 5 not started; Lean&#x27;s kernel fragment verified: in progress; 2 of 3 tasks done, 0 in progress, 1 not started; The derivations&#x27; fragment of Lean grounded in ZF: not started; 0 of 6 tasks done, 0 in progress, 6 not started.</desc>
-<rect x="0.0" y="0.0" width="880.0" height="489.0" rx="0" fill="#ffffff"/>
-<text x="16.0" y="26.0" fill="#1f2328" font-size="15" font-weight="700" text-anchor="start">Roadmap milestones: 0 of the 6 are met</text>
+<desc>0 of 4 roadmap milestones met. Vol I checked: in progress; 5 of 23 tasks done, 11 in progress, 7 not started; Vol II checked: not started; 0 of 4 tasks done, 0 in progress, 4 not started; Vol III checked: not started; 0 of 3 tasks done, 0 in progress, 3 not started; First edition audited: in progress; 0 of 9 tasks done, 4 in progress, 5 not started.</desc>
+<rect x="0.0" y="0.0" width="880.0" height="390.0" rx="0" fill="#ffffff"/>
+<text x="16.0" y="26.0" fill="#1f2328" font-size="15" font-weight="700" text-anchor="start">Roadmap milestones: 0 of the 4 are met</text>
 <text x="16.0" y="46.0" fill="#59636e" font-size="12" text-anchor="start">A milestone is met when every task that reaches it is done, under way when one of them is done or under way.</text>
-<text x="16.0" y="62.0" fill="#59636e" font-size="12" text-anchor="start">From data/roadmap.json; each milestone&#x27;s condition and tasks are in docs/ROADMAP.md.</text>
-<circle cx="21.0" cy="86.0" r="4.5" fill="#008a17"/>
-<text x="32.0" y="90.0" fill="#59636e" font-size="12" text-anchor="start">milestone done</text>
-<circle cx="162.5" cy="86.0" r="3.75" fill="#ffffff" stroke="#257de0" stroke-width="1.5"/><path d="M162.5,81.5 A4.5,4.5 0 0 1 162.5,90.5 Z" fill="#257de0"/>
-<text x="173.5" y="90.0" fill="#59636e" font-size="12" text-anchor="start">milestone in progress</text>
-<circle cx="357.8" cy="86.0" r="3.75" fill="#ffffff" stroke="#9c9c9c" stroke-width="1.5"/>
-<text x="368.8" y="90.0" fill="#59636e" font-size="12" text-anchor="start">milestone not started</text>
-<rect x="548.1" y="81.0" width="10.0" height="10.0" rx="2" fill="#008a17"/>
-<text x="564.1" y="90.0" fill="#59636e" font-size="12" text-anchor="start">task done</text>
-<rect x="651.2" y="81.0" width="10.0" height="10.0" rx="2" fill="#257de0"/>
-<text x="667.2" y="90.0" fill="#59636e" font-size="12" text-anchor="start">task in progress</text>
-<rect x="16.0" y="101.0" width="10.0" height="10.0" rx="2" fill="#9c9c9c"/>
-<text x="32.0" y="110.0" fill="#59636e" font-size="12" text-anchor="start">task not started</text>
-<rect x="16.0" y="126.0" width="418.0" height="102.0" rx="6" fill="#e5effb"/>
-<rect x="16.0" y="126.0" width="4.0" height="102.0" rx="2" fill="#257de0"/>
-<circle cx="34.0" cy="144.0" r="3.75" fill="#ffffff" stroke="#257de0" stroke-width="1.5"/><path d="M34.0,139.5 A4.5,4.5 0 0 1 34.0,148.5 Z" fill="#257de0"/>
-<text x="46.0" y="148.0" fill="#1f2328" font-size="13" font-weight="700" text-anchor="start">Vol I checked</text>
-<text x="30.0" y="166.0" fill="#59636e" font-size="11" text-anchor="start">✱1–✱97 derived or listed; Vol I&#x27;s claims checked or</text>
-<text x="30.0" y="180.0" fill="#59636e" font-size="11" text-anchor="start">marked</text>
-<rect x="30.0" y="194.0" width="390.0" height="14.0" rx="3" fill="#e7e7e7"/>
-<rect x="30.0" y="194.0" width="83.9" height="14.0" rx="3" fill="#008a17"/>
-<text x="34.0" y="205.0" fill="#ffffff" font-size="11" font-weight="700" text-anchor="start">5</text>
-<rect x="115.9" y="194.0" width="184.6" height="14.0" rx="3" fill="#257de0"/>
-<text x="119.9" y="205.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">11</text>
-<rect x="302.5" y="194.0" width="117.5" height="14.0" rx="3" fill="#9c9c9c"/>
-<text x="306.5" y="205.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">7</text>
-<text x="30.0" y="224.0" fill="#59636e" font-size="11" text-anchor="start">5 of 23 tasks done, 11 in progress</text>
-<rect x="446.0" y="126.0" width="418.0" height="102.0" rx="6" fill="#f3f3f3"/>
-<rect x="446.0" y="126.0" width="4.0" height="102.0" rx="2" fill="#9c9c9c"/>
-<circle cx="464.0" cy="144.0" r="3.75" fill="#ffffff" stroke="#9c9c9c" stroke-width="1.5"/>
-<text x="476.0" y="148.0" fill="#1f2328" font-size="13" font-weight="700" text-anchor="start">Vol II checked</text>
-<text x="460.0" y="166.0" fill="#59636e" font-size="11" text-anchor="start">✱100–✱234 the same</text>
-<rect x="460.0" y="180.0" width="390.0" height="14.0" rx="3" fill="#e7e7e7"/>
-<rect x="460.0" y="180.0" width="390.0" height="14.0" rx="3" fill="#9c9c9c"/>
-<text x="464.0" y="191.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">4</text>
-<text x="460.0" y="210.0" fill="#59636e" font-size="11" text-anchor="start">0 of 4 tasks done, 0 in progress</text>
-<rect x="16.0" y="240.0" width="418.0" height="102.0" rx="6" fill="#f3f3f3"/>
-<rect x="16.0" y="240.0" width="4.0" height="102.0" rx="2" fill="#9c9c9c"/>
-<circle cx="34.0" cy="258.0" r="3.75" fill="#ffffff" stroke="#9c9c9c" stroke-width="1.5"/>
-<text x="46.0" y="262.0" fill="#1f2328" font-size="13" font-weight="700" text-anchor="start">Vol III checked</text>
-<text x="30.0" y="280.0" fill="#59636e" font-size="11" text-anchor="start">✱250–✱375 the same, from the proofread text</text>
-<rect x="30.0" y="294.0" width="390.0" height="14.0" rx="3" fill="#e7e7e7"/>
-<rect x="30.0" y="294.0" width="390.0" height="14.0" rx="3" fill="#9c9c9c"/>
-<text x="34.0" y="305.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">3</text>
-<text x="30.0" y="324.0" fill="#59636e" font-size="11" text-anchor="start">0 of 3 tasks done, 0 in progress</text>
-<rect x="446.0" y="240.0" width="418.0" height="102.0" rx="6" fill="#e5effb"/>
-<rect x="446.0" y="240.0" width="4.0" height="102.0" rx="2" fill="#257de0"/>
-<circle cx="464.0" cy="258.0" r="3.75" fill="#ffffff" stroke="#257de0" stroke-width="1.5"/><path d="M464.0,253.5 A4.5,4.5 0 0 1 464.0,262.5 Z" fill="#257de0"/>
-<text x="476.0" y="262.0" fill="#1f2328" font-size="13" font-weight="700" text-anchor="start">First edition audited</text>
-<text x="460.0" y="280.0" fill="#59636e" font-size="11" text-anchor="start">volumes, text, assumption census and comparisons</text>
-<text x="460.0" y="294.0" fill="#59636e" font-size="11" text-anchor="start">complete</text>
-<rect x="460.0" y="308.0" width="390.0" height="14.0" rx="3" fill="#e7e7e7"/>
-<rect x="460.0" y="308.0" width="172.4" height="14.0" rx="3" fill="#257de0"/>
-<text x="464.0" y="319.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">4</text>
-<rect x="634.4" y="308.0" width="215.6" height="14.0" rx="3" fill="#9c9c9c"/>
-<text x="638.4" y="319.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">5</text>
-<text x="460.0" y="338.0" fill="#59636e" font-size="11" text-anchor="start">0 of 9 tasks done, 4 in progress</text>
-<rect x="16.0" y="354.0" width="418.0" height="119.0" rx="6" fill="#e5effb"/>
-<rect x="16.0" y="354.0" width="4.0" height="119.0" rx="2" fill="#257de0"/>
-<circle cx="34.0" cy="372.0" r="3.75" fill="#ffffff" stroke="#257de0" stroke-width="1.5"/><path d="M34.0,367.5 A4.5,4.5 0 0 1 34.0,376.5 Z" fill="#257de0"/>
-<text x="46.0" y="376.0" fill="#1f2328" font-size="13" font-weight="700" text-anchor="start">Lean&#x27;s kernel fragment verified</text>
-<text x="30.0" y="394.0" fill="#59636e" font-size="11" text-anchor="start">the kernel fragment the project uses, re-checked by a</text>
-<text x="30.0" y="408.0" fill="#59636e" font-size="11" text-anchor="start">checker proved correct</text>
-<rect x="30.0" y="422.0" width="390.0" height="14.0" rx="3" fill="#e7e7e7"/>
-<rect x="30.0" y="422.0" width="258.7" height="14.0" rx="3" fill="#008a17"/>
-<text x="34.0" y="433.0" fill="#ffffff" font-size="11" font-weight="700" text-anchor="start">2</text>
-<rect x="290.7" y="422.0" width="129.3" height="14.0" rx="3" fill="#9c9c9c"/>
-<text x="294.7" y="433.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">1</text>
-<text x="30.0" y="452.0" fill="#59636e" font-size="11" text-anchor="start">2 of 3 tasks done, 0 in progress</text>
-<rect x="446.0" y="354.0" width="418.0" height="119.0" rx="6" fill="#f3f3f3"/>
-<rect x="446.0" y="354.0" width="4.0" height="119.0" rx="2" fill="#9c9c9c"/>
-<circle cx="464.0" cy="372.0" r="3.75" fill="#ffffff" stroke="#9c9c9c" stroke-width="1.5"/>
-<text x="476.0" y="376.0" fill="#1f2328" font-size="13" font-weight="700" text-anchor="start">The derivations&#x27; fragment of Lean</text>
-<text x="476.0" y="393.0" fill="#1f2328" font-size="13" font-weight="700" text-anchor="start">grounded in ZF</text>
-<text x="460.0" y="411.0" fill="#59636e" font-size="11" text-anchor="start">our restricted checker proved sound in ZF (Lean and</text>
-<text x="460.0" y="425.0" fill="#59636e" font-size="11" text-anchor="start">set.mm) and in PM&#x27;s ramified theory</text>
-<rect x="460.0" y="439.0" width="390.0" height="14.0" rx="3" fill="#e7e7e7"/>
-<rect x="460.0" y="439.0" width="390.0" height="14.0" rx="3" fill="#9c9c9c"/>
-<text x="464.0" y="450.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">6</text>
-<text x="460.0" y="469.0" fill="#59636e" font-size="11" text-anchor="start">0 of 6 tasks done, 0 in progress</text>
+<text x="16.0" y="62.0" fill="#59636e" font-size="12" text-anchor="start">From data/roadmap.json; each milestone&#x27;s condition and tasks are in docs/ROADMAP.md. Two more, Lean&#x27;s kernel</text>
+<text x="16.0" y="78.0" fill="#59636e" font-size="12" text-anchor="start">fragment verified; The derivations&#x27; fragment of Lean grounded in ZF, are tracked on the board of</text>
+<text x="16.0" y="94.0" fill="#59636e" font-size="12" text-anchor="start">proof-checking-across-foundations.</text>
+<circle cx="21.0" cy="118.0" r="4.5" fill="#008a17"/>
+<text x="32.0" y="122.0" fill="#59636e" font-size="12" text-anchor="start">milestone done</text>
+<circle cx="162.5" cy="118.0" r="3.75" fill="#ffffff" stroke="#257de0" stroke-width="1.5"/><path d="M162.5,113.5 A4.5,4.5 0 0 1 162.5,122.5 Z" fill="#257de0"/>
+<text x="173.5" y="122.0" fill="#59636e" font-size="12" text-anchor="start">milestone in progress</text>
+<circle cx="357.8" cy="118.0" r="3.75" fill="#ffffff" stroke="#9c9c9c" stroke-width="1.5"/>
+<text x="368.8" y="122.0" fill="#59636e" font-size="12" text-anchor="start">milestone not started</text>
+<rect x="548.1" y="113.0" width="10.0" height="10.0" rx="2" fill="#008a17"/>
+<text x="564.1" y="122.0" fill="#59636e" font-size="12" text-anchor="start">task done</text>
+<rect x="651.2" y="113.0" width="10.0" height="10.0" rx="2" fill="#257de0"/>
+<text x="667.2" y="122.0" fill="#59636e" font-size="12" text-anchor="start">task in progress</text>
+<rect x="16.0" y="133.0" width="10.0" height="10.0" rx="2" fill="#9c9c9c"/>
+<text x="32.0" y="142.0" fill="#59636e" font-size="12" text-anchor="start">task not started</text>
+<rect x="16.0" y="158.0" width="418.0" height="102.0" rx="6" fill="#e5effb"/>
+<rect x="16.0" y="158.0" width="4.0" height="102.0" rx="2" fill="#257de0"/>
+<circle cx="34.0" cy="176.0" r="3.75" fill="#ffffff" stroke="#257de0" stroke-width="1.5"/><path d="M34.0,171.5 A4.5,4.5 0 0 1 34.0,180.5 Z" fill="#257de0"/>
+<text x="46.0" y="180.0" fill="#1f2328" font-size="13" font-weight="700" text-anchor="start">Vol I checked</text>
+<text x="30.0" y="198.0" fill="#59636e" font-size="11" text-anchor="start">✱1–✱97 derived or listed; Vol I&#x27;s claims checked or</text>
+<text x="30.0" y="212.0" fill="#59636e" font-size="11" text-anchor="start">marked</text>
+<rect x="30.0" y="226.0" width="390.0" height="14.0" rx="3" fill="#e7e7e7"/>
+<rect x="30.0" y="226.0" width="83.9" height="14.0" rx="3" fill="#008a17"/>
+<text x="34.0" y="237.0" fill="#ffffff" font-size="11" font-weight="700" text-anchor="start">5</text>
+<rect x="115.9" y="226.0" width="184.6" height="14.0" rx="3" fill="#257de0"/>
+<text x="119.9" y="237.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">11</text>
+<rect x="302.5" y="226.0" width="117.5" height="14.0" rx="3" fill="#9c9c9c"/>
+<text x="306.5" y="237.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">7</text>
+<text x="30.0" y="256.0" fill="#59636e" font-size="11" text-anchor="start">5 of 23 tasks done, 11 in progress</text>
+<rect x="446.0" y="158.0" width="418.0" height="102.0" rx="6" fill="#f3f3f3"/>
+<rect x="446.0" y="158.0" width="4.0" height="102.0" rx="2" fill="#9c9c9c"/>
+<circle cx="464.0" cy="176.0" r="3.75" fill="#ffffff" stroke="#9c9c9c" stroke-width="1.5"/>
+<text x="476.0" y="180.0" fill="#1f2328" font-size="13" font-weight="700" text-anchor="start">Vol II checked</text>
+<text x="460.0" y="198.0" fill="#59636e" font-size="11" text-anchor="start">✱100–✱234 the same</text>
+<rect x="460.0" y="212.0" width="390.0" height="14.0" rx="3" fill="#e7e7e7"/>
+<rect x="460.0" y="212.0" width="390.0" height="14.0" rx="3" fill="#9c9c9c"/>
+<text x="464.0" y="223.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">4</text>
+<text x="460.0" y="242.0" fill="#59636e" font-size="11" text-anchor="start">0 of 4 tasks done, 0 in progress</text>
+<rect x="16.0" y="272.0" width="418.0" height="102.0" rx="6" fill="#f3f3f3"/>
+<rect x="16.0" y="272.0" width="4.0" height="102.0" rx="2" fill="#9c9c9c"/>
+<circle cx="34.0" cy="290.0" r="3.75" fill="#ffffff" stroke="#9c9c9c" stroke-width="1.5"/>
+<text x="46.0" y="294.0" fill="#1f2328" font-size="13" font-weight="700" text-anchor="start">Vol III checked</text>
+<text x="30.0" y="312.0" fill="#59636e" font-size="11" text-anchor="start">✱250–✱375 the same, from the proofread text</text>
+<rect x="30.0" y="326.0" width="390.0" height="14.0" rx="3" fill="#e7e7e7"/>
+<rect x="30.0" y="326.0" width="390.0" height="14.0" rx="3" fill="#9c9c9c"/>
+<text x="34.0" y="337.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">3</text>
+<text x="30.0" y="356.0" fill="#59636e" font-size="11" text-anchor="start">0 of 3 tasks done, 0 in progress</text>
+<rect x="446.0" y="272.0" width="418.0" height="102.0" rx="6" fill="#e5effb"/>
+<rect x="446.0" y="272.0" width="4.0" height="102.0" rx="2" fill="#257de0"/>
+<circle cx="464.0" cy="290.0" r="3.75" fill="#ffffff" stroke="#257de0" stroke-width="1.5"/><path d="M464.0,285.5 A4.5,4.5 0 0 1 464.0,294.5 Z" fill="#257de0"/>
+<text x="476.0" y="294.0" fill="#1f2328" font-size="13" font-weight="700" text-anchor="start">First edition audited</text>
+<text x="460.0" y="312.0" fill="#59636e" font-size="11" text-anchor="start">volumes, text, assumption census and comparisons</text>
+<text x="460.0" y="326.0" fill="#59636e" font-size="11" text-anchor="start">complete</text>
+<rect x="460.0" y="340.0" width="390.0" height="14.0" rx="3" fill="#e7e7e7"/>
+<rect x="460.0" y="340.0" width="172.4" height="14.0" rx="3" fill="#257de0"/>
+<text x="464.0" y="351.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">4</text>
+<rect x="634.4" y="340.0" width="215.6" height="14.0" rx="3" fill="#9c9c9c"/>
+<text x="638.4" y="351.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">5</text>
+<text x="460.0" y="370.0" fill="#59636e" font-size="11" text-anchor="start">0 of 9 tasks done, 4 in progress</text>
 </svg>

@@ -164,6 +164,16 @@ def bump(text, part, key):
     return json.dumps(d, ensure_ascii=False, indent=1) + "\n"
 
 
+def finish_a_task(text):
+    """data/roadmap.json with the first unfinished task that reaches a milestone marked done."""
+    d = json.loads(text)
+    reach = {r for m in d["milestones"] for r in m["reached_by"]}
+    leaf = next(lf for g in d["groups"] for sg in g["subgroups"] for lf in sg["leaves"]
+                if lf["id"] in reach and lf["status"] != "done")
+    leaf["status"] = "done"
+    return json.dumps(d, ensure_ascii=False, indent=2) + "\n"
+
+
 class RenderedCharts(unittest.TestCase):
     FILES = ["README.md", "docs/PROGRESS.md", "docs/HISTORY.md", "data/progress.json",
              "data/progress_history.json", "data/roadmap.json"]
@@ -195,7 +205,7 @@ class RenderedCharts(unittest.TestCase):
             ("a chart", "docs/charts/volumes-light.svg", lambda t: t.replace("proved", "proven", 1)),
             ("a region", "docs/HISTORY.md", lambda t: t.replace(" / ", " | ", 1)),
             ("the record", "data/progress.json", lambda t: bump(t, "vol1", "proved")),
-            ("the roadmap", "data/roadmap.json", lambda t: t.replace('"status": "not started"', '"status": "done"', 1)),
+            ("the roadmap", "data/roadmap.json", finish_a_task),
         ]:
             with self.subTest(what), tempfile.TemporaryDirectory() as d:
                 r = self.scratch(Path(d))

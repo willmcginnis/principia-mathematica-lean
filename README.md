@@ -53,7 +53,7 @@ axiom of reducibility they derive the same theorems (row B4). What comes next is
 ## Where it stands
 
 <!-- generated:readme-milestones:start -->
-**0 of the 6 milestones** of the roadmap are met.
+**0 of the 4 milestones** of the roadmap are met.
 
 Not met yet:
 
@@ -61,10 +61,10 @@ Not met yet:
 - **Vol II checked**: ✱100–✱234 the same
 - **Vol III checked**: ✱250–✱375 the same, from the proofread text
 - **First edition audited**: volumes, text, assumption census and comparisons complete
-- **Lean's kernel fragment verified**: the kernel fragment the project uses, re-checked by a checker proved correct
-- **The derivations' fragment of Lean grounded in ZF**: our restricted checker proved sound in ZF (Lean and set.mm) and in PM's ramified theory
 
 A milestone is met when every task that reaches it is done; what each needs: [docs/ROADMAP.md](docs/ROADMAP.md#how-the-plan-is-organized).
+
+Tracked elsewhere: [Lean's kernel fragment verified](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#leans-kernel-fragment-verified) and [The derivations' fragment of Lean grounded in ZF](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#the-derivations-fragment-of-lean-grounded-in-zf), the milestones of [checking underneath](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#checking-work-for-the-principia-formalization), on the board of proof-checking-across-foundations.
 
 <sub>Generated from `data/roadmap.json` by `scripts/render.py`.</sub>
 <!-- generated:readme-milestones:end -->
@@ -108,10 +108,12 @@ The limits matter as much
 <!-- generated:roadmap:start -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/roadmap/overview-dark.svg">
-  <img alt="Roadmap overview: four groups of work (PM itself; Checking underneath; Comparing across; Results about PM) and six milestones (Vol I checked; Vol II checked; Vol III checked; First edition audited; Lean's kernel fragment verified; The derivations' fragment of Lean grounded in ZF)" src="docs/roadmap/overview-light.svg">
+  <img alt="Roadmap overview: three groups of work (PM itself; Comparing across; Results about PM) and four milestones (Vol I checked; Vol II checked; Vol III checked; First edition audited); tracked elsewhere: Checking underneath, with two milestones (Lean's kernel fragment verified; The derivations' fragment of Lean grounded in ZF)" src="docs/roadmap/overview-light.svg">
 </picture>
 
-The work is split into four groups that run side by side. Each group is split into subgroups, and each subgroup into chapter-sized or stage-sized tasks. Every task starts with a search for prior work. The full plan, with every task and its status, the reason each task waits (a dependency or a choice), the prior work found for it and the tasks that moved, is in [docs/ROADMAP.md](docs/ROADMAP.md), with the [dependency view](docs/ROADMAP.md#dependency-view).
+The work here is split into three groups that run side by side. Each group is split into subgroups, and each subgroup into chapter-sized or stage-sized tasks. Every task starts with a search for prior work. The full plan, with every task and its status, the reason each task waits (a dependency or a choice), the prior work found for it and the tasks that moved, is in [docs/ROADMAP.md](docs/ROADMAP.md), with the [dependency view](docs/ROADMAP.md#dependency-view).
+
+**Checking underneath.** The plan for checking this repository's derivations underneath Lean: independent Lean kernels, Metamath and Rocq checkers, ZFC, and Lean's own kernel verified for the fragment the project uses. It is planned and tracked, with its milestones [Lean's kernel fragment verified](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#leans-kernel-fragment-verified) and [The derivations' fragment of Lean grounded in ZF](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#the-derivations-fragment-of-lean-grounded-in-zf), on the board of [proof-checking-across-foundations](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#checking-work-for-the-principia-formalization).
 <!-- generated:roadmap:end -->
 
 ## Build and check
