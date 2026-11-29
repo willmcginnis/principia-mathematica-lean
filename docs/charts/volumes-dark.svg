@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="330" viewBox="0 0 880 330" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 <title>How much of Principia Mathematica is formalized</title>
-<desc>At commit 15bedd7. Vol I: 744 of 3,231 numbered assertions proved (23.0%), 694 of them along PM&#x27;s lines, 748 stated. By range: ✱1–✱5 188 of 188 proved; ✱9–✱14 173 of 199 proved; ✱20–✱56 383 of 1,367 proved; ✱60–✱97 0 of 1,477 proved. Vol II: 0 proved of at most 3,898 numbered items. Vol III: not yet counted.</desc>
+<desc>At commit 388dd46. Vol I: 744 of 3,231 numbered assertions proved (23.0%), 694 of them along PM&#x27;s lines, 748 stated. By range: ✱1–✱5 188 of 188 proved; ✱9–✱14 173 of 199 proved; ✱20–✱56 383 of 1,367 proved; ✱60–✱97 0 of 1,477 proved. Vol II: 0 proved of at most 3,898 numbered items. Vol III: not yet counted.</desc>
 <rect x="0.0" y="0.0" width="880.0" height="330.0" rx="0" fill="#0d1117"/>
 <text x="16.0" y="26.0" fill="#f0f6fc" font-size="15" font-weight="700" text-anchor="start">How much of Principia Mathematica is formalized</text>
-<text x="16.0" y="46.0" fill="#9198a1" font-size="12" text-anchor="start">Numbered assertions of each volume and of each range of Vol I, at commit 15bedd7. From data/progress.json; the</text>
+<text x="16.0" y="46.0" fill="#9198a1" font-size="12" text-anchor="start">Numbered assertions of each volume and of each range of Vol I, at commit 388dd46. From data/progress.json; the</text>
 <text x="16.0" y="62.0" fill="#9198a1" font-size="12" text-anchor="start">same counts are in the tables of docs/PROGRESS.md.</text>
 <rect x="16.0" y="81.0" width="10.0" height="10.0" rx="2" fill="#0aac23"/>
 <text x="32.0" y="90.0" fill="#9198a1" font-size="12" text-anchor="start">proved along PM&#x27;s lines</text>

@@ -40,7 +40,7 @@ here is measured from git by `scripts/progress.py` and written to
 <!-- generated:history-table:start -->
 | Release | Commit | Commit chosen by | Vol I: stated / proved / along PM's lines | Proved by range (✱1–✱5; ✱9–✱14; ✱20–✱56; ✱60–✱97) |
 |---|---|---|---|---|
-| 1.0.0 (2026-11-29) | `15bedd7` | newest entry | 748 / 744 / 694 | 188; 173; 383; 0 |
+| 1.0.0 (2026-11-29) | `388dd46` | newest entry | 748 / 744 / 694 | 188; 173; 383; 0 |
 | 2026-11-28 | `e17bcd9` | newest entry | 748 / 744 / 694 | 188; 173; 383; 0 |
 | 2026-10-18 | `d8ae7df` | newest entry | 748 / 744 / 694 | 188; 173; 383; 0 |
 | 2026-10-17 | `7b0f0ff` | newest entry | 748 / 744 / 694 | 188; 173; 383; 0 |
@@ -53,7 +53,7 @@ here is measured from git by `scripts/progress.py` and written to
 | 2026-10-08 | `3d20959` | commit date | not measurable: the commit has no file PM/Star10.lean, which the measurement reads | — |
 | 2026-10-04 | `7f51c0d` | commit date | not measurable: a record in the commit's files has no field 'fidelity', which the measurement reads | — |
 
-10 of the 12 releases measured; the history runs through commit `15bedd7`.
+10 of the 12 releases measured; the history runs through commit `388dd46`.
 
 <sub>Generated from `data/progress_history.json` by `scripts/render.py`.</sub>
 <!-- generated:history-table:end -->

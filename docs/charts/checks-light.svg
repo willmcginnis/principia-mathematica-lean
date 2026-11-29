@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="322" viewBox="0 0 880 322" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 <title>What the standing checks cover</title>
-<desc>At commit 15bedd7. AxiomCheck.lean: 1,715 of 1,722 theorems and models whose axioms it prints use no axiom. AllAxioms.lean: 40 declarations that use one of Lean&#x27;s axioms. Checks/LedgerCheck.lean: 512 rows of the ✱11–✱25 ledgers checked against their proofs. Checks/LedgerCheck.lean: 36 rows of the ✱9 ledger (✱9 by its own method) checked against their proofs.</desc>
+<desc>At commit 388dd46. AxiomCheck.lean: 1,715 of 1,722 theorems and models whose axioms it prints use no axiom. AllAxioms.lean: 40 declarations that use one of Lean&#x27;s axioms. Checks/LedgerCheck.lean: 512 rows of the ✱11–✱25 ledgers checked against their proofs. Checks/LedgerCheck.lean: 36 rows of the ✱9 ledger (✱9 by its own method) checked against their proofs.</desc>
 <rect x="0.0" y="0.0" width="880.0" height="322.0" rx="0" fill="#ffffff"/>
 <text x="16.0" y="26.0" fill="#1f2328" font-size="15" font-weight="700" text-anchor="start">What the standing checks cover</text>
-<text x="16.0" y="46.0" fill="#59636e" font-size="12" text-anchor="start">At commit 15bedd7, counted from the files the checks read and the lists they are compared with</text>
+<text x="16.0" y="46.0" fill="#59636e" font-size="12" text-anchor="start">At commit 388dd46, counted from the files the checks read and the lists they are compared with</text>
 <text x="16.0" y="62.0" fill="#59636e" font-size="12" text-anchor="start">(tests/README.md says which test ties each count to the check&#x27;s own output). From data/progress.json.</text>
 <rect x="16.0" y="81.0" width="10.0" height="10.0" rx="2" fill="#008a17"/>
 <text x="32.0" y="90.0" fill="#59636e" font-size="12" text-anchor="start">uses no axiom</text>
