@@ -1,0 +1,13 @@
+# First stage of pm.mm: ten roots, to prove the pipeline end to end before the 195 of the first subject of
+# proof-checking-across-foundations (its subjects/star1-5-pin-6b95af9/star1-5-no-hy-195.txt). Two of them
+# (PM.Pf.dist, PM.Pf.self_ctx) are schemas over lists and are reported as not exported. One Lean name per line.
+PM.t2_01
+PM.t2_02
+PM.t2_08
+PM.syl
+PM.ofPf
+PM.Pf.dist
+PM.Pf.self_ctx
+PM.t4_87
+PM.kI
+PM.t2_15

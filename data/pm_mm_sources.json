@@ -1,0 +1,35 @@
+{
+ "what": "PM's words for the items of pm.mm whose data/vol1.jsonl statement is prose (the parser keeps only formulas): *1.1, *1.11, *1.7, *1.71, and the paragraph on 'Df' after *1.01. Read by `scripts/pm_mm/pm_mm.py sources --html <pg78050-images.html>` from the transcription data/vol1.jsonl was parsed from (Project Gutenberg eBook #78050, scripts/README.md), formulas as their data-tex; near_offset is the vol1.jsonl pos of the item.",
+ "transcription_sha256": "080479efccf705a165c5c7699ea1c66d239c7d639db0a6c12e8a2087ebf44ec9",
+ "quotes": {
+  "*1.1": {
+   "text": "*1·1 . Anything implied by a true elementary proposition is true. Pp",
+   "near_offset": 721449,
+   "page": 98
+  },
+  "*1.11": {
+   "text": "*1·11 . When \\(\\phi x\\) can be asserted, where \\(x\\) is a real variable, and \\(\\phi x \\supset \\psi x\\) can be asserted, where \\(x\\) is a real variable, then \\(\\psi x\\) can be asserted, where \\(x\\) is a real variable. Pp.",
+   "near_offset": 724915,
+   "page": 99
+  },
+  "*1.7": {
+   "text": "*1·7 . If \\(p\\) is an elementary proposition, \\(\\sim{p}\\) is an elementary proposition. Pp.",
+   "near_offset": 742970,
+   "page": 101
+  },
+  "*1.71": {
+   "text": "*1·71 . If \\(p\\) and \\(q\\) are elementary propositions, \\(p \\lor q\\) is an elementary proposition. Pp.",
+   "near_offset": 743384,
+   "page": 101
+  },
+  "Df": {
+   "text": "Here the letters \"Df\" stand for \"definition.\" They and the sign of equality together are to be regarded as forming one symbol, standing for \"is defined to mean.\" Whatever comes to the left of the sign of equality is defined to mean the same as what comes to the right of it. Definition is not among the primitive ideas, because definitions are concerned solely with the symbolism, not with what is symbolised; they are introduced for practical convenience, and are theoretically unnecessary.",
+   "near_offset": 719508,
+   "page": 98
+  }
+ },
+ "notes": {
+  "*1.4": "data/vol1.jsonl (Gutenberg #78050) reads 'p v q . -> . p v p'; the 1910 print has 'q v p', a one-letter slip of the transcription (PM/Star2.lean, star1_4_variant_not_a_theorem: the variant is not a theorem). pm.mm, like PM/Basic.lean, has q v p.",
+  "*1.1": "PM states *1.1 in words. pm.mm renders it, as PM/Basic.lean's Thm.mp does, as: from |- p and |- ( p -> q ), |- q. *1.11 (p. 99) is the same rule for assertions containing real variables; in pm.mm every statement is a schema, so ax-mp serves for both."
+ }
+}
