@@ -151,9 +151,13 @@ def star9_sentence(progress: dict, depth: int) -> str:
     printed = next(r for r in o["readings"] if r["as_printed"])
     repaired = [r for r in o["readings"] if not r["as_printed"]]
     lbl = charts.lbl
+    if "first" not in o or "last" not in o:
+        raise DataError("data/progress.json's star9_own_method has no first and last: run python3 "
+                        "scripts/progress.py --update")
     out = (f"**✱9 by its own method** (`{o['dir']}`, not counted in the progress figures): of its {n} numbered "
-           f"propositions, {printed['derived']} are derived along PM's lines under the definitions as printed "
-           f"(reading {printed['reading']})")
+           f"assertions ({lbl(o['first'])}–{lbl(o['last'])}), {printed['derived']} are derived under the "
+           f"definitions as printed (reading {printed['reading']}), along PM's Dem. lines where it prints a "
+           f"demonstration and our reconstructions of its hints elsewhere")
     if printed["not_derived"]:
         out += f", with {', '.join(lbl(i) for i in printed['not_derived'])} not derived"
     letters = [r["reading"] for r in repaired]
@@ -164,7 +168,7 @@ def star9_sentence(progress: dict, depth: int) -> str:
     else:
         out += ", and under the repaired readings " + "; ".join(
             f"{r['reading']} {r['derived']} of {n}" for r in repaired)
-    return out + f"; what each reading derives, and how: {page(o['page'], depth)}."
+    return out + f"; what each reading derives, how, and with what qualifications: {page(o['page'], depth)}."
 
 
 def block_star9_own_method(depth: int) -> list[str]:

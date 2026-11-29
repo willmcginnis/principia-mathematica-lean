@@ -48,6 +48,12 @@ commands write, and names the work commit. The same holds when publishing a squa
 work into one commit, then run the three commands and commit their output as a second, so that the
 published branch ends with the work and its record, the record naming the work.
 
+A branch lands on main only by fast-forward or by a merge commit, never by GitHub's "Squash and merge"
+or "Rebase and merge": those drop the record commit, and `progress.py --check` then fails on main.
+
+The work commit fails `progress.py --check` and `render.py --check` by design; when bisecting, skip those
+commits or test with `lake build`.
+
 ## A major milestone
 
 The README changes only at a major milestone:

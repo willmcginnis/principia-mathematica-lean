@@ -155,6 +155,18 @@ class ProgressRecord(unittest.TestCase):
         self.assertTrue(any("no longer measures the release" in x and point["date"] in x for x in problems),
                         problems)
 
+    def test_a_release_whose_date_changes_is_not_lost(self):
+        """A release whose date changes is no longer the release the committed history measured: it is not
+        reported as a measurement lost (the history is checked against the changelog on its own)."""
+        p = module("progress")
+        h = copy.deepcopy(self.history)
+        point = next(pt for pt in h["points"] if pt["measured"])
+        old = (point["version"], point["date"])
+        point["date"] = "1900-01-01"
+        lost = p.lost_measurements(h["points"])
+        self.assertNotIn(old, lost)
+        self.assertEqual(lost, {})
+
     def test_a_fault_of_the_script_is_not_a_release_not_measurable(self):
         """Only a missing file or field, or a failed git command, makes a release not measurable; any other
         error of compute() stops the measurement."""

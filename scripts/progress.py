@@ -74,9 +74,10 @@ OWN_METHOD = {9: {"dir": "PM/Found9/", "ledger": "data/star9f_ledger.json", "pag
 
 
 # Dates as git records the commits, in UTC (every commit of the repository is recorded at +0000; TZ=UTC with
-# format-local makes the rule hold for any commit).
+# format-local makes the rule hold for any commit). LC_ALL=C keeps git's messages, which why_not() reads, in
+# one language.
 UTC_DAY = "--date=format-local:%Y-%m-%d"
-GIT_ENV = {**os.environ, "TZ": "UTC"}
+GIT_ENV = {**os.environ, "TZ": "UTC", "LC_ALL": "C"}
 
 
 def git(*a):
@@ -643,7 +644,8 @@ def star9_own_method():
                          "as_printed": name == "as printed"})
     if [r["as_printed"] for r in readings].count(True) != 1:
         raise SystemExit(f"progress.py: {o['page']}: expected one reading 'as printed', got {heads[0]}")
-    return {**o, "numbered": len(numbered), "readings": readings}
+    by_number = sorted(numbered, key=lambda i: float(i[1:]))
+    return {**o, "numbered": len(numbered), "first": by_number[0], "last": by_number[-1], "readings": readings}
 
 
 def record(d):
@@ -673,7 +675,8 @@ def why_not(e):
     m = re.search(r"path '([^']+)' does not exist", e.stderr or "")
     if m:
         return f"the commit has no file {m.group(1)}, which the measurement reads"
-    return f"git failed at the commit: {' '.join(e.cmd[3:])}: {(e.stderr or '').strip().splitlines()[:1]}"
+    text = (e.stderr or '').strip()
+    return f"git failed at the commit: {' '.join(e.cmd[3:])}: {(text.splitlines() or [''])[0]}"
 
 
 def measure(ref):
@@ -792,8 +795,10 @@ def uncovered_reads(commit):
 
 def lost_measurements(points):
     """The releases measured in a committed version of data/progress_history.json reachable from HEAD that
-    `points` does not measure: the set of measured releases may grow, never shrink."""
+    are still releases of `points` and that `points` does not measure: the set of measured releases may grow,
+    never shrink. A release whose version or date has changed since is not one of `points`, and is not lost."""
     now = {(p["version"], p["date"]) for p in points if p["measured"]}
+    present = {(p["version"], p["date"]) for p in points}
     lost = {}
     for c in git("log", "--format=%H", "HEAD", "--", "data/progress_history.json").split():
         try:
@@ -801,8 +806,9 @@ def lost_measurements(points):
         except subprocess.CalledProcessError:
             continue   # a commit that deleted the file
         for p in old["points"]:
-            if p["measured"] and (p["version"], p["date"]) not in now:
-                lost.setdefault((p["version"], p["date"]), c)
+            key = (p["version"], p["date"])
+            if p["measured"] and key in present and key not in now:
+                lost.setdefault(key, c)
     return lost
 
 

@@ -241,8 +241,9 @@ class Roadmap(unittest.TestCase):
         te = roadmap_chart.elsewhere(d)
         section = PAGE.read_text(encoding="utf-8").split("### Tracked elsewhere", 1)[1].split("\n## ", 1)[0]
         self.assertIn("Their status, as kept when they moved: 2 done, 21 not started.", section)
-        self.assertIn("This repository builds the Metamath database pm.mm and its exporter; the other board "
-                      "tracks the checking of it.", section)
+        self.assertIn("A Metamath export of the derivations, pm.mm, and its exporter are being built for this "
+                      "repository and are not yet merged; checking pm.mm with Metamath verifiers is tracked "
+                      "on the other board.", section)
         for e in te["groups"]:
             self.assertIn(e["kept_here"], section)
             for lf in [lf for sg in e["group"]["subgroups"] for lf in sg["leaves"]]:

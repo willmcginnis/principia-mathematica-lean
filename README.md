@@ -29,9 +29,9 @@ reading (the carry-over is ours, R1); Landini's published variant, a cross-check
 convention of our own, a cross-check. What each reading derives along PM's lines (its Dem. lines where PM
 prints a demonstration, our reconstructions of its hints elsewhere), and how the lines of the proofs that
 cite a definition check under each reading's definitions: [docs/STAR9_READINGS.md](docs/STAR9_READINGS.md).
-✱9's method agrees with ✱10's (`star9_iff_star10`) only given a variable of every type and PM's claim of
-p. 142 that ✱1·2–✱1·6 hold for every ✱9 proposition (`Rep`), which is not proved, under any reading:
-[docs/STAR9_FOUNDATION.md](docs/STAR9_FOUNDATION.md).
+✱9's method is proved to agree with ✱10's (`star9_iff_star10`) given a variable of every type and PM's
+claim of p. 142 that ✱1·2–✱1·6 hold for every ✱9 proposition (`Rep`); `Rep` is not proved under any
+reading: [docs/STAR9_FOUNDATION.md](docs/STAR9_FOUNDATION.md).
 
 <!-- generated:star9-own-method:start -->
 **✱9 by its own method** (`PM/Found9/`, not counted in the progress figures): of its 28 numbered propositions, 27 are derived along PM's lines under the definitions as printed (reading A), with ✱9·31 not derived, and all 28 under each of the three repaired readings (C, L and B); what each reading derives, and how: [docs/STAR9_READINGS.md](docs/STAR9_READINGS.md).

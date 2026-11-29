@@ -50,10 +50,10 @@ changes no figure and no claim. The latest version and its date are also in [CIT
   four milestones, links each moved part to its place on that board (the address given once in the data),
   and keeps the moved tasks and milestones as they stood, with no state changed. What this repository has
   done of that work, the census of the kernel features it uses and the re-check of the build by con-leche,
-  stays documented here (docs/KERNEL_CENSUS.md, docs/VERIFICATION.md). This repository builds the Metamath
-  database pm.mm and its exporter; the other board tracks the checking of it. The moved tasks' status, as
-  kept, is a column of docs/ROADMAP.md's table; the README names both companion repositories, from
-  data/roadmap.json.
+  stays documented here (docs/KERNEL_CENSUS.md, docs/VERIFICATION.md). A Metamath export of the
+  derivations, pm.mm, and its exporter are being built for this repository and are not yet merged; checking
+  pm.mm with Metamath verifiers is tracked on the other board. The moved tasks' status, as kept, is a
+  column of docs/ROADMAP.md's table; the README names both companion repositories, from data/roadmap.json.
 - **✱9 and ✱10 counted by ✱10's method, said so** (scripts/progress.py, scripts/charts.py, scripts/render.py,
   docs/PROGRESS.md, README.md): the chapter tables count ✱9 and ✱10 by ✱10's method (PM/Star10.lean), which
   keeps no per-proposition ledger; the chart, its labels and footnote a now say so, from flags in the record

@@ -75,9 +75,11 @@ def own_method_sentence(c):
     from data/progress.json (whose figures progress.py reads from this page's summary table and the ledger):
     pinned to COUNTS and NOT_UNDER_A, so that it cannot drift from them."""
     a = c["dem_under_A"] + c["hint_under_A"]
-    return (f"of its {c['numbered']} numbered propositions, {a} are derived along PM's lines under the "
-            f"definitions as printed (reading A), with {', '.join(star(i) for i in NOT_UNDER_A)} not derived, "
-            f"and all {c['numbered']} under each of the three repaired readings (C, L and B)")
+    return (f"of its {c['numbered']} numbered assertions (✱9·2–✱9·521), {a} are derived under the "
+            f"definitions as printed (reading A), along PM's Dem. lines where it prints a demonstration and our "
+            f"reconstructions of its hints elsewhere, with {', '.join(star(i) for i in NOT_UNDER_A)} not "
+            f"derived, and all {c['numbered']} under each of the three repaired readings (C, L and B); what "
+            f"each reading derives, how, and with what qualifications")
 
 
 def hand_copied(c, ex):
