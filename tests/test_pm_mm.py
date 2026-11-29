@@ -93,6 +93,7 @@ class TestPmMm(unittest.TestCase):
         bad = b.apply("ax-add", {"p": pm_mm.dfj(pm_mm.P, pm_mm.P), "q": pm_mm.Q}, [])[0]
         with self.assertRaises(pm_mm.ExporterBug):
             pm_mm.judgment_free(bad, b.frames)
+        self.assertFalse(issubclass(pm_mm.ExporterBug, pm_mm.ExportError))   # build's per-theorem except misses it
         t = {"name": "PM.x", "uses": ["PM.Thm.add", "PM.syl"], "uses_via_inlined": [], "inlined": []}
         self.assertEqual(pm_mm.term_match(t, {"ax-add", "syl", "df-imp", "cv-mp"}), "equal")
         for cited in [{"ax-perm", "syl"}, {"ax-add"}, {"ax-add", "syl", "kI"}]:

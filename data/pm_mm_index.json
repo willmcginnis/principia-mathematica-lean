@@ -1,7 +1,7 @@
 {
  "tool": "scripts/pm_mm/pm_mm.py 0.1.0 (2026-11-29); ExportDerivations.lean 0.1.0",
  "lean": "4.34.1",
- "source_digest": "17e587e514bc3638cec5e29c461cae18bd711cb4f4dca08ac053dc1ba3e23dd3",
+ "source_digest": "3df109236b0b70fdbcc9a5de88b02b02881af530275a93f5a16354e724b7bf15",
  "subject": {
   "file": "data/pm_mm_roots.txt",
   "count": 195,

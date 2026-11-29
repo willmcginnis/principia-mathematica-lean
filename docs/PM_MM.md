@@ -59,7 +59,8 @@ them (`data/vol1.jsonl`; for the items PM states in words, `data/pm_mm_sources.j
 Gutenberg file by `pm_mm.py sources`), and the Lean declaration it is the same as (`PM.Thm.mp`,
 `PM.Thm.taut`, …, `PM.F.imp`, `PM.F.and`, `PM.F.iff` in `PM/Basic.lean`); Lean checks that the database
 states each `ax-` as that constructor's type, up to unfolding, and that the two sides of each `df-` are
-definitionally equal, with the defined sign over `p`, `q` on the left and not on the right (below). The
+definitionally equal, and `pm_mm.py` that each `df-` has the defined sign over `p`, `q` on the left and not
+on the right (§ "What is trusted"). The
 `cv-` and syntax statements are checked by no one but `--check` (they are fixed text of `pm_mm.py`). PM's names (Taut,
 Add, …) are from its own list of propositions referred to by names (`data/naming/pm_names.json`); ✱1·1 and
 the definitions have none. ✱1·4 is the 1910 print's `q ∨ p`; the transcription's `p ∨ p` is a one-letter
@@ -104,9 +105,9 @@ PM's system (✱1·1–✱1·6 and substitution, in ∼ and ∨ only), unfolded.
 **(B) The scaffolding adds no theorem, whatever the proof.** This covers proofs other than the exported
 ones, in which a judgment may stand for a variable of an `ax-` schema. Unfold a formula everywhere, inside
 judgments too (as `prim` in `pm_mm.py` does). Give a judgment `[ B =Df C ]` the value *true* when B and C
-unfold to the same formula and *false* otherwise, under every valuation (a definition by recursion, since
-B and C may contain judgments; unfolding twice is unfolding once), and a formula the value of its unfolding
-with judgments as those constants. Then every `$a` is truth-preserving
+unfold to the same formula and *false* otherwise, under every valuation (a syntactic test; since unfolding
+twice is unfolding once, a judgment has the same value read before or after unfolding), and a formula the
+value of its unfolding with judgments as those constants. Then every `$a` is truth-preserving
 under every valuation, for every substitution instance: the `ax-` schemas are tautologies whatever their
 variables stand for, `ax-mp` and `cv-mp` preserve truth (a true judgment's two sides have the same
 value), and `df-`, `cv-refl`, `cv-sym`, `cv-trans`, `cv-neg`, `cv-or` take true judgments to true
@@ -165,7 +166,9 @@ are saved once.
   trusted), checks that the number of `$e` is the number of `Thm` binders, restates each as the type of its
   Lean theorem (`example (p q : F) : Thm (F.imp q (F.imp p q)) := @PM.t2_02 p q`), and the same for the
   base (`example (p q : F) : Thm (F.imp q (F.or p q)) := Thm.add p q`; `example (p q : F) : F.imp p q =
-  F.or (F.neg p) q := rfl`), and has Lean check the file; a failure stops the run (and `--check`).
+  F.or (F.neg p) q := rfl`; before Lean, that each `df-` has the defined sign over `p`, `q` on the left and
+  not on the right, which `rfl` alone would not see), and has Lean check the file; a failure stops the run
+  (and `--check`).
   `tests/test_pm_mm.py` plants a wrong statement and checks that this fails. Lean accepts a statement that
   is its theorem's up to unfolding definitions, so the check does not confirm that a statement is written
   with PM's defined signs where PM uses them: that comes from the exporter keeping `F.imp`, `F.and`,
@@ -195,8 +198,10 @@ compressed.) A copy with one step of a proof altered, which every verifier must 
 python3 scripts/pm_mm/pm_mm.py plant --label t2_02 --out /tmp/pm-planted.mm
 ```
 
-`tests/test_pm_mm.py` runs `--check`, the planted wrong statement, the index's accounting of the subject
-and of the base against the transcription data, the exporter on theorems written for the test (a cast, an
+`tests/test_pm_mm.py` runs `--check`, the planted wrong statement, an `$e` dropped, `df-and` reversed and
+changed and `ax-add` changed (each must fail the statement check), the two guards of the exporter's output
+(each must stop the run), the index's accounting of the subject and of the base against the transcription
+data, the exporter on theorems written for the test (a cast, an
 inlined `Pf.dist`, and a `sorry`, an axiom and a cast that unfolding cannot justify, which must be listed as
 not exported), and, with `PM_MM_METAMATH=/path/to/metamath`, metamath.exe on the database, on the planted
 copy (it must reject `t2_02`) and on the database of the test theorems.

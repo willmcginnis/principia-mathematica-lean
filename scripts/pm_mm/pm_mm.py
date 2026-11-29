@@ -3,7 +3,8 @@
 
     scripts/pm_mm/pm_mm.py                  build: lake build, run the Lean exporter, write the outputs
     scripts/pm_mm/pm_mm.py --check          the same in memory; exit 1 if a committed output differs
-    scripts/pm_mm/pm_mm.py --from-json F    use an export already made (F = the exporter's JSON)
+    scripts/pm_mm/pm_mm.py --from-json F    use an export already made (F = the exporter's JSON); the header
+                                            then names no source digest, so --check with it always fails
     scripts/pm_mm/pm_mm.py --keep-json F    also write the exporter's JSON to F
     scripts/pm_mm/pm_mm.py audit --metamath BIN [--knife BIN] [--db FILE]
                                             per theorem, the axioms metamath.exe (and metamath-knife) find,
@@ -68,7 +69,8 @@ def log(level, msg):
 
 
 class ExportError(Exception):
-    """A theorem cannot be exported faithfully: it is listed as not exported, with this reason."""
+    """Raised in `build`'s step for one theorem: the theorem cannot be exported faithfully, and it is listed
+    as not exported, with this reason. Raised anywhere else, it stops the run (exit 2)."""
 
 
 class ExporterBug(Exception):
@@ -1224,7 +1226,7 @@ def main(argv):
             return write_or_check([(SOURCES_FILE, text)], a.check)
         sources = json.loads(SOURCES_FILE.read_text(encoding="utf-8"))
         digest = source_digest() if not a.from_json else \
-            f"none (built --from-json {pathlib.Path(a.from_json).name}: the export's sources are not known)"
+            ascii_text(f"none (built --from-json {pathlib.Path(a.from_json).name}: the export's sources are not known)")
         if a.from_json:
             export = json.loads(pathlib.Path(a.from_json).read_text(encoding="utf-8"))
         else:
