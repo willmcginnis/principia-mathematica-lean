@@ -48,7 +48,7 @@ here is measured from git by `scripts/progress.py` and written to
 <!-- generated:history-table:start -->
 | Release | Commit, and its date (UTC) | Commit chosen by | Vol I: stated / proved / along PM's lines | Proved by range (✱1–✱5; ✱9–✱14; ✱20–✱56; ✱60–✱97) |
 |---|---|---|---|---|
-| 1.0.0 (2026-11-29) | `c03bf2d`, 2026-11-29 | newest entry | 748 / 744 / 694 | 188; 173; 383; 0 |
+| 1.0.0 (2026-11-29) | `69f42d1`, 2026-11-29 | newest entry | 748 / 744 / 694 | 188; 173; 383; 0 |
 | 2026-11-28 | `63a1f8a`, 2026-11-28 | newest entry | 748 / 744 / 694 | 188; 173; 383; 0 |
 | 2026-10-18 | `d8ae7df`, 2026-10-18 | newest entry | 748 / 744 / 694 | 188; 173; 383; 0 |
 | 2026-10-17 | `9953b68`, 2026-10-17 | newest entry | 748 / 744 / 694 | 188; 173; 383; 0 |
@@ -61,7 +61,7 @@ here is measured from git by `scripts/progress.py` and written to
 | 2026-10-08 | `3d20959`, 2026-10-08 | commit date | not measurable: the commit has no file PM/Star10.lean, which the measurement reads | — |
 | 2026-10-04 | `7f51c0d`, 2026-10-04 | commit date | not measurable: a record of data/replay2_ledger.json has no field 'fidelity', which the measurement reads | — |
 
-10 of the 12 releases measured; the history runs through commit `c03bf2d`.
+10 of the 12 releases measured; the history runs through commit `69f42d1`.
 
 The commit of each release is chosen by one of these rules, as `scripts/progress.py` states them in `data/progress_history.json`:
 
