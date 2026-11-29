@@ -24,7 +24,9 @@ other theorems, hypotheses, casts). Step 2, here, writes each tree as a Metamath
 for each node, and adds the definitional steps where the kernel used a definition (✱1·01, ✱3·01, ✱4·01)
 silently: when the formula a node proves and the formula its use requires differ, they must be equal
 once the three definitions are unfolded, and the step between them is written out from the definitions.
-No proof is searched for; a node that does not fit stops the export. Python standard library only.
+The exporter searches for nothing. A theorem with a node that does not fit is not exported (listed with
+the reason, as is every theorem citing it); a failed check of the exporter's own output (term_match,
+judgment_free) stops the run. Python standard library only.
 """
 import argparse
 import datetime
@@ -66,7 +68,11 @@ def log(level, msg):
 
 
 class ExportError(Exception):
-    pass
+    """A theorem cannot be exported faithfully: it is listed as not exported, with this reason."""
+
+
+class ExporterBug(Exception):
+    """A check of the exporter's own output failed: the run stops (exit 2)."""
 
 
 # ---------------------------------------------------------------------------------------------- formulas
@@ -386,7 +392,7 @@ def judgment_free(root, frames):
         if n.label in frames and not n.label.startswith(("df-", "cv-")):
             for k in n.kids[:len(frames[n.label][0])]:
                 if has_label(k, "wdf"):
-                    raise ExportError(f"{n.label} is instantiated with a judgment")
+                    raise ExporterBug(f"{n.label} is instantiated with a judgment")
         stack.extend(n.kids)
 
 
@@ -407,11 +413,11 @@ def term_match(t, cited):
     via = {lab(n) for n in t["uses_via_inlined"]}
     if not t["inlined"]:
         if core != direct:
-            raise ExportError(f"{t['name']}: the proof cites {sorted(core - direct)} that the Lean term does not "
+            raise ExporterBug(f"{t['name']}: the proof cites {sorted(core - direct)} that the Lean term does not "
                               f"name, and omits {sorted(direct - core)} that it does")
         return "equal"
     if not core <= direct | via:
-        raise ExportError(f"{t['name']}: the proof cites {sorted(core - direct - via)} that the Lean term does not name")
+        raise ExporterBug(f"{t['name']}: the proof cites {sorted(core - direct - via)} that the Lean term does not name")
     return "contained (inlined theorems)"
 
 
@@ -902,7 +908,7 @@ def index_markdown(index):
         if not e.get("from_pm"):
             st = e["statement"] if e["kind"] == "syntax" else \
                 (" & ".join(e["hypotheses"]) + " ⇒ " if e["hypotheses"] else "") + "|- " + e["statement"]
-            L.append(f"| `{e['label']}` | `{st}` | {md_cell(e['why'])} |")
+            L.append(f"| `{e['label']}` | `{md_cell(st)}` | {md_cell(e['why'])} |")
     s = index["subject"]
     L += ["", "## Theorems", "",
           f"{len(index['theorems'])} theorems; {s['exported']} of the {s['count']} of the subject list "
@@ -1018,6 +1024,9 @@ def statements_lean(db_text, index):
         where[len(lines) + 1] = label
         if label.startswith("df-"):
             lhs, rhs = judgment_sides(concl)
+            sign = {"df-imp": "->", "df-and": "/\\", "df-iff": "<->"}[label]
+            if lhs != ["(", "p", sign, "q", ")"] or sign in rhs or hyps:
+                raise ExportError(f"{label}: not a definition of {sign} over p, q: {' '.join(concl)}")
             lines.append(f"example {binders} : {mm_to_lean(lhs)} = {mm_to_lean(rhs)} := rfl")
         else:
             hs = " ".join(f"(h{i} : Thm {mm_to_lean(h)})" for i, h in enumerate(hyps))
@@ -1214,7 +1223,8 @@ def main(argv):
             text = json.dumps(sources_obj(read_sources(a.html)), indent=1, ensure_ascii=False) + "\n"
             return write_or_check([(SOURCES_FILE, text)], a.check)
         sources = json.loads(SOURCES_FILE.read_text(encoding="utf-8"))
-        digest = source_digest()
+        digest = source_digest() if not a.from_json else \
+            f"none (built --from-json {pathlib.Path(a.from_json).name}: the export's sources are not known)"
         if a.from_json:
             export = json.loads(pathlib.Path(a.from_json).read_text(encoding="utf-8"))
         else:
@@ -1233,7 +1243,7 @@ def main(argv):
         return write_or_check([(OUT_MM, text),
                                (OUT_INDEX, json.dumps(index, indent=1, ensure_ascii=False) + "\n"),
                                (OUT_DOC, md)], a.check)
-    except ExportError as e:
+    except (ExportError, ExporterBug) as e:
         log("error", str(e))
         return 2
 

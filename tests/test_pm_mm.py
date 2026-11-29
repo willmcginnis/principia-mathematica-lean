@@ -36,6 +36,13 @@ def metamath_accepts(path):
 
 
 class TestPmMm(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        """The tests that run Lean read the .olean files of the exporter's modules: build them first."""
+        code, out = run(["lake", "build"] + pm_mm.MODULES)
+        if code != 0:
+            raise RuntimeError(f"lake build failed:\n{out[-3000:]}")
+
     def test_up_to_date(self):
         """The committed outputs are what the exporter produces now (this runs lake build and Lean)."""
         code, out = run([sys.executable, "scripts/pm_mm/pm_mm.py", "--check"])
@@ -51,6 +58,46 @@ class TestPmMm(unittest.TestCase):
         with self.assertRaises(pm_mm.ExportError) as cm:
             pm_mm.check_statements(bad, index())
         self.assertIn("t2_02", str(cm.exception))
+
+    def test_statement_check_catches_hypotheses_and_base(self):
+        """An $e dropped, a definition with its sides reversed or changed, and a changed primitive
+        proposition each fail the statement check."""
+        text, ix = db_text(), index()
+        hyp = "    syl.2 $e |- ( b -> c ) $.\n"
+        self.assertIn(hyp, text)
+        with self.assertRaises(pm_mm.ExportError) as cm:
+            pm_mm.statements_lean(text.replace(hyp, ""), ix)
+        self.assertIn("syl", str(cm.exception))
+        df_and = "df-and $a |- [ ( p /\\ q ) =Df -. ( -. p \\/ -. q ) ] $."
+        self.assertIn(df_and, text)
+        for bad, label in [
+                (df_and.replace("( p /\\ q ) =Df -. ( -. p \\/ -. q )", "-. ( -. p \\/ -. q ) =Df ( p /\\ q )"), "df-and"),
+                (df_and.replace("-. ( -. p \\/ -. q )", "-. ( -. p \\/ q )"), "df-and"),
+                ("df-and $a |- [ ( p /\\ q ) =Df -. ( -. p \\/ -. q ) ] $.", None)]:
+            if label is None:   # a primitive proposition changed instead
+                altered = text.replace("ax-add $a |- ( q -> ( p \\/ q ) ) $.", "ax-add $a |- ( q -> ( q \\/ p ) ) $.")
+                self.assertNotEqual(altered, text)
+                label = "ax-add"
+            else:
+                altered = text.replace(df_and, bad)
+            with self.assertRaises(pm_mm.ExportError) as cm:
+                pm_mm.check_statements(altered, ix)
+            self.assertIn(label, str(cm.exception))
+
+    def test_guards_fire(self):
+        """The checks of the exporter's own output can fail: an ax- step instantiated with a judgment, and
+        a proof citing other rules or theorems than the Lean term names, each stop the run."""
+        b = pm_mm.Builder(["p", "q", "r", "s"])
+        ok = b.apply("ax-add", {"p": pm_mm.P, "q": pm_mm.Q}, [])[0]
+        pm_mm.judgment_free(ok, b.frames)
+        bad = b.apply("ax-add", {"p": pm_mm.dfj(pm_mm.P, pm_mm.P), "q": pm_mm.Q}, [])[0]
+        with self.assertRaises(pm_mm.ExporterBug):
+            pm_mm.judgment_free(bad, b.frames)
+        t = {"name": "PM.x", "uses": ["PM.Thm.add", "PM.syl"], "uses_via_inlined": [], "inlined": []}
+        self.assertEqual(pm_mm.term_match(t, {"ax-add", "syl", "df-imp", "cv-mp"}), "equal")
+        for cited in [{"ax-perm", "syl"}, {"ax-add"}, {"ax-add", "syl", "kI"}]:
+            with self.assertRaises(pm_mm.ExporterBug):
+                pm_mm.term_match(t, cited)
 
     def test_subject_accounted_for(self):
         """Every root is exported or listed as not exported, with a reason; nothing else is listed."""

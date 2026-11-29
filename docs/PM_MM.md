@@ -47,18 +47,20 @@ reads (the six Lean files, `ExportDerivations.lean`, `pm_mm.py`, the subject lis
 | PM | pm.mm | label |
 |---|---|---|
 | primitive ideas: elementary propositions, ∼, ∨ (✱1·7, ✱1·71) | wff variables `p q r …`; syntax axioms `-. p`, `( p \/ q )` | `w.p …`, `wn`, `wo` |
-| ✱1·1 (and ✱1·11 for real variables): what a true proposition implies is true | from `|- p` and `|- ( p -> q )`, `|- q` | `ax-mp` |
+| ✱1·1 (and ✱1·11 for real variables): what a true proposition implies is true | from `\|- p` and `\|- ( p -> q )`, `\|- q` | `ax-mp` |
 | ✱1·2 Taut, ✱1·3 Add, ✱1·4 Perm, ✱1·5 Assoc, ✱1·6 Sum | as PM prints them, with ⊃ as `->` | `ax-taut`, `ax-add`, `ax-perm`, `ax-assoc`, `ax-sum` |
-| ✱1·01 p ⊃ q . = . ∼p ∨ q Df | `|- [ ( p -> q ) =Df ( -. p \/ q ) ]` | `df-imp` |
-| ✱3·01 p . q . = . ∼(∼p ∨ ∼q) Df | `|- [ ( p /\ q ) =Df -. ( -. p \/ -. q ) ]` | `df-and` |
-| ✱4·01 p ≡ q . = . p ⊃ q . q ⊃ p Df | `|- [ ( p <-> q ) =Df ( ( p -> q ) /\ ( q -> p ) ) ]` | `df-iff` |
+| ✱1·01 p ⊃ q . = . ∼p ∨ q Df | `\|- [ ( p -> q ) =Df ( -. p \/ q ) ]` | `df-imp` |
+| ✱3·01 p . q . = . ∼(∼p ∨ ∼q) Df | `\|- [ ( p /\ q ) =Df -. ( -. p \/ -. q ) ]` | `df-and` |
+| ✱4·01 p ≡ q . = . p ⊃ q . q ⊃ p Df | `\|- [ ( p <-> q ) =Df ( ( p -> q ) /\ ( q -> p ) ) ]` | `df-iff` |
 | (no rule: PM relies on real variables, ✱1·11) | substitution is Metamath's own: every `$a` is a schema | — |
 
 Each `$a` statement's comment gives its PM number, page and wording as the repository's transcription has
 them (`data/vol1.jsonl`; for the items PM states in words, `data/pm_mm_sources.json`, read from the same
 Gutenberg file by `pm_mm.py sources`), and the Lean declaration it is the same as (`PM.Thm.mp`,
 `PM.Thm.taut`, …, `PM.F.imp`, `PM.F.and`, `PM.F.iff` in `PM/Basic.lean`); Lean checks that the database
-states each `ax-` as that constructor's type and each `df-` as that definition (below). PM's names (Taut,
+states each `ax-` as that constructor's type, up to unfolding, and that the two sides of each `df-` are
+definitionally equal, with the defined sign over `p`, `q` on the left and not on the right (below). The
+`cv-` and syntax statements are checked by no one but `--check` (they are fixed text of `pm_mm.py`). PM's names (Taut,
 Add, …) are from its own list of propositions referred to by names (`data/naming/pm_names.json`); ✱1·1 and
 the definitions have none. ✱1·4 is the 1910 print's `q ∨ p`; the transcription's `p ∨ p` is a one-letter
 slip (docs/FIDELITY.md, "What the proofs found in the text").
@@ -67,11 +69,12 @@ slip (docs/FIDELITY.md, "What the proofs found in the text").
 
 | label | what | why |
 |---|---|---|
+| `$c`, `$v`, `w.p`, `w.q`, … | the symbols, the variables and their `$f` hypotheses | Metamath declares every symbol and variable. The variables are `p q r s` (PM's letters) and the binder names of the Lean theorems (`a b c h ph x y z`), so that each statement reads as its Lean theorem |
 | `wn`, `wo` | syntax: `-. p`, `( p \/ q )` are wffs | Metamath states formation as syntax axioms. PM's counterparts are ✱1·7 and ✱1·71, primitive propositions about which signs are elementary propositions |
 | `wi`, `wa`, `wb` | syntax for the defined signs ⊃, ., ≡ | so that statements read as PM prints them; they assert nothing, and the `df-` judgments say what they abbreviate |
 | `wdf` | syntax of the judgment `[ A =Df B ]` | the place where definitions are used (below). A side effect: since a judgment is a wff, an `ax-` schema can be instantiated with one; no exported proof does (checked), and argument (B) below covers any proof that would |
 | `cv-refl`, `cv-sym`, `cv-trans`, `cv-neg`, `cv-or` | `[ A =Df B ]` is an equivalence, and holds inside ∼ and ∨ | so that a definition can be used inside a formula, as PM uses it |
-| `cv-mp` | from `|- A` and `[ A =Df B ]`, `|- B` | PM replaces a definiendum by its definiens silently (Lean's kernel does the same by unfolding `F.imp`, `F.and`, `F.iff`); without it no definition could be used |
+| `cv-mp` | from `\|- A` and `[ A =Df B ]`, `\|- B` | PM replaces a definiendum by its definiens silently (Lean's kernel does the same by unfolding `F.imp`, `F.and`, `F.iff`); without it no definition could be used |
 
 PM: "Definition is not among the primitive ideas, because definitions are concerned solely with the
 symbolism, not with what is symbolised; they are introduced for practical convenience, and are
@@ -86,9 +89,11 @@ judgment stand for a variable of an `ax-` schema.
 
 Two arguments, neither checked by any verifier; they are the audit's to check.
 
-**(A) Every exported proof is a derivation in PM's system once the definitions are unfolded.** `pm_mm.py`
-checks, for every proof it writes, that no `ax-` step and no cited theorem is instantiated with a formula
-containing a judgment, so every judgment step of the proof is a `df-` or `cv-` step. By induction over
+**(A) Every exported proof is a derivation in PM's system once the definitions are unfolded.** No exported
+statement or `$e` contains a judgment: they are formulas read from Lean, and `F` has no judgment. And
+no `ax-` step and no cited theorem is instantiated with a formula containing one (the formulas come from
+the Lean term; `pm_mm.py` also checks it, as a guard against its own errors). So every judgment step of
+the proof is a `df-` or `cv-` step. By induction over
 those rules, each such judgment relates two formulas with the same unfolding (the formula with ⊃, ., ≡
 replaced by ✱1·01, ✱3·01, ✱4·01). Now unfold every formula of the proof and drop the judgment steps: each
 `cv-mp` step joins a formula to itself, each `ax-` step is an instance of ✱1·2–✱1·6 or ✱1·1 in ∼ and ∨,
@@ -97,19 +102,24 @@ derivation from its unfolded hypotheses. So each exported theorem, with its hypo
 PM's system (✱1·1–✱1·6 and substitution, in ∼ and ∨ only), unfolded.
 
 **(B) The scaffolding adds no theorem, whatever the proof.** This covers proofs other than the exported
-ones, in which a judgment may stand for a variable of an `ax-` schema. Give a judgment `[ B =Df C ]` the
-value *true* when B and C unfold to the same formula and *false* otherwise, under every valuation, and a
-formula the value of its unfolding with judgments as those constants. Then every `$a` is truth-preserving
+ones, in which a judgment may stand for a variable of an `ax-` schema. Unfold a formula everywhere, inside
+judgments too (as `prim` in `pm_mm.py` does). Give a judgment `[ B =Df C ]` the value *true* when B and C
+unfold to the same formula and *false* otherwise, under every valuation (a definition by recursion, since
+B and C may contain judgments; unfolding twice is unfolding once), and a formula the value of its unfolding
+with judgments as those constants. Then every `$a` is truth-preserving
 under every valuation, for every substitution instance: the `ax-` schemas are tautologies whatever their
 variables stand for, `ax-mp` and `cv-mp` preserve truth (a true judgment's two sides have the same
 value), and `df-`, `cv-refl`, `cv-sym`, `cv-trans`, `cv-neg`, `cv-or` take true judgments to true
-judgments. Metamath proofs are closed under substitution, so every `$p` is truth-preserving too. A `$p`
-with no `$e` whose statement has no judgment is therefore a tautology, and PM's system proves it
-(`PM.complete` in `PM/Complete.lean`: every tautology is a `Thm`).
+judgments. Metamath proofs are closed under substitution, so every `$p` is truth-preserving too. Take a
+`$p` whose `$e` hypotheses e₁ … eₙ and statement c contain no judgment. Then e₁ ⊃ (… ⊃ (eₙ ⊃ c)) is a
+tautology, and so is each of its instances; `PM.complete` in `PM/Complete.lean` (`complete (p : F) (h :
+p.isTaut = true) : Thm p`, for each formula) makes each instance a `Thm`, and n uses of ✱1·1 give the
+instance of c from those of e₁ … eₙ. So PM's system derives every such `$p`, hypotheses and all.
 
-(A) is the reading that matters for "the same derivations": each proof is PM's, step for step, once the
-definitional steps are erased. (B) is the guarantee about the axiom system. Neither needs PM's
-consistency; (B) needs its completeness, which is proved in Lean.
+(A) is the reading that matters for "the same derivations": each proof, its definitional steps erased, is
+a derivation in PM's system taken step for step from the Lean term (not PM's own printed proof; how close
+the Lean terms follow PM's lines is the replay ledgers' business). (B) is the guarantee about the axiom
+system. Neither needs PM's consistency; (B) needs its completeness, which is proved in Lean.
 
 ## How a proof is exported
 
@@ -135,7 +145,7 @@ the same by unfolding a definition), the two must be equal once ✱1·01, ✱3·
 `pm_mm.py` writes the step between them: a `cv-mp` with a judgment built by unfolding the defined signs on
 the path from the root to each place where the two differ, on both sides, and nowhere else (the counts per
 theorem are the index's *definitional steps*). A difference that
-unfolding does not remove stops the export. The exporter searches for nothing (many of the Lean terms it reads were themselves found by a search over
+unfolding does not remove makes the theorem not exported, with the reason, and every theorem citing it. The exporter searches for nothing (many of the Lean terms it reads were themselves found by a search over
 PM's cited propositions, `PM/Replay.lean`'s header says). Proofs are written compressed; steps used twice
 are saved once.
 
@@ -145,15 +155,17 @@ are saved once.
   exporter can only make a verifier reject the database.
 - **That each proof is the Lean derivation: the exporter's code** (`ExportDerivations.lean` and
   `Builder.proof` in `pm_mm.py`), which writes one Metamath step per node of the term. A verifier would
-  accept any valid proof. One check from outside the tree: for every theorem, the rules and theorems its
-  Metamath proof cites are exactly those the Lean term names (`Expr.getUsedConstants`, read separately by
-  the Lean exporter; the index's `lean_term_match`), and the build fails otherwise.
+  accept any valid proof. One check from outside the tree: for every theorem, the set of rules and theorems
+  its Metamath proof cites is the set of rules and theorems the Lean term names (`Expr.getUsedConstants`,
+  read separately by the Lean exporter; the index's `lean_term_match`), and the run stops otherwise. It
+  compares sets: not how often each is used, in what order, with which formulas, or which derivation feeds
+  which hypothesis.
 - **The statements: Lean, mechanically, up to unfolding.** `pm_mm.py` reads every `$p` and its `$e`
   hypotheses back from the written database (`parse_mm_db`, `mm_to_lean`: these two small functions are
   trusted), checks that the number of `$e` is the number of `Thm` binders, restates each as the type of its
   Lean theorem (`example (p q : F) : Thm (F.imp q (F.imp p q)) := @PM.t2_02 p q`), and the same for the
   base (`example (p q : F) : Thm (F.imp q (F.or p q)) := Thm.add p q`; `example (p q : F) : F.imp p q =
-  F.or (F.neg p) q := rfl`), and has Lean check the file; a failure fails the build and `--check`.
+  F.or (F.neg p) q := rfl`), and has Lean check the file; a failure stops the run (and `--check`).
   `tests/test_pm_mm.py` plants a wrong statement and checks that this fails. Lean accepts a statement that
   is its theorem's up to unfolding definitions, so the check does not confirm that a statement is written
   with PM's defined signs where PM uses them: that comes from the exporter keeping `F.imp`, `F.and`,
