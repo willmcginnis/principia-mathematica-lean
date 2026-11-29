@@ -39,7 +39,8 @@ HEAD or an ancestor of it: after a squash or a rebase that drops that commit, ru
 `progress.py --check` also fails if a file the record is measured from (the Lean files, the ledgers,
 `AxiomCheck.lean`, `tests/expected_axiom_users.txt`, `docs/STAR9_READINGS.md`, `data/vol1_items.json`,
 `data/vol2_labels.json`: `INPUTS` in `scripts/progress.py`) changed between that commit and HEAD, and if a
-release that a committed version of the history measured is no longer measured.
+release that a committed version of the history measured is no longer measured; a release whose version or
+date has changed is a different release, and is not counted as lost.
 
 **Every update is two commits: the work, then the record.** The record names the commit it measures, and a
 commit cannot contain its own hash, so the record can never name the commit that contains it. The work
@@ -49,10 +50,12 @@ work into one commit, then run the three commands and commit their output as a s
 published branch ends with the work and its record, the record naming the work.
 
 A branch lands on main only by fast-forward or by a merge commit, never by GitHub's "Squash and merge"
-or "Rebase and merge": those drop the record commit, and `progress.py --check` then fails on main.
+or "Rebase and merge": those rewrite or drop the work commit the record names, so that it is no longer an
+ancestor of HEAD, and `progress.py --check` then fails on main.
 
-The work commit fails `progress.py --check` and `render.py --check` by design; when bisecting, skip those
-commits or test with `lake build`.
+A work commit that changes a file the record is measured from fails `progress.py --check`, and one that
+changes what a script writes fails that script's `--check` (`progress.py`, `roadmap_chart.py` or
+`render.py`), by design; when bisecting, skip those commits or test with `lake build`.
 
 ## A major milestone
 

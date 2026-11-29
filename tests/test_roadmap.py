@@ -241,14 +241,34 @@ class Roadmap(unittest.TestCase):
         te = roadmap_chart.elsewhere(d)
         section = PAGE.read_text(encoding="utf-8").split("### Tracked elsewhere", 1)[1].split("\n## ", 1)[0]
         self.assertIn("Their status, as kept when they moved: 2 done, 21 not started.", section)
-        self.assertIn("A Metamath export of the derivations, pm.mm, and its exporter are being built for this "
-                      "repository and are not yet merged; checking pm.mm with Metamath verifiers is tracked "
-                      "on the other board.", section)
+        self.assertIn("As of 2026-11-29 this repository has no Metamath export; one is being built on an "
+                      "unmerged branch (directly from the Lean derivations of ✱1–✱5; the rows below that "
+                      "build pm.mm from a finite core are the plan as it stood when the work moved), and "
+                      "checking it with Metamath verifiers is tracked on the other board.", section)
         for e in te["groups"]:
             self.assertIn(e["kept_here"], section)
             for lf in [lf for sg in e["group"]["subgroups"] for lf in sg["leaves"]]:
                 row = next(l for l in section.splitlines() if l.startswith(f"| {lf['name']} |"))
                 self.assertEqual(row.split(" | ")[1], lf["status"], lf["id"])
+
+    def test_metamath_export_sentence_follows_the_tree(self):
+        """The sentence that this repository has no Metamath export (`kept_here`, and docs/ROADMAP.md, which
+        is generated from it) is there exactly when metamath/pm.mm is not: the test passes with no pm.mm and
+        the sentence, or with pm.mm and no such sentence, so that the sentence cannot go stale unnoticed when
+        the branch that builds pm.mm merges."""
+        claim = "this repository has no Metamath export"
+        te = roadmap_chart.elsewhere(roadmap_chart.load()[0])
+        in_data = [e["anchor"] for e in te["groups"] if claim in e.get("kept_here", "")]
+        in_page = claim in PAGE.read_text(encoding="utf-8")
+        if (ROOT / "metamath" / "pm.mm").exists():
+            self.assertFalse(in_data or in_page,
+                             "metamath/pm.mm is in the repository, but data/roadmap.json "
+                             f"(tracked_elsewhere, kept_here) or docs/ROADMAP.md still says \"{claim}\": "
+                             "the sentence must be updated, and docs/ROADMAP.md regenerated")
+        else:
+            self.assertTrue(in_data and in_page,
+                            "metamath/pm.mm is not in the repository, so data/roadmap.json "
+                            f"(tracked_elsewhere, kept_here) and docs/ROADMAP.md must say \"{claim}\"")
 
     def test_no_field_that_nothing_reads(self):
         """The groups of this plan carry no "tagline", which nothing drew or listed (the moved group keeps its
