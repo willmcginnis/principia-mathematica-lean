@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="376" viewBox="0 0 880 376" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="396" viewBox="0 0 880 396" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 <title>Vol I over time</title>
-<desc>Vol I numbered assertions proved, and proved along PM&#x27;s lines, at each release: 2026-10-04: not measurable; 2026-10-08: not measurable; 2026-10-11: 326 proved, 228 along PM&#x27;s lines; 2026-10-12: 460 proved, 399 along PM&#x27;s lines; 2026-10-13: 604 proved, 543 along PM&#x27;s lines; 2026-10-14: 744 proved, 683 along PM&#x27;s lines; 2026-10-15: 744 proved, 694 along PM&#x27;s lines; 2026-10-16: 744 proved, 694 along PM&#x27;s lines; 2026-10-17: 744 proved, 694 along PM&#x27;s lines; 2026-10-18: 744 proved, 694 along PM&#x27;s lines; 2026-11-28: 744 proved, 694 along PM&#x27;s lines; 2026-11-29: 744 proved, 694 along PM&#x27;s lines.</desc>
-<rect x="0.0" y="0.0" width="880.0" height="376.0" rx="0" fill="#ffffff"/>
+<desc>Vol I numbered assertions proved, and proved along PM&#x27;s lines, at each release: 2026-10-04: not measurable; 2026-10-08: not measurable; 2026-10-11: 326 proved, 228 along PM&#x27;s lines; 2026-10-12: 460 proved, 399 along PM&#x27;s lines; 2026-10-13: 460 proved, 399 along PM&#x27;s lines; 2026-10-14: 744 proved, 683 along PM&#x27;s lines; 2026-10-15: 744 proved, 683 along PM&#x27;s lines; 2026-10-16: 744 proved, 694 along PM&#x27;s lines; 2026-10-17: 744 proved, 694 along PM&#x27;s lines; 2026-10-18: 744 proved, 694 along PM&#x27;s lines; 2026-11-28: 744 proved, 694 along PM&#x27;s lines; 2026-11-29: 744 proved, 694 along PM&#x27;s lines.</desc>
+<rect x="0.0" y="0.0" width="880.0" height="396.0" rx="0" fill="#ffffff"/>
 <text x="16.0" y="26.0" fill="#1f2328" font-size="15" font-weight="700" text-anchor="start">Vol I over time: assertions proved at each release</text>
 <text x="16.0" y="46.0" fill="#59636e" font-size="12" text-anchor="start">Measured from git at each dated release of CHANGELOG.md (docs/HISTORY.md says how each commit is chosen), out</text>
 <text x="16.0" y="62.0" fill="#59636e" font-size="12" text-anchor="start">of the 3,231 numbered assertions of Vol I. From data/progress_history.json; the same counts are in the table</text>
@@ -9,36 +9,36 @@
 <rect x="16.0" y="97.0" width="10.0" height="10.0" rx="2" fill="#008a17"/>
 <text x="32.0" y="106.0" fill="#59636e" font-size="12" text-anchor="start">proved along PM&#x27;s lines</text>
 <rect x="226.6" y="97.0" width="10.0" height="10.0" rx="2" fill="#00b894"/>
-<text x="242.6" y="106.0" fill="#59636e" font-size="12" text-anchor="start">proved, not recorded as along PM&#x27;s lines</text>
-<circle cx="572.8" cy="102.0" r="3.75" fill="#ffffff" stroke="#9c9c9c" stroke-width="1.5"/>
-<text x="583.8" y="106.0" fill="#59636e" font-size="12" text-anchor="start">release not measurable</text>
-<line x1="64" x2="730" y1="342.0" y2="342.0" stroke="#c2c2c2" stroke-width="1"/>
-<text x="56.0" y="346.0" fill="#59636e" font-size="11" text-anchor="end">0</text>
-<line x1="64" x2="730" y1="315.8" y2="315.8" stroke="#e7e7e7" stroke-width="1"/>
-<text x="56.0" y="319.8" fill="#59636e" font-size="11" text-anchor="end">100</text>
-<line x1="64" x2="730" y1="289.5" y2="289.5" stroke="#e7e7e7" stroke-width="1"/>
-<text x="56.0" y="293.5" fill="#59636e" font-size="11" text-anchor="end">200</text>
-<line x1="64" x2="730" y1="263.2" y2="263.2" stroke="#e7e7e7" stroke-width="1"/>
-<text x="56.0" y="267.2" fill="#59636e" font-size="11" text-anchor="end">300</text>
-<line x1="64" x2="730" y1="237.0" y2="237.0" stroke="#e7e7e7" stroke-width="1"/>
-<text x="56.0" y="241.0" fill="#59636e" font-size="11" text-anchor="end">400</text>
-<line x1="64" x2="730" y1="210.8" y2="210.8" stroke="#e7e7e7" stroke-width="1"/>
-<text x="56.0" y="214.8" fill="#59636e" font-size="11" text-anchor="end">500</text>
-<line x1="64" x2="730" y1="184.5" y2="184.5" stroke="#e7e7e7" stroke-width="1"/>
-<text x="56.0" y="188.5" fill="#59636e" font-size="11" text-anchor="end">600</text>
-<line x1="64" x2="730" y1="158.2" y2="158.2" stroke="#e7e7e7" stroke-width="1"/>
-<text x="56.0" y="162.2" fill="#59636e" font-size="11" text-anchor="end">700</text>
-<line x1="64" x2="730" y1="132.0" y2="132.0" stroke="#e7e7e7" stroke-width="1"/>
-<text x="56.0" y="136.0" fill="#59636e" font-size="11" text-anchor="end">800</text>
-<text x="64.0" y="360.0" fill="#59636e" font-size="11" text-anchor="middle">Oct 4</text>
-<text x="147.2" y="360.0" fill="#59636e" font-size="11" text-anchor="middle">Oct 11</text>
-<text x="206.7" y="360.0" fill="#59636e" font-size="11" text-anchor="middle">Oct 16</text>
-<text x="730.0" y="360.0" fill="#59636e" font-size="11" text-anchor="middle">Nov 29</text>
-<polygon points="147.2,256.4 159.1,256.4 159.1,221.2 171.0,221.2 171.0,183.4 182.9,183.4 182.9,146.7 194.8,146.7 194.8,146.7 206.7,146.7 206.7,146.7 218.6,146.7 218.6,146.7 230.5,146.7 230.5,146.7 718.1,146.7 718.1,146.7 730.0,146.7 730.0,146.7 734.0,146.7 734.0,342.0 147.2,342.0" fill="#00b894"/>
-<polygon points="147.2,282.1 159.1,282.1 159.1,237.3 171.0,237.3 171.0,199.5 182.9,199.5 182.9,162.7 194.8,162.7 194.8,159.8 206.7,159.8 206.7,159.8 218.6,159.8 218.6,159.8 230.5,159.8 230.5,159.8 718.1,159.8 718.1,159.8 730.0,159.8 730.0,159.8 734.0,159.8 734.0,342.0 147.2,342.0" fill="#008a17"/>
-<circle cx="64.0" cy="334.0" r="3.75" fill="#ffffff" stroke="#9c9c9c" stroke-width="1.5"/>
-<circle cx="111.6" cy="334.0" r="3.75" fill="#ffffff" stroke="#9c9c9c" stroke-width="1.5"/>
-<text x="740.0" y="150.7" fill="#1f2328" font-size="12" font-weight="700" text-anchor="start">744 proved</text>
-<text x="740.0" y="177.8" fill="#59636e" font-size="11" text-anchor="start">694 along</text>
-<text x="740.0" y="191.8" fill="#59636e" font-size="11" text-anchor="start">PM&#x27;s lines</text>
+<text x="242.6" y="106.0" fill="#59636e" font-size="12" text-anchor="start">proved, with no ledger record of following PM&#x27;s lines</text>
+<circle cx="21.0" cy="122.0" r="3.75" fill="#ffffff" stroke="#9c9c9c" stroke-width="1.5"/>
+<text x="32.0" y="126.0" fill="#59636e" font-size="12" text-anchor="start">release not measurable</text>
+<line x1="64" x2="730" y1="362.0" y2="362.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="56.0" y="366.0" fill="#59636e" font-size="11" text-anchor="end">0</text>
+<line x1="64" x2="730" y1="335.8" y2="335.8" stroke="#e7e7e7" stroke-width="1"/>
+<text x="56.0" y="339.8" fill="#59636e" font-size="11" text-anchor="end">100</text>
+<line x1="64" x2="730" y1="309.5" y2="309.5" stroke="#e7e7e7" stroke-width="1"/>
+<text x="56.0" y="313.5" fill="#59636e" font-size="11" text-anchor="end">200</text>
+<line x1="64" x2="730" y1="283.2" y2="283.2" stroke="#e7e7e7" stroke-width="1"/>
+<text x="56.0" y="287.2" fill="#59636e" font-size="11" text-anchor="end">300</text>
+<line x1="64" x2="730" y1="257.0" y2="257.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="56.0" y="261.0" fill="#59636e" font-size="11" text-anchor="end">400</text>
+<line x1="64" x2="730" y1="230.8" y2="230.8" stroke="#e7e7e7" stroke-width="1"/>
+<text x="56.0" y="234.8" fill="#59636e" font-size="11" text-anchor="end">500</text>
+<line x1="64" x2="730" y1="204.5" y2="204.5" stroke="#e7e7e7" stroke-width="1"/>
+<text x="56.0" y="208.5" fill="#59636e" font-size="11" text-anchor="end">600</text>
+<line x1="64" x2="730" y1="178.2" y2="178.2" stroke="#e7e7e7" stroke-width="1"/>
+<text x="56.0" y="182.2" fill="#59636e" font-size="11" text-anchor="end">700</text>
+<line x1="64" x2="730" y1="152.0" y2="152.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="56.0" y="156.0" fill="#59636e" font-size="11" text-anchor="end">800</text>
+<text x="64.0" y="380.0" fill="#59636e" font-size="11" text-anchor="middle">Oct 4</text>
+<text x="147.2" y="380.0" fill="#59636e" font-size="11" text-anchor="middle">Oct 11</text>
+<text x="206.7" y="380.0" fill="#59636e" font-size="11" text-anchor="middle">Oct 16</text>
+<text x="730.0" y="380.0" fill="#59636e" font-size="11" text-anchor="middle">Nov 29</text>
+<polygon points="147.2,276.4 159.1,276.4 159.1,241.2 171.0,241.2 171.0,241.2 182.9,241.2 182.9,166.7 194.8,166.7 194.8,166.7 206.7,166.7 206.7,166.7 218.6,166.7 218.6,166.7 230.5,166.7 230.5,166.7 718.1,166.7 718.1,166.7 730.0,166.7 730.0,166.7 734.0,166.7 734.0,362.0 147.2,362.0" fill="#00b894"/>
+<polygon points="147.2,302.1 159.1,302.1 159.1,257.3 171.0,257.3 171.0,257.3 182.9,257.3 182.9,182.7 194.8,182.7 194.8,182.7 206.7,182.7 206.7,179.8 218.6,179.8 218.6,179.8 230.5,179.8 230.5,179.8 718.1,179.8 718.1,179.8 730.0,179.8 730.0,179.8 734.0,179.8 734.0,362.0 147.2,362.0" fill="#008a17"/>
+<circle cx="64.0" cy="354.0" r="3.75" fill="#ffffff" stroke="#9c9c9c" stroke-width="1.5"/>
+<circle cx="111.6" cy="354.0" r="3.75" fill="#ffffff" stroke="#9c9c9c" stroke-width="1.5"/>
+<text x="740.0" y="170.7" fill="#1f2328" font-size="12" font-weight="700" text-anchor="start">744 proved</text>
+<text x="740.0" y="197.8" fill="#59636e" font-size="11" text-anchor="start">694 along</text>
+<text x="740.0" y="211.8" fill="#59636e" font-size="11" text-anchor="start">PM&#x27;s lines</text>
 </svg>

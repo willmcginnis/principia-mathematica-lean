@@ -1,11 +1,11 @@
 {
  "meta": {
   "what": "Vol I's progress at each dated release of CHANGELOG.md, measured from git by scripts/progress.py (docs/HISTORY.md). No number is entered by hand.",
-  "through_commit": "388dd464a5b4a337ee246cb871d9e6c42e1cab16",
-  "measured_by": "scripts/progress.py 1.1.0, with the totals of data/vol1_items.json",
+  "through_commit": "3f80dbbaa9e5b51878088bd0b931eb495170d2fe",
+  "measured_by": "scripts/progress.py 1.2.0, with the totals of data/vol1_items.json at the commit the history runs through",
   "rules": {
-   "newest entry": "the last commit of the first-parent line whose CHANGELOG.md has this release as its newest entry",
-   "commit date": "for a release older than the first commit with a CHANGELOG.md: the last commit of the first-parent line whose commit date, as git records it, in UTC, is on or before the release's date"
+   "newest entry": "the last commit of the first-parent line whose CHANGELOG.md has this release as its newest entry and whose commit date, as git records it, in UTC, is on or before the release's date, so that no work committed after the release's day is counted for it; a heading since corrected (its date or its version) stands for the release now at its place, counted from the oldest. If no commit qualifies, the release is not measurable",
+   "commit date": "for a release older than the first commit with a CHANGELOG.md, which no commit has as its newest entry: the last commit of the first-parent line whose commit date, as git records it, in UTC, is on or before the release's date"
   }
  },
  "points": [
@@ -16,7 +16,7 @@
    "commit": "7f51c0d5cf192c27f77c9d798be347bb16b4fc30",
    "commit_date": "2026-10-04",
    "measured": false,
-   "reason": "a record in the commit's files has no field 'fidelity', which the measurement reads"
+   "reason": "a record of data/replay2_ledger.json has no field 'fidelity', which the measurement reads"
   },
   {
    "date": "2026-10-08",
@@ -71,8 +71,8 @@
    "date": "2026-10-12",
    "version": null,
    "rule": "newest entry",
-   "commit": "b00156d49d00e57f27c564199d9020e7e1303825",
-   "commit_date": "2026-10-13",
+   "commit": "6500a5af605f6ac6204ebe5894ba70f8e9b4a338",
+   "commit_date": "2026-10-12",
    "measured": true,
    "vol1": {
     "assertions": 3231,
@@ -111,14 +111,14 @@
    "date": "2026-10-13",
    "version": null,
    "rule": "newest entry",
-   "commit": "04b48b409dfd8dcfd900f4264331f00cf6c79d7a",
-   "commit_date": "2026-10-14",
+   "commit": "672f6ab8f397bd6a7b4a8005c61051296df797cb",
+   "commit_date": "2026-10-13",
    "measured": true,
    "vol1": {
     "assertions": 3231,
-    "stated": 608,
-    "proved": 604,
-    "followed": 543
+    "stated": 464,
+    "proved": 460,
+    "followed": 399
    },
    "by_range": {
     "✱1–✱5": {
@@ -135,9 +135,9 @@
     },
     "✱20–✱56": {
      "assertions": 1367,
-     "stated": 243,
-     "proved": 243,
-     "followed": 243
+     "stated": 99,
+     "proved": 99,
+     "followed": 99
     },
     "✱60–✱97": {
      "assertions": 1477,
@@ -151,8 +151,8 @@
    "date": "2026-10-14",
    "version": null,
    "rule": "newest entry",
-   "commit": "1ea48aba01aa1be0221c6b032f1c904f48e18b70",
-   "commit_date": "2026-10-15",
+   "commit": "10fb7d06604609613ca200a37a617c74e7b807a6",
+   "commit_date": "2026-10-14",
    "measured": true,
    "vol1": {
     "assertions": 3231,
@@ -191,21 +191,21 @@
    "date": "2026-10-15",
    "version": null,
    "rule": "newest entry",
-   "commit": "5595a670ea9780b188c165d6ced58a2b503c88c3",
-   "commit_date": "2026-10-16",
+   "commit": "0ec7fd736ce0626f8f642819ef955ecf12160f03",
+   "commit_date": "2026-10-15",
    "measured": true,
    "vol1": {
     "assertions": 3231,
     "stated": 748,
     "proved": 744,
-    "followed": 694
+    "followed": 683
    },
    "by_range": {
     "✱1–✱5": {
      "assertions": 188,
      "stated": 188,
      "proved": 188,
-     "followed": 188
+     "followed": 177
     },
     "✱9–✱14": {
      "assertions": 199,
@@ -231,8 +231,8 @@
    "date": "2026-10-16",
    "version": null,
    "rule": "newest entry",
-   "commit": "585323d419dcf61765d2c65b2e0cc6549eface22",
-   "commit_date": "2026-10-17",
+   "commit": "d9c53bb5196bf1d102b9db8615627740d9bf5496",
+   "commit_date": "2026-10-16",
    "measured": true,
    "vol1": {
     "assertions": 3231,
@@ -271,8 +271,8 @@
    "date": "2026-10-17",
    "version": null,
    "rule": "newest entry",
-   "commit": "7b0f0ff28874bc5c280865e51a5080f396771fca",
-   "commit_date": "2026-10-18",
+   "commit": "9953b681204bd4abb4f1ccc207b1e183d87a8ed7",
+   "commit_date": "2026-10-17",
    "measured": true,
    "vol1": {
     "assertions": 3231,
@@ -351,8 +351,8 @@
    "date": "2026-11-28",
    "version": null,
    "rule": "newest entry",
-   "commit": "e17bcd9cb88c29eef4187b3264436dd5bc0dddb3",
-   "commit_date": "2026-11-29",
+   "commit": "63a1f8a49e1a94fdce35d267b2a5d8cfd822461b",
+   "commit_date": "2026-11-28",
    "measured": true,
    "vol1": {
     "assertions": 3231,
@@ -391,7 +391,7 @@
    "date": "2026-11-29",
    "version": "1.0.0",
    "rule": "newest entry",
-   "commit": "388dd464a5b4a337ee246cb871d9e6c42e1cab16",
+   "commit": "3f80dbbaa9e5b51878088bd0b931eb495170d2fe",
    "commit_date": "2026-11-29",
    "measured": true,
    "vol1": {

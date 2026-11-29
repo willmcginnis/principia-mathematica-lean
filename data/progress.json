@@ -1,9 +1,9 @@
 {
  "meta": {
   "what": "Progress of the formalization at one commit, measured by scripts/progress.py from the files committed there (docs/PROGRESS.md). Every number is computed; none is entered by hand.",
-  "commit": "388dd464a5b4a337ee246cb871d9e6c42e1cab16",
+  "commit": "3f80dbbaa9e5b51878088bd0b931eb495170d2fe",
   "commit_date": "2026-11-29",
-  "measured_by": "scripts/progress.py 1.1.0",
+  "measured_by": "scripts/progress.py 1.2.0",
   "totals_from": [
    "data/vol1_items.json",
    "data/vol2_labels.json"
@@ -111,7 +111,8 @@
  "vol3": {
   "total": null,
   "stated": 0,
-  "proved": 0
+  "proved": 0,
+  "followed": 0
  },
  "restated_primitives": [
   "*9.2",
@@ -554,6 +555,8 @@
     "not_derived": [
      "*9.31"
     ],
+    "derived_dem": 11,
+    "derived_hint": 16,
     "as_printed": true
    },
    {
@@ -561,6 +564,8 @@
     "name": "as printed + ✱8·13 (working, default)",
     "derived": 28,
     "not_derived": [],
+    "derived_dem": 12,
+    "derived_hint": 16,
     "as_printed": false
    },
    {
@@ -568,6 +573,8 @@
     "name": "Landini's ✱9+ (published variant, cross-check)",
     "derived": 28,
     "not_derived": [],
+    "derived_dem": 12,
+    "derived_hint": 16,
     "as_printed": false
    },
    {
@@ -575,6 +582,8 @@
     "name": "alternative convention (cross-check)",
     "derived": 28,
     "not_derived": [],
+    "derived_dem": 12,
+    "derived_hint": 16,
     "as_printed": false
    }
   ]

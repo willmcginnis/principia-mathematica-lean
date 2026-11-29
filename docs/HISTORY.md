@@ -46,22 +46,27 @@ here is measured from git by `scripts/progress.py` and written to
 <!-- generated:chart-history:end -->
 
 <!-- generated:history-table:start -->
-| Release | Commit | Commit chosen by | Vol I: stated / proved / along PM's lines | Proved by range (✱1–✱5; ✱9–✱14; ✱20–✱56; ✱60–✱97) |
+| Release | Commit, and its date (UTC) | Commit chosen by | Vol I: stated / proved / along PM's lines | Proved by range (✱1–✱5; ✱9–✱14; ✱20–✱56; ✱60–✱97) |
 |---|---|---|---|---|
-| 1.0.0 (2026-11-29) | `388dd46` | newest entry | 748 / 744 / 694 | 188; 173; 383; 0 |
-| 2026-11-28 | `e17bcd9` | newest entry | 748 / 744 / 694 | 188; 173; 383; 0 |
-| 2026-10-18 | `d8ae7df` | newest entry | 748 / 744 / 694 | 188; 173; 383; 0 |
-| 2026-10-17 | `7b0f0ff` | newest entry | 748 / 744 / 694 | 188; 173; 383; 0 |
-| 2026-10-16 | `585323d` | newest entry | 748 / 744 / 694 | 188; 173; 383; 0 |
-| 2026-10-15 | `5595a67` | newest entry | 748 / 744 / 694 | 188; 173; 383; 0 |
-| 2026-10-14 | `1ea48ab` | newest entry | 748 / 744 / 683 | 188; 173; 383; 0 |
-| 2026-10-13 | `04b48b4` | newest entry | 608 / 604 / 543 | 188; 173; 243; 0 |
-| 2026-10-12 | `b00156d` | newest entry | 464 / 460 / 399 | 188; 173; 99; 0 |
-| 2026-10-11 | `ac3fcf7` | commit date | 330 / 326 / 228 | 188; 133; 5; 0 |
-| 2026-10-08 | `3d20959` | commit date | not measurable: the commit has no file PM/Star10.lean, which the measurement reads | — |
-| 2026-10-04 | `7f51c0d` | commit date | not measurable: a record in the commit's files has no field 'fidelity', which the measurement reads | — |
+| 1.0.0 (2026-11-29) | `3f80dbb`, 2026-11-29 | newest entry | 748 / 744 / 694 | 188; 173; 383; 0 |
+| 2026-11-28 | `63a1f8a`, 2026-11-28 | newest entry | 748 / 744 / 694 | 188; 173; 383; 0 |
+| 2026-10-18 | `d8ae7df`, 2026-10-18 | newest entry | 748 / 744 / 694 | 188; 173; 383; 0 |
+| 2026-10-17 | `9953b68`, 2026-10-17 | newest entry | 748 / 744 / 694 | 188; 173; 383; 0 |
+| 2026-10-16 | `d9c53bb`, 2026-10-16 | newest entry | 748 / 744 / 694 | 188; 173; 383; 0 |
+| 2026-10-15 | `0ec7fd7`, 2026-10-15 | newest entry | 748 / 744 / 683 | 188; 173; 383; 0 |
+| 2026-10-14 | `10fb7d0`, 2026-10-14 | newest entry | 748 / 744 / 683 | 188; 173; 383; 0 |
+| 2026-10-13 | `672f6ab`, 2026-10-13 | newest entry | 464 / 460 / 399 | 188; 173; 99; 0 |
+| 2026-10-12 | `6500a5a`, 2026-10-12 | newest entry | 464 / 460 / 399 | 188; 173; 99; 0 |
+| 2026-10-11 | `ac3fcf7`, 2026-10-11 | commit date | 330 / 326 / 228 | 188; 133; 5; 0 |
+| 2026-10-08 | `3d20959`, 2026-10-08 | commit date | not measurable: the commit has no file PM/Star10.lean, which the measurement reads | — |
+| 2026-10-04 | `7f51c0d`, 2026-10-04 | commit date | not measurable: a record of data/replay2_ledger.json has no field 'fidelity', which the measurement reads | — |
 
-10 of the 12 releases measured; the history runs through commit `388dd46`.
+10 of the 12 releases measured; the history runs through commit `3f80dbb`.
+
+The commit of each release is chosen by one of these rules, as `scripts/progress.py` states them in `data/progress_history.json`:
+
+- **newest entry**: the last commit of the first-parent line whose CHANGELOG.md has this release as its newest entry and whose commit date, as git records it, in UTC, is on or before the release's date, so that no work committed after the release's day is counted for it; a heading since corrected (its date or its version) stands for the release now at its place, counted from the oldest. If no commit qualifies, the release is not measurable.
+- **commit date**: for a release older than the first commit with a CHANGELOG.md, which no commit has as its newest entry: the last commit of the first-parent line whose commit date, as git records it, in UTC, is on or before the release's date.
 
 <sub>Generated from `data/progress_history.json` by `scripts/render.py`.</sub>
 <!-- generated:history-table:end -->

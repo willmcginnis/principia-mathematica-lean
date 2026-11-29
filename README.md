@@ -34,7 +34,7 @@ claim of p. 142 that ✱1·2–✱1·6 hold for every ✱9 proposition (`Rep`); 
 reading: [docs/STAR9_FOUNDATION.md](docs/STAR9_FOUNDATION.md).
 
 <!-- generated:star9-own-method:start -->
-**✱9 by its own method** (`PM/Found9/`, not counted in the progress figures): of its 28 numbered assertions (✱9·2–✱9·521), 27 are derived under the definitions as printed (reading A), along PM's Dem. lines where it prints a demonstration and our reconstructions of its hints elsewhere, with ✱9·31 not derived, and all 28 under each of the three repaired readings (C, L and B); what each reading derives, how, and with what qualifications: [docs/STAR9_READINGS.md](docs/STAR9_READINGS.md).
+**✱9 by its own method** (`PM/Found9/`, not counted in the progress figures): under reading A, which uses the printed definitions and takes the left quantifier first where ✱9 gives no order, this repository derives 27 of the 28 numbered assertions (✱9·2–✱9·521). Of those, 11 follow printed demonstrations and 16 reconstruct hints. A derivation of ✱9·31 under A remains open. Readings C, L and B each derive all 28. What each reading derives, how, and with what qualifications: [docs/STAR9_READINGS.md](docs/STAR9_READINGS.md).
 
 <sub>Generated from `data/progress.json` by `scripts/render.py`.</sub>
 <!-- generated:star9-own-method:end -->
@@ -86,7 +86,7 @@ only at a major milestone ([docs/MAINTAINING.md](docs/MAINTAINING.md)).
 <!-- generated:chart-volumes:start -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/charts/volumes-dark.svg">
-  <img alt="Bar chart: for Vol I, each range of Vol I and Vol II, the numbered assertions proved along PM&#x27;s lines, proved otherwise, stated only and not stated. The counts are in the tables of docs/PROGRESS.md." src="docs/charts/volumes-light.svg" width="880">
+  <img alt="Bar chart: for Vol I and each of its ranges, the numbered assertions proved along PM&#x27;s lines, proved with no ledger record of following PM&#x27;s lines, stated only and not stated. Vol II, whose assertion total is unknown, is given as its count of numbered labels, definitions included. The counts are in the tables of docs/PROGRESS.md." src="docs/charts/volumes-light.svg" width="880">
 </picture>
 <!-- generated:chart-volumes:end -->
 
