@@ -27,9 +27,10 @@ import PM.Found9.Syntax
 
   Readings. `Thm9 S R` is ✱9's method under the reading `R` (PM/Found9/Syntax.lean): `R.imp`, `R.or`,
   `R.iff` are ✱1·01, ∨ and ✱4·01 under its definitions: as printed (A, and C, the default), ✱9+ (L) or
-  the alternative convention (B). A proof stated for every `R` holds under each; where PM justifies a
-  line by definitions alone, such a proof takes the step by `by_defs`, which checks it under the
-  definitions as printed (A and C), of ✱9+ (L) and of B.
+  the alternative convention (B). A proof stated for every `R` holds under each; where a line is
+  justified by definitions alone (in PM's Dem. or in our reconstruction of a hint), such a proof takes
+  the step by `by_defs`, which checks it under the definitions as printed (A and C), of ✱9+ (L) and
+  of B.
 
   The rule of reading C, admitted when `R.rule = .exch`:
   - ✱8·13 carried over (`exch`; docs/REPAIRS.md, R1): Russell's rule of the second edition (1925,
@@ -106,7 +107,7 @@ inductive Thm9 {V : Ty → Type} (S : Sys V) (R : Reading) : PF V → Prop where
   | prenexSwitch (_ : R.rule = .prenex) {t : PE V} {X Y : PF V} :
       Prenex t X → Prenex t Y → Thm9 S R X → Thm9 S R Y
 
-/-- A step that PM justifies by definitions alone ("[(4).(✱9·06)]"): the proposition is the same as
+/-- A step justified by definitions alone ("[(4).(✱9·06)]"): the proposition is the same as
     the line before. In a proof stated for every reading `R`, this term checks the step under each
     of the three definitions of ∨ (the proof splits on `R.defs` and accepts the line before, unchanged,
     in each case; A and C share theirs); nothing else lets a generic proof use ✱9·03–✱9·08, since

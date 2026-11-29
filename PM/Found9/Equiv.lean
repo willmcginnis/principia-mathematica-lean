@@ -15,7 +15,8 @@ import PM.Models.Finite
     exchange of quantifiers; with either, ✱9's method does not assert
     (x) : (∃y) . R(x, y) : ⊃ : (∃y) : (x) . R(x, y).
   - `switch_wide_unsound`: the side condition of Landini's Switch, and of ✱8·13 (the same `Sep`),
-    needs our restriction on the quantifiers of A. Read as Landini's words allow, with
+    needs our restriction on the quantifiers of A. Read as the sentence of Switch quoted from Landini's
+    p. 64 allows (whether the rest of his paper restricts A is not yet checked), with
     A = (z) . R(x, z) ∨ ∼R(y, z), whose ∨ has every free x on one side and every free y on the other,
     Switch would take a theorem to a proposition false where R is identity on two individuals; so
     `Sep` does not hold for that A. Russell's wording ("all occurrences of x are separated from all
@@ -92,9 +93,10 @@ theorem switch_not_general (S : Sys eqModel.den) :
         (.ex fun y => .all fun x => .el (.atom "R" [x, y]))) :=
   fun h => by have := thm9_sound eqModel ⟨true⟩ h; cases this
 
-/-- Landini's side condition on (x)(∃y)A as his words read, without a restriction on the quantifiers of
-    A: A is quantifiers over a matrix whose ∨ has every free x on one side and every free y on the
-    other; the variables of those quantifiers may occur on both sides. -/
+/-- Landini's side condition on (x)(∃y)A as the sentence quoted from his p. 64 reads, without a
+    restriction on the quantifiers of A: A is quantifiers over a matrix whose ∨ has every free x on
+    one side and every free y on the other; the variables of those quantifiers may occur on both
+    sides. -/
 inductive SepWide {V : Ty → Type} {τ σ : Ty} : (V τ → V σ → PF V) → Prop where
   | el (a : V τ → EF V) (b : V σ → EF V) : SepWide fun x y => .el (.or (a x) (b y))
   | all {ρ : Ty} {Z : V ρ → V τ → V σ → PF V} : (∀ z, SepWide (Z z)) →
@@ -105,9 +107,10 @@ inductive SepWide {V : Ty → Type} {τ σ : Ty} : (V τ → V σ → PF V) → 
 /-- **Switch needs the restriction of `Sep`.** For A = (z) . R(x, z) ∨ ∼R(y, z) the ∨ has every free x
     on its left and every free y on its right (`SepWide`), and (x) : (∃y) : (z) . A is a theorem of ✱9
     under every reading (take y to be x; ✱2·11). But (∃y) : (x) : (z) . A is false where R is identity
-    on two individuals (take z to be y and x the other). So Switch read with Landini's words alone is
-    unsound, and `Sep`, which asks each quantifier of A to bind a variable of one side only, does not
-    hold for this A (else L, which is sound, would assert it). -/
+    on two individuals (take z to be y and x the other). So Switch read with the sentence quoted from
+    Landini's p. 64 alone is unsound (whether the rest of his paper restricts A is not yet checked),
+    and `Sep`, which asks each quantifier of A to bind a variable of one side only, does not hold for
+    this A (else L, which is sound, would assert it). -/
 theorem switch_wide_unsound (S : Sys eqModel.den) :
     ∃ Z : eqModel.den .ind → eqModel.den .ind → PF eqModel.den,
       SepWide Z ∧ (∀ R : Reading, Thm9 S R (.all fun x => .ex fun y => Z x y)) ∧

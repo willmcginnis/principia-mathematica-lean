@@ -49,7 +49,7 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   printed; C, as printed + ✱8·13, the printed definitions with Russell's rule ✱8·13 of the second
   edition carried over, the working reading and the default; L, Landini's ✱9+ with his rule Switch, a
   published variant and cross-check; B, the alternative convention, a cross-check (`System.lean`,
-  `Switch.lean`, `Exch.lean`; [REPAIRS.md](REPAIRS.md)); ✱9·2–✱9·52 along PM's lines (its Dem. lines
+  `Switch.lean`, `Exch.lean`; [REPAIRS.md](REPAIRS.md)); ✱9·2–✱9·521 along PM's lines (its Dem. lines
   for 12 of the 28, our reconstructions of its hints for 16), for every reading except ✱9·31, which
   is proved in C (with ✱8·13), in L (with Switch) and under B and open under A, and
   ✱10·01, ✱10·1, ✱10·11, ✱10·12 in ✱9 (`Base.lean`, `Star9.lean`); p. 142 for one apparent variable per

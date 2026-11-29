@@ -1,6 +1,8 @@
 """✱9 under its four readings: docs/STAR9_READINGS.md is up to date, its numbers are pinned, every
-step PM justifies by definitions is checked under the working reading C except the one that C takes by
-✱8·13, and where C uses ✱8·13 and L uses Switch is pinned.
+line of the proofs that cites a definition is checked under the working reading C except the one that
+C takes by ✱8·13, and where C uses ✱8·13 and L uses Switch is pinned. The counts of what PM prints
+(12 Dem., 16 hints, 8 proofs with propositions PM does not cite; 48 lines citing a definition, 27 of
+them PM's) are pinned against the ledger and the proofs, and against the docs that copy them by hand.
 
 An external review found that ✱9's disjunction did not follow ✱9·07·08 as printed; with the printed
 definitions, the step (3)–(4) of PM's proof of ✱9·31, cited as definitional, is not a definitional
@@ -12,6 +14,7 @@ cross-check. These tests pin the results of each reading, so that a change of a 
 that moves them fails until the docs say so.
 """
 import importlib.util
+import json
 import os
 import re
 import sys
@@ -25,6 +28,7 @@ star9_readings = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(star9_readings)
 
 DOC = ROOT / "docs" / "STAR9_READINGS.md"
+LEDGER = ROOT / "data" / "star9f_ledger.json"
 
 # The summary of docs/STAR9_READINGS.md: row label prefix -> cells for A, C, L, B.
 PINNED = {
@@ -41,8 +45,22 @@ PINNED = {
 # The column heads, in this order.
 HEADS = ["A, as printed", "C, as printed + ✱8·13 (working, default)",
          "L, Landini's ✱9+ (published variant, cross-check)", "B, alternative convention (cross-check)"]
-# The steps PM justifies by definitions that are definitional rewrites under one reading only.
+# The lines citing a definition that are definitional rewrites under one reading only.
 ONE_READING_STEPS = [("f9_31", "[(3).(✱9·03·02)] (4)", "only:B")]
+# What PM prints for the 28 numbered propositions (data/star9f_ledger.json, `pm_text`), and the lines of
+# PM/Found9/Star9.lean that cite a definition, by what PM prints for the proposition they prove.
+COUNTS = {"numbered": 28, "dem": 12, "hint": 16, "dem_under_A": 11, "hint_under_A": 16,
+          "lines": 48, "lines_dem": 27, "lines_hint": 20, "lines_none": 1, "rewrites": 47}
+EXTRA_USED = ["*9.3", "*9.33", "*9.5", "*9.501", "*9.51", "*9.511", "*9.52", "*9.521"]
+NOT_UNDER_A = ["*9.31"]
+# Files that copy these counts by hand; each must state them at least once in a checked form.
+HAND_COPIED = ["README.md", "docs/ARCHITECTURE.md", "docs/REPAIRS.md", "docs/STAR9_FOUNDATION.md",
+               "docs/ROADMAP.md", "data/roadmap.json"]
+# The checked forms: "its Dem. lines for 12 [of the 28], our reconstructions of its hints for 16" and
+# "(27 in PM's printed demonstrations, 20 in our reconstructions of hints, 1 in [our proof of] ✱10·01)".
+DEM_HINT = re.compile(r"Dem\. lines for (\d+)(?: of the (\d+))?, our reconstructions of its hints for (\d+)")
+LINES = re.compile(r"\((\d+) in PM's printed demonstrations, (\d+) in our reconstructions of hints, (\d+) "
+                   r"in (?:our proof of )?✱10·01\)")
 # Where C uses ✱8·13 and L uses Switch (section "Where the exchange rule is used").
 RULES = [
     r"- C, ✱8·13: 1\. ✱9·31, step \(3\)–\(4\), in `f9_31_russell` \(1 occurrence, 1 of \(x\)\(∃y\)\)\.",
@@ -83,8 +101,8 @@ class Star9Readings(unittest.TestCase):
                 self.assertEqual(rows[hits[0]][:4], cells)
 
     def test_by_defs_steps_exact_under_working_reading(self):
-        """Every line of ✱9's proofs that PM justifies by definitions (✱1·01, ✱9·01–✱9·08) is checked
-        by Lean as a definitional rewrite under the working reading C, with `by_defs` in a proof for
+        """Every line of PM/Found9/Star9.lean that cites a definition (✱1·01, ✱9·01–✱9·08), in PM's
+        Dem. lines or in our reconstruction of a hint, is checked by Lean as a definitional rewrite under the working reading C, with `by_defs` in a proof for
         every reading (checked under the definitions as printed, which A and C share, and those of L
         and B), except the step (3)–(4) of ✱9·31, which is a definitional rewrite under B only and
         which C takes by ✱8·13."""
@@ -114,6 +132,72 @@ class Star9Readings(unittest.TestCase):
         for pattern in RULES:
             with self.subTest(pattern=pattern):
                 self.assertRegex(text, pattern)
+
+
+def counts():
+    """COUNTS recomputed from the ledger and from PM/Found9/Star9.lean (no Lean run needed)."""
+    led = {r["id"]: r for r in json.loads(LEDGER.read_text(encoding="utf-8"))}
+    numbered = [i for i, r in led.items() if i.startswith("*9.") and r["category"] == "assertion"]
+    dem = [i for i in numbered if led[i]["pm_text"] == "dem"]
+    hint = [i for i in numbered if led[i]["pm_text"] == "hint"]
+    steps = star9_readings.definitional_steps()
+    by = lambda k: sum(led[star9_readings.prop_of(s[0])]["pm_text"] == k for s in steps)
+    return {"numbered": len(numbered), "dem": len(dem), "hint": len(hint),
+            "dem_under_A": len([i for i in dem if i not in NOT_UNDER_A]),
+            "hint_under_A": len([i for i in hint if i not in NOT_UNDER_A]),
+            "lines": len(steps), "lines_dem": by("dem"), "lines_hint": by("hint"), "lines_none": by("none"),
+            "rewrites": sum(s[3] == "ACLB" for s in steps)}, \
+        [i for i in numbered if led[i]["extra_used"]]
+
+
+class Star9Counts(unittest.TestCase):
+    """The counts of what PM prints and of the lines citing a definition cannot drift silently."""
+
+    def test_counts_from_ledger_and_proofs(self):
+        got, extra = counts()
+        self.assertEqual(got, COUNTS)
+        self.assertEqual(extra, EXTRA_USED)
+
+    def test_page_states_the_counts(self):
+        text = " ".join(DOC.read_text(encoding="utf-8").split())
+        c = COUNTS
+        for phrase in (
+            f"PM prints a demonstration for {c['dem']} of the {c['numbered']} numbered propositions",
+            f"only a hint for the other {c['hint']}",
+            f"Of the {c['dem_under_A'] + c['hint_under_A']} derived under A, {c['dem_under_A']} follow a "
+            f"printed demonstration and {c['hint_under_A']} a reconstructed hint",
+            f"{len(EXTRA_USED)} of the {c['numbered']} proofs, under every reading, also use a proposition",
+            f"Of the {c['lines']} lines of the proofs that cite a definition ({c['lines_dem']} in PM's printed "
+            f"demonstrations, {c['lines_hint']} in our reconstructions of hints, {c['lines_none']} in our "
+            f"proof of ✱10·01), {c['rewrites']} are definitional rewrites",
+            f"its Dem. lines for {c['dem']}, our reconstructions of its hints for {c['hint']}",
+            f"With his definitions the {c['dem_under_A'] + c['hint_under_A']} propositions derived under A "
+            "are the same propositions, derived without Switch",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, text)
+
+    def test_hand_copied_counts(self):
+        """Every hand-copied statement of the counts, in a checked form, equals COUNTS; each file in
+        HAND_COPIED has at least one."""
+        c = COUNTS
+        for name in HAND_COPIED:
+            text = " ".join((ROOT / name).read_text(encoding="utf-8").split())
+            hits = 0
+            for m in DEM_HINT.finditer(text):
+                hits += 1
+                with self.subTest(file=name, found=m.group(0)):
+                    self.assertEqual(int(m.group(1)), c["dem"])
+                    self.assertEqual(int(m.group(3)), c["hint"])
+                    if m.group(2):
+                        self.assertEqual(int(m.group(2)), c["numbered"])
+            for m in LINES.finditer(text):
+                hits += 1
+                with self.subTest(file=name, found=m.group(0)):
+                    self.assertEqual([int(g) for g in m.groups()],
+                                     [c["lines_dem"], c["lines_hint"], c["lines_none"]])
+            with self.subTest(file=name):
+                self.assertGreater(hits, 0, f"{name} states none of the counts in a checked form")
 
 
 if __name__ == "__main__":

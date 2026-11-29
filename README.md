@@ -25,8 +25,10 @@ only definitions; Landini found this flaw and published a repair (*History and P
 p. 636, page image): "If all occurrences of x are separated from all occurrences of y by a certain
 stroke, we can change the order of x and y in the prefix ... and vice versa." So ✱9 is formalized
 under four readings, each registered as a repair or kept as printed ([docs/REPAIRS.md](docs/REPAIRS.md)):
-- A, as printed, kept and marked: 27 of the 28 numbered propositions, ✱9·31 open. This rests on one
-  choice of ours that ✱9 leaves open, the order of two quantifiers of the same kind (R2);
+- A, as printed, kept and marked: 27 of the 28 numbered propositions, ✱9·31 open. ✱9 prints no
+  definition for two quantifiers of the same kind, which ✱9·3 and ✱9·31 need; A takes the left
+  side's first (R2), the order of PM's own last lines of ✱9·3 and ✱9·31 and of ✱8's rule. With
+  Landini's ✱9·yy and ✱9·zz instead, the same 27 propositions are derived, without Switch;
 - C, as printed + ✱8·13 (working, default): the printed definitions and Russell's ✱8·13 carried
   over to ✱9: all 28. ✱8·13 takes one step of PM's proofs, the step of ✱9·31;
 - L, Landini's ✱9+ (a published variant, cross-check): the printed definitions with two for
@@ -39,7 +41,8 @@ In every reading, 8 of the 28 proofs also use a proposition that PM does not cit
 lines of the proofs that cite a definition (27 in PM's printed demonstrations, 20 in our
 reconstructions of hints, 1 in our proof of ✱10·01), 47 are definitional rewrites under every
 reading's definitions; under the definitions as printed the remaining one, ✱9·31 from line (3) to
-line (4), is not: the step Landini identified, which ✱8·13 takes in C
+line (4), one of PM's printed lines, is not: the second of the two misapplications of ✱9·03 that
+Landini identified, his 4→5, which ✱8·13 takes in C
 ([docs/STAR9_READINGS.md](docs/STAR9_READINGS.md)).
 
 The theorem `star9_iff_star10` states that ✱9's method and ✱10's agree. Every ✱9 theorem is a ✱10

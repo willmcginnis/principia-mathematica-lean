@@ -11,10 +11,10 @@ sources:
   theorems under which readings each ✱9 proposition is derived, prints the combinations of p. 142 that
   each reading leaves open (PM/Found9/Simul.lean), and measures where C's proofs use ✱8·13 and L's use
   Switch;
-- PM/Found9/Star9.lean, whose lines PM justifies by definitions ("[(4).(✱9·06)]") are listed with how
-  Lean checks them: `by_defs` in a proof for every reading checks the step under the definitions as
-  printed (A and C), those of ✱9+ (L) and of B; a plain step in a proof stated for one reading is
-  checked under that reading only;
+- PM/Found9/Star9.lean, whose lines that cite a definition ("[(4).(✱9·06)]", in PM's Dem. lines or in
+  our reconstruction of a hint) are listed with how Lean checks them: `by_defs` in a proof for every
+  reading checks the step under the definitions as printed (A and C), those of ✱9+ (L) and of B; a
+  plain step in a proof stated for one reading is checked under that reading only;
 - data/star9f_ledger.json, for what PM prints to follow (`pm_text`: a Dem., a hint or nothing) and for
   the propositions a proof uses that PM does not cite (`extra_used`).
 
@@ -143,6 +143,14 @@ def render():
     assert sum(by_text.values()) == len(steps), by_text
     assert [prop_of(s[0]) for s in steps if led[prop_of(s[0])]["pm_text"] == "none"] == ["*10.01"]
     disagree = [s for s in steps if s[3].startswith("only:")]
+    assert [led[prop_of(s[0])]["pm_text"] for s in disagree] == ["dem"], disagree  # one of PM's own lines
+    # Under L's definitions (✱9·yy, ✱9·zz in place of R2's order), the propositions derived under A are
+    # the same propositions, and L's proofs of them use no Switch (table (b)).
+    l_use = {u["id"]: u for u in uses["L"]}
+    a_ids = dem_a + hint_a
+    same_l = [i for i in a_ids if l_use[i]["sameAsA"] and l_use[i]["closure"] == 0]
+    assert same_l == a_ids, sorted(set(a_ids) - set(same_l))
+    diff142 = [c for c in combos if not c["sameAsA"]]
     stars = lambda ids: ", ".join(star(i) for i in ids)
     out = []
     w = out.append
@@ -174,11 +182,15 @@ def render():
     w("")
     for para in (
         "What the first row of the table counts, with three qualifications (data/star9f_ledger.json; "
-        "section \"Steps PM justifies by definitions\"):",
-        "- **One choice that ✱9 leaves open.** ✱9 prints no definition of a disjunction of two "
-        "quantifiers of the same kind. A, C and B take the left side's first (R2 in REPAIRS.md), L takes "
-        "Landini's ✱9·yy and ✱9·zz (R3). So A, \"as printed\", is the definitions as printed with that "
-        "choice of ours, and its results depend on it.",
+        "section \"Lines that cite a definition\"):",
+        "- **A definition that ✱9 does not print.** ✱9 prints no definition of a disjunction of two "
+        "quantifiers of the same kind, and one is needed to state ✱9·3 and ✱9·31. A, C and B take the left "
+        "side's quantifier first (R2 in REPAIRS.md): the order of PM's own last lines of ✱9·3 and ✱9·31, "
+        "of ✱8's rule in the second edition (p. 635) and of the Introduction's definition for two "
+        "universal quantifiers (1910 p. 49). L takes Landini's ✱9·yy and ✱9·zz instead (R3). With his "
+        f"definitions the {len(same_l)} propositions derived under A are the same propositions, derived "
+        f"without Switch (table (b)); of the {len(combos)} combinations of p. 142, {len(diff142)} are "
+        "different propositions under the two choices.",
         f"- **Printed demonstrations and hints.** PM prints a demonstration for {len(dem)} of the "
         f"{len(numbered)} numbered propositions ({stars(dem)}) and only a hint for the other {len(hint)}. "
         f"For the {len(dem)} the proofs follow PM's Dem. lines; for the {len(hint)} they follow our "
@@ -191,9 +203,10 @@ def render():
         f"Of the {len(steps)} lines of the proofs that cite a definition ({by_text['dem']} in PM's printed "
         f"demonstrations, {by_text['hint']} in our reconstructions of hints, {by_text['none']} in our proof "
         f"of ✱10·01), {len(steps) - len(disagree)} are definitional rewrites under the definitions of every "
-        "reading. The remaining one, ✱9·31 from line (3) to line (4), is not a definitional rewrite under "
-        "the definitions as printed (A, C), nor under L's: it is the step that Landini (2000, §4) "
-        "identified. In C, Russell's ✱8·13, carried over to ✱9 from Appendix A of the second edition, "
+        "reading. The remaining one, ✱9·31 from line (3) to line (4), one of PM's printed lines, is not a "
+        "definitional rewrite under the definitions as printed (A, C), nor under L's: it is the second of "
+        "the two misapplications of ✱9·03 that Landini (2000, §4) identified, his 4→5. In C, Russell's "
+        "✱8·13, carried over to ✱9 from Appendix A of the second edition, "
         "takes that step; in L, Switch.",
     ):
         bullet = para.startswith("- ")
@@ -268,9 +281,10 @@ def render():
     w("  condition on the other variables; Russell's gloss before it (p. 636) adds a sufficient condition")
     w("  (that the matrix contain a part φx | ψy, and x and y occur in no other part), and the restriction")
     w("  used here is not the gloss. Without the restriction the carried-over ✱8·13 is unsound, and so is")
-    w("  our formalization of Switch, which takes Landini's wording for ✱9's prenex formulas")
-    w("  (`switch_wide_unsound`; REPAIRS.md, R1). That is a finding about our formalization; it makes no")
-    w("  claim about Landini's rule as he states it.")
+    w("  our formalization of Switch, which takes the sentence of Switch quoted from Landini's p. 64 for")
+    w("  ✱9's prenex formulas (`switch_wide_unsound`; REPAIRS.md, R1). That is a finding about our")
+    w("  formalization; it makes no claim about Landini's rule as his paper states it, and whether the")
+    w("  rest of his paper restricts A is not yet checked (STAR9_FOUNDATION.md §8).")
     w("- C and L: Landini's Switch is the (x)(∃y) to (∃y)(x) direction of ✱8·13, so it is a derived rule")
     w("  of C (`switch_russell`); every step of ✱8·13 is derivable in L (`exch_plus`: the converse")
     w("  direction without Switch, the exchanges of two quantifiers of the same kind with one step of")
@@ -286,7 +300,7 @@ def render():
     w("  (PM/Found9/Simul.lean); whether those left open under A, C and L have a longer proof is open.")
     w("")
     render_rules(w, uses, decls, combos)
-    w("## Steps PM justifies by definitions")
+    w("## Lines that cite a definition")
     w("")
     by = {k: [s for s in steps if s[3] == k] for k in ("ACLB", "plain")}
     w(f"PM/Found9/Star9.lean has {len(steps)} lines whose justification cites a definition (✱1·01,")
@@ -355,8 +369,8 @@ def render_rules(w, uses, decls, combos):
             for i, d, k, ks in pm_steps) + ".")
     w("")
     w("Every other line of the proofs that cites a definition, in PM's Dem. lines or in our reconstruction")
-    w("of a hint, is a definitional rewrite under each reading's definitions (section \"Steps PM justifies")
-    w("by definitions\").")
+    w("of a hint, is a definitional rewrite under each reading's definitions (section \"Lines that cite a")
+    w("definition\").")
     w("")
     w("**(b) The numbered propositions and the ✱10 assertions.**")
     w("")

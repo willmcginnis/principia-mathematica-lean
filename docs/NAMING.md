@@ -69,11 +69,11 @@ platform each card is a Lean `theorem`, and in this repository each is proved as
 | PM | Export name | Lean declaration | Proved |
 |---|---|---|---|
 | ✱9·12 | `PM.star9_12_rule` | `PM.q9_12`, [PM/Star10.lean:205](../PM/Star10.lean#L205) | the constructor `QThm.mp` (✱1·1, ✱9·12) |
-| ✱9·12, reading C | `PM.star9_12_rule_reading_russell` | `PM.F9.f9_12`, [PM/Found9/Star9.lean:47](../PM/Found9/Star9.lean#L47) | the constructor `Thm9.mp` |
+| ✱9·12, reading C | `PM.star9_12_rule_reading_russell` | `PM.F9.f9_12`, [PM/Found9/Star9.lean:50](../PM/Found9/Star9.lean#L50) | the constructor `Thm9.mp` |
 | ✱9·13 | `PM.star9_13_rule` | `PM.q9_13`, [PM/Star10.lean:209](../PM/Star10.lean#L209) | the constructor `QThm.gen` (✱10·11) |
-| ✱9·13, reading C | `PM.star9_13_rule_reading_russell` | `PM.F9.f9_13`, [PM/Found9/Star9.lean:52](../PM/Found9/Star9.lean#L52) | the constructor `Thm9.gen` |
+| ✱9·13, reading C | `PM.star9_13_rule_reading_russell` | `PM.F9.f9_13`, [PM/Found9/Star9.lean:55](../PM/Found9/Star9.lean#L55) | the constructor `Thm9.gen` |
 | ✱10·11 | `PM.star10_11_rule` | `PM.q10_11`, [PM/Star10.lean:44](../PM/Star10.lean#L44) | the constructor `QThm.gen` |
-| ✱10·11, reading C | `PM.star10_11_rule_reading_russell` | `PM.F9.f10_11`, [PM/Found9/Star9.lean:481](../PM/Found9/Star9.lean#L481) | the constructor `Thm9.gen` |
+| ✱10·11, reading C | `PM.star10_11_rule_reading_russell` | `PM.F9.f10_11`, [PM/Found9/Star9.lean:484](../PM/Found9/Star9.lean#L484) | the constructor `Thm9.gen` |
 | ✱10·13 | `PM.star10_13_rule` | `PM.q10_13`, [PM/Star10.lean:51](../PM/Star10.lean#L51) | derived, as PM does, from ✱2·11, ✱2·32 and ✱9·12 |
 | ✱11·07 | `PM.star11_07_rule` | `PM.q11_07`, [PM/Star11.lean:106](../PM/Star11.lean#L106) | derived from ✱11·1 and ✱10·11 (PM takes it as primitive) |
 | ✱11·11 | `PM.star11_11_rule` | `PM.q11_11`, [PM/Star11.lean:111](../PM/Star11.lean#L111) | derived: ✱10·11 twice, PM's Dem. |

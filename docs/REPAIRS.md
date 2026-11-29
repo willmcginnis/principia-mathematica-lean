@@ -63,10 +63,11 @@ different propositions (**[MEAS]** `f9_31_step`, PM/Found9/Star9.lean, given a v
 misapplies the definition ✱9.03" (G. Landini, "Quantification Theory in ✱9 of *Principia
 Mathematica*", *History and Philosophy of Logic* 21(1) (2000), 57–77, §4, pp. 63–64,
 doi:10.1080/01445340050044646) **[DOC]**, read in full. This repository's contribution is a
-machine-checked confirmation: of the 48 steps of ✱9's proofs that PM justifies by definitions, 47 are
-definitional rewrites under the definitions as printed, and the one that is not is this step of ✱9·31
-**[MEAS]**. [STAR9_FOUNDATION.md](STAR9_FOUNDATION.md) §5 relates Landini's line numbers to PM's: this
-step is his 4→5.
+machine-checked confirmation: of the 48 lines of the Lean proofs that cite a definition (27 in PM's
+printed demonstrations, 20 in our reconstructions of hints, 1 in ✱10·01), 47 are definitional rewrites
+under the definitions as printed, and the one that is not is this step of ✱9·31, one of PM's printed
+lines (so 26 of PM's 27 are) **[MEAS]**. [STAR9_FOUNDATION.md](STAR9_FOUNDATION.md) §5 relates
+Landini's line numbers to PM's: this step is his 4→5.
 
 ## R1. Russell's ✱8·13 carried over to ✱9 (the working repair, reading C)
 
@@ -114,14 +115,12 @@ when `R.rule = .exch`). The carry-over is our transposition, not the authors' te
 
 Two points of reading, each marked:
 - **A restriction, needed for soundness.** Each quantifier after x and y binds a variable of one side
-  only. Neither Russell's wording nor Landini's says this. Read without it, take
-  A = (z) . R(x, z) ∨ ∼R(y, z): the ∨ has every x on one side and every y on the other,
-  (x) : (∃y) : (z) . A is a theorem (y the x, ✱2·11), and exchanging (x) and (∃y) gives
+  only. The wording of ✱8·13 does not state it, nor does the sentence of Switch quoted from Landini's
+  p. 64; whether the rest of his paper restricts A is not yet checked (STAR9_FOUNDATION.md §6, §8).
+  Read without it, take A = (z) . R(x, z) ∨ ∼R(y, z): the ∨ has every x on one side and every y on
+  the other, (x) : (∃y) : (z) . A is a theorem (y the x, ✱2·11), and exchanging (x) and (∃y) gives
   (∃y) : (x) : (z) . A, which is false where R is identity on two individuals **[MEAS]**
   (`switch_wide_unsound`, PM/Found9/Equiv.lean, pinned; stated for Switch, whose step this is too).
-  Russell states ✱8·13 where every function has one variable ("For the present, however, we are not
-  concerned with variable functions of two variables", p. 636, page image), so there the restriction
-  holds of itself **[EST]**.
 - **A narrowing.** The separating ∨ is the one that joins the two parts' matrices. Russell admits a
   stroke that is not the principal one (p. xxvi, quoted above); that is not formalized, since its
   derivation in ✱10 needs a normal form for formulas with one occurrence of a subformula. It might
@@ -280,8 +279,8 @@ the case the note on ✱9·07·08 covers: for φx = (z) . R(x, z) and ψy = S(y)
 authors' and not precedent; it overrides the consistent pattern of the printed ✱9·07·08 with a
 convention. It is kept as a cross-check:
 - it shows that the ambiguity at ✱9·31 is real: a second, independent way of reading the text also
-  makes PM's proof go through (every step PM justifies by definitions is a definitional rewrite under B,
-  **[MEAS]**, 48 of 48);
+  makes PM's proof go through (every line of the proofs that cites a definition is a definitional
+  rewrite under B, **[MEAS]**, 48 of 48, PM's 27 printed lines among them);
 - where B and C agree, neither repair changes anything beyond ✱9·31: both derive the 28 numbered
   propositions and the four ✱10 assertions along PM's lines (its Dem. lines for 12 of the 28, our
   reconstructions of its hints for 16) **[MEAS]**.

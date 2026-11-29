@@ -39,7 +39,7 @@ judgement.
 | PM/Found9/Syntax.lean | elementary formulas `EF`, ✱9 propositions `PF`, ✱9·01–✱9·08 (`PF.neg`; `PF.orPrinted` as printed, `PF.orPlus` ✱9+, `PF.or` the alternative convention), readings (`Reading`, `Rule`), printed expressions and their prenex forms (`PE`, `Merge`, `Prenex`), the steps of ✱8·13 and of Switch (`Sep`, `ExchStep`, `SwitchStep`), translations `PF.toQ`, `QF.toF9` |
 | PM/Found9/System.lean | `Thm9 S R`: ✱1·2–✱1·6 for elementary propositions, ✱9·1, ✱9·11, ✱9·12, ✱9·13, ✱8·13 carried over (the rule of C), Switch (the rule of ✱9+), the opt-in rules (the prenex Switch among them); `by_defs` |
 | PM/Found9/Base.lean | tools from ✱9's primitives, for every reading: ✱9·2 and Id for every proposition (in L, ✱9·2 with Switch: `inst_plus`), ✱9·21 as a rule for every function, ✱9·25 for an elementary p; ✱9·22 as a rule as printed and in L; ✱9·25 for every p under B (`distrib_convention`) |
-| PM/Found9/Star9.lean | ✱9·1–✱9·52 along PM's Dem. lines, or for the 16 propositions PM proves by a hint along our reconstruction of the hint, for every reading except ✱9·31 (C: `f9_31_russell`; L: `f9_31_switch`; B: `f9_31`); ✱10·01, ✱10·1, ✱10·11, ✱10·12 as ✱9 theorems |
+| PM/Found9/Star9.lean | ✱9·1–✱9·521 along PM's Dem. lines, or for the 16 propositions PM proves by a hint along our reconstruction of the hint, for every reading except ✱9·31 (C: `f9_31_russell`; L: `f9_31_switch`; B: `f9_31`); ✱10·01, ✱10·1, ✱10·11, ✱10·12 as ✱9 theorems |
 | PM/Found9/Switch.lean | the converse of Switch in L (`switch_converse`); a step of Switch at the front is a step of the prenex Switch (`switch_here_prenex`); with the prenex Switch, every reading's theorems (`Thm9.toSwitch`), ✱10·12 for every p (`distrib_switch`), the prenex form with universal quantifiers first (`PE.readU`) |
 | PM/Found9/Exch.lean | ✱8·13 and the other rules: "and vice versa" (`ExchStep.symm`); Switch is its (x)(∃y) direction and a derived rule of C (`switch_russell`); every step of it is derivable in L (`exch_plus`); every theorem of C is one with the prenex Switch (`Thm9.russell_toPrenex`) |
 | PM/Found9/SearchTactic.lean | `merge_split`, meta code for the proof search in C and L: it proposes the two parts of a merge for the side condition `Sep`; the proof is built from `Merge`'s constructors |
@@ -161,9 +161,10 @@ Names: `PM.F9.f9_21` is ✱9·21 by ✱9's method; `PM.q9_21` (PM/Star10.lean) i
   (`ExchStep`, `ExchStep.symm`), a primitive rule. The side condition is `Sep`: the proposition under
   the two quantifiers is a merge (`Merge`) of a part in which x alone is free and a part in which y
   alone is, in either order. Three points, registered in R1:
-  - each further quantifier binds a variable of one part only. Neither Russell's wording nor
-    Landini's says this, and without it the rule is unsound (`switch_wide_unsound`, §6) **[MEAS]**;
-    Russell states ✱8·13 where every function has one variable (p. 636), where it holds of itself;
+  - each further quantifier binds a variable of one part only. The wording of ✱8·13 does not state
+    it, nor does the sentence of Switch quoted from Landini's p. 64 (whether the rest of his paper
+    restricts A is not yet checked, §8), and without it the rule is unsound (`switch_wide_unsound`,
+    §6) **[MEAS]**;
   - the ∨ is the one that joins the two parts' matrices; Russell admits a stroke that is not the
     principal one (p. xxvi), which is not formalized (§7, §8);
   - the variables may be of any type, not only individuals, as ✱9's definitions are "repeated for
@@ -194,8 +195,10 @@ Names: `PM.F9.f9_21` is ✱9·21 by ✱9's method; `PM.q9_21` (PM/Star10.lean) i
   gates are in the reading rather than in `Sys`, which is shared with ✱10's method; there all three
   rules are theorems (`exchStep_q10`, `switchStep_q10`, `switch_q10`).
 - **`by_defs`**: a proof stated for every reading cannot use ✱9·03–✱9·08 silently, since `R.or` does
-  not compute until the reading is known. Each step PM justifies by definitions is taken by
-  `by_defs`, which checks it under the definitions as printed (A and C), L's and B's.
+  not compute until the reading is known. Each line that cites a definition in a proof stated for
+  every reading (in PM's Dem. lines or in our reconstruction of a hint) is taken by `by_defs`, which
+  checks it under the definitions as printed (A and C), L's and B's; the one other, ✱9·31's line (4)
+  in `f9_31`, is a plain step under B only (§5).
 
 ## 5. ✱9's own development (PM/Found9/Star9.lean, data/star9f_ledger.json)
 
@@ -204,12 +207,14 @@ Names: `PM.F9.f9_21` is ✱9·21 by ✱9's method; `PM.q9_21` (PM/Star10.lean) i
   (`pm_text` in the ledger). 8 of the 28 proofs also use a proposition PM does not cite there
   (`extra_used`). Each line that cites a definition ("[(4).(✱9·06)]") is stated in the form PM
   prints, or in a reconstructed hint in ours, and Lean accepts it as the same proposition as the
-  line before.
+  line before, except ✱9·31's line (4), which it accepts under B only.
 - **[MEAS]** By reading ([STAR9_READINGS.md](STAR9_READINGS.md)):
   - C: 28 of 28; ✱9·31 with its step (3)–(4) by ✱8·13 (`f9_31_russell`), the only step of PM's
     proofs that ✱8·13 takes. The other 27 are derived without it, each the same proposition as under
     A.
-  - A: 27 of 28, with R2's order for two quantifiers of the same kind, which ✱9 leaves undefined.
+  - A: 27 of 28, with R2's order for two quantifiers of the same kind, which ✱9 leaves undefined;
+    with Landini's ✱9·yy and ✱9·zz instead, the same 27 propositions are derived, without Switch
+    (STAR9_READINGS.md, table (b)).
     Every proof except ✱9·31's is stated for every reading. Of the 48 lines that cite a definition
     (27 in PM's printed demonstrations, 20 in our reconstructions of hints, 1 in ✱10·01), 47 are
     checked under all three definitions.
@@ -353,9 +358,10 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
   individuals. **[MEAS]**
 - **The side condition needs our restriction** (`switch_wide_unsound`). Take
   A = (z) . R(x, z) ∨ ∼R(y, z): its ∨ has every free x on one side and every free y on the other, as
-  Landini's wording asks and Russell's ("all occurrences of x are separated from all occurrences of y
-  by a certain stroke") admits, but the quantified z occurs on both sides. (x) : (∃y) : (z) . A is a
-  theorem under every reading (y the x, ✱2·11); read with the wording alone, Switch, or ✱8·13, would
+  the sentence of Switch quoted from Landini's p. 64 asks and Russell's ("all occurrences of x are
+  separated from all occurrences of y by a certain stroke") admits, but the quantified z occurs on both
+  sides. (x) : (∃y) : (z) . A is a theorem under every reading (y the x, ✱2·11); read with the wording
+  alone, Switch, or ✱8·13, would
   give (∃y) : (x) : (z) . A, false where R is identity on two individuals (take z the y and x the
   other). So `Sep` asks each quantifier of A to bind a variable of one side only, and does not hold for
   this A. **[MEAS]** Our notes quote Switch as stated on p. 64; whether Landini's paper restricts A
@@ -432,11 +438,11 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
    R3). A is kept and its results are reported beside the others; B is kept as a cross-check (R4)
    ([STAR9_READINGS.md](STAR9_READINGS.md)).
 4. ✱8·13 and Switch as formalized (§4): their connective is the one that joins the two parts.
-   Russell admits a stroke that is not the principal one (p. xxvi) and Landini's wording a connective
-   deeper inside A, which might cover some of the cases of §7. *As it stands:* not formalized; its
-   derivation in ✱10 needs a normal form for formulas with one occurrence of a subformula. Also to
-   check against Landini's paper: whether it restricts A where our formalization must
-   (`switch_wide_unsound`).
+   Russell admits a stroke that is not the principal one (p. xxvi) and the sentence of Switch on
+   Landini's p. 64 a connective deeper inside A, which might cover some of the cases of §7. *As it
+   stands:* not formalized; its derivation in ✱10 needs a normal form for formulas with one
+   occurrence of a subformula. Also to check against Landini's paper: whether it restricts A where
+   our formalization must (`switch_wide_unsound`).
 5. Two quantifiers of the same kind (§3): A, C and B take the left side's quantifier first, as ✱8 of
    the second edition orders the elimination and the Introduction defines it (1910 p. 49; second
    edition p. 47; R2); L has ✱9·yy and ✱9·zz (R3).
@@ -528,13 +534,15 @@ short quotations only. Landini cites PM by the pages of the second edition (Camb
   other side of a stroke." Landini: "This suggests that Russell himself had noticed the flaw of the
   original ✱9." His paraphrase agrees with the rule as printed (quoted above).
 - **What this repository adds** **[MEAS]**: a machine-checked confirmation of the flaw (of the 48
-  steps of ✱9's proofs that PM justifies by definitions, 47 are definitional rewrites under the
-  definitions as printed; the one that is not is in ✱9·31, `f9_31_step`); ✱8·13 carried over to ✱9 and
+  lines of the Lean proofs that cite a definition (27 in PM's printed demonstrations, 20 in our
+  reconstructions of hints, 1 in ✱10·01), 47 are definitional rewrites under the definitions as
+  printed; the one that is not is PM's line (4) of ✱9·31, `f9_31_step`); ✱8·13 carried over to ✱9 and
   ✱9+ both formalized, each rule derived in ✱10 and shown sound, and each derivable in the other's
   system; the measured use of each rule (one step of PM's proofs in both; ✱10·1 for every function in L
   only; 15 of the 70 combinations of p. 142 in each); the coverage of p. 142 for one apparent variable
-  per letter under each reading; and the finding that the side condition, as worded by Landini (and
-  by Russell), needs a restriction on the quantifiers of A to be sound (`switch_wide_unsound`).
+  per letter under each reading; and the finding that the side condition, as worded in ✱8·13 and in
+  the sentence of Switch quoted from Landini's p. 64, needs a restriction on the quantifiers of A to be
+  sound (`switch_wide_unsound`); whether the rest of his paper restricts A is not yet checked (§8).
 - G. Landini, "Will the real *Principia Mathematica* please stand up? Reflections on the formal logic
   of the *Principia*", in R. Monk and A. Palmer (eds.), *Bertrand Russell and the Origins of Analytical
   Philosophy* (Thoemmes, 1996), pp. 314–315, is reported to add the same definitions and Switch. Not

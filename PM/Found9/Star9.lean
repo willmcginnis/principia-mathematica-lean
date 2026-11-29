@@ -4,21 +4,24 @@ import PM.Found9.Base
 
   As in ✱9, p, q, r are elementary propositions and φ, ψ elementary functions (p. 134: "the single
   letters p and q will represent elementary propositions, and so will "φx," "ψx," etc."): in Lean
-  `p q r : EF V` and `φ ψ : V τ → EF V`; `Al φ` is (x) . φx and `Ex φ` is (∃x) . φx. Each proof follows
-  PM's Dem. line by line. A line that PM justifies by definitions alone ("[(4).(✱9·06)]") is stated in
-  its printed form and checked by Lean as the same proposition, since ✱9·01–✱9·08 are computed.
+  `p q r : EF V` and `φ ψ : V τ → EF V`; `Al φ` is (x) . φx and `Ex φ` is (∃x) . φx. Where PM prints a
+  Dem. (12 of the 28 numbered propositions), the proof follows it line by line; where PM gives only a
+  hint (the other 16), it follows our reconstruction of the hint (`pm_text` in
+  data/star9f_ledger.json). A line justified by definitions alone ("[(4).(✱9·06)]") is stated in its
+  printed form, or in a reconstructed hint in ours, and checked by Lean as the same proposition, since
+  ✱9·01–✱9·08 are computed.
 
   Readings (docs/REPAIRS.md, docs/STAR9_READINGS.md). Every proof here except ✱9·31's is stated for
   every reading `R`, and takes each definitional step by `by_defs`, which checks it under the
   definitions as printed (A, and C, which has the same), those of ✱9+ (L) and the alternative
   convention (B). So ✱9·2–✱9·521 except ✱9·31, and ✱10·01, ✱10·1, ✱10·11, ✱10·12 for an elementary p,
-  are derived along PM's lines under all four. ✱9·31: lines (1)–(3) and the last step for every
-  reading (`f9_31_dem`, `f9_31_last`); the step (3)–(4) is not a definitional rewrite under the
-  definitions as printed (`f9_31_step`) or those of ✱9+ (`f9_31_step_plus`); in C it is taken by
-  ✱8·13 (`f9_31_russell`), in L by Switch (`f9_31_switch`); under B it is a definitional rewrite
-  (`f9_31`). Landini (2000, §4, pp. 63–64) found this flaw: "Unique among all the demonstrations of ✱9,
-  this one misapplies the definition ✱9.03" (docs/STAR9_FOUNDATION.md relates his line numbers to
-  these).
+  are derived along PM's Dem. lines or our reconstructions of its hints under all four. ✱9·31: lines
+  (1)–(3) and the last step for every reading (`f9_31_dem`, `f9_31_last`); the step (3)–(4) is not a
+  definitional rewrite under the definitions as printed (`f9_31_step`) or those of ✱9+
+  (`f9_31_step_plus`); in C it is taken by ✱8·13 (`f9_31_russell`), in L by Switch (`f9_31_switch`);
+  under B it is a definitional rewrite (`f9_31`). Landini (2000, §4, pp. 63–64) found this flaw:
+  "Unique among all the demonstrations of ✱9, this one misapplies the definition ✱9.03"
+  (docs/STAR9_FOUNDATION.md relates his line numbers to these).
 
   "✱1·11 is used ... in almost all steps except such as are mere applications of
   definitions. Hence it will not be further referred to" (p. 139): it is `Thm9.mp`. Where PM writes

@@ -212,7 +212,8 @@ theorem check_pinned_switch_step_here {V : Ty → Type} {τ σ : Ty} (L : V τ �
     F9.SwitchStep (.all fun x => .ex fun y => Z x y) (.ex fun y => .all fun x => Z x y) :=
   .here (.left L R h)
 
-/-- Landini's side condition needs the restriction of `Sep` on the quantifiers of A: read without it,
+/-- The side condition, as the sentence of Switch quoted from Landini's p. 64 words it, needs the
+    restriction of `Sep` on the quantifiers of A: read without it,
     Switch takes a theorem to a proposition false where R is identity on two individuals. -/
 theorem check_pinned_switch_wide_unsound (S : Sys F9.eqModel.den) :
     ∃ Z : F9.eqModel.den .ind → F9.eqModel.den .ind → F9.PF F9.eqModel.den,

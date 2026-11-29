@@ -9,10 +9,12 @@ title: "Principia Mathematica in Lean 4"
 abstract: >-
   A deep embedding of Whitehead and Russell's Principia Mathematica (first
   edition, 1910) in Lean 4. Its proofs are derived from PM's own primitive
-  propositions and follow PM's Dem. lines, with per-proposition fidelity
-  ledgers. It covers propositional logic, apparent variables, ramified types
-  with the axiom of reducibility, identity, descriptions, and most of the
-  general theory of classes and relations (part of Volume I).
+  propositions. Where PM prints a proof, they follow its Dem. lines or,
+  where it gives only a bracketed hint, the hint; per-proposition fidelity
+  ledgers record what else each proof uses. It covers propositional logic,
+  apparent variables, ramified types with the axiom of reducibility,
+  identity, descriptions, and most of the general theory of classes and
+  relations (part of Volume I).
 authors:
   - family-names: McGinnis
     given-names: Will

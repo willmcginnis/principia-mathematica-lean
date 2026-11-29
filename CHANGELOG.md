@@ -5,6 +5,26 @@ one commit. Current counts are in [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## 2026-11-28
 
+- **✱9 by its own method: the summary overstated what is checked against PM's text** (docs/STAR9_READINGS.md,
+  README.md, docs/REPAIRS.md, docs/STAR9_FOUNDATION.md, docs/ARCHITECTURE.md, CITATION.cff). It said that 27 of
+  the 28 numbered ✱9 propositions are derived "along PM's Dem. lines" under the definitions as printed, and that
+  47 of "the 48 steps PM justifies by definitions" are definitional rewrites. PM prints a demonstration for 12
+  of the 28 (✱9·2, ✱9·21, ✱9·22, ✱9·3, ✱9·31, ✱9·32, ✱9·34, ✱9·36, ✱9·4, ✱9·5, ✱9·51, ✱9·52) and only a hint
+  for the other 16, whose proofs here are our reconstructions; of the 27 derived as printed, 11 follow a printed
+  demonstration and 16 a reconstructed hint, and 8 of the 28 proofs use a proposition PM does not cite there.
+  Of the 48 lines that cite a definition, 27 are PM's printed lines, 20 are in our reconstructions of hints and
+  1 is in ✱10·01; 26 of PM's 27 are definitional rewrites under the definitions as printed, and the other is
+  ✱9·31's line (4), the second of the two misapplications of ✱9·03 that Landini (2000, §4) identified. ✱9
+  prints no definition for two quantifiers of the same kind, which ✱9·3 and ✱9·31 need; the order used (R2)
+  is that of PM's own last lines of ✱9·3 and ✱9·31 and of ✱8, and with Landini's ✱9·yy and ✱9·zz instead the
+  same 27 propositions are derived, without Switch. Also corrected: the restriction on the side condition of
+  ✱8·13 and Switch is not stated by the wording of ✱8·13 or by the sentence of Switch quoted from Landini's
+  p. 64, and whether the rest of his paper states it is not yet checked (the docs had said "Landini's wording"
+  without that limit); the claim that the restriction "holds of itself" where every function has one
+  variable is withdrawn, since (x) : (∃y) : (z) . (χx ≡ χz) ∨ (χy ≡ ∼χz) is valid and the exchanged
+  proposition is false for every χ that is not constant. `tests/test_star9_readings.py` now pins these counts
+  against the ledger, the proofs and the docs that copy them. No statement or proof changes.
+
 - **The corrections at ✱23·81, ✱25·37 and ✱25·412 were published by Whitehead and Russell** (docs/FIDELITY.md).
   They are entries of Whitehead and Russell's own "Additional Errata to Volume I", printed in Vol II (1912),
   p. [viii], which change `∸R ⪽ ∸S` to `∸S ⪽ ∸R` at ✱23·81 (p. 228), `zRw` to `zSw` at ✱25·37 and `R` to

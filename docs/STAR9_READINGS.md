@@ -25,12 +25,15 @@ here is **[MEAS]**.
 ## Summary
 
 What the first row of the table counts, with three qualifications (data/star9f_ledger.json; section
-"Steps PM justifies by definitions"):
+"Lines that cite a definition"):
 
-- **One choice that ✱9 leaves open.** ✱9 prints no definition of a disjunction of two quantifiers of
-  the same kind. A, C and B take the left side's first (R2 in REPAIRS.md), L takes Landini's ✱9·yy
-  and ✱9·zz (R3). So A, "as printed", is the definitions as printed with that choice of ours, and
-  its results depend on it.
+- **A definition that ✱9 does not print.** ✱9 prints no definition of a disjunction of two
+  quantifiers of the same kind, and one is needed to state ✱9·3 and ✱9·31. A, C and B take the left
+  side's quantifier first (R2 in REPAIRS.md): the order of PM's own last lines of ✱9·3 and ✱9·31, of
+  ✱8's rule in the second edition (p. 635) and of the Introduction's definition for two universal
+  quantifiers (1910 p. 49). L takes Landini's ✱9·yy and ✱9·zz instead (R3). With his definitions the
+  27 propositions derived under A are the same propositions, derived without Switch (table (b)); of
+  the 70 combinations of p. 142, 5 are different propositions under the two choices.
 - **Printed demonstrations and hints.** PM prints a demonstration for 12 of the 28 numbered
   propositions (✱9·2, ✱9·21, ✱9·22, ✱9·3, ✱9·31, ✱9·32, ✱9·34, ✱9·36, ✱9·4, ✱9·5, ✱9·51, ✱9·52) and
   only a hint for the other 16. For the 12 the proofs follow PM's Dem. lines; for the 16 they follow
@@ -42,10 +45,11 @@ What the first row of the table counts, with three qualifications (data/star9f_l
 
 Of the 48 lines of the proofs that cite a definition (27 in PM's printed demonstrations, 20 in our
 reconstructions of hints, 1 in our proof of ✱10·01), 47 are definitional rewrites under the
-definitions of every reading. The remaining one, ✱9·31 from line (3) to line (4), is not a
-definitional rewrite under the definitions as printed (A, C), nor under L's: it is the step that
-Landini (2000, §4) identified. In C, Russell's ✱8·13, carried over to ✱9 from Appendix A of the
-second edition, takes that step; in L, Switch.
+definitions of every reading. The remaining one, ✱9·31 from line (3) to line (4), one of PM's
+printed lines, is not a definitional rewrite under the definitions as printed (A, C), nor under L's:
+it is the second of the two misapplications of ✱9·03 that Landini (2000, §4) identified, his 4→5. In
+C, Russell's ✱8·13, carried over to ✱9 from Appendix A of the second edition, takes that step; in L,
+Switch.
 
 | | A, as printed | C, as printed + ✱8·13 (working, default) | L, Landini's ✱9+ (published variant, cross-check) | B, alternative convention (cross-check) |
 |---|---|---|---|---|
@@ -79,9 +83,10 @@ Notes:
   condition on the other variables; Russell's gloss before it (p. 636) adds a sufficient condition
   (that the matrix contain a part φx | ψy, and x and y occur in no other part), and the restriction
   used here is not the gloss. Without the restriction the carried-over ✱8·13 is unsound, and so is
-  our formalization of Switch, which takes Landini's wording for ✱9's prenex formulas
-  (`switch_wide_unsound`; REPAIRS.md, R1). That is a finding about our formalization; it makes no
-  claim about Landini's rule as he states it.
+  our formalization of Switch, which takes the sentence of Switch quoted from Landini's p. 64 for
+  ✱9's prenex formulas (`switch_wide_unsound`; REPAIRS.md, R1). That is a finding about our
+  formalization; it makes no claim about Landini's rule as his paper states it, and whether the
+  rest of his paper restricts A is not yet checked (STAR9_FOUNDATION.md §8).
 - C and L: Landini's Switch is the (x)(∃y) to (∃y)(x) direction of ✱8·13, so it is a derived rule
   of C (`switch_russell`); every step of ✱8·13 is derivable in L (`exch_plus`: the converse
   direction without Switch, the exchanges of two quantifiers of the same kind with one step of
@@ -117,8 +122,8 @@ rules derive it by a longer route stays open.
 - L, Switch: 1. ✱9·31, step (3)–(4), in `f9_31_switch` (1 occurrence, 1 of (x)(∃y)).
 
 Every other line of the proofs that cites a definition, in PM's Dem. lines or in our reconstruction
-of a hint, is a definitional rewrite under each reading's definitions (section "Steps PM justifies
-by definitions").
+of a hint, is a definitional rewrite under each reading's definitions (section "Lines that cite a
+definition").
 
 **(b) The numbered propositions and the ✱10 assertions.**
 
@@ -172,7 +177,7 @@ whose variable it needs), and for 15 combinations, with 1–3 steps each. "Need"
 means: our proofs use it; whether ✱9's rules derive these results without it by a longer route is
 open.
 
-## Steps PM justifies by definitions
+## Lines that cite a definition
 
 PM/Found9/Star9.lean has 48 lines whose justification cites a definition (✱1·01,
 ✱9·01–✱9·08): 27 in PM's printed demonstrations, where the justification is PM's, 20 in our
@@ -187,7 +192,7 @@ reconstructions of its hints, where it is ours, and 1 in our proof of ✱10·01.
 
 | Theorem | Line of Star9.lean | PM's justification | Checked under | Under the other definitions |
 |---|---|---|---|---|
-| `f9_31` | 207 | `[(3).(✱9·03·02)] (4)` | B | different propositions in A and C (`f9_31_step`) and in L (`f9_31_step_plus`); in C the step is taken by ✱8·13 (`f9_31_russell`), in L by Switch (`f9_31_switch`) |
+| `f9_31` | 210 | `[(3).(✱9·03·02)] (4)` | B | different propositions in A and C (`f9_31_step`) and in L (`f9_31_step_plus`); in C the step is taken by ✱8·13 (`f9_31_russell`), in L by Switch (`f9_31_switch`) |
 
 Every step checked under all three definitions, by theorem:
 

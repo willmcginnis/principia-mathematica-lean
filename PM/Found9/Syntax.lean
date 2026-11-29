@@ -74,11 +74,12 @@ import PM.Quant
     p ∨ q with its quantifiers in front, take them out one at a time from the front of p or of q,
     keeping each side's own order: a universal quantifier before an existential one, and of two of the
     same kind, the one in p first. It is a precedence convention of our own, read off the order PM's
-    proofs use (✱9·31, line (4); the last lines of ✱9·3 and ✱9·31); every step of ✱9's proofs that PM
-    justifies by definitions is a definitional rewrite under it. It departs from the note on ✱9·07·08
-    for a function with an apparent variable: the example above is (x) : (z) : (∃y) here. It is kept
-    to show that the ambiguity at ✱9·31 is real (a second, independent repair also makes PM's proof go
-    through) and as a check that the repairs change nothing else.
+    proofs use (✱9·31, line (4); the last lines of ✱9·3 and ✱9·31); every line of ✱9's proofs that
+    cites a definition, PM's printed lines among them, is a definitional rewrite under it. It departs
+    from the note on ✱9·07·08 for a function with an apparent variable: the example above is
+    (x) : (z) : (∃y) here. It is kept to show that the ambiguity at ✱9·31 is real (a second,
+    independent repair also makes PM's proof go through) and as a check that the repairs change
+    nothing else.
   All their definitions agree when one side is elementary or each side has one apparent variable.
 
   A `Reading` (below) is a choice of definitions and of the rule, if any, added to ✱9's primitive
@@ -418,14 +419,13 @@ end
   condition, `Sep`, is the same for both: A is a merge (`Merge`) of a part in which x alone of the two
   is free and a part in which y alone is, in either order: the connective is the ∨ that joins their
   matrices, and each quantifier of A binds a variable of one part only. That last clause is ours:
-  neither Russell's wording nor Landini's restricts the quantifiers of A, and read without it the rule
-  is unsound (`switch_wide_unsound`, PM/Found9/Equiv.lean; docs/REPAIRS.md, R1). Russell states the
-  rule where every function has one variable ("For the present, however, we are not concerned with
-  variable functions of two variables", p. 636, page image), where the clause holds of itself. The
-  connective is also taken to be the one that joins the two parts, not one deeper inside them (under
-  ∼, or beside a part without x and y), though Russell says "It is not necessary for the above
-  primitive proposition that the stroke separating x and y should be the principal stroke" (p. xxvi,
-  text layer); every use in this repository is of that kind. -/
+  neither the wording of ✱8·13 nor the sentence of Switch quoted from Landini's p. 64 restricts the
+  quantifiers of A (whether the rest of his paper does is not yet checked, docs/STAR9_FOUNDATION.md
+  §8), and read without it the rule is unsound (`switch_wide_unsound`, PM/Found9/Equiv.lean;
+  docs/REPAIRS.md, R1). The connective is also taken to be the one that joins the two parts, not one
+  deeper inside them (under ∼, or beside a part without x and y), though Russell says "It is not
+  necessary for the above primitive proposition that the stroke separating x and y should be the
+  principal stroke" (p. xxvi, text layer); every use in this repository is of that kind. -/
 
 /-- The side condition on (x)(∃y)A (Landini) or on two adjacent quantifiers (x), (y) of any kinds over
     A (✱8·13 carried over), for x of type τ and y of type σ: A is a merge of a part with x and a part
