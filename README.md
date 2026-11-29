@@ -30,6 +30,9 @@ cite a definition check under each reading's definitions: [docs/STAR9_READINGS.m
 How ✱9's method agrees with ✱10's, and under which assumptions:
 [docs/STAR9_FOUNDATION.md](docs/STAR9_FOUNDATION.md).
 
+<!-- generated:star9-own-method:start -->
+<!-- generated:star9-own-method:end -->
+
 The proofs aim to follow PM's own: one Lean line per line of PM's *Dem.*, or, where PM gives
 only a bracketed hint, a proof built from the hint; the exceptions are named in the docstrings
 and ledgers (by ✱9's method, ✱9·3's Lean proof takes its line (4) from line (2), with no step for

@@ -16,6 +16,7 @@ from what the check does. And README.md, which changes only at a major milestone
 record's routine figures. Runs `lake env lean`, so the project must be built.
 """
 import copy
+import html
 import importlib.util
 import json
 import re
@@ -199,6 +200,27 @@ class RenderedCharts(unittest.TestCase):
         code, out = run([sys.executable, "scripts/check_svg.py", *[f"docs/charts/{n}" for n in svgs]])
         self.assertEqual(code, 0, out)
         self.assertEqual(out.count("ok   "), len(svgs), out)
+
+    def test_chapter_labels_come_from_the_record(self):
+        """The labels of ✱9 and ✱10 in the chapters chart are drawn from the record's flags (`star10_method`,
+        `own_method`), not from the chapter numbers: ✱9 and ✱10 counted by ✱10's method, ✱9 by its own
+        method pointed to its page; with the flags cleared, the same rows read as any other."""
+        charts = module("charts")
+        record = json.loads((ROOT / "data" / "progress.json").read_text(encoding="utf-8"))
+        by = {c["chapter"]: c for c in record["vol1_by_chapter"]}
+        self.assertEqual(charts.chapter_note(by[9]),
+                         f"{by[9]['proved']} of {by[9]['assertions']} proved by ✱10's method; "
+                         "✱9's own method: docs/STAR9_READINGS.md")
+        self.assertEqual(charts.chapter_note(by[10]),
+                         f"{by[10]['proved']} of {by[10]['assertions']} proved by ✱10's method; "
+                         "no per-proposition ledger")
+        self.assertEqual([c for c in by if by[c]["star10_method"]], [9, 10])
+        self.assertEqual([c for c in by if by[c]["own_method"]], [9])
+        cleared = {**by[9], "star10_method": False, "own_method": None}
+        self.assertEqual(charts.chapter_note(cleared), f"{by[9]['proved']} of {by[9]['assertions']} proved; no ledger")
+        svg = (ROOT / "docs" / "charts" / "chapters-light.svg").read_text(encoding="utf-8")
+        self.assertIn(html.escape(charts.chapter_note(by[9])), svg)   # the chart's description, escaped as XML
+        self.assertIn("PM/Found9/, ledger data/star9f_ledger.json", svg)
 
     def test_planted_edits_fail(self):
         for what, rel, edit in [

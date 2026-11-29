@@ -66,10 +66,24 @@ NOT_UNDER_A = ["*9.31"]
 FOUND9_LINES = 3049  # PM/Found9/*.lean and PM/Found9.lean, as docs/STAR9_FOUNDATION.md §9 states
 
 
+def star(i):
+    return i.replace("*", "✱").replace(".", "·")
+
+
+def own_method_sentence(c):
+    """The sentence on ✱9 by its own method that scripts/render.py writes on README.md and docs/PROGRESS.md
+    from data/progress.json (whose figures progress.py reads from this page's summary table and the ledger):
+    pinned to COUNTS and NOT_UNDER_A, so that it cannot drift from them."""
+    a = c["dem_under_A"] + c["hint_under_A"]
+    return (f"of its {c['numbered']} numbered propositions, {a} are derived along PM's lines under the "
+            f"definitions as printed (reading A), with {', '.join(star(i) for i in NOT_UNDER_A)} not derived, "
+            f"and all {c['numbered']} under each of the three repaired readings (C, L and B)")
+
+
 def hand_copied(c, ex):
-    """The statements of the counts that files copy by hand and that are pinned, as each must read
-    (whitespace normalized), by file. A number changed in any of them fails `test_hand_copied_counts`;
-    a statement not listed here is not checked."""
+    """The statements of the counts that files copy by hand, or that a script writes from a source these
+    tests do not read, and that are pinned, as each must read (whitespace normalized), by file. A number
+    changed in any of them fails `test_hand_copied_counts`; a statement not listed here is not checked."""
     a = c["dem_under_A"] + c["hint_under_A"]
     n, e, ea = c["numbered"], len(ex["B"]), len(ex["A"])
     uncited = (f"Across the readings, {e} of the {n} ledger rows record a proposition that the proof uses "
@@ -77,10 +91,10 @@ def hand_copied(c, ex):
     by_kind = (f"counted by the kind of proof ({c['lines_dem']} in PM's printed demonstrations, "
                f"{c['lines_hint']} in our reconstructions of hints, {c['lines_none']} in ")
     return {
-        # README.md states none of these counts (docs/STAR9_READINGS.md does, pinned by
-        # test_page_states_the_counts); it is listed so that a count copied back into it in a checked form
-        # (DEM_HINT, LINES) is still compared with COUNTS.
-        "README.md": [],
+        # README.md and docs/PROGRESS.md carry the generated sentence on ✱9 by its own method; a count copied
+        # into either in a checked form (DEM_HINT, LINES) is also compared with COUNTS.
+        "README.md": [own_method_sentence(c)],
+        "docs/PROGRESS.md": [own_method_sentence(c)],
         "docs/ARCHITECTURE.md": [
             f"its Dem. lines for {c['dem']} of the {n}, our reconstructions of its hints for {c['hint']}",
         ],
@@ -331,6 +345,15 @@ class Star9Counts(unittest.TestCase):
         """Every hand-copied statement of the counts (`hand_copied`) is in its file as it must read, and
         every other statement of them in a checked form (DEM_HINT, LINES) equals COUNTS."""
         self.assertEqual(check_hand_copied(hand_copied_texts()), [])
+
+    def test_readme_names_what_reading_A_does_not_derive(self):
+        """Every statement of README.md of what ✱9 as printed does not derive ("where ✱9·31 is not derived",
+        "with ✱9·31 not derived") names exactly NOT_UNDER_A."""
+        text = " ".join((ROOT / "README.md").read_text(encoding="utf-8").split())
+        found = re.findall(r"(?:where|with) ((?:✱[\d·]+(?:, )?)+) (?:is |are )?not derived", text)
+        self.assertGreaterEqual(len(found), 2, found)
+        for names in found:
+            self.assertEqual(names.split(", "), [star(i) for i in NOT_UNDER_A])
 
     def test_hand_copied_counts_catch_mutations(self):
         """Changing any one number of any pinned statement, in a copy of its file in memory, fails."""

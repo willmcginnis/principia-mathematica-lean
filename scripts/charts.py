@@ -37,7 +37,7 @@ import datetime
 import xml.dom.minidom
 from html import escape
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 RELEASED = "2026-11-29"
 
 WIDTH = 880
@@ -347,28 +347,68 @@ def volumes_chart(p: dict, theme: dict) -> str:
     return document("How much of Principia Mathematica is formalized", description, y + 4, body, theme)
 
 
+def chapter_note(c: dict) -> str:
+    """The label of a chapter's bar, from the record's flags: how many are proved, and along PM's lines where a
+    ledger says so; for a chapter counted by ✱10's method, which keeps no ledger, that method, and where the
+    chapter by its own method is reported if it has one."""
+    note = f"{c['proved']} of {c['assertions']} proved"
+    if c["star10_method"]:
+        note += " by ✱10's method; "
+        own = c["own_method"]
+        note += (f"✱{c['chapter']}'s own method: {own['page']}" if own else "no per-proposition ledger")
+    elif c["ledger"]:
+        note += f"; {c['followed']} along PM's lines"
+    else:
+        note += "; no ledger"
+    return note
+
+
+def chapters_subtitle(p: dict) -> str:
+    """The chart's note on the chapters counted by ✱10's method, from the record's flags."""
+    s10 = [c for c in p["vol1_by_chapter"] if c["star10_method"]]
+    if not s10:
+        return ""
+    names = " and ".join(f"✱{c['chapter']}" for c in s10)
+    out = (f" {names} {'are' if len(s10) > 1 else 'is'} counted here by ✱10's method, which keeps no "
+           "per-proposition ledger, so none of their proofs is recorded as along PM's lines.")
+    for c in s10:
+        own = c["own_method"]
+        if own:
+            out += (f" ✱{c['chapter']} by its own method ({own['dir']}, ledger {own['ledger']}) is reported in "
+                    f"{own['page']}.")
+    return out
+
+
 def chapters_chart(p: dict, theme: dict) -> str:
     """One bar per chapter of Vol I with a statement: its assertions by how far each has got."""
     commit = p["meta"]["commit"][:7]
     body, y = heading("Vol I, chapter by chapter",
                       f"The numbered assertions of each chapter with at least one statement, at commit "
-                      f"{commit}. ✱9 and ✱10 have no per-proposition ledger, so none of their proofs is "
-                      "recorded as along PM's lines. From data/progress.json; the same counts are in the "
-                      "chapter table of docs/PROGRESS.md.", theme)
+                      f"{commit}." + chapters_subtitle(p) + " From data/progress.json; the same counts are in "
+                      "the chapter table of docs/PROGRESS.md.", theme)
     parts, y = coverage_legend(theme, y + 12)
     body.extend(parts)
     y += 14
-    bar_x, bar_w = 70, WIDTH - 70 - 16 - 262
+    notes = {c["chapter"]: chapter_note(c) for c in p["vol1_by_chapter"]}
+    # a label longer than its column breaks after "; "
+    split = {k: [x + (";" if j < len(v.split("; ")) - 1 else "") for j, x in enumerate(v.split("; "))]
+             if text_width(v, 11) > 262 else [v] for k, v in notes.items()}
+    note_w = max(text_width(x, 11) for v in split.values() for x in v) + 10
+    bar_x = 70
+    bar_w = WIDTH - bar_x - 16 - max(note_w, 262)
     lines = []
     for c in p["vol1_by_chapter"]:
         total = c["assertions"]
-        body.append(label(16, y + 15, f"✱{c['chapter']}", theme["ink"], bold=True))
-        body.extend(segmented_bar(bar_x, y + 2, bar_w, 20, total, coverage_parts(c, total), theme))
-        note = f"{c['proved']} of {total} proved"
-        note += f"; {c['followed']} along PM's lines" if c["ledger"] else "; no ledger"
-        body.append(label(bar_x + bar_w + 10, y + 16, note, theme["ink2"], size=11))
-        lines.append(f"✱{c['chapter']}: {note}")
-        y += 28
+        rows = split[c["chapter"]]
+        h = 28 + 14 * (len(rows) - 1)
+        mid = y + (h - 28) / 2
+        body.append(label(16, mid + 15, f"✱{c['chapter']}", theme["ink"], bold=True))
+        body.extend(segmented_bar(bar_x, mid + 2, bar_w, 20, total, coverage_parts(c, total), theme))
+        for j, row in enumerate(rows):
+            body.append(label(bar_x + bar_w + 10, mid + 16 - 7 * (len(rows) - 1) + 14 * j, row, theme["ink2"],
+                              size=11))
+        lines.append(f"✱{c['chapter']}: {notes[c['chapter']]}")
+        y += h
     description = (f"At commit {commit}, chapters of Vol I with at least one statement: "
                    + "; ".join(lines) + ".")
     return document("Vol I, chapter by chapter", description, y + 6, body, theme)

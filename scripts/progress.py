@@ -21,6 +21,10 @@ first commit with a CHANGELOG.md, the last commit of the line whose commit date,
 before the release's date. A point that this script cannot measure at its commit is recorded as not
 measurable, with the reason; no number is ever entered by hand.
 
+Besides the counts, the record gives ✱9 by its own method (PM/Found9/), which the tables do not count:
+its numbered propositions from data/star9f_ledger.json and what each reading derives, read from the
+summary table of docs/STAR9_READINGS.md.
+
 Usage: python3 scripts/progress.py [--ref REV] [--update] [--check] [--vol2-html PATH] [--version]
   prints the tables;
   --update   writes data/progress.json and data/progress_history.json for REV (default HEAD), and the
@@ -36,7 +40,7 @@ import json, logging, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen_axiomcheck import declared   # (full name, is theorem) of a Lean file's public declarations
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 RELEASED = "2026-11-29"
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -58,6 +62,11 @@ SUBJECT = {2: "immediate consequences of the primitive propositions", 3: "the lo
            21: "general theory of relations", 22: "calculus of classes", 23: "calculus of relations",
            24: "the universal class, the null-class, and the existence of classes",
            25: "the universal relation, the null relation, and the existence of relations"}
+
+# Chapters that the tables count by ✱10's method but that are also formalized by their own method, which the
+# tables do not count: the directory, the ledger and the page that reports the results by that method. Shown
+# for a commit only when the ledger is there.
+OWN_METHOD = {9: {"dir": "PM/Found9/", "ledger": "data/star9f_ledger.json", "page": "docs/STAR9_READINGS.md"}}
 
 
 def git(*a):
@@ -131,7 +140,7 @@ def compute():
     # ✱9–✱10: Star10.lean; no per-proposition ledger. A proof that is one primitive rule of the embedding
     # (QThm.inst/gen/distrib/mp, or q10_1/q10_12 applied to variables) restates a primitive: stated, not proved.
     s10 = src["PM/Star10.lean"]
-    restated = []
+    restated, by_star10 = [], set()
     alld = list(re.finditer(r"^theorem\s+(q\d+_\w+)", s10, re.M))
     for k, m in enumerate(alld):
         mm = re.fullmatch(r"q(\d+)_(\d+)", m.group(1))
@@ -141,6 +150,7 @@ def compute():
         body = s10[m.end():alld[k + 1].start() if k + 1 < len(alld) else len(s10)].split(":=", 1)[1]
         body = re.split(r"\n/--|\n/-!", body)[0].strip()
         stated.add(i)
+        by_star10.add(i)
         if re.fullmatch(r"(QThm\.(inst|gen|distrib|mp)|q10_1|q10_12)( [\wφψχ]+)*", body):
             restated.append(i)
         elif not UNSOUND.search(s10):
@@ -150,6 +160,7 @@ def compute():
     ledgers = [f for f in git("ls-tree", "-r", "--name-only", LEAN_REF, "data/").split()
                if re.fullmatch(r"data/star\d+_ledger\.json", f)]
     led = {x["id"]: x for f in ledgers for x in json.loads(LG(f))}
+    data_files = set(git("ls-tree", "-r", "--name-only", LEAN_REF, "data/").split())
     later = {}   # chapter >= 11 not in Vol I's list: Vol II/III
     for f, s in src.items():
         if f == "PM/Star10.lean": continue
@@ -187,9 +198,14 @@ def compute():
     for c in sorted({ch(i) for i in stated}):
         A = {i for i in cat if ch(i) == c and cat[i] == "assertion"}
         pg = [pages[i] for i in cat if ch(i) == c and pages[i]]
+        own = OWN_METHOD.get(c)
         by_chapter.append({"chapter": c, "pages": [min(pg), max(pg)], "assertions": len(A),
                            "stated": len(stated & A), "proved": len(proved & A), "followed": len(followed & A),
-                           "ledger": 2 <= c <= 5 or any(i in led for i in A)})
+                           "ledger": 2 <= c <= 5 or any(i in led for i in A),
+                           # counted here by ✱10's method (PM/Star10.lean), which keeps no per-proposition ledger
+                           "star10_method": bool(by_star10 & A),
+                           # the chapter by its own method, not counted here: where it is and where it is reported
+                           "own_method": own if own and own["ledger"] in data_files else None})
 
     lab = vol2_labels()
     v2 = {k: p for k, p in lab.items() if 100 <= k[0] <= 234}
@@ -318,6 +334,27 @@ def markdown_units(d):
             f"the tables below, `{d['lean_commit']}`, and are generated with them.\n")
 
 
+def chapters_list(cs):
+    return " and ".join(f"✱{c}" for c in cs) if len(cs) <= 2 else ", ".join(f"✱{c}" for c in cs[:-1]) + f" and ✱{cs[-1]}"
+
+
+def star10_note(d):
+    """Footnote a's sentence on the chapters counted by ✱10's method and those also formalized by their own
+    method, from the record's flags (`star10_method`, `own_method`); empty if there are none."""
+    s10 = [c["chapter"] for c in d["vol1_by_chapter"] if c["star10_method"]]
+    out = ""
+    if s10:
+        out += (f"{chapters_list(s10)} {'are' if len(s10) > 1 else 'is'} counted here by ✱10's method, which keeps no "
+                "per-proposition ledger (\"ns\" in the [formalization table](FORMALIZATION_COMPARISON.md)), so "
+                f"{'they add' if len(s10) > 1 else 'it adds'} 0 here. ")
+    for c in d["vol1_by_chapter"]:
+        o = c["own_method"]
+        if o:
+            out += (f"✱{c['chapter']} by its own method (`{o['dir']}`, ledger `{o['ledger']}`) is not counted here; "
+                    f"its results are in [{o['page'].split('/')[-1]}]({o['page'].split('/')[-1]}). ")
+    return out
+
+
 def markdown(d):
     v1, v2, v3 = d["vol1"], d["vol2"], d["vol3"]
     sym = {"done": "✅ done", "in progress": "🟡 in progress", "not started": "⬜ not started"}
@@ -393,9 +430,7 @@ def markdown(d):
                 s += ". Not counted: " + "; ".join(f"{', '.join(lbl(i) for i in k)} ({w})" for k, w in why.items())
         L.append(f"| {m['what']} | {fmt_pages(m)} | {s} |")
     L.append("")
-    nr = [r for c in d["vol1_by_range"].values() for r in c["followed_not_recorded_ranges"]]
-    L.append("ᵃ Counted only where this repository keeps a per-proposition ledger. "
-             + ("✱9–✱10 have none (\"ns\" in the [formalization table](FORMALIZATION_COMPARISON.md)), so they add 0 here. " if set(nr) >= {"9", "10"} else "")
+    L.append("ᵃ Counted only where this repository keeps a per-proposition ledger. " + star10_note(d)
              + f"{len(d['restated_primitives'])} stated items "
              f"({', '.join(lbl(x) for x in d['restated_primitives'])}) are primitive rules "
              "of the system, so they are not counted as proved.")
@@ -486,7 +521,11 @@ def markdown_parts(d):
     if r10:
         L.append(f"The {WORDS.get(len(r10), str(len(r10)))} ✱10 assertions not counted "
                  f"({', '.join(lbl(i) for i in r10)}) are primitive rules here.")
-    L.append("✱9 is counted by ✱10's method; ✱9 by its own method (`PM/Found9/`) is not counted.")
+    for c in d["vol1_by_chapter"]:
+        if c["star10_method"] and c["own_method"]:
+            page = c["own_method"]["page"].split("/")[-1]
+            L.append(f"✱{c['chapter']} is counted by ✱10's method; ✱{c['chapter']} by its own method "
+                     f"(`{c['own_method']['dir']}`) is not counted here ([{page}]({page})).")
     return "\n".join(L) + "\n"
 
 
@@ -542,6 +581,43 @@ def releases(text):
     return out
 
 
+def star9_own_method():
+    """✱9 by its own method at LEAN_REF, which the tables do not count: its numbered propositions, from the
+    ledger, and how many each reading derives along PM's lines and which it does not, read from the summary
+    table of docs/STAR9_READINGS.md (written by scripts/star9_readings.py from Checks/Star9Readings.lean,
+    its counts pinned by tests/test_star9_readings.py). None where the commit has no ledger."""
+    o = OWN_METHOD[9]
+    if o["ledger"] not in git("ls-tree", "-r", "--name-only", LEAN_REF, "data/").split():
+        return None
+    numbered = [r["id"] for r in json.loads(LG(o["ledger"])) if r["id"].startswith("*9.") and r["category"] == "assertion"]
+    tables, cur = [], []   # the page's tables, each a list of rows of cells
+    for line in LG(o["page"]).splitlines() + [""]:
+        if line.startswith("|"):
+            cur.append([c.strip() for c in line.strip().strip("|").split("|")])
+        elif cur:
+            tables.append(cur)
+            cur = []
+    summary = [t for t in tables if any(r[0].startswith("numbered ✱9 propositions") for r in t)]
+    pick = lambda prefix: [r[1:] for r in summary[0] if r[0].startswith(prefix)] if len(summary) == 1 else []
+    heads, derived, not_derived = pick(""), pick("numbered ✱9 propositions"), pick("not derived")
+    if not (heads and len(derived) == 1 and len(not_derived) == 1):
+        raise SystemExit(f"progress.py: {o['page']} has no one summary table with the rows 'numbered ✱9 "
+                         "propositions' and 'not derived'")
+    readings = []
+    for head, got, missing in zip(heads[0], derived[0], not_derived[0]):
+        m = re.fullmatch(r"(\d+) of (\d+)", got)
+        ids = [] if missing == "none" else [x.replace("✱", "*").replace("·", ".") for x in missing.split(", ")]
+        if not m or int(m.group(2)) != len(numbered) or int(m.group(1)) != len(numbered) - len(ids):
+            raise SystemExit(f"progress.py: {o['page']}: reading {head!r} derives {got!r}, not derived {missing!r}, "
+                             f"but the ledger has {len(numbered)} numbered ✱9 propositions")
+        letter, name = head.split(", ", 1)
+        readings.append({"reading": letter, "name": name, "derived": int(m.group(1)), "not_derived": ids,
+                         "as_printed": name == "as printed"})
+    if [r["as_printed"] for r in readings].count(True) != 1:
+        raise SystemExit(f"progress.py: {o['page']}: expected one reading 'as printed', got {heads[0]}")
+    return {**o, "numbered": len(numbered), "readings": readings}
+
+
 def record(d):
     """data/progress.json: everything the tables and charts show, for one commit."""
     out = {"meta": {"what": "Progress of the formalization at one commit, measured by scripts/progress.py from "
@@ -556,6 +632,7 @@ def record(d):
         if k not in ("lean_ref", "lean_commit", "commit"):
             out[k] = v
     out["checks"] = checks()
+    out["star9_own_method"] = star9_own_method()
     return out
 
 

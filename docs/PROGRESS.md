@@ -12,8 +12,9 @@ do not edit them by hand. `scripts/progress.py` ([scripts/README.md](../scripts/
 files and ledgers at a git commit and the item lists in `data/`, and writes the tables and
 [data/progress.json](../data/progress.json); `scripts/render.py` draws the charts from that file and from
 [data/roadmap.json](../data/roadmap.json). In the charts, green is an assertion proved along PM's lines,
-aqua one proved but not recorded as along PM's lines (✱9 and ✱10 have no ledger), blue one stated but not
-proved, and gray one not stated.
+aqua one proved but not recorded as along PM's lines (✱9 and ✱10, counted here by ✱10's method, which
+keeps no per-proposition ledger; ✱9 by its own method is reported in [STAR9_READINGS.md](STAR9_READINGS.md)),
+blue one stated but not proved, and gray one not stated.
 
 <!-- generated:chart-volumes:start -->
 <picture>
@@ -50,6 +51,9 @@ Vols II and III are not started.
 The two ✱10 assertions not counted (✱10·1, ✱10·12) are primitive rules here.
 ✱9 is counted by ✱10's method; ✱9 by its own method (`PM/Found9/`) is not counted.
 <!-- progress-parts:end -->
+
+<!-- generated:star9-own-method:start -->
+<!-- generated:star9-own-method:end -->
 
 Not yet done:
 

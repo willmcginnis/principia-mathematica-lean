@@ -16,8 +16,9 @@ changes no figure and no claim. The latest version and its date are also in [CIT
 - **A front page that rarely moves** (README.md, docs/MAINTAINING.md, CONTRIBUTING.md, docs/README.md):
   routine updates go to docs/PROGRESS.md and leave the README alone; docs/MAINTAINING.md says what a routine
   update touches and what counts as a major milestone, and docs/README.md gives each page how often it
-  changes. Off the README: the counts of ✱9 under its four readings, which the README now summarizes without
-  counts, pointing to docs/STAR9_READINGS.md, where each was already stated and pinned (and to
+  changes. Off the README: the detailed counts of ✱9 under its four readings, which stay on
+  docs/STAR9_READINGS.md, where each was already stated and pinned; the README keeps one generated sentence
+  of what ✱9 by its own method derives under each reading, read from that page and the ledger (and points to
   docs/STAR9_FOUNDATION.md for the agreement with ✱10's method); the status table, now generated at the
   commit of the other tables, with its notes and the list of what is not yet done, to docs/PROGRESS.md; the
   check counts of "Build and check", already in docs/VERIFICATION.md; and the roadmap's lists of tasks,
@@ -49,6 +50,13 @@ changes no figure and no claim. The latest version and its date are also in [CIT
   and keeps the moved tasks and milestones as they stood, with no state changed. What this repository has
   done of that work, the census of the kernel features it uses and the re-check of the build by con-leche,
   stays documented here (docs/KERNEL_CENSUS.md, docs/VERIFICATION.md).
+- **✱9 and ✱10 counted by ✱10's method, said so** (scripts/progress.py, scripts/charts.py, scripts/render.py,
+  docs/PROGRESS.md, README.md): the chapter tables count ✱9 and ✱10 by ✱10's method (PM/Star10.lean), which
+  keeps no per-proposition ledger; the chart, its labels and footnote a now say so, from flags in the record
+  (`star10_method`, `own_method`), and point to docs/STAR9_READINGS.md for ✱9 by its own method (PM/Found9/,
+  data/star9f_ledger.json), which the tables do not count. README.md and docs/PROGRESS.md give what ✱9 by its
+  own method derives under each reading, generated from the record (`star9_own_method`), which reads it from
+  docs/STAR9_READINGS.md's summary table and the ledger; `tests/test_star9_readings.py` pins that sentence.
 
 ## 2026-11-28
 

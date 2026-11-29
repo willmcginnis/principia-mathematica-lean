@@ -36,7 +36,7 @@ from pathlib import Path
 
 import charts
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 RELEASED = "2026-11-29"
 
 REPO = Path(__file__).resolve().parent.parent
@@ -138,6 +138,40 @@ def block_readme_milestones(depth: int) -> list[str]:
     return out + stamp(["roadmap"])
 
 
+WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
+
+
+def star9_sentence(progress: dict, depth: int) -> str:
+    """The sentence on ✱9 by its own method, which the tables do not count, from the record's
+    `star9_own_method` (the ledger's numbered propositions, and docs/STAR9_READINGS.md's summary table)."""
+    o = progress.get("star9_own_method")
+    if not o:
+        raise DataError("data/progress.json has no star9_own_method: run python3 scripts/progress.py --update")
+    n = o["numbered"]
+    printed = next(r for r in o["readings"] if r["as_printed"])
+    repaired = [r for r in o["readings"] if not r["as_printed"]]
+    lbl = charts.lbl
+    out = (f"**✱9 by its own method** (`{o['dir']}`, not counted in the progress figures): of its {n} numbered "
+           f"propositions, {printed['derived']} are derived along PM's lines under the definitions as printed "
+           f"(reading {printed['reading']})")
+    if printed["not_derived"]:
+        out += f", with {', '.join(lbl(i) for i in printed['not_derived'])} not derived"
+    letters = [r["reading"] for r in repaired]
+    names = ", ".join(letters[:-1]) + f" and {letters[-1]}" if len(letters) > 1 else letters[0]
+    if all(r["derived"] == n for r in repaired):
+        out += (f", and all {n} under each of the {WORDS.get(len(repaired), str(len(repaired)))} repaired "
+                f"readings ({names})")
+    else:
+        out += ", and under the repaired readings " + "; ".join(
+            f"{r['reading']} {r['derived']} of {n}" for r in repaired)
+    return out + f"; what each reading derives, and how: {page(o['page'], depth)}."
+
+
+def block_star9_own_method(depth: int) -> list[str]:
+    progress, _, _ = inputs()
+    return [star9_sentence(progress, depth)] + stamp(["progress"])
+
+
 def block_checks_table(depth: int) -> list[str]:
     progress, _, _ = inputs()
     rows = []
@@ -213,13 +247,14 @@ BLOCKS = {
     "chart-checks": chart_block("checks"),
     "chart-history": chart_block("history"),
     "chart-milestones": chart_block("milestones"),
+    "star9-own-method": block_star9_own_method,
 }
 
 # Every file with regions of this script, and exactly the blocks it must carry, in order. A marker removed,
 # renamed, moved to another page or repeated fails the run, so a page cannot silently stop being checked.
 TARGETS = {
-    "README.md": ("readme-milestones", "chart-volumes"),
-    "docs/PROGRESS.md": ("chart-volumes", "chart-chapters", "chart-checks", "checks-table",
+    "README.md": ("star9-own-method", "readme-milestones", "chart-volumes"),
+    "docs/PROGRESS.md": ("chart-volumes", "chart-chapters", "star9-own-method", "chart-checks", "checks-table",
                          "chart-milestones", "milestones-table"),
     "docs/HISTORY.md": ("chart-history", "history-table"),
 }
