@@ -62,6 +62,7 @@ class Scratch:
 
     def __init__(self, path):
         self.path = Path(path)
+        self.path.mkdir(parents=True)
         self.git("init", "-q", "-b", "main")
 
     def git(self, *args, day="2026-01-01"):
@@ -193,7 +194,7 @@ class ProgressRecord(unittest.TestCase):
         first = re.search(r"^## .*$", text, re.M)
         changed = text[:first.start()] + "## 99.0.0 — 2099-01-01\n\n- planted\n\n" + text[first.start():]
         problems = self.progress(CHANGELOG=changed).check()
-        self.assertTrue(any("99.0.0 2099-01-01" in x for x in problems), problems)
+        self.assertTrue(any("the release 99.0.0 — 2099-01-01, which the history" in x for x in problems), problems)
 
     def test_a_release_removed_or_reordered_fails(self):
         """The releases of CHANGELOG.md are compared, in order, with those the history was measured for, in

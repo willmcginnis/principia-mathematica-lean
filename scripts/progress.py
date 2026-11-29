@@ -662,6 +662,11 @@ def releases(text):
     return out
 
 
+def release_name(rel):
+    """A release as its heading names it: "X.Y.Z — YYYY-MM-DD", or the date alone."""
+    return f"{rel[0]} — {rel[1]}" if rel[0] else rel[1]
+
+
 def unrecognised_headings(text):
     """The second-level headings of a CHANGELOG.md that name a date or a version but are not release headings
     in the form RELEASE reads ("## YYYY-MM-DD", "## X.Y.Z — YYYY-MM-DD", with an em dash): such a heading
@@ -955,7 +960,8 @@ def check():
         problems.append(f"data/progress_history.json cannot be read: {e}")
         lost = {}
     for (version, day), c in sorted(lost.items(), key=lambda x: x[0][1]):
-        problems.append(f"data/progress_history.json no longer measures the release {version or ''} {day}, "
+        problems.append(f"data/progress_history.json no longer measures the release "
+                        f"{release_name((version, day))}, "
                         f"which it measured at {c[:7]}: a measurement that worked must keep working")
     t = open(PROGRESS_MD, encoding="utf-8").read()
     if progress_md(t, d, lists[0]) != t:
@@ -970,11 +976,11 @@ def check():
     have, now = releases(git("show", f"{commit}:CHANGELOG.md")), releases(changelog)
     for rel in now:
         if rel not in have:
-            problems.append(f"CHANGELOG.md has the release {rel[0] or ''} {rel[1]}, which the history through "
+            problems.append(f"CHANGELOG.md has the release {release_name(rel)}, which the history through "
                             f"{commit[:7]} does not: commit it, then run python3 scripts/progress.py --update")
     for rel in have:
         if rel not in now:
-            problems.append(f"the history through {commit[:7]} has the release {rel[0] or ''} {rel[1]}, which "
+            problems.append(f"the history through {commit[:7]} has the release {release_name(rel)}, which "
                             "CHANGELOG.md no longer has: commit the change, then run python3 scripts/progress.py "
                             "--update")
     if [r for r in now if r in have] != [r for r in have if r in now]:
