@@ -1,7 +1,69 @@
 {
- "tool": "scripts/pm_mm/pm_mm.py 0.1.0 (2026-11-29); ExportDerivations.lean 0.1.0",
+ "tool": "scripts/pm_mm/pm_mm.py 0.2.0 (2026-11-29); ExportDerivations.lean 0.1.0",
  "lean": "4.34.1",
- "source_digest": "3df109236b0b70fdbcc9a5de88b02b02881af530275a93f5a16354e724b7bf15",
+ "source_digest": "251984f7d1d8676985a0d03cc313ac813536c4925d3c0c5950960cbca41e9e83",
+ "source_commit": {
+  "commit": "9a1f05c5362ae82bb2c80a7be07203d86dc75074",
+  "means": "the last commit that changed a file the export reads (pm_mm.py's source_files: the Lean files, the two exporter files, the subject list, the data files); each of those files is, where the outputs were generated, what it is at that commit"
+ },
+ "databases": [
+  {
+   "file": "metamath/pm.mm",
+   "sha256": "509a29ca970d00edc55cc29fa4a284cc51164226f7b0159c62af29aed22f9d91",
+   "theorems": 193,
+   "assumed": 21,
+   "assumed_by_class": {
+    "from_pm": [
+     "ax-mp",
+     "ax-taut",
+     "ax-add",
+     "ax-perm",
+     "ax-assoc",
+     "ax-sum",
+     "df-imp",
+     "df-and",
+     "df-iff"
+    ],
+    "formula_building": [
+     "wn",
+     "wo",
+     "wi",
+     "wa",
+     "wb"
+    ],
+    "scaffolding_not_from_pm": [
+     "wdf",
+     "cv-refl",
+     "cv-sym",
+     "cv-trans",
+     "cv-neg",
+     "cv-or",
+     "cv-mp"
+    ]
+   }
+  },
+  {
+   "file": "metamath/pm-unfolded.mm",
+   "sha256": "84982912e164571145ff9ee1c5c369c1dab533bdeb3c03c272e1cbb3c58e80c1",
+   "theorems": 193,
+   "assumed": 8,
+   "assumed_by_class": {
+    "from_pm": [
+     "ax-mp",
+     "ax-taut",
+     "ax-add",
+     "ax-perm",
+     "ax-assoc",
+     "ax-sum"
+    ],
+    "formula_building": [
+     "wn",
+     "wo"
+    ],
+    "scaffolding_not_from_pm": []
+   }
+  }
+ ],
  "subject": {
   "file": "data/pm_mm_roots.txt",
   "count": 195,
