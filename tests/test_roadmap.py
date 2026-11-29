@@ -81,27 +81,39 @@ class Roadmap(unittest.TestCase):
             self.assertNotIn("@media", p.read_text(encoding="utf-8"), p.name)
 
     def test_check_svg_fails_on_a_planted_fault(self):
-        """check_svg.py itself: a media query, a missing partner, a light background in a dark file, and texts
-        that differ between the two files of a pair each fail it."""
+        """check_svg.py itself: a media query, a missing partner, a light background in a dark file, texts
+        that differ between the two files of a pair, and a mark that differs in one file of a pair only (a
+        box's width, an arrow removed) each fail it; the unchanged pairs pass."""
         import tempfile
         light = (CHARTS / "overview-light.svg").read_text(encoding="utf-8")
         dark = (CHARTS / "overview-dark.svg").read_text(encoding="utf-8")
+        deps_light = (CHARTS / "deps-light.svg").read_text(encoding="utf-8")
+        deps_dark = (CHARTS / "deps-dark.svg").read_text(encoding="utf-8")
         bg_dark = re.search(r"\.bg\{fill:(#[0-9a-f]{6})\}", dark).group(1)
         bg_light = re.search(r"\.bg\{fill:(#[0-9a-f]{6})\}", light).group(1)
+        card = re.search(r'<rect x="[\d.]+" y="[\d.]+" width="([\d.]+)" height="[\d.]+" rx="6" class="card"/>', dark)
+        wider = dark[:card.start(1)] + f"{float(card.group(1)) + 6:.1f}" + dark[card.end(1):]
+        arrow = re.search(r'<path d="[^"]*" class="edge" marker-end="url\(#ah\)"/>\n', deps_dark)
+        no_arrow = deps_dark[:arrow.start()] + deps_dark[arrow.end():]
         faults = {
             "a media query": (light.replace("</style>", "@media (prefers-color-scheme: dark) {}\n</style>"), dark),
             "a light background in the dark file": (light, dark.replace(f".bg{{fill:{bg_dark}}}", f".bg{{fill:{bg_light}}}")),
             "texts differing in a pair": (light, dark.replace(">Roadmap<", ">Road map<", 1)),
             "a missing partner": (light, None),
+            "a box wider in one file of a pair": (light, wider),
+            "an arrow removed in one file of a pair": (deps_light, no_arrow),
         }
-        for what, (lt, dk) in faults.items():
+        for what, (lt, dk) in {**faults, "the overview as drawn": (light, dark),
+                               "the dependency view as drawn": (deps_light, deps_dark)}.items():
             with self.subTest(what), tempfile.TemporaryDirectory() as d:
                 (pathlib.Path(d) / "x-light.svg").write_text(lt, encoding="utf-8")
                 if dk is not None:
                     (pathlib.Path(d) / "x-dark.svg").write_text(dk, encoding="utf-8")
                 files = [str(p) for p in sorted(pathlib.Path(d).glob("*.svg"))]
                 code, out = run([sys.executable, "scripts/check_svg.py", *files])
-                self.assertEqual(code, 1, f"{what}: {out}")
+                self.assertEqual(code, 1 if what in faults else 0, f"{what}: {out}")
+                if what.startswith(("a box", "an arrow")):
+                    self.assertIn("differ in more than colour", out)
 
     def test_dependencies_stated_in_the_prose_match_the_data(self):
         text = PAGE.read_text(encoding="utf-8")
@@ -240,11 +252,9 @@ class Roadmap(unittest.TestCase):
         d, _, _ = roadmap_chart.load()
         te = roadmap_chart.elsewhere(d)
         section = PAGE.read_text(encoding="utf-8").split("### Tracked elsewhere", 1)[1].split("\n## ", 1)[0]
+        # only what stays true once metamath/pm.mm lands; the export's status is pinned by
+        # test_metamath_export_sentence_follows_the_tree, which follows the tree
         self.assertIn("Their status, as kept when they moved: 2 done, 21 not started.", section)
-        self.assertIn("As of 2026-11-29 this repository has no Metamath export; one is being built on an "
-                      "unmerged branch (directly from the Lean derivations of ✱1–✱5; the rows below that "
-                      "build pm.mm from a finite core are the plan as it stood when the work moved), and "
-                      "checking it with Metamath verifiers is tracked on the other board.", section)
         for e in te["groups"]:
             self.assertIn(e["kept_here"], section)
             for lf in [lf for sg in e["group"]["subgroups"] for lf in sg["leaves"]]:
@@ -255,11 +265,17 @@ class Roadmap(unittest.TestCase):
         """The sentence that this repository has no Metamath export (`kept_here`, and docs/ROADMAP.md, which
         is generated from it) is there exactly when metamath/pm.mm is not: the test passes with no pm.mm and
         the sentence, or with pm.mm and no such sentence, so that the sentence cannot go stale unnoticed when
-        the branch that builds pm.mm merges."""
+        the branch that builds pm.mm merges. This is the one test of the export's current status; the other
+        tests of the section pin only what stays true after the export lands."""
         claim = "this repository has no Metamath export"
+        sentence = ("As of 2026-11-29 this repository has no Metamath export; one is being built on an "
+                    "unmerged branch (directly from the Lean derivations of ✱1–✱5; the rows below that build "
+                    "pm.mm from a finite core are the plan as it stood when the work moved), and checking it "
+                    "with Metamath verifiers is tracked on the other board.")
         te = roadmap_chart.elsewhere(roadmap_chart.load()[0])
         in_data = [e["anchor"] for e in te["groups"] if claim in e.get("kept_here", "")]
-        in_page = claim in PAGE.read_text(encoding="utf-8")
+        page = PAGE.read_text(encoding="utf-8")
+        in_page = claim in page
         if (ROOT / "metamath" / "pm.mm").exists():
             self.assertFalse(in_data or in_page,
                              "metamath/pm.mm is in the repository, but data/roadmap.json "
@@ -269,6 +285,8 @@ class Roadmap(unittest.TestCase):
             self.assertTrue(in_data and in_page,
                             "metamath/pm.mm is not in the repository, so data/roadmap.json "
                             f"(tracked_elsewhere, kept_here) and docs/ROADMAP.md must say \"{claim}\"")
+            section = page.split("### Tracked elsewhere", 1)[1].split("\n## ", 1)[0]
+            self.assertIn(sentence, section)
 
     def test_no_field_that_nothing_reads(self):
         """The groups of this plan carry no "tagline", which nothing drew or listed (the moved group keeps its

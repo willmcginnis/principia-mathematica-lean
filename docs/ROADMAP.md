@@ -450,7 +450,7 @@ project already does for the readings of "predicative".
 
 ### Waits for a dependency
 
-These are the main gates; the dependency view below shows every one. <!-- deps: none --> The gates that
+These are the main gates; the dependency view below shows the gates between tasks still tracked here. <!-- deps: none --> The gates that
 involve the work tracked elsewhere (pm.mm, the exports, the Rocq re-check, the model in ZFC, Lean's kernel)
 are those of the plan as it stood when that work moved; they are now planned on its board
 ([Tracked elsewhere](#tracked-elsewhere)). <!-- deps: none --> Every sentence
@@ -635,9 +635,10 @@ theory, and so to prove it consistent (Carneiro, 2019, for the type theory speci
 assumption is sufficient; it is not shown to be necessary. By the previous paragraph, once Lean proves
 Con(ZFC), ZFC itself, if consistent, does not prove the consistency of Lean's type theory. Both links are
 relative consistency results; neither shows any of these systems consistent outright. Mechanized proofs of
-both directions exist (listed with the tasks above), so the tasks cite them, re-check them on a pinned
-toolchain, and state exactly what each proves: in which system, from which hypotheses, for which type
-theory, and how many universe levels.
+both directions exist (their prior-work entries are kept with the tasks that moved, in
+[data/roadmap.json](../data/roadmap.json), `tracked_elsewhere`), so those tasks, as planned when they moved,
+cite them, re-check them on a pinned toolchain, and state exactly what each proves: in which system, from
+which hypotheses, for which type theory, and how many universe levels.
 
 A model of Lean's type theory is a model of a calculus; it does not verify the program that checks proofs.
 That is the separate work on Lean's kernel, which in turn does not need a ZFC model. <!-- deps: not lz-2 > lk-census lk-restricted lk-proof -->
@@ -648,9 +649,10 @@ the Lean Kernel Arena), one per code family: separately written ones such as nan
 and Lean4Lean (Lean), whose own documentation says it follows the C++ kernel closely and is not really an
 independent implementation, so it guards less against bugs the two share. Two of them run now: since
 2026-10-15 con-leche (`--verified`) and nanoda re-check an export of the library and the pinned
-statements, Lean's core library included, in `tests/run_all.sh`, which CI runs on every push, and in the
-release check ([VERIFICATION.md](VERIFICATION.md#external-checkers)); a checker of another family is still
-to be added. The plan verifies the kernel in four stages: (a) a census of the kernel features this project
+statements, Lean's core library included, in `tests/run_all.sh` and in the release check
+([VERIFICATION.md](VERIFICATION.md#external-checkers)). CI runs `tests/run_all.sh` on every push with
+`SKIP_EXTERNAL=1`, which leaves these two checkers out, so they run in a full local run of
+`tests/run_all.sh` and before a release, not in CI. A checker of another family is still to be added. The plan verifies the kernel in four stages: (a) a census of the kernel features this project
 exercises (done: [KERNEL_CENSUS.md](KERNEL_CENSUS.md)); (b) Lean4Lean run on the build; (c) a re-check by
 an existing verified checker (done: con-leche, above); (d) an audit of that checker's theorem and of what
 it does not cover. Stage (c) needed only the census, and stage (d) needs stage (c).
@@ -762,8 +764,9 @@ Out of scope:
 - Cryptography, and claims about it.
 - New mathematics beyond PM itself: the aim is to check what Whitehead and Russell wrote, not to extend it.
 - Rewriting PM separately for each foundation (see "One source, many checkers").
-- Lean as a whole: only the kernel fragment this project exercises is verified here, not features or
-  library axioms it does not use.
+- Lean as a whole, beyond the kernel fragment this project exercises (not features or library axioms it
+  does not use): of that fragment, this repository records the census and the external re-check.
+  Verification of the fragment is a milestone on the companion board ([Tracked elsewhere](#tracked-elsewhere)).
 
 ## Where the prior work was read
 
@@ -831,7 +834,7 @@ The plan's data is [data/roadmap.json](../data/roadmap.json). After editing it, 
 PROGRESS.md or PM_CLAIMS.md change, run
 
 ```
-python3 scripts/roadmap_chart.py          # the charts in docs/roadmap/ and every generated region here and in the README
+python3 scripts/roadmap_chart.py          # the charts in docs/roadmap/, every generated region here, and the README's region roadmap (scripts/render.py writes its others)
 python3 scripts/check_svg.py docs/roadmap/*.svg   # an independent check of the charts
 ```
 

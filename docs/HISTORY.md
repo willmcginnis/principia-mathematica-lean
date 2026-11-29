@@ -12,20 +12,28 @@ here is measured from git by `scripts/progress.py` and written to
 - **Which releases.** Every heading of CHANGELOG.md that names a date (`## 2026-10-14`, or
   `## 1.0.0 — 2026-11-29` once releases carry a version), as CHANGELOG.md reads at the commit that
   [data/progress.json](../data/progress.json) measures.
-- **Which commit, for a release.** The last commit of the first-parent line whose CHANGELOG.md has that
-  release as its newest entry ("newest entry" below). Releases older than the first commit with a
-  CHANGELOG.md were written into it afterwards and were never its newest entry; for those, the last
-  commit of the first-parent line whose commit date, as git records it, is on or before the release's
-  date ("commit date" below). The dates are those of UTC, the time zone git records for every commit of
-  this repository (`scripts/progress.py` reads them with `TZ=UTC`, so the rule holds for any commit).
+- **Which commit, for a release.** A commit that belongs to the release: the last commit of the
+  first-parent line whose CHANGELOG.md has that release as its newest entry and whose commit date is on
+  or before the release's date ("newest entry" below). Work is often committed before the next release's
+  heading is written, and the changelog then lists it under that next release; the date keeps it out of
+  this one. A change committed after the release's day counts for the next point even where the changelog
+  lists it under this release, as the entry of 2026-11-28 does for changes committed on 2026-11-29 (UTC).
+  A heading corrected later (its date, or a version added) still stands for the same release: the commits
+  made under the old heading count for the release now at its place, counted from the oldest.
+  Releases older than the first commit with a CHANGELOG.md were written into it afterwards and were never
+  its newest entry; for those, the last commit of the first-parent line whose commit date is on or before
+  the release's date ("commit date" below). The dates are those of UTC, the time zone git records for
+  every commit of this repository (`scripts/progress.py` reads them with `TZ=UTC`, so the rule holds for
+  any commit). The rules, as the script records them, and each commit's date are with the table below.
 - **What is measured there.** The counts of the tables of [PROGRESS.md](PROGRESS.md): numbered assertions
   of Vol I stated, proved, and proved along PM's lines, by the rules `scripts/progress.py` applies today,
-  read from the Lean files and ledgers committed at that commit, out of today's list of PM's numbered
-  items (`data/vol1_items.json`). So every point counts the same way, and when the counting rules change,
-  the whole history is measured again.
-- **What cannot be measured.** Where today's script cannot read a commit's files (an older layout, or a
-  file that did not exist yet), the release is recorded as not measurable, with the reason. No figure is
-  estimated for it.
+  read from the Lean files and ledgers committed at that commit, out of the list of PM's numbered items
+  (`data/vol1_items.json`) committed at the commit the history runs through, the one
+  [data/progress.json](../data/progress.json) measures. So every point counts the same way, and when the
+  counting rules change, the whole history is measured again.
+- **What cannot be measured.** Where no commit qualifies for a release, or today's script cannot read a
+  commit's files (a file that did not exist yet, or a record of one without a field the script reads), the
+  release is recorded as not measurable, with the reason. No figure is estimated for it.
 - **Going forward.** A new dated release in CHANGELOG.md makes `progress.py --check` fail until
   `progress.py --update` has been run at a commit that has it ([MAINTAINING.md](MAINTAINING.md)), so the
   history cannot fall behind the changelog.

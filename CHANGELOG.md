@@ -11,6 +11,9 @@ changes no figure and no claim. The latest version and its date are also in [CIT
 
 ## 1.0.0 — 2026-11-29
 
+- **Corrected A12.** In readings A, C and L, `Rep.distrib` proves ✱10·12 for every p given `Rep` and a
+  variable of every type. Whether those hypotheses are necessary remains open. (The entry of 2026-10-12
+  said that it does so "only given" them.)
 - **A version for the record** (CHANGELOG.md, CITATION.cff): this entry is the first with a version, by the
   rule above; `tests/test_record_version.py` checks that CITATION.cff gives the newest version and its date.
 - **A front page that rarely moves** (README.md, docs/MAINTAINING.md, CONTRIBUTING.md, docs/README.md):
@@ -18,7 +21,9 @@ changes no figure and no claim. The latest version and its date are also in [CIT
   update touches and what counts as a major milestone, and docs/README.md gives each page how often it
   changes. Off the README: the detailed counts of ✱9 under its four readings, which stay on
   docs/STAR9_READINGS.md, where each was already stated and pinned; the README keeps one generated sentence
-  of what ✱9 by its own method derives under each reading, read from that page and the ledger, and the
+  of what ✱9 by its own method derives under each reading, read from that page and the ledger (reading A
+  with the convention it adds where ✱9 gives no order for two quantifiers, and how many of what A derives
+  follow a printed demonstration and how many reconstruct a hint), and the
   condition under which ✱9's method agrees with ✱10's (a variable of every type and `Rep`, PM's claim of
   p. 142, which is not proved; docs/STAR9_FOUNDATION.md); the status table, now generated at the
   commit of the other tables, with its notes and the list of what is not yet done, to docs/PROGRESS.md; the
@@ -30,19 +35,24 @@ changes no figure and no claim. The latest version and its date are also in [CIT
 - **The progress record as data, with charts** (data/progress.json, scripts/progress.py, scripts/render.py,
   scripts/charts.py, docs/charts/, docs/PROGRESS.md): `progress.py --update` writes everything the tables
   and charts show, for the commit it names, and what the standing checks cover, counted from the files they
-  read; `progress.py --check` fails if any of it differs from what git gives. Charts, each drawn for GitHub's
-  light and dark themes and shown through a `<picture>` element: Vol I, its ranges and Vol II; Vol I by
-  chapter; the standing checks; the roadmap's milestones. No figure changed: the tables now name the
-  current commit, with the same counts as at `22c5aff`.
+  read; `progress.py --check` fails if any of it differs from what git gives. The item lists that give the
+  totals (data/vol1_items.json, data/vol2_labels.json) are read from the commit measured, like the Lean
+  files. Charts, each drawn for GitHub's light and dark themes and shown through a `<picture>` element: Vol I
+  and its ranges, with Vol II given as its count of numbered labels, definitions included, since its
+  assertion total is unknown; Vol I by chapter; the standing checks; the roadmap's milestones. No figure
+  changed: the tables now name the current commit, with the same counts as at `22c5aff`.
 - **Progress over time** (data/progress_history.json, docs/HISTORY.md): Vol I's counts at each dated release
-  of this changelog, measured from git by `progress.py` at a commit chosen by rule, never typed;
-  2026-10-04 and 2026-10-08 cannot be measured by today's script, and are recorded with the reason. A new
-  dated release makes `progress.py --check` fail until it is measured.
+  of this changelog, measured from git by `progress.py` at a commit chosen by rule, never typed: the last
+  commit whose changelog has the release as its newest entry and whose commit date (UTC) is on or before
+  the release's date, so that no work committed later is credited to it; the rules and each commit's date
+  are shown with the table. 2026-10-04 and 2026-10-08 cannot be measured by today's script, and are
+  recorded with the reason. A new dated release makes `progress.py --check` fail until it is measured.
 - **The roadmap's charts in the same palette, light and dark** (scripts/roadmap_chart.py, docs/roadmap/,
   scripts/check_svg.py): each chart is a pair of files; a task's status has its colour as well as its
   shape. The alternative text of the overview, which gave five milestones where the data has six, is now
   generated from the data. `check_svg.py` checks that each file is one theme of a pair and that the two
-  differ only in colour.
+  differ only in colour: the same size, texts and elements with the same attributes once every colour is
+  set aside.
 - **Checking underneath is planned on its own board** (data/roadmap.json, docs/ROADMAP.md, README.md,
   scripts/roadmap_chart.py, scripts/render.py): the roadmap's group "Checking underneath" and its two
   milestones, Lean's kernel fragment verified and The derivations' fragment of Lean grounded in ZF, are
@@ -65,8 +75,11 @@ changes no figure and no claim. The latest version and its date are also in [CIT
   `progress.py --check` fails if a file the record is measured from changed after the commit it names, if
   the measurement reads a file its list of inputs does not cover, and if a release a committed history
   measured is no longer measured (a release whose version or date has changed is a different release, and is
-  not counted as lost); only a missing file or field, or a failed `git` command, makes a release
-  not measurable, so a fault of the script stops the run. The ✱9 ledger's rows checked by
+  not counted as lost; every committed version reachable from HEAD is read, a merged side branch's
+  included), if CHANGELOG.md's dated releases, in order, are not those the history was measured for, and if
+  a heading names a date or a version but is not in the form of a release heading; only a file, or a field
+  of a record in one, that the commit lacks makes a release not measurable, decided where it is read, so a
+  fault of the script, or any other failure of `git`, stops the run. The ✱9 ledger's rows checked by
   Checks/LedgerCheck.lean are a row of the checks, tied to that check's output. Commit dates are read in UTC.
   `roadmap_chart.py --check` is a step of `tests/run_all.sh`. docs/MAINTAINING.md: an update is two commits,
   the work and then the record, squashed or not. data/roadmap.json: the groups' unread `tagline` is gone (the

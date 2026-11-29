@@ -36,7 +36,7 @@ from pathlib import Path
 
 import charts
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 RELEASED = "2026-11-29"
 
 REPO = Path(__file__).resolve().parent.parent
@@ -138,12 +138,10 @@ def block_readme_milestones(depth: int) -> list[str]:
     return out + stamp(["roadmap"])
 
 
-WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
-
-
 def star9_sentence(progress: dict, depth: int) -> str:
     """The sentence on ✱9 by its own method, which the tables do not count, from the record's
-    `star9_own_method` (the ledger's numbered propositions, and docs/STAR9_READINGS.md's summary table)."""
+    `star9_own_method` (the ledger's numbered propositions and what PM prints for each, and
+    docs/STAR9_READINGS.md's summary table)."""
     o = progress.get("star9_own_method")
     if not o:
         raise DataError("data/progress.json has no star9_own_method: run python3 scripts/progress.py --update")
@@ -151,24 +149,31 @@ def star9_sentence(progress: dict, depth: int) -> str:
     printed = next(r for r in o["readings"] if r["as_printed"])
     repaired = [r for r in o["readings"] if not r["as_printed"]]
     lbl = charts.lbl
-    if "first" not in o or "last" not in o:
-        raise DataError("data/progress.json's star9_own_method has no first and last: run python3 "
+    if "first" not in o or "last" not in o or "derived_dem" not in printed:
+        raise DataError("data/progress.json's star9_own_method lacks first, last or derived_dem: run python3 "
                         "scripts/progress.py --update")
-    out = (f"**✱9 by its own method** (`{o['dir']}`, not counted in the progress figures): of its {n} numbered "
-           f"assertions ({lbl(o['first'])}–{lbl(o['last'])}), {printed['derived']} are derived under the "
-           f"definitions as printed (reading {printed['reading']}), along PM's Dem. lines where it prints a "
-           f"demonstration and our reconstructions of its hints elsewhere")
-    if printed["not_derived"]:
-        out += f", with {', '.join(lbl(i) for i in printed['not_derived'])} not derived"
+    a, got = printed["reading"], printed["derived"]
+    # reading A's convention for two quantifiers of the same kind, which ✱9 does not define (R2 in
+    # docs/REPAIRS.md): stated, since A is not the definitions as printed alone
+    out = (f"**✱9 by its own method** (`{o['dir']}`, not counted in the progress figures): under reading {a}, "
+           "which uses the printed definitions and takes the left quantifier first where ✱9 gives no order, "
+           f"this repository derives {f'all {n}' if got == n else f'{got} of the {n}'} numbered assertions "
+           f"({lbl(o['first'])}–{lbl(o['last'])}). Of those, {printed['derived_dem']} follow printed "
+           f"demonstrations and {printed['derived_hint']} reconstruct hints.")
+    missing = [lbl(i) for i in printed["not_derived"]]
+    if len(missing) == 1:
+        out += f" A derivation of {missing[0]} under {a} remains open."
+    elif missing:
+        out += f" Derivations of {', '.join(missing[:-1])} and {missing[-1]} under {a} remain open."
     letters = [r["reading"] for r in repaired]
     names = ", ".join(letters[:-1]) + f" and {letters[-1]}" if len(letters) > 1 else letters[0]
     if all(r["derived"] == n for r in repaired):
-        out += (f", and all {n} under each of the {WORDS.get(len(repaired), str(len(repaired)))} repaired "
-                f"readings ({names})")
+        out += (f" Readings {names} each derive all {n}." if len(repaired) > 1 else
+                f" Reading {names} derives all {n}.")
     else:
-        out += ", and under the repaired readings " + "; ".join(
-            f"{r['reading']} {r['derived']} of {n}" for r in repaired)
-    return out + f"; what each reading derives, how, and with what qualifications: {page(o['page'], depth)}."
+        out += " Of the other readings, " + "; ".join(
+            f"{r['reading']} derives {r['derived']} of the {n}" for r in repaired) + "."
+    return out + f" What each reading derives, how, and with what qualifications: {page(o['page'], depth)}."
 
 
 def block_star9_own_method(depth: int) -> list[str]:
@@ -224,7 +229,7 @@ def block_history_table(depth: int) -> list[str]:
     rows = []
     for pt in reversed(history["points"]):
         release = f"{pt['version']} ({pt['date']})" if pt["version"] else pt["date"]
-        commit = f"`{pt['commit'][:7]}`" if pt["commit"] else None
+        commit = f"`{pt['commit'][:7]}`, {pt['commit_date']}" if pt["commit"] else None
         if pt["measured"]:
             v = pt["vol1"]
             ranges = ranges or list(pt["by_range"])
@@ -234,11 +239,14 @@ def block_history_table(depth: int) -> list[str]:
         else:
             rows.append([release, commit, pt["rule"], f"not measurable: {pt['reason']}", None])
     ranges = ranges or []
-    out = table(["Release", "Commit", "Commit chosen by", "Vol I: stated / proved / along PM's lines",
-                 "Proved by range (" + "; ".join(ranges) + ")"], rows)
+    out = table(["Release", "Commit, and its date (UTC)", "Commit chosen by",
+                 "Vol I: stated / proved / along PM's lines", "Proved by range (" + "; ".join(ranges) + ")"], rows)
     measured = sum(pt["measured"] for pt in history["points"])
     out += ["", f"{measured} of the {len(history['points'])} releases measured; the history runs through "
-                f"commit `{history['meta']['through_commit'][:7]}`."]
+                f"commit `{history['meta']['through_commit'][:7]}`.", "",
+            "The commit of each release is chosen by one of these rules, as `scripts/progress.py` states them "
+            "in `data/progress_history.json`:", ""]
+    out += [f"- **{name}**: {text}." for name, text in history["meta"]["rules"].items()]
     return out + stamp(["progress_history"])
 
 

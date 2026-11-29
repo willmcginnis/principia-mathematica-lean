@@ -9,12 +9,14 @@ major milestone ([MAINTAINING.md](MAINTAINING.md)). How the figures grew, releas
 
 Every table between the markers below, the paragraph on the checks' unit, and the charts are generated;
 do not edit them by hand. `scripts/progress.py` ([scripts/README.md](../scripts/README.md)) reads the Lean
-files and ledgers at a git commit and the item lists in `data/`, and writes the tables and
+files, the ledgers and the item lists in `data/` at a git commit, and writes the tables and
 [data/progress.json](../data/progress.json); `scripts/render.py` draws the charts from that file and from
 [data/roadmap.json](../data/roadmap.json). In the charts, green is an assertion proved along PM's lines,
-aqua one proved but not recorded as along PM's lines (✱9 and ✱10, counted here by ✱10's method, which
-keeps no per-proposition ledger; ✱9 by its own method is reported in [STAR9_READINGS.md](STAR9_READINGS.md)),
-blue one stated but not proved, and gray one not stated.
+aqua one proved, with no ledger record of following PM's lines (✱9 and ✱10, counted here by ✱10's method,
+which keeps no per-proposition ledger; ✱9 by its own method is reported in
+[STAR9_READINGS.md](STAR9_READINGS.md)), blue one stated but not proved, and gray one not stated. These
+colours are those of Vol I's assertions; Vol II, whose assertion total is unknown, is given as the count of
+its numbered labels, definitions included, with no bar.
 
 <!-- generated:chart-volumes:start -->
 <picture>

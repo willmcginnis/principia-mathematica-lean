@@ -18,7 +18,7 @@ Each colour has one meaning in this repository:
     in progress  blue     a task or milestone under way; an assertion stated, not proved
     not started  gray     a task or milestone not started; an assertion not stated
     superseded   pale     (kept for the shared palette; not used yet)
-    aqua                  an assertion proved, not recorded as following PM's lines
+    aqua                  an assertion proved, with no ledger record of following PM's lines
     violet, orange,       the roadmap's groups 1 to 4 (roadmap charts only)
     yellow, magenta
 
@@ -37,7 +37,7 @@ import datetime
 import xml.dom.minidom
 from html import escape
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 RELEASED = "2026-11-29"
 
 WIDTH = 880
@@ -72,7 +72,7 @@ WIDE = set("✱⟷⊢≡—→")
 # The four parts an assertion falls into, in bar order, with the colour of each.
 COVERAGE = (
     ("followed", "done", "proved along PM's lines"),
-    ("proved_only", "aqua", "proved, not recorded as along PM's lines"),
+    ("proved_only", "aqua", "proved, with no ledger record of following PM's lines"),
     ("stated_only", "in progress", "stated, not proved"),
     ("not_stated", "not started", "not stated"),
 )
@@ -299,14 +299,21 @@ def lbl(i: str) -> str:
 # --------------------------------------------------------------------------
 
 
+def vol2_labels_text(v2: dict) -> str:
+    """What Vol II's count is: labels, not assertions, whose total is not known."""
+    return (f"{num(v2['labels_upper_bound'])} distinct numbered labels, definitions included; the assertion "
+            "total is unknown")
+
+
 def volumes_chart(p: dict, theme: dict) -> str:
-    """One bar per volume and per range of Vol I: its assertions by how far each has got."""
+    """One bar for Vol I and for each of its ranges: its assertions by how far each has got. Vol II has no
+    count of its assertions, only of its numbered labels, so it has no bar and no share of the legend."""
     commit = p["meta"]["commit"][:7]
     v1, v2 = p["vol1"], p["vol2"]
     body, y = heading("How much of Principia Mathematica is formalized",
-                      f"Numbered assertions of each volume and of each range of Vol I, at commit "
-                      f"{commit}. From data/progress.json; the same counts are in the tables of "
-                      "docs/PROGRESS.md.", theme)
+                      f"Numbered assertions of Vol I and of each of its ranges, at commit {commit}; Vol II's "
+                      "assertions are not yet counted, so it is given as its numbered labels and its counts. "
+                      "From data/progress.json; the same counts are in the tables of docs/PROGRESS.md.", theme)
     parts, y = coverage_legend(theme, y + 12)
     body.extend(parts)
     y += 14
@@ -326,12 +333,9 @@ def volumes_chart(p: dict, theme: dict) -> str:
     y += 6
     name2 = f"Vol II (✱{v2['chapters'][0]}–✱{v2['chapters'][1]})"
     body.append(label(16, y + 15, name2, theme["ink"], bold=True))
-    body.extend(segmented_bar(bar_x, y + 2, bar_w, 20, v2["labels_upper_bound"],
-                              coverage_parts(v2, v2["labels_upper_bound"]), theme))
-    body.append(label(bar_x + bar_w + 10, y + 11, f"{num(v2['proved'])} proved of at most",
-                      theme["ink2"], size=11))
-    body.append(label(bar_x + bar_w + 10, y + 25, f"{num(v2['labels_upper_bound'])} numbered items",
-                      theme["ink2"], size=11))
+    body.append(label(bar_x, y + 11, vol2_labels_text(v2), theme["ink2"], size=11))
+    body.append(label(bar_x, y + 25, f"{num(v2['stated'])} stated, {num(v2['proved'])} proved, "
+                      f"{num(v2['followed'])} along PM's lines", theme["ink2"], size=11))
     y += 36
     body.append(label(16, y + 15, "Vol III", theme["ink"], bold=True))
     body.append(label(bar_x, y + 15, "not yet counted: its proofread text is not yet published",
@@ -342,8 +346,8 @@ def volumes_chart(p: dict, theme: dict) -> str:
                    f"along PM's lines, {num(v1['stated'])} stated. By range: "
                    + "; ".join(f"{name} {num(c['proved'])} of {num(c['assertions'])} proved"
                                for name, c in p["vol1_by_range"].items())
-                   + f". Vol II: {num(v2['proved'])} proved of at most {num(v2['labels_upper_bound'])} "
-                   "numbered items. Vol III: not yet counted.")
+                   + f". Vol II: {vol2_labels_text(v2)}; {num(v2['stated'])} stated, {num(v2['proved'])} "
+                   "proved. Vol III: not yet counted.")
     return document("How much of Principia Mathematica is formalized", description, y + 4, body, theme)
 
 
@@ -462,7 +466,7 @@ def history_chart(h: dict, theme: dict) -> str:
                       "From data/progress_history.json; the same counts are in the table of "
                       "docs/HISTORY.md.", theme)
     entries = [("swatch", "done", "proved along PM's lines"),
-               ("swatch", "aqua", "proved, not recorded as along PM's lines"),
+               ("swatch", "aqua", "proved, with no ledger record of following PM's lines"),
                ("glyph", "not started", "release not measurable")]
     parts, y = legend(16, y + 12, entries, theme)
     body.extend(parts)
@@ -612,20 +616,22 @@ def chart_specs(progress: dict, history: dict, roadmap: dict) -> dict:
     met = sum(milestone_state(m, leaves) == "done" for m in ms)
     commit = progress["meta"]["commit"][:7]
     measured = [pt for pt in history["points"] if pt["measured"]]
-    volumes_short = ("Bar chart: for Vol I, each range of Vol I and Vol II, the numbered assertions "
-                     "proved along PM's lines, proved otherwise, stated only and not stated. The counts "
-                     "are in the tables of docs/PROGRESS.md.")
+    parts = ("proved along PM's lines, proved with no ledger record of following PM's lines, stated only and "
+             "not stated")
+    volumes_short = (f"Bar chart: for Vol I and each of its ranges, the numbered assertions {parts}. Vol II, "
+                     "whose assertion total is unknown, is given as its count of numbered labels, definitions "
+                     "included. The counts are in the tables of docs/PROGRESS.md.")
     return {
         "volumes": (
             (f"Bar chart at commit {commit}: Vol I has {num(v1['proved'])} of {num(v1['assertions'])} "
              f"numbered assertions proved, {num(v1['followed'])} of them along PM's lines; one bar for "
-             "each range of Vol I and for Vol II. The counts are in the tables below."),
+             f"each range of Vol I. Vol II: {vol2_labels_text(progress['vol2'])}. The counts are in the "
+             "tables below."),
             volumes_short,
             lambda theme: volumes_chart(progress, theme)),
         "chapters": (
             (f"Bar chart at commit {commit}: for each chapter of Vol I with a statement, its numbered "
-             "assertions proved along PM's lines, proved otherwise, stated only and not stated. The "
-             "counts are in the chapter table below."),
+             f"assertions {parts}. The counts are in the chapter table below."),
             None,
             lambda theme: chapters_chart(progress, theme)),
         "checks": (

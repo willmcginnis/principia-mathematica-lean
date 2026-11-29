@@ -3,8 +3,10 @@
 
 Python 3 standard library only. Run from anywhere:
 
-    python3 scripts/roadmap_chart.py            write docs/roadmap/*.svg and the generated
-                                                regions of README.md and docs/ROADMAP.md
+    python3 scripts/roadmap_chart.py            write docs/roadmap/*.svg, the generated regions
+                                                of docs/ROADMAP.md and README.md's region
+                                                `roadmap` (scripts/render.py writes README.md's
+                                                other regions)
     python3 scripts/roadmap_chart.py --check    write nothing; exit 1 if any of those files
                                                 differs from what the data gives
     python3 scripts/roadmap_chart.py --lists    print the README's nested lists
@@ -54,7 +56,7 @@ from xml.sax.saxutils import escape
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import charts  # noqa: E402  (the palette, scripts/charts.py)
 
-VERSION = "2.1.0"
+VERSION = "2.1.1"
 RELEASED = "2026-11-29"
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

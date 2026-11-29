@@ -9,8 +9,11 @@ query (a file is drawn for one theme, and a <picture> element chooses between th
 light in the light file and dark in the dark one; no scripts, foreign objects, images or external
 references; every <text> inside the image; and no two <text> elements overlapping, using a uniform,
 generous width estimate (0.62 em per character, 0.68 em in bold; 1.0 em for wide symbols) that is
-deliberately different from the drawing code's. For each pair: the same size and the same texts at the
-same places, so that the two files differ only in their colours.
+deliberately different from the drawing code's. For each pair: the same size, the same texts at the same
+places, and the same elements, in the same order, with the same attributes and text, once every colour
+(#rrggbb or #rgb, in an attribute or a style sheet) is replaced by one placeholder: so the two files differ
+only in their colours, and a mark (a bar, an arrow, a box) cannot be added, removed, moved or resized in one
+theme alone.
 
 Exit codes: 0 every file passes · 1 a file fails · 2 usage.
 """
@@ -20,11 +23,12 @@ import re
 import sys
 import xml.dom.minidom
 
-VERSION = "2.0.0"
+VERSION = "2.1.0"
 RELEASED = "2026-11-29"
 
 WIDE = set("✱⟷⊢≡—→")
 THEMES = ("light", "dark")
+COLOUR = re.compile(r"#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b")
 
 
 def width(s, size, bold):
@@ -62,14 +66,31 @@ def texts(doc):
     return out
 
 
+def shapes(doc):
+    """Every element of the document in order, as (tag, attributes, text), with each colour replaced by one
+    placeholder: what the two files of a pair must have in common."""
+    out = []
+
+    def walk(node):
+        attrs = tuple(sorted((k, COLOUR.sub("#colour", v)) for k, v in node.attributes.items()))
+        text = "".join(n.data for n in node.childNodes if n.nodeType in (n.TEXT_NODE, n.CDATA_SECTION_NODE))
+        out.append((node.tagName, attrs, COLOUR.sub("#colour", text.strip())))
+        for child in node.childNodes:
+            if child.nodeType == child.ELEMENT_NODE:
+                walk(child)
+
+    walk(doc.documentElement)
+    return out
+
+
 def check(path):
-    """(errors, number of texts, size, texts) for one file."""
+    """(errors, number of texts, size, texts, shapes) for one file."""
     with open(path, encoding="utf-8") as f:
         raw = f.read()
     try:
         doc = xml.dom.minidom.parseString(raw.encode("utf-8"))
     except Exception as e:  # noqa: BLE001 - report any parse failure
-        return [f"not well-formed XML: {e}"], 0, None, []
+        return [f"not well-formed XML: {e}"], 0, None, [], []
     errs = []
     root = doc.documentElement
     name = os.path.basename(path)
@@ -112,7 +133,17 @@ def check(path):
                 break
             if a[1] < b[3] and b[1] < a[3]:
                 errs.append(f"overlap: {a[4]!r} / {b[4]!r}")
-    return errs, len(boxes), (W, H), texts(doc)
+    return errs, len(boxes), (W, H), texts(doc), shapes(doc)
+
+
+def first_difference(a, b):
+    """The first element at which two lists of shapes differ, described, or None."""
+    for k, (x, y) in enumerate(zip(a, b)):
+        if x != y:
+            return f"element {k + 1}: <{x[0]}> {dict(x[1])} in the light file, <{y[0]}> {dict(y[1])} in the dark one"
+    if len(a) != len(b):
+        return f"the light file has {len(a)} elements, the dark one {len(b)}"
+    return None
 
 
 def main():
@@ -125,15 +156,18 @@ def main():
         return 2
     bad = 0
     results = {path: check(path) for path in args}
-    for path, (errs, n, size, txt) in results.items():
+    for path, (errs, n, size, txt, shp) in results.items():
         if path.endswith("-light.svg"):
             dark = path[:-len("-light.svg")] + "-dark.svg"
             if os.path.exists(dark):
-                _, _, dsize, dtxt = results.get(dark) or check(dark)
+                _, _, dsize, dtxt, dshp = results.get(dark) or check(dark)
                 if dsize != size:
                     errs.append(f"the dark file is {dsize}, the light one {size}")
                 if dtxt != txt:
                     errs.append("the dark file's texts differ from the light file's (wording or place)")
+                diff = first_difference(shp, dshp)
+                if diff:
+                    errs.append(f"the two files differ in more than colour, first at {diff}")
         if errs:
             bad += 1
             print(f"FAIL {path}")
@@ -141,7 +175,7 @@ def main():
                 print(f"  {e}")
         else:
             print(f"ok   {path}: {size[0]:.0f}x{size[1]:.0f}, {n} texts, well-formed, one theme of a pair, "
-                  "no overlaps")
+                  "no overlaps" + (", differs from its pair only in colour" if path.endswith("-light.svg") else ""))
     return 1 if bad else 0
 
 

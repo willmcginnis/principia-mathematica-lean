@@ -73,13 +73,15 @@ def star(i):
 def own_method_sentence(c):
     """The sentence on ✱9 by its own method that scripts/render.py writes on README.md and docs/PROGRESS.md
     from data/progress.json (whose figures progress.py reads from this page's summary table and the ledger):
-    pinned to COUNTS and NOT_UNDER_A, so that it cannot drift from them."""
+    pinned to COUNTS and NOT_UNDER_A, so that it cannot drift from them. It states reading A's convention
+    for two quantifiers of the same kind (R2), which ✱9 leaves undefined and which ✱9·3 needs."""
     a = c["dem_under_A"] + c["hint_under_A"]
-    return (f"of its {c['numbered']} numbered assertions (✱9·2–✱9·521), {a} are derived under the "
-            f"definitions as printed (reading A), along PM's Dem. lines where it prints a demonstration and our "
-            f"reconstructions of its hints elsewhere, with {', '.join(star(i) for i in NOT_UNDER_A)} not "
-            f"derived, and all {c['numbered']} under each of the three repaired readings (C, L and B); what "
-            f"each reading derives, how, and with what qualifications")
+    return (f"under reading A, which uses the printed definitions and takes the left quantifier first where ✱9 "
+            f"gives no order, this repository derives {a} of the {c['numbered']} numbered assertions "
+            f"(✱9·2–✱9·521). Of those, {c['dem_under_A']} follow printed demonstrations and "
+            f"{c['hint_under_A']} reconstruct hints. A derivation of {', '.join(star(i) for i in NOT_UNDER_A)} "
+            f"under A remains open. Readings C, L and B each derive all {c['numbered']}. What each reading "
+            "derives, how, and with what qualifications")
 
 
 def hand_copied(c, ex):
@@ -350,12 +352,13 @@ class Star9Counts(unittest.TestCase):
 
     def test_readme_names_what_reading_A_does_not_derive(self):
         """Every statement of README.md of what ✱9 as printed does not derive ("where ✱9·31 is not derived",
-        "with ✱9·31 not derived") names exactly NOT_UNDER_A."""
+        "A derivation of ✱9·31 under A remains open") names exactly NOT_UNDER_A."""
         text = " ".join((ROOT / "README.md").read_text(encoding="utf-8").split())
         found = re.findall(r"(?:where|with) ((?:✱[\d·]+(?:, )?)+) (?:is |are )?not derived", text)
+        found += re.findall(r"[Dd]erivations? of ((?:✱[\d·]+(?:, | and )?)+) under A remains? open", text)
         self.assertGreaterEqual(len(found), 2, found)
         for names in found:
-            self.assertEqual(names.split(", "), [star(i) for i in NOT_UNDER_A])
+            self.assertEqual(re.split(r", | and ", names), [star(i) for i in NOT_UNDER_A])
 
     def test_hand_copied_counts_catch_mutations(self):
         """Changing any one number of any pinned statement, in a copy of its file in memory, fails."""

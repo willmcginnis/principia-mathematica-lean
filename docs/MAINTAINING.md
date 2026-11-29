@@ -33,14 +33,29 @@ is also run by `tests/test_roadmap.py`).
 
 **A new dated release in CHANGELOG.md** makes `progress.py --check` fail until `progress.py --update` has
 been run at a commit that contains it, so the history ([docs/HISTORY.md](HISTORY.md)) cannot fall behind
-the changelog. Write the release's heading, commit, run the three commands above, and commit again. The
-figures are always those of the commit [data/progress.json](../data/progress.json) names, which must be
-HEAD or an ancestor of it: after a squash or a rebase that drops that commit, run the commands again.
+the changelog; so does a release heading removed, reordered or corrected (its date or version) after that
+commit, and a heading that names a date or a version but is not of the form `## YYYY-MM-DD` or
+`## X.Y.Z — YYYY-MM-DD` (with an em dash), which would otherwise not be read as a release. Write the
+release's heading, commit, run the three commands above, and commit again. The figures are always those of
+the commit [data/progress.json](../data/progress.json) names, which must be HEAD or an ancestor of it: after
+a squash or a rebase that drops that commit, run the commands again.
+
+A release's point in the history is measured at a commit that belongs to the release: the last commit of
+the first-parent line whose CHANGELOG.md has the release as its newest entry and whose commit date (UTC) is
+on or before the release's date. Work committed after the release's day counts for the next release, even
+if the changelog lists it under this one, so date a release's heading on the UTC day of its last commit; a
+release whose every commit under its heading is dated later is recorded as not measurable. A heading
+corrected later (its date, or a version added) keeps its commits: they count for the release now at its
+place, counted from the oldest. Releases older than the first commit with a CHANGELOG.md are measured at the
+last commit dated on or before their date. docs/HISTORY.md states these rules with its table.
+
 `progress.py --check` also fails if a file the record is measured from (the Lean files, the ledgers,
 `AxiomCheck.lean`, `tests/expected_axiom_users.txt`, `docs/STAR9_READINGS.md`, `data/vol1_items.json`,
 `data/vol2_labels.json`: `INPUTS` in `scripts/progress.py`) changed between that commit and HEAD, and if a
-release that a committed version of the history measured is no longer measured; a release whose version or
-date has changed is a different release, and is not counted as lost.
+release that a committed version of the history (on any branch merged into HEAD) measured is no longer
+measured; a release whose version or date has changed is a different release, and is not counted as lost.
+The item lists `data/vol1_items.json` and `data/vol2_labels.json` are read from the commit measured, like
+the Lean files, so commit a correction to them before running `--update`.
 
 **Every update is two commits: the work, then the record.** The record names the commit it measures, and a
 commit cannot contain its own hash, so the record can never name the commit that contains it. The work
@@ -93,7 +108,7 @@ patch otherwise. The newest version and its date are copied into [CITATION.cff](
 |---|---|---|
 | [README.md](../README.md) | what the project is, how far it is in one chart, the milestones, what the proofs establish, how to build | at a major milestone |
 | [PROGRESS.md](PROGRESS.md) | every current figure, with charts | at every routine update |
-| [HISTORY.md](HISTORY.md) | the figures at each dated release | at each new release |
+| [HISTORY.md](HISTORY.md) | the figures at each dated release | at every record update (the commit the history runs through; the newest release's row while commits dated on its day are added) and a row at each new release |
 | [ROADMAP.md](ROADMAP.md) | the plan, its tasks and their status | when the plan or a task's status changes |
 | [VERIFICATION.md](VERIFICATION.md) | the checks and their expected output, with their counts | when a check or its output changes |
 | [CHANGELOG.md](../CHANGELOG.md) | what changed, release by release | at every release |
