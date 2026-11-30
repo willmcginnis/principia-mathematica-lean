@@ -1,15 +1,15 @@
 {
- "tool": "scripts/pm_mm/pm_mm.py 0.2.1 (2026-11-29); ExportDerivations.lean 0.1.0",
+ "tool": "scripts/pm_mm/pm_mm.py 0.3.0 (2026-11-29); ExportDerivations.lean 0.1.0",
  "lean": "4.34.1",
- "source_digest": "ecd6fea43ae6db554f988d96b298c1bba5c361c3802146c70bc7a1152fc13830",
+ "source_digest": "15fc717807d18050936013b67861e0f99d28e4fed426358c321887a88a3b8a6f",
  "source_commit": {
-  "commit": "67a7f31c4009bfbce8d3ab7e728f8776b32fd673",
+  "commit": "0f37fbad912607b1c4fa49a026145ab264de82c6",
   "means": "the last commit that changed a file the export reads (pm_mm.py's source_files: the Lean files, the two exporter files, the subject list, the data files); each of those files is, where the outputs were generated, what it is at that commit"
  },
  "databases": [
   {
    "file": "metamath/pm.mm",
-   "sha256": "807eb134e113f7c418caae15241e39bcdbda71812084a4b20d6824ce877baa84",
+   "sha256": "da3b0cb0203a88df6e4ae7c1f63cc1a8cda140d0143ac34508b896bead80e032",
    "theorems": 193,
    "assumed": 21,
    "assumed_by_class": {
@@ -44,7 +44,7 @@
   },
   {
    "file": "metamath/pm-unfolded.mm",
-   "sha256": "0abd0e367432f67ec95aab79f19de3e93993f223e9886df3f5f73efff7295bf5",
+   "sha256": "b43fd30efd66c6fa390d14c4b88e82c99b7a4b6d180c4fda129b5351b6555766",
    "theorems": 193,
    "assumed": 8,
    "assumed_by_class": {
@@ -88,7 +88,7 @@
    "from_pm": false,
    "statement": "wff -. p",
    "hypotheses": [],
-   "why": "syntax: -. p is a wff. PM's counterpart is *1.7 (if p is an elementary proposition, ~p is one), a primitive proposition about which signs are propositions; Metamath states formation as syntax axioms, and every statement and proof needs them. PM *1.7, Vol. I (1910) p. 101: *1·7 . If \\(p\\) is an elementary proposition, \\(\\sim{p}\\) is an elementary proposition. Pp.",
+   "why": "syntax: -. p is a wff. PM's counterpart is *1.7 (if p is an elementary proposition, ~p is one), a primitive proposition about which signs are propositions; Metamath states formation as syntax axioms, which a proof cites where it builds a formula with that sign (one that substitutes only variables, as t2_07's does, cites none). PM *1.7, Vol. I (1910) p. 101: *1·7 . If \\(p\\) is an elementary proposition, \\(\\sim{p}\\) is an elementary proposition. Pp.",
    "pm_counterpart": "*1.7"
   },
   {
