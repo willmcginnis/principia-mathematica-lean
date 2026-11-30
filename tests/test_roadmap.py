@@ -1,15 +1,16 @@
 """The roadmap's charts and generated text equal what data/roadmap.json gives, and the charts pass check_svg.py.
 
 The roadmap is written once, as data, and drawn and listed from it by scripts/roadmap_chart.py: the SVG
-charts in docs/roadmap/, the overview and nested lists of README.md, and the tables, milestones and lists
-of docs/ROADMAP.md (the text between `<!-- generated:… -->` markers), with the counts its notes cite read
+charts in docs/roadmap/ (each a light and a dark file), the overview of README.md, and the tables,
+milestones, charts and lists of docs/ROADMAP.md (the text between `<!-- generated:… -->` markers), with the counts its notes cite read
 from docs/PROGRESS.md, docs/PM_CLAIMS.md and data/star9f_ledger.json. A hand edit of any of them, or a
 change to the data or to those counts without regenerating, would let the files drift apart.
 
 Here `roadmap_chart.py --check` regenerates everything in memory and fails if a committed file differs, or
 if docs/roadmap/ holds a chart the data does not give; and scripts/check_svg.py checks every committed chart
-on its own terms (well-formed XML, a dark-mode block, no scripts or external references, no text outside the
-image, no two texts overlapping, with width estimates independent of the drawing code's).
+on its own terms (well-formed XML, one theme of a light and dark pair with no media query, a background that
+suits the theme, the two files of a pair differing only in colour, no scripts or external references, no
+text outside the image, no two texts overlapping, with width estimates independent of the drawing code's).
 
 Dependencies are also stated in words in docs/ROADMAP.md ("the second stage gates pm.mm beyond ✱5", "are
 helped by the finite core"). `roadmap_chart.prose_deps_errors` reads every sentence of the page's hand-written
@@ -26,7 +27,9 @@ below check that the data meets both rules, and that a claim left out, given to 
 a done task, or checked throughout a task that is not done, makes the check fail.
 """
 import copy
+import json
 import os
+import pathlib
 import re
 import sys
 import unittest
@@ -71,8 +74,72 @@ class Roadmap(unittest.TestCase):
         code, out = run([sys.executable, "scripts/check_svg.py", *svgs], timeout=300)
         self.assertEqual(code, 0, out)
         self.assertEqual(out.count("ok   "), len(svgs), out)
+        names = sorted({p.name.rsplit("-", 1)[0] for p in CHARTS.glob("*.svg")})
+        self.assertEqual(sorted(p.name for p in CHARTS.glob("*.svg")),
+                         sorted(f"{n}-{t}.svg" for n in names for t in ("light", "dark")))
         for p in CHARTS.glob("*.svg"):
-            self.assertIn("@media (prefers-color-scheme: dark)", p.read_text(encoding="utf-8"), p.name)
+            self.assertNotIn("@media", p.read_text(encoding="utf-8"), p.name)
+
+    def test_check_svg_fails_on_a_planted_fault(self):
+        """check_svg.py itself: a media query, a missing partner, a light background in a dark file, texts
+        that differ between the two files of a pair, and a mark that differs in one file of a pair only (a
+        box's width, an arrow removed, an arrowhead's shape moved out of its <marker>, which leaves the same
+        elements in the same order, and a text "A" moved from before its child <tspan>B</tspan> to after it,
+        which leaves the same text and the same child) each fail it; the unchanged pairs pass, and so does a
+        pair with that text and child in the same order in both files. Named alone, the dark file of a
+        pair is compared with its light file the same: a pair with a box wider in its dark file fails, the
+        unchanged pair passes."""
+        import tempfile
+        light = (CHARTS / "overview-light.svg").read_text(encoding="utf-8")
+        dark = (CHARTS / "overview-dark.svg").read_text(encoding="utf-8")
+        deps_light = (CHARTS / "deps-light.svg").read_text(encoding="utf-8")
+        deps_dark = (CHARTS / "deps-dark.svg").read_text(encoding="utf-8")
+        bg_dark = re.search(r"\.bg\{fill:(#[0-9a-f]{6})\}", dark).group(1)
+        bg_light = re.search(r"\.bg\{fill:(#[0-9a-f]{6})\}", light).group(1)
+        card = re.search(r'<rect x="[\d.]+" y="[\d.]+" width="([\d.]+)" height="[\d.]+" rx="6" class="card"/>', dark)
+        wider = dark[:card.start(1)] + f"{float(card.group(1)) + 6:.1f}" + dark[card.end(1):]
+        arrow = re.search(r'<path d="[^"]*" class="edge" marker-end="url\(#ah\)"/>\n', deps_dark)
+        no_arrow = deps_dark[:arrow.start()] + deps_dark[arrow.end():]
+        # the arrowhead's <path/> after its </marker>: the same elements, attributes and order, another parent
+        head = re.search(r'(<marker id="ah"[^>]*>)(<path [^>]*/>)(</marker>)', deps_dark)
+        unnested = deps_dark[:head.start()] + head.group(1) + head.group(3) + head.group(2) + deps_dark[head.end():]
+
+        # a text with a child element, added to both files: "AB" in each, or "AB" in one and "BA" in the other,
+        # where the text direct in <text> and the child are the same and only their order differs
+        def with_text(svg, inner):
+            return svg.replace("</svg>", f'<text x="2" y="3" font-size="2">{inner}</text>\n</svg>', 1)
+        ab, ba = "A<tspan>B</tspan>", "<tspan>B</tspan>A"
+        faults = {
+            "a media query": (light.replace("</style>", "@media (prefers-color-scheme: dark) {}\n</style>"), dark),
+            "a light background in the dark file": (light, dark.replace(f".bg{{fill:{bg_dark}}}", f".bg{{fill:{bg_light}}}")),
+            "texts differing in a pair": (light, dark.replace(">Roadmap<", ">Road map<", 1)),
+            "a missing partner": (light, None),
+            "a box wider in one file of a pair": (light, wider),
+            "an arrow removed in one file of a pair": (deps_light, no_arrow),
+            "a marker's shape out of its marker in one file of a pair": (deps_light, unnested),
+            "a text after its child element in one file of a pair": (with_text(light, ab), with_text(dark, ba)),
+        }
+        for what, (lt, dk) in {**faults, "the overview as drawn": (light, dark),
+                               "the dependency view as drawn": (deps_light, deps_dark),
+                               "a text before its child element in both files": (with_text(light, ab),
+                                                                                 with_text(dark, ab))}.items():
+            with self.subTest(what), tempfile.TemporaryDirectory() as d:
+                (pathlib.Path(d) / "x-light.svg").write_text(lt, encoding="utf-8")
+                if dk is not None:
+                    (pathlib.Path(d) / "x-dark.svg").write_text(dk, encoding="utf-8")
+                files = [str(p) for p in sorted(pathlib.Path(d).glob("*.svg"))]
+                code, out = run([sys.executable, "scripts/check_svg.py", *files])
+                self.assertEqual(code, 1 if what in faults else 0, f"{what}: {out}")
+                if what.startswith(("a box", "an arrow", "a marker", "a text after")):
+                    self.assertIn("differ in more than colour", out)
+        for what, dk, expect in [("a box wider in the dark file", wider, 1), ("the pair as drawn", dark, 0)]:
+            with self.subTest(f"the dark file alone: {what}"), tempfile.TemporaryDirectory() as d:
+                (pathlib.Path(d) / "x-light.svg").write_text(light, encoding="utf-8")
+                (pathlib.Path(d) / "x-dark.svg").write_text(dk, encoding="utf-8")
+                code, out = run([sys.executable, "scripts/check_svg.py", str(pathlib.Path(d) / "x-dark.svg")])
+                self.assertEqual(code, expect, f"{what}: {out}")
+                self.assertIn("differ in more than colour" if expect else "differs from its pair only in colour",
+                              out)
 
     def test_dependencies_stated_in_the_prose_match_the_data(self):
         text = PAGE.read_text(encoding="utf-8")
@@ -159,6 +226,124 @@ class Roadmap(unittest.TestCase):
         leaves = copy.deepcopy(self.leaves)
         leaves["v1-ext"]["status"] = "in progress"
         self.claims_fail(leaves, "v1-ext: every claim it covers is checked")
+
+    # Work tracked on another board ("tracked_elsewhere"): kept as it was, linked from one address.
+
+    def test_tracked_elsewhere_is_kept_as_it_moved(self):
+        """The group and the two milestones that moved are, field for field, those of the commit they were
+        copied from (e17bcd9), so no state was changed in moving them; they are not tasks or milestones here."""
+        import json
+        import subprocess
+        old = json.loads(subprocess.run(["git", "show", "e17bcd9:data/roadmap.json"], cwd=ROOT, capture_output=True,
+                                        text=True, check=True).stdout)
+        now = json.loads((ROOT / "data" / "roadmap.json").read_text(encoding="utf-8"))
+        te = now["tracked_elsewhere"]
+        self.assertEqual([e["group"] for e in te["groups"]], [g for g in old["groups"] if g["id"] == "under"])
+        self.assertEqual([e["milestone"] for e in te["milestones"]],
+                         [m for m in old["milestones"] if m["id"] in ("ms-kernel", "ms-fragment-zf")])
+        self.assertEqual([m["id"] for m in now["milestones"]], ["ms-vol1", "ms-vol2", "ms-vol3", "ms-ed1"])
+        self.assertNotIn("under", [g["id"] for g in now["groups"]])
+        moved = [lf for e in te["groups"] for sg in e["group"]["subgroups"] for lf in sg["leaves"]]
+        self.assertEqual(sorted(lf["status"] for lf in moved), ["done"] * 2 + ["not started"] * 21)
+
+    def test_the_board_address_is_given_once(self):
+        text = (ROOT / "data" / "roadmap.json").read_text(encoding="utf-8")
+        te = roadmap_chart.elsewhere(roadmap_chart.load()[0])
+        self.assertEqual(text.count("proof-checking-across-foundations/blob/"), 1)
+        for anchor in [e["anchor"] for e in te["groups"]] + [e["other_tasks_anchor"] for e in te["groups"]] + \
+                [e["anchor"] for e in te["milestones"]]:
+            self.assertEqual(text.count(f'"{anchor}"'), 1, anchor)
+
+    def test_every_moved_task_is_linked_to_its_place(self):
+        d, leaves, _ = roadmap_chart.load()
+        te = roadmap_chart.elsewhere(d)
+        page = PAGE.read_text(encoding="utf-8")
+        section = page.split("### Tracked elsewhere", 1)[1].split("\n## ", 1)[0]
+        for e in te["groups"]:
+            for sg in e["group"]["subgroups"]:
+                for lf in sg["leaves"]:
+                    anchors = [m["anchor"] for m in te["milestones"] if lf["id"] in m["milestone"]["reached_by"]]
+                    row = next(l for l in section.splitlines() if l.startswith(f"| {lf['name']} |"))
+                    for a in anchors or [e["other_tasks_anchor"]]:
+                        self.assertIn(te["base"] + a, row, lf["id"])
+            readme = (ROOT / "README.md").read_text(encoding="utf-8")
+            self.assertIn(te["base"] + e["anchor"], readme)
+        for lid in roadmap_chart.MOVED:
+            self.assertNotIn(lid, [x for g in d["groups"] for sg in g["subgroups"] for x in
+                                   [lf["id"] for lf in sg["leaves"]]])
+
+    def test_tracked_elsewhere_gives_status_and_what_is_built_here(self):
+        """The section on the work tracked elsewhere gives each moved task's status as it was kept (a column
+        of the table, and the counts), and says what this repository builds of it (`kept_here`)."""
+        d, _, _ = roadmap_chart.load()
+        te = roadmap_chart.elsewhere(d)
+        section = PAGE.read_text(encoding="utf-8").split("### Tracked elsewhere", 1)[1].split("\n## ", 1)[0]
+        # only what stays true once metamath/pm.mm lands; the export's status is pinned by
+        # test_metamath_export_sentence_follows_the_tree, which follows the tree
+        self.assertIn("Their status, as kept when they moved: 2 done, 21 not started.", section)
+        for e in te["groups"]:
+            self.assertIn(e["kept_here"], section)
+            for lf in [lf for sg in e["group"]["subgroups"] for lf in sg["leaves"]]:
+                row = next(l for l in section.splitlines() if l.startswith(f"| {lf['name']} |"))
+                self.assertEqual(row.split(" | ")[1], lf["status"], lf["id"])
+
+    def test_metamath_export_sentence_follows_the_tree(self):
+        """The sentence that this repository has no Metamath export (`kept_here`, and docs/ROADMAP.md, which
+        is generated from it) is there exactly when metamath/pm.mm is not: the test passes with no pm.mm and
+        the sentence, or with pm.mm and no such sentence, so that the sentence cannot go stale unnoticed when
+        the branch that builds pm.mm merges. This is the one test of the export's current status; the other
+        tests of the section pin only what stays true after the export lands."""
+        claim = "this repository has no Metamath export"
+        sentence = ("As of 2026-11-29 this repository has no Metamath export; one is being built on an "
+                    "unmerged branch (directly from the Lean derivations of ✱1–✱5; the rows below that build "
+                    "pm.mm from a finite core are the plan as it stood when the work moved), and checking it "
+                    "with Metamath verifiers is tracked on the other board.")
+        te = roadmap_chart.elsewhere(roadmap_chart.load()[0])
+        in_data = [e["anchor"] for e in te["groups"] if claim in e.get("kept_here", "")]
+        page = PAGE.read_text(encoding="utf-8")
+        in_page = claim in page
+        if (ROOT / "metamath" / "pm.mm").exists():
+            self.assertFalse(in_data or in_page,
+                             "metamath/pm.mm is in the repository, but data/roadmap.json "
+                             f"(tracked_elsewhere, kept_here) or docs/ROADMAP.md still says \"{claim}\": "
+                             "the sentence must be updated, and docs/ROADMAP.md regenerated")
+        else:
+            self.assertTrue(in_data and in_page,
+                            "metamath/pm.mm is not in the repository, so data/roadmap.json "
+                            f"(tracked_elsewhere, kept_here) and docs/ROADMAP.md must say \"{claim}\"")
+            section = page.split("### Tracked elsewhere", 1)[1].split("\n## ", 1)[0]
+            self.assertIn(sentence, section)
+
+    def test_no_field_that_nothing_reads(self):
+        """The groups of this plan carry no "tagline", which nothing drew or listed (the moved group keeps its
+        own, as it moved)."""
+        d = roadmap_chart.load()[0]
+        self.assertEqual([g["id"] for g in d["groups"] if "tagline" in g], [])
+
+    def test_companions_are_given_once(self):
+        """README.md's line on the companion repositories is generated from data/roadmap.json ("companions"),
+        the board's repository is the one tracked_elsewhere's address is on, and every link of README.md to
+        a companion's repository uses the address the data gives."""
+        d = json.loads((ROOT / "data" / "roadmap.json").read_text(encoding="utf-8"))
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        line = readme.split("<!-- generated:readme-companions:start -->\n", 1)[1].split("\n", 1)[0]
+        boards = [c for c in d["companions"] if c.get("board")]
+        self.assertEqual(len(boards), 1)
+        self.assertTrue(d["tracked_elsewhere"]["base"].startswith(boards[0]["url"] + "/blob/"))
+        for c in d["companions"]:
+            self.assertIn(f"[**{c['name']}**]({c['url']})", line)
+            name = c["url"].rstrip("/").rsplit("/", 1)[1]
+            for url in re.findall(r"https://github\.com/[\w.-]+/" + re.escape(name) + r"(?=[)/#])", readme):
+                self.assertEqual(url, c["url"])
+
+    def test_a_task_here_cannot_need_a_task_tracked_elsewhere(self):
+        d, leaves, _ = roadmap_chart.load()
+        here = copy.deepcopy(roadmap_chart.here(leaves))
+        moved = {k: v for k, v in leaves.items() if k in roadmap_chart.MOVED}
+        here["x-ml-1"]["hard_deps"] = ["sm-2"]
+        with self.assertRaises(SystemExit) as cm:
+            roadmap_chart.validate(d, here, moved)
+        self.assertIn("x-ml-1: hard_deps sm-2 is tracked elsewhere", str(cm.exception))
 
     def test_a_dependency_sentence_without_an_annotation_fails(self):
         self.assertFails(mutated("<!-- deps: gates v1-rep > v1-both -->", ""), "has no deps annotation")

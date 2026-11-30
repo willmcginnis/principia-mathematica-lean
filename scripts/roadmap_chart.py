@@ -3,20 +3,28 @@
 
 Python 3 standard library only. Run from anywhere:
 
-    python3 scripts/roadmap_chart.py            write docs/roadmap/*.svg and the generated
-                                                regions of README.md and docs/ROADMAP.md
+    python3 scripts/roadmap_chart.py            write docs/roadmap/*.svg, the generated regions
+                                                of docs/ROADMAP.md and README.md's region
+                                                `roadmap` (scripts/render.py writes README.md's
+                                                other regions)
     python3 scripts/roadmap_chart.py --check    write nothing; exit 1 if any of those files
                                                 differs from what the data gives
     python3 scripts/roadmap_chart.py --lists    print the README's nested lists
     python3 scripts/roadmap_chart.py --tables   print the per-subgroup tables
+    python3 scripts/roadmap_chart.py --version  print the version
 
-Charts:
-  overview.svg       the four groups and the milestones
-  group-<id>.svg     one per group: its subgroups and tasks
-  deps.svg           every task, the hard dependencies (gates), and the places
+Charts, each drawn twice, NAME-light.svg and NAME-dark.svg, for GitHub's light and dark
+themes, and shown through a <picture> element whose dark source is chosen by
+prefers-color-scheme:
+  overview           the groups and the milestones
+  group-<id>         one per group: its subgroups and tasks
+  deps               every task, the hard dependencies (gates), and the places
                      where a task waits by choice
 
-Every SVG carries its own light and dark colours (prefers-color-scheme).
+The colours are the repository's one palette, scripts/charts.py's THEMES: a task's
+status is green, blue or gray (done, in progress, not started) and also a shape
+(filled disc, half disc, ring); the groups are violet, orange, yellow and magenta,
+and are also told apart by their names and places, never by colour alone.
 Before writing, the script checks the data (ids, dependencies, cycles, "by
 choice" placements, evidence levels of prior work, a source for every
 measured entry, each source pinned to a full commit or a version, recorded
@@ -38,11 +46,18 @@ data/star9f_ledger.json).
 """
 
 import json
+import logging
 import os
 import re
 import sys
 import xml.dom.minidom
 from xml.sax.saxutils import escape
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import charts  # noqa: E402  (the palette, scripts/charts.py)
+
+VERSION = "2.1.1"
+RELEASED = "2026-11-29"
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data", "roadmap.json")
@@ -60,41 +75,40 @@ EVIDENCE = {
 GENERIC = {"A", "An", "The", "No", "Not", "Nothing", "Two"}
 EFFECTS = ("reuse", "ideas", "check against", "nothing found", "not yet searched")
 
-FONT = "system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
+FONT = charts.FONT
 
-# Group colours: categorical slots 1-4 of a palette validated for colour-vision
-# deficiency, stepped separately for the light and the dark surface. Group
-# identity is also carried by names and position, never by colour alone.
-LIGHT = {
-    "bg": "#fcfcfb", "card": "#ffffff", "band": "#f3f3f0", "line": "#d6d5cf",
-    "t1": "#0b0b0b", "t2": "#52514e", "t3": "#62615c", "edge": "#55544f",
-    "choice": "#8a5a00", "groups": ["#2a78d6", "#eb6834", "#1baf7a", "#eda100"],
-}
-DARK = {
-    "bg": "#1a1a19", "card": "#232322", "band": "#2b2b29", "line": "#45443f",
-    "t1": "#ffffff", "t2": "#c3c2b7", "t3": "#b0afa5", "edge": "#b8b7ad",
-    "choice": "#e3b04b", "groups": ["#3987e5", "#d95926", "#199e70", "#c98500"],
-}
+# The palette of each theme, from scripts/charts.py: surfaces and inks, the state colours, and the
+# categorical colours given to the groups, in the groups' order.
+def palette(theme):
+    t = charts.THEMES[theme]
+    return {"bg": t["surface"], "card": t["card"], "band": t["band"], "line": t["line"],
+            "t1": t["ink"], "t2": t["ink2"], "t3": t["ink2"], "edge": t["ink2"], "choice": t["ink2"],
+            "done": t["done"], "progress": t["in progress"], "notstarted": t["not started"],
+            "surface": t["surface"], "groups": [t[c] for c in charts.GROUP_COLOURS]}
 
 
-def css():
-    def block(p):
-        rules = [
-            f".bg{{fill:{p['bg']}}}", f".card{{fill:{p['card']};stroke:{p['line']};stroke-width:1}}",
-            f".band{{fill:{p['band']}}}", f".rule{{stroke:{p['line']};stroke-width:1}}",
-            f".t1{{fill:{p['t1']}}}", f".t2{{fill:{p['t2']}}}", f".t3{{fill:{p['t3']}}}",
-            f".st{{fill:{p['t2']};stroke:{p['t2']}}}", f".sto{{fill:none;stroke:{p['t2']};stroke-width:1.5}}",
-            f".edge{{fill:none;stroke:{p['edge']};stroke-width:1.3}}",
-            f".choice{{fill:none;stroke:{p['choice']};stroke-width:1.5;stroke-dasharray:5 3}}",
-            f".ah{{fill:{p['edge']}}}", f".ahc{{fill:{p['choice']}}}",
-            f".ms{{fill:{p['t1']}}}",
-        ]
-        for i, c in enumerate(p["groups"]):
-            rules.append(f".g{i}{{fill:{c}}}")
-            rules.append(f".gs{i}{{stroke:{c};stroke-width:2;fill:none}}")
-        return "\n".join(rules)
-    return (f"text{{font-family:{FONT}}}\n" + block(LIGHT) +
-            "\n@media (prefers-color-scheme: dark) {\n" + block(DARK) + "\n}")
+def css(theme):
+    """One theme's rules: no media query, since each file is drawn for one theme."""
+    p = palette(theme)
+    rules = [
+        f"text{{font-family:{FONT}}}",
+        f".bg{{fill:{p['bg']}}}", f".card{{fill:{p['card']};stroke:{p['line']};stroke-width:1}}",
+        f".band{{fill:{p['band']}}}", f".rule{{stroke:{p['line']};stroke-width:1}}",
+        f".cardx{{fill:{p['bg']};stroke:{p['t2']};stroke-width:1.2;stroke-dasharray:5 4}}",
+        f".t1{{fill:{p['t1']}}}", f".t2{{fill:{p['t2']}}}", f".t3{{fill:{p['t3']}}}",
+        f".sd{{fill:{p['done']};stroke:{p['done']}}}",
+        f".sp{{fill:{p['progress']};stroke:{p['progress']}}}",
+        f".spo{{fill:{p['surface']};stroke:{p['progress']};stroke-width:1.5}}",
+        f".sno{{fill:{p['surface']};stroke:{p['notstarted']};stroke-width:1.5}}",
+        f".edge{{fill:none;stroke:{p['edge']};stroke-width:1.3}}",
+        f".choice{{fill:none;stroke:{p['choice']};stroke-width:1.5;stroke-dasharray:5 3}}",
+        f".ah{{fill:{p['edge']}}}", f".ahc{{fill:{p['choice']}}}",
+        f".ms{{fill:{p['t1']}}}",
+    ]
+    for i, c in enumerate(p["groups"]):
+        rules.append(f".g{i}{{fill:{c}}}")
+        rules.append(f".gs{i}{{stroke:{c};stroke-width:2;fill:none}}")
+    return "\n".join(rules)
 
 
 # ---------------------------------------------------------------- text metrics
@@ -186,13 +200,14 @@ class Canvas:
         self.texts.append({"box": (x0, y0, x1, y1), "s": f"[{label}]", "inside": None})
 
     def status_mark(self, cx, cy, status, r=5):
+        """The status in its colour and its shape: filled disc, half disc in a ring, ring."""
         if status == "done":
-            self.add(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r}" class="st"/>')
+            self.add(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r}" class="sd"/>')
         elif status == "in progress":
-            self.add(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r}" class="sto"/>')
-            self.add(f'<path d="M{cx:.1f},{cy - r:.1f} A{r},{r} 0 0 0 {cx:.1f},{cy + r:.1f} Z" class="st"/>')
+            self.add(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r - 0.75}" class="spo"/>')
+            self.add(f'<path d="M{cx:.1f},{cy - r:.1f} A{r},{r} 0 0 1 {cx:.1f},{cy + r:.1f} Z" class="sp"/>')
         else:
-            self.add(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r}" class="sto"/>')
+            self.add(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r - 0.75}" class="sno"/>')
         self.glyph(cx - r - 1, cy - r - 1, cx + r + 1, cy + r + 1, status)
 
     def check(self):
@@ -217,7 +232,7 @@ class Canvas:
         if errs:
             raise LayoutError(f"{self.name}:\n  " + "\n  ".join(errs))
 
-    def svg(self):
+    def svg(self, theme):
         h = round(self.h)
         defs = ('<defs>'
                 '<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" '
@@ -230,7 +245,7 @@ class Canvas:
             f'viewBox="0 0 {self.w} {h}" role="img" aria-labelledby="title desc">',
             f'<title id="title">{escape(self.title)}</title>',
             f'<desc id="desc">{escape(self.desc)}</desc>',
-            f"<style>\n{css()}\n</style>", defs,
+            f"<style>\n{css(theme)}\n</style>", defs,
             f'<rect x="0" y="0" width="{self.w}" height="{h}" class="bg"/>',
             *self.back, *self.front, "</svg>", ""])
 
@@ -332,9 +347,26 @@ def fill_all(obj, facts, where="data"):
     return obj
 
 
+# The tasks of work tracked on another board (data/roadmap.json, "tracked_elsewhere"), kept as they stood
+# when they moved. They are known to the checks (a soft dependency or a sentence of the prose may name
+# one), but they are not drawn, listed or counted as tasks of this plan.
+MOVED = set()
+
+
+def elsewhere(d):
+    """data/roadmap.json's "tracked_elsewhere", or an empty one."""
+    return d.get("tracked_elsewhere") or {"board": "", "base": "", "groups": [], "milestones": []}
+
+
+def board_link(d, anchor, text=None):
+    """A Markdown link to a place on the other board: the base given once, the anchor given once."""
+    te = elsewhere(d)
+    return f"[{text or te['board']}]({te['base']}{anchor})"
+
+
 def load(path=DATA):
     d = fill_all(json.loads(read(path)), repo_facts())
-    leaves, owner = {}, {}
+    leaves, owner, moved = {}, {}, {}
     for gi, g in enumerate(d["groups"]):
         for sg in g["subgroups"]:
             for lf in sg["leaves"]:
@@ -342,16 +374,32 @@ def load(path=DATA):
                     raise SystemExit(f"duplicate leaf id {lf['id']}")
                 leaves[lf["id"]] = lf
                 owner[lf["id"]] = (gi, g, sg)
-    validate(d, leaves)
+    for e in elsewhere(d)["groups"]:
+        for sg in e["group"]["subgroups"]:
+            for lf in sg["leaves"]:
+                if lf["id"] in leaves or lf["id"] in moved:
+                    raise SystemExit(f"duplicate leaf id {lf['id']}")
+                moved[lf["id"]] = lf
+    MOVED.clear()
+    MOVED.update(moved)
+    validate(d, leaves, moved)
+    leaves.update(moved)
     errs = claims_errors(leaves, claim_rows())
     if errs:
         raise SystemExit("roadmap.json, claims of PM_CLAIMS.md:\n  " + "\n  ".join(errs))
     return d, leaves, owner
 
 
-def validate(d, leaves):
+def here(leaves):
+    """The tasks of this plan, without those tracked elsewhere."""
+    return {k: v for k, v in leaves.items() if k not in MOVED}
+
+
+def validate(d, leaves, moved=None):
+    """leaves: the tasks of this plan; moved: those tracked elsewhere, which a soft dependency may name."""
+    moved = moved or {}
     errs = []
-    for lid, lf in leaves.items():
+    for lid, lf in {**leaves, **moved}.items():
         for k in ("name", "short", "size", "size_reason", "status", "hard_deps", "soft_deps", "order", "prior_work"):
             if k not in lf:
                 errs.append(f"{lid}: missing {k}")
@@ -361,7 +409,9 @@ def validate(d, leaves):
             errs.append(f"{lid}: status")
         for k in ("hard_deps", "soft_deps", "placed_after"):
             for dep in lf.get(k, []):
-                if dep not in leaves:
+                if dep in moved and lid in leaves and k != "soft_deps":
+                    errs.append(f"{lid}: {k} {dep} is tracked elsewhere; only a soft dependency may name it")
+                elif dep not in leaves and dep not in moved:
                     errs.append(f"{lid}: unknown {k} {dep}")
         if lf.get("order") == "by choice":
             if not lf.get("placed_after") or not lf.get("order_reason"):
@@ -398,6 +448,25 @@ def validate(d, leaves):
         for r in m["reached_by"]:
             if r not in leaves:
                 errs.append(f"milestone {m['id']}: unknown leaf {r}")
+    leaves = {**leaves, **moved}
+    te = elsewhere(d)
+    if te["groups"] or te["milestones"]:
+        if not te.get("base", "").startswith("https://") or not te.get("board"):
+            errs.append("tracked_elsewhere: needs 'board' and an https 'base'")
+        anchors = [e["anchor"] for e in te["groups"]] + [e.get("other_tasks_anchor") for e in te["groups"]] + \
+            [e["anchor"] for e in te["milestones"]]
+        if any(not a or not a.startswith("#") for a in anchors) or len(set(anchors)) != len(anchors):
+            errs.append(f"tracked_elsewhere: every anchor must start with # and be given once: {anchors}")
+        for e in te["groups"]:
+            for x in e.get("done_here", []):
+                if x["task"] not in moved or moved[x["task"]]["status"] != "done":
+                    errs.append(f"tracked_elsewhere: done_here names {x['task']}, not a done task of the group")
+                if not os.path.exists(os.path.join(ROOT, x["where"].split("#")[0])):
+                    errs.append(f"tracked_elsewhere: {x['where']} does not exist")
+        ids = {m["id"] for m in d["milestones"]}
+        for e in te["milestones"]:
+            if e["milestone"]["id"] in ids:
+                errs.append(f"milestone {e['milestone']['id']} is both here and tracked elsewhere")
     # cycles, over hard dependencies and over hard + choice edges together
     for kinds in (("hard_deps",), ("hard_deps", "placed_after")):
         state = {}
@@ -574,33 +643,37 @@ def status_row(cv, x, y, c, size=12.5, inside=None):
 
 def overview(d, leaves, owner, W=900):
     M = 24
-    cv = Canvas("overview.svg", W, "Roadmap overview",
-                "The four groups of work, with their status, and the five milestones.")
+    cv = Canvas("overview", W, "Roadmap overview",
+                f"The {count_words(len(d['groups']))} groups of work, with their status, and the "
+                f"{count_words(len(d['milestones']))} milestones.")
     y = 42
     cv.text(M, y, "Roadmap", 24, bold=True)
-    y = cv.para(M, y + 26, "Four groups of work run side by side. Each is split into subgroups and "
-                "chapter-sized or stage-sized tasks; every task starts with a search for prior work.",
-                14, W - 2 * M, "t2") + 20
+    te = elsewhere(d)
+    intro = (f"{count_words(len(d['groups'])).capitalize()} groups of work run side by side. Each is split into "
+             "subgroups and chapter-sized or stage-sized tasks; every task starts with a search for prior work.")
+    if te["groups"]:
+        intro += (f" {count_words(len(te['groups'])).capitalize()} more, with its milestones, is planned on "
+                  "another repository's board.")
+    y = cv.para(M, y + 26, intro, 14, W - 2 * M, "t2") + 20
     colw, gap = (W - 2 * M - 16) / 2, 16
-    groups = d["groups"]
-    for row in range(2):
-        cards = []
-        for col in range(2):
-            gi = row * 2 + col
-            g = groups[gi]
-            x = M + col * (colw + gap)
-            cards.append((gi, g, x))
-        # measure heights first
-        hs = []
-        for gi, g, x in cards:
-            hs.append(card_height(g, colw))
-        h = max(hs)
-        for gi, g, x in cards:
+    cards = [("group", gi, g) for gi, g in enumerate(d["groups"])] + [("elsewhere", None, e) for e in te["groups"]]
+    for row in range(0, len(cards), 2):
+        placed = [(kind, gi, g, M + col * (colw + gap)) for col, (kind, gi, g) in enumerate(cards[row:row + 2])]
+        h = max(card_height(g, colw) if kind == "group" else elsewhere_card_height(d, g, colw)
+                for kind, gi, g, x in placed)
+        for kind, gi, g, x in placed:
             box = (x, y, x + colw, y + h)
-            cv.rect(x, y, colw, h, "card", back=True)
-            cv.rect(x, y, 6, h, f"g{gi}", rx=2, back=True)
             tx, maxw = x + 20, colw - 34
             yy = y + 30
+            if kind == "elsewhere":
+                cv.rect(x, y, colw, h, "cardx", back=True)
+                for line in elsewhere_card_lines(d, g, maxw):
+                    text, size, cls, bold, gap_before = line
+                    yy += gap_before
+                    cv.text(tx, yy, text, size, cls, bold, inside=box)
+                continue
+            cv.rect(x, y, colw, h, "card", back=True)
+            cv.rect(x, y, 6, h, f"g{gi}", rx=2, back=True)
             cv.text(tx, yy, f"{gi + 1}  {g['name']}", 18, bold=True, inside=box)
             yy = cv.para(tx, yy + 24, g["description"], 13.5, maxw, "t2", inside=box) + 12
             subs = " · ".join(sg["name"] for sg in g["subgroups"])
@@ -635,6 +708,26 @@ def overview(d, leaves, owner, W=900):
         bottom = max(bottom, yy)
     cv.h = bottom + 26
     return cv
+
+
+def elsewhere_card_lines(d, e, maxw):
+    """The text of a card for work tracked elsewhere: (text, size, class, bold, space before it)."""
+    te = elsewhere(d)
+    out = [("Tracked elsewhere", 12.5, "t3", False, 0)]
+    out += [(ln, 18, "t1", True, 26 if i == 0 else 18 * 1.25)
+            for i, ln in enumerate(wrap(e["group"]["name"], maxw, 18, True))]
+    out += [(ln, 13.5, "t2", False, 24 if i == 0 else 13.5 * 1.32)
+            for i, ln in enumerate(wrap(e["summary"], maxw, 13.5))]
+    ms = "; ".join(m["milestone"]["name"] for m in te["milestones"])
+    out += [(ln, 13, "t1", False, 26 if i == 0 else 13 * 1.32)
+            for i, ln in enumerate(wrap(f"Its milestones: {ms}", maxw, 13))]
+    out += [(ln, 12.5, "t3", False, 25 if i == 0 else 12.5 * 1.32)
+            for i, ln in enumerate(wrap(f"Planned and tracked on the board of {te['board']}", maxw, 12.5))]
+    return out
+
+
+def elsewhere_card_height(d, e, colw):
+    return 30 + sum(line[4] for line in elsewhere_card_lines(d, e, colw - 34)) + 0.24 * 12.5 + 22
 
 
 def card_height(g, colw):
@@ -680,7 +773,7 @@ def lines_height(lines):
 
 def group_chart(d, leaves, gi, g, W=900):
     M, gap, ncol = 24, 12, 3
-    cv = Canvas(f"group-{g['id']}.svg", W, f"Group {gi + 1}: {g['name']}",
+    cv = Canvas(f"group-{g['id']}", W, f"Group {gi + 1}: {g['name']}",
                 f"The subgroups and tasks of the group {g['name']}, with status, size, "
                 "hard dependencies and placements by choice.")
     y = 30
@@ -742,7 +835,8 @@ def draw_leaf(cv, bx, by, bw, bh, lf, lines, pad):
 # ---------------------------------------------------------------- dependency view
 
 def deps_chart(d, leaves, owner, colw=180):
-    """The narrowest of the routings."""
+    """The narrowest of the routings, over the tasks of this plan."""
+    leaves = here(leaves)
     cands = [deps_routed(d, leaves, owner, colw, r, rl) for r in ("early", "late") for rl in (False, True)]
     return min(cands, key=lambda cv: cv.w)
 
@@ -852,7 +946,7 @@ def deps_routed(d, leaves, owner, colw, route, right_last):
             x += colw
     W = round(x + M)
 
-    cv = Canvas("deps.svg", W, "Roadmap: dependency view",
+    cv = Canvas("deps", W, "Roadmap: dependency view",
                 "Every task of the roadmap in its group's column, at the level of its longest chain of "
                 "hard dependencies; solid arrows are hard dependencies (gates), dashed arrows are "
                 "placements by choice.")
@@ -937,15 +1031,46 @@ def dedupe(pts):
 
 # ---------------------------------------------------------------- main
 
-def svg_text(cv):
+def svg_text(cv, theme):
     cv.check()
-    s = cv.svg()
+    s = cv.svg(theme)
     xml.dom.minidom.parseString(s.encode("utf-8"))
     return s
 
 
+WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight"}
+
+
+def count_words(n):
+    return WORDS.get(n, str(n))
+
+
+def overview_alt(d):
+    """The overview chart's alternative text, from the data."""
+    te = elsewhere(d)
+    alt = (f"Roadmap overview: {count_words(len(d['groups']))} groups of work "
+           f"({'; '.join(g['name'] for g in d['groups'])}) and {count_words(len(d['milestones']))} milestones "
+           f"({'; '.join(m['name'] for m in d['milestones'])})")
+    for e in te["groups"]:
+        alt += (f"; tracked elsewhere: {e['group']['name']}, with {count_words(len(te['milestones']))} milestones "
+                f"({'; '.join(m['milestone']['name'] for m in te['milestones'])})")
+    return alt
+
+
+def picture(name, alt, prefix):
+    """The <picture> pair of a chart: GitHub shows the file matching its theme."""
+    a = escape(alt, {'"': "&quot;"})
+    return "\n".join(["<picture>",
+                      f'  <source media="(prefers-color-scheme: dark)" srcset="{prefix}{name}-dark.svg">',
+                      f'  <img alt="{a}" src="{prefix}{name}-light.svg">',
+                      "</picture>"])
+
+
+DEPS_ALT = "Dependency view: every task, the hard dependencies between them, and the placements by choice"
+
+
 def names(leaves, ids):
-    return ", ".join(leaves[x]["short"] for x in ids) or "nothing"
+    return ", ".join(leaves[x]["short"] + (" (tracked elsewhere)" if x in MOVED else "") for x in ids) or "nothing"
 
 
 def status_counts(c):
@@ -1019,6 +1144,7 @@ def md_sources(d):
 
 
 def md_evidence(leaves):
+    leaves = here(leaves)
     c = {e: 0 for e in EVIDENCE}
     for lf in leaves.values():
         for k in lf["prior_work"].get("known", []):
@@ -1032,7 +1158,8 @@ def md_tables(d, leaves, owner):
     out = []
     for gi, g in enumerate(d["groups"]):
         out += [f"### {gi + 1}. {g['name']}", "", g["description"], "",
-                f"![Group {gi + 1}, {g['name']}: its subgroups and tasks](roadmap/group-{g['id']}.svg)", ""]
+                picture(f"group-{g['id']}", f"Group {gi + 1}, {g['name']}: its subgroups and tasks", "roadmap/"),
+                ""]
         for sg in g["subgroups"]:
             out += [f"#### {sg['name']}", "",
                     "| Task | Status | Size | Needs | Helped by | Order |", "|---|---|---|---|---|---|"]
@@ -1048,10 +1175,13 @@ def md_tables(d, leaves, owner):
                 out.append(f"| {lf['name']} | {status} | {lf['size']}: {lf['size_reason']} | "
                            f"{names(leaves, lf['hard_deps'])} | {names(leaves, lf['soft_deps'])} | {order} |")
             out += ["", "Prior work:", ""] + md_prior_work(sg, d.get("sources", {})) + [""]
+    if elsewhere(d)["groups"]:
+        out += [md_elsewhere(d, leaves), ""]
     return "\n".join(out).rstrip("\n")
 
 
 def md_choice(d, leaves):
+    leaves = here(leaves)
     rows = ["| Task | Placed after | Why |", "|---|---|---|"]
     for lf in leaves.values():
         if lf["order"] == "by choice":
@@ -1060,6 +1190,7 @@ def md_choice(d, leaves):
 
 
 def md_moves(d, leaves):
+    leaves = here(leaves)
     rows = ["| Task | Before | Why it moved |", "|---|---|---|"]
     for lf in leaves.values():
         if lf.get("moved"):
@@ -1087,7 +1218,49 @@ def md_now(d, leaves):
 def md_milestones(d):
     rows = ["| Milestone | True when |", "|---|---|"]
     rows += [f"| {m['name']} | {m['true_when']} |" for m in d["milestones"]]
+    te = elsewhere(d)
+    if te["milestones"]:
+        rows += ["", f"{count_words(len(te['milestones'])).capitalize()} more, for the work tracked elsewhere "
+                     f"([below](#tracked-elsewhere)), are planned on the board of {board_link(d, '', te['board'])}:", "",
+                 "| Milestone | True when |", "|---|---|"]
+        rows += [f"| {board_link(d, e['anchor'], e['milestone']['name'])} | {e['milestone']['true_when']} |"
+                 for e in te["milestones"]]
     return "\n".join(rows)
+
+
+def md_elsewhere(d, leaves):
+    """The section of docs/ROADMAP.md on the work tracked elsewhere: what it is, where it is tracked, what of
+    it this repository has done, and where each of its tasks is tracked."""
+    te = elsewhere(d)
+    out = []
+    for e in te["groups"]:
+        g = e["group"]
+        tasks = [lf for sg in g["subgroups"] for lf in sg["leaves"]]
+        where = {}
+        for m in te["milestones"]:
+            for r in m["milestone"]["reached_by"]:
+                where.setdefault(r, []).append(board_link(d, m["anchor"], m["milestone"]["name"]))
+        ms = " and ".join(board_link(d, m["anchor"], m["milestone"]["name"]) for m in te["milestones"])
+        out += ["### Tracked elsewhere", "",
+                f"**{g['name']}.** {e['summary']} It is planned and tracked on the board of "
+                f"{board_link(d, e['anchor'], te['board'])}, with its milestones {ms}. Its "
+                f"{len(tasks)} tasks, with the prior work found for each, are kept in "
+                "[data/roadmap.json](../data/roadmap.json) (`tracked_elsewhere`) as they stood when they moved, "
+                f"on {te['moved_on']}; they are not updated here." + (f" {e['kept_here']}" if e.get("kept_here") else ""),
+                ""]
+        if e.get("done_here"):
+            out += ["Done, and documented in this repository:", ""]
+            for x in e["done_here"]:
+                link = x["where"][len("docs/"):] if x["where"].startswith("docs/") else "../" + x["where"]
+                out.append(f"- {leaves[x['task']]['name']}: [{x['where']}]({link})")
+            out.append("")
+        n = status_counts(counts(tasks))
+        out += [f"Their status, as kept when they moved: {n}.", "",
+                f"| Task | Status when it moved ({te['moved_on']}) | Tracked at |", "|---|---|---|"]
+        for lf in tasks:
+            at = where.get(lf["id"]) or [board_link(d, e["other_tasks_anchor"], "other checking work")]
+            out.append(f"| {lf['name']} | {lf['status']} | {'; '.join(at)} |")
+    return "\n".join(out)
 
 
 def md_established(d):
@@ -1095,17 +1268,15 @@ def md_established(d):
 
 
 def md_readme(d, leaves, owner):
-    out = [f"![{d['meta']['overview_alt']}](docs/roadmap/overview.svg)", "", d["meta"]["readme_intro"], ""]
-    lists = md_lists(d, leaves, owner).split("\n")
-    for gi, g in enumerate(d["groups"]):
-        start = lists.index(f"<!-- group {gi + 1}: {g['name']} -->") + 1
-        end = lists.index("", start)
-        out += ["<details>",
-                f"<summary><b>{gi + 1}. {g['name']}</b>: {g['tagline']} "
-                f"({status_counts(counts(all_leaves(g)))})</summary>", "",
-                f"![Group {gi + 1}, {g['name']}: its subgroups and tasks](docs/roadmap/group-{g['id']}.svg)", ""]
-        out += lists[start:end] + ["", "</details>", ""]
-    return "\n".join(out).rstrip("\n")
+    """The README's region: the overview chart and a pointer to the plan. Its tasks and their status are
+    in docs/ROADMAP.md, so the README changes when the groups or the milestones do, not with each task."""
+    out = [picture("overview", overview_alt(d), "docs/roadmap/"), "", d["meta"]["readme_intro"]]
+    te = elsewhere(d)
+    for e in te["groups"]:
+        ms = " and ".join(board_link(d, m["anchor"], m["milestone"]["name"]) for m in te["milestones"])
+        out += ["", f"**{e['group']['name']}.** {e['summary']} It is planned and tracked, with its milestones "
+                    f"{ms}, on the board of {board_link(d, e['anchor'], te['board'])}."]
+    return "\n".join(out)
 
 
 def splice(text, name, body, path):
@@ -1118,15 +1289,18 @@ def splice(text, name, body, path):
 def outputs(d, leaves, owner):
     """Every generated file, as {path: content}."""
     try:
-        charts = [overview(d, leaves, owner)]
-        charts += [group_chart(d, leaves, gi, g) for gi, g in enumerate(d["groups"])]
-        charts.append(deps_chart(d, leaves, owner))
-        files = {os.path.join(OUTDIR, cv.name): svg_text(cv) for cv in charts}
+        drawn = [overview(d, leaves, owner)]
+        drawn += [group_chart(d, leaves, gi, g) for gi, g in enumerate(d["groups"])]
+        drawn.append(deps_chart(d, leaves, owner))
+        files = {os.path.join(OUTDIR, f"{cv.name}-{theme}.svg"): svg_text(cv, theme)
+                 for cv in drawn for theme in charts.THEMES}
     except LayoutError as e:
         raise SystemExit(f"layout check failed: {e}")
     files[README] = splice(read(README), "roadmap", md_readme(d, leaves, owner), README)
     s = read(ROADMAP)
-    for name, body in (("milestones", md_milestones(d)),
+    for name, body in (("overviewchart", picture("overview", overview_alt(d), "roadmap/")),
+                       ("depschart", picture("deps", DEPS_ALT, "roadmap/")),
+                       ("milestones", md_milestones(d)),
                        ("plan", md_tables(d, leaves, owner)), ("now", md_now(d, leaves)),
                        ("choice", md_choice(d, leaves)), ("moves", md_moves(d, leaves)),
                        ("established", md_established(d)), ("sources", md_sources(d)),
@@ -1137,7 +1311,13 @@ def outputs(d, leaves, owner):
 
 
 def main():
+    logging.basicConfig(level=logging.INFO, stream=sys.stderr, datefmt="%Y-%m-%dT%H:%M:%S%z",
+                        format="%(asctime)s %(levelname)s roadmap_chart.py: %(message)s")
+    log = logging.getLogger("roadmap_chart")
     args = sys.argv[1:]
+    if args == ["--version"]:
+        print(f"roadmap_chart.py {VERSION} (released {RELEASED})")
+        return
     d, leaves, owner = load()
     if args in (["--lists"], ["--tables"]):
         print(md_lists(d, leaves, owner) if args[0] == "--lists" else md_tables(d, leaves, owner))
@@ -1153,18 +1333,18 @@ def main():
         extra = [os.path.join(OUTDIR, f) for f in sorted(os.listdir(OUTDIR))
                  if f.endswith(".svg") and os.path.join(OUTDIR, f) not in files]
         for p in stale:
-            print(f"out of date: {os.path.relpath(p, ROOT)}")
+            log.error(f"out of date: {os.path.relpath(p, ROOT)}")
         for p in extra:
-            print(f"not generated from the data: {os.path.relpath(p, ROOT)}")
+            log.error(f"not generated from the data: {os.path.relpath(p, ROOT)}")
         if stale or extra:
             raise SystemExit("run python3 scripts/roadmap_chart.py to regenerate")
-        print(f"up to date: {len(files)} files")
+        log.info(f"up to date: {len(files)} files")
         return
     os.makedirs(OUTDIR, exist_ok=True)
     for p, s in files.items():
         with open(p, "w", encoding="utf-8") as f:
             f.write(s)
-        print(f"wrote {os.path.relpath(p, ROOT)}")
+        log.info(f"wrote {os.path.relpath(p, ROOT)}")
 
 
 if __name__ == "__main__":

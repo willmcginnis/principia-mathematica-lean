@@ -66,10 +66,28 @@ NOT_UNDER_A = ["*9.31"]
 FOUND9_LINES = 3049  # PM/Found9/*.lean and PM/Found9.lean, as docs/STAR9_FOUNDATION.md §9 states
 
 
+def star(i):
+    return i.replace("*", "✱").replace(".", "·")
+
+
+def own_method_sentence(c):
+    """The sentence on ✱9 by its own method that scripts/render.py writes on README.md and docs/PROGRESS.md
+    from data/progress.json (whose figures progress.py reads from this page's summary table and the ledger):
+    pinned to COUNTS and NOT_UNDER_A, so that it cannot drift from them. It states reading A's convention
+    for two quantifiers of the same kind (R2), which ✱9 leaves undefined and which ✱9·3 needs."""
+    a = c["dem_under_A"] + c["hint_under_A"]
+    return (f"under reading A, which uses the printed definitions and takes the left quantifier first where ✱9 "
+            f"gives no order, this repository derives {a} of the {c['numbered']} numbered assertions "
+            f"(✱9·2–✱9·521). Of those, {c['dem_under_A']} follow printed demonstrations and "
+            f"{c['hint_under_A']} reconstruct hints. A derivation of {', '.join(star(i) for i in NOT_UNDER_A)} "
+            f"under A remains open. Readings C, L and B each derive all {c['numbered']}. What each reading "
+            "derives, how, and with what qualifications")
+
+
 def hand_copied(c, ex):
-    """The statements of the counts that files copy by hand and that are pinned, as each must read
-    (whitespace normalized), by file. A number changed in any of them fails `test_hand_copied_counts`;
-    a statement not listed here is not checked."""
+    """The statements of the counts that files copy by hand, or that a script writes from a source these
+    tests do not read, and that are pinned, as each must read (whitespace normalized), by file. A number
+    changed in any of them fails `test_hand_copied_counts`; a statement not listed here is not checked."""
     a = c["dem_under_A"] + c["hint_under_A"]
     n, e, ea = c["numbered"], len(ex["B"]), len(ex["A"])
     uncited = (f"Across the readings, {e} of the {n} ledger rows record a proposition that the proof uses "
@@ -77,18 +95,10 @@ def hand_copied(c, ex):
     by_kind = (f"counted by the kind of proof ({c['lines_dem']} in PM's printed demonstrations, "
                f"{c['lines_hint']} in our reconstructions of hints, {c['lines_none']} in ")
     return {
-        "README.md": [
-            f"its Dem. lines for the {c['dem']} of the {n} it demonstrates in full, our reconstructions of "
-            f"its hints for the other {c['hint']}",
-            f"A, as printed, kept and marked: {a} of the {n} numbered propositions",
-            f"the same {a} propositions are derived, without Switch",
-            f"over to ✱9: all {n}", f"his rule Switch: all {n}", f"(cross-check): all {n}",
-            uncited + f"; under A, C and L it is {ea} of the {n}, under B {e}",
-            f"Of the {c['lines']} lines of the proofs that cite a definition, " + by_kind
-            + f"our proof of ✱10·01), the definitional part checks under every reading's definitions on "
-            f"{c['rewrites']}, on {c['after_inference']} of them after the inference ✱9·1 or ✱9·13 cited on "
-            f"the same line and on {c['of_cited']} (✱9·25)",
-        ],
+        # README.md and docs/PROGRESS.md carry the generated sentence on ✱9 by its own method; a count copied
+        # into either in a checked form (DEM_HINT, LINES) is also compared with COUNTS.
+        "README.md": [own_method_sentence(c)],
+        "docs/PROGRESS.md": [own_method_sentence(c)],
         "docs/ARCHITECTURE.md": [
             f"its Dem. lines for {c['dem']} of the {n}, our reconstructions of its hints for {c['hint']}",
         ],
@@ -339,6 +349,16 @@ class Star9Counts(unittest.TestCase):
         """Every hand-copied statement of the counts (`hand_copied`) is in its file as it must read, and
         every other statement of them in a checked form (DEM_HINT, LINES) equals COUNTS."""
         self.assertEqual(check_hand_copied(hand_copied_texts()), [])
+
+    def test_readme_names_what_reading_A_does_not_derive(self):
+        """Every statement of README.md of what ✱9 as printed does not derive ("where ✱9·31 is not derived",
+        "A derivation of ✱9·31 under A remains open") names exactly NOT_UNDER_A."""
+        text = " ".join((ROOT / "README.md").read_text(encoding="utf-8").split())
+        found = re.findall(r"(?:where|with) ((?:✱[\d·]+(?:, )?)+) (?:is |are )?not derived", text)
+        found += re.findall(r"[Dd]erivations? of ((?:✱[\d·]+(?:, | and )?)+) under A remains? open", text)
+        self.assertGreaterEqual(len(found), 2, found)
+        for names in found:
+            self.assertEqual(re.split(r", | and ", names), [star(i) for i in NOT_UNDER_A])
 
     def test_hand_copied_counts_catch_mutations(self):
         """Changing any one number of any pinned statement, in a copy of its file in memory, fails."""

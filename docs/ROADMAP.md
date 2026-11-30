@@ -7,7 +7,12 @@ measured progress is in [PROGRESS.md](PROGRESS.md). This page was last revised o
 statuses of the commit that contains it; the counts in it are read from PROGRESS.md, PM_CLAIMS.md and the
 ✱9 ledger (data/star9f_ledger.json) when it is generated, not copied by hand.
 
-![Roadmap overview: four groups of work and five milestones](roadmap/overview.svg)
+<!-- generated:overviewchart:start -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="roadmap/overview-dark.svg">
+  <img alt="Roadmap overview: three groups of work (PM itself; Comparing across; Results about PM) and four milestones (Vol I checked; Vol II checked; Vol III checked; First edition audited); tracked elsewhere: Checking underneath, with two milestones (Lean's kernel fragment verified; The derivations' fragment of Lean grounded in ZF)" src="roadmap/overview-light.svg">
+</picture>
+<!-- generated:overviewchart:end -->
 
 ## Principles
 
@@ -46,16 +51,19 @@ was and why ([Tasks that moved](#tasks-that-moved)). <!-- deps: none -->
 
 ## How the plan is organized
 
-The work is in four **groups** that run side by side:
+The work here is in three **groups** that run side by side:
 
 1. **PM itself**: the text, volume by volume and chapter by chapter, with PM's claims checked as each
    chapter is reached; and the 1925 second edition.
-2. **Checking underneath**: the same derivations re-checked by independent Lean kernels, by Metamath and
-   Rocq checkers, and in ZFC; and Lean's own kernel, verified for the fragment this project uses.
-3. **Comparing across**: the same statements compared with other readings of PM, with mainstream
+2. **Comparing across**: the same statements compared with other readings of PM, with mainstream
    mathematics (Mathlib), and with the printed text; and exported to formalization platforms, whose
    proofs come back to be checked here.
-4. **Results about PM**: adequacy, incompleteness, the finitist audit, WKL₀ and decision procedures.
+3. **Results about PM**: adequacy, incompleteness, the finitist audit, WKL₀ and decision procedures.
+
+A fourth, **checking underneath** (the same derivations re-checked by independent Lean kernels, by
+Metamath and Rocq checkers, and in ZFC; and Lean's own kernel, verified for the fragment this project
+uses), is planned and tracked, with its two milestones, on another repository's board: see
+[Tracked elsewhere](#tracked-elsewhere). What this repository has done of it stays documented here.
 
 Each group is split into **subgroups**, and each subgroup into **tasks** the size of a chapter block or of
 one stage of a larger piece of work. For each task the plan gives:
@@ -88,8 +96,13 @@ A few **milestones** mark the plan's progress, each named by what is true when i
 | Vol II checked | The same for ✱100–✱234: every assertion derived or listed with the reason; every Vol II claim checked or marked. |
 | Vol III checked | The same for Vol III (✱250–✱375), read from its proofread transcription. |
 | First edition audited | Vols I–III checked; the transcriptions of all three volumes checked against scans of the print; the census of which results use reducibility, infinity or the multiplicative axiom complete; the statement comparisons with set.mm and with other formalizations of PM complete. |
-| Lean's kernel fragment verified | The kernel features this project exercises are listed; a checker with a machine-checked correctness theorem for that fragment (an existing one, or our own restricted checker) re-checks the PM derivations and, if it accepts the three standard axioms, the whole build; and what that theorem covers, and what it does not, is stated. |
-| The derivations' fragment of Lean grounded in ZF | Our restricted checker for the fragment the derivations use re-checks them; its soundness is proved against plain ZF in Lean and in set.mm, and against PM's ramified theory with and without reducibility (or the attempt without it shows where it fails); so the fragment is consistent relative to ZF. Full Lean4Lean is not required. |
+
+Two more, for the work tracked elsewhere ([below](#tracked-elsewhere)), are planned on the board of [proof-checking-across-foundations](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md):
+
+| Milestone | True when |
+|---|---|
+| [Lean's kernel fragment verified](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#leans-kernel-fragment-verified) | The kernel features this project exercises are listed; a checker with a machine-checked correctness theorem for that fragment (an existing one, or our own restricted checker) re-checks the PM derivations and, if it accepts the three standard axioms, the whole build; and what that theorem covers, and what it does not, is stated. |
+| [The derivations' fragment of Lean grounded in ZF](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#the-derivations-fragment-of-lean-grounded-in-zf) | Our restricted checker for the fragment the derivations use re-checks them; its soundness is proved against plain ZF in Lean and in set.mm, and against PM's ramified theory with and without reducibility (or the attempt without it shows where it fails); so the fragment is consistent relative to ZF. Full Lean4Lean is not required. |
 <!-- generated:milestones:end -->
 
 ## The plan
@@ -103,7 +116,10 @@ The tables, lists and charts on this page and in the README are generated from o
 
 Formalize the text, volume by volume and chapter by chapter, and check PM's claims about its own system as each chapter is reached.
 
-![Group 1, PM itself: its subgroups and tasks](roadmap/group-pm.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="roadmap/group-pm-dark.svg">
+  <img alt="Group 1, PM itself: its subgroups and tasks" src="roadmap/group-pm-light.svg">
+</picture>
 
 #### Vol I (1910)
 
@@ -219,103 +235,14 @@ Prior work:
 - **Appendix C** (ideas). Nothing mechanized found. Hazen, on the 1925 Introduction and Appendix C; Russell concedes losses there (*documented*).
 - **second-edition pass** (nothing found).
 
-### 2. Checking underneath
-
-One source, many checkers: the same derivations re-checked by independent kernels, by Metamath and Rocq checkers, and in ZFC; and Lean's own kernel verified for the fragment the project uses.
-
-![Group 2, Checking underneath: its subgroups and tasks](roadmap/group-under.svg)
-
-#### Independent Lean kernels
-
-| Task | Status | Size | Needs | Helped by | Order |
-|---|---|---|---|---|---|
-| Independent Lean kernels re-check the build in CI, one checker per code family | not started. CI builds and runs the project's own checks; it leaves out the external checkers (SKIP_EXTERNAL=1). Since 2026-10-15 scripts/release_check.sh, before every release, and tests/run_all.sh on the maintainer's machine re-check an export of the library and the pinned statements, Lean core included, with con-leche --verified (167,603 declarations accepted, measured on 8dbf6e2) and with nanoda (175,574 declarations checked; it counts an inductive's parts separately), at pinned commits (scripts/external_checkers.py; docs/VERIFICATION.md, External checkers). Still to do: the same in CI, and a separately written checker. | S: Existing checkers on the pinned toolchain: the official kernel, one checker of the nanoda family, con-leche (with a machine-checked theorem about what it accepts), and Tenet or eink0rn (separately written). | nothing | nothing | by dependency |
-
-Prior work:
-
-- **kernels in CI** (reuse). lean4lean and other checkers that follow the C++ kernel add little independence. Lean Kernel Arena: 26 checker descriptors, of which one (parse-only) only parses, so 25 checkers that type-check, 24 besides the official kernel, in about 7 code lineages by our reading of their READMEs; 25 tests that a checker must reject; its official checker on v4.34.1, this project's toolchain (*measured*: [lean-kernel-arena@10429df checkers](https://github.com/leanprover/lean-kernel-arena/blob/10429df702e854564cd8df46646a07929fddaa3f/checkers), [lean-kernel-arena@10429df checkers/official.yaml:1](https://github.com/leanprover/lean-kernel-arena/blob/10429df702e854564cd8df46646a07929fddaa3f/checkers/official.yaml#L1), [lean-kernel-arena@10429df checkers/parse-only.yaml:1-13](https://github.com/leanprover/lean-kernel-arena/blob/10429df702e854564cd8df46646a07929fddaa3f/checkers/parse-only.yaml#L1-L13), [lean-kernel-arena@10429df tests](https://github.com/leanprover/lean-kernel-arena/blob/10429df702e854564cd8df46646a07929fddaa3f/tests)); nanoda (Rust, Apache-2.0): an allow-list of permitted axioms (*measured*: [nanoda_lib@0f88b5f README.md:29-33](https://github.com/ammkrn/nanoda_lib/blob/0f88b5f382f0f3f08aed4af0dd6c0e48c3fd7a44/README.md#L29-L33), [nanoda_lib@0f88b5f LICENSE](https://github.com/ammkrn/nanoda_lib/blob/0f88b5f382f0f3f08aed4af0dd6c0e48c3fd7a44/LICENSE)); Tenet (C#, MIT or Apache-2.0): shares no code with Lean; by its own account the algorithm is not independent (*measured*: [tenet@2cb6438 README.md:24-26](https://github.com/keithadler/tenet/blob/2cb6438b9844b683d4a20a3817148fb2355ec584/README.md#L24-L26), [tenet@2cb6438 LICENSE-MIT](https://github.com/keithadler/tenet/blob/2cb6438b9844b683d4a20a3817148fb2355ec584/LICENSE-MIT), [tenet@2cb6438 LICENSE-APACHE](https://github.com/keithadler/tenet/blob/2cb6438b9844b683d4a20a3817148fb2355ec584/LICENSE-APACHE)); con-leche (Lean, Apache-2.0): accepts only the three standard axioms (it ignores `sorryAx` declarations unless used) (*measured*: [con-leche@3b37939 README.md:26-30](https://github.com/leanprover/con-leche/blob/3b37939f0d9d37bfd86299dc92d9a97fbacba29e/README.md#L26-L30), [con-leche@3b37939 LICENSE](https://github.com/leanprover/con-leche/blob/3b37939f0d9d37bfd86299dc92d9a97fbacba29e/LICENSE)); a kernel bug caught by nanoda in July 2026, and a nanoda bug fixed a week earlier: pin current versions (*documented*).
-
-#### Metamath and Rocq
-
-| Task | Status | Size | Needs | Helped by | Order |
-|---|---|---|---|---|---|
-| A small, readable independent checker written for this project (a Metamath verifier in a few hundred lines), chosen for clarity over speed | not started | S: A few hundred lines against the Metamath specification, tested on set.mm and on the test files of existing verifiers; then one of the verifiers that check pm.mm. | nothing | nothing | by dependency |
-| pm.mm for ✱1–✱5, from the finite propositional core, checked by several Metamath verifiers | not started | S: Propositional formulas need no binding; the core's certificates are written out as Metamath; small verifiers of a few hundred lines each. | adequacy ✱1–✱5 | our Metamath verifier | by dependency |
-| pm.mm for ✱9–✱14, from the finite first-order core: binding, substitution, distinct-variable conditions | not started. A Metamath proof is finite and a `QThm` proof is not (`QThm.gen` has one premise for every variable), so pm.mm is built from the core, not exported from `QThm`. | M: Quantifiers and types need distinct-variable conditions and type checking in Metamath. | pm.mm ✱1–✱5, finite core | nothing | by dependency |
-| pm.mm from ✱20 on, chapter by chapter | not started | M: Defined notation for classes and relations; then incremental per chapter. | pm.mm ✱9–✱14, adequacy from ✱20 | nothing | by dependency |
-| Rocq re-check: our own small checker for our certificate format, proved sound in Rocq | not started | M: No ready tool of the strength wanted: moderate for ✱1–✱5, hard for ✱9–✱14 (side conditions, orders). The result states that proofs, not only statements, were checked. | finite core | nothing | by choice, after pm.mm ✱9–✱14. The maintainer's order: after pm.mm, so the certificate format is settled on one consumer before a second is added. |
-
-Prior work:
-
-- **our Metamath verifier** (ideas, check against). mm-lean4: a Lean 4 Metamath verifier that checks set.mm; no LICENSE file, so ideas only (*measured*: [mm-lean4@58123ca README.md:1-3](https://github.com/digama0/mm-lean4/blob/58123caf246f4d7afc903d8a749512449bef75c1/README.md#L1-L3)); Metamatix (Rocq, CC0): an unfinished Metamath checker, with no soundness theorem (*measured*: [metamatix@e18d03b theories/soundness.v:1-3](https://github.com/acorrenson/metamatix/blob/e18d03bb7f609e936972862854be009d49c32b94/theories/soundness.v#L1-L3)); metamath.exe, metamath-knife, mmverify.py, checkmm: verifiers to compare against (*from memory*).
-- **pm.mm ✱1–✱5** (ideas, reuse). Metamath nf.mm states that all 194 of PM's ✱1·2–✱5·75 are axioms or proved in it; hol.mm, iset.mm (all CC0): database conventions to reuse (*measured*: [set.mm@405ce88 nf.mm:437-438](https://github.com/metamath/set.mm/blob/405ce8897374f337393b19d25a128fdc52210fec/nf.mm#L437-L438), [set.mm@405ce88 LICENSE](https://github.com/metamath/set.mm/blob/405ce8897374f337393b19d25a128fdc52210fec/LICENSE)); AML-Formalization: a proof-of-concept exporter from a deep embedding in Coq to Metamath (LGPL-2.1) (*measured*: [AML-Formalization@99d0fee README.md:108](https://github.com/harp-project/AML-Formalization/blob/99d0fee29e29aa68a8de84bc1538a81af248eea0/README.md#L108), [AML-Formalization@99d0fee LICENSE](https://github.com/harp-project/AML-Formalization/blob/99d0fee29e29aa68a8de84bc1538a81af248eea0/LICENSE)); metamath.exe, metamath-knife, mmverify.py, checkmm (*from memory*).
-- **pm.mm ✱9–✱14** (ideas). Carneiro, conversion of HOL Light proofs into Metamath (2016) (*documented*); hol.mm: HOL's types as a Metamath typecode, with typing judgments (CC0) (*measured*: [set.mm@405ce88 hol.mm:34-38](https://github.com/metamath/set.mm/blob/405ce8897374f337393b19d25a128fdc52210fec/hol.mm#L34-L38)).
-- **pm.mm from ✱20** (not yet searched).
-- **Rocq re-check** (ideas). rocq-lean-import (LGPL-2.1, alpha): runs Rocq with definitional UIP and without universe checks for some inductives; an optional extra, reported as such (*measured*: [rocq-lean-import@2d28bbe README.md:7](https://github.com/rocq-community/rocq-lean-import/blob/2d28bbe80e7361bf3ac54f5ef099207fc61ce837/README.md#L7), [rocq-lean-import@2d28bbe README.md:262](https://github.com/rocq-community/rocq-lean-import/blob/2d28bbe80e7361bf3ac54f5ef099207fc61ce837/README.md#L262), [rocq-lean-import@2d28bbe src/Lean.v:11](https://github.com/rocq-community/rocq-lean-import/blob/2d28bbe80e7361bf3ac54f5ef099207fc61ce837/src/Lean.v#L11)); Metamatix, a Metamath checker in Rocq (CC0, last commit 2023): its soundness file is a three-line empty section, so it states no soundness theorem (*measured*: [metamatix@e18d03b theories/soundness.v:1-3](https://github.com/acorrenson/metamatix/blob/e18d03bb7f609e936972862854be009d49c32b94/theories/soundness.v#L1-L3)); LRAT (two certified checkers for one format) and SMTCoq: the pattern to follow (*documented*); coq-hol-light ships its theorems as Rocq axioms: why the result must say proofs were checked (*measured*: [coq-hol-light@253961a README.md:14](https://github.com/Deducteam/coq-hol-light/blob/253961a55312e51e0ab4177121ca10cb533638ae/README.md#L14)); MetaRocq, for trusting Rocq itself; its verified checker relies on a postulate of strong normalization (*measured*: [metarocq@c8cd460 README.md:131-132](https://github.com/MetaRocq/metarocq/blob/c8cd46054518193103c3bb33aa6e15c7f489e72c/README.md#L131-L132)).
-
-#### set.mm and ZFC
-
-| Task | Status | Size | Needs | Helped by | Order |
-|---|---|---|---|---|---|
-| set.mm: replay ✱1–✱5 inside ZFC | not started | S: set.mm already proves PM's propositional primitives; a link file. | pm.mm ✱1–✱5 | nothing | by dependency |
-| A model of PM's types in ZFC: each primitive proposition and rule proved true once | not started | L: A model of ramified types with reducibility, and a soundness induction. | finite core | order-seeing model | by dependency |
-| Every exported derivation transferred through the model | not started | M: Automatic once the model and the quantified export exist. | ZFC model of PM's types, pm.mm ✱9–✱14 | pm.mm from ✱20 | by dependency |
-
-Prior work:
-
-- **set.mm replay ✱1–✱5** (reuse, check against). Metamath set.mm: 280 theorems labelled with a PM number (labels matching `pm[0-9]+\.`, `$p` statements only, comments excluded, counted by scripts/count_setmm.py), CC0 (*measured*: [set.mm@405ce88 set.mm](https://github.com/metamath/set.mm/blob/405ce8897374f337393b19d25a128fdc52210fec/set.mm), [set.mm@405ce88 LICENSE](https://github.com/metamath/set.mm/blob/405ce8897374f337393b19d25a128fdc52210fec/LICENSE)); Carneiro's embedding of hol.mm in set.mm, as the template (*documented*).
-- **ZFC model of PM's types** (ideas). With reducibility, an extensional model: moderate; with infinity: hard. Mares (2007); Fitch (1938); Lorenzen (1951) (*documented*); Isabelle AFP Q0_Metatheory and HOL_in_HOL_Deep: semantics, soundness and consistency for simple types (*documented*); Flypitch: a deep-embedded theory with a model, in Lean (*measured*: [flypitch@d72904c src/summary.lean:77](https://github.com/flypitch/flypitch/blob/d72904c17fbb874f01ffe168667ba12663a7b853/src/summary.lean#L77)).
-- **transfer through the model** (not yet searched).
-
-#### Lean's own kernel
-
-| Task | Status | Size | Needs | Helped by | Order |
-|---|---|---|---|---|---|
-| (a) Census of the kernel features the project exercises | done. docs/KERNEL_CENSUS.md, generated by scripts/kernel_census/census.py, with a ratchet in tests. The closure of the derivation theorems needs no mutual inductive, quotient, axiom, opaque or partial/unsafe declaration; it needs indexed and reflexive families, K, large elimination, projections, universe polymorphism, and Nat and String literals; since the ruling of 2026-10-14 no nested type (the auto-params that brought Lean.Syntax are explicit arguments). The repository's metatheorems and models use the three standard axioms (40 declarations, docs/VERIFICATION.md). Every check of the build is a theorem check_…, counted as its own column. Scopes the restricted checker (its input: the closure of the derivation theorems); for the independent checkers, what the census cannot count (proof irrelevance, eta; lk-l4l-count). | S: An instrumented re-check of the build, extending the axiom reports, taken twice: for a restricted export of the PM derivations and for the whole build. The questions that decide stage (c): does the development, with what it imports, use nested inductives, or Nat and String literals (the orders of types use Nat, atoms use String)? | nothing | nothing | by dependency |
-| (b) Lean in Lean: Lean4Lean re-checks the build | not started. Lean4Lean itself is others' work, in progress. Its README says it follows the C++ kernel closely and is not really an independent implementation. Here it is a checker to run; proving all of Lean correct, the aim of the full Lean4Lean project, is not a goal of this roadmap (ruling 70): the soundness work below is for the fragment the derivations use. | M: Others' implementation; our part is running it on this project and reading its scope. | nothing | kernels in CI | by dependency |
-| (b1) An instrumented independent checker that counts what a static census cannot (proof irrelevance, eta, unit-like types, K versus iota, literal to constructor) | not started. The maintainer's ruling of 2026-10-14. docs/KERNEL_CENSUS.md lists what the kernel's own diagnostics cannot record (delta and iota only): definitional proof irrelevance, eta for functions and structures, unit-like types, K versus iota, the conversion of Nat and String literals to constructors. Its counts would tell the restricted checker which of these it must implement. | M: A subtask of the Lean4Lean run: counters added to an independent checker where it applies each of these rules, run on the closure of the derivation theorems and on the whole build. | Lean4Lean run | nothing | by dependency |
-| (c) A restricted checker for that fragment, first step: existing verified checkers (con-leche) re-check the build | done. scripts/external_checkers.py, a step of scripts/release_check.sh (and of tests/run_all.sh), which fails the release check if it fails: con-leche --verified (c26f793) accepts all 167,603 declarations of the export of PM and Checks.PinnedStatements, the whole library with Lean core, which contains the closure of the derivations; nanoda (e0d76f5) checks the same export, each count reconciled with the export's; a scan of the export (names compared as structured names), a check that no declaration of the repository has an implementation attribute, and ten negative controls run with them (measured 2026-10-15 on 8dbf6e2; docs/VERIFICATION.md, External checkers). A separate export of the closure alone was not needed. metalean's slow checker was not run. | M: Run an existing checker with a machine-checked theorem on an export of the build: con-leche --verified accepts this development as it is; metalean's slow checker declines Nat and String literals, which the closure of the derivations uses. Our own restricted checker is task (f). | kernel census | Lean4Lean run, instrumented checker | by dependency |
-| (d) What the existing checker's correctness theorem covers: con-leche's specification and theorem audited | not started | M: Read and audit its specification and theorem (`model_exists`, `no_False_declaration`) and say what it does not cover: the executable driver (neither con-leche's nor metalean's theorem covers it), the arithmetic on numerals done by Lean's runtime, and the set theory assumed (ZF without infinity or choice, with an ω-chain of Grothendieck universes). docs/VERIFICATION.md states these as documented, not checked. A proof about our own checker is task (f1) and the tasks beside it. | existing verified checker | Lean4Lean run | by dependency |
-| (e) The fragment the derivations use is consistent relative to plain ZF: a model of it in ZF | not started. Ruling 69 (2); rulings 70–72 make plain ZF (ZFC if needed) the target. The work lives in a separate repository, not yet public (rulings 72 and 75); this roadmap records its tasks and their status. | L: A model in ZF of the type theory the closure of the derivations uses. Measured on 8dbf6e2 by scripts/kernel_census/type_as_term.lean, over the kernel census's 1,289 derivation theorems and their closure (2,727 constants), with every universe parameter set to zero, so a syntactic measurement and not a bound on every instantiation: the closure uses no axioms (the census); the universe levels that occur are at most 2. Among the repository's own declarations in the closure, a statement binds a type below its leading parameters only in PM.Style and PM.Style.AdmitsPredApp, whose fields quantify over V (ruling 74 lets Style take V as a parameter); a value binds one only in Style's definitions, PM.OrderCheck, PM.matrix_adm1_le, PM.matrix_adm2_le, PM.trap_unit_compr_of and the generated .below and noConfusion of the syntaxes; elsewhere a type appears as a term only as a leading parameter (the schematic V : PM.Ty → Type, or a recursor's motive such as PM.Ty.rec's). Lean's library constants in the closure, which the script does not list, bind types too: for example HEq.rec, cast, eq_of_heq, Eq.mp, Eq.mpr, List.below, List.noConfusion, Nat.below and Prod.noConfusion. Measured again, by the same script and with the same qualifications, on the code that makes Style take V as a parameter (ruling 74): no repository statement in the closure binds a type below its leading parameters, no inductive type in the closure has a constructor field that holds a type, and a repository value binds one only in the generated .below of the syntaxes and PM.F9.PF.noConfusion. (An earlier measurement, on 6b95af9 by a script not in this repository, took the 1,240 such theorems of the derivation modules alone, and found only PM.Style and the generated .below.) This suggests that a short chain of universes may do, not the ω-chain of Grothendieck universes of the general models; but plain ZF does not prove that even one uncountable Grothendieck universe exists, and con-leche's README speaks of what Lean proves for each concrete length of chain. Building a model of this fragment in ZF is the research task, not something ZF provides. | kernel census | nothing | by dependency |
-| (f) Our restricted checker for that fragment: one checker, shared by every base below | not started. Rulings 71 and 72: one restricted checker, several bases. The work lives in a separate repository, not yet public (rulings 72 and 75); this roadmap records its tasks and their status. | L: A small checker that accepts only the fragment the kernel census lists (no quotient, axiom, mutual or nested type; indexed and reflexive families, K, large elimination, projections, universe polymorphism, its levels at most 2 as measured with every universe parameter set to zero (a syntactic measurement, not a bound on every instantiation), Nat and String literals), run on the closure of the derivations. One implementation and one specification: the soundness proofs (f1)–(f4) are proofs about it. | kernel census | existing verified checker, instrumented checker | by dependency |
-| (f1) Its soundness against plain ZF, proved in Lean | not started. Rulings 70 and 71: ZF (ZFC if needed) plus Lean itself; full Lean4Lean is not the goal. The work lives in a separate repository, not yet public (rulings 72 and 75); this roadmap records its tasks and their status. | L: Every environment the checker accepts holds in the model of (e). What is then trusted is Lean itself, for this one proof, and ZF. | our restricted checker, fragment consistent in ZF | nothing | by dependency |
-| (f2) The same soundness proved in Metamath's set.mm | not started. Ruling 71. The work lives in a separate repository, not yet public (rulings 72 and 75); this roadmap records its tasks and their status. | L: The checker's soundness against ZF stated and proved in set.mm, whose ZFC is checked by small Metamath verifiers, so that this proof does not rest on Lean. | our restricted checker, fragment consistent in ZF | soundness in ZF, in Lean | by dependency |
-| (f3) The same soundness against PM's own ramified theory, with reducibility | not started. Rulings 71 and 72: both forks, with and without reducibility, in parallel; either outcome is information. The work lives in a separate repository, not yet public (rulings 72 and 75); this roadmap records its tasks and their status. | L: A parallel base: the fragment interpreted in PM's ramified theory with the axioms of reducibility (✱12·1, ✱12·11), using only the part of PM it needs. | our restricted checker | nothing | by dependency |
-| (f4) The same soundness against PM's own ramified theory, without reducibility | not started. Rulings 71 and 72. The work lives in a separate repository, not yet public (rulings 72 and 75); this roadmap records its tasks and their status. | L: As (f3), without the axioms of reducibility; it may fail, which is a result too. | our restricted checker | nothing | by dependency |
-| (g) Per-proof translation of the derivations from Lean to set.mm | not started. Ruling 71. The work lives in a separate repository, not yet public (rulings 72 and 75); this roadmap records its tasks and their status. | L: Each derivation's Lean proof term translated into a set.mm proof and checked there. Distinct from the transfer of PM's own derivations through pm.mm (sm-1 to sm-3). | nothing | nothing | by choice, after soundness in ZF, in Lean, soundness in ZF, in set.mm. Ruling 71: after the checker's soundness in ZF ('good, but to come after'). A choice, not a dependency: translating single proofs needs none of those proofs. |
-
-Prior work:
-
-- **kernel census** (reuse). Lean Kernel Arena descriptors: which features each checker declines (*measured*: [lean-kernel-arena@10429df checkers](https://github.com/leanprover/lean-kernel-arena/blob/10429df702e854564cd8df46646a07929fddaa3f/checkers), [lean-kernel-arena@10429df checkers/metalean-slow.yaml:3-6](https://github.com/leanprover/lean-kernel-arena/blob/10429df702e854564cd8df46646a07929fddaa3f/checkers/metalean-slow.yaml#L3-L6), [lean-kernel-arena@10429df checkers/mini.yaml:12-15](https://github.com/leanprover/lean-kernel-arena/blob/10429df702e854564cd8df46646a07929fddaa3f/checkers/mini.yaml#L12-L15)).
-- **Lean4Lean run** (reuse). Used as a checker; not described as verification. Lean4Lean (Apache-2.0): derived from the C++ kernel; its metatheory is partial (27 `sorry` in its Theory and Verify parts; inductive types not yet specified) (*measured*: [lean4lean@67f63b0 README.md:3-7](https://github.com/digama0/lean4lean/blob/67f63b0c818920dfaed2ad07ccff187a6a8fe1e3/README.md#L3-L7), [lean4lean@67f63b0 Lean4Lean/Theory/Inductive.lean:5-7](https://github.com/digama0/lean4lean/blob/67f63b0c818920dfaed2ad07ccff187a6a8fe1e3/Lean4Lean/Theory/Inductive.lean#L5-L7)).
-- **instrumented checker** (reuse). Lean4Lean (Apache-2.0), the checker of lk-l4l, written in Lean and so open to instrumentation (*measured*: [lean4lean@67f63b0 README.md:3-7](https://github.com/digama0/lean4lean/blob/67f63b0c818920dfaed2ad07ccff187a6a8fe1e3/README.md#L3-L7)).
-- **existing verified checker** (reuse, check against). con-leche (Apache-2.0): a full checker with a machine-checked theorem that every environment it accepts has a set model (*measured*: [con-leche@3b37939 ConLeche/MainTheorem.lean:96](https://github.com/leanprover/con-leche/blob/3b37939f0d9d37bfd86299dc92d9a97fbacba29e/ConLeche/MainTheorem.lean#L96), [con-leche@3b37939 ConLeche/MainTheorem.lean:110](https://github.com/leanprover/con-leche/blob/3b37939f0d9d37bfd86299dc92d9a97fbacba29e/ConLeche/MainTheorem.lean#L110)); metalean (Apache-2.0): a verified checker for an idealised Lean type theory; its slow checker declines Nat and String literals, and nested inductives, which it does not support, are filtered out before it runs, so it probably declines this development as it is (*measured*: [metalean@2172d5a README.md:5-7](https://github.com/intgrah/metalean/blob/2172d5a20f65229e262c915ca1fbaec70c9124d4/README.md#L5-L7), [lean-kernel-arena@10429df checkers/metalean-slow.yaml:3-6](https://github.com/leanprover/lean-kernel-arena/blob/10429df702e854564cd8df46646a07929fddaa3f/checkers/metalean-slow.yaml#L3-L6)); mini-kernel, canonical-min: small kernels without a correctness proof, both incomplete by design (*measured*: [lean-mini-kernel@7ea4f55 README.md:17](https://github.com/nomeata/lean-mini-kernel/blob/7ea4f55f5a9f27e096ac8a6a0cf4ecb42e8b7759/README.md#L17), [lean-kernel-arena@10429df checkers/canonical-min.yaml:7-8](https://github.com/leanprover/lean-kernel-arena/blob/10429df702e854564cd8df46646a07929fddaa3f/checkers/canonical-min.yaml#L7-L8)).
-- **audit of con-leche's theorem** (reuse, check against). metalean: soundness against its own typing specification; consistency relative to ZFC with ω inaccessibles, its only axiom (*measured*: [metalean@2172d5a Metalean/SetSemantics/Consistency/Main.lean:42](https://github.com/intgrah/metalean/blob/2172d5a20f65229e262c915ca1fbaec70c9124d4/Metalean/SetSemantics/Consistency/Main.lean#L42), [metalean@2172d5a Metalean/SetTheory/Cardinal/Inaccessible.lean:16](https://github.com/intgrah/metalean/blob/2172d5a20f65229e262c915ca1fbaec70c9124d4/Metalean/SetTheory/Cardinal/Inaccessible.lean#L16)); con-leche: `model_exists` (*measured*: [con-leche@3b37939 ConLeche/MainTheorem.lean:96](https://github.com/leanprover/con-leche/blob/3b37939f0d9d37bfd86299dc92d9a97fbacba29e/ConLeche/MainTheorem.lean#L96)); MetaCoq's verified checker for Coq (*from memory*).
-- **fragment consistent in ZF** (ideas). con-leche: `model_exists`, every environment it accepts has a model in ZF without infinity or choice with an ω-chain of Grothendieck universes (*measured*: [con-leche@3b37939 ConLeche/MainTheorem.lean:96](https://github.com/leanprover/con-leche/blob/3b37939f0d9d37bfd86299dc92d9a97fbacba29e/ConLeche/MainTheorem.lean#L96)); con-leche's README, future work: a stream that needs only k universes needs only a chain of k, which Lean proves to exist for each concrete k (*documented*); Carneiro, The Type Theory of Lean (2019): a model from ZFC with n inaccessibles (*documented*).
-- **our restricted checker** (ideas). con-leche: a checker shaped so that its consistency proof is direct (extra comparisons, the 'certification tax') (*measured*: [con-leche@3b37939 ConLeche/MainTheorem.lean:110](https://github.com/leanprover/con-leche/blob/3b37939f0d9d37bfd86299dc92d9a97fbacba29e/ConLeche/MainTheorem.lean#L110)); metalean: a verified checker for an idealised Lean type theory (*measured*: [metalean@2172d5a README.md:5-7](https://github.com/intgrah/metalean/blob/2172d5a20f65229e262c915ca1fbaec70c9124d4/README.md#L5-L7)).
-- **soundness in ZF, in Lean** (ideas, reuse). con-leche: `model_exists`, every environment it accepts has a model in ZF without infinity or choice with an ω-chain of Grothendieck universes (*measured*: [con-leche@3b37939 ConLeche/MainTheorem.lean:96](https://github.com/leanprover/con-leche/blob/3b37939f0d9d37bfd86299dc92d9a97fbacba29e/ConLeche/MainTheorem.lean#L96)); Mathlib's ZFSet (*documented*).
-- **soundness in ZF, in set.mm** (reuse). set.mm: ZFC and its set theory, checked by several Metamath verifiers (*documented*).
-- **soundness in PM, with reducibility** (not yet searched).
-- **soundness in PM, without reducibility** (not yet searched).
-- **per-proof Lean → set.mm** (not yet searched).
-
-#### Lean and ZFC: relative consistency
-
-| Task | Status | Size | Needs | Helped by | Order |
-|---|---|---|---|---|---|
-| Lean proves Con(ZFC): existing mechanizations cited and re-checked | not started | S: Existing proofs are re-built on a pinned toolchain; the task states what each proves, for which encoding of ZFC. | nothing | nothing | by dependency |
-| ZFC with inaccessibles proves Con(Lean's type theory): existing mechanizations cited and re-checked | not started | S: Existing proofs are re-built on a pinned toolchain; the task states, for each, in which system it is proved, from which hypotheses, and for which type theory. | nothing | Lean proves Con(ZFC), Lean4Lean run | by dependency |
-
-Prior work:
-
-- **Lean proves Con(ZFC)** (check against, reuse). Flypitch (Lean 3, Apache-2.0): `ZFC_is_consistent` for its encoded ZFC; a Lean 4 port exists (*measured*: [flypitch@d72904c src/summary.lean:77](https://github.com/flypitch/flypitch/blob/d72904c17fbb874f01ffe168667ba12663a7b853/src/summary.lean#L77), [flypitch@ad649f8 flypitch4/Flypitch4/Summary.lean:116](https://github.com/ianklatzco/flypitch/blob/ad649f89e9f3107b7e2ea97a58b2eafdfc80b815/flypitch4/Flypitch4/Summary.lean#L116)); Mathlib's ZFSet (*documented*).
-- **ZFC + inaccessibles proves Con(Lean)** (check against, reuse). Carneiro, The Type Theory of Lean (2019): a paper proof for Lean 3 from ZFC with n inaccessibles; its repository has no license (*documented*); con-leche: `model_exists`, every environment it accepts has a set model (*measured*: [con-leche@3b37939 ConLeche/MainTheorem.lean:96](https://github.com/leanprover/con-leche/blob/3b37939f0d9d37bfd86299dc92d9a97fbacba29e/ConLeche/MainTheorem.lean#L96)); metalean: `consistency`, relative to ZFC with ω inaccessibles, for an idealised type theory (*measured*: [metalean@2172d5a Metalean/SetSemantics/Consistency/Main.lean:42](https://github.com/intgrah/metalean/blob/2172d5a20f65229e262c915ca1fbaec70c9124d4/Metalean/SetSemantics/Consistency/Main.lean#L42)); lean4lean-model: its main theorem is still `sorry` (*measured*: [lean4lean-model@27fb3b6 README.md:25](https://github.com/digama0/lean4lean-model/blob/27fb3b656c0d536469f6817cf277904dee8eb5ca/README.md#L25)); Werner, 'Sets in types, types in sets' (1997), for Coq (*from memory*).
-
-### 3. Comparing across
+### 2. Comparing across
 
 The same statements compared with other readings of PM, with mainstream mathematics, and with the printed text; and exported to formalization platforms, whose proofs come back to be checked here.
 
-![Group 3, Comparing across: its subgroups and tasks](roadmap/group-across.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="roadmap/group-across-dark.svg">
+  <img alt="Group 2, Comparing across: its subgroups and tasks" src="roadmap/group-across-light.svg">
+</picture>
 
 #### Other readings of PM
 
@@ -333,7 +260,7 @@ Prior work:
 
 | Task | Status | Size | Needs | Helped by | Order |
 |---|---|---|---|---|---|
-| Cardinal arithmetic (✱100–✱126) agrees with Mathlib's Nat and Cardinal | not started. A semantic agreement, not a conservativity result about the proof system, and labelled so. | M: The first bridge, with the package: theorems about the collapse model's denotations; typical ambiguity as a family of bridges that commute with type raising. | ✱100–✱126 | ZFC model of PM's types | by dependency |
+| Cardinal arithmetic (✱100–✱126) agrees with Mathlib's Nat and Cardinal | not started. A semantic agreement, not a conservativity result about the proof system, and labelled so. | M: The first bridge, with the package: theorems about the collapse model's denotations; typical ambiguity as a family of bridges that commute with type raising. | ✱100–✱126 | ZFC model of PM's types (tracked elsewhere) | by dependency |
 | Relation-numbers (✱150–✱186) agree with Mathlib's order types, and with Ordinal for well-orders | not started | M: PM's relation-numbers cover relations that are not well-orders; Mathlib's Ordinal covers well-orders only. | ✱150–✱186, Mathlib: cardinals | nothing | by dependency |
 | Series, ordinals and real numbers (Vol III) agree with Mathlib | not started | M: Order types, ordinals and PM's reals mapped to Mathlib's; the last step is easy once a complete ordered field is in hand. | ✱250–✱276, ✱300–✱375, Mathlib: cardinals | Mathlib: relation-numbers | by dependency |
 
@@ -369,11 +296,14 @@ Prior work:
 
 - **platform export** (reuse). Prove2Me is where the pilot runs, not prior work on PM; the entries record what the export has to fit. Proofs contributed publicly there are Apache-2.0, so they can be imported once re-checked here. Prove2Me (prove2.me; Columbia): a platform on which definitions, statements and solutions in Lean are verified and organized into missions (*documented*: arXiv:2608.28433; https://prove2.me, read 2026-10-12); Prove2Me's environments: Lean v4.33.1 (the default), v4.30.0 and v4.29.0-rc3, each pinned to a Mathlib commit (*documented*: Prove2Me's API, https://prove2.me/api/v1/environments, read 2026-10-12); Prove2Me's terms: public contributions are licensed Apache-2.0, and the contributor keeps the copyright (*documented*: https://prove2.me/terms, effective 2026-09-24, read 2026-10-12); Prove2Me's private missions and submissions: making a private theorem or mission public cannot be undone (*measured*: [prove2me_workspace@7898980 SKILL.md:23](https://github.com/prove2me/prove2me_workspace/blob/78989800ba0b3149ee34205257025bd0f617e8ef/SKILL.md#L23), [prove2me_workspace@7898980 references/contribute.md:198](https://github.com/prove2me/prove2me_workspace/blob/78989800ba0b3149ee34205257025bd0f617e8ef/references/contribute.md#L198), [prove2me_workspace@7898980 references/mission_captain.md:383](https://github.com/prove2me/prove2me_workspace/blob/78989800ba0b3149ee34205257025bd0f617e8ef/references/mission_captain.md#L383)); the repository at e3f64c3, built with only the toolchain line edited to Lean v4.33.1: it builds unchanged (49 build steps, no errors) (*measured*: [principia-mathematica-lean@e3f64c3 lean-toolchain](https://github.com/willmcginnis/principia-mathematica-lean/blob/e3f64c3e8973793bb6ec060a92ac8d2deee51aa4/lean-toolchain)).
 
-### 4. Results about PM
+### 3. Results about PM
 
 Metatheorems about the formalized system: adequacy, incompleteness, the finitist audit, WKL₀ and decision procedures.
 
-![Group 4, Results about PM: its subgroups and tasks](roadmap/group-about.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="roadmap/group-about-dark.svg">
+  <img alt="Group 3, Results about PM: its subgroups and tasks" src="roadmap/group-about-light.svg">
+</picture>
 
 #### Finite syntax and adequacy
 
@@ -450,6 +380,43 @@ Prior work:
 - **monadic** (ideas, check against). What is new here: validity over arbitrary domains, PM's convention on the empty domain, and producing PM derivations. Coq library of undecidability proofs (MPL-2.0): decides finite satisfiability for monadic signatures (*measured*: [coq-library-undecidability@c7257b7 theories/FOL/TRAKHTENBROT/Sig1.v:145](https://github.com/uds-psl/coq-library-undecidability/blob/c7257b736763d7b2bc3bd25ac47d5fb7ce749c9c/theories/FOL/TRAKHTENBROT/Sig1.v#L145), [coq-library-undecidability@c7257b7 theories/FOL/TRAKHTENBROT/red_dec.v:179](https://github.com/uds-psl/coq-library-undecidability/blob/c7257b736763d7b2bc3bd25ac47d5fb7ce749c9c/theories/FOL/TRAKHTENBROT/red_dec.v#L179)); Orlandelli and Tesi (2024): a syntactic decision procedure; models of size at most 2^k (*documented*); Löwenheim (1915); Behmann (1922) (*from memory*).
 - **Presburger** (ideas). Nipkow, linear quantifier elimination (Isabelle, BSD) (*documented*); Théry (Coq, LGPL-2.1) (*measured*: [presburger@2b2636f description](https://github.com/rocq-archive/presburger/blob/2b2636f989a93c6f374401f797319c3bad4596e9/description), [presburger@2b2636f LICENSE](https://github.com/rocq-archive/presburger/blob/2b2636f989a93c6f374401f797319c3bad4596e9/LICENSE)); Lean's `omega` is not a decision procedure (no dark and grey shadows), so not relied on for metatheory (*measured*: [lean4@157bd5b src/Lean/Elab/Tactic/Omega.lean:16](https://github.com/leanprover/lean4/blob/157bd5b80cfc0c5e8b8fa4936a044fc5acb42e08/src/Lean/Elab/Tactic/Omega.lean#L16), [lean4@157bd5b src/Lean/Elab/Tactic/Omega.lean:93](https://github.com/leanprover/lean4/blob/157bd5b80cfc0c5e8b8fa4936a044fc5acb42e08/src/Lean/Elab/Tactic/Omega.lean#L93)).
 - **Tarski** (ideas, reuse). Cohen and Mahboubi (Coq, CeCILL-B) (*measured*: [real-closed@05e77d8 theories/qe_rcf.v:983](https://github.com/math-comp/real-closed/blob/05e77d874e7432b8908bade7a60e45cd59670a13/theories/qe_rcf.v#L983)); Rocq CAD, `cylindrical_decomposition` (LGPL-3.0) (*measured*: [cad@52e6b88 theories/cylinder.v:2202](https://github.com/math-comp/cad/blob/52e6b88b8801b79d2a906332b7c42960dcf27b8f/theories/cylinder.v#L2202)); Sturm–Tarski theorems in Lean (Apache-2.0; no quantifier elimination) (*measured*: [real_closed_field@b34b84f RealClosedField/SturmTarski/Theorem.lean:15-135](https://github.com/artie2000/real_closed_field/blob/b34b84f0bbf8cb4942961490ba3d6f90d74cb4af/RealClosedField/SturmTarski/Theorem.lean#L15-L135)); McLaughlin and Harrison (HOL Light, proof-producing) (*documented*).
+
+### Tracked elsewhere
+
+**Checking underneath.** The plan for checking this repository's derivations underneath Lean: independent Lean kernels, Metamath and Rocq checkers, ZFC, and Lean's own kernel verified for the fragment the project uses. It is planned and tracked on the board of [proof-checking-across-foundations](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#checking-work-for-the-principia-formalization), with its milestones [Lean's kernel fragment verified](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#leans-kernel-fragment-verified) and [The derivations' fragment of Lean grounded in ZF](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#the-derivations-fragment-of-lean-grounded-in-zf). Its 23 tasks, with the prior work found for each, are kept in [data/roadmap.json](../data/roadmap.json) (`tracked_elsewhere`) as they stood when they moved, on 2026-11-29; they are not updated here. As of 2026-11-29 this repository has no Metamath export; one is being built on an unmerged branch (directly from the Lean derivations of ✱1–✱5; the rows below that build pm.mm from a finite core are the plan as it stood when the work moved), and checking it with Metamath verifiers is tracked on the other board.
+
+Done, and documented in this repository:
+
+- (a) Census of the kernel features the project exercises: [docs/KERNEL_CENSUS.md](KERNEL_CENSUS.md)
+- (c) A restricted checker for that fragment, first step: existing verified checkers (con-leche) re-check the build: [docs/VERIFICATION.md#external-checkers](VERIFICATION.md#external-checkers)
+
+Their status, as kept when they moved: 2 done, 21 not started.
+
+| Task | Status when it moved (2026-11-29) | Tracked at |
+|---|---|---|
+| Independent Lean kernels re-check the build in CI, one checker per code family | not started | [other checking work](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#other-checking-work) |
+| A small, readable independent checker written for this project (a Metamath verifier in a few hundred lines), chosen for clarity over speed | not started | [other checking work](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#other-checking-work) |
+| pm.mm for ✱1–✱5, from the finite propositional core, checked by several Metamath verifiers | not started | [other checking work](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#other-checking-work) |
+| pm.mm for ✱9–✱14, from the finite first-order core: binding, substitution, distinct-variable conditions | not started | [other checking work](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#other-checking-work) |
+| pm.mm from ✱20 on, chapter by chapter | not started | [other checking work](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#other-checking-work) |
+| Rocq re-check: our own small checker for our certificate format, proved sound in Rocq | not started | [other checking work](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#other-checking-work) |
+| set.mm: replay ✱1–✱5 inside ZFC | not started | [other checking work](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#other-checking-work) |
+| A model of PM's types in ZFC: each primitive proposition and rule proved true once | not started | [other checking work](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#other-checking-work) |
+| Every exported derivation transferred through the model | not started | [other checking work](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#other-checking-work) |
+| (a) Census of the kernel features the project exercises | done | [Lean's kernel fragment verified](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#leans-kernel-fragment-verified) |
+| (b) Lean in Lean: Lean4Lean re-checks the build | not started | [other checking work](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#other-checking-work) |
+| (b1) An instrumented independent checker that counts what a static census cannot (proof irrelevance, eta, unit-like types, K versus iota, literal to constructor) | not started | [other checking work](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#other-checking-work) |
+| (c) A restricted checker for that fragment, first step: existing verified checkers (con-leche) re-check the build | done | [Lean's kernel fragment verified](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#leans-kernel-fragment-verified) |
+| (d) What the existing checker's correctness theorem covers: con-leche's specification and theorem audited | not started | [Lean's kernel fragment verified](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#leans-kernel-fragment-verified) |
+| (e) The fragment the derivations use is consistent relative to plain ZF: a model of it in ZF | not started | [The derivations' fragment of Lean grounded in ZF](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#the-derivations-fragment-of-lean-grounded-in-zf) |
+| (f) Our restricted checker for that fragment: one checker, shared by every base below | not started | [The derivations' fragment of Lean grounded in ZF](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#the-derivations-fragment-of-lean-grounded-in-zf) |
+| (f1) Its soundness against plain ZF, proved in Lean | not started | [The derivations' fragment of Lean grounded in ZF](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#the-derivations-fragment-of-lean-grounded-in-zf) |
+| (f2) The same soundness proved in Metamath's set.mm | not started | [The derivations' fragment of Lean grounded in ZF](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#the-derivations-fragment-of-lean-grounded-in-zf) |
+| (f3) The same soundness against PM's own ramified theory, with reducibility | not started | [The derivations' fragment of Lean grounded in ZF](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#the-derivations-fragment-of-lean-grounded-in-zf) |
+| (f4) The same soundness against PM's own ramified theory, without reducibility | not started | [The derivations' fragment of Lean grounded in ZF](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#the-derivations-fragment-of-lean-grounded-in-zf) |
+| (g) Per-proof translation of the derivations from Lean to set.mm | not started | [other checking work](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#other-checking-work) |
+| Lean proves Con(ZFC): existing mechanizations cited and re-checked | not started | [other checking work](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#other-checking-work) |
+| ZFC with inaccessibles proves Con(Lean's type theory): existing mechanizations cited and re-checked | not started | [other checking work](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#other-checking-work) |
 <!-- generated:plan:end -->
 
 ## What runs now, what waits, and why
@@ -460,7 +427,6 @@ Every task under way, and every task whose gates are all done and that is not he
 
 <!-- generated:now:start -->
 - **PM itself.** Under way: ✱9–✱14; ✱9 beside ✱10; ✱9·31 and p. 142; classes of classes; ✱9 claims; metatheorems ✱1–✱11; reducibility claims; hierarchy claims; descriptions claims; class claims; non-theorems; whole-work claims. Can start: Rep; ✱30–✱38; order-seeing model; Vol II list; edition differences.
-- **Checking underneath.** Can start: kernels in CI; our Metamath verifier; Lean4Lean run; audit of con-leche's theorem; fragment consistent in ZF; our restricted checker; Lean proves Con(ZFC); ZFC + inaccessibles proves Con(Lean).
 - **Comparing across.** Under way: other formalizations; Vol I–II text; Vol III text; dots check; platform export. Can start: set.mm comparison.
 - **Results about PM.** Under way: assumption tags. Can start: adequacy ✱1–✱5; C complete.
 <!-- generated:now:end -->
@@ -484,7 +450,10 @@ project already does for the readings of "predicative".
 
 ### Waits for a dependency
 
-These are the main gates; the dependency view below shows every one. <!-- deps: none --> Every sentence
+These are the main gates; the dependency view below shows the gates between tasks still tracked here. <!-- deps: none --> The gates that
+involve the work tracked elsewhere (pm.mm, the exports, the Rocq re-check, the model in ZFC, Lean's kernel)
+are those of the plan as it stood when that work moved; they are now planned on its board
+([Tracked elsewhere](#tracked-elsewhere)). <!-- deps: none --> Every sentence
 on this page that says one task needs, gates or waits for another, or is helped by it, ends with an HTML
 comment naming those dependencies as task ids: `deps: gates A > B C` (B and C need A, directly or through
 other tasks), `deps: helps A > B` (A is among B's soft dependencies, not a hard one), `deps: not A > B` (A
@@ -547,8 +516,6 @@ a task later than its dependencies require, the task is marked *by choice*: <!--
 | Task | Placed after | Why |
 |---|---|---|
 | Full second-edition pass | ✱250–✱276, ✱300–✱375 | After Vol III, as a second pass over a finished first edition. |
-| Rocq re-check: our own small checker for our certificate format, proved sound in Rocq | pm.mm ✱9–✱14 | The maintainer's order: after pm.mm, so the certificate format is settled on one consumer before a second is added. |
-| (g) Per-proof translation of the derivations from Lean to set.mm | soundness in ZF, in Lean, soundness in ZF, in set.mm | Ruling 71: after the checker's soundness in ZF ('good, but to come after'). A choice, not a dependency: translating single proofs needs none of those proofs. |
 | Gödel's first theorem for PM, in the Gödel–Rosser form | ✱250–✱276, ✱300–✱375 | The maintainer's priority: the theorem after Vol III. Not a dependency: nothing in Vol III feeds it. |
 | PRA readings: which results have an arithmetic reading provable in PRA | ✱250–✱276, ✱300–✱375 | The maintainer's order: alongside incompleteness. Not a dependency on it. |
 | PRA, RCA₀ and WKL₀ as formal systems | Gödel I | The maintainer's order: after incompleteness. Nothing in PM's volumes is needed. |
@@ -566,11 +533,6 @@ The order is a plan, not a contract. When a task moves, it keeps a note of where
 <!-- generated:moves:start -->
 | Task | Before | Why it moved |
 |---|---|---|
-| A small, readable independent checker written for this project (a Metamath verifier in a few hundred lines), chosen for clarity over speed | In the roadmap before the nested plan, a later item: "A small, readable independent checker written for this project (a Metamath verifier in a few hundred lines), chosen for clarity over speed." The first nested plan left it out. | Restored as its own task. It needs nothing else and is small and independent, so it can start now; pm.mm for ✱1–✱5 is its first input from this project, and there it is one of the several verifiers. |
-| Rocq re-check: our own small checker for our certificate format, proved sound in Rocq | Needed pm.mm for ✱1–✱5 and re-checked exported derivation trees. | It now checks the finite core's certificates, so it waits for adequacy stage 2. Existing routes from Lean into Rocq weaken the check (definitional UIP, universe checks switched off), and no verified Metamath checker in Rocq was found, so the checker is our own. |
-| (c) A restricted checker for that fragment, first step: existing verified checkers (con-leche) re-check the build | Last, by choice: after Π⁰₂-conservativity and Tarski. | The maintainer's decision: a side task right after the census. Existing verified checkers make its first step small. |
-| Lean proves Con(ZFC): existing mechanizations cited and re-checked | Build our own, after Gödel I, by choice. | Mechanizations exist, so citing and re-checking them is small; small, independent work goes early. |
-| ZFC with inaccessibles proves Con(Lean's type theory): existing mechanizations cited and re-checked | Build our own, after Gödel I, by choice. | Two mechanizations for actual checkers exist, so citing and re-checking them is small; small, independent work goes early. |
 | Cardinal arithmetic (✱100–✱126) agrees with Mathlib's Nat and Cardinal | The first bridge was classes, relations and ✱54·43, after ✱40–✱56. | Bridges start at ✱100, where PM's cardinals start, and go through the collapse model, which already reads function types as Lean function spaces; reading classes there becomes part of this bridge. They live in a separate package that depends on Mathlib, because the core depends on nothing. |
 <!-- generated:moves:end -->
 
@@ -588,7 +550,12 @@ Every task in its group's column, at the level of its longest chain of hard depe
 nothing else). <!-- deps: none --> A solid arrow points from a task to one that needs it; a dashed arrow, to one placed after
 it by choice. <!-- deps: none --> The image is large; open it on its own to read it at full size.
 
-![Dependency view: every task, the hard dependencies between them, and the placements by choice](roadmap/deps.svg)
+<!-- generated:depschart:start -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="roadmap/deps-dark.svg">
+  <img alt="Dependency view: every task, the hard dependencies between them, and the placements by choice" src="roadmap/deps-light.svg">
+</picture>
+<!-- generated:depschart:end -->
 
 ## Incompleteness, consistency and related statements
 
@@ -668,9 +635,10 @@ theory, and so to prove it consistent (Carneiro, 2019, for the type theory speci
 assumption is sufficient; it is not shown to be necessary. By the previous paragraph, once Lean proves
 Con(ZFC), ZFC itself, if consistent, does not prove the consistency of Lean's type theory. Both links are
 relative consistency results; neither shows any of these systems consistent outright. Mechanized proofs of
-both directions exist (listed with the tasks above), so the tasks cite them, re-check them on a pinned
-toolchain, and state exactly what each proves: in which system, from which hypotheses, for which type
-theory, and how many universe levels.
+both directions exist (their prior-work entries are kept with the tasks that moved, in
+[data/roadmap.json](../data/roadmap.json), `tracked_elsewhere`), so those tasks, as planned when they moved,
+cite them, re-check them on a pinned toolchain, and state exactly what each proves: in which system, from
+which hypotheses, for which type theory, and how many universe levels.
 
 A model of Lean's type theory is a model of a calculus; it does not verify the program that checks proofs.
 That is the separate work on Lean's kernel, which in turn does not need a ZFC model. <!-- deps: not lz-2 > lk-census lk-restricted lk-proof -->
@@ -681,9 +649,10 @@ the Lean Kernel Arena), one per code family: separately written ones such as nan
 and Lean4Lean (Lean), whose own documentation says it follows the C++ kernel closely and is not really an
 independent implementation, so it guards less against bugs the two share. Two of them run now: since
 2026-10-15 con-leche (`--verified`) and nanoda re-check an export of the library and the pinned
-statements, Lean's core library included, in `tests/run_all.sh`, which CI runs on every push, and in the
-release check ([VERIFICATION.md](VERIFICATION.md#external-checkers)); a checker of another family is still
-to be added. The plan verifies the kernel in four stages: (a) a census of the kernel features this project
+statements, Lean's core library included, in `tests/run_all.sh` and in the release check
+([VERIFICATION.md](VERIFICATION.md#external-checkers)). CI runs `tests/run_all.sh` on every push with
+`SKIP_EXTERNAL=1`, which leaves these two checkers out, so they run in a full local run of
+`tests/run_all.sh` and before a release, not in CI. A checker of another family is still to be added. The plan verifies the kernel in four stages: (a) a census of the kernel features this project
 exercises (done: [KERNEL_CENSUS.md](KERNEL_CENSUS.md)); (b) Lean4Lean run on the build; (c) a re-check by
 an existing verified checker (done: con-leche, above); (d) an audit of that checker's theorem and of what
 it does not cover. Stage (c) needed only the census, and stage (d) needs stage (c).
@@ -726,8 +695,10 @@ ramified theory, with reducibility (f3) and without it (f4). The proofs against 
 and the model, those against PM's theory the checker.
 <!-- deps: gates lk-checker > lk-zf-lean lk-zf-setmm lk-ram-red lk-ram-nored; lk-consistency > lk-zf-lean lk-zf-setmm -->
 A translation of each derivation's proof from Lean to set.mm, task (g), comes after (f1) and (f2) by
-choice, not by need. <!-- deps: not lk-zf-lean lk-zf-setmm > lk-translate --> This work lives in a
-separate repository, not yet public; this roadmap records its tasks and their status.
+choice, not by need. <!-- deps: not lk-zf-lean lk-zf-setmm > lk-translate --> These tasks are kept here as
+they stood when the work moved to another repository's board ([Tracked elsewhere](#tracked-elsewhere)),
+which plans and tracks it now; the order of these steps there, and which base comes first, is on that
+board.
 
 **WKL₀ and PRA.** RCA₀ is the usual base system of reverse mathematics; WKL₀ adds weak König's lemma.
 WKL₀ is Π⁰₂-conservative over primitive recursive arithmetic (PRA): every Π⁰₂ sentence of arithmetic that
@@ -768,7 +739,7 @@ and [VERIFICATION.md](VERIFICATION.md):
 
 <!-- generated:established:start -->
 - ✱1–✱5: 188 of 188 numbered assertions derived from ✱1·1–✱1·6, and ✱1–✱5 complete for two-valued truth tables.
-- Vol I: 744 of 3,231 numbered assertions proved (✱1–✱5 from ✱1·1–✱1·6; from ✱9 on, from the primitive propositions of ✱10's method and ✱12·1, ✱12·11), as counted in docs/PROGRESS.md at commit `22c5aff`. Vols II and III are not started.
+- Vol I: 744 of 3,231 numbered assertions proved (✱1–✱5 from ✱1·1–✱1·6; from ✱9 on, from the primitive propositions of ✱10's method and ✱12·1, ✱12·11), as counted in docs/PROGRESS.md at commit `93023a9`. Vols II and III are not started.
 - ✱9 by its own method (PM/Found9): 28 of 28 numbered ✱9 propositions proved in the working reading, the definitions as printed with Russell's ✱8·13 of the second edition carried over to ✱9; under the definitions as printed alone ✱9·31 is open (docs/STAR9_READINGS.md). Every ✱9 theorem is a ✱10 theorem given a variable of every type; the converse is proved given Rep and a variable of every type.
 - Every class and relation expression that PM's notation forms is extensional (pp. 200, 213).
 - No PM derivation depends on any Lean axiom; consistency is shown in a finite model, at the model's variables.
@@ -793,8 +764,9 @@ Out of scope:
 - Cryptography, and claims about it.
 - New mathematics beyond PM itself: the aim is to check what Whitehead and Russell wrote, not to extend it.
 - Rewriting PM separately for each foundation (see "One source, many checkers").
-- Lean as a whole: only the kernel fragment this project exercises is verified here, not features or
-  library axioms it does not use.
+- Lean as a whole, beyond the kernel fragment this project exercises (not features or library axioms it
+  does not use): of that fragment, this repository records the census and the external re-check.
+  Verification of the fragment is a milestone on the companion board ([Tracked elsewhere](#tracked-elsewhere)).
 
 ## Where the prior work was read
 
@@ -853,7 +825,7 @@ since; an entry says what was true at the commit given.
 <!-- generated:sources:end -->
 
 <!-- generated:evidence:start -->
-Of the 159 prior-work entries above: 86 *measured*, 54 *documented*, 3 *unverified*, 16 *from memory*.
+Of the 112 prior-work entries above: 55 *measured*, 42 *documented*, 3 *unverified*, 12 *from memory*.
 <!-- generated:evidence:end -->
 
 ## Maintaining this page
@@ -862,9 +834,13 @@ The plan's data is [data/roadmap.json](../data/roadmap.json). After editing it, 
 PROGRESS.md or PM_CLAIMS.md change, run
 
 ```
-python3 scripts/roadmap_chart.py          # the charts in docs/roadmap/ and every generated region here and in the README
+python3 scripts/roadmap_chart.py          # the charts in docs/roadmap/, every generated region here, and the README's region roadmap (scripts/render.py writes its others)
 python3 scripts/check_svg.py docs/roadmap/*.svg   # an independent check of the charts
 ```
+
+Each chart is drawn twice, `NAME-light.svg` and `NAME-dark.svg`, in the palette of
+[scripts/charts.py](../scripts/charts.py), and shown through a `<picture>` element, so GitHub shows the one
+that matches the reader's theme.
 
 `tests/test_roadmap.py` runs `python3 scripts/roadmap_chart.py --check` and `check_svg.py`, and fails if a
 committed chart or generated region differs from what the data gives. The chart script refuses to write a

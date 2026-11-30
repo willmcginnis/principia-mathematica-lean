@@ -1,7 +1,105 @@
 # Changelog
 
 Coverage and semantic changes, newest first, from the git history. Commit hashes are given where a change is
-one commit. Current counts are in [docs/PROGRESS.md](docs/PROGRESS.md).
+one commit. Current counts are in [docs/PROGRESS.md](docs/PROGRESS.md), and the counts at each dated release
+in [docs/HISTORY.md](docs/HISTORY.md).
+
+Releases carry a version from 1.0.0 on; the entries before it are dated only. It is the version of this
+record, not of the export names, which [docs/VERSIONING.md](docs/VERSIONING.md) numbers separately: **major**
+when a claim is withdrawn, **minor** for new results (new figures, rows or pages), **patch** for wording that
+changes no figure and no claim. The latest version and its date are also in [CITATION.cff](CITATION.cff).
+
+## 1.0.0 — 2026-11-30
+
+- **Corrected A12.** In readings A, C and L, `Rep.distrib` proves ✱10·12 for every p given `Rep` and a
+  variable of every type. Whether those hypotheses are necessary remains open. (The entry of 2026-10-12
+  said that it does so "only given" them.)
+- **A version for the record** (CHANGELOG.md, CITATION.cff): this entry is the first with a version, by the
+  rule above; `tests/test_record_version.py` checks that CITATION.cff gives the newest version and its date.
+- **A front page that rarely moves** (README.md, docs/MAINTAINING.md, CONTRIBUTING.md, docs/README.md):
+  routine updates go to docs/PROGRESS.md and leave the README alone; docs/MAINTAINING.md says what a routine
+  update touches and what counts as a major milestone, and docs/README.md gives each page how often it
+  changes. Off the README: the detailed counts of ✱9 under its four readings, which stay on
+  docs/STAR9_READINGS.md, where each was already stated and pinned; the README keeps one generated sentence
+  of what ✱9 by its own method derives under each reading, read from that page and the ledger (reading A
+  with the convention it adds where ✱9 gives no order for two quantifiers, and how many of what A derives
+  follow a printed demonstration and how many reconstruct a hint), and the
+  condition under which ✱9's method agrees with ✱10's (a variable of every type and `Rep`, PM's claim of
+  p. 142, which is not proved; docs/STAR9_FOUNDATION.md); the status table, now generated at the
+  commit of the other tables, with its notes and the list of what is not yet done, to docs/PROGRESS.md; the
+  check counts of "Build and check", already in docs/VERIFICATION.md; and the roadmap's lists of tasks,
+  already in the tables of docs/ROADMAP.md. The README shows how many of the roadmap's milestones are met,
+  generated from data/roadmap.json, and one chart. The tests that pinned README text pin the same
+  statements where they now are; `render.py --check` fails if a region of the README that it writes differs
+  from what it renders from the data, and `tests/test_progress_record.py` pins the README's paragraph on
+  where the figures are, word for word.
+- **The progress record as data, with charts** (data/progress.json, scripts/progress.py, scripts/render.py,
+  scripts/charts.py, docs/charts/, docs/PROGRESS.md): `progress.py --update` writes everything the tables
+  and charts show, for the commit it names, and what the standing checks cover, counted from the files they
+  read; `progress.py --check` fails if any of it differs from what git gives. The item lists that give the
+  totals (data/vol1_items.json, data/vol2_labels.json) are read from the commit measured, like the Lean
+  files. Charts, each drawn for GitHub's light and dark themes and shown through a `<picture>` element: Vol I
+  and its ranges, with Vol II given as its count of numbered labels, definitions included, since its
+  assertion total is unknown; Vol I by chapter; the standing checks; the roadmap's milestones. No count
+  changed: the tables now name the current commit, with the same counts as at `22c5aff`. Vol II's proved
+  share, given there as 0% of its numbered labels, is no longer given: those labels include definitions and
+  are not a count of its assertions, whose total is unknown, so the table shows a dash and
+  data/progress.json gives the assertion total and the share as null.
+- **Progress over time** (data/progress_history.json, docs/HISTORY.md): Vol I's counts at each dated release
+  of this changelog, measured from git by `progress.py` at a commit chosen by rule, never typed, then stored
+  and kept: a daily snapshot, the last commit whose changelog has the release as its newest entry and whose
+  commit date (UTC) is on or before the release's date, so that no work committed later is credited to it
+  when it is chosen, frozen once stored (only the newest release's commit moves, until the next heading
+  appears). A stored commit is kept while it is an ancestor of the commit measured, by any parent, so that a
+  branch landed by a merge commit keeps its measurements; one that is not stops `progress.py`, which names the release. A
+  heading corrected later keeps its commit once the history's `"renamed"` table, which the maintainer
+  writes, says so; `progress.py` infers no correction, and a stored heading that the changelog no longer
+  has stops it until that table says what became of it. docs/MAINTAINING.md lists the known limits of this
+  record. The rules and each commit's date are shown with the table.
+  2026-10-04 and 2026-10-08 cannot be measured by today's script, and are recorded with the reason. A new
+  dated release makes `progress.py --check` fail until it is measured.
+- **The roadmap's charts in the same palette, light and dark** (scripts/roadmap_chart.py, docs/roadmap/,
+  scripts/check_svg.py): each chart is a pair of files; a task's status has its colour as well as its
+  shape. The alternative text of the overview, which gave five milestones where the data has six, is now
+  generated from the data. `check_svg.py` checks that each file is one theme of a pair and that the two
+  differ only in colour: the same size, texts and element tree (each element inside the same parent, and
+  each run of text in the same place among its parent's child elements), with the same attributes once
+  every colour is set aside, whichever file of the pair is named.
+- **Checking underneath is planned on its own board** (data/roadmap.json, docs/ROADMAP.md, README.md,
+  scripts/roadmap_chart.py, scripts/render.py): the roadmap's group "Checking underneath" and its two
+  milestones, Lean's kernel fragment verified and The derivations' fragment of Lean grounded in ZF, are
+  planned and tracked on the board of proof-checking-across-foundations. This plan keeps three groups and
+  four milestones, links each moved part to its place on that board (the address given once in the data),
+  and keeps the moved tasks and milestones as they stood, with no state changed. What this repository has
+  done of that work, the census of the kernel features it uses and the re-check of the build by con-leche,
+  stays documented here (docs/KERNEL_CENSUS.md, docs/VERIFICATION.md). As of 2026-11-29 this
+  repository has no Metamath export; one is being built on an unmerged branch, and checking it with Metamath
+  verifiers is tracked on the other board. The moved tasks' status, as kept, is a
+  column of docs/ROADMAP.md's table; the README names both companion repositories, from data/roadmap.json.
+- **✱9 and ✱10 counted by ✱10's method, said so** (scripts/progress.py, scripts/charts.py, scripts/render.py,
+  docs/PROGRESS.md, README.md): the chapter tables count ✱9 and ✱10 by ✱10's method (PM/Star10.lean), which
+  keeps no per-proposition ledger; the chart, its labels and footnote a now say so, from flags in the record
+  (`star10_method`, `own_method`), and point to docs/STAR9_READINGS.md for ✱9 by its own method (PM/Found9/,
+  data/star9f_ledger.json), which the tables do not count. README.md and docs/PROGRESS.md give what ✱9 by its
+  own method derives under each reading, generated from the record (`star9_own_method`), which reads it from
+  docs/STAR9_READINGS.md's summary table and the ledger; `tests/test_star9_readings.py` pins that sentence.
+- **The progress record checks more** (scripts/progress.py, tests/test_progress_record.py, tests/run_all.sh):
+  `progress.py --check` fails if a file the record is measured from changed after the commit it names, if
+  the measurement reads a file its list of inputs does not cover, and if a release a committed history
+  measured is no longer measured, under its heading or the one the history's `"renamed"` table takes it to,
+  or is no longer in the history with nothing in that table to say what became of it (every committed
+  version reachable from HEAD is read, a merged side branch's included), if CHANGELOG.md's dated releases, in
+  order, are not those the history was measured for, and if a heading names a date or a version but is not
+  in the form of a release heading (a heading indented by up to three spaces, as Markdown allows, is read
+  the same); only a file, or a field of a record in one, that the commit lacks makes a release not
+  measurable, decided where it is read, so a fault of the script, or any other failure of `git`, stops the
+  run. The ✱9 ledger's rows checked by
+  Checks/LedgerCheck.lean are a row of the checks, tied to that check's output. Commit dates are read in UTC.
+  `roadmap_chart.py --check` is a step of `tests/run_all.sh`. docs/MAINTAINING.md: an update is two commits,
+  the work and then the record, squashed or not. data/roadmap.json: the groups' unread `tagline` is gone (the
+  moved group keeps its own, as it moved). docs/ROADMAP.md and docs/VERIFICATION.md no longer imply that the
+  checking underneath grounds the fragment in plain ZF first: the order of those steps, and which base comes
+  first, is on the board that tracks it.
 
 ## 2026-11-28
 

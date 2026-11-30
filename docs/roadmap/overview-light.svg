@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="920" viewBox="0 0 900 920" role="img" aria-labelledby="title desc">
+<title id="title">Roadmap overview</title>
+<desc id="desc">The three groups of work, with their status, and the four milestones.</desc>
+<style>
+text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif}
+.bg{fill:#ffffff}
+.card{fill:#ffffff;stroke:#d1d9e0;stroke-width:1}
+.band{fill:#f6f8fa}
+.rule{stroke:#d1d9e0;stroke-width:1}
+.cardx{fill:#ffffff;stroke:#59636e;stroke-width:1.2;stroke-dasharray:5 4}
+.t1{fill:#1f2328}
+.t2{fill:#59636e}
+.t3{fill:#59636e}
+.sd{fill:#008a17;stroke:#008a17}
+.sp{fill:#257de0;stroke:#257de0}
+.spo{fill:#ffffff;stroke:#257de0;stroke-width:1.5}
+.sno{fill:#ffffff;stroke:#9c9c9c;stroke-width:1.5}
+.edge{fill:none;stroke:#59636e;stroke-width:1.3}
+.choice{fill:none;stroke:#59636e;stroke-width:1.5;stroke-dasharray:5 3}
+.ah{fill:#59636e}
+.ahc{fill:#59636e}
+.ms{fill:#1f2328}
+.g0{fill:#6a4ce2}
+.gs0{stroke:#6a4ce2;stroke-width:2;fill:none}
+.g1{fill:#f47230}
+.gs1{stroke:#f47230;stroke-width:2;fill:none}
+.g2{fill:#f2a600}
+.gs2{stroke:#f2a600;stroke-width:2;fill:none}
+.g3{fill:#ee7fac}
+.gs3{stroke:#ee7fac;stroke-width:2;fill:none}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker><marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahc"/></marker></defs>
+<rect x="0" y="0" width="900" height="920" class="bg"/>
+<rect x="24.0" y="128.3" width="418.0" height="236.0" rx="6" class="card"/>
+<rect x="24.0" y="128.3" width="6.0" height="236.0" rx="2" class="g0"/>
+<rect x="458.0" y="128.3" width="418.0" height="236.0" rx="6" class="card"/>
+<rect x="458.0" y="128.3" width="6.0" height="236.0" rx="2" class="g1"/>
+<rect x="24.0" y="380.3" width="418.0" height="278.1" rx="6" class="card"/>
+<rect x="24.0" y="380.3" width="6.0" height="278.1" rx="2" class="g2"/>
+<rect x="458.0" y="380.3" width="418.0" height="278.1" rx="6" class="cardx"/>
+<line x1="24" y1="764.66" x2="876" y2="764.66" class="rule"/>
+<text x="24.0" y="42.0" font-size="24" font-weight="700" class="t1">Roadmap</text>
+<text x="24.0" y="68.0" font-size="14" class="t2">Three groups of work run side by side. Each is split into subgroups and chapter-sized or</text>
+<text x="24.0" y="86.5" font-size="14" class="t2">stage-sized tasks; every task starts with a search for prior work. One more, with its</text>
+<text x="24.0" y="105.0" font-size="14" class="t2">milestones, is planned on another repository's board.</text>
+<text x="44.0" y="158.3" font-size="18" font-weight="700" class="t1">1  PM itself</text>
+<text x="44.0" y="182.3" font-size="13.5" class="t2">Formalize the text, volume by volume and</text>
+<text x="44.0" y="200.1" font-size="13.5" class="t2">chapter by chapter, and check PM's claims</text>
+<text x="44.0" y="218.0" font-size="13.5" class="t2">about its own system as each chapter is</text>
+<text x="44.0" y="235.8" font-size="13.5" class="t2">reached.</text>
+<text x="44.0" y="264.0" font-size="13" class="t1">Vol I (1910) · PM's claims about its own</text>
+<text x="44.0" y="281.2" font-size="13" class="t1">system · Vol II (1912) · Vol III (1913) · 1925</text>
+<text x="44.0" y="298.3" font-size="13" class="t1">second edition</text>
+<circle cx="49.0" cy="324.3" r="5" class="sd"/>
+<text x="58.0" y="328.5" font-size="12.5" class="t2">5 done</text>
+<circle cx="125.5" cy="324.3" r="4.25" class="spo"/>
+<path d="M125.5,319.3 A5,5 0 0 1 125.5,329.3 Z" class="sp"/>
+<text x="134.5" y="328.5" font-size="12.5" class="t2">12 in progress</text>
+<circle cx="264.0" cy="324.3" r="4.25" class="sno"/>
+<text x="273.0" y="328.5" font-size="12.5" class="t2">20 not started</text>
+<text x="478.0" y="158.3" font-size="18" font-weight="700" class="t1">2  Comparing across</text>
+<text x="478.0" y="182.3" font-size="13.5" class="t2">The same statements compared with other</text>
+<text x="478.0" y="200.1" font-size="13.5" class="t2">readings of PM, with mainstream</text>
+<text x="478.0" y="218.0" font-size="13.5" class="t2">mathematics, and with the printed text; and</text>
+<text x="478.0" y="235.8" font-size="13.5" class="t2">exported to formalization platforms, whose</text>
+<text x="478.0" y="253.6" font-size="13.5" class="t2">proofs come back to be checked here.</text>
+<text x="478.0" y="281.8" font-size="13" class="t1">Other readings of PM · Mainstream mathematics</text>
+<text x="478.0" y="299.0" font-size="13" class="t1">(Mathlib), in a separate package · The printed</text>
+<text x="478.0" y="316.2" font-size="13" class="t1">text · Formalization platforms</text>
+<circle cx="483.0" cy="342.2" r="5" class="sd"/>
+<text x="492.0" y="346.3" font-size="12.5" class="t2">1 done</text>
+<circle cx="559.5" cy="342.2" r="4.25" class="spo"/>
+<path d="M559.5,337.2 A5,5 0 0 1 559.5,347.2 Z" class="sp"/>
+<text x="568.5" y="346.3" font-size="12.5" class="t2">5 in progress</text>
+<circle cx="690.2" cy="342.2" r="4.25" class="sno"/>
+<text x="699.2" y="346.3" font-size="12.5" class="t2">4 not started</text>
+<text x="44.0" y="410.3" font-size="18" font-weight="700" class="t1">3  Results about PM</text>
+<text x="44.0" y="434.3" font-size="13.5" class="t2">Metatheorems about the formalized system:</text>
+<text x="44.0" y="452.1" font-size="13.5" class="t2">adequacy, incompleteness, the finitist audit,</text>
+<text x="44.0" y="469.9" font-size="13.5" class="t2">WKL₀ and decision procedures.</text>
+<text x="44.0" y="498.2" font-size="13" class="t1">Finite syntax and adequacy · Incompleteness ·</text>
+<text x="44.0" y="515.3" font-size="13" class="t1">Finitist audit · WKL₀ · Decision procedures</text>
+<circle cx="49.0" cy="541.3" r="5" class="sd"/>
+<text x="58.0" y="545.4" font-size="12.5" class="t2">0 done</text>
+<circle cx="125.5" cy="541.3" r="4.25" class="spo"/>
+<path d="M125.5,536.3 A5,5 0 0 1 125.5,546.3 Z" class="sp"/>
+<text x="134.5" y="545.4" font-size="12.5" class="t2">1 in progress</text>
+<circle cx="256.2" cy="541.3" r="4.25" class="sno"/>
+<text x="265.2" y="545.4" font-size="12.5" class="t2">17 not started</text>
+<text x="478.0" y="410.3" font-size="12.5" class="t3">Tracked elsewhere</text>
+<text x="478.0" y="436.3" font-size="18" font-weight="700" class="t1">Checking underneath</text>
+<text x="478.0" y="460.3" font-size="13.5" class="t2">The plan for checking this repository's</text>
+<text x="478.0" y="478.1" font-size="13.5" class="t2">derivations underneath Lean: independent Lean</text>
+<text x="478.0" y="495.9" font-size="13.5" class="t2">kernels, Metamath and Rocq checkers, ZFC,</text>
+<text x="478.0" y="513.7" font-size="13.5" class="t2">and Lean's own kernel verified for the</text>
+<text x="478.0" y="531.6" font-size="13.5" class="t2">fragment the project uses.</text>
+<text x="478.0" y="557.6" font-size="13" class="t1">Its milestones: Lean's kernel fragment</text>
+<text x="478.0" y="574.7" font-size="13" class="t1">verified; The derivations' fragment of Lean</text>
+<text x="478.0" y="591.9" font-size="13" class="t1">grounded in ZF</text>
+<text x="478.0" y="616.9" font-size="12.5" class="t3">Planned and tracked on the board of</text>
+<text x="478.0" y="633.4" font-size="12.5" class="t3">proof-checking-across-foundations</text>
+<text x="24.0" y="692.4" font-size="18" font-weight="700" class="t1">Milestones</text>
+<text x="24.0" y="714.4" font-size="13" class="t2">Each is named by what is true when it is reached. They are not walls between phases: the gates are</text>
+<text x="24.0" y="731.5" font-size="13" class="t2">dependencies between individual tasks, shown in the dependency view.</text>
+<path d="M130.5,755.66 L139.5,764.66 L130.5,773.66 L121.5,764.66 Z" class="ms"/>
+<text x="30.0" y="798.7" font-size="14.5" font-weight="700" class="t1">Vol I checked</text>
+<text x="30.0" y="819.1" font-size="12.5" class="t2">✱1–✱97 derived or</text>
+<text x="30.0" y="835.6" font-size="12.5" class="t2">listed; Vol I's claims</text>
+<text x="30.0" y="852.1" font-size="12.5" class="t2">checked or marked</text>
+<text x="30.0" y="872.1" font-size="12" class="t3">work in group 1</text>
+<path d="M343.5,755.66 L352.5,764.66 L343.5,773.66 L334.5,764.66 Z" class="ms"/>
+<text x="243.0" y="798.7" font-size="14.5" font-weight="700" class="t1">Vol II checked</text>
+<text x="243.0" y="819.1" font-size="12.5" class="t2">✱100–✱234 the same</text>
+<text x="243.0" y="839.1" font-size="12" class="t3">work in group 1</text>
+<path d="M556.5,755.66 L565.5,764.66 L556.5,773.66 L547.5,764.66 Z" class="ms"/>
+<text x="456.0" y="798.7" font-size="14.5" font-weight="700" class="t1">Vol III checked</text>
+<text x="456.0" y="819.1" font-size="12.5" class="t2">✱250–✱375 the same,</text>
+<text x="456.0" y="835.6" font-size="12.5" class="t2">from the proofread text</text>
+<text x="456.0" y="855.6" font-size="12" class="t3">work in group 1</text>
+<path d="M769.5,755.66 L778.5,764.66 L769.5,773.66 L760.5,764.66 Z" class="ms"/>
+<text x="669.0" y="798.7" font-size="14.5" font-weight="700" class="t1">First edition</text>
+<text x="669.0" y="817.8" font-size="14.5" font-weight="700" class="t1">audited</text>
+<text x="669.0" y="838.3" font-size="12.5" class="t2">volumes, text,</text>
+<text x="669.0" y="854.8" font-size="12.5" class="t2">assumption census and</text>
+<text x="669.0" y="871.3" font-size="12.5" class="t2">comparisons complete</text>
+<text x="669.0" y="891.3" font-size="12" class="t3">work in groups 1, 2, 3</text>
+</svg>

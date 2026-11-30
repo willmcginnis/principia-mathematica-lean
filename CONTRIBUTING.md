@@ -74,8 +74,11 @@ Before a release, the maintainer also runs `scripts/release_check.sh` ([docs/VER
 the full statement mutation and the Mathlib counterparts, which take longer and download Mathlib.
 
 If you add theorems, also run `python3 scripts/gen_axiomcheck.py`, so that `AxiomCheck.lean` covers them.
-After committing, run `python3 scripts/progress.py --update` to refresh `docs/PROGRESS.md`. Update the counts
-in `README.md` and `docs/FIDELITY.md` if they change, and add a line to `CHANGELOG.md`. Do not edit
+After committing, run `python3 scripts/progress.py --update`, then `python3 scripts/roadmap_chart.py` and
+`python3 scripts/render.py`, to refresh `docs/PROGRESS.md`, the progress record and its charts, and commit
+the result. Update the counts in `docs/FIDELITY.md` if they change, and add a line to `CHANGELOG.md`. A routine
+update does not touch `README.md`, which changes only at a major milestone
+([docs/MAINTAINING.md](docs/MAINTAINING.md)). Do not edit
 generated files (`PM/Statements.lean`, `PM/QuantLift.lean`, `AxiomCheck.lean`, the counterpart checks) by
 hand; `tests/test_regeneration.py` fails if one differs from its generator's output. See
 [scripts/README.md](scripts/README.md).

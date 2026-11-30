@@ -1,0 +1,592 @@
+{
+ "meta": {
+  "what": "Progress of the formalization at one commit, measured by scripts/progress.py from the files committed there (docs/PROGRESS.md). Every number is computed; none is entered by hand.",
+  "commit": "93023a9deaad959d22931c11dc6632548729f131",
+  "commit_date": "2026-11-30",
+  "measured_by": "scripts/progress.py 1.4.0",
+  "totals_from": [
+   "data/vol1_items.json",
+   "data/vol2_labels.json"
+  ]
+ },
+ "check_unit": {
+  "lifted": 188,
+  "assertions": 560,
+  "proved": 556,
+  "restated": 4,
+  "Pp": 6,
+  "rules_in_words": 6,
+  "helpers": 10,
+  "total": 770,
+  "proved_2_5": 188
+ },
+ "vol1": {
+  "assertions": 3231,
+  "Df": 186,
+  "Pp": 19,
+  "rules_in_words": 14,
+  "stated": 748,
+  "proved": 744,
+  "followed": 694,
+  "followed_not_recorded_ranges": [
+   "9",
+   "10"
+  ],
+  "items": 3450,
+  "proved_pct": 23.0,
+  "chapters": [
+   1,
+   97
+  ]
+ },
+ "vol1_by_range": {
+  "✱1–✱5": {
+   "assertions": 188,
+   "Df": 7,
+   "Pp": 11,
+   "rules_in_words": 0,
+   "stated": 188,
+   "proved": 188,
+   "followed": 188,
+   "followed_not_recorded_ranges": [],
+   "items": 206,
+   "proved_pct": 100.0
+  },
+  "✱9–✱14": {
+   "assertions": 199,
+   "Df": 26,
+   "Pp": 8,
+   "rules_in_words": 14,
+   "stated": 177,
+   "proved": 173,
+   "followed": 123,
+   "followed_not_recorded_ranges": [
+    "9",
+    "10"
+   ],
+   "items": 247,
+   "proved_pct": 86.9
+  },
+  "✱20–✱56": {
+   "assertions": 1367,
+   "Df": 91,
+   "Pp": 0,
+   "rules_in_words": 0,
+   "stated": 383,
+   "proved": 383,
+   "followed": 383,
+   "followed_not_recorded_ranges": [],
+   "items": 1458,
+   "proved_pct": 28.0
+  },
+  "✱60–✱97": {
+   "assertions": 1477,
+   "Df": 62,
+   "Pp": 0,
+   "rules_in_words": 0,
+   "stated": 0,
+   "proved": 0,
+   "followed": 0,
+   "followed_not_recorded_ranges": [],
+   "items": 1539,
+   "proved_pct": 0.0
+  }
+ },
+ "vol2": {
+  "labels_upper_bound": 3898,
+  "assertions": null,
+  "chapters": [
+   100,
+   234
+  ],
+  "labels_outside_100_234": [
+   "*21.411",
+   "*55.61",
+   "*73.63"
+  ],
+  "stated": 0,
+  "proved": 0,
+  "followed": 0,
+  "proved_pct": null
+ },
+ "vol3": {
+  "total": null,
+  "stated": 0,
+  "proved": 0,
+  "followed": 0
+ },
+ "restated_primitives": [
+  "*9.2",
+  "*9.25",
+  "*10.1",
+  "*10.12"
+ ],
+ "ledgers": [
+  "data/replay2_ledger.json",
+  "data/replay_ledger.json",
+  "data/star11_ledger.json",
+  "data/star12_ledger.json",
+  "data/star13_ledger.json",
+  "data/star14_ledger.json",
+  "data/star20_ledger.json",
+  "data/star21_ledger.json",
+  "data/star22_ledger.json",
+  "data/star23_ledger.json",
+  "data/star24_ledger.json",
+  "data/star25_ledger.json"
+ ],
+ "milestones": [
+  {
+   "key": "types",
+   "what": "Types and reducibility (✱12)",
+   "pages": [
+    174,
+    174
+   ],
+   "volume": "I",
+   "status": "done",
+   "detail": "✱12 has no assertions; its primitive propositions ✱12·1 and ✱12·11 are rules of the system",
+   "pp": [
+    "*12.1",
+    "*12.11"
+   ]
+  },
+  {
+   "key": "descriptions",
+   "what": "Descriptions (✱14)",
+   "pages": [
+    184,
+    195
+   ],
+   "volume": "I",
+   "status": "done",
+   "proved": 47,
+   "total": 47,
+   "not_proved": [],
+   "as_schema": [
+    "*14.3"
+   ]
+  },
+  {
+   "key": "classes",
+   "what": "Classes (✱20–✱24)",
+   "pages": [
+    199,
+    240
+   ],
+   "volume": "I",
+   "status": "in progress",
+   "proved": 313,
+   "total": 317,
+   "proved_by_chapter": {
+    "*20": 53,
+    "*21": 46,
+    "*22": 72,
+    "*23": 72,
+    "*24": 70
+   },
+   "total_by_chapter": {
+    "*20": 55,
+    "*21": 48,
+    "*22": 72,
+    "*23": 72,
+    "*24": 70
+   },
+   "not_proved_started": [
+    "*20.631",
+    "*20.632",
+    "*21.631",
+    "*21.632"
+   ]
+  },
+  {
+   "key": "54.43",
+   "what": "✱54·43, the step before 1+1=2",
+   "pages": [
+    379,
+    379
+   ],
+   "volume": "I",
+   "status": "not started",
+   "chapter_54_proved": 0,
+   "chapter_54_total": 32
+  },
+  {
+   "key": "end1",
+   "what": "End of Vol I (✱97)",
+   "pages": [
+    666,
+    666
+   ],
+   "volume": "I",
+   "status": "in progress",
+   "proved": 744,
+   "total": 3231
+  },
+  {
+   "key": "110.643",
+   "what": "✱110·643, 1+1=2",
+   "pages": [
+    86,
+    86
+   ],
+   "volume": "II",
+   "status": "not started"
+  },
+  {
+   "key": "end2",
+   "what": "End of Vol II (✱234)",
+   "pages": [
+    772,
+    772
+   ],
+   "volume": "II",
+   "status": "not started"
+  },
+  {
+   "key": "end3",
+   "what": "End of Vol III",
+   "pages": null,
+   "volume": "III",
+   "status": "not started"
+  }
+ ],
+ "vol1_by_chapter": [
+  {
+   "chapter": 2,
+   "pages": [
+    104,
+    113
+   ],
+   "assertions": 67,
+   "stated": 67,
+   "proved": 67,
+   "followed": 67,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "immediate consequences of the primitive propositions"
+  },
+  {
+   "chapter": 3,
+   "pages": [
+    116,
+    119
+   ],
+   "assertions": 25,
+   "stated": 25,
+   "proved": 25,
+   "followed": 25,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "the logical product of two propositions"
+  },
+  {
+   "chapter": 4,
+   "pages": [
+    122,
+    127
+   ],
+   "assertions": 58,
+   "stated": 58,
+   "proved": 58,
+   "followed": 58,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "equivalence and formal rules"
+  },
+  {
+   "chapter": 5,
+   "pages": [
+    129,
+    131
+   ],
+   "assertions": 38,
+   "stated": 38,
+   "proved": 38,
+   "followed": 38,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "miscellaneous propositions"
+  },
+  {
+   "chapter": 9,
+   "pages": [
+    135,
+    142
+   ],
+   "assertions": 28,
+   "stated": 6,
+   "proved": 4,
+   "followed": 0,
+   "ledger": false,
+   "star10_method": true,
+   "own_method": {
+    "dir": "PM/Found9/",
+    "ledger": "data/star9f_ledger.json",
+    "page": "docs/STAR9_READINGS.md"
+   },
+   "subject": "extension of the theory of deduction from lower to higher types of propositions"
+  },
+  {
+   "chapter": 10,
+   "pages": [
+    145,
+    156
+   ],
+   "assertions": 48,
+   "stated": 48,
+   "proved": 46,
+   "followed": 0,
+   "ledger": false,
+   "star10_method": true,
+   "own_method": null,
+   "subject": "theory of propositions containing one apparent variable"
+  },
+  {
+   "chapter": 11,
+   "pages": [
+    159,
+    167
+   ],
+   "assertions": 51,
+   "stated": 51,
+   "proved": 51,
+   "followed": 51,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "theory of two apparent variables"
+  },
+  {
+   "chapter": 13,
+   "pages": [
+    177,
+    180
+   ],
+   "assertions": 25,
+   "stated": 25,
+   "proved": 25,
+   "followed": 25,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "identity"
+  },
+  {
+   "chapter": 14,
+   "pages": [
+    184,
+    195
+   ],
+   "assertions": 47,
+   "stated": 47,
+   "proved": 47,
+   "followed": 47,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "descriptions"
+  },
+  {
+   "chapter": 20,
+   "pages": [
+    199,
+    209
+   ],
+   "assertions": 55,
+   "stated": 53,
+   "proved": 53,
+   "followed": 53,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "general theory of classes"
+  },
+  {
+   "chapter": 21,
+   "pages": [
+    213,
+    216
+   ],
+   "assertions": 48,
+   "stated": 46,
+   "proved": 46,
+   "followed": 46,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "general theory of relations"
+  },
+  {
+   "chapter": 22,
+   "pages": [
+    219,
+    225
+   ],
+   "assertions": 72,
+   "stated": 72,
+   "proved": 72,
+   "followed": 72,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "calculus of classes"
+  },
+  {
+   "chapter": 23,
+   "pages": [
+    226,
+    228
+   ],
+   "assertions": 72,
+   "stated": 72,
+   "proved": 72,
+   "followed": 72,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "calculus of relations"
+  },
+  {
+   "chapter": 24,
+   "pages": [
+    231,
+    240
+   ],
+   "assertions": 70,
+   "stated": 70,
+   "proved": 70,
+   "followed": 70,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "the universal class, the null-class, and the existence of classes"
+  },
+  {
+   "chapter": 25,
+   "pages": [
+    241,
+    243
+   ],
+   "assertions": 70,
+   "stated": 70,
+   "proved": 70,
+   "followed": 70,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "the universal relation, the null relation, and the existence of relations"
+  }
+ ],
+ "checks": [
+  {
+   "id": "axiomcheck",
+   "file": "AxiomCheck.lean",
+   "what": "theorems and models whose axioms it prints",
+   "total": 1722,
+   "count": 1715,
+   "count_means": "use no axiom",
+   "with_axiom": [
+    "PM.QModel.classical",
+    "PM.classicalAll_spec",
+    "PM.consistent_collapse",
+    "PM.consistent_collapse_of_style",
+    "PM.not_thm_of_countermodel",
+    "PM.sound",
+    "PM.star1_4_variant_not_a_theorem"
+   ],
+   "source": "the #print axioms lines of AxiomCheck.lean; tests/expected_axiom_users.txt"
+  },
+  {
+   "id": "allaxioms",
+   "file": "AllAxioms.lean",
+   "what": "declarations that use one of Lean's axioms",
+   "count": 40,
+   "count_means": "declarations, each listed with its axioms in tests/expected_axiom_users.txt",
+   "source": "tests/expected_axiom_users.txt, which tests/test_axiom_users.py compares with AllAxioms.lean"
+  },
+  {
+   "id": "ledgercheck",
+   "file": "Checks/LedgerCheck.lean",
+   "what": "rows of the ✱11–✱25 ledgers checked against their proofs",
+   "count": 512,
+   "count_means": "rows, every row of the 10 files data/star11_ledger.json to data/star25_ledger.json",
+   "rows_by_ledger": {
+    "data/star11_ledger.json": 55,
+    "data/star12_ledger.json": 2,
+    "data/star13_ledger.json": 25,
+    "data/star14_ledger.json": 47,
+    "data/star20_ledger.json": 53,
+    "data/star21_ledger.json": 46,
+    "data/star22_ledger.json": 72,
+    "data/star23_ledger.json": 72,
+    "data/star24_ledger.json": 70,
+    "data/star25_ledger.json": 70
+   },
+   "source": "the rows of data/star<N>_ledger.json for N from 11"
+  },
+  {
+   "id": "ledgercheck9",
+   "file": "Checks/LedgerCheck.lean",
+   "what": "rows of the ✱9 ledger (✱9 by its own method) checked against their proofs",
+   "total": 43,
+   "count": 36,
+   "not_stated": 7,
+   "open": 0,
+   "count_means": "rows checked, every row of data/star9f_ledger.json but the 7 not stated (built into the syntax)",
+   "source": "the rows of data/star9f_ledger.json, by their method"
+  }
+ ],
+ "star9_own_method": {
+  "dir": "PM/Found9/",
+  "ledger": "data/star9f_ledger.json",
+  "page": "docs/STAR9_READINGS.md",
+  "numbered": 28,
+  "first": "*9.2",
+  "last": "*9.521",
+  "readings": [
+   {
+    "reading": "A",
+    "name": "as printed",
+    "derived": 27,
+    "not_derived": [
+     "*9.31"
+    ],
+    "derived_dem": 11,
+    "derived_hint": 16,
+    "as_printed": true
+   },
+   {
+    "reading": "C",
+    "name": "as printed + ✱8·13 (working, default)",
+    "derived": 28,
+    "not_derived": [],
+    "derived_dem": 12,
+    "derived_hint": 16,
+    "as_printed": false
+   },
+   {
+    "reading": "L",
+    "name": "Landini's ✱9+ (published variant, cross-check)",
+    "derived": 28,
+    "not_derived": [],
+    "derived_dem": 12,
+    "derived_hint": 16,
+    "as_printed": false
+   },
+   {
+    "reading": "B",
+    "name": "alternative convention (cross-check)",
+    "derived": 28,
+    "not_derived": [],
+    "derived_dem": 12,
+    "derived_hint": 16,
+    "as_printed": false
+   }
+  ]
+ }
+}

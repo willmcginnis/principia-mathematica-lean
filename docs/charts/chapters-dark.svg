@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="610" viewBox="0 0 880 610" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Vol I, chapter by chapter</title>
+<desc>At commit 93023a9, chapters of Vol I with at least one statement: ✱2: 67 of 67 proved; 67 along PM&#x27;s lines; ✱3: 25 of 25 proved; 25 along PM&#x27;s lines; ✱4: 58 of 58 proved; 58 along PM&#x27;s lines; ✱5: 38 of 38 proved; 38 along PM&#x27;s lines; ✱9: 4 of 28 proved by ✱10&#x27;s method; ✱9&#x27;s own method: docs/STAR9_READINGS.md; ✱10: 46 of 48 proved by ✱10&#x27;s method; no per-proposition ledger; ✱11: 51 of 51 proved; 51 along PM&#x27;s lines; ✱13: 25 of 25 proved; 25 along PM&#x27;s lines; ✱14: 47 of 47 proved; 47 along PM&#x27;s lines; ✱20: 53 of 55 proved; 53 along PM&#x27;s lines; ✱21: 46 of 48 proved; 46 along PM&#x27;s lines; ✱22: 72 of 72 proved; 72 along PM&#x27;s lines; ✱23: 72 of 72 proved; 72 along PM&#x27;s lines; ✱24: 70 of 70 proved; 70 along PM&#x27;s lines; ✱25: 70 of 70 proved; 70 along PM&#x27;s lines.</desc>
+<rect x="0.0" y="0.0" width="880.0" height="610.0" rx="0" fill="#0d1117"/>
+<text x="16.0" y="26.0" fill="#f0f6fc" font-size="15" font-weight="700" text-anchor="start">Vol I, chapter by chapter</text>
+<text x="16.0" y="46.0" fill="#9198a1" font-size="12" text-anchor="start">The numbered assertions of each chapter with at least one statement, at commit 93023a9. ✱9 and ✱10 are</text>
+<text x="16.0" y="62.0" fill="#9198a1" font-size="12" text-anchor="start">counted here by ✱10&#x27;s method, which keeps no per-proposition ledger, so none of their proofs is recorded as</text>
+<text x="16.0" y="78.0" fill="#9198a1" font-size="12" text-anchor="start">along PM&#x27;s lines. ✱9 by its own method (PM/Found9/, ledger data/star9f_ledger.json) is reported in</text>
+<text x="16.0" y="94.0" fill="#9198a1" font-size="12" text-anchor="start">docs/STAR9_READINGS.md. From data/progress.json; the same counts are in the chapter table of docs/PROGRESS.md.</text>
+<rect x="16.0" y="113.0" width="10.0" height="10.0" rx="2" fill="#0aac23"/>
+<text x="32.0" y="122.0" fill="#9198a1" font-size="12" text-anchor="start">proved along PM&#x27;s lines</text>
+<rect x="226.6" y="113.0" width="10.0" height="10.0" rx="2" fill="#00a888"/>
+<text x="242.6" y="122.0" fill="#9198a1" font-size="12" text-anchor="start">proved, with no ledger record of following PM&#x27;s lines</text>
+<rect x="667.7" y="113.0" width="10.0" height="10.0" rx="2" fill="#338ced"/>
+<text x="683.7" y="122.0" fill="#9198a1" font-size="12" text-anchor="start">stated, not proved</text>
+<rect x="16.0" y="133.0" width="10.0" height="10.0" rx="2" fill="#8b949e"/>
+<text x="32.0" y="142.0" fill="#9198a1" font-size="12" text-anchor="start">not stated</text>
+<text x="16.0" y="171.0" fill="#f0f6fc" font-size="12" font-weight="700" text-anchor="start">✱2</text>
+<rect x="70.0" y="158.0" width="504.9" height="20.0" rx="3" fill="#262c36"/>
+<rect x="70.0" y="158.0" width="504.9" height="20.0" rx="3" fill="#0aac23"/>
+<text x="74.0" y="172.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">67</text>
+<text x="584.9" y="172.0" fill="#9198a1" font-size="11" text-anchor="start">67 of 67 proved; 67 along PM&#x27;s lines</text>
+<text x="16.0" y="199.0" fill="#f0f6fc" font-size="12" font-weight="700" text-anchor="start">✱3</text>
+<rect x="70.0" y="186.0" width="504.9" height="20.0" rx="3" fill="#262c36"/>
+<rect x="70.0" y="186.0" width="504.9" height="20.0" rx="3" fill="#0aac23"/>
+<text x="74.0" y="200.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">25</text>
+<text x="584.9" y="200.0" fill="#9198a1" font-size="11" text-anchor="start">25 of 25 proved; 25 along PM&#x27;s lines</text>
+<text x="16.0" y="227.0" fill="#f0f6fc" font-size="12" font-weight="700" text-anchor="start">✱4</text>
+<rect x="70.0" y="214.0" width="504.9" height="20.0" rx="3" fill="#262c36"/>
+<rect x="70.0" y="214.0" width="504.9" height="20.0" rx="3" fill="#0aac23"/>
+<text x="74.0" y="228.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">58</text>
+<text x="584.9" y="228.0" fill="#9198a1" font-size="11" text-anchor="start">58 of 58 proved; 58 along PM&#x27;s lines</text>
+<text x="16.0" y="255.0" fill="#f0f6fc" font-size="12" font-weight="700" text-anchor="start">✱5</text>
+<rect x="70.0" y="242.0" width="504.9" height="20.0" rx="3" fill="#262c36"/>
+<rect x="70.0" y="242.0" width="504.9" height="20.0" rx="3" fill="#0aac23"/>
+<text x="74.0" y="256.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">38</text>
+<text x="584.9" y="256.0" fill="#9198a1" font-size="11" text-anchor="start">38 of 38 proved; 38 along PM&#x27;s lines</text>
+<text x="16.0" y="290.0" fill="#f0f6fc" font-size="12" font-weight="700" text-anchor="start">✱9</text>
+<rect x="70.0" y="277.0" width="504.9" height="20.0" rx="3" fill="#262c36"/>
+<rect x="70.0" y="277.0" width="71.6" height="20.0" rx="3" fill="#00a888"/>
+<text x="74.0" y="291.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">4</text>
+<rect x="143.6" y="277.0" width="35.8" height="20.0" rx="3" fill="#338ced"/>
+<text x="147.6" y="291.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">2</text>
+<rect x="181.3" y="277.0" width="393.6" height="20.0" rx="3" fill="#8b949e"/>
+<text x="185.3" y="291.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">22</text>
+<text x="584.9" y="284.0" fill="#9198a1" font-size="11" text-anchor="start">4 of 28 proved by ✱10&#x27;s method;</text>
+<text x="584.9" y="298.0" fill="#9198a1" font-size="11" text-anchor="start">✱9&#x27;s own method: docs/STAR9_READINGS.md</text>
+<text x="16.0" y="332.0" fill="#f0f6fc" font-size="12" font-weight="700" text-anchor="start">✱10</text>
+<rect x="70.0" y="319.0" width="504.9" height="20.0" rx="3" fill="#262c36"/>
+<rect x="70.0" y="319.0" width="482.0" height="20.0" rx="3" fill="#00a888"/>
+<text x="74.0" y="333.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">46</text>
+<rect x="554.0" y="319.0" width="21.0" height="20.0" rx="3" fill="#338ced"/>
+<text x="558.0" y="333.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">2</text>
+<text x="584.9" y="326.0" fill="#9198a1" font-size="11" text-anchor="start">46 of 48 proved by ✱10&#x27;s method;</text>
+<text x="584.9" y="340.0" fill="#9198a1" font-size="11" text-anchor="start">no per-proposition ledger</text>
+<text x="16.0" y="367.0" fill="#f0f6fc" font-size="12" font-weight="700" text-anchor="start">✱11</text>
+<rect x="70.0" y="354.0" width="504.9" height="20.0" rx="3" fill="#262c36"/>
+<rect x="70.0" y="354.0" width="504.9" height="20.0" rx="3" fill="#0aac23"/>
+<text x="74.0" y="368.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">51</text>
+<text x="584.9" y="368.0" fill="#9198a1" font-size="11" text-anchor="start">51 of 51 proved; 51 along PM&#x27;s lines</text>
+<text x="16.0" y="395.0" fill="#f0f6fc" font-size="12" font-weight="700" text-anchor="start">✱13</text>
+<rect x="70.0" y="382.0" width="504.9" height="20.0" rx="3" fill="#262c36"/>
+<rect x="70.0" y="382.0" width="504.9" height="20.0" rx="3" fill="#0aac23"/>
+<text x="74.0" y="396.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">25</text>
+<text x="584.9" y="396.0" fill="#9198a1" font-size="11" text-anchor="start">25 of 25 proved; 25 along PM&#x27;s lines</text>
+<text x="16.0" y="423.0" fill="#f0f6fc" font-size="12" font-weight="700" text-anchor="start">✱14</text>
+<rect x="70.0" y="410.0" width="504.9" height="20.0" rx="3" fill="#262c36"/>
+<rect x="70.0" y="410.0" width="504.9" height="20.0" rx="3" fill="#0aac23"/>
+<text x="74.0" y="424.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">47</text>
+<text x="584.9" y="424.0" fill="#9198a1" font-size="11" text-anchor="start">47 of 47 proved; 47 along PM&#x27;s lines</text>
+<text x="16.0" y="451.0" fill="#f0f6fc" font-size="12" font-weight="700" text-anchor="start">✱20</text>
+<rect x="70.0" y="438.0" width="504.9" height="20.0" rx="3" fill="#262c36"/>
+<rect x="70.0" y="438.0" width="484.6" height="20.0" rx="3" fill="#0aac23"/>
+<text x="74.0" y="452.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">53</text>
+<rect x="556.6" y="438.0" width="18.3" height="20.0" rx="3" fill="#8b949e"/>
+<text x="560.6" y="452.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">2</text>
+<text x="584.9" y="452.0" fill="#9198a1" font-size="11" text-anchor="start">53 of 55 proved; 53 along PM&#x27;s lines</text>
+<text x="16.0" y="479.0" fill="#f0f6fc" font-size="12" font-weight="700" text-anchor="start">✱21</text>
+<rect x="70.0" y="466.0" width="504.9" height="20.0" rx="3" fill="#262c36"/>
+<rect x="70.0" y="466.0" width="482.0" height="20.0" rx="3" fill="#0aac23"/>
+<text x="74.0" y="480.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">46</text>
+<rect x="554.0" y="466.0" width="21.0" height="20.0" rx="3" fill="#8b949e"/>
+<text x="558.0" y="480.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">2</text>
+<text x="584.9" y="480.0" fill="#9198a1" font-size="11" text-anchor="start">46 of 48 proved; 46 along PM&#x27;s lines</text>
+<text x="16.0" y="507.0" fill="#f0f6fc" font-size="12" font-weight="700" text-anchor="start">✱22</text>
+<rect x="70.0" y="494.0" width="504.9" height="20.0" rx="3" fill="#262c36"/>
+<rect x="70.0" y="494.0" width="504.9" height="20.0" rx="3" fill="#0aac23"/>
+<text x="74.0" y="508.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">72</text>
+<text x="584.9" y="508.0" fill="#9198a1" font-size="11" text-anchor="start">72 of 72 proved; 72 along PM&#x27;s lines</text>
+<text x="16.0" y="535.0" fill="#f0f6fc" font-size="12" font-weight="700" text-anchor="start">✱23</text>
+<rect x="70.0" y="522.0" width="504.9" height="20.0" rx="3" fill="#262c36"/>
+<rect x="70.0" y="522.0" width="504.9" height="20.0" rx="3" fill="#0aac23"/>
+<text x="74.0" y="536.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">72</text>
+<text x="584.9" y="536.0" fill="#9198a1" font-size="11" text-anchor="start">72 of 72 proved; 72 along PM&#x27;s lines</text>
+<text x="16.0" y="563.0" fill="#f0f6fc" font-size="12" font-weight="700" text-anchor="start">✱24</text>
+<rect x="70.0" y="550.0" width="504.9" height="20.0" rx="3" fill="#262c36"/>
+<rect x="70.0" y="550.0" width="504.9" height="20.0" rx="3" fill="#0aac23"/>
+<text x="74.0" y="564.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">70</text>
+<text x="584.9" y="564.0" fill="#9198a1" font-size="11" text-anchor="start">70 of 70 proved; 70 along PM&#x27;s lines</text>
+<text x="16.0" y="591.0" fill="#f0f6fc" font-size="12" font-weight="700" text-anchor="start">✱25</text>
+<rect x="70.0" y="578.0" width="504.9" height="20.0" rx="3" fill="#262c36"/>
+<rect x="70.0" y="578.0" width="504.9" height="20.0" rx="3" fill="#0aac23"/>
+<text x="74.0" y="592.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">70</text>
+<text x="584.9" y="592.0" fill="#9198a1" font-size="11" text-anchor="start">70 of 70 proved; 70 along PM&#x27;s lines</text>
+</svg>
