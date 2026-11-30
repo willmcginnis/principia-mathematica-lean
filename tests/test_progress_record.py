@@ -181,9 +181,12 @@ def selection_errors(repo, history):
     in UTC, on or before the release's date. A row without a commit is right only when it has no candidates
     (and, for a release older than the first commit with a CHANGELOG.md, no commit before that one is dated
     on or before it); a row's commit must be an ancestor of the commit the history runs through, by any
-    parent, dated as recorded and on or before the release's date, and qualify by its rule; the newest
-    release's commit must be the last candidate that descends from it. Commits stored earlier are not
-    required to be the last candidate: they are kept."""
+    parent, dated as recorded, and qualify by its rule: by "newest entry", its CHANGELOG.md's newest heading
+    stands for the release and the commit is dated on or before that heading's date (the release's own,
+    unless the heading has since been corrected); by "commit date", it is a commit of the line before the
+    first CHANGELOG.md dated on or before the release's date (or a corrected heading's), and the last such
+    while the heading is uncorrected. The newest release's commit must be the last candidate that descends
+    from it. Commits stored earlier are not required to be the last candidate: they are kept."""
     through = history["meta"]["through_commit"]
     renamed = history.get("renamed", {})
     fmt = ["--date=format-local:%Y-%m-%d"]
@@ -232,11 +235,18 @@ def selection_errors(repo, history):
             errs.append(f"{name}: {c[:7]} is not an ancestor of {through[:7]}")
             continue
         day = git_in(repo, "log", "-1", "--format=%cd", *fmt, c).strip()
-        if pt["commit_date"] != day or day > pt["date"]:
-            errs.append(f"{name}: {c[:7]} is dated {day} (recorded {pt['commit_date']}), not on or before {pt['date']}")
+        if pt["commit_date"] != day:
+            errs.append(f"{name}: {c[:7]} is dated {day}, recorded as {pt['commit_date']}")
+        # the headings that stand for this release: its own, and those the "renamed" table takes to it (a
+        # commit stored under a heading since corrected qualified by that heading's date, and is kept)
+        aliases = [n for n in renamed if stands_for(n) == name]
         if pt["rule"] == "newest entry":
-            if stands_for(newest(c)) != name:
+            made_under = newest(c)
+            if stands_for(made_under) != name:
                 errs.append(f"{name}: the newest heading of {c[:7]}'s CHANGELOG.md is not this release's")
+            elif day > made_under[-10:]:
+                errs.append(f"{name}: {c[:7]} is dated {day}, after the date of the heading it was made under, "
+                            f"{made_under}")
             if name == now[0]:
                 later = [x for x in candidates if x != c and is_ancestor(repo, c, x)]
                 if later:
@@ -249,7 +259,10 @@ def selection_errors(repo, history):
                             "or is some commit's newest heading")
             elif k is None or k >= first:
                 errs.append(f"{name}: {c[:7]} is not a commit of the first-parent line before the first CHANGELOG.md")
-            elif k + 1 < first and line[k + 1][1] <= pt["date"]:
+            elif day > max([pt["date"]] + [n[-10:] for n in aliases]):
+                errs.append(f"{name}: {c[:7]} is dated {day}, after the release's date and those of the headings "
+                            "the \"renamed\" table takes to it")
+            elif not aliases and k + 1 < first and line[k + 1][1] <= pt["date"]:
                 errs.append(f"{name}: a later commit of the line before the first CHANGELOG.md is dated on or "
                             "before the release")
         else:
@@ -559,15 +572,23 @@ class ProgressRecord(unittest.TestCase):
         self.assertEqual(selection_errors(ROOT, self.history), [])
 
     def test_stored_commits_are_kept(self):
-        """Every release that the history committed at the record's commit gave a commit keeps it; the newest
+        """Every release that the history committed at the record's commit gave a commit keeps it, under its
+        heading or the one the "renamed" table takes it to (none, if the table marks it removed); the newest
         release's may only have moved to a commit that descends from it."""
         through = self.history["meta"]["through_commit"]
         stored = json.loads(git_in(ROOT, "show", f"{through}:data/progress_history.json"))
         before = {name_of(pt["version"], pt["date"]): pt["commit"] for pt in stored["points"] if pt["commit"]}
         now = by_name(self.history)
+        renamed = self.history["renamed"]
         newest = name_of(self.history["points"][-1]["version"], self.history["points"][-1]["date"])
         self.assertTrue(before)
         for name, c in before.items():
+            seen = set()
+            while name not in now and name in renamed and name not in seen:
+                seen.add(name)
+                name = renamed[name]
+            if name is None:
+                continue   # removed, as the table states
             with self.subTest(release=name):
                 self.assertIn(name, now)
                 if name == newest:
@@ -632,13 +653,15 @@ class ProgressRecord(unittest.TestCase):
 
     def test_the_selection_check_fails_on_a_wrong_choice(self):
         """selection_errors itself, on copies of a scratch history: a row given no commit where one qualifies,
-        a commit that does not qualify (another release's), and a newest release held at an earlier commit
-        than the last that descends from it each fail it."""
+        a commit that does not qualify (another release's; one of the release's own heading dated after its
+        day), a commit date misrecorded, and a newest release held at an earlier commit than the last that
+        descends from it each fail it."""
         with tempfile.TemporaryDirectory() as d:
             repo = Scratch(Path(d) / "repo")
             p = stubbed(repo)
             c1 = repo.commit("2026-01-01", {"CHANGELOG.md": changelog("## 2026-01-01")})
             refresh(repo, p, "2026-01-01")
+            late = repo.commit("2026-01-02", {"work": "under the old heading, the next day\n"})
             c3 = repo.commit("2026-01-02", {"CHANGELOG.md": changelog("## 2026-01-02", "## 2026-01-01")})
             repo.commit("2026-01-02", {"work": "more\n"})
             h = p.history("HEAD")
@@ -647,7 +670,10 @@ class ProgressRecord(unittest.TestCase):
                 ("no commit where one qualifies", lambda pts: pts[0].update(commit=None, commit_date=None),
                  "qualifies"),
                 ("another release's commit", lambda pts: pts[0].update(commit=c3, commit_date="2026-01-02"),
-                 "not on or before"),
+                 "is not this release's"),
+                ("its own heading, a day late", lambda pts: pts[0].update(commit=late, commit_date="2026-01-02"),
+                 "after the date of the heading it was made under"),
+                ("a commit date misrecorded", lambda pts: pts[0].update(commit_date="2026-01-02"), "recorded as"),
                 ("the newest held back", lambda pts: pts[1].update(commit=c3), "a later candidate"),
             ]:
                 with self.subTest(what):
@@ -696,11 +722,12 @@ class ProgressRecord(unittest.TestCase):
 
     def test_a_corrected_heading_keeps_its_commit(self):
         """In a scratch repository: a release whose heading is corrected one-to-one after a later release is
-        written (its date, or a version added; the same place, every other heading unchanged) keeps the commit
-        stored for it, and the history records the rename in its "renamed" table, which the next refresh
-        keeps."""
+        written (its date, also to a day before its stored commit, or a version added; the same place, every
+        other heading unchanged) keeps the commit stored for it, and the history records the rename in its
+        "renamed" table, which the next refresh keeps; the independent check accepts the kept commit."""
         with tempfile.TemporaryDirectory() as d:
             for what, old, new in [("a date corrected", "2026-01-10", "2026-01-01"),
+                                   ("a date corrected to before its commit", "2026-01-01", "2025-12-31"),
                                    ("a version added", "2026-01-01", "0.1.0 — 2026-01-01")]:
                 with self.subTest(what):
                     repo = Scratch(Path(d) / what.replace(" ", "-"))
