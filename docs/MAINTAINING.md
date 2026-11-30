@@ -118,7 +118,7 @@ changes what a script writes fails that script's `--check` (`progress.py`, `road
 - **(a)** For a release other than the newest, a stored commit edited by hand to another commit that also
   qualifies for the same release (one of the same day, under the same heading) is not detected. The stored
   commits of those releases are trusted once written; review of each change to data/progress_history.json
-  is the guard. (The newest release's commit must be the last commit that qualifies, which
+  is the guard. (The newest release's commit must be the last commit that qualifies and descends from it, which
   `progress.py --update` moves it to and the independent check in `tests/test_progress_record.py` requires.)
 - **(b)** A correction of a release's date, made in a commit dated on a later UTC day than the new date, can
   leave `progress.py` and the independent check in `tests/test_progress_record.py` disagreeing about that
@@ -130,10 +130,12 @@ changes what a script writes fails that script's `--check` (`progress.py`, `road
   original ancestry instead, and land by a merge commit or a fast-forward.
 - **(d)** After a heading is given to a different release by the two corrections above (each in its own
   commit, with its entry, `--update` and record commit), `progress.py` keeps each release's commit, but the
-  independent check in `tests/test_progress_record.py` reads the commit kept for the release that gave its
-  heading up as made under the other release's heading, and fails;
-  `test_a_heading_given_to_another_release_takes_two_commits` pins this for a release that is not the newest.
-  No way is supported yet of recording that case so that the independent check passes.
+  independent check in `tests/test_progress_record.py` fails whenever the commit kept for the release that
+  gave its heading up was itself made under that heading: the check reads it as made under the other
+  release's heading. That is so for a release that is not the newest, whose commit is kept;
+  `test_a_heading_given_to_another_release_takes_two_commits` pins it. (For the newest release, `--update`
+  moves the commit to one made under the corrected heading, and the check then passes.) No way is supported
+  yet of recording the failing case so that the independent check passes.
 
 ## A major milestone
 

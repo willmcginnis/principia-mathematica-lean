@@ -278,7 +278,7 @@ class Roadmap(unittest.TestCase):
         d, _, _ = roadmap_chart.load()
         te = roadmap_chart.elsewhere(d)
         section = PAGE.read_text(encoding="utf-8").split("### Tracked elsewhere", 1)[1].split("\n## ", 1)[0]
-        # only what stays true once metamath/pm.mm lands; the export's status is pinned by
+        # only what stays true whether or not metamath/pm.mm is there; the export's status is pinned by
         # test_metamath_export_sentence_follows_the_tree, which follows the tree
         self.assertIn("Their status, as kept when they moved: 2 done, 21 not started.", section)
         for e in te["groups"]:

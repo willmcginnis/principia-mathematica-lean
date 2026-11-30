@@ -392,7 +392,7 @@ formula-building rules for ∼ and ∨, ✱1·1 and ✱1·2–✱1·6, with the 
 definitional steps dropped; all six verifiers accepted proofs of its 193 unfolded statements from those
 assumptions, and rejected its altered control. Acceptance shows derivability and leaves step-for-step
 correspondence with pm.mm's proofs unchecked. That database is not byte-equal to this repository's
-`metamath/pm-unfolded.mm` (their header comments differ, and their proofs are encoded differently), but
+`metamath/pm-unfolded.mm` as committed at `7c9b1fa` (their header comments differ, and their proofs are encoded differently), but
 outside comments and proofs the two have the same statements, with the same labels in the same order, and
 the same eight assumptions; the six verifiers accepted this repository's file too. For each of the 193
 theorems, the list `axiom_audit.py` makes of the statements its proof rests on agreed with metamath.exe's,
