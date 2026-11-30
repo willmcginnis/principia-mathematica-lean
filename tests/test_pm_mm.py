@@ -634,6 +634,24 @@ class TestPmMm(unittest.TestCase):
         with self.assertRaises(pm_mm.ExporterBug) as cm:
             pm_mm.check_written_citations(bad, terms, "pm.mm")
         self.assertIn("pm2_73", str(cm.exception))
+        # the build runs it on what it writes: a writer that cites another rule than the tree's (each ax- label
+        # in a proof's list swapped for one the list lacks) stops the build, which passes unpatched
+        _, _, _, export = built_test_export()
+        sources = json.loads((ROOT / "data" / "pm_mm_sources.json").read_text(encoding="utf-8"))
+        saved, rules = pm_mm.theorem_block, ["ax-mp", "ax-taut", "ax-add", "ax-perm", "ax-assoc", "ax-sum"]
+
+        def swapped(head, lab, hyps, concl, hyp_labels, plist, letters):
+            other = next(r for r in rules if r not in plist)
+            return saved(head, lab, hyps, concl, hyp_labels,
+                         [other if x.startswith("ax-") else x for x in plist], letters)
+        pm_mm.build(export, sources, "test")
+        try:
+            pm_mm.theorem_block = swapped
+            with self.assertRaises(pm_mm.ExporterBug) as cm:
+                pm_mm.build(export, sources, "test")
+        finally:
+            pm_mm.theorem_block = saved
+        self.assertIn("pm.mm, as written", str(cm.exception))
 
     def test_guards_fire(self):
         """The checks of the exporter's own output can fail: an ax- step instantiated with a judgment, and
