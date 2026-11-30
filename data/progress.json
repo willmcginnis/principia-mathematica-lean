@@ -1,7 +1,7 @@
 {
  "meta": {
   "what": "Progress of the formalization at one commit, measured by scripts/progress.py from the files committed there (docs/PROGRESS.md). Every number is computed; none is entered by hand.",
-  "commit": "5ca722cc47d04b413a82f071f1ec3a87b6f87b13",
+  "commit": "eb6d186ba1eb49b2699bf89d43e81c21ce60161d",
   "commit_date": "2026-11-30",
   "measured_by": "scripts/progress.py 1.3.0",
   "totals_from": [

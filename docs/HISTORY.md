@@ -75,7 +75,7 @@ here is measured from git by `scripts/progress.py` and written to
 | 2026-10-08 | `3d20959`, 2026-10-08 | commit date | not measurable: the commit has no file PM/Star10.lean, which the measurement reads | — |
 | 2026-10-04 | `7f51c0d`, 2026-10-04 | commit date | not measurable: a record of data/replay2_ledger.json has no field 'fidelity', which the measurement reads | — |
 
-10 of the 12 releases measured; the history runs through commit `5ca722c`.
+10 of the 12 releases measured; the history runs through commit `eb6d186`.
 
 The commit of each release is chosen by one of these rules, as `scripts/progress.py` states them in `data/progress_history.json`:
 
