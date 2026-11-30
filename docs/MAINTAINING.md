@@ -109,6 +109,10 @@ main's first-parent line qualifies for it. After a fast-forward, the newest rele
 move to a later commit of its day on the branch. `tests/test_progress_record.py` checks both in a scratch
 repository (`test_landing_keeps_a_stored_commit`).
 
+A work commit that changes a file the record is measured from fails `progress.py --check`, and one that
+changes what a script writes fails that script's `--check` (`progress.py`, `roadmap_chart.py` or
+`render.py`), by design; when bisecting, skip those commits or test with `lake build`.
+
 ### Known limits of the history record
 
 - **(a)** A stored commit edited by hand to another commit that also qualifies for the same release (one of
@@ -126,10 +130,6 @@ repository (`test_landing_keeps_a_stored_commit`).
   `tests/test_progress_record.py` reads the commit kept for the release that gave its heading up as made
   under the other release's heading, and fails; `test_a_heading_given_to_another_release_takes_two_commits`
   pins this for a release that is not the newest. There is no supported way to record that case yet.
-
-A work commit that changes a file the record is measured from fails `progress.py --check`, and one that
-changes what a script writes fails that script's `--check` (`progress.py`, `roadmap_chart.py` or
-`render.py`), by design; when bisecting, skip those commits or test with `lake build`.
 
 ## A major milestone
 
