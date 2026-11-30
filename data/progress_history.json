@@ -1,13 +1,15 @@
 {
  "meta": {
-  "what": "Vol I's progress at each dated release of CHANGELOG.md, measured from git by scripts/progress.py (docs/HISTORY.md). No number is entered by hand.",
-  "through_commit": "69f42d1614e2e5ca2e655aff5fb1ff956593a9d5",
-  "measured_by": "scripts/progress.py 1.2.0, with the totals of data/vol1_items.json at the commit the history runs through",
+  "what": "Vol I's progress at each dated release of CHANGELOG.md, measured from git by scripts/progress.py at a commit stored here and kept (docs/HISTORY.md). No number is entered by hand.",
+  "through_commit": "5ca722cc47d04b413a82f071f1ec3a87b6f87b13",
+  "measured_by": "scripts/progress.py 1.3.0, with the totals of data/vol1_items.json at the commit the history runs through",
   "rules": {
-   "newest entry": "the last commit of the first-parent line whose CHANGELOG.md has this release as its newest entry and whose commit date, as git records it, in UTC, is on or before the release's date, so that no work committed after the release's day is counted for it; a heading since corrected (its date or its version) stands for the release now at its place, counted from the oldest. If no commit qualifies, the release is not measurable",
-   "commit date": "for a release older than the first commit with a CHANGELOG.md, which no commit has as its newest entry: the last commit of the first-parent line whose commit date, as git records it, in UTC, is on or before the release's date"
-  }
+   "newest entry": "a daily snapshot: the last commit of the first-parent line whose CHANGELOG.md has this release as its newest entry and whose commit date, as git records it, in UTC, is on or before the release's date, so that no work committed after the release's day is counted for it. It is chosen when the release is first measured, then stored in data/progress_history.json and kept; only the newest release's commit moves, at each update, to the last such commit that descends from it, until a newer release heading appears. If no commit qualifies, the release is not measurable",
+   "commit date": "for a release older than the first commit with a CHANGELOG.md, which no commit has as its newest entry: the last commit of the first-parent line whose commit date, as git records it, in UTC, is on or before the release's date, stored and kept in the same way"
+  },
+  "renamed": "release headings corrected after they were stored: the heading as stored, and its heading now (null: the release was removed). scripts/progress.py adds a one-to-one rename (one heading changed in place, every other one as stored); any other correction stops it until it is stated here"
  },
+ "renamed": {},
  "points": [
   {
    "date": "2026-10-04",
@@ -391,7 +393,7 @@
    "date": "2026-11-29",
    "version": "1.0.0",
    "rule": "newest entry",
-   "commit": "69f42d1614e2e5ca2e655aff5fb1ff956593a9d5",
+   "commit": "6f72a271279d5cf7413ff5164fd3aeb32cc11bb9",
    "commit_date": "2026-11-29",
    "measured": true,
    "vol1": {

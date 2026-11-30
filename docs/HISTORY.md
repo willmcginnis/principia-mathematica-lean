@@ -62,7 +62,7 @@ here is measured from git by `scripts/progress.py` and written to
 <!-- generated:history-table:start -->
 | Release | Commit, and its date (UTC) | Commit chosen by | Vol I: stated / proved / along PM's lines | Proved by range (✱1–✱5; ✱9–✱14; ✱20–✱56; ✱60–✱97) |
 |---|---|---|---|---|
-| 1.0.0 (2026-11-29) | `69f42d1`, 2026-11-29 | newest entry | 748 / 744 / 694 | 188; 173; 383; 0 |
+| 1.0.0 (2026-11-29) | `6f72a27`, 2026-11-29 | newest entry | 748 / 744 / 694 | 188; 173; 383; 0 |
 | 2026-11-28 | `63a1f8a`, 2026-11-28 | newest entry | 748 / 744 / 694 | 188; 173; 383; 0 |
 | 2026-10-18 | `d8ae7df`, 2026-10-18 | newest entry | 748 / 744 / 694 | 188; 173; 383; 0 |
 | 2026-10-17 | `9953b68`, 2026-10-17 | newest entry | 748 / 744 / 694 | 188; 173; 383; 0 |
@@ -75,12 +75,12 @@ here is measured from git by `scripts/progress.py` and written to
 | 2026-10-08 | `3d20959`, 2026-10-08 | commit date | not measurable: the commit has no file PM/Star10.lean, which the measurement reads | — |
 | 2026-10-04 | `7f51c0d`, 2026-10-04 | commit date | not measurable: a record of data/replay2_ledger.json has no field 'fidelity', which the measurement reads | — |
 
-10 of the 12 releases measured; the history runs through commit `69f42d1`.
+10 of the 12 releases measured; the history runs through commit `5ca722c`.
 
 The commit of each release is chosen by one of these rules, as `scripts/progress.py` states them in `data/progress_history.json`:
 
-- **newest entry**: the last commit of the first-parent line whose CHANGELOG.md has this release as its newest entry and whose commit date, as git records it, in UTC, is on or before the release's date, so that no work committed after the release's day is counted for it; a heading since corrected (its date or its version) stands for the release now at its place, counted from the oldest. If no commit qualifies, the release is not measurable.
-- **commit date**: for a release older than the first commit with a CHANGELOG.md, which no commit has as its newest entry: the last commit of the first-parent line whose commit date, as git records it, in UTC, is on or before the release's date.
+- **newest entry**: a daily snapshot: the last commit of the first-parent line whose CHANGELOG.md has this release as its newest entry and whose commit date, as git records it, in UTC, is on or before the release's date, so that no work committed after the release's day is counted for it. It is chosen when the release is first measured, then stored in data/progress_history.json and kept; only the newest release's commit moves, at each update, to the last such commit that descends from it, until a newer release heading appears. If no commit qualifies, the release is not measurable.
+- **commit date**: for a release older than the first commit with a CHANGELOG.md, which no commit has as its newest entry: the last commit of the first-parent line whose commit date, as git records it, in UTC, is on or before the release's date, stored and kept in the same way.
 
 <sub>Generated from `data/progress_history.json` by `scripts/render.py`.</sub>
 <!-- generated:history-table:end -->
