@@ -9,11 +9,13 @@ query (a file is drawn for one theme, and a <picture> element chooses between th
 light in the light file and dark in the dark one; no scripts, foreign objects, images or external
 references; every <text> inside the image; and no two <text> elements overlapping, using a uniform,
 generous width estimate (0.62 em per character, 0.68 em in bold; 1.0 em for wide symbols) that is
-deliberately different from the drawing code's. For each pair: the same size, the same texts at the same
-places, and the same elements, in the same order, with the same attributes and text, once every colour
-(#rrggbb or #rgb, in an attribute or a style sheet) is replaced by one placeholder: so the two files differ
-only in their colours, and a mark (a bar, an arrow, a box) cannot be added, removed, moved or resized in one
-theme alone.
+deliberately different from the drawing code's. For each pair, whichever of its two files is named (the
+light one, the dark one or both): the same size, the same texts at the same places, and the same element
+tree, each element inside the same parent, in the same order, with the same attributes and text, once
+every colour (#rrggbb or #rgb, in an attribute or a style sheet) is replaced by one placeholder: so the two
+files differ only in their colours, and a mark (a bar, an arrow, a box, a marker's shape) cannot be added,
+removed, moved, resized or taken out of its parent in one theme alone. The pair's result is given with the
+light file if it is named, with the dark one otherwise.
 
 Exit codes: 0 every file passes · 1 a file fails · 2 usage.
 """
@@ -23,8 +25,8 @@ import re
 import sys
 import xml.dom.minidom
 
-VERSION = "2.1.0"
-RELEASED = "2026-11-29"
+VERSION = "2.2.0"
+RELEASED = "2026-11-30"
 
 WIDE = set("✱⟷⊢≡—→")
 THEMES = ("light", "dark")
@@ -66,21 +68,19 @@ def texts(doc):
     return out
 
 
+def tree(node):
+    """An element and everything inside it, as (tag, attributes, text, children), with each colour replaced by
+    one placeholder: what the two files of a pair must have in common. The children are the element's own,
+    so an element moved out of its parent, or into another, is a difference."""
+    attrs = tuple(sorted((k, COLOUR.sub("#colour", v)) for k, v in node.attributes.items()))
+    text = "".join(n.data for n in node.childNodes if n.nodeType in (n.TEXT_NODE, n.CDATA_SECTION_NODE))
+    children = tuple(tree(child) for child in node.childNodes if child.nodeType == child.ELEMENT_NODE)
+    return (node.tagName, attrs, COLOUR.sub("#colour", text.strip()), children)
+
+
 def shapes(doc):
-    """Every element of the document in order, as (tag, attributes, text), with each colour replaced by one
-    placeholder: what the two files of a pair must have in common."""
-    out = []
-
-    def walk(node):
-        attrs = tuple(sorted((k, COLOUR.sub("#colour", v)) for k, v in node.attributes.items()))
-        text = "".join(n.data for n in node.childNodes if n.nodeType in (n.TEXT_NODE, n.CDATA_SECTION_NODE))
-        out.append((node.tagName, attrs, COLOUR.sub("#colour", text.strip())))
-        for child in node.childNodes:
-            if child.nodeType == child.ELEMENT_NODE:
-                walk(child)
-
-    walk(doc.documentElement)
-    return out
+    """The document's element tree (tree() of its root element)."""
+    return tree(doc.documentElement)
 
 
 def check(path):
@@ -136,13 +136,28 @@ def check(path):
     return errs, len(boxes), (W, H), texts(doc), shapes(doc)
 
 
-def first_difference(a, b):
-    """The first element at which two lists of shapes differ, described, or None."""
-    for k, (x, y) in enumerate(zip(a, b)):
-        if x != y:
-            return f"element {k + 1}: <{x[0]}> {dict(x[1])} in the light file, <{y[0]}> {dict(y[1])} in the dark one"
-    if len(a) != len(b):
-        return f"the light file has {len(a)} elements, the dark one {len(b)}"
+def first_difference(a, b, where=None):
+    """The first place at which two element trees differ, described, or None: an element whose tag,
+    attributes or text differ, or whose children differ in number, read depth first."""
+    where = where or a[0]
+    if a[:3] != b[:3]:
+        return (f"{where}: <{a[0]}> {dict(a[1])} {a[2]!r} in the light file, <{b[0]}> {dict(b[1])} {b[2]!r} in "
+                "the dark one")
+    for k, (x, y) in enumerate(zip(a[3], b[3])):
+        diff = first_difference(x, y, f"{where} > {x[0]}[{k + 1}]")
+        if diff:
+            return diff
+    if len(a[3]) != len(b[3]):
+        return f"{where}: {len(a[3])} child elements in the light file, {len(b[3])} in the dark one"
+    return None
+
+
+def pair_of(path):
+    """(light file, dark file) of the pair a file's name puts it in, or None for a name of neither theme."""
+    for theme, other in (("light", "dark"), ("dark", "light")):
+        if path.endswith(f"-{theme}.svg"):
+            partner = path[:-len(f"-{theme}.svg")] + f"-{other}.svg"
+            return (path, partner) if theme == "light" else (partner, path)
     return None
 
 
@@ -156,18 +171,29 @@ def main():
         return 2
     bad = 0
     results = {path: check(path) for path in args}
+    # each pair once, its result given with the light file if it is named and with the dark one otherwise
+    reporter = {}
+    for path in args:
+        pair = pair_of(path)
+        if pair and (pair not in reporter or path == pair[0]):
+            reporter[pair] = path
+    compared = set()
+    for (light, dark), path in reporter.items():
+        if not (os.path.exists(light) and os.path.exists(dark)):
+            continue   # check() reports the missing file
+        _, _, size, txt, shp = results.get(light) or check(light)
+        _, _, dsize, dtxt, dshp = results.get(dark) or check(dark)
+        errs = results[path][0]
+        if dsize != size:
+            errs.append(f"the dark file is {dsize}, the light one {size}")
+        if dtxt != txt:
+            errs.append("the dark file's texts differ from the light file's (wording or place)")
+        if shp and dshp:
+            diff = first_difference(shp, dshp)
+            if diff:
+                errs.append(f"the two files differ in more than colour, first at {diff}")
+        compared.add(path)
     for path, (errs, n, size, txt, shp) in results.items():
-        if path.endswith("-light.svg"):
-            dark = path[:-len("-light.svg")] + "-dark.svg"
-            if os.path.exists(dark):
-                _, _, dsize, dtxt, dshp = results.get(dark) or check(dark)
-                if dsize != size:
-                    errs.append(f"the dark file is {dsize}, the light one {size}")
-                if dtxt != txt:
-                    errs.append("the dark file's texts differ from the light file's (wording or place)")
-                diff = first_difference(shp, dshp)
-                if diff:
-                    errs.append(f"the two files differ in more than colour, first at {diff}")
         if errs:
             bad += 1
             print(f"FAIL {path}")
@@ -175,7 +201,7 @@ def main():
                 print(f"  {e}")
         else:
             print(f"ok   {path}: {size[0]:.0f}x{size[1]:.0f}, {n} texts, well-formed, one theme of a pair, "
-                  "no overlaps" + (", differs from its pair only in colour" if path.endswith("-light.svg") else ""))
+                  "no overlaps" + (", differs from its pair only in colour" if path in compared else ""))
     return 1 if bad else 0
 
 

@@ -15,18 +15,24 @@ Done uses the rules of docs/FORMALIZATION_COMPARISON.md:
   followed stated and proved, with a per-proposition ledger row saying the proof follows PM's (pm-lines or
            pm-lines+extra; replay_ledger.json's FAITHFUL / REPAIRED); ranges without a ledger count 0 and are flagged.
 
-The history: one point per dated release of CHANGELOG.md (a heading "## YYYY-MM-DD" or "## X.Y.Z — YYYY-MM-DD"),
-measured with this script, at a commit chosen from git alone (docs/HISTORY.md, and RULES below): the last
-commit of the first-parent line whose CHANGELOG.md has that release as its newest entry and whose commit
-date is on or before the release's date, so that a point never counts work committed after the release's
-day; a heading since corrected (its date or version changed) stands for the release now at its place,
-counted from the oldest. For a release older than the first commit with a CHANGELOG.md, the last commit of
-the line whose commit date is on or before the release's date. Dates are UTC days, as git records these
-commits. A release no commit qualifies for is recorded as not measurable, with the reason. A point that
-this script cannot measure at its commit, because the commit lacks a file, or a record of one of its files
-lacks a field, that the measurement reads (`Absent`, raised where the file or field is read), is recorded
-as not measurable, with the reason; any other error, a failed `git` command included, stops the run, and
-no number is ever entered by hand.
+The history: one point per dated release of CHANGELOG.md (a heading "## YYYY-MM-DD" or "## X.Y.Z — YYYY-MM-DD",
+indented by at most three spaces, as Markdown allows), measured with this script at a commit that is stored
+in data/progress_history.json and kept (docs/HISTORY.md, and RULES below). A release with no stored commit
+is given one from git: the last commit of the first-parent line whose CHANGELOG.md has that release as its
+newest entry and whose commit date is on or before the release's date (a daily snapshot, so that a point
+never counts work committed after the release's day), or, for a release older than the first commit with a
+CHANGELOG.md, the last commit of the line whose commit date is on or before the release's date. The newest
+release's commit moves to the last such commit at each run while it is the newest, if that commit descends
+from the one stored; every other stored commit is kept, and the run stops (`HistoryError`) if one is no
+longer an ancestor of the commit measured. A heading since corrected keeps its commit when the correction
+is a one-to-one rename (the same place, every other heading unchanged); any other change to the headings
+stored stops the run until data/progress_history.json's "renamed" table says what became of each (its
+heading now, or null if it was removed). Dates are UTC days, as git records these commits. A release no
+commit qualifies for is recorded as not measurable, with the reason. A point that this script cannot
+measure at its commit, because the commit lacks a file, or a record of one of its files lacks a field,
+that the measurement reads (`Absent`, raised where the file or field is read), is recorded as not
+measurable, with the reason; any other error, a failed `git` command included, stops the run, and no
+number is ever entered by hand.
 
 Besides the counts, the record gives ✱9 by its own method (PM/Found9/), which the tables do not count:
 its numbered propositions from data/star9f_ledger.json and what each reading derives, read from the
@@ -36,24 +42,28 @@ Usage: python3 scripts/progress.py [--ref REV] [--update] [--check] [--vol2-html
   prints the tables;
   --update   writes data/progress.json and data/progress_history.json for REV (default HEAD), and the
              generated regions of docs/PROGRESS.md (<!-- progress:… -->, <!-- progress-units:… -->,
-             <!-- progress-parts:… -->);
+             <!-- progress-parts:… -->); the stored commits and the "renamed" table are read from
+             data/progress_history.json as committed at REV;
   --check    writes nothing; exit 1 if data/progress.json, data/progress_history.json or those regions differ
              from what git gives at the commit data/progress.json names, if that commit is not in HEAD's
              history, if a file the record is measured from (INPUTS) changed between that commit and HEAD,
              if CHANGELOG.md's dated releases, in order, are not those of that commit (a release added: then
              run --update; one removed or moved), if CHANGELOG.md has a heading that looks like a release but
-             is not in the form above, or if a release that a committed version of the history measured is
-             no longer measured;
+             is not in the form above, if the history cannot be continued (a stored commit no longer an
+             ancestor, a change to the headings that is not a one-to-one rename and that the "renamed" table
+             does not state), or if a release that a committed version of the history measured is no longer
+             measured, or is no longer in the history and the "renamed" table does not say what became of it;
   --vol2-html PATH (pg78255-images.html) rewrites data/vol2_labels.json from it and stops: commit it, then
              run --update, which reads the list from the commit.
-Exit codes: 0 ok · 1 --check found a difference · 2 usage or a file that cannot be read."""
+Exit codes: 0 ok · 1 --check found a difference · 2 usage, a file that cannot be read, or (--update) a
+history that cannot be continued without the maintainer, with what to do."""
 import json, logging, os, re, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen_axiomcheck import declared   # (full name, is theorem) of a Lean file's public declarations
 
-VERSION = "1.2.0"
-RELEASED = "2026-11-29"
+VERSION = "1.3.0"
+RELEASED = "2026-11-30"
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEAN_GIT = R
@@ -274,11 +284,14 @@ def compute(lists=None):
 
     v2 = {k: p for k, p in lab.items() if 100 <= k[0] <= 234}
     v2_ids = {f"*{c}.{d}" for c, d in v2}
-    vol2 = {"labels_upper_bound": len(v2), "chapters": [min(c for c, _ in v2), max(c for c, _ in v2)],
+    # Vol II's assertions are not yet counted (only its numbered labels, definitions included), so its total
+    # of assertions is unknown (None) and so is its proved share: the labels are not a denominator for it
+    vol2 = {"labels_upper_bound": len(v2), "assertions": None,
+            "chapters": [min(c for c, _ in v2), max(c for c, _ in v2)],
             "labels_outside_100_234": sorted(f"*{c}.{d}" for c, d in lab if not 100 <= c <= 234),
             "stated": len([i for i in later if i in v2_ids]), "proved": len([i for i in later if i in v2_ids and later[i]]),
             "followed": len([i for i in later if i in v2_ids and later[i] and i in led and led[i]["fidelity"] in FOLLOWS])}
-    vol2["proved_pct"] = pct(vol2["proved"], vol2["labels_upper_bound"])
+    vol2["proved_pct"] = pct(vol2["proved"], vol2["assertions"]) if vol2["assertions"] is not None else None
     v3_ids = [i for i in later if ch(i) > vol2["chapters"][1]]
     vol3 = {"total": None, "stated": len(v3_ids), "proved": len([i for i in v3_ids if later[i]]),
             "followed": len([i for i in v3_ids if later[i] and i in led and led[i]["fidelity"] in FOLLOWS])}
@@ -387,6 +400,18 @@ def show_pct(p):
     return "0%" if p == 0 else f"{p}%"
 
 
+def share_cell(p):
+    """The proved-share cell of a table: the bar and the share, or a dash where the share is unknown."""
+    return "—" if p is None else f"`{bar(p)}` {show_pct(p)}"
+
+
+def vol2_labels_text(v2):
+    """What Vol II's count is: labels, not assertions, whose total is not known (the wording of the volumes
+    chart, scripts/charts.py)."""
+    return (f"{n(v2['labels_upper_bound'])} distinct numbered labels, definitions included; the assertion "
+            "total is unknown")
+
+
 def markdown_units(d):
     """The paragraph of docs/PROGRESS.md's Units on the wider unit of RedCheck.lean and StyleCheck.lean."""
     u = d["check_unit"]
@@ -434,10 +459,9 @@ def markdown(d):
     L.append("| | Stated | Proved | Followed PM's lines | Total in PM | Proved share |")
     L.append("|---|---|---|---|---|---|")
     L.append(f"| **Vol I** (✱{v1['chapters'][0]}–✱{v1['chapters'][1]}) | {n(v1['stated'])} | {n(v1['proved'])} | "
-             f"{n(v1['followed'])}ᵃ | {n(v1['assertions'])} assertionsᵇ | `{bar(v1['proved_pct'])}` {show_pct(v1['proved_pct'])} |")
+             f"{n(v1['followed'])}ᵃ | {n(v1['assertions'])} assertionsᵇ | {share_cell(v1['proved_pct'])} |")
     L.append(f"| **Vol II** (✱{v2['chapters'][0]}–✱{v2['chapters'][1]}) | {n(v2['stated'])} | {n(v2['proved'])} | "
-             f"{n(v2['followed'])} | at most {n(v2['labels_upper_bound'])} numbered itemsᶜ | "
-             f"`{bar(v2['proved_pct'])}` {show_pct(v2['proved_pct'])} |")
+             f"{n(v2['followed'])} | {vol2_labels_text(v2)}ᶜ | {share_cell(v2['proved_pct'])} |")
     L.append(f"| **Vol III** | {n(v3['stated'])} | {n(v3['proved'])} | {n(v3['followed'])} | not yet countedᵈ | — |")
     L.append("")
     L.append("Vol I by range:")
@@ -446,7 +470,7 @@ def markdown(d):
     L.append("|---|---|---|---|---|---|---|")
     for name, c in d["vol1_by_range"].items():
         fn = "ᵃ" if c["followed_not_recorded_ranges"] else ""
-        bp = f"`{bar(c['proved_pct'])}` {show_pct(c['proved_pct'])}" if c["assertions"] else "—"
+        bp = share_cell(c["proved_pct"])   # None where the range has no assertions
         L.append(f"| {name} | {n(c['stated'])} | {n(c['proved'])} | {n(c['followed'])}{fn} | {n(c['assertions'])} | "
                  f"{c['Df']} / {c['Pp']} / {c['rules_in_words']} | {bp} |")
     L.append("")
@@ -503,9 +527,10 @@ def markdown(d):
              f"{n(v1['items'])} numbered items, of which {n(v1['assertions'])} are assertions, {v1['Df']} definitions, "
              f"{v1['Pp']} primitive propositions and {v1['rules_in_words']} rules stated in words. Only assertions "
              "are counted as done or total.")
-    L.append(f"ᶜ An upper bound, not a count of assertions: the distinct ✱{v2['chapters'][0]}–✱{v2['chapters'][1]} "
-             "labels printed in bold in the Gutenberg #78255 transcription (`data/vol2_labels.json`), definitions included (a label repeated in "
-             "a quotation counts once), not checked item by item. It will be replaced when a per-item list of Vol II is built.")
+    L.append(f"ᶜ The distinct ✱{v2['chapters'][0]}–✱{v2['chapters'][1]} labels printed in bold in the Gutenberg "
+             "#78255 transcription (`data/vol2_labels.json`), definitions included (a label repeated in a quotation "
+             "counts once), not checked item by item: an upper bound on Vol II's numbered items, not a count of its "
+             "assertions, so no proved share is given. It will be replaced when a per-item list of Vol II is built.")
     L.append("ᵈ The Distributed Proofreaders text of Vol III is not yet published, so its items have not been "
              "counted here.")
     L.append("ᵉ Pages are those of the first and last numbered item concerned, from the same lists as the totals. "
@@ -649,9 +674,13 @@ RECORD = os.path.join(R, "data", "progress.json")
 HISTORY = os.path.join(R, "data", "progress_history.json")
 PROGRESS_MD = os.path.join(R, "docs", "PROGRESS.md")
 CHANGELOG = os.path.join(R, "CHANGELOG.md")
-RELEASE = re.compile(r"^## (?:(\d+\.\d+\.\d+) — )?(\d{4}-\d{2}-\d{2})[ \t]*$", re.M)
-# A second-level heading that names a date or a version: a release heading, if it is in RELEASE's form.
-RELEASE_LIKE = re.compile(r"^##[ \t]+.*(?:\d{4}-\d{2}-\d{2}|\d+\.\d+\.\d+)", re.M)
+# A release heading, with the up to three spaces of indentation that a Markdown heading may have.
+RELEASE = re.compile(r"^ {0,3}## (?:(\d+\.\d+\.\d+) — )?(\d{4}-\d{2}-\d{2})[ \t]*$", re.M)
+# A second-level heading that names a date or a version (indented as RELEASE allows): a release heading, if
+# it is in RELEASE's form.
+RELEASE_LIKE = re.compile(r"^ {0,3}##[ \t]+.*(?:\d{4}-\d{2}-\d{2}|\d+\.\d+\.\d+)", re.M)
+# A release as its heading names it, without the "## " (the keys of the history's "renamed" table).
+RELEASE_NAME = re.compile(r"(?:(\d+\.\d+\.\d+) — )?(\d{4}-\d{2}-\d{2})")
 
 
 def releases(text):
@@ -668,9 +697,9 @@ def release_name(rel):
 
 
 def unrecognised_headings(text):
-    """The second-level headings of a CHANGELOG.md that name a date or a version but are not release headings
-    in the form RELEASE reads ("## YYYY-MM-DD", "## X.Y.Z — YYYY-MM-DD", with an em dash): such a heading
-    would otherwise be left out of the releases without a word."""
+    """The second-level headings of a CHANGELOG.md (indented by at most three spaces) that name a date or a
+    version but are not release headings in the form RELEASE reads ("## YYYY-MM-DD", "## X.Y.Z — YYYY-MM-DD",
+    with an em dash): such a heading would otherwise be left out of the releases without a word."""
     return [text[m.start():].split("\n", 1)[0] for m in RELEASE_LIKE.finditer(text)
             if not RELEASE.match(text, m.start())]
 
@@ -763,15 +792,25 @@ def measure(ref, lists=None):
 # How the history chooses the commit of a release; data/progress_history.json states them, and docs/HISTORY.md
 # shows them with the table.
 RULES = {
-    "newest entry": "the last commit of the first-parent line whose CHANGELOG.md has this release as its "
-                    "newest entry and whose commit date, as git records it, in UTC, is on or before the "
-                    "release's date, so that no work committed after the release's day is counted for it; a "
-                    "heading since corrected (its date or its version) stands for the release now at its "
-                    "place, counted from the oldest. If no commit qualifies, the release is not measurable",
+    "newest entry": "a daily snapshot: the last commit of the first-parent line whose CHANGELOG.md has this "
+                    "release as its newest entry and whose commit date, as git records it, in UTC, is on or "
+                    "before the release's date, so that no work committed after the release's day is counted "
+                    "for it. It is chosen when the release is first measured, then stored in "
+                    "data/progress_history.json and kept; only the newest release's commit moves, at each "
+                    "update, to the last such commit that descends from it, until a newer release heading "
+                    "appears. If no commit qualifies, the release is not measurable",
     "commit date": "for a release older than the first commit with a CHANGELOG.md, which no commit has as its "
                    "newest entry: the last commit of the first-parent line whose commit date, as git records "
-                   "it, in UTC, is on or before the release's date",
+                   "it, in UTC, is on or before the release's date, stored and kept in the same way",
 }
+HISTORY_FILE = "data/progress_history.json"
+
+
+class HistoryError(Exception):
+    """The history cannot be continued from git and the stored history alone: a stored commit that is no longer
+    an ancestor of the commit measured (a history rewrite), or a change to the release headings stored that is
+    not a one-to-one rename and that the "renamed" table does not state. The message says what the maintainer
+    must do; --update stops with it, --check reports it."""
 
 
 def changelog_at(c):
@@ -781,67 +820,197 @@ def changelog_at(c):
     return git("show", f"{c}:CHANGELOG.md")
 
 
-def release_under(rel, now):
-    """The release of `now` (the releases of a CHANGELOG.md, newest first) under which a commit whose
-    CHANGELOG.md has the releases `rel` was made: its newest one, if `now` still has that heading; if `now`
-    does not (the heading has since been corrected, in its date or its version), the release now at its
-    place counted from the oldest, unless `rel` has that one under its own heading. None otherwise."""
-    if not rel:
+def short(ref):
+    return git("rev-parse", f"{ref}^{{commit}}").strip()[:7]
+
+
+def is_commit(c):
+    """Whether `c` is the full hash of a commit the repository has."""
+    if not (isinstance(c, str) and re.fullmatch(r"[0-9a-f]{40}", c)):
+        return False
+    return subprocess.run(["git", "-C", LEAN_GIT, "cat-file", "-e", f"{c}^{{commit}}"], capture_output=True,
+                          env=GIT_ENV).returncode == 0
+
+
+def ancestor(a, b):
+    """Whether commit `a` is `b` or an ancestor of it, by any parent (merge commits included); any failure of
+    git other than its answer "no" stops the run."""
+    r = subprocess.run(["git", "-C", LEAN_GIT, "merge-base", "--is-ancestor", a, b], capture_output=True,
+                       text=True, env=GIT_ENV)
+    if r.returncode not in (0, 1):
+        raise subprocess.CalledProcessError(r.returncode, r.args, r.stdout, r.stderr)
+    return r.returncode == 0
+
+
+def stored_history(ref):
+    """data/progress_history.json as committed at `ref`: its points, oldest first, as ((version, date), point),
+    and its "renamed" table; None where `ref` has no such file. Read from the commit, like the item lists, so
+    that --update and --check continue the same stored history."""
+    if HISTORY_FILE not in git("ls-tree", "--name-only", ref, "--", HISTORY_FILE).splitlines():
         return None
-    if rel[0] in now:
-        return rel[0]
-    if len(rel) <= len(now) and now[len(now) - len(rel)] not in rel:
-        return now[len(now) - len(rel)]
-    return None
+    try:
+        h = json.loads(git("show", f"{ref}:{HISTORY_FILE}"))
+        points = [((p["version"], p["date"]), p) for p in h["points"]]
+        renamed = h.get("renamed", {})
+        if not isinstance(renamed, dict):
+            raise TypeError('its "renamed" is not an object')
+    except (ValueError, KeyError, TypeError, AttributeError) as e:
+        raise HistoryError(f"{HISTORY_FILE} as committed at {short(ref)} cannot be read: {e}") from None
+    return points, renamed
+
+
+def follow(name, renamed, names):
+    """Where the release heading named `name` (release_name's form) stands among the headings `names`:
+    ("release", its name there) if it is one of them or the "renamed" table takes it to one (following a
+    chain of corrections), ("removed", None) if the table says it was removed, ("unaccounted", None)
+    otherwise."""
+    seen = set()
+    while name not in names:
+        if name in seen or name not in renamed:
+            return "unaccounted", None
+        seen.add(name)
+        name = renamed[name]
+        if name is None:
+            return "removed", None
+    return "release", name
+
+
+def carry_over(stored, renamed, now, ref):
+    """The stored points under the release headings of `now` ({name now: stored point}) and the "renamed"
+    table, with a one-to-one rename it proves added to it: one stored heading no longer in `now`, at the same
+    place counted from the oldest as the one heading of `now` that nothing stored has, with as many headings
+    stored as `now` has and every other one unchanged. HistoryError for any other change that the table does
+    not state, and for a table that names a heading wrongly or takes one that `now` still has."""
+    names = [release_name(r) for r in now]
+    renamed = dict(renamed)
+    for old, new in renamed.items():
+        for x in (old, new):
+            if x is not None and not (isinstance(x, str) and RELEASE_NAME.fullmatch(x)):
+                raise HistoryError(f'{HISTORY_FILE}\'s "renamed" table has {x!r}, which is not a release '
+                                   'heading without its "## " ("X.Y.Z — YYYY-MM-DD" or "YYYY-MM-DD") or null')
+        if old in names:
+            raise HistoryError(f'{HISTORY_FILE}\'s "renamed" table takes {old!r} to {new!r}, but CHANGELOG.md '
+                               f"at {short(ref)} still has the heading {old!r}: remove that entry, commit, and run "
+                               "python3 scripts/progress.py --update again")
+    kept, order, vanished, by_name = {}, [], [], {}
+    for key, p in stored:
+        name = release_name(key)
+        by_name[name] = p
+        status, target = follow(name, renamed, names)
+        if status == "removed":
+            continue
+        if status == "unaccounted":
+            vanished.append(name)
+            order.append(name)
+            continue
+        if target in kept:
+            raise HistoryError(f"two releases of the history stored at {short(ref)} come to the heading "
+                               f"{target!r}: correct {HISTORY_FILE}'s \"renamed\" table, commit, and run "
+                               "python3 scripts/progress.py --update again")
+        kept[target] = p
+        order.append(target)
+    if vanished:
+        now_order = list(reversed(names))
+        places = ([k for k, (a, b) in enumerate(zip(order, now_order)) if a != b]
+                  if len(order) == len(now_order) else [])
+        if (len(vanished) == 1 and len(places) == 1 and order[places[0]] == vanished[0]
+                and now_order[places[0]] not in kept):
+            renamed[vanished[0]] = now_order[places[0]]
+            kept[now_order[places[0]]] = by_name[vanished[0]]
+        else:
+            listed = ", ".join(repr(v) for v in vanished)
+            raise HistoryError(f"the release heading{'s' if len(vanished) > 1 else ''} {listed} of the history "
+                               f"stored at {short(ref)} {'are' if len(vanished) > 1 else 'is'} no longer in "
+                               f"CHANGELOG.md, and the change is not a one-to-one rename (one heading changed in "
+                               "place, every other heading as stored): say what became of each in "
+                               f"{HISTORY_FILE}'s \"renamed\" table, its heading now or null if the release was "
+                               f"removed (for example \"renamed\": {{\"{vanished[0]}\": \"<its heading now>\"}}), "
+                               "commit that, and run python3 scripts/progress.py --update again")
+    for name, p in kept.items():
+        c = p.get("commit")
+        if c is None:
+            continue
+        if not (is_commit(c) and ancestor(c, ref)):
+            raise HistoryError(f"the release {name} is stored as measured at {str(c)[:7]}, which is not "
+                               f"{short(ref)} or an ancestor of it (the history was rewritten?): if that is meant, "
+                               f"set the release's \"commit\" to null in {HISTORY_FILE}, commit that, and run "
+                               "python3 scripts/progress.py --update again, which chooses its commit from git "
+                               "again")
+        if p.get("rule") not in RULES:
+            raise HistoryError(f"the release {name} is stored with the rule {p.get('rule')!r}, which is not one of "
+                               f"{sorted(RULES)}")
+    return kept, renamed
 
 
 def history(ref, lists=None):
-    """data/progress_history.json for the releases in ref's CHANGELOG.md, from git alone (RULES), each point
-    measured out of the item lists `lists` (the record commit's)."""
+    """data/progress_history.json for the releases in ref's CHANGELOG.md (RULES), each point measured out of the
+    item lists `lists` (the record commit's): the commits stored in the history committed at `ref` are kept
+    (carry_over), the newest release's moving to the last commit that qualifies and descends from it; a
+    release with no stored commit is given one from git."""
     line = [x.split("\t") for x in git("log", "--first-parent", "--reverse", "--format=%H\t%cd",
                                          UTC_DAY, ref).splitlines()]
     now = releases(git("show", f"{ref}:CHANGELOG.md"))
-    under, first_changelog = {}, None   # under: place on the line -> the release (of `now`) it was made under
+    names = [release_name(r) for r in now]
+    prev = stored_history(ref)
+    kept, renamed = carry_over(*prev, now, ref) if prev is not None else ({}, {})
+    # heads: place on the line -> the release (its name now) of the newest heading of its CHANGELOG.md
+    heads, first_changelog = {}, None
     for k, (c, _) in enumerate(line):
         text = changelog_at(c)
         if text is None:
             continue
         if first_changelog is None:
             first_changelog = k
-        r = release_under(releases(text), now)
-        if r:
-            under[k] = r
+        rel = releases(text)
+        if rel:
+            status, target = follow(release_name(rel[0]), renamed, names)
+            if status == "release":
+                heads[k] = target
     points = []
     for version, day in reversed(now):
+        name = release_name((version, day))
         pt = {"date": day, "version": version}
-        made = [k for k, r in under.items() if r == (version, day)]
+        made = [k for k, r in heads.items() if r == name]
         in_time = [k for k in made if line[k][1] <= day]
+        stored = kept.get(name, {}).get("commit")
         reason = None
-        if in_time:
-            k, rule = max(in_time), "newest entry"
+        if stored:
+            commit, rule = stored, kept[name]["rule"]
+            if (version, day) == now[0] and in_time:
+                last = line[max(in_time)][0]
+                if last != commit and ancestor(commit, last):
+                    commit, rule = last, "newest entry"
+        elif in_time:
+            commit, rule = line[max(in_time)][0], "newest entry"
         elif not made and first_changelog is not None and day < line[first_changelog][1]:
             before = [k for k in range(first_changelog) if line[k][1] <= day]
-            k, rule = (before[-1] if before else None), "commit date"
+            commit, rule = (line[before[-1]][0] if before else None), "commit date"
             reason = "no commit of the first-parent line is dated on or before the release's date"
         else:
-            k, rule = None, "newest entry"
+            commit, rule = None, "newest entry"
             reason = ("every commit of the first-parent line whose CHANGELOG.md has this release as its newest "
                       "entry is dated after the release's date" if made else
                       "no commit of the first-parent line has this release as the newest entry of its "
                       "CHANGELOG.md")
         pt["rule"] = rule
-        if k is None:
+        if commit is None:
             pt.update({"commit": None, "commit_date": None, "measured": False, "reason": reason})
         else:
-            pt.update({"commit": line[k][0], "commit_date": line[k][1]})
-            pt.update(measure(line[k][0], lists))
+            pt.update({"commit": commit, "commit_date": git("log", "-1", "--format=%cd", UTC_DAY, commit).strip()})
+            pt.update(measure(commit, lists))
         points.append(pt)
     return {"meta": {"what": "Vol I's progress at each dated release of CHANGELOG.md, measured from git by "
-                             "scripts/progress.py (docs/HISTORY.md). No number is entered by hand.",
+                             "scripts/progress.py at a commit stored here and kept (docs/HISTORY.md). No number "
+                             "is entered by hand.",
                      "through_commit": git("rev-parse", f"{ref}^{{commit}}").strip(),
                      "measured_by": f"scripts/progress.py {VERSION}, with the totals of data/vol1_items.json at "
                                     "the commit the history runs through",
-                     "rules": RULES},
+                     "rules": RULES,
+                     "renamed": "release headings corrected after they were stored: the heading as stored, and "
+                                "its heading now (null: the release was removed). scripts/progress.py adds a "
+                                "one-to-one rename (one heading changed in place, every other one as stored); "
+                                "any other correction stops it until it is stated here"},
+            "renamed": renamed,
             "points": points}
 
 
@@ -900,25 +1069,72 @@ def uncovered_reads(commit):
     return sorted(READ - covered)
 
 
-def lost_measurements(points):
-    """The releases measured in a committed version of data/progress_history.json reachable from HEAD that
-    are still releases of `points` and that `points` does not measure: the set of measured releases may grow,
-    never shrink. A release whose version or date has changed since is not one of `points`, and is not lost.
-    Every commit reachable from HEAD that changed the file is read (--full-history: without it, git leaves out
-    a side branch's commits where a merge kept the other parent's file)."""
-    now = {(p["version"], p["date"]) for p in points if p["measured"]}
-    present = {(p["version"], p["date"]) for p in points}
-    path = "data/progress_history.json"
-    lost = {}
-    for c in git("log", "--full-history", "--format=%H", "HEAD", "--", path).split():
-        if path not in git("ls-tree", "--name-only", c, "--", path).splitlines():
+def committed_measurements():
+    """(commit, (version, date)) for each release measured in a committed version of data/progress_history.json
+    reachable from HEAD. Every commit reachable from HEAD that changed the file is read (--full-history:
+    without it, git leaves out a side branch's commits where a merge kept the other parent's file)."""
+    out = []
+    for c in git("log", "--full-history", "--format=%H", "HEAD", "--", HISTORY_FILE).split():
+        if HISTORY_FILE not in git("ls-tree", "--name-only", c, "--", HISTORY_FILE).splitlines():
             continue   # a commit that deleted the file
-        old = json.loads(git("show", f"{c}:{path}"))
-        for p in old["points"]:
-            key = (p["version"], p["date"])
-            if p["measured"] and key in present and key not in now:
-                lost.setdefault(key, c)
+        for p in json.loads(git("show", f"{c}:{HISTORY_FILE}"))["points"]:
+            if p["measured"]:
+                out.append((c, (p["version"], p["date"])))
+    return out
+
+
+def lost_measurements(points, renamed=None):
+    """The releases measured in a committed version of data/progress_history.json reachable from HEAD that
+    are still releases of `points`, under the same heading or the one the "renamed" table `renamed` takes it
+    to, and that `points` does not measure: the set of measured releases may grow, never shrink. Keys are the
+    releases of `points`; values, the first such commit found."""
+    names = {release_name((p["version"], p["date"])): (p["version"], p["date"]) for p in points}
+    now = {(p["version"], p["date"]) for p in points if p["measured"]}
+    lost = {}
+    for c, key in committed_measurements():
+        status, target = follow(release_name(key), renamed or {}, names)
+        if status == "release" and names[target] not in now:
+            lost.setdefault(names[target], c)
     return lost
+
+
+def unaccounted_releases(points, renamed=None):
+    """The releases measured in a committed version of data/progress_history.json reachable from HEAD that are
+    not releases of `points` and that the "renamed" table `renamed` neither takes to one of them nor marks as
+    removed: a measurement that went with its heading, unstated. Keys are those releases; values, the first
+    such commit found."""
+    names = {release_name((p["version"], p["date"])) for p in points}
+    gone = {}
+    for c, key in committed_measurements():
+        if follow(release_name(key), renamed or {}, names)[0] == "unaccounted":
+            gone.setdefault(key, c)
+    return gone
+
+
+def changelog_problems(commit):
+    """CHANGELOG.md, as the working tree has it, against the releases of the history through `commit` (those
+    of its CHANGELOG.md), in both directions and in order; and every heading that looks like a release read
+    as one."""
+    problems = []
+    changelog = open(CHANGELOG, encoding="utf-8").read()
+    for line in unrecognised_headings(changelog):
+        problems.append(f"CHANGELOG.md has the heading {line!r}, which names a date or a version but is not a "
+                        "release heading of the form '## YYYY-MM-DD' or '## X.Y.Z — YYYY-MM-DD' (with an em "
+                        "dash), so it is not read as a release: correct it")
+    have, now = releases(git("show", f"{commit}:CHANGELOG.md")), releases(changelog)
+    for rel in now:
+        if rel not in have:
+            problems.append(f"CHANGELOG.md has the release {release_name(rel)}, which the history through "
+                            f"{commit[:7]} does not: commit it, then run python3 scripts/progress.py --update")
+    for rel in have:
+        if rel not in now:
+            problems.append(f"the history through {commit[:7]} has the release {release_name(rel)}, which "
+                            "CHANGELOG.md no longer has: commit the change, then run python3 scripts/progress.py "
+                            "--update")
+    if [r for r in now if r in have] != [r for r in have if r in now]:
+        problems.append(f"CHANGELOG.md gives its releases in another order than the history through "
+                        f"{commit[:7]}: commit the change, then run python3 scripts/progress.py --update")
+    return problems
 
 
 def check():
@@ -952,40 +1168,35 @@ def check():
         on_disk = open(HISTORY, encoding="utf-8").read()
     except OSError:
         on_disk = None
-    if dumps(history(commit, lists)) != on_disk:
+    try:
+        regenerated = history(commit, lists)
+    except HistoryError as e:
+        problems.append(f"data/progress_history.json cannot be continued through {commit[:7]}: {e}")
+        regenerated = None
+    if regenerated is not None and dumps(regenerated) != on_disk:
         problems.append(f"data/progress_history.json differs from what git gives through {commit[:7]}")
     try:
-        lost = lost_measurements(json.loads(on_disk)["points"]) if on_disk else {}
-    except (ValueError, KeyError) as e:
+        disk = json.loads(on_disk) if on_disk else {"points": []}
+        renamed = disk.get("renamed", {})
+        lost = lost_measurements(disk["points"], renamed)
+        gone = unaccounted_releases(disk["points"], renamed)
+    except (ValueError, KeyError, TypeError, AttributeError) as e:
         problems.append(f"data/progress_history.json cannot be read: {e}")
-        lost = {}
+        lost, gone = {}, {}
     for (version, day), c in sorted(lost.items(), key=lambda x: x[0][1]):
         problems.append(f"data/progress_history.json no longer measures the release "
                         f"{release_name((version, day))}, "
                         f"which it measured at {c[:7]}: a measurement that worked must keep working")
+    for (version, day), c in sorted(gone.items(), key=lambda x: x[0][1]):
+        problems.append(f"data/progress_history.json no longer has the release {release_name((version, day))}, "
+                        f"which it measured at {c[:7]}, and its \"renamed\" table does not say what became of it: "
+                        "give its heading now there, or null if the release was removed")
     t = open(PROGRESS_MD, encoding="utf-8").read()
     if progress_md(t, d, lists[0]) != t:
         problems.append(f"a generated region of docs/PROGRESS.md differs from progress.py's at {commit[:7]}")
     # CHANGELOG.md's dated releases, in order, must be those the history was measured for, in both
     # directions; and no heading that looks like a release may be left out of them unread
-    changelog = open(CHANGELOG, encoding="utf-8").read()
-    for line in unrecognised_headings(changelog):
-        problems.append(f"CHANGELOG.md has the heading {line!r}, which names a date or a version but is not a "
-                        "release heading of the form '## YYYY-MM-DD' or '## X.Y.Z — YYYY-MM-DD' (with an em "
-                        "dash), so it is not read as a release: correct it")
-    have, now = releases(git("show", f"{commit}:CHANGELOG.md")), releases(changelog)
-    for rel in now:
-        if rel not in have:
-            problems.append(f"CHANGELOG.md has the release {release_name(rel)}, which the history through "
-                            f"{commit[:7]} does not: commit it, then run python3 scripts/progress.py --update")
-    for rel in have:
-        if rel not in now:
-            problems.append(f"the history through {commit[:7]} has the release {release_name(rel)}, which "
-                            "CHANGELOG.md no longer has: commit the change, then run python3 scripts/progress.py "
-                            "--update")
-    if [r for r in now if r in have] != [r for r in have if r in now]:
-        problems.append(f"CHANGELOG.md gives its releases in another order than the history through "
-                        f"{commit[:7]}: commit the change, then run python3 scripts/progress.py --update")
+    problems += changelog_problems(commit)
     return problems
 
 
@@ -1033,10 +1244,26 @@ if __name__ == "__main__":
             log.error(f"CHANGELOG.md at {LEAN_REF} has headings that name a date or a version but are not release "
                       f"headings of the form '## YYYY-MM-DD' or '## X.Y.Z — YYYY-MM-DD': {bad}; correct them")
             sys.exit(2)
+        # the history first: if it cannot be continued, nothing is written
+        try:
+            h = history(LEAN_REF, lists)
+        except HistoryError as e:
+            log.error(f"the history cannot be continued at {LEAN_REF}: {e}")
+            sys.exit(2)
+        # the history reads its stored commits and its "renamed" table from the commit measured; an entry of the
+        # table that is only in the working tree would be overwritten unread
+        try:
+            unread = {k: v for k, v in json.load(open(HISTORY, encoding="utf-8")).get("renamed", {}).items()
+                      if k not in h["renamed"] or h["renamed"][k] != v}
+        except (OSError, ValueError, AttributeError):
+            unread = {}
+        if unread:
+            log.error(f"data/progress_history.json has \"renamed\" entries that are not committed at {LEAN_REF}: "
+                      f"{unread}; commit them, then run python3 scripts/progress.py --update again")
+            sys.exit(2)
         t = open(PROGRESS_MD, encoding="utf-8").read()
         open(PROGRESS_MD, "w", encoding="utf-8").write(progress_md(t, d, lists[0]))
         open(RECORD, "w", encoding="utf-8").write(dumps(record(d)))
-        h = history(LEAN_REF, lists)
         open(HISTORY, "w", encoding="utf-8").write(dumps(h))
         measured = sum(p["measured"] for p in h["points"])
         log.info(f"wrote data/progress.json, data/progress_history.json ({measured} of {len(h['points'])} "

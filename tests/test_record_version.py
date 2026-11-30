@@ -5,9 +5,10 @@ minor for new results, patch for wording). CITATION.cff copies the newest one; a
 and not the other fails here. Versions only increase up the page, the dated releases are in order, every
 release above the oldest versioned one carries a version, and every heading that names a date or a version
 is a release heading of the form that this test and scripts/progress.py read ("## YYYY-MM-DD" or
-"## X.Y.Z — YYYY-MM-DD", with an em dash), so that no release is left out unread. Each check is a function
-(`citation_errors`, `order_errors`), run on the files as they are and, with a defect planted, on a copy:
-the negative tests exercise the same check as the positive ones.
+"## X.Y.Z — YYYY-MM-DD", with an em dash), so that no release is left out unread. A heading may be indented
+by up to three spaces, as in Markdown, and is read the same. Each check is a function (`citation_errors`,
+`order_errors`), run on the files as they are and, with a defect planted, on a copy: the negative tests
+exercise the same check as the positive ones.
 """
 import os
 import re
@@ -17,9 +18,10 @@ import unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # for `common`, however the tests are run
 from common import ROOT
 
-RELEASE = re.compile(r"^## (?:(\d+)\.(\d+)\.(\d+) — )?(\d{4}-\d{2}-\d{2})[ \t]*$", re.M)
-# a second-level heading that names a date or a version
-RELEASE_LIKE = re.compile(r"^##[ \t]+.*(?:\d{4}-\d{2}-\d{2}|\d+\.\d+\.\d+)", re.M)
+# a release heading, indented by up to three spaces as a Markdown heading may be
+RELEASE = re.compile(r"^ {0,3}## (?:(\d+)\.(\d+)\.(\d+) — )?(\d{4}-\d{2}-\d{2})[ \t]*$", re.M)
+# a second-level heading that names a date or a version, indented the same way
+RELEASE_LIKE = re.compile(r"^ {0,3}##[ \t]+.*(?:\d{4}-\d{2}-\d{2}|\d+\.\d+\.\d+)", re.M)
 
 
 def releases(text):
@@ -81,10 +83,14 @@ class RecordVersion(unittest.TestCase):
 
     def test_a_mismatch_fails(self):
         """The same check fails on a CITATION.cff whose version or date differs, and on a newer versioned
-        release that CITATION.cff was not updated for."""
+        release that CITATION.cff was not updated for, its heading at the margin or indented by one to three
+        spaces (a Markdown heading all the same)."""
         self.assertTrue(citation_errors(self.changelog, self.cff.replace('version: "', 'version: "9', 1)))
         self.assertTrue(citation_errors(self.changelog, self.cff.replace('date-released: "', 'date-released: "1', 1)))
-        self.assertTrue(citation_errors(planted(self.changelog, ["## 99.0.0 — 2099-01-01"]), self.cff))
+        for indent in ("", " ", "   "):
+            with self.subTest(indent=len(indent)):
+                self.assertTrue(citation_errors(planted(self.changelog, [f"{indent}## 99.0.0 — 2099-01-01"]),
+                                                self.cff))
 
     def test_versions_and_dates_in_order(self):
         self.assertEqual(order_errors(self.changelog), [])
@@ -92,13 +98,14 @@ class RecordVersion(unittest.TestCase):
     def test_a_disorder_fails(self):
         """The same check fails on each defect planted above the newest release: a dated-only release between
         two versioned ones (which a check of the releases above the newest versioned one alone would pass), a
-        heading with a hyphen where the em dash goes, a date out of order, and a version that does not
-        increase."""
+        heading with a hyphen where the em dash goes (also indented by a space), a date out of order, and a
+        version that does not increase."""
         newest = [(v, d) for v, d in releases(self.changelog) if v][0][0]
         up = ".".join(map(str, (newest[0], newest[1] + 1, 0)))
         for what, headings, fragment in [
             ("dated-only between versioned", [f"## {up} — 2099-01-02", "## 2099-01-01"], "dated-only release"),
             ("a hyphen for the em dash", [f"## {up} - 2099-01-01"], "not a release heading"),
+            ("an indented hyphen for the em dash", [f" ## {up} - 2099-01-01"], "not a release heading"),
             ("a date out of order", ["## 1900-01-01"], "not newest first"),
             ("a version that does not increase", ["## 0.0.1 — 2099-01-01"], "do not decrease"),
         ]:

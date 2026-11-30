@@ -83,7 +83,10 @@ class Roadmap(unittest.TestCase):
     def test_check_svg_fails_on_a_planted_fault(self):
         """check_svg.py itself: a media query, a missing partner, a light background in a dark file, texts
         that differ between the two files of a pair, and a mark that differs in one file of a pair only (a
-        box's width, an arrow removed) each fail it; the unchanged pairs pass."""
+        box's width, an arrow removed, an arrowhead's shape moved out of its <marker>, which leaves the same
+        elements in the same order) each fail it; the unchanged pairs pass. Named alone, the dark file of a
+        pair is compared with its light file the same: a pair with a box wider in its dark file fails, the
+        unchanged pair passes."""
         import tempfile
         light = (CHARTS / "overview-light.svg").read_text(encoding="utf-8")
         dark = (CHARTS / "overview-dark.svg").read_text(encoding="utf-8")
@@ -95,6 +98,9 @@ class Roadmap(unittest.TestCase):
         wider = dark[:card.start(1)] + f"{float(card.group(1)) + 6:.1f}" + dark[card.end(1):]
         arrow = re.search(r'<path d="[^"]*" class="edge" marker-end="url\(#ah\)"/>\n', deps_dark)
         no_arrow = deps_dark[:arrow.start()] + deps_dark[arrow.end():]
+        # the arrowhead's <path/> after its </marker>: the same elements, attributes and order, another parent
+        head = re.search(r'(<marker id="ah"[^>]*>)(<path [^>]*/>)(</marker>)', deps_dark)
+        unnested = deps_dark[:head.start()] + head.group(1) + head.group(3) + head.group(2) + deps_dark[head.end():]
         faults = {
             "a media query": (light.replace("</style>", "@media (prefers-color-scheme: dark) {}\n</style>"), dark),
             "a light background in the dark file": (light, dark.replace(f".bg{{fill:{bg_dark}}}", f".bg{{fill:{bg_light}}}")),
@@ -102,6 +108,7 @@ class Roadmap(unittest.TestCase):
             "a missing partner": (light, None),
             "a box wider in one file of a pair": (light, wider),
             "an arrow removed in one file of a pair": (deps_light, no_arrow),
+            "a marker's shape out of its marker in one file of a pair": (deps_light, unnested),
         }
         for what, (lt, dk) in {**faults, "the overview as drawn": (light, dark),
                                "the dependency view as drawn": (deps_light, deps_dark)}.items():
@@ -112,8 +119,16 @@ class Roadmap(unittest.TestCase):
                 files = [str(p) for p in sorted(pathlib.Path(d).glob("*.svg"))]
                 code, out = run([sys.executable, "scripts/check_svg.py", *files])
                 self.assertEqual(code, 1 if what in faults else 0, f"{what}: {out}")
-                if what.startswith(("a box", "an arrow")):
+                if what.startswith(("a box", "an arrow", "a marker")):
                     self.assertIn("differ in more than colour", out)
+        for what, dk, expect in [("a box wider in the dark file", wider, 1), ("the pair as drawn", dark, 0)]:
+            with self.subTest(f"the dark file alone: {what}"), tempfile.TemporaryDirectory() as d:
+                (pathlib.Path(d) / "x-light.svg").write_text(light, encoding="utf-8")
+                (pathlib.Path(d) / "x-dark.svg").write_text(dk, encoding="utf-8")
+                code, out = run([sys.executable, "scripts/check_svg.py", str(pathlib.Path(d) / "x-dark.svg")])
+                self.assertEqual(code, expect, f"{what}: {out}")
+                self.assertIn("differ in more than colour" if expect else "differs from its pair only in colour",
+                              out)
 
     def test_dependencies_stated_in_the_prose_match_the_data(self):
         text = PAGE.read_text(encoding="utf-8")

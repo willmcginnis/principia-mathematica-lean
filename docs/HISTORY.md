@@ -12,28 +12,42 @@ here is measured from git by `scripts/progress.py` and written to
 - **Which releases.** Every heading of CHANGELOG.md that names a date (`## 2026-10-14`, or
   `## 1.0.0 — 2026-11-29` once releases carry a version), as CHANGELOG.md reads at the commit that
   [data/progress.json](../data/progress.json) measures.
-- **Which commit, for a release.** A commit that belongs to the release: the last commit of the
+- **Which commit, for a release.** A daily snapshot, frozen once stored: the last commit of the
   first-parent line whose CHANGELOG.md has that release as its newest entry and whose commit date is on
-  or before the release's date ("newest entry" below). Work is often committed before the next release's
-  heading is written, and the changelog then lists it under that next release; the date keeps it out of
-  this one. A change committed after the release's day counts for the next point even where the changelog
-  lists it under this release, as the entry of 2026-11-28 does for changes committed on 2026-11-29 (UTC).
-  A heading corrected later (its date, or a version added) still stands for the same release: the commits
-  made under the old heading count for the release now at its place, counted from the oldest.
-  Releases older than the first commit with a CHANGELOG.md were written into it afterwards and were never
-  its newest entry; for those, the last commit of the first-parent line whose commit date is on or before
-  the release's date ("commit date" below). The dates are those of UTC, the time zone git records for
-  every commit of this repository (`scripts/progress.py` reads them with `TZ=UTC`, so the rule holds for
-  any commit). The rules, as the script records them, and each commit's date are with the table below.
+  or before the release's date ("newest entry" below), as it was at the update that stored it. Each
+  release's commit is stored in data/progress_history.json and kept at every later update. Only the
+  current release's point moves: at each update, to the last such commit that descends from the one
+  stored, until the next release heading appears; then it is frozen. So a frozen point can be an earlier
+  commit of its day than the last one, where commits were made under its heading after the update that
+  stored it. The snapshot is of a day, not of the release's own work: work committed on the release's
+  day, while its heading is the newest, is counted for it even where the changelog lists it under the next
+  release, and the date keeps work committed after that day out of it. A change committed after the
+  release's day counts for the next point even where the changelog lists it under this release, as the
+  entry of 2026-11-28 does for changes committed on 2026-11-29 (UTC). Releases older than the first commit
+  with a CHANGELOG.md were written into it afterwards and were never its newest entry; for those, the last
+  commit of the first-parent line whose commit date is on or before the release's date ("commit date"
+  below), stored in the same way. The dates are those of UTC, the time zone git records for every commit
+  of this repository (`scripts/progress.py` reads them with `TZ=UTC`, so the rule holds for any commit).
+  The rules, as the script records them, and each commit's date are with the table below.
+- **What is kept.** A stored commit is kept while it is the commit the history runs through or an
+  ancestor of it, by any parent: a branch landed by a merge commit keeps the commits its history stored,
+  though they are not on main's first-parent line. If one is not (the history was rewritten),
+  `scripts/progress.py` stops and names the release instead of choosing a commit again. A heading
+  corrected later (its date, or a version added) keeps its release's commit when the correction is
+  one-to-one: the same place, every other heading as stored; the history records it in its `"renamed"`
+  table. Any other change to the headings stored (one inserted or deleted with it, more than one changed,
+  one removed) stops `scripts/progress.py` until that table says what became of each heading, its heading
+  now or null for a release removed: a release is never given a commit by its place.
 - **What is measured there.** The counts of the tables of [PROGRESS.md](PROGRESS.md): numbered assertions
   of Vol I stated, proved, and proved along PM's lines, by the rules `scripts/progress.py` applies today,
   read from the Lean files and ledgers committed at that commit, out of the list of PM's numbered items
   (`data/vol1_items.json`) committed at the commit the history runs through, the one
   [data/progress.json](../data/progress.json) measures. So every point counts the same way, and when the
   counting rules change, the whole history is measured again.
-- **What cannot be measured.** Where no commit qualifies for a release, or today's script cannot read a
-  commit's files (a file that did not exist yet, or a record of one without a field the script reads), the
-  release is recorded as not measurable, with the reason. No figure is estimated for it.
+- **What cannot be measured.** Where no commit qualifies for a release (the newest included, when its
+  heading was first committed after its date), or today's script cannot read a commit's files (a file that
+  did not exist yet, or a record of one without a field the script reads), the release is recorded as not
+  measurable, with the reason. No figure is estimated for it.
 - **Going forward.** A new dated release in CHANGELOG.md makes `progress.py --check` fail until
   `progress.py --update` has been run at a commit that has it ([MAINTAINING.md](MAINTAINING.md)), so the
   history cannot fall behind the changelog.

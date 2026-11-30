@@ -29,31 +29,57 @@ It does **not** touch `README.md`. Check before committing: `git diff --stat` sh
 `python3 scripts/progress.py --check`, `python3 scripts/render.py --check` and
 `python3 scripts/roadmap_chart.py --check` must pass (all three are steps of `tests/run_all.sh`, and the last
 is also run by `tests/test_roadmap.py`).
-`tests/test_progress_record.py` also fails if README.md states one of the record's routine figures.
+`render.py --check` fails if a region of README.md that it writes (the sentence on ✱9 by its own method,
+the chart and its alternative text, the milestones, the companions) differs from what it renders from the
+data, and `tests/test_progress_record.py` fails if the README's paragraph on where the figures are differs
+from the wording it pins. The README's other hand-written text is not checked for figures.
 
 **A new dated release in CHANGELOG.md** makes `progress.py --check` fail until `progress.py --update` has
 been run at a commit that contains it, so the history ([docs/HISTORY.md](HISTORY.md)) cannot fall behind
 the changelog; so does a release heading removed, reordered or corrected (its date or version) after that
 commit, and a heading that names a date or a version but is not of the form `## YYYY-MM-DD` or
-`## X.Y.Z — YYYY-MM-DD` (with an em dash), which would otherwise not be read as a release. Write the
-release's heading, commit, run the three commands above, and commit again. The figures are always those of
-the commit [data/progress.json](../data/progress.json) names, which must be HEAD or an ancestor of it: after
-a squash or a rebase that drops that commit, run the commands again.
+`## X.Y.Z — YYYY-MM-DD` (with an em dash), which would otherwise not be read as a release. A heading may be
+indented by up to three spaces, as a Markdown heading may, and is read the same. Write the release's
+heading, commit, run the three commands above, and commit again. The figures are always those of the commit
+[data/progress.json](../data/progress.json) names, which must be HEAD or an ancestor of it: after a squash or
+a rebase that drops that commit, run the commands again (and see below for a commit of the history that it
+drops).
 
-A release's point in the history is measured at a commit that belongs to the release: the last commit of
-the first-parent line whose CHANGELOG.md has the release as its newest entry and whose commit date (UTC) is
-on or before the release's date. Work committed after the release's day counts for the next release, even
-if the changelog lists it under this one, so date a release's heading on the UTC day of its last commit; a
-release whose every commit under its heading is dated later is recorded as not measurable. A heading
-corrected later (its date, or a version added) keeps its commits: they count for the release now at its
-place, counted from the oldest. Releases older than the first commit with a CHANGELOG.md are measured at the
-last commit dated on or before their date. docs/HISTORY.md states these rules with its table.
+A release's point in the history is a daily snapshot, frozen once stored: the last commit of the
+first-parent line whose CHANGELOG.md has the release as its newest entry and whose commit date (UTC) is on or
+before the release's date. `progress.py --update` stores each release's commit in
+data/progress_history.json and keeps it; only the newest release's commit moves, at each update, to the
+last such commit that descends from it, until a newer release heading appears. Work committed after the
+release's day counts for the next release, even if the changelog lists it under this one, and work
+committed on its day while its heading is the newest counts for it, so date a release's heading on the UTC
+day of its last commit and write the next heading before committing the next release's work; a release
+whose every commit under its heading is dated later is recorded as not measurable. Releases older than the
+first commit with a CHANGELOG.md are measured at the last commit dated on or before their date.
+docs/HISTORY.md states these rules with its table.
+
+`--update` reads the stored commits, and the `"renamed"` table below, from data/progress_history.json as
+committed at the commit it measures, like the item lists, and `--check` reads them from the same commit; so
+commit a change to them with the work, before running `--update`, which stops rather than overwrite an
+entry of the table that is not committed. A stored commit is kept while it is the commit measured or an
+ancestor of it, by any parent. If one is not, `--update` stops and names the release (and `--check`
+fails): a squash or a rebase dropped it. If that was meant, set the release's `"commit"` to `null` in
+data/progress_history.json, commit, and run the three commands again; the release's commit is then chosen
+from git again, by the rules above.
+
+A heading corrected later (its date, or a version added) keeps its release's commit when the correction is
+one-to-one: the same place, every other heading as stored; `--update` records it in the history's
+`"renamed"` table, as `"old heading": "heading now"` (each without its `## `). Any other change to the
+headings stored (one inserted or deleted with it, more than one changed, one removed) stops `--update` and
+fails `--check` until that table says what became of each heading the history no longer has: its heading
+now, or `null` if the release was removed. Write the entries, commit them with the work, and run the three
+commands.
 
 `progress.py --check` also fails if a file the record is measured from (the Lean files, the ledgers,
 `AxiomCheck.lean`, `tests/expected_axiom_users.txt`, `docs/STAR9_READINGS.md`, `data/vol1_items.json`,
 `data/vol2_labels.json`: `INPUTS` in `scripts/progress.py`) changed between that commit and HEAD, and if a
 release that a committed version of the history (on any branch merged into HEAD) measured is no longer
-measured; a release whose version or date has changed is a different release, and is not counted as lost.
+measured, under its heading or the one the `"renamed"` table takes it to, or is no longer in the history and
+the table does not say what became of it.
 The item lists `data/vol1_items.json` and `data/vol2_labels.json` are read from the commit measured, like
 the Lean files, so commit a correction to them before running `--update`.
 
@@ -62,11 +88,18 @@ commit cannot contain its own hash, so the record can never name the commit that
 commit holds the Lean files, ledgers, pages and changelog; the record commit holds only what the three
 commands write, and names the work commit. The same holds when publishing a squashed history: squash the
 work into one commit, then run the three commands and commit their output as a second, so that the
-published branch ends with the work and its record, the record naming the work.
+published branch ends with the work and its record, the record naming the work (a squash that drops a
+commit the history stores stops `--update` until it is set to `null`, as above).
 
 A branch lands on main only by fast-forward or by a merge commit, never by GitHub's "Squash and merge"
 or "Rebase and merge": those rewrite or drop the work commit the record names, so that it is no longer an
-ancestor of HEAD, and `progress.py --check` then fails on main.
+ancestor of HEAD, and `progress.py --check` then fails on main (as `--update` does on the commits of the
+history they drop). Either way of landing keeps every release's measurement, the newest included: each
+commit the branch's history stored is still an ancestor of HEAD, through the merge commit's second parent
+for a merge, so it is kept even when the merge is dated after the newest release's day and no commit of
+main's first-parent line qualifies for it. After a fast-forward, the newest release's commit may still
+move to a later commit of its day on the branch. `tests/test_progress_record.py` checks both in a scratch
+repository (`test_landing_keeps_a_stored_commit`).
 
 A work commit that changes a file the record is measured from fails `progress.py --check`, and one that
 changes what a script writes fails that script's `--check` (`progress.py`, `roadmap_chart.py` or
