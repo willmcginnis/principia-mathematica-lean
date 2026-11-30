@@ -290,9 +290,9 @@ class Roadmap(unittest.TestCase):
     def test_metamath_export_sentence_follows_the_tree(self):
         """The sentence that this repository has no Metamath export (`kept_here`, and docs/ROADMAP.md, which
         is generated from it) is there exactly when metamath/pm.mm is not: the test passes with no pm.mm and
-        the sentence, or with pm.mm and no such sentence, so that the sentence cannot go stale unnoticed when
-        the branch that builds pm.mm merges. This is the one test of the export's current status; the other
-        tests of the section pin only what stays true after the export lands."""
+        the sentence, or with pm.mm and no such sentence. metamath/pm.mm is in the repository, so the sentence
+        must be absent, and it cannot come back unnoticed. This is the one test of the export's current
+        status; the other tests of the section pin only what stays true whether or not the export is there."""
         claim = "this repository has no Metamath export"
         sentence = ("As of 2026-11-29 this repository has no Metamath export; one is being built on an "
                     "unmerged branch (directly from the Lean derivations of ✱1–✱5; the rows below that build "

@@ -22,6 +22,14 @@ changes no figure and no claim. The latest version and its date are also in [CIT
   mmverify.py) at pinned commits and requires each to accept both databases and to reject a copy of each
   with one step of a proof altered. docs/ROADMAP.md's section on the work tracked elsewhere now says that
   this export exists; checking it with six verifiers is tracked on the other board.
+- **pm.mm's pages after the export landed** (docs/PM_MM.md, docs/README.md, docs/MAINTAINING.md,
+  tests/test_roadmap.py): docs/PM_MM.md says which Lean files the derivations come from without referring
+  to the branch it was written on, and cites the Metamath harness of proof-checking-across-foundations at
+  its commit `840d746`, whose README describes that project's check of pm.mm as committed at `7c9b1fa`,
+  with the scripts it publishes and what the check does and does not show; docs/README.md lists
+  docs/PM_MM.md and docs/PM_MM_INDEX.md; docs/MAINTAINING.md's known limit (a) is stated for releases other
+  than the newest, and limit (d) in the terms of the two-commit procedure it refers to; a test's docstring
+  describes the export as present. No code and no check changed.
 - **Corrected A12.** In readings A, C and L, `Rep.distrib` proves ✱10·12 for every p given `Rep` and a
   variable of every type. Whether those hypotheses are necessary remains open. (The entry of 2026-10-12
   said that it does so "only given" them.)

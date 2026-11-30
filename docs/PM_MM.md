@@ -26,15 +26,16 @@ Metamath statement expresses; no exported proof uses them. The three verifiers t
 for every theorem of pm.mm metamath.exe finds the axioms, definitions and scaffolding the index lists
 (`tests/test_pm_mm.py`). Runs of the six verifiers of set.mm's CI on 2026-11-29 (§ "Checking it") found
 the same acceptances and rejections for each of the six, and metamath-knife the `ax-` part of each
-theorem's axioms.
+theorem's axioms; a check of pm.mm as committed at 7c9b1fa, by `proof-checking-across-foundations` with
+its own scripts and those six verifiers, gave the verdicts it expected (§ "Checking it").
 
-The derivations are those of this branch's sources (the branch base e17bcd9, whose Lean files this branch
-does not change), not of 6b95af9: the statements
-of all 193 are the same at both, and 20 proofs differ (commit 1b3c4e6 rewrote them to follow PM's lines):
-t2_08, t2_32, t2_38, t2_521, t2_56, t2_68, t3_27, t3_31, t4_1, t4_13, t4_21, t4_25, t4_3, t4_31, t4_33,
-t4_64, t4_8, t4_81, t5_25, t5_4 (measured 2026-11-29 by running the exporter on a `git archive` of
-6b95af9 and comparing the trees; that database, not committed, was also accepted by all six verifiers in
-those runs).
+The derivations are those of this repository's Lean files at the source commit the index names, where no
+Lean file but the exporter (`scripts/pm_mm/ExportDerivations.lean`) differs from e17bcd9, not of 6b95af9:
+the statements of all 193 are the same at both, and 20 proofs differ (commit 1b3c4e6 rewrote them to
+follow PM's lines): t2_08, t2_32, t2_38, t2_521, t2_56, t2_68, t3_27, t3_31, t4_1, t4_13, t4_21, t4_25,
+t4_3, t4_31, t4_33, t4_64, t4_8, t4_81, t5_25, t5_4 (measured 2026-11-29 by running the exporter on a
+`git archive` of 6b95af9 and comparing the trees; that database, not committed, was also accepted by all
+six verifiers in those runs).
 
 ## What the verifiers show
 
@@ -362,12 +363,12 @@ python3 scripts/pm_mm/pm_mm.py plant --db metamath/pm-unfolded.mm --label t2_02 
 smetamath 3.0.0) and mmj2 (github.com/digama0/mmj2). On 2026-11-29 (the date of the runs' ids, which the
 harness writes) all six were run, with a harness of `proof-checking-across-foundations`. That project's
 public repository (github.com/willmcginnis/proof-checking-across-foundations) has its Metamath harness in
-`metamath-harness/` at commit `ced13a34f2f887102850c85c8acba5906abeeb1a`: `build_verifiers.sh`,
-`run_verifiers.sh`, two fixtures and a README that calls the scripts alpha (looked at on 2026-11-29; whether
-those are, byte for byte, the scripts of these runs was not compared). The runs were on the databases of commit
-`0e9dd2c`, which have the theorems and proofs of those `pm_mm.py` 0.2.1 writes (they differ only in
-comments). All six accepted both databases, rejected the planted copy of each and accepted the false
-rule's proof, and `pm_mm.py audit --knife` found with metamath-knife, for every theorem, the `ax-`
+`metamath-harness/`, at commit `840d746bee61397448483f927d6f21f2e23ccb5c` with `build_verifiers.sh`,
+`run_verifiers.sh`, two fixtures, the scripts of the check of pm.mm below and a README that calls the
+scripts alpha; whether its `build_verifiers.sh` and `run_verifiers.sh` are, byte for byte, the scripts of
+these runs was not compared. The runs were on the databases of commit `0e9dd2c`, which have the theorems and proofs of those `pm_mm.py` 0.2.1 writes
+(they differ only in comments). All six accepted both databases, rejected the planted copy of each and
+accepted the false rule's proof, and `pm_mm.py audit --knife` found with metamath-knife, for every theorem, the `ax-`
 statements the index lists (its axiom-use file lists only `ax-` labels; on a small database with
 uncompressed proofs its `-X` panicked, one reason pm.mm's proofs are compressed). The versions of those runs:
 metamath.exe from metamath-exe `9898f5d1bb27045d764dd01672862a1c2a3b4f5e`, an earlier commit than the pin
@@ -375,6 +376,29 @@ above; checkmm.cpp and mmverify.py the files pinned above (the same sha256; mmve
 `vprint` lines removed, as set.mm's CI runs it); metamath-knife `76fc9f7f39f46f4c43499a0c2bd1402eb8b1cf9a`
 (0.3.9); smetamath 3.0.0; and mmj2's `mmj2.jar` as fetched from its default branch on 2026-10-15 (sha256
 `a2d0bb19372d6347c65abeaf5d14a5d6c859025bfc0c89259cecc5751fc86e8c`), run on Java 11.
+
+**A check by `proof-checking-across-foundations`.** The README of its `metamath-harness/` at commit
+`840d746` describes a check, run by that project in throwaway containers on 2026-11-29 (2026-11-30 in
+UTC), of this repository's `metamath/pm.mm` as committed at `7c9b1fa` (sha256
+`84943fbd748c1c01cb602b6985003e47bd4f3493155a321c3e27e0f7f04c97e1`), and publishes the scripts it used, as
+run apart from comments: `verify_matrix.sh`, `make_mutants.py`, `unfold_db.py`, `unfolded_control.py`,
+`axiom_audit.py` and the reader `mmlib.py` (not the script that ran them together). The six verifiers,
+built by its `build_verifiers.sh` and run by `verify_matrix.sh`, gave 78 verdicts, all 78 the ones
+expected; among them, each accepted pm.mm, and each rejected every one of seven altered copies written by
+`make_mutants.py`, each with one fault in one proof or statement. They also accepted a copy with a false
+rule added and a contradiction proved from it, as expected, since a verifier checks proofs against
+whatever is assumed. From pm.mm, `unfold_db.py` writes a database whose only assumptions are the two
+formula-building rules for ∼ and ∨, ✱1·1 and ✱1·2–✱1·6, with the definitions written out and the
+definitional steps dropped; all six verifiers accepted proofs of its 193 unfolded statements from those
+assumptions, and rejected its altered control. Acceptance shows derivability and leaves step-for-step
+correspondence with pm.mm's proofs unchecked. That database is not byte-equal to this repository's
+`metamath/pm-unfolded.mm` (their header comments differ, and their proofs are encoded differently), but
+outside comments and proofs the two have the same statements, with the same labels in the same order, and
+the same eight assumptions; the six verifiers accepted this repository's file too. For each of the 193
+theorems, the list `axiom_audit.py` makes of the statements its proof rests on agreed with metamath.exe's,
+with metamath-knife's on the `ax-` part and with this repository's index on the `|-` assertions. That
+README notes that five of the six verifiers were fetched from their default branches rather than pinned
+versions. As with the runs above, none of this checks that the statements are PM's printed text.
 
 `tests/test_pm_mm.py` runs `--check` (all four outputs up to date, byte for byte) and `--check` with a
 tampered `pm-unfolded.mm` and a `PM_MM_INDEX.md` with other line endings (each must fail); the statement
