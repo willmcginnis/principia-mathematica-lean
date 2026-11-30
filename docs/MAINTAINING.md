@@ -117,9 +117,10 @@ changes what a script writes fails that script's `--check` (`progress.py`, `road
 
 - **(a)** For a release other than the newest, a stored commit edited by hand to another commit that also
   qualifies for the same release (one of the same day, under the same heading) is not detected. The stored
-  commits of those releases are trusted once written; review of each change to data/progress_history.json
-  is the guard. (The newest release's commit must be the last commit that qualifies and descends from it, which
-  `progress.py --update` moves it to and the independent check in `tests/test_progress_record.py` requires.)
+  commits of those releases are trusted once written; review of each change to data/progress_history.json is
+  the guard. (If a later qualifying commit on the first-parent line descends from the newest release's stored
+  commit, `progress.py --update` advances to the last such commit; the independent check in
+  `tests/test_progress_record.py` reports an error if the stored commit could still advance by this rule.)
 - **(b)** A correction of a release's date, made in a commit dated on a later UTC day than the new date, can
   leave `progress.py` and the independent check in `tests/test_progress_record.py` disagreeing about that
   release's commit. Make a date correction on or before the corrected date's UTC day, or expect to adjust
@@ -128,14 +129,15 @@ changes what a script writes fails that script's `--check` (`progress.py`, `road
   version of the history that HEAD reaches says the release was measured and no commit of the new line
   qualifies for it: `--check` then reports that measurement lost, at every later update. Restore the
   original ancestry instead, and land by a merge commit or a fast-forward.
-- **(d)** After a heading is given to a different release by the two corrections above (each in its own
-  commit, with its entry, `--update` and record commit), `progress.py` keeps each release's commit, but the
-  independent check in `tests/test_progress_record.py` fails whenever the commit kept for the release that
-  gave its heading up was itself made under that heading: the check reads it as made under the other
-  release's heading. That is so for a release that is not the newest, whose commit is kept;
-  `test_a_heading_given_to_another_release_takes_two_commits` pins it. (For the newest release, `--update`
-  moves the commit to one made under the corrected heading, and the check then passes.) No way is supported
-  yet of recording the failing case so that the independent check passes.
+- **(d)** After one release gives its heading to another by the two corrections above, the independent check
+  in `tests/test_progress_record.py` fails if the stored commit for the release that gave up the heading was
+  made under that heading: the check now reads the heading as belonging to the other release.
+  `test_a_heading_given_to_another_release_takes_two_commits` shows this for an older release whose stored
+  commit still bears the reused heading. For the newest release, the heading reuse causes no such failure if
+  `--update` has advanced its stored commit to one made under the corrected heading; that requires a
+  qualifying first-parent commit under the corrected heading that descends from the stored commit and is dated
+  on or before the corrected release date in UTC. No way is supported yet of recording the failing case so
+  that the independent check passes.
 
 ## A major milestone
 
