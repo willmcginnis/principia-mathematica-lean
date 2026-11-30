@@ -93,7 +93,7 @@
       {
         "anchor": "#checking-work-for-the-principia-formalization",
         "summary": "The plan for checking this repository's derivations underneath Lean: independent Lean kernels, Metamath and Rocq checkers, ZFC, and Lean's own kernel verified for the fragment the project uses.",
-        "kept_here": "As of 2026-11-29 this repository has no Metamath export; one is being built on an unmerged branch (directly from the Lean derivations of ✱1–✱5; the rows below that build pm.mm from a finite core are the plan as it stood when the work moved), and checking it with Metamath verifiers is tracked on the other board.",
+        "kept_here": "This repository holds a Metamath export of the derivations of ✱1–✱5 (metamath/pm.mm, with metamath/pm-unfolded.mm; docs/PM_MM.md), built directly from the Lean proof terms, not from a finite core (the rows below that build pm.mm from a finite core are the plan as it stood when the work moved), and checked in CI by three Metamath verifiers at pinned commits; checking it with six verifiers is tracked on the other board.",
         "other_tasks_anchor": "#other-checking-work",
         "done_here": [
           {

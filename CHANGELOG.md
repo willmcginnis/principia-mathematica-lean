@@ -11,6 +11,17 @@ changes no figure and no claim. The latest version and its date are also in [CIT
 
 ## 1.0.0 — 2026-11-30
 
+- **pm.mm: ✱1–✱5 in Metamath, exported from the Lean derivations** (metamath/pm.mm,
+  metamath/pm-unfolded.mm, scripts/pm_mm/, data/pm_mm_index.json, docs/PM_MM.md, docs/PM_MM_INDEX.md,
+  tests/test_pm_mm.py): 193 theorems, 193 of the 195 of the first subject of
+  proof-checking-across-foundations, each written mechanically from the Lean proof term of the theorem of
+  the same name, on PM's own primitive propositions, rule and definitions and no set.mm;
+  metamath/pm-unfolded.mm has the same theorems and proofs with every definition unfolded, on ✱1·1–✱1·6
+  in ∼ and ∨ alone. Lean checks each `$p` with its `$e`, and the `ax-` and `df-` statements, against the
+  Lean declarations, token for token. CI fetches three Metamath verifiers (metamath.exe, checkmm,
+  mmverify.py) at pinned commits and requires each to accept both databases and to reject a copy of each
+  with one step of a proof altered. docs/ROADMAP.md's section on the work tracked elsewhere now says that
+  this export exists; checking it with six verifiers is tracked on the other board.
 - **Corrected A12.** In readings A, C and L, `Rep.distrib` proves ✱10·12 for every p given `Rep` and a
   variable of every type. Whether those hypotheses are necessary remains open. (The entry of 2026-10-12
   said that it does so "only given" them.)

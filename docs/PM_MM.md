@@ -5,8 +5,9 @@ Vol. I, 1910): PM's own primitive propositions, rule and definitions, and no `se
 theorems is written mechanically from the Lean proof term of the theorem of the same name, so a Metamath
 verifier, a program that shares nothing with Lean, checks the same derivations again. This repository's
 roadmap planned, as its item mm-1, a pm.mm for ✱1–✱5 built from the finite propositional core; this export
-is built directly from the Lean proof terms instead, and the roadmap's entry is updated when this branch
-lands. Its subject is the first subject of `proof-checking-across-foundations` (§ "Status").
+is built directly from the Lean proof terms instead. That item is now planned and tracked on the board of
+`proof-checking-across-foundations`, and kept in docs/ROADMAP.md as it stood when it moved; that page's
+section "Tracked elsewhere" says that this export exists. Its subject is the first subject of `proof-checking-across-foundations` (§ "Status").
 `metamath/pm-unfolded.mm`, written by the same exporter in the same run, has the same theorems
 and proofs with every definition unfolded (§ "What the verifiers show"). The generated index is
 [PM_MM_INDEX.md](PM_MM_INDEX.md) (and `data/pm_mm_index.json`).
