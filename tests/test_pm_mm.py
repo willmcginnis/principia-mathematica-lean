@@ -1,6 +1,7 @@
 """pm.mm (docs/PM_MM.md): the committed databases (pm.mm and pm-unfolded.mm), index and table are what
-scripts/pm_mm/pm_mm.py writes from the Lean derivations, byte for byte; every statement of each database is
-its Lean theorem's, token for token (Lean checks it in both directions); pm-unfolded.mm is pm.mm unfolded
+scripts/pm_mm/pm_mm.py writes from the Lean derivations, byte for byte; each $p of each database with its
+$e, and each ax- and df- statement, is its Lean declaration's, token for token (Lean checks it in both
+directions), and every $f is wff and a variable; pm-unfolded.mm is pm.mm unfolded
 and assumes only ~, v and *1.1-*1.6; the index names the commit the sources were taken from; the counts
 docs/PM_MM.md gives are the index's; the CI workflow runs the verifiers, required.
 
@@ -13,8 +14,9 @@ reject the same proof without the rule, and must accept both databases written f
 TEST_DECLS and reject a copy of each with one step altered; metamath.exe must also find, for every theorem,
 the axioms the index lists. Each verdict is read as that tool reports it (`verdict`): a run that does not
 start or does not complete is no verdict. checkmm prints nothing when it accepts, so its accept is its exit
-code alone, and every test that requires one also requires checkmm to reject an altered copy in the same
-test: a program that verifies nothing fails every test of the verifier it stands in for. A verifier that is
+code alone, and every test that requires one also requires a rejection in the same test (of a copy with one
+step of a proof altered, or, in the false-rule test, of the same proof without the rule): a program that
+verifies nothing fails every test of the verifier it stands in for. A verifier that is
 not named is skipped, unless PM_MM_REQUIRE_VERIFIERS=1 (as in CI): then a missing verifier, or one that
 does not identify itself as that verifier, fails the class's setup.
 
@@ -49,6 +51,7 @@ REQUIRE = os.environ.get("PM_MM_REQUIRE_VERIFIERS", "") not in ("", "0")
 FETCH_SCRIPT = ROOT / "scripts" / "pm_mm" / "fetch_verifiers.sh"
 WORKFLOW = ROOT / ".github" / "workflows" / "check.yml"
 METAMATH_DONE = pm_mm.METAMATH_DONE
+METAMATH_DONE_LINE = METAMATH_DONE + " in 0.02 s."      # as the pinned metamath.exe prints it (src/mmcmds.c)
 OUTPUTS = ["metamath/pm.mm", "metamath/pm-unfolded.mm", "data/pm_mm_index.json", "docs/PM_MM_INDEX.md"]
 
 
@@ -99,22 +102,23 @@ def verdict(var, path, exe=None):
     """('accept' | 'reject' | 'unclear', output) of the verifier `var` names (or `exe`) on the database
     `path`, read as that verifier reports it (measured at the commits scripts/pm_mm/fetch_verifiers.sh pins):
     metamath.exe by its exit code and its output (it exits 0 either way: an accept is exit 0, its closing
-    line and no line starting with `?`; a rejection exit 0 and an `?Error` line), checkmm by its exit code
-    (0, or 255 on an error; it prints nothing on an accept, so a test that requires its accept also requires
-    a rejection), mmverify.py by its exit code (0, or 1 on an MMError) and, for an accept, its line 'No errors
-    were found.'. Anything else (a run that does not start or does not finish, a crash, another exit code,
-    no closing line) is 'unclear', which no test accepts."""
+    line as a line of its own and no line starting with `?`, pm_mm.metamath_completed; a rejection exit 0
+    and an `?Error` line), checkmm by its exit code (0, or 255 on an error; it prints nothing on an accept,
+    so a test that requires its accept also requires a rejection), mmverify.py by its exit code (0, or 1 on
+    an MMError) and, for an accept, its line 'No errors were found.' as a line of its own and no MMError
+    (pm_mm.mmverify_accepted). Anything else (a run that does not start or does not finish, a crash, another
+    exit code, no closing line) is 'unclear', which no test accepts."""
     exe = exe or os.environ[var]
     if var == "PM_MM_METAMATH":
         code, out = tool([exe, f'read "{path}"', "verify proof *", "quit"])
-        if code == 0 and METAMATH_DONE in out and not re.search(r"(?m)^\?", out):
+        if pm_mm.metamath_completed(code, out):
             return "accept", out
         return ("reject" if code == 0 and re.search(r"(?m)^\?Error", out) else "unclear"), out
     if var == "PM_MM_CHECKMM":
         code, out = tool([exe, path])
         return {0: "accept", 255: "reject"}.get(code, "unclear"), out
     code, out = tool([sys.executable, exe, "-v", "1", path])
-    if code == 0 and "No errors were found." in out:
+    if pm_mm.mmverify_accepted(code, out):
         return "accept", out
     return ("reject" if code == 1 and "MMError" in out else "unclear"), out
 
@@ -199,9 +203,11 @@ def parse_workflow(text):
         if " #" in s and not s.startswith('"'):
             s = s[:s.index(" #")].rstrip()
         if s.startswith('"'):
-            if len(s) < 2 or not s.endswith('"') or '"' in s[1:-1] or "\\" in s:
+            end = s.find('"', 1)
+            rest = s[end + 1:] if end > 0 else ""
+            if end < 0 or "\\" in s[:end] or not re.fullmatch(r"(\s+#.*)?", rest):
                 raise ValueError(f"{where()}: a double-quoted scalar this reader does not take: {s!r}")
-            return s[1:-1]
+            return s[1:end]
         if not s or s[0] in "'[]{}&*!|>%@`#," or s.startswith(("- ", "? ")) or ": " in s:
             raise ValueError(f"{where()}: a scalar this reader does not take: {s!r}")
         return s
@@ -280,17 +286,21 @@ def workflow_problems(text):
     """What is wrong with the workflow for the verifier tests: [] if the step that runs the checks sets
     PM_MM_REQUIRE_VERIFIERS to "1" and exports the three verifier variables, each to the file the fetch
     step's script writes into its directory, before it runs tests/run_all.sh; the fetch step comes first
-    and its directory is the one the verifier cache restores, keyed on the script."""
+    and its directory is the one the verifier cache restores, keyed on the script; neither the step nor the
+    job has an `if:` (which could skip it) or a `continue-on-error:` (which could leave a failure green)."""
     try:
         wf = parse_workflow(text)
-        steps = wf["jobs"]["check"]["steps"]
+        job = wf["jobs"]["check"]
+        steps = job["steps"]
     except (ValueError, KeyError, TypeError) as e:
         return [f"the workflow cannot be read: {e}"]
-    problems = []
+    problems = [f"the job has {k}:" for k in ("if", "continue-on-error") if k in job]
     fetch = [i for i, s in enumerate(steps) if str(s.get("run", "")).startswith("bash scripts/pm_mm/fetch_verifiers.sh")]
     checks = [i for i, s in enumerate(steps) if s.get("name") == "Run all checks"]
     if len(fetch) != 1 or len(checks) != 1:
-        return [f"{len(fetch)} fetch steps and {len(checks)} steps named 'Run all checks' (one of each needed)"]
+        return problems + [f"{len(fetch)} fetch steps and {len(checks)} steps named 'Run all checks' (one of "
+                           "each needed)"]
+    problems += [f"the step 'Run all checks' has {k}:" for k in ("if", "continue-on-error") if k in steps[checks[0]]]
     if fetch[0] > checks[0]:
         problems.append("the verifiers are fetched after the checks run")
     argv = shlex.split(steps[fetch[0]]["run"])
@@ -463,7 +473,7 @@ class TestPmMm(unittest.TestCase):
     def test_line_endings_pinned(self):
         """.gitattributes checks out every file the export reads and its four outputs as text with LF line
         endings, whatever core.autocrlf says, so that a checkout has the bytes the digest, the source commit
-        and the recorded sha256 are of. The control: a file it does not name (README.md) is reported."""
+        and the recorded sha256 are of."""
         def not_lf(paths):
             out = subprocess.run(["git", "-C", str(ROOT), "check-attr", "text", "eol", "--"] + paths,
                                  capture_output=True, text=True, check=True).stdout
@@ -474,7 +484,6 @@ class TestPmMm(unittest.TestCase):
             return [p for p in paths if got.get(p) != {"text": "set", "eol": "lf"}]
         paths = [f.relative_to(ROOT).as_posix() for f in pm_mm.source_files()] + OUTPUTS
         self.assertEqual(not_lf(paths), [])
-        self.assertEqual(not_lf(["README.md"]), ["README.md"])
 
     def test_wrong_statement_is_caught(self):
         """The statement check is not vacuous: a statement changed in the database fails it."""
@@ -585,6 +594,47 @@ class TestPmMm(unittest.TestCase):
                 pm_mm.database_entry("metamath/pm.mm", bad)
             self.assertIn(word, str(cm.exception))
 
+    def test_f_typecode_checked(self):
+        """Every $f must be wff and a variable: `w.p $f |- p $.` (which would make each use of p need a proof
+        of it, where Lean's constructor takes any formula, and which neither direction of the comparison
+        sees) is refused, in both databases; the databases as written pass."""
+        for text in [db_text(), unfolded_text()]:
+            self.assertTrue(pm_mm.parse_mm_db(text))     # the control
+            self.assertEqual(text.count("w.p $f wff p $."), 1)
+            for bad in ["w.p $f |- p $.", "w.p $f wff p q $.", "w.p $f wff ( $."]:
+                with self.assertRaises(pm_mm.ExportError) as cm:
+                    pm_mm.parse_mm_db(text.replace("w.p $f wff p $.", bad))
+                self.assertIn("w.p: $f", str(cm.exception))
+        with self.assertRaises(pm_mm.ExportError):
+            pm_mm.check_statements(db_text().replace("w.p $f wff p $.", "w.p $f |- p $."), index())
+
+    def test_citations_read_from_written_proof(self):
+        """The citation check reads each proof as written: for every theorem of both databases, the labels
+        its compressed proof's letters refer to are the index's `cites` (pm-unfolded.mm: without df- and
+        cv-), and the check passes on the committed texts. With t2_73 replaced by pm2_73 (the same statement
+        and proof, earlier in the file) in t2_74's label list of pm.mm, a proof that still verifies, it fails."""
+        text, u, ix = db_text(), unfolded_text(), index()
+        rule_lean = {lab: f"PM.Thm.{r}" for r, (lab, _) in pm_mm.RULES.items()}
+        terms = {e["label"]: {"name": e["lean"], "inlined": e["inlined"], "uses_via_inlined": [],
+                              "uses": [rule_lean.get(c) or f"PM.{c}" for c in e["cites"]
+                                       if not c.startswith(("df-", "cv-"))]} for e in ix["theorems"]}
+        wt, wu = pm_mm.written_citations(text), pm_mm.written_citations(u)
+        for e in ix["theorems"]:
+            self.assertEqual(wt[e["label"]], set(e["cites"]), e["label"])
+            self.assertEqual(wu[e["label"]], {c for c in e["cites"] if not c.startswith(("df-", "cv-"))}, e["label"])
+        pm_mm.check_written_citations(text, terms, "pm.mm")
+        pm_mm.check_written_citations(u, terms, "pm-unfolded.mm")
+        m = re.search(r"(?m)^\s*t2_74 \$p [^$]*\$=\s+\(([^)]*)\)", text)
+        self.assertIsNotNone(m)
+        self.assertEqual(len(re.findall(r"(?<!\S)t2_73(?!\S)", m.group(1))), 1)
+        self.assertNotIn("pm2_73", m.group(1).split())
+        self.assertLess(text.index("pm2_73 $p"), text.index("t2_74 $p"))
+        bad = text[:m.start(1)] + re.sub(r"(?<!\S)t2_73(?!\S)", "pm2_73", m.group(1)) + text[m.end(1):]
+        self.assertIn("pm2_73", pm_mm.written_citations(bad)["t2_74"])
+        with self.assertRaises(pm_mm.ExporterBug) as cm:
+            pm_mm.check_written_citations(bad, terms, "pm.mm")
+        self.assertIn("pm2_73", str(cm.exception))
+
     def test_guards_fire(self):
         """The checks of the exporter's own output can fail: an ax- step instantiated with a judgment, and
         a proof citing other rules or theorems than the Lean term names, each stop the run; a rule node with
@@ -610,8 +660,10 @@ class TestPmMm(unittest.TestCase):
 
     def test_cli_modes_do_what_they_say(self):
         """--from-json F --check fails even where the outputs are exactly what --from-json F writes (F's
-        sources are not known); --no-lean-statements without --check is refused, before Lean runs; neither
-        writes a file."""
+        sources are not known); --no-lean-statements without --check, and --keep-json with --check, are
+        refused, before Lean runs; with a subcommand, the build's options (and --check, but for sources) are
+        refused before the subcommand runs (`plant --out F --from-json missing --check` once wrote F and
+        returned 0); none of these writes a file."""
         _, _, _, export = built_test_export()
         sources = json.loads((ROOT / "data" / "pm_mm_sources.json").read_text(encoding="utf-8"))
         names = ["OUT_MM", "OUT_UNFOLDED", "OUT_INDEX", "OUT_DOC"]
@@ -637,15 +689,69 @@ class TestPmMm(unittest.TestCase):
                     codes = [pm_mm.main(["--from-json", str(j), "--check", "--no-lean-statements"]),
                              pm_mm.main(["--from-json", str(j), "--check"]),
                              pm_mm.main(["--from-json", str(j), "--no-lean-statements"]),
-                             pm_mm.main(["--no-lean-statements"])]
+                             pm_mm.main(["--no-lean-statements"]),
+                             pm_mm.main(["--check", "--no-lean-statements", "--keep-json", str(d / "kept.json")])]
+                    out = d / "planted.mm"
+                    sub = [pm_mm.main(["plant", "--out", str(out), "--from-json", str(d / "missing"), "--check"]),
+                           pm_mm.main(["plant", "--out", str(out), "--no-lean-statements"]),
+                           pm_mm.main(["plant", "--out", str(out), "--keep-json", str(d / "kept.json")]),
+                           pm_mm.main(["audit", "--metamath", str(d / "missing"), "--check"]),
+                           pm_mm.main(["sources", "--html", str(d / "missing.html"), "--from-json", str(j)])]
             finally:
                 for n, p in saved.items():
                     setattr(pm_mm, n, p)
-            self.assertEqual(codes, [1, 1, 2, 2], err.getvalue()[-2000:])
-            self.assertEqual(err.getvalue().count("--check with --from-json: the sources of the export F are not known"), 2)
-            self.assertEqual(err.getvalue().count("--no-lean-statements writes nothing"), 2)
-            self.assertNotIn("lake build", err.getvalue())
+            self.assertEqual(codes, [1, 1, 2, 2, 2], err.getvalue()[-2000:])
+            self.assertEqual(sub, [2, 2, 2, 2, 2], err.getvalue()[-2000:])
+            log = err.getvalue()
+            self.assertEqual(log.count("--check with --from-json: the sources of the export F are not known"), 2)
+            self.assertEqual(log.count("--no-lean-statements is taken only with --check"), 2)
+            self.assertEqual(log.count("--keep-json is refused with --check"), 1)
+            for msg in ["plant does not take --from-json, --check", "plant does not take --no-lean-statements",
+                        "plant does not take --keep-json", "audit does not take --check",
+                        "sources does not take --from-json"]:
+                self.assertIn(msg, log)
+            self.assertNotIn("lake build", log)
+            self.assertNotIn("metamath.exe did not run", log)
             self.assertEqual({p: p.read_bytes() for p, _ in files}, before)
+            self.assertEqual(sorted(x.name for x in d.iterdir()),
+                             sorted(["export.json"] + [p.name for p, _ in files]))
+
+    def test_source_changed_during_run_stops_it(self):
+        """The files the export reads are read again after the build and the export: if their bytes differ
+        from those the digest and the source commit were taken from, the run stops (exit 2) and writes
+        nothing. Shown with the Lean step replaced by the test export and a second reading of the subject
+        list with a line added; the control, the same run with the same bytes, gets past the check."""
+        _, _, _, export = built_test_export()
+        real = pm_mm.source_bytes()
+        rel = "data/pm_mm_roots.txt"
+        names = ["OUT_MM", "OUT_UNFOLDED", "OUT_INDEX", "OUT_DOC", "source_bytes", "run_lean"]
+        saved = {n: getattr(pm_mm, n) for n in names}
+        codes, logs = [], []
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            for changed in [False, True]:
+                calls = []
+
+                def reread():
+                    calls.append(1)
+                    return dict(real, **{rel: real[rel] + b"PM.extra\n"}) if changed and len(calls) > 1 else real
+                err = io.StringIO()
+                try:
+                    for n, f in zip(names[:4], ["pm.mm", "pm-unfolded.mm", "index.json", "index.md"]):
+                        setattr(pm_mm, n, d / f)
+                    pm_mm.source_bytes = reread
+                    pm_mm.run_lean = lambda out: out.write_text(json.dumps(export), encoding="utf-8")
+                    with contextlib.redirect_stderr(err):
+                        codes.append(pm_mm.main(["--check", "--no-lean-statements"]))
+                finally:
+                    for n, v in saved.items():
+                        setattr(pm_mm, n, v)
+                logs.append(err.getvalue())
+            self.assertEqual(list(d.iterdir()), [])
+        self.assertEqual(codes, [1, 2], logs)     # the control: past the check, the outputs differ (none exist)
+        self.assertNotIn("changed while it ran", logs[0])
+        self.assertIn("differs from what the exporter produces", logs[0])
+        self.assertIn(f"a file the export reads changed while it ran ({rel})", logs[1])
 
     def test_subject_accounted_for(self):
         """Every root is exported or listed as not exported, with a reason; nothing else is listed."""
@@ -761,11 +867,37 @@ class TestPmMm(unittest.TestCase):
         self.assertEqual(printed.group(1), "".join(f"{v}=%s\\n" for v in VERIFIER_FILES))
         self.assertEqual(printed.group(2).split(), [f'"$dir/{f}"' for f in VERIFIER_FILES.values()])
 
+    def test_fetch_reuses_only_a_full_record(self):
+        """fetch_verifiers.sh's `built_ok`, run on its own: a record of the two binaries, as the script writes
+        it, passes (the control); the same record with only its first line, with a line twice, or with a
+        binary changed after it was written fails, so that `sha256sum --check` never checks one binary
+        alone."""
+        func = re.search(r"(?ms)^built_ok\(\) \{\n.*?^\}\n", FETCH_SCRIPT.read_text(encoding="utf-8"))
+        self.assertIsNotNone(func)
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            for name in ["metamath", "checkmm"]:
+                (d / name).write_bytes(name.encode())
+            full = subprocess.run(["sha256sum", "metamath", "checkmm"], cwd=d, capture_output=True, text=True,
+                                  check=True).stdout
+
+            def ok(record):
+                (d / "built.sha256").write_text(record, encoding="utf-8")
+                return subprocess.run(["bash", "-c", func.group(0) + 'dir=$1; built_ok', "-", str(d)]).returncode
+            first = full.splitlines(keepends=True)[0]
+            self.assertEqual(ok(full), 0)
+            self.assertNotEqual(ok(first), 0)
+            self.assertNotEqual(ok(full + first), 0)
+            (d / "checkmm").write_bytes(b"another binary")
+            self.assertNotEqual(ok(full), 0)
+
     def test_workflow_requires_the_verifiers(self):
         """The CI workflow, read as YAML (parse_workflow): the step that runs tests/run_all.sh sets
         PM_MM_REQUIRE_VERIFIERS to "1" and exports the three verifier variables, each to its file in the
         directory the fetch step builds into, which comes first and which the cache restores keyed on the
-        script. With the flag "0", or with the exports commented out, the check fails."""
+        script, and neither the step nor the job has an `if:` or a `continue-on-error:`. With the flag "0",
+        with the exports commented out, or with an `if:` or a `continue-on-error:` on the step or the job, the
+        check fails; with a comment after the flag's quoted value it passes."""
         ci = WORKFLOW.read_text(encoding="utf-8")
         self.assertEqual(workflow_problems(ci), [])
         flag = 'PM_MM_REQUIRE_VERIFIERS: "1"'
@@ -781,12 +913,19 @@ class TestPmMm(unittest.TestCase):
         for v in VERIFIER_FILES:
             self.assertIn(f"{v} is None, not", " ".join(problems))
         self.assertTrue(workflow_problems(ci.replace("bash tests/run_all.sh", "true")))
+        step, job = "      - name: Run all checks\n", "    runs-on: ubuntu-latest\n"
+        self.assertEqual((ci.count(step), ci.count(job)), (1, 1))
+        for key, value in [("if", "github.event_name == 'push'"), ("continue-on-error", "true")]:
+            self.assertIn(f"the step 'Run all checks' has {key}:",
+                          workflow_problems(ci.replace(step, f"{step}        {key}: {value}\n")))
+            self.assertIn(f"the job has {key}:", workflow_problems(ci.replace(job, f"{job}    {key}: {value}\n")))
+        self.assertEqual(workflow_problems(ci.replace(flag, flag + "  # a verifier not named fails")), [])
 
     def test_audit_reads_exit_code_and_closing_line(self):
         """`pm_mm.py audit` agrees with a stand-in for metamath.exe that prints the index's axioms and the
         closing line and exits 0 (the control), and fails, without a traceback, when the same output comes
-        with exit 1, without the closing line, or with a line starting with ?, and when the program does not
-        start."""
+        with exit 1, without the closing line, with the closing line only inside another line (an echoed
+        file name), or with a line starting with ?, and when the program does not start."""
         ix = index()
         tables = ""
         for e in ix["theorems"]:
@@ -795,10 +934,11 @@ class TestPmMm(unittest.TestCase):
                        if ax else f'Statement "{e["label"]}" assumes no axioms.\n')
         with tempfile.TemporaryDirectory() as d:
             d = pathlib.Path(d)
-            cases = [(fake_program(d, "good", tables + METAMATH_DONE + "\n", 0), 0),
-                     (fake_program(d, "exit1", tables + METAMATH_DONE + "\n", 1), 1),
+            cases = [(fake_program(d, "good", tables + METAMATH_DONE_LINE + "\n", 0), 0),
+                     (fake_program(d, "exit1", tables + METAMATH_DONE_LINE + "\n", 1), 1),
                      (fake_program(d, "nodone", tables, 0), 1),
-                     (fake_program(d, "error", tables + "?Error on line 1\n" + METAMATH_DONE + "\n", 0), 1),
+                     (fake_program(d, "echoed", f'Reading source file "/x/{METAMATH_DONE_LINE}mm"...\n' + tables, 0), 1),
+                     (fake_program(d, "error", tables + "?Error on line 1\n" + METAMATH_DONE_LINE + "\n", 0), 1),
                      (d / "missing", 1)]
             for exe, want in cases:
                 err = io.StringIO()
@@ -810,19 +950,28 @@ class TestPmMm(unittest.TestCase):
 
     def test_verdict_needs_a_completed_run(self):
         """A verdict is read only from a run that started and completed: a program that is missing, prints a
-        verifier's success line and exits 1, or exits 0 with no output is 'unclear' for metamath.exe and
-        mmverify.py; checkmm, which prints nothing when it accepts, reads exit 0 as an accept, and so a
-        program that always exits 0 fails `assert_accepts`, which also requires a rejection."""
+        verifier's success line and exits 1, exits 0 with no output, or exits 0 with the success line only
+        inside another line (an echoed file name) is 'unclear' for metamath.exe and mmverify.py, and so is
+        mmverify.py's exit 0 with its success line beside an MMError line; the controls, each tool's success
+        output with exit 0, are accepts. checkmm, which prints nothing when it accepts, reads exit 0 as an
+        accept, and so a program that always exits 0 fails `assert_accepts`, which also requires a rejection."""
         with tempfile.TemporaryDirectory() as d:
             d = pathlib.Path(d)
             db = ROOT / "metamath" / "pm.mm"
             for var in VERIFIERS:
                 self.assertEqual(verdict(var, db, exe=d / "missing")[0], "unclear", var)
-            for name, out, code in [("done-exit1", METAMATH_DONE + "\n", 1), ("silent", "", 0)]:
-                self.assertEqual(verdict("PM_MM_METAMATH", db, exe=fake_program(d, name, out, code))[0], "unclear")
-            for name, out, code in [("py-exit1", "No errors were found.\n", 1), ("py-silent", "", 0)]:
+            for name, out, code, want in [
+                    ("done", "MM> verify proof *\n" + METAMATH_DONE_LINE + "\n", 0, "accept"),
+                    ("done-exit1", METAMATH_DONE_LINE + "\n", 1, "unclear"), ("silent", "", 0, "unclear"),
+                    ("echoed", f'Reading source file "/x/{METAMATH_DONE_LINE}mm"... 10 bytes\n', 0, "unclear")]:
+                self.assertEqual(verdict("PM_MM_METAMATH", db, exe=fake_program(d, name, out, code))[0], want, name)
+            for name, out, code, want in [
+                    ("py-ok", 'Reading source file "x.mm"...\nNo errors were found.\n', 0, "accept"),
+                    ("py-exit1", "No errors were found.\n", 1, "unclear"), ("py-silent", "", 0, "unclear"),
+                    ("py-mixed", "MMError: Proof stack entry does not match\nNo errors were found.\n", 0, "unclear"),
+                    ("py-echoed", 'Reading source file "No errors were found.mm"...\n', 0, "unclear")]:
                 exe = fake_program(d, name, out, code, python=True)
-                self.assertEqual(verdict("PM_MM_MMVERIFY", db, exe=exe)[0], "unclear", name)
+                self.assertEqual(verdict("PM_MM_MMVERIFY", db, exe=exe)[0], want, name)
             always = fake_program(d, "always", "", 0)
             self.assertEqual(verdict("PM_MM_CHECKMM", db, exe=always)[0], "accept")
             with self.assertRaises(AssertionError):

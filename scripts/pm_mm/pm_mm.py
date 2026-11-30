@@ -5,13 +5,16 @@
     scripts/pm_mm/pm_mm.py --check          the same in memory; exit 1 if a committed output differs
     scripts/pm_mm/pm_mm.py --from-json F    use an export already made (F = the exporter's JSON); the header
                                             then names no source digest and no source commit. With --check
-                                            it always fails (exit 1): F's sources are not known, so it
-                                            cannot show that the committed outputs are up to date
-    scripts/pm_mm/pm_mm.py --keep-json F    also write the exporter's JSON to F
+                                            it exits 1 before anything is built: F's sources are not known,
+                                            so it cannot show that the committed outputs are up to date
+    scripts/pm_mm/pm_mm.py --keep-json F    also write the exporter's JSON to F (refused with --check, exit
+                                            2: --check writes none of the outputs and no JSON)
     scripts/pm_mm/pm_mm.py --check --no-lean-statements
-                                            --check without the Lean check of the statements; it writes
-                                            nothing. Without --check, --no-lean-statements is refused
-                                            (exit 2): every output written has had its statements checked
+                                            --check without the Lean check of the statements. Without
+                                            --check, --no-lean-statements is refused (exit 2): every output
+                                            written has had its statements checked
+    --from-json, --keep-json and --no-lean-statements are refused (exit 2) with audit, plant and sources,
+    and --check with audit and plant, before anything is read or written.
     scripts/pm_mm/pm_mm.py audit --metamath BIN [--knife BIN] [--db FILE]
                                             per theorem, the axioms metamath.exe (and metamath-knife) find,
                                             against data/pm_mm_index.json; exit 1 on a disagreement
@@ -35,10 +38,14 @@ for each node, and adds the definitional steps where the kernel used a definitio
 silently: when the formula a node proves and the formula its use requires differ, they must be equal
 once the three definitions are unfolded, and the step between them is written out from the definitions.
 The exporter searches for nothing. A theorem with a node that does not fit is not exported (listed with
-the reason, as is every theorem citing it); a failed check of the exporter's own output (term_match,
-judgment_free, and the unfolding of a proof for pm-unfolded.mm) stops the run. Before anything is written,
-Lean checks every statement of both databases against the Lean declaration it names, in both directions
-(`check_statements`). Python standard library only.
+the reason, as is every theorem citing it); a failed check of the exporter's own output (term_match, on
+the proof tree and again on each proof as written in both databases, judgment_free, and the unfolding of a
+proof for pm-unfolded.mm) stops the run. Before anything is written, Lean checks each $p of both databases
+with its $e hypotheses, each ax- statement and pm.mm's df- statements against the Lean declaration each
+names, in both directions (`check_statements`). The syntax statements ($f, formula building, wdf) and the
+cv- statements have no Lean counterpart: they are fixed text of this file, each $a is classified in the
+index, every $f must be `wff <variable>` (`parse_mm_db`), and pm-unfolded.mm has none of them but wn, wo
+and the $f. If a file the export reads changes while it runs, the run stops. Python standard library only.
 """
 import argparse
 import datetime
@@ -51,7 +58,7 @@ import subprocess
 import sys
 import tempfile
 
-VERSION = "0.3.0"
+VERSION = "0.3.1"
 RELEASED = "2026-11-29"
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
@@ -69,8 +76,13 @@ MODULES = ["PM.Basic", "PM.Statements", "PM.Replay", "PM.Derived", "PM.Replay2",
 GUTENBERG_SHA256 = "080479efccf705a165c5c7699ea1c66d239c7d639db0a6c12e8a2087ebf44ec9"
 # metamath.exe's closing line after `verify proof *`. At the pinned commit it exits 0 whatever it finds and
 # prints this line even after an error in a proof, so a run is read as complete only with exit 0, this line,
-# and no line starting with `?` (`?Error`, `?Warning`, `?Sorry, couldn't open the file`).
+# and no line starting with `?` (`?Error`, `?Warning`, `?Sorry, couldn't open the file`). The line must be a
+# line of its own, as src/mmcmds.c prints it ("... verified in %1.2f s." or, without a clock, "...
+# verified."), not text inside another line (an echoed file name).
 METAMATH_DONE = "All proofs in the database were verified"
+METAMATH_DONE_LINE = re.compile(r"(?m)^All proofs in the database were verified(?: in \d+\.\d\d s)?\.$")
+# mmverify.py's line on an accept (with -v 1), likewise a line of its own.
+MMVERIFY_OK_LINE = re.compile(r"(?m)^No errors were found\.$")
 
 # ---------------------------------------------------------------------------------------------- logging
 LEVELS = {"debug": 10, "info": 20, "warn": 30, "error": 40}
@@ -454,6 +466,71 @@ def cited_labels(root, statements):
     return out
 
 
+def written_citations(text):
+    """{label: the $a and $p labels its proof, as written in the database `text`, refers to (syntax and $f
+    labels excluded)}: read back from the text, not from the proof tree. A compressed proof's letters number
+    the mandatory hypotheses first ($f of the variables of its $e and statement, in $v order, then its $e),
+    then the labels in its parentheses, then the saved steps; only labels its letters refer to count."""
+    toks = mm_tokens(text)
+    variables, hyps_stack, out, i = [], [[]], {}, 0
+    syntax = dict(SYNTAX)
+    while i < len(toks):
+        t = toks[i]
+        if t == "$v":
+            j = toks.index("$.", i)
+            variables += toks[i + 1:j]
+            i = j
+        elif t == "${":
+            hyps_stack.append([])
+        elif t == "$}":
+            hyps_stack.pop()
+        elif i + 1 < len(toks) and toks[i + 1] == "$e":
+            j = toks.index("$.", i)
+            hyps_stack[-1].append(toks[i + 2:j])
+            i = j
+        elif i + 1 < len(toks) and toks[i + 1] == "$p":
+            j = toks.index("$=", i)
+            k = toks.index("$.", j)
+            hyps = [h for frame in hyps_stack for h in frame]
+            used = {x for f in hyps + [toks[i + 2:j]] for x in f}
+            m = sum(1 for v in variables if v in used) + len(hyps)
+            if toks[j + 1] != "(" or ")" not in toks[j + 1:k]:
+                raise ExporterBug(f"{t}: its proof is not compressed")
+            r = toks.index(")", j)
+            labels, letters = toks[j + 2:r], "".join(toks[r + 1:k])
+            if not re.fullmatch(r"[A-Z]*", letters):
+                raise ExporterBug(f"{t}: its proof has letters outside A-Z")
+            refs, n = set(), 0
+            for ch in letters:
+                if ch == "Z":
+                    continue
+                if ch >= "U":
+                    n = n * 5 + ord(ch) - ord("U") + 1
+                    continue
+                n = n * 20 + ord(ch) - ord("A") + 1
+                if m < n <= m + len(labels):
+                    refs.add(labels[n - m - 1])
+                n = 0
+            out[t] = {x for x in refs if x not in syntax and not x.startswith("w.")}
+            i = k
+        i += 1
+    return out
+
+
+def check_written_citations(text, terms, name):
+    """term_match on each theorem's proof as written in the database `text` (written_citations), for each
+    exported theorem's Lean term in `terms` ({label: the exporter's JSON of the theorem}); ExporterBug if
+    one differs, or if a theorem is missing."""
+    written = written_citations(text)
+    for lab, t in terms.items():
+        if lab not in written:
+            raise ExporterBug(f"{name}: no proof of {lab}")
+        try:
+            term_match(t, written[lab])
+        except ExporterBug as e:
+            raise ExporterBug(f"{name}, as written: {e}") from None
+
+
 def label_of(lean):
     """The pm.mm label of a Lean theorem: its name without the `PM.` namespace."""
     if not lean.startswith("PM."):
@@ -711,7 +788,7 @@ def build(export, sources, digest, commit=(None, "not recorded (a test build)"),
     order = order[:4] + sorted(order[4:])
     b = Builder(order)
     labels_taken = set(b.frames) | {lab for lab, _ in SYNTAX} | {f"w.{v}" for v in order}
-    entries, blocks, failures, units = [], [], [], []
+    entries, blocks, failures, units, terms = [], [], [], [], {}
     for t in theorems:
         lean = t["name"]
         try:
@@ -737,6 +814,7 @@ def build(export, sources, digest, commit=(None, "not recorded (a test build)"),
             failures.append({"lean": lean, "reason": str(e), "root": lean in root_set})
             log("warn", f"not exported: {lean}: {e}")
             continue
+        terms[lab] = t
         labels_taken.add(lab)
         labels_taken.update(hyp_labels)
         b.frames[lab] = (vs, thm["hyps"], thm["concl"])
@@ -806,6 +884,9 @@ def build(export, sources, digest, commit=(None, "not recorded (a test build)"),
     }
     text = mm_text(base, blocks, order, index)
     utext = unfolded_text(base, units, order, index, set(b.frames))
+    # the same check as term_match above, on each proof as written, read back from the two texts
+    check_written_citations(text, terms, "pm.mm")
+    check_written_citations(utext, terms, "pm-unfolded.mm")
     index["databases"] = [database_entry("metamath/pm.mm", text), database_entry("metamath/pm-unfolded.mm", utext)]
     if unfolded is not None:
         unfolded.append(utext)
@@ -939,8 +1020,10 @@ def unfolded_text(base, units, order, index, frames):
          "   A verifier that accepts this database checks the theorems of this file only: that each",
          "   follows from the statements above alone. That each statement and $e here is the one of",
          "   pm.mm unfolded is checked by Lean when the two databases are generated: pm_mm.py has Lean",
-         "   check every statement and $e of both, token for token, against the Lean statement of the",
-         "   theorem of the same name (for this file, with ->, /\\, <-> unfolded by Lean's definitions).",
+         "   check each $p of both with its $e, and their ax- statements (and pm.mm's df-), token for",
+         "   token, against the Lean statement of the declaration of the same name (for this file, with",
+         "   ->, /\\, <-> unfolded by Lean's definitions). The syntax statements ($f, wn, wo) have no",
+         "   Lean counterpart; pm_mm.py requires every $f to be wff and a variable.",
          "   The two together are argument (A) of docs/PM_MM.md, for these theorems. $)"]
     out = ["\n".join(H), "", "$c ( ) -. \\/ wff |- $.", "$v " + " ".join(order) + " $."]
     out += [f"w.{v} $f wff {v} $." for v in order]
@@ -1092,9 +1175,11 @@ def mm_text(base, blocks, order, index):
     H.append("       same proofs with every formula unfolded and every judgment step dropped. A verifier that")
     H.append("       accepts that file checks only its own theorems, each from *1.1-*1.6 in -. and \\/; that")
     H.append("       each of its statements is the one below unfolded is checked by Lean when both databases")
-    H.append("       are generated: every statement and $e of both, token for token, against the Lean")
-    H.append("       statement of the theorem of the same name (for that file, with ->, /\\, <-> unfolded by")
-    H.append("       Lean's definitions F.imp, F.and, F.iff).")
+    H.append("       are generated: each $p of both with its $e, and their ax- and df- statements, token for")
+    H.append("       token, against the Lean statement of the declaration of the same name (for that file,")
+    H.append("       with ->, /\\, <-> unfolded by Lean's definitions F.imp, F.and, F.iff). The syntax")
+    H.append("       statements ($f, wn, wo, wi, wa, wb, wdf) and the cv- statements have no Lean")
+    H.append("       counterpart; pm_mm.py requires every $f to be wff and a variable.")
     H.append("   (B) For any proof, an argument no program checks: give a judgment the value true when its")
     H.append("       two sides unfold to the same formula; every $a is then truth-preserving under every")
     H.append("       valuation, so every $p is; a $p with no $e and no judgment is a tautology, which PM's")
@@ -1227,13 +1312,25 @@ def md_cell(s):
 # ---------------------------------------------------------------------------------------------- statements
 def parse_mm_db(text):
     """Every $p of a database (as pm.mm writes them), and its `ax-`/`df-` statements: label -> ($e formulas,
-    statement), token lists. A keyword the databases do not use ($d above all) is an error."""
+    statement), token lists. A keyword the databases do not use ($d above all) is an error, and so is a $f
+    that is not `wff` and a variable declared by $v: the Lean check gives each variable the type PM.F, which
+    is what such a $f says (a `$f |- p` would make every use of p need a proof)."""
     toks = mm_tokens(text)
     keywords_ok(toks, "the database", ExportError)
-    out, hyps_stack, i = {}, [[]], 0
+    out, hyps_stack, variables, i = {}, [[]], set(), 0
     while i < len(toks):
         t = toks[i]
-        if t == "${":
+        if t == "$v":
+            j = toks.index("$.", i)
+            variables.update(toks[i + 1:j])
+            i = j
+        elif i + 1 < len(toks) and toks[i + 1] == "$f":
+            j = toks.index("$.", i)
+            body = toks[i + 2:j]
+            if len(body) != 2 or body[0] != "wff" or body[1] not in variables:
+                raise ExportError(f"{t}: $f {' '.join(body)}; every $f must be wff and a variable")
+            i = j
+        elif t == "${":
             hyps_stack.append([])
         elif t == "$}":
             hyps_stack.pop()
@@ -1555,8 +1652,9 @@ def statement_check(db_text, index, base=None, prim=False):
 
 
 def check_statements(db_text, index, base=None, name="pm.mm", prim=False):
-    """Lean checks every statement of the database against its Lean declaration, in both directions
-    (statements_lean); ExportError if any fails. `prim`: the database is pm-unfolded.mm's kind, its
+    """Lean checks each $p of the database with its $e, each ax- statement and each df- statement against
+    its Lean declaration, in both directions (statements_lean; the syntax and cv- statements have none, and
+    parse_mm_db refuses a $f that is not wff and a variable); ExportError if any fails. `prim`: the database is pm-unfolded.mm's kind, its
     statements the Lean statements with ->, /\\, <-> unfolded."""
     base = BASE_LEAN if base is None else base
     r = statement_check(db_text, index, base, prim)
@@ -1574,6 +1672,18 @@ def check_statements(db_text, index, base=None, name="pm.mm", prim=False):
 
 
 # ---------------------------------------------------------------------------------------------- audit
+def metamath_completed(code, out):
+    """A metamath.exe run read as complete and error-free: exit 0, its closing line as a line of its own
+    (METAMATH_DONE_LINE), and no line starting with `?`."""
+    return code == 0 and bool(METAMATH_DONE_LINE.search(out)) and not re.search(r"(?m)^\?", out)
+
+
+def mmverify_accepted(code, out):
+    """An accept of mmverify.py (run with -v 1): exit 0, its line `No errors were found.` as a line of its
+    own, and no MMError anywhere in its output."""
+    return code == 0 and bool(MMVERIFY_OK_LINE.search(out)) and "MMError" not in out
+
+
 def audit(db, metamath, knife, index):
     """Compare the index's axioms with metamath.exe's trace_back (and metamath-knife's -X, ax- only)."""
     labels = [e["label"] for e in index["theorems"]]
@@ -1589,9 +1699,9 @@ def audit(db, metamath, knife, index):
         return 1
     out = p.stdout + p.stderr
     errors = re.findall(r"(?m)^\?.*$", out)
-    if p.returncode != 0 or METAMATH_DONE not in out or errors:
+    if not metamath_completed(p.returncode, out):
         log("error", f"metamath.exe did not complete the audit (rc {p.returncode}; closing line "
-                     f"{'printed' if METAMATH_DONE in out else 'missing'}; lines starting with ?: "
+                     f"{'printed' if METAMATH_DONE_LINE.search(out) else 'missing'}; lines starting with ?: "
                      f"{errors[:3] or 'none'}): {out[-500:]!r}")
         return 1
     found = {}
@@ -1719,7 +1829,7 @@ def main(argv):
     ap.add_argument("--from-json", help="use this export instead of running Lean")
     ap.add_argument("--keep-json", help="also write the exporter's JSON here")
     ap.add_argument("--no-lean-statements", action="store_true",
-                    help="with --check only: skip the Lean check of the statements (writes nothing)")
+                    help="with --check only: skip the Lean check of the statements")
     ap.add_argument("--label", help="plant: the theorem whose proof to alter (default t2_02)")
     ap.add_argument("--out", help="plant: where to write the altered copy")
     ap.add_argument("cmd", nargs="?", default="build", choices=["build", "audit", "sources", "plant"])
@@ -1728,6 +1838,14 @@ def main(argv):
     ap.add_argument("--db", default=str(OUT_MM))
     ap.add_argument("--html")
     a = ap.parse_args(argv)
+    if a.cmd != "build":
+        # the build's options, refused before anything is read or written (sources takes --check)
+        unused = [f for f, v in [("--from-json", a.from_json), ("--keep-json", a.keep_json),
+                                 ("--no-lean-statements", a.no_lean_statements),
+                                 ("--check", a.check and a.cmd != "sources")] if v]
+        if unused:
+            log("error", f"{a.cmd} does not take {', '.join(unused)}")
+            return 2
     try:
         if a.cmd == "audit":
             if not a.metamath:
@@ -1751,15 +1869,20 @@ def main(argv):
                          "show that the committed outputs are what the sources give (run --check without it)")
             return 1
         if a.no_lean_statements and not a.check:
-            log("error", "--no-lean-statements writes nothing (the headers say that Lean checked the "
-                         "statements); use it with --check, or leave it out")
+            log("error", "--no-lean-statements is taken only with --check (the headers say that Lean "
+                         "checked the statements); use it with --check, or leave it out")
             return 2
+        if a.check and a.keep_json:
+            log("error", "--keep-json is refused with --check, which writes none of the outputs and no JSON; "
+                         "use one or the other")
+            return 2
+        # read once, first: the digest and the commit are of the same bytes, and they are read again below
+        files = None if a.from_json else source_bytes()
         sources = json.loads(SOURCES_FILE.read_text(encoding="utf-8"))
         if a.from_json:
             digest, commit = from_json_provenance(a.from_json)
             export = json.loads(pathlib.Path(a.from_json).read_text(encoding="utf-8"))
         else:
-            files = source_bytes()       # read once: the digest and the commit are of the same bytes
             digest, commit = source_digest(files), source_commit(files)
             with tempfile.TemporaryDirectory() as d:
                 out = pathlib.Path(d) / "derivations.json"
@@ -1769,6 +1892,12 @@ def main(argv):
                     pathlib.Path(a.keep_json).write_bytes(out.read_bytes())
         unfolded = []
         text, index, md = build(export, sources, digest, commit, unfolded)
+        if files is not None and source_bytes() != files:
+            # the build, the Lean exporter and build() read these files again: the outputs would name the
+            # digest and commit of bytes the export may not have used
+            changed = sorted(r for r, b in source_bytes().items() if files.get(r) != b)
+            raise ExportError(f"a file the export reads changed while it ran ({', '.join(changed) or 'the list'}); "
+                              "nothing is written: run it again")
         if a.no_lean_statements:
             log("warn", "--no-lean-statements: the statements were not checked by Lean in this run")
         else:

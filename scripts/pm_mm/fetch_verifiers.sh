@@ -14,7 +14,8 @@
 #
 # Needs git, curl, gcc, g++ and sha256sum; no credentials. A DIR that already holds a build is reused only
 # if DIR/pins.txt names these pins, the two fetched files have their pinned sha256, and the two binaries have
-# the sha256 this script recorded when it built them (DIR/built.sha256); otherwise everything is fetched
+# the sha256 this script recorded when it built them (DIR/built.sha256, which must list exactly those
+# two); otherwise everything is fetched
 # again and built, metamath.exe from a clean checkout of the pinned commit (local edits and untracked files
 # removed). These checks find a cached binary that was changed or replaced after its build; they do not find
 # one replaced together with its record. The CI cache is keyed on this file.
@@ -45,8 +46,16 @@ sha_ok() { [[ $(sha256sum "$1" | cut -d' ' -f1) == "$2" ]]; }
 pins=$(declare -p METAMATH_EXE_REPO METAMATH_EXE_COMMIT CHECKMM_REPO CHECKMM_COMMIT CHECKMM_SHA256 \
   MMVERIFY_REPO MMVERIFY_COMMIT MMVERIFY_SHA256)
 
-# the sha256 of the two binaries, as recorded when this script built them
-built_ok() { [[ -f $dir/built.sha256 ]] && (cd "$dir" && sha256sum --check --status built.sha256); }
+# the sha256 of the two binaries, as recorded when this script built them: the record must list exactly
+# metamath and checkmm, in that order (as written below), before `sha256sum --check` is trusted, since it
+# checks only the files a record lists
+built_ok() {
+  local lines=() line
+  [[ -f $dir/built.sha256 ]] || return 1
+  while IFS= read -r line; do lines+=("$line"); done < "$dir/built.sha256"
+  (( ${#lines[@]} == 2 )) && [[ ${lines[0]} =~ ^[0-9a-f]{64}\ \ metamath$ && ${lines[1]} =~ ^[0-9a-f]{64}\ \ checkmm$ ]] &&
+    (cd "$dir" && sha256sum --check --status built.sha256)
+}
 
 if [[ -f $dir/pins.txt && $(<"$dir/pins.txt") == "$pins" && -x $dir/metamath && -x $dir/checkmm ]] &&
   sha_ok "$dir/src/checkmm.cpp" "$CHECKMM_SHA256" && sha_ok "$dir/mmverify.py" "$MMVERIFY_SHA256" && built_ok; then
