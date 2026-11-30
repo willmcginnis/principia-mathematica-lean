@@ -347,16 +347,16 @@ Following PM's lines line by line turned up these points. The errata themselves 
 
 ## Found in the text by comparison, not by a proof
 
-This repository does not formalize ✱35 or ✱81, so the points below were not found by a proof. They were
-found by comparing the Gutenberg transcription (#78050) with Linsky's list of changes made in the second
-edition (B. Linsky, *The Evolution of Principia Mathematica*, 2011, p. 28), and then reading each place in
-the 1910 print. How this was checked: on 2026-11-30 an AI model read each place on the page images of the
-Wikimedia Commons scan "Russell, Whitehead - Principia Mathematica, vol. I, 1910.djvu" (DjVu page = printed
-page + 22), and the corrections on the page image of the Vol II errata described at ✱23·81 above (DjVu page
-14 of the Vol II scan). The Vol I scan is of one copy, from the University of Michigan library (title page
-1910), in which a reader has written by hand (on p. 14, "states" is struck through); the readings below are
-of the print, not of the handwriting. The second edition's readings are as Linsky gives them: no copy of
-the second edition was consulted for these places.
+This repository does not formalize ✱35 or ✱81, so the points below were not found by a proof. They came out of
+comparing the Gutenberg transcription (#78050) with Linsky's list of changes made in the second edition (B.
+Linsky, *The Evolution of Principia Mathematica*, 2011, p. 28), and reading each place in the 1910 print. How
+this was checked: on 2026-11-30 an AI model read each place on the page images of the Wikimedia Commons scan
+"Russell, Whitehead - Principia Mathematica, vol. I, 1910.djvu" (DjVu page = printed page + 22), and the
+corrections on the page image of the Vol II errata described at ✱23·81 above (DjVu page 14 of the Vol II
+scan). The Vol I scan is of one copy, from the University of Michigan library (title page 1910), in which a
+reader has written by hand (on p. 14, "states" is struck through); the readings below are of the print, not of
+the handwriting. The second edition's readings are as Linsky gives them: no copy of the second edition was
+consulted for these places.
 
 - **✱35·89** (p. 289, DjVu page 311), the enunciation. The 1910 print has
   `⊢ : ∃ ! β . ⊃ . (α ↑ β) | (β ↑ γ) = (β ↑ γ) : ∼∃ ! β . ⊃ . (α ↑ β) | (β ↑ γ) = Λ̇`. The transcription
@@ -365,10 +365,11 @@ the second edition was consulted for these places.
   1st line, *for* "= β ↑ γ" *read* "= α ↑ γ." The corrected form is the one the Dem. proves: its line (1)
   ends `x(α ↑ γ)z`. `data/vol1.jsonl` takes the enunciation from the transcription, so it has `(α ↑ γ)`.
 - **✱35·89**, the last line of the Dem. The print has `∼(∃ ! β) . ⊃ : ∼[x {(α ↑ β) | (β ↑ γ)} z]`; the
-  transcription has `∼∃!β`, without the brackets. Neither the Errata page bound into Vol I (DjVu page 15)
-  nor the Vol II list has an entry for p. 289's Dem., and Linsky's list on p. 28 gives no change to this
-  line, so this is a difference of the transcription from the print. The enunciation on the same page prints
-  the same hypothesis without brackets, `∼∃ ! β`.
+  transcription has `∼∃!β`, without the brackets. Neither the Errata page bound into Vol I (DjVu page 15) nor
+  the Vol II list has an entry for p. 289's Dem. (Linsky, p. 24, reports one further erratum to Vol I, printed
+  in Vol III and not for this page; that list was not read here), and Linsky's list on p. 28 gives no change
+  to this line, so this is a difference of the transcription from the print. The enunciation on the same page
+  prints the same hypothesis without brackets, `∼∃ ! β`.
 - **✱81·23** (p. 522, DjVu page 544). The 1910 print has `ι'R⃗'y`, with an arrow over R, both in the
   enunciation (`… ⊃ . D'R − P⃗'y = D'R − ι'R⃗'y`) and in line (2) of the Dem. The Vol II list corrects both:
   p. 522, in ✱81·23, enunciation and 2nd line of *Dem.*, *for* "R⃗" *read* "R." The transcription applies

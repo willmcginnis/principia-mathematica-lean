@@ -120,11 +120,11 @@ changes no figure and no claim. The latest version and its date are also in [CIT
   first, is on the board that tracks it.
 - **Three places where the transcription differs from the 1910 print, found by comparison, not by a proof**
   (docs/FIDELITY.md): ✱35·89's enunciation, where the transcription applies Whitehead and Russell's own
-  correction from Vol II, `(α ↑ γ)` for the print's `(β ↑ γ)`; the brackets of `∼(∃ ! β)` in its Dem.,
-  which the transcription drops; and ✱81·23, where it applies the Vol II correction in the Dem. but not in
-  the enunciation. They were found by comparing the transcription with Linsky's list of the second
-  edition's changes (2011, p. 28), and checked on page images of the 1910 scan and of the Vol II errata. No
-  statement, proof or data file changes; `data/vol1.jsonl` takes both enunciations from the transcription.
+  correction from Vol II, `(α ↑ γ)` for the print's `(β ↑ γ)`; the brackets of `∼(∃ ! β)` in its Dem., which
+  the transcription drops; and ✱81·23, where it applies the Vol II correction in the Dem. but not in the
+  enunciation. They were found by comparing the transcription with Linsky's list of the second edition's
+  changes (2011, p. 28), and checked on page images of the 1910 scan and of the Vol II errata. No statement or
+  proof changes, and `data/vol1.jsonl` is unchanged: it takes both enunciations from the transcription.
 
 ## 2026-11-28
 
