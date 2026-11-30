@@ -27,7 +27,8 @@ for every theorem of pm.mm metamath.exe finds the axioms, definitions and scaffo
 the same acceptances and rejections for each of the six, and metamath-knife the `ax-` part of each
 theorem's axioms.
 
-The derivations are those of this branch's sources (public main e17bcd9), not of 6b95af9: the statements
+The derivations are those of this branch's sources (the branch base e17bcd9, whose Lean files this branch
+does not change), not of 6b95af9: the statements
 of all 193 are the same at both, and 20 proofs differ (commit 1b3c4e6 rewrote them to follow PM's lines):
 t2_08, t2_32, t2_38, t2_521, t2_56, t2_68, t3_27, t3_31, t4_1, t4_13, t4_21, t4_25, t4_3, t4_31, t4_33,
 t4_64, t4_8, t4_81, t5_25, t5_4 (measured 2026-11-29 by running the exporter on a `git archive` of
@@ -38,12 +39,16 @@ those runs).
 
 That a verifier accepts `metamath/pm.mm` shows that each of its 193 proofs follows from its
 21 assumed statements (its `$a`, read from the file into the index's table *The databases*). It does not
-show that those statements are PM's. They are of three kinds:
+show that those statements are PM's, and it does not show that a proof is the Lean derivation it was
+written from: a verifier accepts any valid proof of the same statement (that correspondence rests on the
+exporter and its check of the rules and theorems each proof cites, § "What is trusted"). The assumed
+statements are of three kinds:
 
 - 9 from PM: `ax-mp` ✱1·1, `ax-taut` ✱1·2, `ax-add` ✱1·3, `ax-perm` ✱1·4, `ax-assoc` ✱1·5, `ax-sum` ✱1·6,
   `df-imp` ✱1·01, `df-and` ✱3·01, `df-iff` ✱4·01. That they are PM's rests on reading them against the
-  transcription, which each one's comment quotes; Lean checks that they are `PM.Thm`'s constructors and
-  `F`'s definitions, up to unfolding (§ "What is trusted").
+  transcription, which each one's comment quotes; Lean checks that each `ax-` is, token for token, the
+  type of the constructor of `PM.Thm` it names, and each `df-` the body of the definition of `F` it names
+  (§ "What is trusted").
 - 5 formula-building: `wn`, `wo` (∼ and ∨) and `wi`, `wa`, `wb` (the defined signs ⊃, ., ≡).
 - 7 scaffolding statements not from PM: `wdf`, `cv-refl`, `cv-sym`, `cv-trans`, `cv-neg`, `cv-or`,
   `cv-mp`, through which the definitions are used.
@@ -57,25 +62,32 @@ For these 193 theorems that justification is checked by programs. `metamath/pm-u
 statements: `wn`, `wo`, and ✱1·1–✱1·6 with p ⊃ q written ∼p ∨ q (✱1·01); it has no defined sign, no
 judgment and no `df-` or `cv-` statement (`tests/test_pm_mm.py` checks this on the file's tokens). Its
 theorems are pm.mm's, with the same labels and in the same order. Each statement and hypothesis is pm.mm's
-with ⊃, ., ≡ unfolded by ✱1·01, ✱3·01, ✱4·01 (`prim` in `pm_mm.py`), and Lean checks each, as for pm.mm,
-against its Lean theorem. Each proof is pm.mm's, written by `pm_mm.py` from the same proof tree in the same
-run (`Unfolder`): the syntax steps of a defined sign become those of its unfolding, each definitional step
-(a `cv-mp` and the judgment it uses) is replaced by the proof of its premise, which has the same
-unfolding, and every other step is kept. The translation is trusted for nothing: an error in it can only
-make a verifier reject. The run stops if a proof cannot be unfolded this way; none of the 193 fails. The
-three verifiers of CI accept `pm-unfolded.mm` and reject a copy with one step of `t2_02`'s proof altered
-(`tests/test_pm_mm.py`), and so did all six in the runs of 2026-11-29. A verifier checks only the theorems of
-the file it reads; that they are pm.mm's, unfolded, is Lean's check above. This is argument (A) below,
-checked for each exported theorem. Argument (B), that
+with ⊃, ., ≡ unfolded by ✱1·01, ✱3·01, ✱4·01 (`prim` in `pm_mm.py`), and Lean checks each, token for token,
+against its Lean theorem's statement with ⊃, ., ≡ unfolded by Lean's definitions `F.imp`, `F.and`, `F.iff`.
+Each proof is written by `pm_mm.py` from pm.mm's, from the same proof tree in the same run (`Unfolder`): the
+syntax steps of a defined sign become those of its unfolding, each definitional step (a `cv-mp` and the
+judgment it uses) is replaced by the proof of its premise, which has the same unfolding, and every other
+step is kept. A verifier that accepts `pm-unfolded.mm` shows that each of its theorems, with its
+hypotheses, follows from its 8 statements; that each proof is the pm.mm proof with its definitional steps
+dropped rests on that translation, since a verifier accepts any valid proof of the statement. The run stops
+if a proof cannot be unfolded this way; none of the 193 fails. The three verifiers of CI accept
+`pm-unfolded.mm` and reject a copy with one step of `t2_02`'s proof altered (`tests/test_pm_mm.py`), and so
+did all six in the runs of 2026-11-29. A verifier checks only the theorems of the file it reads; that they
+are pm.mm's, unfolded, is Lean's check above. This is the conclusion of argument (A) below, checked for each
+exported theorem. Argument (B), that
 the scaffolding adds no theorem whatever the proof, remains an argument that no program checks; it rests on
 the Lean theorem `PM.complete`.
 
 Not every verifier reports a rejection by its exit code. At the commit CI pins, metamath.exe exits 0 on a
 database it rejects, and after an error in a proof it may still print its closing line, `All proofs in the
 database were verified` (it does on the planted copy of `pm-unfolded.mm`), so `tests/test_pm_mm.py` reads
-its verdict from its output: an accept is that line with no line beginning `?`, a rejection an `?Error`
-line. checkmm exits 255 and mmverify.py 1 on a rejection, and both 0 on an accept (where the tests also
-require mmverify.py's `No errors were found.`, printed with `-v 1`). With the versions of the runs of
+its verdict from its exit code and its output: an accept is exit 0 with that line and no line beginning
+`?`, a rejection exit 0 with an `?Error` line, and anything else, a run that does not start or does not
+finish included, is neither (the tests check this on stand-in programs). checkmm exits 255 and mmverify.py
+1 on a rejection, and both 0 on an accept (where the tests also require mmverify.py's
+`No errors were found.`, printed with `-v 1`). checkmm prints nothing when it accepts, so its accept is its
+exit code alone, and every test that requires one also requires checkmm to reject a copy with one step
+altered. With the versions of the runs of
 2026-11-29, smetamath and mmj2 also exited 0 on the planted copy of `pm-unfolded.mm` and on a small
 database with a wrong proof, reporting the error in their output, and metamath-knife exited 1 (measured
 that day). These exit codes are as measured for those versions (§ "Checking it"); another version may
@@ -90,7 +102,7 @@ python3 scripts/pm_mm/pm_mm.py --check    # the same in memory; exit 1 if a comm
 
 Both run `lake build` of the six modules the exporter imports (`PM.Basic`, `PM.Statements`, `PM.Replay`,
 `PM.Derived`, `PM.Replay2`, `PM.Complete`), then `lake env lean scripts/pm_mm/ExportDerivations.lean`,
-then check with Lean that every statement of both databases is its Lean theorem's
+then check with Lean that every statement of both databases is, token for token, its Lean theorem's
 (below). The subject is `data/pm_mm_roots.txt`. The headers of both databases carry a digest of every file
 the export reads (the six Lean files, `ExportDerivations.lean`, `pm_mm.py`, the subject list,
 `data/vol1.jsonl`, `data/pm_mm_sources.json`, `data/export_names.json`, `data/naming/pm_names.json`,
@@ -99,6 +111,12 @@ files, named only if none of them has changed since (otherwise the header says n
 are not among those files, so the commit that adds regenerated outputs leaves the source commit as it was
 and `--check` still passes there; after a change to a source file, commit it, then regenerate and commit
 the outputs. The index names the source commit and each database's sha256 (its table *The databases*).
+The digest is of each file's bytes as the export reads them, and the source commit is named only if those
+bytes are, for every file, the blob committed there; `.gitattributes` has git check these files and the
+four outputs out as text with LF line endings, whatever `core.autocrlf` says, and `--check` compares the
+outputs byte for byte. `--check` with `--from-json F` (an export already made) always fails, since the
+sources of F are not known; `--no-lean-statements`, which skips the Lean check of the statements, is taken
+only with `--check`, so that no output is written without that check.
 
 The source commit is read from git, so `--check` needs a git checkout whose history reaches it: an archive
 or a ZIP download has no history, and a shallow clone may stop before it; in each the header names another
@@ -122,9 +140,10 @@ Each `$a` statement's comment gives its PM number, page and wording as the repos
 them (`data/vol1.jsonl`; for the items PM states in words, `data/pm_mm_sources.json`, read from the same
 Gutenberg file by `pm_mm.py sources`), and the Lean declaration it is the same as (`PM.Thm.mp`,
 `PM.Thm.taut`, …, `PM.F.imp`, `PM.F.and`, `PM.F.iff` in `PM/Basic.lean`); Lean checks that the database
-states each `ax-` as that constructor's type, up to unfolding, and that the two sides of each `df-` are
-definitionally equal, and `pm_mm.py` that each `df-` has the defined sign over `p`, `q` on the left and not
-on the right (§ "What is trusted"). The
+states each `ax-` as that constructor's type, its hypotheses in order and its conclusion, token for token,
+and each `df-` with the defined sign over the definition's parameters `p`, `q` on the left and the
+definition's body, token for token, on the right (and that the two sides are equal by `rfl`)
+(§ "What is trusted"). The
 `cv-` and syntax statements are checked by no one but `--check` (they are fixed text of `pm_mm.py`). PM's names (Taut,
 Add, …) are from its own list of propositions referred to by names (`data/naming/pm_names.json`); ✱1·1 and
 the definitions have none. ✱1·4 is the 1910 print's `q ∨ p`; the transcription's `p ∨ p` is a one-letter
@@ -168,9 +187,11 @@ replaced by ✱1·01, ✱3·01, ✱4·01). Now unfold every formula of the proof
 `cv-mp` step joins a formula to itself, each `ax-` step is an instance of ✱1·2–✱1·6 or ✱1·1 in ∼ and ∨,
 each `$e` is its unfolded hypothesis, and each cited theorem is, by induction over the database, a
 derivation from its unfolded hypotheses. So each exported theorem, with its hypotheses, is derivable in
-PM's system (✱1·1–✱1·6 and substitution, in ∼ and ∨ only), unfolded. `metamath/pm-unfolded.mm` is that
-derivation, written out for each exported theorem; the verifiers that accept it check (A) for these
-theorems without relying on the argument.
+PM's system (✱1·1–✱1·6 and substitution, in ∼ and ∨ only), unfolded. `metamath/pm-unfolded.mm` writes out
+such a derivation for each exported theorem; the verifiers that accept it check the conclusion of (A) for
+these theorems, that each, unfolded and with its hypotheses, is derivable in PM's system, without relying
+on the argument. That each of its proofs is the derivation the argument describes, the pm.mm proof with its
+judgment steps dropped, rests on the exporter.
 
 **(B) The scaffolding adds no theorem, whatever the proof.** This covers proofs other than the exported
 ones, in which a judgment may stand for a variable of an `ax-` schema. Unfold a formula everywhere, inside
@@ -188,8 +209,9 @@ p.isTaut = true) : Thm p`, for each formula) makes each instance a `Thm`, and n 
 instance of c from those of e₁ … eₙ. So PM's system derives every such `$p`, hypotheses and all.
 
 (A) is the reading that matters for "the same derivations": each proof, its definitional steps erased, is
-a derivation in PM's system taken step for step from the Lean term (not PM's own printed proof; how close
-the Lean terms follow PM's lines is the replay ledgers' business). (B) is the guarantee about the axiom
+a derivation in PM's system, written by the exporter step for step from the Lean term (that correspondence
+is the exporter's, § "What is trusted"; it is not PM's own printed proof, and how close the Lean terms
+follow PM's lines is the replay ledgers' business). (B) is the guarantee about the axiom
 system. Neither needs PM's consistency; (B) needs its completeness, which is proved in Lean.
 
 ## How a proof is exported
@@ -222,8 +244,9 @@ are saved once.
 
 ### What is trusted
 
-- **That each proof is valid: nothing.** Every step is re-checked by the Metamath verifiers; an error of the
-  exporter can only make a verifier reject the database.
+- **That each proof is valid: nothing.** Every step is re-checked by the Metamath verifiers: an error of the
+  exporter that makes a proof invalid makes them reject the database. An error that writes another valid
+  proof of the same statement is not one they can see (next item).
 - **That each proof is the Lean derivation: the exporter's code** (`ExportDerivations.lean` and
   `Builder.proof` in `pm_mm.py`), which writes one Metamath step per node of the term. A verifier would
   accept any valid proof. One check from outside the tree: for every theorem, the set of rules and theorems
@@ -231,19 +254,28 @@ are saved once.
   read separately by the Lean exporter; the index's `lean_term_match`), and the run stops otherwise. It
   compares sets: not how often each is used, in what order, with which formulas, or which derivation feeds
   which hypothesis.
-- **The statements: Lean, mechanically, up to unfolding.** `pm_mm.py` reads every `$p` and its `$e`
-  hypotheses back from the written database (`parse_mm_db`, `mm_to_lean`: these two small functions are
-  trusted), checks that the number of `$e` is the number of `Thm` binders, restates each as the type of its
-  Lean theorem (`example (p q : F) : Thm (F.imp q (F.imp p q)) := @PM.t2_02 p q`), and the same for the
-  base (`example (p q : F) : Thm (F.imp q (F.or p q)) := Thm.add p q`; `example (p q : F) : F.imp p q =
-  F.or (F.neg p) q := rfl`; before Lean, that each `df-` has the defined sign over `p`, `q` on the left and
-  not on the right, which `rfl` alone would not see), and has Lean check the file; a failure stops the run
-  (and `--check`).
-  `tests/test_pm_mm.py` plants a wrong statement and checks that this fails. Lean accepts a statement that
-  is its theorem's up to unfolding definitions, so the check does not confirm that a statement is written
-  with PM's defined signs where PM uses them: that comes from the exporter keeping `F.imp`, `F.and`,
-  `F.iff` as the Lean statement has them, and the Lean statements are generated from the transcription
-  (`PM/Statements.lean`, `scripts/gen_lean.py`; docs/FIDELITY.md).
+- **The statements: Lean, mechanically, token for token.** `pm_mm.py` reads every `$p` and its `$e`
+  hypotheses back from the written database (`parse_mm_db`, which refuses a `$d` statement and any keyword
+  the databases do not use, and `mm_to_lean`: these two small functions are trusted) and has Lean check
+  them in two directions; a failure of either stops the run (and `--check`). First, each is restated as the
+  type of an `example` whose proof is its Lean theorem applied to explicit arguments, one for each of its
+  binders in order, formulas and hypotheses
+  (`example («p» «q» : PM.F) : PM.Thm (PM.F.imp «q» (PM.F.imp «p» «q»)) := @PM.t2_02 «p» «q»`), and the
+  same for the base (`… := @PM.Thm.add «p» «q»`;
+  `example («p» «q» : PM.F) : PM.F.imp «p» «q» = PM.F.or (PM.F.neg «p») «q» := rfl`, after `pm_mm.py` has
+  checked that each `df-` has the defined sign over `p`, `q` on the left and not on the right). Lean accepts
+  such an example up to unfolding definitions. Second, Lean reads each declaration's own statement (a
+  theorem's or a constructor's type, a definition's body) and prints it in the database's notation, with ⊃,
+  ., ≡ as the Lean statement has them (for `pm-unfolded.mm`, unfolded by Lean's definitions), and `pm_mm.py`
+  requires the database's to be the same, token for token: the same hypotheses in the same order, the same
+  conclusion, the same variables. `tests/test_pm_mm.py` plants statements that must fail: a changed
+  statement, an `$e` dropped, `df-and` reversed and changed, `ax-add` changed, `ax-add` with an extra
+  hypothesis and `ax-mp` inferring p from p and p ⊃ p (each fails both directions); and a statement written
+  with ⊃ unfolded, `df-iff` with a right side equal to the definition's by `rfl` but not its body, and a
+  variable of `syl` renamed, each of which Lean's examples accept and the comparison rejects. So the check
+  confirms that each statement is written with PM's defined signs where the Lean statement has them; that
+  the Lean statements are PM's comes from the transcription (`PM/Statements.lean`, `scripts/gen_lean.py`;
+  docs/FIDELITY.md).
 - **The base**: that the `ax-` and `df-` statements are PM's (each comment quotes the transcription). For
   the scaffolding, nothing more for the exported theorems, whose unfolded derivations `pm-unfolded.mm`
   gives to the verifiers (argument (A), checked); argument (B) for any other proof.
@@ -253,9 +285,10 @@ are saved once.
 ## Checking it
 
 CI (`.github/workflows/check.yml`) runs `scripts/pm_mm/fetch_verifiers.sh`, which fetches and builds three
-Metamath verifiers, each at a pinned commit of its upstream repository, and then every check
-(`tests/run_all.sh`) with all three named and required, so that `tests/test_pm_mm.py` runs them and fails,
-rather than skips, if one is missing:
+Metamath verifiers, each at a pinned commit of its upstream repository, and then `tests/run_all.sh` with
+`SKIP_EXTERNAL=1` (every check of that script but the external checkers, which run before a release), with
+all three verifiers named and required, so that `tests/test_pm_mm.py` runs them and fails, rather than
+skips, if one is missing:
 
 | verifier | upstream repository | pinned commit | licence, as its project states it |
 |---|---|---|---|
@@ -265,9 +298,14 @@ rather than skips, if one is missing:
 
 Each pin was its repository's default-branch head on 2026-11-29. The pins, and the sha256 of the two
 single files fetched by URL (`checkmm.cpp`, `mmverify.py`), are in the script; `tests/test_pm_mm.py` reads
-them from it and fails unless this table names each repository and commit, and unless the workflow runs
-the script and the checks with the verifiers required. The script fetches them when it runs; none is
-copied into this repository. The same run by hand (the script prints the three settings):
+them from it and fails unless this table names each repository and commit, and unless the workflow, read
+as YAML, sets `PM_MM_REQUIRE_VERIFIERS` to `"1"` in the step that runs `tests/run_all.sh` and exports there
+the three settings the script prints for the directory it builds into. The script fetches them when it
+runs; none is copied into this repository. A directory that already holds a build is reused only if its
+pins, the sha256 of the two fetched files and the sha256 the script recorded for the two binaries it built
+all match; otherwise the script builds again, metamath.exe from a clean checkout of its pinned commit.
+These checks find a binary changed or replaced after its build, not one replaced together with its
+record. The same run by hand (the script prints the three settings):
 
 ```
 bash scripts/pm_mm/fetch_verifiers.sh .lake/pm_mm/verifiers
@@ -278,15 +316,21 @@ python3 -m unittest tests.test_pm_mm -v
 With the three named, `tests/test_pm_mm.py` has each verifier accept both databases and reject a copy of
 each with one step of `t2_02`'s proof altered; accept pm.mm with one false definitional rule added and a
 proof of ∼(p ∨ ∼p) from it, and reject that proof without the rule; and accept both databases written from
-the test's own theorems (below). Each verdict is read as that verifier reports it (§ "What the verifiers
-show"). It also has metamath.exe find, for every theorem of pm.mm, the axioms the index lists, as
-`show trace_back … /axioms` finds them:
+the test's own theorems (below) and reject a copy of each with one step altered. Each verdict is read as
+that verifier reports it (§ "What the verifiers show"). It also has metamath.exe find, for every theorem of
+pm.mm, the axioms the index lists, as `show trace_back … /axioms` finds them; the audit counts only a run
+that exits 0 and prints metamath.exe's closing line after `verify proof *`, with no line beginning `?`:
 
 ```
 python3 scripts/pm_mm/pm_mm.py audit --metamath "$PM_MM_METAMATH"
 ```
 
-A copy with one step of a proof altered, which every verifier must reject:
+A copy with one step of a proof altered, which every verifier must reject. The altered step is the first
+that cites the theorem's first mandatory hypothesis, which it replaces by the second: for `t2_02`, `wff q`
+where the proof has `wff p`. The stack keeps its shape and its typecodes, and the proof fails because an
+inference no longer fits: for the planted pm.mm, metamath.exe reports that the hypotheses of `cv-sym` cannot
+be unified, and for the planted `pm-unfolded.mm` that the result of the proof does not match its statement;
+mmverify.py reports the same two failures (measured with the pinned versions on 2026-11-29).
 
 ```
 python3 scripts/pm_mm/pm_mm.py plant --label t2_02 --out /tmp/pm-planted.mm
@@ -296,8 +340,11 @@ python3 scripts/pm_mm/pm_mm.py plant --db metamath/pm-unfolded.mm --label t2_02 
 **Six verifiers.** set.mm's own CI runs six verifiers: these three, metamath-knife
 (github.com/metamath/metamath-knife), smetamath (github.com/sorear/smetamath-rs, installed as the crate
 smetamath 3.0.0) and mmj2 (github.com/digama0/mmj2). On 2026-11-29 (the date of the runs' ids, which the
-harness writes) all six were run, with a harness of `proof-checking-across-foundations` that is not in
-that project's public repository (looked at: its commit `db37753`, 2026-11-29), on the databases of commit
+harness writes) all six were run, with a harness of `proof-checking-across-foundations`. That project's
+public repository (github.com/willmcginnis/proof-checking-across-foundations) has its Metamath harness in
+`metamath-harness/` at commit `ced13a34f2f887102850c85c8acba5906abeeb1a`: `build_verifiers.sh`,
+`run_verifiers.sh`, two fixtures and a README that calls the scripts alpha (looked at on 2026-11-29; whether
+those are, byte for byte, the scripts of these runs was not compared). The runs were on the databases of commit
 `0e9dd2c`, which have the theorems and proofs of those `pm_mm.py` 0.2.1 writes (they differ only in
 comments). All six accepted both databases, rejected the planted copy of each and accepted the false
 rule's proof, and `pm_mm.py audit --knife` found with metamath-knife, for every theorem, the `ax-`
@@ -309,15 +356,22 @@ above; checkmm.cpp and mmverify.py the files pinned above (the same sha256; mmve
 (0.3.9); smetamath 3.0.0; and mmj2's `mmj2.jar` as fetched from its default branch on 2026-10-15 (sha256
 `a2d0bb19372d6347c65abeaf5d14a5d6c859025bfc0c89259cecc5751fc86e8c`), run on Java 11.
 
-`tests/test_pm_mm.py` runs `--check` (all four outputs up to date) and `--check` with a tampered
-`pm-unfolded.mm` (it must fail), the planted wrong statement, an `$e` dropped, `df-and` reversed and
-changed and `ax-add` changed (each must fail the statement check), the two guards of the exporter's output
-and the two of the unfolding (each must stop the run), `pm-unfolded.mm` against pm.mm unfolded (its `$a`,
-its tokens, each statement and `$e`) and the index's account of both databases, the source commit (an
-ancestor of `HEAD` whose files have the index's source digest; a source file not in it gives none), the
-index's accounting of the subject and of the base against the transcription data, the exporter on
-theorems written for the test (a cast, an inlined `Pf.dist`, and a `sorry`, an axiom and a cast that
-unfolding cannot justify, which must be listed as not exported), the verifier pins against this page and
-the workflow, and, with the verifiers named, the verifier tests above. A verifier not named is skipped,
-unless `PM_MM_REQUIRE_VERIFIERS=1` (as in CI): then a verifier not named, or one that does not print its
-own banner or usage line, fails the tests' setup.
+`tests/test_pm_mm.py` runs `--check` (all four outputs up to date, byte for byte) and `--check` with a
+tampered `pm-unfolded.mm` and a `PM_MM_INDEX.md` with other line endings (each must fail); the statement
+check's plants above (each must fail it, in the direction named); a `$d` statement or another keyword (each
+must be refused); `--check` with `--from-json` and `--no-lean-statements` without `--check` (refused, and no
+file written); the two guards of the exporter's output, a rule step with a derivation too many, and the two
+guards of the unfolding (each must stop the run or the theorem); `pm-unfolded.mm` against pm.mm unfolded
+(its `$a`, its tokens, each statement and `$e`) and the index's account of both databases; the source
+commit (an ancestor of `HEAD` whose files have the index's source digest; a source file not in it, or one
+whose bytes differ from its blob in their line endings, gives none) and the line endings `.gitattributes`
+pins; the index's accounting of the subject and of the base against the transcription data; the exporter
+on theorems written for the test (a cast, an inlined `Pf.dist`, and a `sorry`, an axiom and a cast that
+unfolding cannot justify, which must be listed as not exported); the verifier pins against this page and
+the script; the workflow, read as YAML, against the settings it must have (and with `PM_MM_REQUIRE_VERIFIERS`
+`"0"`, or the exports commented out, it must fail); the audit and the verdicts on stand-in programs (a
+program that is missing, exits 1 after printing a verifier's success line, prints nothing, or prints an
+error line must give no accept); and, with the verifiers named, the verifier tests above. A verifier not
+named is skipped, unless `PM_MM_REQUIRE_VERIFIERS=1` (as in CI): then a verifier not named, or one that does
+not print its own banner or usage line, fails the tests' setup. The tests run `pm_mm.py` at INFO level
+whatever `PM_MM_LOG_LEVEL` is set to.

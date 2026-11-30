@@ -1,0 +1,23 @@
+# pm.mm (docs/PM_MM.md): every file the export reads (scripts/pm_mm/pm_mm.py, source_files) and its four
+# outputs are checked out as text with LF line endings, whatever core.autocrlf says. The export's source
+# digest is of the bytes it reads, its source commit is named only if those bytes are the committed blobs,
+# the index records each database's sha256, and --check compares the outputs byte for byte.
+PM/Basic.lean text eol=lf
+PM/Statements.lean text eol=lf
+PM/Replay.lean text eol=lf
+PM/Derived.lean text eol=lf
+PM/Replay2.lean text eol=lf
+PM/Complete.lean text eol=lf
+scripts/pm_mm/ExportDerivations.lean text eol=lf
+scripts/pm_mm/pm_mm.py text eol=lf
+data/pm_mm_roots.txt text eol=lf
+data/pm_mm_sources.json text eol=lf
+data/vol1.jsonl text eol=lf
+data/export_names.json text eol=lf
+data/naming/pm_names.json text eol=lf
+lean-toolchain text eol=lf
+lakefile.toml text eol=lf
+metamath/pm.mm text eol=lf
+metamath/pm-unfolded.mm text eol=lf
+data/pm_mm_index.json text eol=lf
+docs/PM_MM_INDEX.md text eol=lf

@@ -4,9 +4,14 @@
     scripts/pm_mm/pm_mm.py                  build: lake build, run the Lean exporter, write the outputs
     scripts/pm_mm/pm_mm.py --check          the same in memory; exit 1 if a committed output differs
     scripts/pm_mm/pm_mm.py --from-json F    use an export already made (F = the exporter's JSON); the header
-                                            then names no source digest and no source commit, so --check
-                                            with it always fails
+                                            then names no source digest and no source commit. With --check
+                                            it always fails (exit 1): F's sources are not known, so it
+                                            cannot show that the committed outputs are up to date
     scripts/pm_mm/pm_mm.py --keep-json F    also write the exporter's JSON to F
+    scripts/pm_mm/pm_mm.py --check --no-lean-statements
+                                            --check without the Lean check of the statements; it writes
+                                            nothing. Without --check, --no-lean-statements is refused
+                                            (exit 2): every output written has had its statements checked
     scripts/pm_mm/pm_mm.py audit --metamath BIN [--knife BIN] [--db FILE]
                                             per theorem, the axioms metamath.exe (and metamath-knife) find,
                                             against data/pm_mm_index.json; exit 1 on a disagreement
@@ -31,7 +36,9 @@ silently: when the formula a node proves and the formula its use requires differ
 once the three definitions are unfolded, and the step between them is written out from the definitions.
 The exporter searches for nothing. A theorem with a node that does not fit is not exported (listed with
 the reason, as is every theorem citing it); a failed check of the exporter's own output (term_match,
-judgment_free, and the unfolding of a proof for pm-unfolded.mm) stops the run. Python standard library only.
+judgment_free, and the unfolding of a proof for pm-unfolded.mm) stops the run. Before anything is written,
+Lean checks every statement of both databases against the Lean declaration it names, in both directions
+(`check_statements`). Python standard library only.
 """
 import argparse
 import datetime
@@ -44,7 +51,7 @@ import subprocess
 import sys
 import tempfile
 
-VERSION = "0.2.1"
+VERSION = "0.3.0"
 RELEASED = "2026-11-29"
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
@@ -60,6 +67,10 @@ OUT_DOC = ROOT / "docs" / "PM_MM_INDEX.md"
 # The Lean modules the exporter imports, in import order (their sources are hashed into the header).
 MODULES = ["PM.Basic", "PM.Statements", "PM.Replay", "PM.Derived", "PM.Replay2", "PM.Complete"]
 GUTENBERG_SHA256 = "080479efccf705a165c5c7699ea1c66d239c7d639db0a6c12e8a2087ebf44ec9"
+# metamath.exe's closing line after `verify proof *`. At the pinned commit it exits 0 whatever it finds and
+# prints this line even after an error in a proof, so a run is read as complete only with exit 0, this line,
+# and no line starting with `?` (`?Error`, `?Warning`, `?Sorry, couldn't open the file`).
+METAMATH_DONE = "All proofs in the database were verified"
 
 # ---------------------------------------------------------------------------------------------- logging
 LEVELS = {"debug": 10, "info": 20, "warn": 30, "error": 40}
@@ -230,7 +241,8 @@ PM_NAMES = ROOT / "data" / "naming" / "pm_names.json"
 SCAFFOLD_WHY = {
     "wn": "syntax: -. p is a wff. PM's counterpart is *1.7 (if p is an elementary proposition, ~p is one), "
           "a primitive proposition about which signs are propositions; Metamath states formation as syntax "
-          "axioms, and every statement and proof needs them",
+          "axioms, which a proof cites where it builds a formula with that sign (one that substitutes only "
+          "variables, as t2_07's does, cites none)",
     "wo": "syntax: ( p \\/ q ) is a wff. PM's counterpart is *1.71 (if p and q are elementary propositions, "
           "p v q is one); stated as a syntax axiom, as for wn",
     "wi": "syntax for the defined sign of *1.01, so that statements can be written as PM writes them; "
@@ -347,13 +359,13 @@ class Builder:
             sub = dict(zip(binders, fs))
             kids = [self.proof(d, thm, stats) for d in j["d"]]
             _, concl, hyps = self.apply(label, sub, [])
+            if len(kids) != len(hyps):      # before pairing them: zip would drop a surplus derivation
+                raise ExportError(f"{thm['lean']}: {label} with {len(kids)} derivations, {len(hyps)} needed")
             fitted = []
             for (n, have), want in zip(kids, hyps):
                 n2, k = self.fit(n, have, want, f"{thm['lean']}, {label}")
                 stats["df_steps"] += k
                 fitted.append(n2)
-            if len(fitted) != len(hyps):
-                raise ExportError(f"{thm['lean']}: {label} with {len(fitted)} derivations")
             stats["uses"].add(label)
             return self.apply(label, sub, fitted)[0], concl
         if "ref" in j:
@@ -574,26 +586,39 @@ def source_files():
     return files
 
 
-def source_digest():
+def source_bytes():
+    """The bytes of every file the export reads, as it reads them from the working tree: {path: bytes}.
+    The source digest is computed from these bytes, and the source commit is named only if they are, byte
+    for byte, that commit's blobs (no line-ending or other filter between them; .gitattributes keeps these
+    files at LF line endings in every checkout)."""
+    return {f.relative_to(ROOT).as_posix(): f.read_bytes() for f in source_files()}
+
+
+def source_digest(files=None):
+    files = source_bytes() if files is None else files
     h = hashlib.sha256()
-    for f in source_files():
-        h.update(f.relative_to(ROOT).as_posix().encode() + b"\0" + f.read_bytes() + b"\0")
+    for rel, data in files.items():
+        h.update(rel.encode() + b"\0" + data + b"\0")
     return h.hexdigest()
 
 
-def git(*args):
-    p = subprocess.run(["git", "-C", str(ROOT)] + list(args), capture_output=True, text=True)
+def git(*args, raw=False):
+    """git's output (stripped text, or the raw bytes with raw=True); ExportError if it fails."""
+    p = subprocess.run(["git", "-C", str(ROOT)] + list(args), capture_output=True)
     if p.returncode != 0:
-        raise ExportError(f"git {' '.join(args)} failed (rc {p.returncode}): {p.stderr.strip()[-300:]}")
-    return p.stdout.strip()
+        err = p.stderr.decode("utf-8", "replace").strip()[-300:]
+        raise ExportError(f"git {' '.join(args)} failed (rc {p.returncode}): {err}")
+    return p.stdout if raw else p.stdout.decode("utf-8").strip()
 
 
-def source_commit():
+def source_commit(files=None):
     """(commit, None) for the last commit that changed a file the export reads, when every one of those
-    files is, in the working tree, what it is at that commit; else (None, why). The outputs are not among
-    those files, so the commit that adds regenerated outputs leaves the answer unchanged; a change to a
-    source file is named only once it is committed (then regenerate and commit the outputs)."""
-    rels = [f.relative_to(ROOT).as_posix() for f in source_files()]
+    files is, in the working tree, byte for byte its blob at that commit (`files`: source_bytes()); else
+    (None, why). The outputs are not among those files, so the commit that adds regenerated outputs leaves
+    the answer unchanged; a change to a source file is named only once it is committed (then regenerate
+    and commit the outputs)."""
+    files = source_bytes() if files is None else files
+    rels = list(files)
     try:
         # rev-list, not log: its output does not depend on the user's git config (log.showSignature, ...)
         commit = git("rev-list", "-1", "HEAD", "--", *rels)
@@ -603,11 +628,13 @@ def source_commit():
         return None, "no commit contains the source files"
     for rel in rels:
         try:
-            committed = git("rev-parse", f"{commit}:{rel}")
+            # the blob as committed: cat-file applies no filter (no line-ending conversion)
+            committed = git("cat-file", "blob", f"{commit}:{rel}", raw=True)
         except ExportError:
             return None, f"{rel} is not in commit {commit[:12]}"
-        if git("hash-object", "--", rel) != committed:
-            return None, f"{rel} differs from commit {commit[:12]} (commit it, then regenerate)"
+        if files[rel] != committed:
+            return None, (f"{rel} is not byte for byte its blob at commit {commit[:12]} (commit it, then "
+                          "regenerate; or a checkout converted its line endings)")
     return commit, None
 
 
@@ -816,8 +843,9 @@ class Unfolder:
     steps of its unfolding (*1.01, *3.01, *4.01); a cv-mp step (from |- A and [ A =Df B ], |- B) becomes
     the proof of its first premise, after checking that A and B have the same unfolding; every other step
     is kept, with its arguments unfolded. A df-, cv- or wdf step anywhere else stops the run (ExporterBug):
-    the proof would then use a judgment some other way, and is not unfolded by dropping steps. The result
-    is checked by the verifiers, not trusted: a wrong step makes them reject pm-unfolded.mm."""
+    the proof would then use a judgment some other way, and is not unfolded by dropping steps. The verifiers
+    check that each result is a valid proof of its statement (an invalid step makes them reject
+    pm-unfolded.mm); that it is the pm.mm proof with its definitional steps dropped rests on this code."""
 
     def __init__(self, cited):
         self.cited = cited            # the labels a step may keep: ax- rules and exported theorems
@@ -902,16 +930,18 @@ def unfolded_text(base, units, order, index, frames):
          "   [ A =Df B ], no df- and no cv- statement.",
          "",
          "   Each statement and $e is pm.mm's with ->, /\\ and <-> replaced by *1.01, *3.01 and *4.01",
-         "   (( p <-> q ) is ( ( p -> q ) /\\ ( q -> p ) ), then unfolded). Each proof is pm.mm's, step",
-         "   for step: a syntax step of ->, /\\ or <-> is written as the steps of its unfolding, and each",
-         "   definitional step (a cv-mp and the judgment it uses) is replaced by the proof of its first",
-         "   premise, which has the same unfolding (pm_mm.py checks it); every other step is kept.",
+         "   (( p <-> q ) is ( ( p -> q ) /\\ ( q -> p ) ), then unfolded). Each proof is written by",
+         "   pm_mm.py from pm.mm's, step for step: a syntax step of ->, /\\ or <-> is written as the steps",
+         "   of its unfolding, and each definitional step (a cv-mp and the judgment it uses) is replaced by",
+         "   the proof of its first premise, which has the same unfolding (pm_mm.py checks it); every other",
+         "   step is kept. That correspondence rests on pm_mm.py; a verifier would accept any valid proof.",
          "",
          "   A verifier that accepts this database checks the theorems of this file only: that each",
          "   follows from the statements above alone. That each statement and $e here is the one of",
          "   pm.mm unfolded is checked by Lean when the two databases are generated: pm_mm.py has Lean",
-         "   check every statement and $e of both against its Lean theorem, up to unfolding. The two",
-         "   together are argument (A) of docs/PM_MM.md, for these theorems. $)"]
+         "   check every statement and $e of both, token for token, against the Lean statement of the",
+         "   theorem of the same name (for this file, with ->, /\\, <-> unfolded by Lean's definitions).",
+         "   The two together are argument (A) of docs/PM_MM.md, for these theorems. $)"]
     out = ["\n".join(H), "", "$c ( ) -. \\/ wff |- $.", "$v " + " ".join(order) + " $."]
     out += [f"w.{v} $f wff {v} $." for v in order]
     for lab, f in SYNTAX:
@@ -943,10 +973,26 @@ def mm_tokens(text):
     return re.sub(r"\$\((?:(?!\$\)).)*\$\)", " ", text, flags=re.S).split()
 
 
+# The Metamath keywords the two databases use, and the only ones read: no $d (this export needs no
+# disjoint-variable restriction, and a statement check that compares formulas would not see one), no $[ $].
+MM_KEYWORDS = {"$c", "$v", "$f", "$e", "$a", "$p", "$=", "$.", "${", "$}"}
+
+
+def keywords_ok(toks, where, exc):
+    """Raise `exc` if the tokens hold a keyword other than MM_KEYWORDS ($d above all)."""
+    for t in toks:
+        if t.startswith("$") and t not in MM_KEYWORDS:
+            if t == "$d":
+                raise exc(f"{where}: a $d statement. No statement of this export has a disjoint-variable "
+                          "restriction, and the statement check, which compares formulas, would not see one")
+            raise exc(f"{where}: the keyword {t}; only {' '.join(sorted(MM_KEYWORDS))} are read")
+
+
 def database_entry(rel, text):
     """What the index says of one database: its sha256, its theorems, and its $a statements by class,
     read from the written text."""
     toks = mm_tokens(text)
+    keywords_ok(toks, rel, ExporterBug)
     labels = [toks[i - 1] for i, t in enumerate(toks) if t == "$a"]
     classes = {"from_pm": [x for x in labels if x in PM_ITEMS],
                "formula_building": [x for x in labels if x in FORMULA_BUILDING],
@@ -1017,9 +1063,10 @@ def mm_text(base, blocks, order, index):
     H.append("")
     H.append("   What is asserted ($a), in three groups (each statement below says where it comes from):")
     H.append("   1. From PM's text: the primitive propositions *1.2-*1.6 (ax-taut, ax-add, ax-perm, ax-assoc,")
-    H.append("      ax-sum) and the rule *1.1 (ax-mp; with *1.11 for assertions with real variables), each as")
-    H.append("      PM prints it with the defined sign -> of *1.01; and the definitions *1.01, *3.01, *4.01")
-    H.append("      (df-imp, df-and, df-iff), each as one judgment [ definiendum =Df definiens ].")
+    H.append("      ax-sum), each as PM prints it with the defined sign -> of *1.01; the rule *1.1 (ax-mp; with")
+    H.append("      *1.11 for assertions with real variables), which PM states in words, as: from |- p and")
+    H.append("      |- ( p -> q ), |- q; and the definitions *1.01, *3.01, *4.01 (df-imp, df-and, df-iff),")
+    H.append("      each as one judgment [ definiendum =Df definiens ].")
     H.append("   2. Not from PM's text: formula building (wn, wo, wi, wa, wb) and Metamath scaffolding, the")
     H.append("      syntax of judgments (wdf), the definitional-identity rules (cv-refl, cv-sym, cv-trans,")
     H.append("      cv-neg, cv-or) and the rule that uses them (cv-mp). PM's 'Df' is a rule about the")
@@ -1036,13 +1083,18 @@ def mm_text(base, blocks, order, index):
     H.append("   docs/PM_MM.md covers proofs that would.")
     H.append("")
     H.append("   A verifier that accepts this database shows that each theorem follows from the $a statements")
-    H.append("   below, not that they are PM's. That the scaffolding adds nothing to *1.1-*1.6 rests on two")
-    H.append("   things (docs/PM_MM.md gives both in full):")
+    H.append("   below, not that they are PM's, and not that its proof is the Lean derivation (any valid")
+    H.append("   proof of the same statement would be accepted; that each proof is written step for step")
+    H.append("   from the Lean term rests on the exporter, pm_mm.py and ExportDerivations.lean, and on its")
+    H.append("   check that a proof cites the rules and theorems the Lean term names). That the scaffolding")
+    H.append("   adds nothing to *1.1-*1.6 rests on two things (docs/PM_MM.md gives both in full):")
     H.append("   (A) For the theorems below, through metamath/pm-unfolded.mm, written in the same run from the")
     H.append("       same proofs with every formula unfolded and every judgment step dropped. A verifier that")
     H.append("       accepts that file checks only its own theorems, each from *1.1-*1.6 in -. and \\/; that")
     H.append("       each of its statements is the one below unfolded is checked by Lean when both databases")
-    H.append("       are generated (each statement of both against its Lean theorem, up to unfolding).")
+    H.append("       are generated: every statement and $e of both, token for token, against the Lean")
+    H.append("       statement of the theorem of the same name (for that file, with ->, /\\, <-> unfolded by")
+    H.append("       Lean's definitions F.imp, F.and, F.iff).")
     H.append("   (B) For any proof, an argument no program checks: give a judgment the value true when its")
     H.append("       two sides unfold to the same formula; every $a is then truth-preserving under every")
     H.append("       valuation, so every $p is; a $p with no $e and no judgment is a tautology, which PM's")
@@ -1174,9 +1226,10 @@ def md_cell(s):
 
 # ---------------------------------------------------------------------------------------------- statements
 def parse_mm_db(text):
-    """Every $p of a database (as pm.mm writes them): label -> ($e formulas, statement), token lists."""
-    text = re.sub(r"\$\((?:(?!\$\)).)*\$\)", " ", text, flags=re.S)
-    toks = text.split()
+    """Every $p of a database (as pm.mm writes them), and its `ax-`/`df-` statements: label -> ($e formulas,
+    statement), token lists. A keyword the databases do not use ($d above all) is an error."""
+    toks = mm_tokens(text)
+    keywords_ok(toks, "the database", ExportError)
     out, hyps_stack, i = {}, [[]], 0
     while i < len(toks):
         t = toks[i]
@@ -1198,8 +1251,13 @@ def parse_mm_db(text):
     return out
 
 
+def lean_ident(tok):
+    """A Metamath variable as a Lean identifier: quoted, so that no variable can be a keyword of Lean."""
+    return f"«{tok}»"
+
+
 def mm_to_lean(tokens):
-    """Metamath formula tokens -> a Lean term over PM.F."""
+    """Metamath formula tokens -> a Lean term over PM.F (names in full, variables quoted)."""
     pos = 0
 
     def term():
@@ -1207,7 +1265,7 @@ def mm_to_lean(tokens):
         t = tokens[pos]
         pos += 1
         if t == "-.":
-            return f"(F.neg {term()})"
+            return f"(PM.F.neg {term()})"
         if t == "(":
             a = term()
             op = tokens[pos]
@@ -1216,10 +1274,10 @@ def mm_to_lean(tokens):
             if tokens[pos] != ")":
                 raise ExportError(f"unbalanced formula {' '.join(tokens)}")
             pos += 1
-            return {"\\/": f"(F.or {a} {b})", "->": f"(F.imp {a} {b})", "/\\": f"(F.and {a} {b})",
-                    "<->": f"(F.iff {a} {b})"}[op]
+            return {"\\/": f"(PM.F.or {a} {b})", "->": f"(PM.F.imp {a} {b})", "/\\": f"(PM.F.and {a} {b})",
+                    "<->": f"(PM.F.iff {a} {b})"}[op]
         if re.fullmatch(r"[A-Za-z][A-Za-z0-9_']*", t):
-            return t
+            return lean_ident(t)
         raise ExportError(f"unexpected token {t!r}")
     s = term()
     if pos != len(tokens):
@@ -1256,61 +1314,160 @@ def read_mm_formula(tokens):
     return f
 
 
-def statements_lean(db_text, index, base=None):
-    """A Lean file restating every $p of the database, read from the database itself, as the type of the
-    Lean theorem it names: Lean checks that each is the theorem's own statement (up to unfolding). `base`:
-    the base statements the database must have, of BASE_LEAN (default all; pm-unfolded.mm has the ax-)."""
+# The base statements the Lean check restates: label -> (the Lean declaration, its formula parameters in
+# order). An `ax-` is checked against the type of that constructor of PM.Thm, a `df-` against the body of
+# that definition of PM.F.
+BASE_LEAN = {lab: (lean, next((bs for rl, bs in RULES.values() if rl == lab), ["p", "q"]))
+             for lab, (_, lean) in PM_ITEMS.items()}
+BASE_LEAN_UNFOLDED = {k: v for k, v in BASE_LEAN.items() if k.startswith("ax-")}
+DF_SIGN = {"df-imp": "->", "df-and": "/\\", "df-iff": "<->"}
+# The connective tokens of a formula as Lean prints it below (everything else is a variable).
+SIGN_TOKENS = {"(", ")", "-.", "\\/", "->", "/\\", "<->"}
+
+# The other direction, read by Lean: the statement of each declaration a database names, from the
+# declaration itself. `toks` writes a formula as Metamath tokens: the constructors F.neg, F.or and the
+# definitions F.imp, F.and, F.iff as the signs -. \/ -> /\ <->, a variable as its name, and every other
+# definition (the statement definitions s2_02, ...) unfolded; with `prim`, F.imp, F.and, F.iff are unfolded
+# too, by their definitions. pm_mm.py compares what it prints with the database, token for token.
+LEAN_READER = r'''
+namespace PMMMStatementCheck
+open Lean Meta
+
+partial def toks (prim : Bool) (e : Expr) (fuel : Nat := 100000) : MetaM (Array String) := do
+  if fuel == 0 then throwError "the formula does not unfold"
+  let e := (← instantiateMVars e).consumeMData.headBeta
+  if let .fvar id := e then return #[(← id.getDecl).userName.toString]
+  if let .const n _ := e.getAppFn then
+    let as := e.getAppArgs
+    if n == ``PM.F.neg && as.size == 1 then return #["-."] ++ (← toks prim as[0]! (fuel - 1))
+    let sign? : Option String :=
+      if n == ``PM.F.or then some "\\/"
+      else if prim then none
+      else if n == ``PM.F.imp then some "->"
+      else if n == ``PM.F.and then some "/\\"
+      else if n == ``PM.F.iff then some "<->"
+      else none
+    if let some s := sign? then
+      if as.size == 2 then
+        return #["("] ++ (← toks prim as[0]! (fuel - 1)) ++ #[s] ++ (← toks prim as[1]! (fuel - 1)) ++ #[")"]
+  if let some e' ← unfoldDefinition? e then return ← toks prim e' (fuel - 1)
+  let e' ← whnfCore e
+  if e' != e then return ← toks prim e' (fuel - 1)
+  throwError "not a formula: {e}"
+
+def tokStr (prim : Bool) (e : Expr) : MetaM Json := do
+  return toJson (" ".intercalate (← toks prim e).toList)
+
+/-- A theorem's or constructor's statement: each binder in order (`F` and its name, or `Thm` and its
+    formula), and the formula of its conclusion `Thm _`. -/
+def stmt (prim : Bool) (n : Name) : MetaM Json := do
+  let info ← getConstInfo n
+  forallTelescope info.type fun xs body => do
+    let mut bs : Array Json := #[]
+    for x in xs do
+      let t ← inferType x
+      let nm := (← x.fvarId!.getDecl).userName.toString
+      if t.isConstOf ``PM.F then
+        bs := bs.push (Json.arr #[toJson "F", toJson nm])
+      else
+        let t ← whnf t
+        unless t.isAppOfArity ``PM.Thm 1 do throwError "the binder {nm} is neither F nor Thm _"
+        bs := bs.push (Json.arr #[toJson "Thm", ← tokStr prim t.appArg!])
+    let b ← whnf body
+    unless b.isAppOfArity ``PM.Thm 1 do throwError "the conclusion is not Thm _"
+    return Json.mkObj [("binders", Json.arr bs), ("concl", ← tokStr prim b.appArg!)]
+
+/-- A definition of `PM.F`: its parameters and its body (the body's own signs kept). -/
+def defn (n : Name) : MetaM Json := do
+  let .defnInfo v ← getConstInfo n | throwError "{n} is not a definition"
+  lambdaTelescope v.value fun xs body => do
+    let mut ps : Array Json := #[]
+    for x in xs do
+      unless (← inferType x).isConstOf ``PM.F do throwError "a parameter of {n} is not F"
+      ps := ps.push (toJson (← x.fvarId!.getDecl).userName.toString)
+    return Json.mkObj [("params", Json.arr ps), ("body", ← tokStr false body)]
+
+def report (prim : Bool) (items : List (String × String × Name)) : MetaM Unit := do
+  for (label, kind, n) in items do
+    let j ← try
+        pure (Json.mkObj [("label", toJson label), ("const", toJson n.toString),
+          ("read", ← if kind == "def" then defn n else stmt prim n)])
+      catch e => pure (Json.mkObj [("label", toJson label), ("const", toJson n.toString),
+          ("error", toJson (← e.toMessageData.toString))])
+    IO.println ("PMMM-STATEMENT " ++ j.compress)
+
+end PMMMStatementCheck
+'''
+
+
+def statements_lean(db_text, index, base=None, prim=False):
+    """The Lean file of the statement check of one database, read from the database itself, and what Lean
+    must print back. Two directions, each from the database's text:
+      * each $p, with its $e hypotheses in order, is the type of an `example` whose proof is the Lean
+        theorem of the same name applied to explicit arguments, one for each of its binders in order;
+        each `ax-` likewise with its constructor of PM.Thm; each `df-` an `example` that its two sides are
+        equal by `rfl`. Lean checks each up to unfolding definitions;
+      * Lean prints each declaration's own statement (`LEAN_READER`; with `prim`, ->, /\\, <-> unfolded by
+        Lean's definitions), which `compare_statements` checks against the database token for token:
+        the same hypotheses in the same order, the same conclusion, the same variables.
+    `base`: the base statements the database must have, of BASE_LEAN (default all; pm-unfolded.mm has the
+    ax-). Returns (text, where: line -> label, items: [(label, kind, Lean name)])."""
     base = BASE_LEAN if base is None else base
     db = parse_mm_db(db_text)
     lines = ["-- Generated by scripts/pm_mm/pm_mm.py (statements check); not part of the build.",
-             "import PM.Replay2", "import PM.Complete", "open PM", ""]
-    where = {}
+             "import Lean", "import PM.Replay2", "import PM.Complete",
+             "set_option autoImplicit false", "set_option relaxedAutoImplicit false", ""]
+    where, items = {}, []
     for e in index["theorems"]:
-        if e["label"] not in db:
-            raise ExportError(f"{e['label']} is in the index but not in the database")
-        hyps, concl = db[e["label"]]
-        nthm = sum(1 for kind, _ in e["lean_binders"] if kind == "Thm")
-        if len(hyps) != nthm:
-            raise ExportError(f"{e['label']}: {len(hyps)} $e in the database, {nthm} Thm binders in Lean")
+        lab = e["label"]
+        if lab not in db:
+            raise ExportError(f"{lab} is in the index but not in the database")
+        if e["lean"] != f"PM.{lab}":
+            raise ExportError(f"{lab}: the index names {e['lean']}, not PM.{lab}")
+        hyps, concl = db[lab]
+        thm_binders = [x for kind, x in e["lean_binders"] if kind == "Thm"]
+        if len(hyps) != len(thm_binders):
+            raise ExportError(f"{lab}: {len(hyps)} $e in the database, {len(thm_binders)} Thm binders in Lean")
+        if thm_binders != list(range(len(thm_binders))):
+            raise ExportError(f"{lab}: the index numbers its Thm binders {thm_binders}, not in order")
         bs, args = [], []
         for kind, x in e["lean_binders"]:
             if kind == "F":
-                bs.append(f"({x} : F)")
-                args.append(x)
-            else:
-                bs.append(f"(h{x} : Thm {mm_to_lean(hyps[x])})")
-                args.append(f"h{x}")
-        where[len(lines) + 1] = e["label"]
-        lines.append(f"example {' '.join(bs)} : Thm {mm_to_lean(concl)} := @{e['lean']} {' '.join(args)}")
+                bs.append(f"({lean_ident(x)} : PM.F)")
+                args.append(lean_ident(x))
+            else:     # a hypothesis: «$e0», ..., which no variable can be ($ is not in a variable's name)
+                bs.append(f"(«$e{x}» : PM.Thm {mm_to_lean(hyps[x])})")
+                args.append(f"«$e{x}»")
+        where[len(lines) + 1] = lab
+        lines.append(f"example {' '.join(bs)} : PM.Thm {mm_to_lean(concl)} := @PM.{lab} {' '.join(args)}")
+        items.append((lab, "thm", f"PM.{lab}"))
     if len(db) - len(base) != len(index["theorems"]):
         raise ExportError(f"the database has {len(db) - len(base)} $p and base statements other than "
                           f"{sorted(base)}, the index {len(index['theorems'])} theorems")
     lines.append("")
-    for label, (binders, term) in base.items():     # the base, as the database states it
+    for label, (lean, params) in base.items():     # the base, as the database states it
         if label not in db:
             raise ExportError(f"{label} is not in the database")
         hyps, concl = db[label]
+        ps = " ".join(lean_ident(v) for v in params)
         where[len(lines) + 1] = label
         if label.startswith("df-"):
             lhs, rhs = judgment_sides(concl)
-            sign = {"df-imp": "->", "df-and": "/\\", "df-iff": "<->"}[label]
-            if lhs != ["(", "p", sign, "q", ")"] or sign in rhs or hyps:
-                raise ExportError(f"{label}: not a definition of {sign} over p, q: {' '.join(concl)}")
-            lines.append(f"example {binders} : {mm_to_lean(lhs)} = {mm_to_lean(rhs)} := rfl")
+            sign = DF_SIGN[label]
+            if lhs != ["(", params[0], sign, params[1], ")"] or sign in rhs or hyps:
+                raise ExportError(f"{label}: not a definition of {sign} over {', '.join(params)}: "
+                                  f"{' '.join(concl)}")
+            lines.append(f"example ({ps} : PM.F) : {mm_to_lean(lhs)} = {mm_to_lean(rhs)} := rfl")
+            items.append((label, "def", lean))
         else:
-            hs = " ".join(f"(h{i} : Thm {mm_to_lean(h)})" for i, h in enumerate(hyps))
-            lines.append(f"example {binders} {hs} : Thm {mm_to_lean(concl)} := {term}")
-    return "\n".join(lines) + "\n", where
-
-
-# The base statements the Lean check restates, with the Lean term that proves each (ax-) or `rfl` (df-).
-BASE_LEAN = {
-    "ax-mp": ("(p q : F)", "Thm.mp h0 h1"), "ax-taut": ("(p : F)", "Thm.taut p"),
-    "ax-add": ("(p q : F)", "Thm.add p q"), "ax-perm": ("(p q : F)", "Thm.perm p q"),
-    "ax-assoc": ("(p q r : F)", "Thm.assoc p q r"), "ax-sum": ("(p q r : F)", "Thm.sum p q r"),
-    "df-imp": ("(p q : F)", None), "df-and": ("(p q : F)", None), "df-iff": ("(p q : F)", None),
-}
-BASE_LEAN_UNFOLDED = {k: v for k, v in BASE_LEAN.items() if k.startswith("ax-")}
+            hs = " ".join(f"(«$e{i}» : PM.Thm {mm_to_lean(h)})" for i, h in enumerate(hyps))
+            args = " ".join([lean_ident(v) for v in params] + [f"«$e{i}»" for i in range(len(hyps))])
+            lines.append(f"example ({ps} : PM.F) {hs} : PM.Thm {mm_to_lean(concl)} := @{lean} {args}")
+            items.append((label, "rule", lean))
+    lines.append(LEAN_READER)
+    listed = ", ".join(f'("{lab}", "{kind}", `{lean})' for lab, kind, lean in items)
+    lines.append(f"#eval PMMMStatementCheck.report {'true' if prim else 'false'} [{listed}]")
+    return "\n".join(lines) + "\n", where, items
 
 
 def judgment_sides(tokens):
@@ -1326,31 +1483,117 @@ def judgment_sides(tokens):
     raise ExportError(f"no =Df in {' '.join(tokens)}")
 
 
-def check_statements(db_text, index, base=None, name="pm.mm"):
-    base = BASE_LEAN if base is None else base
-    text, where = statements_lean(db_text, index, base)
+def lean_tokens(s):
+    """A formula as Lean printed it -> Metamath tokens (a variable through var_token, as the export names
+    it)."""
+    return [t if t in SIGN_TOKENS else var_token(t) for t in s.split()]
+
+
+def compare_statements(db, index, items, printed):
+    """{label: why} for each item whose statement in the database `db` (parse_mm_db) is not, token for
+    token, the one Lean printed for its declaration (`printed`: label -> the JSON of LEAN_READER)."""
+    binders = {e["label"]: e["lean_binders"] for e in index["theorems"]}
+    bad = {}
+    for label, kind, lean in items:
+        got = printed.get(label)
+        if got is None or got.get("const") != lean:
+            bad[label] = f"Lean printed no statement of {lean}"
+            continue
+        if "error" in got:
+            bad[label] = f"Lean cannot read {lean}: {got['error'][:300]}"
+            continue
+        hyps, concl = db[label]
+        r = got["read"]
+        try:
+            if kind == "def":
+                lhs, rhs = judgment_sides(concl)
+                params = [var_token(v) for v in r["params"]]
+                want_lhs = ["("] + params[:1] + [DF_SIGN[label]] + params[1:] + [")"]
+                if len(params) != 2 or lhs != want_lhs or rhs != lean_tokens(r["body"]) or hyps:
+                    bad[label] = (f"the database has [ {' '.join(lhs)} =Df {' '.join(rhs)} ], Lean's {lean} is "
+                                  f"{' '.join(want_lhs)} := {r['body']}")
+                continue
+            fs = [var_token(x) for k, x in r["binders"] if k == "F"]
+            hs = [lean_tokens(x) for k, x in r["binders"] if k == "Thm"]
+            want_fs = BASE_LEAN[label][1] if kind == "rule" else \
+                [x for k, x in binders[label] if k == "F"]
+            kinds = [k for k, _ in r["binders"]]
+            want_kinds = None if kind == "rule" else [k for k, _ in binders[label]]
+            why = []
+            if fs != want_fs or (want_kinds is not None and kinds != want_kinds):
+                why.append(f"binders {r['binders']} in Lean, {binders.get(label) or want_fs} in the index")
+            if hs != hyps:
+                why.append(f"$e {[' '.join(h) for h in hyps]} in the database, {[' '.join(h) for h in hs]} in Lean")
+            if lean_tokens(r["concl"]) != concl:
+                why.append(f"statement {' '.join(concl)} in the database, {r['concl']} in Lean")
+            if why:
+                bad[label] = "; ".join(why)
+        except ExportError as e:
+            bad[label] = f"cannot compare: {e}"
+    return bad
+
+
+def statement_check(db_text, index, base=None, prim=False):
+    """Run the statement check of one database; return {"lean": [labels whose example Lean rejects],
+    "statement": {label: why the database's statement is not Lean's}, "rc": Lean's exit code,
+    "output": Lean's output}. `check_statements` requires both empty and rc 0."""
+    text, where, items = statements_lean(db_text, index, base, prim)
     with tempfile.TemporaryDirectory() as d:
         f = pathlib.Path(d) / "PmMmStatements.lean"
         f.write_text(text, encoding="utf-8")
         p = subprocess.run(["lake", "env", "lean", str(f)], cwd=ROOT, capture_output=True, text=True)
     out = p.stdout + p.stderr
-    bad = sorted({where.get(int(m.group(1)), f"line {m.group(1)}")
-                  for m in re.finditer(r"PmMmStatements\.lean:(\d+):\d+: error", out)})
-    if p.returncode != 0 or bad:
-        raise ExportError(f"Lean rejects the statements of {bad or 'the file'} of {name} (rc {p.returncode}): "
-                          f"{out[-2000:]}")
+    rejected = sorted({where.get(int(m.group(1)), f"line {m.group(1)}")
+                       for m in re.finditer(r"PmMmStatements\.lean:(\d+):\d+: error", out)})
+    printed = {}
+    for line in out.splitlines():
+        if line.startswith("PMMM-STATEMENT "):
+            j = json.loads(line[len("PMMM-STATEMENT "):])
+            printed[j["label"]] = j
+    return {"lean": rejected, "statement": compare_statements(parse_mm_db(db_text), index, items, printed),
+            "rc": p.returncode, "output": out}
+
+
+def check_statements(db_text, index, base=None, name="pm.mm", prim=False):
+    """Lean checks every statement of the database against its Lean declaration, in both directions
+    (statements_lean); ExportError if any fails. `prim`: the database is pm-unfolded.mm's kind, its
+    statements the Lean statements with ->, /\\, <-> unfolded."""
+    base = BASE_LEAN if base is None else base
+    r = statement_check(db_text, index, base, prim)
+    if r["rc"] != 0 or r["lean"] or r["statement"]:
+        detail = "; ".join(f"{k}: {v}" for k, v in sorted(r["statement"].items()))
+        raise ExportError(f"the statement check of {name} fails (Lean rc {r['rc']}): Lean rejects the "
+                          f"statements of {r['lean'] or 'none'}; not Lean's statement, token for token: "
+                          f"{sorted(r['statement']) or 'none'}. {detail[:2000]} {r['output'][-2000:]}")
     n_ax, n_df = (sum(1 for lab in base if lab.startswith(k)) for k in ("ax-", "df-"))
     log("info", f"Lean accepts all {len(index['theorems'])} statements of {name} as the statements of "
                 f"their Lean theorems, its {n_ax} ax- statements as Thm's constructors" +
-                (f" and its {n_df} df- statements as F's definitions" if n_df else ""))
+                (f" and its {n_df} df- statements as F's definitions" if n_df else "") +
+                ", and each is, token for token, the statement Lean reads from its declaration" +
+                (" with ->, /\\, <-> unfolded" if prim else ""))
 
 
 # ---------------------------------------------------------------------------------------------- audit
 def audit(db, metamath, knife, index):
     """Compare the index's axioms with metamath.exe's trace_back (and metamath-knife's -X, ax- only)."""
     labels = [e["label"] for e in index["theorems"]]
-    cmds = [f'read "{db}"', "set width 9999"] + [f"show trace_back {l} /axioms" for l in labels] + ["quit"]
-    out = subprocess.run([metamath] + cmds, capture_output=True, text=True).stdout
+    # `verify proof *` last: its closing line (METAMATH_DONE) shows that metamath.exe read the database and
+    # ran every command before it; a run that does not start, stops early or exits non-zero is no audit.
+    cmds = ([f'read "{db}"', "set width 9999"] + [f"show trace_back {l} /axioms" for l in labels] +
+            ["verify proof *", "quit"])
+    try:
+        p = subprocess.run([metamath] + cmds, capture_output=True, text=True, stdin=subprocess.DEVNULL,
+                           timeout=1800)
+    except (OSError, subprocess.SubprocessError) as e:
+        log("error", f"metamath.exe did not run: {e}")
+        return 1
+    out = p.stdout + p.stderr
+    errors = re.findall(r"(?m)^\?.*$", out)
+    if p.returncode != 0 or METAMATH_DONE not in out or errors:
+        log("error", f"metamath.exe did not complete the audit (rc {p.returncode}; closing line "
+                     f"{'printed' if METAMATH_DONE in out else 'missing'}; lines starting with ?: "
+                     f"{errors[:3] or 'none'}): {out[-500:]!r}")
+        return 1
     found = {}
     for m in re.finditer(r'Statement "([^"]+)" assumes the following axioms \(\$a statements\):\n((?:  .*\n?)*)', out):
         found[m.group(1)] = {a for a in m.group(2).split() if not a.startswith("w") and a != "(None)"}
@@ -1440,8 +1683,9 @@ def read_sources(html_path):
 
 def sources_obj(quotes):
     return {
-        "what": "PM's words for the items of pm.mm whose data/vol1.jsonl statement is prose (the parser keeps "
-                "only formulas): *1.1, *1.11, *1.7, *1.71, and the paragraph on 'Df' after *1.01. Read by "
+        "what": "PM's words for the items of pm.mm that PM states in words: *1.1, *1.11, *1.7, *1.71, and the "
+                "paragraph on 'Df' after *1.01. data/vol1.jsonl does not hold these words: its parser keeps "
+                "only formulas (its statement of *1.1 is p). Read by "
                 "`scripts/pm_mm/pm_mm.py sources --html <pg78050-images.html>` from the transcription "
                 "data/vol1.jsonl was parsed from (Project Gutenberg eBook #78050, scripts/README.md), formulas "
                 "as their data-tex; near_offset is the vol1.jsonl pos of the item.",
@@ -1462,6 +1706,12 @@ def sources_obj(quotes):
 
 
 # ---------------------------------------------------------------------------------------------- main
+def from_json_provenance(path):
+    """(source digest, source commit) of a build from an export already made: neither is known."""
+    return (ascii_text(f"none (built --from-json {pathlib.Path(path).name}: the export's sources are not known)"),
+            (None, "built --from-json: the export's sources are not known"))
+
+
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--version", action="version", version=f"pm_mm.py {VERSION} ({RELEASED})")
@@ -1469,7 +1719,7 @@ def main(argv):
     ap.add_argument("--from-json", help="use this export instead of running Lean")
     ap.add_argument("--keep-json", help="also write the exporter's JSON here")
     ap.add_argument("--no-lean-statements", action="store_true",
-                    help="skip the check that Lean accepts every statement of the database as its theorem's")
+                    help="with --check only: skip the Lean check of the statements (writes nothing)")
     ap.add_argument("--label", help="plant: the theorem whose proof to alter (default t2_02)")
     ap.add_argument("--out", help="plant: where to write the altered copy")
     ap.add_argument("cmd", nargs="?", default="build", choices=["build", "audit", "sources", "plant"])
@@ -1486,8 +1736,8 @@ def main(argv):
         if a.cmd == "plant":
             if not a.out:
                 ap.error("plant needs --out")
-            text, what = plant(pathlib.Path(a.db).read_text(encoding="utf-8"), a.label or "t2_02")
-            pathlib.Path(a.out).write_text(text, encoding="utf-8")
+            text, what = plant(pathlib.Path(a.db).read_bytes().decode("utf-8"), a.label or "t2_02")
+            pathlib.Path(a.out).write_bytes(text.encode("utf-8"))
             log("info", f"wrote {a.out}: {what}")
             return 0
         if a.cmd == "sources":
@@ -1495,24 +1745,35 @@ def main(argv):
                 ap.error("sources needs --html")
             text = json.dumps(sources_obj(read_sources(a.html)), indent=1, ensure_ascii=False) + "\n"
             return write_or_check([(SOURCES_FILE, text)], a.check)
+        if a.from_json and a.check:
+            # the export's sources are not known, so no run from F can show the committed outputs up to date
+            log("error", "--check with --from-json: the sources of the export F are not known, so this cannot "
+                         "show that the committed outputs are what the sources give (run --check without it)")
+            return 1
+        if a.no_lean_statements and not a.check:
+            log("error", "--no-lean-statements writes nothing (the headers say that Lean checked the "
+                         "statements); use it with --check, or leave it out")
+            return 2
         sources = json.loads(SOURCES_FILE.read_text(encoding="utf-8"))
-        digest = source_digest() if not a.from_json else \
-            ascii_text(f"none (built --from-json {pathlib.Path(a.from_json).name}: the export's sources are not known)")
-        commit = source_commit() if not a.from_json else (None, "built --from-json: the export's sources are not known")
         if a.from_json:
+            digest, commit = from_json_provenance(a.from_json)
             export = json.loads(pathlib.Path(a.from_json).read_text(encoding="utf-8"))
         else:
+            files = source_bytes()       # read once: the digest and the commit are of the same bytes
+            digest, commit = source_digest(files), source_commit(files)
             with tempfile.TemporaryDirectory() as d:
                 out = pathlib.Path(d) / "derivations.json"
                 run_lean(out)
                 export = json.loads(out.read_text(encoding="utf-8"))
                 if a.keep_json:
-                    pathlib.Path(a.keep_json).write_text(out.read_text(encoding="utf-8"), encoding="utf-8")
+                    pathlib.Path(a.keep_json).write_bytes(out.read_bytes())
         unfolded = []
         text, index, md = build(export, sources, digest, commit, unfolded)
-        if not a.no_lean_statements:
+        if a.no_lean_statements:
+            log("warn", "--no-lean-statements: the statements were not checked by Lean in this run")
+        else:
             check_statements(text, index)
-            check_statements(unfolded[0], index, BASE_LEAN_UNFOLDED, "pm-unfolded.mm")
+            check_statements(unfolded[0], index, BASE_LEAN_UNFOLDED, "pm-unfolded.mm", prim=True)
         s = index["subject"]
         log("info", f"{len(index['theorems'])} theorems; {s['exported']} of {s['count']} in the subject list; "
                     f"{len(index['not_exported'])} not exported; source commit "
@@ -1526,11 +1787,13 @@ def main(argv):
 
 
 def write_or_check(files, check):
+    """Write each (path, text) as UTF-8 bytes, or with `check` compare each file's bytes with them (no
+    newline or other conversion either way: the index records each database's sha256)."""
     if check:
         bad = 0
         for path, text in files:
-            old = path.read_text(encoding="utf-8") if path.exists() else None
-            if old != text:
+            old = path.read_bytes() if path.exists() else None
+            if old != text.encode("utf-8"):
                 bad += 1
                 log("error", f"{rel(path)} differs from what the exporter produces")
             else:
@@ -1538,8 +1801,9 @@ def write_or_check(files, check):
         return 1 if bad else 0
     for path, text in files:
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(text, encoding="utf-8")
-        log("info", f"wrote {rel(path)} ({len(text.encode())} bytes)")
+        data = text.encode("utf-8")
+        path.write_bytes(data)
+        log("info", f"wrote {rel(path)} ({len(data)} bytes)")
     return 0
 
 

@@ -1,5 +1,5 @@
-# Builds the project and runs every check (tests/run_all.sh) on each push and pull request, with the three
-# Metamath verifiers of tests/test_pm_mm.py fetched, built and required.
+# Builds the project and runs tests/run_all.sh without the external checkers (SKIP_EXTERNAL, below) on each
+# push and pull request, with the three Metamath verifiers of tests/test_pm_mm.py fetched, built and required.
 name: check
 
 on:
@@ -26,8 +26,10 @@ jobs:
             | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
+      # actions/cache is pinned to a commit: that of its tag v4.3.0, where its tag v4 pointed on 2026-11-29
+      # (read with git ls-remote from github.com/actions/cache)
       - name: Cache the toolchain and .lake
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: |
             ~/.elan/toolchains
@@ -43,7 +45,7 @@ jobs:
       # Three Metamath verifiers for metamath/pm.mm and metamath/pm-unfolded.mm (tests/test_pm_mm.py), each
       # at the commit scripts/pm_mm/fetch_verifiers.sh pins; the cache is keyed on that file.
       - name: Cache the Metamath verifiers
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: ~/.cache/pm-mm-verifiers
           key: pm-mm-verifiers-${{ runner.os }}-${{ hashFiles('scripts/pm_mm/fetch_verifiers.sh') }}

@@ -12,8 +12,12 @@
 # checkmm.cpp is dedicated to the public domain under CC0 1.0 (its header), mmverify.py is MIT (its header
 # and LICENSE).
 #
-# Needs git, curl, gcc, g++ and sha256sum; no credentials. A DIR that already holds a build of these pins
-# (DIR/pins.txt) is checked and reused, so the CI cache, keyed on this file, never serves another version.
+# Needs git, curl, gcc, g++ and sha256sum; no credentials. A DIR that already holds a build is reused only
+# if DIR/pins.txt names these pins, the two fetched files have their pinned sha256, and the two binaries have
+# the sha256 this script recorded when it built them (DIR/built.sha256); otherwise everything is fetched
+# again and built, metamath.exe from a clean checkout of the pinned commit (local edits and untracked files
+# removed). These checks find a cached binary that was changed or replaced after its build; they do not find
+# one replaced together with its record. The CI cache is keyed on this file.
 # On success prints the three settings tests/test_pm_mm.py reads (PM_MM_METAMATH=..., PM_MM_CHECKMM=...,
 # PM_MM_MMVERIFY=...); exits 1 if a fetch, a checksum or a build fails, 2 on a usage error.
 set -uo pipefail
@@ -41,18 +45,23 @@ sha_ok() { [[ $(sha256sum "$1" | cut -d' ' -f1) == "$2" ]]; }
 pins=$(declare -p METAMATH_EXE_REPO METAMATH_EXE_COMMIT CHECKMM_REPO CHECKMM_COMMIT CHECKMM_SHA256 \
   MMVERIFY_REPO MMVERIFY_COMMIT MMVERIFY_SHA256)
 
+# the sha256 of the two binaries, as recorded when this script built them
+built_ok() { [[ -f $dir/built.sha256 ]] && (cd "$dir" && sha256sum --check --status built.sha256); }
+
 if [[ -f $dir/pins.txt && $(<"$dir/pins.txt") == "$pins" && -x $dir/metamath && -x $dir/checkmm ]] &&
-  sha_ok "$dir/src/checkmm.cpp" "$CHECKMM_SHA256" && sha_ok "$dir/mmverify.py" "$MMVERIFY_SHA256"; then
-  log "reusing the build in $dir (the same pins)"
+  sha_ok "$dir/src/checkmm.cpp" "$CHECKMM_SHA256" && sha_ok "$dir/mmverify.py" "$MMVERIFY_SHA256" && built_ok; then
+  log "reusing the build in $dir (the same pins; the fetched files and the binaries as recorded)"
 else
-  rm -f "$dir/pins.txt"
-  # metamath-exe: one commit, fetched by its full sha (GitHub serves a commit by full sha only)
+  rm -f "$dir/pins.txt" "$dir/built.sha256"
+  # metamath-exe: one commit, fetched by its full sha (GitHub serves a commit by full sha only), checked out
+  # clean: tracked files as committed, untracked and ignored files removed, so that only its sources build
   src=$dir/src/metamath-exe
   [[ -d $src/.git ]] || git init -q "$src" || die "git init $src"
-  git -C "$src" remote get-url origin >/dev/null 2>&1 || git -C "$src" remote add origin "$METAMATH_EXE_REPO"
-  git -C "$src" fetch -q --depth 1 origin "$METAMATH_EXE_COMMIT" || die "cannot fetch metamath-exe $METAMATH_EXE_COMMIT"
-  git -C "$src" checkout -q --detach FETCH_HEAD || die "cannot check out metamath-exe"
+  git -C "$src" fetch -q --depth 1 "$METAMATH_EXE_REPO" "$METAMATH_EXE_COMMIT" || die "cannot fetch metamath-exe $METAMATH_EXE_COMMIT"
+  git -C "$src" checkout -q --force --detach FETCH_HEAD || die "cannot check out metamath-exe"
+  git -C "$src" clean -q -f -d -x || die "cannot clean $src"
   [[ $(git -C "$src" rev-parse HEAD) == "$METAMATH_EXE_COMMIT" ]] || die "metamath-exe is not at $METAMATH_EXE_COMMIT"
+  [[ -z $(git -C "$src" status --porcelain --ignored) ]] || die "$src is not a clean checkout of $METAMATH_EXE_COMMIT"
   log "metamath-exe at $METAMATH_EXE_COMMIT: gcc m*.c"
   (cd "$src/src" && gcc -O2 m*.c -o "$dir/metamath") || die "metamath.exe did not build"
 
@@ -66,6 +75,7 @@ else
     die "cannot fetch mmverify.py at $MMVERIFY_COMMIT"
   sha_ok "$dir/mmverify.py" "$MMVERIFY_SHA256" || die "mmverify.py: sha256 is not $MMVERIFY_SHA256"
   log "mmverify.py at $MMVERIFY_COMMIT"
+  (cd "$dir" && sha256sum metamath checkmm > built.sha256) || die "cannot record the sha256 of the binaries"
   printf '%s\n' "$pins" > "$dir/pins.txt"
 fi
 

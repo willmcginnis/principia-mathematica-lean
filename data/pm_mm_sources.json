@@ -1,5 +1,5 @@
 {
- "what": "PM's words for the items of pm.mm whose data/vol1.jsonl statement is prose (the parser keeps only formulas): *1.1, *1.11, *1.7, *1.71, and the paragraph on 'Df' after *1.01. Read by `scripts/pm_mm/pm_mm.py sources --html <pg78050-images.html>` from the transcription data/vol1.jsonl was parsed from (Project Gutenberg eBook #78050, scripts/README.md), formulas as their data-tex; near_offset is the vol1.jsonl pos of the item.",
+ "what": "PM's words for the items of pm.mm that PM states in words: *1.1, *1.11, *1.7, *1.71, and the paragraph on 'Df' after *1.01. data/vol1.jsonl does not hold these words: its parser keeps only formulas (its statement of *1.1 is p). Read by `scripts/pm_mm/pm_mm.py sources --html <pg78050-images.html>` from the transcription data/vol1.jsonl was parsed from (Project Gutenberg eBook #78050, scripts/README.md), formulas as their data-tex; near_offset is the vol1.jsonl pos of the item.",
  "transcription_sha256": "080479efccf705a165c5c7699ea1c66d239c7d639db0a6c12e8a2087ebf44ec9",
  "quotes": {
   "*1.1": {
