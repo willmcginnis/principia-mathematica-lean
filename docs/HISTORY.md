@@ -10,7 +10,7 @@ here is measured from git by `scripts/progress.py` and written to
 ## How each point is measured
 
 - **Which releases.** Every heading of CHANGELOG.md that names a date (`## 2026-10-14`, or
-  `## 1.0.0 — 2026-11-29` once releases carry a version), as CHANGELOG.md reads at the commit that
+  `## 1.0.0 — 2026-11-30` once releases carry a version), as CHANGELOG.md reads at the commit that
   [data/progress.json](../data/progress.json) measures.
 - **Which commit, for a release.** A daily snapshot, frozen once stored: the last commit of the
   first-parent line whose CHANGELOG.md has that release as its newest entry and whose commit date is on
@@ -21,7 +21,8 @@ here is measured from git by `scripts/progress.py` and written to
   commit of its day than the last one, where commits were made under its heading after the update that
   stored it. The snapshot is of a day, not of the release's own work: work committed on the release's
   day, while its heading is the newest, is counted for it even where the changelog lists it under the next
-  release, and the date keeps work committed after that day out of it. A change committed after the
+  release, and the date keeps work committed after that day out of it, except that a stored commit is kept
+  when its release's heading is later corrected to a date before the commit's. A change committed after the
   release's day counts for the next point even where the changelog lists it under this release, as the
   entry of 2026-11-28 does for changes committed on 2026-11-29 (UTC). Releases older than the first commit
   with a CHANGELOG.md were written into it afterwards and were never its newest entry; for those, the last
@@ -33,11 +34,13 @@ here is measured from git by `scripts/progress.py` and written to
   ancestor of it, by any parent: a branch landed by a merge commit keeps the commits its history stored,
   though they are not on main's first-parent line. If one is not (the history was rewritten),
   `scripts/progress.py` stops and names the release instead of choosing a commit again. A heading
-  corrected later (its date, or a version added) keeps its release's commit when the correction is
-  one-to-one: the same place, every other heading as stored; the history records it in its `"renamed"`
-  table. Any other change to the headings stored (one inserted or deleted with it, more than one changed,
-  one removed) stops `scripts/progress.py` until that table says what became of each heading, its heading
-  now or null for a release removed: a release is never given a commit by its place.
+  corrected later (its date, or a version added) keeps its release's commit once the history's
+  `"renamed"` table says so; the maintainer writes the table, and `scripts/progress.py` infers no
+  correction. A heading stored that CHANGELOG.md no longer has (corrected, deleted, or replaced in its
+  place by another release's) stops `scripts/progress.py` until that table says what became of it, its
+  heading now or null for a release removed: a release is never given a commit by its place. The table
+  cannot give one heading to a different release; [MAINTAINING.md](MAINTAINING.md) says how such a
+  correction is made, and lists the known limits of the history record.
 - **What is measured there.** The counts of the tables of [PROGRESS.md](PROGRESS.md): numbered assertions
   of Vol I stated, proved, and proved along PM's lines, by the rules `scripts/progress.py` applies today,
   read from the Lean files and ledgers committed at that commit, out of the list of PM's numbered items

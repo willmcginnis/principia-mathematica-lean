@@ -9,7 +9,9 @@
   },
   "renamed": "release headings corrected after they were stored: the heading as stored, and its heading now (null: the release was removed). scripts/progress.py adds a one-to-one rename (one heading changed in place, every other one as stored); any other correction stops it until it is stated here"
  },
- "renamed": {},
+ "renamed": {
+  "1.0.0 — 2026-11-29": "1.0.0 — 2026-11-30"
+ },
  "points": [
   {
    "date": "2026-10-04",

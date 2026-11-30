@@ -9,7 +9,7 @@ record, not of the export names, which [docs/VERSIONING.md](docs/VERSIONING.md) 
 when a claim is withdrawn, **minor** for new results (new figures, rows or pages), **patch** for wording that
 changes no figure and no claim. The latest version and its date are also in [CITATION.cff](CITATION.cff).
 
-## 1.0.0 — 2026-11-29
+## 1.0.0 — 2026-11-30
 
 - **Corrected A12.** In readings A, C and L, `Rep.distrib` proves ✱10·12 for every p given `Rep` and a
   variable of every type. Whether those hypotheses are necessary remains open. (The entry of 2026-10-12
@@ -48,21 +48,23 @@ changes no figure and no claim. The latest version and its date are also in [CIT
 - **Progress over time** (data/progress_history.json, docs/HISTORY.md): Vol I's counts at each dated release
   of this changelog, measured from git by `progress.py` at a commit chosen by rule, never typed, then stored
   and kept: a daily snapshot, the last commit whose changelog has the release as its newest entry and whose
-  commit date (UTC) is on or before the release's date, so that no work committed later is credited to it,
-  frozen once stored (only the newest release's commit moves, until the next heading appears). A stored
-  commit is kept while it is an ancestor of the commit measured, by any parent, so that a branch landed by a
-  merge commit keeps its measurements; one that is not stops `progress.py`, which names the release. A
-  heading corrected one-to-one (the same place, every other heading unchanged) keeps its commit and is
-  recorded in the history's `"renamed"` table; any other change to the headings stops `progress.py` until
-  that table says what became of each. The rules and each commit's date are shown with the table.
+  commit date (UTC) is on or before the release's date, so that no work committed later is credited to it
+  when it is chosen, frozen once stored (only the newest release's commit moves, until the next heading
+  appears). A stored commit is kept while it is an ancestor of the commit measured, by any parent, so that a
+  branch landed by a merge commit keeps its measurements; one that is not stops `progress.py`, which names the release. A
+  heading corrected later keeps its commit once the history's `"renamed"` table, which the maintainer
+  writes, says so; `progress.py` infers no correction, and a stored heading that the changelog no longer
+  has stops it until that table says what became of it. docs/MAINTAINING.md lists the known limits of this
+  record. The rules and each commit's date are shown with the table.
   2026-10-04 and 2026-10-08 cannot be measured by today's script, and are recorded with the reason. A new
   dated release makes `progress.py --check` fail until it is measured.
 - **The roadmap's charts in the same palette, light and dark** (scripts/roadmap_chart.py, docs/roadmap/,
   scripts/check_svg.py): each chart is a pair of files; a task's status has its colour as well as its
   shape. The alternative text of the overview, which gave five milestones where the data has six, is now
   generated from the data. `check_svg.py` checks that each file is one theme of a pair and that the two
-  differ only in colour: the same size, texts and element tree (each element inside the same parent), with
-  the same attributes once every colour is set aside, whichever file of the pair is named.
+  differ only in colour: the same size, texts and element tree (each element inside the same parent, and
+  each run of text in the same place among its parent's child elements), with the same attributes once
+  every colour is set aside, whichever file of the pair is named.
 - **Checking underneath is planned on its own board** (data/roadmap.json, docs/ROADMAP.md, README.md,
   scripts/roadmap_chart.py, scripts/render.py): the roadmap's group "Checking underneath" and its two
   milestones, Lean's kernel fragment verified and The derivations' fragment of Lean grounded in ZF, are

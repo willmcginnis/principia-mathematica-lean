@@ -27,9 +27,10 @@ must be the last candidate that descends from it. Two cases an external review m
 (2026-10-13: 460 proved; 2026-10-15: 683 along PM's lines), and every commit the history committed at the
 record's commit stored is kept. In scratch repositories: a stored commit is kept and only the newest
 release's moves; a branch landed by a merge commit or by a fast-forward keeps its measurement; a newest
-release with no qualifying commit is recorded as not measurable and passes these checks; a heading
-corrected one-to-one keeps its commit, any other change to the headings stops the history until the
-"renamed" table states it, and a stored commit that is no longer an ancestor stops it too. The item lists
+release with no qualifying commit is recorded as not measurable and passes these checks; any change to the
+headings stored (one corrected, one replaced in its place, one deleted, one heading given to a different
+release) stops the history until the "renamed" table states it, nothing being inferred, and a corrected
+heading then keeps its commit; a stored commit that is no longer an ancestor stops it too. The item lists
 that give the totals are read from the commit measured.
 
 The counts of the standing checks in the record are counted from files (progress.checks()); here each
@@ -368,7 +369,7 @@ class ProgressRecord(unittest.TestCase):
         """A release added to CHANGELOG.md and not measured fails, its heading at the margin or indented by a
         space (a Markdown heading all the same, so read as a release)."""
         text = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
-        first = re.search(r"^## .*$", text, re.M)
+        first = RELEASE_HEADING.search(text)   # the newest release heading, however it is indented
         for indent in ("", " "):
             with self.subTest(indent=len(indent)):
                 changed = text[:first.start()] + f"{indent}## 99.0.0 — 2099-01-01\n\n- planted\n\n" + text[first.start():]
@@ -410,7 +411,7 @@ class ProgressRecord(unittest.TestCase):
         p = module("progress")
         self.assertEqual(p.unrecognised_headings((ROOT / "CHANGELOG.md").read_text(encoding="utf-8")), [])
         text = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
-        first = re.search(r"^## .*$", text, re.M)
+        first = RELEASE_HEADING.search(text)   # the newest release heading, however it is indented
         changed = text[:first.start()] + "## 99.0.0 - 2099-01-01\n\n- planted\n\n" + text[first.start():]
         self.assertNotIn(("99.0.0", "2099-01-01"), p.releases(changed))
         problems = self.progress(CHANGELOG=changed).check()
@@ -478,31 +479,37 @@ class ProgressRecord(unittest.TestCase):
                         problems)
 
     def test_a_release_gone_from_the_history_is_accounted_for(self):
-        """A release that a committed history measured and that is no longer in the history (its heading
-        changed) must be accounted for by the "renamed" table: without an entry it is reported; taken to its
-        heading now, it is lost only if that release is not measured; marked null (removed), it is neither."""
+        """In a scratch repository whose committed history measures two releases: a release that a committed
+        history measured and that is no longer in the history (its heading changed) must be accounted for by
+        the "renamed" table: without an entry it is reported, and it alone; taken to its heading now, it is lost
+        only if that release is not measured; marked null (removed), it is neither. And check() reports such a
+        release, on a copy of the real history with one heading changed and its table as committed."""
+        p = module("progress")
+        with tempfile.TemporaryDirectory() as d:
+            repo = Scratch(Path(d) / "repo")
+            repo.commit("2026-01-02", {"data/progress_history.json": history_json([(None, "2026-01-01", True),
+                                                                                   (None, "2026-01-02", True)])})
+            p.LEAN_GIT = str(repo.path)
+            old, new = (None, "2026-01-01"), (None, "2025-12-31")
+            points = [{"version": None, "date": new[1], "measured": True},
+                      {"version": None, "date": "2026-01-02", "measured": True}]
+            self.assertEqual(list(p.unaccounted_releases(points, {})), [old])
+            self.assertEqual(p.lost_measurements(points, {}), {})
+            table = {"2026-01-01": "2025-12-31"}
+            self.assertEqual((p.unaccounted_releases(points, table), p.lost_measurements(points, table)), ({}, {}))
+            points[0].update({"measured": False, "reason": "planted"})
+            self.assertEqual(list(p.lost_measurements(points, table)), [new])
+            removed = {"2026-01-01": None}
+            self.assertEqual((p.unaccounted_releases(points, removed), p.lost_measurements(points, removed)),
+                             ({}, {}))
         p = module("progress")
         h = copy.deepcopy(self.history)
         point = next(pt for pt in h["points"] if pt["measured"])
-        old = (point["version"], point["date"])
+        planted = p.release_name((point["version"], point["date"]))
         point["date"] = "1900-01-01"
-        new = (point["version"], "1900-01-01")
-        self.assertEqual(p.unaccounted_releases(h["points"], {}), {old: p.unaccounted_releases(h["points"], {})[old]})
-        self.assertEqual(p.lost_measurements(h["points"], {}), {})
-        table = {p.release_name(old): p.release_name(new)}
-        self.assertEqual(p.unaccounted_releases(h["points"], table), {})
-        self.assertEqual(p.lost_measurements(h["points"], table), {})
-        for k in ("vol1", "by_range"):
-            point.pop(k)
-        point.update({"measured": False, "reason": "planted"})
-        self.assertIn(new, p.lost_measurements(h["points"], table))
-        removed = {p.release_name(old): None}
-        self.assertEqual((p.unaccounted_releases(h["points"], removed), p.lost_measurements(h["points"], removed)),
-                         ({}, {}))
-        h["renamed"] = {}
         problems = self.progress(HISTORY=json.dumps(h, ensure_ascii=False, indent=1) + "\n").check()
-        self.assertTrue(any("no longer has the release" in x and "does not say what became of it" in x
-                            for x in problems), problems)
+        self.assertTrue(any(f"no longer has the release {planted}, which" in x and "does not say what became of it"
+                            in x for x in problems), problems)
 
     def test_a_fault_of_the_script_is_not_a_release_not_measurable(self):
         """Only `Absent`, a file or a field the commit lacks, raised where it is read, makes a release not
@@ -721,10 +728,11 @@ class ProgressRecord(unittest.TestCase):
                         self.assertIsNone(by_name(p.history("HEAD"))["2026-01-02"]["commit"])
 
     def test_a_corrected_heading_keeps_its_commit(self):
-        """In a scratch repository: a release whose heading is corrected one-to-one after a later release is
-        written (its date, also to a day before its stored commit, or a version added; the same place, every
-        other heading unchanged) keeps the commit stored for it, and the history records the rename in its
-        "renamed" table, which the next refresh keeps; the independent check accepts the kept commit."""
+        """In a scratch repository: a release whose heading is corrected after a later release is written (its
+        date, also to a day before its stored commit, or a version added; the same place, every other heading
+        unchanged) stops the history until the "renamed" table states the correction: nothing is inferred.
+        With the entry committed, the release keeps the commit stored for it, the next refresh keeps both, and
+        the independent check accepts the kept commit."""
         with tempfile.TemporaryDirectory() as d:
             for what, old, new in [("a date corrected", "2026-01-10", "2026-01-01"),
                                    ("a date corrected to before its commit", "2026-01-01", "2025-12-31"),
@@ -737,22 +745,31 @@ class ProgressRecord(unittest.TestCase):
                     repo.commit("2026-01-02", {"CHANGELOG.md": changelog("## 2026-01-02", f"## {old}")})
                     _, r = refresh(repo, p, "2026-01-02")
                     repo.commit("2026-01-03", {"CHANGELOG.md": changelog("## 2026-01-02", f"## {new}")})
+                    with self.assertRaises(p.HistoryError) as cm:
+                        p.history("HEAD")
+                    self.assertIn(repr(old), str(cm.exception))
+                    self.assertIn('"renamed"', str(cm.exception))
+                    stored = json.loads((repo.path / "data" / "progress_history.json").read_text(encoding="utf-8"))
+                    stored["renamed"] = {old: new}
+                    repo.commit("2026-01-03", {"data/progress_history.json": json.dumps(stored)})
                     h = p.history("HEAD")
                     self.assertEqual((by_name(h)[new]["commit"], by_name(h)[new]["measured"]), (c1, True))
                     self.assertEqual(by_name(h)["2026-01-02"]["commit"], r)
                     self.assertEqual(h["renamed"], {old: new})
                     self.assertEqual(selection_errors(repo.path, h), [])
-                    h2, _ = refresh(repo, p, "2026-01-03")
+                    refresh(repo, p, "2026-01-03")
                     h3 = p.history("HEAD")
                     self.assertEqual((by_name(h3)[new]["commit"], h3["renamed"]), (c1, {old: new}))
 
-    def test_a_change_to_the_headings_that_is_not_one_to_one_stops(self):
-        """In a scratch repository: a heading corrected while another is inserted (2026-01-02 becomes
-        2026-01-04 and 2026-01-03 is added below it), and a heading deleted between two others, each stop the
-        history (HistoryError, naming the heading and the "renamed" table) rather than give a stored commit to
-        a release by its place. Once the table says what became of the heading, and is committed, it is
-        honoured: the corrected release keeps its commit and the inserted one, never a newest entry, is not
-        measurable; the deleted one is gone, accounted for."""
+    def test_a_change_to_the_headings_stops_until_the_table_states_it(self):
+        """In a scratch repository, each change to the headings stored stops the history (HistoryError, naming
+        the heading and the "renamed" table) rather than give a stored commit to a release by its place: a
+        heading corrected while another is inserted (2026-01-02 becomes 2026-01-04 and 2026-01-03 is added
+        below it), a heading deleted between two others, and a heading replaced in its place by another
+        release's (2026-01-03 deleted and 2026-01-02 inserted where it was). Once the table says what became
+        of the heading, and is committed, it is honoured: the corrected release keeps its commit and the
+        inserted one, never a newest entry, is not measurable; the deleted and the replaced ones are gone,
+        accounted for."""
         with tempfile.TemporaryDirectory() as d:
             repo = Scratch(Path(d) / "inserted")
             p = stubbed(repo)
@@ -776,26 +793,78 @@ class ProgressRecord(unittest.TestCase):
             self.assertIn("no commit of the first-parent line has this release", pts["2026-01-03"]["reason"])
             self.assertEqual(selection_errors(repo.path, h), [])
 
-            repo = Scratch(Path(d) / "deleted")
+            for what, after, gone in [("deleted", ("2026-01-03", "2026-01-01"), "2026-01-02"),
+                                      ("replaced in its place", ("2026-01-04", "2026-01-02", "2026-01-01"),
+                                       "2026-01-03")]:
+                with self.subTest(what):
+                    repo = Scratch(Path(d) / what.replace(" ", "-"))
+                    p = stubbed(repo)
+                    days = ("2026-01-01", "2026-01-02", "2026-01-03") if what == "deleted" else \
+                        ("2026-01-01", "2026-01-03", "2026-01-04")
+                    c = {}
+                    for k, day in enumerate(days):
+                        c[day] = repo.commit(day, {"CHANGELOG.md": changelog(*[f"## {x}" for x in
+                                                                               reversed(days[:k + 1])])})
+                        refresh(repo, p, day)
+                    repo.commit("2026-01-04", {"CHANGELOG.md": changelog(*[f"## {x}" for x in after])})
+                    with self.assertRaises(p.HistoryError) as cm:
+                        p.history("HEAD")
+                    self.assertIn(repr(gone), str(cm.exception))
+                    self.assertIn("no heading is matched by its place", str(cm.exception))
+                    stored = json.loads((repo.path / "data" / "progress_history.json").read_text(encoding="utf-8"))
+                    stored["renamed"] = {gone: None}
+                    repo.commit("2026-01-04", {"data/progress_history.json": json.dumps(stored)})
+                    h = p.history("HEAD")
+                    self.assertEqual(sorted(by_name(h)), sorted(after))
+                    self.assertEqual(by_name(h)["2026-01-01"]["commit"], c["2026-01-01"])
+                    self.assertNotIn(c[gone], [pt["commit"] for pt in h["points"]])
+                    self.assertEqual((p.unaccounted_releases(h["points"], h["renamed"]),
+                                      list(p.unaccounted_releases(h["points"], {}))), ({}, [(None, gone)]))
+
+    def test_a_heading_given_to_another_release_takes_two_commits(self):
+        """In a scratch repository with 2026-01-05, 2026-01-03, 2026-01-02 and 2026-01-01 stored: correcting
+        2026-01-03 to 2026-01-04 and 2026-01-02 to 2026-01-03 at once gives one heading to a different release,
+        which the "renamed" table cannot state: it stops, and says to make the two corrections in two separate
+        commits. Made so (the second removing the first's entry, whose heading is now the other release's), each
+        release keeps its own commit and no measurement is lost. A known limit, pinned here as
+        docs/MAINTAINING.md states it: the independent check then reads the commit kept for the release that
+        gave its heading up as made under the other release's heading, and reports it."""
+        with tempfile.TemporaryDirectory() as d:
+            repo = Scratch(Path(d) / "repo")
             p = stubbed(repo)
+            days = ("2026-01-01", "2026-01-02", "2026-01-03", "2026-01-05")
             c = {}
-            for k, day in enumerate(("2026-01-01", "2026-01-02", "2026-01-03")):
-                heads = [f"## {x}" for x in ("2026-01-03", "2026-01-02", "2026-01-01")[2 - k:]]
-                c[day] = repo.commit(day, {"CHANGELOG.md": changelog(*heads)})
+            for k, day in enumerate(days):
+                c[day] = repo.commit(day, {"CHANGELOG.md": changelog(*[f"## {x}" for x in reversed(days[:k + 1])])})
                 refresh(repo, p, day)
-            repo.commit("2026-01-04", {"CHANGELOG.md": changelog("## 2026-01-03", "## 2026-01-01")})
+            path = repo.path / "data" / "progress_history.json"
+            both = changelog("## 2026-01-05", "## 2026-01-04", "## 2026-01-03", "## 2026-01-01")
+            stored = json.loads(path.read_text(encoding="utf-8"))
+            stored["renamed"] = {"2026-01-03": "2026-01-04", "2026-01-02": "2026-01-03"}
+            repo.commit("2026-01-06", {"CHANGELOG.md": both, "data/progress_history.json": json.dumps(stored)})
             with self.assertRaises(p.HistoryError) as cm:
                 p.history("HEAD")
-            self.assertIn("'2026-01-02'", str(cm.exception))
-            stored = json.loads((repo.path / "data" / "progress_history.json").read_text(encoding="utf-8"))
-            stored["renamed"] = {"2026-01-02": None}
-            repo.commit("2026-01-04", {"data/progress_history.json": json.dumps(stored)})
+            self.assertIn("still has the heading '2026-01-03'", str(cm.exception))
+            self.assertIn("two separate commits", str(cm.exception))
+            repo.git("reset", "-q", "--hard", "HEAD~1")
+            stored = json.loads(path.read_text(encoding="utf-8"))
+            stored["renamed"] = {"2026-01-03": "2026-01-04"}
+            repo.commit("2026-01-06", {"CHANGELOG.md": changelog("## 2026-01-05", "## 2026-01-04", "## 2026-01-02",
+                                                                 "## 2026-01-01"),
+                                       "data/progress_history.json": json.dumps(stored)})
+            refresh(repo, p, "2026-01-06")
+            stored = json.loads(path.read_text(encoding="utf-8"))
+            stored["renamed"] = {"2026-01-02": "2026-01-03"}
+            repo.commit("2026-01-06", {"CHANGELOG.md": both, "data/progress_history.json": json.dumps(stored)})
             h = p.history("HEAD")
-            self.assertEqual(sorted(by_name(h)), ["2026-01-01", "2026-01-03"])
-            self.assertEqual(by_name(h)["2026-01-01"]["commit"], c["2026-01-01"])
-            self.assertEqual((p.unaccounted_releases(h["points"], h["renamed"]),
-                              p.unaccounted_releases(h["points"], {})),
-                             ({}, {(None, "2026-01-02"): p.unaccounted_releases(h["points"], {})[(None, "2026-01-02")]}))
+            pts = by_name(h)
+            self.assertEqual((pts["2026-01-04"]["commit"], pts["2026-01-03"]["commit"]),
+                             (c["2026-01-03"], c["2026-01-02"]))
+            self.assertEqual((p.lost_measurements(h["points"], h["renamed"]),
+                              p.unaccounted_releases(h["points"], h["renamed"])), ({}, {}))
+            self.assertEqual(selection_errors(repo.path, h),
+                             [f"2026-01-04: the newest heading of {c['2026-01-03'][:7]}'s CHANGELOG.md is not this "
+                              "release's"])
 
     def test_a_stored_commit_no_longer_in_the_history_stops(self):
         """In a scratch repository: a stored commit that is not a commit of the repository, or is one but not
@@ -963,8 +1032,11 @@ class ProgressRecord(unittest.TestCase):
                 data = self.record if source == "record" else self.history
                 for field in fields:
                     self.assertIn(field, data)
-        planted = readme.replace("by volume, range,", f"by volume ({self.record['vol1']['proved']} proved), range,", 1)
-        self.assertNotEqual(planted, readme)
+        # whitespace-tolerant, as the pin is: the paragraph may be wrapped anywhere
+        planted, n = re.subn(r"by\s+volume,(\s+)range,",
+                             lambda m: f"by volume ({self.record['vol1']['proved']} proved),{m.group(1)}range,",
+                             readme, count=1)
+        self.assertEqual(n, 1)
         self.assertTrue(coverage_paragraph_errors(planted))
 
 

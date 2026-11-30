@@ -50,7 +50,8 @@ first-parent line whose CHANGELOG.md has the release as its newest entry and who
 before the release's date. `progress.py --update` stores each release's commit in
 data/progress_history.json and keeps it; only the newest release's commit moves, at each update, to the
 last such commit that descends from it, until a newer release heading appears. Work committed after the
-release's day counts for the next release, even if the changelog lists it under this one, and work
+release's day counts for the next release, even if the changelog lists it under this one (except in a
+stored commit that is kept when its release's heading is later corrected to an earlier date), and work
 committed on its day while its heading is the newest counts for it, so date a release's heading on the UTC
 day of its last commit and write the next heading before committing the next release's work; a release
 whose every commit under its heading is dated later is recorded as not measurable. Releases older than the
@@ -64,15 +65,22 @@ entry of the table that is not committed. A stored commit is kept while it is th
 ancestor of it, by any parent. If one is not, `--update` stops and names the release (and `--check`
 fails): a squash or a rebase dropped it. If that was meant, set the release's `"commit"` to `null` in
 data/progress_history.json, commit, and run the three commands again; the release's commit is then chosen
-from git again, by the rules above.
+from git again, by the rules above. That is not enough in every case: see the known limits below.
 
-A heading corrected later (its date, or a version added) keeps its release's commit when the correction is
-one-to-one: the same place, every other heading as stored; `--update` records it in the history's
-`"renamed"` table, as `"old heading": "heading now"` (each without its `## `). Any other change to the
-headings stored (one inserted or deleted with it, more than one changed, one removed) stops `--update` and
-fails `--check` until that table says what became of each heading the history no longer has: its heading
-now, or `null` if the release was removed. Write the entries, commit them with the work, and run the three
-commands.
+A heading corrected later (its date, or a version added) keeps its release's commit once the history's
+`"renamed"` table says so, as `"old heading": "heading now"` (each without its `## `); `progress.py` infers
+no correction from the headings' places. A heading the history stores that CHANGELOG.md no longer has
+(corrected, deleted, or replaced in its place by another release's) stops `--update` and fails `--check`
+until that table says what became of it: its heading now, or `null` if the release was removed. Write the
+entries, commit them with the work, and run the three commands. A heading added for a release the history
+does not have is measured from git, as a new release is.
+
+The table maps headings to headings, so it cannot give one heading to a different release in the same
+correction: correcting `## 2026-01-03` and `## 2026-01-02` to `## 2026-01-04` and `## 2026-01-03` at once
+stops `--update`. Make the two corrections in two separate commits, each with its entry, `--update` and
+record commit: first the one whose new heading no release has (`"2026-01-03": "2026-01-04"`), then the
+other (`"2026-01-02": "2026-01-03"`), removing the first entry, whose old heading is now the other release's.
+Each release then keeps its commit, with the known limit (d) below.
 
 `progress.py --check` also fails if a file the record is measured from (the Lean files, the ledgers,
 `AxiomCheck.lean`, `tests/expected_axiom_users.txt`, `docs/STAR9_READINGS.md`, `data/vol1_items.json`,
@@ -89,7 +97,7 @@ commit holds the Lean files, ledgers, pages and changelog; the record commit hol
 commands write, and names the work commit. The same holds when publishing a squashed history: squash the
 work into one commit, then run the three commands and commit their output as a second, so that the
 published branch ends with the work and its record, the record naming the work (a squash that drops a
-commit the history stores stops `--update` until it is set to `null`, as above).
+commit the history stores stops `--update`: see limit (c) below before making one).
 
 A branch lands on main only by fast-forward or by a merge commit, never by GitHub's "Squash and merge"
 or "Rebase and merge": those rewrite or drop the work commit the record names, so that it is no longer an
@@ -100,6 +108,24 @@ for a merge, so it is kept even when the merge is dated after the newest release
 main's first-parent line qualifies for it. After a fast-forward, the newest release's commit may still
 move to a later commit of its day on the branch. `tests/test_progress_record.py` checks both in a scratch
 repository (`test_landing_keeps_a_stored_commit`).
+
+### Known limits of the history record
+
+- **(a)** A stored commit edited by hand to another commit that also qualifies for the same release (one of
+  the same day, under the same heading) is not detected. The stored commits are trusted once written;
+  review of each change to data/progress_history.json is the guard.
+- **(b)** A correction of a release's date, made in a commit dated on a later UTC day than the new date, can
+  leave `progress.py` and the independent check in `tests/test_progress_record.py` disagreeing about that
+  release's commit. Make a date correction on or before the corrected date's UTC day, or expect to adjust
+  the stored row by hand.
+- **(c)** After a squash that drops a stored commit, setting it to `null` is not enough when a committed
+  version of the history that HEAD reaches says the release was measured and no commit of the new line
+  qualifies for it: `--check` then reports that measurement lost, at every later update. Restore the
+  original ancestry instead, and land by a merge commit or a fast-forward.
+- **(d)** After a heading is given to a different release in two commits (above), the independent check in
+  `tests/test_progress_record.py` reads the commit kept for the release that gave its heading up as made
+  under the other release's heading, and fails; `test_a_heading_given_to_another_release_takes_two_commits`
+  pins this for a release that is not the newest. There is no supported way to record that case yet.
 
 A work commit that changes a file the record is measured from fails `progress.py --check`, and one that
 changes what a script writes fails that script's `--check` (`progress.py`, `roadmap_chart.py` or

@@ -11,11 +11,12 @@ references; every <text> inside the image; and no two <text> elements overlappin
 generous width estimate (0.62 em per character, 0.68 em in bold; 1.0 em for wide symbols) that is
 deliberately different from the drawing code's. For each pair, whichever of its two files is named (the
 light one, the dark one or both): the same size, the same texts at the same places, and the same element
-tree, each element inside the same parent, in the same order, with the same attributes and text, once
-every colour (#rrggbb or #rgb, in an attribute or a style sheet) is replaced by one placeholder: so the two
-files differ only in their colours, and a mark (a bar, an arrow, a box, a marker's shape) cannot be added,
-removed, moved, resized or taken out of its parent in one theme alone. The pair's result is given with the
-light file if it is named, with the dark one otherwise.
+tree, each element inside the same parent, in the same order, with the same attributes, and each run of
+text in the same place among its parent's child elements, once every colour (#rrggbb or #rgb, in an
+attribute or a style sheet) is replaced by one placeholder: so the two files differ only in their colours,
+and a mark (a bar, an arrow, a box, a marker's shape) cannot be added, removed, moved, resized or taken out
+of its parent in one theme alone, nor a text moved before or after a child element. The pair's result is
+given with the light file if it is named, with the dark one otherwise.
 
 Exit codes: 0 every file passes · 1 a file fails · 2 usage.
 """
@@ -25,7 +26,7 @@ import re
 import sys
 import xml.dom.minidom
 
-VERSION = "2.2.0"
+VERSION = "2.3.0"
 RELEASED = "2026-11-30"
 
 WIDE = set("✱⟷⊢≡—→")
@@ -69,13 +70,24 @@ def texts(doc):
 
 
 def tree(node):
-    """An element and everything inside it, as (tag, attributes, text, children), with each colour replaced by
-    one placeholder: what the two files of a pair must have in common. The children are the element's own,
-    so an element moved out of its parent, or into another, is a difference."""
+    """An element and everything inside it, as (tag, attributes, content), with each colour replaced by one
+    placeholder: what the two files of a pair must have in common. The content is the element's own child
+    elements and runs of text, in document order (a run being adjacent text and CDATA nodes, kept as written),
+    so an element moved out of its parent, or into another, and a text moved from before a child element to
+    after it (`<text>A<tspan>B</tspan></text>` against `<text><tspan>B</tspan>A</text>`), are differences."""
     attrs = tuple(sorted((k, COLOUR.sub("#colour", v)) for k, v in node.attributes.items()))
-    text = "".join(n.data for n in node.childNodes if n.nodeType in (n.TEXT_NODE, n.CDATA_SECTION_NODE))
-    children = tuple(tree(child) for child in node.childNodes if child.nodeType == child.ELEMENT_NODE)
-    return (node.tagName, attrs, COLOUR.sub("#colour", text.strip()), children)
+    content, run = [], None
+    for child in node.childNodes:
+        if child.nodeType in (child.TEXT_NODE, child.CDATA_SECTION_NODE):
+            run = (run or "") + child.data
+        elif child.nodeType == child.ELEMENT_NODE:   # a comment neither ends a run nor counts
+            if run is not None:
+                content.append(COLOUR.sub("#colour", run))
+                run = None
+            content.append(tree(child))
+    if run is not None:
+        content.append(COLOUR.sub("#colour", run))
+    return (node.tagName, attrs, tuple(content))
 
 
 def shapes(doc):
@@ -137,18 +149,23 @@ def check(path):
 
 
 def first_difference(a, b, where=None):
-    """The first place at which two element trees differ, described, or None: an element whose tag,
-    attributes or text differ, or whose children differ in number, read depth first."""
+    """The first place at which two element trees differ, described, or None: an element whose tag or
+    attributes differ, or whose content differs (a run of text where the other has another run, or a child
+    element, or nothing), read depth first in document order."""
     where = where or a[0]
-    if a[:3] != b[:3]:
-        return (f"{where}: <{a[0]}> {dict(a[1])} {a[2]!r} in the light file, <{b[0]}> {dict(b[1])} {b[2]!r} in "
-                "the dark one")
-    for k, (x, y) in enumerate(zip(a[3], b[3])):
-        diff = first_difference(x, y, f"{where} > {x[0]}[{k + 1}]")
-        if diff:
-            return diff
-    if len(a[3]) != len(b[3]):
-        return f"{where}: {len(a[3])} child elements in the light file, {len(b[3])} in the dark one"
+    if a[:2] != b[:2]:
+        return f"{where}: <{a[0]}> {dict(a[1])} in the light file, <{b[0]}> {dict(b[1])} in the dark one"
+    for k, (x, y) in enumerate(zip(a[2], b[2])):
+        if isinstance(x, tuple) and isinstance(y, tuple):
+            diff = first_difference(x, y, f"{where} > {x[0]}[{k + 1}]")
+            if diff:
+                return diff
+        elif x != y:
+            def shown(v):
+                return f"<{v[0]}>" if isinstance(v, tuple) else f"the text {v!r}"
+            return f"{where}, item {k + 1} of its content: {shown(x)} in the light file, {shown(y)} in the dark one"
+    if len(a[2]) != len(b[2]):
+        return f"{where}: {len(a[2])} items of content in the light file, {len(b[2])} in the dark one"
     return None
 
 

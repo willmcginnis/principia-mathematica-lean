@@ -84,7 +84,9 @@ class Roadmap(unittest.TestCase):
         """check_svg.py itself: a media query, a missing partner, a light background in a dark file, texts
         that differ between the two files of a pair, and a mark that differs in one file of a pair only (a
         box's width, an arrow removed, an arrowhead's shape moved out of its <marker>, which leaves the same
-        elements in the same order) each fail it; the unchanged pairs pass. Named alone, the dark file of a
+        elements in the same order, and a text "A" moved from before its child <tspan>B</tspan> to after it,
+        which leaves the same text and the same child) each fail it; the unchanged pairs pass, and so does a
+        pair with that text and child in the same order in both files. Named alone, the dark file of a
         pair is compared with its light file the same: a pair with a box wider in its dark file fails, the
         unchanged pair passes."""
         import tempfile
@@ -101,6 +103,12 @@ class Roadmap(unittest.TestCase):
         # the arrowhead's <path/> after its </marker>: the same elements, attributes and order, another parent
         head = re.search(r'(<marker id="ah"[^>]*>)(<path [^>]*/>)(</marker>)', deps_dark)
         unnested = deps_dark[:head.start()] + head.group(1) + head.group(3) + head.group(2) + deps_dark[head.end():]
+
+        # a text with a child element, added to both files: "AB" in each, or "AB" in one and "BA" in the other,
+        # where the text direct in <text> and the child are the same and only their order differs
+        def with_text(svg, inner):
+            return svg.replace("</svg>", f'<text x="2" y="3" font-size="2">{inner}</text>\n</svg>', 1)
+        ab, ba = "A<tspan>B</tspan>", "<tspan>B</tspan>A"
         faults = {
             "a media query": (light.replace("</style>", "@media (prefers-color-scheme: dark) {}\n</style>"), dark),
             "a light background in the dark file": (light, dark.replace(f".bg{{fill:{bg_dark}}}", f".bg{{fill:{bg_light}}}")),
@@ -109,9 +117,12 @@ class Roadmap(unittest.TestCase):
             "a box wider in one file of a pair": (light, wider),
             "an arrow removed in one file of a pair": (deps_light, no_arrow),
             "a marker's shape out of its marker in one file of a pair": (deps_light, unnested),
+            "a text after its child element in one file of a pair": (with_text(light, ab), with_text(dark, ba)),
         }
         for what, (lt, dk) in {**faults, "the overview as drawn": (light, dark),
-                               "the dependency view as drawn": (deps_light, deps_dark)}.items():
+                               "the dependency view as drawn": (deps_light, deps_dark),
+                               "a text before its child element in both files": (with_text(light, ab),
+                                                                                 with_text(dark, ab))}.items():
             with self.subTest(what), tempfile.TemporaryDirectory() as d:
                 (pathlib.Path(d) / "x-light.svg").write_text(lt, encoding="utf-8")
                 if dk is not None:
@@ -119,7 +130,7 @@ class Roadmap(unittest.TestCase):
                 files = [str(p) for p in sorted(pathlib.Path(d).glob("*.svg"))]
                 code, out = run([sys.executable, "scripts/check_svg.py", *files])
                 self.assertEqual(code, 1 if what in faults else 0, f"{what}: {out}")
-                if what.startswith(("a box", "an arrow", "a marker")):
+                if what.startswith(("a box", "an arrow", "a marker", "a text after")):
                     self.assertIn("differ in more than colour", out)
         for what, dk, expect in [("a box wider in the dark file", wider, 1), ("the pair as drawn", dark, 0)]:
             with self.subTest(f"the dark file alone: {what}"), tempfile.TemporaryDirectory() as d:

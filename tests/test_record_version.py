@@ -62,8 +62,9 @@ def order_errors(changelog):
 
 
 def planted(changelog, heading_lines):
-    """CHANGELOG.md with release headings (each with one item) put above its newest release."""
-    first = re.search(r"^## ", changelog, re.M).start()
+    """CHANGELOG.md with release headings (each with one item) put above its newest release, found by the
+    release matcher however it is indented."""
+    first = RELEASE.search(changelog).start()
     return changelog[:first] + "".join(f"{h}\n\n- planted\n\n" for h in heading_lines) + changelog[first:]
 
 

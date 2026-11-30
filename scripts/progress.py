@@ -20,14 +20,15 @@ indented by at most three spaces, as Markdown allows), measured with this script
 in data/progress_history.json and kept (docs/HISTORY.md, and RULES below). A release with no stored commit
 is given one from git: the last commit of the first-parent line whose CHANGELOG.md has that release as its
 newest entry and whose commit date is on or before the release's date (a daily snapshot, so that a point
-never counts work committed after the release's day), or, for a release older than the first commit with a
-CHANGELOG.md, the last commit of the line whose commit date is on or before the release's date. The newest
-release's commit moves to the last such commit at each run while it is the newest, if that commit descends
-from the one stored; every other stored commit is kept, and the run stops (`HistoryError`) if one is no
-longer an ancestor of the commit measured. A heading since corrected keeps its commit when the correction
-is a one-to-one rename (the same place, every other heading unchanged); any other change to the headings
-stored stops the run until data/progress_history.json's "renamed" table says what became of each (its
-heading now, or null if it was removed). Dates are UTC days, as git records these commits. A release no
+chosen this way never counts work committed after the release's day), or, for a release older than the
+first commit with a CHANGELOG.md, the last commit of the line whose commit date is on or before the
+release's date. The newest release's commit moves to the last such commit at each run while it is the
+newest, if that commit descends from the one stored; every other stored commit is kept, also where its
+release's heading has since been corrected to a date before it, and the run stops (`HistoryError`) if one
+is no longer an ancestor of the commit measured. A stored heading that CHANGELOG.md no longer has stops the
+run until data/progress_history.json's "renamed" table says what became of it (its heading now, or null if
+it was removed); no correction is inferred from the headings' places. Dates are UTC days, as git records
+these commits. A release no
 commit qualifies for is recorded as not measurable, with the reason. A point that this script cannot
 measure at its commit, because the commit lacks a file, or a record of one of its files lacks a field,
 that the measurement reads (`Absent`, raised where the file or field is read), is recorded as not
@@ -50,8 +51,8 @@ Usage: python3 scripts/progress.py [--ref REV] [--update] [--check] [--vol2-html
              if CHANGELOG.md's dated releases, in order, are not those of that commit (a release added: then
              run --update; one removed or moved), if CHANGELOG.md has a heading that looks like a release but
              is not in the form above, if the history cannot be continued (a stored commit no longer an
-             ancestor, a change to the headings that is not a one-to-one rename and that the "renamed" table
-             does not state), or if a release that a committed version of the history measured is no longer
+             ancestor, a stored heading CHANGELOG.md no longer has that the "renamed" table does not
+             account for), or if a release that a committed version of the history measured is no longer
              measured, or is no longer in the history and the "renamed" table does not say what became of it;
   --vol2-html PATH (pg78255-images.html) rewrites data/vol2_labels.json from it and stops: commit it, then
              run --update, which reads the list from the commit.
@@ -62,7 +63,7 @@ import json, logging, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen_axiomcheck import declared   # (full name, is theorem) of a Lean file's public declarations
 
-VERSION = "1.3.0"
+VERSION = "1.4.0"
 RELEASED = "2026-11-30"
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -795,8 +796,9 @@ RULES = {
     "newest entry": "a daily snapshot: the last commit of the first-parent line whose CHANGELOG.md has this "
                     "release as its newest entry and whose commit date, as git records it, in UTC, is on or "
                     "before the release's date, so that no work committed after the release's day is counted "
-                    "for it. It is chosen when the release is first measured, then stored in "
-                    "data/progress_history.json and kept; only the newest release's commit moves, at each "
+                    "for it when it is chosen. It is chosen when the release is first measured, then stored in "
+                    "data/progress_history.json and kept, also if the release's heading is later corrected to "
+                    "a date before that commit's; only the newest release's commit moves, at each "
                     "update, to the last such commit that descends from it, until a newer release heading "
                     "appears. If no commit qualifies, the release is not measurable",
     "commit date": "for a release older than the first commit with a CHANGELOG.md, which no commit has as its "
@@ -808,9 +810,9 @@ HISTORY_FILE = "data/progress_history.json"
 
 class HistoryError(Exception):
     """The history cannot be continued from git and the stored history alone: a stored commit that is no longer
-    an ancestor of the commit measured (a history rewrite), or a change to the release headings stored that is
-    not a one-to-one rename and that the "renamed" table does not state. The message says what the maintainer
-    must do; --update stops with it, --check reports it."""
+    an ancestor of the commit measured (a history rewrite), or a release heading stored that CHANGELOG.md no
+    longer has and that the "renamed" table does not account for. The message says what the maintainer must
+    do; --update stops with it, --check reports it."""
 
 
 def changelog_at(c):
@@ -875,12 +877,19 @@ def follow(name, renamed, names):
     return "release", name
 
 
+# What to do when one heading would name two releases: the history's "renamed" table maps headings to
+# headings, so it cannot say that a heading named one release before a correction and another after it.
+REUSED = ("if another release now has that heading (a heading given to a different release in the same "
+          "correction), make the two corrections in two separate commits instead (docs/MAINTAINING.md)")
+
+
 def carry_over(stored, renamed, now, ref):
-    """The stored points under the release headings of `now` ({name now: stored point}) and the "renamed"
-    table, with a one-to-one rename it proves added to it: one stored heading no longer in `now`, at the same
-    place counted from the oldest as the one heading of `now` that nothing stored has, with as many headings
-    stored as `now` has and every other one unchanged. HistoryError for any other change that the table does
-    not state, and for a table that names a heading wrongly or takes one that `now` still has."""
+    """The stored points under the release headings of `now` ({name now: stored point}), and the "renamed"
+    table as stored: a stored heading that `now` has keeps its point, and one that `now` no longer has goes
+    where the table takes it (its heading now, or nowhere if the table marks the release removed). Nothing is
+    inferred from the headings' places. HistoryError for a stored heading that the table does not account for,
+    for a table that names a heading wrongly or takes one that `now` still has, and for two releases that come
+    to one heading."""
     names = [release_name(r) for r in now]
     renamed = dict(renamed)
     for old, new in renamed.items():
@@ -890,42 +899,31 @@ def carry_over(stored, renamed, now, ref):
                                    'heading without its "## " ("X.Y.Z — YYYY-MM-DD" or "YYYY-MM-DD") or null')
         if old in names:
             raise HistoryError(f'{HISTORY_FILE}\'s "renamed" table takes {old!r} to {new!r}, but CHANGELOG.md '
-                               f"at {short(ref)} still has the heading {old!r}: remove that entry, commit, and run "
-                               "python3 scripts/progress.py --update again")
-    kept, order, vanished, by_name = {}, [], [], {}
+                               f"at {short(ref)} still has the heading {old!r}: if it is still that release's "
+                               "heading, remove the entry, commit, and run python3 scripts/progress.py --update "
+                               f"again; {REUSED}")
+    kept, vanished = {}, []
     for key, p in stored:
         name = release_name(key)
-        by_name[name] = p
         status, target = follow(name, renamed, names)
         if status == "removed":
             continue
         if status == "unaccounted":
             vanished.append(name)
-            order.append(name)
             continue
         if target in kept:
             raise HistoryError(f"two releases of the history stored at {short(ref)} come to the heading "
                                f"{target!r}: correct {HISTORY_FILE}'s \"renamed\" table, commit, and run "
-                               "python3 scripts/progress.py --update again")
+                               f"python3 scripts/progress.py --update again; {REUSED}")
         kept[target] = p
-        order.append(target)
     if vanished:
-        now_order = list(reversed(names))
-        places = ([k for k, (a, b) in enumerate(zip(order, now_order)) if a != b]
-                  if len(order) == len(now_order) else [])
-        if (len(vanished) == 1 and len(places) == 1 and order[places[0]] == vanished[0]
-                and now_order[places[0]] not in kept):
-            renamed[vanished[0]] = now_order[places[0]]
-            kept[now_order[places[0]]] = by_name[vanished[0]]
-        else:
-            listed = ", ".join(repr(v) for v in vanished)
-            raise HistoryError(f"the release heading{'s' if len(vanished) > 1 else ''} {listed} of the history "
-                               f"stored at {short(ref)} {'are' if len(vanished) > 1 else 'is'} no longer in "
-                               f"CHANGELOG.md, and the change is not a one-to-one rename (one heading changed in "
-                               "place, every other heading as stored): say what became of each in "
-                               f"{HISTORY_FILE}'s \"renamed\" table, its heading now or null if the release was "
-                               f"removed (for example \"renamed\": {{\"{vanished[0]}\": \"<its heading now>\"}}), "
-                               "commit that, and run python3 scripts/progress.py --update again")
+        listed = ", ".join(repr(v) for v in vanished)
+        raise HistoryError(f"the release heading{'s' if len(vanished) > 1 else ''} {listed} of the history "
+                           f"stored at {short(ref)} {'are' if len(vanished) > 1 else 'is'} no longer in "
+                           f"CHANGELOG.md: say what became of each in {HISTORY_FILE}'s \"renamed\" table, its "
+                           "heading now or null if the release was removed (for example \"renamed\": "
+                           f"{{\"{vanished[0]}\": \"<its heading now>\"}}), commit that, and run python3 "
+                           "scripts/progress.py --update again; no heading is matched by its place")
     for name, p in kept.items():
         c = p.get("commit")
         if c is None:
@@ -1007,9 +1005,9 @@ def history(ref, lists=None):
                                     "the commit the history runs through",
                      "rules": RULES,
                      "renamed": "release headings corrected after they were stored: the heading as stored, and "
-                                "its heading now (null: the release was removed). scripts/progress.py adds a "
-                                "one-to-one rename (one heading changed in place, every other one as stored); "
-                                "any other correction stops it until it is stated here"},
+                                "its heading now (null: the release was removed), entered by the maintainer. "
+                                "scripts/progress.py infers none: a heading stored that CHANGELOG.md no longer "
+                                "has stops it until it is stated here"},
             "renamed": renamed,
             "points": points}
 
