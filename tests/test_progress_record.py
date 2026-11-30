@@ -76,6 +76,8 @@ class Scratch:
         self.path = Path(path)
         self.path.mkdir(parents=True)
         self.git("init", "-q", "-b", "main")
+        self.git("config", "gc.auto", "0")
+        self.git("config", "maintenance.auto", "false")
         self.n = 0
 
     def git(self, *args, day="2026-01-01"):
@@ -438,6 +440,10 @@ class ProgressRecord(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             clone = Path(d) / "clone"
             subprocess.run(["git", "clone", "-q", "--shared", "--no-checkout", str(ROOT), str(clone)], check=True)
+            # git may start maintenance in the background after a commit; it would still be writing
+            # when the scratch directory is removed
+            for key, value in (("gc.auto", "0"), ("maintenance.auto", "false")):
+                subprocess.run(["git", "-C", str(clone), "config", key, value], check=True)
             subprocess.run(["git", "-C", str(clone), "checkout", "-q", "--detach", head], check=True)
             p = module("progress")
             p.LEAN_GIT = str(clone)
@@ -916,6 +922,10 @@ class ProgressRecord(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             clone = Path(d) / "clone"
             subprocess.run(["git", "clone", "-q", "--shared", "--no-checkout", str(ROOT), str(clone)], check=True)
+            # git may start maintenance in the background after a commit; it would still be writing
+            # when the scratch directory is removed
+            for key, value in (("gc.auto", "0"), ("maintenance.auto", "false")):
+                subprocess.run(["git", "-C", str(clone), "config", key, value], check=True)
             subprocess.run(["git", "-C", str(clone), "checkout", "-q", "--detach", head], check=True)
             path = clone / "data" / "progress_history.json"
             h = json.loads(path.read_text(encoding="utf-8"))
@@ -960,6 +970,10 @@ class ProgressRecord(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             clone = Path(d) / "clone"
             subprocess.run(["git", "clone", "-q", "--shared", "--no-checkout", str(ROOT), str(clone)], check=True)
+            # git may start maintenance in the background after a commit; it would still be writing
+            # when the scratch directory is removed
+            for key, value in (("gc.auto", "0"), ("maintenance.auto", "false")):
+                subprocess.run(["git", "-C", str(clone), "config", key, value], check=True)
             subprocess.run(["git", "-C", str(clone), "checkout", "-q", "--detach", head], check=True)
             items = json.loads((clone / "data" / "vol1_items.json").read_text(encoding="utf-8"))
             k = next(k for k, x in enumerate(items) if x["cat"] == "assertion" and x["range"] == "60-97")
