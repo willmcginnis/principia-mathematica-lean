@@ -25,8 +25,8 @@ anything that changes a figure without meeting a milestone. It touches:
 - [CHANGELOG.md](../CHANGELOG.md), and the version and date in [CITATION.cff](../CITATION.cff) when it
   starts a new release.
 
-Documents state the current rule or fact: when and by whom it changed goes in the commit message, and in
-CHANGELOG.md when it changes a figure or a claim. A document carries a date only where the date is itself a
+Documents state the current rule or fact: when and by whom it changed goes in the commit message;
+CHANGELOG.md says what changed. A document carries a date only where the date is itself a
 fact about its subject (a measurement, a decision in the decisions log, a report sent); such a line is marked
 `<!-- dated-fact -->` where `tests/test_doc_hygiene.py` would otherwise read it as a note of who edited the
 page and when.

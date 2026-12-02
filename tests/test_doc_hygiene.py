@@ -24,6 +24,7 @@ repository and, with a mistake planted, on a copy of the text:
 import io
 import os
 import re
+import subprocess
 import sys
 import tokenize
 import unittest
@@ -54,13 +55,10 @@ RESTATED_SHINGLES = 8
 
 
 def tracked(suffixes):
-    """The repository's files with one of the suffixes, relative to the root, outside .lake and .git."""
-    out = []
-    for path in sorted(ROOT.rglob("*")):
-        rel = path.relative_to(ROOT)
-        if path.is_file() and path.suffix in suffixes and not {".lake", ".git"} & set(rel.parts):
-            out.append(rel.as_posix())
-    return out
+    """The repository's files with one of the suffixes, tracked or not ignored, relative to the root."""
+    out = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"], cwd=ROOT,
+                         capture_output=True, text=True, check=True).stdout.split("\0")
+    return sorted(f for f in out if f and os.path.splitext(f)[1] in suffixes and (ROOT / f).is_file())
 
 
 def markdown_lines(text, rel):

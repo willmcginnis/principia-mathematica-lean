@@ -1756,10 +1756,10 @@
                   "ideas",
                   "check against"
                 ],
-                "note": "A shallow embedding has reached ✱20 here, with steps still admitted.",
+                "note": "A shallow embedding has reached ✱20 here, with 78 steps admitted.",
                 "known": [
                   {
-                    "work": "Neo-Principia (Rocq, MIT): ✱20 with 78 admitted steps; its own audit names the scope of incomplete symbols and host equality hiding reducibility as the open problems: a careful record to learn from",
+                    "work": "Neo-Principia (Rocq, MIT): ✱20 with 78 admitted steps; its own audit lists among its defects the scoping of incomplete symbols and that the axiom of reducibility cannot be implemented, noting that Rocq's own equality hides the need for it: a careful record to learn from",
                     "evidence": "measured",
                     "source": [
                       {
@@ -1770,6 +1770,11 @@
                         "in": "neo",
                         "path": "docs/5_audit.md",
                         "lines": "17-21"
+                      },
+                      {
+                        "in": "neo",
+                        "path": "docs/5_audit.md",
+                        "lines": "108"
                       }
                     ]
                   },
