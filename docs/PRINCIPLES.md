@@ -51,16 +51,15 @@ theorem is required to pass under each.
 A reader can tell from a theorem which of PM's rules its proof uses, and nothing else is assumed.
 
 - PM's primitive propositions are the rules of an embedded proof system, not Lean axioms. There is no `sorry`,
-  no `native_decide` and no added axiom, and every PM theorem reports "does not depend on any axioms"
-  ([VERIFICATION.md](VERIFICATION.md)).
+  no `native_decide` and no added axiom, and every PM theorem reports "does not depend on any axioms"; the
+  full list of what the repository may not contain, and its one exception, is in
+  [VERIFICATION.md](VERIFICATION.md).
 - The rules beyond ✱1–✱11, the axiom of reducibility and comprehension, are opt-in: a theorem that uses one
   takes its class in its signature, and `RedCheck.lean` checks the signatures against the proofs.
   Comprehension, which no numbered PM proposition uses, is kept and "marked for what it is for"
   ([TYPES_DESIGN.md](TYPES_DESIGN.md), decision 13; §5, Q2).
 
 ## 5. Check PM's claims
-
-Added 2026-10-12 (maintainer).
 
 When PM asserts something about its own system (that two methods are equivalent, that proofs carry over "by
 merely repeating previous proofs", that one hierarchy "can be derived" from another, that a construction
@@ -77,24 +76,21 @@ Each such claim is listed in [PM_CLAIMS.md](PM_CLAIMS.md) with its page and stat
 
 ## 6. Search prior work first
 
-Added 2026-10-12 (maintainer).
-
 Before any task is started, and as the first step of every task, prior work is searched in depth: existing
 formalizations (Lean, Rocq/Coq, Isabelle, HOL, Metamath, Mizar, Agda), papers, theses, talks and
-repositories. Several independent search tools are used and their findings compared. An earlier search
-found a formalization of PM that had gone much further than expected.
+repositories. Several independent search and deep-research tools are used and their findings compared. An
+earlier search found a formalization of PM that had gone much further than expected.
 
 - The purposes: to save work, to get ideas, to learn early whether a task is easy, hard or a dead end, and
   to have independent work to check ours against.
 - Findings are recorded per task, in [ROADMAP.md](ROADMAP.md): what exists, how far it got, its license,
-  whether it can be reused, and how well each finding is established (measured from the source, documented
-  in a paper or README, or unverified). "Not found" means not found by the searches so far.
+  whether it can be reused, and how well each finding is established (the evidence levels are defined in
+  [How the plan is organized](ROADMAP.md#how-the-plan-is-organized)). "Not found" means not found by the
+  searches so far.
 - Code is never copied from unlicensed repositories; ideas only.
 - The searches are cheap and independent of each other, so they run ahead of the work they inform.
 
 ## 7. The order is a plan, not a contract
-
-Added 2026-10-12 (maintainer).
 
 Work moves when it fits better elsewhere or costs little, and the reason is recorded.
 
@@ -103,3 +99,11 @@ Work moves when it fits better elsewhere or costs little, and the reason is reco
   choice is not mistaken for a dependency.
 - When a task moves, [ROADMAP.md](ROADMAP.md) records where it was and why
   ([data/roadmap.json](../data/roadmap.json), field `moved`).
+
+## 8. One source, many checkers
+
+PM is formalized once, here, in Lean, and that development is the single source. Other foundations do not get
+their own rewrite of PM: they receive the same derivations through an automatic export and check them, as one
+carefully written program can be compiled by several independent compilers. Work below the Lean development
+checks it; it does not replace it. Several checkers can all accept a wrongly translated statement, so the
+translation itself is also checked (adequacy, in [ROADMAP.md](ROADMAP.md)).

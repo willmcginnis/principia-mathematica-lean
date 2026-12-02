@@ -12,15 +12,18 @@ proved in each particular case"), add it to [docs/PM_CLAIMS.md](docs/PM_CLAIMS.m
 
 ## The rules a proof must keep
 
-- No `sorry`, `native_decide`, `axiom`, `unsafe`, `implemented_by` or `extern`.
+- No `sorry`, `native_decide`, `axiom`, `unsafe`, `implemented_by` or `extern`
+  ([docs/VERIFICATION.md](docs/VERIFICATION.md) gives the one exception, outside the library).
 - PM theorems are derived in the embedded system (`Thm` for ✱1–✱5, `QThm S` from ✱9 on), from PM's own
   primitive propositions. They must report "does not depend on any axioms".
 - State every theorem for an arbitrary family `V` and system `S : Sys V`. If it uses ✱12·1 or ✱12·11, take
   `[Reducibility S]` in its signature; if it uses comprehension, take `[Comprehension S]`. Do not pass the
-  evidence any other way (for example as `h : S.red = true`): `RedCheck.lean` flags that.
-- Follow PM's proof. Write one Lean line per *Dem.* line, or one step per proposition of PM's bracketed hint,
-  in PM's order. Write displayed chains as `calc` blocks (`PM/Chain.lean`), one line per PM line, with PM's
-  citation in a comment. Use silently only the steps PM leaves tacit, as listed in the file header.
+  evidence any other way (for example as `h : S.red = true`): `RedCheck.lean` flags that
+  ([docs/PRINCIPLES.md](docs/PRINCIPLES.md) §4).
+- Follow PM's proof ([docs/FIDELITY.md](docs/FIDELITY.md#the-standard) states the standard): one Lean line
+  per *Dem.* line, or one step per proposition of PM's bracketed hint, in PM's order. Write displayed chains
+  as `calc` blocks (`PM/Chain.lean`), one line per PM line, with PM's citation in a comment. Use silently
+  only the steps PM leaves tacit, as listed in the file header.
 
 ## Naming and source references
 
@@ -39,7 +42,8 @@ The names below are the repository's own. Names for export to formalization plat
 - Cite pages of the **1910 print** of Vol I (Vol II: 1912), as `p. 194` or `pp. 194–195`. The page
   markers of Gutenberg eBook #78050 follow the print. Quote PM exactly when a reading rests on its words.
 - Where the print looks wrong (a citation that does not give the step, a dropped double negation), say so in
-  the docstring rather than silently fixing it, and say what the proof uses instead.
+  the docstring rather than silently fixing it, and say what the proof uses instead
+  ([docs/PRINCIPLES.md](docs/PRINCIPLES.md) §1).
 
 ## Ledgers
 
@@ -74,9 +78,8 @@ Before a release, the maintainer also runs `scripts/release_check.sh` ([docs/VER
 the full statement mutation and the Mathlib counterparts, which take longer and download Mathlib.
 
 If you add theorems, also run `python3 scripts/gen_axiomcheck.py`, so that `AxiomCheck.lean` covers them.
-After committing, run `python3 scripts/progress.py --update`, then `python3 scripts/roadmap_chart.py` and
-`python3 scripts/render.py`, to refresh `docs/PROGRESS.md`, the progress record and its charts, and commit
-the result. Update the counts in `docs/FIDELITY.md` if they change, and add a line to `CHANGELOG.md`. A routine
+Then follow [docs/MAINTAINING.md](docs/MAINTAINING.md#a-routine-update), *A routine update*: the work, then
+the record. Update the counts in `docs/FIDELITY.md` if they change, and add a line to `CHANGELOG.md`. A routine
 update does not touch `README.md`, which changes only at a major milestone
 ([docs/MAINTAINING.md](docs/MAINTAINING.md)). Do not edit
 generated files (`PM/Statements.lean`, `PM/QuantLift.lean`, `AxiomCheck.lean`, the counterpart checks) by

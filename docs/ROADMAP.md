@@ -3,9 +3,9 @@
 What this project plans to do, how the pieces depend on each other, which tasks wait for others and why,
 and what is already known about each from prior work. <!-- deps: none --> PM's claims about its own system, and their status,
 are in [PM_CLAIMS.md](PM_CLAIMS.md); decisions already taken are in [TYPES_DESIGN.md](TYPES_DESIGN.md);
-measured progress is in [PROGRESS.md](PROGRESS.md). This page was last revised on 2026-10-12, with the
-statuses of the commit that contains it; the counts in it are read from PROGRESS.md, PM_CLAIMS.md and the
-✱9 ledger (data/star9f_ledger.json) when it is generated, not copied by hand.
+measured progress is in [PROGRESS.md](PROGRESS.md). Statuses are those of the commit that contains this
+page; the counts in it are read from PROGRESS.md, PM_CLAIMS.md and the ✱9 ledger (data/star9f_ledger.json)
+when it is generated, not copied by hand.
 
 <!-- generated:overviewchart:start -->
 <picture>
@@ -16,38 +16,13 @@ statuses of the commit that contains it; the counts in it are read from PROGRESS
 
 ## Principles
 
-**Search prior work first.** Before any task is started, and as the first step of every task, prior work
-is searched in depth: existing formalizations (Lean, Rocq/Coq, Isabelle, HOL, Metamath, Mizar, Agda),
-papers, theses, talks and repositories. Several independent search and deep-research tools are used and
-their findings compared. An earlier search found a formalization of PM that had gone much further than
-expected, so this is not a formality. The search saves work, gives ideas, shows early whether a task is
-easy, hard or a dead end, and gives independent work to check ours against. Findings are recorded per
-task: what exists, how far it got, its license, and whether its ideas can be reused. Code is never copied
-from unlicensed repositories; ideas only. The searches are cheap and independent of each other, so all of
-them can run now, ahead of the work they inform. The search is not a separate task: it opens every task.
-What the searches so far found is listed under each subgroup below.
-
-**Check PM's claims.** When PM asserts something about its own system (that two methods are equivalent,
-that proofs carry over "by merely repeating previous proofs", that a construction "covers all the cases"),
-the assertion is treated as a theorem to check in Lean, not an assumption to adopt. Each claim is listed in
-[PM_CLAIMS.md](PM_CLAIMS.md) with its page and status, and is checked when its chapter is reached. A claim
-found not to hold as stated is a result, recorded as such. Every row of PM_CLAIMS.md belongs to exactly one
-task of this plan, most of them in the subgroup *PM's claims about its own system*, grouped by the page's
-sections and by the kind of work they ask for; a task with claims is done exactly when each of its claims
-is checked. Open: PM_CLAIMS.md covers only the pages read for it, the Introduction and ✱1–✱21, so the
-claims PM makes in ✱22–✱97 (for example ✱25's "Proofs will not be given, as they proceed precisely as
-in ✱24", p. 241) are not yet catalogued.
-
-**One source, many checkers.** PM is formalized once, here, in Lean, and that development is the single
-source. Other foundations do not get their own rewrite of PM: they receive the same derivations through an
-automatic export and check them, as one carefully written program can be compiled by several independent
-compilers. Work below the Lean development checks it; it does not replace it. Several checkers can all
-accept a wrongly translated statement, so the translation itself is also checked (adequacy, below).
-
-**The order is a plan, not a contract.** Work moves when it fits better elsewhere or costs little, and the
-reason is recorded. Small tasks that are independent of the rest are done early. A task placed later than
-its dependencies require says so (*by choice*, with the reason), and a task that has moved says where it
-was and why ([Tasks that moved](#tasks-that-moved)). <!-- deps: none -->
+The project's standing principles are in [PRINCIPLES.md](PRINCIPLES.md). Four of them shape this plan: check
+PM's claims (§5), search prior work first (§6), the order is a plan, not a contract (§7), and one source,
+many checkers (§8). For the claims: every row of PM_CLAIMS.md belongs to exactly one task of this plan, most
+of them in the subgroup *PM's claims about its own system*, grouped by the page's sections and by the kind
+of work they ask for, and a task with claims is done exactly when each of its claims is checked; which pages
+PM_CLAIMS.md covers is stated in its Scope paragraph. What the searches for prior work found so far is
+listed under each subgroup below.
 
 ## How the plan is organized
 
@@ -445,8 +420,8 @@ With one maintainer, the limit is not how many tasks could start but how many de
 person can make. So one principal task on PM's text and one bounded support task are in review at a time;
 searches, mappings and isolated proofs are prepared alongside; changes to shared interfaces are made one at
 a time; long builds run against pinned commits; and coherent changes are released together. Decisions are
-batched, and where an open choice is cheap to build both ways, both are built and both must pass, as the
-project already does for the readings of "predicative".
+batched, and where an open choice is cheap to build both ways, both are built and both must pass
+([PRINCIPLES.md](PRINCIPLES.md) §3), as the project already does for the readings of "predicative".
 
 ### Waits for a dependency
 
@@ -528,7 +503,7 @@ Nothing else is held back: any task whose dependencies are met and that is not l
 
 ### Tasks that moved
 
-The order is a plan, not a contract. When a task moves, it keeps a note of where it was and why:
+Why tasks move: [PRINCIPLES.md](PRINCIPLES.md) §7. When a task moves, it keeps a note of where it was and why:
 
 <!-- generated:moves:start -->
 | Task | Before | Why it moved |
@@ -763,7 +738,8 @@ Out of scope:
   each result rests on.
 - Cryptography, and claims about it.
 - New mathematics beyond PM itself: the aim is to check what Whitehead and Russell wrote, not to extend it.
-- Rewriting PM separately for each foundation (see "One source, many checkers").
+- Rewriting PM separately for each foundation (see "One source, many checkers",
+  [PRINCIPLES.md](PRINCIPLES.md) §8).
 - Lean as a whole, beyond the kernel fragment this project exercises (not features or library axioms it
   does not use): of that fragment, this repository records the census and the external re-check.
   Verification of the fragment is a milestone on the companion board ([Tracked elsewhere](#tracked-elsewhere)).

@@ -25,6 +25,12 @@ anything that changes a figure without meeting a milestone. It touches:
 - [CHANGELOG.md](../CHANGELOG.md), and the version and date in [CITATION.cff](../CITATION.cff) when it
   starts a new release.
 
+Documents state the current rule or fact: when and by whom it changed goes in the commit message, and in
+CHANGELOG.md when it changes a figure or a claim. A document carries a date only where the date is itself a
+fact about its subject (a measurement, a decision in the decisions log, a report sent); such a line is marked
+`<!-- dated-fact -->` where `tests/test_doc_hygiene.py` would otherwise read it as a note of who edited the
+page and when.
+
 It does **not** touch `README.md`. Check before committing: `git diff --stat` should not list it, and
 `python3 scripts/progress.py --check`, `python3 scripts/render.py --check` and
 `python3 scripts/roadmap_chart.py --check` must pass (all three are steps of `tests/run_all.sh`, and the last
@@ -162,20 +168,13 @@ the milestones one carries only the number met.
 
 ## Versions
 
-[CHANGELOG.md](../CHANGELOG.md) states the rule for the version of the record: **major** when a claim is
-withdrawn, **minor** for new results (new figures, rows or pages), **patch** for wording that changes no
-figure and no claim. A change to layout alone, with nothing withdrawn, is minor if it adds a page and a
-patch otherwise. The newest version and its date are copied into [CITATION.cff](../CITATION.cff), and
-`tests/test_record_version.py` checks the copy. The export names have their own versions
-([VERSIONING.md](VERSIONING.md)).
+[CHANGELOG.md](../CHANGELOG.md) states the rule for the version of the record. The newest version and its
+date are copied into [CITATION.cff](../CITATION.cff), and `tests/test_record_version.py` checks the copy.
+The export names have their own versions ([VERSIONING.md](VERSIONING.md)).
 
 ## Which page takes what
 
-| Page | Takes | Changes |
-|---|---|---|
-| [README.md](../README.md) | what the project is, how far it is in one chart, the milestones, what the proofs establish, how to build | at a major milestone |
-| [PROGRESS.md](PROGRESS.md) | every current figure, with charts | at every routine update |
-| [HISTORY.md](HISTORY.md) | the figures at each dated release | at every record update (the commit the history runs through; the newest release's row while commits dated on its day are added) and a row at each new release |
-| [ROADMAP.md](ROADMAP.md) | the plan, its tasks and their status | when the plan or a task's status changes |
-| [VERIFICATION.md](VERIFICATION.md) | the checks and their expected output, with their counts | when a check or its output changes |
-| [CHANGELOG.md](../CHANGELOG.md) | what changed, release by release | at every release |
+What each page under `docs/` takes, and how often it changes, is in [docs/README.md](README.md).
+[README.md](../README.md) takes what the project is, how far it is in one chart, the milestones, what the
+proofs establish and how to build, and changes at a major milestone; [CHANGELOG.md](../CHANGELOG.md) takes
+what changed, release by release.

@@ -263,8 +263,8 @@ it does not, is in [SEMANTICS.md](SEMANTICS.md).
 
 The proof system `QThm S` has PM's rules beyond ✱1–✱11 as opt-in modules
 ([ARCHITECTURE.md](ARCHITECTURE.md)). A theorem that uses a rule takes its class in its signature
-(`[Reducibility S]`, `[Comprehension S]`). That this is so is the repository's convention, and `RedCheck.lean`
-checks it from the proofs, including evidence passed in any other way (such as an explicit hypothesis
+(`[Reducibility S]`, `[Comprehension S]`; [PRINCIPLES.md](PRINCIPLES.md) §4), and `RedCheck.lean` checks it
+from the proofs, including evidence passed in any other way (such as an explicit hypothesis
 `h : S.red = true`). The table is from the signatures; RedCheck finds the same from the proofs, with 0
 disagreements.
 

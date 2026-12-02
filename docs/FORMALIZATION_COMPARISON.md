@@ -2,15 +2,13 @@
 
 A dated survey of the formalizations of *Principia Mathematica*, this one included. It was measured on
 2026-10-11 (this project's row on 2026-10-12, at commit `27b4f85`); the **Measured** column gives the date and,
-where it was recorded, the commit of each row. It moved here on 2026-10-12 from the README of the companion
-[text audit](https://github.com/willmcginnis/principia-mathematica-text-audit), with its definitions,
-qualifications, dates and footnotes unchanged except for links. The claims about other projects have not been
-re-measured since. If your project's row is wrong or out of date, please open an issue.
+where it was recorded, the commit of each row. The claims about other projects have not been re-measured
+since. If your project's row is wrong or out of date, please open an issue.
 
-**License.** As in the text audit, where it first appeared, this document is dedicated to the public domain under
-[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/); the legal code is in
-[LICENSE-CC0](../LICENSE-CC0). The rest of this repository is under `MIT OR Apache-2.0` (see
-[the README](../README.md#license)).
+**License.** As in the companion [text audit](https://github.com/willmcginnis/principia-mathematica-text-audit),
+where it first appeared, this document is dedicated to the public domain under
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/); the legal code is in [LICENSE-CC0](../LICENSE-CC0).
+The rest of this repository is under `MIT OR Apache-2.0` (see [the README](../README.md#license)).
 
 Measured by us on 2026-10-11 from each project's own files. Only facts and numbers are given here; no code or
 text from the projects is included.

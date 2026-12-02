@@ -7,7 +7,28 @@ in [docs/HISTORY.md](docs/HISTORY.md).
 Releases carry a version from 1.0.0 on; the entries before it are dated only. It is the version of this
 record, not of the export names, which [docs/VERSIONING.md](docs/VERSIONING.md) numbers separately: **major**
 when a claim is withdrawn, **minor** for new results (new figures, rows or pages), **patch** for wording that
-changes no figure and no claim. The latest version and its date are also in [CITATION.cff](CITATION.cff).
+changes no figure and no claim; a change to layout alone, with nothing withdrawn, is minor if it adds a page
+and a patch otherwise. The latest version and its date are also in [CITATION.cff](CITATION.cff).
+
+## 1.0.1 — 2026-12-02
+
+- **Each principle stated once, and no notes of who edited a page and when** (docs/PRINCIPLES.md,
+  docs/ROADMAP.md, docs/MAINTAINING.md, docs/TYPES_DESIGN.md, docs/VERIFICATION.md,
+  docs/FORMALIZATION_COMPARISON.md, CONTRIBUTING.md, CHANGELOG.md, tests/test_doc_hygiene.py,
+  tests/README.md): docs/PRINCIPLES.md is the one home of the project's principles. docs/ROADMAP.md's
+  "Principles" section, which stated four of them again, now points to it and keeps only its own rule that
+  every row of PM_CLAIMS.md belongs to one task; "One source, many checkers", stated before only in the
+  roadmap, is PRINCIPLES.md §8. Where the copies differed, PRINCIPLES.md §6 now points to the roadmap's four
+  evidence levels for prior work (it listed three), and the roadmap's note on which pages PM_CLAIMS.md
+  covers, older than that page's own Scope paragraph, gives way to it. Other rules stated twice now point to
+  their home: the forbidden constructs to docs/VERIFICATION.md, the standard of fidelity to
+  docs/FIDELITY.md, the opt-in rules and slips in the print to docs/PRINCIPLES.md, the two commits of an
+  update to docs/MAINTAINING.md, and which page changes when to docs/README.md; the version rule is stated
+  once, in this file. The lines that said who edited a page and when (three in PRINCIPLES.md, three heading
+  suffixes in TYPES_DESIGN.md, the roadmap's out-of-date note of when it was revised,
+  FORMALIZATION_COMPARISON.md's note of its move) are removed, and docs/MAINTAINING.md says where such notes
+  go. tests/test_doc_hygiene.py fails on such a note and on a principle restated outside PRINCIPLES.md. No
+  figure and no claim changed.
 
 ## 1.0.0 — 2026-11-30
 

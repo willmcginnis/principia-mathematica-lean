@@ -56,7 +56,7 @@ QF  := atom P xs | app1 f x | app2 f x y | neg p | or p q | all {τ} (φ : V τ 
     a first-order function of a second-order function;
   - Church's cumulative r-types.
 
-### 3. (a) "Predicative": two styles (revised 2026-10-11, the maintainer's decision on Q1)
+### 3. (a) "Predicative": two styles (decision Q1, §5)
 
 PM's text has two definitions.
 
@@ -179,7 +179,7 @@ x = b, …) would then need three extra steps:
 PM does none of this; it substitutes. `q12_1_var` keeps that shape as a corollary, and `q12_1_of_var`
 shows the two shapes agree (decision 7).
 
-### 5. The order check: two readings of a real function variable (revised 2026-10-11, the maintainer's decision on Q3)
+### 5. The order check: two readings of a real function variable (decision Q3, §5)
 
 **Decision (maintainer, 2026-10-11 ~19:00): both readings, as styles; both must pass.** Each is its own
 module, and it combines with either reading of "predicative" (decision 3), giving four styles
@@ -409,7 +409,7 @@ not help. `trap_unit_compr` (from an external review) does the same at `U` with 
 **Rejected:** an eigenvariable form of ✱10·11 over explicit contexts. It would change the statement or
 proof of every ✱10–✱11 theorem.
 
-### 13. Rules as opt-in capabilities (revised 2026-10-11, the maintainer's decision on Q2; revised 2026-10-15, ruling 74)
+### 13. Rules as opt-in capabilities (decision Q2, §5; ruling 74)
 
 The proof system is `QThm S` for a system `S : Sys V` over the family of variables `V` (PM/Quant.lean):
 two flags, `compr` and `red`, and a style of predicativity (decision 3). The constructors `compr1`/`compr2` need a proof of `S.compr = true`,
@@ -635,8 +635,7 @@ theorems and the golden theorems are axiom-free.
 | `PM.check_pinned_star1_4_variant` | propext, Quot.sound | the check theorem pinning the last of them (Checks/PinnedStatements.lean) |
 | `injEq` lemmas of `F`, `QF`, `Ty`, `Sh`, `Style`, `Sys`, `QModel`, and of ✱9's syntax `F9.EF`, `F9.PF`, `F9.PE`, `F9.Reading` (29), `instReprF`, `instReprF.repr` | propext | compiler-generated |
 
-No `sorry`, `native_decide`, `axiom`, `unsafe`, `implemented_by` or `extern` in the library (checked by
-search). The one exception outside it, the export tool's `unsafe def main`, is described in
+What the repository may not contain, the search that checks it, and the one exception are in
 [VERIFICATION.md](VERIFICATION.md).
 
 ## 5. Decisions log and open questions
