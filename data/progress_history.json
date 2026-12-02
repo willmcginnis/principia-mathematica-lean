@@ -10,7 +10,8 @@
   "renamed": "release headings corrected after they were stored: the heading as stored, and its heading now (null: the release was removed), entered by the maintainer. scripts/progress.py infers none: a heading stored that CHANGELOG.md no longer has stops it until it is stated here"
  },
  "renamed": {
-  "1.0.0 — 2026-11-29": "1.0.0 — 2026-11-30"
+  "1.0.0 — 2026-11-29": "1.0.0 — 2026-11-30",
+  "1.0.1 — 2026-12-02": "1.1.0 — 2026-12-02"
  },
  "points": [
   {

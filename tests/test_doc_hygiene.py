@@ -2,27 +2,30 @@
 restated outside docs/PRINCIPLES.md.
 
 A review found three principles of docs/PRINCIPLES.md each opening with a line that said who added it and on
-which day, and four principles stated again, in full, in docs/ROADMAP.md, two of the copies having drifted
-from the originals. docs/MAINTAINING.md (A routine update) says where such notes go instead: the commit
+which day, and three principles stated again, in full, in docs/ROADMAP.md, two of the copies having drifted
+from the originals (a fourth, stated only there, is now PRINCIPLES.md §8). docs/MAINTAINING.md (A routine update) says where such notes go instead: the commit
 message, and CHANGELOG.md when a figure or a claim changes. Two checks, each a function run on the
 repository and, with a mistake planted, on a copy of the text:
 
 - `provenance_findings`: a line of a Markdown page, or of a comment or docstring of a Python or shell file,
   that records an edit with a calendar date (an edit verb up to 50 characters before the date, in the same
-  sentence, or an edit verb right after it), names the maintainer in parentheses as the one who edited it,
-  says that an edit was made at someone's request, or says when the page was edited for the last time. A
+  sentence, or an edit verb right after it), names the maintainer in parentheses as the one who edited it
+  (beside an edit verb, so that "contact the maintainer" is not read as a note), says that an edit was made
+  at someone's request, or says when the page was edited for the last time. A
   line is read joined to the next, so that a phrase broken across two lines is found. CHANGELOG.md,
   docs/EXPORT_LOG.md, the generated docs/HISTORY.md, the decisions log (docs/TYPES_DESIGN.md §5), fenced
   code, generated regions and the docstrings of the tests (which describe their fixtures, dates included)
   are not read: they are dated on purpose. A line whose date is itself a fact about its subject, and that
   would be read as such a note, carries the marker `dated-fact` (in Markdown `<!-- dated-fact -->`).
 - `restated_findings`: a paragraph of a Markdown page other than docs/PRINCIPLES.md that shares
-  RESTATED_SHINGLES or more runs of six words with one principle's section of docs/PRINCIPLES.md, and does
-  not link docs/PRINCIPLES.md. Only PRINCIPLES.md's sections are compared with: text repeated between other
+  RESTATED_SHINGLES or more runs of six words with one principle's section of docs/PRINCIPLES.md, unless it
+  links docs/PRINCIPLES.md (a Markdown link that resolves to it from the page) and fewer than half of its own
+  runs are shared: a linked summary passes, a copied paragraph fails, also with a source link appended. Only PRINCIPLES.md's sections are compared with: text repeated between other
   pages (quotations of PM, licence text, generated regions) is not this check's concern.
 """
 import io
 import os
+import posixpath
 import re
 import subprocess
 import sys
@@ -35,12 +38,13 @@ from common import ROOT
 MARKER = "dated-fact"
 DATE = r"\b20\d\d-\d\d-\d\d\b"
 EDIT_VERBS = (r"added|updated|revised|edited|moved|amended|corrected|rewritten|changed|renamed|introduced|"
-              r"removed|split|folded|merged|fixed|created|dropped|deleted|replaced|reworked|retired")
+              r"removed|split|folded|merged|fixed|created|dropped|deleted|replaced|reworked|retired|modified")
 PROVENANCE = re.compile(
     r"\b(?:%s)\b(?:(?!\. )[^\n]){0,50}?%s" % (EDIT_VERBS, DATE)  # an edit verb, then a date in the sentence
     + r"|%s\)?,?\s{0,3}(?:%s)\b" % (DATE, EDIT_VERBS)                # a date, then an edit verb
-    + r"|\(maintainer\)"
-    + r"|\bat (?:Will's|the maintainer's) request\b"
+    + r"|\b(?:%s)\b(?:(?!\. )[^\n]){0,50}?(?:\(maintainer\)|\bat (?:Will's|the maintainer's) request\b)" % EDIT_VERBS
+    + r"|\bat (?:Will's|the maintainer's) request\b(?:(?!\. )[^\n]){0,50}?\b(?:%s)\b" % EDIT_VERBS
+    + r"|\(maintainer\)\s+(?:%s)\b" % EDIT_VERBS               # the maintainer named as the editor
     + r"|\blast (?:revised|updated|edited|changed)\b",
     re.I)
 
@@ -176,12 +180,16 @@ def restated_findings(lines, rel, sections):
     """(file:line, principle, shared runs of six words) for each paragraph that restates a principle."""
     out = []
     for first, para in paragraphs(lines):
-        if "PRINCIPLES.md" in para:
-            continue
+        targets = re.findall(
+            r'''\]\(\s*<?([^#()<>\s]+)(?:#[^()<>\s]*)?>?(?:\s+(?:"[^"]*"|'[^']*'|\([^()]*\)))?\s*\)''',
+            para,
+        )
+        linked = any(posixpath.normpath(posixpath.join(posixpath.dirname(rel), target)) == PRINCIPLES
+                     for target in targets)
         mine = shingles(para)
         for heading, theirs in sections.items():
             shared = len(mine & theirs)
-            if shared >= RESTATED_SHINGLES:
+            if shared >= RESTATED_SHINGLES and (not linked or 2 * shared >= len(mine)):
                 out.append((f"{rel}:{first}", heading, shared))
     return out
 
@@ -216,7 +224,11 @@ class DocHygiene(unittest.TestCase):
                         "It moved here on 2026-10-12 from the README of another repository.",
                         "This page was last revised with the statuses of its commit.",
                         "A column (column added at Will's request).",
-                        "A rule of the page (2026-10-12) added for the roadmap."]:
+                        "A rule of the page (2026-10-12) added for the roadmap.",
+                        "Last modified by Will on 2026-12-02.",
+                        "A paragraph (maintainer) revised to say so.",
+                        "At the maintainer's request, we added this column.",
+                        "Edited docs/PRINCIPLES.md at the maintainer's request."]:
             with self.subTest(planted):
                 text = page % planted
                 self.assertTrue(provenance_findings(markdown_lines(text, "x.md"), "x.md"))
@@ -235,6 +247,7 @@ class DocHygiene(unittest.TestCase):
                      "Project Gutenberg replied on 2026-12-02.",
                      "The added rule is stated once.",
                      "It was corrected in the 1925 edition.",
+                     "Contact Will McGinnis (maintainer) with questions about this rule.",
                      "Fixed in the print of 2026-10-04. <!-- dated-fact -->",
                      "<!-- generated:x:start -->\nAdded 2026-10-12 (maintainer).\n<!-- generated:x:end -->",
                      "```\nAdded 2026-10-12 (maintainer).\n```"]:
@@ -252,19 +265,44 @@ class DocHygiene(unittest.TestCase):
 
     def test_a_planted_duplicate_fails(self):
         """A principle's own text (the longest paragraph of its section), pasted into another page's
-        paragraph, is found; the same paragraph with a link to PRINCIPLES.md passes, and so does one sentence
-        of a principle."""
-        text = (ROOT / PRINCIPLES).read_text(encoding="utf-8")
-        sections = principle_sections(text)
-        for heading in sections:
-            body = re.split(r"(?m)^## ", text.split(heading, 1)[1], maxsplit=1)[0].strip()
-            first = max(body.split("\n\n"), key=len)
-            with self.subTest(heading):
-                page = "# A page\n\nIntro.\n\n%s\n" % first
-                found = restated_findings(markdown_lines(page, "x.md"), "x.md", sections)
-                self.assertTrue(any(h == heading for _, h, _ in found), found)
-                linked = "# A page\n\n%s See [PRINCIPLES.md](PRINCIPLES.md).\n" % first
-                self.assertEqual(restated_findings(markdown_lines(linked, "x.md"), "x.md", sections), [])
+        paragraph, is found, also with a link to PRINCIPLES.md appended (with or without a title) or with the
+        file's name in plain text; a linked summary that quotes part of it passes, also when the link has a
+        title or its destination is on the next line, and so does one sentence of a principle. The same holds
+        for a planted principle written as a table, whose pipes are not words."""
+        real = (ROOT / PRINCIPLES).read_text(encoding="utf-8")
+        table = ("# Principles\n\n## 1. A planted principle\n\n"
+                 "| Case | What is done | Where it is recorded |\n|---|---|---|\n"
+                 "| A task that is small, or independent of the rest | It is done early rather than in its place "
+                 "in the plan | The plan |\n"
+                 "| A task placed later than its dependencies require | It is marked by choice, with the reason | "
+                 "The roadmap |\n")
+        links = ("[PRINCIPLES.md](PRINCIPLES.md)", '[PRINCIPLES.md](PRINCIPLES.md "Design principles")',
+                 "[PRINCIPLES.md](\nPRINCIPLES.md)")
+        for text in (real, table):
+            sections = principle_sections(text)
+            for heading in sections:
+                body = re.split(r"(?m)^## ", text.split(heading, 1)[1], maxsplit=1)[0].strip()
+                first = max(body.split("\n\n"), key=len)
+                with self.subTest(heading):
+                    page = "# A page\n\nIntro.\n\n%s\n" % first
+                    found = restated_findings(markdown_lines(page, "x.md"), "x.md", sections)
+                    self.assertTrue(any(h == heading for _, h, _ in found), found)
+                    for tail in (" See [PRINCIPLES.md](PRINCIPLES.md).", " See [§8](PRINCIPLES.md#8-x).",
+                                 ' See [PRINCIPLES.md](PRINCIPLES.md "Design principles").', " (PRINCIPLES.md)"):
+                        copied = "# A page\n\n%s%s\n" % (first, tail)
+                        self.assertTrue(restated_findings(markdown_lines(copied, "docs/x.md"), "docs/x.md",
+                                                          sections))
+                    # a summary that links the section and quotes a little of it: shared runs, but under half
+                    quoted = " ".join(words(first)[:SHINGLE + RESTATED_SHINGLES - 1])
+                    for link in links:
+                        summary = ("# A page\n\nAs %s puts it, %s; this page applies that to its own tables, "
+                                   "which list each row with its status, its source and the task that owns it, "
+                                   "and a row moves between tables only when its status changes, never when the "
+                                   "order of the work changes or a new source is found for it.\n" % (link, quoted))
+                        found = restated_findings(markdown_lines(summary, "docs/x.md"), "docs/x.md", sections)
+                        self.assertEqual(found, [], link)
+                        self.assertGreaterEqual(len(shingles(summary) & sections[heading]), RESTATED_SHINGLES)
+        sections = principle_sections(real)
         one = "# A page\n\nWork moves when it fits better elsewhere or costs little.\n"
         self.assertEqual(restated_findings(markdown_lines(one, "x.md"), "x.md", sections), [])
 

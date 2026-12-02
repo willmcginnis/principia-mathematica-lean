@@ -12,18 +12,15 @@ proved in each particular case"), add it to [docs/PM_CLAIMS.md](docs/PM_CLAIMS.m
 
 ## The rules a proof must keep
 
-- No `sorry`, `native_decide`, `axiom`, `unsafe`, `implemented_by` or `extern`
-  ([docs/VERIFICATION.md](docs/VERIFICATION.md) gives the one exception, outside the library).
+- Follow the [repository-wide exclusions and their one exception](docs/VERIFICATION.md#commands-and-expected-results).
 - PM theorems are derived in the embedded system (`Thm` for ✱1–✱5, `QThm S` from ✱9 on), from PM's own
   primitive propositions. They must report "does not depend on any axioms".
 - State every theorem for an arbitrary family `V` and system `S : Sys V`. If it uses ✱12·1 or ✱12·11, take
   `[Reducibility S]` in its signature; if it uses comprehension, take `[Comprehension S]`. Do not pass the
   evidence any other way (for example as `h : S.red = true`): `RedCheck.lean` flags that
   ([docs/PRINCIPLES.md](docs/PRINCIPLES.md) §4).
-- Follow PM's proof ([docs/FIDELITY.md](docs/FIDELITY.md#the-standard) states the standard): one Lean line
-  per *Dem.* line, or one step per proposition of PM's bracketed hint, in PM's order. Write displayed chains
-  as `calc` blocks (`PM/Chain.lean`), one line per PM line, with PM's citation in a comment. Use silently
-  only the steps PM leaves tacit, as listed in the file header.
+- Follow [the fidelity standard](docs/FIDELITY.md#the-standard). For displayed chains, use `calc` blocks
+  (`PM/Chain.lean`) and put PM's citation in a comment on each line.
 
 ## Naming and source references
 

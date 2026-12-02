@@ -10,18 +10,18 @@ when a claim is withdrawn, **minor** for new results (new figures, rows or pages
 changes no figure and no claim; a change to layout alone, with nothing withdrawn, is minor if it adds a page
 and a patch otherwise. The latest version and its date are also in [CITATION.cff](CITATION.cff).
 
-## 1.0.1 — 2026-12-02
+## 1.1.0 — 2026-12-02
 
 - **Each principle stated once, and no notes of who edited a page and when** (docs/PRINCIPLES.md,
   docs/ROADMAP.md, docs/MAINTAINING.md, docs/TYPES_DESIGN.md, docs/VERIFICATION.md,
   docs/FORMALIZATION_COMPARISON.md, CONTRIBUTING.md, CHANGELOG.md, tests/test_doc_hygiene.py,
   tests/README.md): docs/PRINCIPLES.md is the one home of the project's principles. docs/ROADMAP.md's
-  "Principles" section, which stated four of them again, now points to it and keeps only its own rule that
-  every row of PM_CLAIMS.md belongs to one task; "One source, many checkers", stated before only in the
-  roadmap, is PRINCIPLES.md §8. Where the copies differed, PRINCIPLES.md §6 now points to the roadmap's four
-  evidence levels for prior work (it listed three), and the roadmap's note on which pages PM_CLAIMS.md
-  covers, older than that page's own Scope paragraph, gives way to it. Other rules stated twice now point to
-  their home: the forbidden constructs to docs/VERIFICATION.md, the standard of fidelity to
+  "Principles" section restated three principles and was the only home of a fourth, "One source, many
+  checkers", which is now PRINCIPLES.md §8; the section points to all four and keeps only its own rule that
+  every row of PM_CLAIMS.md belongs to one task. Where the copies differed, PRINCIPLES.md §6 now points to the
+  roadmap's four evidence levels for prior work (it listed three), and the roadmap's note on which pages
+  PM_CLAIMS.md covers, older than that page's own Scope paragraph, gives way to it. Other rules stated twice
+  now point to their home: the forbidden constructs to docs/VERIFICATION.md, the standard of fidelity to
   docs/FIDELITY.md, the opt-in rules and slips in the print to docs/PRINCIPLES.md, the two commits of an
   update to docs/MAINTAINING.md, and which page changes when to docs/README.md; the version rule is stated
   once, in this file. The lines that said who edited a page and when (three in PRINCIPLES.md, three heading
@@ -29,11 +29,13 @@ and a patch otherwise. The latest version and its date are also in [CITATION.cff
   FORMALIZATION_COMPARISON.md's note of its move) are removed, and docs/MAINTAINING.md says where such notes
   go. tests/test_doc_hygiene.py fails on such a note and on a principle restated outside PRINCIPLES.md. No
   figure and no claim changed.
-- **The roadmap's line on Neo-Principia is worded more fairly.** It said a shallow embedding "is known to have
-  stalled" at ✱20 and called that project's audit "a failure report to learn from"; it now says the embedding
-  has reached ✱20 with 78 steps admitted, and calls the audit a careful record to learn from. The measured
-  facts (✱20, 78 admitted steps) are unchanged, and the problems its audit names are given as the audit lists
-  them, with the line that says Rocq's equality hides the need for reducibility now cited.
+- **The roadmap's line on Neo-Principia is worded more fairly, and its count is corrected** (data/roadmap.json,
+  docs/ROADMAP.md). It said a shallow embedding "is known to have stalled" at ✱20 and called that project's
+  audit "a failure report to learn from". The roadmap now describes what Neo-Principia reached at ✱20 and
+  cites its audit on scoping, reducibility and Rocq's equality, and calls the audit a careful record to learn
+  from. The count in `pm/ch20.v` (at `752b04e`) is corrected to 77 active `Admitted.` commands: the earlier
+  count of 78 included a declaration inside a Rocq comment. A corrected figure, so this release is a minor
+  one.
 
 ## 1.0.0 — 2026-11-30
 

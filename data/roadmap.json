@@ -1756,10 +1756,10 @@
                   "ideas",
                   "check against"
                 ],
-                "note": "A shallow embedding has reached ✱20 here, with 78 steps admitted.",
+                "note": "A shallow embedding has reached ✱20.",
                 "known": [
                   {
-                    "work": "Neo-Principia (Rocq, MIT): ✱20 with 78 admitted steps; its own audit lists among its defects the scoping of incomplete symbols and that the axiom of reducibility cannot be implemented, noting that Rocq's own equality hides the need for it: a careful record to learn from",
+                    "work": "Neo-Principia (Rocq, MIT): `pm/ch20.v` contains 77 active `Admitted.` commands (a 78th is inside a comment); its audit identifies difficulties with the scoping of incomplete symbols and says that this embedding cannot implement the axiom of reducibility, and it explains how Rocq's equality hides the need for that axiom: a careful record to learn from",
                     "evidence": "measured",
                     "source": [
                       {
