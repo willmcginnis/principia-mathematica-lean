@@ -1756,10 +1756,10 @@
                   "ideas",
                   "check against"
                 ],
-                "note": "A shallow embedding is known to have stalled here.",
+                "note": "A shallow embedding has reached ✱20 here, with steps still admitted.",
                 "known": [
                   {
-                    "work": "Neo-Principia (Rocq, MIT): ✱20 with 78 admitted steps; its own audit names the scope of incomplete symbols and host equality hiding reducibility as the blockers: a failure report to learn from",
+                    "work": "Neo-Principia (Rocq, MIT): ✱20 with 78 admitted steps; its own audit names the scope of incomplete symbols and host equality hiding reducibility as the open problems: a careful record to learn from",
                     "evidence": "measured",
                     "source": [
                       {

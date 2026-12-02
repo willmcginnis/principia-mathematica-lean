@@ -29,6 +29,10 @@ and a patch otherwise. The latest version and its date are also in [CITATION.cff
   FORMALIZATION_COMPARISON.md's note of its move) are removed, and docs/MAINTAINING.md says where such notes
   go. tests/test_doc_hygiene.py fails on such a note and on a principle restated outside PRINCIPLES.md. No
   figure and no claim changed.
+- **The roadmap's line on Neo-Principia is worded more fairly.** It said a shallow embedding "is known to have
+  stalled" at ✱20 and called that project's audit "a failure report to learn from"; it now says the embedding
+  has reached ✱20 with steps still admitted, and calls the audit a careful record to learn from. The measured
+  facts (✱20, 78 admitted steps, the two open problems its audit names) are unchanged.
 
 ## 1.0.0 — 2026-11-30
 
