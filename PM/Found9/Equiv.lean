@@ -10,7 +10,8 @@ import PM.Models.Finite
     R (`Rep S R`, PM's claim on p. 142).
     The direction from ✱9 to ✱10 needs only `hV` (`thm9_toQ`, PM/Found9/ToStar10.lean).
   - `thm9_sound`, `consistent9`: ✱9's method, under every reading, ✱8·13, Switch and the prenex Switch
-    included, is sound in every structure with an individual, and does not assert the letter p.
+    included, is sound in every structure with abstraction (`QModel`) that has an individual, and at
+    the variables of `twoModel` the letter p is not a ✱9 theorem.
   - `exch_not_general`, `switch_not_general`: neither ✱8·13 carried over nor Switch is a general
     exchange of quantifiers; with either, ✱9's method does not assert
     (x) : (∃y) . R(x, y) : ⊃ : (∃y) : (x) . R(x, y).
@@ -41,15 +42,15 @@ theorem star9_iff_star10 (hV : ∀ τ, Nonempty (V τ)) (hR : Rep S R) (q : QF V
     QThm S q ↔ Thm9 S R (q.toF9 R.defs) :=
   ⟨qthm_toF9 hV hR, fun h => qiffMpRule (toQ_toF9 hV R.defs q) (thm9_toQ hV h)⟩
 
-/-- In a structure with an individual, every type has a value: a function value is given by `lam1`,
-    `lam2` (the structure's abstraction). -/
+/-- In a structure with abstraction (`QModel`) that has an individual, every type has a value: a
+    function value is given by `lam1`, `lam2` (the structure's abstraction). -/
 theorem den_nonempty (M : QModel) (h : Nonempty (M.den .ind)) : ∀ τ, Nonempty (M.den τ)
   | .ind => h
   | .fn1 _ _ => ⟨M.lam1 fun _ => false⟩
   | .fn2 _ _ _ => ⟨M.lam2 fun _ _ => false⟩
 
-/-- Soundness of ✱9's method: in a structure with an individual, every ✱9 theorem is true (read
-    through ✱10's primitive ideas, `PF.toQ`), in every system. -/
+/-- Soundness of ✱9's method: in a structure with abstraction (`QModel`) that has an individual, every
+    ✱9 theorem is true (read through ✱10's primitive ideas, `PF.toQ`), in every system. -/
 theorem thm9_sound (M : QModel) (h : Nonempty (M.den .ind)) {S : Sys M.den} {p : PF M.den} (hp : Thm9 S R p) :
     p.toQ.eval M = true :=
   qsound M (thm9_toQ (den_nonempty M h) hp)

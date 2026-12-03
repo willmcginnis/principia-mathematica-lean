@@ -545,7 +545,7 @@ The theorems derived, StyleCheck's table and RedCheck's report are unchanged.
 
 ## 2. What was built
 
-File lengths are for release 2.3.0.
+File lengths are for release 2.4.0.
 
 | File | Lines | Contents |
 |---|---|---|
@@ -674,19 +674,20 @@ itself. The per-proposition ledgers are `data/star12_ledger.json`, `star13_ledge
 
 ## 4. Axioms
 
-In release 2.3.0, `AxiomCheck.lean` lists 1865 names, every public theorem under `PM/`, check theorems included; 1858 report no axioms. The other 7 are the
+In release 2.4.0, `AxiomCheck.lean` lists 1968 names, every public theorem under `PM/`, check theorems included; 1961 report no axioms. The other 7 are the
 three propositional metatheorems and four declarations of the classical collapse model (below). Every PM
 theorem (✱2–✱5, the ✱9–✱25 `q…` theorems, and ✱9 by its own method, `PM.F9.f…`), `complete`, `qsound`, `QThm.mono`,
 `consistent`, `consistent_all`, `consistent_of_style`, the eight counter-models, the countervaluation of p. 10, the finite models,
 `qsound_base` and the counter-structure of ✱13 in `ordStruct`, the theorems of PM/Models/OwnVariables.lean
 (`qsound_of_predicativeSound`, `not_predicativeSound_ordStruct`), the Cohen model (`Cohen.sound`,
 `not_qthm_12_1_nonpred_without_red`), its three variants (PM/Models/Graded.lean) and the theorems of
-PM/StylesDiffer.lean (`styles_not_equiv` among them), the exotic-term theorems of PM/Exotic.lean,
-`restyle`, `styles_equiv` (and `styles_equiv_full`, `styles_equiv_real`), `curry_order`,
+PM/StylesDiffer.lean (`styles_not_equiv` among them), the theorems of PM/Found9/Herbrand.lean,
+PM/Found9/Expr.lean and PM/Found9/Completeness.lean (`complete_AE_russell`, `drinker_russell` among
+them), the exotic-term theorems of PM/Exotic.lean, `restyle`, `styles_equiv` (and `styles_equiv_full`, `styles_equiv_real`), `curry_order`,
 `second_clause_iff_lowestOrder`, `anyLe_iff_le_maxL`, `lvl_iff_order`, `lvlArg_iff_orderArg`, the trap
 theorems and the golden theorems are axiom-free.
 
-`AllAxioms.lean`: all 3410 declarations under `PM` in release 2.3.0 and all 42 private declarations of the PM modules
+`AllAxioms.lean`: all 3722 declarations under `PM` in release 2.4.0 and all 42 private declarations of the PM modules
 (`_private.PM.…`, skipped before an external review; none uses an axiom). Exactly 40 use an axiom:
 
 | Declarations | Axioms | Why |

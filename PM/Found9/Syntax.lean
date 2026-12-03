@@ -86,7 +86,7 @@ import PM.Quant
   propositions: `Reading.printed` (A), `Reading.russell` (C, with ✱8·13), `Reading.withSwitch` (L, ✱9+,
   whose Switch comes with its definitions), `Reading.convention` (B), and `Reading.prenexSwitch` (the
   definitions as printed with the prenex Switch, an earlier repair kept for comparison). The orders that
-  the definitions give are equivalent in every structure with at least one individual (the quantified
+  the definitions give are equivalent in every structure in which every type has a value (the quantified
   variables are distinct and each occurs on one side only), but in ✱9 they are different propositions.
   `PE`, `Merge` and `Prenex` describe the propositions that the definitions could make of an expression
   PM prints, which the prenex Switch passes between; `Sep` describes the side condition of ✱8·13 and of

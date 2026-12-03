@@ -13,9 +13,9 @@ of `tests/run_all.sh`, also need git, network access on their first run and Rust
 
 | Command | Expected result |
 |---|---|
-| `lake build` | builds every file, and the pinned statements of `Checks/PinnedStatements.lean`, with no errors (60 jobs) |
-| `lake env lean AxiomCheck.lean` | 1865 declarations, every public theorem of every file under `PM/` (check theorems included) and the public `def` and `abbrev` declarations written in the source whose full names contain "model", ignoring case; 1858 report "does not depend on any axioms", the other 7 are the three propositional metatheorems and the four declarations of the classical collapse model (below) |
-| `lake env lean AllAxioms.lean` | every declaration under `PM` (3410, with the check theorems of Checks/PinnedStatements.lean) and the 42 private declarations of the PM modules; it lists the 40 that use one of Lean's axioms |
+| `lake build` | builds every file, and the pinned statements of `Checks/PinnedStatements.lean`, with no errors (63 jobs) |
+| `lake env lean AxiomCheck.lean` | 1968 declarations, every public theorem of every file under `PM/` (check theorems included) and the public `def` and `abbrev` declarations written in the source whose full names contain "model", ignoring case; 1961 report "does not depend on any axioms", the other 7 are the three propositional metatheorems and the four declarations of the classical collapse model (below) |
+| `lake env lean AllAxioms.lean` | every declaration under `PM` (3722, with the check theorems of Checks/PinnedStatements.lean) and the 42 private declarations of the PM modules; it lists the 40 that use one of Lean's axioms |
 | `lake env lean RedCheck.lean` | which declarations use ✱12·1 / ✱12·11 or comprehension, from the proofs, compared with the signatures: 0 disagreements among the 770 PM propositions. It must flag its own test `RedCheckTest.red_with_explicit_evidence`, and fails if it does not |
 | `lake env lean StyleCheck.lean` | every PM proposition instantiated under every style and named system: 770 of 770 pass in `Sys.full` of all four styles |
 | `lake env lean ClauseSearch.lean` | p. 56's second clause compared with the lowest-order rule on 2,784,780 cases: no disagreement (about 1 min) |
@@ -243,10 +243,11 @@ The exhaustive check (`AllAxioms.lean`) finds 40 declarations that use Lean's st
 a PM derivation, an axiom-free consistency theorem or a counter-model.
 
 - *Compiler-generated* (`propext` only): 29 `injEq` lemmas, and a `Repr` instance and its function (for
-  printing formulas). Lean generates an `injEq` lemma for each constructor with arguments of an inductive
-  type; 14 of them are for the syntax of ✱9's method: `PM.F9.EF` (5), `PM.F9.PF` (3), the printed
-  expressions `PM.F9.PE` (5) of the prenex Switch, and the structure `PM.F9.Reading` (1). No theorem of
-  `PM/Found9/` uses an axiom, `star9_iff_star10`, `thm9_sound`, `consistent9`, `exch_not_general`,
+  printing formulas). Lean generated the `injEq` lemmas for constructors with arguments; 14 of them are
+  for the syntax of ✱9's method, from four types: `PM.F9.EF` (5), `PM.F9.PF` (3), the printed
+  expressions `PM.F9.PE` (5) of the prenex Switch, and the structure `PM.F9.Reading` (1). The finite
+  expressions `PM.F9.EExpr` and `PM.F9.PExpr` (`PM/Found9/Expr.lean`) are declared without them. No
+  theorem of `PM/Found9/` uses an axiom, `star9_iff_star10`, `thm9_sound`, `consistent9`, `exch_not_general`,
   `switch_not_general` and `switch_wide_unsound` included. The meta code of `PM/Found9/SearchTactic.lean` (namespace
   `Star9Search`, outside `PM`) proposes the parts of a merge to the proof search and is part of no proof.
 - *Propositional metatheorems* (`propext`, `Quot.sound`): `PM.sound`, `PM.not_thm_of_countermodel` and
@@ -290,7 +291,7 @@ disagreements.
 | `Comprehension` | `q12_1_of_var` (and the rule statements `comprehension1`, `comprehension2`) |
 
 RedCheck counts 406 PM propositions that use ✱12·1 or ✱12·11 and 1 that uses comprehension, the helper
-`q12_1_of_var` (not a numbered PM proposition). Besides the rule's own statements, 30 declarations that are
+`q12_1_of_var` (not a numbered PM proposition). Besides the rule's own statements, 33 declarations that are
 not PM propositions also use comprehension: metatheorems about the system and about ✱9's own method, the
 trap, the styles of predicativity, the two-valued structures at their own variables
 (`PM/Models/OwnVariables.lean`), the exotic terms of `PM/Exotic.lean` and the styles without ✱12·1

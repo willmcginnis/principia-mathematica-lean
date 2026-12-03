@@ -82,6 +82,32 @@ What the soundness and consistency theorems show, and what they do not. These li
   every `V` do not include `p`.
 - `QThm` at an arbitrary `V` is not PM's system.
 
+## Completeness, for one class of ✱9's expressions
+
+- `complete_AE_russell` (`PM/Found9/Completeness.lean`): take a ✱9 proposition written out as finite
+  data (`PExpr`, `PM/Found9/Expr.lean`) whose universal quantifiers all come before its existential
+  ones, with variables of any types. If it is true under every assignment to its variables in every
+  structure without abstraction (`QStruct`, which need not have abstraction; every `QModel` gives one
+  by forgetting it; only structures in which every type has a value count), it is a theorem of ✱9's
+  working reading C under every assignment `ρ : Env V` to its real variables, in every system and
+  every family of variables (an assignment gives a value to every variable of every type; at a family
+  with an empty type there is none, and it says nothing). ✱8·13 is not used, so the same holds under
+  the definitions as printed alone (`complete_AE_printed`).
+- In the system without comprehension and without ✱12·1, a ✱9 theorem at the variables of such a
+  structure every type of which has a value is true there (`thm9_sound_struct`), so for this class,
+  under the definitions as printed (A and C), the two coincide (`valid_iff_AE`).
+- The structures are those without abstraction because a `QModel`, which has at every type of functions
+  a value for every Boolean function of the arguments, validates more: (∃f) . f!x is true in every
+  `QModel` and is not a theorem of that system at the variables of a structure with one value at each
+  type (`unitStruct`, `fnEx_models_not_thm9`).
+- Not covered: expressions with an existential quantifier before a universal one, and propositions of
+  ✱9's `PF` that are not the reading of a finite expression (below). So it does not give `Rep`, which
+  is stated for every ✱9 proposition ([STAR9_FOUNDATION.md](STAR9_FOUNDATION.md) §11). One step of
+  ✱8·13 takes some members of the class to expressions with an existential quantifier before a
+  universal one: in C the drinker, (∃x) : (y) . Px ⊃ Py, is a theorem (`drinker_russell`). Under A,
+  without ✱8·13, it is a theorem too, given an individual variable, by another route
+  (`drinker_printed`).
+
 ## Exotic terms; no adequacy theorem
 
 - `QF V` uses functions `V τ → QF V` for φx̂ (higher-order abstract syntax). Lean allows such functions to

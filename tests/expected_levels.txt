@@ -91,8 +91,10 @@ proofClosure Membership.mem
 proofClosure Membership.mk
 proofClosure Nat.below
 proofClosure PM.F.below
+proofClosure PM.F9.EExpr.below
 proofClosure PM.F9.EF.below
 proofClosure PM.F9.PE.below
+proofClosure PM.F9.PExpr.below
 proofClosure PM.F9.PF.all.noConfusion
 proofClosure PM.F9.PF.below
 proofClosure PM.F9.PF.ctorElimType

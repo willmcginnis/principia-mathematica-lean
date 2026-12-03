@@ -59,7 +59,13 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   [STAR9_READINGS.md](STAR9_READINGS.md)); the agreement with ✱10's method, `star9_iff_star10`, with ✱9's soundness and its
   failure without an individual (`ToStar10.lean`, `FromStar10.lean`, `Equiv.lean`). The agreement
   assumes a variable of every type (`hV`) and ✱1·2–✱1·6 for every ✱9 proposition (`Rep`, PM's claim on
-  p. 142, not proved); every ✱9 theorem is a ✱10 theorem given `hV` alone.
+  p. 142, not proved); every ✱9 theorem is a ✱10 theorem given `hV` alone. ✱9's propositions written
+  out as finite data (`Expr.lean`) whose quantifiers, all in front of an elementary expression, are
+  universal ones followed by existential ones, if true in every structure without abstraction (one
+  that need not have it, `QStruct`), are theorems of C, and of A, under every assignment
+  `ρ : Env V` to their variables (`Herbrand.lean`, `Completeness.lean`); with one step of ✱8·13, C
+  also proves the drinker, (∃x) : (y) . Px ⊃ Py (`drinker_russell`), and A proves it, given an
+  individual variable, by another route (`drinker_printed`).
 - `PM/Chain.lean`: PM's displayed chains as Lean `calc` blocks.
   - `A ≡ B` and `A ⊃ B` are asserted lines; `A ≡[H] B` and `A ⊃[H] B` are lines under the hypothesis H
     (PM's "Hp . ⊃ : A . ≡ . B . [✱x] ≡ . C").

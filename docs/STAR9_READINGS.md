@@ -105,17 +105,17 @@ Notes:
   expression; it adds one rule. L's definitions differ from A's where two quantifiers of the same
   kind meet and the left side has a further quantifier (R2, R3).
 - Both rules are derivable by ✱10's method (`exchStep_q10`, `switchStep_q10`), so C and L are sound
-  in every structure with an individual (`thm9_sound`); neither is a general exchange of
-  quantifiers (`exch_not_general`, `switch_not_general`). Their side condition (`Sep`) is
-  formalized with a restriction of our own on the other variables of the matrix: each quantifier
-  after the two exchanged binds a variable of one side only. The wording of ✱8·13 states no
-  condition on the other variables; Russell's gloss before it (p. 636) adds a sufficient condition
+  in every structure with abstraction (`QModel`) that has an individual (`thm9_sound`); neither is a
+  general exchange of quantifiers (`exch_not_general`, `switch_not_general`). Their side condition
+  (`Sep`) is formalized with a restriction of our own on the other variables of the matrix: each
+  quantifier after the two exchanged binds a variable of one side only. The wording of ✱8·13 states
+  no condition on the other variables; Russell's gloss before it (p. 636) adds a sufficient condition
   (that the matrix contain a part φx | ψy, and x and y occur in no other part), and the restriction
   used here is not the gloss. Without the restriction the carried-over ✱8·13 is unsound, and so is
   our formalization of Switch, which takes the sentence of Switch quoted from Landini's p. 64 for
   ✱9's prenex formulas (`switch_wide_unsound`; REPAIRS.md, R1). That is a finding about our
-  formalization; it makes no claim about Landini's rule as his paper states it, and whether the
-  rest of his paper restricts A is not yet checked (STAR9_FOUNDATION.md §8).
+  formalization; it makes no claim about Landini's rule as his paper states it, and whether the rest
+  of his paper restricts A is not yet checked (STAR9_FOUNDATION.md §8).
 - C and L: Landini's Switch is the (x)(∃y) to (∃y)(x) direction of ✱8·13, so it is a derived rule
   of C (`switch_russell`); every step of ✱8·13 is derivable in L (`exch_plus`: the converse
   direction without Switch, the exchanges of two quantifiers of the same kind with one step of

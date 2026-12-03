@@ -92,15 +92,15 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <path d="M808.5,3540.0 L842.5,3540.0 L842.5,3867.3 L608.0,3867.3 L608.0,3952.6 L628.5,3952.6" class="edge" marker-end="url(#ah)"/>
 <path d="M808.5,3902.8 L820.0,3902.8 L820.0,4110.4 L599.0,4110.4 L599.0,4201.6 L628.5,4201.6" class="edge" marker-end="url(#ah)"/>
 <path d="M312.5,3008.1 L369.0,3008.1 L369.0,4105.9 L815.5,4105.9 L815.5,4201.6 L808.5,4201.6" class="edge" marker-end="url(#ah)"/>
-<path d="M808.5,480.2 L824.5,480.2 L824.5,1541.2 L603.5,1541.2 L603.5,1839.5 L628.5,1839.5" class="edge" marker-end="url(#ah)"/>
-<path d="M808.5,610.8 L833.5,610.8 L833.5,1545.7 L608.0,1545.7 L608.0,1839.5 L628.5,1839.5" class="edge" marker-end="url(#ah)"/>
-<path d="M808.5,480.2 L829.0,480.2 L829.0,3871.8 L612.5,3871.8 L612.5,4023.5 L628.5,4023.5" class="edge" marker-end="url(#ah)"/>
+<path d="M808.5,495.1 L824.5,495.1 L824.5,1541.2 L603.5,1541.2 L603.5,1839.5 L628.5,1839.5" class="edge" marker-end="url(#ah)"/>
+<path d="M808.5,625.8 L833.5,625.8 L833.5,1545.7 L608.0,1545.7 L608.0,1839.5 L628.5,1839.5" class="edge" marker-end="url(#ah)"/>
+<path d="M808.5,495.1 L829.0,495.1 L829.0,3871.8 L612.5,3871.8 L612.5,4023.5 L628.5,4023.5" class="edge" marker-end="url(#ah)"/>
 <path d="M312.5,3094.5 L360.0,3094.5 L360.0,3822.3 L833.5,3822.3 L833.5,4023.5 L808.5,4023.5" class="edge" marker-end="url(#ah)"/>
 <path d="M312.5,3210.2 L373.5,3210.2 L373.5,3826.8 L838.0,3826.8 L838.0,4023.5 L808.5,4023.5" class="edge" marker-end="url(#ah)"/>
 <path d="M312.5,3281.0 L396.0,3281.0 L396.0,3831.3 L847.0,3831.3 L847.0,4023.5 L808.5,4023.5" class="edge" marker-end="url(#ah)"/>
 <path d="M312.5,3540.0 L319.5,3540.0 L319.5,3835.8 L856.0,3835.8 L856.0,4023.5 L808.5,4023.5" class="edge" marker-end="url(#ah)"/>
 <path d="M312.5,3655.7 L328.5,3655.7 L328.5,3840.3 L860.5,3840.3 L860.5,4023.5 L808.5,4023.5" class="edge" marker-end="url(#ah)"/>
-<path d="M808.5,610.8 L838.0,610.8 L838.0,1550.2 L612.5,1550.2 L612.5,1910.3 L628.5,1910.3" class="edge" marker-end="url(#ah)"/>
+<path d="M808.5,625.8 L838.0,625.8 L838.0,1550.2 L612.5,1550.2 L612.5,1910.3 L628.5,1910.3" class="edge" marker-end="url(#ah)"/>
 <path d="M808.5,1599.2 L860.5,1599.2 L860.5,2270.2 L612.5,2270.2 L612.5,2623.3 L628.5,2623.3" class="edge" marker-end="url(#ah)"/>
 <path d="M312.5,3094.5 L346.5,3094.5 L346.5,3513.5 L838.0,3513.5 L838.0,3765.3 L808.5,3765.3" class="edge" marker-end="url(#ah)"/>
 <path d="M312.5,3655.7 L333.0,3655.7 L333.0,3844.8 L865.0,3844.8 L865.0,4079.4 L808.5,4079.4" class="edge" marker-end="url(#ah)"/>
@@ -110,10 +110,10 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <path d="M312.5,3655.7 L337.5,3655.7 L337.5,3853.8 L874.0,3853.8 L874.0,3952.6 L808.5,3952.6" class="choice" marker-end="url(#ahc)"/>
 <path d="M312.5,3540.0 L328.5,3540.0 L328.5,1568.2 L820.0,1568.2 L820.0,1839.5 L808.5,1839.5" class="choice" marker-end="url(#ahc)"/>
 <path d="M312.5,3655.7 L324.0,3655.7 L324.0,1572.7 L824.5,1572.7 L824.5,1839.5 L808.5,1839.5" class="choice" marker-end="url(#ahc)"/>
-<path d="M808.5,3902.8 L815.5,3902.8 L815.5,177.4 L599.0,177.4 L599.0,645.7 L628.5,645.7" class="choice" marker-end="url(#ahc)"/>
-<path d="M808.5,610.8 L842.5,610.8 L842.5,2274.7 L617.0,2274.7 L617.0,2623.3 L628.5,2623.3" class="choice" marker-end="url(#ahc)"/>
-<path d="M808.5,610.8 L847.0,610.8 L847.0,3468.5 L599.0,3468.5 L599.0,3765.3 L628.5,3765.3" class="choice" marker-end="url(#ahc)"/>
-<path d="M808.5,610.8 L851.5,610.8 L851.5,3876.3 L617.0,3876.3 L617.0,4079.4 L628.5,4079.4" class="choice" marker-end="url(#ahc)"/>
+<path d="M808.5,3902.8 L815.5,3902.8 L815.5,177.4 L599.0,177.4 L599.0,660.6 L628.5,660.6" class="choice" marker-end="url(#ahc)"/>
+<path d="M808.5,625.8 L842.5,625.8 L842.5,2274.7 L617.0,2274.7 L617.0,2623.3 L628.5,2623.3" class="choice" marker-end="url(#ahc)"/>
+<path d="M808.5,625.8 L847.0,625.8 L847.0,3468.5 L599.0,3468.5 L599.0,3765.3 L628.5,3765.3" class="choice" marker-end="url(#ahc)"/>
+<path d="M808.5,625.8 L851.5,625.8 L851.5,3876.3 L617.0,3876.3 L617.0,4079.4 L628.5,4079.4" class="choice" marker-end="url(#ahc)"/>
 <text x="20.0" y="34.0" font-size="22" font-weight="700" class="t1">Dependency view</text>
 <text x="20.0" y="60.0" font-size="13" class="t2">Each task sits in its group's column, at the level of its longest chain of hard dependencies: level 0</text>
 <text x="20.0" y="77.2" font-size="13" class="t2">needs nothing else. A solid arrow points from a task to one that needs it (a gate). A dashed arrow points</text>
@@ -323,9 +323,10 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="651.5" y="239.3" font-size="11.5" font-weight="700" class="t1">certificate format</text>
 <text x="651.5" y="254.3" font-size="11.5" font-weight="700" class="t1">and both</text>
 <text x="651.5" y="269.2" font-size="11.5" font-weight="700" class="t1">translations</text>
-<rect x="628.5" y="290.7" width="180.0" height="167.5" rx="6" class="card"/>
-<rect x="628.5" y="290.7" width="4.0" height="167.5" rx="2" class="g2"/>
-<circle cx="642.5" cy="305.7" r="3.75" class="sno"/>
+<rect x="628.5" y="290.7" width="180.0" height="182.5" rx="6" class="card"/>
+<rect x="628.5" y="290.7" width="4.0" height="182.5" rx="2" class="g2"/>
+<circle cx="642.5" cy="305.7" r="3.75" class="spo"/>
+<path d="M642.5,301.2 A4.5,4.5 0 0 1 642.5,310.2 Z" class="sp"/>
 <text x="651.5" y="310.2" font-size="11.5" font-weight="700" class="t1">Completeness of</text>
 <text x="651.5" y="325.1" font-size="11.5" font-weight="700" class="t1">✱9's working</text>
 <text x="651.5" y="340.1" font-size="11.5" font-weight="700" class="t1">reading C (the</text>
@@ -334,25 +335,26 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="651.5" y="384.9" font-size="11.5" font-weight="700" class="t1">Russell's ✱8·13):</text>
 <text x="651.5" y="399.9" font-size="11.5" font-weight="700" class="t1">every expression</text>
 <text x="651.5" y="414.8" font-size="11.5" font-weight="700" class="t1">true in every</text>
-<text x="651.5" y="429.8" font-size="11.5" font-weight="700" class="t1">structure is a</text>
-<text x="651.5" y="444.7" font-size="11.5" font-weight="700" class="t1">theorem</text>
-<rect x="628.5" y="466.2" width="180.0" height="122.7" rx="6" class="card"/>
-<rect x="628.5" y="466.2" width="4.0" height="122.7" rx="2" class="g2"/>
-<circle cx="642.5" cy="481.2" r="3.75" class="spo"/>
-<path d="M642.5,476.7 A4.5,4.5 0 0 1 642.5,485.7 Z" class="sp"/>
-<text x="651.5" y="485.7" font-size="11.5" font-weight="700" class="t1">Assumption</text>
-<text x="651.5" y="500.6" font-size="11.5" font-weight="700" class="t1">provenance: which</text>
-<text x="651.5" y="515.6" font-size="11.5" font-weight="700" class="t1">results use</text>
-<text x="651.5" y="530.5" font-size="11.5" font-weight="700" class="t1">reducibility,</text>
-<text x="651.5" y="545.5" font-size="11.5" font-weight="700" class="t1">infinity, the</text>
-<text x="651.5" y="560.4" font-size="11.5" font-weight="700" class="t1">multiplicative</text>
-<text x="651.5" y="575.4" font-size="11.5" font-weight="700" class="t1">axiom</text>
-<rect x="628.5" y="596.8" width="180.0" height="62.9" rx="6" class="card"/>
-<rect x="628.5" y="596.8" width="4.0" height="62.9" rx="2" class="g2"/>
-<circle cx="642.5" cy="611.8" r="3.75" class="sno"/>
-<text x="651.5" y="616.3" font-size="11.5" font-weight="700" class="t1">PRA, RCA₀ and</text>
-<text x="651.5" y="631.3" font-size="11.5" font-weight="700" class="t1">WKL₀ as formal</text>
-<text x="651.5" y="646.2" font-size="11.5" font-weight="700" class="t1">systems</text>
+<text x="651.5" y="429.8" font-size="11.5" font-weight="700" class="t1">structure without</text>
+<text x="651.5" y="444.7" font-size="11.5" font-weight="700" class="t1">abstraction is a</text>
+<text x="651.5" y="459.7" font-size="11.5" font-weight="700" class="t1">theorem</text>
+<rect x="628.5" y="481.1" width="180.0" height="122.7" rx="6" class="card"/>
+<rect x="628.5" y="481.1" width="4.0" height="122.7" rx="2" class="g2"/>
+<circle cx="642.5" cy="496.1" r="3.75" class="spo"/>
+<path d="M642.5,491.6 A4.5,4.5 0 0 1 642.5,500.6 Z" class="sp"/>
+<text x="651.5" y="500.6" font-size="11.5" font-weight="700" class="t1">Assumption</text>
+<text x="651.5" y="515.6" font-size="11.5" font-weight="700" class="t1">provenance: which</text>
+<text x="651.5" y="530.5" font-size="11.5" font-weight="700" class="t1">results use</text>
+<text x="651.5" y="545.5" font-size="11.5" font-weight="700" class="t1">reducibility,</text>
+<text x="651.5" y="560.4" font-size="11.5" font-weight="700" class="t1">infinity, the</text>
+<text x="651.5" y="575.4" font-size="11.5" font-weight="700" class="t1">multiplicative</text>
+<text x="651.5" y="590.3" font-size="11.5" font-weight="700" class="t1">axiom</text>
+<rect x="628.5" y="611.8" width="180.0" height="62.9" rx="6" class="card"/>
+<rect x="628.5" y="611.8" width="4.0" height="62.9" rx="2" class="g2"/>
+<circle cx="642.5" cy="626.8" r="3.75" class="sno"/>
+<text x="651.5" y="631.3" font-size="11.5" font-weight="700" class="t1">PRA, RCA₀ and</text>
+<text x="651.5" y="646.2" font-size="11.5" font-weight="700" class="t1">WKL₀ as formal</text>
+<text x="651.5" y="661.2" font-size="11.5" font-weight="700" class="t1">systems</text>
 <rect x="132.5" y="1585.2" width="180.0" height="77.8" rx="6" class="card"/>
 <rect x="132.5" y="1585.2" width="4.0" height="77.8" rx="2" class="g0"/>
 <circle cx="146.5" cy="1600.2" r="3.75" class="sno"/>

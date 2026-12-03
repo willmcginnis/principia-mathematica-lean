@@ -149,15 +149,24 @@ itself, so his repair is kept as a checked variant (R3), not preferred for it. M
 - ✱8·13 is derivable by ✱10's method (`exchStep_q10`, PM/Found9/ToStar10.lean): before and after a
   step the proposition is a merge of the same two parts, and ✱10 proves each merge equivalent to their
   disjunction, given a variable of every type. So every theorem of C is a ✱10 theorem (`thm9_toQ`), and
-  C is sound in every structure with an individual (`thm9_sound`).
+  C is sound in every structure with abstraction (`QModel`) that has an individual (`thm9_sound`).
 - It is no general exchange (`exch_not_general`): C does not assert
   (x) : (∃y) . R(x, y) : ⊃ : (∃y) : (x) . R(x, y).
 - Every theorem of C is a theorem of the definitions as printed with the prenex Switch (R5), the same
   proposition (`Thm9.russell_toPrenex`).
 - Relation to L (R3): Landini's Switch is a derived rule of C (`switch_russell`), and every step of
   ✱8·13 is derivable in L (`exch_plus`).
-- Completeness of C (Russell's rule) is not proved; it is ours to prove, with Landini's completeness
-  proof for ✱9+ (2000, §5) as prior work ([ROADMAP.md](ROADMAP.md)).
+- Completeness of C is proved for the expressions whose quantifiers, all in front of an elementary
+  expression as ✱9's definitions leave every proposition, are universal ones followed by existential
+  ones: written out as finite data and true in every structure without abstraction (which need not
+  have it; `QStruct`), they stand for theorems of C under every assignment `ρ : Env V` to their
+  variables (`complete_AE_russell`, PM/Found9/Completeness.lean;
+  [STAR9_FOUNDATION.md](STAR9_FOUNDATION.md) §11). The proof does not use ✱8·13, so the same holds
+  under A. With one step of ✱8·13, C also proves some expressions with an existential quantifier
+  before a universal one, the drinker (∃x) : (y) . Px ⊃ Py among them (`drinker_russell`); under A,
+  without ✱8·13, the drinker is a theorem too, given an individual variable, by another route
+  (`drinker_printed`). For those expressions completeness of C is open in general, with Landini's
+  completeness proof for ✱9+ (2000, §5) as prior work ([ROADMAP.md](ROADMAP.md)).
 
 **What depends on it** (reading C). **[MEAS]**, from [STAR9_READINGS.md](STAR9_READINGS.md), "Where the
 exchange rule is used":
@@ -246,8 +255,9 @@ project proves such guarantees itself (R1, Status). It is kept as a checked vari
 independently published repair through which PM's proofs go.
 
 **Status and relation to C.** **[MEAS]**:
-- Switch is derivable by ✱10's method (`switchStep_q10`); L is sound in every structure with an
-  individual (`thm9_sound`); Switch is no general exchange (`switch_not_general`).
+- Switch is derivable by ✱10's method (`switchStep_q10`); L is sound in every structure with
+  abstraction (`QModel`) that has an individual (`thm9_sound`); Switch is no general exchange
+  (`switch_not_general`).
 - Switch is the direction (x)(∃y) to (∃y)(x) of ✱8·13 (`SwitchStep.toExch`, `ExchStep.toSwitch`), so it
   is a derived rule of C (`switch_russell`).
 - Every step of ✱8·13 is derivable in L (`exch_plus`): (x)(∃y) to (∃y)(x) is Switch; the converse is

@@ -10,6 +10,50 @@ when a claim is withdrawn, **minor** for new results (new figures, rows or pages
 changes no figure and no claim; a change to layout alone, with nothing withdrawn, is minor if it adds a page
 and a patch otherwise. The latest version and its date are also in [CITATION.cff](CITATION.cff).
 
+## 2.4.0 — 2026-12-03
+
+- **Completeness of ✱9's working reading C for the expressions whose universal quantifiers come first**
+  (PM/Found9/Herbrand.lean, PM/Found9/Expr.lean, PM/Found9/Completeness.lean, PM/Found9.lean,
+  AxiomCheck.lean, docs/STAR9_FOUNDATION.md, docs/REPAIRS.md, docs/SEMANTICS.md, docs/ARCHITECTURE.md,
+  docs/KERNEL_CENSUS.md, data/roadmap.json, docs/ROADMAP.md): ✱9's propositions written out as finite
+  data, universal quantifiers then existential ones in front of an elementary expression, that are true
+  under every assignment to their variables in every structure without abstraction (`QStruct`; only those
+  every type of which has a value count) are theorems of C under every assignment to their real variables
+  (an assignment gives a value to every variable of every type), in every system and every family of
+  variables, without ✱8·13, so of A too (`complete_AE_russell`, `complete_AE_printed`); for the system
+  without comprehension and ✱12·1 the two coincide on that class under the definitions as printed
+  (`valid_iff_AE`). With one step of ✱8·13 after that theorem, the drinker, (∃x) : (y) . Px ⊃ Py, P a
+  predicate letter and x, y individuals, is a theorem of C in every system, given a variable of every type
+  (`drinker_russell`); under A, without ✱8·13, it is a theorem too, in every system, given an individual,
+  by another route: ✱9·1, ✱9·12, ✱9·13 and ✱2·08 under the definitions as printed (`drinker_printed`). The
+  roadmap task "C complete" was renamed: it now asks for truth in every structure without abstraction,
+  because for the system without comprehension and ✱12·1 its former statement, over the structures of
+  `thm9_sound`, which have abstraction, is false: (∃f) . f!x is true in all of them and is not a theorem
+  of that system at the variables of a structure with one value at each type (`fnEx_models_not_thm9`).
+  Open: the expressions with an existential quantifier before a universal one, in general, and `Rep`.
+- **✱9's soundness stated with its structures** (scripts/star9_readings.py, docs/STAR9_READINGS.md,
+  PM/Found9/Equiv.lean, PM/Found9/Syntax.lean, docs/PM_CLAIMS.md, docs/STAR9_FOUNDATION.md):
+  `thm9_sound` is soundness in every structure with abstraction (`QModel`) that has an individual, and
+  the sentences that said "every structure with an individual" now say so, since the pages also speak
+  of structures without abstraction; PM_CLAIMS' A29 states ✱10's `qsound` for every `QModel`,
+  including the one with no individuals, and A29, the docstring of PM/Found9/Equiv.lean and
+  STAR9_FOUNDATION.md §6 state `consistent9` at the variables of `twoModel`, as it is proved. Where an
+  equivalence or a validity in every structure needs every type to have a value, STAR9_FOUNDATION.md
+  and the docstring of PM/Found9/Syntax.lean say so.
+- **Measurements for 2.4.0** (docs/VERIFICATION.md, docs/TYPES_DESIGN.md, scripts/README.md,
+  docs/KERNEL_CENSUS.md, docs/STAR9_FOUNDATION.md, docs/PM_CLAIMS.md, tests/test_star9_readings.py,
+  tests/expected_levels.txt, scripts/kernel_census/KernelCensus.lean,
+  scripts/kernel_census/type_as_term.lean): the hand-written counts and file lengths name release
+  2.4.0. Every new declaration is axiom-free, and none has an export name. AxiomCheck 1968 names, 1961
+  axiom-free, the other 7 as before; AllAxioms 3722 declarations under `PM` and 42 private
+  declarations, 40 using an axiom, as before; besides the rule's own statements, 33 declarations that
+  are not PM propositions use comprehension (30 before). The kernel census puts the three new modules
+  in group (b): (b) 1285 declarations (847 before), the derivation theorems D 1332 (1303), their
+  closure 3131 (2759), with no axiom in it, and two new entries at a universe level above `Type` in
+  the closure of D, the auxiliaries of structural recursion on the new syntax (`PM.F9.EExpr.below`,
+  `PM.F9.PExpr.below`). PM/Found9 has 4748 lines with PM/Found9.lean (3184 before). PM_CLAIMS.md 34
+  rows checked, 22 partly checked and 13 not attempted, as before. `lake build` 63 jobs.
+
 ## 2.3.0 — 2026-12-03
 
 - **The styles of predicativity differ in the system with comprehension and without ✱12·1 (test S2)**

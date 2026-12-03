@@ -49,6 +49,9 @@ judgement.
 | PM/Found9/ToStar10.lean | every ✱9 theorem is a ✱10 theorem, under every reading (`thm9_toQ`); ✱8·13, Switch and the prenex Switch are derivable in ✱10 (`exchStep_q10`, `switchStep_q10`, `switch_q10`) |
 | PM/Found9/FromStar10.lean | `Rep S R` (✱1·2–✱1·6 for every ✱9 proposition under R); given it and a variable of every type, ✱9·25 for every p (`Rep.distrib`) and every ✱10 theorem is a ✱9 theorem (`qthm_toF9`) |
 | PM/Found9/Equiv.lean | `star9_iff_star10`; soundness, consistency, failure without individuals; neither ✱8·13 nor Switch is a general exchange, and their side condition needs our restriction (`switch_wide_unsound`) |
+| PM/Found9/Herbrand.lean | for a proposition whose quantifiers are all existential, from an asserted elementary disjunction of its instances to the proposition, by ✱9·1, ✱9·11, ✱9·12 and ✱9·13 under the definitions as printed, without a rule of the reading (`herbrand_printed_any`); choices of witnesses, and how they combine over a merge (`Witnessing`, `Merge.witnessing`) |
+| PM/Found9/Expr.lean | ✱9's propositions written out as finite data with named variables (`EExpr`, `PExpr`), read at values in any family of variables (`PExpr.den`); the completeness of ✱1 for elementary expressions in ✱9's method, under every reading (`tauto_complete`) |
+| PM/Found9/Completeness.lean | completeness for the expressions whose universal quantifiers come before their existential ones, in structures without abstraction, which need not have it (`complete_AE_russell` in C, `complete_AE_printed` in A); soundness in those structures, every type having a value, for the system without comprehension and ✱12·1 (`thm9_sound_struct`, `valid_iff_AE`); structures with abstraction validate more (`fnEx_models_not_thm9`, `fnEx_not_valid`); the drinker in C, by one step of ✱8·13 after completeness (`drinker_russell`), and in A, given an individual variable, by another route, without ✱8·13 (`drinker_printed`) (§11) |
 | data/star9f_ledger.json | one row per ✱9 number (and ✱10·01, ✱10·1, ✱10·11, ✱10·12 in ✱9), in the format of the other ledgers; for ✱9·31 the check reads C's proof, L's and B's |
 | Checks/Star9Readings.lean, scripts/star9_readings.py | the results under each reading, read from the Lean statements, and where C uses ✱8·13 and L uses Switch; docs/STAR9_READINGS.md |
 
@@ -128,10 +131,10 @@ Names: `PM.F9.f9_21` is ✱9·21 by ✱9's method; `PM.q9_21` (PM/Star10.lean) i
   Under it the step of ✱9·31 is a definitional rewrite (`f9_31_step_convention`, by `rfl`). It agrees
   with A when one side is elementary or each side has one apparent variable. The example above is
   (x) : (z) : (∃y) under B. Why it is kept: §1.
-- The orders that different definitions give are equivalent in every structure with at least one
-  individual (the quantified variables are distinct and each occurs on one side only). In ✱9 they are
-  different propositions, and without ✱8·13 or Switch ✱9's primitive propositions have no rule that
-  moves a quantifier.
+- The orders that different definitions give are equivalent in every structure in which every type
+  has a value (in one with abstraction, a `QModel`, an individual is enough), since the quantified
+  variables are distinct and each occurs on one side only. In ✱9 they are different propositions, and
+  without ✱8·13 or Switch ✱9's primitive propositions have no rule that moves a quantifier.
 - **Printed expressions** (`PE V`): ✱9 propositions combined by ∼, ∨ and quantifiers, as PM prints
   them before the definitions apply. `Prenex t X`: X is one of the propositions the definitions could
   make of t. The quantifiers of each disjunct keep their own order; those of different disjuncts are
@@ -354,8 +357,11 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
   need a normal-form theorem for ✱9 derivations, in the style of Herbrand's work on quantification
   theory, or a completeness theorem: Landini proves ✱9+ complete for first-order logic without
   identity (2000, §5) **[DOC]**, which, if right, gives `Rep`'s first-order instances in L.
-  Completeness of C, with Russell's rule, is ours to prove, with Landini's proof as prior work; we
-  have not formalized either ([ROADMAP.md](ROADMAP.md)).
+  Completeness of C is proved for the expressions whose universal quantifiers come before their
+  existential ones (§11), which does not give `Rep`; one step of ✱8·13 takes some expressions from
+  that class to expressions outside it (the drinker, `drinker_russell`), and beyond it completeness is
+  ours to prove in general, with Landini's proof, not formalized here, as prior work
+  ([ROADMAP.md](ROADMAP.md)).
 - **`Rep` under each reading.** `Rep` states a different proposition under each definitions of ∨.
   **[MEAS]** The proofs counted in §7 give the following totals, including the separate derivations
   of ✱1·2 `x`:
@@ -366,8 +372,8 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
   - 67 under B;
   - all 70 with the prenex Switch.
 
-  **[EST]** It is no less plausible under A: its instances are valid in every structure with an
-  individual, and the readings differ only in the order of independent quantifiers.
+  **[EST]** It is no less plausible under A: its instances are valid in every structure in which every
+  type has a value, and the readings differ only in the order of independent quantifiers.
 - **Individuals.** `hV` cannot be dropped (`thm9_unsound_empty`, every reading). In a structure with
   no individuals, take ✱9·1 for φf = (w) . Pw, f a function of individuals (the empty table exists),
   w an individual. ✱9·01 and ✱9·05 put (∃w) at the front, and the proposition is false there; ✱10's
@@ -375,8 +381,9 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
   individual through its definitions, not only through proofs that take a real variable
   (docs/STAR9_DESIGN.md §4).
 - **Soundness and consistency of ✱9** (`thm9_sound`, `consistent9`), under every reading, ✱8·13,
-  Switch and the prenex Switch included: every ✱9 theorem is true in every structure with an
-  individual, and the letter p is not a ✱9 theorem. **[MEAS]** No axioms.
+  Switch and the prenex Switch included: every ✱9 theorem is true in every structure with abstraction
+  (`QModel`) that has an individual, and at the variables of `twoModel` the letter p is not a ✱9
+  theorem. **[MEAS]** No axioms.
 - **Neither rule is a general exchange** (`exch_not_general`, `switch_not_general`). Neither C nor L
   asserts (x) : (∃y) . R(x, y) : ⊃ : (∃y) : (x) . R(x, y): it is false where R is identity on two
   individuals. **[MEAS]**
@@ -449,14 +456,17 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
   again: weakening the matrix under a prefix (∃) (∃) (∀), or using an (∃) (∀) proposition twice; for
   ✱9·31 under A a route that is not obvious avoids it (§5), and whether one does for these cases is not
   known. For L, Landini's completeness theorem (§10), if right, gives the seven when the variables are
-  individuals; for C, completeness is ours to prove.
+  individuals; for C, completeness is proved only for the expressions whose universal quantifiers come
+  before their existential ones (§11), a class that does not contain these cases: each puts an
+  existential quantifier before a universal one, and its φ is any elementary function, not a finite
+  expression.
 
 ## 8. Open questions
 
 1. `Rep` (§6): prove it, refute it, or leave the agreement conditional, under each reading. *As it
    stands:* the agreement is stated conditional on `Rep`; a normal-form proof of `Rep`, with Landini's
    completeness proof for ✱9+ (§10) as prior work, is listed as a next item in [ROADMAP.md](ROADMAP.md),
-   with the completeness of C.
+   with the completeness of C, which is proved for one class of expressions (§11 and §8, question 9).
 2. Under A, the 19 cases of §7 (✱9·31 is derived, by another route, §5); in C, the 5 cases; in L, the
    7; under B, the 3 cases of
    ✱1·6: do ✱9's primitives (with the reading's rule) prove them? If not, PM's claim on p. 142 fails for
@@ -487,14 +497,27 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
    written for ✱10's formulas (§4). *As it stands:* kept; a style written for ✱9's propositions would
    let the rule take a ✱9 function directly.
 
+9. Is C complete for every expression, in the structures without abstraction (§11)? *As it stands:*
+   proved for the expressions whose universal quantifiers come before their existential ones, without
+   ✱8·13. Some expressions with an existential quantifier before a universal one are theorems of C by
+   that theorem and one step of ✱8·13: the drinker, (∃x) : (y) . Px ⊃ Py, P a predicate letter, x and
+   y individuals (`drinker_russell`, §11). Under A, without ✱8·13, the drinker is a theorem too,
+   given an individual variable, by another route (`drinker_printed`, §11). For the expressions with
+   an existential quantifier before a universal one, completeness of C is open in general, with
+   Landini's completeness proof for ✱9+ (§10) as prior work.
+
 ## 9. Measurements
 
-- Files: PM/Found9/*.lean (3184 lines with PM/Found9.lean), data/star9f_ledger.json; PM.lean imports
+The measurements below are for release 2.4.0.
+
+- Files: PM/Found9/*.lean (4748 lines with PM/Found9.lean), data/star9f_ledger.json; PM.lean imports
   PM/Found9.lean. No file of ✱10's foundation was changed for it. **[MEAS]**
-- Each PM/Found9 file checks in under 12 s (PM/Found9/Simul.lean, the slowest, 11.0 s, searching five
-  readings; the others under 2 s). **[MEAS]**
-- `AllAxioms.lean`: 40 declarations use an axiom. The 14 of ✱9's syntax are Lean's generated
-  `injEq` lemmas, as for every inductive type with data:
+- Checking time of each PM/Found9 file alone (`lake env lean`, Lean 4.34.1; two to seven runs each):
+  PM/Found9/Simul.lean, the slowest, 10.8 s to 12.2 s, searching five readings; the others under 2 s;
+  the three files of §11 about 1 s each (0.55 s to 1.03 s). **[MEAS]**
+- `AllAxioms.lean`: 40 declarations use an axiom. The 14 axiom users in ✱9's syntax are `injEq`
+  lemmas generated for the following types; `EExpr` and `PExpr` (PM/Found9/Expr.lean) are declared
+  without them:
   - `EF` (5), `PF` (3);
   - `PE` (5) and `Reading` (1), new with the readings.
 
@@ -512,8 +535,9 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
 - `Checks/Star9Readings.lean` and `tests/test_star9_readings.py`: the results of each reading, read
   from the statements; the 48 lines of PM/Found9/Star9.lean that cite a definition; and where C uses ✱8·13 and
   L uses Switch (STAR9_READINGS.md, "Where the exchange rule is used"). **[MEAS]**
-- RedCheck and StyleCheck read the `q…` theorems of ✱10's method only; the `PM.F9.f…` theorems are not
-  among their 485 PM propositions. **[MEAS]**
+- RedCheck and StyleCheck count 770 PM propositions: the 582 declarations `PM.q…` numbered from ✱9
+  to ✱25 (`q9…` to `q25…`) and the 188 lifted ✱2–✱5 declarations `PM.QL.t…`. The `PM.F9.f…`
+  declarations fall outside that count. **[MEAS]**
 
 ## 10. ✱8·13 of the second edition, and Landini (2000)
 
@@ -556,8 +580,9 @@ short quotations only. Landini cites PM by the pages of the second edition (Camb
   with the points of §4 (R3).
 - **Completeness.** §5 (pp. 64–75) proves ✱9+ semantically complete for predicate logic without
   identity, through a Russellian prenex normal form, with derived rules (among them dr(S*), the
-  converse of Switch, from Switch, his T1 and MP2) and theorem schemata T1–T12. Prior work for `Rep`,
-  for the completeness of C and for the open cases (§6–§8); not formalized here.
+  converse of Switch, from Switch, his T1 and MP2) and theorem schemata T1–T12. Section 11 proves the
+  completeness of C for its class by Herbrand's theorem. Landini's proof is prior work for extending
+  it beyond that class, for `Rep` and for the open cases (§6–§8); not formalized here.
 - **✱8 of the second edition, as he quotes it** (§6, pp. 75–76): "a stronger inference rule for
   switching quantifiers: Rule(✱8.13) From B[(x)(∃y)Axy] infer B[(∃y)(x)Axy], and vice versa, provided
   that every free occurrence of x in A is on one side and every free occurrence of y in A is on the
@@ -578,3 +603,65 @@ short quotations only. Landini cites PM by the pages of the second edition (Camb
   of the *Principia*", in R. Monk and A. Palmer (eds.), *Bertrand Russell and the Origins of Analytical
   Philosophy* (Thoemmes, 1996), pp. 314–315, is reported to add the same definitions and Switch. Not
   read here.
+
+## 11. Completeness for the expressions with the universal quantifiers first
+
+- **Expressions and structures** **[MEAS]** (PM/Found9/Expr.lean, PM/Found9/Completeness.lean). A
+  ✱9 proposition is written out as finite data with named variables (`PExpr`): quantifiers in front,
+  each binding a variable of a given type, over an elementary expression; at values of its real
+  variables in any family of variables it stands for a proposition `PF` (`PExpr.den`). It is *true in
+  every structure* (`PExpr.Valid`) when that proposition, read with ✱10's primitive ideas as
+  `thm9_sound` reads it, is true under every assignment to its variables in every structure without
+  abstraction (`QStruct`: at each type a set of values, with application and a quantifier;
+  `PExpr.valid_iff`). Such a structure need not have abstraction, and every `QModel` gives one by
+  forgetting it. Since every variable is given a value, only structures in which every type has one
+  count.
+- **The theorem** **[MEAS]**. An expression whose universal quantifiers all come before its existential
+  ones (`PExpr.isAE`), its variables of any types, that is true in every structure, stands for a
+  theorem of C under every assignment to its real variables, in every system and every family of
+  variables (`complete_AE_russell`; an assignment gives a value to every variable of every type,
+  `Env V`, so at a family with an empty type there is none and it says nothing). ✱8·13 is not used,
+  so the same holds under A (`complete_AE_printed`; with any rule of the reading,
+  `complete_AE_printed_any`). Every declaration of the three files is axiom-free.
+- **The proof** **[MEAS]**. ✱9·13 takes the universal quantifiers. For the existential part,
+  Herbrand's theorem needs no function symbol: if every structure makes it true, so does the
+  structure whose values at every type are finitely many names and whose atoms and applications are
+  true as an assignment of truth values says (`valR`, `valAp1`, `valAp2`, `valA`), so every such
+  assignment makes one of finitely many instances true (`PExpr.anyv_insts`). Their elementary
+  disjunction, closed by ∼(p ∨ ∼p), is then a ✱9 theorem (`tauto_complete`: a decision procedure
+  using elementary ✱1 inferences and tautologies proved by `complete`), and ✱9·1, ✱9·11, ✱9·12 and
+  ✱9·13 take it back to the proposition (`herbrand_printed_any`, PM/Found9/Herbrand.lean): each
+  instance after the first is absorbed by ✱9·11, the definitions as printed putting each existential
+  quantifier of a consequent after the universal quantifier of the antecedent, whose value it can
+  take (✱9·07); ✱9·11 gives the first of them two values, that one and the one that leads to the
+  instance.
+- **The converse** **[MEAS]**. In the system without comprehension and without ✱12·1, under every
+  reading, a ✱9 theorem at the variables of a structure every type of which has a value is true there
+  (`thm9_sound_struct`). So for this class an expression is true in every structure exactly when it
+  stands, at the variables of every structure, for a theorem of A and C (the definitions as printed,
+  any rule) in every system without comprehension and ✱12·1 (`valid_iff_AE`).
+- **Which structures** **[MEAS]**. `thm9_sound` uses `QModel`, which has at every type of functions a
+  value for every Boolean function of the arguments. (∃f) . f!x, f a predicative function of
+  individuals, is true in every one and is in the class, and it is not a theorem of the system without
+  comprehension and without ✱12·1 at the variables of a structure with one value at each type
+  (`unitStruct`, `fnEx_models_not_thm9`). So for that system "every expression true in every structure
+  is a theorem" is false for the structures of `thm9_sound`; it is stated for the structures without
+  abstraction.
+- **With one step of ✱8·13** **[MEAS]**. (y) : (∃x) . ∼Px ∨ Py, P a predicate letter, x and y
+  individuals, is in the class and true in every structure (`drinkerAE`, `drinkerAE_valid`), so it is a
+  theorem of C. One step of ✱8·13 exchanges its two quantifiers, which the ∨ separates (x occurs only
+  in ∼Px, y only in Py), and gives the drinker, (∃x) : (y) . Px ⊃ Py, a theorem of C in every system
+  and every family of variables given a variable of every type (`drinker_russell`, axiom-free). So C
+  proves some expressions with an existential quantifier before a universal one.
+- **The drinker in A** **[MEAS]**. Under A, without ✱8·13, the drinker is a theorem too, by another
+  route: in every system and every family of variables given an individual c (`drinker_printed`,
+  axiom-free). ✱9·1 at c, for the function of t constant at (w) . Pw, asserts
+  (∃z) . ∼Pz . ∨ . (∃t) : (w) . Pw, which ✱9·01, ✱9·05, ✱9·06 and ✱9·04 write
+  (∃z) : (∃t) : (w) . ∼Pz ∨ Pw. By ✱9·01, ✱9·02, ✱9·07, ✱9·03 and ✱9·08 the implication from it to
+  the drinker is (z) : (∃x) : (t) : (y) : (∃w) . ∼Pz ∨ Pw . ⊃ . ∼Px ∨ Py, asserted from an instance
+  of ✱2·08 by ✱9·1 with ✱9·12 (x the value of z, w that of y) and ✱9·13; ✱9·12 then gives the
+  drinker. No rule of the reading is used.
+- **Not covered**. Expressions with an existential quantifier before a universal one, beyond those
+  that ✱8·13 takes from the class (§8, question 9); and the propositions `PF` that are not the reading
+  of a finite expression (their functions may be exotic, [SEMANTICS.md](SEMANTICS.md)). So it does
+  not give `Rep`, which is stated for every ✱9 proposition.

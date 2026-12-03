@@ -26,7 +26,7 @@ authors:
     given-names: Will
 repository-code: "https://github.com/willmcginnis/principia-mathematica-lean"
 license: "MIT OR Apache-2.0"
-version: "2.3.0"
+version: "2.4.0"
 date-released: "2026-12-03"
 # version and date-released name the newest versioned release of CHANGELOG.md, the version of the record
 # (tests/test_record_version.py checks it); the export names are versioned apart (docs/VERSIONING.md).

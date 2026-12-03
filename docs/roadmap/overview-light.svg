@@ -84,9 +84,9 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="58.0" y="545.4" font-size="12.5" class="t2">0 done</text>
 <circle cx="125.5" cy="541.3" r="4.25" class="spo"/>
 <path d="M125.5,536.3 A5,5 0 0 1 125.5,546.3 Z" class="sp"/>
-<text x="134.5" y="545.4" font-size="12.5" class="t2">1 in progress</text>
+<text x="134.5" y="545.4" font-size="12.5" class="t2">2 in progress</text>
 <circle cx="256.2" cy="541.3" r="4.25" class="sno"/>
-<text x="265.2" y="545.4" font-size="12.5" class="t2">17 not started</text>
+<text x="265.2" y="545.4" font-size="12.5" class="t2">16 not started</text>
 <text x="478.0" y="410.3" font-size="12.5" class="t3">Tracked elsewhere</text>
 <text x="478.0" y="436.3" font-size="18" font-weight="700" class="t1">Checking underneath</text>
 <text x="478.0" y="460.3" font-size="13.5" class="t2">The plan for checking this repository's</text>
