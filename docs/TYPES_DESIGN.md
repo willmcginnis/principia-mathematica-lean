@@ -616,7 +616,7 @@ itself. The per-proposition ledgers are `data/star12_ledger.json`, `star13_ledge
 
 ## 4. Axioms
 
-`AxiomCheck.lean`: 1722 names, every public theorem under `PM/`, check theorems included; 1715 report no axioms. The other 7 are the
+`AxiomCheck.lean`: 1726 names, every public theorem under `PM/`, check theorems included; 1719 report no axioms. The other 7 are the
 three propositional metatheorems and four declarations of the classical collapse model (below). Every PM
 theorem (✱2–✱5, the ✱9–✱25 `q…` theorems, and ✱9 by its own method, `PM.F9.f…`), `complete`, `qsound`, `QThm.mono`,
 `consistent`, `consistent_all`, `consistent_of_style`, the five counter-models, the finite model,
@@ -624,7 +624,7 @@ theorem (✱2–✱5, the ✱9–✱25 `q…` theorems, and ✱9 by its own meth
 `second_clause_iff_lowestOrder`, `anyLe_iff_le_maxL`, `lvl_iff_order`, `lvlArg_iff_orderArg`, the trap
 theorems and the golden theorems are axiom-free.
 
-`AllAxioms.lean`: all 3097 declarations under `PM` and all 31 private declarations of the PM modules
+`AllAxioms.lean`: all 3111 declarations under `PM` and all 31 private declarations of the PM modules
 (`_private.PM.…`, skipped before an external review; none uses an axiom). Exactly 40 use an axiom:
 
 | Declarations | Axioms | Why |

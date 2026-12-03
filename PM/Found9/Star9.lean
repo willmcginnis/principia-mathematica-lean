@@ -217,9 +217,9 @@ theorem f9_31 (φ : V τ → EF V) :
     is not a definitional rewrite: the left side begins with (x) and the right with (∃z), so ✱9·07
     applies, "also when φ and ψ are not both elementary", and line (4) is (x) : (∃z) : (y) . ∼(φx ∨ φy) ∨
     φz, while line (3) is (x) : (y) : (∃z). Given a variable of every type, the two propositions differ.
-    This is about the cited step only: whether the definitions as printed, without a rule that changes
-    the order of quantifiers, let ✱9's primitive propositions derive ✱9·31 by another route is open
-    (docs/STAR9_FOUNDATION.md). -/
+    This is about the cited step only: under the definitions as printed, ✱9's primitive propositions
+    derive ✱9·31 by another route, without a rule that changes the order of quantifiers
+    (`f9_31_printed`, PM/Found9/Star9_31Printed.lean). -/
 theorem f9_31_step (d : ∀ τ, V τ) (φ : V τ → EF V) :
     (PF.all fun x => Reading.printed.imp (.ex fun y => .el (.or (φ x) (φ y))) (Ex φ)) ≠
       Reading.printed.imp (.ex fun x => .ex fun y => .el (.or (φ x) (φ y))) (Ex φ) := by

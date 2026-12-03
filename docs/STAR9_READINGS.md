@@ -33,8 +33,9 @@ What the first row of the table counts, with three qualifications (data/star9f_l
   side's quantifier first (R2 in REPAIRS.md): the order of PM's own last lines of ✱9·3 and ✱9·31, of
   ✱8's rule in the second edition (p. 635) and of the Introduction's definition for two universal
   quantifiers (1910 p. 49). L takes Landini's ✱9·yy and ✱9·zz instead (R3). With his definitions the
-  27 propositions derived under A are the same propositions, derived without Switch (table (b)); of
-  the 70 combinations of p. 142, 5 are different propositions under the two choices.
+  27 propositions derived under A along PM's lines are the same propositions, derived without Switch
+  (table (b)), and ✱9·31 is the same proposition, derived under both without a rule by another route
+  (Notes); of the 70 combinations of p. 142, 5 are different propositions under the two choices.
 - **Printed demonstrations and hints.** PM prints a demonstration for 12 of the 28 numbered
   propositions (✱9·2, ✱9·21, ✱9·22, ✱9·3, ✱9·31, ✱9·32, ✱9·34, ✱9·36, ✱9·4, ✱9·5, ✱9·51, ✱9·52) and
   only a hint for the other 16. For the 12 the proofs follow PM's Dem. lines, one Lean step per line
@@ -45,7 +46,7 @@ What the first row of the table counts, with three qualifications (data/star9f_l
   them; the other 13 say only "As above", "Proof as above" or "Similar proof" (`inline_hint` in
   data/vol1.jsonl). Of the 20 lines of these reconstructions that cite a definition, the
   justifications are ours, except ✱9·25's, `[✱9·23.(✱9·04)]`, which is PM's printed hint. Of the 27
-  derived under A, 11 follow a printed demonstration and 16 a reconstructed hint.
+  derived under A along PM's lines, 11 follow a printed demonstration and 16 a reconstructed hint.
 - **Propositions PM does not cite.** Across the readings, 8 of the 28 ledger rows record a
   proposition that the proof uses and PM does not cite there (✱9·3, ✱9·33, ✱9·5, ✱9·501, ✱9·51,
   ✱9·511, ✱9·52, ✱9·521; `extra_used` in the ledger). Under A, C and L it is 7 of the 28: all but
@@ -71,15 +72,16 @@ over to ✱9 from Appendix A of the second edition, takes that step; in L, Switc
 | | A, as printed | C, as printed + ✱8·13 (working, default) | L, Landini's ✱9+ (published variant, cross-check) | B, alternative convention (cross-check) |
 |---|---|---|---|---|
 | numbered ✱9 propositions (✱9·2–✱9·521) derived along PM's lines (its Dem. lines for 12, our reconstructions of its hints for 16) | 27 of 28 | 28 of 28 | 28 of 28 | 28 of 28 |
-| not derived | ✱9·31 | none | none | none |
+| not derived along PM's lines | ✱9·31 | none | none | none |
+| ✱9·2–✱9·521 derived without an exchange rule, by any route (✱9·31 under A, C and L by another route than PM's; Notes) | 28 of 28 | 28 of 28 | 28 of 28 | 28 of 28 |
 | ✱10·01, ✱10·1, ✱10·11, ✱10·12 (✱10·12 for an elementary p) | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 |
-| p. 142, one apparent variable per letter: combinations proved | 50 of 70 | 65 of 70 | 63 of 70 | 67 of 70 |
-| not covered (forms of p, q, r) | ✱1·2 `x`; ✱1·3 `aa`; ✱1·4 `aa`, `xx`; ✱1·5 `aaa`, `aae`, `aax`, `axa`, `xxa`, `xxe`, `xxx`; ✱1·6 `aaa`, `aea`, `axa`, `axe`, `axx`, `xea`, `xxa`, `xxe`, `xxx` | ✱1·5 `axa`; ✱1·6 `aaa`, `axa`, `axx`, `xxx` | ✱1·5 `axa`; ✱1·6 `aaa`, `axa`, `axx`, `xae`, `xax`, `xxx` | ✱1·6 `axa`, `axe`, `axx` |
+| p. 142, one apparent variable per letter: combinations proved (✱1·2 `x`, which is ✱9·31, by its separate derivation) | 51 of 70 | 65 of 70 | 63 of 70 | 67 of 70 |
+| not covered (forms of p, q, r) | ✱1·3 `aa`; ✱1·4 `aa`, `xx`; ✱1·5 `aaa`, `aae`, `aax`, `axa`, `xxa`, `xxe`, `xxx`; ✱1·6 `aaa`, `aea`, `axa`, `axe`, `axx`, `xea`, `xxa`, `xxe`, `xxx` | ✱1·5 `axa`; ✱1·6 `aaa`, `axa`, `axx`, `xxx` | ✱1·5 `axa`; ✱1·6 `aaa`, `axa`, `axx`, `xae`, `xax`, `xxx` | ✱1·6 `axa`, `axe`, `axx` |
 | ✱10·12 (= ✱9·25) for every p | given `Rep` and a variable of every type (`Rep.distrib`) | given `Rep` and a variable of every type (`Rep.distrib`) | given `Rep` and a variable of every type (`Rep.distrib`) | yes, from the primitive propositions (`distrib_convention`) |
 | `star9_iff_star10` (✱9's method agrees with ✱10's) | given a variable of every type and `Rep` of the reading | given a variable of every type and `Rep` of the reading | given a variable of every type and `Rep` of the reading | given a variable of every type and `Rep` of the reading |
 | "by definitions" steps of the proofs (48 lines citing a definition) whose definitional part is not a rewrite under the reading's definitions | 1 | 1 | 1 | 0 |
 | exchange rule; steps of PM's own proofs it takes | none (no rule) | ✱8·13: 1 (✱9·31, (3)–(4)) | Switch: 1 (✱9·31, (3)–(4)) | none (no rule) |
-| results whose proofs use the rule | — | ✱9·31; 15 combinations of p. 142 | ✱9·31, ✱10·1; 15 combinations of p. 142 | — |
+| results whose proofs use the rule | — | ✱9·31 along PM's lines; 14 combinations of p. 142 | ✱9·31 along PM's lines, ✱10·1; 14 combinations of p. 142 | — |
 
 Notes:
 
@@ -87,8 +89,18 @@ Notes:
   instead of by definitions (`f9_31_russell`, `f9_31_switch`); that step is not a definitional
   rewrite under the definitions as printed, which A and C share (`f9_31_step`), nor in L
   (`f9_31_step_plus`). Landini found this flaw (2000, §4): "Unique among all the demonstrations of
-  ✱9, this one misapplies the definition ✱9.03." Under A ✱9·31 is not derived, and whether ✱9's
-  primitive propositions derive it by another route under A is open.
+  ✱9, this one misapplies the definition ✱9.03."
+- ✱9·31 itself is derived without an exchange rule, by another route than PM's Dem.
+  (PM/Found9/Star9_31Printed.lean): under A (`f9_31_printed`), in C without ✱8·13
+  (`f9_31_printed_any`) and in L without Switch (`f9_31_plus_any`), as the same propositions that
+  `f9_31_russell` and `f9_31_switch` prove (pinned in Checks/PinnedStatements.lean). So the rule is
+  needed to follow PM's step (3)–(4), not to derive ✱9·31; under A, ✱9·31 is derived, though not
+  along PM's lines. Two qualifications. The route applies ✱9·1 to a function that contains an
+  apparent variable, and takes as a premise of modus ponens (✱9·12) a proposition that contains
+  apparent variables, as the proofs of ✱9·21 and ✱9·22 already do at their line (3); a reading that
+  allowed ✱9·1 only for elementary functions would block the route, and those proofs. And its one
+  elementary step, an instance of a tautology, is obtained from the completeness of ✱1 (`complete`),
+  not by following PM's proofs in ✱2–✱5.
 - C has A's definitions, so every proposition of C is the proposition A makes of the same
   expression; it adds one rule. L's definitions differ from A's where two quantifiers of the same
   kind meet and the left side has a further quantifier (R2, R3).
@@ -114,8 +126,10 @@ Notes:
   printed (`Thm9.convention_toSwitch`), `Rep` for B gives `Rep` there (`Rep.toSwitch`), ✱10·12
   holds for every p without `Rep` (`distrib_switch`), and p. 142 has 70 of 70 combinations
   (`PrenexSwitch.t1_2` …). Whether C or L derives it is open.
-- Under B, the three combinations of ✱1·6 left open have no proof by ✱9·13, ✱9·1 and ✱9·11 alone
-  (PM/Found9/Simul.lean); whether those left open under A, C and L have a longer proof is open.
+- Under B, the three combinations of ✱1·6 left open have no proof of the search's shape, in
+  which ✱9·1 introduces each (∃) from a variable already introduced (PM/Found9/Simul.lean);
+  whether those left open under A, C, L and B have a longer proof, such as the route by which
+  ✱9·31 is derived under A, is open.
 
 ## Where the exchange rule is used
 
@@ -127,9 +141,11 @@ lemma stated for other readings only is not followed (a lemma stated for every r
 only in another reading's branch), so *through lemmas* is an upper bound on what the reading's
 proof uses. Each occurrence of ✱8·13 is also listed by the kinds of the two quantifiers it
 exchanges, (x)(∃y) or (∃x)(∃y) (none of (∃x)(y) or (x)(y) occurs). For a combination of p. 142 the
-search is run again on the reading's proposition, first without the rule, then with it; *steps*
-is the number of steps of the rule in the proof found (each use of a lemma counts that lemma's
-occurrences). "Derived under A" means derived by our proofs under A's definitions, without a
+search is run again on the reading's proposition, first without the rule, then with it, except
+✱1·2 `x`, which is ✱9·31: under A, in C and in L it is taken by the separate derivation of ✱9·31
+that uses no rule (`f9_31_printed`, `f9_31_printed_any`, `f9_31_plus_any`), not by the search;
+*steps* is the number of steps of the rule in the proof found (each use of a lemma counts that
+lemma's occurrences). "Derived under A" means derived by our proofs under A's definitions, without a
 rule, as the same proposition; "not derived" means not derived by our proofs, and whether ✱9's
 rules derive it by a longer route stays open.
 
@@ -147,23 +163,24 @@ inference or citation on the same line where it has one (section "Lines that cit
 | Result | Proof (C) | Derived under A, the same proposition as C's | ✱8·13 in C: direct | through lemmas | Proof (L) | L's proposition is A's | Switch in L: direct | through lemmas | L's lemmas that use it |
 |---|---|---|---|---|---|---|---|---|---|
 | ✱9·2, ✱9·21, ✱9·22, ✱9·23, ✱9·24, ✱9·25, ✱9·3, ✱9·32, ✱9·33, ✱9·34, ✱9·35, ✱9·36, ✱9·361, ✱9·37, ✱9·371, ✱9·4, ✱9·401, ✱9·41, ✱9·411, ✱9·42, ✱9·421, ✱9·5, ✱9·501, ✱9·51, ✱9·511, ✱9·52, ✱9·521, ✱10·11 | for every reading | yes | 0 | 0 | for every reading | yes | 0 | 0 | none |
-| ✱9·31 | `f9_31_russell` | no | 1 | 1 | `f9_31_switch` | A does not derive it | 1 | 1 | `f9_31_switch` |
+| ✱9·31 | `f9_31_russell` | yes, by another route (`f9_31_printed`) | 1 | 1 | `f9_31_switch` | yes | 1 | 1 | `f9_31_switch` |
 | ✱10·01, ✱10·12 | for every reading | yes | 0 | 0 | for every reading | no | 0 | 0 | none |
 | ✱10·1 | for every reading | yes | 0 | 0 | for every reading | no | 0 | 1 | `exDrinker_plus` |
 
+- ✱9·31 by another route than PM's Dem. (`f9_31_printed` under A, `f9_31_printed_any` in C, `f9_31_plus_any` in L): ✱8·13 in C direct 0, through lemmas 0; Switch in L direct 0, through lemmas 0.
 - ✱10·12 for every p, given `Rep` (`Rep.distrib`): ✱8·13 in C through lemmas 0 (none); Switch in L through lemmas 1 (`exDrinker_plus`).
 - every ✱10 theorem, given `Rep` (`qthm_toF9`, `star9_iff_star10`): ✱8·13 in C through lemmas 0 (none); Switch in L through lemmas 1 (`exDrinker_plus`).
 
 **(c) The combinations of p. 142.**
 
-Of 70 combinations, C proves 65: 50 without ✱8·13
-(exactly those derived under A, the same propositions), and 15 with it; 5 are
-not covered. L proves 63: 48 without Switch (47 of them
-also derived under A, the same proposition), and 15 with it; 7 are not covered.
+Of 70 combinations, C proves 65: 51 without ✱8·13
+(exactly those derived under A, the same propositions: 50 found by the search, and
+✱1·2 x, which is ✱9·31, by its separate derivation), and 14 with it; 5 are
+not covered. L proves 63: 49 without Switch (48 of them
+also derived under A, the same proposition), and 14 with it; 7 are not covered.
 
 | Combination | Steps of ✱8·13 in C (kinds) | Steps of Switch in L | Derived under A | L's proposition is A's |
 |---|---|---|---|---|
-| ✱1·2 x | 1 (1 of (x)(∃y)) | 1 | no | yes |
 | ✱1·3 aa | 1 (1 of (x)(∃y)) | 1 | no | yes |
 | ✱1·4 aa | 1 (1 of (x)(∃y)) | 1 | no | yes |
 | ✱1·4 xx | 1 (1 of (x)(∃y)) | 1 | no | yes |
@@ -185,14 +202,16 @@ Where L's proposition is not A's and C's (✱9·yy and ✱9·zz take the sides' 
 
 **(d) In short.** In C, ✱8·13 takes one step of PM's own proofs, the step (3)–(4) of ✱9·31 that
 Landini found misapplies ✱9·03; the other 27 numbered propositions of ✱9 and the four ✱10
-assertions are derived in C without it, each the same proposition as under A. So the results
-that need ✱8·13 at all are ✱9·31, and, of the 70 combinations of p. 142, 15,
-with 1–2 steps each (16 of (x)(∃y), 3 of (∃x)(∃y)); 5 combinations are not covered in C
-even with it, by our proofs. In L, Switch is needed for ✱9·31, for ✱10·1 for every function
-(through `exDrinker_plus`, where ✱9·zz puts an existential quantifier of φy before the universal one
-whose variable it needs), and for 15 combinations, with 1–3 steps each. "Need"
-means: our proofs use it; whether ✱9's rules derive these results without it by a longer route is
-open.
+assertions are derived in C without it, each the same proposition as under A, and ✱9·31 itself is
+derived without it by another route (`f9_31_printed_any`). So ✱8·13 is needed to follow PM's
+demonstration of ✱9·31, not to derive it, and, of the 70 combinations of p. 142, for 14,
+with 1–2 steps each (15 of (x)(∃y), 3 of (∃x)(∃y)); 5 combinations are not covered in C
+even with it, by our proofs. In L, Switch takes the same step of PM's demonstration of ✱9·31,
+which is derived without it by the same route (`f9_31_plus_any`), and is needed for ✱10·1
+for every function (through `exDrinker_plus`, where ✱9·zz puts an existential quantifier of φy
+before the universal one whose variable it needs) and for 14 combinations, with 1–3 steps
+each. "Need" means: our proofs use it; whether ✱9's rules derive these results without it by a
+longer route is open.
 
 ## Lines that cite a definition
 

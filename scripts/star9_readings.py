@@ -60,6 +60,9 @@ STMT = {"A": "Reading.printed", "C": "Reading.russell", "L": "Reading.withSwitch
         "B": "Reading.convention"}
 RULE = {"C": "✱8·13", "L": "Switch"}
 KINDS = {"AE": "(x)(∃y)", "EA": "(∃x)(y)", "AA": "(x)(y)", "EE": "(∃x)(∃y)"}
+# ✱9·31 by another route than PM's Dem., without an exchange rule (PM/Found9/Star9_31Printed.lean): under
+# A, in C without ✱8·13, in L without Switch
+OTHER_ROUTE = {"A": "PM.F9.f9_31_printed", "C": "PM.F9.f9_31_printed_any", "L": "PM.F9.f9_31_plus_any"}
 # combinations of p. 142 besides the all-elementary one, per ✱1 primitive (letters: 1, 2, 2, 3, 3)
 COMBOS = {"*1.2": 2, "*1.3": 8, "*1.4": 8, "*1.5": 26, "*1.6": 26}
 # a citation of a definition: ✱1·01 or one of ✱9·01–✱9·08, inside parentheses
@@ -293,6 +296,20 @@ def render():
     same_l = [i for i in a_ids if l_use[i]["sameAsA"] and l_use[i]["closure"] == 0]
     assert same_l == a_ids, sorted(set(a_ids) - set(same_l))
     diff142 = [c for c in combos if not c["sameAsA"]]
+    # ✱9·31 derived by another route than PM's Dem., without an exchange rule
+    # (PM/Found9/Star9_31Printed.lean): not along PM's lines, so the first row does not count it
+    for r, n in OTHER_ROUTE.items():
+        assert decls[n]["exists"] and r in decls[n]["readings"], (n, decls[n])
+        assert r not in RULE or decls[n]["uses"][r]["closure"] == 0, (n, decls[n]["uses"])
+    assert decls[OTHER_ROUTE["A"]]["readings"] == ["A"] and decls[OTHER_ROUTE["L"]]["readings"] == ["L"]
+    c12x = next(c for c in combos if c["id"] == "*1.2 x")  # ✱1·2 with p existential is ✱9·31
+    assert c12x["provedA"] and not c12x["searchA"] and c12x["sameAsA"], c12x
+    use_of = {r: {u["id"]: u for u in uses[r]} for r in RULE}
+    rule_free = {r: [p["id"] for p in numbered if r in p["readings"]
+                     and (r not in RULE or use_of[r][p["id"]]["closure"] == 0)] for r in READINGS}
+    for r in OTHER_ROUTE:
+        if "*9.31" not in rule_free[r]:
+            rule_free[r].append("*9.31")
     stars = lambda ids: ", ".join(star(i) for i in ids)
     out = []
     w = out.append
@@ -331,9 +348,10 @@ def render():
         "side's quantifier first (R2 in REPAIRS.md): the order of PM's own last lines of ✱9·3 and ✱9·31, "
         "of ✱8's rule in the second edition (p. 635) and of the Introduction's definition for two "
         "universal quantifiers (1910 p. 49). L takes Landini's ✱9·yy and ✱9·zz instead (R3). With his "
-        f"definitions the {len(same_l)} propositions derived under A are the same propositions, derived "
-        f"without Switch (table (b)); of the {len(combos)} combinations of p. 142, {len(diff142)} are "
-        "different propositions under the two choices.",
+        f"definitions the {len(same_l)} propositions derived under A along PM's lines are the same "
+        "propositions, derived without Switch (table (b)), and ✱9·31 is the same proposition, derived under "
+        f"both without a rule by another route (Notes); of the {len(combos)} combinations of p. 142, "
+        f"{len(diff142)} are different propositions under the two choices.",
         f"- **Printed demonstrations and hints.** PM prints a demonstration for {len(dem)} of the "
         f"{len(numbered)} numbered propositions ({stars(dem)}) and only a hint for the other {len(hint)}. "
         f"For the {len(dem)} the proofs follow PM's Dem. lines, one Lean step per line except at ✱9·3, "
@@ -345,8 +363,8 @@ def render():
         "data/vol1.jsonl). "
         f"Of the {by_text_hint} lines of these reconstructions that cite a definition, the "
         f"justifications are ours, except {hint_pm_txt}, which is PM's printed hint. Of the "
-        f"{len(dem_a) + len(hint_a)} derived under A, {len(dem_a)} follow a printed demonstration and "
-        f"{len(hint_a)} a reconstructed hint.",
+        f"{len(dem_a) + len(hint_a)} derived under A along PM's lines, {len(dem_a)} follow a printed "
+        f"demonstration and {len(hint_a)} a reconstructed hint.",
         f"- **Propositions PM does not cite.** Across the readings, {len(extra)} of the {len(numbered)} "
         "ledger rows record a proposition that the proof uses and PM does not cite there "
         f"({stars(extra)}; `extra_used` in the ledger). Under {readings_txt(less)} it is "
@@ -383,12 +401,15 @@ def render():
     w("|---|" + "---|" * len(READINGS))
     w(f"| numbered ✱9 propositions (✱9·2–✱9·521) derived along PM's lines (its Dem. lines for {len(dem)}, our reconstructions of its hints for {len(hint)}) | " + cells_of(
         lambda r: f"{sum(r in p['readings'] for p in numbered)} of {len(numbered)}") + " |")
-    w("| not derived | " + cells_of(
+    w("| not derived along PM's lines | " + cells_of(
         lambda r: ", ".join(star(p["id"]) for p in numbered if r not in p["readings"]) or "none") + " |")
+    w("| ✱9·2–✱9·521 derived without an exchange rule, by any route (✱9·31 under A, C and L by another "
+      "route than PM's; Notes) | " + cells_of(lambda r: f"{len(rule_free[r])} of {len(numbered)}") + " |")
     w("| ✱10·01, ✱10·1, ✱10·11, ✱10·12 (✱10·12 for an elementary p) | " + cells_of(
         lambda r: f"{sum(r in p['readings'] for p in tenth)} of {len(tenth)}") + " |")
     total = sum(COMBOS.values())
-    w("| p. 142, one apparent variable per letter: combinations proved | " + cells_of(
+    w("| p. 142, one apparent variable per letter: combinations proved (✱1·2 `x`, which is ✱9·31, by its "
+      "separate derivation) | " + cells_of(
         lambda r: f"{total - sum(len(v) for v in simul[r].values())} of {total}") + " |")
 
     def uncovered(r):
@@ -418,7 +439,8 @@ def render():
     def needing(r):
         if r not in RULE:
             return "—"
-        res = [star(u["id"]) for u in uses[r] if u["closure"] > 0]
+        res = [star(u["id"]) + (" along PM's lines" if u["id"] in rule_free[r] else "")
+               for u in uses[r] if u["closure"] > 0]
         n = sum(1 for c in combos if c[f"proved{r}"] and (c[f"steps{r}"] or 0) > 0)
         return ", ".join(res) + f"; {n} combinations of p. 142"
     w("| results whose proofs use the rule | " + cells_of(needing) + " |")
@@ -429,8 +451,18 @@ def render():
     w("  instead of by definitions (`f9_31_russell`, `f9_31_switch`); that step is not a definitional")
     w("  rewrite under the definitions as printed, which A and C share (`f9_31_step`), nor in L")
     w("  (`f9_31_step_plus`). Landini found this flaw (2000, §4): \"Unique among all the demonstrations of")
-    w("  ✱9, this one misapplies the definition ✱9.03.\" Under A ✱9·31 is not derived, and whether ✱9's")
-    w("  primitive propositions derive it by another route under A is open.")
+    w("  ✱9, this one misapplies the definition ✱9.03.\"")
+    w("- ✱9·31 itself is derived without an exchange rule, by another route than PM's Dem.")
+    w("  (PM/Found9/Star9_31Printed.lean): under A (`f9_31_printed`), in C without ✱8·13")
+    w("  (`f9_31_printed_any`) and in L without Switch (`f9_31_plus_any`), as the same propositions that")
+    w("  `f9_31_russell` and `f9_31_switch` prove (pinned in Checks/PinnedStatements.lean). So the rule is")
+    w("  needed to follow PM's step (3)–(4), not to derive ✱9·31; under A, ✱9·31 is derived, though not")
+    w("  along PM's lines. Two qualifications. The route applies ✱9·1 to a function that contains an")
+    w("  apparent variable, and takes as a premise of modus ponens (✱9·12) a proposition that contains")
+    w("  apparent variables, as the proofs of ✱9·21 and ✱9·22 already do at their line (3); a reading that")
+    w("  allowed ✱9·1 only for elementary functions would block the route, and those proofs. And its one")
+    w("  elementary step, an instance of a tautology, is obtained from the completeness of ✱1 (`complete`),")
+    w("  not by following PM's proofs in ✱2–✱5.")
     w("- C has A's definitions, so every proposition of C is the proposition A makes of the same")
     w("  expression; it adds one rule. L's definitions differ from A's where two quantifiers of the same")
     w("  kind meet and the left side has a further quantifier (R2, R3).")
@@ -462,10 +494,12 @@ def render():
     w("  printed (`Thm9.convention_toSwitch`), `Rep` for B gives `Rep` there (`Rep.toSwitch`), ✱10·12")
     w(f"  holds for every p without `Rep` (`distrib_switch`), and p. 142 has {p_total} of {total} combinations")
     w("  (`PrenexSwitch.t1_2` …). Whether C or L derives it is open.")
-    w("- Under B, the three combinations of ✱1·6 left open have no proof by ✱9·13, ✱9·1 and ✱9·11 alone")
-    w("  (PM/Found9/Simul.lean); whether those left open under A, C and L have a longer proof is open.")
+    w("- Under B, the three combinations of ✱1·6 left open have no proof of the search's shape, in")
+    w("  which ✱9·1 introduces each (∃) from a variable already introduced (PM/Found9/Simul.lean);")
+    w("  whether those left open under A, C, L and B have a longer proof, such as the route by which")
+    w("  ✱9·31 is derived under A, is open.")
     w("")
-    render_rules(w, uses, decls, combos)
+    render_rules(w, uses, decls, combos, rule_free)
     w("## Lines that cite a definition")
     w("")
     by = {k: [s for s in steps if s[3] == k] for k in ("ACLB", "plain")}
@@ -514,7 +548,7 @@ def render():
     return "\n".join(out)
 
 
-def render_rules(w, uses, decls, combos):
+def render_rules(w, uses, decls, combos, rule_free):
     """The section "Where the exchange rule is used", for C (✱8·13) and L (Switch)."""
     w("## Where the exchange rule is used")
     w("")
@@ -526,9 +560,11 @@ def render_rules(w, uses, decls, combos):
     w("only in another reading's branch), so *through lemmas* is an upper bound on what the reading's")
     w("proof uses. Each occurrence of ✱8·13 is also listed by the kinds of the two quantifiers it")
     w("exchanges, (x)(∃y) or (∃x)(∃y) (none of (∃x)(y) or (x)(y) occurs). For a combination of p. 142 the")
-    w("search is run again on the reading's proposition, first without the rule, then with it; *steps*")
-    w("is the number of steps of the rule in the proof found (each use of a lemma counts that lemma's")
-    w("occurrences). \"Derived under A\" means derived by our proofs under A's definitions, without a")
+    w("search is run again on the reading's proposition, first without the rule, then with it, except")
+    w("✱1·2 `x`, which is ✱9·31: under A, in C and in L it is taken by the separate derivation of ✱9·31")
+    w("that uses no rule (`f9_31_printed`, `f9_31_printed_any`, `f9_31_plus_any`), not by the search;")
+    w("*steps* is the number of steps of the rule in the proof found (each use of a lemma counts that")
+    w("lemma's occurrences). \"Derived under A\" means derived by our proofs under A's definitions, without a")
     w("rule, as the same proposition; \"not derived\" means not derived by our proofs, and whether ✱9's")
     w("rules derive it by a longer route stays open.")
     w("")
@@ -572,9 +608,19 @@ def render_rules(w, uses, decls, combos):
         ldecl = "for every reading" if key[4] else ", ".join(code(x[2]["decl"]) for x in rows)
         a = "yes" if c["underA"] else "no"
         la = "yes" if l["sameAsA"] else ("no" if l["underA"] else "A does not derive it")
+        if [i for i, _, _ in rows] == ["*9.31"] and not c["underA"] and "*9.31" in rule_free["A"]:
+            # derived under A by another route than PM's (`f9_31_printed`); ✱1·2 `x` is ✱9·31, and its
+            # proposition is the same in A and L
+            c12x = next(x for x in combos if x["id"] == "*1.2 x")
+            a = f"yes, by another route ({code(OTHER_ROUTE['A'])})"
+            la = "yes" if c12x["sameAsA"] else "no"
         vias = ", ".join(code(v) for v in l["via"]) or "none"
         w(f"| {ids} | {cdecl} | {a} | {c['direct']} | {c['closure']} | {ldecl} | {la} | {l['direct']} | {l['closure']} | {vias} |")
     w("")
+    oc, ol = decls[OTHER_ROUTE["C"]]["uses"]["C"], decls[OTHER_ROUTE["L"]]["uses"]["L"]
+    w(f"- ✱9·31 by another route than PM's Dem. ({code(OTHER_ROUTE['A'])} under A, {code(OTHER_ROUTE['C'])} "
+      f"in C, {code(OTHER_ROUTE['L'])} in L): ✱8·13 in C direct {oc['direct']}, through lemmas "
+      f"{oc['closure']}; Switch in L direct {ol['direct']}, through lemmas {ol['closure']}.")
     for n, what in (("PM.F9.Rep.distrib", "✱10·12 for every p, given `Rep` (`Rep.distrib`)"),
                     ("PM.F9.qthm_toF9", "every ✱10 theorem, given `Rep` (`qthm_toF9`, `star9_iff_star10`)")):
         d = decls[n]["uses"]
@@ -593,8 +639,12 @@ def render_rules(w, uses, decls, combos):
     with_l = [c for c in combos if c["provedL"] and not c["plainL"]]
     open_l = [c for c in combos if not c["provedL"]]
     assert all(c["provedA"] for c in plain_c) and all(not c["provedA"] for c in with_c)
+    by_search = [c for c in plain_c if c["searchA"]]
+    by_other = [c["id"] for c in plain_c if not c["searchA"]]
+    assert by_other == ["*1.2 x"], by_other  # ✱9·31, by its separate derivation
     w(f"Of {len(combos)} combinations, C proves {len(plain_c) + len(with_c)}: {len(plain_c)} without ✱8·13")
-    w(f"(exactly those derived under A, the same propositions), and {len(with_c)} with it; {len(open_c)} are")
+    w(f"(exactly those derived under A, the same propositions: {len(by_search)} found by the search, and")
+    w(f"{star(by_other[0])}, which is ✱9·31, by its separate derivation), and {len(with_c)} with it; {len(open_c)} are")
     w(f"not covered. L proves {len(plain_l) + len(with_l)}: {len(plain_l)} without Switch ({len(plain_la)} of them")
     w(f"also derived under A, the same proposition), and {len(with_l)} with it; {len(open_l)} are not covered.")
     w("")
@@ -621,17 +671,20 @@ def render_rules(w, uses, decls, combos):
     res_c = [star(u["id"]) for u in uses["C"] if u["closure"] > 0]
     res_l = [star(u["id"]) for u in uses["L"] if u["closure"] > 0]
     others = sum(1 for u in uses["C"] if u["id"].startswith("*9.") and u["closure"] == 0)
+    assert res_c == ["✱9·31"] and "*9.31" in rule_free["C"] and "*9.31" in rule_free["L"], (res_c, rule_free)
     w("**(d) In short.** In C, ✱8·13 takes one step of PM's own proofs, the step (3)–(4) of ✱9·31 that")
     w(f"Landini found misapplies ✱9·03; the other {others} numbered propositions of ✱9 and the four ✱10")
-    w("assertions are derived in C without it, each the same proposition as under A. So the results")
-    w(f"that need ✱8·13 at all are {', '.join(res_c)}, and, of the {len(combos)} combinations of p. 142, {len(with_c)},")
+    w("assertions are derived in C without it, each the same proposition as under A, and ✱9·31 itself is")
+    w(f"derived without it by another route ({code(OTHER_ROUTE['C'])}). So ✱8·13 is needed to follow PM's")
+    w(f"demonstration of ✱9·31, not to derive it, and, of the {len(combos)} combinations of p. 142, for {len(with_c)},")
     w(f"with {'–'.join(str(s) for s in (n_c[0], n_c[-1]))} steps each ({kinds_str(ks_c)}); {len(open_c)} combinations are not covered in C")
     assert res_l == ["✱9·31", "✱10·1"], res_l
-    w("even with it, by our proofs. In L, Switch is needed for ✱9·31, for ✱10·1 for every function")
-    w("(through `exDrinker_plus`, where ✱9·zz puts an existential quantifier of φy before the universal one")
-    w(f"whose variable it needs), and for {len(with_l)} combinations, with {'–'.join(str(s) for s in (n_l[0], n_l[-1]))} steps each. \"Need\"")
-    w("means: our proofs use it; whether ✱9's rules derive these results without it by a longer route is")
-    w("open.")
+    w("even with it, by our proofs. In L, Switch takes the same step of PM's demonstration of ✱9·31,")
+    w(f"which is derived without it by the same route ({code(OTHER_ROUTE['L'])}), and is needed for ✱10·1")
+    w("for every function (through `exDrinker_plus`, where ✱9·zz puts an existential quantifier of φy")
+    w(f"before the universal one whose variable it needs) and for {len(with_l)} combinations, with {'–'.join(str(s) for s in (n_l[0], n_l[-1]))} steps")
+    w("each. \"Need\" means: our proofs use it; whether ✱9's rules derive these results without it by a")
+    w("longer route is open.")
     w("")
 
 

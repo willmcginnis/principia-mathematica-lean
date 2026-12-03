@@ -24,7 +24,10 @@
 -- Each occurrence of ✱8·13 is listed by the kinds of the two quantifiers it exchanges (`kinds`: "AE"
 -- for (x)(∃y), "EE", "EA", "AA"). For a combination of p. 142 the search is run again on the
 -- reading's proposition; `steps` is the number of steps of the rule in the proof it finds: each use
--- of a lemma counts that lemma's `closure`.
+-- of a lemma counts that lemma's `closure`. The combination ✱1·2 `x` is ✱9·31: under A, in C and in L
+-- it is counted by the separate derivation of ✱9·31 that uses no rule (`f9_31_printed`,
+-- `f9_31_printed_any`, `f9_31_plus_any`), not by the search; `searchA` says whether the search alone
+-- finds a combination under A.
 import Lean
 import PM
 open Lean Elab Command Meta
@@ -270,7 +273,8 @@ open Star9Readings in
       ``PM.F9.switchStep_q10, ``PM.F9.exchStep_q10, ``PM.F9.switch_not_general,
       ``PM.F9.exch_not_general, ``PM.F9.switch_wide_unsound, ``PM.F9.switch_converse,
       ``PM.F9.switch_russell, ``PM.F9.exch_plus, ``PM.F9.Thm9.russell_toPrenex,
-      ``PM.F9.ExchStep.symm, ``PM.F9.inst, ``PM.F9.idt, ``PM.F9.ai] do
+      ``PM.F9.ExchStep.symm, ``PM.F9.inst, ``PM.F9.idt, ``PM.F9.ai, ``PM.F9.f9_31_printed,
+      ``PM.F9.f9_31_printed_any, ``PM.F9.f9_31_plus_any] do
     let r ← liftTermElabM (readingsOf n)
     let ok := env.contains n
     let mut parts : Array String := #[]
@@ -295,7 +299,8 @@ open Star9Readings in
     logInfo m!"\{\"kind\": \"simul\", \"reading\": \"{r}\", \"open\": \{{", ".intercalate parts}}}"
   -- each combination of p. 142: found under A's definitions without a rule (the same proposition in A
   -- and C); in C with ✱8·13, in L without and with Switch, with the steps of the rule; and whether
-  -- L's proposition is A's
+  -- L's proposition is A's. ✱1·2 `x`, which is ✱9·31, is taken by its separate derivation without a
+  -- rule where the search without the rule fails
   let close := "first | exact x₁ | exact x₂ | exact x₃"
   for (k, n) in [("e1_2", 1), ("e1_3", 2), ("e1_4", 2), ("e1_5", 3), ("e1_6", 3)] do
     let combos := (List.range (3 ^ n)).map fun i =>
@@ -303,12 +308,16 @@ open Star9Readings in
     for forms in combos do
       if forms.all (· == 'e') then continue
       let cid := s!"*1.{k.drop 3} {String.ofList forms}"
-      let inA ← liftTermElabM <| elabText (comboTerm k forms "printed" "printed" s!"search9 <;> {close}")
+      let searchA ← liftTermElabM <| elabText (comboTerm k forms "printed" "printed" s!"search9 <;> {close}")
+      let inA ← match searchA with
+        | some e => pure (some e)
+        | none => liftTermElabM <| elabText (comboTerm k forms "printed" "printed" "exact PM.F9.f9_31_printed φ")
       let inC ← liftTermElabM <| elabText (comboTerm k forms "russell" "printed"
-        s!"first | (search9 <;> {close}) | (search9r <;> {close}) | exact PM.F9.f9_31_russell φ")
-      let plainL ← liftTermElabM <| elabText (comboTerm k forms "withSwitch" "plus" s!"search9 <;> {close}")
+        s!"first | (search9 <;> {close}) | exact PM.F9.f9_31_printed_any .exch φ | (search9r <;> {close})")
+      let plainL ← liftTermElabM <| elabText (comboTerm k forms "withSwitch" "plus"
+        s!"first | (search9 <;> {close}) | exact PM.F9.f9_31_plus_any .basic φ")
       let inL ← liftTermElabM <| elabText (comboTerm k forms "withSwitch" "plus"
-        s!"first | (search9s <;> {close}) | exact PM.F9.f9_31_switch φ")
+        s!"first | (search9s <;> {close}) | exact PM.F9.f9_31_plus_any .basic φ")
       let same ← liftTermElabM <| comboSame k forms
       let stepsC ← match inC with
         | some e => pure (some (← liftTermElabM (stepsIn "C" e)))
@@ -318,4 +327,4 @@ open Star9Readings in
         | none => pure "null"
       let sC := match stepsC with | some s => toString s.size | none => "null"
       let kC := match stepsC with | some s => jstr s | none => "null"
-      logInfo m!"\{\"kind\": \"combo\", \"id\": \"{cid}\", \"provedA\": {inA.isSome}, \"provedC\": {inC.isSome}, \"stepsC\": {sC}, \"kindsC\": {kC}, \"plainL\": {plainL.isSome}, \"provedL\": {inL.isSome}, \"stepsL\": {stepsL}, \"sameAsA\": {same}}"
+      logInfo m!"\{\"kind\": \"combo\", \"id\": \"{cid}\", \"provedA\": {inA.isSome}, \"searchA\": {searchA.isSome}, \"provedC\": {inC.isSome}, \"stepsC\": {sC}, \"kindsC\": {kC}, \"plainL\": {plainL.isSome}, \"provedL\": {inL.isSome}, \"stepsL\": {stepsL}, \"sameAsA\": {same}}"

@@ -140,6 +140,22 @@ theorem check_pinned_star9_31_step_landini {V : Ty → Type} {τ : Ty} (d : ∀ 
       F9.Reading.withSwitch.imp (.ex fun x => .ex fun y => .el (.or (φ x) (φ y))) (.ex fun z => .el (φ z)) :=
   F9.f9_31_step_plus d φ
 
+/-- ✱9·31 is derived without an exchange rule, by another route than PM's Dem.
+    (PM/Found9/Star9_31Printed.lean): under the definitions as printed (A), and as the statements that
+    `f9_31_russell` (C) and `f9_31_switch` (L) prove along PM's Dem. with ✱8·13 and with Switch. -/
+theorem check_pinned_star9_31_printed {V : Ty → Type} {S : Sys V} {τ : Ty} (φ : V τ → F9.EF V) :
+    F9.Thm9 S F9.Reading.printed (F9.Reading.printed.imp
+      (F9.Reading.printed.or (.ex fun x => .el (φ x)) (.ex fun x => .el (φ x))) (.ex fun x => .el (φ x))) :=
+  F9.f9_31_printed φ
+theorem check_pinned_star9_31_russell_without_exch {V : Ty → Type} {S : Sys V} {τ : Ty} (φ : V τ → F9.EF V) :
+    F9.Thm9 S F9.Reading.russell (F9.Reading.russell.imp
+      (F9.Reading.russell.or (.ex fun x => .el (φ x)) (.ex fun x => .el (φ x))) (.ex fun x => .el (φ x))) :=
+  F9.f9_31_printed_any .exch φ
+theorem check_pinned_star9_31_landini_without_switch {V : Ty → Type} {S : Sys V} {τ : Ty} (φ : V τ → F9.EF V) :
+    F9.Thm9 S F9.Reading.withSwitch (F9.Reading.withSwitch.imp
+      (F9.Reading.withSwitch.or (.ex fun x => .el (φ x)) (.ex fun x => .el (φ x))) (.ex fun x => .el (φ x))) :=
+  F9.f9_31_plus_any .basic φ
+
 /-- ✱9·25 (= ✱10·12) for p = (∃u) . χu, not elementary, and φ elementary: under either definitions its
     two sides are the same proposition, (x) : (∃u) . χu ∨ φx, so this instance is Id, with neither
     `Rep` nor a variable of every type. An external review found it against a claim that apparent

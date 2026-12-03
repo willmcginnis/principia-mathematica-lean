@@ -10,6 +10,50 @@ when a claim is withdrawn, **minor** for new results (new figures, rows or pages
 changes no figure and no claim; a change to layout alone, with nothing withdrawn, is minor if it adds a page
 and a patch otherwise. The latest version and its date are also in [CITATION.cff](CITATION.cff).
 
+## 2.0.0 — 2026-12-03
+
+- **✱9·31 derived under the definitions as printed, by another route than PM's** (PM/Found9/Star9_31Printed.lean,
+  PM/Found9.lean, PM/Found9/Simul.lean, PM/Found9/Star9.lean, Checks/Star9Readings.lean,
+  Checks/PinnedStatements.lean, scripts/star9_readings.py, docs/STAR9_READINGS.md, scripts/progress.py,
+  scripts/render.py, README.md, docs/STAR9_FOUNDATION.md, docs/REPAIRS.md, docs/PM_CLAIMS.md,
+  docs/ARCHITECTURE.md, data/roadmap.json, docs/ROADMAP.md, data/README.md, data/star9f_ledger.json,
+  AxiomCheck.lean, scripts/kernel_census/KernelCensus.lean, scripts/kernel_census/type_as_term.lean,
+  tests/expected_levels.txt, docs/KERNEL_CENSUS.md, tests/test_star9_readings.py, tests/README.md,
+  docs/VERIFICATION.md, docs/TYPES_DESIGN.md, docs/STATEMENT_MUTATION.md, scripts/README.md,
+  tests/test_progress_record.py):
+  `f9_31_printed` derives ✱9·31 under reading A from ✱9's primitive propositions with no rule that changes
+  the order of quantifiers, by ✱9·1 for a function that contains an apparent variable, ✱9·11, ✱9·12,
+  ✱9·13 and an elementary tautology obtained from the completeness of ✱1. The same proof gives ✱9·31 in C
+  without ✱8·13 (`f9_31_printed_any`) and in L without Switch (`f9_31_plus_any`), as the propositions
+  that `f9_31_russell` and `f9_31_switch` prove; Checks/PinnedStatements.lean pins the three statements.
+  A review found the route; the record had called a derivation under A open. PM's step (3)–(4) is still not
+  a definitional rewrite under A or L (`f9_31_step`, `f9_31_step_plus`), so ✱8·13 and Switch are needed to
+  follow PM's demonstration of ✱9·31, not to derive it, and under A ✱9·31 is derived, though not along
+  PM's lines; the route's two qualifications are stated once, in docs/STAR9_READINGS.md. Counted as reading
+  B's ✱9·31 already was, by its separate proof, p. 142 for one apparent variable per letter is 51 of 70
+  under A (50 found by the search, as before, and ✱1·2 `x`, which is ✱9·31), 65 in C (51 without ✱8·13 and
+  14 with it, 15 exchanges of (x)(∃y) and 3 of (∃x)(∃y)), 63 in L (49 without Switch and 14 with it) and
+  67 under B. docs/STAR9_READINGS.md has a new row, what each reading derives without an exchange rule by
+  any route (28 of 28 in each); the README's sentence on ✱9 by its own method, generated from it
+  (progress.py 1.5.0, render.py 1.3.0), says that ✱9·31 is derived under A by another route.
+  progress.py computes that row from the row of results whose proofs use the rule where a commit's
+  table predates it, and `--update` computes all three output texts before opening any destination for
+  writing. The new theorems have no export names (scripts/export_names.py exports the propositions of
+  PM/Found9/Star9.lean). The kernel census counts the new file among the derivations (group (a));
+  through `complete`, the closure of (a) has two more declarations used at a universe level above
+  `Type`, `List.cons.noConfusion` and `List.eraseDupsBy.loop.eq_def`, which the closure of the
+  derivation theorems already had (tests/expected_levels.txt); no kernel feature is added. The argument
+  that B's three combinations of ✱1·6 left open have no proof is narrowed to proofs of the search's shape,
+  in which ✱9·1 introduces each (∃) from a variable already introduced: the route of ✱9·31 gets past the
+  same kind of obstacle, and whether a longer route proves them is open.
+  The roadmap's task for p. 142 is renamed "The one-variable cases of p. 142 left in each reading: derived
+  by ✱9's method, or shown underivable" (short name "p. 142's one-variable cases"), since ✱9·31 is
+  derived under every reading. Counts: AxiomCheck 1726 names, 1719 axiom-free; AllAxioms 3111
+  declarations under `PM` and 31 private declarations, 40 using an axiom; the statement mutation's
+  quick tier 1791 theorems, the 316 check theorems among them, and 1039 hypotheses, none unused;
+  `lake build` 55 jobs. This release withdraws the earlier exclusion of all proofs by ✱9·13, ✱9·1
+  and ✱9·11 alone for the three reading-B cases, so it is a major one.
+
 ## 1.1.0 — 2026-12-02
 
 - **Each principle stated once, and no notes of who edited a page and when** (docs/PRINCIPLES.md,

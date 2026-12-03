@@ -234,6 +234,10 @@ import PM
 #print axioms PM.F9.f10_11
 #print axioms PM.F9.f10_12
 #print axioms PM.F9.f10_01
+#print axioms PM.F9.Star9_31Printed.tautF_thm
+#print axioms PM.F9.f9_31_printed_any
+#print axioms PM.F9.f9_31_printed
+#print axioms PM.F9.f9_31_plus_any
 #print axioms PM.F9.switch_converse_imp
 #print axioms PM.F9.switch_converse
 #print axioms PM.F9.switch_here_prenex

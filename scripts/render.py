@@ -36,8 +36,8 @@ from pathlib import Path
 
 import charts
 
-VERSION = "1.2.0"
-RELEASED = "2026-11-29"
+VERSION = "1.3.0"
+RELEASED = "2026-12-03"
 
 REPO = Path(__file__).resolve().parent.parent
 DATA = REPO / "data"
@@ -155,21 +155,33 @@ def star9_sentence(progress: dict, depth: int) -> str:
     a, got = printed["reading"], printed["derived"]
     # reading A's convention for two quantifiers of the same kind, which ✱9 does not define (R2 in
     # docs/REPAIRS.md): stated, since A is not the definitions as printed alone
+    if "derived_without_rule" not in printed:
+        raise DataError("data/progress.json's star9_own_method lacks derived_without_rule: run python3 "
+                        "scripts/progress.py --update")
     out = (f"**✱9 by its own method** (`{o['dir']}`, not counted in the progress figures): under reading {a}, "
            "which uses the printed definitions and takes the left quantifier first where ✱9 gives no order, "
            f"this repository derives {f'all {n}' if got == n else f'{got} of the {n}'} numbered assertions "
-           f"({lbl(o['first'])}–{lbl(o['last'])}). Of those, {printed['derived_dem']} follow printed "
-           f"demonstrations and {printed['derived_hint']} reconstruct hints.")
+           f"({lbl(o['first'])}–{lbl(o['last'])}) along PM's lines. Of those, {printed['derived_dem']} follow "
+           f"printed demonstrations and {printed['derived_hint']} reconstruct hints.")
     missing = [lbl(i) for i in printed["not_derived"]]
-    if len(missing) == 1:
-        out += f" A derivation of {missing[0]} under {a} remains open."
+    # the reading has no rule, so what it derives by any route beyond PM's lines is by another route
+    other = printed["derived_without_rule"] - got
+    names_missing = ", ".join(missing[:-1]) + f" and {missing[-1]}" if len(missing) > 1 else "".join(missing)
+    if missing and other == len(missing):
+        out += (f" {names_missing} {'are' if len(missing) > 1 else 'is'} not derived along PM's lines under {a}; "
+                f"{'they are' if len(missing) > 1 else 'it is'} derived there by another route, without an "
+                "exchange rule.")
+    elif missing and other == 0:
+        out += (f" A derivation of {names_missing} under {a} remains open." if len(missing) == 1 else
+                f" Derivations of {names_missing} under {a} remain open.")
     elif missing:
-        out += f" Derivations of {', '.join(missing[:-1])} and {missing[-1]} under {a} remain open."
+        raise DataError(f"data/progress.json: reading {a} derives {other} of {names_missing} by another route; "
+                        "the sentence does not say which")
     letters = [r["reading"] for r in repaired]
     names = ", ".join(letters[:-1]) + f" and {letters[-1]}" if len(letters) > 1 else letters[0]
     if all(r["derived"] == n for r in repaired):
-        out += (f" Readings {names} each derive all {n}." if len(repaired) > 1 else
-                f" Reading {names} derives all {n}.")
+        out += (f" Readings {names} each derive all {n} along PM's lines." if len(repaired) > 1 else
+                f" Reading {names} derives all {n} along PM's lines.")
     else:
         out += " Of the other readings, " + "; ".join(
             f"{r['reading']} derives {r['derived']} of the {n}" for r in repaired) + "."

@@ -26,7 +26,8 @@ namespace TypeAsTerm
 def derivationModules : List Name := [`PM.Statements, `PM.Replay, `PM.Replay2, `PM.Derived,
   `PM.QuantLift, `PM.Star10, `PM.Star11, `PM.Star12, `PM.Star13, `PM.Star14, `PM.Star20, `PM.Star21,
   `PM.Star22, `PM.Star23, `PM.Star24, `PM.Star25,
-  `PM.Chain, `PM.Found9.Base, `PM.Found9.Star9, `PM.Found9.Switch, `PM.Found9.Exch, `PM.Found9.Simul]
+  `PM.Chain, `PM.Found9.Base, `PM.Found9.Star9, `PM.Found9.Star9_31Printed, `PM.Found9.Switch,
+  `PM.Found9.Exch, `PM.Found9.Simul]
 def foundationModules : List Name := [`PM.Basic, `PM.Quant, `PM.Rules.Reducibility,
   `PM.Rules.Comprehension, `PM.Found9.Syntax, `PM.Found9.System]
 def metatheoryModules : List Name := [`PM.Complete, `PM.Star2, `PM.Systems, `PM.Orders, `PM.Trap,

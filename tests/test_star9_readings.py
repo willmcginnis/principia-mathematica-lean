@@ -16,6 +16,11 @@ carried over to ✱9 (C) the working reading, keeps Landini's ✱9+ (L: ✱9·yy
 as a published variant and cross-check, and keeps an alternative convention of our own (B) as a
 cross-check. These tests pin the results of each reading, so that a change of a definition or a proof
 that moves them fails until the docs say so.
+
+✱9·31 is derived under the definitions as printed (A) without an exchange rule, by another route than
+PM's (PM/Found9/Star9_31Printed.lean). The tests pin it: the table's row of what each reading derives
+without an exchange rule by any route, the count of p. 142 with ✱1·2 `x` (✱9·31) by that derivation, and
+the README's statements of what A derives along PM's lines and by another route.
 """
 import importlib.util
 import json
@@ -37,14 +42,16 @@ LEDGER = ROOT / "data" / "star9f_ledger.json"
 # The summary of docs/STAR9_READINGS.md: row label prefix -> cells for A, C, L, B.
 PINNED = {
     "numbered ✱9 propositions": ["27 of 28", "28 of 28", "28 of 28", "28 of 28"],
-    "not derived": ["✱9·31", "none", "none", "none"],
+    "not derived along PM's lines": ["✱9·31", "none", "none", "none"],
+    "✱9·2–✱9·521 derived without an exchange rule, by any route": ["28 of 28", "28 of 28", "28 of 28",
+                                                                    "28 of 28"],
     "✱10·01, ✱10·1, ✱10·11, ✱10·12": ["4 of 4", "4 of 4", "4 of 4", "4 of 4"],
-    "p. 142, one apparent variable per letter": ["50 of 70", "65 of 70", "63 of 70", "67 of 70"],
+    "p. 142, one apparent variable per letter": ["51 of 70", "65 of 70", "63 of 70", "67 of 70"],
     "\"by definitions\" steps": ["1", "1", "1", "0"],
     "exchange rule; steps of PM's own proofs": ["none (no rule)", "✱8·13: 1 (✱9·31, (3)–(4))",
                                                 "Switch: 1 (✱9·31, (3)–(4))", "none (no rule)"],
-    "results whose proofs use the rule": ["—", "✱9·31; 15 combinations of p. 142",
-                                          "✱9·31, ✱10·1; 15 combinations of p. 142", "—"],
+    "results whose proofs use the rule": ["—", "✱9·31 along PM's lines; 14 combinations of p. 142",
+                                          "✱9·31 along PM's lines, ✱10·1; 14 combinations of p. 142", "—"],
 }
 # The column heads, in this order.
 HEADS = ["A, as printed", "C, as printed + ✱8·13 (working, default)",
@@ -62,8 +69,11 @@ COUNTS = {"numbered": 28, "dem": 12, "hint": 16, "dem_under_A": 11, "hint_under_
 EXTRA_USED = ["*9.3", "*9.33", "*9.5", "*9.501", "*9.51", "*9.511", "*9.52", "*9.521"]
 # The rows whose extra is used under each reading (✱9·3's ✱2·08 only under B: `EXTRA_READINGS`).
 EXTRA_BY_READING = {r: [i for i in EXTRA_USED if i != "*9.3"] for r in ("A", "C", "L")} | {"B": EXTRA_USED}
+# The numbered propositions that reading A does not derive along PM's lines, and those it derives by another
+# route, without an exchange rule (PM/Found9/Star9_31Printed.lean).
 NOT_UNDER_A = ["*9.31"]
-FOUND9_LINES = 3049  # PM/Found9/*.lean and PM/Found9.lean, as docs/STAR9_FOUNDATION.md §9 states
+OTHER_ROUTE_UNDER_A = ["*9.31"]
+FOUND9_LINES = 3184  # PM/Found9/*.lean and PM/Found9.lean, as docs/STAR9_FOUNDATION.md §9 states
 
 
 def star(i):
@@ -73,14 +83,17 @@ def star(i):
 def own_method_sentence(c):
     """The sentence on ✱9 by its own method that scripts/render.py writes on README.md and docs/PROGRESS.md
     from data/progress.json (whose figures progress.py reads from this page's summary table and the ledger):
-    pinned to COUNTS and NOT_UNDER_A, so that it cannot drift from them. It states reading A's convention
-    for two quantifiers of the same kind (R2), which ✱9 leaves undefined and which ✱9·3 needs."""
+    pinned to COUNTS, NOT_UNDER_A and OTHER_ROUTE_UNDER_A, so that it cannot drift from them. It states
+    reading A's convention for two quantifiers of the same kind (R2), which ✱9 leaves undefined and which ✱9·3
+    needs."""
     a = c["dem_under_A"] + c["hint_under_A"]
+    assert OTHER_ROUTE_UNDER_A == NOT_UNDER_A == ["*9.31"]
     return (f"under reading A, which uses the printed definitions and takes the left quantifier first where ✱9 "
             f"gives no order, this repository derives {a} of the {c['numbered']} numbered assertions "
-            f"(✱9·2–✱9·521). Of those, {c['dem_under_A']} follow printed demonstrations and "
-            f"{c['hint_under_A']} reconstruct hints. A derivation of {', '.join(star(i) for i in NOT_UNDER_A)} "
-            f"under A remains open. Readings C, L and B each derive all {c['numbered']}. What each reading "
+            f"(✱9·2–✱9·521) along PM's lines. Of those, {c['dem_under_A']} follow printed demonstrations and "
+            f"{c['hint_under_A']} reconstruct hints. {', '.join(star(i) for i in NOT_UNDER_A)} is not derived "
+            "along PM's lines under A; it is derived there by another route, without an exchange rule. "
+            f"Readings C, L and B each derive all {c['numbered']} along PM's lines. What each reading "
             "derives, how, and with what qualifications")
 
 
@@ -132,6 +145,11 @@ def hand_copied(c, ex):
             f"✱10·11, ✱10·12), {n + 4} of {n + 4} proved",
             f"PM/Found9/*.lean ({FOUND9_LINES} lines with PM/Found9.lean)",
             f"the {c['lines']} lines of PM/Found9/Star9.lean that cite a definition",
+            # p. 142 for one apparent variable per letter (§6, §10), as docs/STAR9_READINGS.md counts it.
+            "51 of the 70 one-variable combinations under A",
+            "65 in C (51 without ✱8·13, the same as A's, and 14 with it)",
+            "63 in L (49 without Switch, 14 with it)",
+            "14 of the 70 combinations of p. 142 in each",
         ],
         "docs/PM_CLAIMS.md": [
             f"✱9·3–✱9·521 (`PM.F9.f9_3` … `PM.F9.f9_521`, `PM/Found9/Star9.lean`), {c['range']} propositions, "
@@ -140,7 +158,7 @@ def hand_copied(c, ex):
             f"{c['range_hint']}",
             f"carried over to ✱9, all {n} numbered ✱9 propositions",
             f"a published variant kept as a cross-check), all {n}, the same step taken by Switch",
-            f"under the definitions as printed (A), {a}, ✱9·31 open",
+            f"under the definitions as printed (A), {a} along PM's lines, and ✱9·31 by another route",
             f"under B, an alternative convention of our own kept as a cross-check, all {n} (`f9_31`)",
         ],
         "docs/ROADMAP.md": [
@@ -176,10 +194,12 @@ LINES = re.compile(r"\((\d+) in PM's printed demonstrations, (\d+) in our recons
 RULES = [
     r"- C, ✱8·13: 1\. ✱9·31, step \(3\)–\(4\), in `f9_31_russell` \(1 occurrence, 1 of \(x\)\(∃y\)\)\.",
     r"- L, Switch: 1\. ✱9·31, step \(3\)–\(4\), in `f9_31_switch` \(1 occurrence, 1 of \(x\)\(∃y\)\)\.",
-    r"\| ✱9·31 \| `f9_31_russell` \| no \| 1 \| 1 \| `f9_31_switch` \| A does not derive it \| 1 \| 1 \| `f9_31_switch` \|",
+    r"\| ✱9·31 \| `f9_31_russell` \| yes, by another route \(`f9_31_printed`\) \| 1 \| 1 \| `f9_31_switch` \| yes \| 1 \| 1 \| `f9_31_switch` \|",
+    r"- ✱9·31 by another route than PM's Dem\. \(`f9_31_printed` under A, `f9_31_printed_any` in C, `f9_31_plus_any` in L\): ✱8·13 in C direct 0, through lemmas 0; Switch in L direct 0, through lemmas 0\.",
     r"\| ✱10·1 \| for every reading \| yes \| 0 \| 0 \| for every reading \| no \| 0 \| 1 \| `exDrinker_plus` \|",
-    r"Of 70 combinations, C proves 65: 50 without ✱8·13\n\(exactly those derived under A, the same propositions\), and 15 with it; 5 are\nnot covered\. L proves 63: 48 without Switch",
-    r"that need ✱8·13 at all are ✱9·31, and, of the 70 combinations of p\. 142, 15,\nwith 1–2 steps each \(16 of \(x\)\(∃y\), 3 of \(∃x\)\(∃y\)\); 5 combinations are not covered in C",
+    r"Of 70 combinations, C proves 65: 51 without ✱8·13\n\(exactly those derived under A, the same propositions: 50 found by the search, and\n✱1·2 x, which is ✱9·31, by its separate derivation\), and 14 with it; 5 are\nnot covered\. L proves 63: 49 without Switch \(48 of them\nalso derived under A, the same proposition\), and 14 with it; 7 are not covered\.",
+    r"So ✱8·13 is needed to follow PM's\ndemonstration of ✱9·31, not to derive it, and, of the 70 combinations of p\. 142, for 14,\nwith 1–2 steps each \(15 of \(x\)\(∃y\), 3 of \(∃x\)\(∃y\)\); 5 combinations are not covered in C",
+    r"In L, Switch takes the same step of PM's demonstration of ✱9·31,\nwhich is derived without it by the same route \(`f9_31_plus_any`\)",
 ]
 
 
@@ -318,7 +338,7 @@ class Star9Counts(unittest.TestCase):
         for phrase in (
             f"PM prints a demonstration for {c['dem']} of the {c['numbered']} numbered propositions",
             f"only a hint for the other {c['hint']}",
-            f"Of the {a} derived under A, {c['dem_under_A']} follow a "
+            f"Of the {a} derived under A along PM's lines, {c['dem_under_A']} follow a "
             f"printed demonstration and {c['hint_under_A']} a reconstructed hint",
             f"Across the readings, {len(EXTRA_USED)} of the {c['numbered']} ledger rows record a proposition "
             f"that the proof uses and PM does not cite there",
@@ -339,8 +359,11 @@ class Star9Counts(unittest.TestCase):
             f"Of the {c['lines_hint']} lines of these reconstructions that cite a definition, the "
             "justifications are ours, except ✱9·25's",
             f"its Dem. lines for {c['dem']}, our reconstructions of its hints for {c['hint']}",
-            f"With his definitions the {a} propositions derived under A "
+            f"With his definitions the {a} propositions derived under A along PM's lines "
             "are the same propositions, derived without Switch",
+            "✱9·31 itself is derived without an exchange rule, by another route than PM's Dem.",
+            "The route applies ✱9·1 to a function that contains an apparent variable",
+            "is obtained from the completeness of ✱1 (`complete`), not by following PM's proofs in ✱2–✱5",
         ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, text)
@@ -350,15 +373,21 @@ class Star9Counts(unittest.TestCase):
         every other statement of them in a checked form (DEM_HINT, LINES) equals COUNTS."""
         self.assertEqual(check_hand_copied(hand_copied_texts()), [])
 
-    def test_readme_names_what_reading_A_does_not_derive(self):
-        """Every statement of README.md of what ✱9 as printed does not derive ("where ✱9·31 is not derived",
-        "A derivation of ✱9·31 under A remains open") names exactly NOT_UNDER_A."""
+    def test_readme_names_what_reading_A_derives_by_another_route(self):
+        """Every statement of README.md of what ✱9 as printed does not derive along PM's lines, or derives only
+        by another route ("where ✱9·31 is derived only by another route", "✱9·31 is not derived along PM's
+        lines under A"), names exactly NOT_UNDER_A, which is OTHER_ROUTE_UNDER_A; and no statement calls a
+        derivation under A open."""
         text = " ".join((ROOT / "README.md").read_text(encoding="utf-8").split())
-        found = re.findall(r"(?:where|with) ((?:✱[\d·]+(?:, )?)+) (?:is |are )?not derived", text)
-        found += re.findall(r"[Dd]erivations? of ((?:✱[\d·]+(?:, | and )?)+) under A remains? open", text)
+        found = re.findall(r"(?:where|with) ((?:✱[\d·]+(?:, | and )?)+) (?:is |are )?derived only by another route",
+                           text)
+        found += re.findall(r"((?:✱[\d·]+(?:, | and )?)+) (?:is|are) not derived along PM's lines under A", text)
         self.assertGreaterEqual(len(found), 2, found)
+        self.assertEqual(NOT_UNDER_A, OTHER_ROUTE_UNDER_A)
         for names in found:
             self.assertEqual(re.split(r", | and ", names), [star(i) for i in NOT_UNDER_A])
+        self.assertNotRegex(text, r"under A remains? open")
+        self.assertNotRegex(text, r"(?:where|with) ✱[\d·]+ (?:is |are )?not derived")
 
     def test_hand_copied_counts_catch_mutations(self):
         """Changing any one number of any pinned statement, in a copy of its file in memory, fails."""

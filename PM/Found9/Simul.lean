@@ -1,5 +1,6 @@
 import PM.Found9.Switch
 import PM.Found9.SearchTactic
+import PM.Found9.Star9_31Printed
 /-!
   PM's claim on p. 142, checked for one apparent variable in each letter, under each reading.
 
@@ -15,7 +16,10 @@ import PM.Found9.SearchTactic
   is left, with a real variable to which ✱9·1 is applied where nothing else is at hand (as in ✱9·33).
   The tactic `search9` applies the first two steps as the definitions ✱9·01–✱9·08 present the
   quantifiers and closes the matrix by an instance of ✱1·2–✱1·6; the real variables that ✱9·1 needs
-  are found by unification. The case `x` of ✱1·2 is ✱9·31, which uses ✱9·11. In C (the definitions as
+  are found by unification. The case `x` of ✱1·2 is ✱9·31, which uses ✱9·11; in each reading it is
+  proved by a separate derivation of ✱9·31, not by the search: under A, in C and in L by one that uses
+  no rule that changes the order of quantifiers (`f9_31_printed`, `f9_31_printed_any`,
+  `f9_31_plus_any`, PM/Found9/Star9_31Printed.lean), under B by PM's Dem. (`f9_31`). In C (the definitions as
   printed with ✱8·13) the search `search9r` may also take a step of ✱8·13, backwards: where the
   definitions put (∃y) : (x) and the proof needs (x) first, it proves (x) : (∃y) and ✱8·13 gives the
   rest; and where they put two existential quantifiers in the order the proof does not need, it
@@ -26,31 +30,36 @@ import PM.Found9.SearchTactic
   (∃x) . φx, `e` for elementary) and are the lists `open1_2` … `open1_6` of each reading, which the
   theorems exclude by hypothesis (`Checks/Star9Readings.lean` prints them, and measures for each
   combination of C whether ✱8·13 is used, and of L whether Switch is):
-  - A, as printed (`Printed`): 50 of 70. Not covered: ✱1·2 `x`; ✱1·3 `aa`; ✱1·4 `aa`, `xx`; ✱1·5
-    `aaa`, `aae`, `aax`, `axa`, `xxa`, `xxe`, `xxx`; ✱1·6 `aaa`, `aea`, `axa`, `axe`, `axx`, `xea`,
-    `xxa`, `xxe`, `xxx`. In each, the definitions put an existential quantifier before the universal
-    one whose variable it needs. For ✱1·3 `aa`: "p ∨ q" is (x) : (y) . φx ∨ ψy, and "q . ⊃ . p ∨ q" is
-    (x) : (∃y′) : (y) . ∼ψy′ ∨ φx ∨ ψy (✱9·08), so y′ is chosen before y. ✱1·2 `x` is ✱9·31, whose
-    step (3)–(4) is not a definitional rewrite as printed (`f9_31_step`).
-  - C, as printed with ✱8·13 (`Russell`): 65 of 70, the 50 of A without ✱8·13 (the same propositions),
-    15 with it (docs/STAR9_READINGS.md lists, for each combination, how many steps). Not covered: ✱1·5
+  - A, as printed (`Printed`): 51 of 70 (50 by the search, ✱1·2 `x` by ✱9·31, `f9_31_printed`). Not
+    covered: ✱1·3 `aa`; ✱1·4 `aa`, `xx`; ✱1·5 `aaa`, `aae`, `aax`, `axa`, `xxa`, `xxe`, `xxx`; ✱1·6
+    `aaa`, `aea`, `axa`, `axe`, `axx`, `xea`, `xxa`, `xxe`, `xxx`. In each, the definitions put an
+    existential quantifier before the universal one whose variable it needs. For ✱1·3 `aa`: "p ∨ q"
+    is (x) : (y) . φx ∨ ψy, and "q . ⊃ . p ∨ q" is (x) : (∃y′) : (y) . ∼ψy′ ∨ φx ∨ ψy (✱9·08), so y′
+    is chosen before y. ✱1·2 `x` is ✱9·31: its step (3)–(4) is not a definitional rewrite as printed
+    (`f9_31_step`) and the search does not find it, but it is derived by another route.
+  - C, as printed with ✱8·13 (`Russell`): 65 of 70, the 51 of A without ✱8·13 (the same propositions;
+    ✱1·2 `x` by `f9_31_printed_any`), 14 with it (docs/STAR9_READINGS.md lists, for each combination,
+    how many steps). Not covered: ✱1·5
     `axa`; ✱1·6 `aaa`, `axa`, `axx`, `xxx`. In ✱1·5 `axa` the quantifiers' order is a cycle: the
     antecedent's (∃) for r precedes its (y) for q, which the consequent's (∃) for q needs, which
     precedes the consequent's (x) for r, which the antecedent's (∃) for r needs. ✱8·13 as formalized
     (its stroke is the ∨ that joins the two parts' matrices, `Sep`) cannot break it.
-  - L, ✱9+ (`WithSwitch`): 63 of 70, 48 of them without Switch. Not covered: those of C and ✱1·6
+  - L, ✱9+ (`WithSwitch`): 63 of 70, 49 of them without Switch (✱1·2 `x` by `f9_31_plus_any`). Not
+    covered: those of C and ✱1·6
     `xae`, `xax`, which A and C prove and which are other propositions in L (✱9·zz pairs the two sides'
     existential quantifiers).
   - B, the alternative convention (`Convention`): 67 of 70 (66 by the search, ✱1·2 `x` by ✱9·31). Not
     covered: ✱1·6 `axa`, `axe`, `axx`. There "p ∨ q" is (x) : (∃y) by ✱9·07 under either definitions;
     as an antecedent it becomes (∃x) : (y); with r elementary the whole is (x′) : (∃y′) : (∃x) : (y)
-    over the matrix, and the (∃y′) from ∼(q ⊃ r) needs the variable of the later (y). A proof by ✱9·13,
-    ✱9·1 and ✱9·11 alone chooses every (∃) from variables already introduced, so no such proof exists.
+    over the matrix, and the (∃y′) from ∼(q ⊃ r) needs the variable of the later (y). A proof of the
+    search's shape, in which ✱9·1 introduces each (∃) from a variable already introduced, cannot make
+    that choice, so no proof of that shape exists.
   - The definitions as printed with the prenex Switch (`PrenexSwitch`, R5): 70 of 70. The prenex
     Switch takes each to its prenex form with the universal quantifiers out first (`PE.readU`), where
     the search succeeds; ✱1·2 `x` is ✱9·31 with the prenex Switch (`f9_31_prenex`).
   Whether ✱9's primitive propositions prove the cases not covered under A or B by a longer route
-  (modus ponens with propositions that contain apparent variables) is not settled here.
+  (modus ponens with propositions that contain apparent variables, the route by which ✱9·31 is derived
+  under A) is not settled here.
 -/
 namespace PM.F9
 open PF
@@ -195,7 +204,7 @@ def e1_6 (p q r : PF V) : PE V :=
 
 namespace Printed
 
-def open1_2 : List (List Char) := [['x']]
+def open1_2 : List (List Char) := []
 def open1_3 : List (List Char) := [['a', 'a']]
 def open1_4 : List (List Char) := [['a', 'a'], ['x', 'x']]
 def open1_5 : List (List Char) := [['a', 'a', 'a'], ['a', 'a', 'e'], ['a', 'a', 'x'], ['a', 'x', 'a'],
@@ -203,10 +212,14 @@ def open1_5 : List (List Char) := [['a', 'a', 'a'], ['a', 'a', 'e'], ['a', 'a', 
 def open1_6 : List (List Char) := [['a', 'a', 'a'], ['a', 'e', 'a'], ['a', 'x', 'a'], ['a', 'x', 'e'],
   ['a', 'x', 'x'], ['x', 'e', 'a'], ['x', 'x', 'a'], ['x', 'x', 'e'], ['x', 'x', 'x']]
 
-/-- ✱1·2 `⊢ : p ∨ p . ⊃ . p` for p elementary or (x) . φx. -/
-theorem t1_2 (p : PF V) (hp : OneVar p) (h : open1_2.contains [form p] = false) :
+/-- ✱1·2 `⊢ : p ∨ p . ⊃ . p` for p elementary, (x) . φx or (∃x) . φx (the last is ✱9·31, by another
+    route than PM's Dem.: `f9_31_printed`). -/
+theorem t1_2 (p : PF V) (hp : OneVar p) (_ : open1_2.contains [form p] = false) :
     Thm9 S Reading.printed ((e1_2 p).read .printed) := by
-  cases hp <;> first | search9 | exact Bool.noConfusion h
+  cases hp with
+  | el e => search9
+  | all φ => search9
+  | ex φ => exact f9_31_printed φ
 
 /-- ✱1·3 `⊢ : q . ⊃ . p ∨ q`. For p existential it needs a real variable (for q elementary it is
     ✱9·33). -/
@@ -249,14 +262,14 @@ def open1_4 : List (List Char) := []
 def open1_5 : List (List Char) := [['a', 'x', 'a']]
 def open1_6 : List (List Char) := [['a', 'a', 'a'], ['a', 'x', 'a'], ['a', 'x', 'x'], ['x', 'x', 'x']]
 
-/-- ✱1·2 `⊢ : p ∨ p . ⊃ . p` for p elementary, (x) . φx or (∃x) . φx (the last is ✱9·31, with
-    ✱8·13). -/
+/-- ✱1·2 `⊢ : p ∨ p . ⊃ . p` for p elementary, (x) . φx or (∃x) . φx (the last is ✱9·31, without
+    ✱8·13: `f9_31_printed_any`). -/
 theorem t1_2 (p : PF V) (hp : OneVar p) (_ : open1_2.contains [form p] = false) :
     Thm9 S Reading.russell ((e1_2 p).read .printed) := by
   cases hp with
   | el e => search9r
   | all φ => search9r
-  | ex φ => exact f9_31_russell φ
+  | ex φ => exact f9_31_printed_any .exch φ
 
 /-- ✱1·3 `⊢ : q . ⊃ . p ∨ q`. For p existential it needs a real variable. -/
 theorem t1_3 (hV : ∀ τ, Nonempty (V τ)) (p q : PF V) (hp : OneVar p) (hq : OneVar q)
@@ -300,14 +313,14 @@ def open1_5 : List (List Char) := [['a', 'x', 'a']]
 def open1_6 : List (List Char) := [['a', 'a', 'a'], ['a', 'x', 'a'], ['a', 'x', 'x'], ['x', 'a', 'e'],
   ['x', 'a', 'x'], ['x', 'x', 'x']]
 
-/-- ✱1·2 `⊢ : p ∨ p . ⊃ . p` for p elementary, (x) . φx or (∃x) . φx (the last is ✱9·31, with
-    Switch). -/
+/-- ✱1·2 `⊢ : p ∨ p . ⊃ . p` for p elementary, (x) . φx or (∃x) . φx (the last is ✱9·31, without
+    Switch: `f9_31_plus_any`). -/
 theorem t1_2 (p : PF V) (hp : OneVar p) (_ : open1_2.contains [form p] = false) :
     Thm9 S Reading.withSwitch ((e1_2 p).read .plus) := by
   cases hp with
   | el e => search9s
   | all φ => search9s
-  | ex φ => exact f9_31_switch φ
+  | ex φ => exact f9_31_plus_any .basic φ
 
 /-- ✱1·3 `⊢ : q . ⊃ . p ∨ q`. For p existential it needs a real variable. -/
 theorem t1_3 (hV : ∀ τ, Nonempty (V τ)) (p q : PF V) (hp : OneVar p) (hq : OneVar q)

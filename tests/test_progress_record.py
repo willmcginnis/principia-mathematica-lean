@@ -31,7 +31,10 @@ release with no qualifying commit is recorded as not measurable and passes these
 headings stored (one corrected, one replaced in its place, one deleted, one heading given to a different
 release) stops the history until the "renamed" table states it, nothing being inferred, and a corrected
 heading then keeps its commit; a stored commit that is no longer an ancestor stops it too. The item lists
-that give the totals are read from the commit measured.
+that give the totals are read from the commit measured. In a scratch clone, an update at a commit whose
+docs/STAR9_READINGS.md predates the summary row of what each reading derives by any route takes that row
+from the rule uses, and an update stopped by a summary table it cannot read leaves every file it writes
+as it was.
 
 The counts of the standing checks in the record are counted from files (progress.checks()); here each
 definition is compared with the check's own output for the working tree, so that a count cannot drift
@@ -125,6 +128,11 @@ def refresh(repo, p, day):
     through HEAD, written to data/progress_history.json and committed, dated `day`; (history, record commit)."""
     h = p.history("HEAD")
     return h, repo.commit(day, {"data/progress_history.json": p.dumps(h)})
+
+
+# The last commit of the first-parent line whose docs/STAR9_READINGS.md has no summary row of what each
+# reading derives without an exchange rule, by any route (the row came with the separate derivation of ✱9·31).
+OLD_SUMMARY_TABLE = "ae7b8bbfe7abab29aef58accfa58733392ec9042"
 
 
 def by_name(h):
@@ -458,6 +466,52 @@ class ProgressRecord(unittest.TestCase):
             self.assertEqual(len(problems), 1, problems)
             self.assertIn("tests/expected_axiom_users.txt", problems[0])
             self.assertIn("run python3 scripts/progress.py --update", problems[0])
+
+    def test_an_update_that_stops_and_one_at_an_older_table(self):
+        """In a scratch clone. A commit whose summary table has neither the row of what each reading derives
+        by any route nor the older table's "not derived": `progress.py --update` stops, and
+        data/progress.json, data/progress_history.json and docs/PROGRESS.md are as they were (each text is
+        computed before any file is opened for writing). Then `--ref OLD_SUMMARY_TABLE --update`, whose table
+        predates that row, writes a record naming that commit, the row taken from the row of results whose
+        proofs use the rule: 27 under A, 27 in C and in L, whose proofs of ✱9·31 then used it, 28 under B."""
+        head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True,
+                              check=True).stdout.strip()
+        written = ("data/progress.json", "data/progress_history.json", "docs/PROGRESS.md")
+        with tempfile.TemporaryDirectory() as d:
+            clone = Path(d) / "clone"
+            subprocess.run(["git", "clone", "-q", "--shared", "--no-checkout", str(ROOT), str(clone)], check=True)
+            for key, value in (("gc.auto", "0"), ("maintenance.auto", "false")):
+                subprocess.run(["git", "-C", str(clone), "config", key, value], check=True)
+            subprocess.run(["git", "-C", str(clone), "checkout", "-q", "--detach", head], check=True)
+
+            def update(*args):
+                p = subprocess.run([sys.executable, str(clone / "scripts" / "progress.py"), "--update", *args],
+                                   cwd=clone, capture_output=True, text=True, timeout=600)
+                return p.returncode, p.stdout + p.stderr
+
+            page = clone / "docs" / "STAR9_READINGS.md"
+            text = page.read_text(encoding="utf-8")
+            broken = re.sub(r"(?m)^\| [^|\n]*derived without an exchange rule, by any route[^\n]*\n", "", text)
+            self.assertNotEqual(broken, text)
+            page.write_text(broken, encoding="utf-8")
+            subprocess.run(["git", "-C", str(clone), "commit", "-q", "-am", "planted"], check=True,
+                           env={**IDENTITY, "PATH": os.environ.get("PATH", "")})
+            before = {f: (clone / f).read_bytes() for f in written}
+            code, out = update()
+            self.assertNotEqual(code, 0, out)
+            self.assertIn("has no one summary table", out)
+            self.assertEqual({f: (clone / f).read_bytes() for f in written}, before)
+
+            subprocess.run(["git", "-C", str(clone), "checkout", "-q", "--detach", head], check=True)
+            subprocess.run(["git", "-C", str(clone), "restore", "--source", OLD_SUMMARY_TABLE,
+                            "--worktree", "--", "data/progress_history.json"], check=True)
+            code, out = update("--ref", OLD_SUMMARY_TABLE)
+            self.assertEqual(code, 0, out)
+            record = json.loads((clone / "data" / "progress.json").read_text(encoding="utf-8"))
+            self.assertEqual(record["meta"]["commit"], OLD_SUMMARY_TABLE)
+            self.assertEqual({r["reading"]: (r["derived"], r["derived_without_rule"])
+                              for r in record["star9_own_method"]["readings"]},
+                             {"A": (27, 27), "C": (28, 27), "L": (28, 27), "B": (28, 28)})
 
     def test_a_read_left_out_of_the_inputs_fails(self):
         p = module("progress")

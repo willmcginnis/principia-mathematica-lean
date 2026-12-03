@@ -163,9 +163,10 @@ itself, so his repair is kept as a checked variant (R3), not preferred for it. M
 exchange rule is used":
 - one step of PM's own proofs: ✱9·31 (3)–(4) (`f9_31_russell`), an exchange of (y) and (∃z); the other
   27 numbered propositions and the four ✱10 assertions are derived without it, the same propositions as
-  under A (C has A's definitions);
-- p. 142 for one apparent variable per letter: 15 of the 65 combinations C proves (1 to 2 steps each:
-  16 exchanges of (x)(∃y), 3 of (∃x)(∃y)).
+  under A (C has A's definitions), and ✱9·31 itself is derived without it by another route
+  (`f9_31_printed_any`), so the rule is needed to follow PM's demonstration of ✱9·31, not to derive it;
+- p. 142 for one apparent variable per letter: 14 of the 65 combinations C proves (1 to 2 steps each:
+  15 exchanges of (x)(∃y), 3 of (∃x)(∃y)).
 
 **Reversible.** ✱8·13 is one constructor of `Thm9`, gated by the reading; A, L and B do not have it.
 
@@ -257,9 +258,10 @@ independently published repair through which PM's proofs go.
   definitions make different propositions of one expression where two quantifiers of the same kind
   meet (R2).
 
-**What depends on it** (L only). **[MEAS]**: ✱9·31 by Switch (`f9_31_switch`); ✱10·1 for every function
-(`inst_plus`, through `exDrinker_plus`), where ✱9·zz puts an existential quantifier of φy before the
-universal one whose variable it needs; p. 142, 63 of 70 combinations, 15 with Switch.
+**What depends on it** (L only). **[MEAS]**: PM's step (3)–(4) of ✱9·31 (`f9_31_switch`; ✱9·31 itself
+is derived without Switch by another route, `f9_31_plus_any`); ✱10·1 for every function (`inst_plus`,
+through `exDrinker_plus`), where ✱9·zz puts an existential quantifier of φy before the universal one
+whose variable it needs; p. 142, 63 of 70 combinations, 14 with Switch.
 
 **Reversible.** Switch is one constructor of `Thm9`, gated by L's definitions; `PF.orPlus` is one
 definition. No result of C depends on them.

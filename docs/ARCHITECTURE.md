@@ -51,9 +51,10 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   published variant and cross-check; B, the alternative convention, a cross-check (`System.lean`,
   `Switch.lean`, `Exch.lean`; [REPAIRS.md](REPAIRS.md)); ✱9·2–✱9·521 along PM's lines (its Dem. lines
   for 12 of the 28, our reconstructions of its hints for 16), for every reading except ✱9·31, which
-  is proved in C (with ✱8·13), in L (with Switch) and under B and open under A, and
+  is proved along PM's lines in C (with ✱8·13), in L (with Switch) and under B, and under A, and in C
+  and L without their rules, by another route (`Star9_31Printed.lean`), and
   ✱10·01, ✱10·1, ✱10·11, ✱10·12 in ✱9 (`Base.lean`, `Star9.lean`); p. 142 for one apparent variable per
-  letter, 50, 65, 63 and 67 of 70 cases under A, C, L and B (`Simul.lean`, with the search's meta code in
+  letter, 51, 65, 63 and 67 of 70 cases under A, C, L and B (`Simul.lean`, with the search's meta code in
   `SearchTactic.lean`;
   [STAR9_READINGS.md](STAR9_READINGS.md)); the agreement with ✱10's method, `star9_iff_star10`, with ✱9's soundness and its
   failure without an individual (`ToStar10.lean`, `FromStar10.lean`, `Equiv.lean`). The agreement

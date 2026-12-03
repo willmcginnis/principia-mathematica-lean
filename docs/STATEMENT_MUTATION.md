@@ -545,7 +545,7 @@ theorem eq_self_with_premise (n : Nat) (h : True) : n = n := rfl
 The run rebuilds `PM/Derived.lean`, reports `eq_self_with_premise:h` as a NEW unused hypothesis, and
 exits 1. Remove the line afterwards.
 
-`--quick` runs Part 1 on every theorem (on the current tree 1784 theorems, the 313 check theorems
+`--quick` runs Part 1 on every theorem (on the current tree 1791 theorems, the 316 check theorems
 included, and 1039 hypotheses: 520 premises, 478 class arguments, 41 unreferenced variables; 0 unused),
 and Part 2 against the proof term for a fixed sample of 13 ✱1–✱5 statements: ✱1·4, ✱1·6, ✱2·06, ✱2·15, ✱2·32, ✱2·74, ✱3·43, ✱3·47, ✱4·22, ✱4·7, ✱4·87, ✱5·32 and ✱5·75.
 These are explicit terms and natural-deduction scripts from both replay files, plus the seeded ✱1·4.

@@ -44,6 +44,7 @@ judgement.
 | PM/Found9/Switch.lean | the converse of Switch in L (`switch_converse`); a step of Switch at the front is a step of the prenex Switch (`switch_here_prenex`); with the prenex Switch, every reading's theorems (`Thm9.toSwitch`), ✱10·12 for every p (`distrib_switch`), the prenex form with universal quantifiers first (`PE.readU`) |
 | PM/Found9/Exch.lean | ✱8·13 and the other rules: "and vice versa" (`ExchStep.symm`); Switch is its (x)(∃y) direction and a derived rule of C (`switch_russell`); every step of it is derivable in L (`exch_plus`); every theorem of C is one with the prenex Switch (`Thm9.russell_toPrenex`) |
 | PM/Found9/SearchTactic.lean | `merge_split`, meta code for the proof search in C and L: it proposes the two parts of a merge for the side condition `Sep`; the proof is built from `Merge`'s constructors |
+| PM/Found9/Star9_31Printed.lean | ✱9·31 by another route than PM's Dem., without a rule that changes the order of quantifiers: under the definitions as printed (`f9_31_printed`), with any rule of the reading (`f9_31_printed_any`; in C without ✱8·13) and under ✱9+'s definitions (`f9_31_plus_any`; in L without Switch) |
 | PM/Found9/Simul.lean | p. 142 for one apparent variable per letter, under A, C, L and B and with the prenex Switch (the `search9`, `search9r` and `search9s` tactics) |
 | PM/Found9/ToStar10.lean | every ✱9 theorem is a ✱10 theorem, under every reading (`thm9_toQ`); ✱8·13, Switch and the prenex Switch are derivable in ✱10 (`exchStep_q10`, `switchStep_q10`, `switch_q10`) |
 | PM/Found9/FromStar10.lean | `Rep S R` (✱1·2–✱1·6 for every ✱9 proposition under R); given it and a variable of every type, ✱9·25 for every p (`Rep.distrib`) and every ✱10 theorem is a ✱9 theorem (`qthm_toF9`) |
@@ -224,30 +225,36 @@ Names: `PM.F9.f9_21` is ✱9·21 by ✱9's method; `PM.q9_21` (PM/Star10.lean) i
 - **[MEAS]** By reading ([STAR9_READINGS.md](STAR9_READINGS.md)):
   - C: 28 of 28; ✱9·31 with its step (3)–(4) by ✱8·13 (`f9_31_russell`), the only step of PM's
     proofs that ✱8·13 takes. The other 27 are derived without it, each the same proposition as under
-    A.
-  - A: 27 of 28, with R2's order for two quantifiers of the same kind, which ✱9 leaves undefined;
-    with Landini's ✱9·yy and ✱9·zz instead, the same 27 propositions are derived, without Switch
-    (STAR9_READINGS.md, table (b)).
+    A, and ✱9·31 itself is derived without it by another route (below).
+  - A: 27 of 28, along PM's lines, with R2's order for two quantifiers of the same kind, which ✱9
+    leaves undefined; with Landini's ✱9·yy and ✱9·zz instead, the same 27 propositions are derived,
+    without Switch (STAR9_READINGS.md, table (b)). ✱9·31 is derived under A by another route
+    (below).
     Every proof except ✱9·31's is stated for every reading. Of the 48 lines that cite a definition,
     counted by the kind of proof (27 in PM's printed demonstrations, 20 in our reconstructions of
     hints, 1 in ✱10·01), the definitional part of 47 is checked under all three definitions.
   - L: 28 of 28; ✱9·31 with the same step by Switch (`f9_31_switch`).
   - B: 28 of 28.
 - **✱9·31 under each reading.**
-  - Lines (1)–(3) (`f9_31_dem`, the one use of ✱9·11) and the last step (`f9_31_last`) hold under
-    every reading.
+  - Lines (1)–(3) (`f9_31_dem`, the use of ✱9·11 in PM's demonstration) and the last step
+    (`f9_31_last`) hold under every reading.
   - C: line (3) to line (4) is not a definitional rewrite (`f9_31_step`). Line (3) is
     (x) : (y) : (∃z), line (4) (x) : (∃z) : (y). In "∼(φx ∨ φy) ∨ φz" the ∨ separates all occurrences of
     y from all occurrences of z, so ✱8·13 changes the order of (y) and (∃z) inside (x).
   - L: not a definitional rewrite either (`f9_31_step_plus`), the same two propositions; Switch takes
     (y) : (∃z) to (∃z) : (y) inside (x): that is Landini's repair.
   - A: it is not a definitional rewrite (§3), and PM cites no other step. As printed, ✱9·31 is
-    (x) : (∃z) : (y) . ∼(φx ∨ φy) ∨ φz. A proof by ✱9·13 and ✱9·1 must choose z before y and needs both
-    z = x and z = y, so it needs this (∃z) : (y) proposition twice; ✱9·11 combines two instances of a
-    function at real variables only. **[EST]** We have not found a derivation under A from ✱9's
-    primitive propositions, nor shown that there is none: that is open. Read in a structure with an
-    individual, the proposition is true (for each x take z with φz if there is one, any z otherwise),
-    and given `Rep` it is an instance of ✱1·2.
+    (x) : (∃z) : (y) . ∼(φx ∨ φy) ∨ φz. A proof that obtains the matrix ∼(φx ∨ φy) ∨ φz from ✱1 and
+    then introduces (y) by ✱9·13 and (∃z) by ✱9·1 must choose z before y, and needs both z = x and
+    z = y. **[MEAS]** ✱9·31 is nonetheless derived under A from ✱9's primitive propositions, without
+    a rule that changes the order of quantifiers, by another route (`f9_31_printed`,
+    PM/Found9/Star9_31Printed.lean): ✱9·1 for K(t) = (w) . (φt ∨ φw) ⊃ ∼φw, a function with an
+    apparent variable, gives P = K(x) ⊃ (∃t) . K(t);
+    ✱9·11 with ✱9·12, then ✱9·13 and ✱9·1, give P ⊃ Q_x from an elementary tautology, where
+    Q_x = (∃z) : (y) . ∼(φx ∨ φy) ∨ φz; modus ponens gives Q_x, and ✱9·13 the proposition. The same
+    proof gives ✱9·31 in C without ✱8·13 and in L without Switch (`f9_31_printed_any`,
+    `f9_31_plus_any`). Its two qualifications are stated in [STAR9_READINGS.md](STAR9_READINGS.md)
+    (Notes).
   - B: line (3) to line (4) is a definitional rewrite (`f9_31`).
 - **Landini's line numbers and PM's.** Landini writes ✱9·31's proof in six lines **[DOC] (2000, §4)**:
   1 "Ax v Ay .⊃. (∃z)Az" (✱9.11); 2 its (y) (UG); 3 "(∃y)(Ax v Ay) ⊃ (∃z)Az" (2, ✱9.02, ✱9.03); 4 its (x)
@@ -338,7 +345,8 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
 
   So, by induction on the derivation, every ✱10 theorem does. **[MEAS]**
 - **`Rep` is not proved**, under any reading. PM's ✱9·3–✱9·52 give it for one quantified letter with
-  elementary φ (except ✱9·31 under A, §5). §7 shows how far simultaneous replacement goes.
+  elementary φ (✱9·31 under A by another route than PM's, §5). §7 shows how far simultaneous
+  replacement goes.
   `Rep` for B gives `Rep` with the prenex Switch (`Rep.toSwitch`).
   Beyond one apparent variable per letter, PM's "mere repetition" does not carry over: the
   definitions put the quantifiers of a compound proposition in orders that PM's proofs do not have,
@@ -349,10 +357,12 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
   Completeness of C, with Russell's rule, is ours to prove, with Landini's proof as prior work; we
   have not formalized either ([ROADMAP.md](ROADMAP.md)).
 - **`Rep` under each reading.** `Rep` states a different proposition under each definitions of ∨.
-  **[MEAS]** The direct method of §7 proves:
-  - 50 of the 70 one-variable combinations under A;
-  - 65 in C (50 without ✱8·13, the same as A's, and 15 with it);
-  - 63 in L (48 without Switch, 15 with it);
+  **[MEAS]** The proofs counted in §7 give the following totals, including the separate derivations
+  of ✱1·2 `x`:
+  - 51 of the 70 one-variable combinations under A (✱1·2 `x`, which is ✱9·31, by its derivation by
+    another route, §5);
+  - 65 in C (51 without ✱8·13, the same as A's, and 14 with it);
+  - 63 in L (49 without Switch, 14 with it);
   - 67 under B;
   - all 70 with the prenex Switch.
 
@@ -399,9 +409,9 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
   ∨ separates (`exchEL`, `exchER`). In L, `search9s` does the same with Switch (`switchL`, `switchR`),
   and exchanges two leading existential quantifiers with one step of Switch (`exSwap`). Each tries
   every step without the rule first, so a combination proved without the rule is proved without it.
-- **[MEAS] A, as printed: 50 proved.** Not covered (forms of p, q, r: `a` (x) . φx, `x` (∃x) . φx,
+- **[MEAS] A, as printed: 51 proved**, 50 by the search and ✱1·2 `x`, which is ✱9·31, by its
+  derivation by another route (§5). Not covered (forms of p, q, r: `a` (x) . φx, `x` (∃x) . φx,
   `e` elementary):
-  - ✱1·2 `x`;
   - ✱1·3 `aa`;
   - ✱1·4 `aa`, `xx`;
   - ✱1·5 `aaa`, `aae`, `aax`, `axa`, `xxa`, `xxe`, `xxx`;
@@ -409,15 +419,17 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
 
   In each, the definitions put an existential quantifier before the universal one whose variable it
   needs. For ✱1·3 `aa`: "p ∨ q" is (x) : (y) . φx ∨ ψy, and "q . ⊃ . p ∨ q" is
-  (x) : (∃y′) : (y) . ∼ψy′ ∨ φx ∨ ψy (✱9·08), so y′ is chosen before y. ✱1·2 `x` is ✱9·31 (§5).
-- **[MEAS] C, as printed + ✱8·13: 65 proved**: A's 50 without ✱8·13, and 15 with it (1 or 2 steps
-  each: 16 exchanges of (x)(∃y), 3 of (∃x)(∃y); ✱1·2 `x` is ✱9·31). Not covered: ✱1·5 `axa`; ✱1·6
+  (x) : (∃y′) : (y) . ∼ψy′ ∨ φx ∨ ψy (✱9·08), so y′ is chosen before y.
+- **[MEAS] C, as printed + ✱8·13: 65 proved**: A's 51 without ✱8·13 (✱1·2 `x`, which is ✱9·31, by its
+  derivation without the rule), and 14 with it (1 or 2 steps each: 15 exchanges of (x)(∃y), 3 of
+  (∃x)(∃y)). Not covered: ✱1·5 `axa`; ✱1·6
   `aaa`, `axa`, `axx`, `xxx`. In ✱1·5 `axa` the order of the quantifiers is a cycle: the antecedent's ∃
   for r must precede its ∀ for q, that ∀ must precede the consequent's ∃ for q, which precedes its ∀ for
   r, which must precede the antecedent's ∃ for r. **[EST]** Breaking it needs an exchange at a
   connective inside one side, whose remaining quantifiers bind variables outside both of its sides,
   which `Sep` does not admit (§4); we have not analysed the four of ✱1·6 one by one.
-- **[MEAS] L, ✱9+: 63 proved**, 48 without Switch and 15 with it (1 to 3 steps each). Not covered:
+- **[MEAS] L, ✱9+: 63 proved**, 49 without Switch (✱1·2 `x` by the derivation of ✱9·31 without it)
+  and 14 with it (1 to 3 steps each). Not covered:
   C's five, and ✱1·6 `xae`, `xax`, which A and C prove and which are different propositions in L
   (✱9·zz takes the sides' existential quantifiers out in pairs). The search's details per combination
   are in [STAR9_READINGS.md](STAR9_READINGS.md).
@@ -425,16 +437,19 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
   left are ✱1·6 `axa`, `axe`, `axx`. Here the order of (x) and (∃y) in p ∨ q is fixed by ✱9·07 under
   each definitions. As an antecedent, p ∨ q becomes (∃x) : (y); with r elementary the whole is
   "(x′) : (∃y′) : (∃x) : (y)" over the matrix, and the (∃y′) from ∼(q ⊃ r) needs the variable of the
-  later (y). A proof by ✱9·13, ✱9·1 and ✱9·11 alone chooses every (∃) from variables already
-  introduced, so no such proof exists, at any depth of ✱9·11.
+  later (y). In all three cases the search would have to choose the existential witness for q before
+  introducing the universal variable for q. It therefore finds no proof of its shape. Whether a longer
+  derivation proves any of the three is open (§8, question 2).
 - **[MEAS] With the prenex Switch (R5): 70 proved.** It takes each to the prenex form of its expression
   with the universal quantifiers out as early as possible (`PE.readU`). There every (∃) comes after the
   (x)s, and the search succeeds; ✱1·2 `x` is ✱9·31 with the prenex Switch.
 - Whether ✱9's primitives (with ✱8·13 in C, Switch in L) prove the cases left under A, C, L and B by a
-  longer route (modus ponens with ✱9·1 for a function that contains an apparent variable) is not
-  settled. **[EST]** The obvious routes need the same step again: weakening the matrix under a prefix
-  (∃) (∃) (∀), or using an (∃) (∀) proposition twice. For L, Landini's completeness theorem (§10), if
-  right, gives the seven when the variables are individuals; for C, completeness is ours to prove.
+  longer route (modus ponens with ✱9·1 for a function that contains an apparent variable, the route by
+  which ✱9·31 is derived under A, §5) is not settled. **[EST]** The obvious routes need the same step
+  again: weakening the matrix under a prefix (∃) (∃) (∀), or using an (∃) (∀) proposition twice; for
+  ✱9·31 under A a route that is not obvious avoids it (§5), and whether one does for these cases is not
+  known. For L, Landini's completeness theorem (§10), if right, gives the seven when the variables are
+  individuals; for C, completeness is ours to prove.
 
 ## 8. Open questions
 
@@ -442,7 +457,8 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
    stands:* the agreement is stated conditional on `Rep`; a normal-form proof of `Rep`, with Landini's
    completeness proof for ✱9+ (§10) as prior work, is listed as a next item in [ROADMAP.md](ROADMAP.md),
    with the completeness of C.
-2. Under A, ✱9·31 (§5) and the 20 cases of §7; in C, the 5 cases; in L, the 7; under B, the 3 cases of
+2. Under A, the 19 cases of §7 (✱9·31 is derived, by another route, §5); in C, the 5 cases; in L, the
+   7; under B, the 3 cases of
    ✱1·6: do ✱9's primitives (with the reading's rule) prove them? If not, PM's claim on p. 142 fails for
    ✱9's method as printed, already for one apparent variable per letter. *As it stands:* open
    ([PM_CLAIMS.md](PM_CLAIMS.md), A10, A28, partly checked).
@@ -473,9 +489,9 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
 
 ## 9. Measurements
 
-- Files: PM/Found9/*.lean (3049 lines with PM/Found9.lean), data/star9f_ledger.json; PM.lean imports
+- Files: PM/Found9/*.lean (3184 lines with PM/Found9.lean), data/star9f_ledger.json; PM.lean imports
   PM/Found9.lean. No file of ✱10's foundation was changed for it. **[MEAS]**
-- Each PM/Found9 file checks in under 11 s (PM/Found9/Simul.lean, the slowest, 10.8 s, searching five
+- Each PM/Found9 file checks in under 12 s (PM/Found9/Simul.lean, the slowest, 11.0 s, searching five
   readings; the others under 2 s). **[MEAS]**
 - `AllAxioms.lean`: 40 declarations use an axiom. The 14 of ✱9's syntax are Lean's generated
   `injEq` lemmas, as for every inductive type with data:
@@ -554,7 +570,7 @@ short quotations only. Landini cites PM by the pages of the second edition (Camb
   where it does not is PM's line (4) of ✱9·31, `f9_31_step`); ✱8·13 carried over to ✱9 and
   ✱9+ both formalized, each rule derived in ✱10 and shown sound, and each derivable in the other's
   system; the measured use of each rule (one step of PM's proofs in both; ✱10·1 for every function in L
-  only; 15 of the 70 combinations of p. 142 in each); the coverage of p. 142 for one apparent variable
+  only; 14 of the 70 combinations of p. 142 in each); the coverage of p. 142 for one apparent variable
   per letter under each reading; and the finding that the side condition, as worded in ✱8·13 and in
   the sentence of Switch quoted from Landini's p. 64, needs a restriction on the quantifiers of A to be
   sound (`switch_wide_unsound`); whether the rest of his paper restricts A is not yet checked (§8).

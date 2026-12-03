@@ -23,7 +23,8 @@ The repository is built on ✱10's. Beside it, `PM/Found9/` builds ✱9's own me
 ✱9's primitive propositions. ✱9's definitions of disjunction, as printed, do not support one step of
 PM's proof of ✱9·31, which cites only definitions; Landini found this flaw and published a repair
 (*History and Philosophy of Logic* 21, 2000). So ✱9 is formalized under four readings, each registered as
-a repair or kept as printed ([docs/REPAIRS.md](docs/REPAIRS.md)): as printed, where ✱9·31 is not derived;
+a repair or kept as printed ([docs/REPAIRS.md](docs/REPAIRS.md)): as printed, where ✱9·31 is derived only
+by another route than PM's;
 with Russell's rule ✱8·13 of the second edition (1925) carried over to ✱9 for that step, the working
 reading (the carry-over is ours, R1); Landini's published variant, a cross-check; and an alternative
 convention of our own, a cross-check. What each reading derives along PM's lines (its Dem. lines where PM

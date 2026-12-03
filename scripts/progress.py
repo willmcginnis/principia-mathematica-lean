@@ -44,7 +44,9 @@ Usage: python3 scripts/progress.py [--ref REV] [--update] [--check] [--vol2-html
   --update   writes data/progress.json and data/progress_history.json for REV (default HEAD), and the
              generated regions of docs/PROGRESS.md (<!-- progress:… -->, <!-- progress-units:… -->,
              <!-- progress-parts:… -->); the stored commits and the "renamed" table are read from
-             data/progress_history.json as committed at REV;
+             data/progress_history.json as committed at REV; all three output texts are computed before
+             any output is opened for writing, so a failure while computing them leaves all three files
+             untouched;
   --check    writes nothing; exit 1 if data/progress.json, data/progress_history.json or those regions differ
              from what git gives at the commit data/progress.json names, if that commit is not in HEAD's
              history, if a file the record is measured from (INPUTS) changed between that commit and HEAD,
@@ -63,8 +65,8 @@ import json, logging, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen_axiomcheck import declared   # (full name, is theorem) of a Lean file's public declarations
 
-VERSION = "1.4.0"
-RELEASED = "2026-11-30"
+VERSION = "1.5.0"
+RELEASED = "2026-12-03"
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEAN_GIT = R
@@ -707,11 +709,13 @@ def unrecognised_headings(text):
 
 def star9_own_method():
     """✱9 by its own method at LEAN_REF, which the tables do not count: its numbered propositions, from the
-    ledger, and how many each reading derives along PM's lines and which it does not, read from the summary
-    table of docs/STAR9_READINGS.md (written by scripts/star9_readings.py from Checks/Star9Readings.lean,
+    ledger, and how many each reading derives along PM's lines and which it does not, and how many it
+    derives without an exchange rule by any route, read from the summary table of docs/STAR9_READINGS.md (written by scripts/star9_readings.py from Checks/Star9Readings.lean,
     its counts pinned by tests/test_star9_readings.py), with how many of those derived PM gives a printed
     demonstration for and how many only a hint (the ledger's `pm_text`). None where the commit has no
-    ledger."""
+    ledger. A summary table older than the row of what each reading derives by any route (one with the
+    row "not derived", before the separate derivation of ✱9·31) gives that row from its row of results
+    whose proofs use the rule: those derived along PM's lines, less the numbered ✱9 propositions there."""
     o = OWN_METHOD[9]
     if o["ledger"] not in git("ls-tree", "-r", "--name-only", LEAN_REF, "data/").split():
         return None
@@ -729,16 +733,33 @@ def star9_own_method():
     summary = [t for t in tables if any(r[0].startswith("numbered ✱9 propositions") for r in t)]
     pick = lambda prefix: [r[1:] for r in summary[0] if r[0].startswith(prefix)] if len(summary) == 1 else []
     heads, derived, not_derived = pick(""), pick("numbered ✱9 propositions"), pick("not derived")
-    if not (heads and len(derived) == 1 and len(not_derived) == 1):
+    # the numbered propositions derived without an exchange rule, by any route (PM's lines or another)
+    any_route = [r[1:] for r in summary[0] if "derived without an exchange rule, by any route" in r[0]] \
+        if len(summary) == 1 else []
+    # a table older than that row: those derived less the numbered propositions whose proofs use the rule
+    if not any_route and len(derived) == 1 and any(row[0] == "not derived" for row in summary[0]):
+        uses = pick("results whose proofs use the rule")
+        if len(uses) == 1:
+            free_counts = []
+            for count, cell in zip(derived[0], uses[0], strict=True):
+                proved, total = map(int, count.split(" of "))
+                rule_users = set(re.findall(r"✱9·\d+", cell.partition(";")[0]))
+                free_counts.append(f"{proved - len(rule_users)} of {total}")
+            any_route = [free_counts]
+    if not (heads and len(derived) == 1 and len(not_derived) == 1 and len(any_route) == 1):
         raise SystemExit(f"progress.py: {o['page']} has no one summary table with the rows 'numbered ✱9 "
-                         "propositions' and 'not derived'")
+                         "propositions', 'not derived' and '… derived without an exchange rule, by any route'")
     readings = []
-    for head, got, missing in zip(heads[0], derived[0], not_derived[0]):
+    for head, got, missing, free in zip(heads[0], derived[0], not_derived[0], any_route[0]):
         m = re.fullmatch(r"(\d+) of (\d+)", got)
+        f = re.fullmatch(r"(\d+) of (\d+)", free)
         ids = [] if missing == "none" else [x.replace("✱", "*").replace("·", ".") for x in missing.split(", ")]
         if not m or int(m.group(2)) != len(numbered) or int(m.group(1)) != len(numbered) - len(ids):
             raise SystemExit(f"progress.py: {o['page']}: reading {head!r} derives {got!r}, not derived {missing!r}, "
                              f"but the ledger has {len(numbered)} numbered ✱9 propositions")
+        if not f or int(f.group(2)) != len(numbered):
+            raise SystemExit(f"progress.py: {o['page']}: reading {head!r} derives {free!r} without an exchange "
+                             f"rule, but the ledger has {len(numbered)} numbered ✱9 propositions")
         letter, name = head.split(", ", 1)
         got_ids = [i for i in numbered if i not in ids]
         by_print = {k: sum(printed[i] == k for i in got_ids) for k in ("dem", "hint")}
@@ -747,7 +768,7 @@ def star9_own_method():
                              f"{letter} has a pm_text that is neither 'dem' nor 'hint'")
         readings.append({"reading": letter, "name": name, "derived": int(m.group(1)), "not_derived": ids,
                          "derived_dem": by_print["dem"], "derived_hint": by_print["hint"],
-                         "as_printed": name == "as printed"})
+                         "derived_without_rule": int(f.group(1)), "as_printed": name == "as printed"})
     if [r["as_printed"] for r in readings].count(True) != 1:
         raise SystemExit(f"progress.py: {o['page']}: expected one reading 'as printed', got {heads[0]}")
     by_number = sorted(numbered, key=lambda i: float(i[1:]))
@@ -1259,10 +1280,15 @@ if __name__ == "__main__":
             log.error(f"data/progress_history.json has \"renamed\" entries that are not committed at {LEAN_REF}: "
                       f"{unread}; commit them, then run python3 scripts/progress.py --update again")
             sys.exit(2)
+        # every text before any file is opened for writing, which truncates it: an error in computing one
+        # (a page that the record cannot read at the commit measured) leaves the three files as they were
+        record_text = dumps(record(d))
         t = open(PROGRESS_MD, encoding="utf-8").read()
-        open(PROGRESS_MD, "w", encoding="utf-8").write(progress_md(t, d, lists[0]))
-        open(RECORD, "w", encoding="utf-8").write(dumps(record(d)))
-        open(HISTORY, "w", encoding="utf-8").write(dumps(h))
+        progress_text = progress_md(t, d, lists[0])
+        history_text = dumps(h)
+        open(PROGRESS_MD, "w", encoding="utf-8").write(progress_text)
+        open(RECORD, "w", encoding="utf-8").write(record_text)
+        open(HISTORY, "w", encoding="utf-8").write(history_text)
         measured = sum(p["measured"] for p in h["points"])
         log.info(f"wrote data/progress.json, data/progress_history.json ({measured} of {len(h['points'])} "
                  f"releases measured) and docs/PROGRESS.md, at {d['lean_commit']}")

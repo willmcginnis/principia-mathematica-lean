@@ -26,6 +26,8 @@ derivationClosure HSub
 derivationClosure HSub.hSub
 derivationClosure HSub.mk
 derivationClosure List.below
+derivationClosure List.cons.noConfusion
+derivationClosure List.eraseDupsBy.loop.eq_def
 derivationClosure List.hasDecEq._f
 derivationClosure List.hasDecEq._proof_2
 derivationClosure List.hasDecEq._proof_3

@@ -447,7 +447,7 @@ data, and check that gate wording carries only gates and soft wording only helps
   The claims about the whole work wait for the complete assumption census, and with it every volume.
   <!-- deps: gates fa-3 > cl-all; v3-250-276 v3-300-375 > cl-all -->
 - **✱9's own method.** Checking every theorem under both foundations needs the normal-form proof of Rep.
-  <!-- deps: gates v1-rep > v1-both --> Rep is helped by the remaining one-variable cases (✱9·31's task)
+  <!-- deps: gates v1-rep > v1-both --> Rep is helped by the one-variable cases left in each reading
   and by the completeness of the working reading C, which is one route to it.
   <!-- deps: helps v1-931 adq-9c > v1-rep -->
 - **The finite core.** pm.mm for ✱1–✱5 needs the first stage of adequacy, and so does the second stage.
@@ -515,7 +515,7 @@ Why tasks move: [PRINCIPLES.md](PRINCIPLES.md) §7. When a task moves, it keeps 
 
 Some findings would bring foundational work forward before more dependent proofs pile up: adequacy
 failing for some part of the embedding, or its converse direction turning out to need more than a
-restricted form of `QThm`; ✱9's questions (Rep, ✱9·31 as printed, the completeness of reading C) staying open; a claim of PM turning out false;
+restricted form of `QThm`; ✱9's questions (Rep, the completeness of reading C) staying open; a claim of PM turning out false;
 class or relation interfaces that do not fit the later volumes; churn in the checkers or the toolchain. <!-- deps: none --> A
 claim that fails is a valid result of the audit, not a reason to stop.
 
