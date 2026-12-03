@@ -111,10 +111,10 @@ the steps PM leaves tacit), `pm-lines+extra` that it also needs at least one PM 
 plus two numbered propositions in each that are proved as rules (✱20·62, ✱20·633, ✱21·62, ✱21·633, all `pm-lines`).
 ✱20·631, ✱20·632, ✱21·631 and ✱21·632 concern significance and are built into the syntax, so they are not counted.
 ✱20·4, ✱20·41, ✱21·4 and ✱21·41 use classes of classes (✱20·03, ✱20·08, ✱20·081, ✱21·03, ✱21·08–✱21·083), built
-as printed. Not done: ✱14·3 as printed; ✱22 onward; a proof that the styles of predicativity differ without
-reducibility (test F4 passes only for ✱12·1 at a second-order function variable of individuals, as a schema uniform
-in the variable family and the function, in the Cohen model, which validates the systems without ✱12·1 of all four
-styles alike); an adequacy theorem; and functions of three or more arguments.
+as printed. Not done: ✱14·3 as printed; ✱22 onward; whether, with comprehension and without reducibility, the matrix
+style with the p. 55 reading proves p. 171 (1)'s existential (in that system no two styles of predicativity prove the
+same formulas at every variable family, as schemas uniform in the variable family show: `styles_not_equiv`,
+[TYPES_DESIGN.md](TYPES_DESIGN.md), test S2); an adequacy theorem; and functions of three or more arguments.
 
 ⁸ [FIDELITY.md](FIDELITY.md) gives three readings of the ✱11, ✱13, ✱14, ✱20 and ✱21 counts, which differ in whether the
 structural steps PM leaves unstated (what FIDELITY.md calls "glue": joining the lines of a displayed chain, putting factors in order,

@@ -13,9 +13,9 @@ of `tests/run_all.sh`, also need git, network access on their first run and Rust
 
 | Command | Expected result |
 |---|---|
-| `lake build` | builds every file, and the pinned statements of `Checks/PinnedStatements.lean`, with no errors (58 jobs) |
-| `lake env lean AxiomCheck.lean` | 1793 declarations, every public theorem of every file under `PM/` (check theorems included) and the public `def` and `abbrev` declarations written in the source whose full names contain "model", ignoring case; 1786 report "does not depend on any axioms", the other 7 are the three propositional metatheorems and the four declarations of the classical collapse model (below) |
-| `lake env lean AllAxioms.lean` | every declaration under `PM` (3265, with the check theorems of Checks/PinnedStatements.lean) and the 39 private declarations of the PM modules; it lists the 40 that use one of Lean's axioms |
+| `lake build` | builds every file, and the pinned statements of `Checks/PinnedStatements.lean`, with no errors (60 jobs) |
+| `lake env lean AxiomCheck.lean` | 1865 declarations, every public theorem of every file under `PM/` (check theorems included) and the public `def` and `abbrev` declarations written in the source whose full names contain "model", ignoring case; 1858 report "does not depend on any axioms", the other 7 are the three propositional metatheorems and the four declarations of the classical collapse model (below) |
+| `lake env lean AllAxioms.lean` | every declaration under `PM` (3410, with the check theorems of Checks/PinnedStatements.lean) and the 42 private declarations of the PM modules; it lists the 40 that use one of Lean's axioms |
 | `lake env lean RedCheck.lean` | which declarations use ✱12·1 / ✱12·11 or comprehension, from the proofs, compared with the signatures: 0 disagreements among the 770 PM propositions. It must flag its own test `RedCheckTest.red_with_explicit_evidence`, and fails if it does not |
 | `lake env lean StyleCheck.lean` | every PM proposition instantiated under every style and named system: 770 of 770 pass in `Sys.full` of all four styles |
 | `lake env lean ClauseSearch.lean` | p. 56's second clause compared with the lowest-order rule on 2,784,780 cases: no disagreement (about 1 min) |
@@ -263,7 +263,12 @@ by induction for every `QStruct` when comprehension and reducibility are disable
 system with comprehension and without reducibility is sound at its own variables. `Cohen.sound` proves
 soundness by induction in the Cohen model, whose truth values are regular sets of forcing conditions, for
 the systems without reducibility of every style that admits at a function type only formulas passing `Lvl`
-at its order, as each of the four styles does (`adm1_lvl`, `adm2_lvl`). All these proofs are axiom-free.
+at its order, as each of the four styles does (`adm1_lvl`, `adm2_lvl`). `Graded.sound` proves soundness
+by induction, at each structure's own variables, in three variants of the Cohen model whose predicative
+functions of low order take crisp or clopen values, for the systems without reducibility of a style whose
+admitted formulas at the restricted types take values in the restricted class (`sound_crisp`,
+`sound_clopen`, `sound_order1_matrix`, `sound_order1_lowestOrder_asArgument`). All these proofs are
+axiom-free.
 The axiom-free consistency proofs (`consistent`, `consistent_all`, `consistent_of_style`) and the eight
 quantified counterexamples use finite coded models. E1 uses `twoModel` through
 `liftThm`, and B11 uses `ordStruct` through `qsound_base` and the Cohen model through `Cohen.sound`. See
@@ -285,7 +290,8 @@ disagreements.
 | `Comprehension` | `q12_1_of_var` (and the rule statements `comprehension1`, `comprehension2`) |
 
 RedCheck counts 406 PM propositions that use ✱12·1 or ✱12·11 and 1 that uses comprehension, the helper
-`q12_1_of_var` (not a numbered PM proposition). Besides the rule's own statements, 25 declarations that are
+`q12_1_of_var` (not a numbered PM proposition). Besides the rule's own statements, 30 declarations that are
 not PM propositions also use comprehension: metatheorems about the system and about ✱9's own method, the
 trap, the styles of predicativity, the two-valued structures at their own variables
-(`PM/Models/OwnVariables.lean`) and the exotic terms of `PM/Exotic.lean`.
+(`PM/Models/OwnVariables.lean`), the exotic terms of `PM/Exotic.lean` and the styles without ✱12·1
+(`PM/StylesDiffer.lean`).

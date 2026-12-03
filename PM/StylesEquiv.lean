@@ -13,12 +13,13 @@ import PM.Pred.Styles
   The proof is an induction over derivations (`restyle`). It USES ✱12·1 and ✱12·11: it takes
   `[Reducibility S']`, and RedCheck.lean reports that it reaches `Reducibility.red`.
 
-  Without reducibility the matrix style admits less (`QThm.matrix_to_lowestOrder`, and the golden tests
-  of PM/Pred/Styles.lean). That it then derives strictly fewer theorems (e.g. that `p171` is not a
-  theorem of the matrix-style predicative fragment) is NOT proved here: it needs a model that validates
-  comprehension in one style and not in another (test S2 of docs/TYPES_DESIGN.md). The collapse and
-  finite models forget orders; `ordStruct` and the Cohen model (PM/Models/Cohen.lean) see them but treat
-  the four styles alike. Skipped.
+  Without reducibility the matrix style admits no more than the lowest-order style (`matrix_adm1_le`),
+  and at `U` less (the golden tests of PM/Pred/Styles.lean). With comprehension and without reducibility
+  the styles do not derive the same theorems: in that system (✱12·1 and ✱12·11 disabled), no two of the
+  four prove the same formulas at every variable family (`styles_not_equiv`, PM/StylesDiffer.lean; test
+  S2 of docs/TYPES_DESIGN.md). That is shown in three variants of the Cohen model (PM/Models/Graded.lean),
+  each of which validates, at its own variables, the systems without ✱12·1, ✱12·11 of some styles and
+  refutes a schema that another style proves.
 -/
 namespace PM
 open QF

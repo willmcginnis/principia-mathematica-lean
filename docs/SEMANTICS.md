@@ -47,6 +47,22 @@ What the soundness and consistency theorems show, and what they do not. These li
   those systems, as a schema uniform in the variable family and the function
   (`not_qthm_12_1_nonpred_without_red`). Its individuals are infinitely many because the proof uses, for
   each condition, an entry that the condition has not decided.
+- Three variants of the Cohen model (`PM/Models/Graded.lean`) change which truth values low-order
+  functions may take. The first requires crisp values at predicative types of order at most 2. The
+  second requires clopen values at those types. The third requires clopen values only at order 1. In
+  Lean, clopen means that beyond some fixed depth every condition decides the value up to double
+  negation. Each variant is sound at its own variables for the styles named with its schema below, with
+  either setting of comprehension and with ✱12·1 and ✱12·11 disabled. For those styles, every admitted
+  body at a restricted type takes values in the required class, including exotic bodies. In each, a
+  schema fails that another style proves by
+  comprehension (`PM/StylesDiffer.lean`): ✱12·11 for g x with an idle first-order argument, g a
+  second-order function variable of individuals (the two p. 54 styles); p. 171 (1)'s existential (the
+  matrix style with the p. 54 reading); ✱12·1 for (y) . ψ!(x, y), ψ a real variable for a predicative
+  relation of individuals (every style but the lowest-order style with the p. 55 reading; the p. 54
+  readings count ψ as an argument). So in the system with comprehension and without ✱12·1, ✱12·11, no
+  two of the four styles prove the same formulas at every variable family (`styles_not_equiv`), as
+  schemas uniform in the variable family and, where there is one, in the function variable. This is
+  about the systems as encoded here, not about PM's own system.
 - The collapse model and `twoModel` are extensional, so they validate sentences that are true only
   extensionally. This does not affect soundness, but such a counter-model can never refute a sentence that is
   false only intensionally. `tagModel` is not extensional: two functions with the same truth table and
@@ -90,9 +106,9 @@ What the soundness and consistency theorems show, and what they do not. These li
   `ClauseSearch.lean` finds no disagreement on 2,784,780 cases). This does not independently show that the
   encoding captures PM's "assignment of values", nor extend to arbitrary variable families.
 - `p171_lowestOrder_predicative` derives p. 171 (1)'s existential in the lowest-order predicative system.
-  Whether it is derivable in the matrix-style predicative fragment is not proved either way: the Cohen
-  model validates the systems without ✱12·1 of all four styles alike, so it cannot tell them apart (test
-  S2 in [TYPES_DESIGN.md](TYPES_DESIGN.md)).
+  In the matrix style with the p. 54 reading it is not a theorem of the predicative fragment, as a schema
+  uniform in the variable family (`not_qthm_p171_matrix_asArgument`); in the matrix style with the p. 55
+  reading that is not proved either way (test S2 in [TYPES_DESIGN.md](TYPES_DESIGN.md)).
 
 ## Not formalized
 

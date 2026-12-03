@@ -120,20 +120,35 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
     `realPhi_compr_ownOrder`, `realPhi_compr_asArgument`) and proves that the matrix style admits no more
     than the lowest-order one.
   - Every PM theorem is stated for an arbitrary system, so for every style; `StyleCheck.lean` instantiates
-    each under each style and system. Consistency is proved for every style. No proposition is proved
-    here to hold in some styles and not in others.
-  - A refused comprehension application does not make a proposition underivable: (∃g) : φ!x ≡ₓ g!x is
-    refused to comprehension in the p. 54 styles, yet it is a theorem of every system, since φ itself is a
-    witness (`realPhi_every_system`).
+    each under each style and system. Consistency is proved for every style. In the system with
+    comprehension and without ✱12·1 and ✱12·11 the styles do not prove the same formulas at every variable
+    family (*With comprehension and without reducibility the styles differ*, below).
+  - A refused comprehension application does not make a proposition underivable: given an individual
+    variable, (∃g) : φ!x ≡ₓ g!x is refused to comprehension in the p. 54 styles, yet it is a theorem of
+    every system, since φ itself is a witness (`realPhi_every_system`).
   - `p171_lowestOrder_predicative` derives p. 171 (1)'s existential in the lowest-order predicative system
-    by the direct application; whether it is derivable in the matrix-style predicative fragment is not
-    proved either way (the Cohen model validates the systems without ✱12·1 of all four styles alike).
+    by the direct application; in the matrix style with the p. 54 reading it is not a theorem of the
+    predicative fragment, as a schema uniform in the variable family (`not_qthm_p171_matrix_asArgument`),
+    and in the matrix style with the p. 55 reading that is not proved either way.
 - *Styles agree under reducibility.* `styles_equiv` (`PM/StylesEquiv.lean`): with ✱12·1 and ✱12·11, any
   two styles derive exactly the same theorems, with or without comprehension. It is a kernel-checked
   induction over derivations, uses no axioms, and uses ✱12·1/✱12·11 (it takes `[Reducibility S]`; RedCheck
-  shows it reaches the rule). Without reducibility the matrix style admits less; that it then proves
-  strictly less is not proved here (it needs a model that validates comprehension in one style and not in
-  another).
+  shows it reaches the rule).
+- *With comprehension and without reducibility the styles differ* (`PM/StylesDiffer.lean`). In the
+  system with comprehension and without ✱12·1 and ✱12·11, no two of the four styles prove the same
+  formulas at every variable family (`styles_not_equiv`). Three schemas, each uniform in the variable
+  family and, where it has one, in its function variable, are theorems of some styles by comprehension
+  and not of others: ✱12·1 for (y) . ψ!(x, y), ψ a real relation variable (`p54`: only the lowest-order
+  style with the p. 55 reading; the p. 54 reading counts ψ as an argument), p. 171 (1)'s existential
+  (`p171`: the two lowest-order styles, not the matrix style with the p. 54 reading) and ✱12·11 for g x
+  with an idle first-order argument (`red2Idle`: the two p. 55 styles, not the p. 54 styles). The
+  negative halves are shown in three variants of the Cohen model (`PM/Models/Graded.lean`). With
+  `QThm.matrix_to_lowestOrder` and `QThm.asArgument_to_ownOrder`, over all variable families (at each
+  family the weaker style proves no more, and not the same formulas at every family), the matrix style
+  proves strictly fewer formulas than the lowest-order style in each reading of real variables, and the
+  p. 54 reading strictly fewer than the p. 55 reading in each reading of "predicative". Open: whether, in
+  that system, the matrix style with the p. 55 reading proves `p171`. These are facts about the systems
+  as encoded here, not about PM's own system.
 - *Partial application and p. 56's second clause* (`PM/Pred/Curry.lean`).
   - `curry_order`: the order of a body as a function of two arguments is the larger of the first
     argument's lowest order and the order of the partial application with that argument fixed. So φ!x is of
@@ -283,6 +298,11 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   (`Cohen.sound`); ✱12·1 for a second-order function variable of individuals is not a theorem of them,
   as a schema uniform in the variable family and the function (`not_qthm_12_1_nonpred_without_red`). No
   axioms.
+- `PM/Models/Graded.lean`: three variants of the Cohen model in which the predicative functions of low order
+  take crisp or clopen truth values (`Graded.den`, `Graded.sound`). Each is sound at its own variables
+  for the systems without ✱12·1 and ✱12·11, with or without comprehension, of some of the four styles,
+  and refutes a schema that another style proves, which gives `styles_not_equiv`
+  (`PM/StylesDiffer.lean`). No axioms.
 
 ## Checks, scripts and data
 

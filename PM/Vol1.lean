@@ -22,14 +22,16 @@ import PM.Pred.Matrix
 import PM.Pred.Styles
 import PM.Pred.Curry
 import PM.StylesEquiv
+import PM.StylesDiffer
 import PM.Systems
 -- semantics: the general (classical collapse) model, the finite coded model, what comprehension forces
--- at a structure's own variables, and the Cohen model of the systems without ✱12·1 and ✱12·11 in each of
--- the four styles
+-- at a structure's own variables, the Cohen model of the systems without ✱12·1 and ✱12·11 in each of
+-- the four styles, and three variants of it that tell the styles apart (PM/Models/Graded.lean)
 import PM.Models.Collapse
 import PM.Models.Finite
 import PM.Models.OwnVariables
 import PM.Models.Cohen
+import PM.Models.Graded
 -- ✱12–✱25
 import PM.Star12
 import PM.Star13

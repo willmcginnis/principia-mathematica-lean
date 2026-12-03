@@ -10,6 +10,46 @@ when a claim is withdrawn, **minor** for new results (new figures, rows or pages
 changes no figure and no claim; a change to layout alone, with nothing withdrawn, is minor if it adds a page
 and a patch otherwise. The latest version and its date are also in [CITATION.cff](CITATION.cff).
 
+## 2.3.0 — 2026-12-03
+
+- **The styles of predicativity differ in the system with comprehension and without ✱12·1 (test S2)**
+  (PM/StylesDiffer.lean, PM/Models/Graded.lean, PM/Vol1.lean, PM/Pred/Styles.lean,
+  PM/Pred/RealAsArgument.lean, PM/StylesEquiv.lean, AxiomCheck.lean, docs/TYPES_DESIGN.md,
+  docs/SEMANTICS.md, docs/ARCHITECTURE.md, docs/PM_CLAIMS.md,
+  docs/FORMALIZATION_COMPARISON.md, docs/VERIFICATION.md, README.md, data/roadmap.json, docs/ROADMAP.md):
+  there, no two of the four styles prove the same formulas at every variable family
+  (`styles_not_equiv`). ✱12·1 for (y) . ψ!(x, y), with ψ a real variable for a predicative relation of
+  individuals, is a theorem only of the lowest-order style with the p. 55 reading; p. 171 (1)'s
+  existential is a theorem of both lowest-order styles and not of the matrix style with the p. 54
+  reading; and ✱12·11 for g x with an idle first-order argument, g a second-order function variable of
+  individuals, is a theorem of the p. 55 styles and not of the p. 54 styles. Each theorem is proved by one
+  comprehension step at every variable family, and each "not" is for the schema uniform in the variable
+  family and, where present, in its function variable, shown in three variants of the Cohen model whose
+  predicative functions of low order take crisp or clopen truth values; each is sound, at its own
+  variables, for the systems without ✱12·1 and ✱12·11 of some of the four styles, with or without
+  comprehension (`Graded.sound`). With `QThm.matrix_to_lowestOrder` and the new
+  `QThm.asArgument_to_ownOrder`, over all variable families the
+  matrix style proves strictly fewer formulas than the lowest-order style in each reading of real
+  variables, and the p. 54 reading strictly fewer than the p. 55 reading in each reading of
+  "predicative". PM_CLAIMS' B4 still does not hold as stated; that the matrix reading derives fewer
+  without reducibility, which it called not proved, is now shown for the system with comprehension, over
+  all variable families. These are facts about the systems as encoded here, not about PM's own system.
+  Open: in that system, whether the matrix style with the p. 55 reading proves p. 171 (1)'s existential,
+  and more generally whether every theorem of the lowest-order style with the p. 54 reading is one of the
+  matrix style with the p. 55 reading. The roadmap's task for a model that sees orders stays in progress,
+  and the task for PM's claims about reducibility no longer lists the two definitions of "predicative" as
+  work to do.
+- **Measurements for 2.3.0** (docs/VERIFICATION.md, docs/TYPES_DESIGN.md, scripts/README.md,
+  docs/KERNEL_CENSUS.md, docs/PM_CLAIMS.md, scripts/kernel_census/KernelCensus.lean,
+  scripts/kernel_census/type_as_term.lean): the hand-written counts and file lengths name release 2.3.0.
+  Every new declaration is axiom-free, and none has an export name. AxiomCheck 1865 names, 1858
+  axiom-free, the other 7 as before; AllAxioms 3410 declarations under `PM` and 42 private declarations,
+  40 using an axiom, as before; besides the rule's own statements, 30 declarations that are not PM
+  propositions use comprehension (25 before). The kernel census puts the two new modules in group (b):
+  (b) 847 declarations (670 before), the derivation theorems D 1303 (1297), their closure 2759 (2744),
+  with no axiom in it. PM_CLAIMS.md 34 rows checked, 22 partly checked and 13 not attempted, as before.
+  `lake build` 60 jobs.
+
 ## 2.2.0 — 2026-12-03
 
 - **What comprehension forces in a two-valued structure, and failure of ✱12·1 at the generic second-order

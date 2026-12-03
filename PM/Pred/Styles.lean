@@ -21,10 +21,10 @@ import PM.Models.Collapse
   instantiates each one under every style and system and reports the result. The styles change only
   which direct applications of comprehension are accepted (its side condition, a syntactic fact), so
   they can differ only in systems with comprehension, and (`styles_equiv`, PM/StylesEquiv.lean) they
-  derive the same theorems once reducibility is present. Without reducibility, no proposition is proved
-  here to be derivable in one style and not in another (that needs a model that validates comprehension
-  in one style and not in another, test S2; the Cohen model validates the systems without ✱12·1 of all
-  four alike).
+  derive the same theorems once reducibility is present. With comprehension and without it they do not:
+  in the system with comprehension and without ✱12·1, ✱12·11, no two of them prove the same formulas at
+  every variable family (`styles_not_equiv`, PM/StylesDiffer.lean; test S2), as schemas uniform in the
+  variable family, shown in three variants of the Cohen model (PM/Models/Graded.lean).
   The golden tests below show where the side condition differs; `realPhi_every_system` shows that a
   refused application need not mean a non-derivable proposition.
 -/
@@ -141,8 +141,8 @@ theorem realPhi_compr_ownOrder {V : Ty → Type} (P : PredReading) (φ : V (Ty.p
   · exact fun _ => ⟨.app1 (Nat.le_refl _), fun _ => .app1⟩
   · exact fun _ => .app1 (Nat.le_refl _)
 
-/-- p. 54: φ counts as an argument, so φ!x is of order 2: refused at `pred1 ind`, in both readings of
-    "predicative". -/
+/-- p. 54: φ counts as an argument, so φ!x is of order 2: given an individual variable, refused at
+    `pred1 ind`, in both readings of "predicative". -/
 theorem realPhi_compr_asArgument {V : Ty → Type} (P : PredReading) (φ : V (Ty.pred1 .ind))
     (x : V .ind) : ¬ (Style.of P .asArgument).adm1 (a := .ind) 0 (fun x => .app1 φ x) := by
   cases P
@@ -166,9 +166,9 @@ abbrev realPhi {V : Ty → Type} (φ : V (Ty.pred1 .ind)) : QF V :=
 
 /-- `realPhi` is a theorem of every system, so of every style, with neither comprehension nor ✱12·1:
     φ is itself a witness (✱4·2 under ✱10·11 gives φ!x ≡ₓ φ!x, then ✱10·24). So the styles do not
-    differ in whether `realPhi` is derivable. They differ in whether the direct comprehension
-    application (`compr1` at φ!x) is accepted: in the p. 55 styles (`realPhi_compr_ownOrder`), not in
-    the p. 54 styles (`realPhi_compr_asArgument`). -/
+    differ in whether `realPhi` is derivable. Both p. 55 styles admit the body x ↦ φ!x to
+    comprehension (`realPhi_compr_ownOrder`). Given an individual variable, both p. 54 styles refuse
+    it (`realPhi_compr_asArgument`). -/
 theorem realPhi_every_system {V : Ty → Type} (S : Sys V) (φ : V (Ty.pred1 .ind)) :
     QThm S (realPhi φ) :=
   QThm.mp (q10_11 fun x => QL.t4_2 (.app1 φ x))
@@ -183,10 +183,11 @@ abbrev p171 {V : Ty → Type} : QF V :=
   ex (τ := Ty.pred1 (Ty.pred1 .ind)) fun f => fiff (fun φ => .all fun x => .app1 φ x) fun φ => .app1 f φ
 
 /-- Lowest-order style, comprehension only (no ✱12·1): `p171` by the direct comprehension application,
-    which the lowest-order styles accept (`p171_compr_lowestOrder`) and the matrix styles refuse
-    (`p171_compr_matrix`). Whether `p171` is derivable at all in the matrix-style predicative fragment,
-    by some other route, is NOT proved either way: the Cohen model validates the systems without ✱12·1
-    of all four styles alike, so it cannot tell them apart (test S2). -/
+    which the lowest-order styles accept (`p171_compr_lowestOrder`) and, given a first-order function
+    variable, the matrix styles refuse (`p171_compr_matrix`). In the matrix style with the p. 54 reading
+    `p171` is not a theorem of the predicative fragment by any route, as a schema uniform in the variable
+    family (`not_qthm_p171_matrix_asArgument`, PM/StylesDiffer.lean); in the matrix style with the p. 55
+    reading that is not proved either way (test S2). -/
 theorem p171_lowestOrder_predicative {V : Ty → Type} :
     QThm (V := V) (Sys.predicative (Style.of .lowestOrder .ownOrder)) p171 :=
   comprehension1 _ (p171_compr_lowestOrder .ownOrder)
