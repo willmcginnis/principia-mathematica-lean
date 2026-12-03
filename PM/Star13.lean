@@ -267,4 +267,25 @@ theorem q13_3 [Reducibility S] {τ : Ty} (φ : V τ → QF V) (a x : V τ) :
     qandI (QThm.mp h7 (QL.t3_26 _ _)) (QThm.mp (QThm.mp h7 (QL.t3_27 _ _)) (QL.t3_26 _ _))  -- (7).Simp (8)
   QThm.mp h8 (QL.t5_35 P Q R)                                                   -- (8).✱5·35
 
+
+/-! ## Without ✱12·1 and comprehension: what ✱13·101 needs ✱12·1 for (claim B11) -/
+
+/-- PM Vol. I, p. 177, after ✱13·101: "It will be observed that the proof uses the axiom of reducibility
+    (✱12·1). But for this axiom, two terms x and y might agree in respect of all predicative functions,
+    but not in respect of all non-predicative functions." With ✱12·1, `x = y . ⊃ . gx ⊃ gy` holds for
+    every function g, whatever its order (`q13_101`). Without it, for g a second-order function of
+    individuals (type `fn1 .ind 1`), it is not a theorem of ✱1–✱11: in any system without ✱12·1, ✱12·11
+    and comprehension (`Sys.base`, in every style), as a schema uniform in the variable family and
+    the displayed arguments. In `ordStruct` (PM/Models/Finite.lean), a structure that sees orders,
+    the predicative functions of individuals are the two constants, so the two individuals agree in
+    respect of all of them and x = y (✱13·01) is true of them; g, true of one and false of the
+    other, is a second-order function, not predicative. For a system with comprehension and without
+    ✱12·1 (the predicative fragment) this is not shown (PM/Models/Finite.lean, `QStruct`). -/
+theorem not_qthm_ident_nonpred_without_red {S : (V : Ty → Type) → Sys V}
+    (hc : ∀ V, (S V).compr = false) (hr : ∀ V, (S V).red = false) :
+    ¬ ∀ (V : Ty → Type) (x y : V .ind) (g : V (.fn1 .ind 1)),
+      QThm (S V) (imp (ident x y) (imp (.app1 g x) (.app1 g y))) :=
+  fun h => not_qthm_of_struct ordStruct (hc _) (hr _) (by exact rfl)
+    (h ordStruct.den true false ((false, true) : Bool × Bool))
+
 end PM

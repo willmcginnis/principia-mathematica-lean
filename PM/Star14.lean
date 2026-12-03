@@ -968,4 +968,25 @@ theorem not_qthm_neg_desc_imp_exists1 {S : (V : Ty → Type) → Sys V} :
     ¬ ∀ (V : Ty → Type) (φ χ : V .ind → QF V), QThm (S V) (imp (.neg (desc φ χ)) (exists1 φ)) :=
   fun h => not_qthm_of_countermodel twoModel (p := imp (.neg (desc φ0 φ0)) (exists1 φ0)) rfl (h _ φ0 φ0)
 
+/-! ## ✱14·17 with ⊃_ψ for ≡_ψ: a counter-model PM gives in words -/
+
+/-- PM Vol. I, p. 188, after ✱14·17: "It should be observed that we do not have
+    `(ιx)(φx) = b . ≡ : ψ!(ιx)(φx) . ⊃_ψ . ψ!b`
+    for, if ∼E!(ιx)(φx), ψ!(ιx)(φx) is always false, and therefore `ψ!(ιx)(φx) . ⊃_ψ . ψ!b` holds for
+    all values of b." The formula is ✱14·17 (`q14_17`) with ⊃_ψ in place of ≡_ψ, written with the same
+    scopes: ψ ranges over the predicative functions, and ψ!(ιx)(φx) has the smallest scope. It is not a
+    theorem of ✱10's method with ✱13·01 and ✱14·01 as macros, in any system `S` (with or without ✱12·1,
+    ✱12·11 and comprehension, in every style), as a schema uniform in the variable family and the
+    displayed arguments. PM's reason is the counter-model: in `twoModel` nothing satisfies `φ0`, so
+    (ιx)(φ0 x) does not exist; then (ιx)(φ0 x) = b is false, and ψ!(ιx)(φ0 x) is false for each of
+    the four predicative functions ψ, so the right side is true. -/
+theorem not_qthm_14_17_fimp {S : (V : Ty → Type) → Sys V} :
+    ¬ ∀ (V : Ty → Type) (φ : V .ind → QF V) (b : V .ind),
+      QThm (S V) (iff (desc φ fun z => ident z b)
+        (.all (τ := Ty.pred1 .ind) fun ψ => imp (desc φ fun z => .app1 ψ z) (.app1 ψ b))) :=
+  fun h => not_qthm_of_countermodel twoModel
+    (p := iff (desc φ0 fun z => ident z true)
+      (.all (τ := Ty.pred1 .ind) fun ψ => imp (desc φ0 fun z => .app1 ψ z) (.app1 ψ true))) rfl
+    (h twoModel.den φ0 true)
+
 end PM

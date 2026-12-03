@@ -46,6 +46,7 @@ derivationClosure PM.F9.PF.ctorElimType
 derivationClosure PM.F9.PF.noConfusion
 derivationClosure PM.QF.below
 derivationClosure PM.QModel
+derivationClosure PM.QStruct
 derivationClosure PM.Sh.T
 derivationClosure PM.Sh.T._f
 derivationClosure PM.Sh.below

@@ -9,7 +9,9 @@ import PM.Quant
   table of a function from a shape `A` to a shape `R` is again a shape, `A.pow R` (a pair for a
   Boolean argument, nested tables for a pair of arguments), with `ap` (look up) and `lam` (tabulate)
   and `ap (lam g) x = g x`. The values of `fn1 a k` are the tables of functions from the values of `a`
-  to the Booleans, for every k: like the collapse model, this model forgets orders.
+  to the Booleans, for every k: like the collapse model, this model forgets orders. The last section
+  builds a structure without abstraction that sees orders (`ordStruct`), a model of the systems without
+  comprehension and ✱12·1.
 
   The general model, for any domain, is the classical collapse model (PM/Models/Collapse.lean).
 -/
@@ -148,5 +150,183 @@ theorem not_qthm_all_imp_ex_empty {S : (V : Ty → Type) → Sys V} :
   fun h => not_qthm_of_countermodel emptyModel
     (p := QF.imp (.all fun x => .atom "φ" [x]) (QF.ex fun x => .atom "φ" [x])) rfl
     (h emptyModel.den (fun x => .atom "φ" [x]))
+
+/-! ## A structure in which formally equivalent functions can differ
+
+  In `finModel` a function value is its truth table, so formally equivalent functions are the same value
+  and identical by ✱13·01. PM does not assume this: "two functions may well be formally equivalent
+  without being identical" (Introduction, Chapter III, p. 87). In `tagFinModel` a value of a function
+  type is a truth table with a tag (a Boolean) beside it. Application reads the table only, and
+  abstraction (`lam1`, `lam2`) gives the tag `false`. Two values with the same table and different tags
+  are formally equivalent, and a predicative function of functions can tell them apart, so they are not
+  identical. Like `finModel`, it forgets orders. As a `QModel`, it validates every system at its own
+  variables (`qsound`). -/
+
+/-- The shape of the values of a type in `tagFinModel`: as `Ty.sh`, with a tag beside each table. -/
+def Ty.shTag (D : Sh) : Ty → Sh
+  | .ind => D
+  | .fn1 a _ => .prod ((a.shTag D).pow .bool) .bool
+  | .fn2 a b _ => .prod ((a.shTag D).pow ((b.shTag D).pow .bool)) .bool
+
+/-- The finite structure with individuals of shape `D` in which each function value carries a tag. -/
+def tagFinModel (D : Sh) (R : String → List D.T → Bool) : QModel where
+  den τ := (τ.shTag D).T
+  R := R
+  ap1 := fun {a _} f x => Sh.ap (a.shTag D) .bool f.1 x
+  ap2 := fun {a b _} f x y => Sh.ap (b.shTag D) .bool (Sh.ap (a.shTag D) ((b.shTag D).pow .bool) f.1 x) y
+  lam1 := fun {a _} g => (Sh.lam (a.shTag D) .bool g, false)
+  lam2 := fun {a b _} g =>
+    (Sh.lam (a.shTag D) ((b.shTag D).pow .bool) fun x => Sh.lam (b.shTag D) .bool (g x), false)
+  ap_lam1 := fun {a _} g x => Sh.ap_lam (a.shTag D) .bool g x
+  ap_lam2 := fun {a b _} g x y => by
+    show Sh.ap (b.shTag D) .bool (Sh.ap (a.shTag D) ((b.shTag D).pow .bool)
+      (Sh.lam (a.shTag D) ((b.shTag D).pow .bool) fun x => Sh.lam (b.shTag D) .bool (g x)) x) y = g x y
+    rw [Sh.ap_lam (a.shTag D)]
+    exact Sh.ap_lam (b.shTag D) .bool (g x) y
+  A τ := Sh.all (τ.shTag D)
+  hA τ := Sh.all_spec (τ.shTag D)
+
+/-- One individual, of which every letter is true; each function value has a tag. -/
+def tagModel : QModel := tagFinModel .unit fun _ _ => true
+
+/-- PM Vol. I, p. 155, after ✱10·5 `⊢ :. (∃x) . φx . ψx . ⊃ : (∃x) . φx : (∃x) . ψx`: "The converse of
+    the above proposition is false." The converse, `(∃x) . φx : (∃x) . ψx : ⊃ . (∃x) . φx . ψx`, is not
+    a theorem of ✱10's method, in any system `S` (with or without ✱12·1, ✱12·11 and comprehension, in
+    every style): in `twoModel`, with φx the letter φ (true of `true` only) and ψx its negation, φ holds
+    of `true` and ψ of `false`, but no individual satisfies both. -/
+theorem not_qthm_converse_10_5 {S : (V : Ty → Type) → Sys V} :
+    ¬ ∀ (V : Ty → Type) (φ ψ : V .ind → QF V),
+      QThm (S V) (QF.imp (QF.and (QF.ex φ) (QF.ex ψ)) (QF.ex fun x => QF.and (φ x) (ψ x))) :=
+  fun h => not_qthm_of_countermodel twoModel
+    (p := QF.imp (QF.and (QF.ex fun x => .atom "φ" [x]) (QF.ex fun x => .neg (.atom "φ" [x])))
+      (QF.ex fun x => QF.and (.atom "φ" [x]) (.neg (.atom "φ" [x])))) rfl
+    (h twoModel.den (fun x => .atom "φ" [x]) fun x => .neg (.atom "φ" [x]))
+
+/-- PM Vol. I, Introduction, Chapter I, p. 10: "Again "p ⊃ q . ⊃ . q ⊃ r : ⊃ . p ⊃ r" will mean "if 'p
+    implies q' implies 'q implies r,' then p implies r." This is in general untrue." The formula has the
+    letters and signs of ✱2·06 (Syll, p. 104), which PM asserts on the same page, with the dots placed
+    otherwise. It is not a theorem of ✱1–✱5 (`Thm`: ✱1·1–✱1·6), read in the two-valued interpretation
+    of p. 120: p true, q false, r false make it false. The valuation is evaluated in `twoModel`
+    through `liftThm` (p an elementary proposition true there, q and r one false there), so the proof
+    uses no axiom. -/
+theorem not_thm_syll_regrouped :
+    ¬ Thm (F.imp (F.imp (F.imp (.var "p") (.var "q")) (F.imp (.var "q") (.var "r")))
+      (F.imp (.var "p") (.var "r"))) :=
+  fun h => not_qthm_of_countermodel twoModel (S := ⟨false, false, ⟨fun _ _ => False, fun _ _ => False⟩⟩)
+    rfl (liftThm h fun s => .atom "φ" [s == "p"])
+
+/-! ## A structure that sees orders, for the systems without comprehension or ✱12·1
+
+  A `QModel` has, at every type of functions and whatever its order, a value for every Boolean function
+  of the arguments (`lam1`, `lam2`), so comprehension and ✱12·1 hold in it, and it cannot show what they
+  add. A `QStruct` has no abstraction: each type has a set of values, with application and a quantifier.
+  The rules of ✱1–✱11 hold in every one (`qsound_base`), so it is a model of every system without
+  comprehension and without ✱12·1 (`Sys.base`, in every style). In `ordStruct` the predicative functions
+  of individuals are the two constant functions, and its second-order functions of individuals are all
+  four Boolean functions: it sees orders.
+
+  For each of the four project styles, comprehension at a structure's own variables requires a predicative
+  representative of every Boolean function of individuals (an argument, not a theorem here): a formula with
+  a hole may be a Lean function that tells individuals apart, each of whose values is a letter or its
+  negation (docs/SEMANTICS.md, exotic terms), and each of the four styles admits it at a predicative type. -/
+
+-- No injectivity lemmas are generated for `QStruct`: none is used, and Lean's would use `propext`.
+set_option genInjectivity false in
+/-- A structure without abstraction: values, application and a quantifier at each type, as in
+    `QModel` but with no `lam1`, `lam2`. -/
+structure QStruct where
+  den  : Ty → Type
+  R    : String → List (den .ind) → Bool
+  ap1  : {a : Ty} → {k : Nat} → den (.fn1 a k) → den a → Bool
+  ap2  : {a b : Ty} → {k : Nat} → den (.fn2 a b k) → den a → den b → Bool
+  A    : (τ : Ty) → (den τ → Bool) → Bool
+  hA   : ∀ τ f, A τ f = true ↔ ∀ d, f d = true
+
+/-- Truth value of a formula in a `QStruct`, as `QF.eval` in a `QModel`. -/
+def QF.evalS (M : QStruct) : QF M.den → Bool
+  | .atom P xs    => M.R P xs
+  | .app1 f x     => M.ap1 f x
+  | .app2 f x y   => M.ap2 f x y
+  | .neg p        => !(QF.evalS M p)
+  | .or p q       => QF.evalS M p || QF.evalS M q
+  | @QF.all _ τ φ => M.A τ (fun d => QF.evalS M (φ d))
+
+/-- Soundness of ✱1–✱11 in every `QStruct`, at its own variables, for every system without
+    comprehension and without ✱12·1, ✱12·11 (the cases of `qsound` that need no abstraction). -/
+theorem qsound_base (M : QStruct) {S : Sys M.den} (hc : S.compr = false) (hr : S.red = false)
+    {p : QF M.den} (h : QThm S p) : p.evalS M = true := by
+  induction h with
+  | @mp p q _ _ ih1 ih2 =>
+    have h2 : (!(p.evalS M) || q.evalS M) = true := ih2
+    rw [ih1] at h2; exact h2
+  | taut p =>
+    show (!(p.evalS M || p.evalS M) || p.evalS M) = true
+    cases p.evalS M <;> rfl
+  | add p q =>
+    show (!(q.evalS M) || (p.evalS M || q.evalS M)) = true
+    cases p.evalS M <;> cases q.evalS M <;> rfl
+  | perm p q =>
+    show (!(p.evalS M || q.evalS M) || (q.evalS M || p.evalS M)) = true
+    cases p.evalS M <;> cases q.evalS M <;> rfl
+  | assoc p q r =>
+    show (!(p.evalS M || (q.evalS M || r.evalS M)) || (q.evalS M || (p.evalS M || r.evalS M))) = true
+    cases p.evalS M <;> cases q.evalS M <;> cases r.evalS M <;> rfl
+  | sum p q r =>
+    show (!(!(q.evalS M) || r.evalS M) || (!(p.evalS M || q.evalS M) || (p.evalS M || r.evalS M))) = true
+    cases p.evalS M <;> cases q.evalS M <;> cases r.evalS M <;> rfl
+  | @inst τ φ y =>
+    show (!(M.A τ fun d => (φ d).evalS M) || (φ y).evalS M) = true
+    cases hA : M.A τ (fun d => (φ d).evalS M) with
+    | false => rfl
+    | true => rw [(M.hA _ _).mp hA y]; rfl
+  | gen _ ih => exact (M.hA _ _).mpr ih
+  | @distrib τ p φ =>
+    show (!(M.A τ fun d => p.evalS M || (φ d).evalS M) || (p.evalS M || M.A τ fun d => (φ d).evalS M)) = true
+    cases p.evalS M with
+    | true =>
+      show (!(M.A τ fun d => true || (φ d).evalS M) || true) = true
+      cases M.A τ (fun d => true || (φ d).evalS M) <;> rfl
+    | false =>
+      show (!(M.A τ fun d => (φ d).evalS M) || M.A τ fun d => (φ d).evalS M) = true
+      cases M.A τ (fun d => (φ d).evalS M) <;> rfl
+  | compr1 hS => rw [hc] at hS; cases hS
+  | compr2 hS => rw [hc] at hS; cases hS
+  | red1 hS => rw [hr] at hS; cases hS
+  | red2 hS => rw [hr] at hS; cases hS
+
+/-- A formula false in some `QStruct` is not a theorem (at its variables) of a system without
+    comprehension and without ✱12·1, ✱12·11. -/
+theorem not_qthm_of_struct (M : QStruct) {S : Sys M.den} (hc : S.compr = false) (hr : S.red = false)
+    {p : QF M.den} (hv : p.evalS M = false) : ¬ QThm S p :=
+  fun h => by have := qsound_base M hc hr h; rw [hv] at this; cases this
+
+/-- The shape of the values of a type in `ordStruct`: two individuals; a predicative function (k = 0)
+    is a constant, coded by its value; a function of a higher order is a truth table, as in `Ty.sh`. -/
+def Ty.shOrd : Ty → Sh
+  | .ind => .bool
+  | .fn1 _ 0 => .bool
+  | .fn1 a (_ + 1) => a.shOrd.pow .bool
+  | .fn2 _ _ 0 => .bool
+  | .fn2 a b (_ + 1) => a.shOrd.pow (b.shOrd.pow .bool)
+
+/-- Application in `ordStruct`, one argument. -/
+def ordAp1 : {a : Ty} → {k : Nat} → (Ty.fn1 a k).shOrd.T → a.shOrd.T → Bool
+  | _, 0, f, _ => f
+  | a, _ + 1, f, x => Sh.ap a.shOrd .bool f x
+
+/-- Application in `ordStruct`, two arguments. -/
+def ordAp2 : {a b : Ty} → {k : Nat} → (Ty.fn2 a b k).shOrd.T → a.shOrd.T → b.shOrd.T → Bool
+  | _, _, 0, f, _, _ => f
+  | a, b, _ + 1, f, x, y => Sh.ap b.shOrd .bool (Sh.ap a.shOrd (b.shOrd.pow .bool) f x) y
+
+/-- Two individuals, no true letter; the predicative functions are the constants, the functions of a
+    higher order every truth table. -/
+def ordStruct : QStruct where
+  den τ := τ.shOrd.T
+  R := fun _ _ => false
+  ap1 := ordAp1
+  ap2 := ordAp2
+  A τ := Sh.all τ.shOrd
+  hA τ := Sh.all_spec τ.shOrd
 
 end PM

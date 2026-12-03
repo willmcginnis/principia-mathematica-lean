@@ -10,6 +10,64 @@ when a claim is withdrawn, **minor** for new results (new figures, rows or pages
 changes no figure and no claim; a change to layout alone, with nothing withdrawn, is minor if it adds a page
 and a patch otherwise. The latest version and its date are also in [CITATION.cff](CITATION.cff).
 
+## 2.1.0 — 2026-12-03
+
+- **Four underivability results for PM's examples** (PM/Models/Finite.lean, PM/Star14.lean, PM/Star20.lean,
+  AxiomCheck.lean, docs/PM_CLAIMS.md, docs/ARCHITECTURE.md, docs/SEMANTICS.md, docs/TYPES_DESIGN.md,
+  docs/VERIFICATION.md, scripts/README.md, data/roadmap.json, docs/ROADMAP.md, tests/test_roadmap.py):
+  E1, p. 10: "p ⊃ q . ⊃ . q ⊃ r : ⊃ . p ⊃ r", which PM calls "in general untrue", the letters and signs of
+  ✱2·06 with the dots placed otherwise, is not a theorem of ✱1–✱5 (`not_thm_syll_regrouped`): p true, q and r
+  false make it false in the two-valued interpretation of p. 120, evaluated in the finite model through
+  `liftThm`. E3, p. 155: the converse of ✱10·5, which PM calls false (`not_qthm_converse_10_5`). E5, p. 188:
+  ✱14·17 with ⊃_ψ in place of ≡_ψ and the same scopes, which PM says "we do not have"
+  (`not_qthm_14_17_fimp`). E6, p. 87: ẑ(φz) = ψ!ẑ . ẑ(φz) = χ!ẑ . ⊃ . ψ!ẑ = χ!ẑ, where PM says we may have
+  the premises "without having" the conclusion, with ✱20·01 and ✱13·01 as macros (`not_qthm_cls_ident_fn`).
+  Each of E3, E5 and E6 is not a theorem of ✱10's method in any system, with or without ✱12·1, ✱12·11 and
+  comprehension, in every style, as a schema uniform in the variable family and the displayed arguments; E3
+  and E5 are refuted in `twoModel` (E5 by PM's own reason, a description that does not exist). E6 is true in
+  the models in which formally equivalent functions are identical, so it is refuted in a new one,
+  `tagModel` (`tagFinModel`, `Ty.shTag`): a function value is a truth table with a tag beside it, which
+  application ignores, so that two functions may be "formally equivalent without being identical", as PM
+  says on the same page. E1, E3, E5 and E6 are checked; as for E4, the quantified ones by ✱10's method. E2's
+  "not symmetrical" and E7 are not attempted. docs/PM_CLAIMS.md's section E is now headed "Negative claims
+  in PM", and the roadmap's task for it is "Countervaluations and countermodels for PM's negative claims".
+- **A structure that sees orders, and ✱13·101 without ✱12·1 and comprehension (B11, partly checked)**
+  (PM/Models/Finite.lean, PM/Star13.lean, AxiomCheck.lean, docs/PM_CLAIMS.md, docs/SEMANTICS.md,
+  docs/TYPES_DESIGN.md, docs/ARCHITECTURE.md, docs/VERIFICATION.md, docs/KERNEL_CENSUS.md,
+  tests/expected_levels.txt, data/roadmap.json, docs/ROADMAP.md, README.md): a `QStruct` is a structure
+  without abstraction (a `QModel` without `lam1`, `lam2`), evaluated by `QF.evalS`; `qsound_base` proves, by
+  induction, ✱1–✱11 sound in every one for every system without comprehension and without ✱12·1, ✱12·11
+  (`Sys.base`, in every style), a sufficient condition and not a necessary one, and `not_qthm_of_struct`
+  turns a falsifying structure into a non-theorem. In `ordStruct` (`Ty.shOrd`, `ordAp1`, `ordAp2`: two
+  individuals) the predicative functions of individuals are the two constants and the second-order ones all
+  four Boolean functions, so it sees orders. `not_qthm_ident_nonpred_without_red` (p. 177):
+  x = y . ⊃ . gx ⊃ gy, with g a second-order function of individuals, is not a theorem of any system without
+  ✱12·1, ✱12·11 and comprehension, as a schema uniform in the variable family and the displayed arguments;
+  with ✱12·1 it is (`q13_101`). So B11, PM's remark that but for ✱12·1 two terms might agree in respect of
+  all predicative functions and not of all non-predicative ones, is checked for those systems only, and B9's
+  remark that ✱13 could not do without ✱12·1 is shown for them. With comprehension and without ✱12·1 (the
+  predicative fragment) neither is attempted: for each of the four project styles, comprehension at a
+  structure's own variables requires a predicative representative of every Boolean function of individuals
+  (an argument, not a Lean theorem), so that needs another kind of model, and test F4 stays skipped. For
+  each of the four styles in `PM/Pred/`, `ordStruct` validates exactly the base system, with comprehension
+  and reducibility both disabled (for comprehension by that argument); the README's limit on orders,
+  docs/SEMANTICS.md, docs/TYPES_DESIGN.md §6 and the roadmap's known limits say so, and that the models of
+  the full system forget orders. The roadmap's task for a model that sees orders is in progress, and its
+  note says that `ordStruct` distinguishes the base system from the system with reducibility alone.
+  docs/VERIFICATION.md says that `qsound` and `qsound_base` are proved by induction, and which models the
+  consistency proofs and the counter-models use.
+- **Measurements scoped to their release** (docs/TYPES_DESIGN.md, docs/VERIFICATION.md,
+  docs/STATEMENT_MUTATION.md, docs/PM_CLAIMS.md, scripts/README.md, docs/KERNEL_CENSUS.md, scripts/charts.py,
+  docs/charts/): several hand-written counts name the release they were
+  measured at (2.1.0, or 2.0.0 for the statement mutation's count of theorems), and the history chart's
+  description names each release's version beside its date. Counts: PM_CLAIMS.md 34 rows checked, 22
+  partly checked and 13 not attempted (30, 21 and 18 before); AxiomCheck 1735 names, 1728 axiom-free;
+  AllAxioms 3146 declarations under `PM` and 31 private declarations, 40 using an axiom, as before; every
+  new declaration is axiom-free, and none has an export name. The kernel census has `PM.QStruct` beside
+  `PM.QModel` among the sorts in `Type 1` of the closure of (a), reached from the counter-models and from
+  no derivation theorem (tests/expected_levels.txt); the closure of the derivation theorems is unchanged
+  (2730 declarations). `lake build` 55 jobs.
+
 ## 2.0.0 — 2026-12-03
 
 - **✱9·31 derived under the definitions as printed, by another route than PM's** (PM/Found9/Star9_31Printed.lean,

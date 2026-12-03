@@ -443,7 +443,7 @@ data, and check that gate wording carries only gates and soft wording only helps
   Dependencies are on the chapters actually cited, not on whole volumes.
 - **PM's claims.** The claims about ✱9's method need Rep; those about reducibility and orders need the
   model that sees orders; those about classes and relations need ✱22–✱25 and apparent classes of classes,
-  and one formula PM says is not a theorem is about ✱22. <!-- deps: gates v1-rep > cl-9; v1-ord > cl-red; v1-20-24 > cl-D cl-E; v1-25 > cl-D; v1-coc > cl-D -->
+  and E7 concerns the class analogues of ✱4·78 and ✱4·79 in ✱22, which PM calls false on page 127. <!-- deps: gates v1-rep > cl-9; v1-ord > cl-red; v1-20-24 > cl-D cl-E; v1-25 > cl-D; v1-coc > cl-D -->
   The claims about the whole work wait for the complete assumption census, and with it every volume.
   <!-- deps: gates fa-3 > cl-all; v3-250-276 v3-300-375 > cl-all -->
 - **✱9's own method.** Checking every theorem under both foundations needs the normal-form proof of Rep.

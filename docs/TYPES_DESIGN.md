@@ -379,13 +379,19 @@ coded by shapes (empty, unit, Booleans, pairs); the values of a function type ar
 the Boolean functions of its argument values (`Sh.pow`, with `Sh.ap`, `Sh.lam`, `Sh.ap_lam`), and every
 quantifier is computed by enumeration (`Sh.all`, `Sh.all_spec`). `finModel D R` is the structure with
 individuals of shape D; `twoModel` has two individuals and `emptyModel` none. About 150 lines, as
-estimated. Everything in it uses no axioms.
+estimated. Everything in it uses no axioms. `tagFinModel D R` is the same with a tag (a Boolean) beside
+each truth table, which application ignores, so that formally equivalent functions need not be identical
+("two functions may well be formally equivalent without being identical", p. 87); `tagModel` has one
+individual.
 
 **Consistency** is stated at a structure's own variables (`consistent S`, at `twoModel.den`), and for
 the theorems that hold at every V (`consistent_all S`), which is how every PM theorem here is stated.
 Both are proved for every system `S`, so for every combination of rules and styles, and both use no
-axioms. So do the five counter-model theorems, which evaluate in `twoModel` or `emptyModel` by
-computation (the ✱14 one includes a quantifier over the four predicative functions of individuals).
+axioms. So do the eight counter-model theorems, which evaluate in `twoModel`, `emptyModel` or `tagModel` by
+computation (the ✱14 ones include a quantifier over the four predicative functions of individuals, the ✱20 one over
+the 32 tagged predicative functions of predicative functions); the counter-structure of ✱13, which
+evaluates in `ordStruct` by `qsound_base`; and
+the countervaluation of p. 10, a ✱1–✱5 formula evaluated in `twoModel` through `liftThm`.
 
 The model is a consistency proof relative to Lean's type theory with no axioms. It forgets orders like
 the collapse model, so it cannot show that comprehension without ✱12·1 is weaker (F4).
@@ -494,6 +500,8 @@ The theorems derived, StyleCheck's table and RedCheck's report are unchanged.
 
 ## 2. What was built
 
+File lengths are for release 2.1.0.
+
 | File | Lines | Contents |
 |---|---|---|
 | `PM/Quant.lean` | 316 | `Ty` with `fn1`/`fn2` and `Ty.ord`, `pred1`/`pred2`; `QF.app1`/`app2`; `Style V`, `OrderCheck V`, `Sys V`; `QThm S` with gated `compr1`, `compr2`, `red1`, `red2`; `QThm.mono`; `QModel` (values, application, abstraction), `qsound` |
@@ -504,11 +512,11 @@ The theorems derived, StyleCheck's table and RedCheck's report are unchanged.
 | `PM/Pred/Styles.lean` | 211 | `PredReading`, `RealReading`, `Style.of` (four styles); `QThm.matrix_to_lowestOrder`; golden tests where the styles differ; `p171_…`, `realPhi_…`; `consistent_of_style`, `consistent_collapse_of_style` |
 | `PM/StylesEquiv.lean` | 116 | `qex_chain`, `restyle`, `admitsPredApp_of`, `styles_equiv`, `styles_equiv_full`, `styles_equiv_real` |
 | `PM/Pred/Curry.lean` | 163 | `fnOrder2`, `curry_order`, `phi_x_two_views`; `second_clause_iff_lowestOrder`, `second_clause_matrix_iff`, `anyLe_iff_le_maxL` |
-| `PM/Models/Collapse.lean`, `PM/Models/Finite.lean` | 54, 152 | `Ty.den`, `QModel.collapse`, `classicalAll`, `QModel.classical`, `consistent_collapse`; shapes `Sh`, `finModel`, `twoModel`, `emptyModel`, `consistent`, `consistent_all`, three counter-models |
+| `PM/Models/Collapse.lean`, `PM/Models/Finite.lean` | 54, 332 | `Ty.den`, `QModel.collapse`, `classicalAll`, `QModel.classical`, `consistent_collapse`; shapes `Sh`, `finModel`, `twoModel`, `emptyModel`, `consistent`, `consistent_all`, four counter-models; the countervaluation of p. 10 (`not_thm_syll_regrouped`); `Ty.shTag`, `tagFinModel`, `tagModel` (function values with a tag); `QStruct`, `QF.evalS`, `qsound_base`, `not_qthm_of_struct`, `Ty.shOrd`, `ordStruct` (a structure that sees orders, for the systems without comprehension and ✱12·1) |
 | `PM/Star12.lean` | 80 | ✱12·1, ✱12·11 with PM's macros; variable-shape corollaries; `q12_1_of_var` |
-| `PM/Star13.lean` | 270 | ✱13·01–✱13·03 (macros); all 25 numbered propositions ✱13·1–✱13·3 |
-| `PM/Star14.lean` | 971 | ✱14·01–✱14·04 (macros); the 47 numbered propositions ✱14·1–✱14·34, ✱14·3 as a schema (`q14_3`, with `TruthFn`, `qtfnCongr`); a scope counter-model |
-| `PM/Star20.lean` | 1089 | ✱20·01, ✱20·02, ✱20·03, ✱20·04–✱20·081 (macros), class identity, Greek letters, classes of classes (`Cls`, `clsCls`, `memCls`, `clsApp`; [CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md)); 53 of the 55 numbered propositions ✱20·1–✱20·81 (all but ✱20·631, ✱20·632 on significance); class analogues of ✱10·1, ✱10·24, and of ✱20·3 for classes of classes (`qcls20_3`); the class expressions PM forms (`ClsExpr`) and their extensionality (`clsExpr_ext`, p. 200); typical-ambiguity checks |
+| `PM/Star13.lean` | 291 | ✱13·01–✱13·03 (macros); all 25 numbered propositions ✱13·1–✱13·3; in `Sys.base`, ✱13·101 fails for a second-order function of individuals (`not_qthm_ident_nonpred_without_red`, B11) |
+| `PM/Star14.lean` | 992 | ✱14·01–✱14·04 (macros); the 47 numbered propositions ✱14·1–✱14·34, ✱14·3 as a schema (`q14_3`, with `TruthFn`, `qtfnCongr`); two counter-models, for scope and for ✱14·17 with ⊃_ψ (p. 188) |
+| `PM/Star20.lean` | 1114 | ✱20·01, ✱20·02, ✱20·03, ✱20·04–✱20·081 (macros), class identity, Greek letters, classes of classes (`Cls`, `clsCls`, `memCls`, `clsApp`; [CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md)); 53 of the 55 numbered propositions ✱20·1–✱20·81 (all but ✱20·631, ✱20·632 on significance); class analogues of ✱10·1, ✱10·24, and of ✱20·3 for classes of classes (`qcls20_3`); the class expressions PM forms (`ClsExpr`) and their extensionality (`clsExpr_ext`, p. 200); typical-ambiguity checks; a counter-model for p. 87 (`not_qthm_cls_ident_fn`) |
 | `PM/Star21.lean` | 903 | ✱21·01, ✱21·02, ✱21·03, ✱21·07–✱21·083 (macros), identity of relations, relations of relations and classes of relations; 46 of the 48 numbered propositions ✱21·1–✱21·71 (all but ✱21·631, ✱21·632); two-variable forms of ✱10·32, ✱10·321, ✱10·43; `qelim1_2`, `qelim2` (✱21·701–✱21·705); `qrelCls20_3`; `RelExpr`, `relExpr_ext` (p. 213) |
 | `PM/Star22.lean` | 731 | ✱22·01–✱22·05, ✱22·53, ✱22·71 (macros, with the notation ⊂, ∩, ∪, −); all 72 numbered propositions ✱22·1–✱22·95; ✱20·18 for an extensional expression (`qcls20_18`); `clsExt_neg`, `clsExt_compl`; `ClsExpr.clsSubset_left`, `ClsExpr.clsSubset_right` |
 | `PM/Star23.lean` | 857 | ✱23·01–✱23·05, ✱23·53, ✱23·71 (macros, with the notation ⪽, ∩̇, ⊍, ∸); all 72 numbered propositions ✱23·1–✱23·95, each proved as the analogous ✱22 proposition; ✱21·18 for an extensional expression (`qrel21_18`); `relExt_neg`, `relExt_compl`; `RelExpr.relSubset_left`, `RelExpr.relSubset_right` |
@@ -554,7 +562,7 @@ itself. The per-proposition ledgers are `data/star12_ledger.json`, `star13_ledge
 | **F1** decidable order checker | **pass** | `QF.order`, `lvl_iff_order`, `instance : Decidable (Lvl p n)` at `U`; `fnOrder` |
 | **F2** golden order tests | **pass** | PM/Orders.lean: 6 type orders; 12 tests from Intro pp. 54–56; 12 from ✱12 pp. 170–171 (incl. the p. 56 / p. 172 divergence); 2 on comprehension (accepts (x) . φ!x as a function of φ; refuses (φ) . φ!x as a predicative function of x) |
 | **F3** ✱12·1 shape vs the print; choices listed | **pass, against the transcription** | `red1`/`red2` and `q12_1`/`q12_11` match p. 174 term for term ((∃f) first, φx before f!x, ≡ₓ = ✱10·03, ≡ₓ,ᵧ = ✱11·06). Checked against the DP transcription's LaTeX, not against the scan image. Choices: §1 above |
-| **F4** impredicative comprehension not derivable without ✱12·1 | **skipped** | Needs a non-collapsed model (Holmes's ι⁴ or "simple recursion" model). Only the syntactic half is done: `compr1` cannot be applied to (φ) . φ!x at a predicative type (PM/Orders.lean, its last check theorem, `check_universal_phi_refused_comprehension`). Non-derivability is **not** proved |
+| **F4** impredicative comprehension not derivable without ✱12·1 | **skipped** | Needs a non-collapsed model (Holmes's ι⁴ or "simple recursion" model). Only the syntactic half is done: `compr1` cannot be applied to (φ) . φ!x at a predicative type (PM/Orders.lean, its last check theorem, `check_universal_phi_refused_comprehension`). Non-derivability is **not** proved. `ordStruct` sees orders. For each of the four styles in `PM/Pred/`, `ordStruct` validates exactly the base system, with comprehension and reducibility both disabled (for comprehension by an argument, not a Lean theorem; [SEMANTICS.md](SEMANTICS.md)) |
 | **F5** one theorem at two sorts | **pass** | PM/Star20.lean check theorems: `q13_15` at ι, (ι)/1, ((ι)/1)/2 (`check_star13_15_typical_ambiguity`); `q13_101` at ι and (ι)/1 (`check_star13_101_typical_ambiguity`). In use: `q20_13` and `q20_14` use `q13_15`, `q13_16`, `q13_195` at `pred1 a`, hence ✱12·1 at `pred1 (pred1 a)` |
 | **S1** every PM theorem under every style (maintainer, Q1 and Q3) | **pass** | `StyleCheck.lean`: each of the 770 PM propositions instantiates in `Sys.full` of each of the four styles (matrix / lowest order × p. 55 / p. 54): 770/770 each; 0 without a parameter `S`; per system, in every style: reducibility 769, predicative 364, base 363 (the 406 that take `Reducibility` and the 1 that takes `Comprehension` drop out as expected). Consistency in every style: `consistent_of_style` (finite model, no axioms), `consistent_collapse_of_style` (collapse model, classical axioms) |
 | **S2** `styles_equiv` (maintainer, item (i)) | **pass** | PM/StylesEquiv.lean: with reducibility, any two styles derive the same `QThm` theorems, for either setting of comprehension. Kernel-checked induction (`restyle`), no axioms; uses ✱12·1/✱12·11 (RedCheck). Without reducibility, strict weakness of the matrix style: **skipped** (needs an order-aware model, F4) |
@@ -616,15 +624,16 @@ itself. The per-proposition ledgers are `data/star12_ledger.json`, `star13_ledge
 
 ## 4. Axioms
 
-`AxiomCheck.lean`: 1726 names, every public theorem under `PM/`, check theorems included; 1719 report no axioms. The other 7 are the
+In release 2.1.0, `AxiomCheck.lean` lists 1735 names, every public theorem under `PM/`, check theorems included; 1728 report no axioms. The other 7 are the
 three propositional metatheorems and four declarations of the classical collapse model (below). Every PM
 theorem (✱2–✱5, the ✱9–✱25 `q…` theorems, and ✱9 by its own method, `PM.F9.f…`), `complete`, `qsound`, `QThm.mono`,
-`consistent`, `consistent_all`, `consistent_of_style`, the five counter-models, the finite model,
+`consistent`, `consistent_all`, `consistent_of_style`, the eight counter-models, the countervaluation of p. 10, the finite models,
+`qsound_base` and the counter-structure of ✱13 in `ordStruct`,
 `restyle`, `styles_equiv` (and `styles_equiv_full`, `styles_equiv_real`), `curry_order`,
 `second_clause_iff_lowestOrder`, `anyLe_iff_le_maxL`, `lvl_iff_order`, `lvlArg_iff_orderArg`, the trap
 theorems and the golden theorems are axiom-free.
 
-`AllAxioms.lean`: all 3111 declarations under `PM` and all 31 private declarations of the PM modules
+`AllAxioms.lean`: all 3146 declarations under `PM` in release 2.1.0 and all 31 private declarations of the PM modules
 (`_private.PM.…`, skipped before an external review; none uses an axiom). Exactly 40 use an axiom:
 
 | Declarations | Axioms | Why |
@@ -752,7 +761,7 @@ What the repository may not contain, the search that checks it, and the one exce
      compiler-generated `injEq` lemmas (`propext`), so AllAxioms' count rises from 40.
 
    *Size.* About 300–500 Lean lines of infrastructure across about twelve files, plus about 40 for
-   ✱14·3 itself. That is less than ✱20 (1089 lines), but unlike ✱20 it changes the core (`Ty`, `QF`,
+   ✱14·3 itself. That is less than `PM/Star20.lean` (1114 lines in release 2.1.0), but unlike ✱20 it changes the core (`Ty`, `QF`,
    `QThm`, `Sys`), so every file is rechecked and the design note and documentation change in several places.
    The payoff in Vol. I is one proposition, which PM itself "ha[s] not used … in subsequent proofs"
    (p. 194).
@@ -771,7 +780,10 @@ What the repository may not contain, the search that checks it, and the one exce
 - Apparent classes of classes ((κ) . fκ) and identity of classes of classes, needed from ✱40 and ✱60 on
   ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md)).
 - F4 (non-derivability of impredicative comprehension without ✱12·1), and so the strict weakness of the
-  matrix style and of the p. 54 reading without reducibility: skipped. It needs a model that sees orders;
-  both models here forget them.
+  matrix style and of the p. 54 reading without reducibility: skipped. It needs a model that sees orders
+  and validates comprehension. The models of the full system here forget orders; `ordStruct` sees them.
+  For each of the four styles in `PM/Pred/`, `ordStruct` validates exactly the base system, with
+  comprehension and reducibility both disabled (for comprehension by an argument, not a Lean theorem), and
+  in the base system ✱13·101 is not a theorem for a second-order function (B11; [SEMANTICS.md](SEMANTICS.md)).
 - The scan images were not viewed (F3).
 - The n-ary function types and the 1925 route.

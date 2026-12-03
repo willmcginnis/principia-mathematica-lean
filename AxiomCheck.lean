@@ -305,6 +305,12 @@ import PM
 #print axioms PM.not_qthm_phiy_imp_all
 #print axioms PM.not_qthm_ex_imp_all
 #print axioms PM.not_qthm_all_imp_ex_empty
+#print axioms PM.tagFinModel
+#print axioms PM.tagModel
+#print axioms PM.not_qthm_converse_10_5
+#print axioms PM.not_thm_syll_regrouped
+#print axioms PM.qsound_base
+#print axioms PM.not_qthm_of_struct
 #print axioms PM.max_le'
 #print axioms PM.le_max_left'
 #print axioms PM.le_max_right'
@@ -923,6 +929,7 @@ import PM
 #print axioms PM.q13_21
 #print axioms PM.q13_22
 #print axioms PM.q13_3
+#print axioms PM.not_qthm_ident_nonpred_without_red
 #print axioms PM.qandCongrRImp
 #print axioms PM.qandCongrR
 #print axioms PM.qandCongrL
@@ -989,6 +996,7 @@ import PM
 #print axioms PM.q14_34
 #print axioms PM.eval_ident_refl
 #print axioms PM.not_qthm_neg_desc_imp_exists1
+#print axioms PM.not_qthm_14_17_fimp
 #print axioms PM.thm2_02
 #print axioms PM.star1_4_variant_not_a_theorem
 #print axioms PM.qand_true_left
@@ -1094,6 +1102,7 @@ import PM
 #print axioms PM.check_star52_1_unit_class
 #print axioms PM.check_star13_15_typical_ambiguity
 #print axioms PM.check_star13_101_typical_ambiguity
+#print axioms PM.not_qthm_cls_ident_fn
 #print axioms PM.qfiff2Symm
 #print axioms PM.qfiff2_321
 #print axioms PM.qfiff2CongrR

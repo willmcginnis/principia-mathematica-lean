@@ -2071,8 +2071,8 @@
               "short": "order-seeing model",
               "size": "M",
               "size_reason": "A new model in which the predicativity styles can differ without ✱12·1.",
-              "status": "not started",
-              "status_note": "The present models forget orders.",
+              "status": "in progress",
+              "status_note": "A structure that sees orders is built for the systems without comprehension and without ✱12·1 (`ordStruct`, PM/Models/Finite.lean); in them ✱13·101 fails for a second-order function, so B11: {claims:B11}. The styles differ only through comprehension. For each of the four project styles, comprehension at a structure's own variables requires a predicative representative of every Boolean function of individuals (exotic terms, docs/SEMANTICS.md; an argument, not a Lean theorem): the predicative fragment needs a model of another kind.",
               "hard_deps": [],
               "soft_deps": [
                 "v1-9-14"
@@ -2082,7 +2082,7 @@
                 "effect": [
                   "ideas"
                 ],
-                "note": "An extensional model proves consistency but cannot show that reducibility adds strength; that needs a model that sees orders. Reported research-level.",
+                "note": "The collapse and full truth-table models validate reducibility. `ordStruct` distinguishes the base system from the system with reducibility alone. The comparison with comprehension enabled remains open. Reported research-level.",
                 "known": [
                   {
                     "work": "Mares (2007): a semantics validating reducibility",
@@ -2347,12 +2347,12 @@
             },
             {
               "id": "cl-E",
-              "name": "Formulas PM says are not theorems: countervaluations and counter-models",
+              "name": "Countervaluations and countermodels for PM's negative claims",
               "short": "non-theorems",
               "size": "S",
               "size_reason": "A countervaluation or a finite counter-model for each, as for the transcribed ✱1·4 and the converse of ✱11·26.",
               "status": "in progress",
-              "status_note": "E2: {claims:E2}. E1, E3, E5 and E6 can be done now; E7 is about ✱22.",
+              "status_note": "E1: {claims:E1}. E2: {claims:E2}. E3: {claims:E3}. E5: {claims:E5}. E6: {claims:E6}. E7 is about ✱22.",
               "hard_deps": [
                 "v1-20-24"
               ],
@@ -4140,6 +4140,6 @@
     "No PM derivation depends on any Lean axiom; consistency is shown in a finite model, at the model's variables.",
     "Before a release, scripts/release_check.sh runs every standing check (tests/run_all.sh), the full statement mutation and the 14 Mathlib counterparts compiled against the pinned Mathlib (docs/VERIFICATION.md, 'Before a release').",
     "PM's claims, with their status, are in PM_CLAIMS.md. {claims-counts}",
-    "Known limits: no adequacy theorem yet (the formula type has terms that match no finite PM formula, and a `QThm` proof is not a finite object); the models forget orders."
+    "Known limits: no adequacy theorem yet (the formula type has terms that match no finite PM formula, and a `QThm` proof is not a finite object); the models of the full system forget orders. For each of the four styles in `PM/Pred/`, `ordStruct` validates exactly the base system, with comprehension and reducibility both disabled (for comprehension by an argument, not a Lean theorem)."
   ]
 }

@@ -149,9 +149,10 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
 - `PM/Star12.lean`: ✱12·1 and ✱12·11, stated with PM's macros, and a check that the variable form of ✱12·1
   plus comprehension gives the formula form without `red1`.
 - `PM/Star13.lean`: identity. ✱13·01–✱13·03 are macros. All 25 numbered propositions ✱13·1–✱13·3 are
-  proved. ✱13·101 follows PM's proof through ✱12·1. ✱13·3 (p. 180) is about significance; its proof's two
-  uses of ✱10·221 identify the types of two variables, which here is the Lean typing (x and a have one
-  type).
+  proved. ✱13·101 follows PM's proof through ✱12·1; without ✱12·1 (and comprehension) it is not a
+  theorem for a second-order function, in `ordStruct` (p. 177, B11). ✱13·3 (p. 180) is about
+  significance; its proof's two uses of ✱10·221 identify the types of two variables, which here is the
+  Lean typing (x and a have one type).
 - `PM/Star14.lean`: descriptions. ✱14·01–✱14·04 are macros that take the descriptions' scopes explicitly.
   - PM's conventions are applied when a statement is written: an unmarked description has the smallest
     scope, and of two descriptions the one written first has the larger (p. 182).
@@ -171,7 +172,8 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
     "✱10·1·28" for ✱10·11·23 and ✱10·11·28; ✱14·28's Dem. eliminates (ιx)(φx) = (ιx)(φx) as one
     description.
   - The file also proves that when the negation has the wider scope (the description the narrower),
-    ∼{[(ιx)(φx)] . χ(ιx)(φx)} does not imply E!(ιx)(φx).
+    ∼{[(ιx)(φx)] . χ(ιx)(φx)} does not imply E!(ιx)(φx); and that ✱14·17 with ⊃_ψ in place of ≡_ψ, which
+    PM says "we do not have" (p. 188), is not a theorem.
 - `PM/Star20.lean`: classes. ✱20·01, ✱20·02, ✱20·03, ✱20·04–✱20·081 are macros.
   - Identity of classes is ✱13·01 at the type of predicative functions, so ✱13 is used there at a higher
     type (typical ambiguity as Lean parameters).
@@ -180,6 +182,7 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
     it stands, with ✱14's scope conventions (p. 197) and descriptions wider than classes (p. 204).
   - 53 of the 55 numbered propositions ✱20·1–✱20·81 are proved, ✱20·62 and ✱20·633 as rules. ✱20·631 and
     ✱20·632 concern significance and are built into the syntax, like ✱10·121 and ✱10·122.
+  - The file also proves that ẑ(φz) = ψ!ẑ . ẑ(φz) = χ!ẑ does not imply ψ!ẑ = χ!ẑ (p. 87), in `tagModel`.
   - Classes of classes (✱20·03, ✱20·08, ✱20·081) are built as printed, one named lemma per layer of
     elimination, and ✱20·4, ✱20·41 (α ∈ Cls) use the analogue of ✱20·3 for classes of classes
     (`qcls20_3`, p. 206) ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md)). `x ∈ α`, `α ∈ κ` are notation
@@ -257,8 +260,13 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
 - `PM/Models/Collapse.lean`: the collapse model, every type of functions a full function space, with
   classical quantifiers; with reducibility, a model of the 1910 system. Its general form uses
   `Classical.choice` ([VERIFICATION.md](VERIFICATION.md)).
-- `PM/Models/Finite.lean`: the finite coded model, with truth tables and quantifiers by enumeration.
-  `consistent`, `consistent_all` and the five counter-models are proved there without axioms.
+- `PM/Models/Finite.lean`: the finite coded model, with truth tables and quantifiers by enumeration, and
+  `tagModel`, in which a function value has a tag beside its truth table, so that formally equivalent
+  functions need not be identical. `ordStruct` is a structure without abstraction that sees orders (its
+  predicative functions of individuals are the constants), a model of the systems without comprehension
+  and ✱12·1 (`qsound_base`). `consistent`, `consistent_all`, the eight counter-models and the
+  countervaluation of PM p. 10 are proved without axioms, here or in the files of the chapters they
+  concern.
 
 ## Checks, scripts and data
 

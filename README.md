@@ -110,8 +110,14 @@ The limits matter as much
   the embedding matches PM's formulas and derivations exactly.
 - **Consistency is stated at a model's variables.** At some degenerate
   variable families every formula is derivable (`PM/Trap.lean`).
-- **The models forget orders.** The order discipline is checked only
-  syntactically, so it is not proved that comprehension without ✱12·1 is weaker.
+- **The models of the full system forget orders.** One structure,
+  `ordStruct`, sees orders. For each of the four styles in `PM/Pred/`,
+  `ordStruct` validates exactly the base system, with comprehension and
+  reducibility both disabled (for comprehension by an argument, not a Lean
+  theorem); in the base system ✱13·101 is not a theorem for a second-order
+  function. With comprehension the order discipline is checked only
+  syntactically, so it is not proved that comprehension without ✱12·1 is
+  weaker.
 
 ## Roadmap
 

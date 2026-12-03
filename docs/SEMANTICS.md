@@ -9,14 +9,30 @@ What the soundness and consistency theorems show, and what they do not. These li
 - `qsound` holds in every structure (`QModel`), for every system.
 - Two kinds of structure forget orders: the collapse model (`PM/Models/Collapse.lean`, every type of functions
   a full function space, classical quantifiers) and the finite coded model (`PM/Models/Finite.lean`, truth
-  tables, quantifiers by enumeration). With reducibility the collapse model is a model of the 1910 system.
+  tables, quantifiers by enumeration, with a variant, `tagModel`, whose function values carry a tag). With
+  reducibility the collapse model is a model of the 1910 system.
 - `consistent` is proved in the finite model. So it shows that `QThm`, with ✱12·1, ✱12·11 and comprehension,
   does not prove everything, relative to Lean's type theory with no axioms.
 - Neither model can see orders: a wrong order condition would still be "sound". So the order discipline is
   checked only syntactically (`PM/Orders.lean`), and nothing here proves that comprehension without ✱12·1 is
   weaker (test F4 in [TYPES_DESIGN.md](TYPES_DESIGN.md)).
-- The model is extensional, so it validates sentences that are true only extensionally. This does not affect
-  soundness, but a counter-model can never refute a sentence that is false only intensionally.
+- `ordStruct` (`PM/Models/Finite.lean`) sees orders: its predicative functions of individuals are the
+  constants, its second-order functions all four Boolean functions. It is a `QStruct`, a structure without
+  abstraction. `qsound_base` proves every system with comprehension and reducibility both disabled sound in
+  every `QStruct`: a sufficient condition, not a necessary one (every `QModel` gives a `QStruct` by forgetting
+  its abstraction, and a style that admits nothing makes comprehension vacuous). For each of the four styles
+  in `PM/Pred/`, `ordStruct` validates exactly the base system, with comprehension and reducibility both
+  disabled. In the base system ✱13·101 fails for a second-order function ([PM_CLAIMS.md](PM_CLAIMS.md), B11),
+  so `ordStruct` validates no system with reducibility. For comprehension the reason is an argument, not a
+  Lean theorem: for each of the four project styles, comprehension at a structure's own variables requires a
+  predicative representative of every Boolean function of individuals, since a formula with a hole that
+  tells two individuals apart, each of whose values is a letter or its negation, is admitted at a
+  predicative type (exotic terms, below).
+- The collapse model and `twoModel` are extensional, so they validate sentences that are true only
+  extensionally. This does not affect soundness, but such a counter-model can never refute a sentence that is
+  false only intensionally. `tagModel` is not extensional: two functions with the same truth table and
+  different tags are formally equivalent and not identical. It refutes one such sentence, that
+  ẑ(φz) = ψ!ẑ . ẑ(φz) = χ!ẑ implies ψ!ẑ = χ!ẑ (p. 87; [PM_CLAIMS.md](PM_CLAIMS.md), E6).
 
 ## Consistency is stated at a model's variables
 

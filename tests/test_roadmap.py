@@ -218,9 +218,9 @@ class Roadmap(unittest.TestCase):
 
     def test_a_done_task_with_an_open_claim_fails(self):
         leaves = copy.deepcopy(self.leaves)
-        leaves["cl-E"]["claims"].remove("E3")
-        leaves["cl-done"]["claims"].append("E3")
-        self.claims_fail(leaves, "cl-done: done, but claims E3 are not checked")
+        leaves["cl-E"]["claims"].remove("E7")
+        leaves["cl-done"]["claims"].append("E7")
+        self.claims_fail(leaves, "cl-done: done, but claims E7 are not checked")
 
     def test_a_task_whose_claims_are_all_checked_must_be_done(self):
         leaves = copy.deepcopy(self.leaves)

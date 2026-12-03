@@ -37,8 +37,8 @@ import datetime
 import xml.dom.minidom
 from html import escape
 
-VERSION = "1.2.0"
-RELEASED = "2026-11-29"
+VERSION = "1.2.1"
+RELEASED = "2026-12-03"
 
 WIDTH = 880
 FONT = "system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
@@ -525,9 +525,10 @@ def history_chart(h: dict, theme: dict) -> str:
     body.append(label(lx, py(last["followed"]) + 32, "PM's lines", theme["ink2"], size=11))
     height = bottom + 34
     description = ("Vol I numbered assertions proved, and proved along PM's lines, at each release: "
-                   + "; ".join(f"{pt['date']}: " + (f"{num(pt['vol1']['proved'])} proved, "
-                                                    f"{num(pt['vol1']['followed'])} along PM's lines"
-                                                    if pt["measured"] else "not measurable")
+                   + "; ".join((f"{pt['version']} ({pt['date']})" if pt["version"] else pt["date"]) + ": "
+                               + (f"{num(pt['vol1']['proved'])} proved, "
+                                  f"{num(pt['vol1']['followed'])} along PM's lines"
+                                  if pt["measured"] else "not measurable")
                                for pt in points) + ".")
     return document("Vol I over time", description, height, body, theme)
 

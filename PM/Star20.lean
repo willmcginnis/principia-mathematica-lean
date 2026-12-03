@@ -1086,4 +1086,29 @@ theorem check_star13_101_typical_ambiguity [Reducibility S] (x y : V .ind) (φ �
     QThm S (imp (ident x y) (imp (ψ x) (ψ y))) ∧ QThm S (imp (ident φ θ) (imp (χ φ) (χ θ))) :=
   ⟨q13_101 ψ x y, q13_101 χ φ θ⟩
 
+/-! ## A class does not fix the function: a counter-model PM gives in words -/
+
+/-- PM Vol. I, Introduction, Chapter III, p. 87: "In regard to classes, the relevance of their
+    incompleteness is somewhat different. It may be illustrated by the fact that we may have
+    `ẑ(φz) = ψ!ẑ . ẑ(φz) = χ!ẑ` without having `ψ!ẑ = χ!ẑ`." and, on the same page, "we shall not
+    necessarily have ψ!ẑ = χ!ẑ under these circumstances, for two functions may well be formally
+    equivalent without being identical". ẑ(φz) = ψ!ẑ is read by ✱20·01 with the context θ!ẑ = ψ!ẑ, and
+    ψ!ẑ = χ!ẑ is ✱13·01 between predicative functions of individuals.
+    `ẑ(φz) = ψ!ẑ . ẑ(φz) = χ!ẑ . ⊃ . ψ!ẑ = χ!ẑ` is not a theorem of ✱10's method with ✱13·01 and ✱20·01
+    as macros, in any system `S` (with or without ✱12·1, ✱12·11 and comprehension, in every style), as
+    a schema uniform in the variable family and the displayed arguments. It is false in `tagModel`, a
+    structure in which formally equivalent functions need not be identical (PM/Models/Finite.lean):
+    with φ true of the one individual, ψ and χ have the same table, true, and different tags, so each
+    is formally equivalent to φ, and a predicative function of functions true of ψ and false of χ makes
+    ψ!ẑ = χ!ẑ false. In `twoModel` and the collapse model, where formally equivalent functions are
+    identical, the formula is true; a structure that does not identify them is needed to refute it. -/
+theorem not_qthm_cls_ident_fn {S : (V : Ty → Type) → Sys V} :
+    ¬ ∀ (V : Ty → Type) (φ : V .ind → QF V) (ψ χ : V (Ty.pred1 .ind)),
+      QThm (S V) (imp (QF.and (cls φ fun θ => ident θ ψ) (cls φ fun θ => ident θ χ)) (ident ψ χ)) :=
+  fun h => not_qthm_of_countermodel tagModel
+    (p := imp (QF.and (cls (fun x => .atom "φ" [x]) fun θ => ident θ ((true, false) : Bool × Bool))
+        (cls (fun x => .atom "φ" [x]) fun θ => ident θ ((true, true) : Bool × Bool)))
+      (ident (V := tagModel.den) (a := Ty.pred1 .ind) ((true, false) : Bool × Bool) ((true, true) : Bool × Bool)))
+    rfl (h tagModel.den (fun x => .atom "φ" [x]) ((true, false) : Bool × Bool) ((true, true) : Bool × Bool))
+
 end PM
