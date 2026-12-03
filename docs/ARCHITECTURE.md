@@ -127,12 +127,13 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
     witness (`realPhi_every_system`).
   - `p171_lowestOrder_predicative` derives p. 171 (1)'s existential in the lowest-order predicative system
     by the direct application; whether it is derivable in the matrix-style predicative fragment is not
-    proved either way (test F4).
+    proved either way (the Cohen model validates the systems without ✱12·1 of all four styles alike).
 - *Styles agree under reducibility.* `styles_equiv` (`PM/StylesEquiv.lean`): with ✱12·1 and ✱12·11, any
   two styles derive exactly the same theorems, with or without comprehension. It is a kernel-checked
   induction over derivations, uses no axioms, and uses ✱12·1/✱12·11 (it takes `[Reducibility S]`; RedCheck
   shows it reaches the rule). Without reducibility the matrix style admits less; that it then proves
-  strictly less is not proved here (it needs a model that sees orders).
+  strictly less is not proved here (it needs a model that validates comprehension in one style and not in
+  another).
 - *Partial application and p. 56's second clause* (`PM/Pred/Curry.lean`).
   - `curry_order`: the order of a body as a function of two arguments is the larger of the first
     argument's lowest order and the order of the partial application with that argument fixed. So φ!x is of
@@ -150,9 +151,11 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   plus comprehension gives the formula form without `red1`.
 - `PM/Star13.lean`: identity. ✱13·01–✱13·03 are macros. All 25 numbered propositions ✱13·1–✱13·3 are
   proved. ✱13·101 follows PM's proof through ✱12·1; without ✱12·1 (and comprehension) it is not a
-  theorem for a second-order function, in `ordStruct` (p. 177, B11). ✱13·3 (p. 180) is about
-  significance; its proof's two uses of ✱10·221 identify the types of two variables, which here is the
-  Lean typing (x and a have one type).
+  theorem for a second-order function of individuals, as a schema uniform in the variable family and the
+  displayed arguments, shown in `ordStruct` (p. 177, B11), and with comprehension, in each of the four
+  styles, it is one at every variable family whose individuals have decidable equality, by an exotic term
+  that matches no finite formula of PM (`PM/Exotic.lean`). ✱13·3 (p. 180) is about significance; its proof's two uses of
+  ✱10·221 identify the types of two variables, which here is the Lean typing (x and a have one type).
 - `PM/Star14.lean`: descriptions. ✱14·01–✱14·04 are macros that take the descriptions' scopes explicitly.
   - PM's conventions are applied when a statement is written: an unmarked description has the smallest
     scope, and of two descriptions the one written first has the larger (p. 182).
@@ -254,6 +257,11 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
 - `PM/Trap.lean`: two degenerate variable families at which every formula is a theorem
   ([SEMANTICS.md](SEMANTICS.md)), with ✱12·1, and at the one-element family also with comprehension alone
   (`trap_unit_compr`).
+- `PM/Exotic.lean`: ✱13·101's steps with its line (1) as a hypothesis (`ident_imp_of_rep`), and, with
+  comprehension and without ✱12·1, in each of the four styles, ✱13·101 for every function at a variable
+  family whose variables of x's type have decidable equality, by comprehension at a formula with a hole
+  that compares variables (`nident_of_ne_compr`, `ident_imp_predicative_dec`): a fact about the encoding,
+  not about PM's system ([SEMANTICS.md](SEMANTICS.md)).
 
 ## Models
 
@@ -267,6 +275,14 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   and ✱12·1 (`qsound_base`). `consistent`, `consistent_all`, the eight counter-models and the
   countervaluation of PM p. 10 are proved without axioms, here or in the files of the chapters they
   concern.
+- `PM/Models/OwnVariables.lean`: in each of the four styles, a `QStruct` in which the system with
+  comprehension and without ✱12·1 is sound at its own variables is a model of every system of that style
+  (`qsound_of_predicativeSound`); `ordStruct` is not one (`not_predicativeSound_ordStruct`).
+- `PM/Models/Cohen.lean`: a model whose truth values are the regular sets of Cohen's forcing conditions,
+  sound for the systems without ✱12·1, with or without comprehension, in each of the four styles
+  (`Cohen.sound`); ✱12·1 for a second-order function variable of individuals is not a theorem of them,
+  as a schema uniform in the variable family and the function (`not_qthm_12_1_nonpred_without_red`). No
+  axioms.
 
 ## Checks, scripts and data
 

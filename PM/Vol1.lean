@@ -23,9 +23,13 @@ import PM.Pred.Styles
 import PM.Pred.Curry
 import PM.StylesEquiv
 import PM.Systems
--- semantics: the general (classical collapse) model and the finite coded model
+-- semantics: the general (classical collapse) model, the finite coded model, what comprehension forces
+-- at a structure's own variables, and the Cohen model of the systems without ✱12·1 and ✱12·11 in each of
+-- the four styles
 import PM.Models.Collapse
 import PM.Models.Finite
+import PM.Models.OwnVariables
+import PM.Models.Cohen
 -- ✱12–✱25
 import PM.Star12
 import PM.Star13
@@ -36,9 +40,10 @@ import PM.Star22
 import PM.Star23
 import PM.Star24
 import PM.Star25
--- order checker, golden tests, degenerate families
+-- order checker, golden tests, degenerate families, exotic terms in the predicative fragment
 import PM.Orders
 import PM.Trap
+import PM.Exotic
 
 /-!
   Entry file for Volume I of Principia Mathematica (1910): ✱1–✱97, as far as built (✱1–✱5, ✱9–✱14,

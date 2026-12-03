@@ -22,7 +22,9 @@ import PM.Models.Collapse
   which direct applications of comprehension are accepted (its side condition, a syntactic fact), so
   they can differ only in systems with comprehension, and (`styles_equiv`, PM/StylesEquiv.lean) they
   derive the same theorems once reducibility is present. Without reducibility, no proposition is proved
-  here to be derivable in one style and not in another (that needs a model that sees orders, test F4).
+  here to be derivable in one style and not in another (that needs a model that validates comprehension
+  in one style and not in another, test S2; the Cohen model validates the systems without ✱12·1 of all
+  four alike).
   The golden tests below show where the side condition differs; `realPhi_every_system` shows that a
   refused application need not mean a non-derivable proposition.
 -/
@@ -183,7 +185,8 @@ abbrev p171 {V : Ty → Type} : QF V :=
 /-- Lowest-order style, comprehension only (no ✱12·1): `p171` by the direct comprehension application,
     which the lowest-order styles accept (`p171_compr_lowestOrder`) and the matrix styles refuse
     (`p171_compr_matrix`). Whether `p171` is derivable at all in the matrix-style predicative fragment,
-    by some other route, is NOT proved either way: it needs a model that sees orders (test F4). -/
+    by some other route, is NOT proved either way: the Cohen model validates the systems without ✱12·1
+    of all four styles alike, so it cannot tell them apart (test S2). -/
 theorem p171_lowestOrder_predicative {V : Ty → Type} :
     QThm (V := V) (Sys.predicative (Style.of .lowestOrder .ownOrder)) p171 :=
   comprehension1 _ (p171_compr_lowestOrder .ownOrder)

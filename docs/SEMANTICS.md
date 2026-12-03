@@ -13,21 +13,40 @@ What the soundness and consistency theorems show, and what they do not. These li
   reducibility the collapse model is a model of the 1910 system.
 - `consistent` is proved in the finite model. So it shows that `QThm`, with ✱12·1, ✱12·11 and comprehension,
   does not prove everything, relative to Lean's type theory with no axioms.
-- Neither model can see orders: a wrong order condition would still be "sound". So the order discipline is
-  checked only syntactically (`PM/Orders.lean`), and nothing here proves that comprehension without ✱12·1 is
-  weaker (test F4 in [TYPES_DESIGN.md](TYPES_DESIGN.md)).
+- Neither model can see orders: a wrong order condition would still be "sound". So in the full system the
+  order discipline is checked only syntactically (`PM/Orders.lean`). In each of the four styles, that the
+  system with comprehension and without ✱12·1 is weaker than the full system is shown for one schema, in the
+  Cohen model below (test F4 in [TYPES_DESIGN.md](TYPES_DESIGN.md)).
 - `ordStruct` (`PM/Models/Finite.lean`) sees orders: its predicative functions of individuals are the
   constants, its second-order functions all four Boolean functions. It is a `QStruct`, a structure without
   abstraction. `qsound_base` proves every system with comprehension and reducibility both disabled sound in
   every `QStruct`: a sufficient condition, not a necessary one (every `QModel` gives a `QStruct` by forgetting
   its abstraction, and a style that admits nothing makes comprehension vacuous). For each of the four styles
   in `PM/Pred/`, `ordStruct` validates exactly the base system, with comprehension and reducibility both
-  disabled. In the base system ✱13·101 fails for a second-order function ([PM_CLAIMS.md](PM_CLAIMS.md), B11),
-  so `ordStruct` validates no system with reducibility. For comprehension the reason is an argument, not a
-  Lean theorem: for each of the four project styles, comprehension at a structure's own variables requires a
-  predicative representative of every Boolean function of individuals, since a formula with a hole that
-  tells two individuals apart, each of whose values is a letter or its negation, is admitted at a
-  predicative type (exotic terms, below).
+  disabled. ✱13·101 is false in it for a second-order function ([PM_CLAIMS.md](PM_CLAIMS.md), B11), so
+  `ordStruct` validates no system with reducibility, and, in each of the four styles, no system with
+  comprehension (`not_predicativeSound_ordStruct`, below).
+- `PM/Models/OwnVariables.lean`: in each of the four styles, a `QStruct` in which the system with
+  comprehension and without ✱12·1 is sound at its own variables is one in which every system of that style is
+  sound, the full system included (`qsound_of_predicativeSound`). The reason is a formula with a hole whose
+  value is p ∨ ∼p where a given Boolean function is true and its negation where it is false, an exotic term
+  (below) unless that function is constant: it is admitted at every type of functions, so soundness of
+  comprehension gives the double negation of the existence of a predicative representative
+  (`represented_of_predicativeSound`). So a structure whose predicative functions of individuals omit a
+  Boolean function of individuals is not a model of the system with comprehension
+  (`not_predicativeSound_of_omits`), and no two-valued structure at its own variables separates that system
+  from the full system.
+- The Cohen model (`PM/Models/Cohen.lean`) has more than two truth values: the regular sets of Cohen's
+  forcing conditions (finite lists of Booleans), with the connectives and quantifier of forcing, every law
+  the proof uses proved without an axiom. Its individuals are the natural numbers; a function of order 1
+  takes truth values that do not depend on the condition, every other function any truth value. Every
+  formula that passes the order check at order 1 has such a value, whatever Lean function it is built from,
+  so the systems without ✱12·1, with or without comprehension, are sound in it in each of the four styles
+  (`Cohen.sound`). ✱12·1 is false there for the generic second-order function of individuals (n ↦ "the
+  n-th entry is true"). So ✱12·1 for a second-order function variable of individuals is not a theorem of
+  those systems, as a schema uniform in the variable family and the function
+  (`not_qthm_12_1_nonpred_without_red`). Its individuals are infinitely many because the proof uses, for
+  each condition, an entry that the condition has not decided.
 - The collapse model and `twoModel` are extensional, so they validate sentences that are true only
   extensionally. This does not affect soundness, but such a counter-model can never refute a sentence that is
   false only intensionally. `tagModel` is not extensional: two functions with the same truth table and
@@ -51,7 +70,15 @@ What the soundness and consistency theorems show, and what they do not. These li
 
 - `QF V` uses functions `V τ → QF V` for φx̂ (higher-order abstract syntax). Lean allows such functions to
   inspect their argument, so `QF V` also contains "exotic" terms that correspond to no finite formula of PM.
-- `qsound` holds for all of them in every model, so nothing false becomes provable.
+- `qsound` covers them in every `QModel` at the model's own variables, so nothing false there becomes
+  provable.
+- The following derivation uses an exotic term that compares its argument with x. With comprehension and
+  without ✱12·1, in each of the four styles, at a variable family whose variables of x's type have
+  decidable equality, comprehension at that formula refutes x = y for every other variable y, and so ✱13·101
+  holds for every function (`nident_of_ne_compr`, `ident_imp_predicative_dec`, `PM/Exotic.lean`). PM's
+  remark that without ✱12·1 two terms "might agree in respect of all predicative functions" (p. 177) is
+  therefore not borne out in the encoding with comprehension at such a family, for a reason that is about
+  the encoding, not about PM.
 - But there is no adequacy theorem: no translation shows that `QF`/`QThm` correspond exactly to PM's finite
   formulas and derivations. The theorems are stated for arbitrary φ, so they also hold for these terms.
 
@@ -63,7 +90,9 @@ What the soundness and consistency theorems show, and what they do not. These li
   `ClauseSearch.lean` finds no disagreement on 2,784,780 cases). This does not independently show that the
   encoding captures PM's "assignment of values", nor extend to arbitrary variable families.
 - `p171_lowestOrder_predicative` derives p. 171 (1)'s existential in the lowest-order predicative system.
-  Whether it is derivable in the matrix-style predicative fragment is not proved either way (test F4).
+  Whether it is derivable in the matrix-style predicative fragment is not proved either way: the Cohen
+  model validates the systems without ✱12·1 of all four styles alike, so it cannot tell them apart (test
+  S2 in [TYPES_DESIGN.md](TYPES_DESIGN.md)).
 
 ## Not formalized
 

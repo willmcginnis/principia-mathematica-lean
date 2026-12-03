@@ -6,9 +6,12 @@ import PM.Pred.RealOwnOrder
   The collapse model cannot see orders (`qsound` never uses `Lvl`), so the order discipline is tested
   here, syntactically. A formula is checked at the one-element variable family `U` (every type has the
   single variable `()`), where `Lvl` is decidable: `QF.order p` is the least n with `Lvl p n`
-  (`lvl_iff_order`). This is exact for formulas written uniformly in the variable family, which every
-  formula of this project is; it is a checking device only. (`QThm` at `U` itself is degenerate:
-  PM/Trap.lean.)
+  (`lvl_iff_order`). This checks the order at `U` only, and no theorem transfers it to another variable
+  family (docs/SEMANTICS.md); it is a checking device only. At `U` a formula with a hole has one value,
+  and one that inspects its argument can have others elsewhere: the exotic term of PM/Exotic.lean,
+  `boolFormula` of z ↦ (z = x), is p ∨ ∼p at x and its negation at every other variable. Its admission
+  by each of the four styles is proved directly, at every variable family (`adm1_boolFormula`). (`QThm`
+  at `U` itself is degenerate: PM/Trap.lean.)
 
   The order of the *function* x̂ ↦ ψx with an argument of type `a` is `fnOrder a ψ`: one above the order
   of the argument, or the order of ψx, whichever is larger (Introduction p. 56: "If the highest order of

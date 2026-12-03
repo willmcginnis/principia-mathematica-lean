@@ -279,8 +279,13 @@ theorem q13_3 [Reducibility S] {τ : Ty} (φ : V τ → QF V) (a x : V τ) :
     the displayed arguments. In `ordStruct` (PM/Models/Finite.lean), a structure that sees orders,
     the predicative functions of individuals are the two constants, so the two individuals agree in
     respect of all of them and x = y (✱13·01) is true of them; g, true of one and false of the
-    other, is a second-order function, not predicative. For a system with comprehension and without
-    ✱12·1 (the predicative fragment) this is not shown (PM/Models/Finite.lean, `QStruct`). -/
+    other, is a second-order function, not predicative. With comprehension and without ✱12·1 (the
+    predicative fragment), in each of the four styles, the same formula is a theorem at every variable
+    family whose individuals have decidable equality, by comprehension at a formula that compares
+    variables, an exotic term that matches no finite formula of PM: a fact about the encoding, not about
+    PM (`ident_imp_predicative_dec`, PM/Exotic.lean). ✱12·1 itself is not a theorem there for a
+    second-order function variable of individuals, as a schema uniform in the variable family and the
+    function (`not_qthm_12_1_nonpred_without_red`, PM/Models/Cohen.lean). -/
 theorem not_qthm_ident_nonpred_without_red {S : (V : Ty → Type) → Sys V}
     (hc : ∀ V, (S V).compr = false) (hr : ∀ V, (S V).red = false) :
     ¬ ∀ (V : Ty → Type) (x y : V .ind) (g : V (.fn1 .ind 1)),

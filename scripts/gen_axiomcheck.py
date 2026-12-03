@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Generate AxiomCheck.lean: `#print axioms` for every public theorem of every file under PM/ (✱1–✱5,
 `complete`, ✱9–✱22, ✱24, ✱25, ✱9's own foundation in PM/Found9, the rule and style modules, the models, the order
-checker and the degenerate-family examples), and for the definitions of the models. Run
-`lake env lean AxiomCheck.lean`; every line should say "does not depend on any axioms", except the
-declarations listed in tests/expected_axiom_users.txt (docs/VERIFICATION.md says why).
+checker and the degenerate-family examples), and for the public `def` and `abbrev` declarations written in the
+source whose full names contain "model", ignoring case (not every definition of a model: AllAxioms.lean covers
+every declaration). Run `lake env lean AxiomCheck.lean`; every line should say "does not depend on any axioms",
+except the declarations listed in tests/expected_axiom_users.txt (docs/VERIFICATION.md says why).
 
 Files are found by globbing PM/**/*.lean, so a new file is covered without editing this script;
 tests/test_axiomcheck_coverage.py checks that AxiomCheck.lean is what this script generates."""

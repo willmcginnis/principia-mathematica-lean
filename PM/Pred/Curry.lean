@@ -28,8 +28,8 @@ import PM.Pred.Matrix
   encoding captures PM's "assignment of values", nor does it extend to arbitrary variable families. So
   the clause is not added as a style, since within this encoding it would admit the same functions.
 
-  Orders are computed at the one-element family `U`, as in PM/Orders.lean (exact for formulas written
-  uniformly in the variable family).
+  Orders are computed at the one-element family `U`, as in PM/Orders.lean; no theorem transfers them to
+  another variable family (docs/SEMANTICS.md).
 -/
 namespace PM
 

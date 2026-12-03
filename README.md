@@ -110,14 +110,19 @@ The limits matter as much
   the embedding matches PM's formulas and derivations exactly.
 - **Consistency is stated at a model's variables.** At some degenerate
   variable families every formula is derivable (`PM/Trap.lean`).
-- **The models of the full system forget orders.** One structure,
-  `ordStruct`, sees orders. For each of the four styles in `PM/Pred/`,
-  `ordStruct` validates exactly the base system, with comprehension and
-  reducibility both disabled (for comprehension by an argument, not a Lean
-  theorem); in the base system ✱13·101 is not a theorem for a second-order
-  function. With comprehension the order discipline is checked only
-  syntactically, so it is not proved that comprehension without ✱12·1 is
-  weaker.
+- **The models of the full system forget orders.** Two models see orders.
+  For each of the four styles in `PM/Pred/`, the structure `ordStruct`
+  validates exactly the base system, with comprehension and reducibility
+  both disabled; in the base system ✱13·101 is not a theorem for a
+  second-order function, as a schema uniform in the variable family and
+  the displayed arguments. In each of those styles, a structure with two
+  truth values that validates comprehension without ✱12·1 at its own
+  variables validates ✱12·1. The Cohen model, whose truth values are the
+  regular sets of forcing conditions, validates the systems without ✱12·1,
+  with or without comprehension, in each of the four styles, and shows
+  that ✱12·1 for a second-order function variable of individuals is not a
+  theorem of them, as a schema uniform in the variable family and the
+  function. Whether the styles differ without ✱12·1 is not proved.
 
 ## Roadmap
 
@@ -141,7 +146,7 @@ out, as CI does.
 
 ```
 lake build                      # builds and checks every file
-lake env lean AxiomCheck.lean   # which theorems and models use an axiom
+lake env lean AxiomCheck.lean   # which theorems, and some model definitions, use an axiom
 lake env lean AllAxioms.lean    # every declaration; lists those that use one
 lake env lean RedCheck.lean     # which rules each theorem uses, vs its signature
 lake env lean StyleCheck.lean   # every PM proposition, every style and system

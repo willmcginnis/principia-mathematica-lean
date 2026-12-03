@@ -225,10 +225,12 @@ theorem not_thm_syll_regrouped :
   of individuals are the two constant functions, and its second-order functions of individuals are all
   four Boolean functions: it sees orders.
 
-  For each of the four project styles, comprehension at a structure's own variables requires a predicative
-  representative of every Boolean function of individuals (an argument, not a theorem here): a formula with
-  a hole may be a Lean function that tells individuals apart, each of whose values is a letter or its
-  negation (docs/SEMANTICS.md, exotic terms), and each of the four styles admits it at a predicative type. -/
+  For each of the four project styles, a `QStruct` in which no predicative function of individuals has the
+  truth table of some Boolean function of individuals is not a model of the system with comprehension and
+  without ✱12·1 at its own variables (`not_predicativeSound_of_omits`, PM/Models/OwnVariables.lean, which
+  also shows that `ordStruct` is one such structure): a formula with a hole may be a Lean function that
+  tells individuals apart, each of whose values is p ∨ ∼p or its negation (docs/SEMANTICS.md, exotic
+  terms), and each of the four styles admits it at a predicative type. -/
 
 -- No injectivity lemmas are generated for `QStruct`: none is used, and Lean's would use `propext`.
 set_option genInjectivity false in

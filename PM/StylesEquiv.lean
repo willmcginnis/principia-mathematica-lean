@@ -15,8 +15,10 @@ import PM.Pred.Styles
 
   Without reducibility the matrix style admits less (`QThm.matrix_to_lowestOrder`, and the golden tests
   of PM/Pred/Styles.lean). That it then derives strictly fewer theorems (e.g. that `p171` is not a
-  theorem of the matrix-style predicative fragment) is NOT proved here: it needs a model that sees
-  orders (test F4 of docs/TYPES_DESIGN.md), which the collapse and finite models do not. Skipped.
+  theorem of the matrix-style predicative fragment) is NOT proved here: it needs a model that validates
+  comprehension in one style and not in another (test S2 of docs/TYPES_DESIGN.md). The collapse and
+  finite models forget orders; `ordStruct` and the Cohen model (PM/Models/Cohen.lean) see them but treat
+  the four styles alike. Skipped.
 -/
 namespace PM
 open QF

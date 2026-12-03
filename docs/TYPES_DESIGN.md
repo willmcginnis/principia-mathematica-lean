@@ -10,10 +10,12 @@ the formulas taken from its LaTeX source. The scan images themselves were not co
 
 Code: `PM/Quant.lean` (types, syntax, styles and systems, rules, structures, soundness), `PM/Rules/`
 (the opt-in rules), `PM/Pred/` (the styles of predicativity, currying and p. 56's second clause),
-`PM/Systems.lean`, `PM/StylesEquiv.lean`, `PM/Models/` (the collapse model and the finite coded model),
+`PM/Systems.lean`, `PM/StylesEquiv.lean`, `PM/Models/` (the collapse model, the finite coded model, what
+comprehension forces at a structure's own variables, and the Cohen model),
 `PM/Star12.lean`, `PM/Star13.lean`, `PM/Star14.lean`, `PM/Star20.lean`, `PM/Star21.lean`,
 `PM/Star22.lean`, `PM/Star23.lean`, `PM/Star24.lean`, `PM/Star25.lean`,
 `PM/Orders.lean` (order checker and golden tests), `PM/Trap.lean` (degenerate variable families),
+`PM/Exotic.lean` (✱13·101 by an exotic term, a fact about the encoding),
 `PM/Vol1.lean` (entry file); checks `RedCheck.lean`, `StyleCheck.lean`, `ClauseSearch.lean`,
 `AxiomCheck.lean`, `AllAxioms.lean`.
 
@@ -113,7 +115,8 @@ to say that values of matrices cannot form a quantified range; the types `pred1 
   `p171_compr_matrix`), not derivability. `p171_lowestOrder_predicative` derives p. 171 (1)'s
   existential by the direct comprehension application, which only the lowest-order styles accept;
   `p171_reducibility` derives it in every style by ✱12·1. Whether it is derivable at all in the
-  matrix-style predicative fragment, by another route, is not proved either way (test F4).
+  matrix-style predicative fragment, by another route, is not proved either way (test S2; the Cohen
+  model validates the systems without ✱12·1 of all four styles alike, §6).
 - **With reducibility the styles derive exactly the same theorems: `styles_equiv`** (PM/StylesEquiv.lean;
   the maintainer's item (i)). For either setting of comprehension `c` and any two styles,
   `QThm ⟨c, true, Style.of P R⟩ p ↔ QThm ⟨c, true, Style.of P' R'⟩ p`. The proof is an induction over
@@ -125,9 +128,10 @@ to say that values of matrices cannot form a quantified range; the types `pred1 
   `Reducibility.red` (and `restyle` cites `QThm.red1` directly). This replaces the earlier unproved
   remark "same theorems either way" (after an external review) with a proof, for the system as built.
 - Without reducibility, whether the matrix style is strictly weaker (`p171` not derivable at all in
-  the matrix-style predicative fragment) is not proved: it needs a model that sees orders (test F4).
-  Skipped: neither the collapse model nor the finite model sees orders, and an order-aware model of the
-  whole hierarchy (restricted ranges at every type, closed under comprehension) is not cheap. Only the
+  the matrix-style predicative fragment) is not proved: it needs a model that validates comprehension
+  in one style and not in another (test S2). Skipped: the collapse model and the finite model forget
+  orders, and the two models that see them do not separate the styles (`ordStruct` validates the base
+  system in all four, the Cohen model the systems without ✱12·1 in all four; §6). Only the
   syntactic half is proved: the matrix style admits less (`QThm.matrix_to_lowestOrder`, golden tests).
 - "Both must pass": every PM theorem of ✱10's method (✱9–✱25 so far, and the lifted copies of ✱2–✱5) is
   stated for an arbitrary system, so for both styles; `StyleCheck.lean` instantiates each of these 770 PM
@@ -394,7 +398,11 @@ evaluates in `ordStruct` by `qsound_base`; and
 the countervaluation of p. 10, a ✱1–✱5 formula evaluated in `twoModel` through `liftThm`.
 
 The model is a consistency proof relative to Lean's type theory with no axioms. It forgets orders like
-the collapse model, so it cannot show that comprehension without ✱12·1 is weaker (F4).
+the collapse model, so it cannot show that comprehension without ✱12·1 is weaker (F4). In none of the
+four styles can a two-valued structure at its own variables (`qsound_of_predicativeSound`); the Cohen
+model, whose truth values are the regular sets of forcing conditions, does, in each of them, for ✱12·1 at
+a second-order function variable of individuals, as a schema uniform in the variable family and the
+function (`not_qthm_12_1_nonpred_without_red`; [SEMANTICS.md](SEMANTICS.md)).
 
 ### 12. Degenerate variable families (Trap 1)
 
@@ -500,7 +508,7 @@ The theorems derived, StyleCheck's table and RedCheck's report are unchanged.
 
 ## 2. What was built
 
-File lengths are for release 2.1.0.
+File lengths are for release 2.2.0.
 
 | File | Lines | Contents |
 |---|---|---|
@@ -509,12 +517,14 @@ File lengths are for release 2.1.0.
 | `PM/Systems.lean` | 33 | `Sys.full`, `Sys.reducibility`, `Sys.predicative`, `Sys.base` and their instances |
 | `PM/Pred/RealOwnOrder.lean`, `PM/Pred/RealAsArgument.lean` | 29, 72 | `Lvl` (p. 55), `LvlArg` (p. 54) with its decision procedure at `U` |
 | `PM/Pred/Matrix.lean`, `PM/Pred/LowestOrder.lean` | 40, 26 | `IsMatrix`, `Style.matrix` (p. 172, primary); `Style.lowestOrder` (p. 56) |
-| `PM/Pred/Styles.lean` | 211 | `PredReading`, `RealReading`, `Style.of` (four styles); `QThm.matrix_to_lowestOrder`; golden tests where the styles differ; `p171_…`, `realPhi_…`; `consistent_of_style`, `consistent_collapse_of_style` |
-| `PM/StylesEquiv.lean` | 116 | `qex_chain`, `restyle`, `admitsPredApp_of`, `styles_equiv`, `styles_equiv_full`, `styles_equiv_real` |
+| `PM/Pred/Styles.lean` | 214 | `PredReading`, `RealReading`, `Style.of` (four styles); `QThm.matrix_to_lowestOrder`; golden tests where the styles differ; `p171_…`, `realPhi_…`; `consistent_of_style`, `consistent_collapse_of_style` |
+| `PM/StylesEquiv.lean` | 118 | `qex_chain`, `restyle`, `admitsPredApp_of`, `styles_equiv`, `styles_equiv_full`, `styles_equiv_real` |
 | `PM/Pred/Curry.lean` | 163 | `fnOrder2`, `curry_order`, `phi_x_two_views`; `second_clause_iff_lowestOrder`, `second_clause_matrix_iff`, `anyLe_iff_le_maxL` |
-| `PM/Models/Collapse.lean`, `PM/Models/Finite.lean` | 54, 332 | `Ty.den`, `QModel.collapse`, `classicalAll`, `QModel.classical`, `consistent_collapse`; shapes `Sh`, `finModel`, `twoModel`, `emptyModel`, `consistent`, `consistent_all`, four counter-models; the countervaluation of p. 10 (`not_thm_syll_regrouped`); `Ty.shTag`, `tagFinModel`, `tagModel` (function values with a tag); `QStruct`, `QF.evalS`, `qsound_base`, `not_qthm_of_struct`, `Ty.shOrd`, `ordStruct` (a structure that sees orders, for the systems without comprehension and ✱12·1) |
+| `PM/Models/Collapse.lean`, `PM/Models/Finite.lean` | 54, 334 | `Ty.den`, `QModel.collapse`, `classicalAll`, `QModel.classical`, `consistent_collapse`; shapes `Sh`, `finModel`, `twoModel`, `emptyModel`, `consistent`, `consistent_all`, four counter-models; the countervaluation of p. 10 (`not_thm_syll_regrouped`); `Ty.shTag`, `tagFinModel`, `tagModel` (function values with a tag); `QStruct`, `QF.evalS`, `qsound_base`, `not_qthm_of_struct`, `Ty.shOrd`, `ordStruct` (a structure that sees orders, for the systems without comprehension and ✱12·1) |
+| `PM/Models/OwnVariables.lean` | 273 | `QF.verum`, `boolFormula`, `boolFormula2`, `adm1_boolFormula`, `adm2_boolFormula`; `predicativeSound`, `represented_of_predicativeSound`, `represented2_of_predicativeSound`, `evalS_red1_of_predicativeSound`, `evalS_red2_of_predicativeSound`, `qsound_struct`, `qsound_of_predicativeSound`; `not_predicativeSound_of_omits`, `not_predicativeSound_ordStruct` |
+| `PM/Models/Cohen.lean` | 388 | conditions (`Cohen.Ext`), truth values (`Cohen.TV`: forcing's negation, conjunction, disjunction, quantifier), crisp values (`CTV`, `Val`), the structure (`Cohen.den`, `Cohen.eval`), `crisp_of_lvl`, `Cohen.sound`; the generic function (`Cohen.bit`, `Cohen.gen`, `Cohen.generic`), `Cohen.not_valid_red1_generic`; `LvlArg.toLvl`, `adm1_lvl`, `adm2_lvl`; `not_qthm_12_1_nonpred_without_red` |
 | `PM/Star12.lean` | 80 | ✱12·1, ✱12·11 with PM's macros; variable-shape corollaries; `q12_1_of_var` |
-| `PM/Star13.lean` | 291 | ✱13·01–✱13·03 (macros); all 25 numbered propositions ✱13·1–✱13·3; in `Sys.base`, ✱13·101 fails for a second-order function of individuals (`not_qthm_ident_nonpred_without_red`, B11) |
+| `PM/Star13.lean` | 296 | ✱13·01–✱13·03 (macros); all 25 numbered propositions ✱13·1–✱13·3; in `Sys.base`, ✱13·101 is not a theorem for a second-order function of individuals, as a schema uniform in the variable family and the displayed arguments (`not_qthm_ident_nonpred_without_red`, B11) |
 | `PM/Star14.lean` | 992 | ✱14·01–✱14·04 (macros); the 47 numbered propositions ✱14·1–✱14·34, ✱14·3 as a schema (`q14_3`, with `TruthFn`, `qtfnCongr`); two counter-models, for scope and for ✱14·17 with ⊃_ψ (p. 188) |
 | `PM/Star20.lean` | 1114 | ✱20·01, ✱20·02, ✱20·03, ✱20·04–✱20·081 (macros), class identity, Greek letters, classes of classes (`Cls`, `clsCls`, `memCls`, `clsApp`; [CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md)); 53 of the 55 numbered propositions ✱20·1–✱20·81 (all but ✱20·631, ✱20·632 on significance); class analogues of ✱10·1, ✱10·24, and of ✱20·3 for classes of classes (`qcls20_3`); the class expressions PM forms (`ClsExpr`) and their extensionality (`clsExpr_ext`, p. 200); typical-ambiguity checks; a counter-model for p. 87 (`not_qthm_cls_ident_fn`) |
 | `PM/Star21.lean` | 903 | ✱21·01, ✱21·02, ✱21·03, ✱21·07–✱21·083 (macros), identity of relations, relations of relations and classes of relations; 46 of the 48 numbered propositions ✱21·1–✱21·71 (all but ✱21·631, ✱21·632); two-variable forms of ✱10·32, ✱10·321, ✱10·43; `qelim1_2`, `qelim2` (✱21·701–✱21·705); `qrelCls20_3`; `RelExpr`, `relExpr_ext` (p. 213) |
@@ -522,8 +532,9 @@ File lengths are for release 2.1.0.
 | `PM/Star23.lean` | 857 | ✱23·01–✱23·05, ✱23·53, ✱23·71 (macros, with the notation ⪽, ∩̇, ⊍, ∸); all 72 numbered propositions ✱23·1–✱23·95, each proved as the analogous ✱22 proposition; ✱21·18 for an extensional expression (`qrel21_18`); `relExt_neg`, `relExt_compl`; `RelExpr.relSubset_left`, `RelExpr.relSubset_right` |
 | `PM/Star24.lean` | 1128 | ✱24·01–✱24·03 (macros, with the notation 𝐕, Λ); all 70 numbered propositions ✱24·1–✱24·63; chains of identities of classes (`≐`, joined by ✱20·22); ✱20·18 for an expression whose value is a class (`qclsEqCongr`); ✱20·53 for an extensional expression (`qcls20_53`); ✱22·68 with the common factor second (`qclsDistribRight`) |
 | `PM/Star25.lean` | 1226 | ✱25·01–✱25·03 (macros, with the notation 𝐕̇, Λ̇); all 70 numbered propositions ✱25·1–✱25·63, each proved as the analogous ✱24 proposition; chains of identities of relations (`≑`, joined by ✱21·22); ✱21·18 for an expression whose value is a relation (`qrelEqCongr`, `RelExpr.relOf`, `rel_expr`); ✱21·53 for an extensional expression (`qrel21_53`); ✱23·68 with the common factor second (`qrelDistribRight`) |
-| `PM/Orders.lean` | 166 | decidable order checker; order tests |
+| `PM/Orders.lean` | 169 | decidable order checker; order tests |
 | `PM/Trap.lean` | 94 | `trap_empty`, `trap_unit`, `trap_unit_compr`, `trap_unit_compr_of` |
+| `PM/Exotic.lean` | 107 | `ident_imp_of_rep` (✱13·101's steps with line (1) a hypothesis), `nident_of_ne_compr`, `ident_imp_predicative_dec` (✱13·101 with comprehension and without ✱12·1, in each of the four styles, at a family whose variables of x's type have decidable equality, by an exotic term: a fact about the encoding, not about PM) |
 | `RedCheck.lean`, `StyleCheck.lean`, `ClauseSearch.lean` | 122, 76, 47 | rule use vs signatures; every PM proposition under every style and system; the p. 56 search |
 
 ✱13·3 (p. 180) concerns significance, and its proof turns on ✱10·221 (identifying the types of two
@@ -562,10 +573,10 @@ itself. The per-proposition ledgers are `data/star12_ledger.json`, `star13_ledge
 | **F1** decidable order checker | **pass** | `QF.order`, `lvl_iff_order`, `instance : Decidable (Lvl p n)` at `U`; `fnOrder` |
 | **F2** golden order tests | **pass** | PM/Orders.lean: 6 type orders; 12 tests from Intro pp. 54–56; 12 from ✱12 pp. 170–171 (incl. the p. 56 / p. 172 divergence); 2 on comprehension (accepts (x) . φ!x as a function of φ; refuses (φ) . φ!x as a predicative function of x) |
 | **F3** ✱12·1 shape vs the print; choices listed | **pass, against the transcription** | `red1`/`red2` and `q12_1`/`q12_11` match p. 174 term for term ((∃f) first, φx before f!x, ≡ₓ = ✱10·03, ≡ₓ,ᵧ = ✱11·06). Checked against the DP transcription's LaTeX, not against the scan image. Choices: §1 above |
-| **F4** impredicative comprehension not derivable without ✱12·1 | **skipped** | Needs a non-collapsed model (Holmes's ι⁴ or "simple recursion" model). Only the syntactic half is done: `compr1` cannot be applied to (φ) . φ!x at a predicative type (PM/Orders.lean, its last check theorem, `check_universal_phi_refused_comprehension`). Non-derivability is **not** proved. `ordStruct` sees orders. For each of the four styles in `PM/Pred/`, `ordStruct` validates exactly the base system, with comprehension and reducibility both disabled (for comprehension by an argument, not a Lean theorem; [SEMANTICS.md](SEMANTICS.md)) |
+| **F4** impredicative comprehension not derivable without ✱12·1 | **pass, for a function variable** | ✱12·1 for a second-order function variable of individuals g, (∃f) : g x . ≡ₓ . f!x, is not a theorem of a system without ✱12·1, ✱12·11, with or without comprehension, in each of the four styles, as a schema uniform in the variable family and g (`not_qthm_12_1_nonpred_without_red`). Shown in the Cohen model (PM/Models/Cohen.lean), whose truth values are the regular sets of forcing conditions, for both settings of comprehension. For the setting with comprehension, `qsound_of_predicativeSound` rules out a two-valued countermodel at its own variables in each of the four styles. For the different body (φ) . φ!x, `check_universal_phi_refused_comprehension` (PM/Orders.lean) checks that it fails the predicative order bound at the one-element variable family `U`; whether ✱12·1 at that body is derivable without ✱12·1 is not treated here. `ordStruct` validates exactly the base system, in each of the four styles (for comprehension: `not_predicativeSound_ordStruct`; [SEMANTICS.md](SEMANTICS.md)) |
 | **F5** one theorem at two sorts | **pass** | PM/Star20.lean check theorems: `q13_15` at ι, (ι)/1, ((ι)/1)/2 (`check_star13_15_typical_ambiguity`); `q13_101` at ι and (ι)/1 (`check_star13_101_typical_ambiguity`). In use: `q20_13` and `q20_14` use `q13_15`, `q13_16`, `q13_195` at `pred1 a`, hence ✱12·1 at `pred1 (pred1 a)` |
 | **S1** every PM theorem under every style (maintainer, Q1 and Q3) | **pass** | `StyleCheck.lean`: each of the 770 PM propositions instantiates in `Sys.full` of each of the four styles (matrix / lowest order × p. 55 / p. 54): 770/770 each; 0 without a parameter `S`; per system, in every style: reducibility 769, predicative 364, base 363 (the 406 that take `Reducibility` and the 1 that takes `Comprehension` drop out as expected). Consistency in every style: `consistent_of_style` (finite model, no axioms), `consistent_collapse_of_style` (collapse model, classical axioms) |
-| **S2** `styles_equiv` (maintainer, item (i)) | **pass** | PM/StylesEquiv.lean: with reducibility, any two styles derive the same `QThm` theorems, for either setting of comprehension. Kernel-checked induction (`restyle`), no axioms; uses ✱12·1/✱12·11 (RedCheck). Without reducibility, strict weakness of the matrix style: **skipped** (needs an order-aware model, F4) |
+| **S2** `styles_equiv` (maintainer, item (i)) | **pass** | PM/StylesEquiv.lean: with reducibility, any two styles derive the same `QThm` theorems, for either setting of comprehension. Kernel-checked induction (`restyle`), no axioms; uses ✱12·1/✱12·11 (RedCheck). Without reducibility, strict weakness of the matrix style: **skipped** (needs a model that validates comprehension in one style and not in another; the Cohen model validates the systems without ✱12·1 of all four alike, §6) |
 | **S3** currying (maintainer, item (ii)) | **pass** | `curry_order`, `phi_x_two_views`, golden tests (PM/Pred/Curry.lean) |
 | **S4** p. 56 second clause vs lowest order (maintainer, item (iii)) | **no case exists within this encoding** | `second_clause_iff_lowestOrder`, `second_clause_matrix_iff`, `anyLe_iff_le_maxL` (proofs, no axioms); `ClauseSearch.lean`: 2,784,780 cases, 0 disagreements, comparing the same definitions. Both partial applications are evaluated at `()` in `U` with the same body order, so the result is the arithmetic O ≤ a + 1 ∨ O ≤ b + 1 ↔ O ≤ max a b + 1; it does not show that the encoding captures PM's "assignment of values", nor extend to arbitrary variable families. Not added as a style (none needed within this encoding) |
 
@@ -624,16 +635,18 @@ itself. The per-proposition ledgers are `data/star12_ledger.json`, `star13_ledge
 
 ## 4. Axioms
 
-In release 2.1.0, `AxiomCheck.lean` lists 1735 names, every public theorem under `PM/`, check theorems included; 1728 report no axioms. The other 7 are the
+In release 2.2.0, `AxiomCheck.lean` lists 1793 names, every public theorem under `PM/`, check theorems included; 1786 report no axioms. The other 7 are the
 three propositional metatheorems and four declarations of the classical collapse model (below). Every PM
 theorem (✱2–✱5, the ✱9–✱25 `q…` theorems, and ✱9 by its own method, `PM.F9.f…`), `complete`, `qsound`, `QThm.mono`,
 `consistent`, `consistent_all`, `consistent_of_style`, the eight counter-models, the countervaluation of p. 10, the finite models,
-`qsound_base` and the counter-structure of ✱13 in `ordStruct`,
+`qsound_base` and the counter-structure of ✱13 in `ordStruct`, the theorems of PM/Models/OwnVariables.lean
+(`qsound_of_predicativeSound`, `not_predicativeSound_ordStruct`), the Cohen model (`Cohen.sound`,
+`not_qthm_12_1_nonpred_without_red`), the exotic-term theorems of PM/Exotic.lean,
 `restyle`, `styles_equiv` (and `styles_equiv_full`, `styles_equiv_real`), `curry_order`,
 `second_clause_iff_lowestOrder`, `anyLe_iff_le_maxL`, `lvl_iff_order`, `lvlArg_iff_orderArg`, the trap
 theorems and the golden theorems are axiom-free.
 
-`AllAxioms.lean`: all 3146 declarations under `PM` in release 2.1.0 and all 31 private declarations of the PM modules
+`AllAxioms.lean`: all 3265 declarations under `PM` in release 2.2.0 and all 39 private declarations of the PM modules
 (`_private.PM.…`, skipped before an external review; none uses an axiom). Exactly 40 use an axiom:
 
 | Declarations | Axioms | Why |
@@ -779,11 +792,12 @@ What the repository may not contain, the search that checks it, and the one exce
   onward.
 - Apparent classes of classes ((κ) . fκ) and identity of classes of classes, needed from ✱40 and ✱60 on
   ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md)).
-- F4 (non-derivability of impredicative comprehension without ✱12·1), and so the strict weakness of the
-  matrix style and of the p. 54 reading without reducibility: skipped. It needs a model that sees orders
-  and validates comprehension. The models of the full system here forget orders; `ordStruct` sees them.
-  For each of the four styles in `PM/Pred/`, `ordStruct` validates exactly the base system, with
-  comprehension and reducibility both disabled (for comprehension by an argument, not a Lean theorem), and
-  in the base system ✱13·101 is not a theorem for a second-order function (B11; [SEMANTICS.md](SEMANTICS.md)).
+- The strict weakness of the matrix style and of the p. 54 reading without reducibility: skipped. It needs
+  a model that sees orders and validates comprehension in one style and not in another. The models of the
+  full system here forget orders; `ordStruct` sees them and validates exactly the base system, in each of
+  the four styles. The Cohen model sees orders and validates the systems with comprehension and without
+  ✱12·1 in all four styles alike; in it ✱12·1 fails for the generic second-order function of individuals,
+  so F4 passes for ✱12·1 at a second-order function variable of individuals, as a schema uniform in the
+  variable family and the function (B11; [SEMANTICS.md](SEMANTICS.md)).
 - The scan images were not viewed (F3).
 - The n-ary function types and the 1925 route.

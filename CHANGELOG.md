@@ -10,6 +10,61 @@ when a claim is withdrawn, **minor** for new results (new figures, rows or pages
 changes no figure and no claim; a change to layout alone, with nothing withdrawn, is minor if it adds a page
 and a patch otherwise. The latest version and its date are also in [CITATION.cff](CITATION.cff).
 
+## 2.2.0 — 2026-12-03
+
+- **What comprehension forces in a two-valued structure, and failure of ✱12·1 at the generic second-order
+  function of individuals in the Cohen model (B11, partly checked)** (PM/Models/OwnVariables.lean,
+  PM/Models/Cohen.lean, PM/Models/Finite.lean, PM/Vol1.lean, AxiomCheck.lean, docs/PM_CLAIMS.md,
+  docs/SEMANTICS.md, docs/TYPES_DESIGN.md, docs/ARCHITECTURE.md, docs/VERIFICATION.md, README.md,
+  data/roadmap.json, docs/ROADMAP.md): in each of the four styles, a two-valued structure without
+  abstraction (`QStruct`) in which the system with comprehension and without ✱12·1 is sound at its own
+  variables is a model of every system of that style, the full system included
+  (`qsound_of_predicativeSound`). So a structure in which no predicative function of individuals has the
+  truth table of some Boolean function of individuals is not a model of that system
+  (`not_predicativeSound_of_omits`), and `ordStruct` is such a structure
+  (`not_predicativeSound_ordStruct`): what the 2.1.0 pages gave as an argument is now a theorem, and no
+  two-valued structure at its own variables separates the system with comprehension and without ✱12·1 from
+  the full system, in any of the four styles. The Cohen model's truth values are the regular sets of
+  Cohen's forcing conditions and its individuals the natural numbers; the systems without ✱12·1, with or
+  without comprehension, are sound in it in each of the four styles (`Cohen.sound`), and ✱12·1 is not valid
+  there for the generic second-order function of individuals (`Cohen.not_valid_red1_generic`). So ✱12·1 for
+  a second-order function variable of individuals is not a theorem of those systems, in each of the four
+  styles, as a schema uniform in the variable family and the function
+  (`not_qthm_12_1_nonpred_without_red`), and acceptance test F4 passes for that schema. B9 and B11 stay
+  partly checked, and the roadmap's task for a model that sees orders stays in progress: whether the styles
+  differ without ✱12·1 is open, since `ordStruct` and the Cohen model treat the four styles alike.
+- **✱13·101 with comprehension and without ✱12·1, by an exotic term** (PM/Exotic.lean, PM/Star13.lean,
+  PM/Vol1.lean, PM/Orders.lean, PM/Pred/Curry.lean, AxiomCheck.lean, docs/PM_CLAIMS.md, docs/SEMANTICS.md,
+  docs/ARCHITECTURE.md, docs/TYPES_DESIGN.md, data/roadmap.json, docs/ROADMAP.md): `ident_imp_of_rep` is
+  ✱13·101's derivation
+  with its line (1) as a hypothesis. With comprehension, in each of the four styles, ✱13·101 is a theorem
+  for every function at a variable family whose variables of x's type have decidable equality
+  (`nident_of_ne_compr`, `ident_imp_predicative_dec`), by comprehension at a formula with a hole that
+  compares its argument with x: an exotic term that matches no finite formula of PM. This is a fact about
+  the encoding, not about PM, and it does not answer PM's remark on p. 177. PM_CLAIMS' B9 no longer calls
+  the case with comprehension and without reducibility open. The docstring of the order checker
+  (PM/Orders.lean) no longer says that every formula of the project is written uniformly in the variable
+  family, which the exotic term is not; PM/Pred/Curry.lean, which cited it, changes with it.
+- **Whether the styles differ without reducibility: test S2, not F4** (PM/StylesEquiv.lean,
+  PM/Pred/Styles.lean, docs/TYPES_DESIGN.md, docs/SEMANTICS.md, docs/ARCHITECTURE.md, docs/PM_CLAIMS.md,
+  docs/FORMALIZATION_COMPARISON.md): the pages and docstrings that sent this question to test F4 (PM_CLAIMS'
+  B4 among them) now say that it needs a model that validates comprehension in one style and not in
+  another, which the Cohen model is not.
+- **Measurements for 2.2.0** (docs/VERIFICATION.md, docs/TYPES_DESIGN.md, scripts/README.md,
+  docs/KERNEL_CENSUS.md, docs/PM_CLAIMS.md, scripts/kernel_census/KernelCensus.lean,
+  scripts/kernel_census/type_as_term.lean, scripts/gen_axiomcheck.py, README.md): the hand-written counts
+  and file lengths name release 2.2.0. Every new declaration is axiom-free, and none has an export name.
+  AxiomCheck 1793 names, 1786 axiom-free; its descriptions now say that, besides every public theorem, it
+  lists the public `def` and `abbrev` declarations written in the source whose full names contain "model",
+  ignoring case, not every definition of a model (not those of `ordStruct` or of the Cohen model, which
+  AllAxioms covers); AllAxioms 3265 declarations under `PM` and 39
+  private declarations, 40 using an axiom, as before; besides the rule's own statements, 25 declarations
+  that are not PM propositions use comprehension (RedCheck; 9 before, a figure that did not count the seven
+  declarations of ✱9's own method). The kernel census puts the three new modules in group (b): (b) 670
+  declarations (515 before), the derivation theorems D 1297 (1293), their closure 2744 (2730), with no
+  axiom in it. PM_CLAIMS.md 34 rows checked, 22 partly checked and 13 not attempted, as before. `lake
+  build` 58 jobs.
+
 ## 2.1.0 — 2026-12-03
 
 - **Four underivability results for PM's examples** (PM/Models/Finite.lean, PM/Star14.lean, PM/Star20.lean,

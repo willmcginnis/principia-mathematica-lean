@@ -53,6 +53,7 @@ def foundationModules : List Name := [`PM.Basic, `PM.Quant, `PM.Rules.Reducibili
 def metatheoryModules : List Name := [`PM.Complete, `PM.Star2, `PM.Systems, `PM.Orders, `PM.Trap,
   `PM.Pred.Curry, `PM.Pred.LowestOrder, `PM.Pred.Matrix, `PM.Pred.RealAsArgument,
   `PM.Pred.RealOwnOrder, `PM.Pred.Styles, `PM.StylesEquiv, `PM.Models.Collapse, `PM.Models.Finite,
+  `PM.Models.OwnVariables, `PM.Models.Cohen, `PM.Exotic,
   `PM.Found9.ToStar10, `PM.Found9.FromStar10, `PM.Found9.Equiv, `Checks.PinnedStatements]
 
 /-- (m) Meta code: programs run by the elaborator or by the tools, part of no proof. -/
