@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="322" viewBox="0 0 880 322" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 <title>What the standing checks cover</title>
-<desc>At commit c697290. AxiomCheck.lean: 1,728 of 1,735 theorems and models whose axioms it prints use no axiom. AllAxioms.lean: 40 declarations that use one of Lean&#x27;s axioms. Checks/LedgerCheck.lean: 512 rows of the ✱11–✱25 ledgers checked against their proofs. Checks/LedgerCheck.lean: 36 rows of the ✱9 ledger (✱9 by its own method) checked against their proofs.</desc>
+<desc>At commit b4a410b. AxiomCheck.lean: 1,786 of 1,793 theorems and models whose axioms it prints use no axiom. AllAxioms.lean: 40 declarations that use one of Lean&#x27;s axioms. Checks/LedgerCheck.lean: 512 rows of the ✱11–✱25 ledgers checked against their proofs. Checks/LedgerCheck.lean: 36 rows of the ✱9 ledger (✱9 by its own method) checked against their proofs.</desc>
 <rect x="0.0" y="0.0" width="880.0" height="322.0" rx="0" fill="#0d1117"/>
 <text x="16.0" y="26.0" fill="#f0f6fc" font-size="15" font-weight="700" text-anchor="start">What the standing checks cover</text>
-<text x="16.0" y="46.0" fill="#9198a1" font-size="12" text-anchor="start">At commit c697290, counted from the files the checks read and the lists they are compared with</text>
+<text x="16.0" y="46.0" fill="#9198a1" font-size="12" text-anchor="start">At commit b4a410b, counted from the files the checks read and the lists they are compared with</text>
 <text x="16.0" y="62.0" fill="#9198a1" font-size="12" text-anchor="start">(tests/README.md says which test ties each count to the check&#x27;s own output). From data/progress.json.</text>
 <rect x="16.0" y="81.0" width="10.0" height="10.0" rx="2" fill="#0aac23"/>
 <text x="32.0" y="90.0" fill="#9198a1" font-size="12" text-anchor="start">uses no axiom</text>
@@ -11,10 +11,10 @@
 <text x="165.8" y="90.0" fill="#9198a1" font-size="12" text-anchor="start">uses one of Lean&#x27;s axioms, listed in tests/expected_axiom_users.txt</text>
 <text x="16.0" y="118.0" fill="#f0f6fc" font-size="12" font-weight="700" text-anchor="start">AxiomCheck.lean: theorems and models whose axioms it prints</text>
 <rect x="16.0" y="126.0" width="848.0" height="22.0" rx="3" fill="#262c36"/>
-<rect x="16.0" y="126.0" width="842.6" height="22.0" rx="3" fill="#0aac23"/>
-<text x="20.0" y="141.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">1,728</text>
-<rect x="861.3" y="126.8" width="1.9" height="20.5" rx="3" fill="#0d1117" stroke="#9198a1" stroke-width="1.5"/>
-<text x="16.0" y="168.0" fill="#9198a1" font-size="11" text-anchor="start">1,728 of 1,735 use no axiom</text>
+<rect x="16.0" y="126.0" width="842.7" height="22.0" rx="3" fill="#0aac23"/>
+<text x="20.0" y="141.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">1,786</text>
+<rect x="861.4" y="126.8" width="1.8" height="20.5" rx="3" fill="#0d1117" stroke="#9198a1" stroke-width="1.5"/>
+<text x="16.0" y="168.0" fill="#9198a1" font-size="11" text-anchor="start">1,786 of 1,793 use no axiom</text>
 <text x="16.0" y="200.0" fill="#f0f6fc" font-size="12" font-weight="700" text-anchor="start">AllAxioms.lean: declarations that use one of Lean&#x27;s axioms</text>
 <text x="16.0" y="218.0" fill="#9198a1" font-size="11" text-anchor="start">40 declarations, each listed with its axioms in tests/expected_axiom_users.txt</text>
 <text x="16.0" y="244.0" fill="#f0f6fc" font-size="12" font-weight="700" text-anchor="start">Checks/LedgerCheck.lean: rows of the ✱11–✱25 ledgers checked against their proofs</text>
