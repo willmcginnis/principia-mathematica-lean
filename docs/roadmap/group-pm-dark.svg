@@ -189,9 +189,10 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="42.0" y="952.3" font-size="13" font-weight="700" class="t1">A model that sees orders:</text>
 <text x="42.0" y="969.9" font-size="13" font-weight="700" class="t1">what reducibility adds</text>
 <text x="42.0" y="987.6" font-size="13" font-weight="700" class="t1">(claim B11)</text>
-<circle cx="47.0" cy="1004.3" r="4.25" class="sno"/>
-<text x="58.0" y="1008.3" font-size="12" class="t2">not started · size M</text>
-<text x="42.0" y="1026.3" font-size="12" class="t2">needs: nothing; can start now</text>
+<circle cx="47.0" cy="1004.3" r="4.25" class="spo"/>
+<path d="M47.0,999.3 A5,5 0 0 1 47.0,1009.3 Z" class="sp"/>
+<text x="58.0" y="1008.3" font-size="12" class="t2">in progress · size M</text>
+<text x="42.0" y="1026.3" font-size="12" class="t2">needs: nothing</text>
 <text x="30.0" y="1100.6" font-size="15" font-weight="700" class="t1">PM's claims about its own system</text>
 <text x="42.0" y="1140.6" font-size="13" font-weight="700" class="t1">Claims checked with their</text>
 <text x="42.0" y="1158.3" font-size="13" font-weight="700" class="t1">chapters (✱1–✱21)</text>
@@ -242,9 +243,9 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="58.0" y="1506.4" font-size="12" class="t2">in progress · size M</text>
 <text x="42.0" y="1524.4" font-size="12" class="t2">needs: ✱20–✱24, ✱25, classes of</text>
 <text x="42.0" y="1540.7" font-size="12" class="t2">classes</text>
-<text x="326.0" y="1432.7" font-size="13" font-weight="700" class="t1">Formulas PM says are not</text>
-<text x="326.0" y="1450.4" font-size="13" font-weight="700" class="t1">theorems: countervaluations</text>
-<text x="326.0" y="1468.1" font-size="13" font-weight="700" class="t1">and counter-models</text>
+<text x="326.0" y="1432.7" font-size="13" font-weight="700" class="t1">Countervaluations and</text>
+<text x="326.0" y="1450.4" font-size="13" font-weight="700" class="t1">countermodels for PM's</text>
+<text x="326.0" y="1468.1" font-size="13" font-weight="700" class="t1">negative claims</text>
 <circle cx="331.0" cy="1484.7" r="4.25" class="spo"/>
 <path d="M331.0,1479.7 A5,5 0 0 1 331.0,1489.7 Z" class="sp"/>
 <text x="342.0" y="1488.7" font-size="12" class="t2">in progress · size S</text>

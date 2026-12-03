@@ -58,13 +58,14 @@ here is measured from git by `scripts/progress.py` and written to
 <!-- generated:chart-history:start -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/history-dark.svg">
-  <img alt="Stacked step chart: Vol I numbered assertions proved, and proved along PM&#x27;s lines, at each of the 14 dated releases (12 measured). The counts are in the table below." src="charts/history-light.svg" width="880">
+  <img alt="Stacked step chart: Vol I numbered assertions proved, and proved along PM&#x27;s lines, at each of the 15 dated releases (13 measured). The counts are in the table below." src="charts/history-light.svg" width="880">
 </picture>
 <!-- generated:chart-history:end -->
 
 <!-- generated:history-table:start -->
 | Release | Commit, and its date (UTC) | Commit chosen by | Vol I: stated / proved / along PM's lines | Proved by range (✱1–✱5; ✱9–✱14; ✱20–✱56; ✱60–✱97) |
 |---|---|---|---|---|
+| 2.1.0 (2026-12-03) | `c697290`, 2026-12-03 | newest entry | 748 / 744 / 694 | 188; 173; 383; 0 |
 | 2.0.0 (2026-12-03) | `1b523a1`, 2026-12-03 | newest entry | 748 / 744 / 694 | 188; 173; 383; 0 |
 | 1.1.0 (2026-12-02) | `f014cfa`, 2026-12-02 | newest entry | 748 / 744 / 694 | 188; 173; 383; 0 |
 | 1.0.0 (2026-11-30) | `f43a9fe`, 2026-11-30 | newest entry | 748 / 744 / 694 | 188; 173; 383; 0 |
@@ -80,7 +81,7 @@ here is measured from git by `scripts/progress.py` and written to
 | 2026-10-08 | `3d20959`, 2026-10-08 | commit date | not measurable: the commit has no file PM/Star10.lean, which the measurement reads | — |
 | 2026-10-04 | `7f51c0d`, 2026-10-04 | commit date | not measurable: a record of data/replay2_ledger.json has no field 'fidelity', which the measurement reads | — |
 
-12 of the 14 releases measured; the history runs through commit `1b523a1`.
+13 of the 15 releases measured; the history runs through commit `c697290`.
 
 The commit of each release is chosen by one of these rules, as `scripts/progress.py` states them in `data/progress_history.json`:
 
