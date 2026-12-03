@@ -1,9 +1,9 @@
 {
  "meta": {
   "what": "Progress of the formalization at one commit, measured by scripts/progress.py from the files committed there (docs/PROGRESS.md). Every number is computed; none is entered by hand.",
-  "commit": "f014cfadbec79ea9567405bc747094ac08b53f06",
-  "commit_date": "2026-12-02",
-  "measured_by": "scripts/progress.py 1.4.0",
+  "commit": "1b523a14822d20af2670dd626fed07c25374477a",
+  "commit_date": "2026-12-03",
+  "measured_by": "scripts/progress.py 1.5.0",
   "totals_from": [
    "data/vol1_items.json",
    "data/vol2_labels.json"
@@ -487,8 +487,8 @@
    "id": "axiomcheck",
    "file": "AxiomCheck.lean",
    "what": "theorems and models whose axioms it prints",
-   "total": 1722,
-   "count": 1715,
+   "total": 1726,
+   "count": 1719,
    "count_means": "use no axiom",
    "with_axiom": [
     "PM.QModel.classical",
@@ -558,6 +558,7 @@
     ],
     "derived_dem": 11,
     "derived_hint": 16,
+    "derived_without_rule": 28,
     "as_printed": true
    },
    {
@@ -567,6 +568,7 @@
     "not_derived": [],
     "derived_dem": 12,
     "derived_hint": 16,
+    "derived_without_rule": 28,
     "as_printed": false
    },
    {
@@ -576,6 +578,7 @@
     "not_derived": [],
     "derived_dem": 12,
     "derived_hint": 16,
+    "derived_without_rule": 28,
     "as_printed": false
    },
    {
@@ -585,6 +588,7 @@
     "not_derived": [],
     "derived_dem": 12,
     "derived_hint": 16,
+    "derived_without_rule": 28,
     "as_printed": false
    }
   ]

@@ -35,7 +35,7 @@ claim of p. 142 that ✱1·2–✱1·6 hold for every ✱9 proposition (`Rep`); 
 reading: [docs/STAR9_FOUNDATION.md](docs/STAR9_FOUNDATION.md).
 
 <!-- generated:star9-own-method:start -->
-**✱9 by its own method** (`PM/Found9/`, not counted in the progress figures): under reading A, which uses the printed definitions and takes the left quantifier first where ✱9 gives no order, this repository derives 27 of the 28 numbered assertions (✱9·2–✱9·521). Of those, 11 follow printed demonstrations and 16 reconstruct hints. A derivation of ✱9·31 under A remains open. Readings C, L and B each derive all 28. What each reading derives, how, and with what qualifications: [docs/STAR9_READINGS.md](docs/STAR9_READINGS.md).
+**✱9 by its own method** (`PM/Found9/`, not counted in the progress figures): under reading A, which uses the printed definitions and takes the left quantifier first where ✱9 gives no order, this repository derives 27 of the 28 numbered assertions (✱9·2–✱9·521) along PM's lines. Of those, 11 follow printed demonstrations and 16 reconstruct hints. ✱9·31 is not derived along PM's lines under A; it is derived there by another route, without an exchange rule. Readings C, L and B each derive all 28 along PM's lines. What each reading derives, how, and with what qualifications: [docs/STAR9_READINGS.md](docs/STAR9_READINGS.md).
 
 <sub>Generated from `data/progress.json` by `scripts/render.py`.</sub>
 <!-- generated:star9-own-method:end -->
