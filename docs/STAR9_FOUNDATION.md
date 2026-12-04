@@ -52,6 +52,7 @@ judgement.
 | PM/Found9/Herbrand.lean | for a proposition whose quantifiers are all existential, from an asserted elementary disjunction of its instances to the proposition, by ✱9·1, ✱9·11, ✱9·12 and ✱9·13 under the definitions as printed, without a rule of the reading (`herbrand_printed_any`); choices of witnesses, and how they combine over a merge (`Witnessing`, `Merge.witnessing`) |
 | PM/Found9/Expr.lean | ✱9's propositions written out as finite data with named variables (`EExpr`, `PExpr`), read at values in any family of variables (`PExpr.den`); the completeness of ✱1 for elementary expressions in ✱9's method, under every reading (`tauto_complete`) |
 | PM/Found9/Completeness.lean | completeness for the expressions whose universal quantifiers come before their existential ones, in structures without abstraction, which need not have it (`complete_AE_russell` in C, `complete_AE_printed` in A); soundness in those structures, every type having a value, for the system without comprehension and ✱12·1 (`thm9_sound_struct`, `valid_iff_AE`); structures with abstraction validate more (`fnEx_models_not_thm9`, `fnEx_not_valid`); the drinker in C, by one step of ✱8·13 after completeness (`drinker_russell`), and in A, given an individual variable, by another route, without ✱8·13 (`drinker_printed`) (§11) |
+| PM/Found9/RepPrenex.lean | `Rep` and the prenex Switch, in every system, each given a variable of every type: `Rep S R` holds exactly when the prenex Switch is admissible in R (`rep_iff_prenexAdm`); with the prenex Switch, under each definitions of ∨, `Rep` holds (`rep_prenex`), and the agreement with ✱10 needs only that assumption (`star9_iff_star10_prenex`); in C, `Rep` holds exactly when C proves every theorem of the definitions as printed with the prenex Switch (`rep_russell_iff`), and in A, L and B exactly when the reading proves every theorem of its own definitions with it (`rep_iff_ofPrenex`); under A, C, L and B, `Rep` is not proved (§6) |
 | data/star9f_ledger.json | one row per ✱9 number (and ✱10·01, ✱10·1, ✱10·11, ✱10·12 in ✱9), in the format of the other ledgers; for ✱9·31 the check reads C's proof, L's and B's |
 | Checks/Star9Readings.lean, scripts/star9_readings.py | the results under each reading, read from the Lean statements, and where C uses ✱8·13 and L uses Switch; docs/STAR9_READINGS.md |
 
@@ -149,7 +150,7 @@ Names: `PM.F9.f9_21` is ✱9·21 by ✱9's method; `PM.q9_21` (PM/Star10.lean) i
   (`Rule`: ✱8·13 in C, or the prenex Switch). `R.imp`, `R.or`, `R.iff` are ✱1·01, ∨, ✱4·01 under its
   definitions.
 - ✱1·2–✱1·6 for elementary propositions only (`taut` … `sum`): that they hold for the others is what
-  ✱9·3–✱9·52 are for **[DOC] p. 138**.
+  ✱9·3–✱9·521 are for **[DOC] p. 138**.
 - ✱9·12 is `mp` for all propositions; ✱9·13 is `gen` (a rule, as ✱10·11 is).
 - ✱9·1 and ✱9·11 are stated for every function φ, with or without apparent variables. PM uses ✱9·1 so:
   line (3) of ✱9·21's proof applies it to a function containing (∃y) **[DOC] p. 139**.
@@ -195,10 +196,13 @@ Names: `PM.F9.f9_21` is ✱9·21 by ✱9's method; `PM.q9_21` (PM/Star10.lean) i
   ⊢ X infer ⊢ Y. Our earlier repair, kept for comparison. It moves a quantifier past several at once,
   and reorders the quantifiers of the disjuncts of a nested expression; a step of ✱8·13 or of Switch at
   the front is one of its steps (`exch_here_prenex`, `switch_here_prenex`), and every theorem of C is a
-  theorem with it (`Thm9.russell_toPrenex`). Whether C or ✱9+ derives it is open: Landini's
-  completeness theorem (§10), if right, gives its first-order instances in L, since it is sound. The
-  gates are in the reading rather than in `Sys`, which is shared with ✱10's method; there all three
-  rules are theorems (`exchStep_q10`, `switchStep_q10`, `switch_q10`).
+  theorem with it (`Thm9.russell_toPrenex`). Whether it is admissible in C or in ✱9+ (for X and Y as
+  above, ⊢ X gives ⊢ Y without the rule) is open (§8, question 7): Landini's completeness theorem
+  (§10), if its proof carries over to the Switch side condition used in reading L (`Sep`, R3), gives
+  its first-order instances in L, since it is sound. In every system, given a variable of every type,
+  `Rep` holds under a reading exactly when the prenex Switch is admissible in it (`rep_iff_prenexAdm`,
+  §6). The gates are in the reading rather than in `Sys`, which is shared with
+  ✱10's method; there all three rules are theorems (`exchStep_q10`, `switchStep_q10`, `switch_q10`).
 - **`by_defs`**: a proof stated for every reading cannot use ✱9·03–✱9·08 silently, since `R.or` does
   not compute until the reading is known. Each line that cites a definition in a proof stated for
   every reading (in PM's Dem. lines or in our reconstruction of a hint) is taken by `by_defs`, which
@@ -347,16 +351,53 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
   - the same gated rules.
 
   So, by induction on the derivation, every ✱10 theorem does. **[MEAS]**
-- **`Rep` is not proved**, under any reading. PM's ✱9·3–✱9·52 give it for one quantified letter with
-  elementary φ (✱9·31 under A by another route than PM's, §5). §7 shows how far simultaneous
-  replacement goes.
-  `Rep` for B gives `Rep` with the prenex Switch (`Rep.toSwitch`).
-  Beyond one apparent variable per letter, PM's "mere repetition" does not carry over: the
-  definitions put the quantifiers of a compound proposition in orders that PM's proofs do not have,
-  and moving them needs modus ponens through propositions of the same size. **[EST]** A proof would
-  need a normal-form theorem for ✱9 derivations, in the style of Herbrand's work on quantification
-  theory, or a completeness theorem: Landini proves ✱9+ complete for first-order logic without
-  identity (2000, §5) **[DOC]**, which, if right, gives `Rep`'s first-order instances in L.
+- **`Rep` and the prenex Switch** (PM/Found9/RepPrenex.lean) **[MEAS]**. In every system and under
+  every reading R, given a variable of every type, `Rep S R` holds exactly when the prenex Switch is
+  admissible in R: whenever X and Y are two prenex forms of one expression, ⊢ X gives ⊢ Y
+  (`rep_iff_prenexAdm`). No axioms.
+  - From the prenex Switch, admissible in R, to `Rep` (`rep_of_prenexAdm`), by induction on the
+    propositions put for p, q and r, one letter at a time, as PM's "mere repetition" replaces one
+    letter after another. Each occurrence of a letter in the expression of ✱1·k stands under ∼ and ∨
+    only, and its quantifier, taken to the front, gives a prenex form of the expression. In
+    ✱1·3–✱1·6 each letter occurs once positively and once negatively, except p in ✱1·3, which occurs
+    once, positively: ✱9·13 takes the universal quantifier of the two occurrences, ✱9·1 and ✱9·12
+    give the existential one its variable, and what is left is ✱1·k with φx in place of the letter,
+    which the induction gives. An existential p in ✱1·3 is given a variable of its type, the one use
+    of the assumption in this direction. In ✱1·2, p ∨ p . ⊃ . p, for (x) . φx ✱9·13 takes the
+    consequent's (x) and the antecedent's two (∃x) take its variable; for (∃x) . φx, ✱9·11 and ✱9·13
+    give it without the induction. A step of the prenex Switch, admissible by assumption, takes each
+    prenex form reached to the proposition the reading's definitions make of the expression.
+  - From `Rep` to the prenex Switch (`prenexAdm_of_rep`): a ✱9 theorem is a ✱10 theorem
+    (`thm9_toQ`), in ✱10 any two prenex forms of one expression are equivalent (`switch_q10`), and
+    given `Rep` the ✱9 proposition for which the other form stands is a ✱9 theorem (`qthm_toF9`) that
+    implies it (`Rep.back`).
+  - **With the prenex Switch** (R5), under each definitions of ∨, `Rep` holds, given a variable of
+    every type (`rep_prenex`), so there the agreement of the two methods needs only that assumption
+    (`star9_iff_star10_prenex`).
+- **Under A, C, L and B, `Rep` is not proved, and nothing here refutes it.** In every system, given a
+  variable of every type, it holds in C exactly when C proves every theorem of the definitions as
+  printed with the prenex Switch (`rep_russell_iff`; every theorem of C is one of them,
+  `Thm9.russell_toPrenex`), and in A, L and B exactly when the reading proves every theorem of its
+  own definitions with the prenex Switch (`rep_iff_ofPrenex`). Whether any of the four does is open
+  (§8, questions 1 and 7). PM's ✱9·3–✱9·521 each treat one quantified letter, with φ elementary; the
+  last group, ✱9·5–✱9·521, has the disjunctions in the order of ✱2·38, not in the order of ✱1·6
+  that `Rep` states, and our reconstruction of ✱9·33 takes a variable of φ's argument type (§5).
+  Under A, ✱9·31 is derived by another route than PM's (§5). §7 reports, for each reading, which
+  instances of ✱1·2–✱1·6 in the order `Rep` states are proved when each of p, q, r is elementary or
+  has one apparent variable, several letters replaced at once included.
+  `Rep` for B gives `Rep` with the prenex Switch without a variable of every type (`Rep.toSwitch`).
+  Beyond one apparent variable per letter, PM's "mere repetition" is not shown to carry over to these
+  readings: the induction above takes each prenex form it reaches to the proposition the reading's
+  definitions make by a step of the prenex Switch, which none of the four has as a rule and which is
+  not shown admissible in any of them. **[EST]** The definitions put the quantifiers of a compound
+  proposition in orders that PM's proofs do not have, and moving them without the prenex Switch seems
+  to take modus ponens through propositions of the same size. Given a variable of every type, a proof
+  of `Rep` in one of these readings is a proof that the prenex Switch is admissible there
+  (`rep_iff_prenexAdm`). It could come from a normal-form theorem for the reading's derivations, in
+  the style of Herbrand's work on quantification theory, or from a completeness theorem: Landini
+  proves ✱9+ complete for first-order logic without identity (2000, §5) **[DOC]**, which, if its proof
+  carries over to the Switch side condition used in reading L (`Sep`, R3), gives `Rep`'s first-order
+  instances in L.
   Completeness of C is proved for the expressions whose universal quantifiers come before their
   existential ones (§11), which does not give `Rep`; one step of ✱8·13 takes some expressions from
   that class to expressions outside it (the drinker, `drinker_russell`), and beyond it completeness is
@@ -370,7 +411,8 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
   - 65 in C (51 without ✱8·13, the same as A's, and 14 with it);
   - 63 in L (49 without Switch, 14 with it);
   - 67 under B;
-  - all 70 with the prenex Switch.
+  - all 70 with the prenex Switch, which also has `Rep` itself, given a variable of every type
+    (`rep_prenex`).
 
   **[EST]** It is no less plausible under A: its instances are valid in every structure in which every
   type has a value, and the readings differ only in the order of independent quantifiers.
@@ -404,7 +446,7 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
 - Each of p, q, r in ✱1·2–✱1·6 is an elementary proposition, (x) . φx or (∃x) . φx with φ elementary:
   70 combinations besides the elementary one. Each theorem states the proposition that a reading's
   definitions make of the expression of ✱1·k (`e1_2` … `e1_6`).
-- The tactic `search9` uses only what ✱9·3–✱9·52 use:
+- The tactic `search9` uses only what ✱9·3–✱9·521 use:
   - ✱9·13 for each leading (x);
   - ✱9·1 for each leading (∃x), the real variable found by unification, or the given one where
     nothing else is at hand (as in ✱9·33; `t1_3` takes a variable of every type);
@@ -455,18 +497,25 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
   which ✱9·31 is derived under A, §5) is not settled. **[EST]** The obvious routes need the same step
   again: weakening the matrix under a prefix (∃) (∃) (∀), or using an (∃) (∀) proposition twice; for
   ✱9·31 under A a route that is not obvious avoids it (§5), and whether one does for these cases is not
-  known. For L, Landini's completeness theorem (§10), if right, gives the seven when the variables are
-  individuals; for C, completeness is proved only for the expressions whose universal quantifiers come
-  before their existential ones (§11), a class that does not contain these cases: each puts an
-  existential quantifier before a universal one, and its φ is any elementary function, not a finite
-  expression.
+  known. For L, Landini's completeness theorem (§10), if its proof carries over to the Switch side
+  condition used in reading L (`Sep`, R3), gives the instances of all seven cases expressible in
+  first-order predicate logic without identity; for C, completeness is proved only for the expressions
+  whose universal quantifiers come before their existential ones (§11), a class that does not contain
+  these cases: each puts an existential quantifier before a universal one, and its φ is any elementary
+  function, not a finite expression.
 
 ## 8. Open questions
 
 1. `Rep` (§6): prove it, refute it, or leave the agreement conditional, under each reading. *As it
-   stands:* the agreement is stated conditional on `Rep`; a normal-form proof of `Rep`, with Landini's
-   completeness proof for ✱9+ (§10) as prior work, is listed as a next item in [ROADMAP.md](ROADMAP.md),
-   with the completeness of C, which is proved for one class of expressions (§11 and §8, question 9).
+   stands:* with the prenex Switch, under each definitions of ∨, `Rep` is proved, given a variable of
+   every type (`rep_prenex`), and there the agreement needs only that assumption
+   (`star9_iff_star10_prenex`). Under A, C, L and B the agreement (`star9_iff_star10`) assumes both
+   `Rep` for the reading and a variable of every type. Given a variable of every type, `Rep` holds
+   exactly when the prenex Switch is admissible in the reading (`rep_iff_prenexAdm`); that is open
+   under all four, and question 7 asks it for C and ✱9+. [ROADMAP.md](ROADMAP.md) lists a normal-form
+   proof of `Rep` without naming a reading, with Landini's completeness proof for ✱9+ (§10) as prior
+   work. It also lists the completeness of C, which is proved for one class of expressions (§11 and
+   §8, question 9).
 2. Under A, the 19 cases of §7 (✱9·31 is derived, by another route, §5); in C, the 5 cases; in L, the
    7; under B, the 3 cases of
    ✱1·6: do ✱9's primitives (with the reading's rule) prove them? If not, PM's claim on p. 142 fails for
@@ -490,9 +539,18 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
 6. Do C and L prove the same expressions, each in the order its definitions give? *As it stands:*
    each rule is derivable in the other's system (`switch_russell`, `exch_plus`); whether the theorems
    correspond is open.
-7. Is the prenex Switch (R5) derivable in C or in ✱9+? *As it stands:* open; a step of ✱8·13 or of
-   Switch at the front is one of its steps (`exch_here_prenex`, `switch_here_prenex`), and every theorem
-   of C is a theorem with it (`Thm9.russell_toPrenex`); the converse is not shown.
+7. Is the prenex Switch (R5) admissible in C or in ✱9+: whenever X and Y are two prenex forms of one
+   expression, does ⊢ X give ⊢ Y (`PrenexAdm`)? That is the sense in which ✱8·13 and Switch are each
+   derivable in the other's system (`switch_russell`, `exch_plus`; question 6), and the sense of
+   "derives" where the repository asks whether C or ✱9+ derives the prenex Switch. *As it stands:*
+   open; a step of ✱8·13 or of Switch at the front is one of its steps (`exch_here_prenex`,
+   `switch_here_prenex`), and every theorem of C is a theorem with it (`Thm9.russell_toPrenex`); the
+   converse is not shown. In each system, it is admissible in C exactly when the converse holds
+   (`prenexAdm_russell_iff`), and in ✱9+ exactly when L proves every theorem of its own definitions
+   with the prenex Switch (`prenexAdm_iff`). Given a variable of every type, it is admissible in a
+   reading exactly when `Rep` holds there (`rep_iff_prenexAdm`; `rep_russell_iff`,
+   `rep_iff_ofPrenex`). So, given that assumption, this question for C and for ✱9+ is question 1 for
+   those readings.
 8. ✱9's comprehension rule takes a ✱10 formula, because the styles of predicativity (`PM/Pred/`) are
    written for ✱10's formulas (§4). *As it stands:* kept; a style written for ✱9's propositions would
    let the rule take a ✱9 function directly.
@@ -508,13 +566,13 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
 
 ## 9. Measurements
 
-The measurements below are for release 2.4.0.
+The measurements below are for release 2.5.0.
 
-- Files: PM/Found9/*.lean (4748 lines with PM/Found9.lean), data/star9f_ledger.json; PM.lean imports
+- Files: PM/Found9/*.lean (5188 lines with PM/Found9.lean), data/star9f_ledger.json; PM.lean imports
   PM/Found9.lean. No file of ✱10's foundation was changed for it. **[MEAS]**
-- Checking time of each PM/Found9 file alone (`lake env lean`, Lean 4.34.1; two to seven runs each):
-  PM/Found9/Simul.lean, the slowest, 10.8 s to 12.2 s, searching five readings; the others under 2 s;
-  the three files of §11 about 1 s each (0.55 s to 1.03 s). **[MEAS]**
+- Checking time of each PM/Found9 file alone (`lake env lean`, Lean 4.34.1; two runs each):
+  PM/Found9/Simul.lean, the slowest, 10.8 s, searching five readings; the others under 2 s; the three
+  files of §11 under 1 s each (0.57 s to 0.96 s), and PM/Found9/RepPrenex.lean 0.6 s. **[MEAS]**
 - `AllAxioms.lean`: 40 declarations use an axiom. The 14 axiom users in ✱9's syntax are `injEq`
   lemmas generated for the following types; `EExpr` and `PExpr` (PM/Found9/Expr.lean) are declared
   without them:

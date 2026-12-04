@@ -59,7 +59,9 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   [STAR9_READINGS.md](STAR9_READINGS.md)); the agreement with ✱10's method, `star9_iff_star10`, with ✱9's soundness and its
   failure without an individual (`ToStar10.lean`, `FromStar10.lean`, `Equiv.lean`). The agreement
   assumes a variable of every type (`hV`) and ✱1·2–✱1·6 for every ✱9 proposition (`Rep`, PM's claim on
-  p. 142, not proved); every ✱9 theorem is a ✱10 theorem given `hV` alone. ✱9's propositions written
+  p. 142); every ✱9 theorem is a ✱10 theorem given `hV` alone. Given `hV`, in every system, `Rep` holds
+  under a reading exactly when the prenex Switch is admissible in it; with the prenex Switch it is
+  proved given `hV`, and under A, C, L and B it is not proved (`RepPrenex.lean`). ✱9's propositions written
   out as finite data (`Expr.lean`) whose quantifiers, all in front of an elementary expression, are
   universal ones followed by existential ones, if true in every structure without abstraction (one
   that need not have it, `QStruct`), are theorems of C, and of A, under every assignment

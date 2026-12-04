@@ -489,11 +489,22 @@ def render():
     w("  Switch each). Whether C and L prove the same expressions (each in its own order of quantifiers)")
     w("  is open.")
     p_total = total - sum(len(v) for v in simul["P"].values())
+    for n in ("PM.F9.rep_prenex", "PM.F9.star9_iff_star10_prenex", "PM.F9.rep_iff_prenexAdm",
+              "PM.F9.rep_russell_iff", "PM.F9.rep_iff_ofPrenex"):
+        assert decls[n]["exists"], n
     w("- The prenex Switch (R5), our earlier repair, kept for comparison: every theorem of C is a theorem")
     w("  with it (`Thm9.russell_toPrenex`); with it every theorem of B is a theorem of the definitions as")
     w("  printed (`Thm9.convention_toSwitch`), `Rep` for B gives `Rep` there (`Rep.toSwitch`), ✱10·12")
     w(f"  holds for every p without `Rep` (`distrib_switch`), and p. 142 has {p_total} of {total} combinations")
-    w("  (`PrenexSwitch.t1_2` …). Whether C or L derives it is open.")
+    w("  (`PrenexSwitch.t1_2` …). With it, under each definitions of ∨, in every system, `Rep` itself")
+    w("  holds, given a variable of every type (`rep_prenex`), so the agreement with ✱10 needs only that")
+    w("  assumption (`star9_iff_star10_prenex`). Whether the prenex Switch is admissible in C or in L (for")
+    w("  two prenex forms X and Y of one expression, ⊢ X gives ⊢ Y without the rule) is open. In every")
+    w("  system, given a variable of every type, `Rep` holds under a reading exactly when the prenex Switch")
+    w("  is admissible in it (`rep_iff_prenexAdm`): in C, exactly when C proves every theorem of the")
+    w("  definitions as printed with the prenex Switch (`rep_russell_iff`); in A, L and B, exactly when the")
+    w("  reading proves every theorem of its own definitions with it (`rep_iff_ofPrenex`). Under A, C, L")
+    w("  and B, `Rep` is not proved.")
     w("- Under B, the three combinations of ✱1·6 left open have no proof of the search's shape, in")
     w("  which ✱9·1 introduces each (∃) from a variable already introduced (PM/Found9/Simul.lean);")
     w("  whether those left open under A, C, L and B have a longer proof, such as the route by which")
@@ -621,8 +632,11 @@ def render_rules(w, uses, decls, combos, rule_free):
     w(f"- ✱9·31 by another route than PM's Dem. ({code(OTHER_ROUTE['A'])} under A, {code(OTHER_ROUTE['C'])} "
       f"in C, {code(OTHER_ROUTE['L'])} in L): ✱8·13 in C direct {oc['direct']}, through lemmas "
       f"{oc['closure']}; Switch in L direct {ol['direct']}, through lemmas {ol['closure']}.")
-    for n, what in (("PM.F9.Rep.distrib", "✱10·12 for every p, given `Rep` (`Rep.distrib`)"),
-                    ("PM.F9.qthm_toF9", "every ✱10 theorem, given `Rep` (`qthm_toF9`, `star9_iff_star10`)")):
+    for n, what in (("PM.F9.Rep.distrib",
+                     "✱10·12 for every p, given `Rep` and a variable of every type (`Rep.distrib`)"),
+                    ("PM.F9.qthm_toF9",
+                     "every ✱10 theorem, given `Rep` and a variable of every type (`qthm_toF9`, "
+                     "`star9_iff_star10`)")):
         d = decls[n]["uses"]
         cv = ", ".join(code(v) for v in d["C"]["via"]) or "none"
         lv = ", ".join(code(v) for v in d["L"]["via"]) or "none"

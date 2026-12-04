@@ -10,6 +10,62 @@ when a claim is withdrawn, **minor** for new results (new figures, rows or pages
 changes no figure and no claim; a change to layout alone, with nothing withdrawn, is minor if it adds a page
 and a patch otherwise. The latest version and its date are also in [CITATION.cff](CITATION.cff).
 
+## 2.5.0 — 2026-12-04
+
+- **`Rep` and the prenex Switch** (PM/Found9/RepPrenex.lean, PM/Found9.lean, PM/Found9/Equiv.lean,
+  PM/Found9/FromStar10.lean, AxiomCheck.lean, Checks/Star9Readings.lean, scripts/star9_readings.py,
+  docs/STAR9_READINGS.md, docs/STAR9_FOUNDATION.md, docs/REPAIRS.md, docs/ARCHITECTURE.md,
+  docs/PM_CLAIMS.md, README.md, data/roadmap.json, docs/ROADMAP.md): in every system, given a variable
+  of every type, `Rep` (✱1·2–✱1·6 for every ✱9 proposition) holds under a reading exactly when the
+  prenex Switch is admissible in it: whenever X and Y are two prenex forms of one expression, ⊢ X gives
+  ⊢ Y (`rep_iff_prenexAdm`). So, given that assumption: with the prenex Switch, under each definitions
+  of ∨, `Rep` is proved (`rep_prenex`) and ✱9's method agrees with ✱10's (`star9_iff_star10_prenex`);
+  in C, `Rep` holds exactly when C proves every theorem of the definitions as printed with the prenex
+  Switch (`rep_russell_iff`), and in A, L and B exactly when the reading proves every theorem of its
+  own definitions with it (`rep_iff_ofPrenex`). Under A, C, L and B `Rep` is not proved, and no result
+  here refutes it. The step from the admissible prenex Switch to `Rep` is an induction that replaces
+  one letter at a time, not a normal-form proof: the roadmap task "A normal-form proof of Rep" is in
+  progress, and its note says that the row names no reading, what is proved, and that the
+  admissibility of the prenex Switch is open under each of A, C, L and B. Open question 7 of
+  STAR9_FOUNDATION.md now asks whether the prenex Switch is admissible in C or in ✱9+, the sense in
+  which the repository calls ✱8·13 and Switch derivable in each other's systems; given a variable of
+  every type, it is question 1 (`Rep`) for those readings.
+- **What `Rep` under A, C, L and B would take** (docs/STAR9_FOUNDATION.md §6, docs/ROADMAP.md): the
+  sentences that said PM's "mere repetition" does not carry over to these readings, and that a proof of
+  `Rep` would need a normal-form theorem or a completeness theorem, now say what is shown: the
+  repetition is not shown to carry over, since the induction above takes its steps by the prenex
+  Switch, which none of the four has as a rule and which is not shown admissible in any of them; given
+  a variable of every type, a proof of `Rep` in one of them is a proof that the prenex Switch is
+  admissible there, which a normal-form theorem or a completeness theorem could give. ROADMAP.md says
+  that checking every theorem under both foundations waits for the task Rep, open under A, C, L and B,
+  and that with the prenex Switch `Rep` is proved, given a variable of every type.
+- **Wording** (docs/STAR9_FOUNDATION.md, docs/REPAIRS.md, docs/STAR9_DESIGN.md, docs/KERNEL_CENSUS.md,
+  data/roadmap.json, docs/ROADMAP.md, scripts/star9_readings.py, docs/STAR9_READINGS.md, and comments in
+  PM/Found9/Star9.lean, PM/Found9/Simul.lean, PM/Found9/FromStar10.lean, PM/Found9/RepPrenex.lean):
+  Landini's completeness theorem gives first-order instances in L if its proof carries over to the
+  Switch side condition used in reading L (`Sep`, REPAIRS.md R3), where the pages said only "if right".
+  PM's propositions for one quantified letter are named ✱9·3–✱9·521, not ✱9·3–✱9·52, and §6 of
+  STAR9_FOUNDATION.md says that ✱9·5–✱9·521 have the disjunctions in the order of ✱2·38, not the order
+  of ✱1·6 that `Rep` states; STAR9_DESIGN.md quotes PM's claim of p. 138 rather than attributing it to
+  ✱9·2–✱9·52. Open question 1 says that `star9_iff_star10` assumes both `Rep` and a variable of every
+  type, and that the roadmap's normal-form task names no reading. STAR9_READINGS.md states `Rep.distrib`
+  and `qthm_toF9` with both hypotheses. The prose lists of the kernel census's groups (a) and (b) name
+  Star9_31Printed and RepPrenex, as the census programs do.
+- **Measurements for 2.5.0** (docs/VERIFICATION.md, docs/TYPES_DESIGN.md, scripts/README.md,
+  docs/KERNEL_CENSUS.md, docs/STAR9_FOUNDATION.md, docs/PM_CLAIMS.md, tests/test_star9_readings.py,
+  scripts/kernel_census/KernelCensus.lean, scripts/kernel_census/type_as_term.lean): the hand-written
+  counts and file lengths name release 2.5.0. Every new declaration is axiom-free, and none has an
+  export name. AxiomCheck 2000 names (1968 before), 1993 axiom-free, the other 7 as before; AllAxioms
+  3776 declarations under `PM` (3722 before) and 42 private declarations, 40 using an axiom, as
+  before; besides the rule's own statements, 38 declarations that are not PM propositions use
+  comprehension (33 before): `prenexAdm_of_rep`, `rep_iff_prenexAdm`, `rep_russell_iff`,
+  `rep_iff_ofPrenex` and `star9_iff_star10_prenex` reach it through `thm9_toQ` and `qthm_toF9`, as
+  `star9_iff_star10` does. The kernel census puts the new module in group (b): (b) 1352 declarations
+  (1285 before), the derivation theorems D 1348 (1332), their closure 3188 (3131), with no axiom in
+  it, and no new entry at a universe level above `Type`. PM/Found9 has 5188 lines with PM/Found9.lean
+  (4748 before). PM_CLAIMS.md 34 rows checked, 22 partly checked and 13 not attempted, as before.
+  `lake build` 64 jobs (63 before).
+
 ## 2.4.0 — 2026-12-03
 
 - **Completeness of ✱9's working reading C for the expressions whose universal quantifiers come first**

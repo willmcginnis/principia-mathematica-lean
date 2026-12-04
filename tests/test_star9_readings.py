@@ -73,7 +73,7 @@ EXTRA_BY_READING = {r: [i for i in EXTRA_USED if i != "*9.3"] for r in ("A", "C"
 # route, without an exchange rule (PM/Found9/Star9_31Printed.lean).
 NOT_UNDER_A = ["*9.31"]
 OTHER_ROUTE_UNDER_A = ["*9.31"]
-FOUND9_LINES = 4748  # PM/Found9/*.lean and PM/Found9.lean, as docs/STAR9_FOUNDATION.md §9 states
+FOUND9_LINES = 5188  # PM/Found9/*.lean and PM/Found9.lean, as docs/STAR9_FOUNDATION.md §9 states
 
 
 def star(i):

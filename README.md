@@ -31,8 +31,10 @@ convention of our own, a cross-check. What each reading derives along PM's lines
 prints a demonstration, our reconstructions of its hints elsewhere), and how the lines of the proofs that
 cite a definition check under each reading's definitions: [docs/STAR9_READINGS.md](docs/STAR9_READINGS.md).
 ✱9's method is proved to agree with ✱10's (`star9_iff_star10`) given a variable of every type and PM's
-claim of p. 142 that ✱1·2–✱1·6 hold for every ✱9 proposition (`Rep`); `Rep` is not proved under any
-reading: [docs/STAR9_FOUNDATION.md](docs/STAR9_FOUNDATION.md).
+claim of p. 142 that ✱1·2–✱1·6 hold for every ✱9 proposition (`Rep`). `Rep` is proved with the prenex
+Switch, our earlier repair kept for comparison, given a variable of every type; under the four readings
+it is not proved, and, given that assumption, it holds exactly when the prenex Switch is admissible in
+the reading: [docs/STAR9_FOUNDATION.md](docs/STAR9_FOUNDATION.md).
 
 <!-- generated:star9-own-method:start -->
 **✱9 by its own method** (`PM/Found9/`, not counted in the progress figures): under reading A, which uses the printed definitions and takes the left quantifier first where ✱9 gives no order, this repository derives 27 of the 28 numbered assertions (✱9·2–✱9·521) along PM's lines. Of those, 11 follow printed demonstrations and 16 reconstruct hints. ✱9·31 is not derived along PM's lines under A; it is derived there by another route, without an exchange rule. Readings C, L and B each derive all 28 along PM's lines. What each reading derives, how, and with what qualifications: [docs/STAR9_READINGS.md](docs/STAR9_READINGS.md).

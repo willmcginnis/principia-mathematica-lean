@@ -37,7 +37,8 @@ variable {V : Ty → Type} {S : Sys V} {R : Reading}
     reading `R` of ✱9: a ✱10 formula is a ✱10 theorem exactly when the ✱9 proposition for which it
     stands under R's definitions is a ✱9 theorem under R. The assumptions: every type has a variable
     (PM's proofs take an individual for granted), and ✱1·2–✱1·6 hold in ✱9 under R for every
-    proposition (`Rep S R`, PM's claim on p. 142, not proved here under any reading). -/
+    proposition (`Rep S R`, PM's claim on p. 142; with the prenex Switch it is proved, given a variable
+    of every type, `rep_prenex` in PM/Found9/RepPrenex.lean, and under A, C, L and B it is not proved). -/
 theorem star9_iff_star10 (hV : ∀ τ, Nonempty (V τ)) (hR : Rep S R) (q : QF V) :
     QThm S q ↔ Thm9 S R (q.toF9 R.defs) :=
   ⟨qthm_toF9 hV hR, fun h => qiffMpRule (toQ_toF9 hV R.defs q) (thm9_toQ hV h)⟩

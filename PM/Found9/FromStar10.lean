@@ -9,10 +9,12 @@ import PM.Found9.Switch
   propositions can be simultaneously replaced by (x) . ψx or (∃x) . ψx. ... It follows, by mere
   repetition of the proofs, that the propositions of ✱1—✱5 hold when p, q, r are replaced by
   propositions containing any number of apparent variables." `Rep S R` states the conclusion of this
-  claim under the reading R: ✱1·2–✱1·6 for every ✱9 proposition. It is not proved here, under any
-  reading (see docs/STAR9_FOUNDATION.md for what the proofs of ✱9·3–✱9·52 do and do not give); `Rep`
-  for the alternative convention gives `Rep` for the definitions as printed with the prenex Switch
-  (`Rep.toSwitch`).
+  claim under the reading R: ✱1·2–✱1·6 for every ✱9 proposition. It is not proved in this file (see
+  docs/STAR9_FOUNDATION.md for what the proofs of ✱9·3–✱9·521 do and do not give); `Rep` for the
+  alternative convention gives `Rep` for the definitions as printed with the prenex Switch
+  (`Rep.toSwitch`). PM/Found9/RepPrenex.lean proves `Rep` with the prenex Switch, given a variable of
+  every type, and that, given that assumption, `Rep` holds under a reading exactly when the prenex
+  Switch is admissible in it; under A, C, L and B it is not proved.
 
   Given `Rep` and a variable of every type, every primitive of ✱10's method holds in ✱9's, and so every
   ✱10 theorem does (`qthm_toF9`), under every reading, by induction on the ✱10 derivation:

@@ -11,7 +11,7 @@ import PM.Found9.Star9_31Printed
 
   Here each of p, q, r in ✱1·2–✱1·6 is, independently, an elementary proposition, (x) . φx or
   (∃x) . φx with φ elementary (`OneVar`): 70 combinations besides the all-elementary ones. The proofs
-  use what the proofs of ✱9·3–✱9·52 use: ✱9·13 for a universal quantifier that the definitions put at
+  use what the proofs of ✱9·3–✱9·521 use: ✱9·13 for a universal quantifier that the definitions put at
   the front, ✱9·1 for an existential one, and an instance of ✱1·2–✱1·6 for the elementary matrix that
   is left, with a real variable to which ✱9·1 is applied where nothing else is at hand (as in ✱9·33).
   The tactic `search9` applies the first two steps as the definitions ✱9·01–✱9·08 present the
@@ -66,7 +66,7 @@ open PF
 
 variable {V : Ty → Type} {S : Sys V}
 
-/-- A letter of ✱9·3–✱9·52: an elementary proposition, (x) . φx or (∃x) . φx with φ elementary. -/
+/-- A letter of ✱9·3–✱9·521: an elementary proposition, (x) . φx or (∃x) . φx with φ elementary. -/
 inductive OneVar : PF V → Prop where
   | el (e : EF V) : OneVar (.el e)
   | all {τ : Ty} (φ : V τ → EF V) : OneVar (.all fun x => .el (φ x))

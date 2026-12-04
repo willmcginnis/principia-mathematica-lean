@@ -132,7 +132,7 @@ theorem f9_25 (p : EF V) (φ : V τ → EF V) :
     Thm9 S R (R.imp (.all fun x => .el (.or p (φ x))) (R.or (.el p) (Al φ))) :=
   by_defs (f9_23 fun x => .or p (φ x))                                           -- [✱9·23.(✱9·04)]
 
-/-! ## ✱9·3–✱9·52: ✱1·2–✱1·6 with one letter replaced by (x) . φx or (∃x) . φx -/
+/-! ## ✱9·3–✱9·521: ✱1·2–✱1·6 (✱1·6 in ✱2·38's order) with one letter replaced by (x) . φx or (∃x) . φx -/
 
 /-- ✱9·3 `⊢ :. (x) . φx . ∨ . (x) . φx : ⊃ . (x) . φx` (p. 140). Line (5) applies ✱9·21 to the function
     "φx . ∨ . (y) . φy", which contains an apparent variable; ✱9·21 is proved above for elementary

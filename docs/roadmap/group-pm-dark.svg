@@ -124,9 +124,10 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="326.0" y="404.8" font-size="13" font-weight="700" class="t1">✱1·2–✱1·6 for every</text>
 <text x="326.0" y="422.5" font-size="13" font-weight="700" class="t1">proposition of ✱9's method</text>
 <text x="326.0" y="440.2" font-size="13" font-weight="700" class="t1">(p. 142)</text>
-<circle cx="331.0" cy="456.9" r="4.25" class="sno"/>
-<text x="342.0" y="460.9" font-size="12" class="t2">not started · size L</text>
-<text x="326.0" y="478.9" font-size="12" class="t2">needs: nothing; can start now</text>
+<circle cx="331.0" cy="456.9" r="4.25" class="spo"/>
+<path d="M331.0,451.9 A5,5 0 0 1 331.0,461.9 Z" class="sp"/>
+<text x="342.0" y="460.9" font-size="12" class="t2">in progress · size L</text>
+<text x="326.0" y="478.9" font-size="12" class="t2">needs: nothing</text>
 <text x="610.0" y="387.1" font-size="13" font-weight="700" class="t1">Every theorem checked under</text>
 <text x="610.0" y="404.8" font-size="13" font-weight="700" class="t1">both foundations, ✱9's and</text>
 <text x="610.0" y="422.5" font-size="13" font-weight="700" class="t1">✱10's</text>

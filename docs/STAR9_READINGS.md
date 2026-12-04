@@ -125,7 +125,15 @@ Notes:
   with it (`Thm9.russell_toPrenex`); with it every theorem of B is a theorem of the definitions as
   printed (`Thm9.convention_toSwitch`), `Rep` for B gives `Rep` there (`Rep.toSwitch`), ✱10·12
   holds for every p without `Rep` (`distrib_switch`), and p. 142 has 70 of 70 combinations
-  (`PrenexSwitch.t1_2` …). Whether C or L derives it is open.
+  (`PrenexSwitch.t1_2` …). With it, under each definitions of ∨, in every system, `Rep` itself
+  holds, given a variable of every type (`rep_prenex`), so the agreement with ✱10 needs only that
+  assumption (`star9_iff_star10_prenex`). Whether the prenex Switch is admissible in C or in L (for
+  two prenex forms X and Y of one expression, ⊢ X gives ⊢ Y without the rule) is open. In every
+  system, given a variable of every type, `Rep` holds under a reading exactly when the prenex Switch
+  is admissible in it (`rep_iff_prenexAdm`): in C, exactly when C proves every theorem of the
+  definitions as printed with the prenex Switch (`rep_russell_iff`); in A, L and B, exactly when the
+  reading proves every theorem of its own definitions with it (`rep_iff_ofPrenex`). Under A, C, L
+  and B, `Rep` is not proved.
 - Under B, the three combinations of ✱1·6 left open have no proof of the search's shape, in
   which ✱9·1 introduces each (∃) from a variable already introduced (PM/Found9/Simul.lean);
   whether those left open under A, C, L and B have a longer proof, such as the route by which
@@ -168,8 +176,8 @@ inference or citation on the same line where it has one (section "Lines that cit
 | ✱10·1 | for every reading | yes | 0 | 0 | for every reading | no | 0 | 1 | `exDrinker_plus` |
 
 - ✱9·31 by another route than PM's Dem. (`f9_31_printed` under A, `f9_31_printed_any` in C, `f9_31_plus_any` in L): ✱8·13 in C direct 0, through lemmas 0; Switch in L direct 0, through lemmas 0.
-- ✱10·12 for every p, given `Rep` (`Rep.distrib`): ✱8·13 in C through lemmas 0 (none); Switch in L through lemmas 1 (`exDrinker_plus`).
-- every ✱10 theorem, given `Rep` (`qthm_toF9`, `star9_iff_star10`): ✱8·13 in C through lemmas 0 (none); Switch in L through lemmas 1 (`exDrinker_plus`).
+- ✱10·12 for every p, given `Rep` and a variable of every type (`Rep.distrib`): ✱8·13 in C through lemmas 0 (none); Switch in L through lemmas 1 (`exDrinker_plus`).
+- every ✱10 theorem, given `Rep` and a variable of every type (`qthm_toF9`, `star9_iff_star10`): ✱8·13 in C through lemmas 0 (none); Switch in L through lemmas 1 (`exDrinker_plus`).
 
 **(c) The combinations of p. 142.**
 

@@ -322,14 +322,22 @@ those of different disjuncts interleaved in any order (`Merge`).
 reorders the quantifiers of the disjuncts of a nested expression, where ✱8·13 and Switch move only
 quantifiers of parts joined at the matrix. A step of ✱8·13 or of Switch at the front is a step of it
 (`exch_here_prenex`, `switch_here_prenex`), and every theorem of C is a theorem with it
-(`Thm9.russell_toPrenex`) **[MEAS]**. Whether C or L derives it is open: it is sound, so Landini's
-completeness theorem for ✱9+ (2000, §5) **[DOC]**, if right, gives its first-order instances in L; we
-have not formalized that.
+(`Thm9.russell_toPrenex`) **[MEAS]**. Whether it is admissible in C or in L (for two prenex forms X
+and Y of one expression, ⊢ X gives ⊢ Y without the rule) is open: it is sound, so Landini's
+completeness theorem for ✱9+ (2000, §5) **[DOC]**, if its proof carries over to the Switch side
+condition used in reading L (`Sep`, R3), gives its first-order instances in L; we have not formalized
+that. In every system, given a variable of every type, `Rep` (✱1·2–✱1·6 for every
+✱9 proposition) holds under a reading exactly when the prenex Switch is admissible in it
+(`rep_iff_prenexAdm`, PM/Found9/RepPrenex.lean): in C, exactly when C proves every theorem of the
+definitions as printed with the prenex Switch (`rep_russell_iff`) **[MEAS]**. Under A, C, L and B,
+`Rep` is not proved.
 
 **Why kept.** For comparison: it is derivable in ✱10 (`switch_q10`) and sound, and with it every theorem
 of B is a theorem of the definitions as printed (`Thm9.convention_toSwitch`), `Rep` for B gives `Rep`
-there (`Rep.toSwitch`), ✱10·12 holds for every p without `Rep` (`distrib_switch`), and p. 142 has all 70
-combinations (`PrenexSwitch.t1_2` …) **[MEAS]**. It is not the working repair: it is our construction,
+there without a variable of every type (`Rep.toSwitch`), ✱10·12 holds for every p without `Rep` (`distrib_switch`), and p. 142 has all 70
+combinations (`PrenexSwitch.t1_2` …); with it, under each definitions of ∨, `Rep` holds for every
+proposition, given a variable of every type (`rep_prenex`), so the agreement with ✱10 needs only that
+assumption (`star9_iff_star10_prenex`) **[MEAS]**. It is not the working repair: it is our construction,
 broader than the authors' rule or Landini's.
 
 **Reversible.** Off unless a reading sets it; none of A, C, L, B does.

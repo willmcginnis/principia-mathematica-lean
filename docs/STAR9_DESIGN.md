@@ -23,8 +23,11 @@ measured.
   - ✱9·13 a real variable may be turned into an apparent one (generalization; a rule, not an implication).
   - ✱9·14 if φx is significant and a has the type of x, φa is significant, and vice versa.
   - ✱9·15 if for some a there is a proposition φa, there is a function φx̂, and vice versa.
-- The claim: ✱9·2–✱9·52 show that (x).φx and (∃x).φx may replace p, q, r in ✱1·2–✱1·6. "When this has
-  been proved, the previous proofs of subsequent propositions in ✱2—✱5 become applicable." **[DOC] p. 138**
+- The claim: "we have to prove that propositions of the forms (x) . φx and (∃x) . φx may replace one or
+  more of the propositions p, q, r in ✱1·2—·6", and "When this has been proved, the previous proofs of
+  subsequent propositions in ✱2—✱5 become applicable." **[DOC] p. 138** ✱9·3–✱9·521 treat one
+  quantified letter with φ elementary. In the six propositions ✱9·5–✱9·521, PM uses the disjunct
+  order of ✱2·38, not that of ✱1·6.
 - PM warns that this is shown one apparent variable at a time. Mathematical induction may *not* be used
   to get it for any number of apparent variables at this stage. **[DOC] p. 135**
 
@@ -54,9 +57,11 @@ measured.
 - Fidelity: highest. It is ✱9 as written.
 - Soundness: by structural induction, as for ✱1. The definitions must be shown to agree with the usual
   semantics of the prenex form. **[EST]** moderate.
-- Cost: high. ✱1·2–✱1·6 hold only for elementary formulas. Getting ✱2–✱5 for quantified formulas needs
-  ✱9·3–✱9·52 and then a meta-theorem over prefixes of any length. PM forbids that induction at this
-  stage (§1); a faithful version would prove it for each fixed prefix length. **[EST]** several days.
+- Cost: high. ✱1·2–✱1·6 are primitive only for elementary propositions. One approach to extending
+  ✱2–✱5 to quantified propositions would start with the one-letter cases in ✱9·3–✱9·521 and then
+  address longer prefixes. PM forbids mathematical induction over the number of apparent variables at
+  this stage (§1), so a faithful version would treat each fixed prefix length separately. **[EST]**
+  several days.
 - ✱10 then needs: a proof that ✱10·12 is "a mere example of q ⊃ q" (PM p. 146), and the rest of ✱10
   over prenex formulas.
 
@@ -145,4 +150,4 @@ later as a separate file that proves ✱9's claim for prefixes of fixed length.
 - ✱11: done (PM/Star11.lean).
 - ✱12–✱14, ✱20: the decisions on function variables, orders and reducibility are in
   docs/TYPES_DESIGN.md; ✱12, ✱13 and parts of ✱14 and ✱20 are done.
-- Optional: option (a) as a separate file, proving ✱9·3–✱9·52 for one quantifier.
+- Optional: option (a) as a separate file, proving ✱9·3–✱9·521 for one quantifier.

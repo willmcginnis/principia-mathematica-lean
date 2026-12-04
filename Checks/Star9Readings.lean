@@ -274,7 +274,9 @@ open Star9Readings in
       ``PM.F9.exch_not_general, ``PM.F9.switch_wide_unsound, ``PM.F9.switch_converse,
       ``PM.F9.switch_russell, ``PM.F9.exch_plus, ``PM.F9.Thm9.russell_toPrenex,
       ``PM.F9.ExchStep.symm, ``PM.F9.inst, ``PM.F9.idt, ``PM.F9.ai, ``PM.F9.f9_31_printed,
-      ``PM.F9.f9_31_printed_any, ``PM.F9.f9_31_plus_any] do
+      ``PM.F9.f9_31_printed_any, ``PM.F9.f9_31_plus_any, ``PM.F9.rep_prenex,
+      ``PM.F9.star9_iff_star10_prenex, ``PM.F9.rep_iff_prenexAdm, ``PM.F9.rep_russell_iff,
+      ``PM.F9.rep_iff_ofPrenex] do
     let r ← liftTermElabM (readingsOf n)
     let ok := env.contains n
     let mut parts : Array String := #[]
