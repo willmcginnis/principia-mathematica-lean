@@ -1,7 +1,7 @@
 {
  "meta": {
   "what": "Progress of the formalization at one commit, measured by scripts/progress.py from the files committed there (docs/PROGRESS.md). Every number is computed; none is entered by hand.",
-  "commit": "25052b7a704f57befded08085e0990a160d7f2dd",
+  "commit": "8d72d53bf1640361c5bf5c047899220f09276327",
   "commit_date": "2026-12-04",
   "measured_by": "scripts/progress.py 1.5.0",
   "totals_from": [
@@ -487,8 +487,8 @@
    "id": "axiomcheck",
    "file": "AxiomCheck.lean",
    "what": "theorems and models whose axioms it prints",
-   "total": 2000,
-   "count": 1993,
+   "total": 2039,
+   "count": 2032,
    "count_means": "use no axiom",
    "with_axiom": [
     "PM.QModel.classical",
