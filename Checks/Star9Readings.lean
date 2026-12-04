@@ -28,6 +28,11 @@
 -- it is counted by the separate derivation of ✱9·31 that uses no rule (`f9_31_printed`,
 -- `f9_31_printed_any`, `f9_31_plus_any`), not by the search; `searchA` says whether the search alone
 -- finds a combination under A.
+-- With drinkers (PM/Found9/SimulDrinker.lean): each combination is proved again under A's definitions
+-- (`search9`, ✱9·31's separate derivation, else `search9d`) and in L (also `search9s`); `drinkersA`
+-- and `drinkersL` count the drinkers in the proof found (`drinker9_printed`, `drinker9_plus`), and
+-- `stepsLD` the static Switch-occurrence count for L's proof (each use of a lemma counting that lemma's
+-- occurrences).
 import Lean
 import PM
 open Lean Elab Command Meta
@@ -204,6 +209,24 @@ def comboTerm (k : String) (forms : List Char) (reading defs tac : String) : Str
   "(ψ : V τ₂ → PM.F9.EF V) (χ : V τ₃ → PM.F9.EF V) (a b c : PM.F9.EF V) (x₁ : V τ₁) (x₂ : V τ₂) " ++
   s!"(x₃ : V τ₃) => (by {tac} : PM.F9.Thm9 S PM.F9.Reading.{reading} ((PM.F9.{k} {args}).read .{defs}))"
 
+/-- `comboTerm` with a variable of every type (`hV`) in place of the three variables, as the theorems
+    of PM/Found9/SimulDrinker.lean take it, for the search with drinkers. -/
+def comboTermD (k : String) (forms : List Char) (reading defs tac : String) : String :=
+  let args := " ".intercalate ((forms.zipIdx).map fun (f, i) => letterStr i f)
+  "fun (V : PM.Ty → Type) (S : PM.Sys V) (τ₁ τ₂ τ₃ : PM.Ty) (φ : V τ₁ → PM.F9.EF V) " ++
+  "(ψ : V τ₂ → PM.F9.EF V) (χ : V τ₃ → PM.F9.EF V) (a b c : PM.F9.EF V) " ++
+  s!"(hV : ∀ τ, Nonempty (V τ)) => (by {tac} : PM.F9.Thm9 S PM.F9.Reading.{reading} " ++
+  s!"((PM.F9.{k} {args}).read .{defs}))"
+
+/-- The occurrences of the constant `n` in an expression. -/
+def countConst (n : Name) : Expr → Nat
+  | .const c _ => if c == n then 1 else 0
+  | .app f a => countConst n f + countConst n a
+  | .lam _ t b _ | .forallE _ t b _ => countConst n t + countConst n b
+  | .letE _ t v b _ => countConst n t + countConst n v + countConst n b
+  | .mdata _ b | .proj _ _ b => countConst n b
+  | _ => 0
+
 /-- Elaborate a term given as text; `none` if it fails (an error, an error placeholder or a hole left). The
     messages of a failed search are discarded. -/
 def elabText (s : String) : TermElabM (Option Expr) := do
@@ -276,7 +299,9 @@ open Star9Readings in
       ``PM.F9.ExchStep.symm, ``PM.F9.inst, ``PM.F9.idt, ``PM.F9.ai, ``PM.F9.f9_31_printed,
       ``PM.F9.f9_31_printed_any, ``PM.F9.f9_31_plus_any, ``PM.F9.rep_prenex,
       ``PM.F9.star9_iff_star10_prenex, ``PM.F9.rep_iff_prenexAdm, ``PM.F9.rep_russell_iff,
-      ``PM.F9.rep_iff_ofPrenex] do
+      ``PM.F9.rep_iff_ofPrenex, ``PM.F9.drinker9_printed, ``PM.F9.drinker9_plus,
+      ``PM.F9.rep_oneVar_printed, ``PM.F9.rep_oneVar_plus, ``PM.F9.PrintedDrinker.t1_6,
+      ``PM.F9.WithSwitchDrinker.t1_6] do
     let r ← liftTermElabM (readingsOf n)
     let ok := env.contains n
     let mut parts : Array String := #[]
@@ -296,7 +321,12 @@ open Star9Readings in
       ("B", [PM.F9.Convention.open1_2, PM.F9.Convention.open1_3, PM.F9.Convention.open1_4,
         PM.F9.Convention.open1_5, PM.F9.Convention.open1_6]),
       ("P", [PM.F9.PrenexSwitch.open1_2, PM.F9.PrenexSwitch.open1_3, PM.F9.PrenexSwitch.open1_4,
-        PM.F9.PrenexSwitch.open1_5, PM.F9.PrenexSwitch.open1_6])] do
+        PM.F9.PrenexSwitch.open1_5, PM.F9.PrenexSwitch.open1_6]),
+      ("AD", [PM.F9.PrintedDrinker.open1_2, PM.F9.PrintedDrinker.open1_3, PM.F9.PrintedDrinker.open1_4,
+        PM.F9.PrintedDrinker.open1_5, PM.F9.PrintedDrinker.open1_6]),
+      ("LD", [PM.F9.WithSwitchDrinker.open1_2, PM.F9.WithSwitchDrinker.open1_3,
+        PM.F9.WithSwitchDrinker.open1_4, PM.F9.WithSwitchDrinker.open1_5,
+        PM.F9.WithSwitchDrinker.open1_6])] do
     let parts := (["*1.2", "*1.3", "*1.4", "*1.5", "*1.6"].zip l).map fun (p, o) => s!"\"{p}\": {show1 o}"
     logInfo m!"\{\"kind\": \"simul\", \"reading\": \"{r}\", \"open\": \{{", ".intercalate parts}}}"
   -- each combination of p. 142: found under A's definitions without a rule (the same proposition in A
@@ -321,6 +351,18 @@ open Star9Readings in
       let inL ← liftTermElabM <| elabText (comboTerm k forms "withSwitch" "plus"
         s!"first | (search9s <;> {close}) | exact PM.F9.f9_31_plus_any .basic φ")
       let same ← liftTermElabM <| comboSame k forms
+      -- with drinkers: under A's definitions (which C shares) and in L
+      let dA ← liftTermElabM <| elabText (comboTermD k forms "printed" "printed"
+        "first | (search9; done) | exact PM.F9.f9_31_printed φ | search9d hV")
+      let dL ← liftTermElabM <| elabText (comboTermD k forms "withSwitch" "plus"
+        "first | (search9; done) | exact PM.F9.f9_31_plus_any .basic φ | (search9s; done) | search9d hV")
+      let drA := match dA with
+        | some e => toString (countConst ``PM.F9.drinker9_printed e) | none => "null"
+      let drL := match dL with
+        | some e => toString (countConst ``PM.F9.drinker9_plus e) | none => "null"
+      let stepsLD ← match dL with
+        | some e => pure (toString (← liftTermElabM (stepsIn "L" e)).size)
+        | none => pure "null"
       let stepsC ← match inC with
         | some e => pure (some (← liftTermElabM (stepsIn "C" e)))
         | none => pure none
@@ -329,4 +371,4 @@ open Star9Readings in
         | none => pure "null"
       let sC := match stepsC with | some s => toString s.size | none => "null"
       let kC := match stepsC with | some s => jstr s | none => "null"
-      logInfo m!"\{\"kind\": \"combo\", \"id\": \"{cid}\", \"provedA\": {inA.isSome}, \"searchA\": {searchA.isSome}, \"provedC\": {inC.isSome}, \"stepsC\": {sC}, \"kindsC\": {kC}, \"plainL\": {plainL.isSome}, \"provedL\": {inL.isSome}, \"stepsL\": {stepsL}, \"sameAsA\": {same}}"
+      logInfo m!"\{\"kind\": \"combo\", \"id\": \"{cid}\", \"provedA\": {inA.isSome}, \"searchA\": {searchA.isSome}, \"provedC\": {inC.isSome}, \"stepsC\": {sC}, \"kindsC\": {kC}, \"plainL\": {plainL.isSome}, \"provedL\": {inL.isSome}, \"stepsL\": {stepsL}, \"sameAsA\": {same}, \"drinkersA\": {drA}, \"drinkersL\": {drL}, \"stepsLD\": {stepsLD}}"

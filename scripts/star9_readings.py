@@ -9,8 +9,9 @@ sources:
 
 - Checks/Star9Readings.lean (run with `lake env lean`), which reads from the statements of the Lean
   theorems under which readings each ✱9 proposition is derived, prints the combinations of p. 142 that
-  each reading leaves open (PM/Found9/Simul.lean), and measures where C's proofs use ✱8·13 and L's use
-  Switch;
+  each reading leaves open (PM/Found9/Simul.lean, and with drinkers PM/Found9/SimulDrinker.lean),
+  measures where C's proofs use ✱8·13 and L's use Switch, and counts the drinkers in the proofs with
+  drinkers;
 - PM/Found9/Star9.lean, whose lines that cite a definition ("[(4).(✱9·06)]", in PM's Dem. lines or in
   our reconstruction of a hint) are listed with how Lean checks them: `by_defs` in a proof for every
   reading checks the definitional part of the step (after any inference or citation on the same line)
@@ -321,7 +322,8 @@ def render():
     w("not edit by hand. `tests/test_star9_readings.py` checks that this file is")
     w("up to date and pins its numbers. The readings and the repairs behind them:")
     w("[REPAIRS.md](REPAIRS.md); the foundation: [STAR9_FOUNDATION.md](STAR9_FOUNDATION.md). Every result")
-    w("here is **[MEAS]**.")
+    w("here is **[MEAS]**. The `Simul.lean` coverage figures are those of release 2.5.0, unchanged in")
+    w("release 3.0.0. The drinker counts and rule-occurrence measurements are for release 3.0.0.")
     w("")
     w("- **A, as printed**: ✱9·01–✱9·08 as printed (`PF.orPrinted`, `Reading.printed`), kept so that what")
     w("  PM printed stays visible.")
@@ -408,14 +410,37 @@ def render():
     w("| ✱10·01, ✱10·1, ✱10·11, ✱10·12 (✱10·12 for an elementary p) | " + cells_of(
         lambda r: f"{sum(r in p['readings'] for p in tenth)} of {len(tenth)}") + " |")
     total = sum(COMBOS.values())
-    w("| p. 142, one apparent variable per letter: combinations proved (✱1·2 `x`, which is ✱9·31, by its "
-      "separate derivation) | " + cells_of(
+    w("| p. 142, one apparent variable per letter: combinations covered in `Simul.lean` (✱1·2 `x`, "
+      "which is ✱9·31, by its separate derivation) | " + cells_of(
         lambda r: f"{total - sum(len(v) for v in simul[r].values())} of {total}") + " |")
 
     def uncovered(r):
         parts = [f"{star(k)} {', '.join('`' + c + '`' for c in v)}" for k, v in simul[r].items() if v]
         return "; ".join(parts) if parts else "none"
-    w("| not covered (forms of p, q, r) | " + cells_of(uncovered) + " |")
+    w("| not covered by the search (forms of p, q, r) | " + cells_of(uncovered) + " |")
+    # with drinkers (PM/Found9/SimulDrinker.lean): A's and C's from the definitions as printed with any
+    # rule (`PrintedDrinker`), L's from ✱9+'s (`WithSwitchDrinker`); B's not attempted
+    drink = {"A": "AD", "C": "AD", "L": "LD"}
+    for r, k in drink.items():
+        assert all(not v for v in simul[k].values()), (r, simul[k])
+    assert all(c["drinkersA"] is not None and c["drinkersL"] is not None for c in combos), combos
+    n_dA = sum(1 for c in combos if c["drinkersA"])
+    n_dL = sum(1 for c in combos if c["drinkersL"])
+    assert decls["PM.F9.PrintedDrinker.t1_6"]["readings"] == ["A", "C"], decls["PM.F9.PrintedDrinker.t1_6"]
+    assert decls["PM.F9.PrintedDrinker.t1_6"]["uses"]["C"]["closure"] == 0, decls["PM.F9.PrintedDrinker.t1_6"]
+    assert decls["PM.F9.WithSwitchDrinker.t1_6"]["readings"] == ["L"], decls["PM.F9.WithSwitchDrinker.t1_6"]
+    assert decls["PM.F9.rep_oneVar_printed"]["readings"] == ["A", "C"]
+    assert decls["PM.F9.rep_oneVar_plus"]["readings"] == ["L"]
+
+    def with_drinkers(r):
+        if r not in drink:
+            return "not attempted (Notes)"
+        n = total - sum(len(v) for v in simul[drink[r]].values())
+        return f"{n} of {total}" + (", without ✱8·13" if r == "C" else "")
+    w("| p. 142 with drinkers (PM/Found9/SimulDrinker.lean), given a variable of every type: combinations "
+      "proved (`RepOneVar`) | " + cells_of(with_drinkers) + " |")
+    w("| of which the proof uses a drinker | " + cells_of(
+        lambda r: str(n_dA) if r in ("A", "C") else (str(n_dL) if r == "L" else "—")) + " |")
     every_p = {"A": "given `Rep` and a variable of every type (`Rep.distrib`)",
                "C": "given `Rep` and a variable of every type (`Rep.distrib`)",
                "L": "given `Rep` and a variable of every type (`Rep.distrib`)",
@@ -442,7 +467,12 @@ def render():
         res = [star(u["id"]) + (" along PM's lines" if u["id"] in rule_free[r] else "")
                for u in uses[r] if u["closure"] > 0]
         n = sum(1 for c in combos if c[f"proved{r}"] and (c[f"steps{r}"] or 0) > 0)
-        return ", ".join(res) + f"; {n} combinations of p. 142"
+        if r == "C":  # with drinkers C proves all of them without ✱8·13 (`PrintedDrinker`)
+            return ", ".join(res) + f"; {n} combinations of p. 142 by the search (with drinkers, all {total} without it)"
+        # L's proofs with drinkers use Switch through the drinker (`drinker9_plus`): the ones its search leaves
+        left_l = sum(len(v) for v in simul["L"].values())
+        assert left_l == n_dL, (left_l, n_dL)
+        return ", ".join(res) + f"; {n} combinations of p. 142 by the search, and the {left_l} it leaves, with drinkers"
     w("| results whose proofs use the rule | " + cells_of(needing) + " |")
     w("")
     w("Notes:")
@@ -495,20 +525,36 @@ def render():
     w("- The prenex Switch (R5), our earlier repair, kept for comparison: every theorem of C is a theorem")
     w("  with it (`Thm9.russell_toPrenex`); with it every theorem of B is a theorem of the definitions as")
     w("  printed (`Thm9.convention_toSwitch`), `Rep` for B gives `Rep` there (`Rep.toSwitch`), ✱10·12")
-    w(f"  holds for every p without `Rep` (`distrib_switch`), and p. 142 has {p_total} of {total} combinations")
-    w("  (`PrenexSwitch.t1_2` …). With it, under each definitions of ∨, in every system, `Rep` itself")
-    w("  holds, given a variable of every type (`rep_prenex`), so the agreement with ✱10 needs only that")
-    w("  assumption (`star9_iff_star10_prenex`). Whether the prenex Switch is admissible in C or in L (for")
-    w("  two prenex forms X and Y of one expression, ⊢ X gives ⊢ Y without the rule) is open. In every")
-    w("  system, given a variable of every type, `Rep` holds under a reading exactly when the prenex Switch")
-    w("  is admissible in it (`rep_iff_prenexAdm`): in C, exactly when C proves every theorem of the")
-    w("  definitions as printed with the prenex Switch (`rep_russell_iff`); in A, L and B, exactly when the")
-    w("  reading proves every theorem of its own definitions with it (`rep_iff_ofPrenex`). Under A, C, L")
-    w("  and B, `Rep` is not proved.")
-    w("- Under B, the three combinations of ✱1·6 left open have no proof of the search's shape, in")
-    w("  which ✱9·1 introduces each (∃) from a variable already introduced (PM/Found9/Simul.lean);")
-    w("  whether those left open under A, C, L and B have a longer proof, such as the route by which")
-    w("  ✱9·31 is derived under A, is open.")
+    w(f"  holds for every p without `Rep` (`distrib_switch`), and p. 142 has {p_total} of {total} combinations,")
+    w("  given a variable of every type (`PrenexSwitch.t1_2` …). With it, under each definitions of ∨, in")
+    w("  every system, `Rep` itself holds, given a variable of every type (`rep_prenex`), so the agreement")
+    w("  with ✱10 needs only that assumption (`star9_iff_star10_prenex`). Whether the prenex Switch is")
+    w("  admissible in C or in L (for two prenex forms X and Y of one expression, ⊢ X gives ⊢ Y without the")
+    w("  rule) is open. In every system, given a variable of every type, `Rep` holds under a reading exactly")
+    w("  when the prenex Switch is admissible in it (`rep_iff_prenexAdm`): in C, exactly when C proves every")
+    w("  theorem of the definitions as printed with the prenex Switch (`rep_russell_iff`); in A, L and B,")
+    w("  exactly when the reading proves every theorem of its own definitions with it (`rep_iff_ofPrenex`).")
+    w("  Under A, C, L and B, `Rep` is not proved.")
+    for n in ("PM.F9.drinker9_printed", "PM.F9.drinker9_plus"):
+        assert decls[n]["exists"], n
+    assert decls["PM.F9.drinker9_printed"]["readings"] == ["A", "C"]
+    assert decls["PM.F9.drinker9_printed"]["uses"]["C"]["closure"] == 0
+    assert decls["PM.F9.drinker9_plus"]["readings"] == ["L"]
+    w("- With drinkers (PM/Found9/Drinker.lean, PM/Found9/SimulDrinker.lean): the drinker")
+    w("  (∃c) g (c′) . χc ⊃ χc′, for every elementary function χ and every list g of quantifiers that")
+    w("  bind no variable between its two, is a theorem under the definitions as printed with any rule")
+    w("  (`drinker9_printed`, from ✱9·1 for a function constant at a proposition with apparent variables,")
+    w("  without ✱8·13) and in ✱9+ (`drinker9_plus`, with Switch), given a variable of every type. ✱9·12")
+    w("  with a drinker as the premiss gives an existential quantifier a value chosen before a later")
+    w("  universal quantifier of the same type, of which χ implies χ of the later variable. So every")
+    w("  combination of p. 142 for one apparent variable per letter is proved under A, in C without ✱8·13")
+    w("  and in L (`PrintedDrinker.t1_2` …, `WithSwitchDrinker.t1_2` …; as `Rep` for such letters,")
+    w("  `rep_oneVar_printed`, `rep_oneVar_plus`), given a variable of every type. Under B the search, in")
+    w("  which ✱9·1 introduces each (∃) from a variable already introduced, finds no proof of the three")
+    w("  combinations of ✱1·6 it leaves (PM/Found9/Simul.lean). The drinker step is not used there: the")
+    w("  convention takes out every quantifier of the negated premiss, the drinker's (∃c′) among them,")
+    w("  before the conclusion's first existential one, and so before the universal one after it whose")
+    w("  variable the drinker step gives c′. Whether ✱9's rules prove the three under B is open.")
     w("")
     render_rules(w, uses, decls, combos, rule_free)
     w("## Lines that cite a definition")
@@ -575,9 +621,13 @@ def render_rules(w, uses, decls, combos, rule_free):
     w("✱1·2 `x`, which is ✱9·31: under A, in C and in L it is taken by the separate derivation of ✱9·31")
     w("that uses no rule (`f9_31_printed`, `f9_31_printed_any`, `f9_31_plus_any`), not by the search;")
     w("*steps* is the number of steps of the rule in the proof found (each use of a lemma counts that")
-    w("lemma's occurrences). \"Derived under A\" means derived by our proofs under A's definitions, without a")
-    w("rule, as the same proposition; \"not derived\" means not derived by our proofs, and whether ✱9's")
-    w("rules derive it by a longer route stays open.")
+    w("lemma's occurrences). In the last column of (c), each reference to a lemma contributes the Switch")
+    w("occurrences in its dependency closure (its count *through lemmas*). This count includes branches")
+    w("for other quantifier kinds and does not unfold the recursion for the drinker's particular list `g`.")
+    w("\"Derived under A\" means derived under A's definitions, without a rule, as the same proposition: in")
+    w("(b) by our proofs, in (c) by the search of Simul.lean, where \"no\" means the search does not find")
+    w("it (the drinker columns give the proofs with drinkers, which derive all")
+    w(f"{sum(COMBOS.values())} under A, given a variable of every type).")
     w("")
     w("**(a) Steps of PM's own proofs taken by the rule.**")
     w("")
@@ -656,28 +706,57 @@ def render_rules(w, uses, decls, combos, rule_free):
     by_search = [c for c in plain_c if c["searchA"]]
     by_other = [c["id"] for c in plain_c if not c["searchA"]]
     assert by_other == ["*1.2 x"], by_other  # ✱9·31, by its separate derivation
-    w(f"Of {len(combos)} combinations, C proves {len(plain_c) + len(with_c)}: {len(plain_c)} without ✱8·13")
-    w(f"(exactly those derived under A, the same propositions: {len(by_search)} found by the search, and")
-    w(f"{star(by_other[0])}, which is ✱9·31, by its separate derivation), and {len(with_c)} with it; {len(open_c)} are")
-    w(f"not covered. L proves {len(plain_l) + len(with_l)}: {len(plain_l)} without Switch ({len(plain_la)} of them")
-    w(f"also derived under A, the same proposition), and {len(with_l)} with it; {len(open_l)} are not covered.")
+    # C's cases without ✱8·13 are exactly A's in Simul.lean; ✱1·2 x is among L's without Switch
+    assert {c["id"] for c in plain_c} == {c["id"] for c in combos if c["provedA"]}
+    assert by_other[0] in [c["id"] for c in plain_l], "✱1·2 x in L by its separate derivation"
+    w(f"Of the {len(combos)} combinations, `Simul.lean` covers {len(plain_c) + len(with_c)} in C. Its {len(plain_c)} cases without ✱8·13 are the same")
+    w(f"propositions covered there under A. The search supplies {len(by_search)} of those proofs, and the separate")
+    w(f"derivation of ✱9·31 supplies {star(by_other[0])}. The C search supplies {len(with_c)} further proofs with ✱8·13, leaving")
+    w(f"{len(open_c)} cases uncovered. In L, `Simul.lean` covers {len(plain_l) + len(with_l)} cases. Of the {len(plain_l)} proved without Switch, {len(plain_la)} have")
+    w(f"the same proposition covered in `Simul.lean` under A. The {len(plain_l)} include the separate derivation of")
+    w(f"{star(by_other[0])}. The L search supplies {len(with_l)} further proofs with Switch, leaving {len(open_l)} cases uncovered.")
     w("")
-    w("| Combination | Steps of ✱8·13 in C (kinds) | Steps of Switch in L | Derived under A | L's proposition is A's |")
-    w("|---|---|---|---|---|")
+    d_a = [c for c in combos if c["drinkersA"]]
+    d_l = [c for c in combos if c["drinkersL"]]
+    w(f"With drinkers (PM/Found9/SimulDrinker.lean), given a variable of every type, all {len(combos)} are")
+    w(f"proved under A's definitions, so under A and in C without ✱8·13, {len(d_a)} of them with a drinker")
+    w(f"(`drinker9_printed`), and all {len(combos)} in L, {len(d_l)} of them with a drinker (`drinker9_plus`,")
+    w("whose proof uses Switch); the searches of Simul.lean are tried first. The table lists the")
+    w("combinations that a search proves with the rule, that a search leaves open, or that the proof with")
+    w("drinkers takes with a drinker.")
+    w("")
+    w("| Combination | Steps of ✱8·13 in C (kinds) | Steps of Switch in L | Derived under A by the search | L's proposition is A's | Drinkers under A's definitions (A, C) | Drinkers in L (static Switch occurrences through lemmas) |")
+    w("|---|---|---|---|---|---|---|")
     for c in combos:
-        if not ((c["provedC"] and c["stepsC"] > 0) or (c["provedL"] and not c["plainL"])):
+        if not ((c["provedC"] and c["stepsC"] > 0) or (c["provedL"] and not c["plainL"]) or not c["provedC"]
+                or not c["provedL"] or c["drinkersA"] or c["drinkersL"]):
             continue
-        sc = f"{c['stepsC']} ({kinds_str(c['kindsC'])})" if c["provedC"] else "not covered"
+        sc = (f"{c['stepsC']} ({kinds_str(c['kindsC'])})" if c["stepsC"] else "0") if c["provedC"] \
+            else "not covered"
         sl = str(c["stepsL"]) if c["provedL"] and not c["plainL"] else ("0" if c["plainL"] else "not covered")
-        w(f"| {star(c['id'])} | {sc} | {sl} | {'yes' if c['provedA'] else 'no'} | {'yes' if c['sameAsA'] else 'no'} |")
+        da = str(c["drinkersA"])
+        dl = f"{c['drinkersL']} ({c['stepsLD']})"
+        w(f"| {star(c['id'])} | {sc} | {sl} | {'yes' if c['provedA'] else 'no'} | {'yes' if c['sameAsA'] else 'no'} | {da} | {dl} |")
     w("")
-    w("Not covered in C: " + ", ".join(star(c["id"]) for c in open_c) + ".")
-    w("Not covered in L: " + ", ".join(star(c["id"]) for c in open_l) + ".")
+    for para in ("Not covered by the search in C: " + ", ".join(star(c["id"]) for c in open_c)
+                 + "; each is proved with drinkers, given a variable of every type, without ✱8·13.",
+                 "Not covered by the search in L: " + ", ".join(star(c["id"]) for c in open_l)
+                 + "; each is proved with drinkers, given a variable of every type."):
+        w(textwrap.fill(para, 100, break_on_hyphens=False))
     diff = [c for c in combos if not c["sameAsA"]]
+    # what the searches of Simul.lean find among them (✱1·2 `x`, ✱9·31's separate derivation, is not one of
+    # them), and that the proofs with drinkers prove each reading's own form of every one
+    assert all(c["id"] != "*1.2 x" and c["provedA"] == c["searchA"] for c in diff), diff
+    assert all(c["drinkersA"] is not None and c["drinkersL"] is not None for c in diff), diff
+    found_a = [c for c in diff if c["searchA"]]
+    found_c = [c for c in diff if c["provedC"]]
+    assert all(c in found_c for c in found_a), (found_a, found_c)
+    names = lambda cs: ", ".join(star(c["id"]) for c in cs) or "none"
+    more_c = [c for c in found_c if c not in found_a]
+    in_c = (f"those {len(found_a)}" + (" plus " + names(more_c) if more_c else "")) if found_a else names(found_c)
     w("Where L's proposition is not A's and C's (✱9·yy and ✱9·zz take the sides' quantifiers out in pairs): " +
-      ", ".join(star(c["id"]) for c in diff) + "; of these A derives " +
-      (", ".join(star(c["id"]) for c in diff if c["provedA"]) or "none") + ", C " +
-      (", ".join(star(c["id"]) for c in diff if c["provedC"]) or "none") + ".")
+      names(diff) + "; of these, the search of Simul.lean finds " + names(found_a) + " under A, and " +
+      in_c + f" in C. Given a variable of every type, A, C and L each prove their own forms of all {len(diff)}.")
     w("")
     ks_c = [k for c in with_c for k in c["kindsC"]]
     n_c = sorted({c["stepsC"] for c in with_c})
@@ -690,15 +769,17 @@ def render_rules(w, uses, decls, combos, rule_free):
     w(f"Landini found misapplies ✱9·03; the other {others} numbered propositions of ✱9 and the four ✱10")
     w("assertions are derived in C without it, each the same proposition as under A, and ✱9·31 itself is")
     w(f"derived without it by another route ({code(OTHER_ROUTE['C'])}). So ✱8·13 is needed to follow PM's")
-    w(f"demonstration of ✱9·31, not to derive it, and, of the {len(combos)} combinations of p. 142, for {len(with_c)},")
-    w(f"with {'–'.join(str(s) for s in (n_c[0], n_c[-1]))} steps each ({kinds_str(ks_c)}); {len(open_c)} combinations are not covered in C")
+    w(f"demonstration of ✱9·31, not to derive it. Of the {len(combos)} combinations of p. 142 the search uses it")
+    w(f"for {len(with_c)}, with {'–'.join(str(s) for s in (n_c[0], n_c[-1]))} steps each ({kinds_str(ks_c)}), and leaves {len(open_c)} not covered even with it; with")
+    w(f"drinkers, given a variable of every type, all {len(combos)} are proved in C without it.")
     assert res_l == ["✱9·31", "✱10·1"], res_l
-    w("even with it, by our proofs. In L, Switch takes the same step of PM's demonstration of ✱9·31,")
-    w(f"which is derived without it by the same route ({code(OTHER_ROUTE['L'])}), and is needed for ✱10·1")
+    w("In L, Switch takes the same step of PM's demonstration of ✱9·31,")
+    w(f"which is derived without it by the same route ({code(OTHER_ROUTE['L'])}), and is used for ✱10·1")
     w("for every function (through `exDrinker_plus`, where ✱9·zz puts an existential quantifier of φy")
-    w(f"before the universal one whose variable it needs) and for {len(with_l)} combinations, with {'–'.join(str(s) for s in (n_l[0], n_l[-1]))} steps")
-    w("each. \"Need\" means: our proofs use it; whether ✱9's rules derive these results without it by a")
-    w("longer route is open.")
+    w(f"before the universal one whose variable it needs); the search uses it for {len(with_l)} combinations, with")
+    w(f"{'–'.join(str(s) for s in (n_l[0], n_l[-1]))} steps each, and the proofs with drinkers use it through the drinker (`drinker9_plus`).")
+    w("\"Needed\" and \"uses\" mean: our proofs use it; whether ✱9+'s rules derive ✱10·1 for every function")
+    w("and these combinations without Switch, by a longer route, is open.")
     w("")
 
 

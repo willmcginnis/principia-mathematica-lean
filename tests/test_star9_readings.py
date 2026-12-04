@@ -21,6 +21,10 @@ that moves them fails until the docs say so.
 PM's (PM/Found9/Star9_31Printed.lean). The tests pin it: the table's row of what each reading derives
 without an exchange rule by any route, the count of p. 142 with ✱1·2 `x` (✱9·31) by that derivation, and
 the README's statements of what A derives along PM's lines and by another route.
+
+With drinkers (PM/Found9/Drinker.lean, PM/Found9/SimulDrinker.lean) every one-variable combination of
+p. 142 is proved under A, in C without ✱8·13 and in L, given a variable of every type; the tests pin the
+table's rows for them, how many proofs take a drinker, and the page's statement of what C needs ✱8·13 for.
 """
 import importlib.util
 import json
@@ -46,12 +50,17 @@ PINNED = {
     "✱9·2–✱9·521 derived without an exchange rule, by any route": ["28 of 28", "28 of 28", "28 of 28",
                                                                     "28 of 28"],
     "✱10·01, ✱10·1, ✱10·11, ✱10·12": ["4 of 4", "4 of 4", "4 of 4", "4 of 4"],
-    "p. 142, one apparent variable per letter": ["51 of 70", "65 of 70", "63 of 70", "67 of 70"],
+    "p. 142, one apparent variable per letter: combinations covered in `Simul.lean`": [
+        "51 of 70", "65 of 70", "63 of 70", "67 of 70"],
+    "p. 142 with drinkers": ["70 of 70", "70 of 70, without ✱8·13", "70 of 70", "not attempted (Notes)"],
+    "of which the proof uses a drinker": ["19", "19", "7", "—"],
     "\"by definitions\" steps": ["1", "1", "1", "0"],
     "exchange rule; steps of PM's own proofs": ["none (no rule)", "✱8·13: 1 (✱9·31, (3)–(4))",
                                                 "Switch: 1 (✱9·31, (3)–(4))", "none (no rule)"],
-    "results whose proofs use the rule": ["—", "✱9·31 along PM's lines; 14 combinations of p. 142",
-                                          "✱9·31 along PM's lines, ✱10·1; 14 combinations of p. 142", "—"],
+    "results whose proofs use the rule": [
+        "—", "✱9·31 along PM's lines; 14 combinations of p. 142 by the search (with drinkers, all 70 without it)",
+        "✱9·31 along PM's lines, ✱10·1; 14 combinations of p. 142 by the search, and the 7 it leaves, with drinkers",
+        "—"],
 }
 # The column heads, in this order.
 HEADS = ["A, as printed", "C, as printed + ✱8·13 (working, default)",
@@ -73,7 +82,7 @@ EXTRA_BY_READING = {r: [i for i in EXTRA_USED if i != "*9.3"] for r in ("A", "C"
 # route, without an exchange rule (PM/Found9/Star9_31Printed.lean).
 NOT_UNDER_A = ["*9.31"]
 OTHER_ROUTE_UNDER_A = ["*9.31"]
-FOUND9_LINES = 5188  # PM/Found9/*.lean and PM/Found9.lean, as docs/STAR9_FOUNDATION.md §9 states
+FOUND9_LINES = 5928  # PM/Found9/*.lean and PM/Found9.lean, as docs/STAR9_FOUNDATION.md §9 states
 
 
 def star(i):
@@ -150,6 +159,11 @@ def hand_copied(c, ex):
             "65 in C (51 without ✱8·13, the same as A's, and 14 with it)",
             "63 in L (49 without Switch, 14 with it)",
             "14 of the 70 combinations of p. 142 in each",
+            # with drinkers (§6, §7, §8)
+            "With drinkers (PM/Found9/SimulDrinker.lean): 70 under A, 70 in C, 70 in L",
+            "19 combinations take one or two drinkers and none uses ✱8·13",
+            "in L, 7 take one or two drinkers, whose proof uses Switch",
+            "all 70 under A, in C (without ✱8·13) and in L",
         ],
         "docs/PM_CLAIMS.md": [
             f"✱9·3–✱9·521 (`PM.F9.f9_3` … `PM.F9.f9_521`, `PM/Found9/Star9.lean`), {c['range']} propositions, "
@@ -197,8 +211,9 @@ RULES = [
     r"\| ✱9·31 \| `f9_31_russell` \| yes, by another route \(`f9_31_printed`\) \| 1 \| 1 \| `f9_31_switch` \| yes \| 1 \| 1 \| `f9_31_switch` \|",
     r"- ✱9·31 by another route than PM's Dem\. \(`f9_31_printed` under A, `f9_31_printed_any` in C, `f9_31_plus_any` in L\): ✱8·13 in C direct 0, through lemmas 0; Switch in L direct 0, through lemmas 0\.",
     r"\| ✱10·1 \| for every reading \| yes \| 0 \| 0 \| for every reading \| no \| 0 \| 1 \| `exDrinker_plus` \|",
-    r"Of 70 combinations, C proves 65: 51 without ✱8·13\n\(exactly those derived under A, the same propositions: 50 found by the search, and\n✱1·2 x, which is ✱9·31, by its separate derivation\), and 14 with it; 5 are\nnot covered\. L proves 63: 49 without Switch \(48 of them\nalso derived under A, the same proposition\), and 14 with it; 7 are not covered\.",
-    r"So ✱8·13 is needed to follow PM's\ndemonstration of ✱9·31, not to derive it, and, of the 70 combinations of p\. 142, for 14,\nwith 1–2 steps each \(15 of \(x\)\(∃y\), 3 of \(∃x\)\(∃y\)\); 5 combinations are not covered in C",
+    r"Of the 70 combinations, `Simul\.lean` covers 65 in C\. Its 51 cases without ✱8·13 are the same\npropositions covered there under A\. The search supplies 50 of those proofs, and the separate\nderivation of ✱9·31 supplies ✱1·2 x\. The C search supplies 14 further proofs with ✱8·13, leaving\n5 cases uncovered\. In L, `Simul\.lean` covers 63 cases\. Of the 49 proved without Switch, 48 have\nthe same proposition covered in `Simul\.lean` under A\. The 49 include the separate derivation of\n✱1·2 x\. The L search supplies 14 further proofs with Switch, leaving 7 cases uncovered\.",
+    r"So ✱8·13 is needed to follow PM's\ndemonstration of ✱9·31, not to derive it\. Of the 70 combinations of p\. 142 the search uses it\nfor 14, with 1–2 steps each \(15 of \(x\)\(∃y\), 3 of \(∃x\)\(∃y\)\), and leaves 5 not covered even with it; with\ndrinkers, given a variable of every type, all 70 are proved in C without it\.",
+    r"With drinkers \(PM/Found9/SimulDrinker\.lean\), given a variable of every type, all 70 are\nproved under A's definitions, so under A and in C without ✱8·13, 19 of them with a drinker\n\(`drinker9_printed`\), and all 70 in L, 7 of them with a drinker \(`drinker9_plus`,",
     r"In L, Switch takes the same step of PM's demonstration of ✱9·31,\nwhich is derived without it by the same route \(`f9_31_plus_any`\)",
 ]
 

@@ -14,6 +14,10 @@ import PM.Found9.Herbrand
 import PM.Found9.Expr
 import PM.Found9.Completeness
 import PM.Found9.RepPrenex
+import PM.Found9.Drinker
+import PM.Found9.DrinkerTactic
+import PM.Found9.SimulDrinker
+import PM.Found9.RepOneVar
 /-!
   ✱9 by its own method (pp. 127–143), alongside ✱10's alternative method (PM/Quant.lean), and the
   check that the two agree. docs/STAR9_FOUNDATION.md describes the files and the results.

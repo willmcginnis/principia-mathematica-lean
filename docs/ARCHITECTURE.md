@@ -54,20 +54,26 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   is proved along PM's lines in C (with ✱8·13), in L (with Switch) and under B, and under A, and in C
   and L without their rules, by another route (`Star9_31Printed.lean`), and
   ✱10·01, ✱10·1, ✱10·11, ✱10·12 in ✱9 (`Base.lean`, `Star9.lean`); p. 142 for one apparent variable per
-  letter, 51, 65, 63 and 67 of 70 cases under A, C, L and B (`Simul.lean`, with the search's meta code in
-  `SearchTactic.lean`;
-  [STAR9_READINGS.md](STAR9_READINGS.md)); the agreement with ✱10's method, `star9_iff_star10`, with ✱9's soundness and its
+  letter, 51, 65, 63 and 67 of 70 cases under A, C, L and B, as in release 2.5.0, counting the searches
+  and the separate derivation of ✱1·2 `x` (`Simul.lean`, with the search's meta code in
+  `SearchTactic.lean`; [STAR9_READINGS.md](STAR9_READINGS.md)), and with drinkers all 70 under A, in C
+  without ✱8·13 and in L, given `hV` (`SimulDrinker.lean`; the drinker, with any list of intervening
+  quantifiers whose bound variables do not occur in the matrix, in `Drinker.lean`; the search with
+  drinkers in `DrinkerTactic.lean`); the agreement with ✱10's method, `star9_iff_star10`, with ✱9's soundness and its
   failure without an individual (`ToStar10.lean`, `FromStar10.lean`, `Equiv.lean`). The agreement
   assumes a variable of every type (`hV`) and ✱1·2–✱1·6 for every ✱9 proposition (`Rep`, PM's claim on
   p. 142); every ✱9 theorem is a ✱10 theorem given `hV` alone. Given `hV`, in every system, `Rep` holds
   under a reading exactly when the prenex Switch is admissible in it; with the prenex Switch it is
-  proved given `hV`, and under A, C, L and B it is not proved (`RepPrenex.lean`). ✱9's propositions written
+  proved given `hV`, and under A, C, L and B it is not proved (`RepPrenex.lean`); for letters with at
+  most one apparent variable each it is proved under A, C and L, given `hV` (`RepOneVar.lean`). ✱9's propositions written
   out as finite data (`Expr.lean`) whose quantifiers, all in front of an elementary expression, are
   universal ones followed by existential ones, if true in every structure without abstraction (one
   that need not have it, `QStruct`), are theorems of C, and of A, under every assignment
   `ρ : Env V` to their variables (`Herbrand.lean`, `Completeness.lean`); with one step of ✱8·13, C
   also proves the drinker, (∃x) : (y) . Px ⊃ Py (`drinker_russell`), and A proves it, given an
-  individual variable, by another route (`drinker_printed`).
+  individual variable, by another route (`drinker_printed`), which `Drinker.lean` extends, given `hV`,
+  to every elementary function and any list of intervening quantifiers whose bound variables do not
+  occur in the matrix (`drinker9_printed`).
 - `PM/Chain.lean`: PM's displayed chains as Lean `calc` blocks.
   - `A ≡ B` and `A ⊃ B` are asserted lines; `A ≡[H] B` and `A ⊃[H] B` are lines under the hypothesis H
     (PM's "Hp . ⊃ : A . ≡ . B . [✱x] ≡ . C").

@@ -36,8 +36,8 @@ from pathlib import Path
 
 import charts
 
-VERSION = "1.3.0"
-RELEASED = "2026-12-03"
+VERSION = "1.4.0"
+RELEASED = "2026-12-04"
 
 REPO = Path(__file__).resolve().parent.parent
 DATA = REPO / "data"
@@ -254,10 +254,11 @@ def block_history_table(depth: int) -> list[str]:
     out = table(["Release", "Commit, and its date (UTC)", "Commit chosen by",
                  "Vol I: stated / proved / along PM's lines", "Proved by range (" + "; ".join(ranges) + ")"], rows)
     measured = sum(pt["measured"] for pt in history["points"])
-    out += ["", f"{measured} of the {len(history['points'])} releases measured; the history runs through "
-                f"commit `{history['meta']['through_commit'][:7]}`.", "",
-            "The commit of each release is chosen by one of these rules, as `scripts/progress.py` states them "
-            "in `data/progress_history.json`:", ""]
+    # the commit the history runs through and how many releases are measured: a table, not running prose
+    out += [""] + table(["History through commit", "Releases measured"],
+                        [[f"`{history['meta']['through_commit'][:7]}`", f"{measured} of {len(history['points'])}"]])
+    out += ["", "The commit of each release is chosen by one of these rules, as `scripts/progress.py` states them "
+                "in `data/progress_history.json`:", ""]
     out += [f"- **{name}**: {text}." for name, text in history["meta"]["rules"].items()]
     return out + stamp(["progress_history"])
 

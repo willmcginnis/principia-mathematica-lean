@@ -33,17 +33,20 @@ import PM.Found9.Star9_31Printed
   - A, as printed (`Printed`): 51 of 70 (50 by the search, ✱1·2 `x` by ✱9·31, `f9_31_printed`). Not
     covered: ✱1·3 `aa`; ✱1·4 `aa`, `xx`; ✱1·5 `aaa`, `aae`, `aax`, `axa`, `xxa`, `xxe`, `xxx`; ✱1·6
     `aaa`, `aea`, `axa`, `axe`, `axx`, `xea`, `xxa`, `xxe`, `xxx`. In each, the definitions put an
-    existential quantifier before the universal one whose variable it needs. For ✱1·3 `aa`: "p ∨ q"
+    existential quantifier before a later universal one of the same type, and the search gives each
+    (∃) a variable already introduced. For ✱1·3 `aa`: "p ∨ q"
     is (x) : (y) . φx ∨ ψy, and "q . ⊃ . p ∨ q" is (x) : (∃y′) : (y) . ∼ψy′ ∨ φx ∨ ψy (✱9·08), so y′
     is chosen before y. ✱1·2 `x` is ✱9·31: its step (3)–(4) is not a definitional rewrite as printed
     (`f9_31_step`) and the search does not find it, but it is derived by another route.
   - C, as printed with ✱8·13 (`Russell`): 65 of 70, the 51 of A without ✱8·13 (the same propositions;
     ✱1·2 `x` by `f9_31_printed_any`), 14 with it (docs/STAR9_READINGS.md lists, for each combination,
     how many steps). Not covered: ✱1·5
-    `axa`; ✱1·6 `aaa`, `axa`, `axx`, `xxx`. In ✱1·5 `axa` the quantifiers' order is a cycle: the
-    antecedent's (∃) for r precedes its (y) for q, which the consequent's (∃) for q needs, which
-    precedes the consequent's (x) for r, which the antecedent's (∃) for r needs. ✱8·13 as formalized
-    (its stroke is the ∨ that joins the two parts' matrices, `Sep`) cannot break it.
+    `axa`; ✱1·6 `aaa`, `axa`, `axx`, `xxx`. In ✱1·5 `axa`, for the search, the quantifiers' order is a
+    cycle: the antecedent's (∃) for r precedes its (y) for q, which the consequent's (∃) for q needs,
+    which precedes the consequent's (x) for r, which the antecedent's (∃) for r needs. The search with
+    ✱8·13 as formalized (its stroke is the ∨ that joins the two parts' matrices, `Sep`) does not break
+    it; with drinkers, given a variable of every type, all five are proved without ✱8·13
+    (PM/Found9/SimulDrinker.lean).
   - L, ✱9+ (`WithSwitch`): 63 of 70, 49 of them without Switch (✱1·2 `x` by `f9_31_plus_any`). Not
     covered: those of C and ✱1·6
     `xae`, `xax`, which A and C prove and which are other propositions in L (✱9·zz pairs the two sides'
@@ -51,15 +54,16 @@ import PM.Found9.Star9_31Printed
   - B, the alternative convention (`Convention`): 67 of 70 (66 by the search, ✱1·2 `x` by ✱9·31). Not
     covered: ✱1·6 `axa`, `axe`, `axx`. There "p ∨ q" is (x) : (∃y) by ✱9·07 under either definitions;
     as an antecedent it becomes (∃x) : (y); with r elementary the whole is (x′) : (∃y′) : (∃x) : (y)
-    over the matrix, and the (∃y′) from ∼(q ⊃ r) needs the variable of the later (y). A proof of the
-    search's shape, in which ✱9·1 introduces each (∃) from a variable already introduced, cannot make
-    that choice, so no proof of that shape exists.
+    over the matrix, and the (∃y′) from ∼(q ⊃ r) comes before the later (y). In a proof of the
+    search's shape, in which ✱9·1 introduces each (∃) from a variable already introduced, y′ is
+    chosen before y is introduced; the search finds no proof.
   - The definitions as printed with the prenex Switch (`PrenexSwitch`, R5): 70 of 70. The prenex
     Switch takes each to its prenex form with the universal quantifiers out first (`PE.readU`), where
     the search succeeds; ✱1·2 `x` is ✱9·31 with the prenex Switch (`f9_31_prenex`).
   Whether ✱9's primitive propositions prove the cases not covered under A or B by a longer route
   (modus ponens with propositions that contain apparent variables, the route by which ✱9·31 is derived
-  under A) is not settled here.
+  under A) is not settled here; under A they are proved, with drinkers, given a variable of every type,
+  in PM/Found9/SimulDrinker.lean.
 -/
 namespace PM.F9
 open PF

@@ -10,6 +10,78 @@ when a claim is withdrawn, **minor** for new results (new figures, rows or pages
 changes no figure and no claim; a change to layout alone, with nothing withdrawn, is minor if it adds a page
 and a patch otherwise. The latest version and its date are also in [CITATION.cff](CITATION.cff).
 
+## 3.0.0 — 2026-12-04
+
+- **The drinker with quantifiers between, and p. 142 for one apparent variable per letter under A, C
+  and L** (PM/Found9/Drinker.lean, PM/Found9/DrinkerTactic.lean, PM/Found9/SimulDrinker.lean,
+  PM/Found9/RepOneVar.lean, PM/Found9.lean, AxiomCheck.lean, Checks/Star9Readings.lean,
+  scripts/star9_readings.py, docs/STAR9_READINGS.md, docs/STAR9_FOUNDATION.md, docs/REPAIRS.md,
+  docs/ARCHITECTURE.md, docs/PM_CLAIMS.md, README.md, data/roadmap.json, docs/ROADMAP.md): in every
+  system, given a variable of every type, the drinker (∃c) g (c′) . χc ⊃ χc′, for every elementary
+  function χ and any list g of intervening quantifiers whose bound variables do not occur in the
+  matrix, is a theorem under the definitions as printed with any rule (`drinker9_printed`, from ✱9·1
+  for a function constant at a proposition with apparent variables), so under A and in C without
+  ✱8·13, and in ✱9+ (L), with Switch (`drinker9_plus`). 2.4.0's `drinker_printed` proves the case of
+  no quantifier between, χ a predicate letter, under A from an individual alone; `drinker9_printed`
+  assumes a variable of every type, so `drinker_printed` is not an instance of it. With ✱9·12 and a
+  drinker as the premiss, the 70 combinations of ✱1·2–✱1·6 with each of p, q, r elementary,
+  (x) . φx or (∃x) . φx, φ elementary, and with at least one quantified letter, are all proved in
+  every system under A, in C without ✱8·13 and in L, given a variable of every type
+  (`PrintedDrinker.t1_2` … `t1_6`, `WithSwitchDrinker.t1_2` … `t1_6`): among
+  them the 19 that the search of PM/Found9/Simul.lean leaves under A, the 5 it leaves in C and the 14
+  it takes there with ✱8·13, and the 7 it leaves in L, whose proofs use Switch through the drinker. As
+  `Rep` restricted to letters with at most one apparent variable each: `RepOneVar`, with
+  `rep_oneVar_printed` (A, C) and `rep_oneVar_plus` (L). Under B the 3 combinations of ✱1·6 that the
+  search leaves stay open; the drinker step is not used there, since B's convention puts the negated
+  drinker's (∃c′) before the conclusion's first existential quantifier. That the propositions of
+  ✱2–✱5 hold for such letters (PM_CLAIMS.md A28, partly checked) is not shown. Nothing here proves or
+  refutes `Rep`, or the admissibility of the prenex Switch, for any reading in general; for these 70
+  expressions only the prenex form each reading's definitions give is examined. Given a variable of
+  every type, for each of A, C and L and each of the 70 expressions, that reading proves the prenex
+  form its own definitions give the expression; in that reading, a pair with this form second
+  therefore satisfies the implication required by `PrenexAdm`, the admissibility of the prenex Switch.
+  The totals of PM/Found9/Simul.lean (A 51, C 65, L 63, B 67), counting the searches and the separate
+  derivation of ✱1·2 `x`, are unchanged.
+- **Measurements for 3.0.0** (docs/VERIFICATION.md, docs/TYPES_DESIGN.md, scripts/README.md,
+  docs/KERNEL_CENSUS.md, docs/STAR9_FOUNDATION.md, docs/STAR9_READINGS.md through
+  scripts/star9_readings.py, docs/REPAIRS.md, docs/PM_CLAIMS.md, tests/test_star9_readings.py,
+  scripts/kernel_census/KernelCensus.lean, scripts/kernel_census/type_as_term.lean, scripts/render.py,
+  docs/HISTORY.md): the hand-written counts and file lengths name release 3.0.0. All 39 new public
+  theorems under `PM` are axiom-free. None has an export name. AxiomCheck 2039 names (2000 before),
+  2032 axiom-free, the other 7 as before; AllAxioms 3854 declarations under `PM` (3776 before) and 42
+  private declarations, 40 using an axiom, as before; besides the rule's own statements, 38
+  declarations that are not PM propositions use comprehension, as before. The kernel census puts
+  Drinker and SimulDrinker in group (a), RepOneVar in (b) and DrinkerTactic, meta code outside `PM`
+  that is part of no proof, in (m): (a) 1913 declarations (1828 before), (b) 1366 (1352), the
+  derivation theorems D 1384 (1348), their closure 3275 (3188), with no axiom in it, (m) 202 (133),
+  and no new entry at a universe level above `Type`; the declarations of (m) whose closure contains
+  `propext` are 56 (29 before), `Classical.choice` 21 (11) and `Quot.sound` 21 (11). PM/Found9 has
+  5928 lines with PM/Found9.lean (5188 before). PM_CLAIMS.md 34 rows checked, 22 partly checked and 13
+  not attempted, as before. `lake build` 68 jobs (64 before). STAR9_READINGS.md, STAR9_FOUNDATION.md
+  and REPAIRS.md say that the coverage figures of PM/Found9/Simul.lean are those of release 2.5.0,
+  unchanged, and that the drinker counts and rule-occurrence measurements are for release 3.0.0.
+  scripts/render.py 1.4.0 renders the history commit and the number of releases measured in a
+  two-column table.
+- **Wording, and a claim withdrawn** (docs/STAR9_FOUNDATION.md, docs/STAR9_READINGS.md through
+  scripts/star9_readings.py, docs/PM_CLAIMS.md, docs/REPAIRS.md, docs/ARCHITECTURE.md,
+  docs/VERIFICATION.md, data/roadmap.json, docs/ROADMAP.md, and comments in PM/Found9/Simul.lean,
+  PM/Found9/Drinker.lean and Checks/Star9Readings.lean): the p. 142 totals of PM/Found9/Simul.lean and
+  their lists of what is not covered are said to be the searches', counting the separate derivation of
+  ✱1·2 `x`. Where the pages said that an existential quantifier "needs" the variable of a later
+  universal one, they say that the definitions put it before a later universal one of the same type
+  and that the search gives each (∃) a variable already introduced. The sentences that expected ✱8·13
+  with a stroke that is not the principal one to cover cases of p. 142 say that those cases are proved
+  without ✱8·13. STAR9_READINGS.md's row of results whose proofs use the rule names, for L, the 7
+  combinations proved with drinkers, whose drinker uses Switch, and its column of Switch in L's proofs
+  with drinkers is said to count static occurrences through lemmas. The prenex Switch's 70
+  combinations are stated with the variable of every type that `PrenexSwitch.t1_3` takes. Under B,
+  the search finds no proof of the three cases. This release withdraws the earlier claim that no proof
+  of the search's shape exists, which 2.5.0 made for B's three combinations of ✱1·6 left open (`axa`,
+  `axe`, `axx`): "no proof of that shape exists" in PM/Found9/Simul.lean, and "no proof of the search's
+  shape" in docs/STAR9_READINGS.md and in docs/PM_CLAIMS.md (A28), on an argument that no theorem
+  states. Whether B proves those cases remains open. Since it withdraws a released claim, this release
+  is a major one.
+
 ## 2.5.0 — 2026-12-04
 
 - **`Rep` and the prenex Switch** (PM/Found9/RepPrenex.lean, PM/Found9.lean, PM/Found9/Equiv.lean,

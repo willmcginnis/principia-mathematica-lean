@@ -27,7 +27,7 @@ def derivationModules : List Name := [`PM.Statements, `PM.Replay, `PM.Replay2, `
   `PM.QuantLift, `PM.Star10, `PM.Star11, `PM.Star12, `PM.Star13, `PM.Star14, `PM.Star20, `PM.Star21,
   `PM.Star22, `PM.Star23, `PM.Star24, `PM.Star25,
   `PM.Chain, `PM.Found9.Base, `PM.Found9.Star9, `PM.Found9.Star9_31Printed, `PM.Found9.Switch,
-  `PM.Found9.Exch, `PM.Found9.Simul]
+  `PM.Found9.Exch, `PM.Found9.Simul, `PM.Found9.Drinker, `PM.Found9.SimulDrinker]
 def foundationModules : List Name := [`PM.Basic, `PM.Quant, `PM.Rules.Reducibility,
   `PM.Rules.Comprehension, `PM.Found9.Syntax, `PM.Found9.System]
 def metatheoryModules : List Name := [`PM.Complete, `PM.Star2, `PM.Systems, `PM.Orders, `PM.Trap,
@@ -35,7 +35,7 @@ def metatheoryModules : List Name := [`PM.Complete, `PM.Star2, `PM.Systems, `PM.
   `PM.Pred.RealOwnOrder, `PM.Pred.Styles, `PM.StylesEquiv, `PM.Models.Collapse, `PM.Models.Finite,
   `PM.Models.OwnVariables, `PM.Models.Cohen, `PM.Models.Graded, `PM.Exotic, `PM.StylesDiffer,
   `PM.Found9.ToStar10, `PM.Found9.FromStar10, `PM.Found9.Equiv, `PM.Found9.Herbrand,
-  `PM.Found9.Expr, `PM.Found9.Completeness, `PM.Found9.RepPrenex,
+  `PM.Found9.Expr, `PM.Found9.Completeness, `PM.Found9.RepPrenex, `PM.Found9.RepOneVar,
   `Checks.PinnedStatements]
 def derivHeads : List Name := [``PM.Thm, ``PM.QThm, ``PM.F9.Thm9]
 

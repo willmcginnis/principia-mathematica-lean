@@ -125,8 +125,9 @@ Two points of reading, each marked:
   (`switch_wide_unsound`, PM/Found9/Equiv.lean, pinned; stated for Switch, whose step this is too).
 - **A narrowing.** The separating ∨ is the one that joins the two parts' matrices. Russell admits a
   stroke that is not the principal one (p. xxvi, quoted above); that is not formalized, since its
-  derivation in ✱10 needs a normal form for formulas with one occurrence of a subformula. It might
-  cover some of the 5 combinations of p. 142 left open in C (STAR9_FOUNDATION.md §7) **[EST]**.
+  derivation in ✱10 needs a normal form for formulas with one occurrence of a subformula. The 5
+  combinations of p. 142 that the search leaves in C are proved without ✱8·13, with drinkers, given a
+  variable of every type (STAR9_FOUNDATION.md §7), so it is not needed for them.
 
 **Is it the rule Switch we already had?** In part, and that part is reused, not rebuilt **[MEAS]**:
 Landini's Switch (R3) is exactly the direction (x)(∃y) to (∃y)(x) of ✱8·13 carried over
@@ -165,8 +166,10 @@ itself, so his repair is kept as a checked variant (R3), not preferred for it. M
   under A. With one step of ✱8·13, C also proves some expressions with an existential quantifier
   before a universal one, the drinker (∃x) : (y) . Px ⊃ Py among them (`drinker_russell`); under A,
   without ✱8·13, the drinker is a theorem too, given an individual variable, by another route
-  (`drinker_printed`). For those expressions completeness of C is open in general, with Landini's
-  completeness proof for ✱9+ (2000, §5) as prior work ([ROADMAP.md](ROADMAP.md)).
+  (`drinker_printed`), and so is the drinker with any list of intervening quantifiers whose bound
+  variables do not occur in the matrix, for every elementary function, given a variable of every type
+  (`drinker9_printed`, PM/Found9/Drinker.lean). For those expressions completeness of C is open in
+  general, with Landini's completeness proof for ✱9+ (2000, §5) as prior work ([ROADMAP.md](ROADMAP.md)).
 
 **What depends on it** (reading C). **[MEAS]**, from [STAR9_READINGS.md](STAR9_READINGS.md), "Where the
 exchange rule is used":
@@ -174,8 +177,13 @@ exchange rule is used":
   27 numbered propositions and the four ✱10 assertions are derived without it, the same propositions as
   under A (C has A's definitions), and ✱9·31 itself is derived without it by another route
   (`f9_31_printed_any`), so the rule is needed to follow PM's demonstration of ✱9·31, not to derive it;
-- p. 142 for one apparent variable per letter: 14 of the 65 combinations C proves (1 to 2 steps each:
-  15 exchanges of (x)(∃y), 3 of (∃x)(∃y)).
+- p. 142 for one apparent variable per letter: 14 (1 to 2 steps each: 15 exchanges of (x)(∃y), 3 of
+  (∃x)(∃y)) of the 65 combinations covered in C in PM/Found9/Simul.lean, counting its search and the
+  separate derivation of ✱1·2 `x`. With drinkers (PM/Found9/SimulDrinker.lean) all 70 are
+  proved in C without ✱8·13, given a variable of every type ([STAR9_FOUNDATION.md](STAR9_FOUNDATION.md)
+  §7), so the rule is not needed for them. The `Simul.lean` coverage figures are those of release 2.5.0,
+  unchanged in release 3.0.0. The drinker counts and rule-occurrence measurements are for release
+  3.0.0.
 
 **Reversible.** ✱8·13 is one constructor of `Thm9`, gated by the reading; A, L and B do not have it.
 
@@ -271,7 +279,9 @@ independently published repair through which PM's proofs go.
 **What depends on it** (L only). **[MEAS]**: PM's step (3)–(4) of ✱9·31 (`f9_31_switch`; ✱9·31 itself
 is derived without Switch by another route, `f9_31_plus_any`); ✱10·1 for every function (`inst_plus`,
 through `exDrinker_plus`), where ✱9·zz puts an existential quantifier of φy before the universal one
-whose variable it needs; p. 142, 63 of 70 combinations, 14 with Switch.
+whose variable it needs; p. 142, 63 of 70 combinations covered in `Simul.lean`, including the separate
+derivation of ✱1·2 `x`, 14 of them with Switch, and with drinkers, whose proof in L uses Switch
+(`drinker9_plus`), all 70, given a variable of every type.
 
 **Reversible.** Switch is one constructor of `Thm9`, gated by L's definitions; `PF.orPlus` is one
 definition. No result of C depends on them.
@@ -303,7 +313,8 @@ convention. It is kept as a cross-check:
   16) and the four ✱10 assertions by ✱9's method **[MEAS]**.
 
 **What it gives** (B only). **[MEAS]**: ✱9·31 by definitions (`f9_31`); p. 142, 67 of 70
-(`Convention.t1_2` …); ✱10·12 for every p from the primitive propositions (`distrib_convention`).
+(`Convention.t1_2` …; the three left are not proved with drinkers either, [STAR9_READINGS.md](STAR9_READINGS.md),
+Notes); ✱10·12 for every p from the primitive propositions (`distrib_convention`).
 
 **Reversible.** `PF.or` and `Reading.convention` are kept; no result of C depends on them.
 
@@ -330,12 +341,14 @@ that. In every system, given a variable of every type, `Rep` (✱1·2–✱1·6 
 ✱9 proposition) holds under a reading exactly when the prenex Switch is admissible in it
 (`rep_iff_prenexAdm`, PM/Found9/RepPrenex.lean): in C, exactly when C proves every theorem of the
 definitions as printed with the prenex Switch (`rep_russell_iff`) **[MEAS]**. Under A, C, L and B,
-`Rep` is not proved.
+`Rep` is not proved; restricted to letters with at most one apparent variable each, it is proved under
+A, in C and in L, given a variable of every type (`rep_oneVar_printed`, `rep_oneVar_plus`) **[MEAS]**.
 
 **Why kept.** For comparison: it is derivable in ✱10 (`switch_q10`) and sound, and with it every theorem
 of B is a theorem of the definitions as printed (`Thm9.convention_toSwitch`), `Rep` for B gives `Rep`
 there without a variable of every type (`Rep.toSwitch`), ✱10·12 holds for every p without `Rep` (`distrib_switch`), and p. 142 has all 70
-combinations (`PrenexSwitch.t1_2` …); with it, under each definitions of ∨, `Rep` holds for every
+combinations, given a variable of every type (`PrenexSwitch.t1_2` …; with drinkers, so do A, C and L
+without it); with it, under each definitions of ∨, `Rep` holds for every
 proposition, given a variable of every type (`rep_prenex`), so the agreement with ✱10 needs only that
 assumption (`star9_iff_star10_prenex`) **[MEAS]**. It is not the working repair: it is our construction,
 broader than the authors' rule or Landini's.

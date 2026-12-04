@@ -2,7 +2,8 @@
 
 Tags as in docs/STAR9_DESIGN.md: **[DOC]** is what a text says (PM's 1910 printed pages, the second
 edition's, or a paper we have read), **[MEAS]** was run or checked in this repository, **[EST]** is a
-judgement.
+judgement. The `Simul.lean` coverage figures are those of release 2.5.0, unchanged in release 3.0.0. The
+drinker counts and rule-occurrence measurements are for release 3.0.0.
 
 ## 1. The question
 
@@ -53,8 +54,12 @@ judgement.
 | PM/Found9/Expr.lean | ✱9's propositions written out as finite data with named variables (`EExpr`, `PExpr`), read at values in any family of variables (`PExpr.den`); the completeness of ✱1 for elementary expressions in ✱9's method, under every reading (`tauto_complete`) |
 | PM/Found9/Completeness.lean | completeness for the expressions whose universal quantifiers come before their existential ones, in structures without abstraction, which need not have it (`complete_AE_russell` in C, `complete_AE_printed` in A); soundness in those structures, every type having a value, for the system without comprehension and ✱12·1 (`thm9_sound_struct`, `valid_iff_AE`); structures with abstraction validate more (`fnEx_models_not_thm9`, `fnEx_not_valid`); the drinker in C, by one step of ✱8·13 after completeness (`drinker_russell`), and in A, given an individual variable, by another route, without ✱8·13 (`drinker_printed`) (§11) |
 | PM/Found9/RepPrenex.lean | `Rep` and the prenex Switch, in every system, each given a variable of every type: `Rep S R` holds exactly when the prenex Switch is admissible in R (`rep_iff_prenexAdm`); with the prenex Switch, under each definitions of ∨, `Rep` holds (`rep_prenex`), and the agreement with ✱10 needs only that assumption (`star9_iff_star10_prenex`); in C, `Rep` holds exactly when C proves every theorem of the definitions as printed with the prenex Switch (`rep_russell_iff`), and in A, L and B exactly when the reading proves every theorem of its own definitions with it (`rep_iff_ofPrenex`); under A, C, L and B, `Rep` is not proved (§6) |
+| PM/Found9/Drinker.lean | the drinker with any quantifiers between its two that bind no variable, (∃c) g (c′) . χc ⊃ χc′, for every elementary function χ, given a variable of every type: under the definitions as printed with any rule, from ✱9·1 for a function constant at a proposition with apparent variables (`drinker9_printed`, `drinker_gen`), and in ✱9+ with Switch (`drinker9_plus`) (§7) |
+| PM/Found9/DrinkerTactic.lean | `search9d`, meta code for the proof search with drinkers: the search of Simul.lean with ✱9·12 and a drinker as the premiss, the elementary matrix closed through `elift` and `complete` (§7) |
+| PM/Found9/SimulDrinker.lean | p. 142 for one apparent variable per letter with drinkers, given a variable of every type: all 70 combinations under the definitions as printed with any rule (A, and C without ✱8·13; `PrintedDrinker.t1_2` …) and in ✱9+ (L; `WithSwitchDrinker.t1_2` …) (§7) |
+| PM/Found9/RepOneVar.lean | `RepOneVar`, `Rep` for letters with at most one apparent variable: it holds under the definitions as printed with any rule (`rep_oneVar_printed`) and in ✱9+ (`rep_oneVar_plus`), given a variable of every type (§6, §7) |
 | data/star9f_ledger.json | one row per ✱9 number (and ✱10·01, ✱10·1, ✱10·11, ✱10·12 in ✱9), in the format of the other ledgers; for ✱9·31 the check reads C's proof, L's and B's |
-| Checks/Star9Readings.lean, scripts/star9_readings.py | the results under each reading, read from the Lean statements, and where C uses ✱8·13 and L uses Switch; docs/STAR9_READINGS.md |
+| Checks/Star9Readings.lean, scripts/star9_readings.py | the results under each reading, read from the Lean statements, where C uses ✱8·13 and L uses Switch, and how many drinkers each proof with drinkers takes; docs/STAR9_READINGS.md |
 
 Names: `PM.F9.f9_21` is ✱9·21 by ✱9's method; `PM.q9_21` (PM/Star10.lean) is the same proposition by ✱10's.
 
@@ -384,7 +389,13 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
   that `Rep` states, and our reconstruction of ✱9·33 takes a variable of φ's argument type (§5).
   Under A, ✱9·31 is derived by another route than PM's (§5). §7 reports, for each reading, which
   instances of ✱1·2–✱1·6 in the order `Rep` states are proved when each of p, q, r is elementary or
-  has one apparent variable, several letters replaced at once included.
+  has one apparent variable, several letters replaced at once included. With drinkers (§7) all of them
+  are proved under A, in C and in L, given a variable of every type: `Rep` restricted to such letters
+  holds there (`RepOneVar`; `rep_oneVar_printed`, `rep_oneVar_plus`, PM/Found9/RepOneVar.lean). Given
+  a variable of every type, for each of A, C and L and each of the 70 expressions with at least one
+  quantified letter, that reading proves the prenex form its own definitions give the expression. In
+  that reading, a pair with this form second therefore satisfies the implication required by
+  `PrenexAdm`, the admissibility of the prenex Switch.
   `Rep` for B gives `Rep` with the prenex Switch without a variable of every type (`Rep.toSwitch`).
   Beyond one apparent variable per letter, PM's "mere repetition" is not shown to carry over to these
   readings: the induction above takes each prenex form it reaches to the proposition the reading's
@@ -405,14 +416,17 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
   ([ROADMAP.md](ROADMAP.md)).
 - **`Rep` under each reading.** `Rep` states a different proposition under each definitions of ∨.
   **[MEAS]** The proofs counted in §7 give the following totals, including the separate derivations
-  of ✱1·2 `x`:
+  of ✱1·2 `x`; the first five are those of PM/Found9/Simul.lean, the last the proofs with
+  drinkers:
   - 51 of the 70 one-variable combinations under A (✱1·2 `x`, which is ✱9·31, by its derivation by
     another route, §5);
   - 65 in C (51 without ✱8·13, the same as A's, and 14 with it);
   - 63 in L (49 without Switch, 14 with it);
   - 67 under B;
   - all 70 with the prenex Switch, which also has `Rep` itself, given a variable of every type
-    (`rep_prenex`).
+    (`rep_prenex`);
+  - with drinkers (§7), given a variable of every type, all 70 under A, in C (without ✱8·13) and in
+    L (`rep_oneVar_printed`, `rep_oneVar_plus`); under B, the 67 above.
 
   **[EST]** It is no less plausible under A: its instances are valid in every structure in which every
   type has a value, and the readings differ only in the order of independent quantifiers.
@@ -441,7 +455,7 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
   elsewhere (for example in its definition of the formulas the rule applies to) is to be checked
   against the full text (§8).
 
-## 7. p. 142 for one apparent variable per letter (PM/Found9/Simul.lean)
+## 7. p. 142 for one apparent variable per letter (PM/Found9/Simul.lean and SimulDrinker.lean)
 
 - Each of p, q, r in ✱1·2–✱1·6 is an elementary proposition, (x) . φx or (∃x) . φx with φ elementary:
   70 combinations besides the elementary one. Each theorem states the proposition that a reading's
@@ -458,51 +472,73 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
   ∨ separates (`exchEL`, `exchER`). In L, `search9s` does the same with Switch (`switchL`, `switchR`),
   and exchanges two leading existential quantifiers with one step of Switch (`exSwap`). Each tries
   every step without the rule first, so a combination proved without the rule is proved without it.
-- **[MEAS] A, as printed: 51 proved**, 50 by the search and ✱1·2 `x`, which is ✱9·31, by its
-  derivation by another route (§5). Not covered (forms of p, q, r: `a` (x) . φx, `x` (∃x) . φx,
-  `e` elementary):
+- **[MEAS] A, as printed: 51 cases covered in `Simul.lean`**, counting ✱1·2 `x`, which is ✱9·31, by
+  its derivation by another route (§5); 50 are found by the search itself. Not covered by the search
+  (forms of p, q, r: `a` (x) . φx, `x` (∃x) . φx, `e` elementary):
   - ✱1·3 `aa`;
   - ✱1·4 `aa`, `xx`;
   - ✱1·5 `aaa`, `aae`, `aax`, `axa`, `xxa`, `xxe`, `xxx`;
   - ✱1·6 `aaa`, `aea`, `axa`, `axe`, `axx`, `xea`, `xxa`, `xxe`, `xxx`.
 
-  In each, the definitions put an existential quantifier before the universal one whose variable it
-  needs. For ✱1·3 `aa`: "p ∨ q" is (x) : (y) . φx ∨ ψy, and "q . ⊃ . p ∨ q" is
+  In each, the definitions put an existential quantifier before a later universal one of the same
+  type, and the search gives each (∃) a variable already introduced. For ✱1·3 `aa`: "p ∨ q" is
+  (x) : (y) . φx ∨ ψy, and "q . ⊃ . p ∨ q" is
   (x) : (∃y′) : (y) . ∼ψy′ ∨ φx ∨ ψy (✱9·08), so y′ is chosen before y.
-- **[MEAS] C, as printed + ✱8·13: 65 proved**: A's 51 without ✱8·13 (✱1·2 `x`, which is ✱9·31, by its
-  derivation without the rule), and 14 with it (1 or 2 steps each: 15 exchanges of (x)(∃y), 3 of
-  (∃x)(∃y)). Not covered: ✱1·5 `axa`; ✱1·6
-  `aaa`, `axa`, `axx`, `xxx`. In ✱1·5 `axa` the order of the quantifiers is a cycle: the antecedent's ∃
-  for r must precede its ∀ for q, that ∀ must precede the consequent's ∃ for q, which precedes its ∀ for
-  r, which must precede the antecedent's ∃ for r. **[EST]** Breaking it needs an exchange at a
+- **[MEAS] C, as printed + ✱8·13: 65 cases covered in `Simul.lean`**: A's 51 without ✱8·13 (✱1·2
+  `x`, which is ✱9·31, by its derivation without the rule), and 14 with it (1 or 2 steps each: 15
+  exchanges of (x)(∃y), 3 of (∃x)(∃y)). Not covered by the search: ✱1·5 `axa`; ✱1·6 `aaa`, `axa`, `axx`, `xxx`.
+  In ✱1·5 `axa`, for the search, the order of the quantifiers is a cycle: the antecedent's ∃ for r
+  must precede its ∀ for q, that ∀ must precede the consequent's ∃ for q, which precedes its ∀ for r,
+  which must precede the antecedent's ∃ for r. **[EST]** Breaking it by ✱8·13 needs an exchange at a
   connective inside one side, whose remaining quantifiers bind variables outside both of its sides,
-  which `Sep` does not admit (§4); we have not analysed the four of ✱1·6 one by one.
-- **[MEAS] L, ✱9+: 63 proved**, 49 without Switch (✱1·2 `x` by the derivation of ✱9·31 without it)
-  and 14 with it (1 to 3 steps each). Not covered:
+  which `Sep` does not admit (§4); we have not analysed the four of ✱1·6 one by one. All five are
+  proved in C without ✱8·13, with drinkers, given a variable of every type (below).
+- **[MEAS] L, ✱9+: 63 cases covered in `Simul.lean`**, 49 without Switch (✱1·2 `x` by the derivation
+  of ✱9·31 without it) and 14 with it (1 to 3 steps each). Not covered by the search:
   C's five, and ✱1·6 `xae`, `xax`, which A and C prove and which are different propositions in L
   (✱9·zz takes the sides' existential quantifiers out in pairs). The search's details per combination
   are in [STAR9_READINGS.md](STAR9_READINGS.md).
-- **[MEAS] B, the alternative convention: 67 proved** (66 by the search, ✱1·2 `x` by ✱9·31). The three
-  left are ✱1·6 `axa`, `axe`, `axx`. Here the order of (x) and (∃y) in p ∨ q is fixed by ✱9·07 under
-  each definitions. As an antecedent, p ∨ q becomes (∃x) : (y); with r elementary the whole is
-  "(x′) : (∃y′) : (∃x) : (y)" over the matrix, and the (∃y′) from ∼(q ⊃ r) needs the variable of the
-  later (y). In all three cases the search would have to choose the existential witness for q before
-  introducing the universal variable for q. It therefore finds no proof of its shape. Whether a longer
-  derivation proves any of the three is open (§8, question 2).
+- **[MEAS] B, the alternative convention: 67 cases covered in `Simul.lean`** (66 found by the search
+  itself, ✱1·2 `x` by ✱9·31). The three left are ✱1·6 `axa`, `axe`, `axx`. Here the order of (x) and (∃y) in
+  p ∨ q is fixed by ✱9·07 under each definitions. As an antecedent, p ∨ q becomes (∃x) : (y); with r
+  elementary the whole is "(x′) : (∃y′) : (∃x) : (y)" over the matrix, and the (∃y′) from ∼(q ⊃ r)
+  comes before the later (y). In all three cases the search, which gives each (∃) a variable already
+  introduced, chooses the existential witness for q before it introduces the universal variable for
+  q, and it finds no proof of its shape. Whether a longer derivation proves any of the three is open
+  (§8, question 2).
+- **[MEAS] With drinkers (PM/Found9/SimulDrinker.lean): 70 under A, 70 in C, 70 in L**, given a
+  variable of every type. The search `search9d` (PM/Found9/DrinkerTactic.lean) adds to the steps of
+  `search9` ✱9·12 with a drinker as the premiss: (∃c) g (c′) . χc ⊃ χc′, χ the function of one of the
+  letters or its negation, g the kinds and types of the quantifiers between a leading (∃y) and a later
+  (y′) of the same type. The drinker is a theorem, in every system, given a variable of every type,
+  for every elementary function χ and every list g of quantifiers that bind no variable
+  (PM/Found9/Drinker.lean): under the definitions as printed with any rule, from ✱9·1 for the function
+  constant at (w) : (u₁) … (uₙ) . χw, with ✱9·12, by induction on the universal quantifiers of g
+  (`drinker9_printed`); in ✱9+, from g (c′) : (∃c) . χc ⊃ χc′ by steps of ✱8·13 that take (∃c) to the
+  front, each derivable in ✱9+ (`exch_plus`; the step (x)(∃y) to (∃y)(x) is Switch)
+  (`drinker9_plus`). The definitions put the negated drinker's (c) before (∃y), each of its
+  quantifiers between with the one it is matched with, and its (∃c′) after (y′): y takes the value of
+  c, c′ that of y′, and the matrix gains the disjunct ∼(χc ⊃ χy′), with which the search closes it by
+  an elementary tautology.
+  Under A's definitions, which C shares, 19 combinations take one or two drinkers and none uses ✱8·13,
+  so in C the 14 that `search9r` takes with ✱8·13 and the 5 it leaves are proved without it; in L, 7
+  take one or two drinkers, whose proof uses Switch (`PrintedDrinker.t1_2` …,
+  `WithSwitchDrinker.t1_2` …; STAR9_READINGS.md lists them). As `Rep` restricted to such letters:
+  `rep_oneVar_printed` (A, C) and `rep_oneVar_plus` (L). Under B the drinker step is not used: the
+  convention takes out every quantifier of the negated premiss before the conclusion's first existential
+  one (STAR9_READINGS.md, Notes), and the three combinations of ✱1·6 stay open there.
 - **[MEAS] With the prenex Switch (R5): 70 proved.** It takes each to the prenex form of its expression
   with the universal quantifiers out as early as possible (`PE.readU`). There every (∃) comes after the
   (x)s, and the search succeeds; ✱1·2 `x` is ✱9·31 with the prenex Switch.
-- Whether ✱9's primitives (with ✱8·13 in C, Switch in L) prove the cases left under A, C, L and B by a
-  longer route (modus ponens with ✱9·1 for a function that contains an apparent variable, the route by
-  which ✱9·31 is derived under A, §5) is not settled. **[EST]** The obvious routes need the same step
-  again: weakening the matrix under a prefix (∃) (∃) (∀), or using an (∃) (∀) proposition twice; for
-  ✱9·31 under A a route that is not obvious avoids it (§5), and whether one does for these cases is not
-  known. For L, Landini's completeness theorem (§10), if its proof carries over to the Switch side
-  condition used in reading L (`Sep`, R3), gives the instances of all seven cases expressible in
-  first-order predicate logic without identity; for C, completeness is proved only for the expressions
-  whose universal quantifiers come before their existential ones (§11), a class that does not contain
-  these cases: each puts an existential quantifier before a universal one, and its φ is any elementary
-  function, not a finite expression.
+- The cases the searches leave under A, C and L are proved with drinkers, given a variable of every
+  type (above), by modus ponens with a drinker as the premiss. Under A and in C the drinker is derived
+  from ✱9·1 for a function that contains apparent variables, the kind of route by which ✱9·31 is
+  derived under A (§5), and no step of ✱8·13 is used; in L it is derived with Switch
+  (`drinker9_plus`). Under B, whether ✱9's primitives prove the three cases of ✱1·6
+  left by the search is not settled. Completeness of C is proved only for the expressions whose
+  universal quantifiers come before their existential ones (§11), a class that does not contain these
+  cases (each puts an existential quantifier before a universal one, and its φ is any elementary
+  function, not a finite expression); the drinker proofs do not use it.
 
 ## 8. Open questions
 
@@ -515,11 +551,17 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
    under all four, and question 7 asks it for C and ✱9+. [ROADMAP.md](ROADMAP.md) lists a normal-form
    proof of `Rep` without naming a reading, with Landini's completeness proof for ✱9+ (§10) as prior
    work. It also lists the completeness of C, which is proved for one class of expressions (§11 and
-   §8, question 9).
+   §8, question 9). For letters with at most one apparent variable each, `Rep` restricted to them
+   holds under A, in C and in L, given a variable of every type (`RepOneVar`, §6, §7).
 2. Under A, the 19 cases of §7 (✱9·31 is derived, by another route, §5); in C, the 5 cases; in L, the
    7; under B, the 3 cases of
-   ✱1·6: do ✱9's primitives (with the reading's rule) prove them? If not, PM's claim on p. 142 fails for
-   ✱9's method as printed, already for one apparent variable per letter. *As it stands:* open
+   ✱1·6: do ✱9's primitives (with the reading's rule) prove them? Under B, a proof of underivability for
+   any of the three would refute the corresponding instance of PM's claim on p. 142 under B's
+   alternative convention. *As it stands:* under A, in C
+   and in L, all are proved with drinkers, given a variable of every type (§7; in C without ✱8·13), so
+   for one apparent variable per letter, with φ elementary, ✱1·2–✱1·6 hold under A, C and L with every
+   letter so replaced, simultaneously, given that assumption (`RepOneVar`); that the propositions of
+   ✱2–✱5 hold for such letters (A28) is not shown. Under B, the 3 cases are open
    ([PM_CLAIMS.md](PM_CLAIMS.md), A10, A28, partly checked).
 3. One step of PM's proof of ✱9·31, cited as definitional, is not a definitional rewrite under the
    definitions as printed (§3; Landini 2000, §4). *As it stands:* repaired with Russell's ✱8·13, which
@@ -528,7 +570,8 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
    a cross-check (R4) ([STAR9_READINGS.md](STAR9_READINGS.md)).
 4. ✱8·13 and Switch as formalized (§4): their connective is the one that joins the two parts.
    Russell admits a stroke that is not the principal one (p. xxvi) and the sentence of Switch on
-   Landini's p. 64 a connective deeper inside A, which might cover some of the cases of §7. *As it
+   Landini's p. 64 a connective deeper inside A. The cases of §7 that the searches leave in C and L are
+   proved without it, with drinkers, given a variable of every type (§7). *As it
    stands:* not formalized; its derivation in ✱10 needs a normal form for formulas with one
    occurrence of a subformula. Also to check against Landini's paper: whether it restricts A where
    our formalization must (`switch_wide_unsound`).
@@ -550,7 +593,9 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
    with the prenex Switch (`prenexAdm_iff`). Given a variable of every type, it is admissible in a
    reading exactly when `Rep` holds there (`rep_iff_prenexAdm`; `rep_russell_iff`,
    `rep_iff_ofPrenex`). So, given that assumption, this question for C and for ✱9+ is question 1 for
-   those readings.
+   those readings. For each of C and L, that reading proves its own prenex form of each of the 70
+   expressions of ✱1·2–✱1·6 with at most one apparent variable per letter and at least one quantified
+   letter, given that assumption (§6, §7).
 8. ✱9's comprehension rule takes a ✱10 formula, because the styles of predicativity (`PM/Pred/`) are
    written for ✱10's formulas (§4). *As it stands:* kept; a style written for ✱9's propositions would
    let the rule take a ✱9 function directly.
@@ -560,27 +605,33 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
    ✱8·13. Some expressions with an existential quantifier before a universal one are theorems of C by
    that theorem and one step of ✱8·13: the drinker, (∃x) : (y) . Px ⊃ Py, P a predicate letter, x and
    y individuals (`drinker_russell`, §11). Under A, without ✱8·13, the drinker is a theorem too,
-   given an individual variable, by another route (`drinker_printed`, §11). For the expressions with
-   an existential quantifier before a universal one, completeness of C is open in general, with
+   given an individual variable, by another route (`drinker_printed`, §11), and so is the drinker with
+   any list of intervening quantifiers whose bound variables do not occur in the matrix, for every
+   elementary function, given a variable of every type (`drinker9_printed`, §7). For the expressions
+   with an existential quantifier before a universal one, completeness of C is open in general, with
    Landini's completeness proof for ✱9+ (§10) as prior work.
 
 ## 9. Measurements
 
-The measurements below are for release 2.5.0.
+The measurements below are for release 3.0.0.
 
-- Files: PM/Found9/*.lean (5188 lines with PM/Found9.lean), data/star9f_ledger.json; PM.lean imports
+- Files: PM/Found9/*.lean (5928 lines with PM/Found9.lean), data/star9f_ledger.json; PM.lean imports
   PM/Found9.lean. No file of ✱10's foundation was changed for it. **[MEAS]**
-- Checking time of each PM/Found9 file alone (`lake env lean`, Lean 4.34.1; two runs each):
-  PM/Found9/Simul.lean, the slowest, 10.8 s, searching five readings; the others under 2 s; the three
-  files of §11 under 1 s each (0.57 s to 0.96 s), and PM/Found9/RepPrenex.lean 0.6 s. **[MEAS]**
+- Checking time of each PM/Found9 file alone (`lake env lean`, Lean 4.34.1; two runs each, on the
+  files of this release): PM/Found9/SimulDrinker.lean, the slowest, 25.9 s to 27.1 s, its search
+  trying a drinker at existential quantifiers; PM/Found9/Simul.lean 11.2 s to 11.5 s, searching five
+  readings; the others under 2 s; the three files of §11 0.6 s to 1.0 s each (0.58 s to 1.02 s),
+  PM/Found9/RepPrenex.lean 0.5 s, Drinker.lean 0.5 s, DrinkerTactic.lean 1.6 s and RepOneVar.lean
+  1.0 s. **[MEAS]**
 - `AllAxioms.lean`: 40 declarations use an axiom. The 14 axiom users in ✱9's syntax are `injEq`
   lemmas generated for the following types; `EExpr` and `PExpr` (PM/Found9/Expr.lean) are declared
   without them:
   - `EF` (5), `PF` (3);
   - `PE` (5) and `Reading` (1), new with the readings.
 
-  No theorem of PM/Found9 uses an axiom. The meta code of PM/Found9/SearchTactic.lean is outside the
-  `PM` namespace and is part of no proof. **[MEAS]**
+  No theorem of PM/Found9 uses an axiom. The meta code of PM/Found9/SearchTactic.lean and
+  PM/Found9/DrinkerTactic.lean is outside the `PM` namespace and is part of no proof; the proof terms
+  that `search9d` builds are checked by the kernel like every other. **[MEAS]**
 - `AxiomCheck.lean` prints every public theorem of PM/Found9 (its generator globs every file under
   PM/, and reads `mutual` blocks and `_root_` names); each reports "does not depend on any axioms".
   **[MEAS]**
@@ -653,8 +704,10 @@ short quotations only. Landini cites PM by the pages of the second edition (Camb
   where it does not is PM's line (4) of ✱9·31, `f9_31_step`); ✱8·13 carried over to ✱9 and
   ✱9+ both formalized, each rule derived in ✱10 and shown sound, and each derivable in the other's
   system; the measured use of each rule (one step of PM's proofs in both; ✱10·1 for every function in L
-  only; 14 of the 70 combinations of p. 142 in each); the coverage of p. 142 for one apparent variable
-  per letter under each reading; and the finding that the side condition, as worded in ✱8·13 and in
+  only; 14 of the 70 combinations of p. 142 in each, by the searches of §7, and in L the 7 that its
+  search leaves, with drinkers); the coverage of p. 142 for one apparent variable per letter under
+  each reading, all 70 under A, in C without ✱8·13 and in L with drinkers, given a variable of every
+  type (§7); and the finding that the side condition, as worded in ✱8·13 and in
   the sentence of Switch quoted from Landini's p. 64, needs a restriction on the quantifiers of A to be
   sound (`switch_wide_unsound`); whether the rest of his paper restricts A is not yet checked (§8).
 - G. Landini, "Will the real *Principia Mathematica* please stand up? Reflections on the formal logic
@@ -718,7 +771,9 @@ short quotations only. Landini cites PM by the pages of the second edition (Camb
   (∃z) : (∃t) : (w) . ∼Pz ∨ Pw. By ✱9·01, ✱9·02, ✱9·07, ✱9·03 and ✱9·08 the implication from it to
   the drinker is (z) : (∃x) : (t) : (y) : (∃w) . ∼Pz ∨ Pw . ⊃ . ∼Px ∨ Py, asserted from an instance
   of ✱2·08 by ✱9·1 with ✱9·12 (x the value of z, w that of y) and ✱9·13; ✱9·12 then gives the
-  drinker. No rule of the reading is used.
+  drinker. No rule of the reading is used. PM/Found9/Drinker.lean extends the route to every
+  elementary function and any quantifiers between the drinker's two that bind no variable, given a
+  variable of every type (`drinker9_printed`, §7).
 - **Not covered**. Expressions with an existential quantifier before a universal one, beyond those
   that ✱8·13 takes from the class (§8, question 9); and the propositions `PF` that are not the reading
   of a finite expression (their functions may be exotic, [SEMANTICS.md](SEMANTICS.md)). So it does

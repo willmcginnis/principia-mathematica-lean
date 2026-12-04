@@ -6,7 +6,8 @@ statements and measures where the proofs use the exchange rules) and from the pr
 not edit by hand. `tests/test_star9_readings.py` checks that this file is
 up to date and pins its numbers. The readings and the repairs behind them:
 [REPAIRS.md](REPAIRS.md); the foundation: [STAR9_FOUNDATION.md](STAR9_FOUNDATION.md). Every result
-here is **[MEAS]**.
+here is **[MEAS]**. The `Simul.lean` coverage figures are those of release 2.5.0, unchanged in
+release 3.0.0. The drinker counts and rule-occurrence measurements are for release 3.0.0.
 
 - **A, as printed**: ✱9·01–✱9·08 as printed (`PF.orPrinted`, `Reading.printed`), kept so that what
   PM printed stays visible.
@@ -75,13 +76,15 @@ over to ✱9 from Appendix A of the second edition, takes that step; in L, Switc
 | not derived along PM's lines | ✱9·31 | none | none | none |
 | ✱9·2–✱9·521 derived without an exchange rule, by any route (✱9·31 under A, C and L by another route than PM's; Notes) | 28 of 28 | 28 of 28 | 28 of 28 | 28 of 28 |
 | ✱10·01, ✱10·1, ✱10·11, ✱10·12 (✱10·12 for an elementary p) | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 |
-| p. 142, one apparent variable per letter: combinations proved (✱1·2 `x`, which is ✱9·31, by its separate derivation) | 51 of 70 | 65 of 70 | 63 of 70 | 67 of 70 |
-| not covered (forms of p, q, r) | ✱1·3 `aa`; ✱1·4 `aa`, `xx`; ✱1·5 `aaa`, `aae`, `aax`, `axa`, `xxa`, `xxe`, `xxx`; ✱1·6 `aaa`, `aea`, `axa`, `axe`, `axx`, `xea`, `xxa`, `xxe`, `xxx` | ✱1·5 `axa`; ✱1·6 `aaa`, `axa`, `axx`, `xxx` | ✱1·5 `axa`; ✱1·6 `aaa`, `axa`, `axx`, `xae`, `xax`, `xxx` | ✱1·6 `axa`, `axe`, `axx` |
+| p. 142, one apparent variable per letter: combinations covered in `Simul.lean` (✱1·2 `x`, which is ✱9·31, by its separate derivation) | 51 of 70 | 65 of 70 | 63 of 70 | 67 of 70 |
+| not covered by the search (forms of p, q, r) | ✱1·3 `aa`; ✱1·4 `aa`, `xx`; ✱1·5 `aaa`, `aae`, `aax`, `axa`, `xxa`, `xxe`, `xxx`; ✱1·6 `aaa`, `aea`, `axa`, `axe`, `axx`, `xea`, `xxa`, `xxe`, `xxx` | ✱1·5 `axa`; ✱1·6 `aaa`, `axa`, `axx`, `xxx` | ✱1·5 `axa`; ✱1·6 `aaa`, `axa`, `axx`, `xae`, `xax`, `xxx` | ✱1·6 `axa`, `axe`, `axx` |
+| p. 142 with drinkers (PM/Found9/SimulDrinker.lean), given a variable of every type: combinations proved (`RepOneVar`) | 70 of 70 | 70 of 70, without ✱8·13 | 70 of 70 | not attempted (Notes) |
+| of which the proof uses a drinker | 19 | 19 | 7 | — |
 | ✱10·12 (= ✱9·25) for every p | given `Rep` and a variable of every type (`Rep.distrib`) | given `Rep` and a variable of every type (`Rep.distrib`) | given `Rep` and a variable of every type (`Rep.distrib`) | yes, from the primitive propositions (`distrib_convention`) |
 | `star9_iff_star10` (✱9's method agrees with ✱10's) | given a variable of every type and `Rep` of the reading | given a variable of every type and `Rep` of the reading | given a variable of every type and `Rep` of the reading | given a variable of every type and `Rep` of the reading |
 | "by definitions" steps of the proofs (48 lines citing a definition) whose definitional part is not a rewrite under the reading's definitions | 1 | 1 | 1 | 0 |
 | exchange rule; steps of PM's own proofs it takes | none (no rule) | ✱8·13: 1 (✱9·31, (3)–(4)) | Switch: 1 (✱9·31, (3)–(4)) | none (no rule) |
-| results whose proofs use the rule | — | ✱9·31 along PM's lines; 14 combinations of p. 142 | ✱9·31 along PM's lines, ✱10·1; 14 combinations of p. 142 | — |
+| results whose proofs use the rule | — | ✱9·31 along PM's lines; 14 combinations of p. 142 by the search (with drinkers, all 70 without it) | ✱9·31 along PM's lines, ✱10·1; 14 combinations of p. 142 by the search, and the 7 it leaves, with drinkers | — |
 
 Notes:
 
@@ -124,20 +127,31 @@ Notes:
 - The prenex Switch (R5), our earlier repair, kept for comparison: every theorem of C is a theorem
   with it (`Thm9.russell_toPrenex`); with it every theorem of B is a theorem of the definitions as
   printed (`Thm9.convention_toSwitch`), `Rep` for B gives `Rep` there (`Rep.toSwitch`), ✱10·12
-  holds for every p without `Rep` (`distrib_switch`), and p. 142 has 70 of 70 combinations
-  (`PrenexSwitch.t1_2` …). With it, under each definitions of ∨, in every system, `Rep` itself
-  holds, given a variable of every type (`rep_prenex`), so the agreement with ✱10 needs only that
-  assumption (`star9_iff_star10_prenex`). Whether the prenex Switch is admissible in C or in L (for
-  two prenex forms X and Y of one expression, ⊢ X gives ⊢ Y without the rule) is open. In every
-  system, given a variable of every type, `Rep` holds under a reading exactly when the prenex Switch
-  is admissible in it (`rep_iff_prenexAdm`): in C, exactly when C proves every theorem of the
-  definitions as printed with the prenex Switch (`rep_russell_iff`); in A, L and B, exactly when the
-  reading proves every theorem of its own definitions with it (`rep_iff_ofPrenex`). Under A, C, L
-  and B, `Rep` is not proved.
-- Under B, the three combinations of ✱1·6 left open have no proof of the search's shape, in
-  which ✱9·1 introduces each (∃) from a variable already introduced (PM/Found9/Simul.lean);
-  whether those left open under A, C, L and B have a longer proof, such as the route by which
-  ✱9·31 is derived under A, is open.
+  holds for every p without `Rep` (`distrib_switch`), and p. 142 has 70 of 70 combinations,
+  given a variable of every type (`PrenexSwitch.t1_2` …). With it, under each definitions of ∨, in
+  every system, `Rep` itself holds, given a variable of every type (`rep_prenex`), so the agreement
+  with ✱10 needs only that assumption (`star9_iff_star10_prenex`). Whether the prenex Switch is
+  admissible in C or in L (for two prenex forms X and Y of one expression, ⊢ X gives ⊢ Y without the
+  rule) is open. In every system, given a variable of every type, `Rep` holds under a reading exactly
+  when the prenex Switch is admissible in it (`rep_iff_prenexAdm`): in C, exactly when C proves every
+  theorem of the definitions as printed with the prenex Switch (`rep_russell_iff`); in A, L and B,
+  exactly when the reading proves every theorem of its own definitions with it (`rep_iff_ofPrenex`).
+  Under A, C, L and B, `Rep` is not proved.
+- With drinkers (PM/Found9/Drinker.lean, PM/Found9/SimulDrinker.lean): the drinker
+  (∃c) g (c′) . χc ⊃ χc′, for every elementary function χ and every list g of quantifiers that
+  bind no variable between its two, is a theorem under the definitions as printed with any rule
+  (`drinker9_printed`, from ✱9·1 for a function constant at a proposition with apparent variables,
+  without ✱8·13) and in ✱9+ (`drinker9_plus`, with Switch), given a variable of every type. ✱9·12
+  with a drinker as the premiss gives an existential quantifier a value chosen before a later
+  universal quantifier of the same type, of which χ implies χ of the later variable. So every
+  combination of p. 142 for one apparent variable per letter is proved under A, in C without ✱8·13
+  and in L (`PrintedDrinker.t1_2` …, `WithSwitchDrinker.t1_2` …; as `Rep` for such letters,
+  `rep_oneVar_printed`, `rep_oneVar_plus`), given a variable of every type. Under B the search, in
+  which ✱9·1 introduces each (∃) from a variable already introduced, finds no proof of the three
+  combinations of ✱1·6 it leaves (PM/Found9/Simul.lean). The drinker step is not used there: the
+  convention takes out every quantifier of the negated premiss, the drinker's (∃c′) among them,
+  before the conclusion's first existential one, and so before the universal one after it whose
+  variable the drinker step gives c′. Whether ✱9's rules prove the three under B is open.
 
 ## Where the exchange rule is used
 
@@ -153,9 +167,13 @@ search is run again on the reading's proposition, first without the rule, then w
 ✱1·2 `x`, which is ✱9·31: under A, in C and in L it is taken by the separate derivation of ✱9·31
 that uses no rule (`f9_31_printed`, `f9_31_printed_any`, `f9_31_plus_any`), not by the search;
 *steps* is the number of steps of the rule in the proof found (each use of a lemma counts that
-lemma's occurrences). "Derived under A" means derived by our proofs under A's definitions, without a
-rule, as the same proposition; "not derived" means not derived by our proofs, and whether ✱9's
-rules derive it by a longer route stays open.
+lemma's occurrences). In the last column of (c), each reference to a lemma contributes the Switch
+occurrences in its dependency closure (its count *through lemmas*). This count includes branches
+for other quantifier kinds and does not unfold the recursion for the drinker's particular list `g`.
+"Derived under A" means derived under A's definitions, without a rule, as the same proposition: in
+(b) by our proofs, in (c) by the search of Simul.lean, where "no" means the search does not find
+it (the drinker columns give the proofs with drinkers, which derive all
+70 under A, given a variable of every type).
 
 **(a) Steps of PM's own proofs taken by the rule.**
 
@@ -181,45 +199,64 @@ inference or citation on the same line where it has one (section "Lines that cit
 
 **(c) The combinations of p. 142.**
 
-Of 70 combinations, C proves 65: 51 without ✱8·13
-(exactly those derived under A, the same propositions: 50 found by the search, and
-✱1·2 x, which is ✱9·31, by its separate derivation), and 14 with it; 5 are
-not covered. L proves 63: 49 without Switch (48 of them
-also derived under A, the same proposition), and 14 with it; 7 are not covered.
+Of the 70 combinations, `Simul.lean` covers 65 in C. Its 51 cases without ✱8·13 are the same
+propositions covered there under A. The search supplies 50 of those proofs, and the separate
+derivation of ✱9·31 supplies ✱1·2 x. The C search supplies 14 further proofs with ✱8·13, leaving
+5 cases uncovered. In L, `Simul.lean` covers 63 cases. Of the 49 proved without Switch, 48 have
+the same proposition covered in `Simul.lean` under A. The 49 include the separate derivation of
+✱1·2 x. The L search supplies 14 further proofs with Switch, leaving 7 cases uncovered.
 
-| Combination | Steps of ✱8·13 in C (kinds) | Steps of Switch in L | Derived under A | L's proposition is A's |
-|---|---|---|---|---|
-| ✱1·3 aa | 1 (1 of (x)(∃y)) | 1 | no | yes |
-| ✱1·4 aa | 1 (1 of (x)(∃y)) | 1 | no | yes |
-| ✱1·4 xx | 1 (1 of (x)(∃y)) | 1 | no | yes |
-| ✱1·5 aae | 1 (1 of (x)(∃y)) | 1 | no | yes |
-| ✱1·5 aaa | 1 (1 of (x)(∃y)) | 1 | no | yes |
-| ✱1·5 aax | 1 (1 of (x)(∃y)) | 1 | no | yes |
-| ✱1·5 xxe | 1 (1 of (x)(∃y)) | 1 | no | yes |
-| ✱1·5 xxa | 1 (1 of (x)(∃y)) | 1 | no | yes |
-| ✱1·5 xxx | 1 (1 of (x)(∃y)) | 1 | no | yes |
-| ✱1·6 aea | 2 (1 of (∃x)(∃y), 1 of (x)(∃y)) | 2 | no | yes |
-| ✱1·6 axe | 2 (1 of (∃x)(∃y), 1 of (x)(∃y)) | 2 | no | yes |
-| ✱1·6 xea | 1 (1 of (x)(∃y)) | 1 | no | yes |
-| ✱1·6 xxe | 2 (1 of (∃x)(∃y), 1 of (x)(∃y)) | 2 | no | yes |
-| ✱1·6 xxa | 2 (2 of (x)(∃y)) | 3 | no | no |
+With drinkers (PM/Found9/SimulDrinker.lean), given a variable of every type, all 70 are
+proved under A's definitions, so under A and in C without ✱8·13, 19 of them with a drinker
+(`drinker9_printed`), and all 70 in L, 7 of them with a drinker (`drinker9_plus`,
+whose proof uses Switch); the searches of Simul.lean are tried first. The table lists the
+combinations that a search proves with the rule, that a search leaves open, or that the proof with
+drinkers takes with a drinker.
 
-Not covered in C: ✱1·5 axa, ✱1·6 aaa, ✱1·6 axa, ✱1·6 axx, ✱1·6 xxx.
-Not covered in L: ✱1·5 axa, ✱1·6 aaa, ✱1·6 axa, ✱1·6 axx, ✱1·6 xae, ✱1·6 xax, ✱1·6 xxx.
-Where L's proposition is not A's and C's (✱9·yy and ✱9·zz take the sides' quantifiers out in pairs): ✱1·5 axa, ✱1·6 aax, ✱1·6 xae, ✱1·6 xax, ✱1·6 xxa; of these A derives ✱1·6 aax, ✱1·6 xae, ✱1·6 xax, C ✱1·6 aax, ✱1·6 xae, ✱1·6 xax, ✱1·6 xxa.
+| Combination | Steps of ✱8·13 in C (kinds) | Steps of Switch in L | Derived under A by the search | L's proposition is A's | Drinkers under A's definitions (A, C) | Drinkers in L (static Switch occurrences through lemmas) |
+|---|---|---|---|---|---|---|
+| ✱1·3 aa | 1 (1 of (x)(∃y)) | 1 | no | yes | 1 | 0 (1) |
+| ✱1·4 aa | 1 (1 of (x)(∃y)) | 1 | no | yes | 1 | 0 (1) |
+| ✱1·4 xx | 1 (1 of (x)(∃y)) | 1 | no | yes | 2 | 0 (1) |
+| ✱1·5 aae | 1 (1 of (x)(∃y)) | 1 | no | yes | 1 | 0 (1) |
+| ✱1·5 aaa | 1 (1 of (x)(∃y)) | 1 | no | yes | 1 | 0 (1) |
+| ✱1·5 aax | 1 (1 of (x)(∃y)) | 1 | no | yes | 1 | 0 (1) |
+| ✱1·5 axa | not covered | not covered | no | no | 1 | 2 (6) |
+| ✱1·5 xxe | 1 (1 of (x)(∃y)) | 1 | no | yes | 2 | 0 (1) |
+| ✱1·5 xxa | 1 (1 of (x)(∃y)) | 1 | no | yes | 2 | 0 (1) |
+| ✱1·5 xxx | 1 (1 of (x)(∃y)) | 1 | no | yes | 2 | 0 (1) |
+| ✱1·6 aea | 2 (1 of (∃x)(∃y), 1 of (x)(∃y)) | 2 | no | yes | 1 | 0 (2) |
+| ✱1·6 aaa | not covered | not covered | no | yes | 1 | 1 (3) |
+| ✱1·6 axe | 2 (1 of (∃x)(∃y), 1 of (x)(∃y)) | 2 | no | yes | 2 | 0 (2) |
+| ✱1·6 axa | not covered | not covered | no | yes | 2 | 2 (6) |
+| ✱1·6 axx | not covered | not covered | no | yes | 2 | 2 (6) |
+| ✱1·6 xea | 1 (1 of (x)(∃y)) | 1 | no | yes | 1 | 0 (1) |
+| ✱1·6 xae | 0 | not covered | yes | no | 0 | 2 (6) |
+| ✱1·6 xax | 0 | not covered | yes | no | 0 | 2 (6) |
+| ✱1·6 xxe | 2 (1 of (∃x)(∃y), 1 of (x)(∃y)) | 2 | no | yes | 2 | 0 (2) |
+| ✱1·6 xxa | 2 (2 of (x)(∃y)) | 3 | no | no | 2 | 0 (3) |
+| ✱1·6 xxx | not covered | not covered | no | yes | 2 | 2 (6) |
+
+Not covered by the search in C: ✱1·5 axa, ✱1·6 aaa, ✱1·6 axa, ✱1·6 axx, ✱1·6 xxx; each is proved
+with drinkers, given a variable of every type, without ✱8·13.
+Not covered by the search in L: ✱1·5 axa, ✱1·6 aaa, ✱1·6 axa, ✱1·6 axx, ✱1·6 xae, ✱1·6 xax, ✱1·6
+xxx; each is proved with drinkers, given a variable of every type.
+Where L's proposition is not A's and C's (✱9·yy and ✱9·zz take the sides' quantifiers out in pairs): ✱1·5 axa, ✱1·6 aax, ✱1·6 xae, ✱1·6 xax, ✱1·6 xxa; of these, the search of Simul.lean finds ✱1·6 aax, ✱1·6 xae, ✱1·6 xax under A, and those 3 plus ✱1·6 xxa in C. Given a variable of every type, A, C and L each prove their own forms of all 5.
 
 **(d) In short.** In C, ✱8·13 takes one step of PM's own proofs, the step (3)–(4) of ✱9·31 that
 Landini found misapplies ✱9·03; the other 27 numbered propositions of ✱9 and the four ✱10
 assertions are derived in C without it, each the same proposition as under A, and ✱9·31 itself is
 derived without it by another route (`f9_31_printed_any`). So ✱8·13 is needed to follow PM's
-demonstration of ✱9·31, not to derive it, and, of the 70 combinations of p. 142, for 14,
-with 1–2 steps each (15 of (x)(∃y), 3 of (∃x)(∃y)); 5 combinations are not covered in C
-even with it, by our proofs. In L, Switch takes the same step of PM's demonstration of ✱9·31,
-which is derived without it by the same route (`f9_31_plus_any`), and is needed for ✱10·1
+demonstration of ✱9·31, not to derive it. Of the 70 combinations of p. 142 the search uses it
+for 14, with 1–2 steps each (15 of (x)(∃y), 3 of (∃x)(∃y)), and leaves 5 not covered even with it; with
+drinkers, given a variable of every type, all 70 are proved in C without it.
+In L, Switch takes the same step of PM's demonstration of ✱9·31,
+which is derived without it by the same route (`f9_31_plus_any`), and is used for ✱10·1
 for every function (through `exDrinker_plus`, where ✱9·zz puts an existential quantifier of φy
-before the universal one whose variable it needs) and for 14 combinations, with 1–3 steps
-each. "Need" means: our proofs use it; whether ✱9's rules derive these results without it by a
-longer route is open.
+before the universal one whose variable it needs); the search uses it for 14 combinations, with
+1–3 steps each, and the proofs with drinkers use it through the drinker (`drinker9_plus`).
+"Needed" and "uses" mean: our proofs use it; whether ✱9+'s rules derive ✱10·1 for every function
+and these combinations without Switch, by a longer route, is open.
 
 ## Lines that cite a definition
 
