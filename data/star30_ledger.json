@@ -1,0 +1,952 @@
+[
+ {
+  "id": "*30.1",
+  "page": 248,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*4.2",
+   "*30.01"
+  ],
+  "extra_used": [],
+  "cited_unused": [],
+  "note": "by (*30.01), a macro, R'y stands for the condition of (ix)(xRy) wherever that description occurs",
+  "fidelity": "pm-lines",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*30.11",
+  "page": 248,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*30.1",
+   "*14.1"
+  ],
+  "extra_used": [],
+  "cited_unused": [],
+  "note": "",
+  "fidelity": "pm-lines",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*30.12",
+  "page": 248,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*14.31"
+  ],
+  "extra_used": [],
+  "cited_unused": [],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*30.13",
+  "page": 248,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*14.32"
+  ],
+  "extra_used": [],
+  "cited_unused": [],
+  "note": "*14.32 has == after E!(ix)(phi x); its ⊃ half is taken (an == read as ⊃, tacit); takes [Reducibility S]",
+  "fidelity": "pm-lines",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*30.14",
+  "page": 248,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*14.33"
+  ],
+  "extra_used": [],
+  "cited_unused": [],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*30.141",
+  "page": 248,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*14.331"
+  ],
+  "extra_used": [],
+  "cited_unused": [],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*30.142",
+  "page": 248,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*14.332"
+  ],
+  "extra_used": [],
+  "cited_unused": [],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*30.15",
+  "page": 248,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*14.34"
+  ],
+  "extra_used": [],
+  "cited_unused": [],
+  "note": "",
+  "fidelity": "pm-lines",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*30.16",
+  "page": 248,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*14.113"
+  ],
+  "extra_used": [],
+  "cited_unused": [],
+  "note": "the unmarked description has the smallest scope, so [R'y] . f(R'y, S'z) is *14.03's order and [S'z] . f(R'y, S'z) *14.04's; *14.113 has the two members in the other order (*4.21, tacit)",
+  "fidelity": "pm-lines",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*30.17",
+  "page": 248,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*14.112"
+  ],
+  "extra_used": [],
+  "cited_unused": [],
+  "note": "The three factors under (Eb,c) are grouped from the right, as in q14_112. PM's *4.34 groups them from the left. The two groupings are equivalent by *4.32.",
+  "fidelity": "pm-lines",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*30.18",
+  "page": 248,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*14.18"
+  ],
+  "extra_used": [
+   "*3.31"
+  ],
+  "cited_unused": [],
+  "note": "",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "*14.18 has the two hypotheses one after the other; *30.18 has their product (Imp, *3.31).",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*30.19",
+  "page": 249,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*14.15"
+  ],
+  "extra_used": [],
+  "cited_unused": [],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*30.2",
+  "page": 249,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*14.11",
+   "*30.01"
+  ],
+  "extra_used": [],
+  "cited_unused": [
+   "*4.2"
+  ],
+  "note": "",
+  "fidelity": "pm-lines",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "*4.2 is not used: E!R'y is E!(ix)(xRy) by the definition (*30.01, a macro in Lean), so the statement is *14.11, whose own hint is *4.2 with (*14.02).",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*30.21",
+  "page": 249,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*14.203",
+   "*30.01"
+  ],
+  "extra_used": [],
+  "cited_unused": [],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*30.22",
+  "page": 249,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*14.28",
+   "*30.01"
+  ],
+  "extra_used": [
+   "*14.242",
+   "*5.32",
+   "*10.11",
+   "*10.281"
+  ],
+  "cited_unused": [],
+  "note": "the form with one elimination, *14.28 at xRy itself, is check_star30_22_one_description; takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "R'y = (ix)(xRy) is stated with two descriptions, the first with the larger scope (p. 182); *14.28, following PM's Dem. of it, eliminates its two occurrences as one. The two forms are equivalent (qdescSelf): *14.242 gives phi x ==_x x = b . ⊃ : b = b . == . b = (ix)(phi x), and *5.32 puts the second member for the first in the product, under (Eb) by *10.11.281.",
+  "glue": [
+   "*10.11",
+   "*10.281"
+  ],
+  "glue_kind": [
+   "under-exists",
+   "under-exists"
+  ]
+ },
+ {
+  "id": "*30.3",
+  "page": 249,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*14.202"
+  ],
+  "extra_used": [
+   "*3.26",
+   "*3.27"
+  ],
+  "cited_unused": [],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "*14.202 is a chain A == B . B == C . C == D, used end to end (qfiffDescEq): its links are taken by *3.26 and *3.27.",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*30.31",
+  "page": 249,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*14.122",
+   "*30.3"
+  ],
+  "extra_used": [
+   "*3.26",
+   "*4.3"
+  ],
+  "cited_unused": [],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "The first link of *14.122's chain is taken by *3.26; its second member has the factors in the other order (*4.3).",
+  "glue": [
+   "*4.3"
+  ],
+  "glue_kind": [
+   "order"
+  ]
+ },
+ {
+  "id": "*30.32",
+  "page": 249,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*14.22"
+  ],
+  "extra_used": [],
+  "cited_unused": [],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*30.33",
+  "page": 249,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*14.26"
+  ],
+  "extra_used": [
+   "*3.26",
+   "*3.43"
+  ],
+  "cited_unused": [],
+  "note": "the chain A == B == C is stated as A == B . B == C; takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "*14.26 states psi(ix)(phi x) as the middle member: the first link is turned and the two links are chained for the second (*4.22, tacit); they are taken from *14.26 by *3.26 (for the first link) and joined by Comp (*3.43).",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*30.34",
+  "page": 249,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*14.271"
+  ],
+  "extra_used": [],
+  "cited_unused": [],
+  "note": "",
+  "fidelity": "pm-lines",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*30.341",
+  "page": 249,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*14.21",
+   "*14.27",
+   "*2.04"
+  ],
+  "extra_used": [
+   "*2.02",
+   "*3.43"
+  ],
+  "cited_unused": [],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "dem",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "Comm is *2.04. '(1).(2). ⊃ . Prop': (1) is put under Hp by *2.02 and joined with (2) by Comp (*3.43).",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*30.35",
+  "page": 249,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*30.34",
+   "*21.43"
+  ],
+  "extra_used": [
+   "*10.1",
+   "*10.11",
+   "*10.27"
+  ],
+  "cited_unused": [],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "*21.43 gives xRy ==_{x,y} xSy, which is used at y under (x) by *10.1 with *10.11.27 (qrelEqAt).",
+  "glue": [
+   "*10.11",
+   "*10.27"
+  ],
+  "glue_kind": [
+   "under-exists",
+   "under-exists"
+  ]
+ },
+ {
+  "id": "*30.36",
+  "page": 249,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*14.27",
+   "*3.31",
+   "*21.43"
+  ],
+  "extra_used": [
+   "*10.1",
+   "*10.11",
+   "*10.27"
+  ],
+  "cited_unused": [],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "Imp is *3.31. *21.43 gives xRy ==_{x,y} xSy, which is used at y under (x) by *10.1 with *10.11.27 (qrelEqAt), and put for the antecedent xRy ==_x xSy under E!R'y (Syll).",
+  "glue": [
+   "*10.11",
+   "*10.27"
+  ],
+  "glue_kind": [
+   "under-exists",
+   "under-exists"
+  ]
+ },
+ {
+  "id": "*30.37",
+  "page": 249,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*14.28",
+   "*13.12",
+   "*3.35"
+  ],
+  "extra_used": [
+   "*14.242",
+   "*5.32",
+   "*10.11",
+   "*10.281",
+   "*3.26",
+   "*3.27",
+   "*3.43"
+  ],
+  "cited_unused": [],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "dem",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "Ass is *3.35. (1) is *14.28 with R'y = R'y read as two descriptions, as (2) needs (qdescSelf: *14.242, *5.32, *10.11.281; see *30.22). '(1).(2).Ass' picks the two factors of Hp by *3.26 and *3.27 and joins what they give by Comp (*3.43).",
+  "glue": [
+   "*10.11",
+   "*10.281"
+  ],
+  "glue_kind": [
+   "under-exists",
+   "under-exists"
+  ]
+ },
+ {
+  "id": "*30.4",
+  "page": 249,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*14.241"
+  ],
+  "extra_used": [
+   "*10.1"
+  ],
+  "cited_unused": [],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "*14.241 is a formal equivalence, used at a (*10.1).",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*30.41",
+  "page": 250,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*14.21",
+   "*10.11",
+   "*10.27",
+   "*14.142",
+   "*30.4",
+   "*21.43",
+   "*30.36"
+  ],
+  "extra_used": [
+   "*14.131",
+   "*3.3",
+   "*2.04",
+   "*3.43",
+   "*10.1",
+   "*11.11",
+   "*11.3",
+   "*10.21",
+   "*3.31"
+  ],
+  "cited_unused": [
+   "*14.13",
+   "*10.35"
+  ],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "dem",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)",
+   "chaining ⊃ and ≡ lines under a hypothesis, as in 'Hp . ⊃ : A . ≡ . B . [*x] ≡ . C' (a calc block with PM/Chain.lean's Trans instances; the propositions they use beyond Syll and *4.22 are listed in glue)"
+  ],
+  "reason": "In the line '*14.13.142', x = R'y . ⊃ . x = S'y is *14.142 (Exp *3.3, Comm *2.04); the converse is *14.142 for S'y = R'y, which *14.131 gives. *14.13 is not used: it turns x = R'y, an identity with one description, not R'y = S'y. The two halves are joined by Comp (*3.43). '[(1).*30.4]' needs E!S'y for S, which is *14.21 for S'y = R'y. The lines act at (x, y): Hp is used at y by *10.1, and the result generalized by *11.11.3. *10.35 is not used: *10.11.27 takes *30.36 to (y) . E!R'y . R = S . ⊃ . (y) . R'y = S'y, while the hypothesis of the line (3) is (y) . E!R'y : R = S; *10.35, the other number cited, is about (Ex), and its form for (x) is *10.33, whose Lean statement takes a real variable; *30.36, exported (*3.3, *2.04), is carried under (y) by *10.11.21.27 instead, and Imp (*3.31) gives the product.",
+  "glue": [
+   "*2.04",
+   "*11.11",
+   "*11.3",
+   "*10.21"
+  ],
+  "glue_kind": [
+   "order",
+   "under-exists",
+   "under-exists",
+   "under-exists"
+  ]
+ },
+ {
+  "id": "*30.42",
+  "page": 250,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*30.41"
+  ],
+  "extra_used": [
+   "*3.27",
+   "*2.02",
+   "*3.3",
+   "*3.43"
+  ],
+  "cited_unused": [],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "Of *30.41's halves, the first gives R = S (*3.27 on its product), put under (y) . E!R'y by *2.02, and the second is exported by *3.3; they are joined by Comp (*3.43).",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*30.5",
+  "page": 250,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*10.1",
+   "*13.15",
+   "*14.21"
+  ],
+  "extra_used": [
+   "*14.11",
+   "*2.04",
+   "*10.23"
+  ],
+  "cited_unused": [
+   "*30.2"
+  ],
+  "note": "",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "dem",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "*30.2 is not used: P'Q'z has a description, not a term, for its argument (*30.02), so the line is *14.11, which *30.2 is, for the condition xP(Q'z). '[*13.15]' takes bP(Q'z) from bP(Q'z) . == . b = b with Comm (*2.04). In the last line *14.21 acts under (Eb), which is removed by *10.23 (with *10.11).",
+  "glue": [
+   "*3.26"
+  ],
+  "glue_kind": [
+   "chain"
+  ]
+ },
+ {
+  "id": "*30.501",
+  "page": 250,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*14.122",
+   "*14.205",
+   "*14.202"
+  ],
+  "extra_used": [
+   "*3.26",
+   "*4.3",
+   "*4.36",
+   "*10.11",
+   "*3.43",
+   "*14.242",
+   "*4.84",
+   "*10.21",
+   "*10.271",
+   "*4.38",
+   "*10.23",
+   "*14.21",
+   "*2.08",
+   "*3.31",
+   "*10.35",
+   "*3.27"
+  ],
+  "cited_unused": [
+   "*14.1"
+  ],
+  "note": "the product of three factors is grouped from the left (*4.34); takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "dem",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "*14.1 is not used: the *14.1 line is the definition (*14.01, a macro in Lean). The first link of *14.122 is taken by *3.26 and its factors commuted (*4.3), on the first factor of the product (*4.36). Between the first line and '[*14.205]', PM leaves tacit a change of scope: in bP(Q'z) : xP(Q'z) . ⊃_x . x = b each Q'z has the smallest scope, while *14.205 takes one description with one scope, here their product (qdescScopeProd: *14.242 for each occurrence, *4.84 under (x) by *10.21 and *10.271, *4.38 with Comp *3.43, (Ec) removed by *10.11.23, and *14.21, with *2.08 and *3.31, since each side implies E!Q'z). In the print phi b is already inside (Ec) on the line '[*14.205]'; the proof here uses *14.205 for the product without phi b and then takes phi b inside (Ec) by *10.35 (*4.3). In the last line *14.202 is used end to end (*3.26, *3.27).",
+  "glue": [
+   "*2.02",
+   "*4.3",
+   "*10.11",
+   "*10.21",
+   "*10.271"
+  ],
+  "glue_kind": [
+   "chain",
+   "order",
+   "under-exists",
+   "under-exists",
+   "under-exists"
+  ]
+ },
+ {
+  "id": "*30.51",
+  "page": 250,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*30.501",
+   "*13.195"
+  ],
+  "extra_used": [
+   "*11.23",
+   "*4.3",
+   "*13.16",
+   "*4.36"
+  ],
+  "cited_unused": [],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "*30.501 at phi u = (b = u) gives (Eb', c) . c = Q'z . b' = P'c . b = b'. *13.195 needs (Eb') innermost (*11.23) and b' = b first (*4.3, with *13.16 and *4.36); the factors of the result are commuted (*4.3).",
+  "glue": [
+   "*11.23",
+   "*4.3"
+  ],
+  "glue_kind": [
+   "order",
+   "order"
+  ]
+ },
+ {
+  "id": "*30.52",
+  "page": 250,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*30.51",
+   "*14.204"
+  ],
+  "extra_used": [
+   "*14.13"
+  ],
+  "cited_unused": [],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "*14.204 has P'Q'z = b, turned by *14.13, under (Eb).",
+  "glue": [],
+  "glue_kind": []
+ }
+]

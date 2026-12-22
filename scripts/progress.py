@@ -89,7 +89,11 @@ SUBJECT = {2: "immediate consequences of the primitive propositions", 3: "the lo
            11: "theory of two apparent variables", 13: "identity", 14: "descriptions", 20: "general theory of classes",
            21: "general theory of relations", 22: "calculus of classes", 23: "calculus of relations",
            24: "the universal class, the null-class, and the existence of classes",
-           25: "the universal relation, the null relation, and the existence of relations"}
+           25: "the universal relation, the null relation, and the existence of relations",
+           30: "descriptive functions", 31: "converses of relations",
+           32: "referents and relata of a given term", 33: "domains, converse domains and fields",
+           34: "the relative product of two relations",
+           35: "relations with limited domains and converse domains", 36: "relations with limited fields"}
 
 # Chapters that the tables count by ✱10's method but that are also formalized by their own method, which the
 # tables do not count: the directory, the ledger and the page that reports the results by that method. Shown
@@ -358,14 +362,14 @@ def compute(lists=None):
                "status": "in progress" if vol3["proved"] else "not started"})
 
     # the wider unit of RedCheck.lean and StyleCheck.lean (their `isPMProp`): the public declarations named
-    # PM.q<s> with s starting 1, 2 or 9, and every PM.QL.<s>; each sorted into the units of docs/PROGRESS.md
+    # PM.q<s> with s starting 1, 2, 3 or 9, and every PM.QL.<s>; each sorted into the units of docs/PROGRESS.md
     unit = {"lifted": 0, "assertions": 0, "proved": 0, "restated": 0, "Pp": 0, "rules_in_words": 0, "other": []}
     for f, s in src.items():
         for name, _ in declared(s):
             parts = name.split(".")
             if parts[:2] == ["PM", "QL"] and len(parts) == 3:
                 unit["lifted"] += 1; continue
-            if not (len(parts) == 2 and parts[0] == "PM" and re.match(r"q[129]", parts[1])): continue
+            if not (len(parts) == 2 and parts[0] == "PM" and re.match(r"q[1239]", parts[1])): continue
             mm = re.fullmatch(r"q(\d+)_(\d+)", parts[1])
             c = cat.get(f"*{mm.group(1)}.{mm.group(2)}") if mm else None
             i = f"*{mm.group(1)}.{mm.group(2)}" if mm else None
@@ -569,7 +573,11 @@ PARTS = [("Propositional logic", (1, 2, 3, 4, 5), "range"),
          ("Classes, relations", (20, 21), "chapters"),
          ("Calculus of classes, of relations", (22, 23), "chapters"),
          ("Universal class, null-class, existence of classes", (24,), "chapters"),
-         ("Universal relation, null relation, existence of relations", (25,), "chapters")]
+         ("Universal relation, null relation, existence of relations", (25,), "chapters"),
+         ("Descriptive functions, converses of relations", (30, 31), "chapters"),
+         ("Referents and relata, domains and fields of relations", (32, 33), "chapters"),
+         ("Relative product of two relations", (34,), "chapters"),
+         ("Relations with limited domains, converse domains and fields", (35, 36), "chapters")]
 WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
 
 

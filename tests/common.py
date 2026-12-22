@@ -6,9 +6,11 @@ import subprocess
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 
-# The ledgers with a per-proposition row for ✱11–✱25, and the chapters fidelity_counts.py reads.
-STAR_LEDGERS = ["star11", "star12", "star13", "star14", "star20", "star21", "star22", "star23", "star24", "star25"]
-COUNTED = ["star11", "star13", "star14", "star20", "star21", "star22", "star23", "star24", "star25"]
+# The ledgers with a per-proposition row for ✱11–✱36, and the chapters fidelity_counts.py reads.
+STAR_LEDGERS = ["star11", "star12", "star13", "star14", "star20", "star21", "star22", "star23", "star24", "star25",
+                "star30", "star31", "star32", "star33", "star34", "star35", "star36"]
+COUNTED = ["star11", "star13", "star14", "star20", "star21", "star22", "star23", "star24", "star25", "star30",
+           "star31", "star32", "star33", "star34", "star35", "star36"]
 
 
 def ledger(name):

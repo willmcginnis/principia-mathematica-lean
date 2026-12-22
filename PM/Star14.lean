@@ -801,7 +801,8 @@ theorem q14_272 (φ ψ χ : V α → QF V) : QThm S (imp (fiff φ ψ) (iff (desc
 
 /-- ✱14·28 `⊢ : E!(ιx)(φx) . ≡ . (ιx)(φx) = (ιx)(φx)`. PM's Dem. eliminates the description once, with
     scope ẑ = ẑ (`(∃b) : φx . ≡ₓ . x = b : b = b`), and so does the statement here; reading the two
-    occurrences as two descriptions by ✱14·03 would give a different formula, not proved here. -/
+    occurrences as two descriptions by ✱14·03 gives a different formula, which PM/Star30.lean proves
+    equivalent to this one in every system with reducibility (`qdescSelf`). -/
 theorem q14_28 (φ : V α → QF V) : QThm S (iff (exists1 φ) (desc φ fun b => ident b b)) :=
   q10_11_281 fun b => QThm.mp (q13_15 b) (QL.t4_73 _ _)                          -- ✱13·15 . ✱4·73 (1) . ✱10·11·281 (2) . ✱14·1·11
 

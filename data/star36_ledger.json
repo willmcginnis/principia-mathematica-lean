@@ -1,0 +1,1085 @@
+[
+ {
+  "id": "*36.11",
+  "page": 291,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*36.01"
+  ],
+  "extra_used": [
+   "*21.2"
+  ],
+  "cited_unused": [],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "The two members are one relation by *36.01, and the identity is *21.2.",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*36.13",
+  "page": 291,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*35.102"
+  ],
+  "extra_used": [
+   "*4.32",
+   "*4.3",
+   "*2.02",
+   "*3.43",
+   "*4.36"
+  ],
+  "cited_unused": [
+   "*36.11"
+  ],
+  "note": "x, y ∈ alpha is x ∈ alpha . y ∈ alpha (*20.04); takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "*36.11 is not used: the step is the definition (*36.01, a macro in Lean). Among the helpers, with the propositions each brings beyond those named before it: qandSwapR: the second and third factors of a product are exchanged [*4.32, *4.3, *2.02, *3.43, *4.36].",
+  "glue": [
+   "*4.32",
+   "*4.3"
+  ],
+  "glue_kind": [
+   "order",
+   "order"
+  ]
+ },
+ {
+  "id": "*36.2",
+  "page": 291,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*35.15"
+  ],
+  "extra_used": [],
+  "cited_unused": [],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*36.201",
+  "page": 291,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*36.2"
+  ],
+  "extra_used": [
+   "*23.5",
+   "*4.2",
+   "*2.02",
+   "*4.11",
+   "*3.43",
+   "*4.39",
+   "*10.11",
+   "*10.21",
+   "*10.271",
+   "*21.11",
+   "*4.3",
+   "*4.36",
+   "*10.281",
+   "*21.15",
+   "*21.2",
+   "*2.04"
+  ],
+  "cited_unused": [],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "P is put for P ∩̇ P by *23.5. Among the helpers, with the propositions each brings beyond those named before it: qrelEqCongr: a relation is put for an identical one inside a relation, by *21.18's lines for the expression (extensional, p. 213) and *21.2 [*4.2, *2.02, *4.11, *3.43, *4.39, *10.11, *10.21, *10.271, *21.11, *4.3, *4.36, *10.281, *21.15, *21.2, *2.04]. Steps carried under an apparent variable inside a helper are under-exists glue.",
+  "glue": [
+   "*21.22",
+   "*10.11",
+   "*10.21",
+   "*10.271",
+   "*4.3",
+   "*10.281",
+   "*2.04"
+  ],
+  "glue_kind": [
+   "chain",
+   "under-exists",
+   "under-exists",
+   "under-exists",
+   "order",
+   "under-exists",
+   "order"
+  ]
+ },
+ {
+  "id": "*36.202",
+  "page": 291,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*36.2"
+  ],
+  "extra_used": [
+   "*22.5",
+   "*4.2",
+   "*2.02",
+   "*4.11",
+   "*3.43",
+   "*4.39",
+   "*10.11",
+   "*10.21",
+   "*10.271",
+   "*20.11",
+   "*4.3",
+   "*4.36",
+   "*10.281",
+   "*20.15",
+   "*21.2",
+   "*2.04"
+  ],
+  "cited_unused": [],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "alpha is put for alpha ∩ alpha by *22.5. Among the helpers, with the propositions each brings beyond those named before it: qrelEqOfCls: a class is put for an identical one inside a relation, by *20.18's lines for the expression (extensional, p. 200) and *21.2 [*4.2, *2.02, *4.11, *3.43, *4.39, *10.11, *10.21, *10.271, *20.11, *4.3, *4.36, *10.281, *20.15, *21.2, *2.04]. Steps carried under an apparent variable inside a helper are under-exists glue.",
+  "glue": [
+   "*21.22",
+   "*10.11",
+   "*10.21",
+   "*10.271",
+   "*4.3",
+   "*10.281",
+   "*2.04"
+  ],
+  "glue_kind": [
+   "chain",
+   "under-exists",
+   "under-exists",
+   "under-exists",
+   "order",
+   "under-exists",
+   "order"
+  ]
+ },
+ {
+  "id": "*36.203",
+  "page": 291,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*35.18"
+  ],
+  "extra_used": [
+   "*3.26"
+  ],
+  "cited_unused": [],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "A first factor is taken by *3.26.",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*36.21",
+  "page": 291,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*35.33",
+   "*35.34"
+  ],
+  "extra_used": [
+   "*35.21",
+   "*3.26",
+   "*4.2",
+   "*2.02",
+   "*4.11",
+   "*3.43",
+   "*4.39",
+   "*10.11",
+   "*10.21",
+   "*10.271",
+   "*21.11",
+   "*4.3",
+   "*4.36",
+   "*10.281",
+   "*21.15",
+   "*21.2",
+   "*2.04",
+   "*22.51",
+   "*20.11",
+   "*20.15"
+  ],
+  "cited_unused": [],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "*35.21 writes the first member {beta ↿ (alpha ↿ P ↾ alpha)} ↾ beta, and alpha ∩ beta is put for beta ∩ alpha by *22.51. Among the helpers, with the propositions each brings beyond those named before it: qlimBothL: the first link of *35.21 [*3.26]; qrelEqCongr: a relation is put for an identical one inside a relation, by *21.18's lines for the expression (extensional, p. 213) and *21.2 [*4.2, *2.02, *4.11, *3.43, *4.39, *10.11, *10.21, *10.271, *21.11, *4.3, *4.36, *10.281, *21.15, *21.2, *2.04]; qrelEqOfCls: a class is put for an identical one inside a relation, by *20.18's lines for the expression (extensional, p. 200) and *21.2 [*20.11, *20.15]. Steps carried under an apparent variable inside a helper are under-exists glue.",
+  "glue": [
+   "*21.22",
+   "*10.11",
+   "*10.21",
+   "*10.271",
+   "*4.3",
+   "*10.281",
+   "*2.04"
+  ],
+  "glue_kind": [
+   "chain",
+   "under-exists",
+   "under-exists",
+   "under-exists",
+   "order",
+   "under-exists",
+   "order"
+  ]
+ },
+ {
+  "id": "*36.22",
+  "page": 292,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*36.13",
+   "*34.1",
+   "*10.5",
+   "*10.35"
+  ],
+  "extra_used": [
+   "*3.26",
+   "*4.38",
+   "*4.32",
+   "*4.3",
+   "*4.36",
+   "*2.02",
+   "*3.43",
+   "*4.24",
+   "*11.11"
+  ],
+  "cited_unused": [],
+  "note": "the print has ⪽ for the sign of inclusion (p. 292), where the transcription has ⥏; takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "dem",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "In the first line the two y ∈ alpha are made one by *4.24; after *10.5 y ∈ alpha is dropped by *3.26. A line is generalized over (x, y) by *11.11. Among the helpers, with the propositions each brings beyond those named before it: qandIffCongr: both factors of a product are replaced by equivalents [*4.38]; qandMid: the two middle factors of a product of four are exchanged [*4.32, *4.3, *4.36, *2.02, *3.43]. Steps carried under an apparent variable inside a helper are under-exists glue.",
+  "glue": [
+   "*4.32",
+   "*4.3",
+   "*11.11"
+  ],
+  "glue_kind": [
+   "order",
+   "order",
+   "under-exists"
+  ]
+ },
+ {
+  "id": "*36.23",
+  "page": 292,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*35.422"
+  ],
+  "extra_used": [],
+  "cited_unused": [],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*36.24",
+  "page": 292,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*35.432"
+  ],
+  "extra_used": [
+   "*4.24"
+  ],
+  "cited_unused": [],
+  "note": "the print has ⪽ for the sign of inclusion (p. 292), where the transcription has ⥏; takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "Hp is written twice by *4.24.",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*36.241",
+  "page": 292,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*35.462"
+  ],
+  "extra_used": [],
+  "cited_unused": [],
+  "note": "the print has ⪽ for the sign of inclusion, twice (p. 292), where the transcription has ⥏; takes [Reducibility S]",
+  "fidelity": "pm-lines",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*36.25",
+  "page": 292,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*36.13",
+   "*4.7",
+   "*33.352"
+  ],
+  "extra_used": [
+   "*4.2",
+   "*4.86",
+   "*2.02",
+   "*3.43",
+   "*3.27",
+   "*4.3",
+   "*4.84",
+   "*4.85",
+   "*21.43",
+   "*11.11",
+   "*11.33"
+  ],
+  "cited_unused": [],
+  "note": "C'P has the inclusion as its scope; takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "dem",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "P ⥏ alpha = P is read by *21.43. The half x, y ∈ alpha . xPy . ⊃ . xPy of the equivalence is asserted (*3.27), and *4.7 is used for the other, under (x, y) by *11.11.33. A member that does not change is kept by *4.2. Factors are commuted by *4.3. Among the helpers, with the propositions each brings beyond those named before it: qiffIffCongr: a member of ≡ is replaced by an equivalent [*4.86, *2.02, *3.43]; qimpIffCongr: both members of ⊃ are replaced by equivalents [*4.84, *4.85]. Steps carried under an apparent variable inside a helper are under-exists glue.",
+  "glue": [
+   "*4.3",
+   "*11.11",
+   "*11.33"
+  ],
+  "glue_kind": [
+   "order",
+   "under-exists",
+   "under-exists"
+  ]
+ },
+ {
+  "id": "*36.26",
+  "page": 292,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*35.473",
+   "*35.474"
+  ],
+  "extra_used": [
+   "*4.2",
+   "*2.02",
+   "*4.11",
+   "*3.43",
+   "*4.39",
+   "*10.11",
+   "*10.21",
+   "*10.271",
+   "*20.11",
+   "*4.3",
+   "*4.36",
+   "*10.281",
+   "*20.59",
+   "*20.22",
+   "*3.3",
+   "*2.04",
+   "*3.22",
+   "*20.24",
+   "*4.86",
+   "*20.21",
+   "*3.31",
+   "*10.23",
+   "*20.2",
+   "*20.13",
+   "*3.27",
+   "*10.24",
+   "*12.1",
+   "*10.32",
+   "*10.28",
+   "*10.27",
+   "*20.25",
+   "*20.15",
+   "*33.112",
+   "*33.161",
+   "*33.111",
+   "*24.13",
+   "*22.48",
+   "*22.44",
+   "*3.26",
+   "*33.11"
+  ],
+  "cited_unused": [],
+  "note": "C'P has Hp as its scope; takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "*33.112 gives the class that is put for C'P. *33.111 gives the class that is put for converse-D'P. *33.11 gives the class that is put for D'P. Among the helpers, with the propositions each brings beyond those named before it: clsExpr_ext: the expression is extensional (p. 200) [*4.2, *2.02, *4.11, *3.43, *4.39, *10.11, *10.21, *10.271, *20.11, *4.3, *4.36, *10.281]; qdescClsAt: a class is put for a description of it in an extensional expression [*20.59, *20.22, *3.3, *2.04, *3.22, *20.24, *4.86, *20.21, *3.31, *10.23, *20.2, *20.13, *3.27, *10.24, *12.1, *10.32, *10.28, *10.27, *20.25, *20.15]; qcdomFld: converse-D'P ⊂ C'P (*33.161), for the classes [*33.161]; qfldInterNull: a class contained in C'P has no member in common with alpha when C'P has none [*24.13, *22.48, *22.44]; qdomFld: D'P ⊂ C'P (*33.161), for the classes [*3.26]. Steps carried under an apparent variable inside a helper are under-exists glue.",
+  "glue": [
+   "*10.11",
+   "*10.21",
+   "*10.271",
+   "*4.3",
+   "*10.281",
+   "*2.04",
+   "*3.22",
+   "*10.28",
+   "*10.27"
+  ],
+  "glue_kind": [
+   "under-exists",
+   "under-exists",
+   "under-exists",
+   "order",
+   "under-exists",
+   "order",
+   "order",
+   "under-exists",
+   "under-exists"
+  ]
+ },
+ {
+  "id": "*36.27",
+  "page": 292,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*35.75"
+  ],
+  "extra_used": [
+   "*3.27"
+  ],
+  "cited_unused": [],
+  "note": "the last link of *35.75; takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "A second factor is taken by *3.27.",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*36.28",
+  "page": 292,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*35.76"
+  ],
+  "extra_used": [
+   "*3.27"
+  ],
+  "cited_unused": [],
+  "note": "the last link of *35.76; takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "A second factor is taken by *3.27.",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*36.29",
+  "page": 292,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*35.822"
+  ],
+  "extra_used": [],
+  "cited_unused": [],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*36.3",
+  "page": 292,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*33.17",
+   "*4.71",
+   "*22.33",
+   "*36.13"
+  ],
+  "extra_used": [
+   "*4.3",
+   "*2.02",
+   "*3.43",
+   "*4.36",
+   "*4.32",
+   "*33.112",
+   "*4.2",
+   "*4.11",
+   "*4.39",
+   "*10.11",
+   "*10.21",
+   "*10.271",
+   "*20.11",
+   "*10.281",
+   "*20.59",
+   "*20.22",
+   "*3.3",
+   "*2.04",
+   "*3.22",
+   "*20.24",
+   "*4.86",
+   "*20.21",
+   "*3.31",
+   "*10.23",
+   "*20.2",
+   "*20.13",
+   "*3.27",
+   "*10.24",
+   "*12.1",
+   "*10.32",
+   "*10.28",
+   "*10.27",
+   "*20.25",
+   "*20.15",
+   "*20.57",
+   "*4.38",
+   "*11.11",
+   "*21.43"
+  ],
+  "cited_unused": [
+   "*3.45"
+  ],
+  "note": "C'P has the identity as its scope; takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "dem",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "Fact (*3.45) is not used: the line is an equivalence, and the factor is added by *4.36. Factors are commuted by *4.3. Products are regrouped by *4.32. *33.112 gives the class that is put for C'P. Among the helpers, with the propositions each brings beyond those named before it: qandCongrR: the second factor of a product is replaced by an equivalent [*2.02, *3.43]; qdescMem2: x, y ∈ a description is the product of x ∈ it and y ∈ it [*4.2, *4.11, *4.39, *10.11, *10.21, *10.271, *20.11, *10.281, *20.59, *20.22, *3.3, *2.04, *3.22, *20.24, *4.86, *20.21, *3.31, *10.23, *20.2, *20.13, *3.27, *10.24, *12.1, *10.32, *10.28, *10.27, *20.25, *20.15, *20.57, *4.38]; qrelEqI: '⊃ ⊢ . Prop' is *11.11 with *21.43, which PM leaves out from *34.3 on (p. 272) [*11.11, *21.43]. Steps carried under an apparent variable inside a helper are under-exists glue.",
+  "glue": [
+   "*4.3",
+   "*4.32",
+   "*10.11",
+   "*10.21",
+   "*10.271",
+   "*10.281",
+   "*2.04",
+   "*3.22",
+   "*10.28",
+   "*10.27",
+   "*11.11"
+  ],
+  "glue_kind": [
+   "order",
+   "order",
+   "under-exists",
+   "under-exists",
+   "under-exists",
+   "under-exists",
+   "order",
+   "order",
+   "under-exists",
+   "under-exists",
+   "under-exists"
+  ]
+ },
+ {
+  "id": "*36.31",
+  "page": 292,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*36.3",
+   "*36.27"
+  ],
+  "extra_used": [
+   "*2.02",
+   "*3.43",
+   "*33.112",
+   "*4.2",
+   "*4.11",
+   "*4.39",
+   "*10.11",
+   "*10.21",
+   "*10.271",
+   "*20.11",
+   "*4.3",
+   "*4.36",
+   "*10.281",
+   "*20.59",
+   "*20.22",
+   "*3.3",
+   "*2.04",
+   "*3.22",
+   "*20.24",
+   "*4.86",
+   "*20.21",
+   "*3.31",
+   "*10.23",
+   "*20.2",
+   "*20.13",
+   "*3.27",
+   "*10.24",
+   "*12.1",
+   "*10.32",
+   "*10.28",
+   "*10.27",
+   "*20.25",
+   "*20.15",
+   "*21.2"
+  ],
+  "cited_unused": [],
+  "note": "the print has alpha in the conclusion (p. 292), where the transcription has an italic a; takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "*33.112 gives the class that is put for C'P. Among the helpers, with the propositions each brings beyond those named before it: qlimFldInter: *36.3 with the class put for C'P [*4.2, *2.02, *4.11, *3.43, *4.39, *10.11, *10.21, *10.271, *20.11, *4.3, *4.36, *10.281, *20.59, *20.22, *3.3, *2.04, *3.22, *20.24, *4.86, *20.21, *3.31, *10.23, *20.2, *20.13, *3.27, *10.24, *12.1, *10.32, *10.28, *10.27, *20.25, *20.15]; qrelEqOfCls: a class is put for an identical one inside a relation, by *20.18's lines for the expression (extensional, p. 200) and *21.2 [*21.2]. Steps carried under an apparent variable inside a helper are under-exists glue.",
+  "glue": [
+   "*21.22",
+   "*10.11",
+   "*10.21",
+   "*10.271",
+   "*4.3",
+   "*10.281",
+   "*2.04",
+   "*3.22",
+   "*10.28",
+   "*10.27"
+  ],
+  "glue_kind": [
+   "chain",
+   "under-exists",
+   "under-exists",
+   "under-exists",
+   "order",
+   "under-exists",
+   "order",
+   "order",
+   "under-exists",
+   "under-exists"
+  ]
+ },
+ {
+  "id": "*36.32",
+  "page": 292,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*36.3"
+  ],
+  "extra_used": [
+   "*2.02",
+   "*3.43",
+   "*33.112",
+   "*4.2",
+   "*4.11",
+   "*4.39",
+   "*10.11",
+   "*10.21",
+   "*10.271",
+   "*20.11",
+   "*4.3",
+   "*4.36",
+   "*10.281",
+   "*20.59",
+   "*20.22",
+   "*3.3",
+   "*2.04",
+   "*3.22",
+   "*20.24",
+   "*4.86",
+   "*20.21",
+   "*3.31",
+   "*10.23",
+   "*20.2",
+   "*20.13",
+   "*3.27",
+   "*10.24",
+   "*12.1",
+   "*10.32",
+   "*10.28",
+   "*10.27",
+   "*20.25",
+   "*20.15",
+   "*21.2",
+   "*21.21"
+  ],
+  "cited_unused": [],
+  "note": "C'P is printed twice in Hp, and there are two descriptions, the first with the larger scope; takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "*33.112 gives the class that is put for C'P. Among the helpers, with the propositions each brings beyond those named before it: qlimFldInter: *36.3 with the class put for C'P [*4.2, *2.02, *4.11, *3.43, *4.39, *10.11, *10.21, *10.271, *20.11, *4.3, *4.36, *10.281, *20.59, *20.22, *3.3, *2.04, *3.22, *20.24, *4.86, *20.21, *3.31, *10.23, *20.2, *20.13, *3.27, *10.24, *12.1, *10.32, *10.28, *10.27, *20.25, *20.15]; qrelEqOfCls: a class is put for an identical one inside a relation, by *20.18's lines for the expression (extensional, p. 200) and *21.2 [*21.2]; qrelEqSymm: an identity of relations is turned [*21.21]. Steps carried under an apparent variable inside a helper are under-exists glue.",
+  "glue": [
+   "*21.22",
+   "*10.11",
+   "*10.21",
+   "*10.271",
+   "*4.3",
+   "*10.281",
+   "*2.04",
+   "*3.22",
+   "*10.28",
+   "*10.27"
+  ],
+  "glue_kind": [
+   "chain",
+   "under-exists",
+   "under-exists",
+   "under-exists",
+   "order",
+   "under-exists",
+   "order",
+   "order",
+   "under-exists",
+   "under-exists"
+  ]
+ },
+ {
+  "id": "*36.33",
+  "page": 292,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*36.25"
+  ],
+  "extra_used": [
+   "*22.42",
+   "*33.112",
+   "*4.2",
+   "*2.02",
+   "*4.11",
+   "*3.43",
+   "*4.39",
+   "*10.11",
+   "*10.21",
+   "*10.271",
+   "*20.11",
+   "*4.3",
+   "*4.36",
+   "*10.281",
+   "*20.59",
+   "*20.22",
+   "*3.3",
+   "*2.04",
+   "*3.22",
+   "*20.24",
+   "*4.86",
+   "*20.21",
+   "*3.31",
+   "*10.23",
+   "*20.2",
+   "*20.13",
+   "*3.27",
+   "*10.24",
+   "*12.1",
+   "*10.32",
+   "*10.28",
+   "*10.27",
+   "*20.25",
+   "*20.15"
+  ],
+  "cited_unused": [],
+  "note": "C'P has the identity as its scope; takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "C'P ⊂ C'P is *22.42. *33.112 gives the class that is put for C'P. Among the helpers, with the propositions each brings beyond those named before it: clsExpr_ext: the expression is extensional (p. 200) [*4.2, *2.02, *4.11, *3.43, *4.39, *10.11, *10.21, *10.271, *20.11, *4.3, *4.36, *10.281]; qdescClsAt: a class is put for a description of it in an extensional expression [*20.59, *20.22, *3.3, *2.04, *3.22, *20.24, *4.86, *20.21, *3.31, *10.23, *20.2, *20.13, *3.27, *10.24, *12.1, *10.32, *10.28, *10.27, *20.25, *20.15]. Steps carried under an apparent variable inside a helper are under-exists glue.",
+  "glue": [
+   "*10.11",
+   "*10.21",
+   "*10.271",
+   "*4.3",
+   "*10.281",
+   "*2.04",
+   "*3.22",
+   "*10.28",
+   "*10.27"
+  ],
+  "glue_kind": [
+   "under-exists",
+   "under-exists",
+   "under-exists",
+   "order",
+   "under-exists",
+   "order",
+   "order",
+   "under-exists",
+   "under-exists"
+  ]
+ },
+ {
+  "id": "*36.34",
+  "page": 292,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*35.53"
+  ],
+  "extra_used": [],
+  "cited_unused": [],
+  "note": "read as Cnv'(P ⥏ alpha), which is what *35.53 is about; the reading (Cnv'P) ⥏ alpha is check_star36_34_other_reading; takes [Reducibility S]",
+  "fidelity": "pm-lines",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*36.35",
+  "page": 292,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*36.22"
+  ],
+  "extra_used": [],
+  "cited_unused": [],
+  "note": "the print has ⪽ for the sign of inclusion (p. 292), where the transcription has ⥏; takes [Reducibility S]",
+  "fidelity": "pm-lines",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*36.4",
+  "page": 292,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*35.643",
+   "*35.21"
+  ],
+  "extra_used": [
+   "*2.02",
+   "*3.43",
+   "*21.22",
+   "*3.26",
+   "*4.2",
+   "*4.11",
+   "*4.39",
+   "*10.11",
+   "*10.21",
+   "*10.271",
+   "*21.11",
+   "*4.3",
+   "*4.36",
+   "*10.281",
+   "*21.15",
+   "*21.2",
+   "*2.04",
+   "*21.21",
+   "*35.644",
+   "*3.44"
+  ],
+  "cited_unused": [],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "dem",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "'Similarly' is *35.644. (1) and (2) are joined by *3.44. Among the helpers, with the propositions each brings beyond those named before it: qlimBothL: the first link of *35.21 [*3.26]; qrelEqCongr: a relation is put for an identical one inside a relation, by *21.18's lines for the expression (extensional, p. 213) and *21.2 [*4.2, *2.02, *4.11, *3.43, *4.39, *10.11, *10.21, *10.271, *21.11, *4.3, *4.36, *10.281, *21.15, *21.2, *2.04]; qrelEqSymm: an identity of relations is turned [*21.21]; qlimBothR: the first and last members of *35.21 [*21.22]. Steps carried under an apparent variable inside a helper are under-exists glue.",
+  "glue": [
+   "*10.11",
+   "*10.21",
+   "*10.271",
+   "*4.3",
+   "*10.281",
+   "*2.04"
+  ],
+  "glue_kind": [
+   "under-exists",
+   "under-exists",
+   "under-exists",
+   "order",
+   "under-exists",
+   "order"
+  ]
+ }
+]

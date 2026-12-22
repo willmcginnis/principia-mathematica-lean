@@ -1065,8 +1065,8 @@ theorem check_class_layers_unfolded (Ψ : (V a → QF V) → QF V) (ψ : V a →
         q10_11_281 fun φ => qandCongrR _ (qclsApp φ ψ)                           -- (✱20·01)
 
 /-! (2) ✱52·01 `1 = α̂{(∃x) . α = ι'x}` Df (p. 364) can be stated, and ✱52·1 `⊢ : α ∈ 1 . ≡ . (∃x) . α = ι'x`
-  [✱20·3 . (✱52·01)] follows as ✱20·4 does. ι'x is written ŷ(y = x) (✱51·11, p. 357); ✱30's
-  descriptive functions are not built. -/
+  [✱20·3 . (✱52·01)] follows as ✱20·4 does. ι'x is written ŷ(y = x)
+  (✱51·11, p. 357). -/
 theorem check_star52_1_unit_class [Reducibility S] (ψ : V a → QF V) :
     QThm S (iff (ψ ∈ (fun α => ex fun x => clsEq α fun y => ident y x))
       (ex fun x => clsEq ψ fun y => ident y x)) :=

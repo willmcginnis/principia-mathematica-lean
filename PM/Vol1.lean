@@ -32,7 +32,7 @@ import PM.Models.Finite
 import PM.Models.OwnVariables
 import PM.Models.Cohen
 import PM.Models.Graded
--- ✱12–✱25
+-- ✱12–✱25, ✱30–✱36
 import PM.Star12
 import PM.Star13
 import PM.Star14
@@ -42,6 +42,14 @@ import PM.Star22
 import PM.Star23
 import PM.Star24
 import PM.Star25
+import PM.Star30
+import PM.Star31
+import PM.MixedRelations
+import PM.Star32
+import PM.Star33
+import PM.Star34
+import PM.Star35
+import PM.Star36
 -- order checker, golden tests, degenerate families, exotic terms in the predicative fragment, and what
 -- ✱13·101 needs there for functions built from predicative functions of individuals
 import PM.Orders
@@ -59,7 +67,7 @@ import PM.Models.Tables
 
 /-!
   Entry file for Volume I of Principia Mathematica (1910): ✱1–✱97, as far as built (✱1–✱5, ✱9–✱14,
-  ✱20–✱25, all but a few propositions). It imports the propositional part, the quantifier base, the
+  ✱20–✱25, ✱30–✱36, all but a few propositions). It imports the propositional part, the quantifier base, the
   opt-in rules (PM/Rules/), the styles of predicativity (PM/Pred/), the named systems, the semantics, the
   chapters, and results about the system, among them those on the other forms of the axiom of
   reducibility (PM/Reducibility/). Volumes II and III will get their own entry files (PM/Vol2.lean,

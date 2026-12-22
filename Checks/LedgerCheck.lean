@@ -12,7 +12,7 @@
 --    means ✱A·B (✱A·B·C is ✱A·B and ✱A·C), "Syll" (✱2·05 or ✱2·06) and "Comp" (✱3·43), except in
 --    the warrant after "tacit:" up to the next ";" or ")" (e.g. "tacit: ✱2·31, pp. 109–110"), which
 --    names the passage where PM leaves the step tacit, not a step of the proof.
--- 2. The ledgers data/star11–25_ledger.json: every PM proposition the proof of a row's theorem uses
+-- 2. The ledgers data/star11_ledger.json to data/star36_ledger.json: every PM proposition the proof of a row's theorem uses
 --    is listed in the row, in cited_used, extra_used, tacit or glue ("Syll" in tacit is ✱2·05 and
 --    ✱2·06; "✱10·27/271/28/281" is ✱10·27, ✱10·271, ✱10·28, ✱10·281). A review found ✱10·281
 --    missing from two rows (✱14·18, ✱14·203): there a helper carried a step under (∃x) by ✱10·281.
@@ -232,7 +232,8 @@ def realizers : List (String × List Name) := [
   ("*20.01", [`PM.QF.cls]), ("*20.02", [`PM.QF.mem]), ("*20.03", [`PM.QF.Cls]),
   ("*20.07", [`PM.QF.clsAll]), ("*20.071", [`PM.QF.clsEx]),
   ("*21.01", [`PM.QF.rel]), ("*21.02", [`PM.QF.relApp]), ("*21.03", [`PM.QF.Rel]),
-  ("*21.07", [`PM.QF.relAll]), ("*21.071", [`PM.QF.relEx]),
+  ("*21.07", [`PM.QF.relAll]), ("*21.071", [`PM.QF.relEx]), ("*21.072", [`PM.QF.descRel]),
+  ("*21.08", [`PM.QF.relRel]), ("*21.081", [`PM.QF.relAppRel]),
   ("*22.01", [`PM.QF.clsSubset]), ("*22.02", [`PM.QF.clsInter]), ("*22.03", [`PM.QF.clsUnion]),
   ("*22.04", [`PM.QF.clsCompl]), ("*22.05", [`PM.QF.clsDiff]), ("*22.53", [`PM.QF.clsInter3]),
   ("*22.71", [`PM.QF.clsUnion3]),
@@ -240,7 +241,20 @@ def realizers : List (String × List Name) := [
   ("*23.04", [`PM.QF.relCompl]), ("*23.05", [`PM.QF.relDiff]), ("*23.53", [`PM.QF.relInter3]),
   ("*23.71", [`PM.QF.relUnion3]),
   ("*24.01", [`PM.QF.clsUniv]), ("*24.02", [`PM.QF.clsEmpty]), ("*24.03", [`PM.QF.clsNonempty]),
-  ("*25.01", [`PM.QF.relUniv]), ("*25.02", [`PM.QF.relEmpty]), ("*25.03", [`PM.QF.relNonempty])]
+  ("*25.01", [`PM.QF.relUniv]), ("*25.02", [`PM.QF.relEmpty]), ("*25.03", [`PM.QF.relNonempty]),
+  ("*30.01", [`PM.QF.descFun, `PM.QF.relDescFun, `PM.QF.clsDescFun, `PM.QF.relDescFunAR,
+    `PM.QF.clsDescFunDesc, `PM.QF.clsDescFunR, `PM.QF.clsDescFunRDesc,
+    `PM.QF.relClsDescFun]),
+  ("*30.02", [`PM.QF.descFunDesc, `PM.QF.relDescFunDesc]),
+  ("*31.01", [`PM.QF.Cnv]), ("*31.02", [`PM.QF.relConv]),
+  ("*32.01", [`PM.QF.relReferents, `PM.QF.relReferentsIR]), ("*32.02", [`PM.QF.relRelata, `PM.QF.relRelataCR]),
+  ("*32.03", [`PM.QF.sg]), ("*32.04", [`PM.QF.gs]),
+  ("*33.01", [`PM.QF.Dom]), ("*33.02", [`PM.QF.ConvDom]), ("*33.03", [`PM.QF.Field]), ("*33.04", [`PM.QF.FieldOf]),
+  ("*34.01", [`PM.QF.relProd]), ("*34.02", [`PM.QF.relSq]), ("*34.03", [`PM.QF.relCube]),
+  ("*34.22", [`PM.QF.relProd3]),
+  ("*35.01", [`PM.QF.limDom]), ("*35.02", [`PM.QF.limCdom]), ("*35.03", [`PM.QF.limBoth]), ("*35.04", [`PM.QF.clsArrow]),
+  ("*35.05", [`PM.QF.descArrow]), ("*35.24", [`PM.QF.limDomProd]), ("*35.25", [`PM.QF.prodLimCdom]),
+  ("*35.27", [`PM.QF.limDomProdCdom]), ("*36.01", [`PM.QF.limFld])]
 where
   /-- ✱9·03–✱9·08 are computed by the reading's disjunction. -/
   disj9 : List Name := [`PM.F9.Reading.or, `PM.F9.PF.disj, `PM.F9.PF.or, `PM.F9.PF.orPrinted,
@@ -353,7 +367,8 @@ open LedgerCheck
   for (_, rs) in realizers do
     for n in rs do
       unless env.contains n do throwError "LedgerCheck.realizers: no declaration {n}"
-  for ch in ["star11", "star12", "star13", "star14", "star20", "star21", "star22", "star23", "star24", "star25"] do
+  for ch in ["star11", "star12", "star13", "star14", "star20", "star21", "star22", "star23", "star24", "star25",
+      "star30", "star31", "star32", "star33", "star34", "star35", "star36"] do
     let path := s!"data/{ch}_ledger.json"
     let j ← match Json.parse (← IO.FS.readFile path) with
       | .ok j => pure j

@@ -25,7 +25,8 @@ namespace TypeAsTerm
 
 def derivationModules : List Name := [`PM.Statements, `PM.Replay, `PM.Replay2, `PM.Derived,
   `PM.QuantLift, `PM.Star10, `PM.Star11, `PM.Star12, `PM.Star13, `PM.Star14, `PM.Star20, `PM.Star21,
-  `PM.Star22, `PM.Star23, `PM.Star24, `PM.Star25,
+  `PM.Star22, `PM.Star23, `PM.Star24, `PM.Star25, `PM.Star30, `PM.Star31, `PM.MixedRelations, `PM.Star32, `PM.Star33,
+  `PM.Star34, `PM.Star35, `PM.Star36,
   `PM.Chain, `PM.Found9.Base, `PM.Found9.Star9, `PM.Found9.Star9_31Printed, `PM.Found9.Switch,
   `PM.Found9.Exch, `PM.Found9.Simul, `PM.Found9.Drinker, `PM.Found9.SimulDrinker]
 def foundationModules : List Name := [`PM.Basic, `PM.Quant, `PM.Rules.Reducibility,

@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Fidelity counts per chapter from the ledgers (star11/13/14/20/21/22/23/24/25), in the three readings of
+"""Fidelity counts per chapter from the ledgers (star11/13/14/20/21/22/23/24/25/30/31/32/33/34/35/36), in the three readings of
 docs/FIDELITY.md: `strict` counts every glue proposition as extra; `as recorded` is the ledger's `fidelity` field
 (chaining under a hypothesis tacit, other glue extra); `glue tacit` counts no glue as extra. A proof is
 `pm-lines` in a reading when nothing it needs beyond PM's citations and the tacit steps is counted as
-extra. The numbered rules (four in ✱11, two each in ✱20 and ✱21; ✱22–✱25 have none) are left out, as in docs/FIDELITY.md."""
+extra. The numbered rules (four in ✱11, two each in ✱20 and ✱21; ✱22–✱25 and ✱30–✱36 have none) are left out, as in docs/FIDELITY.md."""
 import json, pathlib
 
 root = pathlib.Path(__file__).resolve().parent
-for ch in ["star11", "star13", "star14", "star20", "star21", "star22", "star23", "star24", "star25"]:
+for ch in ["star11", "star13", "star14", "star20", "star21", "star22", "star23", "star24", "star25",
+           "star30", "star31", "star32", "star33", "star34", "star35", "star36"]:
     rows = [r for r in json.loads((root / f"{ch}_ledger.json").read_text()) if r["category"] == "assertion"]
     strict = sum(1 for r in rows if not r["extra_used"] and not r["glue"])
     recorded = sum(1 for r in rows if r["fidelity"] == "pm-lines")

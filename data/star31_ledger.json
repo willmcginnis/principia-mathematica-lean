@@ -1,0 +1,1286 @@
+[
+ {
+  "id": "*31.1",
+  "page": 252,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*31.01"
+  ],
+  "extra_used": [
+   "*4.2",
+   "*2.02",
+   "*4.11",
+   "*3.43",
+   "*4.39",
+   "*10.11",
+   "*10.21",
+   "*10.271",
+   "*21.11",
+   "*4.3",
+   "*4.36",
+   "*10.281",
+   "*4.86",
+   "*10.1",
+   "*12.11",
+   "*10.32",
+   "*10.28",
+   "*10.23",
+   "*5.32",
+   "*10.35",
+   "*21.703",
+   "*11.11",
+   "*10.24",
+   "*3.31",
+   "*10.27",
+   "*3.27"
+  ],
+  "cited_unused": [
+   "*21.3"
+  ],
+  "note": "Cnv is a relation of relations (*21.08, *21.081; relRelHolds Q Cnv P); Q and P real; takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "*21.3 is not used: its analogue for relations of relations, which PM quotes by the number of *21.3, is proved by the lines of *21.4's *20.3 for two arguments (qrelRel21_3): *10.43 at Q and P, whose defining functions need not be predicative (qrelAllAt2: *12.11 turned by *10.32 under (x), *10.1, *10.11, *10.23, *10.28), then *5.32; *10.35 (*4.3); and *21.703 for the defining expression (qrelRelRed; its generic form is qrelRelGen: *11.11, *10.24, *3.31, *10.27), the asserted factor dropped by *3.27. The members are joined by *4.86, and Cnv's defining expression is extensional (relExpr_ext, p. 213: *4.2, *2.02, *4.11, *3.43, *4.39, *10.11, *10.21, *10.271, *21.11, *4.3, *4.36, *10.281) in Q and in P. Inside helpers, steps carried under an apparent variable are under-exists glue.",
+  "glue": [
+   "*10.11",
+   "*10.21",
+   "*10.271",
+   "*4.3",
+   "*10.281",
+   "*10.28",
+   "*11.11",
+   "*10.27"
+  ],
+  "glue_kind": [
+   "under-exists",
+   "under-exists",
+   "under-exists",
+   "order",
+   "under-exists",
+   "under-exists",
+   "under-exists",
+   "under-exists"
+  ]
+ },
+ {
+  "id": "*31.101",
+  "page": 252,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*31.1",
+   "*11.371",
+   "*21.43"
+  ],
+  "extra_used": [
+   "*3.47",
+   "*10.32",
+   "*10.11",
+   "*10.271",
+   "*2.08"
+  ],
+  "cited_unused": [],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "dem",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "*31.1 is used on both factors of Hp (*3.47). *11.371 needs yPx ==_{x,y} xRy: the second factor is turned by *10.32 under (x) (*10.11.271), with Id (*2.08) for the first.",
+  "glue": [
+   "*10.11",
+   "*10.271"
+  ],
+  "glue_kind": [
+   "under-exists",
+   "under-exists"
+  ]
+ },
+ {
+  "id": "*31.11",
+  "page": 252,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*21.3",
+   "*31.02"
+  ],
+  "extra_used": [],
+  "cited_unused": [],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*31.111",
+  "page": 252,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*31.1",
+   "*31.11"
+  ],
+  "extra_used": [
+   "*11.11"
+  ],
+  "cited_unused": [],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "*31.11 is generalized over (x, y) by *11.11.",
+  "glue": [
+   "*11.11"
+  ],
+  "glue_kind": [
+   "under-exists"
+  ]
+ },
+ {
+  "id": "*31.12",
+  "page": 252,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*31.101",
+   "*31.111",
+   "*10.11"
+  ],
+  "extra_used": [
+   "*3.21",
+   "*4.2",
+   "*2.02",
+   "*4.11",
+   "*3.43",
+   "*4.39",
+   "*10.21",
+   "*10.271",
+   "*21.11",
+   "*4.3",
+   "*4.36",
+   "*10.281",
+   "*21.22",
+   "*3.3",
+   "*2.04",
+   "*3.22",
+   "*21.24",
+   "*4.86",
+   "*21.21",
+   "*3.31",
+   "*10.23",
+   "*21.2",
+   "*21.13",
+   "*3.27",
+   "*10.24",
+   "*12.11",
+   "*10.32",
+   "*10.28",
+   "*10.22",
+   "*4.84",
+   "*4.85",
+   "*10.1",
+   "*2.27",
+   "*21.15"
+  ],
+  "cited_unused": [
+   "*30.31"
+  ],
+  "note": "Cnv'P has the scope of the identity; it is *30.01 for relations (relDescFun Cnv P), a description of a relation (*21.072); takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "dem",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "'[*31.111]' puts the converse Cnv P beside Q Cnv P by *3.21. *30.31 is not used: its analogue for descriptions of relations is proved as *30.31 is (qrel30_31): *30.3 is qdescRelEq (with qrel54: *3.31, *10.23, *21.2, *21.13, *3.27, *10.24, *12.11, *10.32, *10.271, *10.28, and qrelEqR: *21.22, *21.24, *3.3, *2.04, *3.22, *4.86, *21.21), and *14.122 is *10.22 with *21.53's lines for *13.191 (qrel21_53: *4.84, *4.85, *10.1, *2.27, *21.15), the factors commuted (*4.3). Q Cnv P is an expression of Q, extensional (relExpr_ext, p. 213: *4.2, *2.02, *4.11, *3.43, *4.39, *10.11, *10.21, *10.271, *21.11, *4.3, *4.36, *10.281). Inside helpers, steps carried under an apparent variable are under-exists glue.",
+  "glue": [
+   "*10.21",
+   "*10.271",
+   "*4.3",
+   "*10.281",
+   "*2.04",
+   "*3.22",
+   "*10.28"
+  ],
+  "glue_kind": [
+   "under-exists",
+   "under-exists",
+   "order",
+   "under-exists",
+   "order",
+   "order",
+   "under-exists"
+  ]
+ },
+ {
+  "id": "*31.13",
+  "page": 252,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*31.12"
+  ],
+  "extra_used": [
+   "*10.5",
+   "*3.26"
+  ],
+  "cited_unused": [
+   "*14.21"
+  ],
+  "note": "E!Cnv'P is the analogue of *14.02 for relations (exists1Rel), as in *21.56; takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "*14.21 is not used: its analogue for descriptions of relations (qdescRelE: *10.5, *3.26) is proved as *14.21 is, not from *14.21, as in *21.56.",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*31.131",
+  "page": 252,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*31.11",
+   "*31.12"
+  ],
+  "extra_used": [
+   "*21.57"
+  ],
+  "cited_unused": [
+   "*21.43"
+  ],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "*21.43 is not used: from P-converse = Cnv'P, with Cnv'P a description, x(P-converse)y . == . x(Cnv'P)y is *21.57 for the context xRy.",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*31.132",
+  "page": 252,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*31.13",
+   "*31.12"
+  ],
+  "extra_used": [
+   "*4.2",
+   "*2.02",
+   "*4.11",
+   "*3.43",
+   "*4.39",
+   "*10.11",
+   "*10.21",
+   "*10.271",
+   "*21.11",
+   "*4.3",
+   "*4.36",
+   "*10.281",
+   "*21.22",
+   "*3.3",
+   "*2.04",
+   "*3.22",
+   "*21.24",
+   "*4.86",
+   "*21.21",
+   "*3.31",
+   "*10.23",
+   "*21.2",
+   "*21.13",
+   "*3.27",
+   "*10.24",
+   "*12.11",
+   "*10.32",
+   "*10.28",
+   "*10.27",
+   "*10.1",
+   "*2.27",
+   "*21.15"
+  ],
+  "cited_unused": [
+   "*30.4"
+  ],
+  "note": "the chain A == B == C is stated as A == B . B == C; takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "*30.4 is not used: its analogue for descriptions of relations (qrel30_4) is proved from qdescRelEq (with *4.86 under (R)), qrel183 for *13.183, *21.21, and the analogue of *10.1 at Q (*12.11, *10.32, *10.1), (ET) being removed by *10.11.23. The second link is *31.12 put in Q = Cnv'P. Cnv'P is replaced by the converse of P in Q = Cnv'P by *31.12 and the analogue of *21.57 for that expression (qcnvAt; qrel21_57, *21.57's lines for an extensional expression: qdescRelEq and *21.54's argument for it (qrel54: *3.31, *10.23, *21.2, *21.13, *3.27, *10.24, *12.11, *10.32, *10.271, *10.28, with qrelEqR: *21.22, *21.24, *3.3, *2.04, *3.22), *4.86 with *10.27, the analogue of *13.183 (qrel183: *10.1, *2.27), *21.21 and *21.15), the expression being extensional (relExpr_ext, p. 213: *4.2, *2.02, *4.11, *3.43, *4.39, *10.11, *10.21, *10.271, *21.11, *4.3, *4.36, *10.281). Inside helpers, steps carried under an apparent variable are under-exists glue.",
+  "glue": [
+   "*10.11",
+   "*10.21",
+   "*10.271",
+   "*4.3",
+   "*10.281",
+   "*2.04",
+   "*3.22",
+   "*10.28",
+   "*10.27"
+  ],
+  "glue_kind": [
+   "under-exists",
+   "under-exists",
+   "under-exists",
+   "order",
+   "under-exists",
+   "order",
+   "order",
+   "under-exists",
+   "under-exists"
+  ]
+ },
+ {
+  "id": "*31.14",
+  "page": 252,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*31.131",
+   "*11.11",
+   "*21.43"
+  ],
+  "extra_used": [
+   "*23.33",
+   "*4.38",
+   "*31.12",
+   "*21.57",
+   "*4.2",
+   "*2.02",
+   "*4.11",
+   "*3.43",
+   "*4.39",
+   "*10.11",
+   "*10.21",
+   "*10.271",
+   "*21.11",
+   "*4.3",
+   "*4.36",
+   "*10.281",
+   "*21.22",
+   "*3.3",
+   "*2.04",
+   "*3.22",
+   "*21.24",
+   "*4.86",
+   "*21.21",
+   "*3.31",
+   "*10.23",
+   "*21.2",
+   "*21.13",
+   "*3.27",
+   "*10.24",
+   "*12.11",
+   "*10.32",
+   "*10.28",
+   "*10.27",
+   "*10.1",
+   "*2.27",
+   "*21.15"
+  ],
+  "cited_unused": [
+   "*21.33"
+  ],
+  "note": "each of the three descriptions has the identity as its scope, in the order written; the reading with (*23.02) eliminated first is check_star31_14_inner_scope; takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "dem",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "The print cites *21.33 on the 2nd and 4th lines; neither the Errata page bound into Vol I nor the Additional Errata to Volume I in Vol II (p. [viii]) has an entry for it; *21.33 is not used: what the lines take is *23.33 (x(R n S)y . == . xRy . xSy). *31.131 is used on both factors by *4.38. In the last line of (1) and in the statement the scopes of the descriptions are wider than x(Cnv'P)y, and *21.43 is used for descriptions: for xRy and other generic contexts Cnv'P is replaced by *31.12 and *21.57 (qcnvAtRel). Cnv'P is replaced by the converse of P in the others by *31.12 and the analogue of *21.57 for that expression (qcnvAt; qrel21_57, *21.57's lines for an extensional expression: qdescRelEq and *21.54's argument for it (qrel54: *3.31, *10.23, *21.2, *21.13, *3.27, *10.24, *12.11, *10.32, *10.271, *10.28, with qrelEqR: *21.22, *21.24, *3.3, *2.04, *3.22), *4.86 with *10.27, the analogue of *13.183 (qrel183: *10.1, *2.27), *21.21 and *21.15), the expression being extensional (relExpr_ext, p. 213: *4.2, *2.02, *4.11, *3.43, *4.39, *10.11, *10.21, *10.271, *21.11, *4.3, *4.36, *10.281). Inside helpers, steps carried under an apparent variable are under-exists glue.",
+  "glue": [
+   "*10.11",
+   "*10.21",
+   "*10.271",
+   "*4.3",
+   "*10.281",
+   "*2.04",
+   "*3.22",
+   "*10.28",
+   "*10.27"
+  ],
+  "glue_kind": [
+   "under-exists",
+   "under-exists",
+   "under-exists",
+   "order",
+   "under-exists",
+   "order",
+   "order",
+   "under-exists",
+   "under-exists"
+  ]
+ },
+ {
+  "id": "*31.15",
+  "page": 252,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*31.131",
+   "*23.34",
+   "*11.11",
+   "*21.43"
+  ],
+  "extra_used": [
+   "*4.39",
+   "*31.12",
+   "*21.57",
+   "*4.2",
+   "*2.02",
+   "*4.11",
+   "*3.43",
+   "*10.11",
+   "*10.21",
+   "*10.271",
+   "*21.11",
+   "*4.3",
+   "*4.36",
+   "*10.281",
+   "*21.22",
+   "*3.3",
+   "*2.04",
+   "*3.22",
+   "*21.24",
+   "*4.86",
+   "*21.21",
+   "*3.31",
+   "*10.23",
+   "*21.2",
+   "*21.13",
+   "*3.27",
+   "*10.24",
+   "*12.11",
+   "*10.32",
+   "*10.28",
+   "*10.27",
+   "*10.1",
+   "*2.27",
+   "*21.15"
+  ],
+  "cited_unused": [],
+  "note": "[Similar proof]: the lines of *31.14 with *23.34 for *23.33; pm_text stays hint: PM's reference names no number, ruling 63's analogue is an analogous earlier number, and the maintainer has been asked (docs/FIDELITY.md); scopes as in *31.14 (check_star31_15_inner_scope); takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "As *31.14, with *23.34 for *23.33 and *4.39 for *4.38. In the last line of (1) and in the statement the scopes of the descriptions are wider than x(Cnv'P)y, and *21.43 is used for descriptions: for xRy and other generic contexts Cnv'P is replaced by *31.12 and *21.57 (qcnvAtRel). Cnv'P is replaced by the converse of P in the others by *31.12 and the analogue of *21.57 for that expression (qcnvAt; qrel21_57, *21.57's lines for an extensional expression: qdescRelEq and *21.54's argument for it (qrel54: *3.31, *10.23, *21.2, *21.13, *3.27, *10.24, *12.11, *10.32, *10.271, *10.28, with qrelEqR: *21.22, *21.24, *3.3, *2.04, *3.22), *4.86 with *10.27, the analogue of *13.183 (qrel183: *10.1, *2.27), *21.21 and *21.15), the expression being extensional (relExpr_ext, p. 213: *4.2, *2.02, *4.11, *3.43, *4.39, *10.11, *10.21, *10.271, *21.11, *4.3, *4.36, *10.281). Inside helpers, steps carried under an apparent variable are under-exists glue.",
+  "glue": [
+   "*10.11",
+   "*10.21",
+   "*10.271",
+   "*4.3",
+   "*10.281",
+   "*2.04",
+   "*3.22",
+   "*10.28",
+   "*10.27"
+  ],
+  "glue_kind": [
+   "under-exists",
+   "under-exists",
+   "under-exists",
+   "order",
+   "under-exists",
+   "order",
+   "order",
+   "under-exists",
+   "under-exists"
+  ]
+ },
+ {
+  "id": "*31.16",
+  "page": 253,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*31.131",
+   "*23.35",
+   "*11.11",
+   "*21.43"
+  ],
+  "extra_used": [
+   "*4.11",
+   "*31.12",
+   "*21.57",
+   "*4.2",
+   "*2.02",
+   "*3.43",
+   "*4.39",
+   "*10.11",
+   "*10.21",
+   "*10.271",
+   "*21.11",
+   "*4.3",
+   "*4.36",
+   "*10.281",
+   "*21.22",
+   "*3.3",
+   "*2.04",
+   "*3.22",
+   "*21.24",
+   "*4.86",
+   "*21.21",
+   "*3.31",
+   "*10.23",
+   "*21.2",
+   "*21.13",
+   "*3.27",
+   "*10.24",
+   "*12.11",
+   "*10.32",
+   "*10.28",
+   "*10.27",
+   "*10.1",
+   "*2.27",
+   "*21.15"
+  ],
+  "cited_unused": [],
+  "note": "both descriptions have the identity as their scope (check_star31_16_inner_scope: the other reading); *23.35 is PM's citation as corrected by Whitehead and Russell's Additional Errata to Volume I (Vol II, 1912, p. [viii]) on the 2nd and 4th lines, where the print has *21.35, a number it does not have; the transcription applies the correction on the 2nd line only; takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "dem",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "*31.131 acts inside the negation by *4.11. In the last line of (1) and in the statement the scopes of the descriptions are wider than x(Cnv'P)y, and *21.43 is used for descriptions: for xRy and other generic contexts Cnv'P is replaced by *31.12 and *21.57 (qcnvAtRel). Cnv'P is replaced by the converse of P in the others by *31.12 and the analogue of *21.57 for that expression (qcnvAt; qrel21_57, *21.57's lines for an extensional expression: qdescRelEq and *21.54's argument for it (qrel54: *3.31, *10.23, *21.2, *21.13, *3.27, *10.24, *12.11, *10.32, *10.271, *10.28, with qrelEqR: *21.22, *21.24, *3.3, *2.04, *3.22), *4.86 with *10.27, the analogue of *13.183 (qrel183: *10.1, *2.27), *21.21 and *21.15), the expression being extensional (relExpr_ext, p. 213: *4.2, *2.02, *4.11, *3.43, *4.39, *10.11, *10.21, *10.271, *21.11, *4.3, *4.36, *10.281). Inside helpers, steps carried under an apparent variable are under-exists glue.",
+  "glue": [
+   "*10.11",
+   "*10.21",
+   "*10.271",
+   "*4.3",
+   "*10.281",
+   "*2.04",
+   "*3.22",
+   "*10.28",
+   "*10.27"
+  ],
+  "glue_kind": [
+   "under-exists",
+   "under-exists",
+   "under-exists",
+   "order",
+   "under-exists",
+   "order",
+   "order",
+   "under-exists",
+   "under-exists"
+  ]
+ },
+ {
+  "id": "*31.17",
+  "page": 253,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*30.3",
+   "*31.11"
+  ],
+  "extra_used": [
+   "*4.86"
+  ],
+  "cited_unused": [],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "*31.11 is put for the first member of ==_z by *4.86, under (z).",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*31.18",
+  "page": 253,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*30.2",
+   "*31.11"
+  ],
+  "extra_used": [
+   "*4.86"
+  ],
+  "cited_unused": [],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "*31.11 is put for the first member of ==_z by *4.86, under (z) and (Ey).",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*31.21",
+  "page": 253,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*31.131",
+   "*25.105",
+   "*11.11",
+   "*25.15"
+  ],
+  "extra_used": [
+   "*11.1",
+   "*4.11",
+   "*31.12",
+   "*21.57"
+  ],
+  "cited_unused": [],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "dem",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "*25.105 is used at (y, x) by *11.1, and *31.131 inside the negation by *4.11. *25.15 is used for the converse, put for Cnv'Λ̇ by *31.12 with *21.57 (qcnvAtRel).",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*31.22",
+  "page": 253,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*31.131",
+   "*25.104",
+   "*11.11",
+   "*25.14"
+  ],
+  "extra_used": [
+   "*11.1",
+   "*31.12",
+   "*21.57"
+  ],
+  "cited_unused": [],
+  "note": "[Similar proof]: the lines of *31.21 with *25.104 for *25.105 and *25.14 for *25.15; pm_text stays hint: PM's reference names no number, ruling 63's analogue is an analogous earlier number, and the maintainer has been asked (docs/FIDELITY.md); takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "As *31.21: *25.104 is used at (y, x) by *11.1. *25.14 is used for the converse, put for Cnv'V̇ by *31.12 with *21.57 (qcnvAtRel).",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*31.23",
+  "page": 253,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*25.14",
+   "*31.11",
+   "*11.33",
+   "*11.2"
+  ],
+  "extra_used": [
+   "*11.11"
+  ],
+  "cited_unused": [],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "dem",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "*31.11 is generalized over (x, y) by *11.11 for *11.33.",
+  "glue": [
+   "*11.11"
+  ],
+  "glue_kind": [
+   "under-exists"
+  ]
+ },
+ {
+  "id": "*31.24",
+  "page": 253,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*25.15",
+   "*31.11",
+   "*11.33",
+   "*11.2"
+  ],
+  "extra_used": [
+   "*4.11",
+   "*11.11"
+  ],
+  "cited_unused": [],
+  "note": "[Similar proof]: the lines of *31.23 with *25.15 for *25.14; pm_text stays hint: PM's reference names no number, ruling 63's analogue is an analogous earlier number, and the maintainer has been asked (docs/FIDELITY.md); takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "As *31.23, with *31.11 inside the negation (*4.11), generalized by *11.11.",
+  "glue": [
+   "*11.11"
+  ],
+  "glue_kind": [
+   "under-exists"
+  ]
+ },
+ {
+  "id": "*31.32",
+  "page": 253,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*21.43",
+   "*4.86",
+   "*4.21",
+   "*31.11",
+   "*11.2"
+  ],
+  "extra_used": [
+   "*11.11",
+   "*11.33"
+  ],
+  "cited_unused": [],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "dem",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "The replacement '[*4.86.21.*31.11]' is made under (x, y) by *11.11.33.",
+  "glue": [
+   "*2.02",
+   "*3.43",
+   "*11.11",
+   "*11.33"
+  ],
+  "glue_kind": [
+   "chain",
+   "chain",
+   "under-exists",
+   "under-exists"
+  ]
+ },
+ {
+  "id": "*31.33",
+  "page": 253,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*31.131",
+   "*11.11",
+   "*21.43"
+  ],
+  "extra_used": [
+   "*21.11",
+   "*4.2",
+   "*2.02",
+   "*4.11",
+   "*3.43",
+   "*4.39",
+   "*10.11",
+   "*10.21",
+   "*10.271",
+   "*4.3",
+   "*4.36",
+   "*10.281",
+   "*31.12",
+   "*21.22",
+   "*3.3",
+   "*2.04",
+   "*3.22",
+   "*21.24",
+   "*4.86",
+   "*21.21",
+   "*3.31",
+   "*10.23",
+   "*21.2",
+   "*21.13",
+   "*3.27",
+   "*10.24",
+   "*12.11",
+   "*10.32",
+   "*10.28",
+   "*10.27",
+   "*10.1",
+   "*2.27",
+   "*21.15",
+   "*31.11",
+   "*21.57"
+  ],
+  "cited_unused": [],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "dem",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "In the first line and the last, *31.131 and *21.43 are used for Cnv'P and Cnv'Cnv'P, descriptions: the converses are put for them (qcnvCnvAt, qcnvAtRel: *31.12, *21.57), and *31.131 for the converse of P is then *31.11. Cnv'P is replaced by the converse of P in Q Cnv (Cnv'P) by *31.12 and the analogue of *21.57 for that expression (qcnvAt; qrel21_57, *21.57's lines for an extensional expression: qdescRelEq and *21.54's argument for it (qrel54: *3.31, *10.23, *21.2, *21.13, *3.27, *10.24, *12.11, *10.32, *10.271, *10.28, with qrelEqR: *21.22, *21.24, *3.3, *2.04, *3.22), *4.86 with *10.27, the analogue of *13.183 (qrel183: *10.1, *2.27), *21.21 and *21.15), the expression being extensional (relExpr_ext, p. 213: *4.2, *2.02, *4.11, *3.43, *4.39, *10.11, *10.21, *10.271, *21.11, *4.3, *4.36, *10.281). Inside helpers, steps carried under an apparent variable are under-exists glue.",
+  "glue": [
+   "*10.11",
+   "*10.21",
+   "*10.271",
+   "*4.3",
+   "*10.281",
+   "*2.04",
+   "*3.22",
+   "*10.28",
+   "*10.27"
+  ],
+  "glue_kind": [
+   "under-exists",
+   "under-exists",
+   "under-exists",
+   "order",
+   "under-exists",
+   "order",
+   "order",
+   "under-exists",
+   "under-exists"
+  ]
+ },
+ {
+  "id": "*31.34",
+  "page": 254,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*31.32",
+   "*31.12",
+   "*31.33"
+  ],
+  "extra_used": [
+   "*21.11",
+   "*4.2",
+   "*2.02",
+   "*4.11",
+   "*3.43",
+   "*4.39",
+   "*10.11",
+   "*10.21",
+   "*10.271",
+   "*4.3",
+   "*4.36",
+   "*10.281",
+   "*21.22",
+   "*3.3",
+   "*2.04",
+   "*3.22",
+   "*21.24",
+   "*4.86",
+   "*21.21",
+   "*3.31",
+   "*10.23",
+   "*21.2",
+   "*21.13",
+   "*3.27",
+   "*10.24",
+   "*12.11",
+   "*10.32",
+   "*10.28",
+   "*10.27",
+   "*10.1",
+   "*2.27",
+   "*21.15"
+  ],
+  "cited_unused": [],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "dem",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "PM's last line has the converse of P = Q, turned by *21.21 into the statement's Q = converse of P. '[*31.12.32] [*31.33]' is *31.33 with the converses put for Cnv'Cnv'Q (qconvConv), used in the second member of the identity (qrelEqR: *21.22, *21.24, *3.3, *2.04, *3.22, *3.43). Cnv'Q is replaced by the converse of Q in R Cnv (Cnv'Q) by *31.12 and the analogue of *21.57 for that expression (qcnvAt; qrel21_57, *21.57's lines for an extensional expression: qdescRelEq and *21.54's argument for it (qrel54: *3.31, *10.23, *21.2, *21.13, *3.27, *10.24, *12.11, *10.32, *10.271, *10.28, with qrelEqR: *21.22, *21.24, *3.3, *2.04, *3.22), *4.86 with *10.27, the analogue of *13.183 (qrel183: *10.1, *2.27), *21.21 and *21.15), the expression being extensional (relExpr_ext, p. 213: *4.2, *2.02, *4.11, *3.43, *4.39, *10.11, *10.21, *10.271, *21.11, *4.3, *4.36, *10.281). Inside helpers, steps carried under an apparent variable are under-exists glue.",
+  "glue": [
+   "*10.11",
+   "*10.21",
+   "*10.271",
+   "*4.3",
+   "*10.281",
+   "*2.04",
+   "*3.22",
+   "*10.28",
+   "*10.27"
+  ],
+  "glue_kind": [
+   "under-exists",
+   "under-exists",
+   "under-exists",
+   "order",
+   "under-exists",
+   "order",
+   "order",
+   "under-exists",
+   "under-exists"
+  ]
+ },
+ {
+  "id": "*31.4",
+  "page": 254,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*31.11",
+   "*11.33"
+  ],
+  "extra_used": [
+   "*4.84",
+   "*4.85",
+   "*11.11",
+   "*11.2"
+  ],
+  "cited_unused": [],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "*31.11 replaces both members of ⊃ (*4.84, *4.85), generalized by *11.11 for *11.33; the order of x and y is changed by *11.2, as *31.32's Dem. does.",
+  "glue": [
+   "*11.11",
+   "*11.2"
+  ],
+  "glue_kind": [
+   "under-exists",
+   "order"
+  ]
+ },
+ {
+  "id": "*31.41",
+  "page": 254,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*31.4",
+   "*31.33",
+   "*31.12"
+  ],
+  "extra_used": [
+   "*21.11",
+   "*4.2",
+   "*2.02",
+   "*4.11",
+   "*3.43",
+   "*4.39",
+   "*10.11",
+   "*10.21",
+   "*10.271",
+   "*4.3",
+   "*4.36",
+   "*10.281",
+   "*21.22",
+   "*3.3",
+   "*2.04",
+   "*3.22",
+   "*21.24",
+   "*4.86",
+   "*21.21",
+   "*3.31",
+   "*10.23",
+   "*21.2",
+   "*21.13",
+   "*3.27",
+   "*10.24",
+   "*12.11",
+   "*10.32",
+   "*10.28",
+   "*10.27",
+   "*10.1",
+   "*2.27",
+   "*21.15"
+  ],
+  "cited_unused": [],
+  "note": "takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "Q is put for the converse of its converse (qconvConv: *31.33.12) by *21.18's proof for the expression P-converse c R (qrel21_18: *21.15). Cnv'Q is replaced by the converse of Q in R Cnv (Cnv'Q) by *31.12 and the analogue of *21.57 for that expression (qcnvAt; qrel21_57, *21.57's lines for an extensional expression: qdescRelEq and *21.54's argument for it (qrel54: *3.31, *10.23, *21.2, *21.13, *3.27, *10.24, *12.11, *10.32, *10.271, *10.28, with qrelEqR: *21.22, *21.24, *3.3, *2.04, *3.22), *4.86 with *10.27, the analogue of *13.183 (qrel183: *10.1, *2.27), *21.21 and *21.15), the expression being extensional (relExpr_ext, p. 213: *4.2, *2.02, *4.11, *3.43, *4.39, *10.11, *10.21, *10.271, *21.11, *4.3, *4.36, *10.281). Inside helpers, steps carried under an apparent variable are under-exists glue.",
+  "glue": [
+   "*10.11",
+   "*10.21",
+   "*10.271",
+   "*4.3",
+   "*10.281",
+   "*2.04",
+   "*3.22",
+   "*10.28",
+   "*10.27"
+  ],
+  "glue_kind": [
+   "under-exists",
+   "under-exists",
+   "under-exists",
+   "order",
+   "under-exists",
+   "order",
+   "order",
+   "under-exists",
+   "under-exists"
+  ]
+ },
+ {
+  "id": "*31.5",
+  "page": 254,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*31.24",
+   "*4.11",
+   "*25.54"
+  ],
+  "extra_used": [],
+  "cited_unused": [],
+  "note": "Transp is *4.11; takes [Reducibility S]",
+  "fidelity": "pm-lines",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "",
+  "glue": [],
+  "glue_kind": []
+ },
+ {
+  "id": "*31.51",
+  "page": 254,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*10.1",
+   "*10.11",
+   "*10.21",
+   "*31.12",
+   "*31.33"
+  ],
+  "extra_used": [
+   "*12.11",
+   "*10.32",
+   "*10.271",
+   "*10.28",
+   "*10.23",
+   "*21.11",
+   "*21.22",
+   "*3.3",
+   "*2.04",
+   "*3.22",
+   "*21.24",
+   "*3.43",
+   "*2.02",
+   "*4.86",
+   "*4.3",
+   "*21.21",
+   "*4.36",
+   "*10.281",
+   "*3.31",
+   "*21.2",
+   "*21.13",
+   "*3.27",
+   "*10.24",
+   "*10.27",
+   "*2.27",
+   "*21.15",
+   "*4.2",
+   "*4.11",
+   "*4.39"
+  ],
+  "cited_unused": [],
+  "note": "fR an extensional expression of a relation (RelExt, p. 213), as in *23.94; P apparent (*21.07); that f is extensional is a premise PM does not print, and without it the statement is not a theorem for every Lean function f (not_qthm_star31_51_without_ext); takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "dem",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "*10.1 at the converse of P uses qrelAllAtExt (*12.11 turned by *10.32, *10.1, *10.11, *10.23, *10.28). The premise hF supplies the extensionality of f. For f of the converse, relExt_conv uses hF and *21.11 under (x,y). In (2), *31.12 and the analogue of *21.57 (qcnvAt, qrel21_57) pass between f of the double converse of P and f(Cnv'P-converse). The step [*31.33.12] then uses qconvConv and *21.18's proof for f (qrel21_18, *21.15). In qconvConv, relExpr_ext proves extensionality for the expression Q Cnv R in R. The analogue of *21.57 uses qdescRelEq, qrel54, qrel183, qrelEqR, *4.86 and *21.21. Inside helpers, steps carried under an apparent variable are under-exists glue.",
+  "glue": [
+   "*10.271",
+   "*10.28",
+   "*2.04",
+   "*3.22",
+   "*4.3",
+   "*10.281",
+   "*10.27"
+  ],
+  "glue_kind": [
+   "under-exists",
+   "under-exists",
+   "order",
+   "order",
+   "order",
+   "under-exists",
+   "under-exists"
+  ]
+ },
+ {
+  "id": "*31.52",
+  "page": 254,
+  "category": "assertion",
+  "method": "explicit",
+  "cited_used": [
+   "*31.51",
+   "*4.11"
+  ],
+  "extra_used": [
+   "*21.6"
+  ],
+  "cited_unused": [],
+  "note": "Transp is *4.11; fR an extensional expression of a relation, as in *31.51; that f is extensional is a premise PM does not print, and without it the statement is not a theorem for every Lean function f (not_qthm_star31_52_without_ext); takes [Reducibility S]",
+  "fidelity": "pm-lines+extra",
+  "pm_text": "hint",
+  "tacit": [
+   "Syll",
+   "*3.2",
+   "*4.21",
+   "*4.22",
+   "definitions",
+   "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
+  ],
+  "reason": "(EP) . fP is ~{(P) . ~fP} by *21.6; *31.51 is used for ~fP.",
+  "glue": [],
+  "glue_kind": []
+ }
+]
