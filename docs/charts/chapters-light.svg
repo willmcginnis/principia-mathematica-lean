@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="610" viewBox="0 0 880 610" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="876" viewBox="0 0 880 876" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 <title>Vol I, chapter by chapter</title>
-<desc>At commit 4bfa1d6, chapters of Vol I with at least one statement: ✱2: 67 of 67 proved; 67 compared with PM; ✱3: 25 of 25 proved; 25 compared with PM; ✱4: 58 of 58 proved; 58 compared with PM; ✱5: 38 of 38 proved; 38 compared with PM; ✱9: 4 of 28 proved by ✱10&#x27;s method; ✱9&#x27;s own method: docs/STAR9_READINGS.md; ✱10: 46 of 48 proved by ✱10&#x27;s method; no per-proposition ledger; ✱11: 51 of 51 proved; 51 compared with PM; ✱13: 25 of 25 proved; 25 compared with PM; ✱14: 47 of 47 proved; 47 compared with PM; ✱20: 53 of 55 proved; 53 compared with PM; ✱21: 46 of 48 proved; 46 compared with PM; ✱22: 72 of 72 proved; 72 compared with PM; ✱23: 72 of 72 proved; 72 compared with PM; ✱24: 70 of 70 proved; 70 compared with PM; ✱25: 70 of 70 proved; 70 compared with PM.</desc>
-<rect x="0.0" y="0.0" width="880.0" height="610.0" rx="0" fill="#ffffff"/>
+<desc>At commit 579d447, chapters of Vol I with at least one statement: ✱2: 67 of 67 proved; 67 compared with PM; ✱3: 25 of 25 proved; 25 compared with PM; ✱4: 58 of 58 proved; 58 compared with PM; ✱5: 38 of 38 proved; 38 compared with PM; ✱9: 4 of 28 proved by ✱10&#x27;s method; ✱9&#x27;s own method: docs/STAR9_READINGS.md; ✱10: 46 of 48 proved by ✱10&#x27;s method; no per-proposition ledger; ✱11: 51 of 51 proved; 51 compared with PM; ✱13: 25 of 25 proved; 25 compared with PM; ✱14: 47 of 47 proved; 47 compared with PM; ✱20: 53 of 55 proved; 53 compared with PM; ✱21: 46 of 48 proved; 46 compared with PM; ✱22: 72 of 72 proved; 72 compared with PM; ✱23: 72 of 72 proved; 72 compared with PM; ✱24: 70 of 70 proved; 70 compared with PM; ✱25: 70 of 70 proved; 70 compared with PM; ✱30: 31 of 31 proved; 31 compared with PM; ✱31: 25 of 25 proved; 25 compared with PM; ✱32: 38 of 38 proved; 38 compared with PM; ✱33: 69 of 69 proved; 69 compared with PM; ✱34: 53 of 53 proved; 53 compared with PM; ✱35: 97 of 97 proved; 97 compared with PM; ✱36: 23 of 23 proved; 23 compared with PM; ✱37: 132 of 132 proved; 132 compared with PM; ✱38: 13 of 13 proved; 13 compared with PM.</desc>
+<rect x="0.0" y="0.0" width="880.0" height="876.0" rx="0" fill="#ffffff"/>
 <text x="16.0" y="26.0" fill="#1f2328" font-size="15" font-weight="700" text-anchor="start">Vol I, chapter by chapter</text>
-<text x="16.0" y="46.0" fill="#59636e" font-size="12" text-anchor="start">The numbered assertions of each chapter with at least one statement, at commit 4bfa1d6. ✱9 and ✱10 are</text>
+<text x="16.0" y="46.0" fill="#59636e" font-size="12" text-anchor="start">The numbered assertions of each chapter with at least one statement, at commit 579d447. ✱9 and ✱10 are</text>
 <text x="16.0" y="62.0" fill="#59636e" font-size="12" text-anchor="start">counted here by ✱10&#x27;s method, which keeps no per-proposition ledger, so none of their proofs is counted as</text>
 <text x="16.0" y="78.0" fill="#59636e" font-size="12" text-anchor="start">compared with PM. ✱9 by its own method (PM/Found9/, ledger data/star9f_ledger.json) is reported in</text>
 <text x="16.0" y="94.0" fill="#59636e" font-size="12" text-anchor="start">docs/STAR9_READINGS.md. From data/progress.json; the same counts are in the chapter table of docs/PROGRESS.md.</text>
@@ -102,4 +102,50 @@
 <rect x="70.0" y="578.0" width="504.9" height="20.0" rx="3" fill="#008a17"/>
 <text x="74.0" y="592.0" fill="#ffffff" font-size="11" font-weight="700" text-anchor="start">70</text>
 <text x="584.9" y="592.0" fill="#59636e" font-size="11" text-anchor="start">70 of 70 proved; 70 compared with PM</text>
+<text x="16.0" y="619.0" fill="#1f2328" font-size="12" font-weight="700" text-anchor="start">✱30</text>
+<rect x="70.0" y="606.0" width="504.9" height="20.0" rx="3" fill="#e7e7e7"/>
+<rect x="70.0" y="606.0" width="504.9" height="20.0" rx="3" fill="#008a17"/>
+<text x="74.0" y="620.0" fill="#ffffff" font-size="11" font-weight="700" text-anchor="start">31</text>
+<text x="584.9" y="620.0" fill="#59636e" font-size="11" text-anchor="start">31 of 31 proved; 31 compared with PM</text>
+<text x="16.0" y="647.0" fill="#1f2328" font-size="12" font-weight="700" text-anchor="start">✱31</text>
+<rect x="70.0" y="634.0" width="504.9" height="20.0" rx="3" fill="#e7e7e7"/>
+<rect x="70.0" y="634.0" width="504.9" height="20.0" rx="3" fill="#008a17"/>
+<text x="74.0" y="648.0" fill="#ffffff" font-size="11" font-weight="700" text-anchor="start">25</text>
+<text x="584.9" y="648.0" fill="#59636e" font-size="11" text-anchor="start">25 of 25 proved; 25 compared with PM</text>
+<text x="16.0" y="675.0" fill="#1f2328" font-size="12" font-weight="700" text-anchor="start">✱32</text>
+<rect x="70.0" y="662.0" width="504.9" height="20.0" rx="3" fill="#e7e7e7"/>
+<rect x="70.0" y="662.0" width="504.9" height="20.0" rx="3" fill="#008a17"/>
+<text x="74.0" y="676.0" fill="#ffffff" font-size="11" font-weight="700" text-anchor="start">38</text>
+<text x="584.9" y="676.0" fill="#59636e" font-size="11" text-anchor="start">38 of 38 proved; 38 compared with PM</text>
+<text x="16.0" y="703.0" fill="#1f2328" font-size="12" font-weight="700" text-anchor="start">✱33</text>
+<rect x="70.0" y="690.0" width="504.9" height="20.0" rx="3" fill="#e7e7e7"/>
+<rect x="70.0" y="690.0" width="504.9" height="20.0" rx="3" fill="#008a17"/>
+<text x="74.0" y="704.0" fill="#ffffff" font-size="11" font-weight="700" text-anchor="start">69</text>
+<text x="584.9" y="704.0" fill="#59636e" font-size="11" text-anchor="start">69 of 69 proved; 69 compared with PM</text>
+<text x="16.0" y="731.0" fill="#1f2328" font-size="12" font-weight="700" text-anchor="start">✱34</text>
+<rect x="70.0" y="718.0" width="504.9" height="20.0" rx="3" fill="#e7e7e7"/>
+<rect x="70.0" y="718.0" width="504.9" height="20.0" rx="3" fill="#008a17"/>
+<text x="74.0" y="732.0" fill="#ffffff" font-size="11" font-weight="700" text-anchor="start">53</text>
+<text x="584.9" y="732.0" fill="#59636e" font-size="11" text-anchor="start">53 of 53 proved; 53 compared with PM</text>
+<text x="16.0" y="759.0" fill="#1f2328" font-size="12" font-weight="700" text-anchor="start">✱35</text>
+<rect x="70.0" y="746.0" width="504.9" height="20.0" rx="3" fill="#e7e7e7"/>
+<rect x="70.0" y="746.0" width="504.9" height="20.0" rx="3" fill="#008a17"/>
+<text x="74.0" y="760.0" fill="#ffffff" font-size="11" font-weight="700" text-anchor="start">97</text>
+<text x="584.9" y="760.0" fill="#59636e" font-size="11" text-anchor="start">97 of 97 proved; 97 compared with PM</text>
+<text x="16.0" y="787.0" fill="#1f2328" font-size="12" font-weight="700" text-anchor="start">✱36</text>
+<rect x="70.0" y="774.0" width="504.9" height="20.0" rx="3" fill="#e7e7e7"/>
+<rect x="70.0" y="774.0" width="504.9" height="20.0" rx="3" fill="#008a17"/>
+<text x="74.0" y="788.0" fill="#ffffff" font-size="11" font-weight="700" text-anchor="start">23</text>
+<text x="584.9" y="788.0" fill="#59636e" font-size="11" text-anchor="start">23 of 23 proved; 23 compared with PM</text>
+<text x="16.0" y="822.0" fill="#1f2328" font-size="12" font-weight="700" text-anchor="start">✱37</text>
+<rect x="70.0" y="809.0" width="504.9" height="20.0" rx="3" fill="#e7e7e7"/>
+<rect x="70.0" y="809.0" width="504.9" height="20.0" rx="3" fill="#008a17"/>
+<text x="74.0" y="823.0" fill="#ffffff" font-size="11" font-weight="700" text-anchor="start">132</text>
+<text x="584.9" y="816.0" fill="#59636e" font-size="11" text-anchor="start">132 of 132 proved;</text>
+<text x="584.9" y="830.0" fill="#59636e" font-size="11" text-anchor="start">132 compared with PM</text>
+<text x="16.0" y="857.0" fill="#1f2328" font-size="12" font-weight="700" text-anchor="start">✱38</text>
+<rect x="70.0" y="844.0" width="504.9" height="20.0" rx="3" fill="#e7e7e7"/>
+<rect x="70.0" y="844.0" width="504.9" height="20.0" rx="3" fill="#008a17"/>
+<text x="74.0" y="858.0" fill="#ffffff" font-size="11" font-weight="700" text-anchor="start">13</text>
+<text x="584.9" y="858.0" fill="#59636e" font-size="11" text-anchor="start">13 of 13 proved; 13 compared with PM</text>
 </svg>

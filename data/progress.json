@@ -1,7 +1,7 @@
 {
  "meta": {
   "what": "Progress of the formalization at one commit, measured by scripts/progress.py from the files committed there (docs/PROGRESS.md). Every number is computed; none is entered by hand.",
-  "commit": "4bfa1d6549db3bcf06d97b2253b857e423104a1c",
+  "commit": "579d447aeabad6a53ae1ee3bae17d14f1e771f30",
   "commit_date": "2026-12-22",
   "measured_by": "scripts/progress.py 1.6.0",
   "totals_from": [
@@ -11,29 +11,29 @@
  },
  "check_unit": {
   "lifted": 188,
-  "assertions": 560,
-  "proved": 556,
+  "assertions": 1041,
+  "proved": 1037,
   "restated": 4,
-  "Pp": 6,
-  "rules_in_words": 6,
+  "Pp": 7,
+  "rules_in_words": 5,
   "helpers": 10,
-  "total": 770,
+  "total": 1251,
   "proved_2_5": 188
  },
  "vol1": {
-  "assertions": 3231,
-  "Df": 186,
+  "assertions": 3235,
+  "Df": 187,
   "Pp": 19,
-  "rules_in_words": 14,
-  "stated": 748,
-  "proved": 744,
-  "followed": 694,
+  "rules_in_words": 13,
+  "stated": 1229,
+  "proved": 1225,
+  "followed": 1175,
   "followed_not_recorded_ranges": [
    "9",
    "10"
   ],
-  "items": 3450,
-  "proved_pct": 23.0,
+  "items": 3454,
+  "proved_pct": 37.9,
   "chapters": [
    1,
    97
@@ -43,8 +43,8 @@
   "✱1–✱5": {
    "assertions": 188,
    "Df": 7,
-   "Pp": 11,
-   "rules_in_words": 0,
+   "Pp": 10,
+   "rules_in_words": 1,
    "stated": 188,
    "proved": 188,
    "followed": 188,
@@ -54,9 +54,9 @@
   },
   "✱9–✱14": {
    "assertions": 199,
-   "Df": 26,
-   "Pp": 8,
-   "rules_in_words": 14,
+   "Df": 27,
+   "Pp": 9,
+   "rules_in_words": 12,
    "stated": 177,
    "proved": 173,
    "followed": 123,
@@ -68,19 +68,19 @@
    "proved_pct": 86.9
   },
   "✱20–✱56": {
-   "assertions": 1367,
+   "assertions": 1368,
    "Df": 91,
    "Pp": 0,
    "rules_in_words": 0,
-   "stated": 383,
-   "proved": 383,
-   "followed": 383,
+   "stated": 864,
+   "proved": 864,
+   "followed": 864,
    "followed_not_recorded_ranges": [],
-   "items": 1458,
-   "proved_pct": 28.0
+   "items": 1459,
+   "proved_pct": 63.2
   },
   "✱60–✱97": {
-   "assertions": 1477,
+   "assertions": 1480,
    "Df": 62,
    "Pp": 0,
    "rules_in_words": 0,
@@ -88,7 +88,7 @@
    "proved": 0,
    "followed": 0,
    "followed_not_recorded_ranges": [],
-   "items": 1539,
+   "items": 1542,
    "proved_pct": 0.0
   }
  },
@@ -133,7 +133,16 @@
   "data/star22_ledger.json",
   "data/star23_ledger.json",
   "data/star24_ledger.json",
-  "data/star25_ledger.json"
+  "data/star25_ledger.json",
+  "data/star30_ledger.json",
+  "data/star31_ledger.json",
+  "data/star32_ledger.json",
+  "data/star33_ledger.json",
+  "data/star34_ledger.json",
+  "data/star35_ledger.json",
+  "data/star36_ledger.json",
+  "data/star37_ledger.json",
+  "data/star38_ledger.json"
  ],
  "milestones": [
   {
@@ -220,8 +229,8 @@
    ],
    "volume": "I",
    "status": "in progress",
-   "proved": 744,
-   "total": 3231
+   "proved": 1225,
+   "total": 3235
   },
   {
    "key": "110.643",
@@ -350,7 +359,7 @@
    "chapter": 11,
    "pages": [
     159,
-    167
+    166
    ],
    "assertions": 51,
    "stated": 51,
@@ -480,6 +489,141 @@
    "star10_method": false,
    "own_method": null,
    "subject": "the universal relation, the null relation, and the existence of relations"
+  },
+  {
+   "chapter": 30,
+   "pages": [
+    248,
+    250
+   ],
+   "assertions": 31,
+   "stated": 31,
+   "proved": 31,
+   "followed": 31,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "descriptive functions"
+  },
+  {
+   "chapter": 31,
+   "pages": [
+    252,
+    254
+   ],
+   "assertions": 25,
+   "stated": 25,
+   "proved": 25,
+   "followed": 25,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "converses of relations"
+  },
+  {
+   "chapter": 32,
+   "pages": [
+    256,
+    259
+   ],
+   "assertions": 38,
+   "stated": 38,
+   "proved": 38,
+   "followed": 38,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "referents and relata of a given term"
+  },
+  {
+   "chapter": 33,
+   "pages": [
+    262,
+    268
+   ],
+   "assertions": 69,
+   "stated": 69,
+   "proved": 69,
+   "followed": 69,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "domains, converse domains and fields"
+  },
+  {
+   "chapter": 34,
+   "pages": [
+    270,
+    277
+   ],
+   "assertions": 53,
+   "stated": 53,
+   "proved": 53,
+   "followed": 53,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "the relative product of two relations"
+  },
+  {
+   "chapter": 35,
+   "pages": [
+    280,
+    290
+   ],
+   "assertions": 97,
+   "stated": 97,
+   "proved": 97,
+   "followed": 97,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "relations with limited domains and converse domains"
+  },
+  {
+   "chapter": 36,
+   "pages": [
+    291,
+    292
+   ],
+   "assertions": 23,
+   "stated": 23,
+   "proved": 23,
+   "followed": 23,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "relations with limited fields"
+  },
+  {
+   "chapter": 37,
+   "pages": [
+    296,
+    310
+   ],
+   "assertions": 132,
+   "stated": 132,
+   "proved": 132,
+   "followed": 132,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "plural descriptive functions"
+  },
+  {
+   "chapter": 38,
+   "pages": [
+    312,
+    313
+   ],
+   "assertions": 13,
+   "stated": 13,
+   "proved": 13,
+   "followed": 13,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "relations and classes derived from a double descriptive function"
   }
  ],
  "checks": [
@@ -487,8 +631,8 @@
    "id": "axiomcheck",
    "file": "AxiomCheck.lean",
    "what": "theorems and models whose axioms it prints",
-   "total": 2340,
-   "count": 2333,
+   "total": 3390,
+   "count": 3383,
    "count_means": "use no axiom",
    "with_axiom": [
     "PM.QModel.classical",
@@ -512,9 +656,9 @@
   {
    "id": "ledgercheck",
    "file": "Checks/LedgerCheck.lean",
-   "what": "rows of the ✱11–✱25 ledgers checked against their proofs",
-   "count": 512,
-   "count_means": "rows, every row of the 10 files data/star11_ledger.json to data/star25_ledger.json",
+   "what": "rows of the ✱11–✱38 ledgers checked against their proofs",
+   "count": 993,
+   "count_means": "rows, every row of the 19 files data/star11_ledger.json to data/star38_ledger.json",
    "rows_by_ledger": {
     "data/star11_ledger.json": 55,
     "data/star12_ledger.json": 2,
@@ -525,7 +669,16 @@
     "data/star22_ledger.json": 72,
     "data/star23_ledger.json": 72,
     "data/star24_ledger.json": 70,
-    "data/star25_ledger.json": 70
+    "data/star25_ledger.json": 70,
+    "data/star30_ledger.json": 31,
+    "data/star31_ledger.json": 25,
+    "data/star32_ledger.json": 38,
+    "data/star33_ledger.json": 69,
+    "data/star34_ledger.json": 53,
+    "data/star35_ledger.json": 97,
+    "data/star36_ledger.json": 23,
+    "data/star37_ledger.json": 132,
+    "data/star38_ledger.json": 13
    },
    "source": "the rows of data/star<N>_ledger.json for N from 11"
   },
