@@ -2,7 +2,7 @@
 # term must be: its label, the sort it builds, its signs and variables in order, and the sort of each variable.
 # Kept by hand, apart from the generators: scripts/pm_mm/pm_ramified.py compares the 35 syntax statements of the
 # first file with this list, and scripts/pm_mm/ramified_compr.py the 36 of the second. Each requires that none
-# has a hypothesis or a $d condition (a $d here would forbid formulas PM and Lean allow, and no proof of the
+# has an $e hypothesis or a $d condition (a $d here would forbid formulas PM and Lean allow, and no proof of the
 # file need show it).
 # label | sort built | signs and variables | the variables' sorts [ | the only file that has it ]
 

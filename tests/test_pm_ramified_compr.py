@@ -235,7 +235,7 @@ class TestModels(unittest.TestCase):
         false."""
         t = rc.plant("lowest-put-in", text())
         self.assertEqual(rc.model_problems(t)[0], [])
-        extra = {**rc.NOT_IN_FILE, "true": ("|- ( Lowest p -> Lowest -. p )", []), "false": ("|- ( q \/ Lowest p )", [])}
+        extra = {**rc.NOT_IN_FILE, "true": ("|- ( Lowest p -> Lowest -. p )", []), "false": ("|- ( q \\/ Lowest p )", [])}
         self.assertEqual(ramified_models.problems(t, [(rc.ONLY_CONSTANT, set(), {"false"}, {"true"})], extra=extra)[0], [])
 
     def test_with_12_11_added(self):

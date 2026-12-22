@@ -140,8 +140,8 @@ to its argument, is not given" (p. 173), and none for a quantifier over predicat
 second-order function of x" (p. 55).
 
 **A condition written as a formula.** `Lowest A` is a formula of the file, as a judgment `[ A =Df B ]` is, and for the
-reason given in [PM_MM.md](PM_MM.md): mmj2, a verifier that also checks that a file's statements form a grammar, takes
-any sort but `|-` for one that builds expressions, whose statements may have no hypotheses. So Metamath allows a proof
+same reason ([PM_MM.md](PM_MM.md)): mmj2, a verifier that also checks that a file's statements form a grammar, takes
+any sort but `|-` for one that builds expressions, whose statements may have no essential hypotheses (`$e`). So Metamath allows a proof
 to put a `Lowest A` in for the variable p, and `( Lowest q \/ -. Lowest q )` can be proved, which says nothing in PM. No
 proof in the file does this (checked), and proofs that do it prove no further formula without `Lowest`:
 
@@ -152,13 +152,14 @@ Call *strict* the file in which `Lowest`, like `|-`, only asserts, so that `Lowe
 and is no formula. What the strict file proves, this file proves, by the same proof, with `|- Lowest A` for `Lowest A`.
 
 **Claim.** Take a theorem of this file in whose hypotheses and conclusion `Lowest` stands only right after `|-`. The
-strict file proves it too, with `Lowest A` for `|- Lowest A`, unless from those hypotheses it proves a contradiction and
-the conclusion is a `|- Lowest A`.
+strict file proves it too, with `Lowest A` for `|- Lowest A`.
 
-**Proof.** Write the proof out until it cites assumptions and hypotheses only. Let t be a formula variable that is not in
+**Proof.** Write out the proof of each theorem cited, with fresh names for its dummy variables and with their `$d`, until
+only assumptions and hypotheses are cited. Let t be a formula variable that is not in
 it, with a `$d` between t and each individual and predicative variable. "The strict file proves" means here: from the
-hypotheses, under the `$d` of the proof and those of t. If it proves ∼( t ⊃ t ), it proves every formula, and there is
-nothing more to show. Suppose it does not.
+hypotheses, under the `$d` of the proof and those of t. If it proves ∼( t ⊃ t ), it proves every formula, the judgment
+`[ ( f! x ) =Df A ]` among them, and so by `lo-app1` and `lo-conv` every `Lowest A`: there is nothing more to show. Suppose
+it does not.
 
 In every expression of the proof replace the parts `Lowest B`, the innermost first, as follows. Let B\* be B with the
 replacements inside it made. Put ( t ⊃ t ) for `Lowest B` if the strict file proves `Lowest B*`, and ∼( t ⊃ t ) if it does
@@ -170,16 +171,15 @@ every other sign as it is. We show, step by step, that the strict file proves `|
   `Lowest B` is a hypothesis of the strict file; so ( t ⊃ t ) was put for it, which is ✱2·08.
 - *A step that cites an assumption without `Lowest`*, with expressions σ(v) for its variables v: the same assumption,
   with σ(v)\* for v, gives `|- E*` from the starred premises. Its `$d` conditions hold, since t is the only new variable
-  and no assumption has a `$d` between two formula or function variables.
-- *A step that cites a clause of `Lowest`, or `cmp-1` or `cmp-2`.* By the first remark the strict file proves the
-  premises in its own form. So it proves the conclusion: for `cmp-1` and `cmp-2` that is `|- E*`, and for a clause it is
+  and no assumption has a `$d` between two variables of the sorts for which there are terms, that is, formulas and functions
+  other than the predicative variables.
+- *A step that cites a clause of `Lowest`, or `cmp-1` or `cmp-2`.* By the earlier steps, and the first remark, the
+  strict file proves the premises in its own form. So it proves the conclusion: for `cmp-1` and `cmp-2` that is `|- E*`, and for a clause it is
   `Lowest C*`, where E is `Lowest C`. Then E\* is ( t ⊃ t ).
 
 The last step is the claim: if it is `|- A` without `Lowest`, A\* is A; if it is `|- Lowest A`, use the first remark. ∎
 
-From no hypotheses, or from hypotheses `|- Lowest B` as in `c13.101`, the strict file proves no contradiction: in the
-first structure [below](#what-has-no-proof) all its assumptions and every `Lowest B` are true. No program checks this
-argument. The results on [what has no proof](#what-has-no-proof) do not rest on it: the structures give a `Lowest A` a
+No program checks this argument. The results on [what has no proof](#what-has-no-proof) do not rest on it: the structures give a `Lowest A` a
 truth value wherever it stands.
 
 </details>
@@ -452,8 +452,8 @@ They are about `PM.QThm`, and about functions of a stated order.
 - **The proofs** written from Lean apply the rules and theorems that the Lean proofs apply.
 - **The assumptions** are each proved in Lean, in a stated reading, the rules on judgments included, and are all
   true in the first structure of each file.
-- **Not checked by any program**: the induction over all A above; the argument that `Lowest A` as a formula adds
-  nothing; the step from the assumptions to the theorems, in a structure and in Lean, which is proved in words; and the
+- **Not checked by any program**: the induction over all A above; the argument that `Lowest A` as a formula adds no
+  theorem without `Lowest`; the step from the assumptions to the theorems, in a structure and in Lean, which is proved in words; and the
   infinite structure.
 
 <details>
