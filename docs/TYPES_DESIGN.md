@@ -1,6 +1,6 @@
 # PM 1910 ramified types with the axiom of reducibility: design and acceptance tests
 
-The maintainer's decision (2026-10-11): the main road is the 1910 ramified theory of types with the axiom of
+The maintainer's decision: the main road is the 1910 ramified theory of types with the axiom of
 reducibility (✱12·1, ✱12·11), "if it actually is consistent and usable". The 1925 second edition is
 a later, separate pass.
 
@@ -77,7 +77,7 @@ order possible for an argument of order 1, so it is predicative by p. 56. It is 
 not predicative by p. 172. Likewise (y) . ψ(x, y), a first-order function of x (p. 54): predicative by
 p. 56, not by p. 172. Holmes calls the matrix definition "completely destructive" (Notes p. 4).
 
-**Decision (maintainer, 2026-10-11): both, as a deliberate, documented style choice.** Each reading is its own
+**Decision (maintainer, §5, Q1): both, as a deliberate, documented style choice.** Each reading is its own
 module, and the proof system takes the style as a parameter (`Sys.style`, the same mechanism as the
 rule capabilities of decision 13):
 - `PM/Pred/Matrix.lean`, `Style.matrix`: comprehension at a predicative type (`fn1 a 0`, `fn2 a b 0`)
@@ -175,8 +175,8 @@ to say that values of matrices cannot form a quantified range; the types `pred1 
   propositions under each style and named system and reports the result (§3, test S1). Consistency is proved for both styles in both models
   (`consistent_of_style`, `consistent_collapse_of_style`).
 
-**Arguments of a predicative function need not be predicative.** p. 174: "Let φx̂ be a function, of
-any order, of an argument x, which may itself be either an individual or a function of any order". So
+**Arguments of a predicative function need not be predicative.** p. 174: "Let fu be a function, of
+any order, of an argument u, which may itself be either an individual or a function of any order". So
 in `pred1 a`, `a` is any type, including a non-predicative `fn1 b (k+1)`. p. 172 says that in practice
 all *variables* will be individuals or matrices. Our types allow that practice without forcing it.
 
@@ -222,7 +222,7 @@ shows the two shapes agree (decision 7).
 
 ### 5. The order check: two readings of a real function variable (decision Q3, §5)
 
-**Decision (maintainer, 2026-10-11 ~19:00): both readings, as styles; both must pass.** Each is its own
+**Decision (maintainer, §5, Q3): both readings, as styles; both must pass.** Each is its own
 module, and it combines with either reading of "predicative" (decision 3), giving four styles
 `Style.of P R` (PM/Pred/Styles.lean):
 - `PM/Pred/RealOwnOrder.lean`, `Lvl`: a real function variable counts with its own order (p. 55). The
@@ -278,7 +278,7 @@ to them"), which links this to Q4.
 
 ### 6. (b) Comprehension
 
-The decision is to **keep** comprehension (maintainer, 2026-10-11, Q2: as its own module, marked for what it
+The decision is to **keep** comprehension (maintainer, §5, Q2: as its own module, marked for what it
 is for), as the constructors `compr1` and `compr2`, available in a system with `compr` (class
 `Comprehension S`, PM/Rules/Comprehension.lean, decision 13):
 
@@ -297,13 +297,17 @@ order to be formed from formulas whose variables are of lower order: pp. 54–56
 p. 54) at the order of the type of f, and, in the matrix style at a predicative type, the matrix test.
 
 **Honest limits.**
-- PM never states comprehension as a proposition, and its proofs never need it, because ✱12·1 gives
-  a predicative equivalent of *every* formula. For example, ✱14·17 gets (∃χ) : χ!x ≡ₓ x = b from
-  ✱12·1 (p. 188).
-- So comprehension is our reading. It is used by exactly one theorem, `q12_1_of_var` (RedCheck.lean).
+- PM never states comprehension as a proposition, and PM's proofs in ✱13–✱25, as formalized here, do not
+  use it: ✱12·1 and ✱12·11 give a predicative equivalent of *every* formula, as a function of one argument or
+  of two. For example, ✱14·17 gets (∃χ) : χ!x ≡ₓ x = b from ✱12·1 (p. 188).
+- So comprehension is our reading. In release 3.0.0, of the 770 declarations RedCheck.lean treats as PM
+  propositions, exactly one uses it, the helper `q12_1_of_var`; besides the rule's own statements, 38 other
+  declarations, none of them a PM proposition, do; their kinds are listed there
+  ([VERIFICATION.md](VERIFICATION.md#which-theorem-needs-which-rule)).
 
-**If it were dropped:** every ✱13–✱20 theorem here would still be provable, since all go through
-✱12·1, as PM's do. Two things would be lost:
+**If it were dropped:** every numbered ✱13–✱25 theorem here would still be provable, since none of
+them uses comprehension (RedCheck.lean): where they need a predicative function they take it from ✱12·1 or
+✱12·11, as PM does. Two things would be lost:
 1. the check `q12_1_of_var`: "✱12·1 for a function variable of order m" plus comprehension at order
    m gives ✱12·1 for every formula of that order, without `red1`. This shows that, assuming
    comprehension, taking φ as a formula (decision 4) adds nothing beyond "✱12·1 at every order", for
@@ -415,7 +419,7 @@ type, for any domain. With reducibility, PM 1910 is no stronger than the simple 
 (Holmes 2023), so forgetting orders gives a model. `classicalAll`, its specification and
 `QModel.classical` use `propext`, `Classical.choice` and `Quot.sound`, necessarily.
 
-**The finite coded model** (PM/Models/Finite.lean; the maintainer's decision on Q5, 2026-10-11). Values are
+**The finite coded model** (PM/Models/Finite.lean; the maintainer's decision on Q5, §5). Values are
 coded by shapes (empty, unit, Booleans, pairs); the values of a function type are the truth tables of
 the Boolean functions of its argument values (`Sh.pow`, with `Sh.ap`, `Sh.lam`, `Sh.ap_lam`), and every
 quantifier is computed by enumeration (`Sh.all`, `Sh.all_spec`). `finModel D R` is the structure with
@@ -443,8 +447,8 @@ function (`not_qthm_12_1_nonpred_without_red`; [SEMANTICS.md](SEMANTICS.md)).
 
 ### 12. Degenerate variable families (Trap 1)
 
-`QThm` is defined for every V. At a family whose function types are not full ranges, ✱10·11 says too
-much, and ✱12·1 then proves everything (PM/Trap.lean):
+`QThm` is defined for every V. At a family whose function types are not full ranges, ✱10·11 can say
+too much; at the two families below ✱12·1 then proves everything (PM/Trap.lean):
 - `trap_empty`: (ι)/1 is empty;
 - `trap_unit`: every type has exactly one variable.
 
@@ -508,7 +512,7 @@ occurs in the declaration's type. Result: 406 PM propositions use reducibility, 
 - a second inductive per system: it would duplicate every rule-lemma of ✱10–✱11 (`qsyl`, `q10_11_27`, …).
   With one parameterised inductive, those lemmas are stated once for every `S`.
 
-**Revision (2026-10-15, the maintainer's ruling 74): the system takes the family of variables.** The
+**Revision (the maintainer's ruling 74): the system takes the family of variables.** The
 style's fields quantified over the family (`adm1 : {V : Ty → Type} → {a : Ty} → Nat → (V a → QF V) →
 Prop`), so `Style`, `Sys` and `OrderCheck` lived in `Type 1`, and `Style.mk` was the one statement in the
 closure of the derivations that quantified over V below the top (measured by an external run on the
@@ -593,7 +597,7 @@ in PM/Star11.lean's header are named in each docstring. The commonest are:
 
 ✱20·13's line (2) uses the first line of ✱13·195's proof (✱3·2, ✱13·15, ✱10·24) instead of ✱13·195
 itself. The per-proposition ledgers are `data/star12_ledger.json`, `star13_ledger.json`,
-`star14_ledger.json` and `star20_ledger.json` (the format of `data/star11_ledger.json`).
+`star14_ledger.json` and `star20_ledger.json` to `star25_ledger.json` (the format of `data/star11_ledger.json`).
 
 ## 3. Acceptance tests
 
@@ -603,14 +607,14 @@ itself. The per-proposition ledgers are `data/star12_ledger.json`, `star13_ledge
 | **C2** consistency at a model's own V | **pass** | `consistent S` (at `twoModel.den`, the finite coded model), `consistent_all S` (∀ V), for every system `S`. No axioms (decision 11) |
 | **C3** degenerate V documented or removed | **pass (documented, not removed)** | `trap_empty`, `trap_unit` in PM/Trap.lean; header of `consistent` and docs/SEMANTICS.md |
 | **C4** old counter-models still refute | **pass** | `not_qthm_phiy_imp_all` (φy ⊃ (x).φx), `not_qthm_ex_imp_all` ((∃x).φx ⊃ (x).φx), `not_qthm_all_imp_ex_empty` ((x).φx ⊃ (∃x).φx, empty D); also `not_qthm_converse_11_26` and the new `not_qthm_neg_desc_imp_exists1` |
-| **U1** ✱2–✱5, ✱9–✱11 unchanged | **pass** | PM/QuantLift.lean, PM/Star10.lean, PM/Star11.lean: no line changed by the types work (✱11·71's chains were later written as `calc` blocks, PM/Chain.lean); all compile against the new `QF`/`QThm` |
+| **U1** ✱2–✱5, ✱9–✱11: proofs unchanged | **pass** | PM/QuantLift.lean, PM/Star10.lean, PM/Star11.lean: the statements gained the system parameter `S` (decision 13) and the proofs were kept (✱11·71's chains were later written as `calc` blocks, PM/Chain.lean); all compile against the new `QF`/`QThm` |
 | **U2** ✱10 used at a function sort | **pass** | `q13_101` uses ✱10·1, ✱10·27, ✱10·23 at `pred1 a`; `q20_14` uses ✱10·23 at `pred1 a`; `q12_1_of_var` at `fn1 a k` and `pred1 a` |
 | **U3** ✱13·101, ✱13·12 along PM's lines, citing ✱12·1 | **pass** | `q13_101` (lines (1), (2) of p. 177; (1) is `q12_1`), `q13_12`; also ✱13·1–✱13·3 |
 | **U4** ✱14·21 with explicit scope | **pass** | `q14_21`, `q14_21_neg` ([(ιx)(φx)] . ∼χ(ιx)(φx) ⊃ E!), `not_qthm_neg_desc_imp_exists1` (∼{[(ιx)(φx)] . χ(ιx)(φx)} ⊃ E! is not a theorem); also ✱14·1–✱14·34 (✱14·3 as a schema) |
 | **U5** one ✱20 class theorem | **pass** | `q20_15` (ψx ≡ₓ χx . ≡ . ẑ(ψz) = ẑ(χz), p. 201), via `q20_13` (cites ✱12·1), `q20_14`; also `q20_3` (x ∈ ẑ(ψz) . ≡ . ψx, cites ✱12·1), and the rest of ✱20 (✱20·4·41 since Q6) |
 | **U6** cost | **reported** | see below |
 | **F1** decidable order checker | **pass** | `QF.order`, `lvl_iff_order`, `instance : Decidable (Lvl p n)` at `U`; `fnOrder` |
-| **F2** golden order tests | **pass** | PM/Orders.lean: 6 type orders; 12 tests from Intro pp. 54–56; 12 from ✱12 pp. 170–171 (incl. the p. 56 / p. 172 divergence); 2 on comprehension (accepts (x) . φ!x as a function of φ; refuses (φ) . φ!x as a predicative function of x) |
+| **F2** golden order tests | **pass** | PM/Orders.lean: 6 type orders; 12 tests from Intro pp. 54–56; 12 from ✱12 pp. 170–171 (incl. the p. 56 / p. 172 divergence); 1 on comprehension (refuses (φ) . φ!x as a predicative function of x). What each style admits, (x) . φ!x as a function of φ among them, is tested in PM/Pred/Styles.lean |
 | **F3** ✱12·1 shape vs the print; choices listed | **pass, against the transcription** | `red1`/`red2` and `q12_1`/`q12_11` match p. 174 term for term ((∃f) first, φx before f!x, ≡ₓ = ✱10·03, ≡ₓ,ᵧ = ✱11·06). Checked against the DP transcription's LaTeX, not against the scan image. Choices: §1 above |
 | **F4** impredicative comprehension not derivable without ✱12·1 | **pass, for a function variable** | ✱12·1 for a second-order function variable of individuals g, (∃f) : g x . ≡ₓ . f!x, is not a theorem of a system without ✱12·1, ✱12·11, with or without comprehension, in each of the four styles, as a schema uniform in the variable family and g (`not_qthm_12_1_nonpred_without_red`). Shown in the Cohen model (PM/Models/Cohen.lean), whose truth values are the regular sets of forcing conditions, for both settings of comprehension. For the setting with comprehension, `qsound_of_predicativeSound` rules out a two-valued countermodel at its own variables in each of the four styles. For the different body (φ) . φ!x, `check_universal_phi_refused_comprehension` (PM/Orders.lean) checks that it fails the predicative order bound at the one-element variable family `U`; whether ✱12·1 at that body is derivable without ✱12·1 is not treated here. `ordStruct` validates exactly the base system, in each of the four styles (for comprehension: `not_predicativeSound_ordStruct`; [SEMANTICS.md](SEMANTICS.md)) |
 | **F5** one theorem at two sorts | **pass** | PM/Star20.lean check theorems: `q13_15` at ι, (ι)/1, ((ι)/1)/2 (`check_star13_15_typical_ambiguity`); `q13_101` at ι and (ι)/1 (`check_star13_101_typical_ambiguity`). In use: `q20_13` and `q20_14` use `q13_15`, `q13_16`, `q13_195` at `pred1 a`, hence ✱12·1 at `pred1 (pred1 a)` |
@@ -621,13 +625,13 @@ itself. The per-proposition ledgers are `data/star12_ledger.json`, `star13_ledge
 
 ### U6: cost numbers
 
-- **Lines per proposition** (Lean lines after the `theorem` line, comments excluded; a measure, not
-  PM's line count):
+- **Lines per proposition** in release 3.0.0 (Lean lines after the `theorem` line, comments excluded; a
+  measure, not PM's line count):
 
   | File | Lines per proposition |
   |---|---|
-  | ✱10 | 3.7 |
-  | ✱11 | 5.1 |
+  | ✱10 | 4.3 (53, the variants of ✱10·11 counted) |
+  | ✱11 | 5.3 (55, the 4 rules counted) |
   | ✱13 | 5.2 (25 propositions) |
   | ✱14 | 9.7 (48; the helper lemmas of PM/Star14.lean not counted) |
   | ✱20 | 5.0 (53; the helper lemmas not counted) |
@@ -644,12 +648,14 @@ itself. The per-proposition ledgers are `data/star12_ledger.json`, `star13_ledge
   - ✱20: 7 of 66 (✱20·112, ·12, ·13, ·151, ·19, ·3, ·703);
   - ✱21 (hints only): 5 of 58 (✱21·112, ·12, ·13, ·151, ·3).
 - **Here:**
-  - **Direct citations:** 15 propositions cite ✱12·1 or ✱12·11 directly (`q13_101`, `q14_17`, `q14_171`,
-    `q20_112`, `q20_12`, `q20_13`, `q20_151`, `q20_19`, `q20_3`, `q20_703`, `q21_112`, `q21_12`, `q21_13`,
-    `q21_151`, `q21_3`), the ones PM's proofs cite it in among those formalized; `q20_701` and
-    `q20_702` use ✱12·11 as their hint says. The class analogues of ✱10·1 and ✱10·24 (`qclsAllAt`,
-    `qclsExAt`, in ✱20·25, ✱20·4, ✱20·53, ✱20·54) also use ✱12·1, and those for relations (`qrelAllAt`,
-    `qrelExAt`, in ✱21·4, ✱21·53, ✱21·54) ✱12·11.
+  - **Direct citations:** in release 3.0.0, 23 propositions of ✱13–✱21 use ✱12·1 or ✱12·11 directly, or
+    through its turned form (`qred1cls`, `qred2rel`). In 15 of them PM's own proof or hint cites it (prose not
+    counted, as above):
+    `q13_101`, `q14_17`, `q14_171`, `q20_112`, `q20_12`, `q20_13`, `q20_151`, `q20_19`, `q20_3`, `q20_703`,
+    `q21_112`, `q21_12`, `q21_13`, `q21_151`, `q21_3`. The other 8 are `q20_701`, whose hint names ✱12·11
+    in prose, `q20_702`, whose hint says only "Proof as in ✱20·701", and `q21_19` and `q21_701`–`q21_705`, whose proofs follow those of ✱20. The class analogues
+    of ✱10·1 and ✱10·24 (`qclsAllAt`, `qclsExAt`, in ✱20·25, ✱20·4, ✱20·53, ✱20·54) also use ✱12·1, and those
+    for relations (`qrelAllAt`, `qrelExAt`, in ✱21·4, ✱21·53, ✱21·54) ✱12·11.
   - **Transitive dependence (RedCheck):** 133 of the 172 formalized ✱13/✱14/✱20/✱21 propositions
     (counting the variant `q14_21_neg`) depend on ✱12·1 or ✱12·11:
     - ✱13: 20 of 25;
@@ -663,18 +669,19 @@ itself. The per-proposition ledgers are `data/star12_ledger.json`, `star13_ledge
     - ✱20·1, ✱20·11, ✱20·111, and the analogues of ✱10's primitive propositions ✱20·6, ✱20·61, ✱20·62,
       ✱20·63, ✱20·633, ✱20·64;
     - the same nine of ✱21: ✱21·1, ✱21·11, ✱21·111, ✱21·6, ✱21·61, ✱21·62, ✱21·63, ✱21·633, ✱21·64.
-  - **Comprehension** is used only by `q12_1_of_var`.
+  - **Comprehension:** among the PM propositions, only `q12_1_of_var` uses it.
 - **What reducibility costs in practice.**
   - In ✱13 it is paid once, inside ✱13·101: line (1) is 3 Lean lines (✱12·1, then ✱10·1 at x and y
     joined by Comp under ✱10·11·28). The elimination at the end is ✱10·23 plus Comm, 2 lines.
   - The remaining ✱13 proofs reach ✱12·1 only through ✱13·101, at no further cost (✱14·17, ✱14·171 and ✱20 cite ✱12·1 directly).
   - Each direct use in ✱20 costs 1–2 lines, mostly turning ψ ≡ₓ φ! into φ! ≡ₓ ψ (✱10·32 under ∃).
-- **Build:** clean `lake build`, 37 jobs (35 for `PM`, 2 for the pinned statements of `Checks/`), 17.2 s
-  (wall clock, after `lake clean`).
+- **Build:** `lake build`, 68 jobs in release 3.0.0.
 
 ## 4. Axioms
 
-In release 3.0.0, `AxiomCheck.lean` lists 2039 names, every public theorem under `PM/`, check theorems included; 2032 report no axioms. The other 7 are the
+In release 3.0.0, `AxiomCheck.lean` lists 2039 names: every public theorem under `PM/`, check theorems
+included, and the public definitions whose names contain "model" ([VERIFICATION.md](VERIFICATION.md)); 2032
+report no axioms. The other 7 are the
 three propositional metatheorems and four declarations of the classical collapse model (below). Every PM
 theorem (✱2–✱5, the ✱9–✱25 `q…` theorems, and ✱9 by its own method, `PM.F9.f…`), `complete`, `qsound`, `QThm.mono`,
 `consistent`, `consistent_all`, `consistent_of_style`, the eight counter-models, the countervaluation of p. 10, the finite models,
@@ -796,8 +803,9 @@ What the repository may not contain, the search that checks it, and the one exce
    - `QF`: a constructor that asserts a propositional variable, `pv : V (prop n) → QF V`. The quantifier
      `(p)` is the existing `all` at `prop n`. Every function that matches on `QF` gets a case: the order
      checker and `Lvl`/`LvlArg` (PM/Orders.lean, PM/Pred/RealOwnOrder.lean, RealAsArgument.lean),
-     `IsMatrix`, evaluation and `qsound`, and the restyle induction (PM/StylesEquiv.lean). That is about
-     ten functions in seven files.
+     `IsMatrix`, evaluation and soundness in each kind of structure (`qsound`; `evalS` with `qsound_base`
+     and `qsound_struct`; `Cohen.eval` with `Cohen.sound`; `Graded.eval` with `Graded.sound`), the
+     translations to ✱9's method, and the restyle induction (PM/StylesEquiv.lean).
    - `QThm`: instantiating `(p)` at a *formula* ψ of order ≤ n. ✱10·1 instantiates only at variables
      (PHOAS: the hole is a `V τ`), and a hole of type `QF V → QF V` would be unsound for exotic bodies,
      since they need not treat equivalent formulas alike. So it needs a new gated rule, the analogue of
@@ -812,8 +820,8 @@ What the repository may not contain, the search that checks it, and the one exce
      both models are extensional. They would not see orders of propositions, any more than orders of
      functions (F4).
    - Checks: RedCheck and AllAxioms need nothing new. `Sys` gets a third flag, so every `Sys` literal
-     changes (PM/Systems.lean, StyleCheck.lean). The new constructors of `Ty` and `QF` add two
-     compiler-generated `injEq` lemmas (`propext`), so AllAxioms' count rises from 40.
+     changes, in PM/Systems.lean and in every other file that writes a system out. The new constructors of
+     `Ty` and `QF` add two compiler-generated `injEq` lemmas (`propext`), so AllAxioms' count rises from 40.
 
    *Size.* About 300–500 Lean lines of infrastructure across about twelve files, plus about 40 for
    ✱14·3 itself. That is less than `PM/Star20.lean` (1114 lines in release 2.1.0), but unlike ✱20 it changes the core (`Ty`, `QF`,

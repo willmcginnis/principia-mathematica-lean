@@ -27,9 +27,9 @@ import PM.Found9.Exch
   How the drinker is used (PM/Found9/SimulDrinker.lean): to prove a proposition with (∃y) before a later
   (y′) of the same type, ✱9·12 with the drinker for some χ, whose quantifiers between its two are as
   many as, and of the kinds of, those between (∃y) and (y′): the definitions as printed put the
-  drinker's (c) before (∃y), each of its quantifiers between after or with the one it is matched with,
-  and its (∃c′) after (y′). So y can take the value of c, c′ that of y′, and the matrix gains the
-  disjunct ∼(χc ⊃ χy′).
+  drinker's (c) before (∃y), each of its quantifiers between next to the one it is matched with, the
+  universal one of the two first, and its (∃c′) after (y′). So y can take the value of c, c′ that of y′,
+  and the matrix gains the disjunct ∼(χc ⊃ χy′).
 -/
 namespace PM.F9
 open PF

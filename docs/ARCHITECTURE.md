@@ -13,11 +13,11 @@ design notes give the reasons for the choices summarized here: [STAR9_DESIGN.md]
   checked to be a tautology by `decide`. It is generated from `data/vol1.jsonl` by `scripts/gen_lean.py`,
   with ✱1·4 corrected to the print ([scripts/README.md](../scripts/README.md)).
 - `PM/Replay.lean`: 103 propositions replayed as explicit `Thm` terms built from PM's own cited
-  propositions. 72 use only the propositions PM cites; 31 also need at least one proposition PM does not
-  cite, each recorded in `data/replay_ledger.json`.
+  propositions. In release 3.0.0, 94 use only the propositions PM cites and the steps it leaves tacit; 9 also
+  need at least one proposition PM does not cite, each recorded in `data/replay_ledger.json`.
 - `PM/Derived.lean` and `PM/Replay2.lean`: derived rules (syllogism, ∧/≡ introduction and elimination, a
-  deduction theorem) and the remaining 85 propositions. 74 of the 85 follow PM's own proof
-  ([FIDELITY.md](FIDELITY.md)).
+  deduction theorem) and the remaining 85 propositions. In release 3.0.0 all 85 follow PM's own proof, 39 of
+  them with at least one proposition PM does not cite ([FIDELITY.md](FIDELITY.md)).
 - `PM/Complete.lean`: a Kalmár-style completeness theorem, `complete : p.isTaut = true → Thm p`. No replay
   depends on it.
 - `PM/Star2.lean`: the one-letter difference between the Gutenberg #78050 transcription of ✱1·4 (`p ∨ p`)
@@ -53,7 +53,8 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   for 12 of the 28, our reconstructions of its hints for 16), for every reading except ✱9·31, which
   is proved along PM's lines in C (with ✱8·13), in L (with Switch) and under B, and under A, and in C
   and L without their rules, by another route (`Star9_31Printed.lean`), and
-  ✱10·01, ✱10·1, ✱10·11, ✱10·12 in ✱9 (`Base.lean`, `Star9.lean`); p. 142 for one apparent variable per
+  ✱10·01, ✱10·1, ✱10·11, ✱10·12 (✱10·01 for an elementary φ, ✱10·12 for an elementary p) in ✱9
+  (`Base.lean`, `Star9.lean`); p. 142 for one apparent variable per
   letter, 51, 65, 63 and 67 of 70 cases under A, C, L and B, as in release 2.5.0, counting the searches
   and the separate derivation of ✱1·2 `x` (`Simul.lean`, with the search's meta code in
   `SearchTactic.lean`; [STAR9_READINGS.md](STAR9_READINGS.md)), and with drinkers all 70 under A, in C
@@ -70,8 +71,9 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   universal ones followed by existential ones, if true in every structure without abstraction (one
   that need not have it, `QStruct`), are theorems of C, and of A, under every assignment
   `ρ : Env V` to their variables (`Herbrand.lean`, `Completeness.lean`); with one step of ✱8·13, C
-  also proves the drinker, (∃x) : (y) . Px ⊃ Py (`drinker_russell`), and A proves it, given an
-  individual variable, by another route (`drinker_printed`), which `Drinker.lean` extends, given `hV`,
+  also proves the drinker, (∃x) : (y) . Px ⊃ Py, given a choice of a variable of every type
+  (`d : ∀ τ, V τ`; `drinker_russell`), and A proves it, given only
+  an individual variable, by another route (`drinker_printed`), which `Drinker.lean` extends, given `hV`,
   to every elementary function and any list of intervening quantifiers whose bound variables do not
   occur in the matrix (`drinker9_printed`).
 - `PM/Chain.lean`: PM's displayed chains as Lean `calc` blocks.
@@ -105,8 +107,9 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
 - *Orders.* `Lvl p n` is the order condition, with a real function variable at its own order (p. 55).
   `LvlArg` is the alternative reading, in which it counts as an argument (p. 54;
   `PM/Pred/RealAsArgument.lean`, also decided at `U`). `PM/Orders.lean` decides the condition for formulas
-  over the one-element variable family `U` only, and checks 32 order facts taken from the Introduction
-  (pp. 54–56) and ✱12 (pp. 170–171). See [SEMANTICS.md](SEMANTICS.md) for what this does not cover.
+  over the one-element variable family `U` only, and has, in release 3.0.0, 31 check theorems taken from the
+  Introduction (pp. 53–56) and ✱12 (pp. 170–171, 174). See [SEMANTICS.md](SEMANTICS.md) for what this does not
+  cover.
 - *Rules as opt-in modules.* The proof system is `QThm S`, for a system `S : Sys V` that says which rules
   beyond ✱1–✱11 it has and its style of predicativity. Each rule is its own module with its PM warrant in
   the header:
@@ -258,9 +261,10 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
 - `PM/Star24.lean`: the universal class, the null-class and the existence of classes. ✱24·01–✱24·03 are
   macros: V is the class x̂(x = x), Λ is −V, and ∃!α is (∃x) . x ∈ α, with the notation `𝐕` (V cannot
   be a token: it names the variable family) and `Λ` scoped to `PM`.
-  - All 70 numbered propositions ✱24·1–✱24·63 are proved, ✱24·51 included (printed on p. 239, omitted by
-    the transcription). Statements follow the 1910 print where the transcription differs (✱24·21,
-    ✱24·311, ✱24·41, ✱24·411, ✱24·431, ✱24·45, ✱24·55, ✱24·58, ✱24·6; docs/FIDELITY.md).
+  - All 70 numbered propositions ✱24·1–✱24·63 are proved, ✱24·51 included (p. 239, whose label the
+    transcription mistypes `*24*51`). Statements follow the 1910 print where the transcription differs (✱24·21,
+    ✱24·311, ✱24·41, ✱24·411, ✱24·45, ✱24·55, ✱24·58, ✱24·6; ✱24·431 follows our reading of the scan, which
+    the text audit's human check could not confirm; docs/FIDELITY.md).
   - A chain of identities of classes "α = β = γ" is a `calc` block of `≐` lines joined by ✱20·22.
     Putting a class for an identical one inside an expression is ✱20·18 for the expression with ✱20·2
     (`qclsEqCongr`); ✱24·11 and ✱24·12, about an apparent class, are used at a real one by the class
@@ -329,11 +333,11 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   docs/STAR9_READINGS.md) and `ExportStatements.lean` (each PM proposition's statement as a tree, from
   which `scripts/export_names.py` generates export names; [NAMING.md](NAMING.md)).
   `Checks/MathlibCounterparts/` is a Lake project of its own, which `lake build` does not build: the
-  Mathlib counterparts of ✱1–✱5 compiled against the pinned Mathlib, before a release.
+  Mathlib counterparts of ✱1–✱5 compiled against the pinned Mathlib, by hand, with `scripts/release_check.sh`.
 - `tests/`: the regression tests and `run_all.sh`, which runs every standing check
   ([tests/README.md](../tests/README.md)).
 - `scripts/`: the statement parser and generators, the progress counter, and `release_check.sh`, the
-  checks run before a release ([scripts/README.md](../scripts/README.md)). `scripts/mutation/` is the
+  long checks, run by hand ([scripts/README.md](../scripts/README.md)). `scripts/mutation/` is the
   statement mutation, a Lean meta-program and its driver ([STATEMENT_MUTATION.md](STATEMENT_MUTATION.md)).
 - `data/`: the fidelity ledgers, the parsed Vol I text and the item lists
   ([data/README.md](../data/README.md)).

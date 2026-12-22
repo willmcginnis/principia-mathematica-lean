@@ -56,8 +56,8 @@ from xml.sax.saxutils import escape
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import charts  # noqa: E402  (the palette, scripts/charts.py)
 
-VERSION = "2.1.1"
-RELEASED = "2026-11-29"
+VERSION = "3.0.0"
+RELEASED = "2026-12-22"
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data", "roadmap.json")
@@ -650,7 +650,7 @@ def overview(d, leaves, owner, W=900):
     cv.text(M, y, "Roadmap", 24, bold=True)
     te = elsewhere(d)
     intro = (f"{count_words(len(d['groups'])).capitalize()} groups of work run side by side. Each is split into "
-             "subgroups and chapter-sized or stage-sized tasks; every task starts with a search for prior work.")
+             "subgroups and chapter-sized or stage-sized tasks, each with the prior work found for it so far.")
     if te["groups"]:
         intro += (f" {count_words(len(te['groups'])).capitalize()} more, with its milestones, is planned on "
                   "another repository's board.")
@@ -1189,15 +1189,6 @@ def md_choice(d, leaves):
     return "\n".join(rows)
 
 
-def md_moves(d, leaves):
-    leaves = here(leaves)
-    rows = ["| Task | Before | Why it moved |", "|---|---|---|"]
-    for lf in leaves.values():
-        if lf.get("moved"):
-            rows.append(f"| {lf['name']} | {lf['moved']['from']} | {lf['moved']['why']} |")
-    return "\n".join(rows)
-
-
 def md_now(d, leaves):
     """Every task under way, and every task whose gates are all done and that is not held back by choice."""
     out = []
@@ -1302,7 +1293,7 @@ def outputs(d, leaves, owner):
                        ("depschart", picture("deps", DEPS_ALT, "roadmap/")),
                        ("milestones", md_milestones(d)),
                        ("plan", md_tables(d, leaves, owner)), ("now", md_now(d, leaves)),
-                       ("choice", md_choice(d, leaves)), ("moves", md_moves(d, leaves)),
+                       ("choice", md_choice(d, leaves)),
                        ("established", md_established(d)), ("sources", md_sources(d)),
                        ("evidence", md_evidence(leaves))):
         s = splice(s, name, body, ROADMAP)

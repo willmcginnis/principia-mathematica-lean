@@ -10,15 +10,18 @@ drinker counts and rule-occurrence measurements are for release 3.0.0.
 - The rest of the project uses ✱10's "alternative method" (PM/Quant.lean; docs/STAR9_DESIGN.md says why).
 - PM says the two methods are interchangeable. "✱10·1 is ✱9·2, ✱10·11 is ✱9·13, ✱10·12 is ✱9·25,
   ✱10·121 is ✱9·14, and ✱10·122 is ✱9·15. These five propositions must all be taken as primitive
-  propositions in the alternative method; on the other hand, ✱9·1 and ✱9·11 are not required." **[DOC] p. 144**
+  propositions in the alternative method; on the other hand, ✱9·1 and ✱9·11 are not required
+  as primitive propositions in the alternative method." **[DOC] p. 144**
 - And: "by merely repeating the proofs", ✱1·2–✱1·6 hold when the letters are replaced by propositions
   with apparent variables, and so all of ✱2–✱5 hold for them. **[DOC] pp. 133, 138, 142**
 - The project checks such claims rather than adopting them. PM/Found9/ builds ✱9's method alongside the
   existing foundation (no file of ✱10's foundation is changed) and checks the agreement.
 - ✱9's definitions of disjunction, as printed, do not support one step of PM's own proof of ✱9·31
-  (§3). Landini found this flaw and published a repair (2000, §4; §10 below). Russell printed a rule,
-  ✱8·13, for the second edition's ✱8, which replaces ✱9 (1925; §10); carrying it over to ✱9 is our
-  transposition (R1 in REPAIRS.md). So ✱9 is formalized under four readings:
+  (§3). Landini found this flaw and published a repair (1998, pp. 217–220, and 2000, §4; §10 below). Russell printed a rule,
+  ✱8·13, for the second edition's ✱8, which replaces ✱9 (1925; §10). The idea of adding such a rule to ✱9
+  is Landini's: his book of 1998 adds the rule Switch to ✱9, and in 2005 he says that a rule akin to ✱8·13
+  needs to be added to it (§10). The form it takes in reading C, and the derivations in Lean, are ours (R1
+  in [REPAIRS.md](REPAIRS.md)). So ✱9 is formalized under four readings:
   - **A, as printed**: the definitions as printed, kept so that what PM printed stays visible;
   - **C, as printed + ✱8·13** (the working reading, the default): the same definitions and Russell's
     rule ✱8·13 of the second edition, carried over to ✱9;
@@ -41,19 +44,19 @@ drinker counts and rule-occurrence measurements are for release 3.0.0.
 | PM/Found9/Syntax.lean | elementary formulas `EF`, ✱9 propositions `PF`, ✱9·01–✱9·08 (`PF.neg`; `PF.orPrinted` as printed, `PF.orPlus` ✱9+, `PF.or` the alternative convention), readings (`Reading`, `Rule`), printed expressions and their prenex forms (`PE`, `Merge`, `Prenex`), the steps of ✱8·13 and of Switch (`Sep`, `ExchStep`, `SwitchStep`), translations `PF.toQ`, `QF.toF9` |
 | PM/Found9/System.lean | `Thm9 S R`: ✱1·2–✱1·6 for elementary propositions, ✱9·1, ✱9·11, ✱9·12, ✱9·13, ✱8·13 carried over (the rule of C), Switch (the rule of ✱9+), the opt-in rules (the prenex Switch among them); `by_defs` |
 | PM/Found9/Base.lean | tools from ✱9's primitives, for every reading: ✱9·2 and Id for every proposition (in L, ✱9·2 with Switch: `inst_plus`), ✱9·21 as a rule for every function, ✱9·25 for an elementary p; ✱9·22 as a rule as printed and in L; ✱9·25 for every p under B (`distrib_convention`) |
-| PM/Found9/Star9.lean | the primitive propositions ✱9·1–✱9·13; ✱9·2–✱9·521 along PM's Dem. lines for the 12 it demonstrates, or for the 16 propositions PM proves by a hint along our reconstruction of the hint, for every reading except ✱9·31 (C: `f9_31_russell`; L: `f9_31_switch`; B: `f9_31`); ✱10·01, ✱10·1, ✱10·11, ✱10·12 as ✱9 theorems, derived by ✱9's method |
-| PM/Found9/Switch.lean | the converse of Switch in L (`switch_converse`); a step of Switch at the front is a step of the prenex Switch (`switch_here_prenex`); with the prenex Switch, every reading's theorems (`Thm9.toSwitch`), ✱10·12 for every p (`distrib_switch`), the prenex form with universal quantifiers first (`PE.readU`) |
+| PM/Found9/Star9.lean | the primitive propositions ✱9·1–✱9·13; ✱9·2–✱9·521 along PM's Dem. lines for the 12 it demonstrates, or for the 16 propositions PM proves by a hint along our reconstruction of the hint, for every reading except ✱9·31 (C: `f9_31_russell`; L: `f9_31_switch`; B: `f9_31`); ✱10·01, ✱10·1, ✱10·11, ✱10·12 (✱10·01 for an elementary φ, ✱10·12 for an elementary p) as ✱9 theorems, derived by ✱9's method |
+| PM/Found9/Switch.lean | the converse of Switch in L (`switch_converse`); a step of Switch at the front is a step of the prenex Switch (`switch_here_prenex`); with the prenex Switch, every theorem of A and of B, under any definitions of ∨ (`Thm9.toSwitch`; for C, under the definitions as printed, `Thm9.russell_toPrenex` in Exch.lean), ✱10·12 for every p (`distrib_switch`), the prenex form with universal quantifiers first (`PE.readU`) |
 | PM/Found9/Exch.lean | ✱8·13 and the other rules: "and vice versa" (`ExchStep.symm`); Switch is its (x)(∃y) direction and a derived rule of C (`switch_russell`); every step of it is derivable in L (`exch_plus`); every theorem of C is one with the prenex Switch (`Thm9.russell_toPrenex`) |
 | PM/Found9/SearchTactic.lean | `merge_split`, meta code for the proof search in C and L: it proposes the two parts of a merge for the side condition `Sep`; the proof is built from `Merge`'s constructors |
 | PM/Found9/Star9_31Printed.lean | ✱9·31 by another route than PM's Dem., without a rule that changes the order of quantifiers: under the definitions as printed (`f9_31_printed`), with any rule of the reading (`f9_31_printed_any`; in C without ✱8·13) and under ✱9+'s definitions (`f9_31_plus_any`; in L without Switch) |
 | PM/Found9/Simul.lean | p. 142 for one apparent variable per letter, under A, C, L and B and with the prenex Switch (the `search9`, `search9r` and `search9s` tactics) |
 | PM/Found9/ToStar10.lean | every ✱9 theorem is a ✱10 theorem, under every reading (`thm9_toQ`); ✱8·13, Switch and the prenex Switch are derivable in ✱10 (`exchStep_q10`, `switchStep_q10`, `switch_q10`) |
 | PM/Found9/FromStar10.lean | `Rep S R` (✱1·2–✱1·6 for every ✱9 proposition under R); given it and a variable of every type, ✱9·25 for every p (`Rep.distrib`) and every ✱10 theorem is a ✱9 theorem (`qthm_toF9`) |
-| PM/Found9/Equiv.lean | `star9_iff_star10`; soundness, consistency, failure without individuals; neither ✱8·13 nor Switch is a general exchange, and their side condition needs our restriction (`switch_wide_unsound`) |
+| PM/Found9/Equiv.lean | `star9_iff_star10`; soundness, consistency, failure without individuals; neither ✱8·13 nor Switch is a general exchange, and as formalized here both are unsound without a restriction on the other quantifiers (`switch_wide_unsound`) |
 | PM/Found9/Herbrand.lean | for a proposition whose quantifiers are all existential, from an asserted elementary disjunction of its instances to the proposition, by ✱9·1, ✱9·11, ✱9·12 and ✱9·13 under the definitions as printed, without a rule of the reading (`herbrand_printed_any`); choices of witnesses, and how they combine over a merge (`Witnessing`, `Merge.witnessing`) |
 | PM/Found9/Expr.lean | ✱9's propositions written out as finite data with named variables (`EExpr`, `PExpr`), read at values in any family of variables (`PExpr.den`); the completeness of ✱1 for elementary expressions in ✱9's method, under every reading (`tauto_complete`) |
-| PM/Found9/Completeness.lean | completeness for the expressions whose universal quantifiers come before their existential ones, in structures without abstraction, which need not have it (`complete_AE_russell` in C, `complete_AE_printed` in A); soundness in those structures, every type having a value, for the system without comprehension and ✱12·1 (`thm9_sound_struct`, `valid_iff_AE`); structures with abstraction validate more (`fnEx_models_not_thm9`, `fnEx_not_valid`); the drinker in C, by one step of ✱8·13 after completeness (`drinker_russell`), and in A, given an individual variable, by another route, without ✱8·13 (`drinker_printed`) (§11) |
-| PM/Found9/RepPrenex.lean | `Rep` and the prenex Switch, in every system, each given a variable of every type: `Rep S R` holds exactly when the prenex Switch is admissible in R (`rep_iff_prenexAdm`); with the prenex Switch, under each definitions of ∨, `Rep` holds (`rep_prenex`), and the agreement with ✱10 needs only that assumption (`star9_iff_star10_prenex`); in C, `Rep` holds exactly when C proves every theorem of the definitions as printed with the prenex Switch (`rep_russell_iff`), and in A, L and B exactly when the reading proves every theorem of its own definitions with it (`rep_iff_ofPrenex`); under A, C, L and B, `Rep` is not proved (§6) |
+| PM/Found9/Completeness.lean | completeness for the expressions whose universal quantifiers come before their existential ones, in structures without abstraction, which need not have it (`complete_AE_russell` in C, `complete_AE_printed` in A); soundness in those structures, every type having a value, for the system without comprehension and ✱12·1 (`thm9_sound_struct`, `valid_iff_AE`); structures with abstraction validate more (`fnEx_models_not_thm9`, `fnEx_not_valid`); the drinker in C, given a variable of every type, by one step of ✱8·13 after completeness (`drinker_russell`), and in A, given an individual variable, by another route, without ✱8·13 (`drinker_printed`) (§11) |
+| PM/Found9/RepPrenex.lean | `Rep` and the prenex Switch, in every system, each given a variable of every type: `Rep S R` holds exactly when the prenex Switch is admissible in R (`rep_iff_prenexAdm`); with the prenex Switch, under each choice of definitions for ∨, `Rep` holds (`rep_prenex`), and the agreement with ✱10 needs only that assumption (`star9_iff_star10_prenex`); in C, `Rep` holds exactly when C proves every theorem of the definitions as printed with the prenex Switch (`rep_russell_iff`), and in A, L and B exactly when the reading proves every theorem of its own definitions with it (`rep_iff_ofPrenex`); under A, C, L and B, `Rep` is not proved (§6) |
 | PM/Found9/Drinker.lean | the drinker with any quantifiers between its two that bind no variable, (∃c) g (c′) . χc ⊃ χc′, for every elementary function χ, given a variable of every type: under the definitions as printed with any rule, from ✱9·1 for a function constant at a proposition with apparent variables (`drinker9_printed`, `drinker_gen`), and in ✱9+ with Switch (`drinker9_plus`) (§7) |
 | PM/Found9/DrinkerTactic.lean | `search9d`, meta code for the proof search with drinkers: the search of Simul.lean with ✱9·12 and a drinker as the premiss, the elementary matrix closed through `elift` and `complete` (§7) |
 | PM/Found9/SimulDrinker.lean | p. 142 for one apparent variable per letter with drinkers, given a variable of every type: all 70 combinations under the definitions as printed with any rule (A, and C without ✱8·13; `PrintedDrinker.t1_2` …) and in ✱9+ (L; `WithSwitchDrinker.t1_2` …) (§7) |
@@ -70,7 +73,7 @@ Names: `PM.F9.f9_21` is ✱9·21 by ✱9's method; `PM.q9_21` (PM/Star10.lean) i
   variables. "In what follows the single letters p and q will represent *elementary* propositions, and so
   will "φx," "ψx," etc." **[DOC] p. 134**
 - **✱9 propositions** (`PF V`): `el e`, `all φ` ((x) . φx), `ex φ` ((∃x) . φx), with `φ : V τ → PF V` a
-  Lean function as in PM/Quant.lean. Both quantifiers are primitive. **[DOC] p. 135**
+  Lean function as in PM/Quant.lean. Both quantifiers are primitive. **[DOC] pp. 132, 134**
 - **∼ and ∨ are computed**, not primitive: `PF.neg` and the disjunction move every quantifier to the
   front, by ✱9·01–✱9·08. "The true scope of an apparent variable is always the whole of the asserted
   proposition." **[DOC] p. 136** ⊃, . and ≡ are ✱1·01, ✱3·01, ✱4·01 over them: "transferred unchanged"
@@ -85,13 +88,12 @@ Names: `PM.F9.f9_21` is ✱9·21 by ✱9's method; `PM.q9_21` (PM/Star10.lean) i
   successive types, and thus reach propositions of any type." **[DOC] p. 136**
 - **Two quantifiers of the same kind.** ✱9's text prints no definition of "(x) . φx . ∨ . (y) . ψy" or
   "(∃x) . φx . ∨ . (∃y) . ψy". The Introduction does, for two universal propositions with φ, ψ
-  elementary (1910 p. 49; second edition p. 47; quoted from our transcription of a scan of the 1910
-  edition): "Similarly we can define a disjunction of two universal propositions:
-  "(x) . φx . ∨ . (y) . ψy" will be defined as meaning "(x, y) . φx ∨ ψy," i.e. "either φx is always true
-  or ψy is always true" is to mean "φx or ψy is always true."" **[DOC] Introduction, 1910 p. 49;
-  second edition p. 47** PM's proofs read both cases with the left side's quantifier first: the
-  last line of ✱9·3 reads "(x) : φx . ∨ . (y) . φy" as "(x) . φx . ∨ . (y) . φy" (✱9·03), and the last
-  line of ✱9·31 reads "(∃x) : (∃y) . φx ∨ φy" as "(∃x) . φx . ∨ . (∃y) . φy" (✱9·05·06)
+  elementary (1910 p. 49, read on the page image; second edition p. 47): "Similarly we can define a
+  disjunction of two universal propositions: "(x) . φx . ∨ . (y) . ψy" will be defined as meaning "(x, y) . φx
+  ∨ ψy," i.e. "either φx is always true or ψy is always true" is to mean "'φx or ψy' is always true."" **[DOC]
+  Introduction, 1910 p. 49; second edition p. 47** PM's proofs read both cases with the left side's quantifier
+  first: the last line of ✱9·3 reads "(x) : φx . ∨ . (y) . φy" as "(x) . φx . ∨ . (y) . φy" (✱9·03), and the
+  last line of ✱9·31 reads "(∃x) : (∃y) . φx ∨ φy" as "(∃x) . φx . ∨ . (∃y) . φy" (✱9·05·06)
   **[DOC] p. 140**. The second edition states the order as a rule for ✱8: "When the stroke occurs
   between two propositions which are both of the first order, we shall adopt the rule that the above
   definitions are to be applied first to the one on the left, treating the one on the right as if it
@@ -167,14 +169,14 @@ Names: `PM.F9.f9_21` is ✱9·21 by ✱9's method; `PM.q9_21` (PM/Star10.lean) i
   "✱8·13. If all occurrences of x are separated from all occurrences of y by a certain stroke, we can
   change the order of x and y in the prefix, i.e. we can replace "(y) : (∃x) . φx | ψy" by
   "(∃x) : (y) . φx | ψy" and vice versa. Pp" **[DOC] 2nd ed., Vol. I, Appendix A, p. 636, page image**.
-  Carried over (our transposition, R1): the stroke is the ∨ of ✱9's matrix, the prefix the quantifiers
-  ✱9's definitions put in front, x and y two adjacent quantifiers of any kinds, both directions
-  (`ExchStep`, `ExchStep.symm`), a primitive rule. The side condition is `Sep`: the proposition under
+  Carried over (the idea is Landini's, §10; the form is ours, R1): the stroke is the ∨ of ✱9's matrix, the
+  prefix the quantifiers ✱9's definitions put in front, x and y two adjacent quantifiers of any kinds, both
+  directions (`ExchStep`, `ExchStep.symm`), a primitive rule. The side condition is `Sep`: the proposition under
   the two quantifiers is a merge (`Merge`) of a part in which x alone is free and a part in which y
   alone is, in either order. Three points, registered in R1:
   - each further quantifier binds a variable of one part only. The wording of ✱8·13 does not state
-    it, nor does the sentence of Switch quoted from Landini's p. 64 (whether the rest of his paper
-    restricts A is not yet checked, §8), and without it the rule is unsound (`switch_wide_unsound`,
+    it, nor does the sentence of Switch quoted from Landini's p. 64, and the rest of his paper states no
+    condition on A's other quantifiers (§6); without it the rule is unsound (`switch_wide_unsound`,
     §6) **[MEAS]**;
   - the ∨ is the one that joins the two parts' matrices; Russell admits a stroke that is not the
     principal one (p. xxvi), which is not formalized (§7, §8);
@@ -280,8 +282,8 @@ Names: `PM.F9.f9_21` is ✱9·21 by ✱9's method; `PM.q9_21` (PM/Star10.lean) i
   ✱9·06, and line (2) is (y) : (∃z) by ✱9·02 and ✱9·07, the same proposition under all three
   definitions. The citation of ✱9·03 there is a misapplication, as Landini says, but of the citation,
   not of the step; his repair of it uses the same definitions.
-- Ledger: 28 numbered ✱9 propositions, 28 proved in C; with the four ✱10 assertions (✱10·01, ✱10·1,
-  ✱10·11, ✱10·12), 32 of 32 proved. For ✱9·31 the ledger check reads C's proof (`f9_31_russell`), L's
+- Ledger: 28 numbered ✱9 propositions, 28 proved in C; with the four ✱10 items (✱10·01, ✱10·1,
+  ✱10·11, ✱10·12), 32 of 32 proved (✱10·01 for an elementary φ, ✱10·12 for an elementary p). For ✱9·31 the ledger check reads C's proof (`f9_31_russell`), L's
   (`f9_31_switch`) and B's (`f9_31`); its row says how the readings differ. **[MEAS]**
 - Text notes:
   - ✱9·5, ✱9·51, ✱9·52 cite ✱1·6 for line (1), but the line is ✱2·38 (✱1·6 with the disjunctions in the
@@ -301,7 +303,7 @@ Names: `PM.F9.f9_21` is ✱9·21 by ✱9's method; `PM.q9_21` (PM/Star10.lean) i
   - ✱10·12 "is a mere example of "q ⊃ q"" by the definitions in ✱9 **[DOC] p. 146**: true for elementary
     p (`f9_25` is Id), under every reading. For a p with apparent variables the two sides can be the
     same proposition or differ. For p = (∃u) . χu and φ elementary both are (x) : (∃u) . χu ∨ φx,
-    under each definitions (pinned by `rfl` in Checks/PinnedStatements.lean), so that instance is Id
+    under each choice of definitions (pinned by `rfl` in Checks/PinnedStatements.lean), so that instance is Id
     as well. As printed, for p = (∃u) . χu and φx = (w) . ψ(x, w) they are (x) : (w) : (∃u) and
     (x) : (∃u) : (w) over the same matrix (`distrib_sides_ne`, PM/Found9/Base.lean). **[MEAS]**
 - ✱10's primitive propositions as ✱9 theorems:
@@ -376,7 +378,7 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
     (`thm9_toQ`), in ✱10 any two prenex forms of one expression are equivalent (`switch_q10`), and
     given `Rep` the ✱9 proposition for which the other form stands is a ✱9 theorem (`qthm_toF9`) that
     implies it (`Rep.back`).
-  - **With the prenex Switch** (R5), under each definitions of ∨, `Rep` holds, given a variable of
+  - **With the prenex Switch** (R5), under each choice of definitions for ∨, `Rep` holds, given a variable of
     every type (`rep_prenex`), so there the agreement of the two methods needs only that assumption
     (`star9_iff_star10_prenex`).
 - **Under A, C, L and B, `Rep` is not proved, and nothing here refutes it.** In every system, given a
@@ -411,10 +413,11 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
   instances in L.
   Completeness of C is proved for the expressions whose universal quantifiers come before their
   existential ones (§11), which does not give `Rep`; one step of ✱8·13 takes some expressions from
-  that class to expressions outside it (the drinker, `drinker_russell`), and beyond it completeness is
+  that class to expressions outside it (the drinker, given a variable of every type,
+  `drinker_russell`), and beyond it completeness is
   ours to prove in general, with Landini's proof, not formalized here, as prior work
   ([ROADMAP.md](ROADMAP.md)).
-- **`Rep` under each reading.** `Rep` states a different proposition under each definitions of ∨.
+- **`Rep` under each reading.** `Rep` states a different proposition under each choice of definitions for ∨.
   **[MEAS]** The proofs counted in §7 give the following totals, including the separate derivations
   of ✱1·2 `x`; the first five are those of PM/Found9/Simul.lean, the last the proofs with
   drinkers:
@@ -423,8 +426,8 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
   - 65 in C (51 without ✱8·13, the same as A's, and 14 with it);
   - 63 in L (49 without Switch, 14 with it);
   - 67 under B;
-  - all 70 with the prenex Switch, which also has `Rep` itself, given a variable of every type
-    (`rep_prenex`);
+  - all 70 with the prenex Switch, given a variable of every type, which under the same assumption
+    also has `Rep` itself (`rep_prenex`);
   - with drinkers (§7), given a variable of every type, all 70 under A, in C (without ✱8·13) and in
     L (`rep_oneVar_printed`, `rep_oneVar_plus`); under B, the 67 above.
 
@@ -443,7 +446,7 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
 - **Neither rule is a general exchange** (`exch_not_general`, `switch_not_general`). Neither C nor L
   asserts (x) : (∃y) . R(x, y) : ⊃ : (∃y) : (x) . R(x, y): it is false where R is identity on two
   individuals. **[MEAS]**
-- **The side condition needs our restriction** (`switch_wide_unsound`). Take
+- **The side condition needs a restriction** (`switch_wide_unsound`). Take
   A = (z) . R(x, z) ∨ ∼R(y, z): its ∨ has every free x on one side and every free y on the other, as
   the sentence of Switch quoted from Landini's p. 64 asks and Russell's ("all occurrences of x are
   separated from all occurrences of y by a certain stroke") admits, but the quantified z occurs on both
@@ -451,14 +454,15 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
   alone, Switch, or ✱8·13, would
   give (∃y) : (x) . A, false where R is identity on two individuals (take z the y and x the
   other). So `Sep` asks each quantifier of A to bind a variable of one side only, and does not hold for
-  this A. **[MEAS]** Our notes quote Switch as stated on p. 64; whether Landini's paper restricts A
-  elsewhere (for example in its definition of the formulas the rule applies to) is to be checked
-  against the full text (§8).
+  this A. **[MEAS]** The rest of Landini's paper states no condition on A's other quantifiers, and his own
+  use of the rule with a further quantifier after the two exchanged (p. 66, the proof of T2.1, line 5)
+  satisfies the restriction. This is about the rule as formalized here; it makes no claim about
+  Landini's rule as he uses it.
 
 ## 7. p. 142 for one apparent variable per letter (PM/Found9/Simul.lean and SimulDrinker.lean)
 
 - Each of p, q, r in ✱1·2–✱1·6 is an elementary proposition, (x) . φx or (∃x) . φx with φ elementary:
-  70 combinations besides the elementary one. Each theorem states the proposition that a reading's
+  70 combinations besides the five all-elementary ones. Each theorem states the proposition that a reading's
   definitions make of the expression of ✱1·k (`e1_2` … `e1_6`).
 - The tactic `search9` uses only what ✱9·3–✱9·521 use:
   - ✱9·13 for each leading (x);
@@ -500,7 +504,7 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
   are in [STAR9_READINGS.md](STAR9_READINGS.md).
 - **[MEAS] B, the alternative convention: 67 cases covered in `Simul.lean`** (66 found by the search
   itself, ✱1·2 `x` by ✱9·31). The three left are ✱1·6 `axa`, `axe`, `axx`. Here the order of (x) and (∃y) in
-  p ∨ q is fixed by ✱9·07 under each definitions. As an antecedent, p ∨ q becomes (∃x) : (y); with r
+  p ∨ q is fixed by ✱9·07 under each choice of definitions. As an antecedent, p ∨ q becomes (∃x) : (y); with r
   elementary the whole is "(x′) : (∃y′) : (∃x) : (y)" over the matrix, and the (∃y′) from ∼(q ⊃ r)
   comes before the later (y). In all three cases the search, which gives each (∃) a variable already
   introduced, chooses the existential witness for q before it introduces the universal variable for
@@ -527,8 +531,9 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
   `rep_oneVar_printed` (A, C) and `rep_oneVar_plus` (L). Under B the drinker step is not used: the
   convention takes out every quantifier of the negated premiss before the conclusion's first existential
   one (STAR9_READINGS.md, Notes), and the three combinations of ✱1·6 stay open there.
-- **[MEAS] With the prenex Switch (R5): 70 proved.** It takes each to the prenex form of its expression
-  with the universal quantifiers out as early as possible (`PE.readU`). There every (∃) comes after the
+- **[MEAS] With the prenex Switch (R5): 70 proved**, given a variable of every type, which only
+  `PrenexSwitch.t1_3` uses. The prenex Switch takes each to the prenex form of its expression with the
+  universal quantifiers out as early as possible (`PE.readU`). There every (∃) comes after the
   (x)s, and the search succeeds; ✱1·2 `x` is ✱9·31 with the prenex Switch.
 - The cases the searches leave under A, C and L are proved with drinkers, given a variable of every
   type (above), by modus ponens with a drinker as the premiss. Under A and in C the drinker is derived
@@ -543,7 +548,7 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
 ## 8. Open questions
 
 1. `Rep` (§6): prove it, refute it, or leave the agreement conditional, under each reading. *As it
-   stands:* with the prenex Switch, under each definitions of ∨, `Rep` is proved, given a variable of
+   stands:* with the prenex Switch, under each choice of definitions for ∨, `Rep` is proved, given a variable of
    every type (`rep_prenex`), and there the agreement needs only that assumption
    (`star9_iff_star10_prenex`). Under A, C, L and B the agreement (`star9_iff_star10`) assumes both
    `Rep` for the reading and a variable of every type. Given a variable of every type, `Rep` holds
@@ -565,7 +570,8 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
    ([PM_CLAIMS.md](PM_CLAIMS.md), A10, A28, partly checked).
 3. One step of PM's proof of ✱9·31, cited as definitional, is not a definitional rewrite under the
    definitions as printed (§3; Landini 2000, §4). *As it stands:* repaired with Russell's ✱8·13, which
-   he printed for the second edition's ✱8, carried over to ✱9 by us (C, R1); Landini's ✱9+ is kept as
+   he printed for the second edition's ✱8, carried over to ✱9 in a form of our own (C, R1; the idea is
+   Landini's, §10); Landini's ✱9+ is kept as
    a checked variant (L, R3). A is kept and its results are reported beside the others; B is kept as
    a cross-check (R4) ([STAR9_READINGS.md](STAR9_READINGS.md)).
 4. ✱8·13 and Switch as formalized (§4): their connective is the one that joins the two parts.
@@ -573,8 +579,7 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
    Landini's p. 64 a connective deeper inside A. The cases of §7 that the searches leave in C and L are
    proved without it, with drinkers, given a variable of every type (§7). *As it
    stands:* not formalized; its derivation in ✱10 needs a normal form for formulas with one
-   occurrence of a subformula. Also to check against Landini's paper: whether it restricts A where
-   our formalization must (`switch_wide_unsound`).
+   occurrence of a subformula.
 5. Two quantifiers of the same kind (§3): A, C and B take the left side's quantifier first, as ✱8 of
    the second edition orders the elimination and the Introduction defines it (1910 p. 49; second
    edition p. 47; R2); L has ✱9·yy and ✱9·zz (R3).
@@ -604,10 +609,10 @@ variable (`hV`) and `Rep S R`. **[MEAS]** No axioms.
    proved for the expressions whose universal quantifiers come before their existential ones, without
    ✱8·13. Some expressions with an existential quantifier before a universal one are theorems of C by
    that theorem and one step of ✱8·13: the drinker, (∃x) : (y) . Px ⊃ Py, P a predicate letter, x and
-   y individuals (`drinker_russell`, §11). Under A, without ✱8·13, the drinker is a theorem too,
-   given an individual variable, by another route (`drinker_printed`, §11), and so is the drinker with
-   any list of intervening quantifiers whose bound variables do not occur in the matrix, for every
-   elementary function, given a variable of every type (`drinker9_printed`, §7). For the expressions
+   y individuals, given a variable of every type (`drinker_russell`, §11). Under A, without ✱8·13, the
+   drinker is a theorem given only an individual variable, by another route (`drinker_printed`, §11), and so
+   is the drinker with any list of intervening quantifiers whose bound variables do not occur in the matrix,
+   for every elementary function, given a variable of every type (`drinker9_printed`, §7). For the expressions
    with an existential quantifier before a universal one, completeness of C is open in general, with
    Landini's completeness proof for ✱9+ (§10) as prior work.
 
@@ -669,11 +674,25 @@ photographic reprint of the 1925 text; documented there, not checked by us again
   variable are all on one side of a certain stroke, while those of the other are all on the other side
   of it."
 - Reading C carries ✱8·13 over to ✱9 (§4, R1). Russell printed it for the system that replaces ✱9;
-  we do not claim that ✱9 intended it, and the carry-over is our transposition. ✱8 itself
-  (the stroke, its definitions and its other primitive propositions) is not formalized.
+  we do not claim that ✱9 intended it. In *Russell's Hidden Substitutional Theory*
+  (Oxford University Press, 1998) Landini adds the rule Switch to ✱9 as "absent and needed" (p. 282), and
+  notes that "Such a rule does occur in Appendix A of the 1925 second edition" (p. 220, n. 18). In 2005 he
+  names ✱8·13: "A rule akin to ✱8.13 for switching quantifiers needs to be added to ✱9 to complete the system"
+  (G. Landini, "Quantification Theory in ✱8 of *Principia Mathematica* and the Empty Domain", *History and
+  Philosophy of Logic* 26(1) (2005), 47–59, p. 54, doi:10.1080/0144534042000271148). His encyclopedia entry,
+  "Bertrand Russell: Logic" (*Internet Encyclopedia of Philosophy*, <https://iep.utm.edu/russ-log/>, §§2–3),
+  sets out ✱9 with "the rule Switch from section ✱8" added, and says of ✱8·13: "We have borrowed it on behalf
+  of Principia Mathematica's system ✱9 since it is clearly intended there". What is ours is the statement of
+  the rule in reading C, in which the separating connective is the ∨ that joins the matrices of the two parts
+  and each further quantifier binds a variable of one part only (§4), and what is proved about it in Lean. A
+  connective of ✱9 in place of the stroke, and variables with type indices, are already in Landini's 1998
+  statement of Switch for ✱9 (p. 282). That the two quantifiers may be of any kinds is our reading of "we can
+  change the order of x and y in the prefix" and of the sentence of p. xxv quoted above; the one case that
+  ✱8·13 writes out is a (y) and an (∃x). ✱8 itself (the stroke, its
+  definitions and its other primitive propositions) is not formalized.
 
 **Landini (2000).** G. Landini, "Quantification Theory in ✱9 of *Principia Mathematica*", *History and
-Philosophy of Logic* 21(1) (2000), 57–77, doi:10.1080/01445340050044646. Read in full (2026-10-12);
+Philosophy of Logic* 21(1) (2000), 57–77, doi:10.1080/01445340050044646. Read in full;
 short quotations only. Landini cites PM by the pages of the second edition (Cambridge, 1962). **[DOC]**
 
 - **The flaw is his.** §4, "The flaw of Principia's ✱9" (pp. 63–64): "Unique among all the
@@ -685,8 +704,9 @@ short quotations only. Landini cites PM by the pages of the second edition (Camb
   of ✱9.yy in their introduction to the first edition" (p. 47, his page, which is the second
   edition's; 1910 p. 49), that "Without ✱9.yy and ✱9.zz, however, definitions dfs(P)p would be
   ambiguous", and that Russell "misconstrued definitions dfs(P)p and applied them to cases where p
-  contains quantifiers". He does not say that ✱9 intended Switch. Reading L is his ✱9+, formalized
-  with the points of §4 (R3).
+  contains quantifiers". In this article he does not say that ✱9 intended Switch; in his encyclopedia entry
+  (above) he says of ✱8·13, which he borrows for ✱9, that "it is clearly intended there". Reading L is his
+  ✱9+, formalized with the points of §4 (R3).
 - **Completeness.** §5 (pp. 64–75) proves ✱9+ semantically complete for predicate logic without
   identity, through a Russellian prenex normal form, with derived rules (among them dr(S*), the
   converse of Switch, from Switch, his T1 and MP2) and theorem schemata T1–T12. Section 11 proves the
@@ -701,15 +721,15 @@ short quotations only. Landini cites PM by the pages of the second edition (Camb
   lines of the Lean proofs that cite a definition, counted by the kind of proof (27 in PM's printed
   demonstrations, 20 in our reconstructions of hints, 1 in ✱10·01), the definitional part checks
   under the definitions as printed on 47, on 4 after the rule ✱9·1 or ✱9·13 cited with it; the one
-  where it does not is PM's line (4) of ✱9·31, `f9_31_step`); ✱8·13 carried over to ✱9 and
-  ✱9+ both formalized, each rule derived in ✱10 and shown sound, and each derivable in the other's
+  where it does not is PM's line (4) of ✱9·31, `f9_31_step`); formalizations of ✱9 with
+  ✱8·13 carried over and of ✱9+, each rule derived in ✱10 and shown sound, and each derivable in the other's
   system; the measured use of each rule (one step of PM's proofs in both; ✱10·1 for every function in L
   only; 14 of the 70 combinations of p. 142 in each, by the searches of §7, and in L the 7 that its
   search leaves, with drinkers); the coverage of p. 142 for one apparent variable per letter under
   each reading, all 70 under A, in C without ✱8·13 and in L with drinkers, given a variable of every
   type (§7); and the finding that the side condition, as worded in ✱8·13 and in
   the sentence of Switch quoted from Landini's p. 64, needs a restriction on the quantifiers of A to be
-  sound (`switch_wide_unsound`); whether the rest of his paper restricts A is not yet checked (§8).
+  sound as formalized here (`switch_wide_unsound`, §6).
 - G. Landini, "Will the real *Principia Mathematica* please stand up? Reflections on the formal logic
   of the *Principia*", in R. Monk and A. Palmer (eds.), *Bertrand Russell and the Origins of Analytical
   Philosophy* (Thoemmes, 1996), pp. 314–315, is reported to add the same definitions and Switch. Not

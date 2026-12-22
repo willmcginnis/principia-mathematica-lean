@@ -18,7 +18,7 @@ import PM.Found9.Base
   every reading `R`, and takes each definitional step by `by_defs`, which checks it under the
   definitions as printed (A, and C, which has the same), those of ✱9+ (L) and the alternative
   convention (B). So ✱9·2–✱9·521 except ✱9·31 are derived along PM's Dem. lines or our reconstructions
-  of its hints under all four, and ✱10·01, ✱10·1, ✱10·11, ✱10·12 (elementary p) by ✱9's method. ✱9·31: lines
+  of its hints under all four, and ✱10·01 (elementary φ), ✱10·1, ✱10·11, ✱10·12 (elementary p) by ✱9's method. ✱9·31: lines
   (1)–(3) and the last step for every reading (`f9_31_dem`, `f9_31_last`); the step (3)–(4) is not a
   definitional rewrite under the definitions as printed (`f9_31_step`) or those of ✱9+
   (`f9_31_step_plus`); in C it is taken by ✱8·13 (`f9_31_russell`), in L by Switch (`f9_31_switch`);

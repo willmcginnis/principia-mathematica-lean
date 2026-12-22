@@ -19,6 +19,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # for `common`, however the tests are run
 from common import ROOT
@@ -131,6 +132,46 @@ class BuildFirst(unittest.TestCase):
         self.assertEqual(len(calls), 1)
         self.assertIsInstance(e, SystemExit)
         self.assertIn("lake build failed", str(e.code))
+
+
+class Crash(unittest.TestCase):
+    """`--full` recompiles a theorem without a hypothesis and expects Lean to refuse it. A Lean that is killed,
+    or stops without saying where an error is, has refused nothing, and must fail the run. The meta-program's
+    records and Lean's answer are replaced, so no Lean runs."""
+
+    def run_full(self, answer):
+        slip = {"part": "mut", "decl": "PM.Thm.perm", "op": "substOcc q p", "i": 1, "taut": False, "survives": False,
+                "src": "(PM.F.imp (PM.F.or p q) (PM.F.or p p))"}
+        recs = [{"part": "hypSummary", "theorems": 1, "hypotheses": 1, "byKind": [], "plantedFlagged": [],
+                 "plantedExpected": 0, "generated": []}, slip, {**record("h1"), "part": "hypAll"}]
+        with tempfile.TemporaryDirectory() as d, \
+                mock.patch.object(mutate, "ROOT", pathlib.Path(d)), \
+                mock.patch.object(mutate, "WORK", pathlib.Path(d) / "work"), \
+                mock.patch.object(mutate, "build", lambda: None), \
+                mock.patch.object(mutate, "run_meta", lambda *a, **kw: recs), \
+                mock.patch.object(mutate, "audit_report", lambda recs: None), \
+                mock.patch.object(mutate, "run_reelab", lambda *a: []), \
+                mock.patch.object(mutate, "module_lines", lambda module: SOURCE.split("\n")), \
+                mock.patch.object(mutate, "lean", lambda path, env=None: answer), \
+                mock.patch.object(sys, "argv", ["mutate.py", "--full", "--jobs", "1"]), \
+                contextlib.redirect_stdout(io.StringIO()) as out:
+            try:
+                mutate.main()
+            except SystemExit as e:
+                return e.code, out.getvalue()
+        return 0, out.getvalue()
+
+    def test_an_error_in_the_theorem_passes(self):
+        code, out = self.run_full((1, {5}, "x.lean:5:6: error: type mismatch"))
+        self.assertEqual(code, 0, out)
+        self.assertIn("statement mutation: no unexpected finding", out)
+
+    def test_a_crash_fails(self):
+        for rc, errs in ((-9, set()), (137, set()), (1, set()), (-9, {5}), (0, {5})):
+            with self.subTest(rc=rc, errs=errs):
+                code, out = self.run_full((rc, errs, ""))
+                self.assertEqual(code, 1, out)
+                self.assertIn(f"no verdict: Lean ended with exit code {rc}", out)
 
 
 class Wiring(unittest.TestCase):

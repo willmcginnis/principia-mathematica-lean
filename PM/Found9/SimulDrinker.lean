@@ -3,7 +3,7 @@ import PM.Found9.DrinkerTactic
 /-!
   PM's claim on p. 142, for one apparent variable in each letter: each of p, q, r in ✱1·2–✱1·6
   elementary, (x) . φx or (∃x) . φx with φ elementary (`OneVar`, PM/Found9/Simul.lean), 70
-  combinations besides the elementary one. Here all 70 are proved, given a variable of every type:
+  combinations besides the five all-elementary ones. Here all 70 are proved, given a variable of every type:
   - under the definitions as printed with any rule of the reading (`PrintedDrinker.t1_2` …
     `PrintedDrinker.t1_6`): in A, including the 19 combinations that the search of Simul.lean
     (`search9`) leaves open there, and in C without ✱8·13, including the 5 that the search with ✱8·13

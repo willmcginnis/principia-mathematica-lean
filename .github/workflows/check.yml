@@ -28,7 +28,7 @@ jobs:
             | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
-      # actions/cache is pinned to a commit: that of its tag v4.3.0, where its tag v4 pointed on 2026-11-29
+      # actions/cache is pinned to a commit: that of its tag v4.3.0, where its tag v4 pointed when it was pinned
       # (read with git ls-remote from github.com/actions/cache)
       - name: Cache the toolchain and .lake
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
@@ -56,7 +56,8 @@ jobs:
         run: bash scripts/pm_mm/fetch_verifiers.sh "$HOME/.cache/pm-mm-verifiers"
 
       # The external checkers (scripts/external_checkers.py) build two kernels and re-check an export of
-      # about 770 MB; they run in scripts/release_check.sh before every release, not here yet.
+      # about 770 MB; they run on our own machines, with scripts/release_check.sh (from release 5.0.0 on,
+      # before a release is pushed) or a full tests/run_all.sh, not here yet.
       - name: Run all checks
         env:
           SKIP_EXTERNAL: "1"

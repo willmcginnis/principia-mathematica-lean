@@ -4,7 +4,7 @@
     python3 scripts/mutation/mutate.py --quick   the export-path tier, well under a minute
     python3 scripts/mutation/mutate.py --full    everything; with ✱25, 11 min 43 s with 8 jobs and
                                                  about 1.94 GiB of memory per process (measured
-                                                 2026-10-15 on the code of 608ba9d; docs/
+                                                 on the code of 608ba9d; docs/
                                                  STATEMENT_MUTATION.md, "Measured code")
     python3 scripts/mutation/mutate.py --compare-methods   Part 2 compared both ways (see below)
 
@@ -252,8 +252,11 @@ def run_hyps(hyps, jobs):
     with cf.ThreadPoolExecutor(jobs) as ex:
         for (h, why, path), (rc, errs, out) in zip(work, ex.map(lambda w: lean(w[2]), work)):
             before = any(n < h["line"] - 1 for n in errs)
-            results.append({**h, "why": why, "compiles": rc == 0 and not errs,
-                            "harness": before, "file": str(path.relative_to(ROOT))})
+            # Lean exits 1 and says where the error is, or exits 0; any other end (a signal, no memory
+            # left) says nothing about the hypothesis
+            verdict = rc == 1 if errs else rc == 0
+            results.append({**h, "why": why, "compiles": rc == 0 and not errs, "harness": before,
+                            "crashed": None if verdict else rc, "file": str(path.relative_to(ROOT))})
     return results
 
 
@@ -454,6 +457,8 @@ def main():
         for why, n in Counter(r["skipped"] for r in skipped).items():
             print(f"  not editable: {n} ({why})")
         problems += [f"harness: error before {r['decl']} in {r['file']}" for r in harness]
+        problems += [f"no verdict: Lean ended with exit code {r['crashed']} on {r['file']}" for r in ran
+                     if r["crashed"] is not None]
         known = {e["id"] for e in expected["droppableHypotheses"]}
         for r in comp:
             key = f"{r['decl']}:{r['binder']}"

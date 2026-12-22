@@ -99,7 +99,13 @@ with a prefix. If necessary, we apply ✱8·13 to change the order of the variab
 
 **What we read it as** (reading C, `Reading.russell`, the default): ✱9·01–✱9·08 as printed, R2 for two
 quantifiers of the same kind, and ✱8·13 carried over to ✱9 as a primitive rule (`Thm9.exch`, admitted
-when `R.rule = .exch`). The carry-over is our transposition, not the authors' text **[EST]**:
+when `R.rule = .exch`). The idea of adding such a rule to ✱9 is Landini's: in his book *Russell's Hidden
+Substitutional Theory* (1998) he adds such a rule, Switch, to ✱9 (p. 282) and notes that such a rule occurs
+in Appendix A of the second edition (p. 220, n. 18); in 2005 he says that "A rule akin to ✱8.13 for
+switching quantifiers needs to be added to ✱9 to complete the system" (*History and Philosophy of Logic*
+26, p. 54), and his encyclopedia entry borrows ✱8·13 for ✱9
+([STAR9_FOUNDATION.md](STAR9_FOUNDATION.md) §10). The form of the carry-over is our transposition, not the
+authors' text **[EST]**:
 - **The stroke** becomes the connective of ✱9's matrix: ✱9's matrix is an elementary proposition built
   with ∼ and ∨ (p. 134), where ✱8's is built with the stroke. "All occurrences of x are separated from
   all occurrences of y by a certain stroke" becomes: the matrix is a ∨ with every occurrence of x on one
@@ -118,7 +124,8 @@ when `R.rule = .exch`). The carry-over is our transposition, not the authors' te
 Two points of reading, each marked:
 - **A restriction, needed for soundness.** Each quantifier after x and y binds a variable of one side
   only. The wording of ✱8·13 does not state it, nor does the sentence of Switch quoted from Landini's
-  p. 64; whether the rest of his paper restricts A is not yet checked (STAR9_FOUNDATION.md §6, §8).
+  p. 64, and the rest of his paper states no condition on A's other quantifiers (his own use on p. 66
+  satisfies the restriction; STAR9_FOUNDATION.md §6).
   Read without it, take A = (z) . R(x, z) ∨ ∼R(y, z): the ∨ has every x on one side and every y on
   the other, (x) : (∃y) . A is a theorem (y the x, ✱2·11), and exchanging (x) and (∃y) gives
   (∃y) : (x) . A, which is false where R is identity on two individuals **[MEAS]**
@@ -136,15 +143,15 @@ context, the prefix. ✱8·13 adds the converse direction and the exchange of tw
 same kind, as primitive. So it is a new constructor of `Thm9` beside `switch`, sharing `Sep`; Switch
 stays as L's rule.
 
-**Why this repair.** It is Russell's own rule, as he stated it: he printed ✱8·13 for the second
-edition's ✱8, the chapter that replaces ✱9 (Appendix A); carrying it over to ✱9 is our transposition
-(above). It leaves the printed definitions ✱9·01–✱9·08 alone; the printed ✱9·07 and ✱9·08
-consistently put the universal quantifier first, a deliberate pattern rather than a slip. Landini
-noted the connection (2000, §6, pp. 75–76, quoting ✱8·13: "This suggests that Russell himself had
-noticed the flaw of the original ✱9"); we have now read ✱8·13 in the second edition itself. Landini's
-✱9+ is attractive because it comes with a completeness proof, but this project proves such guarantees
-itself, so his repair is kept as a checked variant (R3), not preferred for it. Maintainer's ruling,
-2026-10-12.
+**Why this repair.** Russell printed ✱8·13 for the second edition's ✱8, the chapter that replaces ✱9
+(Appendix A), and Landini proposed carrying such a rule over to ✱9. Reading C does so in the form given
+above, which is ours, with its restriction and its narrowing. It leaves the printed definitions
+✱9·01–✱9·08 alone; the printed ✱9·07 and ✱9·08 consistently put the universal quantifier first, a
+deliberate pattern rather than a slip. Landini noted the connection (2000, §6, pp. 75–76, quoting ✱8·13:
+"This suggests that Russell himself had noticed the flaw of the original ✱9"); we have now read ✱8·13 in
+the second edition itself. Landini's ✱9+ is attractive because it comes with a completeness proof, but
+this project proves such guarantees itself, so his repair is kept as a checked variant (R3), not
+preferred for it. Maintainer's ruling.
 
 **Status.** Working reading and default. **[MEAS]**:
 - ✱8·13 is derivable by ✱10's method (`exchStep_q10`, PM/Found9/ToStar10.lean): before and after a
@@ -164,9 +171,9 @@ itself, so his repair is kept as a checked variant (R3), not preferred for it. M
   variables (`complete_AE_russell`, PM/Found9/Completeness.lean;
   [STAR9_FOUNDATION.md](STAR9_FOUNDATION.md) §11). The proof does not use ✱8·13, so the same holds
   under A. With one step of ✱8·13, C also proves some expressions with an existential quantifier
-  before a universal one, the drinker (∃x) : (y) . Px ⊃ Py among them (`drinker_russell`); under A,
-  without ✱8·13, the drinker is a theorem too, given an individual variable, by another route
-  (`drinker_printed`), and so is the drinker with any list of intervening quantifiers whose bound
+  before a universal one, the drinker (∃x) : (y) . Px ⊃ Py among them, given a variable of every type
+  (`drinker_russell`); under A, without ✱8·13, the drinker is a theorem given only an individual variable, by
+  another route (`drinker_printed`), and so is the drinker with any list of intervening quantifiers whose bound
   variables do not occur in the matrix, for every elementary function, given a variable of every type
   (`drinker9_printed`, PM/Found9/Drinker.lean). For those expressions completeness of C is open in
   general, with Landini's completeness proof for ✱9+ (2000, §5) as prior work ([ROADMAP.md](ROADMAP.md)).
@@ -174,8 +181,8 @@ itself, so his repair is kept as a checked variant (R3), not preferred for it. M
 **What depends on it** (reading C). **[MEAS]**, from [STAR9_READINGS.md](STAR9_READINGS.md), "Where the
 exchange rule is used":
 - one step of PM's own proofs: ✱9·31 (3)–(4) (`f9_31_russell`), an exchange of (y) and (∃z); the other
-  27 numbered propositions and the four ✱10 assertions are derived without it, the same propositions as
-  under A (C has A's definitions), and ✱9·31 itself is derived without it by another route
+  27 numbered propositions and the four ✱10 items are derived without it (✱10·01 for an elementary φ,
+  ✱10·1, ✱10·11, and ✱10·12 for an elementary p), the same propositions as under A (C has A's definitions), and ✱9·31 itself is derived without it by another route
   (`f9_31_printed_any`), so the rule is needed to follow PM's demonstration of ✱9·31, not to derive it;
 - p. 142 for one apparent variable per letter: 14 (1 to 2 steps each: 15 exchanges of (x)(∃y), 3 of
   (∃x)(∃y)) of the 65 combinations covered in C in PM/Found9/Simul.lean, counting its search and the
@@ -249,10 +256,11 @@ outermost quantifier of each side), and the rule
 It goes one way. It is formalized as `Thm9.switch` (PM/Found9/System.lean), admitted exactly when the
 definitions are ✱9+'s (`R.defs = .plus`). A formula of ✱9 has its quantifiers in front, so an
 occurrence of (x)(∃y)A in one is a tail of it and B is the quantifiers before it (`SwitchStep`); the
-side condition is `Sep`, with the restriction and the narrowing of R1 (Landini's own use of the rule,
-in ✱9·31, satisfies the restriction; whether the paper restricts A elsewhere is to be checked against
-the full text, STAR9_FOUNDATION.md §8), and for variables of all types. "Without ✱9.yy and ✱9.zz,
-however, definitions dfs(P)p would be ambiguous" (Landini, p. 64).
+side condition is `Sep`, with the restriction and the narrowing of R1 (the rest of his
+paper states no condition on A's other quantifiers; his own uses of the rule in ✱9·31 and, with a further
+quantifier after the two exchanged, on p. 66, the proof of T2.1, line 5, satisfy the restriction), and for
+variables of all types. "Without ✱9.yy and ✱9.zz, however, definitions dfs(P)p would be ambiguous" (Landini,
+p. 64).
 
 **Why it is kept, and why it is not the default.** It is a published repair, credited to Landini, who
 also found the flaw (§4), and it comes with his proof that ✱9+ is complete for first-order logic
@@ -310,7 +318,8 @@ convention. It is kept as a cross-check:
   lines among them);
 - where B and C agree, neither repair changes anything beyond ✱9·31: both derive the 28 numbered
   propositions along PM's lines (its Dem. lines for 12 of the 28, our reconstructions of its hints for
-  16) and the four ✱10 assertions by ✱9's method **[MEAS]**.
+  16) and the four ✱10 items by ✱9's method (✱10·01 for an elementary φ, ✱10·1, ✱10·11, and ✱10·12 for an
+  elementary p, as in R1) **[MEAS]**.
 
 **What it gives** (B only). **[MEAS]**: ✱9·31 by definitions (`f9_31`); p. 142, 67 of 70
 (`Convention.t1_2` …; the three left are not proved with drinkers either, [STAR9_READINGS.md](STAR9_READINGS.md),
@@ -347,9 +356,9 @@ A, in C and in L, given a variable of every type (`rep_oneVar_printed`, `rep_one
 **Why kept.** For comparison: it is derivable in ✱10 (`switch_q10`) and sound, and with it every theorem
 of B is a theorem of the definitions as printed (`Thm9.convention_toSwitch`), `Rep` for B gives `Rep`
 there without a variable of every type (`Rep.toSwitch`), ✱10·12 holds for every p without `Rep` (`distrib_switch`), and p. 142 has all 70
-combinations, given a variable of every type (`PrenexSwitch.t1_2` …; with drinkers, so do A, C and L
-without it); with it, under each definitions of ∨, `Rep` holds for every
-proposition, given a variable of every type (`rep_prenex`), so the agreement with ✱10 needs only that
+combinations, given a variable of every type (`PrenexSwitch.t1_2` …; under the same assumption A, C and L
+have them too, with drinkers and without the prenex Switch); with it, under each choice of definitions for ∨, `Rep` holds
+for every proposition, given a variable of every type (`rep_prenex`), so the agreement with ✱10 needs only that
 assumption (`star9_iff_star10_prenex`) **[MEAS]**. It is not the working repair: it is our construction,
 broader than the authors' rule or Landini's.
 
@@ -359,6 +368,13 @@ broader than the authors' rule or Landini's.
 
 - **[DOC], read.** Landini (2000), above: the flaw (§4), ✱9+ (p. 64), completeness of ✱9+ for
   first-order logic without identity (§5), and ✱8 of the second edition (§6). Short quotations only.
+- **[DOC], read at these two pages.** Landini, *Russell's Hidden Substitutional Theory* (Oxford University
+  Press, 1998), p. 282, where Switch is added to ✱9, and p. 220, n. 18, on Appendix A of the second edition
+  (R1).
+- **[DOC], read.** Landini, "Quantification Theory in ✱8 of *Principia Mathematica* and the Empty Domain",
+  *History and Philosophy of Logic* 26(1) (2005), 47–59, doi:10.1080/0144534042000271148, p. 54, and his
+  encyclopedia entry "Bertrand Russell: Logic", *Internet Encyclopedia of Philosophy*,
+  <https://iep.utm.edu/russ-log/>, §§2–3: a rule akin to ✱8·13 is to be added to ✱9 (R1).
 - **[DOC], read.** ✱8 of the second edition (1925), Vol. I, Appendix A, pp. 635–637, and the
   Introduction to the Second Edition, pp. xxv–xxvi, in the 1963 impression described above: ✱8·13 and
   the order of elimination from the page images, the Introduction from the text layer.

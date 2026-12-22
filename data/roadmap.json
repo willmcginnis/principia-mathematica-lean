@@ -1,14 +1,13 @@
 {
   "meta": {
     "title": "Roadmap: Principia Mathematica in Lean 4",
-    "as_of": "2026-10-14",
     "status_source": "Statuses are read from the repository at the commit that contains this file: docs/PROGRESS.md (whose tables name the commit they measure), docs/PM_CLAIMS.md, docs/STAR9_FOUNDATION.md and data/star9f_ledger.json; counts in the notes are cited with {...} and filled in from those files by scripts/roadmap_chart.py. 'in progress' means some of the task's work is in the repository or under way in the companion text audit.",
     "structure": "Three groups, each split into subgroups, each split into leaves (tasks). A leaf is a chapter-sized or stage-sized task. A fourth group, with two milestones, is planned on another repository's board: tracked_elsewhere.",
     "deps": "hard_deps: leaves whose results this leaf's deliverable needs; these edges are the gates. soft_deps: leaves that help (shared infrastructure, comparisons, experience) but are not needed. Dependencies are on particular leaves, not on whole volumes or phases.",
-    "order": "'by dependency': the task is placed as early as its hard dependencies allow. 'by choice': it is placed later than they require, after the tasks in placed_after, by the maintainer's order of priorities; order_reason says why. The order is a plan, not a contract: a task that moved records where it was and why in 'moved'.",
-    "prior_work": "The first step of every task is a search for prior work, with several independent search tools whose findings are compared. Each entry has an evidence level: 'measured' (its source was inspected at a pinned commit, given in 'source' as repository, commit and file, with lines where useful; the repositories and their commits are listed once in 'sources'; nothing was built unless said), 'documented' (a paper or README says so; 'cite' gives the place where one is recorded), 'unverified' (reported, not checked), or 'from memory' (listed before the search reached this task). 'effect' says what the search found it good for: reuse (licensed code or data to import or depend on), ideas (read it, write our own), check against (an independent result to compare with), nothing found, or not yet searched. 'Not found' means not found by the searches so far, not that nothing exists. Code is never copied from unlicensed sources.",
+    "order": "'by dependency': the task is placed as early as its hard dependencies allow. 'by choice': it is placed later than they require, after the tasks in placed_after, by the maintainer's order of priorities; order_reason says why. The order is a plan and can change.",
+    "prior_work": "Prior work is searched for task by task, with several independent search tools whose findings are compared. Each entry has an evidence level: 'measured' (its source was inspected at a pinned commit, given in 'source' as repository, commit and file, with lines where useful; the repositories and their commits are listed once in 'sources'; nothing was built unless said), 'documented' (a paper or README says so; 'cite' gives the place where one is recorded), 'unverified' (reported, not checked), or 'from memory' (listed before the search reached this task). 'effect' says what the search found it good for: reuse (licensed code or data to import or depend on), ideas (read it, write our own), check against (an independent result to compare with), nothing found, or not yet searched. 'Not found' means not found by the searches so far, not that nothing exists. Code is never copied from unlicensed sources.",
     "sizes": "S: days to a few weeks; M: weeks to a few months; L: several months or more.",
-    "readme_intro": "The work here is split into three groups that run side by side. Each group is split into subgroups, and each subgroup into chapter-sized or stage-sized tasks. Every task starts with a search for prior work. The full plan, with every task and its status, the reason each task waits (a dependency or a choice), the prior work found for it and the tasks that moved, is in [docs/ROADMAP.md](docs/ROADMAP.md), with the [dependency view](docs/ROADMAP.md#dependency-view).",
+    "readme_intro": "The work here is split into three groups that run side by side. Each group is split into subgroups, and each subgroup into chapter-sized or stage-sized tasks. Each task lists the prior work found for it, or says that it has not yet been searched. The full plan, with every task and its status, and the reason each task waits (a dependency or a choice), is in [docs/ROADMAP.md](docs/ROADMAP.md), with the [dependency view](docs/ROADMAP.md#dependency-view).",
     "claims": "claims: the rows of docs/PM_CLAIMS.md a task checks, by row id. Every row belongs to exactly one task; a task with claims is done exactly when every claim it covers is checked (status 'checked', possibly qualified after a comma, with no open part after a semicolon). scripts/roadmap_chart.py refuses data that breaks either rule."
   },
   "milestones": [
@@ -1502,7 +1501,7 @@
                 "effect": [
                   "check against"
                 ],
-                "note": "Done many times elsewhere; docs/FORMALIZATION_COMPARISON.md marks two projects as fitting within PM for ✱1–✱5, this one and l-pommeret/Principia-Mathematica.",
+                "note": "Done many times elsewhere; docs/FORMALIZATION_COMPARISON.md marks two projects as fitting within PM for ✱1–✱5, this one and l-pommeret/Principia-Mathematica, and one as fitting partly, PrincipiaMathematica_Agda, which uses the ✱1 rules over the Sheffer stroke.",
                 "known": [
                   {
                     "work": "Metamath set.mm: 230 theorems labelled `pm1.`–`pm5.` and 280 with a PM number in all (labels matching `pm[0-9]+\\.`, `$p` statements only, comments excluded, counted by scripts/count_setmm.py), CC0",
@@ -1545,10 +1544,12 @@
               "name": "✱9–✱14: apparent variables, types, identity, descriptions",
               "short": "✱9–✱14",
               "size": "M",
-              "size_reason": "199 assertions, {progress:✱9–✱14} proved by ✱10's method; what is left is ✱9's own method.",
+              "size_reason": "199 assertions, {progress:✱9–✱14} proved by ✱10's method; of the rest, those of ✱9 are proved by ✱9's own method.",
               "status": "in progress",
-              "status_note": "By ✱10's method: ✱10 {progress:✱10}, ✱11 {progress:✱11}, ✱13 {progress:✱13}, ✱14 {progress:✱14}, ✱9 {progress:✱9}. ✱14·3 is proved as a schema; a type of propositions is revisited if Vols II–III or the 1925 pass need propositions as variables (TYPES_DESIGN.md, Q8). ✱9 by its own method is the next three tasks.",
-              "hard_deps": [],
+              "status_note": "By ✱10's method: ✱10 {progress:✱10}, ✱11 {progress:✱11}, ✱13 {progress:✱13}, ✱14 {progress:✱14}, ✱9 {progress:✱9}. ✱14·3 is proved as a schema; a type of propositions is revisited if Vols II–III or the 1925 pass need propositions as variables (TYPES_DESIGN.md, Q8). By ✱9's own method all 28 of its numbered propositions are proved (next task); the next three tasks, about that method, are still in progress. ✱20–✱25 use only the part by ✱10's method.",
+              "hard_deps": [
+                "v1-1-5"
+              ],
               "soft_deps": [
                 "v1-9eq"
               ],
@@ -1604,7 +1605,7 @@
               "size": "M",
               "size_reason": "A second set of primitive propositions, ✱9's development and an equivalence theorem.",
               "status": "in progress",
-              "status_note": "Built (PM/Found9, docs/STAR9_FOUNDATION.md), under four readings (docs/REPAIRS.md, docs/STAR9_READINGS.md): {star9f} numbered ✱9 propositions proved by ✱9's own method, along PM's lines (its Dem. lines for 12, our reconstructions of its hints for 16), in the working reading C (the definitions as printed with Russell's ✱8·13 carried over to ✱9), and in Landini's ✱9+ (L) and the cross-check B; 27 under the definitions as printed (A, with R2's order for two quantifiers of the same kind, which ✱9 leaves undefined), where ✱9·31 is derived by another route, without an exchange rule. `star9_iff_star10` makes the agreement conditional on Rep (✱1·2–✱1·6 for every ✱9 proposition) and on a variable of every type (PM_CLAIMS A29: {claims:A29}); with the prenex Switch, under each definitions of ∨, given a variable of every type, Rep is proved (`rep_prenex`), so for those readings the agreement needs only that assumption (`star9_iff_star10_prenex`); under A, C, L and B Rep is not proved.",
+              "status_note": "Built (PM/Found9, docs/STAR9_FOUNDATION.md), under four readings (docs/REPAIRS.md, docs/STAR9_READINGS.md): {star9f} numbered ✱9 propositions proved by ✱9's own method, along PM's lines (its Dem. lines for 12, our reconstructions of its hints for 16), in the working reading C (the definitions as printed with Russell's ✱8·13 carried over to ✱9), and in Landini's ✱9+ (L) and the cross-check B; 27 under the definitions as printed (A, with R2's order for two quantifiers of the same kind, which ✱9 leaves undefined), where ✱9·31 is derived by another route, without an exchange rule. `star9_iff_star10` makes the agreement conditional on Rep (✱1·2–✱1·6 for every ✱9 proposition) and on a variable of every type (PM_CLAIMS A29: {claims:A29}); with the prenex Switch, under each choice of definitions for ∨, given a variable of every type, Rep is proved (`rep_prenex`), so for those readings the agreement needs only that assumption (`star9_iff_star10_prenex`); under A, C, L and B Rep is not proved.",
               "hard_deps": [],
               "soft_deps": [],
               "order": "by dependency",
@@ -1650,7 +1651,7 @@
               "size": "M",
               "size_reason": "The cases of ✱1·2–✱1·6 for one apparent variable per letter that the searches leave under each reading (5 in the working reading, 19 under the definitions as printed, 7 in L, 3 under B), all but B's proved with drinkers, given a variable of every type; for B's 3 a derivation, or a proof of underivability, for example by a model of ✱9's method.",
               "status": "in progress",
-              "status_note": "By the maintainer's ruling the working reading of ✱9 is C: the definitions as printed, with two quantifiers of the same kind the left side's first (the order ✱8 states and the Introduction defines: 1910 p. 49; second edition p. 47), and Russell's own rule ✱8·13 of the second edition (1925, Vol. I, Appendix A, p. 636) carried over to ✱9 as a primitive rule, each a marked repair (docs/REPAIRS.md, R1, R2). In C ✱9·31 is derived along PM's lines, ✱8·13 taking the step (3)–(4) (`f9_31_russell`). Landini's ✱9+ is kept as a checked variant, reading L, where his rule Switch takes the same step (`f9_31_switch`; R3), and our own convention as a cross-check, reading B (R4). Under the definitions as printed alone (reading A) PM's demonstration of ✱9·31 does not go through: line (4), cited as definitional, is not a definitional rewrite (`f9_31_step`), and no other step is cited; ✱9·31 itself is derived there by another route, without an exchange rule (`f9_31_printed`), and the same route derives it in C without ✱8·13 and in L without Switch. Of the 70 one-variable cases of p. 142 (PM_CLAIMS A10, A28: {claims:A28}), 65 in C, 63 in L, 51 under A and 67 under B are covered in PM/Found9/Simul.lean, as in release 2.5.0, counting the searches and the separate derivation of ✱1·2 `x` (docs/STAR9_READINGS.md). With drinkers, given a variable of every type, all 70 are proved under A, in C without ✱8·13 and in L (PM/Found9/SimulDrinker.lean; the drinker (∃c) g (c′) . χc ⊃ χc′ with any list of intervening quantifiers whose bound variables do not occur in the matrix, PM/Found9/Drinker.lean; as Rep for such letters, `rep_oneVar_printed`, `rep_oneVar_plus`; docs/STAR9_FOUNDATION.md §7). Left: under B, 3 cases of ✱1·6, for each a derivation in ✱9's method, or a proof that there is none. Then: whether C and L prove the same expressions, and whether either derives the prenex Switch (R5); ✱8·13 with a separating stroke that is not the principal one, as Russell allows (p. xxvi; R1), is not needed for the one-variable cases in C, all proved without ✱8·13. Landini (2000) and ✱8 of the second edition are read (R1–R3; docs/STAR9_FOUNDATION.md §10). Still to read or check: whether Landini's paper restricts the formula A of Switch where our formalization must (`switch_wide_unsound`); Landini (1996), reported to give the same definitions and Switch; and the second edition's text against a 1925 printing, since the copy read is a 1963 impression, described as a photographic reprint.",
+              "status_note": "By the maintainer's ruling the working reading of ✱9 is C: the definitions as printed, with two quantifiers of the same kind the left side's first (the order ✱8 states and the Introduction defines: 1910 p. 49; second edition p. 47), and Russell's own rule ✱8·13 of the second edition (1925, Vol. I, Appendix A, p. 636) carried over to ✱9 as a primitive rule, each a marked repair (docs/REPAIRS.md, R1, R2). In C ✱9·31 is derived along PM's lines, ✱8·13 taking the step (3)–(4) (`f9_31_russell`). Landini's ✱9+ is kept as a checked variant, reading L, where his rule Switch takes the same step (`f9_31_switch`; R3), and our own convention as a cross-check, reading B (R4). Under the definitions as printed alone (reading A) PM's demonstration of ✱9·31 does not go through: line (4), cited as definitional, is not a definitional rewrite (`f9_31_step`), and no other step is cited; ✱9·31 itself is derived there by another route, without an exchange rule (`f9_31_printed`), and the same route derives it in C without ✱8·13 and in L without Switch. Of the 70 one-variable cases of p. 142 (PM_CLAIMS A28: {claims:A28}), 65 in C, 63 in L, 51 under A and 67 under B are covered in PM/Found9/Simul.lean, as in release 2.5.0, counting the searches and the separate derivation of ✱1·2 `x` (docs/STAR9_READINGS.md). With drinkers, given a variable of every type, all 70 are proved under A, in C without ✱8·13 and in L (PM/Found9/SimulDrinker.lean; the drinker (∃c) g (c′) . χc ⊃ χc′ with any list of intervening quantifiers whose bound variables do not occur in the matrix, PM/Found9/Drinker.lean; as Rep for such letters, `rep_oneVar_printed`, `rep_oneVar_plus`; docs/STAR9_FOUNDATION.md §7). Left: under B, 3 cases of ✱1·6, for each a derivation in ✱9's method, or a proof that there is none. Then: whether C and L prove the same expressions, and whether either derives the prenex Switch (R5); ✱8·13 with a separating stroke that is not the principal one, as Russell allows (p. xxvi; R1), is not needed for the one-variable cases in C, all proved without ✱8·13. Landini (2000) and ✱8 of the second edition are read (R1–R3; docs/STAR9_FOUNDATION.md §10). Landini's paper states no condition on the other quantifiers of Switch's formula A, where our formalization needs one (`switch_wide_unsound`; docs/STAR9_FOUNDATION.md §6). Still to read or check: Landini (1996), reported to give the same definitions and Switch; and the second edition's text against a 1925 printing, since the copy read is a 1963 impression, described as a photographic reprint.",
               "hard_deps": [],
               "soft_deps": [
                 "v1-9eq"
@@ -1682,6 +1683,11 @@
                         "at": "Appendix A, p. 636 (PDF page 680)"
                       }
                     ]
+                  },
+                  {
+                    "work": "Landini: the idea of adding such a rule to ✱9. In his book Russell's Hidden Substitutional Theory (1998) he adds such a rule, Switch, to ✱9 (p. 282) and notes that such a rule occurs in Appendix A of the second edition (p. 220, n. 18); in 2005 he says that \"A rule akin to ✱8.13 for switching quantifiers needs to be added to ✱9 to complete the system\", and his encyclopedia entry borrows ✱8·13 for ✱9. Reading C states the idea in a form of our own (docs/STAR9_FOUNDATION.md §10)",
+                    "evidence": "documented",
+                    "cite": "G. Landini, Russell's Hidden Substitutional Theory (Oxford University Press, 1998), p. 282 and p. 220, n. 18; 'Quantification Theory in ✱8 of Principia Mathematica and the Empty Domain', History and Philosophy of Logic 26(1) (2005), 47–59, doi:10.1080/0144534042000271148, p. 54; 'Bertrand Russell: Logic', Internet Encyclopedia of Philosophy, https://iep.utm.edu/russ-log/, §§2–3"
                   }
                 ]
               }
@@ -1693,7 +1699,7 @@
               "size": "L",
               "size_reason": "A normal-form theorem for ✱9 derivations, in the style of Herbrand's work on quantification theory, or a completeness theorem for the reading, which would give the instances that are finite expressions (for the working reading C, the completeness task).",
               "status": "in progress",
-              "status_note": "With it, the agreement of the two methods (p. 144) rests only on a variable of every type. For the variables of a structure (`QModel.den`) an individual gives a value of every type (`den_nonempty`); for an arbitrary family of variables it does not, so there that assumption stays as stated. The row names no reading, and Rep is a different statement under each. What is proved is an equivalence, not a normal-form proof: by an induction that replaces one letter at a time, and conversely through ✱10's method, in every system, given a variable of every type, Rep holds under a reading exactly when the prenex Switch is admissible in it, a proof of one prenex form of an expression giving a proof of any other (`rep_iff_prenexAdm`, PM/Found9/RepPrenex.lean; docs/STAR9_FOUNDATION.md §6). Where the prenex Switch is a rule (docs/REPAIRS.md, R5), under each definitions of ∨, Rep itself is proved for every ✱9 proposition, given that assumption (`rep_prenex`), and there the agreement needs only that assumption (`star9_iff_star10_prenex`). Left, open under each of A, C, L and B: that admissibility, which a normal-form proof of Rep in the reading would give, given that assumption. For letters with at most one apparent variable each, Rep restricted to them is proved under A, in C and in L, given that assumption (`rep_oneVar_printed`, `rep_oneVar_plus`, PM/Found9/RepOneVar.lean), with ✱9·12 and a drinker as the premiss where the definitions put an existential quantifier before a later universal one of the same type (PM/Found9/Drinker.lean, PM/Found9/SimulDrinker.lean). In the working reading C the full prenex Switch is admissible exactly when C proves every theorem of the definitions as printed with the prenex Switch (`prenexAdm_russell_iff`), and in A, L and B exactly when the reading proves every theorem of its own definitions with it (`prenexAdm_iff`); given that assumption, so does Rep (`rep_russell_iff`, `rep_iff_ofPrenex`).",
+              "status_note": "With it, the agreement of the two methods (p. 144) rests only on a variable of every type. For the variables of a structure (`QModel.den`) an individual gives a value of every type (`den_nonempty`); for an arbitrary family of variables it does not, so there that assumption stays as stated. The row names no reading, and Rep is a different statement under each. What is proved is an equivalence, not a normal-form proof: by an induction that replaces one letter at a time, and conversely through ✱10's method, in every system, given a variable of every type, Rep holds under a reading exactly when the prenex Switch is admissible in it, a proof of one prenex form of an expression giving a proof of any other (`rep_iff_prenexAdm`, PM/Found9/RepPrenex.lean; docs/STAR9_FOUNDATION.md §6). Where the prenex Switch is a rule (docs/REPAIRS.md, R5), under each choice of definitions for ∨, Rep itself is proved for every ✱9 proposition, given that assumption (`rep_prenex`), and there the agreement needs only that assumption (`star9_iff_star10_prenex`). Left, open under each of A, C, L and B: that admissibility, which a normal-form proof of Rep in the reading would give, given that assumption. For letters with at most one apparent variable each, Rep restricted to them is proved under A, in C and in L, given that assumption (`rep_oneVar_printed`, `rep_oneVar_plus`, PM/Found9/RepOneVar.lean): 19 of the 70 combinations under the definitions as printed, and 7 in L, by ✱9·12 with a drinker as the premiss, the others without one (PM/Found9/Drinker.lean, PM/Found9/SimulDrinker.lean). In the working reading C the full prenex Switch is admissible exactly when C proves every theorem of the definitions as printed with the prenex Switch (`prenexAdm_russell_iff`), and in A, L and B exactly when the reading proves every theorem of its own definitions with it (`prenexAdm_iff`); given that assumption, so does Rep (`rep_russell_iff`, `rep_iff_ofPrenex`).",
               "hard_deps": [],
               "soft_deps": [
                 "v1-931",
@@ -1707,7 +1713,7 @@
                 "note": "No search of its own yet; found while reading Landini (2000).",
                 "known": [
                   {
-                    "work": "Landini (2000), §5: completeness of ✱9 with his repair (reading L here), semantically, for predicate logic without identity, through a Russellian prenex normal form; adapting his proof is the first thing to try",
+                    "work": "Landini (2000), §5: semantic completeness of his ✱9+ for predicate logic without identity, through a Russellian prenex normal form; the first thing to try is whether his proof carries over to reading L, which formalizes ✱9+ with a further restriction on Switch (docs/REPAIRS.md, R1 and R3)",
                     "evidence": "documented",
                     "cite": "G. Landini, 'Quantification Theory in ✱9 of Principia Mathematica', History and Philosophy of Logic 21(1) (2000), 57–77, doi:10.1080/01445340050044646, §5, pp. 64–75; read in full"
                   }
@@ -1740,13 +1746,13 @@
               "name": "✱20–✱24: classes and relations",
               "short": "✱20–✱24",
               "size": "M",
-              "size_reason": "317 assertions, ✱24·51 included (the transcription omits it); ✱20–✱24 are done, ✱22 and ✱23 being the calculus of classes and of relations, ✱24 the universal class, the null-class and the existence of classes.",
+              "size_reason": "317 assertions, ✱24·51 included (the transcription mistypes its label); ✱20–✱24 are done, ✱22 and ✱23 being the calculus of classes and of relations, ✱24 the universal class, the null-class and the existence of classes.",
               "status": "done",
-              "status_note": "✱20 {progress:✱20}, ✱21 {progress:✱21}, ✱22 {progress:✱22}, ✱23 {progress:✱23} and ✱24 {progress:✱24} proved: done, the rest being ✱20·631·632 and ✱21·631·632, about significance, which are built into the syntax. ✱23's proofs follow the analogous ✱22 proofs, as PM directs (p. 226; PM_CLAIMS D16: {claims:D16}). ✱24's statements follow the 1910 print where the transcription differs, and ✱24·51, which the transcription omits, is proved and counted (docs/FIDELITY.md).",
-              "hard_deps": [],
-              "soft_deps": [
+              "status_note": "✱20 {progress:✱20}, ✱21 {progress:✱21}, ✱22 {progress:✱22}, ✱23 {progress:✱23} and ✱24 {progress:✱24} proved: done, the rest being ✱20·631·632 and ✱21·631·632, about significance, which are built into the syntax. ✱23's proofs follow the analogous ✱22 proofs, as PM directs (p. 226; PM_CLAIMS D16: {claims:D16}). ✱24's statements follow the 1910 print, as we read the scan, where the transcription differs, and ✱24·51, whose label the transcription mistypes, is proved and counted (docs/FIDELITY.md).",
+              "hard_deps": [
                 "v1-9-14"
               ],
+              "soft_deps": [],
               "order": "by dependency",
               "claims": [
                 "D16"
@@ -1845,10 +1851,10 @@
               "size_reason": "A second layer of the class construction, built as printed (✱20·08), with its identity.",
               "status": "in progress",
               "status_note": "Decided (literal reading of ✱20·08) and built for the definitions and ✱20·4, ✱21·4; apparent classes of classes not yet (docs/CLASSES_OF_CLASSES.md).",
-              "hard_deps": [],
-              "soft_deps": [
+              "hard_deps": [
                 "v1-20-24"
               ],
+              "soft_deps": [],
               "order": "by dependency",
               "prior_work": {
                 "effect": [
@@ -1865,10 +1871,10 @@
               "size_reason": "A general theorem over the expressions PM's notation forms, replacing an explicit premise.",
               "status": "done",
               "status_note": "PM_CLAIMS D1: {claims:D1} (`clsExpr_ext`, `relExpr_ext`). For a Lean function that uses the class otherwise, which PM's notation cannot form, the premise remains.",
-              "hard_deps": [],
-              "soft_deps": [
+              "hard_deps": [
                 "v1-20-24"
               ],
+              "soft_deps": [],
               "order": "by dependency",
               "prior_work": {
                 "effect": [
@@ -2037,11 +2043,10 @@
               "size_reason": "The ancestral and induction in ramified types; the base for Vol II and Appendix B.",
               "status": "not started",
               "hard_deps": [
-                "v1-60-74"
-              ],
-              "soft_deps": [
+                "v1-60-74",
                 "v1-80-88"
               ],
+              "soft_deps": [],
               "order": "by dependency",
               "prior_work": {
                 "effect": [
@@ -2163,7 +2168,7 @@
               "size": "M",
               "size_reason": "Mostly settled by Rep and the ✱9 tasks; left of its own: ✱9's proofs of the ✱10 propositions PM proves both ways, ✱10·01 for every φ in ✱9's method, and whether the five propositions of p. 144 are independent.",
               "status": "in progress",
-              "status_note": "Checked in ✱10's method. In ✱9's method the one-variable cases of A28 are partly checked under every reading. A29 is proved given `Rep` and a variable of every type (A29: {claims:A29}).",
+              "status_note": "A8, A9 and A18 are checked for ✱10's method; A12–A17 are partly checked. In ✱9's method the one-variable cases of A28 are all proved under A, in C and in L, given a variable of every type, and 67 of 70 under B; more than one apparent variable per letter is open (A28: {claims:A28}). A29 is proved given `Rep` and a variable of every type (A29: {claims:A29}).",
               "hard_deps": [
                 "v1-rep"
               ],
@@ -2199,9 +2204,9 @@
               "name": "Non-derivability and other metatheorems of ✱1–✱11: independence, the witness property, any number of variables",
               "short": "metatheorems ✱1–✱11",
               "size": "M",
-              "size_reason": "Independence by non-standard truth tables and models (✱1·5 against the natural associative law, an implicational base, ✱9·11); a witness property of the proof system; ✱11 for any finite number of variables; ✱10·221 in each particular case.",
+              "size_reason": "✱1·5 derived from the other four; independence by non-standard truth tables and models (an implicational base, ✱9·11); what remains of the witness property, which fails in its plain form; ✱11 for any finite number of variables; ✱10·221 in each particular case.",
               "status": "in progress",
-              "status_note": "Checked so far: that only ✱9·31's proof uses ✱9·11 (A11), and ✱11 for two variables (A26). ✱10·221 is built into the typing (A19: {claims:A19}).",
+              "status_note": "Checked so far: that only ✱9·31's proof uses ✱9·11 (A11), and ✱11 as PM states it, for two variables and in three propositions for three (A26). ✱10·221 is built into the typing (A19: {claims:A19}).",
               "hard_deps": [],
               "soft_deps": [
                 "v1-9eq",
@@ -2213,10 +2218,15 @@
                   "ideas",
                   "check against"
                 ],
-                "note": "If Bernays's result holds as recalled, ✱1·5 adds nothing beside the other four primitive propositions, which bears on how A3's \"less deductive power\" is to be read.",
+                "note": "✱1·5 adds nothing beside the other four primitive propositions (the derivation is sketched in PM_CLAIMS.md, A3), so A3's \"less deductive power\" does not hold of what can be derived.",
                 "known": [
                   {
-                    "work": "Bernays (1926), 'Axiomatische Untersuchung des Aussagen-Kalkuls der Principia Mathematica': ✱1·5 derivable from PM's other propositional primitive propositions, and the remaining four independent",
+                    "work": "Bernays (1926), 'Axiomatische Untersuchung des Aussagen-Kalkuls der Principia Mathematica', Mathematische Zeitschrift 25, 305–320: ✱1·5 derivable from PM's other propositional primitive propositions",
+                    "evidence": "documented",
+                    "cite": "B. Linsky, 'The Notation in Principia Mathematica', Stanford Encyclopedia of Philosophy, https://plato.stanford.edu/entries/pm-notation/, §3.2, which reports the result; Bernays's paper itself not read"
+                  },
+                  {
+                    "work": "Bernays (1926): the remaining four independent",
                     "evidence": "from memory"
                   },
                   {
@@ -2382,7 +2392,7 @@
               "size": "M",
               "size_reason": "Kept up chapter by chapter: truth-functions and extensional functions are all PM needs (A5, C1, D3); no axioms of existence beyond those stated (A21); propositions as variables never needed (B7), nor reducibility beyond two variables (B8); PM's remarks on repeated proofs and on use (F1, F2); the Introduction's informal results (F3).",
               "status": "in progress",
-              "status_note": "Each is checked over ✱1–✱21 as far as its row in PM_CLAIMS.md says; F2: {claims:F2}.",
+              "status_note": "Each is checked over the chapters built, as far as its row in PM_CLAIMS.md says; F2: {claims:F2}.",
               "hard_deps": [
                 "fa-3"
               ],
@@ -2927,7 +2937,7 @@
               "size": "M",
               "size_reason": "The first bridge, with the package: theorems about the collapse model's denotations; typical ambiguity as a family of bridges that commute with type raising.",
               "status": "not started",
-              "status_note": "A semantic agreement, not a conservativity result about the proof system, and labelled so.",
+              "status_note": "A semantic agreement, not a conservativity result about the proof system, and labelled so. Bridges start at ✱100, where PM's cardinals start, and go through the collapse model, which already reads function types as Lean function spaces, so reading classes there is part of this bridge. They live in a separate package that depends on Mathlib, because the core depends on nothing.",
               "hard_deps": [
                 "v2-100-126"
               ],
@@ -2935,10 +2945,6 @@
                 "sm-2"
               ],
               "order": "by dependency",
-              "moved": {
-                "from": "The first bridge was classes, relations and ✱54·43, after ✱40–✱56.",
-                "why": "Bridges start at ✱100, where PM's cardinals start, and go through the collapse model, which already reads function types as Lean function spaces; reading classes there becomes part of this bridge. They live in a separate package that depends on Mathlib, because the core depends on nothing."
-              },
               "prior_work": {
                 "effect": [
                   "ideas",
@@ -3071,9 +3077,9 @@
               "name": "Vol I and Vol II transcriptions checked against scans; errata reported",
               "short": "Vol I–II text",
               "size": "M",
-              "size_reason": "Errata are prepared; each needs a check against the scan.",
+              "size_reason": "The Vol I report is checked and sent; the other Vol I candidates and all of Vol II each still need a person's check against the scan before they are reported.",
               "status": "in progress",
-              "status_note": "Companion text audit; errata prepared, awaiting the scan check and reporting.",
+              "status_note": "Companion text audit. Vol I: a person checked every entry of the 107-entry errata report against the scan, and the report was sent to Project Gutenberg, which has replied and has a corrected source file, not yet applied to the ebook; further Vol I candidates await a human check. Vol II: 156 candidates, checked by a person on a sample only, not reported.",
               "hard_deps": [],
               "soft_deps": [],
               "order": "by dependency",
@@ -3126,7 +3132,7 @@
               "name": "Vol III transcription proofread and checked against scans",
               "short": "Vol III text",
               "size": "M",
-              "size_reason": "Volunteer proofreading under way; then the same scan checks.",
+              "size_reason": "The volunteers' three proofing rounds are complete and the formatting round is open; the text audit has read the pages against the scan and has 161 candidates, checked by a person on a sample only, still to be reported to Distributed Proofreaders.",
               "status": "in progress",
               "status_note": "At Distributed Proofreaders (companion text audit).",
               "hard_deps": [],
@@ -3151,7 +3157,7 @@
               "size": "S",
               "size_reason": "The dot parser and the completeness theorem exist; the task runs them on the raw transcription as a standing check and reports each failure to the text audit.",
               "status": "in progress",
-              "status_note": "PM/Statements.lean was generated from the transcription by a dot parser (scripts/gen_lean.py), and ✱1·4 and ✱4·42 were found this way; not yet a standing check. It catches underivable transcriptions only: a derivable formula can still be mistranscribed.",
+              "status_note": "PM/Statements.lean was generated from the transcription by a dot parser (scripts/gen_lean.py); ✱1·4's transcription error is the kind this catches, since the transcribed formula is not derivable. (✱4·42's, a citation missing from its Dem., was found by replaying PM's proof.) Not yet a standing check. It catches underivable transcriptions only: a derivable formula can still be mistranscribed.",
               "hard_deps": [],
               "soft_deps": [
                 "tx-12"
@@ -3159,9 +3165,9 @@
               "order": "by dependency",
               "prior_work": {
                 "effect": [
-                  "nothing found"
+                  "reuse"
                 ],
-                "note": "The text audit sets PM's dots aside; this check is what the formalization adds.",
+                "note": "The text audit's scan comparison sets differences in PM's dots aside, but its scripts/dots.py parses the transcribed ✱1–✱5 formulas and tests them by truth tables, and scripts/gen_lean.py here copies that parser. What is still to be added here is the standing check, in which the completeness theorem is to turn each tautology into a derivation.",
                 "known": []
               }
             },
@@ -3172,7 +3178,7 @@
               "size": "S",
               "size_reason": "A Lean meta-program over the proof terms and a driver that recompiles mutated sources: unused hypotheses in every theorem written in the source; one-change mutants of every ✱1–✱5 statement and every numbered proposition from ✱9 on, checked against the original proof term by the kernel; for the ✱1–✱5 statements proved in the replay files, the proof scripts re-elaborated against every mutant that is a tautology. Two tiers, each building first: the full run (11 min 43 s with ✱25 and 8 jobs, measured on 2026-10-15 on the code of 608ba9d, an otherwise idle machine) and a quick sample for the export path (about 10 seconds).",
               "status": "done",
-              "status_note": "Standing, in two tiers (docs/STATEMENT_MUTATION.md, 'Where it runs'): --quick is a step of tests/run_all.sh and check 0 of an export's checks before upload (scripts/prove2me/verify.py, run on the commit exported; --no-mutation, recorded in the report, for a commit that predates the tool, such as the 1.0.0 export); --full runs before a release, in scripts/release_check.sh. The full run of 2026-10-15, ✱1–✱25 included (the Lean code and scripts of 608ba9d; docs/STATEMENT_MUTATION.md, 'Measured code'): no theorem has an unused hypothesis (1039 hypotheses in 1784 theorems written in the source, the 313 check theorems among them), and none of the 188 recompiled with a hypothesis replaced by True compiles. No proof term accepts any of 16,512 mutants, among them 836 one-change misreadings of ✱1–✱5 that are still tautologies, which the truth-table test alone would accept. Re-elaborating the ✱1–✱5 proof scripts, 14 of 1,155 tautological mutants compile, all renamings of the variables in eight natural-deduction proofs, so equivalent; 813 of the 836 misreadings are among the 1,155. The other 23 are mutants of the primitive propositions ✱1·2–✱1·6, Thm's constructors, which have no script and are checked against the proof term only. Since 2026-10-16 the eight are explicit terms that follow PM's Dem. lines, and a full run on that code finds none of the 14: no tautological mutant compiles. The tie of PM/Statements.lean to the transcription, which mutation cannot check, is tests/test_regeneration.py. The kernel compares each proof's type with each mutant on their normal forms (docs/STATEMENT_MUTATION.md, 'How a mutant is compared'), with the same verdicts as the direct comparison: checked side by side on 997 of the 999 statements, and on all 16,512 mutants by the records of two full runs. An audit of every node of the normal forms, deciding as the kernel does whatever the reducibility attributes and remembering a node only once its classification has succeeded, sends a statement to the direct comparison wherever a proof, a structure constructor or a unit-like term could make the two differ (the 36 of ✱9), and wherever a node cannot be classified; three release reviews' witnesses, a proof-valued projection, a proof whose type is a proposition only behind an irreducible definition, and a node whose failed classification a later mutant of the same statement skipped, which earlier versions of the audit missed, are planted cases. The run took 11 min 43 s with 8 jobs on an otherwise idle machine and about 1.94 GiB per process; comparing directly (the Lean code and scripts of 07f82e0) it took 2 h 32 min and about 22 GiB, nearly all of it in comparisons that grow steeply with the nesting of the class and relation definitions (✱22 70 s, ✱23 276 s, ✱24 689 s, ✱25 7482 s; ✱25·431 and ✱25·432 alone 3452 s and 3282 s). Hypothesis recompilation stays in --full (the maintainer's ruling 68, 2026-10-14).",
+              "status_note": "Standing, in two tiers (docs/STATEMENT_MUTATION.md, 'Where it runs'): --quick is a step of tests/run_all.sh and check 0 of an export's checks before upload (scripts/prove2me/verify.py, run on the commit exported; --no-mutation, recorded in the report, for a commit that predates the tool, such as the 1.0.0 export); --full is run by hand, with scripts/release_check.sh, from release 5.0.0 on before a release is pushed. The full run of 2026-10-15, ✱1–✱25 included (the Lean code and scripts of 608ba9d; docs/STATEMENT_MUTATION.md, 'Measured code'): no theorem has an unused hypothesis (1039 hypotheses in 1784 theorems written in the source, the 313 check theorems among them), and none of the 188 recompiled with a hypothesis replaced by True compiles. No proof term accepts any of 16,512 mutants, among them 836 one-change misreadings of ✱1–✱5 that are still tautologies, which the truth-table test alone would accept. Re-elaborating the ✱1–✱5 proof scripts, 14 of 1,155 tautological mutants compile, all renamings of the variables in eight natural-deduction proofs, so equivalent; 813 of the 836 misreadings are among the 1,155. The other 23 are mutants of the primitive propositions ✱1·2–✱1·6, Thm's constructors, which have no script and are checked against the proof term only. The eight are explicit terms that follow PM's Dem. lines on the Lean code of 1b3c4e6. In the full run on that code, none of the 1,155 tautological mutants recompiled. The tie of PM/Statements.lean to the transcription, which mutation cannot check, is tests/test_regeneration.py. The kernel compares each proof's type with each mutant on their normal forms (docs/STATEMENT_MUTATION.md, 'How a mutant is compared'), with the same verdicts as the direct comparison: checked side by side on 997 of the 999 statements, and on all 16,512 mutants by the records of two full runs. An audit of every node of the normal forms, deciding as the kernel does whatever the reducibility attributes and remembering a node only once its classification has succeeded, sends a statement to the direct comparison wherever a proof, a structure constructor or a unit-like term could make the two differ (the 36 of ✱9), and wherever a node cannot be classified; three release reviews' witnesses, a proof-valued projection, a proof whose type is a proposition only behind an irreducible definition, and a node whose failed classification a later mutant of the same statement skipped, which earlier versions of the audit missed, are planted cases. The run on 608ba9d took 11 min 43 s with 8 jobs on an otherwise idle machine and about 1.94 GiB per process; comparing directly (the Lean code and scripts of 07f82e0) it took 2 h 32 min and about 22 GiB, nearly all of it in comparisons that grow steeply with the nesting of the class and relation definitions (✱22 70 s, ✱23 276 s, ✱24 689 s, ✱25 7482 s; ✱25·431 and ✱25·432 alone 3452 s and 3282 s). Hypothesis recompilation stays in --full (the maintainer's ruling 68).",
               "hard_deps": [],
               "soft_deps": [],
               "order": "by dependency",
@@ -3205,12 +3211,12 @@
           "leaves": [
             {
               "id": "x-export",
-              "name": "Export to formalization platforms, with a private pilot on Prove2Me (✱1–✱5)",
+              "name": "Export to formalization platforms, starting with Prove2Me (✱1–✱5)",
               "short": "platform export",
               "size": "S",
-              "size_reason": "This repository stays the source of truth: an exporter generates a platform's files (definitions, statements, solutions) from it, and a proof found on a platform is pulled back and re-checked here before it counts. The first pilot is a private mission for ✱1–✱5 on Prove2Me; later chapters reuse the exporter.",
+              "size_reason": "This repository stays the source of truth: an exporter generates a platform's files (definitions, statements, solutions) from it, and a proof found on a platform is pulled back and re-checked here before it counts. ✱1–✱5 are done; later chapters reuse the exporter.",
               "status": "in progress",
-              "status_note": "The repository at e3f64c3 builds unchanged in Prove2Me's default environment, Lean v4.33.1, with only the toolchain line edited (measured, below). No exporter is in the repository yet. Making a private submission public cannot be undone, so that step is the maintainer's. The task sits with the comparisons rather than under checking: a platform is another place where proofs are found, not a checker of this repository, and what it returns is checked here.",
+              "status_note": "✱1–✱5 are exported and public on Prove2Me: 196 cards and 4 definition bundles, all proved there (docs/EXPORT_LOG.md), after a private pilot. The exporter and the checks it runs before upload are in scripts/prove2me/. Not yet exported: ✱9 onward. Making a private submission public cannot be undone, so that step is the maintainer's. The task sits with the comparisons rather than under checking: a platform is another place where proofs are found, not a checker of this repository, and what it returns is checked here. The platform description, environment list and terms were read on 2026-10-12. The terms took effect on 2026-09-24.",
               "hard_deps": [
                 "v1-1-5"
               ],
@@ -3220,22 +3226,22 @@
                 "effect": [
                   "reuse"
                 ],
-                "note": "Prove2Me is where the pilot runs, not prior work on PM; the entries record what the export has to fit. Proofs contributed publicly there are Apache-2.0, so they can be imported once re-checked here.",
+                "note": "Prove2Me is the first platform exported to, not prior work on PM; the entries record what the export has to fit. Proofs contributed publicly there are Apache-2.0, so they can be imported once re-checked here.",
                 "known": [
                   {
                     "work": "Prove2Me (prove2.me; Columbia): a platform on which definitions, statements and solutions in Lean are verified and organized into missions",
                     "evidence": "documented",
-                    "cite": "arXiv:2608.28433; https://prove2.me, read 2026-10-12"
+                    "cite": "arXiv:2608.28433; https://prove2.me"
                   },
                   {
                     "work": "Prove2Me's environments: Lean v4.33.1 (the default), v4.30.0 and v4.29.0-rc3, each pinned to a Mathlib commit",
                     "evidence": "documented",
-                    "cite": "Prove2Me's API, https://prove2.me/api/v1/environments, read 2026-10-12"
+                    "cite": "Prove2Me's API, https://prove2.me/api/v1/environments"
                   },
                   {
                     "work": "Prove2Me's terms: public contributions are licensed Apache-2.0, and the contributor keeps the copyright",
                     "evidence": "documented",
-                    "cite": "https://prove2.me/terms, effective 2026-09-24, read 2026-10-12"
+                    "cite": "https://prove2.me/terms"
                   },
                   {
                     "work": "Prove2Me's private missions and submissions: making a private theorem or mission public cannot be undone",
@@ -3418,7 +3424,7 @@
               "size": "M",
               "size_reason": "A normal form for ✱9 expressions and a completeness proof for the reading, over the structures without abstraction (`QStruct`), in which, every type having a value, every reading is sound in the system without comprehension and ✱12·1 (`thm9_sound_struct`).",
               "status": "in progress",
-              "status_note": "Proved for the expressions whose quantifiers, all in front of an elementary expression as ✱9's definitions leave every proposition, are universal ones followed by existential ones (`complete_AE_russell`, PM/Found9/Completeness.lean; docs/STAR9_FOUNDATION.md §11): written out as finite data and true in every structure without abstraction (which need not have it), under every assignment to their variables, of any types, they are theorems of C in every system under every assignment to their real variables, without ✱8·13, so of A too; with soundness in those structures, every type having a value, for the system without comprehension and ✱12·1 (`thm9_sound_struct`), the two coincide on that class under the definitions as printed (`valid_iff_AE`). For that system the structures of `thm9_sound`, which have abstraction, are not the right ones: (∃f) . f!x is true in all of them and is not a theorem of that system at the variables of a structure with one value at each type (`fnEx_models_not_thm9`). With one step of ✱8·13 after that theorem, C proves some expressions with an existential quantifier before a universal one, such as (∃x) : (y) . Px ⊃ Py, P a predicate letter (`drinker_russell`); under A, without ✱8·13, it is a theorem too, given an individual variable, by another route (`drinker_printed`), and so is the drinker for every elementary function with any quantifiers between its two that bind no variable, given a variable of every type (`drinker9_printed`, PM/Found9/Drinker.lean). Left: the expressions with an existential quantifier before a universal one, in general. The theorem covers finite expressions only, so it does not give Rep, which is stated for every ✱9 proposition.",
+              "status_note": "Proved for the expressions whose quantifiers, all in front of an elementary expression as ✱9's definitions leave every proposition, are universal ones followed by existential ones (`complete_AE_russell`, PM/Found9/Completeness.lean; docs/STAR9_FOUNDATION.md §11): written out as finite data and true in every structure without abstraction (which need not have it), under every assignment to their variables, of any types, they are theorems of C in every system under every assignment to their real variables, without ✱8·13, so of A too; with soundness in those structures, every type having a value, for the system without comprehension and ✱12·1 (`thm9_sound_struct`), the two coincide on that class under the definitions as printed (`valid_iff_AE`). For that system the structures of `thm9_sound`, which have abstraction, are not the right ones: (∃f) . f!x is true in all of them and is not a theorem of that system at the variables of a structure with one value at each type (`fnEx_models_not_thm9`). With one step of ✱8·13 after that theorem, C proves, given a variable of every type, some expressions with an existential quantifier before a universal one, such as (∃x) : (y) . Px ⊃ Py, P a predicate letter (`drinker_russell`); under A, without ✱8·13, it is a theorem too, given an individual variable, by another route (`drinker_printed`), and so is the drinker for every elementary function with any quantifiers between its two that bind no variable, given a variable of every type (`drinker9_printed`, PM/Found9/Drinker.lean). Left: the expressions with an existential quantifier before a universal one, in general. The theorem covers finite expressions only, so it does not give Rep, which is stated for every ✱9 proposition.",
               "hard_deps": [],
               "soft_deps": [
                 "v1-931",
@@ -3433,7 +3439,7 @@
                 "note": "No search of its own yet; found while reading Landini (2000).",
                 "known": [
                   {
-                    "work": "Landini (2000), §5: completeness of ✱9+ (reading L here), semantically, for predicate logic without identity, through a Russellian prenex normal form; L's rule Switch is a derived rule of C (`switch_russell`), so the proof is a model to adapt, not a result about C",
+                    "work": "Landini (2000), §5: semantic completeness of his ✱9+ for predicate logic without identity, through a Russellian prenex normal form; whether his proof carries over to reading L, which formalizes ✱9+ with a further restriction on Switch (docs/REPAIRS.md, R1 and R3), is to be checked; L's rule Switch is a derived rule of C (`switch_russell`), so the proof is a model to adapt, not a result about C",
                     "evidence": "documented",
                     "cite": "G. Landini, 'Quantification Theory in ✱9 of Principia Mathematica', History and Philosophy of Logic 21(1) (2000), 57–77, doi:10.1080/01445340050044646, §5, pp. 64–75; read in full"
                   }
@@ -3786,7 +3792,7 @@
               "size": "S",
               "size_reason": "Extends RedCheck and AllAxioms, which exist; kept up per chapter.",
               "status": "in progress",
-              "status_note": "Reducibility tags exist for ✱1–✱21 of ✱10's method (RedCheck.lean); ✱9's own method is not yet among them; infinity and choice are added as the volumes reach them.",
+              "status_note": "Reducibility tags exist for ✱2–✱5 and ✱9–✱25 of ✱10's method (RedCheck.lean); ✱9's own method is not yet among them; infinity and choice are added as the volumes reach them.",
               "hard_deps": [],
               "soft_deps": [],
               "order": "by dependency",
@@ -3823,7 +3829,7 @@
                 "v3-250-276",
                 "v3-300-375"
               ],
-              "order_reason": "The maintainer's order: alongside incompleteness. Not a dependency on it.",
+              "order_reason": "The maintainer's order: alongside incompleteness, as far as its needs allow. It needs PRA, RCA₀, WKL₀, which are placed after Gödel I.",
               "prior_work": {
                 "effect": [
                   "ideas"
@@ -4144,7 +4150,7 @@
     "✱9 by its own method (PM/Found9): {star9f} numbered ✱9 propositions proved in the working reading, the definitions as printed with Russell's ✱8·13 of the second edition carried over to ✱9; under the definitions as printed alone ✱9·31 is derived by another route than PM's, without an exchange rule (docs/STAR9_READINGS.md). Every ✱9 theorem is a ✱10 theorem given a variable of every type; the converse is proved given Rep and a variable of every type; with the prenex Switch, where Rep is proved given a variable of every type, it needs that assumption alone.",
     "Every class and relation expression that PM's notation forms is extensional (pp. 200, 213).",
     "No PM derivation depends on any Lean axiom; consistency is shown in a finite model, at the model's variables.",
-    "Before a release, scripts/release_check.sh runs every standing check (tests/run_all.sh), the full statement mutation and the 14 Mathlib counterparts compiled against the pinned Mathlib (docs/VERIFICATION.md, 'Before a release').",
+    "scripts/release_check.sh runs every standing check (tests/run_all.sh), the external checkers, the full statement mutation and the 14 Mathlib counterparts compiled against the pinned Mathlib. It is run by hand, and from release 5.0.0 on a release is pushed only after it has passed on the commit pushed; docs/VERIFICATION.md ('The long checks') says which releases were pushed without a passing run, and the page names the code on which its recorded results of the external checkers and of the full statement mutation were obtained.",
     "PM's claims, with their status, are in PM_CLAIMS.md. {claims-counts}",
     "Known limits: no adequacy theorem yet (the formula type has terms that match no finite PM formula, and a `QThm` proof is not a finite object); the models of the full system forget orders. For each of the four styles in `PM/Pred/`, `ordStruct` validates exactly the base system, with comprehension and reducibility both disabled. In each of those styles, a structure with two truth values that validates comprehension without ✱12·1 at its own variables validates ✱12·1; the Cohen model, with more than two, shows that ✱12·1 for a second-order function variable of individuals is not a theorem of the systems without it, in each of the four styles, as a schema uniform in the variable family and the function. Three variants of it show that, without ✱12·1 and with comprehension, no two of the four styles prove the same formulas at every variable family, as schemas uniform in the variable family show."
   ]

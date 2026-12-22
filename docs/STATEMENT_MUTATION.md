@@ -1,7 +1,7 @@
 # Statement mutation: are statements tied to their proofs and to PM?
 
-A trial (rulings of 2026-10-13: tiered checks; the statement-mutation trial), now standing in two tiers
-(the maintainer's ruling on checks: the full suite runs on our own machines, a small fast subset on
+A trial (the maintainer's rulings on tiered checks and on the statement-mutation trial), now standing in two
+tiers (the maintainer's ruling on checks: the full suite runs on our own machines, a small fast subset on
 time-limited remotes and on the export path). `--quick` is a step of `tests/run_all.sh` and a check an
 export must pass before upload; `--full` is part of `scripts/release_check.sh` ([Where it
 runs](#where-it-runs)).
@@ -19,15 +19,15 @@ questions:
 
 ## Measured code
 
-The figures below of the comparison on normal forms (the latest full run, the side-by-side check, the
-times by chapter, the audit's cost, and `--quick` by both methods) were measured on 2026-10-15 on the
+The figures below of the comparison on normal forms (the full run on `608ba9d`, the side-by-side check, the
+times by chapter, the audit's cost, and `--quick` by both methods) were measured on the
 Lean code and scripts of commit `608ba9d`, whose audit decides by the kernel's own reduction, visits
 every node of the normal forms, and remembers a subterm as audited only once its classification has
 succeeded. Nothing else ran on the machine (8 cores, 24 GiB): the load average was 1.2 before the full
 run; the load of about 27 at its end was the run's own, its recompilations running eight Lean processes at once. The
-times are still those of one run, not bounds. Figures kept from earlier runs are labelled with the code
-they were measured on. The earlier full run, which compared by `direct`, is that of the Lean code and
-scripts of `07f82e0`.
+times are still those of one run, not bounds. Figures kept from earlier runs identify the measured code
+or the chapters and conditions of the run. The earlier full run, which compared by `direct`, is that of
+the Lean code and scripts of `07f82e0`.
 
 ## What it checks
 
@@ -76,6 +76,7 @@ plain premises and the variable.
 **Part 1, recompiled (`--full`).** Each hypothesis of a theorem proved by tactics, and every 25th of the
 others, is replaced by `True` (a class argument is removed) in a copy of its source file. The copy is cut
 after the theorem and compiled. A tactic proof can find another route where the term analysis sees a use.
+A copy on which Lean neither succeeds nor reports an error, because it was killed for instance, fails the run.
 
 **Part 2: statement mutants.** The targets are:
 
@@ -112,12 +113,12 @@ tautology, and be rejected.
 The question for each mutant is whether the proof's type and the mutant are definitionally equal. The
 kernel decides it. There are two ways to ask it (`--method`; `normal` is the default):
 
-- **`direct`**: `Kernel.isDefEq` on the two terms as they are, the tool's only method until 2026-10-14. On
+- **`direct`**: `Kernel.isDefEq` on the two terms as they are, the tool's first method. On
   the class and relation statements of ✱22–✱25 it is slow and memory-hungry: the statement and the
   mutant differ at one place deep inside nested definitions, and the kernel's lazy unfolding tries
   many unfoldings before it concludes "not equal". The full run with ✱25 that compared this way, on the
   Lean code and scripts of `07f82e0`, took 9142 s, 8519 s of it in these comparisons, and `/usr/bin/time` reported a
-  maximum resident set of about 22 GiB (MEASURED, 2026-10-14; [below](#how-to-run)). ✱25·431 alone
+  maximum resident set of about 22 GiB (MEASURED; [below](#how-to-run)). ✱25·431 alone
   spent 3452 s comparing its 24 mutants.
 - **`normal`**: each term is first brought to its normal form, and `Kernel.isDefEq` compares the two
   normal forms. The normal form is computed by the kernel's own `Kernel.whnf`, applied at the root and
@@ -300,11 +301,11 @@ So the run checks the normal forms for what the table needs:
   audit bypassed false, the proof flagged, the verdict true; both projections; for each of the three
   propositions, under `failedClassification`, its normal form not reached, the audit clean, and the
   fallback); the report prints the witnesses and the number of the three that fell back, and
-  `tests/test_statement_mutation.py` pins the record. A copy of the tool whose audit leaves out
-  projections fails on the first witness (checked 2026-10-14). A copy that decides "a proof" at the
-  default transparency, as before, fails on the second; one that decides "unit-like" that way fails on
-  the hidden projection (both checked 2026-10-15). A copy that enters a subterm in the set of subterms
-  checked before its classification, as before, fails on the third proposition (checked 2026-10-15).
+  `tests/test_statement_mutation.py` pins the record. A copy of the tool of `10fb7d0` whose audit leaves out
+  projections fails on the first witness (checked). A copy of the tool of `28757e6` that decides "a proof" at
+  the default transparency, as before, fails on the second; one that decides "unit-like" that way fails on
+  the hidden projection (both checked). A copy of the tool of `608ba9d` that enters a subterm in the set of
+  subterms checked before its classification, as before, fails on the third proposition (checked).
 
 **The bound.** A comparison also falls back to `direct` in two other cases. One is a normal form that
 needs more than 200,000 steps, where a step is a call of `Kernel.whnf` on a term not met before in the
@@ -362,17 +363,17 @@ and their audit included:
 
 The rows for ✱22–✱25 come from the side-by-side check above. Those for ✱25·431 and ✱25·432 come from
 the records of the two full runs, `direct` from the earlier one (Lean code and scripts of `07f82e0`) and
-`normal` from the latest (`608ba9d`). `normal`'s time includes the audit, which infers the type of
+`normal` from the run on `608ba9d`. `normal`'s time includes the audit, which infers the type of
 every subterm of every normal form. The comparisons of the full run took 45 s in all before the audit
-covered every subterm (code of `6aba237`, 2026-10-14), 276 s once it did (`10fb7d0`, the same day),
-469 s on `28757e6` (2026-10-15), and 74 s now. The fall is one line (measured below): from
+covered every subterm (code of `6aba237`), 276 s once it did (`10fb7d0`),
+469 s on `28757e6`, and 74 s on `608ba9d`. The fall is one line (measured below): from
 `10fb7d0` to `28757e6` the audit added a subterm to its set of subterms checked through a copy of the
 state, so the set was shared and each insertion copied it; `608ba9d` inserts in place. The copying was
 part of the rise from 45 s too; by how much was not measured on `10fb7d0`. In
-the latest full run the statements from ✱9 on spent 72 s in their comparisons and 150 s in the
+the full run on `608ba9d` the statements from ✱9 on spent 72 s in their comparisons and 150 s in the
 tautology test (`F.isTaut` in the kernel).
 
-**The audit's cost** (MEASURED, 2026-10-15; [measured code](#measured-code)). Copies of the tool were
+**The audit's cost** (MEASURED; [measured code](#measured-code)). Copies of the tool were
 run side by side on Part 2 of ✱24 and ✱25 (140 statements, 2117 mutants), comparing on normal forms,
 on the idle machine. The time in their comparisons: 40.1 s with `608ba9d`'s audit, 38.9 s with the
 same audit deciding at the default transparency as before, and 30.4 s without the partial applications
@@ -397,14 +398,16 @@ therefore exactly the ones a proof by decision procedure could still prove.
 
 ## Results
 
-Results are from the latest full run (`mutate.py --full`, 2026-10-15, on the Lean code and scripts of
-`608ba9d`; [measured code](#measured-code)), comparing on normal forms, with ✱1–✱25 included. It ran to
-completion and exited 0: "statement mutation: no unexpected finding". It took 11 min 43 s with 8 jobs
-([below](#how-to-run)). The earlier full run, which compared by `direct` on the Lean code and scripts of
-`07f82e0`, found the same in Part 2, verdict for verdict (its records differ only in the timings, line
-numbers and what the later run adds; [How a mutant is compared](#how-a-mutant-is-compared)), and
-the same re-elaboration results, result for result; in Part 1 it counted fewer theorems and recompiled a
-slightly different set of hypotheses (below).
+Results are from the full run on `608ba9d` (`mutate.py --full`; [measured code](#measured-code)),
+comparing on normal forms, with ✱1–✱25 included. It ran to completion and exited 0: "statement mutation:
+no unexpected finding". It took 11 min 43 s with 8 jobs
+([below](#how-to-run)). A later full run, on the Lean code of `1b3c4e6`, in which eight proofs are
+rewritten as explicit terms, is compared with the full run on the Lean code of `8b40786` under *Part 2,
+re-elaborated* below. The earlier full run, which compared by `direct` on the Lean code and scripts of
+`07f82e0`, found the same in Part 2, verdict for verdict (its records differ only in the timings, line numbers
+and what the later run adds; [How a mutant is compared](#how-a-mutant-is-compared)), and the same
+re-elaboration results, result for result; in Part 1 it counted fewer theorems and recompiled a slightly
+different set of hypotheses (below).
 
 **Part 1.** No unused hypotheses: 1784 theorems, 1039 hypotheses (520 premises, 478 class arguments, 41
 unreferenced variables), and 0 unused, by both the plain and the refined test. The 313 check theorems are
@@ -461,12 +464,12 @@ unfold s…; split_iff; …`) name their hypotheses by position (`hy n rfl`) and
 statement under any renaming of its variables, which is the same proposition. Every other re-elaborated
 mutant of the same eight fails.
 
-**Since 2026-10-16** the eight are explicit terms that follow PM's Dem. lines ([FIDELITY.md](FIDELITY.md)).
-A full run on that code (2026-10-16, 11 min 36 s with 8 jobs, a maximum resident set of about 1.7 GiB) gives
-the same records as the full run on the Lean code of `8b40786`, apart from the timings and the line numbers
-of the 188 statements of `PM/Replay.lean` and `PM/Replay2.lean`; in the re-elaboration none of the 1155
-tautological mutants compiles, so the 14 renamings above no longer survive, and `scripts/mutation/expected.json`
-no longer lists them.
+The eight are now explicit terms that follow PM's Dem. lines ([FIDELITY.md](FIDELITY.md)).
+A full run on the Lean code of `1b3c4e6` (11 min 36 s with 8 jobs, a maximum resident set of about 1.7 GiB)
+gives the same proof-term records as the full run on the Lean code of `8b40786`, apart from the timings and the
+line numbers of the 188 statements of `PM/Replay.lean` and `PM/Replay2.lean`. Its re-elaboration differs: none of
+the 1155 tautological mutants compiles, so the 14 renamings above no longer survive, and
+`scripts/mutation/expected.json` no longer lists them.
 
 Not re-elaborated: the 31 tautological mutants of the primitive propositions ✱1·2–✱1·6 (23 of them not
 renamings). These propositions are `Thm`'s constructors and have no script. The 1155 and the 31 make up
@@ -480,7 +483,7 @@ all 1186 tautological mutants of ✱1–✱5.
 | our transcription weaker or stronger than PM | an unused hypothesis PM does not have, or a mutant accepted because our statement says less than PM's | none |
 | a proof that does not use what it claims | an unused hypothesis the docstring or ledger says is used | none |
 | decision procedure instead of PM's derivation | a tautological, non-renaming mutant whose proof script still compiles | none |
-| equivalent mutant | a renaming (`swap`), or a mutant definitionally equal to the statement | 14 script-level `swap`s in the run above; none since 2026-10-16 |
+| equivalent mutant | a renaming (`swap`), or a mutant definitionally equal to the statement | 14 script-level `swap`s in the run above; none in the run on the Lean code of `1b3c4e6` |
 
 Findings that have been examined are listed, with their category, in `scripts/mutation/expected.json`.
 Anything else makes the run fail, and so does an entry that `--full` no longer finds.
@@ -548,7 +551,8 @@ exits 1. Remove the line afterwards.
 `--quick` runs Part 1 on every theorem (at release 2.0.0, 1791 theorems, the 316 check theorems
 included, and 1039 hypotheses: 520 premises, 478 class arguments, 41 unreferenced variables; 0 unused),
 and Part 2 against the proof term for a fixed sample of 13 ✱1–✱5 statements: ✱1·4, ✱1·6, ✱2·06, ✱2·15, ✱2·32, ✱2·74, ✱3·43, ✱3·47, ✱4·22, ✱4·7, ✱4·87, ✱5·32 and ✱5·75.
-These are explicit terms and natural-deduction scripts from both replay files, plus the seeded ✱1·4.
+These are proofs from both replay files, all explicit terms, plus ✱1·4 (whose mutants include the ebook's
+slip) and ✱1·6, which are constructors of `Thm`.
 Here `F.isTaut` runs as compiled code rather than in the kernel. It is the same definition, and on the
 sample it gives the same verdict on all 469 mutants. The run measured 8 s: Part 1 took 4.6 s, the sample
 0.2 s, the build step under a second, and the rest is Lean's start-up. The sample could grow at little cost.
@@ -570,17 +574,17 @@ The kernel's comparisons of each proof's type with its mutants, normal forms and
 took 74 s (3 s for ✱1–✱5, 72 s from ✱9 on), and the tautology tests 199 s (49 s and 150 s). The
 meta-program is a single process; `--jobs` applies only to the recompilations. For the whole run
 `/usr/bin/time -v` reported a maximum resident set of 2,037,348 kB (about 1.94 GiB), 439% CPU and
-198,392 major page faults. On the code of `28757e6` (2026-10-15, the same audit, inserting into its set
+198,392 major page faults. On the code of `28757e6` (the same audit, inserting into its set
 by copying it) the same run measured 1141 s, of which 777 s in the meta-program and 469 s in the
 comparisons; its maximum resident set was 1,158,060 kB, with 1,426,772 major page faults, and a second
 run of the same code took 1386 s. On the code of
-`10fb7d0` (2026-10-14: the audit at the default transparency, partial applications not checked) the
+`10fb7d0` (the audit at the default transparency, partial applications not checked) the
 same run measured 899 s, of which 531 s in the meta-program and 276 s in the comparisons, and
 1,551,856 kB; before the audit covered every subterm, on the code of `6aba237`, 979 s, 360 s, 45 s and
 1,204,916 kB.
 
 The earlier full run compared by `direct` ([How a mutant is compared](#how-a-mutant-is-compared)). With
-✱1–✱25 it measured 9142 s, 2 h 32 min, on 2026-10-14, on the Lean code and scripts of commit `07f82e0`.
+✱1–✱25 it measured 9142 s, 2 h 32 min, on the Lean code and scripts of commit `07f82e0`.
 Other work of this project ran on the machine during part of the run (a rebase with the standing checks,
 then the verification of a fresh clone, then the Python tests). The run's own Lean process reached a
 maximum resident set of 23,093,504 kB, about 22 GiB, on a machine with 24 GiB, with 247,331,127 major page
@@ -593,13 +597,13 @@ faults. The load average was not recorded. The figures are those of one run, not
 
 Nearly all of that time went to the kernel's definitional-equality comparisons of each proof's type with
 its mutants (`Kernel.isDefEq`): 8519 s, 97% of the meta-program. That time grows steeply with the nesting
-of the class and relation definitions the statements are built from. By chapter, with the latest run's
-comparisons on normal forms for contrast:
+of the class and relation definitions the statements are built from. By chapter, with the comparisons on
+normal forms from `608ba9d` for contrast:
 
 | | ✱1–✱21 | ✱22 | ✱23 | ✱24 | ✱25 |
 |---|---|---|---|---|---|
 | comparisons by `direct` (earlier run) | under 2 s | 70 s | 276 s | 689 s | 7482 s |
-| comparisons on normal forms (latest run, `608ba9d`) | 18 s | 7 s | 10 s | 18 s | 22 s |
+| comparisons on normal forms (`608ba9d`) | 18 s | 7 s | 10 s | 18 s | 22 s |
 
 On the small statements of ✱1–✱21 computing and auditing the normal forms costs more than the direct
 comparison saves. ✱9 takes 1.3 s of the 18 s: once a statement's audit has flagged something, the normal
@@ -611,9 +615,6 @@ A few statements took most of it, each with 6 to 52 mutants: ✱25·431 3452 s a
 
 For that whole run, `/usr/bin/time -v` reported a maximum resident set of 23,093,504 kB (about 22 GiB),
 247 million major page faults and 118% CPU.
-
-Before ✱25 the run comparing by `direct` took 1708 s with ✱1–✱24 on a shared machine (2026-10-14), and
-524 s before ✱22–✱24 on a less loaded one.
 
 Both modes exit 1 on any finding not in `expected.json`, or if a control, a planted case or the seeded
 case fails. Working files go to `.lake/mutation/`.
@@ -636,13 +637,13 @@ What is wired now:
     commit older than the tool fails the check rather than skipping it, unless `--no-mutation` is given
     (for re-checking such a commit, for example the 1.0.0 export). Then the report records that the check
     was skipped and why, and for a commit that has the tool the option fails the check.
-- **`--full` runs before a release**, in `scripts/release_check.sh`, with the other long checks
-  ([VERIFICATION.md](VERIFICATION.md#before-a-release)). That means all of Part 2 and the
+- **`--full` is run by hand**, in `scripts/release_check.sh`, with the other long checks, which from release
+  5.0.0 on must pass before a release is pushed ([VERIFICATION.md](VERIFICATION.md#the-long-checks)). That means all of Part 2 and the
   re-elaboration. The re-elaboration is the part that can tell a proof by PM's derivation from a proof by
   decision. With ✱25 it measured 11 min 43 s with 8 jobs, comparing on normal forms (2 h 32 min the
   earlier way; [measured code](#measured-code), above), and it runs on our own machines only.
-- **Hypothesis recompilation stays part of `--full`** (the maintainer's ruling 68, 2026-10-14). The
-  recommendation called it optional: it found nothing beyond the term analysis, at 5 to 9 minutes (313 s
-  in the latest run with ✱25; 303 s, 308 s and 521 s in the three before it). It costs only time on our own machines.
+- **Hypothesis recompilation stays part of `--full`** (the maintainer's ruling 68). The
+  recommendation called it optional: it found nothing beyond the term analysis. It took 313 s in the run on
+  `608ba9d`, with ✱25, and costs only time on our own machines.
 - **The link to PM's text** that mutation cannot check is now `tests/test_regeneration.py`, a test in
   `tests/run_all.sh` ([above](#what-this-says-about-the-tie-to-pms-text)).

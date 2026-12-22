@@ -35,7 +35,7 @@ import PM.Star21
     ✱23·53  R ∩̇ S ∩̇ T = (R ∩̇ S) ∩̇ T                         Df   (`QF.relInter3`)
     ✱23·71  R ⊍ S ⊍ T = (R ⊍ S) ⊍ T                         Df   (`QF.relUnion3`)
   ✱23·02 is read from the 1910 print: the Gutenberg transcription drops the R of "R ∩̇ S" (the text
-  audit's Vol I list, entry 9, checked against the scan). The transcription writes the sign of ✱23·04
+  audit's Vol I list, checked against the scan). The transcription writes the sign of ✱23·04
   as ∸ there and as a dotted minus from ✱23·392 on; they are one sign, read as ∸ throughout. At ✱23·81
   the 1910 print has `∸R ⪽ ∸S` on the right (checked against the scan, p. 228), which is not a theorem;
   the transcription has `∸S ⪽ ∸R`, the analogue of ✱22·81, and that corrected statement is the one proved.
@@ -331,7 +331,7 @@ theorem q23_45_iff [Reducibility S] (R S' T : V a → V b → QF V) :
           (q11_33 _ _)                                                            -- [✱23·33 . ✱10·413]
 
 /-- ✱23·45 `⊢ : R ⪽ S . R ⪽ T . ⊃ . R ⪽ S ∩̇ T`, as printed (p. 227): an implication, where its analogue
-    ✱22·45 (p. 221) has ≡ (checked against the scan, 2026-10-14; the Gutenberg transcription has ⊃ too).
+    ✱22·45 (p. 221) has ≡ (checked against the scan; the Gutenberg transcription has ⊃ too).
     PM prints no proof; ✱22·45's lines give the equivalence (`q23_45_iff`, kept as a variant because
     ✱23·74's proof uses it), and its ⊃ half is taken as the ledgers' tacit "definitions" step. -/
 theorem q23_45 [Reducibility S] (R S' T : V a → V b → QF V) :

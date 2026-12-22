@@ -7,11 +7,15 @@ the decisions log ([TYPES_DESIGN.md](TYPES_DESIGN.md) §5).
 ## 1. Faithful to the 1910 print, with page citations
 
 The text formalized is the first edition of *Principia Mathematica* (Vol. I, 1910), not the 1925 second
-edition. Every design choice that rests on PM cites the page of the 1910 print that warrants it.
+edition. The one rule taken from the second edition is a registered repair: ✱9 by its own method, in the
+working reading, uses Russell's ✱8·13 ([REPAIRS.md](REPAIRS.md), R1). Every design choice that rests on PM
+cites the page of the 1910 print that warrants it.
 
 - Statements are read from the print, through the Gutenberg transcription checked against scans of the print
   by the companion text audit. Where the transcription and the print differ, the print is followed and the
-  difference is reported (✱1·4, ✱4·42, ✱23·02; [FIDELITY.md](FIDELITY.md)).
+  difference is reported (✱1·4, ✱4·42, ✱23·02; [FIDELITY.md](FIDELITY.md)), except where the transcription
+  applies a correction that Whitehead and Russell published: there the corrected statement is proved, and
+  the difference is reported (✱23·81, ✱25·37, ✱25·412).
 - Proofs follow PM's own: one Lean line per line of a *Dem.*, or one step per proposition of a bracketed
   hint. What a proof needs beyond that is recorded, not silently supplied ([FIDELITY.md](FIDELITY.md)).
 - Apparent slips in the print itself are reported, not corrected in silence ([FIDELITY.md](FIDELITY.md)).
@@ -22,8 +26,10 @@ edition. Every design choice that rests on PM cites the page of the 1910 print t
 Nothing a proof relies on is left for the reader to infer. Where a structural step recurs, it is folded into
 a named lemma or a `calc` chain, so that it is stated once and visible wherever it is used, not hidden.
 
-- Every PM proposition a proof uses is listed in its ledger row: PM's citations, the steps PM leaves tacit
-  (named in each row and in the file headers), glue, and every other proposition with the reason.
+- Every PM proposition a proof uses is listed in its ledger row, for the chapters that have a ledger (✱2–✱5,
+  ✱9 by its own method, and ✱11 on; for ✱9–✱10 by ✱10's method the docstrings name the steps PM leaves
+  tacit): PM's citations, the steps PM leaves tacit (named in each row and in the file headers), glue, and
+  every other proposition with the reason.
   `Checks/LedgerCheck.lean` checks this against the proof terms, and the converse: what a row claims as
   used, its proof uses ([FIDELITY.md](FIDELITY.md)). The ✱2–✱5 ledgers are not yet checked this way.
 - Displayed chains are `calc` blocks, one line per PM line, joined by `Trans` instances proved once
@@ -62,9 +68,9 @@ A reader can tell from a theorem which of PM's rules its proof uses, and nothing
 ## 5. Check PM's claims
 
 When PM asserts something about its own system (that two methods are equivalent, that proofs carry over "by
-merely repeating previous proofs", that one hierarchy "can be derived" from another, that a construction
-"covers all the cases"), we treat the assertion as a theorem to check in Lean, not an assumption to adopt.
-Each such claim is listed in [PM_CLAIMS.md](PM_CLAIMS.md) with its page and status.
+merely repeating previous proofs", that one hierarchy "can, therefore, be derived" from another, that a
+construction "covers all the cases"), we treat the assertion as a theorem to check in Lean, not an assumption
+to adopt. Each such claim is listed in [PM_CLAIMS.md](PM_CLAIMS.md) with its page and status.
 
 - A claim that is built into the formalization rather than proved is marked **assumed**, with the reason
   (for example, PM's extension of the axiom of reducibility to functions of functions is built in: ✱12·1
@@ -76,7 +82,7 @@ Each such claim is listed in [PM_CLAIMS.md](PM_CLAIMS.md) with its page and stat
 
 ## 6. Search prior work first
 
-Before any task is started, and as the first step of every task, prior work is searched in depth: existing
+Before any task is started, and as the first step of every task, prior work is to be searched in depth: existing
 formalizations (Lean, Rocq/Coq, Isabelle, HOL, Metamath, Mizar, Agda), papers, theses, talks and
 repositories. Several independent search and deep-research tools are used and their findings compared. An
 earlier search found a formalization of PM that had gone much further than expected.
@@ -87,18 +93,18 @@ earlier search found a formalization of PM that had gone much further than expec
   whether it can be reused, and how well each finding is established (the evidence levels are defined in
   [How the plan is organized](ROADMAP.md#how-the-plan-is-organized)). "Not found" means not found by the
   searches so far.
+- A task whose search is still to be made is marked *not yet searched* there, also when its work has begun
+  or is done.
 - Code is never copied from unlicensed repositories; ideas only.
-- The searches are cheap and independent of each other, so they run ahead of the work they inform.
+- The searches are cheap and independent of each other, so they can run ahead of the work they inform.
 
 ## 7. The order is a plan, not a contract
 
-Work moves when it fits better elsewhere or costs little, and the reason is recorded.
+Work moves when it fits better elsewhere or costs little, and the reason for its place is recorded.
 
 - A task that is small, or independent of the rest, is done early rather than in its place in the plan.
 - A task placed later than its dependencies require is marked *by choice*, with the reason, so that a
   choice is not mistaken for a dependency.
-- When a task moves, [ROADMAP.md](ROADMAP.md) records where it was and why
-  ([data/roadmap.json](../data/roadmap.json), field `moved`).
 
 ## 8. One source, many checkers
 

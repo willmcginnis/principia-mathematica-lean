@@ -132,8 +132,8 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="58.0" y="889.3" font-size="12" class="t2">done · size S</text>
 <text x="30.0" y="965.3" font-size="15" font-weight="700" class="t1">Formalization platforms</text>
 <text x="42.0" y="1005.3" font-size="13" font-weight="700" class="t1">Export to formalization</text>
-<text x="42.0" y="1022.9" font-size="13" font-weight="700" class="t1">platforms, with a private</text>
-<text x="42.0" y="1040.6" font-size="13" font-weight="700" class="t1">pilot on Prove2Me (✱1–✱5)</text>
+<text x="42.0" y="1022.9" font-size="13" font-weight="700" class="t1">platforms, starting with</text>
+<text x="42.0" y="1040.6" font-size="13" font-weight="700" class="t1">Prove2Me (✱1–✱5)</text>
 <circle cx="47.0" cy="1057.3" r="4.25" class="spo"/>
 <path d="M47.0,1052.3 A5,5 0 0 1 47.0,1062.3 Z" class="sp"/>
 <text x="58.0" y="1061.3" font-size="12" class="t2">in progress · size S</text>

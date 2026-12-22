@@ -2,7 +2,7 @@
 
 The proofs are checked by Lean's kernel when the project is built. This page covers what the extra check
 files report, which Lean axioms are used and by what, and which theorem uses which of PM's rules. Figures are
-for the commit named in [PROGRESS.md](PROGRESS.md).
+for the commit named in [PROGRESS.md](PROGRESS.md), except where another commit is named.
 
 ## Commands and expected results
 
@@ -13,7 +13,7 @@ of `tests/run_all.sh`, also need git, network access on their first run and Rust
 
 | Command | Expected result |
 |---|---|
-| `lake build` | builds every file, and the pinned statements of `Checks/PinnedStatements.lean`, with no errors (68 jobs) |
+| `lake build` | builds every file under `PM/`, `Checks/PinnedStatements.lean` (the pinned statements) and `Checks/Canon.lean`, with no errors (68 jobs); the other check files are run by the commands below |
 | `lake env lean AxiomCheck.lean` | 2039 declarations, every public theorem of every file under `PM/` (check theorems included) and the public `def` and `abbrev` declarations written in the source whose full names contain "model", ignoring case; 2032 report "does not depend on any axioms", the other 7 are the three propositional metatheorems and the four declarations of the classical collapse model (below) |
 | `lake env lean AllAxioms.lean` | every declaration under `PM` (3854, with the check theorems of Checks/PinnedStatements.lean) and the 42 private declarations of the PM modules; it lists the 40 that use one of Lean's axioms |
 | `lake env lean RedCheck.lean` | which declarations use ✱12·1 / ✱12·11 or comprehension, from the proofs, compared with the signatures: 0 disagreements among the 770 PM propositions. It must flag its own test `RedCheckTest.red_with_explicit_evidence`, and fails if it does not |
@@ -23,12 +23,12 @@ of `tests/run_all.sh`, also need git, network access on their first run and Rust
 | `lake env lean Checks/LedgerCheck.lean` | citations against proof terms: every proposition a `PM/Chain.lean` docstring cites is used by its proof (15 declarations), every PM proposition the proof of a ✱11–✱25 ledger row uses is listed in the row (512 rows), and, conversely, every proposition the row claims as used (`cited_used`, `extra_used`, `glue`) is used by the proof, through helpers (a definition counts where a declaration realizing it is referenced, a primitive proposition where its constructor is applied); the same both ways for the ledger of ✱9's own method, `data/star9f_ledger.json` (36 rows with a proof, for the working reading C and, for ✱9·31, also L and the cross-check B; 7 more are built into the syntax); 0 disagreements, and nothing left unresolved in `tests/ledger_unlisted_uses.txt` or `tests/ledger_unused_claims.txt`. `tests/ledger_negative.sh` (a step of run_all.sh) checks that a fabricated claim, a fabricated definition and a removed use each make it fail. The ✱2–✱5 ledgers are not checked against the proofs |
 | `lake env lean Checks/Star9Readings.lean` | ✱9 under its four readings (A as printed; C as printed + ✱8·13, the working reading; L, Landini's ✱9+, a cross-check; B, the cross-check): for each ✱9 proposition the readings under which it is derived, read from the Lean statements, the one-variable cases of ✱1·2–✱1·6 left by each search, and the coverage with drinkers under A, C and L, and where C's proofs use ✱8·13 and L's use Switch (occurrences of `Thm9.exch` and `Thm9.switch` in the proof terms, ✱8·13's by the kinds of the quantifiers it exchanges; each combination of p. 142 searched again without and with the rule, and with drinkers, the drinkers counted); `scripts/star9_readings.py` writes them to [STAR9_READINGS.md](STAR9_READINGS.md), and `tests/test_star9_readings.py` pins them |
 | `python3 scripts/mutation/mutate.py --quick` | the quick tier of the statement mutation ([STATEMENT_MUTATION.md](STATEMENT_MUTATION.md)), a step of `run_all.sh` and a check an export must pass before upload; runs `lake build` first: no unused hypothesis in the theorems written in the source (the 316 check theorems included), the seven planted cases flagged; no proof term of 13 sampled ✱1–✱5 statements accepts any of their 469 one-change mutants; about 10 s on an idle machine |
-| `python3 scripts/mutation/mutate.py --full` | before a release (below): the same for all 198 ✱1–✱5 statements and every one from ✱9 on (801, and 16,512 mutants in all, with ✱25), with hypotheses replaced by `True` and recompiled, and the proof scripts re-elaborated against every tautological mutant of the ✱1–✱5 statements proved in the replay files (all but ✱1·2–✱1·6, `Thm`'s constructors, which have no script); no mutant survives, and `scripts/mutation/expected.json` lists no finding (since 2026-10-16; before, 14 renamings survived, accepted by eight natural-deduction proofs that are now explicit terms, [STATEMENT_MUTATION.md](STATEMENT_MUTATION.md#results)); the kernel compares each proof's type with each mutant on normal forms ([STATEMENT_MUTATION.md](STATEMENT_MUTATION.md#how-a-mutant-is-compared)); 11 min 43 s with ✱25 and 8 jobs on an otherwise idle machine, with a maximum resident set of about 1.94 GiB for any one process (2026-10-15, on the Lean code and scripts of `608ba9d`, [STATEMENT_MUTATION.md](STATEMENT_MUTATION.md#measured-code); 2 h 32 min and about 22 GiB comparing the earlier way, on the Lean code and scripts of `07f82e0`; [STATEMENT_MUTATION.md](STATEMENT_MUTATION.md#how-to-run)) |
+| `python3 scripts/mutation/mutate.py --full` | run by hand, with `scripts/release_check.sh` ([below](#the-long-checks)): the same for all 198 ✱1–✱5 statements and every one from ✱9 on (801, and 16,512 mutants in all, with ✱25), with hypotheses replaced by `True` and recompiled, and the proof scripts re-elaborated against every tautological mutant of the ✱1–✱5 statements proved in the replay files (all but ✱1·2–✱1·6, `Thm`'s constructors, which have no script); no mutant survives, and `scripts/mutation/expected.json` lists no finding (a full run on the Lean code of `1b3c4e6`; on earlier code, the `608ba9d` run timed below included, 14 renamings survived, accepted by eight natural-deduction proofs that are now explicit terms; [STATEMENT_MUTATION.md](STATEMENT_MUTATION.md#results)); the kernel compares each proof's type with each mutant on normal forms ([STATEMENT_MUTATION.md](STATEMENT_MUTATION.md#how-a-mutant-is-compared)); 11 min 43 s with ✱25 and 8 jobs on an otherwise idle machine, with a maximum resident set of about 1.94 GiB for any one process (2026-10-15, on the Lean code and scripts of `608ba9d`, [STATEMENT_MUTATION.md](STATEMENT_MUTATION.md#measured-code); 2 h 32 min and about 22 GiB comparing the earlier way, on the Lean code and scripts of `07f82e0`; [STATEMENT_MUTATION.md](STATEMENT_MUTATION.md#how-to-run)) |
 | `python3 scripts/kernel_census/census.py --ratchet` | the features of Lean's kernel that the PM derivations and their closure use equal `tests/expected_kernel_features.txt`, the axiom users equal `tests/expected_axiom_users.txt`, and the declarations of those closures used at a universe level above `Type` equal `tests/expected_levels.txt` ([KERNEL_CENSUS.md](KERNEL_CENSUS.md)); about 15 s, run by `tests/test_kernel_census.py` |
 | `python3 scripts/kernel_census/census.py --check` | the full kernel census (the static walk of every declaration and its closure; the kernel's re-check of each theorem, definition and opaque constant, with its unfoldings recorded, inductive types, constructors, recursors and `partial` or `unsafe` definitions excepted; the check theorems included) agrees with the tables of [KERNEL_CENSUS.md](KERNEL_CENSUS.md); about 80 s, not part of `run_all.sh` |
 | `python3 scripts/external_checkers.py` | the proofs re-checked by two kernels independent of Lean's, con-leche and nanoda, on an export of `PM` and `Checks.PinnedStatements`, with a scan of the export, the checkers' counts reconciled with it, a check that no declaration of the repository has an implementation attribute, and ten negative controls ([below](#external-checkers)); a step of `run_all.sh`; the first run fetches and builds the tools (about 3 min more), later runs take about 3 min |
-| `tests/run_all.sh` | the regression tests of [tests/](../tests/README.md) and all of the above but `mutate.py --full` and `census.py --check` (`SKIP_SLOW=1` leaves out ClauseSearch, `SKIP_EXTERNAL=1` the external checkers); ends with "all checks passed" |
-| `scripts/release_check.sh` | before a release (below): `tests/run_all.sh`, then the checks that run only before a release; ends with "all release checks passed" |
+| `tests/run_all.sh` | the regression tests of [tests/](../tests/README.md) and all of the above but `mutate.py --full` and `census.py --check` (`SKIP_SLOW=1` leaves out ClauseSearch, `SKIP_EXTERNAL=1` the external checkers); ends with "all checks passed", or, if something was left out, a Python test that skipped itself included, says so and names it |
+| `scripts/release_check.sh` | run by hand ([below](#the-long-checks)): `tests/run_all.sh`, then the long checks; ends with "all release checks passed" only if every one of them ran and passed |
 
 `AxiomCheck.lean` is generated by `scripts/gen_axiomcheck.py` ([scripts/README.md](../scripts/README.md)).
 It covers every public theorem of every file under `PM/`, found by globbing, with its namespace (the ✱2–✱5
@@ -49,18 +49,43 @@ The repository contains no `sorry`, no `native_decide`, no `axiom` declaration, 
 Lean requires unsafe code to enable initializers before it re-elaborates a file. `tests/run_all.sh`
 allows exactly that line.
 
-### Before a release
+### The long checks
 
-Checks that take long, or need what the repository does not depend on, run on our own machines before a
-release (an export to Prove2Me, or a release of the repository), not on every push.
-`scripts/release_check.sh` runs them all, after every standing check of `tests/run_all.sh`
-(`SKIP_STANDING=1` leaves those out):
+Some checks take longer, or need tools that the proofs do not. We run them on our own machines, not on every
+push. `scripts/release_check.sh` first checks nanoda's pin and fetches Mathlib, then runs the standing checks
+(`tests/run_all.sh`), and then the checks in the table below. Releases 1.0.0 to 4.0.0 were pushed without a
+passing run of it. From 5.0.0 on, a release is pushed only after the script has passed on the commit pushed.
+The results of the external checkers and of the full statement mutation recorded on this page name the code
+they were obtained on.
+
+A complete run needs the three Metamath verifiers of `tests/test_pm_mm.py`, and the sources of Lean and
+Mathlib at the commits to which data/naming/counterparts.json pins the counterparts. With `D` a directory
+outside the repository:
+
+```
+bash scripts/pm_mm/fetch_verifiers.sh "$D/verifiers"
+export PM_MM_METAMATH="$D/verifiers/metamath" PM_MM_CHECKMM="$D/verifiers/checkmm"
+export PM_MM_MMVERIFY="$D/verifiers/mmverify.py" COUNTERPART_SOURCES="$D/src"
+for pin in leanprover/lean4@819816b2e0a3bf405af45ae5c7af2491d8f5bee6 \
+           leanprover-community/mathlib4@0df444a360eaa60ab8c11dca51a86af692955474; do
+  repo=${pin%@*} commit=${pin#*@}
+  dir="$COUNTERPART_SOURCES/${repo#*/}-$commit"
+  git init -q "$dir" && git -C "$dir" fetch -q --depth 1 "https://github.com/$repo" "$commit" &&
+    git -C "$dir" checkout -q FETCH_HEAD
+done
+scripts/release_check.sh
+```
+
+The script stops at once if one of the four settings exported above is missing. It exits with 0 only if
+every check ran and passed. `SKIP_STANDING=1` asks for a partial run, without the standing checks. A run
+that passed but left something out, a Python test that skipped itself included, names it in its last line
+and exits with 3.
 
 | Check | Expected result |
 |---|---|
-| `python3 scripts/external_checkers.py --nanoda-upstream require` | as in `run_all.sh` ([below](#external-checkers)), and nanoda's pin must be the head of its repository; the standing checks run without this step (`SKIP_EXTERNAL=1`), so it runs once |
+| `python3 scripts/external_checkers.py --nanoda-upstream require` | as in `run_all.sh` ([below](#external-checkers)), and nanoda's pin must be the head of its repository: `scripts/release_check.sh` checks that before anything else, and stops at once if it is not; the standing checks run without this step (`SKIP_EXTERNAL=1`), so it runs once |
 | `python3 scripts/mutation/mutate.py --full` | as above; 703 s, 11 min 43 s, with ✱25 and 8 jobs on an otherwise idle machine, and about 1.94 GiB of memory for any one process (2026-10-15, on the Lean code and scripts of `608ba9d`, [STATEMENT_MUTATION.md](STATEMENT_MUTATION.md#measured-code)); "statement mutation: no unexpected finding". `mutate.py --compare-methods` (not part of the release check) runs both comparisons side by side and must report no disagreement; it takes as long as the earlier comparison ([STATEMENT_MUTATION.md](STATEMENT_MUTATION.md#how-a-mutant-is-compared)) |
-| `lake exe cache get`, then `lake env lean MathlibCounterparts.lean`, in `Checks/MathlibCounterparts/` | the 14 Mathlib counterparts of ✱1–✱5 (data/naming/counterparts.json) compiled against Mathlib `0df444a` with its Lean v4.33.1: each states PM's formula exactly, by the criterion of [NAMING.md](NAMING.md#counterparts), and its `classical` flag matches the axioms its proof uses; prints "Mathlib counterparts: 14 checked by Lean against Mathlib 0df444a". A Lake project of its own, so the repository's `lake build` needs no Mathlib; the first `lake exe cache get` downloads Mathlib's build, a few GB |
+| `lake exe cache get`, then `lake env lean MathlibCounterparts.lean`, in `Checks/MathlibCounterparts/` | the 14 Mathlib counterparts of ✱1–✱5 (data/naming/counterparts.json) compiled against Mathlib `0df444a` with its Lean v4.33.1: each states PM's formula exactly, by the criterion of [NAMING.md](NAMING.md#counterparts), and its `classical` flag matches the axioms its proof uses; prints "Mathlib counterparts: 14 checked by Lean against Mathlib 0df444a". A Lake project of its own, so the repository's `lake build` needs no Mathlib; the first `lake exe cache get`, which `scripts/release_check.sh` runs before the standing checks because two of the Python tests need it, downloads Mathlib's build, a few GB |
 | with `COUNTERPART_SOURCES=DIR`: `python3 scripts/export_names.py --check --verify-counterparts DIR` | each counterpart's file and line, and a Mathlib one's header and `variable` line, in checkouts of the pins at `DIR/<repository>-<commit>` |
 
 An export also runs its own checks before upload, with the platform's Lean
@@ -83,11 +108,11 @@ All three are fetched from their repositories at pinned commits and built by the
 |---|---|---|
 | lean4export | `leanprover/lean4export` at `076e8e5` (tag v4.34.0; export format 3.1.0) | Lean's exporter: reads the `.olean` files the build wrote and writes every declaration as JSON lines. Built with this repository's toolchain (Lean v4.34.1), which the script writes over the tag's `lean-toolchain` |
 | con-leche | `leanprover/con-leche` at `c26f793` (2026-10-14), built with its own toolchain, Lean v4.35.0-rc3 | a kernel written in Lean, with its own term representation, run with `--verified`: the mode with the extra comparisons its consistency proof relies on |
-| nanoda | `ammkrn/nanoda_lib` at `e0d76f5` (crate version 0.4.23), built with `cargo build --release --locked` (measured with rustc 1.99.0) | a kernel written in Rust |
+| nanoda | `ammkrn/nanoda_lib` at `7aa17cf` (crate version 0.4.33), built with `cargo build --release --locked` (measured with rustc 1.99.0) | a kernel written in Rust |
 
 Ruling 69 asks for pinned versions, with nanoda kept current. `--nanoda-upstream require`, which the release
 check passes, fails unless the pin is the head of nanoda's repository (or if that repository cannot be
-reached); the standing checks only report it. On 2026-10-15 `e0d76f5` was the head.
+reached); the standing checks only report it.
 
 ### What is exported
 
@@ -99,8 +124,8 @@ these exclusions, all the pinned exporter's (DOCUMENTED by its source, `Main.lea
 - names Lean marks internal are not exported for their own sake, only where an exported declaration uses
   them;
 - declarations marked `unsafe` or `partial` are never exported (the exporter's `--export-unsafe`, not
-  used, would include them). Under `PM/` and `Checks/` there are 44, all the compiler's `…._unsafe_rec`
-  copies of recursive definitions, whose logical definitions are exported (MEASURED, below);
+  used, would include them). Under `PM/` and `Checks/` there were 44 at `8dbf6e2`, all the compiler's
+  `…._unsafe_rec` copies of recursive definitions, whose logical definitions are exported (MEASURED, below);
 - the export is logical: it carries each declaration's type and value, not the compiler's attributes. An
   `@[implemented_by]` or `@[extern]` attribute, which has compiled code replace a definition's own, is
   not in it, so neither the checkers nor the scan see one. Such code matters to a proof only through
@@ -155,16 +180,19 @@ ones (`propext`, `Quot.sound`, `Classical.choice`), `sorryAx`, and `Lean.trustCo
   3 (`sorryAx`, `Lean.ofReduceBool`, `Lean.ofReduceNat`). A checker that stops early, or skips more than
   it says, fails the step even with exit code 0.
 - `scripts/implementation_attributes.lean`, run on the built environment of `PM` and
-  `Checks.PinnedStatements`, finds no `@[implemented_by]` or `@[extern]` attribute on any of the 3,444
-  declarations of modules under `PM` or `Checks` (internal names included), and lists their 44 `unsafe`
-  or `partial` ones, which the export leaves out; a declaration with either attribute fails the step.
+  `Checks.PinnedStatements`, found at `8dbf6e2` no `@[implemented_by]` or `@[extern]` attribute on any of
+  the 3,444 declarations of modules under `PM` or `Checks` (internal names included), and listed their 44
+  `unsafe` or `partial` ones, which the export leaves out; a declaration with either attribute fails the step.
 
 ### Negative controls
 
-Each rule is seeded with a fault (ruling 59), every run: a small module is compiled, the closure of its
-one theorem exported, and each checker named must reject it, the scan for the reason planted.
+Each rule is seeded with a fault (ruling 59), every run: a small module is compiled, the closure of its one
+theorem exported, and each checker named must reject it: con-leche and nanoda with the exit code and message
+they give for an axiom they do not admit, naming the planted one, and the scan for the reason planted.
+con-leche and nanoda may accept a control they are not required to reject; but if either gives no verdict,
+because it was killed or stopped on an error of its own, the control fails.
 
-| Control | Must reject it | What happens (MEASURED, 2026-10-15) |
+| Control | Must reject it | What happens (MEASURED, 2026-10-15, with nanoda at `e0d76f5`; the same at `7aa17cf`) |
 |---|---|---|
 | `theorem bad_sorry : False := sorry` | con-leche, nanoda, the scan | con-leche: "use of the sorryAx axiom"; nanoda panics on the skipped `sorryAx`; the scan: `sorryAx` named |
 | a stray `axiom stray_axiom : False`, used | con-leche, nanoda, the scan | con-leche: "non-standard axiom"; nanoda panics on it; the scan: an axiom not among the seven |
@@ -179,17 +207,17 @@ one theorem exported, and each checker named must reject it, the scan for the re
 
 nanoda's rejections are panics (exit 101), not error reports. The last two are valid logical definitions,
 which every checker accepts; they are not exported, but read by `scripts/implementation_attributes.lean`
-from the compiled module, as the repository's declarations are. `tests/test_external_checkers.py`
-checks the scan's rules on small hand-written exports, one fault per rule, without running a checker:
-among them the two lookalike names, a definition named `«Lean.ofReduceBool»` that must pass, numeric
-and string components, and a component written with JSON escapes, so that a scan flattening names again
-fails it. It runs `main()` with each checker's output replaced, and requires a count that disagrees, or a
-crash, of either checker to fail the step; and it checks that both scripts run the step.
+from the compiled module, as the repository's declarations are. `tests/test_external_checkers.py` checks the
+scan's rules on small hand-written exports, one fault per rule, without running a checker: among them the
+two lookalike names, a definition named `«Lean.ofReduceBool»` that must pass, numeric and string components,
+and a component written with JSON escapes, so that a scan flattening names again fails it. It runs `main()`
+with each checker's output replaced, and requires a count that disagrees, or a crash of either checker, on
+the proofs or on a control, to fail the step; and it checks that both scripts run the step.
 
 ### Figures
 
-MEASURED on 2026-10-15 on the PM code of `8dbf6e2`, with the script as committed with this section, 4
-threads for each checker, the commands niced, on a machine with 8 cores: the run started at a load
+MEASURED on the PM code of `8dbf6e2`, with the script as committed with this section, which pinned nanoda at
+`e0d76f5` (crate version 0.4.23), 4 threads for each checker, the commands niced, on a machine with 8 cores: the run started at a load
 average of 1.36 (other work on the machine) and ended at 3.15, with a peak of about 4.5 while the checkers
 ran. The tools were built by an earlier run; their builds are those of the first run of the script
 (load 0.08 at its start). Peak memory is the maximum resident set of the step's process tree.
@@ -210,9 +238,13 @@ controls, took 2 min 34 s from a load of 0.05; its first run, the tools built in
 
 ### What these checks show, and what they do not
 
-They show that two kernels other than Lean's, one written in Lean and one in Rust, accept every
-declaration of the export, PM's proofs and the pinned statements among them, under the axiom policy
-above; and that no declaration of the export rests on `sorryAx` or on compiled code.
+The run above shows that two kernels other than Lean's, one written in Lean and one in Rust, accept every
+declaration of the export of `8dbf6e2`, that commit's PM proofs and pinned statements among them, under
+the axiom policy above; and that no declaration of that export rests on `sorryAx` or on compiled code.
+With nanoda at `7aa17cf`, every part of the step also passed on release 3.0.0 (`11fd166`): con-leche
+accepted its 168,558 declaration records, and nanoda checked 176,549 declarations, as the export's counts
+require. This page gives no figures for later code; from release 5.0.0 on the step has to pass before a
+release is pushed ([the long checks](#the-long-checks)).
 
 They do not show:
 
@@ -290,7 +322,7 @@ disagreements.
 |---|---|
 | none (hold in every system) | all 188 lifted ✱2–✱5 (`QL.t…`); all of ✱9–✱11; ✱13·1, ✱13·15, ✱13·17, ✱13·18, ✱13·19; ✱14·1, ✱14·101, ✱14·11, ✱14·111, ✱14·112, ✱14·113, ✱14·121, ✱14·18, ✱14·201, ✱14·21, `q14_21_neg`, ✱14·24, ✱14·271, ✱14·272, ✱14·28, ✱14·34; ✱20·1, ✱20·11, ✱20·111, ✱20·6, ✱20·61, ✱20·62, ✱20·63, ✱20·633, ✱20·64; ✱21·1, ✱21·11, ✱21·111, ✱21·6, ✱21·61, ✱21·62, ✱21·63, ✱21·633, ✱21·64; ✱22·1, ✱22·4, ✱22·42, ✱22·44, ✱22·441, ✱22·46; ✱23·1, ✱23·4, ✱23·42, ✱23·44, ✱23·441, ✱23·46; ✱24·5, ✱24·58; ✱25·5, ✱25·58 |
 | `Reducibility` (✱12·1, ✱12·11) | `q12_1`, `q12_11`, `q12_1_var`, `q12_11_var`; ✱13·101, ✱13·11, ✱13·12, ✱13·13, ✱13·14, ✱13·16, ✱13·171, ✱13·172, ✱13·181, ✱13·182, ✱13·183, ✱13·191–✱13·196, ✱13·21, ✱13·22, ✱13·3; ✱14·12, ✱14·122, ✱14·123, ✱14·124, ✱14·13, ✱14·131, ✱14·14, ✱14·142, ✱14·144, ✱14·145, ✱14·15, ✱14·16, ✱14·17, ✱14·171, ✱14·2, ✱14·202–✱14·205, ✱14·22, ✱14·23, ✱14·241, ✱14·242, ✱14·25, ✱14·26, ✱14·27, ✱14·3, ✱14·31, ✱14·32, ✱14·33, ✱14·331, ✱14·332; ✱20·112–✱20·59, ✱20·7–✱20·81; ✱21·112–✱21·58, ✱21·7–✱21·71; the other 66 of ✱22's 72, the other 66 of ✱23's 72, the other 68 of ✱24's 70 and the other 68 of ✱25's 70, and the variant `q23_45_iff`; `trap_empty`, `trap_unit` |
-| `Comprehension` | `q12_1_of_var` (and the rule statements `comprehension1`, `comprehension2`) |
+| `Comprehension` | `q12_1_of_var` (and the rule statements `comprehension1`, `comprehension2`); `trap_unit_compr` |
 
 RedCheck counts 406 PM propositions that use ✱12·1 or ✱12·11 and 1 that uses comprehension, the helper
 `q12_1_of_var` (not a numbered PM proposition). Besides the rule's own statements, 38 declarations that are

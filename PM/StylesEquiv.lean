@@ -1,7 +1,7 @@
 import PM.Pred.Styles
 /-!
-  `styles_equiv` (maintainer, 2026-10-11 evening, item (i)): with the axiom of reducibility, the styles of
-  predicativity derive exactly the same theorems.
+  `styles_equiv` (maintainer, item (i); docs/TYPES_DESIGN.md, acceptance test S2): with the axiom of
+  reducibility, the styles of predicativity derive exactly the same theorems.
 
   The styles differ only in which formulas comprehension accepts (PM/Pred/). With ✱12·1 / ✱12·11 every
   use of comprehension in one style can be replayed in another:

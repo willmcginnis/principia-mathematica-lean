@@ -15,6 +15,7 @@ import re
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # for `common`, however the tests are run
 from common import ROOT
@@ -236,17 +237,25 @@ class Reconciliation(unittest.TestCase):
     CL_OK = (0, "con-leche: accepted 167603 declarations (--verified)\n", "")
     ND_OK = (0, "Checked 175574 declarations with no typechecker errors, 1 pretty printer errors: [\n", "")
 
-    def run_main(self, cl, nd):
-        outputs = {"con-leche": cl, "nanoda": nd}  # what ext.run returns, by step label
+    def run_main(self, cl, nd, controls=None):
+        """main()'s exit code and output. The controls are taken to pass, or, given what the checkers return on
+        them by step label, they run: each export is written by hand, with the fault its control plants."""
+        outputs = {"con-leche": cl, "nanoda": nd, **(controls or {})}  # what ext.run returns, by step label
         saved = {k: getattr(ext, k) for k in ("build_tools", "run", "timed_scan", "run_controls",
                                               "run_attribute_controls", "attribute_scan")}
+
+        def run(label, cmd, out=None, **kw):
+            if controls and label.endswith("-export"):
+                seeded_export(label.removesuffix("-export")).write(out)
+            return outputs.get(label, (0, "", ""))
         with tempfile.TemporaryDirectory() as d:
             open(os.path.join(d, "pm.ndjson"), "w").close()
             os.mkdir(os.path.join(d, "logs"))
             ext.build_tools = lambda work, mirror, logs: {n: "tool" for n in ext.TOOLS}
-            ext.run = lambda label, cmd, **kw: outputs.get(label, (0, "", ""))
+            ext.run = run
             ext.timed_scan = lambda label, export, logs: (True, dict(self.REP))
-            ext.run_controls = lambda bins, work, jobs, logs: (True, [])
+            if controls is None:
+                ext.run_controls = lambda bins, work, jobs, logs: (True, [])
             ext.run_attribute_controls = lambda work, logs: (True, [])
             ext.attribute_scan = lambda *a: (True, {"declarations": 1, "attributed": [], "excludedCount": 0})
             argv, sys.argv = sys.argv, ["external_checkers.py", "--work", d, "--nanoda-upstream", "skip"]
@@ -293,6 +302,92 @@ class Reconciliation(unittest.TestCase):
             self.assertIn("FAILED: nanoda", out)
 
 
+def seeded_export(module):
+    """A small export with the fault the control plants, as the scan sees it."""
+    _, _, theorem, _, reason, axiom = next(c for c in ext.CONTROLS if c[0] == module)
+    e = Export().core()
+    if module == "NegQuotedCoreUser":
+        user = ext.N("Lean.reduceBool")
+        e.decl("opaque", user, 0, e.const(axiom))
+        e.decl("thm", theorem, 0, e.const(user))
+        return e
+    name = ext.N(axiom) if module == "NegQuotedAxiom" else axiom
+    if reason == "axiom":
+        e.decl("axiom", name)
+    e.decl("thm", theorem, 0, e.const(name))
+    return e
+
+
+def answers():
+    """What the two checkers returned on each control, by step label: con-leche's and nanoda's own messages."""
+    def declined(what):
+        return 2, "", f"con-leche: not implemented yet: {what} (--verified) t=0.0s\n"
+
+    def panic(theorem, axiom):
+        return 101, "", (f"\nthread 'thread_3' (3260509) panicked at src/tc.rs:238:17:\ninfer_const: declaration "
+                         f"{theorem} depends on {axiom} which was not found in the environment\nnote: run with "
+                         "`RUST_BACKTRACE=1` environment variable to display a backtrace\n")
+
+    out = {}
+    for module, _, theorem, _, reason, axiom in ext.CONTROLS:
+        out[f"{module}-con-leche"] = (
+            declined(f"non-standard axiom ({axiom}) [at axiom {axiom}, fold position 11]") if reason == "axiom" else
+            declined(f"use of the {axiom} axiom in value of {theorem} [at theorem {theorem}, fold position 297]")
+            if reason == "sorryAx" else (0, "con-leche: accepted 7 declarations (--verified)\n", ""))
+        out[f"{module}-nanoda"] = (
+            (0, "Checked 5 declarations with no typechecker errors, 1 pretty printer errors: [\n", "")
+            if axiom in ("Lean.trustCompiler", "Classical.choice") else panic(theorem, axiom))
+    return out
+
+
+class ControlVerdicts(unittest.TestCase):
+    """The negative controls with each checker's answer injected, the main export passing: a control passes
+    only if each checker named for it rejects the axiom it plants, and no checker ends without a verdict."""
+
+    def run_main(self, **changed):
+        controls = answers()
+        for label, result in changed.items():
+            controls[label.replace("_", "-", 1).replace("con_leche", "con-leche")] = result
+        return Reconciliation().run_main(Reconciliation.CL_OK, Reconciliation.ND_OK, controls)
+
+    def fails(self, *says, **changed):
+        code, out = self.run_main(**changed)
+        self.assertEqual(code, 1, out)
+        self.assertIn("FAILED: negative controls", out)
+        self.assertNotIn("negative controls rejected", out)
+        for text in says:
+            self.assertIn(text, out)
+
+    def test_the_recorded_answers_pass(self):
+        code, out = self.run_main()
+        self.assertIn(code, (0, None), out)
+        self.assertIn("negative controls rejected", out)
+        self.assertNotIn("NO VERDICT", out)
+
+    def test_a_crash_is_not_a_rejection(self):
+        # killed; an abort; an internal error of con-leche's (exit 3); an uncaught exception; no verdict, exit 0
+        for result in ((-9, "", ""), (-6, "", "failed to create thread"), (3, "", "con-leche: internal error"),
+                       (1, "", "uncaught exception: out of memory"), (0, "", "")):
+            with self.subTest(result=result):
+                self.fails("con-leche: NO VERDICT", NegSorry_con_leche=result)
+                self.fails("nanoda: NO VERDICT", NegSorry_nanoda=result)
+                # also where the checker is not required to reject
+                self.fails("nanoda: NO VERDICT", NegTrustCompiler_nanoda=result)
+
+    def test_a_panic_for_another_reason_is_not_a_rejection(self):
+        self.fails("nanoda: NO VERDICT", NegAxiom_nanoda=(101, "", "thread 'main' panicked at src/parser.rs:90"))
+        self.fails("con-leche: NO VERDICT", NegAxiom_con_leche=(2, "", "con-leche: not implemented yet: a quotient"))
+
+    def test_another_axiom_is_not_the_planted_one(self):
+        others = answers()
+        self.fails("con-leche: rejected for another axiom, stray_axiom",
+                   NegQuotedAxiom_con_leche=others["NegAxiom-con-leche"])
+        self.fails("nanoda: rejected for another axiom, sorryAx", NegAxiom_nanoda=others["NegSorry-nanoda"])
+
+    def test_acceptance_fails_where_rejection_is_required(self):
+        self.fails("con-leche: accepted", NegSorry_con_leche=(0, Reconciliation.CL_OK[1], ""))
+
+
 class Configuration(unittest.TestCase):
     """The pins, nanoda's configuration and the negative controls change only deliberately."""
 
@@ -300,7 +395,10 @@ class Configuration(unittest.TestCase):
         doc = (ROOT / "docs" / "VERIFICATION.md").read_text(encoding="utf-8")
         for name, (url, rev, _) in ext.TOOLS.items():
             self.assertRegex(rev, r"^[0-9a-f]{40}$")
-            self.assertTrue(f"`{rev[:7]}`" in doc, f"docs/VERIFICATION.md does not name {name}'s pin")
+            # in the table of the tools, not anywhere: the page also names pins its older results had
+            repository = url.removeprefix("https://github.com/")
+            self.assertIn(f"\n| {name.removesuffix('_lib')} | `{repository}` at `{rev[:7]}`", doc,
+                          f"the table of docs/VERIFICATION.md does not give {name}'s pin")
         self.assertEqual(ext.TARGETS, ["PM", "Checks.PinnedStatements"])
 
     def test_nanoda_configuration(self):
@@ -317,7 +415,7 @@ class Configuration(unittest.TestCase):
         both = {c[0]: c[3] for c in ext.CONTROLS}
         for module in ("NegSorry", "NegAxiom"):
             self.assertEqual(both[module], {"con-leche", "nanoda", "scan"})
-        for module, _, theorem, rejectors, _ in ext.CONTROLS:
+        for module, _, theorem, rejectors, _, _ in ext.CONTROLS:
             self.assertIn("scan", rejectors, module)
 
     def test_quoted_name_controls(self):
@@ -339,6 +437,22 @@ class Configuration(unittest.TestCase):
         self.assertIn("isExtern env c", lean)
 
 
+class PinOnly(unittest.TestCase):
+    def test_exit_codes(self):
+        """--pin-only: 0 if nanoda's pin is upstream's head, 1 if it is another commit or cannot be read, and
+        no tool is built."""
+        pin = ext.TOOLS["nanoda_lib"][1]
+        for head, code in ((pin, 0), ("0" * 40, 1), (None, 1)):
+            with self.subTest(head=head), \
+                    mock.patch.object(ext, "upstream_head", lambda name, head=head: head), \
+                    mock.patch.object(ext, "build_tools", side_effect=AssertionError("a tool was built")), \
+                    mock.patch.object(sys, "argv", ["external_checkers.py", "--pin-only"]), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                with self.assertRaises(SystemExit) as stop:
+                    ext.main()
+                self.assertEqual(stop.exception.code, code)
+
+
 class Wiring(unittest.TestCase):
     def test_run_all_and_release_check(self):
         run_all = (ROOT / "tests" / "run_all.sh").read_text(encoding="utf-8")
@@ -346,8 +460,14 @@ class Wiring(unittest.TestCase):
         release = (ROOT / "scripts" / "release_check.sh").read_text(encoding="utf-8")
         self.assertRegex(release, r"\npython3 scripts/external_checkers\.py --nanoda-upstream require "
                                   r"\|\| fail ")
-        self.assertRegex(release, r"\n\s*SKIP_EXTERNAL=1 bash tests/run_all\.sh \|\| fail ")
-        step = re.search(r'if \[ -z "\$\{SKIP_EXTERNAL:-\}" \]; then\n(.*?)\nfi\n', run_all, re.S)
+        self.assertRegex(release, r"\n\s*SKIP_SLOW=0 SKIP_EXTERNAL=1 PM_MM_REQUIRE_VERIFIERS=1 "
+                                  r"bash tests/run_all\.sh 2>&1 \| tee ")
+        # nanoda's pin first, stopping the script; then Mathlib, which two Python tests need; then the rest
+        order = [release.index(x) for x in ("\npython3 scripts/external_checkers.py --pin-only || {",
+                                            "lake exe cache get) \\\n", " bash tests/run_all.sh 2>&1",
+                                            "\npython3 scripts/external_checkers.py --nanoda-upstream")]
+        self.assertEqual(order, sorted(order))
+        step = re.search(r'if \[ "\$\{SKIP_EXTERNAL:-0\}" = 0 \]; then\n(.*?)\nelse\n', run_all, re.S)
         self.assertIsNotNone(step, "run_all.sh: the step is not behind SKIP_EXTERNAL")
         self.assertIn("python3 scripts/external_checkers.py", step.group(1))
 

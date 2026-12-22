@@ -57,9 +57,9 @@ import PM.Found9.Star9_31Printed
     over the matrix, and the (∃y′) from ∼(q ⊃ r) comes before the later (y). In a proof of the
     search's shape, in which ✱9·1 introduces each (∃) from a variable already introduced, y′ is
     chosen before y is introduced; the search finds no proof.
-  - The definitions as printed with the prenex Switch (`PrenexSwitch`, R5): 70 of 70. The prenex
-    Switch takes each to its prenex form with the universal quantifiers out first (`PE.readU`), where
-    the search succeeds; ✱1·2 `x` is ✱9·31 with the prenex Switch (`f9_31_prenex`).
+  - The definitions as printed with the prenex Switch (`PrenexSwitch`, R5): 70 of 70, given a variable of every
+    type, which only `t1_3` uses. The prenex Switch takes each to its prenex form with the universal quantifiers
+    out first (`PE.readU`), where the search succeeds; ✱1·2 `x` is ✱9·31 with the prenex Switch (`f9_31_prenex`).
   Whether ✱9's primitive propositions prove the cases not covered under A or B by a longer route
   (modus ponens with propositions that contain apparent variables, the route by which ✱9·31 is derived
   under A) is not settled here; under A they are proved, with drinkers, given a variable of every type,

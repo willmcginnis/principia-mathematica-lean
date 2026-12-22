@@ -11,14 +11,14 @@
 | `progress.json` | the progress record at one commit, which it names: Vol I by range and chapter (with, per chapter, whether it is counted by ✱10's method and where it is formalized by its own method), Vols II and III, the milestones in PM's text, the checks' unit, what the standing checks cover, counted from the files they read, and ✱9 by its own method (not counted in the tables: what each reading derives, from `star9f_ledger.json` and docs/STAR9_READINGS.md: `derived` and `not_derived` refer to proofs along PM's lines, `derived_without_rule` counts numbered ✱9 propositions with at least one proof that uses no exchange rule); nothing is entered by hand ([docs/PROGRESS.md](../docs/PROGRESS.md)) | `scripts/progress.py --update` (`--check` fails if it is not what git gives) |
 | `progress_history.json` | Vol I's progress at each dated release of `CHANGELOG.md`, measured from git at a commit chosen by rule and then stored and kept, or the reason a release cannot be measured; with a `"renamed"` table of release headings corrected after they were stored ([docs/HISTORY.md](../docs/HISTORY.md)) | `scripts/progress.py --update` (the same check) |
 | `roadmap.json` | the roadmap: groups, subgroups and tasks, each with status, size, dependencies, order, prior work and the rows of `docs/PM_CLAIMS.md` it checks, and the repositories whose source the prior work was read in, each at a full commit; and the work planned on another repository's board (`tracked_elsewhere`: its address once, each part's place on it once, what this repository builds of it, and its tasks and milestones as they stood when they moved); the companion repositories (`companions`), whose line on the README is generated from it ([docs/ROADMAP.md](../docs/ROADMAP.md)) | by hand; drawn and listed by `scripts/roadmap_chart.py`, its milestones drawn by `scripts/render.py` |
-| `star9f_ledger.json` | ✱9 by its own method (PM/Found9): one row per ✱9 number, and for ✱10·01, ✱10·1, ✱10·11, ✱10·12 proved in ✱9 ([docs/STAR9_FOUNDATION.md](../docs/STAR9_FOUNDATION.md)) | by hand, with the proofs |
+| `star9f_ledger.json` | ✱9 by its own method (PM/Found9): one row per ✱9 number, and for ✱10·01 (for an elementary φ), ✱10·1, ✱10·11 and ✱10·12 (for an elementary p), proved by ✱9's method ([docs/STAR9_FOUNDATION.md](../docs/STAR9_FOUNDATION.md)) | by hand, with the proofs |
 | `export_names.json` | the export name of every PM proposition the repository states, with its PM number, PM's name, slot, reading, the digests of its statement and of the definitions it uses, a descriptor for titles and search, and its source ([docs/NAMING.md](../docs/NAMING.md)) | `scripts/export_names.py` |
 | `export_names.lock` | export names that have been released, each with its Lean declaration, reading and digests; rows are only added; the 196 names of release 1.0.0 (✱1–✱5 and three results about the system), whose Merkle root `scripts/export_names.py --root` prints ([docs/VERSIONING.md](../docs/VERSIONING.md)) | `scripts/export_names.py --write-lock --chapters 1-5`, at a release |
 | `naming/vocabulary.json` | the closed list of words descriptors may use, and the word for each Lean connective | by hand |
 | `naming/readings.json` | the closed list of reading words (A `printed`, C `russell`, L `landini`, B `convention`, P `prenex`) | by hand |
 | `naming/readings.lock` | the reading words and meanings released, which never change; empty, since release 1.0.0 uses no reading | `scripts/export_names.py --write-lock`, at a release |
 | `naming/slots.json` | which items take the `_rule` slot besides Vol I's rules in words: the primitive propositions PM states as rules | by hand |
-| `naming/counterparts.json` | the 68 exact Lean and Mathlib counterparts of ✱1–✱5, each with its declaration, signature, the instantiation of its variables, statement, file and line at a pinned commit, whether it is classical or has an equivalence reversed, and how it is checked: the 54 of Lean's core by Lean (`Checks/Counterparts.lean`), the 14 of Mathlib by Lean against the pinned Mathlib (`Checks/MathlibCounterparts/`, before a release) and from their source (metadata, not names) | by hand, from an external review |
+| `naming/counterparts.json` | the 68 exact Lean and Mathlib counterparts of ✱1–✱5, each with its declaration, signature, the instantiation of its variables, statement, file and line at a pinned commit, whether it is classical or has an equivalence reversed, and how it is checked: the 54 of Lean's core by Lean (`Checks/Counterparts.lean`), the 14 of Mathlib by Lean against the pinned Mathlib (`Checks/MathlibCounterparts/`, run by hand with `scripts/release_check.sh`) and from their source (metadata, not names) | by hand, from an external review |
 | `naming/definition_bundles.json` | the names of the definition bundles an export uploads (`PM_core_<words>`), one per source module, with what each holds ([docs/NAMING.md](../docs/NAMING.md)) | by hand |
 | `pm_mm_roots.txt` | the subject of `metamath/pm.mm`: the 195 Lean theorems of the first subject of proof-checking-across-foundations, of which 193 are exported ([docs/PM_MM.md](../docs/PM_MM.md)) | by hand, copied from that project |
 | `pm_mm_sources.json` | PM's words for the items of pm.mm that PM states in words (✱1·1, ✱1·11, ✱1·7, ✱1·71, the paragraph on Df), which `vol1.jsonl` does not hold (its parser keeps only formulas: its statement of ✱1·1 is `p`), and the notes on ✱1·1 and ✱1·4 | `scripts/pm_mm/pm_mm.py sources --html HTML`, notes by hand |
@@ -33,11 +33,11 @@ files is in [docs/PROGRESS.md](../docs/PROGRESS.md).
 ## Sources and provenance
 
 `vol1.jsonl`, `vol1_items.json` and `vol2_labels.json` are derived from the HTML editions of Project
-Gutenberg eBooks #78050 (*Principia Mathematica*, Vol. I, release date February 26, 2026) and #78255 (Vol. II,
-March 20, 2026). These are transcriptions of the 1910 and 1912 printings, prepared by Distributed Proofreaders
-volunteers. The derived files reproduce the ebook's statements and proof lines (its LaTeX), its page markers
-and its labels. They do not reproduce the ebook's front or back matter, except that `naming/pm_names.json`
-reproduces Vol I's list of propositions referred to by names (each name, number and formula).
+Gutenberg eBooks #78050 (*Principia Mathematica*, Vol. I, release date February 26, 2026) and #78255 (Vol. II, <!-- source-date -->
+March 20, 2026). These are transcriptions of the 1910 and 1912 printings, prepared by Distributed Proofreaders <!-- source-date -->
+volunteers. The derived files reproduce the ebook's statements and proof lines (its LaTeX), its page markers and its labels. They do not reproduce the ebook's front or back
+matter, except that `naming/pm_names.json` reproduces Vol I's list of propositions referred to by names (each
+name, number and formula).
 
 The ebooks and the 1910–1913 books are in the public domain in the USA. Terms elsewhere may differ: in some
 countries copyright runs for a fixed period after an author's death, and for a joint work from the death of
@@ -57,8 +57,12 @@ in 1970. If you are outside the USA, check the laws of your country before using
 | `is_def`, `is_pp` | flagged as a definition (Df) or primitive proposition (Pp) by the parser |
 | `pos`, `occurrences` | offset of the label in the HTML; how many times the label occurs (the record kept is the one with a proof, hint or flag) |
 
-`vol1_items.json` corrects two of the parser's flags (✱1·11 and ✱3·03 are rules that PM marks Pp), adds ✱24·51
-(printed on p. 239; the transcription omits it and prints its Dem. under ✱24·5), and puts each item in one
+The transcription mistypes the labels of two items, `*24*51` (p. 239) and `*72*32` (p. 468), and the parser does
+not read a label so written. So `vol1.jsonl` has no row for ✱24·51 and gives its Dem. to ✱24·5; and its row for
+✱72·32 is the quotation in ✱72's summary (p. 462), without the Dem., which it gives to ✱72·312.
+
+`vol1_items.json` corrects two of the parser's flags (✱1·11 and ✱3·03 are rules that PM marks Pp), adds
+✱24·51, corrects the page of ✱72·32, and puts each item in one
 category: `assertion`, `Df`, `Pp` or `rule/prose` (a rule stated in words, ✱1–✱14 only).
 Counts: 3,231 assertions, 186 Df, 19 Pp, 14 rules in words. These counts are "from the Gutenberg text with a
 few corrections" in [docs/FORMALIZATION_COMPARISON.md](../docs/FORMALIZATION_COMPARISON.md).
@@ -97,7 +101,7 @@ rewritten to follow PM's Dem. or hint (they have `tacit`).
 | `page` | page of the 1910 print (`star*` only) |
 | `category` | `assertion`, `rule/prose` or `primitive` (`star*` only); `type` in `star9f` for ✱9·131 and ✱9·6–✱9·63, which are Lean's typing and not stated |
 | `method` | how the Lean proof is built (`explicit`: a term following PM's lines); in `star9f` also `primitive`, `not stated` (built into the syntax) and `open` (not proved; the note says what is) |
-| `pm_text` | what PM prints to follow: `dem`, `hint` or `none`; or `analogue`, the value of the maintainer's ruling 63 (2026-10-14): PM omits the proposition's proof and refers to an analogous earlier number, and our proof follows that analogue's proof, which `note` names and whose citations, translated, are `cited_used` and `cited_unused`. Used for all of ✱23 (whose proofs are those of the analogous propositions of ✱22, p. 226) and all of ✱25 (whose proofs "proceed precisely as in ✱24", p. 241), for the 14 rows of ✱21 where PM prints "Proof as in ✱20·…", and for ✱14·112 (as in ✱14·111) and ✱20·702 (as in ✱20·701) |
+| `pm_text` | what PM prints to follow: `dem`, `hint` or `none`; or `analogue`, the value of the maintainer's ruling 63: PM omits the proposition's proof and refers to an analogous earlier number, and our proof follows that analogue's proof, which `note` names and whose citations, translated, are `cited_used` and `cited_unused`. Used for all of ✱23 (whose proofs are those of the analogous propositions of ✱22, p. 226) and all of ✱25 (whose proofs "proceed precisely as in ✱24", p. 241), for the 14 rows of ✱21 where PM prints "Proof as in ✱20·…", and for ✱14·112 (as in ✱14·111) and ✱20·702 (as in ✱20·701) |
 | `cited_used`, `cited_unused` | PM's citations that the proof uses, and does not use |
 | `extra_used` | propositions used that PM does not cite (not chain glue, not a step in `tacit`) |
 | `tacit` | the steps PM leaves tacit throughout that the proof may use silently |
@@ -107,13 +111,15 @@ rewritten to follow PM's Dem. or hint (they have `tacit`).
 | `scan_check` | the result of checking the 1910 print (3 rows of `replay2_ledger.json`) |
 
 Rows per file: `replay2` 85; `star11` 55 (51 assertions, 4 rules); `star12` 2 (the primitive propositions
-✱12·1, ✱12·11); `star13` 25; `star14` 47; `star20` 53 (51 assertions, 2 rules); `star21` 46 (44
-assertions, 2 rules); `star22` 72; `star23` 72; `star24` 70; `star25` 70; `star9f` 43 (32 assertions, 6 primitive propositions, 5 rows on types). (`tests/test_data_readme.py` checks these counts against the files.) The 32 assertions of `star9f` are
-the 28 numbered ✱9 propositions and four of ✱10, all proved under the working reading C, the definitions
-as printed with Russell's ✱8·13 carried over: 32 of 32 (also under Landini's ✱9+, L; under the
-definitions as printed alone, ✱9·31 is derived only by another route than PM's; the row says so, and
-[docs/STAR9_READINGS.md](../docs/STAR9_READINGS.md) gives each reading). There is no ledger for ✱9–✱10 by
-✱10's method, the one the rest of the repository builds on; `star9f` is ✱9 by its own method.
+✱12·1, ✱12·11); `star13` 25; `star14` 47; `star20` 53 (51 assertions, 2 rules); `star21` 46 (44 assertions, 2
+rules); `star22` 72; `star23` 72; `star24` 70; `star25` 70; `star9f` 43 (32 assertions, 6 primitive
+propositions, 5 rows on types). (`tests/test_data_readme.py` checks these counts against the files.) The 32
+assertions of `star9f` are the 28 numbered ✱9 propositions and four of ✱10 (✱10·01 for an elementary φ, ✱10·12
+for an elementary p), all proved under the working reading C, the definitions as printed with Russell's ✱8·13
+carried over: 32 of 32 (also under Landini's ✱9+, L; under the definitions as printed alone, ✱9·31 is derived
+only by another route than PM's; the row says so, and [docs/STAR9_READINGS.md](../docs/STAR9_READINGS.md)
+gives each reading). There is no ledger for ✱9–✱10 by ✱10's method, the one the rest of the repository builds
+on; `star9f` is ✱9 by its own method.
 
 ## Overlap, precedence and how to total
 

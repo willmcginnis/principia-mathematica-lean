@@ -130,7 +130,7 @@ def hand_copied(c, ex):
             f"(on {c['after_inference']}, lines (2) and (3) of ✱9·5 and ✱9·501",
             f"on {c['of_cited']}, ✱9·25's, as the instance of ✱9·23",
             f"so it checks on {c['dem_lines_checked']} of PM's {c['lines_dem']}",
-            f"the other {a} numbered propositions and the four ✱10 assertions are derived without it",
+            f"the other {a} numbered propositions and the four ✱10 items are derived without it",
             f"**[MEAS]**, {c['lines']} of {c['lines']}, PM's {c['lines_dem']} printed lines among them",
             f"both derive the {n} numbered propositions along PM's lines (its Dem. lines for {c['dem']} of "
             f"the {n}, our reconstructions of its hints for {c['hint']})",

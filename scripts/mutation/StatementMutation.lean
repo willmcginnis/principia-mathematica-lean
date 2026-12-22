@@ -1063,7 +1063,8 @@ def targetsQ : MetaM (Array (Name × String × Expr × Expr)) := do
   return out
 
 /-- The fixed sample of ✱1–✱5 for `--quick`: ✱1·4 (whose mutants include the ebook's slip), ✱1·6, and
-    from each of ✱2–✱5 explicit terms and natural-deduction scripts of both replay files. -/
+    eleven explicit terms from ✱2–✱5, three of ✱2 from PM/Replay.lean and the others from
+    PM/Replay2.lean. -/
 def quickSample : Array Name := #[``PM.Thm.perm, ``PM.Thm.sum, ``PM.t2_06, ``PM.t2_15, ``PM.t2_32, ``PM.t2_74,
   ``PM.t3_43, ``PM.t3_47, ``PM.t4_22, ``PM.t4_7, ``PM.t4_87, ``PM.t5_32, ``PM.t5_75]
 

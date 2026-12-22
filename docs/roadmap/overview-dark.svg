@@ -41,8 +41,8 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <line x1="24" y1="764.66" x2="876" y2="764.66" class="rule"/>
 <text x="24.0" y="42.0" font-size="24" font-weight="700" class="t1">Roadmap</text>
 <text x="24.0" y="68.0" font-size="14" class="t2">Three groups of work run side by side. Each is split into subgroups and chapter-sized or</text>
-<text x="24.0" y="86.5" font-size="14" class="t2">stage-sized tasks; every task starts with a search for prior work. One more, with its</text>
-<text x="24.0" y="105.0" font-size="14" class="t2">milestones, is planned on another repository's board.</text>
+<text x="24.0" y="86.5" font-size="14" class="t2">stage-sized tasks, each with the prior work found for it so far. One more, with its milestones,</text>
+<text x="24.0" y="105.0" font-size="14" class="t2">is planned on another repository's board.</text>
 <text x="44.0" y="158.3" font-size="18" font-weight="700" class="t1">1  PM itself</text>
 <text x="44.0" y="182.3" font-size="13.5" class="t2">Formalize the text, volume by volume and</text>
 <text x="44.0" y="200.1" font-size="13.5" class="t2">chapter by chapter, and check PM's claims</text>

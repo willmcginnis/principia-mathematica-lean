@@ -10,6 +10,103 @@ when a claim is withdrawn, **minor** for new results (new figures, rows or pages
 changes no figure and no claim; a change to layout alone, with nothing withdrawn, is minor if it adds a page
 and a patch otherwise. The latest version and its date are also in [CITATION.cff](CITATION.cff).
 
+## 5.0.0 — 2026-12-22
+
+This release corrects places where the pages disagreed with the Lean files, PM's text or the articles they
+cite. No Lean statement or proof changes, and no figure of what is proved. It withdraws released claims, so
+it is a major one.
+
+- **Claims withdrawn.**
+  - *Whose idea it is to carry ✱8·13 over to ✱9.* The pages called carrying Russell's rule over from the
+    second edition's ✱8 "our transposition" and did not say that the idea is Landini's. In his book *Russell's
+    Hidden Substitutional Theory* (1998) he adds such a rule, Switch, to ✱9 (p. 282) and notes that such a
+    rule occurs in Appendix A of the second edition (p. 220, n. 18); in 2005 he says that "A rule akin to
+    ✱8.13 for switching quantifiers needs to be added to ✱9 to complete the system" (*History and Philosophy
+    of Logic* 26, p. 54), and his encyclopedia entry "Bertrand Russell: Logic" borrows ✱8·13 for ✱9. What is
+    ours is the form the rule takes here and what is proved about it in Lean (docs/STAR9_FOUNDATION.md §10,
+    docs/REPAIRS.md R1).
+  - *The long checks.* The pages said that the external checkers, the full statement mutation and the
+    Mathlib counterparts run before every release. Releases 1.0.0 to 4.0.0 were pushed without a passing run
+    of `scripts/release_check.sh`, which runs them. The pages now say so, and that from 5.0.0 on a release is
+    pushed only after the script has passed on the commit pushed. They name the code on which the recorded
+    results of the external checkers and of the full statement mutation were obtained: for the external
+    checkers, the exports of `8dbf6e2` and of release 3.0.0.
+  - *✱24·51.* The pages said that the Project Gutenberg transcription omits it. The transcription has it on
+    p. 239, with its Dem.; its label is mistyped `*24*51`, and our parser did not read that label. The
+    mistake was ours, not the transcribers'. The entry of 2026-10-14 below repeats it and is left as it was.
+  - *✱1·5 (docs/PM_CLAIMS.md, A3).* The page asked for a proof that ✱1·5 is not derivable with the natural
+    associative law in its place. There can be none: ✱1·5 follows from ✱1·2, ✱1·3, ✱1·4 and ✱1·6, a
+    result of Bernays (1926).
+  - *Existence-theorems (A20).* The page took PM's remark to be that every proof of (∃x) . φx goes through
+    an instance. Read so, it fails in ✱10's method and in ✱9's as printed: the drinker,
+    (∃x) : (y) . Px ⊃ Py, is a theorem of both, given a variable of every type, and its instances are not,
+    as schemas.
+  - *Landini's rule Switch.* The pages said that it was not yet checked whether the rest of his paper (2000)
+    restricts the formula A of the rule. It has been read: it states no condition on A's other quantifiers,
+    and his own use of the rule with a further quantifier (p. 66) satisfies the restriction used here.
+  - *The Prove2Me export.* The roadmap said that no exporter was in the repository and that the pilot was
+    private. ✱1–✱5 have been public on Prove2Me since export release 1.0.0 (docs/EXPORT_LOG.md).
+  - *The scan reading of ✱24·431.* The print's (α ∩ β) was stated as settled. It is our reading; the text
+    audit's human check could not confirm it.
+- **Conditions and scope added.** (The readings of ✱9, docs/REPAIRS.md: A, the definitions as printed; C, the
+  same with ✱8·13; L, Landini's ✱9+; B, an alternative convention of ours.) In C the drinker is a theorem given
+  a variable of every type (`drinker_russell`). Under the definitions as printed with the prenex Switch as the
+  rule, the 70 one-variable combinations of p. 142 are theorems given a variable of every type, which only the
+  proof for ✱1·3 uses. 3.0.0's entry below reads as if ✱9·12 with a drinker as the premiss proved all 70: it
+  proves 19 of them under the definitions as printed and 7 in L, and the others are proved without a drinker.
+  ✱10·11 is shown to prove too much, with ✱12·1, at two families of variables, not at every family whose types
+  are not full ranges. That every theorem of a reading is one with the prenex Switch is proved for A and B under
+  any definitions of ∨ (`Thm9.toSwitch`), for C under the definitions as printed (`Thm9.russell_toPrenex`), and
+  for L under L's own definitions (`Thm9.addSwitch`). Of the 770 declarations RedCheck.lean treats as PM
+  propositions one uses comprehension, the helper `q12_1_of_var`; besides the rule's own statements, 38 other
+  declarations do too. ✱10·01 by ✱9's method is proved for an elementary φ. Landini's completeness proof (2000)
+  is for his ✱9+; the roadmap had read as if it were for reading L, whose Switch has a further restriction.
+  con-leche's acceptance, which the roadmap gave for the whole build, is of the exports of `8dbf6e2` and of
+  release 3.0.0. Also made exact: which chapters have a ledger, which statements were read against the scan, and
+  docs/PM_CLAIMS.md A21, A26, B8, D14 and F2.
+- **Figures and references put right.** docs/ARCHITECTURE.md had old counts of the ✱2–✱5 proofs (in
+  PM/Replay.lean 94 use only what PM cites or leaves tacit and 9 need a further proposition; all 85 of
+  PM/Replay2.lean follow PM's own proof), and said 32 order checks where there are 31. docs/TYPES_DESIGN.md:
+  23 propositions of ✱13–✱21 use ✱12·1 or ✱12·11 directly or through its turned form (the page had listed 17);
+  lines per proposition of ✱10 and ✱11; the number of build jobs. docs/KERNEL_CENSUS.md names the heaviest
+  derivation checks its own table lists. The places of the text audit's Vol I list are no longer cited by
+  number, since the list was renumbered, except in the Metamath export and its index, which still call ✱1·4's
+  entry 1. Quotations of PM are corrected: p. 49 from the page image, and p. 58, p. 136, p. 144 and p. 174
+  from the Project Gutenberg text.
+- **The page of ✱72·32** in data/vol1_items.json is 468, where the proposition stands; it was 462, where ✱72's
+  summary quotes it. The transcription mistypes this label too (`*72*32`), and data/README.md now says what our
+  parser makes of the two mistyped labels in data/vol1.jsonl. The parser is unchanged, and so are the totals:
+  3,450 numbered items, 3,231 assertions.
+- **nanoda is pinned at `7aa17cf`** (crate version 0.4.33), the head of its repository, in place of `e0d76f5`,
+  which had stopped being the head before release 1.0.0, so that the release check could not pass. With the new
+  pin every part of the external-checker step passed on release 3.0.0. The times, memory and counts in the
+  tables of docs/VERIFICATION.md are still those measured on `8dbf6e2` with the old pin; the page also gives the
+  counts of release 3.0.0 with the new one.
+- **`scripts/release_check.sh`** checks nanoda's pin before anything else, and stops at once if it is not
+  current (`scripts/external_checkers.py --pin-only`, new); and it fetches Mathlib before the standing checks,
+  since two of the Python tests need it and were skipped on a machine that did not have it yet. It says that all
+  release checks passed only if every one of them ran: it needs the settings docs/VERIFICATION.md gives, and names
+  whatever a partial run left out.
+- **A checker that crashes no longer passes for one that rejects.** A negative control of the external checkers
+  passes only if the checker rejects the planted axiom by name, and a hypothesis that `mutate.py --full` replaces
+  by `True` counts as needed only if Lean reports an error.
+- **README.md** opens with what the project is, how far the proofs reach and what kinds of assertion are not
+  proved; how the four readings of ✱9 differ is in a section that opens on a click.
+- **The roadmap** (data/roadmap.json, docs/ROADMAP.md): the state of the text audit; what ✱9–✱14, ✱20–✱24,
+  ✱90–✱97, classes of classes and extensionality need; the PRA readings come after WKL₀, on which they
+  depend; a task says when its prior work has not been searched, where the page had said that every task
+  starts with a search. scripts/progress.py 1.6.0: a milestone is done when all that is left of it is what the
+  embedding cannot count as proved (a primitive rule restated, or an assertion about significance built into
+  the syntax), so ✱20–✱24 are done, 313 proved and 4 built into the syntax.
+- **No dates in running text or headings, and no record of where tasks had been**: the pages, docstrings and
+  comments state what is true now; when a measurement was taken, a decision made or a pin read is the git
+  history's. Outside the files and the frozen copy that docs/MAINTAINING.md exempts, a date stays only in a
+  table cell or where it identifies a source. docs/FORMALIZATION_COMPARISON.md loses its last such dates, with
+  its figures and claims unchanged. docs/ROADMAP.md loses "Tasks that moved"
+  (scripts/roadmap_chart.py 3.0.0); what it said that is still true is in the task's status.
+  docs/MAINTAINING.md states the rule and `tests/test_doc_hygiene.py` checks it (`dated_prose_findings`); the
+  marker `dated-fact` is retired, and `source-date` marks a date that identifies a source, one to a line.
+
 ## 4.0.0 — 2026-12-22
 
 - **Two statements about other formalizations withdrawn** (docs/FORMALIZATION_COMPARISON.md), which makes this

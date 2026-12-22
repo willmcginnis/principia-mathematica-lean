@@ -1,8 +1,9 @@
 # ✱9–✱10 in Lean: design note
 
-Tags: **[DOC]** is what PM's 1910 text says (page numbers are the printed pages; scan file =
-`scan/djvu{page+22}.jpg`). **[MEAS]** was run or checked in this repo. **[EST]** is a judgement, not
-measured.
+Tags: **[DOC]** is what PM's 1910 text says (page numbers are the printed pages; in the
+Wikimedia Commons scan "Russell, Whitehead - Principia Mathematica, vol. I, 1910.djvu", which is not in
+this repository, the DjVu page is the printed page + 22). **[MEAS]** was run or checked in this repo.
+**[EST]** is a judgement, not measured.
 
 ## 1. How PM ✱9 works
 
@@ -39,7 +40,7 @@ measured.
   primitive propositions for them. Then ✱10·01 (∃x).φx . = . ∼(x).∼φx Df. **[DOC] pp. 143–144**
 - "✱10·1 is ✱9·2, ✱10·11 is ✱9·13, ✱10·12 is ✱9·25, ✱10·121 is ✱9·14, and ✱10·122 is ✱9·15. These five
   propositions must all be taken as primitive propositions in the alternative method; on the other hand,
-  ✱9·1 and ✱9·11 are not required." **[DOC] p. 144**
+  ✱9·1 and ✱9·11 are not required as primitive propositions in the alternative method." **[DOC] p. 144**
 - ✱9 itself says its interest is "purely philosophical". Technically one may "regard the primitive
   propositions of ✱1 as applying to propositions of any type, and proceed as in ✱10, where the purely
   technical development is resumed". **[DOC] pp. 134–135**
@@ -87,8 +88,8 @@ measured.
 - What ✱10 then needs: nothing more. For ✱11 (two variables), nested `.all` should be enough. **[EST]**
 
 **Recommendation: (c).** It is PM's own alternative. PM says ✱9's interest is philosophical and that
-the technical development resumes in ✱10. It reuses all 188 ✱2–✱5 proofs unchanged. (a) can be added
-later as a separate file that proves ✱9's claim for prefixes of fixed length.
+the technical development resumes in ✱10. It reuses all 188 ✱2–✱5 proofs unchanged. (a) was added
+later, beside this foundation (PM/Found9/, [STAR9_FOUNDATION.md](STAR9_FOUNDATION.md)).
 
 ## 4. What was built (PM/Quant.lean, PM/QuantLift.lean, PM/Star10.lean)
 
@@ -110,12 +111,11 @@ later as a separate file that proves ✱9's claim for prefixes of fixed length.
   its specification; a function of any order denotes a Boolean function (docs/TYPES_DESIGN.md,
   decision 11). `qsound` proves every `QThm` true in every such structure. **[MEAS]** axiom-free.
 - Counter-models: φy ⊃ (x).φx and (∃x).φx ⊃ (x).φx fail in a two-element structure; (x).φx ⊃ (∃x).φx
-  fails in the empty structure. **[MEAS]** Since 2026-10-11 these are finite coded structures
+  fails in the empty structure. **[MEAS]** These are finite coded structures
   (PM/Models/Finite.lean: truth tables, quantifiers by enumeration), so the counter-models and
-  `consistent` are axiom-free again, for every system (they used `Classical.choice`, `propext` and
-  `Quot.sound` between the arrival of function types and the finite model).
+  `consistent` are axiom-free, for every system.
 - Consistency is stated at a structure's variables, not at an arbitrary `V`: at a family whose types are
-  not full ranges, ✱10·11 is too strong (PM/Trap.lean).
+  not full ranges, ✱10·11 can be too strong (PM/Trap.lean).
 - `liftThm`: replacing the propositional letters of any ✱1–✱5 theorem by ✱10 formulas gives a ✱10
   theorem. `scripts/gen_quant_lift.py` writes PM/QuantLift.lean, which restates all 188 ✱2–✱5 propositions
   for ✱10 formulas. **[MEAS]**
@@ -124,8 +124,10 @@ later as a separate file that proves ✱9's claim for prefixes of fixed length.
   built into the syntax): 50 ✱10 propositions and 10 ✱9 ones. Proofs follow PM's alternative-method
   lines; steps PM leaves tacit are named in each docstring. **[MEAS]**
 - Existence of an individual: PM's proofs of ✱10·25, ✱10·251, ✱10·33, ✱10·34, ✱10·36, ✱10·37 use a real
-  variable y. In Lean those statements take `y : V τ`. Without it they fail (empty structure). **[MEAS]**
-  PM's proofs take a real variable for granted, so its logic assumes there is an individual. **[EST]**
+  variable y. In Lean those statements take `y : V τ`. Without it they fail in the empty
+  structure: for ✱10·25 this is checked (`not_qthm_all_imp_ex_empty`, PM/Models/Finite.lean) **[MEAS]**; for
+  the other five it is a short argument, not formalized. PM's proofs take a real variable for granted, so its
+  logic assumes there is an individual. **[EST]**
 
 ## 5. Measurements (at the time of ✱9–✱10; current figures in docs/PROGRESS.md, docs/VERIFICATION.md and docs/TYPES_DESIGN.md)
 
@@ -148,6 +150,7 @@ later as a separate file that proves ✱9's claim for prefixes of fixed length.
 ## 7. Next
 
 - ✱11: done (PM/Star11.lean).
-- ✱12–✱14, ✱20: the decisions on function variables, orders and reducibility are in
-  docs/TYPES_DESIGN.md; ✱12, ✱13 and parts of ✱14 and ✱20 are done.
-- Optional: option (a) as a separate file, proving ✱9·3–✱9·521 for one quantifier.
+- ✱12 onward: the decisions on function variables, orders and reducibility are in docs/TYPES_DESIGN.md;
+  what is done is in docs/PROGRESS.md.
+- Option (a), ✱9 by its own method: its proof system and its 28 numbered assertions are formalized
+  (PM/Found9/); what is open, `Rep` first, is in [STAR9_FOUNDATION.md](STAR9_FOUNDATION.md) §8.

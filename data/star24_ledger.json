@@ -456,7 +456,7 @@
    "*4.11"
   ],
   "cited_unused": [],
-  "note": "as printed in 1910 (= Lambda); the transcription has = V (text audit, Vol I entry 11); takes [Reducibility S]",
+  "note": "as printed in 1910 (= Lambda); the transcription has = V (on the text audit's Vol I list); takes [Reducibility S]",
   "fidelity": "pm-lines+extra",
   "pm_text": "hint",
   "tacit": [
@@ -831,7 +831,7 @@
    "*4.11"
   ],
   "cited_unused": [],
-  "note": "as printed in 1910 (= Lambda); the transcription has = V (text audit, Vol I entry 12); takes [Reducibility S]",
+  "note": "as printed in 1910 (= Lambda); the transcription has = V (on the text audit's Vol I list); takes [Reducibility S]",
   "fidelity": "pm-lines+extra",
   "pm_text": "dem",
   "tacit": [
@@ -1360,7 +1360,7 @@
    "*20.21"
   ],
   "cited_unused": [],
-  "note": "as printed in 1910; the transcription drops the last bracket (text audit, Vol I entry 13); takes [Reducibility S]",
+  "note": "as printed in 1910; the transcription drops the last bracket (on the text audit's Vol I list); takes [Reducibility S]",
   "fidelity": "pm-lines+extra",
   "pm_text": "dem",
   "tacit": [
@@ -1406,7 +1406,7 @@
    "*20.21"
   ],
   "cited_unused": [],
-  "note": "as printed in 1910; the transcription drops the last bracket (text audit, Vol I entry 14); takes [Reducibility S]",
+  "note": "as printed in 1910; the transcription drops the last bracket (on the text audit's Vol I list); takes [Reducibility S]",
   "fidelity": "pm-lines+extra",
   "pm_text": "dem",
   "tacit": [
@@ -1604,7 +1604,7 @@
    "*22.7"
   ],
   "cited_unused": [],
-  "note": "as printed in 1910: (alpha cap beta) first; the transcription has (alpha cap gamma), here and in the Dem. (read from the scan, p. 235); takes [Reducibility S]",
+  "note": "(alpha cap beta) first, as we read the 1910 scan, p. 235 (not confirmed by the text audit's human check); the transcription has (alpha cap gamma), here and in the Dem.; takes [Reducibility S]",
   "fidelity": "pm-lines+extra",
   "pm_text": "dem",
   "tacit": [
@@ -1749,7 +1749,7 @@
    "*4.3"
   ],
   "cited_unused": [],
-  "note": "as printed in 1910: beta c gamma . gamma c -alpha (text audit, Vol I entry 15); takes [Reducibility S]",
+  "note": "as printed in 1910: beta c gamma . gamma c -alpha (on the text audit's Vol I list); takes [Reducibility S]",
   "fidelity": "pm-lines+extra",
   "pm_text": "dem",
   "tacit": [
@@ -2413,7 +2413,7 @@
    "*4.11"
   ],
   "cited_unused": [],
-  "note": "as printed in 1910 (p. 239); the transcription omits it, its Dem. printed under *24.5; takes [Reducibility S]",
+  "note": "as printed in 1910 (p. 239); the transcription mistypes its label, *24*51; takes [Reducibility S]",
   "fidelity": "pm-lines+extra",
   "pm_text": "dem",
   "tacit": [
@@ -2524,7 +2524,7 @@
   ],
   "extra_used": [],
   "cited_unused": [],
-  "note": "as printed in 1910: ~(alpha c beta) (text audit, Vol I entry 16); Transp is *4.11; takes [Reducibility S]",
+  "note": "as printed in 1910: ~(alpha c beta) (on the text audit's Vol I list); Transp is *4.11; takes [Reducibility S]",
   "fidelity": "pm-lines",
   "pm_text": "hint",
   "tacit": [
@@ -2674,7 +2674,7 @@
   ],
   "extra_used": [],
   "cited_unused": [],
-  "note": "as printed in 1910: alpha c beta (text audit, Vol I entry 17)",
+  "note": "as printed in 1910: alpha c beta (on the text audit's Vol I list)",
   "fidelity": "pm-lines",
   "pm_text": "hint",
   "tacit": [
@@ -2720,7 +2720,7 @@
    "*2.04"
   ],
   "cited_unused": [],
-  "note": "as printed in 1910: alpha c beta (text audit, Vol I entry 18); Transp is *2.16; takes [Reducibility S]",
+  "note": "as printed in 1910: alpha c beta (on the text audit's Vol I list); Transp is *2.16; takes [Reducibility S]",
   "fidelity": "pm-lines+extra",
   "pm_text": "dem",
   "tacit": [

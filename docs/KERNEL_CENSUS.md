@@ -65,12 +65,12 @@ features of the derivations true, and the list of declarations used at a univers
   or `unsafe` declarations, `@[implemented_by]`, or `Lean.ofReduceBool`, `Lean.ofReduceNat` and
   `Lean.trustCompiler`.
 - **No auto-param reaches the derivations, and no meta code.** An auto-param stores the tactic that proves
-  a premise in the statement, as a value of type `Lean.Syntax`. Three did, until the maintainer's ruling
-  of 2026-10-14: the premise `n < Γ.length` of `PM.Pf.hy` (PM/Derived.lean), the premise of ✱24's
+  a premise in the statement, as a value of type `Lean.Syntax`. Three premises are explicit arguments for
+  that reason: the premise `n < Γ.length` of `PM.Pf.hy` (PM/Derived.lean), the premise of ✱24's
   `PM.qclsEqCongr` (PM/Star24.lean) that its expression is a `ClsExpr`, and the premise of ✱25's
-  `PM.qrelEqCongr` (PM/Star25.lean) that its expression is a `RelExpr`. They brought the nested inductive
-  type `Lean.Syntax` and `Lean.Name` (whose constructors carry `@[implemented_by]`) into the closure. The
-  three premises are now explicit arguments, given at each use (`hy n rfl`; `by cls_expr`; `by rel_expr`),
+  `PM.qrelEqCongr` (PM/Star25.lean) that its expression is a `RelExpr`. As auto-params they brought the
+  nested inductive type `Lean.Syntax` and `Lean.Name` (whose constructors carry `@[implemented_by]`) into
+  the closure. They are given at each use (`hy n rfl`; `by cls_expr`; `by rel_expr`),
   and the census finds neither type in the closure of (a) or of D. `Array` stays, with the strings: a
   `String` is a `ByteArray`, an `Array UInt8`, and `String.decEq` names `Array.mk`.
 - **Strings come with the formulas.** ✱1–✱5's variables are named by strings (`F.var "p"`). The type
@@ -80,7 +80,8 @@ features of the derivations true, and the list of declarations used at a univers
   and its neighbours), it unfolds those definitions down to bytes.
 - **The kernel computes.** Proofs by `rfl` and `decide` are checked by evaluation. The heaviest checks of
   derivations evaluate ✱9's definitions of ∼ and ∨ over quantified formulas by structural recursion
-  (`PM.F9.PrenexSwitch.t1_6` and its neighbours). The check theorems of PM/Statements.lean
+  (`PM.F9.PrintedDrinker.t1_6`, `PM.F9.PrintedDrinker.t1_5` and `PM.F9.WithSwitchDrinker.t1_6_xax`, the
+  three derivations named under the dynamic tables below). The check theorems of PM/Statements.lean
   (`check_s2_01_tautology` …) evaluate the truth tables of ✱1–✱5 (`decide`). The bound `rfl` given to
   `PM.Pf.hy` computes `Nat.ble` on list lengths.
 - **In its re-checks, the kernel never unfolded a theorem or an opaque constant.** It did unfold definitions that the
@@ -180,7 +181,9 @@ What can be said statically: every derivation is a proof (`Thm`, `QThm` and `Thm
 proof irrelevance *may* apply anywhere in them. The structure-like types and the K-like recursors in the
 closure are listed, so the places where structure eta and K *may* apply are known. Counting the actual
 uses needs an instrumented kernel: an instrumented independent checker that counts what this census
-cannot is a subtask of the roadmap's lk-l4l (lean4lean).
+cannot is planned on the board of
+[proof-checking-across-foundations](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#other-checking-work)
+([ROADMAP.md](ROADMAP.md#tracked-elsewhere)).
 
 The dynamic part depends on the Lean version. The figures are for the toolchain named in
 `lean-toolchain` and in the first line of the tables.

@@ -94,7 +94,7 @@ theorem prenex_toF9 (d : Defs) : ∀ q : QF V, Prenex q.toPE (q.toF9 d)
   | .or p q => Prenex.disj d (prenex_toF9 d p) (prenex_toF9 d q)
   | .all φ => .all fun x => prenex_toF9 d (φ x)
 
-/-! ## With the prenex Switch, every reading's theorems -/
+/-! ## With the prenex Switch, every theorem of a reading without Switch and without ✱8·13 -/
 
 /-- With the prenex Switch, every theorem of a reading `R` without Switch and without ✱8·13 (the
     definitions as printed or the alternative convention) is a theorem of the reading `⟨d, .prenex⟩`,

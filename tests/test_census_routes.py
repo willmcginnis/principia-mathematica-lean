@@ -3,8 +3,8 @@ census finds reaching the derivations.
 
 A release review found the requirements still saying that the auto-param of `PM.Pf.hy` was "the only route"
 of `Lean.Syntax` into the derivations, after ✱24's `PM.qclsEqCongr` had added a second one that the generated
-tables of the same page list (✱25's `PM.qrelEqCongr` added a third). Since the maintainer's ruling of
-2026-10-14 no auto-param reaches them (the three premises are explicit arguments). This test reads every `<declaration>._auto_<n>` in the generated part. If
+tables of the same page list (✱25's `PM.qrelEqCongr` added a third). No auto-param
+reaches them now (the three premises are explicit arguments). This test reads every `<declaration>._auto_<n>` in the generated part. If
 there are any, it requires each declaration to be named, in backquotes, both in the hand-written summary and
 in the section "What it implies for a restricted checker"; if there are none, it requires both to say that
 no auto-param reaches the derivations."""

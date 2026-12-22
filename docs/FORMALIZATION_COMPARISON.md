@@ -5,7 +5,7 @@ the date each row was last measured and, where it was recorded, the commit. If y
 out of date, please open an issue.
 
 **License.** As in the companion [text audit](https://github.com/willmcginnis/principia-mathematica-text-audit),
-where it first appeared, this document is dedicated to the public domain under
+this document is dedicated to the public domain under
 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/); the legal code is in [LICENSE-CC0](../LICENSE-CC0).
 The rest of this repository is under `MIT OR Apache-2.0` (see [the README](../README.md#license)).
 
@@ -114,16 +114,16 @@ We compiled all four derivations.
 </details>
 
 ¹ ✱2–✱5 F = 177 proofs that our ledgers record as following PM's proof: 112 use only the propositions PM cites,
-and 65 also need at least one proposition PM does not cite (listed per proof in our ledgers). The other 11 were
-then recorded as having no PM proof to follow, because our parsed transcription data had no Dem. lines for them;
-PM prints a Dem. for each, and since 2026-10-16 they follow it ([FIDELITY.md](FIDELITY.md)). 112 + 65 + 11 = 188.
+and 65 also need at least one proposition PM does not cite (listed per proof in our ledgers). At the row's
+commit the other 11 were recorded as having no PM proof to follow, because our parsed transcription data had no
+Dem. lines for them; PM prints a Dem. for each, and they now follow it ([FIDELITY.md](FIDELITY.md)). 112 + 65 + 11 = 188.
 
 ² The project also proves ✱4·8 and ✱4·81, under the names `n_8` and `n_81`. They are not counted, because S goes
 by the full PM number in the name.
 
 ³ set.mm was not measured.
 
-⁴ Built by us on 2026-10-11 (Lean v4.30.0, upstream commit `3fb187a`, 319 jobs, no errors). P was mapped
+⁴ Built by us (Lean v4.30.0, upstream commit `3fb187a`, 319 jobs, no errors). P was mapped
 statically from names and proof status; the build confirms they compile. F comes from the project's own
 per-declaration tags, which we did not verify. The project also states 404 assertions from Vols II–III, 375
 of them with proofs, all in its shallow part (no denominator here).
@@ -134,7 +134,7 @@ of primitive propositions. 59 PM numbers have deep proofs that take an extra hyp
 such as an assumption about carrying reducibility across scopes; those are counted as not proved, unless the
 same number has another, unconditional proof.
 
-⁶ Our row was measured at commit `27b4f85` of this repository (2026-10-12), which we built. Every
+⁶ Our row was measured at commit `27b4f85` of this repository, which we built. Every
 PM proposition counted in P is derived from PM's primitive propositions: ✱1·1–✱1·6, those of ✱10's alternative
 method, and ✱12·1 and ✱12·11. The system also has an opt-in comprehension rule (our reading of ✱9·15/✱10·122); no
 PM proposition counted in P uses it. `RedCheck.lean`, which follows each proof down to the rules, finds 1 of

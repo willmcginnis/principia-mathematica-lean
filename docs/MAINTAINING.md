@@ -25,11 +25,15 @@ anything that changes a figure without meeting a milestone. It touches:
 - [CHANGELOG.md](../CHANGELOG.md), and the version and date in [CITATION.cff](../CITATION.cff) when it
   starts a new release.
 
-Documents state the current rule or fact: when and by whom it changed goes in the commit message;
-CHANGELOG.md says what changed. A document carries a date only where the date is itself a
-fact about its subject (a measurement, a decision in the decisions log, a report sent); such a line is marked
-`<!-- dated-fact -->` where `tests/test_doc_hygiene.py` would otherwise read it as a note of who edited the
-page and when.
+Documents state the current rule or fact: when, by whom and why it changed goes in the commit message;
+CHANGELOG.md says what changed. No date stands in a heading or in running text outside CHANGELOG.md,
+docs/HISTORY.md, docs/EXPORT_LOG.md, the decisions log (docs/TYPES_DESIGN.md §5) and docs/VERSIONING.md,
+whose regime is an open question: a measurement identifies the code, version or conditions it covers, and
+any date needed to scope it goes in a table cell. The same rule applies to prose generated from data/. The
+frozen `tracked_elsewhere` copy retains its recorded wording. A date that identifies a source (a source's own
+release or version date) may stay in the text, marked `<!-- source-date -->` on its line, one such date to a
+line. A page or section that moves is moved outright, with the links to it changed in the same commit and
+nothing left behind where it was. `tests/test_doc_hygiene.py` checks the dates.
 
 It does **not** touch `README.md`. Check before committing: `git diff --stat` should not list it, and
 `python3 scripts/progress.py --check`, `python3 scripts/render.py --check` and

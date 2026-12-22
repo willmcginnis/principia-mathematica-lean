@@ -1,6 +1,6 @@
 # Classes of classes and classes of relations
 
-Decision (maintainer, 2026-10-12, [TYPES_DESIGN.md](TYPES_DESIGN.md) §5, Q6): option (A), the literal reading,
+Decision (maintainer, [TYPES_DESIGN.md](TYPES_DESIGN.md) §5, Q6): option (A), the literal reading,
 "explicit is better than implicit". ✱20·08 is built as printed, with no use of typical ambiguity in
 place of the definition, no new axiom and no new rule. The same holds for relations (✱21·03,
 ✱21·08–✱21·083). Page numbers are those of the 1910 print, read from the Gutenberg #78050
@@ -210,8 +210,8 @@ Later numbers write their classes of classes as defining expressions and use `α
   (PM/Star24.lean). Its "[✱13·191]" is the class analogue ✱20·53 for the extensional expression α ∼∈ κ
   (`qcls20_53`, with `ClsExpr.clsClsMem`).
 - ✱25·63: Λ̇ ∼∈ κ . ≡ : R ∈ κ . ⊃_R . ∃̇!R, κ a class of relations written by its defining expression
-  (PM/Star25.lean). Its "[✱13·191]" is ✱21·53 for the extensional expression R ∼∈ κ (`qrel21_53`, with
-  `RelExpr.relClsMem`).
+  (PM/Star25.lean). PM prints no proof of it (p. 241); the step for which ✱24·63's Dem. cites ✱13·191 is
+  here ✱21·53 for the extensional expression R ∼∈ κ (`qrel21_53`, with `RelExpr.relClsMem`).
 - ✱54·02: 2 = α̂{(∃x, y) . x ≠ y . α = ι'x ∪ ι'y}, the same way, with ✱22's ∪ (`clsUnion`, PM/Star22.lean).
 - ✱60·01: Cl = κ̂α̂{κ = β̂(β ⊂ α)}, a relation of a class of classes to a class. β̂(β ⊂ α) is a defining
   expression as above; κ = β̂(β ⊂ α) needs identity of classes of classes (below), and κ̂ a relation

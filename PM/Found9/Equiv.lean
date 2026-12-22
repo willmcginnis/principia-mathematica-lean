@@ -15,13 +15,13 @@ import PM.Models.Finite
   - `exch_not_general`, `switch_not_general`: neither ✱8·13 carried over nor Switch is a general
     exchange of quantifiers; with either, ✱9's method does not assert
     (x) : (∃y) . R(x, y) : ⊃ : (∃y) : (x) . R(x, y).
-  - `switch_wide_unsound`: the side condition of Landini's Switch, and of ✱8·13 (the same `Sep`),
-    needs our restriction on the quantifiers of A. Read as the sentence of Switch quoted from Landini's
-    p. 64 allows (whether the rest of his paper restricts A is not yet checked), with
-    A = (z) . R(x, z) ∨ ∼R(y, z), whose ∨ has every free x on one side and every free y on the other,
-    Switch would take a theorem to a proposition false where R is identity on two individuals; so
-    `Sep` does not hold for that A. Russell's wording ("all occurrences of x are separated from all
-    occurrences of y by a certain stroke") admits the same A, and the same step is one of ✱8·13.
+  - `switch_wide_unsound`: as formalized here, Switch and ✱8·13, whose side condition is the same, are unsound
+    without a restriction on the quantifiers of A. Read as the sentence of Switch quoted from Landini's p. 64 allows
+    (the rest of his paper states no condition on A's other quantifiers; his own use on p. 66 satisfies our
+    restriction, and this is no claim about the rule as he uses it), with A = (z) . R(x, z) ∨ ∼R(y, z), whose ∨ has
+    every free x on one side and every free y on the other, Switch would take a theorem to a proposition false where
+    R is identity on two individuals; so `Sep` fails for that A. Russell's wording ("all occurrences of x are
+    separated from all occurrences of y by a certain stroke") admits the same A, and the step is one of ✱8·13.
   - `thm9_unsound_empty`: without an individual, ✱9's method asserts a proposition that is false: an
     instance of ✱9·1 whose φ contains an apparent individual variable. In the empty structure there is
     a function of individuals (the empty table), so ✱9·1 applies to it; the definitions ✱9·01, ✱9·05
@@ -106,13 +106,13 @@ inductive SepWide {V : Ty → Type} {τ σ : Ty} : (V τ → V σ → PF V) → 
   | ex {ρ : Ty} {Z : V ρ → V τ → V σ → PF V} : (∀ z, SepWide (Z z)) →
       SepWide fun x y => .ex fun z => Z z x y
 
-/-- **Switch needs the restriction of `Sep`.** For A = (z) . R(x, z) ∨ ∼R(y, z) the ∨ has every free x
-    on its left and every free y on its right (`SepWide`), and (x) : (∃y) . A is a theorem of ✱9
-    under every reading (take y to be x; ✱2·11). But (∃y) : (x) . A is false where R is identity
-    on two individuals (take z to be y and x the other). So Switch read with the sentence quoted from
-    Landini's p. 64 alone is unsound (whether the rest of his paper restricts A is not yet checked),
-    and `Sep`, which asks each quantifier of A to bind a variable of one side only, does not hold for
-    this A (else L, which is sound, would assert it). -/
+/-- **Switch as formalized here needs a restriction on the quantifiers of A.** For A = (z) . R(x, z) ∨ ∼R(y, z)
+    the ∨ has every free x on its left and every free y on its right (`SepWide`), and (x) : (∃y) . A is a
+    theorem of ✱9 under every reading (take y to be x; ✱2·11). But (∃y) : (x) . A is false where R is identity
+    on two individuals (take z to be y and x the other). So Switch as formalized here, with the sentence quoted
+    from Landini's p. 64 as its only condition, is unsound; this is no claim about the rule as he uses it (his
+    use on p. 66 satisfies the restriction). `Sep`, which asks each quantifier of A to bind a variable of one
+    side only, does not hold for this A (else L, which is sound, would assert it). -/
 theorem switch_wide_unsound (S : Sys eqModel.den) :
     ∃ Z : eqModel.den .ind → eqModel.den .ind → PF eqModel.den,
       SepWide Z ∧ (∀ R : Reading, Thm9 S R (.all fun x => .ex fun y => Z x y)) ∧

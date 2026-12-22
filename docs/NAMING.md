@@ -120,7 +120,7 @@ whose slugs are `PM_star…` and `PM_meta_…`) and from any name in PM's own st
 | Bundle | Source module | What it holds |
 |---|---|---|
 | `PM_core_star1_system` | PM/Basic.lean | formulas, the defined connectives, the theorems of ✱1, truth tables |
-| `PM_core_statement_formulas` | PM/Statements.lean | the formula of each numbered proposition of ✱2–✱5 |
+| `PM_core_statement_formulas` | PM/Statements.lean | the formula of each of ✱1·2–✱1·6 and of the 188 assertions of ✱2–✱5 |
 | `PM_core_hypothetical_derivations` | PM/Derived.lean | derivations under hypotheses (contexts) |
 | `PM_core_valuation_literals` | PM/Complete.lean | the literals of a valuation, for completeness |
 
@@ -217,8 +217,8 @@ only the record's account of it:
   differences. A Mathlib record's signature is the header in the source, not the printed type, so it is
   checked against the source (below), not against Lean's printing. And `#classical` checks the record's
   `classical` against the axioms the proof uses, so these records say `classical_from: "axioms"`. All 14
-  typecheck. It runs before a release, in `scripts/release_check.sh`
-  ([VERIFICATION.md](VERIFICATION.md#before-a-release)), since it needs Mathlib's build (`lake exe cache
+  typecheck. It is run by hand, with `scripts/release_check.sh`
+  ([VERIFICATION.md](VERIFICATION.md#the-long-checks)), since it needs Mathlib's build (`lake exe cache
   get`, a few GB). Without Mathlib, `scripts/export_names.py --check` still reads each
   recorded signature, the declaration's header as written at the pin, with a strict parser of the
   propositional fragment (Lean's precedences; anything that is not a type over `Prop` variables is
@@ -237,7 +237,7 @@ rejects a signature that is not a type, or a declaration that does not state PM'
 | Tag | Word | What it is | Why this word |
 |---|---|---|---|
 | A | `printed` | ✱9's definitions as printed (1910) | says what it is: the text with no repair |
-| C | `russell` | the definitions as printed with Russell's ✱8·13 (1925); the working reading | names whose rule it is, as `landini` does: Russell printed ✱8·13 for the second edition's ✱8; carrying it over to ✱9 is our transposition (docs/REPAIRS.md, R1) |
+| C | `russell` | the definitions as printed with Russell's ✱8·13 (1925); the working reading | names whose rule it is, as `landini` does: Russell printed ✱8·13 for the second edition's ✱8; the idea of carrying it over to ✱9 is Landini's (docs/STAR9_FOUNDATION.md §10), the form of the carry-over is ours (docs/REPAIRS.md, R1) |
 | L | `landini` | Landini's ✱9+ (2000), a published variant kept as a cross-check | names whose repair it is; the Lean name `withSwitch` names only the mechanism |
 | B | `convention` | an alternative convention of this project's, a cross-check | the repository's own word (`Reading.convention`); says it is neither PM's text nor a published repair |
 | P | `prenex` | the definitions as printed with this project's prenex Switch (R5) | names the mechanism; it is our construction, with no author to name |
@@ -279,8 +279,8 @@ mutations in `tests/test_export_names.py`):
   PM formula equal to the statement exported now; and a signature that, read strictly and instantiated as
   recorded, states that formula under the criterion. No network is needed: `--verify-counterparts DIR`
   checks the files, lines and source headers in local checkouts, by hand. The Lean core ones are also
-  checked by Lean (`Checks/Counterparts.lean`, above), and the Mathlib ones against the pinned Mathlib
-  before a release (`Checks/MathlibCounterparts/`, above);
+  checked by Lean (`Checks/Counterparts.lean`, above), and the Mathlib ones against the pinned Mathlib,
+  by hand, with `scripts/release_check.sh` (`Checks/MathlibCounterparts/`, above);
 - data/export_names.json, Checks/Counterparts.lean and Checks/MathlibCounterparts/MathlibCounterparts.lean
   are what the generator produces from the current statements and records.
 

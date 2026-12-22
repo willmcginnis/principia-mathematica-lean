@@ -1,4 +1,4 @@
-# Scope of the ✱9–✱21 semantics
+# Scope of the ✱9–✱25 semantics
 
 What the soundness and consistency theorems show, and what they do not. These limits bound what
 "formalizing PM" means here; the README keeps a summary of them. The design behind them is in
@@ -71,10 +71,10 @@ What the soundness and consistency theorems show, and what they do not. These li
 
 ## Consistency is stated at a model's variables
 
-- `QThm` is defined for every family `V`. At a family whose types are not full ranges, ✱10·11 says too much,
-  and ✱12·1 then proves everything.
-- This happens when a function type is empty, and also when every type has exactly one variable
-  (`PM/Trap.lean`), so requiring non-empty types would not help.
+- `QThm` is defined for every family `V`. At a family whose types are not full ranges, ✱10·11 can say too
+  much, and at two such families ✱12·1 is shown to prove everything (`PM/Trap.lean`).
+- In one, the type of predicative functions of individuals is empty; in the other, every type has exactly
+  one variable. So requiring non-empty types would not help.
 - At the one-element family comprehension alone does the same as ✱12·1 (`trap_unit_compr`), so the limitation
   also affects the predicative fragment.
 - Every PM theorem here is a Lean theorem for every `V`, so it holds at every model's variables. `consistent`
@@ -104,9 +104,9 @@ What the soundness and consistency theorems show, and what they do not. These li
   ✱9's `PF` that are not the reading of a finite expression (below). So it does not give `Rep`, which
   is stated for every ✱9 proposition ([STAR9_FOUNDATION.md](STAR9_FOUNDATION.md) §11). One step of
   ✱8·13 takes some members of the class to expressions with an existential quantifier before a
-  universal one: in C the drinker, (∃x) : (y) . Px ⊃ Py, is a theorem (`drinker_russell`). Under A,
-  without ✱8·13, it is a theorem too, given an individual variable, by another route
-  (`drinker_printed`).
+  universal one: in C the drinker, (∃x) : (y) . Px ⊃ Py, is a theorem, given a variable of every
+  type (`drinker_russell`). Under A, without ✱8·13, it is a theorem given only an individual variable,
+  by another route (`drinker_printed`).
 
 ## Exotic terms; no adequacy theorem
 

@@ -65,8 +65,8 @@ import json, logging, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen_axiomcheck import declared   # (full name, is theorem) of a Lean file's public declarations
 
-VERSION = "1.5.0"
-RELEASED = "2026-12-03"
+VERSION = "1.6.0"
+RELEASED = "2026-12-22"
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEAN_GIT = R
@@ -74,6 +74,9 @@ LEAN_REF = "HEAD"
 IDS = "data/vol1_items.json"
 VOL2_LABELS = "data/vol2_labels.json"
 FOLLOWS = ("pm-lines", "pm-lines+extra")
+# assertions about significance that the typed syntax builds in, so that no theorem states them (PM/Star20.lean,
+# PM/Star21.lean); markdown() fails if they are not exactly what ✱20–✱24 leave unproved
+BUILT_IN = {"*20.631", "*20.632", "*21.631", "*21.632"}
 UNSOUND = re.compile(r"\bsorry\b|^axiom\s|native_decide", re.M)
 # display ranges for Vol I, built from data/vol1_items.json's ranges
 VOL1_RANGES = [("✱1–✱5", ("1", "2-5")), ("✱9–✱14", ("9", "10", "11-14")),
@@ -307,8 +310,11 @@ def compute(lists=None):
         pg = [pages[i] for i, c in cat.items() if lo <= ch(i) <= hi and pages[i]]
         return A, P, [min(pg), max(pg)]
 
-    def status(total, done):
-        return "done" if total and done == total else ("in progress" if done else "not started")
+    def status(assertions, done):
+        # a primitive rule restated and an assertion built into the syntax are never counted as proved, so
+        # they do not keep a milestone open
+        left = set(assertions) - set(done) - set(restated) - BUILT_IN
+        return "not started" if not done else ("in progress" if left else "done")
 
     ms = []
     star12 = [i for i in cat if ch(i) == 12]
@@ -323,12 +329,12 @@ def compute(lists=None):
     # proved only as a schema (one theorem per instance), as a section heading of the Lean file says
     schema = sorted(i for i in P if any(f"/-! ## {lbl(i)} as a schema -/" in s for s in src.values()))
     ms.append({"key": "descriptions", "what": "Descriptions (✱14)", "pages": pg, "volume": "I",
-               "status": status(len(A), len(P)), "proved": len(P), "total": len(A),
+               "status": status(A, P), "proved": len(P), "total": len(A),
                "not_proved": sorted(set(A) - set(P), key=lambda i: [int(x) for x in i[1:].split(".")]),
                "as_schema": schema})
     A, P, pg = chap(20, 24)
     ms.append({"key": "classes", "what": "Classes (✱20–✱24)", "pages": pg, "volume": "I",
-               "status": status(len(A), len(P)), "proved": len(P), "total": len(A),
+               "status": status(A, P), "proved": len(P), "total": len(A),
                "proved_by_chapter": {f"*{c}": len(chap(c)[1]) for c in range(20, 25)},
                "total_by_chapter": {f"*{c}": len(chap(c)[0]) for c in range(20, 25)},
                "not_proved_started": sorted((i for i in set(A) - set(P) if len(chap(ch(i))[1])),
@@ -338,8 +344,9 @@ def compute(lists=None):
                "status": "done" if "*54.43" in proved else ("in progress" if P54 else "not started"),
                "chapter_54_proved": len(P54), "chapter_54_total": len(A54)})
     _, _, pg97 = chap(97)
+    all1 = chap(1, 97)[:2]
     ms.append({"key": "end1", "what": "End of Vol I (✱97)", "pages": [pg97[1]] * 2, "volume": "I",
-               "status": status(vol1["assertions"], vol1["proved"]), "proved": vol1["proved"], "total": vol1["assertions"]})
+               "status": status(*all1), "proved": vol1["proved"], "total": vol1["assertions"]})
     i110 = "*110.643"
     ms.append({"key": "110.643", "what": "✱110·643, 1+1=2", "pages": [v2[(110, "643")]] * 2, "volume": "II",
                "status": "done" if i110 in later and later[i110] else
@@ -516,7 +523,7 @@ def markdown(d):
                                                for r in runs) + " not started"
                 s += ")"
                 # the reasons are the ones PM/Star20.lean and PM/Star21.lean give; fail rather than print stale ones
-                why = {("*20.631", "*20.632", "*21.631", "*21.632"): "about significance, built into the syntax "
+                why = {tuple(sorted(BUILT_IN)): "about significance, built into the syntax "
                        "like ✱10·121 and ✱10·122, so not counted as proved"}
                 assert set(m["not_proved_started"]) == {i for k in why for i in k}, m["not_proved_started"]
                 s += ". Not counted: " + "; ".join(f"{', '.join(lbl(i) for i in k)} ({w})" for k, w in why.items())
@@ -537,8 +544,10 @@ def markdown(d):
     L.append("ᵈ The Distributed Proofreaders text of Vol III is not yet published, so its items have not been "
              "counted here.")
     L.append("ᵉ Pages are those of the first and last numbered item concerned, from the same lists as the totals. "
-             "A milestone is done when every assertion in it is proved, in progress when some are, and not started "
-             "when none are; a single proposition is in progress when its chapter has proved assertions.")
+             "A milestone is done when every assertion in it is proved, or is one this embedding cannot count as "
+             "proved (a primitive rule restated, or a statement about significance built into the syntax); in "
+             "progress when some are proved; and not started when none are; a single proposition is in progress "
+             "when its chapter has proved assertions.")
     # a blank line between footnotes, so that each renders as its own paragraph
     out = []
     for x in L:

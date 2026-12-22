@@ -23,7 +23,7 @@
 # PM_MM_MMVERIFY=...); exits 1 if a fetch, a checksum or a build fails, 2 on a usage error.
 set -uo pipefail
 
-# The pins: each repository's default-branch head, read on 2026-11-29 with `git ls-remote`. Change them
+# The pins: each repository's default-branch head when pinned, read with `git ls-remote`. Change them
 # here only; docs/PM_MM.md names them and tests/test_pm_mm.py checks that it names these.
 METAMATH_EXE_REPO=https://github.com/metamath/metamath-exe
 METAMATH_EXE_COMMIT=580b4bd5ae6f2a0d746398b0033cddccba1b418b

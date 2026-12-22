@@ -5,7 +5,7 @@
   {"name": "PM_core_star1_system", "module": "PM.Basic",
    "what": "formulas of ✱1, the defined connectives ✱1·01, ✱3·01, ✱4·01, the theorems of ✱1 (an inductive predicate whose constructors are ✱1·1–✱1·6), and truth tables"},
   {"name": "PM_core_statement_formulas", "module": "PM.Statements",
-   "what": "the formula of each numbered proposition of ✱1–✱5, with a kernel check that it is a tautology"},
+   "what": "the formula of each of ✱1·2–✱1·6 and of the 188 assertions of ✱2–✱5; the checks that each is a tautology are in PM/Statements.lean, not in the bundle"},
   {"name": "PM_core_hypothetical_derivations", "module": "PM.Derived",
    "what": "derivations under hypotheses: a context of hypotheses as an iterated implication, and its n-th hypothesis"},
   {"name": "PM_core_valuation_literals", "module": "PM.Complete",

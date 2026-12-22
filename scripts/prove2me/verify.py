@@ -16,7 +16,7 @@ canonical text of statements, docs/VERSIONING.md). Then:
                 Classical.choice and Quot.sound; and no generated file (definition, statement or
                 solution) declares a global macro, syntax, notation or elaborator (the platform refuses
                 `macro` in a submission; `local notation`, which ✱1·4's check uses, was accepted in the
-                private pilot of 2026-10-12)
+                private pilot)
   3. typediff   the type of every card equals the type of its declaration in the repository built with
                 the same Lean (pretty-printed with full names)
   4. digests    the statement digest and definitions digest of every card, computed from the platform files

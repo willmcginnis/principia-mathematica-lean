@@ -21,9 +21,12 @@ def rng(c):
 
 # vol1.jsonl flags that are wrong against the printed page
 FORCE_PP = {"*1.11", "*3.03"}   # rules stated as Pp in PM
-# items printed in 1910 that the transcription omits, each placed after the item it follows in the print:
-# ✱24·51 (p. 239), whose Dem. the transcription prints under ✱24·5
+# items whose label the transcription mistypes, so that scripts/parse_vol1.py does not read it, each placed after
+# the item it follows: ✱24·51 (p. 239; its label is `*24*51`, and its Dem. is in vol1.jsonl's row for ✱24·5)
 MISSING = {"*24.5": {"id": "*24.51", "range": "20-56", "chapter": 24, "page": 239, "cat": "assertion"}}
+# pages that vol1.jsonl has wrong: ✱72·32 (p. 468; its label there is `*72*32`, so the parser finds only the
+# quotation in ✱72's summary, p. 462)
+PAGE = {"*72.32": 468}
 
 out = []
 for line in open(root / "data/vol1.jsonl", encoding="utf-8"):
@@ -33,7 +36,7 @@ for line in open(root / "data/vol1.jsonl", encoding="utf-8"):
     elif r["is_pp"] or "\\text{Pp" in s or i in FORCE_PP: cat = "Pp"
     elif "vdash" not in s and r["chapter"] <= 14: cat = "rule/prose"
     else: cat = "assertion"
-    out.append({"id": i, "range": rng(r["chapter"]), "chapter": r["chapter"], "page": r["page"], "cat": cat})
+    out.append({"id": i, "range": rng(r["chapter"]), "chapter": r["chapter"], "page": PAGE.get(i, r["page"]), "cat": cat})
     if i in MISSING:
         out.append(MISSING[i])
 

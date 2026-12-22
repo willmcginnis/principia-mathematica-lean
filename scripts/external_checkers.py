@@ -5,6 +5,9 @@
     python3 scripts/external_checkers.py --nanoda-upstream require
                                                                 also fail if nanoda's pin is not the
                                                                 upstream head (scripts/release_check.sh)
+    python3 scripts/external_checkers.py --pin-only             only compare nanoda's pin with the upstream
+                                                                head: exit 0 if equal, 1 if not or if the
+                                                                head cannot be read (the same script, first)
 
 Steps, each of which must pass for exit 0:
 
@@ -27,8 +30,10 @@ Steps, each of which must pass for exit 0:
   attributes no declaration of a module under PM or Checks has an implementation attribute, which the
              export leaves out (scripts/implementation_attributes.lean, on the built environment)
   controls   seeded faults, one or more for each rule (CONTROLS): each small module is compiled, the
-             closure of its one theorem exported, and each checker named for it must reject it, the
-             scan for the reason it plants; and one module for each implementation attribute
+             closure of its one theorem exported, and each checker named for it must reject it for the
+             axiom it plants (REJECTION) and the scan for the reason it plants; a checker that neither
+             accepts nor rejects, killed or stopped by an error of its own, fails the control even where
+             it is not required to reject; and one module for each implementation attribute
              (ATTRIBUTE_CONTROLS), which the attribute check must find
 
 Exit 0 if all pass, 1 if a check fails, 2 if a tool cannot be fetched or built. Working files (clones,
@@ -61,7 +66,7 @@ TOOLS = {
     "con-leche": ("https://github.com/leanprover/con-leche", "c26f79316c01ae19ab0fbe85acab371d2d8d390a",
                   ".lake/build/bin/con-leche"),
     # kept at upstream's head (--nanoda-upstream checks it)
-    "nanoda_lib": ("https://github.com/ammkrn/nanoda_lib", "e0d76f5ec30bba244023466875b4845a57fd3ea5",
+    "nanoda_lib": ("https://github.com/ammkrn/nanoda_lib", "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
                    "target/release/nanoda_bin"),
 }
 
@@ -108,37 +113,47 @@ NANODA_CONFIG = {
     "print_success_message": True,
 }
 
+# How a checker rejects an axiom it does not admit: its exit code, and the message, which names the axiom.
+# con-leche exits 2 where it declines a declaration (1 is an invalid one, 3 its own error); nanoda panics.
+# A run that ends in any other way without accepting has given no verdict.
+REJECTION = {
+    "con-leche": (2, re.compile(r"con-leche: not implemented yet: "
+                                r"(?:use of the (\S+) axiom in |non-standard axiom \((.+?)\) \[)")),
+    "nanoda": (101, re.compile(r"infer_const: declaration .+? depends on (.+?) which was not found in the "
+                               r"environment")),
+}
+
 # Seeded faults: (module, its source, the theorem exported with its closure, the checkers that must
-# reject it, the rule of the scan it must fail). The first two are the faults both checkers must reject.
+# reject it, the rule of the scan it must fail, the axiom it plants, as the checkers print it). The first two are the faults both checkers must reject.
 # `native_decide` declares an auxiliary axiom (in Lean 4.34; earlier versions used Lean.ofReduceBool),
 # caught as a stray axiom. The last three name a non-standard core axiom directly; con-leche and nanoda
 # are not required to reject them, since con-leche replaces those axioms by definitions of the same
 # type and nanoda is configured to admit Lean.trustCompiler: there the scan is the check.
 CONTROLS = [
     ("NegSorry", "theorem bad_sorry : False := sorry\n", "bad_sorry",
-     {"con-leche", "nanoda", "scan"}, "sorryAx"),
+     {"con-leche", "nanoda", "scan"}, "sorryAx", "sorryAx"),
     ("NegAxiom", "axiom stray_axiom : False\ntheorem bad_axiom : False := stray_axiom\n", "bad_axiom",
-     {"con-leche", "nanoda", "scan"}, "axiom"),
+     {"con-leche", "nanoda", "scan"}, "axiom", "stray_axiom"),
     ("NegNativeDecide", "theorem bad_native_decide : 2 + 2 = 4 := by native_decide\n",
-     "bad_native_decide", {"scan"}, "axiom"),
+     "bad_native_decide", {"scan"}, "axiom", "bad_native_decide._native.native_decide.ax_1_1"),
     ("NegReduceBool", "set_option linter.deprecated false\n"
      "theorem bad_reduce_bool (h : Lean.reduceBool true = false) : true = false :=\n"
-     "  Lean.ofReduceBool true false h\n", "bad_reduce_bool", {"scan"}, "Lean.ofReduceBool"),
+     "  Lean.ofReduceBool true false h\n", "bad_reduce_bool", {"scan"}, "Lean.ofReduceBool", "Lean.ofReduceBool"),
     ("NegReduceNat", "set_option linter.deprecated false\n"
      "theorem bad_reduce_nat (h : Lean.reduceNat 0 = 1) : 0 = 1 :=\n"
-     "  Lean.ofReduceNat 0 1 h\n", "bad_reduce_nat", {"scan"}, "Lean.ofReduceNat"),
+     "  Lean.ofReduceNat 0 1 h\n", "bad_reduce_nat", {"scan"}, "Lean.ofReduceNat", "Lean.ofReduceNat"),
     ("NegTrustCompiler", "set_option linter.deprecated false\n"
      "theorem bad_trust_compiler : True := Lean.trustCompiler\n", "bad_trust_compiler",
-     {"scan"}, "Lean.trustCompiler"),
+     {"scan"}, "Lean.trustCompiler", "Lean.trustCompiler"),
     # Names quoted into one component that print like core's of two: a scan comparing printed names
     # passed both, and nanoda admits the first (it permits axioms by printed name).
     ("NegQuotedAxiom", "axiom «Classical.choice» : False\n"
      "theorem bad_quoted_axiom : False := «Classical.choice»\n", "bad_quoted_axiom",
-     {"con-leche", "scan"}, "axiom"),
+     {"con-leche", "scan"}, "axiom", "Classical.choice"),
     ("NegQuotedCoreUser", "set_option linter.deprecated false\n"
      "opaque «Lean.reduceBool» : True := Lean.trustCompiler\n"
      "theorem bad_quoted_core_user : True := «Lean.reduceBool»\n", "bad_quoted_core_user",
-     {"scan"}, "Lean.trustCompiler"),
+     {"scan"}, "Lean.trustCompiler", "Lean.trustCompiler"),
 ]
 
 # Implementation attributes, which a logical export leaves out: (module, its source, the declaration
@@ -226,6 +241,15 @@ def upstream_head(name):
     return r.stdout.split()[0] if r.returncode == 0 and r.stdout.strip() else None
 
 
+def nanoda_pin():
+    """nanoda's pin beside upstream's head, logged: {"pin", "head" (None if unreachable), "current"}."""
+    head, pin = upstream_head("nanoda_lib"), TOOLS["nanoda_lib"][1]
+    current = head == pin
+    log(f"nanoda_lib: pin {pin[:7]}, upstream head {head[:7] if head else 'unreachable'}"
+        f"{'' if current else ' -- the pin is not current'}")
+    return {"pin": pin, "head": head, "current": current}
+
+
 def build_tools(work, mirror, logs):
     toolchain = (ROOT / "lean-toolchain").read_text().strip()
     dirs = {name: fetch(name, work, mirror) for name in TOOLS}
@@ -251,12 +275,21 @@ def sha256(path):
     return h.hexdigest()
 
 
+def rejected_axiom(checker, rc, text):
+    """The axiom for which the checker rejected the export, as it prints it; None if it did not end as it
+    does when it rejects one (REJECTION)."""
+    code, message = REJECTION[checker]
+    m = message.search(text) if rc == code else None
+    return next(g for g in m.groups() if g) if m else None
+
+
 def conleche(binary, export, jobs, label, logs):
     rc, out, err = run(label, [binary, "--verified", f"--jobs={jobs}", export], logs=logs)
     m = re.search(r"accepted (\d+) declarations \(--verified\)", out + err)
     msg = next((x for x in (out + err).splitlines() if "con-leche:" in x and "stats:" not in x
                 and ("accepted" in x or "not implemented" in x or "error" in x.lower())), "")
     return {"accepted": rc == 0 and m is not None, "rc": rc,
+            "rejects": rejected_axiom("con-leche", rc, out + err),
             "declarations": int(m.group(1)) if m else None, "message": msg.strip()[:300]}
 
 
@@ -268,6 +301,7 @@ def nanoda(binary, export, jobs, label, logs):
     m = re.search(r"Checked (\d+) declarations with no (?:typechecker )?errors", out)
     msg = (out.strip().splitlines() or [""])[0] if m else " ".join((err.strip() or out.strip()).split())
     return {"accepted": rc == 0 and m is not None, "rc": rc,
+            "rejects": rejected_axiom("nanoda", rc, out + err),
             "declarations": int(m.group(1)) if m else None, "message": msg[:300]}
 
 
@@ -420,7 +454,7 @@ def run_attribute_controls(work, logs):
         if rc:
             setup_failure(f"control {module} does not compile: {err[:500]}")
         passes, rep = attribute_scan(f"{module}-attributes", [module], [module], env, logs)
-        good = not passes and decl in rep.get("attributed", [])
+        good = not passes and rep["rc"] == 1 and decl in rep.get("attributed", [])
         log(f"  found with an implementation attribute: {rep.get('attributed', rep.get('error'))}")
         log(f"  control {module}: {'rejected as required' if good else 'FAILED'}")
         ok = ok and good
@@ -430,12 +464,14 @@ def run_attribute_controls(work, logs):
 
 
 def run_controls(bins, work, jobs, logs):
-    """Each seeded fault must be rejected by the checkers named for it, and by the scan for its reason."""
+    """Each seeded fault must be rejected by the checkers named for it, for the axiom it plants, and by the
+    scan for its reason. The other checkers may accept it or reject it for that axiom; a checker that did
+    neither gave no verdict, and the control fails."""
     cdir = work / "controls"
     cdir.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ, LEAN_PATH=str(cdir))
     results, ok = [], True
-    for module, source, theorem, rejectors, reason in CONTROLS:
+    for module, source, theorem, rejectors, reason, axiom in CONTROLS:
         log(f"control {module}: {source.strip().splitlines()[-1]}")
         (cdir / f"{module}.lean").write_text(source)
         olean = cdir / f"{module}.olean"
@@ -449,14 +485,18 @@ def run_controls(bins, work, jobs, logs):
         verdicts = {"con-leche": conleche(bins["con-leche"], export, jobs, f"{module}-con-leche", logs),
                     "nanoda": nanoda(bins["nanoda_lib"], export, jobs, f"{module}-nanoda", logs)}
         scan_ok, rep = scan_export(export)
-        verdicts["scan"] = {"accepted": scan_ok, "message": "; ".join(rep["reasons"])}
+        verdicts["scan"] = {"accepted": scan_ok, "rejects": None if scan_ok else axiom,
+                            "message": "; ".join(rep["reasons"])}
         good = True
         for checker, v in verdicts.items():
             must = checker in rejectors
-            if must and v["accepted"]:
+            rejected = v["rejects"] == axiom
+            if not rejected and (must or not v["accepted"]):
                 good = False
-            log(f"  {checker}: {'accepted' if v['accepted'] else 'rejected'}"
-                f"{'' if must else ' (not required to reject)'}: {v['message'][:200]}")
+            said = ("accepted" if v["accepted"] else "rejected" if rejected else
+                    f"rejected for another axiom, {v['rejects']}" if v["rejects"] else
+                    f"NO VERDICT (exit code {v['rc']})")
+            log(f"  {checker}: {said}{'' if must else ' (not required to reject)'}: {v['message'][:200]}")
         if not any(r.startswith(reason) for r in rep["reasons"]):
             good = False
             log(f"  the scan did not give the planted reason ({reason})")
@@ -476,6 +516,8 @@ def main():
     ap.add_argument("--nanoda-upstream", choices=["skip", "report", "require"], default="report",
                     help="compare nanoda's pin with upstream's head: report (default), require (fail "
                          "unless equal, or if upstream cannot be reached), skip")
+    ap.add_argument("--pin-only", action="store_true",
+                    help="compare nanoda's pin with upstream's head and stop: exit 1 unless equal")
     ap.add_argument("--keep-export", action="store_true",
                     help="keep the export (766 MB at 8dbf6e2) after a run that passes; it is always kept "
                          "after one that fails")
@@ -485,6 +527,8 @@ def main():
         ok, rep = scan_export(args.scan[0])
         Path(args.scan[1]).write_text(json.dumps(rep, indent=1) + "\n")
         sys.exit(0 if ok else 1)
+    if args.pin_only:
+        sys.exit(0 if nanoda_pin()["current"] else 1)
     work = Path(args.work).resolve()
     logs = work / "logs"
     work.mkdir(parents=True, exist_ok=True)
@@ -492,12 +536,8 @@ def main():
     log(f"external checkers, load {load()}")
 
     if args.nanoda_upstream != "skip":
-        head, pin = upstream_head("nanoda_lib"), TOOLS["nanoda_lib"][1]
-        current = head == pin
-        log(f"nanoda_lib: pin {pin[:7]}, upstream head {head[:7] if head else 'unreachable'}"
-            f"{'' if current else ' -- the pin is not current'}")
-        summary["nanoda_upstream"] = {"pin": pin, "head": head, "current": current}
-        if args.nanoda_upstream == "require" and not current:
+        summary["nanoda_upstream"] = nanoda_pin()
+        if args.nanoda_upstream == "require" and not summary["nanoda_upstream"]["current"]:
             failed.append("nanoda pin is not upstream's head")
 
     bins = build_tools(work, args.mirror, logs)

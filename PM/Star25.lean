@@ -45,8 +45,8 @@ import PM.Star24
   each was compared with its ✱24 analogue and checked against the scan of the print (pp. 241–243). The
   transcription leaves out none of the 70 propositions. Where it differs from the print, the print is
   followed, and the docstring says so: ✱25·47 (brackets the print does not have, no change to the
-  statement) and ✱25·56 (∃̇!(R ⊍ S), with brackets), both on the text audit's list of errors for Vol I
-  (entries 19, 20). At ✱25·37 and ✱25·412 the print has zRw for zSw and R ⪽ Q for S ⪽ Q, neither a theorem;
+  statement) and ✱25·56 (∃̇!(R ⊍ S), with brackets), both on the text audit's list of errors for
+  Vol I. At ✱25·37 and ✱25·412 the print has zRw for zSw and R ⪽ Q for S ⪽ Q, neither a theorem;
   the transcription has the corrected statements, the analogues of ✱24·37 and ✱24·412, and they are the ones
   proved, as at ✱23·81. These corrections were published by Whitehead and Russell in Vol II and are applied
   in the transcription: Whitehead and Russell's own "Additional Errata to Volume I", printed in Vol II
@@ -675,10 +675,10 @@ theorem q25_43 [Reducibility S] (P Q R : V a → V b → QF V) : QThm S (iff (P 
           QThm.mp (qiffSymm (q23_34 Q R x y)) (QL.t4_85 _ _ _))                     -- [✱23·34] (1)
     (q11_33 _ _)                                                                  -- (1).✱11·11·33
 
-/-- ✱25·431 `⊢ . (P ⊍ R) ∩̇ (Q ⊍ ∸R) = (P ∩̇ Q) ⊍ (P ∸ R) ⊍ (Q ∩̇ R)`, as ✱24·431 (whose first term is (α ∩ β) in
-    the print, p. 235; ✱25·431 is so printed too, p. 242). ✱24·431's first line is ✱23·68 from right to left;
+/-- ✱25·431 `⊢ . (P ⊍ R) ∩̇ (Q ⊍ ∸R) = (P ∩̇ Q) ⊍ (P ∸ R) ⊍ (Q ∩̇ R)`, printed so (p. 242); as ✱24·431 (whose
+    first term is (α ∩ β) as we read the print, p. 235). ✱25·431's first line here is ✱23·68 from right to left;
     its second is ✱23·68 with the common factor second (`qrelDistribRight`) on both terms, the four terms
-    regrouped by ✱23·7 (written without brackets, ✱23·71); "[✱22·51·57]" also needs ✱23·7. -/
+    regrouped by ✱23·7 (written without brackets, ✱23·71); the analogue of ✱24·431's "[✱22·51·57]" also needs ✱23·7. -/
 theorem q25_431 [Reducibility S] (P Q R : V a → V b → QF V) :
     QThm S (relEq ((P ⊍ R) ∩̇ (Q ⊍ ∸R)) ((P ∩̇ Q) ⊍ (P ∸ R) ⊍ (Q ∩̇ R))) :=
   show (P ⊍ R) ∩̇ (Q ⊍ ∸R) ≑ (P ∩̇ Q) ⊍ (P ∸ R) ⊍ (Q ∩̇ R) from
@@ -765,7 +765,7 @@ theorem q25_46 [Reducibility S] (P Q R : V a → V b → QF V) :
     _ ⊃ relEq (P ∩̇ Q) Λ̇ := qiffMp (q25_311 P Q)                                   -- [✱25·311]
 
 /-- ✱25·47 `⊢ : P ∩̇ Q = Λ̇ . P ⊍ Q = R . ≡ . P ⪽ R . Q = R ∸ P`, as printed (p. 243; the transcription has
-    `(P ∩̇ Q) = Λ̇`, brackets the print does not have, the text audit's Vol I list, entry 19; they do not change
+    `(P ∩̇ Q) = Λ̇`, brackets the print does not have, the text audit's Vol I list; they do not change
     the statement). As ✱24·47: in (1), ✱25·311 at Q, P has Q ∩̇ P (✱23·51); ✱23·59 and ✱25·43 (at R, P, Q) are
     joined by ✱4·38, and (1).(2) by ✱4·38. "[✱4·3]" is ✱4·3 with ✱4·32 (and ✱4·36). The step "[✱23·45]"
     needs ✱23·45 as an equivalence, as ✱24·47's "[✱22·45]" uses ✱22·45; the print states ✱23·45 with ⊃,
@@ -1109,7 +1109,7 @@ theorem q25_55 [Reducibility S] (R S' : V a → V b → QF V) :
   qiffTrans (qiffNeg (q25_3 R S')) (qiffSymm (q25_54 _))                            -- ✱25·3 . Transp . ✱25·54
 
 /-- ✱25·56 `⊢ :. ∃̇!(R ⊍ S) . ≡ : ∃̇!R . ∨ . ∃̇!S`, as printed (p. 243; the transcription has `∃̇!R ⊍ S`
-    without the brackets, the text audit's Vol I list, entry 20). As ✱24·56 [✱10·42 . ✱22·34]: ✱10·42 for two
+    without the brackets, the text audit's Vol I list). As ✱24·56 [✱10·42 . ✱22·34]: ✱10·42 for two
     variables is ✱11·41, and ✱23·34 acts under (∃x, y) (✱11·11·341). -/
 theorem q25_56 [Reducibility S] (R S' : V a → V b → QF V) :
     QThm S (iff (relNonempty (R ⊍ S')) (.or (relNonempty R) (relNonempty S'))) :=

@@ -38,8 +38,8 @@ import PM.Found9.Syntax
     occurrences of y by a certain stroke, we can change the order of x and y in the prefix ... and vice
     versa. Pp", with the stroke read as the ∨ of ✱9's matrix and the prefix as the quantifiers that
     ✱9's definitions put in front (`ExchStep`, A as `Sep` asks). Russell printed it for ✱8, which
-    replaces ✱9; carrying it over to ✱9 is our transposition (R1). It takes the step of ✱9·31 that PM
-    cites as definitional.
+    replaces ✱9. The idea of carrying it over to ✱9 is Landini's (docs/STAR9_FOUNDATION.md §10); the
+    form here is ours (R1). It takes the step of ✱9·31 that PM cites as definitional.
   The rule of ✱9+ (reading L), admitted exactly when the definitions are ✱9+'s (`R.defs = .plus`):
   - Switch (`switch`; Landini 2000, p. 64; docs/REPAIRS.md, R3): "From B[(x)(∃y)Axy] infer
     B[(∃y)(x)Axy]", A as `Sep` asks (`SwitchStep`). It is Landini's repair of ✱9, and takes the same

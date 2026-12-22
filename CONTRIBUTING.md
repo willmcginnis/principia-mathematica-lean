@@ -44,7 +44,8 @@ The names below are the repository's own. Names for export to formalization plat
 
 ## Ledgers
 
-Each numbered item formalized from ✱11 on has one row in `data/starNN_ledger.json`; ✱2–✱5 are in
+Each numbered proposition, rule and primitive proposition formalized from ✱11 on has one row in
+`data/starNN_ledger.json` (definitions, which are macros, have none); ✱2–✱5 are in
 `replay_ledger.json` and `replay2_ledger.json`. The fields are described in [data/README.md](data/README.md)
 and the labels in [docs/FIDELITY.md](docs/FIDELITY.md). When you add or change a proof:
 
@@ -71,14 +72,18 @@ lake env lean Checks/Star9Readings.lean  # ✱9 under its four readings (scripts
 tests/run_all.sh                 # all of the above, ClauseSearch, the quick statement mutation and the regression tests
 ```
 
-Before a release, the maintainer also runs `scripts/release_check.sh` ([docs/VERIFICATION.md](docs/VERIFICATION.md#before-a-release)):
-the full statement mutation and the Mathlib counterparts, which take longer and download Mathlib.
+`scripts/release_check.sh` runs the longer checks
+([docs/VERIFICATION.md](docs/VERIFICATION.md#the-long-checks)): the external checkers, the full statement
+mutation, and the Mathlib counterparts, which download Mathlib. The maintainer runs it by hand, and
+from release 5.0.0 on before a release is pushed; a pull request does not need it.
 
 If you add theorems, also run `python3 scripts/gen_axiomcheck.py`, so that `AxiomCheck.lean` covers them.
 Then follow [docs/MAINTAINING.md](docs/MAINTAINING.md#a-routine-update), *A routine update*: the work, then
-the record. Update the counts in `docs/FIDELITY.md` if they change, and add a line to `CHANGELOG.md`. A routine
-update does not touch `README.md`, which changes only at a major milestone
-([docs/MAINTAINING.md](docs/MAINTAINING.md)). Do not edit
+the record. Pages say what is true now, with no dates in running text or headings and nothing kept at an
+old place; when, by whom and why something changed goes in the commit message, and what changed in CHANGELOG.md
+([docs/MAINTAINING.md](docs/MAINTAINING.md#a-routine-update)). Update the counts in `docs/FIDELITY.md` if they
+change, and add a line to `CHANGELOG.md`. A routine update does not touch `README.md`, which changes only at a
+major milestone ([docs/MAINTAINING.md](docs/MAINTAINING.md)). Do not edit
 generated files (`PM/Statements.lean`, `PM/QuantLift.lean`, `AxiomCheck.lean`, the counterpart checks) by
 hand; `tests/test_regeneration.py` fails if one differs from its generator's output. See
 [scripts/README.md](scripts/README.md).

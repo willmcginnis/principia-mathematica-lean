@@ -14,7 +14,8 @@ release 3.0.0. The drinker counts and rule-occurrence measurements are for relea
 - **C, as printed + ✱8·13 (working, default)**: the same definitions, and Russell's rule ✱8·13 of
   the second edition (1925, Vol. I, Appendix A, p. 636) carried over to ✱9 (`Reading.russell`,
   `Thm9.exch`; R1, R2 in REPAIRS.md). Russell printed ✱8·13 for the second edition's ✱8, which
-  replaces ✱9; carrying it over to ✱9 is our transposition (R1).
+  replaces ✱9. The idea of carrying it over to ✱9 is Landini's (STAR9_FOUNDATION.md §10); the form
+  of the carry-over is ours (R1).
 - **L, Landini's ✱9+ (published variant, cross-check)**: Landini's repair of ✱9 (2000, p. 64):
   ✱9·01–✱9·08 as printed, ✱9·yy and ✱9·zz for two quantifiers of the same kind (`PF.orPlus`), and
   the rule Switch (`Reading.withSwitch`; R3). Kept as a checked variant, credited; not the default.
@@ -75,7 +76,7 @@ over to ✱9 from Appendix A of the second edition, takes that step; in L, Switc
 | numbered ✱9 propositions (✱9·2–✱9·521) derived along PM's lines (its Dem. lines for 12, our reconstructions of its hints for 16) | 27 of 28 | 28 of 28 | 28 of 28 | 28 of 28 |
 | not derived along PM's lines | ✱9·31 | none | none | none |
 | ✱9·2–✱9·521 derived without an exchange rule, by any route (✱9·31 under A, C and L by another route than PM's; Notes) | 28 of 28 | 28 of 28 | 28 of 28 | 28 of 28 |
-| ✱10·01, ✱10·1, ✱10·11, ✱10·12 (✱10·12 for an elementary p) | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 |
+| ✱10·01, ✱10·1, ✱10·11, ✱10·12 (✱10·01 for an elementary φ, ✱10·12 for an elementary p) | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 |
 | p. 142, one apparent variable per letter: combinations covered in `Simul.lean` (✱1·2 `x`, which is ✱9·31, by its separate derivation) | 51 of 70 | 65 of 70 | 63 of 70 | 67 of 70 |
 | not covered by the search (forms of p, q, r) | ✱1·3 `aa`; ✱1·4 `aa`, `xx`; ✱1·5 `aaa`, `aae`, `aax`, `axa`, `xxa`, `xxe`, `xxx`; ✱1·6 `aaa`, `aea`, `axa`, `axe`, `axx`, `xea`, `xxa`, `xxe`, `xxx` | ✱1·5 `axa`; ✱1·6 `aaa`, `axa`, `axx`, `xxx` | ✱1·5 `axa`; ✱1·6 `aaa`, `axa`, `axx`, `xae`, `xax`, `xxx` | ✱1·6 `axa`, `axe`, `axx` |
 | p. 142 with drinkers (PM/Found9/SimulDrinker.lean), given a variable of every type: combinations proved (`RepOneVar`) | 70 of 70 | 70 of 70, without ✱8·13 | 70 of 70 | not attempted (Notes) |
@@ -117,8 +118,9 @@ Notes:
   used here is not the gloss. Without the restriction the carried-over ✱8·13 is unsound, and so is
   our formalization of Switch, which takes the sentence of Switch quoted from Landini's p. 64 for
   ✱9's prenex formulas (`switch_wide_unsound`; REPAIRS.md, R1). That is a finding about our
-  formalization; it makes no claim about Landini's rule as his paper states it, and whether the rest
-  of his paper restricts A is not yet checked (STAR9_FOUNDATION.md §8).
+  formalization; it makes no claim about Landini's rule as his paper states it. The rest of his paper
+  states no condition on A's other quantifiers, and his own use of the rule with a further
+  quantifier after the two exchanged (p. 66, the proof of T2.1, line 5) satisfies the restriction.
 - C and L: Landini's Switch is the (x)(∃y) to (∃y)(x) direction of ✱8·13, so it is a derived rule
   of C (`switch_russell`); every step of ✱8·13 is derivable in L (`exch_plus`: the converse
   direction without Switch, the exchanges of two quantifiers of the same kind with one step of
@@ -128,7 +130,7 @@ Notes:
   with it (`Thm9.russell_toPrenex`); with it every theorem of B is a theorem of the definitions as
   printed (`Thm9.convention_toSwitch`), `Rep` for B gives `Rep` there (`Rep.toSwitch`), ✱10·12
   holds for every p without `Rep` (`distrib_switch`), and p. 142 has 70 of 70 combinations,
-  given a variable of every type (`PrenexSwitch.t1_2` …). With it, under each definitions of ∨, in
+  given a variable of every type (`PrenexSwitch.t1_2` …). With it, under each choice of definitions for ∨, in
   every system, `Rep` itself holds, given a variable of every type (`rep_prenex`), so the agreement
   with ✱10 needs only that assumption (`star9_iff_star10_prenex`). Whether the prenex Switch is
   admissible in C or in L (for two prenex forms X and Y of one expression, ⊢ X gives ⊢ Y without the
@@ -184,7 +186,7 @@ Every other line of the proofs that cites a definition, in PM's Dem. lines or in
 of a hint, has its definitional part checked as a rewrite under each reading's definitions, after the
 inference or citation on the same line where it has one (section "Lines that cite a definition").
 
-**(b) The numbered propositions and the ✱10 assertions.**
+**(b) The numbered propositions and the ✱10 items.**
 
 | Result | Proof (C) | Derived under A, the same proposition as C's | ✱8·13 in C: direct | through lemmas | Proof (L) | L's proposition is A's | Switch in L: direct | through lemmas | L's lemmas that use it |
 |---|---|---|---|---|---|---|---|---|---|
@@ -245,7 +247,7 @@ Where L's proposition is not A's and C's (✱9·yy and ✱9·zz take the sides' 
 
 **(d) In short.** In C, ✱8·13 takes one step of PM's own proofs, the step (3)–(4) of ✱9·31 that
 Landini found misapplies ✱9·03; the other 27 numbered propositions of ✱9 and the four ✱10
-assertions are derived in C without it, each the same proposition as under A, and ✱9·31 itself is
+items are derived in C without it, each the same proposition as under A, and ✱9·31 itself is
 derived without it by another route (`f9_31_printed_any`). So ✱8·13 is needed to follow PM's
 demonstration of ✱9·31, not to derive it. Of the 70 combinations of p. 142 the search uses it
 for 14, with 1–2 steps each (15 of (x)(∃y), 3 of (∃x)(∃y)), and leaves 5 not covered even with it; with

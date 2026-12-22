@@ -18,8 +18,8 @@ import PM.Rules.Comprehension
   The primitive propositions are the constructors `QThm.red1` and `QThm.red2`; this file states them
   with PM's macros ≡ₓ (✱10·03, `fiff`) and ≡ₓ,ᵧ (✱11·06, `fiff2`), and proves two checks of the
   reading:
-  - `q12_1_var`: ✱12·1 for φ a function *variable* of any order (the shape "φx̂ a function, of any order,
-    of an argument x", p. 174, with the order made explicit);
+  - `q12_1_var`: ✱12·1 for φ a function *variable* of any order (the shape "fu … a function, of any
+    order, of an argument u", p. 174, with the order made explicit);
   - `q12_1_of_var`: conversely, the variable form of ✱12·1 plus comprehension at the order of φ gives
     ✱12·1 for every formula φ of that order, without `red1`. So, assuming comprehension, taking φ as a
     schema (a Lean function, like every real function variable of ✱9–✱11) adds nothing beyond "✱12·1 at
@@ -46,8 +46,8 @@ theorem q12_11 [Reducibility S] {a b : Ty} (φ : V a → V b → QF V) :
     QThm S (ex (τ := Ty.pred2 a b) fun f => fiff2 φ fun x y => .app2 f x y) :=
   QThm.red2 Reducibility.red φ
 
-/-- ✱12·1 for a function variable φ of type `fn1 a k` (order `a.ord + 1 + k`): "Let φx̂ be a function,
-    of any order, of an argument x" (p. 174). -/
+/-- ✱12·1 for a function variable φ of type `fn1 a k` (order `a.ord + 1 + k`): "Let fu be a function,
+    of any order, of an argument u" (p. 174). -/
 theorem q12_1_var [Reducibility S] {a : Ty} {k : Nat} (φ : V (.fn1 a k)) :
     QThm S (ex (τ := Ty.pred1 a) fun f => fiff (fun x => .app1 φ x) fun x => .app1 f x) :=
   q12_1 fun x => .app1 φ x

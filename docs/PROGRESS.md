@@ -83,8 +83,9 @@ Different files count different things. These are the units, and how they relate
     `pm-lines+extra`; in `replay_ledger.json`, `FAITHFUL` or `REPAIRED`). See [FIDELITY.md](FIDELITY.md).
 - **Primitive-rule restatement.** A numbered assertion of PM that is a primitive rule of the embedding, so
   its "proof" is the rule itself. There are four: ✱9·2, ✱9·25, ✱10·1 and ✱10·12. They count as stated, not
-  as proved. PM's own primitive propositions (✱9·1–✱9·13, ✱12·1, ✱12·11) and rules stated in words (such as
-  ✱10·11) are not assertions at all, though some have theorems named for them.
+  as proved. PM's own primitive propositions (✱1·1–✱1·72 and ✱3·03; ✱9·1–✱9·15 but for
+  ✱9·131; ✱12·1, ✱12·11) and rules stated in words (such as ✱10·11) are not assertions at all, though some
+  have theorems named for them.
 - **Helper or variant.** A declaration that is not one PM numbered item: for example `q12_1_var`,
   `q12_1_of_var`, `q14_21_neg`, `q10_11_27`. Not counted.
 - **Lifted copy.** `PM.QL.t…` in `PM/QuantLift.lean`: each ✱2–✱5 theorem restated for formulas with apparent

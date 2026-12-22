@@ -604,7 +604,7 @@
    "*23.1",
    "*10.413"
   ],
-  "note": "PM prints no proof; as *22.45 (dem), translated; as printed (p. 227, checked against the scan 2026-10-14) an implication, where *22.45 has ≡: the equivalence that *22.45's lines give is the variant q23_45_iff (used by *23.74), and its ⊃ half is taken (tacit)",
+  "note": "PM prints no proof; as *22.45 (dem), translated; as printed (p. 227, checked against the scan) an implication, where *22.45 has ≡: the equivalence that *22.45's lines give is the variant q23_45_iff (used by *23.74), and its ⊃ half is taken (tacit)",
   "fidelity": "pm-lines+extra",
   "pm_text": "analogue",
   "tacit": [

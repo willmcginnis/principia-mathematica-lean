@@ -1,7 +1,13 @@
 # Principia Mathematica in Lean 4
 
-Whitehead & Russell's *Principia Mathematica* (first edition, 1910),
-formalized in Lean 4 as a deep embedding.
+This project formalizes Whitehead and Russell's *Principia Mathematica* (PM; first edition, 1910) in Lean 4,
+a proof assistant. PM's formulas and rules of proof are represented inside Lean, which checks every
+derivation made with them. This is called a deep embedding.
+
+The proofs reach ✱25; Volume I runs to ✱97. A few numbered assertions up to ✱25 are not proved, because they
+are rules of the embedding or built into its syntax, and ✱14·3 is proved as a schema. ✱9 is proved by its
+own method, apart from the later chapters, which are built on ✱10's; that the two methods agree is proved
+only conditionally. [Progress](docs/PROGRESS.md) gives the counts by chapter and the exceptions.
 
 <!-- generated:readme-companions:start -->
 Companion repositories: [**Principia Mathematica text audit**](https://github.com/willmcginnis/principia-mathematica-text-audit), which checks the digital texts of PM against scans of the printed books; and [**Proof checking across foundations**](https://github.com/willmcginnis/proof-checking-across-foundations), the progress record of a companion project that is building a small checker for the fragment of Lean these derivations use, with the aim of proving it sound; its README says what exists so far.
@@ -18,31 +24,45 @@ the axiom of reducibility (✱12·1, ✱12·11); ✱9 by its own method, below, 
 propositions, and in two of its readings a registered rule that ✱9 does not have. Lean's own logic
 checks the derivations; it is not used to prove PM's theorems directly.
 
-PM gives two ways of founding the theory of apparent variables, ✱9's and ✱10's (p. 144).
-The repository is built on ✱10's. Beside it, `PM/Found9/` builds ✱9's own method from
-✱9's primitive propositions. ✱9's definitions of disjunction, as printed, do not support one step of
-PM's proof of ✱9·31, which cites only definitions; Landini found this flaw and published a repair
-(*History and Philosophy of Logic* 21, 2000). So ✱9 is formalized under four readings, each registered as
-a repair or kept as printed ([docs/REPAIRS.md](docs/REPAIRS.md)): as printed, where ✱9·31 is derived only
-by another route than PM's;
-with Russell's rule ✱8·13 of the second edition (1925) carried over to ✱9 for that step, the working
-reading (the carry-over is ours, R1); Landini's published variant, a cross-check; and an alternative
-convention of our own, a cross-check. What each reading derives along PM's lines (its Dem. lines where PM
+PM gives two foundations for its theory of apparent variables, the variables bound by "for every" and "there
+exists": ✱9's method and ✱10's (p. 144). The repository is built on ✱10's. Beside it, `PM/Found9/` builds
+✱9's own method from ✱9's primitive propositions. In its proof of ✱9·31, PM goes from line (3) to line (4)
+by definitions alone, and its definitions of disjunction, as printed, do not support that step. Landini
+found this flaw and published a repair (in his book *Russell's Hidden Substitutional Theory*, 1998, and in
+*History and Philosophy of Logic* 21, 2000). So ✱9 is formalized under four readings: as printed, and with
+three different repairs ([docs/REPAIRS.md](docs/REPAIRS.md)). The working one carries Russell's rule ✱8·13
+of the second edition (1925) over to ✱9, an idea of Landini's.
+
+✱9's method is proved to agree with ✱10's (`star9_iff_star10`) given a variable of every type and PM's
+claim of p. 142 that ✱1·2–✱1·6 hold for every ✱9 proposition (`Rep`). That claim is open under all four
+readings. For letters with at most one apparent variable each it is proved under three of them, given a
+variable of every type: [docs/STAR9_FOUNDATION.md](docs/STAR9_FOUNDATION.md).
+
+<details>
+<summary>How the four readings differ</summary>
+
+- **A, as printed**: the printed definitions with no added rule, where ✱9·31 is derived only by another route than PM's.
+- **C, the working reading**: the printed definitions with ✱8·13 carried over to ✱9, which takes
+  the step of ✱9·31 that they do not support. The two restrictions put on the rule here are ours (R1).
+- **L, our formalization of ✱9+, Landini's published repair**: a cross-check. The same two restrictions are
+  put on its rule, Switch (R3).
+- **B, an alternative convention of our own**: a cross-check.
+
+What each reading derives along PM's lines (its Dem. lines where PM
 prints a demonstration, our reconstructions of its hints elsewhere), and how the lines of the proofs that
 cite a definition check under each reading's definitions: [docs/STAR9_READINGS.md](docs/STAR9_READINGS.md).
-✱9's method is proved to agree with ✱10's (`star9_iff_star10`) given a variable of every type and PM's
-claim of p. 142 that ✱1·2–✱1·6 hold for every ✱9 proposition (`Rep`). `Rep` is proved with the prenex
-Switch, our earlier repair kept for comparison, given a variable of every type; under the four readings
-it is not proved, and, given that assumption, it holds exactly when the prenex Switch is admissible in
-the reading; for letters with at most one apparent variable each it is proved as printed, in the working
-reading and in Landini's variant, given that assumption:
-[docs/STAR9_FOUNDATION.md](docs/STAR9_FOUNDATION.md).
+For letters with at most one apparent variable each, `Rep` is proved under A, C and L. For every ✱9
+proposition it is proved with the prenex Switch, our earlier repair kept for comparison: a rule by which, if
+one prenex form of an expression is a theorem, so is any other. Under each of the four readings `Rep` holds
+exactly when that rule is admissible in the reading. All three results are given a variable of every type.
 
 <!-- generated:star9-own-method:start -->
 **✱9 by its own method** (`PM/Found9/`, not counted in the progress figures): under reading A, which uses the printed definitions and takes the left quantifier first where ✱9 gives no order, this repository derives 27 of the 28 numbered assertions (✱9·2–✱9·521) along PM's lines. Of those, 11 follow printed demonstrations and 16 reconstruct hints. ✱9·31 is not derived along PM's lines under A; it is derived there by another route, without an exchange rule. Readings C, L and B each derive all 28 along PM's lines. What each reading derives, how, and with what qualifications: [docs/STAR9_READINGS.md](docs/STAR9_READINGS.md).
 
 <sub>Generated from `data/progress.json` by `scripts/render.py`.</sub>
 <!-- generated:star9-own-method:end -->
+
+</details>
 
 The proofs aim to follow PM's own: one Lean line per line of PM's *Dem.*, or, where PM gives
 only a bracketed hint, a proof built from the hint; the exceptions are named in the docstrings
@@ -52,7 +72,7 @@ line (3)). Ledgers record, for each proposition proved in ✱2–✱5, in ✱9 b
 a proof needs that PM does not cite. ✱1, whose numbered items are primitive propositions and a
 definition, has no ledger rows; ✱9–✱10 by ✱10's method have no ledger, and their docstrings name the
 steps PM leaves tacit ([docs/FIDELITY.md](docs/FIDELITY.md)). Where a registered repair adds a rule
-(✱8·13 carried over in reading C, Landini's Switch in L; [docs/REPAIRS.md](docs/REPAIRS.md)), the
+(✱8·13 in the working reading of ✱9, Switch in Landini's variant; [docs/REPAIRS.md](docs/REPAIRS.md)), the
 proofs that use it are derived from PM's primitive propositions and that rule.
 
 The types are PM's 1910 ramified types, with functions of one and two arguments.
@@ -100,10 +120,12 @@ only at a major milestone ([docs/MAINTAINING.md](docs/MAINTAINING.md)).
 - No `sorry`, no `native_decide`, no added axioms.
 - Every PM theorem, and the ✱1–✱5 completeness theorem, reports
   "does not depend on any axioms" under `#print axioms`.
-- An exhaustive check finds 40 declarations that use Lean's standard axioms.
-  None is a PM derivation: they are compiler-generated lemmas (14 of them
-  for the syntax of ✱9's method), three propositional metatheorems, the
-  check theorem that pins one of them, and a general classical model.
+- An exhaustive check finds 40 declarations that use Lean's standard axioms
+  (release 3.0.0).
+  None is a PM derivation: they are 29 compiler-generated lemmas (14 of them
+  for the syntax of ✱9's method), an instance for printing formulas with its
+  function, three propositional metatheorems, the check theorem that pins one
+  of them, and a general classical model.
   Details: [docs/VERIFICATION.md](docs/VERIFICATION.md).
 
 The limits matter as much
@@ -144,7 +166,7 @@ The limits matter as much
   <img alt="Roadmap overview: three groups of work (PM itself; Comparing across; Results about PM) and four milestones (Vol I checked; Vol II checked; Vol III checked; First edition audited); tracked elsewhere: Checking underneath, with two milestones (Lean's kernel fragment verified; The derivations' fragment of Lean grounded in ZF)" src="docs/roadmap/overview-light.svg">
 </picture>
 
-The work here is split into three groups that run side by side. Each group is split into subgroups, and each subgroup into chapter-sized or stage-sized tasks. Every task starts with a search for prior work. The full plan, with every task and its status, the reason each task waits (a dependency or a choice), the prior work found for it and the tasks that moved, is in [docs/ROADMAP.md](docs/ROADMAP.md), with the [dependency view](docs/ROADMAP.md#dependency-view).
+The work here is split into three groups that run side by side. Each group is split into subgroups, and each subgroup into chapter-sized or stage-sized tasks. Each task lists the prior work found for it, or says that it has not yet been searched. The full plan, with every task and its status, and the reason each task waits (a dependency or a choice), is in [docs/ROADMAP.md](docs/ROADMAP.md), with the [dependency view](docs/ROADMAP.md#dependency-view).
 
 **Checking underneath.** The plan for checking this repository's derivations underneath Lean: independent Lean kernels, Metamath and Rocq checkers, ZFC, and Lean's own kernel verified for the fragment the project uses. It is planned and tracked, with its milestones [Lean's kernel fragment verified](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#leans-kernel-fragment-verified) and [The derivations' fragment of Lean grounded in ZF](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#the-derivations-fragment-of-lean-grounded-in-zf), on the board of [proof-checking-across-foundations](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#checking-work-for-the-principia-formalization).
 <!-- generated:roadmap:end -->
@@ -157,7 +179,7 @@ checkers, which need git, network access on their first run and Rust's `cargo`; 
 out, as CI does.
 
 ```
-lake build                      # builds and checks every file
+lake build                      # builds and checks every file under PM/, and the pinned statements
 lake env lean AxiomCheck.lean   # which theorems, and some model definitions, use an axiom
 lake env lean AllAxioms.lean    # every declaration; lists those that use one
 lake env lean RedCheck.lean     # which rules each theorem uses, vs its signature
@@ -207,8 +229,9 @@ Other formalizations of PM, measured on the same scale:
 ## Credits
 
 - **Project Gutenberg**, whose eBook #78050 (Vol I) gives the page references
-  and the statements from ✱12 on (earlier ones were also read against scans
-  of the 1910 print). Its volunteers, and the **Distributed Proofreaders**
+  and is the source of the statements from ✱12 on. (Those of ✱1–✱11, ✱24 and
+  ✱25 were also read against scans of the 1910 print, as were some single
+  places elsewhere: [docs/FIDELITY.md](docs/FIDELITY.md).) Its volunteers, and the **Distributed Proofreaders**
   volunteers who transcribed the volumes, made a very hard text usable.
 - The [text audit](https://github.com/willmcginnis/principia-mathematica-text-audit)
   (same author), which checks that text against scans of the 1910 print.

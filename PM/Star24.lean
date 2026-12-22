@@ -24,8 +24,8 @@ import PM.Star22
   checked against the scan of the print for every item of this number. Where they differ, the print is
   followed, and the docstring says so: ✱24·21 and ✱24·311 (`= Λ`, not `= V`), ✱24·41 and ✱24·411 (a closing
   bracket), ✱24·45 (`β ⊂ γ . γ ⊂ −α`), ✱24·55, ✱24·58 and ✱24·6 (`α ⊂ β`, not `α ⊃ β`), all on the text
-  audit's list of errors for Vol I (entries 11–18); ✱24·431 ((α ∩ β), not (α ∩ γ); read here from the scan,
-  p. 235); and ✱24·51, which the transcription omits (its Dem. stands under ✱24·5).
+  audit's list of errors for Vol I; and ✱24·431, p. 235 ((α ∩ β), not (α ∩ γ), as we read the scan; the audit's
+  human check could not confirm it). The transcription mistypes the label of ✱24·51 as `*24*51`.
 
   Each proof follows PM's Dem. line by line, or uses the propositions of PM's bracketed hint in PM's order;
   the comment on each Lean line gives PM's line or hint. `data/star24_ledger.json` records, per proposition,
@@ -293,7 +293,7 @@ theorem q24_17 [Reducibility S] (α : V a → QF V) : QThm S (iff (clsEq α 𝐕
 /-! ## ✱24·21–✱24·27: Λ and V with the operations of ✱22 -/
 
 /-- ✱24·21 `⊢ . α ∩ −α = Λ` [✱24·103 . ✱22·89], as printed in 1910 (p. 232; the Gutenberg transcription has
-    `= V`, the text audit's Vol I list, entry 11). ✱24·103 is used at the defining function of α ∩ −α, and
+    `= V`, the text audit's Vol I list). ✱24·103 is used at the defining function of α ∩ −α, and
     ✱22·89's x ∼∈ α − α is written ∼(x ∈ α . x ∈ −α) by ✱22·33 (✱4·11, under (x)). -/
 theorem q24_21 [Reducibility S] (α : V a → QF V) : QThm S (clsEq (α ∩ −α) Λ) :=
   have h : QThm S (.all fun x => .neg (QF.and (x ∈ α) (x ∈ −α))) :=
@@ -355,7 +355,7 @@ theorem q24_31 [Reducibility S] (α β : V a → QF V) : QThm S (iff (α ⊂ β)
     _ ≡ clsEq (−α ∪ β) 𝐕 := q24_14 _                                              -- [✱24·14]
 
 /-- ✱24·311 `⊢ : α ⊂ −β . ≡ . α ∩ β = Λ`, as printed in 1910 (p. 233; the Gutenberg transcription has `= V`,
-    the text audit's Vol I list, entry 12). In the first line ✱22·35 acts on the consequent (✱4·85);
+    the text audit's Vol I list). In the first line ✱22·35 acts on the consequent (✱4·85);
     "[✱4·51·62]" is ✱4·62 and ✱4·51 from right to left; ✱22·33 acts inside the negation (✱4·11). -/
 theorem q24_311 [Reducibility S] (α β : V a → QF V) : QThm S (iff (α ⊂ −β) (clsEq (α ∩ β) Λ)) :=
   have h1 : ∀ x, QThm S (iff (imp (x ∈ α) (x ∈ −β)) (nmem x (α ∩ β))) := fun x =>
@@ -534,7 +534,7 @@ theorem q24_402 [Reducibility S] (α β ξ η : V a → QF V) :
   qsyl l2 (qiffMpr (q24_13 _))                                                    -- [✱24·13]
 
 /-- ✱24·41 `⊢ . α = (α ∩ β) ∪ (α − β)`, as printed (p. 235; the transcription drops the last bracket, the text
-    audit's Vol I list, entry 13). PM's lines prove (α ∩ β) ∪ (α − β) = α, turned by ✱20·21; "[✱24·22]" puts V
+    audit's Vol I list). PM's lines prove (α ∩ β) ∪ (α − β) = α, turned by ✱20·21; "[✱24·22]" puts V
     for β ∪ −β inside α ∩ (β ∪ −β) (`qclsEqCongr`). -/
 theorem q24_41 [Reducibility S] (α β : V a → QF V) : QThm S (clsEq α ((α ∩ β) ∪ (α − β))) :=
   qclsEqSymm <|
@@ -545,7 +545,7 @@ theorem q24_41 [Reducibility S] (α β : V a → QF V) : QThm S (clsEq α ((α �
       _ ≐ α := q24_26 α                                                           -- [✱24·26]
 
 /-- ✱24·411 `⊢ : β ⊂ α . ⊃ . α = β ∪ (α − β)`, as printed (p. 235; the transcription drops the last bracket, the
-    text audit's Vol I list, entry 14). ✱22·633 at β, α, α − β gives (β ∩ α) ∪ (α − β), which PM writes
+    text audit's Vol I list). ✱22·633 at β, α, α − β gives (β ∩ α) ∪ (α − β), which PM writes
     (α ∩ β) ∪ (α − β) (✱22·51, inside the sum); ✱24·41 is turned by ✱20·21, and so is the result. -/
 theorem q24_411 [Reducibility S] (α β : V a → QF V) : QThm S (imp (β ⊂ α) (clsEq α (β ∪ (α − β)))) :=
   have h : QThm S (imp (β ⊂ α) (clsEq (β ∪ (α − β)) α)) :=
@@ -605,11 +605,11 @@ theorem q24_43 [Reducibility S] (α β γ : V a → QF V) : QThm S (iff (α − 
       _ ≡ imp (x ∈ α) (.or (x ∈ β) (x ∈ γ)) := QL.t5_6 _ _ _                       -- ✱5·6
       _ ≡ imp (x ∈ α) (x ∈ β ∪ γ) := QThm.mp (qiffSymm (q22_34 β γ x)) (QL.t4_85 _ _ _)  -- [✱22·34] (1)
 
-/-- ✱24·431 `⊢ . (α ∪ γ) ∩ (β ∪ −γ) = (α ∩ β) ∪ (α − γ) ∪ (β ∩ γ)`, as printed (p. 235). The Gutenberg
-    transcription has (α ∩ γ) for the first term, here and in the last line of the Dem., and (α ∩ γ) for
-    (α ∩ β) in the second line; with (α ∩ γ) the statement is false (α = γ = {a}, β = Λ). The scan, p. 235,
-    reads (α ∩ β). PM's first line is ✱22·68 from right to
-    left; its second is ✱22·68 with the common factor second (`qclsDistribRight`) on both terms, the four
+/-- ✱24·431 `⊢ . (α ∪ γ) ∩ (β ∪ −γ) = (α ∩ β) ∪ (α − γ) ∪ (β ∩ γ)` (p. 235), with (α ∩ β) as we read
+    the scan; the text audit's human check could not confirm that reading. The Gutenberg
+    transcription has (α ∩ γ) for the first term, here and in the last line of the Dem., and (α ∩ γ) for (α ∩ β)
+    in the second line; with (α ∩ γ) the statement is false (α = γ = {a}, β = Λ). PM's first line is ✱22·68 from
+    right to left; its second is ✱22·68 with the common factor second (`qclsDistribRight`) on both terms, the four
     terms regrouped by ✱22·7 (PM writes them without brackets, ✱22·71); "[✱22·51·57]" also needs ✱22·7. -/
 theorem q24_431 [Reducibility S] (α β γ : V a → QF V) :
     QThm S (clsEq ((α ∪ γ) ∩ (β ∪ −γ)) ((α ∩ β) ∪ (α − γ) ∪ (β ∩ γ))) :=
@@ -677,7 +677,7 @@ theorem q24_44 [Reducibility S] (α β γ : V a → QF V) :
   QThm.mp (qandI (q24_431 α β γ) (q24_432 α β γ)) (q20_24 _ _ _)                   -- ✱24·431·432
 
 /-- ✱24·45 `⊢ : (α ∩ γ) ∪ (β − γ) = Λ . ≡ . β ⊂ γ . γ ⊂ −α`, as printed (p. 236; the transcription has
-    `β ⊂ γ ⊂ . γ ⊂ −α`, the text audit's Vol I list, entry 15). "[✱24·3·311]": ✱24·311 at γ, α has γ ∩ α
+    `β ⊂ γ ⊂ . γ ⊂ −α`, the text audit's Vol I list). "[✱24·3·311]": ✱24·311 at γ, α has γ ∩ α
     (✱22·51), and the two are joined by ✱4·38; PM's last line has the factors in the other order (✱4·3). -/
 theorem q24_45 [Reducibility S] (α β γ : V a → QF V) :
     QThm S (iff (clsEq ((α ∩ γ) ∪ (β − γ)) Λ) (QF.and (β ⊂ γ) (γ ⊂ −α))) :=
@@ -1005,9 +1005,9 @@ theorem q24_495 [Reducibility S] (α β γ : V a → QF V) :
 theorem q24_5 (α : V a → QF V) : QThm S (iff (clsNonempty α) (ex fun x => x ∈ α)) :=
   QL.t4_2 _                                                                       -- ✱4·2 . (✱24·03)
 
-/-- ✱24·51 `⊢ : ∼∃!α . ≡ . α = Λ`, as printed (p. 239). The Gutenberg transcription omits this proposition:
-    its Dem. is printed under ✱24·5, and data/vol1.jsonl has no entry for it. ✱24·5 is used inside the
-    negation (✱4·11). -/
+/-- ✱24·51 `⊢ : ∼∃!α . ≡ . α = Λ`, as printed (p. 239); the Gutenberg transcription has it with its
+    label mistyped `*24*51`.
+    ✱24·5 is used inside the negation (✱4·11). -/
 theorem q24_51 [Reducibility S] (α : V a → QF V) : QThm S (iff (.neg (clsNonempty α)) (clsEq α Λ)) :=
   calc QF.neg (clsNonempty α)
       ≡ .neg (ex fun x => x ∈ α) := qiffNeg (q24_5 α)                              -- ✱24·5
@@ -1030,7 +1030,7 @@ theorem q24_54 [Reducibility S] (α : V a → QF V) : QThm S (iff (clsNonempty �
   qiffTrans (QL.t4_13 _) (qiffNeg (q24_51 α))                                      -- ✱24·51 . Transp
 
 /-- ✱24·55 `⊢ : ∼(α ⊂ β) . ≡ . ∃!α − β` [✱24·3 . Transp . ✱24·54], as printed (p. 240; the transcription has
-    `α ⊃ β`, the text audit's Vol I list, entry 16). `∃!α − β` is read as ∃!(α − β): ∃! applies to the class
+    `α ⊃ β`, the text audit's Vol I list). `∃!α − β` is read as ∃!(α − β): ∃! applies to the class
     α − β, as in ✱24·54's ∃!α. Transp is ✱4·11. -/
 theorem q24_55 [Reducibility S] (α β : V a → QF V) : QThm S (iff (.neg (α ⊂ β)) (clsNonempty (α − β))) :=
   qiffTrans (qiffNeg (q24_3 α β)) (qiffSymm (q24_54 _))                            -- ✱24·3 . Transp . ✱24·54
@@ -1072,12 +1072,12 @@ theorem q24_571 [Reducibility S] (α β : V a → QF V) :
   QThm.mp h1 (QL.t3_31 _ _ _)                                                      -- (1).Imp
 
 /-- ✱24·58 `⊢ :. α ⊂ β . ⊃ : ∃!α . ⊃ . ∃!β` [✱10·28], as printed (p. 240; the transcription has `α ⊃ β`, the
-    text audit's Vol I list, entry 17). -/
+    text audit's Vol I list). -/
 theorem q24_58 (α β : V a → QF V) : QThm S (imp (α ⊂ β) (imp (clsNonempty α) (clsNonempty β))) :=
   q10_28 _ _                                                                      -- [✱10·28]
 
 /-- ✱24·6 `⊢ :. α ⊂ β . ⊃ : α ≠ β . ≡ . ∃!β − α`, as printed (p. 240; the transcription has `α ⊃ β`, the text
-    audit's Vol I list, entry 18); `∃!β − α` is read as ∃!(β − α), as in ✱24·55. "✱22·41 . Transp": ✱22·41 with Exp (✱3·3), and Transp (✱2·16); the Dem.'s
+    audit's Vol I list); `∃!β − α` is read as ∃!(β − α), as in ✱24·55. "✱22·41 . Transp": ✱22·41 with Exp (✱3·3), and Transp (✱2·16); the Dem.'s
     ∼(β ⊂ α) is printed so (the transcription has ∼(β ⊃ α)). (2): α = β puts β − β for β − α (`qclsEqCongr`),
     which is Λ by ✱24·21. (1).(3): (3) put under Hp by ✱2·02, joined by Comp (✱3·43). -/
 theorem q24_6 [Reducibility S] (α β : V a → QF V) :

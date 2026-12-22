@@ -35,7 +35,7 @@ import PM.Found9.Equiv
     existential quantifier, which ✱2·14 and ✱9·22 as a rule remove).
 
   Consequences:
-  - with the prenex Switch (R5 in docs/REPAIRS.md), under each definitions of ∨, `Rep` holds given a
+  - with the prenex Switch (R5 in docs/REPAIRS.md), under each choice of definitions for ∨, `Rep` holds given a
     variable of every type (`rep_prenex`), so the agreement of ✱9's method and ✱10's (p. 144) rests
     on that assumption alone (`star9_iff_star10_prenex`);
   - in C, given a variable of every type, `Rep` holds exactly when C proves every theorem of the

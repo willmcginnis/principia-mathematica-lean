@@ -12,8 +12,10 @@
 # (scripts/progress.py --check: data/progress.json, data/progress_history.json and the tables of
 # docs/PROGRESS.md are what git gives), its charts (scripts/render.py --check) and the roadmap's charts and
 # generated text (scripts/roadmap_chart.py --check). Exits nonzero if any of them fails.
-# Not here: scripts/kernel_census/census.py --check and mutate.py --full; the long checks run before a
-# release are in scripts/release_check.sh.
+# Not here: scripts/kernel_census/census.py --check and mutate.py --full; the long checks are in
+# scripts/release_check.sh, run by hand.
+# What a run leaves out (a step skipped by a setting below, 0 meaning not skipped, or a Python test that
+# skipped itself) is named at the end on lines beginning "LEFT OUT: ", which scripts/release_check.sh reads.
 #
 #   tests/run_all.sh                  everything (ClauseSearch takes about a minute, the external
 #                                     checkers about 3 min once built)
@@ -25,7 +27,7 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
-failed=()
+failed=() omitted=()
 step() { echo; echo "== $1"; }
 fail() { echo "FAILED: $1"; failed+=("$1"); }
 
@@ -52,8 +54,10 @@ bash tests/forbidden_keywords.sh . || fail "forbidden keyword"
 
 lean_check RedCheck.lean 'signature disagrees with their proof: 0 ' 'flagged as using reducibility without asking: true'
 lean_check StyleCheck.lean 'no parameter S : Sys: 0 ' 'failing in Sys.full of some style: 0 '
-if [ -z "${SKIP_SLOW:-}" ]; then
+if [ "${SKIP_SLOW:-0}" = 0 ]; then
   lean_check ClauseSearch.lean 'disagreements: 0"'
+else
+  omitted+=("ClauseSearch.lean (SKIP_SLOW)")
 fi
 lean_check Checks/LedgerCheck.lean '; 0 citations not used by the proof' \
   'ledgers: [0-9]+ rows checked against their proofs; 0 propositions used but not listed' \
@@ -74,9 +78,11 @@ lean_check Checks/Counterparts.lean 'counterparts: 54 checked by Lean'
 step "statement mutation, quick tier (docs/STATEMENT_MUTATION.md)"
 python3 scripts/mutation/mutate.py --quick || fail "statement mutation --quick"
 
-if [ -z "${SKIP_EXTERNAL:-}" ]; then
+if [ "${SKIP_EXTERNAL:-0}" = 0 ]; then
   step "external checkers: con-leche and nanoda (docs/VERIFICATION.md)"
   python3 scripts/external_checkers.py || fail "external checkers"
+else
+  omitted+=("the external checkers (SKIP_EXTERNAL)")
 fi
 
 step "progress record and its history (scripts/progress.py --check; docs/HISTORY.md)"
@@ -103,12 +109,21 @@ elif [ ${#named[@]} -eq 0 ]; then
 else
   echo "Metamath verifier tests: running for ${named[*]}; skipped for ${unnamed[*]:-none}"
 fi
-python3 -m unittest discover -s tests -v || fail "Python tests"
+log=$(mktemp) || exit 1
+python3 -m unittest discover -s tests -v 2>&1 | tee "$log"
+[ "${PIPESTATUS[0]}" -eq 0 ] || fail "Python tests"
+# unittest's last line: OK (skipped=2), or FAILED (failures=1, skipped=2)
+skipped=$(grep -E '^(OK|FAILED)( \(|$)' "$log" | tail -n 1 | sed -nE 's/.*skipped=([0-9]+).*/\1/p')
+rm -f "$log"
+[ -z "$skipped" ] || omitted+=("Python tests that skipped themselves: $skipped, each with its reason above")
 
 echo
-if [ ${#failed[@]} -eq 0 ]; then
-  echo "all checks passed"
-else
+[ ${#omitted[@]} -eq 0 ] || printf 'LEFT OUT: %s\n' "${omitted[@]}"
+if [ ${#failed[@]} -gt 0 ]; then
   printf 'failed: %s\n' "${failed[@]}"
   exit 1
+elif [ ${#omitted[@]} -gt 0 ]; then
+  echo "all checks that ran passed; what was left out is named above"
+else
+  echo "all checks passed"
 fi

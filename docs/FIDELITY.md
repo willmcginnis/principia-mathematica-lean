@@ -43,11 +43,11 @@ lists the propositions a proof uses only for structural moves PM leaves unstated
   beyond that for ✱4·22 ("The principle is the same", p. 123), so the strict count below counts it as
   extra.
 - **`order`**: putting factors, disjuncts, members, antecedents or apparent variables in the order the next
-  cited proposition needs (✱4·3, ✱3·22, ✱4·31, ✱4·32, ✱2·04, ✱4·21, ✱11·2, ✱11·23, with ✱4·36 or ✱4·38
-  inside such a permutation).
+  cited proposition needs (✱4·3, ✱3·22, ✱4·31, ✱4·32, ✱2·04, ✱2·06, ✱4·21, ✱11·2, ✱11·23, with ✱4·36,
+  or ✱4·38 and ✱4·2, inside such a permutation).
 - **`under-exists`**: carrying a step under an apparent variable, (x) or (∃x): ✱10·11 with ✱10·21, ✱10·27,
-  ✱10·271, ✱10·28 or ✱10·281, and their forms for two variables, ✱11·11·32·33·34·341 (✱11·32 and ✱11·33,
-  the forms of ✱10·27 and ✱10·271, first used so in ✱25). The steps ✱10·11 + ✱10·27/271/28/281 are tacit where a
+  ✱10·271, ✱10·28 or ✱10·281, and their forms for two variables, ✱11·11·33·34·341 (✱11·33, the form of
+  ✱10·271, first used so in ✱25). The steps ✱10·11 + ✱10·27/271/28/281 are tacit where a
   row's own proof takes them (pp. 161–162, below); taken inside a helper lemma, or with ✱10·21, which that
   passage does not cover, they are listed as `under-exists` glue.
 
@@ -89,7 +89,7 @@ proofs this way.
 
 Since counting glue one way or the other is a choice, `data/fidelity_counts.py` gives three counts of
 `pm-lines` / `pm-lines+extra` for each chapter with a ledger. All three are shown here; that is the
-maintainer's decision of 2026-10-12 ([TYPES_DESIGN.md](TYPES_DESIGN.md) §5, Q7).
+maintainer's decision ([TYPES_DESIGN.md](TYPES_DESIGN.md) §5, Q7).
 
 | Chapter | strict (all glue extra) | as recorded (`fidelity`) | all glue tacit |
 |---|---|---|---|
@@ -160,8 +160,8 @@ method (`PM/Found9`) has a ledger, `data/star9f_ledger.json`, which these counts
 `pm-lines`, 17 `pm-lines+extra`. Typical reasons for an extra:
 - ✱10·33 or ✱10·35 used with the factors in the other order (✱4·3);
 - double negations PM drops silently;
-- three hints that cite a proposition that does not give the step (✱11·341, ✱11·371, ✱11·6; see their
-  docstrings).
+- three places where PM cites a proposition that does not give the step (the hints of ✱11·341 and
+  ✱11·371, and line 4 of ✱11·6's Dem.; see their docstrings).
 
 **✱12** (`star12_ledger.json`). The two primitive propositions have no Dem. to follow (`unchanged`).
 
@@ -177,7 +177,7 @@ method (`PM/Found9`) has a ledger, `data/star9f_ledger.json`, which these counts
 Where PM prints only "Proof as in" an earlier number (14 propositions of ✱21, after ✱20; ✱14·112, after
 ✱14·111; ✱20·702, after ✱20·701), the proof follows that analogue's, with its citations translated, and the
 row's `pm_text` is `analogue`, as in ✱23 and ✱25 below ([data/README.md](../data/README.md) defines the
-value). These rows said `hint` before the maintainer's ruling 63 (2026-10-14); only the value changed.
+value).
 ✱11·13 and ✱11·311 ("Proof as in ✱10·13") keep `hint`: their proofs apply the rule ✱10·13 rather than
 follow its proof. ✱22 and ✱24 print no "Proof as in".
 
@@ -254,9 +254,11 @@ Of the 172 formalized ✱13, ✱14, ✱20 and ✱21 propositions (counting one v
 ✱12·1 or ✱12·11.
 - Fifteen cite ✱12·1 or ✱12·11 directly, as PM's proofs do: ✱13·101, ✱14·17, ✱14·171, ✱20·112, ✱20·12,
   ✱20·13, ✱20·151, ✱20·19, ✱20·3, ✱20·703, ✱21·112, ✱21·12, ✱21·13, ✱21·151, ✱21·3.
-- ✱20·701 and ✱20·702 use it by their hint.
-- The class analogues of ✱10·1 and ✱10·24 (✱20·25, ✱20·53, ✱20·54) and their analogues for relations
-  (✱21·53, ✱21·54) also use ✱12·1 or ✱12·11.
+- ✱20·701 uses ✱12·11, as its hint says, and so does ✱20·702, whose hint is "Proof as in ✱20·701";
+  ✱21·701–✱21·705 use it as their analogues
+  ✱20·701–✱20·703 do; ✱21·19 takes ✱12·11 (`qred2rel`) at the steps where ✱20·19 takes ✱12·1 (`qred1cls`).
+- The class analogues of ✱10·1 and ✱10·24 (✱20·25, ✱20·4, ✱20·53, ✱20·54) also use ✱12·1, and
+  their analogues for relations (✱21·4, ✱21·53, ✱21·54) ✱12·11.
 - The others depend on it through these and ✱13·101.
 
 Of ✱25's 70 propositions, 68 take `[Reducibility S]`, as ✱24's do; the two that do not are ✱25·5 and
@@ -276,23 +278,25 @@ Following PM's lines line by line turned up these points. The errata themselves 
 - **✱1·4.** Gutenberg #78050 has `p ∨ q . ⊃ . p ∨ p`; the 1910 print has `q ∨ p`. The transcribed form
   is not a theorem: it is false when p is false and q is true, and the system is sound
   (`PM/Star2.lean`, `star1_4_variant_not_a_theorem`). This rests on a checked countervaluation, not on a
-  failed proof attempt. It is entry 1 of the text audit's Vol I list, confirmed by its human check.
+  failed proof attempt. It is on the text audit's Vol I list, confirmed by its human check.
 - **✱4·42** (p. 124). The print cites `⊢ . ✱3·26 .` on line (2); the ebook omits it, so ✱3·26 is PM's
   citation here, not an extra (`replay2_ledger.json`). The text audit's human check confirmed this
-  transcription error (2026-10-11); it is in its errata list for Vol I, §4.
+  transcription error; it is in its errata list for Vol I, §4.
 - **✱24** (pp. 229–240), checked against the 1910 scan item by item. The statements follow the print where
   the transcription differs: ✱24·21 and ✱24·311 (`= Λ`; as transcribed, `= V`, ✱24·21 is false in any non-empty type), ✱24·41 and
   ✱24·411 (a bracket), ✱24·45 (`β ⊂ γ . γ ⊂ −α`), ✱24·55, ✱24·58 and ✱24·6 (`α ⊂ β`; the transcription's
-  `α ⊃ β` between classes is not a formula), all on the text audit's Vol I list (entries 11–18); ✱24·431,
-  where the transcription has (α ∩ γ) for the print's (α ∩ β) (false as transcribed); and ✱24·51
-  (`⊢ : ∼∃!α . ≡ . α = Λ`, p. 239), which the transcription omits, printing its Dem. under ✱24·5; it is
-  proved here and counted (`scripts/vol1_items.py`). Where a Dem. line is transcribed differently, the
-  proofs follow the print, and the docstring says so.
+  `α ⊃ β` between classes is not a formula), all on the text audit's Vol I list; and ✱24·431,
+  where the transcription has (α ∩ γ) for what we read in the scan as (α ∩ β) (false as transcribed; the
+  text audit's human check could not confirm the reading, so it is held there and not in its report).
+  ✱24·51 (`⊢ : ∼∃!α . ≡ . α = Λ`, p. 239) is in the transcription with its Dem., its label mistyped
+  `*24*51`. `scripts/parse_vol1.py` does not read that label, so `data/vol1.jsonl` has no row for it and gives
+  its Dem. to ✱24·5; `scripts/vol1_items.py` adds it, and it is proved here and counted. Where a Dem. line is
+  transcribed differently, the proofs follow the print, and the docstring says so.
 - **✱24·141** (p. 232), in the print itself: the statement is `V ⊂ α . ≡ . V = α`, the Dem.'s last line
   α = V; ✱20·21 joins them.
 - **✱22·84, ✱22·85** (p. 224). Gutenberg #78050 has `−α ∨ −β`, the sign of disjunction between two
   classes, where ✱22·03's sum of classes `−α ∪ −β` is the only reading that is a formula; ✱22·86 and
-  ✱22·87 on the same page have ∪. Checked against the scan (2026-10-14): the 1910 print itself has the
+  ✱22·87 on the same page have ∪. Checked against the scan: the 1910 print itself has the
   pointed ∨ in both, distinct from the rounded ∪ of ✱22·86 and ✱22·87, so the transcription follows the
   print and this is a slip of the print, not of the transcription. The statements are formalized with ∪
   (`PM/Star22.lean`), a repair recorded in their docstrings and ledger rows: a disjunction of two classes
@@ -310,15 +314,15 @@ Following PM's lines line by line turned up these points. The errata themselves 
   Press impression of Vol. I (text of 1925; its printing history reads "Second Edition 1927"): it prints
   all three places as the 1910 print does, and has no list of errata.
 - **✱23·02** (p. 226). The print has `R ∩̇ S = x̂ŷ(xRy . xSy)`; Gutenberg #78050 drops the R. The print is
-  followed (`QF.relInter`, PM/Star23.lean). This is entry 9 of the text audit's Vol I list, checked against
+  followed (`QF.relInter`, PM/Star23.lean). It is on the text audit's Vol I list, checked against
   the scan.
-- **✱23·81** (p. 228), checked against the scan (2026-10-14): the 1910 print has
+- **✱23·81** (p. 228), checked against the scan: the 1910 print has
   `R ⪽ S . ≡ . ∸R ⪽ ∸S`, which is not a theorem (it fails when R is empty and S is not). The ebook applies
   a correction, `R ⪽ S . ≡ . ∸S ⪽ ∸R`, the analogue of ✱22·81, and that is the statement proved. The
   correction was published by Whitehead and Russell in Vol II and is applied in the Gutenberg
   transcription: Whitehead and Russell's own "Additional Errata to Volume I", printed in Vol II (1912),
   p. [viii], change `∸R ⪽ ∸S` to `∸S ⪽ ∸R` at ✱23·81 (p. 228), and `zRw` to `zSw` at ✱25·37 and `R` to
-  `S` at ✱25·412 (both p. 242; see ✱25 below). How this was checked: on 2026-11-28 an AI model compared
+  `S` at ✱25·412 (both p. 242; see ✱25 below). How this was checked: an AI model compared
   these three entries in the Gutenberg transcription of Vol II (#78255) with the Wikimedia Commons DjVu
   scan of Vol II ("Russell, Whitehead - Principia Mathematica, vol. II, 1912.djvu"), DjVu page 14, which
   Gutenberg labels viii. That page of the Vol II scan carries no printed page number, at head or foot; it
@@ -327,14 +331,14 @@ Following PM's lines line by line turned up these points. The errata themselves 
   Transcriber's Note says "All items in the Errata, from all three volumes, have been added and corrected
   accordingly."
 - **✱23·45** (p. 227). The print has `R ⪽ S . R ⪽ T . ⊃ . R ⪽ S ∩̇ T`, an implication, where its analogue
-  ✱22·45 (p. 221) has ≡. Checked against the scan (2026-10-14); the ebook follows the print, so this is not
+  ✱22·45 (p. 221) has ≡. Checked against the scan; the ebook follows the print, so this is not
   a transcription error. The statement follows the print (`q23_45`). The equivalence is proved as a variant,
   `q23_45_iff` (not exported, and not counted among the assertions of PROGRESS.md), because ✱23·74's proof
   uses it, as ✱22·74's uses ✱22·45; the implication is its ⊃ half.
 - **✱25** (pp. 241–243), checked against the 1910 scan item by item, and each statement against its ✱24
   analogue. The transcription leaves out none of the 70 propositions. The statements follow the print at
   ✱25·47 (the transcription's brackets `(P ∩̇ Q)` are not printed; no change to the statement) and ✱25·56
-  (`∃̇!(R ⊍ S)`, bracketed), entries 19 and 20 of the text audit's Vol I list. At ✱25·37 and ✱25·412
+  (`∃̇!(R ⊍ S)`, bracketed), both on the text audit's Vol I list. At ✱25·37 and ✱25·412
   (p. 242) the 1910 print has `xRy . zRw` and the hypothesis `R ⪽ Q`, neither a theorem (✱25·37 fails when
   S = Λ̇ and R is not null; ✱25·412 fails when Q = R = Λ̇ and P = S = V̇, its printed hypothesis not
   mentioning the S of its conclusion). The ebook applies corrections, `xRy . zSw` and `S ⪽ Q`, the
@@ -350,7 +354,7 @@ Following PM's lines line by line turned up these points. The errata themselves 
 This repository does not formalize ✱35 or ✱81, so the points below were not found by a proof. They came out of
 comparing the Gutenberg transcription (#78050) with Linsky's list of changes made in the second edition (B.
 Linsky, *The Evolution of Principia Mathematica*, 2011, p. 28), and reading each place in the 1910 print. How
-this was checked: on 2026-11-30 an AI model read each place on the page images of the Wikimedia Commons scan
+this was checked: an AI model read each place on the page images of the Wikimedia Commons scan
 "Russell, Whitehead - Principia Mathematica, vol. I, 1910.djvu" (DjVu page = printed page + 22), and the
 corrections on the page image of the Vol II errata described at ✱23·81 above (DjVu page 14 of the Vol II
 scan). The Vol I scan is of one copy, from the University of Michigan library (title page 1910), in which a

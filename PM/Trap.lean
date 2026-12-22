@@ -8,7 +8,7 @@ import PM.Pred.Styles
 
   `QThm` is defined for every family `V : Ty → Type`, and ✱10·11 (`gen`) is the rule "if φy is a
   theorem for every y in `V τ`, then (x) . φx is". When `V τ` is not the full range of a type, this
-  rule says too much, and together with ✱12·1 everything becomes a theorem at that `V`:
+  rule can say too much; at the two families below ✱12·1 then proves everything:
   - `trap_empty`: the type (ι)/1 of predicative functions of individuals is empty. ✱10·11 holds
     vacuously for it, and contradicts ✱12·1.
   - `trap_unit`: every type has one variable (the family `U` used by the order checker). Then all
@@ -18,7 +18,7 @@ import PM.Pred.Styles
     affects the comprehension-only fragment (after an external review).
   The second example shows that requiring every function type to be non-empty would not repair the
   rule. So this project never presents `QThm` at an arbitrary `V` as PM's system:
-  - a PM theorem is a Lean theorem *for every* `V` (all of ✱9–✱20 here), which holds in particular at
+  - a PM theorem is a Lean theorem *for every* `V` (all of ✱9–✱25 here), which holds in particular at
     the variables of every structure (`qsound`);
   - consistency is stated at a structure's own variables (`consistent`) and for theorems that hold at
     every `V` (`consistent_all`).
