@@ -31,7 +31,8 @@ released claim is withdrawn.
 - **✱40·18 is stated as its authors corrected it**, with = for the printed ≡.
 - **What "✱1–✱43 are formalized" means.** docs/PROGRESS.md has a new section that lists the exceptions. The widest is that most
   propositions of ✱20–✱37, released before, are proved for classes of terms and relations between terms, where PM means them for
-  every type. 49 propositions have such a premise, and 19 are proved given a variable that PM's formula does not show.
+  every type. In all 49 propositions have a premise that PM does not print, or prints only in part, and 19 are proved given a
+  variable that PM's formula does not show.
   `tests/test_part_one.py` checks the totals and these lists, not what the section says of the print.
 - **Things of every kind.** ✱40–✱43 use the calculus of classes and relations for classes of classes, relations between
   relations and so on. PM/KindCalculus.lean, PM/KindRelations.lean and PM/KindProducts.lean extend PM/Kinds.lean and

@@ -74,8 +74,8 @@ A reader can tell from a theorem which of PM's rules its proof uses, and nothing
 When PM asserts something about its own system (that two methods are equivalent, that proofs carry over "by
 merely repeating previous proofs", that one hierarchy "can, therefore, be derived" from another, that a
 construction "covers all the cases"), we treat the assertion as a theorem to check in Lean, not an assumption
-to adopt. [PM_CLAIMS.md](PM_CLAIMS.md) lists such claims from the Introduction and ✱1–✱21, and two remarks of ✱23 and ✱25, with
-their pages and status. The rest of ✱22–✱43 has not been read for it.
+to adopt. [PM_CLAIMS.md](PM_CLAIMS.md) lists the claims found so far, with their pages and status, and its Scope paragraph
+says which chapters have been read for it.
 
 - A claim that is built into the formalization rather than proved is marked **assumed**, with the reason
   (for example, PM's extension of the axiom of reducibility to functions of functions is built in: ✱12·1
