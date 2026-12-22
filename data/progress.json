@@ -1,9 +1,9 @@
 {
  "meta": {
   "what": "Progress of the formalization at one commit, measured by scripts/progress.py from the files committed there (docs/PROGRESS.md). Every number is computed; none is entered by hand.",
-  "commit": "873ca91bfa179d1aa281df0ac4afbe2e102207a5",
+  "commit": "30731eedef900f0c2aef89c3a21e2cb8acd0a00f",
   "commit_date": "2026-12-22",
-  "measured_by": "scripts/progress.py 1.5.0",
+  "measured_by": "scripts/progress.py 1.6.0",
   "totals_from": [
    "data/vol1_items.json",
    "data/vol2_labels.json"
@@ -175,7 +175,7 @@
     240
    ],
    "volume": "I",
-   "status": "in progress",
+   "status": "done",
    "proved": 313,
    "total": 317,
    "proved_by_chapter": {
