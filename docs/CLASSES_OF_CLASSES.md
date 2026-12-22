@@ -201,8 +201,9 @@ Later numbers write their classes of classes as defining expressions and use `α
 (their "✱20·3") and an extensionality proof from `clsExt_cls` and `clsExt_ex`, or `qclsExpr20_3` with a
 `ClsExpr` proof:
 
-- ✱40·01, ✱40·02: p'κ = x̂(α ∈ κ . ⊃_α . x ∈ α) and s'κ = x̂{(∃α) . α ∈ κ . x ∈ α} are classes of
-  individuals whose defining functions contain `α ∈ κ`, κ real; ✱40·1 and ✱40·11 are ✱20·3 itself.
+- ✱40·01, ✱40·02: p'κ = x̂(α ∈ κ . ⊃_α . x ∈ α) and s'κ = x̂{(∃α) . α ∈ κ . x ∈ α} are classes of individuals whose
+  defining functions contain `α ∈ κ`, κ real; ✱40·1 and ✱40·11 are ✱20·3 itself. PM/Star40.lean states them for things
+  of any kind, and `check_star40_01` compares the definitions with this form.
 - ✱52·01: 1 = α̂{(∃x) . α = ι'x}. PM/Star20.lean has a check that states it, with ι'x written ŷ(y = x)
   (✱51·11), and gets ✱52·1 `α ∈ 1 . ≡ . (∃x) . α = ι'x`
   [✱20·3 . (✱52·01)] from `qcls20_3`.
@@ -276,6 +277,15 @@ things of any kind and the relations of things of any two kinds. f{X} is given f
 the kinds that the earlier files have, these are their macros, by definition (`check_star38_kinds`). The laws of `Kind.IsKind`
 are proved for every kind (`Arg.isKind`), so the analogues of PM/Kinds.lean hold for classes of classes of classes, relations
 between classes of relations and so on, under the premises their statements name. (∃κ) . fκ is `symEx`.
+
+What ✱40 adds (PM/KindCalculus.lean, PM/KindRelations.lean, PM/Star40.lean): ⊂, ∩, ∪, −, V, Λ and ∃! for classes of things of any
+kind, and the like for relations, with the analogues of the propositions of ✱22–✱25 that ✱40 to ✱43 use; R̆, R⃗, R⃖, D, ᗡ, C and F for
+relations of things of any two kinds; and p'κ and s'κ for a class of classes of things of any kind. So ✱40's propositions hold
+for classes of classes of classes and for classes of classes of relations as they do for classes of classes of terms.
+
+What ✱41 to ✱43 add (PM/KindProducts.lean and the files of the three chapters): ❘, ↿, ↾, ⥏ and Cnv for relations of things of any
+kinds, ṗ'λ and ṡ'λ for a class of such relations, and R ‖ S. ✱42·2 has a relation of relations to relations, and ✱42·21 and ✱42·22
+one a step higher.
 
 Not built yet: the analogues of the rest of ✱20–✱25 for classes of classes, each by repeating the proof as p. 206 says.
 

@@ -20,9 +20,10 @@ PM.star<N>_<M>[_<pmname>][_df|_rule][_reading_<word>][_v<N>]
    number does.
 3. **Nothing else describes the statement**: no descriptor generated from it and no Mathlib word. A
    readable description belongs in the card's title and description (below). A statement that corrects the
-   print keeps the number, and its card says what the print has (✱34·12 and ✱35·89, not exported yet). So does a
+   print keeps the number, and its card says what the print has (✱34·12, ✱35·89, ✱40·18 and ✱43·491, not
+   exported yet). So does a
    statement with a premise that PM does not print: its card names the premise
-   ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) lists those of ✱30–✱38).
+   ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) lists them).
 4. **A slot for what is not an asserted proposition**: `_df` for a definition (PM's Df), `_rule` for an
    inference rule (✱1·1, ✱9·12, …), from [data/naming/slots.json](../data/naming/slots.json). Twelve
    export names use them now, for nine items: the rules ✱9·12, ✱9·13, ✱10·11, ✱10·13, ✱11·07, ✱11·11,
@@ -100,7 +101,7 @@ Why a rule proved as a theorem is sound:
 - **The name keeps PM's classification visible**, so a reader of a card that is a Lean `theorem` sees from
   `_rule` that PM states it as a rule.
 
-Not exported, so not named yet: all of ✱30–✱38; ✱1·1 (the constructor `PM.Thm.mp`), ✱1·11, ✱1·7–✱1·72
+Not exported, so not named yet: all of ✱30–✱38 and ✱40–✱43; ✱1·1 (the constructor `PM.Thm.mp`), ✱1·11, ✱1·7–✱1·72
 (formation: the type of formulas), ✱3·03, ✱9·14 and ✱9·15, and the other rules of data/vol1_items.json that no
 declaration states under its number. `tests/test_export_names.py` checks this table: it lists exactly the exported `_rule`
 names, and each file and line declares the theorem named.

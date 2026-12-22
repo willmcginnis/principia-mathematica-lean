@@ -474,6 +474,38 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   - x ♀ y as a description (ιv)Φ(v, x, y), the way ✱30 has R'y, is treated in check theorems (`check_star38_1_desc` and those
     after it). PM's remarks that α∩ = ∩α, and that "we do not have" R| = |R (p. 311), are `check_star38_inter_comm` and
     `not_qthm_star38_relProd_comm`.
+- `PM/KindCalculus.lean`, `PM/KindRelations.lean`: what ✱40 to ✱43 use of the earlier chapters, for things of any kind. PM proves
+  the propositions of ✱22–✱25 and ✱31–✱33 for classes of terms and relations between terms, and uses them in ✱40–✱43 for classes
+  of classes, classes of classes of classes, relations between classes and relations between relations.
+  - The definitions and the propositions are stated once, for the kinds that `Arg` lists. For terms the definitions are the
+    earlier macros (`check_kind_calculus`, `check_kind_relations`). The signs have a k for "of any kind": ∈ₖ, ⊂ₖ, ∩ₖ, =ₖ, ʻʻₖ.
+  - Of ✱22 to ✱25 the first file has what the Dem.s and hints of ✱40 to ✱43 name, and what ✱41·1 to ✱41·27, for which PM gives no
+    proofs (p. 331), need in ✱23 and ✱25. The second has what those of ✱40 name, or their proofs here need,
+    of ✱31, ✱32, ✱33 and ✱37.
+  - A letter has a premise only where the proof uses that a predicative function gives it. X ∈ α asserts as much of X and of
+    α, so what is proved for the members that predicative functions give holds of every member (`qofMem`).
+  - R⃗, R⃖, D, ᗡ and C are relations X̂Ŷ(X = FY) (`KFun`), and a proposition about R⃗'Y or D'R is one about the class FY.
+- `PM/Star40.lean`: products and sums of classes of classes. p'κ and s'κ (✱40·01, ✱40·02) are macros, for a class κ of classes of
+  things of any kind. All 63 numbered propositions ✱40·1–✱40·81 are proved. ✱40·18 is stated as its authors corrected it.
+  - ✱40·1 has the premise that a predicative function gives x, ✱40·62 that one gives R, and ✱40·7 the condition on ♀ of ✱38, of
+    which PM prints one part. For terms, classes of terms and relations between terms the first two are theorems. None of
+    the three is a theorem for every Lean function without its condition
+    ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)).
+  - Check theorems state the definitions in the notation of the earlier files (`check_star40_01`), the three propositions for
+    terms or for |, and two remarks of PM: ∃!κ is equivalent to p'κ ⊂ s'κ (p. 323), and that p'R⃗''β = V and R''β = Λ if
+    β = Λ (p. 320).
+- `PM/KindProducts.lean`: what ✱41 to ✱43 use besides of ✱31 and ✱33 to ✱38, for things of any kind: Cnv, ❘, ↿, ↾ and ⥏ (macros), the
+  relations R❘, ❘R, α↿, ↾α and ⥏α, and the analogues of the propositions that the Dem.s and hints of ✱41 to ✱43 name.
+  - R❘, ❘R, Cnv, D, ᗡ, C, s, p, ṡ and ṗ are relations X̂Ŷ(X = FY) (`KRel`), and what PM proves of such relations by ✱38·13 with
+    ✱13·195, or by ✱37·63, is proved once for them.
+- `PM/Star41.lean`, `PM/Star42.lean`, `PM/Star43.lean`: products and sums of classes of relations, the miscellaneous propositions on
+  products and sums, and the relations of a relative product to its factors. ṗ'λ, ṡ'λ and R ‖ S (✱41·01, ✱41·02, ✱43·01) are
+  macros, for relations of things of any kinds. All 89 numbered propositions are proved.
+  - ✱43·491 is stated with β for the printed α, a correction of our own; the printed statement is refuted
+    (`not_qthm_star43_491_printed`).
+  - 19 of the 89 have the premise that a predicative function gives a real letter, each with a counter-model without it
+    ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)). ✱41·1 and those of ✱43 but ✱43·31 to ✱43·312 are theorems
+    without it for terms and relations between terms.
 - `PM/Trap.lean`: two degenerate variable families at which every formula is a theorem
   ([SEMANTICS.md](SEMANTICS.md)), with ✱12·1, and at the one-element family also with comprehension alone
   (`trap_unit_compr`).
@@ -521,7 +553,8 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   functions need not be identical. `ordStruct` is a structure without abstraction that sees orders (its
   predicative functions of individuals are the constants), a model of the systems without comprehension
   and ✱12·1 (`qsound_base`). `consistent`, `consistent_all`, the eight counter-models, the seventeen of ✱31, ✱35, ✱37
-  and ✱38 (statements without their premise), those on ✱37·03, on R| = |R and on the condition on ♀ of ✱38, and the
+  and ✱38 (statements without their premise), those on ✱37·03, on R| = |R and on the condition on ♀ of ✱38, the three on
+  ✱40·1, ✱40·62 and ✱40·7, those of ✱41, ✱42 and ✱43 (statements without their premise, and ✱43·491 as printed), and the
   countervaluation of PM p. 10 are proved without axioms, here or in the files of the chapters they concern.
 - `PM/Models/OwnVariables.lean`: in each of the four styles, a `QStruct` in which the system with
   comprehension and without ✱12·1 is sound at its own variables is a model of every system of that style

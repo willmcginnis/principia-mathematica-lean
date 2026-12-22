@@ -4,18 +4,17 @@ This project formalizes Whitehead and Russell's *Principia Mathematica* (PM; fir
 a proof assistant. PM's formulas and rules of proof are represented inside Lean, which checks every
 derivation made with them. This is called a deep embedding.
 
-The proofs reach ✱38; Volume I runs to ✱97. A few numbered assertions up to ✱21 are not proved, because they are
-rules of the embedding or built into its syntax, and ✱14·3 is proved as a schema.
-[Progress](docs/PROGRESS.md) gives the counts by chapter and the exceptions.
+Part I of Volume I, ✱1–✱43, is formalized, but for the exceptions listed under
+[What is formalized of Part I](docs/PROGRESS.md#what-is-formalized-of-part-i). Volume I runs to ✱97. Three kinds of
+exception matter most to a reader:
 
-Of the 481 propositions of ✱30–✱38, 23 have in Lean a premise that PM does not print, or prints only in part. Seventeen
-have a premise on a letter. In eleven cases it says that a function of a class or relation gives equivalent propositions
-however the same class or relation is defined. Twelve, all of ✱38 but ✱38·2, have one on the sign ♀, which stands there
-for signs such as ∩: that x ♀ y exists, as PM says, and that it respects the identity of x and of y, which PM does not
-print. Six have both. This does not correct PM: a letter in a Lean statement may also stand for functions that PM's
-notation does not form, and the premises are there for those functions.
-[Conditions that PM does not print](docs/FIDELITY.md#conditions-that-pm-does-not-print) says for which functions and
-signs they are proved.
+- a few numbered assertions are not proved, because they are rules of the embedding or built into its syntax;
+- a few are not stated as the 1910 edition prints them, because we read the print there as a slip. Whitehead and Russell
+  corrected some of these themselves;
+- some have in Lean a premise that PM does not print, or prints only in part. This does not correct PM: a letter in a
+  Lean statement may also stand for functions that PM's notation does not form, and the premises are there for those
+  functions. [Conditions that PM does not print](docs/FIDELITY.md#conditions-that-pm-does-not-print) says for which
+  functions and signs they are proved.
 
 PM gives two methods for propositions with "for every" and "there exists", one in ✱9 and one in ✱10. The later chapters
 are built here on ✱10's, and ✱9 is also proved by its own method. As formalized here, the two methods prove the same
@@ -148,7 +147,7 @@ only at a major milestone ([docs/MAINTAINING.md](docs/MAINTAINING.md)).
 - Every PM theorem, and the ✱1–✱5 completeness theorem, reports
   "does not depend on any axioms" under `#print axioms`.
 - An exhaustive check finds 40 declarations that use Lean's standard axioms
-  (release 8.1.0).
+  (release 8.2.0).
   None is a PM derivation: they are 29 compiler-generated lemmas (14 of them
   for the syntax of ✱9's method), an instance for printing formulas with its
   function, three propositional metatheorems, the check theorem that pins one
@@ -228,7 +227,7 @@ The expected output of each check is in [docs/VERIFICATION.md](docs/VERIFICATION
 | `PM/Basic.lean`, `PM/Replay*.lean` | ✱1–✱5 |
 | `PM/Quant.lean`, `PM/Star10.lean`, `PM/Star11.lean` | ✱9–✱11 |
 | `PM/Found9/` | ✱9 by its own method, and its agreement with ✱10 |
-| `PM/Star12.lean` and the later `PM/Star*.lean`, `PM/MixedRelations.lean`, `PM/Kinds.lean`, `PM/Rules/`, `PM/Pred/` | ✱12 on, relations with arguments of mixed kinds and propositions for arguments of any kind, rules, styles of predicativity |
+| `PM/Star12.lean` and the later `PM/Star*.lean`, `PM/MixedRelations.lean`, `PM/Kind*.lean`, `PM/Rules/`, `PM/Pred/` | ✱12 on, relations with arguments of mixed kinds and propositions for arguments of any kind, rules, styles of predicativity |
 | `PM/Reducibility/` | three claims of PM about the axiom of reducibility (Introduction, pp. 60–62) |
 | `PM/WithoutRed/` | which propositions of ✱12–✱25 need the axiom of reducibility ([docs/REDUCIBILITY_MAP.md](docs/REDUCIBILITY_MAP.md)) |
 | `PM/Models/` | the models: soundness, consistency, counter-models |
@@ -262,7 +261,7 @@ Other formalizations of PM, measured on the same scale:
 
 - **Project Gutenberg**, whose eBook #78050 (Vol I) gives the page references
   and is the source of the statements from ✱12 on. (Those of ✱1–✱11, ✱24,
-  ✱25 and ✱30–✱38 were also read against scans of the 1910 print, as were some single
+  ✱25, ✱30–✱38 and ✱40–✱43 were also read against scans of the 1910 print, as were some single
   places elsewhere: [docs/FIDELITY.md](docs/FIDELITY.md).) Its volunteers, and the **Distributed Proofreaders**
   volunteers who transcribed the volumes, made a very hard text usable.
 - The [text audit](https://github.com/willmcginnis/principia-mathematica-text-audit)

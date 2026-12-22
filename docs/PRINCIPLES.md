@@ -15,9 +15,10 @@ cites the page of the 1910 print that warrants it.
   by the companion text audit. Where the transcription and the print differ, the print is followed and the
   difference is reported (✱1·4, ✱4·42, ✱23·02; [FIDELITY.md](FIDELITY.md)), except where the transcription
   applies a correction that Whitehead and Russell published: there the corrected statement is proved, and
-  the difference is reported (✱23·81, ✱25·37, ✱25·412, ✱35·89). Three statements have a correction of our own, reported as
-  such: ✱22·84 and ✱22·85 have ∪ for the print's ∨ between classes, and ✱34·12 has S⃗'z for the print's S⃗'x, since z does not
-  occur in the printed expression after x̂ẑ. Λ and V are read as Λ̇ and V̇ where a relation is meant.
+  the difference is reported (✱23·81, ✱25·37, ✱25·412, ✱35·89, ✱40·18). Four statements have a correction of our own,
+  reported as such: ✱22·84 and ✱22·85 have ∪ for the print's ∨ between classes, ✱34·12 has S⃗'z for the print's S⃗'x, since z
+  does not occur in the printed expression after x̂ẑ, and ✱43·491 has β for the print's α. Λ and V are read as Λ̇ and V̇ where a
+  relation is meant.
 - Proofs aim to follow PM's own: the lines of a *Dem.*, or the propositions of a bracketed hint. Where steps are
   combined, split or taken another way, the docstring or the ledger says so. What a proof needs beyond PM's citations
   is recorded, not silently supplied ([FIDELITY.md](FIDELITY.md)).
