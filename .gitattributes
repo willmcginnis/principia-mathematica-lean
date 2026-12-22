@@ -21,3 +21,6 @@ metamath/pm.mm text eol=lf
 metamath/pm-unfolded.mm text eol=lf
 data/pm_mm_index.json text eol=lf
 docs/PM_MM_INDEX.md text eol=lf
+# The list of statements (scripts/statement_list.py) has one line per declaration, sorted: where two branches add
+# lines at the same place, a merge keeps both sides' lines, and running the script puts the list in order.
+data/statements.tsv text eol=lf merge=union

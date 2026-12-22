@@ -105,7 +105,7 @@ GIT_ENV = {**os.environ, "TZ": "UTC", "LC_ALL": "C"}
 
 
 def git(*a):
-    return subprocess.run(["git", "-C", LEAN_GIT, *a], check=True, capture_output=True, text=True,
+    return subprocess.run(["git", "-C", LEAN_GIT, *a], check=True, capture_output=True, encoding="utf-8",
                           env=GIT_ENV).stdout
 
 

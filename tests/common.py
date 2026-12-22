@@ -29,6 +29,16 @@ def find_script(name):
     return hits[0]
 
 
+def small_library(root, files):
+    """A Lake project in `root` with this toolchain, the libraries PM and Checks, and `files`, {path: text}. A test
+    plants its faults there, so that no change to the repository's own Lean files can break the test."""
+    for path, text in {"lean-toolchain": (ROOT / "lean-toolchain").read_text(encoding="utf-8"),
+                       "lakefile.toml": 'name = "PM"\ndefaultTargets = ["PM", "Checks"]\n\n[[lean_lib]]\nname = "PM"\n\n'
+                                        '[[lean_lib]]\nname = "Checks"\nroots = ["Checks.Canon"]\n', **files}.items():
+        (root / path).parent.mkdir(parents=True, exist_ok=True)
+        (root / path).write_text(text, encoding="utf-8")
+
+
 def run(cmd, timeout=1800):
     """Run a command at the repository root; return (exit code, stdout + stderr)."""
     p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=timeout)

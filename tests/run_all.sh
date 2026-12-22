@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # The standing checks of the repository, from its root: the build (with the pinned statements of
-# Checks/PinnedStatements.lean), a search for sorry / native_decide / added axioms, the root checks
+# Checks/PinnedStatements.lean), a search for sorry / native_decide / added axioms, every declaration of the
+# library checked again by Lean's kernel (scripts/kernel_replay.py), the list of statements (a statement changed
+# or gone must be named in CHANGELOG.md: scripts/statement_list.py --check), the root checks
 # (RedCheck, StyleCheck, ClauseSearch), the citation and ledger check (Checks/LedgerCheck.lean) with its
 # negative tests (tests/ledger_negative.sh: a fabricated claim and a removed use must fail it), ✱9's
 # readings (Checks/Star9Readings.lean), the export names (scripts/export_names.py --check), the Lean
@@ -51,6 +53,12 @@ step "no sorry, native_decide, axiom, unsafe, implemented_by, extern, skipKernel
 # One exception, by its path and exact line: `unsafe def main` in scripts/prove2me/extract_commands.lean
 # (tests/forbidden_keywords.sh says why; tests/test_forbidden_keywords.py checks it is that narrow).
 bash tests/forbidden_keywords.sh . || fail "forbidden keyword"
+
+step "kernel replay (scripts/kernel_replay.py; docs/VERIFICATION.md)"
+python3 scripts/kernel_replay.py || fail "kernel replay"
+
+step "list of statements (scripts/statement_list.py --check; docs/VERIFICATION.md)"
+python3 scripts/statement_list.py --check || fail "statement_list.py --check"
 
 lean_check RedCheck.lean 'signature disagrees with their proof: 0 ' 'flagged as using reducibility without asking: true'
 lean_check StyleCheck.lean 'no parameter S : Sys: 0 ' 'failing in Sys.full of some style: 0 '
