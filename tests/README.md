@@ -151,8 +151,9 @@ ratchet's comparison on synthetic input.
 
 Run everything with `tests/run_all.sh` (`SKIP_SLOW=1` leaves out ClauseSearch, about a minute;
 `SKIP_EXTERNAL=1` the external checkers, about 3 min once built; with `PM_MM_METAMATH`, `PM_MM_CHECKMM` and
-`PM_MM_MMVERIFY` set, as `scripts/pm_mm/fetch_verifiers.sh DIR` prints them, `test_pm_mm.py` also runs those
-three Metamath verifiers, and `PM_MM_REQUIRE_VERIFIERS=1`, as in CI, makes a missing one fail), or only the
+`PM_MM_MMVERIFY` set, as `scripts/pm_mm/fetch_verifiers.sh DIR` prints them, `test_pm_mm.py`, `test_pm_ramified.py` and
+`test_pm_ramified_compr.py` also run those three Metamath verifiers, and `PM_MM_REQUIRE_VERIFIERS=1`, as in CI,
+makes a missing one fail), or only the
 Python tests with `python3 -m unittest discover -s tests` once the project is built. The long checks, run by
 hand and, from release 5.0.0 on, before a release is pushed, are `scripts/release_check.sh`
 ([docs/VERIFICATION.md](../docs/VERIFICATION.md#the-long-checks)): it stops at once if nanoda's pin is not

@@ -44,8 +44,10 @@ jobs:
         with:
           python-version: "3.x"
 
-      # Three Metamath verifiers for metamath/pm.mm and metamath/pm-unfolded.mm (tests/test_pm_mm.py), each
-      # at the commit scripts/pm_mm/fetch_verifiers.sh pins; the cache is keyed on that file.
+      # Three Metamath verifiers for metamath/pm.mm and metamath/pm-unfolded.mm (tests/test_pm_mm.py), and for
+      # metamath/pm-ramified.mm and metamath/pm-ramified-compr.mm (tests/test_pm_ramified.py,
+      # tests/test_pm_ramified_compr.py), each at the commit scripts/pm_mm/fetch_verifiers.sh pins; the cache is
+      # keyed on that file.
       - name: Cache the Metamath verifiers
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:

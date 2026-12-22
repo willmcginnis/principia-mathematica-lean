@@ -42,7 +42,11 @@ import PM.Star13
   - *An equivalent of ✱12·1.* With the alternative, and whatever else the system has, ✱12·1 for χ is provably
     equivalent to the universal closure of ✱13·101 for χ, (x)(y) : x = y . ⊃ . χx ⊃ χy, with x = y as in ✱13·01
     (`comb_red1_iff_ident`). For the alternative gives, at f(φ!ẑ) = φ!x, a predicate formally equivalent to x =
-    ẑ; if χ respects identity, χ is the disjunction of the predicates that imply it.
+    ẑ; if χ respects identity, χ is the disjunction of the predicates that imply it. Neither Metamath file of
+    docs/PM_RAMIFIED.md assumes the alternative: replacing ✱12·1 by ✱13·101 in the first does not recover ✱12·1,
+    and adding ✱13·101 to the second does not give ✱12·1. For functions built from variables for predicative
+    functions of individuals ✱13·101 holds by comprehension in the p. 55 styles (`ident_iff_ofPred`,
+    PM/IdentLowest.lean).
   - *Functions generated from admitted ones.* PM argues: "For by means of this assumption, the order of a
     non-predicative function can be lowered by one; hence, after some finite number of steps, we shall be
     able to get from any non-predicative function to a formally equivalent predicative function" (p. 61). We

@@ -5,7 +5,9 @@
 # or gone must be named in CHANGELOG.md: scripts/statement_list.py --check), the root checks
 # (RedCheck, StyleCheck, ClauseSearch), the citation and ledger check (Checks/LedgerCheck.lean) with its
 # negative tests (tests/ledger_negative.sh: a fabricated claim and a removed use must fail it), ✱9's
-# readings (Checks/Star9Readings.lean), the export names (scripts/export_names.py --check), the Lean
+# readings (Checks/Star9Readings.lean), the reader of the Lean proofs of ✱9–✱13·101 for metamath/pm-ramified.mm
+# (scripts/pm_mm/RamifiedSubject.lean, with its negative tests, tests/ramified_subject_negative.sh, and
+# scripts/pm_mm/ExportRamified.lean), the export names (scripts/export_names.py --check), the Lean
 # core counterparts of ✱1–✱5 (Checks/Counterparts.lean), the quick tier of the statement mutation
 # (scripts/mutation/mutate.py --quick), the proofs re-checked by the external checkers con-leche and
 # nanoda (scripts/external_checkers.py; the first run fetches and builds them, about 3 min), and the
@@ -25,7 +27,8 @@
 #   SKIP_SLOW=1 tests/run_all.sh      without ClauseSearch
 #   SKIP_EXTERNAL=1 tests/run_all.sh  without the external checkers
 #   PM_MM_METAMATH=… PM_MM_CHECKMM=… PM_MM_MMVERIFY=… PM_MM_REQUIRE_VERIFIERS=1 tests/run_all.sh
-#                                     with the Metamath verifiers of tests/test_pm_mm.py, required (as in CI;
+#                                     with the Metamath verifiers of tests/test_pm_mm.py, test_pm_ramified.py
+#                                     and test_pm_ramified_compr.py, required (as in CI;
 #                                     scripts/pm_mm/fetch_verifiers.sh DIR prints the three settings)
 set -uo pipefail
 cd "$(dirname "$0")/.."

@@ -141,6 +141,11 @@ What the soundness and consistency theorems show, and what they do not. These li
   remark that without ✱12·1 two terms "might agree in respect of all predicative functions" (p. 177) is
   therefore not borne out in the encoding with comprehension at such a family, for a reason that is about
   the encoding, not about PM.
+- For the functions of an individual in `OfPred`, built from elementary propositions, formulas without the argument,
+  and variables for predicative functions of one or of two individuals, applied to individuals, by ∼, ∨ and
+  quantifiers over variables of any type, no such term is needed: in the two p. 55 styles, with comprehension and
+  without ✱12·1, x = y gives ψx ≡ ψy for them at every variable family (`ident_iff_ofPred`, `PM/IdentLowest.lean`).
+  What holds for a finite syntax, which has no exotic terms, is in [PM_RAMIFIED.md](PM_RAMIFIED.md).
 - But there is no adequacy theorem: no translation shows that `QF`/`QThm` correspond exactly to PM's finite
   formulas and derivations. The theorems are stated for arbitrary φ, so they also hold for these terms.
 

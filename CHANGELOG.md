@@ -10,6 +10,53 @@ when a claim is withdrawn, **minor** for new results (new figures, rows or pages
 changes no figure and no claim; a change to layout alone, with nothing withdrawn, is minor if it adds a page
 and a patch otherwise. The latest version and its date are also in [CITATION.cff](CITATION.cff).
 
+## 7.0.0 — 2026-12-22
+
+✱9–✱13·101 in Metamath, with the axiom of reducibility and without it, and what ✱13·101 has without it. No released
+Lean statement changes. One released claim is withdrawn, so it is a major release.
+
+- **Claim withdrawn: that the derivations from ✱9 on cannot be exported as they are.** docs/ROADMAP.md said that the
+  present derivations "cannot be numbered or exported as they are, because `QThm.gen` takes one premise for every
+  variable, so a `QThm` proof is infinitely branching". A derivation can have infinitely branching nodes. But the Lean
+  terms that prove the propositions exported here are finite, and `metamath/pm-ramified.mm` is written from them,
+  without a finite first-order core. The page still says that the derivations cannot be numbered as they are. No
+  theorem is affected.
+- **Two Metamath files** ([docs/PM_RAMIFIED.md](docs/PM_RAMIFIED.md)), accepted by the three verifiers that the
+  GitHub check runs.
+  - `metamath/pm-ramified.mm` holds 119 numbered propositions, written from their Lean proofs: those of ✱9–✱11 that
+    are proved here by ✱10's method, ✱12·1 and ✱12·11, which are the axiom of reducibility, ✱13·1 and ✱13·101.
+  - `metamath/pm-ramified-compr.mm` leaves the axiom out and adds comprehension at the lowest order: a formula built
+    from predicative functions of individuals, with no quantifier over functions, determines a predicative function.
+    PM never states this as a proposition.
+
+  Both are fragments at fixed types. They tell predicative functions from all others and keep no other orders.
+- **✱13·101 without the axiom of reducibility** (docs/PM_CLAIMS.md B11). In the second file:
+  - x = y gives A(x) ≡ A(y) for every formula A built from predicative functions of one or of two individuals by ∼, ∨
+    and quantifiers over individuals and over predicative functions of one individual (so of order 1 or 2). The file
+    proves the steps, and the induction over all A is in words. This extends Russell's argument for one quantifier over
+    first-order functions (Introduction to the second edition, 1925, Vol. I, pp. xxxvii–xxxviii);
+  - ✱13·101 for the letter ψ, a function of no stated order, has no proof, also when ✱12·11 is added. This is about the
+    letter. It gives no example of two terms that agree in all predicative functions and not in some other function.
+- **The same in Lean, and when ✱12·11 gives ✱12·1** (PM/IdentLowest.lean). With comprehension, and with a real function
+  variable counted at its own order (p. 55), x = y gives ψx ≡ ψy for every function ψ of an individual in `OfPred`, at
+  every variable family (`ident_iff_ofPred`). Such a ψ is built from elementary propositions, formulas without x, and
+  f!x, f!(x, z) and the like, f a variable for a predicative function of one or of two individuals, by ∼, ∨ and
+  quantifiers over variables of any type. There is no clause for F!(φ!ẑ, x), where F takes a function besides x. In
+  such a system, given an individual, if every instance of ✱12·11 for functions of individuals is a theorem, so is
+  every instance of ✱12·1 for them (`red1_of_red2_compr`). The proof uses ✱10's rules at predicative functions of two
+  individuals. Every system here in Lean has them, and the second Metamath file does not.
+- **How this fits with 6.0.0's results on reducibility** (docs/PM_CLAIMS.md B13, docs/PM_RAMIFIED.md). Under PM's
+  alternative axiom, "any combination or disjunction of predicates is equivalent to a single predicate", ✱12·1 for χ
+  is provably equivalent to the universal closure of ✱13·101 for χ, (x)(y) : x = y . ⊃ . χx ⊃ χy
+  (`comb_red1_iff_ident`, 6.0.0). Neither Metamath file assumes that axiom. Replacing ✱12·1 by ✱13·101 in the first
+  file does not recover ✱12·1, and adding ✱13·101 to the second does not give ✱12·1.
+- **Pinned statements.** Checks/PinnedStatements.lean now fixes the statements of ✱12·1, ✱12·11 and ✱13·101, and the
+  definition ✱13·01.
+- **Figures measured again.** docs/KERNEL_CENSUS.md, docs/VERIFICATION.md and docs/TYPES_DESIGN.md: 77 build jobs;
+  2340 names in AxiomCheck.lean, 2333 of them with no axioms; 4563 declarations and 46 private ones in
+  AllAxioms.lean, of which 40 use an axiom, the same 40 as before; 328 check theorems; and 70 declarations, besides
+  the rule's own statements, that are not PM propositions and use comprehension.
+
 ## 6.0.0 — 2026-12-22
 
 New results on ✱9's method and on the axiom of reducibility, and two new standing checks. No released Lean

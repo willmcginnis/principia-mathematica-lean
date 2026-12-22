@@ -13,7 +13,8 @@ own `$a |-` statements, read from the file, in finite structures small enough to
 
 The results are about the file's assumptions, not about PM. The file does not assume that f!(x, z), z fixed, is
 a predicative function of x, which PM's text says (pp. 56, 172). With that principle, and ✱10's rules at
-functions of two individuals, ✱12·11 gives ✱12·1, as Lean proves (PM/IdentLowest.lean): take φ(x, y) = ψx. The
+functions of two individuals, ✱12·11 gives ✱12·1 for functions of individuals, given an individual, as Lean proves
+(PM/IdentLowest.lean): take φ(x, y) = ψx. The
 principle (`12.1-at-f` below) is false in the two structures of CLAIMS that refute ✱12·1, and true in the one
 that refutes ✱12·11. The file also lacks ✱10·1, ✱10·11 and ✱10·12 at functions of two individuals, but what is
 shown here does not rest on that: `P2_RULES`, those three, are evaluated as well, and hold in the four

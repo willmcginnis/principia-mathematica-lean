@@ -8111,8 +8111,9 @@ $( ---- `Lowest A`: A is of the lowest order. It is built from f!x and f!(x, y),
    individuals" (first-order functions), and p. 55, "If our function contains no first-order function as
    apparent variable, we shall obtain a predicative function of x if we assign a value to phi!z". There is no
    clause for a letter p, ph, ... whose order is not given (p. 173), none for a quantifier over predicative
-   functions. lo-all is the clause that the reading of a predicative function as a matrix (p. 172: no
-   apparent variable) leaves out. `Lowest` is a typecode, not a sign: no formula contains it. $)
+   functions, and none for f!(ph!z, x) with f a variable: the file has no variable for such an f. lo-all is the
+   clause that the reading of a predicative function as a matrix (p. 172: no apparent variable) leaves out.
+   `Lowest` is a typecode, not a sign: no formula contains it. $)
 $c Lowest $.
 lo-app1 $a Lowest ( f! x ) $.
 lo-app2 $a Lowest ( f!! x y ) $.

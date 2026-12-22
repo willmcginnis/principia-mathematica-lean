@@ -11,8 +11,9 @@ r"""ramified_compr.py: metamath/pm-ramified-compr.mm, the file pm-ramified.mm wi
 It takes one of three readings of "without reducibility", a choice still open (docs/PM_RAMIFIED.md, "Design choices
 that are open").
 
-The principle rests on PM, p. 55: "If our function contains no first-order function as apparent variable, we shall
-obtain a predicative function of x if we assign a value to φ!ẑ." PM never states it as a proposition. Part 7 states
+The principle is a part of what PM says on p. 55: "If our function contains no first-order function as apparent
+variable, we shall obtain a predicative function of x if we assign a value to φ!ẑ." The file has it for φ!x and its
+like, not for f!(φ!ẑ, x) with f a variable. PM never states it as a proposition. Part 7 states
 it for the file's finite syntax: `Lowest A` says that the formula A is built from f!x and f!(x, y), f a variable
 for a predicative function of individuals, by ∼, ∨ and quantifiers over individuals (clauses `lo-…`); a letter
 for a function or proposition whose order is not given (p. 173) has no clause, nor has a quantifier over
@@ -21,12 +22,13 @@ is formally equivalent to a predicative function.
 
 What the file proves of ✱13·101 extends Russell's argument for one quantifier over first-order functions
 (Introduction to the second edition, 1925, Vol. I, pp. xxxvii–xxxviii). What it does not prove is about the letter
-ψ, to which no clause of Part 7 applies; at each formula built from predicative function variables as
-docs/PM_RAMIFIED.md says, of order 1 or 2, ✱13·101 is proved.
+ψ, to which no clause of Part 7 applies; at each formula built from predicative functions of individuals as
+docs/PM_RAMIFIED.md says, of order 1 or 2, ✱13·101 holds, by theorems proved here and an induction in words there.
 
 With ✱12·11 added to the file, ✱12·1 and ✱13·101 still have no proof (the structure FIXED), because the file has
 none of ✱10's rules at predicative functions of two individuals. In Lean, whose systems have those rules at every
-type, ✱12·11 gives ✱12·1 where there is comprehension (PM/IdentLowest.lean).
+type, with comprehension in either p. 55 style and an individual given, if every instance of ✱12·11 for functions of
+individuals is a theorem, so is every instance of ✱12·1 for them (PM/IdentLowest.lean).
 
 Part 8, the theorems: nine are written from their Lean proof terms, as Part 6 is, from PM/IdentLowest.lean and what
 it cites; they do not use comprehension. `bt-both` is beta into f!(x, x), derived from the judgment
@@ -90,8 +92,9 @@ $( ---- `Lowest A`: A is of the lowest order. It is built from f!x and f!(x, y),
    individuals" (first-order functions), and p. 55, "If our function contains no first-order function as
    apparent variable, we shall obtain a predicative function of x if we assign a value to phi!z". There is no
    clause for a letter p, ph, ... whose order is not given (p. 173), none for a quantifier over predicative
-   functions. lo-all is the clause that the reading of a predicative function as a matrix (p. 172: no
-   apparent variable) leaves out. `Lowest` is a typecode, not a sign: no formula contains it. $)
+   functions, and none for f!(ph!z, x) with f a variable: the file has no variable for such an f. lo-all is the
+   clause that the reading of a predicative function as a matrix (p. 172: no apparent variable) leaves out.
+   `Lowest` is a typecode, not a sign: no formula contains it. $)
 $c Lowest $.
 lo-app1 $a Lowest ( f! x ) $.
 lo-app2 $a Lowest ( f!! x y ) $.

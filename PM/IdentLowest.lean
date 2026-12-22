@@ -1,7 +1,8 @@
 import PM.Exotic
 /-!
   Identity with comprehension and without ✱12·1 (claim B11 of docs/PM_CLAIMS.md): ✱13·101 and ✱13·12 for every
-  function of an individual built from predicative function variables, whatever its quantifiers.
+  function of an individual in `OfPred`: predicative functions are applied to individuals only, and the quantifiers
+  may be over variables of any type.
 
   p. 177: "But for this axiom, two terms x and y might agree in respect of all predicative functions, but not
   in respect of all non-predicative functions." `OfPred ψ` says that ψ is built from elementary propositions
@@ -36,6 +37,11 @@ import PM.Exotic
     instance of ✱12·11 for functions of individuals is a theorem, so is every instance of ✱12·1 for them. The
     proof uses ✱10·11 and ✱10·23 at predicative functions of two individuals, which every `Sys` has.
     metamath/pm-ramified-compr.mm has not: with ✱12·11 added to it, ✱12·1 has no proof (docs/PM_RAMIFIED.md).
+
+  Under PM's alternative axiom, "any combination or disjunction of predicates is equivalent to a single predicate"
+  (p. 61), ✱12·1 for ψ is equivalent to the closure of ✱13·101 for ψ (`comb_red1_iff_ident`,
+  PM/Reducibility/Combination.lean). So if the alternative is added to a system of `ident_iff_ofPred`, ✱12·1 holds
+  for the functions of that theorem; `red1_of_generated`, in the same file, gives this directly.
 
   The statements with a hypothesis in place of comprehension (`ident_iff_of_reps`, `impIff_neg`, `impIff_or`,
   `impIff_all`, `ident_left_congr`, `rep_imp_of_rep2`, `rep_of_rep2`) use no rule beyond ✱1–✱11.
@@ -80,11 +86,11 @@ theorem ident_left_congr {x y : V a}
     QThm S (imp (ident x y) (iff (ident x z) (ident y z))) :=
   impIff_all fun φ => impIff_or (impIff_neg (h φ)) (qsyl (h φ) (QThm.mp (QL.t4_2 (.app1 φ z)) (QL.t2_02 _ _)))
 
-/-- ψ is a function of an individual built from predicative function variables: from elementary propositions
-    with x at some of their places (`none`), f!x, f!(x, z), f!(z, x), f!(x, x) and formulas without x, by ∼, ∨
-    and quantifiers over variables of any type. In the last clause each value of the bound variable gives a
-    function that is so built. It is a predicate on functions of Lean: `const` takes every constant one, also one
-    whose value contains variables of other types. -/
+/-- ψ is a function of an individual built from variables for predicative functions of individuals: from
+    elementary propositions with x at some of their places (`none`), f!x, f!(x, z), f!(z, x), f!(x, x) and
+    formulas without x, by ∼, ∨ and quantifiers over variables of any type. In the last clause each value of the
+    bound variable gives a function that is so built. It is a predicate on functions of Lean: `const` takes
+    every constant one, also one whose value contains variables of other types. -/
 inductive OfPred : (V .ind → QF V) → Prop where
   | const (p : QF V) : OfPred fun _ => p
   | atom (P : String) (xs : List (Option (V .ind))) : OfPred fun x => .atom P (xs.map fun o => o.getD x)
@@ -111,9 +117,10 @@ theorem ident_iff_of_matrix (P : PredReading) (r : Bool) {ψ : V .ind → QF V}
   ident_iff_of_reps ψ (.compr1 rfl ψ (adm1_of_matrix P h))
     (.compr1 rfl _ (adm1_of_matrix P fun x => ⟨.neg (h x).1, .neg (h x).2⟩)) x y
 
-/-- `⊢ : x = y . ⊃ . ψx ≡ ψy` for every ψ built from predicative function variables, of any order, in a
-    system with comprehension, with or without ✱12·1, in the matrix style and in the lowest-order style with
-    real function variables at their own order (p. 55), at every variable family. -/
+/-- `⊢ : x = y . ⊃ . ψx ≡ ψy` for every ψ in `OfPred`, whose predicative functions are applied to individuals
+    only and whose quantifiers may be over variables of any type, in a system with comprehension, with or without
+    ✱12·1, in the matrix style and in the lowest-order style with real function variables at their own order
+    (p. 55), at every variable family. -/
 theorem ident_iff_ofPred (P : PredReading) (r : Bool) {ψ : V .ind → QF V} (h : OfPred ψ) (x y : V .ind) :
     QThm (V := V) ⟨true, r, Style.of P .ownOrder⟩ (imp (ident x y) (iff (ψ x) (ψ y))) := by
   induction h with
@@ -138,7 +145,7 @@ theorem ident_iff_ofPred (P : PredReading) (r : Bool) {ψ : V .ind → QF V} (h 
   | all _ ih => exact impIff_all ih
 
 /-- `⊢ : x = y . ⊃ . y = x` for individuals, half of ✱13·16, in the systems of `ident_iff_ofPred`: x = z, as a
-    function of x, is built from predicative function variables. -/
+    function of x, is built from variables for predicative functions of individuals. -/
 theorem ident_symm_compr (P : PredReading) (r : Bool) (x y : V .ind) :
     QThm (V := V) ⟨true, r, Style.of P .ownOrder⟩ (imp (ident x y) (ident y x)) :=
   have h := ident_left_congr (fun φ => ident_iff_ofPred P r (.app1 φ) x y) x

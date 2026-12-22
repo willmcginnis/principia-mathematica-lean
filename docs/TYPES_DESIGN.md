@@ -18,6 +18,7 @@ variants of it),
 `PM/Star22.lean`, `PM/Star23.lean`, `PM/Star24.lean`, `PM/Star25.lean`,
 `PM/Orders.lean` (order checker and golden tests), `PM/Trap.lean` (degenerate variable families),
 `PM/Exotic.lean` (✱13·101 by an exotic term, a fact about the encoding),
+`PM/IdentLowest.lean` (✱13·101 without ✱12·1 for functions built from predicative functions of individuals),
 `PM/Vol1.lean` (entry file); checks `RedCheck.lean`, `StyleCheck.lean`, `ClauseSearch.lean`,
 `AxiomCheck.lean`, `AllAxioms.lean`.
 
@@ -301,8 +302,8 @@ p. 54) at the order of the type of f, and, in the matrix style at a predicative 
 - PM never states comprehension as a proposition, and PM's proofs in ✱13–✱25, as formalized here, do not
   use it: ✱12·1 and ✱12·11 give a predicative equivalent of *every* formula, as a function of one argument or
   of two. For example, ✱14·17 gets (∃χ) : χ!x ≡ₓ x = b from ✱12·1 (p. 188).
-- So comprehension is our reading. In release 6.0.0, of the 770 declarations RedCheck.lean treats as PM
-  propositions, exactly one uses it, the helper `q12_1_of_var`; besides the rule's own statements, 66 other
+- So comprehension is our reading. In release 7.0.0, of the 770 declarations RedCheck.lean treats as PM
+  propositions, exactly one uses it, the helper `q12_1_of_var`; besides the rule's own statements, 70 other
   declarations, none of them a PM proposition, do; their kinds are listed there
   ([VERIFICATION.md](VERIFICATION.md#which-theorem-needs-which-rule)).
 
@@ -315,7 +316,8 @@ them uses comprehension (RedCheck.lean): where they need a predicative function 
    formulas that are uniformly order-bounded (one order m bounds ψx for every x). Exotic HOAS bodies
    whose order is not uniformly bounded are not covered (after an external review);
 2. a predicative fragment (the rules without `red1`/`red2`) that can say anything about function
-   variables. That fragment matters for the 1925 pass.
+   variables, such as ✱13·101 for functions built from predicative functions of individuals
+   (PM/IdentLowest.lean). That fragment matters for the 1925 pass.
 
 ### 7. ✱12·1 and ✱12·11
 
@@ -550,7 +552,7 @@ The theorems derived, StyleCheck's table and RedCheck's report are unchanged.
 
 ## 2. What was built
 
-File lengths are for release 6.0.0.
+File lengths are for release 7.0.0.
 
 | File | Lines | Contents |
 |---|---|---|
@@ -563,7 +565,7 @@ File lengths are for release 6.0.0.
 | `PM/StylesEquiv.lean` | 119 | `qex_chain`, `restyle`, `admitsPredApp_of`, `styles_equiv`, `styles_equiv_full`, `styles_equiv_real` |
 | `PM/StylesDiffer.lean` | 283 | `asArgument_adm1_le`, `asArgument_adm2_le`, `QThm.asArgument_to_ownOrder`; the schemas `p54`, `red2Idle` with their comprehension side conditions; `p54_lowestOrder_compr`, `p171_lowestOrder_compr`, `red2Idle_ownOrder`, `p54_reducibility`, `red2Idle_reducibility`; `not_qthm_p54_matrix`, `not_qthm_p54_lowestOrder_asArgument`, `not_qthm_p171_matrix_asArgument`, `not_qthm_red2Idle_asArgument`; `not_same_of_schema`, `styles_not_equiv` (test S2) |
 | `PM/Reducibility/Extension.lean` | 260 | `QThmWith S Ax`, `RedAx`, `qthmWith_red_iff`, `qthmWith_sound`; derivations from hypotheses (`Der`); `Arity`, `Arity.rep`, `Arity.respects_of_rep` |
-| `PM/Reducibility/Combination.lean` | 499 | p. 61's unary alternative (`CombAx1`), its binary analogue (`CombAx2`) and both together (`CombAx`); `qthm_of_comb`, `comb_red1_iff_ident`, `comb_red2_iff_agree2`, `comb_lower_all`, `comb_lower_ex`, `Generated`, `red1_of_generated`, `red2_of_generated`, `comb_iff_red_dec`; `not_comb_12_1`, `not_comb1_12_11`, `not_qthm_comb1_without_red` (B13) |
+| `PM/Reducibility/Combination.lean` | 503 | p. 61's unary alternative (`CombAx1`), its binary analogue (`CombAx2`) and both together (`CombAx`); `qthm_of_comb`, `comb_red1_iff_ident`, `comb_red2_iff_agree2`, `comb_lower_all`, `comb_lower_ex`, `Generated`, `red1_of_generated`, `red2_of_generated`, `comb_iff_red_dec`; `not_comb_12_1`, `not_comb1_12_11`, `not_qthm_comb1_without_red` (B13) |
 | `PM/Reducibility/NthOrder.lean` | 726 | p. 61's n-th order form (`NthAx`); `Ty.relabel`, `QF.relabel`, `qthm_relabel`, `red_iff_nth`, `nth_iff_red`, `full_to_nth`, `full_to_nth_converse_fails`, `not_full_to_nth_converse`; `identAt`, `clsAt`, `identAt_imp_of_nth`; `nthAx_of_full`, `not_nth_12_1`, `not_nth_13_101`, `not_red_nth` (B14) |
 | `PM/Reducibility/Classes.lean` | 88 | classes as objects (`ClassAx`): `red1_of_classAx`, `classAx_inconsistent`, `class_type_eq_ind`; why B12 is not stated |
 | `PM/Models/Tables.lean` | 108 | `evalS_rep1`, `evalS_rep2`; `tableStruct`: truth tables or constants, chosen independently for each excess and each arity |
@@ -584,6 +586,7 @@ File lengths are for release 6.0.0.
 | `PM/Orders.lean` | 169 | decidable order checker; order tests |
 | `PM/Trap.lean` | 94 | `trap_empty`, `trap_unit`, `trap_unit_compr`, `trap_unit_compr_of` |
 | `PM/Exotic.lean` | 107 | `ident_imp_of_rep` (✱13·101's steps with line (1) a hypothesis), `nident_of_ne_compr`, `ident_imp_predicative_dec` (✱13·101 with comprehension and without ✱12·1, in each of the four styles, at a family whose variables of x's type have decidable equality, by an exotic term: a fact about the encoding, not about PM) |
+| `PM/IdentLowest.lean` | 201 | `OfPred`, `ident_iff_ofPred` (with comprehension, with or without ✱12·1, in the two p. 55 styles, ✱13·12 for each function of an individual in `OfPred`, built from variables for predicative functions of individuals), `ident_symm_compr`; the steps, with a hypothesis in place of comprehension (`ident_iff_of_reps`, `impIff_neg`, `impIff_or`, `impIff_all`, `ident_left_congr`); `rep_imp_of_rep2`, `rep_of_rep2`, `red1_of_red2_compr` (when ✱12·11 gives ✱12·1) |
 | `RedCheck.lean`, `StyleCheck.lean`, `ClauseSearch.lean` | 122, 76, 47 | rule use vs signatures; every PM proposition under every style and system; the p. 56 search |
 
 ✱13·3 (p. 180) concerns significance, and its proof turns on ✱10·221 (identifying the types of two
@@ -681,12 +684,12 @@ itself. The per-proposition ledgers are `data/star12_ledger.json`, `star13_ledge
     joined by Comp under ✱10·11·28). The elimination at the end is ✱10·23 plus Comm, 2 lines.
   - The remaining ✱13 proofs reach ✱12·1 only through ✱13·101, at no further cost (✱14·17, ✱14·171 and ✱20 cite ✱12·1 directly).
   - Each direct use in ✱20 costs 1–2 lines, mostly turning ψ ≡ₓ φ! into φ! ≡ₓ ψ (✱10·32 under ∃).
-- **Build:** `lake build`, 76 jobs in release 6.0.0.
+- **Build:** `lake build`, 77 jobs in release 7.0.0.
 
 ## 4. Axioms
 
-In release 6.0.0, `AxiomCheck.lean` lists 2328 names: every public theorem under `PM/`, check theorems
-included, and the public definitions whose names contain "model" ([VERIFICATION.md](VERIFICATION.md)); 2321
+In release 7.0.0, `AxiomCheck.lean` lists 2340 names: every public theorem under `PM/`, check theorems
+included, and the public definitions whose names contain "model" ([VERIFICATION.md](VERIFICATION.md)); 2333
 report no axioms. The other 7 are the
 three propositional metatheorems and four declarations of the classical collapse model (below). Every PM
 theorem (✱2–✱5, the ✱9–✱25 `q…` theorems, and ✱9 by its own method, `PM.F9.f…`), `complete`, `qsound`, `QThm.mono`,
@@ -698,11 +701,11 @@ PM/StylesDiffer.lean (`styles_not_equiv` among them), the theorems of PM/Found9/
 PM/Found9/Expr.lean, PM/Found9/Completeness.lean, PM/Found9/RepPrenex.lean, PM/Found9/Drinker.lean,
 PM/Found9/SimulDrinker.lean, PM/Found9/RepOneVar.lean, PM/Found9/Orders.lean, PM/Found9/RepAll.lean and
 PM/Found9/NoDummy.lean (`complete_AE_russell`, `drinker_russell`, `rep_iff_prenexAdm`, `rep_all`,
-`noDummy_iff` among them), the theorems of PM/Reducibility/ and PM/Models/Tables.lean, the exotic-term theorems of PM/Exotic.lean, `restyle`, `styles_equiv` (and `styles_equiv_full`, `styles_equiv_real`), `curry_order`,
+`noDummy_iff` among them), the theorems of PM/Reducibility/ and PM/Models/Tables.lean, the exotic-term theorems of PM/Exotic.lean, the theorems of PM/IdentLowest.lean, `restyle`, `styles_equiv` (and `styles_equiv_full`, `styles_equiv_real`), `curry_order`,
 `second_clause_iff_lowestOrder`, `anyLe_iff_le_maxL`, `lvl_iff_order`, `lvlArg_iff_orderArg`, the trap
 theorems and the golden theorems are axiom-free.
 
-`AllAxioms.lean`: all 4520 declarations under `PM` in release 6.0.0 and all 46 private declarations of the PM modules
+`AllAxioms.lean`: all 4563 declarations under `PM` in release 7.0.0 and all 46 private declarations of the PM modules
 (`_private.PM.…`, skipped before an external review; none uses an axiom). Exactly 40 use an axiom:
 
 | Declarations | Axioms | Why |

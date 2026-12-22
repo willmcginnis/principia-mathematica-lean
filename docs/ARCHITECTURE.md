@@ -178,13 +178,16 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
     two arguments (`Arity`).
   - `Combination.lean`: "any combination or disjunction of predicates is equivalent to a single predicate"
     (p. 61). We take PM's unary alternative (`CombAx1`) and its binary analogue (`CombAx2`) together as
-    `CombAx`, in place of ✱12·1 and ✱12·11. It follows from them (`qthm_of_comb`). Without comprehension it
-    does not give ✱12·1 for a second-order function variable of individuals, as a schema uniform in the
+    `CombAx`, in place of ✱12·1 and ✱12·11. It follows from them (`qthm_of_comb`). Without comprehension
+    it does not give ✱12·1 for a second-order function variable of individuals, as a schema uniform in the
     variable family and the function (`not_comb_12_1`). In every system with `CombAx1`, ✱12·1 for χ is
-    provably equivalent to the universal closure of ✱13·101 for χ (`comb_red1_iff_ident`). With
-    comprehension, in each of the four styles, `CombAx1` gives ✱12·1 for the functions obtained by ∼, ∨ and (t)
-    from those that style admits as predicative and formulas not containing the argument
-    (`red1_of_generated`), by an induction on `Generated`, which does not bound the number of steps uniformly.
+    provably equivalent to the universal closure of ✱13·101 for χ (`comb_red1_iff_ident`). Neither
+    Metamath file of [PM_RAMIFIED.md](PM_RAMIFIED.md) assumes `CombAx1`: replacing ✱12·1 by ✱13·101 in the
+    first does not recover ✱12·1, and adding ✱13·101 to the second does not give ✱12·1. With
+    comprehension, in each of the four styles, `CombAx1` gives ✱12·1 for the functions obtained by ∼, ∨
+    and (t) from those that style admits as predicative and formulas not containing the argument
+    (`red1_of_generated`), by an induction on `Generated`, which does not bound the number of steps
+    uniformly.
   - `NthOrder.lean`: the form with functions of a fixed n-th order (p. 61). Without comprehension the two
     systems have corresponding theorems under recursive retyping of formulas and their variable families
     (`red_iff_nth`, `nth_iff_red`). With comprehension, raising every excess carries the theorems of the full
@@ -329,16 +332,19 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   family whose variables of x's type have decidable equality, by comprehension at a formula with a hole
   that compares variables (`nident_of_ne_compr`, `ident_imp_predicative_dec`): a fact about the encoding,
   not about PM's system ([SEMANTICS.md](SEMANTICS.md)).
-- `PM/IdentLowest.lean`: with comprehension and without ✱12·1, a real function variable counting at its own
-  order (p. 55), ✱13·12 for every function of an individual built from predicative function variables, of any
-  order, at every variable family (`ident_iff_ofPred`), by comprehension at f!x, f!(x, z) and the like. This
-  extends Russell's argument for one quantifier over first-order functions (Introduction to the second edition).
-  Four of the steps that use no rule beyond ✱1–✱11 are also in Metamath, in a file with comprehension at the
-  lowest order and without ✱12·1 and ✱12·11. There ✱13·101 has no proof for the letter ψ, a function of no
-  stated order, a result about the letter and not an example of a function that tells x from y when x = y
-  ([PM_RAMIFIED.md](PM_RAMIFIED.md)). With comprehension and ✱10's rules at predicative functions of two
-  individuals, which every system in Lean has, ✱12·11 gives ✱12·1 (`red1_of_red2_compr`); added to that Metamath
-  file, which lacks those rules, it does not.
+- `PM/IdentLowest.lean`: with comprehension and without ✱12·1, a real function variable counting at its
+  own order (p. 55), ✱13·12 for every function of an individual in `OfPred`, at every variable family
+  (`ident_iff_ofPred`), by comprehension at f!x, f!(x, z) and the like. `OfPred` applies variables for
+  predicative functions of one and of two individuals to individuals only; its quantifiers may be over
+  variables of any type. This extends Russell's argument for one quantifier over first-order functions
+  (Introduction to the second edition). Four of the steps that use no rule beyond ✱1–✱11 are also in
+  Metamath, in a file with comprehension at the lowest order and without ✱12·1 and ✱12·11. There ✱13·101
+  has no proof for the letter ψ, a function of no stated order, a result about the letter and not an
+  example of a function that tells x from y when x = y ([PM_RAMIFIED.md](PM_RAMIFIED.md)). In either p. 55
+  style with comprehension, given an individual, if every instance of ✱12·11 for functions of individuals
+  is a theorem, so is every instance of ✱12·1 for them (`red1_of_red2_compr`). The proof uses ✱10's rules
+  at predicative functions of two individuals. That Metamath file lacks those rules, and adding ✱12·11 to
+  it does not give ✱12·1.
 
 ## Models
 
@@ -374,7 +380,8 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
 - Root check files: `AxiomCheck.lean`, `AllAxioms.lean`, `RedCheck.lean`, `StyleCheck.lean`,
   `ClauseSearch.lean` ([VERIFICATION.md](VERIFICATION.md)).
 - `Checks/`: `PinnedStatements.lean` (part of `lake build`: the exact statements of propositions whose
-  statement was once corrected), `LedgerCheck.lean` (citations and ledger rows against proof terms) and
+  statement was once corrected, and of ✱12·1, ✱12·11 and ✱13·101), `LedgerCheck.lean` (citations and ledger
+  rows against proof terms) and
   `Star9Readings.lean` (✱9 under its four readings, read from the statements, and where C uses ✱8·13 and
   L uses Switch;
   docs/STAR9_READINGS.md) and `ExportStatements.lean` (each PM proposition's statement as a tree, from

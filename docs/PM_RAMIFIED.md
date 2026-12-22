@@ -30,15 +30,18 @@ functions" (p. 177). What the two files show about this:
 - **What has no proof.** ✱13·101 itself, whose ψ is a letter for a function of no stated order. It has none in
   the second file, nor in the first without ✱12·1; structures of two individuals show it
   ([below](#what-has-no-proof)).
-- **What ✱12·11 adds.** With ✱12·11 put back into the second file, ✱12·1 and ✱13·101 still have no proof: the
-  file has none of ✱10's rules for quantifiers over predicative functions of two individuals. Where those rules
-  hold too, as in Lean, ✱12·11 gives ✱12·1 ([below](#what-1211-gives)).
+- **What ✱12·11 adds.** With ✱12·11 put back into the second file, ✱12·1 and ✱13·101 still have no proof: the file
+  has none of ✱10's rules for quantifiers over predicative functions of two individuals. In Lean, which has those
+  rules, with comprehension in either of the two p. 55 styles and an individual given, ✱12·11 for functions of
+  individuals gives ✱12·1 for them ([below](#what-1211-gives)).
 - **How far that goes.** In the second file the result on ✱13·101 is about the letter. No formula A built as above
   tells x from y when x = y, so this is no example of what p. 177 describes, and it is not shown that PM's system
   has one.
 
 Both files are fragments, at fixed types. Neither has a hierarchy of orders, a type beyond those in the table
-below, anything of ✱13 after ✱13·101 but the few theorems listed, or anything of ✱9's own method.
+below, anything of ✱13 after ✱13·101 but the few theorems listed, or anything of ✱9's own method. That a formula
+of ✱10 is a theorem exactly when its translation into ✱9 is one, given a variable of every type, is proved in Lean
+(`star9_iff_star10_all`, [STAR9_FOUNDATION.md](STAR9_FOUNDATION.md), §12) and is not carried over to these files.
 
 **What is cited and what is ours.** Linsky discusses Russell's argument (*The Evolution of Principia
 Mathematica*, 2011, pp. 130–132). Comprehension order by order, without reducibility, is stated by Landini
@@ -144,11 +147,14 @@ principles are precisely its reducibility schemata" (Landini 1998, p. 267). `cmp
 the principles Landini states for "a fully predicative type theory" (p. 285).
 
 **Which reading of orders.** A real (free) function variable counts at its own order, as in the words of p. 55
-(`PM/Pred/RealOwnOrder.lean`). In the reading of p. 54, where it counts as an argument
-(`PM/Pred/RealAsArgument.lean`), f!x with f real is not of the lowest order, `lo-app1` and `lo-app2` go, and
-nothing is claimed here. `lo-all` belongs to the lowest order of p. 56, and to p. 54's "first-order functions",
-which "involve no variables except individuals". The reading of a predicative function as a *matrix*, a formula
-containing no bound variable (p. 172), leaves it out. Of the theorems below only `c13.101-all` uses it.
+(`PM/Pred/RealOwnOrder.lean`). That gives p. 55's simplest case, φ!x, and its like for two individuals. The general
+case, f!(φ!ẑ, x) with a value given to φ, is not covered: this file has no variable for such an f, and in Lean a
+variable f is itself of order 2, so that, given an individual, comprehension does not admit f!(φ!ẑ, x) at the type
+of a predicative function of x. In the reading of p. 54, where it counts as an argument
+(`PM/Pred/RealAsArgument.lean`), f!x with f real is not of the lowest order, `lo-app1` and `lo-app2` go, and nothing
+is claimed here. `lo-all` belongs to the lowest order of p. 56, and to p. 54's "first-order functions", which
+"involve no variables except individuals". The reading of a predicative function as a *matrix*, a formula containing
+no bound variable (p. 172), leaves it out. Of the theorems below only `c13.101-all` uses it.
 
 <details>
 <summary>Assumptions that no proof uses</summary>
@@ -185,10 +191,10 @@ The identity in the last two is still the defined identity of ✱13·01. PM says
 "Strict identity would, in this case, have to be taken as a primitive idea", with ✱13·101·15·16·17 primitive
 propositions.
 
-**Every such formula.** Let A be a formula built from f!z and f!(z, w), f a predicative function variable, by ∼,
-∨ and quantifiers over individuals and over predicative functions of an individual, and let x and y be put for a
-real variable w of A, the bound variables of A being others. By p. 56, A is of order 1 or 2 as a function of w.
-Then the file proves x = y . ⊃ . A(x) ≡ A(y), by induction on A:
+**Every such formula.** Let A be a formula built from f!z and f!(z, w), f a variable for a predicative function of
+individuals, by ∼, ∨ and quantifiers over individuals and over predicative functions of an individual, and let x and
+y be put for a real variable w of A, the bound variables of A being others. By p. 56, A is of order 1 or 2 as a
+function of w. Then the file proves x = y . ⊃ . A(x) ≡ A(y), by induction on A:
 
 - where w does not occur, by ✱4·2, ✱2·02 and detachment;
 - at f!w, f!(w, z), f!(z, w) and f!(w, w), by `c13.12`, whose proof uses `cmp-1` there and at the negations;
@@ -208,14 +214,14 @@ The counterpart in Lean is proved by the same steps, for functions of Lean built
 
 **Russell's argument.** In the Introduction to the second edition he takes up functions of the second order,
 φ₂x . = . (φ) . f!(φ!ẑ, x) or φ₂x . = . (∃φ) . f!(φ!ẑ, x), and asks for (φ) . φ!a ⊃ φ!x . ⊃ . φ₂a ⊃ φ₂x. "Now
-f!(φ!ẑ, x) must be derived from some stroke-function F(p, q, r, …) by substituting for some of p, q, r, … the
-values φ!x, φ!b, φ!c, … where b, c, … are constants. As soon as φ is assigned, this is of the form ψ!x." The
-quantifiers follow, and he concludes: "Thus generally (φ) . φ!a ⊃ φ!x . ⊃ . (φ₂) . φ₂a ⊃ φ₂x without the need of
-any axiom of reducibility." The step at "of the form ψ!x" is comprehension at a matrix, `cmp-1` here. He argues
-on an assumption of which he says "We are not prepared to assert that this theory is certainly right": "that
-functions of propositions are always truth-functions, and that a function can only occur in a proposition through
-its values" (p. xiv). The induction above adds to his argument quantifiers nested to any depth, functions of two
-individuals, and the equivalence in place of the implication.
+f!(φ!ẑ, x) must be derived from some stroke-function F(p, q, r, …) by substituting for some of p, q, r, … the values
+φ!x, φ!b, φ!c, … where b, c, … are constants. As soon as φ is assigned, this is of the form ψ!x." The quantifiers
+follow, and he concludes: "Thus generally (φ) . φ!a ⊃ φ!x . ⊃ . (φ₂) . φ₂a ⊃ φ₂x without the need of any axiom of
+reducibility." We represent his step at "of the form ψ!x" by comprehension at a matrix (`cmp-1`), which gives a
+formally equivalent predicative function. He argues on an assumption of which he says "We are not prepared to assert
+that this theory is certainly right": "that functions of propositions are always truth-functions, and that a
+function can only occur in a proposition through its values" (p. xiv). The induction above adds to his argument
+quantifiers nested to any depth, functions of two individuals, and the equivalence in place of the implication.
 
 ## What has no proof
 
@@ -246,24 +252,38 @@ So:
 2. With ✱12·11 added to `pm-ramified-compr.mm`, ✱12·1 and ✱13·101 have no proof.
 3. From the assumptions of `pm-ramified.mm` without ✱12·1, ✱13·101 has no proof, even with ✱12·11 kept. Without
    comprehension even its case x = y . ⊃ . f!(x, z) ⊃ f!(y, z) has none.
-4. Adding ✱13·101 to `pm-ramified.mm` in place of ✱12·1 does not give ✱12·1.
+4. Adding ✱13·101 to `pm-ramified.mm` in place of ✱12·1 does not give ✱12·1. In Lean ✱12·1 for a function
+   is provably equivalent to the universal closure of ✱13·101 for it under a further axiom, which PM calls
+   equivalent to the axiom of reducibility ([below](#13101-and-121-under-pms-alternative-axiom)).
 5. ✱12·11 has no proof from the rest of `pm-ramified.mm` with ✱12·1, nor ✱12·1 from the rest with ✱12·11.
 
-**Results 1 and 2 are about the letter ψ.** In ✱13·101 ψ is a letter for a function of no stated order. No clause
-of `Lowest` applies to it, so comprehension says nothing of it, and in the structure it may be a function that
-tells the two individuals apart. By the section above it is not a function that the second file can write from
-predicative ones with the quantifiers named there. So this is no example of two terms alike in all predicative
-functions and unlike in a non-predicative one. PM's own second-order functions of x are of the form
-(φ) . f!(φ!ẑ, x) or (∃φ) . f!(φ!ẑ, x), f of the second order (p. 55). The files have no variable such as this f, so
-they do not decide whether one of these can tell x from y when x = y. If f!(φ!ẑ, x) is a truth-function of values
-of φ, as the 1925 Introduction has it, they are among the formulas just named, and cannot.
+**Results 1 and 2 are about the letter ψ.** In ✱13·101 ψ is a letter for a function of no stated order. No clause of
+`Lowest` applies to it, so comprehension says nothing of it, and in the structure it may be a function that tells
+the two individuals apart. By the section above it is not a function that the second file can write from predicative
+functions of individuals with the quantifiers named there. So this is no example of two terms alike in all
+predicative functions and unlike in a non-predicative one. PM's own second-order functions of x are of the form
+(φ) . f!(φ!ẑ, x) or (∃φ) . f!(φ!ẑ, x), f a predicative function of the second order (pp. 55–56). The files have no
+variable such as this f, so they do not decide whether one of these can tell x from y when x = y. Two passages would
+decide it, and neither is assumed here for a variable f. If f!(φ!ẑ, x) is a truth-function of values of φ, as the
+1925 Introduction has it, they are among the formulas just named, and cannot. And p. 55 says that f!(φ!ẑ, x), with a
+value given to φ, is a predicative function of x if f contains no first-order function as apparent variable. Where
+that is granted for f!(φ!ẑ, x) and for its negation, they cannot either, by the condition that follows.
+
+In Lean the question can be put as a condition on f!(φ!ẑ, x) as a function of x, φ fixed. If it is a theorem for
+every φ that some predicative function of x is equivalent to it, and a theorem that some one is equivalent to its
+negation, then x = y gives (φ) . f!(φ!ẑ, x) . ≡ . (φ) . f!(φ!ẑ, y) (`ident_iff_of_reps` and `impIff_all`,
+PM/IdentLowest.lean), and by `impIff_neg` the same for (∃φ). For a variable f, no theorem here gives this condition
+from comprehension alone. With comprehension, PM's alternative axiom
+([below](#13101-and-121-under-pms-alternative-axiom)) and decidable equality on the individual variables,
+`red1_of_comb_dec` gives both halves, by an exotic term. Under the alternative axiom the first half is enough for
+✱12·1 at (φ) . f!(φ!ẑ, x) (`comb_lower_all`; [PM_CLAIMS.md](PM_CLAIMS.md#details-on-b12-b13-and-b14), B13).
 
 **What the results depend on.**
 
 - *The rules missing at functions of two individuals.* Results 1, 3, 4 and 5 still hold with ✱10·1, ✱10·11 and
   ✱10·12 at those functions added, since the structures for them make all three true. The structure for result 2
-  makes ✱10·11 at them false; in Lean, which has the three rules at every type, ✱12·11 does give ✱12·1 (next
-  section).
+  makes ✱10·11 at them false; in Lean, which has the three rules at every type, ✱12·11 gives ✱12·1 for functions of
+  individuals under the conditions of the next section.
 - *Comprehension.* The structures for result 3, result 4 and the second half of result 5 fail the principle that
   f!(x, z), with z fixed, is equivalent to a predicative function of x. The first file does not assume it, and in
   the second it is a case of `cmp-1`. PM's text counts f!(x, z) as a predicative function of x: a function is
@@ -277,25 +297,26 @@ of φ, as the 1925 Introduction has it, they are among the formulas just named, 
 
 ### What ✱12·11 gives
 
-With the principle that each f!(x, z), z fixed, is equivalent to a predicative function of x, **and** ✱10's rules
-at predicative functions of two individuals, ✱12·11 gives ✱12·1. Lean proves the single proposition
+With the principle that each f!(x, z), z fixed, is equivalent to a predicative function of x, **and** ✱10's rules at
+predicative functions of two individuals, ✱12·11 gives ✱12·1 for functions of individuals, given an individual. Lean
+proves the single proposition
 
 > (∃f) : ψx . ≡ₓ,ᵧ . f!(x, y) : ⊃ : (∃g) : ψx . ≡ₓ . g!x
 
 for a given individual z, in every system in which the principle is a theorem for every f (`rep_imp_of_rep2`,
-PM/IdentLowest.lean). Its antecedent is ✱12·11 at φ(x, y) = ψx, and its consequent ✱12·1; the proof uses ✱10·11
-and ✱10·23 at predicative functions of two individuals, which every system in Lean has. So in either of Lean's
-p. 55 systems with comprehension, given an individual, if every instance of ✱12·11 for functions of individuals is
-a theorem, so is every instance of ✱12·1 (`red1_of_red2_compr`), and with it ✱13·101.
+PM/IdentLowest.lean). Its antecedent is ✱12·11 at φ(x, y) = ψx, and its consequent ✱12·1; the proof uses ✱10·11 and
+✱10·23 at predicative functions of two individuals, which every system in Lean has. So in either of Lean's p. 55
+systems with comprehension, given an individual, if every instance of ✱12·11 for functions of individuals is a
+theorem, so is every instance of ✱12·1 for them (`red1_of_red2_compr`), and with it ✱13·101.
 
 Without the principle, or without the rules, ✱12·1 can fail to follow: results 5 and 2. The second file has the
 principle and not the rules, nor a rule of beta for an abstraction over a function of two individuals. The
 derivation is in Lean only.
 
 PM calls ✱12·1 essential to its theory of a defined identity (p. 175). The derivation here assumes that f!(x, z), z
-fixed, has a predicative function of x equivalent to it, and uses quantifier rules at predicative
-functions of two individuals. Where both are granted ✱13·101 follows from ✱12·11, so results 2, 3 and 5 do not say
-that PM needs ✱12·1 where it has ✱12·11.
+fixed, has a predicative function of x equivalent to it, and uses quantifier rules at predicative functions of two
+individuals. Where both are granted and an individual is given, ✱13·101 for functions of individuals follows from
+✱12·11, so results 2, 3 and 5 do not say that PM needs ✱12·1 where it has ✱12·11.
 
 ### ✱13·101 in place of ✱12·1, with comprehension
 
@@ -322,6 +343,25 @@ changes.
 
 </details>
 
+### ✱13·101 and ✱12·1 under PM's alternative axiom
+
+The Introduction says that the axiom of reducibility is equivalent to another assumption, which it calls "the above
+alternative axiom" (p. 62): "any combination or disjunction of predicates is equivalent to a single predicate"
+(p. 61), a predicate being a predicative function. In every system of Lean that has it, with comprehension or
+without, ✱12·1 for a function χ is provably equivalent to the universal closure of ✱13·101 for χ,
+(x)(y) : x = y . ⊃ . χx ⊃ χy (`comb_red1_iff_ident`, PM/Reducibility/Combination.lean;
+[PM_CLAIMS.md](PM_CLAIMS.md#details-on-b12-b13-and-b14), B13).
+
+This agrees with the results above on ✱13·101 in place of ✱12·1, because the alternative axiom is not among the
+assumptions left when ✱12·1 is taken out, and it is false in both structures used for them. In the finite one the
+two predicates are each true of one individual: each individual has some one of them, and no predicate is true of
+both individuals. In the infinite one the numbers that have some one of the predicates true of a single even number
+are the even numbers, and no predicate is true of just those.
+
+For the functions of `ident_iff_ofPred`, built from predicative functions of individuals, ✱13·101 holds by
+comprehension in either of Lean's p. 55 systems. So if the alternative axiom is added there, ✱12·1 holds for them.
+`red1_of_generated`, in the same file as the equivalence, gives this directly.
+
 <details>
 <summary>The countermodels in Lean</summary>
 
@@ -332,6 +372,11 @@ They are about `PM.QThm`, and about functions of a stated order.
   family. Its structure, `ordStruct`, also has the two constants as its predicative functions of individuals.
 - `not_qthm_12_1_nonpred_without_red` (PM/Models/Cohen.lean): in a system without ✱12·1 and ✱12·11, with
   comprehension or without it, ✱12·1 is not a theorem for such a function, again as a uniform schema.
+- `not_comb_12_1` and `not_comb1_12_11` (PM/Reducibility/Combination.lean): without comprehension, ✱12·1 is not a
+  theorem for such a function when PM's alternative axiom and its analogue for two variables take the place of ✱12·1
+  and ✱12·11, and ✱12·11 is not a theorem when the alternative as PM states it, for one variable, does, both as
+  uniform schemas. The first uses `ordStruct`. The structure of the second has every function of one individual and
+  only the two constant ones of two, as the fourth row of the table has.
 - `ident_imp_predicative_dec` (PM/Exotic.lean) goes the other way, at particular families: with comprehension,
   ✱13·101 is a theorem at each variable family whose individuals have decidable equality, by a term that matches
   no finite formula of PM. That is a fact about the Lean encoding, not about PM. Lean's comprehension takes a
