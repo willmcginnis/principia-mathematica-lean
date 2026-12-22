@@ -11,8 +11,8 @@ Every table between the markers below, the paragraph on the checks' unit, and th
 do not edit them by hand. `scripts/progress.py` ([scripts/README.md](../scripts/README.md)) reads the Lean
 files, the ledgers and the item lists in `data/` at a git commit, and writes the tables and
 [data/progress.json](../data/progress.json); `scripts/render.py` draws the charts from that file and from
-[data/roadmap.json](../data/roadmap.json). In the charts, green is an assertion proved along PM's lines,
-aqua one proved, with no ledger record of following PM's lines (✱9 and ✱10, counted here by ✱10's method,
+[data/roadmap.json](../data/roadmap.json). In the charts, green is an assertion proved along PM's lines, in
+the sense defined under [Units](#units), aqua one proved, with no ledger record of following PM's lines (✱9 and ✱10, counted here by ✱10's method,
 which keeps no per-proposition ledger; ✱9 by its own method is reported in
 [STAR9_READINGS.md](STAR9_READINGS.md)), blue one stated but not proved, and gray one not stated. These
 colours are those of Vol I's assertions; Vol II, whose assertion total is unknown, is given as the count of
@@ -64,9 +64,9 @@ Not yet done:
 
 - ✱14·3 as printed: it needs a type of propositions, so it is proved as a schema,
   one theorem per instance;
-- apparent classes of classes and their identity, needed from ✱40 on
+- most of ✱20–✱25 for classes of classes, needed from ✱40 on; what ✱37 and ✱38 use of it is proved
   ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md));
-- ✱30 onward; functions of three or more arguments; the 1925 second edition.
+- ✱40 onward; functions of three or more arguments; the 1925 second edition.
 
 ## Units
 
@@ -79,8 +79,10 @@ Different files count different things. These are the units, and how they relate
   - **Stated**: a theorem is named for its PM number (`t<c>_<d>` for ✱2–✱5, `q<c>_<d>` from ✱9 on).
   - **Proved**: stated, in a file with no `sorry`, `axiom` or `native_decide`, and not merely a primitive
     rule restated.
-  - **Followed PM's lines**: proved, with a ledger row saying the proof follows PM's (`pm-lines` or
-    `pm-lines+extra`; in `replay_ledger.json`, `FAITHFUL` or `REPAIRED`). See [FIDELITY.md](FIDELITY.md).
+  - **Followed PM's lines**: proved, with a ledger row that compares the proof with PM's (`pm-lines` or
+    `pm-lines+extra`; in `replay_ledger.json`, `FAITHFUL` or `REPAIRED`). The count is of these rows. It includes the
+    proofs whose row says that they go another way, such as ✱35·94, ✱35·941 and ✱35·942, which are not proved by
+    their hint. See [FIDELITY.md](FIDELITY.md).
 - **Primitive-rule restatement.** A numbered assertion of PM that is a primitive rule of the embedding, so
   its "proof" is the rule itself. There are four: ✱9·2, ✱9·25, ✱10·1 and ✱10·12. They count as stated, not
   as proved. PM's own primitive propositions (✱1·1–✱1·72 and ✱3·03; ✱9·1–✱9·15 but for
@@ -201,7 +203,7 @@ milestones in PM's text above: each is reached by several tasks of the roadmap.
 <!-- generated:milestones-table:start -->
 | Milestone | State | Tasks that reach it | done | in progress | not started |
 |---|---|---|---|---|---|
-| Vol I checked | in progress | 23 | 8 | 10 | 5 |
+| Vol I checked | in progress | 23 | 9 | 10 | 4 |
 | Vol II checked | not started | 4 | 0 | 0 | 4 |
 | Vol III checked | not started | 3 | 0 | 0 | 3 |
 | First edition audited | in progress | 9 | 0 | 4 | 5 |

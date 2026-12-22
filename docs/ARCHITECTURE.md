@@ -324,6 +324,154 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
     `qrelAllAtExt`; ✱25·37's [✱13·191] is its form for two variables, ✱13·21, and ✱25·63's is ✱21·53 for
     the expression R ∼∈ κ (`qrel21_53`).
   - ✱25·1 (Λ̇ ≠ V̇) and ✱25·52 (∃̇!V̇) take real variables x, y, as ✱23·351 does.
+- `PM/Star30.lean`: descriptive functions. ✱30·01, R'y = (ιx)(xRy), is a macro: R'y is written by the
+  condition xRy of its description, so it stands wherever (ιx)(xRy) does, "in indications of scope as well
+  as elsewhere" (p. 246). `desc (R ʻ y) f` is [R'y] . f(R'y) and `exists1 (R ʻ y)` is E!R'y (✱14·01, ✱14·02;
+  `R ʻ y` is notation scoped to `PM`).
+  - ✱30·02, R'S'y = R'(S'y), is `R ʻ S ʻ y`: the condition xR(S'y), with S'y in its smallest scope, as p. 248
+    says it is to be interpreted.
+  - All 31 numbered propositions ✱30·1–✱30·52 are proved; twelve of them, as formalized, are ✱14's as they
+    stand, at the condition xRy (✱30·17 at xRy and xSz, ✱30·34 at xRy and xSy).
+  - ✱30·22 (E!R'y . ≡ . R'y = (ιx)(xRy)) is stated with two descriptions, the first with the larger scope
+    (p. 182). Its proof uses reducibility to pass from ✱14·28's single elimination to two (`qdescSelf`). The
+    single-elimination reading follows PM's demonstration of ✱14·28 and is proved in every system
+    (`check_star30_22_one_description`).
+- `PM/Star31.lean`: converses of relations. P̆ (✱31·02) is a relation, a macro with PM's sign as notation.
+  Cnv (✱31·01) is a relation of relations, written with ✱21·08 and ✱21·081 as PM/Star21.lean has them; the
+  definitions the file adds are ✱31·01, ✱31·02, and ✱30·01 and ✱30·02 for a relation of relations, all macros,
+  and no rule is added ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md)).
+  - Cnv'P is ✱30·01 one level up, a description of a relation (✱21·072): `descRel (Cnv ʻ P) f` is
+    [Cnv'P] . f(Cnv'P), and `exists1Rel (Cnv ʻ P)` is E!Cnv'P.
+  - All 25 numbered propositions ✱31·1–✱31·52 are proved. ✱31·1 uses ✱21·3 for relations of relations
+    (`qrelRel21_3`); ✱31·12, ✱31·13 and ✱31·132 use ✱30·31, ✱14·21 and ✱30·4 for descriptions of relations.
+  - In ✱31·14, ✱31·15 and ✱31·16 each description has the identity as its scope (p. 246); the reading with
+    ✱23·02–✱23·04 eliminated first is proved too, as check theorems.
+  - ✱31·51 and ✱31·52 take `RelExt S F`, a premise PM does not print, as ✱23·94 does: replacing a relation's
+    determining function by a formally equivalent one preserves f of the relation. PM treats this as automatic
+    (✱21·11, p. 213). Lean's `relExpr_ext` proves it for every context built by `RelExpr`; an arbitrary Lean
+    function F must supply the premise separately. Without it neither is a theorem for every F
+    (`not_qthm_star31_51_without_ext`, `not_qthm_star31_52_without_ext`).
+    [FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) lists the propositions with such a premise.
+- `PM/MixedRelations.lean`: relations whose arguments are of mixed kinds (a class and an individual, a class and
+  a relation, an individual and a relation, two classes, and a relation of a class to an individual beside
+  a relation), which ✱32, ✱33 and ✱37 define. PM prints ✱21·08 and ✱21·081 for two relations; the file reads
+  them at the other arguments, as macros, and adds no rule ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md)).
+  - ✱21·3 for each of the five (`qrelCI21_3` and so on), for a defining expression extensional in each of its
+    class and relation arguments, and for the fifth (`qrelAR21_3`) also at a real A that is extensional in its
+    class, comes from one lemma, `qmixed21_3`.
+  - ✱30·3, ✱30·4 (for an extensional condition) and ✱20·57 (for an extensional context) for a description of a
+    class (`qcls30_3`, `qcls30_4`, `qcls20_57`).
+  - `namespace Sym`: analogues of ✱21·11, ✱21·13, ✱21·14, ✱21·15, ✱21·18, ✱21·2, ✱21·21, ✱21·54 and ✱21·57, and
+    of ✱13·183, ✱14·21, ✱30·3 and ✱30·4, for any symbol eliminated as ✱21·08 eliminates one, under the premises
+    stated there; used for relations of a class to an individual, and for two further kinds in ✱33. An equivalence
+    proved for a predicative such symbol passes to a real one, with no premise about the latter, where both members
+    are extensional and each gives that the symbol is formally equivalent to a predicative one (`Sym.iff_of_apparent`).
+- `PM/Star32.lean`: referents and relata. R⃗ and R⃖ (✱32·01, ✱32·02) are relations of a class to a term, and sg and gs
+  (✱32·03, ✱32·04) relations of such a relation to a relation; the notations are PM's signs.
+  - R⃗'y is ✱30·01 for R⃗, a description of a class (✱20·072): `descCls (R⃗ ʻ y) f` is [R⃗'y] . f(R⃗'y).
+  - All 38 numbered propositions ✱32·1–✱32·42 are proved.
+  - In ✱32·2, ✱32·201, ✱32·25 and ✱32·251 A is real, a relation of a class to a term. In Lean it is any function of a
+    class's determining function and a term: the defining formula `A α y` may differ for formally equivalent determining
+    functions of α, though αAy (`relCIHolds α A y`) does not, by ✱20·01 and ✱20·11. Nothing is supposed of A. PM's hints
+    are followed for a predicative A, and the proof passes from there to a real A, because each member of the four gives
+    that A is formally equivalent to a predicative one (`Sym.iff_of_apparent`).
+  - In {sg'(R ∩̇ S)}'y, and in the others of ✱32·3 to ✱32·35, the inner description, here sg'(R ∩̇ S), has the
+    smallest scope. This is a reading: p. 248 gives that rule for R'(S'y), where the inner description is the
+    argument. The other reading is proved equivalent, as check theorems.
+- `PM/Star33.lean`: domains, converse domains and fields. D, ᗡ and C (✱33·01–✱33·03) are relations of a class to a
+  relation, F (✱33·04) of a term to a relation; PM's D, C and F are written 𝐃, 𝐂 and 𝐅.
+  - All 69 numbered propositions ✱33·1–✱33·62 are proved. Those about C'R and xFR are about a relation whose
+    two terms have one type, as in PM (p. 260).
+  - F⃗ in ✱33·5 is ✱32·01 for F, a relation of a term to a relation. D⃖ in ✱33·6, ᗡ⃖ in ✱33·61 and C⃖ in ✱33·62 are
+    ✱32·02 for D, ᗡ and C, relations of a class to a relation; D⃖'α, ᗡ⃖'α and C⃖'α are each a description of a
+    class of relations.
+- `PM/Star34.lean`: the relative product. R | S (✱34·01), R² and R³ (✱34·02, ✱34·03) and P | Q | R (✱34·22) are macros whose
+  value is a relation, with `R ❘ S`, `R²` and `R³` as notation.
+  - All 53 numbered propositions ✱34·1–✱34·85 are proved.
+  - In ✱34·202, ✱34·203 and ✱34·63 each Cnv' has the identity as its scope, as in ✱31·14; the reading in which ✱34·01 is
+    eliminated before the descriptions inside the relative product is proved too, as check theorems.
+  - ✱34·12 is stated with S⃗'z, where the print has S⃗'x ([FIDELITY.md](FIDELITY.md)).
+- `PM/Star35.lean`: relations with limited domains and converse domains. α ↿ R, R ↾ β, α ↿ R ↾ β (✱35·01, ✱35·02, ✱35·03) and
+  α ↑ β (✱35·04, written `α ⇡ β`) are macros whose value is a relation. ✱35·05, ✱35·24, ✱35·25 and ✱35·27 are about brackets:
+  the precedences of the signs make Lean read the unbracketed forms of the last three as PM defines them, and ✱35·05
+  is a macro with a scope, since R'x in R'x ↑ β is a description of a class.
+  - All 97 numbered propositions ✱35·1–✱35·942 are proved; ✱35·89 has α ↑ γ where the print has β ↑ γ, by the authors'
+    published correction ([FIDELITY.md](FIDELITY.md)).
+  - In ✱35·671 and ✱35·672 a description stands inside the argument of another: in ✱35·671 D'S has the scope γD(R ↾ D'S), in
+    ✱35·672 ᗡ'R has the scope γᗡ(ᗡ'R ↿ S). Both are proved with the whole identity as the scope of the inner description too,
+    as check theorems.
+  - ✱35·7 is proved for R between terms, with a description of a term (`desc`), and so is ✱35·71. PM illustrates the use of
+    ✱35·7 with D, ᗡ and C (p. 280). Their descriptions D'R, ᗡ'R and C'R are of classes (`descCls`), and would need a separate
+    analogue, which is not proved here.
+  - ✱35·93, ✱35·931 and ✱35·932 have a premise that PM does not print, `hφ`: φ, a function of a class, is extensional, that
+    is, replacing the determining function of α by a formally equivalent one preserves φα. PM treats this as automatic
+    (✱20·11, p. 200); `clsExpr_ext` proves it for every φ built by `ClsExpr`. Part (2) of ✱35·93's Dem. passes from φ at
+    D'(α ↑ α) to φ at α, one class that may be given by two predicative functions; without the premise the three are not
+    theorems for every Lean φ (`not_qthm_star35_93_without_ext` and the two after it).
+    [FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) lists the propositions with such a premise.
+  - ✱35·94, ✱35·941 and ✱35·942 are proved for every φ, without that premise, and not by PM's hint, "✱35·93 . Transp", which
+    gives them for an extensional φ. The proof by the hint is kept in check theorems.
+  - ✱35·93 to ✱35·942 quantify over relations whose terms have one type. C requires this in ✱35·932 and ✱35·942; the
+    other four follow the choice of α ↑ α in ✱35·93's Dem. A check theorem has ✱35·93 for two types, given a term of the
+    second.
+- `PM/Star36.lean`: relations with limited fields. P ⥏ α (✱36·01) is the macro α ↿ P ↾ α.
+  - All 23 numbered propositions ✱36·11–✱36·4 are proved. The hints of nine of them cite one proposition of ✱35 and
+    nothing else; in five of the nine that proposition, taken at α ↿ P ↾ α, is the statement as it stands.
+- `PM/Kinds.lean`: classes, relations and descriptions for arguments of any kind. PM proves a proposition for
+  relations between terms and uses it for relations between classes, or of a class to a term. A kind of argument is given
+  here by the symbols that predicative functions give and by f{X}, PM's definition of the symbol, and what ✱37 uses is
+  proved once for every kind that has the laws `Kind.IsKind` ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md)). A lemma
+  named after a number (`Kind.s37_6`) is the analogue of that proposition. No rule or primitive is added.
+- `PM/Star37.lean`: plural descriptive functions. R''β (✱37·01, `R ʻʻ β`), R_∈ (✱37·02, `R₍∈₎`), R'''κ (✱37·04, `R ʻʻʻ κ`)
+  and E!!R''β (✱37·05, `E‼ R ʻʻ β`) are macros. R̆_∈ (✱37·03) is the description Cnv'(R_∈), and (R_∈)² (✱37·371) the relative
+  product of R_∈ with itself. ✱37·01 has a macro for each of four kinds of R: a relation of a term or a class to a term or a
+  class.
+  - All 132 numbered propositions ✱37·1–✱37·82 are proved. For R⃗, R⃖ and R_∈ the proofs use the analogues of PM/Kinds.lean in
+    place of the propositions that PM cites.
+  - Six have a premise that PM does not print: in ✱37·706 and ✱37·707 that ψ, and in ✱37·71, ✱37·711, ✱37·712 and ✱37·713 that κ, a
+    function of a class, is extensional. PM treats this as automatic (✱20·11, p. 200); `clsExpr_ext` proves it for every
+    ψ or κ built by `ClsExpr`, so for the functions that PM's notation forms the six hold as printed. Without it they are
+    not theorems for every Lean function (`not_qthm_star37_706_without_ext` and the five like it).
+    [FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) lists the propositions with such a premise. In ✱37·706 and
+    ✱37·707 the class R⃗'y or R⃖'x may be given by two predicative functions, which a Lean ψ may tell apart. In the
+    other four a Lean κ may agree with no predicative function; then nothing is a member of κ, so that κ ⊂ R⃗''β holds,
+    while κ = R⃗''γ fails, since it asserts such a function. For an apparent κ the premise is ✱20·11, and check
+    theorems have that form of ✱37·71 and ✱37·712. In ✱37·12, ✱37·351 to ✱37·355, ✱37·5, ✱37·708 and ✱37·709 the
+    real relations, and ψ, may be any Lean functions of a class.
+  - ✱37·351 and ✱37·354 are stated for relations of a term to a class, so that R'α and R'S'α are descriptions of terms.
+    PM's hint to ✱37·352 uses ✱37·351 where they are descriptions of classes; for those the general forms are
+    `Kind.s37_35` and `Kind.s37_353`.
+  - In ✱37·77 and ✱37·771 ᗡ'R and D'R have the scope α ∈ R⃗''ᗡ'R, and in ✱37·772 and ✱37·773 the whole proposition; the other
+    scope is proved for ✱37·77 and ✱37·772 as check theorems.
+  - PM says that (R̆)_∈ and Cnv'(R_∈) "are not equal" (p. 293). That they are equal for every R is not a theorem, in any
+    system (`not_qthm_star37_03_cnv_eps`).
+- `PM/Star38.lean`: relations and classes derived from a double descriptive function. PM's x ♀ y stands for α ∩ β, R | S and
+  the like, "or any functional sign to be hereafter defined" (p. 311).
+  - The letters are of any kind. `Arg` is an inductive type of kinds: the terms of a type, the classes of things of a kind,
+    the relations of things of one kind to things of another. For each kind `Arg.el` gives f{X}, PM's definition of the symbol,
+    and it is the earlier macro where there is one (`check_star38_kinds`). Every kind has the laws of PM/Kinds.lean.
+  - ♀ is any Lean function `op` of two symbols whose value is a symbol, with the condition `Double`: PM's (x, y) . E!(x ♀ y), read
+    as (x, y) . E!(ιu)(u = x ♀ y), and that x ♀ y respects the identity of x and of y. PM does not print the second, and puts
+    equals for equals by ✱20·18 and ✱21·18. Where x and y are terms it follows by ✱13·12 (`Double.ofTerms`). Where x ♀ y is a
+    term, a class of terms or a relation between terms, the first holds for every Lean function and the second is the whole
+    condition, and it is needed: ✱38·101 is not a theorem for every Lean function that has the first alone
+    (`not_qthm_star38_101_tagged`). The condition is proved for ∩, ∪, ∩̇, ⊍, |, ↿, ↾, ⥏ and ↑ at classes of terms and
+    relations between terms, for a function of two classes of terms that `ClsExpr` builds in each argument
+    (`Double.ofClsExpr`), and for α ♀,, y.
+  - x♀ (✱38·01), ♀y (✱38·02) and α ♀,, y (✱38·03) are macros. All 13 numbered propositions ✱38·1–✱38·31 are proved, and check
+    theorems state ✱38·1 and ✱38·13 at ∩, and ✱38·1 (which is then ✱43·1), ✱38·3 and ✱38·11 at |.
+  - ✱38·1, ✱38·101, ✱38·11, ✱38·12, ✱38·22 and ✱38·23 have a premise that PM does not print: a real letter that is the argument of a
+    relation is given by some predicative function. For terms, classes of terms and relations between terms it is a
+    theorem; for a class of classes it holds when its defining function is extensional. PM treats this as automatic (✱20·11,
+    p. 200), and `clsExpr_ext` proves it for every class of classes of terms built by `ClsExpr`, so for these the six hold as
+    printed (`Arg.given_clsExpr`; `Arg.given_relExpr` for classes of relations). The propositions imply the premise, and
+    without it they are not theorems for every Lean function (`not_qthm_star38_1_without_given` and the five like it). In
+    ✱38·1 and ✱38·101 it is for the implication from right to left; the other holds without it (`check_star38_1_half`,
+    `check_star38_101_half`). [FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) lists the seventeen propositions of
+    ✱30–✱38 that have such a premise.
+  - x ♀ y as a description (ιv)Φ(v, x, y), the way ✱30 has R'y, is treated in check theorems (`check_star38_1_desc` and those
+    after it). PM's remarks that α∩ = ∩α, and that "we do not have" R| = |R (p. 311), are `check_star38_inter_comm` and
+    `not_qthm_star38_relProd_comm`.
 - `PM/Trap.lean`: two degenerate variable families at which every formula is a theorem
   ([SEMANTICS.md](SEMANTICS.md)), with ✱12·1, and at the one-element family also with comprehension alone
   (`trap_unit_compr`).
@@ -355,9 +503,9 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   `tagModel`, in which a function value has a tag beside its truth table, so that formally equivalent
   functions need not be identical. `ordStruct` is a structure without abstraction that sees orders (its
   predicative functions of individuals are the constants), a model of the systems without comprehension
-  and ✱12·1 (`qsound_base`). `consistent`, `consistent_all`, the eight counter-models and the
-  countervaluation of PM p. 10 are proved without axioms, here or in the files of the chapters they
-  concern.
+  and ✱12·1 (`qsound_base`). `consistent`, `consistent_all`, the eight counter-models, the seventeen of ✱31, ✱35, ✱37
+  and ✱38 (statements without their premise), those on ✱37·03, on R| = |R and on the condition on ♀ of ✱38, and the
+  countervaluation of PM p. 10 are proved without axioms, here or in the files of the chapters they concern.
 - `PM/Models/OwnVariables.lean`: in each of the four styles, a `QStruct` in which the system with
   comprehension and without ✱12·1 is sound at its own variables is a model of every system of that style
   (`qsound_of_predicativeSound`); `ordStruct` is not one (`not_predicativeSound_ordStruct`).

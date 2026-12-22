@@ -15,18 +15,18 @@ abstract: >-
   proofs aim to follow PM's Dem. lines where it prints them and its
   bracketed hint where it gives only a hint, with the exceptions stated.
   Fidelity ledgers record per proposition what else a proof uses, for ✱2–✱5,
-  for ✱9 by its own method and for the formalized chapters from ✱11 through
-  ✱25; ✱1 (primitive propositions and a definition) and ✱9–✱10 by ✱10's
-  method have none. It covers propositional logic,
+  for ✱9 by its own method and for each formalized chapter from ✱11 on; ✱1
+  (primitive propositions and a definition) and ✱9–✱10 by ✱10's method have
+  none. It covers propositional logic,
   apparent variables, ramified types with the axiom of reducibility,
-  identity, descriptions, and most of the general theory of classes and
-  relations (part of Volume I).
+  identity, descriptions, most of the general theory of classes and
+  relations, and the logic of relations of ✱30–✱38 (part of Volume I).
 authors:
   - family-names: McGinnis
     given-names: Will
 repository-code: "https://github.com/willmcginnis/principia-mathematica-lean"
 license: "MIT OR Apache-2.0"
-version: "7.0.0"
+version: "8.0.0"
 date-released: "2026-12-22"
 # version and date-released name the newest versioned release of CHANGELOG.md, the version of the record
 # (tests/test_record_version.py checks it); the export names are versioned apart (docs/VERSIONING.md).

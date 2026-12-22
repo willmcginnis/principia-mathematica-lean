@@ -10,6 +10,64 @@ when a claim is withdrawn, **minor** for new results (new figures, rows or pages
 changes no figure and no claim; a change to layout alone, with nothing withdrawn, is minor if it adds a page
 and a patch otherwise. The latest version and its date are also in [CITATION.cff](CITATION.cff).
 
+## 8.0.0 — 2026-12-22
+
+The logic of relations: ✱30–✱38 (Vol I, pp. 245–313), all 481 numbered propositions and the 34 definitions. With them
+1,225 of the 3,231 numbered assertions of Volume I are proved. No released Lean statement changes. One released claim is
+withdrawn, about what the proof ledgers show, so it is a major release.
+
+- **Claim withdrawn: that each proof counted as "along PM's lines" follows PM's.** Earlier releases said so in
+  docs/PROGRESS.md, its charts and docs/FIDELITY.md; in 7.0.0 the count was 694. What a ledger row records is a
+  comparison: which of the propositions that PM cites the proof uses, which others it uses, and why. ✱20·59, released
+  before, is not proved by its Dem.: the Dem. eliminates the class first, the proof here the description first. Nor are
+  ✱35·94, ✱35·941 and ✱35·942, new here, proved by their hints. In some others a step is made another way, as their rows say.
+  The column and the charts now say "proof compared with PM's". The labels, the released rows and the way of counting
+  are as they were. docs/FORMALIZATION_COMPARISON.md counts proofs recorded as following PM's, and so no longer counts
+  ✱20·59: 98 for ✱20–✱56, where it had 99.
+- **What is proved.** Descriptive functions R'y (✱30, 31 propositions), converses of relations (✱31, 25), referents and
+  relata (✱32, 38), domains, converse domains and fields (✱33, 69), the relative product R | S (✱34, 53), relations with
+  limited domains and converse domains (✱35, 97) and with limited fields (✱36, 23), plural descriptive functions R''β
+  (✱37, 132), and relations and classes derived from a double descriptive function (✱38, 13). The proofs use PM's
+  primitive propositions, the axiom of reducibility among them, and none of Lean's axioms. Each proposition has a ledger
+  row that compares its proof with PM's Dem. or hint, or with an earlier proof that the row names.
+- **23 of the 481 have a premise that PM does not print, or prints only in part** (docs/FIDELITY.md, "Conditions that PM
+  does not print"). This does not correct PM. A letter in a Lean statement may stand for functions that PM's notation
+  does not form, and the premises are there for those functions.
+  - Seventeen have one on a letter: ✱31·51, ✱31·52; ✱35·93, ✱35·931, ✱35·932; ✱37·706, ✱37·707, ✱37·71, ✱37·711, ✱37·712,
+    ✱37·713; ✱38·1, ✱38·101, ✱38·11, ✱38·12, ✱38·22, ✱38·23. For each a counter-model shows that without the premise the
+    statement does not hold for all Lean functions.
+  - Twelve, all of ✱38 but ✱38·2, have one on the sign ♀: PM's (x, y) . E!(x ♀ y), and that x ♀ y respects the identity of
+    x and of y, which PM does not print. Six of the twelve are among the seventeen.
+  - The page names the functions and signs for which the premises are proved.
+- **Two statements have another letter than the print.** ✱34·12 has S⃗'z where the print has S⃗'x, and ✱35·89 has α ↑ γ for
+  β ↑ γ, which is the authors' own published correction. Λ and V are read as Λ̇ and V̇ where a relation is meant
+  (✱33·28, ✱33·29, ✱33·32, ✱34·301, ✱34·32), and ✱35·832, printed without the sign ⊢, is taken as an assertion.
+- **Classes and relations of every type.** ✱37 and ✱38 need classes of classes, relations between classes, and so on.
+  PM/Kinds.lean proves the propositions they use once, for every kind of argument that has a few laws, and PM/Star38.lean
+  lists the kinds and proves that each has these laws. PM says of its own propositions on classes that they
+  extend to classes of classes "by merely repeating the proofs" (p. 199). No rule or primitive is added.
+- **What the proofs found in the text.** docs/FIDELITY.md has notes on each chapter: where the Gutenberg transcription
+  differs from the 1910 print, and slips of the print itself, such as a number cited that is not the step taken. What is
+  not in the authors' own errata lists awaits a human check.
+- **The kernel census** (docs/KERNEL_CENSUS.md). Its list of accepted features changed on purpose. The new type of
+  argument kinds adds two features to the derivation files, and both were already present in the foundations. Among the
+  declarations on which the derivations depend, three more use universe level 2. No new kernel feature and no axiom
+  occurs in them.
+- **The plan.** docs/ROADMAP.md had classes of classes needed from ✱40 on; ✱37 already needs them, and what it needs is
+  built. Most of ✱20–✱25 for classes of classes is still to do.
+- **Not done.** ✱30–✱38 have no export names yet; docs/NAMING.md says what the card of a statement that differs from
+  the print will carry. ✱35·7 is proved for descriptions of terms, and not for those of classes (D'R, ᗡ'R and C'R) with
+  which PM illustrates it.
+
+<details><summary>Figures measured again: build, axioms, ledger rows, mutation</summary>
+
+docs/VERIFICATION.md, docs/TYPES_DESIGN.md and docs/KERNEL_CENSUS.md: 88 build jobs; 3390 names in AxiomCheck.lean, 3383
+of them with no axioms, and the same 7 others; 5846 declarations and 48 private ones in AllAxioms.lean, of which the same
+40 use an axiom; 1251 PM propositions in RedCheck.lean, 877 of which use reducibility; 993 ledger rows checked; 415 check
+theorems. The statement mutation of ✱30–✱38, run alone, has 481 statements and 2,672 mutants, and no proof accepts one.
+
+</details>
+
 ## 7.0.0 — 2026-12-22
 
 ✱9–✱13·101 in Metamath, with the axiom of reducibility and without it, and what ✱13·101 has without it. No released

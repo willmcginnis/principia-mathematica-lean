@@ -204,7 +204,7 @@ Later numbers write their classes of classes as defining expressions and use `α
 - ✱40·01, ✱40·02: p'κ = x̂(α ∈ κ . ⊃_α . x ∈ α) and s'κ = x̂{(∃α) . α ∈ κ . x ∈ α} are classes of
   individuals whose defining functions contain `α ∈ κ`, κ real; ✱40·1 and ✱40·11 are ✱20·3 itself.
 - ✱52·01: 1 = α̂{(∃x) . α = ι'x}. PM/Star20.lean has a check that states it, with ι'x written ŷ(y = x)
-  (✱51·11; ✱30's descriptive functions are not built), and gets ✱52·1 `α ∈ 1 . ≡ . (∃x) . α = ι'x`
+  (✱51·11), and gets ✱52·1 `α ∈ 1 . ≡ . (∃x) . α = ι'x`
   [✱20·3 . (✱52·01)] from `qcls20_3`.
 - ✱24·63: Λ ∼∈ κ . ≡ : α ∈ κ . ⊃_α . ∃!α, κ a class of classes written by its defining expression
   (PM/Star24.lean). Its "[✱13·191]" is the class analogue ✱20·53 for the extensional expression α ∼∈ κ
@@ -212,19 +212,72 @@ Later numbers write their classes of classes as defining expressions and use `α
 - ✱25·63: Λ̇ ∼∈ κ . ≡ : R ∈ κ . ⊃_R . ∃̇!R, κ a class of relations written by its defining expression
   (PM/Star25.lean). PM prints no proof of it (p. 241); the step for which ✱24·63's Dem. cites ✱13·191 is
   here ✱21·53 for the extensional expression R ∼∈ κ (`qrel21_53`, with `RelExpr.relClsMem`).
+- ✱31·01: Cnv = Q̂P̂{xQy . ≡_{x,y} . yPx}, a relation of relations (✱21·08), is the defining expression
+  `fun Q P => xQy ≡_{x,y} yPx` (`QF.Cnv`, PM/Star31.lean), and Q Cnv P is `relRelHolds Q Cnv P`. Its "✱21·3" is
+  `qrelRel21_3`, ✱21·3 for relations of relations: P{R̂Ŝψ(R, S)}Q . ≡ . ψ(P, Q) for ψ(R, S) extensional in R and
+  in S, by the lines of `qrelCls20_3` with ✱21·703 for ✱21·7. Cnv'P is a description
+  of a relation (✱21·072); in an extensional expression P̆ can be put for it (`qcnvAt`), by ✱31·12 and ✱21·57
+  proved for such expressions (`qrel21_57`).
 - ✱54·02: 2 = α̂{(∃x, y) . x ≠ y . α = ι'x ∪ ι'y}, the same way, with ✱22's ∪ (`clsUnion`, PM/Star22.lean).
 - ✱60·01: Cl = κ̂α̂{κ = β̂(β ⊂ α)}, a relation of a class of classes to a class. β̂(β ⊂ α) is a defining
   expression as above; κ = β̂(β ⊂ α) needs identity of classes of classes (below), and κ̂ a relation
   whose referent is a class of classes.
 
-Not built yet, and needed by those numbers:
+Relations with arguments of mixed kinds (PM/MixedRelations.lean). ✱32, ✱33 and ✱37 define relations between a
+class and an individual (✱32·01, R⃗), a class and a relation (✱33·01, D), an individual and a relation (✱33·04,
+F), two classes (✱37·02, R_∈), and a relation of a class to an individual beside a relation (✱32·03, sg). In ✱20
+and ✱21 PM prints ✱21·08 and ✱21·081 for two relations and no form for these arguments; the repository reads
+them as ✱21·08 and ✱21·081 with those arguments, a class eliminated by ✱20·01, a relation by ✱21·01, a relation
+of a class to an individual by ✱21·08 read at those arguments, the argument written first with the larger
+scope. Each is three macros (φ!(α, y), f{α̂ŷψ(α, y)} and α{…}y: `relCIApp`, `relCI`, `relCIHolds`, and the same
+with the letters CR, IR, CC and AR), with no rule or primitive added.
 
-- **Apparent classes of classes**, (κ) . fκ and (∃κ) . fκ: ✱20·07, ✱20·071 read one type up,
+- Their ✱21·3 (`qrelCI21_3`, `qrelCR21_3`, `qrelIR21_3`, `qrelCC21_3`, `qrelAR21_3`) is proved for a defining
+  expression ψ extensional in each of its class and relation arguments, and for AR at a real A extensional in
+  its class. The lines are the same in every case, so they are proved once (`qmixed21_3`), with the
+  elimination of the arguments as a parameter. The analogue of ✱12·11 is ✱20·701, ✱21·705, a
+  version of ✱21·702 with g!(x, R), proved from ✱12·11 with ✱11·2 before and after the elimination of the relation
+  (`qrelIRRed`; the printed ✱21·702 has g!(R, x)), ✱20·703, and for AR ✱20·703's proof.
+- A relation of a class to an individual is also a term of an identity (R⃗ = S⃗, ✱32·14) and of a description
+  (sg'R, ✱32·21). The identity and the description are ✱13·01 and ✱21·072 at its type, and their propositions
+  (✱21·15, ✱21·18, ✱21·2, ✱21·21, ✱21·57, ✱30·3, ✱30·4) are proved in `namespace Sym` for any symbol eliminated
+  as ✱21·08 eliminates one: from the kind of symbol the proofs take that the formal equivalence of the
+  defining expressions is reflexive, symmetrical and transitive, and the analogue of ✱12·11 (of ✱12·1 for a
+  symbol with one argument, as a class of relations is); ✱21·18 and ✱21·57 are for an extensional context, and
+  ✱30·4 for an extensional condition. ✱21·43 is proved apart from it, for two relations extensional in the class
+  (`qrelCI21_43`). ✱32·2 and ✱32·25 are about a real A and suppose nothing of it: they are proved for a predicative A, and
+  each member of them gives that A is formally equivalent to one (`Sym.iff_of_apparent`).
+- ✱30·3, ✱30·4 (for an extensional condition) and ✱20·57 (for an extensional context) for a description of a
+  class: `qcls30_3`, `qcls30_4`, `qcls20_57`.
+- ✱33·5 and ✱33·6 take one more instance each of the same definitions (PM/Star33.lean): the identity of
+  relations of a class to a relation (C = F⃗, `relCREq`), and a relation of a class of relations to a class (D⃖,
+  `relKC`), with the identity of classes of relations and the description of one (`relClsEq`, `descRelCls`), which are
+  `Sym`'s at `relClsApp`.
+
+What ✱37 adds (PM/Kinds.lean, PM/Star37.lean):
+
+- **Apparent classes of classes**, (κ) . fκ (✱37·351): ✱20·07 read one type up, `clsClsAll`,
   (κ) . fκ . = . (φ) . f{α̂(φ!α)}, with `fun α => clsApp φ α` as the defining expression of α̂(φ!α).
-- **Identity of classes of classes**, ✱13·01 at type `pred1 (pred1 a)` with ✱20·08 twice, and the
-  analogues of ✱20·1–✱20·43 for classes of classes (✱20·15, ✱20·31, …), each by repeating the proof
-  as p. 206 says.
-- Classes of classes of classes would need ✱20·08 one type further up.
+- **Identity of classes of classes**, `clsClsEq`: ✱13·01 at type `pred1 (pred1 a)` with ✱20·08 twice. κ ⊂ λ, ∃!κ, V and Λ
+  one type up are `clsClsSubset`, `clsClsNonempty`, `clsClsUniv` and `clsClsEmpty`, and `descClsCls` is a description of a class
+  of classes.
+- Relations of a term to a class (`relIC`), the sixth pair of arguments beside the five of PM/MixedRelations.lean.
+- PM proves ✱37·6 to ✱37·68 for relations between terms, and uses them for R⃗, R⃖ and R_∈. PM/Kinds.lean proves
+  their analogues once for all kinds of argument that satisfy a few laws: a symbol X is given by f{X}, the
+  expression that PM's definition of the symbol gives, and the laws are that f{X} is (∃φ) . X = φ! . fφ, and that = is
+  reflexive for φ!, symmetrical and transitive (`Kind.IsKind`). Terms, classes, classes of classes and relations between
+  terms, classes, or one of each have them. The laws give the analogues of ✱20·2, ✱20·18, ✱20·21, ✱20·22 and ✱20·25, and of
+  propositions of ✱14 and ✱30 on descriptions; for classes and for relations over such arguments the file adds those
+  of ✱20·3, ✱20·13, ✱20·14 and ✱20·7, and of ✱21·3, ✱21·13, ✱21·14 and ✱21·43.
+
+What ✱38 adds (PM/Star38.lean): the kinds of argument as an inductive type `Arg`, with the terms of a type, the classes of
+things of any kind and the relations of things of any two kinds. f{X} is given for each by recursion (`Arg.el`): ✱20·01 and
+✱21·01 at terms, and ✱20·08 and ✱21·08 with the members or terms eliminated by their own definitions at anything else. For
+the kinds that the earlier files have, these are their macros, by definition (`check_star38_kinds`). The laws of `Kind.IsKind`
+are proved for every kind (`Arg.isKind`), so the analogues of PM/Kinds.lean hold for classes of classes of classes, relations
+between classes of relations and so on, under the premises their statements name. (∃κ) . fκ is `symEx`.
+
+Not built yet: the analogues of the rest of ✱20–✱25 for classes of classes, each by repeating the proof as p. 206 says.
 
 ## Size
 

@@ -4,14 +4,18 @@ This project formalizes Whitehead and Russell's *Principia Mathematica* (PM; fir
 a proof assistant. PM's formulas and rules of proof are represented inside Lean, which checks every
 derivation made with them. This is called a deep embedding.
 
-The proofs reach ✱25; Volume I runs to ✱97. A few numbered assertions up to ✱25 are not proved, because they
-are rules of the embedding or built into its syntax, and ✱14·3 is proved as a schema. ✱9 is proved by its
-own method, apart from the later chapters, which are built on ✱10's. As formalized here, the two methods prove
-the same theorems, each translated into the terms of the other, given a variable of every type: at least one for
-individuals, and at least one for each type of functions. This has to be assumed, since the variables of each type
-form a type of Lean's, which may be empty. Where the variables are the values of a model, it requires in particular
-that there be an individual, and PM says that "our assumptions contain the assumption that there is something" (p. 20).
-[Progress](docs/PROGRESS.md) gives the counts by chapter and the exceptions.
+The proofs reach ✱38; Volume I runs to ✱97. A few numbered assertions up to ✱21 are not proved, because they are
+rules of the embedding or built into its syntax, and ✱14·3 is proved as a schema. Seventeen of the 481 propositions
+of ✱30–✱38 are stated with a condition that PM does not print. This does not correct PM: a letter in a Lean
+statement may also stand for functions that PM's notation does not form, and there the condition is needed. For the
+functions that it does form, [Conditions that PM does not print](docs/FIDELITY.md#conditions-that-pm-does-not-print)
+says how far the condition is proved. ✱9 is proved by its own method, apart from the later chapters, which are built
+on ✱10's. As formalized here, the two methods prove the same theorems, each translated into the terms of the other,
+given a variable of every type: at least one for individuals, and at least one for each type of functions. This has
+to be assumed, since the variables of each type form a type of Lean's, which may be empty. Where the variables are
+the values of a model, it requires in particular that there be an individual, and PM says that "our assumptions
+contain the assumption that there is something" (p. 20). [Progress](docs/PROGRESS.md) gives the counts by chapter
+and the exceptions.
 
 <!-- generated:readme-companions:start -->
 Companion repositories: [**Principia Mathematica text audit**](https://github.com/willmcginnis/principia-mathematica-text-audit), which checks the digital texts of PM against scans of the printed books; and [**Proof checking across foundations**](https://github.com/willmcginnis/proof-checking-across-foundations), the progress record of a companion project that is building a small checker for the fragment of Lean these derivations use, with the aim of proving it sound; its README says what exists so far.
@@ -84,8 +88,8 @@ The proofs aim to follow PM's own: one Lean line per line of PM's *Dem.*, or, wh
 only a bracketed hint, a proof built from the hint; the exceptions are named in the docstrings
 and ledgers (by ✱9's method, ✱9·3's Lean proof takes its line (4) from line (2), with no step for
 line (3)). Ledgers record, for each proposition proved in ✱2–✱5, in ✱9 by its own method (with the four
-✱10 results it proves) and in the formalized chapters from ✱11 through ✱25 (✱11–✱14, ✱20–✱25), anything
-a proof needs that PM does not cite. ✱1, whose numbered items are primitive propositions and a
+✱10 results it proves) and in each formalized chapter from ✱11 on, anything a proof needs that PM does
+not cite. ✱1, whose numbered items are primitive propositions and a
 definition, has no ledger rows; ✱9–✱10 by ✱10's method have no ledger, and their docstrings name the
 steps PM leaves tacit ([docs/FIDELITY.md](docs/FIDELITY.md)). Where a registered repair adds a rule
 (✱8·13 in the working reading of ✱9, Switch in reading L; [docs/REPAIRS.md](docs/REPAIRS.md)), the
@@ -137,7 +141,7 @@ only at a major milestone ([docs/MAINTAINING.md](docs/MAINTAINING.md)).
 - Every PM theorem, and the ✱1–✱5 completeness theorem, reports
   "does not depend on any axioms" under `#print axioms`.
 - An exhaustive check finds 40 declarations that use Lean's standard axioms
-  (release 7.0.0).
+  (release 8.0.0).
   None is a PM derivation: they are 29 compiler-generated lemmas (14 of them
   for the syntax of ✱9's method), an instance for printing formulas with its
   function, three propositional metatheorems, the check theorem that pins one
@@ -217,7 +221,7 @@ The expected output of each check is in [docs/VERIFICATION.md](docs/VERIFICATION
 | `PM/Basic.lean`, `PM/Replay*.lean` | ✱1–✱5 |
 | `PM/Quant.lean`, `PM/Star10.lean`, `PM/Star11.lean` | ✱9–✱11 |
 | `PM/Found9/` | ✱9 by its own method, and its agreement with ✱10 |
-| `PM/Star12.lean` … `PM/Star25.lean`, `PM/Rules/`, `PM/Pred/` | ✱12–✱25, rules, styles of predicativity |
+| `PM/Star12.lean` and the later `PM/Star*.lean`, `PM/MixedRelations.lean`, `PM/Kinds.lean`, `PM/Rules/`, `PM/Pred/` | ✱12 on, relations with arguments of mixed kinds and propositions for arguments of any kind, rules, styles of predicativity |
 | `PM/Reducibility/` | three claims of PM about the axiom of reducibility (Introduction, pp. 60–62) |
 | `PM/Models/` | the models: soundness, consistency, counter-models |
 | `*.lean` at the root, `Checks/` | the checks |
@@ -236,7 +240,7 @@ Each ledgered proof is labelled `pm-lines` (only PM's citations and the steps
 PM leaves tacit) or `pm-lines+extra` (at least one more proposition, listed
 with the reason). Of the 188 ✱2–✱5 proofs, 140 are `pm-lines` (or `FAITHFUL`) and 48 are `pm-lines+extra`
 (or `REPAIRED`); PM gives a proof to follow for every one. Structural steps PM leaves unstated ("glue")
-can be counted either way, so three counts are given for ✱11, ✱13, ✱14 and ✱20–✱25.
+can be counted either way, so three counts are given for ✱11 and for each formalized chapter from ✱13 on.
 See [docs/FIDELITY.md](docs/FIDELITY.md).
 
 Following PM line by line also found things in the text, among them a
@@ -249,8 +253,8 @@ Other formalizations of PM, measured on the same scale:
 ## Credits
 
 - **Project Gutenberg**, whose eBook #78050 (Vol I) gives the page references
-  and is the source of the statements from ✱12 on. (Those of ✱1–✱11, ✱24 and
-  ✱25 were also read against scans of the 1910 print, as were some single
+  and is the source of the statements from ✱12 on. (Those of ✱1–✱11, ✱24,
+  ✱25 and ✱30–✱38 were also read against scans of the 1910 print, as were some single
   places elsewhere: [docs/FIDELITY.md](docs/FIDELITY.md).) Its volunteers, and the **Distributed Proofreaders**
   volunteers who transcribed the volumes, made a very hard text usable.
 - The [text audit](https://github.com/willmcginnis/principia-mathematica-text-audit)

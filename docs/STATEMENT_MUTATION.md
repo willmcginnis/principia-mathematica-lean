@@ -82,7 +82,7 @@ A copy on which Lean neither succeeds nor reports an error, because it was kille
 
 - **✱1–✱5:** every `t…` and `pm2_7…` theorem with a statement `Thm (s… p q …)`, and ✱1·2–✱1·6 against
   `Thm`'s constructors. The definition `s…` is unfolded, and its formula is mutated.
-- **From ✱9 on** (✱9–✱25 so far): the numbered propositions `q…`, `QL.t…` and `F9.f…`.
+- **From ✱9 on** (✱9–✱25 and ✱30–✱38 so far): the numbered propositions `q…`, `QL.t…` and `F9.f…`.
 
 Each statement gets a fixed family of one-change mutants:
 
@@ -443,6 +443,11 @@ The earlier run's sample also took the structure argument `self` of a Prop-value
 |---|---|---|---|---|
 | ✱1–✱5 | 198 | 4668 | 1186 | 0 |
 | ✱9–✱25 | 801 (577 `q…`, 188 `QL.t…`, 36 `F9.f…`) | 11844 | 1275 | 0 |
+
+✱30–✱38 came after that run. In release 8.0.0 they were run alone, also comparing on normal forms: 481 statements and
+2,672 mutants, none accepted by the proof term, in 209 s on one core of a machine doing other work. The term analysis of
+Part 1, on the whole of that release, finds none of 3,416 hypotheses unused in 3,486 theorems. No hypothesis of these chapters
+has been replaced by `True` and recompiled.
 
 Mutants by operator, with the number that are tautologies:
 

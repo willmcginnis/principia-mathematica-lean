@@ -1,4 +1,4 @@
-# Scope of the ✱9–✱25 semantics
+# Scope of the semantics of ✱9–✱38
 
 What the soundness and consistency theorems show, and what they do not. These limits bound what
 "formalizing PM" means here; the README keeps a summary of them. The design behind them is in
@@ -165,9 +165,9 @@ What the soundness and consistency theorems show, and what they do not. These li
 
 - *Not as printed:* ✱14·3, proved as a schema: its propositions as apparent variables need a type of
   propositions ([TYPES_DESIGN.md](TYPES_DESIGN.md) §5, Q8; open: maintainer decision).
-- Apparent classes of classes ((κ) . fκ) and identity of classes of classes, which later chapters need
-  ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md)). Classes of classes themselves are built (✱20·03–✱20·081,
-  ✱21·03–✱21·083), with the extensionality of a class's defining expression as an explicit premise of the
-  analogue of ✱20·3, where PM asserts it in general (p. 200). The premise is proved for every expression
+- Most of ✱20–✱25 for classes of classes, needed from ✱40 on; what ✱37 and ✱38 use of it is built and proved, (κ) . fκ and
+  the identity of classes of classes included ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md)). Classes of
+  classes themselves are built (✱20·03–✱20·081, ✱21·03–✱21·083), with the extensionality of a class's
+  defining expression as an explicit premise of the analogue of ✱20·3, where PM asserts it in general (p. 200). The premise is proved for every expression
   PM's notation forms (`clsExpr_ext`; [PM_CLAIMS.md](PM_CLAIMS.md), D1).
-- ✱30 onward; functions of three or more arguments; the 1925 second edition's system.
+- ✱40 onward; functions of three or more arguments; the 1925 second edition's system.
