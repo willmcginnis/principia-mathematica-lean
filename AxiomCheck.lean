@@ -4176,6 +4176,8 @@ import PM
 #print axioms PM.WithoutRed.two_sound
 #print axioms PM.WithoutRed.ext_consistent
 #print axioms PM.WithoutRed.not_89_16_3
+#print axioms PM.WithoutRed.widest_p56_all
+#print axioms PM.WithoutRed.widest_p56_ex
 #print axioms PM.WithoutRed.up_written
 #print axioms PM.WithoutRed.cases3
 #print axioms PM.WithoutRed.refl_id
@@ -4218,6 +4220,7 @@ import PM
 #print axioms PM.WithoutRed.p55_own
 #print axioms PM.WithoutRed.p55_second
 #print axioms PM.WithoutRed.p56_own
+#print axioms PM.WithoutRed.own_beyond_55
 #print axioms PM.WithoutRed.own_not_grant
 #print axioms PM.WithoutRed.below_55
 #print axioms PM.WithoutRed.orders_55
@@ -4323,6 +4326,12 @@ import PM
 #print axioms PM.WithoutRed.zero_not_eq
 #print axioms PM.WithoutRed.red1_not_89_33
 #print axioms PM.WithoutRed.red1_not_89_29
+#print axioms PM.WithoutRed.reach_12_1
+#print axioms PM.WithoutRed.relEq_12_1
+#print axioms PM.WithoutRed.own_anc_rep
+#print axioms PM.WithoutRed.s55_anc_rep
+#print axioms PM.WithoutRed.own_12_1_alone
+#print axioms PM.WithoutRed.s55_12_1_alone
 #print axioms PM.WithoutRed.Sel.elim_true
 #print axioms PM.WithoutRed.Sel.elim_false
 #print axioms PM.WithoutRed.Sel.elim_inA

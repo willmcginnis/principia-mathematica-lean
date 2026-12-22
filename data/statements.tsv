@@ -1864,6 +1864,7 @@ PM.WithoutRed.AllWritten.compr	theorem	66e27455ab38b0d4	{V : PM.Ty → Type} {S 
 PM.WithoutRed.AllWritten.low	theorem	1d0ecbe4a29faa76	{V : PM.Ty → Type} {S : PM.Sys V} (hS : PM.WithoutRed.AllWritten S) : PM.WithoutRed.Low false S
 PM.WithoutRed.Arg	inductive	63c286fff9d99929	(V : PM.Ty → Type) (Γ : List PM.Ty) (τ : PM.Ty) : Type
 PM.WithoutRed.Arg.get	definition	d64a82e4bddb2c93	{V : PM.Ty → Type} {Γ : List PM.Ty} {τ : PM.Ty} : PM.WithoutRed.Arg V Γ τ → PM.WithoutRed.Env V Γ → V τ
+PM.WithoutRed.Ax12_1	inductive	44335d28f6475600	{V : PM.Ty → Type} : PM.QF V → Prop
 PM.WithoutRed.Bad1	definition	d71349eda3fb8e2b	{V : PM.Ty → Type} (ψ : V PM.Ty.ind → PM.QF V) (a b : V PM.Ty.ind) : PM.QF V
 PM.WithoutRed.Bad2	definition	592731bd8c73561a	{V : PM.Ty → Type} (ψ : V PM.Ty.ind → V PM.Ty.ind → PM.QF V) (a b : V PM.Ty.ind) : PM.QF V
 PM.WithoutRed.Below	inductive	23c68c6662ea5348	{V : PM.Ty → Type} (g : Bool) (N : Nat) (S : PM.Sys V) : Prop
@@ -2647,7 +2648,10 @@ PM.WithoutRed.ownOrder_built	theorem	d2f4c8f2d9fce529	(q : Bool) {V : PM.Ty → 
 PM.WithoutRed.ownS	definition	051661c3075c81e7	: PM.QStruct
 PM.WithoutRed.ownS_ofPred	theorem	96011993300af57d	{ψ : PM.WithoutRed.ownS.den PM.Ty.ind → PM.QF PM.WithoutRed.ownS.den} (h : PM.OfPred ψ) (x y : PM.WithoutRed.ownS.den PM.Ty.ind) : PM.QF.evalS PM.WithoutRed.ownS (ψ x) = PM.QF.evalS PM.WithoutRed.ownS (ψ y)
 PM.WithoutRed.ownS_sound	theorem	b0741ef848bc82ca	{S : PM.Sys PM.WithoutRed.ownS.den} (hS : PM.WithoutRed.OwnOrder S) {p : PM.QF PM.WithoutRed.ownS.den} (h : PM.QThm S p) : PM.QF.evalS PM.WithoutRed.ownS p = true
+PM.WithoutRed.own_12_1_alone	theorem	e31b81298bd6c2ac	{V : PM.Ty → Type} (j m : Nat) : PM.QThmWith PM.WithoutRed.sysOwn PM.WithoutRed.Ax12_1 (PM.WithoutRed.p89_29 j m) ∧ PM.QThmWith PM.WithoutRed.sysOwn PM.WithoutRed.Ax12_1 (PM.WithoutRed.p89_33 j m)
 PM.WithoutRed.own_14_3	theorem	a0101093cc8df59c	(Sf : (V : PM.Ty → Type) → PM.Sys V) (hS : ∀ (V : PM.Ty → Type), PM.WithoutRed.OwnOrder (Sf V)) : ¬∀ (V : PM.Ty → Type) (a : V PM.Ty.ind), PM.QThm (Sf V) ((PM.QF.exists1 fun x => PM.WithoutRed.T).imp ((PM.QF.desc (fun x => PM.WithoutRed.T) (PM.WithoutRed.sameAs a)).neg.iff (PM.QF.desc (fun x => PM.WithoutRed.T) fun z => (PM.WithoutRed.sameAs a z).neg)))
+PM.WithoutRed.own_anc_rep	theorem	d3e969deea3607b4	{V : PM.Ty → Type} (R : V (PM.Ty.ind.pred2 PM.Ty.ind)) : PM.WithoutRed.Rep2 PM.WithoutRed.sysOwn (PM.WithoutRed.anc 0 R)
+PM.WithoutRed.own_beyond_55	theorem	ea577c00c54116d9	{V : PM.Ty → Type} (c : V PM.Ty.ind) : ((PM.WithoutRed.Rep2 PM.WithoutRed.sysOwn fun φ x => PM.QF.all fun ψ => ((PM.QF.app1 φ x).and (PM.QF.app1 ψ x)).imp (PM.QF.app1 ψ c)) ∧ ∀ (φ : V PM.Ty.ind.pred1), PM.WithoutRed.Rep1 PM.WithoutRed.sysOwn fun x => PM.QF.all fun ψ => ((PM.QF.app1 φ x).and (PM.QF.app1 ψ x)).imp (PM.QF.app1 ψ c)) ∧ PM.WithoutRed.Rep1 PM.WithoutRed.sysOwn fun x => PM.QF.ident x c
 PM.WithoutRed.own_not_89	theorem	f7e2370e88ed6268	: PM.WithoutRed.NoOrderEnough fun V => PM.WithoutRed.sysOwn
 PM.WithoutRed.own_not_grant	theorem	75945436be0fb40c	: ¬∀ (V : PM.Ty → Type), PM.WithoutRed.Grant PM.WithoutRed.sysOwn PM.Ty.ind.pred1 PM.Ty.ind
 PM.WithoutRed.p55_left	theorem	1caf87da4ac6836d	{V : PM.Ty → Type} {a : PM.Ty} (F : V (a.pred1.pred2 a)) (x : V a) : PM.WithoutRed.Rep1 PM.WithoutRed.sysOwn fun φ => PM.QF.app2 F φ x
@@ -2689,6 +2693,7 @@ PM.WithoutRed.putEnv_shift	theorem	0aea640435806615	{V : PM.Ty → Type} {Δ : L
 PM.WithoutRed.reach	definition	a5c3b3da55ae775c	{V : PM.Ty → Type} (j i : Nat) : PM.QF V
 PM.WithoutRed.reach'	definition	8de75acdbaca33ac	{V : PM.Ty → Type} (j i : Nat) : PM.QF V
 PM.WithoutRed.reachP	definition	24aeb8f81fddc40e	{V : PM.Ty → Type} (i i' : Nat) : PM.QF V
+PM.WithoutRed.reach_12_1	theorem	50c1aebe835749d4	{V : PM.Ty → Type} {S : PM.Sys V} (hS : PM.WithoutRed.Orders1 S) (i j : Nat) (R : V (PM.Ty.ind.pred2 PM.Ty.ind)) (x y : V PM.Ty.ind) : PM.QThmWith S PM.WithoutRed.Ax12_1 ((PM.WithoutRed.anc i R x y).imp (PM.WithoutRed.anc j R x y))
 PM.WithoutRed.reach_of_red	theorem	d87aff121d834856	{V : PM.Ty → Type} {S : PM.Sys V} {a : PM.Ty} (hS : PM.WithoutRed.Orders1 S) (h : PM.WithoutRed.Red S a) (j i : Nat) (R : V (a.pred2 a)) (x y : V a) : PM.QThm S ((PM.WithoutRed.anc j R x y).imp (PM.WithoutRed.anc i R x y))
 PM.WithoutRed.reached	theorem	fb1751cc4e18c08b	{g : Bool} {N j : Nat} (h : j < N) (hN : 0 < N) : ((PM.WithoutRed.chains g N).eval (PM.WithoutRed.anc j (PM.WithoutRed.next hN) (PM.WithoutRed.first g N) (PM.WithoutRed.lastD g N))).Valid
 PM.WithoutRed.red1_12_1	theorem	a564e8e5106ea2a6	{V : PM.Ty → Type} {a : PM.Ty} (ψ : V a → PM.QF V) (h : PM.WithoutRed.Out1 ψ) : PM.WithoutRed.Rep1 PM.WithoutRed.sysRed1 ψ
@@ -2704,6 +2709,7 @@ PM.WithoutRed.refute_own	theorem	9fbc136facdb4aa6	{S : PM.Sys PM.WithoutRed.ownS
 PM.WithoutRed.refute_own_of	theorem	597975bacf89abc4	{S : PM.Sys PM.WithoutRed.ownS.den} (hS : PM.WithoutRed.OwnOrder S) {e p : PM.QF PM.WithoutRed.ownS.den} (he : PM.QF.evalS PM.WithoutRed.ownS e = true) (h : PM.QThm (PM.WithoutRed.sysBuilt false) (e.imp p.neg)) (hp : PM.QThm S p) : False
 PM.WithoutRed.refute_reach	theorem	00ba4c10573dcc01	{g : Bool} {N j i : Nat} (hj : j < N) (hi : N ≤ i) {S : PM.Sys (PM.WithoutRed.denC g N)} (hS : PM.WithoutRed.Below g N S) {p : PM.QF (PM.WithoutRed.denC g N)} (h : PM.QThm (PM.WithoutRed.sysOne g N) (p.imp (PM.WithoutRed.reach j i))) (hp : PM.QThmWith S PM.WithoutRed.Ext p) : False
 PM.WithoutRed.refute_written	theorem	12d926d3e36f5d6f	{S : PM.Sys PM.WithoutRed.constS.den} (hS : PM.WithoutRed.WrittenOnly S) {p : PM.QF PM.WithoutRed.constS.den} (hv : PM.QF.evalS PM.WithoutRed.constS p = false) : ¬PM.QThm S p
+PM.WithoutRed.relEq_12_1	theorem	676c67c3ea94ffa1	{V : PM.Ty → Type} {S : PM.Sys V} (hS : PM.WithoutRed.Orders1 S) (R : V (PM.Ty.ind.pred2 PM.Ty.ind)) (h : PM.WithoutRed.Rep2 S (PM.WithoutRed.anc 0 R)) (i j : Nat) : PM.QThmWith S PM.WithoutRed.Ax12_1 (PM.QF.relEq (PM.WithoutRed.anc i R) (PM.WithoutRed.anc j R))
 PM.WithoutRed.relEq_of_left	theorem	0c7a5d0cfbbec866	{V : PM.Ty → Type} {S : PM.Sys V} {a b : PM.Ty} (ψ χ : V a → V b → PM.QF V) (hr : PM.WithoutRed.Rep2 S ψ) : PM.QThm S ((PM.QF.fiff2 ψ χ).imp (PM.QF.relEq ψ χ))
 PM.WithoutRed.relEq_of_rep	theorem	d624b06391559630	{V : PM.Ty → Type} {S : PM.Sys V} {A : PM.QF V → Prop} {a b : PM.Ty} {ψ χ : V a → V b → PM.QF V} (h : PM.QThmWith S A (PM.QF.ex fun f => PM.QF.fiff2 ψ fun x y => PM.QF.app2 f x y)) (k : PM.QThmWith S A (PM.QF.fiff2 ψ χ)) : PM.QThmWith S A (PM.QF.relEq ψ χ)
 PM.WithoutRed.relEq_of_right	theorem	e9bedf1c6227de76	{V : PM.Ty → Type} {S : PM.Sys V} {a b : PM.Ty} (ψ χ : V a → V b → PM.QF V) (hr : PM.WithoutRed.Rep2 S χ) : PM.QThm S ((PM.QF.fiff2 ψ χ).imp (PM.QF.relEq ψ χ))
@@ -2747,6 +2753,8 @@ PM.WithoutRed.s14_242	theorem	694ba7f6f7690b7a	{V : PM.Ty → Type} {S : PM.Sys 
 PM.WithoutRed.s14_3	theorem	b807fdf491cdb3c0	{V : PM.Ty → Type} {S : PM.Sys V} {a : PM.Ty} (φ χ : V a → PM.QF V) (hχ : ∀ (x y : V a), PM.QThm S ((PM.QF.ident x y).imp ((χ x).iff (χ y)))) {f : PM.QF V → PM.QF V} (hf : ∀ (p q : PM.QF V), PM.QThm S ((p.iff q).imp ((f p).iff (f q)))) : PM.QThm S ((PM.QF.exists1 φ).imp ((f (PM.QF.desc φ χ)).iff (PM.QF.desc φ fun z => f (χ z))))
 PM.WithoutRed.s20_14	theorem	fcc77a87fb2196e4	{V : PM.Ty → Type} {S : PM.Sys V} {a : PM.Ty} {q : Bool} (hS : PM.WithoutRed.Low q S) (ψ χ : V a → PM.QF V) : PM.QThm S ((PM.QF.clsEq ψ χ).imp (PM.QF.fiff ψ χ))
 PM.WithoutRed.s21_14	theorem	2cde323e2edf7f76	{V : PM.Ty → Type} {S : PM.Sys V} {a b : PM.Ty} {q : Bool} (hS : PM.WithoutRed.Low q S) (ψ χ : V a → V b → PM.QF V) : PM.QThm S ((PM.QF.relEq ψ χ).imp (PM.QF.fiff2 ψ χ))
+PM.WithoutRed.s55_12_1_alone	theorem	78b993db6298a992	{V : PM.Ty → Type} (j m : Nat) : PM.QThmWith PM.WithoutRed.sys55 PM.WithoutRed.Ax12_1 (PM.WithoutRed.p89_29 j m) ∧ PM.QThmWith PM.WithoutRed.sys55 PM.WithoutRed.Ax12_1 (PM.WithoutRed.p89_33 j m)
+PM.WithoutRed.s55_anc_rep	theorem	8034e1fb19b310a3	{V : PM.Ty → Type} (R : V (PM.Ty.ind.pred2 PM.Ty.ind)) : PM.WithoutRed.Rep2 PM.WithoutRed.sys55 (PM.WithoutRed.anc 0 R)
 PM.WithoutRed.s55_not_89	theorem	38a64975f5b0f806	: PM.WithoutRed.NoOrderEnough fun V => PM.WithoutRed.sys55
 PM.WithoutRed.s55_not_orders	theorem	ea33fedbb6f2fce8	: ¬∀ (V : PM.Ty → Type), PM.WithoutRed.Orders PM.WithoutRed.sys55
 PM.WithoutRed.sameAs	definition	033836dc40f80eeb	{V : PM.Ty → Type} (a x : V PM.Ty.ind) : PM.QF V
@@ -2817,6 +2825,8 @@ PM.WithoutRed.useClosed	theorem	f80aeac94f8f0ed7	{V : PM.Ty → Type} {S : PM.Sy
 PM.WithoutRed.vals	definition	5fcfb6080c56188d	(g : Bool) (N : Nat) (τ : PM.Ty) : PM.WithoutRed.Vals τ
 PM.WithoutRed.wide_app1	theorem	a12fe3d8caa1f3f2	{V : PM.Ty → Type} {N M : Nat} {Γ : List PM.Ty} (hΓ : ∀ (τ : PM.Ty) (a : PM.WithoutRed.Plc Γ τ), τ.ord < N) {a : PM.Ty} (f : PM.WithoutRed.Arg V Γ a.pred1) (x : PM.WithoutRed.Arg V Γ a) : PM.WithoutRed.Wide true N M fun v => PM.QF.app1 (f.get v) (x.get v)
 PM.WithoutRed.wide_app2	theorem	f005af23074226ae	{V : PM.Ty → Type} {N M : Nat} {Γ : List PM.Ty} (hΓ : ∀ (τ : PM.Ty) (a : PM.WithoutRed.Plc Γ τ), τ.ord < N) {a b : PM.Ty} (f : PM.WithoutRed.Arg V Γ (a.pred2 b)) (x : PM.WithoutRed.Arg V Γ a) (y : PM.WithoutRed.Arg V Γ b) : PM.WithoutRed.Wide true N M fun v => PM.QF.app2 (f.get v) (x.get v) (y.get v)
+PM.WithoutRed.widest_p56_all	theorem	4c33500dab2c8c37	{V : PM.Ty → Type} (i : Nat) (F : V ((PM.WithoutRed.PT i).pred2 PM.Ty.ind)) : PM.WithoutRed.Rep1 PM.WithoutRed.sysWritten (PM.WithoutRed.allP i F)
+PM.WithoutRed.widest_p56_ex	theorem	df4b9cf4cde3546c	{V : PM.Ty → Type} (i : Nat) (F : V ((PM.WithoutRed.PT i).pred2 PM.Ty.ind)) : PM.WithoutRed.Rep1 PM.WithoutRed.sysWritten (PM.WithoutRed.exP i F)
 PM.WithoutRed.written2_ctx	theorem	aa698e4d2522f485	{V : PM.Ty → Type} {σ τ : PM.Ty} {E : V σ → V σ → PM.QF V} (hE : ∀ (χ : V σ), PM.WithoutRed.Written true (E χ)) {K : V σ → V τ → PM.QF V} (hK : ∀ (χ : V σ), PM.WithoutRed.Written true (K χ)) : PM.WithoutRed.Written2 true fun φ ψ => PM.QF.ex fun χ => (E χ φ).and (K χ ψ)
 PM.WithoutRed.written2_wide	theorem	959e252c26efe664	{V : PM.Ty → Type} {a b : PM.Ty} {ψ : V a → V b → PM.QF V} (h : PM.WithoutRed.Written2 false ψ) : PM.WithoutRed.Wide true (a.pred2 b).ord ((a.pred2 b).ord + 1) fun v => ψ v.fst v.snd.fst
 PM.WithoutRed.written2_wide'	theorem	b873a5a68b2a4dcd	{V : PM.Ty → Type} {q : Bool} {a b : PM.Ty} {ψ : V a → V b → PM.QF V} (h : PM.WithoutRed.Written2 q ψ) : q = false → PM.WithoutRed.Wide true (a.pred2 b).ord ((a.pred2 b).ord + 1) fun v => ψ v.fst v.snd.fst
