@@ -112,9 +112,9 @@ compiler's `_unsafe_rec` copies). Each module is in exactly one group. The lists
 - **(f) The foundations:** the syntaxes and proof systems the derivations are built in (Basic, Quant,
   Rules/Reducibility, Rules/Comprehension, Found9/Syntax, Found9/System). These files also hold soundness
   theorems, which is why they are neither (a) nor (b).
-- **(b) The metatheorems and models:** Complete, Star2, Systems, Orders, Trap, Exotic, Pred/*,
-  StylesEquiv, StylesDiffer, Models/*, Found9/ToStar10, FromStar10, Equiv, Herbrand, Expr, Completeness,
-  RepPrenex, RepOneVar, Found9/Orders, RepAll, NoDummy, Reducibility/*, and Checks/PinnedStatements.lean.
+- **(b) The metatheorems and models:** Complete, Star2, Systems, Orders, Trap, Exotic, IdentLowest,
+  Pred/*, StylesEquiv, StylesDiffer, Models/*, Found9/ToStar10, FromStar10, Equiv, Herbrand, Expr,
+  Completeness, RepPrenex, RepOneVar, Found9/Orders, RepAll, NoDummy, Reducibility/*, and Checks/PinnedStatements.lean.
 - **(m) Meta code and notation:** Found9/SearchTactic.lean, Found9/DrinkerTactic.lean and Checks/Canon.lean, and, in any module, a
   declaration whose type names a constant of the `Lean` namespace: syntax, macros, elaborators and what Lean
   generates for them. (m) is counted separately. Its closure in core (the elaborator's own; the first

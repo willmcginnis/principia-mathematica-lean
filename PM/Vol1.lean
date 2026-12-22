@@ -42,10 +42,12 @@ import PM.Star22
 import PM.Star23
 import PM.Star24
 import PM.Star25
--- order checker, golden tests, degenerate families, exotic terms in the predicative fragment
+-- order checker, golden tests, degenerate families, exotic terms in the predicative fragment, and what
+-- ✱13·101 needs there for functions built from predicative ones
 import PM.Orders
 import PM.Trap
 import PM.Exotic
+import PM.IdentLowest
 -- the forms of the axiom of reducibility that PM compares with ✱12·1 (Introduction pp. 60–62): systems
 -- with further primitive propositions, "any combination or disjunction of predicates", functions of a
 -- fixed n-th order, and why classes as objects are not stated; two-valued structures used for them

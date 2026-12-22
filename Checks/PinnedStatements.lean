@@ -15,6 +15,25 @@ theorem check_pinned_star14_32_iff {V : Ty → Type} {S : Sys V} [Reducibility S
     QThm S (iff (exists1 φ) (iff (desc φ fun z => .neg (χ z)) (.neg (desc φ χ)))) :=
   q14_32 φ χ
 
+/-- ✱12·1 and ✱12·11 (p. 174), the axiom of reducibility, and ✱13·101 (p. 177), of which PM says: "It will
+    be observed that the proof uses the axiom of reducibility". (Among the propositions after ✱12 it is the
+    first here whose proof does; PM does not say that.) A Metamath export of
+    ✱9–✱13·101 states the first two as axioms and derives the third; its base is checked against these
+    statements, so they must change only deliberately. ✱13·101 is only as strong as ✱13·01, so the
+    definition of identity is pinned too. -/
+theorem check_pinned_star12_1 {V : Ty → Type} {S : Sys V} [Reducibility S] {a : Ty} (φ : V a → QF V) :
+    QThm S (ex (τ := Ty.pred1 a) fun f => fiff φ fun x => .app1 f x) :=
+  q12_1 φ
+theorem check_pinned_star12_11 {V : Ty → Type} {S : Sys V} [Reducibility S] {a b : Ty} (φ : V a → V b → QF V) :
+    QThm S (ex (τ := Ty.pred2 a b) fun f => fiff2 φ fun x y => .app2 f x y) :=
+  q12_11 φ
+theorem check_pinned_star13_101 {V : Ty → Type} {S : Sys V} [Reducibility S] {a : Ty} (ψ : V a → QF V) (x y : V a) :
+    QThm S (imp (ident x y) (imp (ψ x) (ψ y))) :=
+  q13_101 ψ x y
+theorem check_pinned_star13_01_def {V : Ty → Type} {a : Ty} (x y : V a) :
+    ident x y = .all (τ := Ty.pred1 a) fun φ => imp (.app1 φ x) (.app1 φ y) :=
+  rfl
+
 /-- ✱1·4 (Perm) has `p ∨ p` for `q ∨ p` in the transcription; the check that the variant is not a
     theorem is how the slip was found, and must keep stating the variant exactly. -/
 theorem check_pinned_star1_4_variant : ¬ Thm (F.imp (.or (F.var "p") (F.var "q")) (.or (F.var "p") (F.var "p"))) :=
