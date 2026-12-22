@@ -47,7 +47,7 @@ step "lake build"
 lake build 2>&1 | tail -n 3
 [ "${PIPESTATUS[0]}" -eq 0 ] || fail "lake build"
 
-step "no sorry, native_decide, axiom, unsafe, implemented_by or extern"
+step "no sorry, native_decide, axiom, unsafe, implemented_by, extern, skipKernelTC or addDeclWithoutChecking"
 # One exception, by its path and exact line: `unsafe def main` in scripts/prove2me/extract_commands.lean
 # (tests/forbidden_keywords.sh says why; tests/test_forbidden_keywords.py checks it is that narrow).
 bash tests/forbidden_keywords.sh . || fail "forbidden keyword"

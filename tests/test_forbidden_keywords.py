@@ -3,10 +3,13 @@ one file only: `unsafe def main` in scripts/prove2me/extract_commands.lean.
 
 Each case is a scratch tree outside the repository, so no fixture lies in the tree the search scans: the
 exempt line in its own file passes; the same line in another file under scripts/, or outside scripts/,
-fails; another `unsafe` line in the exempt file fails. The repository itself passes.
+fails; another `unsafe` line in the exempt file fails. The option and the function that add a declaration
+unchecked by the kernel are found, also in a file with bytes that are not text. A `grep` that fails makes the
+search exit 2, and not say "none". The repository itself passes.
 """
 import os
 import pathlib
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -26,8 +29,9 @@ def scan(files):
         for path, text in files.items():
             p = pathlib.Path(tmp) / path
             p.parent.mkdir(parents=True, exist_ok=True)
-            p.write_text(text, encoding="utf-8")
-        r = subprocess.run(["bash", str(SCRIPT), tmp], capture_output=True, text=True, timeout=120)
+            p.write_text(text, encoding="utf-8", errors="surrogateescape")
+        r = subprocess.run(["bash", str(SCRIPT), tmp], capture_output=True, encoding="utf-8",
+                           errors="surrogateescape", timeout=120)
         return r.returncode, r.stdout + r.stderr
 
 
@@ -55,6 +59,34 @@ class TestForbiddenKeywords(unittest.TestCase):
         self.assertEqual(code, 1, out)
         self.assertIn(f"./{EXEMPT}:4:unsafe def helper", out)
         self.assertNotIn(f"./{EXEMPT}:1:", out)
+
+    def test_ways_around_the_kernel(self):
+        for line in ("set_option debug.skipKernelTC true in", "  Lean.addDeclWithoutChecking decl",
+                     "  withOptions (debug.skipKernelTC.set · true) do"):
+            with self.subTest(line=line):
+                code, out = scan({"PM/Trap.lean": f"import Lean\n{line}\n"})
+                self.assertEqual(code, 1, out)
+                self.assertIn(f"./PM/Trap.lean:2:{line}", out)
+
+    def test_a_file_that_is_not_all_text(self):
+        for byte in ("\0", "\udcff"):  # a NUL byte, and one that is not UTF-8
+            with self.subTest(byte=byte):
+                code, out = scan({"PM/Trap.lean": f"-- {byte}\nset_option debug.skipKernelTC true in -- {byte}\n"})
+                self.assertEqual(code, 1, out)
+                self.assertIn("./PM/Trap.lean:2:set_option debug.skipKernelTC", out)
+
+    def test_a_search_that_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            grep = pathlib.Path(tmp) / "bin" / "grep"
+            grep.parent.mkdir()
+            for option in ("-arnE", "-avE"):  # the search, and the filter for the exempt line
+                with self.subTest(option=option):
+                    grep.write_text(f'#!/bin/sh\n[ "$1" != {option} ] || exit 2\nexec {shutil.which("grep")} "$@"\n')
+                    grep.chmod(0o755)
+                    r = subprocess.run(["bash", str(SCRIPT), tmp], capture_output=True, text=True, timeout=120,
+                                       env={**os.environ, "PATH": f"{grep.parent}:{os.environ['PATH']}"})
+                    self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+                    self.assertNotIn("none", r.stdout)
 
     def test_repository_passes(self):
         r = subprocess.run(["bash", str(SCRIPT), str(ROOT)], capture_output=True, text=True, timeout=600)
