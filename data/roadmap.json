@@ -1234,8 +1234,8 @@
     "lacrimae": {
       "name": "MudroadWhite/Lacrimae-Angeli",
       "url": "https://github.com/MudroadWhite/Lacrimae-Angeli",
-      "commit": "bc9c0d5ead127b6fcc229ecfd5e41374a041c7b3",
-      "date": "2026-09-20"
+      "commit": "dbdd4ac039f9f65edf9369007e7573e6dfbbb72f",
+      "date": "2026-12-01"
     },
     "agda-pm": {
       "name": "yangg1g/PrincipiaMathematica_Agda",
@@ -1502,7 +1502,7 @@
                 "effect": [
                   "check against"
                 ],
-                "note": "Done many times elsewhere; only this project and l-pommeret/Principia-Mathematica use PM's own ✱1 rules (docs/FORMALIZATION_COMPARISON.md).",
+                "note": "Done many times elsewhere; docs/FORMALIZATION_COMPARISON.md marks two projects as fitting within PM for ✱1–✱5, this one and l-pommeret/Principia-Mathematica.",
                 "known": [
                   {
                     "work": "Metamath set.mm: 230 theorems labelled `pm1.`–`pm5.` and 280 with a PM number in all (labels matching `pm[0-9]+\\.`, `$p` statements only, comments excluded, counted by scripts/count_setmm.py), CC0",
@@ -2859,7 +2859,7 @@
               "size": "S",
               "size_reason": "Statement-level comparison on the survey's common scale.",
               "status": "in progress",
-              "status_note": "docs/FORMALIZATION_COMPARISON.md measures several projects; one of them (Neo-Principia) has changed since, so its row is to be measured again.",
+              "status_note": "docs/FORMALIZATION_COMPARISON.md measures several projects, at the commits its Measured column gives. set.mm is not measured there, and four rows (PrincipiaMathematica_Agda, luk-pmproofs, pmproofs.txt, ndrwnaguib/principia) do not record which version was measured.",
               "hard_deps": [],
               "soft_deps": [],
               "order": "by dependency",
@@ -2891,17 +2891,23 @@
                     ]
                   },
                   {
-                    "work": "Lacrimae-Angeli: ✱1 only (135 lines of Rocq), no LICENSE file",
+                    "work": "Lacrimae-Angeli (Rocq): a deep embedding, begun: a typed expression language, and ✱1·7, ✱1·71 and ✱1·72 as axioms; no LICENSE file",
                     "evidence": "measured",
                     "source": [
                       {
                         "in": "lacrimae",
-                        "path": "pm/ch1.v"
+                        "path": "pm/lib/lib.v",
+                        "lines": "112-228"
+                      },
+                      {
+                        "in": "lacrimae",
+                        "path": "pm/ch1.v",
+                        "lines": "20-31"
                       },
                       {
                         "in": "lacrimae",
                         "path": "README.md",
-                        "lines": "19"
+                        "lines": "17"
                       }
                     ]
                   }

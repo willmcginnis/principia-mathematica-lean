@@ -16,7 +16,7 @@
 | [STATEMENT_MUTATION.md](STATEMENT_MUTATION.md) | unused hypotheses, and one-change mutants of each statement against its proof term and proof script; results, survivors by category, the two tiers and where each runs | when the mutation runs are repeated |
 | [SEMANTICS.md](SEMANTICS.md) | what soundness and consistency show and do not show; what is not formalized | rarely |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | the files, chapter by chapter | when files are added or moved |
-| [FORMALIZATION_COMPARISON.md](FORMALIZATION_COMPARISON.md) | a dated survey of the formalizations of PM (CC0) | at each dated survey |
+| [FORMALIZATION_COMPARISON.md](FORMALIZATION_COMPARISON.md) | a survey of the formalizations of PM, each measured row with its own date (CC0) | when a row is measured again or a statement on the page is corrected |
 | [STAR9_DESIGN.md](STAR9_DESIGN.md) | design note for ✱9–✱11: ✱10's alternative method | rarely |
 | [REPAIRS.md](REPAIRS.md) | the register of repairs: where the working formalization reads PM other than as printed, what PM printed, why, what depends on it, and the evidence (Russell's ✱8·13 of the second edition carried over to ✱9, the working repair; the left side's quantifier first; Landini's ✱9+, a published variant; our alternative convention, a cross-check; the prenex Switch) | when a repair is registered or its evidence changes |
 | [STAR9_READINGS.md](STAR9_READINGS.md) | ✱9 under its four readings (A as printed; C as printed + ✱8·13, the working reading; L, Landini's ✱9+, a cross-check; B, the cross-check): what each derives, and where C uses ✱8·13 and L uses Switch (generated) | when the ✱9 proofs change (generated) |
