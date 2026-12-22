@@ -272,7 +272,8 @@ Which theorem needs which rule is in [VERIFICATION.md](VERIFICATION.md).
 
 ## What the proofs found in the text
 
-Following PM's lines line by line turned up these points. The errata themselves are kept in the
+Following PM's lines line by line turned up the points below, except for the reused letter in ✱10·23,
+which Neo-Principia's audit identified. The errata themselves are kept in the
 [text audit](https://github.com/willmcginnis/principia-mathematica-text-audit).
 
 - **✱1·4.** Gutenberg #78050 has `p ∨ q . ⊃ . p ∨ p`; the 1910 print has `q ∨ p`. The transcribed form
@@ -313,6 +314,18 @@ Following PM's lines line by line turned up these points. The errata themselves 
   No published erratum touches pp. 123–125. The second edition was checked in a 1963 Cambridge University
   Press impression of Vol. I (text of 1925; its printing history reads "Second Edition 1927"): it prints
   all three places as the 1910 print does, and has no list of errata.
+- **✱10·23** (p. 148), PM's second proof, which `q10_23` follows: a letter used twice, which we read as
+  correct and not as a slip. Our proof did not find it, since it does not write the line out; Neo-Principia's
+  audit, Chapter 10
+  ([Neo-Principia@752b04e docs/5_audit.md:77](https://github.com/MudroadWhite/Neo-Principia/blob/752b04e18a9f1106b7088f6bdd05932a1876f8b5/docs/5_audit.md#L77)),
+  notes the reused letter. The line cited [✱10·11] is printed
+  `⊃ ⊢ :. (x) :. (∃x) . φx . ⊃ . p : ⊃ : φx . ⊃ . p :.` (read on the 1910 scan, DjVu page 170, by an AI model),
+  with x both the variable that ✱10·11 makes apparent and the apparent variable of (∃x) . φx. As we read it,
+  that is correct as printed: (∃x) . φx has no real x, so the outer (x) binds only the x of φx . ⊃ . p, and the
+  line before already has a real x beside (∃x) . φx. The transcription follows the print. `q10_23` takes
+  the [✱10·11] and [✱10·21] steps between (1) and (2) as one (`q10_11_21`), so the line is not written
+  out in Lean, whose binders keep the two variables apart. The published erratum to ✱10·23 corrects its
+  enunciation in the summary on p. 144, not this proof.
 - **✱23·02** (p. 226). The print has `R ∩̇ S = x̂ŷ(xRy . xSy)`; Gutenberg #78050 drops the R. The print is
   followed (`QF.relInter`, PM/Star23.lean). It is on the text audit's Vol I list, checked against
   the scan.
