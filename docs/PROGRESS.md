@@ -70,49 +70,91 @@ The two ✱10 assertions not counted (✱10·1, ✱10·12) are primitive rules h
 
 Part I of Volume I, "Mathematical Logic", is ✱1–✱43. "✱1–✱43 are formalized" means this: each of its 1,407 numbered
 assertions is proved, and its 114 definitions, 19 primitive propositions and 13 rules stated in words are built in or proved,
-but for the exceptions listed here.
+but for the exceptions listed here. The first is the widest.
 
+- **Classes of classes.** PM means the propositions of ✱20–✱37 for classes and relations of every type. Here a letter for a
+  class stands for a class of terms, and a letter for a relation for a relation between terms, in all but 20 of them. A term
+  is an individual or a predicative function of one or two arguments.
+  - The 20 have a letter one step higher. In ✱24·63, ✱25·63, ✱37·103, ✱37·47, ✱37·702, ✱37·703, ✱37·71, ✱37·711, ✱37·712 and ✱37·713
+    it is a class of classes or of relations. In ✱32·2, ✱32·201, ✱32·25, ✱32·251, ✱37·12, ✱37·351, ✱37·352, ✱37·354, ✱37·355 and ✱37·5
+    it is a relation that has classes on one side or both.
+  - Others reach classes of classes and the like through a sign only, as R ∈ D⃖'α does in ✱33·6.
+  - Separate lemmas give the higher forms that the proofs of ✱37–✱43 use, some with a condition on a letter, and some only in
+    part, as one implication of the equivalence ✱24·51. The other forms are not proved
+    ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md)).
+  - ✱35·7 is proved for descriptions of terms. The relations PM names for its use, D, ᗡ and C (p. 280), give descriptions of
+    classes, and that form is not proved.
+  - In ✱35·93, ✱35·931, ✱35·94 and ✱35·941, R relates terms of one type, as α ↑ α does in the Dem. of ✱35·93. The
+    propositions as printed do not ask for this. ✱35·93 is also proved for two types, given a term of the second.
+  - In ✱38 and ✱40–✱43 the letters may stand for terms, and for classes and relations built on them to any height, wherever
+    PM's signs allow it. The conditions named below remain.
 - **✱9 and ✱10.** The main system is built on ✱10's method, and 1,377 of the 1,407 are proved in it.
-  - ✱9·2, ✱9·25, ✱10·1 and ✱10·12 are rules of that system, not theorems.
+  - ✱9·2, ✱9·25, ✱10·1 and ✱10·12 are rules of that system. Their Lean theorems restate two of its primitive rules, and are not
+    counted as proofs.
   - ✱9·3 to ✱9·521 are not stated in it. ✱9 is formalized apart, by its own method, and all its 28 assertions are proved
-    there. ✱9·31 is not derived along PM's lines from the printed definitions
+    there.
+  - ✱9·3 and ✱9·31 need a disjunction of two quantifiers of the same kind, and ✱9 defines none. In the working reading the
+    left quantifier goes first. PM's Dem. of ✱9·31 then has a step that the printed definitions do not give. The proof along
+    PM's lines takes it by ✱8·13 of the second edition; a proof by another route needs no added rule
     ([STAR9_READINGS.md](STAR9_READINGS.md)).
-- **Built into the syntax, so not proved.** The assertions ✱20·631, ✱20·632, ✱21·631 and ✱21·632, about significance. Of the
-  other items: ✱1·7, ✱1·71, ✱1·72; ✱9·131, ✱9·14, ✱9·15 and ✱9·6–✱9·63; ✱10·121, ✱10·122 and ✱10·221.
-- **✱14·3** is proved as a schema, one theorem for each instance. PM quantifies over propositions there.
-- **Notation.** Four definitions have no Lean definition of their own: a chain p ⊃ q ⊃ r (✱3·02) or p ≡ q ≡ r (✱4·02) is
-  written out as a product, and ✱2·33 and ✱4·34 only place brackets.
+- **Items in words.** The 13 rules are those of ✱1–✱14. From ✱20 on such items are among the 1,407 assertions. Four of them,
+  ✱20·62, ✱20·633, ✱21·62 and ✱21·633, are proved as rules. Four are about significance, which is built into the syntax, and so are
+  not proved: ✱20·631, ✱20·632, ✱21·631 and ✱21·632.
+- **Built into the syntax,** of the other items: ✱1·7, ✱1·71, ✱1·72; ✱9·131, ✱9·14, ✱9·15 and ✱9·6–✱9·63; ✱10·121, ✱10·122 and
+  ✱10·221.
+- **✱14·3** has a hypothesis about all propositions p and q. The Lean theorem takes instead a proof of it for each pair p and
+  q, since no variable here stands for a proposition.
+- **Notation.** Four other definitions have no Lean definition of their own. PM writes p ⊃ q ⊃ r for (p ⊃ q) . (q ⊃ r) (✱3·02),
+  and p ≡ q ≡ r likewise (✱4·02); here the product is written out. ✱2·33 and ✱4·34 only place brackets.
 - **Changed statements.** These are not stated as the 1910 print has them.
   - By the authors' own published corrections: ✱23·81, ✱25·37, ✱25·412, ✱35·89 and ✱40·18.
   - By corrections of our own: ✱22·84 and ✱22·85 (∪ in place of ∨), ✱34·12 (S⃗'z in place of S⃗'x) and ✱43·491.
   - ✱43·491 has α in the 1910 edition where the 1925 edition has β. The statement as printed in 1910 is refuted in Lean; the
-    one with β is proved. We found no published correction. An AI model read the page images, and a person's check is
-    still to come ([FIDELITY.md](FIDELITY.md#what-the-proofs-found-in-the-text)).
+    one with β is proved. We found no entry for ✱43·491 in the authors' errata lists. An AI model read the page images, and
+    a person's check is still to come ([FIDELITY.md](FIDELITY.md#what-the-proofs-found-in-the-text)).
   - Λ or V is read as Λ̇ or V̇, a relation, in ✱33·28, ✱33·29, ✱33·32, ✱34·301 and ✱34·32.
-- **A premise that PM does not print, or prints only in part.** 49 propositions have one in Lean: ✱22·94, ✱22·95; ✱23·94,
-  ✱23·95; ✱31·51, ✱31·52; ✱35·93, ✱35·931, ✱35·932; ✱37·706, ✱37·707, ✱37·71, ✱37·711, ✱37·712, ✱37·713; ✱38·1, ✱38·101, ✱38·11,
-  ✱38·12, ✱38·13, ✱38·131, ✱38·21, ✱38·22, ✱38·23, ✱38·24, ✱38·3, ✱38·31; ✱40·1, ✱40·62, ✱40·7; ✱41·1; ✱42·2, ✱42·21, ✱42·22;
-  ✱43·1, ✱43·101, ✱43·102, ✱43·11, ✱43·111, ✱43·112, ✱43·12, ✱43·121, ✱43·122, ✱43·31, ✱43·311, ✱43·312, ✱43·34, ✱43·4,
-  ✱43·401. [FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) says why, and for which functions and signs each is
+- **Readings of the print.** ✱35·832 is taken as an assertion, though the print leaves out ⊢. In ✱37·38 the arrow printed over
+  R is read as over R², which is what the hint, ✱37·3, gives. Cnv'P ⥏ α in ✱36·34 is read as Cnv'(P ⥏ α).
+- **A premise that PM does not print, or prints only in part.** 49 propositions have one in Lean: a condition on a letter or on
+  the sign ♀. [FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) says why, and for which functions and signs it is
   proved.
-- **Classes of classes.** PM means the propositions of ✱20–✱37 for classes and relations of every type. Here, but for a few of
-  them, they are proved for classes of terms and relations between terms. For classes of classes, relations between
-  relations and so on, what ✱37–✱43 use of them is proved, and the rest is not
-  ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md)). ✱38 and ✱40–✱43 are proved for things of any kind.
-- **Scope.** The text is that of the 1910 edition. The axiom of reducibility (✱12·1, ✱12·11) is a primitive proposition, as
-  in PM. This section is about the numbered items only: PM's remarks between them are followed up in
-  [PM_CLAIMS.md](PM_CLAIMS.md), which has not yet reached those of ✱30–✱43. No theorem shows that the embedding matches PM's
-  formulas exactly ([SEMANTICS.md](SEMANTICS.md)).
 
-`tests/test_part_one.py` compares the numbers and the lists of this section with the item list and the Lean statements.
+  <details><summary>The 49 propositions</summary>
+
+  ✱22·94, ✱22·95; ✱23·94, ✱23·95; ✱31·51, ✱31·52; ✱35·93, ✱35·931, ✱35·932; ✱37·706, ✱37·707, ✱37·71, ✱37·711,
+  ✱37·712, ✱37·713; ✱38·1, ✱38·101, ✱38·11, ✱38·12, ✱38·13, ✱38·131, ✱38·21, ✱38·22, ✱38·23, ✱38·24, ✱38·3, ✱38·31;
+  ✱40·1, ✱40·62, ✱40·7; ✱41·1; ✱42·2, ✱42·21, ✱42·22; ✱43·1, ✱43·101, ✱43·102, ✱43·11, ✱43·111, ✱43·112, ✱43·12,
+  ✱43·121, ✱43·122, ✱43·31, ✱43·311, ✱43·312, ✱43·34, ✱43·4, ✱43·401.
+
+  </details>
+
+- **A variable that the formula does not show.** Beside those, 19 propositions are proved given one or two variables that do not
+  occur in the formula, since in Lean there may be no variables of a type. PM says that the "assumption that there is something
+  is involved in the use of the real variable" (p. 239).
+
+  <details><summary>The 19 propositions</summary>
+
+  ✱10·25, ✱10·251, ✱10·33, ✱10·34, ✱10·36, ✱10·37; ✱11·43, ✱11·46, ✱11·47, ✱11·56, ✱11·57, ✱11·59, ✱11·61; ✱22·351;
+  ✱23·351; ✱24·1, ✱24·52; ✱25·1, ✱25·52.
+
+  </details>
+
+- **Scope.** The text is that of the 1910 edition. The axiom of reducibility (✱12·1, ✱12·11) is a primitive proposition, as
+  in PM. This section is about the numbered items only. [PM_CLAIMS.md](PM_CLAIMS.md) lists claims that PM makes about its system in
+  the Introduction and ✱1–✱21, and two remarks of ✱23 and ✱25; the rest of ✱22–✱43 has not been read for it. No theorem shows that
+  the embedding matches PM's formulas exactly ([SEMANTICS.md](SEMANTICS.md)).
+
+`tests/test_part_one.py` checks the totals of this section, the assertions not proved in the main system, and the lists of 20,
+49 and 19 against the item list and the Lean statements. It does not check the rest, the corrections and readings of the print
+among it.
 
 ## Not yet done
 
 - ✱14·3 as printed: it needs a type of propositions, so it is proved as a schema,
   one theorem per instance;
-- the rest of ✱20–✱25 for classes of classes; what ✱37, ✱38 and ✱40–✱43 use of it is proved
+- the rest of ✱20–✱37 for classes of classes, relations between relations and so on; what ✱37–✱43 use of it is proved
   ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md));
-- ✱35·7 for descriptions of classes (D'R, ᗡ'R and C'R), with which PM illustrates it; it is proved for descriptions of
+- ✱35·7 for descriptions of classes, which D, ᗡ and C, PM's examples of its use, give; it is proved for descriptions of
   terms;
 - ✱50 onward; functions of three or more arguments; the 1925 second edition.
 
@@ -130,14 +172,14 @@ Different files count different things. These are the units, and how they relate
     rule restated. Counted here are 49 propositions whose Lean statement has a premise that PM does not print, or prints
     only in part ([the list](#what-is-formalized-of-part-i)): four of ✱22 and ✱23, 23 of ✱30–✱38, three of ✱40 and 19 of
     ✱41–✱43. [FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) says for which functions and signs the premises are
-    proved.
+    proved. Counted too are the 19 proved given a variable that PM's formula does not show.
   - **Proof compared with PM**: proved, with a ledger row that records what PM gives for the proof (a *Dem.*, a hint or
     a reference to an earlier proof) and what the Lean proof uses (`pm-lines` or `pm-lines+extra`; in
     `replay_ledger.json`, `FAITHFUL` or `REPAIRED`). For 37 propositions of ✱33, ✱35 and ✱43 PM prints no proof, hint or
-    reference. Thirty-three rows compare the proof with that of an earlier proposition. The other four record how
-    ✱35·473, ✱35·474, ✱43·1 and ✱43·101 are derived from ✱35·471, ✱35·472, ✱38·1 and ✱38·101 respectively. The count
-    includes these 37, and it includes proofs that take another way: ✱20·59 is not proved by its Dem., nor ✱35·94,
-    ✱35·941 and ✱35·942 by their hints, and in some others a step is made another way. See
+    reference. Thirty-two rows compare the proof with that of an earlier proposition, and ✱43·102's with that of the later
+    ✱43·2. The other four record how ✱35·473, ✱35·474, ✱43·1 and ✱43·101 are derived from ✱35·471, ✱35·472, ✱38·1 and
+    ✱38·101 respectively. The count includes these 37, and it includes proofs that take another way: ✱20·59 is not
+    proved by its Dem., nor ✱35·94, ✱35·941 and ✱35·942 by their hints, and in some others a step is made another way. See
     [FIDELITY.md](FIDELITY.md#the-labels).
 - **Primitive-rule restatement.** A numbered assertion of PM that is a primitive rule of the embedding, so
   its "proof" is the rule itself. There are four: ✱9·2, ✱9·25, ✱10·1 and ✱10·12. They count as stated, not

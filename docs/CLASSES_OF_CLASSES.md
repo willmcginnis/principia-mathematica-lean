@@ -287,7 +287,8 @@ What ✱41 to ✱43 add (PM/KindProducts.lean and the files of the three chapter
 kinds, ṗ'λ and ṡ'λ for a class of such relations, and R ‖ S. ✱42·2 has a relation of relations to relations, and ✱42·21 and ✱42·22
 one a step higher.
 
-Not built yet: the analogues of the rest of ✱20–✱25 for classes of classes, each by repeating the proof as p. 206 says.
+Not built yet: the analogues of the rest of ✱20–✱25 for classes of classes, each by repeating the proof as p. 206 says, and
+those of the rest of ✱30–✱37.
 
 ## Size
 

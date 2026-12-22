@@ -5,16 +5,17 @@ a proof assistant. PM's formulas and rules of proof are represented inside Lean,
 derivation made with them. This is called a deep embedding.
 
 Part I of Volume I, ✱1–✱43, is formalized, but for the exceptions listed under
-[What is formalized of Part I](docs/PROGRESS.md#what-is-formalized-of-part-i). Volume I runs to ✱97. Three kinds of
+[What is formalized of Part I](docs/PROGRESS.md#what-is-formalized-of-part-i). Volume I runs to ✱97. Four kinds of
 exception matter most to a reader:
 
+- PM means the propositions of ✱20–✱37 for classes and relations of every type, and here most of them are proved for classes
+  of terms and relations between terms, with the forms for classes of classes and the like that the later chapters use;
 - a few numbered assertions are not proved, because they are rules of the embedding or built into its syntax;
-- a few are not stated as the 1910 edition prints them, because we read the print there as a slip. Whitehead and Russell
-  corrected some of these themselves;
-- some have in Lean a premise that PM does not print, or prints only in part. This does not correct PM: a letter in a
-  Lean statement may also stand for functions that PM's notation does not form, and the premises are there for those
-  functions. [Conditions that PM does not print](docs/FIDELITY.md#conditions-that-pm-does-not-print) says for which
-  functions and signs they are proved.
+- a few are not stated as the 1910 edition prints them, because we read the print there as a slip, in some places with
+  Whitehead and Russell's own published correction;
+- some have in Lean a premise that PM does not print, or prints only in part, since a letter in a Lean statement may also
+  stand for functions that PM's notation does not form
+  ([Conditions that PM does not print](docs/FIDELITY.md#conditions-that-pm-does-not-print)).
 
 PM gives two methods for propositions with "for every" and "there exists", one in ✱9 and one in ✱10. The later chapters
 are built here on ✱10's, and ✱9 is also proved by its own method. As formalized here, the two methods prove the same

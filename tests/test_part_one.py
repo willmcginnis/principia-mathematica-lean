@@ -1,8 +1,9 @@
-"""docs/PROGRESS.md's section on Part I (✱1–✱43) says what is formalized and lists the exceptions. Its numbers, the
-assertions it lists as not proved in the main system, and the propositions it lists as having a premise that PM does not
-print are compared with data/vol1_items.json and with the statements that Lean gives (data/statements.tsv), and so is the
-table of docs/FIDELITY.md that counts those premises. What the section says about the statements themselves (corrections,
-notation) is not checked here."""
+"""docs/PROGRESS.md's section on Part I (✱1–✱43) says what is formalized and lists the exceptions. Compared here with
+data/vol1_items.json and with the statements that Lean gives (data/statements.tsv): its totals; the assertions it lists as
+not proved in the main system, by the reason given; and the propositions it lists as having a letter for something higher
+than classes of terms and relations between terms, a premise that PM does not print, or a variable that the formula does
+not show. So is the table of docs/FIDELITY.md that counts those premises. What the section says about the statements
+themselves (corrections, readings, notation) is not checked here."""
 import json
 import re
 import unittest
@@ -10,6 +11,9 @@ import unittest
 from common import DATA, ROOT
 
 PREMISE = re.compile(r"\bPM\.(?:(Double)|ClsExt|RelExt|QF\.symGiven)\b")
+HIGHER = re.compile(r"PM\.QF V\) →")                     # a class or relation as an argument
+VARIABLE = re.compile(r"V (?:\w+|\([^()]*\))")             # the type of a term
+FUNCTIONS = {"F", "G", "φ", "ψ"}                          # letters for a function of a class or relation
 
 
 def number(name):
@@ -20,6 +24,23 @@ def number(name):
 
 def numbers(text):
     return re.findall(r"✱\d+·\d+", text)
+
+
+def letters(text):
+    """The letters a statement (data/statements.tsv) takes before the colon, with their types, and what follows."""
+    found, at = [], 0
+    while text[at] in "([{":
+        depth, end = 0, at
+        while True:
+            depth += {"(": 1, "[": 1, "{": 1, ")": -1, "]": -1, "}": -1}.get(text[end], 0)
+            end += 1
+            if not depth:
+                break
+        names, colon, kind = text[at + 1:end - 1].partition(" : ")
+        if colon:
+            found += [(name, kind) for name in names.split()]
+        at = end + 1
+    return found, text[at:]
 
 
 def section(page, heading):
@@ -44,7 +65,7 @@ class TestPartOne(unittest.TestCase):
         self.statement = {}
         for row in (DATA / "statements.tsv").read_text(encoding="utf-8").splitlines()[1:]:
             name, kind, _, text = row.split("\t")
-            if kind == "theorem" and number(name):
+            if kind == "theorem" and number(name) in self.assertions:
                 self.statement[number(name)] = text
         self.text = section("PROGRESS.md", "What is formalized of Part I")
         self.flat = " ".join(self.text.split())
@@ -54,23 +75,58 @@ class TestPartOne(unittest.TestCase):
         self.assertIn(f"each of its {count['assertion']:,} numbered assertions is proved, and its {count['Df']} definitions, "
                       f"{count['Pp']} primitive propositions and {count['rule/prose']} rules stated in words", self.flat)
 
+    def listed(self, pattern, text=None):
+        """The numbers that the section lists in the place given by `pattern`."""
+        m = re.search(pattern, self.flat if text is None else " ".join(text.split()))
+        self.assertIsNotNone(m, pattern)
+        return numbers(m[1])
+
     def test_the_assertions_not_proved_in_the_main_system(self):
-        rules = numbers(re.search(r"- (✱9·2, .*?) are rules of that system", self.flat)[1])
-        first, last = numbers(re.search(r"- (✱9·3 to ✱9·521) are not stated in it", self.flat)[1])
+        restated = self.listed(r"- (✱9·2, .*?) are rules of that system")
+        first, last = self.listed(r"- (✱9·3 to ✱9·521) are not stated in it")
         nine = [i for i, cat in self.items if cat == "assertion" and i.startswith("✱9·")]
         apart = nine[nine.index(first):nine.index(last) + 1]
-        syntax = numbers(re.search(r"The assertions (.*?), about significance", self.flat)[1])
+        rules = self.listed(r"Four of them, (.*?), are proved as rules")
+        syntax = self.listed(r"and so are not proved: (.*?)\. ")
+        self.assertCountEqual(restated, ["✱9·2", "✱9·25", "✱10·1", "✱10·12"])
+        self.assertCountEqual(rules, ["✱20·62", "✱20·633", "✱21·62", "✱21·633"])
+        self.assertCountEqual(syntax, ["✱20·631", "✱20·632", "✱21·631", "✱21·632"])
         self.assertEqual(self.assertions - set(self.statement), set(apart) | set(syntax))
-        self.assertLessEqual(set(rules), self.assertions & set(self.statement))
-        proved = len(self.assertions & set(self.statement)) - len(rules)
+        self.assertLessEqual(set(restated) | set(rules), set(self.statement))
+        proved = len(self.statement) - len(restated)
         self.assertIn(f"{proved:,} of the {len(self.assertions):,} are proved in it", self.flat)
         self.assertIn(f"all its {len(nine)} assertions are proved there", self.flat)
 
+    def same(self, listed, have):
+        self.assertEqual(sorted(listed), sorted(have))      # each once, none missing, none too many
+
+    def test_the_higher_letters(self):
+        """Of ✱20–✱37: a letter that is a class of classes or of relations, or a relation with a class as a term."""
+        have = {i for i, text in self.statement.items() if 20 <= int(i[1:].split("·")[0]) <= 37
+                and any(HIGHER.search(kind) and name not in FUNCTIONS for name, kind in letters(text)[0]
+                        if "PM.QThm" not in kind)}
+        item = bullet(self.text, "**Classes of classes.**")
+        self.same(self.listed(r"The \d+ have a letter one step higher\.(.*?) it is a relation that has", item), have)
+        flat = " ".join(item.split())
+        self.assertIn(f"in all but {len(have)} of them", flat)
+        self.assertIn(f"The {len(have)} have a letter", flat)
+
     def test_the_premises(self):
         have = {i for i, text in self.statement.items() if PREMISE.search(text)}
-        listed = numbers(bullet(self.text, "**A premise that PM does not print"))
-        self.assertEqual(sorted(listed), sorted(have))      # each once, none missing, none too many
+        self.same(numbers(bullet(self.text, "**A premise that PM does not print")), have)
         self.assertIn(f"{len(have)} propositions have one in Lean", self.flat)
+        self.assertIn(f"The {len(have)} propositions</summary>", self.flat)
+
+    def test_the_variables_not_shown(self):
+        have = set()
+        for i, text in self.statement.items():
+            found, formula = letters(text)
+            if any(VARIABLE.fullmatch(kind) and not re.search(rf"(?<![\w.]){name}(?!\w)", formula)
+                   for name, kind in found):
+                have.add(i)
+        self.same(numbers(bullet(self.text, "**A variable that the formula does not show.")), have)
+        self.assertIn(f"{len(have)} propositions are proved given one or two variables", self.flat)
+        self.assertIn(f"The {len(have)} propositions</summary>", self.flat)
 
     def test_the_table_of_premises(self):
         """docs/FIDELITY.md, "Conditions that PM does not print": how many are on a letter, on ♀, on both."""

@@ -10,20 +10,21 @@ fields are described in [data/README.md](../data/README.md); the counts below ar
 The ledgers cover ✱2–✱5, ✱9 by its own method, and each formalized chapter from ✱11 on. A row compares the proof with
 PM's *Dem.* or bracketed hint where one is given. Where PM refers to an earlier proof instead ("Proof as in ✱35·93", or
 the note after ✱32·35 for ✱32·31 to ✱32·35), the comparison is with that proof. For 37 propositions of ✱33, ✱35 and ✱43
-PM prints no proof, hint or reference. Thirty-three rows compare the proof with that of an earlier proposition. The
-other four record how ✱35·473, ✱35·474, ✱43·1 and ✱43·101 are derived from ✱35·471, ✱35·472, ✱38·1 and ✱38·101
-respectively. A Lean step may combine several printed steps, and a printed step may require several Lean steps; the
-docstrings and ledgers record the differences. Steps that PM leaves tacit throughout are done silently, and a file
-header lists them: `PM/Replay2.lean`'s for ✱2–✱5, and `PM/Star11.lean`'s from ✱11 on (Syll, ✱3·2, ✱4·21, ✱4·22, the
-definitions, and ✱10·11 with ✱10·27/271/28/281, pp. 161–162). Every other proposition a proof needs is recorded per
-proposition, in a ledger, with the reason. ✱9–✱10 name their tacit steps in each docstring.
+PM prints no proof, hint or reference. Thirty-two rows compare the proof with that of an earlier proposition, and
+✱43·102's with that of the later ✱43·2. The other four record how ✱35·473, ✱35·474, ✱43·1 and ✱43·101 are derived from
+✱35·471, ✱35·472, ✱38·1 and ✱38·101 respectively. A Lean step may combine several printed steps, and a printed step
+may require several Lean steps; the docstrings and ledgers record the differences. Steps that PM leaves tacit
+throughout are done silently, and a file header lists them: `PM/Replay2.lean`'s for ✱2–✱5, and `PM/Star11.lean`'s from
+✱11 on (Syll, ✱3·2, ✱4·21, ✱4·22, the definitions, and ✱10·11 with ✱10·27/271/28/281, pp. 161–162). Every other
+proposition a proof needs is recorded per proposition, in a ledger, with the reason. ✱9–✱10 name their tacit steps in
+each docstring.
 
 ## The labels
 
 Each ledger row has a `fidelity` field:
 
 - **`pm-lines`**: the proof uses only the propositions cited in the proof or hint that it is compared with (translated,
-  where that is an earlier proposition's), and the steps PM leaves tacit throughout.
+  where that is another proposition's), and the steps PM leaves tacit throughout.
 - **`pm-lines+extra`**: the proof uses at least one proposition that is not cited there. `extra_used` lists them and
   `reason` says why. The label does not say how closely such a proof keeps to PM's lines. ✱20·59 is not proved
   by its Dem., nor ✱35·94, ✱35·941 and ✱35·942 by their hints. In ✱5·36, ✱5·54, ✱20·19, ✱21·19, ✱30·41, ✱37·12, ✱37·24, ✱37·702,
@@ -446,7 +447,8 @@ hint for 17, among them ✱40·36 and ✱40·41 ("[Similar proof]", above), and 
 - a class put for R'y, R⃗'y, R⃖'x, D'R, ᗡ'R or C'R, as in ✱32–✱37.
 
 Where a proof takes another way than PM's Dem. or hint, its row says so:
-- ✱40·27: the two factors of a product are exchanged by ✱22·51 in two places, and the Dem. leaves this out.
+- ✱40·27: the two factors of a product are exchanged in two places by the lines of ✱22·51 (`qnullComm`), and the Dem. leaves
+  this out.
 - ✱40·37: the steps of ✱10·33 and ✱11·26 are made as one, by ✱10·1 under (∃y), and one half of ✱10·37 is used.
 - ✱40·41: the step of ✱14·205 is made by ✱13·191. In ✱40·42 two lines are taken as one, and ✱20·42 is not used.
 - ✱40·63: the lines of ✱33·41 are taken from ✱33·131, and ✱37·704 is had from ✱37·62 and ✱32·12; ✱40·64 is made in the same way.
@@ -455,7 +457,7 @@ Where a proof takes another way than PM's Dem. or hint, its row says so:
 - ✱40·69: the case α = Λ is taken with the hypothesis ∼∃!α, and what the Dem. has from ✱40·6 is had from ✱40·53 and ✱10·53;
   the lines of ✱40·62 are used for the class that is put for C'P.
 - ✱40·7: the step of ✱13·19 is had from the fact that a predicative function gives the class ♀y''α. In ✱40·71 ✱38·31 is not
-  used, since α ♀,, y is the same expression as ♀y''α by the definitions.
+  used, since by the definitions ♀,,y''κ and ♀y'''κ are the same expression.
 - ✱40·8: the steps of ✱11·62 and ✱40·13 are made under the hypotheses α ∈ κ, x ∈ α and xRy.
 
 ✱40·1, ✱40·62 and ✱40·7 have a condition that PM does not print, or prints in part
@@ -465,10 +467,15 @@ Where a proof takes another way than PM's Dem. or hint, its row says so:
 proof, "when they are exactly analogous to those of propositions with the same decimal part in ✱40" (p. 331). They are
 `analogue`: each is compared with the Dem. or hint of that proposition of ✱40, with its citations translated from classes to
 relations. Of the other 19 PM gives 12 a Dem., two a hint and five "Proof as in" an earlier number of ✱41 (✱41·31, ✱41·341,
-✱41·351, ✱41·41, ✱41·44). The one `pm-lines` row is ✱41·26. The commonest extras are those of ✱40, with two more:
-- in ✱41·1 to ✱41·27 there are two variables, x and y, where ✱40 has one, and the second is brought through by ✱11·2 and ✱10·21;
-- D, ᗡ, C, Cnv, α↿ and the like are relations that belong to a function, and x(ṡ'R''β)y is read for all of them by one lemma
-  (`KRel.rsumAt`), which has the steps of ✱38·13 and ✱13·195.
+✱41·351, ✱41·41, ✱41·44). The one `pm-lines` row is ✱41·26, whose proof uses ✱11·23 and ✱11·55 of ✱40·26's Dem. twice, for y and
+for x. The commonest extras are those of ✱40, with one more: in ✱41·15, ✱41·151 and ✱41·27 the lines of ✱40 are taken for y, and x
+is brought through by ✱11·2 and ✱10·21.
+
+Three lemmas read a sum or product of R''β for a relation R that belongs to a function:
+- `KRel.rsumAt`, with the steps of ✱38·13 and ✱13·195, for the operations of ✱41·34, ✱41·341, ✱41·35 and ✱41·351, whose values
+  are relations;
+- `KRel.productAt` and `KRel.sumAt`, with ✱40·41 and ✱40·4, for D, ᗡ and C, whose values are classes: the products in ✱41·4,
+  ✱41·41 and ✱41·42, and the sums in ✱41·43 and ✱41·44.
 
 Where a proof takes another way than PM's Dem. or hint, its row says so:
 - ✱41·342: ✱36·11 and ✱35·21 are used in one, and ✱37·35, which the Dem. does not name, takes the step to the class of the
@@ -486,9 +493,11 @@ Where a proof takes another way than PM's Dem. or hint, its row says so:
 **✱43** (37 propositions; `star43_ledger.json`), as recorded: ✱43 0 / 37 of 37. PM says that the propositions are "for the most
 part immediate consequences of the definitions, and proofs are therefore usually omitted" (p. 341). It gives six a Dem., nine
 a hint and four "Proof as in" an earlier number of ✱43 (✱43·201, ✱43·202, ✱43·421, ✱43·491), which are `analogue`. The other 18
-have `none`, and the row names the proposition whose proof is compared. Where a proof takes another way:
-- ✱43·201 to ✱43·22: the lines of ✱43·2 are made once, for any relations that belong to functions (`KRel.prodEq`), so that
-  ✱43·1 and ✱43·101 are not used. ✱43·31 to ✱43·312 are made once in the same way (`qlimWhole`).
+have `none`. Sixteen rows name the proposition whose proof is compared, and ✱43·1 and ✱43·101 are ✱38·1 and ✱38·101 for the
+sign ❘. Where a proof takes another way:
+- ✱43·201 to ✱43·22: the lines of ✱43·2 are made once, for any relations that belong to functions (`KRel.prodEq`), with no
+  direct use of ✱43·1 or ✱43·101. Where R ‖ S occurs, in ✱43·202 and ✱43·21 to ✱43·22, ✱43·102 is used (`qrelPar`), and its proof
+  uses both. ✱43·31 to ✱43·312 are made once in the same way (`qlimWhole`).
 - ✱43·4, ✱43·401: ✱43·11 and ✱43·111 are used where the hint has ✱43·1 and ✱43·101.
 - ✱43·43, ✱43·5: ✱34·21 regroups the factors, which PM does not name.
 
@@ -862,12 +871,12 @@ is refuted in Lean. It has β for the printed α, as the second edition has.
 - **✱41, ✱42, ✱43** (pp. 331–342), each of the 92 numbered items and each Dem. read on the 1910 scan. In the print itself:
   - **✱43·491** (p. 342) is printed "⊢ : s'ᗡ''λ ⊂ β . ⊃ . (❘R) ↾ λ = {❘(α ↿ R)} ↾ λ", where the second edition has β ↿ R
     (1925, p. 326). The hypothesis does not have α. The printed statement is refuted in Lean, for classes and relations
-    of individuals and for every system (`not_qthm_star43_491_printed`): with α = Λ, β = V, R = V̇ and λ = V it gives V̇
-    ❘ V̇ = V̇ ❘ (Λ ↿ V̇), of which the first holds between any two individuals and the second between none. With β it
-    follows from ✱43·481, as "Proof as in ✱43·49" asks, and that is the statement here. PM uses it so: the Dem. of
-    ✱74·75 (p. 496) has s'ᗡ''λ ⊂ α among its hypotheses and takes (❘Q) ↾ λ = {❘(α ↿ Q)} ↾ λ from ✱43·491, with one class
-    in both places. We found no published correction: the authors' lists have no entry for it. Both readings of the
-    print were made by an AI model on page images, and await a person's check.
+    of individuals and for every system on the variables of one model (`not_qthm_star43_491_printed`, `tagModel.den`):
+    with α = Λ, β = V, R = V̇ and λ = V it gives V̇ ❘ V̇ = V̇ ❘ (Λ ↿ V̇), of which the first holds between any two
+    individuals and the second between none. With β it follows from ✱43·481, as "Proof as in ✱43·49" asks, and that is
+    the statement here. PM uses it so: the Dem. of ✱74·75 (p. 496) has s'ᗡ''λ ⊂ α among its hypotheses and takes (❘Q)
+    ↾ λ = {❘(α ↿ Q)} ↾ λ from ✱43·491, with one class in both places. We found no entry for it in the authors' errata
+    lists. Both readings of the print were made by an AI model on page images, and await a person's check.
   - ✱41·35 (p. 333): the last line of the Dem. has = for ≡. ✱41·5 (p. 334): the third line of the Dem. opens "(∃y" and does not
     close the bracket. The statements are not affected, and the published lists have no entry for either.
 
