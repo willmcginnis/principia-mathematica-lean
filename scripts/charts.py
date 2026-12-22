@@ -14,11 +14,11 @@ line colours of the roadmap's boxes are added here, from GitHub's own page colou
 
 Each colour has one meaning in this repository:
 
-    done         green    a task, milestone or check done; an assertion proved along PM's lines
+    done         green    a task, milestone or check done; an assertion proved, its proof compared with PM's in a ledger
     in progress  blue     a task or milestone under way; an assertion stated, not proved
     not started  gray     a task or milestone not started; an assertion not stated
     superseded   pale     (kept for the shared palette; not used yet)
-    aqua                  an assertion proved, with no ledger record of following PM's lines
+    aqua                  an assertion proved, with no such comparison in a ledger
     violet, orange,       the roadmap's groups 1 to 4 (roadmap charts only)
     yellow, magenta
 
@@ -71,8 +71,8 @@ WIDE = set("✱⟷⊢≡—→")
 
 # The four parts an assertion falls into, in bar order, with the colour of each.
 COVERAGE = (
-    ("followed", "done", "proved along PM's lines"),
-    ("proved_only", "aqua", "proved, with no ledger record of following PM's lines"),
+    ("followed", "done", "proved, the proof compared with PM's"),
+    ("proved_only", "aqua", "proved, with no such comparison in a ledger"),
     ("stated_only", "in progress", "stated, not proved"),
     ("not_stated", "not started", "not stated"),
 )
@@ -335,15 +335,15 @@ def volumes_chart(p: dict, theme: dict) -> str:
     body.append(label(16, y + 15, name2, theme["ink"], bold=True))
     body.append(label(bar_x, y + 11, vol2_labels_text(v2), theme["ink2"], size=11))
     body.append(label(bar_x, y + 25, f"{num(v2['stated'])} stated, {num(v2['proved'])} proved, "
-                      f"{num(v2['followed'])} along PM's lines", theme["ink2"], size=11))
+                      f"{num(v2['followed'])} proofs compared with PM's", theme["ink2"], size=11))
     y += 36
     body.append(label(16, y + 15, "Vol III", theme["ink"], bold=True))
     body.append(label(bar_x, y + 15, "not yet counted: its proofread text is not yet published",
                       theme["ink2"], size=11))
     y += 30
     description = (f"At commit {commit}. Vol I: {num(v1['proved'])} of {num(v1['assertions'])} "
-                   f"numbered assertions proved ({v1['proved_pct']}%), {num(v1['followed'])} of them "
-                   f"along PM's lines, {num(v1['stated'])} stated. By range: "
+                   f"numbered assertions proved ({v1['proved_pct']}%), {num(v1['followed'])} of the proofs "
+                   f"compared with PM's, {num(v1['stated'])} stated. By range: "
                    + "; ".join(f"{name} {num(c['proved'])} of {num(c['assertions'])} proved"
                                for name, c in p["vol1_by_range"].items())
                    + f". Vol II: {vol2_labels_text(v2)}; {num(v2['stated'])} stated, {num(v2['proved'])} "
@@ -352,8 +352,8 @@ def volumes_chart(p: dict, theme: dict) -> str:
 
 
 def chapter_note(c: dict) -> str:
-    """The label of a chapter's bar, from the record's flags: how many are proved, and along PM's lines where a
-    ledger says so; for a chapter counted by ✱10's method, which keeps no ledger, that method, and where the
+    """The label of a chapter's bar, from the record's flags: how many are proved, and how many of the proofs
+    a ledger compares with PM's; for a chapter counted by ✱10's method, which keeps no ledger, that method, and where the
     chapter by its own method is reported if it has one."""
     note = f"{c['proved']} of {c['assertions']} proved"
     if c["star10_method"]:
@@ -361,7 +361,7 @@ def chapter_note(c: dict) -> str:
         own = c["own_method"]
         note += (f"✱{c['chapter']}'s own method: {own['page']}" if own else "no per-proposition ledger")
     elif c["ledger"]:
-        note += f"; {c['followed']} along PM's lines"
+        note += f"; {c['followed']} compared with PM's"
     else:
         note += "; no ledger"
     return note
@@ -374,7 +374,7 @@ def chapters_subtitle(p: dict) -> str:
         return ""
     names = " and ".join(f"✱{c['chapter']}" for c in s10)
     out = (f" {names} {'are' if len(s10) > 1 else 'is'} counted here by ✱10's method, which keeps no "
-           "per-proposition ledger, so none of their proofs is recorded as along PM's lines.")
+           "per-proposition ledger, so none of their proofs is counted as compared with PM's.")
     for c in s10:
         own = c["own_method"]
         if own:
@@ -454,7 +454,7 @@ def checks_chart(p: dict, theme: dict) -> str:
 
 
 def history_chart(h: dict, theme: dict) -> str:
-    """Vol I assertions proved, and along PM's lines, at each release, as stacked steps by date."""
+    """Vol I assertions proved, and proofs compared with PM's, at each release, as stacked steps by date."""
     points = h["points"]
     measured = [pt for pt in points if pt["measured"]]
     if not measured:
@@ -465,8 +465,8 @@ def history_chart(h: dict, theme: dict) -> str:
                       f"each commit is chosen), out of the {num(total)} numbered assertions of Vol I. "
                       "From data/progress_history.json; the same counts are in the table of "
                       "docs/HISTORY.md.", theme)
-    entries = [("swatch", "done", "proved along PM's lines"),
-               ("swatch", "aqua", "proved, with no ledger record of following PM's lines"),
+    entries = [("swatch", "done", "proved, the proof compared with PM's"),
+               ("swatch", "aqua", "proved, with no such comparison in a ledger"),
                ("glyph", "not started", "release not measurable")]
     parts, y = legend(16, y + 12, entries, theme)
     body.extend(parts)
@@ -520,14 +520,14 @@ def history_chart(h: dict, theme: dict) -> str:
     lx = right + 10
     body.append(label(lx, py(last["proved"]) + 4, f"{num(last['proved'])} proved", theme["ink"],
                       size=12, bold=True))
-    body.append(label(lx, py(last["followed"]) + 18, f"{num(last['followed'])} along", theme["ink2"],
+    body.append(label(lx, py(last["followed"]) + 18, f"{num(last['followed'])} proofs", theme["ink2"],
                       size=11))
-    body.append(label(lx, py(last["followed"]) + 32, "PM's lines", theme["ink2"], size=11))
+    body.append(label(lx, py(last["followed"]) + 32, "compared with PM's", theme["ink2"], size=11))
     height = bottom + 34
-    description = ("Vol I numbered assertions proved, and proved along PM's lines, at each release: "
+    description = ("Vol I numbered assertions proved, and proofs compared with PM's, at each release: "
                    + "; ".join((f"{pt['version']} ({pt['date']})" if pt["version"] else pt["date"]) + ": "
                                + (f"{num(pt['vol1']['proved'])} proved, "
-                                  f"{num(pt['vol1']['followed'])} along PM's lines"
+                                  f"{num(pt['vol1']['followed'])} compared"
                                   if pt["measured"] else "not measurable")
                                for pt in points) + ".")
     return document("Vol I over time", description, height, body, theme)
@@ -617,15 +617,15 @@ def chart_specs(progress: dict, history: dict, roadmap: dict) -> dict:
     met = sum(milestone_state(m, leaves) == "done" for m in ms)
     commit = progress["meta"]["commit"][:7]
     measured = [pt for pt in history["points"] if pt["measured"]]
-    parts = ("proved along PM's lines, proved with no ledger record of following PM's lines, stated only and "
-             "not stated")
+    parts = ("proved with the proof compared with PM's, proved with no such comparison in a ledger, stated only "
+             "and not stated")
     volumes_short = (f"Bar chart: for Vol I and each of its ranges, the numbered assertions {parts}. Vol II, "
                      "whose assertion total is unknown, is given as its count of numbered labels, definitions "
                      "included. The counts are in the tables of docs/PROGRESS.md.")
     return {
         "volumes": (
             (f"Bar chart at commit {commit}: Vol I has {num(v1['proved'])} of {num(v1['assertions'])} "
-             f"numbered assertions proved, {num(v1['followed'])} of them along PM's lines; one bar for "
+             f"numbered assertions proved, {num(v1['followed'])} of the proofs compared with PM's; one bar for "
              f"each range of Vol I. Vol II: {vol2_labels_text(progress['vol2'])}. The counts are in the "
              "tables below."),
             volumes_short,
@@ -641,7 +641,7 @@ def chart_specs(progress: dict, history: dict, roadmap: dict) -> dict:
             None,
             lambda theme: checks_chart(progress, theme)),
         "history": (
-            (f"Stacked step chart: Vol I numbered assertions proved, and proved along PM's lines, at each "
+            (f"Stacked step chart: Vol I numbered assertions proved, and proofs compared with PM's, at each "
              f"of the {len(history['points'])} dated releases ({len(measured)} measured). The counts are "
              "in the table below."),
             None,

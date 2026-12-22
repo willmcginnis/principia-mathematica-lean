@@ -131,7 +131,7 @@ only at a major milestone ([docs/MAINTAINING.md](docs/MAINTAINING.md)).
 <!-- generated:chart-volumes:start -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/charts/volumes-dark.svg">
-  <img alt="Bar chart: for Vol I and each of its ranges, the numbered assertions proved along PM&#x27;s lines, proved with no ledger record of following PM&#x27;s lines, stated only and not stated. Vol II, whose assertion total is unknown, is given as its count of numbered labels, definitions included. The counts are in the tables of docs/PROGRESS.md." src="docs/charts/volumes-light.svg" width="880">
+  <img alt="Bar chart: for Vol I and each of its ranges, the numbered assertions proved with the proof compared with PM&#x27;s, proved with no such comparison in a ledger, stated only and not stated. Vol II, whose assertion total is unknown, is given as its count of numbered labels, definitions included. The counts are in the tables of docs/PROGRESS.md." src="docs/charts/volumes-light.svg" width="880">
 </picture>
 <!-- generated:chart-volumes:end -->
 
