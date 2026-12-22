@@ -66,11 +66,11 @@ import PM.Star37
   ✱12·1, ✱12·11). For a class of classes, or a class of any other kind of thing, it holds when the defining function
   is extensional (`Arg.given_of_ext`), which PM treats as automatic (✱20·11, p. 200). It is proved for every class of
   classes of terms that `ClsExpr` builds and for every class of relations between terms that `RelExpr` builds
-  (`Arg.given_clsExpr`, `Arg.given_relExpr`), so for these letters the six hold as printed. The premise on κ in ✱37·71
-  is of this sort. Each of the six propositions implies it (`check_star38_1_given_needed` and those after it), and
-  without it the six are not theorems for every Lean function (the counter-models at the end). No other letter has a
-  premise: u, x in ✱38·1, y in ✱38·101, and the letters of the other seven propositions may be any Lean function that
-  stands for a symbol of the kind.
+  (`Arg.given_clsExpr`, `Arg.given_relExpr`), so for these letters the six hold as printed for a sign ♀ satisfying
+  `Double`. The premise on κ in ✱37·71 is of this sort. Each of the six propositions implies it
+  (`check_star38_1_given_needed` and those after it), and without it the six are not theorems for every Lean function
+  (the counter-models at the end). No other letter has a premise: u, x in ✱38·1, y in ✱38·101, and the letters of the
+  other seven propositions may be any Lean function that stands for a symbol of the kind.
 
   Scope, as in PM/Star33.lean: the smallest printed proposition a description occurs in, and of several the one
   written first has the larger scope. A chain of identities is the product of its links (✱38·11, ✱38·22, ✱38·3), and

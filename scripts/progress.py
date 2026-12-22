@@ -8,12 +8,14 @@ the same commit (and, for every point of the history, from the commit the record
   Vol II  data/vol2_labels.json, the distinct ✱-labels printed in bold in Project Gutenberg eBook #78255's
           HTML: an upper bound, definitions included;
   Vol III not counted (the Distributed Proofreaders text is not yet published).
-Stated and proved use the rules of docs/FORMALIZATION_COMPARISON.md; the third count is not that table's F:
+Stated and proved use the rules of docs/FORMALIZATION_COMPARISON.md, apart from the premises listed under Units in
+docs/PROGRESS.md; the third count is not that table's F:
   stated   an assertion with a theorem named for its PM number (t<c>_<d> for ✱2–✱5, q<c>_<d> from ✱9 on);
   proved   stated, in files with no sorry / axiom / native_decide, and not merely a primitive rule restated
            (the build and #print axioms are checked separately: AxiomCheck.lean, AllAxioms.lean);
-  followed stated and proved, with a per-proposition ledger row that compares the proof with PM's (pm-lines or
-           pm-lines+extra; replay_ledger.json's FAITHFUL / REPAIRED); ranges without a ledger count 0 and are flagged.
+  followed stated and proved, with a per-proposition ledger row that records what PM gives for the proof and what
+           the Lean proof uses (pm-lines or pm-lines+extra; replay_ledger.json's FAITHFUL / REPAIRED); ranges
+           without a ledger count 0 and are flagged.
 
 The history: one point per dated release of CHANGELOG.md (a heading "## YYYY-MM-DD" or "## X.Y.Z — YYYY-MM-DD",
 indented by at most three spaces, as Markdown allows), measured with this script at a commit that is stored
@@ -469,12 +471,12 @@ def markdown(d):
              "estimated. The unit is one of PM's numbered assertions, and "
              "**stated / proved** mean the same as S / P in the "
              "[formalization table](FORMALIZATION_COMPARISON.md), but for the premises named under "
-             "[Units](#units). **Proof compared with PM's** is defined there too. It is not that table's F, for "
+             "[Units](#units). **Proof compared with PM** is defined there too. It is not that table's F, for "
              "which the record must say that the proof follows PM's own. The counts come from the Lean files' theorem "
              "names and the ledgers; that the proofs check comes from building them. The bar shows the share "
              "proved. Footnotes ᵃ–ᵉ are below the tables.")
     L.append("")
-    L.append("| | Stated | Proved | Proof compared with PM's | Total in PM | Proved share |")
+    L.append("| | Stated | Proved | Proof compared with PM | Total in PM | Proved share |")
     L.append("|---|---|---|---|---|---|")
     L.append(f"| **Vol I** (✱{v1['chapters'][0]}–✱{v1['chapters'][1]}) | {n(v1['stated'])} | {n(v1['proved'])} | "
              f"{n(v1['followed'])}ᵃ | {n(v1['assertions'])} assertionsᵇ | {share_cell(v1['proved_pct'])} |")
@@ -484,7 +486,7 @@ def markdown(d):
     L.append("")
     L.append("Vol I by range:")
     L.append("")
-    L.append("| Range | Stated | Proved | Proof compared with PM's | Assertions | Also numbered (Df / Pp / rules in words) | Proved share |")
+    L.append("| Range | Stated | Proved | Proof compared with PM | Assertions | Also numbered (Df / Pp / rules in words) | Proved share |")
     L.append("|---|---|---|---|---|---|---|")
     for name, c in d["vol1_by_range"].items():
         fn = "ᵃ" if c["followed_not_recorded_ranges"] else ""
@@ -494,7 +496,7 @@ def markdown(d):
     L.append("")
     L.append("Vol I by chapter (chapters with at least one statement):")
     L.append("")
-    L.append("| Chapter | Subject | Pages (1910) | Stated | Proved | Proof compared with PM's | Assertions |")
+    L.append("| Chapter | Subject | Pages (1910) | Stated | Proved | Proof compared with PM | Assertions |")
     L.append("|---|---|---|---|---|---|---|")
     for c in d["vol1_by_chapter"]:
         L.append(f"| ✱{c['chapter']} | {SUBJECT.get(c['chapter'], '')} | {c['pages'][0]}–{c['pages'][1]} | "
@@ -543,8 +545,8 @@ def markdown(d):
              "of the system, so they are not counted as proved.")
     L.append(f"ᵇ Counted from the Gutenberg #78050 text with a few corrections (`data/vol1_items.json`), as in the formalization table: "
              f"{n(v1['items'])} numbered items, of which {n(v1['assertions'])} are assertions, {v1['Df']} definitions, "
-             f"{v1['Pp']} primitive propositions and {v1['rules_in_words']} rules stated in words. Only assertions "
-             "are counted as done or total.")
+             f"{v1['Pp']} primitive propositions and {v1['rules_in_words']} rules stated in words, through ✱14. "
+             "Only assertions are counted as done or total.")
     L.append(f"ᶜ The distinct ✱{v2['chapters'][0]}–✱{v2['chapters'][1]} labels printed in bold in the Gutenberg "
              "#78255 transcription (`data/vol2_labels.json`), definitions included (a label repeated in a quotation "
              "counts once), not checked item by item: an upper bound on Vol II's numbered items, not a count of its "

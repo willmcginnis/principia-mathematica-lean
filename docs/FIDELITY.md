@@ -7,16 +7,16 @@ fields are described in [data/README.md](../data/README.md); the counts below ar
 
 ## The standard
 
-The ledgers cover ✱2–✱5, ✱9 by its own method, and each formalized chapter from ✱11 on. A row compares the proof with PM's
-*Dem.* or bracketed hint where one is given. Where PM refers to an earlier proof instead ("Proof as in ✱35·93", or the
-note after ✱32·35 for ✱32·31 to ✱32·35), the comparison is with that proof. For thirteen propositions of ✱33 and six of ✱35 without a proof, hint or reference, the row names the earlier
-proposition whose proof is used for the comparison; ✱35·473 and ✱35·474 are derived from that proposition itself. A Lean
-step may combine several printed steps, and a printed step may require several Lean steps; the docstrings and ledgers
-record the differences. Steps that PM leaves tacit throughout are done silently, and a file header lists them:
-`PM/Replay2.lean`'s for ✱2–✱5, and
-`PM/Star11.lean`'s from ✱11 on (Syll, ✱3·2, ✱4·21, ✱4·22, the definitions, and ✱10·11 with
-✱10·27/271/28/281, pp. 161–162). Every other proposition a proof needs is recorded per proposition, in a
-ledger, with the reason. ✱9–✱10 name their tacit steps in each docstring.
+The ledgers cover ✱2–✱5, ✱9 by its own method, and each formalized chapter from ✱11 on. A row compares the proof with
+PM's *Dem.* or bracketed hint where one is given. Where PM refers to an earlier proof instead ("Proof as in ✱35·93", or
+the note after ✱32·35 for ✱32·31 to ✱32·35), the comparison is with that proof. For nineteen propositions of ✱33 and ✱35
+PM prints no proof, hint or reference. Seventeen rows compare the proof with that of an earlier proposition. The other
+two record how ✱35·473 and ✱35·474 are derived from ✱35·471 and ✱35·472 respectively. A Lean step may combine several
+printed steps, and a printed step may require several Lean steps; the docstrings and ledgers record the differences.
+Steps that PM leaves tacit throughout are done silently, and a file header lists them: `PM/Replay2.lean`'s for ✱2–✱5,
+and `PM/Star11.lean`'s from ✱11 on (Syll, ✱3·2, ✱4·21, ✱4·22, the definitions, and ✱10·11 with ✱10·27/271/28/281, pp.
+161–162). Every other proposition a proof needs is recorded per proposition, in a ledger, with the reason. ✱9–✱10 name
+their tacit steps in each docstring.
 
 ## The labels
 
@@ -180,7 +180,7 @@ The 39 `pm-lines+extra` proofs need, for example:
 
 **✱9–✱10.** The proofs follow PM's lines, and each docstring names the steps PM leaves tacit. There is no
 per-proposition ledger for ✱9–✱10 by ✱10's method, the method these counts and
-[PROGRESS.md](PROGRESS.md) cover, so they count 0 in its column "Proof compared with PM's". ✱9 by its own
+[PROGRESS.md](PROGRESS.md) cover, so they count 0 in its column "Proof compared with PM". ✱9 by its own
 method (`PM/Found9`) has a ledger, `data/star9f_ledger.json`, which these counts do not read
 ([STAR9_FOUNDATION.md](STAR9_FOUNDATION.md)).
 

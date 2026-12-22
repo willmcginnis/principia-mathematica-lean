@@ -17,19 +17,19 @@ The logic of relations: ✱30–✱38 (Vol I, pp. 245–313), all 481 numbered p
 withdrawn, about what the proof ledgers show, so it is a major release.
 
 - **Claim withdrawn: that each proof counted as "along PM's lines" follows PM's.** Earlier releases said so in
-  docs/PROGRESS.md, its charts and docs/FIDELITY.md; in 7.0.0 the count was 694. What a ledger row records is a
-  comparison: which of the propositions that PM cites the proof uses, which others it uses, and why. ✱20·59, released
-  before, is not proved by its Dem.: the Dem. eliminates the class first, the proof here the description first. Nor are
-  ✱35·94, ✱35·941 and ✱35·942, new here, proved by their hints. In some others a step is made another way, as their rows say.
-  The column and the charts now say "proof compared with PM's". The labels, the released rows and the way of counting
-  are as they were. docs/FORMALIZATION_COMPARISON.md counts proofs recorded as following PM's, and so no longer counts
-  ✱20·59: 98 for ✱20–✱56, where it had 99.
+  docs/PROGRESS.md, its charts and docs/FIDELITY.md; in 7.0.0 the count was 694. The ledgers record PM's citations and
+  the additional propositions used in Lean. The newer ledgers also list unused citations and explain departures. ✱20·59,
+  released before, is not proved by its Dem.: the Dem. eliminates the class first, the proof here the description first.
+  Nor are ✱35·94, ✱35·941 and ✱35·942, new here, proved by their hints. In some others a step is made another way, as
+  their rows say. The column and the charts now say "proof compared with PM". The labels, the released rows and the way
+  of counting are as they were. docs/FORMALIZATION_COMPARISON.md counts proofs recorded as following PM's, and so no
+  longer counts ✱20·59: 98 for ✱20–✱56, where it had 99.
 - **What is proved.** Descriptive functions R'y (✱30, 31 propositions), converses of relations (✱31, 25), referents and
   relata (✱32, 38), domains, converse domains and fields (✱33, 69), the relative product R | S (✱34, 53), relations with
   limited domains and converse domains (✱35, 97) and with limited fields (✱36, 23), plural descriptive functions R''β
   (✱37, 132), and relations and classes derived from a double descriptive function (✱38, 13). The proofs use PM's
   primitive propositions, the axiom of reducibility among them, and none of Lean's axioms. Each proposition has a ledger
-  row that compares its proof with PM's Dem. or hint, or with an earlier proof that the row names.
+  row recording what PM gives for its proof and which propositions the Lean proof uses.
 - **23 of the 481 have a premise that PM does not print, or prints only in part** (docs/FIDELITY.md, "Conditions that PM
   does not print"). This does not correct PM. A letter in a Lean statement may stand for functions that PM's notation
   does not form, and the premises are there for those functions.

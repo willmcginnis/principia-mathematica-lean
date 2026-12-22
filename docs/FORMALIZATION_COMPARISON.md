@@ -12,9 +12,10 @@ The rest of this repository is under `MIT OR Apache-2.0` (see [the README](../RE
 Measured by us from each project's own files. Only facts and numbers are given here; no code or text from the
 projects is included beyond the names and short expressions that the notes discuss.
 
-**How to read it.** The unit is one of PM's own numbered propositions (✱N·M). Only *assertions* count: numbered
-items that PM prints with the assertion sign ⊢ and that are neither a definition (Df), a primitive proposition
-(Pp), nor a rule stated in words. Each cell reads **S / P / F**:
+**How to read it.** The unit is one of PM's own numbered propositions (✱N·M). Only *assertions* count. A numbered
+assertion is an item classified as `assertion` in `data/vol1_items.json`. Definitions and primitive propositions are
+excluded. Through ✱14, rules stated in words are also excluded. From ✱20 on, the count includes such items as ✱20·62 and
+✱21·62, and includes ✱35·832 despite its missing assertion sign. Each cell reads **S / P / F**:
 
 - **S**: the number of PM assertions in that range for which the project states a formal statement labelled
   with that PM number. Several declarations for one number count once.
@@ -150,13 +151,12 @@ it takes propositions as apparent variables, and the formalization's types, foll
 Lean statement is one theorem per instance, with PM's antecedent (p, q real) as a premise to be proved, not assumed;
 this repository proves it for every truth-function built by ✱1–✱11's processes (p. 193). Whether to add a type
 of propositions is an open design question ([TYPES_DESIGN.md](TYPES_DESIGN.md) §5, Q8). ✱12 has no assertions: ✱12·1 and ✱12·11 are primitive propositions,
-here primitive rules. F comes from the per-proposition ledgers, which
-compare each proof with PM's Dem. lines or hint. One ledgered proof is left out of F: by its row, ✱20·59 is not proved by its Dem.
-As in [FIDELITY.md](FIDELITY.md), `pm-lines` means that the proof uses only the propositions PM cites (with
-the steps PM leaves tacit), `pm-lines+extra` that it also uses at least one that PM does not cite: ✱11 34/17, ✱13 12/13,
-✱14 9/38⁸ (123 in all). ✱20–✱56: 53 of ✱20's 55 assertions and 46 of ✱21's 48, F = 98⁸: ✱20 18/33 and ✱21 12/32,
-plus two numbered propositions in each that are proved as rules (✱20·62, ✱20·633, ✱21·62, ✱21·633, all `pm-lines`),
-less ✱20·59.
+here primitive rules. F comes from the per-proposition ledgers, which record what PM gives for each proof and what the
+Lean proof uses. One ledgered proof is left out of F: by its row, ✱20·59 is not proved by its Dem. As in
+[FIDELITY.md](FIDELITY.md), `pm-lines` means that the proof uses only the propositions PM cites (with the steps PM
+leaves tacit), `pm-lines+extra` that it also uses at least one that PM does not cite: ✱11 34/17, ✱13 12/13, ✱14 9/38⁸
+(123 in all). ✱20–✱56: 53 of ✱20's 55 assertions and 46 of ✱21's 48, F = 98⁸: ✱20 18/33 and ✱21 12/32, plus two numbered
+propositions in each that are proved as rules (✱20·62, ✱20·633, ✱21·62, ✱21·633, all `pm-lines`), less ✱20·59.
 ✱20·631, ✱20·632, ✱21·631 and ✱21·632 concern significance and are built into the syntax, so they are not counted.
 ✱20·4, ✱20·41, ✱21·4 and ✱21·41 use classes of classes (✱20·03, ✱20·08, ✱20·081, ✱21·03, ✱21·08–✱21·083), built
 as printed. Not done: ✱14·3 as printed; ✱30 onward (✱22–✱25 and ✱30–✱38, proved after this row's commit `27b4f85`, are not
@@ -195,7 +195,7 @@ and `n10_253_alt`, whose proof uses `n10_11`, states PM's equivalence. All three
 
 **Of the deep formalizations in this table, l-pommeret's has proofs in the latest chapters.** Its ramified
 system includes ✱12·1 and ✱12·11. We built it at `3fb187a`. It records per proposition whether a proof
-follows PM's; our ledgers compare each proof with PM's.
+follows PM's; our ledgers record what PM gives for each proof and what the Lean proof uses.
 
 **Where proofs go beyond PM's citations.** At least four projects in the table, ours among them, record
 something about this, each in its own way:

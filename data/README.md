@@ -137,9 +137,9 @@ on; `star9f` is ✱9 by its own method.
   - with extras: 9 (`REPAIRED`, in `PM/Replay.lean`) + 39 (`pm-lines+extra`) = 48;
   - no PM proof to follow: none (`unchanged`). 140 + 48 = 188.
 - **✱11, ✱20, ✱21, ✱22, ✱24, ✱25, ✱30–✱38.** Count rows with `category` = `assertion` for the assertion tables. The rule rows
-  (✱11·07, ✱11·11, ✱11·13, ✱11·311; ✱20·62, ✱20·633; ✱21·62, ✱21·633) are proved too. PM prints ✱11's
-  rules in words. ✱20's and ✱21's are numbered with ⊢, so [docs/PROGRESS.md](../docs/PROGRESS.md) counts
-  them as assertions, but `data/fidelity_counts.py` leaves them out.
+  (✱11·07, ✱11·11, ✱11·13, ✱11·311; ✱20·62, ✱20·633; ✱21·62, ✱21·633) are proved too. PM states
+  these rules in words. The item list `vol1_items.json`, and with it [docs/PROGRESS.md](../docs/PROGRESS.md), counts
+  those of ✱20 and ✱21 as assertions and excludes ✱11's. `data/fidelity_counts.py` leaves all eight out.
 - **✱12.** Its two rows are primitive propositions, rules of the system: neither assertions nor proved
   theorems.
 - **✱14.** One row per numbered proposition; the variant `q14_21_neg` has no row of its own.
@@ -152,4 +152,4 @@ on; `star9f` is ✱9 by its own method.
 - Each `star*` file covers one chapter, and the files do not overlap.
 
 To recompute: `python3 data/fidelity_counts.py` (the three fidelity counts) and `python3 scripts/progress.py`
-(stated, proved, and proofs compared with PM's, per volume, range and chapter).
+(stated, proved, and proofs compared with PM, per volume, range and chapter).

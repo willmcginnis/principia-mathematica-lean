@@ -457,19 +457,20 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
     condition, and it is needed: ✱38·101 is not a theorem for every Lean function that has the first alone
     (`not_qthm_star38_101_tagged`). The condition is proved for ∩, ∪, ∩̇, ⊍, |, ↿, ↾, ⥏ and ↑ at classes of terms and
     relations between terms, for a function of two classes of terms that `ClsExpr` builds in each argument
-    (`Double.ofClsExpr`), and for α ♀,, y.
+    (`Double.ofClsExpr`), and for α ♀,, y whenever x ♀ y satisfies `Double` (`Double.img`).
   - x♀ (✱38·01), ♀y (✱38·02) and α ♀,, y (✱38·03) are macros. All 13 numbered propositions ✱38·1–✱38·31 are proved, and check
     theorems state ✱38·1 and ✱38·13 at ∩, and ✱38·1 (which is then ✱43·1), ✱38·3 and ✱38·11 at |.
   - ✱38·1, ✱38·101, ✱38·11, ✱38·12, ✱38·22 and ✱38·23 have a premise that PM does not print: that some predicative
     function gives y in ✱38·1, x in ✱38·101, each of x and y in ✱38·11 and ✱38·12, and each of α and y in ✱38·22 and ✱38·23.
     For terms, classes of terms and relations between terms it is a
-    theorem; for a class of classes it holds when its defining function is extensional. PM treats this as automatic (✱20·11,
-    p. 200), and `clsExpr_ext` proves it for every class of classes of terms built by `ClsExpr`, so for these the six hold as
-    printed (`Arg.given_clsExpr`; `Arg.given_relExpr` for classes of relations). The propositions imply the premise, and
-    without it they are not theorems for every Lean function (`not_qthm_star38_1_without_given` and the five like it). In
-    ✱38·1 and ✱38·101 it is for the implication from right to left; the other holds without it (`check_star38_1_half`,
-    `check_star38_101_half`). [FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) lists the seventeen propositions of
-    ✱30–✱38 that have a premise on a letter, and the twelve of ✱38 that have the condition on ♀.
+    theorem; for a class of classes it holds when its defining function is extensional. PM treats this as automatic
+    (✱20·11, p. 200), and `clsExpr_ext` proves it for every class of classes of terms built by `ClsExpr`, so for these
+    the six hold as printed for a sign ♀ satisfying `Double` (`Arg.given_clsExpr`; `Arg.given_relExpr` for classes of
+    relations). The propositions imply the premise, and without it they are not theorems for every Lean function
+    (`not_qthm_star38_1_without_given` and the five like it). In ✱38·1 and ✱38·101 it is for the implication from right
+    to left; the other holds without it (`check_star38_1_half`, `check_star38_101_half`).
+    [FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) lists the seventeen propositions of ✱30–✱38 that have a
+    premise on a letter, and the twelve of ✱38 that have the condition on ♀.
   - x ♀ y as a description (ιv)Φ(v, x, y), the way ✱30 has R'y, is treated in check theorems (`check_star38_1_desc` and those
     after it). PM's remarks that α∩ = ∩α, and that "we do not have" R| = |R (p. 311), are `check_star38_inter_comm` and
     `not_qthm_star38_relProd_comm`.

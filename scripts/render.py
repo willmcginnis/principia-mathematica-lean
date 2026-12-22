@@ -252,7 +252,7 @@ def block_history_table(depth: int) -> list[str]:
             rows.append([release, commit, pt["rule"], f"not measurable: {pt['reason']}", None])
     ranges = ranges or []
     out = table(["Release", "Commit, and its date (UTC)", "Commit chosen by",
-                 "Vol I: stated / proved / proofs compared with PM's", "Proved by range (" + "; ".join(ranges) + ")"], rows)
+                 "Vol I: stated / proved / proofs compared with PM", "Proved by range (" + "; ".join(ranges) + ")"], rows)
     measured = sum(pt["measured"] for pt in history["points"])
     # the commit the history runs through and how many releases are measured: a table, not running prose
     out += [""] + table(["History through commit", "Releases measured"],

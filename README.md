@@ -9,11 +9,11 @@ rules of the embedding or built into its syntax, and ✱14·3 is proved as a sch
 [Progress](docs/PROGRESS.md) gives the counts by chapter and the exceptions.
 
 Of the 481 propositions of ✱30–✱38, 23 have in Lean a premise that PM does not print, or prints only in part. Seventeen
-have one on a letter, for eleven of them that a function of a class or relation does not depend on which of several
-equivalent functions determines it. Twelve, all of ✱38 but ✱38·2, have one on the sign ♀, which stands there for signs such as ∩: that x ♀ y
-exists, as PM says, and that it respects the identity of x and of y, which PM does not print. Six have both. This does
-not correct PM: a letter in a Lean statement may also stand for functions that PM's notation does not form, and the
-premises are there for those functions.
+have a premise on a letter. In eleven cases it says that a function of a class or relation gives equivalent propositions
+however the same class or relation is defined. Twelve, all of ✱38 but ✱38·2, have one on the sign ♀, which stands there
+for signs such as ∩: that x ♀ y exists, as PM says, and that it respects the identity of x and of y, which PM does not
+print. Six have both. This does not correct PM: a letter in a Lean statement may also stand for functions that PM's
+notation does not form, and the premises are there for those functions.
 [Conditions that PM does not print](docs/FIDELITY.md#conditions-that-pm-does-not-print) says for which functions and
 signs they are proved.
 
@@ -138,7 +138,7 @@ only at a major milestone ([docs/MAINTAINING.md](docs/MAINTAINING.md)).
 <!-- generated:chart-volumes:start -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/charts/volumes-dark.svg">
-  <img alt="Bar chart: for Vol I and each of its ranges, the numbered assertions proved with the proof compared with PM&#x27;s, proved with no such comparison in a ledger, stated only and not stated. Vol II, whose assertion total is unknown, is given as its count of numbered labels, definitions included. The counts are in the tables of docs/PROGRESS.md." src="docs/charts/volumes-light.svg" width="880">
+  <img alt="Bar chart: for Vol I and each of its ranges, the numbered assertions proved with the proof compared with PM, proved with no such comparison in a ledger, stated only and not stated. Vol II, whose assertion total is unknown, is given as its count of numbered labels, definitions included. The counts are in the tables of docs/PROGRESS.md." src="docs/charts/volumes-light.svg" width="880">
 </picture>
 <!-- generated:chart-volumes:end -->
 

@@ -11,8 +11,8 @@ Every table between the markers below, the paragraph on the checks' unit, and th
 do not edit them by hand. `scripts/progress.py` ([scripts/README.md](../scripts/README.md)) reads the Lean
 files, the ledgers and the item lists in `data/` at a git commit, and writes the tables and
 [data/progress.json](../data/progress.json); `scripts/render.py` draws the charts from that file and from
-[data/roadmap.json](../data/roadmap.json). In the charts, green is an assertion proved
-whose proof a ledger compares with PM's (defined under [Units](#units)), aqua one proved with no such comparison in a
+[data/roadmap.json](../data/roadmap.json). In the charts, green is an assertion proved,
+its proof compared with PM in a ledger (defined under [Units](#units)), aqua one proved with no such comparison in a
 ledger (✱9 and ✱10, counted here by ✱10's method, which keeps no per-proposition ledger; ✱9 by its own method is reported in
 [STAR9_READINGS.md](STAR9_READINGS.md)), blue one stated but not proved, and gray one not stated. These
 colours are those of Vol I's assertions; Vol II, whose assertion total is unknown, is given as the count of
@@ -21,14 +21,14 @@ its numbered labels, definitions included, with no bar.
 <!-- generated:chart-volumes:start -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/volumes-dark.svg">
-  <img alt="Bar chart at commit 4bfa1d6: Vol I has 744 of 3,231 numbered assertions proved, 694 of the proofs compared with PM&#x27;s; one bar for each range of Vol I. Vol II: 3,898 distinct numbered labels, definitions included; the assertion total is unknown. The counts are in the tables below." src="charts/volumes-light.svg" width="880">
+  <img alt="Bar chart at commit 4bfa1d6: Vol I has 744 of 3,231 numbered assertions proved, 694 of the proofs compared with PM; one bar for each range of Vol I. Vol II: 3,898 distinct numbered labels, definitions included; the assertion total is unknown. The counts are in the tables below." src="charts/volumes-light.svg" width="880">
 </picture>
 <!-- generated:chart-volumes:end -->
 
 <!-- generated:chart-chapters:start -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/chapters-dark.svg">
-  <img alt="Bar chart at commit 4bfa1d6: for each chapter of Vol I with a statement, its numbered assertions proved with the proof compared with PM&#x27;s, proved with no such comparison in a ledger, stated only and not stated. The counts are in the chapter table below." src="charts/chapters-light.svg" width="880">
+  <img alt="Bar chart at commit 4bfa1d6: for each chapter of Vol I with a statement, its numbered assertions proved with the proof compared with PM, proved with no such comparison in a ledger, stated only and not stated. The counts are in the chapter table below." src="charts/chapters-light.svg" width="880">
 </picture>
 <!-- generated:chart-chapters:end -->
 
@@ -80,27 +80,29 @@ Not yet done:
 
 Different files count different things. These are the units, and how they relate.
 
-- **Numbered assertion.** A numbered item (✱N·M) that PM asserts, with the sign ⊢, and that is not a
-  definition (Df), a primitive proposition (Pp) or a rule stated in words. ✱35·832, printed without the sign, is counted. This is the unit of the tables
-  below and of the [formalization comparison](FORMALIZATION_COMPARISON.md). Vol I has 3,231 of them among
-  3,450 numbered items (`data/vol1_items.json`).
+- **Numbered assertion.** A numbered assertion is an item classified as `assertion` in `data/vol1_items.json`.
+  Definitions and primitive propositions are excluded. Through ✱14, rules stated in words are also excluded. From ✱20
+  on, the count includes such items as ✱20·62 and ✱21·62, and includes ✱35·832 despite its missing assertion sign. This
+  is the unit of the tables below and of the [formalization comparison](FORMALIZATION_COMPARISON.md). Vol I has 3,231 of
+  them among 3,450 numbered items.
   - **Stated**: a theorem is named for its PM number (`t<c>_<d>` for ✱2–✱5, `q<c>_<d>` from ✱9 on).
   - **Proved**: stated, in a file with no `sorry`, `axiom` or `native_decide`, and not merely a primitive
     rule restated. Counted here are 27 propositions whose Lean statement has a premise that PM does not print, or prints
     only in part: ✱22·94, ✱22·95, ✱23·94, ✱23·95 and 23 of ✱30–✱38.
     [FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) says for which functions and signs the premises are
     proved.
-  - **Proof compared with PM's**: proved, with a ledger row that compares the proof with PM's *Dem.* or hint, or with
-    the earlier proof that PM refers to (`pm-lines` or `pm-lines+extra`; in `replay_ledger.json`, `FAITHFUL` or
-    `REPAIRED`). For nineteen propositions of ✱33 and ✱35 PM prints none of these, and the row compares the proof with
-    that of an earlier proposition, which it names. The count includes proofs that take another way: ✱20·59 is not
-    proved by its Dem., nor ✱35·94, ✱35·941 and ✱35·942 by their hints, and in some others a step is made another way.
-    See [FIDELITY.md](FIDELITY.md#the-labels).
+  - **Proof compared with PM**: proved, with a ledger row that records what PM gives for the proof (a *Dem.*, a hint or
+    a reference to an earlier proof) and what the Lean proof uses (`pm-lines` or `pm-lines+extra`; in
+    `replay_ledger.json`, `FAITHFUL` or `REPAIRED`). For nineteen propositions of ✱33 and ✱35 PM prints no proof, hint
+    or reference. Seventeen rows compare the proof with that of an earlier proposition. The other two record how ✱35·473
+    and ✱35·474 are derived from ✱35·471 and ✱35·472 respectively. The count includes these nineteen, and it includes
+    proofs that take another way: ✱20·59 is not proved by its Dem., nor ✱35·94, ✱35·941 and ✱35·942 by their hints, and
+    in some others a step is made another way. See [FIDELITY.md](FIDELITY.md#the-labels).
 - **Primitive-rule restatement.** A numbered assertion of PM that is a primitive rule of the embedding, so
   its "proof" is the rule itself. There are four: ✱9·2, ✱9·25, ✱10·1 and ✱10·12. They count as stated, not
-  as proved. PM's own primitive propositions (✱1·1–✱1·72 and ✱3·03; ✱9·1–✱9·15 but for
-  ✱9·131; ✱12·1, ✱12·11) and rules stated in words (such as ✱10·11) are not assertions at all, though some
-  have theorems named for them.
+  as proved. PM's own primitive propositions (✱1·1–✱1·72 and ✱3·03; ✱9·1–✱9·15 but for ✱9·131; ✱12·1, ✱12·11) and,
+  through ✱14, rules stated in words (such as ✱10·11) are not assertions at all, though some have theorems named for
+  them.
 - **Helper or variant.** A declaration that is not one PM numbered item: for example `q12_1_var`,
   `q12_1_of_var`, `q14_21_neg`, `q10_11_27`. Not counted.
 - **Lifted copy.** `PM.QL.t…` in `PM/QuantLift.lean`: each ✱2–✱5 theorem restated for formulas with apparent
@@ -140,9 +142,9 @@ At commit `4bfa1d6`, counted from the files the checks read:
 ## Tables
 
 <!-- progress:start -->
-Generated by `scripts/progress.py` from the files at commit `4bfa1d6`; no dates are estimated. The unit is one of PM's numbered assertions, and **stated / proved** mean the same as S / P in the [formalization table](FORMALIZATION_COMPARISON.md), but for the premises named under [Units](#units). **Proof compared with PM's** is defined there too. It is not that table's F, for which the record must say that the proof follows PM's own. The counts come from the Lean files' theorem names and the ledgers; that the proofs check comes from building them. The bar shows the share proved. Footnotes ᵃ–ᵉ are below the tables.
+Generated by `scripts/progress.py` from the files at commit `4bfa1d6`; no dates are estimated. The unit is one of PM's numbered assertions, and **stated / proved** mean the same as S / P in the [formalization table](FORMALIZATION_COMPARISON.md), but for the premises named under [Units](#units). **Proof compared with PM** is defined there too. It is not that table's F, for which the record must say that the proof follows PM's own. The counts come from the Lean files' theorem names and the ledgers; that the proofs check comes from building them. The bar shows the share proved. Footnotes ᵃ–ᵉ are below the tables.
 
-| | Stated | Proved | Proof compared with PM's | Total in PM | Proved share |
+| | Stated | Proved | Proof compared with PM | Total in PM | Proved share |
 |---|---|---|---|---|---|
 | **Vol I** (✱1–✱97) | 748 | 744 | 694ᵃ | 3,231 assertionsᵇ | `█████░░░░░░░░░░░░░░░` 23.0% |
 | **Vol II** (✱100–✱234) | 0 | 0 | 0 | 3,898 distinct numbered labels, definitions included; the assertion total is unknownᶜ | — |
@@ -150,7 +152,7 @@ Generated by `scripts/progress.py` from the files at commit `4bfa1d6`; no dates 
 
 Vol I by range:
 
-| Range | Stated | Proved | Proof compared with PM's | Assertions | Also numbered (Df / Pp / rules in words) | Proved share |
+| Range | Stated | Proved | Proof compared with PM | Assertions | Also numbered (Df / Pp / rules in words) | Proved share |
 |---|---|---|---|---|---|---|
 | ✱1–✱5 | 188 | 188 | 188 | 188 | 7 / 11 / 0 | `████████████████████` 100.0% |
 | ✱9–✱14 | 177 | 173 | 123ᵃ | 199 | 26 / 8 / 14 | `█████████████████░░░` 86.9% |
@@ -159,7 +161,7 @@ Vol I by range:
 
 Vol I by chapter (chapters with at least one statement):
 
-| Chapter | Subject | Pages (1910) | Stated | Proved | Proof compared with PM's | Assertions |
+| Chapter | Subject | Pages (1910) | Stated | Proved | Proof compared with PM | Assertions |
 |---|---|---|---|---|---|---|
 | ✱2 | immediate consequences of the primitive propositions | 104–113 | 67 | 67 | 67 | 67 |
 | ✱3 | the logical product of two propositions | 116–119 | 25 | 25 | 25 | 25 |
@@ -192,7 +194,7 @@ Milestonesᵉ:
 
 ᵃ Counted only where this repository keeps a per-proposition ledger. ✱9 and ✱10 are counted here by ✱10's method, which keeps no per-proposition ledger ("ns" in the [formalization table](FORMALIZATION_COMPARISON.md)), so they add 0 here. ✱9 by its own method (`PM/Found9/`, ledger `data/star9f_ledger.json`) is not counted here; its results are in [STAR9_READINGS.md](STAR9_READINGS.md). 4 stated items (✱9·2, ✱9·25, ✱10·1, ✱10·12) are primitive rules of the system, so they are not counted as proved.
 
-ᵇ Counted from the Gutenberg #78050 text with a few corrections (`data/vol1_items.json`), as in the formalization table: 3,450 numbered items, of which 3,231 are assertions, 186 definitions, 19 primitive propositions and 14 rules stated in words. Only assertions are counted as done or total.
+ᵇ Counted from the Gutenberg #78050 text with a few corrections (`data/vol1_items.json`), as in the formalization table: 3,450 numbered items, of which 3,231 are assertions, 186 definitions, 19 primitive propositions and 14 rules stated in words, through ✱14. Only assertions are counted as done or total.
 
 ᶜ The distinct ✱100–✱234 labels printed in bold in the Gutenberg #78255 transcription (`data/vol2_labels.json`), definitions included (a label repeated in a quotation counts once), not checked item by item: an upper bound on Vol II's numbered items, not a count of its assertions, so no proved share is given. It will be replaced when a per-item list of Vol II is built.
 

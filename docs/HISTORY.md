@@ -42,11 +42,11 @@ here is measured from git by `scripts/progress.py` and written to
   cannot give one heading to a different release; [MAINTAINING.md](MAINTAINING.md) says how such a
   correction is made, and lists the known limits of the history record.
 - **What is measured there.** The counts of the tables of [PROGRESS.md](PROGRESS.md): numbered assertions
-  of Vol I stated, proved, and proved with the proof compared with PM's in a ledger, by the rules `scripts/progress.py` applies today,
-  read from the Lean files and ledgers committed at that commit, out of the list of PM's numbered items
+  of Vol I stated, proved, and proved with the proof compared with PM in a ledger, by the rules `scripts/progress.py`
+  applies today, read from the Lean files and ledgers committed at that commit, out of the list of PM's numbered items
   (`data/vol1_items.json`) committed at the commit the history runs through, the one
-  [data/progress.json](../data/progress.json) measures. So every point counts the same way, and when the
-  counting rules change, the whole history is measured again.
+  [data/progress.json](../data/progress.json) measures. So every point counts the same way, and when the counting rules
+  change, the whole history is measured again.
 - **What cannot be measured.** Where no commit qualifies for a release (the newest included, when its
   heading was first committed after its date), or today's script cannot read a commit's files (a file that
   did not exist yet, or a record of one without a field the script reads), the release is recorded as not
@@ -58,12 +58,12 @@ here is measured from git by `scripts/progress.py` and written to
 <!-- generated:chart-history:start -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/history-dark.svg">
-  <img alt="Stacked step chart: Vol I numbered assertions proved, and proofs compared with PM&#x27;s, at each of the 24 dated releases (22 measured). The counts are in the table below." src="charts/history-light.svg" width="880">
+  <img alt="Stacked step chart: Vol I numbered assertions proved, and proofs compared with PM, at each of the 24 dated releases (22 measured). The counts are in the table below." src="charts/history-light.svg" width="880">
 </picture>
 <!-- generated:chart-history:end -->
 
 <!-- generated:history-table:start -->
-| Release | Commit, and its date (UTC) | Commit chosen by | Vol I: stated / proved / proofs compared with PM's | Proved by range (✱1–✱5; ✱9–✱14; ✱20–✱56; ✱60–✱97) |
+| Release | Commit, and its date (UTC) | Commit chosen by | Vol I: stated / proved / proofs compared with PM | Proved by range (✱1–✱5; ✱9–✱14; ✱20–✱56; ✱60–✱97) |
 |---|---|---|---|---|
 | 7.0.0 (2026-12-22) | `4bfa1d6`, 2026-12-22 | newest entry | 748 / 744 / 694 | 188; 173; 383; 0 |
 | 6.0.0 (2026-12-22) | `dca6f84`, 2026-12-22 | newest entry | 748 / 744 / 694 | 188; 173; 383; 0 |

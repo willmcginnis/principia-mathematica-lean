@@ -24,7 +24,7 @@ the candidates are the commits of the first-parent line whose CHANGELOG.md's new
 release (or a heading the "renamed" table takes to it) and that are dated, in UTC, on or before its date; a
 row without a commit is right only when it has none, a row's commit must qualify, and the newest release's
 must be the last candidate that descends from it. Two cases an external review measured are pinned
-(2026-10-13: 460 proved; 2026-10-15: 683 proofs compared with PM's), and every commit the history committed at the
+(2026-10-13: 460 proved; 2026-10-15: 683 proofs compared with PM), and every commit the history committed at the
 record's commit stored is kept. In scratch repositories: a stored commit is kept and only the newest
 release's moves; a branch landed by a merge commit or by a fast-forward keeps its measurement; a newest
 release with no qualifying commit is recorded as not measurable and passes these checks; any change to the
@@ -666,7 +666,7 @@ class ProgressRecord(unittest.TestCase):
     def test_two_releases_measured_by_a_review(self):
         """An external review measured the trees of these two releases' days: 2026-10-13 has 460 assertions
         proved (✱22 and ✱23, committed on 2026-10-14 and listed under that release, are not counted), and
-        2026-10-15 has 683 proofs compared with PM's (the 11 proofs of 1b3c4e6, committed on 2026-10-16 and listed
+        2026-10-15 has 683 proofs compared with PM (the 11 proofs of 1b3c4e6, committed on 2026-10-16 and listed
         under that release, are not counted)."""
         pts = {(pt["version"], pt["date"]): pt for pt in self.history["points"]}
         self.assertTrue(pts[(None, "2026-10-13")]["commit"].startswith("672f6ab8"))
