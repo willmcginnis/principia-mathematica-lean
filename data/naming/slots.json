@@ -6,10 +6,10 @@
   "*1.7": "if p is an elementary proposition, ~p is one",
   "*1.71": "if p and q are elementary propositions, p v q is one",
   "*1.72": "if phi p and psi p are elementary propositional functions, phi p v psi p is one",
-  "*3.03": "two asserted propositional functions give their product (adjunction)",
   "*9.12": "what is implied by a true premiss is true (modus ponens for *9)",
   "*9.13": "a real variable of an assertion may be turned into an apparent variable (generalization)",
   "*9.14": "if phi x is significant and a is of the type of x, phi a is significant, and conversely",
-  "*9.15": "if there is a proposition phi a, there is a function phi x-hat, and conversely"
+  "*9.15": "if there is a proposition phi a, there is a function phi x-hat, and conversely",
+  "*11.07": "if phi(x, y) is true for every x and every y, so is the statement with x and y interchanged"
  }
 }

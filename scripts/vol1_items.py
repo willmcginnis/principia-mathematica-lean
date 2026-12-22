@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """List of PM Vol I's numbered items, by range and category, from data/vol1.jsonl: writes data/vol1_items.json,
 the denominator of docs/PROGRESS.md and docs/FORMALIZATION_COMPARISON.md.
-Categories: Df, Pp, rule/prose (no assertion sign, stated in words; ✱1–✱14 only), assertion.
+Categories: Df, Pp, rule/prose (stated in words, neither Df nor Pp; ✱1–✱14 only), assertion.
 
 Usage: python3 scripts/vol1_items.py"""
 import collections, json, pathlib
@@ -19,15 +19,17 @@ def rng(c):
     return "60-97"
 
 
-# vol1.jsonl flags that are wrong against the printed page
-FORCE_PP = {"*1.11", "*3.03"}   # rules stated as Pp in PM
+# items whose category does not follow from their row of vol1.jsonl: PM marks ✱1·11 and ✱11·07 Pp, derives ✱3·03, a
+# rule stated in words, and heads ✱9·131 "Definition"
+CATEGORY = {"*1.11": "Pp", "*3.03": "rule/prose", "*9.131": "Df", "*11.07": "Pp"}
 # items that vol1.jsonl has no row for, each placed after the item it follows; every page read on the 1910 scan
 # - scripts/parse_vol1.py does not read the label: ✱24·51 (p. 239; its label in the transcription is `*24*51`), and
 #   ✱40·81 (p. 330) and ✱71·341 (p. 455), whose labels are not in bold. The Dem.s of ✱24·51 and ✱40·81 are in
 #   vol1.jsonl's rows for the items before them
 # - the label is that of another item: ✱93·12 (p. 610) and ✱93·2 (p. 611) are labelled `*92·12` and `*92·2` in the
 #   transcription, where the print has the right numbers; ✱96·31 (p. 644) is labelled ✱95·31 in the print itself, between
-#   ✱96·303 and ✱96·311, and the Dem. of ✱96·32 cites it as ✱96·31
+#   ✱96·303 and ✱96·311, and the Dem. of ✱96·32 cites it (✱96·301·31 there is
+#   ✱96·301 and ✱96·31)
 MISSING = {"*24.5": {"id": "*24.51", "range": "20-56", "chapter": 24, "page": 239, "cat": "assertion"},
            "*40.8": {"id": "*40.81", "range": "20-56", "chapter": 40, "page": 330, "cat": "assertion"},
            "*71.34": {"id": "*71.341", "range": "60-97", "chapter": 71, "page": 455, "cat": "assertion"},
@@ -58,8 +60,9 @@ for line in open(root / "data/vol1.jsonl", encoding="utf-8"):
     r = json.loads(line)
     s, i = r["statement"], r["id"]
     if i in NOT_IN_PM: continue
-    if r["is_def"] or "\\text{Df" in s: cat = "Df"
-    elif r["is_pp"] or "\\text{Pp" in s or i in FORCE_PP: cat = "Pp"
+    if i in CATEGORY: cat = CATEGORY[i]
+    elif r["is_def"] or "\\text{Df" in s: cat = "Df"
+    elif r["is_pp"] or "\\text{Pp" in s: cat = "Pp"
     elif "vdash" not in s and r["chapter"] <= 14: cat = "rule/prose"
     else: cat = "assertion"
     o = {"id": i, "range": rng(r["chapter"]), "chapter": r["chapter"], "page": PAGE.get(i, r["page"]), "cat": cat}

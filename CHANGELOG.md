@@ -32,7 +32,9 @@ withdrawn, about what the proof ledgers show, so it is a major release.
   where it had 1,477. The pages given for 37 other items are corrected
   too, four of them in the ledgers as well. None of the five is in a chapter formalized
   here, so no count of what is proved changes; the shares are now out of the new totals, those of earlier releases in
-  docs/HISTORY.md included.
+  docs/HISTORY.md included. Three items were in the wrong category: ✱3·03 is a rule that PM derives, ✱9·131 is a
+  definition, and ✱11·07 is a primitive proposition. So the other items are 187 definitions, 19 primitive propositions
+  and 13 rules stated in words, where the list had 186, 19 and 14.
 - **What is proved.** Descriptive functions R'y (✱30, 31 propositions), converses of relations (✱31, 25), referents and
   relata (✱32, 38), domains, converse domains and fields (✱33, 69), the relative product R | S (✱34, 53), relations with
   limited domains and converse domains (✱35, 97) and with limited fields (✱36, 23), plural descriptive functions R''β

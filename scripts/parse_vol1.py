@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Parse Project Gutenberg eBook #78050 (PM Vol I, HTML edition) into proposition records: statement,
-inline hint, Dem. lines with hints. Writes data/vol1.jsonl (one JSON record per numbered item).
+inline hint, Dem. lines with hints. Writes data/vol1.jsonl (one JSON record for each distinct label it keeps).
 
 Usage: python3 scripts/parse_vol1.py PATH/TO/pg78050-images.html [OUT]
 The HTML is not in this repository; download it from

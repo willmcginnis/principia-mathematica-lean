@@ -2,7 +2,7 @@
 
 | File | What it is | Made by |
 |---|---|---|
-| `vol1.jsonl` | PM Vol I parsed from Project Gutenberg eBook #78050: one record per numbered item | `scripts/parse_vol1.py` |
+| `vol1.jsonl` | PM Vol I parsed from Project Gutenberg eBook #78050: one record for each distinct label the parser keeps, 3,449 in all | `scripts/parse_vol1.py` |
 | `vol1_items.json` | Vol I's 3,454 numbered items with range, chapter, page and category: the denominators | `scripts/vol1_items.py` |
 | `vol2_labels.json` | the distinct ✱100–✱234 labels printed in bold in Project Gutenberg eBook #78255 (Vol II): an upper bound | `scripts/progress.py --vol2-html` |
 | `replay_ledger.json` | ✱2–✱5, first ledger: all 188 propositions | by hand, with the proofs |
@@ -48,7 +48,7 @@ the last surviving author (in the UK, 70 years from the end of that year); White
 in 1970. If you are outside the USA, check the laws of your country before using these files. The HTML files themselves are not in this repository; see
 [scripts/README.md](../scripts/README.md) for where to get them and how to regenerate everything from them.
 
-`vol1.jsonl` records, one JSON object per line, in the order of the text:
+`vol1.jsonl` records, one JSON object per line, sorted by the chapter in the label and then by position in the HTML:
 
 | Field | Meaning |
 |---|---|
@@ -74,14 +74,15 @@ in 1970. If you are outside the USA, check the laws of your country before using
 | ✱52·46 (p. 366) | `52·46`, without the asterisk, in the 1910 print and in the transcription | the quotation in ✱52's summary (p. 364); its Dem. is in the row of ✱52·45 |
 
 That ✱95·31 on p. 644 stands for ✱96·31 is seen from its place, between ✱96·303 and ✱96·311, and from the Dem. of ✱96·32,
-which cites it as ✱96·31.
+which cites it (✱96·301·31 there is ✱96·301 and ✱96·31).
 
-`vol1_items.json` has each of these items once, in its place and with its page, and has no ✱92·2. It corrects two of the
-parser's flags (✱1·11 and ✱3·03 are rules that PM marks Pp) and the pages of 34 more items: 19 that are the last on their page,
-where the transcription puts the mark for the next page before them, and 15 on p. 374 and p. 487, for which it has no
-mark (`scripts/vol1_items.py` lists them). It puts each item in one
-category: `assertion`, `Df`, `Pp` or `rule/prose` (a rule stated in words, ✱1–✱14 only).
-Counts: 3,235 assertions, 186 Df, 19 Pp, 14 rules in words. These counts are "from the Gutenberg text with a
+`vol1_items.json` has each of these items once, in its place and with its page, and has no ✱92·2. It corrects the
+pages of 34 more items: 19 that are the last on their page, where the transcription puts the mark for the next page
+before them, and 15 on p. 374 and p. 487, for which it has no mark (`scripts/vol1_items.py` lists them). It puts each
+item in one category: `assertion`, `Df`, `Pp` or `rule/prose` (a rule stated in words that is neither Df nor Pp, ✱1–✱14 only).
+For four items the category does not follow from the parser's record: PM marks ✱1·11 and ✱11·07 Pp, derives ✱3·03, a
+rule stated in words, and heads ✱9·131 "Definition".
+Counts: 3,235 assertions, 187 Df, 19 Pp, 13 rules in words. These counts are "from the Gutenberg text with a
 few corrections" in [docs/FORMALIZATION_COMPARISON.md](../docs/FORMALIZATION_COMPARISON.md).
 
 `vol2_labels.json` has 3,901 rows `{chapter, number, page}`: each distinct label in bold, with the page of
@@ -153,7 +154,7 @@ on; `star9f` is ✱9 by its own method.
 - **✱11, ✱20, ✱21, ✱22, ✱24, ✱25, ✱30–✱38.** Count rows with `category` = `assertion` for the assertion tables. The rule rows
   (✱11·07, ✱11·11, ✱11·13, ✱11·311; ✱20·62, ✱20·633; ✱21·62, ✱21·633) are proved too. PM states
   these rules in words. The item list `vol1_items.json`, and with it [docs/PROGRESS.md](../docs/PROGRESS.md), counts
-  those of ✱20 and ✱21 as assertions and excludes ✱11's. `data/fidelity_counts.py` leaves all eight out.
+  those of ✱20 and ✱21 as assertions and excludes ✱11's (✱11·07 is `Pp` there, as PM marks it). `data/fidelity_counts.py` leaves all eight out.
 - **✱12.** Its two rows are primitive propositions, rules of the system: neither assertions nor proved
   theorems.
 - **✱14.** One row per numbered proposition; the variant `q14_21_neg` has no row of its own.

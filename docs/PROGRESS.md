@@ -100,8 +100,8 @@ Different files count different things. These are the units, and how they relate
     in some others a step is made another way. See [FIDELITY.md](FIDELITY.md#the-labels).
 - **Primitive-rule restatement.** A numbered assertion of PM that is a primitive rule of the embedding, so
   its "proof" is the rule itself. There are four: ✱9·2, ✱9·25, ✱10·1 and ✱10·12. They count as stated, not
-  as proved. PM's own primitive propositions (✱1·1–✱1·72 and ✱3·03; ✱9·1–✱9·15 but for ✱9·131; ✱12·1, ✱12·11) and,
-  through ✱14, rules stated in words (such as ✱10·11) are not assertions at all, though some have theorems named for
+  as proved. PM's own primitive propositions (✱1·1–✱1·72; ✱9·1–✱9·15 but for ✱9·131; ✱11·07; ✱12·1, ✱12·11) and,
+  through ✱14, rules stated in words (such as ✱3·03 and ✱10·11) are not assertions at all, though some have theorems named for
   them.
 - **Helper or variant.** A declaration that is not one PM numbered item: for example `q12_1_var`,
   `q12_1_of_var`, `q14_21_neg`, `q10_11_27`. Not counted.
