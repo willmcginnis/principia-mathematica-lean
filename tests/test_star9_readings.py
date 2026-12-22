@@ -45,6 +45,11 @@ LEDGER = ROOT / "data" / "star9f_ledger.json"
 
 # The summary of docs/STAR9_READINGS.md: row label prefix -> cells for A, C, L, B.
 PINNED = {
+    "✱1·2–✱1·6 for every ✱9 proposition (`Rep`, p. 142)": [
+        "given a variable of every type (`rep_all`)", "given a variable of every type (`rep_all`), without ✱8·13",
+        "given a variable of every type (`rep_all`), with Switch", "given a variable of every type (`rep_all`)"],
+    "`star9_iff_star10` (✱9's method agrees with ✱10's)":
+        ["given a variable of every type (`star9_iff_star10_all`)"] * 4,
     "numbered ✱9 propositions": ["27 of 28", "28 of 28", "28 of 28", "28 of 28"],
     "not derived along PM's lines": ["✱9·31", "none", "none", "none"],
     "✱9·2–✱9·521 derived without an exchange rule, by any route": ["28 of 28", "28 of 28", "28 of 28",
@@ -59,7 +64,8 @@ PINNED = {
                                                 "Switch: 1 (✱9·31, (3)–(4))", "none (no rule)"],
     "results whose proofs use the rule": [
         "—", "✱9·31 along PM's lines; 14 combinations of p. 142 by the search (with drinkers, all 70 without it)",
-        "✱9·31 along PM's lines, ✱10·1; 14 combinations of p. 142 by the search, and the 7 it leaves, with drinkers",
+        "✱9·31 along PM's lines, ✱10·1; 14 combinations of p. 142 by the search, and the 7 it leaves, with drinkers; "
+        "✱1·2–✱1·6 for every ✱9 proposition, given a variable of every type (`rep_all`), and what is proved from it",
         "—"],
 }
 # The column heads, in this order.
@@ -82,7 +88,7 @@ EXTRA_BY_READING = {r: [i for i in EXTRA_USED if i != "*9.3"] for r in ("A", "C"
 # route, without an exchange rule (PM/Found9/Star9_31Printed.lean).
 NOT_UNDER_A = ["*9.31"]
 OTHER_ROUTE_UNDER_A = ["*9.31"]
-FOUND9_LINES = 5928  # PM/Found9/*.lean and PM/Found9.lean, as docs/STAR9_FOUNDATION.md §9 states
+FOUND9_LINES = 8079  # PM/Found9/*.lean and PM/Found9.lean, as docs/STAR9_FOUNDATION.md §9 states
 
 
 def star(i):

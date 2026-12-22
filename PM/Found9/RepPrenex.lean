@@ -41,7 +41,8 @@ import PM.Found9.Equiv
   - in C, given a variable of every type, `Rep` holds exactly when C proves every theorem of the
     definitions as printed with the prenex Switch (`rep_russell_iff`); in A, L and B, given that
     assumption, exactly when the reading proves every theorem of its definitions with the prenex Switch
-    (`rep_iff_ofPrenex`). Whether any of the four does is not settled (docs/STAR9_FOUNDATION.md §8).
+    (`rep_iff_ofPrenex`). Every reading does, given that assumption (`rep_all`,
+    PM/Found9/RepAll.lean).
 -/
 namespace PM.F9
 open PF

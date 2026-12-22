@@ -14,7 +14,8 @@ import PM.Found9.Switch
   alternative convention gives `Rep` for the definitions as printed with the prenex Switch
   (`Rep.toSwitch`). PM/Found9/RepPrenex.lean proves `Rep` with the prenex Switch, given a variable of
   every type, and that, given that assumption, `Rep` holds under a reading exactly when the prenex
-  Switch is admissible in it; under A, C, L and B it is not proved.
+  Switch is admissible in it. PM/Found9/RepAll.lean proves it under every reading, given that
+  assumption (`rep_all`).
 
   Given `Rep` and a variable of every type, every primitive of ✱10's method holds in ✱9's, and so every
   ✱10 theorem does (`qthm_toF9`), under every reading, by induction on the ✱10 derivation:
@@ -31,9 +32,9 @@ import PM.Found9.Switch
     before the x of the consequent has been introduced. `Rep.distrib` proves it from `Rep`, by
     ✱2·31, ✱2·32, ✱1·4 and ✱9·07; the step that ✱9·07 makes from p ∨ (∃w) . ρw to (∃w) . p ∨ ρw
     needs a value of w (`hV`). `Rep` and `hV` are assumptions of this proof for every p, not of each
-    instance: one whose two sides are the same proposition is Id (`idt`). Whether ✱9's primitive
-    propositions prove ✱9·25 for every p without `Rep` as printed or in ✱9+ (with Switch) is not
-    settled here.
+    instance: one whose two sides are the same proposition is Id (`idt`). `Rep` is proved under
+    every reading, given a variable of every type, so that assumption alone is enough for ✱9·25 for every
+    p (`distrib_all`, PM/Found9/RepAll.lean).
   - comprehension and ✱12·1, ✱12·11 are the same rules: ✱10's (∃f) is ∼(f) . ∼, which ✱9·01 turns into
     (∃f) . ∼∼, and `Rep` gives ✱2·12 under (∃f) (by ✱9·22 as a rule, `Rep.exImp`).
 -/

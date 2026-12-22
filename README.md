@@ -6,8 +6,8 @@ derivation made with them. This is called a deep embedding.
 
 The proofs reach ✱25; Volume I runs to ✱97. A few numbered assertions up to ✱25 are not proved, because they
 are rules of the embedding or built into its syntax, and ✱14·3 is proved as a schema. ✱9 is proved by its
-own method, apart from the later chapters, which are built on ✱10's; that the two methods agree is proved
-only conditionally. [Progress](docs/PROGRESS.md) gives the counts by chapter and the exceptions.
+own method, apart from the later chapters, which are built on ✱10's; the two methods are proved to agree,
+given a variable of every type. [Progress](docs/PROGRESS.md) gives the counts by chapter and the exceptions.
 
 <!-- generated:readme-companions:start -->
 Companion repositories: [**Principia Mathematica text audit**](https://github.com/willmcginnis/principia-mathematica-text-audit), which checks the digital texts of PM against scans of the printed books; and [**Proof checking across foundations**](https://github.com/willmcginnis/proof-checking-across-foundations), the progress record of a companion project that is building a small checker for the fragment of Lean these derivations use, with the aim of proving it sound; its README says what exists so far.
@@ -33,10 +33,12 @@ found this flaw and published a repair (in his book *Russell's Hidden Substituti
 three different repairs ([docs/REPAIRS.md](docs/REPAIRS.md)). The working one carries Russell's rule ✱8·13
 of the second edition (1925) over to ✱9, an idea of Landini's.
 
-✱9's method is proved to agree with ✱10's (`star9_iff_star10`) given a variable of every type and PM's
-claim of p. 142 that ✱1·2–✱1·6 hold for every ✱9 proposition (`Rep`). That claim is open under all four
-readings. For letters with at most one apparent variable each it is proved under three of them, given a
-variable of every type: [docs/STAR9_FOUNDATION.md](docs/STAR9_FOUNDATION.md).
+✱9's method is proved to agree with ✱10's, given a variable of every type (`star9_iff_star10_all`). The
+proof takes from PM's p. 142 the claim that ✱1·2–✱1·6 hold for every ✱9 proposition (`Rep`), and that claim is
+proved under all four readings, given the same assumption (`rep_all`). So, given it, the four readings prove
+the same propositions. PM says that the claim follows "by mere repetition of the proofs"; our proof goes
+another way, and whether repetition is enough is open:
+[docs/STAR9_FOUNDATION.md](docs/STAR9_FOUNDATION.md).
 
 <details>
 <summary>How the four readings differ</summary>
@@ -51,10 +53,11 @@ variable of every type: [docs/STAR9_FOUNDATION.md](docs/STAR9_FOUNDATION.md).
 What each reading derives along PM's lines (its Dem. lines where PM
 prints a demonstration, our reconstructions of its hints elsewhere), and how the lines of the proofs that
 cite a definition check under each reading's definitions: [docs/STAR9_READINGS.md](docs/STAR9_READINGS.md).
-For letters with at most one apparent variable each, `Rep` is proved under A, C and L. For every ✱9
-proposition it is proved with the prenex Switch, our earlier repair kept for comparison: a rule by which, if
-one prenex form of an expression is a theorem, so is any other. Under each of the four readings `Rep` holds
-exactly when that rule is admissible in the reading. All three results are given a variable of every type.
+`Rep` is proved under each of the four, given a variable of every type. The proof uses quantifiers that bind
+nothing, which this formalization allows ([docs/STAR9_FOUNDATION.md](docs/STAR9_FOUNDATION.md), §12). Under
+each reading `Rep` holds exactly when the prenex Switch, our earlier repair kept for comparison, is
+admissible: a rule by which, if one prenex form of an expression is a theorem, so is any other. So, given
+that assumption, it is admissible in all four.
 
 <!-- generated:star9-own-method:start -->
 **✱9 by its own method** (`PM/Found9/`, not counted in the progress figures): under reading A, which uses the printed definitions and takes the left quantifier first where ✱9 gives no order, this repository derives 27 of the 28 numbered assertions (✱9·2–✱9·521) along PM's lines. Of those, 11 follow printed demonstrations and 16 reconstruct hints. ✱9·31 is not derived along PM's lines under A; it is derived there by another route, without an exchange rule. Readings C, L and B each derive all 28 along PM's lines. What each reading derives, how, and with what qualifications: [docs/STAR9_READINGS.md](docs/STAR9_READINGS.md).

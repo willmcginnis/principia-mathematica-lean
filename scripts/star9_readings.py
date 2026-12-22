@@ -323,10 +323,11 @@ def render():
     w("up to date and pins its numbers. The readings and the repairs behind them:")
     w("[REPAIRS.md](REPAIRS.md); the foundation: [STAR9_FOUNDATION.md](STAR9_FOUNDATION.md). Every result")
     w("here is **[MEAS]**. The `Simul.lean` coverage figures are those of release 2.5.0, unchanged in")
-    w("release 3.0.0. The drinker counts and rule-occurrence measurements are for release 3.0.0.")
+    w("release 5.1.0. The drinker counts and rule-occurrence measurements are for release 5.1.0.")
     w("")
-    w("- **A, as printed**: ✱9·01–✱9·08 as printed (`PF.orPrinted`, `Reading.printed`), kept so that what")
-    w("  PM printed stays visible.")
+    w("- **A, as printed**: ✱9·01–✱9·08, with the left quantifier first when both are of the same kind, a")
+    w("  case ✱9 leaves undefined (`PF.orPrinted`, `Reading.printed`; R2 in REPAIRS.md). No exchange rule")
+    w("  is added. Kept so that what PM printed stays visible.")
     w("- **C, as printed + ✱8·13 (working, default)**: the same definitions, and Russell's rule ✱8·13 of")
     w("  the second edition (1925, Vol. I, Appendix A, p. 636) carried over to ✱9 (`Reading.russell`,")
     w("  `Thm9.exch`; R1, R2 in REPAIRS.md). Russell printed ✱8·13 for the second edition's ✱8, which")
@@ -442,16 +443,23 @@ def render():
       "proved (`RepOneVar`) | " + cells_of(with_drinkers) + " |")
     w("| of which the proof uses a drinker | " + cells_of(
         lambda r: str(n_dA) if r in ("A", "C") else (str(n_dL) if r == "L" else "—")) + " |")
-    every_p = {"A": "given `Rep` and a variable of every type (`Rep.distrib`)",
-               "C": "given `Rep` and a variable of every type (`Rep.distrib`)",
-               "L": "given `Rep` and a variable of every type (`Rep.distrib`)",
-               "B": "yes, from the primitive propositions (`distrib_convention`)"}
+    every_p = {r: "given a variable of every type (`distrib_all`)" for r in ("A", "C", "L")}
+    every_p["B"] = "yes, from the primitive propositions (`distrib_convention`)"
     assert decls["PM.F9.distrib_convention"]["exists"] and decls["PM.F9.distrib_convention"]["readings"] == ["B"]
     assert decls["PM.F9.Rep.distrib"]["readings"] == READINGS
     w("| ✱10·12 (= ✱9·25) for every p | " + cells_of(lambda r: every_p[r]) + " |")
     assert decls["PM.F9.star9_iff_star10"]["readings"] == READINGS
+    for n in ("rep_all", "prenexAdm_all", "prenex_imp_all", "star9_iff_star10_all", "lift_all", "distrib_all"):
+        assert decls["PM.F9." + n]["readings"] == READINGS, (n, decls["PM.F9." + n])
+    rep_uses = decls["PM.F9.univRule_printed"]
+    assert rep_uses["readings"] == ["A", "C"] and rep_uses["uses"]["C"]["closure"] == 0, rep_uses
+    assert decls["PM.F9.contractRule_printed"]["uses"]["C"]["closure"] == 0
+    assert decls["PM.F9.univRule_plus"]["uses"]["L"]["closure"] > 0
+    w("| ✱1·2–✱1·6 for every ✱9 proposition (`Rep`, p. 142) | " + cells_of(
+        lambda r: "given a variable of every type (`rep_all`)"
+        + {"C": ", without ✱8·13", "L": ", with Switch"}.get(r, "")) + " |")
     w("| `star9_iff_star10` (✱9's method agrees with ✱10's) | " + cells_of(
-        lambda r: "given a variable of every type and `Rep` of the reading") + " |")
+        lambda r: "given a variable of every type (`star9_iff_star10_all`)") + " |")
     w(f"| \"by definitions\" steps of the proofs ({len(steps)} lines citing a definition) whose definitional part is not a rewrite under the reading's definitions | " + cells_of(
         lambda r: str(sum(r not in s[3] for s in disagree))) + " |")
 
@@ -473,7 +481,8 @@ def render():
         # L's proofs with drinkers use Switch through the drinker (`drinker9_plus`): the ones its search leaves
         left_l = sum(len(v) for v in simul["L"].values())
         assert left_l == n_dL, (left_l, n_dL)
-        return ", ".join(res) + f"; {n} combinations of p. 142 by the search, and the {left_l} it leaves, with drinkers"
+        return ", ".join(res) + f"; {n} combinations of p. 142 by the search, and the {left_l} it leaves, with drinkers; " \
+            "✱1·2–✱1·6 for every ✱9 proposition, given a variable of every type (`rep_all`), and what is proved from it"
     w("| results whose proofs use the rule | " + cells_of(needing) + " |")
     w("")
     w("Notes:")
@@ -518,8 +527,11 @@ def render():
     w("- C and L: Landini's Switch is the (x)(∃y) to (∃y)(x) direction of ✱8·13, so it is a derived rule")
     w("  of C (`switch_russell`); every step of ✱8·13 is derivable in L (`exch_plus`: the converse")
     w("  direction without Switch, the exchanges of two quantifiers of the same kind with one step of")
-    w("  Switch each). Whether C and L prove the same expressions (each in its own order of quantifiers)")
-    w("  is open.")
+    w("  Switch each). Given a variable of every type, all four readings prove the same propositions")
+    w("  (`readings_agree`), and the same expressions, each in the order its definitions give")
+    w("  (`readings_agree_read`, PM/Found9/RepAll.lean).")
+    for n in ("PM.F9.readings_agree", "PM.F9.readings_agree_read"):
+        assert decls[n]["exists"], n
     p_total = total - sum(len(v) for v in simul["P"].values())
     for n in ("PM.F9.rep_prenex", "PM.F9.star9_iff_star10_prenex", "PM.F9.rep_iff_prenexAdm",
               "PM.F9.rep_russell_iff", "PM.F9.rep_iff_ofPrenex"):
@@ -530,13 +542,19 @@ def render():
     w(f"  holds for every p without `Rep` (`distrib_switch`), and p. 142 has {p_total} of {total} combinations,")
     w("  given a variable of every type (`PrenexSwitch.t1_2` …). With it, under each choice of definitions for ∨, in")
     w("  every system, `Rep` itself holds, given a variable of every type (`rep_prenex`), so the agreement")
-    w("  with ✱10 needs only that assumption (`star9_iff_star10_prenex`). Whether the prenex Switch is")
-    w("  admissible in C or in L (for two prenex forms X and Y of one expression, ⊢ X gives ⊢ Y without the")
-    w("  rule) is open. In every system, given a variable of every type, `Rep` holds under a reading exactly")
-    w("  when the prenex Switch is admissible in it (`rep_iff_prenexAdm`): in C, exactly when C proves every")
-    w("  theorem of the definitions as printed with the prenex Switch (`rep_russell_iff`); in A, L and B,")
-    w("  exactly when the reading proves every theorem of its own definitions with it (`rep_iff_ofPrenex`).")
-    w("  Under A, C, L and B, `Rep` is not proved.")
+    w("  with ✱10 needs only that assumption (`star9_iff_star10_prenex`). Given a variable of every type,")
+    w("  the prenex Switch is admissible under every reading: for two prenex forms X and Y of one")
+    w("  expression, ⊢ X gives ⊢ Y without the rule (`prenexAdm_all`).")
+    w("- `Rep` holds under every reading, in every system, given a variable of every type, for every ✱9")
+    w("  proposition: any number of apparent variables of any types over any Lean function (`rep_all`,")
+    w("  PM/Found9/RepAll.lean). Under the definitions as printed the proof uses no rule of the reading, so")
+    w("  not ✱8·13 in C; under B it uses none either; in L it uses Switch. The proof uses quantifiers that")
+    w("  bind nothing and ✱9·11 for a constant function. Our formalization permits both, and Landini's")
+    w("  formation rules for ✱9+ do not permit the first. In a system without comprehension, given a function")
+    w("  choosing a variable of every type, ✱1·2–✱1·6 are also proved under every reading with every line of the")
+    w("  proof satisfying an occurrence test on values, `PF.NoDummy`, for propositions that satisfy it")
+    w("  (`lift_noDummy`, PM/Found9/NoDummy.lean; STAR9_FOUNDATION.md §12, with what this does not say of his")
+    w("  calculus).")
     for n in ("PM.F9.drinker9_printed", "PM.F9.drinker9_plus"):
         assert decls[n]["exists"], n
     assert decls["PM.F9.drinker9_printed"]["readings"] == ["A", "C"]
@@ -556,7 +574,8 @@ def render():
     w("  combinations of ✱1·6 it leaves (PM/Found9/Simul.lean). The drinker step is not used there: the")
     w("  convention takes out every quantifier of the negated premiss, the drinker's (∃c′) among them,")
     w("  before the conclusion's first existential one, and so before the universal one after it whose")
-    w("  variable the drinker step gives c′. Whether ✱9's rules prove the three under B is open.")
+    w("  variable the drinker step gives c′. The three are proved under B as instances of `rep_all`, given a")
+    w("  variable of every type.")
     w("")
     render_rules(w, uses, decls, combos, rule_free)
     w("## Lines that cite a definition")
@@ -779,9 +798,11 @@ def render_rules(w, uses, decls, combos, rule_free):
     w(f"which is derived without it by the same route ({code(OTHER_ROUTE['L'])}), and is used for ✱10·1")
     w("for every function (through `exDrinker_plus`, where ✱9·zz puts an existential quantifier of φy")
     w(f"before the universal one whose variable it needs); the search uses it for {len(with_l)} combinations, with")
-    w(f"{'–'.join(str(s) for s in (n_l[0], n_l[-1]))} steps each, and the proofs with drinkers use it through the drinker (`drinker9_plus`).")
-    w("\"Needed\" and \"uses\" mean: our proofs use it; whether ✱9+'s rules derive ✱10·1 for every function")
-    w("and these combinations without Switch, by a longer route, is open.")
+    w(f"{'–'.join(str(s) for s in (n_l[0], n_l[-1]))} steps each, the proofs with drinkers use it through the drinker (`drinker9_plus`),")
+    w("and so does our proof of ✱1·2–✱1·6 for every ✱9 proposition, given a variable of every type")
+    w("(`rep_all`, through `univRule_plus`), which in C uses no step of ✱8·13. \"Needed\" and \"uses\" mean: our")
+    w("proofs use it; whether ✱9+'s rules derive ✱10·1 for every function, these combinations and ✱1·2–✱1·6")
+    w("for every ✱9 proposition without Switch, by a longer route, is open.")
     w("")
 
 

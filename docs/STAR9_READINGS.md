@@ -7,10 +7,11 @@ not edit by hand. `tests/test_star9_readings.py` checks that this file is
 up to date and pins its numbers. The readings and the repairs behind them:
 [REPAIRS.md](REPAIRS.md); the foundation: [STAR9_FOUNDATION.md](STAR9_FOUNDATION.md). Every result
 here is **[MEAS]**. The `Simul.lean` coverage figures are those of release 2.5.0, unchanged in
-release 3.0.0. The drinker counts and rule-occurrence measurements are for release 3.0.0.
+release 5.1.0. The drinker counts and rule-occurrence measurements are for release 5.1.0.
 
-- **A, as printed**: ✱9·01–✱9·08 as printed (`PF.orPrinted`, `Reading.printed`), kept so that what
-  PM printed stays visible.
+- **A, as printed**: ✱9·01–✱9·08, with the left quantifier first when both are of the same kind, a
+  case ✱9 leaves undefined (`PF.orPrinted`, `Reading.printed`; R2 in REPAIRS.md). No exchange rule
+  is added. Kept so that what PM printed stays visible.
 - **C, as printed + ✱8·13 (working, default)**: the same definitions, and Russell's rule ✱8·13 of
   the second edition (1925, Vol. I, Appendix A, p. 636) carried over to ✱9 (`Reading.russell`,
   `Thm9.exch`; R1, R2 in REPAIRS.md). Russell printed ✱8·13 for the second edition's ✱8, which
@@ -81,11 +82,12 @@ over to ✱9 from Appendix A of the second edition, takes that step; in L, Switc
 | not covered by the search (forms of p, q, r) | ✱1·3 `aa`; ✱1·4 `aa`, `xx`; ✱1·5 `aaa`, `aae`, `aax`, `axa`, `xxa`, `xxe`, `xxx`; ✱1·6 `aaa`, `aea`, `axa`, `axe`, `axx`, `xea`, `xxa`, `xxe`, `xxx` | ✱1·5 `axa`; ✱1·6 `aaa`, `axa`, `axx`, `xxx` | ✱1·5 `axa`; ✱1·6 `aaa`, `axa`, `axx`, `xae`, `xax`, `xxx` | ✱1·6 `axa`, `axe`, `axx` |
 | p. 142 with drinkers (PM/Found9/SimulDrinker.lean), given a variable of every type: combinations proved (`RepOneVar`) | 70 of 70 | 70 of 70, without ✱8·13 | 70 of 70 | not attempted (Notes) |
 | of which the proof uses a drinker | 19 | 19 | 7 | — |
-| ✱10·12 (= ✱9·25) for every p | given `Rep` and a variable of every type (`Rep.distrib`) | given `Rep` and a variable of every type (`Rep.distrib`) | given `Rep` and a variable of every type (`Rep.distrib`) | yes, from the primitive propositions (`distrib_convention`) |
-| `star9_iff_star10` (✱9's method agrees with ✱10's) | given a variable of every type and `Rep` of the reading | given a variable of every type and `Rep` of the reading | given a variable of every type and `Rep` of the reading | given a variable of every type and `Rep` of the reading |
+| ✱10·12 (= ✱9·25) for every p | given a variable of every type (`distrib_all`) | given a variable of every type (`distrib_all`) | given a variable of every type (`distrib_all`) | yes, from the primitive propositions (`distrib_convention`) |
+| ✱1·2–✱1·6 for every ✱9 proposition (`Rep`, p. 142) | given a variable of every type (`rep_all`) | given a variable of every type (`rep_all`), without ✱8·13 | given a variable of every type (`rep_all`), with Switch | given a variable of every type (`rep_all`) |
+| `star9_iff_star10` (✱9's method agrees with ✱10's) | given a variable of every type (`star9_iff_star10_all`) | given a variable of every type (`star9_iff_star10_all`) | given a variable of every type (`star9_iff_star10_all`) | given a variable of every type (`star9_iff_star10_all`) |
 | "by definitions" steps of the proofs (48 lines citing a definition) whose definitional part is not a rewrite under the reading's definitions | 1 | 1 | 1 | 0 |
 | exchange rule; steps of PM's own proofs it takes | none (no rule) | ✱8·13: 1 (✱9·31, (3)–(4)) | Switch: 1 (✱9·31, (3)–(4)) | none (no rule) |
-| results whose proofs use the rule | — | ✱9·31 along PM's lines; 14 combinations of p. 142 by the search (with drinkers, all 70 without it) | ✱9·31 along PM's lines, ✱10·1; 14 combinations of p. 142 by the search, and the 7 it leaves, with drinkers | — |
+| results whose proofs use the rule | — | ✱9·31 along PM's lines; 14 combinations of p. 142 by the search (with drinkers, all 70 without it) | ✱9·31 along PM's lines, ✱10·1; 14 combinations of p. 142 by the search, and the 7 it leaves, with drinkers; ✱1·2–✱1·6 for every ✱9 proposition, given a variable of every type (`rep_all`), and what is proved from it | — |
 
 Notes:
 
@@ -124,21 +126,28 @@ Notes:
 - C and L: Landini's Switch is the (x)(∃y) to (∃y)(x) direction of ✱8·13, so it is a derived rule
   of C (`switch_russell`); every step of ✱8·13 is derivable in L (`exch_plus`: the converse
   direction without Switch, the exchanges of two quantifiers of the same kind with one step of
-  Switch each). Whether C and L prove the same expressions (each in its own order of quantifiers)
-  is open.
+  Switch each). Given a variable of every type, all four readings prove the same propositions
+  (`readings_agree`), and the same expressions, each in the order its definitions give
+  (`readings_agree_read`, PM/Found9/RepAll.lean).
 - The prenex Switch (R5), our earlier repair, kept for comparison: every theorem of C is a theorem
   with it (`Thm9.russell_toPrenex`); with it every theorem of B is a theorem of the definitions as
   printed (`Thm9.convention_toSwitch`), `Rep` for B gives `Rep` there (`Rep.toSwitch`), ✱10·12
   holds for every p without `Rep` (`distrib_switch`), and p. 142 has 70 of 70 combinations,
   given a variable of every type (`PrenexSwitch.t1_2` …). With it, under each choice of definitions for ∨, in
   every system, `Rep` itself holds, given a variable of every type (`rep_prenex`), so the agreement
-  with ✱10 needs only that assumption (`star9_iff_star10_prenex`). Whether the prenex Switch is
-  admissible in C or in L (for two prenex forms X and Y of one expression, ⊢ X gives ⊢ Y without the
-  rule) is open. In every system, given a variable of every type, `Rep` holds under a reading exactly
-  when the prenex Switch is admissible in it (`rep_iff_prenexAdm`): in C, exactly when C proves every
-  theorem of the definitions as printed with the prenex Switch (`rep_russell_iff`); in A, L and B,
-  exactly when the reading proves every theorem of its own definitions with it (`rep_iff_ofPrenex`).
-  Under A, C, L and B, `Rep` is not proved.
+  with ✱10 needs only that assumption (`star9_iff_star10_prenex`). Given a variable of every type,
+  the prenex Switch is admissible under every reading: for two prenex forms X and Y of one
+  expression, ⊢ X gives ⊢ Y without the rule (`prenexAdm_all`).
+- `Rep` holds under every reading, in every system, given a variable of every type, for every ✱9
+  proposition: any number of apparent variables of any types over any Lean function (`rep_all`,
+  PM/Found9/RepAll.lean). Under the definitions as printed the proof uses no rule of the reading, so
+  not ✱8·13 in C; under B it uses none either; in L it uses Switch. The proof uses quantifiers that
+  bind nothing and ✱9·11 for a constant function. Our formalization permits both, and Landini's
+  formation rules for ✱9+ do not permit the first. In a system without comprehension, given a function
+  choosing a variable of every type, ✱1·2–✱1·6 are also proved under every reading with every line of the
+  proof satisfying an occurrence test on values, `PF.NoDummy`, for propositions that satisfy it
+  (`lift_noDummy`, PM/Found9/NoDummy.lean; STAR9_FOUNDATION.md §12, with what this does not say of his
+  calculus).
 - With drinkers (PM/Found9/Drinker.lean, PM/Found9/SimulDrinker.lean): the drinker
   (∃c) g (c′) . χc ⊃ χc′, for every elementary function χ and every list g of quantifiers that
   bind no variable between its two, is a theorem under the definitions as printed with any rule
@@ -153,7 +162,8 @@ Notes:
   combinations of ✱1·6 it leaves (PM/Found9/Simul.lean). The drinker step is not used there: the
   convention takes out every quantifier of the negated premiss, the drinker's (∃c′) among them,
   before the conclusion's first existential one, and so before the universal one after it whose
-  variable the drinker step gives c′. Whether ✱9's rules prove the three under B is open.
+  variable the drinker step gives c′. The three are proved under B as instances of `rep_all`, given a
+  variable of every type.
 
 ## Where the exchange rule is used
 
@@ -256,9 +266,11 @@ In L, Switch takes the same step of PM's demonstration of ✱9·31,
 which is derived without it by the same route (`f9_31_plus_any`), and is used for ✱10·1
 for every function (through `exDrinker_plus`, where ✱9·zz puts an existential quantifier of φy
 before the universal one whose variable it needs); the search uses it for 14 combinations, with
-1–3 steps each, and the proofs with drinkers use it through the drinker (`drinker9_plus`).
-"Needed" and "uses" mean: our proofs use it; whether ✱9+'s rules derive ✱10·1 for every function
-and these combinations without Switch, by a longer route, is open.
+1–3 steps each, the proofs with drinkers use it through the drinker (`drinker9_plus`),
+and so does our proof of ✱1·2–✱1·6 for every ✱9 proposition, given a variable of every type
+(`rep_all`, through `univRule_plus`), which in C uses no step of ✱8·13. "Needed" and "uses" mean: our
+proofs use it; whether ✱9+'s rules derive ✱10·1 for every function, these combinations and ✱1·2–✱1·6
+for every ✱9 proposition without Switch, by a longer route, is open.
 
 ## Lines that cite a definition
 

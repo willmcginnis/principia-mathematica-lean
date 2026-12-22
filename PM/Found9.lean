@@ -18,6 +18,9 @@ import PM.Found9.Drinker
 import PM.Found9.DrinkerTactic
 import PM.Found9.SimulDrinker
 import PM.Found9.RepOneVar
+import PM.Found9.Orders
+import PM.Found9.RepAll
+import PM.Found9.NoDummy
 /-!
   ✱9 by its own method (pp. 127–143), alongside ✱10's alternative method (PM/Quant.lean), and the
   check that the two agree. docs/STAR9_FOUNDATION.md describes the files and the results.

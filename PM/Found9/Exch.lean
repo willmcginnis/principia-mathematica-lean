@@ -21,10 +21,10 @@ import PM.Found9.Switch
     exchanges of two quantifiers of the same kind take one step of Switch each (`exch_imp_plus_aa`,
     `exch_imp_plus_ee`). None of the three needs the side condition.
 
-  What is not shown: whether C and L have the same theorems up to the order of quantifiers that their
-  definitions give (their definitions make different propositions of the same expression where two
-  quantifiers of the same kind meet, docs/REPAIRS.md, R2, R3); whether either derives the prenex
-  Switch.
+  The definitions of C and those of L can make different propositions of the same expression where two
+  quantifiers of the same kind meet and the left side has a further one (docs/REPAIRS.md, R2, R3). Given a
+  variable of every type, all readings have the same theorems (`readings_agree`), and the prenex Switch is
+  admissible in each (`prenexAdm_all`, PM/Found9/RepAll.lean).
 -/
 namespace PM.F9
 open PF

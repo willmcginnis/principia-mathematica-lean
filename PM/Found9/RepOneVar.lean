@@ -6,9 +6,9 @@ import PM.Found9.FromStar10
   `Rep` gives it (`Rep.toOneVar`). It holds, in every system, given a variable of every type, under the
   definitions as printed with any rule of the reading, so in A and in C without ✱8·13
   (`rep_oneVar_printed`), and in ✱9+ (`rep_oneVar_plus`): these theorems cover the 70 combinations
-  of p. 142 counted in PM/Found9/SimulDrinker.lean and the five all-elementary cases. Whether `Rep`
-  itself holds under A, C, L or B for propositions with more apparent variables, and under B even for
-  these letters (three combinations of ✱1·6), is not settled here (docs/STAR9_FOUNDATION.md §6, §8).
+  of p. 142 counted in PM/Found9/SimulDrinker.lean and the five all-elementary cases. `Rep` itself, for
+  any number of apparent variables, is proved under every reading, given a variable of every type, in
+  PM/Found9/RepAll.lean (`rep_all`), which does not use this file.
 -/
 namespace PM.F9
 open PF

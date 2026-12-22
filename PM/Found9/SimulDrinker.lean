@@ -11,8 +11,9 @@ import PM.Found9.DrinkerTactic
   - under ✱9+'s definitions, with Switch (`WithSwitchDrinker.t1_2` … `WithSwitchDrinker.t1_6`): in L,
     including the 7 that the search with Switch (`search9s`) leaves open (`WithSwitchDrinker.t1_5_axa`,
     `t1_6_aaa` …).
-  Under B, the alternative convention, the 3 combinations left open in Simul.lean stay open, and the
-  method below is not used there: under B's convention the negated drinker's (∃c′) comes before the
+  Under B, the alternative convention, the 3 combinations left open in Simul.lean are proved as instances of
+  `rep_all` (PM/Found9/RepAll.lean), given a variable of every type, and the method below is not used
+  there: under B's convention the negated drinker's (∃c′) comes before the
   conclusion's first existential quantifier, and so before the later universal one whose variable the
   method gives c′ (PM/Found9/DrinkerTactic.lean handles the definitions as printed and ✱9+'s only).
   As `Rep` restricted to such letters, the

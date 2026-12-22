@@ -65,8 +65,12 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   assumes a variable of every type (`hV`) and ✱1·2–✱1·6 for every ✱9 proposition (`Rep`, PM's claim on
   p. 142); every ✱9 theorem is a ✱10 theorem given `hV` alone. Given `hV`, in every system, `Rep` holds
   under a reading exactly when the prenex Switch is admissible in it; with the prenex Switch it is
-  proved given `hV`, and under A, C, L and B it is not proved (`RepPrenex.lean`); for letters with at
-  most one apparent variable each it is proved under A, C and L, given `hV` (`RepOneVar.lean`). ✱9's propositions written
+  proved given `hV` (`RepPrenex.lean`), and so it is under every reading (`RepAll.lean`), by proving lists
+  of propositions for every order of taking out their quantifiers (`Orders.lean`); so `hV` alone is enough
+  for the agreement. For letters with at most one apparent variable each it is also proved by drinkers under
+  A, C and L (`RepOneVar.lean`). In a system without comprehension, given a function
+  choosing a variable of every type, ✱9 under each reading, with every line satisfying the occurrence
+  test `PF.NoDummy`, proves exactly the theorems of ✱9, under any reading, that satisfy it (`NoDummy.lean`). ✱9's propositions written
   out as finite data (`Expr.lean`) whose quantifiers, all in front of an elementary expression, are
   universal ones followed by existential ones, if true in every structure without abstraction (one
   that need not have it, `QStruct`), are theorems of C, and of A, under every assignment

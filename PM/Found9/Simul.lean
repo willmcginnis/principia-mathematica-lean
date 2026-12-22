@@ -60,10 +60,10 @@ import PM.Found9.Star9_31Printed
   - The definitions as printed with the prenex Switch (`PrenexSwitch`, R5): 70 of 70, given a variable of every
     type, which only `t1_3` uses. The prenex Switch takes each to its prenex form with the universal quantifiers
     out first (`PE.readU`), where the search succeeds; ✱1·2 `x` is ✱9·31 with the prenex Switch (`f9_31_prenex`).
-  Whether ✱9's primitive propositions prove the cases not covered under A or B by a longer route
-  (modus ponens with propositions that contain apparent variables, the route by which ✱9·31 is derived
-  under A) is not settled here; under A they are proved, with drinkers, given a variable of every type,
-  in PM/Found9/SimulDrinker.lean.
+  ✱9's primitive propositions prove the cases not covered under A or B, given a variable of every type:
+  under A with drinkers, in PM/Found9/SimulDrinker.lean (modus ponens with propositions that contain
+  apparent variables, the route by which ✱9·31 is derived under A), and under A and B as instances of
+  `rep_all`, in PM/Found9/RepAll.lean.
 -/
 namespace PM.F9
 open PF

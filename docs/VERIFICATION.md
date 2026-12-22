@@ -325,7 +325,7 @@ disagreements.
 | `Comprehension` | `q12_1_of_var` (and the rule statements `comprehension1`, `comprehension2`); `trap_unit_compr` |
 
 RedCheck counts 406 PM propositions that use ✱12·1 or ✱12·11 and 1 that uses comprehension, the helper
-`q12_1_of_var` (not a numbered PM proposition). Besides the rule's own statements, 38 declarations that are
+`q12_1_of_var` (not a numbered PM proposition). Besides the rule's own statements, 48 declarations that are
 not PM propositions also use comprehension: metatheorems about the system and about ✱9's own method, the
 trap, the styles of predicativity, the two-valued structures at their own variables
 (`PM/Models/OwnVariables.lean`), the exotic terms of `PM/Exotic.lean` and the styles without ✱12·1

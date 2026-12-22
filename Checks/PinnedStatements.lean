@@ -250,9 +250,10 @@ theorem check_pinned_landini_switch_not_general (S : Sys F9.eqModel.den) :
         (.ex fun y => .all fun x => .el (.atom "R" [x, y]))) :=
   F9.switch_not_general S
 
-/-- The agreement of ✱9's method with ✱10's has two hypotheses, a variable of every type and ✱1·2–✱1·6
-    for every ✱9 proposition (`Rep`); an external review asked that both be stated wherever it is
-    cited. It holds under every reading, with `Rep` of that reading. -/
+/-- `star9_iff_star10` has two hypotheses, a variable of every type and ✱1·2–✱1·6 for every ✱9
+    proposition (`Rep`); an external review asked that both be stated wherever it is cited. It holds under
+    every reading, with `Rep` of that reading. `Rep` is proved given the first hypothesis (`rep_all`), so
+    the first alone is enough for the agreement (`star9_iff_star10_all`). -/
 theorem check_pinned_star9_iff_star10 {V : Ty → Type} {S : Sys V} {R : F9.Reading} (hV : ∀ τ, Nonempty (V τ)) (hR : F9.Rep S R)
     (q : QF V) : QThm S q ↔ F9.Thm9 S R (q.toF9 R.defs) :=
   F9.star9_iff_star10 hV hR q

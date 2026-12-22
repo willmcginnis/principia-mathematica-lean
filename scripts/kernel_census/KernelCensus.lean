@@ -56,6 +56,7 @@ def metatheoryModules : List Name := [`PM.Complete, `PM.Star2, `PM.Systems, `PM.
   `PM.Models.OwnVariables, `PM.Models.Cohen, `PM.Models.Graded, `PM.Exotic, `PM.StylesDiffer,
   `PM.Found9.ToStar10, `PM.Found9.FromStar10, `PM.Found9.Equiv, `PM.Found9.Herbrand,
   `PM.Found9.Expr, `PM.Found9.Completeness, `PM.Found9.RepPrenex, `PM.Found9.RepOneVar,
+  `PM.Found9.Orders, `PM.Found9.RepAll, `PM.Found9.NoDummy,
   `Checks.PinnedStatements]
 
 /-- (m) Meta code: programs run by the elaborator or by the tools, part of no proof. -/

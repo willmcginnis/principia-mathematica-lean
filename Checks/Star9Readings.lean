@@ -301,7 +301,10 @@ open Star9Readings in
       ``PM.F9.star9_iff_star10_prenex, ``PM.F9.rep_iff_prenexAdm, ``PM.F9.rep_russell_iff,
       ``PM.F9.rep_iff_ofPrenex, ``PM.F9.drinker9_printed, ``PM.F9.drinker9_plus,
       ``PM.F9.rep_oneVar_printed, ``PM.F9.rep_oneVar_plus, ``PM.F9.PrintedDrinker.t1_6,
-      ``PM.F9.WithSwitchDrinker.t1_6] do
+      ``PM.F9.WithSwitchDrinker.t1_6, ``PM.F9.rep_all, ``PM.F9.prenexAdm_all,
+      ``PM.F9.prenex_imp_all, ``PM.F9.star9_iff_star10_all, ``PM.F9.lift_all, ``PM.F9.distrib_all,
+      ``PM.F9.readings_agree, ``PM.F9.readings_agree_read, ``PM.F9.univRule_printed,
+      ``PM.F9.contractRule_printed, ``PM.F9.univRule_convention, ``PM.F9.univRule_plus] do
     let r ← liftTermElabM (readingsOf n)
     let ok := env.contains n
     let mut parts : Array String := #[]

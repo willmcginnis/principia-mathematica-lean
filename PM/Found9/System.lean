@@ -53,7 +53,7 @@ import PM.Found9.Syntax
   And one opt-in rule of the reading, off by default and gated as those are (`R.rule = .prenex`):
   - the prenex Switch (`prenexSwitch`; docs/REPAIRS.md, R5): if X and Y are two prenex forms of the
     same expression t (`Prenex`), from ⊢ X infer ⊢ Y. Our own earlier repair of the same step, kept for
-    comparison; whether C or ✱9+ derives it is open (docs/STAR9_FOUNDATION.md). The gates are in the
+    comparison; given a variable of every type it is admissible (`prenexAdm_all`). The gates are in the
     reading, not in `Sys`, because `Sys` is shared with ✱10's method, which proves all three rules
     (`exchStep_q10`, `switchStep_q10`, `switch_q10`).
 -/

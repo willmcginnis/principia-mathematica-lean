@@ -18,7 +18,8 @@ import PM.Found9.Star9
   scope it stands. It differs from Landini's Switch in four ways (docs/REPAIRS.md, R5): it goes both
   ways; it also exchanges two quantifiers of the same kind; it moves a quantifier past several at once;
   and it reorders the quantifiers of the disjuncts of a nested expression, which Landini's moves only
-  where the parts are joined at the matrix. Whether ✱9+ derives it is open.
+  where the parts are joined at the matrix. Given a variable of every type, it is admissible in ✱9+
+  (`prenexAdm_all`, PM/Found9/RepAll.lean).
   - `Thm9.toSwitch`: with the prenex Switch, every theorem of the definitions as printed (without
     ✱8·13; with it, `Thm9.russell_toPrenex`, PM/Found9/Exch.lean) or of the alternative convention is
     a theorem, the same proposition. `Thm9.reread` carries a theorem about an

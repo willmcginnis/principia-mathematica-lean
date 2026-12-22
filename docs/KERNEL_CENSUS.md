@@ -114,7 +114,9 @@ compiler's `_unsafe_rec` copies). Each module is in exactly one group. The lists
   theorems, which is why they are neither (a) nor (b).
 - **(b) The metatheorems and models:** Complete, Star2, Systems, Orders, Trap, Exotic, Pred/*,
   StylesEquiv, StylesDiffer, Models/*, Found9/ToStar10, FromStar10, Equiv, Herbrand, Expr, Completeness,
-  RepPrenex, RepOneVar, and Checks/PinnedStatements.lean.
+  RepPrenex, RepOneVar, Found9/Orders, Found9/RepAll, Found9/NoDummy, and Checks/PinnedStatements.lean.
+  Found9/Orders, Found9/RepAll and Found9/NoDummy, which release 3.0.0 does not have, are not in the
+  tables below.
 - **(m) Meta code and notation:** Found9/SearchTactic.lean, Found9/DrinkerTactic.lean and Checks/Canon.lean, and, in any module, a
   declaration whose type names a constant of the `Lean` namespace: syntax, macros, elaborators and what Lean
   generates for them. (m) is counted separately. Its closure in core (the elaborator's own; the first

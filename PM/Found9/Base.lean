@@ -23,11 +23,12 @@ import PM.Replay2
     (`exImp_printed`, `exImp_plus`) under the definitions as printed and in ✱9+, by which
     (∃x) . φx . ⊃ . (∃x) . ψx is (x) : (∃y) . φx ⊃ ψy (✱9·07).
   - ✱9·25 (= ✱10·12) for an elementary p, under every reading: "a mere example of q ⊃ q" (p. 146), the
-    two sides being the same proposition by ✱9·04. For every p, under the alternative convention, from
-    ✱9's primitive propositions alone (`distrib_convention`). Under the definitions as printed the two
-    sides can be the same proposition or differ (`distrib_sides_ne`); PM/Found9/FromStar10.lean proves
-    it for every p and every reading from ✱1·2–✱1·6 for every proposition (`Rep`) and a variable of
-    every type, and PM/Found9/Switch.lean with the prenex Switch.
+    two sides being the same proposition by ✱9·04. For every p: under every reading,
+    given a variable of every type (`distrib_all`, PM/Found9/RepAll.lean, by `Rep.distrib`); under the
+    alternative convention also from ✱9's primitive propositions without that assumption
+    (`distrib_convention`), and with the prenex Switch likewise (`distrib_switch`,
+    PM/Found9/Switch.lean). Under the definitions as printed the two sides can be the same proposition or
+    differ (`distrib_sides_ne`).
 -/
 namespace PM.F9
 open PF

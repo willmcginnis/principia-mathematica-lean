@@ -124,10 +124,10 @@ theorem f9_24 (φ : V τ → EF V) : Thm9 S R (R.imp (Ex φ) (Ex φ)) :=
 
 /-- ✱9·25 `⊢ :. (x) . p ∨ φx . ⊃ : p . ∨ . (x) . φx` [✱9·23 . (✱9·04)]. By ✱9·04 the two sides are
     the same proposition: ✱10·12 "is a mere example of "q ⊃ q"" (p. 146). For an elementary p and every
-    function φ it is `distribEl` (PM/Found9/Base.lean). For every p: in A, C and L it is
-    `Rep.distrib`, given `Rep` and a variable of every type (PM/Found9/FromStar10.lean); as printed,
-    the two sides of an instance with apparent variables in p can be the same proposition or differ
-    (`distrib_sides_ne`); under B `distrib_convention`, with the prenex Switch `distrib_switch`. -/
+    function φ it is `distribEl` (PM/Found9/Base.lean). For every p: under every reading, given a variable
+    of every type (`distrib_all`, PM/Found9/RepAll.lean, by `Rep.distrib`); under B also without that
+    assumption (`distrib_convention`), and with the prenex Switch likewise (`distrib_switch`). As printed, the
+    two sides for a p with apparent variables can be the same or differ (`distrib_sides_ne`). -/
 theorem f9_25 (p : EF V) (φ : V τ → EF V) :
     Thm9 S R (R.imp (.all fun x => .el (.or p (φ x))) (R.or (.el p) (Al φ))) :=
   by_defs (f9_23 fun x => .or p (φ x))                                           -- [✱9·23.(✱9·04)]
@@ -472,9 +472,9 @@ theorem f9_521 (φ : V τ → EF V) (q r : EF V) :
 
   "✱10·1 is ✱9·2, ✱10·11 is ✱9·13, ✱10·12 is ✱9·25" (p. 144). Here they are stated for every function
   φ, with or without apparent variables, as the alternative method takes them, under every reading;
-  ✱10·12 for an elementary p. For every p: in A, C and L given ✱1·2–✱1·6 for every proposition
-  and a variable of every type (`Rep.distrib`, PM/Found9/FromStar10.lean); under B from the primitive
-  propositions (`distrib_convention`, PM/Found9/Base.lean), and with the prenex Switch
+  ✱10·12 for an elementary p. For every p: under every reading, given a variable of every type
+  (`distrib_all`, PM/Found9/RepAll.lean, by `Rep.distrib`); under B also from the primitive propositions
+  without that assumption (`distrib_convention`, PM/Found9/Base.lean), and with the prenex Switch likewise
   (`distrib_switch`, PM/Found9/Switch.lean). ✱10·121 and ✱10·122 are ✱9·14 and ✱9·15, built into the
   syntax. -/
 
