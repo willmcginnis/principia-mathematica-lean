@@ -13,12 +13,11 @@ import Lean
 import PM
 open Lean Meta Elab Command PM
 
-/-- A PM proposition: `q` and a PM number (✱9–✱43) or `QL.t…` (✱2–✱5 lifted). -/
+/-- A PM proposition: `q` and a PM number (✱9 on) or `QL.t…` (✱2–✱5 lifted). -/
 def isPMProp (n : Name) : Bool :=
   match n with
-  | .str (.str .anonymous "PM") s => s.startsWith "q" &&
-      ((s.drop 1).startsWith "1" || (s.drop 1).startsWith "9" || (s.drop 1).startsWith "2" ||
-        (s.drop 1).startsWith "3" || (s.drop 1).startsWith "4")
+  | .str (.str .anonymous "PM") s => s.startsWith "q" && ((s.drop 1).take 1).all Char.isDigit
+      && !(s.drop 1).isEmpty
   | .str (.str (.str .anonymous "PM") "QL") _ => true
   | _ => false
 

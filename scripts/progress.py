@@ -370,14 +370,14 @@ def compute(lists=None):
                "status": "in progress" if vol3["proved"] else "not started"})
 
     # the wider unit of RedCheck.lean and StyleCheck.lean (their `isPMProp`): the public declarations named
-    # PM.q<s> with s starting 1, 2, 3, 4 or 9, and every PM.QL.<s>; each sorted into the units of docs/PROGRESS.md
+    # PM.q<s> with s starting with a digit, and every PM.QL.<s>; each sorted into the units of docs/PROGRESS.md
     unit = {"lifted": 0, "assertions": 0, "proved": 0, "restated": 0, "Pp": 0, "rules_in_words": 0, "other": []}
     for f, s in src.items():
         for name, _ in declared(s):
             parts = name.split(".")
             if parts[:2] == ["PM", "QL"] and len(parts) == 3:
                 unit["lifted"] += 1; continue
-            if not (len(parts) == 2 and parts[0] == "PM" and re.match(r"q[12349]", parts[1])): continue
+            if not (len(parts) == 2 and parts[0] == "PM" and re.match(r"q[0-9]", parts[1])): continue
             mm = re.fullmatch(r"q(\d+)_(\d+)", parts[1])
             c = cat.get(f"*{mm.group(1)}.{mm.group(2)}") if mm else None
             i = f"*{mm.group(1)}.{mm.group(2)}" if mm else None

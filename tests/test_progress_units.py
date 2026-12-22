@@ -3,7 +3,11 @@
 A release review found that the paragraph, then written by hand, kept the counts of an earlier revision
 (485 declarations, 276 numbered assertions from ✱9 on, 272 proved, 460 proved in all) under tables of a
 later one (629, 420, 416, 604), while it said that its figures were for the commit named with the tables.
-scripts/progress.py now generates it with the tables, from the same files at the same commit."""
+scripts/progress.py now generates it with the tables, from the same files at the same commit.
+
+RedCheck.lean, StyleCheck.lean and scripts/progress.py each listed the digits a proposition's name may begin with, and the
+first two left out ✱40 without saying so. Their counts are now also compared with data/statements.tsv, so that the test
+does not rest on the three filters differing."""
 import importlib.util
 import re
 import subprocess
@@ -51,6 +55,22 @@ class TestProgressUnits(unittest.TestCase):
         self.assertIsNotNone(red, "RedCheck's count not found")
         self.assertIsNotNone(style, "StyleCheck's count not found")
         self.assertEqual((int(red.group(1)), int(style.group(1))), (total, total))
+        self.assertEqual(total, len(self.names()), "the three leave out propositions that the list of statements has")
+
+    @staticmethod
+    def names():
+        """The PM propositions in data/statements.tsv, the list Lean gives of every theorem. The names are read
+        here and not by the filters of RedCheck.lean, StyleCheck.lean and scripts/progress.py, which once took the first
+        digits 1, 2, 3 and 9 only."""
+        rows = (ROOT / "data" / "statements.tsv").read_text(encoding="utf-8").splitlines()[1:]
+        names = [r.split("\t")[0] for r in rows if r.split("\t")[1] == "theorem"]
+        return [n for n in names if re.fullmatch(r"PM\.(q\d[^.]*|QL\.[^.]+)", n)]
+
+    def test_every_chapter_with_names_is_there(self):
+        """The list has a proposition of every chapter from ✱9 on that has a file PM/Star<N>.lean."""
+        there = {int(m[1]) for n in self.names() if (m := re.match(r"PM\.q(\d+)", n))}
+        files = {int(m[1]) for f in (ROOT / "PM").glob("Star*.lean") if (m := re.fullmatch(r"Star(\d+)", f.stem))}
+        self.assertLessEqual({n for n in files if n >= 9}, there)
 
 
 if __name__ == "__main__":
