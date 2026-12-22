@@ -3,7 +3,7 @@
 | File | What it is | Made by |
 |---|---|---|
 | `vol1.jsonl` | PM Vol I parsed from Project Gutenberg eBook #78050: one record per numbered item | `scripts/parse_vol1.py` |
-| `vol1_items.json` | Vol I's 3,450 numbered items with range, chapter, page and category: the denominators | `scripts/vol1_items.py` |
+| `vol1_items.json` | Vol I's 3,454 numbered items with range, chapter, page and category: the denominators | `scripts/vol1_items.py` |
 | `vol2_labels.json` | the distinct ✱100–✱234 labels printed in bold in Project Gutenberg eBook #78255 (Vol II): an upper bound | `scripts/progress.py --vol2-html` |
 | `replay_ledger.json` | ✱2–✱5, first ledger: all 188 propositions | by hand, with the proofs |
 | `replay2_ledger.json` | ✱2–✱5, second ledger: the 85 proofs of `PM/Replay2.lean` | by hand, with the proofs |
@@ -60,14 +60,28 @@ in 1970. If you are outside the USA, check the laws of your country before using
 | `is_def`, `is_pp` | flagged as a definition (Df) or primitive proposition (Pp) by the parser |
 | `pos`, `occurrences` | offset of the label in the HTML; how many times the label occurs (the record kept is the one with a proof, hint or flag) |
 
-The transcription mistypes the labels of two items, `*24*51` (p. 239) and `*72*32` (p. 468), and the parser does
-not read a label so written. So `vol1.jsonl` has no row for ✱24·51 and gives its Dem. to ✱24·5; and its row for
-✱72·32 is the quotation in ✱72's summary (p. 462), without the Dem., which it gives to ✱72·312.
+`vol1.jsonl` is what the parser makes of the transcription, uncorrected. For eight items it goes wrong at the label:
 
-`vol1_items.json` corrects two of the parser's flags (✱1·11 and ✱3·03 are rules that PM marks Pp), adds
-✱24·51, corrects the page of ✱72·32, and puts each item in one
+| Item | Its label | In `vol1.jsonl` |
+|---|---|---|
+| ✱24·51 (p. 239) | `*24*51` in the transcription | no row; its Dem. is in the row of ✱24·5 |
+| ✱40·81 (p. 330) | not in bold in the transcription | no row; its Dem. is in the row of ✱40·8 |
+| ✱71·341 (p. 455) | not in bold in the transcription | no row |
+| ✱93·12 (p. 610) | `*92·12` in the transcription | in the row of ✱92·12, whose own statement (p. 602) is lost |
+| ✱93·2 (p. 611) | `*92·2` in the transcription | in a row for ✱92·2, a number that PM does not have |
+| ✱96·31 (p. 644) | ✱95·31 in the 1910 print, and so in the transcription | in the row of ✱95·31, whose own statement (p. 630) is lost |
+| ✱72·32 (p. 468) | `*72*32` in the transcription | the quotation in ✱72's summary (p. 462); its Dem. is in the row of ✱72·312 |
+| ✱52·46 (p. 366) | `52·46`, without the asterisk, in the 1910 print and in the transcription | the quotation in ✱52's summary (p. 364); its Dem. is in the row of ✱52·45 |
+
+That ✱95·31 on p. 644 stands for ✱96·31 is seen from its place, between ✱96·303 and ✱96·311, and from the Dem. of ✱96·32,
+which cites it as ✱96·31.
+
+`vol1_items.json` has each of these items once, in its place and with its page, and has no ✱92·2. It corrects two of the
+parser's flags (✱1·11 and ✱3·03 are rules that PM marks Pp) and the pages of 34 more items: 19 that are the last on their page,
+where the transcription puts the mark for the next page before them, and 15 on p. 374 and p. 487, for which it has no
+mark (`scripts/vol1_items.py` lists them). It puts each item in one
 category: `assertion`, `Df`, `Pp` or `rule/prose` (a rule stated in words, ✱1–✱14 only).
-Counts: 3,231 assertions, 186 Df, 19 Pp, 14 rules in words. These counts are "from the Gutenberg text with a
+Counts: 3,235 assertions, 186 Df, 19 Pp, 14 rules in words. These counts are "from the Gutenberg text with a
 few corrections" in [docs/FORMALIZATION_COMPARISON.md](../docs/FORMALIZATION_COMPARISON.md).
 
 `vol2_labels.json` has 3,901 rows `{chapter, number, page}`: each distinct label in bold, with the page of

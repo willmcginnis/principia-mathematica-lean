@@ -16,6 +16,8 @@ t = open(SRC, encoding="utf-8").read()
 # Labels: PM's centred dot; 28 labels in #78050 use a full stop instead (e.g. *11.521., *64.01.), so accept both.
 LABEL = re.compile(r'<p class="nind">\s*<b>(?:<a id="[^"]*">)?\*?(\d+)[·.](\d+)(?:</a>)?\s*\.?\s*</b>')
 labels = list(LABEL.finditer(t))
+# A paragraph that opens with a number and then a formula, however the label is set: for the last line this script prints
+ANY_LABEL = re.compile(r'<p\b[^>]*>(?:<b>|<a [^>]*>|\s)*\*?(\d+)[·.*](\d+)(?:</a>|</b>|[\s.])*<(?:span|img)')
 PAGE = [(m.start(), int(m.group(1))) for m in re.finditer(r'id="Page_(\d+)"', t)]
 def page_at(pos):
     p = None
@@ -90,3 +92,5 @@ kind = collections.Counter("def" if r["is_def"] else "pp" if r["is_pp"] else "de
 print("records", len(recs), "| ✱1–✱5:", len(p), dict(kind),
       "| proof lines", sum(len(r["proof"]) for r in p),
       "| dem w/o parsed lines", sum(1 for r in p if r["has_dem"] and not r["proof"]))
+print("numbers that open a paragraph and have no record:",
+      sorted({f"*{int(m.group(1))}.{m.group(2)}" for m in ANY_LABEL.finditer(t)} - {r["id"] for r in recs}))

@@ -83,8 +83,8 @@ Different files count different things. These are the units, and how they relate
 - **Numbered assertion.** A numbered assertion is an item classified as `assertion` in `data/vol1_items.json`.
   Definitions and primitive propositions are excluded. Through ✱14, rules stated in words are also excluded. From ✱20
   on, the count includes such items as ✱20·62 and ✱21·62, and includes ✱35·832 despite its missing assertion sign. This
-  is the unit of the tables below and of the [formalization comparison](FORMALIZATION_COMPARISON.md). Vol I has 3,231 of
-  them among 3,450 numbered items.
+  is the unit of the tables below and of the [formalization comparison](FORMALIZATION_COMPARISON.md). Vol I has 3,235 of
+  them among 3,454 numbered items.
   - **Stated**: a theorem is named for its PM number (`t<c>_<d>` for ✱2–✱5, `q<c>_<d>` from ✱9 on).
   - **Proved**: stated, in a file with no `sorry`, `axiom` or `native_decide`, and not merely a primitive
     rule restated. Counted here are 27 propositions whose Lean statement has a premise that PM does not print, or prints

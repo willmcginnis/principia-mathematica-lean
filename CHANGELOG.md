@@ -13,7 +13,7 @@ and a patch otherwise. The latest version and its date are also in [CITATION.cff
 ## 8.0.0 — 2026-12-22
 
 The logic of relations: ✱30–✱38 (Vol I, pp. 245–313), all 481 numbered propositions and the 34 definitions. With them
-1,225 of the 3,231 numbered assertions of Volume I are proved. No released Lean statement changes. One released claim is
+1,225 of the 3,235 numbered assertions of Volume I are proved. No released Lean statement changes. One released claim is
 withdrawn, about what the proof ledgers show, so it is a major release.
 
 - **Claim withdrawn: that each proof counted as "along PM's lines" follows PM's.** Earlier releases said so in
@@ -24,6 +24,14 @@ withdrawn, about what the proof ledgers show, so it is a major release.
   their rows say. The column and the charts now say "proof compared with PM". The labels, the released rows and the way
   of counting are as they were. docs/FORMALIZATION_COMPARISON.md counts proofs recorded as following PM's, and so no
   longer counts ✱20·59: 98 for ✱20–✱56, where it had 99.
+- **Corrected: Volume I has 3,235 numbered assertions, not 3,231, among 3,454 numbered items, not 3,450.** Four
+  propositions were missing from the list of items in earlier releases: ✱40·81, ✱71·341, ✱93·12 and ✱96·31. A fifth,
+  ✱93·2, was in it under the wrong number ✱92·2, which PM does not have. The Gutenberg transcription does not set the
+  labels of ✱40·81 and ✱71·341 in bold, and it numbers ✱93·12 and ✱93·2 as ✱92·12 and ✱92·2. The 1910 print itself
+  numbers ✱96·31 as ✱95·31 (p. 644). So ✱20–✱56 has 1,368 assertions, where the list had 1,367, and ✱60–✱97 has 1,480,
+  where it had 1,477. The pages given for 37 other items are corrected too. None of the five is in a chapter formalized
+  here, so no count of what is proved changes; the shares are now out of the new totals, those of earlier releases in
+  docs/HISTORY.md included.
 - **What is proved.** Descriptive functions R'y (✱30, 31 propositions), converses of relations (✱31, 25), referents and
   relata (✱32, 38), domains, converse domains and fields (✱33, 69), the relative product R | S (✱34, 53), relations with
   limited domains and converse domains (✱35, 97) and with limited fields (✱36, 23), plural descriptive functions R''β

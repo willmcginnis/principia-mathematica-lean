@@ -21,24 +21,54 @@ def rng(c):
 
 # vol1.jsonl flags that are wrong against the printed page
 FORCE_PP = {"*1.11", "*3.03"}   # rules stated as Pp in PM
-# items whose label the transcription mistypes, so that scripts/parse_vol1.py does not read it, each placed after
-# the item it follows: ✱24·51 (p. 239; its label is `*24*51`, and its Dem. is in vol1.jsonl's row for ✱24·5)
-MISSING = {"*24.5": {"id": "*24.51", "range": "20-56", "chapter": 24, "page": 239, "cat": "assertion"}}
-# pages that vol1.jsonl has wrong: ✱72·32 (p. 468; its label there is `*72*32`, so the parser finds only the
-# quotation in ✱72's summary, p. 462)
-PAGE = {"*72.32": 468}
+# items that vol1.jsonl has no row for, each placed after the item it follows; every page read on the 1910 scan
+# - scripts/parse_vol1.py does not read the label: ✱24·51 (p. 239; its label in the transcription is `*24*51`), and
+#   ✱40·81 (p. 330) and ✱71·341 (p. 455), whose labels are not in bold. The Dem.s of ✱24·51 and ✱40·81 are in
+#   vol1.jsonl's rows for the items before them
+# - the label is that of another item: ✱93·12 (p. 610) and ✱93·2 (p. 611) are labelled `*92·12` and `*92·2` in the
+#   transcription, where the print has the right numbers; ✱96·31 (p. 644) is labelled ✱95·31 in the print itself, between
+#   ✱96·303 and ✱96·311, and the Dem. of ✱96·32 cites it as ✱96·31
+MISSING = {"*24.5": {"id": "*24.51", "range": "20-56", "chapter": 24, "page": 239, "cat": "assertion"},
+           "*40.8": {"id": "*40.81", "range": "20-56", "chapter": 40, "page": 330, "cat": "assertion"},
+           "*71.34": {"id": "*71.341", "range": "60-97", "chapter": 71, "page": 455, "cat": "assertion"},
+           "*93.118": {"id": "*93.12", "range": "60-97", "chapter": 93, "page": 610, "cat": "assertion"},
+           "*93.132": {"id": "*93.2", "range": "60-97", "chapter": 93, "page": 611, "cat": "assertion"},
+           "*96.303": {"id": "*96.31", "range": "60-97", "chapter": 96, "page": 644, "cat": "assertion"}}
+# a row of vol1.jsonl for a number that PM does not have: the statement in it is that of ✱93·2 (above)
+NOT_IN_PM = {"*92.2"}
+# rows out of place, and the item each follows in PM: the parser kept the statement of ✱93·12 for ✱92·12 and that of
+# ✱96·31 for ✱95·31, and of ✱52·46 and ✱72·32 it finds only the quotation in the chapter's summary (their labels on
+# p. 366 and p. 468 have no asterisk and `*72*32`)
+PLACE = {"*52.46": "*52.45", "*72.32": "*72.312", "*92.12": "*92.113", "*95.31": "*95.305"}
+# pages that vol1.jsonl has wrong; every page here was read on the 1910 scan
+PAGE = {
+    # the four items out of place
+    "*52.46": 366, "*72.32": 468, "*92.12": 602, "*95.31": 630,
+    # the transcription's mark for the new page stands before the last item of the old one
+    "*11.71": 166, "*21.112": 213, "*34.5": 274, "*37.12": 296, "*37.352": 302, "*63.05": 421, "*63.152": 422,
+    "*63.32": 424, "*65.16": 435, "*71.331": 454, "*83.12": 532, "*83.52": 534, "*88.371": 565, "*91.52": 595,
+    "*91.546": 596, "*92.312": 605, "*96.342": 645, "*97.32": 660, "*97.53": 665,
+    # the transcription has no mark for p. 374 or for p. 487
+    **dict.fromkeys(("*53.601", "*53.602", "*53.603", "*53.604", "*53.61", "*53.611", "*53.612", "*53.613", "*53.614",
+                     "*53.615"), 374),
+    **dict.fromkeys(("*73.8", "*73.801", "*73.802", "*73.81", "*73.811"), 487)}
 
-out = []
+out, held = [], {}
 for line in open(root / "data/vol1.jsonl", encoding="utf-8"):
     r = json.loads(line)
     s, i = r["statement"], r["id"]
+    if i in NOT_IN_PM: continue
     if r["is_def"] or "\\text{Df" in s: cat = "Df"
     elif r["is_pp"] or "\\text{Pp" in s or i in FORCE_PP: cat = "Pp"
     elif "vdash" not in s and r["chapter"] <= 14: cat = "rule/prose"
     else: cat = "assertion"
-    out.append({"id": i, "range": rng(r["chapter"]), "chapter": r["chapter"], "page": PAGE.get(i, r["page"]), "cat": cat})
+    o = {"id": i, "range": rng(r["chapter"]), "chapter": r["chapter"], "page": PAGE.get(i, r["page"]), "cat": cat}
+    if i in PLACE: held[PLACE[i]] = o
+    else: out.append(o)
     if i in MISSING:
         out.append(MISSING[i])
+for after, o in held.items():
+    out.insert(next(k for k, x in enumerate(out) if x["id"] == after) + 1, o)
 
 with open(root / "data/vol1_items.json", "w", encoding="utf-8") as f:
     f.write("[\n" + ",\n".join(json.dumps(o, ensure_ascii=False) for o in out) + "\n]\n")
