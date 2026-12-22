@@ -9,11 +9,11 @@ import PM.Star24
   the proof fails, and that ✱89·29 is not a theorem without the axiom (`not_89_29`), are two different facts, and
   neither is used for the other.
 
-  `collapse` says why the comprehension of PM/WithoutRed/Induction/Formulas.lean does not count F!(φ!ẑ, x) as a
-  predicative function of x. PM does count it so when φ is assigned (p. 55), F! being a matrix. Grant that for every F!
-  together with comprehension by orders, by which F! may have the values of any second-order formula, and every
-  second-order function of x has a predicative equivalent. Induction by classes of the first order is then induction by
-  those of the second (`collapse_reach`).
+  `collapse` concerns F!(φ!ẑ, x), which PM counts as a predicative function of x when φ is assigned (p. 55), F! being a
+  matrix. The comprehension of PM/WithoutRed/Induction/Formulas.lean does not, where F! is of the second order. Suppose it
+  were granted for every such F!, together with comprehension by orders, by which F! may have the values of any
+  second-order formula. Then every second-order function of x has a predicative equivalent, and induction by classes of the
+  first order is induction by those of the second (`collapse_reach`).
 -/
 namespace PM
 namespace WithoutRed

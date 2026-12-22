@@ -6,8 +6,8 @@ import PM.WithoutRed.Written
   function variable that is applied, real or apparent, is of order N at most, and every apparent variable of order less than M.
   No clause compares variables, so a formula that does (PM/Exotic.lean) is not among them. Each argument is a place or a
   given variable; as an argument is of lower order than the function applied to it, all the variables of the formula are of
-  order N at most (in an elementary proposition they are individuals). A formula in which a function of higher order stands, free or
-  not, is not among them.
+  order N at most (in an elementary proposition they are individuals). A formula in which a function of higher order stands,
+  free or not, is not among them.
 
   Comprehension at a type of order N for the formulas of `Wr N N` is what the Introduction describes on pp. 53 to 56, a real
   function variable counting at its own order (p. 55): the function's order is above that of each of its apparent variables
@@ -19,7 +19,9 @@ import PM.WithoutRed.Written
   Beside the other classes of formulas of PM/WithoutRed/: `Written` asks nothing of orders and is for predicative types only.
   It counts F!(φ!ẑ, x) as a predicative function of x (p. 55), F! standing for a matrix. `Wr` does not, since F! is there of the
   second order at least, and a predicative function of an individual of the first. `collapse` (PM/WithoutRed/Induction/Limits.lean)
-  says what follows if both are granted. Neither kind of formula contains the other.
+  says what follows if both are granted. Neither kind of formula contains the other. The systems of `Matrices` grant
+  F!(φ!ẑ, x) for F! of every order. They are not shown to be of the kind `Below N` for an N above 0, and
+  PM/WithoutRed/Induction/Refuted.lean says nothing about them.
 -/
 namespace PM
 namespace WithoutRed

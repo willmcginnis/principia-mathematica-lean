@@ -304,8 +304,8 @@ theorem gap_12_11 {j : Nat} (h : (Ty.fn2 a b j).ord ≤ N) (φ : V (.fn2 a b j))
   .compr2 rfl _ fun _ => .app2 (.con φ) (.plc .z) (.plc (.s .z)) h
 theorem gap_12_1_above (h : N ≤ a.ord) (φ : V a → QF V) : Rep1 (sysGap N) φ :=
   .compr1 rfl _ fun k => (Nat.not_succ_le_self _ (Nat.le_trans k h)).elim
-/-- At `x = a`, where ✱12·1 fails in the structure of PM/WithoutRed/Periodic.lean, it is a theorem of `sysGap N`. So the failure of
-    induction does not come from there. -/
+/-- At `x = a`, where ✱12·1 fails in the structure of PM/WithoutRed/Periodic.lean, it is a theorem of `sysGap N`. So induction
+    may fail where ✱12·1 holds at `x = a`. -/
 theorem gap_ident (hN : 0 < N) (c : V .ind) : Rep1 (sysGap N) fun x => ident x c :=
   .compr1 rfl _ fun _ => .all (Nat.lt_succ_of_le hN) (.imp (.app1 (.plc .z) (.plc (.s .z)) hN) (.app1 (.plc .z) (.con c) hN))
 end
