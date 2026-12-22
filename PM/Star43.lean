@@ -41,8 +41,9 @@ import PM.Star42
   `KRel.prodEq` has the lines of ✱43·2 for any relations that belong to functions, and `qlimWhole` those of ✱43·31.
 
   The print. Statements and Dem.s were read from the page images of a scan of the 1910 print and compared with the
-  Gutenberg #78050 transcription, and the print is followed but for ✱43·491. The transcription has ✱35·45 for ✱35·452
-  in the Dem. of ✱43·31 and an italic D in the hypothesis of ✱43·51; it has the α of ✱43·491.
+  Gutenberg #78050 transcription, and the print is followed but for ✱43·491. The transcription has | for ‖ in the
+  first member of ✱43·21, ✱35·45 for ✱35·452 in the Dem. of ✱43·31 and an italic D in the hypothesis of ✱43·51; it has
+  the α of ✱43·491.
 
   Names: `q43_1` is ✱43·1, and so on. PM's λ is `lam`, and PM's relation S is `T`, `S` being the system of rules.
 -/
@@ -64,10 +65,10 @@ variable {V : Ty → Type} {S : Sys V} {k l m n i j : Arg}
 
 /-! ## Steps used throughout, each listed in the ledger where used -/
 
-/-- A = A' gives A | B = A' | B, -/
+/-- A = A' gives A | B = A' | B (✱34·27), -/
 theorem qprodPutL [Reducibility S] {A A' : Sym V (.rel k l)} (h : QThm S (A =ₖ A')) (B : Sym V (.rel l m)) :
     QThm S (A ❘ₖ B =ₖ A' ❘ₖ B) := QThm.mp h (Double.symRProd.2.1 A A' B)
-/-- and B = B' gives A | B = A | B'. -/
+/-- and B = B' gives A | B = A | B' (✱34·28). -/
 theorem qprodPutR [Reducibility S] (A : Sym V (.rel k l)) {B B' : Sym V (.rel l m)} (h : QThm S (B =ₖ B')) :
     QThm S (A ❘ₖ B =ₖ A ❘ₖ B') := QThm.mp h (Double.symRProd.2.2 A B B')
 /-- R| is given by a predicative function, -/
@@ -342,7 +343,7 @@ theorem q43_411 [Reducibility S] (R : Sym V (.rel l m)) (lam : Sym V (.cls (.rel
     (qrelCdom.is g).out (qrelCdom.via1 a) (qmapImg R̆ₖ) .id (q43_401 R g)) lam     -- ✱43·401 . ✱37·355
 
 /-- ✱43·42 `⊢ . ṡ'R❘''λ = R ❘ ṡ'λ`. The lines are PM's; the first uses ✱13·195 too, which the Dem. does not name
-    (`KRel.rsumAt`). -/
+    (`KRel.rsumAt`), and not ✱43·1: what R❘ is comes from the condition on ♀ of ✱38. -/
 theorem q43_42 [Reducibility S] (R : Sym V (.rel k l)) (lam : Sym V (.cls (.rel l m))) :
     QThm S (ṡʻsymProdL R ʻʻₖ lam =ₖ R ❘ₖ ṡʻlam) :=
   qsymEqRI (qgivenRSum _) (qgivenRProd _ _) fun φ θ =>

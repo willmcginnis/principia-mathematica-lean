@@ -1,7 +1,7 @@
 import PM.KindCalculus
 /-!
   The notions of ✱31, ✱32, ✱33 and ✱37 for things of any kind: R̆, R⃗, R⃖, D, ᗡ, C, F and E!!R''β, with the
-  propositions on them that the Dem.s and hints of ✱40 name.
+  propositions on them that the Dem.s and hints of ✱40 name or the proofs of PM/Star40.lean need.
 
   PM uses these notions in ✱40 to ✱43 for relations of classes to terms (✱40·4), of classes of classes to terms
   (✱42·3), between relations (✱42·2, ✱43·1) and so on, and proves them for relations between terms. As in
@@ -217,7 +217,8 @@ theorem qsym33_161 [Reducibility S] (R : Sym V (.rel k k)) :
 theorem qsym33_24 [Reducibility S] (R : Sym V (.rel k k)) : QThm S (iff (∃!ₖ symFldCls R) (∃̇!ₖ R)) :=
   qiffTrans (q10_11_281 fun φ => qsym33_132 R (Arg.app k φ))
     (q11_7 fun φ θ => symHolds (Arg.app k φ) R (Arg.app k θ))
-/-- `F⃗'R = C'R`, as an identity of classes, for an R that a predicative function gives. -/
+/-- `F⃗'R = C'R`, as an identity of classes, for an R that a predicative function gives: in substance ✱33·51, `x ∈ C'R
+    . ≡ . xFR`. -/
 theorem qfieldReferents [Reducibility S] {R : Sym V (.rel k k)} (hR : QThm S (symGiven R)) :
     QThm S (symFldCls R =ₖ symRefCls 𝐅ₖ R) :=
   qsymEqI (qkfunField.1 R) ((qkfunReferents 𝐅ₖ).1 R) fun φ => qiffTrans (qsym33_132 R (Arg.app k φ))
@@ -280,7 +281,7 @@ theorem qsym37_62 [Reducibility S] (R : Sym V (.rel k l)) (α : Sym V (.cls l)) 
     QThm S (imp (QF.and (symE (R ʻₖ Arg.app l θ)) (Arg.app l θ ∈ₖ α))
       (symDesc (R ʻₖ Arg.app l θ) fun X => X ∈ₖ R ʻʻₖ α)) :=
   Kind.s37_62 (Arg.isKind k) (Arg.isCls k) (Arg.isRel k l) R α θ
-/-- ✱37·73, one part of it, for a relation with E!R'Y for every Y: `∃!R''β . ≡ . ∃!β` (✱37·45). -/
+/-- ✱37·45 with (Y) . E!R'Y asserted: `∃!R''β . ≡ . ∃!β`. ✱37·73 is this at R⃗ and at R⃖. -/
 theorem qsym37_45 [Reducibility S] {R : Sym V (.rel k l)} (h : ∀ θ, QThm S (symE (R ʻₖ Arg.app l θ)))
     (β : Sym V (.cls l)) : QThm S (iff (∃!ₖ R ʻʻₖ β) (∃!ₖ β)) :=
   QThm.mp (q10_11 h) (Kind.s37_45 (Arg.isKind k) (Arg.isCls k) (Arg.isRel k l) R β)

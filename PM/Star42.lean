@@ -26,9 +26,9 @@ import PM.Star41
   the outer description that of the link (`QF.symFnVia`). A chain is the product of its links, grouped from the left.
 
   The statements and Dem.s were read from the page images of a scan of the 1910 print and compared with the Gutenberg
-  #78050 transcription, and the print is followed; no difference was found in them. In F²⃗ the print has the arrow
-  over F with its exponent. The authors' published lists have no entry for these pages, and the second edition changes
-  no statement (1925, pp. 320–323).
+  #78050 transcription, and the print is followed: in ✱42·2, ✱42·21 and ✱42·22 it has the arrow of F²⃗ and F³⃗ over F
+  with its exponent, and the transcription over F alone. The authors' published lists have no entry for these pages,
+  and the second edition changes no statement (1925, pp. 320–323).
 
   What each proof has in common with PM's Dem. or hint, and where it departs, is in its docstring, and
   `data/star42_ledger.json` has a row for each. Names: `q42_1` is ✱42·1, and so on. PM's λ is `lam`.

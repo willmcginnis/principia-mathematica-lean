@@ -40,10 +40,10 @@ import PM.KindProducts
   PM/Star14.lean's.
 
   The print. Statements and Dem. lines were read from the page images of a scan of the 1910 print and compared with
-  the Gutenberg #78050 transcription, and the print is followed. In the statements no difference was found. In the
-  print's Dem.s ✱41·5 has "(∃y" without the closing bracket (p. 334, third line) and ✱41·35 = for ≡ (p. 333, last
-  line); the transcription has both right, and so has the second edition. The authors' published lists have no entry
-  for these pages.
+  the Gutenberg #78050 transcription, and the print is followed. In statements the transcription drops the ' after the
+  first ṡ of ✱41·34. In the print's Dem.s ✱41·5 has "(∃y" without the closing bracket (p. 334, third line) and ✱41·35
+  = for ≡ (p. 333, last line); the transcription has both right, and so has the second edition. The authors' published
+  lists have no entry for these pages.
 
   Names: `q41_1` is ✱41·1, and so on. PM's λ is `lam`, and PM's relation S is `T`, `S` being the system of rules.
 -/

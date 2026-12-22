@@ -21,14 +21,18 @@ import PM.KindRelations
 
   Conditions that PM does not print. Three of the 63 have one.
   - ✱40·1: some φ! gives x (`symGiven x`). It is a theorem for terms, for classes of terms and for relations between
-    terms (`Arg.given_ind`, `Arg.given_cls`, `Arg.given_rel`). For any other class it holds when its defining function
-    is extensional (`Arg.given_of_ext`), which PM treats as automatic (✱20·11, p. 200). It is for the implication from
+    terms (`Arg.given_ind`, `Arg.given_cls`, `Arg.given_rel`), and for the classes of classes of terms and of relations
+    between terms that `ClsExpr` and `RelExpr` build (`Arg.given_clsExpr`, `Arg.given_relExpr`). For any other class it
+    holds when its defining function is extensional (`Arg.given_of_ext`), which PM treats as automatic (✱20·11, p.
+    200), and for any other relation when it is extensional in both terms (`qgivenRel`). It is for the implication from
     right to left: when κ = Λ, x ∈ p'κ says that x is so given (`check_star40_1_given_needed`).
-  - ✱40·62: some φ! gives R, a theorem for relations between terms. C'R is (ιγ)(γCR), and a proposition about it
-    asserts that R is so given (`check_star40_62_given_needed`). ✱40·63, ·64, ·65 and ·69 have D'R, ᗡ'R or C'R too, and
-    need no premise: there each member that has the description asserts as much, or the other gives it.
-  - ✱40·7: `Double`, the condition on ♀ of ✱38, of which PM prints one part, (x, y) . E!(x ♀ y) (p. 311). ✱40·71 needs
-    nothing of ♀.
+  - ✱40·62: some φ! gives R, a theorem for relations between terms, and for any relation that is extensional in both
+    terms (`qgivenRel`). C'R is (ιγ)(γCR), and a proposition about it asserts that R is so given
+    (`check_star40_62_given_needed`). ✱40·63, ·64, ·65 and ·69 have D'R, ᗡ'R or C'R too, and need no premise: there
+    each member that has the description asserts as much, or the other gives it.
+  - ✱40·7: `Double`, the condition on ♀ of ✱38, of which PM prints one part, (x, y) . E!(x ♀ y) (p. 311). The printed
+    part is not needed for ✱40·7: the proposition was also proved, outside this file, from the other two parts alone,
+    that x ♀ y respects the identity of x and of y. ✱40·71 needs nothing of ♀.
 
   Each of the three is not a theorem for every Lean function without its condition (the counter-models at the end). In
   the other 60, and for the other letters of these, κ, λ, α, β, R, P, Q, S and x may be any Lean functions that stand
@@ -647,8 +651,8 @@ theorem qsumDescAt [Reducibility S] (T : Sym V (.rel (.cls k) l)) (α : Sym V (.
     ((Arg.isKind k).red_p φ))
 
 /-- ✱40·42 `⊢ : (x) . R'x = P'x ∪ Q'x . ⊃ . s'R''α = s'(P''α ∪ Q''α) = s'P''α ∪ s'Q''α`. PM's Dem., with the lines
-    "[Hp]" and "[✱22·34]" taken as one (`qdescUnionMem`). PM's chain ends with s'(P''α ∪ Q''α); the two links of the
-    statement are had from it and from ✱40·171. -/
+    "[Hp]" and "[✱22·34]" taken as one (`qdescUnionMem`), and ✱20·42, which its last line cites, not used.
+    PM's chain ends with s'(P''α ∪ Q''α); the two links of the statement are had from it and from ✱40·171. -/
 theorem q40_42 [Reducibility S] (R P Q : Sym V (.rel (.cls k) l)) (α : Sym V (.cls l)) :
     QThm S (imp
         (symAll fun x => symDesc (R ʻₖ x) fun ρ => symDesc (P ʻₖ x) fun π => symDesc (Q ʻₖ x) fun σ => ρ =ₖ π ∪ₖ σ)
@@ -678,7 +682,7 @@ theorem q40_42 [Reducibility S] (R P Q : Sym V (.rel (.cls k) l)) (α : Sym V (.
         _ ≡[H] .or (x ∈ₖ sʻP ʻʻₖ α) (x ∈ₖ sʻQ ʻʻₖ α) := qimpIffSymm (qsyl (qcomp
             (qsyl (qsyl e (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _))) (qsumDescAt P α φ))
             (qsyl (qsyl e (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _))) (qsumDescAt Q α φ))) (QL.t4_39 _ _ _ _))  -- [(1).✱40·4]
-        _ ≡ (x ∈ₖ sʻP ʻʻₖ α ∪ₖ sʻQ ʻʻₖ α) := qiffSymm (qsym22_34 _ _ x)           -- [✱20·42.✱22·34]
+        _ ≡ (x ∈ₖ sʻP ʻʻₖ α ∪ₖ sʻQ ʻʻₖ α) := qiffSymm (qsym22_34 _ _ x)           -- [✱22·34]
   have t := qsymEqSymm (q40_171 (S := S) (P ʻʻₖ α) (Q ʻʻₖ α))                      -- [✱40·171]
   qcomp (qsyl (qcomp h (QThm.mp (qsymEqSymm t) (QL.t2_02 _ _))) ((Arg.isKind (.cls k)).trans _ _ _))
     (QThm.mp t (QL.t2_02 _ _))
@@ -1088,7 +1092,8 @@ theorem q40_69 [Reducibility S] (P : Sym V (.rel k k)) (α : Sym V (.cls k)) :
 /-! ## ✱40·7 and ✱40·71: the sign ♀ -/
 
 /-- ✱40·7 `⊢ . s'α♀,,''β = ẑ{(∃x, y) . x ∈ α . y ∈ β . z = x ♀ y}`. PM's Dem., line by line, with the order of (∃γ)
-    and (∃y) changed by ✱11·6 before "[✱38·131]". ♀ has the condition `Double`, of which PM prints a part
+    and (∃y) changed by ✱11·6 before "[✱38·131]"; at the line of ✱13·19 that proposition is not used, the class ♀y''α
+    being given by a predicative function. ♀ has the condition `Double`, of which PM prints a part
     (PM/Star38.lean); PM's part alone is not enough for every Lean function (`not_qthm_star40_7_tagged`). -/
 theorem q40_7 [Reducibility S] {op : Sym V k → Sym V l → Sym V m} (h : Double S op) (α : Sym V (.cls k))
     (β : Sym V (.cls l)) : QThm S (sʻopLeft (opImg op) α ʻʻₖ β =ₖ
@@ -1111,7 +1116,7 @@ theorem q40_7 [Reducibility S] {op : Sym V k → Sym V l → Sym V m} (h : Doubl
       _ ≡ symEx (fun y => QF.and (y ∈ₖ β) (symEx fun x => QF.and (x ∈ₖ α) (z =ₖ op x y))) :=
           q10_11_281 fun η => qandCongrR _ (qiffTrans (qex_and_perm _ _) (qand_true_left (QThm.mp
             (qsymGivenImg (opRight op (Arg.app l η)) α) (q10_11_28 fun _ => (Arg.isKind (.cls m)).symm _ _))))
-                                                                                  -- [✱13·19]
+                                                                                  -- the line of [✱13·19]
       _ ≡ symEx (fun x => symEx fun y => QF.and (QF.and (x ∈ₖ α) (y ∈ₖ β)) (z =ₖ op x y)) :=
           qiffTrans (qiffSymm (q11_55 _ _)) (qiffTrans (q11_23 _) (q10_11_281 fun _ => q10_11_281 fun _ =>
             qiffTrans (qandPerm _ _ _) (qiffSymm (QL.t4_32 _ _ _))))

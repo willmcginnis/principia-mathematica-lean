@@ -6,10 +6,10 @@ import PM.Star40
   What was missing. PM/KindCalculus.lean and PM/KindRelations.lean have what ✱41 to ✱43 cite of ✱22 to ✱25 and of ✱32
   and ✱33·13 to ✱33·24, and PM/Star38.lean and PM/Star40.lean have ✱37·1, ✱37·6 and ✱37·63. The Dem.s and hints of ✱41
   to ✱43 (pp. 331–342) name besides, for relations of things of other kinds than terms, ✱31·13, ·131, ✱33·12, ·122,
-  ·43, ·431, ✱34·1, ·21, ✱35·1, ·101, ·21, ·452, ·48, ·481, ·71, ✱36·11, ✱37·3, ·32, ·33, ·354, ·355, ·38 and ✱38·13
-  with ✱13·195. They are here, once for the kinds that `Arg` lists, with ✱37·35, which ✱41·342 needs, and nothing else
-  of these chapters but the forms they rest on. As in the two earlier files a proof here need not go PM's way for the
-  original.
+  ·43, ·431, ✱34·1, ·21, ✱35·1, ·101, ·21, ·452, ·48, ·481, ·71, ✱36·11, ✱37·3, ·32, ·33, ·354, ·355, ·38 (used as
+  ✱37·3) and ✱38·13 with ✱13·195. They are here, once for the kinds that `Arg` lists, with ✱37·35, which ✱41·342
+  needs, and nothing else of these chapters but the forms they rest on. As in the two earlier files a proof here need
+  not go PM's way for the original.
 
   Relations that belong to a function. `KRel S R F` says that XRY holds if and only if X = FY, FY being given by a
   predicative function. R|, |R, R ‖ S, α↿, ↾α, Cnv, D, ᗡ, C, s, p, ṡ and ṗ are such relations, and R'Y is then FY
@@ -247,7 +247,7 @@ theorem qsymEqRH [Reducibility S] {H : QF V} {R T : Sym V (.rel k l)} (hR : QThm
 theorem qextConv [Reducibility S] (R : Sym V (.rel k l)) :
     (∀ X, Kind.Ext S (Arg.el l) fun Y => R̆ₖ Y X) ∧ ∀ Y, Kind.Ext S (Arg.el k) (R̆ₖ Y) :=
   ⟨fun X => qextHoldsR R X, fun Y => qextHoldsL R Y⟩
-/-- and so given by a predicative function; identical R have identical R̆. -/
+/-- and so given by a predicative function; identical R have identical R̆, which is half of ✱31·32. -/
 theorem qkfunConv [Reducibility S] : KFun S (symConv : Sym V (.rel k l) → Sym V (.rel l k)) :=
   have g : ∀ R : Sym V (.rel k l), QThm S (symGiven R̆ₖ) := fun R => qgivenRel (qextConv R).1 (qextConv R).2
   ⟨g, fun R T => qsymEqRH (g R) (g T) fun φ θ => qimpIffTransL (qsym31_11 R (Arg.app k θ) (Arg.app l φ))
