@@ -24,10 +24,10 @@ import PM.WithoutRed.Induction.Grant
     of three arguments.
 
   `sysOwn` also goes beyond p. 55. F!(φ!ẑ, x) can be predicative in x there although F! contains a first-order function as apparent
-  variable, and x = c is predicative in x, which PM says it is not (pp. 54, 171): `own_beyond_55`. For a variable F! it is not a theorem
-  that F!(φ!ẑ, x) is predicative in x (`own_not_grant`). In `sysOrders` every apparent variable has to be of lower order than the
-  function. That is the rule of p. 56, and so this system keeps to pp. 55 and 56. What NoDefinition.lean says of `sysOwn` it says of
-  `sysOrders` too (`orders_not_89`).
+  variable, and so can x = c, a function that PM calls second-order and not predicative (pp. 54, 171): `own_beyond_55`. For a variable F!
+  it is not a theorem that F!(φ!ẑ, x) is predicative in x (`own_not_grant`). In `sysOrders` every apparent variable has to be of lower
+  order than the function. That is the rule of p. 56, and so this system keeps to pp. 55 and 56. What NoDefinition.lean says of `sysOwn`
+  it says of `sysOrders` too (`orders_not_89`).
 
   `sys55` is for the other account, that of ✱12, where F! is a matrix (p. 172), and it too grants more. Its name is from the first half
   of p. 55, which it applies to every F!. F!(z, x) is always predicative in x there, and F!(x, z) likewise, for z of any type
