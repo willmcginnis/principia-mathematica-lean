@@ -12,6 +12,9 @@ anything that changes a figure without meeting a milestone. It touches:
 
 - the Lean files, ledgers and data it is about, and the pages under `docs/` whose subject changed (and
   their counts, which the tests in `tests/` compare with the files);
+- the list of statements, `data/statements.tsv`, by `lake build && python3 scripts/statement_list.py`, committed with
+  the work if it changed; a theorem or definition that changed, or left the list, since the last release is
+  also named in CHANGELOG.md ([VERIFICATION.md](VERIFICATION.md#the-list-of-statements) says how);
 - the generated files, by running, after committing the work (so that the measurement names a commit),
 
   ```
@@ -108,6 +111,15 @@ commands write, and names the work commit. The same holds when publishing a squa
 work into one commit, then run the three commands and commit their output as a second, so that the
 published branch ends with the work and its record, the record naming the work (a squash that drops a
 commit the history stores stops `--update`: see limit (c) below before making one).
+
+The first record commit of a release also fixes its statements: from then on `scripts/statement_list.py --check`
+compares with the list at that commit. So run `lake build && python3 scripts/statement_list.py --check` before
+recording. If the list was out of date, or to correct a statement of a release that is recorded but not pushed, drop the
+record commit, commit the corrected work with its list, and record again; a second record commit on top does not help.
+If a release was pushed with a list that was out of date, compare the two lists by hand and make a new release, recorded
+with the right one: the check does not see a change to a theorem that the earlier list lacks. A new release does not
+help if the pushed list is missing or cannot be read (two lines for one name, say): the check goes on stopping there
+until the script is changed to pass over that release.
 
 A branch lands on main only by fast-forward or by a merge commit, never by GitHub's "Squash and merge"
 or "Rebase and merge": those rewrite or drop the work commit the record names, so that it is no longer an

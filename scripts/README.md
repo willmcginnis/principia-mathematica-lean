@@ -1,6 +1,6 @@
 # Scripts
 
-Python 3 (standard library only). Run from the repository root; every script finds the root from its own
+Python 3.11 or later, standard library only. Run from the repository root; every script finds the root from its own
 path. Building the Lean project needs none of them: their outputs are committed.
 
 | Script | Reads | Writes |
@@ -10,6 +10,8 @@ path. Building the Lean project needs none of them: their outputs are committed.
 | `gen_lean.py` | `data/vol1.jsonl` | `PM/Statements.lean` |
 | `gen_quant_lift.py` | `PM/Statements.lean`, `PM/Replay.lean`, `PM/Replay2.lean` | `PM/QuantLift.lean` |
 | `gen_axiomcheck.py` | the PM source files | `AxiomCheck.lean` |
+| `statement_list.py` | the output of `Checks/StatementList.lean` (after a `lake build`); with `--check` also `CHANGELOG.md`, and the lists of the recorded releases, from git | `data/statements.tsv`. `--check` writes nothing: exit 1 if the list is or was recorded out of date, or if a theorem or definition of an earlier release's list changed, or is gone from the list, without its entry in `CHANGELOG.md`; exit 2 if something cannot be read ([docs/VERIFICATION.md](../docs/VERIFICATION.md#the-list-of-statements)) |
+| `kernel_replay.py [MODULE ...]` | the compiled modules of the libraries of `lakefile.toml` (after a `lake build`), or of those named | nothing, but it deletes the build outputs of modules whose source file is gone. Lean's `leanchecker` gives every declaration not `unsafe` or `partial` to the kernel again; exit 1 if one is rejected, or if a file in the folder of a library's root is not built by `lake build` or not replayed ([docs/VERIFICATION.md](../docs/VERIFICATION.md#the-kernel-replay)) |
 | `star9_readings.py` | the output of `Checks/Star9Readings.lean`, `PM/Found9/Star9.lean` | `docs/STAR9_READINGS.md` (`--check`: exit 1 if it is not up to date) |
 | `export_names.py` | the output of `Checks/ExportStatements.lean`; `data/naming/*`, `data/export_names.lock`, `data/changes.tsv`, `data/vol1_items.json` | `data/export_names.json`, `Checks/Counterparts.lean` and `Checks/MathlibCounterparts/MathlibCounterparts.lean` (`--check`: exit 1 if one is not up to date or a name or counterpart breaks a rule of docs/NAMING.md; `--tsv PATH [--chapters 1-5]`: a review table with each formula and counterpart; `--write-lock [--chapters 1-5]`: at a release, adds the names released, and the readings they use, to the locks; `--root`: the Merkle root of the lock, for the release's version; `--verify-counterparts DIR`: checks each counterpart's file and line, and a Mathlib one's header, in local checkouts; `--pm-names HTML`: first rewrites `data/naming/pm_names.json` from Gutenberg eBook #78050) |
 | `prove2me/export.py`, `prove2me/metadata.py`, `prove2me/verify.py` | a commit of the repository (`git archive`), built with the platform's Lean; `data/export_names.json`, `data/naming/*`, `data/vol1.jsonl`, the replay ledgers; Prove2Me's two extraction scripts, from a checkout | the files of an export to Prove2Me and their titles and descriptions, in `.lake/prove2me/out/`, and the checks of them with the platform's Lean ([prove2me/README.md](prove2me/README.md)) |

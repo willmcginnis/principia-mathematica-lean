@@ -11,7 +11,7 @@ request. Each test was checked to fail when its mistake is put back.
 | Rows counted an equivalence read as an implication as an extra (✱3·26, ✱3·27), against the rule that it is tacit outside a chain and chain glue inside one | `Checks/LedgerCheck.lean`, check 2: a chain's ≡-to-⊃ step must be listed as ✱3·26, and ✱3·26 or ✱3·27 may be listed only where the proof uses it on a product that is not an equivalence, or in a chain |
 | Ledger rows listed chain glue or their own tacit steps in `extra_used` | `test_fidelity_counts.py`: fidelity_counts.py reports no inconsistent row, and the Fidelity table equals its output |
 | Four ledger files lost their final newline | `test_ledger_files.py`: every ledger parses, ends with a newline, and its rows have their ledger's fields |
-| ✱14·32 was weakened from ≡ to ⊃ | `Checks/PinnedStatements.lean` (part of `lake build`): the exact statements of the propositions whose statement was corrected |
+| ✱14·32 was weakened from ≡ to ⊃ | `Checks/PinnedStatements.lean` (part of `lake build`): the exact statements of the propositions whose statement was corrected. `scripts/statement_list.py --check` (below) reports a change to any released statement that CHANGELOG.md does not name |
 | Claims stated more strongly than proved (now `styles_equiv`, `realPhi_every_system`, `second_clause_iff_lowestOrder`, ...) | `Checks/PinnedStatements.lean` |
 | (the list of axiom users must change only deliberately) | `test_axiom_users.py` against `expected_axiom_users.txt` |
 | (the declarations used at a universe level above `Type` must change only deliberately) | `test_kernel_census.py` against `expected_levels.txt` |
@@ -105,6 +105,17 @@ generator (`vol1_items.py`, `gen_lean.py`, `gen_quant_lift.py`, `gen_axiomcheck.
 a scratch copy, and each file they write must be the committed one, byte for byte; every Lean file whose
 head says it is generated must be listed with its generator. It fails on a line added by hand to each
 generated file, and on ✱2·02 changed in `data/vol1.jsonl` without regenerating.
+
+`test_statement_list.py` and `test_kernel_replay.py` test two steps of `run_all.sh` by planting the faults each is for in a
+small library of their own ([docs/VERIFICATION.md](../docs/VERIFICATION.md#the-kernel-replay)). The first changes statements
+and the definitions under them, regenerates `data/statements.tsv` with the changes, and requires
+`scripts/statement_list.py --check` to name exactly those until CHANGELOG.md does; a comment, a proof written another way, a
+renamed bound variable, another order and a new theorem must pass. On scratch git repositories it tests which releases
+are compared and what counts as naming a change. The second adds theorems with wrong proofs that the kernel is told not to
+check, by an option in the file and by one in `lakefile.toml`, and requires `scripts/kernel_replay.py` to name each, to fail
+on a file that nothing imports, compiled or not, and to delete the build outputs of a module whose source file is gone,
+and no others. It also searches the repository's Lean files outside the built modules for lines that begin with a theorem's
+or a lemma's declaration, and allows them in two files named there.
 
 `test_counterparts.py` also checks the Mathlib counterparts' file against its generator, and that the
 repository's own Lake project requires nothing. When Mathlib has been fetched into

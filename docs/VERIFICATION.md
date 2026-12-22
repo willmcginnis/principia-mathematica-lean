@@ -19,6 +19,8 @@ of `tests/run_all.sh`, also need git, network access on their first run and Rust
 | `lake env lean RedCheck.lean` | which declarations use ✱12·1 / ✱12·11 or comprehension, from the proofs, compared with the signatures: 0 disagreements among the 770 PM propositions. It must flag its own test `RedCheckTest.red_with_explicit_evidence`, and fails if it does not |
 | `lake env lean StyleCheck.lean` | every PM proposition instantiated under every style and named system: 770 of 770 pass in `Sys.full` of all four styles |
 | `lake env lean ClauseSearch.lean` | p. 56's second clause compared with the lowest-order rule on 2,784,780 cases: no disagreement (about 1 min) |
+| `python3 scripts/kernel_replay.py` | the declarations of every module of the libraries `PM` and `Checks`, except `unsafe` and `partial` ones, given to Lean's kernel again and accepted, and no file under `PM/` left out of the build ([below](#the-kernel-replay)); a step of `run_all.sh` |
+| `python3 scripts/statement_list.py --check` | no theorem or definition listed for the last recorded release changed, or gone from the list, without an entry in CHANGELOG.md, and `data/statements.tsv` up to date ([below](#the-list-of-statements)); a step of `run_all.sh` |
 | `python3 data/fidelity_counts.py` | the three fidelity counts per chapter ([FIDELITY.md](FIDELITY.md)); any other line it prints is an inconsistency in a ledger |
 | `lake env lean Checks/LedgerCheck.lean` | citations against proof terms: every proposition a `PM/Chain.lean` docstring cites is used by its proof (15 declarations), every PM proposition the proof of a ✱11–✱25 ledger row uses is listed in the row (512 rows), and, conversely, every proposition the row claims as used (`cited_used`, `extra_used`, `glue`) is used by the proof, through helpers (a definition counts where a declaration realizing it is referenced, a primitive proposition where its constructor is applied); the same both ways for the ledger of ✱9's own method, `data/star9f_ledger.json` (36 rows with a proof, for the working reading C and, for ✱9·31, also L and the cross-check B; 7 more are built into the syntax); 0 disagreements, and nothing left unresolved in `tests/ledger_unlisted_uses.txt` or `tests/ledger_unused_claims.txt`. `tests/ledger_negative.sh` (a step of run_all.sh) checks that a fabricated claim, a fabricated definition and a removed use each make it fail. The ✱2–✱5 ledgers are not checked against the proofs |
 | `lake env lean Checks/Star9Readings.lean` | ✱9 under its four readings (A as printed; C as printed + ✱8·13, the working reading; L, Landini's ✱9+, a cross-check; B, the cross-check): for each ✱9 proposition the readings under which it is derived, read from the Lean statements, the one-variable cases of ✱1·2–✱1·6 left by each search, and the coverage with drinkers under A, C and L, and where C's proofs use ✱8·13 and L's use Switch (occurrences of `Thm9.exch` and `Thm9.switch` in the proof terms, ✱8·13's by the kinds of the quantifiers it exchanges; each combination of p. 142 searched again without and with the rule, and with drinkers, the drinkers counted); `scripts/star9_readings.py` writes them to [STAR9_READINGS.md](STAR9_READINGS.md), and `tests/test_star9_readings.py` pins them |
@@ -47,7 +49,8 @@ The repository contains no `sorry`, no `native_decide`, no `axiom` declaration, 
 `implemented_by` or `extern`, with one exception outside the library: the export tool
 `scripts/prove2me/extract_commands.lean`, which no Lean file imports, declares `unsafe def main`, because
 Lean requires unsafe code to enable initializers before it re-elaborates a file. `tests/run_all.sh`
-allows exactly that line.
+allows exactly that line. Nor does a Lean file name `skipKernelTC` or `addDeclWithoutChecking`, an option
+and a function of Lean's that add a declaration the kernel does not check; the same search refuses both.
 
 ### The long checks
 
@@ -91,6 +94,150 @@ and exits with 3.
 An export also runs its own checks before upload, with the platform's Lean
 ([scripts/prove2me/README.md](../scripts/prove2me/README.md)); the quick tier of the statement mutation is
 the first of them.
+
+## The kernel replay
+
+Lean can accept a declaration without checking its proof, as it does with the option `debug.skipKernelTC`. A
+theorem of `False` whose proof is `True.intro` then builds, and `#print axioms` reports no axiom for it. This check
+gives the declarations of the built libraries, `PM` and `Checks`, to Lean's kernel again:
+
+```
+lake build && python3 scripts/kernel_replay.py
+```
+
+It is a step of `tests/run_all.sh`. With that theorem in `PM/Trap.lean` it exits 1 and prints:
+
+```
+leanchecker found a problem in PM.Trap
+uncaught exception: while replaying declaration 'PM.planted_source':
+(kernel) declaration type mismatch, 'PM.planted_source' has type
+…
+kernel replay: FAILED (leanchecker's exit code 1)
+```
+
+It also fails, with the file's name, on a Lean file under `PM/` that nothing imports, so that `lake build` does not
+build it. It does not catch:
+
+- a fault of the kernel itself, since it is the kernel that built the library, run once more. The two kernels of the
+  [external checkers](#external-checkers) are the second opinion;
+- a proof by `sorry` or by an added axiom, which the kernel accepts: the axiom checks below and the search for
+  forbidden keywords are for those;
+- a declaration marked `unsafe` or `partial`, and anything the library imports from Lean;
+- a source file changed since the last `lake build`;
+- anything in the files `lake build` leaves out by design: the root check files, `Checks/` other than
+  `PinnedStatements.lean` and `Canon.lean`, and `scripts/`.
+
+<details>
+<summary>How the replay finds the modules, and what it costs</summary>
+
+The script runs `leanchecker`, a program that comes with Lean, on the compiled modules of the libraries of
+`lakefile.toml`. `leanchecker` compares constructors and recursors with those the kernel makes from the inductive type,
+and passes over a theorem that an imported module has under the same name with the same statement.
+
+The script follows the import lines from the roots of the libraries that `lake build` builds, so a compiled copy left
+from an earlier build does not hide a file that nothing imports. A compiled module whose source file is gone, left by
+another branch or restored by the cache of the GitHub check, is not replayed: its files in `.lake/build` are deleted
+first, and it is named. `tests/test_kernel_replay.py` plants wrong proofs, a file that nothing imports, a library that
+`lake build` leaves out and a compiled module without its source.
+
+It runs with one thread, since more take several times the memory (measured on the code of release 3.0.0, on a
+machine with 8 cores at a load average of about 8):
+
+| Threads | Wall time | Peak memory |
+|---|---|---|
+| 1 | 35 s | 0.88 GiB |
+| 4 | 28 s | 4.57 GiB |
+
+</details>
+
+## The list of statements
+
+A theorem that was weakened by accident still has a proof, so the checks of the proofs pass. This check fails
+when a released statement changes, or a released theorem goes, and CHANGELOG.md does not say so. It uses
+[data/statements.tsv](../data/statements.tsv), which has one line for every theorem written in the source of the built
+libraries, `PM` and `Checks`, and for every definition a statement uses, directly or through others: its name, its
+kind, a digest and its signature. The digest is a short fingerprint of what Lean reads as the statement.
+
+**After adding, changing or removing a theorem or a definition, and after a merge**, run this, and commit the list if it
+changed:
+
+```
+lake build && python3 scripts/statement_list.py
+```
+
+`tests/run_all.sh` runs the script with `--check`. It fails if the list is not up to date, or on a change like this:
+
+```
+changed between X.Y.Z — YYYY-MM-DD (its record commit) and the library as built, and not named in CHANGELOG.md:
+PM.q24_141: statement changed
+    was: … PM.QThm S ((PM.QF.clsSubset PM.QF.clsUniv α).iff (PM.QF.clsEq PM.QF.clsUniv α))
+    now: … PM.QThm S ((PM.QF.clsSubset PM.QF.clsUniv α).imp (PM.QF.clsEq PM.QF.clsUniv α))
+```
+
+**If the change is meant**, name each declaration in CHANGELOG.md, in an item of its own under the heading of the
+release being prepared (`## Unreleased` until that has a number). The failing check prints the item to copy:
+
+```
+- Changed or removed statements: `PM.q24_141`, `PM.F9.rep_russell_iff`.
+```
+
+A name elsewhere in CHANGELOG.md does not count, and neither does an item in an HTML comment or a fenced code block.
+`PM.F9.*` covers every name under `PM.F9`; review the whole diff of the list before using it.
+
+**What is compared.** The library as built is compared with the list of the last recorded release, and each recorded
+release with the one before it. A release's list is the one at its record commit, the commit that first stored the
+release in [data/progress_history.json](../data/progress_history.json). Every theorem and definition of the older list
+that changed, or is no longer listed, must be named above the older release's heading; so must a definition that is
+still there but that no statement uses any more. A theorem that is new since the last recorded release needs no entry:
+it may still be corrected or removed until its own release is recorded.
+
+**The list must be up to date when a release is recorded.** A theorem it lacks then is not protected. The check fails
+if the list was out of date and no Lean file, `lean-toolchain`, `lakefile.toml` or `scripts/statement_list.py` has
+changed since, and says to drop the record commit, commit the list, and record again
+([MAINTAINING.md](MAINTAINING.md#a-routine-update)).
+
+It does not catch:
+
+- a statement that was wrong when it was first released. The pinned statements, the ledgers and
+  [FIDELITY.md](FIDELITY.md) are about what the statements say;
+- whether a change that CHANGELOG.md names is right. An entry covers every change to that name in its release;
+- a change to a theorem added after the last recorded release, even if both are on main before the next is recorded;
+- a change to a theorem that the list lacked when its release was recorded, once one of the files just named has
+  changed since;
+- a change to a definition of Lean's own library, which comes with a change of `lean-toolchain`;
+- a theorem in a file `lake build` does not build, or one Lean makes by itself, such as an `injEq` lemma.
+
+<details>
+<summary>How releases are compared, and what a digest records</summary>
+
+The commit that `data/progress_history.json` names for a release ([HISTORY.md](HISTORY.md)) is not the record commit,
+and is not used here: it says where the release is measured, and can be an earlier commit, or none. Recording a release
+again changes nothing, and neither does the way a branch landed. Until a recorded release has the list, the comparison
+is with the list at the commit that added it.
+
+The script exits 2, and says why, if it cannot compare: without git, in a shallow clone (the GitHub check fetches the
+full history), if the list at a record commit is missing or has two lines for one name, if two branches each recorded
+the same release, or if an entry of CHANGELOG.md is not in the form above. It does so too if
+[Checks/StatementList.lean](../Checks/StatementList.lean) does not import every library root of `lakefile.toml`.
+
+The digest is of the elaborated type, in the canonical text of [Checks/Canon.lean](../Checks/Canon.lean); for a
+definition or an opaque constant with its value, for an inductive type with its constructors, and for a structure with
+the names of its fields in order. It leaves out proofs, comments, docstrings, the letters of bound variables and the
+order of declarations. It includes which arguments are implicit, and it does not recognize that two different
+expressions are equal by definition. Renaming a bound variable does not change the digest; the list must be written
+again if the signature it shows changed, and no entry is needed.
+
+A changed definition changes its own line, not those of the theorems whose statements name it. Some have no line of
+their own: the statement definitions of `PM/Statements.lean` and the helper definitions Lean makes are written out in
+what uses them, and a constructor, recursor or projection is compared on the line of its inductive type. A theorem that
+is renamed is reported as gone, and so is a private one whose file is renamed, since a private name contains its
+module's. A new version of Lean, or a change to what the digest records, can change very many digests at once; `PM.*`
+and `_private.*` then name them all.
+
+`tests/test_statement_list.py` plants changes in a small library of its own, and tries branches, merges, rebases and
+missing history on scratch git repositories. The check took 20 s and 0.95 GiB, measured as the replay was above.
+
+</details>
 
 ## External checkers
 

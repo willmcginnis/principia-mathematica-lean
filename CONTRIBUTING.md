@@ -21,6 +21,12 @@ proved in each particular case"), add it to [docs/PM_CLAIMS.md](docs/PM_CLAIMS.m
   ([docs/PRINCIPLES.md](docs/PRINCIPLES.md) §4).
 - Follow [the fidelity standard](docs/FIDELITY.md#the-standard). For displayed chains, use `calc` blocks
   (`PM/Chain.lean`) and put PM's citation in a comment on each line.
+- Put every theorem that supports a claim of this formalization in a module that `PM.lean`, or another library root
+  of `lakefile.toml`, imports. The kernel replay and the list of statements cover only those modules.
+- After adding, changing or removing a theorem or a definition, run `lake build && python3 scripts/statement_list.py`
+  and commit `data/statements.tsv` if it changed. If a theorem or definition on the last release's list changed, or is no
+  longer listed, name it in `CHANGELOG.md`; the failing check prints the line to add
+  ([docs/VERIFICATION.md](docs/VERIFICATION.md#the-list-of-statements)).
 
 ## Naming and source references
 
