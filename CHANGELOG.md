@@ -10,6 +10,36 @@ when a claim is withdrawn, **minor** for new results (new figures, rows or pages
 changes no figure and no claim; a change to layout alone, with nothing withdrawn, is minor if it adds a page
 and a patch otherwise. The latest version and its date are also in [CITATION.cff](CITATION.cff).
 
+## 8.1.0 — 2026-12-22
+
+Which propositions of ✱12–✱25 need the axiom of reducibility. No released Lean statement changes, and no released claim is
+withdrawn.
+
+- **A map of the axiom's uses** ([docs/REDUCIBILITY_MAP.md](docs/REDUCIBILITY_MAP.md)). ✱12·1 and ✱12·11 are taken away, and
+  in their place each matrix is granted a predicative function equivalent to it. This is our addition: PM calls a function
+  predicative when it is a matrix (p. 172), and does not state such a principle. Of the 403 propositions whose proofs use the
+  axioms, 247 are then theorems for letters of any order and 148 are not. The other 8, on functions of classes and
+  relations, turn on what counts as a predicative function of φ!ẑ. Each label is a theorem that Lean checks and that uses
+  no axiom of Lean. PM itself, which has the axioms, is not touched. ✱30–✱38 are not in the map.
+- **Identity.** ✱13·101 is a theorem at every function written out from matrices by ∼, ∨ and quantifiers, in variables for
+  predicative functions of one or two arguments, F! in F!(φ!ẑ, x) standing for a matrix (`written_13_101`), and not for a
+  variable for a second-order function (`not_13_101`). Where F! may have apparent variables of its own, so that F!(φ!ẑ, x) is
+  not granted as a predicative function of x, it fails at (φ) . F!(φ!ẑ, x) for a variable F (`not_13_101_own_all`).
+- **Classes.** ✱20·3 and α ∩ α = α are not theorems where ψx is x = a, PM's example of a function that is not of the form
+  φ!x (p. 54), also with apparent variables for individuals granted (`not_20_3_ident`, `not_22_5_ident`). The class
+  ẑ(z = a) need not then be identical with itself.
+- **With nothing granted in their place**, 28 of the 403 are theorems for letters of any order and 90 for predicative
+  letters, and the others fail. α ∩ β ⊂ α is one of the 28 (`alt_22_43`); x ∈ α ∩ β . ≡ : x ∈ α . x ∈ β fails even for
+  predicative α and β (`not_22_33`).
+- **Open points settled** ([docs/PM_RAMIFIED.md](docs/PM_RAMIFIED.md); [docs/PM_CLAIMS.md](docs/PM_CLAIMS.md) B11, B13): in
+  Lean, a function (φ) . f!(φ!ẑ, x) does not tell x from y when x = y if f! stands for a matrix (`written_13_101_all`).
+- **Corrected.** docs/PRINCIPLES.md said that one statement has a correction of our own (✱34·12). ✱22·84 and ✱22·85 have one
+  too, as docs/FIDELITY.md already said.
+- **Figures measured again.** 99 build jobs; 3752 names in AxiomCheck.lean, 3745 of them with no axioms; 6741
+  declarations and 66 private ones in AllAxioms.lean, of which 40 use an axiom, the same 40 as before; 142 declarations,
+  besides the rule itself, that are not PM propositions and use comprehension. Counted in the same way 8.0.0 had 83, where
+  docs/VERIFICATION.md said 70.
+
 ## 8.0.0 — 2026-12-22
 
 The logic of relations: ✱30–✱38 (Vol I, pp. 245–313), all 481 numbered propositions and the 34 definitions. With them
