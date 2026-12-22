@@ -14,8 +14,8 @@ and a patch otherwise. The latest version and its date are also in [CITATION.cff
 
 Products and sums of classes: ✱40–✱43 (Vol I, pp. 319–342), all 152 numbered propositions and the 5 definitions. With
 them Part I of Volume I, ✱1–✱43, is formalized, but for the exceptions listed in docs/PROGRESS.md ("What is formalized of
-Part I"). 1,377 of the 3,235 numbered assertions of Volume I are proved. No released Lean statement changes, and no
-released claim is withdrawn.
+Part I"). 1,377 of the 3,235 numbered assertions of Volume I are proved. No released Lean statement changes. What
+docs/PRINCIPLES.md said of the coverage of docs/PM_CLAIMS.md is corrected (below).
 
 - **What is proved.** The product p'κ and the sum s'κ of a class of classes (✱40, 63 propositions), the product ṗ'λ and the
   sum ṡ'λ of a class of relations (✱41, 43), propositions on products of products and the like (✱42, 9), and the relations
@@ -30,28 +30,30 @@ released claim is withdrawn.
   what PM prints is not enough for all Lean functions.
 - **✱40·18 is stated as its authors corrected it**, with = for the printed ≡.
 - **What "✱1–✱43 are formalized" means.** docs/PROGRESS.md has a new section that lists the exceptions. The widest is that most
-  propositions of ✱20–✱37, released before, are proved for classes of terms and relations between terms, where PM means them for
-  every type. In all 49 propositions have a premise that PM does not print, or prints only in part, and 19 are proved given a
-  variable that PM's formula does not show.
-  `tests/test_part_one.py` checks the totals and these lists, not what the section says of the print.
+  propositions of ✱20–✱37, released before, are proved for classes of individuals or functions and for relations between
+  individuals or functions, where PM means them for every type. In all, 49 propositions have a premise that PM does not
+  print, or prints only in part. In the main system, which is built on ✱10's method, 19 take a variable that PM's formula
+  does not show, and so does ✱9·33 in ✱9's own method. `tests/test_part_one.py` checks the totals and these lists, not
+  what the section says of the print.
 - **Things of every kind.** ✱40–✱43 use the calculus of classes and relations for classes of classes, relations between
   relations and so on. PM/KindCalculus.lean, PM/KindRelations.lean and PM/KindProducts.lean extend PM/Kinds.lean and
   PM/Star38.lean with the forms of earlier results that are needed, once for every kind. No rule or primitive is added.
 - **The text.** docs/FIDELITY.md has notes on the four chapters: where the Gutenberg transcription differs from the 1910
   print, and slips of the print in the proofs of ✱40·27, ✱40·69, ✱41·35 and ✱41·5.
-- **Corrected.** docs/PRINCIPLES.md said that one statement has a correction of our own (✱34·12). ✱22·84 and ✱22·85 have one
-  too, as docs/FIDELITY.md already said. It also said that docs/PM_CLAIMS.md lists each claim that PM makes about its own
-  system. That list covers the Introduction and ✱1–✱21, with two remarks of ✱23 and ✱25.
+- **Corrected.** docs/PRINCIPLES.md said that docs/PM_CLAIMS.md lists each claim that PM makes about its own system. As the
+  Scope paragraph of that page says, the list covers the Introduction and ✱1–✱21, with two remarks of ✱23 and ✱25.
 - **Checks.** RedCheck.lean and StyleCheck.lean listed the digits that a proposition's name may begin with, and would have left
   out ✱40–✱43 without saying so. They now take any digit, and a test compares their counts with the list of statements.
-- **Not done.** ✱40–✱43 have no export names yet. The next chapter is ✱50.
+- **Not done.** ✱40–✱43 have no export names yet, and docs/REDUCIBILITY_MAP.md does not cover ✱30–✱43. The next chapter is ✱50.
 
 <details><summary>Figures measured again: build, axioms, ledger rows, mutation</summary>
 
-docs/VERIFICATION.md, docs/TYPES_DESIGN.md and docs/KERNEL_CENSUS.md: 95 build jobs; 3878 names in AxiomCheck.lean,
-3871 of them with no axioms, and the same 7 others; 6442 declarations and 51 private ones in AllAxioms.lean, of which
-the same 40 use an axiom; 1403 PM propositions in RedCheck.lean, 1029 of which use reducibility; 1145 ledger rows of
-✱11–✱43 and 36 of ✱9's own ledger checked; 450 check theorems. The statement mutation of ✱40–✱43, run alone, has 152
+With the figure of 8.1.0 in brackets; docs/VERIFICATION.md, docs/TYPES_DESIGN.md and docs/KERNEL_CENSUS.md have them. 106
+build jobs (99); 4240 names in AxiomCheck.lean (3752), 4233 of them with no axioms (3745), and the same 7 others; 7337
+declarations (6741) and 69 private ones (66) in AllAxioms.lean, of which the same 40 use an axiom; 1403 PM propositions in
+RedCheck.lean (1251), 1029 of which use reducibility (877); 170 declarations, besides the rule itself, that are not PM
+propositions and use comprehension (142), the 28 new ones being from the counter-models of ✱40–✱43; 1145 ledger rows of ✱11–✱43 checked (993)
+and the same 36 of ✱9's own ledger; 450 check theorems (415). The statement mutation of ✱40–✱43, run alone, has 152
 statements and 595 mutants, and no proof accepts one.
 
 </details>

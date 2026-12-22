@@ -9,8 +9,11 @@ Part I of Volume I, ✱1–✱43, is formalized, but for the exceptions listed u
 exception matter most to a reader:
 
 - PM means the propositions of ✱20–✱37 for classes and relations of every type, and here most of them are proved for classes
-  of terms and relations between terms, with the forms for classes of classes and the like that the later chapters use;
-- a few numbered assertions are not proved, because they are rules of the embedding or built into its syntax;
+  of individuals or functions and for relations between individuals or functions, with the forms for classes of classes
+  and the like that the later chapters use;
+- some numbered assertions of ✱9–✱21 have no proof in the main system, which follows ✱10: four that restate its primitive
+  rules, four about significance, which is built into its syntax, and ✱9·3 to ✱9·521, which are proved apart, by ✱9's own
+  method;
 - a few are not stated as the 1910 edition prints them, because we read the print there as a slip, in some places with
   Whitehead and Russell's own published correction;
 - some have in Lean a premise that PM does not print, or prints only in part, since a letter in a Lean statement may also

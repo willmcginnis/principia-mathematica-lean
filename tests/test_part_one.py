@@ -14,6 +14,7 @@ PREMISE = re.compile(r"\bPM\.(?:(Double)|ClsExt|RelExt|QF\.symGiven)\b")
 HIGHER = re.compile(r"PM\.QF V\) →")                     # a class or relation as an argument
 VARIABLE = re.compile(r"V (?:\w+|\([^()]*\))")             # the type of a term
 FUNCTIONS = {"F", "G", "φ", "ψ"}                          # letters for a function of a class or relation
+CLASSES = {"α", "κ"}                                      # letters for a class; the others are for a relation
 
 
 def number(name):
@@ -43,6 +44,12 @@ def letters(text):
     return found, text[at:]
 
 
+def hidden(text):
+    """Whether a statement takes a variable that its formula does not show."""
+    found, formula = letters(text)
+    return any(VARIABLE.fullmatch(kind) and not re.search(rf"(?<![\w.]){name}(?!\w)", formula) for name, kind in found)
+
+
 def section(page, heading):
     text = (ROOT / "docs" / page).read_text(encoding="utf-8")
     m = re.search(rf"(?ms)^## {re.escape(heading)}\n(.*?)(?=^## )", text)
@@ -62,11 +69,13 @@ class TestPartOne(unittest.TestCase):
         items = json.loads((DATA / "vol1_items.json").read_text(encoding="utf-8"))
         self.items = [("✱" + i["id"][1:].replace(".", "·"), i["cat"]) for i in items if i["chapter"] <= 43]
         self.assertions = {i for i, cat in self.items if cat == "assertion"}
-        self.statement = {}
+        self.theorem, self.statement = {}, {}      # by Lean name; by number, those of the main system
         for row in (DATA / "statements.tsv").read_text(encoding="utf-8").splitlines()[1:]:
             name, kind, _, text = row.split("\t")
-            if kind == "theorem" and number(name) in self.assertions:
-                self.statement[number(name)] = text
+            if kind == "theorem":
+                self.theorem[name] = text
+                if number(name) in self.assertions:
+                    self.statement[number(name)] = text
         self.text = section("PROGRESS.md", "What is formalized of Part I")
         self.flat = " ".join(self.text.split())
 
@@ -96,17 +105,24 @@ class TestPartOne(unittest.TestCase):
         proved = len(self.statement) - len(restated)
         self.assertIn(f"{proved:,} of the {len(self.assertions):,} are proved in it", self.flat)
         self.assertIn(f"all its {len(nine)} assertions are proved there", self.flat)
+        # ✱9's own method (PM/Found9/Star9.lean): ✱9·31 is counted in the working reading
+        own = {i: "PM.F9.f9_" + ("31_russell" if i == "✱9·31" else i.split("·")[1]) for i in nine}
+        self.assertEqual([i for i, name in own.items() if name not in self.theorem], [])
+        self.assertEqual([i for i, name in own.items() if hidden(self.theorem[name])], ["✱9·33"])
+        self.assertIn("The theorem for ✱9·33 takes a real variable x that the formula does not show", self.flat)
 
     def same(self, listed, have):
         self.assertEqual(sorted(listed), sorted(have))      # each once, none missing, none too many
 
     def test_the_higher_letters(self):
         """Of ✱20–✱37: a letter that is a class of classes or of relations, or a relation with a class as a term."""
-        have = {i for i, text in self.statement.items() if 20 <= int(i[1:].split("·")[0]) <= 37
-                and any(HIGHER.search(kind) and name not in FUNCTIONS for name, kind in letters(text)[0]
-                        if "PM.QThm" not in kind)}
+        names = {i: {name for name, kind in letters(text)[0] if HIGHER.search(kind) and "PM.QThm" not in kind} - FUNCTIONS
+                 for i, text in self.statement.items() if 20 <= int(i[1:].split("·")[0]) <= 37}
+        have = {i for i, found in names.items() if found}
+        classes = {i for i in have if names[i] & CLASSES}
         item = bullet(self.text, "**Classes of classes.**")
-        self.same(self.listed(r"The \d+ have a letter one step higher\.(.*?) it is a relation that has", item), have)
+        self.same(self.listed(r"The \d+ have a letter one step higher\.(.*?) it is a class of classes", item), classes)
+        self.same(self.listed(r"it is a class of classes or of relations\.(.*?) it is a relation that has", item), have - classes)
         flat = " ".join(item.split())
         self.assertIn(f"in all but {len(have)} of them", flat)
         self.assertIn(f"The {len(have)} have a letter", flat)
@@ -118,12 +134,7 @@ class TestPartOne(unittest.TestCase):
         self.assertIn(f"The {len(have)} propositions</summary>", self.flat)
 
     def test_the_variables_not_shown(self):
-        have = set()
-        for i, text in self.statement.items():
-            found, formula = letters(text)
-            if any(VARIABLE.fullmatch(kind) and not re.search(rf"(?<![\w.]){name}(?!\w)", formula)
-                   for name, kind in found):
-                have.add(i)
+        have = {i for i, text in self.statement.items() if hidden(text)}
         self.same(numbers(bullet(self.text, "**A variable that the formula does not show.")), have)
         self.assertIn(f"{len(have)} propositions are proved given one or two variables", self.flat)
         self.assertIn(f"The {len(have)} propositions</summary>", self.flat)

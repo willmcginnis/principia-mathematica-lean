@@ -495,8 +495,9 @@ part immediate consequences of the definitions, and proofs are therefore usually
 a hint and four "Proof as in" an earlier number of ✱43 (✱43·201, ✱43·202, ✱43·421, ✱43·491), which are `analogue`. The other 18
 have `none`. Sixteen rows name the proposition whose proof is compared, and ✱43·1 and ✱43·101 are ✱38·1 and ✱38·101 for the
 sign ❘. Where a proof takes another way:
-- ✱43·201 to ✱43·22: the lines of ✱43·2 are made once, for any relations that belong to functions (`KRel.prodEq`), with no
-  direct use of ✱43·1 or ✱43·101. Where R ‖ S occurs, in ✱43·202 and ✱43·21 to ✱43·22, ✱43·102 is used (`qrelPar`), and its proof
+- ✱43·201 to ✱43·22: the lines of ✱43·2 are made once (`KRel.prodEq`), for relations A, B and C that belong to functions F, G
+  and H, given that some predicative function gives C, and that F(GN) = HN for every N that a predicative function gives.
+  ✱43·1 and ✱43·101 are not used directly. Where R ‖ S occurs, in ✱43·202 and ✱43·21 to ✱43·22, ✱43·102 is used (`qrelPar`), and its proof
   uses both. ✱43·31 to ✱43·312 are made once in the same way (`qlimWhole`).
 - ✱43·4, ✱43·401: ✱43·11 and ✱43·111 are used where the hint has ✱43·1 and ✱43·101.
 - ✱43·43, ✱43·5: ✱34·21 regroups the factors, which PM does not name.
@@ -584,8 +585,8 @@ Each of the 19, taken for all its letters, implies its condition: `check_star41_
 `qfieldGiven`, a proposition about C'P asserting that P is so given; `check_star43_1_given_needed` and those after it.
 In ✱41·1, ✱43·1, ✱43·101 and ✱43·102 the condition is for the implication from right to left, and in ✱43·31, ✱43·311 and
 ✱43·312 for the second link of the chain; the rest holds without it (`check_star41_1_half`, `check_star43_1_half`,
-`check_star43_31_first_link` and others). For terms, and relations between terms, ✱41·1 and the propositions of ✱43 but
-✱43·31 to ✱43·312 hold as printed (`check_star41_1_terms`, `check_star43_1_terms`).
+`check_star43_31_first_link` and others). For terms, and relations between terms, ✱41·1, ✱43·1 to
+✱43·122, ✱43·34, ✱43·4 and ✱43·401 hold as printed (`check_star41_1_terms`, `check_star43_1_terms`).
 
 The letters of ✱40·1, ✱40·62 and the 19 may be of higher types than the last columns name, and those of ✱42·21 and ✱42·22
 always are. There the condition follows if the letter is extensional: a class by `Arg.given_of_ext`, a relation, in both its

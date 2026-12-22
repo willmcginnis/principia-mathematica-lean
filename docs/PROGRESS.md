@@ -74,14 +74,15 @@ but for the exceptions listed here. The first is the widest.
 
 - **Classes of classes.** PM means the propositions of ✱20–✱37 for classes and relations of every type. Here a letter for a
   class stands for a class of terms, and a letter for a relation for a relation between terms, in all but 20 of them. A term
-  is an individual or a predicative function of one or two arguments.
+  is an individual, or a function of one or two arguments, of any order that its arguments allow.
   - The 20 have a letter one step higher. In ✱24·63, ✱25·63, ✱37·103, ✱37·47, ✱37·702, ✱37·703, ✱37·71, ✱37·711, ✱37·712 and ✱37·713
     it is a class of classes or of relations. In ✱32·2, ✱32·201, ✱32·25, ✱32·251, ✱37·12, ✱37·351, ✱37·352, ✱37·354, ✱37·355 and ✱37·5
     it is a relation that has classes on one side or both.
   - Others reach classes of classes and the like through a sign only, as R ∈ D⃖'α does in ✱33·6.
   - Separate lemmas give the higher forms that the proofs of ✱37–✱43 use, some with a condition on a letter, and some only in
-    part, as one implication of the equivalence ✱24·51. The other forms are not proved
-    ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md)).
+    part. Of ✱24·51, ∼∃!α . ≡ . α = Λ, the implication from right to left is proved for classes of every kind of thing, and the
+    equivalence for a class of classes of terms, given that it has both or neither of any two equal classes as members. The
+    other forms are not proved ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md)).
   - ✱35·7 is proved for descriptions of terms. The relations PM names for its use, D, ᗡ and C (p. 280), give descriptions of
     classes, and that form is not proved.
   - In ✱35·93, ✱35·931, ✱35·94 and ✱35·941, R relates terms of one type, as α ↑ α does in the Dem. of ✱35·93. The
@@ -92,7 +93,8 @@ but for the exceptions listed here. The first is the widest.
   - ✱9·2, ✱9·25, ✱10·1 and ✱10·12 are rules of that system. Their Lean theorems restate two of its primitive rules, and are not
     counted as proofs.
   - ✱9·3 to ✱9·521 are not stated in it. ✱9 is formalized apart, by its own method, and all its 28 assertions are proved
-    there.
+    there. The theorem for ✱9·33 takes a real variable x that the formula does not show, as do those for the 19 propositions
+    of the main system named below.
   - ✱9·3 and ✱9·31 need a disjunction of two quantifiers of the same kind, and ✱9 defines none. In the working reading the
     left quantifier goes first. PM's Dem. of ✱9·31 then has a step that the printed definitions do not give. The proof along
     PM's lines takes it by ✱8·13 of the second edition; a proof by another route needs no added rule
@@ -103,18 +105,20 @@ but for the exceptions listed here. The first is the widest.
 - **Built into the syntax,** of the other items: ✱1·7, ✱1·71, ✱1·72; ✱9·131, ✱9·14, ✱9·15 and ✱9·6–✱9·63; ✱10·121, ✱10·122 and
   ✱10·221.
 - **✱14·3** has a hypothesis about all propositions p and q. The Lean theorem takes instead a proof of it for each pair p and
-  q, since no variable here stands for a proposition.
+  q, since the quantifiers of the formulas here cannot range over propositions.
 - **Notation.** Four other definitions have no Lean definition of their own. PM writes p ⊃ q ⊃ r for (p ⊃ q) . (q ⊃ r) (✱3·02),
   and p ≡ q ≡ r likewise (✱4·02); here the product is written out. ✱2·33 and ✱4·34 only place brackets.
-- **Changed statements.** These are not stated as the 1910 print has them.
+- **Changed statements.** In these a letter or a sign of the 1910 print is changed.
   - By the authors' own published corrections: ✱23·81, ✱25·37, ✱25·412, ✱35·89 and ✱40·18.
   - By corrections of our own: ✱22·84 and ✱22·85 (∪ in place of ∨), ✱34·12 (S⃗'z in place of S⃗'x) and ✱43·491.
   - ✱43·491 has α in the 1910 edition where the 1925 edition has β. The statement as printed in 1910 is refuted in Lean; the
     one with β is proved. We found no entry for ✱43·491 in the authors' errata lists. An AI model read the page images, and
     a person's check is still to come ([FIDELITY.md](FIDELITY.md#what-the-proofs-found-in-the-text)).
   - Λ or V is read as Λ̇ or V̇, a relation, in ✱33·28, ✱33·29, ✱33·32, ✱34·301 and ✱34·32.
-- **Readings of the print.** ✱35·832 is taken as an assertion, though the print leaves out ⊢. In ✱37·38 the arrow printed over
-  R is read as over R², which is what the hint, ✱37·3, gives. Cnv'P ⥏ α in ✱36·34 is read as Cnv'(P ⥏ α).
+- **Three readings of the print.** ✱35·832 is taken as an assertion, though the print leaves out ⊢. In ✱37·38 the arrow
+  printed over R is read as over R², which is what the hint, ✱37·3, gives. Cnv'P ⥏ α in ✱36·34 is read as Cnv'(P ⥏ α); the other
+  grouping, (Cnv'P) ⥏ α, is proved too. The Lean files name further readings, as of a scope in ✱32·31 and of brackets in
+  ✱41·5.
 - **A premise that PM does not print, or prints only in part.** 49 propositions have one in Lean: a condition on a letter or on
   the sign ♀. [FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) says why, and for which functions and signs it is
   proved.
@@ -128,9 +132,9 @@ but for the exceptions listed here. The first is the widest.
 
   </details>
 
-- **A variable that the formula does not show.** Beside those, 19 propositions are proved given one or two variables that do not
-  occur in the formula, since in Lean there may be no variables of a type. PM says that the "assumption that there is something
-  is involved in the use of the real variable" (p. 239).
+- **A variable that the formula does not show.** In the main system 19 propositions are proved given one or two variables that
+  do not occur in the formula, since in Lean there may be no variables of a type. PM says that the "assumption that there
+  is something is involved in the use of the real variable" (p. 239).
 
   <details><summary>The 19 propositions</summary>
 
@@ -144,9 +148,9 @@ but for the exceptions listed here. The first is the widest.
   the Introduction and ✱1–✱21, and two remarks of ✱23 and ✱25; the rest of ✱22–✱43 has not been read for it. No theorem shows that
   the embedding matches PM's formulas exactly ([SEMANTICS.md](SEMANTICS.md)).
 
-`tests/test_part_one.py` checks the totals of this section, the assertions not proved in the main system, and the lists of 20,
-49 and 19 against the item list and the Lean statements. It does not check the rest, the corrections and readings of the print
-among it.
+`tests/test_part_one.py` checks the totals of this section, the assertions not proved in the main system, the 28 of ✱9 among
+them, and the lists of 20, 49 and 19 against the item list and the Lean statements. It does not check
+the rest, such as the corrections and the readings of the print.
 
 ## Not yet done
 

@@ -38,7 +38,7 @@ import PM.Star42
   therefore usually omitted" (p. 341): PM gives a Dem. for 6 of the 37, a hint for 9, "Proof as in" an earlier number
   for 4, and nothing for 18. The docstrings say what the proof of each of the 18 is, and for the others where the
   proof departs from PM's. `data/star43_ledger.json` has a row for each. Two sets of steps are made once for all:
-  `KRel.prodEq` has the lines of ✱43·2 for any relations that belong to functions, and `qlimWhole` those of ✱43·31.
+  `KRel.prodEq` has the lines of ✱43·2 for relations that belong to functions, given its two hypotheses, and `qlimWhole` those of ✱43·31.
 
   The print. Statements and Dem.s were read from the page images of a scan of the 1910 print and compared with the
   Gutenberg #78050 transcription, and the print is followed but for ✱43·491. The transcription has | for ‖ in the
@@ -177,7 +177,8 @@ theorem KRel.prodVal [Reducibility S] {A : Sym V (.rel k l)} {B : Sym V (.rel l 
             (QL.t4_3 _ _)
     _ ≡ (L =ₖ F (G N)) := qexAt (hA.1.ext (Kind.ext_eqR (Arg.isKind k) L)) (hB.1.1 N)
 
-/-- A | B = C, if A, B and C belong to F, G and H and F(GN) = HN: the lines of ✱43·2. -/
+/-- A | B = C, if A, B and C belong to F, G and H, some predicative function gives C, and F(GN) = HN for every N that a
+    predicative function gives: the lines of ✱43·2. -/
 theorem KRel.prodEq [Reducibility S] {A : Sym V (.rel k l)} {B : Sym V (.rel l m)} {C : Sym V (.rel k m)}
     {F : Sym V l → Sym V k} {G : Sym V m → Sym V l} {H : Sym V m → Sym V k} (hA : KRel S A F) (hB : KRel S B G)
     (hC : KRel S C H) (g : QThm S (symGiven C)) (e : ∀ θ, QThm S (F (G (Arg.app m θ)) =ₖ H (Arg.app m θ))) :
@@ -187,8 +188,8 @@ theorem KRel.prodEq [Reducibility S] {A : Sym V (.rel k l)} {B : Sym V (.rel l m
     qiffTrans (hA.prodVal hB (Arg.app k φ) hN)
       (qiffTrans (QThm.mp (e θ) ((Arg.isKind k).congrR _ _ _)) (qiffSymm (hC.val (Arg.app k φ) hN)))
 
-/-- ✱43·201 `⊢ . (❘R) ❘ (❘S) = ❘(S ❘ R)` [Proof as in ✱43·2] The lines of ✱43·2, made once for any three relations
-    that belong to functions (`KRel.prodEq`). PM's S is `T`. -/
+/-- ✱43·201 `⊢ . (❘R) ❘ (❘S) = ❘(S ❘ R)` [Proof as in ✱43·2] The lines of ✱43·2, made once for three relations
+    that belong to functions, given two hypotheses (`KRel.prodEq`). PM's S is `T`. -/
 theorem q43_201 [Reducibility S] (R : Sym V (.rel l m)) (T : Sym V (.rel k l)) :
     QThm S (symProdR R ❘ₖ symProdR T =ₖ symProdR (k := n) (T ❘ₖ R)) :=
   (qrelProdR R).prodEq (qrelProdR T) (qrelProdR _) (qgivenProdR _) fun θ => qsym34_21 (Arg.app (.rel n k) θ) T R

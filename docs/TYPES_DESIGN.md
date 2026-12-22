@@ -306,7 +306,7 @@ p. 54) at the order of the type of f, and, in the matrix style at a predicative 
   use it: ✱12·1 and ✱12·11 give a predicative equivalent of *every* formula, as a function of one argument or
   of two. For example, ✱14·17 gets (∃χ) : χ!x ≡ₓ x = b from ✱12·1 (p. 188).
 - So comprehension is our reading. In release 8.2.0, of the 1403 declarations RedCheck.lean treats as PM
-  propositions, exactly one uses it, the helper `q12_1_of_var`; besides the rule itself, 142 other
+  propositions, exactly one uses it, the helper `q12_1_of_var`; besides the rule itself, 170 other
   declarations, none of them a PM proposition, do; their kinds are listed there
   ([VERIFICATION.md](VERIFICATION.md#which-theorem-needs-which-rule)).
 
@@ -605,7 +605,7 @@ File lengths are for release 8.2.0.
 | `PM/KindProducts.lean` | 519 | ❘, ↿, ↾, ⥏ and Cnv for things of any kind (macros, with the notations ❘ₖ, ↿ₖ, ↾ₖ, ⥏ₖ), and R❘, ❘R, α↿, ↾α and ⥏α as relations; relations that belong to a function (`KRel`), and descriptions with a known value (`KIs`); analogues of the propositions of ✱31 and ✱33 to ✱38 that ✱41 to ✱43 use |
 | `PM/Star41.lean` | 966 | ✱41·01, ✱41·02 (macros, with the notations ṗʻλ, ṡʻλ), for a class of relations of things of any two kinds; all 43 numbered propositions ✱41·1–✱41·6, ✱41·1 with the premise that predicative functions give x and y; counter-models to it without the premise on x and without that on y |
 | `PM/Star42.lean` | 382 | s, p, F² and F³ as relations (macros); all 9 numbered propositions ✱42·1–✱42·31, ✱42·2, ✱42·21 and ✱42·22 with the premise that a predicative function gives P; counter-models to the three without it |
-| `PM/Star43.lean` | 751 | ✱43·01 (macro, with the notation ‖ₖ); all 37 numbered propositions ✱43·1–✱43·51, ✱43·491 with β for the printed α, and fifteen with the premise that a predicative function gives Q, P or R; counter-models to the fifteen without it and to ✱43·491 as printed |
+| `PM/Star43.lean` | 752 | ✱43·01 (macro, with the notation ‖ₖ); all 37 numbered propositions ✱43·1–✱43·51, ✱43·491 with β for the printed α, and fifteen with the premise that a predicative function gives Q, P or R; counter-models to the fifteen without it and to ✱43·491 as printed |
 | `PM/Orders.lean` | 169 | decidable order checker; order tests |
 | `PM/Trap.lean` | 94 | `trap_empty`, `trap_unit`, `trap_unit_compr`, `trap_unit_compr_of` |
 | `PM/Exotic.lean` | 107 | `ident_imp_of_rep` (✱13·101's steps with line (1) a hypothesis), `nident_of_ne_compr`, `ident_imp_predicative_dec` (✱13·101 with comprehension and without ✱12·1, in each of the four styles, at a family whose variables of x's type have decidable equality, by an exotic term: a fact about the encoding, not about PM) |

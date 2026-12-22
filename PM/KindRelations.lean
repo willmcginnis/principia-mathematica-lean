@@ -109,22 +109,22 @@ theorem KFun.holds [Reducibility S] (h : KFun S F) (X : Sym V m) {Y : Sym V l} (
     QThm S (iff (symHolds X (fun X Y => X =ₖ F Y) Y) (X =ₖ F Y)) :=
   qsymHolds (R := fun X Y => X =ₖ F Y) (fun Y => Kind.ext_eqL (Arg.isKind m) (F Y))
     (fun X => h.ext (Kind.ext_eqR (Arg.isKind m) X)) ((Arg.isKind m).el_red X _) hY
-/-- G(ιX)(X = FY) . ≡ . G(FY), for an extensional G and a Y that a predicative function gives. -/
+/-- G(R'Y) . ≡ . G(FY), where R = X̂Ŷ(X = FY), for an extensional G and a Y that a predicative function gives. -/
 theorem KFun.at [Reducibility S] (h : KFun S F) {G : Sym V m → QF V} (hG : Kind.Ext S (Arg.el m) G) {Y : Sym V l}
     (hY : QThm S (symGiven Y)) : QThm S (iff (symDesc (symFn (fun X Y => X =ₖ F Y) Y) G) (G (F Y))) :=
   (Arg.isKind m).descAt (h.1 Y) (fun χ => h.holds (Arg.app m χ) hY) hG
-/-- E!(ιX)(X = FY), for a Y that a predicative function gives. -/
+/-- E!R'Y, where R = X̂Ŷ(X = FY), for a Y that a predicative function gives. -/
 theorem KFun.exists1 [Reducibility S] (h : KFun S F) {Y : Sym V l} (hY : QThm S (symGiven Y)) :
     QThm S (symE (symFn (fun X Y => X =ₖ F Y) Y)) :=
   QThm.mp ((Arg.isKind m).descIs (h.1 Y) fun χ => h.holds (Arg.app m χ) hY) (Kind.descE _)
 /-- `KFun.at` with (∃φ) . Y = φ! as a hypothesis: for an extensional G and any Y, that hypothesis implies
-    G(ιX)(X = FY) . ≡ . G(FY). -/
+    G(R'Y) . ≡ . G(FY), where R = X̂Ŷ(X = FY). -/
 theorem KFun.atH [Reducibility S] (h : KFun S F) {G : Sym V m → QF V} (hG : Kind.Ext S (Arg.el m) G) (Y : Sym V l) :
     QThm S (QF.imp (symGiven Y) (iff (symDesc (symFn (fun X Y => X =ₖ F Y) Y) G) (G (F Y)))) :=
   qgivenImp (G := fun Y => iff (symDesc (symFn (fun X Y => X =ₖ F Y) Y) G) (G (F Y)))
     (Kind.ext_iff (qextDescCond (fun X Y => symHolds X (fun X Y => X =ₖ F Y) Y)
       (fun X => qextHoldsR (fun X Y => X =ₖ F Y) X) G) (h.ext hG)) (fun φ => h.at hG ((Arg.isKind l).red_p φ)) Y
-/-- G(ιX)(X = FY) . ⊃ . G(FY), for an extensional G and any Y. -/
+/-- G(R'Y) . ⊃ . G(FY), where R = X̂Ŷ(X = FY), for an extensional G and any Y. -/
 theorem KFun.imp [Reducibility S] (h : KFun S F) {G : Sym V m → QF V} (hG : Kind.Ext S (Arg.el m) G) (Y : Sym V l) :
     QThm S (QF.imp (symDesc (symFn (fun X Y => X =ₖ F Y) Y) G) (G (F Y))) :=
   qimpMpH (QL.t2_08 _) (qsyl (qsyl (Kind.descE _) (qfnGiven _ Y)) (qsyl (h.atH hG Y) (QL.t3_26 _ _)))

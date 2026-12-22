@@ -477,14 +477,14 @@ disagreements.
 
 RedCheck counts 1029 PM propositions that use ✱12·1 or ✱12·11 and 1 that uses comprehension, the helper
 `q12_1_of_var` (not a numbered PM proposition). Besides the rule itself (`comprehension1`, `comprehension2`, the class's field `Comprehension.compr`
-and the constructors `QThm.compr1` and `QThm.compr2`), 142 declarations that are not PM propositions also use
+and the constructors `QThm.compr1` and `QThm.compr2`), 170 declarations that are not PM propositions also use
 comprehension: metatheorems about the system and about ✱9's own method,
 the trap, the styles of predicativity, the two-valued structures at their own variables
 (`PM/Models/OwnVariables.lean`), the exotic terms of `PM/Exotic.lean`, ✱13·101 for functions built from
 predicative functions of individuals (`PM/IdentLowest.lean`), the styles without ✱12·1
 (`PM/StylesDiffer.lean`), the other forms of reducibility (`PM/Reducibility/`), counter-models
-to propositions of ✱35, ✱37 and ✱38 without a premise that PM does not print, and propositions of ✱12–✱25 without
-✱12·1 and ✱12·11 (`PM/WithoutRed/`).
+to propositions of ✱35, ✱37, ✱38 and ✱40–✱43 without a premise that PM does not print, the refutation of ✱43·491 as
+printed, and propositions of ✱12–✱25 without ✱12·1 and ✱12·11 (`PM/WithoutRed/`).
 
 These are facts about the proofs in this library. Which of the propositions of ✱12–✱25 are not theorems without ✱12·1 and
-✱12·11, and which have another proof, is in [REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md). For ✱30–✱38 this has not been asked.
+✱12·11, and which have another proof, is in [REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md). For ✱30–✱43 this has not been asked.
