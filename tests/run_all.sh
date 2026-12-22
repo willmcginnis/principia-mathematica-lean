@@ -113,9 +113,13 @@ log=$(mktemp) || exit 1
 python3 -m unittest discover -s tests -v 2>&1 | tee "$log"
 [ "${PIPESTATUS[0]}" -eq 0 ] || fail "Python tests"
 # unittest's last line: OK (skipped=2), or FAILED (failures=1, skipped=2)
-skipped=$(grep -E '^(OK|FAILED)( \(|$)' "$log" | tail -n 1 | sed -nE 's/.*skipped=([0-9]+).*/\1/p')
+summary=$(grep -E '^(OK|FAILED)( \(|$)' "$log" | tail -n 1)
 rm -f "$log"
-[ -z "$skipped" ] || omitted+=("Python tests that skipped themselves: $skipped, each with its reason above")
+if [ -z "$summary" ]; then
+  fail "the Python tests' last line, which says how many skipped themselves, is not in the log"
+elif [[ $summary =~ skipped=([0-9]+) ]]; then
+  omitted+=("Python tests that skipped themselves: ${BASH_REMATCH[1]}, each with its reason above")
+fi
 
 echo
 [ ${#omitted[@]} -eq 0 ] || printf 'LEFT OUT: %s\n' "${omitted[@]}"

@@ -155,6 +155,11 @@ class Scripts(unittest.TestCase):
                                              UNITTEST_SAYS="FAILED (failures=1, skipped=2)")
         self.assertEqual((code, last), (1, "failed: Python tests"), out)
 
+    def test_run_all_without_the_last_line_of_the_python_tests(self):
+        code, last, out, _ = self.run_script("tests/run_all.sh", UNITTEST_SAYS="cut short")
+        self.assertEqual(code, 1, out)
+        self.assertTrue(last.startswith("failed: the Python tests' last line"), out)
+
 
 if __name__ == "__main__":
     unittest.main()
