@@ -10,6 +10,46 @@ when a claim is withdrawn, **minor** for new results (new figures, rows or pages
 changes no figure and no claim; a change to layout alone, with nothing withdrawn, is minor if it adds a page
 and a patch otherwise. The latest version and its date are also in [CITATION.cff](CITATION.cff).
 
+## 4.0.0 — 2026-12-22
+
+- **Two statements about other formalizations withdrawn** (docs/FORMALIZATION_COMPARISON.md), which makes this
+  release a major one.
+  - The page said that per-proof lists of the propositions a proof uses and PM does not cite had not been found
+    in the other projects' files. That overlooked records in three of them. principia-rewrite at `3f3bfc0` and
+    Neo-Principia at `752b04e` mark individual steps as "Not cited" in 23 and 22 of their ✱2–✱5 proofs
+    respectively, and l-pommeret's metadata at `3fb187a` compares its reading of PM's dependencies with the Lean
+    proof's dependencies for 151 of the 188 ✱2–✱5 propositions. For 78 of those it lists the numbers it counts as
+    additional.
+  - The page told readers to treat every Neo-Principia proof counted from ✱9 on as unproved. That was too broad.
+    Four admitted stand-ins for PM's rules of generalization (`n9_13`, `n10_11`, `ch13.n10_11_pred` and `n11_11`)
+    each imply `False`, by derivations we compiled, so a proof that depends on one does not by itself establish
+    its statement. Grouping proofs by PM number, every counted proof uses at least one of the four for 25 of 28
+    numbers in ✱9, 35 of 47 in ✱10 and 56 of 66 in ✱11–✱14. This holds for none of the 186 in ✱2–✱5 or the one in
+    ✱20. At ✱10·253 the proof free of the four gives only one direction of PM's equivalence.
+- **Rows measured again** (docs/FORMALIZATION_COMPARISON.md). Neo-Principia at `752b04e` is compiled, and its
+  number of proved assertions is read from Coq's `Print Assumptions`; the counts in its row are as before.
+  principia-rewrite at `3f3bfc0`, with the same figures, and a note on how its proofs are built. PM-MATS at
+  `53c587c`, described from its README and its guide. Lacrimae-Angeli at `dbdd4ac`, now a typed expression
+  language with ✱1·7, ✱1·71 and ✱1·72 stated as axioms; it states no numbered assertion of PM yet. The
+  denominator of ✱20–✱56 is 1367, as in data/vol1_items.json; the page still had 1366, the count before ✱24·51
+  was added. ✱4·8 and ✱4·81 are said to be proved in Neo-Principia under names without the chapter number. The
+  page's opening no longer dates the survey: the Measured column does. The documentation index now gives the same
+  description.
+- **What a shallow embedding shows** (docs/FORMALIZATION_COMPARISON.md): the page said that a proof in the host
+  logic says nothing about PM's deductive system; it now says that such a proof does not by itself show that the
+  statement is derivable from PM's primitive propositions, nor, where what it uses is inconsistent, that the
+  statement holds, and that "Fits within PM" says what kind of foundation a project has, not how closely its
+  proofs follow PM's.
+- **Which proofs count as complete** (docs/FORMALIZATION_COMPARISON.md). The page now distinguishes admitted
+  assertions and their variants from the primitive rules, definitions and auxiliary constants allowed in a proof.
+  It also explains how extra hypotheses affect the count. The figures are unchanged. The note on this
+  repository's row says that ✱22–✱25, proved after the row's commit, are not counted in it, where it had listed
+  ✱22 onward as not done.
+- **The roadmap's lines on these projects** (data/roadmap.json, docs/ROADMAP.md): the task of comparing
+  formalizations no longer says that Neo-Principia's row is to be measured again; Lacrimae-Angeli is read at
+  `dbdd4ac`; and the line that only two projects use PM's own ✱1 rules, which did not agree with the
+  comparison's row for PrincipiaMathematica_Agda, now says which two the comparison marks as fitting within PM for ✱1–✱5.
+
 ## 3.0.0 — 2026-12-04
 
 - **The drinker with quantifiers between, and p. 142 for one apparent variable per letter under A, C
