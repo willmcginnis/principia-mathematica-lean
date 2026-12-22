@@ -58,13 +58,14 @@ here is measured from git by `scripts/progress.py` and written to
 <!-- generated:chart-history:start -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/history-dark.svg">
-  <img alt="Stacked step chart: Vol I numbered assertions proved, and proofs compared with PM, at each of the 26 dated releases (24 measured). The counts are in the table below." src="charts/history-light.svg" width="880">
+  <img alt="Stacked step chart: Vol I numbered assertions proved, and proofs compared with PM, at each of the 27 dated releases (25 measured). The counts are in the table below." src="charts/history-light.svg" width="880">
 </picture>
 <!-- generated:chart-history:end -->
 
 <!-- generated:history-table:start -->
 | Release | Commit, and its date (UTC) | Commit chosen by | Vol I: stated / proved / proofs compared with PM | Proved by range (✱1–✱5; ✱9–✱14; ✱20–✱56; ✱60–✱97) |
 |---|---|---|---|---|
+| 8.2.0 (2026-12-23) | `d0b49ad`, 2026-12-22 | newest entry | 1,381 / 1,377 / 1,327 | 188; 173; 1,016; 0 |
 | 8.1.0 (2026-12-22) | `89a7850`, 2026-12-22 | newest entry | 1,229 / 1,225 / 1,175 | 188; 173; 864; 0 |
 | 8.0.0 (2026-12-22) | `579d447`, 2026-12-22 | newest entry | 1,229 / 1,225 / 1,175 | 188; 173; 864; 0 |
 | 7.0.0 (2026-12-22) | `4bfa1d6`, 2026-12-22 | newest entry | 748 / 744 / 694 | 188; 173; 383; 0 |
@@ -94,7 +95,7 @@ here is measured from git by `scripts/progress.py` and written to
 
 | History through commit | Releases measured |
 |---|---|
-| `89a7850` | 24 of 26 |
+| `d0b49ad` | 25 of 27 |
 
 The commit of each release is chosen by one of these rules, as `scripts/progress.py` states them in `data/progress_history.json`:
 
