@@ -306,13 +306,14 @@ def repo_facts():
     facts = {}
     m = re.search(r"from the files at commit `([0-9a-f]+)`", prog)
     facts["progress-commit"] = f"`{m.group(1)}`" if m else None
+    count = re.compile(r"\d{1,3}(,\d{3})*")   # as the tables print it: 744, 1,225
     for line in prog.splitlines():
         c = [x.strip() for x in line.strip().strip("|").split("|")]
-        if len(c) == 7 and re.fullmatch(r"✱\d+", c[0]) and c[4].isdigit():      # a chapter
+        if len(c) == 7 and re.fullmatch(r"✱\d+", c[0]) and count.fullmatch(c[4]):      # a chapter
             facts[f"progress:{c[0]}"] = f"{c[4]} of {c[6]}"
-        elif len(c) == 7 and re.fullmatch(r"✱\d+–✱\d+", c[0]) and c[2].isdigit():  # a range
+        elif len(c) == 7 and re.fullmatch(r"✱\d+–✱\d+", c[0]) and count.fullmatch(c[2]):  # a range
             facts[f"progress:{c[0]}"] = f"{c[2]} of {c[4]}"
-        elif len(c) == 6 and c[0].startswith("**Vol") and c[2].isdigit():
+        elif len(c) == 6 and c[0].startswith("**Vol") and count.fullmatch(c[2]):
             vol = re.match(r"\*\*(Vol [IV]+)\*\*", c[0]).group(1)
             total = re.match(r"([\d,]+) assertions", c[4])
             if total:

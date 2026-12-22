@@ -318,7 +318,7 @@ def volumes_chart(p: dict, theme: dict) -> str:
     body.extend(parts)
     y += 14
     label_w, bar_x = 170, 186
-    bar_w = WIDTH - bar_x - 210
+    bar_w = WIDTH - bar_x - 222   # room for "3,231 of 3,231 proved (100.0%)"
     rows = [(f"Vol I (✱{v1['chapters'][0]}–✱{v1['chapters'][1]})", v1, v1["assertions"], True)]
     rows += [(name, c, c["assertions"], False) for name, c in p["vol1_by_range"].items()]
     for name, cell, total, bold in rows:
