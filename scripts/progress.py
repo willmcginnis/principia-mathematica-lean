@@ -100,7 +100,8 @@ SUBJECT = {2: "immediate consequences of the primitive propositions", 3: "the lo
            38: "relations and classes derived from a double descriptive function",
            40: "products and sums of classes of classes",
            41: "the product and sum of a class of relations",
-           42: "miscellaneous propositions on products and sums"}
+           42: "miscellaneous propositions on products and sums",
+           43: "the relations of a relative product to its factors"}
 
 # Chapters that the tables count by ✱10's method but that are also formalized by their own method, which the
 # tables do not count: the directory, the ledger and the page that reports the results by that method. Shown
@@ -590,7 +591,8 @@ PARTS = [("Propositional logic", (1, 2, 3, 4, 5), "range"),
          ("Plural descriptive functions", (37,), "chapters"),
          ("Relations and classes derived from a double descriptive function", (38,), "chapters"),
          ("Products and sums of classes of classes", (40,), "chapters"),
-         ("Products and sums of classes of relations, miscellaneous propositions", (41, 42), "chapters")]
+         ("Products and sums of classes of relations, miscellaneous propositions", (41, 42), "chapters"),
+         ("Relations of a relative product to its factors", (43,), "chapters")]
 WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
 
 

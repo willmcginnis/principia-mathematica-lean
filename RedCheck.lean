@@ -63,7 +63,7 @@ partial def reach (types : Bool) (tg : Array Name) (c : Name) : StateT RCState C
   modify fun s => { s with memo := s.memo.insert c m }
   return m
 
-/-- A PM proposition: `q` and a PM number (✱9–✱42) or `QL.t…` (✱2–✱5 lifted); not models, rules or metatheorems. -/
+/-- A PM proposition: `q` and a PM number (✱9–✱43) or `QL.t…` (✱2–✱5 lifted); not models, rules or metatheorems. -/
 def isPMProp (n : Name) : Bool :=
   match n with
   | .str (.str .anonymous "PM") s => s.startsWith "q" &&
