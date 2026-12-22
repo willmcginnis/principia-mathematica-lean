@@ -151,31 +151,36 @@ proof in the file does this (checked), and proofs that do it prove no further fo
 Call *strict* the file in which `Lowest`, like `|-`, only asserts, so that `Lowest A` stands at the head of a statement
 and is no formula. What the strict file proves, this file proves, by the same proof, with `|- Lowest A` for `Lowest A`.
 
-**Claim.** Let A be a formula without `Lowest`. If this file proves `|- A` from no hypotheses, so does the strict file.
-If this file proves `|- Lowest A` from none, the strict file proves `Lowest A`.
+**Claim.** Take a theorem of this file in whose hypotheses and conclusion `Lowest` stands only right after `|-`. The
+strict file proves it too, with `Lowest A` for `|- Lowest A`, unless from those hypotheses it proves a contradiction and
+the conclusion is a `|- Lowest A`.
 
-**Proof.** Write the proof out until it cites assumptions only. Let t be a formula variable that is not in it, with a
-`$d` between t and each individual and predicative variable. In every expression of the proof replace the parts
-`Lowest B`, the innermost first, as follows. Let B\* be B with the replacements inside it made. Put ( t ⊃ t ) for
-`Lowest B` if the strict file proves `Lowest B*`, under the `$d` of the proof and those of t, and ∼( t ⊃ t ) if it does
+**Proof.** Write the proof out until it cites assumptions and hypotheses only. Let t be a formula variable that is not in
+it, with a `$d` between t and each individual and predicative variable. "The strict file proves" means here: from the
+hypotheses, under the `$d` of the proof and those of t. If it proves ∼( t ⊃ t ), it proves every formula, and there is
+nothing more to show. Suppose it does not.
+
+In every expression of the proof replace the parts `Lowest B`, the innermost first, as follows. Let B\* be B with the
+replacements inside it made. Put ( t ⊃ t ) for `Lowest B` if the strict file proves `Lowest B*`, and ∼( t ⊃ t ) if it does
 not. This turns each expression E into an expression E\* of the strict file, brings in no variable but t, and leaves
 every other sign as it is. We show, step by step, that the strict file proves `|- E*` for each step `|- E` of the proof.
 
-- *If it does so for a step `|- Lowest B`, it proves `Lowest B*`.* Otherwise it would prove ∼( t ⊃ t ), which is false in
-  the first structure [below](#what-has-no-proof), where every assumption of the strict file is true.
+- *If it does so for a step `|- Lowest B`, it proves `Lowest B*`*, since otherwise it would prove ∼( t ⊃ t ).
+- *A step that is a hypothesis.* If it is `|- E` without `Lowest`, E\* is E. If it is `|- Lowest B`, then B\* is B, and
+  `Lowest B` is a hypothesis of the strict file; so ( t ⊃ t ) was put for it, which is ✱2·08.
 - *A step that cites an assumption without `Lowest`*, with expressions σ(v) for its variables v: the same assumption,
   with σ(v)\* for v, gives `|- E*` from the starred premises. Its `$d` conditions hold, since t is the only new variable
   and no assumption has a `$d` between two formula or function variables.
 - *A step that cites a clause of `Lowest`, or `cmp-1` or `cmp-2`.* By the first remark the strict file proves the
   premises in its own form. So it proves the conclusion: for `cmp-1` and `cmp-2` that is `|- E*`, and for a clause it is
-  `Lowest C*`, where E is `Lowest C`. Then E\* is ( t ⊃ t ), which is ✱2·08.
+  `Lowest C*`, where E is `Lowest C`. Then E\* is ( t ⊃ t ).
 
-The last step is the claim, since A\* is A; for `|- Lowest A` use the first remark once more. ∎
+The last step is the claim: if it is `|- A` without `Lowest`, A\* is A; if it is `|- Lowest A`, use the first remark. ∎
 
-The same proof serves for theorems with hypotheses `|- Lowest B`, B without `Lowest`, such as `c13.101`, since in the
-first structure every `Lowest B` is true. No program checks this argument. The results on
-[what has no proof](#what-has-no-proof) do not rest on it: the structures give a `Lowest A` a truth value wherever it
-stands.
+From no hypotheses, or from hypotheses `|- Lowest B` as in `c13.101`, the strict file proves no contradiction: in the
+first structure [below](#what-has-no-proof) all its assumptions and every `Lowest B` are true. No program checks this
+argument. The results on [what has no proof](#what-has-no-proof) do not rest on it: the structures give a `Lowest A` a
+truth value wherever it stands.
 
 </details>
 
