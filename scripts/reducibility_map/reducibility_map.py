@@ -84,7 +84,7 @@ def counts(rows):
     need = [r for r in rows if r["L1"]["v"] == "N"]
     kinds = {("S", "N"): ("each is a theorem at every one", "each fails at one"),
              ("N", "N"): ("each fails where a letter is x = a", "the same"),
-             ("N", "first"): ("each fails where a letter is x = a", "they hold there if x = a is granted as a function of φ!ẑ and x")}
+             ("N", "first"): ("each fails where a letter is x = a", "each holds there if x = a has a predicative equivalent as a function of the arguments of its g!, in their order")}
     found = collections.OrderedDict((k, []) for k in kinds)
     for r in need:
         w = r["W"]

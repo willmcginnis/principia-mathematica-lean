@@ -510,8 +510,8 @@ theorem not_21_701_ident : ¬ ∀ (V : Ty → Type) (a : V .ind), QThm (Sf V) (e
 theorem not_21_702_ident : ¬ ∀ (V : Ty → Type) (a : V .ind), QThm (Sf V) (ex (τ := Ty.pred2 (Ty.pred2 .ind .ind) .ind) fun g =>
     fiff2 (fun φ x => rel (pf2 φ) fun _ => ident x a) fun φ x => rel (pf2 φ) fun χ => .app2 g χ x) := not_21_701_ident Sf hS
 end
-/-! On the second reading they hold there wherever `x = a` is granted as a function of φ!ẑ and x, as p. 56 grants
-    (ψ) . f!(φ!ẑ, ψ!ẑ, x). -/
+/-! On the second reading each holds there if `x = a` has a predicative equivalent as a function of the arguments of
+    its g!, in their order. What p. 56 says of (ψ) . f!(φ!ẑ, ψ!ẑ, x) suggests that it has. -/
 section
 variable {V : Ty → Type} {S : Sys V} (a : V .ind)
 theorem ident_20_701_second (hr : Rep2 S fun (_ : V (Ty.pred1 .ind)) (x : V .ind) => ident x a) :

@@ -7,26 +7,30 @@ PM says of its two axioms of reducibility, ✱12·1 and ✱12·11, that "the fir
 identity is to be defined (as we have done, in ✱13·01)" (p. 175). This page asks which propositions of ✱12 to ✱25 can do
 without them.
 
-The two are taken away from the system as formalized here, and one thing is put in their place: for each matrix ψx, some
-predicative function has the same values, (∃φ) : ψx . ≡ₓ . φ!x. This is our addition. PM says that a function "is said to be
+The two are taken away from the system as formalized here, and one thing is put in their place: for each matrix ψx, that
+is, a function without apparent (bound) variables, some predicative function has the same truth-values,
+(∃φ) : ψx . ≡ₓ . φ!x; and likewise for two arguments. This is our addition. PM says that a function "is said to be
 predicative when it is a matrix" (p. 172), but that is a definition, and it does not say that there is a function φ!ẑ for each
 matrix that can be written. Nor does ✱10·122, "If, for some a, there is a proposition φa, then there is a function φx̂, and
 vice versa" (p. 146), say that the function is predicative. With this addition, and without the axioms:
 
 - **Identity.** ✱13·101, x = y . ⊃ . ψx ⊃ ψy, is a theorem for every function ψ written out from matrices by ∼, ∨ and
-  quantifiers, in variables for predicative functions of one or two arguments, if the F! in F!(φ!ẑ, x) stands for a matrix. If
-  F! may have apparent variables of its own, as on p. 56, it is not a theorem at (φ) . F!(φ!ẑ, x) for a variable F. On either
-  reading it is not a theorem for a letter ψ of which nothing is given, if that letter may take any value of a type of
-  functions that are not predicative.
+  quantifiers, in variables for predicative functions of one or two arguments, if F! in F!(φ!ẑ, x), a predicative function of
+  φ!ẑ and x, stands for a matrix. If F! may have apparent variables of its own, as on p. 56, then F!(φ!ẑ, x) need not be a
+  matrix. If accordingly no formula is granted in which x stands anywhere but in predicative functions of individuals,
+  ✱13·101 is not a theorem at (φ) . F!(φ!ẑ, x) for a variable F. On either reading it is not a theorem for a letter ψ of
+  which nothing is given, if that letter may take any value of a type of functions that are not predicative.
 - **Classes.** On either reading x ∈ ẑ(ψz) . ≡ . ψx (✱20·3) is not a theorem where ψx is x = a, that is
   (φ) : φ!x . ⊃ . φ!a, which PM itself gives as an example: it "is not a function of the form φ!x" (p. 54). Nor is α ∩ α = α
-  (✱22·5) where α is the class ẑ(z = a), later ι‘a (✱51·11). That class need not be identical with itself, and a need not be
-  a member of it. This is so even if functions with apparent variables for individuals are granted too.
+  (✱22·5) where α is the class ẑ(z = a), later ι‘a (✱51·11). That class need not be identical with itself, and the
+  individual a need not be a member of it. This is so even if functions with apparent variables for individuals are granted too.
 
 PM itself is not touched by this. It has the axioms, says that these theories need them, and proves all these propositions
 with them. The rest of the page says, proposition by proposition, where matrices are enough, and what holds if not even they
-are granted. No row of its [table](#the-propositions) is left open, though for eight propositions on functions of classes and
-relations the answer turns on what counts as a predicative function of φ!ẑ ([below](#functions-of-classes)).
+are granted. Of the 403 propositions of its [table](#the-propositions), 247 are theorems for letters of any order if matrices
+are granted, and 148 are not. The other eight, on functions of classes and relations, turn on what counts as a predicative
+function of φ!ẑ ([below](#functions-of-classes)). For four of the 148, whether they fail at x = a turns on what counts as a
+predicative function of φ!ẑ and x ([below](#classes-and-relations)).
 
 The page covers ✱12 to ✱25 only. The library also has ✱30 to ✱38, but the programs that find the labels have not been run on
 them, and nothing is said of them here.
@@ -59,7 +63,7 @@ The results do not all grant the same formulas.
 | Result | What is granted | In Lean |
 |---|---|---|
 | ✱13·101 is a theorem at everything written out | at least all matrices, on the first reading | `Matrices` |
-| ✱20·3 and the others fail at x = a | at most, as predicative functions of individuals, matrices and formulas with apparent variables for individuals. On the second reading F!(φ!ẑ, x) is not among them, so that not every matrix is, and anything at all may be a predicative function of φ!ẑ and x | `FirstOrderOnly` |
+| ✱20·3 and the others fail at x = a | at most, as predicative functions of individuals, matrices and formulas with apparent variables for individuals. On the second reading F!(φ!ẑ, x) need not be a matrix and is not among them, and anything at all may be a predicative function of φ!ẑ and x | `FirstOrderOnly` |
 | a proposition fails for a letter ψ | at most everything written out from matrices, with apparent variables of any type | `WrittenOnly` |
 | on the second reading, ✱13·101 fails at a written formula | at most, as predicative functions of individuals, formulas in which x stands only in predicative functions of individuals, with apparent variables of any type. So F!(φ!ẑ, x) is not among them | `OwnOrder` |
 
@@ -177,15 +181,16 @@ PM's two accounts differ.
 
 Not settled is a letter f when everything written out is granted but the formulas in which f itself stands.
 
-### With no comprehension
+## With no comprehension
 
 If no comprehension is granted either, ✱1 to ✱11 are all there is. Of the 403 propositions 28 are then still theorems for
-letters of any order, and 90 for predicative letters. All the others fail.
+letters of any order, and 90 for predicative letters, the 28 among them. The other 375, and for predicative letters the
+other 313, fail.
 
 - **One half of ✱20·3 needs nothing:** x ∈ ẑ(ψz) . ⊃ . ψx (`of_mem`), since a member of the class satisfies a predicative
   function that has the values of ψ. So α ∩ β ⊂ α (✱22·43) is a theorem (`alt_22_43`).
-- **Intersections, unions and negatives need comprehension even for predicative α and β.** x ∈ α ∩ β . ≡ : x ∈ α . x ∈ β
-  (✱22·33) fails (`not_22_33`), and so does ✱22·34 on the union. If no predicative function has the values of
+- **What it is to be a member of an intersection, a union or a negative needs comprehension even for predicative α and β.**
+  x ∈ α ∩ β . ≡ : x ∈ α . x ∈ β (✱22·33) fails (`not_22_33`), as do ✱22·34 on the union and ✱22·35 on the negative. If no predicative function has the values of
   φ!x . ψ!x, then α ∩ β has no members, whatever is common to α and β.
 - **The symmetry of identity**, ✱13·16, fails too (`not_13_16`). By ✱13·01 x = y says that every predicative function which
   holds of x holds of y. The converse is had by taking ∼φ!x for φ!x, and that takes comprehension.
@@ -233,7 +238,7 @@ The 148 marked N in the first table, when written formulas stand for the letters
 |---|---|---|---|
 | 24 | ✱13, ✱14 | each is a theorem at every one | each fails at one |
 | 120 | ✱12, ✱20, ✱21, ✱22, ✱23, ✱24, ✱25 | each fails where a letter is x = a | the same |
-| 4 | ✱20, ✱21 | each fails where a letter is x = a | they hold there if x = a is granted as a function of φ!ẑ and x |
+| 4 | ✱20, ✱21 | each fails where a letter is x = a | each holds there if x = a has a predicative equivalent as a function of the arguments of its g!, in their order |
 <!-- end counts -->
 
 ## The structures
@@ -298,7 +303,7 @@ and that uses no axiom of Lean.
   those for ✱14·3 and ✱14·16; and, at predicative letters, those for ✱20·19, ✱20·191, ✱20·71, ✱22·5 and the like
   propositions on relations.
 
-The library follows PM's own demonstrations, so none of its proofs was changed. Twenty-eight propositions have another
+The library aims to follow PM's demonstrations, and none of its existing proofs was changed. Twenty-eight propositions have another
 that needs nothing beyond ✱1 to ✱11, for letters of any order: ✱13·3, ✱14·14, ✱14·142, ✱14·144, ✱14·2, ✱14·204, ✱14·22,
 ✱14·23, ✱14·241, ✱14·31, ✱14·33, ✱20·34, ✱22·43, ✱22·47, ✱22·64, ✱22·89, ✱23·43, ✱23·47, ✱23·64, ✱23·89, ✱24·105, ✱24·12,
 ✱24·53, ✱24·561, ✱25·105, ✱25·12, ✱25·53, ✱25·561. Those of ✱13 and ✱14 were found by hand (`alt_13_3`, `alt_14_22` and

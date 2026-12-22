@@ -27,7 +27,7 @@ theorem of_mem (ψ : V a → QF V) (x : V a) : QThm S (imp (x ∈ ψ) (ψ x)) :=
 theorem of_memRel (ψ : V a → V b → QF V) (x : V a) (y : V b) : QThm S (imp (rel ψ fun φ => .app2 φ x y) (ψ x y)) :=
   QThm.mp (q10_11 fun φ : V (Ty.pred2 a b) => QThm.mp (qsyl (ext_atom2 φ ψ x y) (QL.t3_26 _ _)) (QL.t3_31 _ _ _))
     (qiffMp (q10_23 _ _))
-/-- ✱22·43 `α ∩ β ⊂ α`. PM cites ✱22·33, which is not a theorem here (`not_22_33`). -/
+/-- ✱22·43 `α ∩ β ⊂ α`. The library's proof uses ✱22·33, which is not a theorem here (`not_22_33`). -/
 theorem alt_22_43 (α β : V a → QF V) : QThm S (α ∩ β ⊂ α) := q10_11 fun x => qsyl (of_mem (α ∩ β) x) (QL.t3_26 _ _)
 /-- ✱22·47 `α ⊂ γ . ⊃ . α ∩ β ⊂ γ`, by ✱22·43 and ✱22·44. -/
 theorem alt_22_47 (α β γ : V a → QF V) : QThm S (imp (α ⊂ γ) (α ∩ β ⊂ γ)) :=

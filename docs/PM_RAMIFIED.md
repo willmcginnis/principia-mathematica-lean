@@ -36,8 +36,8 @@ functions" (p. 177). What the two files show about this:
   individuals gives ✱12·1 for them ([below](#what-1211-gives)).
 - **How far that goes.** In the second file the result on ✱13·101 is about the letter. No formula A built as above
   tells x from y when x = y, so this is no example of what p. 177 describes. Whether PM's (φ) . F!(φ!ẑ, x) can be one
-  turns on what F! stands for: not if it is a matrix, as is proved in Lean
-  ([REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md), which asks of each proposition of ✱12–✱25 whether it needs the axiom).
+  turns on what F! stands for: not if it is a matrix and matrices are granted as predicative, as
+  is proved in Lean ([REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md), which asks of each proposition of ✱12–✱25 whether it needs the axiom).
 
 Both files are fragments, at fixed types. Neither has a hierarchy of orders, a type beyond those in the table
 below, anything of ✱13 after ✱13·101 but the few theorems listed, or anything of ✱9's own method. That a formula
