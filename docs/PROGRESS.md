@@ -148,9 +148,9 @@ but for the exceptions listed here. The first is the widest.
   the Introduction and ✱1–✱21, and two remarks of ✱23 and ✱25; the rest of ✱22–✱43 has not been read for it. No theorem shows that
   the embedding matches PM's formulas exactly ([SEMANTICS.md](SEMANTICS.md)).
 
-`tests/test_part_one.py` checks the totals of this section, the assertions not proved in the main system, the 28 of ✱9 among
-them, and the lists of 20, 49 and 19 against the item list and the Lean statements. It does not check
-the rest, such as the corrections and the readings of the print.
+`tests/test_part_one.py` checks this section against the item list and the Lean statements: its totals, the assertions not
+proved in the main system, that each of the 28 of ✱9 has a theorem by ✱9's own method, and the lists of 20, 49 and 19. It
+does not check the rest, such as the corrections and the readings of the print.
 
 ## Not yet done
 
