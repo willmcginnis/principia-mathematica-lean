@@ -301,8 +301,8 @@ p. 54) at the order of the type of f, and, in the matrix style at a predicative 
 - PM never states comprehension as a proposition, and PM's proofs in ✱13–✱25, as formalized here, do not
   use it: ✱12·1 and ✱12·11 give a predicative equivalent of *every* formula, as a function of one argument or
   of two. For example, ✱14·17 gets (∃χ) : χ!x ≡ₓ x = b from ✱12·1 (p. 188).
-- So comprehension is our reading. In release 3.0.0, of the 770 declarations RedCheck.lean treats as PM
-  propositions, exactly one uses it, the helper `q12_1_of_var`; besides the rule's own statements, 38 other
+- So comprehension is our reading. In release 6.0.0, of the 770 declarations RedCheck.lean treats as PM
+  propositions, exactly one uses it, the helper `q12_1_of_var`; besides the rule's own statements, 66 other
   declarations, none of them a PM proposition, do; their kinds are listed there
   ([VERIFICATION.md](VERIFICATION.md#which-theorem-needs-which-rule)).
 
@@ -550,8 +550,7 @@ The theorems derived, StyleCheck's table and RedCheck's report are unchanged.
 
 ## 2. What was built
 
-File lengths are for release 3.0.0, and as built for `PM/Reducibility/` and `PM/Models/Tables.lean`, which
-came after it.
+File lengths are for release 6.0.0.
 
 | File | Lines | Contents |
 |---|---|---|
@@ -565,7 +564,7 @@ came after it.
 | `PM/StylesDiffer.lean` | 283 | `asArgument_adm1_le`, `asArgument_adm2_le`, `QThm.asArgument_to_ownOrder`; the schemas `p54`, `red2Idle` with their comprehension side conditions; `p54_lowestOrder_compr`, `p171_lowestOrder_compr`, `red2Idle_ownOrder`, `p54_reducibility`, `red2Idle_reducibility`; `not_qthm_p54_matrix`, `not_qthm_p54_lowestOrder_asArgument`, `not_qthm_p171_matrix_asArgument`, `not_qthm_red2Idle_asArgument`; `not_same_of_schema`, `styles_not_equiv` (test S2) |
 | `PM/Reducibility/Extension.lean` | 260 | `QThmWith S Ax`, `RedAx`, `qthmWith_red_iff`, `qthmWith_sound`; derivations from hypotheses (`Der`); `Arity`, `Arity.rep`, `Arity.respects_of_rep` |
 | `PM/Reducibility/Combination.lean` | 499 | p. 61's unary alternative (`CombAx1`), its binary analogue (`CombAx2`) and both together (`CombAx`); `qthm_of_comb`, `comb_red1_iff_ident`, `comb_red2_iff_agree2`, `comb_lower_all`, `comb_lower_ex`, `Generated`, `red1_of_generated`, `red2_of_generated`, `comb_iff_red_dec`; `not_comb_12_1`, `not_comb1_12_11`, `not_qthm_comb1_without_red` (B13) |
-| `PM/Reducibility/NthOrder.lean` | 725 | p. 61's n-th order form (`NthAx`); `Ty.relabel`, `QF.relabel`, `qthm_relabel`, `red_iff_nth`, `nth_iff_red`, `full_to_nth`, `full_to_nth_converse_fails`, `not_full_to_nth_converse`; `identAt`, `clsAt`, `identAt_imp_of_nth`; `nthAx_of_full`, `not_nth_12_1`, `not_nth_13_101`, `not_red_nth` (B14) |
+| `PM/Reducibility/NthOrder.lean` | 726 | p. 61's n-th order form (`NthAx`); `Ty.relabel`, `QF.relabel`, `qthm_relabel`, `red_iff_nth`, `nth_iff_red`, `full_to_nth`, `full_to_nth_converse_fails`, `not_full_to_nth_converse`; `identAt`, `clsAt`, `identAt_imp_of_nth`; `nthAx_of_full`, `not_nth_12_1`, `not_nth_13_101`, `not_red_nth` (B14) |
 | `PM/Reducibility/Classes.lean` | 88 | classes as objects (`ClassAx`): `red1_of_classAx`, `classAx_inconsistent`, `class_type_eq_ind`; why B12 is not stated |
 | `PM/Models/Tables.lean` | 108 | `evalS_rep1`, `evalS_rep2`; `tableStruct`: truth tables or constants, chosen independently for each excess and each arity |
 | `PM/Pred/Curry.lean` | 163 | `fnOrder2`, `curry_order`, `phi_x_two_views`; `second_clause_iff_lowestOrder`, `second_clause_matrix_iff`, `anyLe_iff_le_maxL` |
@@ -682,12 +681,12 @@ itself. The per-proposition ledgers are `data/star12_ledger.json`, `star13_ledge
     joined by Comp under ✱10·11·28). The elimination at the end is ✱10·23 plus Comm, 2 lines.
   - The remaining ✱13 proofs reach ✱12·1 only through ✱13·101, at no further cost (✱14·17, ✱14·171 and ✱20 cite ✱12·1 directly).
   - Each direct use in ✱20 costs 1–2 lines, mostly turning ψ ≡ₓ φ! into φ! ≡ₓ ψ (✱10·32 under ∃).
-- **Build:** `lake build`, 68 jobs in release 3.0.0.
+- **Build:** `lake build`, 76 jobs in release 6.0.0.
 
 ## 4. Axioms
 
-In release 3.0.0, `AxiomCheck.lean` lists 2039 names: every public theorem under `PM/`, check theorems
-included, and the public definitions whose names contain "model" ([VERIFICATION.md](VERIFICATION.md)); 2032
+In release 6.0.0, `AxiomCheck.lean` lists 2328 names: every public theorem under `PM/`, check theorems
+included, and the public definitions whose names contain "model" ([VERIFICATION.md](VERIFICATION.md)); 2321
 report no axioms. The other 7 are the
 three propositional metatheorems and four declarations of the classical collapse model (below). Every PM
 theorem (✱2–✱5, the ✱9–✱25 `q…` theorems, and ✱9 by its own method, `PM.F9.f…`), `complete`, `qsound`, `QThm.mono`,
@@ -697,12 +696,13 @@ theorem (✱2–✱5, the ✱9–✱25 `q…` theorems, and ✱9 by its own meth
 `not_qthm_12_1_nonpred_without_red`), its three variants (PM/Models/Graded.lean) and the theorems of
 PM/StylesDiffer.lean (`styles_not_equiv` among them), the theorems of PM/Found9/Herbrand.lean,
 PM/Found9/Expr.lean, PM/Found9/Completeness.lean, PM/Found9/RepPrenex.lean, PM/Found9/Drinker.lean,
-PM/Found9/SimulDrinker.lean and PM/Found9/RepOneVar.lean (`complete_AE_russell`,
-`drinker_russell`, `rep_iff_prenexAdm` among them), the exotic-term theorems of PM/Exotic.lean, `restyle`, `styles_equiv` (and `styles_equiv_full`, `styles_equiv_real`), `curry_order`,
+PM/Found9/SimulDrinker.lean, PM/Found9/RepOneVar.lean, PM/Found9/Orders.lean, PM/Found9/RepAll.lean and
+PM/Found9/NoDummy.lean (`complete_AE_russell`, `drinker_russell`, `rep_iff_prenexAdm`, `rep_all`,
+`noDummy_iff` among them), the theorems of PM/Reducibility/ and PM/Models/Tables.lean, the exotic-term theorems of PM/Exotic.lean, `restyle`, `styles_equiv` (and `styles_equiv_full`, `styles_equiv_real`), `curry_order`,
 `second_clause_iff_lowestOrder`, `anyLe_iff_le_maxL`, `lvl_iff_order`, `lvlArg_iff_orderArg`, the trap
 theorems and the golden theorems are axiom-free.
 
-`AllAxioms.lean`: all 3854 declarations under `PM` in release 3.0.0 and all 42 private declarations of the PM modules
+`AllAxioms.lean`: all 4520 declarations under `PM` in release 6.0.0 and all 46 private declarations of the PM modules
 (`_private.PM.…`, skipped before an external review; none uses an axiom). Exactly 40 use an axiom:
 
 | Declarations | Axioms | Why |

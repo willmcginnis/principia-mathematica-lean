@@ -117,7 +117,7 @@ rules); `star22` 72; `star23` 72; `star24` 70; `star25` 70; `star9f` 43 (32 asse
 propositions, 5 rows on types). (`tests/test_data_readme.py` checks these counts against the files.) The 32
 assertions of `star9f` are the 28 numbered ✱9 propositions and four of ✱10 (✱10·01 for an elementary φ, ✱10·12
 for an elementary p), all proved under the working reading C, the definitions as printed with Russell's ✱8·13
-carried over: 32 of 32 (also under Landini's ✱9+, L; under the definitions as printed alone, ✱9·31 is derived
+carried over: 32 of 32 (also under L, our formalization of Landini's ✱9+; under the definitions as printed alone, ✱9·31 is derived
 only by another route than PM's; the row says so, and [docs/STAR9_READINGS.md](../docs/STAR9_READINGS.md)
 gives each reading). There is no ledger for ✱9–✱10 by ✱10's method, the one the rest of the repository builds
 on; `star9f` is ✱9 by its own method.

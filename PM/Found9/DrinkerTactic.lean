@@ -3,7 +3,7 @@ import PM.Found9.Drinker
 /-!
   Meta code for the proof search of PM/Found9/SimulDrinker.lean: `search9d`, the search of
   PM/Found9/Simul.lean (`search9`) with, at a leading (∃y), ✱9·12 with a drinker as the premiss
-  (`drinker9_printed` under the definitions as printed, `drinker9_plus` under ✱9+'s,
+  (`drinker9_printed` under the definitions as printed, `drinker9_plus` under those of reading L,
   PM/Found9/Drinker.lean). It is not part of any proof: it builds a proof term,
   which Lean's kernel checks like every other. It lives outside the `PM` namespace, as the check
   programs and `merge_split` (PM/Found9/SearchTactic.lean) do.
@@ -123,7 +123,7 @@ def letterFns (V τ : Expr) : MetaM (Array Expr) := do
     type in the context, the latest dummy first and then the others, the most recent first (one is
     taken from `hV` if there is none); an elementary tautology for the
     matrix; and, `cuts` times at most, ✱9·12 with a drinker (`drinker9_printed`, or `drinker9_plus`
-    under ✱9+'s definitions) as the premiss, for
+    under L's definitions) as the premiss, for
     a local function χ or its negation, its two quantifiers matched with the leading (∃y) and a later
     (y′) of the same type, the quantifiers between them matched with dummies. -/
 partial def search (hV : Expr) (g : MVarId) (cuts : Nat) (dums : Array FVarId := #[]) :
@@ -177,7 +177,7 @@ partial def search (hV : Expr) (g : MVarId) (cuts : Nat) (dums : Array FVarId :=
     let R' ← whnfD R
     let some (d, sw) := R'.app2? ``PM.F9.Reading.mk | return false
     let d ← whnfD d
-    -- the drinker under the reading's definitions: as printed (any rule), or ✱9+'s (with Switch)
+    -- the drinker under the reading's definitions: as printed (any rule), or L's (with Switch)
     let lemma ← if d.isConstOf ``PM.F9.Defs.printed then pure ``PM.F9.drinker9_printed
       else if d.isConstOf ``PM.F9.Defs.plus then pure ``PM.F9.drinker9_plus
       else return false

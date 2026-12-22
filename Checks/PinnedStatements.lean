@@ -100,15 +100,15 @@ theorem check_pinned_or_printed_star9_08 {V : Ty → Type} :
       (.all fun x => .all fun z => .el (.atom "R" [x, z]))
       = .all fun x => .ex fun y => .all fun z => .el (.or (.atom "S" [y]) (.atom "R" [x, z])) :=
   rfl
-/-- ✱9+ (reading L, Landini 2000) has ✱9·07 as printed. -/
+/-- L (our formalization of Landini's ✱9+, 2000) has ✱9·07 as printed. -/
 theorem check_pinned_landini_star9_07 {V : Ty → Type} :
     F9.PF.orPlus (V := V) (.all fun x => .all fun z => .el (.atom "R" [x, z]))
       (.ex fun y => .el (.atom "S" [y]))
       = .all fun x => .ex fun y => .all fun z => .el (.or (.atom "R" [x, z]) (.atom "S" [y])) :=
   rfl
 /-- ✱9·yy "(x)Ax ∨ (y)By = df (x)(y)(Ax ∨ By)" and ✱9·zz "(∃x)Ax ∨ (∃y)By = df (∃x)(∃y)(Ax ∨ By)" in
-    ✱9+: the outermost quantifier of each side, the left one first, then Ax ∨ By. Where the left side
-    has a further quantifier this differs from ✱9·03 or ✱9·05 with p the other side, the order of A and
+    L: the outermost quantifier of each side, the left one first, then Ax ∨ By. Where the left side
+    has a further quantifier this can differ from ✱9·03 or ✱9·05 with p the other side, the order of A and
     C, which ✱8 of the second edition states: "applied first to the one on the left, treating the one
     on the right as if it were elementary" (p. 635, page image). -/
 theorem check_pinned_landini_left_first {V : Ty → Type} :
@@ -130,7 +130,7 @@ theorem check_pinned_convention_star9_07 {V : Ty → Type} :
   rfl
 
 /-- The step (3)–(4) of PM's proof of ✱9·31 is not a definitional rewrite under the definitions as
-    printed (readings A and C), nor in ✱9+ (L), and is one under the alternative convention (B). -/
+    printed (readings A and C), nor in L, and is one under the alternative convention (B). -/
 theorem check_pinned_star9_31_step_printed {V : Ty → Type} {τ : Ty} (d : ∀ τ, V τ) (φ : V τ → F9.EF V) :
     (F9.PF.all fun x => F9.Reading.printed.imp (.ex fun y => .el (.or (φ x) (φ y))) (.ex fun z => .el (φ z))) ≠
       F9.Reading.printed.imp (.ex fun x => .ex fun y => .el (.or (φ x) (φ y))) (.ex fun z => .el (φ z)) :=
@@ -178,7 +178,7 @@ theorem check_pinned_star9_25_every_reading {V : Ty → Type} {S : Sys V} {R : F
   rcases R with ⟨_ | _ | _, _⟩ <;> exact F9.idt _
 
 /-- The working reading C has the definitions as printed and Russell's ✱8·13 carried over (R1);
-    Switch is the rule of ✱9+ (reading L): a reading has it exactly when its definitions are ✱9+'s.
+    Switch is the rule of L: a reading has it exactly when its definitions are L's.
     The prenex Switch (R5) is opt-in, and none of A, C, L, B has it. -/
 theorem check_pinned_reading_defs : F9.Reading.printed.defs ≠ .plus ∧ F9.Reading.russell.defs ≠ .plus ∧
     F9.Reading.convention.defs ≠ .plus ∧ F9.Reading.withSwitch.defs = .plus := ⟨nofun, nofun, nofun, rfl⟩
@@ -204,7 +204,7 @@ theorem check_pinned_exch_step_symm {V : Ty → Type} {k₁ k₂ : Bool} {X Y : 
   h.symm
 
 /-- C and L: Landini's Switch is the direction (x)(∃y) to (∃y)(x) of ✱8·13, so a derived rule of C;
-    and every step of ✱8·13 is derivable in ✱9+. -/
+    and every step of ✱8·13 is derivable in L. -/
 theorem check_pinned_switch_iff_exch {V : Ty → Type} {X Y : F9.PF V} : F9.SwitchStep X Y ↔ F9.ExchStep true false X Y :=
   ⟨F9.SwitchStep.toExch, F9.ExchStep.toSwitch⟩
 theorem check_pinned_landini_exch {V : Ty → Type} {S : Sys V} (pr : F9.Rule) {k₁ k₂ : Bool} {X Y : F9.PF V}

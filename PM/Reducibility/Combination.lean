@@ -67,11 +67,11 @@ import PM.Star13
     (docs/SEMANTICS.md), as ✱13·101 without ✱12·1 does (PM/Exotic.lean). So this is a fact about the encoding,
     not about PM. Whether a derivation without such a term gives ✱12·1 for g x̂ is not addressed: `QThm` does
     not tell such derivations apart.
-  - The alternative is not idle: some instance of `CombAx1` is not a theorem of the systems without ✱12·1,
-    ✱12·11 of each style, with or without comprehension, as a schema uniform in the variable family
+  - The alternative is not idle. In each of the four styles, with or without comprehension, the system without
+    ✱12·1 and ✱12·11 does not prove every instance of `CombAx1` at every variable family
     (`not_qthm_comb1_without_red`).
-  - PM's alternative, stated for one variable, does not give ✱12·11 in the systems without comprehension
-    (`not_comb1_12_11`).
+  - Without comprehension, whatever the style, PM's alternative, stated for one variable, does not give ✱12·11
+    for a function φ of two individuals, as a schema uniform in the variable family and φ (`not_comb1_12_11`).
   Every declaration here uses no axiom.
 -/
 namespace PM

@@ -1,7 +1,8 @@
 import PM.Found9.Switch
 /-!
-  From ✱10's method to ✱9's: every ✱10 theorem stands for a ✱9 theorem, given that ✱1·2–✱1·6 hold in
-  ✱9 for every proposition.
+  From ✱10's method to ✱9's: every ✱10 theorem stands for a ✱9 theorem, given a variable of every type and
+  that ✱1·2–✱1·6 hold in ✱9 for every proposition (`Rep`, below). The first of these is enough, since it gives
+  the second (`rep_all`, PM/Found9/RepAll.lean).
 
   PM's claim (p. 142): "We have now completed the proof that, in the primitive propositions of ✱1, any
   *one* of the propositions that occur may be replaced by (x) . φx or (∃x) . φx. It follows that, by
@@ -20,11 +21,11 @@ import PM.Found9.Switch
   Given `Rep` and a variable of every type, every primitive of ✱10's method holds in ✱9's, and so every
   ✱10 theorem does (`qthm_toF9`), under every reading, by induction on the ✱10 derivation:
   - ✱1·1 is ✱9·12; ✱1·2–✱1·6 are `Rep`;
-  - ✱10·1 is ✱9·2, proved for every function without `Rep` (PM/Found9/Base.lean; in ✱9+ with
-    Switch); ✱10·11 is ✱9·13;
+  - ✱10·1 is ✱9·2, proved for every function without `Rep` (PM/Found9/Base.lean; in L, our formalization
+    of Landini's ✱9+, with Switch); ✱10·11 is ✱9·13;
   - ✱10·12 is ✱9·25. For an elementary p its two sides are the same proposition (✱9·04). For every p,
     under the alternative convention it is proved from the primitive propositions
-    (`distrib_convention`), and with the prenex Switch (`distrib_switch`). As printed and in ✱9+, for
+    (`distrib_convention`), and with the prenex Switch (`distrib_switch`). As printed and in L, for
     a p with apparent variables the two sides can be the same proposition (p = (∃u) . χu, φ elementary)
     or not (`distrib_sides_ne`), and the order that the definitions give the quantifiers does not
     always let ✱9·1 and ✱9·13 prove it directly: with p = (u) . χu and φ elementary it is
@@ -120,7 +121,7 @@ theorem Rep.syl (hR : Rep S R) {a b c : PF V} (h1 : Thm9 S R (R.imp a b))
   Thm9.mp h1 (Thm9.mp h2 (hR.lift (t2_05 (.var "p") (.var "q") (.var "r")) (psub a b c)))
 
 /-- Given `Rep`, ✱9·22 as a rule for every pair of functions: from ⊢ φx ⊃ ψx for every x infer
-    ⊢ (∃x) . φx . ⊃ . (∃x) . ψx. As printed and in ✱9+ it is direct (`exImp_printed`, `exImp_plus`);
+    ⊢ (∃x) . φx . ⊃ . (∃x) . ψx. As printed and in L it is direct (`exImp_printed`, `exImp_plus`);
     under the alternative convention the conclusion is (z) . φz ⊃ (∃x) . ψx, given by the syllogism
     with ✱9·1. -/
 theorem Rep.exImp (hR : Rep S R) {τ : Ty} {φ ψ : V τ → PF V}
@@ -157,7 +158,7 @@ theorem Rep.exIn (hR : Rep S R) (hV : ∀ τ, Nonempty (V τ)) {b : PF V} {τ : 
 /-- Given `Rep` and a variable of every type: from ⊢ φx ∨ d for every x infer ⊢ (x) . φx . ∨ . d.
     Under the alternative convention the conclusion is (x) . φx ∨ d (✱9·03 for every d). As printed it
     is that by ✱9·03 if d is elementary or begins with (y), and (x) : (∃w) . φx ∨ ρw by ✱9·07 if d is
-    (∃w) . ρw (`Rep.exIn`). In ✱9+ it is the same, except that for d = (y) . ψy ✱9·yy makes it
+    (∃w) . ρw (`Rep.exIn`). In L it is the same, except that for d = (y) . ψy ✱9·yy makes it
     (x) : (y) . φx ∨ ψy, given by ✱9·2 and ✱1·6. -/
 theorem Rep.allOrL (hR : Rep S R) (hV : ∀ τ, Nonempty (V τ)) {τ : Ty} {φ : V τ → PF V}
     {d : PF V} (h : ∀ x, Thm9 S R (R.or (φ x) d)) : Thm9 S R (R.or (.all φ) d) := by

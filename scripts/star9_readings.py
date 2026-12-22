@@ -2,20 +2,20 @@
 """Write docs/STAR9_READINGS.md: ✱9 under its four readings (docs/REPAIRS.md).
 
 A, the definitions ✱9·01–✱9·08 as printed; C, the same definitions with Russell's ✱8·13 (second
-edition, 1925) carried over to ✱9, the working reading and the default; L, Landini's ✱9+ (2000): the
+edition, 1925) carried over to ✱9, the working reading and the default; L, our formalization of Landini's ✱9+ (2000): the
 definitions as printed with ✱9·yy, ✱9·zz and the rule Switch, a published variant kept as a
 cross-check; B, an alternative convention of our own, kept as a cross-check. The results come from four
 sources:
 
 - Checks/Star9Readings.lean (run with `lake env lean`), which reads from the statements of the Lean
   theorems under which readings each ✱9 proposition is derived, prints the combinations of p. 142 that
-  each reading leaves open (PM/Found9/Simul.lean, and with drinkers PM/Found9/SimulDrinker.lean),
+  each reading's search leaves (PM/Found9/Simul.lean, and with drinkers PM/Found9/SimulDrinker.lean),
   measures where C's proofs use ✱8·13 and L's use Switch, and counts the drinkers in the proofs with
   drinkers;
 - PM/Found9/Star9.lean, whose lines that cite a definition ("[(4).(✱9·06)]", in PM's Dem. lines or in
   our reconstruction of a hint) are listed with how Lean checks them: `by_defs` in a proof for every
   reading checks the definitional part of the step (after any inference or citation on the same line)
-  under the definitions as printed (A and C), those of ✱9+ (L) and of B; a plain step in a proof
+  under the definitions as printed (A and C), those of L and of B; a plain step in a proof
   stated for one reading is checked under that reading only;
 - data/star9f_ledger.json, for what PM prints to follow (`pm_text`: a Dem., a hint or nothing) and for
   the propositions a proof uses that PM does not cite (`extra_used`, with the readings in which it is
@@ -53,9 +53,9 @@ READINGS = ["A", "C", "L", "B"]
 # `extra_by_reading` checks that it still does.
 EXTRA_READINGS = {"*9.3": ("B",)}
 EXTRA_REASON = {"*9.3": ("Under the alternative convention B", "Id (*2.08)",
-                         "as printed (A and C) and in *9+ (L) it does not")}
+                         "as printed (A and C) and in L it does not")}
 NAMES = {"A": "A, as printed", "C": "C, as printed + ✱8·13 (working, default)",
-         "L": "L, Landini's ✱9+ (published variant, cross-check)",
+         "L": "L, our formalization of Landini's ✱9+ (published variant, cross-check)",
          "B": "B, alternative convention (cross-check)"}
 STMT = {"A": "Reading.printed", "C": "Reading.russell", "L": "Reading.withSwitch",
         "B": "Reading.convention"}
@@ -323,7 +323,7 @@ def render():
     w("up to date and pins its numbers. The readings and the repairs behind them:")
     w("[REPAIRS.md](REPAIRS.md); the foundation: [STAR9_FOUNDATION.md](STAR9_FOUNDATION.md). Every result")
     w("here is **[MEAS]**. The `Simul.lean` coverage figures are those of release 2.5.0, unchanged in")
-    w("release 5.1.0. The drinker counts and rule-occurrence measurements are for release 5.1.0.")
+    w("release 6.0.0. The drinker counts and rule-occurrence measurements are for release 6.0.0.")
     w("")
     w("- **A, as printed**: ✱9·01–✱9·08, with the left quantifier first when both are of the same kind, a")
     w("  case ✱9 leaves undefined (`PF.orPrinted`, `Reading.printed`; R2 in REPAIRS.md). No exchange rule")
@@ -333,9 +333,9 @@ def render():
     w("  `Thm9.exch`; R1, R2 in REPAIRS.md). Russell printed ✱8·13 for the second edition's ✱8, which")
     w("  replaces ✱9. The idea of carrying it over to ✱9 is Landini's (STAR9_FOUNDATION.md §10); the form")
     w("  of the carry-over is ours (R1).")
-    w("- **L, Landini's ✱9+ (published variant, cross-check)**: Landini's repair of ✱9 (2000, p. 64):")
-    w("  ✱9·01–✱9·08 as printed, ✱9·yy and ✱9·zz for two quantifiers of the same kind (`PF.orPlus`), and")
-    w("  the rule Switch (`Reading.withSwitch`; R3). Kept as a checked variant, credited; not the default.")
+    w("- **L, our formalization of Landini's ✱9+ (published variant, cross-check)**, his repair of ✱9 (2000,")
+    w("  p. 64): ✱9·01–✱9·08 as printed, ✱9·yy and ✱9·zz for two quantifiers of the same kind (`PF.orPlus`),")
+    w("  and the rule Switch (`Reading.withSwitch`; R3). Kept as a checked variant, credited; not the default.")
     w("- **B, alternative convention (cross-check)**: a precedence convention of our own read off PM's")
     w("  proofs (`PF.or`, `Reading.convention`; R4). It is not the default and not precedent. It is kept")
     w("  because a second, independent way of reading the text also makes PM's proof of ✱9·31 go through,")
@@ -421,7 +421,7 @@ def render():
         return "; ".join(parts) if parts else "none"
     w("| not covered by the search (forms of p, q, r) | " + cells_of(uncovered) + " |")
     # with drinkers (PM/Found9/SimulDrinker.lean): A's and C's from the definitions as printed with any
-    # rule (`PrintedDrinker`), L's from ✱9+'s (`WithSwitchDrinker`); B's not attempted
+    # rule (`PrintedDrinker`), L's from its own (`WithSwitchDrinker`); B's not attempted
     drink = {"A": "AD", "C": "AD", "L": "LD"}
     for r, k in drink.items():
         assert all(not v for v in simul[k].values()), (r, simul[k])
@@ -458,8 +458,8 @@ def render():
     w("| ✱1·2–✱1·6 for every ✱9 proposition (`Rep`, p. 142) | " + cells_of(
         lambda r: "given a variable of every type (`rep_all`)"
         + {"C": ", without ✱8·13", "L": ", with Switch"}.get(r, "")) + " |")
-    w("| `star9_iff_star10` (✱9's method agrees with ✱10's) | " + cells_of(
-        lambda r: "given a variable of every type (`star9_iff_star10_all`)") + " |")
+    w("| ✱9's method agrees with ✱10's (`star9_iff_star10_all`) | " + cells_of(
+        lambda r: "given a variable of every type") + " |")
     w(f"| \"by definitions\" steps of the proofs ({len(steps)} lines citing a definition) whose definitional part is not a rewrite under the reading's definitions | " + cells_of(
         lambda r: str(sum(r not in s[3] for s in disagree))) + " |")
 
@@ -504,8 +504,9 @@ def render():
     w("  elementary step, an instance of a tautology, is obtained from the completeness of ✱1 (`complete`),")
     w("  not by following PM's proofs in ✱2–✱5.")
     w("- C has A's definitions, so every proposition of C is the proposition A makes of the same")
-    w("  expression; it adds one rule. L's definitions differ from A's where two quantifiers of the same")
-    w("  kind meet and the left side has a further quantifier (R2, R3).")
+    w("  expression; it adds one rule. When two quantifiers of the same kind meet, A and C take out the left")
+    w("  one and compare what is left again; L takes out both, the left one first. The result can differ")
+    w("  only where the left side then has a further quantifier, and it need not (R2, R3).")
     for n in ("PM.F9.exchStep_q10", "PM.F9.switchStep_q10", "PM.F9.switch_wide_unsound",
               "PM.F9.switch_russell", "PM.F9.exch_plus", "PM.F9.Thm9.russell_toPrenex",
               "PM.F9.exch_not_general"):
@@ -564,7 +565,7 @@ def render():
     w("  (∃c) g (c′) . χc ⊃ χc′, for every elementary function χ and every list g of quantifiers that")
     w("  bind no variable between its two, is a theorem under the definitions as printed with any rule")
     w("  (`drinker9_printed`, from ✱9·1 for a function constant at a proposition with apparent variables,")
-    w("  without ✱8·13) and in ✱9+ (`drinker9_plus`, with Switch), given a variable of every type. ✱9·12")
+    w("  without ✱8·13) and in L (`drinker9_plus`, with Switch), given a variable of every type. ✱9·12")
     w("  with a drinker as the premiss gives an existential quantifier a value chosen before a later")
     w("  universal quantifier of the same type, of which χ implies χ of the later variable. So every")
     w("  combination of p. 142 for one apparent variable per letter is proved under A, in C without ✱8·13")
@@ -801,8 +802,8 @@ def render_rules(w, uses, decls, combos, rule_free):
     w(f"{'–'.join(str(s) for s in (n_l[0], n_l[-1]))} steps each, the proofs with drinkers use it through the drinker (`drinker9_plus`),")
     w("and so does our proof of ✱1·2–✱1·6 for every ✱9 proposition, given a variable of every type")
     w("(`rep_all`, through `univRule_plus`), which in C uses no step of ✱8·13. \"Needed\" and \"uses\" mean: our")
-    w("proofs use it; whether ✱9+'s rules derive ✱10·1 for every function, these combinations and ✱1·2–✱1·6")
-    w("for every ✱9 proposition without Switch, by a longer route, is open.")
+    w("proofs use it. Whether L without Switch, by a longer route, derives ✱10·1 for every function, these")
+    w("combinations and, given a variable of every type, ✱1·2–✱1·6 for every ✱9 proposition is open.")
     w("")
 
 

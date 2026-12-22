@@ -7,7 +7,8 @@ import PM.Models.Finite
   - `star9_iff_star10`: for every ✱10 formula q, `QThm S q ↔ Thm9 S R (q.toF9 R.defs)`, in every system
     `S` (every combination of comprehension and reducibility, every style) and under every reading R,
     given that every type has a variable (`hV`) and that ✱1·2–✱1·6 hold for every ✱9 proposition under
-    R (`Rep S R`, PM's claim on p. 142).
+    R (`Rep S R`, PM's claim on p. 142). `Rep S R` is proved given `hV` (`rep_all`, PM/Found9/RepAll.lean), so
+    `hV` alone is enough (`star9_iff_star10_all`).
     The direction from ✱9 to ✱10 needs only `hV` (`thm9_toQ`, PM/Found9/ToStar10.lean).
   - `thm9_sound`, `consistent9`: ✱9's method, under every reading, ✱8·13, Switch and the prenex Switch
     included, is sound in every structure with abstraction (`QModel`) that has an individual, and at
@@ -86,10 +87,10 @@ theorem exch_not_general (S : Sys eqModel.den) :
         (.ex fun y => .all fun x => .el (.atom "R" [x, y]))) :=
   fun h => by have := thm9_sound eqModel ⟨true⟩ h; cases this
 
-/-- **Switch is not a general exchange of quantifiers.** In ✱9+ (reading L), ✱9's method does not
-    assert (x) : (∃y) . R(x, y) : ⊃ : (∃y) : (x) . R(x, y): it is false where R is identity and there
-    are two individuals, and with Switch the method is sound (`thm9_sound`). Here (∃y) stands in the
-    scope of (x), and no connective of R(x, y) has x on one side and y on the other. -/
+/-- **Switch is not a general exchange of quantifiers.** In L, our formalization of Landini's ✱9+, ✱9's method
+    does not assert (x) : (∃y) . R(x, y) : ⊃ : (∃y) : (x) . R(x, y): it is false where R is identity and there
+    are two individuals, and with Switch the method is sound (`thm9_sound`). Here (∃y) stands in the scope of
+    (x), and no connective of R(x, y) has x on one side and y on the other. -/
 theorem switch_not_general (S : Sys eqModel.den) :
     ¬ Thm9 S Reading.withSwitch
       (Reading.withSwitch.imp (.all fun x => .ex fun y => .el (.atom "R" [x, y]))

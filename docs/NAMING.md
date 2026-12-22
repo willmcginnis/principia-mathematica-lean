@@ -238,7 +238,7 @@ rejects a signature that is not a type, or a declaration that does not state PM'
 |---|---|---|---|
 | A | `printed` | ✱9's definitions as printed (1910) | says what it is: the text with no repair |
 | C | `russell` | the definitions as printed with Russell's ✱8·13 (1925); the working reading | names whose rule it is, as `landini` does: Russell printed ✱8·13 for the second edition's ✱8; the idea of carrying it over to ✱9 is Landini's (docs/STAR9_FOUNDATION.md §10), the form of the carry-over is ours (docs/REPAIRS.md, R1) |
-| L | `landini` | Landini's ✱9+ (2000), a published variant kept as a cross-check | names whose repair it is; the Lean name `withSwitch` names only the mechanism |
+| L | `landini` | our formalization of Landini's ✱9+ (2000), a published variant kept as a cross-check | names whose repair it is; the Lean name `withSwitch` names only the mechanism |
 | B | `convention` | an alternative convention of this project's, a cross-check | the repository's own word (`Reading.convention`); says it is neither PM's text nor a published repair |
 | P | `prenex` | the definitions as printed with this project's prenex Switch (R5) | names the mechanism; it is our construction, with no author to name |
 

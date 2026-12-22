@@ -10,17 +10,17 @@ import PM.Replay2
   - The rules that ✱9's definitions make immediate: ∃-introduction (✱9·1 with ✱9·12), and
     ∃-elimination into an elementary p, which is the remark of p. 138 that "(∃x) . φx . ⊃ . p means
     (x) . φx ⊃ p" (into any proposition under the alternative convention, `exE_convention`).
-  - `ai`: if Y is X with some of its leading universal quantifiers turned into real variables, then
-    ⊢ X ⊃ Y, under the definitions as printed (A, and C without using ✱8·13) and the alternative
-    convention. This holds for every proposition X, with or without apparent variables, and gives
-    ✱9·2 (= ✱10·1) and ✱2·08 (Id) for every proposition. Its proof uses ✱9·1 for a function φ that
-    may contain apparent variables (see PM/Found9/System.lean). In ✱9+ (reading L): Id for every
-    proposition from the primitive propositions alone (`idt_plus`), and ✱9·2 for every function with
-    Switch (`inst_plus`), which takes the step where ✱9·zz puts an existential quantifier of the
-    consequent before the universal one of the antecedent whose variable it needs.
+  - `ai`: if Y is X with some of its leading universal quantifiers turned into real variables, then ⊢
+    X ⊃ Y, under the definitions as printed (A, and C without using ✱8·13) and the alternative
+    convention. This holds for every proposition X, with or without apparent variables, and gives ✱9·2
+    (= ✱10·1) and ✱2·08 (Id) for every proposition. Its proof uses ✱9·1 for a function φ that may
+    contain apparent variables (see PM/Found9/System.lean). In L, our formalization of Landini's ✱9+:
+    Id for every proposition from the primitive propositions alone (`idt_plus`), and ✱9·2 for every
+    function with Switch (`inst_plus`), which takes the step where ✱9·zz puts an existential
+    quantifier of the consequent before the universal one of the antecedent whose variable it needs.
   - The converse of ✱9·13 (`allE`: from ⊢ (x) . φx infer ⊢ φy).
   - ✱9·21 as a rule, for every pair of functions (`allImp`), under every reading; ✱9·22 as a rule
-    (`exImp_printed`, `exImp_plus`) under the definitions as printed and in ✱9+, by which
+    (`exImp_printed`, `exImp_plus`) under the definitions as printed and in L, by which
     (∃x) . φx . ⊃ . (∃x) . ψx is (x) : (∃y) . φx ⊃ ψy (✱9·07).
   - ✱9·25 (= ✱10·12) for an elementary p, under every reading: "a mere example of q ⊃ q" (p. 146), the
     two sides being the same proposition by ✱9·04. For every p: under every reading,
@@ -151,16 +151,16 @@ theorem ai_convention (sw : Rule) :
     | refl => exact Thm9.gen fun x => Thm9.ex1 φ x
 
 /-- ⊢ X ⊃ Y whenever Y is X with some leading universal quantifiers turned into real variables, under
-    the definitions as printed and the alternative convention. In ✱9+ see `idt_plus`, `inst_plus`. -/
+    the definitions as printed and the alternative convention. In L see `idt_plus`, `inst_plus`. -/
 theorem ai (hR : R.defs ≠ .plus) (X Y : PF V) (h : AllInst X Y) : Thm9 S R (R.imp X Y) := by
   rcases R with ⟨_ | _ | _, sw⟩
   · exact ai_printed sw X Y h
   · exact ai_convention sw X Y h
   · exact absurd rfl hR
 
-/-! ## Id and ✱9·2 for every proposition in ✱9+ -/
+/-! ## Id and ✱9·2 for every proposition in L -/
 
-/-- ✱2·08 (Id) for every proposition in ✱9+, from the primitive propositions alone: X ⊃ X takes each
+/-- ✱2·08 (Id) for every proposition in L, from the primitive propositions alone: X ⊃ X takes each
     quantifier of X out together with its dual from ∼X (✱9·07·08), the universal one first, so ✱9·1
     can choose its variable. -/
 theorem idt_plus (pr : Rule) : ∀ X : PF V, Thm9 S ⟨.plus, pr⟩ (PF.orPlus (PF.neg X) X)
@@ -168,21 +168,21 @@ theorem idt_plus (pr : Rule) : ∀ X : PF V, Thm9 S ⟨.plus, pr⟩ (PF.orPlus (
   | .all φ => Thm9.gen fun x => exI x (idt_plus pr (φ x))
   | .ex φ => Thm9.gen fun x => exI x (idt_plus pr (φ x))
 
-/-- ✱9·22 as a rule, for every pair of functions, in ✱9+: by ✱9·02 and ✱9·07,
+/-- ✱9·22 as a rule, for every pair of functions, in L: by ✱9·02 and ✱9·07,
     (∃x) . φx . ⊃ . (∃x) . ψx is (x) : (∃y) . φx ⊃ ψy. -/
 theorem exImp_plus {pr : Rule} {τ : Ty} {φ ψ : V τ → PF V}
     (h : ∀ x, Thm9 S ⟨.plus, pr⟩ (Reading.imp ⟨.plus, pr⟩ (φ x) (ψ x))) :
     Thm9 S ⟨.plus, pr⟩ (Reading.imp ⟨.plus, pr⟩ (.ex φ) (.ex ψ)) :=
   Thm9.gen fun z => exI z (h z)
 
-/-- In ✱9+, ⊢ (∃x) . φx gives ⊢ (∃x) . ψx when φx and ψx are, for each x, the same proposition. -/
+/-- In L, ⊢ (∃x) . φx gives ⊢ (∃x) . ψx when φx and ψx are, for each x, the same proposition. -/
 theorem exCongr_plus {pr : Rule} {τ : Ty} {φ ψ : V τ → PF V} (e : ∀ x, φ x = ψ x)
     (h : Thm9 S ⟨.plus, pr⟩ (.ex φ)) : Thm9 S ⟨.plus, pr⟩ (.ex ψ) :=
   Thm9.mp h (exImp_plus fun x =>
     Eq.subst (motive := fun Z => Thm9 S ⟨.plus, pr⟩ (PF.orPlus (PF.neg (φ x)) Z)) (e x)
       (idt_plus pr (φ x)))
 
-/-- What is left of (d) . Nd . ∨ . Y in ✱9+ after its first quantifier (d): ✱9·03, ✱9·yy or ✱9·07
+/-- What is left of (d) . Nd . ∨ . Y in L after its first quantifier (d): ✱9·03, ✱9·yy or ✱9·07
     take out (d) and, with it, the first quantifier of Y (`orPlus_all`). -/
 def tailPlus (N : PF V) : PF V → PF V
   | .el b  => PF.orPlus N (.el b)
@@ -200,7 +200,7 @@ theorem merge_tailPlus (N : PF V) : ∀ Y : PF V, Merge N Y (tailPlus N Y)
   | .all ψ => .allR fun e => merge_orPlus N (ψ e)
   | .ex ψ => .exR fun e => merge_orPlus N (ψ e)
 
-/-- In ✱9+, with Switch: ⊢ (∃c) : (∃d) . χd . ⊃ . χc, given ⊢ (what is left of) χd ⊃ χd for each d.
+/-- In L, with Switch: ⊢ (∃c) : (∃d) . χd . ⊃ . χc, given ⊢ (what is left of) χd ⊃ χd for each d.
     By ✱9·13 and ✱9·1, ⊢ (d) : (∃c) . χd ⊃ χc, with c the d; ∼χd and χc are joined by the ∨ of the
     definitions, so Switch gives (∃c) : (d), which is the proposition by ✱9·03, ✱9·yy or ✱9·07. -/
 theorem exDrinker_plus {pr : Rule} {τ : Ty} (χ : V τ → PF V)
@@ -229,7 +229,7 @@ theorem inst_plus_aux (pr : Rule) : ∀ Y : PF V,
         show Thm9 S _ (.ex fun g => PF.orPlus (PF.neg (ψ e)) (ρ g)); rw [h]
         exact exDrinker_plus ρ fun d => (inst_plus_aux pr (ρ d)).1)⟩
 
-/-- ✱9·2 `⊢ : (x) . φx . ⊃ . φy` for every function φ in ✱9+, with Switch: where ✱9·zz puts an
+/-- ✱9·2 `⊢ : (x) . φx . ⊃ . φy` for every function φ in L, with Switch: where ✱9·zz puts an
     existential quantifier of φy before the universal one of ∼(x) . φx whose variable it needs,
     Switch takes the order the proof needs to the one the definitions give (`exDrinker_plus`). -/
 theorem inst_plus (pr : Rule) {τ : Ty} (φ : V τ → PF V) (y : V τ) :
@@ -274,7 +274,7 @@ theorem exI_or_convention {sw : Rule} {τ : Ty} (C : V τ → PF V) (y : V τ) :
   | .all ψ, h => Thm9.gen fun w => exI_or_convention C y (ψ w) (allE_or_convention (C y) ψ w h)
 
 /-- ✱9·21 as a rule, for every pair of functions and every reading: from ⊢ φx ⊃ ψx for every x infer
-    ⊢ (x) . φx . ⊃ . (x) . ψx. As printed and in ✱9+, by ✱9·01 and ✱9·08, the conclusion is
+    ⊢ (x) . φx . ⊃ . (x) . ψx. As printed and in L, by ✱9·01 and ✱9·08, the conclusion is
     (y) : (∃x) . ∼φx ∨ ψy, and ✱9·13 and ✱9·1 give it directly. -/
 theorem allImp {τ : Ty} {φ ψ : V τ → PF V} (h : ∀ x, Thm9 S R (R.imp (φ x) (ψ x))) :
     Thm9 S R (R.imp (.all φ) (.all ψ)) := by
@@ -311,7 +311,7 @@ theorem distrib_sides_ne (d : ∀ τ, V τ) {σ τ ρ : Ty} (χ : V σ → EF V)
   have h' : [true, true, false] = [true, false, true] := congrArg (PF.kinds d) h
   exact absurd h' (by decide)
 
-/-- In ✱9+ (reading L) too, for the same p and φ the two sides of ✱9·25 differ: (x) : (w) : (∃u) and
+/-- In L too, for the same p and φ the two sides of ✱9·25 differ: (x) : (w) : (∃u) and
     (x) : (∃u) : (w), by ✱9·08. -/
 theorem distrib_sides_ne_plus (d : ∀ τ, V τ) {σ τ ρ : Ty} (χ : V σ → EF V) (ψ : V τ → V ρ → EF V) :
     (PF.all fun x => PF.orPlus (.ex fun u => .el (χ u)) (.all fun w => .el (ψ x w))) ≠

@@ -16,15 +16,15 @@ import PM.Found9.Base
 
   Readings (docs/REPAIRS.md, docs/STAR9_READINGS.md). Every proof here except ✱9·31's is stated for
   every reading `R`, and takes each definitional step by `by_defs`, which checks it under the
-  definitions as printed (A, and C, which has the same), those of ✱9+ (L) and the alternative
-  convention (B). So ✱9·2–✱9·521 except ✱9·31 are derived along PM's Dem. lines or our reconstructions
-  of its hints under all four, and ✱10·01 (elementary φ), ✱10·1, ✱10·11, ✱10·12 (elementary p) by ✱9's method. ✱9·31: lines
-  (1)–(3) and the last step for every reading (`f9_31_dem`, `f9_31_last`); the step (3)–(4) is not a
-  definitional rewrite under the definitions as printed (`f9_31_step`) or those of ✱9+
-  (`f9_31_step_plus`); in C it is taken by ✱8·13 (`f9_31_russell`), in L by Switch (`f9_31_switch`);
-  under B it is a definitional rewrite (`f9_31`). Landini (2000, §4, pp. 63–64) found this flaw:
-  "Unique among all the demonstrations of ✱9, this one misapplies the definition ✱9.03"
-  (docs/STAR9_FOUNDATION.md relates his line numbers to these).
+  definitions as printed (A, and C, which has the same), those of L (our formalization of Landini's
+  ✱9+) and the alternative convention (B). So ✱9·2–✱9·521 except ✱9·31 are derived along PM's Dem.
+  lines or our reconstructions of its hints under all four, and ✱10·01 (elementary φ), ✱10·1, ✱10·11,
+  ✱10·12 (elementary p) by ✱9's method. ✱9·31: lines (1)–(3) and the last step for every reading
+  (`f9_31_dem`, `f9_31_last`); the step (3)–(4) is not a definitional rewrite under the definitions as
+  printed (`f9_31_step`) or those of L (`f9_31_step_plus`); in C it is taken by ✱8·13
+  (`f9_31_russell`), in L by Switch (`f9_31_switch`); under B it is a definitional rewrite (`f9_31`).
+  Landini (2000, §4, pp. 63–64) found this flaw: "Unique among all the demonstrations of ✱9, this one
+  misapplies the definition ✱9.03" (docs/STAR9_FOUNDATION.md relates his line numbers to these).
 
   "✱1·11 is used ... in almost all steps except such as are mere applications of
   definitions. Hence it will not be further referred to" (p. 139): it is `Thm9.mp`. Where PM writes
@@ -185,7 +185,7 @@ theorem f9_31_russell (φ : V τ → EF V) :
         (fun z => .el (φ z)) fun _ _ => .el _ _)) h3                             -- (3).✱8·13 (4)
   f9_31_last φ h4
 
-/-- ✱9·31 in ✱9+ (reading L, Landini's repair, a cross-check), along PM's Dem., with the step (3)–(4)
+/-- ✱9·31 in L (our formalization of Landini's repair, a cross-check), along PM's Dem., with the step (3)–(4)
     taken by Switch. Line (3) is (x) : (y) : (∃z) . ∼(φx ∨ φy) ∨ φz; by ✱9·zz, ✱9·02 and ✱9·07, line
     (4) is (x) : (∃z) : (y), the same two propositions as in C. In ∼(φx ∨ φy) ∨ φz the ∨ has y on one
     side and z on the other, so Switch takes (y) : (∃z) to (∃z) : (y) inside (x). This is Landini's
@@ -227,7 +227,7 @@ theorem f9_31_step (d : ∀ τ, V τ) (φ : V τ → EF V) :
   have h' : [true, true, false] = [true, false, true] := congrArg (PF.kinds d) h
   exact absurd h' (by decide)
 
-/-- In ✱9+ too (reading L), PM's step from line (3) to line (4) of ✱9·31 is not a definitional
+/-- In L too, PM's step from line (3) to line (4) of ✱9·31 is not a definitional
     rewrite: line (4) is (x) : (∃z) : (y), line (3) is (x) : (y) : (∃z), as printed. -/
 theorem f9_31_step_plus (d : ∀ τ, V τ) (φ : V τ → EF V) :
     (PF.all fun x => Reading.withSwitch.imp (.ex fun y => .el (.or (φ x) (φ y))) (Ex φ)) ≠
@@ -494,7 +494,7 @@ theorem f10_12 (p : EF V) (φ : V τ → PF V) :
 /-- The line of the proof of ✱10·01 before its last: a matrix M(x, y, x′, y′) under ✱9·1 and ✱9·13 for
     the four apparent variables of `(∃x) . φx . ≡ . ∼(x) . ∼φx`, in the order the definitions put them:
     (x) : (∃y) : (x′) : (∃y′) as printed and under the alternative convention, (x) : (x′) : (∃y) : (∃y′)
-    in ✱9+, whose ✱9·zz and ✱9·yy take the two sides' quantifiers out in pairs. -/
+    in L, whose ✱9·zz and ✱9·yy take the two sides' quantifiers out in pairs. -/
 def f10_01_pre : Defs → (V τ → V τ → V τ → V τ → EF V) → PF V
   | .printed, M => .all fun x => .ex fun y => .all fun x' => .ex fun y' => .el (M x y x' y')
   | .convention, M => .all fun x => .ex fun y => .all fun x' => .ex fun y' => .el (M x y x' y')

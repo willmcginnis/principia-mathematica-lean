@@ -26,11 +26,11 @@ import PM.Found9.Syntax
   variable, so it needs no separate rule.
 
   Readings. `Thm9 S R` is ✱9's method under the reading `R` (PM/Found9/Syntax.lean): `R.imp`, `R.or`,
-  `R.iff` are ✱1·01, ∨ and ✱4·01 under its definitions: as printed (A, and C, the default), ✱9+ (L) or
-  the alternative convention (B). A proof stated for every `R` holds under each; where a line is
-  justified by definitions alone (in PM's Dem. or in our reconstruction of a hint), such a proof takes
-  the step by `by_defs`, which checks it under the definitions as printed (A and C), of ✱9+ (L) and
-  of B.
+  `R.iff` are ✱1·01, ∨ and ✱4·01 under its definitions: as printed (A, and C, the default), those of
+  L, our formalization of Landini's ✱9+, or the alternative convention (B). A proof stated for every
+  `R` holds under each; where a line is justified by definitions alone (in PM's Dem. or in our
+  reconstruction of a hint), such a proof takes the step by `by_defs`, which checks it under the
+  definitions as printed (A and C), of L and of B.
 
   The rule of reading C, admitted when `R.rule = .exch`:
   - ✱8·13 carried over (`exch`; docs/REPAIRS.md, R1): Russell's rule of the second edition (1925,
@@ -40,7 +40,7 @@ import PM.Found9.Syntax
     ✱9's definitions put in front (`ExchStep`, A as `Sep` asks). Russell printed it for ✱8, which
     replaces ✱9. The idea of carrying it over to ✱9 is Landini's (docs/STAR9_FOUNDATION.md §10); the
     form here is ours (R1). It takes the step of ✱9·31 that PM cites as definitional.
-  The rule of ✱9+ (reading L), admitted exactly when the definitions are ✱9+'s (`R.defs = .plus`):
+  The rule of reading L, admitted exactly when the definitions are L's (`R.defs = .plus`):
   - Switch (`switch`; Landini 2000, p. 64; docs/REPAIRS.md, R3): "From B[(x)(∃y)Axy] infer
     B[(∃y)(x)Axy]", A as `Sep` asks (`SwitchStep`). It is Landini's repair of ✱9, and takes the same
     step of ✱9·31. Each of the two rules is derivable in the other's system (PM/Found9/Exch.lean).
@@ -61,7 +61,7 @@ namespace PM.F9
 open PF
 
 /-- Asserted propositions of ✱9's method in the system `S`, under the reading `R` (its definitions of
-    ∨, with which ✱9+ brings Switch, and the rule it adds: ✱8·13 carried over, or the prenex Switch). -/
+    ∨, with which L brings Switch, and the rule it adds: ✱8·13 carried over, or the prenex Switch). -/
 inductive Thm9 {V : Ty → Type} (S : Sys V) (R : Reading) : PF V → Prop where
   | mp      {p q : PF V} : Thm9 S R p → Thm9 S R (R.imp p q) → Thm9 S R q                 -- ✱9·12, ✱1·1
   | taut    (p : EF V)     : Thm9 S R (.el (EF.imp (.or p p) p))                         -- ✱1·2
@@ -95,7 +95,7 @@ inductive Thm9 {V : Ty → Type} (S : Sys V) (R : Reading) : PF V → Prop where
       PM/Found9/Equiv.lean). -/
   | exch    (_ : R.rule = .exch) {k₁ k₂ : Bool} {X Y : PF V} :
       ExchStep k₁ k₂ X Y → Thm9 S R X → Thm9 S R Y
-  /-- Switch, the rule of ✱9+ (reading L; Landini 2000, p. 64; docs/REPAIRS.md, R3), when
+  /-- Switch, the rule of reading L (from Landini 2000, p. 64; docs/REPAIRS.md, R3), when
       `R.defs = .plus`: "From B[(x)(∃y)Axy] infer B[(∃y)(x)Axy]", where A has a connective with every
       free x on one side and every free y on the other (`Sep`, `SwitchStep`). It goes one way only; it
       gives no (x) : (∃y) . R(x, y) : ⊃ : (∃y) : (x) . R(x, y) (`switch_not_general`,

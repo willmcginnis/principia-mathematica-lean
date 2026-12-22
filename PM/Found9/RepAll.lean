@@ -23,16 +23,16 @@ import PM.Found9.Orders
     values say which branch of the first is followed, hold back the second (`delay`); `run_printed`.
   - **B's convention**: when the second copy begins with a dummy (∃u), every quantifier of the first comes
     out before it; `run_convention`.
-  - **✱9+** (L): the definitions keep the two copies level; each universal quantifier of the first is moved
-    with Switch from the front to its place, past quantifiers of the second (`hoist_step`), and each
-    existential one takes its value at the front, by ✱9·1 (`hoist_ex`); `run_plus`.
+  - **L**, our formalization of Landini's ✱9+: the definitions keep the two copies level; each universal
+    quantifier of the first is moved with Switch from the front to its place, past quantifiers of the second
+    (`hoist_step`), and each existential one takes its value at the front, by ✱9·1 (`hoist_ex`); `run_plus`.
 
   **Dummy quantifiers.** The proofs use quantifiers that bind nothing, and ✱9·11 for a function that is
   constant in its argument: from ⊢ W ∨ W it gives ⊢ (∃u) . W, u not in W. In this formalization a function
   φ : V τ → PF V may be constant and a quantifier may bind nothing. PM/Found9/Drinker.lean already takes
   ✱9·1 for a constant function. PM/Found9/NoDummy.lean proves ✱1·2–✱1·6 and ✱1–✱5, without
   comprehension and given a function choosing a variable of every type, for letters that satisfy an
-  occurrence test on values, with every line satisfying it. For it the two rules in ✱9+, and
+  occurrence test on values, with every line satisfying it. For it the two rules in L, and
   `run_convention`, are stated here for any notion D of being asserted that has the properties the proofs
   use.
 
@@ -248,9 +248,9 @@ theorem contractRule_convention (sw : Rule) (hV : ∀ τ, Nonempty (V τ)) :
       H _ (OrderOf.merge (merge_or _ _) (hZ.head hV) hZ)
     exE_convention (K := fun _ : V .ind => Z) (fun _ => idt _) (Thm9.mp h2 (Thm9.ex2 (fun _ => Z) d d))
 
-/-! ## L: ✱9+, with Switch
+/-! ## L, with Switch
 
-  Stated for any D that the primitive propositions of ✱9+ keep (`AssertedPlus`): `Thm9` under ✱9+'s
+  Stated for any D that the primitive propositions of L keep (`AssertedPlus`): `Thm9` under L's
   definitions is one, and PM/Found9/NoDummy.lean has another. -/
 
 /-- g applied to what is left of T under its first n quantifiers, or at its end if it has fewer. -/
@@ -260,7 +260,7 @@ def under : Nat → (PF V → PF V) → PF V → PF V
   | n + 1, g, .all ψ => .all fun y => under n g (ψ y)
   | n + 1, g, .ex ψ => .ex fun y => under n g (ψ y)
 
-/-- n quantifiers of T first, then C ∨ T as ✱9+ writes it: a merge of C and T. -/
+/-- n quantifiers of T first, then C ∨ T as L writes it: a merge of C and T. -/
 theorem under_merge (C : PF V) : ∀ (n : Nat) (T : PF V), Merge C T (under n (PF.orPlus C) T)
   | 0, T => merge_orPlus C T
   | _ + 1, .el b => merge_orPlus C (.el b)
@@ -278,7 +278,7 @@ theorem under_merge_left (T : PF V) : ∀ (n : Nat) (C : PF V),
 -- Lean's `injEq` lemmas would use propext; nothing here needs them.
 set_option genInjectivity false in
 /-- **A step of Switch as data**: what the two parts of A are, and in what order their quantifiers stand in
-    A, is part of it. `right`: A is Lx ∨ Ry with n quantifiers of Ry first and the rest as ✱9+ writes it;
+    A, is part of it. `right`: A is Lx ∨ Ry with n quantifiers of Ry first and the rest as L writes it;
     `left`: A is Ry ∨ Lx with n quantifiers of Ry first; `all` and `ex`: a step on every branch, under a
     further quantifier. `SwitchStep` says only that such an order exists. -/
 inductive SwitchData (V : Ty → Type) : Type where
@@ -310,7 +310,7 @@ theorem SwitchData.step (s : SwitchData V) : SwitchStep s.src s.tgt := by
   | all _ ih => exact .all ih
   | ex _ ih => exact .ex ih
 
-/-- D is kept by the primitive propositions of ✱9+ and by the steps of Switch given as data. -/
+/-- D is kept by the primitive propositions of L and by the steps of Switch given as data. -/
 class AssertedPlus (D : PF V → Prop) : Prop extends Asserted D where
   mp {p q : PF V} : D p → D (PF.orPlus (PF.neg p) q) → D q
   ex1 {τ : Ty} (φ : V τ → PF V) (x : V τ) : D (PF.orPlus (PF.neg (φ x)) (.ex φ))
@@ -318,7 +318,7 @@ class AssertedPlus (D : PF V → Prop) : Prop extends Asserted D where
     D (PF.orPlus (PF.neg (PF.orPlus (φ x) (φ y))) (.ex φ))
   switchD (s : SwitchData V) : D s.src → D s.tgt
 
-/-- The theorems of ✱9 under ✱9+'s definitions, in any system. -/
+/-- The theorems of ✱9 under L's definitions, in any system. -/
 instance {pr : Rule} : AssertedPlus (Thm9 S ⟨.plus, pr⟩) where
   mp := Thm9.mp
   ex1 := Thm9.ex1
@@ -329,7 +329,7 @@ section Plus
 variable {D : PF V → Prop} [AssertedPlus D]
 open Asserted (gen)
 
-/-! ### Id, ✱9·2, ✱9·21 and ✱9·22 in ✱9+, for D
+/-! ### Id, ✱9·2, ✱9·21 and ✱9·22 in L, for D
 
   The proofs of `idt_plus`, `allImp`, `exImp_plus`, `inst_plus` (PM/Found9/Base.lean) and
   `exch_imp_plus_aa` (PM/Found9/Exch.lean). -/
@@ -509,7 +509,7 @@ theorem hoist_ex {τ : Ty} (φ : V τ → PF V) (c : V τ) : ∀ (n : Nat) (T : 
   | n + 1, .all ψ => AssertedPlus.allImp fun y => hoist_ex φ c n (ψ y)
   | n + 1, .ex ψ => exImp fun y => hoist_ex φ c n (ψ y)
 
-/-- **The first copy goes ahead, in ✱9+.** C is an order of a list with (x) . φx in it, T one of Γ, and φc
+/-- **The first copy goes ahead, in L.** C is an order of a list with (x) . φx in it, T one of Γ, and φc
     with Γ is asserted in every order, for every c. Then ⊢ C ∨ T with n quantifiers of T in front (all of
     them, where T has fewer), for every n. By induction on C: the rest of C is asserted with n + 1 quantifiers
     of T in front, for every value of C's first quantifier if it is universal, for one value if it is
@@ -541,7 +541,7 @@ theorem run_plus (hV : ∀ τ, Nonempty (V τ)) {τ : Ty} {φ : V τ → PF V} {
       exact (hV _).elim fun y => mp (run_plus hV H hT (n + 1) (h y)) (hoist_ex Z y n T)
   | .ex Z, _, n, .inr ⟨c, h⟩ => mp (run_plus hV H hT (n + 1) h) (hoist_ex Z c n T)
 
-/-- From ⊢ W ∨ W infer ⊢ W in ✱9+: ✱9·11 for the function constant at (u) . W, u a dummy. -/
+/-- From ⊢ W ∨ W infer ⊢ W in L: ✱9·11 for the function constant at (u) . W, u a dummy. -/
 theorem contract_plus (hV : ∀ τ, Nonempty (V τ)) (W : PF V) (h : D (PF.orPlus W W)) : D W := by
   let T : PF V := .all (τ := .ind) fun _ => W
   have h1 : D (PF.orPlus T T) := gen fun _ => gen fun _ => h
@@ -560,11 +560,11 @@ theorem AssertedPlus.contractRule (hV : ∀ τ, Nonempty (V τ)) : ContractRule 
 
 end Plus
 
-/-- **The rule for (x) in ✱9+**. -/
+/-- **The rule for (x) in L**. -/
 theorem univRule_plus (pr : Rule) (hV : ∀ τ, Nonempty (V τ)) : UnivRule (Thm9 S ⟨.plus, pr⟩) :=
   AssertedPlus.univRule hV
 
-/-- **Contraction in ✱9+**. -/
+/-- **Contraction in L**. -/
 theorem contractRule_plus (pr : Rule) (hV : ∀ τ, Nonempty (V τ)) : ContractRule (Thm9 S ⟨.plus, pr⟩) :=
   AssertedPlus.contractRule hV
 
@@ -572,7 +572,7 @@ theorem contractRule_plus (pr : Rule) (hV : ∀ τ, Nonempty (V τ)) : ContractR
 
 /-- **`Rep` under every reading**: ✱1·2–✱1·6 for every proposition of ✱9, in every system, given a variable
     of every type. As printed the proof uses no rule of the reading, so it holds in A, and in C without
-    ✱8·13; in ✱9+ it uses Switch; under B's convention no rule. -/
+    ✱8·13; in L it uses Switch; under B's convention no rule. -/
 theorem rep_all (R : Reading) (hV : ∀ τ, Nonempty (V τ)) : Rep S R := by
   rcases R with ⟨_ | _ | _, sw⟩
   · exact rep_of_rules hV (univRule_printed sw hV) (contractRule_printed sw hV)

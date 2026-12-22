@@ -23,8 +23,8 @@ import PM.Found9.Star9_31Printed
   printed with ✱8·13) the search `search9r` may also take a step of ✱8·13, backwards: where the
   definitions put (∃y) : (x) and the proof needs (x) first, it proves (x) : (∃y) and ✱8·13 gives the
   rest; and where they put two existential quantifiers in the order the proof does not need, it
-  exchanges them. In ✱9+ (L) the search `search9s` may take a step of Switch backwards, and exchange two
-  existential quantifiers with one step of Switch (`exSwap`).
+  exchanges them. In L, our formalization of Landini's ✱9+, the search `search9s` may take a
+  step of Switch backwards, and exchange two existential quantifiers with one step of Switch (`exSwap`).
 
   The combinations not covered are written as the forms of p, q, r (`a` for (x) . φx, `x` for
   (∃x) . φx, `e` for elementary) and are the lists `open1_2` … `open1_6` of each reading, which the
@@ -47,7 +47,7 @@ import PM.Found9.Star9_31Printed
     ✱8·13 as formalized (its stroke is the ∨ that joins the two parts' matrices, `Sep`) does not break
     it; with drinkers, given a variable of every type, all five are proved without ✱8·13
     (PM/Found9/SimulDrinker.lean).
-  - L, ✱9+ (`WithSwitch`): 63 of 70, 49 of them without Switch (✱1·2 `x` by `f9_31_plus_any`). Not
+  - L (`WithSwitch`): 63 of 70, 49 of them without Switch (✱1·2 `x` by `f9_31_plus_any`). Not
     covered: those of C and ✱1·6
     `xae`, `xax`, which A and C prove and which are other propositions in L (✱9·zz pairs the two sides'
     existential quantifiers).
@@ -112,7 +112,7 @@ theorem switchR {pr : Rule} {τ σ : Ty} {L : V τ → PF V} {R : V σ → PF V}
     Thm9 S ⟨.plus, pr⟩ (.ex fun y => .all fun x => Z x y) :=
   Thm9.switch rfl (.here (.right L R hm)) h
 
-/-- In ✱9+, two existential quantifiers in front may be exchanged, with one step of Switch:
+/-- In L, two existential quantifiers in front may be exchanged, with one step of Switch:
     ⊢ (∃w) : (∃y) . N(y, w) . ⊃ . (∃y) : (∃w) . N(y, w) is, by ✱9·zz and ✱9·07,
     (w) : (∃y′) : (y) : (∃w′) . ∼N(y, w) ∨ N(y′, w′), which Switch gives from
     (w) : (y) : (∃y′) : (∃w′), proved by ✱9·1 with y′ the y and w′ the w. -/
@@ -161,7 +161,7 @@ macro_rules
       | (refine Merge.allR fun _ => ?_; merge9)
       | (refine Merge.exR fun _ => ?_; merge9))
 
-/-- `search9` with, in ✱9+, a step of Switch where the definitions put (∃y) : (x). -/
+/-- `search9` with, in L, a step of Switch where the definitions put (∃y) : (x). -/
 syntax "search9s" : tactic
 macro_rules
   | `(tactic| search9s) => `(tactic| first
@@ -306,7 +306,7 @@ theorem t1_6 (p q r : PF V) (hp : OneVar p) (hq : OneVar q) (hr : OneVar r)
 
 end Russell
 
-/-! ## L: ✱9+, the definitions as printed with ✱9·yy, ✱9·zz and Switch (Landini's repair) -/
+/-! ## L: the definitions as printed with ✱9·yy, ✱9·zz and Switch (our formalization of Landini's ✱9+) -/
 
 namespace WithSwitch
 

@@ -12,7 +12,7 @@ An external review found that ✱9's disjunction did not follow ✱9·07·08 as 
 definitions, the step (3)–(4) of PM's proof of ✱9·31, cited as definitional, is not a definitional
 rewrite. Landini (2000, §4) had published the flaw. The repair (docs/REPAIRS.md) keeps the printed
 reading (A), makes the definitions as printed with Russell's own rule ✱8·13 of the second edition
-carried over to ✱9 (C) the working reading, keeps Landini's ✱9+ (L: ✱9·yy, ✱9·zz and his rule Switch)
+carried over to ✱9 (C) the working reading, keeps our formalization of Landini's ✱9+ (L: ✱9·yy, ✱9·zz and his rule Switch)
 as a published variant and cross-check, and keeps an alternative convention of our own (B) as a
 cross-check. These tests pin the results of each reading, so that a change of a definition or a proof
 that moves them fails until the docs say so.
@@ -48,8 +48,7 @@ PINNED = {
     "✱1·2–✱1·6 for every ✱9 proposition (`Rep`, p. 142)": [
         "given a variable of every type (`rep_all`)", "given a variable of every type (`rep_all`), without ✱8·13",
         "given a variable of every type (`rep_all`), with Switch", "given a variable of every type (`rep_all`)"],
-    "`star9_iff_star10` (✱9's method agrees with ✱10's)":
-        ["given a variable of every type (`star9_iff_star10_all`)"] * 4,
+    "✱9's method agrees with ✱10's (`star9_iff_star10_all`)": ["given a variable of every type"] * 4,
     "numbered ✱9 propositions": ["27 of 28", "28 of 28", "28 of 28", "28 of 28"],
     "not derived along PM's lines": ["✱9·31", "none", "none", "none"],
     "✱9·2–✱9·521 derived without an exchange rule, by any route": ["28 of 28", "28 of 28", "28 of 28",
@@ -70,7 +69,7 @@ PINNED = {
 }
 # The column heads, in this order.
 HEADS = ["A, as printed", "C, as printed + ✱8·13 (working, default)",
-         "L, Landini's ✱9+ (published variant, cross-check)", "B, alternative convention (cross-check)"]
+         "L, our formalization of Landini's ✱9+ (published variant, cross-check)", "B, alternative convention (cross-check)"]
 # The lines citing a definition that are definitional rewrites under one reading only.
 ONE_READING_STEPS = [("f9_31", "[(3).(✱9·03·02)] (4)", "only:B")]
 # What PM prints for the 28 numbered propositions (data/star9f_ledger.json, `pm_text`), and the lines of
@@ -88,7 +87,7 @@ EXTRA_BY_READING = {r: [i for i in EXTRA_USED if i != "*9.3"] for r in ("A", "C"
 # route, without an exchange rule (PM/Found9/Star9_31Printed.lean).
 NOT_UNDER_A = ["*9.31"]
 OTHER_ROUTE_UNDER_A = ["*9.31"]
-FOUND9_LINES = 8079  # PM/Found9/*.lean and PM/Found9.lean, as docs/STAR9_FOUNDATION.md §9 states
+FOUND9_LINES = 8095  # PM/Found9/*.lean and PM/Found9.lean, as docs/STAR9_FOUNDATION.md §9 states
 
 
 def star(i):

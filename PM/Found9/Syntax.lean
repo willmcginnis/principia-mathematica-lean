@@ -34,7 +34,7 @@ import PM.Quant
   repeated for successive types, and thus reach propositions of any type." (p. 136)
 
   Two quantifiers of the same kind. The ✱9 text prints no definition of "(x) . φx . ∨ . (y) . ψy" or
-  "(∃x) . φx . ∨ . (∃y) . ψy", but the Introduction does, for elementary φ and ψ (1910 p. 49; second
+  "(∃x) . φx . ∨ . (∃y) . ψy"; the Introduction defines the first, for elementary φ and ψ (1910 p. 49; second
   edition p. 47; quoted from our transcription of a scan of the 1910 edition): "Similarly we can
   define a disjunction of two universal propositions: "(x) . φx . ∨ . (y) . ψy" will be defined as
   meaning "(x, y) . φx ∨ ψy"". PM's proofs read both cases with the left side's quantifier first:
@@ -61,13 +61,13 @@ import PM.Quant
   - **As printed + ✱8·13** (reading C, `Reading.russell`, the working reading and the default): the
     same definitions (`PF.orPrinted`) and Russell's rule ✱8·13 of the second edition carried over to
     ✱9 (`ExchStep`, PM/Found9/System.lean; docs/REPAIRS.md, R1). It takes the step (3)–(4) of ✱9·31.
-  - **✱9+** (reading L, `PF.orPlus`, `Reading.withSwitch`; Landini's repair (2000), a published
-    variant, cross-check): Landini's repaired system (G. Landini, "Quantification Theory in ✱9 of
-    *Principia Mathematica*", *History and Philosophy of Logic* 21 (2000) 57–77, p. 64): ✱9·01–✱9·08 as
-    printed, with ✱9·03–✱9·06 for a p without apparent variables only, and two definitions for two
-    quantifiers of the same kind, taken out together like ✱9·07·08: "✱9·yy (x)Ax ∨ (y)By = df
-    (x)(y)(Ax ∨ By)" (anticipated by PM, Introduction, 1910 p. 49; second edition p. 47) and
-    "✱9·zz (∃x)Ax ∨ (∃y)By = df (∃x)(∃y)(Ax ∨ By)" (Landini's). L adds Landini's rule Switch
+  - **L, our formalization of Landini's ✱9+** (`PF.orPlus`, `Reading.withSwitch`; a published variant,
+    cross-check). The repaired system it formalizes is his of 2000 (G. Landini, "Quantification Theory
+    in ✱9 of *Principia Mathematica*", *History and Philosophy of Logic* 21 (2000) 57–77, p. 64):
+    ✱9·01–✱9·08 as printed, with ✱9·03–✱9·06 for a p without apparent variables only, and two
+    definitions for two quantifiers of the same kind, taken out together like ✱9·07·08: "✱9·yy (x)Ax ∨
+    (y)By = df (x)(y)(Ax ∨ By)" (anticipated by PM, Introduction, 1910 p. 49; second edition p. 47)
+    and "✱9·zz (∃x)Ax ∨ (∃y)By = df (∃x)(∃y)(Ax ∨ By)" (Landini's). L adds Landini's rule Switch
     (PM/Found9/System.lean); under its definitions too the step (3)–(4) of ✱9·31 is not a definitional
     rewrite, and Switch takes it.
   - **The alternative convention** (reading B, `PF.or`; a cross-check, not the default): to write
@@ -83,7 +83,7 @@ import PM.Quant
   All their definitions agree when one side is elementary or each side has one apparent variable.
 
   A `Reading` (below) is a choice of definitions and of the rule, if any, added to ✱9's primitive
-  propositions: `Reading.printed` (A), `Reading.russell` (C, with ✱8·13), `Reading.withSwitch` (L, ✱9+,
+  propositions: `Reading.printed` (A), `Reading.russell` (C, with ✱8·13), `Reading.withSwitch` (L,
   whose Switch comes with its definitions), `Reading.convention` (B), and `Reading.prenexSwitch` (the
   definitions as printed with the prenex Switch, an earlier repair kept for comparison). The orders that
   the definitions give are equivalent in every structure in which every type has a value (the quantified
@@ -180,14 +180,16 @@ def orPrinted : PF V → PF V → PF V
   | .ex ψ, .ex χ    => .ex fun y => orPrinted (ψ y) (.ex χ)                   -- ✱9·05 repeated (✱9·31)
   | .ex ψ, .all φ   => .all fun x => .ex fun y => orPrinted (ψ y) (φ x)       -- ✱9·08
 
-/-- Disjunction in **✱9+** (reading L; Landini 2000, p. 64): ✱9·03–✱9·06 for a side without apparent
-    variables only (`orEl`, and the clauses with `.el b`), ✱9·07·08 as printed, and for two quantifiers
-    of the same kind ✱9·yy "(x)Ax ∨ (y)By = df (x)(y)(Ax ∨ By)" and ✱9·zz
-    "(∃x)Ax ∨ (∃y)By = df (∃x)(∃y)(Ax ∨ By)". Every clause with two quantified sides takes out the
-    outermost quantifier of each, as ✱9·07·08 do, and leaves Ax ∨ By to the same definitions. It agrees
-    with `orPrinted` except where both sides begin with quantifiers of the same kind and the left one
-    has a further apparent variable: (∃x) : (∃u) . φ(x, u) . ∨ . (∃y) . ψy is (∃x) : (∃y) : (∃u) here,
-    (∃x) : (∃u) : (∃y) in A. -/
+/-- Disjunction in **L**, with the definitions of Landini's ✱9+ (2000, p. 64): ✱9·03–✱9·06 for a side
+    without apparent variables only (`orEl`, and the clauses with `.el b`), ✱9·07·08 as printed, and for
+    two quantifiers of the same kind ✱9·yy "(x)Ax ∨ (y)By = df (x)(y)(Ax ∨ By)" and ✱9·zz "(∃x)Ax ∨
+    (∃y)By = df (∃x)(∃y)(Ax ∨ By)". Every clause with two quantified sides takes out the outermost
+    quantifier of each, as ✱9·07·08 do, and leaves Ax ∨ By to the same definitions. It agrees with
+    `orPrinted` unless, as the quantifiers are taken out, two of the same kind meet and the left side
+    has a further one. There it can differ: (∃x) : (∃u) . φ(x, u) . ∨ . (∃y) . ψy is (∃x) : (∃y) : (∃u)
+    here, (∃x) : (∃u) : (∃y) in A. The two quantifiers that meet need not be the first of the two sides:
+    (x) : (∃z) : (u) . φ(x, z, u) . ∨ . (∃y) : (∃w) . ψ(y, w) is (x) : (∃y) : (∃z) : (∃w) : (u) here,
+    (x) : (∃y) : (∃z) : (u) : (∃w) in A. -/
 def orPlus : PF V → PF V → PF V
   | .el a, q        => orEl a q                                               -- ✱1, ✱9·04, ✱9·06
   | .all φ, .el b   => .all fun x => orPlus (φ x) (.el b)                     -- ✱9·03
@@ -232,14 +234,15 @@ end PF
   - A, `Reading.printed`: ✱9·03–✱9·08 as printed (`PF.orPrinted`), no added rule;
   - C, `Reading.russell`: the same definitions and Russell's ✱8·13 carried over to ✱9 (`Rule.exch`,
     PM/Found9/System.lean); the working reading and the default;
-  - L, `Reading.withSwitch`: ✱9+, the definitions as printed with ✱9·yy and ✱9·zz (`PF.orPlus`) and
-    Landini's rule Switch, which comes with these definitions; a published variant, cross-check;
+  - L, `Reading.withSwitch`, our formalization of Landini's ✱9+: the definitions as printed with ✱9·yy and
+    ✱9·zz (`PF.orPlus`) and Landini's rule Switch, which comes with these definitions; a published variant,
+    cross-check;
   - B, `Reading.convention`: the alternative convention (`PF.or`), a cross-check;
   - `Reading.prenexSwitch`: the definitions as printed with the prenex Switch, an earlier repair kept
     for comparison (R5). -/
 
-/-- Which definitions of ∨: as printed (A and C), ✱9+ (L), or the alternative convention (B).
-    Landini's rule Switch belongs to ✱9+ and is admitted exactly when the definitions are `.plus`. -/
+/-- Which definitions of ∨: as printed (A and C), those of L, or the alternative convention (B).
+    Landini's rule Switch belongs to L and is admitted exactly when the definitions are `.plus`. -/
 inductive Defs where
   | printed
   | convention
@@ -259,7 +262,7 @@ inductive Rule where
   | exch
   | prenex
 
-/-- A reading of ✱9: its definitions of ∨ (with which ✱9+ brings Switch), and the rule it adds. -/
+/-- A reading of ✱9: its definitions of ∨ (with which L brings Switch), and the rule it adds. -/
 structure Reading where
   defs : Defs
   rule : Rule := .basic
@@ -271,8 +274,8 @@ variable {V : Ty → Type}
 @[reducible] def printed : Reading := ⟨.printed, .basic⟩
 /-- Reading C: the definitions as printed with Russell's ✱8·13 carried over; the default. -/
 @[reducible] def russell : Reading := ⟨.printed, .exch⟩
-/-- Reading L: ✱9+, the definitions as printed with ✱9·yy, ✱9·zz and Switch (Landini 2000); a
-    published variant, cross-check. -/
+/-- Reading L, our formalization of Landini's ✱9+ (2000): the definitions as printed with ✱9·yy, ✱9·zz
+    and Switch; a published variant, cross-check. -/
 @[reducible] def withSwitch : Reading := ⟨.plus, .basic⟩
 /-- Reading B: the alternative convention, a cross-check. -/
 @[reducible] def convention : Reading := ⟨.convention, .basic⟩
@@ -374,7 +377,7 @@ theorem merge_or : ∀ X Y : PF V, Merge X Y (PF.or X Y)
   | .all φ, Y => .allL fun x => merge_or (φ x) Y
   | .ex φ, Y => merge_orEx φ (fun x => merge_or (φ x)) Y
 
-/-- ✱9+'s definitions take the quantifiers out in one of the orders: `orPlus` is a merge. -/
+/-- L's definitions take the quantifiers out in one of the orders: `orPlus` is a merge. -/
 theorem merge_orPlus : ∀ X Y : PF V, Merge X Y (PF.orPlus X Y)
   | .el a, Y => merge_orEl a Y
   | .all φ, .el b => .allL fun x => merge_orPlus (φ x) (.el b)

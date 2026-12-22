@@ -1,7 +1,7 @@
 -- ✱9 under its four readings (docs/REPAIRS.md): A, the definitions as printed; C, the definitions as
--- printed with Russell's ✱8·13 carried over to ✱9, the working reading; L, ✱9+ (the definitions as
--- printed with ✱9·yy, ✱9·zz and Landini's rule Switch), a published variant; B, the alternative
--- convention, a cross-check. Run from the repository root with
+-- printed with Russell's ✱8·13 carried over to ✱9, the working reading; L, our formalization of Landini's
+-- ✱9+ (the definitions as printed with ✱9·yy, ✱9·zz and his rule Switch), a published variant; B, the
+-- alternative convention, a cross-check. Run from the repository root with
 -- `lake env lean Checks/Star9Readings.lean`; scripts/star9_readings.py turns the output into
 -- docs/STAR9_READINGS.md, and tests/test_star9_readings.py pins the numbers.
 --
@@ -245,7 +245,7 @@ def elabText (s : String) : TermElabM (Option Expr) := do
   Core.setMessageLog msgs
   return r
 
-/-- The two propositions of a combination, as printed and in ✱9+, are the same. -/
+/-- The two propositions of a combination, as printed and in L, are the same. -/
 def comboSame (k : String) (forms : List Char) : TermElabM Bool := do
   let args := " ".intercalate ((forms.zipIdx).map fun (f, i) => letterStr i f)
   let s := "fun (V : PM.Ty → Type) (τ₁ τ₂ τ₃ : PM.Ty) (φ : V τ₁ → PM.F9.EF V) " ++
@@ -312,7 +312,7 @@ open Star9Readings in
       let (cl, via) ← liftTermElabM (closureOcc rd n)
       parts := parts.push s!"\"{rd}\": \{\"direct\": {(directOf env rd n).size}, \"closure\": {cl.size}, \"via\": {jstr (via.map toString)}}"
     logInfo m!"\{\"kind\": \"decl\", \"name\": \"{n}\", \"exists\": {ok}, \"readings\": {jstr r}, \"uses\": \{{", ".intercalate parts.toList}}}"
-  -- p. 142 for one apparent variable per letter: the combinations each reading leaves open
+  -- p. 142 for one apparent variable per letter: the combinations each reading's search leaves
   let show1 (l : List (List Char)) : String :=
     "[" ++ ", ".intercalate (l.map fun c => s!"\"{String.ofList c}\"") ++ "]"
   for (r, l) in [("A", [PM.F9.Printed.open1_2, PM.F9.Printed.open1_3, PM.F9.Printed.open1_4,

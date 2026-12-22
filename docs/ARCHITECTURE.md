@@ -43,12 +43,12 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   variable.
 - `PM/Found9/` (namespace `PM.F9`): ✱9 by its own method, beside the foundation above and changing none of
   it ([STAR9_FOUNDATION.md](STAR9_FOUNDATION.md)). Elementary formulas `EF` and ✱9 propositions `PF`, with
-  ∼ and ∨ of quantified propositions computed by ✱9·01–✱9·08: as printed (`PF.orPrinted`), in Landini's
-  ✱9+ with ✱9·yy and ✱9·zz (`PF.orPlus`), and by an alternative convention (`PF.or`) (`Syntax.lean`);
+  ∼ and ∨ of quantified propositions computed by ✱9·01–✱9·08: as printed (`PF.orPrinted`), as in
+  Landini's ✱9+ with ✱9·yy and ✱9·zz (`PF.orPlus`), and by an alternative convention (`PF.or`) (`Syntax.lean`);
   ✱9's primitive propositions as the inductive `Thm9 S R`, for every `Sys` and every reading `R`: A, as
   printed; C, as printed + ✱8·13, the printed definitions with Russell's rule ✱8·13 of the second
-  edition carried over, the working reading and the default; L, Landini's ✱9+ with his rule Switch, a
-  published variant and cross-check; B, the alternative convention, a cross-check (`System.lean`,
+  edition carried over, the working reading and the default; L, our formalization of Landini's ✱9+
+  with his rule Switch, a published variant and cross-check; B, the alternative convention, a cross-check (`System.lean`,
   `Switch.lean`, `Exch.lean`; [REPAIRS.md](REPAIRS.md)); ✱9·2–✱9·521 along PM's lines (its Dem. lines
   for 12 of the 28, our reconstructions of its hints for 16), for every reading except ✱9·31, which
   is proved along PM's lines in C (with ✱8·13), in L (with Switch) and under B, and under A, and in C
@@ -193,8 +193,9 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
     chosen unary and binary excess positive, the n-th order form does not give ✱12·1 for a second-order
     function variable of individuals, with or without comprehension, in any of the four styles
     (`not_nth_12_1`), nor, without comprehension, ✱13·101 for a function of individuals (`not_nth_13_101`).
-    If the excess chosen for functions of individuals is positive, ✱12·1 and ✱12·11 without comprehension do
-    not give it (`not_red_nth`). These three are about schemas uniform in the variable family and the function
+    In the other direction, if the excess chosen for functions of individuals is positive, ✱12·1 and ✱12·11
+    without comprehension do not give every function of individuals a formally equivalent one of the chosen
+    order (`not_red_nth`). These three are about schemas uniform in the variable family and the function
     (for ✱13·101, the two individuals too).
   - `Classes.lean`: why "if we assume the existence of classes" (p. 60) is not stated, and the conditional
     part of PM's argument: ✱12·1 from an assumption of that form and predicative representatives of "x belongs

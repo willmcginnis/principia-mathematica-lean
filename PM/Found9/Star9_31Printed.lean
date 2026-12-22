@@ -27,9 +27,9 @@ import PM.Complete
   Every step is a constructor of `Thm9` other than `exch`, `switch` and `prenexSwitch`, or a lemma
   proved from those (`exI`, `elift`); the definitional steps are checked by Lean as the same
   propositions, since ✱9·01–✱9·08 are computed (`PF.orPrinted`). The proof uses no rule of the reading,
-  so it holds for the definitions as printed with any rule (`f9_31_printed_any`): in A
-  (`f9_31_printed`), and in C without ✱8·13. The same sequence of inferences gives the same final
-  proposition under ✱9+'s definitions, without Switch (`f9_31_plus_any`).
+  so it holds for the definitions as printed with any rule (`f9_31_printed_any`): in A (`f9_31_printed`), and
+  in C without ✱8·13. The same sequence of inferences gives the same final proposition under the definitions
+  of L, our formalization of Landini's ✱9+, without Switch (`f9_31_plus_any`).
 -/
 namespace PM.F9
 open PF
@@ -100,7 +100,7 @@ theorem f9_31_printed (φ : V τ → EF V) :
   f9_31_printed_any .basic φ
 
 open Star9_31Printed in
-/-- ✱9·31 under ✱9+'s definitions, for any `sw`, by the same sequence of inferences as under A. The
+/-- ✱9·31 under L's definitions, for any `sw`, by the same sequence of inferences as under A. The
     proof uses no exchange rule. -/
 theorem f9_31_plus_any (sw : Rule) (φ : V τ → EF V) :
     Thm9 S ⟨.plus, sw⟩

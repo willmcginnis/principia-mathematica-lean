@@ -5,22 +5,27 @@ import PM.Complete
 
   `Thm9` puts no condition on the φ of ✱9·1, ✱9·11 and ✱9·13: φ may be constant, and then the quantifier
   before it binds nothing. The proof of `Rep` (PM/Found9/RepAll.lean) uses both. This file states, for each
-  reading R, a restricted system `Thm9NoDummy S R`: ✱9's primitive propositions with the definitions of R and
-  the rule of R (✱8·13 in C, Switch in L), in which every line of a proof satisfies `PF.NoDummy`, that every
-  quantifier binds a variable that occurs. The result is **`noDummy_iff`**: in a system without comprehension,
-  given a function choosing a variable of every type, the restricted system of each reading proves exactly
-  the propositions that satisfy `PF.NoDummy` and are theorems of ✱9, under whichever reading. So, under the
-  same two conditions, every theorem of ✱1–✱5, ✱1·2–✱1·6 among them, as the definitions of R write it, holds
-  in the restricted system of R for letters that satisfy `PF.NoDummy` (**`lift_noDummy`**).
+  reading R, a restricted system `Thm9NoDummy S R`: ✱9's primitive propositions with the definitions of R
+  and the rule of R (✱8·13 in C; Switch in L, our formalization of Landini's ✱9+), in which every line of a
+  proof satisfies `PF.NoDummy`, that every quantifier binds a variable that occurs. The result is
+  **`noDummy_iff`**: in a system without comprehension, given a function choosing a variable of every type,
+  the restricted system of each reading proves exactly the propositions that satisfy `PF.NoDummy` and are
+  theorems of ✱9, under whichever reading. So, under the same two conditions, every theorem of ✱1–✱5,
+  ✱1·2–✱1·6 among them, as the definitions of R write it, holds in the restricted system of R for letters
+  that satisfy `PF.NoDummy` (**`lift_noDummy`**).
 
   - **As printed** (`upTo_of_thm9`). A proof as printed is taken over line by line. Under each quantifier that
     binds u, each elementary part p becomes p ∨ (f!u . ∼f!u), with f the given variable of the type of
     functions of u (`PF.fill`); an implication that copies each quantifier takes the added parts out again
     (`imp_of_same`). What is shown of each line X is `ThmUpTo S R X`: every proposition with the quantifiers
     of X, equivalent elementary parts and no idle quantifier is a theorem of the restricted system.
-  - **From there to the other definitions** (`Thm9NoDummy.of_printed`): each primitive proposition as printed
-    is an order of a list of which the two rules of PM/Found9/Orders.lean give every order.
-  - **The two rules in ✱9+**: the proofs of PM/Found9/RepAll.lean, which hold for `ThmUpTo` in place of
+  - **From there to the other definitions** (`Thm9NoDummy.of_printed`). The two rules of
+    PM/Found9/Orders.lean are proved for an auxiliary assertion D. Under B, D X says that the restricted
+    system proves X if X satisfies `PF.NoDummy` (`ThmIf`); in L, that it proves every proposition that
+    satisfies `PF.NoDummy` and has the quantifiers of X and equivalent elementary parts (`ThmUpTo`). ✱9·1,
+    ✱9·11 and the implication that takes ✱9·12 over are orders of lists every order of which D has. ✱12·1
+    and ✱12·11 are taken in the form the reading R gives them, and the printed form is derived from that.
+  - **The two rules in L**: the proofs of PM/Found9/RepAll.lean, which hold for `ThmUpTo` in place of
     `Thm9` (`assertedPlus_upTo`). A step of Switch goes over because it is given there as data
     (`SwitchData`): the two parts of A are known, and each added part is put into the one it belongs to.
   - **The two rules under B** (`univRule_thmIf`, `contractRule_thmIf`). There the implication of `imp_of_same`
@@ -29,15 +34,15 @@ import PM.Complete
     proposition (u) . c(u) . ⊃ . W under B, and ✱9·12 gives W (`withEx_drop`); if it does, those quantifiers
     are first turned into real variables (`withEx_inst`).
 
-  What it does not say. "Occurs" is said of the values of variables: u is an argument, or the function, of an
-  atom in every elementary part, for every u. It is not a condition on a written formula. If a type has
+  What it does not say. "Occurs" is said of the values of variables: u is an argument, or the function, of
+  an atom in every elementary part, for every u. It is not a condition on a written formula. If a type has
   finitely many values, a quantifier over that type satisfies this, whatever it binds, when every elementary
   part under it contains a constant for each of those values; if the type has one value only, one constant
-  is enough (`check_noDummy_constant`). Given a variable of every type, a constant function passes the test on
-  no other types (`occurs_constant`). In L the test stands where Landini's formation rules for ✱9+ (2000, §2, p. 58) require each
-  quantified variable to occur free in the matrix; it is not that requirement, and `Thm9NoDummy S
-  Reading.withSwitch` is not shown to be his calculus. Comprehension is left out: a style of predicativity
-  need not admit the formula with the added parts.
+  is enough (`check_noDummy_constant`). Given a variable of every type, a constant function passes the test
+  on no other types (`occurs_constant`). In L the test stands where Landini's formation rules for ✱9+ (2000,
+  §2, p. 58) require each quantified variable to occur free in the matrix; it is not that requirement, and
+  `Thm9NoDummy S Reading.withSwitch` is not shown to be his calculus. Comprehension is left out: a style of
+  predicativity need not admit the formula with the added parts.
 -/
 namespace PM.F9
 open PF
@@ -199,7 +204,7 @@ inductive Thm9NoDummy (S : Sys V) (R : Reading) : PF V → Prop where
   /-- ✱8·13 carried over (reading C). -/
   | exch  (_ : R.rule = .exch) {k₁ k₂ : Bool} {X Y : PF V} : Y.NoDummy → ExchStep k₁ k₂ X Y →
       Thm9NoDummy S R X → Thm9NoDummy S R Y
-  /-- Switch, with the definitions of ✱9+ (reading L). -/
+  /-- Switch, with the definitions of L. -/
   | switch (_ : R.defs = .plus) {X Y : PF V} : Y.NoDummy → SwitchStep X Y →
       Thm9NoDummy S R X → Thm9NoDummy S R Y
   /-- The prenex Switch (R5). -/
@@ -396,7 +401,7 @@ theorem Same.iff (hR : R.defs ≠ .convention) {X X' Y Y' : PF V} (h : Same S R 
     (h' : Same S R Y Y') : Same S R (R.iff X Y) (R.iff X' Y') :=
   ((h.imp hR h').neg.or hR (h'.imp hR h).neg).neg
 
-/-- ⊢ X ⊃ Y in the restricted system, under the definitions as printed or of ✱9+, for X and Y without idle
+/-- ⊢ X ⊃ Y in the restricted system, under the definitions as printed or of L, for X and Y without idle
     quantifiers, with the same quantifiers and equivalent elementary parts: each (x) of Y, or of ∼X, comes
     out first, and the quantifier of the other side takes its variable (✱9·07·08). -/
 theorem imp_of_same (hR : R.defs ≠ .convention) {X Y : PF V} (h : Same S R X Y) :
@@ -630,8 +635,8 @@ where
       complete _ (by decide)
     hb.emp (ha.emp (Thm9NoDummy.elift t (esub a b b)))
 
-/-- `ThmUpTo` is kept by the primitive propositions of ✱9+ and by the steps of Switch given as data, so the
-    proof of `Rep` in ✱9+ holds of it. -/
+/-- `ThmUpTo` is kept by the primitive propositions of L and by the steps of Switch given as data, so the
+    proof of `Rep` in L holds of it. -/
 theorem assertedPlus_upTo (d : ∀ τ, V τ) {sw : Rule} : AssertedPlus (ThmUpTo S ⟨.plus, sw⟩) :=
   have hR : (Reading.mk .plus sw).defs ≠ .convention := fun h => Defs.noConfusion h
   {
@@ -788,8 +793,11 @@ theorem every_iff (hU : UnivRule D) (R : Reading) (p : PF V) (b : EF V) :
     (.swap _ _ _))))
 
 /-- **From the restricted system as printed to that of a reading R**, if the two rules of
-    PM/Found9/Orders.lean hold of a D that gives theorems of the latter. Each primitive proposition as
-    printed is an order of a list all of whose orders D has; ✱9·12 is used twice for ✱9·12 as printed. -/
+    PM/Found9/Orders.lean hold of a D that gives theorems of the latter. ✱1·2–✱1·6 for elementary propositions
+    and ✱9·13 are the same in both. ✱9·1 and ✱9·11 as printed are orders of lists all of whose orders D has.
+    ✱9·12 as printed takes ✱9·12 twice in R, with ⊢ (p ⊃ q as printed) ⊃ (p ⊃ q in R), which D has likewise.
+    For ✱12·1 and ✱12·11 the axiom of R is used, with the implication from it to the printed form, which D
+    has by the two rules. -/
 theorem Thm9NoDummy.of_printed (hU : UnivRule D) (hC : ContractRule D)
     (hD : ∀ {X : PF V}, X.NoDummy → D X → Thm9NoDummy S R X) {X : PF V}
     (h : Thm9NoDummy S Reading.printed X) : Thm9NoDummy S R X := by
@@ -844,8 +852,8 @@ end Transfer
 
 /-! ## The result -/
 
-/-- In a system without comprehension, given a variable of every type: every theorem of ✱9 as printed is one
-    of the restricted system as printed, up to equivalent elementary parts. -/
+/-- In a system without comprehension, given a function choosing a variable of every type: every theorem of
+    ✱9 as printed is one of the restricted system as printed, up to equivalent elementary parts. -/
 theorem upTo_of_thm9 (d : ∀ τ, V τ) (hS : S.compr = false) {sw : Rule} {X : PF V}
     (h : Thm9 S Reading.printed X) : ThmUpTo S ⟨.printed, sw⟩ X := by
   have hR : (Reading.mk .printed sw).defs ≠ .convention := fun h => Defs.noConfusion h

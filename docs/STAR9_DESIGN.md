@@ -153,4 +153,6 @@ later, beside this foundation (PM/Found9/, [STAR9_FOUNDATION.md](STAR9_FOUNDATIO
 - ✱12 onward: the decisions on function variables, orders and reducibility are in docs/TYPES_DESIGN.md;
   what is done is in docs/PROGRESS.md.
 - Option (a), ✱9 by its own method: its proof system and its 28 numbered assertions are formalized
-  (PM/Found9/); what is open, `Rep` first, is in [STAR9_FOUNDATION.md](STAR9_FOUNDATION.md) §8.
+  (PM/Found9/), and its agreement with ✱10's method is proved, given a variable of every type
+  (`star9_iff_star10_all`). The questions and their status are in [STAR9_FOUNDATION.md](STAR9_FOUNDATION.md)
+  §8.

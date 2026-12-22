@@ -2,9 +2,9 @@ import PM.Found9.Exch
 import PM.Star10
 /-!
   From ✱9's method to ✱10's: every proposition asserted by ✱9's method, written with ✱10's primitive
-  ideas (`PF.toQ`), is asserted by ✱10's method, in the same system `S`, under every reading of ✱9
-  (as printed, with ✱8·13, ✱9+ with Switch, the alternative convention, with or without the prenex
-  Switch).
+  ideas (`PF.toQ`), is asserted by ✱10's method, in the same system `S`, under every reading of ✱9 (as
+  printed; with ✱8·13; L, our formalization of Landini's ✱9+, with Switch; the alternative convention; with or
+  without the prenex Switch).
 
   ✱9's definitions ✱9·01–✱9·08 move every quantifier to the front. In ✱10's method the moves are
   substantial propositions: ✱10·2, ✱10·252, ✱10·253 and ✱10·36. The last needs a real variable y (PM's

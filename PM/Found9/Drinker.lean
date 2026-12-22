@@ -189,7 +189,7 @@ theorem drinker9_printed (sw : Rule) (hV : ∀ τ, Nonempty (V τ)) {τ : Ty} (�
   drinker_gen sw hV χ g [] (fun c c' => EF.imp (χ c) (χ c'))
     (fun w y' => elift tEM_thm (esub4 (EF.imp (χ w) (χ y')) (χ w) (χ w) (χ w)))
 
-/-! ## In ✱9+ (reading L), with Switch -/
+/-! ## In L, our formalization of Landini's ✱9+, with Switch -/
 
 theorem pad_append (X : PF V) : ∀ (l₁ l₂ : List (Bool × Ty)), pad (l₁ ++ l₂) X = pad l₁ (pad l₂ X)
   | [], _ => rfl
@@ -222,7 +222,7 @@ theorem drinker_plus_start (pr : Rule) (hV : ∀ τ, Nonempty (V τ)) {τ : Ty} 
   | (false, σ) :: g => (hV σ).elim fun z => exI z (drinker_plus_start pr hV χ g)
 
 /-- The quantifier (∃c) moved to the front, past (c′) and then past each quantifier of g, under the
-    quantifiers `pre`, by steps of ✱8·13, each derivable in ✱9+ (`exch_plus`: the step (x)(∃y) to
+    quantifiers `pre`, by steps of ✱8·13, each derivable in L (`exch_plus`: the step (x)(∃y) to
     (∃y)(x) is Switch). Each step's side condition holds: ∼χc is the part with c, and χc′ with the
     quantifiers between the part with the other variable. -/
 theorem drinker_plus_aux (pr : Rule) {τ : Ty} (χ : V τ → EF V) :
@@ -243,7 +243,7 @@ theorem drinker_plus_aux (pr : Rule) {τ : Ty} (χ : V τ → EF V) :
         (Sep.right (fun _ => pad g (.all fun c' => .el (χ c'))) (fun c => .el (.neg (χ c)))
           fun _ y => merge_el_pad (.neg (χ y)) χ g)) pre) h1
 
-/-- **The drinker, with any quantifiers between its two, in ✱9+** (reading L, with Switch), in every
+/-- **The drinker, with any quantifiers between its two, in L** (with Switch), in every
     system, given a variable of every type: ⊢ (∃c) g (c′) . χc ⊃ χc′, for every elementary function χ
     and every list g of quantifiers that bind no variable of what follows. -/
 theorem drinker9_plus (pr : Rule) (hV : ∀ τ, Nonempty (V τ)) {τ : Ty} (χ : V τ → EF V)

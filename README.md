@@ -6,8 +6,12 @@ derivation made with them. This is called a deep embedding.
 
 The proofs reach ✱25; Volume I runs to ✱97. A few numbered assertions up to ✱25 are not proved, because they
 are rules of the embedding or built into its syntax, and ✱14·3 is proved as a schema. ✱9 is proved by its
-own method, apart from the later chapters, which are built on ✱10's; the two methods are proved to agree,
-given a variable of every type. [Progress](docs/PROGRESS.md) gives the counts by chapter and the exceptions.
+own method, apart from the later chapters, which are built on ✱10's. As formalized here, the two methods prove
+the same theorems, each translated into the terms of the other, given a variable of every type: at least one for
+individuals, and at least one for each type of functions. This has to be assumed, since the variables of each type
+form a type of Lean's, which may be empty. Where the variables are the values of a model, it requires in particular
+that there be an individual, and PM says that "our assumptions contain the assumption that there is something" (p. 20).
+[Progress](docs/PROGRESS.md) gives the counts by chapter and the exceptions.
 
 <!-- generated:readme-companions:start -->
 Companion repositories: [**Principia Mathematica text audit**](https://github.com/willmcginnis/principia-mathematica-text-audit), which checks the digital texts of PM against scans of the printed books; and [**Proof checking across foundations**](https://github.com/willmcginnis/proof-checking-across-foundations), the progress record of a companion project that is building a small checker for the fragment of Lean these derivations use, with the aim of proving it sound; its README says what exists so far.
@@ -33,12 +37,18 @@ found this flaw and published a repair (in his book *Russell's Hidden Substituti
 three different repairs ([docs/REPAIRS.md](docs/REPAIRS.md)). The working one carries Russell's rule ✱8·13
 of the second edition (1925) over to ✱9, an idea of Landini's.
 
-✱9's method is proved to agree with ✱10's, given a variable of every type (`star9_iff_star10_all`). The
-proof takes from PM's p. 142 the claim that ✱1·2–✱1·6 hold for every ✱9 proposition (`Rep`), and that claim is
-proved under all four readings, given the same assumption (`rep_all`). So, given it, the four readings prove
-the same propositions. PM says that the claim follows "by mere repetition of the proofs"; our proof goes
-another way, and whether repetition is enough is open:
-[docs/STAR9_FOUNDATION.md](docs/STAR9_FOUNDATION.md).
+Given a variable of every type, a formula of ✱10 is a theorem exactly when its translation into ✱9 is one,
+under each of the four readings (`star9_iff_star10_all`), and the four readings prove the same propositions
+(`readings_agree`). If there is no variable for individuals, ✱9's method can prove a formula that ✱10's does
+not (`thm9_unsound_empty`).
+
+The proof goes through a claim of PM's (p. 142): that ✱1–✱5 hold for propositions with any number of apparent
+variables, "by mere repetition of the proofs". That ✱1·2–✱1·6 so hold, however it is proved, we call `Rep`, and
+prove it under all four readings, given a variable of every type (`rep_all`). From there the proofs of ✱2–✱5 are
+repeated, as PM says (`lift_all`). But our proof of `Rep` is no such repetition, and it uses quantifiers that bind
+nothing.
+Whether repetition is enough for ✱1·2–✱1·6 is open. The proof and its limits:
+[docs/STAR9_FOUNDATION.md](docs/STAR9_FOUNDATION.md), §12.
 
 <details>
 <summary>How the four readings differ</summary>
@@ -46,18 +56,21 @@ another way, and whether repetition is enough is open:
 - **A, as printed**: the printed definitions with no added rule, where ✱9·31 is derived only by another route than PM's.
 - **C, the working reading**: the printed definitions with ✱8·13 carried over to ✱9, which takes
   the step of ✱9·31 that they do not support. The two restrictions put on the rule here are ours (R1).
-- **L, our formalization of ✱9+, Landini's published repair**: a cross-check. The same two restrictions are
-  put on its rule, Switch (R3).
+- **L, our formalization of Landini's ✱9+**, his published repair: a cross-check. The same two restrictions
+  are put on its rule, Switch (R3).
 - **B, an alternative convention of our own**: a cross-check.
 
 What each reading derives along PM's lines (its Dem. lines where PM
 prints a demonstration, our reconstructions of its hints elsewhere), and how the lines of the proofs that
 cite a definition check under each reading's definitions: [docs/STAR9_READINGS.md](docs/STAR9_READINGS.md).
-`Rep` is proved under each of the four, given a variable of every type. The proof uses quantifiers that bind
-nothing, which this formalization allows ([docs/STAR9_FOUNDATION.md](docs/STAR9_FOUNDATION.md), §12). Under
-each reading `Rep` holds exactly when the prenex Switch, our earlier repair kept for comparison, is
-admissible: a rule by which, if one prenex form of an expression is a theorem, so is any other. So, given
-that assumption, it is admissible in all four.
+
+This formalization allows quantifiers that bind nothing, and Landini's formation rules for ✱9+ do not. So what
+is proved here of L is about our formalization, not about his calculus.
+
+The prenex Switch is our earlier repair, kept for comparison: from one prenex form of an expression, with its
+quantifiers in front, it infers any other. Given a variable of every type, `Rep` holds under a reading exactly
+when this rule is admissible there (`rep_iff_prenexAdm`), and so the rule is admissible in all four
+(`prenexAdm_all`).
 
 <!-- generated:star9-own-method:start -->
 **✱9 by its own method** (`PM/Found9/`, not counted in the progress figures): under reading A, which uses the printed definitions and takes the left quantifier first where ✱9 gives no order, this repository derives 27 of the 28 numbered assertions (✱9·2–✱9·521) along PM's lines. Of those, 11 follow printed demonstrations and 16 reconstruct hints. ✱9·31 is not derived along PM's lines under A; it is derived there by another route, without an exchange rule. Readings C, L and B each derive all 28 along PM's lines. What each reading derives, how, and with what qualifications: [docs/STAR9_READINGS.md](docs/STAR9_READINGS.md).
@@ -75,7 +88,7 @@ line (3)). Ledgers record, for each proposition proved in ✱2–✱5, in ✱9 b
 a proof needs that PM does not cite. ✱1, whose numbered items are primitive propositions and a
 definition, has no ledger rows; ✱9–✱10 by ✱10's method have no ledger, and their docstrings name the
 steps PM leaves tacit ([docs/FIDELITY.md](docs/FIDELITY.md)). Where a registered repair adds a rule
-(✱8·13 in the working reading of ✱9, Switch in Landini's variant; [docs/REPAIRS.md](docs/REPAIRS.md)), the
+(✱8·13 in the working reading of ✱9, Switch in reading L; [docs/REPAIRS.md](docs/REPAIRS.md)), the
 proofs that use it are derived from PM's primitive propositions and that rule.
 
 The types are PM's 1910 ramified types, with functions of one and two arguments.
@@ -124,7 +137,7 @@ only at a major milestone ([docs/MAINTAINING.md](docs/MAINTAINING.md)).
 - Every PM theorem, and the ✱1–✱5 completeness theorem, reports
   "does not depend on any axioms" under `#print axioms`.
 - An exhaustive check finds 40 declarations that use Lean's standard axioms
-  (release 3.0.0).
+  (release 6.0.0).
   None is a PM derivation: they are 29 compiler-generated lemmas (14 of them
   for the syntax of ✱9's method), an instance for printing formulas with its
   function, three propositional metatheorems, the check theorem that pins one
@@ -158,9 +171,11 @@ The limits matter as much
   every variable family: three variants of the Cohen model each
   validate, at their own variables, the systems of some styles and
   refute a schema, uniform in the variable family, that another style
-  proves (`PM/StylesDiffer.lean`). This is about the systems as encoded
-  here, not about PM's own system. In that system, whether the matrix
-  style with the p. 55 reading proves p. 171 (1)'s existential is open.
+  proves (`PM/StylesDiffer.lean`). These results are about the systems
+  as encoded here, not about PM's own. In the encoded systems with
+  comprehension and without ✱12·1 and ✱12·11, whether the matrix style
+  with the p. 55 reading proves p. 171 (1)'s existential, as a schema
+  uniform in the variable family, is open.
 
 ## Roadmap
 
@@ -203,6 +218,7 @@ The expected output of each check is in [docs/VERIFICATION.md](docs/VERIFICATION
 | `PM/Quant.lean`, `PM/Star10.lean`, `PM/Star11.lean` | ✱9–✱11 |
 | `PM/Found9/` | ✱9 by its own method, and its agreement with ✱10 |
 | `PM/Star12.lean` … `PM/Star25.lean`, `PM/Rules/`, `PM/Pred/` | ✱12–✱25, rules, styles of predicativity |
+| `PM/Reducibility/` | three claims of PM about the axiom of reducibility (Introduction, pp. 60–62) |
 | `PM/Models/` | the models: soundness, consistency, counter-models |
 | `*.lean` at the root, `Checks/` | the checks |
 | `tests/` | regression tests and `run_all.sh` ([tests/README.md](tests/README.md)) |

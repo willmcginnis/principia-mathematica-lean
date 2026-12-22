@@ -121,7 +121,8 @@ What the soundness and consistency theorems show, and what they do not. These li
   type (`unitStruct`, `fnEx_models_not_thm9`).
 - Not covered: expressions with an existential quantifier before a universal one, and propositions of
   ✱9's `PF` that are not the reading of a finite expression (below). So it does not give `Rep`, which
-  is stated for every ✱9 proposition ([STAR9_FOUNDATION.md](STAR9_FOUNDATION.md) §11). One step of
+  is stated for every ✱9 proposition and is proved by another route, given a variable of every type
+  (`rep_all`; [STAR9_FOUNDATION.md](STAR9_FOUNDATION.md) §§11 and 12). One step of
   ✱8·13 takes some members of the class to expressions with an existential quantifier before a
   universal one: in C the drinker, (∃x) : (y) . Px ⊃ Py, is a theorem, given a variable of every
   type (`drinker_russell`). Under A, without ✱8·13, it is a theorem given only an individual variable,

@@ -17,8 +17,8 @@ ledgers' tags. They are not repairs of the system, so they are not repeated here
 | # | Repair | Where | Default |
 |---|---|---|---|
 | R1 | Russell's ✱8·13 carried over to ✱9: the working repair of ✱9 (reading C) | `Thm9.exch`, `ExchStep`, `Sep` (PM/Found9/System.lean, Syntax.lean) | on, in C |
-| R2 | Two quantifiers of the same kind: the left side's first (✱8's order of elimination; Introduction, 1910 p. 49; second edition p. 47) | `PF.orPrinted` (A, C), `PF.or` (B) | in A, C and B |
-| R3 | Landini's ✱9+ (Switch, ✱9·yy, ✱9·zz): a published variant, cross-check (reading L) | `Thm9.switch`, `SwitchStep`, `PF.orPlus`, `Reading.withSwitch` | off (L only) |
+| R2 | Two quantifiers of the same kind: the left side's first (✱8's order of elimination, also given for two universal propositions in the Introduction, 1910 p. 49; second edition p. 47) | `PF.orPrinted` (A, C), `PF.or` (B) | in A, C and B |
+| R3 | Reading L, our formalization of Landini's ✱9+ (Switch, ✱9·yy, ✱9·zz): a published variant, cross-check | `Thm9.switch`, `SwitchStep`, `PF.orPlus`, `Reading.withSwitch` | off (L only) |
 | R4 | An alternative convention for ✱9's disjunction (reading B): cross-check, not the working repair | `PF.or`, `Reading.convention` | off (B only) |
 | R5 | The prenex Switch: our earlier repair, kept for comparison | `Thm9.prenexSwitch`, `Reading.prenexSwitch` | off (opt-in) |
 
@@ -27,7 +27,7 @@ order:
 - A, as printed: the definitions as printed (with R2 for two quantifiers of the same kind, which ✱9's
   text does not define);
 - C, as printed + ✱8·13 (working, default): the same definitions, with R1;
-- L, Landini's ✱9+ (published variant, cross-check): R3;
+- L, our formalization of Landini's ✱9+ (published variant, cross-check): R3;
 - B, alternative convention (cross-check): R4 (with R2).
 
 Quotations from the second edition (1925) are from Vol. I of a 1963 impression (Internet Archive item
@@ -150,8 +150,8 @@ above, which is ours, with its restriction and its narrowing. It leaves the prin
 deliberate pattern rather than a slip. Landini noted the connection (2000, §6, pp. 75–76, quoting ✱8·13:
 "This suggests that Russell himself had noticed the flaw of the original ✱9"); we have now read ✱8·13 in
 the second edition itself. Landini's ✱9+ is attractive because it comes with a completeness proof, but
-this project proves such guarantees itself, so his repair is kept as a checked variant (R3), not
-preferred for it. Maintainer's ruling.
+this project proves such guarantees itself, so our formalization of his repair is kept as a checked
+variant (R3), not preferred for it. Maintainer's ruling.
 
 **Status.** Working reading and default. **[MEAS]**:
 - ✱8·13 is derivable by ✱10's method (`exchStep_q10`, PM/Found9/ToStar10.lean): before and after a
@@ -193,8 +193,8 @@ exchange rule is used":
   separate derivation of ✱1·2 `x`. With drinkers (PM/Found9/SimulDrinker.lean) all 70 are
   proved in C without ✱8·13, given a variable of every type ([STAR9_FOUNDATION.md](STAR9_FOUNDATION.md)
   §7), so the rule is not needed for them. The `Simul.lean` coverage figures are those of release 2.5.0,
-  unchanged in release 5.1.0. The drinker counts and rule-occurrence measurements are for release
-  5.1.0.
+  unchanged in release 6.0.0. The drinker counts and rule-occurrence measurements are for release
+  6.0.0.
 
 **Reversible.** ✱8·13 is one constructor of `Thm9`, gated by the reading; A, L and B do not have it.
 
@@ -222,8 +222,9 @@ existential–existential case is the left side's first.
 
 **What we read it as** (A and C, `PF.orPrinted`; B, `PF.or`). ✱9·03 or ✱9·05 with p the other side,
 treated as if elementary, so the left side's quantifier comes out first; the definitions are then
-applied again. For sides with one apparent variable each this is the Introduction's definition
-(1910 p. 49; second edition p. 47), ✱8's rule and PM's last lines. One point of transposition
+applied again. For sides with one apparent variable each this is ✱8's rule and agrees with PM's last lines;
+for two universal propositions it is also the Introduction's definition (1910 p. 49; second edition
+p. 47). One point of transposition
 **[EST]**: ✱8 eliminates the whole of the left proposition first; in ✱9, once the left side's first
 quantifier is out, the printed ✱9·07·08 apply again where the next two quantifiers are of different
 kinds ("also when φ and ψ are not both elementary"). So for a left side (∃x) : (y) : (∃u) and a right
@@ -233,15 +234,17 @@ side (∃z), ✱9's definitions give (∃x) : (y) : (∃z) : (∃u), ✱8's whol
 **Why.** The authors' own order, stated as a rule in the second edition, and the order of PM's own
 proofs; not Landini's ✱9·zz, which has no counterpart in PM (R3).
 
-**What depends on it.** The propositions of A, C and B whose disjunctions have two leading quantifiers
-of the same kind with a further quantifier on the left. Landini's ✱9·yy and ✱9·zz (R3) are the other
-choice: of the 70 combinations of p. 142, 5 are different propositions in L and in A or C **[MEAS]**.
+**What depends on it.** Propositions of A, C and B in whose disjunctions, as the quantifiers are taken out,
+two of the same kind meet and the left side then has a further one. Only there can the other choice, Landini's
+✱9·yy and ✱9·zz (R3), make a different proposition, and it need not: (x) : (∃u) . φ(x, u) . ∨ . (y) . ψy is
+(x) : (y) : (∃u) by either. Of the 70 combinations of p. 142, 5 are different propositions in L and in A or C
+**[MEAS]**.
 
 **Reversible.** `PF.orPrinted` and `PF.or` are single definitions; L's `PF.orPlus` is kept.
 
-## R3. Landini's ✱9+: Switch with ✱9·yy and ✱9·zz (reading L; a published variant, cross-check)
+## R3. Reading L, our formalization of Landini's ✱9+: Switch with ✱9·yy and ✱9·zz (a published variant, cross-check)
 
-**What it is** (reading L, `Reading.withSwitch`). Landini's repaired system ✱9+ (2000, p. 64)
+**What it is** (`Reading.withSwitch`). It formalizes Landini's repaired system ✱9+ (2000, p. 64)
 **[DOC]**: ✱9·01–✱9·08 as printed, with ✱9·03–✱9·06 for a side without apparent variables only, two
 definitions for two quantifiers of the same kind,
 
@@ -258,7 +261,7 @@ outermost quantifier of each side), and the rule
 > occur all free occurrences of the individual variable y.
 
 It goes one way. It is formalized as `Thm9.switch` (PM/Found9/System.lean), admitted exactly when the
-definitions are ✱9+'s (`R.defs = .plus`). A formula of ✱9 has its quantifiers in front, so an
+definitions are L's (`R.defs = .plus`). A formula of ✱9 has its quantifiers in front, so an
 occurrence of (x)(∃y)A in one is a tail of it and B is the quantifiers before it (`SwitchStep`); the
 side condition is `Sep`, with the restriction and the narrowing of R1 (the rest of his
 paper states no condition on A's other quantifiers; his own uses of the rule in ✱9·31 and, with a further
@@ -286,8 +289,8 @@ independently published repair through which PM's proofs go.
   step of Switch (`exch_imp_plus_aa`, `exch_imp_plus_ee`). None of these three needs the side condition.
 - C and L prove the same expressions, each in the order its definitions give, given a variable of every
   type (`readings_agree_read`, PM/Found9/RepAll.lean), and the same propositions (`readings_agree`);
-  their definitions can make different propositions of one expression where two quantifiers of the same
-  kind meet and the left side has a further one (R2).
+  their definitions can make different propositions of one expression only where, as the quantifiers are taken
+  out, two of the same kind meet and the left side then has a further one (R2).
 - ✱1·2–✱1·6 hold for every ✱9 proposition in L as formalized here, given a variable of every type
   (`rep_all`). The proof uses Switch and quantifiers whose variables do not occur, which Landini's
   formation rules exclude. In a system without comprehension, given a function choosing a variable of every

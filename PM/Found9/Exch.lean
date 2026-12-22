@@ -1,7 +1,7 @@
 import PM.Found9.Switch
 /-!
   Russell's ✱8·13 carried over to ✱9 (reading C, `Thm9.exch`; docs/REPAIRS.md, R1), and how it relates
-  to Landini's Switch (reading L, R3) and to our prenex Switch (R5).
+  to Landini's Switch (in L, our formalization of his ✱9+, R3) and to our prenex Switch (R5).
 
   ✱8·13, as printed in the second edition (1925; Vol. I, Appendix A, p. 636, page image): "If all
   occurrences of x are separated from all occurrences of y by a certain stroke, we can change the order
@@ -16,15 +16,16 @@ import PM.Found9.Switch
   - `ExchStep.symm`: "and vice versa": the converse of a step is a step.
   - Landini's Switch is the direction (x)(∃y) to (∃y)(x) of ✱8·13 (`SwitchStep.toExch`,
     `ExchStep.toSwitch`), so it is a derived rule of C (`switch_russell`): a step of ✱8·13.
-  - ✱8·13 in ✱9+: every step is derivable in L (`exch_plus`). The direction (x)(∃y) to (∃y)(x) is
+  - ✱8·13 in L: every step is derivable there (`exch_plus`). The direction (x)(∃y) to (∃y)(x) is
     Switch; the converse is dr(S*), without Switch (`exch_imp_plus_ea`, as `switch_converse`); the
     exchanges of two quantifiers of the same kind take one step of Switch each (`exch_imp_plus_aa`,
     `exch_imp_plus_ee`). None of the three needs the side condition.
 
   The definitions of C and those of L can make different propositions of the same expression where two
-  quantifiers of the same kind meet and the left side has a further one (docs/REPAIRS.md, R2, R3). Given a
-  variable of every type, all readings have the same theorems (`readings_agree`), and the prenex Switch is
-  admissible in each (`prenexAdm_all`, PM/Found9/RepAll.lean).
+  quantifiers of the same kind meet, as the quantifiers are taken out, and only where the left side then
+  has a further one (docs/REPAIRS.md, R2, R3). Given a variable of every type, all readings have the same
+  theorems (`readings_agree`), and the prenex Switch is admissible in each (`prenexAdm_all`,
+  PM/Found9/RepAll.lean).
 -/
 namespace PM.F9
 open PF
@@ -102,9 +103,9 @@ theorem switch_russell {d : Defs} {X Y : PF V} (h : SwitchStep X Y) (hX : Thm9 S
     Thm9 S ⟨d, .exch⟩ Y :=
   Thm9.exch rfl h.toExch hX
 
-/-! ## ✱8·13 in ✱9+ -/
+/-! ## ✱8·13 in L -/
 
-/-- In ✱9+, ⊢ (∃x) : (y) . A . ⊃ . (y) : (∃x) . A, without Switch: by ✱9·yy and ✱9·zz it is
+/-- In L, ⊢ (∃x) : (y) . A . ⊃ . (y) : (∃x) . A, without Switch: by ✱9·yy and ✱9·zz it is
     (x) : (y′) : (∃y) : (∃x′) . ∼A(x, y) ∨ A(x′, y′), which ✱9·13 and ✱9·1 prove (dr(S*), Landini 2000,
     §5). -/
 theorem exch_imp_plus_ea (pr : Rule) {τ σ : Ty} (Z : V τ → V σ → PF V) :
@@ -112,7 +113,7 @@ theorem exch_imp_plus_ea (pr : Rule) {τ σ : Ty} (Z : V τ → V σ → PF V) :
       (PF.qu true fun y => PF.qu false fun x => Z x y)) :=
   Thm9.gen fun x => Thm9.gen fun y' => exI y' (exI x (idt_plus pr (Z x y')))
 
-/-- In ✱9+, ⊢ (x) : (y) . A . ⊃ . (y) : (x) . A, with one step of Switch: by ✱9·08 it is
+/-- In L, ⊢ (x) : (y) . A . ⊃ . (y) : (x) . A, with one step of Switch: by ✱9·08 it is
     (y′) : (∃x) : (x′) : (∃y) . ∼A(x, y) ∨ A(x′, y′); ✱9·13 and ✱9·1 prove (y′) : (x′) : (∃x) : (∃y),
     and Switch takes (x′) : (∃x) to (∃x) : (x′), the ∨ having x on one side and x′ on the other. -/
 theorem exch_imp_plus_aa (pr : Rule) {τ σ : Ty} (Z : V τ → V σ → PF V) :
@@ -123,7 +124,7 @@ theorem exch_imp_plus_aa (pr : Rule) {τ σ : Ty} (Z : V τ → V σ → PF V) :
       fun _ _ => .exL fun _ => merge_orPlus _ _))
     (Thm9.gen fun x' => exI x' (exI y' (idt_plus pr (Z x' y'))))
 
-/-- In ✱9+, ⊢ (∃x) : (∃y) . A . ⊃ . (∃y) : (∃x) . A, with one step of Switch: by ✱9·07 it is
+/-- In L, ⊢ (∃x) : (∃y) . A . ⊃ . (∃y) : (∃x) . A, with one step of Switch: by ✱9·07 it is
     (x) : (∃y′) : (y) : (∃x′) . ∼A(x, y) ∨ A(x′, y′); ✱9·13 and ✱9·1 prove (x) : (y) : (∃y′) : (∃x′), and
     Switch takes (y) : (∃y′) to (∃y′) : (y). -/
 theorem exch_imp_plus_ee (pr : Rule) {τ σ : Ty} (Z : V τ → V σ → PF V) :
@@ -134,7 +135,7 @@ theorem exch_imp_plus_ee (pr : Rule) {τ σ : Ty} (Z : V τ → V σ → PF V) :
       fun _ _ => .exR fun _ => merge_orPlus _ _))
     (Thm9.gen fun y => exI y (exI x (idt_plus pr (Z x y))))
 
-/-- In ✱9+, a step of ✱8·13 other than (x)(∃y) to (∃y)(x) as an implication, inside the quantifiers in
+/-- In L, a step of ✱8·13 other than (x)(∃y) to (∃y)(x) as an implication, inside the quantifiers in
     front (✱9·21 and ✱9·22 as rules). -/
 theorem exch_imp_plus (pr : Rule) {k₁ k₂ : Bool} (hk : (k₁, k₂) ≠ (true, false)) {X Y : PF V}
     (h : ExchStep k₁ k₂ X Y) : Thm9 S ⟨.plus, pr⟩ (Reading.imp ⟨.plus, pr⟩ X Y) := by
@@ -148,7 +149,7 @@ theorem exch_imp_plus (pr : Rule) {k₁ k₂ : Bool} (hk : (k₁, k₂) ≠ (tru
   | all _ ih => exact allImp ih
   | ex _ ih => exact exImp_plus ih
 
-/-- **✱8·13 is derivable in ✱9+** (reading L): from ⊢ X and a step of ✱8·13 from X to Y infer ⊢ Y. -/
+/-- **✱8·13 is derivable in L**: from ⊢ X and a step of ✱8·13 from X to Y infer ⊢ Y. -/
 theorem exch_plus (pr : Rule) {k₁ k₂ : Bool} {X Y : PF V} (h : ExchStep k₁ k₂ X Y)
     (hX : Thm9 S ⟨.plus, pr⟩ X) : Thm9 S ⟨.plus, pr⟩ Y := by
   by_cases hk : (k₁, k₂) = (true, false)

@@ -1,11 +1,12 @@
 import PM.Found9.Star9
 /-!
-  Switch: Landini's rule of ✱9+ (reading L) and our earlier prenex Switch (docs/REPAIRS.md, R3, R5).
+  Switch: Landini's rule, in L, our formalization of his ✱9+, and our earlier prenex Switch
+  (docs/REPAIRS.md, R3, R5).
   Russell's ✱8·13 carried over (reading C), and how it relates to both: PM/Found9/Exch.lean.
 
   Landini's Switch (`Thm9.switch`, PM/Found9/System.lean): from ⊢ B[(x)(∃y)A] infer ⊢ B[(∃y)(x)A],
   where A joins a part with x and a part with y by a connective (`Sep`, `SwitchStep`).
-  - `switch_converse`: the converse, from B[(∃y)(x)A] to B[(x)(∃y)A], in ✱9+ without Switch: ✱9·yy and
+  - `switch_converse`: the converse, from B[(∃y)(x)A] to B[(x)(∃y)A], in L without Switch: ✱9·yy and
     ✱9·zz make (∃y) : (x) . A . ⊃ . (x) : (∃y) . A a proposition that ✱9·13 and ✱9·1 prove, and ✱9·21,
     ✱9·22 as rules carry it inside B. Landini derives this rule, dr(S*), from Switch, his T1 and MP2
     (2000, §5); here Switch is not needed for it, because B is the quantifiers in front.
@@ -18,7 +19,7 @@ import PM.Found9.Star9
   scope it stands. It differs from Landini's Switch in four ways (docs/REPAIRS.md, R5): it goes both
   ways; it also exchanges two quantifiers of the same kind; it moves a quantifier past several at once;
   and it reorders the quantifiers of the disjuncts of a nested expression, which Landini's moves only
-  where the parts are joined at the matrix. Given a variable of every type, it is admissible in ✱9+
+  where the parts are joined at the matrix. Given a variable of every type, it is admissible in L
   (`prenexAdm_all`, PM/Found9/RepAll.lean).
   - `Thm9.toSwitch`: with the prenex Switch, every theorem of the definitions as printed (without
     ✱8·13; with it, `Thm9.russell_toPrenex`, PM/Found9/Exch.lean) or of the alternative convention is
@@ -40,7 +41,7 @@ variable {V : Ty → Type} {S : Sys V}
 
 /-! ## Landini's Switch: its converse, and its relation to the prenex Switch -/
 
-/-- The converse of a step of Switch, as a proposition of ✱9+: ⊢ (∃y) : (x) . A . ⊃ . (x) : (∃y) . A
+/-- The converse of a step of Switch, as a proposition of L: ⊢ (∃y) : (x) . A . ⊃ . (x) : (∃y) . A
     inside the same quantifiers, without Switch. -/
 theorem switch_converse_imp (pr : Rule) {X Y : PF V} (h : SwitchStep X Y) :
     Thm9 S ⟨.plus, pr⟩ (Reading.imp ⟨.plus, pr⟩ Y X) := by
@@ -49,7 +50,7 @@ theorem switch_converse_imp (pr : Rule) {X Y : PF V} (h : SwitchStep X Y) :
   | all _ ih => exact allImp ih
   | ex _ ih => exact exImp_plus ih
 
-/-- dr(S*): from ⊢ B[(∃y)(x)A] infer ⊢ B[(x)(∃y)A], in ✱9+ without Switch. With Switch, ✱9+ has both
+/-- dr(S*): from ⊢ B[(∃y)(x)A] infer ⊢ B[(x)(∃y)A], in L without Switch. With Switch, L has both
     directions of the exchange of (x) and (∃y), which Russell's rule ✱8·13 gives in ✱8 of the second
     edition; the exchanges of two quantifiers of the same kind are in PM/Found9/Exch.lean
     (`exch_plus`). -/

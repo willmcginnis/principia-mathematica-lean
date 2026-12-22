@@ -1,11 +1,11 @@
 import Lean
 import PM.Found9.Syntax
 /-!
-  Meta code for the proof search of PM/Found9/Simul.lean in ✱9+: `merge_split` finds the two parts of
-  a merge (`Merge`) for the side condition of Switch (`Sep`). It is not part of any proof: it only
-  proposes the parts, and the proof of the merge is then built from `Merge`'s constructors and checked
-  by Lean's kernel like every other proof term. It lives outside the `PM` namespace, as the check
-  programs do.
+  Meta code for the proof search of PM/Found9/Simul.lean in reading L (docs/REPAIRS.md, R3):
+  `merge_split` finds the two parts of a merge (`Merge`) for the side condition of Switch (`Sep`). It is
+  not part of any proof: it only proposes the parts, and the proof of the merge is then built from
+  `Merge`'s constructors and checked by Lean's kernel like every other proof term. It lives outside the
+  `PM` namespace, as the check programs do.
 
   Goal: `∀ x y, Merge (?L x) (?R y) (Z x y)` (or with the parts the other way round). For each x, y
   the proposition Z x y is a prefix of quantifiers over an elementary matrix a ∨ b. The part with x is

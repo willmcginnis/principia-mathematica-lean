@@ -5,10 +5,11 @@ import PM.Found9.FromStar10
   reading for every p, q, r each elementary, (x) . φx or (∃x) . φx with φ elementary (`RepOneVar`).
   `Rep` gives it (`Rep.toOneVar`). It holds, in every system, given a variable of every type, under the
   definitions as printed with any rule of the reading, so in A and in C without ✱8·13
-  (`rep_oneVar_printed`), and in ✱9+ (`rep_oneVar_plus`): these theorems cover the 70 combinations
-  of p. 142 counted in PM/Found9/SimulDrinker.lean and the five all-elementary cases. `Rep` itself, for
-  any number of apparent variables, is proved under every reading, given a variable of every type, in
-  PM/Found9/RepAll.lean (`rep_all`), which does not use this file.
+  (`rep_oneVar_printed`), and in L, our formalization of Landini's ✱9+ (`rep_oneVar_plus`): these
+  theorems cover the 70 combinations of p. 142 counted in PM/Found9/SimulDrinker.lean and the five
+  all-elementary cases. `Rep` itself, for any number of apparent variables, is proved under every
+  reading, given a variable of every type, in PM/Found9/RepAll.lean (`rep_all`), which does not use this
+  file.
 -/
 namespace PM.F9
 open PF
@@ -42,8 +43,8 @@ theorem rep_oneVar_printed (sw : Rule) (hV : ∀ τ, Nonempty (V τ)) :
    fun p q r hp hq hr => PrintedDrinker.t1_5 sw hV p q r hp hq hr rfl,
    fun p q r hp hq hr => PrintedDrinker.t1_6 sw hV p q r hp hq hr rfl⟩
 
-/-- **`Rep` for one apparent variable per letter, in ✱9+** (reading L, with Switch), in every system,
-    given a variable of every type. -/
+/-- **`Rep` for one apparent variable per letter, in L** (with Switch), in every system, given a
+    variable of every type. -/
 theorem rep_oneVar_plus (pr : Rule) (hV : ∀ τ, Nonempty (V τ)) : RepOneVar S ⟨.plus, pr⟩ :=
   ⟨fun p hp => WithSwitchDrinker.t1_2 pr p hp rfl,
    fun p q hp hq => WithSwitchDrinker.t1_3 pr hV p q hp hq rfl,

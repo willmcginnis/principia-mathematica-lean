@@ -39,8 +39,9 @@ import PM.Star20
   hierarchy is a separate question.
 
   Results.
-  - *Without comprehension the theorems correspond under an exchange of orders.* PM's own proofs use ✱12·1
-    and no comprehension rule. Exchange, at each type of argument and at each pair of types, the predicative
+  - *Without comprehension the theorems correspond under an exchange of orders.* The numbered propositions of
+    ✱13–✱25, as formalized here, use ✱12·1 and ✱12·11 where they need reducibility, and none uses the
+    comprehension rule. Exchange, at each type of argument and at each pair of types, the predicative
     functions and those of the chosen order (`swap0`): a formula is a theorem of ✱1–✱11 with ✱12·1 and
     ✱12·11 if and only if its relabelling is a theorem of ✱1–✱11 with the n-th order form (`red_iff_nth`),
     and every formula is a theorem with the n-th order form if and only if the formula relabelled back is a
