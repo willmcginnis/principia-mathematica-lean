@@ -1,6 +1,6 @@
 $( pm-ramified-compr.mm: metamath/pm-ramified.mm (Principia Mathematica *9-*13, Vol. I, 1910, by *10's
    alternative method) WITHOUT the axiom of reducibility and WITH comprehension at the lowest order, written
-   by scripts/pm_mm/ramified_compr.py 0.1.0. Do not edit: regenerate. It takes one of three
+   by scripts/pm_mm/ramified_compr.py 0.2.0. Do not edit: regenerate. It takes one of three
    readings of "without reducibility", a choice still open (docs/PM_RAMIFIED.md, "Design choices that are open").
 
    Parts 1 to 6 are those of pm-ramified.mm, sha256
@@ -8113,22 +8113,26 @@ $( ---- `Lowest A`: A is of the lowest order. It is built from f!x and f!(x, y),
    clause for a letter p, ph, ... whose order is not given (p. 173), none for a quantifier over predicative
    functions, and none for f!(ph!z, x) with f a variable: the file has no variable for such an f. lo-all is the
    clause that the reading of a predicative function as a matrix (p. 172: no apparent variable) leaves out.
-   `Lowest` is a typecode, not a sign: no formula contains it. $)
+   `Lowest A` is a wff, as [ A =Df B ] is, because mmj2 takes any typecode but |- for one that builds
+   expressions, whose statements may have no hypotheses. It is no formula of PM. No proof below puts one in for a
+   wff variable (scripts/pm_mm/ramified_compr.py checks it); docs/PM_RAMIFIED.md argues that proofs that did would
+   prove no further formula without `Lowest`. $)
 $c Lowest $.
-lo-app1 $a Lowest ( f! x ) $.
-lo-app2 $a Lowest ( f!! x y ) $.
-${ lo-neg.1 $e Lowest p $. lo-neg $a Lowest -. p $. $}
-${ lo-or.1 $e Lowest p $. lo-or.2 $e Lowest q $. lo-or $a Lowest ( p \/ q ) $. $}
-${ lo-all.1 $e Lowest p $. lo-all $a Lowest ( all ( \ x . p ) ) $. $}
+wlow $a wff Lowest p $.
+lo-app1 $a |- Lowest ( f! x ) $.
+lo-app2 $a |- Lowest ( f!! x y ) $.
+${ lo-neg.1 $e |- Lowest p $. lo-neg $a |- Lowest -. p $. $}
+${ lo-or.1 $e |- Lowest p $. lo-or.2 $e |- Lowest q $. lo-or $a |- Lowest ( p \/ q ) $. $}
+${ lo-all.1 $e |- Lowest p $. lo-all $a |- Lowest ( all ( \ x . p ) ) $. $}
 $( The defined signs, and an abstraction applied to a variable: the same formula as one of the lowest order. $)
-${ lo-conv.1 $e Lowest p $. lo-conv.2 $e |- [ p =Df q ] $. lo-conv $a Lowest q $. $}
+${ lo-conv.1 $e |- Lowest p $. lo-conv.2 $e |- [ p =Df q ] $. lo-conv $a |- Lowest q $. $}
 
 $( ---- Comprehension at the lowest order: a formula of the lowest order, as a function of x (of x and y), is
    formally equivalent to a predicative function. Not a proposition of PM. The form is that of *12.1 and
    *12.11, with a formula of the lowest order in place of a function of any order. $)
-${ $d f! p $. cmp-1.1 $e Lowest p $.
+${ $d f! p $. cmp-1.1 $e |- Lowest p $.
   cmp-1 $a |- ( ex ( \ f! . ( fiff ( \ x . p ) ( \ x . ( f! x ) ) ) ) ) $. $}
-${ $d f!! p $. $d x y $. cmp-2.1 $e Lowest p $.
+${ $d f!! p $. $d x y $. cmp-2.1 $e |- Lowest p $.
   cmp-2 $a |- ( ex ( \ f!! . ( all ( \ x . ( all ( \ y . ( p <-> ( f!! x y ) ) ) ) ) ) ) ) $. $}
 
 $( ==== Part 8. Theorems. First those written from their Lean proof terms (PM/IdentLowest.lean and what it cites, by scripts/pm_mm/ramified_writer.py): none uses Part 7. Then bt-both, a judgment lemma derived from Part 4, and the theorems that use Part 7. $)
@@ -8376,7 +8380,7 @@ ${
   $d u w $.
   $d u w! $.
   $d w w! $.
-  c13.101.1 $e Lowest p $.
+  c13.101.1 $e |- Lowest p $.
   c13.101 $p |- ( ( x = y ) -> ( ( ( \ w . p ) x ) -> ( ( \ w . p ) y ) ) ) $=
     ( v.v v.w_p tlam v.g_p wapp1 wfiff tlam-p1 wex-p1 cmp-1 wap-p1 wn wall-p1 df-ex-p1 v.u wap
     v.ps_p wb wall cv-bneg1 df-fiff cv-red1 cv-ball10 bt-iff1 cv-bvac1 cv-bapp0 cv-bapp1
@@ -8393,7 +8397,7 @@ $}
 
 $( c13.12: *13.12 for a function of the lowest order: c13.101 at it and at its negation, the second transposed. $)
 ${
-  c13.12.1 $e Lowest p $.
+  c13.12.1 $e |- Lowest p $.
   c13.12 $p |- ( ( x = y ) -> ( ( ( \ w . p ) x ) <-> ( ( \ w . p ) y ) ) ) $=
     ( wident tlam wap wi wa wb c13.101 wn lo-neg cv-refl cv-bneg0 cv-imp cv-mp t2_17 qsyl qcomp
     wo df-and cv-sym df-iff cv-trans )

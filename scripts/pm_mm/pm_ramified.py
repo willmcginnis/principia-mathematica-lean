@@ -87,7 +87,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from mmkit import (JUDGMENTS, read_db, tokenize, Assertion, Builder, Step, Hyp, MMError, wrap, COMMENT,  # noqa: E402
+from mmkit import (read_db, tokenize, Assertion, Builder, Step, Hyp, MMError, wrap, COMMENT,  # noqa: E402
                    proofs, term_builders)
 import pm_mm  # noqa: E402
 import ramified_writer  # noqa: E402
@@ -850,19 +850,22 @@ def suffix_ok(tok, sort):
     return tok.endswith(want) and not others and stem.isalpha()
 
 
-def syntax_table():
-    """data/pm_mm_ramified_syntax.txt: label -> (its tokens, the sort built first; variable -> sort)."""
+def syntax_table(file):
+    """data/pm_mm_ramified_syntax.txt, the statements `file` must have: label -> (its tokens, the sort built first;
+    variable -> sort). A fifth field names the one file that has the statement; without it both have it."""
     out = {}
     for line in SYNTAX_FILE.read_text(encoding="utf-8").splitlines():
         if line.strip() and not line.startswith("#"):
-            lab, tc, pattern, sorts = (f.strip() for f in line.split("|"))
-            out[lab] = ([tc] + pattern.split(), dict(x.split() for x in sorts.split(",")))
+            lab, tc, pattern, sorts, *only = (f.strip() for f in line.split("|"))
+            if only in ([], [file]):
+                out[lab] = ([tc] + pattern.split(), dict(x.split() for x in sorts.split(",")))
     return out
 
 
-def syntax_problems(db):
-    """Each difference between the file's syntax statements and the list kept by hand (check 3)."""
-    want, out = syntax_table(), []
+def syntax_problems(db, file="pm-ramified.mm"):
+    """Each difference between the syntax statements of the database and those the list kept by hand has for `file`
+    (check 3)."""
+    want, out = syntax_table(file), []
     have = {a.label: a for a in db.syntax}
     out += [f"{lab}: a syntax statement {SYNTAX_FILE.name} does not list" for lab in have if lab not in want]
     out += [f"{lab}: {SYNTAX_FILE.name} lists it, and the file has no such syntax statement"
@@ -1096,7 +1099,7 @@ def cited(text, db):
 
 
 def axiom_traces(text, db):
-    """For each $p, the `$a` with a typecode of JUDGMENTS its proof rests on, through every $p it cites."""
+    """For each $p, the `$a |-` its proof rests on, through every $p it cites."""
     cites = cited(text, db)
     memo = {}
 
@@ -1107,7 +1110,7 @@ def axiom_traces(text, db):
         out = set()
         for c in cites.get(lab, ()):
             if db.labels[c].kind == "$a":
-                if db.labels[c].toks[0] in JUDGMENTS:
+                if db.labels[c].toks[0] == "|-":
                     out.add(c)
             else:
                 out |= tr(c)

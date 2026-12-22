@@ -82,13 +82,14 @@ planted failed classification must show all three of its propositions falling ba
 
 `test_pm_ramified_compr.py` guards `scripts/pm_mm/ramified_compr.py`, which writes
 `metamath/pm-ramified-compr.mm`: that export without the axiom of reducibility and with comprehension at the
-lowest order. The file must be what the script writes and pass its checks; its eight new assumptions, and the
+lowest order. The file must be what the script writes and pass its checks; its eight new assumptions, the statement that builds `Lowest p`, and the
 hypotheses, conclusions and `$d` of the eleven theorems that no Lean statement is compared with, are pinned in
 the test, and a copy with one of these theorems under another's label must be named by that table alone; Lean
 must prove every assumption; the finite structures must bear out the claims of
 [docs/PM_RAMIFIED.md](../docs/PM_RAMIFIED.md), one of them also with ✱12·11 added; a letter of unassigned order
 admitted by comprehension, a rule without its `$d`, the plants of `test_pm_ramified.py` on the syntax, on terms
-of an atomic sort and on a judgment put in for a formula, a proof citing another theorem than Lean's (✱9·2's
+of an atomic sort and on a judgment put in for a formula, a proof that puts `Lowest q` in for one (which every verifier
+accepts), a proof citing another theorem than Lean's (✱9·2's
 also where `pm-ramified.mm` has the same fault), and a theorem or a citation changed on Lean's side must each be
 reported, and a label that a proof lists and does not use must not count; and each verifier named must accept
 the file and not two faulty copies.

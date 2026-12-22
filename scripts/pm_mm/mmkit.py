@@ -11,10 +11,6 @@ import re
 
 __version__ = "0.2.0"
 
-# the typecodes that assert something about a formula and build none: `|-`, and `Lowest` of
-# metamath/pm-ramified-compr.mm (the formula is of the lowest order)
-JUDGMENTS = ("|-", "Lowest")
-
 
 class MMError(Exception):
     pass
@@ -46,7 +42,7 @@ class DB:
         self.vartype = {}        # variable -> typecode of its active $f (the outermost scope's, at the end)
         self.flabel = {}         # variable -> label of its active $f
         self.labels = {}         # label -> Assertion, or ('f', typecode, variable), or ('e', tokens)
-        self.syntax = []         # the syntax axioms ($a whose typecode is not in JUDGMENTS)
+        self.syntax = []         # the syntax axioms ($a whose typecode is not |-)
         self.order = []          # labels of $a and $p in order
 
 
@@ -100,7 +96,7 @@ def read_db(text):
             st = body[:body.index("$=")] if kw == "$p" else body
             db.labels[lab] = a = _assertion(lab, kw, st, frames, seen)
             db.order.append(lab)
-            if kw == "$a" and st[0] not in JUDGMENTS:
+            if kw == "$a" and st[0] != "|-":
                 db.syntax.append(a)
         else:
             raise MMError(f"unknown keyword {kw} at {lab}")
@@ -340,7 +336,7 @@ class Builder:
             ptoks = m[2]
             if ptoks[0] != ctoks[0]:
                 raise MMError(f"{node.label}: typecode of {m[1]}")
-            tc = "wff" if ptoks[0] in JUDGMENTS else ptoks[0]
+            tc = "wff" if ptoks[0] == "|-" else ptoks[0]
             if not match(fparser.parse(ptoks[1:], tc), self.parse(ctoks[1:], tc), sub, self.db):
                 raise MMError(f"{node.label}: hypothesis {m[1]} does not match\n  pattern {' '.join(ptoks)}\n"
                               f"  given   {' '.join(ctoks)}")

@@ -33,7 +33,7 @@ Proofs are written compressed, as scripts/pm_mm/pm_mm.py writes pm.mm's.
 Nothing here checks a proof or a `$d`: the verifiers do (tests/test_pm_ramified.py). A theorem the writer
 cannot write is reported with the reason, never written half.
 """
-from mmkit import JUDGMENTS, read_db, Builder, Step, Hyp, MMError, Parser, Tree, match, rpn_of_tree, wrap
+from mmkit import read_db, Builder, Step, Hyp, MMError, Parser, Tree, match, rpn_of_tree, wrap
 
 __version__ = "0.2.0"
 
@@ -564,7 +564,7 @@ class CBuilder(Builder):
         pairs = list(zip(a.essentials, kid))
         trees = []
         for m, (rpn_k, ctoks) in pairs:
-            tc = "wff" if m[2][0] in JUDGMENTS else m[2][0]
+            tc = "wff" if m[2][0] == "|-" else m[2][0]
             trees.append((fparser.parse(m[2][1:], tc), self.parse(ctoks[1:], tc), m[2][0] == ctoks[0]))
         best = None
         for order in (range(len(pairs)), range(len(pairs) - 1, -1, -1)):

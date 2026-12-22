@@ -14,7 +14,7 @@ them, and the `ax-` and `df-` statements again, in this reading (`lean_text`):
   - a formula is a `QF V`, `( \\ x . p )` is `fun x => p`, `( ph y )` is `ph y`, and the signs are `PM.QF`'s;
   - `|- A` is `QThm S A`, for an arbitrary system S (with `S.red = true` for ✱12·1 and ✱12·11 only), and
     `|- [ A =Df B ]` is `A = B`, the two sides the same formula of Lean, whatever the variables are;
-  - `Lowest A` (metamath/pm-ramified-compr.mm, scripts/pm_mm/ramified_compr.py) is `Lvl A 1`: A may be a value
+  - `|- Lowest A` (metamath/pm-ramified-compr.mm, scripts/pm_mm/ramified_compr.py) is `Lvl A 1`: A may be a value
     of a function of order 1, a real function variable counting at its own order (p. 55). For the two rules
     of comprehension, S has comprehension (`S.compr = true`) and its style admits at `fn1 .ind 0` and
     `fn2 .ind .ind 0` every formula of which each value is of order 1; the generated file first proves
@@ -36,8 +36,9 @@ The proofs of the congruence rules use `funext`, so `Quot.sound`, a Lean axiom: 
 at every argument. No theorem of `PM` is involved.
 
 What follows, by an induction over a Metamath proof that no program carries out, covers the file's own proofs
-and not every proof from its assumptions: no step of a proof may put a judgment in for a formula variable, since
-a judgment is not a `QF V`, and none of the file's does (pm_ramified.py, check 8). A theorem of the file that
+and not every proof from its assumptions: no step of a proof may put a judgment, or a `Lowest A`, in for a formula
+variable, since neither is a `QF V`, and none of the file's does (pm_ramified.py, check 8; ramified_compr.py, check
+4). A theorem of the file that
 states a formula is then, in this reading and under its translated hypotheses, a theorem of `PM.QThm` at every V
 with a variable of each of the three types; the nine judgment lemmas are equalities of Lean formulas. The
 condition on V supplies the variables a Metamath proof may use and its statement not show: the file proves
@@ -53,7 +54,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from mmkit import JUDGMENTS, read_db, Parser, MMError, term_builders  # noqa: E402
+from mmkit import read_db, Parser, MMError, term_builders  # noqa: E402
 
 __version__ = "0.2.0"
 
@@ -172,10 +173,10 @@ class Reading:
         raise MMError(f"no Lean reading of the syntax axiom {t.label}")
 
     def asserted(self, toks):
-        """A statement for all the variables: an equation for `|- [ A =Df B ]`, `QThm S A` for any other
-        `|- A`, `Lvl A 1` for `Lowest A`."""
+        """A statement for all the variables: an equation for `|- [ A =Df B ]`, `Lvl A 1` for
+        `|- Lowest A`, `QThm S A` for any other `|- A`."""
         t = self.parser.parse(toks[1:], "wff")
-        body = (f"Lvl {self.term(t)} 1" if toks[0] == "Lowest"
+        body = (f"Lvl {self.term(t.kids[0])} 1" if t.label == "wlow"
                 else f"{self.term(t.kids[0])} = {self.term(t.kids[1])}" if t.label == "wdf"
                 else f"QThm S {self.term(t)}")
         env = "".join(f"∀ {ident(v)} : {TY[self.vars[v]]}, " for v in self.env)
@@ -215,7 +216,7 @@ class Reading:
 
 
 def assumptions(db):
-    return [db.labels[lab] for lab in db.order if db.labels[lab].kind == "$a" and db.labels[lab].toks[0] in JUDGMENTS]
+    return [db.labels[lab] for lab in db.order if db.labels[lab].kind == "$a" and db.labels[lab].toks[0] == "|-"]
 
 
 def lean_text(cases, db):

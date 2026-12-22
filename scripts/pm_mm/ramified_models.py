@@ -31,7 +31,8 @@ and a set of functions of two individuals for `p2` (truth tables), none of the t
     by (f), which this reading keeps; what it shows is about proofs from the file's assumptions, and it is not
     the sense PM gives the quantifiers;
   - `[ A =Df B ]` is true when A and B have the same value, wherever it stands: a judgment is a formula for
-    Metamath, so a proof may put one in for a formula variable, and this reading covers such proofs too;
+    Metamath, so a proof may put one in for a formula variable, and this reading covers such proofs too, and, by
+    what comes next, those that put in a `Lowest A`;
   - a formula or function variable of a statement may be given any value whatever, depending on the values of
     the statement's variables except those a `$d` keeps out of it; two variables of one sort with no `$d`
     between them may be the same variable (each identification is tried: ramified_sound.identifications);
@@ -159,8 +160,6 @@ class Reading:
         k = tuple(toks)
         if k not in self.trees:
             self.trees[k] = self.parser.parse(toks[1:], "wff")
-        if toks[0] == "Lowest":
-            return self.lowest(self.trees[k], env, known)
         return self.val(self.trees[k], env, known)
 
     def lowest(self, t, env, known):
@@ -197,6 +196,8 @@ class Reading:
             return lambda v: self.val(body, {**env, x: v}, known)
         if t.label in APPLY:
             return self.val(kids[0], env, known)(self.val(kids[1], env, known))
+        if t.label == "wlow":
+            return self.lowest(kids[0], env, known)
         if t.label == "wapp1":
             f, x = (self.val(k, env, known) for k in kids)
             return f[x]
@@ -253,7 +254,7 @@ class Reading:
 def counterexample(st, db, variables, dvs, hyps, concl):
     """None if the rule from `hyps` to `concl` holds in the structure; else (identification, values of the
     variables, the truth values given to the other variables' entries) that break it."""
-    if any(toks[0] == "Lowest" for toks in [concl, *hyps]):
+    if any("Lowest" in toks for toks in [concl, *hyps]):
         variables = {**variables, HIDDEN: "ind"}
         dvs = dvs | {frozenset((HIDDEN, v)) for v, k in variables.items() if k == "ind" and v != HIDDEN}
     for rep in identifications(variables, dvs):

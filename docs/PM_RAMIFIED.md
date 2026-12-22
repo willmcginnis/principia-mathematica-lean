@@ -121,9 +121,10 @@ difference in this file.
 
 It holds 149 of the 152 theorems of Part 6 of `pm-ramified.mm`, all but ✱12·1, ✱12·11 and ✱13·101; eight
 assumptions about formulas of the lowest order (Part 7), with which it has 81 that assert something; and the
-theorems of the next section (Part 8). It adds no way to build a formula.
+theorems of the next section (Part 8). It has one more way to build a formula, `Lowest p`, which states a condition
+on p and is no formula of PM.
 
-**The principle.** `Lowest A` says that the formula A is built by these clauses, and by nothing else:
+**The principle.** `|- Lowest A` says that the formula A is built by these clauses, and by nothing else:
 
 | Clause | In words |
 |---|---|
@@ -137,6 +138,46 @@ and y. They have the form of ✱12·1 and ✱12·11, with A in place of a functi
 hypothesis `cmp-1` would be ✱12·1. There is no clause for a letter φ or p, "a function … whose order, relatively
 to its argument, is not given" (p. 173), and none for a quantifier over predicative functions, which "gives us a
 second-order function of x" (p. 55).
+
+**A condition written as a formula.** `Lowest A` is a formula of the file, as a judgment `[ A =Df B ]` is, and for the
+reason given in [PM_MM.md](PM_MM.md): mmj2, a verifier that also checks that a file's statements form a grammar, takes
+any sort but `|-` for one that builds expressions, whose statements may have no hypotheses. So Metamath allows a proof
+to put a `Lowest A` in for the variable p, and `( Lowest q \/ -. Lowest q )` can be proved, which says nothing in PM. No
+proof in the file does this (checked), and proofs that do it prove no further formula without `Lowest`:
+
+<details>
+<summary>Why nothing more is proved</summary>
+
+Call *strict* the file in which `Lowest`, like `|-`, only asserts, so that `Lowest A` stands at the head of a statement
+and is no formula. What the strict file proves, this file proves, by the same proof, with `|- Lowest A` for `Lowest A`.
+
+**Claim.** Let A be a formula without `Lowest`. If this file proves `|- A` from no hypotheses, so does the strict file.
+If this file proves `|- Lowest A` from none, the strict file proves `Lowest A`.
+
+**Proof.** Write the proof out until it cites assumptions only. Let t be a formula variable that is not in it, with a
+`$d` between t and each individual and predicative variable. In every expression of the proof replace the parts
+`Lowest B`, the innermost first, as follows. Let B\* be B with the replacements inside it made. Put ( t ⊃ t ) for
+`Lowest B` if the strict file proves `Lowest B*`, under the `$d` of the proof and those of t, and ∼( t ⊃ t ) if it does
+not. This turns each expression E into an expression E\* of the strict file, brings in no variable but t, and leaves
+every other sign as it is. We show, step by step, that the strict file proves `|- E*` for each step `|- E` of the proof.
+
+- *If it does so for a step `|- Lowest B`, it proves `Lowest B*`.* Otherwise it would prove ∼( t ⊃ t ), which is false in
+  the first structure [below](#what-has-no-proof), where every assumption of the strict file is true.
+- *A step that cites an assumption without `Lowest`*, with expressions σ(v) for its variables v: the same assumption,
+  with σ(v)\* for v, gives `|- E*` from the starred premises. Its `$d` conditions hold, since t is the only new variable
+  and no assumption has a `$d` between two formula or function variables.
+- *A step that cites a clause of `Lowest`, or `cmp-1` or `cmp-2`.* By the first remark the strict file proves the
+  premises in its own form. So it proves the conclusion: for `cmp-1` and `cmp-2` that is `|- E*`, and for a clause it is
+  `Lowest C*`, where E is `Lowest C`. Then E\* is ( t ⊃ t ), which is ✱2·08.
+
+The last step is the claim, since A\* is A; for `|- Lowest A` use the first remark once more. ∎
+
+The same proof serves for theorems with hypotheses `|- Lowest B`, B without `Lowest`, such as `c13.101`, since in the
+first structure every `Lowest B` is true. No program checks this argument. The results on
+[what has no proof](#what-has-no-proof) do not rest on it: the structures give a `Lowest A` a truth value wherever it
+stands.
+
+</details>
 
 **Whether it is PM's.** On one reading PM takes it for granted. P. 55 says of a second-order function f!(φ!ẑ,
 x): "If our function contains no first-order function as apparent variable, we shall obtain a predicative
@@ -182,8 +223,8 @@ order added, `pm-ramified-compr.mm` proves:
 
 | Theorem | Statement | The function, and its order |
 |---|---|---|
-| `c13.101` | if `Lowest p`: x = y . ⊃ . p(x) ⊃ p(y) | any of the lowest order: 1 |
-| `c13.12` | if `Lowest p`: x = y . ⊃ . p(x) ≡ p(y) | the same |
+| `c13.101` | if `\|- Lowest p`: x = y . ⊃ . p(x) ⊃ p(y) | any of the lowest order: 1 |
+| `c13.12` | if `\|- Lowest p`: x = y . ⊃ . p(x) ≡ p(y) | the same |
 | `c13.101-left`, `c13.101-right`, `c13.101-both` | x = y . ⊃ . f!(x, z) ⊃ f!(y, z), and at f!(z, x), f!(x, x) | 1, matrices |
 | `c13.101-all` | x = y . ⊃ : (z) . f!(x, z) . ⊃ . (z) . f!(y, z) | 1, not a matrix (`lo-all`) |
 | `c13.12-all` | x = y . ⊃ :. (z) . f!(x, z) ∨ f!(z, z) . ≡ . (z) . f!(y, z) ∨ f!(z, z) | 1, by the step for a quantifier below, not by `lo-all` |
@@ -406,8 +447,9 @@ They are about `PM.QThm`, and about functions of a stated order.
 - **The proofs** written from Lean apply the rules and theorems that the Lean proofs apply.
 - **The assumptions** are each proved in Lean, in a stated reading, the rules on judgments included, and are all
   true in the first structure of each file.
-- **Not checked by any program**: the induction over all A above; the step from the assumptions to the theorems, in
-  a structure and in Lean, which is proved in words; and the infinite structure.
+- **Not checked by any program**: the induction over all A above; the argument that `Lowest A` as a formula adds
+  nothing; the step from the assumptions to the theorems, in a structure and in Lean, which is proved in words; and the
+  infinite structure.
 
 <details>
 <summary>The checks in detail</summary>
@@ -430,13 +472,14 @@ byte and fails unless, among other things (its docstring lists them all):
 - no proof puts a judgment in for a formula variable, which Metamath would allow.
 
 `python3 scripts/pm_mm/ramified_compr.py --check` does the same for `pm-ramified-compr.mm`. Its Parts 1 to 6
-must be those of `pm-ramified.mm` without the axiom, its new assumptions the eight of Part 7, and the proofs of
-Part 6 are compared with Lean's again. Nine of its new theorems are written from Lean (PM/IdentLowest.lean and
-what it imports), and their statements and citations are compared with Lean's in the same way. `bt-both` and the
-theorems of the table above, whose proofs use Part 7, have no Lean statement in this notation to be compared
-with: their hypotheses, conclusions and `$d` are compared with a table written by hand in
-`tests/test_pm_ramified_compr.py`. The checks on what builds a formula and on judgments put in for formulas cover
-the whole file.
+must be those of `pm-ramified.mm` without the axiom, its new assumptions the eight of Part 7 beside the
+statement `wlow`, which builds `Lowest p`, and the proofs of Part 6 are compared with Lean's again. Nine of its
+new theorems are written from Lean (PM/IdentLowest.lean and what it imports), and their statements and citations
+are compared with Lean's in the same way. `bt-both` and the theorems of the table above, whose proofs use Part
+7, have no Lean statement in this notation to be compared with: their hypotheses, conclusions and `$d` are
+compared with a table written by hand in `tests/test_pm_ramified_compr.py`. The checks on what builds a formula
+and on judgments put in for formulas cover the whole file, and no proof of it puts a `Lowest A` in for a formula
+variable.
 
 `--check` does not ask whether a judgment rule is true. With the `$d y z` of `cv-ball00` dropped in the
 generator it passes, and the verifiers accept the file. The next two programs refuse it.
@@ -449,7 +492,7 @@ variables with no `$d` between them may be the same: each such case is a Lean st
 The proofs for the rules under a quantifier use Lean's axiom `Quot.sound`, through `funext`.
 
 With `metamath/pm-ramified-compr.mm` as its argument it has Lean prove that file's assumptions, as 195 Lean
-statements. `Lowest A` is read as "A may be a value of a function of order 1" (`Lvl A 1`), and `cmp-1` and
+statements. `|- Lowest A` is read as "A may be a value of a function of order 1" (`Lvl A 1`), and `cmp-1` and
 `cmp-2` as `QThm.compr1` and `QThm.compr2` (PM/Quant.lean) for a system with comprehension that admits such
 formulas at the types of the predicative functions of one and of two individuals.
 
@@ -468,9 +511,9 @@ counterexample to each of the 78.
 - **From the assumptions to `PM.QThm`.** Take the reading at a family V with a variable of each of the three
   types. Each theorem that states a formula, with its translated hypotheses, is then a theorem of `PM.QThm`;
   each judgment lemma is an equality of Lean formulas. This is an induction over the files' own proofs, which no
-  program carries out. It covers them because none builds a judgment as an argument of a formula: a judgment
-  inside a formula has no reading in Lean. It does not cover every proof that could be written from these
-  assumptions. The finite structures do: they give a judgment a truth value wherever it stands.
+  program carries out. It covers them because none builds a judgment or a `Lowest A` as an argument of a formula:
+  inside a formula neither has a reading in Lean. It does not cover every proof that could be written from these
+  assumptions. The finite structures do: they give both a truth value wherever they stand.
 - **That the reading is not trivial.** A variable of each type is needed because a Metamath proof may use a
   variable its statement does not show. It does not exclude triviality: at the family with exactly one variable
   of each type, `PM.QThm` with reducibility proves every formula (`trap_unit`, PM/Trap.lean;
@@ -510,12 +553,15 @@ so that for a `$d` between x and y the places ρ(x) and ρ(y) differ, and for a 
 I(v) does not depend on ρ(x). In an instance each expression E has a value E[s] at an assignment s: x has
 s(ρ(x)); v has I(v)(s); `( \ x . A )` has the function that takes d to A[s′], where s′ is s with d at ρ(x);
 `( ph x )` has the value of ph at that of x; and each other sign has the meaning `ramified_models.py` gives it,
-`[ A =Df B ]` being true at s when A[s] and B[s] are equal. This defines one value for E, because E is built up
-in one way only: it is a variable, or begins with `-.`, `[` or `(`; as brackets pair, its parts are found from
-left to right; and the constants between them, with the sorts of the parts, tell which syntax axiom was used.
+`[ A =Df B ]` being true at s when A[s] and B[s] are equal. Whether `Lowest A` is true at s is the structure's
+to say: it is a condition on the function that takes each assignment s′ to A[s′], and it may depend on the
+values s gives to the places of sort `p1` and `p2` on which that function depends, and on no other place. In a
+structure with constant functions only, it is that A[s′] is A[s] for every s′ that gives the places of sort `p1`
+and `p2` the values s gives them. This defines one value for E, because E is built up in one way only: it is a
+variable, or begins with `-.`, `Lowest`, `[` or `(`; as brackets pair, its parts are found from left to right;
+and the constants between them, with the sorts of the parts, tell which syntax axiom was used.
 
-**Truth.** In an instance, `|- A` is *true* if A[s] is true for every s, and `Lowest A` is true if it is so in
-the structure's reading, a condition on the function that takes s to A[s]. A statement with its hypotheses
+**Truth.** In an instance, `|- A` is *true* if A[s] is true for every s. A statement with its hypotheses
 *holds* if its conclusion is true in each instance in which all its hypotheses are.
 
 **Two remarks.** (1) If E[s] depends on a place, then the place is ρ(x) for an x in E, or I(v) depends on it for
@@ -532,7 +578,7 @@ both sides.
 which its hypotheses are true. Its proof may use variables that T does not mention: give those of the sorts
 `ind`, `p1`, `p2` places that differ from each other and from every place used so far, those ρ gives and those
 an I(v) depends on, and give the others constant functions. Now all the `$d` of the proof are respected. We show
-that each step of the proof that begins with `|-` or `Lowest` is true in this instance (ρ, I); the others build
+that each step of the proof that begins with `|-` is true in this instance (ρ, I); the others build
 formulas and terms. A hypothesis of T is. Any other such step cites a statement B, an assumption or an earlier
 theorem, with expressions σ(v) for its variables. Then (ρ′, I′) is an instance of B. For a `$d` of B between a
 and b, Metamath requires that σ(a) and σ(b) have no variable in common and that every variable of one has a `$d`
@@ -544,13 +590,14 @@ function variables is not needed.) The hypotheses of B, with σ applied, are ear
 (ρ′, I′), and by (2) the step is true in (ρ, I). The last step is the conclusion of T. ∎
 
 **What the evaluator tries is enough.** Suppose an assumption does not hold: in some instance its hypotheses are
-true and its conclusion is not. If the conclusion is `|- A`, it is false at some s. Keep s fixed at every place
-but the ρ(x); what is left is a value for each of the statement's variables, depending on those a `$d` does not
-keep out, and an identification of some of them, and the evaluator tries all of these. If the conclusion is
-`Lowest A`, in a structure with constant functions only, there are s and s′ that give `p1` and `p2` places the same
-values, with A[s] and A[s′] different. The evaluator adds one individual variable to such a statement, which
-every formula variable may depend on; let its two values stand for the values s and s′ give to the other places
-of sort `ind`. This too is among the cases tried.
+true and its conclusion is not. In an assumption `Lowest` stands only right after `|-`. If the conclusion is
+`|- A`, A without `Lowest`, it is false at some s. Keep s fixed at every place but the ρ(x); what is left is a
+value for each of the statement's variables, depending on those a `$d` does not keep out, and an identification
+of some of them, and the evaluator tries all of these. If the conclusion is `|- Lowest A`, in a structure with
+constant functions only, there are s and s′ that give `p1` and `p2` places the same values, with A[s] and A[s′]
+different. The evaluator adds one individual variable to such a statement, which every formula variable may
+depend on; let its two values stand for the values s and s′ give to the other places of sort `ind`. This too is
+among the cases tried.
 
 </details>
 

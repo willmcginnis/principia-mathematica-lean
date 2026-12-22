@@ -14,7 +14,7 @@ that are open").
 The principle is a part of what PM says on p. 55: "If our function contains no first-order function as apparent
 variable, we shall obtain a predicative function of x if we assign a value to φ!ẑ." The file has it for φ!x and its
 like, not for f!(φ!ẑ, x) with f a variable. PM never states it as a proposition. Part 7 states
-it for the file's finite syntax: `Lowest A` says that the formula A is built from f!x and f!(x, y), f a variable
+it for the file's finite syntax: `|- Lowest A` says that the formula A is built from f!x and f!(x, y), f a variable
 for a predicative function of individuals, by ∼, ∨ and quantifiers over individuals (clauses `lo-…`); a letter
 for a function or proposition whose order is not given (p. 173) has no clause, nor has a quantifier over
 predicative functions. `cmp-1` and `cmp-2` say that such a formula, as a function of one or of two individuals,
@@ -48,7 +48,7 @@ The checks (`problems`), each a reason to exit 1:
      (pm_ramified.citation_problems), the Lean proofs being read again for this file.
   4. Each statement that builds a formula or a term is the one data/pm_mm_ramified_syntax.txt lists by hand, with
      no hypothesis and no `$d`, and none builds a term of an atomic sort (pm_ramified.syntax_problems,
-     mmkit.term_builders). No proof puts a judgment in for a formula variable.
+     mmkit.term_builders). No proof puts a judgment, or a `Lowest A`, in for a formula variable.
   5. The claims of CLAIMS hold in the finite structures (scripts/pm_mm/ramified_models.py).
 What a proof uses is read from the steps it takes, not from the labels it lists (pm_ramified.cited).
 scripts/pm_mm/ramified_sound.py on the file has Lean prove its assumptions, those of Part 7 included. That a proof
@@ -64,12 +64,12 @@ import sys
 import tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from mmkit import JUDGMENTS, read_db, tokenize, proofs, term_builders, Step, Hyp, MMError  # noqa: E402
+from mmkit import read_db, tokenize, proofs, term_builders, Step, Hyp, MMError  # noqa: E402
 import pm_ramified  # noqa: E402
 import ramified_models  # noqa: E402
 import ramified_writer  # noqa: E402
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 BASE = ROOT / "metamath" / "pm-ramified.mm"
@@ -83,7 +83,7 @@ PART8_ROOTS = ["PM.ident_imp_of_rep", "PM.impIff_neg", "PM.impIff_or", "PM.impIf
                "PM.ident_left_congr", "PM.q13_15"]
 ROOTS = PART8_ROOTS + ["PM." + r for r in pm_ramified.roots() if r not in ("q12_1", "q12_11", "q13_101")]
 
-ASSUMED = ["lo-app1", "lo-app2", "lo-neg", "lo-or", "lo-all", "lo-conv", "cmp-1", "cmp-2"]
+ASSUMED = ["wlow", "lo-app1", "lo-app2", "lo-neg", "lo-or", "lo-all", "lo-conv", "cmp-1", "cmp-2"]
 LETTERS = {"ab0", "ab00", "ab000", "ab1", "ab2"}         # sorts of letters for functions of any order
 
 PART7 = r"""
@@ -94,22 +94,26 @@ $( ---- `Lowest A`: A is of the lowest order. It is built from f!x and f!(x, y),
    clause for a letter p, ph, ... whose order is not given (p. 173), none for a quantifier over predicative
    functions, and none for f!(ph!z, x) with f a variable: the file has no variable for such an f. lo-all is the
    clause that the reading of a predicative function as a matrix (p. 172: no apparent variable) leaves out.
-   `Lowest` is a typecode, not a sign: no formula contains it. $)
+   `Lowest A` is a wff, as [ A =Df B ] is, because mmj2 takes any typecode but |- for one that builds
+   expressions, whose statements may have no hypotheses. It is no formula of PM. No proof below puts one in for a
+   wff variable (scripts/pm_mm/ramified_compr.py checks it); docs/PM_RAMIFIED.md argues that proofs that did would
+   prove no further formula without `Lowest`. $)
 $c Lowest $.
-lo-app1 $a Lowest ( f! x ) $.
-lo-app2 $a Lowest ( f!! x y ) $.
-${ lo-neg.1 $e Lowest p $. lo-neg $a Lowest -. p $. $}
-${ lo-or.1 $e Lowest p $. lo-or.2 $e Lowest q $. lo-or $a Lowest ( p \/ q ) $. $}
-${ lo-all.1 $e Lowest p $. lo-all $a Lowest ( all ( \ x . p ) ) $. $}
+wlow $a wff Lowest p $.
+lo-app1 $a |- Lowest ( f! x ) $.
+lo-app2 $a |- Lowest ( f!! x y ) $.
+${ lo-neg.1 $e |- Lowest p $. lo-neg $a |- Lowest -. p $. $}
+${ lo-or.1 $e |- Lowest p $. lo-or.2 $e |- Lowest q $. lo-or $a |- Lowest ( p \/ q ) $. $}
+${ lo-all.1 $e |- Lowest p $. lo-all $a |- Lowest ( all ( \ x . p ) ) $. $}
 $( The defined signs, and an abstraction applied to a variable: the same formula as one of the lowest order. $)
-${ lo-conv.1 $e Lowest p $. lo-conv.2 $e |- [ p =Df q ] $. lo-conv $a Lowest q $. $}
+${ lo-conv.1 $e |- Lowest p $. lo-conv.2 $e |- [ p =Df q ] $. lo-conv $a |- Lowest q $. $}
 
 $( ---- Comprehension at the lowest order: a formula of the lowest order, as a function of x (of x and y), is
    formally equivalent to a predicative function. Not a proposition of PM. The form is that of *12.1 and
    *12.11, with a formula of the lowest order in place of a function of any order. $)
-${ $d f! p $. cmp-1.1 $e Lowest p $.
+${ $d f! p $. cmp-1.1 $e |- Lowest p $.
   cmp-1 $a |- ( ex ( \ f! . ( fiff ( \ x . p ) ( \ x . ( f! x ) ) ) ) ) $. $}
-${ $d f!! p $. $d x y $. cmp-2.1 $e Lowest p $.
+${ $d f!! p $. $d x y $. cmp-2.1 $e |- Lowest p $.
   cmp-2 $a |- ( ex ( \ f!! . ( all ( \ x . ( all ( \ y . ( p <-> ( f!! x y ) ) ) ) ) ) ) ) $. $}
 """
 
@@ -142,8 +146,8 @@ CLAIMS = [
 # formula of the lowest order. ✱10·1, ✱10·11 and ✱10·12 at predicative functions of two individuals, which the
 # file does not make either, are ramified_models.P2_RULES, evaluated in every structure; ✱10·11 fails in FIXED
 STRONGER = r"""
-${ x-lo-all-p1.1 $e Lowest p $. x-lo-all-p1 $a Lowest ( all ( \ x! . p ) ) $. $}
-${ x-lo-all-p2.1 $e Lowest p $. x-lo-all-p2 $a Lowest ( all ( \ x!! . p ) ) $. $}
+${ x-lo-all-p1.1 $e |- Lowest p $. x-lo-all-p1 $a |- Lowest ( all ( \ x! . p ) ) $. $}
+${ x-lo-all-p2.1 $e |- Lowest p $. x-lo-all-p2 $a |- Lowest ( all ( \ x!! . p ) ) $. $}
 """
 
 
@@ -156,7 +160,7 @@ def at(body, v):
 
 
 def rep(low, body):
-    """cmp-1 at the function of w with the values `body`, `low` a proof of Lowest body."""
+    """cmp-1 at the function of w with the values `body`, `low` a proof of |- Lowest body."""
     return Step("cmp-1", [low], x="w", p=body)
 
 
@@ -233,10 +237,10 @@ BETA = ("bt-both", [], "|- [ ( ( \\ x . ( f!! x x ) ) y ) =Df ( f!! y y ) ]", be
 
 # (label, hypotheses, statement, proof, comment); w is the variable the function is a function of
 GLUE = [
-    ("c13.101", ["Lowest p"], f"|- ( ( x = y ) -> ( {at('p', 'x')} -> {at('p', 'y')} ) )",
+    ("c13.101", ["|- Lowest p"], f"|- ( ( x = y ) -> ( {at('p', 'x')} -> {at('p', 'y')} ) )",
      Step("ident_imp_of_rep", [rep(Hyp("c13.101.1"), "p")], ps="( \\ w . p )", x="x", y="y"),
      "*13.101 for a function of the lowest order, by cmp-1 in place of *12.1"),
-    ("c13.12", ["Lowest p"], f"|- ( ( x = y ) -> ( {at('p', 'x')} <-> {at('p', 'y')} ) )",
+    ("c13.12", ["|- Lowest p"], f"|- ( ( x = y ) -> ( {at('p', 'x')} <-> {at('p', 'y')} ) )",
      Step("qcomp", [imp(Hyp("c13.12.1"), "p"),
                     Step("qsyl", [negated(imp(Step("lo-neg", [Hyp("c13.12.1")]), "-. p")),
                                   Step("t2_17", p=at("p", "y"), q=at("p", "x"))],
@@ -404,13 +408,13 @@ def problems(text, base, reader, thms):
     if [a.label for a in assumed] != ASSUMED:
         out.append(f"the assumptions after Part 6 are {[a.label for a in assumed]}, not {ASSUMED}")
     for a in assumed:
-        if a.toks[0] not in JUDGMENTS:
+        if a.toks[0] != "|-" and a.label != "wlow":
             out.append(f"{a.label}: builds a term")
         if any("=" in m for m in [a.toks] + [h[2] for h in a.essentials]):
             out.append(f"{a.label}: mentions the sign of identity =")
         if LETTERS & set(a.variables().values()):
             out.append(f"{a.label}: mentions a letter for a function whose order is not given")
-    out += pm_ramified.syntax_problems(db) + term_builders(db, pm_ramified.ATOMIC)
+    out += pm_ramified.syntax_problems(db, OUT.name) + term_builders(db, pm_ramified.ATOMIC)
     try:
         decoded = proofs(text, db)
     except MMError as e:
@@ -440,6 +444,8 @@ def problems(text, base, reader, thms):
     for lab, labs in cites.items():
         if "wdf" in labs:
             out.append(f"{lab}: its proof puts a judgment in for a formula variable (it builds one with wdf)")
+        if "wlow" in labs:
+            out.append(f"{lab}: its proof puts `Lowest A` in for a formula variable (it builds one with wlow)")
     return out
 
 
@@ -472,9 +478,10 @@ def model_problems(text):
 def plant(kind, text):
     one = pm_ramified._replace_once
     if kind == "letter":                # a letter for a function of any order admitted
-        return one(text, "lo-app1 $a Lowest ( f! x ) $.", "lo-app1 $a Lowest ( f! x ) $.\nlo-bad $a Lowest ( ph x ) $.")
+        return one(text, "lo-app1 $a |- Lowest ( f! x ) $.",
+                   "lo-app1 $a |- Lowest ( f! x ) $.\nlo-bad $a |- Lowest ( ph x ) $.")
     if kind == "predicative-quantifier":
-        return one(text, "$( The defined signs, and", "${ lo-bad.1 $e Lowest p $. lo-bad $a Lowest ( all ( \\ x! . p ) ) $. $}\n"
+        return one(text, "$( The defined signs, and", "${ lo-bad.1 $e |- Lowest p $. lo-bad $a |- Lowest ( all ( \\ x! . p ) ) $. $}\n"
                    "$( The defined signs, and")
     if kind == "cmp-dv-off":            # comprehension at a formula that contains the bound f!
         return one(text, "${ $d f! p $. cmp-1.1 $e", "${ cmp-1.1 $e")
@@ -486,13 +493,16 @@ def plant(kind, text):
             i = text.index("\n${", text.index(f"$( {lab}: "))
             return text[i:text.index("\n$}", i)]
         return one(text, block("c13.101-left"), block("c13.101-right").replace("c13.101-right", "c13.101-left"))
+    if kind == "lowest-put-in":         # ✱1·2 at `Lowest q`: every verifier accepts the proof, and no formula of PM answers to it
+        return pm_ramified.probe(text, "pr-low", "|- ( ( Lowest q \\/ Lowest q ) -> Lowest q )", Step("ax-taut", p="Lowest q"))
     if kind == "without-comprehension":     # the proofs of GLUE without cmp-1
         i = text.index("${ $d f! p $. cmp-1.1")
         return text[:i] + text[text.index("$}", i) + 2:]
     raise SystemExit(f"unknown plant {kind}")
 
 
-PLANTS = ["letter", "predicative-quantifier", "cmp-dv-off", "wrong-clause", "left-for-right", "without-comprehension"]
+PLANTS = ["letter", "predicative-quantifier", "cmp-dv-off", "wrong-clause", "left-for-right", "lowest-put-in",
+          "without-comprehension"]
 
 
 def main(argv=None):

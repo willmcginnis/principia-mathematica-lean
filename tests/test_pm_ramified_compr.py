@@ -8,7 +8,7 @@ planted faults are each reported.
 TestVerifiers runs the three verifiers of tests/test_pm_mm.py, named by the same environment variables: each
 must accept the file, and not a copy in which a proof takes the clause for f!x at f!(x, z), nor one without the
 rule of comprehension; and each accepts a copy in which one theorem is another under its label, which the pinned
-statements catch.
+statements catch, and one in which a proof puts `Lowest q` in for a formula, which the script's checks catch.
 """
 import os
 import pathlib
@@ -29,14 +29,15 @@ import ramified_sound  # noqa: E402
 
 # the assumptions of Part 7: (hypotheses, statement, `$d` pairs), written here by hand
 PINNED = {
-    "lo-app1": ([], "Lowest ( f! x )", []),
-    "lo-app2": ([], "Lowest ( f!! x y )", []),
-    "lo-neg": (["Lowest p"], "Lowest -. p", []),
-    "lo-or": (["Lowest p", "Lowest q"], "Lowest ( p \\/ q )", []),
-    "lo-all": (["Lowest p"], "Lowest ( all ( \\ x . p ) )", []),
-    "lo-conv": (["Lowest p", "|- [ p =Df q ]"], "Lowest q", []),
-    "cmp-1": (["Lowest p"], "|- ( ex ( \\ f! . ( fiff ( \\ x . p ) ( \\ x . ( f! x ) ) ) ) )", [["f!", "p"]]),
-    "cmp-2": (["Lowest p"], "|- ( ex ( \\ f!! . ( all ( \\ x . ( all ( \\ y . ( p <-> ( f!! x y ) ) ) ) ) ) ) )",
+    "wlow": ([], "wff Lowest p", []),
+    "lo-app1": ([], "|- Lowest ( f! x )", []),
+    "lo-app2": ([], "|- Lowest ( f!! x y )", []),
+    "lo-neg": (["|- Lowest p"], "|- Lowest -. p", []),
+    "lo-or": (["|- Lowest p", "|- Lowest q"], "|- Lowest ( p \\/ q )", []),
+    "lo-all": (["|- Lowest p"], "|- Lowest ( all ( \\ x . p ) )", []),
+    "lo-conv": (["|- Lowest p", "|- [ p =Df q ]"], "|- Lowest q", []),
+    "cmp-1": (["|- Lowest p"], "|- ( ex ( \\ f! . ( fiff ( \\ x . p ) ( \\ x . ( f! x ) ) ) ) )", [["f!", "p"]]),
+    "cmp-2": (["|- Lowest p"], "|- ( ex ( \\ f!! . ( all ( \\ x . ( all ( \\ y . ( p <-> ( f!! x y ) ) ) ) ) ) ) )",
               [["f!!", "p"], ["x", "y"]]),
 }
 
@@ -45,8 +46,8 @@ PINNED = {
 # two sorts, such as f!! and z, excludes nothing
 THEOREMS = {
     "bt-both": ([], "|- [ ( ( \\ x . ( f!! x x ) ) y ) =Df ( f!! y y ) ]", [["f!!", "x"]]),
-    "c13.101": (["Lowest p"], "|- ( ( x = y ) -> ( ( ( \\ w . p ) x ) -> ( ( \\ w . p ) y ) ) )", []),
-    "c13.12": (["Lowest p"], "|- ( ( x = y ) -> ( ( ( \\ w . p ) x ) <-> ( ( \\ w . p ) y ) ) )", []),
+    "c13.101": (["|- Lowest p"], "|- ( ( x = y ) -> ( ( ( \\ w . p ) x ) -> ( ( \\ w . p ) y ) ) )", []),
+    "c13.12": (["|- Lowest p"], "|- ( ( x = y ) -> ( ( ( \\ w . p ) x ) <-> ( ( \\ w . p ) y ) ) )", []),
     "c13.101-left": ([], "|- ( ( x = y ) -> ( ( f!! x z ) -> ( f!! y z ) ) )", []),
     "c13.101-right": ([], "|- ( ( x = y ) -> ( ( f!! z x ) -> ( f!! z y ) ) )", []),
     "c13.101-both": ([], "|- ( ( x = y ) -> ( ( f!! x x ) -> ( f!! y y ) ) )", []),
@@ -118,7 +119,7 @@ class TestPmRamifiedCompr(unittest.TestCase):
         swapped = rc.plant("left-for-right", t)
         self.assertEqual(problems(swapped), [])
         self.assertEqual(not_as_pinned(rc.read_db(swapped), THEOREMS), ["c13.101-left"])
-        for old, new, lab in (("c13.101.1 $e Lowest p $.", "c13.101.1 $e Lowest -. p $.", "c13.101"),
+        for old, new, lab in (("c13.101.1 $e |- Lowest p $.", "c13.101.1 $e |- Lowest -. p $.", "c13.101"),
                               ("  c13.16 $p", "  $d x y $.\n  c13.16 $p", "c13.16")):
             with self.subTest(lab):
                 changed = pm_ramified._replace_once(t, old, new)
@@ -135,6 +136,7 @@ class TestPmRamifiedCompr(unittest.TestCase):
     def test_plants_fail(self):
         t = text()
         for kind, msg in (("letter", "lo-bad: mentions a letter"), ("predicative-quantifier", "'lo-bad'"),
+                          ("lowest-put-in", "pr-low: its proof puts `Lowest A` in for a formula variable"),
                           ("without-comprehension", "the assumptions after Part 6 are")):
             with self.subTest(kind):
                 bad = problems(rc.plant(kind, t))
@@ -188,7 +190,7 @@ class TestPmRamifiedCompr(unittest.TestCase):
 
     def test_the_page_gives_the_files_counts(self):
         db = rc.read_db(text())
-        says = [a for a in map(db.labels.get, db.order) if a.kind == "$a" and a.toks[0] in rc.JUDGMENTS]
+        says = [a for a in map(db.labels.get, db.order) if a.kind == "$a" and a.toks[0] == "|-"]
         page = " ".join((ROOT / "docs" / "PM_RAMIFIED.md").read_text(encoding="utf-8").split())
         n = sum(1 for a in says for _ in ramified_sound.identifications(a.variables(), a.dvs))
         self.assertIn(f"with which it has {len(says)} that assert something", page)
@@ -226,6 +228,15 @@ class TestModels(unittest.TestCase):
         out, found = rc.model_problems(text())
         self.assertEqual(out, [])
         self.assertEqual(len(found), len(rc.CLAIMS))
+
+    def test_lowest_inside_a_formula(self):
+        """The structures give `Lowest A` a truth value inside a formula too: the claims hold of the copy in which a
+        proof puts `Lowest q` in for a formula variable, and of two formulas with `Lowest` inside one is true and one
+        false."""
+        t = rc.plant("lowest-put-in", text())
+        self.assertEqual(rc.model_problems(t)[0], [])
+        extra = {**rc.NOT_IN_FILE, "true": ("|- ( Lowest p -> Lowest -. p )", []), "false": ("|- ( q \/ Lowest p )", [])}
+        self.assertEqual(ramified_models.problems(t, [(rc.ONLY_CONSTANT, set(), {"false"}, {"true"})], extra=extra)[0], [])
 
     def test_with_12_11_added(self):
         """With ✱12·11 added to the file every assumption is true in FIXED, and ✱12·1 and ✱13·101 are false, so
@@ -266,7 +277,7 @@ class TestModels(unittest.TestCase):
     def test_a_value_that_varies_is_not_lowest(self):
         """`Lowest` is read over individual variables the statement does not mention: a rule that would make any
         formula without x of the lowest order fails, although the statement's own variable cannot change it."""
-        t = text() + "\n${ $d x p $. lo-bad.1 $e Lowest q $. lo-bad $a Lowest ( p \\/ ( f! x ) ) $. $}\n"
+        t = text() + "\n${ $d x p $. lo-bad.1 $e |- Lowest q $. lo-bad $a |- Lowest ( p \\/ ( f! x ) ) $. $}\n"
         out = ramified_models.problems(t, [(rc.ONLY_CONSTANT, set(), set(), set())], extra=rc.NOT_IN_FILE)[0]
         self.assertTrue(any("['lo-bad']" in b for b in out), out)
 
@@ -282,7 +293,8 @@ class TestVerifiers(unittest.TestCase):
         got, out = pmt.verdict(var, rc.OUT)
         self.assertEqual(got, "accept", out[-2000:])
         with tempfile.TemporaryDirectory() as d:
-            for kind, want in (("wrong-clause", "reject"), ("without-comprehension", None), ("left-for-right", "accept")):
+            for kind, want in (("wrong-clause", "reject"), ("without-comprehension", None), ("left-for-right", "accept"),
+                               ("lowest-put-in", "accept")):
                 with self.subTest(kind):
                     p = pathlib.Path(d) / f"{kind}.mm"
                     p.write_bytes(rc.plant(kind, text()).encode("utf-8"))
