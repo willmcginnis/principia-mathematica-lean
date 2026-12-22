@@ -6,7 +6,8 @@ import PM.WithoutRed.Induction.Formulas
   - A value of a type of order N at most (an individual among them) is a sequence of values, one for each of the chains of
     PM/WithoutRed/Induction/Chains.lean. Two are equal at a condition if they are the same at almost all chains in it.
   - A value of a type of higher order is a function on the values of its arguments that respects their equality (`Resp1`, `Resp2`).
-    Two are equal at a condition if there they have the same values. No other function is left out, but for `Two`.
+    Two are equal at a condition if there they have the same values. Every function that respects equality is a value, except that
+    `Two` asks more of some.
   - `Two`: with g = `true`, a predicative function of two arguments has, for each value of the one, the values of a sequence in the
     other, where a predicative function of that other is of order N at most. This is for F!(φ!ẑ, x) as a predicative function
     of x (p. 55). "Has" is meant at densely many conditions.

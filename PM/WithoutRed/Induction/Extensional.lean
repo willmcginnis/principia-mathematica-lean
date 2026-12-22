@@ -10,7 +10,7 @@ import PM.WithoutRed.Induction.Structure
   - `φx ≡ₓ χx . ⊃ . φẑ = χẑ` for functions φ, χ of any one type, and likewise for functions of two arguments.
 
   Together they give `φx ≡ₓ χx . ⊃ . f(φẑ) ≡ f(χẑ)` for every function f of functions, of every order (`ext_functions`). In 1925 Russell
-  assumes that a function occurs in a proposition only through its values; this is that assumption inside one type. It does not
+  assumes that a function occurs in a proposition only through its values (p. xiv); this is that assumption inside one type. It does not
   carry anything from one order to another: here functions of different orders are not arguments of the same function.
 
   Both are true in the structure of PM/WithoutRed/Induction/Structure.lean (`ext_true`), so what is derived with them in a system of
