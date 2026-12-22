@@ -329,6 +329,16 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   family whose variables of x's type have decidable equality, by comprehension at a formula with a hole
   that compares variables (`nident_of_ne_compr`, `ident_imp_predicative_dec`): a fact about the encoding,
   not about PM's system ([SEMANTICS.md](SEMANTICS.md)).
+- `PM/IdentLowest.lean`: with comprehension and without ✱12·1, a real function variable counting at its own
+  order (p. 55), ✱13·12 for every function of an individual built from predicative function variables, of any
+  order, at every variable family (`ident_iff_ofPred`), by comprehension at f!x, f!(x, z) and the like. This
+  extends Russell's argument for one quantifier over first-order functions (Introduction to the second edition).
+  Four of the steps that use no rule beyond ✱1–✱11 are also in Metamath, in a file with comprehension at the
+  lowest order and without ✱12·1 and ✱12·11. There ✱13·101 has no proof for the letter ψ, a function of no
+  stated order, a result about the letter and not an example of a function that tells x from y when x = y
+  ([PM_RAMIFIED.md](PM_RAMIFIED.md)). With comprehension and ✱10's rules at predicative functions of two
+  individuals, which every system in Lean has, ✱12·11 gives ✱12·1 (`red1_of_red2_compr`); added to that Metamath
+  file, which lacks those rules, it does not.
 
 ## Models
 
