@@ -7,7 +7,8 @@ import PM.Star14
 
   Statements are read from the Gutenberg #78050 transcription of the 1910 print (its formula source),
   not from the scan images. Each proof follows PM's Dem. line by line, or uses the propositions of PM's
-  bracketed hint in PM's order; the comment on each Lean line gives PM's line or hint.
+  bracketed hint in PM's order, with the differences that its docstring or ledger row names (✱20·59 is not
+  proved by its Dem.); the comment on each Lean line gives PM's line or hint.
   `data/star20_ledger.json` records, per proposition, which cited propositions are used and which
   further ones were needed.
 

@@ -363,7 +363,7 @@ theorem q37_111 [Reducibility S] (R : V a → V b → QF V) (β : V b → QF V) 
   QThm.mp (q37_11 R β) (qdescClsE _ _)
 
 /-- ✱37·12 `⊢ : (β) . R''β = Q'β . ≡ . R_∈ = Q` [✱30·42 . ✱37·111·11]. ✱30·42 is for relations between terms; its
-    analogue for the kinds of argument here is `Kind.s30_42`, which is used at the expression R''β and does without
+    analogue for the kinds of argument here is `Kind.IsRel.s30_42`, which is used at the expression R''β and does without
     ✱37·111·11. Q is real, any Lean function of two classes: each member gives that Q is identical with a predicative
     relation, so that no premise is needed. -/
 theorem q37_12 [Reducibility S] (R : V a → V b → QF V) (Q : (V a → QF V) → (V b → QF V) → QF V) :

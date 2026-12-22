@@ -53,14 +53,15 @@ import PM.Star37
   (`Double.img`), as p. 312 says. Conversely, suppose ✱38·1, ✱38·101 and the first part of ✱38·12 for every u and for
   all x and y that predicative functions give: the three parts follow for such x and y (`check_star38_double_needed`).
 
-  The other reading, x ♀ y as a description (ιv)Φ(v, x, y) like the R'y of ✱30, is at the end of the file, with its
-  own ✱38·1 to ✱38·131 and with ✱38·22 to ✱38·31 (`check_star38_1_desc` and those after it). There x ♀ y has a scope.
+  The other reading, x ♀ y as a description (ιv)Φ(v, x, y) like the R'y of ✱30, is at the end of the file. There x ♀ y
+  has a scope, and ✱38·1 to ✱38·131 are proved separately (`check_star38_1_desc` and those after it). `Double.ofDesc`
+  proves the condition for α ♀,, y, which gives ✱38·22, ✱38·23 and the first links of ✱38·3 and ✱38·31.
   The function was taken for the numbered propositions because PM's own examples are classes and relations, which are
   functions of this sort here, and because an instance is then a proposition about α ∩ β itself. With the description
   it would be about (ιγ)(γ = α ∩ β).
 
-  Real letters. In ✱38·1, ✱38·101, ✱38·11, ✱38·12, ✱38·22 and ✱38·23 a real letter that stands as the argument of a
-  relation has the premise (∃φ) . y = φ!, that y is given by some predicative function (`symGiven`). For a term, a
+  Real letters. Six propositions have a premise that certain real letters are given by some predicative function, for y
+  (∃φ) . y = φ! (`symGiven`): y in ✱38·1, x in ✱38·101, x and y in ✱38·11 and ✱38·12, α and y in ✱38·22 and ✱38·23. For a term, a
   class of terms and a relation between terms it is a theorem (`Arg.given_ind`, `Arg.given_cls`, `Arg.given_rel`;
   ✱12·1, ✱12·11). For a class of classes, or a class of any other kind of thing, it holds when the defining function
   is extensional (`Arg.given_of_ext`), which PM treats as automatic (✱20·11, p. 200). It is proved for every class of
@@ -709,7 +710,8 @@ theorem not_qthm_star38_relProd_comm (S : Sys twoModel.den) :
 
   Here x ♀ y is (ιv)Φ(v, x, y) for a condition Φ, as R'y is (ιx)(xRy) in ✱30, and has a scope: u = x ♀ y is
   `[(ιv)Φ(v, x, y)] . u = (ιv)Φ(v, x, y)`. PM's (x, y) . E!(x ♀ y) is then ✱14·02 as it stands. α ♀,, y is a class, not
-  a description, so that ✱38·22 to ✱38·31 for it are had from the numbered propositions by `Double.ofDesc`. -/
+  a description, so that ✱38·22, ✱38·23 and the first links of ✱38·3 and ✱38·31 for it are had from the numbered
+  propositions by `Double.ofDesc`. -/
 
 namespace QF
 /-- ✱38·01 with x ♀ y a description. -/

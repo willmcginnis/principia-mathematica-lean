@@ -63,7 +63,8 @@ import PM.Star34
   Neither the Errata page of Vol I nor the list in Vol II has an entry for the last three.
 
   Each proof follows PM's Dem. line by line, with the differences its docstring names, or, where PM gives only a
-  bracketed hint, is built from the hint, not always in its order; the comments give PM's lines and hints. For "Similar
+  bracketed hint, is built from the hint, not always in its order; ✱35·94, ✱35·941 and ✱35·942 are not proved by their hints
+  (above). The comments give PM's lines and hints. For "Similar
   proof", "Proof similar to that of" and "Proof as in" the proof followed is that of the proposition named in the
   docstring. ✱35·101, ·102, ·103, ·472, ·473 and ·474 have no proof or hint in the print: the first three follow
   ✱35·1, ✱35·472 follows ✱35·471, and ✱35·473 and ✱35·474 are got from these two by ✱35·21. A step that PM takes
