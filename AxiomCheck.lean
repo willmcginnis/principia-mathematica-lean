@@ -4188,6 +4188,7 @@ import PM
 #print axioms PM.WithoutRed.written_reach_ext
 #print axioms PM.WithoutRed.both_written
 #print axioms PM.WithoutRed.both_orders
+#print axioms PM.WithoutRed.both_red
 #print axioms PM.WithoutRed.relEq_of_rep
 #print axioms PM.WithoutRed.both_89
 #print axioms PM.WithoutRed.written_inv

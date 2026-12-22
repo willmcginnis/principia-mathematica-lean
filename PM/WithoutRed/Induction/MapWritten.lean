@@ -1,4 +1,5 @@
 import PM.WithoutRed.Induction.NoDefinition
+import PM.WithoutRed.Induction.Grant
 import PM.WithoutRed.Induction.Limits
 import PM.WithoutRed.Selected
 /-!
@@ -6,16 +7,17 @@ import PM.WithoutRed.Selected
   (PM/WithoutRed/Constant.lean).
 
   `sysWritten` counts as predicative every formula written out in predicative function variables, a part without x being any formula
-  whatever, also under a quantifier. So (∃z) . z = x . ψz is predicative there for every ψ, whatever its order and its apparent
-  variables. That is not PM's rule for orders (p. 56), and the system is not of the kind `Below g N`.
+  whatever, also under a quantifier. So F!(φ!ẑ, x) is predicative in x there for every F!. And so is (∃z) . z = x . ψz for every ψ,
+  whatever its order and its apparent variables. That is not PM's rule for orders (p. 56), and the system is not of the kind `Below g N`.
 
   With ✱13·101 for functions of every order (∃z) . z = x . ψz is equivalent to ψx. So then ✱12·1 and ✱12·11 are back, for every
   formula written out (`written_12_1_ext`, `written_12_11_ext`), and induction with them. Induction by classes of the first order holds
   for every property written out (`written_induction_ext`), and what these reach is reached by the classes of every order
   (`written_reach_ext`). If the system has comprehension by orders besides, ✱89·29, ✱89·33 and ✱89·34 are theorems of it for all
-  orders, though it has neither axiom (`both_89`; it is consistent, by `ext_consistent`). So what Refuted.lean, NoDefinition.lean and
-  Page55.lean say of their systems cannot be said of every system without the axiom. It depends on which formulas count as
-  predicative.
+  orders, though it has neither axiom (`both_89`; it is consistent, by `ext_consistent`). For ✱89·34, and for the two others as
+  equivalences, ✱13·101 is not needed then: F! is any function of its order and F!(φ!ẑ, x) always predicative in x, and that is ✱12·1 for
+  functions of every order (`both_red`, by Grant.lean). So what Refuted.lean, NoDefinition.lean and Page55.lean say of their systems
+  cannot be said of every system without the axiom. It depends on which formulas count as predicative.
 
   In `sysWritten` alone:
   - Induction by classes of the first order holds for every property ψ, but for the terms identical with the first
@@ -115,6 +117,9 @@ def styleBoth : Style V where
 abbrev sysBoth : Sys V := Sys.predicative styleBoth
 theorem both_written : AllWritten (sysBoth (V := V)) := ⟨rfl, fun _ h => .inl ⟨rfl, h⟩, fun _ h => .inl ⟨rfl, h⟩⟩
 theorem both_orders : Orders (sysBoth (V := V)) := { compr := rfl, one := fun _ h => .inr h, two := fun _ h => .inr h }
+/-- F!(z, x) is predicative in x there for every F!, and F! is any function of its order. So ✱12·1 is back for functions of every order
+    (`red_of_grant`), without ✱13·101. -/
+theorem both_red (a : Ty) : Red (sysBoth (V := V)) a := red_of_grant both_orders fun _ F z => written_12_1 both_written (.right F z)
 /-- `ψ(x, y) . ≡_{x,y} . χ(x, y) . ⊃ . x̂ŷψ(x, y) = x̂ŷχ(x, y)` if ψ has a predicative equivalent (one half of ✱21·15). -/
 theorem relEq_of_rep {S : Sys V} {A : QF V → Prop} {a b : Ty} {ψ χ : V a → V b → QF V}
     (h : QThmWith S A (ex (τ := Ty.pred2 a b) fun f => fiff2 ψ fun x y => .app2 f x y)) (k : QThmWith S A (fiff2 ψ χ)) :
@@ -129,22 +134,16 @@ theorem relEq_of_rep {S : Sys V} {A : QF V → Prop} {a b : Ty} {ψ χ : V a →
           .iffIntro (.iffMp (.weak (l x y)) (.iffMpr (.weak (e x y)) .hyp)) (.iffMp (.weak (e x y)) (.iffMpr (.weak (l x y)) .hyp)))
         (.thm (refl_id f)))))
 /-- A system without ✱12·1 and ✱12·11 of which, with ✱13·101 for functions of every order, PM's ✱89·29, ✱89·33 and ✱89·34 are theorems,
-    for all orders. So whether they are turns on the comprehension that is granted in place of the axioms. -/
+    for all orders. So whether they are turns on the comprehension that is granted in place of the axioms. ✱13·101 is used for the
+    equations: that some predicative function of x and y has the values of xR∗ₖy (`written_12_11_ext`). -/
 theorem both_89 (j m : Nat) : QThmWith (sysBoth (V := V)) Ext (p89_29 j m) ∧ QThmWith (sysBoth (V := V)) Ext (p89_33 j m) ∧
     QThmWith (sysBoth (V := V)) Ext (p89_34 j (j + m)) :=
-  have rep {a : Ty} (j : Nat) (ψ : V a → QF V) (hψ : Out1 ψ) :
-      QThmWith (sysBoth (V := V)) Ext (ex (τ := .fn1 a j) fun f => fiff ψ fun x => .app1 f x) :=
-    .mp (written_12_1_ext both_written ψ hψ) (.base (repAt_mono_imp both_orders.toOrders1 (Nat.zero_le j) ψ))
-  have reach (j i : Nat) (R : V (Ty.pred2 .ind .ind)) (x y : V .ind) : QThmWith (sysBoth (V := V)) Ext (imp (anc j R x y) (anc i R x y)) :=
-    syllW (.base (anc_mono both_orders.toOrders1 (Nat.zero_le j) R x y)) (written_reach_ext both_written i R x y)
+  have h1 := both_orders.toOrders1 (V := V)
   have eq (R : V (Ty.pred2 .ind .ind)) : QThmWith (sysBoth (V := V)) Ext (relEq (anc (j + m) R) (anc j R)) :=
     relEq_of_rep (written_12_11_ext both_written _ ⟨false, j + m + 1, j + m + 1 + 1,
         (anc_written (j + m)).put (Δ := [.ind, .ind]) fun | _, .z => .con R | _, .s .z => .plc .z | _, .s (.s .z) => .plc (.s .z)⟩)
-      (.gen fun x => .gen fun y => Der.iffIntro (Γ := []) (reach _ _ R x y) (reach _ _ R x y))
-  ⟨.gen fun R => Der.lift [_] (eq R), .gen eq, .gen fun R => .gen fun μ => .gen fun y => .gen fun x =>
-    .mp (.mp (rep j (fun z => .neg (.app1 μ z)) ⟨false, _, 0, .neg (.app1 (.con μ) (.plc .z) (Nat.le_refl _))⟩)
-        (.base (anc_rep_imp j R y x _)))
-      (.base (here_down j R (fun z => .app1 μ z) y x))⟩
+      (.base (q11_11 fun x y => qiffI (reach_of_red h1 (both_red _) _ _ R x y) (reach_of_red h1 (both_red _) _ _ R x y)))
+  ⟨.gen fun R => Der.lift [_] (eq R), .gen eq, .base (p89_34_of_red h1 (both_red _) j (j + m))⟩
 end
 
 /-! ## A structure for `sysWritten`: individuals 0, 1, 2, of which 0 and 1 have the same predicative functions -/

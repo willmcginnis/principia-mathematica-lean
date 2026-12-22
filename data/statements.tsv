@@ -2373,6 +2373,7 @@ PM.WithoutRed.beq_self	theorem	073fd1874b29ce16	(n : Nat) : n.beq n = true
 PM.WithoutRed.bnd	definition	608b51627dc3c9c8	{g : Bool} {N i : Nat} (h : N ≤ i) : PM.WithoutRed.denC g N (PM.Ty.ind.fn1 i)
 PM.WithoutRed.both_89	theorem	81cc8c347edb6a70	{V : PM.Ty → Type} (j m : Nat) : PM.QThmWith PM.WithoutRed.sysBoth PM.WithoutRed.Ext (PM.WithoutRed.p89_29 j m) ∧ PM.QThmWith PM.WithoutRed.sysBoth PM.WithoutRed.Ext (PM.WithoutRed.p89_33 j m) ∧ PM.QThmWith PM.WithoutRed.sysBoth PM.WithoutRed.Ext (PM.WithoutRed.p89_34 j (j + m))
 PM.WithoutRed.both_orders	theorem	7c8665b28ea81e3c	{V : PM.Ty → Type} : PM.WithoutRed.Orders PM.WithoutRed.sysBoth
+PM.WithoutRed.both_red	theorem	9d85405742d35f21	{V : PM.Ty → Type} (a : PM.Ty) : PM.WithoutRed.Red PM.WithoutRed.sysBoth a
 PM.WithoutRed.both_written	theorem	b6fd3b9b708876f9	{V : PM.Ty → Type} : PM.WithoutRed.AllWritten PM.WithoutRed.sysBoth
 PM.WithoutRed.bounded	definition	51821f17838d018d	{g : Bool} {N : Nat} (x : PM.WithoutRed.denC g N PM.Ty.ind) : PM.WithoutRed.FV PM.WithoutRed.infConds
 PM.WithoutRed.bounded_first	theorem	cda9a3180da5b8c6	{g : Bool} {N : Nat} : (PM.WithoutRed.bounded (PM.WithoutRed.first g N)).Valid
