@@ -1,17 +1,19 @@
 import PM.WithoutRed.Induction.Ancestral
 /-!
-  F!(z, x) counted as a predicative function of x without PM's condition: the axiom of reducibility returns.
+  F!(z, x) counted as a predicative function of x for every F!, of whatever order: the axiom of reducibility returns.
 
   PM says of a second-order function of φ!ẑ and x (p. 55): "If our function contains no first-order function as apparent
   variable, we shall obtain a predicative function of x if we assign a value to φ!ẑ", and if it does contain one, the
-  assignment "gives us a second-order function of x". Take the first sentence without its condition: F!(z, x) counts as
-  predicative in x for every predicative function F! of two arguments, and there is such a function for every formula of its
-  order (`Orders`). Then ✱12·1 holds for the functions of x of every order, and the converse is true too
+  assignment "gives us a second-order function of x". Take the first sentence without its condition, so that F!(z, x) counts as
+  predicative in x for every predicative function F! of two arguments. And let there be such a function for every formula of its
+  order (`Orders`), as p. 56 has it. Then ✱12·1 holds for the functions of x of every order, and the converse is true too
   (`grant_iff_red`). It is enough to grant it for z a predicative function (`red_of_predicative_grant`), and then every formula written
   out has a predicative equivalent (`rep_of_red`). So ✱89·29, ✱89·33 (as equivalences) and ✱89·34 are theorems for all
-  orders. The reason is short: a function g of x of any order is an F!(z, x) in which z is idle.
+  orders, and so is ✱90·112 for every property written out (`anc_any_of_red`). The reason is short: a function g of x of any order is an
+  F!(z, x) in which z is idle.
 
-  With the condition kept, nothing of the kind follows: PM/WithoutRed/Induction/Page55.lean.
+  Neither of the two is enough alone. PM/WithoutRed/Induction/Page55.lean has a system for each, in which no order of classes is enough
+  for induction.
 
   `Red S a` is ✱12·1 for the function variables of every order, at arguments of the type a. That ✱12·11 follows as well is not proved.
 -/
@@ -41,13 +43,6 @@ abbrev Red (S : Sys V) (a : Ty) : Prop := ∀ (i : Nat) (g : V (.fn1 a i)), Rep1
 /-- Granted for z a function of x's of each order: ✱12·1. -/
 theorem red_of_grant (hS : Orders S) (hF : ∀ k, Grant S (.fn1 a k) a) : Red S a := fun i g =>
   grant_rep hS (hF i) (Nat.le_trans (le_max_left' (Ty.fn1 a i).ord a.ord) (Nat.le_succ _)) g
-/-- φ!ẑ, f!(φ̂!ẑ), …: the n-th of the types got from a by "predicative function of". -/
-def tower (a : Ty) : Nat → Ty
-  | 0 => a
-  | n + 1 => Ty.pred1 (tower a n)
-theorem tower_ord (a : Ty) : ∀ n, (tower a n).ord = a.ord + n
-  | 0 => rfl
-  | n + 1 => congrArg (· + 1) (tower_ord a n)
 /-- Granted for predicative arguments only, F!(φ!ẑ, x), F!(f!(φ̂!ẑ), x) and so on, as PM has no other apparent variables: ✱12·1
     again. -/
 theorem red_of_predicative_grant (hS : Orders S) (hF : ∀ n, Grant S (tower a (n + 1)) a) : Red S a := fun i g =>
@@ -79,8 +74,11 @@ theorem rep_of_red (hS : Orders1 S) (h : Red S a) {N M : Nat} {ψ : V a → QF V
       curryE (qsyl (q10_301 ψ (fun x => .app1 f x) fun x => .app1 g x) (q10_24 (fun g => fiff ψ fun x => .app1 g x) g)))
     (underE _ (h _ f))) (qiffMp (q10_23 _ _)))
 
-
 /-! ## Induction returns with it -/
+/-- With ✱12·1 for the functions of every order, induction by R∗ₖ holds for every property that is written out, whatever k is (✱90·112). -/
+theorem anc_any_of_red (hS : Orders1 S) (h : Red S a) (j : Nat) (R : V (Ty.pred2 a a)) (x y : V a) {N M : Nat} {ψ : V a → QF V}
+    (hψ : Wr N M (Γ := [a]) fun v => ψ v.1) : QThm S (imp (anc j R x y) (Here R ψ x y)) :=
+  anc_rep j R x y ψ (repAt_mono hS (Nat.zero_le j) (rep_of_red hS h hψ))
 theorem reach_of_red (hS : Orders1 S) (h : Red S a) (j i : Nat) (R : V (Ty.pred2 a a)) (x y : V a) :
     QThm S (imp (anc j R x y) (anc i R x y)) :=
   qcomp (QL.t3_26 _ _) (q10_11_21 fun μ => anc_rep j R x y _ (repAt_mono hS (Nat.zero_le j) (h i μ)))

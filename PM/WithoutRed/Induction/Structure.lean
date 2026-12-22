@@ -1,5 +1,5 @@
 import PM.WithoutRed.Induction.Chains
-import PM.WithoutRed.Induction.Formulas
+import PM.WithoutRed.Induction.Extensional
 /-!
   The structure of all finite chains (PM/WithoutRed/Induction/Refuted.lean says what it is for).
 
@@ -12,8 +12,9 @@ import PM.WithoutRed.Induction.Formulas
     other, where a predicative function of that other is of order N at most. This is for F!(φ!ẑ, x) as a predicative function
     of x (p. 55). "Has" is meant at densely many conditions.
 
-  So identity as ✱13·01 defines it is equality in the structure (`ident_iff`), at every type, and everything that can be written out
-  respects it (`wide_resp`).
+  So this is an equality in the sense of PM/WithoutRed/Induction/Extensional.lean (`chainsEq`): identity as ✱13·01 defines it is
+  equality in the structure, at every type, everything that can be written out respects it, and ✱13·101 for functions of every
+  order and extensionality are true.
 
   The point for comprehension is `tr_wide`: a formula in variables of order N at most holds at a condition as some statement about
   the chains does, chain by chain. For a quantifier a counterexample has to be picked in each chain (`Shp.pick`). So such a
@@ -233,57 +234,25 @@ theorem ap2_resp {a b : Ty} {j : Nat} (f : denC g N (.fn2 a b j)) {x x' : denC g
   | false =>
     have q (x : denC g N a) (y : denC g N b) : (chains g N).ap2 f x y = (Sel.outB _ e f).1 x y := Sel.elim_false _ e f _ _
     exact (FV.EqAt.rw (q x y) (q x' y')).mpr ((Sel.outB _ e f).2.resp x x' y y' s h k)
-theorem ap1_congr {a : Ty} {j : Nat} {f f' : denC g N (.fn1 a j)} {x x' : denC g N a} {s : InfSet} (h : EqS f f' s) (k : EqS x x' s) :
-    FV.EqAt s ((chains g N).ap1 f x) ((chains g N).ap1 f' x') := (eqS1.mp h x).trans (ap1_resp f' k)
-theorem ap2_congr {a b : Ty} {j : Nat} {f f' : denC g N (.fn2 a b j)} {x x' : denC g N a} {y y' : denC g N b} {s : InfSet} (h : EqS f f' s)
-    (k : EqS x x' s) (l : EqS y y' s) : FV.EqAt s ((chains g N).ap2 f x y) ((chains g N).ap2 f' x' y') :=
-        (eqS2.mp h x y).trans (ap2_resp f' k l)
-/-- "Equal to x" is a function of the structure, of every order. -/
-theorem eqTo {a : Ty} (j : Nat) (x : denC g N a) : ∃ f : denC g N (.fn1 a j), ∀ z, FV.Eqv ((chains g N).ap1 f z) ((vals g N a).eq x z) := by
-  cases e : lowT N (.fn1 a j) with
-  | true =>
-    have ⟨f, h⟩ := table1 (g := g) (le_of_lowT e) fun n z => Shp.beq (shC n a) (seq x n) z
-    exact ⟨f, fun z => (h z).trans fun _ => (eq_low (arg_low (le_of_lowT e))).symm⟩
-  | false =>
-    exact ⟨high1 e ⟨(vals g N a).eq x, fun z z' s h t ht => ⟨fun k => EqS.trans k (EqS.mono h ht), fun k =>
-        EqS.trans k (EqS.mono h ht).symm⟩⟩,
-      fun z => .of_eq (ap_high1 e _ z)⟩
-/-- Identity by ✱13·01, "every predicative function that holds of x holds of y", is equality in the structure. -/
-theorem ident_iff {a : Ty} {x y : denC g N a} {s : InfSet} : ((chains g N).eval (ident x y)).val s ↔ EqS x y s :=
-  ⟨fun h => have ⟨f, k⟩ := eqTo 0 x
-    (k y s).mp (FV.imp_elim (h f) (infConds.refl s) ((k x s).mpr (EqS.refl x s))),
-   fun h f => FV.imp_intro fun t ht k => (ap1_resp f h t ht).mp k⟩
-
-/-! ## What is written out respects equality -/
-def EnvEq (s : InfSet) : {Γ : List Ty} → Env (denC g N) Γ → Env (denC g N) Γ → Prop
-  | [], _, _ => True
-  | _ :: _, v, w => EqS v.1 w.1 s ∧ EnvEq s v.2 w.2
-theorem plc_eq {s : InfSet} : {Γ : List Ty} → {τ : Ty} → (i : Plc Γ τ) → {v w : Env (denC g N) Γ} → EnvEq s v w → EqS (i.get v) (i.get w) s
-  | _, _, .z, _, _, h => h.1
-  | _, _, .s i, _, _, h => plc_eq i h.2
-theorem arg_eq {s : InfSet} {Γ : List Ty} {τ : Ty} : (x : Arg (denC g N) Γ τ) → {v w : Env (denC g N) Γ} → EnvEq s v w →
-    EqS (x.get v) (x.get w) s
-  | .plc i, _, _, h => plc_eq i h
-  | .con c, _, _, _ => EqS.refl c s
-/-- A formula written out, in variables of any orders, has the same truth value at equal values of its variables. -/
-theorem wide_resp {q : Bool} {K M : Nat} {Γ : List Ty} {φ : Env (denC g N) Γ → QF (denC g N)} (h : Wide q K M φ) {s : InfSet} :
-    ∀ {v w}, EnvEq s v w → FV.EqAt s ((chains g N).eval (φ v)) ((chains g N).eval (φ w)) := by
-  induction h with
-  | const p => exact fun _ => .refl _
-  | atom P xs => exact fun _ => .refl _
-  | app1 f x _ => exact fun e => ap1_congr (arg_eq f e) (arg_eq x e)
-  | app2 f x y _ => exact fun e => ap2_congr (arg_eq f e) (arg_eq x e) (arg_eq y e)
-  | left F x z _ _ => exact fun e => ap2_resp F (arg_eq x e) (EqS.refl z s)
-  | right F z x _ _ => exact fun e => ap2_resp F (EqS.refl z s) (arg_eq x e)
-  | neg _ ih => exact fun e => (ih e).neg
-  | or _ _ ih1 ih2 => exact fun e => (ih1 e).or (ih2 e)
-  | all _ _ ih => exact fun e => .all fun d => ih ⟨EqS.refl d s, e⟩
-  | congr l _ ih => exact fun {v w} e => (FV.EqAt.rw (congrArg _ (l v)) (congrArg _ (l w))).mpr (ih e)
-theorem out1_resp {a : Ty} {ψ : denC g N a → QF (denC g N)} : Out1 ψ → Resp1 (vals g N a) fun x => (chains g N).eval (ψ x)
-  | ⟨_, _, _, h⟩, x, x', _, e => wide_resp h (v := (x, ())) (w := (x', ())) ⟨e, trivial⟩
-theorem out2_resp {a b : Ty} {ψ : denC g N a → denC g N b → QF (denC g N)} : Out2 ψ →
-    Resp2 (vals g N a) (vals g N b) fun x y => (chains g N).eval (ψ x y)
-  | ⟨_, _, _, h⟩, x, x', y, y', _, e, k => wide_resp h (v := (x, y, ())) (w := (x', y', ())) ⟨e, k, trivial⟩
+/-- "Equal to x" as a function of the structure, of every order. -/
+def eqFn {a : Ty} (j : Nat) (x : denC g N a) :
+    { f : denC g N (.fn1 a j) // ∀ z, FV.Eqv ((chains g N).ap1 f z) ((vals g N a).eq x z) } :=
+  match e : lowT N (.fn1 a j) with
+  | true => ⟨ofSeq e fun n => Shp.lam (shC n a) .bool fun z => Shp.beq (shC n a) (seq x n) z, fun z =>
+      ((FV.Eqv.of_eq (ap1_low (le_of_lowT e) _ _)).trans (lift_congr fun n =>
+        (congrArg (fun f => (chainS n).ap1 f (seq z n)) (seq_at e _ n)).trans (Shp.ap_lam (shC n a) .bool _ _))).trans
+          fun _ => (eq_low (arg_low (le_of_lowT e))).symm⟩
+  | false => ⟨high1 e ⟨(vals g N a).eq x, fun _ _ _ h _ ht => ⟨fun k => EqS.trans k (EqS.mono h ht), fun k =>
+        EqS.trans k (EqS.mono h ht).symm⟩⟩, fun z => .of_eq (ap_high1 e _ z)⟩
+/-- The equality of the structure. -/
+def chainsEq (g : Bool) (N : Nat) : Equality (chains g N) where
+  eq x y s := EqS x y s
+  refl := EqS.refl
+  resp1 f _ _ _ h := ap1_resp f h
+  resp2 f _ _ _ _ _ h k := ap2_resp f h k
+  ext1 := eqS1
+  ext2 := eqS2
+  eqTo x := ⟨(eqFn 0 x).1, (eqFn 0 x).2⟩
 
 /-! ## A formula in variables of order N at most, chain by chain -/
 /-- The step at a quantifier: if the statement is false for some value over each of infinitely many chains, then the
@@ -367,16 +336,20 @@ theorem chains_sound {S : Sys (denC g N)} (hS : Below g N S) {p : QF (denC g N)}
           have ⟨f, m⟩ := table1 (le_of_lowT e) fun n x => b n (x, ())
           k t ht ⟨f, fun x => (l (x, ())).trans (m x).symm.at⟩
       | false => .of fun _ =>
-          have R : Resp1 (vals g N a) fun x => (chains g N).eval (ψ x) := out1_resp (hS.out1 hc ψ hψ)
+          have R : Resp1 (vals g N a) fun x => (chains g N).eval (ψ x) := fun _ _ _ => (chainsEq g N).out1_resp (hS.out1 hc ψ hψ)
           ⟨high1 e ⟨_, R⟩, fun x => (FV.Eqv.of_eq (ap_high1 e ⟨_, R⟩ x).symm).at⟩)
     (fun hc {a b j} ψ hψ => match e : lowT N (.fn2 a b j) with
       | true => fun s k => tr_wide (hS.two hc (le_of_lowT e) ψ hψ) s fun t ht ⟨b, l⟩ =>
           have ⟨f, m⟩ := table2 (le_of_lowT e) fun n x y => b n (x, y, ())
           k t ht ⟨f, fun x y => (l (x, y, ())).trans (m x y).symm.at⟩
       | false => .of fun _ =>
-          have T : Two (vals g N a) (vals g N b) g N j fun x y => (chains g N).eval (ψ x y) := ⟨out2_resp (hS.out2 hc ψ hψ),
+          have T : Two (vals g N a) (vals g N b) g N j fun x y => (chains g N).eval (ψ x y) :=
+            ⟨fun _ _ _ _ _ => (chainsEq g N).out2_resp (hS.out2 hc ψ hψ),
             fun hg hj h y => by subst hj; exact seqLike_wide (hS.left hg hc h ψ hψ y),
             fun hg hj h x => by subst hj; exact seqLike_wide (hS.right hg hc h ψ hψ x)⟩
           ⟨high2 e ⟨_, T⟩, fun x y => (FV.Eqv.of_eq (ap_high2 e ⟨_, T⟩ x y).symm).at⟩) h
+/-- So is what follows from its theorems with ✱13·101 for functions of every order and with extensionality. -/
+theorem ext_sound {S : Sys (denC g N)} (hS : Below g N S) {p : QF (denC g N)} (h : QThmWith S Ext p) : ((chains g N).eval p).Valid :=
+  (chains g N).with_sound (fun h => chains_sound hS h) (fun h => (chainsEq g N).ext_true h) h
 end WithoutRed
 end PM

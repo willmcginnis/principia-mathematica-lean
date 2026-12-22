@@ -8,11 +8,17 @@ import PM.WithoutRed.Written
   given variable; as an argument is of lower order than the function applied to it, all the variables of the formula are of
   order N at most (in an elementary proposition they are individuals).
 
-  Comprehension at a type of order N for the formulas of `Wr N N` is what the Introduction describes on pp. 53 to 56, a real
-  function variable counting at its own order (p. 55): the function's order is above that of each of its apparent variables
-  and not below that of any function in it (`Wr.lvl`: such a formula passes the library's order check). There are variables,
-  real and apparent, for functions of every order, which PM holds it can do without (pp. 56, 173). PM does not state
-  comprehension; that it has it apart from the axiom of reducibility is a reading (Landini 1998, p. 267, holds that its
+  How orders are counted. Comprehension at a type of order N is for the formulas of `Wr N N`: every apparent variable in the
+  formula is of lower order than the function that it defines, and a function that is given in it is of no higher order (`Wr.lvl`:
+  such a formula passes the library's order check). These conventions are ours. PM's words are: "If the highest order of variable
+  occurring in a function, whether as argument or as apparent variable, is a function of the nth order, then the function in which
+  it occurs is of the n + 1th order" (p. 56). They do not say how a function counts that is given. That it counts at its own order
+  is how PM's examples have it: with φ assigned, φ!x is a predicative function of x (p. 55), and (ψ) . f!(φ!ẑ, ψ!ẑ, x), "where f is
+  given", a predicative function of φ!ẑ and x (p. 56). Russell's μₘ, "a variable class of the mth order" (1925, p. 650), is here a
+  variable for functions of order m. There are variables, real and apparent, for functions of every order, which PM holds it can
+  do without (pp. 56, 173).
+
+  PM does not state comprehension; that it has it apart from the axiom of reducibility is a reading (Landini 1998, p. 267, holds that its
   comprehension principles are its reducibility schemata). `Orders S`: the system S has at least this comprehension. It is
   what the theorems of Grant.lean assume; those of Ancestral.lean need the half of it that is about functions of one argument
   (`Orders1`).
@@ -21,15 +27,24 @@ import PM.WithoutRed.Written
   it has besides F!(z, x) and F!(x, z), z given, for F! of every order. Of F!(φ!ẑ, x) PM says: "If our function contains
   no first-order function as apparent variable, we shall obtain a predicative function of x if we assign a value to φ!ẑ", and
   if it does contain one, the assignment "gives us a second-order function of x" (p. 55). So g = `true` goes with a condition on
-  what F! may be (`Below.left`, `Below.right`); without that condition the axiom of reducibility returns
+  which F! there are (`Below.left`, `Below.right`); without one the axiom of reducibility returns
   (`grant_iff_red`, PM/WithoutRed/Induction/Grant.lean).
 
   `Below g N S` is the kind of system that is refuted: neither ✱12·1 nor ✱12·11, and at the types of order N at most only formulas
-  of `Wide g N (N + 1)`. At the types of higher order it may have any formula written out.
+  of `Wide g N (N + 1)`. At the types of higher order it may have any formula written out. It has no other rules than those of
+  PM/Quant.lean: a system with ✱89·33 as a rule is not one of this kind.
 -/
 namespace PM
 namespace WithoutRed
 open QF
+
+/-- φ!ẑ, f!(φ̂!ẑ), …: the n-th of the types got from a by "predicative function of". -/
+def tower (a : Ty) : Nat → Ty
+  | 0 => a
+  | n + 1 => Ty.pred1 (tower a n)
+theorem tower_ord (a : Ty) : ∀ n, (tower a n).ord = a.ord + n
+  | 0 => rfl
+  | n + 1 => congrArg (· + 1) (tower_ord a n)
 
 /-- Values for a list of variables. -/
 def Env (V : Ty → Type) : List Ty → Type
@@ -131,10 +146,84 @@ theorem Wr.wide {g : Bool} {N M : Nat} {Γ : List Ty} {φ : Env V Γ → QF V} (
   | neg _ ih => exact .neg ih
   | or _ _ ih1 ih2 => exact .or ih1 ih2
   | all h _ ih => exact .all h ih
+theorem Wide.imp {g : Bool} {N M : Nat} {Γ : List Ty} {φ χ : Env V Γ → QF V} (h : Wide g N M φ) (k : Wide g N M χ) :
+    Wide g N M fun v => imp (φ v) (χ v) := h.neg.or k
+theorem Wide.and {g : Bool} {N M : Nat} {Γ : List Ty} {φ χ : Env V Γ → QF V} (h : Wide g N M φ) (k : Wide g N M χ) :
+    Wide g N M fun v => QF.and (φ v) (χ v) := (h.neg.or k.neg).neg
+theorem Wide.ex {g : Bool} {N M : Nat} {Γ : List Ty} {τ : Ty} {φ : Env V (τ :: Γ) → QF V} (ht : τ.ord < M) (h : Wide g N M φ) :
+    Wide g N M fun v => ex fun z => φ (z, v) := (Wide.all ht h.neg).neg
+/-- What g = `true` adds is an addition. -/
+theorem Wide.any {g : Bool} {N M : Nat} {Γ : List Ty} {φ : Env V Γ → QF V} (h : Wide false N M φ) : Wide g N M φ := by
+  induction h with
+  | const p => exact .const p
+  | atom P xs => exact .atom P xs
+  | app1 f x h => exact .app1 f x h
+  | app2 f x y h => exact .app2 f x y h
+  | left _ _ _ e _ => cases e
+  | right _ _ _ e _ => cases e
+  | neg _ ih => exact .neg ih
+  | or _ _ ih1 ih2 => exact .or ih1 ih2
+  | all h _ ih => exact .all h ih
+  | congr e _ ih => exact .congr e ih
 /-- ψ is written out, as a function of x, in variables of whatever orders. -/
 def Out1 {a : Ty} (ψ : V a → QF V) : Prop := ∃ g N M, Wide g N M (Γ := [a]) fun v => ψ v.1
 /-- The same as a function of two variables. -/
 def Out2 {a b : Ty} (ψ : V a → V b → QF V) : Prop := ∃ g N M, Wide g N M (Γ := [a, b]) fun v => ψ v.1 v.2.1
+
+/-! ## Substitution -/
+/-- Something put for each place: another place, or a given variable. -/
+abbrev Put (V : Ty → Type) (Γ Δ : List Ty) : Type := ∀ τ, Plc Γ τ → Arg V Δ τ
+def putEnv {Δ : List Ty} : {Γ : List Ty} → Put V Γ Δ → Env V Δ → Env V Γ
+  | [], _, _ => ()
+  | _ :: _, σ, v => ((σ _ .z).get v, putEnv (fun τ i => σ τ (.s i)) v)
+theorem putEnv_get {Δ : List Ty} : {Γ : List Ty} → (σ : Put V Γ Δ) → (v : Env V Δ) → {τ : Ty} → (i : Plc Γ τ) →
+    i.get (putEnv σ v) = (σ τ i).get v
+  | _ :: _, _, _, _, .z => rfl
+  | _ :: _, σ, v, _, .s i => putEnv_get (fun τ i => σ τ (.s i)) v i
+def putArg {Γ Δ : List Ty} (σ : Put V Γ Δ) {τ : Ty} : Arg V Γ τ → Arg V Δ τ
+  | .plc i => σ τ i
+  | .con c => .con c
+theorem putArg_get {Γ Δ : List Ty} (σ : Put V Γ Δ) (v : Env V Δ) {τ : Ty} : (x : Arg V Γ τ) → x.get (putEnv σ v) = (putArg σ x).get v
+  | .plc i => putEnv_get σ v i
+  | .con _ => rfl
+def shift {Δ : List Ty} {τ ρ : Ty} : Arg V Δ τ → Arg V (ρ :: Δ) τ
+  | .plc i => .plc (.s i)
+  | .con c => .con c
+def under {Γ Δ : List Ty} (ρ : Ty) (σ : Put V Γ Δ) : Put V (ρ :: Γ) (ρ :: Δ)
+  | _, .z => .plc .z
+  | τ, .s i => shift (σ τ i)
+theorem shift_get {Δ : List Ty} {τ ρ : Ty} (z : V ρ) (v : Env V Δ) : (x : Arg V Δ τ) → (shift x).get (z, v) = x.get v
+  | .plc _ => rfl
+  | .con _ => rfl
+theorem putEnv_shift {Δ : List Ty} {ρ : Ty} (z : V ρ) (v : Env V Δ) : {Γ : List Ty} → (σ : Put V Γ Δ) →
+    putEnv (fun τ i => shift (σ τ i)) (z, v) = putEnv σ v
+  | [], _ => rfl
+  | _ :: _, σ => congr (congrArg Prod.mk (shift_get z v (σ _ .z))) (putEnv_shift z v fun τ i => σ τ (.s i))
+theorem putEnv_eq {Δ : List Ty} {v : Env V Δ} : {Γ : List Ty} → (σ : Put V Γ Δ) → (w : Env V Γ) → (∀ τ i, (σ τ i).get v = i.get w) →
+    putEnv σ v = w
+  | [], _, _, _ => rfl
+  | _ :: _, σ, w, h => congr (congrArg Prod.mk (h _ .z)) (putEnv_eq (fun τ i => σ τ (.s i)) w.2 fun τ i => h τ (.s i))
+/-- What a formula of `Wide` becomes when other places or given variables are put for its places is one too. -/
+theorem Wide.put {g : Bool} {N M : Nat} {Γ : List Ty} {φ : Env V Γ → QF V} (h : Wide g N M φ) :
+    ∀ {Δ : List Ty} (σ : Put V Γ Δ), Wide g N M fun v => φ (putEnv σ v) := by
+  induction h with
+  | const p => exact fun _ => .const p
+  | atom P xs => exact fun σ => .atom P fun v => xs (putEnv σ v)
+  | app1 f x h =>
+    exact fun σ => .congr (fun v => _root_.congr (congrArg QF.app1 (putArg_get σ v f)) (putArg_get σ v x))
+      (.app1 (putArg σ f) (putArg σ x) h)
+  | app2 f x y h =>
+    exact fun σ => .congr (fun v => _root_.congr (_root_.congr (congrArg QF.app2 (putArg_get σ v f)) (putArg_get σ v x)) (putArg_get σ v y))
+      (.app2 (putArg σ f) (putArg σ x) (putArg σ y) h)
+  | left F x z e h => exact fun σ => .congr (fun v => congrArg (fun x => QF.app2 F x z) (putArg_get σ v x)) (.left F (putArg σ x) z e h)
+  | right F z x e h => exact fun σ => .congr (fun v => congrArg (QF.app2 F z) (putArg_get σ v x)) (.right F z (putArg σ x) e h)
+  | neg _ ih => exact fun σ => .neg (ih σ)
+  | or _ _ ih1 ih2 => exact fun σ => .or (ih1 σ) (ih2 σ)
+  | @all Γ τ φ hτ _ ih =>
+    intro Δ σ
+    exact .all (φ := fun v => φ (v.1, putEnv σ v.2)) hτ
+      (.congr (fun v => congrArg (fun w => φ (v.1, w)) (putEnv_shift v.1 v.2 σ).symm) (ih (under τ σ)))
+  | congr e _ ih => exact fun σ => .congr (fun v => e (putEnv σ v)) (ih σ)
 
 /-! ## Systems -/
 /-- The system has comprehension for functions of one argument at least for the formulas written out, at every type and order: a
@@ -215,18 +304,19 @@ theorem below_gap (N : Nat) : Below false N (sysGap (V := V) N) where
   two _ _ _ _ h _ k := k.2 h
   left := nofun
   right := nofun
-/-- Comprehension by orders for functions of one argument alone. It is of the kind `Below g N` for every g and N, so what is
-    proved in it is true wherever one of these kinds is. -/
-def styleOne : Style V where
-  adm1 {a} j ψ := Wr (Ty.fn1 a j).ord (Ty.fn1 a j).ord (Γ := [a]) fun v => ψ v.1
+/-- For functions of one argument, the widest style of the kind `Below g N`; for functions of two, nothing. What is proved in it
+    is true wherever one of the systems of this kind is. -/
+def styleOne (g : Bool) (N : Nat) : Style V where
+  adm1 {a} j ψ := Out1 ψ ∧ ((Ty.fn1 a j).ord ≤ N → Wide g N (N + 1) (Γ := [a]) fun v => ψ v.1)
   adm2 _ _ := False
-abbrev sysOne : Sys V := Sys.predicative styleOne
-theorem orders_one : Orders1 (sysOne (V := V)) := ⟨rfl, fun _ h => h⟩
-theorem below_one (g : Bool) (N : Nat) : Below g N (sysOne (V := V)) where
+abbrev sysOne (g : Bool) (N : Nat) : Sys V := Sys.predicative (styleOne g N)
+theorem orders_one (g : Bool) (N : Nat) : Orders1 (sysOne (V := V) g N) :=
+  ⟨rfl, fun _ h => ⟨⟨g, _, _, h.wide⟩, fun k => (h.mono k (Nat.le_succ_of_le k)).wide⟩⟩
+theorem below_one (g : Bool) (N : Nat) : Below g N (sysOne (V := V) g N) where
   red := rfl
-  out1 _ _ _ _ h := ⟨false, _, _, h.wide⟩
+  out1 _ _ _ _ h := h.1
   out2 _ _ _ _ _ h := h.elim
-  one _ _ _ h _ k := (k.mono h (Nat.le_succ_of_le h)).wide
+  one _ _ _ h _ k := k.2 h
   two _ _ _ _ _ _ k := k.elim
   left _ _ _ _ _ _ k := k.elim
   right _ _ _ _ _ _ k := k.elim

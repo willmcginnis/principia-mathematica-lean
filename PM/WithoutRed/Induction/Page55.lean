@@ -1,30 +1,73 @@
-import PM.WithoutRed.Induction.Refuted
+import PM.WithoutRed.Induction.NoDefinition
+import PM.WithoutRed.Induction.Grant
 /-!
-  F!(φ!ẑ, x) counted as a predicative function of x, with PM's condition on F!, for F! of every order: ✱89·29, ✱89·33 and ✱89·34 are
-  still not theorems.
+  F!(φ!ẑ, x) as a function of x, with a value assigned to φ!ẑ. Two systems, for two passages of PM; in neither is an order of classes
+  enough for induction.
 
   PM, p. 55, of a second-order function of φ!ẑ and x: "As soon as x is assigned, we shall have a predicative function of φ!ẑ. If our
   function contains no first-order function as apparent variable, we shall obtain a predicative function of x if we assign a value to
-  φ!ẑ." If it does contain one, the assignment "gives us a second-order function of x".
+  φ!ẑ." If it does contain one, the assignment "gives us a second-order function of x". P. 56: "(ψ) . f!(φ!ẑ, ψ!ẑ, x), where f is given, is
+  a function of φ!ẑ and x, and is predicative. Thus it is of the form F!(φ!ẑ, x)." So on p. 56 F! may have a first-order function as
+  apparent variable. The condition of p. 55 says for which of them F!(φ!ẑ, x) is predicative in x too.
 
-  `sys55` grants this. F!(z, x) is predicative in x, and F!(x, z) likewise, for every predicative function F! of two arguments and every
-  z, of any type (`grant_55`). In return a formula counts for such an F! only if it is predicative in each argument, a value being
-  assigned to the other. The formulas that meet PM's condition do so (`proviso_55`), and so do all matrices, as the map of
-  docs/REDUCIBILITY_MAP.md has them (`matrices_55`). A formula of the right order that does not may be a function of the next
-  order (`two_55`). Functions of one argument have comprehension by orders (`orders_55`).
+  `sysOwn` has all of this (`p55_left`, `p55_own`, `p55_second`, `p56_own`). It is the system of comprehension by orders of
+  PM/WithoutRed/Induction/Formulas.lean, which also admits apparent variables of the order of the function that is defined. In it
+  F!(φ!ẑ, x) is not always predicative in x (`own_not_grant`).
 
-  `s55_not_89`: in it PM's three are not theorems, whatever the numbers, also with ✱13·101 for functions of every order and
-  extensionality added. `sysMatrices`, the map's system with comprehension for matrices alone, is refuted with it
-  (`sysMatrices_not_89`). Without the condition on F! the axiom of reducibility returns (PM/WithoutRed/Induction/Grant.lean).
+  `sys55` is for the other account, that of ✱12, where F! is a matrix (p. 172). F!(z, x) is always predicative in x there, and F!(x, z)
+  likewise, for z of any type (`grant_55`). In return F! is limited: a formula counts for a predicative function of two arguments
+  only if it is predicative in each of them when a value is assigned to the other. All matrices are such, as the map of
+  docs/REDUCIBILITY_MAP.md has them (`matrices_55`). So are all formulas that meet the condition of p. 55 (`proviso_55`), and all formulas
+  of the right order if the two arguments are of one order, as in a relation between individuals (`two_same_55`). Not every function
+  that p. 56 calls predicative is one there (`s55_not_orders`). The others may be functions of the next order (`two_55`). Functions of one
+  argument have comprehension by orders (`orders_55`).
+
+  `s55_not_89`: what NoDefinition.lean says of `sysOwn` holds of `sys55` too. So it does of `sysMatrices`, the map's system with
+  comprehension for matrices alone (`sysMatrices_not_89`). With both accounts at once, F! any function of its order and F!(φ!ẑ, x)
+  always predicative in x, ✱12·1 returns (`grant_iff_red`, PM/WithoutRed/Induction/Grant.lean).
 -/
 namespace PM
 namespace WithoutRed
 open QF
 section
 variable {V : Ty → Type}
-/-- Page 55 as a style. At every type, the formulas of `Wide true`: written out in variables of the type's order at most, with F!(z, x)
-    for F! of every order besides. A predicative function of two arguments has to be one of the kind in each argument, a
-    value being assigned to the other. -/
+/-! ## Pages 55 and 56 in one system -/
+section
+variable {a : Ty}
+theorem ord_F55 : (Ty.pred1 a).ord ≤ (Ty.pred2 (Ty.pred1 a) a).ord := Nat.le_trans (le_max_left' _ a.ord) (Nat.le_succ _)
+/-- "As soon as x is assigned, we shall have a predicative function of φ!ẑ" (p. 55): for every F!. -/
+theorem p55_left (F : V (Ty.pred2 (Ty.pred1 a) a)) (x : V a) : Rep1 (sysOwn (V := V)) fun φ => .app2 F φ x :=
+  .compr1 rfl _ (.app2 (.con F) (.plc .z) (.con x) (Nat.succ_le_succ (max_le' (Nat.le_refl _) (Nat.le_succ _))))
+/-- "If our function contains no first-order function as apparent variable, we shall obtain a predicative function of x if we assign a value
+    to φ!ẑ" (p. 55). The function ψ(φ!ẑ, x) is written out here in functions of the order of φ! at most, with no apparent variable of
+    that order or a higher one. It is a predicative function of φ!ẑ and x, and of x for each φ!. -/
+theorem p55_own (ψ : V (Ty.pred1 a) → V a → QF V)
+    (h : Wr (Ty.pred1 a).ord (Ty.pred1 a).ord (Γ := [Ty.pred1 a, a]) fun v => ψ v.1 v.2.1) :
+    Rep2 (sysOwn (V := V)) ψ ∧ ∀ φ, Rep1 (sysOwn (V := V)) (ψ φ) :=
+  ⟨.compr2 rfl _ (h.mono ord_F55 (Nat.le_succ_of_le ord_F55)).wide, fun φ =>
+    .compr1 rfl _ ((h.wide.put (Δ := [a]) fun | _, .z => .con φ | _, .s .z => .plc .z).mono (Nat.le_refl _) (Nat.le_succ _))⟩
+/-- If it does contain one, "the assignment of a value to φ!ẑ gives us a second-order function of x" (p. 55). Some function of x of the
+    order next above the lowest has the values of F!(φ!ẑ, x), for every F!. -/
+theorem p55_second (F : V (Ty.pred2 (Ty.pred1 a) a)) (φ : V (Ty.pred1 a)) : RepAt (sysOwn (V := V)) 1 fun x => .app2 F φ x :=
+  .compr1 rfl _ (.app2 (.con F) (.con φ) (.plc .z) (Nat.succ_le_succ (max_le' (Nat.le_refl _) (Nat.le_succ _))))
+/-- "(ψ) . f!(φ!ẑ, ψ!ẑ, x), where f is given, is a function of φ!ẑ and x, and is predicative" (p. 56). In place of f!, a function of
+    three arguments, any formula of its order: one written out in variables of the order of F! at most, with every apparent variable of
+    lower order than F!. -/
+theorem p56_own (f : V (Ty.pred1 a) → V (Ty.pred1 a) → V a → QF V)
+    (h : Wr (Ty.pred2 (Ty.pred1 a) a).ord (Ty.pred2 (Ty.pred1 a) a).ord (Γ := [Ty.pred1 a, Ty.pred1 a, a]) fun v => f v.2.1 v.1 v.2.2.1) :
+    Rep2 (sysOwn (V := V)) fun φ x => .all fun ψ => f φ ψ x :=
+  .compr2 rfl _ (orders_own.two (j := 0) _ (.all (Nat.lt_succ_of_le (le_max_left' _ _)) h))
+end
+/-- That F!(φ!ẑ, x) is predicative in x, for every F! and φ!, x an individual, is not a theorem of `sysOwn`: with it induction by classes
+    of the first order would be induction by those of the second. -/
+theorem own_not_grant : ¬ ∀ V, Grant (sysOwn (V := V)) (Ty.pred1 .ind) .ind := fun h =>
+  not_reach (g := false) (N := 1) (Nat.lt_succ_self 0) (Nat.le_refl 1) (fun V => sysOwn (V := V)) (fun _ => below_own 1) fun V =>
+    .base (q10_11 fun R => q10_11 fun x => q10_11 fun y => underE _ (collapse_reach orders_own (h V) R x y))
+
+/-! ## F!(z, x) always predicative in x, and F! limited -/
+/-- At every type, the formulas of `Wide true`: written out in variables of the type's order at most, with F!(z, x) for F! of every
+    order besides. A formula for a predicative function of two arguments has to be one of the kind in each argument, a value being
+    assigned to the other. -/
 def style55 : Style V where
   adm1 {a} j ψ := Wide true (Ty.fn1 a j).ord ((Ty.fn1 a j).ord + 1) (Γ := [a]) fun v => ψ v.1
   adm2 {a b} j ψ := Wide true (Ty.fn2 a b j).ord ((Ty.fn2 a b j).ord + 1) (Γ := [a, b]) (fun v => ψ v.1 v.2.1) ∧
@@ -40,7 +83,7 @@ theorem below_55 (N : Nat) : Below true N (sys55 (V := V)) where
   left _ _ _ _ h _ k y := ((k.2 rfl).1 y).mono h (Nat.succ_le_succ h)
   right _ _ _ _ h _ k x := ((k.2 rfl).2 x).mono h (Nat.succ_le_succ h)
 
-/-! ## What the system grants -/
+/-! What the system grants. -/
 /-- Comprehension by orders for functions of one argument, so that what Ancestral.lean proves without the axiom holds in it. -/
 theorem orders_55 : Orders1 (sys55 (V := V)) := ⟨rfl, fun _ h => (h.mono (Nat.le_refl _) (Nat.le_succ _)).wide⟩
 /-- Comprehension by orders for the functions of two arguments that are not predicative. -/
@@ -50,8 +93,17 @@ theorem two_55 {a b : Ty} {j : Nat} (ψ : V a → V b → QF V)
 /-- F!(z, x) is predicative in x, for F! and z of every order: `Grant`, for every type of z. -/
 theorem grant_55 {a b : Ty} (F : V (Ty.pred2 b a)) (z : V b) : Rep1 (sys55 (V := V)) fun x => .app2 F z x :=
   .compr1 rfl _ (.right F z (.plc .z) rfl (Nat.le_refl _))
+/-- Comprehension by orders for the predicative functions of two arguments of the same order, so for the relations between
+    individuals. -/
+theorem two_same_55 {a b : Ty} (e : a.ord = b.ord) (ψ : V a → V b → QF V)
+    (h : Wr (Ty.pred2 a b).ord (Ty.pred2 a b).ord (Γ := [a, b]) fun v => ψ v.1 v.2.1) : Rep2 (sys55 (V := V)) ψ :=
+  have ea : (Ty.pred2 a b).ord ≤ (Ty.pred1 a).ord := Nat.succ_le_succ (max_le' (Nat.le_refl _) (Nat.le_of_eq e.symm))
+  have eb : (Ty.pred2 a b).ord ≤ (Ty.pred1 b).ord := Nat.succ_le_succ (max_le' (Nat.le_of_eq e) (Nat.le_refl _))
+  .compr2 rfl _ ⟨(h.mono (Nat.le_refl _) (Nat.le_succ _)).wide, fun _ =>
+    ⟨fun y => (h.wide.put (Δ := [a]) fun | _, .z => .plc .z | _, .s .z => .con y).mono ea (Nat.le_succ_of_le ea),
+     fun x => (h.wide.put (Δ := [b]) fun | _, .z => .con x | _, .s .z => .plc .z).mono eb (Nat.le_succ_of_le eb)⟩⟩
 
-/-! Every formula in predicative function variables that meets PM's condition is admitted as F!(φ!ẑ, x). -/
+/-! Every formula in predicative function variables that meets the condition of p. 55 is admitted as F!(φ!ẑ, x). -/
 /-- φ is written out in predicative function variables, of any orders, with every apparent variable of order less than M. -/
 inductive PredVars (M : Nat) : {Γ : List Ty} → (Env V Γ → QF V) → Prop where
   | atom {Γ : List Ty} (P : String) (xs : List (Arg V Γ .ind)) : PredVars M fun v => .atom P (xs.map fun x => x.get v)
@@ -61,34 +113,6 @@ inductive PredVars (M : Nat) : {Γ : List Ty} → (Env V Γ → QF V) → Prop w
   | neg {Γ : List Ty} {φ : Env V Γ → QF V} : PredVars M φ → PredVars M fun v => .neg (φ v)
   | or {Γ : List Ty} {φ χ : Env V Γ → QF V} : PredVars M φ → PredVars M χ → PredVars M fun v => .or (φ v) (χ v)
   | all {Γ : List Ty} {τ : Ty} {φ : Env V (τ :: Γ) → QF V} : τ.ord < M → PredVars M φ → PredVars M fun v => .all fun z => φ (z, v)
-/-- Something put for each place: another place, or a given variable. -/
-abbrev Put (V : Ty → Type) (Γ Δ : List Ty) : Type := ∀ τ, Plc Γ τ → Arg V Δ τ
-def putEnv {Δ : List Ty} : {Γ : List Ty} → Put V Γ Δ → Env V Δ → Env V Γ
-  | [], _, _ => ()
-  | _ :: _, σ, v => ((σ _ .z).get v, putEnv (fun τ i => σ τ (.s i)) v)
-theorem putEnv_get {Δ : List Ty} : {Γ : List Ty} → (σ : Put V Γ Δ) → (v : Env V Δ) → {τ : Ty} → (i : Plc Γ τ) →
-    i.get (putEnv σ v) = (σ τ i).get v
-  | _ :: _, _, _, _, .z => rfl
-  | _ :: _, σ, v, _, .s i => putEnv_get (fun τ i => σ τ (.s i)) v i
-def putArg {Γ Δ : List Ty} (σ : Put V Γ Δ) {τ : Ty} : Arg V Γ τ → Arg V Δ τ
-  | .plc i => σ τ i
-  | .con c => .con c
-theorem putArg_get {Γ Δ : List Ty} (σ : Put V Γ Δ) (v : Env V Δ) {τ : Ty} : (x : Arg V Γ τ) → x.get (putEnv σ v) = (putArg σ x).get v
-  | .plc i => putEnv_get σ v i
-  | .con _ => rfl
-def shift {Δ : List Ty} {τ ρ : Ty} : Arg V Δ τ → Arg V (ρ :: Δ) τ
-  | .plc i => .plc (.s i)
-  | .con c => .con c
-def under {Γ Δ : List Ty} (ρ : Ty) (σ : Put V Γ Δ) : Put V (ρ :: Γ) (ρ :: Δ)
-  | _, .z => .plc .z
-  | τ, .s i => shift (σ τ i)
-theorem shift_get {Δ : List Ty} {τ ρ : Ty} (z : V ρ) (v : Env V Δ) : (x : Arg V Δ τ) → (shift x).get (z, v) = x.get v
-  | .plc _ => rfl
-  | .con _ => rfl
-theorem putEnv_shift {Δ : List Ty} {ρ : Ty} (z : V ρ) (v : Env V Δ) : {Γ : List Ty} → (σ : Put V Γ Δ) →
-    putEnv (fun τ i => shift (σ τ i)) (z, v) = putEnv σ v
-  | [], _ => rfl
-  | _ :: _, σ => congr (congrArg Prod.mk (shift_get z v (σ _ .z))) (putEnv_shift z v fun τ i => σ τ (.s i))
 theorem pred2_low {a b : Ty} : {N : Nat} → a.ord < N → b.ord < N → (Ty.pred2 a b).ord ≤ N
   | 0, h, _ => absurd h (Nat.not_lt_zero _)
   | _ + 1, h, k => Nat.succ_le_succ (max_le' (Nat.le_of_lt_succ h) (Nat.le_of_lt_succ k))
@@ -125,9 +149,9 @@ theorem PredVars.put {M N : Nat} (hM : M ≤ N) {Γ : List Ty} {φ : Env V Γ �
     exact .all (φ := fun v => φ (v.1, putEnv σ v.2)) (Nat.lt_succ_of_lt (Nat.lt_of_lt_of_le hτ hM))
       (.congr (fun v => congrArg (fun w => φ (v.1, w)) (putEnv_shift v.1 v.2 σ).symm)
         (ih (under τ σ) fun | _, .z => Nat.lt_of_lt_of_le hτ hM | _, .s i => hΔ _ i))
-/-- PM's condition on p. 55. Let ψ be written out in predicative function variables, as a function of φ!ẑ and x, and contain no
-    function of the order of φ!, or of higher order, as apparent variable. Then `sys55` has a predicative function F!(φ!ẑ, x) for it. For
-    x an individual the condition is: no apparent variable but individuals. -/
+/-- Let ψ(φ!ẑ, x) be written out in predicative function variables, with no function of the order of φ!, or of a higher order, as apparent
+    variable: the condition of p. 55. Then it is a predicative function of φ!ẑ and x in `sys55`. For x an individual the condition is: no
+    apparent variable but individuals. The condition is on a formula. Of an F! that is given, a variable, it says nothing. -/
 theorem proviso_55 {a : Ty} (ψ : V (Ty.pred1 a) → V a → QF V) (h : PredVars (Ty.pred1 a).ord (Γ := [Ty.pred1 a, a]) fun v => ψ v.1 v.2.1) :
     Rep2 (sys55 (V := V)) ψ :=
   have l : (Ty.pred1 a).ord < (Ty.pred2 (Ty.pred1 a) a).ord := Nat.succ_le_succ (le_max_left' _ _)
@@ -199,15 +223,16 @@ theorem below_sysMatrices (N : Nat) : Below true N (sysMatrices (V := V)) :=
     right := fun hg hc _ _ l ψ h => (below_55 N).right hg hc l ψ (h2 ψ h) }
 end
 
-/-! ## The refutation -/
-/-- In `sys55`, with ✱13·101 for functions of every order and extensionality added, PM's ✱89·29, ✱89·33 and ✱89·34 are not
-    theorems, for relations between individuals, whatever number stands for 3 and for 5, and whatever m > 0 is. -/
-theorem s55_not_89 (j m : Nat) (hm : 0 < m) :
-    (¬ ∀ V, From (sys55 (V := V)) Ext (p89_29 j m)) ∧ (¬ ∀ V, From (sys55 (V := V)) Ext (p89_33 j m)) ∧
-      ¬ ∀ V, From (sys55 (V := V)) Ext (p89_34 j (j + m)) := no_order_enough _ (fun N _ => below_55 N) j m hm
-/-- The same for the map's system with comprehension for matrices alone. -/
-theorem sysMatrices_not_89 (j m : Nat) (hm : 0 < m) :
-    (¬ ∀ V, From (sysMatrices (V := V)) Ext (p89_29 j m)) ∧ (¬ ∀ V, From (sysMatrices (V := V)) Ext (p89_33 j m)) ∧
-      ¬ ∀ V, From (sysMatrices (V := V)) Ext (p89_34 j (j + m)) := no_order_enough _ (fun N _ => below_sysMatrices N) j m hm
+/-! ## No order is enough -/
+/-- `NoOrderEnough` of `sys55`: PM's ✱89·29, ✱89·33 and ✱89·34 are not theorems of it, whatever the numbers, and no formula T(R, x, y) does
+    what PM asks of R∗, for relations between individuals; also with ✱13·101 for functions of every order and extensionality. -/
+theorem s55_not_89 : NoOrderEnough fun V => sys55 (V := V) := no_order_enough _ fun N _ => below_55 N
+/-- The same of the map's system with comprehension for matrices alone. -/
+theorem sysMatrices_not_89 : NoOrderEnough fun V => sysMatrices (V := V) := no_order_enough _ fun N _ => below_sysMatrices N
+/-- `sys55` does not have a function of two arguments for every formula of the right order. As F!(φ!ẑ, x) is always predicative in x there,
+    induction by classes of the first order would be induction by those of the second. -/
+theorem s55_not_orders : ¬ ∀ V, Orders (sys55 (V := V)) := fun h =>
+  not_reach (g := true) (N := 1) (Nat.lt_succ_self 0) (Nat.le_refl 1) (fun V => sys55 (V := V)) (fun _ => below_55 1) fun V =>
+    .base (q10_11 fun R => q10_11 fun x => q10_11 fun y => underE _ (collapse_reach (h V) grant_55 R x y))
 end WithoutRed
 end PM

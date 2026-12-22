@@ -24,6 +24,8 @@ structure Conds where
 
 /-- The conditions of PM/Models/Cohen.lean. -/
 def cohenConds : Conds := ⟨List Bool, Cohen.Ext, Cohen.Ext.refl, Cohen.Ext.trans⟩
+/-- One condition: the truth values are then those of ordinary logic, up to a double negation. -/
+def unitConds : Conds := ⟨Unit, fun _ _ => True, fun _ => trivial, fun _ _ => trivial⟩
 
 set_option genInjectivity false in
 /-- A truth value: a set of conditions closed under extension and regular, that is, a condition is in it if none of its
@@ -79,6 +81,11 @@ theorem valid_iff {x y : FV P} (h : ∀ s, x.val s ↔ y.val s) :
     (((x.neg.or y).neg.neg.and (y.neg.or x).neg.neg).neg).neg.Valid :=
   fun _ => negneg_intro ⟨negneg_intro (imp_intro fun t _ hx => (h t).mp hx),
     negneg_intro (imp_intro fun t _ hy => (h t).mpr hy)⟩
+
+/-- The truth value of a proposition at one condition. -/
+def pv (p : Prop) : FV unitConds := ⟨fun _ => ¬¬p, fun _ h => h, fun h n => h () trivial fun _ _ k => k n⟩
+theorem pv_val {p : FV unitConds} : ∀ s, p.val s ↔ (pv (p.val ())).val s := fun _ =>
+  ⟨fun h n => n h, fun h => p.reg fun _ _ k => h fun hv => k () trivial hv⟩
 
 /-! The primitive propositions of ✱1 and ✱10·12, as inclusions of truth values. -/
 theorem ax_taut {p : FV P} {s : P.C} (h : (p.or p).val s) : p.val s := p.reg fun t ht hn => h t ht ⟨hn, hn⟩

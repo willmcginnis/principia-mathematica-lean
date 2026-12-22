@@ -1,37 +1,35 @@
 import PM.WithoutRed.Induction.Ancestral
-import PM.WithoutRed.Induction.Extensional
+import PM.WithoutRed.Induction.Structure
 /-!
-  Without the axiom of reducibility no order of classes is high enough for mathematical induction, for a relation between
-  individuals, in the types of 1910 with variables for functions of every order.
+  ✱89·29, ✱89·33 and ✱89·34 without the axiom of reducibility: for relations between individuals they are not theorems of the systems
+  described here, whatever order of classes stands for Russell's fifth.
 
-  In 1925 Russell tried to do without ✱12·1, and argued that induction survives if R∗ is defined with classes of the fifth
-  order: ✱89·33 `⊢ . R∗₍₅₊ₘ₎ = R∗₅`, and ✱89·34, where λ "is supposed to be of any order, however high" (Appendix B, p. 658).
-  Gödel (1944) questioned the proof. That no fixed order is enough was proved by Myhill ("The Undefinability of the Set of Natural
-  Numbers in the Ramified Principia", 1974). We have read him, Gödel, Landini (1996) and Hazen and Davoren (2000) only through
-  Linsky, The Evolution of Principia Mathematica (2011), ch. 6.
+  In 1925 Russell tried to do without ✱12·1, and argued that induction survives if R∗ is defined with classes of the fifth order: ✱89·33
+  `⊢ . R∗₍₅₊ₘ₎ = R∗₅`, and ✱89·34, where λ "is supposed to be of any order, however high" (Appendix B, p. 658). Gödel (1944) wrote that the
+  proof "is certainly not conclusive". Linsky (The Evolution of Principia Mathematica, 2011, ch. 6) reports two proofs that no order is
+  enough for the natural numbers, by Royse (1969) and by Myhill ("The Undefinability of the Set of Natural Numbers in the Ramified
+  Principia", 1974). We know these two only through Linsky, and likewise Gödel, Landini (1996) and Hazen and Davoren (2000).
 
-  Beside Myhill's theorem, as Linsky reports it. His concerns the natural numbers. By Linsky's summary (p. 168) induction is not to be
-  derived "using a principle of extensionality but not an axiom of reducibility, in the system of the first edition". Here R is any
-  relation between individuals. Extensionality and ✱13·101 for functions of every order are granted too (`Ext`,
-  PM/WithoutRed/Induction/Extensional.lean), and comprehension at every order. The axiom of infinity is not: in the structure below
-  every chain is finite, and nothing is shown of a system with that axiom. The proof is another. The structure has the shape that
-  Linsky describes (p. 149): a number that passes for a finite one in all classes up to one order, and not in those above.
+  Beside Myhill's theorem, as Linsky reports it: induction is not to be derived "using a principle of extensionality but not an axiom of
+  reducibility, in the system of the first edition" (p. 168). Which principle that is, Linsky does not say there. Here R is any
+  relation between individuals, and ✱13·101 for functions of every order and extensionality for functions of one type are granted
+  (`Ext`, PM/WithoutRed/Induction/Extensional.lean). The axiom of infinity is not: in the structure below every chain is finite, and
+  nothing is shown of a system with that axiom. The structure has the shape that Linsky describes (p. 149): a number that passes for a
+  finite one in all classes up to one order, and not in those above.
 
   Which systems. The types and orders are those of 1910: each function takes arguments of one type, which has one order. ✱12·1 and
-  ✱12·11 are taken away, and comprehension is granted in their place (PM/WithoutRed/Induction/Formulas.lean). That grant is ours,
-  not PM's. There are variables for functions of every order, which PM holds it can do without (pp. 56, 173). μₘ, for m > 1, is
-  one. PM's two accounts of F!(φ!ẑ, x) as a function of x are both covered (`Below g N`, g = `false` and g = `true`):
-  - `orders_not_89`: F! may be any function of its order, and F!(φ!ẑ, x) is not counted as predicative in x;
-  - `s55_not_89` (PM/WithoutRed/Induction/Page55.lean): F!(φ!ẑ, x) is predicative in x for F! of every order, and F! has to meet
-    PM's condition on p. 55.
-  According to Landini, and to Hazen and Davoren, Appendix B is written in another grammar, in which a function may take
-  arguments of any order; they dispute what may be assumed there. About that system nothing is shown here.
+  ✱12·11 are taken away, and comprehension is granted in their place (PM/WithoutRed/Induction/Formulas.lean). That grant is ours, not
+  PM's. The systems refuted are those of the kind `Below g N`. A comprehension wider than theirs can bring induction back
+  (PM/WithoutRed/Induction/MapWritten.lean). By Linsky's account Gödel, Hazen and Landini each saw another grammar in Appendix B, one in
+  which a function may take arguments of any order (pp. 158 to 160), and Hazen and Landini disagree on identity and extensionality
+  in it (p. 163). About a system with that grammar nothing is shown here.
 
   `not_reach`: for an order k and any higher order m, `xR∗ₖy . ⊃ . xR∗ₘy` is not a theorem, not even of one-one relations. The
   formula has no real variable. It is not a theorem of any system of the kind `Below g N`, k ≤ N < m. Such a system may have
   ✱12·1 for all functions of order N at most (`gap_12_1`), and at `x = a` (`gap_ident`). From it follow the same for
-  ✱89·29, ✱89·33 and ✱89·34, with any order in place of PM's 3 and 5 (`no_order_enough`), and for induction by R∗ₖ at the
-  property "xR∗ₘz" of z (`not_induction`).
+  ✱89·29, ✱89·33 and ✱89·34, with any order in place of PM's 3 and 5, and for induction by R∗ₖ at the property "xR∗ₘz" of z
+  (`not_induction`). PM/WithoutRed/Induction/NoDefinition.lean has the main theorem, which is about any formula in place of R∗ₖ, and
+  collects what is shown of single systems.
 
   The structure is `chains g N` (PM/WithoutRed/Induction/Structure.lean). R is "next" in each chain, x₀ is the first member of each,
   and d the last, which in the chain n is n + 1. In each chain every class that contains the first member and is closed under "next"
@@ -199,14 +197,16 @@ theorem reached {j : Nat} (h : j < N) (hN : 0 < N) : ((chains g N).eval (anc j (
   (tr_anc h _ _ _).valid fun n => (seq_next hN n).symm ▸ nextC_anc j n
 
 /-! ## The function that shows the gap -/
+/-- "x is at most m in the chains." -/
+abbrev atMost (x : denC g N .ind) (m : Nat) : FV infConds := lift fun n => Nat.ble (Shp.num (n + 1) (x n)) m
+theorem atMost_eq {x x' : denC g N .ind} {m : Nat} {s : InfSet} (e : EqS x x' s) (h : (atMost x m).val s) : (atMost x' m).val s :=
+  lift_mono (fun n e => (Shp.eq_of_beq (shC n .ind) (and_right e) : x n = x' n) ▸ and_left e) ((lift_and _ _ s).mp ⟨h, e⟩)
 /-- "Some one number bounds x in the chains." -/
-def bounded (x : denC g N .ind) : FV infConds :=
-  (FV.all fun m : Nat => (lift fun n => Nat.ble (Shp.num (n + 1) (x n)) m).neg).neg
+def bounded (x : denC g N .ind) : FV infConds := (FV.all fun m : Nat => (atMost x m).neg).neg
 /-- It respects equality: if x and x' are the same at almost all chains, a number that bounds the one there bounds the other. -/
 theorem bounded_resp : Resp1 (vals g N .ind) bounded := by
   have h {x x' : denC g N .ind} {s : InfSet} (h : EqS x x' s) (k : (bounded x).val s) : (bounded x').val s := fun t ht hw =>
-    k t ht fun m q hq hz => hw m q hq (lift_mono (fun n e => (Shp.eq_of_beq (shC n .ind) (and_right e) : x n = x' n) ▸ and_left e)
-      ((lift_and _ _ q).mp ⟨hz, h.mono (infConds.trans ht hq)⟩))
+    k t ht fun m q hq hz => hw m q hq (atMost_eq (h.mono (infConds.trans ht hq)) hz)
   exact fun x x' s e t ht => ⟨h (EqS.mono (τ := .ind) e ht), h (EqS.mono (τ := .ind) e ht).symm⟩
 /-- For an order above N it is a function of the structure. -/
 def bnd {i : Nat} (h : N ≤ i) : denC g N (.fn1 .ind i) := high1 (highT_of (ord_mu' h)) ⟨bounded, bounded_resp⟩
@@ -226,17 +226,19 @@ theorem bounded_last {s : InfSet} (h : (bounded (lastD g N)).val s) : False :=
     | false => e
     | true => (Nat.not_succ_le_self n (Nat.le_trans (Nat.le_trans (Nat.le_of_eq (Shp.num_last (n + 1)).symm)
         (Nat.le_of_ble_eq_true e)) hn.2)).elim
+/-- Induction from the first members to the last fails, at every condition, for a property that holds of the z that some number
+    bounds. -/
+theorem here_false {ψ : denC g N .ind → QF (denC g N)} (hψ : ∀ z s, ((chains g N).eval (ψ z)).val s ↔ (bounded z).val s) (hN : 0 < N)
+    {s : InfSet} (k : ((chains g N).eval (Here (a := .ind) (next hN) ψ (first g N) (lastD g N))).val s) : False := by
+  refine bounded_last ((hψ _ s).mp (FV.imp_elim k (infConds.refl s)
+    ((chains g N).and_intro (fun z w => FV.imp_intro fun t _ e => ?_) ((hψ _ s).mpr (bounded_first s)))))
+  have ⟨e1, e2⟩ := (chains g N).and_elim e
+  exact (hψ w t).mpr (bounded_step ((hψ z t).mp e1) (lift_mono (fun n e => (seq_next hN n ▸ nextC_ap n (z n) (w n)) ▸ e)
+    ((Tr.app2 hN (next hN) z w t).mp e2)))
 /-- For an order above N, the last members are not reached from the first, at any condition. -/
 theorem not_reached {i : Nat} (h : N ≤ i) (hN : 0 < N) {s : InfSet}
-    (k : ((chains g N).eval (anc i (next hN) (first g N) (lastD g N))).val s) :
-    False := by
-  have ap (x : denC g N .ind) (t : InfSet) : ((chains g N).eval (.app1 (bnd h) x)).val t ↔ (bounded x).val t :=
-    (FV.Eqv.of_eq (ap_bnd h x)) t
-  refine bounded_last ((ap _ s).mp (FV.imp_elim (((chains g N).and_elim k).2 (bnd h)) (infConds.refl s)
-    ((chains g N).and_intro (fun z w => FV.imp_intro fun t _ e => ?_) ((ap _ s).mpr (bounded_first s)))))
-  have ⟨e1, e2⟩ := (chains g N).and_elim e
-  exact (ap w t).mpr (bounded_step ((ap z t).mp e1) (lift_mono (fun n e => (seq_next hN n ▸ nextC_ap n (z n) (w n)) ▸ e)
-    ((Tr.app2 hN (next hN) z w t).mp e2)))
+    (k : ((chains g N).eval (anc i (next hN) (first g N) (lastD g N))).val s) : False :=
+  here_false (ψ := fun z => .app1 (bnd h) z) (fun z => FV.Eqv.of_eq (ap_bnd h z)) hN (((chains g N).and_elim k).2 (bnd h))
 
 /-! ## No order is enough -/
 section statements
@@ -261,11 +263,11 @@ theorem not_valid_reach {j i : Nat} (hj : j < N) (hi : N ≤ i) : ¬ ((chains g 
 /-- If `reach j i` follows from p with comprehension by orders for functions of one argument, then p does not follow from the
     theorems of a system of the kind `Below g N` with ✱13·101 for functions of every order and extensionality. -/
 theorem refute_reach {j i : Nat} (hj : j < N) (hi : N ≤ i) {S : Sys (denC g N)} (hS : Below g N S) {p : QF (denC g N)}
-    (h : QThm sysOne (imp p (reach j i))) (hp : From S Ext p) : False :=
-  not_valid_reach hj hi (FV.valid_mp (from_sound hS hp) (chains_sound (below_one g N) h))
+    (h : QThm (sysOne g N) (imp p (reach j i))) (hp : QThmWith S Ext p) : False :=
+  not_valid_reach hj hi (FV.valid_mp (ext_sound hS hp) (chains_sound (below_one g N) h))
 /-- What does not follow with the propositions added is not a theorem without them. -/
-theorem not_thm {Sf : (V : Ty → Type) → Sys V} {p : ∀ V : Ty → Type, QF V} (h : ¬ ∀ V, From (Sf V) Ext (p V)) : ¬ ∀ V, QThm (Sf V) (p V) :=
-  fun k => h fun V => .thm (k V)
+theorem not_thm {Sf : (V : Ty → Type) → Sys V} {p : ∀ V : Ty → Type, QF V} (h : ¬ ∀ V, QThmWith (Sf V) Ext (p V)) :
+    ¬ ∀ V, QThm (Sf V) (p V) := fun k => h fun V => .base (k V)
 
 section
 variable {j i : Nat} (hj : j < N) (hi : N ≤ i) (Sf : (V : Ty → Type) → Sys V) (hS : ∀ V, Below g N (Sf V))
@@ -273,29 +275,30 @@ include hj hi hS
 /-- For orders k ≤ N < m, `xR∗ₖy . ⊃ . xR∗ₘy` is not a theorem of these systems, for relations between individuals, not even of
     one-one relations, and not with ✱13·101 for functions of every order and extensionality added; k = j + 1 and m = i + 1. The
     systems have neither ✱12·1 nor ✱12·11 as an axiom. Given k and m, any N from k up to m − 1 will do. -/
-theorem not_reach : ¬ ∀ V, From (Sf V) Ext (reach j i) := fun h => not_valid_reach hj hi (from_sound (hS _) (h _))
+theorem not_reach : ¬ ∀ V, QThmWith (Sf V) Ext (reach j i) := fun h => not_valid_reach hj hi (ext_sound (hS _) (h _))
 /-- Nor is it a theorem of them under PM's own hypothesis, `R ∈ (1 → Cls) ∪ (Cls → 1)`. -/
-theorem not_reach' : ¬ ∀ V, From (Sf V) Ext (reach' j i) := fun h => refute_reach hj hi (hS _)
+theorem not_reach' : ¬ ∀ V, QThmWith (Sf V) Ext (reach' j i) := fun h => refute_reach hj hi (hS _)
   (q10_11_27 fun R => q10_11_27 fun _ => q10_11_27 fun _ =>
     QThm.mp (qsyl (QL.t3_26 (oneMany R) (manyOne R)) (QL.t2_2 _ _)) (QL.t2_06 _ _ _)) (h _)
 /-- Induction by R∗ₖ is not a theorem of these systems at the property "reached from x by classes of order m". That this property is
     closed under R, and that it holds of x if x belongs to the field, are theorems (`anc_step`, `anc_refl`). -/
-theorem not_induction : ¬ ∀ V, From (Sf V) Ext (inductionAt j i) := fun h => refute_reach hj hi (hS _)
+theorem not_induction : ¬ ∀ V, QThmWith (Sf V) Ext (inductionAt j i) := fun h => refute_reach hj hi (hS _)
   (q10_11_27 fun R => q10_11_27 fun x => q10_11_27 fun y =>
-    have h1 : QThm sysOne (imp (imp (anc j R x y) (Here R (fun z => anc i R x z) x y)) (imp (anc j R x y) (anc i R x y))) :=
+    have h1 : QThm (sysOne g N) (imp (imp (anc j R x y) (Here R (fun z => anc i R x z) x y)) (imp (anc j R x y) (anc i R x y))) :=
       curryE (mpE (mpE (QL.t3_26 _ _) (QL.t3_27 _ _))
         (qcomp (underE _ (q11_11 fun z w => anc_step i R x z w)) (sndE (anc_refl j i R x y))))
     QThm.mp h1 (QL.t2_05 _ _ _)) (h _)
 /-- That some function of order k has the values of "reached from x by classes of order m" is not a theorem of these systems. -/
 theorem not_repAt : ¬ ∀ (V : Ty → Type) (R : V (Ty.pred2 .ind .ind)) (x : V .ind), RepAt (Sf V) j fun z => anc i R x z := fun h =>
-  not_induction hj hi Sf hS fun V => .thm (q10_11 fun R => q10_11 fun x => q10_11 fun y => underE _ (anc_rep j R x y _ (h V R x)))
+  not_induction hj hi Sf hS fun V => .base (q10_11 fun R => q10_11 fun x => q10_11 fun y => underE _ (anc_rep j R x y _ (h V R x)))
 /-- ✱89·34 is not a theorem of these systems, for λ of an order i + 1 above N. PM's proposition is `p89_34 4 i`. Its induction runs
     from x down to y, so the proof uses it at ∼μ. -/
-theorem not_89_34 : ¬ ∀ V, From (Sf V) Ext (p89_34 j i) := fun h => refute_reach hj hi (hS _)
+theorem not_89_34 : ¬ ∀ V, QThmWith (Sf V) Ext (p89_34 j i) := fun h => refute_reach hj hi (hS _)
   (q10_11_21 fun R => q10_11_21 fun x => q10_11_21 fun y => curryE (fstE (curryE
     (qcomp (sndE (QL.t3_26 _ _)) (q10_11_21 fun μ => mpE (fstE
       (qsyl (down_rep R x y (fun z => .neg (.app1 μ z))
-          (.compr1 rfl _ (Wr.neg (.app1 (.con μ) (.plc .z) (Nat.le_refl _))))) (down_here j R (fun z => .app1 μ z) x y)))
+          (.compr1 rfl _ ((orders_one g N).one _ (.neg (.app1 (.con μ) (.plc .z) (Nat.le_refl _))))))
+        (down_here j R (fun z => .app1 μ z) x y)))
       (QL.t3_27 _ _)))))) (h _)
 end
 
@@ -305,46 +308,29 @@ variable {j m : Nat} (hj : j < N) (hm : N ≤ j + m) (Sf : (V : Ty → Type) →
 include hj hm hS
 /-- ✱89·33, `R∗₍ₖ₊ₘ₎ = R∗ₖ`, is not a theorem of these systems, for k ≤ N < k + m, k = j + 1. PM's proposition has 5 for
     k. The equation is read here as an equivalence for all terms. -/
-theorem not_89_33' : ¬ ∀ V, From (Sf V) Ext (p89_33' j m) := fun h => refute_reach hj hm (hS _)
+theorem not_89_33' : ¬ ∀ V, QThmWith (Sf V) Ext (p89_33' j m) := fun h => refute_reach hj hm (hS _)
   (q10_11_27 fun R => q10_11_21 fun x => q10_11_21 fun y =>
     qsyl (q11_1 (fun x y => iff (anc (j + m) R x y) (anc j R x y)) x y) (qsyl (QL.t3_27 _ _) (QL.t2_02 _ _))) (h _)
 /-- ✱89·29, `R ∈ (1 → Cls) ∪ (Cls → 1) . ⊃ . R∗₍ₖ₊ₘ₎ = R∗ₖ`, is not a theorem of them either. PM's proposition has 3 for k. The
     equation is read in the same way. -/
-theorem not_89_29' : ¬ ∀ V, From (Sf V) Ext (p89_29' j m) := fun h => refute_reach hj hm (hS _)
+theorem not_89_29' : ¬ ∀ V, QThmWith (Sf V) Ext (p89_29' j m) := fun h => refute_reach hj hm (hS _)
   (q10_11_27 fun R => q10_11_21 fun x => q10_11_21 fun y => curryE
     (qsyl (mpE (fstE (idE _)) (sndE (qsyl (QL.t3_26 _ _) (QL.t2_2 _ _))))
       (qsyl (q11_1 (fun x y => iff (anc (j + m) R x y) (anc j R x y)) x y) (QL.t3_27 _ _)))) (h _)
 /-- ✱89·33 with the equation of ✱21·01 and ✱13·01; PM's proposition is `p89_33 4 m`. With those definitions and without
-    ✱12·11 an equation x̂ŷψ(x, y) = x̂ŷψ(x, y) need not be a theorem either (docs/REDUCIBILITY_MAP.md, ✱21·2).
-    `not_89_33'` does not turn on that. -/
-theorem not_89_33 : ¬ ∀ V, From (Sf V) Ext (p89_33 j m) := fun h => refute_reach hj hm (hS _)
+    ✱12·11 even `R∗ₖ = R∗ₖ` need not be a theorem (`red1_not_89_33`, PM/WithoutRed/Induction/Relations.lean). That is not the reason here:
+    in the structure that shows this `R∗ₖ = R∗ₖ` is true (`same_true`, PM/WithoutRed/Induction/NoDefinition.lean). -/
+theorem not_89_33 : ¬ ∀ V, QThmWith (Sf V) Ext (p89_33 j m) := fun h => refute_reach hj hm (hS _)
   (q10_11_27 fun R => q10_11_21 fun x => q10_11_21 fun y =>
-    qsyl (relEq_same orders_one (anc (j + m) R) (anc j R))
+    qsyl (relEq_same (orders_one g N) (anc (j + m) R) (anc j R))
       (qsyl (q11_1 (fun x y => iff (anc (j + m) R x y) (anc j R x y)) x y) (qsyl (QL.t3_27 _ _) (QL.t2_02 _ _)))) (h _)
 /-- ✱89·29 with the same equation; PM's proposition is `p89_29 2 m`. -/
-theorem not_89_29 : ¬ ∀ V, From (Sf V) Ext (p89_29 j m) := fun h => refute_reach hj hm (hS _)
+theorem not_89_29 : ¬ ∀ V, QThmWith (Sf V) Ext (p89_29 j m) := fun h => refute_reach hj hm (hS _)
   (q10_11_27 fun R => q10_11_21 fun x => q10_11_21 fun y => curryE
     (qsyl (mpE (fstE (idE _)) (sndE (qsyl (QL.t3_26 _ _) (QL.t2_2 _ _))))
-      (qsyl (relEq_same orders_one (anc (j + m) R) (anc j R))
+      (qsyl (relEq_same (orders_one g N) (anc (j + m) R) (anc j R))
         (qsyl (q11_1 (fun x y => iff (anc (j + m) R x y) (anc j R x y)) x y) (QL.t3_27 _ _))))) (h _)
 end
-
-/-! ## One system for all orders -/
-/-- The main theorem. In a system that is of the kind `Below g N` for every N, with ✱13·101 for functions of every order and
-    extensionality added, PM's ✱89·29, ✱89·33 and ✱89·34 are not theorems, for relations between individuals, whatever number
-    stands for 3 and for 5, and whatever m > 0 is. PM's are `p89_29 2 m`, `p89_33 4 m` and `p89_34 4 (4 + m)`. -/
-theorem no_order_enough {g : Bool} (Sf : (V : Ty → Type) → Sys V) (hS : ∀ N V, Below g N (Sf V)) (j m : Nat) (hm : 0 < m) :
-    (¬ ∀ V, From (Sf V) Ext (p89_29 j m)) ∧ (¬ ∀ V, From (Sf V) Ext (p89_33 j m)) ∧ ¬ ∀ V, From (Sf V) Ext (p89_34 j (j + m)) :=
-  have h : j + 1 ≤ j + m := Nat.add_le_add_left hm j
-  ⟨not_89_29 (Nat.lt_succ_self j) h Sf (hS _), not_89_33 (Nat.lt_succ_self j) h Sf (hS _), not_89_34 (Nat.lt_succ_self j) h Sf (hS _)⟩
-/-- So in the system with comprehension at every order for the formulas written out, and without ✱12·1 and ✱12·11; also with apparent
-    variables of the type's own order admitted (`sysOwn`). -/
-theorem orders_not_89 (j m : Nat) (hm : 0 < m) :
-    (¬ ∀ V, From (sysOrders (V := V)) Ext (p89_29 j m)) ∧ (¬ ∀ V, From (sysOrders (V := V)) Ext (p89_33 j m)) ∧
-      ¬ ∀ V, From (sysOrders (V := V)) Ext (p89_34 j (j + m)) := no_order_enough _ (fun N _ => below_sys N) j m hm
-theorem own_not_89 (j m : Nat) (hm : 0 < m) :
-    (¬ ∀ V, From (sysOwn (V := V)) Ext (p89_29 j m)) ∧ (¬ ∀ V, From (sysOwn (V := V)) Ext (p89_33 j m)) ∧
-      ¬ ∀ V, From (sysOwn (V := V)) Ext (p89_34 j (j + m)) := no_order_enough _ (fun N _ => below_own N) j m hm
 
 /-! ## How much of ✱12·1 the systems may have -/
 section

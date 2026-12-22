@@ -1,30 +1,38 @@
-import PM.WithoutRed.Induction.Refuted
+import PM.WithoutRed.Induction.NoDefinition
+import PM.WithoutRed.Induction.Limits
 import PM.WithoutRed.Selected
 /-!
-  The map's widest system, `sysWritten` (PM/WithoutRed/Constant.lean), and induction.
+  A comprehension in which induction returns, without ✱12·1 and ✱12·11: that of the map's widest system, `sysWritten`
+  (PM/WithoutRed/Constant.lean).
 
   `sysWritten` counts as predicative every formula written out in predicative function variables, a part without x being any formula
-  whatever, also under a quantifier. So (∃z) . z = x . ψz is predicative there for every ψ, of any order. This is no reading of
-  PM's orders, and the system is not of the kind `Below g N`. What holds in it:
-  - Induction by classes of the first order, for every property ψ, but for the terms identical with the first (`written_induction`):
-    if xR∗₁y, ψ is closed under R and holds of x, then y = x or ψy.
-  - ✱89·33 is still not a theorem (`written_not_89`), but for a reason that has nothing to do with induction: two individuals that are
-    identical by ✱13·01 may differ in a function that is not predicative (PM, p. 177).
-  - With ✱13·101 added for functions of every order, that reason is gone, and what is reached by classes of the first order is
-    reached by classes of every order (`written_reach_ext`).
+  whatever, also under a quantifier. So (∃z) . z = x . ψz is predicative there for every ψ, whatever its order and its apparent
+  variables. That is not PM's rule for orders (p. 56), and the system is not of the kind `Below g N`.
 
-  So the systems of Refuted.lean and Page55.lean, which stay refuted with ✱13·101 added, are the ones that say something of induction.
+  With ✱13·101 for functions of every order (∃z) . z = x . ψz is equivalent to ψx. So then ✱12·1 and ✱12·11 are back, for every
+  formula written out (`written_12_1_ext`, `written_12_11_ext`), and induction with them. Induction by classes of the first order holds
+  for every property written out (`written_induction_ext`), and what these reach is reached by the classes of every order
+  (`written_reach_ext`). If the system has comprehension by orders besides, ✱89·29, ✱89·33 and ✱89·34 are theorems of it for all
+  orders, though it has neither axiom (`both_89`; it is consistent, by `ext_consistent`). So what Refuted.lean, NoDefinition.lean and
+  Page55.lean say of their systems cannot be said of every system without the axiom. It depends on which formulas count as
+  predicative.
+
+  In `sysWritten` alone:
+  - Induction by classes of the first order holds for every property ψ, but for the terms identical with the first
+    (`written_induction`): if xR∗₁y, and ψ is closed under R and holds of x, then y = x or ψy.
+  - ✱89·33 is still not a theorem (`written_not_89`), but for another reason: two individuals that are identical by ✱13·01 may
+    differ in a function that is not predicative (PM, p. 177). ✱13·101 for functions of every order takes that reason away.
 -/
 namespace PM
 namespace WithoutRed
 open QF
 
-/-! ## Induction in the system -/
 section
-variable {V : Ty → Type} {S : Sys V} {a : Ty}
+variable {V : Ty → Type} {S : Sys V} {a b : Ty}
+/-! ## Induction in the system, without ✱13·101 -/
 /-- `w = x . ∨ : u = w . ⊃ᵤ . ψu`, a function of w that is written out in predicative function variables but for ψu. -/
-abbrev up (_ : V (Ty.pred2 a a)) (ψ : V a → QF V) (x w : V a) : QF V := .or (ident w x) (.all fun u => imp (ident u w) (ψ u))
-theorem up_written (R : V (Ty.pred2 a a)) (ψ : V a → QF V) (x : V a) : Written true (up R ψ x) :=
+abbrev up (ψ : V a → QF V) (x w : V a) : QF V := .or (ident w x) (.all fun u => imp (ident u w) (ψ u))
+theorem up_written (ψ : V a → QF V) (x : V a) : Written true (up ψ x) :=
   .or (.ident x) (.all rfl fun _ => .or (.neg (.all rfl fun φ => .or (.const nofun) (.app1 φ))) (.const nofun))
 theorem cases3 {K A B Q : QF V} (h : QThm S (imp K (imp A Q))) (k : QThm S (imp K (imp B Q))) : QThm S (imp K (imp (.or A B) Q)) :=
   QThm.mp k (QThm.mp h (liftThm (complete (F.imp (F.imp (.var "p") (F.imp (.var "q") (.var "s"))) (F.imp (F.imp (.var "p")
@@ -35,15 +43,15 @@ theorem useClosed {K : QF V} (R : V (Ty.pred2 a a)) (ψ : V a → QF V) (z u : V
     (h1 : QThm S (imp K (ψ z))) (h2 : QThm S (imp K (.app2 R z u))) : QThm S (imp K (ψ u)) :=
   mpE (qsyl hc (qsyl (q10_1 _ z) (q10_1 _ u))) (qcomp h1 h2)
 theorem up_closed (hS : AllWritten S) (R : V (Ty.pred2 a a)) (ψ : V a → QF V) (x : V a) :
-    QThm S (imp (QF.and (Closed R ψ) (ψ x)) (Closed R (up R ψ x))) :=
+    QThm S (imp (QF.and (Closed R ψ) (ψ x)) (Closed R (up ψ x))) :=
   q10_11_21 fun z => q10_11_21 fun w => curryE (qsyl (q10_11_21 fun u => curryE
     (let e : QF V := QF.and (Closed R ψ) (ψ x)
-     let H : QF V := QF.and e (QF.and (up R ψ x z) (.app2 R z w))
+     let H : QF V := QF.and e (QF.and (up ψ x z) (.app2 R z w))
      let K : QF V := QF.and H (ident u w)
      have ke : QThm S (imp K e) := fstE (QL.t3_26 _ _)
      have ku : QThm S (imp K (.app2 R z u)) :=
        mpE (sndE (mono_rep_neg (fun w => .app2 R z w) (written_12_1 hS (.neg (.right R z))) u w)) (fstE (sndE (QL.t3_27 _ _)))
-     have hf : QThm S (imp K (up R ψ x z)) := fstE (sndE (QL.t3_26 _ _))
+     have hf : QThm S (imp K (up ψ x z)) := fstE (sndE (QL.t3_26 _ _))
      have A : QThm S (imp K (imp (ident z x) (ψ u))) := curryE
        (useClosed R ψ x u (fstE (qsyl ke (QL.t3_26 _ _))) (fstE (qsyl ke (QL.t3_27 _ _)))
          (mpE (sndE (mono_rep (fun z => .app2 R z u) (written_12_1 hS (.left R u)) z x)) (fstE ku)))
@@ -55,34 +63,91 @@ theorem up_closed (hS : AllWritten S) (R : V (Ty.pred2 a a)) (ψ : V a → QF V)
     property ψ that is closed under R and holds of x, or is identical with x. ψ is any formula, of any order. -/
 theorem written_induction (hS : AllWritten S) (R : V (Ty.pred2 a a)) (ψ : V a → QF V) (x y : V a) :
     QThm S (imp (QF.and (anc 0 R x y) (QF.and (Closed R ψ) (ψ x))) (.or (ident y x) (ψ y))) :=
-  have h1 := anc_rep 0 R x y (up R ψ x) (written_12_1 hS (up_written R ψ x))
-  have h2 : QThm S (imp (QF.and (anc 0 R x y) (QF.and (Closed R ψ) (ψ x))) (up R ψ x y)) :=
+  have h1 := anc_rep 0 R x y (up ψ x) (written_12_1 hS (up_written ψ x))
+  have h2 : QThm S (imp (QF.and (anc 0 R x y) (QF.and (Closed R ψ) (ψ x))) (up ψ x y)) :=
     mpE (fstE h1) (qcomp (sndE (up_closed hS R ψ x)) (underE _ (QThm.mp (refl_id x) (QL.t2_2 _ _))))
   qsyl h2 (QThm.mp (mpE (q10_1 (fun u => imp (ident u y) (ψ u)) y) (underE _ (refl_id y))) (QThm.sum _ _ _))
-/-- With ✱13·101 besides, for functions of every order, induction by classes of the first order holds there for every property ψ that can
-    be written out, of any order. -/
-theorem written_induction_ext (hS : AllWritten S) (R : V (Ty.pred2 a a)) (ψ : V a → QF V) (hψ : Out1 ψ) (x y : V a) :
-    From S Ext (imp (anc 0 R x y) (Here R ψ x y)) :=
+
+/-! ## With ✱13·101 for functions of every order: ✱12·1 and ✱12·11 are back -/
+/-- `z = x . ψz . ⊃ . ψx`, by ✱13·101 at ψ; the converse with ✱13·15, at x for z. -/
+theorem written_12_1_ext (hS : AllWritten S) (ψ : V a → QF V) (hψ : Out1 ψ) :
+    QThmWith S Ext (ex (τ := Ty.pred1 a) fun f => fiff ψ fun x => .app1 f x) :=
+  have hχ : Written true fun x => ex fun z => QF.and (ident z x) (ψ z) :=
+    .neg (.all rfl fun _ => .neg (.neg (.or (.neg (.all rfl fun φ => .or (.const nofun) (.app1 φ))) (.const nofun))))
+  Arity.rep_congr (.one a 0) (Γ := []) (χ := fun x => ex fun z => QF.and (ident z x) (ψ z)) (fun x =>
+      .iffIntro (.exIntro x (.andIntro (.thm (refl_id x)) .hyp))
+        (.exElim .hyp fun z => .mp (.mp (.lift _ (.ax (.ident ψ hψ z x))) (.left .hyp)) (.right .hyp)))
+    (.base (written_12_1 hS hχ))
+theorem written_12_11_ext (hS : AllWritten S) (ψ : V a → V b → QF V) (hψ : Out2 ψ) :
+    QThmWith S Ext (ex (τ := Ty.pred2 a b) fun f => fiff2 ψ fun x y => .app2 f x y) :=
   have ⟨g, N, M, h⟩ := hψ
-  have h1 : QThm S (imp (QF.and (anc 0 R x y) (QF.and (Closed R ψ) (ψ x))) (QF.and (ψ x) (.or (ident y x) (ψ y)))) :=
-    qcomp (sndE (QL.t3_27 _ _)) (written_induction hS R ψ x y)
-  have h2 : QThm S (imp (imp (ident y x) (imp (.neg (ψ y)) (.neg (ψ x)))) (imp (QF.and (ψ x) (.or (ident y x) (ψ y))) (ψ y))) :=
-    liftThm (complete (F.imp (F.imp (.var "p") (F.imp (.neg (.var "q")) (.neg (.var "r"))))
-        (F.imp (F.and (.var "r") (.or (.var "p") (.var "q"))) (.var "q"))) rfl)
-      (subst4 (ident y x) (ψ y) (ψ x) (ψ x))
-  .mp (.syll (.thm h1) (.mp (.ax (.ident (fun z => .neg (ψ z)) ⟨g, N, M, h.neg⟩ y x)) (.thm h2))) (.thm (QL.t3_3 _ _ _))
+  have hχ : Written2 true fun x y => ex fun z => ex fun w => QF.and (QF.and (ident z x) (ident w y)) (ψ z w) :=
+    .neg (.all rfl fun _ => .neg (.neg (.all rfl fun _ => .neg (.neg (.or
+      (.neg (.neg (.or (.neg (.fst (.all rfl fun φ => .or (.const nofun) (.app1 φ))))
+        (.neg (.snd (.all rfl fun φ => .or (.const nofun) (.app1 φ)))))))
+      (.neg (.fst (.const nofun))))))))
+  Arity.rep_congr (.two a b 0) (Γ := []) (χ := fun p => ex fun z => ex fun w => QF.and (QF.and (ident z p.1) (ident w p.2)) (ψ z w))
+    (χ' := fun p => ψ p.1 p.2) (fun (x, y) =>
+      .iffIntro (.exIntro x (.exIntro y (.andIntro (.andIntro (.thm (refl_id x)) (.thm (refl_id y))) .hyp)))
+        (.exElim .hyp fun z => .exElim .hyp fun w =>
+          .mp (.mp (.lift _ (.ax (.ident (ψ x) ⟨g, N, M, h.put (Δ := [b]) fun | _, .z => .con x | _, .s .z => .plc .z⟩ w y)))
+              (.right (.left .hyp)))
+            (.mp (.mp (.lift _ (.ax (.ident (fun z => ψ z w) ⟨g, N, M, h.put (Δ := [a]) fun | _, .z => .plc .z | _, .s .z => .con w⟩ z x)))
+              (.left (.left .hyp))) (.right .hyp))))
+    (.base (.compr2 hS.compr _ (hS.b2 _ hχ)))
+/-- Induction by classes of the first order holds there for every property ψ that can be written out, of any order. -/
+theorem written_induction_ext (hS : AllWritten S) (R : V (Ty.pred2 a a)) (ψ : V a → QF V) (hψ : Out1 ψ) (x y : V a) :
+    QThmWith S Ext (imp (anc 0 R x y) (Here R ψ x y)) := .mp (written_12_1_ext hS ψ hψ) (.base (anc_rep_imp 0 R x y ψ))
 /-- So there whatever is reached by classes of the first order is reached by those of every order. -/
-theorem written_reach_ext (hS : AllWritten S) (i : Nat) (R : V (Ty.pred2 a a)) (x y : V a) : From S Ext (imp (anc 0 R x y) (anc i R x y)) :=
-  have h : From S Ext (imp (anc 0 R x y) (.all (τ := .fn1 a i) fun μ => Here R (fun z => .app1 μ z) x y)) :=
-    .mp (.gen fun μ => written_induction_ext hS R (fun z => .app1 μ z) ⟨false, _, 0, .app1 (.con μ) (.plc .z) (Nat.le_refl _)⟩ x y)
-      (.thm (.distrib _ _))
-  .mp h (.thm (QThm.mp (QL.t3_26 _ _) (curryE (QL.t3_43 _ _ _))))
+theorem written_reach_ext (hS : AllWritten S) (i : Nat) (R : V (Ty.pred2 a a)) (x y : V a) :
+    QThmWith S Ext (imp (anc 0 R x y) (anc i R x y)) :=
+  Der.andIntro (Γ := [anc 0 R x y]) (.left .hyp) (.allIntro fun μ =>
+    written_induction_ext hS R (fun z => .app1 μ z) ⟨false, _, 0, .app1 (.con μ) (.plc .z) (Nat.le_refl _)⟩ x y)
+end
+
+/-! ## Comprehension by orders besides -/
+section
+variable {V : Ty → Type}
+/-- The formulas of `sysWritten` at the predicative types, and comprehension by orders at every type. -/
+def styleBoth : Style V where
+  adm1 {a} j ψ := (j = 0 ∧ Written true ψ) ∨ Wr (Ty.fn1 a j).ord (Ty.fn1 a j).ord (Γ := [a]) fun v => ψ v.1
+  adm2 {a b} j ψ := (j = 0 ∧ Written2 true ψ) ∨ Wr (Ty.fn2 a b j).ord (Ty.fn2 a b j).ord (Γ := [a, b]) fun v => ψ v.1 v.2.1
+abbrev sysBoth : Sys V := Sys.predicative styleBoth
+theorem both_written : AllWritten (sysBoth (V := V)) := ⟨rfl, fun _ h => .inl ⟨rfl, h⟩, fun _ h => .inl ⟨rfl, h⟩⟩
+theorem both_orders : Orders (sysBoth (V := V)) := { compr := rfl, one := fun _ h => .inr h, two := fun _ h => .inr h }
+/-- `ψ(x, y) . ≡_{x,y} . χ(x, y) . ⊃ . x̂ŷψ(x, y) = x̂ŷχ(x, y)` if ψ has a predicative equivalent (one half of ✱21·15). -/
+theorem relEq_of_rep {S : Sys V} {A : QF V → Prop} {a b : Ty} {ψ χ : V a → V b → QF V}
+    (h : QThmWith S A (ex (τ := Ty.pred2 a b) fun f => fiff2 ψ fun x y => .app2 f x y)) (k : QThmWith S A (fiff2 ψ χ)) :
+    QThmWith S A (relEq ψ χ) :=
+  have el {Γ : List (QF V)} {F G : V a → V b → QF V} (h : Der S A Γ (fiff2 F G)) (x : V a) (y : V b) : Der S A Γ (iff (F x y) (G x y)) :=
+    .allElim (φ := fun y => iff (F x y) (G x y)) (.allElim (φ := fun x => .all fun y => iff (F x y) (G x y)) h x) y
+  Der.exElim (Γ := []) h fun f =>
+    have e := el (Γ := [fiff2 ψ fun x y => .app2 f x y]) .hyp
+    have l := el (Der.lift [fiff2 ψ fun x y => .app2 f x y] k)
+    .exIntro f (.andIntro (.allIntro fun x => .allIntro fun y => .iffIntro (.iffMpr (.weak (e x y)) .hyp) (.iffMp (.weak (e x y)) .hyp))
+      (.exIntro f (.andIntro (.allIntro fun x => .allIntro fun y =>
+          .iffIntro (.iffMp (.weak (l x y)) (.iffMpr (.weak (e x y)) .hyp)) (.iffMp (.weak (e x y)) (.iffMpr (.weak (l x y)) .hyp)))
+        (.thm (refl_id f)))))
+/-- A system without ✱12·1 and ✱12·11 of which, with ✱13·101 for functions of every order, PM's ✱89·29, ✱89·33 and ✱89·34 are theorems,
+    for all orders. So whether they are turns on the comprehension that is granted in place of the axioms. -/
+theorem both_89 (j m : Nat) : QThmWith (sysBoth (V := V)) Ext (p89_29 j m) ∧ QThmWith (sysBoth (V := V)) Ext (p89_33 j m) ∧
+    QThmWith (sysBoth (V := V)) Ext (p89_34 j (j + m)) :=
+  have rep {a : Ty} (j : Nat) (ψ : V a → QF V) (hψ : Out1 ψ) :
+      QThmWith (sysBoth (V := V)) Ext (ex (τ := .fn1 a j) fun f => fiff ψ fun x => .app1 f x) :=
+    .mp (written_12_1_ext both_written ψ hψ) (.base (repAt_mono_imp both_orders.toOrders1 (Nat.zero_le j) ψ))
+  have reach (j i : Nat) (R : V (Ty.pred2 .ind .ind)) (x y : V .ind) : QThmWith (sysBoth (V := V)) Ext (imp (anc j R x y) (anc i R x y)) :=
+    syllW (.base (anc_mono both_orders.toOrders1 (Nat.zero_le j) R x y)) (written_reach_ext both_written i R x y)
+  have eq (R : V (Ty.pred2 .ind .ind)) : QThmWith (sysBoth (V := V)) Ext (relEq (anc (j + m) R) (anc j R)) :=
+    relEq_of_rep (written_12_11_ext both_written _ ⟨false, j + m + 1, j + m + 1 + 1,
+        (anc_written (j + m)).put (Δ := [.ind, .ind]) fun | _, .z => .con R | _, .s .z => .plc .z | _, .s (.s .z) => .plc (.s .z)⟩)
+      (.gen fun x => .gen fun y => Der.iffIntro (Γ := []) (reach _ _ R x y) (reach _ _ R x y))
+  ⟨.gen fun R => Der.lift [_] (eq R), .gen eq, .gen fun R => .gen fun μ => .gen fun y => .gen fun x =>
+    .mp (.mp (rep j (fun z => .neg (.app1 μ z)) ⟨false, _, 0, .neg (.app1 (.con μ) (.plc .z) (Nat.le_refl _))⟩)
+        (.base (anc_rep_imp j R y x _)))
+      (.base (here_down j R (fun z => .app1 μ z) y x))⟩
 end
 
 /-! ## A structure for `sysWritten`: individuals 0, 1, 2, of which 0 and 1 have the same predicative functions -/
-/-- One condition: the truth values are then those of ordinary logic, up to a double negation. -/
-def unitConds : Conds := ⟨Unit, fun _ _ => True, fun _ => trivial, fun _ _ => trivial⟩
-def pv (p : Prop) : FV unitConds := ⟨fun _ => ¬¬p, fun _ h => h, fun h n => h () trivial fun _ _ k => k n⟩
 set_option genInjectivity false in
 /-- Values of a type, and a relation between them that functions of low order respect. -/
 structure DE where
@@ -96,8 +161,8 @@ def de (i : Nat) : Ty → DE
       ∀ x y y', (de i b).E y y' → (f x y ↔ f x y') }, Eq⟩
 def idStruct (i : Nat) : FStruct unitConds where
   den τ := (de i τ).D
-  ap1 f x := pv (f.1 x)
-  ap2 f x y := pv (f.1 x y)
+  ap1 f x := .pv (f.1 x)
+  ap2 f x y := .pv (f.1 x y)
 /-- The formula is true. -/
 abbrev Hd (i : Nat) (p : QF (idStruct i).den) : Prop := ((idStruct i).eval p).val ()
 /-- No formula written out in predicative function variables tells 0 from 1. -/
@@ -119,14 +184,12 @@ theorem written_inv {i : Nat} (hi : 0 < i) {q : Bool} {a : Ty} {ψ : (idStruct i
       ⟨fun k t ht hy => k t ht ⟨fun r hr hx => hy.1 r hr ((ih1 x y e).mp hx), fun r hr hx => hy.2 r hr ((ih2 x y e).mp hx)⟩,
        fun k t ht hy => k t ht ⟨fun r hr hx => hy.1 r hr ((ih1 x y e).mpr hx), fun r hr hx => hy.2 r hr ((ih2 x y e).mpr hx)⟩⟩
   | all _ _ ih => exact fun x y e => ⟨fun k d => (ih d x y e).mp (k d), fun k d => (ih d x y e).mpr (k d)⟩
-theorem pv_val {p : FV unitConds} : FV.Eqv p (pv (p.val ())) := fun _ => ⟨fun h n => n h, fun h => p.reg fun _ _ k => h fun hv =>
-    k () trivial hv⟩
 theorem idStruct_sound {i : Nat} (hi : 0 < i) {p : QF (idStruct i).den} (h : QThm sysWritten p) : ((idStruct i).eval p).Valid :=
   (idStruct i).sound (S := sysWritten) rfl
-    (fun _ {_ _} ψ hψ => .of fun _ => ⟨⟨fun x => Hd i (ψ x), fun _ => written_inv hi hψ.2⟩, fun _ => pv_val.at⟩)
+    (fun _ {_ _} ψ hψ => .of fun _ => ⟨⟨fun x => Hd i (ψ x), fun _ => written_inv hi hψ.2⟩, fun _ => (FV.Eqv.at FV.pv_val)⟩)
     (fun _ {_ _ _} ψ hψ => .of fun _ => ⟨⟨fun x y => Hd i (ψ x y), fun _ =>
       ⟨fun x x' y e => written_inv hi (hψ.2.sections.1 y) x x' e, fun x y y' e => written_inv hi (hψ.2.sections.2 x) y y' e⟩⟩,
-          fun _ _ => pv_val.at⟩) h
+          fun _ _ => (FV.Eqv.at FV.pv_val)⟩) h
 /-- 0R2, 1R2 and no more. -/
 def r2 (i : Nat) : (idStruct i).den (Ty.pred2 .ind .ind) := ⟨fun x y => x.isSome = true ∧ y.isSome = false, fun _ =>
   ⟨fun x x' _ e => Eq.subst (motive := fun b => ((x : Option Bool).isSome = true ∧ _) ↔ (b = true ∧ _))
