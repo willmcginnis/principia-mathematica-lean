@@ -97,7 +97,8 @@ SUBJECT = {2: "immediate consequences of the primitive propositions", 3: "the lo
            34: "the relative product of two relations",
            35: "relations with limited domains and converse domains", 36: "relations with limited fields",
            37: "plural descriptive functions",
-           38: "relations and classes derived from a double descriptive function"}
+           38: "relations and classes derived from a double descriptive function",
+           40: "products and sums of classes of classes"}
 
 # Chapters that the tables count by ✱10's method but that are also formalized by their own method, which the
 # tables do not count: the directory, the ledger and the page that reports the results by that method. Shown
@@ -366,14 +367,14 @@ def compute(lists=None):
                "status": "in progress" if vol3["proved"] else "not started"})
 
     # the wider unit of RedCheck.lean and StyleCheck.lean (their `isPMProp`): the public declarations named
-    # PM.q<s> with s starting 1, 2, 3 or 9, and every PM.QL.<s>; each sorted into the units of docs/PROGRESS.md
+    # PM.q<s> with s starting 1, 2, 3, 4 or 9, and every PM.QL.<s>; each sorted into the units of docs/PROGRESS.md
     unit = {"lifted": 0, "assertions": 0, "proved": 0, "restated": 0, "Pp": 0, "rules_in_words": 0, "other": []}
     for f, s in src.items():
         for name, _ in declared(s):
             parts = name.split(".")
             if parts[:2] == ["PM", "QL"] and len(parts) == 3:
                 unit["lifted"] += 1; continue
-            if not (len(parts) == 2 and parts[0] == "PM" and re.match(r"q[1239]", parts[1])): continue
+            if not (len(parts) == 2 and parts[0] == "PM" and re.match(r"q[12349]", parts[1])): continue
             mm = re.fullmatch(r"q(\d+)_(\d+)", parts[1])
             c = cat.get(f"*{mm.group(1)}.{mm.group(2)}") if mm else None
             i = f"*{mm.group(1)}.{mm.group(2)}" if mm else None
@@ -585,7 +586,8 @@ PARTS = [("Propositional logic", (1, 2, 3, 4, 5), "range"),
          ("Relative product of two relations", (34,), "chapters"),
          ("Relations with limited domains, converse domains and fields", (35, 36), "chapters"),
          ("Plural descriptive functions", (37,), "chapters"),
-         ("Relations and classes derived from a double descriptive function", (38,), "chapters")]
+         ("Relations and classes derived from a double descriptive function", (38,), "chapters"),
+         ("Products and sums of classes of classes", (40,), "chapters")]
 WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
 
 

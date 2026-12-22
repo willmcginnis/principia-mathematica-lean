@@ -55,6 +55,7 @@ def claims():
         ("✱36 fidelity", r"✱36 (\d+) / (\d+) of (\d+)", fidelity("star36") + (proved("star36"),)),
         ("✱37 fidelity", r"✱37 (\d+) / (\d+) of (\d+)", fidelity("star37") + (proved("star37"),)),
         ("✱38 fidelity", r"✱38 (\d+) / (\d+) of (\d+)", fidelity("star38") + (proved("star38"),)),
+        ("✱40 fidelity", r"✱40 (\d+) / (\d+) of (\d+)", fidelity("star40") + (proved("star40"),)),
         ("Replay2 follows PM", r"The other (\d+) were first proved with derived rules \(`PM/Derived\.lean`\)\. (\d+) of these",
          (sum(r2.values()), r2["pm-lines"] + r2["pm-lines+extra"])),
         ("Replay2 pm-lines", r"Of the (\d+) that are `pm-lines`", (r2["pm-lines"],)),

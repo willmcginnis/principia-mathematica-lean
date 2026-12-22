@@ -2,7 +2,7 @@
 -- p. 55 / p. 54) and every named system.
 -- Run with `lake env lean StyleCheck.lean`.
 --
--- For each PM proposition (`q` and a PM number, ✱9–✱38, and the lifted ✱2–✱5 `QL.t…`) and each pair (style, system),
+-- For each PM proposition (`q` and a PM number, ✱9–✱40, and the lifted ✱2–✱5 `QL.t…`) and each pair (style, system),
 -- the system is substituted for the proposition's parameter `S : Sys V` (at that `V`), each class argument
 -- (`Reducibility S`, `Comprehension S`) is found by instance search, and the instance is type-checked.
 -- A proposition passes in a style when it instantiates in `Sys.full` of that style (PM 1910 as built
@@ -13,12 +13,12 @@ import Lean
 import PM
 open Lean Meta Elab Command PM
 
-/-- A PM proposition: `q` and a PM number (✱9–✱38) or `QL.t…` (✱2–✱5 lifted). -/
+/-- A PM proposition: `q` and a PM number (✱9–✱40) or `QL.t…` (✱2–✱5 lifted). -/
 def isPMProp (n : Name) : Bool :=
   match n with
   | .str (.str .anonymous "PM") s => s.startsWith "q" &&
       ((s.drop 1).startsWith "1" || (s.drop 1).startsWith "9" || (s.drop 1).startsWith "2" ||
-        (s.drop 1).startsWith "3")
+        (s.drop 1).startsWith "3" || (s.drop 1).startsWith "4")
   | .str (.str (.str .anonymous "PM") "QL") _ => true
   | _ => false
 
