@@ -3,21 +3,23 @@ import PM.WithoutRed.Induction.Grant
 import PM.WithoutRed.Induction.Limits
 import PM.WithoutRed.Selected
 /-!
-  A comprehension in which induction returns, without ✱12·1 and ✱12·11: that of the map's widest system, `sysWritten`
+  A comprehension in which induction returns, with neither ✱12·1 nor ✱12·11 assumed: that of the map's widest system, `sysWritten`
   (PM/WithoutRed/Constant.lean).
 
-  `sysWritten` counts as predicative every formula written out in predicative function variables, a part without x being any formula
-  whatever, also under a quantifier. So F!(φ!ẑ, x) is predicative in x there for every F!. And so is (∃z) . z = x . ψz for every ψ,
-  whatever its order and its apparent variables. That is not PM's rule for orders (p. 56), and the system is not of the kind `Below g N`.
+  `sysWritten` counts as predicative every function of x written out in predicative function variables, whatever its apparent
+  variables. So x = a, (φ) . F!(φ!ẑ, x) and (∃φ) . F!(φ!ẑ, x), which PM calls second-order functions (pp. 55, 171), have predicative
+  equivalents there (`widest_p56_all` and `widest_p56_ex` for the last two), and F!(φ!ẑ, x) has one as a function of x for every F!. For all
+  such functions this comprehension is ✱12·1. It is not PM's rule for orders (p. 56), and the system is not of the kind `Below g N`.
 
-  With ✱13·101 for functions of every order (∃z) . z = x . ψz is equivalent to ψx. So then ✱12·1 and ✱12·11 are back, for every
-  formula written out (`written_12_1_ext`, `written_12_11_ext`), and induction with them. Induction by classes of the first order holds
-  for every property written out (`written_induction_ext`), and what these reach is reached by the classes of every order
+  A part without x may be any formula whatever, also under a quantifier. So (∃z) . z = x . ψz is among these functions for every ψ,
+  whatever its order and its apparent variables. With ✱13·101 for functions of every order it is equivalent to ψx. So then ✱12·1 and ✱12·11
+  are back, for every formula written out (`written_12_1_ext`, `written_12_11_ext`), and induction with them. Induction by classes of the
+  first order holds for every property written out (`written_induction_ext`), and what these reach is reached by the classes of every order
   (`written_reach_ext`). If the system has comprehension by orders besides, ✱89·29, ✱89·33 and ✱89·34 are theorems of it for all
-  orders, though it has neither axiom (`both_89`; it is consistent, by `ext_consistent`). For ✱89·34, and for the two others as
+  orders, though neither axiom is assumed (`both_89`; it is consistent, by `ext_consistent`). For ✱89·34, and for the two others as
   equivalences, ✱13·101 is not needed then: F! is any function of its order and F!(φ!ẑ, x) always predicative in x, and that is ✱12·1 for
   functions of every order (`both_red`, by Grant.lean). So what Refuted.lean, NoDefinition.lean and Page55.lean say of their systems
-  cannot be said of every system without the axiom. It depends on which formulas count as predicative.
+  cannot be said of every system that lacks the axiom. It depends on which formulas count as predicative.
 
   In `sysWritten` alone:
   - Induction by classes of the first order holds for every property ψ, but for the terms identical with the first
@@ -31,6 +33,13 @@ open QF
 
 section
 variable {V : Ty → Type} {S : Sys V} {a b : Ty}
+/-- PM brings every function of x that is not predicative to one of two forms (p. 56). The one, (φ) . F!(φ!û, x), has a predicative
+    equivalent in `sysWritten` by its comprehension, with nothing granted besides; φ! may be of any order. -/
+theorem widest_p56_all (i : Nat) (F : V (Ty.pred2 (PT i) .ind)) : Rep1 (sysWritten (V := V)) (allP i F) :=
+  written_12_1 allWritten_sys (.all rfl fun φ => .right F φ)
+/-- So has the other, (∃φ) . F!(φ!û, x). -/
+theorem widest_p56_ex (i : Nat) (F : V (Ty.pred2 (PT i) .ind)) : Rep1 (sysWritten (V := V)) (exP i F) :=
+  written_12_1 allWritten_sys (.neg (.all rfl fun φ => .neg (.right F φ)))
 /-! ## Induction in the system, without ✱13·101 -/
 /-- `w = x . ∨ : u = w . ⊃ᵤ . ψu`, a function of w that is written out in predicative function variables but for ψu. -/
 abbrev up (ψ : V a → QF V) (x w : V a) : QF V := .or (ident w x) (.all fun u => imp (ident u w) (ψ u))

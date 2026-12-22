@@ -1,12 +1,13 @@
 import PM.WithoutRed.Induction.Refuted
 /-!
-  "Every class of order k" written with predicative apparent variables only, and the function that shows the gap in that form.
+  Reaching by the properties of the two forms of p. 56 alone, and the function that shows the gap in that case.
 
   PM holds that it can do without apparent variables for functions that are not predicative (pp. 56, 173): "if φ!û is a predicative
   function of a sufficiently high order, any assigned non-predicative function of x will be of one of the two forms
-  (φ) . F!(φ!û, x), (∃φ) . F!(φ!û, x), where F is a predicative function of φ!û and x" (p. 56). So "every function of z of order i + 1"
-  may be written as "every (∃φ) . F!(φ!û, z) and every (φ) . F!(φ!û, z)", with φ! of order i (`exP`, `allP`), and xR∗ₖy with it as
-  `ancP`. Here φ! is an individual, φ!ẑ, f!(φ̂!ẑ), … (`PT`), one type for each order.
+  (φ) . F!(φ!û, x), (∃φ) . F!(φ!û, x), where F is a predicative function of φ!û and x" (p. 56). That is PM's assertion and is not proved
+  here. `ancP` is xR∗ₖy with "every (∃φ) . F!(φ!û, z) and every (φ) . F!(φ!û, z)", φ! of order i, in place of "every function of z of
+  order i + 1" (`exP`, `allP`). Here φ! is an individual, φ!ẑ, f!(φ̂!ẑ), … (`PT`), one type for each order; so for k = 1 it is an
+  individual.
 
   In the structure of PM/WithoutRed/Induction/Structure.lean let φ! be of an order i not below N. Then "φ is the code of a number, and
   that number bounds z" is a value of F!(φ!û, z) (`codeBound`), and (∃φ) . F!(φ!û, z) says that some number bounds z

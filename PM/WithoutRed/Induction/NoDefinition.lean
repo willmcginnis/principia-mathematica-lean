@@ -1,22 +1,23 @@
 import PM.WithoutRed.Induction.Predicative
 /-!
-  No formula does for the properties of every order what PM asks of R∗.
+  No formula has both of two things that PM proves of R∗, if the second is asked for the properties of every order.
 
-  PM proves two things of R∗. What is reached from x contains x, if x belongs to the field of R, and is closed under R (half of ✱90·12,
-  and ✱90·16). And whatever is reached from x has every property that x has and that R hands on (✱90·112). The main theorem,
-  `no_definition`, says of the systems of the kind `Below g N` that no formula T(R, x, y) that can be written out has both. Let T be
-  written out in variables of order N at most. If the first is a theorem for T (`Steps`), then the second is not, for the properties of
-  any one order above N (`Induct`): not even for one-one relations between individuals, and not even for the properties of the form
-  `(∃φ) . F!(φ!û, z)` with φ! predicative (`InductP`).
+  The two are these. If x belongs to the field of R, then xR∗x; and if xR∗z and zRw, then xR∗w (half of ✱90·12, and ✱90·16). And if xR∗y,
+  then y has every property that x has and that is closed under R (✱90·112). The main theorem, `no_definition`, says of the systems of the
+  kind `Below g N` that no formula T(R, x, y) that can be written out has both. It asks less of T than PM proves of R∗, and is the
+  stronger for it: both are asked for one-one relations between individuals only, and the first only for x in the field (`Steps`,
+  `Induct`). Let T be written out in variables of order N at most. If the first is a theorem for T, then the second is not, for the
+  properties of any one order above N, and not even for those of the form `(∃φ) . F!(φ!û, z)` with φ! predicative (`InductP`).
 
-  R∗ₖ is such a formula, with N = k (`anc_written`, `anc_steps`). So is R∗ₖ with predicative apparent variables only (`ancP_written`,
-  `ancP_steps`), and so for that form too what is reached by the properties of order k need not be reached by those of a higher order
-  (`not_reachP`).
+  R∗ₖ is such a formula, with N = k (`anc_written`, `anc_steps`). So is R∗ₖ with the two forms of p. 56 alone for its properties
+  (`ancP_written`, `ancP_steps`), and so in that case too what is reached by the properties of order k need not be reached by those of a
+  higher order (`not_reachP`).
 
   `NoOrderEnough Sf` says all this of a system together with PM's ✱89·29, ✱89·33 and ✱89·34, and `no_order_enough` proves it of every
   system that is of the kind `Below g N` for each N (PM/WithoutRed/Induction/Formulas.lean). `sysOrders` and `sysOwn` are such systems
   (`orders_not_89`, `own_not_89`), and so are those of PM/WithoutRed/Induction/Page55.lean. In all of them ✱13·101 for functions of every
-  order and extensionality are added (`Ext`). `no_formula` has the main theorem in one sentence.
+  order and extensionality are added (`Ext`). `no_formula` has the main theorem in one sentence. It is about one formula for the
+  properties of every order. A formula that changes with the order is not excluded: R∗ₖ has both for the properties of order k.
 
   Myhill's paper of 1974 is called "The Undefinability of the Set of Natural Numbers in the Ramified Principia". We have not read it, and
   do not know whether it has a theorem of this form for the numbers. PM/WithoutRed/Induction/Refuted.lean says what Linsky (2011)
@@ -33,7 +34,9 @@ abbrev RXY : List Ty := [Ty.pred2 .ind .ind, .ind, .ind]
 /-- T(R, x, y) is written out in variables of order N at most. Parts without R, x and y may be of any order. -/
 abbrev Out3 (g : Bool) (N : Nat) (T : V (Ty.pred2 .ind .ind) → V .ind → V .ind → QF V) : Prop :=
   Wide g N (N + 1) (Γ := RXY) fun v => T v.1 v.2.1 v.2.2.1
-/-- ✱90·12, from left to right, and ✱90·16 asked of T, for one-one R: `x ∈ C‘R . ⊃ : xTx : xTz . zRw . ⊃_{z,w} . xTw`. -/
+/-- The implication from left to right in ✱90·12, and closure under R (✱90·16) for x in the field, asked of T for one-one R:
+    `x ∈ C‘R . ⊃ : xTx : xTz . zRw . ⊃_{z,w} . xTw`. PM proves more of R∗: ✱90·12 is an equivalence, ✱90·16 has no condition on x, and
+    both are for every R. -/
 abbrev Steps (T : V (Ty.pred2 .ind .ind) → V .ind → V .ind → QF V) : QF V :=
   .all (τ := Ty.pred2 .ind .ind) fun R => .all fun x =>
     imp (QF.and (oneMany R) (manyOne R)) (imp (fld R x) (QF.and (T R x x) (Closed R (T R x))))
@@ -46,8 +49,8 @@ abbrev Induct (T : V (Ty.pred2 .ind .ind) → V .ind → V .ind → QF V) (i : N
 abbrev InductP (T : V (Ty.pred2 .ind .ind) → V .ind → V .ind → QF V) (i : Nat) : QF V :=
   .all (τ := Ty.pred2 .ind .ind) fun R => .all fun x => .all fun y =>
     imp (QF.and (oneMany R) (manyOne R)) (imp (T R x y) (.all (τ := Ty.pred2 (PT i) .ind) fun F => Here R (exP i F) x y))
-/-- What is reached by the properties of order i + 1 is reached by those of order i' + 1, for a one-one R, all of them written with
-    predicative apparent variables only. -/
+/-- What is reached by the properties of the two forms of p. 56 with φ! of order i is reached by those with φ! of order i', for a
+    one-one R. -/
 abbrev reachP (i i' : Nat) : QF V := .all (τ := Ty.pred2 .ind .ind) fun R => .all fun x => .all fun y =>
   imp (QF.and (oneMany R) (manyOne R)) (imp (ancP i R x y) (ancP i' R x y))
 end
@@ -189,8 +192,8 @@ theorem same_true (j : Nat) (R : denC g (j + 1) (Ty.pred2 .ind .ind)) :
 end
 
 /-! ## No order is enough -/
-/-- With predicative apparent variables only: for k < m, "what is reached by the properties of order k is reached by those of order m" is
-    not a theorem, not even of one-one relations; k = i + 1 and m = i' + 1. -/
+/-- With the properties of the two forms of p. 56 alone, whose apparent function variables are predicative: for k < m, "what is reached by
+    those of order k is reached by those of order m" is not a theorem, not even of one-one relations; k = i + 1 and m = i' + 1. -/
 theorem not_reachP {g : Bool} {i i' : Nat} (h : i < i') (Sf : (V : Ty → Type) → Sys V) (hS : ∀ V, Below g (i + 1) (Sf V)) :
     ¬ ∀ V, QThmWith (Sf V) Ext (reachP i i') := fun k =>
   no_definitionP (Nat.succ_pos i) h Sf hS (fun _ => ancP i) (fun _ => ancP_written i) (fun _ => .base (ancP_steps i)) fun V =>
@@ -208,7 +211,7 @@ structure NoOrderEnough (Sf : (V : Ty → Type) → Sys V) : Prop where
   /-- Nor are the first two if the equation is read as "is reached by the one if and only if by the other". -/
   s89_29' : ∀ j m, 0 < m → ¬ ∀ V, QThmWith (Sf V) Ext (p89_29' j m)
   s89_33' : ∀ j m, 0 < m → ¬ ∀ V, QThmWith (Sf V) Ext (p89_33' j m)
-  /-- Nor is it one, with predicative apparent variables only, that a higher order reaches as much. -/
+  /-- Nor is it one, for the properties of the two forms of p. 56 alone, that a higher order reaches as much. -/
   predicative : ∀ j m, 0 < m → ¬ ∀ V, QThmWith (Sf V) Ext (reachP j (j + m))
   /-- And no other formula T(R, x, y) does better. If T is written out in variables of order N at most, and it is a theorem that what T
       reaches contains x and is closed under R, then induction by T is not a theorem for the properties of an order above N. -/
@@ -226,8 +229,9 @@ theorem no_order_enough {g : Bool} (Sf : (V : Ty → Type) → Sys V) (hS : ∀ 
     predicative := fun _ _ h => not_reachP (l h) Sf (hS _)
     definition := fun _ hN T hT h _ hi =>
       ⟨no_definition hN hi Sf (hS _) T (fun V => (hT V).any) h, no_definitionP hN hi Sf (hS _) T (fun V => (hT V).any) h⟩ }
-/-- In short: in such a system no formula T(R, x, y) that is written out has both as theorems, what PM proves of R∗ in ✱90·12 and ✱90·16 and
-    induction for the properties of every order, not even for one-one relations between individuals. -/
+/-- In short: in such a system no single formula T(R, x, y), written out with R, x and y for its only places, has both as theorems: the
+    implication from left to right in ✱90·12 together with closure under R for x in the field, and induction for the properties of every
+    order. So it is already for one-one relations between individuals. -/
 theorem no_formula {Sf : (V : Ty → Type) → Sys V} (h : NoOrderEnough Sf) {N M : Nat}
     (T : ∀ V : Ty → Type, V (Ty.pred2 .ind .ind) → V .ind → V .ind → QF V) (hT : ∀ V, Wr N M (Γ := RXY) fun v => T V v.1 v.2.1 v.2.2.1) :
     ¬ ((∀ V, QThmWith (Sf V) Ext (Steps (T V))) ∧ ∀ i V, QThmWith (Sf V) Ext (Induct (T V) i)) := fun ⟨k1, k2⟩ =>

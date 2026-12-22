@@ -18,8 +18,9 @@ import PM.WithoutRed.Written
   variable for functions of order m. There are variables, real and apparent, for functions of every order, which PM holds it can
   do without (pp. 56, 173).
 
-  PM does not state comprehension; that it has it apart from the axiom of reducibility is a reading (Landini 1998, p. 267, holds that its
-  comprehension principles are its reducibility schemata). `Orders S`: the system S has at least this comprehension. It is
+  PM does not state this comprehension. ✱9·15 says that where there is a proposition φa there is a function φx̂ (p. 138), but not of what
+  order. That PM has it apart from the axiom of reducibility is a reading (Landini 1998, p. 267, holds that its comprehension
+  principles are its reducibility schemata). `Orders S`: the system S has at least this comprehension. It is
   what the theorems of Grant.lean assume; those of Ancestral.lean need the half of it that is about functions of one argument
   (`Orders1`).
 
@@ -255,8 +256,9 @@ structure Below (g : Bool) (N : Nat) (S : Sys V) : Prop where
     ∀ x, Wide g N (N + 1) (Γ := [b]) fun v => ψ x v.1
 
 /-- Comprehension at every type for the formulas written out, with every apparent variable of lower order than the type, and no
-    axiom of reducibility. F!(φ!ẑ, x) is not counted as predicative in x: F! may contain first-order functions as apparent
-    variables, as in the function (ψ) . f!(φ!ẑ, ψ!ẑ, x) of φ!ẑ and x, which PM calls predicative on p. 56. -/
+    axiom of reducibility. That is the rule of p. 56, by the conventions above. F!(φ!ẑ, x) is not counted as predicative in x: F! may
+    contain first-order functions as apparent variables, as in the function (ψ) . f!(φ!ẑ, ψ!ẑ, x) of φ!ẑ and x, which PM calls
+    predicative on p. 56. -/
 def styleOrders : Style V where
   adm1 {a} j ψ := Wr (Ty.fn1 a j).ord (Ty.fn1 a j).ord (Γ := [a]) fun v => ψ v.1
   adm2 {a b} j ψ := Wr (Ty.fn2 a b j).ord (Ty.fn2 a b j).ord (Γ := [a, b]) fun v => ψ v.1 v.2.1
@@ -271,7 +273,8 @@ theorem below_sys (N : Nat) : Below false N (sysOrders (V := V)) where
   two _ _ _ _ h _ k := (k.mono h (Nat.le_succ_of_le h)).wide
   left := nofun
   right := nofun
-/-- The same with apparent variables of the type's own order admitted, and with any formula as a part without x. -/
+/-- The same with apparent variables of the type's own order admitted, and with any formula as a part without x. That is more than
+    the rule of p. 56 allows: x = a has a predicative equivalent here (`own_beyond_55`, PM/WithoutRed/Induction/Page55.lean). -/
 def styleOwn : Style V where
   adm1 {a} j ψ := Wide false (Ty.fn1 a j).ord ((Ty.fn1 a j).ord + 1) (Γ := [a]) fun v => ψ v.1
   adm2 {a b} j ψ := Wide false (Ty.fn2 a b j).ord ((Ty.fn2 a b j).ord + 1) (Γ := [a, b]) fun v => ψ v.1 v.2.1

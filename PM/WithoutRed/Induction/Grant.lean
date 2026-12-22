@@ -6,9 +6,9 @@ import PM.WithoutRed.Induction.Ancestral
   variable, we shall obtain a predicative function of x if we assign a value to φ!ẑ", and if it does contain one, the
   assignment "gives us a second-order function of x". Take the first sentence without its condition, so that F!(z, x) counts as
   predicative in x for every predicative function F! of two arguments. And let there be such a function for every formula of its
-  order (`Orders`), as p. 56 has it. Then ✱12·1 holds for the functions of x of every order, and the converse is true too
-  (`grant_iff_red`). It is enough to grant it for z a predicative function (`red_of_predicative_grant`), and then every formula written
-  out has a predicative equivalent (`rep_of_red`). So ✱89·29, ✱89·33 (as equivalences) and ✱89·34 are theorems for all
+  order (`Orders`), as on p. 56 for (ψ) . f!(φ!ẑ, ψ!ẑ, x). Then ✱12·1 holds for the functions of x of every order, and the converse is
+  true too (`grant_iff_red`). It is enough to grant it for z a predicative function (`red_of_predicative_grant`), and then every formula
+  written out has a predicative equivalent (`rep_of_red`). So ✱89·29, ✱89·33 (as equivalences) and ✱89·34 are theorems for all
   orders, and so is ✱90·112 for every property written out (`anc_any_of_red`). The reason is short: a function g of x of any order is an
   F!(z, x) in which z is idle.
 

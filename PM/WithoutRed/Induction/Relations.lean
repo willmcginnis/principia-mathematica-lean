@@ -1,22 +1,30 @@
 import PM.WithoutRed.Induction.Chains
 import PM.WithoutRed.Induction.Extensional
 import PM.WithoutRed.Induction.Grant
+import PM.WithoutRed.Induction.MapWritten
+import PM.WithoutRed.Induction.Page55
 /-!
-  What ✱12·11 adds to ✱12·1 for ✱89·29 and ✱89·33: the equation.
+  ✱89·29 and ✱89·33 with ✱12·1 and without ✱12·11.
 
   With ✱12·1 every order of classes reaches the same terms, so ✱89·29 and ✱89·33 are theorems if = is read as "is reached by the one if and
   only if by the other" (PM/WithoutRed/Induction/Grant.lean). Printed is an equation between relations. By ✱21·01 it says among other
-  things that some predicative function of x and y has the values of xR∗ₖy. That is more than ✱12·1 gives, as is shown here.
+  things that some predicative function of x and y has the values of xR∗ₖy. Whether ✱12·1 is enough for that depends on which formulas
+  determine a predicative relation. With ✱12·1 each xR∗ₖy has the values of xR∗₁y, and in xR∗₁y there is an apparent variable of the
+  first order, which is the order of a predicative relation between individuals.
 
-  `sysRed1` has ✱12·1 at every formula written out (`red1_12_1`), and comprehension by orders for functions of two arguments. ✱89·34, and
-  ✱89·29 and ✱89·33 in that reading, are theorems of it for all orders (`red1_89`). ✱89·29 and ✱89·33 as printed are not
-  (`red1_not_89_29`, `red1_not_89_33`), also with ✱13·101 for functions of every order and extensionality. Not even R∗ₖ = R∗ₖ is one, the
-  case m = 0.
+  - Where a relation may have apparent variables of its own order, as in `sysOwn` and in `sys55`, xR∗₁y determines a predicative
+    relation (`own_anc_rep`, `s55_anc_rep`). There ✱89·29 and ✱89·33 as printed are theorems with ✱12·1 alone, for all orders, and so is
+    R∗ₖ = R∗ₖ, the case m = 0 (`own_12_1_alone`, `s55_12_1_alone`).
+  - Where every apparent variable in a relation has to be of lower order than the relation, they need not be. `sysRed1` is such a system.
+    It has ✱12·1 at every formula written out (`red1_12_1`), and comprehension by orders for functions of two arguments. ✱89·34, and
+    ✱89·29 and ✱89·33 read as equivalences, are theorems of it for all orders (`red1_89`). ✱89·29 and ✱89·33 as printed are not
+    (`red1_not_89_29`, `red1_not_89_33`), also with ✱13·101 for functions of every order and extensionality. Not even R∗ₖ = R∗ₖ is one.
 
-  The structure has the numbers for individuals, and every property of them, so induction holds in it. A predicative relation F!(x, y)
-  between individuals has to depend on finitely many properties of x and on finitely many of y (`FewProps`). What is written out with such
-  relations and individuals alone as apparent variables is of that kind again (`few_wr`). "y = x" is not: of any finite number of
-  properties some two numbers have the same (`same_two`). R is the relation "y = 0". It is many-one. What it reaches from x is x and 0.
+  The structure for `sysRed1` has the numbers for individuals, and every property of them, so induction holds in it. A predicative
+  relation F!(x, y) between individuals has to depend on finitely many properties of x and on finitely many of y (`FewProps`). What is
+  written out with such relations and individuals alone as apparent variables is of that kind again (`few_wr`). "y = x" is not: of any
+  finite number of properties some two numbers have the same (`same_two`). R is the relation "y = 0". It is many-one. What it reaches
+  from x is x and 0.
 -/
 namespace PM
 namespace WithoutRed
@@ -197,5 +205,50 @@ theorem red1_not_89_33 (j m : Nat) : ¬ ∀ V, QThmWith (sysRed1 (V := V)) Ext (
 /-- Nor is ✱89·29. -/
 theorem red1_not_89_29 (j m : Nat) : ¬ ∀ V, QThmWith (sysRed1 (V := V)) Ext (p89_29 j m) := fun h =>
   zero_not_eq (j + m) j (FV.imp_elim (relS_sound (h relS.den) () toZero) (t := ()) trivial (FV.ax_add zero_manyOne))
+
+/-! ## In `sysOwn` and `sys55` ✱12·1 alone is enough -/
+section
+variable {V : Ty → Type} {S : Sys V}
+/-- ✱12·1 at every formula written out, as further primitive propositions. ✱12·11 is not among them. -/
+inductive Ax12_1 : QF V → Prop where
+  | one {a : Ty} (ψ : V a → QF V) (h : Out1 ψ) : Ax12_1 (ex (τ := Ty.pred1 a) fun f => fiff ψ fun x => .app1 f x)
+/-- With them, what is reached by the classes of one order is reached by those of any other. -/
+theorem reach_12_1 (hS : Orders1 S) (i j : Nat) (R : V (Ty.pred2 .ind .ind)) (x y : V .ind) :
+    QThmWith S Ax12_1 (imp (anc i R x y) (anc j R x y)) :=
+  Der.andIntro (Γ := [anc i R x y]) (.left .hyp) (.allIntro fun μ =>
+    have h : QThmWith S Ax12_1 (ex (τ := .fn1 .ind i) fun f => fiff (fun z => .app1 μ z) fun x => .app1 f x) :=
+      .mp (.ax (.one (fun z => .app1 μ z) ⟨false, _, 0, .app1 (.con μ) (.plc .z) (Nat.le_refl _)⟩))
+        (.base (repAt_mono_imp hS (Nat.zero_le i) fun z => .app1 μ z))
+    show QThmWith S Ax12_1 (imp (anc i R x y) (Here R (fun z => .app1 μ z) x y)) from .mp h (.base (anc_rep_imp i R x y _)))
+/-- If some predicative relation has the values of xR∗₁y, then the equation of ✱21·01 holds, with ✱12·1, of R∗ for any two orders. -/
+theorem relEq_12_1 (hS : Orders1 S) (R : V (Ty.pred2 .ind .ind)) (h : Rep2 S (anc (a := .ind) 0 R)) (i j : Nat) :
+    QThmWith S Ax12_1 (relEq (anc (a := .ind) i R) (anc (a := .ind) j R)) :=
+  relEq_of_rep
+    (Arity.rep_congr (.two .ind .ind 0) (Γ := []) (χ := fun p => anc 0 R p.1 p.2) (χ' := fun p => anc i R p.1 p.2)
+      (fun (x, y) => .iffIntro (reach_12_1 hS i 0 R x y) (reach_12_1 hS 0 i R x y)) (.base h))
+    (.gen fun x => .gen fun y => Der.iffIntro (Γ := []) (reach_12_1 hS i j R x y) (reach_12_1 hS j i R x y))
+/-- In `sysOwn` some predicative relation has the values of xR∗₁y, by comprehension: the apparent function variable is of the first order,
+    and `sysOwn` admits such a one in a relation of the first order. -/
+theorem own_anc_rep (R : V (Ty.pred2 .ind .ind)) : Rep2 (sysOwn (V := V)) (anc (a := .ind) 0 R) :=
+  .compr2 rfl _ ((anc_written (V := V) (g := false) 0).put (Δ := [.ind, .ind]) fun
+    | _, .z => .con R | _, .s .z => .plc .z | _, .s (.s .z) => .plc (.s .z))
+/-- So it is in `sys55`: xR∗₁y is of the kind admitted there in each of x and y, the other being assigned. -/
+theorem s55_anc_rep (R : V (Ty.pred2 .ind .ind)) : Rep2 (sys55 (V := V)) (anc (a := .ind) 0 R) :=
+  .compr2 rfl _ ⟨(anc_written (V := V) (g := true) 0).put (Δ := [.ind, .ind]) fun
+      | _, .z => .con R | _, .s .z => .plc .z | _, .s (.s .z) => .plc (.s .z),
+    fun _ => ⟨fun y => (anc_written (V := V) (g := true) 0).put (Δ := [.ind]) fun
+        | _, .z => .con R | _, .s .z => .plc .z | _, .s (.s .z) => .con y,
+      fun x => (anc_written (V := V) (g := true) 0).put (Δ := [.ind]) fun
+        | _, .z => .con R | _, .s .z => .con x | _, .s (.s .z) => .plc .z⟩⟩
+/-- With ✱12·1 added, and without ✱12·11, ✱89·29 and ✱89·33 as printed are theorems of `sysOwn`, for all orders. With m = 0 the second is
+    R∗ₖ = R∗ₖ. Neither ✱13·101 for functions of every order nor extensionality is used. -/
+theorem own_12_1_alone (j m : Nat) : QThmWith (sysOwn (V := V)) Ax12_1 (p89_29 j m) ∧ QThmWith (sysOwn (V := V)) Ax12_1 (p89_33 j m) :=
+  have h := relEq_12_1 (V := V) orders_own.toOrders1
+  ⟨.gen fun R => Der.lift [_] (h R (own_anc_rep R) _ _), .gen fun R => h R (own_anc_rep R) _ _⟩
+/-- And of `sys55`. -/
+theorem s55_12_1_alone (j m : Nat) : QThmWith (sys55 (V := V)) Ax12_1 (p89_29 j m) ∧ QThmWith (sys55 (V := V)) Ax12_1 (p89_33 j m) :=
+  have h := relEq_12_1 (V := V) orders_55
+  ⟨.gen fun R => Der.lift [_] (h R (s55_anc_rep R) _ _), .gen fun R => h R (s55_anc_rep R) _ _⟩
+end
 end WithoutRed
 end PM

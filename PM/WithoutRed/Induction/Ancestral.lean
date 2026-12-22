@@ -19,8 +19,9 @@ import PM.Complete
   With ✱12·1 besides, every order reaches the same (`anc_order_red`), induction holds for every property (`anc_any_red`,
   ✱90·112), and ✱89·34 holds for all orders (`p89_34_red`). With ✱12·11 as well, so do ✱89·29 and ✱89·33 as printed (`p89_29_red`,
   `p89_33_red`): their equations are those of ✱21·01, and ✱21·13, by which relations with the same terms are equal, rests on ✱12·11. The
-  class `Reducibility S` gives both axioms. For ✱12·1 alone, Grant.lean has ✱89·29 and ✱89·33 as equivalences, and Relations.lean shows
-  that as equations they need not be theorems.
+  class `Reducibility S` gives both axioms. For ✱12·1 alone, Grant.lean has ✱89·29 and ✱89·33 as equivalences. Whether they are then
+  theorems as equations too depends on the comprehension for relations (Relations.lean). In `sysOwn` and `sys55` they are. Where a
+  relation may have only apparent variables of lower order, they need not be.
 
   Comprehension is ours and is not a proposition of PM (PM/WithoutRed/Induction/Formulas.lean). It is needed here only for functions of
   one argument (`Orders1`), so all this holds also in the system of PM/WithoutRed/Induction/Page55.lean.

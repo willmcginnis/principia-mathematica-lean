@@ -11,12 +11,12 @@ import PM.WithoutRed.Induction.Structure
   Principia", 1974). We know these two only through Linsky, and likewise Gödel, Landini (1996) and Hazen and Davoren (2000).
 
   Beside Myhill's theorem, as Linsky reports it: induction is not to be derived "using a principle of extensionality but not an axiom of
-  reducibility, in the system of the first edition" (p. 168). Which principle that is, Linsky does not say there. The numbers are a
-  special case of ✱89·29, and Myhill gives his theorem as the answer, "in the negative", to the question whether ✱89·29 has a correct
-  proof (p. 153). Here R is any relation between individuals, and ✱13·101 for functions of every order and extensionality for functions
-  of one type are granted (`Ext`, PM/WithoutRed/Induction/Extensional.lean). The axiom of infinity is not: in the structure below every
-  chain is finite, and nothing is shown of a system with that axiom. The structure has the shape that Linsky describes (p. 149): a number
-  that passes for a finite one in all classes up to one order, and not in those above.
+  reducibility, in the system of the first edition" (p. 168). Which principle that is, Linsky does not say there. Myhill takes the
+  numbers as a special case of ✱89·29, and gives his theorem as the answer, "in the negative", to the question whether ✱89·29 has a
+  correct proof (p. 153). Here R is any relation between individuals, and ✱13·101 for functions of every order and extensionality for
+  functions of one type are granted (`Ext`, PM/WithoutRed/Induction/Extensional.lean). The axiom of infinity is not: in the structure
+  below every chain is finite, and nothing is shown of a system with that axiom. The structure has the shape that Linsky describes
+  (p. 149), one model for the orders up to some order and another above it; its last member is reached at the low orders only.
 
   Which systems. The types and orders are those of 1910: each function takes arguments of one type, which has one order. ✱12·1 and
   ✱12·11 are taken away, and comprehension is granted in their place (PM/WithoutRed/Induction/Formulas.lean). That grant is ours, not
