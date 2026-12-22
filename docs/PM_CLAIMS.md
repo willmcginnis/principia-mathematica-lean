@@ -21,7 +21,8 @@ print. Formulas are written in PM's notation; "…" marks an omission.
   says where, and what holds instead;
 - **assumed**: built into the formalization rather than proved; the column says how and why;
 - **in progress**: work has started that will check it;
-- **not attempted**: no Lean work yet; the column says what it would need where that is known.
+- **not attempted**: no Lean theorem is offered for the claim; the column says what was tried, or what it
+  would need, where that is known.
 
 "✱9's method" and "✱10's method" are PM's two ways of founding the theory of apparent variables (p. 144).
 This repository is built on ✱10's ([STAR9_DESIGN.md](STAR9_DESIGN.md)). A parallel foundation built from
@@ -78,10 +79,138 @@ and A29 give what it shows about the two methods.
 | B9 | "Of the above two axioms, the first is chiefly needed in the theory of classes (✱20), and the second in the theory of relations (✱21). But the first is also essential to the theory of identity, if identity is to be defined (as we have done, in ✱13·01); its use in the theory of identity is embodied in the proof of ✱13·101" | 175 | partly checked | `RedCheck.lean`: the ✱13 proofs that use ✱12·1 reach it only through ✱13·101 ([TYPES_DESIGN.md](TYPES_DESIGN.md), U6). With comprehension disabled, `q13_101` proves ✱13·101 with reducibility enabled, and `not_qthm_ident_nonpred_without_red` refutes its second-order instance with reducibility disabled (B11). With comprehension enabled and reducibility disabled, in each of the four styles, ✱13·101 is a theorem for every function at every variable family whose variables of x's type have decidable equality (`ident_imp_predicative_dec`, `PM/Exotic.lean`), by comprehension at a formula with a hole that compares variables: an exotic term ([SEMANTICS.md](SEMANTICS.md)) that matches no finite formula of PM, so this says nothing about PM's own system |
 | B10 | "This can be proved if we assume the axiom of reducibility." (agreement in all predicates implies identity); "But in virtue of the axiom of reducibility it follows that, if x = y and x satisfies ψx, where ψ is any function, predicative or non-predicative, then y also satisfies ψy" | 60, 176 | checked | `q13_101` (✱13·101, from ✱12·1) |
 | B11 | "But for this axiom, two terms x and y might agree in respect of all predicative functions, but not in respect of all non-predicative functions." | 177 | partly checked | for ✱1–✱11 without ✱12·1: `not_qthm_ident_nonpred_without_red` (`PM/Star13.lean`). x = y . ⊃ . gx ⊃ gy, with g a second-order function of individuals, is not a theorem of any system without ✱12·1, ✱12·11 and comprehension (`Sys.base`, in every style), as a schema uniform in the variable family and the displayed arguments; with ✱12·1 it is (`q13_101`). It is false in `ordStruct` (`PM/Models/Finite.lean`), a structure that sees orders, without abstraction, and a model of those systems (`qsound_base`): its predicative functions of individuals are the constants, so two individuals agree in respect of all of them, and a second-order function tells them apart. With comprehension and without ✱12·1 (the predicative fragment), in each of the four styles: the same formula is a theorem at every variable family whose individuals have decidable equality (`ident_imp_predicative_dec`, `PM/Exotic.lean`), by comprehension at a formula with a hole that compares variables, an exotic term that matches no finite formula of PM ([SEMANTICS.md](SEMANTICS.md)); so in this encoding the remark is not borne out there, for a reason that is not about PM. ✱12·1 itself is not a theorem there for a second-order function variable of individuals, as a schema uniform in the variable family and the function (`not_qthm_12_1_nonpred_without_red`, `PM/Models/Cohen.lean`), shown in a model whose truth values are the regular sets of Cohen's forcing conditions. No two-valued structure at its own variables could show it: in each of the four styles, a `QStruct` in which the predicative fragment is sound is a model of the full system (`qsound_of_predicativeSound`, `PM/Models/OwnVariables.lean`) |
-| B12 | "if we assume the existence of classes, the axiom of reducibility can be proved" | 60 | not attempted | classes are not objects here |
-| B13 | "The axiom of reducibility is equivalent to the assumption that "any combination or disjunction of predicates is equivalent to a single predicate,""; "if the above alternative axiom is true, so is the axiom of reducibility. The converse, which completes the proof of equivalence, is of course evident." | 61, 62 | not attempted | |
-| B14 | "all the purposes served by the axiom of reducibility are equally well served if we assume that there is always a function of the nth order (where n is fixed) which is formally equivalent to φx̂, whatever may be the order of φx̂" | 61 | not attempted | |
+| B12 | "if we assume the existence of classes, the axiom of reducibility can be proved" | 60 | not attempted | we have no faithful formulation of PM's class assumption in the present types. The conditional part of the argument is checked, for one variable: for any formula ε(x, α) in the place of "x belongs to α", if every function has an α with the required members and, for each α, some predicative function is formally equivalent to ε(x̂, α), then ✱12·1 is a theorem (`red1_of_classAx`, `PM/Reducibility/Classes.lean`). This does not show that the two suppositions can hold together. [Details](#details-on-b12-b13-and-b14) |
+| B13 | "The axiom of reducibility is equivalent to the assumption that “any combination or disjunction of predicates is equivalent to a single predicate,”"; "if the above alternative axiom is true, so is the axiom of reducibility. The converse, which completes the proof of equivalence, is of course evident." | 61, 62 | partly checked | the converse holds (`qthm_of_comb`, `PM/Reducibility/Combination.lean`). The forward implication, from the alternative to ✱12·1, fails without comprehension, as a schema uniform in the variable family and the function (`not_comb_12_1`). With comprehension it is proved, in each of the four styles, for functions generated by ∼, ∨ and (t) from those the style admits as predicative and formulas not containing the argument (`red1_of_generated`), and for arbitrary functions under an additional assumption on Lean variables, using an exotic term (`red1_of_comb_dec`). PM's descent by one order at a time is not proved. [Details](#details-on-b12-b13-and-b14) |
+| B14 | "all the purposes served by the axiom of reducibility are equally well served if we assume that there is always a function of the nth order (where n is fixed) which is formally equivalent to φx̂, whatever may be the order of φx̂" | 61 | partly checked | without comprehension, we prove a correspondence of theorems under a recursive exchange of types (`red_iff_nth`, `nth_iff_red`, `PM/Reducibility/NthOrder.lean`). With the original types and definitions kept, and every chosen order above the lowest, the n-th order form does not give ✱12·1, as a schema uniform in the variable family and the function (`not_nth_12_1`). Whether the correspondence captures PM's use of representatives in a fixed hierarchy is a separate question, and open. [Details](#details-on-b12-b13-and-b14) |
 | B15 | "If we now extend the axiom of reducibility so as to apply to functions of functions" | 83 | assumed | ✱12·1 is a rule at every type here, so it holds for functions of functions, as PM's typical ambiguity requires; ✱20·112, "Thus the axiom of reducibility still holds for classes as arguments" (p. 200), is proved (`q20_112`) |
+
+### Details on B12, B13 and B14
+
+<details>
+<summary>B12. The two proposed interpretations of classes</summary>
+
+The assumption is that, "given any function φẑ of whatever order, there is a class α consisting of just those
+objects which satisfy φẑ" (p. 60). PM adds that, "assuming that there is such an entity as the class α", the
+statement that x belongs to it "is of the first order, since it involves no allusion to a variable function",
+and that, "if there are classes, they must be something radically different from individuals" (p. 173). That
+classes are not functions either is our reading. The types (`Ty`) are individuals and functions, and PM's own
+classes (✱20) are incomplete symbols.
+
+We tried two stand-ins (`PM/Reducibility/Classes.lean`).
+
+- *α a predicative function, "x belongs to α" for α!x.* The assumption is then ✱12·1 itself.
+- *α an object of some type c, "x belongs to α" for a formula ε(x, α).* `ClassAx ε` states existence of an
+  object with the required members, for every function. It leaves open whether, for each such object, some
+  predicative function is formally equivalent to "x belongs to α", the further step in PM's argument, which
+  PM takes because "x belongs to α" contains no apparent variable.
+
+From the two together, as hypotheses about one formula ε, ✱12·1 follows (`red1_of_classAx`). This isolates the
+part of the reasoning that can be checked before a type of classes is added. It covers functions of one
+variable, and it does not show that the two hypotheses can hold together in a consistent system.
+
+Suppose x is an individual, α has type c and ε is a relation variable. Given an individual variable, admission
+of ε(x̂, α) at the predicative type in any of the four styles implies c = ind (`class_type_eq_ind`). This is a
+necessary condition. If c = ind, `ClassAx ε` proves every formula, by applying the assumption to ∼ε(x, x)
+(`classAx_inconsistent`). This contradiction works for any formula ε, and for any type of members when the
+classes have the same type. For x a function of type a, the types c other than a are not examined.
+
+One way to state the assumption would be to add a type of classes to `Ty` and "belongs to" to the formulas,
+with restrictions meant to keep them consistent. This is not built.
+
+</details>
+
+<details>
+<summary>B13. The two implications, generation and the countermodels</summary>
+
+*The statement* (`PM/Reducibility/Combination.lean`). Predicates are predicative functions. For a condition f
+on predicates, the two assertions about x are (φ) . f(φ!ẑ) ⊃ φ!x and (∃φ) . f(φ!ẑ) . φ!x. Each must be formally
+equivalent to a predicate. The selected predicates may be finitely or infinitely many; PM gives them
+"intensionally" (p. 61, note 22). Here f is any Lean function from a predicate variable to a formula, with no
+order or finite-syntax check. Restricting f to finite ramified formulas, or to predicative selectors, would
+give other readings. We take PM's unary alternative (`CombAx1`) and its binary analogue (`CombAx2`), which PM
+does not state, together as `CombAx`, in place of ✱12·1 and ✱12·11.
+
+*The converse.* ✱12·1 gives both unary clauses. ✱12·11 gives their binary analogues. Together they give
+`CombAx`, and every theorem with `CombAx` follows in the corresponding system with both usual axioms
+(`combAx_of_red`, `qthm_of_comb`).
+
+*From the alternative to ✱12·1, without comprehension.* It fails: ✱12·1 for a second-order function variable of
+individuals is not a theorem, in any style, as a schema uniform in the variable family and the function
+(`not_comb_12_1`, in `ordStruct`).
+
+*An equivalent of ✱12·1.* With `CombAx1`, with or without comprehension, ✱12·1 for χ is provably equivalent to
+the universal closure of ✱13·101 for χ, (x)(y) : x = y . ⊃ . χx ⊃ χy, using ✱13·01's identity
+(`comb_red1_iff_ident`).
+
+*Generated functions, with comprehension.* In each of the four styles, `red1_of_generated` proves ✱12·1 for
+functions generated from the bodies that the style admits at the predicative type and from formulas
+independent of x, using ∼, ∨ and (t). The quantifier step needs no comprehension: if each G(t, x̂) has a
+predicative representative, so does (t) . G(t, x̂) (`comb_lower_all`). The two p. 55 styles include p. 54's
+example, "φ!x implies φ!a with all possible values of φ" (`check_generated_identity_p54`). The two p. 54 styles
+refuse its leaf φ!x̂ at the predicative type, given an individual variable (`realPhi_compr_asArgument`); whether
+the example is generated in them is not shown. Generation is a hypothesis. It allows different constructions
+at different values of t, with no common finite bound. We have not proved PM's descent by one order, or that
+the general form (φ) . F!(φ!ẑ, x) supplies the required sections (pp. 55–56, 61–62; compare B3).
+
+*Arbitrary functions, with comprehension.* In each of the four styles, `CombAx1` gives ✱12·1 for every χ whose
+argument type has decidable equality at the chosen variable family (`red1_of_comb_dec`). With decidable
+equality at every type, `CombAx` and the two usual axioms give the same theorems (`comb_iff_red_dec`). The proof
+compares Lean variables using an exotic term ([SEMANTICS.md](SEMANTICS.md)), so it establishes a fact about this
+encoding and says nothing about PM's own system.
+
+*What the unary alternative does not give, and is not given by.* Without comprehension, `CombAx1` does not yield
+✱12·11 uniformly in the variable family and the binary body on individuals (`not_comb1_12_11`). In each of the
+four styles, with either setting of comprehension, the system without the usual reducibility axioms fails to
+prove all unary instances uniformly in the variable family (`not_qthm_comb1_without_red`).
+
+*Open.* Whether PM's general form (φ) . F!(φ!ẑ, x) (p. 56) can be reduced without assuming predicative
+representatives of its sections. Whether, with comprehension, the alternative gives ✱12·1 for a function
+variable of higher order without an exotic term.
+
+</details>
+
+<details>
+<summary>B14. The change of types and the results with the original definitions</summary>
+
+*The statement* (`PM/Reducibility/NthOrder.lean`). PM chooses a relative order n, constant for arguments of the
+same absolute order m, so the representative has absolute order m + n. `NthAx` is (∃f) : φx . ≡ₓ . f x with f of
+excess k = n − 1, and its analogue for two variables, in place of ✱12·1 and ✱12·11. It also allows k to depend on
+the argument type, or independently on the pair of argument types for two variables.
+
+*The purpose.* PM explains it in terms of extensional functions of functions: "What is needed is that, where
+extensional functions of functions are concerned, we should be able to deal with any a-function by means of some
+formally equivalent function of a given type" (p. 61). We check one reading of that purpose. Without
+comprehension, the two proof systems have corresponding theorems under a recursive exchange of excess 0 and the
+chosen excess, including in argument types, variable families and the definitions of identity and classes
+(`red_iff_nth`, `nth_iff_red`; `check_relabel_ident`, `check_relabel_cls`). The other rules of these systems
+impose no order bounds. This establishes equivalence under that change of types. Whether it captures PM's use of
+representatives in a fixed ramified hierarchy is a separate question.
+
+*With comprehension.* `full_to_nth` translates every full-system theorem over the reindexed variable family into
+a theorem of the system with comprehension and `NthAx`, in each of the four styles. It adds the chosen excess
+recursively at every function type. This translation can omit types. The converse, read at every variable family
+and for every formula there, is false in each style if the chosen excess is positive at some type of argument or
+at some pair of types (`not_full_to_nth_converse`). There is then a family, with a variable of every type, at
+which the system with `NthAx` proves every formula, by comprehension at an omitted type that has a single
+variable, while the letter p, which the translation leaves as it is, is not a theorem of the full system, or of
+any other system `Sys` of `PM/Quant.lean`, at the reindexed family (`full_to_nth_converse_fails`). If the excess is positive at a type of argument, a family with no variable
+at all of the omitted type serves as well (`full_to_nth_converse_fails_empty`). This is about such families
+(compare `PM/Trap.lean`), not about PM's claim.
+
+*With the original types and definitions.* Suppose all chosen unary and binary excesses are positive. In each of
+the four styles, with or without comprehension, the n-th order form fails to give ✱12·1 uniformly in the
+variable family and a second-order function variable of individuals (`not_nth_12_1`). Without comprehension it
+also fails to give ✱13·101 uniformly in the family, the unary body and the two individuals, with ✱13·01
+unchanged (`not_nth_13_101`). Identity defined with functions of the chosen order does give ✱13·101 for every
+body (`identAt_imp_of_nth`). In the reverse direction, the full system proves every instance of `NthAx` in each
+style (`nthAx_of_full`). Without comprehension, a positive unary excess at individuals suffices for failure of
+the reverse implication uniformly in the family and the unary body on individuals (`not_red_nth`).
+
+*Open.* Whether PM's argument from representatives can be carried out for extensional functions of functions with
+the interpretation of the other orders kept. The converse of `full_to_nth` for formulas given uniformly at every
+family.
+
+</details>
 
 ## C. Identity and descriptions
 
@@ -153,6 +282,6 @@ large rather than PM's system:
 ## Counts
 
 Release 5.1.0. Of the 79 rows: 38 checked (C2 as a schema, D1 for the expressions PM's notation forms, A10 under the working
-reading C); 21 partly checked, and 2 more partly checked with the rest in progress;
-1 does not hold as stated (B4); 3 assumed; 1 checked for one part and not attempted for the other (A11); 13
+reading C); 23 partly checked, and 2 more partly checked with the rest in progress;
+1 does not hold as stated (B4); 3 assumed; 1 checked for one part and not attempted for the other (A11); 11
 not attempted. (`tests/test_pm_claims_counts.py` recounts the rows.)

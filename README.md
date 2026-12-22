@@ -139,27 +139,28 @@ The limits matter as much
   the embedding matches PM's formulas and derivations exactly.
 - **Consistency is stated at a model's variables.** At some degenerate
   variable families every formula is derivable (`PM/Trap.lean`).
-- **The models of the full system forget orders.** Two models, and three
-  variants of one of them, see orders.
-  For each of the four styles in `PM/Pred/`, the structure `ordStruct`
-  validates exactly the base system, with comprehension and reducibility
-  both disabled; in the base system ✱13·101 is not a theorem for a
-  second-order function, as a schema uniform in the variable family and
-  the displayed arguments. In each of those styles, a structure with two
-  truth values that validates comprehension without ✱12·1 at its own
-  variables validates ✱12·1. The Cohen model, whose truth values are the
-  regular sets of forcing conditions, validates the systems without ✱12·1,
-  with or without comprehension, in each of the four styles, and shows
-  that ✱12·1 for a second-order function variable of individuals is not a
-  theorem of them, as a schema uniform in the variable family and the
-  function. Without ✱12·1 and ✱12·11, with comprehension, no two of the
-  four styles prove the same formulas at every variable family: three
-  variants of the Cohen model each validate, at their own variables, the
-  systems of some styles and refute a schema, uniform in the variable
-  family, that another style proves (`PM/StylesDiffer.lean`). This is about
-  the systems as encoded here, not about PM's own system. In that system,
-  whether the matrix style with the p. 55 reading proves p. 171 (1)'s
-  existential is open.
+- **The models of the full system forget orders.** `ordStruct`, some of
+  the structures `tableStruct` (`PM/Models/Tables.lean`), the Cohen
+  model and three variants of it see orders. Of the four systems of each
+  of the four styles in `PM/Pred/` (with or without comprehension, with
+  or without ✱12·1 and ✱12·11), `ordStruct` validates only the base
+  system, which has neither; in the base system ✱13·101 is not a theorem
+  for a second-order function, as a schema uniform in the variable
+  family and the displayed arguments. In each of those styles, a
+  structure with two truth values that validates comprehension without
+  ✱12·1 at its own variables validates ✱12·1. The Cohen model, whose
+  truth values are the regular sets of forcing conditions, validates the
+  systems without ✱12·1, with or without comprehension, in each of the
+  four styles, and shows that ✱12·1 for a second-order function variable
+  of individuals is not a theorem of them, as a schema uniform in the
+  variable family and the function. Without ✱12·1 and ✱12·11, with
+  comprehension, no two of the four styles prove the same formulas at
+  every variable family: three variants of the Cohen model each
+  validate, at their own variables, the systems of some styles and
+  refute a schema, uniform in the variable family, that another style
+  proves (`PM/StylesDiffer.lean`). This is about the systems as encoded
+  here, not about PM's own system. In that system, whether the matrix
+  style with the p. 55 reading proves p. 171 (1)'s existential is open.
 
 ## Roadmap
 

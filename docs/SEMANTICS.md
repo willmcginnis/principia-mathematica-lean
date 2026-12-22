@@ -20,12 +20,13 @@ What the soundness and consistency theorems show, and what they do not. These li
 - `ordStruct` (`PM/Models/Finite.lean`) sees orders: its predicative functions of individuals are the
   constants, its second-order functions all four Boolean functions. It is a `QStruct`, a structure without
   abstraction. `qsound_base` proves every system with comprehension and reducibility both disabled sound in
-  every `QStruct`: a sufficient condition, not a necessary one (every `QModel` gives a `QStruct` by forgetting
-  its abstraction, and a style that admits nothing makes comprehension vacuous). For each of the four styles
-  in `PM/Pred/`, `ordStruct` validates exactly the base system, with comprehension and reducibility both
-  disabled. ✱13·101 is false in it for a second-order function ([PM_CLAIMS.md](PM_CLAIMS.md), B11), so
-  `ordStruct` validates no system with reducibility, and, in each of the four styles, no system with
-  comprehension (`not_predicativeSound_ordStruct`, below).
+  every `QStruct`: a sufficient condition, not a necessary one (every `QModel` gives a `QStruct` by
+  forgetting its abstraction, and a style that admits nothing makes comprehension vacuous). Of the four
+  systems of each of the four styles in `PM/Pred/` (with or without comprehension, with or without ✱12·1 and
+  ✱12·11), `ordStruct` validates only the base system, which has neither. ✱13·101 is false in it for a
+  second-order function ([PM_CLAIMS.md](PM_CLAIMS.md), B11), so `ordStruct` validates no system with
+  reducibility, and, in each of the four styles, no system with comprehension
+  (`not_predicativeSound_ordStruct`, below).
 - `PM/Models/OwnVariables.lean`: in each of the four styles, a `QStruct` in which the system with
   comprehension and without ✱12·1 is sound at its own variables is one in which every system of that style is
   sound, the full system included (`qsound_of_predicativeSound`). The reason is a formula with a hole whose
@@ -63,6 +64,24 @@ What the soundness and consistency theorems show, and what they do not. These li
   two of the four styles prove the same formulas at every variable family (`styles_not_equiv`), as
   schemas uniform in the variable family and, where there is one, in the function variable. This is
   about the systems as encoded here, not about PM's own system.
+- `tableStruct` (`PM/Models/Tables.lean`) is a family of two-valued structures without abstraction. It chooses
+  independently for each excess k (how far the order of a function is above the lowest order compatible with
+  its arguments) and each arity whether the function domain contains all Boolean truth tables or just the two
+  constant tables. Each is a model of the systems with comprehension and reducibility both disabled
+  (`qsound_base`), and of such a system with further primitive propositions that are true in it
+  (`qthmWith_sound`, `PM/Reducibility/Extension.lean`).
+- Other forms of the axiom of reducibility (`PM/Reducibility/`; [PM_CLAIMS.md](PM_CLAIMS.md), B12–B14). We
+  examine two extensions separately, each starting from a system without ✱12·1 and ✱12·11. One adds `CombAx`
+  (B13), the other `NthAx` (B14), through `QThmWith S Ax`. The class assumption of B12 has no faithful
+  formulation here so far. In `ordStruct` PM's alternative axiom of p. 61, on combinations and disjunctions of
+  predicates, is true and ✱12·1 false for a second-order function of individuals, since the predicates are the
+  constants. In the Cohen model the form with functions of a fixed n-th order is valid if the order chosen is
+  above the lowest at every type of argument and, for functions of two arguments, at every pair of types
+  (`Cohen.nthAx_valid`), and ✱12·1 for the generic function is not. With comprehension, in each of the four
+  styles, `CombAx1` gives ✱12·1 for every function whose argument type has decidable equality at the variable
+  family, by an exotic term (below) (`red1_of_comb_dec`), and with decidable equality at every type `CombAx`
+  and the two usual axioms give the same theorems (`comb_iff_red_dec`): a fact about this encoding, not about
+  PM.
 - The collapse model and `twoModel` are extensional, so they validate sentences that are true only
   extensionally. This does not affect soundness, but such a counter-model can never refute a sentence that is
   false only intensionally. `tagModel` is not extensional: two functions with the same truth table and

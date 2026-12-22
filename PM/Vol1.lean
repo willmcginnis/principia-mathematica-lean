@@ -46,12 +46,21 @@ import PM.Star25
 import PM.Orders
 import PM.Trap
 import PM.Exotic
+-- the forms of the axiom of reducibility that PM compares with ✱12·1 (Introduction pp. 60–62): systems
+-- with further primitive propositions, "any combination or disjunction of predicates", functions of a
+-- fixed n-th order, and why classes as objects are not stated; two-valued structures used for them
+import PM.Reducibility.Extension
+import PM.Reducibility.Combination
+import PM.Reducibility.NthOrder
+import PM.Reducibility.Classes
+import PM.Models.Tables
 
 /-!
   Entry file for Volume I of Principia Mathematica (1910): ✱1–✱97, as far as built (✱1–✱5, ✱9–✱14,
-  ✱20–✱25, all but a few propositions). It imports exactly what the volume uses: the propositional
-  part, the quantifier base, the opt-in rules (PM/Rules/), the styles of predicativity (PM/Pred/), the
-  named systems, and the semantics. Volumes II and III will get their own entry files (PM/Vol2.lean,
+  ✱20–✱25, all but a few propositions). It imports the propositional part, the quantifier base, the
+  opt-in rules (PM/Rules/), the styles of predicativity (PM/Pred/), the named systems, the semantics, the
+  chapters, and results about the system, among them those on the other forms of the axiom of
+  reducibility (PM/Reducibility/). Volumes II and III will get their own entry files (PM/Vol2.lean,
   PM/Vol3.lean).
 
   Which theorem needs which rule is in its signature (`[Reducibility S]`, `[Comprehension S]`);

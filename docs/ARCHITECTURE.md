@@ -170,6 +170,35 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   p. 54 reading strictly fewer than the p. 55 reading in each reading of "predicative". Open: whether, in
   that system, the matrix style with the p. 55 reading proves `p171`. These are facts about the systems
   as encoded here, not about PM's own system.
+- *Other forms of reducibility* (`PM/Reducibility/`; Introduction pp. 60–62, [PM_CLAIMS.md](PM_CLAIMS.md)
+  B12–B14).
+  - `Extension.lean`: `QThmWith S Ax`, the system S with the formulas of `Ax` as further primitive
+    propositions (`QThm` is unchanged; `qthmWith_red_iff`: with the instances of ✱12·1 and ✱12·11 it is the
+    system with them), derivations from hypotheses (`Der`), and one interface for functions of one and of
+    two arguments (`Arity`).
+  - `Combination.lean`: "any combination or disjunction of predicates is equivalent to a single predicate"
+    (p. 61). We take PM's unary alternative (`CombAx1`) and its binary analogue (`CombAx2`) together as
+    `CombAx`, in place of ✱12·1 and ✱12·11. It follows from them (`qthm_of_comb`). Without comprehension it
+    does not give ✱12·1 for a second-order function variable of individuals, as a schema uniform in the
+    variable family and the function (`not_comb_12_1`). In every system with `CombAx1`, ✱12·1 for χ is
+    provably equivalent to the universal closure of ✱13·101 for χ (`comb_red1_iff_ident`). With
+    comprehension, in each of the four styles, `CombAx1` gives ✱12·1 for the functions obtained by ∼, ∨ and (t)
+    from those that style admits as predicative and formulas not containing the argument
+    (`red1_of_generated`), by an induction on `Generated`, which does not bound the number of steps uniformly.
+  - `NthOrder.lean`: the form with functions of a fixed n-th order (p. 61). Without comprehension the two
+    systems have corresponding theorems under recursive retyping of formulas and their variable families
+    (`red_iff_nth`, `nth_iff_red`). With comprehension, raising every excess carries the theorems of the full
+    system over (`full_to_nth`); if some chosen excess is positive, the converse fails at some variable
+    families (`full_to_nth_converse_fails`). With the types and definitions left as they are, and every
+    chosen unary and binary excess positive, the n-th order form does not give ✱12·1 for a second-order
+    function variable of individuals, with or without comprehension, in any of the four styles
+    (`not_nth_12_1`), nor, without comprehension, ✱13·101 for a function of individuals (`not_nth_13_101`).
+    If the excess chosen for functions of individuals is positive, ✱12·1 and ✱12·11 without comprehension do
+    not give it (`not_red_nth`). These three are about schemas uniform in the variable family and the function
+    (for ✱13·101, the two individuals too).
+  - `Classes.lean`: why "if we assume the existence of classes" (p. 60) is not stated, and the conditional
+    part of PM's argument: ✱12·1 from an assumption of that form and predicative representatives of "x belongs
+    to α" for each α (`red1_of_classAx`).
 - *Partial application and p. 56's second clause* (`PM/Pred/Curry.lean`).
   - `curry_order`: the order of a body as a function of two arguments is the larger of the first
     argument's lowest order and the order of the partial application with that argument fixed. So φ!x is of
@@ -315,6 +344,9 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
 - `PM/Models/OwnVariables.lean`: in each of the four styles, a `QStruct` in which the system with
   comprehension and without ✱12·1 is sound at its own variables is a model of every system of that style
   (`qsound_of_predicativeSound`); `ordStruct` is not one (`not_predicativeSound_ordStruct`).
+- `PM/Models/Tables.lean`: `tableStruct`, structures without abstraction; it chooses independently for each
+  excess and each arity whether the function domain contains all Boolean truth tables or just the two
+  constant tables; used in `PM/Reducibility/`. No axioms.
 - `PM/Models/Cohen.lean`: a model whose truth values are the regular sets of Cohen's forcing conditions,
   sound for the systems without ✱12·1, with or without comprehension, in each of the four styles
   (`Cohen.sound`); ✱12·1 for a second-order function variable of individuals is not a theorem of them,
