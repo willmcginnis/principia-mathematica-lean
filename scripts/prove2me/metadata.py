@@ -6,7 +6,8 @@ A card's title is `PM ✱N·M (Name): <formula>`, PM's own name when PM gives on
 platform's natural_language_statement, Markdown with KaTeX) follows the platform's guidelines
 (references/contribute.md of the Prove2Me skill): context for every symbol, the formula in a display
 block, a paragraph on its role, and Lean-specific matters last, under **Formalization Note**. It begins
-with a DRAFT line pointing to the dated change log (docs/EXPORT_LOG.md); then PM's statement as printed
+with a line saying that the entry's Lean statement is fixed on the platform and its description may be
+revised, with a link to the dated change log (docs/EXPORT_LOG.md); then PM's statement as printed
 and its page; then, under the note, the Lean or Mathlib counterpart when there is one, and a link to the
 declaration at the commit exported; and, for a statement of ✱9 by its own method, the reading it is
 stated under.
@@ -73,9 +74,10 @@ def star(pm):
     return "✱" + pm[1:].replace(".", "·")
 
 
-def draft(cfg):
-    return (f"**DRAFT** — part of an in-progress public formalization of *Principia Mathematica*; it may "
-            f"still change, and every change is dated in the project's [change log]({cfg['log_url']}).")
+def lead_note(cfg):
+    return ("Part of an in-progress public formalization of *Principia Mathematica*. The Lean statement of "
+            "this entry is fixed on Prove2Me; its description may be revised, and every revision the project "
+            f"makes is dated in the project's [change log]({cfg['log_url']}).")
 
 
 def counterpart_line(r, cps):
@@ -140,7 +142,7 @@ def main(argv):
         vars_ = ", ".join(f"${b}$" for b in binders)
         printed = (v.get("statement") or "").replace("\\begin{align}", "\\begin{aligned}").replace("\\end{align}", "\\end{aligned}")
         is_pp = nd["kind"] == "constructor"
-        body = [draft(cfg),
+        body = [lead_note(cfg),
                 f"**Principia Mathematica {label}**: Whitehead and Russell, *Principia Mathematica*, Vol. I (1910), "
                 f"Part I, Section A{', p. ' + str(page) if page else ''}."
                 + (f" PM prints (Gutenberg #78050 transcription):\n\n$$\n{printed}\n$$" if printed else ""),
@@ -239,7 +241,7 @@ def special(n, nd, cfg):
     if n == "PM.meta_sound":
         return {"theorem_title": "PM ✱1 (about the system): soundness of ✱1 for two-valued truth tables",
                 "natural_language_statement": "\n\n".join([
-                    draft(cfg),
+                    lead_note(cfg),
                     "**Soundness of the primitive system ✱1 of *Principia Mathematica*.**",
                     "Let $\\varphi$ be a formula of PM's propositional calculus (built from propositional variables "
                     "by ${\\sim}$ and $\\lor$; $\\supset$, $\\land$, $\\equiv$ are PM's definitions ✱1·01, ✱3·01, "
@@ -263,7 +265,7 @@ def special(n, nd, cfg):
     if n == "PM.meta_complete":
         return {"theorem_title": "PM ✱1 (about the system): completeness of ✱1 for two-valued truth tables",
                 "natural_language_statement": "\n\n".join([
-                    draft(cfg),
+                    lead_note(cfg),
                     "**Completeness of the primitive system ✱1 of *Principia Mathematica*.**",
                     "Let $\\varphi$ be a formula of PM's propositional calculus (built from propositional variables "
                     "by ${\\sim}$ and $\\lor$; $\\supset$, $\\land$, $\\equiv$ are PM's definitions ✱1·01, ✱3·01, "
@@ -296,7 +298,7 @@ def special(n, nd, cfg):
     if n == "PM.meta_perm_variant_not_thm":
         return {"theorem_title": "PM ✱1·4 (about the text): the transcribed $p \\lor q \\supset p \\lor p$ is not a theorem of ✱1",
                 "natural_language_statement": "\n\n".join([
-                    draft(cfg),
+                    lead_note(cfg),
                     "**A check on the text of ✱1·4 (Perm).** PM's primitive proposition ✱1·4 is, in the 1910 print "
                     "(Vol. I, p. 100),",
                     "$$\n(p \\lor q) \\supset (q \\lor p).\n$$",
@@ -395,7 +397,7 @@ def definition_meta(d, cfg, bundles, repo, out):
     if "{checks}" in nls:
         nls = nls.replace("{checks}", statement_checks(d, repo, out))
     return {"definition_title": title,
-            "natural_language_statement": draft(cfg) + "\n\n" + nls + f"\n\nSource: [{d['module']}]({d['source']}).",
+            "natural_language_statement": lead_note(cfg) + "\n\n" + nls + f"\n\nSource: [{d['module']}]({d['source']}).",
             "source": f"Whitehead and Russell, Principia Mathematica, Vol. I (1910), ✱1–✱5; formalization: {d['source']}",
             "tags": []}
 
