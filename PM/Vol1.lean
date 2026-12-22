@@ -77,6 +77,9 @@ import PM.Models.Tables
 -- which propositions need ✱12·1, ✱12·11 (docs/REDUCIBILITY_MAP.md)
 import PM.WithoutRed.Selected
 import PM.WithoutRed.NoComprehension
+-- mathematical induction without ✱12·1, ✱12·11 (✱89 of the second edition, in the system of 1910)
+import PM.WithoutRed.Induction.Refuted
+import PM.WithoutRed.Induction.Limits
 
 /-!
   Entry file for Volume I of Principia Mathematica (1910): ✱1–✱97, as far as built (✱1–✱5, ✱9–✱14,
