@@ -81,9 +81,11 @@ derivations def.safe
 derivations expr.let
 derivations expr.proj
 derivations ind.indexed
+derivations ind.plain
 derivations ind.prop
 derivations ind.recursive
 derivations ind.reflexive
+derivations level.max
 derivations level.param
 derivations lit.nat
 derivations lit.string

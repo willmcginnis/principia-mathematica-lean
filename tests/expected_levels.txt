@@ -38,6 +38,12 @@ derivationClosure Membership
 derivationClosure Membership.mem
 derivationClosure Membership.mk
 derivationClosure Nat.below
+derivationClosure PM.Arg.Sym
+derivationClosure PM.Arg.Sym._f
+derivationClosure PM.Arg.Sym._sunfold
+derivationClosure PM.Arg.Sym._unsafe_rec
+derivationClosure PM.Arg.below
+derivationClosure PM.Arg.ctorElimType
 derivationClosure PM.F.below
 derivationClosure PM.F9.PE.below
 derivationClosure PM.F9.PF.all.noConfusion
@@ -90,6 +96,9 @@ proofClosure Membership
 proofClosure Membership.mem
 proofClosure Membership.mk
 proofClosure Nat.below
+proofClosure PM.Arg.Sym
+proofClosure PM.Arg.Sym._f
+proofClosure PM.Arg.below
 proofClosure PM.F.below
 proofClosure PM.F9.EExpr.below
 proofClosure PM.F9.EF.below
