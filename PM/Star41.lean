@@ -135,7 +135,7 @@ theorem qextRSubR [Reducibility S] (R : Sym V (.rel k l)) : Kind.Ext S (Arg.el (
     some φ! gives. For any other R the proposition follows, since R ∈ λ asserts that one gives it (`qofMem`). -/
 theorem q41_12 [Reducibility S] (lam : Sym V (.cls (.rel k l))) (R : Sym V (.rel k l)) :
     QThm S (imp (R ∈ₖ lam) (ṗʻlam ⪽ₖ R)) :=
-  qofMem (qextRSubR (ṗʻlam)) lam (fun ρ => q10_11_21 fun φ => q10_11_21 fun θ =>    -- (1).✱11·11.✱23·1
+  qofMem (qextRSubR (ṗʻlam)) lam (fun ρ => q10_11_21 fun φ => q10_11_21 fun θ =>    -- (1).✱10·11·21.✱23·1
     have h : QThm S (imp (symHolds (Arg.app k φ) (ṗʻlam) (Arg.app l θ))
         (imp (Arg.app (.rel k l) ρ ∈ₖ lam) (symHolds (Arg.app k φ) (Arg.app (.rel k l) ρ) (Arg.app l θ)))) :=
       qsyl (qiffMp (qRProductAt lam φ θ)) (q10_1 _ ρ)                              -- ✱41·1.✱10·1
@@ -145,7 +145,7 @@ theorem q41_12 [Reducibility S] (lam : Sym V (.cls (.rel k l))) (R : Sym V (.rel
     -/
 theorem q41_13 [Reducibility S] (lam : Sym V (.cls (.rel k l))) (R : Sym V (.rel k l)) :
     QThm S (imp (R ∈ₖ lam) (R ⪽ₖ ṡʻlam)) :=
-  qofMem (qextRSubL (ṡʻlam)) lam (fun ρ => q10_11_21 fun φ => q10_11_21 fun θ =>    -- (1).✱11·11.✱23·1
+  qofMem (qextRSubL (ṡʻlam)) lam (fun ρ => q10_11_21 fun φ => q10_11_21 fun θ =>    -- (1).✱10·11·21.✱23·1
     have h : QThm S (imp (QF.and (Arg.app (.rel k l) ρ ∈ₖ lam)
         (symHolds (Arg.app k φ) (Arg.app (.rel k l) ρ) (Arg.app l θ)))
             (symHolds (Arg.app k φ) (ṡʻlam) (Arg.app l θ))) :=
@@ -220,7 +220,7 @@ theorem q41_151 [Reducibility S] (lam : Sym V (.cls (.rel k l))) (T : Sym V (.re
 
 /-- ✱41·16 `⊢ : λ ⊂ μ . ⊃ . ṗ'μ ⪽ ṗ'λ`. The lines of ✱40·16's Dem., with ✱41·1 for ✱40·1. -/
 theorem q41_16 [Reducibility S] (lam μ : Sym V (.cls (.rel k l))) : QThm S (imp (lam ⊂ₖ μ) (ṗʻμ ⪽ₖ ṗʻlam)) :=
-  q10_11_21 fun φ => q10_11_21 fun θ =>                                           -- (2).✱11·11
+  q10_11_21 fun φ => q10_11_21 fun θ =>                                           -- (2).✱10·11·21
     let F : V (Arg.rel k l).ty → QF V := fun ρ => symHolds (Arg.app k φ) (Arg.app (.rel k l) ρ) (Arg.app l θ)
     have h1 : ∀ ρ, QThm S (imp (lam ⊂ₖ μ) (imp (imp (Arg.app (.rel k l) ρ ∈ₖ μ) (F ρ))
         (imp (Arg.app (.rel k l) ρ ∈ₖ lam) (F ρ)))) := fun ρ =>
@@ -231,7 +231,7 @@ theorem q41_16 [Reducibility S] (lam μ : Sym V (.cls (.rel k l))) : QThm S (imp
 
 /-- ✱41·161 `⊢ : λ ⊂ μ . ⊃ . ṡ'λ ⪽ ṡ'μ`. The lines of ✱40·161's Dem., with ✱41·11 for ✱40·11. -/
 theorem q41_161 [Reducibility S] (lam μ : Sym V (.cls (.rel k l))) : QThm S (imp (lam ⊂ₖ μ) (ṡʻlam ⪽ₖ ṡʻμ)) :=
-  q10_11_21 fun φ => q10_11_21 fun θ =>                                           -- (1).✱11·11
+  q10_11_21 fun φ => q10_11_21 fun θ =>                                           -- (1).✱10·11·21
     let F : V (Arg.rel k l).ty → QF V := fun ρ => symHolds (Arg.app k φ) (Arg.app (.rel k l) ρ) (Arg.app l θ)
     have h1 : ∀ ρ, QThm S (imp (lam ⊂ₖ μ) (imp (QF.and (Arg.app (.rel k l) ρ ∈ₖ lam) (F ρ))
         (QF.and (Arg.app (.rel k l) ρ ∈ₖ μ) (F ρ)))) := fun ρ =>
@@ -243,7 +243,7 @@ theorem q41_161 [Reducibility S] (lam μ : Sym V (.cls (.rel k l))) : QThm S (im
 /-- ✱41·17 `⊢ . ṗ'λ ⊍ ṗ'μ ⪽ ṗ'(λ ∩ μ)`. The lines of ✱40·17's Dem., with ✱23·34 for ✱22·34 and ✱41·1 for ✱40·1; ✱22·33
     stays, since λ and μ are classes. -/
 theorem q41_17 [Reducibility S] (lam μ : Sym V (.cls (.rel k l))) : QThm S (ṗʻlam ⊍ₖ ṗʻμ ⪽ₖ ṗʻ(lam ∩ₖ μ)) :=
-  q10_11 fun φ => q10_11 fun θ =>                                                 -- (1).✱11·11
+  q10_11 fun φ => q10_11 fun θ =>                                                 -- (1).✱10·11
     let x := Arg.app k φ
     let y := Arg.app l θ
     calc symHolds x (ṗʻlam ⊍ₖ ṗʻμ) y
@@ -336,7 +336,7 @@ theorem q41_2 [Reducibility S] (lam : Sym V (.cls (.rel k l))) : QThm S (imp (la
         ⊃ .neg (symEx fun R => R ∈ₖ lam) := qsym24_51 lam                          -- ✱24·5·51
       _ ⊃ symAll (fun R => imp (R ∈ₖ lam) (symHolds (Arg.app k φ) R (Arg.app l θ))) := q10_53 _ _  -- [✱10·53]
       _ ≡ symHolds (Arg.app k φ) (ṗʻlam) (Arg.app l θ) := qiffSymm (qRProductAt lam φ θ)  -- [✱41·1] (1)
-  qsyl (q10_11_21 fun φ => q10_11_21 (h1 φ)) (qiffMp (qsym25_14 (qgivenRProduct lam)))  -- (1).✱11·11 [✱25·14]
+  qsyl (q10_11_21 fun φ => q10_11_21 (h1 φ)) (qiffMp (qsym25_14 (qgivenRProduct lam)))  -- (1).✱10·11·21 [✱25·14]
 
 /-- ✱41·21 `⊢ : λ = Λ . ⊃ . ṡ'λ = Λ̇`. The lines of ✱40·21's Dem., with ✱25·15 for ✱24·15. -/
 theorem q41_21 [Reducibility S] (lam : Sym V (.cls (.rel k l))) : QThm S (imp (lam =ₖ Λₖ) (ṡʻlam =ₖ Λ̇ₖ)) :=
@@ -347,7 +347,7 @@ theorem q41_21 [Reducibility S] (lam : Sym V (.cls (.rel k l))) : QThm S (imp (l
           QThm.mp (qsyl (q10_5 _ _) (QL.t3_26 _ _)) (QL.t2_16 _ _)                 -- [✱10·5.Transp]
       _ ≡ .neg (symHolds (Arg.app k φ) (ṡʻlam) (Arg.app l θ)) := qiffNeg (qiffSymm (q41_11 lam _ _))
                                                                                   -- [✱41·11.Transp] (1)
-  qsyl (q10_11_21 fun φ => q10_11_21 (h1 φ)) (qiffMp (qsym25_15 (qgivenRSum lam)))  -- (1).✱11·11 [✱25·15]
+  qsyl (q10_11_21 fun φ => q10_11_21 (h1 φ)) (qiffMp (qsym25_15 (qgivenRSum lam)))  -- (1).✱10·11·21 [✱25·15]
 
 /-- ✱41·22 `⊢ : Λ̇ ∈ λ . ⊃ . ṗ'λ = Λ̇`. The lines of ✱40·22's Dem., with ✱25·13 for ✱24·13. -/
 theorem q41_22 [Reducibility S] (lam : Sym V (.cls (.rel k l))) : QThm S (imp (Λ̇ₖ ∈ₖ lam) (ṗʻlam =ₖ Λ̇ₖ)) :=
