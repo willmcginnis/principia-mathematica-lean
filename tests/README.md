@@ -91,6 +91,13 @@ also where `pm-ramified.mm` has the same fault), and a theorem or a citation cha
 reported, and a label that a proof lists and does not use must not count; and each verifier named must accept
 the file and not two faulty copies.
 
+`test_reducibility_map.py` guards `scripts/reducibility_map/`: the tables of
+[docs/REDUCIBILITY_MAP.md](../docs/REDUCIBILITY_MAP.md) must be those of `data/reducibility_map.json`; Lean must find
+the committed labels again for ✱12 and for part of ✱20; and a label cannot be got for a false claim: the search for a
+proof without the axiom must fail on ✱13·101 for a letter of any order, on ✱20·112 with comprehension for matrices, and on
+✱22·33 without comprehension; a refutation of ✱13·15, a written formula at which ✱13·15 fails, and one at which ✱22·68 fails must each be refused; and a
+non-predicative function variable applied to x must not count as a written formula.
+
 `test_external_checkers.py` also guards a tool: the scan of the export that `scripts/external_checkers.py`
 runs beside con-leche and nanoda ([docs/VERIFICATION.md](../docs/VERIFICATION.md#external-checkers)). On
 small hand-written exports, one seeded fault per rule (a stray axiom; `sorryAx` named in a value, a type,
