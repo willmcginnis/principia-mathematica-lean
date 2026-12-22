@@ -9,11 +9,12 @@
 # core counterparts of ✱1–✱5 (Checks/Counterparts.lean), the quick tier of the statement mutation
 # (scripts/mutation/mutate.py --quick), the proofs re-checked by the external checkers con-leche and
 # nanoda (scripts/external_checkers.py; the first run fetches and builds them, about 3 min), and the
-# Python tests in tests/ (which also run AllAxioms.lean, AxiomCheck.lean, fidelity_counts.py and the
-# kernel census ratchet, scripts/kernel_census/census.py --ratchet), and before them the progress record
-# (scripts/progress.py --check: data/progress.json, data/progress_history.json and the tables of
-# docs/PROGRESS.md are what git gives), its charts (scripts/render.py --check) and the roadmap's charts and
-# generated text (scripts/roadmap_chart.py --check). Exits nonzero if any of them fails.
+# Python tests in tests/ (which also run AllAxioms.lean, AxiomCheck.lean, fidelity_counts.py, the
+# kernel census ratchet, scripts/kernel_census/census.py --ratchet, and scripts/pm_mm/pm_ramified.py
+# --check), and before them the progress record (scripts/progress.py --check: data/progress.json,
+# data/progress_history.json and the tables of docs/PROGRESS.md are what git gives), its charts
+# (scripts/render.py --check) and the roadmap's charts and generated text (scripts/roadmap_chart.py
+# --check). Exits nonzero if any of them fails.
 # Not here: scripts/kernel_census/census.py --check and mutate.py --full; the long checks are in
 # scripts/release_check.sh, run by hand.
 # What a run leaves out (a step skipped by a setting below, 0 meaning not skipped, or a Python test that
@@ -77,6 +78,14 @@ step "LedgerCheck negative tests (a fabricated claim and a removed use must fail
 bash tests/ledger_negative.sh || fail "LedgerCheck negative tests"
 
 lean_check Checks/Star9Readings.lean '"kind": "simul", "reading": "C"'
+
+lean_check scripts/pm_mm/RamifiedSubject.lean 'comprehension in the closure: 0' \
+  'binder shapes outside the expected set: 0' 'ramified subject: all checks passed'
+
+step "RamifiedSubject negative tests (three planted roots must fail it)"
+bash tests/ramified_subject_negative.sh || fail "RamifiedSubject negative tests"
+
+lean_check scripts/pm_mm/ExportRamified.lean 'declarations at their types read, 0 not read'
 
 step "export names (docs/NAMING.md)"
 python3 scripts/export_names.py --check || fail "export names"

@@ -1,0 +1,51 @@
+# What each statement of metamath/pm-ramified.mm that builds a formula or a term must be: its label, the sort
+# it builds, its signs and variables in order, and the sort of each variable. Kept by hand, apart from the
+# generator: scripts/pm_mm/pm_ramified.py compares the file's 35 syntax statements with this list, and
+# requires that none has a hypothesis or a $d condition (a $d here would forbid formulas PM and Lean allow,
+# and no proof of the file need show it).
+# label | sort built | signs and variables | the variables' sorts
+
+# pm.mm's six: the signs of ✱1–✱5 and the judgment [ A =Df B ]
+wn        | wff   | -. p               | p wff
+wo        | wff   | ( p \/ q )         | p wff, q wff
+wi        | wff   | ( p -> q )         | p wff, q wff
+wa        | wff   | ( p /\ q )         | p wff, q wff
+wb        | wff   | ( p <-> q )        | p wff, q wff
+wdf       | wff   | [ p =Df q ]        | p wff, q wff
+
+# a function applied to a variable: φx for a function without stated order, then f!x and f!(x, y)
+wap       | wff   | ( ph x )           | ph ab0, x ind
+wap-p1    | wff   | ( ph' x! )         | ph' ab1, x! p1
+wap-p2    | wff   | ( ph'' x!! )       | ph'' ab2, x!! p2
+wapp1     | wff   | ( f! x )           | f! p1, x ind
+wapp2     | wff   | ( f!! x y )        | f!! p2, x ind, y ind
+tap2      | ab0   | ( ph2 x )          | ph2 ab00, x ind
+tap3      | ab00  | ( ph3 x )          | ph3 ab000, x ind
+
+# (x) . φx, over individuals and over predicative functions of one and of two individuals
+wall      | wff   | ( all ph )         | ph ab0
+wall-p1   | wff   | ( all ph' )        | ph' ab1
+wall-p2   | wff   | ( all ph'' )       | ph'' ab2
+
+# abstraction: a function made from a formula, or from a function of fewer individuals
+tlam      | ab0   | ( \ x . p )        | x ind, p wff
+tlam-p1   | ab1   | ( \ x! . p )       | x! p1, p wff
+tlam-p2   | ab2   | ( \ x!! . p )      | x!! p2, p wff
+tlam2     | ab00  | ( \ x . ph )       | x ind, ph ab0
+tlam3     | ab000 | ( \ x . ph2 )      | x ind, ph2 ab00
+
+# the signs defined in ✱10·01–✱10·03, ✱11·01–✱11·06 and ✱13·01
+wex       | wff   | ( ex ph )          | ph ab0
+wex-p1    | wff   | ( ex ph' )         | ph' ab1
+wex-p2    | wff   | ( ex ph'' )        | ph'' ab2
+wfimp     | wff   | ( fimp ph ps )     | ph ab0, ps ab0
+wfimp-p1  | wff   | ( fimp ph' ps' )   | ph' ab1, ps' ab1
+wfiff     | wff   | ( fiff ph ps )     | ph ab0, ps ab0
+wfiff-p1  | wff   | ( fiff ph' ps' )   | ph' ab1, ps' ab1
+wall2     | wff   | ( all2 ph2 )       | ph2 ab00
+wall3     | wff   | ( all3 ph3 )       | ph3 ab000
+wex2      | wff   | ( ex2 ph2 )        | ph2 ab00
+wex3      | wff   | ( ex3 ph3 )        | ph3 ab000
+wfimp2    | wff   | ( fimp2 ph2 ps2 )  | ph2 ab00, ps2 ab00
+wfiff2    | wff   | ( fiff2 ph2 ps2 )  | ph2 ab00, ps2 ab00
+wident    | wff   | ( x = y )          | x ind, y ind

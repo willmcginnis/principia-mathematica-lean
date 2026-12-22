@@ -28,6 +28,10 @@ ledgers: 0 claimed uses not used by the proof
 ✱9 ledger: 1 rows checked against their proofs; 0 propositions used but not listed
 ✱9 ledger: 0 claimed uses not used by the proof
 "kind": "simul", "reading": "C"
+comprehension in the closure: 0
+binder shapes outside the expected set: 0
+ramified subject: all checks passed
+152 declarations at their types read, 0 not read
 counterparts: 54 checked by Lean
 Mathlib counterparts: 14 checked by Lean against Mathlib 0df444a
 """
@@ -56,7 +60,8 @@ class Scripts(unittest.TestCase):
                 (d / sub).mkdir(parents=True)
             for f in ("scripts/release_check.sh", "tests/run_all.sh"):
                 shutil.copy(ROOT / f, d / f)
-            for f in ("bin/lake", "bin/python3", "tests/forbidden_keywords.sh", "tests/ledger_negative.sh"):
+            for f in ("bin/lake", "bin/python3", "tests/forbidden_keywords.sh", "tests/ledger_negative.sh",
+                      "tests/ramified_subject_negative.sh"):
                 (d / f).write_text(STAND_IN, encoding="utf-8")
                 (d / f).chmod(0o755)
             (d / "lean_says").write_text(LEAN_SAYS, encoding="utf-8")
