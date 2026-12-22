@@ -453,7 +453,7 @@ theorem qnullComm [Reducibility S] (α β : Sym V (.cls k)) : QThm S (iff (α �
     (qiffTrans (QL.t4_3 _ _) (qiffSymm (qsym22_33 β α (Arg.app k φ))))) ((Arg.isKind (.cls k)).congrL _ _ _)
 
 /-- ✱40·27 `⊢ :. α ∩ s'κ = Λ . ≡ : γ ∈ κ . ⊃_γ . α ∩ γ = Λ`. PM's Dem., line by line. ✱24·311 is for s'κ ∩ α = Λ,
-    and the factors are exchanged by ✱22·51 there and before the last line (`qnullComm`), which PM leaves out.
+    and the factors are exchanged by ✱22·51's lines there and before the last line (`qnullComm`), which PM leaves out.
     "[✱40·1]" is ✱40·11. -/
 theorem q40_27 [Reducibility S] (κ : Sym V (.cls (.cls k))) (α : Sym V (.cls k)) :
     QThm S (iff (α ∩ₖ sʻκ =ₖ Λₖ) (symAll fun γ => imp (γ ∈ₖ κ) (α ∩ₖ γ =ₖ Λₖ))) :=

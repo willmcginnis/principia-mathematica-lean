@@ -483,8 +483,9 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
     proofs (p. 331), need in ✱23 and ✱25. The second has what those of ✱40 name, or their proofs here need,
     of ✱31, ✱32, ✱33 and ✱37.
   - A letter has a premise only where the proof uses that a predicative function gives it. X ∈ α asserts as much of X and of
-    α, so what is proved for the members that predicative functions give holds of every member (`qofMem`).
-  - R⃗, R⃖, D, ᗡ and C are relations X̂Ŷ(X = FY) (`KFun`), and a proposition about R⃗'Y or D'R is one about the class FY.
+    α, so an extensional function that holds of the members that predicative functions give holds of every member (`qofMem`).
+  - R⃗, R⃖, D, ᗡ and C are relations X̂Ŷ(X = FY) (`KFun`), and an extensional function of R⃗'Y or D'R is one of the
+    class FY, for a Y or R that a predicative function gives.
 - `PM/Star40.lean`: products and sums of classes of classes. p'κ and s'κ (✱40·01, ✱40·02) are macros, for a class κ of classes of
   things of any kind. All 63 numbered propositions ✱40·1–✱40·81 are proved. ✱40·18 is stated as its authors corrected it.
   - ✱40·1 has the premise that a predicative function gives x, ✱40·62 that one gives R, and ✱40·7 the condition on ♀ of ✱38, of
@@ -496,8 +497,9 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
     β = Λ (p. 320).
 - `PM/KindProducts.lean`: what ✱41 to ✱43 use besides of ✱31 and ✱33 to ✱38, for things of any kind: Cnv, ❘, ↿, ↾ and ⥏ (macros), the
   relations R❘, ❘R, α↿, ↾α and ⥏α, and the analogues of the propositions that the Dem.s and hints of ✱41 to ✱43 name.
-  - R❘, ❘R, Cnv, D, ᗡ, C, s, p, ṡ and ṗ are relations X̂Ŷ(X = FY) (`KRel`), and what PM proves of such relations by ✱38·13 with
-    ✱13·195, or by ✱37·63, is proved once for them.
+  - R❘, ❘R, Cnv, D, ᗡ, C, s, p, ṡ and ṗ belong to a function F (`KRel`): X has the relation to Y if and only if X = FY, for X
+    and Y that predicative functions give. What PM proves of such relations by ✱38·13 with ✱13·195, or by ✱37·63, is
+    proved once for them.
 - `PM/Star41.lean`, `PM/Star42.lean`, `PM/Star43.lean`: products and sums of classes of relations, the miscellaneous propositions on
   products and sums, and the relations of a relative product to its factors. ṗ'λ, ṡ'λ and R ‖ S (✱41·01, ✱41·02, ✱43·01) are
   macros, for relations of things of any kinds. All 89 numbered propositions are proved.

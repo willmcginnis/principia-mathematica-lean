@@ -10,9 +10,9 @@ import PM.KindCalculus
 
   R⃗'y, D'R and the like are descriptions, (ια)(αR⃗y) and (ια)(αDR), as in PM/Star32.lean and PM/Star33.lean. R⃗, R⃖, D,
   ᗡ and C are relations of the form X̂Ŷ(X = FY), where FY is a class (`KFun`), and a proposition about such a
-  description is one about the class FY: `KFun.at` puts FY for the description when Y is given by a predicative
-  function, and `KFun.imp` does so in one direction for any Y. For D'R that is R itself. A relation between terms is
-  so given (`Arg.given_rel`).
+  description is one about the class FY. For an extensional G, G(R'Y) . ≡ . G(FY) if Y is given by a predicative
+  function (`KFun.at`; `KFun.atH`, with that as a hypothesis), and G(R'Y) . ⊃ . G(FY) for any Y (`KFun.imp`). For D'R
+  the Y is R itself. A relation between terms is so given (`Arg.given_rel`).
 
   Signs: those of the earlier files with a k, as in PM/KindCalculus.lean. Names: `qsym33_16` is the analogue of ✱33·16
   and so on; where PM's proposition has D'R, ᗡ'R or C'R, the analogue has the class, X̂{(∃Y) . XRY} and the like.
@@ -117,13 +117,14 @@ theorem KFun.at [Reducibility S] (h : KFun S F) {G : Sym V m → QF V} (hG : Kin
 theorem KFun.exists1 [Reducibility S] (h : KFun S F) {Y : Sym V l} (hY : QThm S (symGiven Y)) :
     QThm S (symE (symFn (fun X Y => X =ₖ F Y) Y)) :=
   QThm.mp ((Arg.isKind m).descIs (h.1 Y) fun χ => h.holds (Arg.app m χ) hY) (Kind.descE _)
-/-- The same with (∃φ) . Y = φ! as a hypothesis, for any Y. -/
+/-- `KFun.at` with (∃φ) . Y = φ! as a hypothesis: for an extensional G and any Y, that hypothesis implies
+    G(ιX)(X = FY) . ≡ . G(FY). -/
 theorem KFun.atH [Reducibility S] (h : KFun S F) {G : Sym V m → QF V} (hG : Kind.Ext S (Arg.el m) G) (Y : Sym V l) :
     QThm S (QF.imp (symGiven Y) (iff (symDesc (symFn (fun X Y => X =ₖ F Y) Y) G) (G (F Y)))) :=
   qgivenImp (G := fun Y => iff (symDesc (symFn (fun X Y => X =ₖ F Y) Y) G) (G (F Y)))
     (Kind.ext_iff (qextDescCond (fun X Y => symHolds X (fun X Y => X =ₖ F Y) Y)
       (fun X => qextHoldsR (fun X Y => X =ₖ F Y) X) G) (h.ext hG)) (fun φ => h.at hG ((Arg.isKind l).red_p φ)) Y
-/-- G(ιX)(X = FY) . ⊃ . G(FY), for any Y. -/
+/-- G(ιX)(X = FY) . ⊃ . G(FY), for an extensional G and any Y. -/
 theorem KFun.imp [Reducibility S] (h : KFun S F) {G : Sym V m → QF V} (hG : Kind.Ext S (Arg.el m) G) (Y : Sym V l) :
     QThm S (QF.imp (symDesc (symFn (fun X Y => X =ₖ F Y) Y) G) (G (F Y))) :=
   qimpMpH (QL.t2_08 _) (qsyl (qsyl (Kind.descE _) (qfnGiven _ Y)) (qsyl (h.atH hG Y) (QL.t3_26 _ _)))
@@ -217,7 +218,7 @@ theorem qsym33_161 [Reducibility S] (R : Sym V (.rel k k)) :
 theorem qsym33_24 [Reducibility S] (R : Sym V (.rel k k)) : QThm S (iff (∃!ₖ symFldCls R) (∃̇!ₖ R)) :=
   qiffTrans (q10_11_281 fun φ => qsym33_132 R (Arg.app k φ))
     (q11_7 fun φ θ => symHolds (Arg.app k φ) R (Arg.app k θ))
-/-- `F⃗'R = C'R`, as an identity of classes, for an R that a predicative function gives: in substance ✱33·51, `x ∈ C'R
+/-- `C'R = F⃗'R`, as an identity of classes, for an R that a predicative function gives: in substance ✱33·51, `x ∈ C'R
     . ≡ . xFR`. -/
 theorem qfieldReferents [Reducibility S] {R : Sym V (.rel k k)} (hR : QThm S (symGiven R)) :
     QThm S (symFldCls R =ₖ symRefCls 𝐅ₖ R) :=

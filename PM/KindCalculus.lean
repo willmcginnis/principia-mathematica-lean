@@ -1,15 +1,15 @@
 import PM.Star38
 /-!
-  The calculus of classes and the calculus of relations for things of any kind: the definitions of ✱22 to ✱25 and
-  those of their propositions that ✱40 to ✱43 use.
+  The calculus of classes and the calculus of relations for things of any kind: selected definitions of ✱22 to ✱25
+  and those of their propositions that ✱40 to ✱43 use.
 
   ✱40·01 and ✱40·02 take a class of classes, and later uses want more: ✱42·1 is about a class of classes of classes,
   ✱42·2 about a relation between relations, ✱43·49 about the relation Q| between relations and a class of relations.
   PM's propositions of ✱22 to ✱25 are proved for classes of terms and relations between terms and then used at all
   these types. In Lean each type is a proposition of its own. This file states what is needed once, for the kinds of
   argument that `Arg` (PM/Star38.lean) lists: the terms of a type, the classes of things of any kind, the relations of
-  things of any two kinds. For terms the definitions are those of PM/Star22.lean to PM/Star25.lean
-  (`check_kind_calculus`), and one kind up those of PM/Star37.lean.
+  things of any two kinds. For terms the definitions are those of PM/Star22.lean to PM/Star25.lean, and for classes
+  of terms ⊂, V, Λ and ∃! are those of PM/Star37.lean (`check_kind_calculus`).
 
   Which propositions. The Dem.s and hints of ✱40 to ✱43 (pp. 319–342) name of ✱22 ✱22·1, ·32, ·33, ·34, ·35, ·42, ·44
   and ·46, of ✱24 ✱24·13, ·14, ·141, ·15, ·311, ·39, ·5, ·51 and ·561, and of ✱23 ✱23·34 (✱41·6). For ✱41·1 to ✱41·27
@@ -20,11 +20,12 @@ import PM.Star38
   and ✱25 are for ✱41 to ✱43, and are not used in ✱40.
 
   Real letters. A Lean variable for a class may be any Lean function. X ∈ α asserts that X and α are given by
-  predicative functions (`qmemGiven`, `qmemGivenR`), and what holds of the members that predicative functions give
-  holds of every real member (`qofMem`). Where that is enough a proposition has no premise on its letters. An identity
-  α = β asserts as much of α and β, so where an identity is had from memberships, or X ∈ −α and X ∈ V from what they
-  say of X, the letter has the premise `symGiven`. For a term, a class of terms and a relation between terms that
-  premise is a theorem (`Arg.given_ind`, `Arg.given_cls`, `Arg.given_rel`), and for a class with an extensional
+  predicative functions (`qmemGiven`, `qmemGivenR`). So, for a G extensional in X, X ∈ κ . ⊃ . GX holds for every
+  real X if it holds for each X that a predicative function gives (`qofMem`), and likewise XRY . ⊃ . G(X, Y) for a G
+  extensional in each argument (`qofHolds`). Where that is enough a proposition has no premise on its letters. An
+  identity α = β asserts as much of α and β, so where an identity is had from memberships, or X ∈ −α and X ∈ V from
+  what they say of X, the letter has the premise `symGiven`. For a term, a class of terms and a relation between terms
+  that premise is a theorem (`Arg.given_ind`, `Arg.given_cls`, `Arg.given_rel`), and for a class with an extensional
   defining function likewise (`Arg.given_of_ext`).
 
   Signs. ∈ₖ, ⊂ₖ, =ₖ and the others are PM's signs with a k for "of any kind". They are not PM's; they keep these macros
@@ -115,7 +116,8 @@ scoped prefix:55 "∃̇!ₖ " => QF.symRNonempty
 
 variable {V : Ty → Type} {S : Sys V} {k l : Arg}
 
-/-- For terms these are the macros of ✱22 to ✱25, and for classes of terms those of ✱37. -/
+/-- For terms the operations named here are the macros of ✱22 to ✱25, and for classes of terms ⊂, V, Λ and ∃! are those
+    of ✱37. -/
 theorem check_kind_calculus (a b : Ty) :
     (@symSub V (.ind a) = clsSubset ∧ @symInter V (.ind a) = clsInter ∧ @symUnion V (.ind a) = clsUnion ∧
       @symCompl V (.ind a) = clsCompl ∧ @symDiff V (.ind a) = clsDiff ∧ @symUniv V (.ind a) = clsUniv ∧
@@ -151,7 +153,7 @@ theorem qextSubL [Reducibility S] (β : Sym V (.cls k)) : Kind.Ext S (Arg.el (.c
 theorem qextSubR [Reducibility S] (α : Sym V (.cls k)) : Kind.Ext S (Arg.el (.cls k)) fun β => α ⊂ₖ β :=
   Kind.ext_all fun φ => Kind.ext_imp (Kind.ext_const _) (qextMemCls (Arg.app k φ))
 
-/-- What each member of κ that a predicative function gives has, every real member has. -/
+/-- `X ∈ κ . ⊃ . GX` for any X, from the same for each X that a predicative function gives, if G is extensional. -/
 theorem qofMem [Reducibility S] {G : Sym V k → QF V} (hG : Kind.Ext S (Arg.el k) G) (κ : Sym V (.cls k))
     (h : ∀ φ, QThm S (imp (Arg.app k φ ∈ₖ κ) (G (Arg.app k φ)))) (X : Sym V k) : QThm S (imp (X ∈ₖ κ) (G X)) :=
   qimpMpH (QL.t2_08 _) (qsyl (qmemGiven X κ)
@@ -302,7 +304,8 @@ theorem qextHoldsR [Reducibility S] (R : Sym V (.rel k l)) (X : Sym V k) :
 theorem qextHoldsAny [Reducibility S] (X : Sym V k) (Y : Sym V l) :
     Kind.Ext S (Arg.el (.rel k l)) fun R => symHolds X R Y := (Arg.isRel k l).ext_holds X Y
 
-/-- What holds of every X and Y with XRY that predicative functions give holds of all that have it. -/
+/-- `XRY . ⊃ . G(X, Y)` for any X and Y, from the same for those that predicative functions give, if G is extensional in
+    each argument. -/
 theorem qofHolds [Reducibility S] {G : Sym V k → Sym V l → QF V} (h1 : ∀ Y, Kind.Ext S (Arg.el k) fun X => G X Y)
     (h2 : ∀ X, Kind.Ext S (Arg.el l) (G X)) (R : Sym V (.rel k l))
     (h : ∀ φ θ, QThm S (imp (symHolds (Arg.app k φ) R (Arg.app l θ)) (G (Arg.app k φ) (Arg.app l θ))))

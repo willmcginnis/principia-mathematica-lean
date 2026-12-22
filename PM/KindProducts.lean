@@ -11,9 +11,11 @@ import PM.Star40
   needs, and nothing else of these chapters but the forms they rest on. As in the two earlier files a proof here need
   not go PM's way for the original.
 
-  Relations that belong to a function. `KRel S R F` says that XRY holds if and only if X = FY, FY being given by a
-  predicative function. R|, |R, R ‖ S, α↿, ↾α, Cnv, D, ᗡ, C, s, p, ṡ and ṗ are such relations, and R'Y is then FY
-  (`KRel.is`). `KIs S Φ X` says that (ιX)(ΦX) is X. `KRel.imgE` is E!!R''β, which stands for ✱31·13, ✱33·12 and
+  Relations that belong to a function. `KRel S R F` says that F gives each Y an FY that a predicative function gives,
+  and identical Y identical FY (`KFun`), and that XRY . ≡ . X = FY for X and Y that predicative functions give. With
+  reducibility XRY . ⊃ . X = FY then holds for any X and Y (`KRel.half`); the converse (`KRel.val`), and R'Y = FY
+  (`KRel.is`), are for a Y that a predicative function gives. R|, |R, R ‖ S, α↿, ↾α, Cnv, D, ᗡ, C, s, p, ṡ and ṗ are
+  such relations. `KIs S Φ X` says that (ιX)(ΦX) is X. `KRel.imgE` is E!!R''β, which stands for ✱31·13, ✱33·12 and
   ✱33·122. `KRel.mem` is ✱38·13 for any such relation, `KRel.exImg` adds ✱13·195 to it, and `KRel.allImg` is ✱37·63.
 
   ✱30·02, R'S'z, has the inner description with the scope xR(S'z). `symFnVia R G Φ` is the condition of R'G(ιY)(ΦY), G
@@ -45,10 +47,10 @@ variable {V : Ty → Type} {k l m n : Arg}
 /-- ✱36·01 for any kind, with ✱35·03: P ⥏ α = α ↿ P ↾ α. -/
 @[reducible] def symLimFld (P : Sym V (.rel k k)) (α : Sym V (.cls k)) : Sym V (.rel k k) := fun X Y =>
   QF.and (QF.and (symMem X α) (symHolds X P Y)) (symMem Y α)
-/-- R|, by ✱38·01: P(R|)Q is P = R | Q. -/
+/-- R|, by ✱38·01: P̂Q̂(P = R | Q). -/
 @[reducible] def symProdL (R : Sym V (.rel k l)) : Sym V (.rel (.rel k m) (.rel l m)) :=
   opLeft (k := .rel k l) (l := .rel l m) (m := .rel k m) symRProd R
-/-- |R, by ✱38·02: P(|R)Q is P = Q | R. -/
+/-- |R, by ✱38·02: P̂Q̂(P = Q | R). -/
 @[reducible] def symProdR (R : Sym V (.rel l m)) : Sym V (.rel (.rel k m) (.rel k l)) :=
   opRight (k := .rel k l) (l := .rel l m) (m := .rel k m) symRProd R
 /-- α↿, by ✱38·01. -/
@@ -127,6 +129,7 @@ theorem KIs.at [Reducibility S] (h : KIs S Φ X) {G : Sym V k → QF V} (hG : Ki
     QThm S (iff (symDesc Φ G) (G X)) := (Arg.isKind k).descPut h hG
 /-- E!(ιX)(ΦX) -/
 theorem KIs.exists1 (h : KIs S Φ X) : QThm S (symE Φ) := QThm.mp h (Kind.descE _)
+/-! In the rest of this section F and G preserve identity (`KMap`): identical X have identical FX. -/
 /-- F(ιX)(ΦX) = Z from FX = Z, -/
 theorem KIs.eqL [Reducibility S] (h : KIs S Φ X) {F : Sym V k → Sym V m} (hF : KMap S F) {Z : Sym V m}
     (e : QThm S (F X =ₖ Z)) : QThm S (symDesc Φ fun T => F T =ₖ Z) :=
@@ -186,7 +189,8 @@ theorem KRel.half [Reducibility S] (h : KRel S R F) (X : Sym V m) (Y : Sym V l) 
 /-- R'Y = FY, for a Y that a predicative function gives (✱30·3). -/
 theorem KRel.is [Reducibility S] (h : KRel S R F) {Y : Sym V l} (hY : QThm S (symGiven Y)) : KIs S (R ʻₖ Y) (F Y) :=
   (Arg.isKind m).descIs (h.1.1 Y) fun χ => h.val (Arg.app m χ) hY
-/-- R'G'(ιY)(ΦY) = F(GY'), if (ιY)(ΦY) = Y' (✱30·02). -/
+/-- R'G(ιY)(ΦY) = F(GY'), if (ιY)(ΦY) = Y' (✱30·02), for a G whose values predicative functions give and that preserves
+    identity (`KFun S G`). -/
 theorem KRel.via [Reducibility S] (h : KRel S R F) {G : Sym V k → Sym V l} (hG : KFun S G) {Φ : Sym V k → QF V}
     {X : Sym V k} (hX : KIs S Φ X) : KIs S (symFnVia R G Φ) (F (G X)) :=
   (Arg.isKind m).descIs (h.1.1 _) fun χ => qiffTrans (hX.at (hG.ext (qextHoldsR R (Arg.app m χ))))
@@ -252,7 +256,7 @@ theorem qkfunConv [Reducibility S] : KFun S (symConv : Sym V (.rel k l) → Sym 
   have g : ∀ R : Sym V (.rel k l), QThm S (symGiven R̆ₖ) := fun R => qgivenRel (qextConv R).1 (qextConv R).2
   ⟨g, fun R T => qsymEqRH (g R) (g T) fun φ θ => qimpIffTransL (qsym31_11 R (Arg.app k θ) (Arg.app l φ))
     (qimpIffTransR (qextHoldsAny (Arg.app k θ) (Arg.app l φ) R T) (qiffSymm (qsym31_11 T (Arg.app k θ) (Arg.app l φ))))⟩
-/-- ✱31·132: `Q Cnv P . ≡ . Q = P̆`, so that Cnv belongs to P̆ as a function of P. -/
+/-- Cnv belongs to P̆ as a function of P. For a P that a predicative function gives, `Q Cnv P . ≡ . Q = P̆`, ✱31·132. -/
 theorem qrelCnv [Reducibility S] : KRel S (𝐂𝐧𝐯ₖ : Sym V (.rel (.rel l k) (.rel k l))) symConv :=
   ⟨qkfunConv, fun φ θ =>
     let P := Arg.app (.rel k l) θ
@@ -375,7 +379,7 @@ theorem qsym36_11 [Reducibility S] (P : Sym V (.rel k k)) (α : Sym V (.cls k)) 
     qiffTrans (qsym21_3 h.1 h.2 ((Arg.isKind k).red_p φ) ((Arg.isKind k).red_p θ)) (qiffTrans (QL.t4_32 _ _ _)
       (qiffSymm (qiffTrans (qsym35_1 α (P ↾ₖ α) _ _) (qandCongrR _ (qsym35_101 P α _ _)))))
 
-/-- XRY . ≡ . XRY . Y ∈ β, if ᗡ'R ⊂ β. -/
+/-- XRY . ≡ . XRY . Y ∈ β, if ᗡ'R ⊂ β, for X and Y that predicative functions give. -/
 theorem qsymCdomIn [Reducibility S] (R : Sym V (.rel k l)) (β : Sym V (.cls l)) (φ : V k.ty) (θ : V l.ty) :
     QThm S (imp (symCdomCls R ⊂ₖ β) (iff (symHolds (Arg.app k φ) R (Arg.app l θ))
       (QF.and (symHolds (Arg.app k φ) R (Arg.app l θ)) (Arg.app l θ ∈ₖ β)))) :=
@@ -383,7 +387,7 @@ theorem qsymCdomIn [Reducibility S] (R : Sym V (.rel k l)) (β : Sym V (.cls l))
     (q10_24 (fun φ => symHolds (Arg.app k φ) R (Arg.app l θ)) φ) (qiffMpr (qsym33_131 R (Arg.app l θ))))
         (QL.t2_06 _ _ _)))
     (qiffMp (QL.t4_71 _ _))
-/-- XRY . ≡ . XRY . X ∈ α, if D'R ⊂ α. -/
+/-- XRY . ≡ . XRY . X ∈ α, if D'R ⊂ α, for X and Y that predicative functions give. -/
 theorem qsymDomIn [Reducibility S] (R : Sym V (.rel k l)) (α : Sym V (.cls k)) (φ : V k.ty) (θ : V l.ty) :
     QThm S (imp (symDomCls R ⊂ₖ α) (iff (symHolds (Arg.app k φ) R (Arg.app l θ))
       (QF.and (symHolds (Arg.app k φ) R (Arg.app l θ)) (Arg.app k φ ∈ₖ α)))) :=
@@ -423,7 +427,7 @@ theorem qsym35_71 [Reducibility S] (R T : Sym V (.rel k l)) (β : Sym V (.cls l)
 
 /-! ## ✱37 -/
 
-/-- ✱37·3: the class of the terms that have P | Q to Z is P''Q⃗'Z. -/
+/-- ✱37·3: the class of the things that have P | Q to Z is P''Q⃗'Z. -/
 theorem qsym37_3 [Reducibility S] (P : Sym V (.rel k l)) (Q : Sym V (.rel l m)) (Z : Sym V m) :
     QThm S (symRefCls (P ❘ₖ Q) Z =ₖ P ʻʻₖ symRefCls Q Z) :=
   qsymEqI ((qkfunReferents _).1 Z) (qsymGivenImg P _) fun φ =>
@@ -475,7 +479,7 @@ theorem qsym37_353 [Reducibility S] (R : Sym V (.rel k n)) (T : Sym V (.rel n m)
         symDesc (symFnVia P (fun Y => Y) (Q ʻₖ Z)) fun W => U =ₖ W) (R ʻʻₖ T ʻʻₖ γ =ₖ P ʻʻₖ Q ʻʻₖ γ)) :=
   Kind.s37_353 (Arg.isKind k) (Arg.isCls k) (Arg.isKind l) (Arg.isCls l) (Arg.isKind n) (Arg.isCls n) (Arg.isRel l m)
     (Arg.isRel n m) (Arg.isRel k n) R T P Q γ
-/-- The same for relations that belong to functions, from A(BZ) = C(DZ). -/
+/-- The same for relations that belong to functions, from A(BZ) = C(DZ) for each Z that a predicative function gives. -/
 theorem KRel.img2 [Reducibility S] {R : Sym V (.rel k n)} {T : Sym V (.rel n m)} {P : Sym V (.rel k l)}
     {Q : Sym V (.rel l m)} {A : Sym V n → Sym V k} {B : Sym V m → Sym V n} {C : Sym V l → Sym V k}
     {D : Sym V m → Sym V l} (hR : KRel S R A) (hT : KRel S T B) (hP : KRel S P C) (hQ : KRel S Q D)
@@ -485,7 +489,8 @@ theorem KRel.img2 [Reducibility S] {R : Sym V (.rel k n)} {T : Sym V (.rel n m)}
     have g := (Arg.isKind (S := S) m).red_p θ
     (hR.via1 (hT.is g)).eq (hP.via1 (hQ.is g)) .id .id (e θ)) (qsym37_353 R T P Q γ)
 
-/-- ✱37·35: `(Z) . R'Z = P'Q'Z . ⊃ . R''γ = P''Q''γ`, for relations that belong to functions, from AZ = C(DZ). -/
+/-- ✱37·35: `(Z) . R'Z = P'Q'Z . ⊃ . R''γ = P''Q''γ`, for relations that belong to functions, from
+    AZ = C(DZ) for each Z that a predicative function gives. -/
 theorem KRel.img1 [Reducibility S] {R : Sym V (.rel k m)} {P : Sym V (.rel k l)} {Q : Sym V (.rel l m)}
     {A : Sym V m → Sym V k} {C : Sym V l → Sym V k} {D : Sym V m → Sym V l} (hR : KRel S R A) (hP : KRel S P C)
     (hQ : KRel S Q D) (e : ∀ θ, QThm S (A (Arg.app m θ) =ₖ C (D (Arg.app m θ)))) (γ : Sym V (.cls m)) :
