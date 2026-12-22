@@ -16,7 +16,7 @@ design notes give the reasons for the choices summarized here: [STAR9_DESIGN.md]
   propositions. In release 3.0.0, 94 use only the propositions PM cites and the steps it leaves tacit; 9 also
   need at least one proposition PM does not cite, each recorded in `data/replay_ledger.json`.
 - `PM/Derived.lean` and `PM/Replay2.lean`: derived rules (syllogism, ∧/≡ introduction and elimination, a
-  deduction theorem) and the remaining 85 propositions. In release 3.0.0 all 85 follow PM's own proof, 39 of
+  deduction theorem) and the remaining 85 propositions. In release 3.0.0 all 85 are written from PM's own proof, 39 of
   them with at least one proposition PM does not cite ([FIDELITY.md](FIDELITY.md)).
 - `PM/Complete.lean`: a Kalmár-style completeness theorem, `complete : p.isTaut = true → Thm p`. No replay
   depends on it.
@@ -441,8 +441,8 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   - ✱37·351 and ✱37·354 are stated for relations of a term to a class, so that R'α and R'S'α are descriptions of terms.
     PM's hint to ✱37·352 uses ✱37·351 where they are descriptions of classes; for those the general forms are
     `Kind.s37_35` and `Kind.s37_353`.
-  - In ✱37·77 and ✱37·771 ᗡ'R and D'R have the scope α ∈ R⃗''ᗡ'R, and in ✱37·772 and ✱37·773 the whole proposition; the other
-    scope is proved for ✱37·77 and ✱37·772 as check theorems.
+  - In ✱37·77 ᗡ'R has the scope α ∈ R⃗''ᗡ'R, and in ✱37·771 D'R has the scope β ∈ R⃖''D'R. In ✱37·772 and ✱37·773 the
+    description has the whole proposition as its scope. The other scope is proved for ✱37·77 and ✱37·772 as check theorems.
   - PM says that (R̆)_∈ and Cnv'(R_∈) "are not equal" (p. 293). That they are equal for every R is not a theorem, in any
     system (`not_qthm_star37_03_cnv_eps`).
 - `PM/Star38.lean`: relations and classes derived from a double descriptive function. PM's x ♀ y stands for α ∩ β, R | S and
@@ -460,15 +460,16 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
     (`Double.ofClsExpr`), and for α ♀,, y.
   - x♀ (✱38·01), ♀y (✱38·02) and α ♀,, y (✱38·03) are macros. All 13 numbered propositions ✱38·1–✱38·31 are proved, and check
     theorems state ✱38·1 and ✱38·13 at ∩, and ✱38·1 (which is then ✱43·1), ✱38·3 and ✱38·11 at |.
-  - ✱38·1, ✱38·101, ✱38·11, ✱38·12, ✱38·22 and ✱38·23 have a premise that PM does not print: a real letter that is the argument of a
-    relation is given by some predicative function. For terms, classes of terms and relations between terms it is a
+  - ✱38·1, ✱38·101, ✱38·11, ✱38·12, ✱38·22 and ✱38·23 have a premise that PM does not print: that some predicative
+    function gives y in ✱38·1, x in ✱38·101, each of x and y in ✱38·11 and ✱38·12, and each of α and y in ✱38·22 and ✱38·23.
+    For terms, classes of terms and relations between terms it is a
     theorem; for a class of classes it holds when its defining function is extensional. PM treats this as automatic (✱20·11,
     p. 200), and `clsExpr_ext` proves it for every class of classes of terms built by `ClsExpr`, so for these the six hold as
     printed (`Arg.given_clsExpr`; `Arg.given_relExpr` for classes of relations). The propositions imply the premise, and
     without it they are not theorems for every Lean function (`not_qthm_star38_1_without_given` and the five like it). In
     ✱38·1 and ✱38·101 it is for the implication from right to left; the other holds without it (`check_star38_1_half`,
     `check_star38_101_half`). [FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) lists the seventeen propositions of
-    ✱30–✱38 that have such a premise.
+    ✱30–✱38 that have a premise on a letter, and the twelve of ✱38 that have the condition on ♀.
   - x ♀ y as a description (ιv)Φ(v, x, y), the way ✱30 has R'y, is treated in check theorems (`check_star38_1_desc` and those
     after it). PM's remarks that α∩ = ∩α, and that "we do not have" R| = |R (p. 311), are `check_star38_inter_comm` and
     `not_qthm_star38_relProd_comm`.

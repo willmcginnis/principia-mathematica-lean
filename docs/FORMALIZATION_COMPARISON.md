@@ -58,7 +58,7 @@ and searching the source, with nothing compiled;
 | Project | Measured | Prim. | Emb. | Check | Fits within PM | ✱2–✱5 | ✱9 | ✱10 | ✱11–✱14 | ✱20–✱56 | ✱60–✱97 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | **PM assertions (denominator)** | 2026-12-22, `data/vol1_items.json` at `11fd166` | | | | | **188** | **28** | **48** | **123** | **1367** | **1477** |
-| [ours](../README.md) (Lean 4) | 2026-10-12, `27b4f85` | PM ✱1·1–✱1·6; ✱10 alt. method; ✱12·1/✱12·11 | deep | build | yes for its PM propositions (✱1–✱5, ✱9–✱21); has an extra comprehension rule that no numbered PM proposition uses⁶ | 188/188/177¹ | 6/4/ns | 48/46/ns | 123/123/123⁷ | 99/99/99⁷ | – |
+| [ours](../README.md) (Lean 4) | 2026-10-12, `27b4f85` | PM ✱1·1–✱1·6; ✱10 alt. method; ✱12·1/✱12·11 | deep | build | yes for its PM propositions (✱1–✱5, ✱9–✱21); has an extra comprehension rule that no numbered PM proposition uses⁶ | 188/188/177¹ | 6/4/ns | 48/46/ns | 123/123/123⁷ | 99/99/98⁷ | – |
 | [l-pommeret](https://github.com/l-pommeret/Principia-Mathematica) (Lean 4) | 2026-10-11, `3fb187a` | PM ✱1·1–✱1·6, ✱1·11; ramified system | deep (shallow from ✱70) | build⁴ | yes for ✱1–✱5; not verified for its ramified ranges; no for its shallow ones⁵ | 188/188/171 | 28/26/21 | 35/34/34 | 71/68/66 | 183/128/88 | 160/151/98 (6 deep) |
 | [Neo-Principia](https://github.com/MudroadWhite/Neo-Principia) (Rocq) | 2026-12-22, `752b04e` | host logic (classical Coq with propositional extensionality; three counted ✱14 proofs also use functional extensionality); from ✱9 on also admitted constants: PM definitions, primitive propositions and rules, auxiliary constants, and PM assertions left unproved | shallow | build¹⁰ | no | 186/186/ns² | 28/28‡/ns | 48/47‡/ns | 123/66‡/ns | 51/1/ns | – |
 | [PrincipiaMathematica_Agda](https://github.com/yangg1g/PrincipiaMathematica_Agda) (Agda) | 2026-10-11, commit not recorded | Sheffer stroke; PM ✱1·1–✱1·6 | deep | static | partly (its primitive connective is the Sheffer stroke) | 188/188/ns | 28/0/ns | – | – | – | – |
@@ -150,11 +150,13 @@ it takes propositions as apparent variables, and the formalization's types, foll
 Lean statement is one theorem per instance, with PM's antecedent (p, q real) as a premise to be proved, not assumed;
 this repository proves it for every truth-function built by ✱1–✱11's processes (p. 193). Whether to add a type
 of propositions is an open design question ([TYPES_DESIGN.md](TYPES_DESIGN.md) §5, Q8). ✱12 has no assertions: ✱12·1 and ✱12·11 are primitive propositions,
-here primitive rules. F comes from the per-proposition ledgers, counted as for ✱11 before: every ledgered proof
-follows PM's Dem. lines or hint. As in [FIDELITY.md](FIDELITY.md), `pm-lines` means it uses only the propositions PM cites (with
-the steps PM leaves tacit), `pm-lines+extra` that it also needs at least one PM does not cite: ✱11 34/17, ✱13 12/13,
-✱14 9/38⁸ (123 in all). ✱20–✱56: 53 of ✱20's 55 assertions and 46 of ✱21's 48, F = 99⁸: ✱20 18/33 and ✱21 12/32,
-plus two numbered propositions in each that are proved as rules (✱20·62, ✱20·633, ✱21·62, ✱21·633, all `pm-lines`).
+here primitive rules. F comes from the per-proposition ledgers, which
+compare each proof with PM's Dem. lines or hint. One ledgered proof is left out of F: by its row, ✱20·59 is not proved by its Dem.
+As in [FIDELITY.md](FIDELITY.md), `pm-lines` means that the proof uses only the propositions PM cites (with
+the steps PM leaves tacit), `pm-lines+extra` that it also uses at least one that PM does not cite: ✱11 34/17, ✱13 12/13,
+✱14 9/38⁸ (123 in all). ✱20–✱56: 53 of ✱20's 55 assertions and 46 of ✱21's 48, F = 98⁸: ✱20 18/33 and ✱21 12/32,
+plus two numbered propositions in each that are proved as rules (✱20·62, ✱20·633, ✱21·62, ✱21·633, all `pm-lines`),
+less ✱20·59.
 ✱20·631, ✱20·632, ✱21·631 and ✱21·632 concern significance and are built into the syntax, so they are not counted.
 ✱20·4, ✱20·41, ✱21·4 and ✱21·41 use classes of classes (✱20·03, ✱20·08, ✱20·081, ✱21·03, ✱21·08–✱21·083), built
 as printed. Not done: ✱14·3 as printed; ✱30 onward (✱22–✱25 and ✱30–✱38, proved after this row's commit `27b4f85`, are not
@@ -192,8 +194,8 @@ and `n10_253_alt`, whose proof uses `n10_11`, states PM's equivalence. All three
 ✱10 with a counted proof that uses none.
 
 **Of the deep formalizations in this table, l-pommeret's has proofs in the latest chapters.** Its ramified
-system includes ✱12·1 and ✱12·11. We built it at `3fb187a`. Like ours, it records per proposition whether a proof
-follows PM's.
+system includes ✱12·1 and ✱12·11. We built it at `3fb187a`. It records per proposition whether a proof
+follows PM's; our ledgers compare each proof with PM's.
 
 **Where proofs go beyond PM's citations.** At least four projects in the table, ours among them, record
 something about this, each in its own way:

@@ -5,17 +5,24 @@ a proof assistant. PM's formulas and rules of proof are represented inside Lean,
 derivation made with them. This is called a deep embedding.
 
 The proofs reach ✱38; Volume I runs to ✱97. A few numbered assertions up to ✱21 are not proved, because they are
-rules of the embedding or built into its syntax, and ✱14·3 is proved as a schema. Seventeen of the 481 propositions
-of ✱30–✱38 are stated with a condition that PM does not print. This does not correct PM: a letter in a Lean
-statement may also stand for functions that PM's notation does not form, and there the condition is needed. For the
-functions that it does form, [Conditions that PM does not print](docs/FIDELITY.md#conditions-that-pm-does-not-print)
-says how far the condition is proved. ✱9 is proved by its own method, apart from the later chapters, which are built
-on ✱10's. As formalized here, the two methods prove the same theorems, each translated into the terms of the other,
-given a variable of every type: at least one for individuals, and at least one for each type of functions. This has
-to be assumed, since the variables of each type form a type of Lean's, which may be empty. Where the variables are
-the values of a model, it requires in particular that there be an individual, and PM says that "our assumptions
-contain the assumption that there is something" (p. 20). [Progress](docs/PROGRESS.md) gives the counts by chapter
-and the exceptions.
+rules of the embedding or built into its syntax, and ✱14·3 is proved as a schema.
+[Progress](docs/PROGRESS.md) gives the counts by chapter and the exceptions.
+
+Of the 481 propositions of ✱30–✱38, 23 have in Lean a premise that PM does not print, or prints only in part. Seventeen
+have one on a letter, for eleven of them that a function of a class or relation does not depend on which of several
+equivalent functions determines it. Twelve, all of ✱38 but ✱38·2, have one on the sign ♀, which stands there for signs such as ∩: that x ♀ y
+exists, as PM says, and that it respects the identity of x and of y, which PM does not print. Six have both. This does
+not correct PM: a letter in a Lean statement may also stand for functions that PM's notation does not form, and the
+premises are there for those functions.
+[Conditions that PM does not print](docs/FIDELITY.md#conditions-that-pm-does-not-print) says for which functions and
+signs they are proved.
+
+PM gives two methods for propositions with "for every" and "there exists", one in ✱9 and one in ✱10. The later chapters
+are built here on ✱10's, and ✱9 is also proved by its own method. As formalized here, the two methods prove the same
+theorems, each translated into the terms of the other, given a variable of every type: at least one for individuals, and
+at least one for each type of functions. This has to be assumed, since the variables of each type form a type of Lean's,
+which may be empty. Where the variables are the values of a model, it requires in particular that there be an
+individual, and PM says that "our assumptions contain the assumption that there is something" (p. 20).
 
 <!-- generated:readme-companions:start -->
 Companion repositories: [**Principia Mathematica text audit**](https://github.com/willmcginnis/principia-mathematica-text-audit), which checks the digital texts of PM against scans of the printed books; and [**Proof checking across foundations**](https://github.com/willmcginnis/proof-checking-across-foundations), the progress record of a companion project that is building a small checker for the fragment of Lean these derivations use, with the aim of proving it sound; its README says what exists so far.
@@ -84,7 +91,7 @@ when this rule is admissible there (`rep_iff_prenexAdm`), and so the rule is adm
 
 </details>
 
-The proofs aim to follow PM's own: one Lean line per line of PM's *Dem.*, or, where PM gives
+The proofs aim to follow PM's own: in the main one Lean line per line of PM's *Dem.*, or, where PM gives
 only a bracketed hint, a proof built from the hint; the exceptions are named in the docstrings
 and ledgers (by ✱9's method, ✱9·3's Lean proof takes its line (4) from line (2), with no step for
 line (3)). Ledgers record, for each proposition proved in ✱2–✱5, in ✱9 by its own method (with the four

@@ -7,9 +7,9 @@ fields are described in [data/README.md](../data/README.md); the counts below ar
 
 ## The standard
 
-From ✱2 on, the ledgers compare each proof with PM's *Dem.* or bracketed hint where one is given. Where PM refers to an
-earlier proof instead ("Proof as in ✱35·93", or the note after ✱32·35 for ✱32·31 to ✱32·35), the comparison is with that
-proof. For thirteen propositions of ✱33 and six of ✱35 without a proof, hint or reference, the row names the earlier
+The ledgers cover ✱2–✱5, ✱9 by its own method, and each formalized chapter from ✱11 on. A row compares the proof with PM's
+*Dem.* or bracketed hint where one is given. Where PM refers to an earlier proof instead ("Proof as in ✱35·93", or the
+note after ✱32·35 for ✱32·31 to ✱32·35), the comparison is with that proof. For thirteen propositions of ✱33 and six of ✱35 without a proof, hint or reference, the row names the earlier
 proposition whose proof is used for the comparison; ✱35·473 and ✱35·474 are derived from that proposition itself. A Lean
 step may combine several printed steps, and a printed step may require several Lean steps; the docstrings and ledgers
 record the differences. Steps that PM leaves tacit throughout are done silently, and a file header lists them:
@@ -25,13 +25,11 @@ Each ledger row has a `fidelity` field:
 - **`pm-lines`**: the proof uses only the propositions cited in the proof or hint that it is compared with (translated,
   where that is an earlier proposition's), and the steps PM leaves tacit throughout.
 - **`pm-lines+extra`**: the proof uses at least one proposition that is not cited there. `extra_used` lists them and
-  `reason` says why. The label does not say how closely such a proof keeps to PM's lines; where it takes another way,
-  the row says so (✱35·94, ✱35·941 and ✱35·942 are not proved by their hint).
+  `reason` says why. The label does not say how closely such a proof keeps to PM's lines. ✱20·59 is not proved
+  by its Dem., nor ✱35·94, ✱35·941 and ✱35·942 by their hints. In ✱5·36, ✱5·54, ✱20·19, ✱21·19, ✱30·41, ✱37·12, ✱37·24, ✱37·702,
+  ✱37·703 and ✱38·24, among others, a proposition that PM cites is not used, and the row says why.
 - **`unchanged`**: there is no PM proof to follow (the transcription has no Dem. and no hint, or the item is a
-  primitive proposition), so the earlier proof is kept. Thirteen rows of ✱33 and six of ✱35 (below) have
-  neither a Dem. nor a hint, but their proofs follow, translated, the proof of the proposition that their note
-  names, and they are labelled `pm-lines` or `pm-lines+extra` against that proposition's citations; two of
-  them, ✱35·473 and ✱35·474, are made from the proposition their note names, and are `pm-lines+extra`.
+  primitive proposition), so the earlier proof is kept (here the two rows of ✱12).
 
 The ✱2–✱5 ledger of `PM/Replay.lean` is older and uses tags instead: `FAITHFUL` (only the propositions PM
 cites, and the tacit steps listed in the row's `tacit` where it has one) and `REPAIRED` (at least one more,
@@ -155,7 +153,8 @@ release 8.0.0 (`python3 data/fidelity_counts.py`).
 
 **✱2–✱5** (188 propositions; `replay_ledger.json`, `replay2_ledger.json`).
 - 140 proofs use only the propositions PM cites: 94 in `PM/Replay.lean`, 46 in `PM/Replay2.lean`.
-- 48 follow PM's proof but need at least one further proposition, each listed: 9 + 39.
+- 48 are written from PM's proof and use at least one further proposition, each listed: 9 + 39. Three of them, ✱4·32,
+  ✱5·36 and ✱5·54, leave out one proposition that PM cites, for the reason their rows give.
 - 0 are `unchanged`: the transcription's data (`data/vol1.jsonl`) recorded no Dem. lines for eleven rows,
   which were `unchanged` for that reason, but PM prints a Dem. for each (✱4·7, ✱4·71, ✱4·72, ✱4·78,
   ✱4·79, ✱5·15, ✱5·16, ✱5·17, ✱5·71, ✱5·74, ✱5·75), and the proofs now follow it. The parser now reads
@@ -167,7 +166,7 @@ have since been rewritten to follow PM's Dem. or hint with its citations alone a
 (`FAITHFUL`). The 9 still `REPAIRED` need a step PM leaves tacit (✱3·2, ✱4·54, ✱5·13, ✱5·14) or a
 proposition proved only in `PM/Replay2.lean` (✱2·85, ✱4·51, ✱4·55, ✱4·67, ✱5·62).
 The other 85 were first proved with derived rules (`PM/Derived.lean`). 85 of these, all of them, have since
-been rewritten in `PM/Replay2.lean` to follow PM's own proof. Of the 46 that are `pm-lines`, 43 also use
+been rewritten in `PM/Replay2.lean` from PM's own proof. Of the 46 that are `pm-lines`, 43 also use
 tacit steps, and 28 follow only a bracketed hint, because PM prints no Dem. lines for them.
 The 39 `pm-lines+extra` proofs need, for example:
 - Comp (✱3·43) to join two halves into a product or an equivalence;
@@ -181,7 +180,7 @@ The 39 `pm-lines+extra` proofs need, for example:
 
 **✱9–✱10.** The proofs follow PM's lines, and each docstring names the steps PM leaves tacit. There is no
 per-proposition ledger for ✱9–✱10 by ✱10's method, the method these counts and
-[PROGRESS.md](PROGRESS.md) cover, so they count 0 in its "followed PM's lines" column. ✱9 by its own
+[PROGRESS.md](PROGRESS.md) cover, so they count 0 in its column "Proof compared with PM's". ✱9 by its own
 method (`PM/Found9`) has a ledger, `data/star9f_ledger.json`, which these counts do not read
 ([STAR9_FOUNDATION.md](STAR9_FOUNDATION.md)).
 
@@ -202,6 +201,10 @@ method (`PM/Found9`) has a ledger, `data/star9f_ledger.json`, which these counts
 - ✱13·16 to turn y = x into x = y; ✱10·32 for the orientation of ≡ₓ in ✱20;
 - ✱10·28 or ✱10·281 (with ✱10·11) to carry a step under (∃b) where PM does not cite them, and ✱10·11
   before an uncited ✱10·23.
+
+✱20·59 is not proved by its Dem. The Dem. eliminates ẑ(φz) first, by ✱20·1, and then cites ✱14·13 for the description. The
+proof here eliminates the description first on both sides (p. 204) and takes the step of ✱14·13 by ✱20·21, so neither
+citation is used.
 
 Where PM prints only "Proof as in" an earlier number (14 propositions of ✱21, after ✱20; ✱14·112, after
 ✱14·111; ✱20·702, after ✱20·701; ✱33·31, ✱33·33, ✱33·351, ✱33·46 and ✱33·48, after ✱33·3, ✱33·32, ✱33·35, ✱33·45
@@ -408,8 +411,8 @@ for the functions that PM's notation forms the six hold as printed. Without it t
 function ([Conditions that PM does not print](#conditions-that-pm-does-not-print)); [ARCHITECTURE.md](ARCHITECTURE.md) says why.
 
 In ✱37·24, ✱37·31, ✱37·34, ✱37·43, ✱37·47, ✱37·5, ✱37·66, ✱37·72 and ✱37·76, among others, a step of the Dem. is made by another proposition than
-the one it cites; `cited_unused` names the one and the reason the other. In ✱37·12 the analogue of ✱30·42 is used alone, and in
-✱37·302 the two halves of ✱32·16 (✱32·14, ✱32·15) for it.
+the one it cites; `cited_unused` names the one and the reason the other. In ✱37·12 the analogue of ✱30·42 is used alone, in
+✱37·302 the two halves of ✱32·16 (✱32·14, ✱32·15) for it, and in ✱37·702 and ✱37·703 the analogue of ✱37·63 for ✱37·61.
 
 The nine rows with "Proof as in ✱37·…", ✱37·181, ✱37·431, ✱37·441, ✱37·451, ✱37·721, ✱37·75, ✱37·761, ✱37·771 and ✱37·81, are `analogue`.
 
@@ -421,9 +424,10 @@ kind here, and the laws of a kind (PM/Kinds.lean), or for ✱38·12 and ✱38·2
   ✱38·131, ✱38·23, ✱38·31).
 - In ✱38·24 line (2) of the Dem. is followed. Line (1), "✱38·2 . ✱37·29 . Transp", is had from ✱38·131 and ✱10·5.
 
-✱38·1, ✱38·101, ✱38·11, ✱38·12, ✱38·22 and ✱38·23 have a premise that PM does not print, on the real letters that are arguments of a
-relation, and the condition on ♀ has a part that PM does not print: that x ♀ y = x' ♀ y when x = x', and the same for y.
-[Conditions that PM does not print](#conditions-that-pm-does-not-print) says for which letters and signs both are proved.
+✱38·1, ✱38·101, ✱38·11, ✱38·12, ✱38·22 and ✱38·23 have a premise that PM does not print, on some of their real letters. These and
+the other propositions but ✱38·2 have the condition on ♀, a part of which PM does not print: that x ♀ y = x' ♀ y when x = x',
+and the same for y. [Conditions that PM does not print](#conditions-that-pm-does-not-print) says on which letters the
+premise is, and for which letters and signs both are proved.
 
 **Where the print is unclear,** the docstring says so. For example, ✱14·144 and ✱14·145 cite ✱14·111 where
 the unmarked form is ✱14·112, and ✱14·272 cites ✱10·414 for a ✱10·271 step. [ARCHITECTURE.md](ARCHITECTURE.md)
@@ -432,33 +436,42 @@ those of ✱30–✱38.
 
 ## Conditions that PM does not print
 
-Of the 481 propositions of ✱30–✱38, seventeen have in Lean a premise on their letters that PM does not print. This is
-not a correction of PM. PM's letters stand for expressions of its own notation, and PM takes it that such an expression
-is extensional: it does not tell apart two ways of determining one class or relation (✱20·11, p. 200; ✱21·11, p. 213). A
-letter in a Lean statement may be any Lean function, and some Lean functions do tell them apart. For each of the
-seventeen a counter-model shows that, without the premise, the statement is not a theorem for every such function.
-For the expressions named in the last column the premise is proved, and the propositions hold for them as printed.
+Of the 481 propositions of ✱30–✱38, 23 have in Lean a premise (a condition) that PM does not print, or prints only in part:
 
-| Propositions | Premise | Needed for an arbitrary Lean function | Proved for |
+- seventeen have one on a letter (the table);
+- twelve, all of ✱38 but ✱38·2, have one on the sign ♀ (below the table);
+- six have both: ✱38·1, ✱38·101, ✱38·11, ✱38·12, ✱38·22 and ✱38·23.
+
+This is not a correction of PM. PM's letters stand for expressions of its own notation, and PM takes it that such an
+expression is extensional: it does not tell apart two ways of determining one class or relation (✱20·11, p. 200; ✱21·11,
+p. 213). A letter in a Lean statement may be any Lean function, and some Lean functions do tell them apart.
+
+**The letters.** For each of the seventeen a counter-model shows that, with the premise left out, the statement does not
+hold for all Lean functions. For the expressions named in the last column the premise is proved, and the propositions
+hold as printed, in ✱38 for a sign ♀ that has the condition below.
+
+| Propositions | Premise | Counter-model with the premise left out | Premise proved for |
 |---|---|---|---|
 | ✱31·51, ✱31·52 | f, a function of a relation, is extensional | `not_qthm_star31_51_without_ext`, `not_qthm_star31_52_without_ext` | every f that `RelExpr` builds (`relExpr_ext`) |
 | ✱35·93, ✱35·931, ✱35·932 | φ, a function of a class, is extensional | `not_qthm_star35_93_without_ext` and the two like it | every φ that `ClsExpr` builds (`clsExpr_ext`) |
 | ✱37·706, ✱37·707 | ψ, a function of a class, is extensional | `not_qthm_star37_706_without_ext`, `not_qthm_star37_707_without_ext` | every ψ that `ClsExpr` builds (`clsExpr_ext`) |
 | ✱37·71, ✱37·711, ✱37·712, ✱37·713 | κ, a class of classes, is extensional | `not_qthm_star37_71_without_ext` and the three like it | every κ that `ClsExpr` builds (`clsExpr_ext`) |
-| ✱38·1, ✱38·101, ✱38·11, ✱38·12, ✱38·22, ✱38·23 | each real letter that is the argument of a relation is given by some predicative function | `not_qthm_star38_1_without_given` and the five like it | terms, classes of terms and relations between terms (`Arg.given_ind`, `Arg.given_cls`, `Arg.given_rel`); classes of classes of terms that `ClsExpr` builds, and classes of relations between terms that `RelExpr` builds (`Arg.given_clsExpr`, `Arg.given_relExpr`) |
+| ✱38·1, ✱38·101, ✱38·11, ✱38·12, ✱38·22, ✱38·23 | some predicative function gives y in ✱38·1, x in ✱38·101, each of x and y in ✱38·11 and ✱38·12, and each of α and y in ✱38·22 and ✱38·23 | `not_qthm_star38_1_without_given` and the five like it | terms, classes of terms and relations between terms (`Arg.given_ind`, `Arg.given_cls`, `Arg.given_rel`); classes of classes of terms that `ClsExpr` builds, and classes of relations between terms that `RelExpr` builds (`Arg.given_clsExpr`, `Arg.given_relExpr`) |
 
 `ClsExpr` and `RelExpr` generate the expressions of a class and of a relation that PM's notation forms
 ([PM_CLAIMS.md](PM_CLAIMS.md), D1). The letters of ✱38 may also be of higher types, classes of classes of classes for
-example. There the premise follows if the letter is extensional (`Arg.given_of_ext`), and that every expression of PM's
-notation is so at those types is not proved.
+example. There the premise follows for a class if its defining expression is extensional (`Arg.given_of_ext`), and for a
+relation if its expression is extensional in each argument (`Kind.IsRel.redOf`). That every expression of PM's notation
+is extensional at those types is not proved.
 
-**The sign ♀ of ✱38** has a condition of its own, in every proposition of the chapter but ✱38·2. PM states one,
-(x, y) . E!(x ♀ y), for the whole number (p. 311). The Lean condition, `Double`, also asks that x ♀ y = x' ♀ y when x = x',
-and the same for y, which PM does not print. For an arbitrary Lean function PM's condition alone is not enough: there is one
-that satisfies it and for which ✱38·101 is not a theorem (`check_star38_tagged_E`, `not_qthm_star38_101_tagged`). The whole
-condition is proved for the eight signs that PM names, at classes of terms and relations between terms (`Double.inter` to
-`Double.limFld`), for α ♀,, y (`Double.img`), and for every function of two classes of terms that `ClsExpr` builds in each
-argument and whose value is a class of terms (`Double.ofClsExpr`).
+**The sign ♀ of ✱38.** PM requires (x, y) . E!(x ♀ y) throughout the chapter (p. 311). PM defines E! for descriptions
+(✱14·02), and the formalization reads PM's condition as (x, y) . E!(ιu)(u = x ♀ y). The Lean condition, `Double`, also asks
+that x ♀ y = x' ♀ y when x = x', and the same for y, which PM does not print. Every numbered proposition but ✱38·2 takes it.
+PM's condition alone is not enough for all Lean functions: there is one that satisfies it and for which ✱38·101 is not a
+theorem (`check_star38_tagged_E`, `not_qthm_star38_101_tagged`). That counter-model is for the part on x; none is given
+for the part on y. The whole condition is proved for the eight signs that PM names, at classes of terms and relations
+between terms (`Double.inter` to `Double.limFld`), for α ♀,, y where x ♀ y has it (`Double.img`), and for every function of two
+classes of terms that `ClsExpr` builds in each argument and whose value is a class of terms (`Double.ofClsExpr`).
 
 In the earlier chapters ✱22·94, ✱22·95, ✱23·94 and ✱23·95 have a premise of the first kind (`ClsExt`, `RelExt`).
 
@@ -597,8 +610,9 @@ which Neo-Principia's audit identified, and the two points at ✱35·89, found e
     (x(R ∩̇ S)y . ≡ . xRy . xSy; ✱21·33 is another proposition). Neither the Errata page bound into Vol I nor the
     list in Vol II has an entry for it, and the transcription follows the print. Awaiting a human check.
 
-In ✱32 to ✱38 two statements differ from the print: ✱34·12 has S⃗'z for the print's S⃗'x, and ✱35·89 has α ↑ γ for its β ↑ γ,
-by the authors' published correction. (Λ is read as Λ̇, and V as V̇, where a relation is meant.) The notes in full:
+In ✱32 to ✱38 two statements have another letter than the print: ✱34·12 has S⃗'z for the print's S⃗'x, and ✱35·89 has α ↑ γ for
+its β ↑ γ, by the authors' published correction. Λ is read as Λ̇, and V as V̇, where a relation is meant, and ✱35·832, printed
+without the sign ⊢, is taken as an assertion. The notes in full:
 
 <details><summary>Print and transcription differences in ✱32–✱38</summary>
 
