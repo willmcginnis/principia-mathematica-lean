@@ -5,8 +5,9 @@ import PM.WithoutRed.Struct
   PM/Models/Cohen.lean has these truth values for one set of conditions, the finite lists of Booleans, and
   PM/WithoutRed/Struct.lean has the structures (`TStruct`) and their soundness for those truth values. Of "extends" the
   proofs use only that it is reflexive and transitive, so here the conditions are a parameter (`Conds`), and the laws
-  and the soundness theorem (`FStruct.sound`) are stated again for it. The proofs are the same.
-  PM/WithoutRed/Induction/Chains.lean uses them with the infinite sets of numbers for conditions. `Cohen.TV` and
+  are stated again for it, with the same proofs. The soundness theorem (`FStruct.sound`) asks less of comprehension than the older
+  one: an admitted formula needs a function with its values at densely many conditions only.
+  PM/WithoutRed/Induction/Structure.lean uses them with the infinite sets of numbers for conditions. `Cohen.TV` and
   `TStruct` are the case of `cohenConds`; the older files are left as they are.
 -/
 namespace PM
@@ -108,6 +109,35 @@ theorem Eqv.and {x y z w : FV P} (h : Eqv x y) (k : Eqv z w) : Eqv (x.and z) (y.
 theorem Eqv.or {x y z w : FV P} (h : Eqv x y) (k : Eqv z w) : Eqv (x.or z) (y.or w) := (h.neg.and k.neg).neg
 theorem Eqv.all {α : Type} {f g : α → FV P} (h : ∀ d, Eqv (f d) (g d)) : Eqv (FV.all f) (FV.all g) :=
   fun s => ⟨fun k d => (h d s).mp (k d), fun k d => (h d s).mpr (k d)⟩
+
+/-- Two truth values that hold at the same extensions of s. -/
+def EqAt (s : P.C) (x y : FV P) : Prop := ∀ t, P.Ext t s → (x.val t ↔ y.val t)
+section
+variable {s t : P.C} {x y z w : FV P}
+theorem Eqv.at (h : Eqv x y) : EqAt s x y := fun t _ => h t
+theorem EqAt.rw {s : P.C} {x x' y y' : FV P} (h : x = x') (k : y = y') : EqAt s x y ↔ EqAt s x' y' := h ▸ k ▸ Iff.rfl
+theorem EqAt.refl (x : FV P) : EqAt s x x := fun _ _ => Iff.rfl
+theorem EqAt.mono (hs : P.Ext t s) (h : EqAt s x y) : EqAt t x y := fun r hr => h r (P.trans hs hr)
+theorem EqAt.symm (h : EqAt s x y) : EqAt s y x := fun t ht => (h t ht).symm
+theorem EqAt.trans (h : EqAt s x y) (k : EqAt s y z) : EqAt s x z := fun t ht => (h t ht).trans (k t ht)
+theorem EqAt.neg (h : EqAt s x y) : EqAt s x.neg y.neg := fun _ ht =>
+  ⟨fun k r hr hy => k r hr ((h r (P.trans ht hr)).mpr hy), fun k r hr hx => k r hr ((h r (P.trans ht hr)).mp hx)⟩
+theorem EqAt.and (h : EqAt s x y) (k : EqAt s z w) : EqAt s (x.and z) (y.and w) := fun t ht =>
+  ⟨fun a => ⟨(h t ht).mp a.1, (k t ht).mp a.2⟩, fun a => ⟨(h t ht).mpr a.1, (k t ht).mpr a.2⟩⟩
+theorem EqAt.or (h : EqAt s x y) (k : EqAt s z w) : EqAt s (x.or z) (y.or w) := (h.neg.and k.neg).neg
+theorem EqAt.all {α : Type} {f g : α → FV P} (h : ∀ d, EqAt s (f d) (g d)) : EqAt s (FV.all f) (FV.all g) :=
+  fun t ht => ⟨fun k d => (h d t ht).mp (k d), fun k d => (h d t ht).mpr (k d)⟩
+/-- "x and y are equivalent" as a truth value. -/
+def same (x y : FV P) : FV P := (x.neg.or y).and (y.neg.or x)
+theorem same_iff : (same x y).val s ↔ EqAt s x y :=
+  ⟨fun h _ ht => ⟨imp_elim h.1 ht, imp_elim h.2 ht⟩, fun h => ⟨imp_intro fun t ht => (h t ht).mp, imp_intro fun t ht => (h t ht).mpr⟩⟩
+end
+/-- At densely many conditions, in the negative sense: none has all its extensions outside p. -/
+def Dense (p : P.C → Prop) : Prop := ∀ s, ¬ ∀ t, P.Ext t s → ¬ p t
+theorem Dense.of {p : P.C → Prop} (h : ∀ s, p s) : Dense p := fun s k => k s (P.refl s) (h s)
+/-- An existential is valid if at densely many conditions some instance holds. -/
+theorem dense_ex {α : Type} {f : α → FV P} (h : Dense fun t => ∃ d, (f d).val t) : (FV.all fun x => (f x).neg).neg.Valid :=
+  fun _ t _ hall => h t fun r hr ⟨d, hd⟩ => hall d r hr hd
 end FV
 
 set_option genInjectivity false in
@@ -128,13 +158,25 @@ def eval : QF M.den → FV P
   | .or p q => (eval p).or (eval q)
   | @QF.all _ τ φ => FV.all fun d : M.den τ => eval (φ d)
 
+/-! The value of a conjunction at a condition. -/
+theorem and_elim {p q : QF M.den} {s : P.C} (h : (M.eval (QF.and p q)).val s) : (M.eval p).val s ∧ (M.eval q).val s :=
+  have h := FV.negneg_elim h
+  ⟨FV.negneg_elim h.1, FV.negneg_elim h.2⟩
+theorem and_intro {p q : QF M.den} {s : P.C} (h : (M.eval p).val s) (k : (M.eval q).val s) : (M.eval (QF.and p q)).val s :=
+  FV.negneg_intro ⟨FV.negneg_intro h, FV.negneg_intro k⟩
+theorem iff_intro {p q : QF M.den} {s : P.C} (h : FV.EqAt s (M.eval p) (M.eval q)) : (M.eval (iff p q)).val s :=
+  M.and_intro (FV.imp_intro fun t ht => (h t ht).mp) (FV.imp_intro fun t ht => (h t ht).mpr)
+theorem iff_elim {p q : QF M.den} {s : P.C} (h : (M.eval (iff p q)).val s) : FV.EqAt s (M.eval p) (M.eval q) :=
+  have h := M.and_elim h
+  FV.same_iff.mp ⟨h.1, h.2⟩
+
 /-- The theorems of a system without ✱12·1, ✱12·11 are true in a structure in which each formula admitted by
-    comprehension has the values of a function there. -/
+    comprehension has, at densely many conditions, the values of a function there. -/
 theorem sound {S : Sys M.den} (red : S.red = false)
     (w1 : S.compr = true → ∀ {a : Ty} {k : Nat} (ψ : M.den a → QF M.den), S.style.adm1 k ψ →
-      ∃ f : M.den (.fn1 a k), ∀ x, FV.Eqv (M.eval (ψ x)) (M.ap1 f x))
+      FV.Dense fun s => ∃ f : M.den (.fn1 a k), ∀ x, FV.EqAt s (M.eval (ψ x)) (M.ap1 f x))
     (w2 : S.compr = true → ∀ {a b : Ty} {k : Nat} (ψ : M.den a → M.den b → QF M.den), S.style.adm2 k ψ →
-      ∃ f : M.den (.fn2 a b k), ∀ x y, FV.Eqv (M.eval (ψ x y)) (M.ap2 f x y))
+      FV.Dense fun s => ∃ f : M.den (.fn2 a b k), ∀ x y, FV.EqAt s (M.eval (ψ x y)) (M.ap2 f x y))
     {p : QF M.den} (h : QThm S p) : (M.eval p).Valid := by
   induction h with
   | mp _ _ ih1 ih2 => exact FV.valid_mp ih1 ih2
@@ -147,22 +189,13 @@ theorem sound {S : Sys M.den} (red : S.red = false)
   | gen _ ih => exact FV.valid_all ih
   | distrib p φ => exact FV.valid_imp fun _ h => FV.ax_distrib h
   | @compr1 a k hc ψ hψ =>
-    have ⟨f, h⟩ := w1 hc ψ hψ
-    exact FV.valid_ex (f := fun f : M.den (.fn1 a k) => M.eval (fiff ψ fun x => .app1 f x)) f
-      (FV.valid_all fun x => FV.valid_iff (h x))
+    exact FV.dense_ex (f := fun f : M.den (.fn1 a k) => M.eval (fiff ψ fun x => .app1 f x)) fun s n =>
+      w1 hc ψ hψ s fun t ht ⟨f, h⟩ => n t ht ⟨f, fun x => M.iff_intro (h x)⟩
   | @compr2 a b k hc ψ hψ =>
-    have ⟨f, h⟩ := w2 hc ψ hψ
-    exact FV.valid_ex (f := fun f : M.den (.fn2 a b k) => M.eval (.all fun x => .all fun y => iff (ψ x y) (.app2 f x y))) f
-      (FV.valid_all fun x => FV.valid_all fun y => FV.valid_iff (h x y))
+    exact FV.dense_ex (f := fun f : M.den (.fn2 a b k) => M.eval (.all fun x => .all fun y => iff (ψ x y) (.app2 f x y))) fun s n =>
+      w2 hc ψ hψ s fun t ht ⟨f, h⟩ => n t ht ⟨f, fun x y => M.iff_intro (h x y)⟩
   | red1 h => rw [red] at h; cases h
   | red2 h => rw [red] at h; cases h
-
-/-! The value of a conjunction at a condition. -/
-theorem and_elim {p q : QF M.den} {s : P.C} (h : (M.eval (QF.and p q)).val s) : (M.eval p).val s ∧ (M.eval q).val s :=
-  have h := FV.negneg_elim h
-  ⟨FV.negneg_elim h.1, FV.negneg_elim h.2⟩
-theorem and_intro {p q : QF M.den} {s : P.C} (h : (M.eval p).val s) (k : (M.eval q).val s) : (M.eval (QF.and p q)).val s :=
-  FV.negneg_intro ⟨FV.negneg_intro h, FV.negneg_intro k⟩
 end FStruct
 end WithoutRed
 end PM

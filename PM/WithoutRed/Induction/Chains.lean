@@ -1,21 +1,16 @@
 import PM.WithoutRed.Induction.Forcing
 import PM.WithoutRed.Induction.Formulas
 /-!
-  The structure of all finite chains (PM/WithoutRed/Induction/Refuted.lean says what it is for).
+  Finite chains, and truth over infinitely many of them (PM/WithoutRed/Induction/Structure.lean puts them together).
 
-  For each number n take the chain 0, 1, …, n + 1, and over it, for each type, the finite set of all functions of that type,
-  given by truth tables (`chainS n`). The structure `chains N` puts these together.
-  - A value of a type of order N at most (an individual among them) is a sequence of values, one for each chain.
-  - A value of a type of higher order is any function whatever on the values of its arguments.
-  - The conditions are the infinite sets of numbers, and a set extends those that contain it. A statement about sequences may be
-    true at some chains and false at others. It holds at a condition if it is false throughout no infinite part of it (`lift`): one may
+  - For each number n take the chain 0, 1, …, n + 1, and over it, for each type, the finite set of all functions of that type,
+    given by truth tables (`chainS n`).
+  - The conditions are the infinite sets of numbers, and a set extends those that contain it. A statement about the chains may be
+    true at some and false at others. It holds at a condition if it is false throughout no infinite part of it (`lift`): one may
     read, if it is true at all but finitely many of the chains in the set.
 
-  The point is `tr_wr`: a formula written out in variables of order N at most holds at a condition as the formula does at the
-  chains in it, one by one. For a quantifier a counterexample has to be picked in each chain. The values of a type over one
-  chain are finite in number, so the first one found will do (`Shp.pick`), and no axiom of choice is used. So such a formula
-  has the values of a sequence of functions, and comprehension at a type of order N at most is sound for it (`sound`). At a
-  type of higher order there is nothing to prove, since no function is missing.
+  The values of a type over one chain are finite in number, so where a statement fails for some value, a search finds one
+  (`Shp.pick`), and no axiom of choice is used.
 -/
 namespace PM
 namespace WithoutRed
@@ -91,6 +86,41 @@ theorem pick_all : (A : Shp) → (g : A.T → Bool) → g (pick A g) = true → 
       | inr x => exact pick_all B (fun x => g (.inr x)) h x
   | prod A B, g, h, (x, y) =>
     pick_all B (fun y => g (x, y)) (pick_all A (fun x => g (x, pick B fun y => g (x, y))) h x) y
+/-- Equality, computed. -/
+def beq : (A : Shp) → A.T → A.T → Bool
+  | one, _, _ => true
+  | bool, true, y => y
+  | bool, false, y => !y
+  | sum A _, .inl x, .inl y => beq A x y
+  | sum _ B, .inr x, .inr y => beq B x y
+  | sum _ _, .inl _, .inr _ => false
+  | sum _ _, .inr _, .inl _ => false
+  | prod A B, x, y => beq A x.1 y.1 && beq B x.2 y.2
+theorem beq_refl : (A : Shp) → (x : A.T) → beq A x x = true
+  | one, _ => rfl
+  | bool, true => rfl
+  | bool, false => rfl
+  | sum A _, .inl x => beq_refl A x
+  | sum _ B, .inr x => beq_refl B x
+  | prod A B, x => (congr (congrArg (· && ·) (beq_refl A x.1)) (beq_refl B x.2) : (beq A x.1 x.1 && beq B x.2 x.2) = (true && true))
+theorem eq_of_beq : (A : Shp) → {x y : A.T} → beq A x y = true → x = y
+  | one, (), (), _ => rfl
+  | bool, true, true, _ => rfl
+  | bool, false, false, _ => rfl
+  | sum A _, .inl _, .inl _, h => congrArg Sum.inl (eq_of_beq A h)
+  | sum _ B, .inr _, .inr _, h => congrArg Sum.inr (eq_of_beq B h)
+  | prod A B, (x, y), (x', y'), h =>
+    have h : (beq A x x' && beq B y y') = true := h
+    match e : beq A x x', e' : beq B y y' with
+    | true, true => congr (congrArg Prod.mk (eq_of_beq A e)) (eq_of_beq B e')
+    | true, false => nomatch (congr (congrArg (· && ·) e) e').symm.trans h
+    | false, _ => nomatch (congrArg (· && beq B y y') e).symm.trans h
+/-- Two tables with the same values are the same table. -/
+theorem ext : (A R : Shp) → (f g : (A.pow R).T) → (∀ x, ap A R f x = ap A R g x) → f = g
+  | one, _, _, _, h => h ()
+  | bool, _, (_, _), (_, _), h => congr (congrArg Prod.mk (h true)) (h false)
+  | sum A B, R, (f, f'), (g, g'), h => congr (congrArg Prod.mk (ext A R f g fun x => h (.inl x))) (ext B R f' g' fun x => h (.inr x))
+  | prod A B, R, f, g, h => ext A (B.pow R) f g fun x => ext B R _ _ fun y => h (x, y)
 /-- The chain of n + 1 members, and the place of a member in it. -/
 def chain : Nat → Shp
   | 0 => one
@@ -200,179 +230,15 @@ theorem lift_or (b c : Nat → Bool) : FV.Eqv ((lift b).or (lift c)) (lift fun n
     | true, false => rfl
     | false, true => rfl
     | false, false => rfl))
-
-/-! ## The structure -/
-/-- A or B, by a Boolean. -/
-def Sel : Bool → Type → Type → Type
-  | true, A, _ => A
-  | false, _, B => B
-namespace Sel
-variable {A B C : Type}
-def elim : (b : Bool) → Sel b A B → (A → C) → (B → C) → C
-  | true, x, f, _ => f x
-  | false, x, _, g => g x
-def inA : (b : Bool) → b = true → A → Sel b A B
-  | true, _, x => x
-def inB : (b : Bool) → b = false → B → Sel b A B
-  | false, _, x => x
-theorem elim_true : (b : Bool) → b = true → (c : A) → (x : Sel b A B) → (f : A → C) → (g : B → C) →
-    elim b x f g = f (elim b x id fun _ => c)
-  | true, _, _, _, _, _ => rfl
-theorem elim_inA : (b : Bool) → (h : b = true) → (c : A) → (x : A) → elim b (inA (B := B) b h x) id (fun _ => c) = x
-  | true, _, _, _ => rfl
-theorem elim_inB : (b : Bool) → (h : b = false) → (x : B) → (f : A → C) → (g : B → C) → elim b (inB b h x) f g = g x
-  | false, _, _, _, _ => rfl
-end Sel
-
-/-- The order of τ is N at most. -/
-@[reducible] def lowT (N : Nat) (τ : Ty) : Bool := Nat.ble τ.ord N
-theorem lowT_of {N : Nat} {τ : Ty} (h : τ.ord ≤ N) : lowT N τ = true := Nat.ble_eq_true_of_le h
-theorem le_of_lowT {N : Nat} {τ : Ty} (h : lowT N τ = true) : τ.ord ≤ N := Nat.le_of_ble_eq_true h
-theorem highT_of {N : Nat} {τ : Ty} (h : N < τ.ord) : lowT N τ = false :=
-  match e : lowT N τ with
-  | false => rfl
-  | true => (Nat.not_le_of_gt h (le_of_lowT e)).elim
-/-- A sequence of values of type τ, one over each chain. -/
-abbrev Seq (τ : Ty) : Type := ∀ n, (chainS n).den τ
-def denC (N : Nat) : Ty → Type
-  | .ind => Seq .ind
-  | .fn1 a j => Sel (lowT N (.fn1 a j)) (Seq (.fn1 a j)) (denC N a → FV infConds)
-  | .fn2 a b j => Sel (lowT N (.fn2 a b j)) (Seq (.fn2 a b j)) (denC N a → denC N b → FV infConds)
-/-- Some sequence. -/
-def anySeq (τ : Ty) : Seq τ := fun n => Shp.pick (shC n τ) fun _ => true
-/-- The sequence that a value is, if its type is of order N at most. -/
-def seq {N : Nat} : {τ : Ty} → denC N τ → Seq τ
-  | .ind, d => d
-  | .fn1 _ _, d => Sel.elim _ d id fun _ => anySeq _
-  | .fn2 _ _ _, d => Sel.elim _ d id fun _ => anySeq _
-def ofSeq {N : Nat} : {τ : Ty} → lowT N τ = true → Seq τ → denC N τ
-  | .ind, _, d => d
-  | .fn1 _ _, h, d => Sel.inA _ h d
-  | .fn2 _ _ _, h, d => Sel.inA _ h d
-theorem seq_ofSeq {N : Nat} : {τ : Ty} → (h : lowT N τ = true) → (d : Seq τ) → seq (ofSeq (N := N) h d) = d
-  | .ind, _, _ => rfl
-  | .fn1 _ _, h, d => Sel.elim_inA _ h _ d
-  | .fn2 _ _ _, h, d => Sel.elim_inA _ h _ d
-theorem seq_at {N : Nat} {τ : Ty} (h : lowT N τ = true) (d : Seq τ) (n : Nat) : seq (ofSeq (N := N) h d) n = d n :=
-  congrFun (seq_ofSeq h d) n
-/-- The structure of all finite chains, with sequences for the types of order N at most. -/
-def chains (N : Nat) : FStruct infConds where
-  den := denC N
-  ap1 f x := Sel.elim _ f (fun f => lift fun n => (chainS n).ap1 (f n) (seq x n)) fun f => f x
-  ap2 f x y := Sel.elim _ f (fun f => lift fun n => (chainS n).ap2 (f n) (seq x n) (seq y n)) fun f => f x y
-
-variable {N : Nat}
-theorem ap1_low {a : Ty} {j : Nat} (h : (Ty.fn1 a j).ord ≤ N) (f : denC N (.fn1 a j)) (x : denC N a) :
-    (chains N).ap1 f x = lift fun n => (chainS n).ap1 (seq f n) (seq x n) := Sel.elim_true _ (lowT_of h) (anySeq _) f _ _
-theorem ap2_low {a b : Ty} {j : Nat} (h : (Ty.fn2 a b j).ord ≤ N) (f : denC N (.fn2 a b j)) (x : denC N a) (y : denC N b) :
-    (chains N).ap2 f x y = lift fun n => (chainS n).ap2 (seq f n) (seq x n) (seq y n) :=
-  Sel.elim_true _ (lowT_of h) (anySeq _) f _ _
-
-/-! ## A formula in variables of order N at most, chain by chain -/
-/-- The formula p has the truth value of the statement that is true at the chain n if p' n is true over that chain. -/
-def Tr (p : QF (denC N)) (p' : ∀ n, QF (chainS n).den) : Prop :=
-  FV.Eqv ((chains N).eval p) (lift fun n => (p' n).evalS (chainS n))
-theorem Tr.neg {p : QF (denC N)} {p' : ∀ n, QF (chainS n).den} (h : Tr p p') : Tr (.neg p) fun n => .neg (p' n) :=
-  (FV.Eqv.neg h).trans (lift_neg _)
-theorem Tr.or {p q : QF (denC N)} {p' q' : ∀ n, QF (chainS n).den} (h : Tr p p') (k : Tr q q') : Tr (.or p q) fun n => .or (p' n) (q' n) :=
-  (FV.Eqv.or h k).trans (lift_or _ _)
-/-- The step at a quantifier: if the formula is false for some value over each of infinitely many chains, then the
-    sequence that picks such a value over each is one value of the type, and the formula is false of it. -/
-theorem Tr.all {τ : Ty} (hτ : τ.ord ≤ N) {φ : denC N τ → QF (denC N)} {φ' : ∀ n, (chainS n).den τ → QF (chainS n).den}
-    (h : ∀ d, Tr (φ d) fun n => φ' n (seq d n)) : Tr (.all φ) fun n => .all (φ' n) := fun s =>
-  ⟨fun k => lift_mono (fun n e => (congrArg (fun d => (φ' n d).evalS (chainS n)) (seq_at (lowT_of hτ) _ n)).symm.trans e)
-      ((h (ofSeq (lowT_of hτ) fun n => Shp.pick (shC n τ) fun d => (φ' n d).evalS (chainS n)) s).mp (k _)),
-   fun k d => (h d s).mpr (lift_mono (fun n e => ((chainS n).hA τ _).mp e _) k)⟩
-theorem Tr.imp {p q : QF (denC N)} {p' q' : ∀ n, QF (chainS n).den} (h : Tr p p') (k : Tr q q') : Tr (imp p q) fun n => imp (p' n) (q' n) :=
-  h.neg.or k
-theorem Tr.and {p q : QF (denC N)} {p' q' : ∀ n, QF (chainS n).den} (h : Tr p p') (k : Tr q q') :
-    Tr (QF.and p q) fun n => QF.and (p' n) (q' n) := (h.neg.or k.neg).neg
-theorem Tr.ex {τ : Ty} (hτ : τ.ord ≤ N) {φ : denC N τ → QF (denC N)} {φ' : ∀ n, (chainS n).den τ → QF (chainS n).den}
-    (h : ∀ d, Tr (φ d) fun n => φ' n (seq d n)) : Tr (ex φ) fun n => ex (φ' n) := (Tr.all hτ fun d => (h d).neg).neg
-theorem Tr.app1 {a : Ty} {j : Nat} (h : (Ty.fn1 a j).ord ≤ N) (f : denC N (.fn1 a j)) (x : denC N a) :
-    Tr (.app1 f x) fun n => .app1 (seq f n) (seq x n) := fun _ => by
-  show FV.val ((chains N).ap1 f x) _ ↔ _
-  rw [ap1_low h]; exact Iff.rfl
-theorem Tr.app2 {a b : Ty} {j : Nat} (h : (Ty.fn2 a b j).ord ≤ N) (f : denC N (.fn2 a b j)) (x : denC N a) (y : denC N b) :
-    Tr (.app2 f x y) fun n => .app2 (seq f n) (seq x n) (seq y n) := fun _ => by
-  show FV.val ((chains N).ap2 f x y) _ ↔ _
-  rw [ap2_low h]; exact Iff.rfl
-/-- A formula true over every chain is valid. -/
-theorem Tr.valid {p : QF (denC N)} {p' : ∀ n, QF (chainS n).den} (h : Tr p p') (k : ∀ n, (p' n).evalS (chainS n) = true) :
-    ((chains N).eval p).Valid := fun s => (h s).mpr (lift_valid k s)
-
-/-- The values of the variables over the chain n. -/
-def envAt (n : Nat) : {Γ : List Ty} → Env (denC N) Γ → Env (chainS n).den Γ
-  | [], _ => ()
-  | _ :: _, v => (seq v.1 n, envAt n v.2)
-def argAt (n : Nat) {Γ : List Ty} {τ : Ty} : Arg (denC N) Γ τ → Arg (chainS n).den Γ τ
-  | .plc i => .plc i
-  | .con c => .con (seq c n)
-theorem plc_at (n : Nat) : {Γ : List Ty} → {τ : Ty} → (i : Plc Γ τ) → (v : Env (denC N) Γ) → i.get (envAt n v) = seq (i.get v) n
-  | _, _, .z, _ => rfl
-  | _, _, .s i, v => plc_at n i v.2
-theorem arg_at (n : Nat) {Γ : List Ty} {τ : Ty} : (x : Arg (denC N) Γ τ) → (v : Env (denC N) Γ) → (argAt n x).get (envAt n v) = seq (x.get v) n
-  | .plc i, v => plc_at n i v
-  | .con _, _ => rfl
-/-- Every formula written out in variables of order N at most is, over each chain, a formula. -/
-theorem tr_wr {Γ : List Ty} {φ : Env (denC N) Γ → QF (denC N)} (h : Wr N (N + 1) φ) :
-    ∃ φ' : ∀ n, Env (chainS n).den Γ → QF (chainS n).den, ∀ v, Tr (φ v) fun n => φ' n (envAt n v) := by
-  induction h with
-  | atom P xs => exact ⟨fun _ _ => .atom P [], fun _ => lift_bot⟩
-  | app1 f x h => exact ⟨fun n e => .app1 ((argAt n f).get e) ((argAt n x).get e), fun v =>
-      (Tr.app1 h _ _).trans (lift_congr fun n =>
-        congrArg (QF.evalS (chainS n)) (congr (congrArg QF.app1 (arg_at n f v).symm) (arg_at n x v).symm))⟩
-  | app2 f x y h => exact ⟨fun n e => .app2 ((argAt n f).get e) ((argAt n x).get e) ((argAt n y).get e), fun v =>
-      (Tr.app2 h _ _ _).trans (lift_congr fun n =>
-        congrArg (QF.evalS (chainS n)) (congr (congr (congrArg QF.app2 (arg_at n f v).symm) (arg_at n x v).symm) (arg_at n y v).symm))⟩
-  | neg _ ih => have ⟨p, h⟩ := ih; exact ⟨fun n e => .neg (p n e), fun v => (h v).neg⟩
-  | or _ _ ih1 ih2 =>
-    have ⟨p, h⟩ := ih1
-    have ⟨q, k⟩ := ih2
-    exact ⟨fun n e => .or (p n e) (q n e), fun v => (h v).or (k v)⟩
-  | all hτ _ ih =>
-    have ⟨p, h⟩ := ih
-    exact ⟨fun n e => .all fun z => p n (z, e), fun v => Tr.all (Nat.le_of_lt_succ hτ) fun d => h (d, v)⟩
-
-/-! ## Soundness -/
-/-- The sequence of truth tables of a sequence of formulas, of one variable and of two. -/
-def tab1 {a : Ty} {j : Nat} (p : ∀ n, (chainS n).den a → QF (chainS n).den) : Seq (.fn1 a j) :=
-  fun n => Shp.lam (shC n a) .bool fun x => (p n x).evalS (chainS n)
-def tab2 {a b : Ty} {j : Nat} (p : ∀ n, (chainS n).den a → (chainS n).den b → QF (chainS n).den) : Seq (.fn2 a b j) :=
-  fun n => Shp.lam (shC n a) ((shC n b).pow .bool) fun x => Shp.lam (shC n b) .bool fun y => (p n x y).evalS (chainS n)
-theorem tab1_ap {a : Ty} {j : Nat} (p : ∀ n, (chainS n).den a → QF (chainS n).den) (n : Nat) (x : (chainS n).den a) :
-    (chainS n).ap1 (tab1 (j := j) p n) x = (p n x).evalS (chainS n) := Shp.ap_lam (shC n a) .bool _ x
-theorem tab2_ap {a b : Ty} {j : Nat} (p : ∀ n, (chainS n).den a → (chainS n).den b → QF (chainS n).den) (n : Nat)
-    (x : (chainS n).den a) (y : (chainS n).den b) : (chainS n).ap2 (tab2 (j := j) p n) x y = (p n x y).evalS (chainS n) :=
-  (congrArg (fun f => Shp.ap (shC n b) .bool f y) (Shp.ap_lam (shC n a) ((shC n b).pow .bool) _ x)).trans (Shp.ap_lam (shC n b) .bool _ y)
-/-- A formula of one variable written out so has the values of a function of each type of order N at most, the formula's own
-    order being whatever it is. -/
-theorem rep_chain1 {a : Ty} {ψ : denC N a → QF (denC N)} (h : Wr N (N + 1) (Γ := [a]) fun v => ψ v.1) {j : Nat}
-    (hj : (Ty.fn1 a j).ord ≤ N) : ∃ f : denC N (.fn1 a j), ∀ x, FV.Eqv ((chains N).eval (ψ x)) ((chains N).ap1 f x) :=
-  have ⟨p, h⟩ := tr_wr h
-  ⟨ofSeq (lowT_of hj) (tab1 fun n x => p n (x, ())), fun x => (h (x, ())).trans
-    ((lift_congr fun n => ((congrArg (fun f => (chainS n).ap1 f (seq x n))
-        (seq_at (lowT_of hj) (tab1 fun n x => p n (x, ())) n)).trans (tab1_ap _ n (seq x n))).symm).trans
-      (.of_eq (ap1_low hj _ _).symm))⟩
-theorem rep_chain2 {a b : Ty} {ψ : denC N a → denC N b → QF (denC N)} (h : Wr N (N + 1) (Γ := [a, b]) fun v => ψ v.1 v.2.1) {j : Nat}
-    (hj : (Ty.fn2 a b j).ord ≤ N) : ∃ f : denC N (.fn2 a b j), ∀ x y, FV.Eqv ((chains N).eval (ψ x y)) ((chains N).ap2 f x y) :=
-  have ⟨p, h⟩ := tr_wr h
-  ⟨ofSeq (lowT_of hj) (tab2 fun n x y => p n (x, y, ())), fun x y => (h (x, y, ())).trans
-    ((lift_congr fun n => ((congrArg (fun f => (chainS n).ap2 f (seq x n) (seq y n))
-        (seq_at (lowT_of hj) (tab2 fun n x y => p n (x, y, ())) n)).trans (tab2_ap _ n (seq x n) (seq y n))).symm).trans
-      (.of_eq (ap2_low hj _ _ _).symm))⟩
-/-- Every theorem of a system of the kind `Below N`, at the structure's own variables, is true in it. -/
-theorem chains_sound {S : Sys (denC N)} (hS : Below N S) {p : QF (denC N)} (h : QThm S p) : ((chains N).eval p).Valid :=
-  (chains N).sound hS.red
-    (fun hc {a j} ψ hψ => match e : lowT N (.fn1 a j) with
-      | true => rep_chain1 (hS.one hc (le_of_lowT e) ψ hψ) (le_of_lowT e)
-      | false => ⟨Sel.inB _ e fun x => (chains N).eval (ψ x), fun x => by
-          show FV.Eqv _ (Sel.elim _ (Sel.inB _ e _) _ _)
-          rw [Sel.elim_inB]; exact FV.Eqv.refl _⟩)
-    (fun hc {a b j} ψ hψ => match e : lowT N (.fn2 a b j) with
-      | true => rep_chain2 (hS.two hc (le_of_lowT e) ψ hψ) (le_of_lowT e)
-      | false => ⟨Sel.inB _ e fun x y => (chains N).eval (ψ x y), fun x y => by
-          show FV.Eqv _ (Sel.elim _ (Sel.inB _ e _) _ _)
-          rw [Sel.elim_inB]; exact FV.Eqv.refl _⟩) h
+/-- That two such statements are equivalent holds at s if they have the same truth value at the chains, in the same sense. -/
+theorem lift_same (b c : Nat → Bool) (s : InfSet) : FV.EqAt s (lift b) (lift c) ↔ (lift fun n => Shp.beq .bool (b n) (c n)).val s :=
+  have h (b c : Nat → Bool) : FV.Eqv ((lift b).neg.or (lift c)) (lift fun n => !(b n) || c n) :=
+    ((lift_neg b).or (.refl _)).trans (lift_or _ _)
+  have e : ∀ x y : Bool, ((!x || y) && (!y || x)) = Shp.beq .bool x y
+    | true, true => rfl
+    | true, false => rfl
+    | false, true => rfl
+    | false, false => rfl
+  FV.same_iff.symm.trans ((((h b c).and (h c b)).trans ((lift_and _ _).trans (lift_congr fun n => e (b n) (c n)))) s)
 end WithoutRed
 end PM

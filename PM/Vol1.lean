@@ -78,7 +78,9 @@ import PM.Models.Tables
 import PM.WithoutRed.Selected
 import PM.WithoutRed.NoComprehension
 -- mathematical induction without ✱12·1, ✱12·11 (✱89 of the second edition, in the system of 1910)
-import PM.WithoutRed.Induction.Refuted
+import PM.WithoutRed.Induction.Page55
+import PM.WithoutRed.Induction.Grant
+import PM.WithoutRed.Induction.MapWritten
 import PM.WithoutRed.Induction.Limits
 
 /-!

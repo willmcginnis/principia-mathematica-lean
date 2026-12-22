@@ -10,16 +10,17 @@ import PM.Complete
   Here `anc j R x y` is xR∗ₘy with m = j + 1 for individuals x, y: its variable is of the type `fn1 a j`, whose order is
   j above the lowest. It is written out as in ✱90·111, with functions for classes and the field written out too, so that
   ✱20·01 and ✱21·01, which speak of predicative functions, do not enter. R is a predicative function of two arguments,
-  as in ✱21.
+  as in ✱21. For relations of individuals x and y are individuals; the theorems of this file hold at every type.
 
-  Proved here in every system with comprehension for formulas written out (`Orders`), at every type:
+  Proved here in every system with comprehension for formulas written out (`Orders1`), at every type:
   - a class of higher order reaches no more: xR∗ₘy . ⊃ . xR∗ₖy for k ≤ m (`anc_mono`; the remark under ✱89·01);
   - induction for the properties of the same order (`anc_same`), one step more (`anc_step`) and transitivity (`anc_trans`),
     these three with no rule beyond ✱1 to ✱11.
   With ✱12·1 besides, every order reaches the same (`anc_order_red`), induction holds for every property (`anc_any_red`,
   ✱90·112), and ✱89·29 and ✱89·33 hold for all orders whatever (`p89_29_red`, `p89_33_red`).
 
-  Comprehension is ours and is not a proposition of PM (PM/WithoutRed/Induction/Formulas.lean).
+  Comprehension is ours and is not a proposition of PM (PM/WithoutRed/Induction/Formulas.lean). It is needed here only for functions of
+  one argument (`Orders1`), so all this holds also in the system of PM/WithoutRed/Induction/Page55.lean.
 -/
 namespace PM
 namespace WithoutRed
@@ -57,7 +58,9 @@ abbrev p89_33' (j m : Nat) : QF V := .all (τ := Ty.pred2 .ind .ind) fun R => fi
 abbrev Down (j : Nat) (R : V (Ty.pred2 a a)) (ψ : V a → QF V) (y x : V a) : QF V :=
   imp (QF.and (anc j R y x) (QF.and (ψ x) (.all fun z => .all fun w => imp (QF.and (ψ w) (.app2 R z w)) (ψ z)))) (ψ y)
 /-- ✱89·34 `⊢ : yR∗ₖx . x ∈ λ . R“λ ⊂ λ . ⊃ . y ∈ λ`, with λ of order i + 1, k = j + 1 for PM's 5, and all the variables
-    bound. "Here λ is supposed to be of any order, however high" (p. 658). -/
+    bound. "Here λ is supposed to be of any order, however high" (p. 658). Linsky (2011, p. 146, n. 7) takes the printed yR∗₅x for a
+    slip for xR∗₅y. As it stands beside R“λ ⊂ λ, and not R̆“λ ⊂ λ, it is right: a class closed under the converse of R is carried from x
+    down to y. -/
 abbrev p89_34 (j i : Nat) : QF V :=
   .all (τ := Ty.pred2 .ind .ind) fun R => .all (τ := .fn1 .ind i) fun μ => .all fun y => .all fun x => Down j R (fun z => .app1 μ z) y x
 end defs
@@ -119,14 +122,14 @@ theorem down_rep {j i : Nat} (R : V (Ty.pred2 .ind .ind)) (y x : V .ind) (ψ : V
     (fstE (qsyl (down_congr j R (fun z => q10_1 (fun z => iff (ψ z) (.app1 f z)) z) y x) (QL.t3_27 _ _)))
     (sndE (qsyl (q10_1 _ R) (qsyl (q10_1 _ f) (qsyl (q10_1 _ y) (q10_1 _ x))))))) (qiffMp (q10_23 _ _)))
 /-- "Every class of a lower order is equal to some class of any given higher order" (p. 650). -/
-theorem repAt_raise (hS : Orders S) {i j : Nat} (h : i ≤ j) (f : V (.fn1 a i)) : RepAt S j fun x => .app1 f x :=
+theorem repAt_raise (hS : Orders1 S) {i j : Nat} (h : i ≤ j) (f : V (.fn1 a i)) : RepAt S j fun x => .app1 f x :=
   .compr1 hS.compr _ (hS.one _ (.app1 (.con f) (.plc .z) (Nat.add_le_add_left h _)))
-theorem repAt_mono (hS : Orders S) {i j : Nat} (h : i ≤ j) {ψ : V a → QF V} (hr : RepAt S i ψ) : RepAt S j ψ :=
+theorem repAt_mono (hS : Orders1 S) {i j : Nat} (h : i ≤ j) {ψ : V a → QF V} (hr : RepAt S i ψ) : RepAt S j ψ :=
   QThm.mp hr (QThm.mp (q10_11 fun f => mpE (exE (fun g => fiff (fun x => .app1 f x) fun x => .app1 g x) fun g =>
       curryE (qsyl (q10_301 ψ (fun x => .app1 f x) fun x => .app1 g x) (q10_24 (fun g => fiff ψ fun x => .app1 g x) g)))
     (underE _ (repAt_raise hS h f))) (qiffMp (q10_23 _ _)))
 /-- `xR∗ₘy . ⊃ . xR∗ₖy` for k ≤ m: classes of a higher order reach no more (the remark under ✱89·01, "R∗ₘ ⪽ R∗ₙ if m > n"). -/
-theorem anc_mono (hS : Orders S) {i j : Nat} (h : i ≤ j) (R : V (Ty.pred2 a a)) (x y : V a) : QThm S (imp (anc j R x y) (anc i R x y)) :=
+theorem anc_mono (hS : Orders1 S) {i j : Nat} (h : i ≤ j) (R : V (Ty.pred2 a a)) (x y : V a) : QThm S (imp (anc j R x y) (anc i R x y)) :=
   qcomp (QL.t3_26 _ _) (q10_11_21 fun μ => anc_rep j R x y _ (repAt_raise hS h μ))
 
 /-- A class is closed under R if and only if its complement is closed under the converse; one half, and what follows for
@@ -135,7 +138,8 @@ theorem down_here (j : Nat) (R : V (Ty.pred2 a a)) (μ : V a → QF V) (y x : V 
     QThm S (imp (Down j R (fun z => .neg (μ z)) y x) (imp (anc j R y x) (Here R μ y x))) :=
   have h1 : QThm S (imp (Closed R μ) (.all fun z => .all fun w => imp (QF.and (.neg (μ w)) (.app2 R z w)) (.neg (μ z)))) :=
     q10_11_27 fun z => q10_11_27 fun w =>
-      liftThm (complete (F.imp (F.imp (F.and (.var "p") (.var "q")) (.var "r")) (F.imp (F.and (.neg (.var "r")) (.var "q")) (.neg (.var "p")))) rfl)
+      liftThm (complete (F.imp (F.imp (F.and (.var "p") (.var "q")) (.var "r")) (F.imp (F.and (.neg (.var "r")) (.var "q"))
+          (.neg (.var "p")))) rfl)
         (subst4 (μ z) (.app2 R z w) (μ w) (μ w))
   have h2 := QThm.mp h1 (QL.t3_45 (Closed R μ) (.all fun z => .all fun w => imp (QF.and (.neg (μ w)) (.app2 R z w)) (.neg (μ z))) (μ y))
   qsyl (liftThm (complete (F.imp (F.imp (F.and (.var "p") (F.and (.neg (.var "q")) (.var "r"))) (.neg (.var "s")))
@@ -145,45 +149,48 @@ theorem down_here (j : Nat) (R : V (Ty.pred2 a a)) (μ : V a → QF V) (y x : V 
 
 theorem p89_34_of (j i : Nat) (hr : ∀ μ : V (.fn1 .ind i), RepAt S j fun z => .neg (.app1 μ z)) : QThm S (p89_34 j i) :=
   q10_11 fun R => q10_11 fun μ => q10_11 fun y => q10_11 fun x =>
-    have h1 : QThm S (imp (.all fun z => .all fun w => imp (QF.and (.app1 μ w) (.app2 R z w)) (.app1 μ z)) (Closed R fun z => .neg (.app1 μ z))) :=
+    have h1 : QThm S (imp (.all fun z => .all fun w => imp (QF.and (.app1 μ w) (.app2 R z w)) (.app1 μ z))
+        (Closed R fun z => .neg (.app1 μ z))) :=
       q10_11_27 fun z => q10_11_27 fun w =>
-        liftThm (complete (F.imp (F.imp (F.and (.var "p") (.var "q")) (.var "r")) (F.imp (F.and (.neg (.var "r")) (.var "q")) (.neg (.var "p")))) rfl)
+        liftThm (complete (F.imp (F.imp (F.and (.var "p") (.var "q")) (.var "r")) (F.imp (F.and (.neg (.var "r")) (.var "q"))
+            (.neg (.var "p")))) rfl)
           (subst4 (.app1 μ w) (.app2 R z w) (.app1 μ z) (.app1 μ z))
     have h2 := qsyl (anc_rep j R y x (fun z => .neg (.app1 μ z)) (hr μ))
-      (liftThm (complete (F.imp (F.imp (F.and (.var "p") (.neg (.var "q"))) (.neg (.var "r"))) (F.imp (.var "p") (F.imp (.var "r") (.var "q")))) rfl)
+      (liftThm (complete (F.imp (F.imp (F.and (.var "p") (.neg (.var "q"))) (.neg (.var "r"))) (F.imp (.var "p") (F.imp (.var "r")
+          (.var "q")))) rfl)
         (subst4 (Closed R fun z => .neg (.app1 μ z)) (.app1 μ y) (.app1 μ x) (.app1 μ x)))
     mpE (mpE (fstE h2) (sndE (sndE h1))) (sndE (QL.t3_26 _ _))
 /-- ✱89·34 holds without the axiom for λ of order k at most. -/
-theorem p89_34_low (hS : Orders S) {i j : Nat} (h : i ≤ j) : QThm S (p89_34 j i) :=
+theorem p89_34_low (hS : Orders1 S) {i j : Nat} (h : i ≤ j) : QThm S (p89_34 j i) :=
   p89_34_of j i fun μ => .compr1 hS.compr _ (hS.one _ (.neg (.app1 (.con μ) (.plc .z) (Nat.add_le_add_left h _))))
 
 /-! ## With the axiom of reducibility -/
 section red
 variable [Reducibility S]
 /-- With ✱12·1 every property has the values of some function of each order. -/
-theorem repAt_red (hS : Orders S) (j : Nat) (ψ : V a → QF V) : RepAt S j ψ := repAt_mono hS (Nat.zero_le j) (q12_1 ψ)
+theorem repAt_red (hS : Orders1 S) (j : Nat) (ψ : V a → QF V) : RepAt S j ψ := repAt_mono hS (Nat.zero_le j) (q12_1 ψ)
 /-- With ✱12·1, induction by R∗ₖ holds for every property, whatever k is: `xR∗ₖy : φz . zRw . ⊃_{z,w} . φw : φx : ⊃ . φy`
     (✱90·112). -/
-theorem anc_any_red (hS : Orders S) (j : Nat) (R : V (Ty.pred2 a a)) (x y : V a) (φ : V a → QF V) :
+theorem anc_any_red (hS : Orders1 S) (j : Nat) (R : V (Ty.pred2 a a)) (x y : V a) (φ : V a → QF V) :
     QThm S (imp (anc j R x y) (Here R φ x y)) := anc_rep j R x y φ (repAt_red hS j φ)
 /-- With ✱12·1, all orders reach the same: `xR∗ₖy . ≡ . xR∗ₘy`. -/
-theorem anc_order_red (hS : Orders S) (i j : Nat) (R : V (Ty.pred2 a a)) (x y : V a) : QThm S (iff (anc i R x y) (anc j R x y)) :=
+theorem anc_order_red (hS : Orders1 S) (i j : Nat) (R : V (Ty.pred2 a a)) (x y : V a) : QThm S (iff (anc i R x y) (anc j R x y)) :=
   have h (i j : Nat) : QThm S (imp (anc i R x y) (anc j R x y)) :=
     qcomp (QL.t3_26 _ _) (q10_11_21 fun μ => anc_any_red hS i R x y fun z => .app1 μ z)
   qiffI (h i j) (h j i)
 /-- With the axiom, ✱89·29 and ✱89·33 are theorems, for 3, 5 and any other order. -/
-theorem p89_33_red (hS : Orders S) (j m : Nat) : QThm S (p89_33 j m) :=
+theorem p89_33_red (hS : Orders1 S) (j m : Nat) : QThm S (p89_33 j m) :=
   q10_11 fun R => QThm.mp (q11_11 fun x y => anc_order_red hS (j + m) j R x y) (qiffMp (q21_15 (anc (j + m) R) (anc j R)))
-theorem p89_29_red (hS : Orders S) (j m : Nat) : QThm S (p89_29 j m) :=
+theorem p89_29_red (hS : Orders1 S) (j m : Nat) : QThm S (p89_29 j m) :=
   q10_11 fun R => underE _ (QThm.mp (p89_33_red hS j m) (q10_1 (fun R => relEq (anc (j + m) R) (anc j R)) R))
 /-- So is ✱89·34, for λ of any order. -/
-theorem p89_34_red (hS : Orders S) (j i : Nat) : QThm S (p89_34 j i) := p89_34_of j i fun _ => repAt_red hS j _
+theorem p89_34_red (hS : Orders1 S) (j i : Nat) : QThm S (p89_34 j i) := p89_34_of j i fun _ => repAt_red hS j _
 end red
 
 /-! ## Equal relations have the same terms -/
 /-- `x̂ŷψ(x, y) = x̂ŷχ(x, y) . ⊃ : ψ(x, y) . ≡_{x,y} . χ(x, y)`, one half of ✱21·15, with comprehension and without ✱12·11: two
     predicative functions that are identical have the same terms. -/
-theorem relEq_same (hS : Orders S) (ψ χ : V a → V b → QF V) : QThm S (imp (relEq ψ χ) (fiff2 ψ χ)) :=
+theorem relEq_same (hS : Orders1 S) (ψ χ : V a → V b → QF V) : QThm S (imp (relEq ψ χ) (fiff2 ψ χ)) :=
   QThm.mp (q10_11 fun φ => QThm.mp (exE (fun θ : V (Ty.pred2 a b) => QF.and (fiff2 (fun x y => .app2 θ x y) χ) (ident φ θ)) fun θ => curryE
     (q10_11_21 fun x => q10_11_21 fun y =>
       have r (p : QF V → QF V) (hp : Rep1 S fun f : V (Ty.pred2 a b) => p (.app2 f x y)) :
@@ -194,7 +201,8 @@ theorem relEq_same (hS : Orders S) (ψ χ : V a → V b → QF V) : QThm S (imp 
         qcomp (r id (.compr1 hS.compr _ (hS.one _ hW))) (qsyl (r .neg (.compr1 hS.compr _ (hS.one _ hW.neg))) (QL.t2_17 _ _))
       have h2 : QThm S (imp (fiff2 (fun x y => .app2 φ x y) ψ) (iff (ψ x y) (.app2 φ x y))) :=
         qsyl (q11_1 (fun x y => iff (.app2 φ x y) (ψ x y)) x y) (qiffMp (QL.t4_21 _ _))
-      have h3 : QThm S (imp (fiff2 (fun x y => .app2 θ x y) χ) (iff (.app2 θ x y) (χ x y))) := q11_1 (fun x y => iff (.app2 θ x y) (χ x y)) x y
+      have h3 : QThm S (imp (fiff2 (fun x y => .app2 θ x y) χ) (iff (.app2 θ x y) (χ x y))) :=
+        q11_1 (fun x y => iff (.app2 θ x y) (χ x y)) x y
       qsyl (qcomp (qsyl (qcomp (fstE h2) (sndE (sndE h1))) (QL.t4_22 _ _ _)) (sndE (fstE h3))) (QL.t4_22 _ _ _))) (QL.t3_31 _ _ _))
     (qiffMp (q10_23 _ _))
 end WithoutRed
