@@ -22,6 +22,7 @@ namespace WithoutRed
 open QF
 
 /-! ## Finite sets of values -/
+set_option genInjectivity false in
 /-- Shapes of finite sets that are not empty. -/
 inductive Shp where
   | one | bool

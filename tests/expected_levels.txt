@@ -111,6 +111,9 @@ proofClosure PM.F9.PF.noConfusion
 proofClosure PM.QF.below
 proofClosure PM.Ty.below
 proofClosure PM.Vbad
+proofClosure PM.WithoutRed.Env
+proofClosure PM.WithoutRed.Env._f
+proofClosure PM.WithoutRed.Plc.below
 proofClosure Prod.mk.noConfusion
 proofClosure Prod.noConfusion
 proofClosure instDecidableEqProd._proof_2

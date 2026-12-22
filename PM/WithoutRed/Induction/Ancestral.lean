@@ -31,7 +31,7 @@ variable {V : Ty → Type} {a : Ty}
 abbrev Closed (R : V (Ty.pred2 a a)) (ψ : V a → QF V) : QF V := .all fun z => .all fun w => imp (QF.and (ψ z) (.app2 R z w)) (ψ w)
 /-- Induction from x to y for the property ψ: if ψ is closed under R and holds of x, it holds of y. -/
 abbrev Here (R : V (Ty.pred2 a a)) (ψ : V a → QF V) (x y : V a) : QF V := imp (QF.and (Closed R ψ) (ψ x)) (ψ y)
-/-- `x ∈ C‘R`, written out: `(∃u) : xRu . ∨ . uRx`. -/
+/-- `x ∈ C‘R`, written out: `(∃u) : xRu . ∨ . uRx` (✱33·132). -/
 abbrev fld (R : V (Ty.pred2 a a)) (x : V a) : QF V := ex fun u => .or (.app2 R x u) (.app2 R u x)
 /-- xR∗ₘy with classes of order m = j + 1 (✱89·01 as ✱90·111 writes it out):
     `x ∈ C‘R : . z ∈ μ . zRw . ⊃_{z,w} . w ∈ μ : x ∈ μ : ⊃_μ . y ∈ μ`, μ of the type `fn1 a j`. -/
@@ -40,7 +40,7 @@ abbrev anc (j : Nat) (R : V (Ty.pred2 a a)) (x y : V a) : QF V :=
 /-- R ∈ 1 → Cls: `xRz . yRz . ⊃_{x,y,z} . x = y` (✱71·17). -/
 abbrev oneMany (R : V (Ty.pred2 a a)) : QF V :=
   .all fun x => .all fun y => .all fun z => imp (QF.and (.app2 R x z) (.app2 R y z)) (ident x y)
-/-- R ∈ Cls → 1: `xRy . xRz . ⊃_{x,y,z} . y = z`. -/
+/-- R ∈ Cls → 1: `xRy . xRz . ⊃_{x,y,z} . y = z` (✱71·171). -/
 abbrev manyOne (R : V (Ty.pred2 a a)) : QF V :=
   .all fun x => .all fun y => .all fun z => imp (QF.and (.app2 R x y) (.app2 R x z)) (ident y z)
 /-- ✱89·29 `⊢ : R ∈ (1 → Cls) ∪ (Cls → 1) . ⊃ . R∗₍ₖ₊ₘ₎ = R∗ₖ`, with k = j + 1 for PM's 3; R is bound, and the equation is

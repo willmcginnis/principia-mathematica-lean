@@ -29,6 +29,7 @@ open QF
 def Env (V : Ty → Type) : List Ty → Type
   | [] => Unit
   | τ :: Γ => V τ × Env V Γ
+set_option genInjectivity false in
 /-- A place for a variable of type τ in the list. -/
 inductive Plc : List Ty → Ty → Type where
   | z {τ : Ty} {Γ : List Ty} : Plc (τ :: Γ) τ
@@ -36,6 +37,7 @@ inductive Plc : List Ty → Ty → Type where
 def Plc.get {V : Ty → Type} : {Γ : List Ty} → {τ : Ty} → Plc Γ τ → Env V Γ → V τ
   | _, _, .z, v => v.1
   | _, _, .s i, v => Plc.get i v.2
+set_option genInjectivity false in
 /-- What may stand as an argument or be applied: a place, or a given variable. -/
 inductive Arg (V : Ty → Type) (Γ : List Ty) (τ : Ty) : Type where
   | plc : Plc Γ τ → Arg V Γ τ

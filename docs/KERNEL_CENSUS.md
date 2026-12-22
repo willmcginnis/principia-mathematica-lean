@@ -117,8 +117,8 @@ compiler's `_unsafe_rec` copies). Each module is in exactly one group. The lists
   Rules/Reducibility, Rules/Comprehension, Found9/Syntax, Found9/System). These files also hold soundness
   theorems, which is why they are neither (a) nor (b).
 - **(b) The metatheorems and models:** Complete, Star2, Systems, Orders, Trap, Exotic, IdentLowest,
-  WithoutRed/Basic, Written, Constant, Struct, Periodic, Entries, Steps, Selected and NoComprehension, Pred/*,
-  StylesEquiv, StylesDiffer, Models/*, Found9/ToStar10, FromStar10, Equiv, Herbrand, Expr, Completeness, RepPrenex,
+  WithoutRed/Basic, Written, Constant, Struct, Periodic, Entries, Steps, Selected and NoComprehension,
+  WithoutRed/Induction/*, Pred/*, StylesEquiv, StylesDiffer, Models/*, Found9/ToStar10, FromStar10, Equiv, Herbrand, Expr, Completeness, RepPrenex,
   RepOneVar, Found9/Orders, RepAll, NoDummy, Reducibility/*, and Checks/PinnedStatements.lean.
 - **(m) Meta code and notation:** WithoutRed/Spare.lean, WithoutRed/Tableau.lean, Found9/SearchTactic.lean, Found9/DrinkerTactic.lean and
   Checks/Canon.lean, and, in any module, a declaration whose type names a constant of the `Lean` namespace: syntax,

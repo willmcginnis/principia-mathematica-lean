@@ -39,6 +39,8 @@ def metatheoryModules : List Name := [`PM.Complete, `PM.Star2, `PM.Systems, `PM.
   `PM.WithoutRed.Basic, `PM.WithoutRed.Written, `PM.WithoutRed.Constant, `PM.WithoutRed.Struct,
   `PM.WithoutRed.Periodic, `PM.WithoutRed.Entries, `PM.WithoutRed.Steps, `PM.WithoutRed.Selected,
   `PM.WithoutRed.NoComprehension,
+  `PM.WithoutRed.Induction.Forcing, `PM.WithoutRed.Induction.Formulas, `PM.WithoutRed.Induction.Chains,
+  `PM.WithoutRed.Induction.Ancestral, `PM.WithoutRed.Induction.Refuted, `PM.WithoutRed.Induction.Limits,
   `PM.StylesDiffer, `PM.Models.Tables, `PM.Reducibility.Extension,
   `PM.Reducibility.Combination, `PM.Reducibility.NthOrder, `PM.Reducibility.Classes,
   `PM.Found9.ToStar10, `PM.Found9.FromStar10, `PM.Found9.Equiv, `PM.Found9.Herbrand,

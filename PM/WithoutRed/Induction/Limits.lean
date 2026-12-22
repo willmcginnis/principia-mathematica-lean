@@ -21,7 +21,7 @@ open QF
 
 section
 variable {V : Ty → Type}
-/-- `ι‘y`, the class whose only member is y: ẑ(z = y) (✱51). -/
+/-- `ι‘y`, the class whose only member is y: ẑ(z = y) (✱51·11). -/
 abbrev unitCls (y : V .ind) : V .ind → QF V := fun z => ident z y
 /-- Line (3) of ✱89·16, `∃! α − β . α ⊂ β ∪ ι‘y . ⊃ . α = β ∪ ι‘y`, for classes of any orders, given by functions of these
     orders. -/
