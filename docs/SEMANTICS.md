@@ -82,6 +82,13 @@ What the soundness and consistency theorems show, and what they do not. These li
   family, by an exotic term (below) (`red1_of_comb_dec`), and with decidable equality at every type `CombAx`
   and the two usual axioms give the same theorems (`comb_iff_red_dec`): a fact about this encoding, not about
   PM.
+- Four structures (`constS`, `ownS`, `Periodic.struct` and `Entries.struct` in `PM/WithoutRed/`; [REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md)) are for systems without ✱12·1 and
+  ✱12·11 whose comprehension is given by clauses on how x may stand in a formula, not by one of the four styles. `constS`
+  and `ownS` are finite, with two truth values; `Periodic.struct` and `Entries.struct` are infinite, with the truth
+  values of the Cohen model. In `constS` and `ownS` the clauses on functions of individuals keep a formula from telling the two
+  individuals apart by a comparison of variables, and in `Periodic.struct` they keep what is granted periodic; in
+  `Entries.struct` functions of individuals are not restricted. So `constS`, with two truth values, validates such comprehension and not ✱12·1, which in the
+  four styles no structure with two truth values does at its own variables (`qsound_of_predicativeSound`).
 - The collapse model and `twoModel` are extensional, so they validate sentences that are true only
   extensionally. This does not affect soundness, but such a counter-model can never refute a sentence that is
   false only intensionally. `tagModel` is not extensional: two functions with the same truth table and
@@ -146,6 +153,10 @@ What the soundness and consistency theorems show, and what they do not. These li
   quantifiers over variables of any type, no such term is needed: in the two p. 55 styles, with comprehension and
   without ✱12·1, x = y gives ψx ≡ ψy for them at every variable family (`ident_iff_ofPred`, `PM/IdentLowest.lean`).
   What holds for a finite syntax, which has no exotic terms, is in [PM_RAMIFIED.md](PM_RAMIFIED.md).
+- Comprehension can also be given by clauses on how x may stand in a formula, in place of a style. With comprehension
+  for all matrices given so, and without ✱12·1, x = y gives ψx ≡ ψy at every type for every function ψ written out from
+  matrices in function variables of one or two arguments (`iff_written`, `PM/WithoutRed/Written.lean`;
+  [REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md)).
 - But there is no adequacy theorem: no translation shows that `QF`/`QThm` correspond exactly to PM's finite
   formulas and derivations. The theorems are stated for arbitrary φ, so they also hold for these terms.
 

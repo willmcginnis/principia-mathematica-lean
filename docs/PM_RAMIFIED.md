@@ -35,8 +35,9 @@ functions" (p. 177). What the two files show about this:
   rules, with comprehension in either of the two p. 55 styles and an individual given, ✱12·11 for functions of
   individuals gives ✱12·1 for them ([below](#what-1211-gives)).
 - **How far that goes.** In the second file the result on ✱13·101 is about the letter. No formula A built as above
-  tells x from y when x = y, so this is no example of what p. 177 describes, and it is not shown that PM's system
-  has one.
+  tells x from y when x = y, so this is no example of what p. 177 describes. Whether PM's (φ) . F!(φ!ẑ, x) can be one
+  turns on what F! stands for: not if it is a matrix, as is proved in Lean
+  ([REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md), which asks of each proposition of ✱12–✱25 whether it needs the axiom).
 
 Both files are fragments, at fixed types. Neither has a hierarchy of orders, a type beyond those in the table
 below, anything of ✱13 after ✱13·101 but the few theorems listed, or anything of ✱9's own method. That a formula
@@ -149,12 +150,15 @@ the principles Landini states for "a fully predicative type theory" (p. 285).
 **Which reading of orders.** A real (free) function variable counts at its own order, as in the words of p. 55
 (`PM/Pred/RealOwnOrder.lean`). That gives p. 55's simplest case, φ!x, and its like for two individuals. The general
 case, f!(φ!ẑ, x) with a value given to φ, is not covered: this file has no variable for such an f, and in Lean a
-variable f is itself of order 2, so that, given an individual, comprehension does not admit f!(φ!ẑ, x) at the type
-of a predicative function of x. In the reading of p. 54, where it counts as an argument
+variable f is itself of order 2, so that, given an individual, comprehension in the styles of
+[TYPES_DESIGN.md](TYPES_DESIGN.md) does not admit f!(φ!ẑ, x) at the type of a predicative function of x. (Comprehension for
+all matrices does: [REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md).) In the reading of p. 54, where it counts as an argument
 (`PM/Pred/RealAsArgument.lean`), f!x with f real is not of the lowest order, `lo-app1` and `lo-app2` go, and nothing
 is claimed here. `lo-all` belongs to the lowest order of p. 56, and to p. 54's "first-order functions", which
 "involve no variables except individuals". The reading of a predicative function as a *matrix*, a formula containing
-no bound variable (p. 172), leaves it out. Of the theorems below only `c13.101-all` uses it.
+no bound variable (p. 172), leaves it out: on that reading `cmp-1` at a formula made by `lo-all` would give a function
+that is not predicative a predicative equivalent, which is a case of ✱12·1. Of the theorems below only `c13.101-all`
+uses `lo-all`.
 
 <details>
 <summary>Assumptions that no proof uses</summary>
@@ -263,18 +267,24 @@ the two individuals apart. By the section above it is not a function that the se
 functions of individuals with the quantifiers named there. So this is no example of two terms alike in all
 predicative functions and unlike in a non-predicative one. PM's own second-order functions of x are of the form
 (φ) . f!(φ!ẑ, x) or (∃φ) . f!(φ!ẑ, x), f a predicative function of the second order (pp. 55–56). The files have no
-variable such as this f, so they do not decide whether one of these can tell x from y when x = y. Two passages would
-decide it, and neither is assumed here for a variable f. If f!(φ!ẑ, x) is a truth-function of values of φ, as the
-1925 Introduction has it, they are among the formulas just named, and cannot. And p. 55 says that f!(φ!ẑ, x), with a
-value given to φ, is a predicative function of x if f contains no first-order function as apparent variable. Where
-that is granted for f!(φ!ẑ, x) and for its negation, they cannot either, by the condition that follows.
+variable such as this f, so they do not decide whether one of these can tell x from y when x = y. If f!(φ!ẑ, x) is a
+truth-function of values of φ, as the 1925 Introduction has it, they are among the formulas just named, and cannot.
 
-In Lean the question can be put as a condition on f!(φ!ẑ, x) as a function of x, φ fixed. If it is a theorem for
-every φ that some predicative function of x is equivalent to it, and a theorem that some one is equivalent to its
-negation, then x = y gives (φ) . f!(φ!ẑ, x) . ≡ . (φ) . f!(φ!ẑ, y) (`ident_iff_of_reps` and `impIff_all`,
-PM/IdentLowest.lean), and by `impIff_neg` the same for (∃φ). For a variable f, no theorem here gives this condition
-from comprehension alone. With comprehension, PM's alternative axiom
-([below](#13101-and-121-under-pms-alternative-axiom)) and decidable equality on the individual variables,
+In Lean, which has such variables, it turns on whether f!(φ!ẑ, x), with a value given to φ, is granted as a
+predicative function of x ([REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md)). P. 55 says that it is one if f contains no
+first-order function as apparent variable, so in particular if f! stands for a matrix. If comprehension is granted for
+all matrices on that understanding, x = y gives (φ) . f!(φ!ẑ, x) . ⊃ . (φ) . f!(φ!ẑ, y), and the same for (∃φ)
+(`written_13_101_all`, `written_13_101_ex`, PM/WithoutRed/Selected.lean), so they cannot tell x from y. If
+comprehension grants, at individuals, only formulas in which x stands in predicative functions of individuals (`OwnOrder`,
+PM/WithoutRed/Constant.lean), and so not f!(φ!ẑ, x), the implication is not a theorem for a variable f
+(`not_13_101_own_all`).
+
+What the first of these uses of f!(φ!ẑ, x) is a condition on it as a function of x, φ fixed: for every φ, some
+predicative function of x is equivalent to it, and some one to its negation. Then x = y gives
+(φ) . f!(φ!ẑ, x) . ≡ . (φ) . f!(φ!ẑ, y) (`ident_iff_of_reps` and `impIff_all`, PM/IdentLowest.lean), and by `impIff_neg`
+the same for (∃φ). For a variable f, comprehension for all matrices gives the condition (`rep1_matrix`,
+PM/WithoutRed/Written.lean). With comprehension in the styles of [TYPES_DESIGN.md](TYPES_DESIGN.md), PM's alternative
+axiom ([below](#13101-and-121-under-pms-alternative-axiom)) and decidable equality on the individual variables,
 `red1_of_comb_dec` gives both halves, by an exotic term. Under the alternative axiom the first half is enough for
 ✱12·1 at (φ) . f!(φ!ẑ, x) (`comb_lower_all`; [PM_CLAIMS.md](PM_CLAIMS.md#details-on-b12-b13-and-b14), B13).
 
