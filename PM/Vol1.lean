@@ -67,6 +67,9 @@ import PM.Reducibility.Combination
 import PM.Reducibility.NthOrder
 import PM.Reducibility.Classes
 import PM.Models.Tables
+-- which propositions need ✱12·1, ✱12·11 (docs/REDUCIBILITY_MAP.md)
+import PM.WithoutRed.Selected
+import PM.WithoutRed.NoComprehension
 
 /-!
   Entry file for Volume I of Principia Mathematica (1910): ✱1–✱97, as far as built (✱1–✱5, ✱9–✱14,
