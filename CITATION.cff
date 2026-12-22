@@ -20,14 +20,16 @@ abstract: >-
   none. It covers propositional logic,
   apparent variables, ramified types with the axiom of reducibility,
   identity, descriptions, most of the general theory of classes and
-  relations, and the logic of relations of ✱30–✱38 (part of Volume I).
+  relations, the logic of relations, and products and sums of classes:
+  Part I of Volume I, ✱1–✱43, but for the exceptions listed in
+  docs/PROGRESS.md.
 authors:
   - family-names: McGinnis
     given-names: Will
 repository-code: "https://github.com/willmcginnis/principia-mathematica-lean"
 license: "MIT OR Apache-2.0"
-version: "8.1.0"
-date-released: "2026-12-22"
+version: "8.2.0"
+date-released: "2026-12-23"
 # version and date-released name the newest versioned release of CHANGELOG.md, the version of the record
 # (tests/test_record_version.py checks it); the export names are versioned apart (docs/VERSIONING.md).
 keywords:
