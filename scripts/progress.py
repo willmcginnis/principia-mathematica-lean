@@ -98,7 +98,8 @@ SUBJECT = {2: "immediate consequences of the primitive propositions", 3: "the lo
            35: "relations with limited domains and converse domains", 36: "relations with limited fields",
            37: "plural descriptive functions",
            38: "relations and classes derived from a double descriptive function",
-           40: "products and sums of classes of classes"}
+           40: "products and sums of classes of classes",
+           41: "the product and sum of a class of relations"}
 
 # Chapters that the tables count by ✱10's method but that are also formalized by their own method, which the
 # tables do not count: the directory, the ledger and the page that reports the results by that method. Shown
@@ -587,7 +588,8 @@ PARTS = [("Propositional logic", (1, 2, 3, 4, 5), "range"),
          ("Relations with limited domains, converse domains and fields", (35, 36), "chapters"),
          ("Plural descriptive functions", (37,), "chapters"),
          ("Relations and classes derived from a double descriptive function", (38,), "chapters"),
-         ("Products and sums of classes of classes", (40,), "chapters")]
+         ("Products and sums of classes of classes", (40,), "chapters"),
+         ("Products and sums of classes of relations", (41,), "chapters")]
 WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
 
 
