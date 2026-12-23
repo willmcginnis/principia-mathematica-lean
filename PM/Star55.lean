@@ -2180,8 +2180,8 @@ theorem qsym13_21Half [Reducibility S] {ψ : Sym V k → Sym V l → QF V} {ξ :
         (QL.t2_27 _ _)))
     (qsyl (QL.t2_08 _) (QThm.mp (q10_11 fun φ => QThm.mp (q10_11 fun θ => QThm.mp (e φ θ) (QL.t2_04 _ _ _))
       (qiffMp (q10_21 _ _))) (qiffMp (q10_21 _ _))))
-/-- ✱55·41 where x, y, z and w are themselves φ!'s: that half is enough. At every letter that a φ! gives it is not
-    (`not_qthm_star55_41_with_half`). -/
+/-- ✱55·41 where x, y, z and w are themselves φ!'s: that half is enough. That a φ! gives each of them is not
+    enough for this (`not_qthm_star55_41_with_half`). -/
 theorem check_star55_41_half [Reducibility S] (R : Sym V (.rel k l)) {ξ ζ : V k.ty} {η ω : V l.ty}
     {ψ : Sym V k → Sym V l → QF V} (h1 : PairHalf S ψ (Arg.app k ξ) (Arg.app l η))
     (h2 : PairHalf S ψ (Arg.app k ζ) (Arg.app l ω)) :

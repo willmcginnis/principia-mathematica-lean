@@ -633,7 +633,7 @@ PM/KindPairs.lean. Larger departures, the smaller ones being in the ledger rows 
 - ✱55·572: ✱34·21 is needed, which PM does not cite.
 - ✱55·582, ✱55·583: PM has ✱55·58 with ✱55·581. ✱55·58 would then have the description S̆'y in the place of y. Here the lines of
   ✱55·572 and ✱55·573 are taken for the relation, with ✱53·31.
-- ✱55·62, ✱55·621: line (1) needs ✱23·34 beside ✱55·13, which PM does not cite. The two are ✱55·4.
+- ✱55·62, ✱55·621: line (1) needs, beside ✱55·13, ✱23·34, which PM does not cite. The two together are ✱55·4.
 - ✱55·63, ✱55·631: ✱10·23 is used twice where PM has ✱11·35.
 - ✱55·632: ✱3·43 is used where PM has ✱4·7.
 
