@@ -6,6 +6,10 @@ time-limited remotes and on the export path). `--quick` is a step of `tests/run_
 export must pass before upload; `--full` is part of `scripts/release_check.sh` ([Where it
 runs](#where-it-runs)).
 
+**The result.** A *mutant* is a statement with one change. Of 22,915 mutants of 1,980 statements, all that the check takes
+from ✱1–✱5 and ✱9–✱56, no proof accepts one, and none is left undecided ([Results](#results)). **What this does not show:**
+from ✱9 on, nothing here compares a statement with PM's text ([below](#what-this-says-about-the-tie-to-pms-text)).
+
 Lean's kernel checks every proof, so mutating a proof teaches nothing. What a kernel check does not show is
 that the statement says what it should. A statement can be weaker than intended (a premise it does not
 need, or one its proof never uses) or wrong in a way a proof can still reach. This trial asks two
@@ -357,7 +361,7 @@ So the run checks the normal forms for what the table needs:
 needs more than 200,000 steps, where a step is a call of `Kernel.whnf` on a term not met before in the
 statement. The other is a kernel error. No verdict therefore depends on the bound. The bound counts
 steps rather than seconds, so the fallbacks are the same from run to run. The largest normal form of
-the full run on `608ba9d` needs 968 steps (✱25·491), that of the run with ✱55 11,647 (✱42·22), and no
+the full run on `608ba9d` needs 968 steps (✱25·491), that of the run on `46ccd5b` 11,647 (✱42·22), and no
 comparison reaches the bound. A planted case checks that a
 bound of three steps stops a term needing more. `PM_MUTATION_NF_BUDGET` sets another bound.
 
@@ -475,8 +479,8 @@ Every run prints how many there are and lists them by statement with the reason.
 `scripts/mutation/expected.json` does not list under `undecided` makes the run fail, and so does, in `--full`,
 one listed there that is decided after all.
 
-**There are none**: 22,479 mutants and 1,933 controls of ✱1–✱5 and ✱9–✱55 are all decided, and the list is
-empty (MEASURED, the full run on the scripts of `9df6aab`, [Results](#results)).
+**There are none**: 22,915 mutants and 1,980 controls of ✱1–✱5 and ✱9–✱56 are all decided, and the list is
+empty (MEASURED, the full run on `46ccd5b`, [Results](#results)).
 
 What stops the kernel:
 
@@ -504,22 +508,27 @@ and do not use up the steps of the next one.
 
 ## Results
 
-The last full run is on the scripts of `9df6aab`, with ✱1–✱5 and ✱9–✱55. It exited 0, "statement mutation: no
-unexpected finding":
+The last full run is on the Lean code and scripts of `46ccd5b`, with ✱1–✱5 and ✱9–✱56. It exited 0, "statement mutation:
+no unexpected finding":
 
 | | Statements | Mutants | Rejected by the proof term | Accepted | Not decided |
 |---|---|---|---|---|---|
 | ✱1–✱5 | 198 | 4668 | 4668 | 0 | 0 |
 | ✱9–✱54 | 1656 | 16798 | 16798 | 0 | 0 |
 | ✱55 | 79 | 1013 | 1013 | 0 | 0 |
+| ✱56 | 47 | 436 | 436 | 0 | 0 |
 
-The first two rows have the counts of release 10.0.0's full run in every category. Part 1 finds none of 6104
-hypotheses unused in 5440 theorems. Of the hypotheses, 822 were replaced by `True` and recompiled (625 in tactic
-proofs, 197 sampled from term proofs), and none of the copies compiles; 152 cannot be edited in the source. Of
-the ✱1–✱5 scripts, all 193 controls compile, and none of 1155 tautological mutants and 439 others does. The run
-took 2560 s with 4 jobs, 921 s of it in the meta-program, on a machine doing other work; release 10.0.0's,
-without ✱55, had taken 5037 s with 8 jobs, 2380 s of it in the meta-program. The comparisons of the statements
-that both runs have took 1793 s then and 207 s now. The new run had a maximum resident set of 1.4 GiB.
+The first two rows have the counts of release 10.0.0's full run in every category. Part 1 finds none of 6258
+hypotheses unused in 5554 theorems. Of the hypotheses, 829 were replaced by `True` and recompiled (625 in tactic
+proofs, 204 sampled from term proofs), and none of the copies compiles; 151 cannot be edited in the source. Of
+the ✱1–✱5 scripts, all 193 controls compile, and none of 1155 tautological mutants and 439 others does. 58 numbered
+theorems with a suffix or in a namespace of their own are not taken. The run took 2312 s with 2 jobs, 824 s of it in the
+meta-program, on a machine doing other work, with a maximum resident set of 1.5 GiB.
+
+An earlier run, on the scripts of `9df6aab` and without ✱56, gave the same verdict on each of its 22,479 mutants. It took
+2560 s with 4 jobs, 921 s of it in the meta-program; release 10.0.0's, without ✱55, had taken 5037 s with 8 jobs, 2380 s
+of it in the meta-program. The comparisons of the statements that both have took 1793 s in the older and 207 s in the
+newer.
 
 The rest of this section describes earlier runs, which looked at the results in more detail.
 
@@ -585,10 +594,8 @@ term analysis of Part 1, on the whole of that release, finds none of 5,064 hypot
 ✱53 and ✱54 were run alone in the same way in release 10.0.0: 85 statements and 659 mutants, none accepted by the proof term.
 The term analysis of Part 1, on the whole of that release, finds none of 5,559 hypotheses unused in 5,102 theorems.
 
-✱55 came after that release, and its 79 statements are in the full run at the head of this section. A first run on them
-alone, comparing directly, did not finish on seven (✱55·232, ✱55·233, ✱55·43, ✱55·431, ✱55·44, ✱55·632 and ✱55·64).
-
-✱56 came after that release too. Its statements have not been run.
+✱55 and ✱56 came after that release, and their 126 statements are in the full run at the head of this section. A first run
+on ✱55 alone, comparing directly, did not finish on seven (✱55·232, ✱55·233, ✱55·43, ✱55·431, ✱55·44, ✱55·632 and ✱55·64).
 
 Mutants by operator, with the number that are tautologies:
 
@@ -676,7 +683,7 @@ No fidelity problem was found.
 
 ```
 python3 scripts/mutation/mutate.py --quick   # about 10 s idle, under a minute loaded; in tests/run_all.sh
-python3 scripts/mutation/mutate.py --full    # about 12 minutes with 8 jobs, see below (--jobs N); in scripts/release_check.sh
+python3 scripts/mutation/mutate.py --full    # about 39 minutes with 2 jobs, see Results (--jobs N); in scripts/release_check.sh
 python3 scripts/mutation/mutate.py --compare-methods [--modules M,…] [--only D,…] [--skip D,…]
 ```
 
@@ -716,7 +723,7 @@ normal forms' step counts (`normalStepsMax`) in the 13 statement records, and th
 the audit's node count (`auditNodes`, 0 under `direct`) in the timing record (10 s and 9 s; [measured
 code](#measured-code)).
 
-`--full` runs everything above. Its time with ✱55 is given under [Results](#results). With ✱1–✱25, comparing on
+`--full` runs everything above. Its time with ✱56 is given under [Results](#results). With ✱1–✱25, comparing on
 normal forms, it measured 703 s, 11 min 43 s,
 with `--jobs 8` (the default on an 8-core machine; [measured code](#measured-code)), on a machine doing
 nothing else. These are the figures of one run, not a bound:
@@ -796,8 +803,7 @@ What is wired now:
 - **`--full` is run by hand**, in `scripts/release_check.sh`, with the other long checks, which from release
   5.0.0 on must pass before a release is pushed ([VERIFICATION.md](VERIFICATION.md#the-long-checks)). That means all of Part 2 and the
   re-elaboration. The re-elaboration is the part that can tell a proof by PM's derivation from a proof by
-  decision. With ✱25 it measured 11 min 43 s with 8 jobs, comparing on normal forms (2 h 32 min the
-  earlier way; [measured code](#measured-code), above), and it runs on our own machines only.
+  decision. It runs on our own machines only ([its time](#results)).
 - **Hypothesis recompilation stays part of `--full`** (the maintainer's ruling 68). The
   recommendation called it optional: it found nothing beyond the term analysis. It took 313 s in the run on
   `608ba9d`, with ✱25, and costs only time on our own machines.
