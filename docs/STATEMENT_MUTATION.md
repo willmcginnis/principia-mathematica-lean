@@ -488,7 +488,7 @@ module. In quick and full one that
 one listed there that is decided after all.
 
 **There are none**: 22,915 mutants and 1,980 controls of ✱1–✱5 and ✱9–✱56 are all decided, and the list is
-empty (MEASURED, the full run on `46ccd5b`, [Results](#results)).
+empty (MEASURED, the full run on `b6e1e79`, [Results](#results)).
 
 What stops the kernel:
 
@@ -516,7 +516,7 @@ and do not use up the steps of the next one.
 
 ## Results
 
-The last full run is on the Lean code and scripts of `46ccd5b`, with ✱1–✱5 and ✱9–✱56. It exited 0, "statement mutation:
+The last full run is on the Lean code and scripts of `b6e1e79`, with ✱1–✱5 and ✱9–✱56. It exited 0, "statement mutation:
 no unexpected finding":
 
 | | Statements | Mutants | Rejected by the proof term | Accepted | Not decided |
@@ -530,10 +530,11 @@ The first two rows have the counts of release 10.0.0's full run in every categor
 hypotheses unused in 5554 theorems. Of the hypotheses, 829 were replaced by `True` and recompiled (625 in tactic
 proofs, 204 sampled from term proofs), and none of the copies compiles; 151 cannot be edited in the source. Of
 the ✱1–✱5 scripts, all 193 controls compile, and none of 1155 tautological mutants and 439 others does. 58 numbered
-theorems with a suffix or in a namespace of their own are not taken. The run took 2312 s with 2 jobs, 824 s of it in the
-meta-program, on a machine doing other work, with a maximum resident set of 1.5 GiB.
+theorems with a suffix or in a namespace of their own are not taken. The run took 2312 s with 2 jobs, 876 s of it in the
+meta-program, on a machine doing other work, with a maximum resident set of 1.2 GiB.
 
-An earlier run, on the scripts of `9df6aab` and without ✱56, gave the same verdict on each of its 22,479 mutants. It took
+The run before it, on `46ccd5b`, was made before the tool pinned which mutants there are and asked for a verdict of each
+recompilation. It has the same mutants, with the same verdicts and tautology results. An earlier run, on the scripts of `9df6aab` and without ✱56, gave the same verdict on each of its 22,479 mutants. It took
 2560 s with 4 jobs, 921 s of it in the meta-program; release 10.0.0's, without ✱55, had taken 5037 s with 8 jobs, 2380 s
 of it in the meta-program. The comparisons of the statements that both have took 1793 s in the older and 207 s in the
 newer.
