@@ -1153,9 +1153,9 @@ end Sum
 /-- ✱55·41 `⊢ :: R = x ↓ y ⊍ z ↓ w . ⊃ :. aRb . ⊃_{a,b} . φ(a, b) : ≡ . φ(x, y) . φ(z, w)`. PM's Dem., line by line;
     ✱13·21 is `qsym13_21Under`. PM's φ is `ψ`. φ has the premise `PairExt`, which PM does not print, at x and y and at
     z and w: if a = x and b = y, then φ(a, b) . ≡ . φ(x, y) (`not_qthm_star55_41_without_ext_first`,
-    `not_qthm_star55_41_without_ext_second`); the half from right to left is what the proposition itself gives there
-    (`check_star55_41_needed`). Nothing is asked of the letters, since R = x ↓ y ⊍ z ↓ w asserts that some φ! gives
-    them. -/
+    `not_qthm_star55_41_without_ext_second`); the half from right to left is what the proposition itself gives, at z =
+    x and w = y, if predicative functions give x and y (`check_star55_41_needed`). Nothing is asked of the letters,
+    since R = x ↓ y ⊍ z ↓ w asserts that some φ! gives them. -/
 theorem q55_41 [Reducibility S] (R : Sym V (.rel k l)) {x z : Sym V k} {y w : Sym V l} {ψ : Sym V k → Sym V l → QF V}
     (h1 : PairExt S ψ x y) (h2 : PairExt S ψ z w) :
     QThm S (imp (symCouple x y fun P => symCouple z w fun Q => R =ₖ P ⊍ₖ Q)
@@ -1178,7 +1178,8 @@ theorem q55_41 [Reducibility S] (R : Sym V (.rel k l)) {x z : Sym V k} {y w : Sy
 /-- ✱55·42 `⊢ :: R = x ↓ y ⊍ z ↓ w . ⊃ :. (∃a, b) . aRb . φ(a, b) . ≡ : φ(x, y) . ∨ . φ(z, w)`. PM's Dem., line by
     line; ✱13·22 is `qsym13_22Under`. PM's φ is `ψ`. φ has the premise of ✱55·41
     (`not_qthm_star55_42_without_ext_first`, `not_qthm_star55_42_without_ext_second`); the half from left to right is
-    what this proposition gives there (`check_star55_42_needed`). Nothing is asked of the letters. -/
+    what this proposition gives, at z = x and w = y, if predicative functions give x and y (`check_star55_42_needed`).
+    Nothing is asked of the letters. -/
 theorem q55_42 [Reducibility S] (R : Sym V (.rel k l)) {x z : Sym V k} {y w : Sym V l} {ψ : Sym V k → Sym V l → QF V}
     (h1 : PairExt S ψ x y) (h2 : PairExt S ψ z w) :
     QThm S (imp (symCouple x y fun P => symCouple z w fun Q => R =ₖ P ⊍ₖ Q)
@@ -2119,8 +2120,8 @@ theorem qtwiceSum [Reducibility S] {x : Sym V k} {y : Sym V l} (hx : QThm S (sym
   QThm.mp (hR.reflX (qgivenRUnion _ _)) (qiffMpr (qcouple2 hx hy hx hy (G := fun P Q =>
       symPair x y ⊍ₖ symPair x y =ₖ P ⊍ₖ Q)
     (fun Q => (qmapRUnionL Q).ext e) fun P => (qmapRUnionR P).ext e))
-/-- ✱55·41 at z = x and w = y gives one half of what it asks of ψ there: that ψ(x, y) implies ψ(a, b), if a = x
-    and b = y; -/
+/-- Where predicative functions give x and y, ✱55·41 at z = x and w = y gives one half of what it asks of ψ there:
+    that ψ(x, y) implies ψ(a, b), if a = x and b = y; -/
 theorem check_star55_41_needed [Reducibility S] {x : Sym V k} {y : Sym V l} (hx : QThm S (symGiven x))
     (hy : QThm S (symGiven y)) {ψ : Sym V k → Sym V l → QF V}
     (h : ∀ R : Sym V (.rel k l), QThm S (imp (symCouple x y fun P => symCouple x y fun Q => R =ₖ P ⊍ₖ Q)
@@ -2133,8 +2134,8 @@ theorem check_star55_41_needed [Reducibility S] {x : Sym V k} {y : Sym V l} (hx 
     (q11_1 (fun φ θ => imp (symHolds (Arg.app k φ) R (Arg.app l θ)) (ψ (Arg.app k φ) (Arg.app l θ))) φ θ))
       (QL.t2_04 _ _ _))
 
-/-- ✱55·42 at z = x and w = y gives the other half, that ψ(a, b) implies ψ(x, y). So the two
-    propositions cannot both be had for less. -/
+/-- and ✱55·42 gives the other half, that ψ(a, b) implies ψ(x, y). So for such x and y the two propositions cannot
+    both be had for less. -/
 theorem check_star55_42_needed [Reducibility S] {x : Sym V k} {y : Sym V l} (hx : QThm S (symGiven x))
     (hy : QThm S (symGiven y)) {ψ : Sym V k → Sym V l → QF V}
     (h : ∀ R : Sym V (.rel k l), QThm S (imp (symCouple x y fun P => symCouple x y fun Q => R =ₖ P ⊍ₖ Q)

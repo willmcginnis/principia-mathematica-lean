@@ -827,7 +827,7 @@ negation, the four would need the condition on R.
 - **In 44 some predicative function has to give a real letter,** or each of two to five letters.
 - **In two, ✱55·41 and ✱55·42, the condition is on φ:** if a = x and b = y, then φ(a, b) and φ(x, y) are equivalent, and the like at z
   and w (`PairExt`). PM proves the like of every φ (✱13·12, and ✱20·18 for a class). At z = x and w = y ✱55·41 gives one half of
-  this, and ✱55·42 the other (`check_star55_41_needed`, `check_star55_42_needed`). The letters have no condition there.
+  this, and ✱55·42 the other, if predicative functions give x and y (`check_star55_41_needed`, `check_star55_42_needed`). The letters have no condition there.
 
 Each letter has a counter-model with its condition left out, and φ has one for each of the two pairs, for every system on the
 variables of one model.
