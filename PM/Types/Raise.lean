@@ -292,6 +292,8 @@ theorem QThm.raise_styles {c r : Bool} {P : PredReading} {R : RealReading} (hA :
 
 /-! ## The letters as PM describes them -/
 
+-- without the injectivity lemma of the constructor, which Lean would prove by propext and which nothing here uses
+set_option genInjectivity false in
 /-- For each predicate letter a predicative function of one thing of type a and one of two. -/
 structure RaisedLetters (V : Ty → Type) (a : Ty) where
   /-- for a letter with one argument -/

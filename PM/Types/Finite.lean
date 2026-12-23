@@ -32,6 +32,7 @@ import PM.Types.Raise
     This is the extensional half of "whatever can be proved for lower types, whether functional or extensional, can also
     be proved for higher types" (Vol. II, p. xii), for the propositions with a finite proof. The case of ✱12·1 in the
     proof is what PM proves for classes as ✱20·112 and ✱20·7.
+  - `ident_at_kind`: x = y, written out by ✱13·01 and read of things of the kind k, is the identity of those things.
 
   Every declaration here uses no axiom.
 -/
@@ -108,6 +109,7 @@ open QExpr (Ren Env)
 
 /-! ## Proofs as finite data -/
 
+set_option genInjectivity false in
 /-- A proof of p with real variables in Γ, from ✱1·1 to ✱1·6, ✱10·1, ✱10·11, ✱10·12 and, if `red` is true, ✱12·1 and
     ✱12·11. Where a variable is put for another, the result is given with the equation that says what it is. -/
 inductive QProof (red : Bool) : {Γ : List Ty} → QExpr Γ → Type where
@@ -494,6 +496,29 @@ theorem QProof.at_kind {red : Bool} (k : Arg) (A : String → QF V) : {Γ : List
         (KEnv.cons (KEnv.cons (KEnv.cons (σ := .pred2 b c) ρ f) x) y) fun _ v => match v with
           | .last => rfl | .prev .last => rfl | .prev (.prev _) => rfl).iff
       (qimpIffTransL (qiffSymm h3) h2)
+
+/-- x = y written out by ✱13·01, (f) : f!x . ⊃ . f!y, and read of two things of the kind k that predicative functions
+    give, is their identity in the library: ✱20·19 for classes, and the same for any kind. So the = of a finite formula
+    is read as the = of the things put for the individuals. -/
+theorem ident_at_kind (k : Arg) (φ θ : V k.ty) :
+    QThm S (iff (.all (τ := .pred1 k.ty) fun f => imp (Arg.el k (Arg.app k φ) fun g => .app1 f g)
+      (Arg.el k (Arg.app k θ) fun g => .app1 f g)) (symEq (k := k) (Arg.app k φ) (Arg.app k θ))) :=
+  let P : QF V := .all (τ := .pred1 k.ty) fun f => imp (Arg.el k (Arg.app k φ) fun g => .app1 f g)
+    (Arg.el k (Arg.app k θ) fun g => .app1 f g)
+  let G : V k.ty → QF V := fun g => symEq (k := k) (Arg.app k φ) (Arg.app k g)
+  have hG : ExtAt S k .ind G := fun x y => (Arg.isKind k).congrR (Arg.app k x) (Arg.app k y) (Arg.app k φ)
+  have h : ∀ f : V (.pred1 k.ty), QThm S (imp (.all fun g => iff (G g) (.app1 f g)) (imp P (G θ))) := fun f =>
+    have e : ∀ χ, QThm S (imp (.all fun g => iff (G g) (.app1 f g))
+        (iff (Arg.el k (Arg.app k χ) fun g => .app1 f g) (G χ))) := fun χ =>
+      qimpIffTransR (qimpIffSymm (atArg_congr .ind (SameAt.refl _ .ind χ) fun g =>
+        q10_1 (fun g => iff (G g) (.app1 f g)) g)) (atArg_at .ind hG χ)
+    qsyl (qsyl (qimpImpIffCongr (e φ) (e θ)) (QL.t3_26 _ _)) (qsyl
+      (QThm.mp (QThm.mp ((Arg.isKind k).refl φ) (QL.t2_27 _ (G θ))) (QL.t2_05 _ _ _))
+      (QThm.mp (q10_1 (fun f : V (.pred1 k.ty) => imp (Arg.el k (Arg.app k φ) fun g => .app1 f g)
+        (Arg.el k (Arg.app k θ) fun g => .app1 f g)) f) (QL.t2_06 _ _ _)))
+  qiffI (QThm.mp (q12_1 G) (QThm.mp (q10_11 h) (qiffMp (q10_23 _ _))))
+    (q10_11_21 fun f => qsyl (Kind.ext_el (Arg.isKind k) (fun g => .app1 f g) (Arg.app k φ) (Arg.app k θ))
+      (QL.t3_26 _ _))
 end AtKind
 
 end PM

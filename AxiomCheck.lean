@@ -5093,6 +5093,7 @@ import PM
 #print axioms PM.QExpr.extAt
 #print axioms PM.QExpr.extAt2
 #print axioms PM.QProof.at_kind
+#print axioms PM.ident_at_kind
 #print axioms PM.max_add_right'
 #print axioms PM.Ty.ord_raise
 #print axioms PM.Ty.raise_ind

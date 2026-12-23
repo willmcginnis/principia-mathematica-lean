@@ -602,6 +602,14 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   results stated in full. `Tableau.lean` and `NoComprehension.lean`: what ✱1–✱11 alone give, with neither the axioms nor
   comprehension: meta code that looks for a proof by tableaux, proofs such as that of ✱22·43 (`alt_22_43`), and finite
   structures in which others fail (`Few`, `not_22_33`).
+- `PM/Types/`: typical ambiguity as a theorem about proofs ([TYPICAL_AMBIGUITY.md](TYPICAL_AMBIGUITY.md)).
+  `Raise.lean`: a type put for the type of individuals throughout a derivation of `QThm` (`QThm.raise`,
+  `QThm.raise_full`), with the exact condition where there is comprehension (`QThm.raise_iff`) and the four styles.
+  `Finite.lean`: formulas and proofs from ✱1, ✱10, ✱12·1 and ✱12·11 as finite data, variables being places in a list of
+  types. The same change of types in such a proof, line by line (`QProof.lines_raise`); each finite proof as a theorem of
+  `QThm` (`QProof.toQThm`); and what has a finite proof as a theorem about things of any kind that PM/Star38.lean lists,
+  in the place of individuals (`QProof.at_kind`). `Examples.lean`: the defined signs under this change, ✱13·101, ✱54·43
+  and ✱24·52 from their proofs at individuals, a finite proof of ✱13·15, and ∃!2.
 
 ## Models
 

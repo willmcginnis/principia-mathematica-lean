@@ -389,7 +389,8 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="408.0" y="1312.3" font-size="11.5" font-weight="700" class="t1">Prove2Me (✱1–✱5)</text>
 <rect x="619.5" y="1233.0" width="180.0" height="167.5" rx="6" class="card"/>
 <rect x="619.5" y="1233.0" width="4.0" height="167.5" rx="2" class="g2"/>
-<circle cx="633.5" cy="1248.0" r="3.75" class="sno"/>
+<circle cx="633.5" cy="1248.0" r="3.75" class="spo"/>
+<path d="M633.5,1243.5 A4.5,4.5 0 0 1 633.5,1252.5 Z" class="sp"/>
 <text x="642.5" y="1252.5" font-size="11.5" font-weight="700" class="t1">Adequacy, stage 2:</text>
 <text x="642.5" y="1267.5" font-size="11.5" font-weight="700" class="t1">a finite</text>
 <text x="642.5" y="1282.4" font-size="11.5" font-weight="700" class="t1">first-order core</text>

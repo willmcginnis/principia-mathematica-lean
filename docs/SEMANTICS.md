@@ -157,8 +157,11 @@ What the soundness and consistency theorems show, and what they do not. These li
   for all matrices given so, and without ✱12·1, x = y gives ψx ≡ ψy at every type for every function ψ written out from
   matrices in function variables of one or two arguments (`iff_written`, `PM/WithoutRed/Written.lean`;
   [REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md)).
-- But there is no adequacy theorem: no translation shows that `QF`/`QThm` correspond exactly to PM's finite
-  formulas and derivations. The theorems are stated for arbitrary φ, so they also hold for these terms.
+- One half of adequacy is proved, for ✱1, ✱10, ✱12·1 and ✱12·11: a proof written out as finite data gives a `QThm`
+  theorem at every variable family (`QProof.toQThm`, `PM/Types/Finite.lean`; [TYPICAL_AMBIGUITY.md](TYPICAL_AMBIGUITY.md)).
+  The other half is not: nothing shows that what `QThm` proves at every family has a finite proof. So there is no
+  adequacy theorem, and `QF`/`QThm` are not shown to correspond exactly to PM's finite formulas and derivations. The
+  theorems are stated for arbitrary φ, so they also hold for these terms.
 
 ## The order checker and p. 56
 
