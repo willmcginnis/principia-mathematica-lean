@@ -177,7 +177,7 @@ to say that values of matrices cannot form a quantified range; the types `pred1 
   (`QThm` with the styles of PM/Pred/), not about PM's own system.
 - "Both must pass": every PM theorem of ✱10's method (✱9–✱25, ✱30–✱38, ✱40–✱43 and ✱50–✱54 so far, and the lifted copies of ✱2–✱5) is
   stated for an arbitrary system, so for both styles; `StyleCheck.lean` instantiates each of these PM
-  propositions (1540 in release 9.0.0) under each style and named system and reports the result (§3, test S1). Consistency is proved for both styles in both models
+  propositions (1625 in release 9.1.0) under each style and named system and reports the result (§3, test S1). Consistency is proved for both styles in both models
   (`consistent_of_style`, `consistent_collapse_of_style`).
 
 **Arguments of a predicative function need not be predicative.** p. 174: "Let fu be a function, of
@@ -246,7 +246,7 @@ module, and it combines with either reading of "predicative" (decision 3), givin
   styles is whether the direct comprehension application is accepted.
 - `styles_equiv` covers all four styles: with reducibility they derive the same theorems;
   `styles_equiv_real` states the p. 55 / p. 54 case for `Sys.full`. `StyleCheck.lean`, in
-  release 9.0.0: all 1540 PM propositions pass in `Sys.full` of each of the four styles.
+  release 9.1.0: all 1625 PM propositions pass in `Sys.full` of each of the four styles.
 
 The p. 55 reading is the default because it is what p. 55 says outright about the case at issue, and
 because it is partial application (below): the p. 54 order is that of the same body as a function of φ
@@ -305,8 +305,8 @@ p. 54) at the order of the type of f, and, in the matrix style at a predicative 
 - PM never states comprehension as a proposition, and PM's proofs in ✱13–✱25, ✱30–✱38, ✱40–✱43 and ✱50–✱54, as formalized here, do not
   use it: ✱12·1 and ✱12·11 give a predicative equivalent of *every* formula, as a function of one argument or
   of two. For example, ✱14·17 gets (∃χ) : χ!x ≡ₓ x = b from ✱12·1 (p. 188).
-- So comprehension is our reading. In release 9.0.0, of the 1540 declarations RedCheck.lean treats as PM
-  propositions, exactly one uses it, the helper `q12_1_of_var`; besides the rule itself, 222 other
+- So comprehension is our reading. In release 9.1.0, of the 1625 declarations RedCheck.lean treats as PM
+  propositions, exactly one uses it, the helper `q12_1_of_var`; besides the rule itself, 306 other
   declarations, none of them a PM proposition, do; their kinds are listed there
   ([VERIFICATION.md](VERIFICATION.md#which-theorem-needs-which-rule)).
 
@@ -509,8 +509,8 @@ catches evidence supplied other than by the class, directly or through any helpe
 look inside recursors, `casesOn`, `below`/`brecOn`, `noConfusion` or matchers, whose types name every
 constructor, so that a proof by induction on `QThm`, such as `qsound`, does not count as using every
 rule. A declaration uses a rule if either analysis finds it; that is compared with whether the class
-occurs in the declaration's type. Result, in release 9.0.0: 1166 PM propositions use reducibility, 1 uses comprehension
-(the two analyses agree on all 1540), and 0 disagree with their signatures. The test
+occurs in the declaration's type. Result, in release 9.1.0: 1251 PM propositions use reducibility, 1 uses comprehension
+(the two analyses agree on all 1625), and 0 disagree with their signatures. The test
 `RedCheckTest.red_with_explicit_evidence` (in RedCheck.lean; from an external review) calls
 `QThm.red1` with explicit evidence and no class: RedCheck flags it, and fails if it does not.
 
@@ -557,7 +557,7 @@ The theorems derived, StyleCheck's table and RedCheck's report are unchanged.
 
 ## 2. What was built
 
-File lengths are for release 9.0.0.
+File lengths are for release 9.1.0.
 
 | File | Lines | Contents |
 |---|---|---|
@@ -582,10 +582,10 @@ File lengths are for release 9.0.0.
 | `PM/Star12.lean` | 80 | ✱12·1, ✱12·11 with PM's macros; variable-shape corollaries; `q12_1_of_var` |
 | `PM/Star13.lean` | 296 | ✱13·01–✱13·03 (macros); all 25 numbered propositions ✱13·1–✱13·3; in `Sys.base`, ✱13·101 is not a theorem for a second-order function of individuals, as a schema uniform in the variable family and the displayed arguments (`not_qthm_ident_nonpred_without_red`, B11) |
 | `PM/Star14.lean` | 993 | ✱14·01–✱14·04 (macros); the 47 numbered propositions ✱14·1–✱14·34, ✱14·3 as a schema (`q14_3`, with `TruthFn`, `qtfnCongr`); two counter-models, for scope and for ✱14·17 with ⊃_ψ (p. 188) |
-| `PM/Star20.lean` | 1115 | ✱20·01, ✱20·02, ✱20·03, ✱20·04–✱20·081 (macros), class identity, Greek letters, classes of classes (`Cls`, `clsCls`, `memCls`, `clsApp`; [CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md)); 53 of the 55 numbered propositions ✱20·1–✱20·81 (all but ✱20·631, ✱20·632 on significance); class analogues of ✱10·1, ✱10·24, and of ✱20·3 for classes of classes (`qcls20_3`); the class expressions PM forms (`ClsExpr`) and their extensionality (`clsExpr_ext`, p. 200); typical-ambiguity checks; a counter-model for p. 87 (`not_qthm_cls_ident_fn`) |
-| `PM/Star21.lean` | 903 | ✱21·01, ✱21·02, ✱21·03, ✱21·07–✱21·083 (macros), identity of relations, relations of relations and classes of relations; 46 of the 48 numbered propositions ✱21·1–✱21·71 (all but ✱21·631, ✱21·632); two-variable forms of ✱10·32, ✱10·321, ✱10·43; `qelim1_2`, `qelim2` (✱21·701–✱21·705); `qrelCls20_3`; `RelExpr`, `relExpr_ext` (p. 213) |
+| `PM/Star20.lean` | 1117 | ✱20·01, ✱20·02, ✱20·03, ✱20·04–✱20·081 (macros), class identity, Greek letters, classes of classes (`Cls`, `clsCls`, `memCls`, `clsApp`; [CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md)); 53 of the 55 numbered propositions ✱20·1–✱20·81 (all but ✱20·631, ✱20·632 on significance); class analogues of ✱10·1, ✱10·24, and of ✱20·3 for classes of classes (`qcls20_3`); PM's expressions of classes of terms (`ClsExpr`) and their extensionality (`clsExpr_ext`, p. 200); typical-ambiguity checks; a counter-model for p. 87 (`not_qthm_cls_ident_fn`) |
+| `PM/Star21.lean` | 904 | ✱21·01, ✱21·02, ✱21·03, ✱21·07–✱21·083 (macros), identity of relations, relations of relations and classes of relations; 46 of the 48 numbered propositions ✱21·1–✱21·71 (all but ✱21·631, ✱21·632); two-variable forms of ✱10·32, ✱10·321, ✱10·43; `qelim1_2`, `qelim2` (✱21·701–✱21·705); `qrelCls20_3`; `RelExpr`, `relExpr_ext` (p. 213) |
 | `PM/Star22.lean` | 731 | ✱22·01–✱22·05, ✱22·53, ✱22·71 (macros, with the notation ⊂, ∩, ∪, −); all 72 numbered propositions ✱22·1–✱22·95; ✱20·18 for an extensional expression (`qcls20_18`); `clsExt_neg`, `clsExt_compl`; `ClsExpr.clsSubset_left`, `ClsExpr.clsSubset_right` |
-| `PM/Star23.lean` | 857 | ✱23·01–✱23·05, ✱23·53, ✱23·71 (macros, with the notation ⪽, ∩̇, ⊍, ∸); all 72 numbered propositions ✱23·1–✱23·95, each proved as the analogous ✱22 proposition; ✱21·18 for an extensional expression (`qrel21_18`); `relExt_neg`, `relExt_compl`; `RelExpr.relSubset_left`, `RelExpr.relSubset_right` |
+| `PM/Star23.lean` | 859 | ✱23·01–✱23·05, ✱23·53, ✱23·71 (macros, with the notation ⪽, ∩̇, ⊍, ∸); all 72 numbered propositions ✱23·1–✱23·95, each proved as the analogous ✱22 proposition; ✱21·18 for an extensional expression (`qrel21_18`); `relExt_neg`, `relExt_compl`; `RelExpr.relSubset_left`, `RelExpr.relSubset_right` |
 | `PM/Star24.lean` | 1128 | ✱24·01–✱24·03 (macros, with the notation 𝐕, Λ); all 70 numbered propositions ✱24·1–✱24·63; chains of identities of classes (`≐`, joined by ✱20·22); ✱20·18 for an expression whose value is a class (`qclsEqCongr`); ✱20·53 for an extensional expression (`qcls20_53`); ✱22·68 with the common factor second (`qclsDistribRight`) |
 | `PM/Star25.lean` | 1226 | ✱25·01–✱25·03 (macros, with the notation 𝐕̇, Λ̇); all 70 numbered propositions ✱25·1–✱25·63, each proved as the analogous ✱24 proposition; chains of identities of relations (`≑`, joined by ✱21·22); ✱21·18 for an expression whose value is a relation (`qrelEqCongr`, `RelExpr.relOf`, `rel_expr`); ✱21·53 for an extensional expression (`qrel21_53`); ✱23·68 with the common factor second (`qrelDistribRight`) |
 | `PM/Star30.lean` | 456 | ✱30·01, ✱30·02 (macros, with the notation R ʻ y, R ʻ S ʻ y); all 31 numbered propositions ✱30·1–✱30·52; ✱14·28 with two descriptions (`qdescSelf`); the change of scope in ✱30·501's Dem. (`qdescScopeProd`) |
@@ -610,9 +610,9 @@ File lengths are for release 9.0.0.
 | `PM/Star50.lean` | 959 | ✱50·01, ✱50·02 (macros, with the notations 𝐈ₖ, 𝐉ₖ), for things of any kind; all 51 numbered propositions ✱50·1–✱50·761, twelve with the premise that a predicative function gives a real letter, and ✱50·13, ✱50·34 and ✱50·35 given a variable that the formula does not show; counter-models to the twelve without it, one for each letter; ∃̇!J for classes, given a variable of their members' type, and for relations, given a variable of the type of each of their two arguments, and that for individuals it is not a theorem (pp. 351–352) |
 | `PM/Star51.lean` | 1243 | ✱51·01 (macro, with the notation ιₖ), and the class ŷ(y = x) that ι'x is; all 51 numbered propositions ✱51·1–✱51·59, 22 with the premise that a predicative function gives a real letter, and ✱51·234, ✱51·235, ✱51·238 and ✱51·239 with the premise that φ is extensional; counter-models to the 26 without it, one for each letter |
 | `PM/Star52.lean` | 613 | ✱52·01 (macro, with the notation 𝟏ₖ), for classes of things of any kind; all 35 numbered propositions ✱52·1–✱52·7, ✱52·22, ✱52·31, ✱52·4 and ✱52·7 with the premise that a predicative function gives a real letter, and ✱52·601 and ✱52·602 with the premise that φ or ψ is extensional, and ✱52·23 and ✱52·24 given a variable that the formula does not show; counter-models to the six without it, one for each letter |
-| `PM/KindCouples.lean` | 307 | further forms of propositions of ✱22 to ✱25 and ✱33 that ✱53 and ✱54 use, for things of any kind; ∪, ∩, −, ⊍ and ∩̇ of identical terms; steps for two descriptions at once and under a hypothesis; the class ŷ(y = x) ∪ ẑ(z = y) that ι'x ∪ ι'y is, and its members |
-| `PM/Star53.lean` | 1274 | all 53 numbered propositions ✱53·01–✱53·641, for things of any kind, 28 with the premise that a predicative function gives a real letter; counter-models to the 28 without it, one for each letter; PM's second proof of ✱53·35 |
-| `PM/Star54.lean` | 1641 | ✱54·01, ✱54·02 (macros, with the notations 𝟎ₖ, 𝟐ₖ), for classes of things of any kind; all 32 numbered propositions ✱54·1–✱54·6, fifteen with the premise that a predicative function gives a real letter, seven of them also with the premise that φ(z, w) is extensional in z and in w; counter-models to the fifteen without it, one for each letter and for each argument of φ; ✱54·43 without ι, 1 and 2 |
+| `PM/KindCouples.lean` | 314 | further forms of propositions of ✱22 to ✱25 and ✱33 that ✱53 and ✱54 use, for things of any kind; ∪, ∩, −, ⊍ and ∩̇ of identical terms; steps for two descriptions at once and under a hypothesis; the class ŷ(y = x) ∪ ẑ(z = y) that ι'x ∪ ι'y is, and its members |
+| `PM/Star53.lean` | 1276 | all 53 numbered propositions ✱53·01–✱53·641, for things of any kind, 28 with the premise that a predicative function gives a real letter; counter-models to the 28 without it, one for each letter; the first link of ✱53·35 by PM's second proof |
+| `PM/Star54.lean` | 1820 | ✱54·01, ✱54·02 (macros, with the notations 𝟎ₖ, 𝟐ₖ), for classes of things of any kind; all 32 numbered propositions ✱54·1–✱54·6, fifteen with the premise that a predicative function gives a real letter, seven of them also with the premises that φ(z, x), φ(z, y) and φ(z, w) are extensional, the first two in z and the third in w; counter-models to the fifteen without them, one for each letter and one for each premise on φ; ✱54·43 without ι, 1 and 2 |
 | `PM/Orders.lean` | 169 | decidable order checker; order tests |
 | `PM/Trap.lean` | 94 | `trap_empty`, `trap_unit`, `trap_unit_compr`, `trap_unit_compr_of` |
 | `PM/Exotic.lean` | 107 | `ident_imp_of_rep` (✱13·101's steps with line (1) a hypothesis), `nident_of_ne_compr`, `ident_imp_predicative_dec` (✱13·101 with comprehension and without ✱12·1, in each of the four styles, at a family whose variables of x's type have decidable equality, by an exotic term: a fact about the encoding, not about PM) |
@@ -659,7 +659,7 @@ itself. The per-proposition ledgers are `data/star12_ledger.json` to `star14_led
 | **F3** ✱12·1 shape vs the print; choices listed | **pass, against the transcription** | `red1`/`red2` and `q12_1`/`q12_11` match p. 174 term for term ((∃f) first, φx before f!x, ≡ₓ = ✱10·03, ≡ₓ,ᵧ = ✱11·06). Checked against the DP transcription's LaTeX, not against the scan image. Choices: §1 above |
 | **F4** impredicative comprehension not derivable without ✱12·1 | **pass, for a function variable** | ✱12·1 for a second-order function variable of individuals g, (∃f) : g x . ≡ₓ . f!x, is not a theorem of a system without ✱12·1, ✱12·11, with or without comprehension, in each of the four styles, as a schema uniform in the variable family and g (`not_qthm_12_1_nonpred_without_red`). Shown in the Cohen model (PM/Models/Cohen.lean), whose truth values are the regular sets of forcing conditions, for both settings of comprehension. For the setting with comprehension, `qsound_of_predicativeSound` rules out a two-valued countermodel at its own variables in each of the four styles. For the different body (φ) . φ!x, `check_universal_phi_refused_comprehension` (PM/Orders.lean) checks that it fails the predicative order bound at the one-element variable family `U`; whether ✱12·1 at that body is derivable without ✱12·1 is not treated here. Of the four systems of each of the four styles, `ordStruct` validates only the base system (for comprehension: `not_predicativeSound_ordStruct`; [SEMANTICS.md](SEMANTICS.md)) |
 | **F5** one theorem at two sorts | **pass** | PM/Star20.lean check theorems: `q13_15` at ι, (ι)/1, ((ι)/1)/2 (`check_star13_15_typical_ambiguity`); `q13_101` at ι and (ι)/1 (`check_star13_101_typical_ambiguity`). In use: `q20_13` and `q20_14` use `q13_15`, `q13_16`, `q13_195` at `pred1 a`, hence ✱12·1 at `pred1 (pred1 a)` |
-| **S1** every PM theorem under every style (maintainer, Q1 and Q3) | **pass** | `StyleCheck.lean`, in release 9.0.0: each of the 1540 PM propositions instantiates in `Sys.full` of each of the four styles (matrix / lowest order × p. 55 / p. 54): 1540/1540 each; 0 without a parameter `S`; per system, in every style: reducibility 1539, predicative 374, base 373 (the 1166 that take `Reducibility` and the 1 that takes `Comprehension` drop out as expected). Consistency in every style: `consistent_of_style` (finite model, no axioms), `consistent_collapse_of_style` (collapse model, classical axioms) |
+| **S1** every PM theorem under every style (maintainer, Q1 and Q3) | **pass** | `StyleCheck.lean`, in release 9.1.0: each of the 1625 PM propositions instantiates in `Sys.full` of each of the four styles (matrix / lowest order × p. 55 / p. 54): 1625/1625 each; 0 without a parameter `S`; per system, in every style: reducibility 1624, predicative 374, base 373 (the 1251 that take `Reducibility` and the 1 that takes `Comprehension` drop out as expected). Consistency in every style: `consistent_of_style` (finite model, no axioms), `consistent_collapse_of_style` (collapse model, classical axioms) |
 | **S2** `styles_equiv` (maintainer, item (i)) | **pass** | PM/StylesEquiv.lean: with reducibility, any two styles derive the same `QThm` theorems, for either setting of comprehension. Kernel-checked induction (`restyle`), no axioms; uses ✱12·1/✱12·11 (RedCheck). Without reducibility, with comprehension: no two of the four styles prove the same formulas at every variable family (`styles_not_equiv`, PM/StylesDiffer.lean), by three schemas each uniform in the variable family and, where it has one, in its function variable (`p54`, `p171`, `red2Idle`), refuted in three variants of the Cohen model, each sound, at its own variables, for the systems without ✱12·1, ✱12·11 of some styles (PM/Models/Graded.lean; §1, decision 3). Open: whether the matrix style with the p. 55 reading proves `p171` (§6) |
 | **S3** currying (maintainer, item (ii)) | **pass** | `curry_order`, `phi_x_two_views`, golden tests (PM/Pred/Curry.lean) |
 | **S4** p. 56 second clause vs lowest order (maintainer, item (iii)) | **no case exists within this encoding** | `second_clause_iff_lowestOrder`, `second_clause_matrix_iff`, `anyLe_iff_le_maxL` (proofs, no axioms); `ClauseSearch.lean`: 2,784,780 cases, 0 disagreements, comparing the same definitions. Both partial applications are evaluated at `()` in `U` with the same body order, so the result is the arithmetic O ≤ a + 1 ∨ O ≤ b + 1 ↔ O ≤ max a b + 1; it does not show that the encoding captures PM's "assignment of values", nor extend to arbitrary variable families. Not added as a style (none needed within this encoding) |
@@ -716,12 +716,12 @@ itself. The per-proposition ledgers are `data/star12_ledger.json` to `star14_led
     joined by Comp under ✱10·11·28). The elimination at the end is ✱10·23 plus Comm, 2 lines.
   - The remaining ✱13 proofs reach ✱12·1 only through ✱13·101, at no further cost (✱14·17, ✱14·171 and ✱20 cite ✱12·1 directly).
   - Each direct use in ✱20 costs 1–2 lines, mostly turning ψ ≡ₓ φ! into φ! ≡ₓ ψ (✱10·32 under ∃).
-- **Build:** `lake build`, 110 jobs in release 9.0.0.
+- **Build:** `lake build`, 113 jobs in release 9.1.0.
 
 ## 4. Axioms
 
-In release 9.0.0, `AxiomCheck.lean` lists 4643 names: every public theorem under `PM/`, check theorems
-included, and the public definitions whose names contain "model" ([VERIFICATION.md](VERIFICATION.md)); 4636
+In release 9.1.0, `AxiomCheck.lean` lists 4968 names: every public theorem under `PM/`, check theorems
+included, and the public definitions whose names contain "model" ([VERIFICATION.md](VERIFICATION.md)); 4961
 report no axioms. The other 7 are the
 three propositional metatheorems and four declarations of the classical collapse model (below). Every PM
 theorem (✱2–✱5, the `q…` theorems of ✱9–✱25, ✱30–✱38, ✱40–✱43 and ✱50–✱54, and ✱9 by its own method, `PM.F9.f…`), `complete`, `qsound`, `QThm.mono`,
@@ -737,7 +737,7 @@ PM/Found9/NoDummy.lean (`complete_AE_russell`, `drinker_russell`, `rep_iff_prene
 `second_clause_iff_lowestOrder`, `anyLe_iff_le_maxL`, `lvl_iff_order`, `lvlArg_iff_orderArg`, the trap
 theorems and the golden theorems are axiom-free.
 
-`AllAxioms.lean`: all 7759 declarations under `PM` in release 9.0.0 and all 78 private declarations of the PM modules
+`AllAxioms.lean`: all 8093 declarations under `PM` in release 9.1.0 and all 84 private declarations of the PM modules
 (`_private.PM.…`, skipped before an external review; none uses an axiom). Exactly 40 use an axiom:
 
 | Declarations | Axioms | Why |
@@ -801,14 +801,15 @@ What the repository may not contain, the search that checks it, and the one exce
    `pred1 (pred1 a)`, ≡_α by `clsAll`, φ!α as ✱20·01 with context φ!χ!ẑ; (B) ✱20·01 itself at type
    `pred1 a` (typical ambiguity), simpler but not the printed definiens; (C) leave classes of classes
    for a later pass. Within (A), `qcls20_3` takes the extensionality of the defining expression
-   (`ClsExt`, ✱20·11 for it) as a premise, which PM asserts in general on p. 200. That premise is kept,
-   and is now discharged for every expression PM's notation forms: `ClsExpr` (from formulas by ∼, ∨, (x)
-   and ✱20·01 at the class) and `clsExpr_ext`, by induction with ✱20·11; `qclsExpr20_3` is ✱20·3 for
-   classes of classes with no premise (`RelExpr`, `relExpr_ext`, `qrelExpr20_3` for relations;
-   [PM_CLAIMS.md](PM_CLAIMS.md), D1). It remains a premise only for Lean functions PM's notation cannot
-   form. Apparent classes of classes and their identity are built for ✱37 (`clsClsAll`, `clsClsEq`) and, for every kind of
-   argument, for ✱38 (`symEx`, `symEq`). What ✱40 to ✱43 use of ✱22–✱25 is in PM/KindCalculus.lean, for every kind, and what
-   ✱50 to ✱52 use besides is in PM/KindUnits.lean, and what ✱53 and ✱54 use besides in PM/KindCouples.lean.
+   (`ClsExt`, ✱20·11 for it) as a premise, which PM asserts in general on p. 200. That premise is kept.
+   `clsExpr_ext` discharges it, by induction with ✱20·11, for the expressions of classes of terms that
+   `ClsExpr` builds (from formulas by ∼, ∨, (x) and ✱20·01 at the class), and `relExpr_ext` does the same
+   for the expressions of relations between terms that `RelExpr` builds. So `qclsExpr20_3` and
+   `qrelExpr20_3` are ✱20·3 for these with no premise ([PM_CLAIMS.md](PM_CLAIMS.md), D1). The general result
+   at higher types remains open. Apparent classes of classes and their identity are built for ✱37
+   (`clsClsAll`, `clsClsEq`) and, for every kind of argument, for ✱38 (`symEx`, `symEq`). What ✱40 to ✱43
+   use of ✱22–✱25 is in PM/KindCalculus.lean, for every kind, and what ✱50 to ✱52 use besides is in
+   PM/KindUnits.lean, and what ✱53 and ✱54 use besides in PM/KindCouples.lean.
 7. **Which fidelity counts to show.** DECIDED by the maintainer (2026-10-12): (A), keep all three.
    The `fidelity` field counts the steps that join the lines of a chain under a hypothesis (✱4·22, ✱3·43,
    ✱2·02, ✱2·83, ✱2·05, ✱3·26: `glue` of kind `chain`) as tacit and reordering or carrying a step under

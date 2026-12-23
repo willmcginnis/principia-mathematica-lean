@@ -29,9 +29,9 @@ The next two chapters are formalized too: miscellaneous propositions on unit cla
 whose only member is the null class and 2 as the class of all classes of two members (✱54). All 85 of their numbered
 propositions are proved. In 43 the Lean statement has a premise, on one to three letters, that PM does not print.
 
-One of the others is ✱54·43: two classes of one member each have no member in common if and only if their union has two
-members. PM says that 1 + 1 = 2 will follow from it "when arithmetical addition has been defined" (p. 379). That is ✱110·643,
-in Volume II, and is not proved here. Nor is it proved that 0 and 2 are cardinal numbers.
+One of the other 42 is ✱54·43: two classes of one member each have no member in common if and only if their union has
+two members. PM says that 1 + 1 = 2 will follow from it "when arithmetical addition has been defined" (p. 379). That
+is ✱110·643, in Volume II, and is not proved here. Nor is it proved that 0 and 2 are cardinal numbers.
 
 PM gives two methods for propositions with "for every" and "there exists", one in ✱9 and one in ✱10. The later chapters
 are built here on ✱10's, and ✱9 is also proved by its own method. As formalized here, the two methods prove the same
@@ -164,7 +164,7 @@ only at a major milestone ([docs/MAINTAINING.md](docs/MAINTAINING.md)).
 - Every PM theorem, and the ✱1–✱5 completeness theorem, reports
   "does not depend on any axioms" under `#print axioms`.
 - An exhaustive check finds 40 declarations that use Lean's standard axioms
-  (release 9.0.0).
+  (release 9.1.0).
   None is a PM derivation: they are 29 compiler-generated lemmas (14 of them
   for the syntax of ✱9's method), an instance for printing formulas with its
   function, three propositional metatheorems, the check theorem that pins one

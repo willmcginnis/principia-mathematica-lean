@@ -170,8 +170,10 @@ The next two, ✱53 and ✱54, are formalized too. The two definitions of ✱54 
 proved. Of these, 43 have a premise, on one to three letters, that PM does not print. No proof takes a variable that the formula
 does not show.
 
-✱54·43 is among the 85, with no such premise. PM says that from it 1 + 1 = 2 will follow, "when arithmetical addition has been
-defined" (p. 379). That is ✱110·643, in Volume II, and is not proved. Nor is it proved that 0 and 2 are cardinal numbers.
+✱54·43 says of two classes with one member each that their union has two members exactly when they have no member in common.
+It assumes the axiom of reducibility, and puts no extra condition on the two classes. PM says that from it 1 + 1 = 2 will
+follow, "when arithmetical addition has been defined" (p. 379). That is ✱110·643, in Volume II, and is not proved. Nor is it
+proved that 0 and 2 are cardinal numbers.
 
 ## Not yet done
 

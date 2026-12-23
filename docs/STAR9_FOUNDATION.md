@@ -644,8 +644,8 @@ The measurements below are for release 6.0.0, except where a line names another.
 - `Checks/Star9Readings.lean` and `tests/test_star9_readings.py`: the results of each reading, read
   from the statements; the 48 lines of PM/Found9/Star9.lean that cite a definition; and where C uses ✱8·13 and
   L uses Switch (STAR9_READINGS.md, "Where the exchange rule is used"). **[MEAS]**
-- RedCheck and StyleCheck count 1540 PM propositions in release 9.0.0: the 1352 declarations `PM.q…` numbered
-  from ✱9 to ✱52 (`q9…` to `q52…`) and the 188 lifted ✱2–✱5 declarations `PM.QL.t…`.
+- RedCheck and StyleCheck count 1625 PM propositions in release 9.1.0: the 1437 declarations `PM.q…` numbered
+  from ✱9 to ✱54 (`q9…` to `q54…`) and the 188 lifted ✱2–✱5 declarations `PM.QL.t…`.
   The `PM.F9.f…` declarations fall outside that count. **[MEAS]**
 
 ## 10. ✱8·13 of the second edition, and Landini (2000)
