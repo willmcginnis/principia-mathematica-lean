@@ -2,15 +2,19 @@ import PM.Reducibility.ExistenceOfClasses
 import PM.Orders
 import PM.Star13
 /-!
-  Three systems that differ from `CSys.existence` (PM/Reducibility/ClassTypes.lean) in one point each: what PM's
-  proof on p. 60 uses, and what the identity of classes changes (claim B12 of docs/PM_CLAIMS.md;
-  docs/CLASSES_GIVE_REDUCIBILITY.md). In the first two every function, of whatever order, determines a class.
+  Systems that differ from `CSys.existence` (PM/Reducibility/ClassTypes.lean) in one point each: what PM's proof on
+  p. 60 uses, and what the identity of classes changes (claim B12 of docs/PM_CLAIMS.md;
+  docs/CLASSES_GIVE_REDUCIBILITY.md). In the first two every function, of whatever order, determines a class, and
+  every function of two arguments a relation.
 
-  - `membership_needs_comprehension`: comprehension admits only formulas in which "belongs to" does not occur. Then
+  - `membership_needs_comprehension`: comprehension admits only formulas in which neither x ∈ α nor xRy occurs. Then
     "x belongs to α" need not be equivalent to any f!x: ✱12·1 at x ∈ α is not a theorem, as a schema in the
-    variable family and the class α of individuals.
-  - `order_of_membership`: comprehension admits "belongs to" again, but x ∈ α counts as of the order next above the
-    lowest. Then ✱12·1 is not a theorem at x ∈ α, nor at a second-order function g of individuals, as schemas.
+    variable family and the class α of individuals. Both have to be left out. If comprehension admits formulas with
+    xRy, but none with x ∈ α, ✱12·1 is a theorem for every function (`existenceNoMem_red1`).
+  - `order_of_membership`: comprehension admits x ∈ α and xRy again, but classes and relations count as of the order
+    next above the lowest, and so do x ∈ α and xRy. Then ✱12·1 is not a theorem at x ∈ α, nor at a second-order
+    function g of individuals, as schemas. To raise classes alone would not be enough: with relations at the lowest
+    order, `red1_of_relations` gives ✱12·1.
   Both are shown in the Cohen structure (PM/Models/Cohen.lean), a class being read as a function of its members one
   order above the lowest. The identity of classes with the same members is not assumed in either.
 
@@ -109,33 +113,33 @@ private theorem cohen_sound {S : CSys cohenFam} (hr : S.red = false) (he : S.ext
   | ext1 h => rw [he] at h; cases h
   | ext2 h => rw [he] at h; cases h
 
-/-! ## Comprehension without "belongs to" -/
+/-! ## Comprehension without x ∈ α and xRy -/
 
-/-- "Belongs to" does not occur in the formula: no part of it is x ∈ α or xRy. -/
-def NoMem {I : Type} {V : CTy I → Type} : CQF V → Prop
+/-- x ∈ α does not occur in the formula, nor, unless r is `true`, does xRy. -/
+def NoMem (r : Bool) {I : Type} {V : CTy I → Type} : CQF V → Prop
   | .atom _ _ => True
   | .app1 _ _ => True
   | .app2 _ _ _ => True
   | .mem1 _ _ => False
-  | .mem2 _ _ _ => False
-  | .neg p => NoMem p
-  | .or p q => NoMem p ∧ NoMem q
-  | .all φ => ∀ y, NoMem (φ y)
+  | .mem2 _ _ _ => r = true
+  | .neg p => NoMem r p
+  | .or p q => NoMem r p ∧ NoMem r q
+  | .all φ => ∀ y, NoMem r (φ y)
 
-/-- `CSys.existence` with comprehension only for the formulas in which "belongs to" does not occur. The identity of
-    classes is not assumed. -/
-abbrev CSys.existenceNoMem {V : CTy Unit → Type} (P : PredReading) : CSys V where
+/-- `CSys.existence` with comprehension only for the formulas in which x ∈ α does not occur, nor, unless r is `true`,
+    xRy. The identity of classes is not assumed. -/
+abbrev CSys.existenceNoMem {V : CTy Unit → Type} (P : PredReading) (r : Bool) : CSys V where
   compr := true
   red := false
   ext := false
-  adm1 k ψ := CAdm1 P lowestO k ψ ∧ ∀ x, NoMem (ψ x)
-  adm2 k ψ := CAdm2 P lowestO k ψ ∧ ∀ x y, NoMem (ψ x y)
+  adm1 k ψ := CAdm1 P lowestO k ψ ∧ ∀ x, NoMem r (ψ x)
+  adm2 k ψ := CAdm2 P lowestO k ψ ∧ ∀ x y, NoMem r (ψ x y)
   cls1 _ _ := True
   cls2 _ _ := True
 
-/-- A formula of the lowest order in which "belongs to" does not occur has a crisp truth value (`Cohen.crisp_of_lvl`
+/-- A formula of the lowest order in which neither x ∈ α nor xRy occurs has a crisp truth value (`Cohen.crisp_of_lvl`
     for these formulas). -/
-private theorem crisp_noMem {p : CQF cohenFam} {n : Nat} (h : CLvl lowestO p n) (hn : n ≤ 1) (hm : NoMem p) :
+private theorem crisp_noMem {p : CQF cohenFam} {n : Nat} (h : CLvl lowestO p n) (hn : n ≤ 1) (hm : NoMem false p) :
     (Cohen.eval (p.tr nextO)).Crisp := by
   induction h with
   | atom _ => exact Cohen.TV.crisp_bot
@@ -148,7 +152,7 @@ private theorem crisp_noMem {p : CQF cohenFam} {n : Nat} (h : CLvl lowestO p n) 
     subst ha; subst hb; subst hk
     exact Cohen.Val.crisp (b := true) (f x y) rfl
   | mem1 _ => exact hm.elim
-  | mem2 _ => exact hm.elim
+  | mem2 _ => exact nomatch (hm : false = true)
   | neg _ ih => exact Cohen.TV.crisp_neg (ih hn hm)
   | or _ _ ih1 ih2 => exact Cohen.TV.crisp_or (ih1 hn hm.1) (ih2 hn hm.2)
   | all _ _ ih => exact Cohen.TV.crisp_all fun y => ih y hn (hm y)
@@ -160,14 +164,14 @@ private theorem CAdm.lvl {I : Type} {V : CTy I → Type} {P : PredReading} {o : 
   · exact h
 
 /-- **In this calculus some rule has to take membership as a value of a predicative variable.** Every function
-    determines a class, and comprehension admits every formula it admits in `CSys.existence` in which "belongs to"
-    does not occur. Then "x belongs to α" need not be equivalent to any f!x: `(∃f) : x ∈ α . ≡ₓ . f!x` is not a
-    theorem, as a schema in the variable family and the class α of individuals. In `existence_red1` comprehension
-    supplies the step. -/
+    determines a class, every function of two arguments a relation, and comprehension admits exactly the formulas it
+    admits in `CSys.existence` in which neither x ∈ α nor xRy occurs. Then "x belongs to α" need not be equivalent to
+    any f!x: `(∃f) : x ∈ α . ≡ₓ . f!x` is not a theorem, as a schema in the variable family and the class α of
+    individuals. In `existence_red1` comprehension supplies the step. -/
 theorem membership_needs_comprehension (P : PredReading) :
     ¬ ∀ (V : CTy Unit → Type) (α : V (.cls () .ind)),
-      CThm (CSys.existenceNoMem P) (rep1 0 fun x => .mem1 x α) := fun h => by
-  refine Cohen.not_valid_red1_generic (cohen_sound (S := CSys.existenceNoMem P) rfl rfl (fun {a} k ψ hψ => ?_)
+      CThm (CSys.existenceNoMem P false) (rep1 0 fun x => .mem1 x α) := fun h => by
+  refine Cohen.not_valid_red1_generic (cohen_sound (S := CSys.existenceNoMem P false) rfl rfl (fun {a} k ψ hψ => ?_)
     (fun {a b} k ψ hψ => ?_) (h cohenFam Cohen.generic))
   · refine Cohen.TV.valid_ex (f := fun f : cohenFam (.fn1 a k) => Cohen.eval ((fiff ψ fun x => .app1 f x).tr nextO))
       (fun x => Cohen.Val.mk _ (Cohen.eval ((ψ x).tr nextO)) fun hb => ?_)
@@ -186,13 +190,20 @@ theorem membership_needs_comprehension (P : PredReading) :
     subst ha; subst hb'; subst hk
     exact crisp_noMem (hψ.1 x y).lvl (Nat.le_refl 1) (hψ.2 x y)
 
-/-! ## The order of "belongs to" -/
+/-- **With formulas in xRy left to comprehension, and none in x ∈ α, ✱12·1 is a theorem**, for every function of an
+    argument of any type (`red1_of_relations`). -/
+theorem existenceNoMem_red1 {V : CTy Unit → Type} (P : PredReading) {a : CTy Unit} (φ : V a → CQF V) :
+    CThm (CSys.existenceNoMem P true) (rep1 0 φ) :=
+  red1_of_relations (S := CSys.existenceNoMem P true) () rfl
+    (fun R => ⟨mem2_self_admitted (o := lowestO) P rfl R, fun _ => rfl⟩) φ trivial
+
+/-! ## The order of classes and relations -/
 
 /-- `CSys.existence` with one change: a class counts, in the order check, as of the order next above the lowest for its
-    members, and a relation likewise. So x ∈ α, for a fixed α, is of that order, and functions of classes are of an
-    order one higher too. Every function, of whatever order, still determines a class, all classes of objects of one
-    type are of one type, and comprehension admits formulas in which "belongs to" occurs. The identity of classes is
-    not assumed. -/
+    members, and a relation likewise. So x ∈ α and xRy, for fixed α and R, are of that order, and functions of classes
+    and relations are of an order one higher too. Every function, of whatever order, still determines a class, all
+    classes of objects of one type are of one type, and comprehension admits formulas in which x ∈ α and xRy occur. The
+    identity of classes is not assumed. -/
 abbrev CSys.existenceNext {V : CTy Unit → Type} (P : PredReading) : CSys V where
   compr := true
   red := false
@@ -202,9 +213,10 @@ abbrev CSys.existenceNext {V : CTy Unit → Type} (P : PredReading) : CSys V whe
   cls1 _ _ := True
   cls2 _ _ := True
 
-/-- **Raising only the order of "x belongs to α" loses the result of p. 60.** With a class for every function of
-    whatever order, but x ∈ α one order above the lowest, ✱12·1 is not a theorem at x ∈ α, nor at a second-order
-    function g of individuals, as schemas in the variable family and α, or g. -/
+/-- **Raising the order of classes and relations loses the result of p. 60.** With a class for every function of
+    whatever order, and relations likewise, but classes and relations, x ∈ α and xRy one order above the lowest, ✱12·1
+    is not a theorem at x ∈ α, nor at a second-order function g of individuals, as schemas in the variable family and
+    α, or g. -/
 theorem order_of_membership (P : PredReading) :
     (¬ ∀ (V : CTy Unit → Type) (α : V (.cls () .ind)), CThm (CSys.existenceNext P) (rep1 0 fun x => .mem1 x α)) ∧
     ¬ ∀ (V : CTy Unit → Type) (g : V (.fn1 .ind 1)),
@@ -218,7 +230,7 @@ theorem order_of_membership (P : PredReading) :
 
 /-! ## The identity of classes, when class variables share the range of function variables -/
 
-/-- `(∃R) :. (f, g) :. R!(x, f) . ≡ₓ . R!(x, g) : ⊃ : f = g`, for predicative functions f and g of individuals, and
+/-- `(∃R) :: (f, g) :. R!(x, f) . ≡ₓ . R!(x, g) : ⊃ : f = g`, for predicative functions f and g of individuals, and
     identity as in ✱13·01: there is a predicative relation R such that any f and g to which the same individuals
     have the relation R are identical. No classes occur in it. -/
 def idByRelation (V : Ty → Type) : QF V :=

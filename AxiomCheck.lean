@@ -1553,6 +1553,7 @@ import PM
 #print axioms PM.QL.t5_75
 #print axioms PM.CTy.eq_ind
 #print axioms PM.membership_needs_comprehension
+#print axioms PM.existenceNoMem_red1
 #print axioms PM.order_of_membership
 #print axioms PM.not_qthm_idByRelation
 #print axioms PM.sharedRange_with_identity
@@ -1581,8 +1582,10 @@ import PM
 #print axioms PM.CThm.ex_trans2
 #print axioms PM.red1_of_classes
 #print axioms PM.red2_of_relations
+#print axioms PM.red1_of_relations
 #print axioms PM.mem1_admitted
 #print axioms PM.mem2_admitted
+#print axioms PM.mem2_self_admitted
 #print axioms PM.existence_red1
 #print axioms PM.existence_red2
 #print axioms PM.existence_iff

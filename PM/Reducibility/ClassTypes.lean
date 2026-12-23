@@ -16,9 +16,9 @@ import PM.Reducibility.Classes
   individuals, which are "neither propositions nor functions" (p. 53), and functions, and PM mentions only as an
   alternative the view that classes are "in some real sense objects" (p. 25). Classes may be members of classes and
   arguments of functions. The index i is there to compare two assumptions. In PM's there is one type of classes for
-  each type of member, whatever the order of the function that determines the class: I is `Unit`. In the other, a
-  function determines a class only of its own order, and "x belongs to α" has that order (I is `Nat`,
-  PM/Reducibility/ExistenceOfClasses.lean).
+  each type of member, whatever the order of the function that determines the class: I is `Unit`. In the other there
+  are classes of each order (I is `Nat`, PM/Reducibility/ExistenceOfClasses.lean): a function determines one at each
+  order at which comprehension admits it, and "x belongs to α" has the order of α.
 
   Formulas. `CQF V` has the formulas of `QF V` and two more, both primitive and without parts:
   x ∈ α (`mem1`) and xRy (`mem2`).
@@ -37,7 +37,8 @@ import PM.Reducibility.Classes
   Results of this file, in any system S:
   - `red1_of_classes`: if a function φ determines a class of index i, and comprehension admits x̂ ∈ α as
     predicative for the classes α of that index, then ✱12·1 at φ, by PM's proof; `red2_of_relations`, ✱12·11 from
-    relations;
+    relations; `red1_of_relations`, ✱12·1 from relations and no classes, φx being equivalent to xRx where R is the
+    relation determined by φx as a function of x and y;
   - `existence_red1`, `existence_red2`: both for the system `CSys.existence`, in which nothing else is
     assumed;
   - `existence_iff`: `CSys.existence` proves the same formulas as the system in which the existence of classes
@@ -291,6 +292,18 @@ theorem red2_of_relations {a b : CTy I} (i : I) (hc : S.compr = true)
     (φ : V a → V b → CQF V) (hrel : S.cls2 i φ) : CThm S (rep2 0 φ) :=
   .ex_trans2 (.cls2 i φ hrel) fun R => .compr2 hc _ (hmem R)
 
+/-- ✱12·1 from relations alone. Let R be the relation determined by φx as a function of x and y (`hrel`). Then φx is
+    equivalent to xRy for every y, so to xRx, and if comprehension admits x̂Rx̂ as a predicative function of x
+    (`hmem`), ✱12·1 at φ is a theorem. This argument is ours. -/
+theorem red1_of_relations {a : CTy I} (i : I) (hc : S.compr = true)
+    (hmem : ∀ R : V (.rel i a a), S.adm1 0 fun x => .mem2 x R x)
+    (φ : V a → CQF V) (hrel : S.cls2 i fun x (_ : V a) => φ x) : CThm S (rep1 0 φ) :=
+  CDer.exElim (Γ := []) (.cls2 i (fun x (_ : V a) => φ x) hrel) fun R =>
+    CDer.exElim (CDer.thm (.compr1 hc (fun x => .mem2 x R x) (hmem R))) fun f => CDer.exIntro f <|
+      CDer.allIntro fun x => .iffTrans
+        (CDer.allElim (φ := fun y => iff (φ x) (.mem2 x R y)) (CDer.allElim (.weak .hyp) x) x)
+        (CDer.allElim .hyp x)
+
 /-! ## The order check and the two readings of "predicative" -/
 
 /-- `Lvl` (PM/Pred/RealOwnOrder.lean) for these formulas: p may be a value of a function of order n. A fixed
@@ -352,6 +365,16 @@ theorem mem2_admitted (P : PredReading) {o : I → Nat} {i : I} (hi : o i = 0) {
   cases P
   · exact fun x y => ⟨.mem2 h, fun _ => .mem2⟩
   · exact fun x y => .mem2 h
+
+/-- x̂Rx̂ is a predicative function of x in both readings, for the same relations R, between objects of one type. -/
+theorem mem2_self_admitted (P : PredReading) {o : I → Nat} {i : I} (hi : o i = 0) {a : CTy I}
+    (R : V (.rel i a a)) : CAdm1 P o 0 fun x => .mem2 x R x := by
+  have h : (CTy.rel i a a).ord o ≤ (CTy.fn1 a 0).ord o := by
+    show max (a.ord o) (a.ord o) + 1 + o i ≤ a.ord o + 1 + 0
+    rw [hi]; exact Nat.succ_le_succ (max_le' (Nat.le_refl _) (Nat.le_refl _))
+  cases P
+  · exact fun x => ⟨.mem2 h, fun _ => .mem2⟩
+  · exact fun x => .mem2 h
 
 /-! ## The assumption that there are classes -/
 
