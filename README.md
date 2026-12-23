@@ -33,6 +33,10 @@ One of the other 42 is ✱54·43: two classes of one member each have no member 
 two members. PM says that 1 + 1 = 2 will follow from it "when arithmetical addition has been defined" (p. 379). That
 is ✱110·643, in Volume II, and is not proved here. Nor is it proved that 0 and 2 are cardinal numbers.
 
+The chapter on ordinal couples is formalized too (✱55). The couple x ↓ y is the relation that holds of x and y and of no
+other pair, and two couples are identical if and only if their first terms are identical and their second terms are
+(✱55·202). All 79 numbered propositions are proved. In 46 the Lean statement has a premise that PM does not print.
+
 PM gives two methods for propositions with "for every" and "there exists", one in ✱9 and one in ✱10. The later chapters
 are built here on ✱10's, and ✱9 is also proved by its own method. As formalized here, the two methods prove the same
 theorems, each translated into the terms of the other, given a variable of every type: at least one for individuals, and
@@ -278,7 +282,7 @@ Other formalizations of PM, measured on the same scale:
 
 - **Project Gutenberg**, whose eBook #78050 (Vol I) gives the page references
   and is the source of the statements from ✱12 on. (Those of ✱1–✱11, ✱24,
-  ✱25, ✱30–✱38, ✱40–✱43 and ✱50–✱54 were also read against scans of the 1910 print, as were some single
+  ✱25, ✱30–✱38, ✱40–✱43 and ✱50–✱55 were also read against scans of the 1910 print, as were some single
   places elsewhere: [docs/FIDELITY.md](docs/FIDELITY.md).) Its volunteers, and the **Distributed Proofreaders**
   volunteers who transcribed the volumes, made a very hard text usable.
 - The [text audit](https://github.com/willmcginnis/principia-mathematica-text-audit)

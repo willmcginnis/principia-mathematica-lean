@@ -86,7 +86,7 @@ but for the exceptions listed here. The first is the widest.
     it is a class of classes or of relations. In ✱32·2, ✱32·201, ✱32·25, ✱32·251, ✱37·12, ✱37·351, ✱37·352, ✱37·354, ✱37·355 and ✱37·5
     it is a relation that has classes on one side or both.
   - Others reach classes of classes and the like through a sign only, as R ∈ D⃖'α does in ✱33·6.
-  - Separate lemmas give the higher forms that the proofs of ✱37–✱43 and ✱50–✱54 use, some with a condition on a letter, and some
+  - Separate lemmas give the higher forms that the proofs of ✱37–✱43 and ✱50–✱55 use, some with a condition on a letter, and some
     only in part. Of ✱24·51, ∼∃!α . ≡ . α = Λ, the implication from right to left is proved for classes of every kind of thing,
     and the equivalence given that some predicative function gives α. The other forms are not proved
     ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md)).
@@ -177,15 +177,19 @@ It assumes the axiom of reducibility, and puts no extra condition on the two cla
 follow, "when arithmetical addition has been defined" (p. 379). PM proves 1 + 1 = 2 in Volume II, ✱110·643. This library
 has not reached that proposition. Nor has it proved that 0 and 2 are cardinal numbers.
 
+✱55, on ordinal couples, is formalized too. Its two definitions are built in, and all 79 numbered propositions are proved. Of
+these, 46 have a premise that PM does not print: 44 on one to five letters, and two on the function φ. No proof takes a variable
+that the formula does not show.
+
 ## Not yet done
 
 - ✱14·3 as printed: it needs a type of propositions, so it is proved as a schema,
   one theorem per instance;
-- the rest of ✱20–✱37 for classes of classes, relations between relations and so on; what ✱37–✱43 and ✱50–✱54 use of it is
+- the rest of ✱20–✱37 for classes of classes, relations between relations and so on; what ✱37–✱43 and ✱50–✱55 use of it is
   proved ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md));
 - ✱35·7 for descriptions of classes, which D, ᗡ and C, PM's examples of its use, give; it is proved for descriptions of
   terms;
-- ✱55 onward; functions of three or more arguments; the 1925 second edition.
+- ✱56 onward; functions of three or more arguments; the 1925 second edition.
 
 ## Units
 
@@ -198,9 +202,9 @@ Different files count different things. These are the units, and how they relate
   them among 3,454 numbered items.
   - **Stated**: a theorem is named for its PM number (`t<c>_<d>` for ✱2–✱5, `q<c>_<d>` from ✱9 on).
   - **Proved**: stated, in a file with no `sorry`, `axiom` or `native_decide`, and not merely a primitive
-    rule restated. Counted here are 136 propositions whose Lean statement has a premise that PM does not print, or prints
+    rule restated. Counted here are 182 propositions whose Lean statement has a premise that PM does not print, or prints
     only in part: 49 of Part I ([the list](#what-is-formalized-of-part-i)), which are four of ✱22 and ✱23, 23 of ✱30–✱38, three
-    of ✱40 and 19 of ✱41–✱43, and of Part II 44 of ✱50–✱52 and 43 of ✱53 and ✱54. [FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) says for which
+    of ✱40 and 19 of ✱41–✱43, and of Part II 44 of ✱50–✱52, 43 of ✱53 and ✱54 and 46 of ✱55. [FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) says for which
     functions and signs the premises are proved. Counted too are the 24 proved given a variable that PM's formula does not
     show: 19 of Part I and five of ✱50–✱52.
   - **Proof compared with PM**: proved, with a ledger row that records what PM gives for the proof (a *Dem.*, a hint or

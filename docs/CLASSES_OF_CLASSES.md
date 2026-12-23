@@ -295,6 +295,9 @@ What ✱53 and ✱54 add (PM/KindCouples.lean and the files of the two chapters)
 ✱53·24 has the Λ of two types, Λ ∩ Cls for κ and the Λ in ι'Λ, as PM remarks (p. 371), and ✱53·221 has ι'ι'x, the class whose only
 member is ι'x.
 
+What ✱55 adds (PM/KindPairs.lean and PM/Star55.lean): x ↓ y for things of any two kinds, the relations x↓ and ↓y, whose referents are
+couples, and classes of couples such as ↓x''α. ✱55·224 has ι'(x ↓ y), the class whose only member is the couple.
+
 Not built yet: the analogues of the rest of ✱20–✱25 for classes of classes, each by repeating the proof as p. 206 says, and
 those of the rest of ✱30–✱37.
 

@@ -538,6 +538,15 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   - ✱54·43 is not the proposition 1 + 1 = 2, which is ✱110·643 and is not proved here. PM's Dem. of ✱110·643 cites ✱54·3 and not
     ✱54·43.
   - That 0 and 2 are cardinal numbers is not proved: PM leaves it "to a later stage" (p. 376).
+- `PM/KindPairs.lean`: what ✱55 uses besides, for things of any kind: further forms of propositions of ✱23, ✱25, ✱31, ✱33, ✱35 and ✱37,
+  that α ↑ β is identical for identical α and identical β, and ✱13·21, ✱13·22 and ✱14·123 for a pair of things of any two kinds.
+- `PM/Star55.lean`: ordinal couples. x ↓ y (✱55·01) and R'x ↓ y (✱55·02) are macros, for things of any two kinds. All 79 numbered
+  propositions are proved.
+  - x ↓ y stands for ι'x ↑ ι'y and so has two descriptions. In a proposition it has the scope that ι'x ↑ ι'y would have in its
+    place, at each place where it is printed. `qcouple` puts the relation ŷ(y = x) ↑ ẑ(z = y) for it.
+  - x↓ and ↓y are relations, by ✱38·01 and ✱38·02.
+  - 46 of the 79 have a condition that PM does not print: 44 on one to five letters, and two on φ. Each letter, and each
+    condition on φ, has a counter-model without it ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)).
 - `PM/Trap.lean`: two degenerate variable families at which every formula is a theorem
   ([SEMANTICS.md](SEMANTICS.md)), with ✱12·1, and at the one-element family also with comprehension alone
   (`trap_unit_compr`).
