@@ -31,16 +31,18 @@ import PM.KindPairClasses
     each letter). The other 38, ✱56·111, ·112, ·37, ·38 and ·381 among them, ask nothing of their letters, since each
     member of an equivalence, or a hypothesis, asserts what is wanted, or since, as in ✱56·18, the proposition holds if
     no φ! gives the letter.
+  - In two of the nine less would be enough for given letters: in ✱56·261, that R ∈ 2̇ implies that some φ! gives S, and
+    in ✱56·33, that P, Q ∈ 2̇ implies that some φ! gives R (`check_star56_261_less`, `check_star56_33_less`).
 
-  Variables that the formula does not show. The proofs of ✱56·24 and ✱56·25 take two, something of the kind of x and
-  something of the kind of y: ∃!2̇ needs a couple, and Lean allows a type with nothing in it. For relations between
-  classes or relations `check_star56_24_classes` proves ∃!2̇ without them.
+  Variables that the formula does not show. The proofs of ✱56·24 and ✱56·25 take two, one of type `V k.ty` and one of
+  type `V l.ty`, which give an x and a y by `Arg.app`: ∃!2̇ needs a couple, and Lean allows a type with nothing in it.
+  For relations between classes or relations `check_star56_24_classes` proves ∃!2̇ without them.
 
   Scope, as in PM/Star51.lean and PM/Star55.lean: each printed ι'x and each x ↓ y has the smallest printed proposition
   around it as its scope, and so have D'R, ᗡ'R and C'R; the description written first has the larger scope. "D'R, ᗡ'R ∈
-  1" is D'R ∈ 1 . ᗡ'R ∈ 1, and "P, Q ∈ 2̇" is P ∈ 2̇ . Q ∈ 2̇ (✱20·04). In D⃖'ι'x the inner description has the scope of
-  ✱30·02. A chain is the product of its links, and products and sums of several terms are grouped from the left (✱4·34,
-  ✱2·33, ✱22·52).
+  1" is D'R ∈ 1 . ᗡ'R ∈ 1, and "P, Q ∈ 2̇" is P ∈ 2̇ . Q ∈ 2̇ (✱20·04). In D⃖'ι'x, ᗡ⃖'ι'x and ι'(x ↓ x) the inner
+  descriptions have the scope of ✱30·02. A chain is the product of its links, and products and sums of several terms are
+  grouped from the left (✱4·34, ✱2·33, ✱22·52).
 
   The print. The statements and Dem.s were read from the page images of a scan of the 1910 print and compared with the
   Gutenberg #78050 transcription, and the print is followed, but for two slips in its statements. ✱56·121 is printed
@@ -80,7 +82,7 @@ scoped notation "𝟎ᵣₖ" => QF.symZeroR
 
 variable {V : Ty → Type} {S : Sys V} {k l m n : Arg}
 
-/-! ## Steps used throughout, each listed in the ledger where used -/
+/-! ## Steps used throughout; the ledger lists in each row the propositions that they bring -/
 
 /-- (∃x, y) . R = x ↓ y is extensional in R, -/
 theorem qextDotTwo [Reducibility S] : Kind.Ext S (Arg.el (.rel k l)) (𝟐̇ₖ : Sym V (.cls (.rel k l))) :=
@@ -100,12 +102,14 @@ theorem q56_1 [Reducibility S] (R : Sym V (.rel k l)) :
     QThm S (iff (R ∈ₖ 𝟐̇ₖ) (symEx fun x => symEx fun y => symCouple x y fun P => R =ₖ P)) :=
   qsymMem qextDotTwo (QThm.mp (q11_11 fun φ θ => qsyl (qeqCoupleGiven R (Arg.app k φ) (Arg.app l θ)) (QL.t3_26 _ _))
     (qiffMp (q11_35 _ _)))
-/-- What holds of the relation of x ↓ y for every x and y holds of every R ∈ 2̇, for an extensional proposition: PM's
-    "✱11·11·35 . ✱56·1". -/
+/-- What holds of the relation of x ↓ y for every x and y that predicative functions give holds of every R ∈ 2̇, for an
+    extensional proposition: PM's "✱11·11·35 . ✱56·1". -/
 theorem qdotElim [Reducibility S] {C : Sym V (.rel k l) → QF V} (hC : Kind.Ext S (Arg.el (.rel k l)) C)
     (h : ∀ φ θ, QThm S (C (symPair (Arg.app k φ) (Arg.app l θ)))) (R : Sym V (.rel k l)) :
     QThm S (imp (R ∈ₖ 𝟐̇ₖ) (C R)) := qsyl (qiffMp (q56_1 R)) (qexCouple hC h R)
-/-- The same for two members of 2̇: the steps of ✱56·29 from (2) to (4), and Imp. -/
+/-- What holds of the relations of x ↓ y and z ↓ w for all x, y, z and w that predicative functions give holds of every
+    P and Q with P, Q ∈ 2̇, for a proposition extensional in each of the two: the steps of ✱56·29 from (2) to (4), and
+    Imp. PM goes to every P first and then to every Q; here it is Q first. -/
 theorem qdotElim2 [Reducibility S] {C : Sym V (.rel k l) → Sym V (.rel m n) → QF V}
     (h1 : ∀ Q, Kind.Ext S (Arg.el (.rel k l)) fun P => C P Q) (h2 : ∀ P, Kind.Ext S (Arg.el (.rel m n)) (C P))
     (h : ∀ φ θ ζ ω, QThm S (C (symPair (Arg.app k φ) (Arg.app l θ)) (symPair (Arg.app m ζ) (Arg.app n ω))))
@@ -222,8 +226,8 @@ theorem q56_112 [Reducibility S] (R : Sym V (.rel k k)) :
 theorem qtwoRField [Reducibility S] (R : Sym V (.rel k k)) :
     QThm S (iff (R ∈ₖ 𝟐ᵣₖ) (QF.and (R ∈ₖ 𝟐̇ₖ) (symDesc (𝐂ₖ ʻₖ R) fun γ => γ ∈ₖ 𝟐ₖ))) :=
   qiffTrans (q56_112 R) (qandCongrL _ (qiffSymm (q56_101 R)))                      -- ✱56·112·101
-/-- ✱56·113 `⊢ . 2ᵣ = 2̇ ∩ C̆''2`. PM's Dem., line by line, for the members. ✱33·122, that C'R exists, is in
-    `KRel.convMem`, with ✱37·106. -/
+/-- ✱56·113 `⊢ . 2ᵣ = 2̇ ∩ C̆''2`. PM's Dem., line by line, for the members. ✱33·122, that C'R exists, is not needed
+    beside ✱37·106: in `KRel.convMem` each member of the equivalence asserts E!C'R. -/
 theorem q56_113 [Reducibility S] : QThm S ((𝟐ᵣₖ : Sym V (.cls (.rel k k))) =ₖ 𝟐̇ₖ ∩ₖ (𝐂ₖ̆ₖ ʻʻₖ 𝟐ₖ)) :=
   qsymEqMem qextTwoR fun φ => qiffTrans (qtwoRField (Arg.app (.rel k k) φ))        -- ✱56·112·101
     (qandCongrR _ (qiffSymm (qrelField.convMem 𝟐ₖ _)))                             -- [✱37·106.✱33·122] [✱22·33]
@@ -309,16 +313,16 @@ theorem q56_13 [Reducibility S] : QThm S ((𝟐̇ₖ : Sym V (.cls (.rel k k))) 
 
 section First
 variable {R : Sym V (.rel k l)}
-/-- R ∈ D⃖'ι'x . ≡ . D'R = ι'x for the classes, for an R that a predicative function gives (✱33·6); -/
+/-- R ∈ D⃖'α . ≡ . D'R = α for the classes, for an R that a predicative function gives (✱33·6). -/
 theorem qmemDomIs [Reducibility S] (hR : QThm S (symGiven R)) (α : Sym V (.cls k)) :
     QThm S (iff (R ∈ₖ symRelCls 𝐃ₖ α) (symDomCls R =ₖ α)) :=
   qiffTrans (qmemRelata 𝐃ₖ α R) (qiffTrans (qrelDom.val α hR) (qsym13_16 _ _))
-/-- and R ∈ ᗡ⃖'ι'x . ≡ . ᗡ'R = ι'x (✱33·61). -/
+/-- R ∈ ᗡ⃖'α . ≡ . ᗡ'R = α for the classes, for an R that a predicative function gives (✱33·61). -/
 theorem qmemCdomIs [Reducibility S] (hR : QThm S (symGiven R)) (α : Sym V (.cls l)) :
     QThm S (iff (R ∈ₖ symRelCls ᗡₖ α) (symCdomCls R =ₖ α)) :=
   qiffTrans (qmemRelata ᗡₖ α R) (qiffTrans (qrelCdom.val α hR) (qsym13_16 _ _))
 /-- R = z ↓ y implies that D'R = ι'x . ≡ . z = x, for the classes, at z and y that predicative functions give (✱55·15,
-    ✱51·23); -/
+    ✱51·23). -/
 theorem qdomOf [Reducibility S] (φ : V k.ty) (θ : V l.ty) (x : Sym V k) :
     QThm S (imp (symCouple (Arg.app k φ) (Arg.app l θ) fun P => R =ₖ P)
       (iff (symDomCls R =ₖ symUnit x) (Arg.app k φ =ₖ x))) :=
@@ -328,7 +332,7 @@ theorem qdomOf [Reducibility S] (φ : V k.ty) (θ : V l.ty) (x : Sym V k) :
     (qkfunDom.ext (Kind.ext_eqL (Arg.isKind (.cls k)) _)) R) (qiffTrans
       (QThm.mp (QThm.mp gy (qpairDom (Arg.app k φ) (QL.t2_08 _))) ((Arg.isKind (.cls k)).congrL _ _ _))
       (QThm.mp gz (qunitEq (QL.t2_08 _))))
-/-- and that ᗡ'R = ι'x . ≡ . y = x. -/
+/-- R = z ↓ y implies that ᗡ'R = ι'x . ≡ . y = x, for the classes, at z and y that predicative functions give. -/
 theorem qcdomOf [Reducibility S] (φ : V k.ty) (θ : V l.ty) (x : Sym V l) :
     QThm S (imp (symCouple (Arg.app k φ) (Arg.app l θ) fun P => R =ₖ P)
       (iff (symCdomCls R =ₖ symUnit x) (Arg.app l θ =ₖ x))) :=
@@ -389,7 +393,7 @@ theorem qnotDiagFirst [Reducibility S] {x : Sym V k} (hx : QThm S (symGiven x)) 
         (qiffNeg (qiffTrans (QThm.mp hx (qpairEq (QL.t2_08 _) (qput gy) (qput hx)))
           (qiffTrans (qand_true_left ((Arg.isKind k).reflX hx)) (qsym13_16 _ _)))))  -- ✱55·202
       (qiffMp (QL.t5_32 _ _ _))) (QL.t4_3 _ _))
-/-- The same for ↓x. -/
+/-- (∃y) . R = y ↓ x : ∼(R = x ↓ x) : ≡ . (∃y) . y ≠ x . R = y ↓ x, at an x that a predicative function gives. -/
 theorem qnotDiagSecond [Reducibility S] {x : Sym V k} (hx : QThm S (symGiven x)) :
     QThm S (iff (QF.and (symEx fun y => symCouple y x fun P => R =ₖ P) (R ≠ₖ symPair x x))
       (symEx fun y => QF.and (y ≠ₖ x) (symCouple y x fun P => R =ₖ P))) :=
@@ -472,7 +476,7 @@ theorem qpairDot [Reducibility S] {x : Sym V k} {y : Sym V l} (hx : QThm S (symG
 theorem q56_16 [Reducibility S] {x : Sym V k} (hx : QThm S (symGiven x)) {y : Sym V l} (hy : QThm S (symGiven y)) :
     QThm S (symCouple x y fun P => P ∈ₖ 𝟐̇ₖ) := QThm.mp (qpairDot hx hy) (qiffMpr (qcouple hx hy (qextMem 𝟐̇ₖ)))
 
-/-- ✱56·17, line (1), for the relation. PM's Dem., line by line. -/
+/-- ✱56·17, line (1), for the relation, for x and y that predicative functions give. PM's Dem., line by line. -/
 theorem qpairTwoR [Reducibility S] {x y : Sym V k} (hx : QThm S (symGiven x)) (hy : QThm S (symGiven y)) :
     QThm S (iff (symPair x y ∈ₖ 𝟐ᵣₖ) (x ≠ₖ y)) :=
   have hK := Arg.isKind (S := S) k
@@ -497,9 +501,10 @@ theorem q56_17 [Reducibility S] {x y : Sym V k} (hx : QThm S (symGiven x)) (hy :
                                                                                   -- Similarly (2)
   qandI (qiffTrans h1 (qiffSymm h2)) h2                                           -- (1).(2)
 
-/-- `x ∼∈ α . ≡ . B''α ⊂ 2ᵣ`, for a relation Bx of couples to things, which belongs to a function Fx with Fx y ∈ 2ᵣ . ≡
-    . y ≠ x if a predicative function gives x, and whose holding asserts that one does: x↓ and ↓x are such, as Bx. If
-    none gives x, then x ∼∈ α, and B''α has no members. -/
+/-- `x ∼∈ α . ≡ . (Bx)''α ⊂ 2ᵣ`, for a relation Bx of couples to things which is identical for identical x (`KMap`). If a
+    predicative function gives x, Bx belongs to a function Fx, and Fx y ∈ 2ᵣ . ≡ . y ≠ x for every y that one gives.
+    That (Bx)''α has a member asserts that one gives x. x↓ and ↓x are such, as Bx. If none gives x, then x ∼∈ α, and
+    (Bx)''α has no members. -/
 theorem qallTwoR [Reducibility S] {B : Sym V k → Sym V (.rel (.rel k k) k)} {F : Sym V k → Sym V k → Sym V (.rel k k)}
     (hB : ∀ {x}, QThm S (symGiven x) → KRel S (B x) (F x))
     (g : ∀ x (α : Sym V (.cls k)) R, QThm S (imp (R ∈ₖ B x ʻʻₖ α) (symGiven x)))
@@ -554,7 +559,7 @@ theorem qdownOffR [Reducibility S] : QThm S (iff (symEx fun y => QF.and (x ≠�
     (qput (qiffSymm (qiffTrans (qsym37_1 _ _ R) (q10_11_281 fun θ => qandIffCongr
       (qiffTrans (qsym22_35 _ ((Arg.isKind k).red_p θ)) (qiffNeg (qiffTrans (qmemUnit _ x) (qsym13_16 _ _))))
       (q55_123 R _ x)))))
-/-- If x ≠ y . R = x ↓ y, for x and y that predicative functions give, then a member of D'R is x. -/
+/-- If z ≠ y . R = z ↓ y, for z and y that predicative functions give, then x ∈ D'R . ≡ . z = x (✱55·15, ✱51·15). -/
 theorem qinDomOf [Reducibility S] (φ θ : V k.ty) : QThm S (imp
     (QF.and (Arg.app k φ ≠ₖ Arg.app k θ) (symCouple (Arg.app k φ) (Arg.app k θ) fun P => R =ₖ P))
     (iff (symDesc (𝐃ₖ ʻₖ R) fun α => x ∈ₖ α) (Arg.app k φ =ₖ x))) :=
@@ -565,7 +570,7 @@ theorem qinDomOf [Reducibility S] (φ θ : V k.ty) : QThm S (imp
     (qimpIffTransR (qputCouple gz gy (C := fun P => x ∈ₖ symDomCls P) (qkfunDom.ext (qextMemCls x)) R)
       (qiffTrans (QThm.mp (QThm.mp gy (qpairDom (Arg.app k φ) (QL.t2_08 _))) (qextMemCls x _ _))  -- [✱55·15]
         (qiffTrans (qmemUnit x _) (qsym13_16 _ _)))))                             -- [✱51·15]
-/-- And one of ᗡ'R is y. -/
+/-- If z ≠ y . R = z ↓ y, for z and y that predicative functions give, then x ∈ ᗡ'R . ≡ . y = x (✱55·15, ✱51·15). -/
 theorem qinCdomOf [Reducibility S] (φ θ : V k.ty) : QThm S (imp
     (QF.and (Arg.app k φ ≠ₖ Arg.app k θ) (symCouple (Arg.app k φ) (Arg.app k θ) fun P => R =ₖ P))
     (iff (symDesc (ᗡₖ ʻₖ R) fun α => x ∈ₖ α) (Arg.app k θ =ₖ x))) :=
@@ -647,9 +652,10 @@ theorem q56_21 [Reducibility S] (R : Sym V (.rel k l)) :
 theorem q56_22 [Reducibility S] : QThm S ((Λ̇ₖ : Sym V (.rel k l)) ∼∈ₖ 𝟐̇ₖ) :=
   QThm.mp (QThm.mp ((Arg.isKind (.rel k l)).reflX qgivenRNull) (qiffMpr (qsym25_51 qgivenRNull)))  -- ✱25·53
     (QThm.mp (q56_103 Λ̇ₖ) (QL.t2_16 _ _))                                         -- ✱56·103
-/-- ✱56·24 `⊢ . ∃!2̇ . ∃!−2̇` [✱56·22·16 . ✱10·24] The proof takes two variables x and y, which the formula does not
-    show, for ✱56·16: Lean allows a type with nothing in it. The proof of ∃!−2̇ does not use them, and for relations
-    between classes or relations `check_star56_24_classes` proves ∃!2̇ without them. -/
+/-- ✱56·24 `⊢ . ∃!2̇ . ∃!−2̇` [✱56·22·16 . ✱10·24] The proof takes two variables, of types `V k.ty` and `V l.ty`, which the
+    formula does not show, for ✱56·16: Lean allows a type with nothing in it, and where there are no individuals ∃!2̇ is
+    not a theorem for relations between them (`not_qthm_star56_24_no_individuals`). The proof of ∃!−2̇ does not use the
+    variables, and for relations between classes or relations `check_star56_24_classes` proves ∃!2̇ without them. -/
 theorem q56_24 [Reducibility S] (x : V k.ty) (y : V l.ty) :
     QThm S (QF.and (∃!ₖ (𝟐̇ₖ : Sym V (.cls (.rel k l)))) (∃!ₖ −ₖ(𝟐̇ₖ : Sym V (.cls (.rel k l))))) :=
   qandI (qexOf (qextMem 𝟐̇ₖ) (qgivenPair _ _) (qpairDot ((Arg.isKind k).red_p x) ((Arg.isKind l).red_p y)))  -- ✱56·16
@@ -728,8 +734,9 @@ theorem q56_262 [Reducibility S] (R T : Sym V (.rel k l)) :
 
 section Product
 variable (R T : Sym V (.rel k l))
-/-- ✱56·27 `⊢ :. R ∈ 2̇ . ⊃ : ∃̇!R ∩̇ S . ≡ . R ∩̇ S ∈ 2̇`. PM's Dem., line by line, for the relations. PM's S is `T`.
-    Nothing is asked of the letters. -/
+/-- ✱56·27 `⊢ :. R ∈ 2̇ . ⊃ : ∃̇!R ∩̇ S . ≡ . R ∩̇ S ∈ 2̇`. PM's Dem., for the relations. Of its first equivalence, ∃̇!R ∩̇ S
+    . ≡ . R ∩̇ S = R, only the implication from left to right is taken; the converse of the conclusion is had from
+    ✱56·103, as in the Dem. PM's S is `T`. Nothing is asked of the letters. -/
 theorem q56_27 [Reducibility S] : QThm S (imp (R ∈ₖ 𝟐̇ₖ) (iff (∃̇!ₖ R ∩̇ₖ T) (R ∩̇ₖ T ∈ₖ 𝟐̇ₖ))) :=
   qdotElim (C := fun R => iff (∃̇!ₖ R ∩̇ₖ T) (R ∩̇ₖ T ∈ₖ 𝟐̇ₖ))
     (Kind.ext_iff ((qmapRInterL T).ext qextRNonempty) ((qmapRInterL T).ext (qextMem 𝟐̇ₖ)))
@@ -774,8 +781,10 @@ theorem q56_281 [Reducibility S] (R T : Sym V (.rel k k)) : QThm S (imp (R ∈�
 
 /-! ## ✱56·29 to ✱56·34 -/
 
-/-- ✱56·29 `⊢ :: P, Q ∈ 2̇ . ⊃ :. P ⪽ Q ⊍ R . ≡ : P = Q . ∨ . P ⪽ R`. PM's Dem., line by line, for the relations; its
-    first line is ✱55·51 with z(x ↓ y)w for x(z ↓ w)y (✱55·31). Nothing is asked of the letters. -/
+/-- ✱56·29 `⊢ :: P, Q ∈ 2̇ . ⊃ :. P ⪽ Q ⊍ R . ≡ : P = Q . ∨ . P ⪽ R`. PM generalizes the implication from left to right
+    first in P and then in Q, and adds the converse for any P and Q at the end. Here both implications are proved for the
+    relations of two couples, and the equivalence is then generalized, first in Q and then in P (`qdotElim2`). The first
+    line is ✱55·51 with z(x ↓ y)w for x(z ↓ w)y (✱55·31). Nothing is asked of the letters. -/
 theorem q56_29 [Reducibility S] (P Q R : Sym V (.rel k l)) : QThm S (imp (QF.and (P ∈ₖ 𝟐̇ₖ) (Q ∈ₖ 𝟐̇ₖ))
     (iff (P ⪽ₖ Q ⊍ₖ R) (.or (P =ₖ Q) (P ⪽ₖ R)))) :=
   have hK := Arg.isKind (S := S) (.rel k l)
@@ -964,8 +973,8 @@ end Field
 /-- P ∩̇ P̆ as a function of P: identical P give identical values. -/
 theorem qmapMeetConv [Reducibility S] : KMap S fun P : Sym V (.rel k k) => P ∩̇ₖ P̆ₖ := fun P P' =>
   qeqTransUnder (qmapRInterL P̆ₖ P P') (qsyl (qkfunConv.2 P P') (qmapRInterR P' _ _))
-/-- ✱56·38 `⊢ . 2ᵣ = C̆''2 ∩ R̂(R ∩̇ R̆ = Λ̇)`. PM's Dem., line by line, for the members. ✱33·122 is in `KRel.convMem`, as
-    in ✱56·113. -/
+/-- ✱56·38 `⊢ . 2ᵣ = C̆''2 ∩ R̂(R ∩̇ R̆ = Λ̇)`. PM's Dem., line by line, for the members. ✱33·122 is not needed beside
+    ✱37·106, as in ✱56·113. -/
 theorem q56_38 [Reducibility S] : QThm S ((𝟐ᵣₖ : Sym V (.cls (.rel k k))) =ₖ
     (𝐂ₖ̆ₖ ʻʻₖ 𝟐ₖ) ∩ₖ fun R => R ∩̇ₖ R̆ₖ =ₖ Λ̇ₖ) :=
   have e : Kind.Ext S (Arg.el (.rel k k)) fun R : Sym V (.rel k k) => R ∩̇ₖ R̆ₖ =ₖ Λ̇ₖ :=
@@ -1125,6 +1134,25 @@ theorem check_star56_17_first_link [Reducibility S] (x y : Sym V k) :
         (fun x => Kind.ext_iff ((qmapPairR x).ext hC) ((qmapPairL x).ext hC)) e hx hy)
       (qimpIffSymm (qcoupleUnder hy hx hC))))
 
+/-- ✱56·261 for a given R and S, if R ∈ 2̇ implies that a predicative function gives S. PM's S is `T`. -/
+theorem check_star56_261_less [Reducibility S] (R : Sym V (.rel k l)) {T : Sym V (.rel k l)}
+    (hT : QThm S (imp (R ∈ₖ 𝟐̇ₖ) (symGiven T))) :
+    QThm S (imp (R ∈ₖ 𝟐̇ₖ) (iff (T ⪽ₖ R) (.or (T =ₖ Λ̇ₖ) (T =ₖ R)))) :=
+  have hK := Arg.isKind (S := S) (.rel k l)
+  qimpMpH (QL.t2_08 _) (qsyl hT (qgivenImp (G := fun T => imp (R ∈ₖ 𝟐̇ₖ) (iff (T ⪽ₖ R) (.or (T =ₖ Λ̇ₖ) (T =ₖ R))))
+    (Kind.ext_imp (Kind.ext_const _) (Kind.ext_iff (qextRSubL R) (qextOr (Kind.ext_eqL hK _) (Kind.ext_eqL hK R))))
+    (fun φ => q56_261 R (hK.red_p φ)) T))
+/-- ✱56·33 for a given P, Q and R, if P, Q ∈ 2̇ implies that a predicative function gives R. -/
+theorem check_star56_33_less [Reducibility S] (P Q : Sym V (.rel k l)) {R : Sym V (.rel k l)}
+    (hR : QThm S (imp (QF.and (P ∈ₖ 𝟐̇ₖ) (Q ∈ₖ 𝟐̇ₖ)) (symGiven R))) :
+    QThm S (imp (QF.and (P ∈ₖ 𝟐̇ₖ) (Q ∈ₖ 𝟐̇ₖ)) (iff (R ⪽ₖ P ⊍ₖ Q)
+      (.or (.or (.or (R =ₖ Λ̇ₖ) (R =ₖ P)) (R =ₖ Q)) (R =ₖ P ⊍ₖ Q)))) :=
+  have e := Kind.ext_eqL (Arg.isKind (S := S) (.rel k l))
+  qimpMpH (QL.t2_08 _) (qsyl hR (qgivenImp (G := fun R => imp (QF.and (P ∈ₖ 𝟐̇ₖ) (Q ∈ₖ 𝟐̇ₖ)) (iff (R ⪽ₖ P ⊍ₖ Q)
+      (.or (.or (.or (R =ₖ Λ̇ₖ) (R =ₖ P)) (R =ₖ Q)) (R =ₖ P ⊍ₖ Q))))
+    (Kind.ext_imp (Kind.ext_const _) (Kind.ext_iff (qextRSubL _) (qextOr (qextOr (qextOr (e _) (e _)) (e _)) (e _))))
+    (fun φ => q56_33 P Q ((Arg.isKind (.rel k l)).red_p φ)) R))
+
 /-- A proposition about A'ι'x, ι'x having the scope of ✱30·02, asserts that a predicative function gives x. -/
 theorem qviaGiven [Reducibility S] {A : Sym V (.rel m (.cls k))} {x : Sym V k} (G : Sym V m → QF V) :
     QThm S (imp (symDesc (symFnVia A (fun α => α) (ιₖ ʻₖ x)) G) (symGiven x)) :=
@@ -1203,6 +1231,17 @@ theorem not_qthm_star56_17_without_given_y (S : Sys tagModel.den) :
   not_qthm_tagExpr_given _ (qneedImp (qiffMpr (QThm.mp (qthm_withRed (h taggedCls)) (QL.t3_27 _ _)))
     (qsyl (qcoupleGiven _ _ _) (QL.t3_26 _ _)) (QThm.mp (qeqGivenR _ _) (QL.t2_16 _ _)))
 
+/-- ∃!2̇, the first factor of ✱56·24, is not a theorem for the relations between individuals where there are no
+    individuals, in any system: it asserts that there is a couple. -/
+theorem not_qthm_star56_24_no_individuals (S : Sys emptyModel.den) :
+    ¬ QThm S (∃!ₖ (𝟐̇ₖ : Sym emptyModel.den (.cls (.rel (.ind .ind) (.ind .ind))))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys emptyModel.den) := ⟨rfl⟩
+  have t := QL.t2_08 (S := ⟨S.compr, true, S.style⟩) (.atom "T" [])
+  have e : QThm ⟨S.compr, true, S.style⟩ (imp (∃!ₖ (𝟐̇ₖ : Sym emptyModel.den (.cls (.rel (.ind .ind) (.ind .ind)))))
+      (symEx (k := .ind .ind) fun _ => symEx (k := .ind .ind) fun _ => imp (.atom "T" []) (.atom "T" []))) :=
+    QThm.mp (q10_11 fun ρ => qsyl (qiffMp (q56_1 (k := .ind .ind) (l := .ind .ind) (Arg.app (.rel (.ind .ind) (.ind .ind)) ρ)))
+      (q10_11_28 fun _ => q10_11_28 fun _ => qput t)) (qiffMp (q10_23 _ _))
+  not_qthm_of_countermodel emptyModel rfl (QThm.mp (qthm_withRed h) e)
 /-- ✱56·26 is not a theorem for every Lean function R of two classes, in any system: if none gives R, the member on the
     right holds of it. -/
 theorem not_qthm_star56_26_without_given (S : Sys tagModel.den) :

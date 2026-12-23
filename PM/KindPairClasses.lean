@@ -66,12 +66,13 @@ theorem qsym14_124 [Reducibility S] (R : Sym V (.rel k l)) :
     qsyl (b φ θ) (q11_36 F φ θ))                                                  -- (5).✱11·11·34·45 (6)
   qiffI (qcomp h1 h3) h6                                                          -- (1).(4).(6)
 
-/-- If A belongs to a function, E!A'X for every X that a predicative function gives, and for no other; -/
+/-- If A belongs to a function, E!A'X for every X that a predicative function gives, and for no other. -/
 theorem KRel.existsIff [Reducibility S] {A : Sym V (.rel m l)} {F : Sym V l → Sym V m} (h : KRel S A F) (X : Sym V l) :
     QThm S (iff (symE (A ʻₖ X)) (symGiven X)) :=
   qiffI (qfnGiven A X) (qgivenImp (G := fun X => symE (A ʻₖ X)) (Kind.ext_ex fun _ => Kind.ext_all fun _ =>
     Kind.ext_iff (qextHoldsR A _) (Kind.ext_const _)) (fun φ => (h.is ((Arg.isKind l).red_p φ)).exists1) X)
-/-- so that ✱37·106 for A, `X ∈ Ă''β . ≡ . A'X ∈ β`, holds without E!A'X as a hypothesis: each member asserts it. -/
+/-- If A belongs to a function, then `X ∈ Ă''β . ≡ . A'X ∈ β` (✱37·106). E!A'X is not a hypothesis: each member
+    asserts it. -/
 theorem KRel.convMem [Reducibility S] {A : Sym V (.rel m l)} {F : Sym V l → Sym V m} (h : KRel S A F)
     (β : Sym V (.cls m)) (X : Sym V l) :
     QThm S (iff (X ∈ₖ Ăₖ ʻʻₖ β) (symDesc (A ʻₖ X) fun Y => Y ∈ₖ β)) :=
@@ -96,8 +97,9 @@ theorem qfillUnit [Reducibility S] (α : Sym V (.cls k)) {x : Sym V k} (hx : QTh
 
 /-! ## Under (∃x, y) -/
 
-/-- If G(z, y) implies that A is equivalent to z = x, then `(∃z, y) . G(z, y) : A : ≡ . (∃y) . G(x, y)`, for a G
-    extensional in z and an x that a predicative function gives (✱11·45, ✱13·195). -/
+/-- If G(z, y) implies that A is equivalent to z = x, for all z and y that predicative functions give, then
+    `(∃z, y) . G(z, y) : A : ≡ . (∃y) . G(x, y)`, for a G extensional in z and an x that a predicative function gives
+    (✱11·45, ✱13·195). -/
 theorem qpickFirst [Reducibility S] {G : Sym V k → Sym V l → QF V} (hG : ∀ y, Kind.Ext S (Arg.el k) fun z => G z y)
     {A : QF V} {x : Sym V k} (hx : QThm S (symGiven x))
     (h : ∀ φ θ, QThm S (imp (G (Arg.app k φ) (Arg.app l θ)) (iff A (Arg.app k φ =ₖ x)))) :
@@ -111,7 +113,8 @@ theorem qpickFirst [Reducibility S] {G : Sym V k → Sym V l → QF V} (hG : ∀
         q10_11_281 fun _ => qiffTrans (qex_and_perm _ _) (QL.t4_3 _ _)
     _ ≡ symEx (fun y => G x y) := QThm.mp hx (qsym13_195Under (ψ := fun z => symEx fun y => G z y)
         (Kind.ext_ex fun θ => hG (Arg.app l θ)) (QL.t2_08 _))                     -- ✱13·195
-/-- The same for the second variable: `(∃z, y) . G(z, y) : A : ≡ . (∃z) . G(z, x)`. -/
+/-- If G(z, y) implies that A is equivalent to y = x, for all z and y that predicative functions give, then
+    `(∃z, y) . G(z, y) : A : ≡ . (∃z) . G(z, x)`, for a G extensional in y and an x that a predicative function gives. -/
 theorem qpickSecond [Reducibility S] {G : Sym V k → Sym V l → QF V} (hG : ∀ z, Kind.Ext S (Arg.el l) (G z))
     {A : QF V} {x : Sym V l} (hx : QThm S (symGiven x))
     (h : ∀ φ θ, QThm S (imp (G (Arg.app k φ) (Arg.app l θ)) (iff A (Arg.app l θ =ₖ x)))) :
@@ -126,8 +129,8 @@ theorem qputCouple [Reducibility S] (hx : QThm S (symGiven x)) (hy : QThm S (sym
     (hC : Kind.Ext S (Arg.el (.rel k l)) C) (R : Sym V (.rel k l)) :
     QThm S (imp (symCouple x y fun P => R =ₖ P) (iff (C R) (C (symPair x y)))) :=
   qsyl (qiffMp (qcouple hx hy (Kind.ext_eqR (Arg.isKind (.rel k l)) R))) (hC R _)
-/-- What holds of ŷ(y = x) ↑ ẑ(z = y) for every x and y holds of R if (∃x, y) . R = x ↓ y, for an extensional
-    proposition (✱11·11·35). -/
+/-- What holds of ŷ(y = x) ↑ ẑ(z = y) for every x and y of the forms `Arg.app k φ` and `Arg.app l θ` holds of R if
+    (∃x, y) . R = x ↓ y, for an extensional proposition (✱11·11·35). -/
 theorem qexCouple [Reducibility S] {C : Sym V (.rel k l) → QF V} (hC : Kind.Ext S (Arg.el (.rel k l)) C)
     (h : ∀ φ θ, QThm S (C (symPair (Arg.app k φ) (Arg.app l θ)))) (R : Sym V (.rel k l)) :
     QThm S (imp (symEx fun x => symEx fun y => symCouple x y fun P => R =ₖ P) (C R)) :=
