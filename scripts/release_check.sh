@@ -9,7 +9,8 @@
 #     requiring nanoda's pin to be upstream's head still; tests/run_all.sh runs them too, so the standing
 #     checks are run without them (SKIP_EXTERNAL=1) and they run once, here;
 #   - the full statement mutation (scripts/mutation/mutate.py --full, docs/STATEMENT_MUTATION.md): all
-#     statements of ✱1–✱5 and from ✱9 on, the proof scripts re-elaborated, hypotheses recompiled. With
+#     statements of ✱1–✱5 and, from ✱9 on, the theorems whose names are `q`, `QL.t` or `F9.f` and a number and
+#     nothing else, which include generated lifts and helpers; the proof scripts re-elaborated, hypotheses recompiled. With
 #     ✱56, 2312 s with 2 jobs and at most 1.5 GiB for one process (measured on the code of 46ccd5b, a
 #     machine doing other work; docs/STATEMENT_MUTATION.md, "Results"). A direct comparison stops after a
 #     fixed number of steps, a mutant left undecided fails the run, and the meta-program may use 8000 MB;

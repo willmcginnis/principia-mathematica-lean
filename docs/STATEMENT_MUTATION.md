@@ -1,22 +1,21 @@
 # Statement mutation: are statements tied to their proofs and to PM?
 
-A trial (the maintainer's rulings on tiered checks and on the statement-mutation trial), now standing in two
-tiers (the maintainer's ruling on checks: the full suite runs on our own machines, a small fast subset on
-time-limited remotes and on the export path). `--quick` is a step of `tests/run_all.sh` and a check an
-export must pass before upload; `--full` is part of `scripts/release_check.sh` ([Where it
-runs](#where-it-runs)).
+A *mutant* is a statement with one change. The full run rejected all 22,915 mutants of 1,980 statements against their
+original proof terms. None was undecided ([Results](#results)). From ✱9 on this check makes no comparison with PM's text
+([below](#what-this-says-about-the-tie-to-pms-text)).
 
-**The result.** A *mutant* is a statement with one change. Of 22,915 mutants of 1,980 statements, all that the check takes
-from ✱1–✱5 and ✱9–✱56, no proof accepts one, and none is left undecided ([Results](#results)). **What this does not show:**
-from ✱9 on, nothing here compares a statement with PM's text ([below](#what-this-says-about-the-tie-to-pms-text)).
+There are two commands ([How to run](#how-to-run), [Where it runs](#where-it-runs)):
 
-Lean's kernel checks every proof, so mutating a proof teaches nothing. What a kernel check does not show is
-that the statement says what it should. A statement can be weaker than intended (a premise it does not
-need, or one its proof never uses) or wrong in a way a proof can still reach. This trial asks two
-questions:
+- `python3 scripts/mutation/mutate.py --quick`, on a sample, is a step of `tests/run_all.sh` and a check an export must pass
+  before upload;
+- `python3 scripts/mutation/mutate.py --full`, on all the statements, is a step of `scripts/release_check.sh`.
 
-- **Is each statement tied to its proof?** Change the statement a little. If the original proof still
-  goes through, the proof does not depend on the part that changed.
+Lean checks a proof against the statement supplied. We change the statement and ask whether the original proof still
+fits. A surviving change may be an equivalent reformulation. A proof that Lean accepts can still have a statement that
+is weaker than intended (it has a premise that it does not need, or one that its proof never uses) or wrong in another
+way. We ask two questions:
+
+- **Is each statement tied to its proof?** Change the statement a little. Does the original proof still fit?
 - **Is each statement tied to PM's text?** For ✱1–✱5 the statements are generated from the transcription
   (`scripts/gen_lean.py`), and `PM/Statements.lean` checks each one with a truth table. A misreading that
   is still a tautology passes that check. The question is whether anything else would catch it.
@@ -86,9 +85,12 @@ A copy on which Lean neither succeeds nor reports an error, because it was kille
 
 - **✱1–✱5:** every `t…` and `pm2_7…` theorem with a statement `Thm (s… p q …)`, and ✱1·2–✱1·6 against
   `Thm`'s constructors. The definition `s…` is unfolded, and its formula is mutated.
-- **From ✱9 on** (✱9–✱25, ✱30–✱38, ✱40–✱43 and ✱50–✱56 so far): the numbered propositions `q…`, `QL.t…` and `F9.f…`.
-- **Not taken:** numbered theorems whose name has a suffix (`q14_21_neg`, `q23_45_iff`, `F9.f9_31_printed`) or stands in a
-  namespace of its own. `--full` prints how many there are.
+- **From ✱9 on** (✱9–✱25, ✱30–✱38, ✱40–✱43 and ✱50–✱56 so far): the theorems concluding in `QThm` or `Thm9` whose names begin
+  `PM.q`, `PM.QL.t` or `PM.F9.f` and continue with a digit and then only digits and underscores. These include the 188
+  generated lifts `QL.t…` and helpers such as `q10_11_27`, so they are not the numbered assertions that
+  [PROGRESS.md](PROGRESS.md#units) counts.
+- **Not taken:** the other numbered theorems, whose name has a suffix (`q14_21_neg`, `q23_45_iff`, `F9.f9_31_printed`) or
+  stands in a namespace of its own. The full run reports 58 of them.
 
 Each statement gets a fixed family of one-change mutants:
 
@@ -101,13 +103,18 @@ Each statement gets a fixed family of one-change mutants:
 | `substOcc` | one occurrence of a variable replaced by another of the same type. This is the shape of the ebook's slip in ✱1·4, `q ∨ p` read as `p ∨ p` ([FIDELITY.md](FIDELITY.md)) |
 | `swap` | two variables of the same type exchanged throughout: a renaming of a schema, so the same proposition. Kept as a control |
 
+The first four operators descend through recognized connectives, binders and wrappers only. Variable changes use
+explicit parameters of the same type occurring in the formula. Two mutants of a statement can be the same formula, as
+where ∼p is negated and where the p in it is; each is counted.
+
 Each mutant gets two results:
 
 - **Does the original proof term check against it?** `Kernel.check` infers the proof's type once, and
   the kernel's `Kernel.isDefEq` compares it with the mutant, after both are brought to normal form by
   the kernel's own reductions ([below](#how-a-mutant-is-compared)). The answer is *accepted*, *rejected*, or
   *not decided*, when the kernel is stopped before it has one ([below](#not-decided)).
-- **Is it a tautology?** This uses the repository's own test `F.isTaut`, evaluated by the kernel. From
+- **Is it a tautology?** This uses the repository's own test `F.isTaut`. It runs as compiled code in quick mode and by
+  kernel reduction otherwise. From
   ✱9 on the test is run on the propositional skeleton: each subformula not built by a connective
   (`(x).φx`, `φx`, …) becomes an atom.
 
@@ -284,9 +291,9 @@ So the run checks the normal forms for what the table needs:
   - metadata (`mdata`) and `let` (`letE`): `Kernel.whnf` removes metadata and reduces a `let` at the
     root, so neither survives; a loose bound variable (`bvar`) or a metavariable (`mvar`) cannot occur
     in a closed term whose binders are opened with variables. If one were met, the comparison would fall back.
-- **The response.** If anything in a statement's normal forms is flagged, every comparison of that
-  statement is decided by `direct` instead, and the normal forms of its remaining mutants are not
-  computed. Such a finding costs time, never the verdict.
+- **The response.** If anything in a statement's normal forms is flagged, the flagged comparison and all subsequent
+  comparisons of that statement are decided by `direct` instead, and the normal forms of its remaining mutants are not
+  computed. A comparison made before the finding keeps its verdict: its own two normal forms were clean.
 - **Across the mutants of a statement.** The mutants of a statement share the normal forms' state:
   the memo of normal forms, the shared copies, the set of subterms checked, and what the audit found.
   The audit holds for each comparison because of what that state may contain. A subterm is in the
@@ -309,8 +316,8 @@ So the run checks the normal forms for what the table needs:
   kernel's algorithm finds every equality of its own relation; both methods rely on it. So this is a
   conservative syntactic check with a fallback, not a proof of transitivity. The side-by-side check
   below is the evidence for the rest.
-- **A mutant that is not well typed** would be rejected on its normal forms, where `direct` leaves it undecided. The
-  tool does not check that each mutant is well typed: the check of all of them by the kernel had not ended after
+- **A mutant that is not well typed** may be counted as rejected if normalization succeeds. A direct type-checking error
+  leaves it undecided. The tool does not check that each mutant is well typed: the check of all of them by the kernel had not ended after
   19 minutes when it was tried. None is known. Every operator exchanges a part for one of the same type, which keeps a
   term well typed unless the type of another part depends on it.
 - **The result** (MEASURED, the full run under [How to run](#how-to-run), [measured
@@ -420,9 +427,9 @@ only judge.
 | ✱55·632 | 25 | 4 | 503 s | 4.7 s |
 | ✱55·64 | 33 | 6 | 496 s | 6.0 s |
 
-`tests/test_statement_mutation.py` reruns the side-by-side check on a fixed sample of 19 statements, one
-from each module with mutants up to ✱25 and three from ✱38 on (about 20 s). That test is part of
-`tests/run_all.sh`.
+`tests/test_statement_mutation.py` reruns the side-by-side check on a fixed sample of 19 statements (about 20 s). The
+sample takes 16 statements through ✱25, one per module except `PM.Star12`, and ✱38·1, ✱50·1 and ✱55·1. That test is part
+of `tests/run_all.sh`.
 
 **Time by chapter** (MEASURED, [measured code](#measured-code)). The time spent comparing, normal forms
 and their audit included:
@@ -475,7 +482,8 @@ therefore exactly the ones a proof by decision procedure could still prove.
 
 A direct comparison can take the kernel hours, and many gigabytes of memory. So it is stopped, and
 the mutant is then **not decided**: nothing is known of it. It is not counted as rejected, nor as accepted.
-Every run prints how many there are and lists them by statement with the reason. One that
+Quick and full list undecided mutants with reasons, by statement. Comparison mode reports aggregate stops, for each
+module. In quick and full one that
 `scripts/mutation/expected.json` does not list under `undecided` makes the run fail, and so does, in `--full`,
 one listed there that is decided after all.
 
@@ -484,7 +492,7 @@ empty (MEASURED, the full run on `46ccd5b`, [Results](#results)).
 
 What stops the kernel:
 
-- **Its own steps**, 20,000,000 for one comparison (`--direct-steps N` sets another bound, 0 none). A step is
+- **Its own steps**, with the default bound of 20,000,000 for one comparison (`--direct-steps N` sets another, 0 none). A step is
   one entry into the kernel's type inference, weak head reduction or comparison. The kernel counts them itself, for
   the option `maxHeartbeats`; no clock and no measure of memory enters, so the same comparison stops at the same step
   on every machine with the same Lean. The count runs on from one check to the next within a thread, so each
@@ -635,27 +643,42 @@ all 1186 tautological mutants of ✱1–✱5.
 | harmless: PM's own superfluous premise | an unused hypothesis that PM's statement also has (cite the page) | none |
 | our transcription weaker or stronger than PM | an unused hypothesis PM does not have, or a mutant accepted because our statement says less than PM's | none |
 | a proof that does not use what it claims | an unused hypothesis the docstring or ledger says is used | none |
-| decision procedure instead of PM's derivation | a tautological, non-renaming mutant whose proof script still compiles | none |
+| a script that may decide the formula instead of following PM's derivation | a tautological, non-renaming mutant whose proof script still compiles | none |
 | equivalent mutant | a renaming (`swap`), or a mutant definitionally equal to the statement | 14 script-level `swap`s in the run above; none in the run on the Lean code of `1b3c4e6` |
 
 Findings that have been examined are listed, with their category, in `scripts/mutation/expected.json`.
 Anything else makes the run fail, and so does an entry that `--full` no longer finds.
 
-The same file lists how many statements and mutants each module has, and `--full` fails if a module has more or
-fewer, so that a part of the check cannot fall away unseen. A statement without a mutant fails every run. After a
-chapter is added, the run fails and prints the new numbers, to be put in the file.
-`tests/test_statement_mutation.py` compares the numbers of statements with the source files, without Lean.
+A part of the check should not fall away unseen:
+
+- **Which statements and mutants there are.** The same file has, for each module, the number of statements, the number of
+  mutants, and a digest of which they are: the name of each statement, and the operator, the number and the text of each
+  mutant. `--full` fails on any difference, and `--quick` on one in its sample. Equal numbers would not do, since one
+  mutant could be lost and another gained. After a chapter is added, the run fails and prints what to put in the file.
+  `tests/test_statement_mutation.py` compares the numbers of statements with the source files, without Lean.
+- **In every mode,** `--compare-methods` included, a statement without a mutant fails the run, and so does one whose own
+  record gives another number of mutants than there are, and a statement or a mutant with two records.
+- **What counts as a rejection by a proof script.** Only an error of Lean's in the theorem. The run fails if whether a mutant
+  of ✱1–✱5 is a tautology is not known, or if the mutant has no source or one with a part that was not rendered; if there is
+  an error in the mutant's own definition, or outside the statements; if Lean panics, or ends in any other way than with
+  exit code 0 and no error or 1 and an error; and if Lean stops at a limit of its own (steps, recursion, memory). Before
+  release 11.0.0 the tool looked only at how Lean ended, and only where a hypothesis is replaced.
 
 ### What a survivor would mean
 
-- **An unused hypothesis.** The theorem holds without it. Either PM's statement has the premise too
-  (harmless; the page should be cited), or our transcription added it (weaker than PM), or a docstring or
-  ledger row claims a use the proof does not make.
+An unused binder or surviving script calls for inspection.
+
+- **An unused hypothesis.** The proof does not use it, so the theorem holds without it. PM's statement may have the
+  premise too (harmless; the page should be cited), our transcription may have added it (weaker than PM), or a docstring
+  or ledger row may claim a use the proof does not make.
 - **A mutant accepted by the proof term.** The mutant is definitionally equal to the statement: the
   operator produced an equivalent formula, or the statement's definition is looser than it reads.
-- **A tautological, non-renaming mutant accepted by the proof script.** The script decides the formula
-  rather than following PM's derivation. That is a fidelity question for the proof, not a wrong statement.
-- **A non-tautology accepted by anything.** Soundness is broken. This is an alarm.
+- **A tautological, non-renaming mutant accepted by the proof script.** The script may decide the formula rather than
+  follow PM's derivation, or it may prove an equivalent reformulation. That is a question about the proof, not a wrong
+  statement.
+- **A non-tautology.** A verified proof of a non-tautology in ✱1–✱5 would contradict soundness (`PM.sound`). From ✱9 on the
+  propositional skeleton may omit reasoning essential to the proof, so a mutant whose skeleton is no tautology can have
+  one.
 
 ### What this says about the tie to PM's text
 
@@ -668,11 +691,10 @@ The other 23 are mutants of the primitive propositions ✱1·2–✱1·6. They h
 check is their only check here. That check ties each constructor to the definition `s1_…` it is declared
 with, and to nothing more: no replay derives a primitive proposition.
 
-What ties the statement to the printed text itself is the generator from `data/vol1.jsonl`. Mutation
-cannot check that. `tests/test_regeneration.py` does: it runs the generators in a scratch copy and
-requires `PM/Statements.lean`, `PM/QuantLift.lean` and every other generated file to come out byte for
-byte as committed. It fails on a line added by hand to any of them, and on a formula of `data/vol1.jsonl`
-changed without regenerating.
+The statements of ✱1–✱5 are generated from `data/vol1.jsonl`. `tests/test_regeneration.py` checks that the committed
+generated files agree byte for byte with regeneration from the repository's data. It fails on a line added by hand to any
+of them, and on a formula of `data/vol1.jsonl` changed without regenerating. Agreement of that data with the printed text
+is a separate question, which neither check asks.
 
 From ✱9 on the statements are written by hand, with PM's formula quoted in each docstring. This trial
 does not compare them with the text.
@@ -802,10 +824,10 @@ What is wired now:
     was skipped and why, and for a commit that has the tool the option fails the check.
 - **`--full` is run by hand**, in `scripts/release_check.sh`, with the other long checks, which from release
   5.0.0 on must pass before a release is pushed ([VERIFICATION.md](VERIFICATION.md#the-long-checks)). That means all of Part 2 and the
-  re-elaboration. The re-elaboration is the part that can tell a proof by PM's derivation from a proof by
-  decision. It runs on our own machines only ([its time](#results)).
+  re-elaboration, which can show that a script proves more formulas than its statement. It runs on our own machines only ([its time](#results)).
 - **Hypothesis recompilation stays part of `--full`** (the maintainer's ruling 68). The
   recommendation called it optional: it found nothing beyond the term analysis. It took 313 s in the run on
   `608ba9d`, with ✱25, and costs only time on our own machines.
-- **The link to PM's text** that mutation cannot check is now `tests/test_regeneration.py`, a test in
-  `tests/run_all.sh` ([above](#what-this-says-about-the-tie-to-pms-text)).
+- **The generated statements** are compared with their data by `tests/test_regeneration.py`, a test in `tests/run_all.sh`.
+  Whether that data agrees with the printed text is a separate question
+  ([above](#what-this-says-about-the-tie-to-pms-text)).

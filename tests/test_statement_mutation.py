@@ -141,13 +141,13 @@ class BuildFirst(unittest.TestCase):
 REFUSED = (1, {5}, "x.lean:5:6: error: type mismatch")   # what Lean answers when a hypothesis is needed
 
 
-def run_full(answer=REFUSED, part2=(), listed=(), counts=None):
+def run_full(answer=REFUSED, part2=(), listed=(), counts=None, reelab=(), mode="--full"):
     """`mutate.py --full` with the records of the meta-program and Lean's answer replaced, so that no Lean runs:
     (exit code, output). `part2` is added to the records, `listed` to the `undecided` list of expected.json.
-    Its `counts` are those of the records, unless `counts` gives others."""
+    Its `counts` are those of the records, unless `counts` gives others. `reelab` is what `run_reelab` finds."""
     slip = {"part": "mut", "decl": "PM.Thm.perm", "op": "substOcc q p", "i": 1, "taut": False, "survives": False,
             "src": "(PM.F.imp (PM.F.or p q) (PM.F.or p p))"}
-    perm = {**statement("PM.Thm.perm"), "module": "PM.Basic", "isF": True}
+    perm = {**statement("PM.Thm.perm"), "module": "PM.Basic", "isF": True, "taut": True, "src": "s"}
     n = Counter(r["decl"] for r in part2 if r["part"] == "mut")
     part2 = [{"mutants": n[r["decl"]], **r} if r["part"] == "stmt" else r for r in part2]
     recs = [{"part": "hypSummary", "theorems": 1, "hypotheses": 1, "byKind": [], "plantedFlagged": [],
@@ -155,7 +155,7 @@ def run_full(answer=REFUSED, part2=(), listed=(), counts=None):
             *part2]
     expected = json.loads(mutate.EXPECTED.read_text(encoding="utf-8"))
     expected["undecided"] = [{"id": x, "class": "not decided (bound)"} for x in listed]
-    expected["counts"] = counts if counts is not None else mutate.count_mutants(
+    expected["counts"] = expected["quick"] = counts if counts is not None else mutate.count_mutants(
         [r for r in recs if r["part"] == "stmt"], [r for r in recs if r["part"] == "mut"])
     with tempfile.TemporaryDirectory() as d:
         path = pathlib.Path(d) / "expected.json"
@@ -166,10 +166,10 @@ def run_full(answer=REFUSED, part2=(), listed=(), counts=None):
                 mock.patch.object(mutate, "build", lambda: None), \
                 mock.patch.object(mutate, "run_meta", lambda *a, **kw: recs), \
                 mock.patch.object(mutate, "audit_report", lambda recs: None), \
-                mock.patch.object(mutate, "run_reelab", lambda *a: []), \
+                mock.patch.object(mutate, "run_reelab", lambda *a: list(reelab)), \
                 mock.patch.object(mutate, "module_lines", lambda module: SOURCE.split("\n")), \
                 mock.patch.object(mutate, "lean", lambda path, env=None: answer), \
-                mock.patch.object(sys, "argv", ["mutate.py", "--full", "--jobs", "1"]), \
+                mock.patch.object(sys, "argv", ["mutate.py", mode, "--jobs", "1"]), \
                 contextlib.redirect_stdout(io.StringIO()) as out:
             try:
                 mutate.main()
@@ -203,6 +203,77 @@ def statement(decl, control=True, why=None):
 def mutant(decl, i, survives, why=None):
     return {"part": "mut", "decl": decl, "op": "negate", "i": i, "survives": survives, "undecided": why,
             "taut": False, "src": "", "mutant": "p.neg"}
+
+
+class Replayed(unittest.TestCase):
+    """The replay of the proof scripts of ✱1–✱5: only an error of Lean's in the theorem is a rejection. A review found
+    that an unknown tautology result, a missing source, a fault of the rendering and Lean's giving up at a limit could
+    each pass for one, or be passed over. No Lean runs, but for `test_what_lean_says_when_it_gives_up`."""
+
+    BLOCKS = [("control", 2, 4, 6), ("negate#0", 7, 9, 11), ("negate#1", 12, 14, 16)]
+    TAUT = {("PM.x", "negate#0"): True, ("PM.x", "negate#1"): False}
+    F = {**statement("PM.f"), "isF": True, "taut": True, "src": "p"}
+
+    def results(self, rc, errs, out=""):
+        return {r["key"]: (r["compiles"], r["noVerdict"])
+                for r in mutate.reelab_results("PM.x", self.BLOCKS, rc, errs, out, self.TAUT)}
+
+    def test_an_error_in_the_theorem_is_a_rejection(self):
+        self.assertEqual(self.results(1, {9, 15}), {"control": (True, None), "negate#0": (False, None),
+                                                    "negate#1": (False, None)})
+        self.assertEqual(self.results(0, set())["negate#0"], (True, None))
+
+    def test_an_error_in_the_definition_is_not(self):
+        got = self.results(1, {8, 9, 15})
+        self.assertEqual(got["negate#0"], (None, "an error in the mutant's own definition"))
+        self.assertEqual(got["negate#1"], (False, None))
+
+    def test_a_limit_is_not(self):
+        out = ("x.lean:9:2: error: maximum recursion depth has been reached\nuse `set_option maxRecDepth <num>`\n"
+               "x.lean:15:2: error: type mismatch\n  h\n")
+        got = self.results(1, {9, 15}, out)
+        self.assertEqual((got["negate#0"], got["negate#1"]), ((None, "Lean stopped at a limit"), (False, None)))
+
+    def test_no_proper_end_is_not(self):
+        for rc, errs, out in ((137, {9}, ""), (1, set(), ""), (0, {9}, ""), (0, set(), "PANIC at x"), (1, {1}, ""),
+                              (1, {17}, "")):
+            with self.subTest(rc=rc, errs=errs, out=out):
+                self.assertEqual({c for c, _ in self.results(rc, errs, out).values()}, {None})
+
+    def test_it_fails_the_run(self):
+        ok = {"decl": "PM.x", "key": "negate#0", "compiles": False, "noVerdict": None, "taut": True}
+        self.assertEqual(run_full(reelab=[ok])[0], 0)
+        for key in ("control", "negate#0"):
+            code, out = run_full(reelab=[{**ok, "key": key, "compiles": None, "noVerdict": "Lean stopped at a limit"}])
+            self.assertEqual(code, 1, out)
+            self.assertIn(f"no verdict on PM.x:{key}, re-elaborated: Lean stopped at a limit", out)
+
+    def test_a_mutant_that_is_not_classified_fails(self):
+        m = {**mutant("PM.f", 0, False), "src": "q"}
+        self.assertEqual(mutate.unclassified([self.F, statement("PM.y")], [m, mutant("PM.y", 0, False)]), [])
+        for change, why in (({"taut": None}, "whether it is a tautology is not known"), ({"src": ""}, "it has no source"),
+                            ({"src": "(PM.F.neg ?)"}, "a part of it was not rendered")):
+            for mode in ("--full", "--quick"):
+                with self.subTest(change=change, mode=mode):
+                    code, out = run_full(part2=[self.F, {**m, **change}], mode=mode,
+                                         reelab=[{"decl": "PM.f", "key": "control", "compiles": True, "taut": True}])
+                    self.assertEqual(code, 1, out)
+                    self.assertIn(f"not classified: PM.f:negate#0 ({why})", out)
+            self.assertEqual(mutate.unclassified([{**self.F, **change}], []), [f"not classified: PM.f ({why})"])
+
+    def test_what_lean_says_when_it_gives_up(self):
+        """Runs Lean (about 2 s): the messages of its limits are among those that `gave_up` knows, and that of a wrong
+        proof is not."""
+        with tempfile.TemporaryDirectory() as d:
+            path = pathlib.Path(d) / "x.lean"
+            path.write_text("example : (List.range 9999).length = 9999 := by decide\n"
+                            "set_option maxHeartbeats 1 in\ntheorem t (p q r s : Prop) : (p ∧ q) ∧ r ∧ s → (s ∧ r) ∧ q ∧ p :=\n"
+                            "  by simp_all\nexample : 1 = 2 := rfl\n", encoding="utf-8")
+            rc, errs, out = mutate.lean(path)
+        self.assertIsNone(mutate.no_verdict(rc, errs, out), out)
+        self.assertIn(5, errs, out)
+        self.assertEqual(mutate.gave_up(out), errs - {5}, out)
+        self.assertGreaterEqual(len(errs), 3, out)
 
 
 class NotDecided(unittest.TestCase):
@@ -281,32 +352,36 @@ class NotDecided(unittest.TestCase):
 
 
 class Counted(unittest.TestCase):
-    """A part of the check cannot fall away unseen: --full compares the statements and mutants of each module with
-    those that expected.json lists, and every statement must have a mutant, and as many records of mutants as
-    its own record says. No Lean runs."""
+    """A part of the check cannot fall away unseen: --full and --quick compare the statements and mutants of each module
+    with those that expected.json lists, by number and by a digest of which they are, and in every mode a statement must
+    have a mutant, and as many records of mutants as its own record says, and nothing two records. No Lean runs."""
 
     PART2 = [statement("PM.x"), mutant("PM.x", 0, False), mutant("PM.x", 1, False)]
-    BASIC = {"PM.Basic": [1, 1]}
+    BASIC = {"PM.Basic": [1, 1, "b32c3fd4929b8b93"]}
 
     def fails(self, message, **kw):
         code, out = run_full(**kw)
         self.assertEqual(code, 1, out)
         self.assertIn(message, out[out.index("FAILED:"):])
 
+    def counts(self, part2):
+        """The `counts` of expected.json for a run with these records."""
+        return {**self.BASIC, **mutate.count_mutants([part2[0]], part2[1:])}
+
     def test_the_listed_numbers_pass(self):
-        code, out = run_full(part2=self.PART2, counts={**self.BASIC, "PM.M": [1, 2]})
+        code, out = run_full(part2=self.PART2, counts=self.counts(self.PART2))
         self.assertEqual(code, 0, out)
         self.assertIn("each of the 2 modules: as listed in expected.json, 2 and 3 in all", out)
 
     def test_any_other_number_fails(self):
-        for listed in ([1, 3], [1, 1], [2, 2], [0, 2]):
+        for listed in ([1, 3, "x"], [1, 1, "x"], [2, 2, "x"], [0, 2, "x"]):
             with self.subTest(listed=listed):
                 self.fails(f"counts of PM.M: 1 statements and 2 mutants, where expected.json lists {listed[0]} and "
                            f"{listed[1]}", part2=self.PART2, counts={**self.BASIC, "PM.M": listed})
 
     def test_a_module_that_is_gone_or_new_fails(self):
         self.fails("counts of PM.M: 0 statements and 0 mutants, where expected.json lists 1 and 2",
-                   counts={**self.BASIC, "PM.M": [1, 2]})
+                   counts=self.counts(self.PART2))
         self.fails("counts of PM.M: 1 statements and 2 mutants, where expected.json lists 0 and 0",
                    part2=self.PART2, counts=self.BASIC)
 
@@ -317,6 +392,37 @@ class Counted(unittest.TestCase):
         self.fails("PM.x: its record gives 3 mutants, and 2 have a record",
                    part2=[{**self.PART2[0], "mutants": 3}, *self.PART2[1:]])
         self.fails("a mutant of PM.y, which has no record", part2=[*self.PART2, mutant("PM.y", 0, False)])
+
+    def test_others_in_the_same_number_fail(self):
+        """A review's cases: one mutant lost and another gained, or two exchanged, so that no number changes."""
+        listed = self.counts([self.PART2[0], *({**m, "mutant": x} for m, x in zip(self.PART2[1:], "ab"))])
+        for a, b in (((0, "a"), (2, "b")), ((0, "b"), (1, "a")), ((0, "a"), (1, "a"))):
+            for mode in ("--full", "--quick"):
+                with self.subTest(a=a, b=b, mode=mode):
+                    self.fails("mutants of PM.M: as many as expected.json lists, but not the same", mode=mode, counts=listed,
+                               part2=[self.PART2[0], *({**mutant("PM.x", i, False), "mutant": x} for i, x in (a, b))])
+
+    def test_two_records_of_one_fail(self):
+        self.fails("two records of the mutant PM.x:negate#0", part2=[*self.PART2, self.PART2[1]])
+        self.fails("two records of the statement PM.x", part2=[*self.PART2, self.PART2[0]])
+
+    def test_compare_methods_counts_too(self):
+        """A review's case: one statement asked for has no mutant, and another supplies the verdicts."""
+        both = {"controlDirect": True, "controlNormal": True, "defeqMs": 0, "normalMs": 0}
+        part2 = [{**statement("PM.x"), **both, "mutants": 1}, {**mutant("PM.x", 0, False), "survivesDirect": False,
+                                                              "survivesNormal": False}]
+        for more, code in (([], None), ([{**statement("PM.y"), **both, "mutants": 0}], 1)):
+            with mock.patch.object(mutate, "build", lambda: None), mock.patch.object(mutate, "audit_report", lambda r: None), \
+                    mock.patch.object(mutate, "run_meta", lambda *a, **kw: part2 + more), \
+                    mock.patch.object(sys, "argv", ["mutate.py", "--compare-methods", "--only", "PM.x"]), \
+                    contextlib.redirect_stdout(io.StringIO()) as out:
+                got = None
+                try:
+                    mutate.main()
+                except SystemExit as e:
+                    got = e.code
+            self.assertEqual(got, code, out.getvalue())
+            self.assertEqual("no mutant of PM.y" in out.getvalue(), bool(more))
 
     def test_the_list_covers_the_chapters(self):
         """Without Lean: each file PM/Star*.lean has in `counts` as many statements as it has theorems named by a
@@ -333,7 +439,7 @@ class Counted(unittest.TestCase):
     def test_the_page_has_the_same_totals(self):
         counts = json.loads(mutate.EXPECTED.read_text(encoding="utf-8"))["counts"].values()
         page = " ".join((ROOT / "docs" / "STATEMENT_MUTATION.md").read_text(encoding="utf-8").split())
-        totals = f"{sum(b for _, b in counts):,} mutants of {sum(a for a, _ in counts):,} statements"
+        totals = f"{sum(c[1] for c in counts):,} mutants of {sum(c[0] for c in counts):,} statements"
         self.assertTrue(totals in page, f"docs/STATEMENT_MUTATION.md does not say {totals!r}")
 
     def test_a_panic_fails(self):
