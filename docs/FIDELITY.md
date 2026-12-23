@@ -40,7 +40,7 @@ it combines with `replay2_ledger.json`.
 ## Glue
 
 `glue` is a separate field of the ✱11, ✱13, ✱14, ✱20, ✱21, ✱22, ✱23, ✱24, ✱25, ✱30–✱38, ✱40–✱43 and
-✱50–✱52 ledgers. It leaves `fidelity` unchanged and
+✱50–✱54 ledgers. It leaves `fidelity` unchanged and
 lists the propositions a proof uses only for structural moves PM leaves unstated, each with its kind
 (`glue_kind`):
 
@@ -86,7 +86,7 @@ same Lean statement as the line before, and the proof uses nothing for it. Such 
 definition itself (✱14·01) is listed in `cited_used` only where the proof states or uses the Lean
 declaration that realizes it (`QF.desc`).
 
-`Checks/LedgerCheck.lean` applies these rules to every row of the ledgers of ✱11–✱25, ✱30–✱38, ✱40–✱43 and ✱50–✱52, and of ✱9's own ledger,
+`Checks/LedgerCheck.lean` applies these rules to every row of the ledgers of ✱11–✱25, ✱30–✱38, ✱40–✱43 and ✱50–✱54, and of ✱9's own ledger,
 in both directions: each proposition a proof uses is listed in its row, and each proposition a row claims
 as used (`cited_used`, `extra_used`, `glue`) is used by its proof, through helpers; a definition counts as
 used where its realizing declaration is referenced, and ✱1·2–✱1·6, ✱10·1, ✱10·11, ✱10·12, ✱12·1, ✱12·11
@@ -128,6 +128,8 @@ release 9.0.0 (`python3 data/fidelity_counts.py`).
 | ✱50 (51) | 1 / 50 | 1 / 50 | 1 / 50 |
 | ✱51 (51) | 1 / 50 | 1 / 50 | 1 / 50 |
 | ✱52 (35) | 6 / 29 | 6 / 29 | 6 / 29 |
+| ✱53 (53) | 0 / 53 | 0 / 53 | 0 / 53 |
+| ✱54 (32) | 2 / 30 | 2 / 30 | 2 / 30 |
 
 - ✱11 is counted without its four numbered rules (✱11·07, ✱11·11, ✱11·13, ✱11·311). ✱20 and ✱21 are
   counted without their two rules each (✱20·62, ✱20·633, ✱21·62, ✱21·633, all `pm-lines`).
@@ -159,6 +161,7 @@ release 9.0.0 (`python3 data/fidelity_counts.py`).
   three counts agree.
 - In ✱40, ✱41, ✱42 and ✱43 the three counts agree.
 - In ✱50, ✱51 and ✱52 the three counts agree.
+- In ✱53 and ✱54 the three counts agree.
 
 ## By chapter
 
@@ -219,7 +222,8 @@ citation is used.
 
 Where PM prints only "Proof as in" an earlier number (14 propositions of ✱21, after ✱20; ✱14·112, after ✱14·111;
 ✱20·702, after ✱20·701; ✱33·31, ✱33·33, ✱33·351, ✱33·46 and ✱33·48, after ✱33·3, ✱33·32, ✱33·35, ✱33·45 and ✱33·47;
-✱34·351, after ✱34·35; nine of ✱37, five of ✱40, ten of ✱41 to ✱43 and three of ✱50, below), the proof follows that analogue's, with
+✱34·351, after ✱34·35; nine of ✱37, five of ✱40, ten of ✱41 to ✱43, three of ✱50 and twelve of ✱53,
+below), the proof follows that analogue's, with
 its citations translated, and the row's `pm_text` is `analogue`, as in ✱23, ✱25, ✱32·31 to ✱32·35 and 20 rows of ✱35
 below ([data/README.md](../data/README.md) defines the value). ✱11·13 and ✱11·311 ("Proof as in ✱10·13") keep `hint`:
 their proofs apply the rule ✱10·13 rather than follow its proof. ✱22 and ✱24 print no "Proof as in".
@@ -249,6 +253,8 @@ is such a reference is `analogue` or carries the reason:
   301, 303, 305), each of which follows the lines of the proposition named in its note.
 - ✱40 (`star40_ledger.json`): ✱40·36 and ✱40·41 ("[Similar proof]", pp. 325, 326), which take the lines of ✱40·35 and ✱40·4 with
   the changes named in their rows.
+- ✱53 (`star53_ledger.json`): ✱53·21 ("[Similar proof]", p. 370), which takes the lines of ✱53·2 with ✱41·1 and ✱41·11 for ✱40·1 and
+  ✱40·11.
 
 ✱23·391, ✱23·392 and ✱23·69 are `analogue` for ✱23's own reason (below).
 
@@ -554,10 +560,51 @@ put for it. So where PM cites ✱51·15 for ι'x, a proof here has the same step
 Twelve propositions of ✱50, 26 of ✱51 and six of ✱52 have a condition that PM does not print, and the proofs of three of ✱50
 and two of ✱52 take a variable that the formula does not show ([below](#conditions-that-pm-does-not-print)).
 
+**✱53** (53 propositions; `star53_ledger.json`), as recorded: ✱53 0 / 53 of 53. PM gives 27 a Dem., 14 a hint, and twelve
+"Proof as in" an earlier number of ✱53, which are `analogue`. As in ✱51, a proof is made for the classes that ι'x, D'R and the
+like are, which are then put for the descriptions. The analogues that ✱53 and ✱54 use besides are in PM/KindCouples.lean. In
+three propositions another way is taken, so that nothing is asked of a letter:
+- ✱53·18, ✱53·181: in line (2) PM has α − ι'Λ = α by ✱51·222. Here the two classes are shown to have the same members, by the
+  lines of ✱51·211 and ✱24·39, which is enough for their sums.
+- ✱53·23: PM goes from κ ⊂ 1 to (∃α) . κ = ι''α by ✱52·31, and then by ✱53·22 and ✱53·222. Here x ∈ α . ≡ . xῐα is had for each
+  α ∈ 1, by ✱52·6 and ✱51·51.
+
+Other departures:
+- ✱53·22, ✱53·221, ✱53·222: ι''α is written out by ✱40·4, by ✱38·13 and by ✱37·64, which hold for any relation that belongs to a
+  function.
+- ✱53·6: line (1), R⃗'x = Λ, is had from R = Λ̇ by the members, where PM has ✱33·15·241 and ✱24·13.
+- ✱53·61, ✱53·611: ✱24·411 is used where PM has ✱22·92.
+- ✱53·614, ✱53·615: the step of ✱51·36 and ✱22·621 in line (3) is made by ✱51·211 and ✱24·313.
+- ✱53·35 has two proofs in PM, and both are given (the second is `check_star53_35_second`).
+
+**✱54** (32 propositions; `star54_ledger.json`), as recorded: ✱54 2 / 30 of 32. PM gives 18 a Dem. and 14 a hint. The two
+`pm-lines` rows are ✱54·21 and ✱54·22, which repeat ✱51·41 and ✱51·43. 0 stands for ι'Λ (✱54·01), and so it is a description,
+as it is in PM. Departures:
+- ✱54·26: ✱13·195 is used twice where PM has ✱13·22.
+- ✱54·4: the two cases of line (5) are joined by ✱4·83. The print cites ✱34·8 there ([below](#what-the-proofs-found-in-the-text)).
+- ✱54·41, ✱54·42: one lemma (`qtwoElim`) has the steps from every x and y with x ≠ y to an α of 2, for which PM cites ✱13·12,
+  ✱11·11·35 and ✱54·101.
+- ✱54·56: x, y ∈ α is kept as a factor, where PM goes to ι'x ∪ ι'y ⊂ α and back.
+
+**✱54·43** is the proposition of which PM says: "From this proposition it will follow, when arithmetical addition has been
+defined, that 1 + 1 = 2" (p. 379).
+- It says that if α has just one member and β has just one member, then α and β have no member in common if and only if α ∪ β has
+  just two members.
+- It does not say that 1 + 1 = 2. It has no sign for the addition of cardinal numbers, which PM defines in Volume II. The
+  proposition "1 + 1 = 2" is ✱110·643, which is not proved here.
+- The Lean statement is the printed one, and its one assumption is the axiom of reducibility. No condition is asked of α and β,
+  since α ∈ 1 and β ∈ 1 assert that predicative functions give them.
+- The proof has PM's steps. ✱54·26 and ✱51·231 give the equivalence for the unit classes of any x and y. The step from there to
+  every α and β of 1, for which PM cites ✱13·12, ✱11·11·35, ✱11·54 and ✱52·1, is one lemma (`qoneElim2`), by ✱10·23 and ✱52·1.
+- `check_star54_43_plain` states it with x, y and z in place of ι, 1 and 2, and `check_star54_43_terms` for classes of terms.
+
+Twenty-eight propositions of ✱53 and fifteen of ✱54 have a condition that PM does not print
+([below](#conditions-that-pm-does-not-print)). No proof takes a variable that the formula does not show.
+
 **Where the print is unclear,** the docstring says so. For example, ✱14·144 and ✱14·145 cite ✱14·111 where
 the unmarked form is ✱14·112, and ✱14·272 cites ✱10·414 for a ✱10·271 step. [ARCHITECTURE.md](ARCHITECTURE.md)
 lists such places for some files, and [What the proofs found in the text](#what-the-proofs-found-in-the-text)
-those of ✱30–✱43 and ✱50–✱52.
+those of ✱30–✱43 and ✱50–✱54.
 
 ## Conditions that PM does not print
 
@@ -577,6 +624,8 @@ expression is extensional: it does not tell apart two ways of determining one cl
 p. 213). A letter in a Lean statement may be any Lean function, and some Lean functions do tell them apart.
 
 Of the 137 propositions of ✱50–✱52, 44 have such a premise too. They are at the end of this section.
+
+Of the 85 propositions of ✱53 and ✱54, 43 have one. They come after those of ✱50–✱52.
 
 **✱22 and ✱23.** ✱22·94, ✱22·95, ✱23·94 and ✱23·95 have the premise that f, a function of a class or of a relation, is
 extensional (`ClsExt`, `RelExt`).
@@ -699,6 +748,39 @@ Five proofs take a variable, or in ✱50·35 two, that the formula does not show
 Something of the type in question has to exist, as for ✱24·1 and ✱25·1. For classes and relations, ✱50·13 and the first factor
 of ✱52·23, ∃!1, are also proved without the variable (`check_star50_13_classes`, `check_star52_23_classes`). The proof of the
 second factor, ∃!−1, does not use it: it is by Λ.
+
+**✱53 and ✱54.** Of their 85 propositions 43 have a condition on a letter, 28 of ✱53 and fifteen of ✱54. The conditions are the
+two of ✱50 to ✱52.
+- **In all 43 some predicative function has to give a real letter,** or each of two or three letters.
+- **In seven, ✱54·44 to ✱54·443 and ✱54·45 to ✱54·452, φ has a condition besides:** that identical z have equivalent φ(z, w), and
+  identical w too. PM proves the like of every φ (✱13·12, and ✱20·18 for a class).
+
+Each letter has a counter-model with its condition left out, and φ has one for each of its two arguments, for every system on
+the variables of one model.
+
+| Propositions | Letter | Counter-model with the condition left out | Proved for, at the lowest types |
+|---|---|---|---|
+| ✱53·01, ✱53·02, ✱53·14, ✱53·15, ✱53·22, ✱53·222, ✱53·231, ✱53·61, ✱53·611 | α | `not_qthm_star53_01_without_given` and so on | α a class of terms (`Arg.given_cls`) |
+| ✱53·1, ✱53·11 | α and β | `not_qthm_star53_1_without_given_alpha`, `not_qthm_star53_1_without_given_beta` and so on | classes of terms |
+| ✱53·03, ✱53·04, ✱53·16, ✱53·17, ✱53·614, ✱53·615, ✱53·62, ✱53·621 | R | `not_qthm_star53_03_without_given` and so on | R a relation between terms (`Arg.given_rel`) |
+| ✱53·12, ✱53·13 | R and S | `not_qthm_star53_12_without_given_R`, `not_qthm_star53_12_without_given_S` and so on | relations between terms |
+| ✱53·24, ✱53·33 | κ | `not_qthm_star53_24_without_given`, `not_qthm_star53_33_without_given` | κ a class of classes of terms that `ClsExpr` builds (`Arg.given_clsExpr`) |
+| ✱53·34, ✱53·35 | κ and λ | `not_qthm_star53_34_without_given_kappa`, `not_qthm_star53_34_without_given_lambda` and so on | the same |
+| ✱53·301 | x | `not_qthm_star53_301_without_given` | terms, classes of terms, relations between terms (`Arg.given_ind`, `Arg.given_cls`, `Arg.given_rel`) |
+| ✱53·221, ✱53·302 | x and y | `not_qthm_star53_221_without_given_x`, `not_qthm_star53_221_without_given_y` and so on | the same |
+| ✱54·21 | x | `not_qthm_star54_21_without_given` | the same |
+| ✱54·26, ✱54·27, ✱54·46 | x and y | `not_qthm_star54_26_without_given_x`, `not_qthm_star54_26_without_given_y` and so on | the same |
+| ✱54·4 | β, x and y | `not_qthm_star54_4_without_given_beta`, `not_qthm_star54_4_without_given_x`, `not_qthm_star54_4_without_given_y` | β a class of terms, x and y terms |
+| ✱54·41, ✱54·411 | β | `not_qthm_star54_41_without_given`, `not_qthm_star54_411_without_given` | β a class of terms |
+| ✱54·56 | α | `not_qthm_star54_56_without_given` | α a class of terms |
+| ✱54·44, ✱54·441, ✱54·442, ✱54·443, ✱54·45, ✱54·451, ✱54·452 | x and y; and φ, in each argument | `not_qthm_star54_44_without_given_x`, `not_qthm_star54_44_without_given_y`, `not_qthm_star54_44_without_ext_first`, `not_qthm_star54_44_without_ext_second` and so on | x, y, z and w terms (`Kind.ext_ind` for φ) |
+
+What is said above of the letters of ✱50 to ✱52 at higher types holds of these too. So where x, y, z and w are terms, α, β and
+γ classes of terms and R and S relations between terms, all 85 hold as printed but ✱53·24, ✱53·33, ✱53·34 and ✱53·35, whose κ and λ
+are classes of classes even then.
+
+A condition is often needed for one half of an equivalence only. In ✱54·26, ⊢ : ι'x ∪ ι'y ∈ 2 . ≡ . x ≠ y, it is the half from
+right to left: x ≠ y does not assert that predicative functions give x and y, and ι'x ∪ ι'y ∈ 2 does.
 
 ## Reducibility
 
@@ -1016,6 +1098,28 @@ In ✱50 to ✱52 every formula is the printed one. Some have a premise, or are 
   part of ✱52·24. In the Dem.s and hints it has, among others, ✱22·33·5 for ✱22·33·35 in ✱51·21, ✱3·191 for ✱13·191 in
   ✱51·231, ✱52·5 for ✱52·15 in ✱52·173, ✱2·35 for ✱22·35 in ✱52·23 and 2✱4·51 for ✱24·51 in ✱52·4. In the scan of the second
   edition (1925, pp. 333–351) no numbered statement is changed. Awaiting a human check.
+
+</details>
+
+In ✱53 and ✱54 every formula is the printed one. Some have a premise that PM does not print
+([above](#conditions-that-pm-does-not-print)).
+
+<details><summary>Print and transcription differences in ✱53 and ✱54</summary>
+
+- **✱53, ✱54** (pp. 368–382), each of the 87 numbered items and each Dem. read on the 1910 scan. In the print itself no slip was
+  found in a statement, nor in ✱53. Three were found in the Dem.s of ✱54:
+  - ✱54·4 (p. 378): line (5) cites ✱34·8, a proposition on relations with R = R̆ and R² ⪽ R. The step is ✱3·48, which line (4)
+    cites.
+  - ✱54·41 (p. 378): "11·11·35" has no star, and line (3) has "β ⊂ α : β = Λ" where the line before has "β ⊂ α . ⊃ : β = Λ".
+  - ✱54·441 (p. 379): "[✱13·15" has no closing bracket.
+  - The second edition has the first two as they are here (1925, p. 361), and the bracket (p. 362).
+
+  In statements the transcription differs from the print in these places, and the statements here follow the print: ι' twice in
+  ✱53·04, the word "cap" for the sign ∩̇ in ✱53·16, ⊂ for the first ⊃ in ✱53·25, → for the second arrow in ✱53·6, ᗡ'R for D'R in the
+  conclusion of ✱53·613, no braces in ✱54·55, and in ✱54·6 the inverted comma of R'y for the accent of x' and y'. In the Dem.s and
+  hints it has, among others, λ for s'λ in ✱53·35, ✱54·02 for ✱54·102 in ✱54·411, ι for a ∨ in ✱54·42, "13.12" in ✱54·43 and λ for Λ
+  in ✱54·5. In the scan of the second edition (1925, pp. 352–365) no numbered statement is changed. The authors' published lists
+  have one entry for these pages, on a reference in the remark after ✱54·6 (p. 382). Awaiting a human check.
 
 </details>
 

@@ -291,6 +291,10 @@ What ✱50 to ✱52 add (PM/KindUnits.lean and the files of the three chapters):
 between things of any two kinds, ι'x and ῐ'α for x a thing of any kind, 1 as a class of classes of such things, and Cls and Rel
 for them. So ✱52·4 has ι'Λ, the class whose only member is the null class, and 1 is ambiguous as to type (p. 363) by its kind parameter.
 
+What ✱53 and ✱54 add (PM/KindCouples.lean and the files of the two chapters): 0 and 2 as classes of classes of things of any kind.
+✱53·24 has the Λ of two types, Λ ∩ Cls for κ and the Λ in ι'Λ, as PM remarks (p. 371), and ✱53·221 has ι'ι'x, the class of a class of
+one thing.
+
 Not built yet: the analogues of the rest of ✱20–✱25 for classes of classes, each by repeating the proof as p. 206 says, and
 those of the rest of ✱30–✱37.
 

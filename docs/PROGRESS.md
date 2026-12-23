@@ -84,7 +84,7 @@ but for the exceptions listed here. The first is the widest.
     it is a class of classes or of relations. In ✱32·2, ✱32·201, ✱32·25, ✱32·251, ✱37·12, ✱37·351, ✱37·352, ✱37·354, ✱37·355 and ✱37·5
     it is a relation that has classes on one side or both.
   - Others reach classes of classes and the like through a sign only, as R ∈ D⃖'α does in ✱33·6.
-  - Separate lemmas give the higher forms that the proofs of ✱37–✱43 and ✱50–✱52 use, some with a condition on a letter, and some
+  - Separate lemmas give the higher forms that the proofs of ✱37–✱43 and ✱50–✱54 use, some with a condition on a letter, and some
     only in part. Of ✱24·51, ∼∃!α . ≡ . α = Λ, the implication from right to left is proved for classes of every kind of thing,
     and the equivalence given that some predicative function gives α. The other forms are not proved
     ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md)).
@@ -166,15 +166,18 @@ that of ✱50·35 takes two ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-n
 
 That 1 is a cardinal number is not proved: PM puts this off until "cardinal number" is defined (p. 363).
 
+✱53 and ✱54 are formalized too: the two definitions of ✱54 are built in and the 85 numbered propositions proved, 43 with a premise
+on a letter that PM does not print. ✱54·43 is among them, with no such premise. That 1 + 1 = 2 is ✱110·643, and is not proved.
+
 ## Not yet done
 
 - ✱14·3 as printed: it needs a type of propositions, so it is proved as a schema,
   one theorem per instance;
-- the rest of ✱20–✱37 for classes of classes, relations between relations and so on; what ✱37–✱43 and ✱50–✱52 use of it is
+- the rest of ✱20–✱37 for classes of classes, relations between relations and so on; what ✱37–✱43 and ✱50–✱54 use of it is
   proved ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md));
 - ✱35·7 for descriptions of classes, which D, ᗡ and C, PM's examples of its use, give; it is proved for descriptions of
   terms;
-- ✱53 onward; functions of three or more arguments; the 1925 second edition.
+- ✱55 onward; functions of three or more arguments; the 1925 second edition.
 
 ## Units
 

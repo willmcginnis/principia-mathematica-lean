@@ -525,6 +525,18 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
     The first is proved for classes, given a variable of their members' type (`check_star50_33_classes`), and for relations,
     given a variable of the type of each of their two arguments (`check_star50_33_relations`). The second is
     `not_qthm_star50_33_individuals`, by a model with one individual.
+- `PM/KindCouples.lean`: what ✱53 and ✱54 use besides, for things of any kind: analogues of propositions of ✱22 to ✱25 and ✱33, that the
+  sums, products and differences of identical terms are identical, steps for two descriptions at once, and the class
+  ŷ(y = x) ∪ ẑ(z = y) that ι'x ∪ ι'y is, with its members (✱51·232, ✱51·234, ✱51·235).
+- `PM/Star53.lean`, `PM/Star54.lean`: miscellaneous propositions involving unit classes, and cardinal couples. 0 and 2 (✱54·01, ✱54·02)
+  are macros, for classes of things of any kind; ✱53 has no definition. All 85 numbered propositions are proved.
+  - 0 stands for ι'Λ and so is a description. A proposition about 0 has the scope that ι'Λ would have in its place.
+  - What is proved of ŷ(y = x) ∪ ẑ(z = y) for all different x and y holds of every α ∈ 2, if it is extensional in α (`qtwoElim`), as
+    `qoneElim` has it for 1.
+  - 43 of the 85 have a premise on a real letter, each letter with a counter-model without it
+    ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)). ✱54·43 has none.
+  - ✱54·43 is not the proposition 1 + 1 = 2, which is ✱110·643. That 0 and 2 are cardinal numbers is not proved: PM leaves it "to a
+    later stage" (p. 376).
 - `PM/Trap.lean`: two degenerate variable families at which every formula is a theorem
   ([SEMANTICS.md](SEMANTICS.md)), with ✱12·1, and at the one-element family also with comprehension alone
   (`trap_unit_compr`).

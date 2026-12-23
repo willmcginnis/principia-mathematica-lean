@@ -25,6 +25,12 @@ Part II begins with ✱50, and its first three chapters are formalized: identity
 statement has a premise, on one or two letters, that PM does not print. Five proofs take variables that the formula does not
 show, two in ✱50·35 and one in each of the other four. That 1 is a cardinal number is not proved.
 
+The next two chapters are formalized too: miscellaneous propositions on unit classes (✱53), and 0 and 2 with the classes of
+two members (✱54). All 85 of their propositions are proved, 43 with a premise of the last kind above. Among them, with no such
+premise, is ✱54·43: two classes of one member each have no member in common if and only if their union has two members. PM
+says that 1 + 1 = 2 will follow from it "when arithmetical addition has been defined" (p. 379). That is ✱110·643, in
+Volume II, and is not proved here.
+
 PM gives two methods for propositions with "for every" and "there exists", one in ✱9 and one in ✱10. The later chapters
 are built here on ✱10's, and ✱9 is also proved by its own method. As formalized here, the two methods prove the same
 theorems, each translated into the terms of the other, given a variable of every type: at least one for individuals, and
@@ -270,7 +276,7 @@ Other formalizations of PM, measured on the same scale:
 
 - **Project Gutenberg**, whose eBook #78050 (Vol I) gives the page references
   and is the source of the statements from ✱12 on. (Those of ✱1–✱11, ✱24,
-  ✱25, ✱30–✱38, ✱40–✱43 and ✱50–✱52 were also read against scans of the 1910 print, as were some single
+  ✱25, ✱30–✱38, ✱40–✱43 and ✱50–✱54 were also read against scans of the 1910 print, as were some single
   places elsewhere: [docs/FIDELITY.md](docs/FIDELITY.md).) Its volunteers, and the **Distributed Proofreaders**
   volunteers who transcribed the volumes, made a very hard text usable.
 - The [text audit](https://github.com/willmcginnis/principia-mathematica-text-audit)
