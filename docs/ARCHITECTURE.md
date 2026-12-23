@@ -512,15 +512,19 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   the propositions that the Dem.s and hints of ✱50 to ✱52 name, and steps under a hypothesis.
   - The lemmas named `…Under` ask of a letter only that H implies that a predicative function gives it. An equivalence each
     of whose members asserts as much of a letter needs no premise on it (`qiffOfBoth`).
-- `PM/Star50.lean`, `PM/Star51.lean`, `PM/Star52.lean`: identity and diversity as relations, unit classes, and the cardinal number
-  1. I, J, ι and 1 (✱50·01, ✱50·02, ✱51·01, ✱52·01) are macros, for things of any kind. All 137 numbered propositions are proved.
+- `PM/Star50.lean`, `PM/Star51.lean`, `PM/Star52.lean`: identity and diversity as relations, unit classes, and 1 as the class of all
+  unit classes (✱52, "The cardinal number 1"). That 1 is a cardinal number "cannot of course be proved until 'cardinal number'
+  has been defined" (p. 363), and is not proved here. I, J, ι and 1 (✱50·01, ✱50·02, ✱51·01, ✱52·01) are macros, for things of any
+  kind. All 137 numbered propositions are proved.
   - ι belongs to ŷ(y = x) as a function of x (`qrelIota`), and that a predicative function gives this class is ✱12·1
     (`qkfunUnit`). ι'x stays a description in the statements.
+  - In ✱51·21 ι'x has the whole proposition as its scope. The other scope is proved as a check theorem.
   - 44 of the 137 have a premise on a real letter, each letter with a counter-model without it, and five proofs take a variable
     that the formula does not show ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)).
   - PM says that ∃̇!J "can be proved for all except the lowest type" (p. 351), and that of individuals "we cannot prove" it (p. 352).
-    The first is `check_star50_33_classes` and `check_star50_33_relations`, and the second
-    `not_qthm_star50_33_individuals`, by a model with one individual.
+    The first is proved for classes and for relations, given something of the kind of their members or terms
+    (`check_star50_33_classes`, `check_star50_33_relations`). The second is `not_qthm_star50_33_individuals`, by a model with one
+    individual.
 - `PM/Trap.lean`: two degenerate variable families at which every formula is a theorem
   ([SEMANTICS.md](SEMANTICS.md)), with ✱12·1, and at the one-element family also with comprehension alone
   (`trap_unit_compr`).

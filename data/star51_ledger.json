@@ -1032,7 +1032,7 @@
    "*22.33",
    "*22.35"
   ],
-  "note": "x has a premise that PM does not print: that some predicative function gives it; takes [Reducibility S]",
+  "note": "x has a premise that PM does not print: that some predicative function gives it; iota'x has the whole proposition as its scope; the other is check_star51_21_scope; takes [Reducibility S]",
   "fidelity": "pm-lines+extra",
   "pm_text": "dem",
   "tacit": [
@@ -4271,6 +4271,7 @@
   ],
   "cited_unused": [
    "*14.204",
+   "*14.205",
    "*4.71",
    "*14.13"
   ],
@@ -4285,7 +4286,7 @@
    "definitions",
    "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
   ],
-  "reason": "*4.71 and *14.13 are not used as they stand: line (2) is *14.205's analogue for two descriptions (qdescSameEq, PM/KindUnits.lean). *14.204 is not used as it stands: the analogue for things of any kind is used (qsym14_204, PM/KindUnits.lean). Among the helpers, with the propositions each brings beyond those named before it: qsym14_204: *14.204's analogue for things of any kind [*13.16, *4.36, *10.11, *10.281, *13.195, *13.15, *13.17, *10.32, *4.2, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *10.23, *2.04, *3.26, *3.3, *3.27, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *10.271, *11.11, *11.371, *4.86, *5.32]; qdescSameEq: *14.205's analogue for the identity of the two descriptions [*10.5, *10.28]. Steps carried under an apparent variable inside a helper are under-exists glue.",
+  "reason": "*14.205, *4.71 and *14.13 are not used as they stand: line (2) is *14.205's analogue for two descriptions (qdescSameEq, PM/KindUnits.lean). *14.204 is not used as it stands: the analogue for things of any kind is used (qsym14_204, PM/KindUnits.lean). Among the helpers, with the propositions each brings beyond those named before it: qsym14_204: *14.204's analogue for things of any kind [*13.16, *4.36, *10.11, *10.281, *13.195, *13.15, *13.17, *10.32, *4.2, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *10.23, *2.04, *3.26, *3.3, *3.27, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *10.271, *11.11, *11.371, *4.86, *5.32]; qdescSameEq: *14.205's analogue for the identity of the two descriptions [*10.5, *10.28]. Steps carried under an apparent variable inside a helper are under-exists glue.",
   "glue": [
    "*10.11",
    "*10.281",

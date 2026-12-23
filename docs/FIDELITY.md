@@ -510,6 +510,12 @@ sign ❘. Where a proof takes another way:
 One proposition of ✱41, three of ✱42 and fifteen of ✱43 have a condition that PM does not print
 ([below](#conditions-that-pm-does-not-print)), and ✱43·491 is stated with β for the printed α ([below](#what-the-proofs-found-in-the-text)).
 
+In ✱50 to ✱52 the letters are of any kind too, and 129 of the 137 rows have extras. The commonest:
+- a proposition of ✱13 to ✱43 that PM cites is used as its analogue for any kinds (PM/Kinds.lean, PM/Star38.lean,
+  PM/KindCalculus.lean, PM/KindRelations.lean, PM/KindProducts.lean, PM/KindUnits.lean). The number is then in `cited_unused`,
+  with the analogue named in the reason, and the propositions that prove the analogue are among the extras;
+- a class put for ι'x, D'R, ᗡ'R or C'R, as in ✱32–✱37.
+
 **✱50** (51 propositions; `star50_ledger.json`), as recorded: ✱50 1 / 50 of 51. PM gives 26 of them a Dem., 22 a hint, and
 three "Proof as in" an earlier number of ✱50 (✱50·35, ✱50·75, ✱50·761), which are `analogue`. The one `pm-lines` row is
 ✱50·46. Where a proof takes another way than PM's Dem. or hint, its row says so. The larger departures are these:
@@ -519,7 +525,9 @@ three "Proof as in" an earlier number of ✱50 (✱50·35, ✱50·75, ✱50·761
 - ✱50·58, ✱50·45: ✱50·2 with ✱50·4, and ✱25·51, are used besides, which PM does not name. ✱50·33 uses ✱33·18 for C'J.
 - ✱50·6: the relation is compared between its terms, so that nothing is asked of R, where PM puts R for R ❘ I.
 - ✱50·72: the proof goes back to ✱50·62 and ✱50·63, and does not use ✱50·7 and ✱50·71.
-- ✱50·76, ✱50·761: ✱50·4 is used where PM has ✱50·73, and ✱43·1 or ✱43·101 for the step of ✱30·36.
+- ✱50·76, ✱50·761: ✱50·4 is used where PM has ✱50·73, and ✱43·1 or ✱43·101 for the step of ✱30·36. PM's Dem. takes the value of
+  P❘ and R❘ at I. So they are taken here as functions of a relation Q whose two terms are of one kind, and the statements
+  do not speak of a Q between things of two kinds.
 
 **✱51** (51 propositions; `star51_ledger.json`), as recorded: ✱51 1 / 50 of 51. PM gives 23 a Dem. and 28 a hint. The one
 `pm-lines` row is ✱51·43. ι'x is a description, and most proofs are made for the class that it is, ŷ(y = x), which is then
@@ -630,11 +638,19 @@ always are. There the condition follows if the letter is extensional: a class by
 terms, by `qgivenRel`. That every expression of PM's notation is extensional at those types is not proved.
 
 **✱50, ✱51 and ✱52.** Of their 137 propositions 44 have a condition on a letter: twelve of ✱50, 26 of ✱51 and six of ✱52.
-In 38 it is that some predicative function gives a real letter, and in six that identical z have equivalent φz. None has a
-condition on a sign. Each letter has a counter-model with its condition left out, for every system on the variables of one
-model.
+None has a condition on a sign.
+- **In 38 it is that some predicative function gives a real letter:** of a class α that (∃φ) . α = ẑ(φ!z), of a relation R that
+  (∃φ) . R = x̂ŷφ!(x, y), and of a term x only that (∃y) . x = y. PM proves this of every class (✱20·151: "all classes can be
+  obtained from predicative functions", p. 201) and of every relation (✱21·151), and its letters α and R stand for nothing
+  else. A Lean letter may be any Lean function of the right type, and of some of these it is not a theorem (`taggedCls`,
+  PM/Star50.lean). So these 38 statements ask for it.
+- **In six it is that identical z have equivalent φz.** PM proves this of every φ (✱13·12, and ✱20·18 for z a class). A Lean
+  function φ of a class need not have the property.
 
-| Propositions | Letter | Counter-model with the condition left out | Proved for |
+Each letter has a counter-model with its condition left out, for every system on the variables of one model. The last
+column has the letters of the lowest types for which the condition is a theorem. Others are named after the table.
+
+| Propositions | Letter | Counter-model with the condition left out | Proved for, at the lowest types |
 |---|---|---|---|
 | ✱50·11 | x and y | `not_qthm_star50_11_without_given_x`, `not_qthm_star50_11_without_given_y` | terms, classes of terms, relations between terms (`Arg.given_ind`, `Arg.given_cls`, `Arg.given_rel`) |
 | ✱50·14 | y | `not_qthm_star50_14_without_given` | the same |
@@ -653,9 +669,25 @@ model.
 | ✱52·601, ✱52·602 | φ in ✱52·601, ψ in ✱52·602: identical x have equivalent φx, ψx | `not_qthm_star52_601_without_ext`, `not_qthm_star52_602_without_ext` | x a term |
 
 So where x, y and z are terms, and the other letters classes of terms or relations between terms, the propositions hold as
-printed, ✱52·31 for a κ that `ClsExpr` builds. The condition on x comes with ι'x, a description: a proposition about it asserts that a predicative function gives x (`qiotaGiven`). Where the other member of an
-equivalence asserts as much, as x ∈ α, y = x and α = ŷ(y = x) with x in the class do, no condition is needed. In ✱51·21 the
-scope decides: ι'x has the scope x ∼∈ α − ι'x.
+printed, ✱52·31 for a κ that `ClsExpr` builds. For the next types the two conditions are proved of what `ClsExpr` and
+`RelExpr` build:
+- the first for a class of classes of terms and a class of relations between terms (`Arg.given_clsExpr`,
+  `Arg.given_relExpr`), and for a relation of the types named above for ✱42·2 and ✱43·31;
+- the second for a function φ of a class of terms or of a relation between terms (`Kind.ext_cls` with `clsExpr_ext`,
+  `qrel21_18` with `relExpr_ext`).
+
+The letters may be of higher types still. There the first condition follows if the letter is extensional
+(`Arg.given_of_ext`, `qgivenRel`). That every expression of PM's notation is extensional at those types is not proved.
+
+The condition on x comes with ι'x, a description: a proposition about it asserts that a predicative function gives x
+(`qiotaGiven`). Where the other member of an equivalence asserts as much, as x ∈ α and y = x do, no condition is needed.
+
+**The scope in ✱51·21,** ⊢ . x ∼∈ α − ι'x, decides whether x has the condition. The scope is the whole proposition here, by
+PM's convention of the smallest proposition enclosed in dots or brackets. PM reads a ≠ (ιx)(φx) in this way, so that it
+asserts E!(ιx)(φx), and gives the narrower scope to ∼{a = (ιx)(φx)} (pp. 74 and 182); ≠ is defined by ∼ as ∼∈ is (✱13·02,
+✱20·06). PM keeps R̆'y ∼∈ β and ∼(R̆'y ∈ β) apart in the same way, and goes from one to the other by ✱30·13, given E!R̆'y
+(Dem. of ✱96·461, p. 649). With the scope x ∈ α − ι'x, inside the negation, ✱51·21 is proved without a condition
+(`check_star51_21_scope`).
 
 Five proofs take a variable, or in ✱50·35 two, that the formula does not show: ✱50·13, ✱50·34, ✱50·35, ✱52·23 and ✱52·24.
 Something of the type in question has to exist, as for ✱24·1 and ✱25·1. In ✱50·13 and ✱52·23 it is not needed where the things
@@ -971,11 +1003,12 @@ In ✱50 to ✱52 every formula is the printed one. Some have a premise, or are 
   - The number of ✱52·46 has no star (p. 366). The second edition has it (1925, p. 350).
   - The published lists of the authors have no entry for these pages.
 
-  In statements the transcription differs from the print in these places, and the statements here follow the print: ∃! for E! in
-  ✱50·15, a bracket too many in ✱50·43, ‖ for ❘ in ✱50·72 and ✱50·73, ⊃ for ⊂ in ✱51·2, ✱51·25, ✱52·3 and ✱52·31, no "1 =" in ✱52·01,
-  Λ for V in the second part of ✱52·24, and no braces in ✱51·59. In the Dem.s and hints it has, among others, ✱22·33·5 for
-  ✱22·33·35 in ✱51·21, ✱3·191 for ✱13·191 in ✱51·231, ✱52·5 for ✱52·15 in ✱52·173, ✱2·35 for ✱22·35 in ✱52·23 and 2✱4·51 for
-  ✱24·51 in ✱52·4. In the scan of the second edition (1925, pp. 333–351) no numbered statement is changed. Awaiting a human check.
+  In statements the transcription differs from the print in these places, and the statements here follow the print: ∃! for
+  E! in ✱50·15, a bracket too many in ✱50·43, ‖ for ❘ in ✱50·72 and ✱50·73, E as a subscript in ✱51·12, ⊃ for ⊂ in ✱51·2,
+  ✱51·25, ✱52·3 and ✱52·31, no braces in ✱51·59, no "1 =" in ✱52·01, no dot after (∃y) in ✱52·181, and Λ for V in the second
+  part of ✱52·24. In the Dem.s and hints it has, among others, ✱22·33·5 for ✱22·33·35 in ✱51·21, ✱3·191 for ✱13·191 in
+  ✱51·231, ✱52·5 for ✱52·15 in ✱52·173, ✱2·35 for ✱22·35 in ✱52·23 and 2✱4·51 for ✱24·51 in ✱52·4. In the scan of the second
+  edition (1925, pp. 333–351) no numbered statement is changed. Awaiting a human check.
 
 </details>
 
