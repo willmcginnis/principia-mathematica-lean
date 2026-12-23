@@ -897,8 +897,8 @@ of the letters of ✱50 to ✱52 at higher types holds of these too. Where x and
 every condition is a theorem.
 
 The other 38 have no condition. In most of them each member of an equivalence, or the hypothesis, asserts that predicative
-functions give the letters, as R ∈ 2̇ and R = x ↓ y do. In ✱56·18, which PM proves by the x ≠ y of ✱56·17, all three members are true
-if no predicative function gives x.
+functions give the letters, as R ∈ 2̇ and R = x ↓ y do. ✱56·18 is different: x ∼∈ α does not assert that a predicative function
+gives x. If none does, all three members are true.
 
 The proofs of ✱56·24 and ✱56·25 take two variables that the formula does not show, one of the type of x and one of the type of y
 in x ↓ y. They are for ∃!2̇, since there has to be a couple; ∃!−2̇ is proved by Λ̇ without them. For relations between classes or
