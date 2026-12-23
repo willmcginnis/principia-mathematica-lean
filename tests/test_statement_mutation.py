@@ -391,11 +391,13 @@ class MethodsAgree(unittest.TestCase):
         """A constructor of a structure is flagged where it may be applied to the projections of one term, and
         where the kernel finds the planted function equal to the identity it is flagged; the bound of the
         direct comparison leaves an equal and an unequal pair undecided, and without it they are accepted and
-        rejected. The meta-program fails otherwise; this pins the record."""
+        rejected; a proof bound beside a number is flagged as a proof. The meta-program fails otherwise; this pins
+        the record."""
         st = next(r for r in self.sample_run() if r["part"] == "selfTest")
         self.assertEqual([(r["decl"].split(".")[-1], r["flagged"], r["equalToArgument"]) for r in st["constructors"]],
                          [("etaPair", True, True), ("etaPairUnderLambda", True, True), ("etaPairUnitField", True, True),
                           ("partialPair", True, None), ("swappedPair", False, False), ("literalPair", False, False)])
+        self.assertIn("variable h", st["binders"])
         self.assertEqual([(r["decl"], r["bounded"], r["verdict"]) for r in st["slow"]],
                          [("PMNfTest.slowEqual", None, True), ("PMNfTest.slowUnequal", None, False)])
 

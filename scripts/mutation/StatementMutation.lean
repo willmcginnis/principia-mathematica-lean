@@ -160,6 +160,10 @@ def etaPairUnitField : Nat × PUnit.{1} → Nat × PUnit.{1} := fun p => (p.1, P
 def partialPair : Nat → Nat × Nat := Prod.mk 1
 def swappedPair : Nat × Nat → Nat × Nat := fun p => (p.2, p.1)
 def literalPair : Nat × Nat → Nat × Nat := fun p => (p.1, 1)
+/-! Variables for binders (`PMMutation.underBinder`): two nested binders of one type, which need two; and
+    two binders side by side, of different types, the second a proof, which must be flagged. -/
+def nestedBinders : Nat → Nat → Nat × Nat := fun x y => (y, x)
+noncomputable def bindersOfTwoTypes : (Nat → Nat) × (Acc accRel 0 → Nat) := (fun n => n, fun h => pick h)
 /-! Two comparisons that take the kernel thousands of steps: `flips 2000` computes to `false`. -/
 def flips (n : Nat) : Bool := Nat.rec false (fun _ b => !b) n
 def slowLeft : Prop := flips 2000 = flips 2000
@@ -611,6 +615,8 @@ structure NfState where
   canon : Std.HashMap Expr Expr := {}
   /-- the subterms whose classification succeeded, what it found being in `audit` -/
   seen : Std.HashMap Expr Unit := {}
+  /-- the variable that stands for a binder, by the number of binders around it and its type -/
+  vars : Std.HashMap (Nat × Expr) FVarId := {}
   steps : Nat := 0
   /-- the bound was reached, or the kernel failed: this term's comparison falls back to `direct` -/
   over : Bool := false
@@ -747,8 +753,22 @@ def auditCtor (e : Expr) : NfM Unit := do
     then { s.audit with cleared := s.audit.cleared.insert v.name }
     else { s.audit with structCtors := s.audit.structCtors.insert v.name } }
 
-/-- The normal form of `e` by the kernel's reductions: `Kernel.whnf` at the root, then the same in
-    every argument, under every binder and in every binder type. Memoized on the term, so a subterm
+/-- Go under a binder of type `t` that has `depth` binders around it, with a variable for it. The variable is
+    the same whenever a binder of the same type is met at the same depth while one statement is treated, so
+    that equal bodies stay equal terms and are normalized once, also in different mutants. Two variables in
+    scope together have different depths, so they differ; and a variable always has the same type, and so
+    have the variables in that type, so what is remembered of a term holds wherever it is met. -/
+def underBinder (depth : Nat) (n : Name) (t : Expr) (bi : BinderInfo) (k : Expr → NfM α) : NfM α := do
+  let x ← match (← get).vars[(depth, t)]? with
+    | some x => pure x
+    | none =>
+      let x ← mkFreshFVarId
+      modify fun s => { s with vars := s.vars.insert (depth, t) x }
+      pure x
+  withLCtx ((← getLCtx).mkLocalDecl x n t bi) (← getLocalInstances) (k (.fvar x))
+
+/-- The normal form of `e`, which has `depth` binders around it, by the kernel's reductions: `Kernel.whnf`
+    at the root, then the same in every argument, under every binder and in every binder type. Memoized on the term, so a subterm
     met again (a definition's parameter used twice) is normalized once and its result shared. Each
     call that is not a cache hit is a step; past `budget` steps, or if the kernel reports an error,
     `over` is set and the comparison of this term falls back to `direct`.
@@ -760,14 +780,14 @@ def auditCtor (e : Expr) : NfM Unit := do
       constant without a definition (an inductive type, an axiom, a stuck recursor) or a stuck
       projection, whose structure argument is normalized (and audited) in turn; each argument is
       normalized.
-    - `lam`: the function; its binder type and its body (under a fresh variable) are normalized.
+    - `lam`: the function; its binder type and its body (under a variable, `underBinder`) are normalized.
     - `forallE`: a type, not audited itself; its binder type and body are normalized.
     - `proj`: a stuck projection, audited; its structure argument is normalized.
     - `const`, `fvar`, `lit`: audited. `sort`: a type, not audited.
     - `mdata`, `letE`: `Kernel.whnf` removes metadata and reduces a `let` at the root, so neither is
       met; `bvar`, `mvar`: a closed term under fresh variables has neither. If one were met, the
       comparison would fall back to `direct`. -/
-partial def nf (e : Expr) : NfM Expr := do
+partial def nf (depth : Nat) (e : Expr) : NfM Expr := do
   let s ← get
   if s.over then return e
   if let some r := s.cache[e]? then return r
@@ -784,24 +804,24 @@ partial def nf (e : Expr) : NfM Expr := do
     | .app .. =>
       -- only a projection's structure argument can reduce further in the head
       let h' ← match w.getAppFn with
-        | .proj sn i b => pure (.proj sn i (← nf b))
+        | .proj sn i b => pure (.proj sn i (← nf depth b))
         | h => pure h
       auditNode h'
-      let args ← w.getAppArgs.mapM nf
+      let args ← w.getAppArgs.mapM (nf depth)
       -- the partial applications `h' a₁ … aₖ` (k < n) are subterms too
       for k in [1:args.size] do auditNode (mkAppN h' args[:k])
       pure (mkAppN h' args)
     | .lam n t b bi =>
-      let t' ← nf t
-      withLocalDecl n bi t fun x => do
-        let b' ← nf (b.instantiate1 x)
+      let t' ← nf depth t
+      underBinder depth n t bi fun x => do
+        let b' ← nf (depth + 1) (b.instantiate1 x)
         pure (.lam n t' (b'.abstract #[x]) bi)
     | .forallE n t b bi =>
-      let t' ← nf t
-      withLocalDecl n bi t fun x => do
-        let b' ← nf (b.instantiate1 x)
+      let t' ← nf depth t
+      underBinder depth n t bi fun x => do
+        let b' ← nf (depth + 1) (b.instantiate1 x)
         pure (.forallE n t' (b'.abstract #[x]) bi)
-    | .proj sn i b => pure (.proj sn i (← nf b))
+    | .proj sn i b => pure (.proj sn i (← nf depth b))
     | .const .. | .fvar .. | .lit .. | .sort .. => pure w
     | .mdata .. | .letE .. | .bvar .. | .mvar .. =>
       modify fun s => { s with over := true }
@@ -871,13 +891,13 @@ def verdictOnNormalForms (env : Environment) (clean : Bool) (np : Expr) (nm : Op
     the count of steps is per term. -/
 def nfTop (e : Expr) : NfM (Option Expr × Nat) := do
   modify fun s => { s with steps := 0, over := false }
-  let r ← nf e
+  let r ← nf 0 e
   let s ← get
   return (if s.over then none else some r, s.steps)
 
 /-- Start a statement: a fresh cache and audit (the run's audit keeps what the last one found). -/
 def NfState.next (s : NfState) : NfState :=
-  { s with cache := {}, canon := {}, seen := {}, audit := {}, runAudit := s.runAudit.merge s.audit }
+  { s with cache := {}, canon := {}, seen := {}, vars := {}, audit := {}, runAudit := s.runAudit.merge s.audit }
 
 /-- The default bound on the steps of one normal form (`PM_MUTATION_NF_BUDGET` sets another). The
     largest normal form of the full run takes a few hundred steps (MEASURED,
@@ -942,6 +962,18 @@ def constructorCheck (cs : List (Name × Bool)) (steps : Nat) : MetaM Json := do
       ("equalToArgument", (isId.map Verdict.json).getD Json.null)])
   return toJson rows
 
+/-- The variables that stand for binders (`underBinder`): `PMNfTest.nestedBinders` is its own normal form, which
+    one variable for both binders would not leave it; and in `PMNfTest.bindersOfTwoTypes` the audit must
+    flag the second variable, a proof, though a number has been met at the same depth. -/
+def binderCheck : MetaM Json := do
+  let nested := (← getConstInfo ``PMNfTest.nestedBinders).value!
+  let ((r, _), _) ← (nfTop nested).run { budget := 1000 }
+  unless r == some nested do throwError "the normal form of nested binders confuses their variables"
+  let ((_, _), s) ← (nfTop (← getConstInfo ``PMNfTest.bindersOfTwoTypes).value!).run { budget := 1000 }
+  unless s.audit.proofs.contains (.str .anonymous "variable h") do
+    throwError "the audit takes a variable of one type for one of another: proofs {s.audit.proofs.toList}"
+  return namesJson s.audit.proofs
+
 /-- The bound of the direct comparison: `PMNfTest.slowLeft` against an equal and an unequal
     proposition. With 1000 steps neither may be decided, whichever the answer; with `steps`, they must be
     accepted and rejected. A short comparison after these must be decided within the 1000 steps: were the
@@ -989,6 +1021,8 @@ def failedClassificationCheck (cs : List Name) : MetaM Json := do
     - `constructorCheck`: `Prod.mk` applied to its argument's projections, plainly, under a `fun` and with
       a field of a unit-like type, and lacking a field, must be flagged; with the projections exchanged,
       or a literal for one of them, it must not;
+    - `binderCheck`: two nested binders of one type keep two variables, and a proof bound beside a number is
+      flagged;
     - `slowCheck`: a direct comparison that needs more than the bound is not decided, whether the two
       propositions are equal or not;
     - the witness `PMNfTest.witnessLeft`/`witnessRight` (`witnessCheck`): the projection `b.proof`
@@ -1033,7 +1067,7 @@ def nfSelfTest (steps : Nat) : MetaM Json := do
     ("constructors", ← constructorCheck [(``PMNfTest.etaPair, true), (``PMNfTest.etaPairUnderLambda, true),
       (``PMNfTest.etaPairUnitField, true), (``PMNfTest.partialPair, true),
       (``PMNfTest.swappedPair, false), (``PMNfTest.literalPair, false)] steps),
-    ("slow", ← slowCheck steps)]
+    ("binders", ← binderCheck), ("slow", ← slowCheck steps)]
 
 /-- Replace the `k`-th occurrence of the variable `x` by `y` (the state counts occurrences; binder
     types are left alone). -/
@@ -1061,8 +1095,10 @@ def analyse (out : IO.FS.Handle) (label : Name) (pmNum : String) (stmtTy proof :
   let pty ← match Kernel.check env {} proof with
     | .ok t => pure t
     | .error _ => throwError "kernel rejects the proof of {label}"
-  -- the state of `nf`: its cache and audit are per statement
+  -- the state of `nf`: its cache and audit are per statement; so is the elaborator's cache of inferred
+  -- types, which would otherwise keep every subterm of every normal form of the run
   nfs.modify NfState.next
+  Meta.resetCache
   let runNf (e : Expr) : MetaM (Option Expr × Nat) := do
     let (r, s) ← (nfTop e).run (← nfs.get)
     nfs.set s
