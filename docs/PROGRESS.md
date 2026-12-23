@@ -166,8 +166,12 @@ that of ✱50·35 takes two ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-n
 
 That 1 is a cardinal number is not proved: PM puts this off until "cardinal number" is defined (p. 363).
 
-✱53 and ✱54 are formalized too: the two definitions of ✱54 are built in and the 85 numbered propositions proved, 43 with a premise
-on a letter that PM does not print. ✱54·43 is among them, with no such premise. That 1 + 1 = 2 is ✱110·643, and is not proved.
+The next two, ✱53 and ✱54, are formalized too. The two definitions of ✱54 are built in, and all 85 numbered propositions are
+proved. Of these, 43 have a premise, on one to three letters, that PM does not print. No proof takes a variable that the formula
+does not show.
+
+✱54·43 is among the 85, with no such premise. PM says that from it 1 + 1 = 2 will follow, "when arithmetical addition has been
+defined" (p. 379). That is ✱110·643, in Volume II, and is not proved. Nor is it proved that 0 and 2 are cardinal numbers.
 
 ## Not yet done
 
@@ -190,9 +194,9 @@ Different files count different things. These are the units, and how they relate
   them among 3,454 numbered items.
   - **Stated**: a theorem is named for its PM number (`t<c>_<d>` for ✱2–✱5, `q<c>_<d>` from ✱9 on).
   - **Proved**: stated, in a file with no `sorry`, `axiom` or `native_decide`, and not merely a primitive
-    rule restated. Counted here are 93 propositions whose Lean statement has a premise that PM does not print, or prints
+    rule restated. Counted here are 136 propositions whose Lean statement has a premise that PM does not print, or prints
     only in part: 49 of Part I ([the list](#what-is-formalized-of-part-i)), which are four of ✱22 and ✱23, 23 of ✱30–✱38, three
-    of ✱40 and 19 of ✱41–✱43, and 44 of ✱50–✱52. [FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) says for which
+    of ✱40 and 19 of ✱41–✱43, and of Part II 44 of ✱50–✱52 and 43 of ✱53 and ✱54. [FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) says for which
     functions and signs the premises are proved. Counted too are the 24 proved given a variable that PM's formula does not
     show: 19 of Part I and five of ✱50–✱52.
   - **Proof compared with PM**: proved, with a ledger row that records what PM gives for the proof (a *Dem.*, a hint or

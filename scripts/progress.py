@@ -357,7 +357,7 @@ def compute(lists=None):
                "not_proved_started": sorted((i for i in set(A) - set(P) if len(chap(ch(i))[1])),
                                             key=lambda i: [int(x) for x in i[1:].split(".")])})
     A54, P54, _ = chap(54)
-    ms.append({"key": "54.43", "what": "✱54·43, the step before 1+1=2", "pages": [pages["*54.43"]] * 2, "volume": "I",
+    ms.append({"key": "54.43", "what": "✱54·43, from which PM says 1 + 1 = 2 will follow", "pages": [pages["*54.43"]] * 2, "volume": "I",
                "status": "done" if "*54.43" in proved else ("in progress" if P54 else "not started"),
                "chapter_54_proved": len(P54), "chapter_54_total": len(A54)})
     _, _, pg97 = chap(97)
@@ -365,7 +365,7 @@ def compute(lists=None):
     ms.append({"key": "end1", "what": "End of Vol I (✱97)", "pages": [pg97[1]] * 2, "volume": "I",
                "status": status(*all1), "proved": vol1["proved"], "total": vol1["assertions"]})
     i110 = "*110.643"
-    ms.append({"key": "110.643", "what": "✱110·643, 1+1=2", "pages": [v2[(110, "643")]] * 2, "volume": "II",
+    ms.append({"key": "110.643", "what": "✱110·643, 1 + 1 = 2", "pages": [v2[(110, "643")]] * 2, "volume": "II",
                "status": "done" if i110 in later and later[i110] else
                ("in progress" if any(ch(i) == 110 for i in later) else "not started")})
     last = max((k for k in v2 if k[0] == vol2["chapters"][1]), key=lambda k: v2[k])

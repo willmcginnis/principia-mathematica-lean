@@ -574,7 +574,8 @@ Other departures:
   function.
 - ✱53·6: line (1), R⃗'x = Λ, is had from R = Λ̇ by the members, where PM has ✱33·15·241 and ✱24·13.
 - ✱53·61, ✱53·611: ✱24·411 is used where PM has ✱22·92.
-- ✱53·614, ✱53·615: the step of ✱51·36 and ✱22·621 in line (3) is made by ✱51·211 and ✱24·313.
+- ✱53·614, ✱53·615: in line (1) PM goes from (α ∪ β) − β to α − β by ✱22·68 and ✱24·21. Here this is ✱22·9, for things of any
+  kind. The step of ✱51·36 and ✱22·621 in line (3) is made by ✱51·211 and ✱24·313.
 - ✱53·35 has two proofs in PM, and both are given (the second is `check_star53_35_second`).
 
 **✱54** (32 propositions; `star54_ledger.json`), as recorded: ✱54 2 / 30 of 32. PM gives 18 a Dem. and 14 a hint. The two
@@ -591,7 +592,8 @@ defined, that 1 + 1 = 2" (p. 379).
 - It says that if α has just one member and β has just one member, then α and β have no member in common if and only if α ∪ β has
   just two members.
 - It does not say that 1 + 1 = 2. It has no sign for the addition of cardinal numbers, which PM defines in Volume II. The
-  proposition "1 + 1 = 2" is ✱110·643, which is not proved here.
+  proposition "1 + 1 = 2" is ✱110·643, which is not proved here. PM's Dem. of ✱110·643 (Vol II, p. 86) cites ✱54·3, which is
+  proved here too, and not ✱54·43.
 - The Lean statement is the printed one, and its one assumption is the axiom of reducibility. No condition is asked of α and β,
   since α ∈ 1 and β ∈ 1 assert that predicative functions give them.
 - The proof has PM's steps. ✱54·26 and ✱51·231 give the equivalence for the unit classes of any x and y. The step from there to
@@ -781,6 +783,11 @@ are classes of classes even then.
 
 A condition is often needed for one half of an equivalence only. In ✱54·26, ⊢ : ι'x ∪ ι'y ∈ 2 . ≡ . x ≠ y, it is the half from
 right to left: x ≠ y does not assert that predicative functions give x and y, and ι'x ∪ ι'y ∈ 2 does.
+
+**The scope of the hypothesis in ✱53·612, ✱53·613, ✱53·63 and ✱53·631** decides, as in ✱51·21, whether R has a condition. In
+ᗡ'R ≠ V, and in D'R ≠ V, the scope of the description is the whole inequality here, so the hypothesis asserts that a
+predicative function gives R, and no condition is asked. With the narrower scope, ∼(ᗡ'R = V) with the description inside the
+negation, the four would need the condition on R.
 
 ## Reducibility
 
@@ -1107,18 +1114,19 @@ In ✱53 and ✱54 every formula is the printed one. Some have a premise that PM
 <details><summary>Print and transcription differences in ✱53 and ✱54</summary>
 
 - **✱53, ✱54** (pp. 368–382), each of the 87 numbered items and each Dem. read on the 1910 scan. In the print itself no slip was
-  found in a statement, nor in ✱53. Three were found in the Dem.s of ✱54:
+  found in a statement, nor in ✱53. Five were found, in three Dem.s of ✱54:
   - ✱54·4 (p. 378): line (5) cites ✱34·8, a proposition on relations with R = R̆ and R² ⪽ R. The step is ✱3·48, which line (4)
     cites.
-  - ✱54·41 (p. 378): "11·11·35" has no star, and line (3) has "β ⊂ α : β = Λ" where the line before has "β ⊂ α . ⊃ : β = Λ".
+  - ✱54·41 (p. 378): "11·11·35" has no star. Line (3) has "β ⊂ α : β = Λ" where the assertion before it has "β ⊂ α . ⊃ : β = Λ",
+    and it begins "⊢ :." where the two before it, with the same ":." after their first ⊃, begin "⊢ ::".
   - ✱54·441 (p. 379): "[✱13·15" has no closing bracket.
-  - The second edition has the first two as they are here (1925, p. 361), and the bracket (p. 362).
+  - The second edition has all but the last as they are here (1925, p. 361), and it has the bracket (p. 362).
 
   In statements the transcription differs from the print in these places, and the statements here follow the print: ι' twice in
   ✱53·04, the word "cap" for the sign ∩̇ in ✱53·16, ⊂ for the first ⊃ in ✱53·25, → for the second arrow in ✱53·6, ᗡ'R for D'R in the
   conclusion of ✱53·613, no braces in ✱54·55, and in ✱54·6 the inverted comma of R'y for the accent of x' and y'. In the Dem.s and
-  hints it has, among others, λ for s'λ in ✱53·35, ✱54·02 for ✱54·102 in ✱54·411, ι for a ∨ in ✱54·42, "13.12" in ✱54·43 and λ for Λ
-  in ✱54·5. In the scan of the second edition (1925, pp. 352–365) no numbered statement is changed. The authors' published lists
+  hints it has, among others, ῐ''ι'α for ῐ''ι''α in ✱53·222, x ∈ α ⊃ x . for x ∈ α . ⊃ₓ . in ✱53·231, ι'λ for s'λ in ✱53·35,
+  ✱54·02 for ✱54·102 in ✱54·411, ι for a ∨ in ✱54·42, "13.12" in ✱54·43 and λ for Λ in ✱54·5. In the scan of the second edition (1925, pp. 352–365) no numbered statement is changed. The authors' published lists
   have one entry for these pages, on a reference in the remark after ✱54·6 (p. 382). Awaiting a human check.
 
 </details>

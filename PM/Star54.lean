@@ -9,7 +9,7 @@ import PM.Star53
   2 is the class of all couples, that is of all classes ι'x ∪ ι'y with x ≠ y. ✱54·43 is the proposition from which "it
   will follow, when arithmetical addition has been defined, that 1 + 1 = 2" (p. 379). That 0 and 2 are cardinal
   numbers is not proved in ✱54: PM leaves it "to a later stage" (p. 376), and so it is with 1 + 1 = 2, which is
-  ✱110·643. PM's Dem. of ✱110·643 (Vol. II, p. 86) cites ✱54·3 and not ✱54·43.
+  ✱110·643. PM's Dem. of ✱110·643 (Vol II, p. 86) cites ✱54·3 and not ✱54·43.
 
   Kinds of argument. x and y are things of any one kind (`Arg`, PM/Star38.lean), 1 and 2 classes of classes of such
   things, 0 the class whose only member is the Λ of that type; the kind is a parameter of each proposition.
