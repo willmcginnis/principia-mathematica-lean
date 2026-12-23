@@ -86,6 +86,10 @@ import PM.WithoutRed.Induction.Relations
 -- the same question in the grammar of types of Appendix B (1925)
 import PM.WithoutRed.AppendixB.Refuted
 import PM.WithoutRed.AppendixB.Support
+import PM.WithoutRed.AppendixB.Cantor
+import PM.WithoutRed.AppendixB.Sums
+import PM.WithoutRed.AppendixB.ImplicationA
+import PM.WithoutRed.AppendixB.Infinity
 
 /-!
   Entry file for Volume I of Principia Mathematica (1910): ✱1–✱97, as far as built (✱1–✱5, ✱9–✱14,
