@@ -13,6 +13,8 @@ import PM.WithoutRed.AppendixB.Structure
   - no single formula written out has what is asked of R∗ (`no_formula`);
   - ✱12·1 for the classes of the orders up to some N does not give induction for the properties of the orders above N (`redTo_not_ind`).
     So of the three propositions compared in PM/WithoutRed/AppendixB/Identity.lean no finite number of cases gives induction for all orders;
+  - ✱90·112 for R∗ with the classes of every order above some order m, granted for the relations and the properties of every order, does not
+    give it for R∗ₘ (`indFrom_not_ind`). So in the third system, `sys90`, R∗₁ is not enough (`sys90_not_ind`), as p. xliii says;
   - ✱89·17, that a part of an inductive class is inductive, is not a theorem for a part of high enough order (`not_89_17`), though ✱89·12 is
     one (`p89_12`).
   So ✱13·101 for functions of classes is not a theorem either, at the classes of some order, nor `infA`, nor ✱12·1, since induction would
@@ -429,6 +431,26 @@ theorem redTo_not_ind (N r : Nat) {k i : Nat} (h : k < i) (hN : N ≤ i) : ¬ Pr
     have ⟨_, hd⟩ := next_ex
     here_false hd (r := r) (c := every) (fun _ => .refl _) (FV.imp_elim (H every ⟨_, fun _ => ⟨_, hd⟩⟩ x0 x1) (infConds.refl _)
       (reached hd h every) (bnd (Nat.le_refl i)))
+
+/-! ## Induction granted for the higher orders of classes -/
+/-- What `wideInd` has, and ✱90·112 for R∗ with classes of every order above n + 1, for the relations and the properties of every order. -/
+inductive indFrom (n : Nat) {V : Vars} : BF V → Prop where
+  | sys {p : BF V} : wideInd p → indFrom n p
+  | ind {k : Nat} (h : n < k) (r i : Nat) : indFrom n (p90_112 r k i)
+/-- A variable of an order above N takes every value. So what holds of all the classes of such an order holds of those of every order. -/
+theorem ind_high {k : Nat} (h : N ≤ k) (r i : Nat) : (eval (F := chF N) (p90_112 r k i)).Valid := fun _ _ _ _ =>
+  FV.imp_intro fun _ _ hx μ => (and_val.mp hx).2 ⟨μ.1, fun l => (Nat.not_succ_le_self _ (Nat.le_trans l h)).elim⟩
+/-- It does not give induction by R∗ with the classes of the order n + 1 for the properties of any higher order, -/
+theorem indFrom_not_ind (r : Nat) {n i : Nat} (h : n < i) : ¬ Provable (indFrom n) fun _ => p90_112 r n i :=
+  not_provable (F := chF (n + 1)) chF_closed (fun | .sys h => wideInd_chains h | .ind h r i => ind_high h r i) fun H =>
+    have ⟨_, hd⟩ := next_ex
+    here_false hd (r := r) (c := every) (fun _ => .refl _) (FV.imp_elim (H every ⟨_, fun _ => ⟨_, hd⟩⟩ x0 x1) (infConds.refl _)
+      (reached hd (Nat.le_refl _) every) (bnd h))
+/-- and in the third system R∗ with the classes of the first order is not enough. -/
+theorem sys90_not_ind (r : Nat) {i : Nat} (h : 0 < i) : ¬ Provable sys90 fun _ => p90_112 r 0 i := fun H =>
+  indFrom_not_ind r h fun V hV => (H V hV).sub fun
+    | .sys h => .sys (.sys (h.mono (Nat.zero_le 1)))
+    | .ind hk _ i => .ind hk _ i
 
 /-! ## A part of an inductive class -/
 theorem or_eqv {p q p' q' : FV infConds} (h : FV.Eqv p p') (k : FV.Eqv q q') : FV.Eqv (p.or q) (p'.or q') := h.or k

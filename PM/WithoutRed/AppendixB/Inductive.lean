@@ -12,6 +12,7 @@ import PM.WithoutRed.AppendixB.Extensionality
     class is of the second order, and so is η ∪ ι‘y if η is; hence "(∃μ₂) . ρ = μ₂" is an inductive property, and it is of the third order.
     Extensionality is not used. Hazen names the general form of ✱89·12 as an example of what this grammar proves and the older one does not
     (message to the FOM list, 2004). `p89_12_idn` has ✱13·01 for "=".
+  - `sys90`: the third system, the smaller one with ✱90·112 for a primitive proposition, for R∗ₘ with m from 2 up.
   - `leib_functions`: ✱13·101 holds for functions of individuals and for relations between individuals.
   - `p_kappa_mem`: `p‘κ ∈ κ`, the example of p. xl.
 
@@ -175,6 +176,24 @@ theorem of_p89_29 {k m : Nat} (h : BThm E A (p89_29 k m)) : BThm E A (oneOne k (
     (allT (φ := fun x => allI fun y => iff (anc (k + m) (.var 0 R) x y) (anc k (.var 0 R) x y))
       (.mp (orL (andL hyp)) (wk (allE h R))) x) y)) hyp)))
 theorem oneOne_of {k i : Nat} (h : BThm E A (p90_112 0 k i)) : BThm E A (oneOne k i) := .gen fun R => impI (wk (allE h R))
+
+/-! ## The third system -/
+/-- What the smaller system has, and ✱90·112 for the properties of every order: for R∗ with classes of any order from the second up, and
+    for the relations R that are not of higher order than these classes. For R∗ with classes of the first order it is not granted. There,
+    says the Introduction of 1925, "if φ₂ is any second-order property, we cannot deduce" it (p. xliii); and in this system it is not a
+    theorem (`sys90_not_ind`, PM/WithoutRed/AppendixB/Refuted.lean). -/
+inductive sys90 {V : Vars} : BF V → Prop where
+  | sys {p : BF V} : sysInd p → sys90 p
+  | ind {r k : Nat} (hk : 0 < k) (h : r ≤ k) (i : Nat) : sys90 (p90_112 r k i)
+section
+variable {k : Nat}
+/-- It has ✱89·34, ✱89·33 and ✱89·29, for R of the first order, with any orders from the second up for Russell's 5 and 3. -/
+theorem sys90_89_34 (hk : 0 < k) (i : Nat) : Provable sys90 fun _ => p89_34 k i := fun _ _ =>
+  p89_34_of (fun h => .ax (.sys (.compr h))) (.ax (.ind hk (Nat.zero_le k) i))
+theorem sys90_89_33 (hk : 0 < k) (m : Nat) : Provable sys90 fun _ => p89_33 k m := fun _ _ =>
+  p89_33_of (fun h => .ax (.sys (.compr h))) (.ax (.ind hk (Nat.zero_le k) _))
+theorem sys90_89_29 (hk : 0 < k) (m : Nat) : Provable sys90 fun _ => p89_29 k m := fun V hV => p89_29_of (sys90_89_33 hk m V hV)
+end
 
 /-! ## Inductive classes -/
 /-- Λ, as `x̂(x ≠ x)`, and η ∪ ι‘y. If η is of the second order, so are both. -/

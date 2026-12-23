@@ -6,8 +6,8 @@ import PM.Complete
   that is enough (PM/WithoutRed/AppendixB/Refuted.lean), for the propositions about R∗ and the inductive classes stated there. The grant
   has other consequences: "for the functions of every order" becomes one formula (AllOrders.lean), and with it there are sums s‘λ and a
   proof of Cantor's theorem (Sums.lean, Cantor.lean), for which the Introduction of 1925 had found no way without the axiom of
-  reducibility (pp. xiv, xliii to xlv). Neither system is put forward here as the system of 1925. A third one, `withInd` in Support.lean,
-  is the smaller with induction for a primitive proposition.
+  reducibility (pp. xiv, xliii to xlv). Neither system is put forward here as the system of 1925. A third one, `sys90` in Inductive.lean, is
+  the smaller with induction for a primitive proposition, by R∗ with classes of the second order and of every higher one.
 
   In the text of 1925 the plainest sentence for this grammar is on p. xlii: "“β ⊂ α” is significant when β is of higher order than α,
   provided its members are of the same type as those of α." The source for the rest is Bernard Linsky, The Evolution of Principia
