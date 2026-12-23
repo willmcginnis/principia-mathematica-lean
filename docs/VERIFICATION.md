@@ -477,7 +477,7 @@ disagreements.
 
 RedCheck counts 1330 PM propositions that use ✱12·1 or ✱12·11 and 1 that uses comprehension, the helper
 `q12_1_of_var` (not a numbered PM proposition). Besides the rule itself (`comprehension1`, `comprehension2`, the class's field `Comprehension.compr`
-and the constructors `QThm.compr1` and `QThm.compr2`), 392 declarations that are not PM propositions also use
+and the constructors `QThm.compr1` and `QThm.compr2`), 393 declarations that are not PM propositions also use
 comprehension: metatheorems about the system and about ✱9's own method,
 the trap, the styles of predicativity, the two-valued structures at their own variables
 (`PM/Models/OwnVariables.lean`), the exotic terms of `PM/Exotic.lean`, ✱13·101 for functions built from

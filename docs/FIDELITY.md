@@ -631,8 +631,8 @@ PM/KindPairs.lean. Larger departures, the smaller ones being in the ledger rows 
 - ✱55·53: line (1) needs ✱55·134, which PM does not cite. In line (6) R ⪽ J is had by ✱23·44, and in line (9) four terms are put in
   order by ✱23·57 and ✱23·7.
 - ✱55·572: ✱34·21 is needed, which PM does not cite.
-- ✱55·582, ✱55·583: PM has ✱55·58 with ✱55·581. ✱55·58 would then have the description S̆'y in the place of y. Here the lines of
-  ✱55·572 and ✱55·573 are taken for the relation, with ✱53·31.
+- ✱55·582, ✱55·583: PM cites ✱55·58 and ✱55·581 for ✱55·582, and has ✱55·583 from ✱55·582 with S̆ for S. ✱55·58 would then have
+  the description S̆'y in the place of y. Here the lines of ✱55·572 and ✱55·573 are taken for the relation, with ✱53·31.
 - ✱55·62, ✱55·621: line (1) needs, beside ✱55·13, ✱23·34, which PM does not cite. The two together are ✱55·4.
 - ✱55·63, ✱55·631: ✱10·23 is used twice where PM has ✱11·35.
 - ✱55·632: ✱3·43 is used where PM has ✱4·7.
@@ -835,11 +835,13 @@ negation, the four would need the condition on R.
 **✱55.** Of its 79 propositions 46 have a condition.
 - **In 44 some predicative function has to give a real letter,** or each of two to five letters.
 - **In two, ✱55·41 and ✱55·42, the condition is on φ:** if a = x and b = y, then φ(a, b) and φ(x, y) are equivalent, and the
-  like at z and w (`PairExt`). PM proves the like of every φ (✱13·12, and ✱20·18 for a class). At z = x and w = y ✱55·41 gives
-  one half of this, that φ(x, y) implies φ(a, b), and ✱55·42 gives the other, if predicative functions give x and y
-  (`check_star55_41_needed`, `check_star55_42_needed`). For ✱55·41 alone the one half is enough where x, y, z and w are terms or
-  are written with predicative functions themselves, as ẑ(φ!z) for a class (`check_star55_41_half`). It is not enough for every
-  x, y, z and w that predicative functions give (`not_qthm_star55_41_with_half`). The letters have no condition there.
+  like at z and w (`PairExt`). Here a and b are values of the apparent variables, `Arg.app k ξ` and `Arg.app l η`: for a class
+  that is ẑ(ξ!z), and for a term the term itself. PM proves the like of every φ (✱13·12, and ✱20·18 for a class). If predicative
+  functions give x and y, and x and y are put for z and w, then ✱55·41, taken for every R, gives one half of this, that φ(x, y)
+  implies φ(a, b), and ✱55·42 gives the other (`check_star55_41_needed`, `check_star55_42_needed`). For ✱55·41 alone the one
+  half is enough where x, y, z and w are terms or are written with predicative functions themselves, as ẑ(φ!z) for a class
+  (`check_star55_41_half`). It is not enough for every x, y, z and w that predicative functions give
+  (`not_qthm_star55_41_with_half`). The letters have no condition there.
 
 Each letter has a counter-model with its condition left out, and φ has one for each of the two pairs, for every system on the
 variables of one model.
@@ -877,7 +879,9 @@ descriptions (pp. 74, 181 and 182) and for R'x (p. 246), not for ↓ by name; by
   that scope it holds if and only if predicative functions give x and y (`check_star55_13_scope`). So 21 of the 33 would need
   the condition, on the letters of the couples that they print: ✱55·122, ✱55·123, ✱55·13, ✱55·16, ✱55·202, ✱55·3, ✱55·31,
   ✱55·33, ✱55·34, ✱55·36, ✱55·37, ✱55·431, ✱55·44, ✱55·51, ✱55·53, ✱55·54, ✱55·582, ✱55·583, ✱55·61, ✱55·62 and ✱55·621. The
-  other twelve print no couple of real letters.
+  other twelve print no couple of real letters. The couples of descriptions in ✱55·582, ✱55·583 and ✱55·61, such as (R'x) ↓
+  (S̆'y), are left in the consequent in this count. With the whole proposition as their scope too, the proposition would assert
+  that the descriptions exist, whether or not its hypothesis holds.
 - **With a narrower scope** a condition can fall away. If x ↓ y ⪽ J is read as z(x ↓ y)w . ⊃ . zJw for every z and w, with the
   scope z(x ↓ y)w, then ✱55·521 needs none (`check_star55_521_scope`). For which others a condition would fall away has not been
   worked out.

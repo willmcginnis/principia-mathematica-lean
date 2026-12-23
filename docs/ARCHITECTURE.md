@@ -543,9 +543,11 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
 - `PM/Star55.lean`: ordinal couples. x ↓ y (✱55·01) and R'x ↓ y (✱55·02) are macros, for things of any two kinds. All 79 numbered
   propositions are proved, ✱55·281 with the authors' own correction and ✱55·35 with Λ̇ for the printed Λ.
   - x ↓ y stands for ι'x ↑ ι'y and so has two descriptions. In a proposition it has the scope that ι'x ↑ ι'y would have in its
-    place, at each place where it is printed. `qcouple` puts the relation ŷ(y = x) ↑ ẑ(z = y) for it. Two check theorems show what
-    another scope does to the conditions: ✱55·13 would need one (`check_star55_13_scope`), and ✱55·521 would not
-    (`check_star55_521_scope`).
+    place, at each place where it is printed. If predicative functions give x and y, and G is extensional, then G(x ↓ y) is
+    equivalent to G of the relation ŷ(y = x) ↑ ẑ(z = y) (`qcouple`).
+  - The scope decides which letters have a condition. With the whole equivalence ✱55·13 as the scope of its couple, x and y
+    would need the condition (`check_star55_13_scope`). With the narrower scope z(x ↓ y)w inside the inclusion, ✱55·521 needs
+    none (`check_star55_521_scope`).
   - x↓ and ↓y are relations, by ✱38·01 and ✱38·02.
   - 46 of the 79 have a condition that PM does not print: 44 on one to five letters, and two on φ. Each letter, and each
     condition on φ, has a counter-model without it ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)).
