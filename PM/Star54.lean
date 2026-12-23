@@ -9,7 +9,7 @@ import PM.Star53
   2 is the class of all couples, that is of all classes ι'x ∪ ι'y with x ≠ y. ✱54·43 is the proposition from which "it
   will follow, when arithmetical addition has been defined, that 1 + 1 = 2" (p. 379). That 0 and 2 are cardinal
   numbers is not proved in ✱54: PM leaves it "to a later stage" (p. 376), and so it is with 1 + 1 = 2, which is
-  ✱110·643.
+  ✱110·643. PM's Dem. of ✱110·643 (Vol. II, p. 86) cites ✱54·3 and not ✱54·43.
 
   Kinds of argument. x and y are things of any one kind (`Arg`, PM/Star38.lean), 1 and 2 classes of classes of such
   things, 0 the class whose only member is the Λ of that type; the kind is a parameter of each proposition.
@@ -17,17 +17,15 @@ import PM.Star53
   0 is a description. By ✱54·01 it stands for ι'Λ, so `𝟎ₖ` is the condition of that description, and a proposition
   about 0 is one about ι'Λ, with the scope that ι'Λ would have there. By ✱51·11 it is the class ŷ(y = Λ) (`qzeroIs`).
 
-  Conditions that PM does not print. Fifteen of the 32 have one. - In all fifteen it is, of some letter, that some φ!
-  gives it (`symGiven`), of a class α that (∃φ) . α = ẑ(φ!z): x in
-    ✱54·21; x and y in ✱54·26, ·27 and ·46; β, x and y in ✱54·4; β in ✱54·41 and ·411; α in ✱54·56; and x and y in the
-        seven
-    of the next line. PM proves this of every class (✱20·151), and α stands for nothing else. A Lean letter may be any
-        Lean function of its type, and of some of these it is not a theorem (`taggedCls`, PM/Star50.lean).
+  Conditions that PM does not print. Fifteen of the 32 have one.
+  - In all fifteen it is, of one or more letters, that some φ! gives the letter (`symGiven`), of a class α that
+    (∃φ) . α = ẑ(φ!z): x in ✱54·21; x and y in ✱54·26, ·27 and ·46; β, x and y in ✱54·4; β in ✱54·41 and ·411; α in
+    ✱54·56; and x and y in the seven of the next item. PM proves this of every class (✱20·151), and α stands for nothing
+    else. A Lean letter may be any Lean function of its type, and of some of these it is not a theorem (`taggedCls`,
+    PM/Star50.lean).
   - In ✱54·44, ·441, ·442, ·443, ·45, ·451 and ·452 it is besides that identical z have equivalent φ(z, w), and
-  identical w
-    too (`Kind.Ext`). PM proves the like of every φ (✱13·12, and ✱20·18 for a class). A Lean function φ of two classes
-        need not
-    have the property.
+    identical w too (`Kind.Ext`). PM proves the like of every φ (✱13·12, and ✱20·18 for a class). A Lean function φ of
+    two classes need not have the property.
   - Where x, y, z and w are terms and α, β classes of terms, both are theorems (`Arg.given_ind`, `Arg.given_cls`,
     `Kind.ext_ind`), and all 32 hold as printed. PM/Star50.lean and PM/Star51.lean say for which other letters and
     functions they are.
@@ -44,10 +42,11 @@ import PM.Star53
   Gutenberg #78050 transcription, and the print is followed. In statements the transcription has no braces after α̂ in
   ✱54·55 and, in ✱54·6, the sign of R'y for the accent of x' and y'; elsewhere "54.41" for the number, ✱54·02 for
   ✱54·102 in the hint of ✱54·411, and in Dem.s ι for a ∨ in ✱54·42, "13.12" in ✱54·43 and λ for Λ in ✱54·5. In the
-  print itself there are three slips, none in a statement. The Dem. of ✱54·4 cites "✱34·8" for line (5): ✱34·8 is
+  print itself there are five slips, none in a statement. The Dem. of ✱54·4 cites "✱34·8" for line (5): ✱34·8 is
   about relations, and the step is ✱3·48, which is cited two lines before. In the Dem. of ✱54·41 "11·11·35" has no
-  star, and line (3) has ":" for ". ⊃ :" after β ⊂ α. The Dem. of ✱54·441 has "[✱13·15" without its closing bracket.
-  The second edition has the first three as they are here (1925, p. 361) and the bracket (p. 362), and changes no
+  star, and line (3) has ":" for ". ⊃ :" after β ⊂ α, and begins "⊢ :." where the two assertions before it, with the
+  same ":." after their first ⊃, begin "⊢ ::". The Dem. of ✱54·441 has "[✱13·15" without its closing bracket. The
+  second edition has all but the last as they are here (1925, p. 361), and has the bracket (p. 362). It changes no
   statement (pp. 360–365). The authors' published lists have one entry for these pages, on a reference in the remark
   after ✱54·6 (p. 382), which the transcription follows.
 
@@ -105,12 +104,10 @@ end Couples
 
 /-- 0 = ι'Λ is the class ŷ(y = Λ). -/
 theorem qzeroIs [Reducibility S] : KIs S (𝟎ₖ : Sym V (.cls (.cls k)) → QF V) (symUnit Λₖ) := qrelIota.is qgivenNull
-/-- (∃x, y) . x ≠ y . α = ι'x ∪ ι'y is extensional in α, -/
+/-- (∃x, y) . x ≠ y . α = ι'x ∪ ι'y is extensional in α. -/
 theorem qextTwo [Reducibility S] : Kind.Ext S (Arg.el (.cls k)) (𝟐ₖ : Sym V (.cls (.cls k))) :=
   Kind.ext_ex fun _ => Kind.ext_ex fun _ => Kind.ext_and (Kind.ext_const _)
     (Kind.ext_desc _ fun _ => Kind.ext_desc _ fun _ => Kind.ext_eqL (Arg.isKind (.cls k)) _)
-/-- and so a predicative function gives 2, by ✱12·1. -/
-theorem qgivenTwo [Reducibility S] : QThm S (symGiven (𝟐ₖ : Sym V (.cls (.cls k)))) := Arg.given_of_ext qextTwo
 
 /-! ## ✱54·1 to ✱54·3 -/
 
@@ -646,8 +643,6 @@ theorem q54_46 [Reducibility S] {x y : Sym V k} (hx : QThm S (symGiven x)) (hy :
 theorem qunitNotTwo [Reducibility S] (φ : V k.ty) : QThm S (symUnit (Arg.app k φ) ∼∈ₖ 𝟐ₖ) :=
   QThm.mp (QThm.mp ((Arg.isKind k).refl φ) (QL.t2_12 _)) (qiffMpr (qiffNeg (qiffTrans
     (QThm.mp (qsymEqSymm (qsym22_56 (qkfunUnit.1 (Arg.app k φ)))) (qextMem 𝟐ₖ _ _)) (qcoupleTwo φ φ))))
-/-- α ∈ 2 asserts that a predicative function gives α, -/
-theorem qtwoGiven [Reducibility S] (α : Sym V (.cls k)) : QThm S (imp (α ∈ₖ 𝟐ₖ) (symGiven α)) := qmemGiven α 𝟐ₖ
 
 /-- ✱54·5 for the class that ι'z ∪ ι'w is, at z and w that φ! and θ! give, and for any α. PM's Dem., line by line. -/
 theorem qtwoSub [Reducibility S] (φ θ : V k.ty) (α : Sym V (.cls k)) :

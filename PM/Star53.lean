@@ -10,14 +10,13 @@ import PM.KindCouples
   relation of s'κ to κ (`𝐬ₖ`, PM/Star42.lean).
 
   Conditions that PM does not print. Twenty-eight of the 53 have one, always that some φ! gives a real letter
-  (`symGiven`), of a class α that (∃φ) . α = ẑ(φ!z), and the like of a relation. - The letters: α in ✱53·01, ·02, ·14,
-  ·15, ·22, ·222, ·231, ·61 and ·611, α and β in ✱53·1 and ·11; R in ✱53·03, ·04,
+  (`symGiven`), of a class α that (∃φ) . α = ẑ(φ!z), and the like of a relation.
+  - The letters: α in ✱53·01, ·02, ·14, ·15, ·22, ·222, ·231, ·61 and ·611, α and β in ✱53·1 and ·11; R in ✱53·03, ·04,
     ·16, ·17, ·614, ·615, ·62 and ·621, R and S in ✱53·12 and ·13; κ in ✱53·24 and ·33, κ and λ in ✱53·34 and ·35; x in
     ✱53·301, x and y in ✱53·221 and ·302.
-  - PM proves this of every class and every relation (✱20·151, ✱21·151), and its letters stand for nothing else. A
-  Lean letter may be any Lean function of its type, and of some of these it is not a theorem (`taggedCls`,
-  PM/Star50.lean, and `taggedRel`,
-    PM/Star40.lean).
+  - PM proves this of every class and every relation (✱20·151, ✱21·151), and its letters stand for nothing else. A Lean
+    letter may be any Lean function of its type, and of some of these it is not a theorem (`taggedCls`, PM/Star50.lean,
+    and `taggedRel`, PM/Star40.lean).
   - It is a theorem for a term, a class of terms and a relation between terms (`Arg.given_ind`, `Arg.given_cls`,
     `Arg.given_rel`), for a class of classes of terms that `ClsExpr` builds and for a class of relations between terms
     that `RelExpr` builds (`Arg.given_clsExpr`, `Arg.given_relExpr`). So where x and y are terms, α, β classes of terms
@@ -30,15 +29,17 @@ import PM.KindCouples
   Scope, as in PM/Star51.lean: a description has the smallest printed proposition around it as its scope, once for
   each time it is printed, and of several the one written first has the larger scope. In ι'ι'x, ι'R'x and ῐ'R⃗'y the
   inner description has the scope of ✱30·02 (`QF.symFnVia`). p'κ, s'κ, ṗ'λ and ṡ'λ are macros (✱40·01, ·02, ✱41·01,
-  ·02) and so are not descriptions. A chain is the product of its links, grouped from the left.
+  ·02) and so are not descriptions. A chain is the product of its links, grouped from the left. In ✱53·612, ·613, ·63
+  and ·631 the description in ᗡ'R ≠ V or D'R ≠ V has the whole inequality as its scope, as in ✱51·21, so the hypothesis
+  asserts that some φ! gives R. With the scope inside the negation a condition on R would be needed.
 
   The print. The statements and Dem.s were read from the page images of a scan of the 1910 print and compared with the
   Gutenberg #78050 transcription, and the print is followed. In statements the transcription has a stray ι' in ✱53·04,
   "cap" for the sign ∩̇ in ✱53·16, ⊂ for the first ⊃ in ✱53·25, → for the second arrow in ✱53·6 and ᗡ'R for D'R in the
-  conclusion of ✱53·613; in the hints of ✱53·33 and ✱53·34 a star for the point; and in Dem.s no "). β" after (∃β in
-  ✱53·02, ι'λ for s'λ in ✱53·35, and in ✱53·6 no star before 24·13 and no bracket before ∃x. No slip was found in the
-  print. The second edition changes no statement (1925, pp. 353–358). The authors' published lists have no entry for
-  these pages.
+  conclusion of ✱53·613; in the hints of ✱53·33 and ✱53·34 a star for the point; in the remark after ✱53·12 p'κ for ṗ'κ;
+  and in Dem.s no "). β" after (∃β in ✱53·02, ῐ''ι'α for ῐ''ι''α in ✱53·222, x ∈ α ⊃ x . for x ∈ α . ⊃ₓ . in ✱53·231,
+  ι'λ for s'λ in ✱53·35, and in ✱53·6 no star before 24·13 and no bracket before ∃x. No slip was found in the print. The
+  second edition changes no statement (1925, pp. 353–358). The authors' published lists have no entry for these pages.
 
   What each proof has in common with PM's Dem. or hint, and where it departs, is in its docstring, and
   `data/star53_ledger.json` has a row for each. Names: `q53_1` is ✱53·1, and so on. PM's λ is `lam`, and PM's relation
@@ -824,22 +825,23 @@ theorem q53_611 [Reducibility S] (R : Sym V (.rel k l)) {α : Sym V (.cls k)} (h
     (qnullPut ((qextImgAdd R⃖ₖ _).2 _) (qimgBeyond (qrelRelata R) (fun _ => qsym33_4 R _) (qput (qkfunDom.1 R))
       (qput hα) (qsyl (QL.t3_26 _ _) (qrelDom.imp R (qextSubL α))) (qsyl (QL.t3_27 _ _) (qrelDom.imp R (qextNe α)))))
 
-/-- ✱53·612 `⊢ : ᗡ'R ≠ V . ⊃ . R⃗''V = R⃗''ᗡ'R ∪ ι'Λ` [✱53·61 . ✱24·11] -/
+/-- ✱53·612 `⊢ : ᗡ'R ≠ V . ⊃ . R⃗''V = R⃗''ᗡ'R ∪ ι'Λ` [✱53·61 . ✱24·11] ᗡ'R has the whole inequality as its scope, so
+    that the hypothesis asserts that some φ! gives R. -/
 theorem q53_612 [Reducibility S] (R : Sym V (.rel k l)) :
     QThm S (imp (symDesc (ᗡₖ ʻₖ R) fun β => β ≠ₖ 𝐕ₖ)
       (symDesc (ᗡₖ ʻₖ R) fun β => symDesc (ιₖ ʻₖ Λₖ) fun κ => R⃗ₖ ʻʻₖ 𝐕ₖ =ₖ R⃗ₖ ʻʻₖ β ∪ₖ κ)) :=
   qcdomPut (qcdomGiven R _) (Kind.ext_desc _ fun _ => (qextImgAdd R⃗ₖ _).1 _) (qnullPut ((qextImgAdd R⃗ₖ _).2 _)
     (qsyl (qrelCdom.imp R (qextNe 𝐕ₖ)) (qimgUniv (qrelReferents R) (fun _ => qsym33_41 R _) (qkfunCdom.1 R))))
 
-/-- ✱53·613 `⊢ : D'R ≠ V . ⊃ . R⃖''V = R⃖''D'R ∪ ι'Λ` [✱53·611 . ✱24·11] -/
+/-- ✱53·613 `⊢ : D'R ≠ V . ⊃ . R⃖''V = R⃖''D'R ∪ ι'Λ` [✱53·611 . ✱24·11] D'R has the scope of ᗡ'R in ✱53·612. -/
 theorem q53_613 [Reducibility S] (R : Sym V (.rel k l)) :
     QThm S (imp (symDesc (𝐃ₖ ʻₖ R) fun β => β ≠ₖ 𝐕ₖ)
       (symDesc (𝐃ₖ ʻₖ R) fun β => symDesc (ιₖ ʻₖ Λₖ) fun κ => R⃖ₖ ʻʻₖ 𝐕ₖ =ₖ R⃖ₖ ʻʻₖ β ∪ₖ κ)) :=
   qdomPut (qdomGiven R _) (Kind.ext_desc _ fun _ => (qextImgAdd R⃖ₖ _).1 _) (qnullPut ((qextImgAdd R⃖ₖ _).2 _)
     (qsyl (qrelDom.imp R (qextNe 𝐕ₖ)) (qimgUniv (qrelRelata R) (fun _ => qsym33_4 R _) (qkfunDom.1 R))))
 
-/-- ✱53·614 `⊢ . R⃗''ᗡ'R = R⃗''V − ι'Λ`. PM's Dem., line by line, for the class that ᗡ'R is (`qimgDiff`): ✱22·68 with
-    ✱24·21 is taken in one step (`qsumDiff`), Λ ∼∈ R⃗''ᗡ'R is had from ✱37·63 and ✱24·63, as ✱37·772 is, and line (3)
+/-- ✱53·614 `⊢ . R⃗''ᗡ'R = R⃗''V − ι'Λ`. PM's Dem., line by line, for the class that ᗡ'R is (`qimgDiff`): the step
+    that has ✱22·68 and ✱24·21 is ✱22·9 (`qsumDiff`), Λ ∼∈ R⃗''ᗡ'R is had from ✱37·63 and ✱24·63, as ✱37·772 is, and line (3)
     has ✱51·211 and ✱24·313 for ✱51·36 and ✱22·621. R has the premise of ✱53·03
     (`not_qthm_star53_614_without_given`). -/
 theorem q53_614 [Reducibility S] {R : Sym V (.rel k l)} (hR : QThm S (symGiven R)) :
@@ -953,7 +955,7 @@ theorem qrelataNone [Reducibility S] (R : Sym V (.rel k l)) (γ : Sym V (.cls (.
     (qsyl (qsyl (qiffMpr (qmemUnit _ Λₖ)) (qsyl (QThm.add _ _) (qiffMpr (qsym22_34 γ _ _)))) (QL.t2_02 _ _)))
     (qsyl (qiffMpr ((qrelRelata R).allImg 𝐕ₖ (qextMem (γ ∪ₖ symUnit Λₖ))))
       (qiffMpr ((qrelIota.is qgivenNull).at ((qmapUnionR γ).ext (qextSubR _)))))
-/-- ᗡ'Λ̇ and D'Λ̇ are Λ, as classes. -/
+/-- ᗡ'Λ̇ and D'Λ̇ are Λ, as classes: ✱33·29 without C'Λ̇. -/
 theorem qnullSides [Reducibility S] : QThm S (symCdomCls (Λ̇ₖ : Sym V (.rel k l)) =ₖ Λₖ) ∧
     QThm S (symDomCls (Λ̇ₖ : Sym V (.rel k l)) =ₖ Λₖ) :=
   have n := fun φ θ => qsym25_105 (S := S) ((Arg.isKind k).red_p φ) ((Arg.isKind l).red_p θ)

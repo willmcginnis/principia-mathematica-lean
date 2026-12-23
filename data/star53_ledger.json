@@ -3506,7 +3506,7 @@
  },
  {
   "id": "*53.601",
-  "page": 373,
+  "page": 374,
   "category": "assertion",
   "method": "explicit",
   "cited_used": [
@@ -3608,7 +3608,7 @@
  },
  {
   "id": "*53.602",
-  "page": 373,
+  "page": 374,
   "category": "assertion",
   "method": "explicit",
   "cited_used": [
@@ -3710,7 +3710,7 @@
  },
  {
   "id": "*53.603",
-  "page": 373,
+  "page": 374,
   "category": "assertion",
   "method": "explicit",
   "cited_used": [],
@@ -3810,7 +3810,7 @@
  },
  {
   "id": "*53.604",
-  "page": 373,
+  "page": 374,
   "category": "assertion",
   "method": "explicit",
   "cited_used": [],
@@ -3910,7 +3910,7 @@
  },
  {
   "id": "*53.61",
-  "page": 373,
+  "page": 374,
   "category": "assertion",
   "method": "explicit",
   "cited_used": [],
@@ -4022,7 +4022,7 @@
  },
  {
   "id": "*53.611",
-  "page": 373,
+  "page": 374,
   "category": "assertion",
   "method": "explicit",
   "cited_used": [],
@@ -4134,7 +4134,7 @@
  },
  {
   "id": "*53.612",
-  "page": 373,
+  "page": 374,
   "category": "assertion",
   "method": "explicit",
   "cited_used": [],
@@ -4243,7 +4243,7 @@
  },
  {
   "id": "*53.613",
-  "page": 373,
+  "page": 374,
   "category": "assertion",
   "method": "explicit",
   "cited_used": [],
@@ -4352,7 +4352,7 @@
  },
  {
   "id": "*53.614",
-  "page": 373,
+  "page": 374,
   "category": "assertion",
   "method": "explicit",
   "cited_used": [],
@@ -4448,7 +4448,7 @@
    "definitions",
    "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
   ],
-  "reason": "*53.612 is used as qimgUniv, for the class that converse-D'R is. Line (1): *22.68 and *24.21 are taken in one, as (alpha ∪ β) - β = alpha - β (qsumDiff). Line (2): *22.481 is the extensionality of alpha - β in alpha (qmapInterL). Line (3): *37.772 is not used as it stands, but had for the class by its steps, the analogues of *37.63 and *24.63; and *51.36 and *22.621 are not used, their step being made by the lines of *51.211 and the analogue of *24.313. Among the helpers, with the propositions each brings beyond those named before it: qrelCdom: converse-D belongs to the class that converse-D'R is [*10.32, *10.11, *10.271, *4.36, *10.281, *4.2, *13.16, *13.195, *13.15, *13.17, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *10.23, *2.04, *3.26, *3.3, *3.27, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *11.11, *11.371, *12.1, *5.32, *10.28, *10.321, *10.5, *4.84, *4.86, *12.11, *10.27]; KRel.is: R'y is Fy, for a relation R that belongs to F (*30.3's analogue) [*2.27]; qrelIota: ι belongs to y-hat(y = x) as a function of x [*50.1]; qgivenNull: a predicative function gives Λ [*4.11]; qimgDiff: PM's lines of *53.614, for that class [*4.39, *4.72, *5.63, *4.77, *4.85, *4.62, *4.51, *2.12, *2.01, *5.1, *4.73, *10.22, *10.253, *4.61, *10.252, *5.21, *2.16, *4.4, *10.42, *5.61, *11.2, *11.62, *5.74, *2.03, *4.13, *4.71, *4.83]. Steps carried under an apparent variable inside a helper are under-exists glue.",
+  "reason": "*53.612 is used as qimgUniv, for the class that converse-D'R is. Line (1): the step from (alpha ∪ β) - β to alpha - β, which PM makes by *22.68 and *24.21, is the analogue of *22.9, by *5.61 (qsumDiff). Line (2): *22.481 is the extensionality of alpha - β in alpha (qmapInterL). Line (3): *37.772 is not used as it stands, but had for the class by its steps, the analogues of *37.63 and *24.63; and *51.36 and *22.621 are not used, their step being made by the lines of *51.211 and the analogue of *24.313. Among the helpers, with the propositions each brings beyond those named before it: qrelCdom: converse-D belongs to the class that converse-D'R is [*10.32, *10.11, *10.271, *4.36, *10.281, *4.2, *13.16, *13.195, *13.15, *13.17, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *10.23, *2.04, *3.26, *3.3, *3.27, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *11.11, *11.371, *12.1, *5.32, *10.28, *10.321, *10.5, *4.84, *4.86, *12.11, *10.27]; KRel.is: R'y is Fy, for a relation R that belongs to F (*30.3's analogue) [*2.27]; qrelIota: ι belongs to y-hat(y = x) as a function of x [*50.1]; qgivenNull: a predicative function gives Λ [*4.11]; qimgDiff: PM's lines of *53.614, for that class [*4.39, *4.72, *5.63, *4.77, *4.85, *4.62, *4.51, *2.12, *2.01, *5.1, *4.73, *10.22, *10.253, *4.61, *10.252, *5.21, *2.16, *4.4, *10.42, *5.61, *11.2, *11.62, *5.74, *2.03, *4.13, *4.71, *4.83]. Steps carried under an apparent variable inside a helper are under-exists glue.",
   "glue": [
    "*10.11",
    "*10.271",
@@ -4476,7 +4476,7 @@
  },
  {
   "id": "*53.615",
-  "page": 373,
+  "page": 374,
   "category": "assertion",
   "method": "explicit",
   "cited_used": [],
@@ -4572,7 +4572,7 @@
    "definitions",
    "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
   ],
-  "reason": "*53.613 is used as qimgUniv, for the class that D'R is. Line (1): *22.68 and *24.21 are taken in one, as (alpha ∪ β) - β = alpha - β (qsumDiff). Line (2): *22.481 is the extensionality of alpha - β in alpha (qmapInterL). Line (3): *37.773 is not used as it stands, but had for the class by its steps, the analogues of *37.63 and *24.63; and *51.36 and *22.621 are not used, their step being made by the lines of *51.211 and the analogue of *24.313. Among the helpers, with the propositions each brings beyond those named before it: qrelDom: D belongs to the class that D'R is [*10.32, *10.11, *10.271, *4.36, *10.281, *4.2, *13.16, *13.195, *13.15, *13.17, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *10.23, *2.04, *3.26, *3.3, *3.27, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *11.11, *11.371, *12.1, *5.32, *10.28, *10.321, *10.5, *4.84, *4.86, *12.11, *10.27]; KRel.is: R'y is Fy, for a relation R that belongs to F (*30.3's analogue) [*2.27]; qrelIota: ι belongs to y-hat(y = x) as a function of x [*50.1]; qgivenNull: a predicative function gives Λ [*4.11]; qimgDiff: PM's lines of *53.614, for that class [*4.39, *4.72, *5.63, *4.77, *4.85, *4.62, *4.51, *2.12, *2.01, *5.1, *4.73, *10.22, *10.253, *4.61, *10.252, *5.21, *2.16, *4.4, *10.42, *5.61, *11.2, *11.62, *5.74, *2.03, *4.13, *4.71, *4.83]. Steps carried under an apparent variable inside a helper are under-exists glue.",
+  "reason": "*53.613 is used as qimgUniv, for the class that D'R is. Line (1): the step from (alpha ∪ β) - β to alpha - β, which PM makes by *22.68 and *24.21, is the analogue of *22.9, by *5.61 (qsumDiff). Line (2): *22.481 is the extensionality of alpha - β in alpha (qmapInterL). Line (3): *37.773 is not used as it stands, but had for the class by its steps, the analogues of *37.63 and *24.63; and *51.36 and *22.621 are not used, their step being made by the lines of *51.211 and the analogue of *24.313. Among the helpers, with the propositions each brings beyond those named before it: qrelDom: D belongs to the class that D'R is [*10.32, *10.11, *10.271, *4.36, *10.281, *4.2, *13.16, *13.195, *13.15, *13.17, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *10.23, *2.04, *3.26, *3.3, *3.27, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *11.11, *11.371, *12.1, *5.32, *10.28, *10.321, *10.5, *4.84, *4.86, *12.11, *10.27]; KRel.is: R'y is Fy, for a relation R that belongs to F (*30.3's analogue) [*2.27]; qrelIota: ι belongs to y-hat(y = x) as a function of x [*50.1]; qgivenNull: a predicative function gives Λ [*4.11]; qimgDiff: PM's lines of *53.614, for that class [*4.39, *4.72, *5.63, *4.77, *4.85, *4.62, *4.51, *2.12, *2.01, *5.1, *4.73, *10.22, *10.253, *4.61, *10.252, *5.21, *2.16, *4.4, *10.42, *5.61, *11.2, *11.62, *5.74, *2.03, *4.13, *4.71, *4.83]. Steps carried under an apparent variable inside a helper are under-exists glue.",
   "glue": [
    "*10.11",
    "*10.271",
@@ -4907,7 +4907,7 @@
    "definitions",
    "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
   ],
-  "reason": "*37.78 is used as qdomImg, and *53.612 as qimgUniv, both for the classes. Among the helpers, with the propositions each brings beyond those named before it: qkfunReferents: R⃗ is alpha-hat y-hat(alpha = Fy), Fy being the class x-hat(xRy) [*10.32, *10.11, *10.271, *4.36, *10.281, *4.2, *13.16, *13.195, *13.15, *13.17, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *10.23, *2.04, *3.26, *3.3, *3.27, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *11.11, *11.371, *12.1, *5.32, *10.28, *10.321]; qdomImg: D'A = A''V for a relation A that belongs to a function, by *37.28's analogue [*10.5, *4.84, *4.86, *12.11, *10.27, *2.27, *4.73, *4.85]. Steps carried under an apparent variable inside a helper are under-exists glue.",
+  "reason": "*37.78 is used as qdomImg, for the class; *53.612 is used itself. Among the helpers, with the propositions each brings beyond those named before it: qkfunReferents: R⃗ is alpha-hat y-hat(alpha = Fy), Fy being the class x-hat(xRy) [*10.32, *10.11, *10.271, *4.36, *10.281, *4.2, *13.16, *13.195, *13.15, *13.17, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *10.23, *2.04, *3.26, *3.3, *3.27, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *11.11, *11.371, *12.1, *5.32, *10.28, *10.321]; qdomImg: D'A = A''V for a relation A that belongs to a function, by *37.28's analogue [*10.5, *4.84, *4.86, *12.11, *10.27, *2.27, *4.73, *4.85]. Steps carried under an apparent variable inside a helper are under-exists glue.",
   "glue": [
    "*10.11",
    "*10.271",
@@ -4998,7 +4998,7 @@
    "definitions",
    "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
   ],
-  "reason": "*37.781 is used as qdomImg, and *53.613 as qimgUniv, both for the classes. Among the helpers, with the propositions each brings beyond those named before it: qkfunRelata: R⃖ is β-hat x-hat(β = Fx), Fx being the class y-hat(xRy) [*10.32, *10.11, *10.271, *4.36, *10.281, *4.2, *13.16, *13.195, *13.15, *13.17, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *10.23, *2.04, *3.26, *3.3, *3.27, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *11.11, *11.371, *12.1, *5.32, *10.28, *10.321]; qdomImg: D'A = A''V for a relation A that belongs to a function, by *37.28's analogue [*10.5, *4.84, *4.86, *12.11, *10.27, *2.27, *4.73, *4.85]. Steps carried under an apparent variable inside a helper are under-exists glue.",
+  "reason": "*37.781 is used as qdomImg, for the class; *53.613 is used itself. Among the helpers, with the propositions each brings beyond those named before it: qkfunRelata: R⃖ is β-hat x-hat(β = Fx), Fx being the class y-hat(xRy) [*10.32, *10.11, *10.271, *4.36, *10.281, *4.2, *13.16, *13.195, *13.15, *13.17, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *10.23, *2.04, *3.26, *3.3, *3.27, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *11.11, *11.371, *12.1, *5.32, *10.28, *10.321]; qdomImg: D'A = A''V for a relation A that belongs to a function, by *37.28's analogue [*10.5, *4.84, *4.86, *12.11, *10.27, *2.27, *4.73, *4.85]. Steps carried under an apparent variable inside a helper are under-exists glue.",
   "glue": [
    "*10.11",
    "*10.271",

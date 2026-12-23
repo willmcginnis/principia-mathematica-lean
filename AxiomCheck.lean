@@ -4249,7 +4249,6 @@ import PM
 #print axioms PM.qcoupleElim
 #print axioms PM.qzeroIs
 #print axioms PM.qextTwo
-#print axioms PM.qgivenTwo
 #print axioms PM.q54_1
 #print axioms PM.q54_101
 #print axioms PM.q54_102
@@ -4288,7 +4287,6 @@ import PM
 #print axioms PM.q54_452
 #print axioms PM.q54_46
 #print axioms PM.qunitNotTwo
-#print axioms PM.qtwoGiven
 #print axioms PM.qtwoSub
 #print axioms PM.q54_5
 #print axioms PM.q54_51

@@ -4,9 +4,10 @@ import PM.Star52
   imports have.
 
   What was missing. The Dem.s and hints of the two chapters, or our proofs, need besides, for classes of any kind,
-  ✱22·56, ·59 and ✱24·21, ·24, ·43, ·48, ·56, ·6; for relations ✱25·24, ·54 and ✱33·4, ·41; and that ∪, ∩, −, ⊍ and ∩̇
-  of identical terms are identical (✱22·481, ·551, ·83, ✱23·481, ·551). They are here, once for the kinds that `Arg`
-  lists (PM/Star38.lean), with ✱51·232, ·234 and ·235 for the class ŷ(y = x) ∪ ẑ(z = y), which ι'x ∪ ι'y is.
+  ✱22·56, ·59, ·9 (`qsumDiff`) and ✱24·21, ·24, ·43, ·48, the second half of ·494 (`qsumPart`), ·56, ·6; for relations
+  ✱25·24, ·54 and ✱33·4, ·41; and that ∪, ∩, −, ⊍ and ∩̇ of identical terms are identical (✱22·481, ·551, ·83,
+  ✱23·481, ·551). They are here, once for the kinds that `Arg` lists (PM/Star38.lean), with ✱51·232, ·234 and ·235 for
+  the class ŷ(y = x) ∪ ẑ(z = y), which ι'x ∪ ι'y is.
 
   Descriptions. In ✱53 many a proposition has two to four descriptions, and one description inside another (ι'R'x). So
   there are steps that put the known things for two descriptions at once (`KIs.at2`), that do so under a hypothesis H
@@ -153,7 +154,7 @@ theorem qsym24_6 [Reducibility S] {H : QF V} {α β : Sym V (.cls k)} (hα : QTh
 theorem qsym24_56 [Reducibility S] (α β : Sym V (.cls k)) :
     QThm S (iff (∃!ₖ α ∪ₖ β) (.or (∃!ₖ α) (∃!ₖ β))) :=
   qiffTrans (q10_11_281 fun _ => qsym22_34 α β _) (qiffSymm (q10_42 _ _))
-/-- (α ∪ β) − β = α − β, which is ✱22·68 with ✱24·21 and ✱24·24. -/
+/-- ✱22·9: `(α ∪ β) − β = α − β`, by ✱5·61 as there. PM's Dem. of ✱53·614 makes this step from ✱22·68 and ✱24·21. -/
 theorem qsumDiff [Reducibility S] (α β : Sym V (.cls k)) : QThm S ((α ∪ₖ β) −ₖ β =ₖ α −ₖ β) :=
   qsymEqI (qgivenInter _ _) (qgivenInter _ _) fun _ => qiffTrans (qsym22_32 _ β _) (qiffTrans
     (qiffTrans (qandCongrL _ (qsym22_34 α β _)) (QL.t5_61 _ _)) (qiffSymm (qsym22_32 α β _)))
@@ -165,8 +166,8 @@ theorem qpartOut (p q r : QF V) : QThm S (imp (imp q r) (imp (QF.and (.or p q) (
 /-- and `p ⊃ ∼r . ⊃ : p . ⊃ . p ∨ q . ∼r`. -/
 theorem qpartIn (p q r : QF V) : QThm S (imp (imp p (.neg r)) (imp p (QF.and (.or p q) (.neg r)))) :=
   QThm.mp (qcomp (qsyl (QL.t3_27 _ _) (QL.t2_2 _ _)) (qsyl (QL.t3_22 _ _) (QL.t3_35 _ _))) (QL.t3_3 _ _ _)
-/-- `ξ ⊂ α . η ⊂ β . α ∩ β = Λ . ⊃ . (ξ ∪ η) − β = ξ`, the hypothesis being implied by H, and that a predicative
-    function gives ξ. -/
+/-- The second half of ✱24·494: `ξ ⊂ α . η ⊂ β . α ∩ β = Λ . ⊃ . (ξ ∪ η) − β = ξ`, the hypothesis being implied by H,
+    and that a predicative function gives ξ. -/
 theorem qsumPart [Reducibility S] {H : QF V} {α β ξ η : Sym V (.cls k)} (gξ : QThm S (imp H (symGiven ξ)))
     (h1 : QThm S (imp H (ξ ⊂ₖ α))) (h2 : QThm S (imp H (η ⊂ₖ β))) (h3 : QThm S (imp H (α ∩ₖ β =ₖ Λₖ))) :
     QThm S (imp H ((ξ ∪ₖ η) −ₖ β =ₖ ξ)) :=
