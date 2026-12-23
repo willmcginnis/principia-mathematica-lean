@@ -106,9 +106,9 @@ theorem qcnvEqI [Reducibility S] {M : V a → V b → QF V} {R : V b → V a →
   QThm.mp (qrelEqI fun x y => qiffTrans (qiffSymm (qcnvAtRel M _)) (h x y)) (qiffMpr (qcnvAtRel M _))
 
 /-- The same for an identity with Cnv'P inside the second member, F(Cnv'P), F an expression whose value is a
-    relation, x{F(T)}y being an expression of T that PM's notation forms (`RelExpr`): from
-    `⊢ : xRy . ≡ . x{F(Cnv'P)}y` for all x, y, `⊢ . R = F(Cnv'P)`. The scope of Cnv'P is x{F(Cnv'P)}y in the premise and
-    the identity in the conclusion. P̆ is put for Cnv'P by `qcnvAt`. -/
+    relation, x{F(T)}y being an expression of T that `RelExpr` generates: from `⊢ : xRy . ≡ . x{F(Cnv'P)}y`
+    for all x, y, `⊢ . R = F(Cnv'P)`. The scope of Cnv'P is x{F(Cnv'P)}y in the premise and the identity in
+    the conclusion. P̆ is put for Cnv'P by `qcnvAt`. -/
 theorem qcnvEqR [Reducibility S] {P : V a → V b → QF V} {R : V c → V d → QF V}
     (F : (V b → V a → QF V) → V c → V d → QF V) (hF : ∀ x y, RelExpr fun T => F T x y)
     (h : ∀ x y, QThm S (iff (relHolds x R y) (descRel (Cnv ʻ P) fun T => relHolds x (F T) y))) :

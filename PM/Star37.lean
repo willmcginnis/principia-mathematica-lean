@@ -35,13 +35,13 @@ import PM.Kinds
   the whole identity or membership as its scope. In P_∈'Q⃗'z and P'Q'z the inner description has the scope xP(Q'z) or
   αP_∈(Q⃗'z), as in PM/Star30.lean.
 
-  Premises. PM's propositions hold for expressions formed as PM forms them, and a Lean variable may stand for any Lean
-  function. ✱37·706 and ✱37·707 have the premise that ψ, and ✱37·71, ✱37·711, ✱37·712 and ✱37·713 the premise that κ,
-  is extensional: PM treats this as automatic (✱20·11, p. 200), and `clsExpr_ext` proves it for every expression that
-  `ClsExpr` builds. Without it the six are not theorems for every Lean function (the counter-models at the end of the
-  file). For an apparent κ the premise is ✱20·11 and nothing is assumed (`check_star37_712_apparent`). The other 126
-  have no premise that PM does not print: in ✱37·12 and ✱37·5, Q, and in ✱37·351 to ✱37·355, R, P, Q and S, may be any
-  Lean function of the arguments, and so may ψ in ✱37·708 and ✱37·709.
+  Premises. In the six cases below `ClsExpr` covers expressions of classes of terms. A Lean variable can stand for any
+  function of the required type. ✱37·706 and ✱37·707 have the premise that ψ, and ✱37·71, ✱37·711, ✱37·712 and ✱37·713
+  the premise that κ, is extensional: PM treats this as automatic (✱20·11, p. 200), and `clsExpr_ext` proves it for
+  every expression that `ClsExpr` builds. Without it the six are not theorems for every Lean function (the
+  counter-models at the end of the file). For an apparent κ the premise is ✱20·11 and nothing is assumed
+  (`check_star37_712_apparent`). The other 126 have no premise that PM does not print: in ✱37·12 and ✱37·5, Q, and in
+  ✱37·351 to ✱37·355, R, P, Q and S, may be any Lean function of the arguments, and so may ψ in ✱37·708 and ✱37·709.
 
   A chain p . ≡ . q . ≡ . r (✱37·103, ·264, ·461, ·462, ·47, ·73, ·731) is the product of its two links, and so is the
   chain of identities ✱37·411. Products and sums of four (✱37·212, ·222) are grouped from the left.

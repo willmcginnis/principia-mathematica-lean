@@ -135,11 +135,11 @@ do it once, and the proofs of ✱20·4 and ✱21·4 cite them.
 ✱20·4's α is real, "some expression of the form ẑ(ψz)" (p. 203), whose defining function need not be
 predicative. ✱20·3's Dem. uses ✱10·43 at that α, and the class analogue of ✱10·1 at a non-predicative
 class is ✱20·17's argument (p. 206, `qclsAllAt`). That argument needs the expression to be
-extensional: ψ ≡ₓ χ . ⊃ . Ψ{ẑ(ψz)} ≡ Ψ{ẑ(χz)}. In PM this always holds: "every proposition about a
-class expresses an extensional property of the determining function of the class" (p. 200), because
-every occurrence of a class is eliminated by ✱20·01, and ✱20·11 proves it for each context. In Lean a
-defining expression `Ψ` is any Lean function, which need not be built that way, so the property is a
-premise, `ClsExt S Ψ` (✱20·11 for Ψ), proved for each expression used:
+extensional: ψ ≡ₓ χ . ⊃ . Ψ{ẑ(ψz)} ≡ Ψ{ẑ(χz)}. PM claims this generally: "every proposition about a class
+expresses an extensional property of the determining function of the class" (p. 200), because every
+occurrence of a class is eliminated by ✱20·01, and ✱20·11 proves it for each context. In Lean a defining
+expression `Ψ` is any Lean function, which need not be built that way, so the property is a premise, `ClsExt
+S Ψ` (✱20·11 for Ψ), proved for each expression used:
 
 - `clsExt_cls f`: a generic f{α} (`cls α f`, p. 199), by ✱20·11;
 - `clsExt_ex`: (∃v) . Ψ(v, α), from each Ψ(v, α), by ✱10·11·21 and ✱10·281;
@@ -147,25 +147,25 @@ premise, `ClsExt S Ψ` (✱20·11 for Ψ), proved for each expression used:
 
 For relations: `RelExt`, `relExt_rel` (✱21·11), `relExt_ex`, `relExt_Rel`.
 
-**PM's claim, checked for the expressions PM forms.** Beside the premise, `ClsExpr Ψ` (PM/Star20.lean) says
-that Ψα is built the way PM's notation builds a proposition about a class: from formulas not containing α
-by ∼, ∨ and (x) (x of any type, so apparent classes and relations too), and by ✱20·01 at α itself, f{α},
-whose context f may contain α again. `clsExpr_ext` proves `ClsExt S Ψ` for every `ClsExpr Ψ`, by
-induction, with ✱20·11 at each elimination of α (as `qtfnCongr` does for the truth-functions of ✱14·3).
-So the premise of `qcls20_3` is discharged once for all such Ψ: `qclsExpr20_3` is ✱20·3 for classes of
-classes and `qclsExprRed` ✱20·7, both with no premise, and ✱20·4 follows from `ClsExpr.Cls` alone.
-`q20_4` and `q21_4` themselves stay on the premise version (`qcls20_3` with `clsExt_Cls`, `qrelCls20_3`
-with `relExt_Rel`), which is the shorter dependency; the premise-free route proves the same statements,
-as two checks in PM/Star20.lean and PM/Star21.lean show (`qclsExpr20_3 ClsExpr.Cls ψ` and
-`qrelExpr20_3 RelExpr.Rel ψ`, each with ✱20·4's or ✱21·4's statement).
+**PM's claim for classes of terms and relations between terms.** Beside the premise, `ClsExpr Ψ`
+(PM/Star20.lean) says that Ψα is built the way PM's notation builds a proposition about a class of terms:
+from formulas not containing α by ∼, ∨ and (x) (x of any type, so apparent classes and relations too), and
+by ✱20·01 at α itself, f{α}, whose context f may contain α again. `clsExpr_ext` proves `ClsExt S Ψ` for
+every `ClsExpr Ψ`, by induction, with ✱20·11 at each elimination of α (as `qtfnCongr` does for the
+truth-functions of ✱14·3). So the premise of `qcls20_3` is discharged once for all such Ψ: `qclsExpr20_3` is
+✱20·3 for classes of classes and `qclsExprRed` ✱20·7, both with no premise, and ✱20·4 follows from
+`ClsExpr.Cls` alone. `q20_4` and `q21_4` themselves stay on the premise version (`qcls20_3` with
+`clsExt_Cls`, `qrelCls20_3` with `relExt_Rel`), which is the shorter dependency; the premise-free route
+proves the same statements, as two checks in PM/Star20.lean and PM/Star21.lean show (`qclsExpr20_3
+ClsExpr.Cls ψ` and `qrelExpr20_3 RelExpr.Rel ψ`, each with ✱20·4's or ✱21·4's statement).
 
 - *Included.* Every defined notation of ✱10–✱21 is a reducible definition that unfolds into ∼, ∨, (x) and
-  ✱20·01, so an expression written with them is a `ClsExpr` when α occurs only as a class. Lemmas in
-  `ClsExpr` give the cases by name: ⊃, ., ≡, (∃x), ≡ₓ; x ∈ α, φ!α, α ∈ κ and Cls's (∃φ) . α = ẑ(φ!z);
-  a class ẑ(ψz) (`clsOf`), a description (ιx)(φx) (`desc`) or a class of classes (`clsCls`) whose
-  defining function contains α; (β) . fβ and (∃β) . fβ. Identities α = β, β = α and α = α are ✱20·01 at
-  each class (the constructor `cls` at α, `clsOf` at β). A check states an expression with α in several places
-  (under an apparent class, inside another class's defining function, in α ∈ κ) and gets its ✱20·3.
+  ✱20·01, so an expression written with them is a `ClsExpr` when α occurs only as a class of terms. Lemmas
+  in `ClsExpr` give the cases by name: ⊃, ., ≡, (∃x), ≡ₓ; x ∈ α, φ!α, α ∈ κ and Cls's (∃φ) . α = ẑ(φ!z); a
+  class ẑ(ψz) (`clsOf`), a description (ιx)(φx) (`desc`) or a class of classes (`clsCls`) whose defining
+  function contains α; (β) . fβ and (∃β) . fβ. Identities α = β, β = α and α = α are ✱20·01 at each class
+  (the constructor `cls` at α, `clsOf` at β). A check states an expression with α in several places (under
+  an apparent class, inside another class's defining function, in α ∈ κ) and gets its ✱20·3.
 - *Not included.* A Lean function that uses the defining function otherwise: one that inspects the formula
   ψx (`match`), compares ψ with a given function, or uses ψx outside an elimination by ✱20·01. PM's
   notation cannot form these (a class "has no meaning in isolation", and ψx is a proposition about ψ,
@@ -179,12 +179,12 @@ as two checks in PM/Star20.lean and PM/Star21.lean show (`qclsExpr20_3 ClsExpr.C
   ẑ(ψz): replacing the class by a coextensive one does not touch it. Leaving it out hides no
   counterexample: `clsExt_app` proves it extensional anyway, by ✱10·1 (`relExt_app`, by ✱11·1, for
   ψ(x, y) and relations).
-- *No counterexample.* The induction goes through for every constructor, so no expression PM forms fails
-  the claim.
+- *Extent of the proof.* The induction covers every `ClsExpr` on a class of terms. The general claim, for
+  higher types, remains open.
 
-For relations: `RelExpr`, `relExpr_ext` (✱21·11), `qrelExpr20_3`, `qrelExprRed`, `RelExpr.Rel`
-(PM/Star21.lean; p. 213, after ✱21·11: "every proposition about a relation expresses an extensional
-property of the determining function").
+For relations between terms: `RelExpr`, `relExpr_ext` (✱21·11), `qrelExpr20_3`, `qrelExprRed`, `RelExpr.Rel`
+(PM/Star21.lean; p. 213, after ✱21·11: "every proposition about a relation expresses an extensional property
+of the determining function").
 
 The analogue of ✱12·1 is ✱20·7, (∃g) : fα ≡_α g!α, stated for a generic fα. For an extensional Ψ,
 `qclsGen` writes Ψ{ẑ(θ!z)} as f{ẑ(θ!z)} for the context f(χ!ẑ) = Ψ{ẑ(χ!z)} (p. 199: fα "is, in

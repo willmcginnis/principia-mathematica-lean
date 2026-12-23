@@ -309,8 +309,8 @@ theorem q22_52 [Reducibility S] (α β γ : V a → QF V) : QThm S (clsEq ((α �
       _ ≡ (x ∈ α ∩ (β ∩ γ)) := qiffSymm (q22_33 _ _ x)                             -- ✱22·33
   QThm.mp (q10_11 h1) (qiffMpr (q20_43 _ _))                                      -- ✱10·11 . ✱20·43
 
-/-- ✱22·54 `⊢ :. α = β . ⊃ : α ⊂ γ . ≡ . β ⊂ γ` [✱20·18]: ✱20·18 for the expression α ⊂ γ (`qcls20_18`), which is
-    extensional as every expression of a class that PM forms is (`clsExpr_ext`, p. 200). -/
+/-- ✱22·54 `⊢ :. α = β . ⊃ : α ⊂ γ . ≡ . β ⊂ γ` [✱20·18]: ✱20·18 for the expression α ⊂ γ (`qcls20_18`),
+    which is extensional as every expression of a class of terms that PM forms is (`clsExpr_ext`, p. 200). -/
 theorem q22_54 [Reducibility S] (α β γ : V a → QF V) : QThm S (imp (clsEq α β) (iff (α ⊂ γ) (β ⊂ γ))) :=
   qcls20_18 _ (clsExpr_ext (ClsExpr.clsSubset_left γ)) α β                        -- [✱20·18]
 

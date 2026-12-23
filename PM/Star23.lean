@@ -48,11 +48,12 @@ import PM.Star21
   "every proposition about a relation expresses an extensional property of the determining function",
   p. 213), so that ✱21·18, which the proofs use for it, holds for it: `qrel21_18` is ✱21·18 for such an
   expression, by ✱21·18's proof (✱21·11·15) with the premise for ✱21·11. A generic f{R} (`rel R f`) is
-  extensional by ✱21·11 (`relExt_rel`), and every expression PM's notation forms by `relExpr_ext`; so the
-  same step replaces R by S in R ⪽ T and T ⪽ R (✱23·54, ✱23·55). Where ✱22's proof uses ✱10·1 at a class
-  such as −α, whose defining function need not be predicative, the step is the analogue for relations
-  (`qrelAllAt`: ✱12·11 and ✱21·11), as in PM/Star21.lean. These are the choices of PM/Star22.lean for
-  classes (`ClsExt`, `qcls20_18`, `clsExt_neg`, `clsExt_compl`), made for relations.
+  extensional by ✱21·11 (`relExt_rel`), and every expression of a relation between terms that PM's
+  notation forms by `relExpr_ext`; so the same step replaces R by S in R ⪽ T and T ⪽ R (✱23·54,
+  ✱23·55). Where ✱22's proof uses ✱10·1 at a class such as −α, whose defining function need not be
+  predicative, the step is the analogue for relations (`qrelAllAt`: ✱12·11 and ✱21·11), as in
+  PM/Star21.lean. These are the choices of PM/Star22.lean for classes (`ClsExt`, `qcls20_18`,
+  `clsExt_neg`, `clsExt_compl`), made for relations.
 
   ✱23·351 (∸R ≠ R) takes real variables x, y, as ✱10·25 does: ✱22·351's proof uses ✱10·251, which
   instantiates at a real variable, and in an empty domain ∸R and R would both be empty and equal.
@@ -832,7 +833,8 @@ theorem q23_93 [Reducibility S] (R S' : V a → V b → QF V) : QThm S (relEq (R
     `[✱10·11·21]` (1); `✱10·1 . ⊃ ⊢ : (R) . f(∸R) . ⊃ . f{∸(∸R)} .`, again at ∸R (`qrelAllAt`, f(∸R) being
     extensional by `relExt_compl`); `[✱23·8 . ✱21·18] ⊃ . fR` (✱21·18 for fR, `qrel21_18`, its ≡ read as ⊃);
     `[✱10·11·21]` (2); `(1) . (2) . ⊃ ⊢ . Prop`. For a generic f{R} (`rel R f`) the premise is ✱21·11
-    (`relExt_rel`), and for an expression PM's notation forms it is `relExpr_ext`. -/
+    (`relExt_rel`), and for an expression of a relation between terms that PM's notation forms it is
+    `relExpr_ext`. -/
 theorem q23_94 [Reducibility S] (F : (V a → V b → QF V) → QF V) (hF : RelExt S F) :
     QThm S (iff (relAll F) (relAll fun R => F (∸R))) :=
   have h1 : QThm S (imp (relAll F) (relAll fun R => F (∸R))) :=

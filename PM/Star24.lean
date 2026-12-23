@@ -120,7 +120,7 @@ instance transClsEqHClsEq [Reducibility S] {H : QF V} :
 
 /-- `ClsExpr` for the expressions of ✱22 and ✱24 written out in a statement: the expression is unfolded
     into ∼, ∨, (x) and ✱20·01 at the class (PM/Star20.lean, `ClsExpr`), which this tactic follows
-    constructor by constructor. It proves only that an expression is one PM's notation forms. -/
+    constructor by constructor. It proves only that an expression is one that `ClsExpr` generates. -/
 macro "cls_expr" : tactic => `(tactic| repeat (first
   | exact ClsExpr.const _
   | exact ClsExpr.clsMem _

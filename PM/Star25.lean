@@ -154,8 +154,8 @@ end RelExpr
 
 /-- `RelExpr` for the expressions of ✱23 and ✱25 written out in a statement: the expression is unfolded
     into ∼, ∨, (x) and ✱21·01 at the relation (PM/Star21.lean, `RelExpr`), which this tactic follows
-    constructor by constructor, as `cls_expr` (PM/Star24.lean) follows `ClsExpr`. It proves only that an
-    expression is one PM's notation forms. -/
+    constructor by constructor, as `cls_expr` (PM/Star24.lean) follows `ClsExpr`. It proves only
+    that an expression is one that `RelExpr` generates. -/
 macro "rel_expr" : tactic => `(tactic| repeat (first
   | exact RelExpr.const _
   | exact RelExpr.relHolds _ _

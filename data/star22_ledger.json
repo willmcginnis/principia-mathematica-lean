@@ -882,7 +882,7 @@
    "definitions",
    "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
   ],
-  "reason": "*20.18's proof is used for the expression (qcls20_18: *20.18's proof [*20.11.15], with *20.15, and the expression's extensionality for *20.11). The expression is extensional as every expression of a class that PM forms is (p. 200; clsExpr_ext, by induction: *4.2 and Simp *2.02 for a formula without the class, *4.11 for ~, Comp *3.43 and *4.39 for v, *10.11.21 and *10.271 for (x), *20.11 for an elimination of the class, carried under (Ephi) by *4.36 (with *4.3), *10.11.21 and *10.281). The steps inside the helpers carried under an apparent variable are under-exists glue. *20.18 is not used: *20.18 is for a generic context f{z(psi z)}; alpha c gamma contains alpha in several places, so *20.18 is used by its proof (qcls20_18 with clsExpr_ext).",
+  "reason": "*20.18's proof is used for the expression (qcls20_18: *20.18's proof [*20.11.15], with *20.15, and the expression's extensionality for *20.11). The expression is extensional as every expression of a class of terms that PM forms is (p. 200; clsExpr_ext, by induction: *4.2 and Simp *2.02 for a formula without the class, *4.11 for ~, Comp *3.43 and *4.39 for v, *10.11.21 and *10.271 for (x), *20.11 for an elimination of the class, carried under (Ephi) by *4.36 (with *4.3), *10.11.21 and *10.281). The steps inside the helpers carried under an apparent variable are under-exists glue. *20.18 is not used: *20.18 is for a generic context f{z(psi z)}; alpha c gamma contains alpha in several places, so *20.18 is used by its proof (qcls20_18 with clsExpr_ext).",
   "glue": [
    "*10.11",
    "*10.21",
@@ -933,7 +933,7 @@
    "definitions",
    "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
   ],
-  "reason": "*20.18's proof is used for the expression (qcls20_18: *20.18's proof [*20.11.15], with *20.15, and the expression's extensionality for *20.11). The expression is extensional as every expression of a class that PM forms is (p. 200; clsExpr_ext, by induction: *4.2 and Simp *2.02 for a formula without the class, *4.11 for ~, Comp *3.43 and *4.39 for v, *10.11.21 and *10.271 for (x), *20.11 for an elimination of the class, carried under (Ephi) by *4.36 (with *4.3), *10.11.21 and *10.281). The steps inside the helpers carried under an apparent variable are under-exists glue. *20.18 is not used: *20.18 is for a generic context f{z(psi z)}; gamma c alpha contains alpha in several places, so *20.18 is used by its proof (qcls20_18 with clsExpr_ext).",
+  "reason": "*20.18's proof is used for the expression (qcls20_18: *20.18's proof [*20.11.15], with *20.15, and the expression's extensionality for *20.11). The expression is extensional as every expression of a class of terms that PM forms is (p. 200; clsExpr_ext, by induction: *4.2 and Simp *2.02 for a formula without the class, *4.11 for ~, Comp *3.43 and *4.39 for v, *10.11.21 and *10.271 for (x), *20.11 for an elimination of the class, carried under (Ephi) by *4.36 (with *4.3), *10.11.21 and *10.281). The steps inside the helpers carried under an apparent variable are under-exists glue. *20.18 is not used: *20.18 is for a generic context f{z(psi z)}; gamma c alpha contains alpha in several places, so *20.18 is used by its proof (qcls20_18 with clsExpr_ext).",
   "glue": [
    "*10.11",
    "*10.21",
