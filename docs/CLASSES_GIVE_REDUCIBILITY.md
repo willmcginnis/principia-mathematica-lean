@@ -6,8 +6,8 @@
 predicative function whatever the order of the function that determines the class.** Taken that way, the existence of
 classes gives ✱12·1 at every type, and the existence of relations gives ✱12·11, by PM's own proof. It is also right
 that the axiom is the smaller assumption: the axiom does not prove that there is a class of all individuals. But about
-functions the two prove the same, if the identity of classes with the same members is left aside. If classes are
-divided into orders as functions are, the proof is lost, and ✱12·1 is not a theorem.
+functions the two prove the same, if the identity of classes with the same members is left aside. If, with the same
+proviso, classes are divided into orders as functions are, the proof is lost, and ✱12·1 is not a theorem.
 
 The proofs, in `ClassTypes.lean` and `ExistenceOfClasses.lean` of `PM/Reducibility/`, use no axiom of Lean.
 
