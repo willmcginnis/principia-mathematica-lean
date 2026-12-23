@@ -125,7 +125,7 @@ rewritten to follow PM's Dem. or hint (they have `tacit`).
 | `extra_used` | propositions used that PM does not cite (not chain glue, not a step in `tacit`) |
 | `tacit` | the steps PM leaves tacit throughout that the proof may use silently |
 | `fidelity` | `pm-lines`, `pm-lines+extra` or `unchanged` ([docs/FIDELITY.md](../docs/FIDELITY.md)) |
-| `reason`, `note` | why each extra is needed; other remarks. A `reason` ends with the helper lemmas that bring extras. From ✱38 on a lemma has the same description in every ledger, and the description names the lemma's conditions, unless it only names the numbered proposition whose lines or analogue the lemma has. The descriptions for a new ledger are taken from the earlier ledgers |
+| `reason`, `note` | why each extra is needed; other remarks. A `reason` ends with the helper lemmas that bring extras. From ✱38 on a lemma has the same description in every ledger, and the description names each condition of the lemma in a [standard phrase](#how-a-helper-lemma-is-described). The descriptions for a new ledger are taken from the earlier ledgers |
 | `glue`, `glue_kind` | propositions used only for structural moves PM leaves unstated, and their kinds (`chain`, `order`, `under-exists`); ✱11, ✱13, ✱14, ✱20, ✱21, ✱22, ✱23, ✱24, ✱25, ✱30–✱38, ✱40–✱43 and ✱50–✱56 (`star9f` has the fields too, empty in every row) |
 | `scan_check` | the result of checking the 1910 print (3 rows of `replay2_ledger.json`) |
 
@@ -140,6 +140,30 @@ carried over: 32 of 32 (also under L, our formalization of Landini's ✱9+; unde
 only by another route than PM's; the row says so, and [docs/STAR9_READINGS.md](../docs/STAR9_READINGS.md)
 gives each reading). There is no ledger for ✱9–✱10 by ✱10's method, the one the rest of the repository builds
 on; `star9f` is ✱9 by its own method.
+
+### How a helper lemma is described
+
+From ✱38 on, the description of a helper lemma in a `reason` says what the lemma asks for, in these phrases.
+`tests/test_ledger_helper_descriptions.py` reads the lemma's Lean statement and asks for the phrase of each condition that
+it finds there. The letters are those of PM's proposition, or those that the description itself brings in.
+
+| In the Lean statement | Phrase | Meaning |
+|---|---|---|
+| `QThm S (symGiven x)` | "when a predicative function gives x", "when predicative functions give x and y" | x is identical with what some φ! gives (✱12·1, ✱12·11). PM proves this of every class and relation (✱20·151, ✱21·151); of an arbitrary Lean function it is asked |
+| `QThm S (imp H (symGiven x))` | "under Hp, which implies that a predicative function gives x" | the same under a hypothesis Hp, which the statement keeps |
+| `Arg.app k φ`, for a letter of the lemma | "for a value of the apparent variable x", "at every value of the apparent variable x" | x is what φ! gives, and not only identical with it. These are the values over which PM's (x) and (∃x) run. "For any x" means any Lean function of the type, and "given" lies between the two |
+| `∀ θ, QThm S (F (…) =ₖ G (…))`, or the same with ≡ | "if Fy and Gy agree at every value of the apparent variable y" | the two are identical, or equivalent, for those values only |
+| `Kind.Ext` | "an extensional G", "G is extensional in x" | identical x have equivalent Gx |
+| `KMap S F` | "F preserves identity" | identical x have identical Fx |
+| `KFun S F` | "F preserves identity and each value of F is one that a predicative function gives" | the condition for the relation x̂ŷ(x = Fy) |
+| `KRel S R F` | "R belongs to F" | xRy ≡ x = Fy for values of the apparent variables, F being as in the row before |
+| `KIs S Φ X` | "the known term X" of a description | (ιX)(ΦX) = X is proved |
+| `Double S op` | "the condition on ♀ of *38" | x ♀ y exists, and identical x, and identical y, have identical x ♀ y |
+| `symE`, `E‼` in a hypothesis | "E!R'y", "E!!R''β being asserted" | the description exists; "asserted" where the lemma asks for a proof of it, and not for it under Hp |
+| `(y : V k.ty)`, y not in the statement | "proved for a given variable that its statement does not show" | the type must have an element |
+
+A lemma with a hypothesis of another form is in the list `READ` of that test, once a reader has compared its description with
+it. The test does not judge the rest of a description.
 
 ## Overlap, precedence and how to total
 
