@@ -25,9 +25,9 @@ true in the same case, and speaks of no predicates.
 | Classes of things of a type are things of that type | a theorem, but so is every formula, by ∼(x ∈ x) (`classAx_inconsistent`) |
 
 The deduction is PM's, and Landini (1998, pp. 293–294) gives it in symbols, with its two principles stated separately.
-Here we prove that the assumptions are compatible, compare what they and ✱12·1 prove about functions, and give
-counter-examples for changed assumptions. The proofs are in Lean and use none of its axioms. One further argument is on
-paper, and marked as such.
+Here we prove that the assumptions are compatible, compare what they prove about functions with what ✱12·1 and ✱12·11
+together prove, and give counter-examples for changed assumptions. The proofs are in Lean and use none of its axioms. One
+further argument is on paper, and marked as such.
 
 "Theorem" means: derivable whatever the variables of each type range over. "Not a theorem" means that for some function
 this fails, for some choice of the ranges. In rows 2 to 4 it is not assumed that classes with the same members are
@@ -143,7 +143,8 @@ no classes, it is not a theorem. It is false in a structure with one individual 
 two of them identical, because R can divide the four into two groups at most.
 
 **Formulas written out in PM's symbols, with separate variables for functions and for classes: yes, by an argument on
-paper that is not checked in Lean.** The same holds for classes of each order, and there ✱12·1 is not a theorem.
+paper that is not checked in Lean.** For classes of each order the
+comparison is with comprehension alone, with the same answer, and ✱12·1 is not a theorem there.
 
 <details>
 <summary>The argument on paper</summary>

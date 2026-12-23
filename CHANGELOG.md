@@ -26,8 +26,9 @@ claim is withdrawn.
   individuals, as an object. About functions the two assumptions prove the same formulas, where the variables for classes
   have the range of those for predicative functions and the identity of classes with the same members is not assumed.
 - **What the proof uses.** ✱12·1 is not a theorem if classes and relations count as one order higher, and membership with
-  them; nor if there are classes and relations of each order and membership has that order; nor if comprehension does not
-  apply to formulas with x ∈ α or xRy. Relations alone are enough for ✱12·1: for some R, φx is equivalent to xRx.
+  them; nor if a function determines a class or relation only at the orders at which comprehension admits it, and
+  membership has the order of the class or relation; nor if comprehension does not apply to formulas with x ∈ α or xRy.
+  Relations alone are enough for ✱12·1: for some R, φx is equivalent to xRx.
 - **With the identity of classes with the same members** the comparison about functions is false in Lean, because one
   variable can serve there as a function and as a class. For formulas written out with separate variables the page argues
   that it holds. That argument is on paper and is not checked in Lean.
