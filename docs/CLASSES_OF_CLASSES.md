@@ -287,9 +287,9 @@ What ✱41 to ✱43 add (PM/KindProducts.lean and the files of the three chapter
 kinds, ṗ'λ and ṡ'λ for a class of such relations, and R ‖ S. ✱42·2 has a relation of relations to relations, and ✱42·21 and ✱42·22
 one a step higher.
 
-What ✱50 to ✱52 add (PM/KindUnits.lean and the files of the three chapters): I, J and α ↑ β between things of any kinds, ι'x and ῐ'α
-for x a thing of any kind, 1 as a class of classes of such things, and Cls and Rel for them. So ✱52·4 has ι'Λ, the class whose
-only member is the null class, and 1 is ambiguous as to type (p. 363) by its kind parameter.
+What ✱50 to ✱52 add (PM/KindUnits.lean and the files of the three chapters): I and J between things of any one kind, α ↑ β
+between things of any two kinds, ι'x and ῐ'α for x a thing of any kind, 1 as a class of classes of such things, and Cls and Rel
+for them. So ✱52·4 has ι'Λ, the class whose only member is the null class, and 1 is ambiguous as to type (p. 363) by its kind parameter.
 
 Not built yet: the analogues of the rest of ✱20–✱25 for classes of classes, each by repeating the proof as p. 206 says, and
 those of the rest of ✱30–✱37.

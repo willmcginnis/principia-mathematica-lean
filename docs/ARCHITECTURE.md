@@ -510,8 +510,8 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
     without it for terms and relations between terms.
 - `PM/KindUnits.lean`: what ✱50 to ✱52 use besides, for things of any kind: ≠, α ↿ R ↾ β, α ↑ β, Cls and Rel (macros), the analogues of
   the propositions that the Dem.s and hints of ✱50 to ✱52 name, and steps under a hypothesis.
-  - The lemmas named `…Under` ask of a letter only that H implies that a predicative function gives it. An equivalence each
-    of whose members asserts as much of a letter needs no premise on it (`qiffOfBoth`).
+  - Where a lemma named `…Under` needs a predicative function to give a letter, it is enough that H implies this. If each
+    member of an equivalence implies H, and the equivalence is proved under H, then it holds without H (`qiffOfBoth`).
 - `PM/Star50.lean`, `PM/Star51.lean`, `PM/Star52.lean`: identity and diversity as relations, unit classes, and 1 as the class of all
   unit classes (✱52, "The cardinal number 1"). That 1 is a cardinal number "cannot of course be proved until 'cardinal number'
   has been defined" (p. 363), and is not proved here. I, J, ι and 1 (✱50·01, ✱50·02, ✱51·01, ✱52·01) are macros, for things of any

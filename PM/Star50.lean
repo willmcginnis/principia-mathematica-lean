@@ -508,7 +508,7 @@ theorem q50_55 [Reducibility S] (α β : Sym V (.cls k)) : QThm S (iff (α ∩�
     _ ≡ (α ⇡ₖ β ⪽ₖ 𝐉ₖ) := q10_11_271 fun _ => q10_11_271 fun _ =>
         QThm.mp (qiffSymm (qsym35_103 α β _ _)) (QL.t4_84 _ _ _)                  -- [✱35·103]
 
-/-- ∸J = I, by ✱23·831 or ✱23·8. -/
+/-- ∸J = I, by ✱23·8 for I. -/
 theorem qcomplDivers [Reducibility S] : QThm S (∸ₖ(𝐉ₖ : Sym V (.rel k k)) =ₖ 𝐈ₖ) := qsym23_8 qgivenIdent
 
 /-- ✱50·56 `⊢ : ∃!(α ∩ β) . ≡ . ∃̇!{(α ↑ β) ∩̇ I}`. PM's Dem., line by line. For ✱23·831 the identity ∸J = I is used,
@@ -579,8 +579,8 @@ theorem q50_6 [Reducibility S] (R : Sym V (.rel k l)) (α : Sym V (.cls l)) : QT
 theorem q50_61 [Reducibility S] (α : Sym V (.cls k)) (R : Sym V (.rel k l)) : QThm S ((𝐈ₖ ↾ₖ α) ❘ₖ R =ₖ α ↿ₖ R) :=
   qsymEqTrans (qsym35_354 𝐈ₖ α R) (qprodIdentLEq (qgivenLimDom α R))              -- ✱35·354 [✱50·4]
 
-/-- A proposition about D'R or ᗡ'R asserts that a predicative function gives R; so what follows from one for each R that
-    one gives follows for any R. -/
+/-- A proposition about D'R or ᗡ'R asserts that a predicative function gives R. So for an extensional G and C, if G{F(R)}
+    implies C(R) for each R that one gives, then G(A'R) implies C(R) for any R, where A belongs to F, as D and ᗡ do. -/
 theorem qdomHyp [Reducibility S] {A : Sym V (.rel m (.rel k l))} {F : Sym V (.rel k l) → Sym V m} (hA : KRel S A F)
     {G : Sym V m → QF V} (hG : Kind.Ext S (Arg.el m) G) {C : Sym V (.rel k l) → QF V}
     (hC : Kind.Ext S (Arg.el (.rel k l)) C)

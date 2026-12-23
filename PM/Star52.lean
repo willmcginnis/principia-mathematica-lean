@@ -26,7 +26,7 @@ import PM.Star51
 
   Variables that the formula does not show. The proofs of ✱52·23 and ✱52·24 take one, something of the kind of x:
   without it there need be no unit class. Lean allows a type with nothing in it, and PM does not. For classes and
-  relations the variable is not needed (`check_star52_23_classes`).
+  relations `check_star52_23_classes` proves ∃!1 without the variable.
 
   Scope, as in PM/Star51.lean. In ✱52·4 and ✱52·64 ι'Λ has the scope of the membership it stands in.
 
@@ -174,8 +174,8 @@ theorem q52_22 [Reducibility S] {x : Sym V k} (hx : QThm S (symGiven x)) :
 
 /-- ✱52·23 `⊢ . ∃!1 . ∃!−1`. PM's Dem. without its line for ✱20·54: that there is a unit class is had from ŷ(y = x) ∈
     1 at once. The proof takes a variable x, which the formula does not show: PM's first line is ✱52·22 at it, and
-    Lean allows a type with nothing in it. For classes of classes, and of relations, no variable is needed
-    (`check_star52_23_classes`). -/
+    Lean allows a type with nothing in it. The proof of ∃!−1 does not use it, and for classes and relations
+    `check_star52_23_classes` proves ∃!1 without the variable. -/
 theorem q52_23 [Reducibility S] (x : V k.ty) :
     QThm S (QF.and (∃!ₖ (𝟏ₖ : Sym V (.cls (.cls k)))) (∃!ₖ −ₖ(𝟏ₖ : Sym V (.cls (.cls k))))) :=
   qandI (qexOf (qextMem 𝟏ₖ) (qkfunUnit.1 _) (qunitOne ((Arg.isKind k).red_p x)))     -- ✱52·22 [✱20·54] [✱10·5] (1)
@@ -500,7 +500,7 @@ theorem check_star52_16_terms [Reducibility S] {a : Ty} (α : V a → QF V) :
     QThm S (iff (symMem (k := .cls (.ind a)) α 𝟏ₖ)
       (QF.and (clsNonempty α) (.all fun x => .all fun y => imp (QF.and (x ∈ α) (y ∈ α)) (ident x y)))) :=
   q52_16 (k := .ind a) α
-/-- ✱52·23 for unit classes of classes, and of relations, needs no variable: ι'Λ and ι'Λ̇ are members of 1. -/
+/-- The first factor of ✱52·23, ∃!1, for classes and relations without the variable: ι'Λ and ι'Λ̇ are members of 1. -/
 theorem check_star52_23_classes [Reducibility S] : QThm S (∃!ₖ (𝟏ₖ : Sym V (.cls (.cls (.cls k))))) ∧
     QThm S (∃!ₖ (𝟏ₖ : Sym V (.cls (.cls (.rel k l))))) :=
   ⟨qexOf (qextMem 𝟏ₖ) (qkfunUnit.1 _) (qunitOne qgivenNull), qexOf (qextMem 𝟏ₖ) (qkfunUnit.1 _) (qunitOne qgivenRNull)⟩
@@ -556,8 +556,8 @@ theorem not_qthm_star52_4_without_given (S : Sys tagModel.den) :
   not_qthm_tagExpr_given _ (qneedImp (qiffMpr (qthm_withRed (h taggedCls))) (qdescOut _ fun _ => qmemGiven _ _)
     (qsyl (qnoMembers taggedCls fun x => symAll fun y => imp (y ∈ₖ taggedCls) (x =ₖ y)) (qiffMpr (q11_62 _ _ _))))
 
-/-- ✱52·601 is not a theorem for every Lean function φ of a class, in any system, because of its first member and of
-    φx in `x ∈ α . ⊃_x . φx`. -/
+/-- ✱52·601 is not a theorem for every Lean function φ of a class, in any system. Its second link alone would
+    give that identical x have equivalent φx, by taking unit classes for α. -/
 theorem not_qthm_star52_601_without_ext (S : Sys tagModel.den) :
     ¬ ∀ (ψ : Sym tagModel.den cl → QF tagModel.den) (α : Sym tagModel.den (.cls cl)),
       QThm S (imp (α ∈ₖ 𝟏ₖ) (QF.and
@@ -571,7 +571,7 @@ theorem not_qthm_star52_601_without_ext (S : Sys tagModel.den) :
       (qiffMpr (QThm.mp (QThm.mp (qunitOne ((Arg.isKind cl).red_p φ)) (qthm_withRed (h tagExpr _))) (QL.t3_27 _ _))))
       (qiffMpr (qmemUnit _ _)))
 
-/-- The same for ✱52·602 and ψ. -/
+/-- The same for ✱52·602 and ψ, with ŷ(y = x) for ẑ(φz). -/
 theorem not_qthm_star52_602_without_ext (S : Sys tagModel.den) :
     ¬ ∀ (χ : Sym tagModel.den (.cls cl)) (ψ : Sym tagModel.den cl → QF tagModel.den),
       QThm S (imp (χ ∈ₖ 𝟏ₖ) (QF.and

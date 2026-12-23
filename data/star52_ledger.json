@@ -241,7 +241,7 @@
    "definitions",
    "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
   ],
-  "reason": "*52.11 is not used, since *20.3 would ask of phi that identical z have equivalent phi z: *52.1 is used, and then *20.15's analogue. *14.11 is the definition of E!, read without a step. A member left as it stands is *4.2 (Id). Among the helpers, with the propositions each brings beyond those named before it: qrelIota: ι belongs to y-hat(y = x) as a function of x [*10.32, *10.11, *10.271, *4.36, *10.281, *13.16, *13.195, *13.15, *13.17, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *10.23, *2.04, *3.26, *3.3, *3.27, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *11.11, *11.371, *12.1, *5.32, *10.28, *10.321, *10.5, *4.84, *4.86, *12.11, *10.27, *50.1]; KRel.is: R'y is Fy, for a relation R that belongs to F (*30.3's analogue) [*2.27]; KIs.at: the known term is put for the description [*4.85]. Steps carried under an apparent variable inside a helper are under-exists glue.",
+  "reason": "*52.11 is not used, since *20.3 would ask of phi that identical z have equivalent phi z: *52.1 is used, and then *20.15's analogue. *14.11 is the definition of E!, read without a step. A member left as it stands is *4.2 (Id). Among the helpers, with the propositions each brings beyond those named before it: qrelIota: ι belongs to y-hat(y = x) as a function of x [*10.32, *10.11, *10.271, *4.36, *10.281, *13.16, *13.195, *13.15, *13.17, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *10.23, *2.04, *3.26, *3.3, *3.27, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *11.11, *11.371, *12.1, *5.32, *10.28, *10.321, *10.5, *4.84, *4.86, *12.11, *10.27, *50.1]; KRel.is: R'y is Fy, for a relation R that belongs to F (*30.3's analogue) [*2.27]; KIs.at: the known term is put for the description in an extensional proposition [*4.85]. Steps carried under an apparent variable inside a helper are under-exists glue.",
   "glue": [
    "*10.11",
    "*10.271",
@@ -822,7 +822,7 @@
    "definitions",
    "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
   ],
-  "reason": "That a predicative function gives alpha is had from alpha = ι'x at once (qeqDescGiven), and not by *51.11 and *20.54 from x-hat(phi!z) = z-hat(z = x). *20.4 is not used as it stands: the analogue for things of any kind is used (qsym20_4, PM/KindUnits.lean). *10.23 brings (∃) outside as a generality. Among the helpers, with the propositions each brings beyond those named before it: qeqDescGiven: x = (a description) asserts that a predicative function gives x [*3.27, *13.16, *4.36, *10.11, *10.281, *13.195, *13.15, *13.17, *10.32, *4.2, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *2.04, *3.26, *3.3, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *10.271, *11.11, *11.371]; qsym20_4: *20.4's analogue for things of any kind [*4.84, *4.86, *12.1, *5.32, *10.28]. Steps carried under an apparent variable inside a helper are under-exists glue.",
+  "reason": "That a predicative function gives alpha is had from alpha = ι'x itself (qeqDescGiven), and not by *51.11 and *20.54 from z-hat(phi!z) = z-hat(z = x). *20.4 is not used as it stands: the analogue for things of any kind is used (qsym20_4, PM/KindUnits.lean). *10.23 brings (∃) outside as a generality. Among the helpers, with the propositions each brings beyond those named before it: qeqDescGiven: x = (a description) asserts that a predicative function gives x [*3.27, *13.16, *4.36, *10.11, *10.281, *13.195, *13.15, *13.17, *10.32, *4.2, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *2.04, *3.26, *3.3, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *10.271, *11.11, *11.371]; qsym20_4: *20.4's analogue for things of any kind [*4.84, *4.86, *12.1, *5.32, *10.28]. Steps carried under an apparent variable inside a helper are under-exists glue.",
   "glue": [
    "*10.11",
    "*10.281",
@@ -1931,7 +1931,7 @@
  },
  {
   "id": "*52.46",
-  "page": 364,
+  "page": 366,
   "category": "assertion",
   "method": "explicit",
   "cited_used": [

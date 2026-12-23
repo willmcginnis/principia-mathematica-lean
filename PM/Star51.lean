@@ -13,8 +13,8 @@ import PM.Star50
   ι'x and ŷ(y = x). ι'x is a description, (ια)(αιx), and by ✱51·11 it is the class ŷ(y = x), here `QF.symUnit x`. That
   a predicative function gives this class is ✱12·1 (`qkfunUnit`). PM's own example of a function of x that is not of
   the form φ!x, "φ!x implies φ!a with all possible values of φ" (p. 54), is x = a by ✱13·01. A proposition about ι'x
-  asserts that some φ! gives x (`qiotaGiven`), and for such an x it is the same proposition about ŷ(y = x)
-  (`qiotaUnder`). Most proofs are made for the class, and the class is then put for ι'x.
+  asserts that some φ! gives x (`qiotaGiven`). For such an x, if G is an extensional function of a class, G(ι'x) is
+  equivalent to G{ŷ(y = x)} (`qiotaUnder`). Most proofs are made for the class, and the class is then put for ι'x.
 
   Conditions that PM does not print. Twenty-six of the 51 have one.
   - In 22 it is that some φ! gives a real letter (`symGiven`), of a class α that (∃φ) . α = ẑ(φ!z): x in ✱51·1, ·11,
@@ -89,14 +89,14 @@ variable {H : QF V} {x y z w : Sym V k}
 /-- A proposition about ι'x asserts that a predicative function gives x. -/
 theorem qiotaGiven [Reducibility S] (x : Sym V k) (G : Sym V (.cls k) → QF V) :
     QThm S (imp (symDesc (ιₖ ʻₖ x) G) (symGiven x)) := qsyl (Kind.descE _) (qfnGiven ιₖ x)
-/-- If H implies that one gives x, then under H it is the same proposition about ŷ(y = x). -/
+/-- If H implies that one gives x, then under H G(ι'x) . ≡ . G{ŷ(y = x)}, for an extensional G. -/
 theorem qiotaUnder [Reducibility S] (hx : QThm S (imp H (symGiven x))) {G : Sym V (.cls k) → QF V}
     (hG : Kind.Ext S (Arg.el (.cls k)) G) : QThm S (imp H (iff (symDesc (ιₖ ʻₖ x) G) (G (symUnit x)))) :=
   qsyl hx (qgivenImp (G := fun x => iff (symDesc (ιₖ ʻₖ x) G) (G (symUnit x)))
     (Kind.ext_iff (qextDescCond (fun α x => symHolds α ιₖ x) (fun α => qextHoldsR ιₖ α) G) (qkfunUnit.ext hG))
     (fun φ => (qrelIota.is ((Arg.isKind k).red_p φ)).at hG) x)
-/-- A . ≡ . G(ι'x), if A asserts that a predicative function gives x, and A . ≡ . G{ŷ(y = x)} for an x that one gives.
-    -/
+/-- A . ≡ . G(ι'x), for an extensional G, if A asserts that a predicative function gives x, and A . ≡ . G{ŷ(y = x)} for
+    an x that one gives. -/
 theorem qiotaIff [Reducibility S] {A : QF V} {G : Sym V (.cls k) → QF V} (hG : Kind.Ext S (Arg.el (.cls k)) G)
     (hA : QThm S (imp A (symGiven x))) (h : QThm S (imp (symGiven x) (iff A (G (symUnit x))))) :
     QThm S (iff A (symDesc (ιₖ ʻₖ x) G)) :=
@@ -105,7 +105,7 @@ theorem qiotaIff [Reducibility S] {A : QF V} {G : Sym V (.cls k) → QF V} (hG :
 theorem qiota2Given [Reducibility S] (x y : Sym V k) (G : Sym V (.cls k) → Sym V (.cls k) → QF V) :
     QThm S (imp (symDesc (ιₖ ʻₖ x) fun α => symDesc (ιₖ ʻₖ y) (G α)) (QF.and (symGiven x) (symGiven y))) :=
   qcomp (qiotaGiven x _) (qdescOut _ fun θ => qiotaGiven y (G (Arg.app (.cls k) θ)))
-/-- and under H, if H implies that, it is the same proposition about ŷ(y = x) and ẑ(z = y). -/
+/-- and under H, if H implies that, G(ι'x, ι'y) . ≡ . G{ŷ(y = x), ẑ(z = y)}, for a G extensional in each argument. -/
 theorem qiota2Under [Reducibility S] (hx : QThm S (imp H (symGiven x))) (hy : QThm S (imp H (symGiven y)))
     {G : Sym V (.cls k) → Sym V (.cls k) → QF V} (h1 : ∀ β, Kind.Ext S (Arg.el (.cls k)) fun α => G α β)
     (h2 : ∀ α, Kind.Ext S (Arg.el (.cls k)) (G α)) :
@@ -118,7 +118,7 @@ theorem qiota4Given [Reducibility S] (x y z w : Sym V k)
         (G α β γ))
       (QF.and (QF.and (symGiven x) (symGiven y)) (QF.and (symGiven z) (symGiven w)))) :=
   qcomp (qiota2Given x y _) (qdescOut _ fun _ => qdescOut _ fun _ => qiota2Given z w _)
-/-- α ∪ β = γ ∪ δ is extensional in α and in β. -/
+/-- α ∪ β = δ is extensional in α and in β. -/
 theorem qextUnionEq [Reducibility S] (δ : Sym V (.cls k)) :
     (∀ β, Kind.Ext S (Arg.el (.cls k)) fun α => α ∪ₖ β =ₖ δ) ∧ ∀ α, Kind.Ext S (Arg.el (.cls k)) fun β => α ∪ₖ β =ₖ δ :=
   have c := (Arg.isKind (S := S) (.cls k)).congrL
@@ -681,13 +681,14 @@ theorem qeitherSame [Reducibility S] (x y z : Sym V k) :
     qsyl (qandMono (QL.t2_08 _) ((Arg.isKind k).symm z x)) ((Arg.isKind k).trans y x z)  -- ✱13·172
   qsyl (qiffMp h1) (QThm.mp (qandI (QL.t2_08 _) h2) (QL.t3_44 _ _ _))              -- [✱13·172.✱2·621]
 
-/-- y ∈ β from ẑ(z = y) ∪ γ = β or γ ∪ ẑ(z = y) = β, under H: with ✱22·58 and ✱51·16. -/
+/-- y ∈ β from γ = β and ẑ(z = y) ⊂ γ, under H, by the class form of ✱51·2 (`qunitSub`). γ is the sum of ẑ(z = y) and
+    another class where it is used, and the inclusion is then ✱22·58. -/
 theorem qmemOfUnion [Reducibility S] {H : QF V} {y : Sym V k} {γ β : Sym V (.cls k)}
     (hy : QThm S (imp H (symGiven y))) (h : QThm S (imp H (γ =ₖ β))) (s : QThm S (symUnit y ⊂ₖ γ)) :
     QThm S (imp H (y ∈ₖ β)) :=
   qmprIff (qmpIff (qput s) (qsyl h (qextSubR (symUnit y) γ β))) (qunitSub hy β)
 
-/-- ✱51·41 for the classes that ι'x, ι'y and ι'z are, if H implies that predicative functions give x, y and z. -/
+/-- ✱51·41 for the classes that ι'x, ι'y and ι'z are, if H implies that predicative functions give y and z. -/
 theorem qunitUnionEq [Reducibility S] {H : QF V} {x y z : Sym V k} (hy : QThm S (imp H (symGiven y)))
     (hz : QThm S (imp H (symGiven z))) :
     QThm S (imp H (iff (symUnit x ∪ₖ symUnit y =ₖ symUnit x ∪ₖ symUnit z) (y =ₖ z))) :=
@@ -717,9 +718,10 @@ theorem q51_41 [Reducibility S] {x : Sym V k} (hx : QThm S (symGiven x)) (y z : 
   qiffOfBoth (r := H) (qsyl (qiota4Given x y x z _) (qandMono (QL.t3_27 _ _) (QL.t3_27 _ _)))
     (qcomp (qeqGivenL y z) (qeqGivenR y z)) (qimpIffTrans (qiota4Under (qput hx) hy (qput hx) hz) (qunitUnionEq hy hz))
 
-/-- ✱51·42 `⊢ :. ι'x ∪ ι'y = ι'z ∪ ι'w . ⊃ : x = z . y = w . ∨ . x = w . y = z`. PM's Dem.; for (1) x ∈ ι'z ∪ ι'w is
-    had from ✱51·16 and the hypothesis, where PM uses ✱51·232 for every a and then ✱10·1 at x. In (3) the terms of ι'z
-    ∪ ι'x are exchanged. -/
+/-- ✱51·42 `⊢ :. ι'x ∪ ι'y = ι'z ∪ ι'w . ⊃ : x = z . y = w . ∨ . x = w . y = z`. PM's Dem. but for the first
+    step of line (1). The proof takes ŷ(y = x) ⊂ ŷ(y = x) ∪ ẑ(z = y) by ✱22·58, puts the class that ι'z ∪ ι'w
+    is for this sum by the hypothesis, and has the membership of x by the class form of ✱51·2 (`qmemOfUnion`). PM uses
+    ✱51·232 for every a and then ✱10·1 at x. In (3) the terms of ι'z ∪ ι'x are exchanged. -/
 theorem q51_42 [Reducibility S] (x y z w : Sym V k) :
     QThm S (imp (symDesc (ιₖ ʻₖ x) fun α => symDesc (ιₖ ʻₖ y) fun β => symDesc (ιₖ ʻₖ z) fun γ =>
         symDesc (ιₖ ʻₖ w) fun δ => α ∪ₖ β =ₖ γ ∪ₖ δ)

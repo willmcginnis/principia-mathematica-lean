@@ -99,7 +99,7 @@ proofs this way.
 Since counting glue one way or the other is a choice, `data/fidelity_counts.py` gives three counts of
 `pm-lines` / `pm-lines+extra` for each chapter with a ledger. All three are shown here; that is the
 maintainer's decision ([TYPES_DESIGN.md](TYPES_DESIGN.md) §5, Q7). The counts are for
-release 8.2.0 (`python3 data/fidelity_counts.py`).
+release 8.4.0 (`python3 data/fidelity_counts.py`).
 
 | Chapter | strict (all glue extra) | as recorded (`fidelity`) | all glue tacit |
 |---|---|---|---|
@@ -513,7 +513,8 @@ One proposition of ✱41, three of ✱42 and fifteen of ✱43 have a condition t
 In ✱50 to ✱52 the letters are of any kind too, and 129 of the 137 rows have extras. The commonest:
 - a proposition of ✱13 to ✱43 that PM cites is used as its analogue for any kinds (PM/Kinds.lean, PM/Star38.lean,
   PM/KindCalculus.lean, PM/KindRelations.lean, PM/KindProducts.lean, PM/KindUnits.lean). The number is then in `cited_unused`,
-  with the analogue named in the reason, and the propositions that prove the analogue are among the extras;
+  with the analogue named in the reason, unless the proof uses the numbered proposition too, as that of ✱51·239 does with
+  ✱13·195, inside its analogue. The other propositions that prove the analogue count as extras by the rules above;
 - a class put for ι'x, D'R, ᗡ'R or C'R, as in ✱32–✱37.
 
 **✱50** (51 propositions; `star50_ledger.json`), as recorded: ✱50 1 / 50 of 51. PM gives 26 of them a Dem., 22 a hint, and
@@ -532,7 +533,8 @@ three "Proof as in" an earlier number of ✱50 (✱50·35, ✱50·75, ✱50·761
 **✱51** (51 propositions; `star51_ledger.json`), as recorded: ✱51 1 / 50 of 51. PM gives 23 a Dem. and 28 a hint. The one
 `pm-lines` row is ✱51·43. ι'x is a description, and most proofs are made for the class that it is, ŷ(y = x), which is then
 put for it. So where PM cites ✱51·15 for ι'x, a proof here has the same step for the class. Larger departures:
-- ✱51·42: in line (1) x ∈ ι'z ∪ ι'w is had from ✱51·16 and the hypothesis, where PM uses ✱51·232 for every a and then ✱10·1.
+- ✱51·42: in line (1) the proof takes ŷ(y = x) ⊂ ŷ(y = x) ∪ ẑ(z = y) by ✱22·58, puts the class that ι'z ∪ ι'w is for this
+  sum by the hypothesis, and has the membership of x by the class form of ✱51·2. PM uses ✱51·232 for every a and then ✱10·1 at x.
 - ✱51·421: ✱51·41 is not used. Equals are put for equals, as in line (1) of its Dem.
 - ✱51·51: line (3) is made by ✱14·202, where PM has ✱4·71 and ✱30·31.
 - ✱51·511, ✱51·52, ✱51·53, ✱51·58: the proposition that the hint names is not used at the class or description it asks for. The
@@ -541,8 +543,9 @@ put for it. So where PM cites ✱51·15 for ι'x, a proof here has the same step
 **✱52** (35 propositions; `star52_ledger.json`), as recorded: ✱52 6 / 29 of 35. PM gives 19 a Dem. and 16 a hint. The six
 `pm-lines` rows are ✱52·15, ✱52·17, ✱52·171, ✱52·173, ✱52·18 and ✱52·43. Larger departures:
 - ✱52·12: ✱52·1 and ✱20·15 are used for ✱52·11 and ✱20·3, so that nothing is asked of φ.
-- ✱52·2, ✱52·22, ✱52·23: that a predicative function gives α, that ι'x is a member of 1, and that 1 has a member are had from
-  ŷ(y = x) at once, and not by ✱20·54 or ✱14·28.
+- ✱52·2: α = ι'x itself implies that a predicative function gives α (`qeqDescGiven`). PM has this by ✱51·11 and ✱20·54.
+- ✱52·22, ✱52·23: the class ŷ(y = x) is shown to belong to 1 (`qunitOne`). So ✱14·28 is not used in the one, nor ✱20·54 in
+  the other.
 - ✱52·42, ✱52·44, ✱52·45, ✱52·46, ✱52·6, ✱52·7: one lemma, or its form for two classes (`qoneElim`, `qoneElim2`), has the
   steps from what is proved of every unit class to what holds of an α of 1. PM cites for them ✱13·13 with Exp, ✱20·53, ✱13·21,
   ✱10·11·23, ✱11·11·35 and ✱52·1.
@@ -571,6 +574,8 @@ part:
 This is not a correction of PM. PM's letters stand for expressions of its own notation, and PM takes it that such an
 expression is extensional: it does not tell apart two ways of determining one class or relation (✱20·11, p. 200; ✱21·11,
 p. 213). A letter in a Lean statement may be any Lean function, and some Lean functions do tell them apart.
+
+Of the 137 propositions of ✱50–✱52, 44 have such a premise too. They are at the end of this section.
 
 **✱22 and ✱23.** ✱22·94, ✱22·95, ✱23·94 and ✱23·95 have the premise that f, a function of a class or of a relation, is
 extensional (`ClsExt`, `RelExt`).
@@ -690,8 +695,9 @@ asserts E!(ιx)(φx), and gives the narrower scope to ∼{a = (ιx)(φx)} (pp. 7
 (`check_star51_21_scope`).
 
 Five proofs take a variable, or in ✱50·35 two, that the formula does not show: ✱50·13, ✱50·34, ✱50·35, ✱52·23 and ✱52·24.
-Something of the type in question has to exist, as for ✱24·1 and ✱25·1. In ✱50·13 and ✱52·23 it is not needed where the things
-are classes or relations (`check_star50_13_classes`, `check_star52_23_classes`).
+Something of the type in question has to exist, as for ✱24·1 and ✱25·1. For classes and relations, ✱50·13 and the first factor
+of ✱52·23, ∃!1, are also proved without the variable (`check_star50_13_classes`, `check_star52_23_classes`). The proof of the
+second factor, ∃!−1, does not use it: it is by Λ.
 
 ## Reducibility
 

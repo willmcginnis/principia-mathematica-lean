@@ -14,9 +14,9 @@ import PM.Star43
 
   Under a hypothesis. ✱51 has equivalences between a proposition about x and one about ι'x, and in many each member
   asserts that a predicative function gives x (`symGiven x`). It is then enough to prove the equivalence under that
-  hypothesis (`qiffOfBoth`), and no premise is left. So the lemmas named `…Under`, and some others, have their
-  condition on a letter in the form `H . ⊃ . (∃φ) . X = φ!`, for any proposition H, and their conclusion under the
-  same H. With a letter for which the condition is a theorem, `qput` gives it for any H.
+  hypothesis (`qiffOfBoth`), and no premise is left. So the lemmas named `…Under`, and some others, have a condition
+  on a letter, where they need one, in the form `H . ⊃ . (∃φ) . X = φ!`, for any proposition H, and their conclusion
+  under the same H. With a letter for which the condition is a theorem, `qput` gives it for any H.
 
   Signs: those of the earlier files with a k. ↑ is ⇡ₖ, as in PM/Star35.lean. α ↿ R ↾ β is written `symLimBoth α R β`.
   Names: `qsym24_54Under` is the analogue of ✱24·54 under H, and so on. None is a numbered proposition of PM.
@@ -227,7 +227,8 @@ theorem qsym24_27 [Reducibility S] (α : Sym V (.cls k)) : QThm S (α ∪ₖ �
   qsymEqI (qgivenUnion _ _) qgivenUniv fun φ =>
     have v := qsym24_104 (S := S) ((Arg.isKind k).red_p φ)
     qiffTrans (qsym22_34 α 𝐕ₖ _) (QThm.mp (qandI (QThm.mp v (QThm.add _ _)) v) (QL.t5_1 _ _))
-/-- ✱24·313: `α ∩ β = Λ . ≡ . α − β = α`, if H implies that a predicative function gives α. -/
+/-- ✱24·313 with its second identity turned: `α ∩ β = Λ . ≡ . α − β = α`, if H implies that a predicative function gives
+    α. -/
 theorem qsym24_313 [Reducibility S] {H : QF V} {α : Sym V (.cls k)} (β : Sym V (.cls k))
     (hα : QThm S (imp H (symGiven α))) : QThm S (imp H (iff (α ∩ₖ β =ₖ Λₖ) (α −ₖ β =ₖ α))) :=
   qimpIffTrans (qput (qiffTrans (qsym24_39 α β) (q10_11_271 fun _ => qiffTrans (QL.t4_71 _ _) (qiffTrans (QL.t4_21 _ _)
@@ -396,7 +397,7 @@ theorem qsym33_18 [Reducibility S] {R : Sym V (.rel k k)} (h : QThm S (symDomCls
     (qiffSymm (q10_42 _ _)) (qiffTrans (qorIffCongr (qiffSymm (qsym33_13 R _)) (qiffSymm (qiffTrans
       (QThm.mp h (qextMemCls (Arg.app k φ) _ _)) (qsym33_131 R _)))) (qiffSymm (QL.t4_25 _)))))
 
-/-- ✱34·203 as an identity of relations: R | T is R | (Cnv'T̆). -/
+/-- ✱34·203 with the identity turned, and with the converse of T̆ put for its description Cnv'T̆. -/
 theorem qsym34_203 [Reducibility S] (R : Sym V (.rel k l)) (T : Sym V (.rel l m)) :
     QThm S (R ❘ₖ T̆ₖ̆ₖ =ₖ R ❘ₖ T) :=
   qsymEqRI (qgivenRProd _ _) (qgivenRProd _ _) fun _ _ => qiffTrans (qsym34_1 R T̆ₖ̆ₖ _ _) (qiffTrans
@@ -434,19 +435,19 @@ theorem qsym35_11 [Reducibility S] (α : Sym V (.cls k)) (R : Sym V (.rel k l)) 
     (qiffTrans (qsym23_33 _ _ _ _) (qiffTrans (qandIffCongr (qsym35_1 α R _ _) (qsym35_101 R β _ _))
       (qiffTrans (qiffSymm (QL.t4_32 _ _ _)) (qandCongrL _ (qiffTrans (QL.t4_32 _ _ _)
         (qandCongrR _ (qiffSymm (QL.t4_24 _)))))))))
-/-- ✱35·16: `R ∩̇ α ↿ T = (α ↿ R) ∩̇ T` -/
+/-- ✱35·16, its last member identical with its first: `R ∩̇ α ↿ T = (α ↿ R) ∩̇ T` -/
 theorem qsym35_16 [Reducibility S] (α : Sym V (.cls k)) (R T : Sym V (.rel k l)) :
     QThm S (R ∩̇ₖ (α ↿ₖ T) =ₖ (α ↿ₖ R) ∩̇ₖ T) :=
   qsymEqRI (qgivenRInter _ _) (qgivenRInter _ _) fun _ _ => qiffTrans (qsym23_33 _ _ _ _) (qiffTrans
     (qiffTrans (qandCongrR _ (qsym35_1 α T _ _)) (qiffTrans (qiffSymm (QL.t4_32 _ _ _)) (qandCongrL _ (QL.t4_3 _ _))))
     (qiffSymm (qiffTrans (qsym23_33 _ _ _ _) (qandCongrL _ (qsym35_1 α R _ _)))))
-/-- ✱35·17: `(R ↾ β) ∩̇ T = R ∩̇ T ↾ β` -/
+/-- ✱35·17, its first member identical with its last: `(R ↾ β) ∩̇ T = R ∩̇ T ↾ β` -/
 theorem qsym35_17 [Reducibility S] (R T : Sym V (.rel k l)) (β : Sym V (.cls l)) :
     QThm S ((R ↾ₖ β) ∩̇ₖ T =ₖ R ∩̇ₖ (T ↾ₖ β)) :=
   qsymEqRI (qgivenRInter _ _) (qgivenRInter _ _) fun _ _ => qiffTrans (qsym23_33 _ _ _ _) (qiffTrans
     (qiffTrans (qandCongrL _ (qsym35_101 R β _ _)) (qiffTrans (QL.t4_32 _ _ _) (qandCongrR _ (QL.t4_3 _ _))))
     (qiffSymm (qiffTrans (qsym23_33 _ _ _ _) (qandCongrR _ (qsym35_101 T β _ _)))))
-/-- ✱35·21: `α ↿ R ↾ β = α ↿ (R ↾ β)` -/
+/-- ✱35·21, its first member identical with its last: `α ↿ R ↾ β = α ↿ (R ↾ β)` -/
 theorem qsym35_21 [Reducibility S] (α : Sym V (.cls k)) (R : Sym V (.rel k l)) (β : Sym V (.cls l)) :
     QThm S (symLimBoth α R β =ₖ α ↿ₖ (R ↾ₖ β)) :=
   qsymEqRI (qgivenLimBoth α R β) (qgivenLimDom _ _) fun _ _ => qiffTrans (qsym35_102 α R β _ _) (qiffTrans
@@ -517,17 +518,18 @@ theorem qdescPutUnder [Reducibility S] {G : Sym V k → QF V} (hG : Kind.Ext S (
     (G := fun Y => imp (symAll fun X => iff (Φ X) (X =ₖ Y)) (iff (symDesc Φ G) (G Y)))
     (Kind.ext_imp (Kind.ext_all fun _ => Kind.ext_iff (Kind.ext_const _) (Kind.ext_eqR (Arg.isKind k) _))
       (Kind.ext_iff (Kind.ext_const _) hG)) (fun θ => (Arg.isKind k).descUnder hG θ) Y))
-/-- ✱14·202: `Y = (ιX)(ΦX) . ≡ : ΦX . ≡_X . X = Y`, if H implies that a predicative function gives Y. -/
+/-- ✱14·202, its last member equivalent to its first: `Y = (ιX)(ΦX) . ≡ : ΦX . ≡_X . X = Y`, if H implies that a
+    predicative function gives Y. -/
 theorem qsym14_202Under [Reducibility S] (Φ : Sym V k → QF V) {Y : Sym V k} (hY : QThm S (imp H (symGiven Y))) :
     QThm S (imp H (iff (symDesc Φ fun X => Y =ₖ X) (symAll fun X => iff (Φ X) (X =ₖ Y)))) :=
   qsyl hY (qgivenImp (G := fun Y => iff (symDesc Φ fun X => Y =ₖ X) (symAll fun X => iff (Φ X) (X =ₖ Y)))
     (Kind.ext_iff (qextEqDesc Φ) (Kind.ext_all fun _ => Kind.ext_iff (Kind.ext_const _)
       (Kind.ext_eqR (Arg.isKind k) _))) (fun θ => (Arg.isKind k).descEq Φ ((Arg.isKind k).red_p θ)) Y)
-/-- ✱14·202 at a Y that θ! gives. -/
+/-- The same at a Y that θ! gives. -/
 theorem qsym14_202At [Reducibility S] (Φ : Sym V k → QF V) (θ : V k.ty) :
     QThm S (iff (symDesc Φ fun X => Arg.app k θ =ₖ X) (symAll fun X => iff (Φ X) (X =ₖ Arg.app k θ))) :=
   (Arg.isKind k).descEq Φ ((Arg.isKind k).red_p θ)
-/-- ✱14·204: `E!(ιX)(ΦX) . ≡ . (∃Y) . Y = (ιX)(ΦX)` -/
+/-- ✱14·204 with the identity turned: `E!(ιX)(ΦX) . ≡ . (∃Y) . Y = (ιX)(ΦX)` -/
 theorem qsym14_204 [Reducibility S] (Φ : Sym V k → QF V) :
     QThm S (iff (symE Φ) (symEx fun Y => symDesc Φ fun X => Y =ₖ X)) :=
   q10_11_281 fun θ => qiffSymm (qsym14_202At Φ θ)
@@ -537,7 +539,7 @@ theorem qdescSame [Reducibility S] (G : Sym V k → QF V)
     (h : ∀ θ, QThm S (iff (symDesc Φ fun X => Arg.app k θ =ₖ X) (symDesc Φ' fun X => Arg.app k θ =ₖ X))) :
     QThm S (iff (symDesc Φ G) (symDesc Φ' G)) :=
   q10_11_281 fun θ => qandCongrL _ (qiffTrans (qiffSymm (qsym14_202At Φ θ)) (qiffTrans (h θ) (qsym14_202At Φ' θ)))
-/-- If so, `E!(ιX)(Φ'X) . ≡ . (ιX)(ΦX) = (ιX)(Φ'X)`. -/
+/-- If so, `(ιX)(ΦX) = (ιX)(Φ'X) . ≡ . E!(ιX)(Φ'X)`. -/
 theorem qdescSameEq [Reducibility S]
     (h : ∀ θ, QThm S (iff (symDesc Φ fun X => Arg.app k θ =ₖ X) (symDesc Φ' fun X => Arg.app k θ =ₖ X))) :
     QThm S (iff (symDesc Φ fun X => symDesc Φ' fun Y => X =ₖ Y) (symE Φ')) :=
@@ -581,14 +583,15 @@ end Descriptions
 theorem KRel.congr [Reducibility S] {R : Sym V (.rel m l)} {F G : Sym V l → Sym V m} (h : KRel S R F)
     (hG : KFun S G) (e : ∀ Y, QThm S (F Y =ₖ G Y)) : KRel S R G :=
   ⟨hG, fun φ θ => qiffTrans (h.2 φ θ) (QThm.mp (e _) ((Arg.isKind m).congrR _ _ _))⟩
-/-- ✱30·41 from right to left for relations that belong to functions: they are identical if the values of the functions
-    are, for each argument that a predicative function gives. -/
+/-- The identity of relations in ✱30·41, which goes there from left to right, for relations that belong to functions. If
+    predicative functions give R and T, and the functions to which R and T belong have identical values at every argument
+    that a predicative function gives, then R = T. -/
 theorem KRel.eqOf [Reducibility S] {R T : Sym V (.rel m l)} {F G : Sym V l → Sym V m} (hR : KRel S R F)
     (hT : KRel S T G) (gR : QThm S (symGiven R)) (gT : QThm S (symGiven T))
     (e : ∀ θ, QThm S (F (Arg.app l θ) =ₖ G (Arg.app l θ))) : QThm S (R =ₖ T) :=
   qsymEqRI gR gT fun φ θ => qiffTrans (hR.2 φ θ) (qiffTrans (QThm.mp (e θ) ((Arg.isKind m).congrR _ _ _))
     (qiffSymm (hT.2 φ θ)))
-/-- ✱37·28 for the class: `R''V = D'R` -/
+/-- ✱37·28, its first factor, for the class: `R''V = D'R` -/
 theorem qsym37_28 [Reducibility S] (R : Sym V (.rel k l)) : QThm S (R ʻʻₖ 𝐕ₖ =ₖ symDomCls R) :=
   qsymEqI (qsymGivenImg R _) (qkfunDom.1 R) fun _ => qiffTrans (qsym37_1 R 𝐕ₖ _) (qiffTrans
     (q10_11_281 fun θ => qiffTrans (QL.t4_3 _ _)

@@ -632,7 +632,7 @@
    "definitions",
    "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
   ],
-  "reason": "Line (1) of the Dem., E!!R''alpha by *14.21, is not made: *37.69's analogue is had without it, the hypothesis asserting that R'x exists for the members x of alpha. Among the helpers, with the propositions each brings beyond those named before it: Arg.isKind: every kind of argument has the laws of PM/Kinds.lean: the analogues of *20.11.12.13.14.18.21.22 and *21.11.12.13.14.18.21.22, and *13.12.15.16.17.195 for terms [*13.16, *4.36, *10.11, *10.281, *13.195, *13.15, *13.17, *10.32, *4.2, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *10.23, *2.04, *3.26, *3.3, *3.27, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *10.271, *11.11, *11.371]; KIs.at: the known term is put for the description [*4.84, *4.85, *2.27, *5.32]; qdescMono: an implication for every term is carried to the description [*10.28]; qsym37_69: *37.69's analogue for things of any kind [*12.1, *10.5, *4.86, *10.321]. Steps carried under an apparent variable inside a helper are under-exists glue.",
+  "reason": "Line (1) of the Dem., E!!R''alpha by *14.21, is not made: *37.69's analogue is had without it, the hypothesis asserting that R'x exists for the members x of alpha. Among the helpers, with the propositions each brings beyond those named before it: Arg.isKind: every kind of argument has the laws of PM/Kinds.lean: the analogues of *20.11.12.13.14.18.21.22 and *21.11.12.13.14.18.21.22, and *13.12.15.16.17.195 for terms [*13.16, *4.36, *10.11, *10.281, *13.195, *13.15, *13.17, *10.32, *4.2, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *10.23, *2.04, *3.26, *3.3, *3.27, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *10.271, *11.11, *11.371]; KIs.at: the known term is put for the description in an extensional proposition [*4.84, *4.85, *2.27, *5.32]; qdescMono: an implication for every term is carried to the description [*10.28]; qsym37_69: *37.69's analogue for things of any kind [*12.1, *10.5, *4.86, *10.321]. Steps carried under an apparent variable inside a helper are under-exists glue.",
   "glue": [
    "*10.11",
    "*10.281",
@@ -1623,6 +1623,10 @@
    "*4.85"
   ],
   "cited_unused": [
+   "*21.41",
+   "*23.38",
+   "*25.01",
+   "*25.02",
    "*25.1",
    "*36.13"
   ],
@@ -1637,7 +1641,7 @@
    "definitions",
    "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
   ],
-  "reason": "With *25.1 for *24.1. That Λ̇ and V̇ are members of Rel is had for each by *21.4's analogue, where the Dem. of *50.34 has *20.41, *22.38 and the definitions. *36.13 is used as *35.102's analogue at β = alpha (qsym35_102, PM/KindUnits.lean). Among the helpers, with the propositions each brings beyond those named before it: qgivenRNull: a predicative function gives Λ̇ [*10.32, *10.11, *10.271, *4.36, *10.281, *4.2, *13.16, *13.195, *13.15, *13.17, *10.301, *4.3, *2.02, *3.43, *3.21, *2.08, *3.47, *10.23, *2.04, *3.26, *3.3, *3.27, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *11.11, *11.371, *4.11, *12.11, *5.32, *10.27, *10.28]; qsym21_4: *21.4's analogue for things of any kind [*10.5, *4.84, *4.86, *12.1]; qsym25_1: *25.1's analogue for things of any kind [*2.12, *2.27, *2.16]; qexDivers: the lines of the Dem., for two members that are not identical [*4.85]. Steps carried under an apparent variable inside a helper are under-exists glue.",
+  "reason": "With *25.1 for *24.1. That Λ̇ and V̇ are members of Rel is had for each by *21.4's analogue, in place of *21.41, *23.38 and the definitions *25.01 and *25.02, translated from the Dem. of *50.34. *36.13 is used as *35.102's analogue at β = alpha (qsym35_102, PM/KindUnits.lean). Among the helpers, with the propositions each brings beyond those named before it: qgivenRNull: a predicative function gives Λ̇ [*10.32, *10.11, *10.271, *4.36, *10.281, *4.2, *13.16, *13.195, *13.15, *13.17, *10.301, *4.3, *2.02, *3.43, *3.21, *2.08, *3.47, *10.23, *2.04, *3.26, *3.3, *3.27, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *11.11, *11.371, *4.11, *12.11, *5.32, *10.27, *10.28]; qsym21_4: *21.4's analogue for things of any kind [*10.5, *4.84, *4.86, *12.1]; qsym25_1: *25.1's analogue for things of any kind [*2.12, *2.27, *2.16]; qexDivers: the lines of the Dem., for two members that are not identical [*4.85]. Steps carried under an apparent variable inside a helper are under-exists glue.",
   "glue": [
    "*10.11",
    "*10.271",
@@ -3864,7 +3868,7 @@
    "definitions",
    "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
   ],
-  "reason": "Among the helpers, with the propositions each brings beyond those named before it: qgivenLimCdom: a predicative function gives R ↾ β [*10.32, *10.11, *10.271, *4.36, *10.281, *4.2, *13.16, *13.195, *13.15, *13.17, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *10.23, *2.04, *3.26, *3.3, *3.27, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *11.11, *11.371, *12.11, *5.32, *10.27, *10.28, *3.45, *2.27]; KIs.at: the known term is put for the description [*4.84, *4.85]. Steps carried under an apparent variable inside a helper are under-exists glue.",
+  "reason": "Among the helpers, with the propositions each brings beyond those named before it: qgivenLimCdom: a predicative function gives R ↾ β [*10.32, *10.11, *10.271, *4.36, *10.281, *4.2, *13.16, *13.195, *13.15, *13.17, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *10.23, *2.04, *3.26, *3.3, *3.27, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *11.11, *11.371, *12.11, *5.32, *10.27, *10.28, *3.45, *2.27]; KIs.at: the known term is put for the description in an extensional proposition [*4.84, *4.85]. Steps carried under an apparent variable inside a helper are under-exists glue.",
   "glue": [
    "*10.11",
    "*10.271",
@@ -3950,7 +3954,7 @@
    "definitions",
    "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
   ],
-  "reason": "Among the helpers, with the propositions each brings beyond those named before it: qgivenLimCdom: a predicative function gives R ↾ β [*10.32, *10.11, *10.271, *4.36, *10.281, *4.2, *13.16, *13.195, *13.15, *13.17, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *10.23, *2.04, *3.26, *3.3, *3.27, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *11.11, *11.371, *12.11, *5.32, *10.27, *10.28, *3.45, *2.27]; KIs.at: the known term is put for the description [*4.84, *4.85]. Steps carried under an apparent variable inside a helper are under-exists glue.",
+  "reason": "Among the helpers, with the propositions each brings beyond those named before it: qgivenLimCdom: a predicative function gives R ↾ β [*10.32, *10.11, *10.271, *4.36, *10.281, *4.2, *13.16, *13.195, *13.15, *13.17, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *10.23, *2.04, *3.26, *3.3, *3.27, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *11.11, *11.371, *12.11, *5.32, *10.27, *10.28, *3.45, *2.27]; KIs.at: the known term is put for the description in an extensional proposition [*4.84, *4.85]. Steps carried under an apparent variable inside a helper are under-exists glue.",
   "glue": [
    "*10.11",
    "*10.271",
@@ -4226,7 +4230,7 @@
    "definitions",
    "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
   ],
-  "reason": "*43.112 and *43.11 are used as what R ‖ I and R| belong to (qrelPar and qrelProdL, PM/KindProducts.lean), and *30.41 from right to left for such relations (KRel.eqOf). Among the helpers, with the propositions each brings beyond those named before it: qrelPar: R ‖ S belongs to R | Q | S as a function of Q [*10.32, *10.11, *10.271, *4.36, *10.281, *4.2, *13.16, *13.195, *13.15, *13.17, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *10.23, *2.04, *3.26, *3.3, *3.27, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *11.11, *11.371, *12.11, *5.32, *10.27, *10.28, *3.45, *2.27, *43.102]; qrelProdL: R| belongs to R | Q as a function of Q [*10.5, *4.84, *4.86]; KRel.eqOf: *30.41 from right to left, for relations that belong to functions [*11.1]. Steps carried under an apparent variable inside a helper are under-exists glue.",
+  "reason": "*43.112 and *43.11 are used as what R ‖ I and R| belong to (qrelPar and qrelProdL, PM/KindProducts.lean), and the identity of relations in *30.41 is had for such relations from their values (KRel.eqOf). Among the helpers, with the propositions each brings beyond those named before it: qrelPar: R ‖ S belongs to R | Q | S as a function of Q [*10.32, *10.11, *10.271, *4.36, *10.281, *4.2, *13.16, *13.195, *13.15, *13.17, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *10.23, *2.04, *3.26, *3.3, *3.27, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *11.11, *11.371, *12.11, *5.32, *10.27, *10.28, *3.45, *2.27, *43.102]; qrelProdL: R| belongs to R | Q as a function of Q [*10.5, *4.84, *4.86]; KRel.eqOf: the identity of relations in *30.41, for relations that belong to functions [*11.1]. Steps carried under an apparent variable inside a helper are under-exists glue.",
   "glue": [
    "*10.11",
    "*10.271",
@@ -4318,7 +4322,7 @@
    "definitions",
    "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
   ],
-  "reason": "With *43.111 for *43.11. *43.112 and *43.111 are used as what I ‖ R and |R belong to (qrelPar and qrelProdR, PM/KindProducts.lean), and *30.41 from right to left for such relations (KRel.eqOf). Among the helpers, with the propositions each brings beyond those named before it: qrelPar: R ‖ S belongs to R | Q | S as a function of Q [*10.32, *10.11, *10.271, *4.36, *10.281, *4.2, *13.16, *13.195, *13.15, *13.17, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *10.23, *2.04, *3.26, *3.3, *3.27, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *11.11, *11.371, *12.11, *5.32, *10.27, *10.28, *3.45, *2.27, *43.102]; qrelProdR: |R belongs to Q | R as a function of Q [*10.5, *4.84, *4.86]; KRel.eqOf: *30.41 from right to left, for relations that belong to functions [*11.1]. Steps carried under an apparent variable inside a helper are under-exists glue.",
+  "reason": "With *43.111 for *43.11. *43.112 and *43.111 are used as what I ‖ R and |R belong to (qrelPar and qrelProdR, PM/KindProducts.lean), and the identity of relations in *30.41 is had for such relations from their values (KRel.eqOf). Among the helpers, with the propositions each brings beyond those named before it: qrelPar: R ‖ S belongs to R | Q | S as a function of Q [*10.32, *10.11, *10.271, *4.36, *10.281, *4.2, *13.16, *13.195, *13.15, *13.17, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *10.23, *2.04, *3.26, *3.3, *3.27, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *11.11, *11.371, *12.11, *5.32, *10.27, *10.28, *3.45, *2.27, *43.102]; qrelProdR: |R belongs to Q | R as a function of Q [*10.5, *4.84, *4.86]; KRel.eqOf: the identity of relations in *30.41, for relations that belong to functions [*11.1]. Steps carried under an apparent variable inside a helper are under-exists glue.",
   "glue": [
    "*10.11",
    "*10.271",
