@@ -43,7 +43,7 @@ import PM.KindParts
   The print. The statements and Dem.s were read from the page images of a scan of the 1910 print and compared with the
   Gutenberg #78050 transcription, and the print is followed. One slip was found in it, in the last line of the Dem. of
   ✱60·53, "γ ∈ p'Cl''κ" for β ∈ p'Cl''κ, which the authors correct in Vol II ("Additional Errata to Volume I", p.
-  viii). The transcription has that correction, and differs from the print in three statements: it has "∃!" for the E!
+  [viii]). The transcription has that correction, and differs from the print in three statements: it has "∃!" for the E!
   of ✱60·14 and ✱60·15, and the statement of ✱60·371 in the place of that of ✱60·38. The second edition changes no
   statement of ✱60 (1925, pp. 389–392).
 

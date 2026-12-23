@@ -6,8 +6,8 @@ time-limited remotes and on the export path). `--quick` is a step of `tests/run_
 export must pass before upload; `--full` is part of `scripts/release_check.sh` ([Where it
 runs](#where-it-runs)).
 
-**The result.** A *mutant* is a statement with one change. Of 22,915 mutants of 1,980 statements, all that the check takes
-from ✱1–✱5 and ✱9–✱56, no proof accepts one, and none is left undecided ([Results](#results)). **What this does not show:**
+**The result.** A *mutant* is a statement with one change. Of 23,392 mutants of 2,071 statements, all that the check takes
+from ✱1–✱5, ✱9–✱56, ✱60 and ✱61, no proof accepts one, and none is left undecided ([Results](#results)). **What this does not show:**
 from ✱9 on, nothing here compares a statement with PM's text ([below](#what-this-says-about-the-tie-to-pms-text)).
 
 Lean's kernel checks every proof, so mutating a proof teaches nothing. What a kernel check does not show is
@@ -86,7 +86,7 @@ A copy on which Lean neither succeeds nor reports an error, because it was kille
 
 - **✱1–✱5:** every `t…` and `pm2_7…` theorem with a statement `Thm (s… p q …)`, and ✱1·2–✱1·6 against
   `Thm`'s constructors. The definition `s…` is unfolded, and its formula is mutated.
-- **From ✱9 on** (✱9–✱25, ✱30–✱38, ✱40–✱43 and ✱50–✱56 so far): the numbered propositions `q…`, `QL.t…` and `F9.f…`.
+- **From ✱9 on** (✱9–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60 and ✱61 so far): the numbered propositions `q…`, `QL.t…` and `F9.f…`.
 - **Not taken:** numbered theorems whose name has a suffix (`q14_21_neg`, `q23_45_iff`, `F9.f9_31_printed`) or stands in a
   namespace of its own. `--full` prints how many there are.
 
@@ -596,6 +596,9 @@ The term analysis of Part 1, on the whole of that release, finds none of 5,559 h
 
 ✱55 and ✱56 came after that release, and their 126 statements are in the full run at the head of this section. A first run
 on ✱55 alone, comparing directly, did not finish on seven (✱55·232, ✱55·233, ✱55·43, ✱55·431, ✱55·44, ✱55·632 and ✱55·64).
+
+✱60 and ✱61 came after that full run. The comparison with the proof term was run on them alone, on normal forms: 47 statements and 230
+mutants of ✱60, 44 statements and 247 mutants of ✱61, none accepted and none left undecided.
 
 Mutants by operator, with the number that are tautologies:
 
