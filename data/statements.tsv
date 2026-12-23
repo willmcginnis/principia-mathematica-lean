@@ -42,6 +42,62 @@ PM.Arity.rep_raise1	theorem	f3745474ed65cb93	{V : PM.Ty → Type} {S : PM.Sys V}
 PM.Arity.rep_raise2	theorem	3fbf4ee55704a4af	{V : PM.Ty → Type} {S : PM.Sys V} {Ax : PM.QF V → Prop} {a b : PM.Ty} {j k : Nat} (hjk : j ≤ k) {χ : V a × V b → PM.QF V} (h : PM.QThmWith S Ax ((PM.Arity.two a b j).rep χ)) (hg : j < k → ∀ (g : V (a.fn2 b j)), PM.QThmWith S Ax ((PM.Arity.two a b k).rep fun i => PM.QF.app2 g i.fst i.snd)) : PM.QThmWith S Ax ((PM.Arity.two a b k).rep χ)
 PM.Arity.respects_of_rep	theorem	c7ce04af48e62424	{V : PM.Ty → Type} {S : PM.Sys V} {Ax : PM.QF V → Prop} {ρ : PM.Ty} {ι : Type} {A : PM.Arity V ρ ι} {Γ : List (PM.QF V)} {χ : ι → PM.QF V} (h : PM.Der S Ax Γ (A.rep χ)) (i j : ι) : PM.Der S Ax Γ ((A.agree i j).imp ((χ i).imp (χ j)))
 PM.Arity.two	definition	9c8ce384616a03b9	{V : PM.Ty → Type} (a b : PM.Ty) (k : Nat) : PM.Arity V (a.fn2 b k) (V a × V b)
+PM.CAdm	definition	591b94d7614f9129	{I : Type} {V : PM.CTy I → Type} (P : PM.PredReading) (o : I → Nat) (k n : Nat) (p : PM.CQF V) : Prop
+PM.CAdm1	definition	4d1683c9c0686fbb	{I : Type} {V : PM.CTy I → Type} (P : PM.PredReading) (o : I → Nat) {a : PM.CTy I} (k : Nat) (ψ : V a → PM.CQF V) : Prop
+PM.CAdm2	definition	838bbfeb070ebfbf	{I : Type} {V : PM.CTy I → Type} (P : PM.PredReading) (o : I → Nat) {a b : PM.CTy I} (k : Nat) (ψ : V a → V b → PM.CQF V) : Prop
+PM.CDer	definition	d2d4afcc737b96c1	{I : Type} {V : PM.CTy I → Type} (S : PM.CSys V) (Γ : List (PM.CQF V)) (p : PM.CQF V) : Prop
+PM.CDer.absurd	theorem	46e700739b6013fa	{I : Type} {V : PM.CTy I → Type} {S : PM.CSys V} {Γ : List (PM.CQF V)} {p q : PM.CQF V} (h1 : PM.CDer S Γ p) (h2 : PM.CDer S Γ p.neg) : PM.CDer S Γ q
+PM.CDer.allElim	theorem	fd2123ff90e968cb	{I : Type} {V : PM.CTy I → Type} {S : PM.CSys V} {Γ : List (PM.CQF V)} {τ : PM.CTy I} {φ : V τ → PM.CQF V} (h : PM.CDer S Γ (PM.CQF.all φ)) (y : V τ) : PM.CDer S Γ (φ y)
+PM.CDer.allIntro	theorem	1bf2ec76fe4f152d	{I : Type} {V : PM.CTy I → Type} {S : PM.CSys V} {τ : PM.CTy I} {Γ : List (PM.CQF V)} {φ : V τ → PM.CQF V} : (∀ (x : V τ), PM.CDer S Γ (φ x)) → PM.CDer S Γ (PM.CQF.all φ)
+PM.CDer.andIntro	theorem	79f014061ddb5b12	{I : Type} {V : PM.CTy I → Type} {S : PM.CSys V} {Γ : List (PM.CQF V)} {p q : PM.CQF V} (h1 : PM.CDer S Γ p) (h2 : PM.CDer S Γ q) : PM.CDer S Γ (p.and q)
+PM.CDer.byContra	theorem	7d773a3fc1d9f3ce	{I : Type} {V : PM.CTy I → Type} {S : PM.CSys V} {Γ : List (PM.CQF V)} {p : PM.CQF V} (h : PM.CDer S (p.neg :: Γ) p) : PM.CDer S Γ p
+PM.CDer.exElim	theorem	b7ee486086d3d18f	{I : Type} {V : PM.CTy I → Type} {S : PM.CSys V} {Γ : List (PM.CQF V)} {q : PM.CQF V} {τ : PM.CTy I} {φ : V τ → PM.CQF V} (h : PM.CDer S Γ (PM.CQF.ex φ)) (h' : ∀ (y : V τ), PM.CDer S (φ y :: Γ) q) : PM.CDer S Γ q
+PM.CDer.exIntro	theorem	2547dd6200d0eaf0	{I : Type} {V : PM.CTy I → Type} {S : PM.CSys V} {Γ : List (PM.CQF V)} {τ : PM.CTy I} {φ : V τ → PM.CQF V} (y : V τ) (h : PM.CDer S Γ (φ y)) : PM.CDer S Γ (PM.CQF.ex φ)
+PM.CDer.hyp	theorem	b4a4327f277681d3	{I : Type} {V : PM.CTy I → Type} {S : PM.CSys V} {Γ : List (PM.CQF V)} {p : PM.CQF V} : PM.CDer S (p :: Γ) p
+PM.CDer.iffIntro	theorem	78be817bf34149a7	{I : Type} {V : PM.CTy I → Type} {S : PM.CSys V} {Γ : List (PM.CQF V)} {p q : PM.CQF V} (h1 : PM.CDer S (p :: Γ) q) (h2 : PM.CDer S (q :: Γ) p) : PM.CDer S Γ (p.iff q)
+PM.CDer.iffMp	theorem	751d99cb147da9be	{I : Type} {V : PM.CTy I → Type} {S : PM.CSys V} {Γ : List (PM.CQF V)} {p q : PM.CQF V} (h : PM.CDer S Γ (p.iff q)) (hp : PM.CDer S Γ p) : PM.CDer S Γ q
+PM.CDer.iffMpr	theorem	d8252a0a2fc2a7d3	{I : Type} {V : PM.CTy I → Type} {S : PM.CSys V} {Γ : List (PM.CQF V)} {p q : PM.CQF V} (h : PM.CDer S Γ (p.iff q)) (hq : PM.CDer S Γ q) : PM.CDer S Γ p
+PM.CDer.iffTrans	theorem	59c282ab470b1016	{I : Type} {V : PM.CTy I → Type} {S : PM.CSys V} {Γ : List (PM.CQF V)} {p q r : PM.CQF V} (h1 : PM.CDer S Γ (p.iff q)) (h2 : PM.CDer S Γ (q.iff r)) : PM.CDer S Γ (p.iff r)
+PM.CDer.left	theorem	7d5b2bbccf94f87d	{I : Type} {V : PM.CTy I → Type} {S : PM.CSys V} {Γ : List (PM.CQF V)} {p q : PM.CQF V} (h : PM.CDer S Γ (p.and q)) : PM.CDer S Γ p
+PM.CDer.mp	theorem	7679f91237a37a8e	{I : Type} {V : PM.CTy I → Type} {S : PM.CSys V} {Γ : List (PM.CQF V)} {p q : PM.CQF V} : PM.CDer S Γ (p.imp q) → PM.CDer S Γ p → PM.CDer S Γ q
+PM.CDer.negIntro	theorem	a08ada7741155d87	{I : Type} {V : PM.CTy I → Type} {S : PM.CSys V} {Γ : List (PM.CQF V)} {p : PM.CQF V} (h : PM.CDer S (p :: Γ) p.neg) : PM.CDer S Γ p.neg
+PM.CDer.right	theorem	c8bef044bdd183e8	{I : Type} {V : PM.CTy I → Type} {S : PM.CSys V} {Γ : List (PM.CQF V)} {p q : PM.CQF V} (h : PM.CDer S Γ (p.and q)) : PM.CDer S Γ q
+PM.CDer.thm	theorem	3ba0b8ae01e036e6	{I : Type} {V : PM.CTy I → Type} {S : PM.CSys V} {Γ : List (PM.CQF V)} {p : PM.CQF V} : PM.CThm S p → PM.CDer S Γ p
+PM.CDer.weak	theorem	76c1deeb7642d3b0	{I : Type} {V : PM.CTy I → Type} {S : PM.CSys V} {Γ : List (PM.CQF V)} {p q : PM.CQF V} (h : PM.CDer S Γ p) : PM.CDer S (q :: Γ) p
+PM.CIsMatrix	inductive	40840283bfb7b566	{I : Type} {V : PM.CTy I → Type} : PM.CQF V → Prop
+PM.CLvl	inductive	3fcd6fdf5918513e	{I : Type} {V : PM.CTy I → Type} (o : I → Nat) : PM.CQF V → Nat → Prop
+PM.CQF	inductive	febdac4180aad3a8	{I : Type} (V : PM.CTy I → Type) : Type
+PM.CQF.and	definition	2ed4e4d809df920d	{I : Type} {V : PM.CTy I → Type} (p q : PM.CQF V) : PM.CQF V
+PM.CQF.eval	definition	fddb40ea9f19c326	{I : Type} (f c : Bool) : PM.CQF (PM.CTy.den f c) → Bool
+PM.CQF.ex	definition	0289e684bae8cc6f	{I : Type} {V : PM.CTy I → Type} {τ : PM.CTy I} (φ : V τ → PM.CQF V) : PM.CQF V
+PM.CQF.fiff	definition	99cf928d2d7a0cfb	{I : Type} {V : PM.CTy I → Type} {τ : PM.CTy I} (φ ψ : V τ → PM.CQF V) : PM.CQF V
+PM.CQF.hasClass	definition	7236f5fccd032fcb	{I : Type} {V : PM.CTy I → Type} (i : I) {a : PM.CTy I} (φ : V a → PM.CQF V) : PM.CQF V
+PM.CQF.hasRel	definition	078584697b9b08ad	{I : Type} {V : PM.CTy I → Type} (i : I) {a b : PM.CTy I} (φ : V a → V b → PM.CQF V) : PM.CQF V
+PM.CQF.iff	definition	0c26b38ed4b81d3c	{I : Type} {V : PM.CTy I → Type} (p q : PM.CQF V) : PM.CQF V
+PM.CQF.imp	definition	816710d2857e9522	{I : Type} {V : PM.CTy I → Type} (p q : PM.CQF V) : PM.CQF V
+PM.CQF.imps	definition	9e2ac411a3d25713	{I : Type} {V : PM.CTy I → Type} : List (PM.CQF V) → PM.CQF V → PM.CQF V
+PM.CQF.ofQF	definition	2c2d44ee456bbf23	{I : Type} {V : PM.Ty → Type} (o : I → Nat) : PM.QF V → PM.CQF (PM.CTy.fam o V)
+PM.CQF.rep1	definition	0256447665c49f2d	{I : Type} {V : PM.CTy I → Type} {a : PM.CTy I} (k : Nat) (φ : V a → PM.CQF V) : PM.CQF V
+PM.CQF.rep2	definition	ecbcf038e0b649ff	{I : Type} {V : PM.CTy I → Type} {a b : PM.CTy I} (k : Nat) (φ : V a → V b → PM.CQF V) : PM.CQF V
+PM.CQF.tr	definition	31423ecd039cf09a	{I : Type} (o : I → Nat) {V : PM.Ty → Type} : PM.CQF (PM.CTy.fam o V) → PM.QF V
+PM.CSys	inductive	dca3ca566a9a7c7d	{I : Type} (V : PM.CTy I → Type) : Type
+PM.CSys.existence	definition	92ea270a732f3f12	{V : PM.CTy Unit → Type} (P : PM.PredReading) (e : Bool) : PM.CSys V
+PM.CSys.existenceOnly	definition	d5294d6d667c7fc9	{V : PM.CTy Unit → Type} (e : Bool) : PM.CSys V
+PM.CSys.graded	definition	772b7b2ed1fa7067	{I : Type} {V : PM.Ty → Type} (P : PM.PredReading) (o : I → Nat) : PM.CSys (PM.CTy.fam o V)
+PM.CSys.redOnly	definition	7f0b30235f07ffa9	{V : PM.CTy Unit → Type} (P : PM.PredReading) (e : Bool) : PM.CSys V
+PM.CSys.redPredicative	definition	a53e30cbb6a8330f	{V : PM.CTy Unit → Type} (P : PM.PredReading) (e : Bool) : PM.CSys V
+PM.CThm	inductive	9d715f0274205ce4	{I : Type} {V : PM.CTy I → Type} (S : PM.CSys V) : PM.CQF V → Prop
+PM.CThm.ex_trans1	theorem	244a27e58b30ff60	{I : Type} {V : PM.CTy I → Type} {S : PM.CSys V} {a τ σ : PM.CTy I} {φ : V a → PM.CQF V} {A : V τ → V a → PM.CQF V} {B : V σ → V a → PM.CQF V} (h : PM.CThm S (PM.CQF.ex fun z => PM.CQF.fiff φ (A z))) (h' : ∀ (z : V τ), PM.CThm S (PM.CQF.ex fun w => PM.CQF.fiff (A z) (B w))) : PM.CThm S (PM.CQF.ex fun w => PM.CQF.fiff φ (B w))
+PM.CThm.ex_trans2	theorem	d529f89190d4de6c	{I : Type} {V : PM.CTy I → Type} {S : PM.CSys V} {a b τ σ : PM.CTy I} {φ : V a → V b → PM.CQF V} {A : V τ → V a → V b → PM.CQF V} {B : V σ → V a → V b → PM.CQF V} (h : PM.CThm S (PM.CQF.ex fun z => PM.CQF.all fun x => PM.CQF.all fun y => (φ x y).iff (A z x y))) (h' : ∀ (z : V τ), PM.CThm S (PM.CQF.ex fun w => PM.CQF.all fun x => PM.CQF.all fun y => (A z x y).iff (B w x y))) : PM.CThm S (PM.CQF.ex fun w => PM.CQF.all fun x => PM.CQF.all fun y => (φ x y).iff (B w x y))
+PM.CThm.sound	theorem	241ba0f07ee26e8c	{I : Type} {f c : Bool} {S : PM.CSys (PM.CTy.den f c)} (hf : S.compr = true ∨ S.red = true → f = true) (hc1 : ∀ {a : PM.CTy I} (i : I) (φ : PM.CTy.den f c a → PM.CQF (PM.CTy.den f c)), S.cls1 i φ → c = true) (hc2 : ∀ {a b : PM.CTy I} (i : I) (φ : PM.CTy.den f c a → PM.CTy.den f c b → PM.CQF (PM.CTy.den f c)), S.cls2 i φ → c = true) {p : PM.CQF (PM.CTy.den f c)} (h : PM.CThm S p) : PM.CQF.eval f c p = true
+PM.CThm.tr	theorem	41dbadef3474ea99	{I : Type} {V : PM.Ty → Type} {o : I → Nat} {S : PM.CSys (PM.CTy.fam o V)} {S' : PM.Sys V} (hr : S.red = false) (he : S.ext = false) (h1 : ∀ {a : PM.CTy I} (k : Nat) (ψ : PM.CTy.fam o V a → PM.CQF (PM.CTy.fam o V)), S.adm1 k ψ → PM.QThm S' (PM.CQF.tr o (PM.CQF.rep1 k ψ))) (h2 : ∀ {a b : PM.CTy I} (k : Nat) (ψ : PM.CTy.fam o V a → PM.CTy.fam o V b → PM.CQF (PM.CTy.fam o V)), S.adm2 k ψ → PM.QThm S' (PM.CQF.tr o (PM.CQF.rep2 k ψ))) (h3 : ∀ {a : PM.CTy I} (i : I) (φ : PM.CTy.fam o V a → PM.CQF (PM.CTy.fam o V)), S.cls1 i φ → PM.QThm S' (PM.CQF.tr o (PM.CQF.hasClass i φ))) (h4 : ∀ {a b : PM.CTy I} (i : I) (φ : PM.CTy.fam o V a → PM.CTy.fam o V b → PM.CQF (PM.CTy.fam o V)), S.cls2 i φ → PM.QThm S' (PM.CQF.tr o (PM.CQF.hasRel i φ))) {p : PM.CQF (PM.CTy.fam o V)} (h : PM.CThm S p) : PM.QThm S' (PM.CQF.tr o p)
+PM.CTy	inductive	98fa296ea938b264	(I : Type) : Type
+PM.CTy.den	definition	12c39c146b411c63	{I : Type} (f c : Bool) : PM.CTy I → Type
+PM.CTy.fam	definition	106b69269eb3cd11	{I : Type} (o : I → Nat) (V : PM.Ty → Type) : PM.CTy I → Type
+PM.CTy.ord	definition	5b0fb6b1defb9be0	{I : Type} (o : I → Nat) : PM.CTy I → Nat
+PM.CTy.ord_tr	theorem	b06a826e13c29767	{I : Type} (o : I → Nat) (τ : PM.CTy I) : (PM.CTy.tr o τ).ord = PM.CTy.ord o τ
+PM.CTy.sh	definition	a9f5424a3a78f7d3	{I : Type} (f c : Bool) : PM.CTy I → PM.Sh
+PM.CTy.tr	definition	bcc5d5806fc95f13	{I : Type} (o : I → Nat) : PM.CTy I → PM.Ty
 PM.ClassAx	inductive	2d7d55316ef617c4	{V : PM.Ty → Type} {a c : PM.Ty} (ε : V a → V c → PM.QF V) : PM.QF V → Prop
 PM.ClsExpr	inductive	6f035e91cd00be8f	{V : PM.Ty → Type} {a : PM.Ty} : ((V a → PM.QF V) → PM.QF V) → Prop
 PM.ClsExpr.Cls	theorem	f274ea4def373fb5	{V : PM.Ty → Type} {a : PM.Ty} : PM.ClsExpr PM.QF.Cls
@@ -195,6 +251,7 @@ PM.F.eval	definition	36721ab8762c87ba	(v : String → Bool) : PM.F → Bool
 PM.F.iff	definition	1075176b98326b50	(p q : PM.F) : PM.F
 PM.F.imp	definition	6ce93487bb4be877	(p q : PM.F) : PM.F
 PM.F.isTaut	definition	219fe166dacd18cc	(p : PM.F) : Bool
+PM.F.toC	definition	f5f9083b48a331b8	{I : Type} {V : PM.CTy I → Type} (σ : String → PM.CQF V) : PM.F → PM.CQF V
 PM.F.toE	definition	eef321c5a695f082	{V : PM.Ty → Type} (σ : String → PM.F9.EF V) : PM.F → PM.F9.EF V
 PM.F.toF9	definition	3f796547e512bda9	{V : PM.Ty → Type} (d : PM.F9.Defs) (σ : String → PM.F9.PF V) : PM.F → PM.F9.PF V
 PM.F.toQ	definition	5992ffc3b4662dfe	{V : PM.Ty → Type} (σ : String → PM.QF V) : PM.F → PM.QF V
@@ -1761,6 +1818,7 @@ PM.QThm.addRed	theorem	bd19834b1694d1ad	{V : PM.Ty → Type} {c : Bool} {st : PM
 PM.QThm.asArgument_to_ownOrder	theorem	85e1d1c457816ac8	{V : PM.Ty → Type} {c r : Bool} (P : PM.PredReading) {p : PM.QF V} (h : PM.QThm { compr := c, red := r, style := PM.Style.of P PM.RealReading.asArgument } p) : PM.QThm { compr := c, red := r, style := PM.Style.of P PM.RealReading.ownOrder } p
 PM.QThm.matrix_to_lowestOrder	theorem	d72cc37242e06d3a	{V : PM.Ty → Type} {c r : Bool} (R : PM.RealReading) {p : PM.QF V} (h : PM.QThm { compr := c, red := r, style := PM.Style.of PM.PredReading.matrix R } p) : PM.QThm { compr := c, red := r, style := PM.Style.of PM.PredReading.lowestOrder R } p
 PM.QThm.mono	theorem	e6c6ee68ea7f28dd	{V : PM.Ty → Type} {S S' : PM.Sys V} (hc : S.compr = true → S'.compr = true) (hr : S.red = true → S'.red = true) (h1 : ∀ {a : PM.Ty} {k : Nat} (ψ : V a → PM.QF V), S.style.adm1 k ψ → S'.style.adm1 k ψ) (h2 : ∀ {a b : PM.Ty} {k : Nat} (ψ : V a → V b → PM.QF V), S.style.adm2 k ψ → S'.style.adm2 k ψ) {p : PM.QF V} (h : PM.QThm S p) : PM.QThm S' p
+PM.QThm.toC	theorem	c190a9dd293ea7c0	{I : Type} {V : PM.Ty → Type} {P : PM.PredReading} (o : I → Nat) {S : PM.CSys (PM.CTy.fam o V)} {r : Bool} (hc : S.compr = true) (h1 : ∀ {a : PM.CTy I} (k : Nat) (ψ : PM.CTy.fam o V a → PM.CQF (PM.CTy.fam o V)), PM.CAdm1 P o k ψ → S.adm1 k ψ) (h2 : ∀ {a b : PM.CTy I} (k : Nat) (ψ : PM.CTy.fam o V a → PM.CTy.fam o V b → PM.CQF (PM.CTy.fam o V)), PM.CAdm2 P o k ψ → S.adm2 k ψ) (hr1 : r = true → ∀ {a : PM.CTy I} (φ : PM.CTy.fam o V a → PM.CQF (PM.CTy.fam o V)), PM.CThm S (PM.CQF.rep1 0 φ)) (hr2 : r = true → ∀ {a b : PM.CTy I} (φ : PM.CTy.fam o V a → PM.CTy.fam o V b → PM.CQF (PM.CTy.fam o V)), PM.CThm S (PM.CQF.rep2 0 φ)) {p : PM.QF V} (h : PM.QThm { compr := true, red := r, style := PM.Style.of P PM.RealReading.ownOrder } p) : PM.CThm S (PM.CQF.ofQF o p)
 PM.QThmWith	inductive	e770fe39fa7dda13	{V : PM.Ty → Type} (S : PM.Sys V) (Ax : PM.QF V → Prop) : PM.QF V → Prop
 PM.QThmWith.iffAll	theorem	7b711fade5a43c10	{W : PM.Ty → Type} {S : PM.Sys W} {Ax : PM.QF W → Prop} {σ τ : PM.Ty} (e : σ = τ) {φ : W σ → PM.QF W} {ψ : W τ → PM.QF W} (h : ∀ (x : W σ), PM.QThmWith S Ax ((φ x).iff (ψ (PM.reType e x)))) : PM.QThmWith S Ax ((PM.QF.all φ).iff (PM.QF.all ψ))
 PM.QThmWith.iffMp	theorem	196600afdc84e33b	{W : PM.Ty → Type} {S : PM.Sys W} {Ax : PM.QF W → Prop} {p q : PM.QF W} (h : PM.QThmWith S Ax (p.iff q)) (hp : PM.QThmWith S Ax p) : PM.QThmWith S Ax q
@@ -1808,9 +1866,14 @@ PM.Sh.all_spec	theorem	6d7da5cfb2a78ed6	(A : PM.Sh) (g : A.T → Bool) : A.all g
 PM.Sh.ap	definition	a48edcf5e903c94d	(A R : PM.Sh) : (A.pow R).T → A.T → R.T
 PM.Sh.apOr	definition	a92d9af2366d4694	(full : Bool) (A R : PM.Sh) : (PM.Sh.tableOr full A R).T → A.T → R.T
 PM.Sh.apOr_lam	theorem	a2288b66c2fb02ff	{full : Bool} (hf : full = true) (A R : PM.Sh) (g : A.T → R.T) : ∃ f, ∀ (x : A.T), PM.Sh.apOr full A R f x = g x
+PM.Sh.ap_ext	theorem	abe4fde3344f0a42	(A R : PM.Sh) (f g : (A.pow R).T) : (∀ (x : A.T), A.ap R f x = A.ap R g x) → f = g
 PM.Sh.ap_lam	theorem	24b439d56dafb335	(A R : PM.Sh) (g : A.T → R.T) (x : A.T) : A.ap R (A.lam R g) x = g x
 PM.Sh.lam	definition	8f1d356013ba4b75	(A R : PM.Sh) : (A.T → R.T) → (A.pow R).T
+PM.Sh.look	definition	04cd051c3c3d6db4	(b : Bool) (A : PM.Sh) : (PM.Sh.tab b A).T → A.T → Bool
+PM.Sh.look_ext	theorem	d30e119254078da5	(b : Bool) (A : PM.Sh) (f g : (PM.Sh.tab b A).T) : (∀ (x : A.T), PM.Sh.look b A f x = PM.Sh.look b A g x) → f = g
+PM.Sh.look_lam	theorem	868c366b556c348e	(A : PM.Sh) (g : A.T → Bool) (x : A.T) : PM.Sh.look true A (A.lam PM.Sh.bool g) x = g x
 PM.Sh.pow	definition	6329a77d396e5295	: PM.Sh → PM.Sh → PM.Sh
+PM.Sh.tab	definition	02ccd6b6fabda5cf	: Bool → PM.Sh → PM.Sh
 PM.Sh.tableOr	definition	50f4d171d8cfe3e2	(full : Bool) (A R : PM.Sh) : PM.Sh
 PM.Style	inductive	e5f7d4c5de521a55	(V : PM.Ty → Type) : Type
 PM.Style.AdmitsLowerApp	inductive	9bab76c4a2e4f1d2	{V : PM.Ty → Type} (st : PM.Style V) : Prop
@@ -1871,6 +1934,7 @@ PM.Ty.den	definition	f39967394eb86fe3	(D : Type) : PM.Ty → Type
 PM.Ty.ord	definition	d8191456627b5434	: PM.Ty → Nat
 PM.Ty.ord_fn1_pos	theorem	0222c255e50f0bea	(a : PM.Ty) (k : Nat) : 0 < (a.fn1 k).ord
 PM.Ty.ord_fn2_pos	theorem	4f6968aed3093d98	(a b : PM.Ty) (k : Nat) : 0 < (a.fn2 b k).ord
+PM.Ty.ord_toC	theorem	9843c0f928496ebb	{I : Type} (o : I → Nat) (τ : PM.Ty) : PM.CTy.ord o τ.toC = τ.ord
 PM.Ty.pred1	definition	615054b8d36d487a	(a : PM.Ty) : PM.Ty
 PM.Ty.pred2	definition	c79a1929ae536328	(a b : PM.Ty) : PM.Ty
 PM.Ty.relabel	definition	44c7e42c003837c6	(ρ : PM.Ty → Nat → Nat) (ρ₂ : PM.Ty → PM.Ty → Nat → Nat) : PM.Ty → PM.Ty
@@ -1879,6 +1943,8 @@ PM.Ty.sh	definition	445c1f483f94deaa	(D : PM.Sh) : PM.Ty → PM.Sh
 PM.Ty.shOrd	definition	d7ddf5a466fc5d23	: PM.Ty → PM.Sh
 PM.Ty.shTables	definition	f043110c910a2cee	(u₁ u₂ : Nat → Bool) : PM.Ty → PM.Sh
 PM.Ty.shTag	definition	c9590e2a36bd7867	(D : PM.Sh) : PM.Ty → PM.Sh
+PM.Ty.toC	definition	a3a302ac148bfb8f	{I : Type} : PM.Ty → PM.CTy I
+PM.Ty.tr_toC	theorem	73bdcf668c050ada	{I : Type} (o : I → Nat) (τ : PM.Ty) : PM.CTy.tr o τ.toC = τ
 PM.Ty.unlabel	definition	90276652e4fb36bf	(ρ : PM.Ty → Nat → Nat) (ρ₂ : PM.Ty → PM.Ty → Nat → Nat) : PM.Ty → PM.Ty
 PM.Ty.unlabel_relabel	theorem	8f16eeae518dae72	{ρ : PM.Ty → Nat → Nat} {ρ₂ : PM.Ty → PM.Ty → Nat → Nat} (h1 : ∀ (b : PM.Ty) (k : Nat), ρ b (ρ b k) = k) (h2 : ∀ (a b : PM.Ty) (k : Nat), ρ₂ a b (ρ₂ a b k) = k) (τ : PM.Ty) : PM.Ty.unlabel ρ ρ₂ (PM.Ty.relabel ρ ρ₂ τ) = τ
 PM.U	definition	e1bea296965c97c0	: PM.Ty → Type
@@ -2360,10 +2426,14 @@ PM.WithoutRed.yes_right	theorem	cdbd485b6b940bfc	{V : PM.Ty → Type} {S : PM.Sy
 PM.adm1_boolFormula	theorem	6c32741a2b999ae1	{V : PM.Ty → Type} (P : PM.PredReading) (R : PM.RealReading) {a : PM.Ty} (k : Nat) (g : V a → Bool) : (PM.Style.of P R).adm1 k (PM.boolFormula g)
 PM.adm1_lvl	theorem	b8d5c21c101fd9be	{V : PM.Ty → Type} (P : PM.PredReading) (R : PM.RealReading) {a : PM.Ty} {k : Nat} (ψ : V a → PM.QF V) (h : (PM.Style.of P R).adm1 k ψ) (x : V a) : PM.Lvl (ψ x) (a.fn1 k).ord
 PM.adm1_neg	theorem	21278245f5110304	{V : PM.Ty → Type} (P : PM.PredReading) (R : PM.RealReading) {a : PM.Ty} {k : Nat} {ψ : V a → PM.QF V} (h : (PM.Style.of P R).adm1 k ψ) : (PM.Style.of P R).adm1 k fun x => (ψ x).neg
+PM.adm1_ofQF	theorem	f1f3916770acd570	{I : Type} {V : PM.Ty → Type} {P : PM.PredReading} (o : I → Nat) {a : PM.Ty} {k : Nat} {ψ : V a → PM.QF V} (h : (PM.Style.of P PM.RealReading.ownOrder).adm1 k ψ) : PM.CAdm1 P o k fun x => PM.CQF.ofQF o (ψ (PM.downVar o x))
 PM.adm1_of_matrix	theorem	e6a4ca63bad32464	{V : PM.Ty → Type} (P : PM.PredReading) {ψ : V PM.Ty.ind → PM.QF V} (h : ∀ (x : V PM.Ty.ind), PM.Lvl (ψ x) 1 ∧ PM.IsMatrix (ψ x)) : (PM.Style.of P PM.RealReading.ownOrder).adm1 0 ψ
+PM.adm1_tr	theorem	ca11725eca5ddabe	{I : Type} {V : PM.Ty → Type} {P : PM.PredReading} {o : I → Nat} {a : PM.CTy I} {k : Nat} {ψ : PM.CTy.fam o V a → PM.CQF (PM.CTy.fam o V)} (h : PM.CAdm1 P o k ψ) : (PM.Style.of P PM.RealReading.ownOrder).adm1 k fun x => PM.CQF.tr o (ψ x)
 PM.adm2_boolFormula	theorem	8c7e4f9a24f49c8e	{V : PM.Ty → Type} (P : PM.PredReading) (R : PM.RealReading) {a b : PM.Ty} (k : Nat) (g : V a → V b → Bool) : (PM.Style.of P R).adm2 k (PM.boolFormula2 g)
 PM.adm2_lvl	theorem	d9257c0b59417896	{V : PM.Ty → Type} (P : PM.PredReading) (R : PM.RealReading) {a b : PM.Ty} {k : Nat} (ψ : V a → V b → PM.QF V) (h : (PM.Style.of P R).adm2 k ψ) (x : V a) (y : V b) : PM.Lvl (ψ x y) (a.fn2 b k).ord
 PM.adm2_neg	theorem	4447230755a06cb4	{V : PM.Ty → Type} (P : PM.PredReading) (R : PM.RealReading) {a b : PM.Ty} {k : Nat} {ψ : V a → V b → PM.QF V} (h : (PM.Style.of P R).adm2 k ψ) : (PM.Style.of P R).adm2 k fun x y => (ψ x y).neg
+PM.adm2_ofQF	theorem	2ad33d6989afcc10	{I : Type} {V : PM.Ty → Type} {P : PM.PredReading} (o : I → Nat) {a b : PM.Ty} {k : Nat} {ψ : V a → V b → PM.QF V} (h : (PM.Style.of P PM.RealReading.ownOrder).adm2 k ψ) : PM.CAdm2 P o k fun x y => PM.CQF.ofQF o (ψ (PM.downVar o x) (PM.downVar o y))
+PM.adm2_tr	theorem	5d0c25ab6248afeb	{I : Type} {V : PM.Ty → Type} {P : PM.PredReading} {o : I → Nat} {a b : PM.CTy I} {k : Nat} {ψ : PM.CTy.fam o V a → PM.CTy.fam o V b → PM.CQF (PM.CTy.fam o V)} (h : PM.CAdm2 P o k ψ) : (PM.Style.of P PM.RealReading.ownOrder).adm2 k fun x y => PM.CQF.tr o (ψ x y)
 PM.admitsLowerApp_of	theorem	ffea8cbfa3a9e674	{V : PM.Ty → Type} (P : PM.PredReading) (R : PM.RealReading) : (PM.Style.of P R).AdmitsLowerApp
 PM.admitsPredApp_of	theorem	466dc582a63ede76	{V : PM.Ty → Type} (P : PM.PredReading) (R : PM.RealReading) : (PM.Style.of P R).AdmitsPredApp
 PM.agree2	definition	983fc6ad0f5a9ad6	{V : PM.Ty → Type} {a b : PM.Ty} (x : V a) (y : V b) (z : V a) (w : V b) : PM.QF V
@@ -2382,6 +2452,7 @@ PM.asArgument_adm2_le	theorem	ab45de70418f427c	{V : PM.Ty → Type} (P : PM.Pred
 PM.assignments	definition	88b82be0e465d7ac	: List String → List (String → Bool)
 PM.boolFormula	definition	e019d0640ee6c972	{V : PM.Ty → Type} {a : PM.Ty} (g : V a → Bool) : V a → PM.QF V
 PM.boolFormula2	definition	9ad8c2bba3e8d6ad	{V : PM.Ty → Type} {a b : PM.Ty} (g : V a → V b → Bool) : V a → V b → PM.QF V
+PM.castVar	definition	c6e8ce951c88868a	{V : PM.Ty → Type} {a b : PM.Ty} (h : a = b) (x : V a) : V b
 PM.check_as_argument_admits_universal_p171	theorem	2542274ef0b3001d	: (PM.Style.of PM.PredReading.lowestOrder PM.RealReading.asArgument).adm1 0 fun φ => PM.QF.all fun x => PM.QF.app1 φ x
 PM.check_as_argument_higher_type_p54	theorem	6971cb66a2b6a02b	: (PM.Style.of PM.PredReading.matrix PM.RealReading.asArgument).adm1 1 fun x => PM.QF.app1 () x
 PM.check_class_layers_unfolded	theorem	1bf5a0d80c0a78ed	{V : PM.Ty → Type} {S : PM.Sys V} {a : PM.Ty} (Ψ : (V a → PM.QF V) → PM.QF V) (ψ : V a → PM.QF V) : PM.QThm S ((PM.QF.clsClsMem ψ Ψ).iff (PM.QF.ex fun φ => (PM.QF.clsAll fun β => (Ψ β).iff (PM.QF.clsApp φ β)).and (PM.QF.ex fun χ => (PM.QF.fiff (PM.QF.pf χ) ψ).and (PM.QF.app1 φ χ))))
@@ -2879,6 +2950,8 @@ PM.consistent_collapse_of_style	theorem	36700e1a982cdb0f	(P : PM.PredReading) (R
 PM.consistent_of_style	theorem	19acda70ee35d10b	(P : PM.PredReading) (R : PM.RealReading) : ¬PM.QThm (PM.Sys.full (PM.Style.of P R)) (PM.QF.atom "p" [])
 PM.ctx	definition	305ef059d226f004	: List PM.F → PM.F → PM.F
 PM.curry_order	theorem	66eafbf7ff67cc5e	(a b : PM.Ty) (ψ : PM.U a → PM.U b → PM.QF PM.U) : PM.fnOrder2 a b ψ = max (a.ord + 1) (PM.fnOrder b (ψ ()))
+PM.downVar	definition	c857523cb9c2b97b	{I : Type} {V : PM.Ty → Type} (o : I → Nat) {τ : PM.Ty} (x : PM.CTy.fam o V τ.toC) : V τ
+PM.down_up	theorem	31b3aeb2fa995101	{I : Type} {V : PM.Ty → Type} (o : I → Nat) {τ : PM.Ty} (x : V τ) : PM.downVar o (PM.upVar o x) = x
 PM.elim	theorem	cbed905e494d72c8	(φ : PM.F) (xs : List String) : (∀ (v : String → Bool), v ∈ PM.assignments xs → PM.Pf (PM.lits v xs) φ) → PM.Thm φ
 PM.evalS_cond_verum	theorem	d2d6c535f2183703	(M : PM.QStruct) (b : Bool) : PM.QF.evalS M (bif b then PM.QF.verum else PM.QF.verum.neg) = b
 PM.evalS_ex_of	theorem	f5acbf05e58ac1fe	(M : PM.QStruct) (τ : PM.Ty) (g : M.den τ → Bool) (d : M.den τ) (h : g d = true) : (!M.A τ fun x => !g x) = true
@@ -2888,6 +2961,11 @@ PM.evalS_rep1	theorem	27a4c8d55584e851	(M : PM.QStruct) {a : PM.Ty} {k : Nat} (�
 PM.evalS_rep2	theorem	db756ec57512b78a	(M : PM.QStruct) {a b : PM.Ty} {k : Nat} (χ : M.den a → M.den b → PM.QF M.den) (f : M.den (a.fn2 b k)) (h : ∀ (x : M.den a) (y : M.den b), M.ap2 f x y = PM.QF.evalS M (χ x y)) : PM.QF.evalS M (PM.QF.ex fun f => PM.QF.all fun x => PM.QF.all fun y => (χ x y).iff (PM.QF.app2 f x y)) = true
 PM.evalS_verum	theorem	1cb7361aef238c5b	(M : PM.QStruct) : PM.QF.evalS M PM.QF.verum = true
 PM.eval_ident_refl	theorem	c8ac18578d2a5cf6	(M : PM.QModel) {a : PM.Ty} (x : M.den a) : PM.QF.eval M (PM.QF.ident x x) = true
+PM.existence_conservative	theorem	aab9ed6c5a7734ae	{V : PM.Ty → Type} (P : PM.PredReading) (p : PM.QF V) : PM.CThm (PM.CSys.existence P false) (PM.CQF.ofQF (fun x => 0) p) ↔ PM.QThm (PM.Sys.full (PM.Style.of P PM.RealReading.ownOrder)) p
+PM.existence_consistent	theorem	b0b695ee8f0a7dd4	(P : PM.PredReading) (e : Bool) : ¬∀ (V : PM.CTy Unit → Type), PM.CThm (PM.CSys.existence P e) (PM.CQF.atom "p" [])
+PM.existence_iff	theorem	bb2d8dee36501c16	{V : PM.CTy Unit → Type} (P : PM.PredReading) (e : Bool) (p : PM.CQF V) : PM.CThm (PM.CSys.existence P e) p ↔ PM.CThm (PM.CSys.redPredicative P e) p
+PM.existence_red1	theorem	1bfc401c688f168f	{V : PM.CTy Unit → Type} (P : PM.PredReading) (e : Bool) {a : PM.CTy Unit} (φ : V a → PM.CQF V) : PM.CThm (PM.CSys.existence P e) (PM.CQF.rep1 0 φ)
+PM.existence_red2	theorem	cade1d31d4eb6c02	{V : PM.CTy Unit → Type} (P : PM.PredReading) (e : Bool) {a b : PM.CTy Unit} (φ : V a → V b → PM.CQF V) : PM.CThm (PM.CSys.existence P e) (PM.CQF.rep2 0 φ)
 PM.finModel	definition	160835f77d3e3f80	(D : PM.Sh) (R : String → List D.T → Bool) : PM.QModel
 PM.fnOrder	definition	3d17545325d3606a	(a : PM.Ty) (ψ : PM.U a → PM.QF PM.U) : Nat
 PM.fnOrder2	definition	b6ae5fce6f48aa9b	(a b : PM.Ty) (ψ : PM.U a → PM.U b → PM.QF PM.U) : Nat
@@ -2895,6 +2973,7 @@ PM.fnOrderArg	definition	fd5af6622ece673a	(a : PM.Ty) (ψ : PM.U a → PM.QF PM.
 PM.full_to_nth	theorem	f3f1d3c89bed440e	{V : PM.Ty → Type} (P : PM.PredReading) (R : PM.RealReading) (n : PM.Ty → Nat) (n₂ : PM.Ty → PM.Ty → Nat) {st : PM.Style (PM.Relabelled (fun b j => n b + j) (fun a b j => n₂ a b + j) V)} {p : PM.QF (PM.Relabelled (fun b j => n b + j) (fun a b j => n₂ a b + j) V)} (h : PM.QThm (PM.Sys.full st) p) : PM.QThmWith (PM.Sys.predicative (PM.Style.of P R)) (PM.NthAx n n₂) (PM.QF.relabel (fun b j => n b + j) (fun a b j => n₂ a b + j) p)
 PM.full_to_nth_converse_fails	theorem	27d4640e05eeec9f	(P : PM.PredReading) (R : PM.RealReading) {n : PM.Ty → Nat} {n₂ : PM.Ty → PM.Ty → Nat} (h : (∃ b, 0 < n b) ∨ ∃ a b, 0 < n₂ a b) : ∃ V, (∀ (τ : PM.Ty), Nonempty (V τ)) ∧ (∀ (q : PM.QF V), PM.QThmWith (PM.Sys.predicative (PM.Style.of P R)) (PM.NthAx n n₂) q) ∧ ∀ (S : PM.Sys (PM.Relabelled (fun b j => n b + j) (fun a b j => n₂ a b + j) V)), ¬PM.QThm S (PM.QF.atom "p" [])
 PM.full_to_nth_converse_fails_empty	theorem	49ba3f12833a5093	(P : PM.PredReading) (R : PM.RealReading) {n : PM.Ty → Nat} {n₂ : PM.Ty → PM.Ty → Nat} {b : PM.Ty} (h : 0 < n b) : ∃ V, (∀ (a : V b.pred1), False) ∧ (∀ (q : PM.QF V), PM.QThmWith (PM.Sys.predicative (PM.Style.of P R)) (PM.NthAx n n₂) q) ∧ ∀ (S : PM.Sys (PM.Relabelled (fun b j => n b + j) (fun a b j => n₂ a b + j) V)), ¬PM.QThm S (PM.QF.atom "p" [])
+PM.graded_conservative	theorem	59b6cafff3be28ac	{I : Type} {V : PM.Ty → Type} (P : PM.PredReading) (o : I → Nat) (p : PM.QF V) : PM.CThm (PM.CSys.graded P o) (PM.CQF.ofQF o p) ↔ PM.QThm (PM.Sys.predicative (PM.Style.of P PM.RealReading.ownOrder)) p
 PM.hyp24_48	definition	b504f1c706e85fc8	{V : PM.Ty → Type} {a : PM.Ty} (α β ξ ξ' η η' : V a → PM.QF V) : PM.QF V
 PM.hyp25_48	definition	8c9e8ea5d68940ff	{V : PM.Ty → Type} {a b : PM.Ty} (P Q R R' S' S'' : V a → V b → PM.QF V) : PM.QF V
 PM.identAt	definition	6decc73f2269b745	{V : PM.Ty → Type} (k : Nat) {a : PM.Ty} (x y : V a) : PM.QF V
@@ -2923,12 +3002,15 @@ PM.instComprehensionPredicative	theorem	7ea0f0018611e9c1	{V : PM.Ty → Type} (s
 PM.instReducibilityFull	theorem	7b8f3b5a7c8135f1	{V : PM.Ty → Type} (st : PM.Style V) : PM.Reducibility (PM.Sys.full st)
 PM.instReducibilityMkTrue	theorem	4a4dd11df4296145	{V : PM.Ty → Type} (c : Bool) (st : PM.Style V) : PM.Reducibility { compr := c, red := true, style := st }
 PM.instReducibilityReducibility	theorem	bf7479cf69a9fcb2	{V : PM.Ty → Type} (st : PM.Style V) : PM.Reducibility (PM.Sys.reducibility st)
+PM.isMatrix_ofQF	theorem	39525bb006eb85e5	{I : Type} {V : PM.Ty → Type} (o : I → Nat) {p : PM.QF V} (h : PM.IsMatrix p) : PM.CIsMatrix (PM.CQF.ofQF o p)
+PM.isMatrix_tr	theorem	52915754b7e19c4d	{I : Type} {V : PM.Ty → Type} {o : I → Nat} {p : PM.CQF (PM.CTy.fam o V)} (h : PM.CIsMatrix p) : PM.IsMatrix (PM.CQF.tr o p)
 PM.isRel_relIC	theorem	e209d80d2d59b894	{V : PM.Ty → Type} {S : PM.Sys V} {a b : PM.Ty} : PM.Kind.IsRel S (fun x => x) (fun x f => f x) PM.QF.pf PM.QF.cls PM.QF.relIC
 PM.kI	theorem	1b2ee426c6d3374e	{a b : PM.F} (h : PM.Thm b) : PM.Thm (a.imp b)
 PM.kalmar	theorem	a5bd2226246e6615	(v : String → Bool) (xs : List String) (φ : PM.F) : (∀ (s : String), s ∈ φ.vars → s ∈ xs) → PM.Pf (PM.lits v xs) (PM.sgn (PM.F.eval v φ) φ)
 PM.kind_relIC	theorem	c57621308dcf4863	{V : PM.Ty → Type} {S : PM.Sys V} {a b : PM.Ty} [PM.Reducibility S] : PM.Kind.IsKind S PM.QF.relICApp PM.QF.relIC
 PM.le_max_left'	theorem	80dfce1f9350a481	(a b : Nat) : a ≤ max a b
 PM.le_max_right'	theorem	c53052f64c13d6b2	(a b : Nat) : b ≤ max a b
+PM.liftC	theorem	d705f3c99eb64443	{I : Type} {V : PM.CTy I → Type} {S : PM.CSys V} {p : PM.F} (h : PM.Thm p) (σ : String → PM.CQF V) : PM.CThm S (PM.F.toC σ p)
 PM.liftThm	theorem	6def5793c34ad552	{V : PM.Ty → Type} {S : PM.Sys V} {p : PM.F} (h : PM.Thm p) (σ : String → PM.QF V) : PM.QThm S (PM.F.toQ σ p)
 PM.link1	theorem	e1375f7dc59f0e1c	{a b c : PM.F} (h : PM.Thm ((a.and b).and c)) : PM.Thm a
 PM.link2	theorem	ef1148d7e5b9baeb	{a b c : PM.F} (h : PM.Thm ((a.and b).and c)) : PM.Thm b
@@ -2938,12 +3020,16 @@ PM.lits	definition	20b5f0f269adc9c3	(v : String → Bool) : List String → List
 PM.lits_congr	theorem	42a4236c661b844f	{w v : String → Bool} (xs : List String) : (∀ (s : String), s ∈ xs → w s = v s) → PM.lits w xs = PM.lits v xs
 PM.lvlArg_iff_orderArg	theorem	b873fedb59a1c4f4	(p : PM.QF PM.U) (n : Nat) : PM.LvlArg p n ↔ p.orderArg ≤ n
 PM.lvl_iff_order	theorem	a8eb76669ea70be5	(p : PM.QF PM.U) (n : Nat) : PM.Lvl p n ↔ p.order ≤ n
+PM.lvl_ofQF	theorem	0c779a6cbf1b8675	{I : Type} {V : PM.Ty → Type} (o : I → Nat) {p : PM.QF V} {n : Nat} (h : PM.Lvl p n) : PM.CLvl o (PM.CQF.ofQF o p) n
+PM.lvl_tr	theorem	b4502a013ee9eb66	{I : Type} {V : PM.Ty → Type} {o : I → Nat} {p : PM.CQF (PM.CTy.fam o V)} {n : Nat} (h : PM.CLvl o p n) : PM.Lvl (PM.CQF.tr o p) n
 PM.matrix_adm1_le	theorem	83ff346db7b9bd26	{V : PM.Ty → Type} (R : PM.RealReading) {a : PM.Ty} {k : Nat} (ψ : V a → PM.QF V) (h : (PM.Style.of PM.PredReading.matrix R).adm1 k ψ) : (PM.Style.of PM.PredReading.lowestOrder R).adm1 k ψ
 PM.matrix_adm2_le	theorem	d5a3b37372f0dff3	{V : PM.Ty → Type} (R : PM.RealReading) {a b : PM.Ty} {k : Nat} (ψ : V a → V b → PM.QF V) (h : (PM.Style.of PM.PredReading.matrix R).adm2 k ψ) : (PM.Style.of PM.PredReading.lowestOrder R).adm2 k ψ
 PM.maxL	definition	47cda1f1b2c0527e	: Nat → List Nat → Nat
 PM.max_le'	theorem	65ec06f43b0ec8be	{a b c : Nat} (h1 : a ≤ c) (h2 : b ≤ c) : max a b ≤ c
 PM.max_le_l	theorem	e6972246e8c088b0	{a b c : Nat} (h : max a b ≤ c) : a ≤ c
 PM.max_le_r	theorem	9afdb8945a902251	{a b c : Nat} (h : max a b ≤ c) : b ≤ c
+PM.mem1_admitted	theorem	68a53b7d5b9c7947	{I : Type} {V : PM.CTy I → Type} (P : PM.PredReading) {o : I → Nat} {i : I} (hi : o i = 0) {a : PM.CTy I} (α : V (PM.CTy.cls i a)) : PM.CAdm1 P o 0 fun x => PM.CQF.mem1 x α
+PM.mem2_admitted	theorem	df610c84a880cbd0	{I : Type} {V : PM.CTy I → Type} (P : PM.PredReading) {o : I → Nat} {i : I} (hi : o i = 0) {a b : PM.CTy I} (R : V (PM.CTy.rel i a b)) : PM.CAdm2 P o 0 fun x y => PM.CQF.mem2 x R y
 PM.mem_append_left'	theorem	af13210c41e45e22	{α : Type} {a : α} {l₁ : List α} (l₂ : List α) : a ∈ l₁ → a ∈ l₁ ++ l₂
 PM.mem_append_right'	theorem	3660076d0c07cc28	{α : Type} {a : α} (l₁ : List α) {l₂ : List α} : a ∈ l₂ → a ∈ l₁ ++ l₂
 PM.mem_eraseDups'	theorem	c02d984bee52aa76	{a : String} {l : List String} (h : a ∈ l) : a ∈ l.eraseDups
@@ -2959,6 +3045,7 @@ PM.not_comb_12_1	theorem	54c57bef57d94da6	(st : (V : PM.Ty → Type) → PM.Styl
 PM.not_coupleGives_mark	theorem	10374d2fb95c71f6	{S : PM.Sys PM.tagModel.den} [PM.Reducibility S] (h : ∀ (φ θ : PM.tagModel.den PM.Ty.ind.pred1), PM.CoupleGives S ((PM.Arg.ind PM.Ty.ind).cls.app φ) ((PM.Arg.ind PM.Ty.ind).cls.app θ) (PM.QF.symMark PM.tagExpr ((PM.Arg.ind PM.Ty.ind).cls.app φ) ((PM.Arg.ind PM.Ty.ind).cls.app θ))) : False
 PM.not_coupleGives_markSwapped	theorem	7c59b0f9ca8055d6	{S : PM.Sys PM.tagModel.den} [PM.Reducibility S] (h : ∀ (φ θ : PM.tagModel.den PM.Ty.ind.pred1), PM.CoupleGives S ((PM.Arg.ind PM.Ty.ind).cls.app φ) ((PM.Arg.ind PM.Ty.ind).cls.app θ) (PM.QF.symMarkNe PM.tagExpr ((PM.Arg.ind PM.Ty.ind).cls.app θ) ((PM.Arg.ind PM.Ty.ind).cls.app φ))) : False
 PM.not_coupleGives_markTurned	theorem	a78f8d0ac3d32d58	{S : PM.Sys PM.tagModel.den} [PM.Reducibility S] (h : ∀ (φ θ : PM.tagModel.den PM.Ty.ind.pred1), PM.CoupleGives S ((PM.Arg.ind PM.Ty.ind).cls.app φ) ((PM.Arg.ind PM.Ty.ind).cls.app θ) fun z w => PM.QF.symMark PM.tagExpr ((PM.Arg.ind PM.Ty.ind).cls.app φ) ((PM.Arg.ind PM.Ty.ind).cls.app θ) w z) : False
+PM.not_existence_of_red	theorem	5a53ac6795f47884	(P : PM.PredReading) (e : Bool) : ¬∀ (V : PM.CTy Unit → Type), PM.CThm (PM.CSys.redOnly P e) (PM.CQF.hasClass () fun x => (PM.CQF.atom "φ" [x]).imp (PM.CQF.atom "φ" [x]))
 PM.not_full_to_nth_converse	theorem	be43c15632628bda	(P : PM.PredReading) (R : PM.RealReading) (st : (V : PM.Ty → Type) → PM.Style V) {n : PM.Ty → Nat} {n₂ : PM.Ty → PM.Ty → Nat} (h : (∃ b, 0 < n b) ∨ ∃ a b, 0 < n₂ a b) : ¬∀ (V : PM.Ty → Type) (p : PM.QF (PM.Relabelled (fun b j => n b + j) (fun a b j => n₂ a b + j) V)), PM.QThmWith (PM.Sys.predicative (PM.Style.of P R)) (PM.NthAx n n₂) (PM.QF.relabel (fun b j => n b + j) (fun a b j => n₂ a b + j) p) → PM.QThm (PM.Sys.full (st (PM.Relabelled (fun b j => n b + j) (fun a b j => n₂ a b + j) V))) p
 PM.not_nth_12_1	theorem	52d2e080220a0b55	(P : PM.PredReading) (R : PM.RealReading) (c : Bool) {n : PM.Ty → Nat} {n₂ : PM.Ty → PM.Ty → Nat} (hn : ∀ (a : PM.Ty), 0 < n a) (hn₂ : ∀ (a b : PM.Ty), 0 < n₂ a b) : ¬∀ (V : PM.Ty → Type) (g : V (PM.Ty.ind.fn1 1)), PM.QThmWith { compr := c, red := false, style := PM.Style.of P R } (PM.NthAx n n₂) (PM.QF.ex fun f => PM.QF.fiff (fun x => PM.QF.app1 g x) fun x => PM.QF.app1 f x)
 PM.not_nth_13_101	theorem	835466fa7b220ad7	(st : (V : PM.Ty → Type) → PM.Style V) {n : PM.Ty → Nat} {n₂ : PM.Ty → PM.Ty → Nat} (hn : ∀ (a : PM.Ty), 0 < n a) (hn₂ : ∀ (a b : PM.Ty), 0 < n₂ a b) : ¬∀ (V : PM.Ty → Type) (ψ : V PM.Ty.ind → PM.QF V) (x y : V PM.Ty.ind), PM.QThmWith (PM.Sys.base (st V)) (PM.NthAx n n₂) ((PM.QF.ident x y).imp ((ψ x).imp (ψ y)))
@@ -3171,6 +3258,8 @@ PM.not_qthm_taggedRel_given	theorem	a29e26e1f9cc0f44	(S : PM.Sys PM.tagModel.den
 PM.not_qthm_taggedToRel_given	theorem	3f264b9a2ae4d210	(S : PM.Sys PM.tagModel.den) : ¬PM.QThm S (PM.QF.symGiven PM.taggedToRel)
 PM.not_qthm_writtenRel2_given	theorem	7dfbd5461c5cbf48	(S : PM.Sys PM.tagModel.den) : ¬PM.QThm S (PM.QF.symGiven PM.writtenRel2)
 PM.not_qthm_writtenRel_given	theorem	73d26034dec319bf	(S : PM.Sys PM.tagModel.den) : ¬PM.QThm S (PM.QF.symGiven PM.writtenRel)
+PM.not_red1_of_graded	theorem	2877fbee7e3a7f70	{I : Type} (P : PM.PredReading) (o : I → Nat) : ¬∀ (V : PM.Ty → Type) (g : V (PM.Ty.ind.fn1 1)), PM.CThm (PM.CSys.graded P o) (PM.CQF.rep1 0 fun x => PM.CQF.app1 g x)
+PM.not_red1_without_compr	theorem	a73649ec8a156bf6	(e : Bool) : ¬∀ (V : PM.CTy Unit → Type), PM.CThm (PM.CSys.existenceOnly e) (PM.CQF.rep1 0 fun x => (PM.CQF.atom "φ" [x]).imp (PM.CQF.atom "φ" [x]))
 PM.not_red_nth	theorem	14057bf41accd4fd	(st : (V : PM.Ty → Type) → PM.Style V) {n : PM.Ty → Nat} (hn : 0 < n PM.Ty.ind) : ¬∀ (V : PM.Ty → Type) (φ : V PM.Ty.ind → PM.QF V), PM.QThm (PM.Sys.reducibility (st V)) (PM.QF.ex fun f => PM.QF.fiff φ fun x => PM.QF.app1 f x)
 PM.not_same_of_schema	theorem	fcf91557b5ce2692	{S S' : (V : PM.Ty → Type) → PM.Sys V} {A : (PM.Ty → Type) → Type} (F : (V : PM.Ty → Type) → A V → PM.QF V) (h : ∀ (V : PM.Ty → Type) (a : A V), PM.QThm (S V) (F V a)) (h' : ¬∀ (V : PM.Ty → Type) (a : A V), PM.QThm (S' V) (F V a)) : ¬∀ (V : PM.Ty → Type) (p : PM.QF V), PM.QThm (S V) p ↔ PM.QThm (S' V) p
 PM.not_same_of_schema'	theorem	1e39ab405402d2fe	{S S' : (V : PM.Ty → Type) → PM.Sys V} {A : (PM.Ty → Type) → Type} (F : (V : PM.Ty → Type) → A V → PM.QF V) (h : ¬∀ (V : PM.Ty → Type) (a : A V), PM.QThm (S V) (F V a)) (h' : ∀ (V : PM.Ty → Type) (a : A V), PM.QThm (S' V) (F V a)) : ¬∀ (V : PM.Ty → Type) (p : PM.QF V), PM.QThm (S V) p ↔ PM.QThm (S' V) p
@@ -5575,6 +5664,7 @@ PM.realPhi_compr_asArgument	theorem	a438e80f8ac21614	{V : PM.Ty → Type} (P : P
 PM.realPhi_compr_ownOrder	theorem	c751f2c919c7902a	{V : PM.Ty → Type} (P : PM.PredReading) (φ : V PM.Ty.ind.pred1) : (PM.Style.of P PM.RealReading.ownOrder).adm1 0 fun x => PM.QF.app1 φ x
 PM.realPhi_every_system	theorem	be3cdd8323602e94	{V : PM.Ty → Type} (S : PM.Sys V) (φ : V PM.Ty.ind.pred1) : PM.QThm S (PM.realPhi φ)
 PM.red1_of_classAx	theorem	54c74a069cf9e29e	{V : PM.Ty → Type} {S : PM.Sys V} {Ax : PM.QF V → Prop} {a c : PM.Ty} (ε : V a → V c → PM.QF V) (hcls : ∀ (p : PM.QF V), PM.ClassAx ε p → Ax p) (hpred : ∀ (α : V c), PM.QThmWith S Ax (PM.QF.ex fun f => PM.QF.fiff (fun x => ε x α) fun x => PM.QF.app1 f x)) (φ : V a → PM.QF V) : PM.QThmWith S Ax (PM.QF.ex fun f => PM.QF.fiff φ fun x => PM.QF.app1 f x)
+PM.red1_of_classes	theorem	31bc58bbe900aab2	{I : Type} {V : PM.CTy I → Type} {S : PM.CSys V} {a : PM.CTy I} (i : I) (hc : S.compr = true) (hmem : ∀ (α : V (PM.CTy.cls i a)), S.adm1 0 fun x => PM.CQF.mem1 x α) (φ : V a → PM.CQF V) (hcls : S.cls1 i φ) : PM.CThm S (PM.CQF.rep1 0 φ)
 PM.red1_of_comb_dec	theorem	24fb2dffe1dcca94	{V : PM.Ty → Type} {Ax : PM.QF V → Prop} (P : PM.PredReading) (R : PM.RealReading) (h : ∀ (p : PM.QF V), PM.CombAx1 p → Ax p) {a : PM.Ty} [DecidableEq (V a)] (χ : V a → PM.QF V) : PM.QThmWith (PM.Sys.predicative (PM.Style.of P R)) Ax (PM.QF.ex fun f => PM.QF.fiff χ fun x => PM.QF.app1 f x)
 PM.red1_of_generated	theorem	f27eea2a56badf9c	{V : PM.Ty → Type} {Ax : PM.QF V → Prop} (P : PM.PredReading) (R : PM.RealReading) (h : ∀ (p : PM.QF V), PM.CombAx1 p → Ax p) {a : PM.Ty} {χ : V a → PM.QF V} (hχ : PM.Generated ((PM.Style.of P R).adm1 0) χ) : PM.QThmWith (PM.Sys.predicative (PM.Style.of P R)) Ax (PM.QF.ex fun f => PM.QF.fiff χ fun x => PM.QF.app1 f x)
 PM.red1_of_red2_compr	theorem	8160e423e25c2b0b	{V : PM.Ty → Type} (P : PM.PredReading) (r : Bool) (z : V PM.Ty.ind) (h : ∀ (φ : V PM.Ty.ind → V PM.Ty.ind → PM.QF V), PM.QThm { compr := true, red := r, style := PM.Style.of P PM.RealReading.ownOrder } (PM.QF.ex fun f => PM.QF.all fun x => PM.QF.all fun y => (φ x y).iff (PM.QF.app2 f x y))) (ψ : V PM.Ty.ind → PM.QF V) : PM.QThm { compr := true, red := r, style := PM.Style.of P PM.RealReading.ownOrder } (PM.QF.ex fun g => PM.QF.fiff ψ fun x => PM.QF.app1 g x)
@@ -5585,6 +5675,7 @@ PM.red2Idle_ownOrder	theorem	53fe6a28016ba443	(P : PM.PredReading) (r : Bool) {V
 PM.red2Idle_reducibility	theorem	305a8878b8143456	{V : PM.Ty → Type} {S : PM.Sys V} [PM.Reducibility S] (g : V (PM.Ty.ind.fn1 1)) : PM.QThm S (PM.red2Idle g)
 PM.red2_of_comb_dec	theorem	f3bea750f6f7b84e	{V : PM.Ty → Type} {Ax : PM.QF V → Prop} (P : PM.PredReading) (R : PM.RealReading) (h : ∀ (p : PM.QF V), PM.CombAx2 p → Ax p) {a b : PM.Ty} [DecidableEq (V a)] [DecidableEq (V b)] (χ : V a → V b → PM.QF V) : PM.QThmWith (PM.Sys.predicative (PM.Style.of P R)) Ax (PM.QF.ex fun f => PM.QF.all fun x => PM.QF.all fun y => (χ x y).iff (PM.QF.app2 f x y))
 PM.red2_of_generated	theorem	20246596e265f9d1	{V : PM.Ty → Type} {Ax : PM.QF V → Prop} (P : PM.PredReading) (R : PM.RealReading) (h : ∀ (p : PM.QF V), PM.CombAx2 p → Ax p) {a b : PM.Ty} {χ : V a → V b → PM.QF V} (hχ : PM.Generated (fun ψ => (PM.Style.of P R).adm2 0 fun x y => ψ (x, y)) fun i => χ i.fst i.snd) : PM.QThmWith (PM.Sys.predicative (PM.Style.of P R)) Ax (PM.QF.ex fun f => PM.QF.all fun x => PM.QF.all fun y => (χ x y).iff (PM.QF.app2 f x y))
+PM.red2_of_relations	theorem	923ed7e440ca9588	{I : Type} {V : PM.CTy I → Type} {S : PM.CSys V} {a b : PM.CTy I} (i : I) (hc : S.compr = true) (hmem : ∀ (R : V (PM.CTy.rel i a b)), S.adm2 0 fun x y => PM.CQF.mem2 x R y) (φ : V a → V b → PM.CQF V) (hrel : S.cls2 i φ) : PM.CThm S (PM.CQF.rep2 0 φ)
 PM.red_iff_nth	theorem	fece67d928668868	{V : PM.Ty → Type} (st : (V : PM.Ty → Type) → PM.Style V) (n : PM.Ty → Nat) (n₂ : PM.Ty → PM.Ty → Nat) (p : PM.QF (PM.Relabelled (fun b => PM.swap0 (n b)) (fun a b => PM.swap0 (n₂ a b)) V)) : PM.QThm (PM.Sys.reducibility (st (PM.Relabelled (fun b => PM.swap0 (n b)) (fun a b => PM.swap0 (n₂ a b)) V))) p ↔ PM.QThmWith (PM.Sys.base (st V)) (PM.NthAx n n₂) (PM.QF.relabel (fun b => PM.swap0 (n b)) (fun a b => PM.swap0 (n₂ a b)) p)
 PM.relCIEquiv_equiv	theorem	2ac08d42572874a9	{V : PM.Ty → Type} {S : PM.Sys V} {a b : PM.Ty} : PM.Sym.Equiv S PM.QF.relCIEquiv
 PM.relCIExt_descFun	theorem	8fc81cb379a30980	{V : PM.Ty → Type} {S : PM.Sys V} {a b : PM.Ty} (y : V b) (G : (V a → PM.QF V) → PM.QF V) : PM.RelCIExt S fun T => PM.QF.descCls (PM.QF.clsDescFun T y) G
@@ -5836,12 +5927,16 @@ PM.taggedRel	definition	071b634e08d33b1d	: PM.Arg.Sym PM.tagModel.den ((PM.Arg.i
 PM.taggedToRel	definition	c49b36c0a4620fb4	: PM.Arg.Sym PM.tagModel.den ((PM.Arg.ind PM.Ty.ind).cls.rel ((PM.Arg.ind PM.Ty.ind).cls.rel (PM.Arg.ind PM.Ty.ind).cls))
 PM.thinned	definition	124c9484c9943c25	(σ : PM.Ty) (Q : (τ : PM.Ty) → PM.twoModel.den τ → Prop) : PM.Ty → Type
 PM.thm2_02	theorem	322d0bbc27a96413	: PM.Thm ((PM.F.var "q").imp ((PM.F.var "p").imp (PM.F.var "q")))
+PM.tr_hasClass	theorem	3dc483282aca6048	{I : Type} {V : PM.Ty → Type} {o : I → Nat} {i : I} (hi : o i = 0) {a : PM.CTy I} (φ : PM.CTy.fam o V a → PM.CQF (PM.CTy.fam o V)) : PM.CQF.tr o (PM.CQF.hasClass i φ) = PM.QF.ex fun f => PM.QF.fiff (fun x => PM.CQF.tr o (φ x)) fun x => PM.QF.app1 f x
+PM.tr_ofQF	theorem	4c75d4525b58b400	{I : Type} {V : PM.Ty → Type} (o : I → Nat) {S : PM.Sys V} (p : PM.QF V) : PM.QThm S (p.iff (PM.CQF.tr o (PM.CQF.ofQF o p)))
 PM.trap_empty	theorem	2580f8525fddc36c	{S : PM.Sys PM.Vbad} [PM.Reducibility S] (p : PM.QF PM.Vbad) : PM.QThm S p
 PM.trap_unit	theorem	d4083cb6e7c3871b	{S : PM.Sys PM.U} [PM.Reducibility S] (p : PM.QF PM.U) : PM.QThm S p
 PM.trap_unit_compr	theorem	c5ae72c613220e08	{S : PM.Sys PM.U} [PM.Comprehension S] (hq : S.style.adm1 0 fun x => PM.QF.atom "q" [x]) (hnq : S.style.adm1 0 fun x => (PM.QF.atom "q" [x]).neg) (p : PM.QF PM.U) : PM.QThm S p
 PM.trap_unit_compr_of	theorem	9db97aff978c404d	(P : PM.PredReading) (R : PM.RealReading) (p : PM.QF PM.U) : PM.QThm (PM.Sys.predicative (PM.Style.of P R)) p
 PM.twoModel	definition	1e87ee1e79e02b04	: PM.QModel
 PM.unlabel_relabel_iff	theorem	13cd4057e17fee80	{V : PM.Ty → Type} {ρ : PM.Ty → Nat → Nat} {ρ₂ : PM.Ty → PM.Ty → Nat → Nat} {S : PM.Sys (PM.Relabelled ρ ρ₂ V)} {Ax : PM.QF (PM.Relabelled ρ ρ₂ V) → Prop} (h1 : ∀ (b : PM.Ty) (k : Nat), ρ b (ρ b k) = k) (h2 : ∀ (a b : PM.Ty) (k : Nat), ρ₂ a b (ρ₂ a b k) = k) (p : PM.QF (PM.Relabelled ρ ρ₂ V)) : PM.QThmWith S Ax ((PM.QF.unlabel ⋯ (PM.QF.relabel ρ ρ₂ p)).iff p)
+PM.upVar	definition	de6a58a7473a2e16	{I : Type} {V : PM.Ty → Type} (o : I → Nat) {τ : PM.Ty} (x : V τ) : PM.CTy.fam o V τ.toC
+PM.up_down	theorem	6597953b4b419c0a	{I : Type} {V : PM.Ty → Type} (o : I → Nat) {τ : PM.Ty} (x : PM.CTy.fam o V τ.toC) : PM.upVar o (PM.downVar o x) = x
 PM.upd_other	theorem	2b05205947c67359	{v : String → Bool} {x s : String} (b : Bool) (hne : ¬s = x) : (if (s == x) = true then b else v s) = v s
 PM.upd_self	theorem	80c5c30af6ec016b	{v : String → Bool} {x s : String} {b : Bool} (hvx : v x = b) : (if (s == x) = true then b else v s) = v s
 PM.writtenRel	definition	c40ecd2090e0cb67	: PM.Arg.Sym PM.tagModel.den (((PM.Arg.ind PM.Ty.ind).rel (PM.Arg.ind PM.Ty.ind)).rel ((PM.Arg.ind PM.Ty.ind).rel (PM.Arg.ind PM.Ty.ind)))
@@ -5858,6 +5953,14 @@ _private.PM.Pred.Curry.0.PM.max_eq_left_iff	theorem	20092f426b2aada1	PM.max_eq_l
 _private.PM.Pred.Curry.0.PM.succ_max_le	theorem	befeff68c2c1b412	PM.succ_max_le✝ {x y c : Nat} (h1 : x + 1 ≤ c) (h2 : y + 1 ≤ c) : max x y + 1 ≤ c
 _private.PM.Quant.0.PM.eval_ex_of	theorem	26bca83b04dd0d76	PM.eval_ex_of✝ (M : PM.QModel) (τ : PM.Ty) (g : M.den τ → Bool) (d : M.den τ) (h : g d = true) : (!M.A τ fun x => !g x) = true
 _private.PM.Quant.0.PM.iff_refl_bool	theorem	6e0b3f4705213f5b	PM.iff_refl_bool✝ (b : Bool) : (!(!(!b || b) || !(!b || b))) = true
+_private.PM.Reducibility.ExistenceOfClasses.0.PM.app1_cast	theorem	5064e55106305a2f	PM.app1_cast✝ {V : PM.Ty → Type} {a a' : PM.Ty} {k : Nat} (h : a = a') (h' : a.fn1 k = a'.fn1 k) (f : V (a.fn1 k)) (x : V a) : PM.QF.app1 (PM.castVar h' f) (PM.castVar h x) = PM.QF.app1 f x
+_private.PM.Reducibility.ExistenceOfClasses.0.PM.app2_cast	theorem	d5ee6e93f8ce6147	PM.app2_cast✝ {V : PM.Ty → Type} {a a' b b' : PM.Ty} {k : Nat} (h : a = a') (h2 : b = b') (h' : a.fn2 b k = a'.fn2 b' k) (f : V (a.fn2 b k)) (x : V a) (y : V b) : PM.QF.app2 (PM.castVar h' f) (PM.castVar h x) (PM.castVar h2 y) = PM.QF.app2 f x y
+_private.PM.Reducibility.ExistenceOfClasses.0.PM.castVar_castVar	theorem	aa89a8e0dc21d59c	PM.castVar_castVar✝ {V : PM.Ty → Type} {a b : PM.Ty} (h : a = b) (h' : b = a) (x : V a) : PM.castVar h' (PM.castVar h x) = x
+_private.PM.Reducibility.ExistenceOfClasses.0.PM.eval_ex	theorem	8a5e55628f29b2cb	PM.eval_ex✝ {I : Type} {f c : Bool} {τ : PM.CTy I} {φ : PM.CTy.den f c τ → PM.CQF (PM.CTy.den f c)} (d : PM.CTy.den f c τ) (h : PM.CQF.eval f c (φ d) = true) : PM.CQF.eval f c (PM.CQF.ex φ) = true
+_private.PM.Reducibility.ExistenceOfClasses.0.PM.eval_iff	theorem	295a435c67dc813a	PM.eval_iff✝ {I : Type} {f c : Bool} {p q : PM.CQF (PM.CTy.den f c)} : PM.CQF.eval f c (p.iff q) = true ↔ PM.CQF.eval f c p = PM.CQF.eval f c q
+_private.PM.Reducibility.ExistenceOfClasses.0.PM.eval_imp	theorem	e4eae8517821b7da	PM.eval_imp✝ {I : Type} {f c : Bool} {p q : PM.CQF (PM.CTy.den f c)} (h : PM.CQF.eval f c p = true → PM.CQF.eval f c q = true) : PM.CQF.eval f c (p.imp q) = true
+_private.PM.Reducibility.ExistenceOfClasses.0.PM.rep1_ofQF	theorem	6aaa5237a56c2fba	PM.rep1_ofQF✝ {I : Type} {V : PM.Ty → Type} (o : I → Nat) {S : PM.CSys (PM.CTy.fam o V)} {a : PM.Ty} {k : Nat} (φ : V a → PM.QF V) (h : PM.CThm S (PM.CQF.rep1 k fun x => PM.CQF.ofQF o (φ (PM.downVar o x)))) : PM.CThm S (PM.CQF.ofQF o (PM.QF.ex fun f => PM.QF.fiff φ fun x => PM.QF.app1 f x))
+_private.PM.Reducibility.ExistenceOfClasses.0.PM.rep2_ofQF	theorem	c1babb4561bfb5b8	PM.rep2_ofQF✝ {I : Type} {V : PM.Ty → Type} (o : I → Nat) {S : PM.CSys (PM.CTy.fam o V)} {a b : PM.Ty} {k : Nat} (φ : V a → V b → PM.QF V) (h : PM.CThm S (PM.CQF.rep2 k fun x y => PM.CQF.ofQF o (φ (PM.downVar o x) (PM.downVar o y)))) : PM.CThm S (PM.CQF.ofQF o (PM.QF.ex fun f => PM.QF.all fun x => PM.QF.all fun y => (φ x y).iff (PM.QF.app2 f x y)))
 _private.PM.StylesEquiv.0.PM.le_succ_excess	theorem	690040746098e3ee	PM.le_succ_excess✝ (n k : Nat) : n + 0 ≤ n + (k + 1)
 _private.PM.StylesEquiv.0.PM.lt_succ_excess	theorem	04a14c0def3ab94e	PM.lt_succ_excess✝ (n k : Nat) : n + 0 < n + (k + 1)
 _private.PM.Trap.0.PM.glue	definition	e8a66876cef22a8e	PM.glue✝ : PM.F
