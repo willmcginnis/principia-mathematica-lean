@@ -12,14 +12,15 @@ import PM.WithoutRed.AppendixB.AllOrders
   type we choose, there may be a correlator of higher type by which α and β can be correlated. Thus we can never prove ∼(α sm β), except in
   such special cases as when either α or β is finite."
 
-  - For the classes of one order that is so of the larger system as well. That there is no correlator of higher order, between the classes of
-    individuals of the order m + 1 and the individuals, is not a theorem of it (`sysAll_not_noCorr`), nor of the smaller system with
+  - For the classes of one order that is so of the larger system as well. That there is no correlator of higher order, between the classes
+    of individuals of the order m + 1 and the individuals, is not a theorem of it (`sysAll_not_noCorr`), nor of the smaller system with
     induction added (`withInd_not_noCorr`). In the structures of PM/WithoutRed/AppendixB/Support.lean the classes of low order are those
     that are finite or have a finite complement, and a number can stand for each of them.
-  - For the classes of every order at once the larger system has the proof (`cantor`). For A! and f! there is a ξ of the second order, a part
-    of α, in whose definition φ ranges over the classes of every order, ξ among them. If f! correlates ξ with a member x of α, then it
-    correlates with x some class, of whatever order, that has not the members of ξ. So no f! is one-one for the classes of every order; and
-    likewise no f of any higher order. The clauses with "every order" are equations here (`every`, PM/WithoutRed/AppendixB/AllOrders.lean).
+  - For the classes of every order at once the larger system has the proof (`cantor`). For A! and f! there is a ξ of the second order, a
+    part of α, in whose definition φ ranges over the classes of every order, ξ among them. If f! correlates ξ with a member x of α, then
+    it correlates with x some class, of whatever order, that has not the members of ξ. So no f! is one-one for the classes of every order;
+    and likewise no f of any higher order. The clauses with "every order" are equations here (`every`,
+    PM/WithoutRed/AppendixB/AllOrders.lean).
 -/
 namespace PM
 namespace AppendixB
@@ -58,7 +59,8 @@ theorem cantor_of (hA : ∀ {p}, sysAll p → A p) (k : Nat) : BThm True A (Cant
       ⟨Nat.zero_le _, Nat.le_refl _, Nat.le_refl _, trivial⟩
     have hv2 : Env.le (V := V) (k + 2) (Γ := [.fn1 .ind, .ind, .fn2 (.fn1 .ind) .ind]) (⟨k + 1, ξ⟩, ⟨(), x⟩, ⟨k, f⟩, ()) :=
       ⟨Nat.le_refl _, Nat.zero_le _, Nat.le_succ _, trivial⟩
-    have e := allT (φ := fun z => iff (.app1 (.var (k + 1) ξ) z) (every k xi (z, .var k K, .var k f, ()))) (hyp (E := True) (A := A)) (.var () x)
+    have e := allT (φ := fun z => iff (.app1 (.var (k + 1) ξ) z) (every k xi (z, .var k K, .var k f, ()))) (hyp (E := True) (A := A))
+        (.var () x)
     andI
       (impI (andL ((sysAll_every wr_xi hv (fun h => .inl (.inl (hA h)))).mp (iffL (wk e) hyp) (k + 1) ξ)))
       (impI (negI (
@@ -79,7 +81,8 @@ theorem cantor (k : Nat) : Provable sysAll fun _ => Cantor k := fun _ _ => canto
 abbrev corr (m n : Nat) : BF V := ex (a := .fn2 (.fn1 .ind) .ind) n fun f =>
   and (.all (a := .fn1 .ind) m fun φ => exInd fun x => .app2 (.var n f) (.var m φ) x)
     (.all (a := .fn1 .ind) m fun φ => .all (a := .fn1 .ind) m fun ψ => allI fun x =>
-      imp (and (.app2 (.var n f) (.var m φ) x) (.app2 (.var n f) (.var m ψ) x)) (allI fun y => iff (.app1 (.var m φ) y) (.app1 (.var m ψ) y)))
+      imp (and (.app2 (.var n f) (.var m φ) x) (.app2 (.var n f) (.var m ψ) x))
+          (allI fun y => iff (.app1 (.var m φ) y) (.app1 (.var m ψ) y)))
 open WithoutRed
 /-- The half of n, and whether n is odd. -/
 def half : Nat → Nat × Bool
@@ -148,7 +151,8 @@ theorem su_dec {φ : D natI (.fn1 .ind)} : Su _ φ → ¬ ¬ ∃ x, EqD φ (dec 
         | inr l => exact ⟨fun _ n => n (congrArg (!·) (z2 l)), fun _ => (z3 l).mpr (hb.mpr rfl)⟩⟩
   (fun k : ¬ (fun1 φ m).val () => go false ⟨fun h => (k h).elim, fun h => nomatch h⟩) fun h => go true ⟨fun _ => rfl, fun _ => h⟩
 /-- "x stands for α." -/
-def corF : D natI (.fn2 (.fn1 .ind) .ind) := ⟨fun α x => (dom natI (.fn1 .ind)).eq α (dec x), fun _ _ _ _ _ (h : EqD _ _ _) (h' : EqD _ _ _) _ ht =>
+def corF : D natI (.fn2 (.fn1 .ind) .ind) :=
+    ⟨fun α x => (dom natI (.fn1 .ind)).eq α (dec x), fun _ _ _ _ _ (h : EqD _ _ _) (h' : EqD _ _ _) _ ht =>
   have k {x y : Nat} (h : EqD (J := natI) (a := .ind) x y ()) : EqD (dec x) (dec y) () :=
     ((dom natI (.fn1 .ind)).eq (dec x) (dec y)).reg fun _ _ l => h fun e => l () trivial (e ▸ EqD.refl (dec x) ())
   ⟨fun l => ((h.mono ht).symm.trans l).trans (k h'), fun l => ((h.mono ht).trans l).trans (k h').symm⟩⟩

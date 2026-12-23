@@ -11,17 +11,18 @@ import PM.WithoutRed.AppendixB.Structure
   interchange of numbers leaves the whole structure as it is (`equi`). "Equal to d" has it if d has. So comprehension and ✱13·101 at every
   type are true there, for every N, while the even numbers have not the members of any class of low order. Hence for the larger system
   - it is consistent, and the orders do not run together: it is not a theorem that every class of the order n has the members of some class
-    of the order m, for any m < n (`sysAll_not_red`); for m = 1 that is ✱12·1. Nor is the implication (A) a theorem, for α of any order
-    below that of β (`sysAll_not_infA`). So ✱13·101 at every type is less than ✱12·1 and less than (A);
+    of the order m, for any m < n (`sysAll_not_red`); for m = 1 that is ✱12·1. Nor is `(α) . fα . ⊃ . fβ` a theorem, for every f of the
+    first order and α of any order below that of β (`sysAll_not_infA`). So ✱13·101 at every type is less than ✱12·1 and less than `infA`;
   - induction needs classes of the order of R at least: for R of higher order than the classes of R∗ it is not a theorem (`sysAll_not_ind`).
   All this holds with apparent variables of any orders allowed in comprehension (`Sys s` for every s), and the first two with `ExtAt 1` too,
   for m = 1 (`wideAll_not_red`, `wideAll_not_infA`).
 
-  In the second structure (`tF N`) a function of low order has bounded support as far as arguments of low order are concerned, and may do
-  anything at the others (`Rl`). There what `wideInd` has is true, and induction for all orders is true as well, for relations R that are
-  not of higher order than the classes of R∗ (`ind_true`): "reached from x" has bounded support if R has. But "of low order", as a function
-  of classes, is identical by ✱13·01 with the function that holds of every class, and does not hold of the even numbers. So
-  - ✱13·101 for functions of classes, (A) and ✱12·1 do not follow in the smaller system from induction for all orders (`not_p13_101`,
+  In the second structure (`tF N`) a function of low order has bounded support as far as arguments of low order are concerned, and at the
+  others nothing is asked of it but that it respects equality (`Rl`). There what `wideInd` has is true, and induction for all orders is
+  true as well, for relations R that are not of higher order than the classes of R∗ (`ind_true`): "reached from x" has bounded support if
+  R has. But "of low order", as a function of classes, is identical by ✱13·01 with the function that holds of every class, and does not
+  hold of the even numbers. So
+  - ✱13·101 for functions of classes, `infA` and ✱12·1 do not follow in the smaller system from induction for all orders (`not_p13_101`,
     `not_infA`, `not_red`). None of them is the exact price of induction;
   - nor does ✱89·104 of Appendix B follow, as a proposition about every class of classes κ of the first order (`not_89_104`).
 -/
@@ -183,7 +184,7 @@ theorem infA_false {m n : Nat} (hm : m + 1 ≤ N) (hn : N ≤ n) : ¬ (eval (F :
 section
 variable {m n : Nat}
 /-- `(α) . fα . ⊃ . fβ` is not a theorem of the larger system for β of higher order than α, whatever apparent variables are allowed in
-    comprehension; for α of the first order it is the implication (A). -/
+    comprehension. For α of the first order and β of the second it is what the implication (A) says, for every g! of the first order. -/
 theorem sysAll_not_infA (s : Nat) (h : m < n) : ¬ Provable (Sys s fun _ => True) fun _ => infA m n :=
   not_provable (F := sF (m + 1)) (sF_closed 1) sys_support (infA_false (Nat.le_refl _) h)
 /-- So it is not a theorem of it that every class of the order n + 1 has the members of some class of the order m + 1, m < n. For m = 0 that
@@ -417,7 +418,7 @@ theorem not_p13_101 {r : Nat} (h : r < n) : ¬ Provable withInd fun _ => p13_101
     FV.imp_elim (FV.imp_elim (H () ⟨allF, fun _ => rl_all⟩ ⟨suF, fun _ => rl_su⟩ (hiV h evens)) (unitConds.refl ())
       fun F => FV.imp_intro fun t ht => (Rl.app1 (F.2 (Nat.le_refl _)) rl_all_su t ht).mp) (unitConds.refl ())
         (fun n => n trivial) not_su_evens
-/-- Nor does `(α) . fα . ⊃ . fβ` for β of higher order than α, which for α of the first order is the implication (A). -/
+/-- Nor does `(α) . fα . ⊃ . fβ`, for every f of the first order, and β of higher order than α. -/
 theorem not_infA (h : m < n) : ¬ Provable withInd fun _ => infA m n :=
   not_provable (F := tF (m + 1)) tF_closed withInd_true fun H =>
     FV.imp_elim (H () ⟨suF, fun _ => rl_su⟩ (hiV h evens)) (unitConds.refl ()) (fun α n => n (su_of_rl (α.2 (Nat.le_refl _)))) not_su_evens

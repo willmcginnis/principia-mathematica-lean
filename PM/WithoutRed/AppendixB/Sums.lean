@@ -9,19 +9,20 @@ import PM.WithoutRed.AppendixB.AllOrders
   A sum of the members of λ is a class σ that contains every member of λ and is part of every class that contains them all. Two questions
   have to be kept apart.
 
-  1. Members of one order. For members and classes of the order i + 1 (`Sum l k i`) every system here has a sum of the next order
-     (`sum_low`). An order k + 1 below that is not enough in the smaller system (`not_sum`), nor when induction for all orders is added
-     (`withInd_not_sum`), for λ of the first order. Such sums would give induction (`ind_of_sum`), and induction does not give them.
-  2. Members of every order. Let β contain the members of λ of the order i + 1, and let α̂(α ∈ λ . ⊃ . α ⊂ β) be the class of all classes
-     (`SumAll l k i`); in the larger system that says that β contains every member of λ, of whatever order. Then
-     - the larger system has a sum σ for λ of any order, and σ is of the next order above that of λ, whatever the order of the members
+  1. Members of one order, i + 1, and σ of the order k + 1 (`SumOne l k i`). If that is a higher order than theirs, and no lower than that
+     of λ, every system here has such a σ (`sum_low`). If it is a lower order than theirs, the smaller system has none, for λ of the first
+     order (`not_sum`), not even when induction for all orders is added (`withInd_not_sum`). Such sums would give induction
+     (`ind_of_sum`), and induction does not give them.
+  2. Members of every order (`SumAll l k i`). Here σ has to contain the members of the order i + 1, and to be part of every β of that order
+     which contains them and for which α̂(α ∈ λ . ⊃ . α ⊂ β) is the class of all classes. In the larger system that is to say that β
+     contains every member of λ, of whatever order. Then
+     - the larger system has a σ for λ of any order, and σ is of the next order above that of λ, whatever the order of the members
        (`sum_exists`, `sum_ub`, `sum_least`; `sysAll_sumAll`). For λ of the first order it is of the second;
-     - the smaller system has none, for λ of the first order, of any order k + 1 < i + 1, not even with induction added
+     - the smaller system has none of lower order than the members, for λ of the first order, not even with induction added
        (`withInd_not_sumAll`);
-     - no one order is enough for all λ in the larger system either: σ of the order k + 1 is not to be had for λ of higher order than that
-       (`sysAll_not_sumAll`).
-  So in the larger system the classes of the second order are closed under the sums of the classes λ of the first order, and there is no order
-  of classes that is closed under the sums of the λ of every order.
+     - no one order is enough for all λ in the larger system either: a σ of lower order than λ is not to be had (`sysAll_not_sumAll`).
+  So in the larger system the classes of the second order are closed under the sums of the classes λ of the first order, and there is no
+  order of classes that is closed under the sums of the λ of every order.
 -/
 namespace PM
 namespace AppendixB
@@ -39,11 +40,13 @@ section
 variable (hA : ∀ {p}, sysAll p → A p) {l : Nat} (lam : V (.fn1 (.fn1 .ind)) l)
 include hA
 /-- s‘λ is a class of the order l + 2, if λ is of the order l + 1. -/
-theorem sum_exists : BThm True A (ex (a := .fn1 .ind) (l + 1) fun σ => allI fun z => iff (.app1 (.var (l + 1) σ) z) (inSum l (.var l lam) z)) :=
+theorem sum_exists : BThm True A
+    (ex (a := .fn1 .ind) (l + 1) fun σ => allI fun z => iff (.app1 (.var (l + 1) σ) z) (inSum l (.var l lam) z)) :=
   exS (fun h => .ax (hA (.compr h))) (k := l + 1) (φ := fun v : TEnv V [.ind, .fn1 (.fn1 .ind)] => inSum l v.2.1 v.1) (⟨l, lam⟩, ())
     (ψ := fun w : TEnv V [.fn1 .ind, .fn1 (.fn1 .ind)] => allI fun z => iff (.app1 w.1 z) (inSum l w.2.1 z)) (.var l lam, ()) wr_inSum
     ⟨Nat.le_succ (l + 1), trivial⟩ (M := l + 2) (.all (a := .ind) () (Nat.succ_pos _) ((Wr.app1 .v1 .v0).iff
-      ((wr_inSum (V := V)).ren (Δ := [.ind, .fn1 .ind, .fn1 (.fn1 .ind)]) (ρ := fun v => (v.1, v.2.2.1, ())) (.cons .z (.cons (.s (.s .z)) .nil)))))
+      ((wr_inSum (V := V)).ren (Δ := [.ind, .fn1 .ind, .fn1 (.fn1 .ind)]) (ρ := fun v => (v.1, v.2.2.1, ()))
+          (.cons .z (.cons (.s (.s .z)) .nil)))))
     (genT fun z => .conv1 (φ := fun v : TEnv V [.ind, .fn1 (.fn1 .ind)] => inSum l v.2.1 v.1) wr_inSum (.var l lam, ()) z)
 /-- It contains every member of λ, of whatever order, -/
 theorem sum_ub (n : Nat) (α : V (.fn1 .ind) n) :
@@ -67,13 +70,14 @@ abbrev inside (v : TEnv V [.fn1 .ind, .fn1 .ind, .fn1 (.fn1 .ind)]) : BF V :=
 theorem wr_inside {M : Nat} (h : 0 < M) : Wr (V := V) M inside :=
   (Wr.app1 .v2 .v0).imp (.all (a := .ind) () h ((Wr.app1 .v1 .v0).imp (.app1 .v2 .v0)))
 /-- "β contains every member of λ of the order i + 1." -/
-abbrev Ub (i : Nat) (lam : Tm V (.fn1 (.fn1 .ind))) (β : Tm V (.fn1 .ind)) : BF V := .all (a := .fn1 .ind) i fun α => inside (.var i α, β, lam, ())
+abbrev Ub (i : Nat) (lam : Tm V (.fn1 (.fn1 .ind))) (β : Tm V (.fn1 .ind)) : BF V :=
+  .all (a := .fn1 .ind) i fun α => inside (.var i α, β, lam, ())
 /-- "Every λ of the order l + 1 has a σ of the order k + 1 that contains its members of the order i + 1, and is part of every β of the order
     i + 1 that contains these." -/
-abbrev Sum (l k i : Nat) : BF V := .all (a := .fn1 (.fn1 .ind)) l fun lam => ex (a := .fn1 .ind) k fun σ =>
+abbrev SumOne (l k i : Nat) : BF V := .all (a := .fn1 (.fn1 .ind)) l fun lam => ex (a := .fn1 .ind) k fun σ =>
   and (Ub i (.var l lam) (.var k σ)) (.all (a := .fn1 .ind) i fun β => imp (Ub i (.var l lam) (.var i β)) (Sub (.var k σ) (.var i β)))
-/-- The same, with σ part of every such β for which α̂(α ∈ λ . ⊃ . α ⊂ β) is the class of all classes, by functions of an order in "=" that
-    λ and β have or are below. In the larger system that is to say: every β that contains all members of λ, of whatever order. -/
+/-- The same, with σ part of every such β for which α̂(α ∈ λ . ⊃ . α ⊂ β) is the class of all classes. The functions in "=" are of the order
+    l + i + 1, which is no lower than that of λ or of β. In the larger system β then contains all members of λ, of whatever order. -/
 abbrev SumAll (l k i : Nat) : BF V := .all (a := .fn1 (.fn1 .ind)) l fun lam => ex (a := .fn1 .ind) k fun σ =>
   and (Ub i (.var l lam) (.var k σ)) (.all (a := .fn1 .ind) i fun β => imp
     (and (Ub i (.var l lam) (.var i β)) (every (l + i) inside (.var i β, .var l lam, ()))) (Sub (.var k σ) (.var i β)))
@@ -82,24 +86,27 @@ theorem wr_ub {M i : Nat} (h : i + 1 < M) {Γ : List STy} (l : Plc Γ (.fn1 (.fn
   .all (a := .fn1 .ind) i h ((Wr.app1 (.plc (.s l)) .v0).imp (.all (a := .ind) () (Nat.lt_of_le_of_lt (Nat.zero_le _) h)
     ((Wr.app1 .v1 .v0).imp (.app1 (.plc (.s (.s β))) .v0))))
 /-- The second asks less than the first. -/
-theorem sumAll_of_sum {l k i : Nat} (h : BThm E A (Sum l k i)) : BThm E A (SumAll l k i) := .gen fun lam => exE (allE h lam) fun σ =>
+theorem sumAll_of_sum {l k i : Nat} (h : BThm E A (SumOne l k i)) : BThm E A (SumAll l k i) := .gen fun lam => exE (allE h lam) fun σ =>
   exI σ (andI (andL hyp) (.gen fun β => impI (.mp (andL hyp) (wk (allE (φ := fun β => imp (Ub i (.var l lam) (.var i β))
     (Sub (.var k σ) (.var i β))) (andR hyp) β)))))
 /-- For λ and members of lower order than σ the first is a theorem of every system, by σ = ẑ{(∃α) . α ∈ λ . z ∈ α}. With `Compr 1` the
     members may be of the order of σ. -/
-theorem sum_low {s l k i : Nat} (hC : ∀ {p}, Compr s p → BThm E A p) (hl : l ≤ k) (h : i < k + s) : BThm E A (Sum l k i) := .gen fun lam =>
+theorem sum_low {s l k i : Nat} (hC : ∀ {p}, Compr s p → BThm E A p) (hl : l ≤ k) (h : i < k + s) : BThm E A (SumOne l k i) :=
+  .gen fun lam =>
   have hφ : Wr (V := V) (k + 1 + s) fun v : TEnv V [.ind, .fn1 (.fn1 .ind)] =>
       ex (a := .fn1 .ind) i fun α => and (.app1 v.2.1 (.var i α)) (.app1 (.var i α) v.1) :=
     .ex (a := .fn1 .ind) i (Nat.succ_add k s ▸ Nat.succ_lt_succ h) ((Wr.app1 .v2 .v0).and (.app1 .v0 .v1))
   have e (z : Tm V .ind) {A : BF V → Prop} := BThm.conv1 (E := E) (A := A) hφ (.var l lam, ()) z
-  exS hC (φ := fun v : TEnv V [.ind, .fn1 (.fn1 .ind)] => ex (a := .fn1 .ind) i fun α => and (.app1 v.2.1 (.var i α)) (.app1 (.var i α) v.1))
+  exS hC (φ := fun v : TEnv V [.ind, .fn1 (.fn1 .ind)] => ex (a := .fn1 .ind) i fun α => and (.app1 v.2.1 (.var i α))
+      (.app1 (.var i α) v.1))
     (⟨l, lam⟩, ()) (ψ := fun w : TEnv V [.fn1 .ind, .fn1 (.fn1 .ind)] => and (Ub i w.2.1 w.1)
       (.all (a := .fn1 .ind) i fun β => imp (Ub i w.2.1 (.var i β)) (Sub w.1 (.var i β)))) (.var l lam, ()) hφ
     ⟨Nat.succ_le_succ hl, trivial⟩ (M := i + 2) ((wr_ub (Nat.lt_succ_self _) (.s .z) .z).and (.all (a := .fn1 .ind) i (Nat.lt_succ_self _)
       ((wr_ub (Nat.lt_succ_self _) (.s (.s .z)) .z).imp (.all (a := .ind) () (Nat.succ_pos _) ((Wr.app1 .v2 .v0).imp (.app1 .v1 .v0))))))
     (andI (.gen fun α => impI (genT fun z => impI (iffR (e z) (exI α (andI (wk hyp) hyp)))))
       (.gen fun β => impI (genT fun z => impI (exE (iffL (e z) hyp) fun α => .mp (andR hyp) (allT (φ := fun z =>
-        imp (.app1 (.var i α) z) (.app1 (.var i β) z)) (.mp (andL hyp) (wk (wk (allE (φ := fun α => inside (.var i α, .var i β, .var l lam, ()))
+        imp (.app1 (.var i α) z) (.app1 (.var i β) z))
+            (.mp (andL hyp) (wk (wk (allE (φ := fun α => inside (.var i α, .var i β, .var l lam, ()))
           hyp α)))) z)))))
 /-- For λ of the order l + 1 a σ of the next order is enough in the larger system for the members of every order. -/
 theorem sysAll_sumAll (l i : Nat) : Provable sysAll fun _ => SumAll l (l + 1) i := fun V _ => .gen fun lam =>
@@ -143,20 +150,23 @@ theorem wr_coKap {M : Nat} (h : 0 < M) : Wr (V := V) M coKap :=
     properties of the order i + 1 with classes of the order k + 1 for R∗. λ is α̂(-α is hereditary and contains x), and σ its sum. Then -σ
     is hereditary and contains x, so if xR∗y, y ∈ -σ; and if χ is hereditary and holds of x, then -χ ∈ λ, so χy. -/
 theorem ind_of_sum (hC : ∀ {p}, Compr 0 p → BThm E A p) (hI : ∀ {p}, LeibAt .ind 0 p → BThm E A p) {k i : Nat} (hi : 1 ≤ i)
-    (h : BThm E A (Sum 0 k i)) : BThm E A (p90_112 0 k i) :=
+    (h : BThm E A (SumOne 0 k i)) : BThm E A (p90_112 0 k i) :=
   .gen fun R => .gen fun x => .gen fun y => impI (.gen fun χ => impI (
     have hs := putS hC (k := 0) (φ := coKap) (⟨0, R⟩, ⟨(), x⟩, ()) (ψ := fun w : TEnv V [.fn1 (.fn1 .ind)] => ex (a := .fn1 .ind) k fun σ =>
         and (Ub i w.1 (.var k σ)) (.all (a := .fn1 .ind) i fun β => imp (Ub i w.1 (.var i β)) (Sub (.var k σ) (.var i β)))) ()
       (wr_coKap Nat.one_pos) ⟨Nat.le_refl 1, Nat.zero_le 1, trivial⟩ (M := k + i + 2)
       (have hi : i + 1 < k + i + 2 := Nat.succ_lt_succ (Nat.lt_succ_of_le (Nat.le_add_left i k))
-       .ex (a := .fn1 .ind) k (Nat.succ_lt_succ (Nat.lt_succ_of_le (Nat.le_add_right k i))) ((wr_ub hi (.s .z) .z).and (.all (a := .fn1 .ind) i hi
+       .ex (a := .fn1 .ind) k (Nat.succ_lt_succ (Nat.lt_succ_of_le (Nat.le_add_right k i)))
+           ((wr_ub hi (.s .z) .z).and (.all (a := .fn1 .ind) i hi
         ((wr_ub hi (.s (.s .z)) .z).imp (.all (a := .ind) () (Nat.succ_pos _) ((Wr.app1 .v2 .v0).imp (.app1 .v1 .v0))))))) h
-    have el (t : Tm V (.fn1 .ind)) {A : BF V → Prop} := BThm.conv1 (E := E) (A := A) (wr_coKap (V := V) Nat.one_pos) (.var 0 R, .var () x, ()) t
+    have el (t : Tm V (.fn1 .ind)) {A : BF V → Prop} := BThm.conv1 (E := E) (A := A) (wr_coKap (V := V) Nat.one_pos)
+        (.var 0 R, .var () x, ()) t
     exE (wk (wk hs)) fun σ => negneg (negI (
       -- if ∼χy, then y ∈ -χ, and -χ is a member of λ: y ∈ σ
       have hn : Wr (V := V) (i + 1 + 0) fun v : TEnv V [.ind, .fn1 .ind] => .neg (.app1 v.2.1 v.1) := (Wr.app1 .v1 .v0).neg
       have ea (t : Tm V .ind) {A : BF V → Prop} := BThm.conv1 (E := E) (A := A) hn (.var i χ, ()) t
-      have u := putS (fun h => wk (wk (wk (wk (hC h))))) (k := i) (φ := fun v : TEnv V [.ind, .fn1 .ind] => .neg (.app1 v.2.1 v.1)) (⟨i, χ⟩, ())
+      have u := putS (fun h => wk (wk (wk (wk (hC h))))) (k := i) (φ := fun v : TEnv V [.ind, .fn1 .ind] => .neg (.app1 v.2.1 v.1))
+          (⟨i, χ⟩, ())
         (ψ := fun w : TEnv V [.fn1 .ind, .fn1 (.fn1 .ind), .fn1 .ind] => inside (w.1, w.2.2.1, w.2.1, ()))
         (.abs1 fun o α => coKap (.var o α, .var 0 R, .var () x, ()), .var k σ, ()) hn ⟨Nat.le_refl _, trivial⟩ (M := 1)
         ((Wr.app1 .v1 .v0).imp (.all (a := .ind) () Nat.one_pos ((Wr.app1 .v1 .v0).imp (.app1 .v3 .v0)))) (andL (wk hyp))
@@ -164,7 +174,8 @@ theorem ind_of_sum (hC : ∀ {p}, Compr 0 p → BThm E A p) (hI : ∀ {p}, LeibA
         (.gen fun z => .gen fun w => impI (negI (absurd' (closedE (ψ := fun z => .app1 (.var i χ) z) (andL (wk (wk (wk (wk hyp)))))
           (negneg (negI (absurd' (iffR (ea (.var () z)) hyp) (andL (wk (wk hyp)))))) (andR (wk hyp))) (iffL (ea (.var () w)) hyp))))
         (negI (absurd' (andR (wk (wk (wk hyp)))) (iffL (ea (.var () x)) hyp))))
-      have hy := BThm.mp (iffR (ea (.var () y)) hyp) (allT (φ := fun z => imp (.app1 (.abs1 fun o z => .neg (.app1 (.var i χ) (.var o z))) z)
+      have hy := BThm.mp (iffR (ea (.var () y)) hyp)
+          (allT (φ := fun z => imp (.app1 (.abs1 fun o z => .neg (.app1 (.var i χ) (.var o z))) z)
         (.app1 (.var k σ) z)) (.mp hm u) (.var () y))
       -- -σ is hereditary and contains x, so y ∈ -σ
       have hq := here_put (fun h => wk (wk (wk (wk (hC h))))) (andR (wk (wk (wk hyp)))) (φ := fun v : TEnv V [.ind, .fn1 .ind] =>
@@ -194,8 +205,8 @@ theorem rl_isEvens : Rl (.fn1 (.fn1 .ind)) (eqTo evens) (eqTo evens) := ⟨0, fu
    fun h => (not_su_evens (su_eqv (EqD.symm h) (su_of_rl ((laws _).symm r)))).elim⟩⟩
 section
 variable {k i : Nat}
-/-- The members of a λ of the first order have no sum of an order k + 1 below theirs, i + 1, in what `wideInd` has together with induction for
-    all orders: let λ have the class of the even numbers for its one member. -/
+/-- The members of a λ of the first order have no sum of an order k + 1 below theirs, i + 1, in what `wideInd` has together with induction
+    for all orders: let λ have the class of the even numbers for its one member. -/
 theorem withInd_not_sumAll (h : k < i) : ¬ Provable withInd fun _ => SumAll 0 k i :=
   not_provable (F := tF (k + 1)) tF_closed withInd_true fun H =>
     let lam : Val (tF (k + 1)) (.fn1 (.fn1 .ind)) 0 := ⟨eqTo evens, fun _ => rl_isEvens⟩
@@ -210,9 +221,10 @@ theorem withInd_not_sumAll (h : k < i) : ¬ Provable withInd fun _ => SumAll 0 k
       not_su_evens (su_eqv (eqD1.mpr fun x _ _ => ⟨l ⟨x, fun _ => EqD.refl x ()⟩, u ⟨x, fun _ => EqD.refl x ()⟩⟩)
         (su_of_rl (σ.2 (Nat.le_refl _))))
 /-- So induction does not give the sums of the members of one order either, -/
-theorem withInd_not_sum (h : k < i) : ¬ Provable withInd fun _ => Sum 0 k i := fun H => withInd_not_sumAll h fun V hV => sumAll_of_sum (H V hV)
+theorem withInd_not_sum (h : k < i) : ¬ Provable withInd fun _ => SumOne 0 k i := fun H =>
+  withInd_not_sumAll h fun V hV => sumAll_of_sum (H V hV)
 /-- and the smaller system has none, nor has `wideInd`. -/
-theorem not_sum (h : k < i) : ¬ Provable wideInd fun _ => Sum 0 k i := fun H => withInd_not_sum h H.with
+theorem not_sum (h : k < i) : ¬ Provable wideInd fun _ => SumOne 0 k i := fun H => withInd_not_sum h H.with
 end
 /-- "Is the unit class of an even number", and the class of all numbers but q. -/
 def evU : D natI (.fn1 (.fn1 .ind)) :=

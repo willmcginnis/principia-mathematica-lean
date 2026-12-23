@@ -52,20 +52,22 @@ theorem Stroke.congr {G : Tm V (.fn1 .ind) → BF V} (h : Stroke G) : ∃ L : Li
       ⟨L ++ L', fun k =>
         have e := h fun x hx => k x (List.mem_append_left L' hx)
         have e' := h' fun x hx => k x (List.mem_append_right L hx)
-        iffI (orE hyp (orL (iffL (wk (wk e)) hyp)) (orR (iffL (wk (wk e')) hyp))) (orE hyp (orL (iffR (wk (wk e)) hyp)) (orR (iffR (wk (wk e')) hyp)))⟩
+        iffI (orE hyp (orL (iffL (wk (wk e)) hyp)) (orR (iffL (wk (wk e')) hyp)))
+          (orE hyp (orL (iffR (wk (wk e)) hyp)) (orR (iffR (wk (wk e')) hyp)))⟩
 /-- A function of the first order with the values of a formula in first-order variables. -/
 theorem cls1 (hC : ∀ {p}, Compr 0 p → BThm E A p) {Γ : List STy} {φ : TEnv V (.ind :: Γ) → BF V} (hφ : Wr 1 φ) (v : Env V Γ) (hv : v.le 1) :
     BThm E A (ex (a := .fn1 .ind) 0 fun σ => allI fun x => iff (.app1 (.var 0 σ) x) (φ (x, v.tm))) :=
   exS hC (k := 0) (φ := φ) v (ψ := fun w : TEnv V (.fn1 .ind :: Γ) => allI fun x => iff (.app1 w.1 x) (φ (x, w.2))) v.tm hφ hv (M := 1)
     (.all (a := .ind) () Nat.one_pos ((Wr.app1 .v1 .v0).iff (hφ.ren (Δ := .ind :: .fn1 .ind :: Γ) (ρ := fun v => (v.1, v.2.2))
       (.cons .z (((Good.self Γ).wk _).wk _))))) (genT fun x => .conv1 hφ v.tm x)
-/-- If α holds of a, some first-order θ holds of a and, among the individuals of L, of those alone of which α holds. This is put as a rule: r
-    follows if it does from such a θ. f is any function of the first order, for a beginning. -/
+/-- If α holds of a, some first-order θ holds of a and, among the individuals of L, of those alone of which α holds. This is put as a
+    rule: r follows if it does from such a θ. f is any function of the first order, for a beginning. -/
 theorem apart (hI : ∀ {p}, LeibAt .ind 0 p → BThm E A p) (hC : ∀ {p}, Compr 0 p → BThm E A p) (f : V (.fn1 .ind) 0) (α : Tm V (.fn1 .ind))
     {a : V .ind ()} (ha : BThm E A (.app1 α (.var () a))) {r : BF V} : ∀ L : List (V .ind ()),
     (∀ (θ : V (.fn1 .ind) 0) (B : BF V → Prop), (∀ {p}, A p → B p) → BThm E B (.app1 (.var 0 θ) (.var () a)) →
       (∀ x, x ∈ L → BThm E B (.or (.app1 α (.var () x)) (.neg (.app1 (.var 0 θ) (.var () x))))) → BThm E B r) → BThm E A r
-  | [], k => exE (cls1 hC (φ := fun v : TEnv V [.ind, .fn1 .ind] => imp (.app1 v.2.1 v.1) (.app1 v.2.1 v.1)) ((Wr.app1 .v1 .v0).imp (.app1 .v1 .v0))
+  | [], k => exE (cls1 hC (φ := fun v : TEnv V [.ind, .fn1 .ind] => imp (.app1 v.2.1 v.1) (.app1 v.2.1 v.1))
+      ((Wr.app1 .v1 .v0).imp (.app1 .v1 .v0))
       (⟨0, f⟩, ()) ⟨Nat.le_refl 1, trivial⟩) fun θ => k θ _ .inl (iffR (allT hyp (.var () a)) (rfl1 _)) fun _ h => nomatch h
   | b :: L, k => apart hI hC f α ha L fun θ B hB h1 h2 =>
       have hC' {p : BF V} (h : Compr 0 p) : BThm E B p := (hC h).sub hB
@@ -78,11 +80,14 @@ theorem apart (hI : ∀ {p}, LeibAt .ind 0 p → BThm E A p) (hC : ∀ {p}, Comp
           (exE hyp fun ψ => exE (cls1 (fun h => wk (wk (wk (hC' h)))) (φ := fun v : TEnv V [.ind, .fn1 .ind, .fn1 .ind] =>
               and (.app1 v.2.1 v.1) (.app1 v.2.2.1 v.1)) ((Wr.app1 .v1 .v0).and (.app1 .v2 .v0)) (⟨0, θ⟩, ⟨0, ψ⟩, ())
               ⟨Nat.le_refl 1, Nat.le_refl 1, trivial⟩) fun σ =>
-            have e (x : V .ind ()) := allT (φ := fun x => iff (.app1 (.var 0 σ) x) (and (.app1 (.var 0 θ) x) (.app1 (.var 0 ψ) x))) hyp (.var () x)
+            have e (x : V .ind ()) := allT (φ := fun x => iff (.app1 (.var 0 σ) x) (and (.app1 (.var 0 θ) x) (.app1 (.var 0 ψ) x))) hyp
+                (.var () x)
             k σ _ (fun h => .inl (.inl (.inl (.inl (hB h))))) (iffR (e a) (andI (wk (wk (wk (wk h1)))) (andL (wk hyp)))) fun x hx => by
               cases hx with
               | head => exact orR (negI (absurd' (andR (iffL (wk (e b)) hyp)) (andR (wk (wk hyp)))))
-              | tail _ hx => exact orE (wk (wk (wk (wk (h2 x hx))))) (orL hyp) (orR (negI (absurd' (andL (iffL (wk (wk (e x))) hyp)) (wk hyp)))))
+              | tail _ hx =>
+                exact orE (wk (wk (wk (wk (h2 x hx))))) (orL hyp)
+                  (orR (negI (absurd' (andL (iffL (wk (wk (e x))) hyp)) (wk hyp)))))
           -- without such a ψ, a and b would be identical
           (absurd' (iffL (id_cls (fun h => wk (wk ((hI h).sub hB))) α (.gen fun ψ => impI (negneg (negI (absurd'
               (exI (φ := fun ψ => and (.app1 (.var 0 ψ) (.var () a)) (.neg (.app1 (.var 0 ψ) (.var () b)))) ψ (andI (wk hyp) hyp))
@@ -98,24 +103,31 @@ theorem agree1 (hI : ∀ {p}, LeibAt .ind 0 p → BThm E A p) (hC : ∀ {p}, Com
       orE (em (.app1 α (.var () a)))
         -- α holds of a: φ or θ
         (apart (fun h => wk (hI' h)) (fun h => wk (hC' h)) f α hyp L fun θ C hC1 h1 h2 =>
-          exE (cls1 (fun h => (wk (hC' h)).sub hC1) (φ := fun v : TEnv V [.ind, .fn1 .ind, .fn1 .ind] => .or (.app1 v.2.1 v.1) (.app1 v.2.2.1 v.1))
+          exE (cls1 (fun h => (wk (hC' h)).sub hC1)
+              (φ := fun v : TEnv V [.ind, .fn1 .ind, .fn1 .ind] => .or (.app1 v.2.1 v.1) (.app1 v.2.2.1 v.1))
             ((Wr.app1 .v1 .v0).or (.app1 .v2 .v0)) (⟨0, φ⟩, ⟨0, θ⟩, ()) ⟨Nat.le_refl 1, Nat.le_refl 1, trivial⟩) fun σ =>
-            have e (x : V .ind ()) := allT (φ := fun x => iff (.app1 (.var 0 σ) x) (.or (.app1 (.var 0 φ) x) (.app1 (.var 0 θ) x))) hyp (.var () x)
+            have e (x : V .ind ()) := allT (φ := fun x => iff (.app1 (.var 0 σ) x) (.or (.app1 (.var 0 φ) x) (.app1 (.var 0 θ) x))) hyp
+                (.var () x)
             have ha : BThm E C (.app1 α (.var () a)) := hyp.sub hC1
             k σ _ (fun h => .inl (hC1 (.inl (hB h)))) fun x hx => iffTrans (e x) (by
               cases hx with
               | head => exact iffOf (orR (wk h1)) (wk ha)
               | tail _ hx =>
-                have g := wk (e := allI fun x => iff (.app1 (.var 0 σ) x) (.or (.app1 (.var 0 φ) x) (.app1 (.var 0 θ) x))) ((wk (h x hx)).sub hC1)
-                exact iffI (orE hyp (iffL (wk (wk g)) hyp) (orE (wk (wk (wk (h2 x hx)))) hyp (absurd' (wk hyp) hyp))) (orL (iffR (wk g) hyp))))
+                have g := wk (e := allI fun x => iff (.app1 (.var 0 σ) x) (.or (.app1 (.var 0 φ) x) (.app1 (.var 0 θ) x)))
+                    ((wk (h x hx)).sub hC1)
+                exact iffI (orE hyp (iffL (wk (wk g)) hyp) (orE (wk (wk (wk (h2 x hx)))) hyp (absurd' (wk hyp) hyp)))
+                    (orL (iffR (wk g) hyp))))
         -- α does not hold of a: φ and not θ
-        (have c {A : BF V → Prop} (x : V .ind ()) := BThm.conv1 (E := E) (A := A) (φ := fun v : TEnv V [.ind, .fn1 .ind] => .neg (.app1 v.2.1 v.1))
+        (have c {A : BF V → Prop} (x : V .ind ()) := BThm.conv1 (E := E) (A := A)
+            (φ := fun v : TEnv V [.ind, .fn1 .ind] => .neg (.app1 v.2.1 v.1))
             (M := 0) (Wr.app1 .v1 .v0).neg (α, ()) (.var () x)
-         apart (fun h => wk (hI' h)) (fun h => wk (hC' h)) f (.abs1 fun o x => .neg (.app1 α (.var o x))) (iffR (c a) hyp) L fun θ C hC1 h1 h2 =>
+         apart (fun h => wk (hI' h)) (fun h => wk (hC' h)) f (.abs1 fun o x => .neg (.app1 α (.var o x))) (iffR (c a) hyp) L
+             fun θ C hC1 h1 h2 =>
           exE (cls1 (fun h => (wk (hC' h)).sub hC1) (φ := fun v : TEnv V [.ind, .fn1 .ind, .fn1 .ind] =>
               and (.app1 v.2.1 v.1) (.neg (.app1 v.2.2.1 v.1)))
             ((Wr.app1 .v1 .v0).and (Wr.app1 .v2 .v0).neg) (⟨0, φ⟩, ⟨0, θ⟩, ()) ⟨Nat.le_refl 1, Nat.le_refl 1, trivial⟩) fun σ =>
-            have e (x : V .ind ()) := allT (φ := fun x => iff (.app1 (.var 0 σ) x) (and (.app1 (.var 0 φ) x) (.neg (.app1 (.var 0 θ) x)))) hyp
+            have e (x : V .ind ()) := allT (φ := fun x => iff (.app1 (.var 0 σ) x) (and (.app1 (.var 0 φ) x) (.neg (.app1 (.var 0 θ) x))))
+                hyp
               (.var () x)
             have ha : BThm E C (.neg (.app1 α (.var () a))) := hyp.sub hC1
             k σ _ (fun h => .inl (hC1 (.inl (hB h)))) fun x hx => iffTrans (e x) (by
@@ -133,7 +145,7 @@ theorem stroke_A (hI : ∀ {p}, LeibAt .ind 0 p → BThm E A p) (hC : ∀ {p}, C
     BThm E A (G β) :=
   have ⟨L, hL⟩ := hG.congr (E := E)
   agree1 hI hC f β L fun φ _ hB ag => iffL (hL ag) (allE (φ := fun φ => G (.var 0 φ)) (h.sub hB) φ)
-/-- So it is a theorem of the smaller system, and of the larger, whatever the variables are, if there is some function of the first order. -/
+/-- So it is a theorem of the smaller system, whatever the variables are, if there is some function of the first order. -/
 theorem sysInd_stroke_A (hV : Nonempty (V (.fn1 .ind) 0)) {G : Tm V (.fn1 .ind) → BF V} (hG : Stroke G) (β : Tm V (.fn1 .ind)) :
     BThm True sysInd (imp (.all (a := .fn1 .ind) 0 fun φ => G (.var 0 φ)) (G β)) :=
   have ⟨f⟩ := hV

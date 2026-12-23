@@ -12,7 +12,7 @@ import PM.WithoutRed.AppendixB.Inductive
   - (b) If z belongs to every member of κ, of whatever order, the two classes of classes have the same members among the classes of every
     order. So by extensionality they are identical, and z ∈ S (`S_of_mem`).
   - (c) So x ∈ S, and S is hereditary.
-  - (d) S is of the second order: its apparent variables are individuals and the predicative function in "=" (`wr_isS`).
+  - (d) S is of the second order: its apparent variables are individuals and the function of the first order in "=" (`wr_isS`).
   - (e) If xR∗₂y, then y ∈ S by (c) and (d), and by (a) y belongs to every hereditary class to which x belongs, of whatever order.
 
   So S is p‘κ, taken over the members of κ of all orders at once, and it is a class of the second order. In the types of 1910
@@ -20,24 +20,32 @@ import PM.WithoutRed.AppendixB.Inductive
   of that order, and S is of higher order than they are, so that nothing is gained. PM/WithoutRed/Induction/ has ✱13·101 at every type in
   those types, and induction fails.
 
-  (a), (b) and (d) hold for any condition K on functions α in place of `α ∈ κ`. So the same argument serves for the inductive classes of
-  ✱89, one type up: "ρ is inductive of the fourth order" gives "of every order", if η in the definition is of the second order
-  (`induct_all`), and with it ✱89·17, that a part of an inductive class is inductive, is a theorem (`p89_17_of`).
+  That S is of the second order depends on how the order of an equation is counted. Here it is counted from its apparent variables, when
+  it is written out by ✱13·01, and the function in "=" is of the first order, like the two classes of classes that are compared. Landini
+  (1996, p. 605) has functions of the next order above these in "=". Then S is of the third order, and the argument gives induction by R∗₃
+  (`sysUp_ind`).
+
+  The argument serves for any condition K on functions α in place of `α ∈ κ`, if there is a bound on orders: when K, its given terms and z
+  are of the order of the functions in "=" at most, S is of the next order (`mem_of_S`, `S_of_mem`, `wr_isS`). So it serves for the
+  inductive classes of ✱89, one type up: "ρ is inductive of the fourth order" gives "of every order", if η in the definition is of the
+  second order (`induct_all`), and with it ✱89·17, that a part of an inductive class is inductive, is a theorem (`p89_17_of`).
 
   What follows from what, by the comprehension and the extensionality of both systems. There are three propositions for each order n + 1:
   - `red 0 n`, ✱12·1 for the functions of individuals of that order;
-  - `infA 0 n`, `(α) . fα . ⊃ . fβ`, where α and f are of the first order and β is of that order. For β of the second order it is the
-    implication (A) of the Introduction, `(φ) . g!(φ!ẑ, x) . ⊃ . g!(φ₂ẑ, x)`: "It must not, however, be assumed that (A) is always true"
-    (p. xxxviii). On p. xl (A) has R∗‘a for β. `infA m n` has α of the order m + 1;
+  - `infA 0 n`, `(α) . fα . ⊃ . fβ`, where α and f are of the first order and β is of that order. The implication (A) of the Introduction is
+    `(φ) . g!(φ!ẑ, x) . ⊃ . g!(φ₂ẑ, x)` (p. xxxvii), and "It must not, however, be assumed that (A) is always true" (p. xxxviii). `infA 0 1`
+    says it of every f of the first order, f being a variable. For the g! that is described there it is a theorem of both systems
+    (PM/WithoutRed/AppendixB/ImplicationA.lean). On p. xl (A) has R∗‘a for β. `infA m n` has α of the order m + 1;
   - `p13_101 .ind 0 n`, ✱13·101 for functions of classes, both of the first order: `P = Q . ⊃ : Pβ . ⊃ . Qβ`, β being of that order.
 
   Landini's principle gives the first (`red_of_landini`), the first gives the second (`infA_of_red`), the second the third
-  (`p13_101_of_infA`), and the third for all n gives induction for all orders (`ind_of_p13_101`). With (A) already R∗₁ is enough
-  (`ind_of_infA`). From the second back to the first there is a proof if apparent variables of the function's own order are allowed
-  (`red_of_infA`). From the third back to the second there is one with the formula `ExtAt 0` (`infA_of_ext`); the smaller system may have
-  that formula, but the larger may not, or it would have (A). `ExtAt 1`, which the larger may have, gives with ✱13·101 the same for α of the
-  second order. PM/WithoutRed/AppendixB/Support.lean shows that the third does not give the second, nor induction the third, without such
-  additions.
+  (`p13_101_of_infA`), and the third for all n gives induction for all orders (`ind_of_p13_101`). With the second for all n already R∗₁ is
+  enough (`ind_of_infA`). It has to be for all n: the first for the orders up to some N does not give induction above N (`redTo_not_ind`,
+  in Refuted.lean). From the second back to the first there is a proof if apparent variables of the function's own order are allowed
+  (`red_of_infA`). From the third back to the second there is one with extensionality as the formula of p. xxxix, for functions of classes
+  (`ext39`, `A_of_both`); the smaller system may have that formula, but the larger may not, or it would have `infA`. `ExtAt 1`, which the
+  larger may have, gives with ✱13·101 the same for α of the second order (`infA_of_ext`). PM/WithoutRed/AppendixB/Support.lean shows that
+  the third does not give the second, nor induction the third, without such additions.
 
   ✱89·104 of Appendix B is `κ = α̂(x ∈ α . R̆“α ⊂ α) . ⊃ : x(R|R∗)z . ⊃ . z ∈ p‘R̆“‘κ` (p. 651).
   - If κ is no more than a name for the sign on the right, it is a theorem of both systems (`sign_89_104`).
@@ -54,9 +62,9 @@ variable {V : Vars} {E : Prop} {A : BF V → Prop}
 /-- "Every class of the order n + 1 has the members of some class of the order m + 1": for m = 0, ✱12·1 for functions of individuals. -/
 abbrev red (m n : Nat) : BF V := .all (a := .fn1 .ind) n fun χ => ex (a := .fn1 .ind) m fun ψ =>
   allI fun x => iff (.app1 (.var n χ) x) (.app1 (.var m ψ) x)
-/-- `(α) . fα . ⊃ . fβ`, for f of the first order, α of the order m + 1 and β of the order n + 1. For m = 0 this is the implication (A) of
-    the Introduction (1925), which has it for n = 1 (p. xxxviii) and for β = R∗‘a: "if we have a hypothesis (α) . fα, where α is a
-    first-order class, we cannot assume (α) . fα . ⊃ . f(R∗‘a)" (p. xl). -/
+/-- `(α) . fα . ⊃ . fβ`, for every f of the first order, α of the order m + 1 and β of the order n + 1. The Introduction (1925) has this
+    under the name (A) for functions g! of a certain form, α of the first order and β of the second (p. xxxvii), and for β = R∗‘a: "if we
+    have a hypothesis (α) . fα, where α is a first-order class, we cannot assume (α) . fα . ⊃ . f(R∗‘a)" (p. xl). -/
 abbrev infA (m n : Nat) : BF V := .all (a := .fn1 (.fn1 .ind)) 0 fun f => .all (a := .fn1 .ind) n fun β =>
   imp (.all (a := .fn1 .ind) m fun α => .app1 (.var 0 f) (.var m α)) (.app1 (.var 0 f) (.var n β))
 /-- ✱13·101 for functions P, Q of functions of a: `P = Q . ⊃ : Pβ . ⊃ . Qβ`, for P and Q of the order r + 1, with functions of the order
@@ -86,15 +94,15 @@ theorem infA_put (hC : ∀ {p}, Compr 0 p → BThm E A p) {m n : Nat} (h : BThm 
       (.app1 w.1 (.var n β))) () hφ hv (M := m + n + 2)
     (.all (a := .fn1 .ind) n (Nat.succ_lt_succ (Nat.lt_succ_of_le (Nat.le_add_left n m))) ((Wr.all (a := .fn1 .ind) m
       (Nat.succ_lt_succ (Nat.lt_succ_of_le (Nat.le_add_right m n))) (.app1 .v2 .v0)).imp (.app1 .v1 .v0))) h) β))
-/-- With (A), and with α of the order m + 1, induction by R∗ₘ holds for relations of the first order. "If φ is hereditary and holds of x, it
+/-- With `infA`, for α of the order m + 1, induction by R∗ₘ₊₁ holds for relations of the first order. "If φ is hereditary and holds of x, it
     holds of y" is of the first order as a function of φ. If xR∗ₘy, every φ of the order m has it, and so every χ has it. -/
 theorem ind_of_infA (hC : ∀ {p}, Compr 0 p → BThm E A p) {m k i : Nat} (hk : m ≤ k) (h : BThm E A (infA m i)) : BThm E A (p90_112 0 k i) :=
   .gen fun R => .gen fun x => .gen fun y => impI (.gen fun χ => infA_put (fun h => wk (hC h)) (wk h)
     (φ := fun v : TEnv V [.fn1 .ind, .fn2 .ind .ind, .ind, .ind] => Here v.2.1 (fun z => .app1 v.1 z) v.2.2.1 v.2.2.2.1)
     (⟨0, R⟩, ⟨(), x⟩, ⟨(), y⟩, ()) (wr_here Nat.one_pos .z (.s .z) (.s (.s .z)) (.s (.s (.s .z))))
     ⟨Nat.le_refl 1, Nat.zero_le _, Nat.zero_le _, trivial⟩ (fun φ => anc_same (anc_mono (fun h => wk (hC h)) hk hyp) φ) χ)
-/-- (A) gives ✱12·1 back for functions of individuals if apparent variables of the function's own order are allowed (`Compr 1`): then "some
-    predicative function has the values of φ" is itself of the first order as a function of φ. -/
+/-- `infA` gives ✱12·1 back for functions of individuals if apparent variables of the function's own order are allowed (`Compr 1`): then
+    "some predicative function has the values of φ" is itself of the first order as a function of φ. -/
 theorem red_of_infA (hC : ∀ {p}, Compr 1 p → BThm E A p) {n : Nat} (h : BThm E A (infA 0 n)) : BThm E A (red 0 n) :=
   have hw : Wr (V := V) (0 + 1 + 1) fun v : TEnv V [.fn1 .ind] => Pred1 (a := .ind) () v.1 := wr_pred1 (a := .ind) () (Nat.lt_succ_self 1)
   .gen fun χ => iffL (.conv1 hw () _) (.mp
@@ -104,7 +112,7 @@ theorem red_of_infA (hC : ∀ {p}, Compr 1 p → BThm E A p) {n : Nat} (h : BThm
         (.all (a := .fn1 .ind) 0 fun α => .app1 w.1 (.var 0 α))
         (.app1 w.1 (.var n β))) () hw trivial (M := n + 2) (.all (a := .fn1 .ind) n (Nat.lt_succ_self _)
           ((Wr.all (a := .fn1 .ind) 0 (Nat.succ_lt_succ (Nat.succ_pos n)) (.app1 .v2 .v0)).imp (.app1 .v1 .v0))) h) χ))
-/-- (A) gives ✱13·101 for functions of classes: identical P and Q have the same members of the first order, so by (A) the
+/-- `infA` gives ✱13·101 for functions of classes: identical P and Q have the same members of the first order, so by `infA` the
     same of every order. -/
 theorem p13_101_of_infA (hC : ∀ {p}, Compr 0 p → BThm E A p) {n : Nat} (h : BThm E A (infA 0 n)) : BThm E A (p13_101 .ind 0 n) :=
   .gen fun P => .gen fun Q => .gen fun β => impI (infA_put (fun h => wk (hC h)) (wk h)
@@ -168,7 +176,8 @@ theorem signs_intro (hE : E) (q : Nat) {M M' : Nat} (hK : Wr M K) (hL : Wr M' L)
 theorem wr_signs {q M : Nat} (h : q + 1 < M) {L : TEnv V (.fn1 a :: Γ) → BF V} (hK : Wr M K) (hL : Wr M L) :
     Wr M fun v : TEnv V Γ => idn q (kp K v) (kp L v) :=
   .all (a := .fn1 (.fn1 (.fn1 a))) q h ((Wr.app1 .v0
-      (.abs1 (φ := fun v : TEnv V (.fn1 a :: .fn1 (.fn1 (.fn1 a)) :: Γ) => K (v.1, v.2.2)) (hK.ren (.cons .z (((Good.self Γ).wk _).wk _))))).imp
+      (.abs1 (φ := fun v : TEnv V (.fn1 a :: .fn1 (.fn1 (.fn1 a)) :: Γ) => K (v.1, v.2.2))
+          (hK.ren (.cons .z (((Good.self Γ).wk _).wk _))))).imp
     (.app1 .v0 (.abs1 (φ := fun v : TEnv V (.fn1 a :: .fn1 (.fn1 (.fn1 a)) :: Γ) => L (v.1, v.2.2))
       (hL.ren (.cons .z (((Good.self Γ).wk _).wk _))))))
 end
@@ -380,13 +389,13 @@ theorem sysAll_ind {r : Nat} (h : r < k) (i : Nat) : Provable sysAll fun _ => p9
 theorem wideAll_ind {r : Nat} (h : r ≤ k) (i : Nat) : Provable wideAll fun _ => p90_112 r k i := fun _ _ =>
   ind_of_p13_101 (s := 1) trivial (fun h => .ax (.sys (.compr h))) (p13_101_of_leib fun h => .ax (.sys (.leib trivial h))) (Nat.le_refl r) h
     (Nat.lt_succ_of_le h) i
-/-- The same grant with another count of "=". Landini (1996, p. 605) has for `P = Q`, P and Q of the orders a and b, that every function
-    of the order max(a, b) + 1 that holds of the one holds of the other. `LeibUp a k` is ✱13·101 for this "=", functions of the order k + 1
-    being in it: s and t are of the order k at most. -/
+/-- The same grant with another count of "=". In Landini (1996, p. 605) `P = Q`, for P and Q of the orders a and b, says that the same
+    functions of the order max(a, b) + 1 hold of both. `LeibUp a k` is ✱13·101 for an "=" of this kind, with functions of the order k + 1
+    in it: s and t are of the order k at most. -/
 inductive LeibUp (a : STy) (k : Nat) : BF V → Prop where
   | mk {Γ Δ : List STy} {M : Nat} {s t : TEnv V Γ → Tm V a} (v : Env V Γ) {ψ : TEnv V (a :: Δ) → BF V} (w : TEnv V Δ) :
       Wr k s → Wr k t → v.le k → Wr M ψ → LeibUp a k (imp (idn k (s v.tm) (t v.tm)) (imp (ψ (s v.tm, w)) (ψ (t v.tm, w))))
-/-- Russell's comprehension, and that at every type. It grants no more than the larger system does. -/
+/-- Russell's comprehension, and that grant at every type. What it has, the larger system has (`sysUp_sysAll`). -/
 inductive sysUp : BF V → Prop where
   | compr {p : BF V} : Compr 0 p → sysUp p
   | leib {a : STy} {k : Nat} {p : BF V} : LeibUp a k p → sysUp p
@@ -396,8 +405,8 @@ theorem LeibUp.at {a : STy} {k : Nat} {p : BF V} (h : LeibUp a k p) : LeibAt a k
 theorem sysUp_sysAll {p : BF V} : sysUp p → sysAll p
   | .compr h => .compr h
   | .leib h => .leib trivial h.at
-/-- The equation for S is then of an order one higher, and so has the order of R∗ to be: for R of the first order R∗₃ is enough, and any higher
-    order. -/
+/-- The equation for S is then of an order one higher, and the argument gives induction by R∗ of an order one higher: for R of the first
+    order, by R∗₃ and by R∗ of any higher order. -/
 theorem sysUp_ind {r : Nat} (h : r + 1 < k) (i : Nat) : Provable sysUp fun _ => p90_112 r k i := fun V _ =>
   ind_of_p13_101 (s := 0) trivial (fun h => .ax (.compr h)) (q := r + 1) (fun n => .gen fun P => .gen fun Q => .gen fun β =>
     .ax (.leib (.mk (Γ := [.fn1 (.fn1 .ind), .fn1 (.fn1 .ind)]) (s := fun v => v.1) (t := fun v => v.2.1) (⟨r, P⟩, ⟨r, Q⟩, ())

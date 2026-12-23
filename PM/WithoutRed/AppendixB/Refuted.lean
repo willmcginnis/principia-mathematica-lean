@@ -11,12 +11,13 @@ import PM.WithoutRed.AppendixB.Structure
     relations of the first order (`not_oneOne`);
   - ✱89·34, ✱89·33 and ✱89·29 are not theorems, whatever orders stand for 5 and 3 (`not_89_34`, `not_89_33`, `not_89_29`);
   - no single formula written out has what is asked of R∗ (`no_formula`);
-  - ✱12·1 for the classes of the orders up to some N does not give induction for the properties of the orders above N (`redTo_not_ind`), so
-    no finite part of what follows from it for one order after another does;
+  - ✱12·1 for the classes of the orders up to some N does not give induction for the properties of the orders above N (`redTo_not_ind`).
+    So of the three propositions compared in PM/WithoutRed/AppendixB/Identity.lean no finite number of cases gives induction for all orders;
   - ✱89·17, that a part of an inductive class is inductive, is not a theorem for a part of high enough order (`not_89_17`), though ✱89·12 is
     one (`p89_12`).
   So ✱13·101 for functions of classes is not a theorem either, at the classes of some order, nor `infA`, nor ✱12·1, since induction would
-  follow from each (PM/WithoutRed/AppendixB/Identity.lean). PM/WithoutRed/AppendixB/Support.lean has more: they do not follow even if induction is added.
+  follow from each (PM/WithoutRed/AppendixB/Identity.lean). PM/WithoutRed/AppendixB/Support.lean has more: they do not follow even if
+  induction is added.
 
   The structure has the shape that Linsky describes for the types of 1910 (2011, p. 149): one model for the orders up to some order N, and
   another above it. The chains and the truth values are those of PM/WithoutRed/Induction/Chains.lean: for each number n the chain 0, …,
@@ -26,10 +27,11 @@ import PM.WithoutRed.AppendixB.Structure
     those of s, chain by chain (`Low`). For the other arguments nothing is asked of d but what is asked of every function: that it respects
     the equality of its arguments, on every set of chains. A variable of order N at most takes the values that have an inner part.
 
-  A variable of high order takes the values with an inner part too, and the others besides. So the inner part of a function does not settle its
-  values for all arguments. This is no matter for comprehension: an expression in variables of order N at most, applied to an argument with
-  an inner part, never meets a value without one (`tr`). But two functions of classes that have the same inner part, and differ at a class
-  that has none, cannot be told apart by any function of low order. They are identical by ✱13·01, and ✱13·101 is false of them.
+  A variable of high order takes the values with an inner part too, and the others besides. So the inner part of a function does not
+  settle its values for all arguments. This is no matter for comprehension: an expression in variables of order N at most, applied to an
+  argument with an inner part, never meets a value without one (`tr`). But two functions of classes that have the same inner part, and
+  differ at a class that has none, cannot be told apart by any function of low order. They are identical by ✱13·01, and ✱13·101 is false
+  of them.
 
   R is "next" in each chain, x the first member of each and y the last. Every class of low order that contains x and is closed under R
   contains y (`reached`). The class "some one number bounds z in all the chains" (`bounded`, PM/WithoutRed/Induction/Refuted.lean) contains
@@ -403,7 +405,8 @@ theorem no_formula (T : (V : Vars) → TEnv V [.ind, .ind, .fn2 .ind .ind] → B
         (congrArg (· + 1) (num_elt (n + 1) (j n) (Nat.le_succ_of_le (hj n))).symm))) q)
     exact (lz w q).mp (FV.imp_elim (hs.2 z w) hq (and_val.mpr ⟨(lz z q).mpr hz, h3⟩))
   have tl : (eval (T _ (.var () (x1 (N := i)), .var () x0, .var 0 R, ()))).val every :=
-    (lz x1 every).mpr (lift_mono (fun n e => (congrArg (fun z => b n (z, Shp.fst (n + 1), nextC n, ())) (elt_last (n + 1))).symm.trans e) t1)
+    (lz x1 every).mpr (lift_mono (fun n e => (congrArg (fun z => b n (z, Shp.fst (n + 1), nextC n, ())) (elt_last (n + 1))).symm.trans e)
+        t1)
   exact here_false hd (r := 0) (c := every) (fun _ => .refl _) (FV.imp_elim (FV.imp_elim (s2 every R) (infConds.refl _)
     (nxt_oneOne hd (r := 0) every) x0 x1) (infConds.refl _) tl (bnd (Nat.le_refl i)))
 end

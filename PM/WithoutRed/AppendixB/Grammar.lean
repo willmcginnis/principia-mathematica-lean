@@ -3,15 +3,21 @@ import PM.Complete
   Two small systems with the grammar of types that Gödel, Hazen and Landini find in Appendix B of the second edition (1925), in which a
   function of functions takes arguments of every order. They differ in one grant, ✱13·101 for functions of functions. With it mathematical
   induction holds for the properties of every order (PM/WithoutRed/AppendixB/Identity.lean), and without it there is no order of classes
-  that is enough (PM/WithoutRed/AppendixB/Refuted.lean), for the propositions about R∗ and the inductive classes stated there.
+  that is enough (PM/WithoutRed/AppendixB/Refuted.lean), for the propositions about R∗ and the inductive classes stated there. The grant
+  has other consequences: "for the functions of every order" becomes one formula (AllOrders.lean), and with it there are sums s‘λ and a
+  proof of Cantor's theorem (Sums.lean, Cantor.lean), for which the Introduction of 1925 had found no way without the axiom of
+  reducibility (pp. xiv, xliii to xlv). Neither system is put forward here as the system of 1925. A third one, `withInd` in Support.lean,
+  is the smaller with induction for a primitive proposition.
 
-  The source for that grammar is Bernard Linsky, The Evolution of Principia Mathematica (2011), pp. 158 to 160. He quotes Gödel (1944): "any
-  propositional function can take as an argument any function of appropriate type, whose extension is defined (no matter what order of
-  quantifiers is used in the definition of this extension)" (p. 159). And Hazen (2004): "There is a BMT type i of individuals. For every
-  non-individual type t . . . and every positive integer n, there is a BMT-type t/n of propositional functions (or propositions) of level n
-  and simple type t", with the rule that F[a₁, …, aₙ] is a formula if the simple types fit (pp. 159, 160). We have not read the works of
-  Hazen, Davoren and Landini on this grammar themselves. The systems here are ours, made after those quotations, and stand beside the types
-  of PM/Quant.lean, which are those of the first edition.
+  In the text of 1925 the plainest sentence for this grammar is on p. xlii: "“β ⊂ α” is significant when β is of higher order than α,
+  provided its members are of the same type as those of α." The source for the rest is Bernard Linsky, The Evolution of Principia
+  Mathematica (2011), pp. 158 to 160. He quotes Gödel (1944): "any propositional function can take as an argument any function of
+  appropriate type, whose extension is defined (no matter what order of quantifiers is used in the definition of this extension)" (p.
+  159). And Hazen (2004): "There is a BMT type i of individuals. For every non-individual type t . . . and every positive integer n, there
+  is a BMT-type t/n of propositional functions (or propositions) of level n and simple type t", with the rule that F[a₁, …, aₙ] is a
+  formula if the simple types fit (pp. 159, 160). Of the works on this grammar we have read Landini (1996) in part, and Hazen and Davoren
+  only in quotations, an abstract and messages to a mailing list. The systems here are ours, made after those quotations, and stand beside
+  the types of PM/Quant.lean, which are those of the first edition.
 
   Types and orders. `STy` has the simple types: individuals, functions of one argument, and functions of two. A variable has a simple type
   and an order, and an individual has the order 0. `V (.fn1 a) k` are the variables for functions of the order k + 1 whose arguments are of
@@ -47,7 +53,8 @@ import PM.Complete
   - `wideInd` and `wideAll`, the two systems with `Compr 1` and with `ExtAt 0` and `ExtAt 1`. What is not a theorem of these is not one of
     `sysInd` and `sysAll`.
 
-  What is left out: propositional letters and variables for propositions; functions of three or more arguments; the axiom of infinity.
+  What is left out: propositional letters and variables for propositions; functions of three or more arguments; the axiom of infinity, which
+  PM/WithoutRed/AppendixB/Infinity.lean adds.
 -/
 namespace PM
 namespace AppendixB
@@ -77,7 +84,10 @@ inductive Kd where
   | fm : Kd
   | tm : STy → Kd
 set_option genInjectivity false in
-/-- Expressions. A term is a variable of any order, or a sign `x̂(Bx)`, `x̂ŷ(Bxy)`, where B gives a formula for x and y of every order. -/
+/-- Expressions. A term is a variable of any order, or a sign `x̂(Bx)`, `x̂ŷ(Bxy)`, where B gives a formula for x and y of every order. B
+    may be any function of the variables, also one that asks which variable it is given and of which order, and then the expression is no
+    formula or sign that could be written. The rules for signs and for extensionality, and all that is granted besides, are for
+    expressions that are written out (`Wr`). -/
 inductive Ex (V : Vars) : Kd → Type where
   | var {a : STy} (o : Ord a) : V a o → Ex V (.tm a)
   | abs1 {a : STy} : ((o : Ord a) → V a o → Ex V .fm) → Ex V (.tm (.fn1 a))

@@ -1,16 +1,16 @@
 import PM.WithoutRed.AppendixB.Support
 import PM.WithoutRed.AppendixB.Refuted
 /-!
-  The axiom of infinity added to the systems of PM/WithoutRed/AppendixB/Grammar.lean. What is shown there not to be a theorem is not one with
-  this axiom either.
+  The axiom of infinity added to the systems of PM/WithoutRed/AppendixB/Grammar.lean. What is shown there not to be a theorem is not one
+  with this axiom either.
 
   Without cardinal numbers it can be said of the individuals in two ways, and `WithInf` adds both:
   - some one-one relation of the first order holds from every individual to some individual, and to some individual from none (`infRel`);
   - the class of all individuals is not inductive, whatever the orders of μ and η in the definition of that word (`infCls`).
 
   1. The larger system. Neither `infA m n` nor ✱12·1 follows (`largerInf_not_infA`, `largerInf_not_red`), with apparent variables of any
-     orders in comprehension. The structure is that of PM/WithoutRed/AppendixB/Support.lean, with interchanges of odd numbers only. Then "x is
-     even and y = x + 2, or x is odd and y = x" is a relation of the first order.
+     orders in comprehension. The structure is that of PM/WithoutRed/AppendixB/Support.lean, with interchanges of odd numbers only. Then
+     "x is even and y = x + 2, or x is odd and y = x" is a relation of the first order.
   2. The smaller system. No order of classes is enough for R∗, not even for one-one relations of the first order (`inf_not_oneOne`). In the
      structure of PM/WithoutRed/AppendixB/Refuted.lean each chain is finite. Here every chain is that of all numbers 0, 1, 2, …, and for
      tables over it there are all functions of these numbers, of functions of them, and so on. An individual is a sequence of numbers, R is
@@ -76,7 +76,8 @@ theorem even_two (p : Nat) : even (2 * p) = true := by
   | succ p ih => show (!(!(even (2 * p)))) = true; rw [ih]; rfl
 theorem even_od (p : Nat) : even (od p) = false := by show (!(even (2 * p))) = false; rw [even_two]; rfl
 theorem sw_even {p q x : Nat} (h : even x = true) : sw (od p) (od q) x = x :=
-  sw_ne (fun e => nomatch h.symm.trans ((congrArg even e).trans (even_od p))) (fun e => nomatch h.symm.trans ((congrArg even e).trans (even_od q)))
+  sw_ne (fun e => nomatch h.symm.trans ((congrArg even e).trans (even_od p)))
+      (fun e => nomatch h.symm.trans ((congrArg even e).trans (even_od q)))
 theorem even_sw (p q x : Nat) : even (sw (od p) (od q) x) = even x := match e : even x with
   | true => (congrArg even (sw_even e)).trans e
   | false => match Nat.decEq x (od p), Nat.decEq x (od q) with
@@ -127,7 +128,8 @@ theorem infRel_oF : (eval (F := oF N) infRel).Valid := fun _ => by
   · exact some_intro (f := fun x : Val (oF N) .ind () => eval (allI fun y => .neg (.app2 (.var 0 R) y (.var () x))))
       ⟨(0 : Nat), fun _ => suO_ind _⟩ fun y _ _ h => h fun h => stp_zero y.1 h
 /-- "Some number is above every member of α." -/
-def finO : D natI (.fn1 (.fn1 .ind)) := ⟨fun α => FV.pv (∃ m : Nat, ∀ z : Nat, m ≤ z → ¬ (fun1 α z).val ()), fun _ _ _ (h : EqD _ _ _) _ _ =>
+def finO : D natI (.fn1 (.fn1 .ind)) :=
+    ⟨fun α => FV.pv (∃ m : Nat, ∀ z : Nat, m ≤ z → ¬ (fun1 α z).val ()), fun _ _ _ (h : EqD _ _ _) _ _ =>
   have k {α β : D natI (.fn1 .ind)} (h : EqD α β ()) : (∃ m : Nat, ∀ z : Nat, m ≤ z → ¬ (fun1 α z).val ()) →
       ∃ m : Nat, ∀ z : Nat, m ≤ z → ¬ (fun1 β z).val () := fun ⟨m, l⟩ => ⟨m, fun z hz b => l z hz ((eqD1.mp h z () trivial).mpr b)⟩
   ⟨fun l n => l fun l => n (k h l), fun l n => l fun l => n (k h.symm l)⟩⟩
@@ -146,7 +148,8 @@ theorem uni_oF (z : Nat) : (fun1 (eval (uni (V := Val (oF N)))) z).val () :=
   (sign1 (F := oF N) (φ := fun v : TEnv (Val (oF N)) [.ind] => ident v.1 v.1) (wr_ident (Nat.lt_succ_self 1) (x := .z) (y := .z)) ()
     (.var () ⟨z, fun _ => suO_ind z⟩) ()).mpr (ident_oF.mpr (EqD.refl (J := natI) (a := .ind) z ()))
 theorem nul_oF (z : Nat) : ¬ (fun1 (eval (nul (V := Val (oF N)))) z).val () := fun h =>
-  (sign1 (F := oF N) (φ := fun v : TEnv (Val (oF N)) [.ind] => .neg (ident v.1 v.1)) (wr_ident (Nat.lt_succ_self 1) (x := .z) (y := .z)).neg ()
+  (sign1 (F := oF N) (φ := fun v : TEnv (Val (oF N)) [.ind] => .neg (ident v.1 v.1))
+      (wr_ident (Nat.lt_succ_self 1) (x := .z) (y := .z)).neg ()
     (.var () ⟨z, fun _ => suO_ind z⟩) ()).mp h () trivial (ident_oF.mpr (EqD.refl (J := natI) (a := .ind) z ()))
 theorem adj_oF {η : Tm (Val (oF N)) (.fn1 .ind)} {y : Val (oF N) .ind ()} {z : Nat} (h : (fun1 (eval (adj η (.var () y))) z).val ())
     (h1 : ¬ (fun1 (eval η) z).val ()) (h2 : z ≠ y.1) : False :=
@@ -286,7 +289,8 @@ theorem lw_surj {a : STy} (s : Sq a) : ∃ d, Lw a d s := (lw_both S a).1 s
 theorem can_low {a : STy} (s : Sq (.fn1 a)) : Lw (.fn1 a) (can s) s := fun x t hx c =>
   ⟨fun k => some_elim k fun p r _ hp => lift_mono (fun _ e => (of_eqB S (and_right e)) ▸ and_left e)
       ((lift_and _ _ r).mp ⟨hp.2, (lw_both S a).2 hx p.2 hp.1⟩),
-    fun k => some_intro (f := fun p : { p : D nI a × Sq a // Lw a p.1 p.2 } => ((dom nI a).eq x p.1.1).and _) ⟨(x, t), hx⟩ ⟨EqD.refl x c, k⟩⟩
+    fun k => some_intro (f := fun p : { p : D nI a × Sq a // Lw a p.1 p.2 } => ((dom nI a).eq x p.1.1).and _) ⟨(x, t), hx⟩
+        ⟨EqD.refl x c, k⟩⟩
 end
 
 /-! ## Expressions in variables of low order, place by place -/
@@ -397,7 +401,8 @@ theorem bnds_resp : Resp1 (J := nI) (a := .ind) bnds := by
       ((lift_and _ _ q).mp ⟨hz, h.mono (infConds.trans ht hq)⟩))
   exact fun {x x' s} e t ht => ⟨h (e.mono ht), h (e.mono ht).symm⟩
 theorem bnds_first : (bnds (n0 (N := N)).1).Valid := fun _ t _ k => k 0 t (infConds.refl t) (lift_true fun _ _ => rfl)
-theorem bnds_step {z w : D nI .ind} {s : InfSet} (h : (bnds z).val s) (k : (lift fun n => Nat.beq (w n) (z n + 1)).val s) : (bnds w).val s :=
+theorem bnds_step {z w : D nI .ind} {s : InfSet} (h : (bnds z).val s) (k : (lift fun n => Nat.beq (w n) (z n + 1)).val s) :
+    (bnds w).val s :=
   fun t ht hw => h t ht fun m q hq hz => hw (m + 1) q hq (lift_mono (fun n e => by
       have e1 : w n = z n + 1 := Nat.eq_of_beq_eq_true (and_right e)
       exact Nat.ble_eq_true_of_le (e1 ▸ Nat.succ_le_succ (Nat.le_of_ble_eq_true (and_left e))))
@@ -431,7 +436,8 @@ theorem reachedN {k r : Nat} (hk : k + 1 ≤ N) : (eval (anc k (sucV (N := N) hd
     let w : Val (nF N) .ind () := ⟨fun n => i n + 1, fun _ => (nF N).ind _⟩
     have h1 : (eval (imp (and (.app1 (.var k μ) (.var () z)) (.app2 (sucV hd r) (.var () z) (.var () w)))
       (.app1 (.var k μ) (.var () w)))).val t := hc z w
-    have h2 : (eval (.app2 (sucV hd r) (.var () z) (.var () w))).val q := (suc_iff hd z.1 w.1 q).mpr (lift_valid (fun n => beq_self (i n + 1)) q)
+    have h2 : (eval (.app2 (sucV hd r) (.var () z) (.var () w))).val q := (suc_iff hd z.1 w.1 q).mpr
+        (lift_valid (fun n => beq_self (i n + 1)) q)
     exact (hs w.1 _ (fun _ => rfl) q).mp (FV.imp_elim h1 hq (and_val.mpr ⟨(hs z.1 _ (fun _ => rfl) q).mpr hz, h2⟩))⟩
 abbrev bndsV {i : Nat} (h : N ≤ i) : Val (nF N) (.fn1 .ind) i := ⟨⟨bnds, fun _ _ _ e => bnds_resp e⟩, fun k =>
   (Nat.not_succ_le_self _ (Nat.le_trans k h)).elim⟩
@@ -455,36 +461,34 @@ theorem infRel_nF : (eval (F := nF N) infRel).Valid := fun c => by
         (lift_valid (fun n => beq_self ((x.1 n : Nat) + 1)) c))
   · exact some_intro (f := fun x : Val (nF N) .ind () => eval (allI fun y => .neg (.app2 (sucV hd 0) y (.var () x)))) n0
       fun y t ht h => ((suc_iff hd y.1 (n0 (N := N)).1 t).mp h) t (infConds.refl t) fun n _ => rfl
-/-- "Some number is above every member of α", computed. -/
-def finB (α : FT (.fn1 .ind)) : Bool := !(allB S (a := .ind) fun m => !(allB S (a := .ind) fun z => !(Nat.ble m z) || !(α z)))
+/-- "No member of α is m or above", and "some number is above every member of α", computed. -/
+def noneB (α : FT (.fn1 .ind)) (m : Nat) : Bool := allB S (a := .ind) fun z => !(Nat.ble m z) || !(α z)
+def finB (α : FT (.fn1 .ind)) : Bool := !(allB S (a := .ind) fun m => !(noneB S α m))
+theorem noneB_iff {α : FT (.fn1 .ind)} {m : Nat} : noneB S α m = true ↔ ∀ z : Nat, m ≤ z → α z = false :=
+  (allB_iff S).trans ⟨fun h z hz => by
+    have h : (!(Nat.ble m z) || !(α z)) = true := h z
+    rw [Nat.ble_eq_true_of_le hz] at h
+    cases e : α z with
+    | false => rfl
+    | true => rw [e] at h; exact (nomatch h), fun h z => by
+    show (!(Nat.ble m z) || !(α z)) = true
+    cases e : Nat.ble m z with
+    | false => rfl
+    | true => rw [h z (Nat.le_of_ble_eq_true e)]; rfl⟩
 theorem finB_iff {α : FT (.fn1 .ind)} : finB S α = true ↔ ∃ m : Nat, ∀ z : Nat, m ≤ z → α z = false := by
-  have inner (m : Nat) : allB S (a := .ind) (fun z => !(Nat.ble m z) || !(α z)) = true ↔ ∀ z : Nat, m ≤ z → α z = false :=
-    (allB_iff S).trans ⟨fun h z hz => by
-      have h : (!(Nat.ble m z) || !(α z)) = true := h z
-      rw [Nat.ble_eq_true_of_le hz] at h
-      cases e : α z with
-      | false => rfl
-      | true => rw [e] at h; exact (nomatch h), fun h z => by
-      show (!(Nat.ble m z) || !(α z)) = true
-      cases e : Nat.ble m z with
-      | false => rfl
-      | true => rw [h z (Nat.le_of_ble_eq_true e)]; rfl⟩
   refine ⟨fun h => ?_, fun ⟨m, h⟩ => ?_⟩
   · -- the number picked is one
-    cases e : allB S (a := .ind) (fun z => !(Nat.ble (S.pick (dflt .ind) fun m => !(allB S (a := .ind) fun z => !(Nat.ble m z) || !(α z))) z) ||
-        !(α z)) with
-    | true => exact ⟨_, (inner _).mp e⟩
-    | false =>
-      have h : (!(!(allB S (a := .ind) (fun z => !(Nat.ble (S.pick (dflt .ind) fun m => !(allB S (a := .ind) fun z => !(Nat.ble m z) || !(α z))) z) ||
-        !(α z))))) = true := h
-      rw [e] at h
-      exact nomatch h
-  · show (!(allB S (a := .ind) fun m => !(allB S (a := .ind) fun z => !(Nat.ble m z) || !(α z)))) = true
-    cases e : allB S (a := .ind) (fun m => !(allB S (a := .ind) fun z => !(Nat.ble m z) || !(α z))) with
+    let m : Nat := S.pick (dflt .ind) fun m => !(noneB S α m)
+    have h : (!(!(noneB S α m))) = true := h
+    cases e : noneB S α m with
+    | true => exact ⟨m, (noneB_iff S).mp e⟩
+    | false => rw [e] at h; exact nomatch h
+  · show (!(allB S (a := .ind) fun m => !(noneB S α m))) = true
+    cases e : allB S (a := .ind) fun m => !(noneB S α m) with
     | false => rfl
     | true =>
-      have k : (!(allB S (a := .ind) fun z => !(Nat.ble m z) || !(α z))) = true := (allB_iff S).mp e m
-      rw [(inner m).mpr h] at k
+      have k : (!(noneB S α m)) = true := (allB_iff S).mp e m
+      rw [(noneB_iff S).mpr h] at k
       exact nomatch k
 theorem infCls_nF (j p : Nat) : (eval (F := nF N) (infCls j p)).Valid := fun _ t _ h => by
   let μ : Val (nF N) (.fn1 (.fn1 .ind)) j := ⟨can fun _ => finB S, fun _ => ⟨_, can_low S _⟩⟩
@@ -497,12 +501,14 @@ theorem infCls_nF (j p : Nat) : (eval (F := nF N) (infCls j p)).Valid := fun _ t
     (sign1 (F := nF N) (φ := fun v : TEnv (Val (nF N)) [.ind] => ident v.1 v.1)
       (wr_ident (Nat.lt_succ_self 1) (x := .z) (y := .z)) () (.var () ⟨x, fun _ => (nF N).ind x⟩)).trans fun c =>
     ⟨fun _ => lift_valid (fun _ => rfl) c, fun _ => ident_nF.mpr (EqD.refl _ c)⟩
-  have hb : (eval (Her p (.var j μ))).val t := and_val.mpr ⟨(hμ _ _ nl t).mpr (lift_valid (fun _ => (finB_iff S).mpr ⟨0, fun _ _ => rfl⟩) t),
+  have hb : (eval (Her p (.var j μ))).val t := and_val.mpr
+      ⟨(hμ _ _ nl t).mpr (lift_valid (fun _ => (finB_iff S).mpr ⟨0, fun _ _ => rfl⟩) t),
     fun η y => FV.imp_intro fun u _ k => some_elim (f := fun p : { p : D nI (.fn1 .ind) × Sq (.fn1 .ind) // Lw _ p.1 p.2 } =>
         ((dom nI (.fn1 .ind)).eq η.1 p.1.1).and (lift fun n => finB S (p.1.2 n))) k fun q r _ hq => by
       -- η is equal at r to a value with an inner part that is finite at nearly all places; so is η ∪ ι‘y
       let η' : Val (nF N) (.fn1 .ind) p := ⟨q.1.1, fun _ => ⟨_, q.2⟩⟩
-      have hw : Wr (V := Val (nF N)) 2 fun v : TEnv (Val (nF N)) [.fn1 .ind, .ind] => adj v.1 v.2.1 := wr_adj (Nat.lt_succ_self 1) .z (.s .z)
+      have hw : Wr (V := Val (nF N)) 2 fun v : TEnv (Val (nF N)) [.fn1 .ind, .ind] => adj v.1 v.2.1 := wr_adj (Nat.lt_succ_self 1) .z
+          (.s .z)
       have e1 : EqD (eval (adj (.var p η) (.var () y))) (eval (adj (.var p η') (.var () y))) r :=
         resp hw (c := r) (v := (.var p η, .var () y, ())) (w := (.var p η', .var () y, ())) ⟨hq.1, EqD.refl _ r, trivial⟩
       have l1 : Lw (.fn1 .ind) (eval (adj (.var p η') (.var () y))) fun n z => q.1.2 n z || Nat.beq z (y.1 n) := fun x t' hx =>
@@ -527,7 +533,8 @@ theorem infCls_nF (j p : Nat) : (eval (F := nF N) (infCls j p)).Valid := fun _ t
 /-- With the axiom of infinity in both forms, and what `wideInd` has, ✱90·112 is still not a theorem for one-one relations of the first
     order and properties of higher order than the classes of R∗. -/
 theorem inf_not_oneOne {k i : Nat} (h : k < i) : ¬ Provable (WithInf wideInd) fun _ => oneOne k i :=
-  not_provable (F := nF (k + 1)) (nF_closed S) (fun | .sys h => wideInd_numbers S h | .rel => infRel_nF S | .cls j p => infCls_nF S j p) fun H =>
+  not_provable (F := nF (k + 1)) (nF_closed S) (fun | .sys h => wideInd_numbers S h | .rel => infRel_nF S | .cls j p => infCls_nF S j p)
+      fun H =>
     have ⟨_, hd⟩ := lw_surj S (a := .fn2 .ind .ind) sucS
     here_falseN hd (r := 0) (c := every) h (FV.imp_elim (FV.imp_elim (H every ⟨_, fun _ => ⟨_, hd⟩⟩) (infConds.refl _)
       (suc_oneOne hd (r := 0) every) n0 n1) (infConds.refl _) (reachedN hd (Nat.le_refl _) every) (bndsV h))

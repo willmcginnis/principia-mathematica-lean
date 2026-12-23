@@ -13,14 +13,15 @@ import PM.WithoutRed.AppendixB.Refuted
   is `every q φ`. In the larger system it holds if and only if φβ does for the β of every order (`sysAll_every`), for functions β of every
   type, and it is of the order q + 2. For φ of the first order "=" is that of ✱13·01 and the equation is of the second order.
 
-  So the classes `x̂{(α) . φ(α, x)}`, α ranging over the functions of every order, are to be had in the larger system, for φ without apparent
-  functions: they are of the second order if the given terms of φ are of the first (`pi11`). Logicians call this Π¹₁-comprehension. The page
-  just quoted goes on to exclude it: "however φ may be defined, (φ) . f!(φẑ, x) and (∃φ) . f!(φẑ, x) can never be values for φx".
+  So the classes `x̂{(α) . φ(α, x)}`, α ranging over the functions of every order, are to be had in the larger system, for φ without
+  apparent functions: they are of the second order if the given terms of φ are of the first (`pi11`). Logicians call this
+  Π¹₁-comprehension. The page just quoted goes on to exclude it: "however φ may be defined, (φ) . f!(φẑ, x) and (∃φ) . f!(φẑ, x) can never
+  be values for φx".
 
-  One such class is p‘κ, κ being the hereditary classes, of every order, to which x belongs. It is hereditary, x belongs to it, and it is part
-  of every hereditary class to which x belongs (`least`, `sysAll_least`): so `p‘κ ∈ κ` holds without the restriction with which p. xl has it,
-  "in a sense". A class of the order k + 1 that is the least for the hereditary classes of the order i + 1 gives induction for these by
-  R∗ₖ₊₁ (`ind_of_least`). So for k < i the smaller system has none, in whatever way it might be given (`not_least`).
+  One such class is p‘κ, κ being the hereditary classes, of every order, to which x belongs. It is hereditary, x belongs to it, and it is
+  part of every hereditary class to which x belongs (`least`, `sysAll_least`): so `p‘κ ∈ κ` holds without the restriction with which p. xl
+  has it, "in a sense". A class of the order k + 1 that is the least for the hereditary classes of the order i + 1 gives induction for
+  these by R∗ₖ₊₁ (`ind_of_least`). So for k < i the smaller system has none, in whatever way it might be given (`not_least`).
 -/
 namespace PM
 namespace AppendixB
@@ -94,8 +95,8 @@ theorem sysAll_least (i : Nat) : Provable sysAll fun _ => least 1 i := fun V _ =
       (iffR (e (.var () x)) (S_of_mem trivial 0 hK fun _ _ => andR hyp)))
       (.gen fun χ => impI (.gen fun z => impI (mem_of_S (hC fun h => .inl (.inl h)) (hL (fun h => .inl (.inl h)) i) hK hv (Nat.zero_le _)
         (iffL (e (.var () z)) hyp) (β := χ) (wk hyp)))))
-/-- A class of the order k + 1 that is the least for the hereditary classes of the order i + 1 gives induction for them by R∗ with classes of
-    the order k + 1. -/
+/-- A class of the order k + 1 that is the least for the hereditary classes of the order i + 1 gives induction for them by R∗ with classes
+    of the order k + 1. -/
 theorem ind_of_least {k i : Nat} (h : BThm E A (least k i)) : BThm E A (p90_112 0 k i) :=
   .gen fun R => .gen fun x => .gen fun y => impI (.gen fun χ => impI (exE (wk (wk (allE (φ := fun _ => _) (allE (φ := fun _ => _) h R) x)))
     fun σ =>
