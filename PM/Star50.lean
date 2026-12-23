@@ -255,7 +255,7 @@ theorem q50_33 [Reducibility S] : QThm S (imp (∃̇!ₖ (𝐉ₖ : Sym V (.rel 
     (qsyl (put (qsym33_18 c)) (qiffMpr ((qrelField.is qgivenDivers).at (e _))))
 
 /-- (∃X) . GX from GX, for an extensional G and an X that a predicative function gives. -/
-theorem qexOf [Reducibility S] {G : Sym V k → QF V} (hG : Kind.Ext S (Arg.el k) G) {X : Sym V k}
+theorem qexOf {G : Sym V k → QF V} (hG : Kind.Ext S (Arg.el k) G) {X : Sym V k}
     (hX : QThm S (symGiven X)) (h : QThm S (G X)) : QThm S (symEx G) := QThm.mp h (Kind.ex_at hG hX)
 
 /-- If X ≠ Y and both are members of α, then ∃̇!(J ⥏ α). -/

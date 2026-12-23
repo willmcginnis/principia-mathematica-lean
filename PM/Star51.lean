@@ -926,7 +926,7 @@ theorem qextOfHalf [Reducibility S] {ψ : Sym V k → QF V}
     QThm S (imp (Arg.app k θ =ₖ Arg.app k φ) (iff (ψ (Arg.app k θ)) (ψ (Arg.app k φ)))) :=
   qiffUnder (qsyl ((Arg.isKind k).symm _ _) (h θ φ)) (h φ θ)
 /-- The half that ψx . ⊃ : z ∈ α . ⊃_z . ψz gives, if z = x implies z ∈ α. -/
-theorem qhalfAll [Reducibility S] {ψ : Sym V k → QF V} {α : Sym V (.cls k)} {φ : V k.ty} (θ : V k.ty)
+theorem qhalfAll {ψ : Sym V k → QF V} {α : Sym V (.cls k)} {φ : V k.ty} (θ : V k.ty)
     (h : QThm S (imp (ψ (Arg.app k φ)) (symAll fun z => imp (z ∈ₖ α) (ψ z))))
     (m : QThm S (imp (Arg.app k θ =ₖ Arg.app k φ) (Arg.app k θ ∈ₖ α))) :
     QThm S (imp (Arg.app k θ =ₖ Arg.app k φ) (imp (ψ (Arg.app k φ)) (ψ (Arg.app k θ)))) :=

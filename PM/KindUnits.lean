@@ -93,12 +93,12 @@ theorem qsym13_16 [Reducibility S] (X Y : Sym V k) : QThm S (iff (X =ₖ Y) (Y =
 theorem qreflUnder [Reducibility S] {X : Sym V k} (h : QThm S (imp H (symGiven X))) : QThm S (imp H (X =ₖ X)) :=
   qsyl h (qgivenImp (G := fun X => X =ₖ X) qextUniv (fun φ => (Arg.isKind k).refl φ) X)
 /-- `(X) . GX . ⊃ . GY`, for an extensional G, likewise (✱10·1). -/
-theorem qallUnder [Reducibility S] {G : Sym V k → QF V} (hG : Kind.Ext S (Arg.el k) G) {Y : Sym V k}
+theorem qallUnder {G : Sym V k → QF V} (hG : Kind.Ext S (Arg.el k) G) {Y : Sym V k}
     (h : QThm S (imp H (symGiven Y))) : QThm S (imp H (imp (symAll G) (G Y))) :=
   qsyl h (qgivenImp (G := fun Y => imp (symAll G) (G Y)) (Kind.ext_imp (Kind.ext_const _) hG)
     (fun φ => q10_1 (fun φ => G (Arg.app k φ)) φ) Y)
 /-- `GY . ⊃ . (∃X) . GX`, for an extensional G, likewise (✱10·24). -/
-theorem qexUnder [Reducibility S] {G : Sym V k → QF V} (hG : Kind.Ext S (Arg.el k) G) {Y : Sym V k}
+theorem qexUnder {G : Sym V k → QF V} (hG : Kind.Ext S (Arg.el k) G) {Y : Sym V k}
     (h : QThm S (imp H (symGiven Y))) : QThm S (imp H (imp (G Y) (symEx G))) :=
   qsyl h (qgivenImp (G := fun Y => imp (G Y) (symEx G)) (Kind.ext_imp hG (Kind.ext_const _))
     (fun φ => q10_24 (fun φ => G (Arg.app k φ)) φ) Y)
@@ -562,7 +562,7 @@ theorem qsym14_122Under [Reducibility S] (hΦ : Kind.Ext S (Arg.el k) Φ) {Y : S
     QThm S (imp H (iff (symAll fun X => iff (Φ X) (X =ₖ Y)) (QF.and (symAll fun X => imp (Φ X) (X =ₖ Y)) (Φ Y)))) :=
   qimpIffTransL (q10_22 _ _) (Kind.qimpAndIffCongr (qput (QL.t4_2 _)) (qsym13_191Under hΦ hY))
 /-- and `: ≡ : ΦX . ⊃_X . X = Y : (∃X) . ΦX`. -/
-theorem qsym14_122ExUnder [Reducibility S] (hΦ : Kind.Ext S (Arg.el k) Φ) {Y : Sym V k}
+theorem qsym14_122ExUnder (hΦ : Kind.Ext S (Arg.el k) Φ) {Y : Sym V k}
     (hY : QThm S (imp H (symGiven Y))) :
     QThm S (imp H (iff (QF.and (symAll fun X => imp (Φ X) (X =ₖ Y)) (Φ Y))
       (QF.and (symAll fun X => imp (Φ X) (X =ₖ Y)) (symEx Φ)))) :=
