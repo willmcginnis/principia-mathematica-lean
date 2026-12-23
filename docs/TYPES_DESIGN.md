@@ -177,7 +177,7 @@ to say that values of matrices cannot form a quantified range; the types `pred1 
   (`QThm` with the styles of PM/Pred/), not about PM's own system.
 - "Both must pass": every PM theorem of ✱10's method (✱9–✱25, ✱30–✱38, ✱40–✱43 and ✱50–✱52 so far, and the lifted copies of ✱2–✱5) is
   stated for an arbitrary system, so for both styles; `StyleCheck.lean` instantiates each of these PM
-  propositions (1540 in release 8.4.0) under each style and named system and reports the result (§3, test S1). Consistency is proved for both styles in both models
+  propositions (1540 in release 9.0.0) under each style and named system and reports the result (§3, test S1). Consistency is proved for both styles in both models
   (`consistent_of_style`, `consistent_collapse_of_style`).
 
 **Arguments of a predicative function need not be predicative.** p. 174: "Let fu be a function, of
@@ -246,7 +246,7 @@ module, and it combines with either reading of "predicative" (decision 3), givin
   styles is whether the direct comprehension application is accepted.
 - `styles_equiv` covers all four styles: with reducibility they derive the same theorems;
   `styles_equiv_real` states the p. 55 / p. 54 case for `Sys.full`. `StyleCheck.lean`, in
-  release 8.4.0: all 1540 PM propositions pass in `Sys.full` of each of the four styles.
+  release 9.0.0: all 1540 PM propositions pass in `Sys.full` of each of the four styles.
 
 The p. 55 reading is the default because it is what p. 55 says outright about the case at issue, and
 because it is partial application (below): the p. 54 order is that of the same body as a function of φ
@@ -305,7 +305,7 @@ p. 54) at the order of the type of f, and, in the matrix style at a predicative 
 - PM never states comprehension as a proposition, and PM's proofs in ✱13–✱25, ✱30–✱38, ✱40–✱43 and ✱50–✱52, as formalized here, do not
   use it: ✱12·1 and ✱12·11 give a predicative equivalent of *every* formula, as a function of one argument or
   of two. For example, ✱14·17 gets (∃χ) : χ!x ≡ₓ x = b from ✱12·1 (p. 188).
-- So comprehension is our reading. In release 8.4.0, of the 1540 declarations RedCheck.lean treats as PM
+- So comprehension is our reading. In release 9.0.0, of the 1540 declarations RedCheck.lean treats as PM
   propositions, exactly one uses it, the helper `q12_1_of_var`; besides the rule itself, 222 other
   declarations, none of them a PM proposition, do; their kinds are listed there
   ([VERIFICATION.md](VERIFICATION.md#which-theorem-needs-which-rule)).
@@ -509,7 +509,7 @@ catches evidence supplied other than by the class, directly or through any helpe
 look inside recursors, `casesOn`, `below`/`brecOn`, `noConfusion` or matchers, whose types name every
 constructor, so that a proof by induction on `QThm`, such as `qsound`, does not count as using every
 rule. A declaration uses a rule if either analysis finds it; that is compared with whether the class
-occurs in the declaration's type. Result, in release 8.4.0: 1166 PM propositions use reducibility, 1 uses comprehension
+occurs in the declaration's type. Result, in release 9.0.0: 1166 PM propositions use reducibility, 1 uses comprehension
 (the two analyses agree on all 1540), and 0 disagree with their signatures. The test
 `RedCheckTest.red_with_explicit_evidence` (in RedCheck.lean; from an external review) calls
 `QThm.red1` with explicit evidence and no class: RedCheck flags it, and fails if it does not.
@@ -557,7 +557,7 @@ The theorems derived, StyleCheck's table and RedCheck's report are unchanged.
 
 ## 2. What was built
 
-File lengths are for release 8.4.0.
+File lengths are for release 9.0.0.
 
 | File | Lines | Contents |
 |---|---|---|
@@ -656,7 +656,7 @@ itself. The per-proposition ledgers are `data/star12_ledger.json` to `star14_led
 | **F3** ✱12·1 shape vs the print; choices listed | **pass, against the transcription** | `red1`/`red2` and `q12_1`/`q12_11` match p. 174 term for term ((∃f) first, φx before f!x, ≡ₓ = ✱10·03, ≡ₓ,ᵧ = ✱11·06). Checked against the DP transcription's LaTeX, not against the scan image. Choices: §1 above |
 | **F4** impredicative comprehension not derivable without ✱12·1 | **pass, for a function variable** | ✱12·1 for a second-order function variable of individuals g, (∃f) : g x . ≡ₓ . f!x, is not a theorem of a system without ✱12·1, ✱12·11, with or without comprehension, in each of the four styles, as a schema uniform in the variable family and g (`not_qthm_12_1_nonpred_without_red`). Shown in the Cohen model (PM/Models/Cohen.lean), whose truth values are the regular sets of forcing conditions, for both settings of comprehension. For the setting with comprehension, `qsound_of_predicativeSound` rules out a two-valued countermodel at its own variables in each of the four styles. For the different body (φ) . φ!x, `check_universal_phi_refused_comprehension` (PM/Orders.lean) checks that it fails the predicative order bound at the one-element variable family `U`; whether ✱12·1 at that body is derivable without ✱12·1 is not treated here. Of the four systems of each of the four styles, `ordStruct` validates only the base system (for comprehension: `not_predicativeSound_ordStruct`; [SEMANTICS.md](SEMANTICS.md)) |
 | **F5** one theorem at two sorts | **pass** | PM/Star20.lean check theorems: `q13_15` at ι, (ι)/1, ((ι)/1)/2 (`check_star13_15_typical_ambiguity`); `q13_101` at ι and (ι)/1 (`check_star13_101_typical_ambiguity`). In use: `q20_13` and `q20_14` use `q13_15`, `q13_16`, `q13_195` at `pred1 a`, hence ✱12·1 at `pred1 (pred1 a)` |
-| **S1** every PM theorem under every style (maintainer, Q1 and Q3) | **pass** | `StyleCheck.lean`, in release 8.4.0: each of the 1540 PM propositions instantiates in `Sys.full` of each of the four styles (matrix / lowest order × p. 55 / p. 54): 1540/1540 each; 0 without a parameter `S`; per system, in every style: reducibility 1539, predicative 374, base 373 (the 1166 that take `Reducibility` and the 1 that takes `Comprehension` drop out as expected). Consistency in every style: `consistent_of_style` (finite model, no axioms), `consistent_collapse_of_style` (collapse model, classical axioms) |
+| **S1** every PM theorem under every style (maintainer, Q1 and Q3) | **pass** | `StyleCheck.lean`, in release 9.0.0: each of the 1540 PM propositions instantiates in `Sys.full` of each of the four styles (matrix / lowest order × p. 55 / p. 54): 1540/1540 each; 0 without a parameter `S`; per system, in every style: reducibility 1539, predicative 374, base 373 (the 1166 that take `Reducibility` and the 1 that takes `Comprehension` drop out as expected). Consistency in every style: `consistent_of_style` (finite model, no axioms), `consistent_collapse_of_style` (collapse model, classical axioms) |
 | **S2** `styles_equiv` (maintainer, item (i)) | **pass** | PM/StylesEquiv.lean: with reducibility, any two styles derive the same `QThm` theorems, for either setting of comprehension. Kernel-checked induction (`restyle`), no axioms; uses ✱12·1/✱12·11 (RedCheck). Without reducibility, with comprehension: no two of the four styles prove the same formulas at every variable family (`styles_not_equiv`, PM/StylesDiffer.lean), by three schemas each uniform in the variable family and, where it has one, in its function variable (`p54`, `p171`, `red2Idle`), refuted in three variants of the Cohen model, each sound, at its own variables, for the systems without ✱12·1, ✱12·11 of some styles (PM/Models/Graded.lean; §1, decision 3). Open: whether the matrix style with the p. 55 reading proves `p171` (§6) |
 | **S3** currying (maintainer, item (ii)) | **pass** | `curry_order`, `phi_x_two_views`, golden tests (PM/Pred/Curry.lean) |
 | **S4** p. 56 second clause vs lowest order (maintainer, item (iii)) | **no case exists within this encoding** | `second_clause_iff_lowestOrder`, `second_clause_matrix_iff`, `anyLe_iff_le_maxL` (proofs, no axioms); `ClauseSearch.lean`: 2,784,780 cases, 0 disagreements, comparing the same definitions. Both partial applications are evaluated at `()` in `U` with the same body order, so the result is the arithmetic O ≤ a + 1 ∨ O ≤ b + 1 ↔ O ≤ max a b + 1; it does not show that the encoding captures PM's "assignment of values", nor extend to arbitrary variable families. Not added as a style (none needed within this encoding) |
@@ -713,11 +713,11 @@ itself. The per-proposition ledgers are `data/star12_ledger.json` to `star14_led
     joined by Comp under ✱10·11·28). The elimination at the end is ✱10·23 plus Comm, 2 lines.
   - The remaining ✱13 proofs reach ✱12·1 only through ✱13·101, at no further cost (✱14·17, ✱14·171 and ✱20 cite ✱12·1 directly).
   - Each direct use in ✱20 costs 1–2 lines, mostly turning ψ ≡ₓ φ! into φ! ≡ₓ ψ (✱10·32 under ∃).
-- **Build:** `lake build`, 110 jobs in release 8.4.0.
+- **Build:** `lake build`, 110 jobs in release 9.0.0.
 
 ## 4. Axioms
 
-In release 8.4.0, `AxiomCheck.lean` lists 4643 names: every public theorem under `PM/`, check theorems
+In release 9.0.0, `AxiomCheck.lean` lists 4643 names: every public theorem under `PM/`, check theorems
 included, and the public definitions whose names contain "model" ([VERIFICATION.md](VERIFICATION.md)); 4636
 report no axioms. The other 7 are the
 three propositional metatheorems and four declarations of the classical collapse model (below). Every PM
@@ -734,7 +734,7 @@ PM/Found9/NoDummy.lean (`complete_AE_russell`, `drinker_russell`, `rep_iff_prene
 `second_clause_iff_lowestOrder`, `anyLe_iff_le_maxL`, `lvl_iff_order`, `lvlArg_iff_orderArg`, the trap
 theorems and the golden theorems are axiom-free.
 
-`AllAxioms.lean`: all 7759 declarations under `PM` in release 8.4.0 and all 78 private declarations of the PM modules
+`AllAxioms.lean`: all 7759 declarations under `PM` in release 9.0.0 and all 78 private declarations of the PM modules
 (`_private.PM.…`, skipped before an external review; none uses an axiom). Exactly 40 use an axiom:
 
 | Declarations | Axioms | Why |

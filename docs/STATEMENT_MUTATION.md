@@ -453,7 +453,7 @@ has been replaced by `True` and recompiled.
 term. For these the comparison on normal forms gives up, so all were compared directly. The term analysis of Part 1, on the
 whole of that release, finds none of 4,528 hypotheses unused in 4,374 theorems.
 
-✱50–✱52 were run alone in the same way in release 8.4.0: 137 statements and 1,028 mutants, none accepted by the proof term. The
+✱50–✱52 were run alone in the same way in release 9.0.0: 137 statements and 1,028 mutants, none accepted by the proof term. The
 term analysis of Part 1, on the whole of that release, finds none of 5,064 hypotheses unused in 4,777 theorems.
 
 Mutants by operator, with the number that are tautologies:

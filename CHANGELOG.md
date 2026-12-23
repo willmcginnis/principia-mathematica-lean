@@ -10,12 +10,17 @@ when a claim is withdrawn, **minor** for new results (new figures, rows or pages
 changes no figure and no claim; a change to layout alone, with nothing withdrawn, is minor if it adds a page
 and a patch otherwise. The latest version and its date are also in [CITATION.cff](CITATION.cff).
 
-## 8.4.0 — 2026-12-23
+## 9.0.0 — 2026-12-23
 
 Identity and diversity as relations, unit classes, and 1 as the class of all unit classes: ✱50–✱52 (Vol I, pp. 349–367), all
 137 numbered propositions and the 4 definitions. They are the first chapters of Part II. 1,514 of the 3,235 numbered
-assertions of Volume I are proved. No released Lean statement changes, and no released claim is withdrawn.
+assertions of Volume I are proved. No released Lean statement changes. One released claim is narrowed, so it is a major
+release.
 
+- **Claim narrowed: that every expression of a class or a relation in PM's notation is extensional** (pp. 200, 213).
+  docs/PM_CLAIMS.md (D1, D3) and docs/ROADMAP.md said so without restriction. It is proved for expressions of classes of terms
+  and of relations between terms, a term being an individual or a function (`clsExpr_ext`, `relExpr_ext`). The general result
+  at higher types is open. The theorems are the same as before.
 - **What is proved.** The relations I and J of identity and diversity (✱50, 51 propositions), the unit class ι'x and ῐ'α, "the
   only member of α" (✱51, 51), and 1 (✱52, 35). Here x and the members of α are things of any kind: individuals or functions,
   classes, or relations. The proofs use PM's axiom of reducibility, and none of Lean's axioms. Each proposition has a
@@ -46,9 +51,6 @@ assertions of Volume I are proved. No released Lean statement changes, and no re
 - **The text.** docs/FIDELITY.md has notes on the three chapters: where the Gutenberg transcription differs from the 1910
   print, and three slips of the print, in the proofs of ✱50·54 and ✱50·56 and in the number of ✱52·46. An AI model read the page
   images, and a person's check is still to come.
-- **The extensionality of PM's expressions** (pp. 200, 213) is proved, as before, for expressions of classes of terms and of
-  relations between terms, a term being an individual or a function. docs/PM_CLAIMS.md (D1, D3) and docs/ROADMAP.md now
-  say so. The general result at higher types is open.
 - **Not done.** ✱50–✱52 have no export names yet, and docs/REDUCIBILITY_MAP.md does not cover ✱30–✱52. The next chapter is ✱53.
 
 <details><summary>Figures measured again: build, axioms, ledger rows, mutation</summary>
