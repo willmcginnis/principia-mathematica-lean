@@ -108,7 +108,7 @@ SUBJECT = {2: "immediate consequences of the primitive propositions", 3: "the lo
            53: "miscellaneous propositions involving unit classes",
            54: "cardinal couples",
            55: "ordinal couples",
-           56: "the ordinal number 2ᵣ"}
+           56: "the ordinal number 2ᵣ", 60: "sub-classes"}
 
 # Chapters that the tables count by ✱10's method but that are also formalized by their own method, which the
 # tables do not count: the directory, the ledger and the page that reports the results by that method. Shown
@@ -605,7 +605,8 @@ PARTS = [("Propositional logic", (1, 2, 3, 4, 5), "range"),
          ("Miscellaneous propositions involving unit classes", (53,), "chapters"),
          ("Cardinal couples", (54,), "chapters"),
          ("Ordinal couples", (55,), "chapters"),
-         ("The ordinal number 2ᵣ", (56,), "chapters")]
+         ("The ordinal number 2ᵣ", (56,), "chapters"),
+         ("Sub-classes", (60,), "chapters")]
 WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
 
 
