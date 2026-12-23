@@ -99,7 +99,7 @@ proofs this way.
 Since counting glue one way or the other is a choice, `data/fidelity_counts.py` gives three counts of
 `pm-lines` / `pm-lines+extra` for each chapter with a ledger. All three are shown here; that is the
 maintainer's decision ([TYPES_DESIGN.md](TYPES_DESIGN.md) §5, Q7). The counts are for
-release 10.0.0 (`python3 data/fidelity_counts.py`).
+release 11.0.0 (`python3 data/fidelity_counts.py`).
 
 | Chapter | strict (all glue extra) | as recorded (`fidelity`) | all glue tacit |
 |---|---|---|---|
@@ -605,7 +605,7 @@ defined, that 1 + 1 = 2" (p. 379).
   proved here too, and not ✱54·43.
 - The Lean statement is the printed one, and its one assumption is the axiom of reducibility. No condition is asked of α and β,
   since α ∈ 1 and β ∈ 1 assert that predicative functions give them.
-- The proof compares with PM's Dem. as follows. For x and y that predicative functions give, `qcoupleTwo` is ✱54·26 for their
+- The proof compares with PM's Dem. as follows. For values of the apparent variables x and y, `qcoupleTwo` is ✱54·26 for their
   unit classes, and ✱51·231 completes the equivalence through x ≠ y. The equivalence is then reversed. PM's step by ✱13·12 is
   here the extensionality of the proposition in α and in β. PM takes x and y together, by ✱11·11·35 and ✱11·54. `qoneElim2`
   takes α and β one after the other, each by ✱10·11·23 and ✱52·1.
@@ -973,8 +973,9 @@ functions give the letters, as R ∈ 2̇ and R = x ↓ y do. ✱56·18 is differ
 gives x. If none does, all three members are true.
 
 The proofs of ✱56·24 and ✱56·25 take two variables that the formula does not show, one of type `V k.ty` and one of type `V l.ty`,
-which give an x and a y for x ↓ y. They are for ∃!2̇, since there has to be a couple: where there are no individuals, ∃!2̇ is
-not a theorem for relations between individuals (`not_qthm_star56_24_no_individuals`). ∃!−2̇ is proved by Λ̇ without the
+which give an x and a y for x ↓ y. They are for ∃!2̇, for which we need a couple. For relations between individuals,
+no system on `emptyModel.den` proves ∃!2̇, the first conjunct of ✱56·24 (`not_qthm_star56_24_no_individuals`). `emptyModel` is a
+model without individuals (PM/Models/Finite.lean). ∃!−2̇ is proved by Λ̇ without the
 variables. For relations between classes or relations ∃!2̇ is also proved without them (`check_star56_24_classes`).
 
 **✱60 and ✱61.** Of the 47 propositions of ✱60, 24 have a condition, and of the 44 of ✱61, 22. In all 46 it is that some predicative
@@ -1419,11 +1420,11 @@ premise that PM does not print ([above](#conditions-that-pm-does-not-print)).
     p. 394), and the published lists of the authors have no entry for them.
 
   In statements the transcription differs from the print in these places, and the statements here follow the print: "∃!" for the E! of
-  ✱60·14, ✱60·15, ✱61·14 and ✱61·15; the statement of ✱60·371 in the place of that of ✱60·38; "Λ̇ ∈ Rl'P" for the ∃!Rl'P of ✱61·31; and 2
-  for the 2̇ of ✱61·391. In the Dem.s it has "∃." for "≡." in the line of ✱60·38 that cites ✱60·21 and ✱10·1, "✱2·621·68" for ✱22·621·68 in
-  ✱60·45, and "✱40·1" for ✱40·11 in ✱60·5; in ✱60·53 it has the authors' correction. In the summary on p. 406 it has lost the braces of
-  ✱60·01, which it has on p. 407. It puts the beginning of p. 411 before the remark on ✱60·61, which is printed on p. 410. In the scan of the second edition (1925,
-  pp. 389–394) no numbered statement is changed. Awaiting a human check.
+  ✱60·14, ✱60·15, ✱61·14 and ✱61·15; the statement of ✱60·371 in the place of that of ✱60·38; "Λ̇ ∈ Rl'P" for the ∃!Rl'P of ✱61·31; and
+  2 for the 2̇ of ✱61·391. In the Dem.s it has "∃." for "≡." in the line of ✱60·38 that cites ✱60·21 and ✱10·1, "✱2·621·68" for
+  ✱22·621·68 in ✱60·45, and "✱40·1" for ✱40·11 in ✱60·5; in ✱60·53 it has the authors' correction. In the summary on p. 406 it has lost
+  the braces of ✱60·01, which it has on p. 407. It puts the beginning of p. 411 before the remark on ✱60·61, which is printed on p. 410.
+  In the scan of the second edition (1925, pp. 389–394) no numbered statement is changed. Awaiting a human check.
 
 </details>
 

@@ -269,8 +269,8 @@ theorem q52_41 [Reducibility S] (α : Sym V (.cls k)) :
       _ ≡ symEx (fun x => symEx fun y => QF.and (QF.and (x ∈ₖ α) (y ∈ₖ α)) (x ≠ₖ y)) :=
           qiffTrans (qiffNeg (qiffSymm (q11_521 _ _))) (qiffSymm (QL.t4_13 _)))    -- [✱11·52]
 
-/-- What holds of ŷ(y = x) for every x holds of α if α ∈ 1, for an extensional proposition: [✱13·13.Exp] [✱10·11·23]
-    [✱52·1]. -/
+/-- What holds of ŷ(y = x) at every value of the apparent variable x holds of α if α ∈ 1, for an extensional proposition:
+    [✱13·13.Exp] [✱10·11·23] [✱52·1]. -/
 theorem qoneElim [Reducibility S] {C : Sym V (.cls k) → QF V} (hC : Kind.Ext S (Arg.el (.cls k)) C)
     (h : ∀ φ, QThm S (C (symUnit (Arg.app k φ)))) (α : Sym V (.cls k)) : QThm S (imp (α ∈ₖ 𝟏ₖ) (C α)) :=
   qsyl (qiffMp (q52_1 α)) (QThm.mp (q10_11 fun φ => qsyl

@@ -575,7 +575,7 @@ def ops : Array String := #["orAnd", "dropAntecedent", "iffImp", "negate"]
 
 /-! ## Comparing a proof's type with a mutant
 
-`direct` asks the kernel `Kernel.isDefEq env {} pty mty` of the two terms as they are. `normal`
+`direct` has the kernel check `fun h => h` against `pty → mty`, the two terms as they are. `normal`
 first takes each term to its normal form by the kernel's own reductions and asks `Kernel.isDefEq`
 of the two normal forms; `both` does the two and records both verdicts. -/
 
@@ -1284,7 +1284,8 @@ def targetsF (only : Option (Array Name) := none) : MetaM (Array (Name × String
       out := out.push (c, (s.drop 1).toString, ci.type, Expr.const c [])
   return out
 
-/-- Targets from ✱9 on: the numbered propositions `q…`, `QL.t…`, `F9.f…`. -/
+/-- Targets from ✱9 on: the theorems concluding in `QThm` or `Thm9` named `q`, `QL.t` or `F9.f` and a number and nothing
+    else, the generated lifts and helpers such as `q10_11_27` among them. -/
 def targetsQ : MetaM (Array (Name × String × Expr × Expr)) := do
   let env ← getEnv
   let isNum (s : String) (p : String) : Bool :=

@@ -97,7 +97,7 @@ theorem qfillUnit [Reducibility S] (α : Sym V (.cls k)) {x : Sym V k} (hx : QTh
 
 /-! ## Under (∃x, y) -/
 
-/-- If G(z, y) implies that A is equivalent to z = x, for all z and y that predicative functions give, then
+/-- If G(z, y) implies that A is equivalent to z = x, for all values of the apparent variables z and y, then
     `(∃z, y) . G(z, y) : A : ≡ . (∃y) . G(x, y)`, for a G extensional in z and an x that a predicative function gives
     (✱11·45, ✱13·195). -/
 theorem qpickFirst [Reducibility S] {G : Sym V k → Sym V l → QF V} (hG : ∀ y, Kind.Ext S (Arg.el k) fun z => G z y)
@@ -113,7 +113,7 @@ theorem qpickFirst [Reducibility S] {G : Sym V k → Sym V l → QF V} (hG : ∀
         q10_11_281 fun _ => qiffTrans (qex_and_perm _ _) (QL.t4_3 _ _)
     _ ≡ symEx (fun y => G x y) := QThm.mp hx (qsym13_195Under (ψ := fun z => symEx fun y => G z y)
         (Kind.ext_ex fun θ => hG (Arg.app l θ)) (QL.t2_08 _))                     -- ✱13·195
-/-- If G(z, y) implies that A is equivalent to y = x, for all z and y that predicative functions give, then
+/-- If G(z, y) implies that A is equivalent to y = x, for all values of the apparent variables z and y, then
     `(∃z, y) . G(z, y) : A : ≡ . (∃z) . G(z, x)`, for a G extensional in y and an x that a predicative function gives. -/
 theorem qpickSecond [Reducibility S] {G : Sym V k → Sym V l → QF V} (hG : ∀ z, Kind.Ext S (Arg.el l) (G z))
     {A : QF V} {x : Sym V l} (hx : QThm S (symGiven x))

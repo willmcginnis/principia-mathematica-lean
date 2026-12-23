@@ -738,7 +738,7 @@ theorem qdomGiven [Reducibility S] (R : Sym V (.rel k l)) (G : Sym V (.cls k) �
 theorem qnullPut [Reducibility S] {G : Sym V (.cls (.cls k)) → QF V} (hG : Kind.Ext S (Arg.el (.cls (.cls k))) G)
     (h : QThm S (imp H (G (symUnit Λₖ)))) : QThm S (imp H (symDesc (ιₖ ʻₖ Λₖ) G)) :=
   qsyl h (qiffMpr ((qrelIota.is qgivenNull).at hG))
-/-- ŷ(yRx) = Λ, if R = Λ̇ and a predicative function gives x: R⃗'x = Λ. -/
+/-- ŷ(yRx) = Λ, if R = Λ̇, for a value of the apparent variable x: R⃗'x = Λ. -/
 theorem qrefClsNull [Reducibility S] (R : Sym V (.rel k l)) (θ : V l.ty) :
     QThm S (imp (R =ₖ Λ̇ₖ) (symRefCls R (Arg.app l θ) =ₖ Λₖ)) :=
   qsyl (q10_11_21 fun φ => qsyl (qextHoldsAny (Arg.app k φ) (Arg.app l θ) R Λ̇ₖ) (qsyl (QL.t3_26 _ _)

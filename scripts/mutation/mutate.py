@@ -9,8 +9,8 @@
 Both first run `lake build` on the modules the meta-program imports, so that what is analysed is the
 proofs in the sources; then scripts/mutation/StatementMutation.lean (Part 1, unused hypotheses, on every
 theorem written in the source; Part 2, statement mutants checked against the original proof term by
-the kernel: in --quick on a fixed sample of ✱1–✱5, in --full on all of ✱1–✱5 and on every numbered
-proposition from ✱9 on). --full adds two recompilations:
+the kernel: in --quick on a fixed sample of ✱1–✱5, in --full on all of ✱1–✱5 and, from ✱9 on, on
+the theorems named by a PM number alone). --full adds two recompilations:
 
   re-elaboration   each mutant that is a tautology of a ✱1–✱5 statement proved in a replay file (and
                    every 10th of the others, and the unchanged statement as a control) is compiled with
@@ -34,13 +34,14 @@ which the kernel is stopped is "not decided": it is neither rejected nor accepte
 listed by statement, and it makes the run fail unless expected.json lists it.
 
 Findings already examined and accepted are listed, with their classification, in
-scripts/mutation/expected.json; anything else makes the run fail. The same file has the number of statements
-and mutants of each module (`counts`): --full fails if a module has more or fewer, so that a part of the check
-cannot fall away unseen. After a chapter is added, put in the numbers that the run prints. Working files go to
-.lake/mutation/.
+scripts/mutation/expected.json; anything else makes the run fail. The same file has, for each module, the number of
+statements and mutants and a digest of which they are (`counts` for --full, `quick` for --quick): the run fails if they
+are others, so that a part of the check cannot fall away unseen. After a chapter is added, put in what the run
+prints. Working files go to .lake/mutation/.
 """
 import argparse
 import concurrent.futures as cf
+import hashlib
 import json
 import os
 import re
@@ -55,6 +56,10 @@ LEAN_FILE = "scripts/mutation/StatementMutation.lean"
 EXPECTED = ROOT / "scripts" / "mutation" / "expected.json"
 WORK = ROOT / ".lake" / "mutation"
 ERROR = re.compile(r"^(?P<file>[^\n]*?):(?P<line>\d+):(?P<col>\d+): error")
+MESSAGE = re.compile(r"^[^\n]*?:\d+:\d+: (?:error|warning|info)", re.M)
+# errors that say Lean gave up, not that the proof is wrong
+GAVE_UP = re.compile(r"\(deterministic\) timeout|deterministic timeout|maximum recursion depth|deep recursion|"
+                     r"maximum number of heartbeats|excessive memory|out of memory|stack overflow", re.I)
 REELAB_SAMPLE = 10   # every n-th non-tautological mutant is re-elaborated too
 HYP_SAMPLE = 25      # every n-th hypothesis of a term-mode proof is recompiled too
 MEMORY_MB = 8000     # the meta-program's memory (`lean -M`): a kernel comparison that meets it is not decided
@@ -68,6 +73,21 @@ def lean(path, env=None, options=()):
     out = r.stdout + r.stderr
     lines = {int(m.group("line")) for m in map(ERROR.match, out.splitlines()) if m}
     return r.returncode, lines, out
+
+
+def no_verdict(rc, errs, out):
+    """Why this end of Lean says nothing about the file: None if Lean exits 0 without an error, or exits 1 and
+    says where the errors are. A signal, no memory left, a panic or any other end is no verdict."""
+    if rc != (1 if errs else 0):
+        return f"Lean ended with exit code {rc}"
+    return "Lean panicked" if "PANIC" in out else None
+
+
+def gave_up(out):
+    """The lines of the errors by which Lean says that it stopped at a limit (steps, recursion, memory)."""
+    starts = [m.start() for m in MESSAGE.finditer(out)] + [len(out)]
+    texts = [out[a:b] for a, b in zip(starts, starts[1:])]
+    return {int(m.group("line")) for t in texts if (m := ERROR.match(t)) and GAVE_UP.search(t)}
 
 
 def module_lines(module, cache={}):
@@ -121,13 +141,29 @@ def has_script(st):
     return st["isF"] and st["module"] in ("PM.Replay", "PM.Replay2", "PM.Derived")
 
 
+def unclassified(stmts, muts):
+    """A mutant of ✱1–✱5 that cannot be put to its proof script as it should: whether it is a tautology is not
+    known, so that it would only be sampled, or it has no source, or one with a part that was not rendered. Returns the
+    problems; the statements themselves, which are the controls, are asked for the same."""
+    of_f = {s["decl"] for s in stmts if s["isF"]}
+    problems = []
+    for r in [*(s for s in stmts if s["isF"]), *(m for m in muts if m["decl"] in of_f)]:
+        why = ("whether it is a tautology is not known" if r.get("taut") is None else
+               "it has no source" if not r.get("src") else
+               "a part of it was not rendered" if "?" in r["src"] else None)
+        if why:
+            problems.append(f"not classified: {r['decl']}" + (f":{r['op']}#{r['i']}" if r["part"] == "mut" else "")
+                            + f" ({why})")
+    return problems
+
+
 def reelab_files(stmts, muts):
     """One file per theorem: the control, then each selected mutant, each in its own namespace with
-    the statement's definition replaced. Returns [(path, decl, [(key, first line, last line)])]."""
+    the statement's definition replaced. Returns [(path, decl, [(key, first line, the theorem's first line, last
+    line)])]. Every mutant is classified (`unclassified`), or the run has failed."""
     by_decl = defaultdict(list)
     for m in muts:
-        if m["src"]:
-            by_decl[m["decl"]].append(m)
+        by_decl[m["decl"]].append(m)
     d = WORK / "reelab"
     d.mkdir(parents=True, exist_ok=True)
     files = []
@@ -147,9 +183,10 @@ def reelab_files(stmts, muts):
         blocks = []
         for k, (key, src) in enumerate(chosen):
             first = len(text) + 1
-            text += [f"namespace PM.Mut{k}", *opens, f"def {sdef} {binders} : F := {src}", *theorem,
-                     f"end PM.Mut{k}"]
-            blocks.append((key, first, len(text)))
+            text += [f"namespace PM.Mut{k}", *opens, f"def {sdef} {binders} : F := {src}"]
+            start = len(text) + 1
+            text += [*theorem, f"end PM.Mut{k}"]
+            blocks.append((key, first, start, len(text)))
         path = d / (st["decl"].replace(".", "_") + ".lean")
         path.write_text("\n".join(text) + "\n")
         files.append((path, st["decl"], blocks))
@@ -162,10 +199,25 @@ def run_reelab(stmts, muts, jobs):
     results = []
     with cf.ThreadPoolExecutor(jobs) as ex:
         for (path, decl, blocks), (rc, errs, out) in zip(files, ex.map(lambda f: lean(f[0]), files)):
-            for key, a, b in blocks:
-                ok = not any(a <= n <= b for n in errs)
-                results.append({"decl": decl, "key": key, "compiles": ok,
-                                "taut": True if key == "control" else tautOf[(decl, key)]})
+            results += reelab_results(decl, blocks, rc, errs, out, tautOf)
+    return results
+
+
+def reelab_results(decl, blocks, rc, errs, out, tautOf):
+    """What Lean's answer to one file says of the control and of each mutant in it: `compiles`, or `noVerdict` with
+    the reason. Only an error in the theorem is a rejection. One in the mutant's own definition is a fault of the
+    rendering; one by which Lean gave up at a limit, an error outside every block, and an end of Lean that is no verdict
+    (`no_verdict`) say nothing about the proof."""
+    stopped = no_verdict(rc, errs, out)
+    if not stopped and any(not any(a <= n <= b for _, a, _, b in blocks) for n in errs):
+        stopped = "an error outside the statements"
+    limits, results = gave_up(out), []
+    for key, a, start, b in blocks:
+        inside = {n for n in errs if a <= n <= b}
+        why = (stopped or ("an error in the mutant's own definition" if any(n < start for n in inside) else
+                           "Lean stopped at a limit" if inside & limits else None))
+        results.append({"decl": decl, "key": key, "compiles": None if why else not inside, "noVerdict": why,
+                        "taut": True if key == "control" else tautOf[(decl, key)]})
     return results
 
 
@@ -264,11 +316,9 @@ def run_hyps(hyps, jobs):
     with cf.ThreadPoolExecutor(jobs) as ex:
         for (h, why, path), (rc, errs, out) in zip(work, ex.map(lambda w: lean(w[2]), work)):
             before = any(n < h["line"] - 1 for n in errs)
-            # Lean exits 1 and says where the error is, or exits 0; any other end (a signal, no memory
-            # left) says nothing about the hypothesis
-            verdict = rc == 1 if errs else rc == 0
+            stopped = no_verdict(rc, errs, out) or ("Lean stopped at a limit" if gave_up(out) else None)
             results.append({**h, "why": why, "compiles": rc == 0 and not errs, "harness": before,
-                            "crashed": None if verdict else rc, "file": str(path.relative_to(ROOT))})
+                            "noVerdict": stopped, "file": str(path.relative_to(ROOT))})
     return results
 
 
@@ -336,37 +386,52 @@ def compare_coverage(recs, modules, only):
     return problems
 
 
+def digest(stmts, muts):
+    """A digest of which statements and mutants there are: each mutant by its statement, its operator, its number and
+    its text. It does not depend on the order of the records."""
+    items = [[s["decl"]] for s in stmts] + [[m["decl"], m["op"], m["i"], m["src"] or m["mutant"]] for m in muts]
+    return hashlib.sha256("\n".join(sorted(map(json.dumps, items))).encode()).hexdigest()[:16]
+
+
 def count_mutants(stmts, muts):
-    """{module: [statements, mutants]}, the mutants counted by their records."""
-    n, counts = Counter(m["decl"] for m in muts), defaultdict(lambda: [0, 0])
-    for s in stmts:
-        counts[s["module"]][0] += 1
-        counts[s["module"]][1] += n[s["decl"]]
-    return dict(sorted(counts.items()))
+    """{module: [statements, mutants, digest]}, the mutants counted by their records."""
+    module = {s["decl"]: s["module"] for s in stmts}
+    out = {}
+    for name in sorted(set(module.values())):
+        ss = [s for s in stmts if s["module"] == name]
+        ms = [m for m in muts if module.get(m["decl"]) == name]
+        out[name] = [len(ss), len(ms), digest(ss, ms)]
+    return out
 
 
-def count_report(stmts, muts, expected=None):
+def count_report(stmts, muts, listed=None):
     """Nothing fell away unseen. Returns the problems: a statement without a mutant, one whose record gives
-    another number than the records of its mutants, and, if `expected` is given (--full), a module whose
-    numbers of statements and mutants are not those that expected.json lists under `counts`."""
+    another number than the records of its mutants, a statement or a mutant with two records, and, if `listed` is given (what
+    expected.json lists for --full under `counts`, for --quick under `quick`), a module whose statements and mutants
+    are not those listed, by their numbers and their digest."""
     n = Counter(m["decl"] for m in muts)
     problems = [f"no mutant of {s['decl']}" for s in stmts if not n[s["decl"]]]
     problems += [f"{s['decl']}: its record gives {s['mutants']} mutants, and {n[s['decl']]} have a record"
                  for s in stmts if s["mutants"] != n[s["decl"]]]
     problems += [f"a mutant of {d}, which has no record" for d in sorted(set(n) - {s["decl"] for s in stmts})]
-    if expected is None:
+    problems += [f"two records of the statement {d}" for d, k in Counter(s["decl"] for s in stmts).items() if k > 1]
+    problems += [f"two records of the mutant {d}:{op}#{i}"
+                 for (d, op, i), k in Counter((m["decl"], m["op"], m["i"]) for m in muts).items() if k > 1]
+    if listed is None:
         return problems
-    found, listed = count_mutants(stmts, muts), expected["counts"]
-    wrong = [m for m in sorted({*found, *listed}) if found.get(m, [0, 0]) != listed.get(m, [0, 0])]
+    found, none = count_mutants(stmts, muts), [0, 0, None]
+    wrong = [m for m in sorted({*found, *listed}) if found.get(m, none) != listed.get(m, none)]
     for m in wrong:
-        (a, b), (c, d) = found.get(m, [0, 0]), listed.get(m, [0, 0])
-        problems.append(f"counts of {m}: {a} statements and {b} mutants, where expected.json lists {c} and {d}")
+        (a, b, x), (c, d, y) = found.get(m, none), listed.get(m, none)
+        problems.append(f"counts of {m}: {a} statements and {b} mutants, where expected.json lists {c} and {d}"
+                        if (a, b) != (c, d) else
+                        f"mutants of {m}: as many as expected.json lists, but not the same (digest {x}, listed {y})")
     if wrong:
         print("The counts of this run, for expected.json if the change is meant:\n  "
               + ", ".join(f"{json.dumps(m)}: {json.dumps(c)}" for m, c in found.items()))
     else:
         print(f"Statements and mutants of each of the {len(found)} modules: as listed in expected.json, "
-              f"{sum(a for a, _ in found.values())} and {sum(b for _, b in found.values())} in all")
+              f"{sum(c[0] for c in found.values())} and {sum(c[1] for c in found.values())} in all")
     return problems
 
 
@@ -460,6 +525,7 @@ def main():
         problems = compare_report(recs)
         audit_report(recs)
         missed = compare_coverage(recs, args.modules, args.only)
+        missed += count_report([r for r in recs if r["part"] == "stmt"], [r for r in recs if r["part"] == "mut"])
         print(f"wall time: {time.time() - t0:.0f} s (lake build {t_build:.0f} s)")
         if problems:
             print("FAILED: the two comparisons differ:\n  " + "\n  ".join(problems))
@@ -499,7 +565,9 @@ def main():
 
     stmts = [r for r in recs if r["part"] == "stmt"]
     muts = [r for r in recs if r["part"] == "mut"]
-    problems += count_report(stmts, muts, expected if args.full else None)
+    problems += count_report(stmts, muts, expected["counts" if args.full else "quick"])
+    not_classified = unclassified(stmts, muts)
+    problems += not_classified
     for r in (r for r in recs if r["part"] == "notTaken"):
         print(f"Numbered theorems that Part 2 does not take, with a suffix or in a namespace of their own: "
               f"{len(r['decls'])}")
@@ -543,21 +611,25 @@ def main():
 
     if args.full:
         t1 = time.time()
-        re_res = run_reelab(stmts, muts, args.jobs)
+        # an unclassified mutant has failed the run; nothing is re-elaborated then, so that none is passed over
+        re_res = [] if not_classified else run_reelab(stmts, muts, args.jobs)
         t_re = time.time() - t1
         ctrl = [r for r in re_res if r["key"] == "control"]
-        bad = [r["decl"] for r in ctrl if not r["compiles"]]
+        bad = [r["decl"] for r in ctrl if r["compiles"] is False]
         mres = [r for r in re_res if r["key"] != "control"]
         surv = [r for r in mres if r["compiles"]]
         print(f"Re-elaboration of ✱1–✱5 proof scripts: {len(ctrl)} controls ({len(bad)} fail), "
               f"{sum(r['taut'] is True for r in mres)} tautological mutants and "
-              f"{sum(r['taut'] is not True for r in mres)} others; {len(surv)} still compile ({t_re:.0f} s)")
+              f"{sum(r['taut'] is not True for r in mres)} others; {len(surv)} still compile, "
+              f"{sum(r['compiles'] is None for r in re_res)} without a verdict ({t_re:.0f} s)")
         prim = {s["decl"] for s in stmts if s["isF"] and not has_script(s)}
         ptaut = [m for m in muts if m["decl"] in prim and m["taut"] is True]
         print(f"  not re-elaborated: {len(prim)} primitive propositions (Thm's constructors, no proof "
               f"script), {len(ptaut)} tautological mutants ({sum(m['op'].split()[0] != 'swap' for m in ptaut)} not "
               f"renamings); checked against the proof term only")
         problems += [f"re-elaboration control fails: {d}" for d in bad]
+        problems += [f"no verdict on {r['decl']}:{r['key']}, re-elaborated: {r['noVerdict']}" for r in re_res
+                     if r["compiles"] is None]
         known = {e["id"] for e in expected["scriptSurvivors"]}
         for r in surv:
             key = f"{r['decl']}:{r['key']}"
@@ -580,8 +652,7 @@ def main():
         for why, n in Counter(r["skipped"] for r in skipped).items():
             print(f"  not editable: {n} ({why})")
         problems += [f"harness: error before {r['decl']} in {r['file']}" for r in harness]
-        problems += [f"no verdict: Lean ended with exit code {r['crashed']} on {r['file']}" for r in ran
-                     if r["crashed"] is not None]
+        problems += [f"no verdict: {r['noVerdict']} on {r['file']}" for r in ran if r["noVerdict"]]
         known = {e["id"] for e in expected["droppableHypotheses"]}
         for r in comp:
             key = f"{r['decl']}:{r['binder']}"

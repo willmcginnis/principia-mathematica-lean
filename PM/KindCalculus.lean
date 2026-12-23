@@ -153,7 +153,7 @@ theorem qextSubL [Reducibility S] (β : Sym V (.cls k)) : Kind.Ext S (Arg.el (.c
 theorem qextSubR [Reducibility S] (α : Sym V (.cls k)) : Kind.Ext S (Arg.el (.cls k)) fun β => α ⊂ₖ β :=
   Kind.ext_all fun φ => Kind.ext_imp (Kind.ext_const _) (qextMemCls (Arg.app k φ))
 
-/-- `X ∈ κ . ⊃ . GX` for any X, from the same for each X that a predicative function gives, if G is extensional. -/
+/-- `X ∈ κ . ⊃ . GX` for any X, from the same for every value of the apparent variable X, if G is extensional. -/
 theorem qofMem [Reducibility S] {G : Sym V k → QF V} (hG : Kind.Ext S (Arg.el k) G) (κ : Sym V (.cls k))
     (h : ∀ φ, QThm S (imp (Arg.app k φ ∈ₖ κ) (G (Arg.app k φ)))) (X : Sym V k) : QThm S (imp (X ∈ₖ κ) (G X)) :=
   qimpMpH (QL.t2_08 _) (qsyl (qmemGiven X κ)
@@ -304,8 +304,8 @@ theorem qextHoldsR [Reducibility S] (R : Sym V (.rel k l)) (X : Sym V k) :
 theorem qextHoldsAny [Reducibility S] (X : Sym V k) (Y : Sym V l) :
     Kind.Ext S (Arg.el (.rel k l)) fun R => symHolds X R Y := (Arg.isRel k l).ext_holds X Y
 
-/-- `XRY . ⊃ . G(X, Y)` for any X and Y, from the same for those that predicative functions give, if G is extensional in
-    each argument. -/
+/-- `XRY . ⊃ . G(X, Y)` for any X and Y, from the same for all values of the apparent variables X and Y, if G is
+    extensional in each argument. -/
 theorem qofHolds [Reducibility S] {G : Sym V k → Sym V l → QF V} (h1 : ∀ Y, Kind.Ext S (Arg.el k) fun X => G X Y)
     (h2 : ∀ X, Kind.Ext S (Arg.el l) (G X)) (R : Sym V (.rel k l))
     (h : ∀ φ θ, QThm S (imp (symHolds (Arg.app k φ) R (Arg.app l θ)) (G (Arg.app k φ) (Arg.app l θ))))

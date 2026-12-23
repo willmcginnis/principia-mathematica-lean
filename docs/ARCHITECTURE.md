@@ -483,7 +483,7 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
     proofs (p. 331), need in ✱23 and ✱25. The second has what those of ✱40 name, or their proofs here need,
     of ✱31, ✱32, ✱33 and ✱37.
   - A letter has a premise only where the proof uses that a predicative function gives it. X ∈ α asserts as much of X and of
-    α, so an extensional function that holds of the members that predicative functions give holds of every member (`qofMem`).
+    α, so an extensional function holds of every member of κ if it holds of those that are values of the apparent variable (`qofMem`).
   - R⃗, R⃖, D, ᗡ and C are relations X̂Ŷ(X = FY) (`KFun`), and an extensional function of R⃗'Y or D'R is one of the
     class FY, for a Y or R that a predicative function gives.
 - `PM/Star40.lean`: products and sums of classes of classes. p'κ and s'κ (✱40·01, ✱40·02) are macros, for a class κ of classes of
@@ -497,8 +497,8 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
     β = Λ (p. 320).
 - `PM/KindProducts.lean`: what ✱41 to ✱43 use besides of ✱31 and ✱33 to ✱38, for things of any kind: Cnv, ❘, ↿, ↾ and ⥏ (macros), the
   relations R❘, ❘R, α↿, ↾α and ⥏α, and the further forms of earlier propositions that the proofs of ✱41 to ✱43 use.
-  - R❘, ❘R, Cnv, D, ᗡ, C, s, p, ṡ and ṗ belong to a function F (`KRel`): X has the relation to Y if and only if X = FY, for X
-    and Y that predicative functions give. What PM proves of such relations by ✱38·13 with ✱13·195, or by ✱37·63, is
+  - R❘, ❘R, Cnv, D, ᗡ, C, s, p, ṡ and ṗ belong to a function F (`KRel`): X has the relation to Y if and only if X = FY, for
+    values of the apparent variables X and Y. What PM proves of such relations by ✱38·13 with ✱13·195, or by ✱37·63, is
     proved once for them.
 - `PM/Star41.lean`, `PM/Star42.lean`, `PM/Star43.lean`: products and sums of classes of relations, the miscellaneous propositions on
   products and sums, and the relations of a relative product to its factors. ṗ'λ, ṡ'λ and R ‖ S (✱41·01, ✱41·02, ✱43·01) are
@@ -559,10 +559,12 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   printed Λ.
   - 2̇ and 0ᵣ are for relations of things of any two kinds, and 2ᵣ for relations of things of one kind, as x ≠ y asks.
   - 0ᵣ stands for ι'Λ̇ and so is a description, as 0 is in PM/Star54.lean. Only ✱56·104 has it.
-  - What is proved of the relation of x ↓ y for all x and y holds of every R ∈ 2̇, if it is extensional in R (`qdotElim`).
+  - What is proved of the relation of x ↓ y for all values of the apparent variables x and y holds of every R ∈ 2̇, if it is
+    extensional in R (`qdotElim`).
   - Nine of the 47 have a condition that PM does not print, on one or two letters, and each letter has a counter-model without
     it ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)). ✱56·24 and ✱56·25 are proved given two variables that the
-    formula does not show; without individuals ∃!2̇ is not a theorem for relations between them.
+    formula does not show. For relations between individuals, no system on the variables of `emptyModel`, a model without
+    individuals, proves ∃!2̇.
   - That 2ᵣ is an ordinal number is not proved: PM says that it "will be shown later" (p. 395).
 - `PM/KindParts.lean`: what ✱60 and ✱61 have in common. Cl, Cl ex, Rl and Rl ex are four relations of one form, κ̂α̂{κ = β̂A(β, α)}, and
   the lemmas on them are for any A; what a lemma asks of A, such as that it is extensional in β, is a hypothesis of it. Beside these:

@@ -120,12 +120,12 @@ rewritten to follow PM's Dem. or hint (they have `tacit`).
 | `page` | page of the 1910 print (`star*` only) |
 | `category` | `assertion`, `rule/prose` or `primitive` (`star*` only); `type` in `star9f` for ✱9·131 and ✱9·6–✱9·63, which are Lean's typing and not stated |
 | `method` | how the Lean proof is built (`explicit`: a proof written out as a Lean term); in `star9f` also `primitive`, `not stated` (built into the syntax) and `open` (not proved; the note says what is) |
-| `pm_text` | what PM prints to follow: `dem`, `hint` or `none`; or `analogue`, the value of the maintainer's ruling 63: PM omits the proposition's proof and refers to an analogous earlier number, and our proof follows that analogue's proof, which `note` names and whose citations, translated, are `cited_used` and `cited_unused`. Used for all of ✱23 (whose proofs are those of the analogous propositions of ✱22, p. 226) and all of ✱25 (whose proofs "proceed precisely as in ✱24", p. 241), for the 14 rows of ✱21 where PM prints "Proof as in ✱20·…", for ✱14·112 (as in ✱14·111), ✱20·702 (as in ✱20·701) and ✱34·351 (as in ✱34·35), for ✱32·31 to ✱32·35 (whose proofs PM's note after ✱32·35 calls similar to that of ✱32·3, as corrected), for ✱33·31, ✱33·33, ✱33·351, ✱33·46 and ✱33·48 ("Proof as in ✱33·…"), for the 20 rows of ✱35 where PM names an earlier number of ✱35 ("Similar proof to", "Proof similar to that of" or "Proof as in" it), for the nine rows of ✱37 with "Proof as in ✱37·…" and the five of ✱40 with "Proof as in ✱40·…"; and for ✱41·1 to ✱41·27 (whose proofs PM omits as "exactly analogous" to those of ✱40, p. 331) and the ten rows of ✱41 to ✱43, the three of ✱50, the twelve of ✱53, the five of ✱55, the three of ✱56 and the one of ✱60 with "Proof as in"; and for 41 rows of ✱61 (whose proofs PM omits as "exactly analogous to those in ✱60", p. 412) |
+| `pm_text` | what PM gives for the proof: `dem`, `hint`, `none` or `analogue`. For `analogue` PM omits the proof and refers to an earlier proof. The `note` names that proof, ours follows it, and `cited_used` and `cited_unused` have its citations, translated. [Which rows have `analogue`](#which-rows-have-analogue) |
 | `cited_used`, `cited_unused` | PM's citations that the proof uses, and does not use |
 | `extra_used` | propositions used that PM does not cite (not chain glue, not a step in `tacit`) |
 | `tacit` | the steps PM leaves tacit throughout that the proof may use silently |
 | `fidelity` | `pm-lines`, `pm-lines+extra` or `unchanged` ([docs/FIDELITY.md](../docs/FIDELITY.md)) |
-| `reason`, `note` | why each extra is needed; other remarks. A `reason` ends with the helper lemmas that bring extras. From ✱38 on a lemma has the same description in every ledger, and the description names the lemma's conditions, unless it only names the numbered proposition whose lines or analogue the lemma has. The descriptions for a new ledger are taken from the earlier ledgers |
+| `reason`, `note` | why each extra is needed; other remarks. A `reason` ends with the helper lemmas that bring extras. From ✱38 on a lemma has the same description in every ledger, and the description names each condition of the lemma in a [standard phrase](#how-a-helper-lemma-is-described). The descriptions for a new ledger are taken from the earlier ledgers |
 | `glue`, `glue_kind` | propositions used only for structural moves PM leaves unstated, and their kinds (`chain`, `order`, `under-exists`); ✱11, ✱13, ✱14, ✱20, ✱21, ✱22, ✱23, ✱24, ✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60 and ✱61 (`star9f` has the fields too, empty in every row) |
 | `scan_check` | the result of checking the 1910 print (3 rows of `replay2_ledger.json`) |
 
@@ -140,6 +140,50 @@ carried over: 32 of 32 (also under L, our formalization of Landini's ✱9+; unde
 only by another route than PM's; the row says so, and [docs/STAR9_READINGS.md](../docs/STAR9_READINGS.md)
 gives each reading). There is no ledger for ✱9–✱10 by ✱10's method, the one the rest of the repository builds
 on; `star9f` is ✱9 by its own method.
+
+### Which rows have `analogue`
+
+The value is the maintainer's ruling 63.
+
+<details><summary>The rows, by chapter</summary>
+
+- all of ✱23, whose proofs are those of the analogous propositions of ✱22 (p. 226);
+- all of ✱25, whose proofs "proceed precisely as in ✱24" (p. 241);
+- the 14 rows of ✱21 where PM prints "Proof as in ✱20·…";
+- ✱14·112 (as in ✱14·111), ✱20·702 (as in ✱20·701) and ✱34·351 (as in ✱34·35);
+- ✱32·31 to ✱32·35, whose proofs PM's note after ✱32·35 calls similar to that of ✱32·3, as corrected;
+- ✱33·31, ✱33·33, ✱33·351, ✱33·46 and ✱33·48 ("Proof as in ✱33·…");
+- the 20 rows of ✱35 where PM names an earlier number of ✱35 ("Similar proof to", "Proof similar to that of" or "Proof as in" it);
+- the nine rows of ✱37 with "Proof as in ✱37·…" and the five of ✱40 with "Proof as in ✱40·…";
+- ✱41·1 to ✱41·27, whose proofs PM omits as "exactly analogous" to those of ✱40 (p. 331);
+- the rows with "Proof as in" of ✱41 to ✱43 (ten), ✱50 (three), ✱53 (twelve), ✱55 (five), ✱56 (three) and ✱60 (one);
+- 41 rows of ✱61, whose proofs PM omits as "exactly analogous to those in ✱60" (p. 412).
+
+</details>
+
+### How a helper lemma is described
+
+From ✱38 on, the description of a helper lemma in a `reason` says what the lemma asks for, in these phrases.
+`tests/test_ledger_helper_descriptions.py` reads the lemma's Lean statement and asks for the phrase of each condition that
+it finds there. The letters are those of PM's proposition, or those that the description itself brings in.
+
+| In the Lean statement | Phrase | Meaning |
+|---|---|---|
+| `QThm S (symGiven x)` | "when a predicative function gives x", "when predicative functions give x and y" | x is identical with what some φ! gives (✱12·1, ✱12·11). PM proves this of every class and relation (✱20·151, ✱21·151); of an arbitrary Lean function it is asked |
+| `QThm S (imp H (symGiven x))` | "under Hp, which implies that a predicative function gives x" | the same under a hypothesis Hp, which the statement keeps |
+| `Arg.app k φ`, for a letter of the lemma | "for a value of the apparent variable x", "at every value of the apparent variable x" | x is what φ! gives, and not only identical with it. These are the values over which PM's (x) and (∃x) run. "For any x" means any Lean function of the type, and "given" lies between the two |
+| `∀ θ, QThm S (F (…) =ₖ G (…))`, or the same with ≡ | "if Fy and Gy agree at every value of the apparent variable y" | the two are identical, or equivalent, for those values only |
+| `Kind.Ext` | "an extensional G", "G is extensional in x" | identical x have equivalent Gx |
+| `KMap S F` | "F preserves identity" | identical x have identical Fx |
+| `KFun S F` | "F preserves identity and each value of F is one that a predicative function gives" | the condition for the relation x̂ŷ(x = Fy) |
+| `KRel S R F` | "R belongs to F" | xRy ≡ x = Fy for values of the apparent variables, F being as in the row before |
+| `KIs S Φ X` | "the known term X" of a description | (ιX)(ΦX) = X is proved |
+| `Double S op` | "the condition on ♀ of *38" | x ♀ y exists, and identical x, and identical y, have identical x ♀ y |
+| `symE`, `E‼` in a hypothesis | "E!R'y", "E!!R''β being asserted" | the description exists; "asserted" where the lemma asks for a proof of it, and not for it under Hp |
+| `(y : V k.ty)`, y not in the statement | "proved for a given variable that its statement does not show" | the type must have an element |
+
+A lemma with a hypothesis of another form is in the list `READ` of that test, once a reader has compared its description with
+it. The test does not judge the rest of a description.
 
 ## Overlap, precedence and how to total
 

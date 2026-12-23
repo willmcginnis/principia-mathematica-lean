@@ -277,7 +277,7 @@ theorem qsym37_29 [Reducibility S] (R : Sym V (.rel k l)) : QThm S (R ʻʻₖ Λ
   QThm.mp (q10_11 fun φ => QThm.mp (QThm.mp (q10_11 fun θ => qsym24_105 (Arg.app l θ)) (qiffMpr (q10_252 _)))
       (QThm.mp (qsyl (qiffMp (qsym37_1 R Λₖ (Arg.app k φ))) (qsyl (q10_5 _ _) (QL.t3_26 _ _))) (QL.t2_16 _ _)))
     (qiffMp (qsym24_15 (qsymGivenImg R Λₖ)))
-/-- ✱37·62: `E!R'Y . Y ∈ α . ⊃ . R'Y ∈ R''α`, at a Y that a predicative function gives. -/
+/-- ✱37·62: `E!R'Y . Y ∈ α . ⊃ . R'Y ∈ R''α`, for a value of the apparent variable Y. -/
 theorem qsym37_62 [Reducibility S] (R : Sym V (.rel k l)) (α : Sym V (.cls l)) (θ : V l.ty) :
     QThm S (imp (QF.and (symE (R ʻₖ Arg.app l θ)) (Arg.app l θ ∈ₖ α))
       (symDesc (R ʻₖ Arg.app l θ) fun X => X ∈ₖ R ʻʻₖ α)) :=
