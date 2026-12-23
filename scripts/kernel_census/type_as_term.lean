@@ -29,7 +29,7 @@ def derivationModules : List Name := [`PM.Statements, `PM.Replay, `PM.Replay2, `
   `PM.Star34, `PM.Star35, `PM.Star36, `PM.Kinds, `PM.Star37, `PM.Star38,
   `PM.KindCalculus, `PM.KindRelations, `PM.Star40, `PM.KindProducts, `PM.Star41, `PM.Star42, `PM.Star43,
   `PM.KindUnits, `PM.Star50, `PM.Star51, `PM.Star52,
-  `PM.KindCouples, `PM.Star53,
+  `PM.KindCouples, `PM.Star53, `PM.Star54,
   `PM.Chain, `PM.Found9.Base, `PM.Found9.Star9, `PM.Found9.Star9_31Printed, `PM.Found9.Switch,
   `PM.Found9.Exch, `PM.Found9.Simul, `PM.Found9.Drinker, `PM.Found9.SimulDrinker]
 def foundationModules : List Name := [`PM.Basic, `PM.Quant, `PM.Rules.Reducibility,
