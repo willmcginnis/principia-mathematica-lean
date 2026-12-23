@@ -551,6 +551,17 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   - x↓ and ↓y are relations, by ✱38·01 and ✱38·02.
   - 46 of the 79 have a condition that PM does not print: 44 on one to five letters, and two on φ. Each letter, and each
     condition on φ, has a counter-model without it ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)).
+- `PM/KindPairClasses.lean`: what ✱56 uses besides: ✱13·172 and ✱14·124 for things of any kind, ✱37·106 for a relation that
+  belongs to a function, ✱51·4 from left to right, and steps that put the relation of x ↓ y for a letter under a quantifier.
+- `PM/Star56.lean`: the ordinal number 2ᵣ. 2̇, the class of all couples (✱56·01), 2ᵣ, the class of those with x ≠ y (✱56·02), and
+  0ᵣ (✱56·03) are macros. All 47 numbered propositions are proved.
+  - 2̇ and 0ᵣ are for relations of things of any two kinds, and 2ᵣ for relations of things of one kind, as x ≠ y asks.
+  - 0ᵣ stands for ι'Λ̇ and so is a description, as 0 is in PM/Star54.lean. Only ✱56·104 has it.
+  - What is proved of the relation of x ↓ y for all x and y holds of every R ∈ 2̇, if it is extensional in R (`qdotElim`).
+  - Nine of the 47 have a condition that PM does not print, on one or two letters, and each letter has a counter-model without
+    it ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)). ✱56·24 and ✱56·25 are proved given two variables that the
+    formula does not show.
+  - That 2ᵣ is an ordinal number is not proved: PM says that it "will be shown later" (p. 395).
 - `PM/Trap.lean`: two degenerate variable families at which every formula is a theorem
   ([SEMANTICS.md](SEMANTICS.md)), with ✱12·1, and at the one-element family also with comprehension alone
   (`trap_unit_compr`).

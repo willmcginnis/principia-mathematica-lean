@@ -298,6 +298,9 @@ member is ι'x.
 What ✱55 adds (PM/KindPairs.lean and PM/Star55.lean): x ↓ y for things of any two kinds, the relations x↓ and ↓y, whose referents are
 couples, and classes of couples such as ↓x''α. ✱55·224 has ι'(x ↓ y), the class whose only member is the couple.
 
+What ✱56 adds (PM/KindPairClasses.lean and PM/Star56.lean): 2̇, 2ᵣ and 0ᵣ as classes of relations of things of any kinds, D̆''1, ᗡ̆''1
+and C̆''2, which are classes of relations had from classes of classes, and ṡ'μ for a class μ of couples (✱56·4).
+
 Not built yet: the analogues of the rest of ✱20–✱25 for classes of classes, each by repeating the proof as p. 206 says, and
 those of the rest of ✱30–✱37.
 

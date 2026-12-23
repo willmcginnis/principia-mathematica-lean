@@ -39,6 +39,13 @@ other pair. Two couples are identical if and only if their first terms are ident
 cardinal arithmetic, than cardinal couples" (p. 383). All 79 numbered propositions are proved, two of them (✱55·281 and
 ✱55·35) with a misprint of the 1910 edition corrected. In 46 the Lean statement has a premise that PM does not print.
 
+The next chapter, ✱56, is on 2ᵣ, the class of the couples x ↓ y with x different from y, and with it Section A of Part II is
+formalized. A relation R is in 2ᵣ if and only if its field, the class of all things that have R to something or to which
+something has R, has two members, and there are no x and y with both xRy and yRx (✱56·37). All 47 numbered propositions are
+proved. In nine the Lean statement has a premise, on one or two letters, that PM does not print, and two proofs take two
+variables that the formula does not show. PM says that 2ᵣ "is (as will be shown later) the ordinal number 2" (p. 395); that is
+not proved here.
+
 PM gives two methods for propositions with "for every" and "there exists", one in ✱9 and one in ✱10. The later chapters
 are built here on ✱10's, and ✱9 is also proved by its own method. As formalized here, the two methods prove the same
 theorems, each translated into the terms of the other, given a variable of every type: at least one for individuals, and
@@ -284,7 +291,7 @@ Other formalizations of PM, measured on the same scale:
 
 - **Project Gutenberg**, whose eBook #78050 (Vol I) gives the page references
   and is the source of the statements from ✱12 on. (Those of ✱1–✱11, ✱24,
-  ✱25, ✱30–✱38, ✱40–✱43 and ✱50–✱55 were also read against scans of the 1910 print, as were some single
+  ✱25, ✱30–✱38, ✱40–✱43 and ✱50–✱56 were also read against scans of the 1910 print, as were some single
   places elsewhere: [docs/FIDELITY.md](docs/FIDELITY.md).) Its volunteers, and the **Distributed Proofreaders**
   volunteers who transcribed the volumes, made a very hard text usable.
 - The [text audit](https://github.com/willmcginnis/principia-mathematica-text-audit)
