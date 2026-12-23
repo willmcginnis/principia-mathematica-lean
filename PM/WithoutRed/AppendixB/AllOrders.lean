@@ -2,7 +2,7 @@ import PM.WithoutRed.AppendixB.Support
 import PM.WithoutRed.AppendixB.Refuted
 /-!
   What ✱13·101 at every type brings with it besides induction, in the grammar of PM/WithoutRed/AppendixB/Grammar.lean: in the larger system
-  "φα for the α of every order" is one formula.
+  φα is derivable for the α of every order exactly when one equation is, within bounds on the orders in φ.
 
   A variable has one order there, as in the Introduction of 1925: "It is impossible to obtain one variable which embraces among its values
   all possible functions of individuals" (p. xxxiv). But let the given terms of φ be of the order q + 1 at most, and its apparent variables
@@ -10,8 +10,9 @@ import PM.WithoutRed.AppendixB.Refuted
 
       α̂(φα ⊃ φα) = α̂(φα),   with functions of the order q + 1 in "=",
 
-  is `every q φ`. In the larger system it holds if and only if φβ does for the β of every order (`sysAll_every`), for functions β of every
-  type, and it is of the order q + 2. For φ of the first order "=" is that of ✱13·01 and the equation is of the second order.
+  is `every q φ`. In the larger system it is derivable from given assumptions if and only if φβ is, from the same, for the β of every order
+  (`sysAll_every`). β may be a function of any type, and the equation is of the order q + 2. For φ of the first order "=" is that of ✱13·01
+  and the equation is of the second order; for given terms of higher order the functions in "=" are of higher order too.
 
   So the classes `x̂{(α) . φ(α, x)}`, α ranging over the functions of every order, are to be had in the larger system, for φ without
   apparent functions: they are of the second order if the given terms of φ are of the first (`pi11`). Logicians call this

@@ -8,11 +8,15 @@ import PM.WithoutRed.AppendixB.Refuted
      (p. xxxviii). So g! is made by ∼ and ∨ from finitely many values of φ!, and from propositions in which φ! does not occur (`Stroke`).
      For such a g! the implication is a theorem of both systems, for φ of any order in place of φ₂ (`stroke_A`). For φ, whatever its order,
      agrees at any finite number of individuals with some predicative function: if φ holds of a and not of b, a and b are not identical, by
-     ✱13·101 for individuals, and so by ✱13·01 some predicative function holds of a and not of b.
+     ✱13·101 for individuals, and so by ✱13·01 some predicative function holds of a and not of b. The Introduction claims less. It
+     warrants the inference if `(φ) . g!(φ!ẑ, x)` "is known to be true because" G is always true (p. xxxviii); where it "is not a truth of
+     logic, but a hypothesis", the inference "is sometimes legitimate and sometimes not" (p. xxxix), and φ₂ has there the form
+     (φ) . f!(φ!ẑ, x) or (∃φ) . f!(φ!ẑ, x). Here the implication itself is derived, for any φ, with ✱13·101 for individuals granted.
   2. With apparent variables for individuals in g! that is not always so. "If φ is hereditary and holds of x, it holds of y" is such a
      function of φ, and there (A) says that R∗₁ gives induction for φ₂. That is not a theorem of the smaller system (`not_ind`).
   3. For every g! of the first order, g! being itself a variable, it is `infA 0 1` of PM/WithoutRed/AppendixB/Identity.lean. It is a theorem
      of neither system (`not_infA`, `sysAll_not_infA`, in Support.lean).
+  4. The case of p. xl, `(α) . fα . ⊃ . f(R⃖∗‘a)`, for every f of the first order and that one class alone, is not settled here.
 
   P. xxxix prints extensionality as a formula, `φx ≡ₓ ψx . ⊃ . f(φẑ) ≡ f(ψẑ)`, for "all functions of functions", and an apparent variable
   is of one definite order. `ext39 d` is this formula for functions of classes, everything of the first order, with classes α of the order

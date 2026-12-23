@@ -31,7 +31,7 @@ import PM.WithoutRed.AppendixB.Inductive
   second order (`induct_all`), and with it ✱89·17, that a part of an inductive class is inductive, is a theorem (`p89_17_of`).
 
   What follows from what, by the comprehension and the extensionality of both systems. There are three propositions for each order n + 1:
-  - `red 0 n`, ✱12·1 for the functions of individuals of that order;
+  - `red 0 n`, ✱12·1 for the functions of one individual of that order, that is, for classes of individuals;
   - `infA 0 n`, `(α) . fα . ⊃ . fβ`, where α and f are of the first order and β is of that order. The implication (A) of the Introduction is
     `(φ) . g!(φ!ẑ, x) . ⊃ . g!(φ₂ẑ, x)` (p. xxxvii), and "It must not, however, be assumed that (A) is always true" (p. xxxviii). `infA 0 1`
     says it of every f of the first order, f being a variable. For the g! that is described there it is a theorem of both systems
@@ -40,12 +40,14 @@ import PM.WithoutRed.AppendixB.Inductive
 
   Landini's principle gives the first (`red_of_landini`), the first gives the second (`infA_of_red`), the second the third
   (`p13_101_of_infA`), and the third for all n gives induction for all orders (`ind_of_p13_101`). With the second for all n already R∗₁ is
-  enough (`ind_of_infA`). It has to be for all n: the first for the orders up to some N does not give induction above N (`redTo_not_ind`,
-  in Refuted.lean). From the second back to the first there is a proof if apparent variables of the function's own order are allowed
-  (`red_of_infA`). From the third back to the second there is one with extensionality as the formula of p. xxxix, for functions of classes
-  (`ext39`, `A_of_both`); the smaller system may have that formula, but the larger may not, or it would have `infA`. `ExtAt 1`, which the
-  larger may have, gives with ✱13·101 the same for α of the second order (`infA_of_ext`). PM/WithoutRed/AppendixB/Support.lean shows that
-  the third does not give the second, nor induction the third, without such additions.
+  enough (`ind_of_infA`). Finitely many n are not enough: the first for the orders up to some N does not give induction for properties of
+  higher order than N by an R∗ of lower order than the property (`redTo_not_ind`, in Refuted.lean). From the second back to the first there
+  is a proof if apparent variables of the function's own order are allowed (`red_of_infA`). From the third back to the second there is one
+  with extensionality as the formula of p. xxxix, for functions of classes of the first order (`ext39 0`, `A_of_both`). With classes of the
+  order d + 1 in that formula the third gives `infA d n`, where α is of the order d + 1. The smaller system may have the formula for every
+  d, and the larger for none, since `infA d n` is no theorem of it for n > d. `ExtAt 1`, which the larger may have, gives with ✱13·101 the
+  implication for α of the second order (`infA_of_ext`). PM/WithoutRed/AppendixB/Support.lean shows that the third does not give the
+  second, nor induction the third, without such additions.
 
   ✱89·104 of Appendix B is `κ = α̂(x ∈ α . R̆“α ⊂ α) . ⊃ : x(R|R∗)z . ⊃ . z ∈ p‘R̆“‘κ` (p. 651).
   - If κ is no more than a name for the sign on the right, it is a theorem of both systems (`sign_89_104`).

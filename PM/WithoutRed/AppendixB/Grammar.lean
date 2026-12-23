@@ -3,16 +3,20 @@ import PM.Complete
   Two small systems with the grammar of types that Gödel, Hazen and Landini find in Appendix B of the second edition (1925), in which a
   function of functions takes arguments of every order. They differ in one grant, ✱13·101 for functions of functions. With it mathematical
   induction holds for the properties of every order (PM/WithoutRed/AppendixB/Identity.lean), and without it there is no order of classes
-  that is enough (PM/WithoutRed/AppendixB/Refuted.lean), for the propositions about R∗ and the inductive classes stated there. The grant
-  has other consequences: "for the functions of every order" becomes one formula (AllOrders.lean), and with it there are sums s‘λ and a
-  proof of Cantor's theorem (Sums.lean, Cantor.lean), for which the Introduction of 1925 had found no way without the axiom of
-  reducibility (pp. xiv, xliii to xlv). Neither system is put forward here as the system of 1925. A third one, `sys90` in Inductive.lean, is
-  the smaller with induction for a primitive proposition, by R∗ with classes of the second order and of every higher one.
+  that is enough (PM/WithoutRed/AppendixB/Refuted.lean), for the propositions about R∗ and the inductive classes stated there. The grant is
+  sufficient for induction; it does not follow from induction (`not_p13_101`, Support.lean). It has other consequences. A formula is
+  derivable for the functions of every order exactly when one equation is, within bounds on its orders (AllOrders.lean). With the grant
+  there are sums s‘λ of members of every order (Sums.lean), and Cantor's argument goes through for the classes of every order together
+  (Cantor.lean). In both places the Introduction of 1925 speaks of classes of one order, for which the old inference fails (pp. xliii to
+  xlv). Whether these sums give what is asked for there, ✱211·64, is not shown. No system here is put forward as the system of 1925. A third
+  one, `sys90` in Inductive.lean, is the smaller with induction for a primitive proposition, by R∗ₘ for m from 2 up, and for R of order m at
+  most.
 
   In the text of 1925 the plainest sentence for this grammar is on p. xlii: "“β ⊂ α” is significant when β is of higher order than α,
-  provided its members are of the same type as those of α." Appendix B also has signs with an order on the variable marked by ^, such as
-  κ = μ̂ₘ{R̆“μₘ ⊂ μₘ . x ∈ μₘ} (p. 650) and κ = α̂ₘ(R̆“αₘ ⊂ αₘ . x ∈ αₘ) (p. 653). The systems here have no such index: a class of classes
-  takes members of every order. If the index restricts the members of κ to the order m, these systems do not render those pages, and the
+  provided its members are of the same type as those of α." Appendix B also has signs with an order on the variable marked by ^:
+  κ = μ̂ₘ{R̆“μₘ ⊂ μₘ . x ∈ μₘ} (p. 650), and κ = α̂ₘ(R̆“αₘ ⊂ αₘ . x ∈ αₘ) beside λ = β̂ₘ(R“βₘ ⊂ βₘ . y ∈ βₘ) (p. 653), where the manuscript
+  has β̂ without the index (Linsky, p. 284, note 14). The systems here have no such index: a class of classes takes members of every order,
+  also when it is given by a sign. If the index restricts the members of κ to the order m, these systems do not render those pages, and the
   proof of induction in Identity.lean says nothing of them. The source for the rest is Bernard Linsky, The Evolution of Principia
   Mathematica (2011), pp. 158 to 160. He quotes Gödel (1944): "any propositional function can take as an argument any function of
   appropriate type, whose extension is defined (no matter what order of quantifiers is used in the definition of this extension)" (p.

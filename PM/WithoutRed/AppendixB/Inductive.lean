@@ -12,7 +12,7 @@ import PM.WithoutRed.AppendixB.Extensionality
     class is of the second order, and so is η ∪ ι‘y if η is; hence "(∃μ₂) . ρ = μ₂" is an inductive property, and it is of the third order.
     Extensionality is not used. Hazen names the general form of ✱89·12 as an example of what this grammar proves and the older one does not
     (message to the FOM list, 2004). `p89_12_idn` has ✱13·01 for "=".
-  - `sys90`: the third system, the smaller one with ✱90·112 for a primitive proposition, for R∗ₘ with m from 2 up.
+  - `sys90`: the third system, the smaller one with ✱90·112 for a primitive proposition, for R∗ₘ with m from 2 up and R of order m at most.
   - `leib_functions`: ✱13·101 holds for functions of individuals and for relations between individuals.
   - `p_kappa_mem`: `p‘κ ∈ κ`, the example of p. xl.
 
@@ -179,9 +179,10 @@ theorem oneOne_of {k i : Nat} (h : BThm E A (p90_112 0 k i)) : BThm E A (oneOne 
 
 /-! ## The third system -/
 /-- What the smaller system has, and ✱90·112 for the properties of every order: for R∗ with classes of any order from the second up, and
-    for the relations R that are not of higher order than these classes. For R∗ with classes of the first order it is not granted. There,
-    says the Introduction of 1925, "if φ₂ is any second-order property, we cannot deduce" it (p. xliii); and in this system it is not a
-    theorem (`sys90_not_ind`, PM/WithoutRed/AppendixB/Refuted.lean). -/
+    for the relations R that are not of higher order than these classes. That is more than Appendix B claims at its chosen orders, and it
+    is granted where Appendix B offers a proof. For R∗ with classes of the first order it is not granted. There, says the Introduction of
+    1925, "if φ₂ is any second-order property, we cannot deduce" it (p. xliii); and in this system it is not a theorem (`sys90_not_ind`,
+    PM/WithoutRed/AppendixB/Refuted.lean). -/
 inductive sys90 {V : Vars} : BF V → Prop where
   | sys {p : BF V} : sysInd p → sys90 p
   | ind {r k : Nat} (hk : 0 < k) (h : r ≤ k) (i : Nat) : sys90 (p90_112 r k i)

@@ -12,15 +12,20 @@ import PM.WithoutRed.AppendixB.AllOrders
   type we choose, there may be a correlator of higher type by which α and β can be correlated. Thus we can never prove ∼(α sm β), except in
   such special cases as when either α or β is finite."
 
-  - For the classes of one order that is so of the larger system as well. That there is no correlator of higher order, between the classes
-    of individuals of the order m + 1 and the individuals, is not a theorem of it (`sysAll_not_noCorr`), nor of the smaller system with
-    induction added (`withInd_not_noCorr`). In the structures of PM/WithoutRed/AppendixB/Support.lean the classes of low order are those
-    that are finite or have a finite complement, and a number can stand for each of them.
-  - For the classes of every order at once the larger system has the proof (`cantor`). For A! and f! there is a ξ of the second order, a
-    part of α, in whose definition φ ranges over the classes of every order, ξ among them. If f! correlates ξ with a member x of α, then
-    it correlates with x some class, of whatever order, that has not the members of ξ. So no f! is one-one for the classes of every order;
-    and likewise no f of any higher order. The clauses with "every order" are equations here (`every`,
-    PM/WithoutRed/AppendixB/AllOrders.lean).
+  A correlator there is a one-one relation: each class has one x, and each x that is A one class (pp. xlii, xliii). `corr` asks for less:
+  that every class of the order considered goes with some individual, and no individual with two classes that have different members. This
+  suffices for Cantor's argument. It is not similarity: that a class has only one individual, and that every individual occurs, is not said.
+
+  - Classes of one order. That no f of higher order than the classes of individuals of the order m + 1 is such an assignment is not a
+    theorem of the larger system (`sysAll_not_noCorr`), nor of the smaller system with induction added (`withInd_not_noCorr`). In the
+    structures of PM/WithoutRed/AppendixB/Support.lean the classes of low order are those that are finite or have a finite complement, and a
+    number can stand for each of them. The f of the proof may give one class two numbers.
+  - The classes of every order at once. Here the range of φ is another than in the passage quoted, and the larger system has the diagonal
+    proof (`cantor`). For A! and f! there is a ξ of the second order, a part of α, in whose definition φ ranges over the classes of every
+    order, ξ among them. If f! correlates ξ with a member x of α, then not every class that f! correlates with x, of whatever order, has the
+    members of ξ. So no f! gives every class of every order that is part of α some member of α, without giving one member to two such
+    classes that differ; and likewise no f of any higher order. The clauses with "every order" are equations here (`every`,
+    PM/WithoutRed/AppendixB/AllOrders.lean). In the other two systems the question is open.
 -/
 namespace PM
 namespace AppendixB
@@ -72,12 +77,13 @@ theorem cantor_of (hA : ∀ {p}, sysAll p → A p) (k : Nat) : BThm True A (Cant
           (iffL (allT (φ := fun y => iff (.app1 (.var n α) y) (.app1 (.var (k + 1) ξ) y)) (.mp (wk hyp) (wk (wk ((sysAll_every
             (wr_same (Nat.succ_pos _)) hv2 (fun h => .inl (.inl (.inl (hA h))))).mp hyp n α)))) (.var () x)) hyp) (wk (wk a)))))
         absurd' (iffR (wk (wk e)) b) a))))
-/-- In the larger system no function f, of whatever order, is one-one for the classes of every order. -/
+/-- This is a theorem of the larger system, for A and f of any one order. -/
 theorem cantor (k : Nat) : Provable sysAll fun _ => Cantor k := fun _ _ => cantor_of id k
 
 /-! ## The classes of one order -/
 /-- "Some f of the order n + 1 correlates with each class of individuals of the order m + 1 some individual, and with no individual two such
-    classes": the classes of that order are similar to a class of individuals. -/
+    classes that have different members." It would follow if these classes were similar to a class of individuals by a relation of the order
+    n + 1. It says less: a class may have several individuals, and an individual none. -/
 abbrev corr (m n : Nat) : BF V := ex (a := .fn2 (.fn1 .ind) .ind) n fun f =>
   and (.all (a := .fn1 .ind) m fun φ => exInd fun x => .app2 (.var n f) (.var m φ) x)
     (.all (a := .fn1 .ind) m fun φ => .all (a := .fn1 .ind) m fun ψ => allI fun x =>
@@ -172,7 +178,7 @@ theorem corr_true {F : Frame natI} {m n : Nat} (hm : m + 1 ≤ F.N) (hn : F.N �
 section
 variable {m n : Nat}
 /-- That there is no such f is not a theorem of the larger system for f of higher order than the classes, whatever apparent variables are
-    allowed in comprehension. -/
+    allowed in comprehension. (That these classes are not similar to a class of individuals says less, and is not treated.) -/
 theorem sysAll_not_noCorr (s : Nat) (h : m < n) : ¬ Provable (Sys s fun _ => True) fun _ => .neg (corr m n) :=
   not_provable (F := sF (m + 1)) (sF_closed 1) sys_support fun H => H () () trivial (corr_true (Nat.le_refl _) h (fun _ k => k) ())
 /-- Nor of `wideInd` with induction for all orders added; so it is not one of the smaller system. -/

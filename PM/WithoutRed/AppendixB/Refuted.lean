@@ -9,12 +9,14 @@ import PM.WithoutRed.AppendixB.Structure
   `ExtAt 0` for extensionality. What is not a theorem of `wideInd` is not one of `sysInd` (`Provable.wide`). In it
   - ✱90·112 is not a theorem if φ is of higher order than the classes of R∗, whatever the order of R (`not_ind`), and not even for one-one
     relations of the first order (`not_oneOne`);
-  - ✱89·34, ✱89·33 and ✱89·29 are not theorems, whatever orders stand for 5 and 3 (`not_89_34`, `not_89_33`, `not_89_29`);
+  - ✱89·33 and ✱89·29, for R of the first order, are not theorems for any order in place of 5 and 3 and any positive m in 5 + m and 3 + m
+    (`not_89_33`, `not_89_29`), nor is ✱89·34 for λ of higher order than the classes of R∗ (`not_89_34`);
   - no single formula written out has what is asked of R∗ (`no_formula`);
-  - ✱12·1 for the classes of the orders up to some N does not give induction for the properties of the orders above N (`redTo_not_ind`).
-    So of the three propositions compared in PM/WithoutRed/AppendixB/Identity.lean no finite number of cases gives induction for all orders;
+  - ✱12·1 for the classes of individuals of the orders up to some N does not give induction for properties of higher order than N, if the
+    classes of R∗ are of lower order than the property (`redTo_not_ind`). So of the three propositions compared in
+    PM/WithoutRed/AppendixB/Identity.lean no finite number of cases gives induction for all orders;
   - ✱90·112 for R∗ with the classes of every order above some order m, granted for the relations and the properties of every order, does not
-    give it for R∗ₘ (`indFrom_not_ind`). So in the third system, `sys90`, R∗₁ is not enough (`sys90_not_ind`), as p. xliii says;
+    give it for R∗ₘ (`indFrom_not_ind`). So in the third system, `sys90`, R∗₁ is not enough (`sys90_not_ind`); compare p. xliii;
   - ✱89·17, that a part of an inductive class is inductive, is not a theorem for a part of high enough order (`not_89_17`), though ✱89·12 is
     one (`p89_12`).
   So ✱13·101 for functions of classes is not a theorem either, at the classes of some order, nor `infA`, nor ✱12·1, since induction would
@@ -414,7 +416,7 @@ theorem no_formula (T : (V : Vars) → TEnv V [.ind, .ind, .fn2 .ind .ind] → B
 end
 
 /-! ## A finite part of ✱12·1 -/
-/-- What `wideInd` has, and ✱12·1 for the functions of individuals of the orders up to N. -/
+/-- What `wideInd` has, and ✱12·1 for the functions of one individual, of the orders up to N. ✱12·11, for relations, is not added. -/
 inductive redTo (N : Nat) {V : Vars} : BF V → Prop where
   | sys {p : BF V} : wideInd p → redTo N p
   | red {n : Nat} : n < N → redTo N (red 0 n)

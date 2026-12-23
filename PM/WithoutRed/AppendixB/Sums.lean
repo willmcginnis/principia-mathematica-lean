@@ -2,9 +2,11 @@ import PM.WithoutRed.AppendixB.AllOrders
 /-!
   The sum s‘λ of a class λ of classes, in the grammar of PM/WithoutRed/AppendixB/Grammar.lean: which systems have it, and of what order.
 
-  The Introduction of 1925 on Dedekindian relations (p. xlv): "if α is of the order of members of λ, (α) . fα may not imply f(s‘λ), because
-  s‘λ is a class of higher order than the members of λ." And on what would help: "The axiom required may be more restricted than the axiom
-  of reducibility, but, if so, it remains to be discovered."
+  The Introduction of 1925 on Dedekindian relations: the proofs depend on ✱211·64, `λ ⊂ D‘P_∈ . ⊃ . s‘λ ∈ D‘P_∈` (p. xliv). "if α is of the
+  order of members of λ, (α) . fα may not imply f(s‘λ), because s‘λ is a class of higher order than the members of λ"; and "we cannot infer
+  s‘λ ∈ D‘P_∈ except when s‘λ or s‘P̆_∈“λ is, for some special reason, of the same order as the members of λ" (p. xlv). On what would help:
+  "The axiom required may be more restricted than the axiom of reducibility, but, if so, it remains to be discovered." This file is about
+  the sums and their orders. Whether ✱211·64 can be had in one of the systems is not shown.
 
   A sum of the members of λ is a class σ that contains every member of λ and is part of every class that contains them all. Two questions
   have to be kept apart.
@@ -13,9 +15,11 @@ import PM.WithoutRed.AppendixB.AllOrders
      of λ, every system here has such a σ (`sum_low`). If it is a lower order than theirs, the smaller system has none, for λ of the first
      order (`not_sum`), not even when induction for all orders is added (`withInd_not_sum`). Such sums would give induction
      (`ind_of_sum`), and induction does not give them.
-  2. Members of every order (`SumAll l k i`). Here σ has to contain the members of the order i + 1, and to be part of every β of that order
-     which contains them and for which α̂(α ∈ λ . ⊃ . α ⊂ β) is the class of all classes. In the larger system that is to say that β
-     contains every member of λ, of whatever order. Then
+  2. Members of every order (`SumAll l k i`). The formula still speaks of members and of classes β of the order i + 1. σ has to contain
+     those members, and to be part of every such β which contains them and for which α̂(α ∈ λ . ⊃ . α ⊂ β) is the class of all classes. In
+     the larger system this equation says that β contains every member of λ, of whatever order. In the smaller it need not say so much; but
+     it is true for a β that does contain them all (`every_true`), and the structure that refutes `SumAll` there has such a β. `SumAll` asks
+     less than `SumOne` (`sumAll_of_sum`). Then
      - the larger system has a σ for λ of any order, and σ is of the next order above that of λ, whatever the order of the members
        (`sum_exists`, `sum_ub`, `sum_least`; `sysAll_sumAll`). For λ of the first order it is of the second;
      - the smaller system has none of lower order than the members, for λ of the first order, not even with induction added
@@ -77,7 +81,8 @@ abbrev Ub (i : Nat) (lam : Tm V (.fn1 (.fn1 .ind))) (β : Tm V (.fn1 .ind)) : BF
 abbrev SumOne (l k i : Nat) : BF V := .all (a := .fn1 (.fn1 .ind)) l fun lam => ex (a := .fn1 .ind) k fun σ =>
   and (Ub i (.var l lam) (.var k σ)) (.all (a := .fn1 .ind) i fun β => imp (Ub i (.var l lam) (.var i β)) (Sub (.var k σ) (.var i β)))
 /-- The same, with σ part of every such β for which α̂(α ∈ λ . ⊃ . α ⊂ β) is the class of all classes. The functions in "=" are of the order
-    l + i + 1, which is no lower than that of λ or of β. In the larger system β then contains all members of λ, of whatever order. -/
+    l + i + 1, which is no lower than that of λ or of β. In the larger system β then contains all members of λ, of whatever order; in the
+    others the equation may say less. -/
 abbrev SumAll (l k i : Nat) : BF V := .all (a := .fn1 (.fn1 .ind)) l fun lam => ex (a := .fn1 .ind) k fun σ =>
   and (Ub i (.var l lam) (.var k σ)) (.all (a := .fn1 .ind) i fun β => imp
     (and (Ub i (.var l lam) (.var i β)) (every (l + i) inside (.var i β, .var l lam, ()))) (Sub (.var k σ) (.var i β)))
