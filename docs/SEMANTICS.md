@@ -158,6 +158,11 @@ What the soundness and consistency theorems show, and what they do not. These li
   for all matrices given so, and without ✱12·1, x = y gives ψx ≡ ψy at every type for every function ψ written out from
   matrices in function variables of one or two arguments (`iff_written`, `PM/WithoutRed/Written.lean`;
   [REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md)).
+- An exotic term can also use one variable as a function and as a class, where the variables for classes have the range of
+  those for functions, as in the comparison of ✱12·1 with the existence of classes. With the identity of classes that have
+  the same members, such a term proves a sentence without classes that ✱12·1 and ✱12·11 do not prove
+  (`existence_identity_not_conservative`, `PM/Reducibility/ClassContrasts.lean`;
+  [CLASSES_GIVE_REDUCIBILITY.md](CLASSES_GIVE_REDUCIBILITY.md#if-classes-with-the-same-members-are-identical)).
 - But there is no adequacy theorem: no translation shows that `QF`/`QThm` correspond exactly to PM's finite
   formulas and derivations. The theorems are stated for arbitrary φ, so they also hold for these terms.
 
