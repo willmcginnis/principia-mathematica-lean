@@ -323,7 +323,9 @@ all matrices on that understanding, x = y gives (φ) . f!(φ!ẑ, x) . ⊃ . (φ
 (`written_13_101_all`, `written_13_101_ex`, PM/WithoutRed/Selected.lean), so they cannot tell x from y. If
 comprehension grants, at individuals, only formulas in which x stands in predicative functions of individuals (`OwnOrder`,
 PM/WithoutRed/Constant.lean), and so not f!(φ!ẑ, x), the implication is not a theorem for a variable f
-(`not_13_101_own_all`).
+(`not_13_101_own_all`). If f!(φ!ẑ, x) is granted a predicative equivalent as a function of x for every f, in a system
+with comprehension by orders, then each second-order function of x has one too (`collapse`,
+PM/WithoutRed/Induction/Grant.lean; [MATHEMATICAL_INDUCTION.md](MATHEMATICAL_INDUCTION.md)).
 
 What the first of these uses of f!(φ!ẑ, x) is a condition on it as a function of x, φ fixed: for every φ, some
 predicative function of x is equivalent to it, and some one to its negation. Then x = y gives

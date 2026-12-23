@@ -89,6 +89,11 @@ What the soundness and consistency theorems show, and what they do not. These li
   individuals apart by a comparison of variables, and in `Periodic.struct` they keep what is granted periodic; in
   `Entries.struct` functions of individuals are not restricted. So `constS`, with two truth values, validates such comprehension and not ✱12·1, which in the
   four styles no structure with two truth values does at its own variables (`qsound_of_predicativeSound`).
+- For systems without ✱12·1 and ✱12·11 whose comprehension is by orders there is a structure for each order N
+  (`chains`, `PM/WithoutRed/Induction/Structure.lean`; [MATHEMATICAL_INDUCTION.md](MATHEMATICAL_INDUCTION.md)): a value of a
+  type of order N at most is a sequence of values, one over each of infinitely many finite chains, and its truth values
+  are sets of infinite selections of the chains. ✱13·101 for functions of every order, and extensionality for functions
+  of one type, are true in it.
 - The collapse model and `twoModel` are extensional, so they validate sentences that are true only
   extensionally. This does not affect soundness, but such a counter-model can never refute a sentence that is
   false only intensionally. `tagModel` is not extensional: two functions with the same truth table and

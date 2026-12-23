@@ -317,8 +317,9 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="610.0" y="2214.5" font-size="13" font-weight="700" class="t1">locate the failing step and</text>
 <text x="610.0" y="2232.2" font-size="13" font-weight="700" class="t1">prove a narrower</text>
 <text x="610.0" y="2249.9" font-size="13" font-weight="700" class="t1">replacement</text>
-<circle cx="615.0" cy="2266.6" r="4.25" class="sno"/>
-<text x="626.0" y="2270.6" font-size="12" class="t2">not started · size M</text>
+<circle cx="615.0" cy="2266.6" r="4.25" class="spo"/>
+<path d="M615.0,2261.6 A5,5 0 0 1 615.0,2271.6 Z" class="sp"/>
+<text x="626.0" y="2270.6" font-size="12" class="t2">in progress · size M</text>
 <text x="610.0" y="2288.6" font-size="12" class="t2">needs: ✱90–✱97</text>
 <text x="42.0" y="2342.9" font-size="13" font-weight="700" class="t1">Appendix C: truth-functions</text>
 <text x="42.0" y="2360.6" font-size="13" font-weight="700" class="t1">and extensionality</text>

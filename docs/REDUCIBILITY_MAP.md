@@ -33,7 +33,8 @@ function of φ!ẑ ([below](#functions-of-classes)). For four of the 148, whethe
 predicative function of φ!ẑ and x ([below](#classes-and-relations)).
 
 The page covers ✱12 to ✱25 only. The library also has ✱30 to ✱43, but the programs that find the labels have not been run on
-those chapters, and nothing is said of them here.
+those chapters, and nothing is said of them here. Mathematical induction without the two axioms, for relations between
+individuals, is on [a page of its own](MATHEMATICAL_INDUCTION.md).
 
 ## What is granted in place of the axioms
 
