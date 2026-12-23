@@ -82,7 +82,7 @@ A copy on which Lean neither succeeds nor reports an error, because it was kille
 
 - **✱1–✱5:** every `t…` and `pm2_7…` theorem with a statement `Thm (s… p q …)`, and ✱1·2–✱1·6 against
   `Thm`'s constructors. The definition `s…` is unfolded, and its formula is mutated.
-- **From ✱9 on** (✱9–✱25, ✱30–✱38, ✱40–✱43 and ✱50–✱55 so far): the numbered propositions `q…`, `QL.t…` and `F9.f…`.
+- **From ✱9 on** (✱9–✱25, ✱30–✱38, ✱40–✱43 and ✱50–✱56 so far): the numbered propositions `q…`, `QL.t…` and `F9.f…`.
 
 Each statement gets a fixed family of one-change mutants:
 
@@ -463,6 +463,8 @@ The term analysis of Part 1, on the whole of that release, finds none of 5,559 h
 accepted by the proof term. For the other seven (✱55·232, ✱55·233, ✱55·43, ✱55·431, ✱55·44, ✱55·632 and ✱55·64) it did not
 finish in the time given, between 2 and 25 minutes, and one of them ran out of memory. 150 of their mutants had been compared by
 then, none accepted.
+
+✱56 came after that release too. Its statements have not been run.
 
 Mutants by operator, with the number that are tautologies:
 

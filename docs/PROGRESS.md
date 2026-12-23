@@ -86,7 +86,7 @@ but for the exceptions listed here. The first is the widest.
     it is a class of classes or of relations. In ✱32·2, ✱32·201, ✱32·25, ✱32·251, ✱37·12, ✱37·351, ✱37·352, ✱37·354, ✱37·355 and ✱37·5
     it is a relation that has classes on one side or both.
   - Others reach classes of classes and the like through a sign only, as R ∈ D⃖'α does in ✱33·6.
-  - Separate lemmas give the higher forms that the proofs of ✱37–✱43 and ✱50–✱55 use, some with a condition on a letter, and some
+  - Separate lemmas give the higher forms that the proofs of ✱37–✱43 and ✱50–✱56 use, some with a condition on a letter, and some
     only in part. Of ✱24·51, ∼∃!α . ≡ . α = Λ, the implication from right to left is proved for classes of every kind of thing,
     and the equivalence given that some predicative function gives α. The other forms are not proved
     ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md)).
@@ -181,15 +181,21 @@ has not reached that proposition. Nor has it proved that 0 and 2 are cardinal nu
 these, 46 have a premise that PM does not print: 44 on one to five letters, and two on the function φ. No proof takes a variable
 that the formula does not show.
 
+✱56, on the ordinal number 2ᵣ, is formalized too, and with it Section A of Part II (✱50–✱56). Its three definitions are built in,
+and all 47 numbered propositions are proved. Of these, nine have a premise, on one or two letters, that PM does not print. The
+proofs of ✱56·24 and ✱56·25 take two variables that the formula does not show.
+
+That 2ᵣ is an ordinal number is not proved. PM says that this "will be shown later" (p. 395).
+
 ## Not yet done
 
 - ✱14·3 as printed: it needs a type of propositions, so it is proved as a schema,
   one theorem per instance;
-- the rest of ✱20–✱37 for classes of classes, relations between relations and so on; what ✱37–✱43 and ✱50–✱55 use of it is
+- the rest of ✱20–✱37 for classes of classes, relations between relations and so on; what ✱37–✱43 and ✱50–✱56 use of it is
   proved ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md));
 - ✱35·7 for descriptions of classes, which D, ᗡ and C, PM's examples of its use, give; it is proved for descriptions of
   terms;
-- ✱56 onward; functions of three or more arguments; the 1925 second edition.
+- ✱60 onward; functions of three or more arguments; the 1925 second edition.
 
 ## Units
 
@@ -202,11 +208,11 @@ Different files count different things. These are the units, and how they relate
   them among 3,454 numbered items.
   - **Stated**: a theorem is named for its PM number (`t<c>_<d>` for ✱2–✱5, `q<c>_<d>` from ✱9 on).
   - **Proved**: stated, in a file with no `sorry`, `axiom` or `native_decide`, and not merely a primitive
-    rule restated. Counted here are 182 propositions whose Lean statement has a premise that PM does not print, or prints
+    rule restated. Counted here are 191 propositions whose Lean statement has a premise that PM does not print, or prints
     only in part: 49 of Part I ([the list](#what-is-formalized-of-part-i)), which are four of ✱22 and ✱23, 23 of ✱30–✱38, three
-    of ✱40 and 19 of ✱41–✱43, and of Part II 44 of ✱50–✱52, 43 of ✱53 and ✱54 and 46 of ✱55. [FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) says for which
-    functions and signs the premises are proved. Counted too are the 24 proved given a variable that PM's formula does not
-    show: 19 of Part I and five of ✱50–✱52.
+    of ✱40 and 19 of ✱41–✱43, and of Part II 44 of ✱50–✱52, 43 of ✱53 and ✱54, 46 of ✱55 and nine of ✱56. [FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) says for which
+    functions and signs the premises are proved. Counted too are the 26 proved given a variable that PM's formula does not
+    show: 19 of Part I, five of ✱50–✱52 and two of ✱56.
   - **Proof compared with PM**: proved, with a ledger row that records what PM gives for the proof (a *Dem.*, a hint or
     a reference to an earlier proof) and what the Lean proof uses (`pm-lines` or `pm-lines+extra`; in
     `replay_ledger.json`, `FAITHFUL` or `REPAIRED`). For 37 propositions of ✱33, ✱35 and ✱43 PM prints no proof, hint or
@@ -353,7 +359,7 @@ milestones in PM's text above: each is reached by several tasks of the roadmap.
 <!-- generated:milestones-table:start -->
 | Milestone | State | Tasks that reach it | done | in progress | not started |
 |---|---|---|---|---|---|
-| Vol I checked | in progress | 23 | 9 | 11 | 3 |
+| Vol I checked | in progress | 23 | 10 | 10 | 3 |
 | Vol II checked | not started | 4 | 0 | 0 | 4 |
 | Vol III checked | not started | 3 | 0 | 0 | 3 |
 | First edition audited | in progress | 9 | 0 | 4 | 5 |
