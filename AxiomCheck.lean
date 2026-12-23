@@ -1551,6 +1551,13 @@ import PM
 #print axioms PM.QL.t5_71
 #print axioms PM.QL.t5_74
 #print axioms PM.QL.t5_75
+#print axioms PM.CTy.eq_ind
+#print axioms PM.membership_needs_comprehension
+#print axioms PM.order_of_membership
+#print axioms PM.not_qthm_idByRelation
+#print axioms PM.sharedRange_with_identity
+#print axioms PM.existence_identity_not_conservative
+#print axioms PM.graded_identity_not_conservative
 #print axioms PM.liftC
 #print axioms PM.CDer.thm
 #print axioms PM.CDer.mp
@@ -1621,6 +1628,7 @@ import PM
 #print axioms PM.CThm.tr
 #print axioms PM.Ty.tr_toC
 #print axioms PM.Ty.ord_toC
+#print axioms PM.castVar_castVar
 #print axioms PM.up_down
 #print axioms PM.down_up
 #print axioms PM.tr_ofQF

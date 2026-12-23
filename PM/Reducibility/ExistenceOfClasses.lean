@@ -1,7 +1,7 @@
 import PM.Reducibility.ClassTypes
 import PM.Models.Cohen
 /-!
-  What the existence of classes proves, and what it does not follow from (Introduction pp. 60–61; claim B12
+  What the existence of classes proves, and what does not prove it (Introduction pp. 60–61; claim B12
   of docs/PM_CLAIMS.md; docs/CLASSES_GIVE_REDUCIBILITY.md). The types, formulas and systems are those of
   PM/Reducibility/ClassTypes.lean, where ✱12·1 and ✱12·11 are proved from the existence of classes.
 
@@ -14,12 +14,15 @@ import PM.Models.Cohen
   PM/Quant.lean as one of the wider language.
   - `existence_conservative`: with the existence of classes (their identity not assumed) exactly those
     formulas without classes are theorems that are theorems with ✱12·1 and ✱12·11.
-  - `graded_conservative`, `not_red1_of_graded`: divide classes by order, as functions are, so that each function
-    that comprehension admits at an order has a class of that order, and "x belongs to α" is of the order of
-    α. Then exactly those formulas without classes are theorems that are theorems without the two axioms, and
-    ✱12·1 is not one, as a schema uniform in the variable family and a second-order function of individuals.
-    PM's proof uses that "x belongs to α" is of the lowest order whatever the order of φ. Here too the identity
-    of classes with the same members is not assumed.
+  - `graded_conservative`, `not_red1_of_graded`: a function determines a class only at an order at which comprehension
+    admits the function, "x belongs to α" has the order of α, and relations are treated alike. Then exactly those
+    formulas without classes are theorems that are theorems without the two axioms, and ✱12·1 is not one, as a
+    schema uniform in the variable family and a second-order function of individuals. Here too the identity of
+    classes with the same members is not assumed. (An index on classes alone would not do this: where "x belongs to
+    α" is admitted at the lowest order, `red1_of_classes` gives ✱12·1 for each function that determines a class.)
+  In all three the variables for classes have the range of the variables for functions (`CTy.fam`), and the order check is
+  that of p. 55. With the identity of classes the two `conservative` theorems are false, because of the shared range:
+  `existence_identity_not_conservative`, `graded_identity_not_conservative` (PM/Reducibility/ClassContrasts.lean).
 
   Finite structures (`CShape`, `CQF.eval`). Every type has finitely many values. A function or class value is
   a truth table, or there is just one, true of nothing.
@@ -28,8 +31,9 @@ import PM.Models.Cohen
     `classAx_inconsistent`, PM/Reducibility/Classes.lean.)
   - `not_existence_of_red`: comprehension, ✱12·1, ✱12·11 and the identity of classes with the same members do
     not prove that a class of all individuals exists.
-  - `not_red1_without_compr`: the existence of classes without comprehension does not prove ✱12·1. PM's step from "x
-    belongs to α" to "a predicative function of x" is a premiss of its own.
+  - `not_red1_without_compr`: the existence of classes without any comprehension does not prove ✱12·1, not even at
+    φx̂ ⊃ φx̂, a matrix without classes. That here a rule is needed for the step from "x belongs to α" to a predicative
+    function of x is `membership_needs_comprehension` (PM/Reducibility/ClassContrasts.lean).
   Every declaration here uses no axiom.
 -/
 namespace PM
@@ -172,7 +176,7 @@ theorem Ty.ord_toC (o : I → Nat) (τ : Ty) : (τ.toC (I := I)).ord o = τ.ord 
 /-- A variable of type a as one of type b, a and b being the same type. -/
 def castVar {a b : Ty} (h : a = b) (x : V a) : V b := h ▸ x
 
-private theorem castVar_castVar {a b : Ty} (h : a = b) (h' : b = a) (x : V a) :
+theorem castVar_castVar {a b : Ty} (h : a = b) (h' : b = a) (x : V a) :
     castVar h' (castVar h x) = x := by cases h; rfl
 
 /-- A variable of `V` as a variable of the wider language, and back. -/
@@ -325,8 +329,9 @@ theorem QThm.toC {P : PredReading} (o : I → Nat) {S : CSys (CTy.fam o V)} {r :
 /-! ## The existence of classes proves about functions what ✱12·1 and ✱12·11 prove -/
 
 /-- **With the existence of classes, exactly those formulas without classes are theorems that are theorems
-    with the axiom of reducibility**, in the same reading of "predicative". The identity of classes with the
-    same members is not among the assumptions (e = `false`). -/
+    with the axiom of reducibility**, in the same reading of "predicative". The variables for classes are those for
+    predicative functions. The identity of classes with the same members is not among the assumptions (e = `false`);
+    with it the statement is false (`existence_identity_not_conservative`). -/
 theorem existence_conservative (P : PredReading) (p : QF V) :
     CThm (CSys.existence P false) (CQF.ofQF (fun _ => 0) p) ↔ QThm (Sys.full (Style.of P .ownOrder)) p := by
   constructor
@@ -338,40 +343,42 @@ theorem existence_conservative (P : PredReading) (p : QF V) :
   · exact QThm.toC (P := P) (S := CSys.existence P false) (r := true) (fun _ => 0) rfl (fun _ _ h => h) (fun _ _ h => h)
       (fun _ {_} φ => existence_red1 P false φ) (fun _ {_ _} φ => existence_red2 P false φ)
 
-/-! ## Classes divided by order -/
+/-! ## Classes divided by order, and membership with them -/
 
-/-- **Classes divided by order.** As `CSys.existence`, but a class of index i exists only for the functions
-    that comprehension admits `o i` above the lowest order, and then "x belongs to α" is of that order. With
-    I = `Nat` and `o i` = i there are classes of every order. PM says that a class is "an object derived from a function
-    and presupposing the function" (p. 65); that it then has the function's order is our reading. -/
-abbrev CSys.graded (P : PredReading) (o : I → Nat) : CSys (CTy.fam o V) where
+/-- **Classes divided by order, with membership of that order.** As `CSys.existence`, but a class of index i is
+    granted only for the functions that comprehension admits `o i` above the lowest order, and "x belongs to α" is of
+    that order; relations likewise. With I = `Nat` and `o i` = i there are classes of every order. This is a proposal
+    made for the contrast. PM says that a class is "an object derived from a function and presupposing the function"
+    (p. 65), but does not say there that membership has the order of that function. e says whether classes with the
+    same members are identical. -/
+abbrev CSys.graded (P : PredReading) (e : Bool) (o : I → Nat) : CSys (CTy.fam o V) where
   compr := true
   red := false
-  ext := false
+  ext := e
   adm1 := CAdm1 P o
   adm2 := CAdm2 P o
   cls1 i φ := CAdm1 P o (o i) φ
   cls2 i φ := CAdm2 P o (o i) φ
 
-/-- With classes divided by order, exactly those formulas without classes are theorems that are theorems
-    without ✱12·1 and ✱12·11. -/
+/-- With classes divided by order in this way, exactly those formulas without classes are theorems that are theorems
+    without ✱12·1 and ✱12·11. The identity of classes is not assumed (e = `false`). -/
 theorem graded_conservative (P : PredReading) (o : I → Nat) (p : QF V) :
-    CThm (CSys.graded P o) (CQF.ofQF o p) ↔ QThm (Sys.predicative (Style.of P .ownOrder)) p := by
+    CThm (CSys.graded P false o) (CQF.ofQF o p) ↔ QThm (Sys.predicative (Style.of P .ownOrder)) p := by
   constructor
   · intro h
     have h' : QThm (Sys.predicative (Style.of P .ownOrder)) ((CQF.ofQF o p).tr o) :=
       CThm.tr rfl rfl (fun _ _ h => .compr1 rfl _ (adm1_tr h)) (fun _ _ h => .compr2 rfl _ (adm2_tr h))
         (fun _ _ h => .compr1 rfl _ (adm1_tr h)) (fun _ _ h => .compr2 rfl _ (adm2_tr h)) h
     exact .mp h' (.mp (tr_ofQF o p) (QL.t3_27 _ _))
-  · exact QThm.toC (P := P) (S := CSys.graded P o) (r := false) o rfl (fun _ _ h => h) (fun _ _ h => h)
+  · exact QThm.toC (P := P) (S := CSys.graded P false o) (r := false) o rfl (fun _ _ h => h) (fun _ _ h => h)
       (fun h => nomatch h) (fun h => nomatch h)
 
-/-- **With classes divided by order, ✱12·1 is not a theorem**: not for a second-order function g of
+/-- **With classes divided by order in this way, ✱12·1 is not a theorem**: not for a second-order function g of
     individuals, as a schema uniform in the variable family and g. From `not_qthm_12_1_nonpred_without_red`
     (PM/Models/Cohen.lean). -/
 theorem not_red1_of_graded (P : PredReading) (o : I → Nat) :
     ¬ ∀ (V : Ty → Type) (g : V (.fn1 .ind 1)),
-      CThm (V := CTy.fam o V) (CSys.graded P o) (rep1 (a := .ind) 0 fun x => .app1 (a := .ind) (k := 1) g x) :=
+      CThm (V := CTy.fam o V) (CSys.graded P false o) (rep1 (a := .ind) 0 fun x => .app1 (a := .ind) (k := 1) g x) :=
   fun h => not_qthm_12_1_nonpred_without_red P .ownOrder true fun V g =>
     CThm.tr rfl rfl (fun _ _ h => .compr1 rfl _ (adm1_tr h)) (fun _ _ h => .compr2 rfl _ (adm2_tr h))
       (fun _ _ h => .compr1 rfl _ (adm1_tr h)) (fun _ _ h => .compr2 rfl _ (adm2_tr h)) (h V g)
@@ -571,7 +578,7 @@ abbrev CSys.existenceOnly {V : CTy Unit → Type} (e : Bool) : CSys V where
   cls1 _ _ := True
   cls2 _ _ := True
 
-/-- **Without comprehension the existence of classes does not prove ✱12·1**: that some predicative function is
+/-- **Without any comprehension the existence of classes does not prove ✱12·1**: that some predicative function is
     formally equivalent to φx̂ ⊃ φx̂ is not a theorem at every variable family. -/
 theorem not_red1_without_compr (e : Bool) :
     ¬ ∀ V : CTy Unit → Type, CThm (V := V) (CSys.existenceOnly e)

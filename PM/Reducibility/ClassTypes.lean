@@ -12,10 +12,13 @@ import PM.Reducibility.Classes
   Types. `CTy I` has the individuals and functions of `Ty` (PM/Quant.lean) and, for each type a and each i
   in I, a type `cls i a` of classes of objects of type a; for a and b, a type `rel i a b` of relations. So a
   class is neither an individual (p. 173: "if there are classes, they must be something radically different
-  from individuals") nor a function (our reading). Classes may be members of classes and arguments of functions. The index i is
-  there to compare two assumptions. PM's has one type of classes for each type of member, whatever the order
-  of the function that determines the class: I is `Unit`. In the other, classes are divided by order as
-  functions are (I is `Nat`, PM/Reducibility/ExistenceOfClasses.lean).
+  from individuals") nor a function. Classes as a third kind of object are our reconstruction: PM's hierarchy has
+  individuals, which are "neither propositions nor functions" (p. 53), and functions, and PM mentions only as an
+  alternative the view that classes are "in some real sense objects" (p. 25). Classes may be members of classes and
+  arguments of functions. The index i is there to compare two assumptions. In PM's there is one type of classes for
+  each type of member, whatever the order of the function that determines the class: I is `Unit`. In the other, a
+  function determines a class only of its own order, and "x belongs to α" has that order (I is `Nat`,
+  PM/Reducibility/ExistenceOfClasses.lean).
 
   Formulas. `CQF V` has the formulas of `QF V` and two more, both primitive and without parts:
   x ∈ α (`mem1`) and xRy (`mem2`).
@@ -39,6 +42,8 @@ import PM.Reducibility.Classes
     assumed;
   - `existence_iff`: `CSys.existence` proves the same formulas as the system in which the existence of classes
     is replaced by ✱12·1, ✱12·11 and "every predicative function determines a class".
+  The deduction is PM's; G. Landini gives it in symbols, for classes of individuals (Russell's Hidden Substitutional
+  Theory, 1998, pp. 293–294).
   Every declaration here uses no axiom.
 -/
 namespace PM

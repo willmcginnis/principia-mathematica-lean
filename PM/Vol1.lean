@@ -82,6 +82,7 @@ import PM.Reducibility.NthOrder
 import PM.Reducibility.Classes
 import PM.Reducibility.ClassTypes
 import PM.Reducibility.ExistenceOfClasses
+import PM.Reducibility.ClassContrasts
 import PM.Models.Tables
 -- which propositions need ✱12·1, ✱12·11 (docs/REDUCIBILITY_MAP.md)
 import PM.WithoutRed.Selected
