@@ -83,6 +83,8 @@ A copy on which Lean neither succeeds nor reports an error, because it was kille
 - **✱1–✱5:** every `t…` and `pm2_7…` theorem with a statement `Thm (s… p q …)`, and ✱1·2–✱1·6 against
   `Thm`'s constructors. The definition `s…` is unfolded, and its formula is mutated.
 - **From ✱9 on** (✱9–✱25, ✱30–✱38, ✱40–✱43 and ✱50–✱56 so far): the numbered propositions `q…`, `QL.t…` and `F9.f…`.
+- **Not taken:** numbered theorems whose name has a suffix (`q14_21_neg`, `q23_45_iff`, `F9.f9_31_printed`) or stands in a
+  namespace of its own. `--full` prints how many there are.
 
 Each statement gets a fixed family of one-change mutants:
 
@@ -111,8 +113,11 @@ tautology, and be rejected.
 
 ### How a mutant is compared
 
-The question for each mutant is whether the proof's type and the mutant are definitionally equal. The
-kernel decides it. There are two ways to ask it (`--method`; `normal` is the default):
+The question for each mutant is whether the proof's type and the mutant are *definitionally equal*: whether Lean's
+kernel takes one for the other, by unfolding definitions and computing, so that a proof of the one is a proof of the
+other. A term's *normal form* is what is left when everything in it that can be unfolded or computed has been. A
+*unit-like* type has one constructor, and that takes no data, so the kernel counts all its elements as one. The kernel
+decides the question. There are two ways to ask it (`--method`; `normal` is the default):
 
 - **`direct`**: the two terms as they are, the tool's first method. The kernel checks `fun h => h` against
   "the proof's type → the mutant", which makes it compare the two, and it is stopped after a number of its
@@ -154,7 +159,7 @@ compare anything but the two trees, and what each needs in the terms compared:
 | K-like reduction (`to_cnstr_when_K`) | a recursor of `Eq` (or any K-like type) computes on any proof of `a = a`, not only on `Eq.refl a` | a proof: the recursor's major premise (K-like types are propositions) |
 | eta for structures (`try_eta_struct`) | `S.mk t.1 … t.n` equals `t` | an application of the constructor of a structure (one constructor, no indices, not recursive) to the projections of one term |
 | eta for unit-like types (`is_def_eq_unit_like`) | any two terms of a structure with no fields are equal | a term of a unit-like type, or, after eta for functions, a function into one |
-| string literals (`try_string_lit_expansion`) | a literal equals `String`'s constructor applied to its contents | an application of `String`'s constructor, a structure's constructor |
+| string literals (`try_string_lit_expansion`) | a literal equals `String.ofList` applied to its characters | an application of `String.ofList`. That is a definition, so in a normal form it is unfolded, to an application of `String`'s constructor `String.ofByteArray`; a literal equals this by eta for structures |
 
 The kernel's other rules are eta for functions, universe levels up to normalization, a Nat literal
 against `Nat.zero` and `Nat.succ` (`is_def_eq_offset`), the Nat operations on literals (`reduce_nat`),
@@ -251,8 +256,10 @@ So the run checks the normal forms for what the table needs:
     field that is not of a unit-like type (nor a function into one), and whose head, under its `fun`s, is
     not a projection `t.i` of `S`. For the normal form of `t.i`, when `t` is not itself such an application,
     is that projection, or a `fun` over an application of it, or the constructor of another structure
-    applied to its projections, and that inner application is a subterm which is flagged on its own. A
-    constructor that lacks a field is flagged.
+    applied to its projections, and that inner application is a subterm which is flagged on its own. This is
+    not so where `t` is a String literal, whose projections compute, so this test passes `String.ofByteArray`
+    applied to them. Its second field is a proof, and the audit flags that. A constructor that lacks a field is
+    flagged.
 
   The types themselves are inferred by `inferType` at transparency `all`, which unfolds whatever the
   kernel unfolds. Inference only has to produce some type of the subterm, and any two are
@@ -298,6 +305,10 @@ So the run checks the normal forms for what the table needs:
   kernel's algorithm finds every equality of its own relation; both methods rely on it. So this is a
   conservative syntactic check with a fallback, not a proof of transitivity. The side-by-side check
   below is the evidence for the rest.
+- **A mutant that is not well typed** would be rejected on its normal forms, where `direct` leaves it undecided. The
+  tool does not check that each mutant is well typed: the check of all of them by the kernel had not ended after
+  19 minutes when it was tried. None is known. Every operator exchanges a part for one of the same type, which keeps a
+  term well typed unless the type of another part depends on it.
 - **The result** (MEASURED, the full run under [How to run](#how-to-run), [measured
   code](#measured-code)). Nothing is flagged from ✱10 on, nor in ✱1–✱5, among 2,321,447 subterms
   checked (1,767,312 before the partial applications were checked; the same findings; ✱1–✱25, with an audit
@@ -317,16 +328,18 @@ So the run checks the normal forms for what the table needs:
   that run went into it, 614 s of them into ✱40·42, and on seven statements of ✱55 it did not finish. These
   pairs are not of the form `S.mk t.1 … t.n`, and `PUnit.unit` is the only term of its type there, so the
   audit now passes them, and the normal forms decide: ✱40·42 in 1.0 s, ✱55·43, which `direct` did not
-  finish, in 4.3 s. Only the 36 statements of ✱9 are still decided by `direct`: their normal forms
-  contain `PProd.mk` applied to a `fun` over a projection, which the audit does not tell from that form.
+  finish, in 4.3 s. Only 33 of the 36 statements of ✱9, with 479 mutants, are still decided by `direct`: their
+  normal forms contain `PProd.mk` applied to a `fun` over a projection, which the audit does not tell from that form.
 - **The planted cases.** The run fails unless the audit flags a proof (`rfl`, which normalizes to
-  `Eq.refl`), four uses of `Prod.mk` (on the projections of its argument, the same with a `fun` around one, the
-  same with a field of a unit-like type, and one that lacks a field), the first
+  `Eq.refl`), five uses of `Prod.mk` (on the projections of its argument, the same with a `fun` around one, the
+  same with a field of a unit-like type, the same with one that is a function into such a type, and one that lacks a
+  field), the first
   witness's projection `b.proof` as a proof, the second witness's variable `h` as a proof, and two
   projections of a unit-like type, one plain (`PMNfTest.unitProjection`) and one whose type is `PUnit`
   behind an irreducible definition (`PMNfTest.hiddenUnitProjection`). It fails if the audit flags `Prod.mk`
   on the projections in the wrong order or on a literal, `Subtype.mk` on a literal, or `PUnit.unit`; the
-  kernel must find the first three uses of `Prod.mk` equal to their argument, and these not. It fails if two nested
+  kernel must find the first four uses of `Prod.mk` equal to their argument, and these not. It fails if a flagged
+  constructor, projection or closed proof is not flagged again when it comes back in a second statement. It fails if two nested
   binders of one type are given one variable, or if a proof bound beside a number is not flagged. It also fails unless the
   comparison of each witness takes `direct`'s verdict, and unless each of the third witness's three
   propositions, normalized in one state in that order, falls back to `direct`. The run records all of
@@ -621,6 +634,11 @@ all 1186 tautological mutants of ✱1–✱5.
 Findings that have been examined are listed, with their category, in `scripts/mutation/expected.json`.
 Anything else makes the run fail, and so does an entry that `--full` no longer finds.
 
+The same file lists how many statements and mutants each module has, and `--full` fails if a module has more or
+fewer, so that a part of the check cannot fall away unseen. A statement without a mutant fails every run. After a
+chapter is added, the run fails and prints the new numbers, to be put in the file.
+`tests/test_statement_mutation.py` compares the numbers of statements with the source files, without Lean.
+
 ### What a survivor would mean
 
 - **An unused hypothesis.** The theorem holds without it. Either PM's statement has the premise too
@@ -666,8 +684,8 @@ python3 scripts/mutation/mutate.py --compare-methods [--modules M,…] [--only D
 
 `--method direct` makes `--quick` or `--full` compare the old way ([How a mutant is
 compared](#how-a-mutant-is-compared)). `--compare-methods` runs Part 2 with both comparisons on every
-mutant and exits 1 if they differ anywhere. Where `direct` is stopped there is nothing to compare with, and
-the report counts these mutants apart. It runs on all of Part 2 or on the given modules or
+mutant and exits 1 if they differ anywhere, if a module or declaration asked for has no statement, or if no mutant has
+two verdicts. Where `direct` is stopped there is nothing to compare with, and the report counts these mutants apart. It runs on all of Part 2 or on the given modules or
 declarations, and it takes as long as `direct` does (see the table there).
 
 Both modes first run `lake build` on the modules the meta-program imports (`PM`, `Checks.PinnedStatements`).

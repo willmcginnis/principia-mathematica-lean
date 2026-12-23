@@ -2,10 +2,8 @@
 """Statement mutation: is each statement tied to its proof? (docs/STATEMENT_MUTATION.md)
 
     python3 scripts/mutation/mutate.py --quick   the export-path tier, well under a minute
-    python3 scripts/mutation/mutate.py --full    everything; with ✱25, 11 min 43 s with 8 jobs and
-                                                 about 1.94 GiB of memory per process (measured
-                                                 on the code of 608ba9d; docs/
-                                                 STATEMENT_MUTATION.md, "Measured code")
+    python3 scripts/mutation/mutate.py --full    everything (its time and memory: docs/
+                                                 STATEMENT_MUTATION.md, "Results")
     python3 scripts/mutation/mutate.py --compare-methods   Part 2 compared both ways (see below)
 
 Both first run `lake build` on the modules the meta-program imports, so that what is analysed is the
@@ -36,7 +34,10 @@ which the kernel is stopped is "not decided": it is neither rejected nor accepte
 listed by statement, and it makes the run fail unless expected.json lists it.
 
 Findings already examined and accepted are listed, with their classification, in
-scripts/mutation/expected.json; anything else makes the run fail. Working files go to .lake/mutation/.
+scripts/mutation/expected.json; anything else makes the run fail. The same file has the number of statements
+and mutants of each module (`counts`): --full fails if a module has more or fewer, so that a part of the check
+cannot fall away unseen. After a chapter is added, put in the numbers that the run prints. Working files go to
+.lake/mutation/.
 """
 import argparse
 import concurrent.futures as cf
@@ -106,6 +107,9 @@ def run_meta(mode, method="normal", modules="", only="", skip="", name=None, dir
     if rc != 0:
         print(text)
         sys.exit(f"{LEAN_FILE} failed")
+    if "PANIC" in text:   # Lean goes on after a panic, and exits 0
+        print(text)
+        sys.exit(f"{LEAN_FILE}: Lean panicked, so its records are not relied on")
     return [json.loads(line) for line in out.read_text().splitlines()]
 
 
@@ -318,6 +322,54 @@ def compare_report(recs):
     return problems
 
 
+def compare_coverage(recs, modules, only):
+    """What a `both` run did not compare: a module or a declaration asked for that has no statement, or no mutant
+    on which both comparisons gave a verdict. Returns the problems."""
+    stmts = [r for r in recs if r["part"] == "stmt"]
+    problems = []
+    for asked, met, what in ((modules, {s["module"] for s in stmts}, "module"),
+                             (only, {s["decl"] for s in stmts}, "declaration")):
+        problems += [f"no statement of the {what} {x}" for x in (y.strip() for y in asked.split(","))
+                     if x and x not in met]
+    if not any(r["survivesDirect"] is not None and r["survivesNormal"] is not None for r in recs if r["part"] == "mut"):
+        problems.append("no mutant has two verdicts, so nothing was compared")
+    return problems
+
+
+def count_mutants(stmts, muts):
+    """{module: [statements, mutants]}, the mutants counted by their records."""
+    n, counts = Counter(m["decl"] for m in muts), defaultdict(lambda: [0, 0])
+    for s in stmts:
+        counts[s["module"]][0] += 1
+        counts[s["module"]][1] += n[s["decl"]]
+    return dict(sorted(counts.items()))
+
+
+def count_report(stmts, muts, expected=None):
+    """Nothing fell away unseen. Returns the problems: a statement without a mutant, one whose record gives
+    another number than the records of its mutants, and, if `expected` is given (--full), a module whose
+    numbers of statements and mutants are not those that expected.json lists under `counts`."""
+    n = Counter(m["decl"] for m in muts)
+    problems = [f"no mutant of {s['decl']}" for s in stmts if not n[s["decl"]]]
+    problems += [f"{s['decl']}: its record gives {s['mutants']} mutants, and {n[s['decl']]} have a record"
+                 for s in stmts if s["mutants"] != n[s["decl"]]]
+    problems += [f"a mutant of {d}, which has no record" for d in sorted(set(n) - {s["decl"] for s in stmts})]
+    if expected is None:
+        return problems
+    found, listed = count_mutants(stmts, muts), expected["counts"]
+    wrong = [m for m in sorted({*found, *listed}) if found.get(m, [0, 0]) != listed.get(m, [0, 0])]
+    for m in wrong:
+        (a, b), (c, d) = found.get(m, [0, 0]), listed.get(m, [0, 0])
+        problems.append(f"counts of {m}: {a} statements and {b} mutants, where expected.json lists {c} and {d}")
+    if wrong:
+        print("The counts of this run, for expected.json if the change is meant:\n  "
+              + ", ".join(f"{json.dumps(m)}: {json.dumps(c)}" for m, c in found.items()))
+    else:
+        print(f"Statements and mutants of each of the {len(found)} modules: as listed in expected.json, "
+              f"{sum(a for a, _ in found.values())} and {sum(b for _, b in found.values())} in all")
+    return problems
+
+
 def audit_report(recs):
     """The audit of the normal forms (docs/STATEMENT_MUTATION.md): what could make the kernel's comparison
     of two normal forms more than a comparison of trees. Every comparison of a statement whose normal
@@ -332,6 +384,9 @@ def audit_report(recs):
     fc = st["failedClassification"]
     print(f"Planted failed classification: {len(fc)} normal forms in one state, "
           f"{sum(r['fellBack'] for r in fc)} fell back to direct")
+    bs = st["betweenStatements"]
+    print(f"Planted flagged terms met again in a second statement: {sum(all(r['flagged']) for r in bs)} of {len(bs)} "
+          "flagged both times")
     ct = st["constructors"]
     print(f"Planted constructors of a structure: {sum(r['flagged'] for r in ct)} of {len(ct)} flagged, the others "
           "not equal to their argument")
@@ -404,9 +459,13 @@ def main():
                         direct_steps=args.direct_steps)
         problems = compare_report(recs)
         audit_report(recs)
+        missed = compare_coverage(recs, args.modules, args.only)
         print(f"wall time: {time.time() - t0:.0f} s (lake build {t_build:.0f} s)")
         if problems:
             print("FAILED: the two comparisons differ:\n  " + "\n  ".join(problems))
+        if missed:
+            print("FAILED: not compared:\n  " + "\n  ".join(missed))
+        if problems or missed:
             sys.exit(1)
         print("compare methods: identical verdicts wherever both gave one")
         return
@@ -440,6 +499,10 @@ def main():
 
     stmts = [r for r in recs if r["part"] == "stmt"]
     muts = [r for r in recs if r["part"] == "mut"]
+    problems += count_report(stmts, muts, expected if args.full else None)
+    for r in (r for r in recs if r["part"] == "notTaken"):
+        print(f"Numbered theorems that Part 2 does not take, with a suffix or in a namespace of their own: "
+              f"{len(r['decls'])}")
     for r in stmts:
         if r["control"] is None:
             problems.append(f"control: not decided whether the proof of {r['decl']} checks against its own "

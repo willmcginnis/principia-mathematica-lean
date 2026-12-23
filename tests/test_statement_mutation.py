@@ -17,10 +17,12 @@ import io
 import json
 import os
 import pathlib
+import re
 import subprocess
 import sys
 import tempfile
 import unittest
+from collections import Counter
 from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # for `common`, however the tests are run
@@ -139,15 +141,22 @@ class BuildFirst(unittest.TestCase):
 REFUSED = (1, {5}, "x.lean:5:6: error: type mismatch")   # what Lean answers when a hypothesis is needed
 
 
-def run_full(answer=REFUSED, part2=(), listed=()):
+def run_full(answer=REFUSED, part2=(), listed=(), counts=None):
     """`mutate.py --full` with the records of the meta-program and Lean's answer replaced, so that no Lean runs:
-    (exit code, output). `part2` is added to the records, `listed` to the `undecided` list of expected.json."""
+    (exit code, output). `part2` is added to the records, `listed` to the `undecided` list of expected.json.
+    Its `counts` are those of the records, unless `counts` gives others."""
     slip = {"part": "mut", "decl": "PM.Thm.perm", "op": "substOcc q p", "i": 1, "taut": False, "survives": False,
             "src": "(PM.F.imp (PM.F.or p q) (PM.F.or p p))"}
+    perm = {**statement("PM.Thm.perm"), "module": "PM.Basic", "isF": True}
+    n = Counter(r["decl"] for r in part2 if r["part"] == "mut")
+    part2 = [{"mutants": n[r["decl"]], **r} if r["part"] == "stmt" else r for r in part2]
     recs = [{"part": "hypSummary", "theorems": 1, "hypotheses": 1, "byKind": [], "plantedFlagged": [],
-             "plantedExpected": 0, "generated": []}, slip, {**record("h1"), "part": "hypAll"}, *part2]
+             "plantedExpected": 0, "generated": []}, {**perm, "mutants": 1}, slip, {**record("h1"), "part": "hypAll"},
+            *part2]
     expected = json.loads(mutate.EXPECTED.read_text(encoding="utf-8"))
     expected["undecided"] = [{"id": x, "class": "not decided (bound)"} for x in listed]
+    expected["counts"] = counts if counts is not None else mutate.count_mutants(
+        [r for r in recs if r["part"] == "stmt"], [r for r in recs if r["part"] == "mut"])
     with tempfile.TemporaryDirectory() as d:
         path = pathlib.Path(d) / "expected.json"
         path.write_text(json.dumps(expected), encoding="utf-8")
@@ -206,14 +215,14 @@ class NotDecided(unittest.TestCase):
     def test_all_rejected_passes(self):
         code, out = run_full(part2=[statement("PM.x"), mutant("PM.x", 0, False), mutant("PM.x", 1, False)])
         self.assertEqual(code, 0, out)
-        self.assertIn("): 0 of 3 mutants, in 0 of 1 statements", out)
+        self.assertIn("): 0 of 3 mutants, in 0 of 2 statements", out)
 
     def test_a_new_one_fails(self):
         part2 = [statement("PM.x"), statement("PM.y"), mutant("PM.x", 0, False), mutant("PM.x", 1, None, self.WHY),
                  mutant("PM.y", 0, None, self.WHY), mutant("PM.y", 1, None, self.WHY)]
         code, out = run_full(part2=part2, listed=["PM.x:negate#1", "PM.y:negate#1"])
         self.assertEqual(code, 1, out)
-        self.assertIn("): 3 of 5 mutants, in 2 of 2 statements", out)
+        self.assertIn("): 3 of 5 mutants, in 2 of 3 statements", out)
         self.assertIn(f"  PM.x: 1 of 2 mutants, 0 of them NEW ({self.WHY})", out)
         self.assertIn(f"  PM.y: 2 of 2 mutants, 1 of them NEW ({self.WHY})", out)
         self.assertIn(f"FAILED:\n  not decided: PM.y:negate#0 ({self.WHY})\n", out)
@@ -222,7 +231,7 @@ class NotDecided(unittest.TestCase):
     def test_a_listed_one_passes_and_is_still_counted(self):
         code, out = run_full(part2=[statement("PM.x"), mutant("PM.x", 0, None, self.WHY)], listed=["PM.x:negate#0"])
         self.assertEqual(code, 0, out)
-        self.assertIn("): 1 of 2 mutants, in 1 of 1 statements", out)
+        self.assertIn("): 1 of 2 mutants, in 1 of 2 statements", out)
 
     def test_a_listed_one_that_is_decided_is_stale(self):
         code, out = run_full(part2=[statement("PM.x"), mutant("PM.x", 0, False)], listed=["PM.x:negate#0"])
@@ -237,7 +246,7 @@ class NotDecided(unittest.TestCase):
         self.assertIn("term survivor PM.x:negate#0", out)
 
     def test_an_undecided_control_fails(self):
-        code, out = run_full(part2=[statement("PM.x", None, self.WHY)])
+        code, out = run_full(part2=[statement("PM.x", None, self.WHY), mutant("PM.x", 0, False)])
         self.assertEqual(code, 1, out)
         self.assertIn(f"control: not decided whether the proof of PM.x checks against its own statement ({self.WHY})", out)
 
@@ -269,6 +278,69 @@ class NotDecided(unittest.TestCase):
         self.assertIn("  term survivor PMMutationPlanted.looseStatement:substOcc q p#0", failed)
         self.assertEqual(sum("control: not decided whether the proof of PM.F9.f9_401 " in x for x in failed), 1)
         self.assertEqual(len(failed), 27)
+
+
+class Counted(unittest.TestCase):
+    """A part of the check cannot fall away unseen: --full compares the statements and mutants of each module with
+    those that expected.json lists, and every statement must have a mutant, and as many records of mutants as
+    its own record says. No Lean runs."""
+
+    PART2 = [statement("PM.x"), mutant("PM.x", 0, False), mutant("PM.x", 1, False)]
+    BASIC = {"PM.Basic": [1, 1]}
+
+    def fails(self, message, **kw):
+        code, out = run_full(**kw)
+        self.assertEqual(code, 1, out)
+        self.assertIn(message, out[out.index("FAILED:"):])
+
+    def test_the_listed_numbers_pass(self):
+        code, out = run_full(part2=self.PART2, counts={**self.BASIC, "PM.M": [1, 2]})
+        self.assertEqual(code, 0, out)
+        self.assertIn("each of the 2 modules: as listed in expected.json, 2 and 3 in all", out)
+
+    def test_any_other_number_fails(self):
+        for listed in ([1, 3], [1, 1], [2, 2], [0, 2]):
+            with self.subTest(listed=listed):
+                self.fails(f"counts of PM.M: 1 statements and 2 mutants, where expected.json lists {listed[0]} and "
+                           f"{listed[1]}", part2=self.PART2, counts={**self.BASIC, "PM.M": listed})
+
+    def test_a_module_that_is_gone_or_new_fails(self):
+        self.fails("counts of PM.M: 0 statements and 0 mutants, where expected.json lists 1 and 2",
+                   counts={**self.BASIC, "PM.M": [1, 2]})
+        self.fails("counts of PM.M: 1 statements and 2 mutants, where expected.json lists 0 and 0",
+                   part2=self.PART2, counts=self.BASIC)
+
+    def test_a_statement_without_mutants_fails(self):
+        self.fails("no mutant of PM.y", part2=[*self.PART2, statement("PM.y")])
+
+    def test_a_lost_record_fails(self):
+        self.fails("PM.x: its record gives 3 mutants, and 2 have a record",
+                   part2=[{**self.PART2[0], "mutants": 3}, *self.PART2[1:]])
+        self.fails("a mutant of PM.y, which has no record", part2=[*self.PART2, mutant("PM.y", 0, False)])
+
+    def test_the_list_covers_the_chapters(self):
+        """Without Lean: each file PM/Star*.lean has in `counts` as many statements as it has theorems named by a
+        number alone, so a new chapter that is not in the list fails here at once, and not in the long run only."""
+        counts = json.loads(mutate.EXPECTED.read_text(encoding="utf-8"))["counts"]
+        found = {}
+        for p in sorted((ROOT / "PM").glob("Star*.lean")):
+            n = len(re.findall(r"^(?:@\[[^\]]*\]\s*)?theorem q\d[\d_]*(?![\w'])", p.read_text(encoding="utf-8"), re.M))
+            if n:
+                found[f"PM.{p.stem}"] = n
+        self.assertGreater(len(found), 25)
+        self.assertEqual({m: c[0] for m, c in counts.items() if m.startswith("PM.Star")}, found)
+
+    def test_the_page_has_the_same_totals(self):
+        counts = json.loads(mutate.EXPECTED.read_text(encoding="utf-8"))["counts"].values()
+        page = " ".join((ROOT / "docs" / "STATEMENT_MUTATION.md").read_text(encoding="utf-8").split())
+        totals = f"{sum(b for _, b in counts):,} mutants of {sum(a for a, _ in counts):,} statements"
+        self.assertTrue(totals in page, f"docs/STATEMENT_MUTATION.md does not say {totals!r}")
+
+    def test_a_panic_fails(self):
+        with mock.patch.object(mutate, "lean", lambda *a, **kw: (0, set(), "PANIC at x")), \
+                contextlib.redirect_stdout(io.StringIO()), self.assertRaises(SystemExit) as e:
+            mutate.run_meta("part2", name="panic-test")
+        self.assertIn("panicked", str(e.exception.code))
 
 
 class Wiring(unittest.TestCase):
@@ -354,6 +426,19 @@ class MethodsAgree(unittest.TestCase):
         self.assertEqual(len(problems), 2)
         self.assertIn("2 disagreements, 1 fallbacks, 1 on which the direct comparison was stopped", out.getvalue())
 
+    def test_a_comparison_of_nothing_fails(self):
+        """A name that `--only` or `--modules` gives and no statement has, and a run without a mutant on which both
+        comparisons gave a verdict."""
+        stmt = {"part": "stmt", "decl": "PM.x", "module": "PM.M"}
+        mut = {"part": "mut", "decl": "PM.x", "survivesDirect": False, "survivesNormal": False}
+        self.assertEqual(mutate.compare_coverage([stmt, mut], "PM.M", "PM.x"), [])
+        self.assertEqual(mutate.compare_coverage([stmt, mut], "", ""), [])
+        self.assertEqual(mutate.compare_coverage([stmt, mut], "PM.M,PM.N", "PM.x,PM.y"),
+                         ["no statement of the module PM.N", "no statement of the declaration PM.y"])
+        for one in ("survivesDirect", "survivesNormal"):
+            self.assertEqual(mutate.compare_coverage([stmt, {**mut, one: None}], "", ""),
+                             ["no mutant has two verdicts, so nothing was compared"])
+
     recs = None
 
     @classmethod
@@ -396,7 +481,11 @@ class MethodsAgree(unittest.TestCase):
         st = next(r for r in self.sample_run() if r["part"] == "selfTest")
         self.assertEqual([(r["decl"].split(".")[-1], r["flagged"], r["equalToArgument"]) for r in st["constructors"]],
                          [("etaPair", True, True), ("etaPairUnderLambda", True, True), ("etaPairUnitField", True, True),
-                          ("partialPair", True, None), ("swappedPair", False, False), ("literalPair", False, False)])
+                          ("etaPairUnitFunction", True, True), ("partialPair", True, None),
+                          ("swappedPair", False, False), ("literalPair", False, False)])
+        self.assertEqual([(r["decl"], r["flagged"]) for r in st["betweenStatements"]],
+                         [("PMNfTest.etaPair", [True, True]), ("PMNfTest.unitProjection", [True, True]),
+                          ("PMNfTest.closedProof", [True, True])])
         self.assertIn("variable h", st["binders"])
         self.assertEqual([(r["decl"], r["bounded"], r["verdict"]) for r in st["slow"]],
                          [("PMNfTest.slowEqual", None, True), ("PMNfTest.slowUnequal", None, False)])

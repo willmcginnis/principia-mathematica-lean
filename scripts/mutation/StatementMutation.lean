@@ -43,7 +43,9 @@
 -- two trees, are: proof irrelevance and K-like reduction, which need a proof; eta for structures, which
 -- needs an application of a structure's constructor; eta for unit-like types, which needs a term of a
 -- unit-like type (after eta for functions, a function into one); and string-literal expansion, which
--- needs an application of `String`'s constructor. `auditNode` checks every subterm of both normal
+-- needs an application of `String.ofList`. That is a definition, which `nf` unfolds, so in a normal form a
+-- literal can meet an application of `String`'s constructor `String.ofByteArray`, which it equals by eta for
+-- structures; the second field of that is a proof, so the audit flags it. `auditNode` checks every subterm of both normal
 -- forms for these: every node of the tree, projections and the partial applications of an
 -- application's spine included. It decides as the kernel does, which ignores reducibility attributes:
 -- "a proof" and "unit-like" are decided on `Kernel.whnf` of the inferred types (the function the
@@ -52,7 +54,7 @@
 -- cases are told apart and not flagged: the constructor of a unit-like type itself (`PUnit.unit`), and
 -- a structure's constructor with a field that shows it is not `S.mk t.1 … t.n` for any `t`
 -- (`auditCtor`). The normal forms from ✱38 on have such constructors, from Lean's compilation of the recursive
--- definitions on `Arg`. A flagged statement is decided by `direct` (the ✱9 statements of
+-- definitions on `Arg`. A flagged statement is decided by `direct` (33 of the 36 ✱9 statements of
 -- PM/Found9/Star9.lean, whose normal forms contain `PProd.mk` applied to projections). A comparison also
 -- falls back when a normal form needs more than the bound of steps, or the kernel or the inference of
 -- a type reports an error.
@@ -157,6 +159,10 @@ attribute [irreducible] FailedSort
 def etaPair : Nat × Nat → Nat × Nat := fun p => (p.1, p.2)
 def etaPairUnderLambda : (Nat → Nat) × Nat → (Nat → Nat) × Nat := fun p => (fun n => p.1 n, p.2)
 def etaPairUnitField : Nat × PUnit.{1} → Nat × PUnit.{1} := fun p => (p.1, PUnit.unit)
+/-- A closed term with a proof in it: no variable tells its second normalization from its first. -/
+def closedProof : {n : Nat // n = 1} := ⟨1, rfl⟩
+/-- As `etaPairUnitField`, with a function into a unit-like type for its second field. -/
+def etaPairUnitFunction : Nat × (Nat → PUnit.{1}) → Nat × (Nat → PUnit.{1}) := fun p => (p.1, fun _ => PUnit.unit)
 def partialPair : Nat → Nat × Nat := Prod.mk 1
 def swappedPair : Nat × Nat → Nat × Nat := fun p => (p.2, p.1)
 def literalPair : Nat × Nat → Nat × Nat := fun p => (p.1, 1)
@@ -733,8 +739,10 @@ def auditNode (e : Expr) : NfM Unit := do
     whose type is not unit-like, nor a function type into a unit-like type, and whose head, under its
     `fun`s, is not the projection `t.i` of anything. For `t.i`, being in normal form, is a projection,
     or a `fun` over an application of one (eta for functions), or an application of another
-    constructor to projections, and that inner application is a subterm which is flagged itself. A
-    field whose type cannot be classified settles nothing. -/
+    constructor to projections, and that inner application is a subterm which is flagged itself. This is not
+    so for a String literal `t`, whose projections compute: `String.ofByteArray` applied to them is not flagged
+    here. Its second field is a proof, which `auditNode` flags. A field whose type cannot be classified settles
+    nothing. -/
 def auditCtor (e : Expr) : NfM Unit := do
   let some v := structureCtor? (← getEnv) e | return
   if v.numFields == 0 then return
@@ -962,6 +970,22 @@ def constructorCheck (cs : List (Name × Bool)) (steps : Nat) : MetaM Json := do
       ("equalToArgument", (isId.map Verdict.json).getD Json.null)])
   return toJson rows
 
+/-- Between two statements everything remembered of the normal forms is dropped (`NfState.next`): each of `cs`, whose
+    normal form the audit flags, is normalized twice as `analyse` normalizes two statements, and must be flagged
+    both times. A cache or a list of audited subterms kept from the first would hide the finding; the list only
+    for a closed term, since the variables are new. -/
+def betweenStatementsCheck (cs : List Name) : MetaM Json := do
+  let mut rows := #[]
+  for c in cs do
+    let v := (← getConstInfo c).value!
+    let ((_, _), s1) ← (nfTop v).run ({ budget := 1000 } : NfState).next
+    let ((_, _), s2) ← (nfTop v).run s1.next
+    let flagged := [!s1.audit.clean, !s2.audit.clean]
+    unless flagged.all id do
+      throwError "the audit of a statement's normal forms depends on the statement before it: {c} is flagged {flagged}"
+    rows := rows.push (Json.mkObj [("decl", toJson (c.toString (escape := false))), ("flagged", toJson flagged)])
+  return toJson rows
+
 /-- The variables that stand for binders (`underBinder`): `PMNfTest.nestedBinders` is its own normal form, which
     one variable for both binders would not leave it; and in `PMNfTest.bindersOfTwoTypes` the audit must
     flag the second variable, a proof, though a number has been met at the same depth. -/
@@ -1018,9 +1042,11 @@ def failedClassificationCheck (cs : List Name) : MetaM Json := do
 /-- The planted cases of the comparison, which the run fails without, and its record (`selfTest`):
     - the audit must flag a proof (`rfl`, which normalizes to `Eq.refl`), and must not flag
       `Subtype.mk` and `Prod.mk` applied to a literal, nor `PUnit.unit`;
-    - `constructorCheck`: `Prod.mk` applied to its argument's projections, plainly, under a `fun` and with
-      a field of a unit-like type, and lacking a field, must be flagged; with the projections exchanged,
-      or a literal for one of them, it must not;
+    - `constructorCheck`: `Prod.mk` applied to its argument's projections, plainly, under a `fun`, with
+      a field of a unit-like type and with one that is a function into such a type, and lacking a field, must be
+      flagged; with the projections exchanged, or a literal for one of them, it must not;
+    - `betweenStatementsCheck`: a constructor, a unit-like projection and a closed proof, each met again in a
+      second statement, are flagged there too;
     - `binderCheck`: two nested binders of one type keep two variables, and a proof bound beside a number is
       flagged;
     - `slowCheck`: a direct comparison that needs more than the bound is not decided, whether the two
@@ -1065,8 +1091,10 @@ def nfSelfTest (steps : Nat) : MetaM Json := do
     ("failedClassification", ← failedClassificationCheck
       [``PMNfTest.failedFirst, ``PMNfTest.failedSecond, ``PMNfTest.failedThird]),
     ("constructors", ← constructorCheck [(``PMNfTest.etaPair, true), (``PMNfTest.etaPairUnderLambda, true),
-      (``PMNfTest.etaPairUnitField, true), (``PMNfTest.partialPair, true),
+      (``PMNfTest.etaPairUnitField, true), (``PMNfTest.etaPairUnitFunction, true), (``PMNfTest.partialPair, true),
       (``PMNfTest.swappedPair, false), (``PMNfTest.literalPair, false)] steps),
+    ("betweenStatements", ← betweenStatementsCheck [``PMNfTest.etaPair, ``PMNfTest.unitProjection,
+      ``PMNfTest.closedProof]),
     ("binders", ← binderCheck), ("slow", ← slowCheck steps)]
 
 /-- Replace the `k`-th occurrence of the variable `x` by `y` (the state counts occurrences; binder
@@ -1281,6 +1309,19 @@ def targetsQ : MetaM (Array (Name × String × Expr × Expr)) := do
       out := out.push (c, "", ci.type, Expr.const c (ci.levelParams.map Level.param))
   return out
 
+/-- The numbered theorems written in the library that Part 2 does not take, `taken` being those it does: with a
+    suffix (`q14_21_neg`), or in a namespace of their own. The number is the name's: a letter or two (`q`, `t`, `f`,
+    `pm`) and a digit. -/
+def numberedNotTaken (taken : Array Name) : MetaM (Array Name) := do
+  let env ← getEnv
+  let isNum (s p : String) : Bool := s.startsWith p && (s.drop p.length).toString.front.isDigit
+  let inn : NameSet := taken.foldl (·.insert ·) {}
+  let out := env.constants.fold (init := #[]) fun acc c ci => match c, ci with
+    | .str _ s, .thmInfo _ => if inRepo (modOf env c) && ["q", "t", "f", "pm"].any (isNum s) && !inn.contains c
+        then acc.push c else acc
+    | _, _ => acc
+  return (← out.filterM fun c => (isWritten c : MetaM Bool)).qsort Name.lt
+
 /-- The planted statement, analysed only if `PM_MUTATION_ONLY` names it. -/
 def targetsPlanted (only : Option (Array Name)) : MetaM (Array (Name × String × Expr × Expr)) := do
   let c := ``PMMutationPlanted.looseStatement
@@ -1344,6 +1385,10 @@ open PMMutation in
         qm := qm + a; qs := qs + b; qu := qu + u
       logInfo m!"from ✱9 on: {tq.size} statements, {qm} mutants, {qs} survivors, {qu} not decided"
     let t3 ← IO.monoMsNow
+    if mode == "full" then
+      let left ← numberedNotTaken ((← targetsF).map (·.1) ++ (← targetsQ).map (·.1))
+      h.putStrLn (Json.mkObj [("part", jstr "notTaken"),
+        ("decls", toJson (left.map (·.toString (escape := false))))]).compress
     let au := (← nfs.get).next.runAudit
     let j := Json.mkObj [("part", jstr "timing"), ("hypMs", toJson (t1 - t0)),
       ("fMs", toJson (t2 - t1)), ("qMs", toJson (t3 - t2)),

@@ -72,9 +72,10 @@ findings listed in `scripts/mutation/expected.json`; and where the tiers run: `-
 `run_all.sh` and as check 0 of `scripts/prove2me/verify.py`, which fails an export if the tool fails or is
 missing (shown with stand-in tools) unless `--no-mutation` skips it for a commit without the tool, recorded
 as skipped with the reason (and refused for a commit with the tool), and `--full` in
-`scripts/release_check.sh`; and that a mutant which the kernel does not decide, or which the proof
-accepts, fails the run unless it is listed, the first counted either way and never as rejected (with records
-made up, and with Lean's own at a bound of one step). It also runs Lean twice (about 20 s each): on a fixed
+`scripts/release_check.sh`; that a mutant which the kernel does not decide, or which the proof
+accepts, fails the run unless it is listed (with records made up, and with Lean's own at a bound of one step); an
+undecided mutant is counted even if it is listed, and never as rejected; and that `--full` fails if a module has another
+number of statements or mutants than `expected.json` lists, or a statement has no mutant. It also runs Lean twice (about 20 s each): on a fixed
 sample of 19 statements, the
 kernel's comparison of each mutant on normal forms must give the same verdict as its direct comparison
 (the full side-by-side check is `mutate.py --compare-methods`); and the run's record of the two planted
