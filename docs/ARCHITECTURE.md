@@ -575,8 +575,8 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
     ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)).
 - `PM/Star61.lean`: the relations contained in a relation. Rl (✱61·01), Rl ex (✱61·02), Rel² (✱61·03) and Rel³ (✱61·04) are macros, for
   relations of things of any two kinds; Rel² is a class of relations between relations, and Rel³ one of relations between those. All
-  44 numbered propositions are proved, as those of ✱60 are, since PM omits the proofs. PM has no proposition on Rel² and Rel³;
-  `check_star61_03_04` says which classes they are. 22 of the 44 have a condition that PM does not print, on one, two or four letters.
+  44 numbered propositions are proved. PM omits the proofs; most here follow those of ✱60, and ✱61·371 to ✱61·373, ✱61·38 and ✱61·391
+  use ✱56. PM has no proposition on Rel² and Rel³; `check_star61_03_04` says which classes they are. 22 of the 44 have a condition that PM does not print, on one, two or four letters.
 - `PM/Trap.lean`: two degenerate variable families at which every formula is a theorem
   ([SEMANTICS.md](SEMANTICS.md)), with ✱12·1, and at the one-element family also with comprehension alone
   (`trap_unit_compr`).

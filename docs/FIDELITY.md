@@ -671,17 +671,18 @@ than PM cites; so no row is `pm-lines`. What ✱60 and ✱61 share is in PM/Kind
 the ledger rows only:
 - ✱60·321: PM reads Cl'α = ι'α as an equivalence for every β and takes Λ for β by ✱10·1. Here Λ is taken at once, as a member of the
   two classes.
-- ✱60·33: that Λ ∩ Cls is Λ is had by ✱20·4.
-- ✱60·361: ✱24·51 is needed, which PM does not cite.
+- ✱60·33: in line (1) β = Λ is had from β ⊂ Λ by ✱24·13, where PM has β ∈ ι'Λ in between. That Λ ∩ Cls is Λ is had by ✱20·4.
+- ✱60·361: the proof uses ✱24·51, which PM does not cite.
 - ✱60·362, ✱60·39: the members of the sums are had by ✱51·232 and ✱22·34.
 - ✱60·38: line (2) starts from α ∈ ι'α, where PM has ✱60·361 and ✱51·161. ✱2·77 joins the lines.
 - ✱60·45: PM cites ✱22·43, which gives ρ ∩ α ⊂ ρ. The step wants ρ ∩ α ⊂ α, which is had by ✱3·27.
 - ✱60·501: ✱4·7 is not needed.
 - ✱60·53: ✱40·1 and ✱37·63 are taken in the place of ✱40·41 and ✱60·14.
-- ✱60·55, ✱60·56: that identical classes have identical Cl'α is had from the relation (`KRel.partEq`), where PM has ✱30·37 with
-  ✱60·14 or ✱60·15.
+- ✱60·55, ✱60·56: PM's ✱30·37 with ✱60·14 or ✱60·15 is not used. Identical α have identical classes β̂(β ⊂ α), and in ✱60·56
+  identical classes β̂(β ⊂ α . ∃!β). In the other direction α is had back as the sum of its class, by ✱60·5 and ✱60·501
+  (`KRel.partEq`).
 - ✱60·61: ✱37·63 is taken in the place of ✱37·61 and ✱51·12.
-- ✱60·62: ✱60·22 is needed, which PM does not cite.
+- ✱60·62: the proof uses ✱60·22, which PM does not cite.
 - ✱60·7: β ∈ Cl'α asserts at once that some predicative function gives β, so that β ∈ Cls does not wait for β ⊂ α.
 
 Twenty-four propositions of ✱60 have a condition that PM does not print ([below](#conditions-that-pm-does-not-print)). No proof takes a
@@ -692,7 +693,7 @@ propositions are the analogues of those of ✱60 with the same decimal part, and
 to those in ✱60" (p. 412). So 41 rows are `analogue`, each compared with the proof of its number of ✱60, translated. The rows of ✱61·371,
 ✱61·372 and ✱61·373, which PM says "imperfectly correspond to ✱60·371", are `none`. The proofs follow those of ✱60, departures
 included, but for these:
-- ✱61·371, ✱61·372: by ✱56·261. ✱61·373: by ✱56·121 from ✱61·372.
+- ✱61·371, ✱61·372, ✱61·373: by ✱56·261. In ✱61·373, ✱56·121 first gives R ∈ 2̇ from R ∈ 2ᵣ.
 - ✱61·38: line (1) comes from ✱56·262.
 - ✱61·391: by ✱56·33.
 
@@ -998,11 +999,15 @@ system on the variables of one model: 28 for ✱60 and 29 for ✱61.
 | ✱61·39 | x, y, z and w | `not_qthm_star61_39_without_given_x` and so on | the same |
 
 In ✱60·1, ✱60·11, ✱60·2, ✱60·43, ✱60·45, ✱60·52 and ✱60·53, and in ✱61·1, ✱61·11, ✱61·2, ✱61·43, ✱61·52 and ✱61·53, the condition is
-for one of the two implications of the equivalence. The other holds for all letters (`check_star60_halves`, `check_star61_halves`). In
-these thirteen, and in ✱60·4 and ✱61·4, less is enough for given letters: that one member of the equivalence, or the hypothesis of
-✱60·4 and ✱61·4, implies that some predicative function gives them (`check_star60_1_less`, `check_star61_1_less` and those after them).
+for one of the two implications of the equivalence. The other holds for all letters (`check_star60_halves`, `check_star61_halves`).
+
+For fixed letters it is enough in these thirteen, and in ✱60·4 and ✱61·4, that one side of the proposition imply the condition: the
+right member in ·1, ·11, ·2 and ·43 of both chapters, the left member in ·52 and ·53 of both and in ✱60·45, and the whole hypothesis in
+✱60·4 and ✱61·4 (`check_star60_1_less`, `check_star61_1_less` and those after them).
+
 What is said above of the letters of ✱50 to ✱52 at higher types holds of these too. Where the letters are terms, classes of terms and
-relations between terms, every condition is a theorem (`check_star60_terms`, `check_star61_terms`).
+relations between terms, every condition is a theorem (`Arg.given_ind`, `Arg.given_cls`, `Arg.given_rel`; `check_star60_terms` and
+`check_star61_terms` put it in for eleven of the 46 propositions).
 
 The other 45 have no condition. In most of them each member of an equivalence, or the hypothesis, asserts that predicative functions
 give the letters, as β ∈ Cl'α does of both.
@@ -1416,7 +1421,8 @@ premise that PM does not print ([above](#conditions-that-pm-does-not-print)).
   In statements the transcription differs from the print in these places, and the statements here follow the print: "∃!" for the E! of
   ✱60·14, ✱60·15, ✱61·14 and ✱61·15; the statement of ✱60·371 in the place of that of ✱60·38; "Λ̇ ∈ Rl'P" for the ∃!Rl'P of ✱61·31; and 2
   for the 2̇ of ✱61·391. In the Dem.s it has "∃." for "≡." in the line of ✱60·38 that cites ✱60·21 and ✱10·1, "✱2·621·68" for ✱22·621·68 in
-  ✱60·45, and "✱40·1" for ✱40·11 in ✱60·5; in ✱60·53 it has the authors' correction. In the scan of the second edition (1925,
+  ✱60·45, and "✱40·1" for ✱40·11 in ✱60·5; in ✱60·53 it has the authors' correction. In the summary on p. 406 it has lost the braces of
+  ✱60·01, which it has on p. 407. It puts the beginning of p. 411 before the remark on ✱60·61, which is printed on p. 410. In the scan of the second edition (1925,
   pp. 389–394) no numbered statement is changed. Awaiting a human check.
 
 </details>

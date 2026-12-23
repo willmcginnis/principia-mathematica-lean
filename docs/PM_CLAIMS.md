@@ -7,7 +7,7 @@ treats each such assertion as a claim to check in Lean, not an assumption to ado
 ([PRINCIPLES.md](PRINCIPLES.md), principle 5). This page lists them, with their status.
 
 **Scope.** The Introduction and ✱1–✱21 of Vol. I (1910), pp. 1–216, read in full for this list; two later remarks of the same kind as D10 are added, ✱25's (p. 241) as D15 and
-✱23's (p. 226) as D16. The rest of ✱22–✱25, pp. 217–243, ✱30–✱43, pp. 245–342, ✱50–✱56, pp. 349–403, and ✱60 and ✱61, pp. 406–413, have not been read for this list. Claims that
+✱23's (p. 226) as D16. The rest of ✱22–✱25, pp. 217–243, ✱30–✱43, pp. 245–342, ✱50–✱56, pp. 349–403, and ✱60 and ✱61 with the summary of Section B before them, pp. 404–413, have not been read for this list. Claims that
 merely restate a numbered proposition proved in the body are not listed one by one (row F3).
 
 **Quotations** are PM's words, checked against Project Gutenberg eBook #78050 (the transcription this
