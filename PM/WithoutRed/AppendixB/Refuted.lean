@@ -11,23 +11,25 @@ import PM.WithoutRed.AppendixB.Structure
     relations of the first order (`not_oneOne`);
   - ✱89·34, ✱89·33 and ✱89·29 are not theorems, whatever orders stand for 5 and 3 (`not_89_34`, `not_89_33`, `not_89_29`);
   - no single formula written out has what is asked of R∗ (`no_formula`);
+  - ✱12·1 for the classes of the orders up to some N does not give induction for the properties of the orders above N (`redTo_not_ind`), so
+    no finite part of what follows from it for one order after another does;
   - ✱89·17, that a part of an inductive class is inductive, is not a theorem for a part of high enough order (`not_89_17`), though ✱89·12 is
     one (`p89_12`).
-  So ✱13·101 for functions of classes is not a theorem either, nor (A), nor ✱12·1, since induction would follow from each
-  (PM/WithoutRed/AppendixB/Identity.lean). PM/WithoutRed/AppendixB/Support.lean has more: they do not follow even if induction is added.
+  So ✱13·101 for functions of classes is not a theorem either, at the classes of some order, nor `infA`, nor ✱12·1, since induction would
+  follow from each (PM/WithoutRed/AppendixB/Identity.lean). PM/WithoutRed/AppendixB/Support.lean has more: they do not follow even if induction is added.
 
   The structure has the shape that Linsky describes for the types of 1910 (2011, p. 149): one model for the orders up to some order N, and
   another above it. The chains and the truth values are those of PM/WithoutRed/Induction/Chains.lean: for each number n the chain 0, …,
   n + 1, and for a statement the infinite sets of chains on which it holds with finitely many exceptions.
   - An individual is a sequence of members, one from each chain.
   - A value d has the inner part s, a sequence of truth tables, one for each chain, if for arguments that have inner parts its values are
-    those of s, chain by chain (`Low`). For the other arguments nothing is asked of d. A variable of order N at most takes the values that
-    have an inner part.
+    those of s, chain by chain (`Low`). For the other arguments nothing is asked of d but what is asked of every function: that it respects
+    the equality of its arguments, on every set of chains. A variable of order N at most takes the values that have an inner part.
 
-  So a function of low order may do anything at an argument of high order. This is no matter for comprehension: an expression in variables
-  of order N at most, applied to an argument with an inner part, never meets a value without one (`tr`). But two functions of classes that
-  have the same inner part, and differ at a class of high order, cannot be told apart by any function of low order. They are identical by
-  ✱13·01, and ✱13·101 is false of them.
+  A variable of high order takes the values with an inner part too, and the others besides. So the inner part of a function does not settle its
+  values for all arguments. This is no matter for comprehension: an expression in variables of order N at most, applied to an argument with
+  an inner part, never meets a value without one (`tr`). But two functions of classes that have the same inner part, and differ at a class
+  that has none, cannot be told apart by any function of low order. They are identical by ✱13·01, and ✱13·101 is false of them.
 
   R is "next" in each chain, x the first member of each and y the last. Every class of low order that contains x and is closed under R
   contains y (`reached`). The class "some one number bounds z in all the chains" (`bounded`, PM/WithoutRed/Induction/Refuted.lean) contains
@@ -308,13 +310,15 @@ theorem nxt_oneOne : (eval (and (oneMany (nxt (N := N) hd r)) (manyOne (nxt hd r
       ident_val.mpr (lift_mono (fun n e => beqT_of (Shp.num_inj (n + 1) ((Nat.eq_of_beq_eq_true (and_left e)).trans
         (Nat.eq_of_beq_eq_true (and_right e)).symm)))
         ((lift_and _ _ t).mp ⟨(next_iff hd x.1 y.1 t).mp h, (next_iff hd x.1 z.1 t).mp k⟩))⟩
+/-- The first members are in its field. -/
+theorem first_fld : (eval (fld (nxt (N := N) hd r) (.var () x0))).Valid := fun c => some_intro (f := fun u : Val (chF N) .ind () => eval
+    (.or (.app2 (nxt hd r) (.var () x0) (.var () u)) (.app2 (nxt hd r) (.var () u) (.var () x0))))
+  ⟨fun n => elt (n + 1) 1, fun _ => (chF N).ind _⟩
+  (or_left ((next_iff hd _ _ c).mpr (lift_valid (fun n => beq_of ((num_elt (n + 1) 1 (Nat.succ_le_succ (Nat.zero_le n))).trans
+    (congrArg (· + 1) (Shp.num_fst (n + 1)).symm))) c)))
 /-- By the classes of an order N at most the last members are reached from the first. -/
 theorem reached {k : Nat} (hk : k + 1 ≤ N) : (eval (anc k (nxt (N := N) hd r) (.var () x0) (.var () x1))).Valid := fun c => and_val.mpr
-  ⟨some_intro (f := fun u : Val (chF N) .ind () => eval
-    (.or (.app2 (nxt hd r) (.var () x0) (.var () u)) (.app2 (nxt hd r) (.var () u) (.var () x0))))
-      ⟨fun n => elt (n + 1) 1, fun _ => (chF N).ind _⟩
-      (or_left ((next_iff hd _ _ c).mpr (lift_valid (fun n => beq_of ((num_elt (n + 1) 1 (Nat.succ_le_succ (Nat.zero_le n))).trans
-        (congrArg (· + 1) (Shp.num_fst (n + 1)).symm))) c))),
+  ⟨first_fld hd c,
    fun μ => FV.imp_intro fun t _ h => by
     have ⟨hc, h0⟩ := and_val.mp h
     have ⟨s, hs⟩ := μ.2 hk
@@ -374,22 +378,54 @@ abbrev Steps {V : Vars} (T : TEnv V [.ind, .ind, .fn2 .ind .ind] → BF V) : BF 
 abbrev IndFor {V : Vars} (i : Nat) (T : TEnv V [.ind, .ind, .fn2 .ind .ind] → BF V) : BF V := .all (a := .fn2 .ind .ind) 0 fun R =>
   imp (and (oneMany (.var 0 R)) (manyOne (.var 0 R))) (allI fun x => allI fun y => imp (T (y, x, .var 0 R, ())) (AllHere i (.var 0 R) x y))
 /-- No formula T with just these three free variables, written out in variables of any orders, has both as theorems of `wideInd`, if i is
-    not less than the orders of its apparent variables (all of them less than M, and M ≤ i + 1), and i > 0. -/
-theorem no_formula (T : (V : Vars) → TEnv V [.ind, .ind, .fn2 .ind .ind] → BF V) {M : Nat} (hT : ∀ V, Wr M (T V))
-    (hi : 0 < i) (hM : M ≤ i + 1) (h1 : Provable wideInd fun V => Steps (T V)) (h2 : Provable wideInd fun V => IndFor i (T V)) : False := by
-  cases i with
-  | zero => exact Nat.lt_irrefl 0 hi
-  | succ k =>
-    exact not_oneOne (Nat.lt_succ_self k) fun V hV => .gen fun R => impI (.gen fun x => .gen fun y => impI (
-      have hs : BThm True (Add wideInd _) (and (imp (fld (.var 0 R) (.var () x)) (T V (.var () x, .var () x, .var 0 R, ())))
-          (Closed (.var 0 R) fun z => T V (z, .var () x, .var 0 R, ()))) := .mp hyp
-            (wk (allE (φ := fun _ => _) (allE (φ := fun _ => _) (h1 V hV) R) x))
-      -- T is a property of the order k + 1
-      have ht := here_put (k := k) (s := 1) (fun h => .ax (.inl (.inl (.sys (.compr h))))) (andR (hyp (A := Add wideInd _))) (φ := T V)
-        (⟨(), x⟩, ⟨0, R⟩, ()) ((hT V).mono hM) ⟨Nat.zero_le _, Nat.succ_le_succ (Nat.zero_le _), trivial⟩
-      .mp (.mp (andI (wk (andR hs)) (.mp (andL hyp) (wk (andL hs)))) ht)
-        (wk (allE (φ := fun _ => _) (allE (φ := fun _ => _) (.mp hyp (wk (allE (φ := fun _ => _) (h2 V hV) R))) x) y))))
+    not less than the orders of its apparent variables (all of them less than M, and M ≤ i + 1). In the structure with N = i the formula has
+    an inner part, so what `Steps` says carries it from the first members to the last. -/
+theorem no_formula (T : (V : Vars) → TEnv V [.ind, .ind, .fn2 .ind .ind] → BF V) {M : Nat} (hT : ∀ V, Wr M (T V)) (hM : M ≤ i + 1)
+    (h1 : Provable wideInd fun V => Steps (T V)) (h2 : Provable wideInd fun V => IndFor i (T V)) : False := by
+  have hV := val_some (F := chF i) chF_closed
+  have s1 := sound_of wideInd_chains (h1 (Val (chF i)) hV)
+  have s2 := sound_of wideInd_chains (h2 (Val (chF i)) hV)
+  have ⟨d, hd⟩ := next_ex
+  let R : Val (chF i) (.fn2 .ind .ind) 0 := ⟨d, fun _ => ⟨nextC, hd⟩⟩
+  have ⟨b, l⟩ := tr (N := i) hM (hT (Val (chF i)))
+  have lz (z : Val (chF i) .ind ()) : FV.Eqv (eval (T _ (.var () z, .var () x0, .var 0 R, ())))
+      (lift fun n => b n (z.1 n, Shp.fst (n + 1), nextC n, ())) :=
+    l (.var () z, .var () x0, .var 0 R, ()) (fun n => (z.1 n, Shp.fst (n + 1), nextC n, ())) ⟨fun _ => rfl, fun _ => rfl, hd, trivial⟩
+  have hs := and_val.mp (FV.imp_elim (s1 every R x0) (infConds.refl _) (nxt_oneOne hd (r := 0) every))
+  -- the first members are in the field of R, so they are reached
+  have t0 := (lz x0 every).mp (FV.imp_elim hs.1 (infConds.refl _) (first_fld hd (r := 0) every))
+  have t1 : (lift fun n => b n (elt (n + 1) (n + 1), Shp.fst (n + 1), nextC n, ())).val every := by
+    refine chain_ind (g := fun n j => b n (elt (n + 1) j, Shp.fst (n + 1), nextC n, ())) (m := fun n => n) t0 fun j hj q hq hz => ?_
+    let z : Val (chF i) .ind () := ⟨fun n => elt (n + 1) (j n), fun _ => (chF i).ind _⟩
+    let w : Val (chF i) .ind () := ⟨fun n => elt (n + 1) (j n + 1), fun _ => (chF i).ind _⟩
+    have h3 : (eval (.app2 (.var 0 R) (.var () z) (.var () w))).val q := (next_iff hd z.1 w.1 q).mpr (lift_valid (fun n =>
+      beq_of ((num_elt (n + 1) (j n + 1) (Nat.succ_le_succ (hj n))).trans
+        (congrArg (· + 1) (num_elt (n + 1) (j n) (Nat.le_succ_of_le (hj n))).symm))) q)
+    exact (lz w q).mp (FV.imp_elim (hs.2 z w) hq (and_val.mpr ⟨(lz z q).mpr hz, h3⟩))
+  have tl : (eval (T _ (.var () (x1 (N := i)), .var () x0, .var 0 R, ()))).val every :=
+    (lz x1 every).mpr (lift_mono (fun n e => (congrArg (fun z => b n (z, Shp.fst (n + 1), nextC n, ())) (elt_last (n + 1))).symm.trans e) t1)
+  exact here_false hd (r := 0) (c := every) (fun _ => .refl _) (FV.imp_elim (FV.imp_elim (s2 every R) (infConds.refl _)
+    (nxt_oneOne hd (r := 0) every) x0 x1) (infConds.refl _) tl (bnd (Nat.le_refl i)))
 end
+
+/-! ## A finite part of ✱12·1 -/
+/-- What `wideInd` has, and ✱12·1 for the functions of individuals of the orders up to N. -/
+inductive redTo (N : Nat) {V : Vars} : BF V → Prop where
+  | sys {p : BF V} : wideInd p → redTo N p
+  | red {n : Nat} : n < N → redTo N (red 0 n)
+theorem red_true {n : Nat} (h : n + 1 ≤ N) : (eval (F := chF N) (red 0 n)).Valid := fun _ χ =>
+  some_intro (f := fun ψ : Val (chF N) (.fn1 .ind) 0 => eval (allI fun x => iff (.app1 (.var n χ) x) (.app1 (.var 0 ψ) x)))
+    ⟨χ.1, fun _ => χ.2 h⟩ fun _ => iff_val.mpr (.refl _)
+/-- It does not give induction for the properties of an order above N, by R∗ of any order below that of the property. In the structure all
+    orders up to that of R∗ and up to N have the same values. `infA 0 n` follows from `red 0 n` (`infA_of_red`), and `p13_101 .ind 0 n` from
+    `infA 0 n`. So no finite part of the one family or of the other gives induction for the properties of every order. The whole of either
+    does (`ind_of_infA`, `ind_of_p13_101`). -/
+theorem redTo_not_ind (N r : Nat) {k i : Nat} (h : k < i) (hN : N ≤ i) : ¬ Provable (redTo N) fun _ => p90_112 r k i :=
+  not_provable (F := chF i) chF_closed
+    (fun | .sys h => wideInd_chains h | .red h => red_true (Nat.le_trans h hN)) fun H =>
+    have ⟨_, hd⟩ := next_ex
+    here_false hd (r := r) (c := every) (fun _ => .refl _) (FV.imp_elim (H every ⟨_, fun _ => ⟨_, hd⟩⟩ x0 x1) (infConds.refl _)
+      (reached hd h every) (bnd (Nat.le_refl i)))
 
 /-! ## A part of an inductive class -/
 theorem or_eqv {p q p' q' : FV infConds} (h : FV.Eqv p p') (k : FV.Eqv q q') : FV.Eqv (p.or q) (p'.or q') := h.or k
