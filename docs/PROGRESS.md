@@ -86,7 +86,7 @@ but for the exceptions listed here. The first is the widest.
     it is a class of classes or of relations. In ✱32·2, ✱32·201, ✱32·25, ✱32·251, ✱37·12, ✱37·351, ✱37·352, ✱37·354, ✱37·355 and ✱37·5
     it is a relation that has classes on one side or both.
   - Others reach classes of classes and the like through a sign only, as R ∈ D⃖'α does in ✱33·6.
-  - Separate lemmas give the higher forms that the proofs of ✱37–✱43 and ✱50–✱56 use, some with a condition on a letter, and some
+  - Separate lemmas give the higher forms that the proofs of ✱37–✱43, ✱50–✱56, ✱60 and ✱61 use, some with a condition on a letter, and some
     only in part. Of ✱24·51, ∼∃!α . ≡ . α = Λ, the implication from right to left is proved for classes of every kind of thing,
     and the equivalence given that some predicative function gives α. The other forms are not proved
     ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md)).
@@ -188,15 +188,26 @@ has not reached that proposition.
 The ordinal couple x ↓ y of ✱55 is the relation that holds of x and y and of no other pair (✱55·13). 2ᵣ (✱56) is the class of the
 couples x ↓ y with x ≠ y, and R is a member of it if and only if the field of R has two members and R ∩̇ R̆ = Λ̇ (✱56·37).
 
+Of Section B of Part II, "Sub-classes, sub-relations, and relative types", ✱60 and ✱61 are formalized, for things of any kind. Their
+eight definitions are built in, and all 91 of their numbered propositions are proved.
+
+| Chapters | Definitions | Propositions | With a premise that PM does not print | Given a variable that the formula does not show |
+|---|---|---|---|---|
+| ✱60, the classes contained in a class | 4 | 47 | 24, on one or two letters | none |
+| ✱61, the relations contained in a relation | 4 | 44 | 22, on one, two or four letters | none |
+| ✱60, ✱61 | 8 | 91 | 46 | none |
+
+No statement is corrected, but for the dots after ⊢ in ✱61·55 and ✱61·56.
+
 ## Not yet done
 
 - ✱14·3 as printed: it needs a type of propositions, so it is proved as a schema,
   one theorem per instance;
-- the rest of ✱20–✱37 for classes of classes, relations between relations and so on; what ✱37–✱43 and ✱50–✱56 use of it is
+- the rest of ✱20–✱37 for classes of classes, relations between relations and so on; what ✱37–✱43, ✱50–✱56, ✱60 and ✱61 use of it is
   proved ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md));
 - ✱35·7 for descriptions of classes, which D, ᗡ and C, PM's examples of its use, give; it is proved for descriptions of
   terms;
-- ✱60 onward; functions of three or more arguments; the 1925 second edition.
+- ✱62 onward; functions of three or more arguments; the 1925 second edition.
 
 ## Units
 
@@ -360,7 +371,7 @@ milestones in PM's text above: each is reached by several tasks of the roadmap.
 <!-- generated:milestones-table:start -->
 | Milestone | State | Tasks that reach it | done | in progress | not started |
 |---|---|---|---|---|---|
-| Vol I checked | in progress | 23 | 10 | 10 | 3 |
+| Vol I checked | in progress | 23 | 10 | 11 | 2 |
 | Vol II checked | not started | 4 | 0 | 0 | 4 |
 | Vol III checked | not started | 3 | 0 | 0 | 3 |
 | First edition audited | in progress | 9 | 0 | 4 | 5 |

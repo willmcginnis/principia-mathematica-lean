@@ -564,6 +564,19 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
     it ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)). ✱56·24 and ✱56·25 are proved given two variables that the
     formula does not show; without individuals ∃!2̇ is not a theorem for relations between them.
   - That 2ᵣ is an ordinal number is not proved: PM says that it "will be shown later" (p. 395).
+- `PM/KindParts.lean`: what ✱60 and ✱61 have in common. Cl, Cl ex, Rl and Rl ex are four relations of one form, κ̂α̂{κ = β̂A(β, α)}, and
+  the lemmas on them are for any A; what a lemma asks of A, such as that it is extensional in β, is a hypothesis of it. Beside these:
+  further forms of propositions of ✱22, ✱23 and ✱25 for things of any kind, and three descriptions read at once.
+- `PM/Star60.lean`: the classes contained in a class. Cl (✱60·01), Cl ex (✱60·02), Cls² (✱60·03) and Cls³ (✱60·04) are macros, for
+  classes of things of any kind. All 47 numbered propositions are proved.
+  - Cl belongs to a function: for an α that some predicative function gives, Cl'α is the class β̂(β ⊂ α) (`qrelCl`).
+  - Cls² and Cls³ are descriptions, since Cl'Cls is one. They occur in ✱60·7, ✱60·71 and ✱60·72 only.
+  - 24 of the 47 have a condition that PM does not print, on one or two letters, and each letter has a counter-model without it
+    ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)).
+- `PM/Star61.lean`: the relations contained in a relation. Rl (✱61·01), Rl ex (✱61·02), Rel² (✱61·03) and Rel³ (✱61·04) are macros, for
+  relations of things of any two kinds; Rel² is a class of relations between relations, and Rel³ one of relations between those. All
+  44 numbered propositions are proved, as those of ✱60 are, since PM omits the proofs. PM has no proposition on Rel² and Rel³;
+  `check_star61_03_04` says which classes they are. 22 of the 44 have a condition that PM does not print, on one, two or four letters.
 - `PM/Trap.lean`: two degenerate variable families at which every formula is a theorem
   ([SEMANTICS.md](SEMANTICS.md)), with ✱12·1, and at the one-element family also with comprehension alone
   (`trap_unit_compr`).

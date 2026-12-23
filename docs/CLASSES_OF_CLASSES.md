@@ -220,7 +220,7 @@ Later numbers write their classes of classes as defining expressions and use `α
   of a relation (✱21·072); in an extensional expression P̆ can be put for it (`qcnvAt`), by ✱31·12 and ✱21·57
   proved for such expressions (`qrel21_57`).
 - ✱54·02: 2 = α̂{(∃x, y) . x ≠ y . α = ι'x ∪ ι'y}, the same way, with ✱22's ∪ (`clsUnion`, PM/Star22.lean).
-- ✱60·01: Cl = κ̂α̂{κ = β̂(β ⊂ α)}, a relation of a class of classes to a class. β̂(β ⊂ α) is a defining
+- ✱60·01: Cl = κ̂α̂{κ = β̂(β ⊂ α)}, a relation of a class of classes to a class (PM/Star60.lean). β̂(β ⊂ α) is a defining
   expression as above; κ = β̂(β ⊂ α) needs identity of classes of classes (below), and κ̂ a relation
   whose referent is a class of classes.
 
@@ -301,6 +301,10 @@ couples, and classes of couples such as ↓x''α. ✱55·224 has ι'(x ↓ y), t
 What ✱56 adds (PM/KindPairClasses.lean and PM/Star56.lean): 2̇, a class of relations between things of any two kinds, 2ᵣ, a class of
 relations between things of one kind, and 0ᵣ, the description ι'Λ̇; D̆''1, ᗡ̆''1 and C̆''2, which are classes of relations had from
 classes of classes; and ṡ'μ for a class μ of couples (✱56·4).
+
+What ✱60 and ✱61 add (PM/KindParts.lean, PM/Star60.lean and PM/Star61.lean): Cl and Cl ex, relations of classes of classes to classes
+of things of any one kind, and Rl and Rl ex, the same for relations of things of any two kinds; Cl'α for an α of any such kind, so
+that Cl'Cls and Cl'Cls² are Cls² and Cls³; and Cl''κ for a class κ of classes.
 
 Not built yet: the analogues of the rest of ✱20–✱25 for classes of classes, each by repeating the proof as p. 206 says, and
 those of the rest of ✱30–✱37.
