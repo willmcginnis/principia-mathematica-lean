@@ -10,6 +10,55 @@ when a claim is withdrawn, **minor** for new results (new figures, rows or pages
 changes no figure and no claim; a change to layout alone, with nothing withdrawn, is minor if it adds a page
 and a patch otherwise. The latest version and its date are also in [CITATION.cff](CITATION.cff).
 
+## 8.4.0 — 2026-12-23
+
+Identity and diversity as relations, unit classes, and 1 as the class of all unit classes: ✱50–✱52 (Vol I, pp. 349–367), all
+137 numbered propositions and the 4 definitions. They are the first chapters of Part II. 1,514 of the 3,235 numbered
+assertions of Volume I are proved. No released Lean statement changes, and no released claim is withdrawn.
+
+- **What is proved.** The relations I and J of identity and diversity (✱50, 51 propositions), the unit class ι'x and ῐ'α, "the
+  only member of α" (✱51, 51), and 1 (✱52, 35). Here x and the members of α are things of any kind: individuals or functions,
+  classes, or relations. The proofs use PM's axiom of reducibility, and none of Lean's axioms. Each proposition has a
+  ledger row.
+- **1 is not proved to be a cardinal number.** ✱52 is called "The cardinal number 1", but that 1 is one "cannot of course be
+  proved until 'cardinal number' has been defined" (p. 363). What is proved is about 1 as the class of all unit classes.
+- **44 of the 137 have a premise that PM does not print** (docs/FIDELITY.md, "Conditions that PM does not print"): twelve of ✱50,
+  26 of ✱51 and six of ✱52. Each premise says something that PM proves of all its classes, relations and functions. A
+  letter in a Lean statement may stand for any Lean function, and of some of these it is not a theorem.
+  - In 38 it is that some predicative function gives a letter: for a class α, that (∃φ) . α = ẑ(φ!z), and the like for a relation.
+    PM proves this from the axiom of reducibility (✱20·151, ✱21·151).
+  - In six, ✱51·234, ✱51·235, ✱51·238, ✱51·239, ✱52·601 and ✱52·602, it is that φ (in ✱52·602, ψ) has equivalent values for
+    identical arguments.
+  - Where x, y and z are individuals or functions, and the other letters classes of these or relations between these, the
+    premises are theorems and the propositions hold as printed. ✱52·31 is the exception: its κ is a class of classes even
+    then. For each letter a counter-model shows that, without its premise, the proposition is not a theorem for all Lean
+    functions.
+- **Five are proved given a variable that the formula does not show,** ✱50·35 given two: ✱50·13, ✱50·34, ✱50·35, ✱52·23 and ✱52·24.
+  Each asserts that something exists, or follows from such a proposition, and in Lean a type may have nothing in it.
+- **The scope of ι'x in ✱51·21,** x ∼∈ α − ι'x, is the whole proposition, by PM's convention for descriptions, and so x has a premise.
+  With the narrower scope, inside the negation, it is proved without one (`check_star51_21_scope`).
+- **Two remarks of PM's on J** (pp. 351–352) are checked. That there are two different things, ∃̇!J, is proved for classes and for
+  relations, given something of the kind of their members or terms. For individuals a model with one individual shows that it is not a
+  theorem.
+- **Things of every kind.** PM/KindUnits.lean extends the files of 8.2.0 with the forms of earlier results that ✱50–✱52 need. No
+  rule or primitive is added.
+- **The text.** docs/FIDELITY.md has notes on the three chapters: where the Gutenberg transcription differs from the 1910
+  print, and three slips of the print, in the proofs of ✱50·54 and ✱50·56 and in the number of ✱52·46. An AI model read the page
+  images, and a person's check is still to come.
+- **Not done.** ✱50–✱52 have no export names yet, and docs/REDUCIBILITY_MAP.md does not cover ✱30–✱52. The next chapter is ✱53.
+
+<details><summary>Figures measured again: build, axioms, ledger rows, mutation</summary>
+
+With the figure of 8.3.0 in brackets; docs/VERIFICATION.md, docs/TYPES_DESIGN.md and docs/KERNEL_CENSUS.md have them. 110
+build jobs (106); 4643 names in AxiomCheck.lean (4240), 4636 of them with no axioms (4233), and the same 7 others; 7759
+declarations (7337) and 78 private ones (69) in AllAxioms.lean, of which the same 40 use an axiom; 1540 PM propositions in
+RedCheck.lean (1403), 1166 of which use reducibility (1029); 222 declarations, besides the rule itself, that are not PM
+propositions and use comprehension (170), the 52 new ones being the counter-models of ✱50–✱52 to the statements without a
+premise; 1282 ledger rows of ✱11–✱52 checked (1145) and the same 36 of ✱9's own ledger; 463 check theorems (450). The statement
+mutation of ✱50–✱52, run alone, has 137 statements and 1,028 mutants, and no proof accepts one.
+
+</details>
+
 ## 8.3.0 — 2026-12-23
 
 No released Lean statement changes, and no released claim is withdrawn.
