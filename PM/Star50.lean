@@ -8,11 +8,11 @@ import PM.KindUnits
     ✱50·02   J = ∸I           Df   (`QF.symDivers`, `𝐉ₖ`)
 
   Kinds of argument. The propositions are stated for things of any kind (`Arg`, PM/Star38.lean): terms, classes of
-  things of any kind, relations of things of any two kinds. Later chapters want I between classes (✱52·4) and between
-  relations (✱50·73). In one line I and J may be of several types, as in R ❘ I = I ❘ R (✱50·4) and in ✱50·41, where R
+  things of any kind, relations of things of any two kinds. PM has J between classes and between relations (✱50·34,
+  ✱50·35). In one line I and J may be of several types, as in R ❘ I = I ❘ R (✱50·4) and in ✱50·41, where R
   and P relate things of two kinds. ✱50·64, ✱50·65 and ✱50·72 have C'R, and R relates things of one kind there. In
-  ✱50·76 and ✱50·761 the relations P❘ and R❘ are between relations to things of the kind that P and R are relations
-  to, since PM's proof uses P❘'I.
+  ✱50·76 P❘ and R❘ are taken for a relation Q between things of one kind, since PM's proof uses P❘'I, and so are ❘P and
+  ❘R in ✱50·761.
 
   Conditions that PM does not print. Twelve of the 51 have one, that some φ! gives a real letter (`symGiven`): x and y
   in ✱50·11, y in ✱50·14, α in ✱50·16, ·17 and ·52, R in ✱50·4, ·64, ·65, ·72 and ·73, P and R in ✱50·76 and ·761. For

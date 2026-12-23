@@ -14,7 +14,7 @@ import PM.Star50
   ι'x and ŷ(y = x). ι'x is a description, (ια)(αιx), and by ✱51·11 it is the class ŷ(y = x), here `QF.symUnit x`. That
   a predicative function gives this class is ✱12·1 (`qkfunUnit`): PM's own example of a function of x that is not
   predicative is "x = a" (p. 54). A proposition about ι'x asserts that some φ! gives x (`qiotaGiven`), and for such an
-  x it is the same proposition about ŷ(y = x) (`qiotaUnder`). The proofs are made for the class, and the class is then
+  x it is the same proposition about ŷ(y = x) (`qiotaUnder`). Most proofs are made for the class, and the class is then
   put for ι'x.
 
   Conditions that PM does not print. Twenty-six of the 51 have one. - In 22 it is that some φ! gives a real letter

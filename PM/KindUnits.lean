@@ -4,7 +4,7 @@ import PM.Star43
   propositions that the Dem.s and hints of the three chapters name, and steps under a hypothesis.
 
   What was missing. PM/KindCalculus.lean, PM/KindRelations.lean and PM/KindProducts.lean have what ✱40 to ✱43 use of
-  ✱20 to ✱37. The Dem.s and hints of ✱50 to ✱52 (pp. 350–367) name besides ✱13·16, ·191, ·195, ·196 and, for classes
+  ✱20 to ✱37. The Dem.s and hints of ✱50 to ✱52, or our proofs, need besides ✱13·16, ·191, ·195, ·196 and, for classes
   of any kind, ✱20·4, ·15, ✱22·41, ·48, ·51, ·57, ·58, ·62, ·621, ·81, ·811, ·91 and ✱24·1, ·11, ·12, ·17, ·26, ·27,
   ·313, ·37, ·411, ·47, ·49, ·51, ·54, ·55, ·63; for relations ✱21·4, ✱23·8, ·83, ✱25·1, ·51, ·55, ✱31·14, ·16, ·24,
   ·4, ✱33·14, ·18, ✱34·203, ·54, ✱35·102, ·103, ·11, ·16, ·17, ·21, ·23, ·26, ·32, ·354, ·451, ·51, ·61, ·64 and

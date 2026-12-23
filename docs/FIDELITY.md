@@ -652,8 +652,8 @@ model.
 | ✱52·7 | α and ξ | `not_qthm_star52_7_without_given_alpha`, `not_qthm_star52_7_without_given_xi` | classes of terms |
 | ✱52·601, ✱52·602 | φ in ✱52·601, ψ in ✱52·602: identical x have equivalent φx, ψx | `not_qthm_star52_601_without_ext`, `not_qthm_star52_602_without_ext` | x a term |
 
-So for x a term all 44 hold as printed but ✱52·31, for a κ that `ClsExpr` does not build. The condition on x comes with ι'x, a
-description: a proposition about it asserts that a predicative function gives x (`qiotaGiven`). Where the other member of an
+So where x, y and z are terms, and the other letters classes of terms or relations between terms, the propositions hold as
+printed, ✱52·31 for a κ that `ClsExpr` builds. The condition on x comes with ι'x, a description: a proposition about it asserts that a predicative function gives x (`qiotaGiven`). Where the other member of an
 equivalence asserts as much, as x ∈ α, y = x and α = ŷ(y = x) with x in the class do, no condition is needed. In ✱51·21 the
 scope decides: ι'x has the scope x ∼∈ α − ι'x.
 
@@ -959,7 +959,8 @@ is refuted in Lean. It has β for the printed α, as the second edition has.
 
 </details>
 
-In ✱50 to ✱52 every statement is the printed one.
+In ✱50 to ✱52 every formula is the printed one. Some have a premise, or are given a variable, that PM does not print
+([above](#conditions-that-pm-does-not-print)).
 
 <details><summary>Print and transcription differences in ✱50 to ✱52</summary>
 
@@ -973,9 +974,8 @@ In ✱50 to ✱52 every statement is the printed one.
   In statements the transcription differs from the print in these places, and the statements here follow the print: ∃! for E! in
   ✱50·15, a bracket too many in ✱50·43, ‖ for ❘ in ✱50·72 and ✱50·73, ⊃ for ⊂ in ✱51·2, ✱51·25, ✱52·3 and ✱52·31, no "1 =" in ✱52·01,
   Λ for V in the second part of ✱52·24, and no braces in ✱51·59. In the Dem.s and hints it has, among others, ✱22·33·5 for
-  ✱22·33·35 in ✱51·21, ✱3·191 for
-  ✱13·191 in ✱51·231, ✱52·5 for ✱52·15 in ✱52·173, ✱2·35 for ✱22·35 in ✱52·23 and 2✱4·51 for ✱24·51 in ✱52·4. In the scan of the second
-  edition (1925, pp. 333–351) no numbered statement is changed. Awaiting a human check.
+  ✱22·33·35 in ✱51·21, ✱3·191 for ✱13·191 in ✱51·231, ✱52·5 for ✱52·15 in ✱52·173, ✱2·35 for ✱22·35 in ✱52·23 and 2✱4·51 for
+  ✱24·51 in ✱52·4. In the scan of the second edition (1925, pp. 333–351) no numbered statement is changed. Awaiting a human check.
 
 </details>
 
