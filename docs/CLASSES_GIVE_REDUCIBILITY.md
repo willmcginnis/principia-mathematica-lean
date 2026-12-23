@@ -26,7 +26,8 @@ true in the same case, and speaks of no predicates.
 
 The deduction is PM's, and Landini (1998, pp. 293–294) gives it in symbols, with its two principles stated separately.
 Here we prove that the assumptions are compatible, compare what they and ✱12·1 prove about functions, and give
-counter-examples for changed assumptions. The proofs are in Lean and use none of its axioms.
+counter-examples for changed assumptions. The proofs are in Lean and use none of its axioms. One further argument is on
+paper, and marked as such.
 
 "Theorem" means: derivable whatever the variables of each type range over. "Not a theorem" means that for some function
 this fails, for some choice of the ranges. In rows 2 to 4 it is not assumed that classes with the same members are
@@ -47,9 +48,10 @@ the first order, since it involves no allusion to a variable function" (p. 173).
 rate, it retains as much of classes as we have any use for", and is called "the *axiom of classes*, or the *axiom of
 reducibility*" (p. 174).
 
-In 1908 Russell had already written that membership is "of the first order" and that classes, if there are any, "must be
-something radically different from individuals" (p. 242), and had given the axiom its two names (p. 243). We did not find
-in that article the sentence that the axiom can be proved from classes.
+In 1908 Russell had already written that membership is "of the first order", that classes "provide a method of reducing
+the order of a propositional function", and that, if there are any, they "must be something radically different from
+individuals" (p. 242). He had also given the axiom its two names (p. 243). That it can be *proved* if there are classes is
+not said in so many words there. Goldfarb takes the article to assert it ([below](#what-others-have-said)).
 
 ## How it is stated here
 
