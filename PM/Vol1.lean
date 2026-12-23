@@ -71,6 +71,7 @@ import PM.KindPairs
 import PM.Star55
 import PM.KindPairClasses
 import PM.Star56
+import PM.KindParts
 -- order checker, golden tests, degenerate families, exotic terms in the predicative fragment, and what
 -- ✱13·101 needs there for functions built from predicative functions of individuals
 import PM.Orders
