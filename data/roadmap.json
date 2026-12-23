@@ -1847,7 +1847,7 @@
               "size": "M",
               "size_reason": "A second layer of the class construction, built as printed (✱20·08), with its identity.",
               "status": "in progress",
-              "status_note": "Decided (literal reading of ✱20·08) and built for the definitions and ✱20·4, ✱21·4; for ✱37, apparent classes of classes, their identity, inclusion and descriptions, and the analogues of the propositions of ✱20 that ✱37 uses, are built too; for ✱38 classes and relations of every kind of argument, with the same laws; and for ✱40 to ✱43 the analogues for every kind of what those chapters use of ✱22–✱25; the rest of ✱20–✱25 for classes of classes is not (docs/CLASSES_OF_CLASSES.md).",
+              "status_note": "Decided (literal reading of ✱20·08) and built for the definitions and ✱20·4, ✱21·4; for ✱37, apparent classes of classes, their identity, inclusion and descriptions, and the analogues of the propositions of ✱20 that ✱37 uses, are built too; for ✱38 classes and relations of every kind of argument, with the same laws; and for ✱40 to ✱43 and ✱50 to ✱52 the analogues for every kind of what those chapters use of ✱22–✱25; the rest of ✱20–✱25 for classes of classes is not (docs/CLASSES_OF_CLASSES.md).",
               "hard_deps": [
                 "v1-20-24"
               ],

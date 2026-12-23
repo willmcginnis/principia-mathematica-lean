@@ -82,10 +82,10 @@ but for the exceptions listed here. The first is the widest.
     it is a class of classes or of relations. In ✱32·2, ✱32·201, ✱32·25, ✱32·251, ✱37·12, ✱37·351, ✱37·352, ✱37·354, ✱37·355 and ✱37·5
     it is a relation that has classes on one side or both.
   - Others reach classes of classes and the like through a sign only, as R ∈ D⃖'α does in ✱33·6.
-  - Separate lemmas give the higher forms that the proofs of ✱37–✱43 use, some with a condition on a letter, and some only in
-    part. Of ✱24·51, ∼∃!α . ≡ . α = Λ, the implication from right to left is proved for classes of every kind of thing, and the
-    equivalence for a class of classes of terms, given that it has both or neither of any two equal classes as members. The
-    other forms are not proved ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md)).
+  - Separate lemmas give the higher forms that the proofs of ✱37–✱43 and ✱50–✱52 use, some with a condition on a letter, and some
+    only in part. Of ✱24·51, ∼∃!α . ≡ . α = Λ, the implication from right to left is proved for classes of every kind of thing,
+    and the equivalence given that some predicative function gives α. The other forms are not proved
+    ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md)).
   - ✱35·7 is proved for descriptions of terms. The relations PM names for its use, D, ᗡ and C (p. 280), give descriptions of
     classes, and that form is not proved.
   - In ✱35·93, ✱35·931, ✱35·94 and ✱35·941, R relates terms of one type, as α ↑ α does in the Dem. of ✱35·93. The
@@ -155,12 +155,17 @@ but for the exceptions listed here. The first is the widest.
 proved in the main system, that each of the 28 of ✱9 has a theorem by ✱9's own method, and the lists of 20, 49 and 19. It
 does not check the rest, such as the corrections and the readings of the print.
 
+Of Part II, "Prolegomena to Cardinal Arithmetic", ✱50–✱52 are formalized: their four definitions are built in and their 137
+numbered propositions proved, 44 with a premise on a letter that PM does not print, and five, ✱50·13, ✱50·34, ✱50·35, ✱52·23 and
+✱52·24, given a variable that the formula does not show ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)). That 1 is
+a cardinal number is not proved: PM puts this off until "cardinal number" is defined (p. 363).
+
 ## Not yet done
 
 - ✱14·3 as printed: it needs a type of propositions, so it is proved as a schema,
   one theorem per instance;
-- the rest of ✱20–✱37 for classes of classes, relations between relations and so on; what ✱37–✱43 use of it is proved
-  ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md));
+- the rest of ✱20–✱37 for classes of classes, relations between relations and so on; what ✱37–✱43 and ✱50–✱52 use of it is
+  proved ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md));
 - ✱35·7 for descriptions of classes, which D, ᗡ and C, PM's examples of its use, give; it is proved for descriptions of
   terms;
 - ✱53 onward; functions of three or more arguments; the 1925 second edition.
@@ -176,10 +181,11 @@ Different files count different things. These are the units, and how they relate
   them among 3,454 numbered items.
   - **Stated**: a theorem is named for its PM number (`t<c>_<d>` for ✱2–✱5, `q<c>_<d>` from ✱9 on).
   - **Proved**: stated, in a file with no `sorry`, `axiom` or `native_decide`, and not merely a primitive
-    rule restated. Counted here are 49 propositions whose Lean statement has a premise that PM does not print, or prints
-    only in part ([the list](#what-is-formalized-of-part-i)): four of ✱22 and ✱23, 23 of ✱30–✱38, three of ✱40 and 19 of
-    ✱41–✱43. [FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) says for which functions and signs the premises are
-    proved. Counted too are the 19 proved given a variable that PM's formula does not show.
+    rule restated. Counted here are 93 propositions whose Lean statement has a premise that PM does not print, or prints
+    only in part: 49 of Part I ([the list](#what-is-formalized-of-part-i)), which are four of ✱22 and ✱23, 23 of ✱30–✱38, three
+    of ✱40 and 19 of ✱41–✱43, and 44 of ✱50–✱52. [FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) says for which
+    functions and signs the premises are proved. Counted too are the 24 proved given a variable that PM's formula does not
+    show: 19 of Part I and five of ✱50–✱52.
   - **Proof compared with PM**: proved, with a ledger row that records what PM gives for the proof (a *Dem.*, a hint or
     a reference to an earlier proof) and what the Lean proof uses (`pm-lines` or `pm-lines+extra`; in
     `replay_ledger.json`, `FAITHFUL` or `REPAIRED`). For 37 propositions of ✱33, ✱35 and ✱43 PM prints no proof, hint or

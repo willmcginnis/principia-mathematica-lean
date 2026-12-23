@@ -20,6 +20,10 @@ exception matter most to a reader:
   stand for functions that PM's notation does not form
   ([Conditions that PM does not print](docs/FIDELITY.md#conditions-that-pm-does-not-print)).
 
+Part II begins with ✱50, and its first three chapters are formalized: identity and diversity as relations (✱50), unit classes
+(✱51), and 1 as the class of all unit classes (✱52). All 137 of their numbered propositions are proved, 44 with a premise of
+the last kind above and five given a variable that the formula does not show. That 1 is a cardinal number is not proved.
+
 PM gives two methods for propositions with "for every" and "there exists", one in ✱9 and one in ✱10. The later chapters
 are built here on ✱10's, and ✱9 is also proved by its own method. As formalized here, the two methods prove the same
 theorems, each translated into the terms of the other, given a variable of every type: at least one for individuals, and
@@ -151,7 +155,7 @@ only at a major milestone ([docs/MAINTAINING.md](docs/MAINTAINING.md)).
 - Every PM theorem, and the ✱1–✱5 completeness theorem, reports
   "does not depend on any axioms" under `#print axioms`.
 - An exhaustive check finds 40 declarations that use Lean's standard axioms
-  (release 8.2.0).
+  (release 8.4.0).
   None is a PM derivation: they are 29 compiler-generated lemmas (14 of them
   for the syntax of ✱9's method), an instance for printing formulas with its
   function, three propositional metatheorems, the check theorem that pins one
