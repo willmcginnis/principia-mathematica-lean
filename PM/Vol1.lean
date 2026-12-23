@@ -88,9 +88,14 @@ import PM.Reducibility.ClassTypes
 import PM.Reducibility.ExistenceOfClasses
 import PM.Reducibility.ClassContrasts
 import PM.Models.Tables
--- which propositions need ✱12·1, ✱12·11 (docs/REDUCIBILITY_MAP.md)
+-- which propositions need ✱12·1, ✱12·11 (docs/REDUCIBILITY_MAP.md, docs/REDUCIBILITY_MAP_RELATIONS.md)
 import PM.WithoutRed.Selected
 import PM.WithoutRed.NoComprehension
+import PM.WithoutRed.Domain
+import PM.WithoutRed.EveryReading
+import PM.WithoutRed.Given
+import PM.WithoutRed.Assigned
+import PM.WithoutRed.Tagged
 
 /-!
   Entry file for Volume I of Principia Mathematica (1910): ✱1–✱97, as far as built (✱1–✱5, ✱9–✱14,

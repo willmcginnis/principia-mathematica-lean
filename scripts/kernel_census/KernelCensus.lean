@@ -61,7 +61,9 @@ def metatheoryModules : List Name := [`PM.Complete, `PM.Star2, `PM.Systems, `PM.
   `PM.Models.OwnVariables, `PM.Models.Cohen, `PM.Models.Graded, `PM.Exotic, `PM.IdentLowest,
   `PM.WithoutRed.Basic, `PM.WithoutRed.Written, `PM.WithoutRed.Constant, `PM.WithoutRed.Struct,
   `PM.WithoutRed.Periodic, `PM.WithoutRed.Entries, `PM.WithoutRed.Steps, `PM.WithoutRed.Selected,
-  `PM.WithoutRed.NoComprehension,
+  `PM.WithoutRed.NoComprehension, `PM.WithoutRed.Presupposed, `PM.WithoutRed.Limit, `PM.WithoutRed.Absent,
+  `PM.WithoutRed.Domain, `PM.WithoutRed.Symbols, `PM.WithoutRed.Exchange, `PM.WithoutRed.EveryReading,
+  `PM.WithoutRed.Tagged, `PM.WithoutRed.Given, `PM.WithoutRed.Assigned,
   `PM.StylesDiffer, `PM.Models.Tables, `PM.Reducibility.Extension,
   `PM.Reducibility.Combination, `PM.Reducibility.NthOrder, `PM.Reducibility.Classes,
   `PM.Reducibility.ClassTypes, `PM.Reducibility.ExistenceOfClasses,
@@ -72,7 +74,7 @@ def metatheoryModules : List Name := [`PM.Complete, `PM.Star2, `PM.Systems, `PM.
   `Checks.PinnedStatements]
 
 /-- (m) Meta code: programs run by the elaborator or by the tools, part of no proof. -/
-def metaModules : List Name := [`PM.WithoutRed.Spare, `PM.WithoutRed.Tableau, `PM.Found9.SearchTactic,
+def metaModules : List Name := [`PM.WithoutRed.Spare, `PM.WithoutRed.Tableau, `PM.WithoutRed.Refute, `PM.Found9.SearchTactic,
   `PM.Found9.DrinkerTactic, `Checks.Canon]
 
 /-- Entry files: imports only, no declarations. -/

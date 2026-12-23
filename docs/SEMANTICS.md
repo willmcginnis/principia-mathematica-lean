@@ -83,13 +83,22 @@ What the soundness and consistency theorems show, and what they do not. These li
   family, by an exotic term (below) (`red1_of_comb_dec`), and with decidable equality at every type `CombAx`
   and the two usual axioms give the same theorems (`comb_iff_red_dec`): a fact about this encoding, not about
   PM.
-- Four structures (`constS`, `ownS`, `Periodic.struct` and `Entries.struct` in `PM/WithoutRed/`; [REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md)) are for systems without ✱12·1 and
-  ✱12·11 whose comprehension is given by clauses on how x may stand in a formula, not by one of the four styles. `constS`
-  and `ownS` are finite, with two truth values; `Periodic.struct` and `Entries.struct` are infinite, with the truth
-  values of the Cohen model. In `constS` and `ownS` the clauses on functions of individuals keep a formula from telling the two
-  individuals apart by a comparison of variables, and in `Periodic.struct` they keep what is granted periodic; in
-  `Entries.struct` functions of individuals are not restricted. So `constS`, with two truth values, validates such comprehension and not ✱12·1, which in the
-  four styles no structure with two truth values does at its own variables (`qsound_of_predicativeSound`).
+- Four structures (`constS`, `ownS`, `Periodic.struct` and `Entries.struct` in `PM/WithoutRed/`;
+  [REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md)) are for systems without ✱12·1 and ✱12·11 whose comprehension
+  is given by clauses on how x may stand in a formula, not by one of the four styles. `constS` and `ownS`
+  are finite, with two truth values; `Periodic.struct` and `Entries.struct` are infinite, with the truth
+  values of the Cohen model. In `constS` and `ownS` the clauses on functions of individuals keep a formula
+  from telling the two individuals apart by a comparison of variables, and in `Periodic.struct` they keep
+  what is granted periodic; in `Entries.struct` functions of individuals are not restricted. So `constS`,
+  with two truth values, validates such comprehension and not ✱12·1, which in the four styles no structure
+  with two truth values does at its own variables (`qsound_of_predicativeSound`). A fifth structure,
+  `Limit.struct` ([REDUCIBILITY_MAP_RELATIONS.md](REDUCIBILITY_MAP_RELATIONS.md)), infinite and with the
+  truth values of the Cohen model too, is for systems whose predicative functions of individuals are
+  matrices. A sixth, `Exchange.struct`, infinite, whose functions have propositions of Lean for values,
+  is for systems whose predicative functions of individuals have no apparent variables but individuals. A
+  seventh, `Tagged.struct`, of the same kind, has one individual and many functions with the same values. It is
+  for systems in which a predicative function of arguments of order 2 at most has no apparent variable of
+  a higher order than an argument.
 - The collapse model and `twoModel` are extensional, so they validate sentences that are true only
   extensionally. This does not affect soundness, but such a counter-model can never refute a sentence that is
   false only intensionally. `tagModel` is not extensional: two functions with the same truth table and

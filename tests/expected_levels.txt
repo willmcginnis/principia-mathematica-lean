@@ -112,7 +112,16 @@ proofClosure PM.F9.PF.ctorElimType
 proofClosure PM.F9.PF.noConfusion
 proofClosure PM.QF.below
 proofClosure PM.Ty.below
+proofClosure PM.Ty.ctorElimType
 proofClosure PM.Vbad
+proofClosure PM.WithoutRed.Env
+proofClosure PM.WithoutRed.Env._f
+proofClosure PM.WithoutRed.Frm.below
+proofClosure PM.WithoutRed.Place.below
+proofClosure PM.WithoutRed.Pos
+proofClosure PM.WithoutRed.Pos._f
+proofClosure PM.WithoutRed.Vec
+proofClosure PM.WithoutRed.Vec._f
 proofClosure Prod.mk.noConfusion
 proofClosure Prod.noConfusion
 proofClosure instDecidableEqProd._proof_2
