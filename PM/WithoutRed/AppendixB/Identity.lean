@@ -35,7 +35,7 @@ import PM.WithoutRed.AppendixB.Inductive
   - `infA 0 n`, `(α) . fα . ⊃ . fβ`, where α and f are of the first order and β is of that order. The implication (A) of the Introduction is
     `(φ) . g!(φ!ẑ, x) . ⊃ . g!(φ₂ẑ, x)` (p. xxxvii), and "It must not, however, be assumed that (A) is always true" (p. xxxviii). `infA 0 1`
     says it of every f of the first order, f being a variable. For the g! that is described there it is a theorem of both systems
-    (PM/WithoutRed/AppendixB/ImplicationA.lean). On p. xl (A) has R∗‘a for β. `infA m n` has α of the order m + 1;
+    (PM/WithoutRed/AppendixB/ImplicationA.lean). On p. xl (A) has R⃖∗‘a for β. `infA m n` has α of the order m + 1;
   - `p13_101 .ind 0 n`, ✱13·101 for functions of classes, both of the first order: `P = Q . ⊃ : Pβ . ⊃ . Qβ`, β being of that order.
 
   Landini's principle gives the first (`red_of_landini`), the first gives the second (`infA_of_red`), the second the third
@@ -63,8 +63,8 @@ variable {V : Vars} {E : Prop} {A : BF V → Prop}
 abbrev red (m n : Nat) : BF V := .all (a := .fn1 .ind) n fun χ => ex (a := .fn1 .ind) m fun ψ =>
   allI fun x => iff (.app1 (.var n χ) x) (.app1 (.var m ψ) x)
 /-- `(α) . fα . ⊃ . fβ`, for every f of the first order, α of the order m + 1 and β of the order n + 1. The Introduction (1925) has this
-    under the name (A) for functions g! of a certain form, α of the first order and β of the second (p. xxxvii), and for β = R∗‘a: "if we
-    have a hypothesis (α) . fα, where α is a first-order class, we cannot assume (α) . fα . ⊃ . f(R∗‘a)" (p. xl). -/
+    under the name (A) for functions g! of a certain form, α of the first order and β of the second (p. xxxvii), and for β = R⃖∗‘a: "if we
+    have a hypothesis (α) . fα, where α is a first-order class, we cannot assume (α) . fα . ⊃ . f(R⃖∗‘a)" (p. xl). -/
 abbrev infA (m n : Nat) : BF V := .all (a := .fn1 (.fn1 .ind)) 0 fun f => .all (a := .fn1 .ind) n fun β =>
   imp (.all (a := .fn1 .ind) m fun α => .app1 (.var 0 f) (.var m α)) (.app1 (.var 0 f) (.var n β))
 /-- ✱13·101 for functions P, Q of functions of a: `P = Q . ⊃ : Pβ . ⊃ . Qβ`, for P and Q of the order r + 1, with functions of the order

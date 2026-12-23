@@ -10,7 +10,10 @@ import PM.Complete
   the smaller with induction for a primitive proposition, by R∗ with classes of the second order and of every higher one.
 
   In the text of 1925 the plainest sentence for this grammar is on p. xlii: "“β ⊂ α” is significant when β is of higher order than α,
-  provided its members are of the same type as those of α." The source for the rest is Bernard Linsky, The Evolution of Principia
+  provided its members are of the same type as those of α." Appendix B also has signs with an order on the variable marked by ^, such as
+  κ = μ̂ₘ{R̆“μₘ ⊂ μₘ . x ∈ μₘ} (p. 650) and κ = α̂ₘ(R̆“αₘ ⊂ αₘ . x ∈ αₘ) (p. 653). The systems here have no such index: a class of classes
+  takes members of every order. If the index restricts the members of κ to the order m, these systems do not render those pages, and the
+  proof of induction in Identity.lean says nothing of them. The source for the rest is Bernard Linsky, The Evolution of Principia
   Mathematica (2011), pp. 158 to 160. He quotes Gödel (1944): "any propositional function can take as an argument any function of
   appropriate type, whose extension is defined (no matter what order of quantifiers is used in the definition of this extension)" (p.
   159). And Hazen (2004): "There is a BMT type i of individuals. For every non-individual type t . . . and every positive integer n, there
