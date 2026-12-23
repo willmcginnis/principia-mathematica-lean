@@ -10,6 +10,45 @@ when a claim is withdrawn, **minor** for new results (new figures, rows or pages
 changes no figure and no claim; a change to layout alone, with nothing withdrawn, is minor if it adds a page
 and a patch otherwise. The latest version and its date are also in [CITATION.cff](CITATION.cff).
 
+## 8.4.0 — 2026-12-31
+
+Mathematical induction without the axiom of reducibility. No released Lean statement changes, and no released claim is
+withdrawn.
+
+- **No order of classes is enough for induction in two systems without the axiom**
+  ([docs/MATHEMATICAL_INDUCTION.md](docs/MATHEMATICAL_INDUCTION.md)). In Appendix B of the second edition (1925) Russell
+  defines R∗ with classes of one order, and argues that the fifth order is enough for mathematical induction. The two
+  systems here have the types of the first edition (1910), and neither ✱12·1 nor ✱12·11. In place of the axiom three things
+  are granted: comprehension by orders, which PM does not state, ✱13·101 for functions of every order, and extensionality.
+  For relations between individuals Lean has checked, of both systems:
+  - No single formula T(R, x, y) with just these three free variables, written out by ∼, ∨ and quantifiers of any order, has
+    both of these as theorems when put for xR∗y: that what is reached from x, for x in the field of R, contains x and is
+    closed under R; and induction for the properties of every order (`no_formula`).
+  - ✱89·29, ✱89·33 and ✱89·34 are not theorems, whatever numbers stand for Russell's 3 and 5 (`own_not_89`, `s55_not_89`).
+    With ✱12·1 added they are (`own_12_1_alone`, `s55_12_1_alone`, `p89_34_of_red`).
+- **What the result depends on.** The two systems differ on whether F!(φ!ẑ, x) is a predicative function of x once a value is
+  assigned to φ!ẑ, of which PM speaks on pp. 55, 56 and 172. If it always is, and F! may be any function of its order, ✱12·1
+  is back (`grant_iff_red`). In the widest system of docs/REDUCIBILITY_MAP.md, with the three grants added, ✱89·29, ✱89·33 and
+  ✱89·34 are theorems for all orders, though neither axiom is assumed (`both_89`).
+- **✱89·16.** Line (3) of Russell's proof is not a theorem of any system here, with the axioms or without them
+  (`not_89_16_3`).
+- **Whose the idea is.** That ✱89·29 has no correct proof without the axiom, in the types of the first edition, was shown by
+  John Myhill in 1974. We know his paper only from Bernard Linsky's book of 2011. The page says how his theorem and this one
+  differ, and who came before him.
+- **Not shown.** Nothing is settled about Appendix B on another reading of its types, about the natural numbers, which in PM
+  are classes of classes, or about a system with the axiom of infinity.
+
+<details><summary>Figures measured again: build, axioms, comprehension, kernel</summary>
+
+With the figure of 8.2.0 in brackets; docs/VERIFICATION.md, docs/TYPES_DESIGN.md and docs/KERNEL_CENSUS.md have them. 120
+build jobs (106); 4588 names in AxiomCheck.lean (4240), 4581 of them with no axioms (4233), and the same 7 others; 8314
+declarations (7337) and 69 private ones (69) in AllAxioms.lean, of which the same 40 use an axiom; 239 declarations, besides
+the rule itself, that are not PM propositions and use comprehension (170). RedCheck.lean, StyleCheck.lean and the ledgers
+count what they did. 56 declarations on which the derivation theorems of the kernel census depend use a universe level
+above `Type` (53).
+
+</details>
+
 ## 8.3.0 — 2026-12-24
 
 No released Lean statement changes, and no released claim is withdrawn.
