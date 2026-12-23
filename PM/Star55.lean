@@ -38,7 +38,8 @@ import PM.KindPairs
     (✱20·151), and α stands for nothing else. A Lean letter may be any Lean function of its type, and of some of these
     it is not a theorem (`taggedCls`, PM/Star50.lean).
   - In ✱55·41 and ·42 it is of φ: that φ(a, b) and φ(x, y) are equivalent if a = x and b = y, and the like at z and w
-    (`PairExt`, PM/KindPairs.lean). PM proves the like of every φ (✱13·12, and ✱20·18 for a class). The Dem.s use it
+    (`PairExt`, PM/KindPairs.lean). Here a and b are values of the apparent variables, of the forms
+    `Arg.app k ξ` and `Arg.app l η`. PM proves the like of every φ (✱13·12, and ✱20·18 for a class). The Dem.s use it
     at these two pairs. The letters have no condition there.
   - Where x, y, z and w are terms, α and β classes of terms and P, Q, R and S relations between terms, `symGiven` is a
     theorem of each (`Arg.given_ind`, `Arg.given_cls`, `Arg.given_rel`); and where a and b are terms, so is `PairExt`
@@ -251,7 +252,7 @@ theorem qmapDownL [Reducibility S] : KMap S fun x : Sym V k => ((x ↓ₖ) : Sym
 theorem qmapDownR [Reducibility S] : KMap S fun y : Sym V l => ((↓ₖ y) : Sym V (.rel (.rel k l) k)) := fun y y' =>
   qsymEqRH (qgivenDownR y) (qgivenDownR y') fun _ _ => qimpIffTransL (qdownRAt _ _ y) (qimpIffTransR
     (qextCoupleR _ _ y y') (qiffSymm (qdownRAt _ _ y')))
-/-- A'(x ↓ y) = F{ŷ(y = x) ↑ ẑ(z = y)}, if A belongs to F. -/
+/-- A'(x ↓ y) = F{ŷ(y = x) ↑ ẑ(z = y)}, if A belongs to F and predicative functions give x and y. -/
 theorem KRel.atCouple [Reducibility S] {A : Sym V (.rel m (.rel k l))} {F : Sym V (.rel k l) → Sym V m} (h : KRel S A F)
     {x : Sym V k} (hx : QThm S (symGiven x)) {y : Sym V l} (hy : QThm S (symGiven y)) :
     KIs S (symFnCouple A x y) (F (symPair x y)) :=
@@ -326,13 +327,13 @@ variable {H : QF V} {x : Sym V k} {y : Sym V l}
 /-- ∃!ŷ(y = x) under H, if H implies that a predicative function gives x (✱51·161). -/
 theorem qexUnit [Reducibility S] (hx : QThm S (imp H (symGiven x))) : QThm S (imp H (∃!ₖ symUnit x)) :=
   qsyl hx (q10_11_28 fun _ => qsyl ((Arg.isKind k).symm _ _) (qiffMpr (qmemUnit _ x)))
-/-- D'{ŷ(y = x) ↑ ẑ(z = y)} = ŷ(y = x), -/
+/-- D'{ŷ(y = x) ↑ ẑ(z = y)} = ŷ(y = x), if H implies that a predicative function gives y, -/
 theorem qpairDom [Reducibility S] (x : Sym V k) (hy : QThm S (imp H (symGiven y))) :
     QThm S (imp H (symDomCls (symPair x y) =ₖ symUnit x)) := qsym35_85 (qkfunUnit.1 x) (qexUnit hy)
-/-- ᗡ' of it is ẑ(z = y), -/
+/-- ᗡ' of it is ẑ(z = y), if H implies that a predicative function gives x, -/
 theorem qpairCdom [Reducibility S] (hx : QThm S (imp H (symGiven x))) (y : Sym V l) :
     QThm S (imp H (symCdomCls (symPair x y) =ₖ symUnit y)) := qsym35_86 (qkfunUnit.1 y) (qexUnit hx)
-/-- and C' of it the sum of the two. -/
+/-- and C' of it the sum of the two, if H implies that predicative functions give x and y. -/
 theorem qpairFld [Reducibility S] {y : Sym V k} (hx : QThm S (imp H (symGiven x))) (hy : QThm S (imp H (symGiven y))) :
     QThm S (imp H (symFldCls (symPair x y) =ₖ symUnit x ∪ₖ symUnit y)) :=
   qeqTransUnder (qput (qsym33_16 _)) (qeqTransUnder (qsyl (qpairDom x hy) (qmapUnionL _ _ _))
@@ -346,8 +347,8 @@ theorem qsideUnder [Reducibility S] {A : Sym V (.rel (.cls k) n)} {F : Sym V n �
 end Sides
 
 /-- ✱55·15 `⊢ . D'x ↓ y = ι'x . ᗡ'x ↓ y = ι'y . C'x ↓ y = ι'x ∪ ι'y` [✱35·85·86 . ✱51·161] The hint, for the relation
-    (`qpairDom`, `qpairCdom`, `qpairFld`); ✱51·161 is there as x ∈ ι'x. x and y have the premise of ✱55·1
-    (`not_qthm_star55_15_without_given_x`, `not_qthm_star55_15_without_given_y`). -/
+    (`qpairDom`, `qpairCdom`, `qpairFld`); ✱51·161 is used as `qexUnit`, by which ŷ(y = x) is not empty. x and y have
+    the premise of ✱55·1 (`not_qthm_star55_15_without_given_x`, `not_qthm_star55_15_without_given_y`). -/
 theorem q55_15 [Reducibility S] {x y : Sym V k} (hx : QThm S (symGiven x)) (hy : QThm S (symGiven y)) :
     QThm S (QF.and (QF.and
       (symDesc (symFnCouple 𝐃ₖ x y) fun α => symDesc (ιₖ ʻₖ x) fun β => α =ₖ β)
@@ -470,8 +471,8 @@ variable {H : QF V} {x : Sym V k} {y : Sym V l} {z : Sym V k} {w : Sym V l}
 theorem qeqBoth [Reducibility S] {X X' Y Y' : Sym V k} (h : QThm S (imp H (X =ₖ X'))) (h' : QThm S (imp H (Y =ₖ Y'))) :
     QThm S (imp H (iff (X =ₖ Y) (X' =ₖ Y'))) :=
   qimpIffTrans (qsyl h ((Arg.isKind k).congrL X X' Y)) (qsyl h' ((Arg.isKind k).congrR Y Y' X'))
-/-- PM's Dem. of ✱55·202, lines (1) to (3), for the relations, if H implies that predicative functions give x, y, z and
-    w. -/
+/-- PM's Dem. of ✱55·202, lines (1) to (3), for the relations, if H implies that predicative functions give x, y and
+    w. For z this is had from x = z. -/
 theorem qpairEq [Reducibility S] (hx : QThm S (imp H (symGiven x))) (hy : QThm S (imp H (symGiven y)))
     (hw : QThm S (imp H (symGiven w))) :
     QThm S (imp H (iff (symPair x y =ₖ symPair z w) (QF.and (x =ₖ z) (y =ₖ w)))) :=
@@ -507,7 +508,8 @@ end Four
 
 /-- ✱55·2 `⊢ : x ↓ y = x ↓ z . ≡ . y = z`. From `qcoupleEq`, which is line (3) of the Dem. of ✱55·202, with ✱13·15 for
     x. The steps are those of PM's Dem., with D as well as ᗡ. x has the premise of ✱55·1, for the implication from
-    right to left (`not_qthm_star55_2_without_given`). -/
+    right to left. For a given y and z it is enough that y = z implies that some φ! gives x, as `qcoupleEq` shows.
+    Without any premise the proposition is not a theorem for every x, y and z (`not_qthm_star55_2_without_given`). -/
 theorem q55_2 [Reducibility S] {x : Sym V k} (hx : QThm S (symGiven x)) (y z : Sym V l) :
     QThm S (iff (symCouple x y fun P => symCouple x z fun Q => P =ₖ Q) (y =ₖ z)) :=
   qiffTrans (qcoupleEq x x y z) (qand_true_left ((Arg.isKind k).reflX hx))
@@ -1164,9 +1166,10 @@ end Sum
 /-- ✱55·41 `⊢ :: R = x ↓ y ⊍ z ↓ w . ⊃ :. aRb . ⊃_{a,b} . φ(a, b) : ≡ . φ(x, y) . φ(z, w)`. PM's Dem., line by line;
     ✱13·21 is `qsym13_21Under`. PM's φ is `ψ`. φ has the premise `PairExt`, which PM does not print, at x and y and at
     z and w: if a = x and b = y, then φ(a, b) . ≡ . φ(x, y) (`not_qthm_star55_41_without_ext_first`,
-    `not_qthm_star55_41_without_ext_second`). The half from right to left is what the proposition itself gives, at z =
-    x and w = y, if predicative functions give x and y (`check_star55_41_needed`). That half is enough where x, y, z
-    and w are themselves φ!'s (`check_star55_41_half`), and not at every letter that a φ! gives
+    `not_qthm_star55_41_without_ext_second`). Here a and b are values of the apparent variables, `Arg.app k ξ`
+    and `Arg.app l η`. The half from right to left is what the proposition itself gives, if it holds for every R with x
+    and y for z and w, and predicative functions give x and y (`check_star55_41_needed`). That half is enough where x,
+    y, z and w are themselves φ!'s (`check_star55_41_half`), and not at every letter that a φ! gives
     (`not_qthm_star55_41_with_half`). Nothing is asked of the letters, since R = x ↓ y ⊍ z ↓ w asserts that some φ!
     gives them. -/
 theorem q55_41 [Reducibility S] (R : Sym V (.rel k l)) {x z : Sym V k} {y w : Sym V l} {ψ : Sym V k → Sym V l → QF V}
@@ -1188,11 +1191,11 @@ theorem q55_41 [Reducibility S] (R : Sym V (.rel k l)) {x z : Sym V k} {y w : Sy
     _ ≡[H] QF.and (ψ x y) (ψ z w) := Kind.qimpAndIffCongr
         (qsym13_21Under h1 (qsyl g1 (QL.t3_26 _ _)) (qsyl g1 (QL.t3_27 _ _)))
         (qsym13_21Under h2 (qsyl g2 (QL.t3_26 _ _)) (qsyl g2 (QL.t3_27 _ _)))      -- [✱13·21]
-/-- ✱55·42 `⊢ :: R = x ↓ y ⊍ z ↓ w . ⊃ :. (∃a, b) . aRb . φ(a, b) . ≡ : φ(x, y) . ∨ . φ(z, w)`. PM's Dem., line by
-    line; ✱13·22 is `qsym13_22Under`. In its line [✱4·4] the print has ":" after "(∃a, b)", where ":." is wanted. PM's
-    φ is `ψ`. φ has the premise of ✱55·41 (`not_qthm_star55_42_without_ext_first`,
-    `not_qthm_star55_42_without_ext_second`); the half from left to right is what this proposition gives, at z = x and
-    w = y, if predicative functions give x and y (`check_star55_42_needed`). Nothing is asked of the letters. -/
+/-- ✱55·42 `⊢ :: R = x ↓ y ⊍ z ↓ w . ⊃ :. (∃a, b) . aRb . φ(a, b) . ≡ : φ(x, y) . ∨ . φ(z, w)`. PM's Dem., line by line;
+    ✱13·22 is `qsym13_22Under`. In its line [✱4·4] the print has ":" after "(∃a, b)", where ":." is wanted. PM's φ is
+    `ψ`. φ has the premise of ✱55·41 (`not_qthm_star55_42_without_ext_first`, `not_qthm_star55_42_without_ext_second`);
+    the half from left to right is what this proposition gives, if it holds for every R with x and y for z and w, and
+    predicative functions give x and y (`check_star55_42_needed`). Nothing is asked of the letters. -/
 theorem q55_42 [Reducibility S] (R : Sym V (.rel k l)) {x z : Sym V k} {y w : Sym V l} {ψ : Sym V k → Sym V l → QF V}
     (h1 : PairExt S ψ x y) (h2 : PairExt S ψ z w) :
     QThm S (imp (symCouple x y fun P => symCouple z w fun Q => R =ₖ P ⊍ₖ Q)
@@ -1277,10 +1280,10 @@ theorem qsumsSame [Reducibility S] {H : QF V} (x : Sym V k) (y : Sym V l) {z c :
       (qsyl (qandMono (QL.t2_08 _) ((Arg.isKind l).symm d y)) ((Arg.isKind l).trans w y d)))  -- ✱13·172
   qiffUnder (qimpImpTransR (qsyl (qcomp a b) (QL.t3_43 _ _ _)) (qjoinOr j)) (qput h1)  -- [✱4·41] [✱13·172] (2) (1).(2)
 /-- ✱55·43 `⊢ : x ↓ y ⊍ z ↓ w = x ↓ y ⊍ c ↓ d . ≡ . z = c . w = d . ≡ . z ↓ w = c ↓ d`. PM's Dem. for (1), (3) and the
-    end. For line (2), `qsumsSame` goes from the two inclusions to the four cases by ✱55·4 where PM cites ✱55·3·13.
-    The chain is the product of its two links. x and y have the premise of ✱55·1, for the implication from right to
-    left (`not_qthm_star55_43_without_given_x`, `not_qthm_star55_43_without_given_y`). Nothing is asked of z, w, c and
-    d. -/
+    end. For line (2), `qsumsSame` takes the pairs of one sum to the other by the identity of the sums (`qswapEq`), and
+    reads them by ✱55·4 (`qpairsAt`). PM has the two inclusions and ✱55·3·13 for this. The chain is the product of its
+    two links. x and y have the premise of ✱55·1, for the implication from right to left
+    (`not_qthm_star55_43_without_given_x`, `not_qthm_star55_43_without_given_y`). Nothing is asked of z, w, c and d. -/
 theorem q55_43 [Reducibility S] {x : Sym V k} {y : Sym V l} (hx : QThm S (symGiven x)) (hy : QThm S (symGiven y))
     (z c : Sym V k) (w d : Sym V l) :
     QThm S (QF.and
@@ -2053,9 +2056,9 @@ theorem qparRight [Reducibility S] {H : QF V} (hQ : QThm S (imp H (symGiven Q)))
           ((Arg.isKind m).red_p φ) (Arg.app k ξ) (Arg.app n θ))) (QL.t4_3 _ _)))
         (qiffMp (qsym23_33 P R _ _))) (qdropPair _ _ _ _))
 end Par
-/-- ✱55·63 `⊢ : ∃̇!Q ∩̇ S . P ‖ Q = R ‖ S . ⊃ . P = R`. PM's Dem., line by line (`qparLeft`). PM's S is `T`. P and R
-    have the premise that some φ! gives them, which PM does not print (`not_qthm_star55_63_without_given_P`,
-    `not_qthm_star55_63_without_given_R`). Nothing is asked of Q and S. -/
+/-- ✱55·63 `⊢ : ∃̇!Q ∩̇ S . P ‖ Q = R ‖ S . ⊃ . P = R`. PM's Dem. (`qparLeft`), with ✱10·23 used twice in place of
+    ✱11·35. PM's S is `T`. P and R have the premise that some φ! gives them, which PM does not print
+    (`not_qthm_star55_63_without_given_P`, `not_qthm_star55_63_without_given_R`). Nothing is asked of Q and S. -/
 theorem q55_63 [Reducibility S] {P R : Sym V (.rel k l)} (hP : QThm S (symGiven P)) (hR : QThm S (symGiven R))
     (Q T : Sym V (.rel m n)) : QThm S (imp (QF.and (∃̇!ₖ Q ∩̇ₖ T) (P ‖ₖ Q =ₖ R ‖ₖ T)) (P =ₖ R)) :=
   qparLeft (qput hP) (qput hR) (QL.t3_27 _ _) (QL.t3_26 _ _)
@@ -2116,7 +2119,7 @@ theorem check_star55_01 {a b : Ty} (x : V a) (y : V b) (G : (V a → V b → QF 
       symHolds (k := .cls (.ind a)) (l := .ind a) α ιₖ x) (fun α =>
       descCls (fun β => symHolds (k := .cls (.ind b)) (l := .ind b) β ιₖ y) fun β => G (α ⇡ β)) ∧
     @symDownL V (.ind a) (.ind b) x = fun R y => @symCouple V (.ind a) (.ind b) x y fun P => relEq R P := ⟨rfl, rfl⟩
-/-- ✱55·13 and ✱55·202 for terms: nothing is asked of them, and ✱55·132 holds without a premise. -/
+/-- ✱55·13 and the first link of ✱55·202 for terms: nothing is asked of them, and ✱55·132 holds without a premise. -/
 theorem check_star55_terms [Reducibility S] {a b : Ty} (x z : V a) (y w : V b) :
     QThm S (iff (@symCouple V (.ind a) (.ind b) x y fun P => relHolds z P w) (QF.and (ident z x) (ident w y))) ∧
     QThm S (iff (@symCouple V (.ind a) (.ind b) x y fun P => @symCouple V (.ind a) (.ind b) z w fun Q => relEq P Q)
@@ -2136,8 +2139,8 @@ theorem qtwiceSum [Reducibility S] {x : Sym V k} {y : Sym V l} (hx : QThm S (sym
   QThm.mp (hR.reflX (qgivenRUnion _ _)) (qiffMpr (qcouple2 hx hy hx hy (G := fun P Q =>
       symPair x y ⊍ₖ symPair x y =ₖ P ⊍ₖ Q)
     (fun Q => (qmapRUnionL Q).ext e) fun P => (qmapRUnionR P).ext e))
-/-- Where predicative functions give x and y, ✱55·41 at z = x and w = y gives one half of what it asks of ψ there:
-    that ψ(x, y) implies ψ(a, b), if a = x and b = y; -/
+/-- Where predicative functions give x and y, ✱55·41 for every R, with x and y for z and w, gives one half of what it
+    asks of ψ there: that ψ(x, y) implies ψ(a, b), if a = x and b = y; -/
 theorem check_star55_41_needed [Reducibility S] {x : Sym V k} {y : Sym V l} (hx : QThm S (symGiven x))
     (hy : QThm S (symGiven y)) {ψ : Sym V k → Sym V l → QF V}
     (h : ∀ R : Sym V (.rel k l), QThm S (imp (symCouple x y fun P => symCouple x y fun Q => R =ₖ P ⊍ₖ Q)
@@ -2165,7 +2168,8 @@ theorem check_star55_42_needed [Reducibility S] {x : Sym V k} {y : Sym V l} (hx 
         (ψ (Arg.app k φ) (Arg.app l θ))) φ θ)
       (qsyl (qiffMp (QThm.mp (qtwiceSum hx hy) (h R))) (qiffMpr (QL.t4_25 _))))) (QL.t3_3 _ _ _)
 
-/-- ψ(x, y) implies ψ(a, b) if a = x and b = y, for a and b that predicative functions give: one half of `PairExt`. -/
+/-- ψ(x, y) implies ψ(a, b) if a = x and b = y, for a and b of the forms `Arg.app k ξ` and `Arg.app l η`: one half of
+    `PairExt`. -/
 def PairHalf (S : Sys V) (ψ : Sym V k → Sym V l → QF V) (x : Sym V k) (y : Sym V l) : Prop :=
   ∀ φ θ, QThm S (QF.imp (QF.and (Arg.app k φ =ₖ x) (Arg.app l θ =ₖ y)) (imp (ψ x y) (ψ (Arg.app k φ) (Arg.app l θ))))
 /-- ✱13·21 with that half alone, at an x and a y that are φ!'s themselves: such an x is one of the values of the
@@ -2904,7 +2908,7 @@ theorem not_qthm_star55_41_without_ext_second (S : Sys tagModel.den) :
         (qtagAtExtNeg ne _) θ (symPair 𝐕ₖ 𝐕ₖ ⊍ₖ symPair (Arg.app cl θ) Λₖ)))))
       (QThm.mp (qandI (QThm.mp (qtagAtOff ne _) (QL.t2_21 _ _)) (QL.t3_27 _ _)) (QL.t3_44 _ _ _)))
 
-/-- p ∨ ∼p if a, as a Lean expression, is the value of a predicative function, and ∼(p ∨ ∼p) if it is not, as V is
+/-- ∼p ∨ p if a, as a Lean expression, is the value of a predicative function, and ∼(∼p ∨ p) if it is not, as V is
     not: a Lean function of a that tells V from the φ! that gives it. -/
 @[reducible] def QF.symIfApp (a _b : Sym tagModel.den cl) : QF tagModel.den :=
   let t : QF tagModel.den := .or (.neg (.atom "φ" [])) (.atom "φ" [])
@@ -2912,7 +2916,7 @@ theorem not_qthm_star55_41_without_ext_second (S : Sys tagModel.den) :
   | .app1 .. => t
   | .atom .. | .app2 .. | .neg _ | .or .. | .all _ => .neg t
 /-- One half of the condition (`PairHalf`) is not enough for ✱55·41 at every x, y, z and w that predicative functions
-    give: at V it is refuted, for a Lean function φ that has the half there. -/
+    give: with V for each of the four it is not a theorem for every R, for a Lean function φ that has the half there. -/
 theorem not_qthm_star55_41_with_half (S : Sys tagModel.den) :
     PairHalf (⟨S.compr, true, S.style⟩ : Sys tagModel.den) symIfApp V₁ V₁ ∧ ¬ ∀ R : Sym tagModel.den (.rel cl cl),
       QThm S (imp (symCouple V₁ V₁ fun P => symCouple V₁ V₁ fun Q => R =ₖ P ⊍ₖ Q)

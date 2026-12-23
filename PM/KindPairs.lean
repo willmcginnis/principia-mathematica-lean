@@ -29,8 +29,8 @@ theorem qdescEx {τ : Ty} (Φ : Sym V k → QF V) (G : V τ → Sym V k → QF V
     QThm S (iff (ex fun y => symDesc Φ (G y)) (symDesc Φ fun X => ex fun y => G y X)) :=
   qiffTrans (q11_23 _) (q10_11_281 fun _ => q10_35 _ _)
 
-/-- Identical pairs give equivalent propositions, at x and y: z = x . w = y . ⊃ : ψ(z, w) . ≡ . ψ(x, y), for z and w that
-    predicative functions give. -/
+/-- Identical pairs give equivalent propositions, at x and y: z = x . w = y . ⊃ : ψ(z, w) . ≡ . ψ(x, y), for z and w of
+    the forms `Arg.app k ξ` and `Arg.app l η`, the values of the apparent variables. -/
 def PairExt (S : Sys V) (ψ : Sym V k → Sym V l → QF V) (x : Sym V k) (y : Sym V l) : Prop :=
   ∀ φ θ, QThm S (QF.imp (QF.and (Arg.app k φ =ₖ x) (Arg.app l θ =ₖ y)) (iff (ψ (Arg.app k φ) (Arg.app l θ)) (ψ x y)))
 /-- It holds if identical z have equivalent ψ(z, y) and, for every z, identical w have equivalent ψ(z, w). -/
