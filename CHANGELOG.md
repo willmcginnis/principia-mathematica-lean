@@ -10,6 +10,20 @@ when a claim is withdrawn, **minor** for new results (new figures, rows or pages
 changes no figure and no claim; a change to layout alone, with nothing withdrawn, is minor if it adds a page
 and a patch otherwise. The latest version and its date are also in [CITATION.cff](CITATION.cff).
 
+## 8.3.0 — 2026-12-24
+
+No released Lean statement changes, and no released claim is withdrawn.
+
+- **`metamath/pm-ramified-compr.mm` states in another form that a formula is of the lowest order**
+  ([docs/PM_RAMIFIED.md](docs/PM_RAMIFIED.md), "A condition written as a formula"). `Lowest A` was a kind of statement of
+  its own. Now it is a formula, and `|- Lowest A` asserts it, as `metamath/pm.mm` does with its judgments. mmj2, a
+  verifier that also checks that a file's statements form a grammar, refused the file before and accepts it now. One
+  statement is added, `wlow`, which builds `Lowest p`; ten have `|- Lowest` where they had `Lowest`; and no proof changes.
+  Metamath now allows a proof to put a `Lowest A` in for the variable p. No proof in the file does this, and
+  `scripts/pm_mm/ramified_compr.py --check` refuses one that does. A theorem of the new file in whose hypotheses and
+  conclusion `Lowest` stands only right after `|-` is a theorem of the old one too, with `Lowest A` for `|- Lowest A`. The
+  page gives the argument, which no program checks.
+
 ## 8.2.0 — 2026-12-23
 
 Products and sums of classes: ✱40–✱43 (Vol I, pp. 319–342), all 152 numbered propositions and the 5 definitions. With
