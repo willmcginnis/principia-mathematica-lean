@@ -10,6 +10,46 @@ when a claim is withdrawn, **minor** for new results (new figures, rows or pages
 changes no figure and no claim; a change to layout alone, with nothing withdrawn, is minor if it adds a page
 and a patch otherwise. The latest version and its date are also in [CITATION.cff](CITATION.cff).
 
+## 11.1.0 — 2026-12-23
+
+If there are classes, the axiom of reducibility can be proved (Vol I, pp. 60–61). PM says so in passing, and it is checked
+here: [docs/CLASSES_GIVE_REDUCIBILITY.md](docs/CLASSES_GIVE_REDUCIBILITY.md), and row B12 of docs/PM_CLAIMS.md, which goes
+from "not attempted" to "checked" (39 of the 79 rows are checked now). No released Lean statement changes, and no released
+claim is withdrawn.
+
+- **The remark is right.** Suppose that every function determines a class, that "x belongs to α" is of the lowest order for x
+  whatever function determined α, and that each formula of that order without bound variables has an equivalent predicative
+  function (the rule of comprehension). Then ✱12·1 is a theorem at every type, by PM's proof. With relations the same proof
+  gives ✱12·11. The assumptions are compatible. Classes and relations as a third kind of object are our reconstruction:
+  PM's own system has none.
+- **The axiom is the smaller assumption,** as PM says too. ✱12·1 and ✱12·11 do not prove that there is a class of all
+  individuals, as an object. About functions the two assumptions prove the same formulas, where the variables for classes
+  have the range of those for predicative functions and the identity of classes with the same members is not assumed.
+- **What the proof uses.** ✱12·1 is not a theorem if classes and relations count as one order higher, and membership with
+  them; nor if there are classes and relations of each order and membership has that order; nor if comprehension does not
+  apply to formulas with x ∈ α or xRy. Relations alone are enough for ✱12·1: for some R, φx is equivalent to xRx.
+- **With the identity of classes with the same members** the comparison about functions is false in Lean, because one
+  variable can serve there as a function and as a class. For formulas written out with separate variables the page argues
+  that it holds. That argument is on paper and is not checked in Lean.
+- **Earlier work.** G. Landini gave the deduction in symbols in 1998. The page lists what he, W. Goldfarb and others have
+  said, and which works we have not read.
+- **Four proofs** can now be followed by a checker without eta for unit-like types: those of `lvl_iff_order`,
+  `lvlArg_iff_orderArg`, `trap_unit` and `trap_unit_compr`.
+- **New files:** PM/Reducibility/ClassTypes.lean, PM/Reducibility/ExistenceOfClasses.lean and
+  PM/Reducibility/ClassContrasts.lean. Their theorems use no axiom of Lean.
+
+<details><summary>Figures measured again: build, axioms, kernel census</summary>
+
+With the figure of 10.0.0 in brackets; docs/VERIFICATION.md, docs/TYPES_DESIGN.md and docs/KERNEL_CENSUS.md have them. 116
+build jobs (113); 5034 names in AxiomCheck.lean (4968), 5027 of them with no axioms (4961), and the same 7 others; 8413
+declarations (8093) and 108 private ones (84) in AllAxioms.lean, of which the same 40 use an axiom; 310 declarations,
+besides the rule itself, that are not PM propositions and use comprehension (306), the 4 new ones being theorems on
+classes; 3261 derivation theorems in the kernel census (3259), and 6203 declarations in their closure (6110), 55 of them
+used at a universe level above `Type` (53). The PM propositions, the ledger rows and the check theorems are those of
+10.0.0.
+
+</details>
+
 ## 10.0.0 — 2026-12-23
 
 Unit classes and cardinal couples: ✱53 and ✱54 (Vol I, pp. 368–382), all 85 numbered propositions, ✱54·43 among them, and the 2
