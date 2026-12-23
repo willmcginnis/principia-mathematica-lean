@@ -30,9 +30,9 @@ import PM.KindParts
     each letter). The other 23 ask nothing of their letters: each member of an equivalence, or a hypothesis, asserts
     what is wanted, or no letter of the proposition needs it.
   - In ✱60·1, ·11, ·2, ·43, ·45, ·52 and ·53 it is for one of the two implications only; the other holds without it
-    (`check_star60_halves`). In these seven and in ✱60·4 less is enough for given letters: that one member of the
-    equivalence, or the hypothesis of ✱60·4, implies that some φ! gives them (`check_star60_1_less` and those after
-    it).
+    (`check_star60_halves`). For fixed letters it is enough in these seven and in ✱60·4 that one side imply the
+    condition: the right member in ✱60·1, ·11, ·2 and ·43, the left member in ✱60·45, ·52 and ·53, and the whole
+    hypothesis in ✱60·4 (`check_star60_1_less` and those after it).
 
   Scope, as in PM/Star51.lean: each printed Cl'α, Cl ex'α, ι'x, 0 and Cls² has the smallest printed proposition around
   it as its scope; the description written first has the larger scope. In Cl'ι'x, ι'ι'x, Cl'(ι'x ∪ ι'y), ι'(ι'x ∪ ι'y)
@@ -93,7 +93,7 @@ theorem qextSubEx [Reducibility S] (α : Sym V (.cls k)) :
 theorem qrelClEx [Reducibility S] :
     KRel S (𝐂𝐥𝐞𝐱ₖ : Sym V (.rel (.cls (.cls k)) (.cls k))) (symParts fun β α => QF.and (β ⊂ₖ α) (∃!ₖ β)) :=
   qrelPart qextSubEx fun β => Kind.ext_and (qextSubR β) (Kind.ext_const _)
-/-- `β ⊂ α . ∃!β . ⊃ . ∃!α` -/
+/-- ✱24·58 with its two factors joined: `β ⊂ α . ∃!β . ⊃ . ∃!α` -/
 theorem qsubNonempty [Reducibility S] (α β : Sym V (.cls k)) : QThm S (imp (QF.and (β ⊂ₖ α) (∃!ₖ β)) (∃!ₖ α)) :=
   qexR fun φ => qsyl (qsyl (QL.t3_22 _ _) (qsym22_46 β α _)) (q10_24 (fun φ => Arg.app k φ ∈ₖ α) φ)
 /-- So β ⊂ α . ∃!β asserts that predicative functions give β and α. -/
@@ -189,15 +189,16 @@ theorem q60_32 [Reducibility S] : QThm S (symDesc (𝐂𝐥ₖ ʻₖ (Λₖ : Sy
 theorem q60_321 [Reducibility S] (α : Sym V (.cls k)) :
     QThm S (iff (α =ₖ Λₖ) (symDesc (𝐂𝐥ₖ ʻₖ α) fun κ => symDesc (ιₖ ʻₖ α) fun μ => κ =ₖ μ)) :=
   qrelCl.partOnly qextSubL qgivenNull qsym24_12 qclNull α
-/-- Cl ex'Λ = Λ for the class that Cl ex'Λ is. PM's Dem. of ✱60·33, line by line. -/
+/-- Cl ex'Λ = Λ for the class that Cl ex'Λ is. PM's Dem. of ✱60·33, but for line (1): β ⊂ Λ . ∃!β is had at once
+    (✱60·21), and β = Λ from β ⊂ Λ by ✱24·13, where PM has β ∈ ι'Λ in between. -/
 theorem qclExNull [Reducibility S] : QThm S ((fun β : Sym V (.cls k) => QF.and (β ⊂ₖ Λₖ) (∃!ₖ β)) =ₖ Λₖ) :=
   QThm.mp (q10_11 fun φ => QThm.mp (QL.t3_24 _) (qiffMpr (qiffNeg (qiffTrans (qrelClEx.partAt Λₖ φ)
-      (qandIffCongr (qiffSymm (qsym24_13 ((Arg.isKind (.cls k)).red_p φ)))         -- ✱60·22·32 [✱51·15.✱24·54] (1)
+      (qandIffCongr (qiffSymm (qsym24_13 ((Arg.isKind (.cls k)).red_p φ)))         -- ✱60·21.✱24·13·54 (1)
         (QThm.mp ((Arg.isKind (.cls k)).red_p φ) (qsym24_54Under (QL.t2_08 _))))))))  -- (1).✱3·24 (2)
     (qiffMp (qsym24_15 (qrelClEx.1.1 Λₖ)))                                        -- (2).✱10·11.✱24·15
-/-- ✱60·33 `⊢ . Cl ex'Λ = Λ ∩ Cls`. PM's Dem., line by line, for the class (`qclExNull`). "Λ ∩ Cls" is written "to
-    indicate that the Λ concerned is of higher type than the Λ on the left" (p. 408); that it is Λ is `qinterCls`,
-    which PM leaves out. -/
+/-- ✱60·33 `⊢ . Cl ex'Λ = Λ ∩ Cls`. PM's Dem. for the class, but for a step in line (1) (`qclExNull`). "Λ ∩ Cls" is
+    written "to indicate that the Λ concerned is of higher type than the Λ on the left" (p. 408); that it is Λ is
+    `qinterCls`, which PM leaves out. -/
 theorem q60_33 [Reducibility S] :
     QThm S (symDesc (𝐂𝐥𝐞𝐱ₖ ʻₖ (Λₖ : Sym V (.cls k))) fun κ => κ =ₖ Λₖ ∩ₖ 𝐂𝐥𝐬ₖ) :=
   (qrelClEx.is qgivenNull).eqL .id (qsymEqTrans qclExNull (qsymEqSymm (qinterCls qgivenNull)))
@@ -214,8 +215,9 @@ theorem q60_35 [Reducibility S] (α : Sym V (.cls k)) :
 theorem q60_36 [Reducibility S] (α : Sym V (.cls k)) :
     QThm S (imp (∃!ₖ α) (symDesc (𝐂𝐥𝐞𝐱ₖ ʻₖ α) fun κ => ∃!ₖ κ)) :=
   qsyl (q60_35 α) (qdescMono _ fun _ => qexOfMem α _)
-/-- ✱60·361 `⊢ : ∃!α . ≡ . ∃!Cl ex'α` [✱60·36·33] ✱60·33 is used for the class (`qclExNull`), with ✱24·51: if ∼∃!α,
-    then α = Λ, and Cl ex'α has no members (`KRel.partNone`). Nothing is asked of α. -/
+/-- ✱60·361 `⊢ : ∃!α . ≡ . ∃!Cl ex'α` [✱60·36·33] ✱60·33 is used for the class (`qclExNull`), with ✱24·51
+    (`KRel.partNone`). ∃!Cl ex'α asserts that some φ! gives α; under that condition ∼∃!α implies α = Λ, and then Cl
+    ex'α has no members. Nothing is asked of α. -/
 theorem q60_361 [Reducibility S] (α : Sym V (.cls k)) :
     QThm S (iff (∃!ₖ α) (symDesc (𝐂𝐥𝐞𝐱ₖ ʻₖ α) fun κ => ∃!ₖ κ)) :=
   qiffI (q60_36 α) (qrelClEx.partNone qclExNull (qsyl (qsym24_51Under (QL.t2_08 _)) (QL.t3_26 _ _)))
@@ -239,22 +241,23 @@ theorem q60_362 [Reducibility S] (hx : QThm S (symGiven x)) :
   QThm.mp (qclUnit hx) (qiffMpr ((qrelCl.via1 (qrelIota.is hx)).at3 (qrelIota.is qgivenNull)
     (qrelIota.via1 (qrelIota.is hx)) (fun _ _ => Kind.ext_eqL hC _)
     (fun κ ν => (qmapUnionL ν).ext (Kind.ext_eqR hC κ)) fun κ μ => (qmapUnionR μ).ext (Kind.ext_eqR hC κ)))
-/-- ✱60·37 for the classes, for an x that a predicative function gives. PM's Dem., line by line. -/
+/-- ✱60·37 for the classes, for an x that a predicative function gives. PM's Dem., with the two factors exchanged for
+    ✱51·4. -/
 theorem qclExUnit [Reducibility S] (hx : QThm S (symGiven x)) :
     QThm S ((fun β => QF.and (β ⊂ₖ symUnit x) (∃!ₖ β)) =ₖ symUnit (symUnit x)) :=
   have i := qrelIota.is hx
   qsymEqI (qrelClEx.1.1 _) (qkfunUnit.1 _) fun φ => qiffTrans (qrelClEx.partAt _ φ) (qiffTrans (QL.t4_3 _ _)  -- ✱60·21
     (qiffTrans (qiffTrans (qandCongrR _ (qiffSymm (i.at (qextSubR _)))) (qiffTrans (q51_4 _ x)  -- [✱51·4]
       (i.at (Kind.ext_eqR (Arg.isKind (.cls k)) _)))) (qiffSymm (qmemUnit _ _))))  -- [✱51·15]
-/-- ✱60·37 `⊢ . Cl ex'ι'x = ι'ι'x`. PM's Dem., line by line, for the classes (`qclExUnit`). x has the premise of
-    ✱60·362 (`not_qthm_star60_37_without_given`). -/
+/-- ✱60·37 `⊢ . Cl ex'ι'x = ι'ι'x`. PM's Dem. for the classes (`qclExUnit`). x has the premise of ✱60·362
+    (`not_qthm_star60_37_without_given`). -/
 theorem q60_37 [Reducibility S] (hx : QThm S (symGiven x)) :
     QThm S (symDesc (symFnVia 𝐂𝐥𝐞𝐱ₖ (fun β => β) (ιₖ ʻₖ x)) fun κ =>
       symDesc (symFnVia ιₖ (fun β => β) (ιₖ ʻₖ x)) fun μ => κ =ₖ μ) :=
   (qrelClEx.via1 (qrelIota.is hx)).eq (qrelIota.via1 (qrelIota.is hx)) .id .id (qclExUnit hx)
 end Unit
-/-- ✱60·371 `⊢ : α ∈ 1 . ⊃ . Cl'α ⊂ 0 ∪ 1`. PM's Dem., line by line, for the classes that ι'x, Cl'α and 0 are. 0 is a
-    description, ι'Λ (✱54·01). Nothing is asked of α. -/
+/-- ✱60·371 `⊢ : α ∈ 1 . ⊃ . Cl'α ⊂ 0 ∪ 1`. PM's Dem. for the classes that ι'x, Cl'α and 0 are, with ✱60·2 at the
+    beginning. 0 is a description, ι'Λ (✱54·01). Nothing is asked of α. -/
 theorem q60_371 [Reducibility S] (α : Sym V (.cls k)) :
     QThm S (imp (α ∈ₖ 𝟏ₖ) (symDesc (𝐂𝐥ₖ ʻₖ α) fun κ => symDesc 𝟎ₖ fun ζ => κ ⊂ₖ ζ ∪ₖ 𝟏ₖ)) :=
   let C : Sym V (.cls k) → QF V := fun α => symParts (fun β α => β ⊂ₖ α) α ⊂ₖ symUnit Λₖ ∪ₖ 𝟏ₖ
@@ -268,9 +271,10 @@ theorem q60_371 [Reducibility S] (α : Sym V (.cls k)) :
         (qiffMpr (qsym22_34 _ _ β)))) α                                           -- [✱22·34] (1) (1).✱10·11·23.✱52·1
   qmprIff e (qimpIffTransR (qrelCl.atUnder (qoneGiven α) (Kind.ext_desc _ fun _ => qextSubL _))
     (qzeroIs.at ((qmapUnionL 𝟏ₖ).ext (qextSubR _))))
-/-- ✱60·38 `⊢ : α ∈ 1 . ≡ . Cl ex'α = ι'α`. PM's Dem., line by line, for the classes that ι'x, ι'α and Cl ex'α are
-    (`qpartSelfAt`, `KRel.partSelf`), except that (2) is had from α ∈ ι'α, which gives α ∈ Cl ex'α, where PM has
-    ✱60·361 and ✱51·161. Nothing is asked of α: each member asserts that some φ! gives it. -/
+/-- ✱60·38 `⊢ : α ∈ 1 . ≡ . Cl ex'α = ι'α`. PM's Dem. for the classes that ι'x, ι'α and Cl ex'α are (`qpartSelfAt`,
+    `KRel.partSelf`), except that (3) is had for each value of the apparent variable x directly, not by ✱10·1, and (2)
+    from α ∈ ι'α, which gives α ∈ Cl ex'α, where PM has ✱60·361 and ✱51·161. Nothing is asked of α: each member asserts
+    that some φ! gives it. -/
 theorem q60_38 [Reducibility S] (α : Sym V (.cls k)) :
     QThm S (iff (α ∈ₖ 𝟏ₖ) (symDesc (𝐂𝐥𝐞𝐱ₖ ʻₖ α) fun κ => symDesc (ιₖ ʻₖ α) fun μ => κ =ₖ μ)) :=
   let P : Sym V (.cls k) → Sym V (.cls (.cls k)) := symParts fun β α => QF.and (β ⊂ₖ α) (∃!ₖ β)
@@ -373,10 +377,11 @@ theorem qclSplitOf [Reducibility S] (α β ρ : Sym V (.cls k)) :
       (qsym22_72 _ _ α β)) (qsyl (QL.t3_27 _ _) (qextSubL (α ∪ₖ β) ρ _)))         -- [✱22·72]
     (qrelCl.partUnder qextSubL (qput (qgivenUnion α β)) (qsyl (QL.t3_27 _ _) (qeqGivenL ρ _)))) (qiffMp (q11_35 _ _))
                                                                                   -- [✱60·2] (4)
-/-- ✱60·45 `⊢ : ρ ∈ Cl'(α ∪ β) . ≡ . (∃γ, δ) . γ ∈ Cl'α . δ ∈ Cl'β . ρ = γ ∪ δ`. PM's Dem., line by line, for a ρ that
-    some φ! gives; each member asserts that one does. For ρ ∩ α ⊂ α in (2) ✱22·43 is not enough, which gives ρ ∩ α ⊂ ρ;
-    ✱3·27 is used where it has ✱3·26. α and β have the premise that some φ! gives them, which PM does not print; it is
-    for the implication from left to right (`not_qthm_star60_45_without_given_alpha`,
+/-- ✱60·45 `⊢ : ρ ∈ Cl'(α ∪ β) . ≡ . (∃γ, δ) . γ ∈ Cl'α . δ ∈ Cl'β . ρ = γ ∪ δ`. PM's Dem., with lines (1) to (3)
+    for the values of the apparent variable ρ. ρ ∈ Cl'(α ∪ β) asserts that some φ! gives ρ, which takes (3) to any
+    ρ; (4) is proved for any ρ (`qclSplitOf`). For ρ ∩ α ⊂ α in (2) ✱22·43 is not enough, which gives ρ ∩ α ⊂ ρ;
+    ✱3·27 is used where it has ✱3·26. α and β have the premise that some φ! gives them, which PM does not print; it
+    is for the implication from left to right (`not_qthm_star60_45_without_given_alpha`,
     `not_qthm_star60_45_without_given_beta`). -/
 theorem q60_45 [Reducibility S] {α β : Sym V (.cls k)} (hα : QThm S (symGiven α)) (hβ : QThm S (symGiven β))
     (ρ : Sym V (.cls k)) :
@@ -408,24 +413,25 @@ theorem q60_45 [Reducibility S] {α β : Sym V (.cls k)} (hα : QThm S (symGiven
 
 /-! ## ✱60·5 to ✱60·57: s and p -/
 
-/-- s'Cl'α = α for the class that Cl'α is, for an α that a predicative function gives. PM's Dem. of ✱60·5, line by line
-    (`KRel.partPoint`, with x ∈ β for Tβ). -/
+/-- s'Cl'α = α for the class that Cl'α is, for an α that a predicative function gives. PM's Dem. of ✱60·5
+    (`KRel.partPoint`, with x ∈ β for Tβ), with ✱22·46 and its factors exchanged for ✱22·441 in (2). -/
 theorem qclSum [Reducibility S] {α : Sym V (.cls k)} (hα : QThm S (symGiven α)) :
     QThm S (sʻ(symParts (fun β α => β ⊂ₖ α) α) =ₖ α) :=
   qsymEqI (qgivenSum _) hα fun _ => qiffTrans (q40_11 _ _) (qrelCl.partPoint qextSubL (qextMemCls _) hα  -- ✱40·11.✱60·2
     (fun _ => qsyl (QL.t3_22 _ _) (qsym22_46 _ α _))                              -- [✱22·441] (2)
     (qput (qsym22_42 α)))                                                         -- ✱22·42 [✱10·24] (3)
-/-- ✱60·5 `⊢ . s'Cl'α = α`. PM's Dem., line by line, for the class (`qclSum`). α has the premise of ✱60·12
+/-- ✱60·5 `⊢ . s'Cl'α = α`. PM's Dem. for the class (`qclSum`). α has the premise of ✱60·12
     (`not_qthm_star60_5_without_given`). -/
 theorem q60_5 [Reducibility S] {α : Sym V (.cls k)} (hα : QThm S (symGiven α)) :
     QThm S (symDesc (𝐂𝐥ₖ ʻₖ α) fun κ => sʻκ =ₖ α) := (qrelCl.is hα).eqL qmapSum (qclSum hα)
-/-- s'Cl ex'α = α for the class that Cl ex'α is, likewise. PM's Dem. of ✱60·501, line by line. -/
+/-- s'Cl ex'α = α for the class that Cl ex'α is, for an α that a predicative function gives. PM's Dem. of ✱60·501, with
+    ✱22·46 as in `qclSum`; in (3) ∃!α is had from x ∈ α and joined to α ⊂ α, without ✱4·7. -/
 theorem qclExSum [Reducibility S] {α : Sym V (.cls k)} (hα : QThm S (symGiven α)) :
     QThm S (sʻ(symParts (fun β α => QF.and (β ⊂ₖ α) (∃!ₖ β)) α) =ₖ α) :=
   qsymEqI (qgivenSum _) hα fun _ => qiffTrans (q40_11 _ _) (qrelClEx.partPoint qextSubEx (qextMemCls _) hα  -- (1)
     (fun _ => qsyl (qandMono (QL.t3_26 _ _) (QL.t2_08 _)) (qsyl (QL.t3_22 _ _) (qsym22_46 _ α _)))  -- [✱22·441] (2)
     (qcomp (qput (qsym22_42 α)) (qexOfMem _ α)))                                  -- ✱22·42 [✱10·24.✱24·5.✱4·7] (3)
-/-- ✱60·501 `⊢ . s'Cl ex'α = α`. PM's Dem., line by line, for the class (`qclExSum`). α has the premise of ✱60·12
+/-- ✱60·501 `⊢ . s'Cl ex'α = α`. PM's Dem. for the class (`qclExSum`). α has the premise of ✱60·12
     (`not_qthm_star60_501_without_given`). -/
 theorem q60_501 [Reducibility S] {α : Sym V (.cls k)} (hα : QThm S (symGiven α)) :
     QThm S (symDesc (𝐂𝐥𝐞𝐱ₖ ʻₖ α) fun κ => sʻκ =ₖ α) := (qrelClEx.is hα).eqL qmapSum (qclExSum hα)
@@ -437,9 +443,9 @@ theorem q60_51 [Reducibility S] {α : Sym V (.cls k)} (hα : QThm S (symGiven α
 theorem q60_52 [Reducibility S] (κ : Sym V (.cls (.cls k))) {β : Sym V (.cls k)} (hβ : QThm S (symGiven β)) :
     QThm S (iff (sʻκ ⊂ₖ β) (symDesc (𝐂𝐥ₖ ʻₖ β) fun μ => κ ⊂ₖ μ)) :=
   qiffTrans (q40_151 κ β) (qrelCl.partSub κ hβ)
-/-- ✱60·53 `⊢ : β ⊂ p'κ . ≡ . β ∈ p'Cl''κ`. PM's Dem., line by line; for ✱40·41, ✱60·14 and the step from Cl'γ to its
-    class, ✱40·1 and ✱37·63 for a relation that belongs to a function are used (`KRel.partProduct`). β has the premise
-    that some φ! gives it, which PM does not print; it is for the implication from left to right
+/-- ✱60·53 `⊢ : β ⊂ p'κ . ≡ . β ∈ p'Cl''κ`. PM's Dem., but that for ✱40·41, ✱60·14 and the step from Cl'γ to its class,
+    ✱40·1 and ✱37·63 for a relation that belongs to a function are used (`KRel.partProduct`). β has the premise that
+    some φ! gives it, which PM does not print; it is for the implication from left to right
     (`not_qthm_star60_53_without_given`). Nothing is asked of κ. -/
 theorem q60_53 [Reducibility S] (κ : Sym V (.cls (.cls k))) {β : Sym V (.cls k)} (hβ : QThm S (symGiven β)) :
     QThm S (iff (β ⊂ₖ pʻκ) (β ∈ₖ pʻ𝐂𝐥ₖ ʻʻₖ κ)) :=
@@ -449,9 +455,9 @@ theorem q60_54 [Reducibility S] (κ : Sym V (.cls (.cls k))) :
     QThm S (symDesc (𝐂𝐥ₖ ʻₖ pʻκ) fun μ => μ =ₖ pʻ𝐂𝐥ₖ ʻʻₖ κ) :=
   (qrelCl.is (qgivenProduct κ)).eqL .id (qsymEqI (qrelCl.1.1 _) (qgivenProduct _) fun φ =>
     qiffTrans (qrelCl.partAt _ φ) (q60_53 κ ((Arg.isKind (.cls k)).red_p φ)))
-/-- ✱60·55 `⊢ : Cl'α = Cl'β . ≡ . α = β`. PM's Dem., line by line, for the classes that Cl'α and Cl'β are
-    (`KRel.partEq`); for ✱30·37 it uses that identical α have identical classes β̂(β ⊂ α), and identical κ identical
-    s'κ. Nothing is asked of α and β: each member asserts that some φ! gives them. -/
+/-- ✱60·55 `⊢ : Cl'α = Cl'β . ≡ . α = β`. PM's Dem. for the classes that Cl'α and Cl'β are (`KRel.partEq`); for ✱30·37
+    it uses that identical α have identical classes β̂(β ⊂ α), and identical κ identical s'κ. Nothing is asked of α and
+    β: each member asserts that some φ! gives them. -/
 theorem q60_55 [Reducibility S] (α β : Sym V (.cls k)) :
     QThm S (iff (symDesc (𝐂𝐥ₖ ʻₖ α) fun κ => symDesc (𝐂𝐥ₖ ʻₖ β) fun μ => κ =ₖ μ) (α =ₖ β)) :=
   qrelCl.partEq qmapSum (fun φ => qclSum ((Arg.isKind (.cls k)).red_p φ)) α β
@@ -459,7 +465,8 @@ theorem q60_55 [Reducibility S] (α β : Sym V (.cls k)) :
 theorem q60_56 [Reducibility S] (α β : Sym V (.cls k)) :
     QThm S (iff (symDesc (𝐂𝐥𝐞𝐱ₖ ʻₖ α) fun κ => symDesc (𝐂𝐥𝐞𝐱ₖ ʻₖ β) fun μ => κ =ₖ μ) (α =ₖ β)) :=
   qrelClEx.partEq qmapSum (fun φ => qclExSum ((Arg.isKind (.cls k)).red_p φ)) α β
-/-- ✱60·57 `⊢ . κ ⊂ Cl's'κ`. PM's Dem., line by line. Nothing is asked of κ. -/
+/-- ✱60·57 `⊢ . κ ⊂ Cl's'κ`. PM's Dem., but that ✱40·13 is generalized first and ✱60·2 used after it, for the class
+    (`KRel.partSub`). Nothing is asked of κ. -/
 theorem q60_57 [Reducibility S] (κ : Sym V (.cls (.cls k))) : QThm S (symDesc (𝐂𝐥ₖ ʻₖ sʻκ) fun μ => κ ⊂ₖ μ) :=
   QThm.mp (q10_11 fun _ => q40_13 κ _) (qiffMp (qrelCl.partSub κ (qgivenSum κ)))
 
@@ -561,7 +568,7 @@ theorem check_star60_halves [Reducibility S] (κ : Sym V (.cls (.cls k))) (α β
       (fun φ => q60_53 κ ((Arg.isKind (.cls k)).red_p φ)) (qmemGiven β _)⟩
 
 variable {κ : Sym V (.cls (.cls k))} {α β γ ρ : Sym V (.cls k)}
-/-- ✱60·1 for given κ and α, if κ = β̂(β ⊂ α) implies that a predicative function gives α. -/
+/-- ✱60·1 for fixed κ and α, if κ = β̂(β ⊂ α) implies that a predicative function gives α. -/
 theorem check_star60_1_less [Reducibility S] (hα : QThm S (imp (κ =ₖ fun β => β ⊂ₖ α) (symGiven α))) :
     QThm S (iff (symHolds κ 𝐂𝐥ₖ α) (κ =ₖ fun β => β ⊂ₖ α)) :=
   qiffLess (A := fun α => symHolds κ 𝐂𝐥ₖ α) (B := fun α => κ =ₖ symParts (fun β α => β ⊂ₖ α) α) (qextHoldsR _ κ)
@@ -574,15 +581,15 @@ theorem check_star60_11_less [Reducibility S]
   qiffLess (A := fun α => symHolds κ 𝐂𝐥𝐞𝐱ₖ α) (B := fun α => κ =ₖ symParts (fun β α => QF.and (β ⊂ₖ α) (∃!ₖ β)) α)
     (qextHoldsR _ κ) (qrelClEx.1.ext (Kind.ext_eqR (Arg.isKind _) κ))
     (fun φ => q60_11 κ ((Arg.isKind (.cls k)).red_p φ)) (qsyl (qholdsGiven _ _ _) (QL.t3_27 _ _)) hα
-/-- ✱60·2 for given α and β, if β ⊂ α implies that predicative functions give β and α. -/
+/-- ✱60·2 for fixed α and β, if β ⊂ α implies that predicative functions give β and α. -/
 theorem check_star60_2_less [Reducibility S] (h : QThm S (imp (β ⊂ₖ α) (QF.and (symGiven β) (symGiven α)))) :
     QThm S (iff (symDesc (𝐂𝐥ₖ ʻₖ α) fun κ => β ∈ₖ κ) (β ⊂ₖ α)) := qrelCl.partAny qextSubL h
-/-- ✱60·4 for given α, β and γ, if β ∈ Cl'α . γ ⊂ β implies that a predicative function gives γ. -/
+/-- ✱60·4 for fixed α, β and γ, if β ∈ Cl'α . γ ⊂ β implies that a predicative function gives γ. -/
 theorem check_star60_4_less [Reducibility S]
     (hγ : QThm S (imp (QF.and (symDesc (𝐂𝐥ₖ ʻₖ α) fun κ => β ∈ₖ κ) (γ ⊂ₖ β)) (symGiven γ))) :
     QThm S (imp (QF.and (symDesc (𝐂𝐥ₖ ʻₖ α) fun κ => β ∈ₖ κ) (γ ⊂ₖ β)) (symDesc (𝐂𝐥ₖ ʻₖ α) fun κ => γ ∈ₖ κ)) :=
   qrelCl.partDown qextSubL hγ (QL.t3_26 _ _) (qsyl (QL.t3_27 _ _) (QThm.mp (qsym22_44 γ β α) (QL.t3_3 _ _ _)))
-/-- ✱60·43 for given α, β and γ, if β ∪ γ ∈ Cl'α implies that predicative functions give β and γ. -/
+/-- ✱60·43 for fixed α, β and γ, if β ∪ γ ∈ Cl'α implies that predicative functions give β and γ. -/
 theorem check_star60_43_less [Reducibility S]
     (h : QThm S (imp (symDesc (𝐂𝐥ₖ ʻₖ α) fun κ => β ∪ₖ γ ∈ₖ κ) (QF.and (symGiven β) (symGiven γ)))) :
     QThm S (iff (QF.and (symDesc (𝐂𝐥ₖ ʻₖ α) fun κ => β ∈ₖ κ) (symDesc (𝐂𝐥ₖ ʻₖ α) fun κ => γ ∈ₖ κ))
@@ -595,7 +602,7 @@ theorem check_star60_43_less [Reducibility S]
       (fun γ => Kind.ext_iff (Kind.ext_and m (Kind.ext_const _)) ((qmapUnionL γ).ext m))
       (fun β => Kind.ext_iff (Kind.ext_and (Kind.ext_const _) m) ((qmapUnionR β).ext m))
       (fun φ θ => q60_43 α ((Arg.isKind (.cls k)).red_p φ) ((Arg.isKind (.cls k)).red_p θ)) (QL.t3_26 _ _) (QL.t3_27 _ _))
-/-- ✱60·45 for given α, β and ρ, if ρ ∈ Cl'(α ∪ β) implies that predicative functions give α and β. -/
+/-- ✱60·45 for fixed α, β and ρ, if ρ ∈ Cl'(α ∪ β) implies that predicative functions give α and β. -/
 theorem check_star60_45_less [Reducibility S]
     (h : QThm S (imp (symDesc (𝐂𝐥ₖ ʻₖ (α ∪ₖ β)) fun κ => ρ ∈ₖ κ) (QF.and (symGiven α) (symGiven β)))) :
     QThm S (iff (symDesc (𝐂𝐥ₖ ʻₖ (α ∪ₖ β)) fun κ => ρ ∈ₖ κ) (symSplit α β ρ)) :=
@@ -609,12 +616,12 @@ theorem check_star60_45_less [Reducibility S]
       (fun α => Kind.ext_iff ((qmapUnionR α).ext (e ρ)) (Kind.ext_ex fun _ => Kind.ext_ex fun _ =>
         Kind.ext_and (Kind.ext_and (Kind.ext_const _) (e _)) (Kind.ext_const _)))
       (fun φ θ => q60_45 ((Arg.isKind (.cls k)).red_p φ) ((Arg.isKind (.cls k)).red_p θ) ρ) (QL.t3_26 _ _) (QL.t3_27 _ _))
-/-- ✱60·52 for given κ and β, if s'κ ⊂ β implies that a predicative function gives β. -/
+/-- ✱60·52 for fixed κ and β, if s'κ ⊂ β implies that a predicative function gives β. -/
 theorem check_star60_52_less [Reducibility S] (hβ : QThm S (imp (sʻκ ⊂ₖ β) (symGiven β))) :
     QThm S (iff (sʻκ ⊂ₖ β) (symDesc (𝐂𝐥ₖ ʻₖ β) fun μ => κ ⊂ₖ μ)) :=
   qiffLess (A := fun β => sʻκ ⊂ₖ β) (B := fun β => symDesc (𝐂𝐥ₖ ʻₖ β) fun μ => κ ⊂ₖ μ) (qextSubR _) (qextClOf _)
     (fun φ => q60_52 κ ((Arg.isKind (.cls k)).red_p φ)) hβ (qclGiven β _)
-/-- ✱60·53 for given κ and β, if β ⊂ p'κ implies that a predicative function gives β. -/
+/-- ✱60·53 for fixed κ and β, if β ⊂ p'κ implies that a predicative function gives β. -/
 theorem check_star60_53_less [Reducibility S] (hβ : QThm S (imp (β ⊂ₖ pʻκ) (symGiven β))) :
     QThm S (iff (β ⊂ₖ pʻκ) (β ∈ₖ pʻ𝐂𝐥ₖ ʻʻₖ κ)) :=
   qiffLess (A := fun β => β ⊂ₖ pʻκ) (B := fun β => β ∈ₖ pʻ𝐂𝐥ₖ ʻʻₖ κ) (qextSubL _) (qextMem _)

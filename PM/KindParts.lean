@@ -10,8 +10,14 @@ import PM.Star56
   ✱61 brings the propositions on ⊂ or ⪽ that it uses and no others. β and α are of one kind, a class or a relation.
 
   The lemmas are named after what is said of the parts β of α: `KRel.partMem` is ✱60·2, `KRel.partEq` ✱60·55, and so on,
-  each for any A. The analogues of ✱22·43·68·72, ✱23·43 and ✱25·56 for things of any kind are proved from the
-  definitions, not PM's way for the original. κ ∩ Rel = κ is to ✱21·4 what `qinterCls` is to ✱20·4.
+  each for an A with the properties that the lemma asks for. Numbered propositions for things of any kind: ✱22·43,
+  ✱22·68, ✱22·72, ✱23·43, ✱25·56, ✱25·11 (`qrsubUniv`, for a real R), ✱14·34 with its factors exchanged (`qdescAnd`) and
+  ✱55·134 for the relation that x ↓ y is (`qexPairAny`). κ ∩ Rel = κ, for a κ that a predicative function gives, is to
+  ✱21·4 what `qinterCls` is to ✱20·4.
+
+  Three conditions on a letter are kept apart. "Any α" is any Lean function of the type. "A predicative function gives
+  α" is `symGiven α`: α is identical with what some φ! gives. A value of the apparent variable α is what some φ! gives
+  (`Arg.app`); over these PM's (α) and (∃α) run.
 
   The rest is on descriptions: three of them read at once (`KIs.at3`), a factor brought into the scope (`qdescAnd`), and
   A'(ι'x ∪ ι'y), A'(x ↓ y) and A'(x ↓ y ⊍ z ↓ w) with the inner descriptions in the scope of ✱30·02 (`KRel.viaUnion`,
@@ -95,12 +101,13 @@ theorem qexPairAny [Reducibility S] {x : Sym V k} {y : Sym V l} (hx : QThm S (sy
 theorem KMap.extEq [Reducibility S] {F G : Sym V l → Sym V m} (hF : KMap S F) (hG : KMap S G) :
     Kind.Ext S (Arg.el l) fun Y => F Y =ₖ G Y := fun Y Y' =>
   qimpIffTrans (qsyl (hF Y Y') ((Arg.isKind m).congrL _ _ (G Y))) (qsyl (hG Y Y') ((Arg.isKind m).congrR _ _ (F Y')))
-/-- `G(ιX)(ΦX) . p . ≡ . [(ιX)(ΦX)] : G(ιX)(ΦX) . p`, for any G and p. -/
+/-- ✱14·34 for a description of any kind, with p as the second factor on both sides: `G(ιX)(ΦX) . p . ≡ . [(ιX)(ΦX)] :
+    G(ιX)(ΦX) . p`, for any G and p. -/
 theorem qdescAnd (Φ G : Sym V k → QF V) (p : QF V) :
     QThm S (iff (QF.and (symDesc Φ G) p) (symDesc Φ fun X => QF.and (G X) p)) :=
   qiffTrans (qiffSymm (qex_and_perm _ _)) (q10_11_281 fun _ => QL.t4_32 _ _ _)
-/-- G of three descriptions is G(X, Y, Z), if X, Y and Z are their terms, for a G extensional in each argument; the
-    description written first has the largest scope. -/
+/-- G of three descriptions is G(X, Y, Z), if X, Y and Z are their known terms, for a G extensional in each argument;
+    the description written first has the largest scope. -/
 theorem KIs.at3 [Reducibility S] {Φ : Sym V k → QF V} {Ψ : Sym V l → QF V} {Χ : Sym V m → QF V} {X : Sym V k}
     {Y : Sym V l} {Z : Sym V m} (h : KIs S Φ X) (h' : KIs S Ψ Y) (h'' : KIs S Χ Z)
     {G : Sym V k → Sym V l → Sym V m → QF V} (h1 : ∀ Y Z, Kind.Ext S (Arg.el k) fun X => G X Y Z)
@@ -140,7 +147,7 @@ theorem qrelPart [Reducibility S] {A : Sym V j → Sym V j → QF V} (h1 : ∀ �
 section Part
 variable {A : Sym V j → Sym V j → QF V} {R : Sym V (.rel (.cls j) j)}
 /-! In this section R belongs to β̂A(β, α) as a function of α. -/
-/-- β ∈ β̂A(β, α) . ≡ . A(β, α), at a β that φ! gives and for any α. -/
+/-- β ∈ β̂A(β, α) . ≡ . A(β, α), for a value of the apparent variable β and any α. -/
 theorem KRel.partAt [Reducibility S] (h : KRel S R (symParts A)) (α : Sym V j) (φ : V j.ty) :
     QThm S (iff (Arg.app j φ ∈ₖ symParts A α) (A (Arg.app j φ) α)) := QThm.mp (h.1.1 α) (qmemRed (symParts A α) φ)
 /-- β ∈ R'α asserts that predicative functions give β and α. -/
@@ -207,7 +214,8 @@ theorem KRel.partJoin [Reducibility S] {α β γ δ : Sym V j} (u : QThm S (iff 
   have m := fun {β : Sym V j} (hβ : QThm S (symGiven β)) => h.partUnder h1 (H := symGiven α) (QL.t2_08 _) (qput hβ)
   qiffOfBoth (qsyl (QL.t3_26 _ _) (qsyl (h.partGiven α β) (QL.t3_27 _ _))) (qsyl (h.partGiven α δ) (QL.t3_27 _ _))
     (qimpIffTrans (Kind.qimpAndIffCongr (m hβ) (m hγ)) (qimpIffTransL u (qimpIffSymm (m hδ))))
-/-- The implication from left to right, under H, for any β and γ and a δ that a predicative function gives. -/
+/-- For an A extensional in β, a δ that a predicative function gives, and `A(β, α) . A(γ, α) . ≡ . A(δ, α)`: if H
+    implies β ∈ R'α and γ ∈ R'α, then H implies δ ∈ R'α, for any β and γ (✱60·43, from left to right). -/
 theorem KRel.partJoinIn [Reducibility S] {H : QF V} {α β γ δ : Sym V j}
     (u : QThm S (iff (QF.and (A β α) (A γ α)) (A δ α))) (hδ : QThm S (symGiven δ))
     (hβ : QThm S (QF.imp H (symDesc (R ʻₖ α) fun κ => β ∈ₖ κ)))
@@ -216,7 +224,8 @@ theorem KRel.partJoinIn [Reducibility S] {H : QF V} {α β γ δ : Sym V j}
   qmprIff (qsyl (qcomp (qsyl hβ (h.partOut h1 α β)) (qsyl hγ (h.partOut h1 α γ))) (qiffMp u))
     (h.partUnder h1 (qsyl hβ (qsyl (h.partGiven α β) (QL.t3_27 _ _))) (qput hδ))
 /-- `(∃β) . β ∈ β̂A(β, α) . Tβ . ≡ . Tα`, for A and T extensional in β and an α that a predicative function gives, if
-    A(β, α) . Tβ implies Tα at each β that φ! gives, and Tα implies A(α, α) (✱60·5, with x ∈ β for Tβ). -/
+    A(β, α) . Tβ implies Tα at every value of the apparent variable β, and Tα implies A(α, α) (✱60·5, with x ∈ β for
+    Tβ). -/
 theorem KRel.partPoint [Reducibility S] {T : Sym V j → QF V} (hT : Kind.Ext S (Arg.el j) T) {α : Sym V j}
     (hα : QThm S (symGiven α)) (m : ∀ φ, QThm S (QF.imp (QF.and (A (Arg.app j φ) α) (T (Arg.app j φ))) (T α)))
     (r : QThm S (QF.imp (T α) (A α α))) : QThm S (iff (symEx fun β => QF.and (β ∈ₖ symParts A α) (T β)) (T α)) :=
@@ -253,8 +262,8 @@ omit h1
 theorem KRel.partSub [Reducibility S] (κ : Sym V (.cls j)) {β : Sym V j} (hβ : QThm S (symGiven β)) :
     QThm S (iff (symAll fun γ => QF.imp (γ ∈ₖ κ) (A γ β)) (symDesc (R ʻₖ β) fun μ => κ ⊂ₖ μ)) :=
   qiffSymm (qiffTrans ((h.is hβ).at (qextSubR κ)) (q10_11_271 fun φ => QThm.mp (h.partAt β φ) (QL.t4_85 _ _ _)))
-/-- `R'α = R'β . ≡ . α = β`, for any α and β, if some W preserves identity and W{β̂A(β, α)} = α at each α that φ! gives
-    (✱60·55, with s'κ for Wκ). -/
+/-- `R'α = R'β . ≡ . α = β`, for any α and β, if some W preserves identity and W{β̂A(β, α)} = α at every value of the
+    apparent variable α (✱60·55, with s'κ for Wκ). -/
 theorem KRel.partEq [Reducibility S] {W : Sym V (.cls j) → Sym V j} (hW : KMap S W)
     (w : ∀ φ, QThm S (W (symParts A (Arg.app j φ)) =ₖ Arg.app j φ)) (α β : Sym V j) :
     QThm S (iff (symDesc (R ʻₖ α) fun κ => symDesc (R ʻₖ β) fun μ => κ =ₖ μ) (α =ₖ β)) :=
@@ -272,8 +281,8 @@ theorem KRel.partEq [Reducibility S] {W : Sym V (.cls j) → Sym V j} (hW : KMap
       (qdescOut _ fun _ => qsyl (Kind.descE _) (qiffMp (h.existsIff β)))) (qcomp (qeqGivenL α β) (qeqGivenR α β))
     (qimpIffTrans (qimpIffTrans (h.atUnder hα (Kind.ext_desc _ fun _ => Kind.ext_eqL hC _))
       (h.atUnder hβ (Kind.ext_eqR hC _))) (qiffUnder c (qput (h.1.2 α β))))
-/-- `∃!R'α . ⊃ . Nα`, if β̂A(β, Z) = Λ and, for an α that a predicative function gives, ∼Nα implies α = Z (✱60·361,
-    with Λ for Z and ∃!α for Nα). -/
+/-- `∃!R'α . ⊃ . Nα`, for any α, if β̂A(β, Z) = Λ and, under the hypothesis that a predicative function gives α, ∼Nα
+    implies α = Z (✱60·361, with Λ for Z and ∃!α for Nα). -/
 theorem KRel.partNone [Reducibility S] {N : Sym V j → QF V} {Z : Sym V j}
     (e : QThm S (symParts A Z =ₖ Λₖ)) {α : Sym V j}
     (n : QThm S (QF.imp (symGiven α) (QF.imp (.neg (N α)) (α =ₖ Z)))) :
@@ -286,13 +295,13 @@ end Part
 
 /-! ## What the premises are for -/
 
-/-- A . ≡ . B for an X that a predicative function gives, A and B being propositions about X, extensional in it, holds
-    of any X for which A and B each imply that one gives X. -/
+/-- Let A and B be extensional, and equivalent at every value of the apparent variable X. Then `AX . ≡ . BX` for any X
+    for which AX and BX each imply that a predicative function gives X. -/
 theorem qiffLess {A B : Sym V k → QF V} (hA : Kind.Ext S (Arg.el k) A) (hB : Kind.Ext S (Arg.el k) B)
     (h : ∀ φ, QThm S (iff (A (Arg.app k φ)) (B (Arg.app k φ)))) {X : Sym V k} (a : QThm S (imp (A X) (symGiven X)))
     (b : QThm S (imp (B X) (symGiven X))) : QThm S (iff (A X) (B X)) :=
   qiffOfBoth a b (qgivenImp (G := fun X => iff (A X) (B X)) (Kind.ext_iff hA hB) h X)
-/-- In the same case B implies A for any X for which B implies that a predicative function gives X. -/
+/-- For the same A and B, BX implies AX for any X for which BX implies that a predicative function gives X. -/
 theorem qiffHalf {A B : Sym V k → QF V} (hA : Kind.Ext S (Arg.el k) A) (hB : Kind.Ext S (Arg.el k) B)
     (h : ∀ φ, QThm S (iff (A (Arg.app k φ)) (B (Arg.app k φ)))) {X : Sym V k}
     (b : QThm S (imp (B X) (symGiven X))) : QThm S (imp (B X) (A X)) :=
@@ -301,7 +310,7 @@ theorem qiffHalf {A B : Sym V k → QF V} (hA : Kind.Ext S (Arg.el k) A) (hB : K
 /-- `X ∈ Λ . ⊃_X . GX`, for any G. -/
 theorem qnoneIn [Reducibility S] (G : Sym V k → QF V) : QThm S (symAll fun X => imp (X ∈ₖ (Λₖ : Sym V (.cls k))) (G X)) :=
   q10_11 fun _ => QThm.mp (qsym24_105 _) (QL.t2_21 _ _)
-/-- ✱25·11: `R ⪽ V̇`, for any R. -/
+/-- ✱25·11 for a real R: `R ⪽ V̇`, for any R. -/
 theorem qrsubUniv [Reducibility S] (R : Sym V (.rel k l)) : QThm S (R ⪽ₖ 𝐕̇ₖ) :=
   q10_11 fun φ => q10_11 fun θ => qput (qsym25_104 ((Arg.isKind k).red_p φ) ((Arg.isKind l).red_p θ))
 /-- A proposition about A'(ι'x ∪ ι'y) asserts that predicative functions give x and y, -/

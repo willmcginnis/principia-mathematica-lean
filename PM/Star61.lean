@@ -14,8 +14,8 @@ import PM.Star60
   PM gives no proof in ✱61: the propositions, "except that ✱61·371·372·373 imperfectly correspond to ✱60·371", "are the
   analogues of those with the same decimal part in ✱60. Proofs are omitted, as they are exactly analogous to those in
   ✱60" (p. 412). The proofs here follow those of PM/Star60.lean, by the lemmas of PM/KindParts.lean, with the
-  propositions on relations for those on classes. ✱61·38, whose first line goes another way, and the three named are
-  said in their docstrings.
+  propositions on relations for those on classes. The docstrings give the proofs of ✱61·371, ·372 and ·373, which use
+  ✱56·261, that of ✱61·391, which uses ✱56·33, and the different first line of ✱61·38.
 
   Kinds of argument. P, Q and R are relations of things of any one kind to things of any one kind (`Arg`,
   PM/Star38.lean), in ✱61·373 of one kind to itself, as 2ᵣ asks, and λ is a class of such relations. The kinds are
@@ -30,8 +30,9 @@ import PM.Star60
   - Without its condition none of the 22 is a theorem for every Lean function (the counter-models at the end, one for
     each letter). The other 22 ask nothing of their letters.
   - In ✱61·1, ·11, ·2, ·43, ·52 and ·53 it is for one of the two implications only; the other holds without it
-    (`check_star61_halves`). In these six and in ✱61·4 less is enough for given letters, as in ✱60
-    (`check_star61_1_less` and those after it).
+    (`check_star61_halves`). For fixed letters it is enough in these six and in ✱61·4 that one side imply the
+    condition: the right member in ✱61·1, ·11, ·2 and ·43, the left member in ✱61·52 and ·53, and the whole hypothesis
+    in ✱61·4 (`check_star61_1_less` and those after it).
 
   Scope, as in PM/Star60.lean and PM/Star55.lean: each printed Rl'P, Rl ex'P, x ↓ y, ι'R and 0ᵣ has the smallest
   printed proposition around it as its scope; the description written first has the larger scope. In Rl'(x ↓ y), ι'(x ↓
@@ -88,7 +89,7 @@ theorem qextRSubEx [Reducibility S] (P : Sym V (.rel k l)) :
 theorem qrelRlEx [Reducibility S] :
     KRel S (𝐑𝐥𝐞𝐱ₖ : Sym V (.rel (.cls (.rel k l)) (.rel k l))) (symParts fun R P => QF.and (R ⪽ₖ P) (∃̇!ₖ R)) :=
   qrelPart qextRSubEx fun R => Kind.ext_and (qextRSubR R) (Kind.ext_const _)
-/-- `R ⪽ P . ∃̇!R . ⊃ . ∃̇!P` -/
+/-- ✱25·58 with its two factors joined: `R ⪽ P . ∃̇!R . ⊃ . ∃̇!P` -/
 theorem qrsubNonempty [Reducibility S] (P R : Sym V (.rel k l)) : QThm S (imp (QF.and (R ⪽ₖ P) (∃̇!ₖ R)) (∃̇!ₖ P)) :=
   qexR fun φ => qexR fun θ => qsyl (qsyl (QL.t3_22 _ _) (qsym23_46 R P _ _)) (qexHolds P (Arg.app k φ) (Arg.app l θ))
 /-- So R ⪽ P . ∃̇!R asserts that predicative functions give R and P. -/
@@ -176,7 +177,7 @@ theorem q61_32 [Reducibility S] : QThm S (symDesc (𝐑𝐥ₖ ʻₖ (Λ̇ₖ : 
 theorem q61_321 [Reducibility S] (P : Sym V (.rel k l)) :
     QThm S (iff (P =ₖ Λ̇ₖ) (symDesc (𝐑𝐥ₖ ʻₖ P) fun lam => symDesc (ιₖ ʻₖ P) fun μ => lam =ₖ μ)) :=
   qrelRl.partOnly qextRSubL qgivenRNull qsym25_12 qrlNull P
-/-- Rl ex'Λ̇ = Λ for the class that Rl ex'Λ̇ is: the lines of ✱60·33, with ✱25·13 for ✱24·13 and ✱25·54 for ✱24·54. -/
+/-- Rl ex'Λ̇ = Λ for the class that Rl ex'Λ̇ is: as `qclExNull`, with ✱25·13 for ✱24·13 and ✱25·54 for ✱24·54. -/
 theorem qrlExNull [Reducibility S] : QThm S ((fun R : Sym V (.rel k l) => QF.and (R ⪽ₖ Λ̇ₖ) (∃̇!ₖ R)) =ₖ Λₖ) :=
   QThm.mp (q10_11 fun φ => QThm.mp (QL.t3_24 _) (qiffMpr (qiffNeg (qiffTrans (qrelRlEx.partAt Λ̇ₖ φ)
       (qandIffCongr (qiffSymm (qsym25_13 ((Arg.isKind (.rel k l)).red_p φ)))
@@ -199,7 +200,7 @@ theorem q61_35 [Reducibility S] (P : Sym V (.rel k l)) :
 theorem q61_36 [Reducibility S] (P : Sym V (.rel k l)) :
     QThm S (imp (∃̇!ₖ P) (symDesc (𝐑𝐥𝐞𝐱ₖ ʻₖ P) fun lam => ∃!ₖ lam)) :=
   qsyl (q61_35 P) (qdescMono _ fun _ => qexOfMem P _)
-/-- ✱61·361 `⊢ : ∃̇!P . ≡ . ∃!Rl ex'P`. As ✱60·361, with ✱25·54 for ✱24·51. Nothing is asked of P. -/
+/-- ✱61·361 `⊢ : ∃̇!P . ≡ . ∃!Rl ex'P`. As ✱60·361, with ✱25·54 and ✱2·15 for ✱24·51. Nothing is asked of P. -/
 theorem q61_361 [Reducibility S] (P : Sym V (.rel k l)) :
     QThm S (iff (∃̇!ₖ P) (symDesc (𝐑𝐥𝐞𝐱ₖ ʻₖ P) fun lam => ∃!ₖ lam)) :=
   qiffI (q61_36 P) (qrelRlEx.partNone qrlExNull
@@ -253,7 +254,8 @@ theorem q61_371 [Reducibility S] (R : Sym V (.rel k l)) :
   qmprIff e (qimpIffTrans (qrelRl.atUnder g (Kind.ext_desc _ fun _ => Kind.ext_desc _ fun _ => Kind.ext_eqL hC _))
     (qimpIffTransL ((qrelIota.is qgivenRNull).at (Kind.ext_desc _ fun _ => (qmapUnionL _).ext (Kind.ext_eqR hC _)))
       (qiotaUnder g ((qmapUnionR _).ext (Kind.ext_eqR hC _)))))
-/-- If R ∈ κ implies R ∈ 2̇, then R ∈ κ . ⊃ . Rl'R ⊂ 0ᵣ ∪ κ: a T with T ⪽ R is Λ̇ or R (✱56·261). -/
+/-- If R ∈ κ implies R ∈ 2̇, then R ∈ κ . ⊃ . Rl'R ⊂ 0ᵣ ∪ κ: under R ∈ κ, each value of the apparent variable T with T
+    ⪽ R is Λ̇ or R (✱56·261). -/
 theorem qrlSubsets [Reducibility S] (R : Sym V (.rel k l)) {κ : Sym V (.cls (.rel k l))}
     (h : QThm S (imp (R ∈ₖ κ) (R ∈ₖ 𝟐̇ₖ))) :
     QThm S (imp (R ∈ₖ κ) (symDesc (𝐑𝐥ₖ ʻₖ R) fun lam => symDesc 𝟎ᵣₖ fun ζ => lam ⊂ₖ ζ ∪ₖ κ)) :=
@@ -272,15 +274,15 @@ theorem qrlSubsets [Reducibility S] (R : Sym V (.rel k l)) {κ : Sym V (.cls (.r
 theorem q61_372 [Reducibility S] (R : Sym V (.rel k l)) :
     QThm S (imp (R ∈ₖ 𝟐̇ₖ) (symDesc (𝐑𝐥ₖ ʻₖ R) fun lam => symDesc 𝟎ᵣₖ fun ζ => lam ⊂ₖ ζ ∪ₖ 𝟐̇ₖ)) :=
   qrlSubsets R (QL.t2_08 _)
-/-- ✱61·373 `⊢ : R ∈ 2ᵣ . ⊃ . Rl'R ⊂ 0ᵣ ∪ 2ᵣ`. The same with 2ᵣ for κ, by ✱56·121. R is a relation between things of
-    one kind. -/
+/-- ✱61·373 `⊢ : R ∈ 2ᵣ . ⊃ . Rl'R ⊂ 0ᵣ ∪ 2ᵣ`. By ✱56·261 (`qrlSubsets`, with 2ᵣ for κ), where ✱56·121 gives R ∈ 2̇
+    from R ∈ 2ᵣ. R is a relation between things of one kind. -/
 theorem q61_373 [Reducibility S] (R : Sym V (.rel k k)) :
     QThm S (imp (R ∈ₖ 𝟐ᵣₖ) (symDesc (𝐑𝐥ₖ ʻₖ R) fun lam => symDesc 𝟎ᵣₖ fun ζ => lam ⊂ₖ ζ ∪ₖ 𝟐ᵣₖ)) :=
   qrlSubsets R (qtwoRDot R)
 
-/-- ✱61·38 `⊢ : R ∈ 2̇ . ≡ . Rl ex'R = ι'R`. The lines of ✱60·38, except that (1) is had from ✱56·262 and not by way of
-    ✱61·37, with ✱55·3 for ✱51·2, ✱55·134 for ✱51·161 and ✱56·1 for ✱52·1. Nothing is asked of R: each member asserts
-    that some φ! gives it. -/
+/-- ✱61·38 `⊢ : R ∈ 2̇ . ≡ . Rl ex'R = ι'R`. As ✱60·38, except that (1) is had from ✱56·262 and not by way of ✱61·37,
+    with ✱55·3 for ✱51·2, ✱55·134 for ✱51·161 and ✱56·1 for ✱52·1. Nothing is asked of R: each member asserts that some
+    φ! gives it. -/
 theorem q61_38 [Reducibility S] (R : Sym V (.rel k l)) :
     QThm S (iff (R ∈ₖ 𝟐̇ₖ) (symDesc (𝐑𝐥𝐞𝐱ₖ ʻₖ R) fun lam => symDesc (ιₖ ʻₖ R) fun μ => lam =ₖ μ)) :=
   let P : Sym V (.rel k l) → Sym V (.cls (.rel k l)) := symParts fun T R => QF.and (T ⪽ₖ R) (∃̇!ₖ T)
@@ -388,8 +390,8 @@ theorem q61_44 [Reducibility S] (P Q R : Sym V (.rel k l)) :
 
 /-! ## ✱61·5 to ✱61·56: ṡ and ṗ -/
 
-/-- ṡ'Rl'P = P for the class that Rl'P is, for a P that a predicative function gives: the lines of ✱60·5, with ✱41·11
-    for ✱40·11, x and y for x, and ✱23·42·46 for ✱22·42·46. -/
+/-- ṡ'Rl'P = P for the class that Rl'P is, for a P that a predicative function gives: as `qclSum`, with ✱41·11 for
+    ✱40·11, x and y for x, and ✱23·42·46 for ✱22·42·46. -/
 theorem qrlSum [Reducibility S] {P : Sym V (.rel k l)} (hP : QThm S (symGiven P)) :
     QThm S (ṡʻ(symParts (fun R P => R ⪽ₖ P) P) =ₖ P) :=
   qsymEqRI (qgivenRSum _) hP fun _ _ => qiffTrans (q41_11 _ _ _) (qrelRl.partPoint qextRSubL (qextHoldsAny _ _) hP
@@ -398,7 +400,7 @@ theorem qrlSum [Reducibility S] {P : Sym V (.rel k l)} (hP : QThm S (symGiven P)
     (`not_qthm_star61_5_without_given`). -/
 theorem q61_5 [Reducibility S] {P : Sym V (.rel k l)} (hP : QThm S (symGiven P)) :
     QThm S (symDesc (𝐑𝐥ₖ ʻₖ P) fun lam => ṡʻlam =ₖ P) := (qrelRl.is hP).eqL qkfunRSum.2 (qrlSum hP)
-/-- ṡ'Rl ex'P = P for the class that Rl ex'P is, likewise: the lines of ✱60·501. -/
+/-- ṡ'Rl ex'P = P for the class that Rl ex'P is, for a P that a predicative function gives: as `qclExSum`. -/
 theorem qrlExSum [Reducibility S] {P : Sym V (.rel k l)} (hP : QThm S (symGiven P)) :
     QThm S (ṡʻ(symParts (fun R P => QF.and (R ⪽ₖ P) (∃̇!ₖ R)) P) =ₖ P) :=
   qsymEqRI (qgivenRSum _) hP fun _ _ => qiffTrans (q41_11 _ _ _) (qrelRlEx.partPoint qextRSubEx (qextHoldsAny _ _) hP
@@ -534,7 +536,7 @@ theorem check_star61_halves [Reducibility S] (lam : Sym V (.cls (.rel k l))) (P 
       (fun φ => q61_53 lam ((Arg.isKind (.rel k l)).red_p φ)) (qmemGiven Q _)⟩
 
 variable {lam : Sym V (.cls (.rel k l))} {P Q R : Sym V (.rel k l)}
-/-- ✱61·1 for given λ and P, if λ = R̂(R ⪽ P) implies that a predicative function gives P. -/
+/-- ✱61·1 for fixed λ and P, if λ = R̂(R ⪽ P) implies that a predicative function gives P. -/
 theorem check_star61_1_less [Reducibility S] (hP : QThm S (imp (lam =ₖ fun R => R ⪽ₖ P) (symGiven P))) :
     QThm S (iff (symHolds lam 𝐑𝐥ₖ P) (lam =ₖ fun R => R ⪽ₖ P)) :=
   qiffLess (A := fun P => symHolds lam 𝐑𝐥ₖ P) (B := fun P => lam =ₖ symParts (fun R P => R ⪽ₖ P) P) (qextHoldsR _ lam)
@@ -547,15 +549,15 @@ theorem check_star61_11_less [Reducibility S]
   qiffLess (A := fun P => symHolds lam 𝐑𝐥𝐞𝐱ₖ P) (B := fun P => lam =ₖ symParts (fun R P => QF.and (R ⪽ₖ P) (∃̇!ₖ R)) P)
     (qextHoldsR _ lam) (qrelRlEx.1.ext (Kind.ext_eqR (Arg.isKind _) lam))
     (fun φ => q61_11 lam ((Arg.isKind (.rel k l)).red_p φ)) (qsyl (qholdsGiven _ _ _) (QL.t3_27 _ _)) hP
-/-- ✱61·2 for given P and R, if R ⪽ P implies that predicative functions give R and P. -/
+/-- ✱61·2 for fixed P and R, if R ⪽ P implies that predicative functions give R and P. -/
 theorem check_star61_2_less [Reducibility S] (h : QThm S (imp (R ⪽ₖ P) (QF.and (symGiven R) (symGiven P)))) :
     QThm S (iff (symDesc (𝐑𝐥ₖ ʻₖ P) fun lam => R ∈ₖ lam) (R ⪽ₖ P)) := qrelRl.partAny qextRSubL h
-/-- ✱61·4 for given P, Q and R, if Q ∈ Rl'P . R ⪽ Q implies that a predicative function gives R. -/
+/-- ✱61·4 for fixed P, Q and R, if Q ∈ Rl'P . R ⪽ Q implies that a predicative function gives R. -/
 theorem check_star61_4_less [Reducibility S]
     (hR : QThm S (imp (QF.and (symDesc (𝐑𝐥ₖ ʻₖ P) fun lam => Q ∈ₖ lam) (R ⪽ₖ Q)) (symGiven R))) :
     QThm S (imp (QF.and (symDesc (𝐑𝐥ₖ ʻₖ P) fun lam => Q ∈ₖ lam) (R ⪽ₖ Q)) (symDesc (𝐑𝐥ₖ ʻₖ P) fun lam => R ∈ₖ lam)) :=
   qrelRl.partDown qextRSubL hR (QL.t3_26 _ _) (qsyl (QL.t3_27 _ _) (QThm.mp (qsym23_44 R Q P) (QL.t3_3 _ _ _)))
-/-- ✱61·43 for given P, Q and R, if Q ⊍ R ∈ Rl'P implies that predicative functions give Q and R. -/
+/-- ✱61·43 for fixed P, Q and R, if Q ⊍ R ∈ Rl'P implies that predicative functions give Q and R. -/
 theorem check_star61_43_less [Reducibility S]
     (h : QThm S (imp (symDesc (𝐑𝐥ₖ ʻₖ P) fun lam => Q ⊍ₖ R ∈ₖ lam) (QF.and (symGiven Q) (symGiven R)))) :
     QThm S (iff (QF.and (symDesc (𝐑𝐥ₖ ʻₖ P) fun lam => Q ∈ₖ lam) (symDesc (𝐑𝐥ₖ ʻₖ P) fun lam => R ∈ₖ lam))
@@ -570,12 +572,12 @@ theorem check_star61_43_less [Reducibility S]
       (fun R => Kind.ext_iff (Kind.ext_and m (Kind.ext_const _)) ((qmapRUnionL R).ext m))
       (fun Q => Kind.ext_iff (Kind.ext_and (Kind.ext_const _) m) ((qmapRUnionR Q).ext m))
       (fun φ θ => q61_43 P (g φ) (g θ)) (QL.t3_26 _ _) (QL.t3_27 _ _))
-/-- ✱61·52 for given λ and Q, if ṡ'λ ⪽ Q implies that a predicative function gives Q. -/
+/-- ✱61·52 for fixed λ and Q, if ṡ'λ ⪽ Q implies that a predicative function gives Q. -/
 theorem check_star61_52_less [Reducibility S] (hQ : QThm S (imp (ṡʻlam ⪽ₖ Q) (symGiven Q))) :
     QThm S (iff (ṡʻlam ⪽ₖ Q) (symDesc (𝐑𝐥ₖ ʻₖ Q) fun μ => lam ⊂ₖ μ)) :=
   qiffLess (A := fun Q => ṡʻlam ⪽ₖ Q) (B := fun Q => symDesc (𝐑𝐥ₖ ʻₖ Q) fun μ => lam ⊂ₖ μ) (qextRSubR _) (qextRlOf _)
     (fun φ => q61_52 lam ((Arg.isKind (.rel k l)).red_p φ)) hQ (qrlGiven Q _)
-/-- ✱61·53 for given λ and Q, if Q ⪽ ṗ'λ implies that a predicative function gives Q. -/
+/-- ✱61·53 for fixed λ and Q, if Q ⪽ ṗ'λ implies that a predicative function gives Q. -/
 theorem check_star61_53_less [Reducibility S] (hQ : QThm S (imp (Q ⪽ₖ ṗʻlam) (symGiven Q))) :
     QThm S (iff (Q ⪽ₖ ṗʻlam) (Q ∈ₖ pʻ𝐑𝐥ₖ ʻʻₖ lam)) :=
   qiffLess (A := fun Q => Q ⪽ₖ ṗʻlam) (B := fun Q => Q ∈ₖ pʻ𝐑𝐥ₖ ʻʻₖ lam) (qextRSubL _) (qextMem _)
