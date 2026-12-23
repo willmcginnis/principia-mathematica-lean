@@ -12,7 +12,7 @@
 --    means ✱A·B (✱A·B·C is ✱A·B and ✱A·C), "Syll" (✱2·05 or ✱2·06) and "Comp" (✱3·43), except in
 --    the warrant after "tacit:" up to the next ";" or ")" (e.g. "tacit: ✱2·31, pp. 109–110"), which
 --    names the passage where PM leaves the step tacit, not a step of the proof.
--- 2. The ledgers data/star11_ledger.json to data/star54_ledger.json: every PM proposition the proof of a row's theorem uses
+-- 2. The ledgers data/star11_ledger.json to data/star55_ledger.json: every PM proposition the proof of a row's theorem uses
 --    is listed in the row, in cited_used, extra_used, tacit or glue ("Syll" in tacit is ✱2·05 and
 --    ✱2·06; "✱10·27/271/28/281" is ✱10·27, ✱10·271, ✱10·28, ✱10·281). A review found ✱10·281
 --    missing from two rows (✱14·18, ✱14·203): there a helper carried a step under (∃x) by ✱10·281.
@@ -262,7 +262,8 @@ def realizers : List (String × List Name) := [
   ("*40.01", [`PM.QF.symProduct]), ("*40.02", [`PM.QF.symSum]),
   ("*41.01", [`PM.QF.symRProduct]), ("*41.02", [`PM.QF.symRSum]), ("*43.01", [`PM.QF.symPar]),
   ("*50.01", [`PM.QF.symIdent]), ("*50.02", [`PM.QF.symDivers]), ("*51.01", [`PM.QF.symIota]),
-  ("*52.01", [`PM.QF.symOne]), ("*54.01", [`PM.QF.symZero]), ("*54.02", [`PM.QF.symTwo])]
+  ("*52.01", [`PM.QF.symOne]), ("*54.01", [`PM.QF.symZero]), ("*54.02", [`PM.QF.symTwo]),
+   ("*55.01", [`PM.QF.symCouple]), ("*55.02", [`PM.QF.symFnCouple])]
 where
   /-- ✱9·03–✱9·08 are computed by the reading's disjunction. -/
   disj9 : List Name := [`PM.F9.Reading.or, `PM.F9.PF.disj, `PM.F9.PF.or, `PM.F9.PF.orPrinted,
@@ -377,7 +378,7 @@ open LedgerCheck
       unless env.contains n do throwError "LedgerCheck.realizers: no declaration {n}"
   for ch in ["star11", "star12", "star13", "star14", "star20", "star21", "star22", "star23", "star24", "star25",
       "star30", "star31", "star32", "star33", "star34", "star35", "star36", "star37", "star38",
-      "star40", "star41", "star42", "star43", "star50", "star51", "star52", "star53", "star54"] do
+      "star40", "star41", "star42", "star43", "star50", "star51", "star52", "star53", "star54", "star55"] do
     let path := s!"data/{ch}_ledger.json"
     let j ← match Json.parse (← IO.FS.readFile path) with
       | .ok j => pure j
