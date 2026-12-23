@@ -188,10 +188,11 @@ theorem membership_needs_comprehension (P : PredReading) :
 
 /-! ## The order of "belongs to" -/
 
-/-- `CSys.existence` with one change: x ∈ α, for a fixed α, counts as of the order next above the lowest for x, and
-    xRy likewise. Every function, of whatever order, still determines a class, all classes of objects of one type are
-    of one type, and comprehension admits formulas in which "belongs to" occurs. The identity of classes is not
-    assumed. -/
+/-- `CSys.existence` with one change: a class counts, in the order check, as of the order next above the lowest for its
+    members, and a relation likewise. So x ∈ α, for a fixed α, is of that order, and functions of classes are of an
+    order one higher too. Every function, of whatever order, still determines a class, all classes of objects of one
+    type are of one type, and comprehension admits formulas in which "belongs to" occurs. The identity of classes is
+    not assumed. -/
 abbrev CSys.existenceNext {V : CTy Unit → Type} (P : PredReading) : CSys V where
   compr := true
   red := false
