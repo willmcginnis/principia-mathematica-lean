@@ -1,8 +1,8 @@
 # Statement mutation: are statements tied to their proofs and to PM?
 
-A *mutant* is a statement with one change. The full run rejected all 22,915 mutants of 1,980 statements against their
-original proof terms. None was undecided ([Results](#results)). ✱60 and ✱61 came after it and were checked alone: all 477
-mutants of their 91 statements were rejected. From ✱9 on this check makes no comparison with PM's text
+A *mutant* is a statement with one change. The check rejected all 23,392 mutants of 2,071 statements against their original
+proof terms, and none was undecided ([Results](#results)). The full run had 22,915 of them, of 1,980 statements. The other 477
+are of ✱60 and ✱61, which came after it and were checked alone. From ✱9 on this check makes no comparison with PM's text
 ([below](#what-this-says-about-the-tie-to-pms-text)).
 
 There are two commands ([How to run](#how-to-run), [Where it runs](#where-it-runs)):
