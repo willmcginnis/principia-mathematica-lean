@@ -333,6 +333,7 @@ PM.AppendixB.infCls_oF	theorem	e3df8aa2a60de22b	{N : Nat} (j p : Nat) : PM.Witho
 PM.AppendixB.infRel	definition	f6f4322b53818997	{V : PM.AppendixB.Vars} : PM.AppendixB.BF V
 PM.AppendixB.infRel_nF	theorem	58b78782f7a518bf	(S : PM.AppendixB.Choices) {N : Nat} : PM.WithoutRed.FV.Valid (PM.AppendixB.eval PM.AppendixB.infRel)
 PM.AppendixB.infRel_oF	theorem	782cda0a9ce81bce	{N : Nat} : PM.WithoutRed.FV.Valid (PM.AppendixB.eval PM.AppendixB.infRel)
+PM.AppendixB.inf_not_ind	theorem	5b424afcd309cdfc	(S : PM.AppendixB.Choices) {k i : Nat} (h : k < i) : ¬PM.AppendixB.Provable (fun {V} => PM.AppendixB.WithInf fun {V} => PM.AppendixB.wideInd) fun x => PM.AppendixB.p90_112 0 k i
 PM.AppendixB.inf_not_oneOne	theorem	ff49f111147e2741	(S : PM.AppendixB.Choices) {k i : Nat} (h : k < i) : ¬PM.AppendixB.Provable (fun {V} => PM.AppendixB.WithInf fun {V} => PM.AppendixB.wideInd) fun x => PM.AppendixB.oneOne k i
 PM.AppendixB.inside	definition	77e079afea5ea01f	{V : PM.AppendixB.Vars} (v : PM.AppendixB.TEnv V [PM.AppendixB.STy.ind.fn1, PM.AppendixB.STy.ind.fn1, PM.AppendixB.STy.ind.fn1.fn1]) : PM.AppendixB.BF V
 PM.AppendixB.isS	definition	0973a4e9d38d1431	{V : PM.AppendixB.Vars} {a : PM.AppendixB.STy} {Γ : List PM.AppendixB.STy} (q : Nat) (K : PM.AppendixB.TEnv V (a.fn1 :: Γ) → PM.AppendixB.BF V) (w : PM.AppendixB.TEnv V Γ) (z : PM.AppendixB.Tm V a) : PM.AppendixB.BF V
@@ -588,6 +589,9 @@ PM.AppendixB.wideInd_numbers	theorem	136cdeea3f107e94	{N : Nat} (S : PM.Appendix
 PM.AppendixB.wideInd_support	theorem	35dda55ab7deb6cc	{N : Nat} {p : PM.AppendixB.BF (PM.AppendixB.Val (PM.AppendixB.tF N))} : PM.AppendixB.wideInd p → PM.WithoutRed.FV.Valid (PM.AppendixB.eval p)
 PM.AppendixB.wideInd_true	theorem	f4da08e4fb5e2146	{P : PM.WithoutRed.Conds} {J : PM.AppendixB.Inds P} {F : PM.AppendixB.Frame J} (hF : F.Closed 1) (hI : ∀ (d : PM.AppendixB.D J PM.AppendixB.STy.ind), F.Lo PM.AppendixB.STy.ind.fn1 (PM.AppendixB.eqTo d)) (hB : F.Blind) {p : PM.AppendixB.BF (PM.AppendixB.Val F)} : PM.AppendixB.wideInd p → PM.WithoutRed.FV.Valid (PM.AppendixB.eval p)
 PM.AppendixB.withInd	inductive	21baf0357c96c0f6	{V : PM.AppendixB.Vars} : PM.AppendixB.BF V → Prop
+PM.AppendixB.withInd_89_29	theorem	035983ca0e12d86b	(k m : Nat) : PM.AppendixB.Provable (fun {V} => PM.AppendixB.withInd) fun x => PM.AppendixB.p89_29 k m
+PM.AppendixB.withInd_89_33	theorem	bf386fd4dfd3988f	(k m : Nat) : PM.AppendixB.Provable (fun {V} => PM.AppendixB.withInd) fun x => PM.AppendixB.p89_33 k m
+PM.AppendixB.withInd_89_34	theorem	11fe3d91a0239b80	(k i : Nat) : PM.AppendixB.Provable (fun {V} => PM.AppendixB.withInd) fun x => PM.AppendixB.p89_34 k i
 PM.AppendixB.withInd_not_noCorr	theorem	db7ea5def60bb66c	{m n : Nat} (h : m < n) : ¬PM.AppendixB.Provable (fun {V} => PM.AppendixB.withInd) fun x => PM.AppendixB.Ex.neg (PM.AppendixB.corr m n)
 PM.AppendixB.withInd_not_sum	theorem	c6148a41d6dc78ec	{k i : Nat} (h : k < i) : ¬PM.AppendixB.Provable (fun {V} => PM.AppendixB.withInd) fun x => PM.AppendixB.SumOne 0 k i
 PM.AppendixB.withInd_not_sumAll	theorem	f9289c2186df8177	{k i : Nat} (h : k < i) : ¬PM.AppendixB.Provable (fun {V} => PM.AppendixB.withInd) fun x => PM.AppendixB.SumAll 0 k i

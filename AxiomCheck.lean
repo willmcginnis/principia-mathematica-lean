@@ -4120,6 +4120,7 @@ import PM
 #print axioms PM.AppendixB.finB_iff
 #print axioms PM.AppendixB.infCls_nF
 #print axioms PM.AppendixB.inf_not_oneOne
+#print axioms PM.AppendixB.inf_not_ind
 #print axioms PM.AppendixB.at_tab1
 #print axioms PM.AppendixB.at_tab2
 #print axioms PM.AppendixB.beqT_refl
@@ -4274,6 +4275,9 @@ import PM
 #print axioms PM.AppendixB.wideInd_support
 #print axioms PM.AppendixB.reach_low
 #print axioms PM.AppendixB.ind_true
+#print axioms PM.AppendixB.withInd_89_34
+#print axioms PM.AppendixB.withInd_89_33
+#print axioms PM.AppendixB.withInd_89_29
 #print axioms PM.AppendixB.Provable.with
 #print axioms PM.AppendixB.withInd_true
 #print axioms PM.AppendixB.rl_all_su
