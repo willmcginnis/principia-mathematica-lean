@@ -38,6 +38,11 @@ example (third : Bool) := fails_37_351 .first (fun _ => sysAssigned third) fun _
 example := not_12_1_some .first (fun _ => sysMatrices) fun _ => individualsOnly_matrices
 example := not_12_1_some .first (fun _ => sysOnIndividuals) fun _ => individualsOnly_onIndividuals
 example (w : Apparent) := not_12_1_some .second (fun _ => sysWithin w) fun _ => individualsOnly_within w
+-- F!{x̂(xRy)} as a function of y is not granted for every F and R in any of the three
+example := not_12_1_context .first (fun _ => sysMatrices) fun _ => individualsOnly_matrices
+example := not_12_1_context .first (fun _ => sysOnIndividuals) fun _ => individualsOnly_onIndividuals
+example := not_12_1_context .first (fun _ => sysOnFunctions) fun _ => matrixIndividuals_onFunctions.individualsOnly
+example (w : Apparent) := not_12_1_context .second (fun _ => sysWithin w) fun _ => individualsOnly_within w
 -- those that fail on the third where a class or a function stands for an individual
 example (w : Apparent) := not_33_13_to_functions .second (fun _ => sysWithin w) fun _ => individualsOnly_within w
 example (w : Apparent) := fails_38_2_class (fun _ => sysWithin w) fun _ => individualsOnly_within w
@@ -46,6 +51,28 @@ example (w : Apparent) := fails_38_3_functions (fun _ => sysWithin w) fun _ => u
 example := not_37_71_functions (fun _ => sysMatrices) fun _ => matricesOnly_matrices
 example := not_37_71_functions (fun _ => sysOnIndividuals) fun _ => matricesOnly_onIndividuals
 example := not_37_711_functions (fun _ => sysOnIndividuals) fun _ => matricesOnly_onIndividuals
+"""
+CONTEXTS = """import PM.WithoutRed.Given
+open PM PM.WithoutRed QF
+-- the four propositions of ✱37 in a system that grants F!{x̂(xRy)} for every F and R in addition to what the third reading's system grants
+example {V : Ty → Type} {S : Sys V} (hS : Presupposes .presupposed S) (h : ∀ (R : V (Ty.pred2 .ind .ind)) (F : V (Ty.pred1 (Ty.pred1 .ind))),
+    Rep1 S fun y => cls (fun x => .app2 R x y) fun θ => .app1 F θ) (R : V (Ty.pred2 .ind .ind)) (β : V (Ty.pred1 .ind)) (κ : V (Ty.pred1 (Ty.pred1 .ind))) :=
+  have h' := context_conv hS.low κ (fun R => h R κ) R
+  And.intro (And.intro (given_37_71 hS R β κ (h R κ)) (given_37_711 hS R β κ h'))
+    (And.intro (given_37_712 hS R β κ (h R κ)) (given_37_713 hS R β κ h'))
+-- they are the propositions that fail on the third reading: with the refutations they show that its system does not grant so much
+abbrev Referents := ∀ (V : Ty → Type) (R : V (Ty.pred2 .ind .ind)) (κ : V (Ty.pred1 (Ty.pred1 .ind))),
+    Rep1 (sysWithin .presupposed) fun y => cls (fun x => .app2 R x y) fun θ => .app1 κ θ
+abbrev Relata := ∀ (V : Ty → Type) (R : V (Ty.pred2 .ind .ind)) (κ : V (Ty.pred1 (Ty.pred1 .ind))),
+    Rep1 (sysWithin .presupposed) fun x => cls (fun y => .app2 R x y) fun θ => .app1 κ θ
+example : ¬ Referents := fun h => fails_37_71 .second (fun _ => sysWithin .presupposed) (fun _ => individualsOnly_within .presupposed)
+  fun V R β κ _ => given_37_71 (presupposes_within .presupposed) R β κ (h V R κ)
+example : ¬ Relata := fun h => fails_37_711 .second (fun _ => sysWithin .presupposed) (fun _ => individualsOnly_within .presupposed)
+  fun V R β κ _ => given_37_711 (presupposes_within .presupposed) R β κ (h V R κ)
+example : ¬ Referents := fun h => fails_37_712 .second (fun _ => sysWithin .presupposed) (fun _ => individualsOnly_within .presupposed)
+  fun V R β κ _ => given_37_712 (presupposes_within .presupposed) R β κ (h V R κ)
+example : ¬ Relata := fun h => fails_37_713 .second (fun _ => sysWithin .presupposed) (fun _ => individualsOnly_within .presupposed)
+  fun V R β κ _ => given_37_713 (presupposes_within .presupposed) R β κ (h V R κ)
 """
 GIVEN = """import PM.WithoutRed.Given
 open PM PM.WithoutRed QF
@@ -96,8 +123,13 @@ class TestRelationsMap(unittest.TestCase):
         self.assertEqual(code, 0, out)
 
     def test_every_reading(self):
-        """what the page says of the systems of the three readings, and of those where F!(φ!ẑ, x) counts as a function of x"""
+        """what the page says of the systems of the three readings, and of those where F!(φ!ẑ, x) is granted as a function of x"""
         code, out = lean(EVERY_READING)
+        self.assertEqual(code, 0, out)
+
+    def test_contexts(self):
+        """what the page says of ✱37·71·711·712·713 if F!{x̂(xRy)} is granted as a function of y"""
+        code, out = lean(CONTEXTS)
         self.assertEqual(code, 0, out)
 
     def test_given(self):

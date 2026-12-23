@@ -643,7 +643,8 @@ inductive SystemOf where
   | matrices
   | onIndividuals
   | within
-  /-- the second reading, or the third, where F!(φ!ẑ, x), F and φ being assigned, counts as a function of x (PM/WithoutRed/Assigned.lean) -/
+  /-- the systems to compare with those of the second and the third reading, in which F!(φ!ẑ, x), F and φ being assigned, is granted as a
+      function of x (PM/WithoutRed/Assigned.lean) -/
   | assigned (third : Bool)
 def SystemOf.expr (V : Expr) : SystemOf → Expr
   | .matrices => mkApp (mkConst ``sysMatrices) V
@@ -685,7 +686,7 @@ def SystemOf.check (s : SystemOf) (c : Name) (x : Option Cell) (tag : String) : 
   let some (ty, pf) ← s.instance? x.thm | throwError "{c}: {x.thm} is not about {s.expr (mkConst ``Unit)}"
   record (`RedMapThm ++ .mkSimple s!"{tag}_{c.getString!}") ty pf
 /-- The second reading, for predicative letters: what the theorem for matrices says of its system, or a proof by hand for individuals. The same
-    comes out where F!(φ!ẑ, x) counts as a function of x. -/
+    comes out where F!(φ!ẑ, x) is granted as a function of x. -/
 def secondPred (c : Name) (P1 : Option Cell) : MetaM (Option Cell) := withCurrHeartbeats do
   if let some x := P1 then if let some (ty, pf) ← SystemOf.onIndividuals.instance? x.thm then
     record (`RedMapThm ++ .mkSimple s!"second_{c.getString!}") ty pf
@@ -743,7 +744,8 @@ def rowMore (c : Name) : MetaM Json := withTheReader Core.Context (fun c => { c 
   SystemOf.matrices.check c P1 "first"
   SystemOf.within.check c P3 "third"
   SystemOf.within.check c K "thirdK"
-  -- the same where F!(φ!ẑ, x) counts as a function of x: for what fails by (e), and for the proofs without apparent functions
+  -- the same where F!(φ!ẑ, x) is granted as a function of x: for what fails by (e), and for the proofs in which no formula with an apparent
+  -- function is admitted to comprehension
   if isN P3 || (P1.map (·.how)) == some "variables" then SystemOf.check (.assigned true) c P1 "thirdA"
   else if isS P3 && !((P3.map (·.how)).getD "").startsWith "functions" then SystemOf.check (.assigned true) c P3 "thirdA"
   step "P3"

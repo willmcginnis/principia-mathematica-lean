@@ -40,6 +40,8 @@ SIDES = {"functions": " (f)", "individuals": " (x)", "variables": " (e)", "order
 # what fails on the third reading: for individuals, as the page's table has it, and where a class or a function stands for one
 FAIL = ["✱37·351·354", "✱37·71·711·712·713", "✱38·1·101·11·12·13·131·21·24"]
 ELSEWHERE = ["✱33·13", "✱38·2·22·23", "✱38·3"]
+# counted under (e), and refuted by (f) as well (not_37_71_functions, not_37_711_functions)
+BY_MATRICES_TOO = ["✱37·71", "✱37·711"]
 
 def order(row):
     head, tail = row["name"][1:].split("_")
@@ -141,13 +143,16 @@ def sentences(rows):
         raise SystemExit("the page says that ✱38·2 alone is a theorem on the second reading and not on the first")
     if count(rows, "P2", "N") != sides["functions"] + sides["variables"]:
         raise SystemExit("the page says that what fails by (f) or (e) fails on the second reading")
+    if [r["P1"].get("how") for r in rows if number(r) in BY_MATRICES_TOO] != ["variables"] * len(BY_MATRICES_TOO):
+        raise SystemExit("the page says that what fails by (f) as well is counted under (e)")
     nso = {k: [count(rows, k, v) for v in "NSO"] for k in ("P1", "P2", "P3")}
+    matrices = sides["functions"] + len(BY_MATRICES_TOO)
     third = [r for r in rows if r["P3"]["v"] == "S"]
     wide = [r for r in third if r["P3"].get("how", "").startswith("functions")]
     general = [r for r in rows if r["P1"]["v"] == "S" and "individuals" not in r["P1"].get("how", "")]
     kept = [r for r in rows if r["L1"]["v"] == "N" and r["L3"]["v"] == "S"]
     cells = {k: "| {} | {} | {} |".format(*nso[k]) for k in nso}
-    return [f"The table is for the {len(rows)} propositions whose proofs in this library use the axioms",
+    return [f"proves {len(third)} of the {len(rows)} propositions whose proofs in this library use the axioms",
             f"{cells['P1']} | **2. ", f"{cells['P2']} | **3. ", f"{cells['P3']} *No result recorded* means",
             f"[{len(fail)} are not](#the-{len(fail)}-that-fail-on-the-third-reading)",
             f"## The {len(fail)} that fail on the third reading",
@@ -159,6 +164,11 @@ def sentences(rows):
             f"The other {len(third) - len(wide)} use none but those for individuals",
             f"{sides['functions']} of them by (f), {sides['individuals']} by (x) and {sides['variables']} by (e)",
             f"The {sides['functions']} and the {sides['variables']} fail on the second reading as well: the {nso['P2'][0]} of the table at the top",
+            f"In this way {matrices} of the {nso['P1'][0]} fail, and {matrices} of the {nso['P2'][0]}",
+            f"Of the other {nso['P1'][0] - matrices} and {nso['P2'][0] - matrices} we have not asked it",
+            f"in it the {nso['P2'][0]} and the {nso['P2'][1]} are the same",
+            f"In it the {len(fail)} fail as well",
+            f"and the {len(third) - len(wide)} proofs hold; of the {len(wide)} marked (p)",
             f"{len(kept)} propositions that fail with matrices alone are then theorems for every function",
             f"{sum('W' in r for r in rows)} of the {count(rows, 'L3', 'N')} fail also where one of the letters is x = a",
             f"<summary>The {len(rows)} propositions, with their labels in the seven cases</summary>"]
