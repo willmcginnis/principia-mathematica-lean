@@ -847,8 +847,9 @@ def decideDirect (env : Environment) (a b : Expr) (steps : Nat) : BaseIO Verdict
     levelParams := (collectLevelParams (collectLevelParams {} a) b).params.toList
     type := .forallE `h a b .default
     value := .lam `h a (.bvar 0) .default }
-  let check : BaseIO Verdict := do
-    return match env.addDeclCore steps.toUSize 0 decl none with
+  -- inside the task's own function: an action `return …` would be evaluated here, before the task starts
+  let task := Task.spawn fun _ =>
+    match env.addDeclCore steps.toUSize 0 decl none with
     | .ok _ => .accepted
     | .error (.declTypeMismatch ..) => .rejected
     | .error .deterministicTimeout => .undecided s!"stopped after {steps} steps of the kernel"
@@ -856,7 +857,7 @@ def decideDirect (env : Environment) (a b : Expr) (steps : Nat) : BaseIO Verdict
     | .error .deepRecursion => .undecided "recursion too deep"
     | .error (.other msg) => .undecided s!"kernel error: {msg}"
     | .error _ => .undecided "kernel error: the comparison does not type-check"
-  IO.wait (← BaseIO.asTask check)
+  IO.wait task
 
 /-- The verdict on two normal forms, or none when it is not to be relied on: the mutant's normal form
     was not reached, the kernel reports an error, or the audit of the statement's normal forms is not
@@ -943,7 +944,8 @@ def constructorCheck (cs : List (Name × Bool)) (steps : Nat) : MetaM Json := do
 
 /-- The bound of the direct comparison: `PMNfTest.slowLeft` against an equal and an unequal
     proposition. With 1000 steps neither may be decided, whichever the answer; with `steps`, they must be
-    accepted and rejected. The comparison after a stopped one starts from no steps. -/
+    accepted and rejected. A short comparison after these must be decided within the 1000 steps: were the
+    kernel's count not set back for each comparison, it would be stopped at once. -/
 def slowCheck (steps : Nat) : MetaM Json := do
   let env ← getEnv
   let val (c : Name) : MetaM Expr := return (← getConstInfo c).value!
@@ -954,6 +956,8 @@ def slowCheck (steps : Nat) : MetaM Json := do
     let long ← decideDirect env l (← val c) steps
     unless short.why?.isSome && long == want do
       throwError "the bound of the direct comparison: {c} is {short.json} in 1000 steps, {long.json} in {steps}"
+    unless (← decideDirect env (← val c) (← val c) 1000) == .accepted do
+      throwError "the bound of the direct comparison counts the steps of the comparisons before it"
     rows := rows.push (Json.mkObj [("decl", toJson (c.toString (escape := false))), ("bounded", short.json),
       ("why", toJson short.why?), ("verdict", long.json)])
   return toJson rows
