@@ -59,11 +59,14 @@ abbrev red (m n : Nat) : BF V := .all (a := .fn1 .ind) n fun χ => ex (a := .fn1
     first-order class, we cannot assume (α) . fα . ⊃ . f(R∗‘a)" (p. xl). -/
 abbrev infA (m n : Nat) : BF V := .all (a := .fn1 (.fn1 .ind)) 0 fun f => .all (a := .fn1 .ind) n fun β =>
   imp (.all (a := .fn1 .ind) m fun α => .app1 (.var 0 f) (.var m α)) (.app1 (.var 0 f) (.var n β))
-/-- ✱13·101 for functions P, Q of functions of a: `P = Q . ⊃ : Pβ . ⊃ . Qβ`, for P and Q of the order r + 1, with functions of that order in
-    "=", and β of the order n + 1. For r = 0 the equation is that of ✱13·01. For a = `.ind` P and Q are functions of classes. -/
-abbrev p13_101 (a : STy) (r n : Nat) : BF V :=
+/-- ✱13·101 for functions P, Q of functions of a: `P = Q . ⊃ : Pβ . ⊃ . Qβ`, for P and Q of the order r + 1, with functions of the order
+    q + 1 in "=", and β of the order n + 1. -/
+abbrev p13_101q (a : STy) (r q n : Nat) : BF V :=
   .all (a := .fn1 (.fn1 a)) r fun P => .all (a := .fn1 (.fn1 a)) r fun Q => .all (a := .fn1 a) n fun β =>
-    imp (idn (a := .fn1 (.fn1 a)) r (.var r P) (.var r Q)) (imp (.app1 (.var r P) (.var n β)) (.app1 (.var r Q) (.var n β)))
+    imp (idn (a := .fn1 (.fn1 a)) q (.var r P) (.var r Q)) (imp (.app1 (.var r P) (.var n β)) (.app1 (.var r Q) (.var n β)))
+/-- The same with functions of the order of P and Q in "=". For r = 0 the equation is that of ✱13·01. For a = `.ind` P and Q are functions
+    of classes. -/
+abbrev p13_101 (a : STy) (r n : Nat) : BF V := p13_101q a r r n
 
 theorem red_of_landini (hE : ∀ {p}, ExtLandini p → BThm E A p) (n : Nat) : BThm E A (red 0 n) :=
   .gen fun χ => red1_of_landini hE (a := .ind) () (.var n χ)
@@ -131,49 +134,70 @@ theorem red_low (hC : ∀ {p}, Compr 0 p → BThm E A p) {m n : Nat} (h : n ≤ 
     ⟨Nat.succ_le_succ h, trivial⟩ (M := 1) (.all (a := .ind) () Nat.one_pos ((Wr.app1 .v2 .v0).iff (.app1 .v1 .v0)))
     (genT fun x => iffSymm (.conv1 (φ := fun v : TEnv V [.ind, .fn1 .ind] => .app1 v.2.1 v.1) (M := 0) (.app1 .v1 .v0) (.var n χ, ()) x))
 
+/-! ## Two signs for classes of classes -/
+section
+variable {a : STy} {Γ Δ : List STy} {K : TEnv V (.fn1 a :: Γ) → BF V} {L : TEnv V (.fn1 a :: Δ) → BF V}
+/-- α̂(Kα), for a condition K on functions α of a, with given terms w. -/
+abbrev kp (K : TEnv V (.fn1 a :: Γ) → BF V) (w : TEnv V Γ) : Tm V (.fn1 (.fn1 a)) := .abs1 fun o α => K (.var o α, w)
+/-- If `α̂(Kα) = α̂(Lα)`, then Kβ gives Lβ, for β of whatever order: ✱13·101. The two signs are of the order r + 1 at most. -/
+theorem signs_elim (hC : ∀ {p}, Compr 0 p → BThm E A p) {r q n : Nat} (h : BThm E A (p13_101q a r q n)) (hK : Wr (r + 1) K)
+    (hL : Wr (r + 1) L) {v : Env V Γ} {w : Env V Δ} (hv : v.le (r + 1)) (hw : w.le (r + 1))
+    (e : BThm E A (idn q (kp K v.tm) (kp L w.tm))) {β : V (.fn1 a) n} (hβ : BThm E A (K (.var n β, v.tm))) :
+    BThm E A (L (.var n β, w.tm)) :=
+  have h1 : r + 1 < r + q + n + 2 := Nat.succ_lt_succ (Nat.lt_succ_of_le (Nat.le_trans (Nat.le_add_right r q) (Nat.le_add_right _ n)))
+  have h2 : n + 1 < r + q + n + 2 := Nat.succ_lt_succ (Nat.lt_succ_of_le (Nat.le_add_left n _))
+  have h3 : q + 1 < r + q + n + 2 := Nat.succ_lt_succ (Nat.lt_succ_of_le (Nat.le_trans (Nat.le_add_left q r) (Nat.le_add_right _ n)))
+  have a1 := putS hC (k := r) (φ := K) v
+    (ψ := fun u : TEnv V [.fn1 (.fn1 a)] => .all (a := .fn1 (.fn1 a)) r fun Q => .all (a := .fn1 a) n fun β =>
+      imp (idn (a := .fn1 (.fn1 a)) q u.1 (.var r Q)) (imp (.app1 u.1 (.var n β)) (.app1 (.var r Q) (.var n β)))) () hK hv
+    (M := r + q + n + 2) (.all (a := .fn1 (.fn1 a)) r h1 (.all (a := .fn1 a) n h2 ((Wr.all (a := .fn1 (.fn1 (.fn1 a))) q h3
+      ((Wr.app1 .v0 .v3).imp (.app1 .v0 .v2))).imp ((Wr.app1 .v2 .v0).imp (.app1 .v1 .v0))))) h
+  have b1 := putS hC (k := r) (φ := L) w
+    (ψ := fun u : TEnv V [.fn1 (.fn1 a), .fn1 (.fn1 a)] => .all (a := .fn1 a) n fun β =>
+      imp (idn q u.2.1 u.1) (imp (.app1 u.2.1 (.var n β)) (.app1 u.1 (.var n β)))) (kp K v.tm, ()) hL hw
+    (M := r + q + n + 2) (.all (a := .fn1 a) n h2 ((Wr.all (a := .fn1 (.fn1 (.fn1 a))) q h3
+      ((Wr.app1 .v0 .v3).imp (.app1 .v0 .v2))).imp ((Wr.app1 .v2 .v0).imp (.app1 .v1 .v0)))) a1
+  iffL (.conv1 hL w.tm _) (.mp (iffR (.conv1 hK v.tm _) hβ) (.mp e (allE (φ := fun _ => _) b1 β)))
+/-- If Kα and Lα are equivalent for the α of every order, then `α̂(Kα) = α̂(Lα)`: extensionality. -/
+theorem signs_intro (hE : E) (q : Nat) {M M' : Nat} (hK : Wr M K) (hL : Wr M' L) {v : TEnv V Γ} {w : TEnv V Δ}
+    (h : ∀ n (α : V (.fn1 a) n), BThm E A (iff (K (.var n α, v)) (L (.var n α, w)))) : BThm E A (idn q (kp K v) (kp L w)) :=
+  .gen fun H => extE hE (kp K v) (kp L w) (ψ := fun u : TEnv V [.fn1 (.fn1 a), .fn1 (.fn1 (.fn1 a))] => .app1 u.2.1 u.1) (M := 0)
+    (.app1 .v1 .v0) (.var q H, ()) fun n => .gen fun α => iffTrans (.conv1 hK v (.var n α)) (iffTrans (h n α)
+      (iffSymm (.conv1 hL w (.var n α))))
+/-- The equation, with functions of the order q + 1 in "=", has no apparent variables but these and those of K and L. -/
+theorem wr_signs {q M : Nat} (h : q + 1 < M) {L : TEnv V (.fn1 a :: Γ) → BF V} (hK : Wr M K) (hL : Wr M L) :
+    Wr M fun v : TEnv V Γ => idn q (kp K v) (kp L v) :=
+  .all (a := .fn1 (.fn1 (.fn1 a))) q h ((Wr.app1 .v0
+      (.abs1 (φ := fun v : TEnv V (.fn1 a :: .fn1 (.fn1 (.fn1 a)) :: Γ) => K (v.1, v.2.2)) (hK.ren (.cons .z (((Good.self Γ).wk _).wk _))))).imp
+    (.app1 .v0 (.abs1 (φ := fun v : TEnv V (.fn1 a :: .fn1 (.fn1 (.fn1 a)) :: Γ) => L (v.1, v.2.2))
+      (hL.ren (.cons .z (((Good.self Γ).wk _).wk _))))))
+end
+
 /-! ## The equation κ = α̂(α ∈ κ . z ∈ α) -/
 section
 variable {a : STy} {Γ : List STy} {K : TEnv V (.fn1 a :: Γ) → BF V}
-/-- κ = α̂(Kα), for a condition K on functions α of a, with given terms w. -/
-abbrev kp (K : TEnv V (.fn1 a :: Γ) → BF V) (w : TEnv V Γ) : Tm V (.fn1 (.fn1 a)) := .abs1 fun o α => K (.var o α, w)
 /-- α̂(Kα . z ∈ α). -/
 abbrev kpAt (K : TEnv V (.fn1 a :: Γ) → BF V) (w : TEnv V Γ) (z : Tm V a) : Tm V (.fn1 (.fn1 a)) :=
   .abs1 fun o α => and (K (.var o α, w)) (.app1 (.var o α) z)
-/-- κ = α̂(Kα . z ∈ α), with functions of the order r + 1 in "=". -/
-abbrev isS (r : Nat) (K : TEnv V (.fn1 a :: Γ) → BF V) (w : TEnv V Γ) (z : Tm V a) : BF V := idn r (kp K w) (kpAt K w z)
+/-- κ = α̂(Kα . z ∈ α), with functions of the order q + 1 in "=". -/
+abbrev isS (q : Nat) (K : TEnv V (.fn1 a :: Γ) → BF V) (w : TEnv V Γ) (z : Tm V a) : BF V := idn q (kp K w) (kpAt K w z)
 theorem wr_kpAt {M : Nat} (hK : Wr M K) : Wr M fun v : TEnv V (.fn1 a :: a :: Γ) => and (K (v.1, v.2.2)) (.app1 v.1 v.2.1) :=
   (hK.ren (.cons .z (((Good.self Γ).wk _).wk _))).and (.app1 .v0 .v1)
-/-- (d) If the apparent variables of K are of the order r at most, those of the equation are of the order r + 1 at most. -/
-theorem wr_isS {r : Nat} (hK : Wr (r + 1) K) : Wr (r + 2) fun v : TEnv V (a :: Γ) => isS r K v.2 v.1 :=
+/-- (d) If the apparent variables of K are of the order q at most, those of the equation are of the order q + 1 at most. -/
+theorem wr_isS {q : Nat} (hK : Wr (q + 1) K) : Wr (q + 2) fun v : TEnv V (a :: Γ) => isS q K v.2 v.1 :=
   have hK := hK.mono (Nat.le_succ _)
-  .all (a := .fn1 (.fn1 (.fn1 a))) r (Nat.lt_succ_self _) ((Wr.app1 .v0
-      (.abs1 (φ := fun v : TEnv V (.fn1 a :: .fn1 (.fn1 (.fn1 a)) :: a :: Γ) => K (v.1, v.2.2.2))
-        (hK.ren (.cons .z ((((Good.self Γ).wk _).wk _).wk _))))).imp
-    (.app1 .v0 (.abs1 (φ := fun v : TEnv V (.fn1 a :: .fn1 (.fn1 (.fn1 a)) :: a :: Γ) => and (K (v.1, v.2.2.2)) (.app1 v.1 v.2.2.1))
-      ((hK.ren (.cons .z ((((Good.self Γ).wk _).wk _).wk _))).and (.app1 .v0 .v2)))))
-/-- (a) If κ = α̂(Kα . z ∈ α), then z belongs to every β with Kβ, of whatever order: ✱13·101, for the signs κ and α̂(Kα . z ∈ α). -/
-theorem mem_of_S (hC : ∀ {p}, Compr 0 p → BThm E A p) {r n : Nat} (h : BThm E A (p13_101 a r n)) (hK : Wr (r + 1) K) {v : Env V Γ}
-    (hv : v.le (r + 1)) {o : Ord a} {z : V a o} (hz : lev o ≤ r + 1) (hS : BThm E A (isS r K v.tm (.var o z))) {β : V (.fn1 a) n}
+  wr_signs (K := fun v : TEnv V (.fn1 a :: a :: Γ) => K (v.1, v.2.2)) (Nat.lt_succ_self _)
+    (hK.ren (.cons .z (((Good.self Γ).wk _).wk _))) (wr_kpAt hK)
+/-- (a) If κ = α̂(Kα . z ∈ α), then z belongs to every β with Kβ, of whatever order: ✱13·101, for the signs κ and α̂(Kα . z ∈ α). K and its
+    given terms, z among them, are of the order r + 1 at most. -/
+theorem mem_of_S (hC : ∀ {p}, Compr 0 p → BThm E A p) {r q n : Nat} (h : BThm E A (p13_101q a r q n)) (hK : Wr (r + 1) K) {v : Env V Γ}
+    (hv : v.le (r + 1)) {o : Ord a} {z : V a o} (hz : lev o ≤ r + 1) (hS : BThm E A (isS q K v.tm (.var o z))) {β : V (.fn1 a) n}
     (hβ : BThm E A (K (.var n β, v.tm))) : BThm E A (.app1 (.var n β) (.var o z)) :=
-  have h1 : r + 1 < r + n + 2 := Nat.succ_lt_succ (Nat.lt_succ_of_le (Nat.le_add_right r n))
-  have h2 : n + 1 < r + n + 2 := Nat.succ_lt_succ (Nat.lt_succ_of_le (Nat.le_add_left n r))
-  have a1 := putS hC (k := r) (φ := K) v
-    (ψ := fun w : TEnv V [.fn1 (.fn1 a)] => .all (a := .fn1 (.fn1 a)) r fun Q => .all (a := .fn1 a) n fun β =>
-      imp (idn (a := .fn1 (.fn1 a)) r w.1 (.var r Q)) (imp (.app1 w.1 (.var n β)) (.app1 (.var r Q) (.var n β)))) () hK hv
-    (M := r + n + 2) (.all (a := .fn1 (.fn1 a)) r h1 (.all (a := .fn1 a) n h2 ((Wr.all (a := .fn1 (.fn1 (.fn1 a))) r h1
-      ((Wr.app1 .v0 .v3).imp (.app1 .v0 .v2))).imp ((Wr.app1 .v2 .v0).imp (.app1 .v1 .v0))))) h
-  have b1 := putS hC (k := r) (φ := fun v : TEnv V (.fn1 a :: a :: Γ) => and (K (v.1, v.2.2)) (.app1 v.1 v.2.1)) (⟨o, z⟩, v)
-    (ψ := fun w : TEnv V [.fn1 (.fn1 a), .fn1 (.fn1 a)] => .all (a := .fn1 a) n fun β =>
-      imp (idn r w.2.1 w.1) (imp (.app1 w.2.1 (.var n β)) (.app1 w.1 (.var n β)))) (kp K v.tm, ()) (wr_kpAt hK)
-    ⟨hz, hv⟩ (M := r + n + 2) (.all (a := .fn1 a) n h2 ((Wr.all (a := .fn1 (.fn1 (.fn1 a))) r h1
-      ((Wr.app1 .v0 .v3).imp (.app1 .v0 .v2))).imp ((Wr.app1 .v2 .v0).imp (.app1 .v1 .v0)))) a1
-  andR (iffL (.conv1 (wr_kpAt hK) (.var o z, v.tm) _) (.mp (iffR (.conv1 hK v.tm _) hβ) (.mp hS (allE (φ := fun _ => _) b1 β))))
+  andR (signs_elim hC h hK (wr_kpAt hK) (w := ((⟨o, z⟩, v) : Env V (a :: Γ))) hv ⟨hz, hv⟩ hS hβ)
 /-- (b) If z belongs to every α with Kα, of whatever order, then κ = α̂(Kα . z ∈ α), by extensionality. -/
-theorem S_of_mem (hE : E) (r : Nat) {M : Nat} (hK : Wr M K) {w : TEnv V Γ} {z : Tm V a}
-    (h : ∀ n (α : V (.fn1 a) n), BThm E (Add A (K (.var n α, w))) (.app1 (.var n α) z)) : BThm E A (isS r K w z) :=
-  .gen fun H => extE hE (kp K w) (kpAt K w z) (ψ := fun v : TEnv V [.fn1 (.fn1 a), .fn1 (.fn1 (.fn1 a))] => .app1 v.2.1 v.1) (M := 0)
-    (.app1 .v1 .v0) (.var r H, ()) fun n => .gen fun α => iffTrans (.conv1 hK w (.var n α)) (iffTrans (iffI (andI hyp (h n α)) (andL hyp))
-      (iffSymm (.conv1 (wr_kpAt hK) (z, w) (.var n α))))
+theorem S_of_mem (hE : E) (q : Nat) {M : Nat} (hK : Wr M K) {w : TEnv V Γ} {z : Tm V a}
+    (h : ∀ n (α : V (.fn1 a) n), BThm E (Add A (K (.var n α, w))) (.app1 (.var n α) z)) : BThm E A (isS q K w z) :=
+  signs_intro hE q hK (wr_kpAt hK) (w := (z, w)) fun n α => iffI (andI hyp (h n α)) (andL hyp)
 end
 
 /-! ## Induction from ✱13·101 -/
@@ -183,22 +207,25 @@ theorem wr_inKap {M : Nat} (h : 0 < M) : Wr (V := V) M inKap :=
   (Wr.all (a := .ind) () h (.all (a := .ind) () h (((Wr.app1 (.plc (.s (.s .z))) .v1).and (.app2 (.plc (.s (.s (.s .z)))) .v1 .v0)).imp
     (.app1 (.plc (.s (.s .z))) .v0)))).and (.app1 .v0 .v2)
 /-- With ✱13·101 for functions of classes induction holds for the properties of every order: for relations R of the order r + 1, with
-    classes of a higher order for R∗. (With `Compr 1` the order of R is enough, s being 1.) -/
-theorem ind_of_p13_101 (hE : E) {s : Nat} (hC : ∀ {p}, Compr s p → BThm E A p) {r k : Nat}
-    (h : ∀ n, BThm E A (p13_101 .ind r n)) (hr : r ≤ k) (hs : r < k + s) (i : Nat) : BThm E A (p90_112 r k i) :=
+    functions of the order q + 1, r ≤ q, in "=", and with classes of an order above q + 1 for R∗. (With `Compr 1` the order q + 1 is enough,
+    s being 1.) -/
+theorem ind_of_p13_101 (hE : E) {s : Nat} (hC : ∀ {p}, Compr s p → BThm E A p) {r q k : Nat}
+    (h : ∀ n, BThm E A (p13_101q .ind r q n)) (hrq : r ≤ q) (hr : q ≤ k) (hs : q < k + s) (i : Nat) : BThm E A (p90_112 r k i) :=
   .gen fun R => .gen fun x => .gen fun _ => impI (.gen fun χ => impI (
     have hC0 {p : BF V} (h : Compr 0 p) := hC (h.mono (Nat.zero_le s))
-    have hK : Wr (V := V) (r + 1) inKap := wr_inKap (Nat.succ_pos r)
+    have hK {m : Nat} : Wr (V := V) (m + 1) inKap := wr_inKap (Nat.succ_pos m)
     have hv : Env.le (V := V) (r + 1) (Γ := [.fn2 .ind .ind, .ind]) (⟨r, R⟩, ⟨(), x⟩, ()) := ⟨Nat.le_refl _, Nat.zero_le _, trivial⟩
     -- (c) S is hereditary, and x ∈ S
-    have hc {A : BF V → Prop} (h : ∀ n, BThm E A (p13_101 .ind r n)) (hC0 : ∀ {p}, Compr 0 p → BThm E A p) :
-        BThm E A (Closed (.var r R) fun z => isS r inKap (.var r R, .var () x, ()) z) :=
-      .gen fun _ => .gen fun _ => impI (S_of_mem hE r hK fun n α => closedE (ψ := fun z => .app1 (.var n α) z) (andL hyp)
+    have hc {A : BF V → Prop} (h : ∀ n, BThm E A (p13_101q .ind r q n)) (hC0 : ∀ {p}, Compr 0 p → BThm E A p) :
+        BThm E A (Closed (.var r R) fun z => isS q inKap (.var r R, .var () x, ()) z) :=
+      .gen fun _ => .gen fun _ => impI (S_of_mem hE q (hK (m := 0)) fun n α => closedE (ψ := fun z => .app1 (.var n α) z) (andL hyp)
         (mem_of_S (fun h => wk (wk (hC0 h))) (wk (wk (h n))) hK hv (Nat.zero_le _) (andL (wk hyp)) hyp) (andR (wk hyp)))
-    have hx {A : BF V → Prop} : BThm E A (isS r inKap (.var r R, .var () x, ()) (.var () x)) := S_of_mem hE r hK fun _ _ => andR hyp
+    have hx {A : BF V → Prop} : BThm E A (isS q inKap (.var r R, .var () x, ()) (.var () x)) :=
+      S_of_mem hE q (hK (m := 0)) fun _ _ => andR hyp
     -- (e)
-    have hS := here_put (fun h => wk (wk (hC h))) (andR (wk hyp)) (φ := fun v : TEnv V [.ind, .fn2 .ind .ind, .ind] => isS r inKap v.2 v.1)
-      (⟨r, R⟩, ⟨(), x⟩, ()) ((wr_isS hK).mono (Nat.succ_add k s ▸ Nat.succ_le_succ hs)) (Env.le_mono (Nat.succ_le_succ hr) hv)
+    have hS := here_put (fun h => wk (wk (hC h))) (andR (wk hyp)) (φ := fun v : TEnv V [.ind, .fn2 .ind .ind, .ind] => isS q inKap v.2 v.1)
+      (⟨r, R⟩, ⟨(), x⟩, ()) ((wr_isS hK).mono (Nat.succ_add k s ▸ Nat.succ_le_succ hs))
+      (Env.le_mono (Nat.succ_le_succ (Nat.le_trans hrq hr)) hv)
     mem_of_S (fun h => wk (wk (hC0 h))) (wk (wk (h i))) hK hv (Nat.zero_le _)
       (.mp (andI (hc (fun n => wk (wk (h n))) fun h => wk (wk (hC0 h))) hx) hS) (β := χ) hyp))
 
@@ -348,11 +375,34 @@ theorem sysAll_leib {a : STy} {r : Nat} (n : Nat) : BThm True (sysAll (V := V)) 
 /-- ✱90·112 is a theorem of the larger system: for all relations R of the order r + 1, with classes of any higher order k + 1 for R∗, and
     for the properties of every order. -/
 theorem sysAll_ind {r : Nat} (h : r < k) (i : Nat) : Provable sysAll fun _ => p90_112 r k i := fun _ _ =>
-  ind_of_p13_101 (s := 0) trivial (fun h => .ax (.compr h)) sysAll_leib (Nat.le_of_lt h) h i
+  ind_of_p13_101 (s := 0) trivial (fun h => .ax (.compr h)) sysAll_leib (Nat.le_refl r) (Nat.le_of_lt h) h i
 /-- With apparent variables of the function's own order in comprehension, classes of the order of R are enough. -/
 theorem wideAll_ind {r : Nat} (h : r ≤ k) (i : Nat) : Provable wideAll fun _ => p90_112 r k i := fun _ _ =>
-  ind_of_p13_101 (s := 1) trivial (fun h => .ax (.sys (.compr h))) (p13_101_of_leib fun h => .ax (.sys (.leib trivial h))) h
+  ind_of_p13_101 (s := 1) trivial (fun h => .ax (.sys (.compr h))) (p13_101_of_leib fun h => .ax (.sys (.leib trivial h))) (Nat.le_refl r) h
     (Nat.lt_succ_of_le h) i
+/-- The same grant with another count of "=". Landini (1996, p. 605) has for `P = Q`, P and Q of the orders a and b, that every function
+    of the order max(a, b) + 1 that holds of the one holds of the other. `LeibUp a k` is ✱13·101 for this "=", functions of the order k + 1
+    being in it: s and t are of the order k at most. -/
+inductive LeibUp (a : STy) (k : Nat) : BF V → Prop where
+  | mk {Γ Δ : List STy} {M : Nat} {s t : TEnv V Γ → Tm V a} (v : Env V Γ) {ψ : TEnv V (a :: Δ) → BF V} (w : TEnv V Δ) :
+      Wr k s → Wr k t → v.le k → Wr M ψ → LeibUp a k (imp (idn k (s v.tm) (t v.tm)) (imp (ψ (s v.tm, w)) (ψ (t v.tm, w))))
+/-- Russell's comprehension, and that at every type. It grants no more than the larger system does. -/
+inductive sysUp : BF V → Prop where
+  | compr {p : BF V} : Compr 0 p → sysUp p
+  | leib {a : STy} {k : Nat} {p : BF V} : LeibUp a k p → sysUp p
+theorem LeibUp.at {a : STy} {k : Nat} {p : BF V} (h : LeibUp a k p) : LeibAt a k p := by
+  cases h with
+  | mk v w hs ht hv hψ => exact .mk v w (hs.mono (Nat.le_succ _)) (ht.mono (Nat.le_succ _)) (Env.le_mono (Nat.le_succ _) hv) hψ
+theorem sysUp_sysAll {p : BF V} : sysUp p → sysAll p
+  | .compr h => .compr h
+  | .leib h => .leib trivial h.at
+/-- The equation for S is then of an order one higher, and so has the order of R∗ to be: for R of the first order R∗₃ is enough, and any higher
+    order. -/
+theorem sysUp_ind {r : Nat} (h : r + 1 < k) (i : Nat) : Provable sysUp fun _ => p90_112 r k i := fun V _ =>
+  ind_of_p13_101 (s := 0) trivial (fun h => .ax (.compr h)) (q := r + 1) (fun n => .gen fun P => .gen fun Q => .gen fun β =>
+    .ax (.leib (.mk (Γ := [.fn1 (.fn1 .ind), .fn1 (.fn1 .ind)]) (s := fun v => v.1) (t := fun v => v.2.1) (⟨r, P⟩, ⟨r, Q⟩, ())
+      (ψ := fun w : TEnv V [.fn1 (.fn1 .ind), .fn1 .ind] => .app1 w.1 w.2.1) (.var n β, ()) .v0 .v1 ⟨Nat.le_refl _, Nat.le_refl _, trivial⟩
+      (M := 0) (.app1 .v0 .v1)))) (Nat.le_succ r) (Nat.le_of_lt h) h i
 /-- So are ✱89·34 for λ "of any order, however high", ✱89·33 and ✱89·29, for relations R of the first order, with any order from the second
     upwards for Russell's 5 and 3. -/
 theorem sysAll_89_34 (h : 0 < k) (i : Nat) : Provable sysAll fun _ => p89_34 k i := fun V hV => p89_34_of (fun h => .ax (.compr h))
@@ -367,15 +417,19 @@ theorem sysAll_89_17 {j p : Nat} (hp : 0 < p) (hj : p + 2 ≤ j) (g i : Nat) : P
 end
 
 /-! ## Extensionality as one formula -/
-/-- For functions of classes one might ask for a formula in place of the rule: `ExtAt d` compares P and Q, when they are of the first order,
-    at the arguments of the order d + 1 alone. With ✱13·101 that gives more than the rule does: `(α) . fα . ⊃ . fβ` for α of the
-    order d + 1. f and the class of all classes agree there, so they are identical, so they have the same members. For d = 0 this is (A). -/
-theorem infA_of_ext {d n : Nat} (hC : ∀ {p}, Compr 0 p → BThm E A p) (hX : ∀ {p}, ExtAt d p → BThm E A p)
-    (h : BThm E A (p13_101 .ind 0 n)) :
+/-- `φx ≡ₓ ψx . ⊃ . f(φẑ) ≡ f(ψẑ)` (1925, p. xxxix) for functions of classes, P and Q for φ and ψ, F for f, all of the first order, with
+    classes α of the order d + 1 for x. -/
+abbrev ext39 (d : Nat) : BF V := .all (a := .fn1 (.fn1 .ind)) 0 fun P => .all (a := .fn1 (.fn1 .ind)) 0 fun Q =>
+  .all (a := .fn1 (.fn1 (.fn1 .ind))) 0 fun F =>
+    imp (.all (a := .fn1 .ind) d fun α => iff (.app1 (.var 0 P) (.var d α)) (.app1 (.var 0 Q) (.var d α)))
+      (imp (.app1 (.var 0 F) (.var 0 P)) (.app1 (.var 0 F) (.var 0 Q)))
+/-- With ✱13·101 for functions of classes it gives more than the rule of extensionality does: `(α) . fα . ⊃ . fβ`, for α of the order d + 1.
+    f and the class of all classes agree there, so they are identical, so they have the same members. For d = 0 this is `infA 0 n`. The rule
+    of extensionality is not used. -/
+theorem A_of_both (hC : ∀ {p}, Compr 0 p → BThm E A p) {d : Nat} (hX : BThm E A (ext39 d)) {n : Nat} (h : BThm E A (p13_101 .ind 0 n)) :
     BThm E A (infA d n) :=
   have hU {M : Nat} (hM : 0 < M) {Γ : List STy} : Wr (V := V) M fun v : TEnv V (.fn1 .ind :: Γ) => allI fun x => imp (.app1 v.1 x)
-    (.app1 v.1 x) :=
-    .all (a := .ind) () hM ((Wr.app1 .v1 .v0).imp (.app1 .v1 .v0))
+      (.app1 v.1 x) := .all (a := .ind) () hM ((Wr.app1 .v1 .v0).imp (.app1 .v1 .v0))
   have u (α : Tm V (.fn1 .ind)) {A : BF V → Prop} := iffR (.conv1 (E := E) (A := A) (hU (Γ := []) Nat.one_pos) () α)
     (genT fun x => rfl1 (.app1 α x))
   have a := putS hC (k := 0) (φ := fun v : TEnv V [.fn1 .ind] => allI fun x => imp (.app1 v.1 x) (.app1 v.1 x)) ()
@@ -385,15 +439,26 @@ theorem infA_of_ext {d n : Nat} (hC : ∀ {p}, Compr 0 p → BThm E A p) (hX : �
     (.all (a := .fn1 (.fn1 .ind)) 0 (Nat.succ_lt_succ (Nat.succ_pos n)) (.all (a := .fn1 .ind) n (Nat.lt_succ_self _)
       ((Wr.all (a := .fn1 (.fn1 (.fn1 .ind))) 0 (Nat.succ_lt_succ (Nat.succ_pos n)) ((Wr.app1 .v0 .v3).imp (.app1 .v0 .v2))).imp
         ((Wr.app1 .v2 .v0).imp (.app1 .v1 .v0))))) h
+  have b := putS hC (k := 0) (φ := fun v : TEnv V [.fn1 .ind] => allI fun x => imp (.app1 v.1 x) (.app1 v.1 x)) ()
+    (ψ := fun w : TEnv V [.fn1 (.fn1 .ind)] => .all (a := .fn1 (.fn1 .ind)) 0 fun Q => .all (a := .fn1 (.fn1 (.fn1 .ind))) 0 fun F =>
+      imp (.all (a := .fn1 .ind) d fun α => iff (.app1 w.1 (.var d α)) (.app1 (.var 0 Q) (.var d α)))
+        (imp (.app1 (.var 0 F) w.1) (.app1 (.var 0 F) (.var 0 Q)))) () (hU Nat.one_pos) trivial (M := d + 2)
+    (.all (a := .fn1 (.fn1 .ind)) 0 (Nat.succ_lt_succ (Nat.succ_pos d)) (.all (a := .fn1 (.fn1 (.fn1 .ind))) 0
+      (Nat.succ_lt_succ (Nat.succ_pos d)) ((Wr.all (a := .fn1 .ind) d (Nat.lt_succ_self _) ((Wr.app1 .v3 .v0).iff (.app1 .v2 .v0))).imp
+        ((Wr.app1 .v0 .v2).imp (.app1 .v0 .v1))))) hX
   .gen fun f => .gen fun β => impI (.mp (u (.var n β)) (.mp (.gen fun H => .mp
       (.gen fun α => iffOf (u (.var d α)) (allE (φ := fun α => .app1 (.var 0 f) (.var d α)) hyp α))
-      (wk (hX (.one (a := .fn1 .ind) 1 d (Γ := [.fn1 (.fn1 .ind)])
-        (P := fun _ => .abs1 fun o α => allI fun x => imp (.app1 (.var o α) x) (.app1 (.var o α) x))
-        (Q := fun v => v.1) (⟨0, f⟩, ()) (ψ := fun w : TEnv V [.fn1 (.fn1 .ind), .fn1 (.fn1 (.fn1 .ind))] => .app1 w.2.1 w.1) (⟨0, H⟩, ())
-          (Nat.le_refl 1)
-        (Nat.le_of_eq (Nat.add_comm 1 d)) (.abs1 (φ := fun v => allI fun x => imp (.app1 v.1 x) (.app1 v.1 x)) (hU (Nat.succ_pos 1))) .v0
-        ⟨Nat.le_refl 1, trivial⟩ (.app1 .v1 .v0) ⟨Nat.le_refl 1, trivial⟩))))
+      (wk (allE (φ := fun _ => _) (allE (φ := fun _ => _) b f) H)))
     (wk (allE (φ := fun _ => _) (allE (φ := fun _ => _) a f) β))))
+/-- `ExtAt d` is such a formula, with more in place of F, and so is `ExtAt d'` for an order of α that is no lower. -/
+theorem ext39_of_ext {d d' : Nat} (hd : d' ≤ d) (hX : ∀ {p}, ExtAt d' p → BThm E A p) : BThm E A (ext39 d) :=
+  .gen fun P => .gen fun Q => .gen fun F =>
+    hX (.one (a := .fn1 .ind) 1 d (Γ := [.fn1 (.fn1 .ind), .fn1 (.fn1 .ind)]) (P := fun v => v.1) (Q := fun v => v.2.1)
+      (⟨0, P⟩, ⟨0, Q⟩, ()) (ψ := fun w : TEnv V [.fn1 (.fn1 .ind), .fn1 (.fn1 (.fn1 .ind))] => .app1 w.2.1 w.1) (⟨0, F⟩, ())
+      (Nat.le_refl 1) (show 1 + d' ≤ d + 1 from Nat.add_comm 1 d' ▸ Nat.succ_le_succ hd) .v0 .v1 ⟨Nat.le_refl 1, Nat.le_refl 1, trivial⟩
+      (.app1 .v1 .v0) ⟨Nat.le_refl 1, trivial⟩)
+theorem infA_of_ext {d n : Nat} (hC : ∀ {p}, Compr 0 p → BThm E A p) (hX : ∀ {p}, ExtAt d p → BThm E A p)
+    (h : BThm E A (p13_101 .ind 0 n)) : BThm E A (infA d n) := A_of_both hC (ext39_of_ext (Nat.le_refl d) hX) h
 /-- So with the formula `ExtAt 1` the rule of extensionality is not used at all: with it, Russell's comprehension and ✱13·101 at every type,
     induction holds for the properties of every order, for relations R of the first order, with classes of any order from the second
     upwards for R∗. -/
