@@ -10,6 +10,87 @@ when a claim is withdrawn, **minor** for new results (new figures, rows or pages
 changes no figure and no claim; a change to layout alone, with nothing withdrawn, is minor if it adds a page
 and a patch otherwise. The latest version and its date are also in [CITATION.cff](CITATION.cff).
 
+## 11.0.0 — 2026-12-23
+
+Ordinal couples and the class 2ᵣ: ✱55 and ✱56 (Vol I, pp. 383–403), all 126 numbered propositions and the 5 definitions. With
+them Section A of Part II, "Unit classes and couples" (✱50–✱56), is formalized: 348 propositions and 11 definitions. 1,725 of
+the 3,235 numbered assertions of Volume I are proved. No released Lean statement changes. We withdraw claims about the
+generality of helper lemmas and which lemmas the released proofs used, so it is a major release.
+
+- **Claims withdrawn: what the ledgers of ✱38 to ✱54 say of the helper lemmas.** The proofs and the lists of the propositions
+  that they use are as they were.
+  - **How general a lemma is.** Descriptions left out a condition: that a predicative function gives a letter, that an
+    expression is extensional, that a function preserves identity, that a relation belongs to a function, or that the lemma
+    is only for values of the apparent variables. So they said more than the lemmas prove. We compared the description of
+    every helper lemma of these ledgers with its Lean statement and revised 172 of 416, some of them only to use
+    the same words everywhere. That changes 263 rows.
+  - **Which lemma a proof uses.** Five rows of ✱40 (✱40·36, ✱40·5, ✱40·51, ✱40·52 and ✱40·53) named as used an analogue that the
+    proof does not use.
+  - **In which direction.** Ten rows of ✱41 and ✱51 to ✱54 described the inference by ✱10·23 in the wrong direction.
+  - In all, the explanations in 27 rows are changed.
+- **Each condition now has a standard phrase,** listed in data/README.md, "How a helper lemma is described". A test reads the
+  Lean statement of every helper lemma named in the ledgers from ✱38 on, and asks for the phrase of each condition that it
+  finds. It does not judge whether the phrase is said of the right letter, or the rest of a description.
+- **Not proved:** that 0, 1 and 2, as this section defines them, are cardinal numbers, or that 2ᵣ is an ordinal number. PM leaves
+  both for later (pp. 363, 376 and 395).
+- **✱55, ordinal couples** (79 propositions). The couple x ↓ y is a relation. It holds of z and w exactly when z = x and w = y
+  (✱55·13). To conclude that it holds of x and y themselves, ✱55·132 in Lean requires predicative functions that give x and
+  y. Two couples are identical if and only if their first terms are identical and their second terms are (✱55·202).
+- **✱56, the class 2ᵣ** (47 propositions) of the couples x ↓ y with x ≠ y. R is a member of 2ᵣ if and only if the field of R has two
+  members and there are no x and y with both xRy and yRx (✱56·37).
+- **Four corrections change more than the opening dots.** ✱55·281 follows the authors' own correction. The other three are
+  ours: ✱55·35 has Λ̇ for the printed Λ, ✱56·121 has ⊂ for ⪽, and ✱56·261 has Λ̇ for Λ. The second edition has all but ✱56·121 as
+  we do.
+- **55 of the 126 have a premise that PM does not print** (docs/FIDELITY.md, "Conditions that PM does not print"): 46 of ✱55 and nine
+  of ✱56.
+  - In 53 it is that some predicative function gives a letter, or each of two to five letters. PM proves that every class and
+    every relation is given by some predicative function (✱20·151, ✱21·151). Some Lean functions of the required type are given by
+    none.
+  - ✱55·41 and ✱55·42 have a premise on φ instead. For a and b ranging over the values of the apparent variables, a = x and
+    b = y imply φ(a, b) ≡ φ(x, y), and likewise at z and w.
+  - For each letter, and for each premise on φ, a counter-model shows that without it the proposition is not a theorem for all
+    Lean functions.
+- **Two proofs take variables that the formula does not show,** those of ✱56·24 and ✱56·25. ✱56·24 asserts that 2̇, the class of
+  all couples, and its complement have members. ✱56·25 distinguishes 2̇ from the empty and the universal class of relations.
+  For relations between individuals, no system on the variables of a model without individuals proves that 2̇ has a member.
+- **Things of every kind.** The letters stand for individuals or functions, classes, or relations. PM/KindPairs.lean and
+  PM/KindPairClasses.lean have the forms of earlier results that the two chapters need. No rule or primitive is added. The
+  proofs use PM's axiom of reducibility, and none of Lean's axioms. Each proposition has a ledger row.
+- **The text.** docs/FIDELITY.md has notes on the two chapters: fourteen slips of the print, and where the Gutenberg
+  transcription differs from the print. Seven slips occur in six statements. Three concern opening dots, including one in
+  ✱55·281, which also has the wrong sign. An AI model read the page images, and a person's check is still to come.
+- **The full statement mutation now finishes on every statement.** The check changes each statement in one place and asks
+  whether its proof still fits.
+  - During development the check did not finish on seven statements of ✱55. From ✱38 on it had compared by a method without a
+    bound. It now uses the faster method there too, and stops the slower one after a fixed number of steps.
+  - A kernel error in a direct comparison formerly counted as a rejection. It now leaves the comparison undecided.
+  - The full run rejected all 22,915 mutants of 1,980 selected statements against their original proof terms, with none
+    undecided. The 21,466 shared with 10.0.0 retained their verdicts.
+  - The run fails if the statements and mutants of a module are not those listed for it, by their numbers and a digest. The
+    side-by-side comparison of the two methods also fails if a statement has no mutant.
+  - When the proof scripts of ✱1–✱5 are run on the mutants, only an error in the theorem counts as a rejection. A mutant that
+    cannot be classified or written out, and a run that Lean gives up, fail the check.
+- **docs/STATEMENT_MUTATION.md is corrected.** It says which theorems the check takes, generated lifts and helpers among them;
+  what a surviving mutant does and does not show; and that the test on the generated files compares them with the
+  repository's data, not with the printed text.
+- **Corrected: the docstring of ✱14·15** (PM/Star14.lean). It said that line (2) is the lemma `qdescAt`. The proof has the steps of that
+  lemma, written out.
+- **Corrected: docs/FIDELITY.md on ✱53 and ✱54.** The lists of places where our proofs depart from PM's read as complete. They now
+  say that they give the larger departures only.
+- **Two new test files.** One is the test of the ledgers' descriptions above. The other checks Lean docstrings for signs of
+  truncation or placeholders.
+- **Not done.** ✱55 and ✱56 have no export names yet, and docs/REDUCIBILITY_MAP.md does not cover ✱30–✱56. The next chapter is ✱60.
+
+<details><summary>Figures measured again: build, axioms, ledger rows</summary>
+
+With the figure of 10.0.0 in brackets. 117 build jobs (113); 5420 names in AxiomCheck.lean (4968), 5413 of them with no axioms
+(4961), and the same 7 others; 8565 declarations under PM (8093) plus 100 private declarations (84) in AllAxioms.lean, of which
+the same 40 use an axiom; 1751 PM propositions in RedCheck.lean (1625), 1377 of which use reducibility (1251); 405
+declarations, besides the rule itself, that are not PM propositions and use comprehension (306); 1493 ledger rows of ✱11–✱56
+checked (1367) and the same 36 of ✱9's own ledger; 482 check theorems (468).
+
+</details>
+
 ## 10.0.0 — 2026-12-23
 
 Unit classes and cardinal couples: ✱53 and ✱54 (Vol I, pp. 368–382), all 85 numbered propositions, ✱54·43 among them, and the 2

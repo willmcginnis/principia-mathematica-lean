@@ -177,15 +177,16 @@ number" is defined (p. 363, of 1) and "to a later stage" (p. 376, of 0 and 2), a
 | ✱50–✱56 | 11 | 348 | 142 | 7 |
 
 [FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) says what the premises are and for which letters they are proved.
-In four of the 348 statements a misprint of the 1910 edition is corrected: in ✱55·281, as the authors corrected it, ✱55·35,
-✱56·121 and ✱56·261.
+In four of the 348 statements we correct a misprint of the 1910 edition that changes the formula: in ✱55·281, as the authors
+corrected it, ✱55·35, ✱56·121 and ✱56·261. In two more, ✱55·262 and ✱55·28, only the dots at the beginning are misprinted.
 
 ✱54·43 says of two classes with one member each that their union has two members exactly when they have no member in common.
 It assumes the axiom of reducibility, and puts no extra condition on the two classes. PM says that from it 1 + 1 = 2 will
 follow, "when arithmetical addition has been defined" (p. 379). PM proves 1 + 1 = 2 in Volume II, ✱110·643. This library
 has not reached that proposition.
 
-The ordinal couple x ↓ y of ✱55 is the relation that holds of x and y and of no other pair (✱55·13). 2ᵣ (✱56) is the class of the
+The ordinal couple x ↓ y of ✱55 is a relation. It holds of z and w exactly when z = x and w = y (✱55·13). To conclude that it
+holds of x and y themselves, ✱55·132 in Lean requires predicative functions that give x and y. 2ᵣ (✱56) is the class of the
 couples x ↓ y with x ≠ y, and R is a member of it if and only if the field of R has two members and R ∩̇ R̆ = Λ̇ (✱56·37).
 
 ## Not yet done
@@ -219,7 +220,8 @@ Different files count different things. These are the units, and how they relate
     `replay_ledger.json`, `FAITHFUL` or `REPAIRED`). For 37 propositions of ✱33, ✱35 and ✱43 PM prints no proof, hint or
     reference. Thirty-two rows compare the proof with that of an earlier proposition, and ✱43·102's with that of the later
     ✱43·2. The other four record how ✱35·473, ✱35·474, ✱43·1 and ✱43·101 are derived from ✱35·471, ✱35·472, ✱38·1 and
-    ✱38·101 respectively. The count includes these 37, and it includes proofs that take another way: ✱20·59 is not
+    ✱38·101 respectively. For six more, ✱55·121, ✱55·201, ✱55·281, ✱55·283, ✱55·571 and ✱55·581, PM prints nothing and the row
+    identifies the proof followed. The count includes all 43, and it includes proofs that take another way: ✱20·59 is not
     proved by its Dem., nor ✱35·94, ✱35·941 and ✱35·942 by their hints, and in some others a step is made another way. See
     [FIDELITY.md](FIDELITY.md#the-labels).
 - **Primitive-rule restatement.** A numbered assertion of PM that is a primitive rule of the embedding, so

@@ -17,7 +17,7 @@ request. Each test was checked to fail when its mistake is put back.
 | (the list of axiom users must change only deliberately) | `test_axiom_users.py` against `expected_axiom_users.txt` |
 | (the declarations used at a universe level above `Type` must change only deliberately) | `test_kernel_census.py` against `expected_levels.txt` |
 | Thirteen docstrings of PM/Star55.lean were broken: eleven formulas were cut at PM's sign "\|" by a step that split a table at it, and two docstrings were the labels "D122" and "D123" | `test_docstring_formulas.py`: in every Lean file, no code span of a docstring is cut, no stray "\|" stands beside one, and no docstring is a placeholder; each kind of fault, planted, is reported |
-| Descriptions of helper lemmas in the ledgers left out conditions. They were corrected for ✱41 to ✱54, and ✱55's ledger had the old wording again, from a list outside the repository | `test_ledger_helper_descriptions.py`: from ✱38 on, a helper lemma has one description in all ledgers; and where a lemma asks that a predicative function give a letter, that an expression be extensional, or that a relation belong to a function, its description says so, unless it only names a numbered proposition |
+| Descriptions of helper lemmas in the ledgers left out conditions. They were corrected three times from lists made by hand, and ✱55's ledger had old wording again, from a list outside the repository | `test_ledger_helper_descriptions.py`: from ✱38 on, a helper lemma has one description in all ledgers, and that description has the standard phrase ([data/README.md](../data/README.md#how-a-helper-lemma-is-described)) for each condition that the test reads in the lemma's signature, `variable` and `include` lines among it; a hypothesis of another form must be in a list of those that a reader has compared; the faults that the reviews found, planted, are reported |
 | (`scripts/kernel_census/type_as_term.lean` copies the census's module groups, which must stay equal) | `test_type_as_term_modules.py`: its `derivationModules`, `foundationModules` and `metatheoryModules` equal `KernelCensus.lean`'s, read as text |
 | A count of proved propositions included primitive propositions | `test_proved_counts.py`: the docs' counts per chapter equal the ledgers' |
 | data/README.md gave the ✱20 and ✱21 ledgers 51 and 44 rows; they have 53 and 46 | `test_data_readme.py`: the rows (and the rows per category) data/README.md gives for each ledger file equal the file's |
@@ -74,8 +74,11 @@ missing (shown with stand-in tools) unless `--no-mutation` skips it for a commit
 as skipped with the reason (and refused for a commit with the tool), and `--full` in
 `scripts/release_check.sh`; that a mutant which the kernel does not decide, or which the proof
 accepts, fails the run unless it is listed (with records made up, and with Lean's own at a bound of one step); an
-undecided mutant is counted even if it is listed, and never as rejected; and that `--full` fails if a module has another
-number of statements or mutants than `expected.json` lists, or a statement has no mutant. It also runs Lean twice (about 20 s each): on a fixed
+undecided mutant is counted even if it is listed, and never as rejected; that `--full` and `--quick` fail if the statements
+and mutants of a module are not those that `expected.json` lists, by number and by digest, so that one lost and one gained,
+or two exchanged, are noticed, and every mode fails if a statement has no mutant, or anything two records; and that a mutant
+of ✱1–✱5 whose tautology test has no answer or whose source is missing or not whole, and a recompilation on which Lean gives
+no verdict, fail the run and are not counted as rejections (each planted). It also runs Lean twice (about 20 s each): on a fixed
 sample of 19 statements, the
 kernel's comparison of each mutant on normal forms must give the same verdict as its direct comparison
 (the full side-by-side check is `mutate.py --compare-methods`); and the run's record of the two planted
@@ -136,8 +139,8 @@ standing checks (`SKIP_STANDING=0`), ClauseSearch (`SKIP_SLOW=0`) or the tests t
 exit 0 only when every check ran and passed: a missing setting stops it, a step left out or a Python test
 that skipped itself is named in its last line, and a failed or killed step fails it.
 
-`test_regeneration.py` guards the tie of the statements to PM's text, which no proof checks: it runs every
-generator (`vol1_items.py`, `gen_lean.py`, `gen_quant_lift.py`, `gen_axiomcheck.py`, `export_names.py`) in
+`test_regeneration.py` guards the tie of the generated files to the repository's data, which no proof checks
+(whether the data agrees with PM's text is a separate question): it runs every generator (`vol1_items.py`, `gen_lean.py`, `gen_quant_lift.py`, `gen_axiomcheck.py`, `export_names.py`) in
 a scratch copy, and each file they write must be the committed one, byte for byte; every Lean file whose
 head says it is generated must be listed with its generator. It fails on a line added by hand to each
 generated file, and on ✱2·02 changed in `data/vol1.jsonl` without regenerating.

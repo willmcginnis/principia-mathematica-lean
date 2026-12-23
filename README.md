@@ -27,7 +27,8 @@ proved here: PM leaves both for later (pp. 363, 376 and 395).
 - In 142 of the 348 the Lean statement has a premise that PM does not print
   ([Conditions that PM does not print](docs/FIDELITY.md#conditions-that-pm-does-not-print)).
 - Seven proofs take one or two variables that the formula does not show.
-- In four statements, ✱55·281, ✱55·35, ✱56·121 and ✱56·261, a misprint of the 1910 edition is corrected.
+- In four statements, ✱55·281, ✱55·35, ✱56·121 and ✱56·261, we correct a misprint of the 1910 edition that changes the
+  formula. In two more, ✱55·262 and ✱55·28, only the dots at the beginning are misprinted.
 
 What the chapters are about:
 
@@ -36,9 +37,10 @@ What the chapters are about:
   class of all classes of two members. By ✱54·43 two classes of one member each have no member in common if and only if their
   union has two members. PM says that 1 + 1 = 2 will follow from it "when arithmetical addition has been defined" (p. 379).
   That is ✱110·643, in Volume II, and is not proved here.
-- **✱55:** ordinal couples. The couple x ↓ y is the relation that holds of x and y and of no other pair. Two couples are
-  identical if and only if their first terms are identical and their second terms are (✱55·202), so a couple x ↓ y does what is
-  asked of an ordered pair.
+- **✱55:** ordinal couples. The couple x ↓ y is a relation. It holds of z and w exactly when z = x and w = y (✱55·13). To
+  conclude that it holds of x and y themselves, ✱55·132 in Lean requires predicative functions that give x and y. Two couples
+  are identical if and only if their first terms are identical and their second terms are (✱55·202), so a couple x ↓ y does
+  what is asked of an ordered pair.
 - **✱56:** 2ᵣ, the class of the couples x ↓ y with x ≠ y. A relation R is a member of 2ᵣ if and only if its field has two members
   and there are no x and y with both xRy and yRx (✱56·37). The field of R is the class of all things that have R to something or
   to which something has R.
@@ -174,7 +176,7 @@ only at a major milestone ([docs/MAINTAINING.md](docs/MAINTAINING.md)).
 - Every PM theorem, and the ✱1–✱5 completeness theorem, reports
   "does not depend on any axioms" under `#print axioms`.
 - An exhaustive check finds 40 declarations that use Lean's standard axioms
-  (release 10.0.0).
+  (release 11.0.0).
   None is a PM derivation: they are 29 compiler-generated lemmas (14 of them
   for the syntax of ✱9's method), an instance for printing formulas with its
   function, three propositional metatheorems, the check theorem that pins one
