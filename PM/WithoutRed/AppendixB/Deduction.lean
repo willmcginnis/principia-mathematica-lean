@@ -3,9 +3,9 @@ import PM.WithoutRed.AppendixB.Grammar
   Working in the systems of PM/WithoutRed/AppendixB/Grammar.lean: the tautologies of ✱1 to ✱5, proofs from a hypothesis, and signs.
 
   `impI` is the deduction theorem: if q follows from A and p, then `p . ⊃ . q` follows from A. A free variable of p is given before the
-  proof starts, so ✱10·11 is never used for it. With it the rules for `∼`, `∨`, `.`, `≡` and the quantifiers are those of ordinary reasoning.
-  `putS`, `exS`: a sign of order n may be put for a variable of that order, in what holds of every function and as an instance of what
-  holds of some.
+  proof starts, so ✱10·11 is never used for it. With it the rules for `∼`, `∨`, `.`, `≡` and the quantifiers are those of ordinary
+  reasoning. `putS`, `exS`: a sign of order n may be put for a variable of that order, in what holds of every function and as an instance of
+  what holds of some.
 -/
 namespace PM
 namespace AppendixB

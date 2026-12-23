@@ -96,16 +96,18 @@ def hull1 {a : STy} (g : D J a → FV P) : D J (.fn1 a) := ⟨fun x => some' fun
 def hull2 {a b : STy} (g : D J a → D J b → FV P) : D J (.fn2 a b) :=
   ⟨fun x y => some' fun z : D J a × D J b => (((dom J a).eq x z.1).and ((dom J b).eq y z.2)).and (g z.1 z.2),
    fun _ _ _ _ _ (h : EqD _ _ _) (h' : EqD _ _ _) _ hc =>
-    ⟨fun k => some_elim k fun z _ hr hp => some_intro z ⟨⟨((h.mono hc).mono hr).symm.trans hp.1.1, ((h'.mono hc).mono hr).symm.trans hp.1.2⟩, hp.2⟩,
+    ⟨fun k => some_elim k fun z _ hr hp => some_intro z
+      ⟨⟨((h.mono hc).mono hr).symm.trans hp.1.1, ((h'.mono hc).mono hr).symm.trans hp.1.2⟩, hp.2⟩,
      fun k => some_elim k fun z _ hr hp => some_intro z ⟨⟨((h.mono hc).mono hr).trans hp.1.1, ((h'.mono hc).mono hr).trans hp.1.2⟩, hp.2⟩⟩⟩
 theorem hull1_eqv {a : STy} {g : D J a → FV P} (hg : Resp1 g) (x : D J a) : FV.Eqv (fun1 (hull1 g) x) (g x) := fun c =>
   ⟨fun k => some_elim k fun _ r _ hp => (hg (c := r) hp.1 r (P.refl r)).mpr hp.2, fun k => some_intro x ⟨EqD.refl x c, k⟩⟩
-theorem hull2_eqv {a b : STy} {g : D J a → D J b → FV P} (hg : Resp2 g) (x : D J a) (y : D J b) : FV.Eqv (fun2 (hull2 g) x y) (g x y) := fun c =>
+theorem hull2_eqv {a b : STy} {g : D J a → D J b → FV P} (hg : Resp2 g) (x : D J a) (y : D J b) :
+    FV.Eqv (fun2 (hull2 g) x y) (g x y) := fun c =>
   ⟨fun k => some_elim k fun _ r _ hp => (hg (c := r) hp.1.1 hp.1.2 r (P.refl r)).mpr hp.2,
    fun k => some_intro (f := fun z : D J a × D J b => (((dom J a).eq x z.1).and ((dom J b).eq y z.2)).and (g z.1 z.2)) (x, y)
      ⟨⟨EqD.refl x c, EqD.refl y c⟩, k⟩⟩
-theorem hull1_congr {a : STy} {g h : D J a → FV P} {c : P.C} (e : ∀ x, FV.EqAt c (g x) (h x)) : EqD (hull1 g) (hull1 h) c := eqD1.mpr fun _ =>
-  (FV.EqAt.all fun x' => ((FV.EqAt.refl _).and (e x')).neg).neg
+theorem hull1_congr {a : STy} {g h : D J a → FV P} {c : P.C} (e : ∀ x, FV.EqAt c (g x) (h x)) : EqD (hull1 g) (hull1 h) c :=
+  eqD1.mpr fun _ => (FV.EqAt.all fun x' => ((FV.EqAt.refl _).and (e x')).neg).neg
 theorem hull2_congr {a b : STy} {g h : D J a → D J b → FV P} {c : P.C} (e : ∀ x y, FV.EqAt c (g x y) (h x y)) : EqD (hull2 g) (hull2 h) c :=
   eqD2.mpr fun _ _ => (FV.EqAt.all fun z : D J a × D J b => ((FV.EqAt.refl _).and (e z.1 z.2)).neg).neg
 
@@ -153,7 +155,8 @@ def eval : {κ : Kd} → Ex (Val F) κ → Sem J κ
 theorem TEq.refl (c : P.C) : {Γ : List STy} → (v : TEnv (Val F) Γ) → TEq c v v
   | [], _ => trivial
   | _ :: _, v => ⟨EqD.refl _ c, TEq.refl c v.2⟩
-theorem plc_eq {c : P.C} : {Γ : List STy} → {a : STy} → (i : Plc Γ a) → {v w : TEnv (Val F) Γ} → TEq c v w → EqD (eval (i.get v)) (eval (i.get w)) c
+theorem plc_eq {c : P.C} : {Γ : List STy} → {a : STy} → (i : Plc Γ a) → {v w : TEnv (Val F) Γ} → TEq c v w → EqD (eval (i.get v))
+    (eval (i.get w)) c
   | _, _, .z, _, _, h => h.1
   | _, _, .s i, _, _, h => plc_eq i h.2
 theorem resp {M : Nat} {Γ : List STy} {κ : Kd} {φ : TEnv (Val F) Γ → Ex (Val F) κ} (h : Wr M φ) {c : P.C} :
@@ -175,7 +178,8 @@ theorem resp2 {M : Nat} {Γ : List STy} {a b : STy} {φ : TEnv (Val F) (a :: b :
     Resp2 fun (d : D J a) (e : D J b) => eval (φ (.var _ (anyV F d).v, .var _ (anyV F e).v, v)) := fun {x x' y y' c} e e' =>
   resp h ⟨(show EqD (anyV F x).v.1 (anyV F x').v.1 c from (anyV_d (F := F) x).symm ▸ (anyV_d (F := F) x').symm ▸ e),
     (show EqD (anyV F y).v.1 (anyV F y').v.1 c from (anyV_d (F := F) y).symm ▸ (anyV_d (F := F) y').symm ▸ e'), TEq.refl c v⟩
-theorem sign1 {M : Nat} {Γ : List STy} {a : STy} {φ : TEnv (Val F) (a :: Γ) → BF (Val F)} (h : Wr M φ) (v : TEnv (Val F) Γ) (t : Tm (Val F) a) :
+theorem sign1 {M : Nat} {Γ : List STy} {a : STy} {φ : TEnv (Val F) (a :: Γ) → BF (Val F)} (h : Wr M φ) (v : TEnv (Val F) Γ)
+    (t : Tm (Val F) a) :
     FV.Eqv (fun1 (eval (.abs1 fun o x => φ (.var o x, v))) (eval t)) (eval (φ (t, v))) :=
   (hull1_eqv (resp1 h v) (eval t)).trans fun c => resp h (c := c) (v := (.var _ (anyV F (eval t)).v, v)) (w := (t, v))
     ⟨(show EqD (anyV F (eval t)).v.1 (eval t) c from (anyV_d (F := F) (eval t)).symm ▸ EqD.refl _ c), TEq.refl c v⟩ c (P.refl c)
@@ -194,7 +198,8 @@ theorem and_val {p q : BF (Val F)} {c : P.C} : (eval (and p q)).val c ↔ (eval 
 theorem iff_val {p q : BF (Val F)} {c : P.C} : (eval (iff p q)).val c ↔ FV.EqAt c (eval p) (eval q) :=
   and_val.trans (FV.same_iff (x := eval p) (y := eval q))
 /-- What follows from formulas true in the structure is true in it, extensionality being used or not. -/
-theorem sound_of {E : Prop} {A : BF (Val F) → Prop} (hA : ∀ {p}, A p → (eval p).Valid) {p : BF (Val F)} (h : BThm E A p) : (eval p).Valid := by
+theorem sound_of {E : Prop} {A : BF (Val F) → Prop} (hA : ∀ {p}, A p → (eval p).Valid) {p : BF (Val F)} (h : BThm E A p) :
+    (eval p).Valid := by
   induction h with
   | ax h => exact hA h
   | mp _ _ ih1 ih2 => exact FV.valid_mp ih1 ih2
@@ -214,7 +219,8 @@ theorem sound_of {E : Prop} {A : BF (Val F) → Prop} (hA : ∀ {p}, A p → (ev
       (anyV_d (F := F) d) ▸ iff_val.mp (FV.imp_elim (ih (anyV F d).o c) (Conds.refl _ c) hp (anyV F d).v), TEq.refl c v⟩ t ht).mp
   | ext2 _ p P Q hψ v _ ih =>
     exact FV.valid_imp fun c hp => FV.imp_intro fun t ht => (resp hψ (v := (P, v)) (w := (Q, v)) ⟨eqD2.mpr fun d e =>
-      (anyV_d (F := F) d) ▸ (anyV_d (F := F) e) ▸ iff_val.mp (FV.imp_elim (ih (anyV F d).o (anyV F e).o c) (Conds.refl _ c) hp (anyV F d).v (anyV F e).v),
+      (anyV_d (F := F) d) ▸ (anyV_d (F := F) e) ▸ iff_val.mp
+        (FV.imp_elim (ih (anyV F d).o (anyV F e).o c) (Conds.refl _ c) hp (anyV F d).v (anyV F e).v),
       TEq.refl c v⟩ t ht).mp
 
 /-- The value of a term in variables of order N at most is in `Lo`, if its apparent variables are of lower order than N + s. -/
@@ -226,8 +232,8 @@ theorem compr_true {s : Nat} (hF : F.Closed s) {p : BF (Val F)} : Compr s p → 
       (resp hψ (v := (.var k f, w)) (w := (.abs1 fun o x => φ (.var o x, v.tm), w)) ⟨EqD.refl f.1 c, TEq.refl c w⟩ c (P.refl c)).mp (l f)
   | .two (a := a) (b := b) (φ := φ) k v w h hv hψ => FV.valid_imp fun c l =>
       let f : Val F (.fn2 a b) k := ⟨_, fun hk => hF h.abs2 (Nat.add_le_add_right hk s) v (Env.le_mono hk hv)⟩
-      (resp hψ (v := (.var k f, w)) (w := (.abs2 fun o x u y => φ (.var o x, .var u y, v.tm), w)) ⟨EqD.refl f.1 c, TEq.refl c w⟩ c (P.refl c)).mp
-        (l f)
+      (resp hψ (v := (.var k f, w)) (w := (.abs2 fun o x u y => φ (.var o x, .var u y, v.tm), w))
+        ⟨EqD.refl f.1 c, TEq.refl c w⟩ c (P.refl c)).mp (l f)
 theorem leib_true {s : Nat} (hF : F.Closed s) {a : STy} (ha : ∀ d, F.Lo a d → F.Lo (.fn1 a) (eqTo d)) {k : Nat} {p : BF (Val F)} :
     LeibAt a k p → (eval p).Valid
   | .mk (s := x) (t := y) v w hx _ hv hψ => FV.valid_imp fun c l => FV.imp_intro fun t ht =>
@@ -245,7 +251,8 @@ theorem val_some (hF : F.Closed 1) : (a : STy) → (o : Ord a) → Nonempty (Val
         (.all (a := .fn1 a) 0 (Nat.lt_succ_self 1) ((Wr.app1 .v0 .v1).imp (.app1 .v0 .v1))))
       (Nat.succ_le_succ (Nat.le_trans (Nat.succ_le_succ (Nat.zero_le _)) hk)) () trivial⟩
 /-- What is false in a structure in which a system is true is not a theorem of the system. -/
-theorem not_provable (hF : F.Closed 1) {S : {V : Vars} → BF V → Prop} (hS : ∀ {p : BF (Val F)}, S p → (eval p).Valid) {p : (V : Vars) → BF V}
+theorem not_provable (hF : F.Closed 1) {S : {V : Vars} → BF V → Prop} (hS : ∀ {p : BF (Val F)}, S p → (eval p).Valid)
+    {p : (V : Vars) → BF V}
     (h : ¬ (eval (p (Val F))).Valid) : ¬ Provable S p := fun H => h (sound_of hS (H _ (val_some hF)))
 
 /-! ## `ExtAt` -/
@@ -254,10 +261,11 @@ theorem topV {N' : Nat} (h : F.N < N') : {a : STy} → (o : Ord a) → Top N' o 
   | .ind, _, _, d => ⟨⟨d, fun _ => F.ind d⟩, rfl⟩
   | .fn1 _, _, l, d => ⟨⟨d, fun k => (Nat.not_le_of_gt (Nat.lt_of_lt_of_le h l) k).elim⟩, rfl⟩
   | .fn2 _ _, _, l, d => ⟨⟨d, fun k => (Nat.not_le_of_gt (Nat.lt_of_lt_of_le h l) k).elim⟩, rfl⟩
-/-- A formula in variables of order N at most does not tell apart two functions in `Lo` that have the same values for the arguments in
-    `Lo`. -/
+/-- A formula in variables of order N at most does not tell apart two functions in `Lo` that have the same values for the
+    arguments in `Lo`. -/
 structure Frame.Blind (F : Frame J) : Prop where
-  one : ∀ {M : Nat} {Δ : List STy} {a : STy} {ψ : TEnv (Val F) (.fn1 a :: Δ) → BF (Val F)}, Wr M ψ → M ≤ F.N + 1 → ∀ {f g : Tm (Val F) (.fn1 a)},
+  one : ∀ {M : Nat} {Δ : List STy} {a : STy} {ψ : TEnv (Val F) (.fn1 a :: Δ) → BF (Val F)}, Wr M ψ → M ≤ F.N + 1 →
+    ∀ {f g : Tm (Val F) (.fn1 a)},
     F.Lo _ (eval f) → F.Lo _ (eval g) → ∀ w : Env (Val F) Δ, w.le F.N → ∀ {c : P.C},
     (∀ x, F.Lo a x → FV.EqAt c (fun1 (eval f) x) (fun1 (eval g) x)) → FV.EqAt c (eval (ψ (f, w.tm))) (eval (ψ (g, w.tm)))
   two : ∀ {M : Nat} {Δ : List STy} {a b : STy} {ψ : TEnv (Val F) (.fn2 a b :: Δ) → BF (Val F)}, Wr M ψ → M ≤ F.N + 1 →

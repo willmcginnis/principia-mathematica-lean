@@ -1,37 +1,43 @@
 import PM.Complete
 /-!
-  Two small systems with the grammar of types that Gödel, Hazen and Landini find in Appendix B of the second edition (1925), in which
-  a function of functions takes arguments of every order. They differ in one grant, ✱13·101 for functions of functions.
+  Two small systems with the grammar of types that Gödel, Hazen and Landini find in Appendix B of the second edition (1925), in which a
+  function of functions takes arguments of every order. They differ in one grant, ✱13·101 for functions of functions. With it mathematical
+  induction holds for the properties of every order (PM/WithoutRed/AppendixB/Identity.lean), and without it there is no order of classes
+  that is enough (PM/WithoutRed/AppendixB/Refuted.lean), for the propositions about R∗ and the inductive classes stated there.
 
-  The source for that grammar is Bernard Linsky, The Evolution of Principia Mathematica (2011), pp. 158 to 160. He quotes Gödel
-  (1944): "any propositional function can take as an argument any function of appropriate type, whose extension is defined (no matter
-  what order of quantifiers is used in the definition of this extension)" (p. 159). And Hazen (2004): "There is a BMT type i of
-  individuals. For every non-individual type t . . . and every positive integer n, there is a BMT-type t/n of propositional functions
-  (or propositions) of level n and simple type t", with the rule that F[a₁, …, aₙ] is a formula if the simple types fit (pp. 159, 160).
-  We have not read the works of Hazen, Davoren and Landini on this grammar themselves. The systems here are ours, made after those
-  quotations, and stand beside the types of PM/Quant.lean, which are those of the first edition.
+  The source for that grammar is Bernard Linsky, The Evolution of Principia Mathematica (2011), pp. 158 to 160. He quotes Gödel (1944): "any
+  propositional function can take as an argument any function of appropriate type, whose extension is defined (no matter what order of
+  quantifiers is used in the definition of this extension)" (p. 159). And Hazen (2004): "There is a BMT type i of individuals. For every
+  non-individual type t . . . and every positive integer n, there is a BMT-type t/n of propositional functions (or propositions) of level n
+  and simple type t", with the rule that F[a₁, …, aₙ] is a formula if the simple types fit (pp. 159, 160). We have not read the works of
+  Hazen, Davoren and Landini on this grammar themselves. The systems here are ours, made after those quotations, and stand beside the types
+  of PM/Quant.lean, which are those of the first edition.
 
-  Types and orders. `STy` has the simple types: individuals, functions of one argument, and functions of two. A variable has a simple
-  type and an order, and an individual has the order 0. `V (.fn1 a) k` are the variables for functions of the order k + 1 whose
-  arguments are of the simple type a and of any order. An argument is a variable or a sign for a function, `x̂(Bx)` or `x̂ŷ(Bxy)`
-  (`Ex V (.tm a)`). In `.app1 f x` the simple types have to fit and nothing is asked of the orders. That is the whole difference from
-  PM/Quant.lean, where the order of the argument is a part of the type of the function.
+  Types and orders. `STy` has the simple types: individuals, functions of one argument, and functions of two. A variable has a simple type
+  and an order, and an individual has the order 0. `V (.fn1 a) k` are the variables for functions of the order k + 1 whose arguments are of
+  the simple type a and of any order. An argument is a variable or a sign for a function, `x̂(Bx)` or `x̂ŷ(Bxy)` (`Ex V (.tm a)`). In
+  `.app1 f x` the simple types have to fit and nothing is asked of the orders. That is the whole difference from PM/Quant.lean, where the
+  order of the argument is a part of the type of the function.
 
   Theorems. `BThm E A p`: p follows from the formulas A by
   - ✱1·1 to ✱1·6, ✱10·1, ✱10·11 and ✱10·12, for variables of every type and order;
   - `(x̂(Bx))(t) . ≡ . Bt` (`conv1`, `conv2`), which ✱20·3 has for classes;
-  - if E, extensionality (`ext1`, `ext2`): if it follows from p, for the arguments x of every order, that `Px ≡ Qx`, then it follows from
-    p that whatever holds of P holds of Q. For functions of individuals that is the formula of the second edition,
-    `φx ≡ₓ ψx . ⊃ . f(φẑ) ≡ f(ψẑ)` (p. xxxix), since individuals have one order. For functions of functions no one formula can speak
-    of the arguments of every order.
+  - if E, extensionality (`ext1`, `ext2`): if it follows from p, for the arguments x of every order, that `Px ≡ Qx`, then it follows from p
+    that whatever holds of P holds of Q. For functions of individuals that is the formula of the second edition,
+    `φx ≡ₓ ψx . ⊃ . f(φẑ) ≡ f(ψẑ)` (p. xxxix), since individuals have one order. A formula speaks of the arguments of one order, or of a
+    few; so for functions of functions this is a rule, with a premise for each order. In the proofs here one argument gives all the
+    premises, as it does in PM where the type of a letter is left ambiguous. `ind_of_formula` (PM/WithoutRed/AppendixB/Identity.lean) does
+    without the rule.
   What a system has besides is in A:
-  - `Compr`, comprehension by orders. The sign x̂(Bx) is of order n if its given variables are of order n at most and its apparent
-    variables of lower order than n; the variable marked by ^ is neither. What holds of every function of order n holds of it.
-    `Compr 1` allows apparent variables of the order n too.
-  - `LeibAt a`, ✱13·101 for the type a: if every function of order n that holds of s holds of t, whatever holds of s holds of t. Here s and t
-    are of order n at most. For n = 1 the hypothesis is `s = t` by ✱13·01.
+  - `Compr`, comprehension by orders. The sign x̂(Bx) is of order n if its given variables are of order n at most and its apparent variables
+    of lower order than n; the variable marked by ^ is neither. What holds of every function of order n holds of it. `Compr 1` allows
+    apparent variables of the order n too.
+  - `LeibAt a`, ✱13·101 for the type a: if every function of order n that holds of s holds of t, whatever holds of s holds of t. Here s and
+    t are of order n at most. For n = 1 the hypothesis is `s = t` by ✱13·01.
   Both systems have `Compr 0`. `sysInd` has ✱13·101 for individuals, and `sysAll` has it at every type. The axiom of reducibility is in
-  neither.
+  neither. PM proves ✱13·101 from ✱12·1 (1910, p. 177). Without that axiom, "or some axiom equivalent in this connection", it says, identity
+  could not be defined (p. 60), and strict identity would have to be a primitive idea, with ✱13·101 for a primitive proposition (p. 177).
+  The second system has such an axiom: it keeps the definition ✱13·01, and grants ✱13·101.
 
   For comparison there are
   - `ExtLandini`, the principle of extensionality that Linsky reports from Landini (1996) (p. 166): functions of any two orders that have
@@ -158,6 +164,40 @@ theorem Wr.v2 {a b c : STy} : Wr M fun v : TEnv V (c :: b :: a :: Γ) => v.2.2.1
 theorem Wr.v3 {a b c d : STy} : Wr M fun v : TEnv V (d :: c :: b :: a :: Γ) => v.2.2.2.1 := .plc (.s (.s (.s .z)))
 end
 
+/-- A list of places Γ taken from the places Δ. -/
+inductive Good (V : Vars) (Δ : List STy) : {Γ : List STy} → (TEnv V Δ → TEnv V Γ) → Prop where
+  | nil : Good V Δ (Γ := []) fun _ => ()
+  | cons {a : STy} {Γ : List STy} {ρ : TEnv V Δ → TEnv V Γ} (j : Plc Δ a) : Good V Δ ρ → Good V Δ (Γ := a :: Γ) fun v => (j.get v, ρ v)
+theorem Good.wk {Δ Γ : List STy} {ρ : TEnv V Δ → TEnv V Γ} (h : Good V Δ ρ) (b : STy) : Good V (b :: Δ) fun v => ρ v.2 := by
+  induction h with
+  | nil => exact .nil
+  | cons j _ ih => exact .cons (.s j) ih
+theorem Good.lift {Δ Γ : List STy} {ρ : TEnv V Δ → TEnv V Γ} (h : Good V Δ ρ) (b : STy) : Good V (b :: Δ) (Γ := b :: Γ) fun v =>
+    (v.1, ρ v.2) :=
+  .cons .z (h.wk b)
+theorem Good.plc {M : Nat} {Δ Γ : List STy} {ρ : TEnv V Δ → TEnv V Γ} (h : Good V Δ ρ) :
+    ∀ {a : STy} (i : Plc Γ a), Wr M fun v => i.get (ρ v) := by
+  induction h with
+  | nil => exact fun i => nomatch i
+  | cons j _ ih => exact fun
+    | .z => .plc j
+    | .s i => ih i
+/-- An expression stays one when its places are filled from other places. -/
+theorem Wr.ren {M : Nat} {Γ : List STy} {κ : Kd} {φ : TEnv V Γ → Ex V κ} (h : Wr M φ) :
+    ∀ {Δ : List STy} {ρ : TEnv V Δ → TEnv V Γ}, Good V Δ ρ → Wr M fun v => φ (ρ v) := by
+  induction h with
+  | plc i => exact fun g => g.plc i
+  | abs1 _ ih => exact fun g => .abs1 (ih (g.lift _))
+  | abs2 _ ih => exact fun g => .abs2 (ih ((g.lift _).lift _))
+  | app1 _ _ ih1 ih2 => exact fun g => .app1 (ih1 g) (ih2 g)
+  | app2 _ _ _ ih1 ih2 ih3 => exact fun g => .app2 (ih1 g) (ih2 g) (ih3 g)
+  | neg _ ih => exact fun g => .neg (ih g)
+  | or _ _ ih1 ih2 => exact fun g => .or (ih1 g) (ih2 g)
+  | all o h _ ih => exact fun g => .all o h (ih (g.lift _))
+theorem Good.self : (Γ : List STy) → Good V Γ fun v => v
+  | [] => .nil
+  | b :: Γ => (Good.self Γ).lift b
+
 /-! ## What follows from formulas A -/
 /-- What follows from the formulas A by the primitive propositions of ✱1 and ✱10 and the law of signs, and, if E, by extensionality. -/
 inductive BThm (E : Prop) (A : BF V → Prop) : BF V → Prop where
@@ -211,7 +251,7 @@ inductive Sys (s : Nat) (T : STy → Prop) : BF V → Prop where
 abbrev sysInd : BF V → Prop := Sys 0 (· = .ind)
 /-- The second system: Russell's comprehension, and ✱13·101 at every type. -/
 abbrev sysAll : BF V → Prop := Sys 0 fun _ => True
-/-- p is a theorem of the system S: it follows, with extensionality, whatever the variables are, if there are some of each type and order. -/
+/-- p is a theorem of the system S: it follows, with extensionality, whatever the variables are, if every type and order has some. -/
 def Provable (S : {V : Vars} → BF V → Prop) (p : (V : Vars) → BF V) : Prop :=
   ∀ V : Vars, (∀ a o, Nonempty (V a o)) → BThm True (S (V := V)) (p V)
 
@@ -236,7 +276,8 @@ inductive ExtLandini : BF V → Prop where
 inductive ExtAt (d : Nat) : BF V → Prop where
   | one {a : STy} (N : Nat) (o : Ord a) {Γ Δ : List STy} {P Q : TEnv V Γ → Tm V (.fn1 a)} (v : Env V Γ) {ψ : TEnv V (.fn1 a :: Δ) → BF V}
       (w : Env V Δ) : 1 ≤ N → Top (N + d) o → Wr (N + 1) P → Wr (N + 1) Q → v.le N → Wr (N + 1) ψ → w.le N →
-      ExtAt d (imp (.all o fun x => iff (.app1 (P v.tm) (.var o x)) (.app1 (Q v.tm) (.var o x))) (imp (ψ (P v.tm, w.tm)) (ψ (Q v.tm, w.tm))))
+      ExtAt d (imp (.all o fun x => iff (.app1 (P v.tm) (.var o x)) (.app1 (Q v.tm) (.var o x)))
+        (imp (ψ (P v.tm, w.tm)) (ψ (Q v.tm, w.tm))))
   | two {a b : STy} (N : Nat) (o : Ord a) (u : Ord b) {Γ Δ : List STy} {P Q : TEnv V Γ → Tm V (.fn2 a b)} (v : Env V Γ)
       {ψ : TEnv V (.fn2 a b :: Δ) → BF V} (w : Env V Δ) : 1 ≤ N → Top (N + d) o → Top (N + d) u → Wr (N + 1) P → Wr (N + 1) Q → v.le N →
       Wr (N + 1) ψ → w.le N →

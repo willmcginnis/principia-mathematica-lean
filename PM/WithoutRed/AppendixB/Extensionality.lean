@@ -8,11 +8,11 @@ import PM.WithoutRed.AppendixB.Deduction
 
   `red1_of_landini`, `red2_of_landini`: ✱12·1 and ✱12·11, for a function χ given by a variable or a sign, of any order, at arguments of any
   one simple type and order. "Predicative" is of the first order here, since in this grammar the order of a function does not depend on the
-  orders of its arguments. The proof is the one Linsky prints. It uses signs for P and Q, that one function takes arguments of two
-  orders, φ! and χ, and the principle once, in the case "holds of χ". It uses neither comprehension nor `ext1`.
+  orders of its arguments. The proof is the one Linsky prints. It uses signs for P and Q, that one function takes arguments of two orders,
+  φ! and χ, and the principle once, in the case "holds of χ". It uses neither comprehension nor `ext1`.
 
-  `leib_of_landini`: with comprehension the principle also gives ✱13·101 at every type. So the second system, `sysAll`, has nothing that does
-  not follow from Landini's principle and Russell's comprehension. It has less: ✱12·1 is not a theorem of it
+  `leib_of_landini`: with comprehension the principle also gives ✱13·101 at every type. So the second system, `sysAll`, has nothing that
+  does not follow from Landini's principle and Russell's comprehension. It has less: ✱12·1 is not a theorem of it
   (PM/WithoutRed/AppendixB/Support.lean).
 
   `red_of_uncounted`: if λx . G(χ, x) counted as a function of the first order for every G of the first order, whatever the order of the
@@ -56,10 +56,12 @@ theorem red2_of_landini (hE : ∀ {p}, ExtLandini p → BThm E A p) {a b : STy} 
       iff (.app2 v.1 (.var o x) (.var u y)) (.app2 v.1 (.var o x) (.var u y)) :=
     .all o (Nat.lt_succ_of_le (Nat.le_trans (Nat.le_add_right _ _) (Nat.le_succ _)))
       (.all u (Nat.lt_succ_of_le (Nat.le_trans (Nat.le_add_left _ _) (Nat.le_succ _))) ((Wr.app2 .v2 .v1 .v0).iff (.app2 .v2 .v1 .v0)))
-  have q (φ : Tm V (.fn2 a b)) := iffR (.conv1 (E := E) (A := A) hQ () φ) (.gen fun x => .gen fun y => iffRfl (.app2 φ (.var o x) (.var u y)))
+  have q (φ : Tm V (.fn2 a b)) := iffR (.conv1 (E := E) (A := A) hQ () φ)
+    (.gen fun x => .gen fun y => iffRfl (.app2 φ (.var o x) (.var u y)))
   iffL (.conv1 hP () χ) (.mp (q χ) (.mp (.gen fun φ : V (.fn2 a b) 0 => iffOf (q (.var 0 φ))
       (iffR (.conv1 hP () (.var 0 φ)) (exI φ (.gen fun x => .gen fun y => iffRfl (.app2 (.var 0 φ) (.var o x) (.var u y))))))
-    (hE (.one (a := .fn2 a b) 0 _ _ (ψ := fun v : TEnv V [.fn1 (.fn2 a b), .fn2 a b] => .app1 v.1 v.2.1) (χ, ()) (M := 0) (.app1 .v0 .v1)))))
+    (hE (.one (a := .fn2 a b) 0 _ _ (ψ := fun v : TEnv V [.fn1 (.fn2 a b), .fn2 a b] => .app1 v.1 v.2.1) (χ, ()) (M := 0)
+      (.app1 .v0 .v1)))))
 
 /-- A term for an individual is a variable. -/
 theorem ind_var (t : Tm V .ind) : ∃ x, t = .var () x := match t with
@@ -100,7 +102,8 @@ theorem leib_of_landini (hC : ∀ {p}, Compr 0 p → BThm E A p) (hE : ∀ {p}, 
       refine exE (red1_of_landini hE' (a := .ind) () (.abs1 fun o x => ψ (.var o x, w))) fun χ => ?_
       have i := idn_iff hC' (hyp (A := A)) (φ := fun u : TEnv V [.ind, .fn1 .ind] => .app1 u.2.1 u.1) (.app1 .v1 .v0) (⟨0, χ⟩, ())
         ⟨Nat.le_refl 1, trivial⟩
-      have e (z : V .ind ()) := allE (φ := fun z => iff (.app1 (.abs1 fun o x => ψ (.var o x, w)) (.var () z)) (.app1 (.var 0 χ) (.var () z)))
+      have e (z : V .ind ()) := allE (φ := fun z => iff (.app1 (.abs1 fun o x => ψ (.var o x, w)) (.var () z))
+        (.app1 (.var 0 χ) (.var () z)))
         (hyp (E := E) (A := Add A (idn (a := .ind) k (.var () x) (.var () y)))) z
       exact impI (iffL (wk (wk (c _))) (iffR (wk (e y)) (iffL (wk (wk i)) (iffL (wk (e x)) (iffR (wk (wk (c _))) hyp)))))
     | fn1 b =>
@@ -108,7 +111,8 @@ theorem leib_of_landini (hC : ∀ {p}, Compr 0 p → BThm E A p) (hE : ∀ {p}, 
         ⟨lev_low1 b, trivial⟩) (hE' (.one (low1 b) (s v.tm) (t v.tm) w hψ))
     | fn2 b c =>
       exact .mp (.gen fun y => .gen fun z => idn_iff hC' hyp (φ := fun u : TEnv V [.fn2 b c, b, c] => .app2 u.1 u.2.1 u.2.2.1)
-        (.app2 .v0 .v1 .v2) (⟨low1 b, y⟩, ⟨low1 c, z⟩, ()) ⟨lev_low1 b, lev_low1 c, trivial⟩) (hE' (.two (low1 b) (low1 c) (s v.tm) (t v.tm) w hψ))
+        (.app2 .v0 .v1 .v2) (⟨low1 b, y⟩, ⟨low1 c, z⟩, ()) ⟨lev_low1 b, lev_low1 c, trivial⟩)
+          (hE' (.two (low1 b) (low1 c) (s v.tm) (t v.tm) w hψ))
 
 /-- A function χ of any order is λx . G(χ, x) for a G of the first order, `G(φ, x) . ≡ . φx`. So if G(χ, x) always has a predicative
     equivalent as a function of x, ✱12·1 is a theorem of every system that has `Compr 0`. -/
@@ -117,7 +121,8 @@ theorem red_of_uncounted (hC : ∀ {p}, Compr 0 p → BThm E A p) {a : STy} (o :
       iff (.app2 (.var 0 G) (.var n χ) (.var o x)) (.app1 (.var 0 ψ) (.var o x)))) : BThm E A (Pred1 o (.var n χ)) :=
   have hG : Wr (0 + 1 + 0) fun v : TEnv V [.fn1 a, a] => .app1 v.1 v.2.1 := .app1 .v0 .v1
   exE (.mp (.gen h) (hC (.two (a := .fn1 a) (b := a) 0 (φ := fun v => .app1 v.1 v.2.1) () (ψ := fun v : TEnv V [.fn2 (.fn1 a) a, .fn1 a] =>
-      ex (a := .fn1 a) 0 fun ψ => .all o fun x => iff (.app2 v.1 v.2.1 (.var o x)) (.app1 (.var 0 ψ) (.var o x))) (.var n χ, ()) (M := lev o + 2) hG trivial
+      ex (a := .fn1 a) 0 fun ψ => .all o fun x => iff (.app2 v.1 v.2.1 (.var o x)) (.app1 (.var 0 ψ) (.var o x))) (.var n χ, ())
+        (M := lev o + 2) hG trivial
     (.ex (a := .fn1 a) 0 (Nat.succ_lt_succ (Nat.succ_pos _)) (.all o (Nat.lt_of_lt_of_le (Nat.lt_succ_self _) (Nat.le_succ _))
       ((Wr.app2 .v2 .v3 .v0).iff (.app1 .v1 .v0))))))) fun ψ =>
     exI ψ (.gen fun x => iffTrans (iffSymm (.conv2 hG () (.var n χ) (.var o x))) (allE hyp x))

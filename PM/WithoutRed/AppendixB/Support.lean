@@ -6,23 +6,23 @@ import PM.WithoutRed.AppendixB.Structure
   The individuals are the numbers. A function has bounded support if for some m it is unchanged when any two numbers from m upwards are
   interchanged. A class of numbers has it when it is finite or has a finite complement; the class of the even numbers has not.
 
-  In the first structure (`sF N`) a variable of order N at most takes the functions with bounded support, and one of higher order takes every
-  function. What an expression in low variables stands for has bounded support, whatever its apparent variables are, since an
+  In the first structure (`sF N`) a variable of order N at most takes the functions with bounded support, and one of higher order takes
+  every function. What an expression in low variables stands for has bounded support, whatever its apparent variables are, since an
   interchange of numbers leaves the whole structure as it is (`equi`). "Equal to d" has it if d has. So comprehension and ✱13·101 at every
   type are true there, for every N, while the even numbers have not the members of any class of low order. Hence for the second system
-  - it is consistent, and the orders do not run together: it is not a theorem that every class of the order n has the members of some class of
-    the order m, for any m < n (`all_not_red`); for m = 1 that is ✱12·1. Nor is the implication (A) a theorem, for α of any order below that of
-    β (`all_not_infA`). So ✱13·101 at every type is less than ✱12·1 and less than (A);
-  - induction needs classes of the order of R at least: for R of higher order than the classes of R∗ it is not a theorem (`all_not_ind`).
-  All this holds with apparent variables of any orders allowed in comprehension (`Sys s` for every s), and the first two with `ExtAt 1`
-  too, for m = 1 (`wideAll_not_red`, `wideAll_not_infA`).
+  - it is consistent, and the orders do not run together: it is not a theorem that every class of the order n has the members of some class
+    of the order m, for any m < n (`sysAll_not_red`); for m = 1 that is ✱12·1. Nor is the implication (A) a theorem, for α of any order
+    below that of β (`sysAll_not_infA`). So ✱13·101 at every type is less than ✱12·1 and less than (A);
+  - induction needs classes of the order of R at least: for R of higher order than the classes of R∗ it is not a theorem (`sysAll_not_ind`).
+  All this holds with apparent variables of any orders allowed in comprehension (`Sys s` for every s), and the first two with `ExtAt 1` too,
+  for m = 1 (`wideAll_not_red`, `wideAll_not_infA`).
 
   In the second structure (`tF N`) a function of low order has bounded support as far as arguments of low order are concerned, and may do
-  anything at the others (`Rl`). There what `wideInd` has is true, and induction for all orders is true as well, for relations R that are not
-  of higher order than the classes of R∗ (`ind_true`): "reached from x" has bounded support if R has. But "of low order", as a function of
-  classes, is identical by ✱13·01 with the function that holds of every class, and does not hold of the even numbers. So
+  anything at the others (`Rl`). There what `wideInd` has is true, and induction for all orders is true as well, for relations R that are
+  not of higher order than the classes of R∗ (`ind_true`): "reached from x" has bounded support if R has. But "of low order", as a function
+  of classes, is identical by ✱13·01 with the function that holds of every class, and does not hold of the even numbers. So
   - ✱13·101 for functions of classes, (A) and ✱12·1 do not follow in the first system from induction for all orders (`not_p13_101`,
-    `not_infA'`, `not_red'`). None of them is the exact price of induction.
+    `not_infA`, `not_red`). None of them is the exact price of induction.
 -/
 namespace PM
 namespace AppendixB
@@ -57,8 +57,10 @@ theorem sw_comm {p q r s : Nat} (h1 : p ≠ r) (h2 : p ≠ s) (h3 : q ≠ r) (h4
 /-- The interchange, for the values of every type. It respects equality. -/
 def acP (p q : Nat) : (a : STy) → { g : D natI a → D natI a // ∀ {x y : D natI a} {c : unitConds.C}, EqD x y c → EqD (g x) (g y) c }
   | .ind => ⟨sw p q, fun h n => h fun e => n (congrArg (sw p q) e)⟩
-  | .fn1 a => ⟨fun f => ⟨fun x => f.1 ((acP p q a).1 x), fun _ _ c h => f.2 _ _ c ((acP p q a).2 h)⟩, fun h => eqD1.mpr fun _ => eqD1.mp h _⟩
-  | .fn2 a b => ⟨fun f => ⟨fun x y => f.1 ((acP p q a).1 x) ((acP p q b).1 y), fun _ _ _ _ c h k => f.2 _ _ _ _ c ((acP p q a).2 h) ((acP p q b).2 k)⟩,
+  | .fn1 a => ⟨fun f => ⟨fun x => f.1 ((acP p q a).1 x), fun _ _ c h => f.2 _ _ c ((acP p q a).2 h)⟩,
+      fun h => eqD1.mpr fun _ => eqD1.mp h _⟩
+  | .fn2 a b => ⟨fun f => ⟨fun x y => f.1 ((acP p q a).1 x) ((acP p q b).1 y),
+        fun _ _ _ _ c h k => f.2 _ _ _ _ c ((acP p q a).2 h) ((acP p q b).2 k)⟩,
       fun h => eqD2.mpr fun _ _ => eqD2.mp h _ _⟩
 abbrev ac (p q : Nat) {a : STy} (x : D natI a) : D natI a := (acP p q a).1 x
 theorem ac_eq {p q : Nat} {a : STy} {x y : D natI a} {c : unitConds.C} (h : EqD x y c) : EqD (ac p q x) (ac p q y) c := (acP p q a).2 h
@@ -101,7 +103,8 @@ theorem equi (hF : ∀ {a : STy} {d : D natI a}, F.Lo a d → F.Lo a (ac p q d))
       (ih (v := (.var _ (anyV F (ac p q y)).v, .var _ (anyV F (ac p q z)).v, v)) (w := (.var _ (anyV F y).v, .var _ (anyV F z).v, w))
         ⟨any_ac y, any_ac z, e⟩)).trans (hull2_eqv (resp2 h w) y z).symm.at
   | app1 _ _ ih1 ih2 => exact fun e => ((EqD.refl _ _).app1 (ac_inv p q _ ())).symm.trans ((ih1 e).app1 (ih2 e))
-  | app2 _ _ _ ih1 ih2 ih3 => exact fun e => ((EqD.refl _ _).app2 (ac_inv p q _ ()) (ac_inv p q _ ())).symm.trans ((ih1 e).app2 (ih2 e) (ih3 e))
+  | app2 _ _ _ ih1 ih2 ih3 =>
+    exact fun e => ((EqD.refl _ _).app2 (ac_inv p q _ ()) (ac_inv p q _ ())).symm.trans ((ih1 e).app2 (ih2 e) (ih3 e))
   | neg _ ih => exact fun e => (ih e).neg
   | or _ _ ih1 ih2 => exact fun e => (ih1 e).or (ih2 e)
   | all o _ _ ih =>
@@ -113,7 +116,8 @@ end
 /-! ## Bounded support -/
 def Su (a : STy) (d : D natI a) : Prop := ∃ m : Nat, ∀ p q, m ≤ p → m ≤ q → EqD (ac p q d) d ()
 theorem su_ind (d : D natI .ind) : Su .ind d := ⟨Nat.succ d, fun _ _ hp hq n => n (sw_ne (Nat.ne_of_lt hp) (Nat.ne_of_lt hq))⟩
-theorem ne_above {p m r : Nat} (h : p + m ≤ r) (hm : 0 < m) : r ≠ p := fun e => Nat.lt_irrefl r (Nat.lt_of_lt_of_le (e ▸ Nat.lt_add_of_pos_right hm) h)
+theorem ne_above {p m r : Nat} (h : p + m ≤ r) (hm : 0 < m) : r ≠ p := fun e => Nat.lt_irrefl r
+    (Nat.lt_of_lt_of_le (e ▸ Nat.lt_add_of_pos_right hm) h)
 theorem su_ac {a : STy} {d : D natI a} (p q : Nat) : Su a d → Su a (ac p q d) := fun ⟨m, h⟩ =>
   ⟨p + (q + (m + 1)), fun r s hr hs => by
     have h1 {r : Nat} (hr : p + (q + (m + 1)) ≤ r) : r ≠ p ∧ r ≠ q ∧ m ≤ r :=
@@ -163,11 +167,13 @@ theorem not_su_evens : ¬ Su (.fn1 .ind) evens := fun ⟨m, h⟩ =>
   (eqD1.mp (h p q hp hq) p () trivial).mpr (fun n => n ep) fun k => nomatch eq.symm.trans ((congrArg even (sw_1 p q)).symm.trans k)
 /-- "Has bounded support", as a function of classes, is among the functions with bounded support. -/
 def suF : D natI (.fn1 (.fn1 .ind)) := ⟨fun α => FV.pv (Su (.fn1 .ind) α), fun _ _ _ (h : EqD _ _ _) _ _ =>
-  have k {α β : D natI (.fn1 .ind)} (h : EqD α β ()) : Su _ α → Su _ β := fun ⟨m, k⟩ => ⟨m, fun p q hp hq => ((ac_eq h.symm).trans (k p q hp hq)).trans h⟩
+  have k {α β : D natI (.fn1 .ind)} (h : EqD α β ()) : Su _ α → Su _ β := fun ⟨m, k⟩ =>
+    ⟨m, fun p q hp hq => ((ac_eq h.symm).trans (k p q hp hq)).trans h⟩
   ⟨fun l n => l fun l => n (k h l), fun l n => l fun l => n (k h.symm l)⟩⟩
 theorem su_suF : Su _ suF := ⟨0, fun p q _ _ => eqD1.mpr fun α _ _ => ⟨fun l n => l fun l => n (by
     have ⟨m, k⟩ := su_ac p q l
-    exact ⟨m, fun r s hr hs => ((ac_eq (ac_inv p q α ()).symm).trans (k r s hr hs)).trans (ac_inv p q α ())⟩), fun l n => l fun l => n (su_ac p q l)⟩⟩
+    exact ⟨m, fun r s hr hs => ((ac_eq (ac_inv p q α ()).symm).trans (k r s hr hs)).trans (ac_inv p q α ())⟩), fun l n => l fun l => n
+      (su_ac p q l)⟩⟩
 /-- Any value, for a variable of an order above N. -/
 abbrev hiV {F : Frame natI} {a : STy} {n : Nat} (h : F.N ≤ n) (d : D natI (.fn1 a)) : Val F (.fn1 a) n :=
   ⟨d, fun k => (Nat.not_succ_le_self _ (Nat.le_trans k h)).elim⟩
@@ -175,28 +181,30 @@ theorem infA_false {m n : Nat} (hm : m + 1 ≤ N) (hn : N ≤ n) : ¬ (eval (F :
   FV.imp_elim (H () ⟨suF, fun _ => su_suF⟩ (hiV hn evens)) (unitConds.refl ()) (fun α n => n (α.2 hm)) not_su_evens
 section
 variable {m n : Nat}
-/-- `(α) . fα . ⊃ . fβ` is not a theorem of the second system for β of higher order than α, whatever apparent variables are allowed in comprehension;
-    for α of the first order it is the implication (A). -/
-theorem all_not_infA (s : Nat) (h : m < n) : ¬ Provable (Sys s fun _ => True) fun _ => infA m n :=
+/-- `(α) . fα . ⊃ . fβ` is not a theorem of the second system for β of higher order than α, whatever apparent variables are allowed in
+    comprehension; for α of the first order it is the implication (A). -/
+theorem sysAll_not_infA (s : Nat) (h : m < n) : ¬ Provable (Sys s fun _ => True) fun _ => infA m n :=
   not_provable (F := sF (m + 1)) (sF_closed 1) sys_support (infA_false (Nat.le_refl _) h)
-/-- So it is not a theorem of it that every class of the order n + 1 has the members of some class of the order m + 1, m < n. For m = 0 that is
-    ✱12·1 for functions of individuals. -/
-theorem all_not_red (s : Nat) (h : m < n) : ¬ Provable (Sys s fun _ => True) fun _ => red m n := fun H =>
-  all_not_infA s h fun V hV => infA_of_red trivial (H V hV)
+/-- So it is not a theorem of it that every class of the order n + 1 has the members of some class of the order m + 1, m < n. For m = 0 that
+    is ✱12·1 for functions of individuals. -/
+theorem sysAll_not_red (s : Nat) (h : m < n) : ¬ Provable (Sys s fun _ => True) fun _ => red m n := fun H =>
+  sysAll_not_infA s h fun V hV => infA_of_red trivial (H V hV)
 /-- The same for `wideAll`, for α of the first order. -/
 theorem wideAll_not_infA (h : 0 < n) : ¬ Provable wideAll fun _ => infA 0 n :=
   not_provable (F := sF 1) (sF_closed 1) (wideAll_true (sF_closed 1) su_eqTo (Nat.le_refl 1)) (infA_false (Nat.le_refl 1) h)
-theorem wideAll_not_red (h : 0 < n) : ¬ Provable wideAll fun _ => red 0 n := fun H => wideAll_not_infA h fun V hV => infA_of_red trivial (H V hV)
+theorem wideAll_not_red (h : 0 < n) : ¬ Provable wideAll fun _ => red 0 n := fun H =>
+  wideAll_not_infA h fun V hV => infA_of_red trivial (H V hV)
 end
 
 /-- "If u is even, v is." -/
 def evR : D natI (.fn2 .ind .ind) := ⟨fun u v => FV.pv (even u = true → even v = true), fun _ _ _ _ _ h k _ _ =>
-  ⟨fun l n => h fun e => k fun e' => l fun l => n fun i => e' ▸ l (e.symm ▸ i), fun l n => h fun e => k fun e' => l fun l => n fun i => e'.symm ▸ l (e ▸ i)⟩⟩
-/-- ✱90·112 is not a theorem of the second system for relations R of higher order than the classes of R∗, if φ is of higher order too, whatever apparent
-    variables are allowed in comprehension. In the structure let R be "if u is even, v is". A class with bounded support that contains
-    0 and is closed under R contains all even numbers, so by an interchange an odd one, and so every number. The class of the even numbers is
-    closed under R and does not contain 1. -/
-theorem all_not_ind (s : Nat) {r k i : Nat} (hr : k < r) (hi : k < i) : ¬ Provable (Sys s fun _ => True) fun _ => p90_112 r k i :=
+  ⟨fun l n => h fun e => k fun e' => l fun l => n fun i => e' ▸ l (e.symm ▸ i), fun l n => h fun e => k fun e' => l fun l => n fun i =>
+    e'.symm ▸ l (e ▸ i)⟩⟩
+/-- ✱90·112 is not a theorem of the second system for relations R of higher order than the classes of R∗, if φ is of higher order too,
+    whatever apparent variables are allowed in comprehension. In the structure let R be "if u is even, v is". A class with bounded support
+    that contains 0 and is closed under R contains all even numbers, so by an interchange an odd one, and so every number. The class of the
+    even numbers is closed under R and does not contain 1. -/
+theorem sysAll_not_ind (s : Nat) {r k i : Nat} (hr : k < r) (hi : k < i) : ¬ Provable (Sys s fun _ => True) fun _ => p90_112 r k i :=
   not_provable (F := sF (k + 1)) (sF_closed 1) sys_support fun H => by
     let R : Val (sF (k + 1)) (.fn2 .ind .ind) r := ⟨evR, fun h => (Nat.not_succ_le_self _ (Nat.le_trans h hr)).elim⟩
     let x (j : Nat) : Val (sF (k + 1)) .ind () := ⟨(j : Nat), fun _ => su_ind _⟩
@@ -209,11 +217,12 @@ theorem all_not_ind (s : Nat) {r k i : Nat} (hr : k < r) (hi : k < i) : ¬ Prova
       have hq' : (fun1 μ.1 (sw p q p)).val () := (eqD1.mp (hm p q hp hq) p () trivial).mpr (c 0 p (fun _ => ep) h0)
       exact c q 1 (fun e => nomatch eq.symm.trans e) (sw_1 p q ▸ hq')
     have h2 : (eval (anc k (.var r R) (.var () (x 0)) (.var () (x 1)))).Valid := fun c => and_val.mpr
-      ⟨some_intro (f := fun u : Val (sF (k + 1)) .ind () => eval (.or (.app2 (.var r R) (.var () (x 0)) (.var () u)) (.app2 (.var r R) (.var () u) (.var () (x 0)))))
+      ⟨some_intro (f := fun u : Val (sF (k + 1)) .ind () => eval
+        (.or (.app2 (.var r R) (.var () (x 0)) (.var () u)) (.app2 (.var r R) (.var () u) (.var () (x 0)))))
         (x 0) (or_left fun n => n fun e => e), h1 c⟩
     exact FV.imp_elim (FV.imp_elim (H () R (x 0) (x 1)) (unitConds.refl ()) (h2 ()) (hiV hi evens)) (unitConds.refl ())
-      (and_val.mpr ⟨fun u v => FV.imp_intro fun _ _ h => fun n => (and_val.mp h).1 fun a => (and_val.mp h).2 fun b => n (b a), fun n => n rfl⟩)
-      fun e => nomatch e
+      (and_val.mpr ⟨fun u v => FV.imp_intro fun _ _ h => fun n => (and_val.mp h).1 fun a => (and_val.mp h).2 fun b => n (b a),
+        fun n => n rfl⟩) fun e => nomatch e
 
 /-! ## A structure in which induction holds and ✱13·101 does not -/
 theorem ac_same (p : Nat) : {a : STy} → (x : D natI a) → (c : unitConds.C) → EqD (ac p p x) x c
@@ -222,8 +231,8 @@ theorem ac_same (p : Nat) : {a : STy} → (x : D natI a) → (c : unitConds.C) �
     | .isFalse h => sw_ne h h)
   | .fn1 _, f, c => eqD1.mpr fun x => (EqD.refl f c).app1 (ac_same p x c)
   | .fn2 _ _, f, c => eqD2.mpr fun x y => (EqD.refl f c).app2 (ac_same p x c) (ac_same p y c)
-/-- f and g have the same values for arguments that are alike, also when two numbers from some m upwards are interchanged in the argument of f.
-    A value is taken by the variables of low order if it is alike to itself. -/
+/-- f and g have the same values for arguments that are alike, also when two numbers from some m upwards are interchanged in the argument of
+    f. A value is taken by the variables of low order if it is alike to itself. -/
 def Rl : (a : STy) → D natI a → D natI a → Prop
   | .ind, x, y => EqD x y ()
   | .fn1 a, f, g => ∃ m : Nat, ∀ p q, m ≤ p → m ≤ q → ∀ x y, Rl a x y → FV.EqAt (P := unitConds) () (fun1 f (ac p q x)) (fun1 g y)
@@ -241,8 +250,10 @@ theorem laws : (a : STy) → Laws a
   | .ind => ⟨EqD.symm, EqD.trans, fun _ _ => ac_eq⟩
   | .fn1 a =>
     have A := laws a
-    ⟨fun {f _} ⟨m, h⟩ => ⟨m, fun p q hp hq _ y r => (h p q hp hq _ _ (A.act p q (A.symm r))).symm.trans ((EqD.refl f ()).app1 (ac_inv p q y ()))⟩,
-     fun {_ g _} ⟨m, h⟩ ⟨m', k⟩ => ⟨m, fun p q hp hq x y r => ((h p q hp hq x y r).trans ((EqD.refl g ()).app1 (ac_same m' y ()).symm)).trans
+    ⟨fun {f _} ⟨m, h⟩ => ⟨m, fun p q hp hq _ y r => (h p q hp hq _ _ (A.act p q (A.symm r))).symm.trans
+      ((EqD.refl f ()).app1 (ac_inv p q y ()))⟩,
+     fun {_ g _} ⟨m, h⟩ ⟨m', k⟩ => ⟨m, fun p q hp hq x y r =>
+       ((h p q hp hq x y r).trans ((EqD.refl g ()).app1 (ac_same m' y ()).symm)).trans
         (k m' m' (Nat.le_refl _) (Nat.le_refl _) y y (A.trans (A.symm r) r))⟩,
      fun p q {f _} ⟨m, h⟩ => ⟨p + (q + (m + 1)), fun r s hr hs x _ k =>
         have ⟨r1, r2, r3⟩ := above3 hr
@@ -261,11 +272,13 @@ theorem laws : (a : STy) → Laws a
         have ⟨s1, s2, s3⟩ := above3 hs
         ((EqD.refl f ()).app2 (ac_comm r1 r2 s1 s2 x ()).symm (ac_comm r1 r2 s1 s2 z ()).symm).trans
           (h r s r3 s3 _ _ _ _ (A.act p q k) (B.act p q l))⟩⟩
-theorem Rl.app1 {a : STy} {f g : D natI (.fn1 a)} {x y : D natI a} : Rl _ f g → Rl a x y → FV.EqAt (P := unitConds) () (fun1 f x) (fun1 g y) :=
+theorem Rl.app1 {a : STy} {f g : D natI (.fn1 a)} {x y : D natI a} : Rl _ f g → Rl a x y →
+    FV.EqAt (P := unitConds) () (fun1 f x) (fun1 g y) :=
   fun ⟨m, h⟩ r => ((EqD.refl f ()).app1 (ac_same m x ()).symm).trans (h m m (Nat.le_refl _) (Nat.le_refl _) x y r)
 theorem Rl.app2 {a b : STy} {f g : D natI (.fn2 a b)} {x y : D natI a} {z w : D natI b} : Rl _ f g → Rl a x y → Rl b z w →
     FV.EqAt (P := unitConds) () (fun2 f x z) (fun2 g y w) :=
-  fun ⟨m, h⟩ r s => ((EqD.refl f ()).app2 (ac_same m x ()).symm (ac_same m z ()).symm).trans (h m m (Nat.le_refl _) (Nat.le_refl _) x y z w r s)
+  fun ⟨m, h⟩ r s => ((EqD.refl f ()).app2 (ac_same m x ()).symm (ac_same m z ()).symm).trans
+    (h m m (Nat.le_refl _) (Nat.le_refl _) x y z w r s)
 /-- What is alike stays so when two high numbers are interchanged in the one. -/
 theorem rl_move : {a : STy} → {x y : D natI a} → Rl a x y → ∃ m : Nat, ∀ p q, m ≤ p → m ≤ q → Rl a (ac p q x) y
   | .ind, x, _, h => have ⟨m, k⟩ := su_ind x; ⟨m, fun p q hp hq => (k p q hp hq).trans h⟩
@@ -316,7 +329,8 @@ theorem rl_fund {M : Nat} (hM : M ≤ N + 1) {Γ : List STy} {κ : Kd} {φ : TEn
     exact fun {v w} e =>
       have ⟨m, k⟩ := acT_move e
       ⟨m, fun p q hp hq x y r => ((hull1_eqv (resp1 h v) (ac p q x)).at.trans
-        ((equi hF h (v := (.var _ (anyV (tF N) (ac p q x)).v, v)) (w := (.var _ (anyV (tF N) x).v, acT p q v)) ⟨any_ac x, acT_ac p q v⟩).trans
+        ((equi hF h (v := (.var _ (anyV (tF N) (ac p q x)).v, v)) (w := (.var _ (anyV (tF N) x).v, acT p q v))
+          ⟨any_ac x, acT_ac p q v⟩).trans
           (ih (v := (.var _ (anyV (tF N) x).v, acT p q v)) (w := (.var _ (anyV (tF N) y).v, w)) ⟨any_rl r, k p q hp hq⟩))).trans
         (hull1_eqv (resp1 h w) y).symm.at⟩
   | abs2 h ih =>
@@ -325,7 +339,8 @@ theorem rl_fund {M : Nat} (hM : M ≤ N + 1) {Γ : List STy} {κ : Kd} {φ : TEn
       ⟨m, fun p q hp hq x y z u r s => ((hull2_eqv (resp2 h v) (ac p q x) (ac p q z)).at.trans
         ((equi hF h (v := (.var _ (anyV (tF N) (ac p q x)).v, .var _ (anyV (tF N) (ac p q z)).v, v))
             (w := (.var _ (anyV (tF N) x).v, .var _ (anyV (tF N) z).v, acT p q v)) ⟨any_ac x, any_ac z, acT_ac p q v⟩).trans
-          (ih (v := (.var _ (anyV (tF N) x).v, .var _ (anyV (tF N) z).v, acT p q v)) (w := (.var _ (anyV (tF N) y).v, .var _ (anyV (tF N) u).v, w))
+          (ih (v := (.var _ (anyV (tF N) x).v, .var _ (anyV (tF N) z).v, acT p q v))
+            (w := (.var _ (anyV (tF N) y).v, .var _ (anyV (tF N) u).v, w))
             ⟨any_rl r, any_rl s, k p q hp hq⟩))).trans (hull2_eqv (resp2 h w) y u).symm.at⟩
   | app1 _ _ ih1 ih2 => exact fun e => Rl.app1 (ih1 e) (ih2 e)
   | app2 _ _ _ ih1 ih2 ih3 => exact fun e => Rl.app2 (ih1 e) (ih2 e) (ih3 e)
@@ -358,24 +373,31 @@ theorem reach_low {r i : Nat} (R : Val (tF N) (.fn2 .ind .ind) r) (hR : (tF N).L
   have ⟨m, hm⟩ := su_of_rl2 hR
   have ⟨m', hm'⟩ := su_ind x.1
   rl_of_su ⟨m + m', fun p q hp hq => equi (F := tF N) (fun {a _} h => (laws a).act p q h) (v := (.var r R, .var () x, ()))
-    (w := (.var r R, .var () x, ())) (Wr.abs1 (φ := fun v : TEnv (Val (tF N)) [.ind, .fn2 .ind .ind, .ind] => AllHere i v.2.1 v.2.2.1 v.1) wr_reach)
+    (w := (.var r R, .var () x, ()))
+      (Wr.abs1 (φ := fun v : TEnv (Val (tF N)) [.ind, .fn2 .ind .ind, .ind] => AllHere i v.2.1 v.2.2.1 v.1) wr_reach)
     ⟨hm p q (Nat.le_trans (Nat.le_add_right _ _) hp) (Nat.le_trans (Nat.le_add_right _ _) hq),
      hm' p q (Nat.le_trans (Nat.le_add_left _ _) hp) (Nat.le_trans (Nat.le_add_left _ _) hq), trivial⟩⟩
 /-- So in the structure induction holds for all orders, if R is not of higher order than the classes of R∗. -/
 theorem ind_true {r k : Nat} (hr : r ≤ k) (i : Nat) : (eval (F := tF N) (p90_112 r k i)).Valid := fun _ R x y => FV.imp_intro fun t _ h =>
-  let μ : Val (tF N) (.fn1 .ind) k := ⟨eval (reachS i (.var r R) (.var () x)), fun hk => reach_low R (R.2 (Nat.le_trans (Nat.succ_le_succ hr) hk)) x⟩
+  let μ : Val (tF N) (.fn1 .ind) k :=
+    ⟨eval (reachS i (.var r R) (.var () x)), fun hk => reach_low R (R.2 (Nat.le_trans (Nat.succ_le_succ hr) hk)) x⟩
   have h1 : (eval (imp (Here (.var r R) (fun z => .app1 (reachS i (.var r R) (.var () x)) z) (.var () x) (.var () y))
       (AllHere i (.var r R) (.var () x) (.var () y)))).val t := sound_of (E := True) (A := fun _ => False) False.elim allHere_of_reachS t
-  have h2 := (resp (M := 1) (φ := fun v : TEnv (Val (tF N)) [.fn1 .ind, .fn2 .ind .ind, .ind, .ind] => Here v.2.1 (fun z => .app1 v.1 z) v.2.2.1 v.2.2.2.1)
+  have h2 := (resp (M := 1) (φ := fun v : TEnv (Val (tF N)) [.fn1 .ind, .fn2 .ind .ind, .ind, .ind] => Here v.2.1 (fun z => .app1 v.1 z)
+    v.2.2.1 v.2.2.2.1)
       (wr_here Nat.one_pos .z (.s .z) (.s (.s .z)) (.s (.s (.s .z)))) (v := (.var k μ, .var r R, .var () x, .var () y, ()))
       (w := (reachS i (.var r R) (.var () x), .var r R, .var () x, .var () y, ())) ⟨EqD.refl μ.1 t, TEq.refl t _⟩ t (unitConds.refl t)).mp
       ((and_val.mp h).2 μ)
   FV.imp_elim h1 (unitConds.refl t) h2
 
-/-- What `wideInd` has, and ✱90·112 for the properties of every order, for all relations R that are not of higher order than the classes of R∗. -/
+/-- What `wideInd` has, and ✱90·112 for the properties of every order, for all relations R that are not of higher order than the
+    classes of R∗. -/
 inductive withInd {V : Vars} : BF V → Prop where
   | sys {p : BF V} : wideInd p → withInd p
   | ind {r k : Nat} (h : r ≤ k) (i : Nat) : withInd (p90_112 r k i)
+/-- What is a theorem of `wideInd` is one of this system. So what is not a theorem of this system is not one of `wideInd` either, nor of
+    `sysInd`. -/
+theorem Provable.with {p : (V : Vars) → BF V} (h : Provable wideInd p) : Provable withInd p := fun V hV => (h V hV).sub .sys
 theorem withInd_true {p : BF (Val (tF N))} : withInd p → (eval p).Valid
   | .sys h => wideInd_support h
   | .ind h i => ind_true h i
@@ -386,20 +408,24 @@ theorem rl_all : Rl _ allF allF := (laws _).trans rl_all_su ((laws _).symm rl_al
 theorem rl_su : Rl _ suF suF := (laws _).trans ((laws _).symm rl_all_su) rl_all_su
 section
 variable {m n : Nat}
-/-- ✱13·101 for functions of classes, `P = Q . ⊃ : Pβ . ⊃ . Qβ`, does not follow from what `wideInd` has together with induction for all orders, if β is
-    of higher order than P and Q. For r = 0 the equation is that of ✱13·01. (For β of no higher order than they it is a theorem of both
-    systems.) -/
-theorem not_p13_101 {r : Nat} (h : r < n) : ¬ Provable withInd fun _ => p13_101 r n :=
+/-- ✱13·101 for functions of classes, `P = Q . ⊃ : Pβ . ⊃ . Qβ`, does not follow from what `wideInd` has together with induction for all
+    orders, if β is of higher order than P and Q. For r = 0 the equation is that of ✱13·01. (For β of no higher order than they it is a
+    theorem of both systems, `p13_101_low`.) -/
+theorem not_p13_101 {r : Nat} (h : r < n) : ¬ Provable withInd fun _ => p13_101 .ind r n :=
   not_provable (F := tF (r + 1)) tF_closed withInd_true fun H =>
-    FV.imp_elim (FV.imp_elim (H () ⟨allF, fun _ => rl_all⟩ ⟨suF, fun _ => rl_su⟩ (hiV h evens)) (unitConds.refl ()) fun F => FV.imp_intro fun t ht =>
-      (Rl.app1 (F.2 (Nat.le_refl _)) rl_all_su t ht).mp) (unitConds.refl ()) (fun n => n trivial) not_su_evens
+    FV.imp_elim (FV.imp_elim (H () ⟨allF, fun _ => rl_all⟩ ⟨suF, fun _ => rl_su⟩ (hiV h evens)) (unitConds.refl ())
+      fun F => FV.imp_intro fun t ht => (Rl.app1 (F.2 (Nat.le_refl _)) rl_all_su t ht).mp) (unitConds.refl ())
+        (fun n => n trivial) not_su_evens
 /-- Nor does `(α) . fα . ⊃ . fβ` for β of higher order than α, which for α of the first order is the implication (A). -/
-theorem not_infA' (h : m < n) : ¬ Provable withInd fun _ => infA m n :=
+theorem not_infA (h : m < n) : ¬ Provable withInd fun _ => infA m n :=
   not_provable (F := tF (m + 1)) tF_closed withInd_true fun H =>
     FV.imp_elim (H () ⟨suF, fun _ => rl_su⟩ (hiV h evens)) (unitConds.refl ()) (fun α n => n (su_of_rl (α.2 (Nat.le_refl _)))) not_su_evens
-/-- Nor, for m < n, that every class of the order n + 1 has the members of some class of the order m + 1; for m = 0 that is ✱12·1 for functions of
-    individuals. -/
-theorem not_red' (h : m < n) : ¬ Provable withInd fun _ => red m n := fun H => not_infA' h fun V hV => infA_of_red trivial (H V hV)
+/-- Nor, for m < n, that every class of the order n + 1 has the members of some class of the order m + 1; for m = 0 that is ✱12·1 for
+    functions of individuals. -/
+theorem not_red (h : m < n) : ¬ Provable withInd fun _ => red m n := fun H => not_infA h fun V hV => infA_of_red trivial (H V hV)
+/-- Nor does Landini's principle. -/
+theorem not_extLandini : ¬ ∀ V : Vars, (∀ a o, Nonempty (V a o)) → ∀ {p : BF V}, ExtLandini p → BThm True withInd p := fun H =>
+  not_red Nat.one_pos fun V hV => red_of_landini (H V hV) 1
 end
 end AppendixB
 end PM
