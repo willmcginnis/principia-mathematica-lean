@@ -8,39 +8,44 @@ import PM.Star50
   only member of α" (p. 357).
 
   Kinds of argument. x is a thing of any kind (`Arg`, PM/Star38.lean): a term, a class of things of any kind, or a
-  relation of things of any two kinds. ι'x is then a class of things of that kind. ✱52·4 has ι'Λ, and the summary of
-  Section A (p. 348) announces couples of any type.
+  relation of things of any two kinds. ι'x is then a class of things of that kind. ✱52·4 has ι'Λ, where x is a class.
 
   ι'x and ŷ(y = x). ι'x is a description, (ια)(αιx), and by ✱51·11 it is the class ŷ(y = x), here `QF.symUnit x`. That
-  a predicative function gives this class is ✱12·1 (`qkfunUnit`): PM's own example of a function of x that is not
-  predicative is "x = a" (p. 54). A proposition about ι'x asserts that some φ! gives x (`qiotaGiven`), and for such an
-  x it is the same proposition about ŷ(y = x) (`qiotaUnder`). Most proofs are made for the class, and the class is then
-  put for ι'x.
+  a predicative function gives this class is ✱12·1 (`qkfunUnit`). PM's own example of a function of x that is not of
+  the form φ!x, "φ!x implies φ!a with all possible values of φ" (p. 54), is x = a by ✱13·01. A proposition about ι'x
+  asserts that some φ! gives x (`qiotaGiven`), and for such an x it is the same proposition about ŷ(y = x)
+  (`qiotaUnder`). Most proofs are made for the class, and the class is then put for ι'x.
 
-  Conditions that PM does not print. Twenty-six of the 51 have one. - In 22 it is that some φ! gives a real letter
-  (`symGiven`): x in ✱51·1, ·11, ·12, ·13, ·14, ·16, ·161, ·21, ·211, ·236,
-    ·24, ·3, ·35, ·36, ·41 and ·511, x and y in ✱51·231 and ·232, x and α in ✱51·222 and ·401, α in ✱51·22 and ·37.
-        For a
-    term and for a class of terms it is a theorem (`Arg.given_ind`, `Arg.given_cls`).
-  - In ✱51·234, ·235, ·238 and ·239 it is that identical z have equivalent φz (`Kind.Ext`), which is ✱13·12 where z is
-  a
-    term (`Kind.ext_ind`).
-  For x a term, therefore, all 26 hold as printed. Without its premise none of the 26 is a theorem for every Lean
-  function (the counter-models at the end, one for each letter). In 15 of the 22 a premise is for one of the two
-  implications only, which the docstring names. The other 25 ask nothing of their letters, mostly because each member
-  of the equivalence asserts what is wanted of x.
+  Conditions that PM does not print. Twenty-six of the 51 have one.
+  - In 22 it is that some φ! gives a real letter (`symGiven`), of a class α that (∃φ) . α = ẑ(φ!z): x in ✱51·1, ·11,
+    ·12, ·13, ·14, ·16, ·161, ·21, ·211, ·236, ·24, ·3, ·35, ·36, ·41 and ·511, x and y in ✱51·231 and ·232, x and α
+    in ✱51·222 and ·401, α in ✱51·22 and ·37. PM proves this of every class, and the like of every relation (✱20·151,
+    ✱21·151), and its letters α and R stand for nothing else. A Lean letter may be any Lean function, and of some it
+    is not a theorem (`taggedCls`, PM/Star50.lean).
+  - In ✱51·234, ·235, ·238 and ·239 it is that identical z have equivalent φz (`Kind.Ext`). PM proves this of every φ
+    (✱13·12, and ✱20·18 for z a class). A Lean function φ of a class need not have the property.
+  - The first is a theorem for a term, a class of terms and a relation between terms (`Arg.given_ind`,
+    `Arg.given_cls`, `Arg.given_rel`), for a class of classes of terms that `ClsExpr` builds and for a class of
+    relations between terms that `RelExpr` builds (`Arg.given_clsExpr`, `Arg.given_relExpr`). The second is a theorem
+    where z is a term (`Kind.ext_ind`), and for a function φ of a class of terms that `ClsExpr` builds (`Kind.ext_cls`
+    with `clsExpr_ext`). So for x a term all 26 hold as printed. PM/Star50.lean says what holds at higher types.
+  - Without its condition none of the 26 is a theorem for every Lean function (the counter-models at the end, one for
+    each letter). In 15 of the 22 it is for one of the two implications only, which the docstring names. The other 25
+    propositions ask nothing of their letters, mostly because each member of the equivalence asserts what is wanted of
+    x.
 
   Scope, as in PM/Star41.lean: a description has the smallest printed proposition around it as its scope, once for
-  each time it is printed, and of several the one written first has the larger scope. So ι'x has the scope x ∼∈ α −
-  ι'x in ✱51·21, and ✱51·41 has four descriptions. In ῐ'ι'x and ι'ῐ'α the inner one has the scope of ✱30·02
-  (`QF.symFnVia`). A chain is the product of its links, grouped from the left.
+  each time it is printed, and of several the one written first has the larger scope. So ✱51·41 has four descriptions,
+  and in ✱51·21 ι'x has the scope x ∼∈ α − ι'x, as (ιx)(φx) has the scope a ≠ (ιx)(φx) on p. 182. With the scope
+  x ∈ α − ι'x, inside the negation, ✱51·21 needs no condition (`check_star51_21_scope`). In ῐ'ι'x and ι'ῐ'α the inner
+  description has the scope of ✱30·02 (`QF.symFnVia`). A chain is the product of its links, grouped from the left.
 
   The print. The statements and Dem.s were read from the page images of a scan of the 1910 print and compared with the
-  Gutenberg #78050 transcription, and the print is followed. The transcription has ⊃ for ⊂ in the statements of ✱51·2
-  and ✱51·25 and in the Dem.s of ✱51·2, ✱51·22 and ✱51·24, ✱22·33·5 for ✱22·33·35 in the Dem. of ✱51·21, ✱3·191 for
-  ✱13·191 in that of ✱51·231, and no sign ! after E in the first line of that of ✱51·55. No slip was found in the
-  print. The second edition changes no statement (1925, pp. 341–346), and the authors' published lists have no entry
-  for these pages.
+  Gutenberg #78050 transcription, and the print is followed. The transcription has E as a subscript in ✱51·12, no
+  braces in ✱51·59, ⊃ for ⊂ in the statements of ✱51·2 and ✱51·25 and in the Dem.s of ✱51·2, ✱51·22 and ✱51·24,
+  ✱22·33·5 for ✱22·33·35 in the Dem. of ✱51·21, ✱3·191 for ✱13·191 in that of ✱51·231, and no sign ! after E in the
+  first line of that of ✱51·55. No slip was found in the print. The second edition changes no statement (1925, pp.
+  341–346), and the authors' published lists have no entry for these pages.
 
   What each proof has in common with PM's Dem. or hint, and where it departs, is in its docstring, and
   `data/star51_ledger.json` has a row for each. Names: `q51_1` is ✱51·1, and so on. PM's φ is `ψ`, φ being kept for
@@ -100,7 +105,7 @@ theorem qiotaIff [Reducibility S] {A : QF V} {G : Sym V (.cls k) → QF V} (hG :
 theorem qiota2Given [Reducibility S] (x y : Sym V k) (G : Sym V (.cls k) → Sym V (.cls k) → QF V) :
     QThm S (imp (symDesc (ιₖ ʻₖ x) fun α => symDesc (ιₖ ʻₖ y) (G α)) (QF.and (symGiven x) (symGiven y))) :=
   qcomp (qiotaGiven x _) (qdescOut _ fun θ => qiotaGiven y (G (Arg.app (.cls k) θ)))
-/-- and under H, if H implies that, it is the same proposition about ŷ(y = x) and ŷ(z = y). -/
+/-- and under H, if H implies that, it is the same proposition about ŷ(y = x) and ẑ(z = y). -/
 theorem qiota2Under [Reducibility S] (hx : QThm S (imp H (symGiven x))) (hy : QThm S (imp H (symGiven y)))
     {G : Sym V (.cls k) → Sym V (.cls k) → QF V} (h1 : ∀ β, Kind.Ext S (Arg.el (.cls k)) fun α => G α β)
     (h2 : ∀ α, Kind.Ext S (Arg.el (.cls k)) (G α)) :
@@ -127,7 +132,7 @@ theorem qextUnionEq [Reducibility S] (δ : Sym V (.cls k)) :
 theorem qextEqTurn [Reducibility S] {F : Sym V k → Sym V l} {X : Sym V l}
     (h : Kind.Ext S (Arg.el k) fun Z => F Z =ₖ X) : Kind.Ext S (Arg.el k) fun Z => X =ₖ F Z := fun Z Z' =>
   qimpIffTransL (qsym13_16 _ _) (qimpIffTransR (h Z Z') (qsym13_16 _ _))
-/-- ι'x ∪ ι'y = ι'z ∪ ι'w is ŷ(y = x) ∪ ŷ(z = y) = …, under H as in `qiota2Under`. -/
+/-- ι'x ∪ ι'y = ι'z ∪ ι'w is ŷ(y = x) ∪ ẑ(z = y) = …, under H as in `qiota2Under`. -/
 theorem qiota4Under [Reducibility S] (hx : QThm S (imp H (symGiven x))) (hy : QThm S (imp H (symGiven y)))
     (hz : QThm S (imp H (symGiven z))) (hw : QThm S (imp H (symGiven w))) :
     QThm S (imp H (iff (symDesc (ιₖ ʻₖ x) fun α => symDesc (ιₖ ʻₖ y) fun β => symDesc (ιₖ ʻₖ z) fun γ =>
@@ -139,30 +144,27 @@ theorem qiota4Under [Reducibility S] (hx : QThm S (imp H (symGiven x))) (hy : QT
       (fun β => qextEqTurn (F := fun γ => γ ∪ₖ β) ((qextUnionEq _).1 β)) (fun α => qextEqTurn ((qextUnionEq _).2 α)))
 end Descriptions
 
-/-- α ∩ β = Λ, α ∪ β = γ, α − β = γ and α = γ − β as expressions of β. -/
+/-- α ∩ β = δ is extensional in β, -/
 theorem qextInterEq [Reducibility S] (α δ : Sym V (.cls k)) : Kind.Ext S (Arg.el (.cls k)) fun β => α ∩ₖ β =ₖ δ :=
   fun β β' => qsyl (qsymEqH (qgivenInter _ _) (qgivenInter _ _) fun φ => qimpIffTransL (qsym22_33 α β _)
     (qimpIffTransR (Kind.qimpAndIffCongr (qput (QL.t4_2 _)) (qextMemCls (Arg.app k φ) β β'))
       (qiffSymm (qsym22_33 α β' _)))) ((Arg.isKind (.cls k)).congrL _ _ δ)
-/-- α ∩ β = δ as an expression of α. -/
+/-- and in α. -/
 theorem qextInterEqL [Reducibility S] (β δ : Sym V (.cls k)) : Kind.Ext S (Arg.el (.cls k)) fun α => α ∩ₖ β =ₖ δ :=
   fun α α' => qsyl (qsymEqH (qgivenInter _ _) (qgivenInter _ _) fun φ => qimpIffTransL (qsym22_33 α β _)
     (qimpIffTransR (Kind.qimpAndIffCongr (qextMemCls (Arg.app k φ) α α') (qput (QL.t4_2 _)))
       (qiffSymm (qsym22_33 α' β _)))) ((Arg.isKind (.cls k)).congrL _ _ δ)
-/-- α − β = δ, of β -/
+/-- α − β = δ is extensional in β. -/
 theorem qextDiffEq [Reducibility S] (α δ : Sym V (.cls k)) : Kind.Ext S (Arg.el (.cls k)) fun β => α −ₖ β =ₖ δ :=
   fun β β' => qsyl (qsymEqH (qgivenInter _ _) (qgivenInter _ _) fun φ => qimpIffTransL (qsym22_32 α β _)
     (qimpIffTransR (Kind.qimpAndIffCongr (qput (QL.t4_2 _)) (qnegUnder (qextMemCls (Arg.app k φ) β β')))
       (qiffSymm (qsym22_32 α β' _)))) ((Arg.isKind (.cls k)).congrL _ _ δ)
-/-- α ⊂ −β, of β -/
-theorem qextSubCompl [Reducibility S] (α : Sym V (.cls k)) : Kind.Ext S (Arg.el (.cls k)) fun β => α ⊂ₖ −ₖβ :=
-  fun β β' => qimpIffTransL (qsym22_811 α β) (qimpIffTransR (qextSubL (−ₖα) β β') (qiffSymm (qsym22_811 α β')))
-/-- X ∈ α ∪ β, of α and of β -/
+/-- X ∈ α ∪ β is extensional in α and in β. -/
 theorem qextMemUnion [Reducibility S] (X : Sym V k) :
     (∀ β, Kind.Ext S (Arg.el (.cls k)) fun α => X ∈ₖ α ∪ₖ β) ∧ ∀ α, Kind.Ext S (Arg.el (.cls k)) fun β => X ∈ₖ α ∪ₖ β :=
   ⟨fun β => Kind.ext_of_iff (fun α => qsym22_34 α β X) (qextOr (qextMemCls X) (Kind.ext_const _)),
     fun α => Kind.ext_of_iff (fun β => qsym22_34 α β X) (qextOr (Kind.ext_const _) (qextMemCls X))⟩
-/-- ∃!(α ∩ β), of β -/
+/-- ∃!(α ∩ β) is extensional in β. -/
 theorem qextNonemptyInter [Reducibility S] (α : Sym V (.cls k)) :
     Kind.Ext S (Arg.el (.cls k)) fun β => ∃!ₖ α ∩ₖ β :=
   Kind.ext_ex fun φ => Kind.ext_of_iff (fun β => qsym22_33 α β (Arg.app k φ))
@@ -179,8 +181,7 @@ theorem q51_1 [Reducibility S] (α : Sym V (.cls k)) {x : Sym V k} (hx : QThm S 
     _ ≡ (α =ₖ fun y => y =ₖ x) := QThm.mp (qrefIdent x) ((Arg.isKind (.cls k)).congrR _ _ α)  -- [✱50·1]
 
 /-- ✱51·11 `⊢ . ι'x = ŷ(y = x)` [✱30·3 . ✱51·1] That a predicative function gives the class ŷ(y = x) is ✱12·1
-    (`qkfunUnit`): "x = a" is PM's own example of a function that is not predicative (p. 54). x has the premise of
-    ✱51·1, since ι'x is a description (`not_qthm_star51_11_without_given`). -/
+    (`qkfunUnit`). x has the premise of ✱51·1, since ι'x is a description (`not_qthm_star51_11_without_given`). -/
 theorem q51_11 [Reducibility S] {x : Sym V k} (hx : QThm S (symGiven x)) :
     QThm S (symDesc (ιₖ ʻₖ x) fun α => α =ₖ fun y => y =ₖ x) :=
   (Arg.isKind (.cls k)).descIs (qkfunUnit.1 x) fun φ => q51_1 (Arg.app (.cls k) φ) hx  -- ✱30·3.✱51·1
@@ -304,8 +305,9 @@ theorem q51_2 [Reducibility S] (x : Sym V k) (α : Sym V (.cls k)) :
     QThm S (iff (x ∈ₖ α) (symDesc (ιₖ ʻₖ x) fun β => β ⊂ₖ α)) :=
   qiotaIff (qextSubL α) (qmemGiven x α) (qunitSub (QL.t2_08 _) α)
 
-/-- ✱51·21 `⊢ . x ∼∈ α − ι'x`. PM's Dem., line by line. ι'x has the scope x ∼∈ α − ι'x, and x therefore the premise of
-    ✱51·1 (`not_qthm_star51_21_without_given`). -/
+/-- ✱51·21 `⊢ . x ∼∈ α − ι'x`. PM's Dem., line by line. ι'x has the whole proposition as its scope, as (ιx)(φx) has in
+    a ≠ (ιx)(φx) (p. 182), and x therefore the premise of ✱51·1 (`not_qthm_star51_21_without_given`). With the scope
+    x ∈ α − ι'x, inside the negation, nothing is asked of x (`check_star51_21_scope`). -/
 theorem q51_21 [Reducibility S] {x : Sym V k} (hx : QThm S (symGiven x)) (α : Sym V (.cls k)) :
     QThm S (symDesc (ιₖ ʻₖ x) fun β => x ∼∈ₖ α −ₖ β) :=
   QThm.mp (q51_16 hx) (qdescMono _ fun θ => qsyl (QL.t2_12 _) (QThm.mp               -- (1).Transp.✱51·16
@@ -345,7 +347,7 @@ theorem q51_22 [Reducibility S] {α : Sym V (.cls k)} (hα : QThm S (symGiven α
       (qimpIffTrans (qsym24_47 (symUnit x) (qput hα) (QL.t3_27 _ _))                -- ✱24·47
         (qimpIffSymm (Kind.qimpAndIffCongr (qunitSub hx β) (qiotaUnder hx (qextEqDiff α β))))))  -- [✱51·2]
 
-/-- (α − β) ∪ β = α ∪ β -/
+/-- (α − β) ∪ β = β ∪ α, from ✱22·91 -/
 theorem qdiffUnion [Reducibility S] (α β : Sym V (.cls k)) : QThm S ((α −ₖ β) ∪ₖ β =ₖ β ∪ₖ α) :=
   qsymEqTrans (qsym22_57 _ _) (qsymEqSymm (qsym22_91 β α))
 
@@ -379,7 +381,7 @@ theorem q51_222 [Reducibility S] {x : Sym V k} (hx : QThm S (symGiven x)) {α : 
   qiotaIff (qextDiffEq α α) (qput hx) (qimpIffTrans (qunitNull (QL.t2_08 _) α)      -- ✱51·211
     (qimpIffTransL (qnullComm _ _) (qsym24_313 (symUnit x) (qput hα))))           -- ✱24·313
 
-/-- ŷ(y = x) = ŷ(z = y) . ≡ . x = y, if H implies that predicative functions give x and y. -/
+/-- ẑ(z = x) = ẑ(z = y) . ≡ . x = y, if H implies that a predicative function gives x. -/
 theorem qunitEq [Reducibility S] {H : QF V} {x y : Sym V k} (hx : QThm S (imp H (symGiven x))) :
     QThm S (imp H (iff (symUnit x =ₖ symUnit y) (x =ₖ y))) :=
   calc (symUnit x =ₖ symUnit y)
@@ -679,7 +681,7 @@ theorem qeitherSame [Reducibility S] (x y z : Sym V k) :
     qsyl (qandMono (QL.t2_08 _) ((Arg.isKind k).symm z x)) ((Arg.isKind k).trans y x z)  -- ✱13·172
   qsyl (qiffMp h1) (QThm.mp (qandI (QL.t2_08 _) h2) (QL.t3_44 _ _ _))              -- [✱13·172.✱2·621]
 
-/-- y ∈ β from ŷ(z = y) ∪ γ = β or γ ∪ ŷ(z = y) = β, under H: with ✱22·58 and ✱51·16. -/
+/-- y ∈ β from ẑ(z = y) ∪ γ = β or γ ∪ ẑ(z = y) = β, under H: with ✱22·58 and ✱51·16. -/
 theorem qmemOfUnion [Reducibility S] {H : QF V} {y : Sym V k} {γ β : Sym V (.cls k)}
     (hy : QThm S (imp H (symGiven y))) (h : QThm S (imp H (γ =ₖ β))) (s : QThm S (symUnit y ⊂ₖ γ)) :
     QThm S (imp H (y ∈ₖ β)) :=
@@ -907,7 +909,7 @@ theorem q51_58 [Reducibility S] (α : Sym V (.cls k)) :
 theorem q51_59 [Reducibility S] (χ : Sym V k → QF V) (ψ : Sym V (.cls k)) :
     QThm S (iff (symDesc (ιₖ̆ₖ ʻₖ ψ) χ) (symDesc ψ χ)) := qdescSame χ (qiotaInvDesc ψ)  -- ✱51·56.✱14·205
 
-/-! ## The notions for terms -/
+/-! ## The notions for terms, and the other scope in ✱51·21 -/
 
 /-- For terms ι is α̂x̂(α = ŷ(yIx)), with the macros of the earlier files. -/
 theorem check_star51_01 (a : Ty) : @symIota V (.ind a) = relReferents (fun x y => ident x y) := rfl
@@ -917,6 +919,19 @@ theorem check_star51_terms [Reducibility S] {a : Ty} (x y : V a) (α : V a → Q
     QThm S (iff (descCls (fun β => symHolds (k := .cls (.ind a)) (l := .ind a) β ιₖ x) fun β => y ∈ β) (ident y x)) ∧
     QThm S (iff (x ∈ α) (descCls (fun β => symHolds (k := .cls (.ind a)) (l := .ind a) β ιₖ x) fun β => β ⊂ α)) :=
   ⟨q51_11 (Arg.given_ind x), q51_15 (k := .ind a) y x, q51_2 (k := .ind a) x α⟩
+/-- ✱51·21 with x ∈ α − ι'x as the scope of ι'x: `⊢ . ∼(x ∈ α − ι'x)`. Nothing is asked of x and α: x ∈ α − ι'x asserts
+    that some φ! gives x, and then both x ∈ ι'x and x ∼∈ ι'x. PM writes the two scopes differently, and passes from
+    R̆'y ∼∈ β to ∼(R̆'y ∈ β) by ✱30·13, given E!R̆'y (Dem. of ✱96·461, p. 649). -/
+theorem check_star51_21_scope [Reducibility S] (x : Sym V k) (α : Sym V (.cls k)) :
+    QThm S (.neg (symDesc (ιₖ ʻₖ x) fun β => x ∈ₖ α −ₖ β)) :=
+  have e : Kind.Ext S (Arg.el (.cls k)) fun β => x ∈ₖ α −ₖ β := Kind.ext_of_iff (fun β => qsym22_32 α β x)
+    (Kind.ext_and (Kind.ext_const _) fun β β' => qsyl (qextMemCls x β β') (qiffMp (QL.t4_11 _ _)))
+  have g := qiotaGiven (S := S) x fun β => x ∈ₖ α −ₖ β
+  have a : QThm S (imp (symDesc (ιₖ ʻₖ x) fun β => x ∈ₖ α −ₖ β) (x ∼∈ₖ symUnit x)) :=
+    qsyl (qimpOfUnder g (qiotaUnder (QL.t2_08 _) e)) (qsyl (qiffMp (qsym22_32 α (symUnit x) x)) (QL.t3_27 _ _))
+  have b : QThm S (imp (symDesc (ιₖ ʻₖ x) fun β => x ∈ₖ α −ₖ β) (x ∈ₖ symUnit x)) :=
+    qsyl (qreflUnder g) (qiffMpr (qmemUnit x x))
+  QThm.mp (qsyl b (qsyl (QL.t2_12 _) (QThm.mp a (QL.t2_16 _ _)))) (QL.t2_01 _)
 
 /-! ## What the premises are for -/
 
@@ -1013,7 +1028,7 @@ theorem not_qthm_star51_161_without_given (S : Sys tagModel.den) :
   haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
   not_qthm_tagExpr_given _ (qneedDesc (qthm_withRed (h taggedCls)))
 
-/-- The same for ✱51·21, ι'x having the scope x ∼∈ α − ι'x. -/
+/-- The same for ✱51·21, ι'x having the whole proposition as its scope. -/
 theorem not_qthm_star51_21_without_given (S : Sys tagModel.den) :
     ¬ ∀ (x : Sym tagModel.den (.cls cl)) (α : Sym tagModel.den (.cls (.cls cl))),
       QThm S (symDesc (ιₖ ʻₖ x) fun β => x ∼∈ₖ α −ₖ β) := fun h =>

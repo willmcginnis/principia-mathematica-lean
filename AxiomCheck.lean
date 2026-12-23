@@ -3882,7 +3882,6 @@ import PM
 #print axioms PM.qextInterEq
 #print axioms PM.qextInterEqL
 #print axioms PM.qextDiffEq
-#print axioms PM.qextSubCompl
 #print axioms PM.qextMemUnion
 #print axioms PM.qextNonemptyInter
 #print axioms PM.q51_1
@@ -3960,6 +3959,7 @@ import PM
 #print axioms PM.q51_59
 #print axioms PM.check_star51_01
 #print axioms PM.check_star51_terms
+#print axioms PM.check_star51_21_scope
 #print axioms PM.qextOfHalf
 #print axioms PM.qhalfAll
 #print axioms PM.qhalfEx
@@ -4029,7 +4029,6 @@ import PM
 #print axioms PM.qoneElim
 #print axioms PM.qoneElim2
 #print axioms PM.qmapInterL
-#print axioms PM.qmapInterR
 #print axioms PM.qextNonempty
 #print axioms PM.qunitMeet
 #print axioms PM.q52_42

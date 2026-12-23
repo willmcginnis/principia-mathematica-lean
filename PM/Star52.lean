@@ -8,13 +8,21 @@ import PM.Star51
   classes of the type in question'" (p. 363). Here x is a thing of any kind (`Arg`, PM/Star38.lean), 1 a class of
   classes of such things, and the kind is a parameter of each proposition.
 
-  Conditions that PM does not print. Six of the 35 have one: that some φ! gives a real letter (`symGiven`), x in
-  ✱52·22, κ in ✱52·31, α in ✱52·4, α and ξ in ✱52·7; and that identical x have equivalent φx in ✱52·601, and ψx in
-  ✱52·602 (`Kind.Ext`). For a term x, a class of terms α or ξ, and φ or ψ of a term these are theorems. For the κ of
-  ✱52·31, a class of classes even where x is a term, it holds if the defining function is extensional
-  (`Arg.given_of_ext`), which is proved for what `ClsExpr` builds (`Arg.given_clsExpr`). Without its premise none of
-  the six is a theorem for every Lean function (the counter-models at the end, one for each letter). The other 29 ask
-  nothing of their letters: α ∈ 1 asserts that some φ! gives α.
+  That 1 is a cardinal number is not proved in ✱52: it "cannot of course be proved until 'cardinal number' has been
+  defined" (p. 363). What is proved here is about the class of unit classes.
+
+  Conditions that PM does not print. Six of the 35 have one.
+  - In four it is that some φ! gives a real letter (`symGiven`), of a class α that (∃φ) . α = ẑ(φ!z): x in ✱52·22, κ in
+    ✱52·31, α in ✱52·4, α and ξ in ✱52·7. PM proves this of every class (✱20·151), and α stands for nothing else. A
+    Lean letter may be any Lean function, and of some it is not a theorem (`taggedCls`, PM/Star50.lean).
+  - In ✱52·601 it is that identical x have equivalent φx, and in ✱52·602 that they have equivalent ψx (`Kind.Ext`). PM
+    proves this of every φ (✱13·12, and ✱20·18 for x a class). A Lean function φ of a class need not have the
+    property.
+  - For x a term both are theorems, and the propositions hold as printed, but for ✱52·31. Its κ is a class of classes
+    even then, and has the condition if `ClsExpr` builds it (`Arg.given_clsExpr`). PM/Star50.lean and PM/Star51.lean
+    say for which other letters and functions the two are theorems.
+  - Without its condition none of the six is a theorem for every Lean function (the counter-models at the end, one for
+    each letter). The other 29 ask nothing of their letters, mostly because α ∈ 1 asserts that some φ! gives α.
 
   Variables that the formula does not show. The proofs of ✱52·23 and ✱52·24 take one, something of the kind of x:
   without it there need be no unit class. Lean allows a type with nothing in it, and PM does not. For classes and
@@ -23,11 +31,12 @@ import PM.Star51
   Scope, as in PM/Star51.lean. In ✱52·4 and ✱52·64 ι'Λ has the scope of the membership it stands in.
 
   The print. The statements and Dem.s were read from the page images of a scan of the 1910 print and compared with the
-  Gutenberg #78050 transcription, and the print is followed. The transcription has no "1 =" in ✱52·01, Λ for V in the
-  second part of ✱52·24, ⊃ for ⊂ in the statement of ✱52·3 and in that of ✱52·31 with its Dem., ✱52·5 for ✱52·15 in
-  the hint of ✱52·173, λ for Λ in the Dem. of ✱52·21, ✱2·35 for ✱22·35 in that of ✱52·23 and 2✱4·51 for ✱24·51 in that
-  of ✱52·4. In the print the number 52·46 has no star on p. 366; the second edition has it (1925, p. 350), and changes
-  no statement (pp. 347–351). The authors' published lists have no entry for these pages.
+  Gutenberg #78050 transcription, and the print is followed. The transcription has no "1 =" in ✱52·01, no dot after
+  (∃y) in ✱52·181, Λ for V in the second part of ✱52·24, ⊃ for ⊂ in the statement of ✱52·3 and in that of ✱52·31 with
+  its Dem., ✱52·5 for ✱52·15 in the hint of ✱52·173, λ for Λ in the Dem. of ✱52·21, ✱2·35 for ✱22·35 in that of ✱52·23
+  and 2✱4·51 for ✱24·51 in that of ✱52·4. In the print the number 52·46 has no star on p. 366; the second edition has
+  it (1925, p. 350), and changes no statement (pp. 347–351). The authors' published lists have no entry for these
+  pages.
 
   What each proof has in common with PM's Dem. or hint, and where it departs, is in its docstring, and
   `data/star52_ledger.json` has a row for each. Names: `q52_1` is ✱52·1, and so on. PM's φ is `ψ` where φ is wanted
@@ -275,14 +284,10 @@ theorem qoneElim2 [Reducibility S] {C : Sym V (.cls k) → Sym V (.cls k) → QF
   QThm.mp (qoneElim (C := fun α => imp (β ∈ₖ 𝟏ₖ) (C α β)) (Kind.ext_imp (Kind.ext_const _) (h1 β))
     (fun φ => qoneElim (h2 _) (h φ) β) α) (QL.t3_31 _ _ _)
 
-/-- α ∩ β as a function of α, -/
+/-- α = α' gives α ∩ β = α' ∩ β: ✱22·481's analogue. -/
 theorem qmapInterL [Reducibility S] (β : Sym V (.cls k)) : KMap S fun α : Sym V (.cls k) => α ∩ₖ β := fun α α' =>
   qsymEqH (qgivenInter _ _) (qgivenInter _ _) fun φ => qimpIffTransL (qsym22_33 α β _) (qimpIffTransR
     (Kind.qimpAndIffCongr (qextMemCls (Arg.app k φ) α α') (qput (QL.t4_2 _))) (qiffSymm (qsym22_33 α' β _)))
-/-- and of β. -/
-theorem qmapInterR [Reducibility S] (α : Sym V (.cls k)) : KMap S fun β : Sym V (.cls k) => α ∩ₖ β := fun β β' =>
-  qsymEqH (qgivenInter _ _) (qgivenInter _ _) fun φ => qimpIffTransL (qsym22_33 α β _) (qimpIffTransR
-    (Kind.qimpAndIffCongr (qput (QL.t4_2 _)) (qextMemCls (Arg.app k φ) β β')) (qiffSymm (qsym22_33 α β' _)))
 /-- ∃!α is extensional in α. -/
 theorem qextNonempty [Reducibility S] : Kind.Ext S (Arg.el (.cls k)) fun α : Sym V (.cls k) => ∃!ₖ α :=
   Kind.ext_ex fun φ => qextMemCls (Arg.app k φ)

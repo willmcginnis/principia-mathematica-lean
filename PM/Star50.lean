@@ -15,19 +15,28 @@ import PM.KindUnits
   ❘R in ✱50·761.
 
   Conditions that PM does not print. Twelve of the 51 have one, that some φ! gives a real letter (`symGiven`): x and y
-  in ✱50·11, y in ✱50·14, α in ✱50·16, ·17 and ·52, R in ✱50·4, ·64, ·65, ·72 and ·73, P and R in ✱50·76 and ·761. For
-  a term, a class of terms and a relation between terms it is a theorem (`Arg.given_ind`, `Arg.given_cls`,
-  `Arg.given_rel`), so that for these the twelve hold as printed. An identity α = β asserts as much of its members,
-  and so does a proposition about I'y or C'R of y and R. Without it none of the twelve is a theorem for every Lean
-  function (the counter-models at the end, one for each letter). The other 39 ask nothing of their letters.
+  in ✱50·11, y in ✱50·14, α in ✱50·16, ·17 and ·52, R in ✱50·4, ·64, ·65, ·72 and ·73, P and R in ✱50·76 and ·761.
+  - What it says: of a class α, (∃φ) . α = ẑ(φ!z), and of a relation R, (∃φ) . R = x̂ŷφ!(x, y). PM proves this of every
+    class and every relation (✱20·151, ✱21·151), and α and R stand for nothing else. A Lean letter may be any Lean
+    function, and of some it is not a theorem (`taggedCls`, below).
+  - Where it is a theorem: for a term, a class of terms and a relation between terms (`Arg.given_ind`, `Arg.given_cls`,
+    `Arg.given_rel`), so that for these the twelve hold as printed; for a class of classes of terms that `ClsExpr`
+    builds, and a class of relations between terms that `RelExpr` builds (`Arg.given_clsExpr`, `Arg.given_relExpr`). A
+    letter of a higher type has it if it is extensional (`Arg.given_of_ext`, `qgivenRel`). That every expression of
+    PM's notation is extensional at those types is not proved.
+  - An identity α = β asserts as much of its members, and so does a proposition about I'y or C'R of y and R. Without
+    the condition none of the twelve is a theorem for every Lean function (the counter-models at the end, one for each
+    letter). The other 39 ask nothing of their letters.
 
-  Variables that the formula does not show. The proofs of ✱50·13, ✱50·34 and ✱50·35 take one, or in ✱50·35 two:
-  something of the kind of which there has to be something. ✱24·1 and ✱25·1 take the same. Lean allows a type with
-  nothing in it, and PM does not.
+  Variables that the formula does not show. The proofs of ✱50·13, ✱50·34 and ✱50·35 take one, or in ✱50·35 two, since
+  each asserts that something exists: a thing y in ✱50·13, and in the other two something of the kind of the members of
+  the classes, or of the terms of the relations. ✱24·1 and ✱25·1 take the same. Lean allows a type with nothing in it,
+  and PM does not.
 
   A remark of PM on ✱50·33 (pp. 351–352): that ∃̇!J "can be proved for all except the lowest type", and that of
-  individuals "we cannot prove" it. The first is `check_star50_33_classes` and `check_star50_33_relations`, the second
-  `not_qthm_star50_33_individuals`, for every system of this repository on a model with one individual.
+  individuals "we cannot prove" it. The first is proved for classes and for relations, given something of the kind of
+  their members or terms (`check_star50_33_classes`, `check_star50_33_relations`). For the second, ∃̇!J for individuals
+  is not a theorem of any system of this repository on a model with one individual (`not_qthm_star50_33_individuals`).
 
   Scope, as in PM/Star41.lean: a description has the smallest printed proposition around it as its scope, once for
   each time it is printed, and of several the one written first has the larger scope. In ✱50·72 C'R stands inside
@@ -513,7 +522,7 @@ theorem q50_56 [Reducibility S] (α β : Sym V (.cls k)) : QThm S (iff (∃!ₖ 
         (qandCongrR _ (QThm.mp qcomplDivers (qextHoldsAny _ _ _ _))) (qiffSymm (qsym23_33 _ _ _ _)))
                                                                                   -- [✱23·831.(✱50·02)]
 
-/-- P = Q gives P ∩̇ R = Q ∩̇ R. -/
+/-- P = Q gives P ∩̇ R = Q ∩̇ R: ✱23·481's analogue. -/
 theorem qinterPutL [Reducibility S] {P Q : Sym V (.rel k l)} (h : QThm S (P =ₖ Q)) (R : Sym V (.rel k l)) :
     QThm S (P ∩̇ₖ R =ₖ Q ∩̇ₖ R) :=
   qsymEqRI (qgivenRInter _ _) (qgivenRInter _ _) fun _ _ => qiffTrans (qsym23_33 _ _ _ _) (qiffTrans
@@ -829,7 +838,7 @@ local notation "cl" => Arg.cls (Arg.ind Ty.ind)
     class of such classes: no predicative function gives it. -/
 @[reducible] def taggedCls : Sym tagModel.den (.cls cl) := tagExpr
 
-/-- "And therefore we cannot prove ∃̇!J" (p. 352), of individuals: it is not a theorem of any system here. `tagModel`
+/-- "… and therefore we cannot prove ∃̇!J" (p. 352), of individuals: it is not a theorem of any system here. `tagModel`
     has one individual. -/
 theorem not_qthm_star50_33_individuals (S : Sys tagModel.den) :
     ¬ QThm S (∃̇!ₖ (𝐉ₖ : Sym tagModel.den (.rel (.ind .ind) (.ind .ind)))) :=

@@ -310,7 +310,8 @@ theorem qsym24_63 [Reducibility S] (κ : Sym V (.cls (.cls k))) :
 
 section UnderR
 variable {H : QF V}
-/-- ✱21·43: `R = T . ≡ : XRY . ≡_{X,Y} . XTY`, if H implies that predicative functions give R and T. -/
+/-- ✱21·43: `R = T . ≡ : XRY . ≡_{X,Y} . XTY`, if H implies that predicative functions give R and T. Only
+    `qrelEqUnder` uses it. -/
 theorem qmembersRUnder [Reducibility S] {R T : Sym V (.rel k l)} (hR : QThm S (imp H (symGiven R)))
     (hT : QThm S (imp H (symGiven T))) :
     QThm S (imp H (iff (R =ₖ T) (symAll fun X => symAll fun Y => iff (symHolds X R Y) (symHolds X T Y)))) :=
@@ -327,7 +328,8 @@ theorem qmembersRUnder [Reducibility S] {R T : Sym V (.rel k l)} (hR : QThm S (i
       (symAll fun X => symAll fun Y => iff (symHolds X R Y) (symHolds X T Y))))
     (Kind.ext_imp (Kind.ext_const _) (Kind.ext_iff (Kind.ext_eqL hK _)
       (Kind.ext_all fun _ => Kind.ext_all fun _ => Kind.ext_iff (qextHoldsAny _ _) (Kind.ext_const _)))) a R))
-/-- An identity of relations from the pairs between which they hold, under H. -/
+/-- An identity of relations from the pairs between which they hold, under H. Only the counter-models of
+    PM/Star50.lean use it. -/
 theorem qrelEqUnder [Reducibility S] {R T : Sym V (.rel k l)} (hR : QThm S (imp H (symGiven R)))
     (hT : QThm S (imp H (symGiven T))) (h : ∀ φ θ, QThm S (imp H
       (iff (symHolds (Arg.app k φ) R (Arg.app l θ)) (symHolds (Arg.app k φ) T (Arg.app l θ))))) :
