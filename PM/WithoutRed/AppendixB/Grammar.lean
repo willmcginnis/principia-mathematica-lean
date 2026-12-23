@@ -34,10 +34,10 @@ import PM.Complete
     apparent variables of the order n too.
   - `LeibAt a`, ✱13·101 for the type a: if every function of order n that holds of s holds of t, whatever holds of s holds of t. For n = 1
     the hypothesis is `s = t` by ✱13·01. Here s and t are of order n at most; for terms of higher order nothing is granted.
-  Both systems have `Compr 0`. `sysInd` has ✱13·101 for individuals, and `sysAll` has it at every type. The axiom of reducibility is in
-  neither. PM proves ✱13·101 from ✱12·1 (1910, p. 177). Without that axiom, "or some axiom equivalent in this connection", it says, identity
-  could not be defined (p. 60), and strict identity would have to be a primitive idea, with ✱13·101 for a primitive proposition (p. 177).
-  The second system has such an axiom: it keeps the definition ✱13·01, and grants ✱13·101.
+  Both systems have `Compr 0`. The smaller, `sysInd`, has ✱13·101 for individuals, and the larger, `sysAll`, has it at every type. The
+  axiom of reducibility is in neither. PM proves ✱13·101 from ✱12·1 (1910, p. 177). Without that axiom, "or some axiom equivalent in this
+  connection", it says, identity could not be defined (p. 60), and strict identity would have to be a primitive idea, with ✱13·101 for a
+  primitive proposition (p. 177). The larger system has such an axiom: it keeps the definition ✱13·01, and grants ✱13·101.
 
   For comparison there are
   - `ExtLandini`, the principle of extensionality that Linsky reports from Landini (1996) (p. 166): functions of any two orders that have
@@ -247,9 +247,9 @@ inductive LeibAt (a : STy) (k : Nat) : BF V → Prop where
 inductive Sys (s : Nat) (T : STy → Prop) : BF V → Prop where
   | compr {p : BF V} : Compr s p → Sys s T p
   | leib {a : STy} {k : Nat} {p : BF V} : T a → LeibAt a k p → Sys s T p
-/-- The first system: Russell's comprehension, and ✱13·101 for individuals. -/
+/-- The smaller system: Russell's comprehension, and ✱13·101 for individuals. -/
 abbrev sysInd : BF V → Prop := Sys 0 (· = .ind)
-/-- The second system: Russell's comprehension, and ✱13·101 at every type. -/
+/-- The larger system: Russell's comprehension, and ✱13·101 at every type. -/
 abbrev sysAll : BF V → Prop := Sys 0 fun _ => True
 /-- p is a theorem of the system S: it follows, with extensionality, whatever the variables are, if every type and order has some. -/
 def Provable (S : {V : Vars} → BF V → Prop) (p : (V : Vars) → BF V) : Prop :=
@@ -283,11 +283,11 @@ inductive ExtAt (d : Nat) : BF V → Prop where
       Wr (N + 1) ψ → w.le N →
       ExtAt d (imp (.all o fun x => .all u fun y => iff (.app2 (P v.tm) (.var o x) (.var u y)) (.app2 (Q v.tm) (.var o x) (.var u y)))
         (imp (ψ (P v.tm, w.tm)) (ψ (Q v.tm, w.tm))))
-/-- The first system with more: apparent variables of the function's own order, and `ExtAt 0`. -/
+/-- The smaller system with more: apparent variables of the function's own order, and `ExtAt 0`. -/
 inductive wideInd : BF V → Prop where
   | sys {p : BF V} : Sys 1 (· = .ind) p → wideInd p
   | ext {p : BF V} : ExtAt 0 p → wideInd p
-/-- The second system with more: apparent variables of the function's own order, and `ExtAt 1`. -/
+/-- The larger system with more: apparent variables of the function's own order, and `ExtAt 1`. -/
 inductive wideAll : BF V → Prop where
   | sys {p : BF V} : Sys 1 (fun _ => True) p → wideAll p
   | ext {p : BF V} : ExtAt 1 p → wideAll p

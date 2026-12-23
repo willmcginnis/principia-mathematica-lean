@@ -5,7 +5,7 @@ import PM.WithoutRed.AppendixB.Structure
   Without ✱13·101 for functions of classes induction fails, in the grammar of PM/WithoutRed/AppendixB/Grammar.lean: no order of classes is
   enough.
 
-  The system is the first one, `sysInd`, with what `wideInd` adds to it: apparent variables of a function's own order, and the formula
+  The system is the smaller one, `sysInd`, with what `wideInd` adds to it: apparent variables of a function's own order, and the formula
   `ExtAt 0` for extensionality. What is not a theorem of `wideInd` is not one of `sysInd` (`Provable.wide`). In it
   - ✱90·112 is not a theorem if φ is of higher order than the classes of R∗, whatever the order of R (`not_ind`), and not even for one-one
     relations of the first order (`not_oneOne`);
@@ -228,7 +228,7 @@ theorem eqTo_low (d : D chI .ind) : (chF N).Lo (.fn1 .ind) (eqTo d) := ⟨fun n 
   lift_congr fun n => (congrArg (beqT (d n)) (hz n)).trans (at_tab1 _ _).symm⟩
 /-- What follows from `wideInd` is true in the structure, for every N. -/
 theorem wideInd_chains {p : BF (Val (chF N))} : wideInd p → (eval p).Valid := wideInd_true chF_closed eqTo_low chF_blind
-/-- What is not a theorem of `wideInd` is not one of the first system. -/
+/-- What is not a theorem of `wideInd` is not one of the smaller system. -/
 theorem Provable.wide {p : (V : Vars) → BF V} (h : Provable sysInd p) : Provable wideInd p := fun V hV =>
   (h V hV).sub fun h => .sys (h.mono (Nat.zero_le 1))
 theorem not_wideInd (N : Nat) {p : (V : Vars) → BF V} (h : ¬ (eval (p (Val (chF N)))).Valid) : ¬ Provable wideInd p :=

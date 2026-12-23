@@ -1,7 +1,7 @@
 import PM.WithoutRed.AppendixB.Identity
 import PM.WithoutRed.AppendixB.Structure
 /-!
-  How much the second system has, and how little induction needs, in the grammar of PM/WithoutRed/AppendixB/Grammar.lean.
+  How much the larger system has, and how little induction needs, in the grammar of PM/WithoutRed/AppendixB/Grammar.lean.
 
   The individuals are the numbers. A function has bounded support if for some m it is unchanged when any two numbers from m upwards are
   interchanged. A class of numbers has it when it is finite or has a finite complement; the class of the even numbers has not.
@@ -9,7 +9,7 @@ import PM.WithoutRed.AppendixB.Structure
   In the first structure (`sF N`) a variable of order N at most takes the functions with bounded support, and one of higher order takes
   every function. What an expression in low variables stands for has bounded support, whatever its apparent variables are, since an
   interchange of numbers leaves the whole structure as it is (`equi`). "Equal to d" has it if d has. So comprehension and ✱13·101 at every
-  type are true there, for every N, while the even numbers have not the members of any class of low order. Hence for the second system
+  type are true there, for every N, while the even numbers have not the members of any class of low order. Hence for the larger system
   - it is consistent, and the orders do not run together: it is not a theorem that every class of the order n has the members of some class
     of the order m, for any m < n (`sysAll_not_red`); for m = 1 that is ✱12·1. Nor is the implication (A) a theorem, for α of any order
     below that of β (`sysAll_not_infA`). So ✱13·101 at every type is less than ✱12·1 and less than (A);
@@ -21,7 +21,7 @@ import PM.WithoutRed.AppendixB.Structure
   anything at the others (`Rl`). There what `wideInd` has is true, and induction for all orders is true as well, for relations R that are
   not of higher order than the classes of R∗ (`ind_true`): "reached from x" has bounded support if R has. But "of low order", as a function
   of classes, is identical by ✱13·01 with the function that holds of every class, and does not hold of the even numbers. So
-  - ✱13·101 for functions of classes, (A) and ✱12·1 do not follow in the first system from induction for all orders (`not_p13_101`,
+  - ✱13·101 for functions of classes, (A) and ✱12·1 do not follow in the smaller system from induction for all orders (`not_p13_101`,
     `not_infA`, `not_red`). None of them is the exact price of induction;
   - nor does ✱89·104 of Appendix B follow, as a proposition about every class of classes κ of the first order (`not_89_104`).
 -/
@@ -141,7 +141,7 @@ theorem low_plc {F : Frame natI} : {Γ : List STy} → {a : STy} → (i : Plc Γ
   | _, _, .z, v, h => v.1.v.2 h.1
   | _, _, .s i, _, h => low_plc i h.2
 
-/-! ## The second system, and what it has not -/
+/-! ## The larger system, and what it has not -/
 def sF (N : Nat) : Frame natI := ⟨N, Su, su_ind⟩
 variable {N : Nat}
 theorem sF_closed (s : Nat) : (sF N).Closed s := fun h _ v hv =>
@@ -182,7 +182,7 @@ theorem infA_false {m n : Nat} (hm : m + 1 ≤ N) (hn : N ≤ n) : ¬ (eval (F :
   FV.imp_elim (H () ⟨suF, fun _ => su_suF⟩ (hiV hn evens)) (unitConds.refl ()) (fun α n => n (α.2 hm)) not_su_evens
 section
 variable {m n : Nat}
-/-- `(α) . fα . ⊃ . fβ` is not a theorem of the second system for β of higher order than α, whatever apparent variables are allowed in
+/-- `(α) . fα . ⊃ . fβ` is not a theorem of the larger system for β of higher order than α, whatever apparent variables are allowed in
     comprehension; for α of the first order it is the implication (A). -/
 theorem sysAll_not_infA (s : Nat) (h : m < n) : ¬ Provable (Sys s fun _ => True) fun _ => infA m n :=
   not_provable (F := sF (m + 1)) (sF_closed 1) sys_support (infA_false (Nat.le_refl _) h)
@@ -201,7 +201,7 @@ end
 def evR : D natI (.fn2 .ind .ind) := ⟨fun u v => FV.pv (even u = true → even v = true), fun _ _ _ _ _ h k _ _ =>
   ⟨fun l n => h fun e => k fun e' => l fun l => n fun i => e' ▸ l (e.symm ▸ i), fun l n => h fun e => k fun e' => l fun l => n fun i =>
     e'.symm ▸ l (e ▸ i)⟩⟩
-/-- ✱90·112 is not a theorem of the second system for relations R of higher order than the classes of R∗, if φ is of higher order too,
+/-- ✱90·112 is not a theorem of the larger system for relations R of higher order than the classes of R∗, if φ is of higher order too,
     whatever apparent variables are allowed in comprehension. In the structure let R be "if u is even, v is". A class with bounded support
     that contains 0 and is closed under R contains all even numbers, so by an interchange an odd one, and so every number. The class of the
     even numbers is closed under R and does not contain 1. -/

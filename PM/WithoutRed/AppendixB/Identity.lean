@@ -34,8 +34,8 @@ import PM.WithoutRed.AppendixB.Inductive
   Landini's principle gives the first (`red_of_landini`), the first gives the second (`infA_of_red`), the second the third
   (`p13_101_of_infA`), and the third for all n gives induction for all orders (`ind_of_p13_101`). With (A) already R∗₁ is enough
   (`ind_of_infA`). From the second back to the first there is a proof if apparent variables of the function's own order are allowed
-  (`red_of_infA`). From the third back to the second there is one with the formula `ExtAt 0` (`infA_of_ext`); the first system may have that
-  formula, but the second may not, or it would have (A). `ExtAt 1`, which the second may have, gives with ✱13·101 the same for α of the
+  (`red_of_infA`). From the third back to the second there is one with the formula `ExtAt 0` (`infA_of_ext`); the smaller system may have
+  that formula, but the larger may not, or it would have (A). `ExtAt 1`, which the larger may have, gives with ✱13·101 the same for α of the
   second order. PM/WithoutRed/AppendixB/Support.lean shows that the third does not give the second, nor induction the third, without such
   additions.
 
@@ -44,7 +44,7 @@ import PM.WithoutRed.AppendixB.Inductive
   - As a proposition about every class of classes κ of the first order, with "=" by ✱13·01, it passes from the identity of two classes of
     classes to their members. It follows from `p13_101 .ind 0 n`, for R∗ with classes of the order n + 1 (`p89_104_of`). Conversely
     `p13_101 .ind 0 n` follows from it, if apparent variables of the function's own order are allowed (`p13_101_of_89_104`). So it is a
-    theorem of the second system (`sysAll_89_104`), and for n > 0 not of the first (`not_89_104`, in Support.lean).
+    theorem of the larger system (`sysAll_89_104`), and for n > 0 not of the smaller (`not_89_104`, in Support.lean).
 -/
 namespace PM
 namespace AppendixB
@@ -109,7 +109,7 @@ theorem p13_101_of_infA (hC : ∀ {p}, Compr 0 p → BThm E A p) {n : Nat} (h : 
     ((Wr.app1 .v1 .v0).imp (.app1 .v2 .v0)) ⟨Nat.le_refl 1, Nat.le_refl 1, trivial⟩
     (fun α => andL (idn_iff (fun h => wk (hC h)) hyp (φ := fun u : TEnv V [.fn1 (.fn1 .ind), .fn1 .ind] => .app1 u.1 u.2.1)
       (.app1 .v0 .v1) (⟨0, α⟩, ()) ⟨Nat.le_refl 1, trivial⟩)) β)
-/-- ✱13·101 as the second system has it gives these cases. -/
+/-- ✱13·101 as the larger system has it gives these cases. -/
 theorem p13_101_of_leib {a : STy} {r : Nat} (hL : ∀ {p}, LeibAt (.fn1 (.fn1 a)) r p → BThm E A p) (n : Nat) : BThm E A (p13_101 a r n) :=
   .gen fun P => .gen fun Q => .gen fun β => hL (.mk (Γ := [.fn1 (.fn1 a), .fn1 (.fn1 a)]) (s := fun v => v.1) (t := fun v => v.2.1)
     (⟨r, P⟩, ⟨r, Q⟩, ()) (ψ := fun w : TEnv V [.fn1 (.fn1 a), .fn1 a] => .app1 w.1 w.2.1) (.var n β, ()) .v0 .v1
@@ -340,12 +340,12 @@ theorem p89_17_of (hE : E) (hC : ∀ {p}, Compr 0 p → BThm E A p) (hI : ∀ {p
       ⟨Nat.le_succ _, trivial⟩ fun x => .mp hyp (wk (allT (andR hyp) x))))
 end
 
-/-! ## The second system -/
+/-! ## The larger system -/
 section
 variable {k : Nat}
 theorem sysAll_leib {a : STy} {r : Nat} (n : Nat) : BThm True (sysAll (V := V)) (p13_101 a r n) := p13_101_of_leib
     (fun h => .ax (.leib trivial h)) n
-/-- ✱90·112 is a theorem of the second system: for all relations R of the order r + 1, with classes of any higher order k + 1 for R∗, and
+/-- ✱90·112 is a theorem of the larger system: for all relations R of the order r + 1, with classes of any higher order k + 1 for R∗, and
     for the properties of every order. -/
 theorem sysAll_ind {r : Nat} (h : r < k) (i : Nat) : Provable sysAll fun _ => p90_112 r k i := fun _ _ =>
   ind_of_p13_101 (s := 0) trivial (fun h => .ax (.compr h)) sysAll_leib (Nat.le_of_lt h) h i
@@ -402,7 +402,8 @@ theorem ind_of_formula {k : Nat} (h : 0 < k) (i : Nat) : BThm False (fun p : BF 
     (p13_101_of_leib (fun h => .ax (.inl (.leib trivial h))) i))
 
 /-! ## ✱89·104, and ✱13·101 for classes of classes -/
-/-- `x(R|R∗)z . ⊃ . z ∈ p‘R̆“‘κ`, for terms R, κ, x and z. The classes of R∗ and the members α of κ in p‘R̆“‘κ are of the order k + 1. -/
+/-- `x(R|R∗)z . ⊃ . z ∈ p‘R̆“‘κ`, for terms R, κ, x and z, with "z ∈ R̆“α for every member α of κ" for `z ∈ p‘R̆“‘κ`. The classes of R∗
+    and these α are of the order k + 1. -/
 abbrev in104 (k : Nat) (R : Tm V (.fn2 .ind .ind)) (κ : Tm V (.fn1 (.fn1 .ind))) (x z : Tm V .ind) : BF V :=
   imp (exInd fun y => and (.app2 R x y) (anc k R y z))
     (.all (a := .fn1 .ind) k fun α => imp (.app1 κ (.var k α)) (exInd fun u => and (.app1 (.var k α) u) (.app2 R u z)))
@@ -458,7 +459,7 @@ theorem p89_104_of (hC : ∀ {p}, Compr 0 p → BThm E A p) {k : Nat} (h : BThm 
         and (.app1 (.var k α) u) (.app2 (.var 0 R) u (.var () z)))) (.mp (wk hyp) (wk (wk (wk (sign_89_104 hC k R x z))))) α))))
 /-- So it is a theorem of both systems if the classes of R∗ are of the first order, -/
 theorem p89_104_low (hC : ∀ {p}, Compr 0 p → BThm E A p) : BThm E A (p89_104 0) := p89_104_of hC (p13_101_low hC .ind (Nat.le_refl 0))
-/-- and a theorem of the second for classes of any one order. -/
+/-- and a theorem of the larger system for classes of any one order. -/
 theorem sysAll_89_104 (k : Nat) : Provable sysAll fun _ => p89_104 k := fun _ _ => p89_104_of (fun h => .ax (.compr h)) (sysAll_leib k)
 /-- What is identical by ✱13·01 agrees in every formula of the first order, also with first-order apparent variables if `Compr 1` holds. -/
 theorem idn_put {s : Nat} (hC : ∀ {p}, Compr s p → BThm E A p) {a : STy} {x y : Tm V a} (h : BThm E A (idn 0 x y)) {Γ : List STy}

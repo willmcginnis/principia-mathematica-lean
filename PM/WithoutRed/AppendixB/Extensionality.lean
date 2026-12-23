@@ -11,7 +11,7 @@ import PM.WithoutRed.AppendixB.Deduction
   orders of its arguments. The proof is the one Linsky prints. It uses signs for P and Q, that one function takes arguments of two orders,
   φ! and χ, and the principle once, in the case "holds of χ". It uses neither comprehension nor `ext1`.
 
-  `leib_of_landini`: with comprehension the principle also gives ✱13·101 at every type. So the second system, `sysAll`, has nothing that
+  `leib_of_landini`: with comprehension the principle also gives ✱13·101 at every type. So the larger system, `sysAll`, has nothing that
   does not follow from Landini's principle and Russell's comprehension. It has less: ✱12·1 is not a theorem of it
   (PM/WithoutRed/AppendixB/Support.lean).
 
