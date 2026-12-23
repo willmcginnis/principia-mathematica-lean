@@ -4049,6 +4049,9 @@ import PM
 #print axioms PM.AppendixB.p89_29_of
 #print axioms PM.AppendixB.of_p89_29
 #print axioms PM.AppendixB.oneOne_of
+#print axioms PM.AppendixB.sys90_89_34
+#print axioms PM.AppendixB.sys90_89_33
+#print axioms PM.AppendixB.sys90_89_29
 #print axioms PM.AppendixB.wr_ident
 #print axioms PM.AppendixB.wr_nul
 #print axioms PM.AppendixB.wr_adj
@@ -4164,6 +4167,9 @@ import PM
 #print axioms PM.AppendixB.no_formula
 #print axioms PM.AppendixB.red_true
 #print axioms PM.AppendixB.redTo_not_ind
+#print axioms PM.AppendixB.ind_high
+#print axioms PM.AppendixB.indFrom_not_ind
+#print axioms PM.AppendixB.sys90_not_ind
 #print axioms PM.AppendixB.or_eqv
 #print axioms PM.AppendixB.num_le
 #print axioms PM.AppendixB.at_firstC
@@ -4275,9 +4281,7 @@ import PM
 #print axioms PM.AppendixB.wideInd_support
 #print axioms PM.AppendixB.reach_low
 #print axioms PM.AppendixB.ind_true
-#print axioms PM.AppendixB.withInd_89_34
-#print axioms PM.AppendixB.withInd_89_33
-#print axioms PM.AppendixB.withInd_89_29
+#print axioms PM.AppendixB.Provable.of90
 #print axioms PM.AppendixB.Provable.with
 #print axioms PM.AppendixB.withInd_true
 #print axioms PM.AppendixB.rl_all_su
