@@ -72,8 +72,9 @@ What the soundness and consistency theorems show, and what they do not. These li
   (`qthmWith_sound`, `PM/Reducibility/Extension.lean`).
 - Other forms of the axiom of reducibility (`PM/Reducibility/`; [PM_CLAIMS.md](PM_CLAIMS.md), B12–B14). We
   examine two extensions separately, each starting from a system without ✱12·1 and ✱12·11. One adds `CombAx`
-  (B13), the other `NthAx` (B14), through `QThmWith S Ax`. The class assumption of B12 has no faithful
-  formulation here so far. In `ordStruct` PM's alternative axiom of p. 61, on combinations and disjunctions of
+  (B13), the other `NthAx` (B14), through `QThmWith S Ax`. The class assumption of B12 is stated over
+  types that include classes; its structures, in which each type has finitely many values, are in
+  `PM/Reducibility/ExistenceOfClasses.lean`. In `ordStruct` PM's alternative axiom of p. 61, on combinations and disjunctions of
   predicates, is true and ✱12·1 false for a second-order function of individuals, since the predicates are the
   constants. In the Cohen model the form with functions of a fixed n-th order is valid if the order chosen is
   above the lowest at every type of argument and, for functions of two arguments, at every pair of types

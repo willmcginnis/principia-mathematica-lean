@@ -200,9 +200,12 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
     without comprehension do not give every function of individuals a formally equivalent one of the chosen
     order (`not_red_nth`). These three are about schemas uniform in the variable family and the function
     (for ✱13·101, the two individuals too).
-  - `Classes.lean`: why "if we assume the existence of classes" (p. 60) is not stated, and the conditional
-    part of PM's argument: ✱12·1 from an assumption of that form and predicative representatives of "x belongs
-    to α" for each α (`red1_of_classAx`).
+  - `Classes.lean`: why "if we assume the existence of classes" (p. 60) is not stated over these types, and the
+    conditional part of PM's argument: ✱12·1 from an assumption of that form and predicative representatives of
+    "x belongs to α" for each α (`red1_of_classAx`).
+  - `ClassTypes.lean`, `ExistenceOfClasses.lean`: types, formulas and systems with classes and relations as
+    objects; ✱12·1 and ✱12·11 from their existence by the proof of p. 60, what the existence of classes proves
+    besides, and what it does not follow from ([CLASSES_GIVE_REDUCIBILITY.md](CLASSES_GIVE_REDUCIBILITY.md)).
 - *Partial application and p. 56's second clause* (`PM/Pred/Curry.lean`).
   - `curry_order`: the order of a body as a function of two arguments is the larger of the first
     argument's lowest order and the order of the partial application with that argument fixed. So φ!x is of
