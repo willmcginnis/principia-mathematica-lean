@@ -508,6 +508,19 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   - 19 of the 89 have the premise that a predicative function gives a real letter, each with a counter-model without it
     ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)). ✱41·1 and those of ✱43 but ✱43·31 to ✱43·312 are theorems
     without it for terms and relations between terms.
+- `PM/KindUnits.lean`: what ✱50 to ✱52 use besides, for things of any kind: ≠, α ↿ R ↾ β, α ↑ β, Cls and Rel (macros), the analogues of
+  the propositions that the Dem.s and hints of ✱50 to ✱52 name, and steps under a hypothesis.
+  - The lemmas named `…Under` ask of a letter only that H implies that a predicative function gives it. An equivalence each
+    of whose members asserts as much of a letter needs no premise on it (`qiffOfBoth`).
+- `PM/Star50.lean`, `PM/Star51.lean`, `PM/Star52.lean`: identity and diversity as relations, unit classes, and the cardinal number
+  1. I, J, ι and 1 (✱50·01, ✱50·02, ✱51·01, ✱52·01) are macros, for things of any kind. All 137 numbered propositions are proved.
+  - ι belongs to ŷ(y = x) as a function of x (`qrelIota`), and that a predicative function gives this class is ✱12·1
+    (`qkfunUnit`). ι'x stays a description in the statements.
+  - 44 of the 137 have a premise on a real letter, each letter with a counter-model without it, and five proofs take a variable
+    that the formula does not show ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)).
+  - PM says that ∃̇!J "can be proved for all except the lowest type" (p. 351), and that of individuals "we cannot prove" it (p. 352).
+    The first is `check_star50_33_classes` and `check_star50_33_relations`, and the second
+    `not_qthm_star50_33_individuals`, by a model with one individual.
 - `PM/Trap.lean`: two degenerate variable families at which every formula is a theorem
   ([SEMANTICS.md](SEMANTICS.md)), with ✱12·1, and at the one-element family also with comprehension alone
   (`trap_unit_compr`).

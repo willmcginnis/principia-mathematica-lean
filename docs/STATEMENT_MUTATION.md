@@ -82,7 +82,7 @@ A copy on which Lean neither succeeds nor reports an error, because it was kille
 
 - **✱1–✱5:** every `t…` and `pm2_7…` theorem with a statement `Thm (s… p q …)`, and ✱1·2–✱1·6 against
   `Thm`'s constructors. The definition `s…` is unfolded, and its formula is mutated.
-- **From ✱9 on** (✱9–✱25, ✱30–✱38 and ✱40–✱43 so far): the numbered propositions `q…`, `QL.t…` and `F9.f…`.
+- **From ✱9 on** (✱9–✱25, ✱30–✱38, ✱40–✱43 and ✱50–✱52 so far): the numbered propositions `q…`, `QL.t…` and `F9.f…`.
 
 Each statement gets a fixed family of one-change mutants:
 
@@ -452,6 +452,9 @@ has been replaced by `True` and recompiled.
 ✱40–✱43 came later still. In release 8.2.0 they were run alone: 152 statements and 595 mutants, none accepted by the proof
 term. For these the comparison on normal forms gives up, so all were compared directly. The term analysis of Part 1, on the
 whole of that release, finds none of 4,528 hypotheses unused in 4,374 theorems.
+
+✱50–✱52 came after that release. Run alone in the same way, their 137 statements have 1,028 mutants, none accepted by the proof
+term.
 
 Mutants by operator, with the number that are tautologies:
 

@@ -163,7 +163,7 @@ does not check the rest, such as the corrections and the readings of the print.
   ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md));
 - ✱35·7 for descriptions of classes, which D, ᗡ and C, PM's examples of its use, give; it is proved for descriptions of
   terms;
-- ✱50 onward; functions of three or more arguments; the 1925 second edition.
+- ✱53 onward; functions of three or more arguments; the 1925 second edition.
 
 ## Units
 
