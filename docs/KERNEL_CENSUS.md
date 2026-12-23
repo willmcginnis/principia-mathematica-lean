@@ -42,21 +42,22 @@ features of the derivations true, and the list of declarations used at a univers
   structures of the soundness proofs (`qsound`, `qsound_base`), reached from semantic lemmas (the
   counter-models) and from no derivation theorem. That row does not read
   the universe arguments of constants. The table
-  [universe levels above `Type`](#static-universe-levels-above-type-in-the-closure-of-d) does: 53
+  [universe levels above `Type`](#static-universe-levels-above-type-in-the-closure-of-d) does: 55
   declarations of the closure of D use a constant at a universe level of 2 or more (`Sort 2` is
-  `Type 1`). Five came later: `PM.F9.EExpr.below` and `PM.F9.PExpr.below` with the finite expressions of
-  PM/Found9/Expr.lean, and `PM.Arg.below`, `PM.Arg.Sym` and `PM.Arg.Sym._f` with the kinds of argument of
-  PM/Star38.lean. The other 48 were there before `Style` took the family as a parameter, which removed four:
-  `PM.Style`, `PM.Sys` and `PM.OrderCheck` (sorts `Type 1`) and `PM.Style.of` (a `match` at level 2,
-  which the row did not see). 24 are Lean core's classes with an argument `outParam (Type w)` (`HAdd`,
+  `Type 1`). Seven came later: `PM.F9.EExpr.below` and `PM.F9.PExpr.below` with the finite expressions of
+  PM/Found9/Expr.lean, `PM.Arg.below`, `PM.Arg.Sym` and `PM.Arg.Sym._f` with the kinds of argument of
+  PM/Star38.lean, and `PM.CTy.below` and `PM.CQF.below` with the types and formulas of
+  PM/Reducibility/ClassTypes.lean. The other 48 were there before `Style` took the family as a parameter,
+  which removed four: `PM.Style`, `PM.Sys` and `PM.OrderCheck` (sorts `Type 1`) and `PM.Style.of` (a
+  `match` at level 2, which the row did not see). 24 are Lean core's classes with an argument `outParam (Type w)` (`HAdd`,
   `HSub`, `HMul`, `HDiv`, `HMod`, `HPow`, `HAppend`, `Membership`, their constructors and
   projections), which is `outParam.{w+2}`. 13 compare types for equality: Lean's
   no-confusion constructions and core's decidable equality of `List` and `Prod`, among them
   `PM.F9.PF.noConfusion` and `PM.F9.PF.all.noConfusion`, which compare the parameter `V : Ty → Type`
-  (`Eq.{2} V V'`). 13 are auxiliaries Lean generates with a recursor or `cond` whose motive or result is
+  (`Eq.{2} V V'`). 15 are auxiliaries Lean generates with a recursor or `cond` whose motive or result is
   a type: the `.below` of structural recursion (`PM.Ty.below`, `PM.F.below`, `PM.QF.below`,
   `PM.F9.EF.below`, `PM.F9.PE.below`, `PM.F9.PF.below`, `PM.F9.EExpr.below`, `PM.F9.PExpr.below`,
-  `PM.Arg.below`, `Nat.below`, `List.below`), an equation lemma
+  `PM.Arg.below`, `PM.CTy.below`, `PM.CQF.below`, `Nat.below`, `List.below`), an equation lemma
   (`List.eraseDupsBy.loop.eq_def`) and `PM.F9.PF.ctorElimType`. One is `PM.Vbad`, the degenerate
   family of the trap `PM.trap_empty` (PM/Trap.lean), defined by cases into `Type`
   (`PM.Ty.casesOn.{2}`, `Nat.casesOn.{2}`). Two are `PM.Arg.Sym` and
@@ -132,7 +133,8 @@ compiler's `_unsafe_rec` copies). Each module is in exactly one group. The lists
   checks and their closure are two more columns.
 - **D, the derivation theorems:** every theorem of (a), (f) and (b) whose statement concludes `Thm …`,
   `QThm S …` or `Thm9 S R …`. That excludes definitions, notation and models that happen to sit in a
-  derivation module. ✱11's counter-model, for one, is in PM/Star11.lean.
+  derivation module. ✱11's counter-model, for one, is in PM/Star11.lean. Nor are theorems of the systems with classes
+  (`CThm …`, PM/Reducibility/ClassTypes.lean) in D.
 - **(c) Lean core:** every declaration outside the repository that a declaration of (a), (f) or (b) uses,
   directly or through others. A declaration *uses* the constants named in its type and value. An
   inductive type also uses its constructors, its recursor and the other types of its block, and a
@@ -234,7 +236,7 @@ and say why in the commit.
 The features alone keep the closure of D free of sorts `Type 1` or higher (the feature
 `proofClosure sort.TypeN` is not expected), but not the list of constants used at a universe level above
 `Type`: one more declaration with `outParam.{2}` or `Eq.{2}` adds no feature. `tests/expected_levels.txt`
-pins that list (53 declarations in the closure of D, 58 in the closure of (a)). Its table in the
+pins that list (55 declarations in the closure of D, 58 in the closure of (a)). Its table in the
 generated section, with the nodes and chains, is compared only by `census.py --check`, which neither
 `tests/run_all.sh` nor `scripts/release_check.sh` runs.
 
@@ -250,9 +252,9 @@ Declarations with each feature (static rows), or re-checks that show it (dynamic
 
 | Feature of the kernel | closure of D | closure of (a) | (f) | (b) | (c) | checks | closure of checks | How measured |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-| Inductive types | 114 | 87 | 29 | 65 | 64 | · | 91 | static |
-| … plain (no indices, not mutual, not nested) | 79 | 64 | 14 | 29 | 57 | · | 68 | static |
-| … indexed families | 35 | 23 | 15 | 36 | 7 | · | 23 | static |
+| Inductive types | 118 | 87 | 29 | 74 | 64 | · | 91 | static |
+| … plain (no indices, not mutual, not nested) | 82 | 64 | 14 | 32 | 57 | · | 68 | static |
+| … indexed families | 36 | 23 | 15 | 42 | 7 | · | 23 | static |
 | … mutual | · | · | · | · | · | · | · | static |
 | … nested | · | · | · | · | · | · | · | static |
 | … reflexive (a constructor argument is a function into the type) | 22 | 15 | 15 | 25 | · | · | 16 | static |
@@ -274,7 +276,7 @@ Declarations with each feature (static rows), or re-checks that show it (dynamic
 | … a theorem unfolded | · | · | · | 7 | · | · | · | dynamic |
 | Opaque constants | · | · | · | · | 4 | · | · | static |
 | … unfolded | · | · | · | · | · | · | · | dynamic |
-| `partial` definitions | · | 15 | 22 | 80 | · | · | · | static |
+| `partial` definitions | · | 15 | 22 | 90 | · | · | · | static |
 | `unsafe` declarations | · | · | · | · | · | · | · | static |
 | `@[irreducible]` (the elaborator's attribute) | 2 | 2 | · | · | 2 | · | 2 | static |
 | … unfolded by the kernel all the same | 2 | 2 | · | · | 2 | · | 2 | dynamic |
@@ -308,20 +310,20 @@ Declarations with each feature (static rows), or re-checks that show it (dynamic
 | axioms | · | · | · | 3 | · | · | · | 2 |
 | Quot primitives (`Quot`, `Quot.mk`, `Quot.lift`, `Quot.ind`) | · | · | · | 4 | · | · | · | 4 |
 | **Inductive types** | | | | | | | | |
-| plain: no indices, not mutual, not nested | 1 | 14 | 29 | 57 | 64 | 79 | · | 68 |
-| indexed families | 9 | 15 | 36 | 7 | 23 | 35 | · | 23 |
+| plain: no indices, not mutual, not nested | 1 | 14 | 32 | 57 | 64 | 82 | · | 68 |
+| indexed families | 9 | 15 | 42 | 7 | 23 | 36 | · | 23 |
 | mutual | · | · | · | · | · | · | · | · |
 | nested | · | · | · | · | · | · | · | · |
-| recursive | 9 | 20 | 34 | 8 | 29 | 39 | · | 30 |
-| reflexive (an argument is a function into the type) | 6 | 15 | 25 | · | 15 | 22 | · | 16 |
-| in `Prop` | 9 | 17 | 51 | 15 | 33 | 55 | · | 35 |
-| structure-like (one constructor, no indices, not recursive): eta for structures | · | 6 | 22 | 46 | 47 | 57 | · | 49 |
+| recursive | 9 | 20 | 42 | 8 | 29 | 42 | · | 30 |
+| reflexive (an argument is a function into the type) | 6 | 15 | 30 | · | 15 | 24 | · | 16 |
+| in `Prop` | 9 | 17 | 57 | 15 | 33 | 56 | · | 35 |
+| structure-like (one constructor, no indices, not recursive): eta for structures | · | 6 | 23 | 46 | 47 | 58 | · | 49 |
 | structure-like with no fields (unit-like) | · | · | · | 2 | 2 | 2 | · | 2 |
-| uses a primitive projection (`Expr.proj`) | 48 | 60 | 314 | 91 | 191 | 340 | · | 178 |
+| uses a primitive projection (`Expr.proj`) | 48 | 60 | 341 | 91 | 191 | 354 | · | 178 |
 | K-like recursor (a `Prop` type, one constructor, no fields) | · | · | · | 3 | 3 | 3 | · | 3 |
-| uses a K-like recursor | · | · | 42 | 39 | 23 | 39 | · | 30 |
+| uses a K-like recursor | · | · | 43 | 39 | 23 | 40 | · | 30 |
 | recursor of a `Prop` type into every sort (large elimination) | · | 2 | 15 | 6 | 8 | 18 | · | 10 |
-| uses one at a motive sort other than `Prop` | · | 4 | 47 | 10 | 8 | 11 | · | 8 |
+| uses one at a motive sort other than `Prop` | · | 4 | 48 | 10 | 8 | 12 | · | 8 |
 | **Universes** | | | | | | | | |
 | universe-polymorphic declarations | 36 | 185 | 291 | 433 | 433 | 481 | · | 445 |
 | mentions `Prop` (`Sort 0`) | 119 | 168 | 1174 | 248 | 332 | 711 | 3 | 335 |
@@ -360,7 +362,7 @@ Declarations with each feature (static rows), or re-checks that show it (dynamic
 | names `Nat.mod` | · | · | · | 1 | 1 | 1 | · | 1 |
 | names `Nat.gcd` | · | · | · | · | · | · | · | · |
 | names `Nat.beq` | · | · | 1 | 10 | 10 | 10 | · | 10 |
-| names `Nat.ble` | 3 | 8 | 13 | 11 | 17 | 15 | · | 16 |
+| names `Nat.ble` | 3 | 8 | 16 | 11 | 17 | 15 | · | 16 |
 | names `Nat.land` | · | · | · | · | · | · | · | · |
 | names `Nat.lor` | · | · | · | · | · | · | · | · |
 | names `Nat.xor` | · | · | · | · | · | · | · | · |
@@ -389,7 +391,7 @@ Declarations with each feature (static rows), or re-checks that show it (dynamic
 | names `Eq` | 112 | 292 | 1041 | 228 | 327 | 578 | 346 | 655 |
 | names `HEq` | 50 | 70 | 186 | 47 | 104 | 135 | 1 | 79 |
 | **Other** | | | | | | | | |
-| named `…._unsafe_rec` | 15 | 22 | 80 | · | 15 | · | · | · |
+| named `…._unsafe_rec` | 15 | 22 | 90 | · | 15 | · | · | · |
 | a free variable or metavariable (never expected) | · | · | · | · | · | · | · | · |
 
 ### Static: where the closure of the derivation theorems has each feature
@@ -412,7 +414,7 @@ The first declarations with the feature, and a shortest chain of uses from a der
 | structure-like with no fields (unit-like) | 2 | `PUnit`, `True` | `PM.CoupleGives.givenY` → `PM.Arg.app` → `PM.Arg.below` → `PUnit` |
 | uses a primitive projection (`Expr.proj`) | 340 | `Add.add`, `And.left`, `And.right` | `PM.Pf.orE_schema` → `instHAdd` → `Add.add` |
 | K-like recursor (a `Prop` type, one constructor, no fields) | 3 | `Eq.rec`, `HEq.rec`, `True.rec` | `PM.F9.exEx_of_insts` → `Eq.rec` |
-| uses a K-like recursor | 39 | `Eq.casesOn`, `Eq.mp`, `Eq.mpr` | `PM.F9.exch_plus` → `Eq.casesOn` |
+| uses a K-like recursor | 40 | `Eq.casesOn`, `Eq.mp`, `Eq.mpr` | `PM.F9.exch_plus` → `Eq.casesOn` |
 | recursor of a `Prop` type into every sort (large elimination) | 18 | `And.rec`, `Eq.rec`, `False.rec` | `PM.q52_42` → `And` → `And.rec` |
 | uses one at a motive sort other than `Prop` | 11 | `And.casesOn`, `Eq.casesOn`, `Eq.mp` | `PM.F9.exch_imp_prenex` → `And.casesOn` |
 | universe-polymorphic declarations | 481 | `Add`, `Add.add`, `Add.mk` | `PM.Pf.orE_schema` → `instAddNat` → `Add` |
@@ -431,10 +433,10 @@ The first declarations with the feature, and a shortest chain of uses from a der
 | uses `let` | 1183 | `List.eraseDupsBy.loop.eq_def`, `Nat.add_le_add_left`, `Nat.ble_eq_true_of_le` | `PM.complete` → `PM.mem_eraseDups'` → `PM.mem_loop` → `PM.mem_loop._f` → `List.eraseDupsBy.loop.eq_def` |
 | Nat literals | 608 | `Array.empty`, `BitVec.casesOn`, `BitVec.decEq` | `PM.F9.WithSwitchDrinker.t1_6_aaa` → `String` → `String.ofByteArray` → `ByteArray.IsValidUTF8` → `ByteArray.IsValidUTF8.intro` → `List.utf8Encode` → `List.toByteArray` → `ByteArray.empty` → `ByteArray.emptyWithCapacity` → `Array.empty` |
 | String literals | 257 | `PM.F9.Asserted.eId`, `PM.F9.Drinker.tEM`, `PM.F9.Drinker.tStep` | `PM.F9.distrib_all` → `PM.F9.rep_all` → `PM.F9.rep_of_rules` → `PM.F9.OrderOf.self` → `PM.F9.OrderOf.self._f` → `PM.F9.Asserted.eId` |
-| names `Nat` | 971 | `Array.empty`, `Array.emptyWithCapacity`, `BitVec` | `PM.F9.WithSwitchDrinker.t1_6_aaa` → `String` → `String.ofByteArray` → `ByteArray.IsValidUTF8` → `ByteArray.IsValidUTF8.intro` → `List.utf8Encode` → `List.toByteArray` → `ByteArray.empty` → `ByteArray.emptyWithCapacity` → `Array.empty` |
+| names `Nat` | 1019 | `Array.empty`, `Array.emptyWithCapacity`, `BitVec` | `PM.F9.WithSwitchDrinker.t1_6_aaa` → `String` → `String.ofByteArray` → `ByteArray.IsValidUTF8` → `ByteArray.IsValidUTF8.intro` → `List.utf8Encode` → `List.toByteArray` → `ByteArray.empty` → `ByteArray.emptyWithCapacity` → `Array.empty` |
 | names `Nat.zero` | 49 | `Nat.add_pos_right`, `Nat.brecOn.go`, `Nat.casesOn` | `PM.F9.WithSwitchDrinker.t1_6_aaa` → `String` → `String.ofByteArray` → `ByteArray.IsValidUTF8` → `ByteArray.IsValidUTF8.intro` → `List.utf8Encode` → `String.utf8EncodeChar` → `UInt8.ofNat` → `BitVec.ofNat` → `BitVec.ofNat._proof_1` → `Nat.pow_pos` → `Nat.pow_pos._f` → `Nat.mul_pos` → `Nat.add_pos_right` |
 | names `Nat.succ` | 148 | `Nat.add_lt_add_left`, `Nat.add_pos_right`, `Nat.add_succ` | `PM.nthAx_of_full` → `PM.admitsLowerApp_of` → `Nat.add_lt_add_left` |
-| names `String` | 186 | `PM.F.below`, `PM.F.brecOn.go`, `PM.F.casesOn` | `PM.F9.f10_01` → `PM.F.toE` → `PM.F.brecOn` → `PM.F.below` |
+| names `String` | 196 | `PM.CQF.atom`, `PM.CQF.below`, `PM.CQF.brecOn.go` | `PM.CThm.tr` → `PM.CQF` → `PM.CQF.atom` |
 | names `Char` | 88 | `ByteArray.IsValidUTF8.intro`, `ByteArray.IsValidUTF8.rec`, `Char.casesOn` | `PM.F9.WithSwitchDrinker.t1_6_aaa` → `String` → `String.ofByteArray` → `ByteArray.IsValidUTF8` → `ByteArray.IsValidUTF8.intro` |
 | names `Nat.add` | 7 | `Nat.add_pos_right`, `instAddNat`, `Nat.add_assoc._f` | `PM.F9.WithSwitchDrinker.t1_6_aaa` → `String` → `String.ofByteArray` → `ByteArray.IsValidUTF8` → `ByteArray.IsValidUTF8.intro` → `List.utf8Encode` → `String.utf8EncodeChar` → `UInt8.ofNat` → `BitVec.ofNat` → `BitVec.ofNat._proof_1` → `Nat.pow_pos` → `Nat.pow_pos._f` → `Nat.mul_pos` → `Nat.add_pos_right` |
 | names `Nat.sub` | 3 | `Nat.sub_le`, `Nat.succ_sub_succ_eq_sub`, `instSubNat` | `PM.F9.WithSwitchDrinker.t1_6_aaa` → `String` → `String.ofByteArray` → `ByteArray.IsValidUTF8` → `ByteArray.IsValidUTF8.intro` → `List.utf8Encode` → `String.utf8EncodeChar` → `Nat.instDiv` → `Nat.div` → `Nat.div.go` → `Nat.div.go._f` → `Nat.div_rec_fuel_lemma` → `Nat.div_rec_lemma` → `Nat.sub_lt` → `Nat.sub_le` |
@@ -446,8 +448,8 @@ The first declarations with the feature, and a shortest chain of uses from a der
 | names `Nat.pow` | 2 | `instNatPowNat`, `Nat.pow_pos._f` | `PM.F9.PrenexSwitch.t1_3` → `PM.F9.form` → `Char.ofNat` → `BitVec.ofNatLT` → `instNatPowNat` |
 | names `Decidable.decide` | 60 | `PM.F9.Drinker.tEM_thm`, `PM.F9.Drinker.tStep_thm`, `PM.F9.Herbrand.tAbsorbEl_thm` | `PM.F9.Drinker.tEM_thm` |
 | names `of_decide_eq_true` (a proof by `decide`) | 55 | `PM.F9.Drinker.tEM_thm`, `PM.F9.Drinker.tStep_thm`, `PM.F9.Herbrand.tAbsorbEl_thm` | `PM.F9.Drinker.tEM_thm` |
-| names `Eq` | 578 | `BitVec.decEq`, `BitVec.noConfusion`, `Bool.decEq` | `PM.F9.PrenexSwitch.t1_3` → `instDecidableEqChar` → `instDecidableEqUInt32` → `UInt32.decEq` → `instDecidableEqBitVec` → `BitVec.decEq` |
-| names `HEq` | 135 | `BitVec.noConfusion`, `BitVec.noConfusionType`, `HEq.rec` | `PM.F9.PrenexSwitch.t1_3` → `instDecidableEqChar` → `instDecidableEqUInt32` → `UInt32.decEq` → `instDecidableEqBitVec` → `BitVec.decEq` → `BitVec.decEq._proof_2` → `BitVec.noConfusion` |
+| names `Eq` | 595 | `BitVec.decEq`, `BitVec.noConfusion`, `Bool.decEq` | `PM.F9.PrenexSwitch.t1_3` → `instDecidableEqChar` → `instDecidableEqUInt32` → `UInt32.decEq` → `instDecidableEqBitVec` → `BitVec.decEq` |
+| names `HEq` | 139 | `BitVec.noConfusion`, `BitVec.noConfusionType`, `HEq.rec` | `PM.F9.PrenexSwitch.t1_3` → `instDecidableEqChar` → `instDecidableEqUInt32` → `UInt32.decEq` → `instDecidableEqBitVec` → `BitVec.decEq` → `BitVec.decEq._proof_2` → `BitVec.noConfusion` |
 
 ### Static: universe levels above `Type` in the closure of D
 
@@ -494,6 +496,8 @@ Declarations of the closure of D with a node at a universe level of 2 or more (`
 | `List.hasDecEq._proof_6` |  | `rfl.{succ (succ u_1)}` | `PM.F9.WithSwitchDrinker.t1_6_aaa` → `instDecidableEqString` → `String.decEq` → `instDecidableEqList` → `List.hasDecEq._proof_6` |
 | `PM.Arg.Sym` |  | `PM.Arg.brecOn.{2}` | `PM.CoupleGives.givenY` → `PM.Arg.Sym` |
 | `PM.Arg.below` |  | `PM.Arg.rec.{succ (max 1 u)}` | `PM.CoupleGives.givenY` → `PM.Arg.app` → `PM.Arg.below` |
+| `PM.CQF.below` |  | `PM.CQF.rec.{succ (max 1 u)}` | `PM.CThm.tr` → `PM.CQF.tr` → `PM.CQF.brecOn` → `PM.CQF.below` |
+| `PM.CTy.below` |  | `PM.CTy.rec.{succ (max 1 u)}` | `PM.CThm.tr` → `PM.CTy.tr` → `PM.CTy.brecOn` → `PM.CTy.below` |
 | `PM.F.below` |  | `PM.F.rec.{succ (max 1 u)}` | `PM.F9.f10_01` → `PM.F.toE` → `PM.F.brecOn` → `PM.F.below` |
 | `PM.QF.below` |  | `PM.QF.rec.{succ (max 1 u)}` | `PM.F9.toQ_toF9` → `PM.QF.brecOn` → `PM.QF.below` |
 | `PM.Ty.below` |  | `PM.Ty.rec.{succ (max 1 u)}` | `PM.WithoutRed.iff_ofPred` → `PM.Ty.ord` → `PM.Ty.brecOn` → `PM.Ty.below` |
@@ -541,7 +545,7 @@ Declarations re-checked, and among them those whose check unfolded a constant of
 | unfolded `Nat.mod` itself (an argument not a literal) | · | · | · | 1 (1) | 1 (1) | 1 (1) | · | 1 (1) |
 | unfolded `Nat.gcd` itself (an argument not a literal) | · | · | · | · | · | · | · | · |
 | unfolded `Nat.beq` itself (an argument not a literal) | · | 2 (1) | 4 (1) | 5 (1) | 5 (1) | 5 (1) | · | 5 (1) |
-| unfolded `Nat.ble` itself (an argument not a literal) | 1 (1) | · | 8 (1) | 7 (1) | 9 (1) | 14 (1) | · | 9 (1) |
+| unfolded `Nat.ble` itself (an argument not a literal) | 1 (1) | · | 11 (1) | 7 (1) | 9 (1) | 14 (1) | · | 9 (1) |
 | unfolded `Nat.land` itself (an argument not a literal) | · | · | · | · | · | · | · | · |
 | unfolded `Nat.lor` itself (an argument not a literal) | · | · | · | · | · | · | · | · |
 | unfolded `Nat.xor` itself (an argument not a literal) | · | · | · | · | · | · | · | · |
@@ -552,7 +556,7 @@ Declarations re-checked, and among them those whose check unfolded a constant of
 
 The heaviest checks (unfoldings): (a) `PM.F9.PrintedDrinker.t1_6` 46216; (a) `PM.not_qthm_star37_706_without_ext` 42042; (a) `PM.not_qthm_star37_707_without_ext` 42042; checks `PM.check_s5_53_tautology` 7740; checks `PM.check_s4_38_tautology` 6962; checks `PM.check_s4_39_tautology` 6956.
 
-In the closure of D, unfolded a recursor (iota reduction): `Array.rec`, `BitVec.rec`, `Bool.rec`, `ByteArray.rec`, `Decidable.rec`, `Eq.rec`, `List.rec`, `Nat.rec` and 18 more.
+In the closure of D, unfolded a recursor (iota reduction): `Array.rec`, `BitVec.rec`, `Bool.rec`, `ByteArray.rec`, `Decidable.rec`, `Eq.rec`, `List.rec`, `Nat.rec` and 20 more.
 
 In the closure of D, unfolded a definition marked `@[irreducible]`: `Nat.modCore`.
 

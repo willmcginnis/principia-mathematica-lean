@@ -99,6 +99,8 @@ proofClosure Nat.below
 proofClosure PM.Arg.Sym
 proofClosure PM.Arg.Sym._f
 proofClosure PM.Arg.below
+proofClosure PM.CQF.below
+proofClosure PM.CTy.below
 proofClosure PM.F.below
 proofClosure PM.F9.EExpr.below
 proofClosure PM.F9.EF.below

@@ -72,8 +72,9 @@ What the soundness and consistency theorems show, and what they do not. These li
   (`qthmWith_sound`, `PM/Reducibility/Extension.lean`).
 - Other forms of the axiom of reducibility (`PM/Reducibility/`; [PM_CLAIMS.md](PM_CLAIMS.md), B12–B14). We
   examine two extensions separately, each starting from a system without ✱12·1 and ✱12·11. One adds `CombAx`
-  (B13), the other `NthAx` (B14), through `QThmWith S Ax`. The class assumption of B12 has no faithful
-  formulation here so far. In `ordStruct` PM's alternative axiom of p. 61, on combinations and disjunctions of
+  (B13), the other `NthAx` (B14), through `QThmWith S Ax`. The class assumption of B12 is stated over
+  types that include classes; its structures, in which each type has finitely many values, are in
+  `PM/Reducibility/ExistenceOfClasses.lean`. In `ordStruct` PM's alternative axiom of p. 61, on combinations and disjunctions of
   predicates, is true and ✱12·1 false for a second-order function of individuals, since the predicates are the
   constants. In the Cohen model the form with functions of a fixed n-th order is valid if the order chosen is
   above the lowest at every type of argument and, for functions of two arguments, at every pair of types
@@ -157,6 +158,11 @@ What the soundness and consistency theorems show, and what they do not. These li
   for all matrices given so, and without ✱12·1, x = y gives ψx ≡ ψy at every type for every function ψ written out from
   matrices in function variables of one or two arguments (`iff_written`, `PM/WithoutRed/Written.lean`;
   [REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md)).
+- An exotic term can also use one variable as a function and as a class, where the variables for classes have the range of
+  those for functions, as in the comparison of ✱12·1 with the existence of classes. With the identity of classes that have
+  the same members, such a term proves a sentence without classes that ✱12·1 and ✱12·11 do not prove
+  (`existence_identity_not_conservative`, `PM/Reducibility/ClassContrasts.lean`;
+  [CLASSES_GIVE_REDUCIBILITY.md](CLASSES_GIVE_REDUCIBILITY.md#if-classes-with-the-same-members-are-identical)).
 - But there is no adequacy theorem: no translation shows that `QF`/`QThm` correspond exactly to PM's finite
   formulas and derivations. The theorems are stated for arbitrary φ, so they also hold for these terms.
 

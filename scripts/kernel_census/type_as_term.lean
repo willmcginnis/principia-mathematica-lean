@@ -44,6 +44,8 @@ def metatheoryModules : List Name := [`PM.Complete, `PM.Star2, `PM.Systems, `PM.
   `PM.WithoutRed.NoComprehension,
   `PM.StylesDiffer, `PM.Models.Tables, `PM.Reducibility.Extension,
   `PM.Reducibility.Combination, `PM.Reducibility.NthOrder, `PM.Reducibility.Classes,
+  `PM.Reducibility.ClassTypes, `PM.Reducibility.ExistenceOfClasses,
+  `PM.Reducibility.ClassContrasts,
   `PM.Found9.ToStar10, `PM.Found9.FromStar10, `PM.Found9.Equiv, `PM.Found9.Herbrand,
   `PM.Found9.Expr, `PM.Found9.Completeness, `PM.Found9.RepPrenex, `PM.Found9.RepOneVar,
   `PM.Found9.Orders, `PM.Found9.RepAll, `PM.Found9.NoDummy,

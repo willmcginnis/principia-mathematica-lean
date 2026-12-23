@@ -79,11 +79,14 @@ import PM.Exotic
 import PM.IdentLowest
 -- the forms of the axiom of reducibility that PM compares with ✱12·1 (Introduction pp. 60–62): systems
 -- with further primitive propositions, "any combination or disjunction of predicates", functions of a
--- fixed n-th order, and why classes as objects are not stated; two-valued structures used for them
+-- fixed n-th order, and the axiom from the existence of classes; two-valued structures used for them
 import PM.Reducibility.Extension
 import PM.Reducibility.Combination
 import PM.Reducibility.NthOrder
 import PM.Reducibility.Classes
+import PM.Reducibility.ClassTypes
+import PM.Reducibility.ExistenceOfClasses
+import PM.Reducibility.ClassContrasts
 import PM.Models.Tables
 -- which propositions need ✱12·1, ✱12·11 (docs/REDUCIBILITY_MAP.md)
 import PM.WithoutRed.Selected
