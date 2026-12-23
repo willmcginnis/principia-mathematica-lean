@@ -310,8 +310,8 @@ theorem tr_induct {j p q g : Nat} (hj : j + 1 ≤ N) (hp : p + 1 ≤ N) (hq : q 
     (Tr.all (a := .fn1 .ind) hp fun _ _ hη => Tr.all (a := .ind) h0 fun _ _ hy => Tr.all (a := .fn1 .ind) hq fun _ _ hζ =>
       (Tr.all (a := .ind) h0 fun _ _ hx => (Tr.app1 hζ hx).iff ((Tr.app1 hη hx).or (tr_ident h1 hx hy))).imp
         ((Tr.app1 hμ hη).imp (Tr.app1 hμ hζ)))).imp (Tr.app1 (l := j) hμ hγ)
-/-- ✱89·17 is not a theorem of `Full`, with the order 3 or a higher one for "inductive", if α is of higher order than that, than γ and than
-    the classes η and η ∪ ι‘y. In the structure all individuals together are an inductive class, and the class of those that are bounded
+/-- ✱89·17 is not a theorem of `Full`, with the order 3 or a higher one for "inductive", if α is of higher order than that and than the
+    classes η and η ∪ ι‘y; γ may be of any order. In the structure all individuals together are an inductive class, and the class of those that are bounded
     in all the chains has not the members of a class of the second order, as ✱89·12 would require. -/
 theorem not_89_17 {j p q g i : Nat} (hj : 2 ≤ j) (h1 : j < i) (hp : p < i) (hq : q < i) :
     ¬ ∀ V : Vars, BThm (V := V) Full (p89_17 j p q g i) := fun H =>
