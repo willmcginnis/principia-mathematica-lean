@@ -779,7 +779,6 @@ import PM
 #print axioms PM.qpickSecond
 #print axioms PM.qputCouple
 #print axioms PM.qexCouple
-#print axioms PM.qexCoupleIf
 #print axioms PM.qexThroughCouple
 #print axioms PM.qdescEx
 #print axioms PM.PairExt.ofExt
@@ -4738,7 +4737,6 @@ import PM
 #print axioms PM.qextDotTwo
 #print axioms PM.qextTwoR
 #print axioms PM.qgivenDotTwo
-#print axioms PM.qgivenTwoR
 #print axioms PM.q56_1
 #print axioms PM.qdotElim
 #print axioms PM.qdotElim2
@@ -4748,7 +4746,6 @@ import PM
 #print axioms PM.qzeroRIs
 #print axioms PM.q56_104
 #print axioms PM.q56_11
-#print axioms PM.qtwoRElim
 #print axioms PM.qsidesMeet
 #print axioms PM.qsidesOne
 #print axioms PM.q56_111

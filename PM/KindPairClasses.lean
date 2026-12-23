@@ -3,9 +3,10 @@ import PM.Star55
   What ✱56 uses of the earlier chapters for things of any kind, beside what PM/Star55.lean and the files it imports
   have.
 
-  What was missing. The Dem.s and hints of ✱56, or our proofs, need besides ✱14·124 for zRw, R a relation between
-  things of any two kinds; ✱37·106 for a relation that belongs to a function; two members of ✱33·24; the sides of ✱51·4
-  for the class that ι'x is; and steps under (∃x, y) for a proposition about a relation x ↓ y. They are here, once for
+  What was missing. The Dem.s and hints of ✱56, or our proofs, need besides ✱13·172, and ✱14·124 for zRw, R a
+  relation between things of any two kinds; ✱37·106 for a relation that belongs to a function; ✱33·24 for the classes that
+  D'R and ᗡ'R are; ✱51·4 from left to right, for the class that ι'x is; and steps under (∃x, y) for a proposition about a
+  relation x ↓ y. They are here, once for
   the kinds that `Arg` lists (PM/Star38.lean).
 
   Names are as in PM/KindUnits.lean: `qsym14_124` is the analogue of ✱14·124. Each docstring says which numbered
@@ -126,19 +127,12 @@ theorem qputCouple [Reducibility S] (hx : QThm S (symGiven x)) (hy : QThm S (sym
     QThm S (imp (symCouple x y fun P => R =ₖ P) (iff (C R) (C (symPair x y)))) :=
   qsyl (qiffMp (qcouple hx hy (Kind.ext_eqR (Arg.isKind (.rel k l)) R))) (hC R _)
 /-- What holds of ŷ(y = x) ↑ ẑ(z = y) for every x and y holds of R if (∃x, y) . R = x ↓ y, for an extensional
-    proposition (✱11·11·35); -/
+    proposition (✱11·11·35). -/
 theorem qexCouple [Reducibility S] {C : Sym V (.rel k l) → QF V} (hC : Kind.Ext S (Arg.el (.rel k l)) C)
     (h : ∀ φ θ, QThm S (C (symPair (Arg.app k φ) (Arg.app l θ)))) (R : Sym V (.rel k l)) :
     QThm S (imp (symEx fun x => symEx fun y => symCouple x y fun P => R =ₖ P) (C R)) :=
   QThm.mp (q11_11 fun φ θ => qmprIff (qput (h φ θ))
     (qputCouple ((Arg.isKind k).red_p φ) ((Arg.isKind l).red_p θ) hC R)) (qiffMp (q11_35 _ _))
-/-- and what holds of it if Q(x, y) holds of R if (∃x, y) . Q(x, y) . R = x ↓ y. -/
-theorem qexCoupleIf [Reducibility S] {C : Sym V (.rel k l) → QF V} (hC : Kind.Ext S (Arg.el (.rel k l)) C)
-    {Q : Sym V k → Sym V l → QF V} (h : ∀ φ θ, QThm S (imp (Q (Arg.app k φ) (Arg.app l θ))
-      (C (symPair (Arg.app k φ) (Arg.app l θ))))) (R : Sym V (.rel k l)) :
-    QThm S (imp (symEx fun x => symEx fun y => QF.and (Q x y) (symCouple x y fun P => R =ₖ P)) (C R)) :=
-  QThm.mp (q11_11 fun φ θ => qmprIff (qsyl (QL.t3_26 _ _) (h φ θ))
-    (qsyl (QL.t3_27 _ _) (qputCouple ((Arg.isKind k).red_p φ) ((Arg.isKind l).red_p θ) hC R))) (qiffMp (q11_35 _ _))
 /-- `(∃R) : (∃x, y) . R = x ↓ y : GR : ≡ . (∃x, y) . G{ŷ(y = x) ↑ ẑ(z = y)}`, for an extensional G (✱11·55, ✱13·195). -/
 theorem qexThroughCouple [Reducibility S] {G : Sym V (.rel k l) → QF V} (hG : Kind.Ext S (Arg.el (.rel k l)) G) :
     QThm S (iff (symEx fun R => QF.and (symEx fun x => symEx fun y => symCouple x y fun P => R =ₖ P) (G R))

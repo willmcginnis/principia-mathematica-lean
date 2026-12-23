@@ -89,10 +89,8 @@ theorem qextDotTwo [Reducibility S] : Kind.Ext S (Arg.el (.rel k l)) (𝟐̇ₖ 
 theorem qextTwoR [Reducibility S] : Kind.Ext S (Arg.el (.rel k k)) (𝟐ᵣₖ : Sym V (.cls (.rel k k))) :=
   Kind.ext_ex fun _ => Kind.ext_ex fun _ => Kind.ext_and (Kind.ext_const _)
     (qextCouple fun _ => Kind.ext_eqL (Arg.isKind (.rel k k)) _)
-/-- So predicative functions give 2̇ -/
+/-- So a predicative function gives 2̇. -/
 theorem qgivenDotTwo [Reducibility S] : QThm S (symGiven (𝟐̇ₖ : Sym V (.cls (.rel k l)))) := Arg.given_of_ext qextDotTwo
-/-- and 2ᵣ. -/
-theorem qgivenTwoR [Reducibility S] : QThm S (symGiven (𝟐ᵣₖ : Sym V (.cls (.rel k k)))) := Arg.given_of_ext qextTwoR
 
 /-! ## ✱56·1 to ✱56·122 -/
 
@@ -155,12 +153,6 @@ theorem q56_11 [Reducibility S] (R : Sym V (.rel k k)) :
     QThm S (iff (R ∈ₖ 𝟐ᵣₖ) (symEx fun x => symEx fun y => QF.and (x ≠ₖ y) (symCouple x y fun P => R =ₖ P))) :=
   qsymMem qextTwoR (QThm.mp (q11_11 fun φ θ => qsyl (QL.t3_27 _ _) (qsyl
     (qeqCoupleGiven R (Arg.app k φ) (Arg.app k θ)) (QL.t3_26 _ _))) (qiffMp (q11_35 _ _)))
-/-- What holds of the relation of x ↓ y for every x and y with x ≠ y holds of every R ∈ 2ᵣ, for an extensional
-    proposition. -/
-theorem qtwoRElim [Reducibility S] {C : Sym V (.rel k k) → QF V} (hC : Kind.Ext S (Arg.el (.rel k k)) C)
-    (h : ∀ φ θ, QThm S (imp (Arg.app k φ ≠ₖ Arg.app k θ) (C (symPair (Arg.app k φ) (Arg.app k θ)))))
-    (R : Sym V (.rel k k)) : QThm S (imp (R ∈ₖ 𝟐ᵣₖ) (C R)) :=
-  qsyl (qiffMp (q56_11 R)) (qexCoupleIf hC (Q := fun x y => x ≠ₖ y) h R)
 
 section Sides
 variable (R : Sym V (.rel k k))

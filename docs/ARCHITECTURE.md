@@ -553,8 +553,7 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   0ᵣ (✱56·03) are macros. All 47 numbered propositions are proved.
   - 2̇ and 0ᵣ are for relations of things of any two kinds, and 2ᵣ for relations of things of one kind, as x ≠ y asks.
   - 0ᵣ stands for ι'Λ̇ and so is a description, as 0 is in PM/Star54.lean. Only ✱56·104 has it.
-  - What is proved of the relation of x ↓ y for all x and y holds of every R ∈ 2̇, if it is extensional in R (`qdotElim`), and
-    with x ≠ y likewise for 2ᵣ (`qtwoRElim`).
+  - What is proved of the relation of x ↓ y for all x and y holds of every R ∈ 2̇, if it is extensional in R (`qdotElim`).
   - Nine of the 47 have a condition that PM does not print, on one or two letters, and each letter has a counter-model without
     it ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)). ✱56·24 and ✱56·25 are proved given two variables that the
     formula does not show.
