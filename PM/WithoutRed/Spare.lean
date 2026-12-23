@@ -1,6 +1,7 @@
 import Lean
 import PM.WithoutRed.Steps
 import PM.WithoutRed.Constant
+import PM.WithoutRed.Presupposed
 /-!
   Meta code that turns a proof using ✱12·1 or ✱12·11 into one that does not, where it can, and that finds a written
   formula at which a proposition fails without them (docs/REDUCIBILITY_MAP.md). It is not part of any argument: it
@@ -37,6 +38,13 @@ structure Ctx where
   q : Expr
   /-- proof of `Matrices S`, for letters that stand for written formulas -/
   matrices : Option Expr := none
+  /-- whether apparent functions are granted, and a proof of `Presupposes w S`, if formulas with apparent variables are granted too: w is
+      `extent lo` -/
+  more : Option (Bool × Expr) := none
+  /-- whether `norm` takes off every `∼∼` -/
+  tidy : Bool := false
+  /-- a value of the type, in a structure where one is at hand: `norm` then takes off a quantifier whose variable does not occur -/
+  value : Expr → MetaM (Option Expr) := fun _ => return none
 structure St where
   memo : Std.HashMap Expr Expr := {}
 abbrev M := ReaderT Ctx (StateRefT St MetaM)
@@ -188,6 +196,77 @@ partial def built2 (a b x y p : Expr) : M Expr := do
       return mkAppN (mkConst ``Built2.all) #[V, qq, a, b, τ, ← mkLambdaFVars #[x, y, z] c, reflTrue, ← ordLeMax τ a b mx, ← mkLambdaFVars #[z] h]
   | _ => throwError "not built: {p}"
 
+/-! Formulas with apparent variables (PM/WithoutRed/Presupposed.lean), at types that are given in full -/
+/-- the apparent variables granted: individuals only, or those too that an argument presupposes -/
+def extent (lo : Bool) : Expr := mkConst (if lo then ``Apparent.presupposed else ``Apparent.individuals)
+/-- the order of a type, if it is given in full -/
+partial def ordOf (τ : Expr) : MetaM Nat := do
+  let τ ← whnfR τ
+  let num (k : Expr) : MetaM Nat := do
+    let some n ← getNatValue? (← whnfD k) | throwError "order: {k}"
+    return n
+  match τ.getAppFnArgs with
+  | (``Ty.ind, _) => return 0
+  | (``Ty.fn1, #[a, k]) => return (← ordOf a) + 1 + (← num k)
+  | (``Ty.fn2, #[a, b, k]) => return max (← ordOf a) (← ordOf b) + 1 + (← num k)
+  | _ => throwError "order: {τ}"
+/-- does an argument of type a bring the totality τ (`PM.WithoutRed.brings`)? -/
+partial def brings (a τ : Expr) : MetaM Bool := do
+  let a ← whnfR a
+  if ← isDefEq a τ then return true
+  match a.getAppFnArgs with
+  | (``Ty.fn1, #[b, _]) => brings b τ
+  | (``Ty.fn2, #[b, c, _]) => return (← brings b τ) || (← brings c τ)
+  | _ => return false
+/-- p as a `Frm`, the places being these variables, the first innermost, each with its type; n is the highest order of an
+    argument, and args are the types of the arguments -/
+partial def frm (lo : Bool) (n : Nat) (args : List Expr) (places : List (Expr × Expr)) (p : Expr) : M Expr := do
+  let V := (← read).V
+  let ty := mkConst ``Ty
+  let Γ := places.foldr (fun (_, τ) l => mkApp3 (mkConst ``List.cons [.zero]) ty τ l) (mkApp (mkConst ``List.nil [.zero]) ty)
+  let place? (t : Expr) : Option (Expr × Expr) := Id.run do
+    let some i := places.findIdx? (·.1 == t) | return none
+    let τ := places[i]!.2
+    let ctx (j : Nat) := (places.drop j).foldr (fun (_, τ) l => mkApp3 (mkConst ``List.cons [.zero]) ty τ l) (mkApp (mkConst ``List.nil [.zero]) ty)
+    let mut e := mkApp2 (mkConst ``Place.z) τ (ctx (i + 1))
+    for j in (List.range i).reverse do e := mkAppN (mkConst ``Place.s) #[places[j]!.2, τ, ctx (j + 1), e]
+    return some (e, τ)
+  let term (a t : Expr) : M (Expr × Bool) := do
+    let t ← whnfR t
+    if let some (e, _) := place? t then return (mkAppN (mkConst ``Term.place) #[V, Γ, a, e], true)
+    if places.any fun (x, _) => t.containsFVar x.fvarId! then throwError "not written: {t}"
+    return (mkAppN (mkConst ``Term.var) #[V, Γ, a, t], false)
+  let p ← qf p
+  match p.getAppFnArgs with
+  | (``QF.neg, #[_, q]) => return mkApp3 (mkConst ``Frm.neg) V Γ (← frm lo n args places q)
+  | (``QF.or, #[_, q, r]) => return mkApp4 (mkConst ``Frm.or) V Γ (← frm lo n args places q) (← frm lo n args places r)
+  | (``QF.app1, #[_, a, k, f, x]) =>
+    let τ := mkApp2 (mkConst ``Ty.fn1) a k
+    let (f', _) ← term τ f
+    let (x', i) ← term a x
+    unless (← ordOf τ) ≤ n + 1 do throwError "a letter of higher order: {p}"
+    if i then unless ← isDefEq k (mkNatLit 0) do throwError "a letter of higher order: {p}"
+    return mkAppN (mkConst ``Frm.app1) #[V, Γ, a, k, f', x']
+  | (``QF.app2, #[_, a, b, k, f, x, y]) =>
+    let τ := mkApp3 (mkConst ``Ty.fn2) a b k
+    let (f', _) ← term τ f
+    let (x', i) ← term a x
+    let (y', j) ← term b y
+    unless (← ordOf τ) ≤ n + 1 do throwError "a letter of higher order: {p}"
+    if i || j then unless ← isDefEq k (mkNatLit 0) do throwError "a letter of higher order: {p}"
+    return mkAppN (mkConst ``Frm.app2) #[V, Γ, a, b, k, f', x', y']
+  | (``QF.all, #[_, τ, f]) =>
+    unless (← ordOf τ) == 0 || (lo && (← args.anyM (brings · τ))) do throwError "an apparent variable not granted: {τ}"
+    withLocalDeclD `z (mkApp V τ) fun z => do
+      return mkApp4 (mkConst ``Frm.all) V Γ τ (← frm lo n args ((z, τ) :: places) (beta1 f z))
+  | (``QF.atom, #[_, P, xs]) =>
+    if places.any fun (x, _) => xs.containsFVar x.fvarId! then throwError "not written: {p}"
+    let ind := mkConst ``Ty.ind
+    let f := .lam `x (mkApp V ind) (mkAppN (mkConst ``Term.var) #[V, Γ, ind, .bvar 0]) .default
+    return mkAppN (mkConst ``Frm.atom) #[V, Γ, P, ← mkAppM ``List.map #[f, xs]]
+  | _ => throwError "not written: {p}"
+def reflT : Expr := mkApp2 (mkConst ``Eq.refl [1]) (mkConst ``Bool) (mkConst ``Bool.true)
+
 /-- `neg (all fun φ => neg (and (A φ) (G φ)))` with A the definition of a class or relation -/
 def clsForm? (p : Expr) : M (Option (Bool × Expr × Expr × Expr)) := do
   let (``QF.neg, #[_, q]) := p.getAppFnArgs | return none
@@ -285,6 +364,47 @@ def repForm? (p : Expr) : M (Option (Bool × Expr × Expr)) := do
           return some (false, mkApp2 (mkConst ``Prod.mk) a b, ← mkLambdaFVars #[x, y] l)
     | _, _ => return none
 
+/-- `(∃φ) . Aφ . Gφ` with φ of a type τ: τ, and A and G as functions of φ -/
+def exForm? (V p : Expr) : MetaM (Option (Expr × Expr × Expr)) := do
+  let (``QF.neg, #[_, q]) := p.getAppFnArgs | return none
+  let (``QF.all, #[_, τ, f]) := (← qf q).getAppFnArgs | return none
+  withLocalDeclD `φ (mkApp V τ) fun φ => do
+    let (``QF.neg, #[_, c]) := (← qf (beta1 f φ)).getAppFnArgs | return none
+    let (``QF.neg, #[_, d]) := (← qf c).getAppFnArgs | return none
+    let (``QF.or, #[_, nA, nG]) := (← qf d).getAppFnArgs | return none
+    let (``QF.neg, #[_, A]) := (← qf nA).getAppFnArgs | return none
+    let (``QF.neg, #[_, G]) := (← qf nG).getAppFnArgs | return none
+    return some (τ, ← mkLambdaFVars #[φ] A, ← mkLambdaFVars #[φ] G)
+/-- the sides of p ≡ q -/
+def iffForm? (p : Expr) : MetaM (Option (Expr × Expr)) := do
+  let (``QF.neg, #[_, r]) := (← qf p).getAppFnArgs | return none
+  let (``QF.or, #[_, l, _]) := (← qf r).getAppFnArgs | return none
+  let (``QF.neg, #[_, l]) := (← qf l).getAppFnArgs | return none
+  let (``QF.or, #[_, nl, rr]) := (← qf l).getAppFnArgs | return none
+  let (``QF.neg, #[_, ll]) := (← qf nl).getAppFnArgs | return none
+  return some (ll, rr)
+
+/-- `χ!z ≡_z Kz`, or for two: K -/
+def fiffRight? (V χ p : Expr) (two : Bool) : MetaM (Option Expr) := do
+  let (``QF.all, #[_, τ, f]) := (← qf p).getAppFnArgs | return none
+  withLocalDeclD `z (mkApp V τ) fun z => do
+    if two then
+      let (``QF.all, #[_, σ, g]) := (← qf (beta1 f z)).getAppFnArgs | return none
+      withLocalDeclD `w (mkApp V σ) fun w => do
+        let some (l, r) ← iffForm? (beta1 g w) | return none
+        let l ← qf l
+        unless l.isAppOf ``QF.app2 && l.getArg! 4 == χ && l.getArg! 5 == z && l.getArg! 6 == w && !r.containsFVar χ.fvarId! do return none
+        return some (← mkLambdaFVars #[z, w] r)
+    else
+      let some (l, r) ← iffForm? (beta1 f z) | return none
+      let l ← qf l
+      unless l.isAppOf ``QF.app1 && l.getArg! 3 == χ && l.getArg! 4 == z && !r.containsFVar χ.fvarId! do return none
+      return some (← mkLambdaFVars #[z] r)
+/-- propositions that say what a relation between classes, relations and individuals comes to, `αDR . ≡ . α = x̂{(∃y) . xRy}` and
+    the like. The program that uses them proves them first, under these names, for predicative letters and with quantifiers over
+    individuals granted. -/
+def rules : List Name := [`PM.q31_1, `PM.q32_1, `PM.q32_101, `PM.q33_1, `PM.q33_101, `PM.q33_102, `PM.q33_103, `PM.q37_101]
+def ruleName (n : Name) : Name := `RedMapRule ++ .mkSimple n.getString!
 mutual
 /-- `norm`, and `∼∼` taken off -/
 partial def norm' (p : Expr) : M (Expr × Option Expr) := do
@@ -299,6 +419,30 @@ partial def norm (p : Expr) : M (Expr × Option Expr) := do
   let p ← qf p
   if isT p then return (p, none)
   if let some r ← normCls p then return r
+  if (← read).more.isSome then
+    if let some r ← normMix p then return r
+    if let some r ← normRule p then return r
+    if let some r ← normDesc p then return r
+  if (← read).tidy then
+    -- a context that stays keeps its form, so that it can be recognized
+    if let some (one, a, ψ, G) ← clsForm? p then
+      let V := (← read).V
+      let normIn (q : Expr) : M (Expr × Expr) := do
+        let (q', h) ← norm q
+        return (q', ← match h with | some h => pure h | none => lem ``iff_refl' #[q])
+      let (G', k) ← withLocalDeclD `φ (← inferType G).bindingDomain! fun φ => do
+        let (g, k) ← normIn (beta1 G φ)
+        return (← mkLambdaFVars #[φ] g, ← mkLambdaFVars #[φ] k)
+      if one then
+        return ← withLocalDeclD `x (mkApp V a) fun x => do
+          let (q, h) ← normIn (beta1 ψ x)
+          let ψ' ← mkLambdaFVars #[x] q
+          return (← mkAppOptM ``QF.cls #[V, a, ψ', G'], some (← lem ``cls_congr #[a, ψ, ψ', G, G', ← mkLambdaFVars #[x] h, k]))
+      let a₁ := a.getArg! 0; let b := a.getArg! 1
+      return ← withLocalDeclD `x (mkApp V a₁) fun x => withLocalDeclD `y (mkApp V b) fun y => do
+        let (q, h) ← normIn (mkApp2 ψ x y).headBeta
+        let ψ' ← mkLambdaFVars #[x, y] q
+        return (← mkAppOptM ``QF.rel #[V, a₁, b, ψ', G'], some (← lem ``rel_congr #[a₁, b, ψ, ψ', G, G', ← mkLambdaFVars #[x, y] h, k]))
   match p.getAppFnArgs with
   | (``QF.neg, #[_, q]) =>
     let (q', h) ← norm q
@@ -306,6 +450,8 @@ partial def norm (p : Expr) : M (Expr × Option Expr) := do
     let base ← match h with
       | none => pure none
       | some h => pure (some (← lem ``iff_neg' #[q, q', h]))
+    if (← read).tidy then
+      if let (``QF.neg, #[_, r]) := q'.getAppFnArgs then return ← fold base (← lem ``not_not_iff #[r]) r
     if isF q' then return ← fold base (← lem ``iff_T #[p', ← lem ``Fm_thm #[]]) (← Tm)
     if let some (one, a, ψ) ← repForm? p' then
       try
@@ -343,6 +489,12 @@ partial def norm (p : Expr) : M (Expr × Option Expr) := do
     withLocalDeclD `z (mkApp (← read).V τ) fun z => do
       let b := beta1 f z
       let (b', h) ← norm b
+      if !b'.containsFVar z.fvarId! then
+        if let some v ← (← read).value τ then
+          let t ← lem ``all_idle #[τ, v, b']
+          let some h := h | return (b', some t)
+          let h ← lem ``iff_all' #[τ, ← mkLambdaFVars #[z] b, ← mkLambdaFVars #[z] b', ← mkLambdaFVars #[z] h]
+          return ← fold (some h) t b'
       match h with
       | none => return (p, none)
       | some h =>
@@ -353,6 +505,123 @@ partial def norm (p : Expr) : M (Expr × Option Expr) := do
           return (← Tm, some (← mkAppM ``qiffTrans #[h, t]))
         return (← mkQ ``QF.all #[τ, f'], some h)
   | _ => return (p, none)
+/-- an equivalence in the list of `rules` whose left side is p -/
+partial def normRule (p : Expr) : M (Option (Expr × Option Expr)) := do
+  let c ← read
+  let some (lo, hM) := c.more | return none
+  let some (τ, _, _) ← exForm? c.V p | return none
+  -- the relations of the rules hold between classes or relations, or one of these and an individual
+  let some (a, b) ← isPred2 τ | return none
+  if (← whnfR a).isConstOf ``Ty.ind && (← whnfR b).isConstOf ``Ty.ind then return none
+  let hM := if lo then mkAppN (mkConst ``Presupposes.individuals) #[c.V, c.S, extent true, hM] else hM
+  for n in rules do
+    let r := ruleName n
+    let some ci := (← getEnv).find? r | continue
+    let ty ← instantiateForall ci.type #[c.V, c.S, hM]
+    let (xs, _, t) ← forallMetaTelescope ty
+    let t := t.headBeta.appArg!
+    let some (l, _) ← pure (some (t.getAppArgs[1]!, ())) | continue
+    if ← withReducible (isDefEq (← qf l) p) then
+      let xs ← xs.mapM instantiateMVars
+      if xs.any (·.hasExprMVar) then continue
+      let q ← instantiateMVars t.getAppArgs[2]!
+      let h := mkAppN (mkConst r) (#[c.V, c.S, hM] ++ xs)
+      let (q', h') ← norm q
+      match h' with
+      | none => return some (q', some h)
+      | some h' => return some (q', some (← mkAppM ``qiffTrans #[h, h']))
+  return none
+/-- `[(ια)(Φα)] . f(ια)(Φα)` and `E!(ια)(Φα)` for a class or a relation, where Φα comes to α = K -/
+partial def normDesc (p : Expr) : M (Option (Expr × Option Expr)) := do
+  let c ← read
+  let V := c.V
+  let some low := c.low | return none
+  let (``QF.neg, #[_, q]) := p.getAppFnArgs | return none
+  let (``QF.all, #[_, τ, f]) := (← qf q).getAppFnArgs | return none
+  let one ← isPred1 τ
+  let two ← isPred2 τ
+  if one.isNone && two.isNone then return none
+  let r? : Option (Expr × Expr × Option Expr × Expr) ← withLocalDeclD `θ (mkApp V τ) fun θ => do
+    let (``QF.neg, #[_, body]) := (← qf (beta1 f θ)).getAppFnArgs | return none
+    let body ← qf body
+    let (A, G) ← match ← exForm? V p with
+      | some (_, A, G) => pure (beta1 A θ, some G)
+      | none => pure (body, none)
+    let (``QF.all, #[_, σ, g]) := (← qf A).getAppFnArgs | return none
+    unless ← withReducible (isDefEq σ τ) do return none
+    withLocalDeclD `χ (mkApp V τ) fun χ => do
+      let some (l, r) ← iffForm? (beta1 g χ) | return none
+      if l.containsFVar θ.fvarId! then return none
+      let idn ← if one.isSome then
+          mkAppM ``QF.clsEq #[← mkAppM ``QF.pf #[χ], ← mkAppM ``QF.pf #[θ]]
+        else mkAppM ``QF.relEq #[← mkAppM ``QF.pf2 #[χ], ← mkAppM ``QF.pf2 #[θ]]
+      unless ← withReducible (isDefEq r (← qf idn)) do return none
+      let (l', h) ← norm l
+      let some K ← fiffRight? V χ l' two.isSome | return none
+      let h ← match h with | some h => pure h | none => lem ``iff_refl' #[l]
+      return some (← mkLambdaFVars #[χ] l, K, G, ← mkLambdaFVars #[χ] h)
+  let some (Φ, K, G, h) := r? | return none
+  let mk (n : Name) (args : Array Expr) : M Expr := do
+    mkAppOptM n (#[some V, some c.S] ++ (if one.isSome then #[none] else #[none, none]) ++ #[some low, some Φ, some K] ++ args.map some)
+  let e ← match G with
+    | some G => mk (if one.isSome then `PM.WithoutRed.desc_cls else `PM.WithoutRed.desc_rel) #[G, h]
+    | none => mk (if one.isSome then `PM.WithoutRed.desc_cls_exists else `PM.WithoutRed.desc_rel_exists) #[h]
+  let q := (← instantiateMVars (← inferType e)).appArg!.appArg!
+  let (q', h') ← norm q
+  match h' with
+  | none => return some (q', some e)
+  | some h' => return some (q', some (← mkAppM ``qiffTrans #[e, h']))
+/-- an identity of classes of classes, or of relations of classes, the first of them given by a predicative function: formal
+    equivalence -/
+partial def normMix (p : Expr) : M (Option (Expr × Option Expr)) := do
+  let V := (← read).V
+  let some (τ, A, G) ← exForm? V p | return none
+  let r? : Option (Name × Array Expr) ← withLocalDeclD `φ (mkApp V τ) fun φ => do
+    let some (τ', A', G') ← exForm? V (← qf (beta1 G φ)) | return none
+    unless ← withReducible (isDefEq τ τ') do return none
+    unless ← withLocalDeclD `θ (mkApp V τ) (fun θ => do withReducible (isDefEq (beta1 G' θ) (mkAppN (mkConst ``QF.ident) #[V, τ, φ, θ]))) do return none
+    let (``QF.all, #[_, σ, f]) := (← qf (beta1 A φ)).getAppFnArgs | return none
+    let (``QF.all, #[_, _, f']) := (← qf (beta1 A' φ)).getAppFnArgs | return none
+    withLocalDeclD `χ (mkApp V σ) fun χ => do
+      let monoAt (el : Expr) (vs : Array Expr) : M Expr := withLocalDeclD `θ (mkApp V τ) fun θ => do
+        let e := mkAppN (mkConst ``QF.ident) #[V, τ, φ, θ]
+        let x := φ
+        -- el with x for φ, from φ to θ
+        let h ← withLocalDeclD `x (mkApp V τ) fun y => do
+          let p := el.replaceFVar x y
+          let h1 ← mono τ φ θ e true y p
+          let h2 ← mono τ φ θ e false y p
+          mkAppM ``iff_of_imp #[h1, h2]
+        mkLambdaFVars (#[φ, θ] ++ vs) h
+      let b ← qf (beta1 f χ); let b' ← qf (beta1 f' χ)
+      if let some (l, el) ← iffForm? b then
+        let some (l', el') ← iffForm? b' | return none
+        if l.containsFVar φ.fvarId! || l'.containsFVar φ.fvarId! then return none
+        unless ← withReducible (isDefEq el el') do return none
+        let EL ← mkLambdaFVars #[φ, χ] el
+        let m ← mkFreshExprMVar (mkApp V τ)
+        unless ← isDefEq l (mkApp2 EL m χ).headBeta do return none
+        let hr ← lem ``given1 #[none, none, EL, ← instantiateMVars m]
+        return some (``mixEq1, #[τ, σ, EL, ← mkLambdaFVars #[χ] l, ← mkLambdaFVars #[χ] l', ← monoAt el #[χ], hr])
+      let (``QF.all, #[_, ρ, g]) := b.getAppFnArgs | return none
+      let (``QF.all, #[_, _, g']) := b'.getAppFnArgs | return none
+      withLocalDeclD `ζ (mkApp V ρ) fun ζ => do
+        let some (l, el) ← iffForm? (← qf (beta1 g ζ)) | return none
+        let some (l', el') ← iffForm? (← qf (beta1 g' ζ)) | return none
+        if l.containsFVar φ.fvarId! || l'.containsFVar φ.fvarId! then return none
+        unless ← withReducible (isDefEq el el') do return none
+        let EL ← mkLambdaFVars #[φ, χ, ζ] el
+        let m ← mkFreshExprMVar (mkApp V τ)
+        unless ← isDefEq l (mkApp3 EL m χ ζ).headBeta do return none
+        let hr ← lem ``given2 #[none, none, none, EL, ← instantiateMVars m]
+        return some (``mixEq2, #[τ, σ, ρ, EL, ← mkLambdaFVars #[χ, ζ] l, ← mkLambdaFVars #[χ, ζ] l', ← monoAt el #[χ, ζ], hr])
+  let some (n, args) := r? | return none
+  let h ← lem n (args.map some)
+  let q := (← instantiateMVars (← inferType h)).appArg!.appArg!
+  let (q', h') ← norm q
+  match h' with
+  | none => return some (q', some h)
+  | some h' => return some (q', some (← mkAppM ``qiffTrans #[h, h']))
 partial def normCls (p : Expr) : M (Option (Expr × Option Expr)) := do
   let some (one, a, ψ, G) ← clsForm? p | return none
   let V := (← read).V
@@ -435,7 +704,12 @@ partial def rep1 (a ψ : Expr) : M Expr := do
     let r ← if isVar then lem ``rep1_var #[a, p'.getArg! 3]
       else match (← read).low with
         | none => throwError "no predicative function without comprehension: {ψ'}"
-        | some hS => lem ``rep1_built #[a, (← read).q, hS, ψ', ← built a x p']
+        | some hS =>
+          let some (lo, hM) := (← read).more | lem ``rep1_built #[a, (← read).q, hS, ψ', ← built a x p']
+          try lem ``rep1_built #[a, (← read).q, hS, ψ', ← built a x p'] catch _ =>
+            let A ← frm lo (← ordOf a) [a] [(x, a)] p'
+            mkExpectedTypeHint (mkAppN (mkConst ``rep1_frm) #[(← read).V, (← read).S, a, extent lo, hM, A, reflT])
+              (mkAppN (mkConst ``Rep1) #[(← read).V, a, (← read).S, ψ'])
     match h with
     | none => return r
     | some h => lem ``rep1_congr #[a, ψ, ψ', ← mkLambdaFVars #[x] h, r]
@@ -451,12 +725,15 @@ partial def rep2 (a b ψ : Expr) : M Expr := do
     let r ← if isVar then lem ``rep2_var #[a, b, p'.getArg! 4]
       else match (← read).low with
         | none => throwError "no predicative function without comprehension: {ψ'}"
-        | some hS => lem ``rep2_built #[a, b, (← read).q, hS, ψ', ← built2 a b x y p']
+        | some hS =>
+          let some (lo, hM) := (← read).more | lem ``rep2_built #[a, b, (← read).q, hS, ψ', ← built2 a b x y p']
+          try lem ``rep2_built #[a, b, (← read).q, hS, ψ', ← built2 a b x y p'] catch _ =>
+            let A ← frm lo (max (← ordOf a) (← ordOf b)) [a, b] [(x, a), (y, b)] p'
+            mkExpectedTypeHint (mkAppN (mkConst ``rep2_frm) #[V, (← read).S, a, b, extent lo, hM, A, reflT])
+              (mkAppN (mkConst ``Rep2) #[V, a, b, (← read).S, ψ'])
     match h with
     | none => return r
     | some h => lem ``rep2_congr #[a, b, ψ, ψ', ← mkLambdaFVars #[x, y] h, r]
-end
-
 /-- `ident u v ⊃ (ψ u ⊃ ψ v)` (pos) or `ident u v ⊃ (ψ v ⊃ ψ u)`, by the form of ψ -/
 partial def mono (a u v e : Expr) (pos : Bool) (x p : Expr) : M Expr := do
   let p ← qf p
@@ -501,6 +778,7 @@ partial def mono (a u v e : Expr) (pos : Bool) (x p : Expr) : M Expr := do
     else
       let ψ ← mkLambdaFVars #[x] p
       lem ``mono_rep_neg #[a, ψ, ← rep1 a (← mkLambdaFVars #[x] (← mkQ ``QF.neg #[p])), u, v]
+end
 
 /-- a local lemma that quantifies over formulas with holes is used at its instances -/
 def overLetters (t : Expr) : MetaM Bool :=
@@ -515,6 +793,46 @@ def overLetters (t : Expr) : MetaM Bool :=
 /-- the name under which scripts/reducibility_map/Map.lean keeps a proof of c with comprehension for matrices, for
     letters of any order and at every type -/
 def knownName (c : Name) : Name := `RedMapThm ++ .mkSimple s!"spared_{c.getString!}_L1"
+
+/-- the same where formulas with apparent variables are granted: proved for individuals -/
+def knownMoreName (c : Name) (lo : Bool) : Name := `RedMapThm ++ .mkSimple s!"spared_{c.getString!}_L3{if lo then "f" else ""}"
+def knownMore (c : Name) (lo : Bool) (hM : Expr) (args : Array Expr) : M (Option Expr) := do
+  let env ← getEnv
+  for l in if lo then [true, false] else [false] do
+    let n := knownMoreName c l
+    unless env.contains n do continue
+    let ci ← getConstInfo c
+    let mut t := ci.type
+    let mut keep := #[]
+    let mut ok := true
+    for a in args do
+      let .forallE _ d b _ := t | return none
+      if d.isConstOf ``Ty then
+        unless (← whnfR a).isConstOf ``Ty.ind do ok := false
+      else unless d.isAppOf ``PM.Reducibility do keep := keep.push a
+      t := b.instantiate1 a
+    -- the types V and S and the class are not among the arguments
+    unless ok do continue
+    let c ← read
+    let hM := if lo && !l then mkAppN (mkConst ``Presupposes.individuals) #[c.V, c.S, extent true, hM] else hM
+    return some (mkAppN (mkConst n) (#[(← read).V, (← read).S, hM] ++ keep.extract 2 keep.size))
+  return none
+
+/-- a proof of a conjunction or the like as its constructor applied, theorems being unfolded -/
+partial def toCtor (s : Expr) (fuel : Nat) : MetaM Expr := do
+  let s ← whnfCore s
+  let .const c us := s.getAppFn | throwError "stuck: {s}"
+  let env ← getEnv
+  if env.isConstructor c then return s
+  if fuel == 0 then throwError "stuck: {s}"
+  if let some info ← getProjectionFnInfo? c then
+    let args := s.getAppArgs
+    if args.size ≤ info.numParams then throwError "stuck: {s}"
+    let t ← toCtor args[info.numParams]! (fuel - 1)
+    return ← toCtor (mkAppN t.getAppArgs[info.numParams + info.i]! (args.extract (info.numParams + 1) args.size)) (fuel - 1)
+  let some ci := env.find? c | throwError "stuck: {s}"
+  let some v := ci.value? (allowOpaque := true) | throwError "stuck: {s}"
+  toCtor ((v.instantiateLevelParams ci.levelParams us).beta s.getAppArgs) (fuel - 1)
 
 partial def elim (inst : FVarId) (e : Expr) : M Expr := do
   if !e.containsFVar inst then return e
@@ -578,6 +896,8 @@ where
           let known := knownName c
           if (← read).q.isConstOf ``Bool.false && env.contains known then
             return mkAppN (mkConst known) (#[(← read).V, (← read).S, hS] ++ (args.extract 2 args.size).filter (· != .fvar inst))
+        if let some (lo, hM) := (← read).more then
+          if let some r ← knownMore c lo hM args then return r
         match env.find? c with
         | some (.ctorInfo _) => return mkAppN f (← args.mapM (elim inst))
         | some (.recInfo _) =>
@@ -586,8 +906,11 @@ where
           elim inst e'
         | some ci =>
           if ← isProjectionFn c then
-            let e' ← whnfCore (← unfoldDefinition? e).get!
-            return ← elim inst e'
+            if let some e₁ ← unfoldDefinition? e then return ← elim inst (← whnfCore e₁)
+            let some info ← getProjectionFnInfo? c | throwError "no value: {c}"
+            if args.size ≤ info.numParams then throwError "no value: {c}"
+            let s ← toCtor args[info.numParams]! 50
+            return ← elim inst (mkAppN s.getAppArgs[info.numParams + info.i]! (args.extract (info.numParams + 1) args.size))
           let some val := ci.value? (allowOpaque := true) | throwError "no value: {c}"
           let val := val.instantiateLevelParams ci.levelParams f.constLevels!
           elim inst (val.beta args)
@@ -630,6 +953,18 @@ where
     function of the next order; any formula written with predicative function variables (`Written true`) -/
 inductive Letters | any | pred | second | built deriving BEq
 
+/-- the type of a relation of an individual to a class, of a class to an individual, or of a class to a class: the macro for the one that a
+    predicative function gives (PM/MixedRelations.lean, PM/Star37.lean), and the types of the individuals -/
+def mixed? (d : Expr) (vArg : Expr → Option Expr) : Option (Name × Expr × Expr) := do
+  let cls? (t : Expr) : Option Expr := if t.isArrow && t.bindingBody!.isAppOf ``QF then vArg t.bindingDomain! else none
+  guard d.isArrow
+  let r := d.bindingBody!
+  guard (r.isArrow && r.bindingBody!.isAppOf ``QF)
+  match vArg d.bindingDomain!, cls? d.bindingDomain!, vArg r.bindingDomain!, cls? r.bindingDomain! with
+  | some a, _, _, some c => return (`PM.QF.relICApp, a, c)
+  | _, some a, some c, _ => return (`PM.QF.relCIApp, a, c)
+  | _, some a, _, some c => return (`PM.QF.relCCApp, a, c)
+  | _, _, _, _ => none
 partial def withLetters {α} [Inhabited α] (V : Expr) (m : Letters) (indOnly : Bool) (ty : Expr) (skipInst : Expr → MetaM Expr)
     (k : Array Expr → Array Expr → MetaM α) : MetaM α := go ty #[] #[]
 where
@@ -657,6 +992,13 @@ where
               return ← withLocalDeclD n (mkApp V (fn2 a c)) fun φ => do
                 let v ← withLocalDeclD `x (mkApp V a) fun x => withLocalDeclD `y (mkApp V c) fun y => do
                   mkLambdaFVars #[x, y] (← mkAppOptM ``QF.app2 #[V, a, c, k, φ, x, y])
+                go (b.instantiate1 v) (xs.push φ) (vals.push v)
+          if m == .pred then
+            -- a relation between a class and an individual, or between classes
+            if let some (n1, a, c) := mixed? d vArg then
+              return ← withLocalDeclD n (mkApp V (fn2 (if n1 == `PM.QF.relICApp then a else mkApp (mkConst ``Ty.pred1) a)
+                  (if n1 == `PM.QF.relCIApp then c else mkApp (mkConst ``Ty.pred1) c))) fun φ => do
+                let v := mkApp4 (mkConst n1) V a c φ
                 go (b.instantiate1 v) (xs.push φ) (vals.push v)
           let dd := d.bindingDomain!
           if dd.isArrow && r.isAppOf ``QF then if let some a := vArg dd.bindingDomain! then
@@ -688,21 +1030,28 @@ where
       withLocalDecl n bi d fun x => go (b.instantiate1 x) (xs.push x) (vals.push x)
     | _ => k xs vals
 
+/-- the condition on S: comprehension for all matrices (`strong`), for these formulas with apparent variables (`more`), or for
+    `Built q` -/
+def condOf (V S : Expr) (strong : Bool) (q : Expr) (more : Option Bool) : Expr :=
+  if strong then mkApp2 (mkConst ``Matrices) V S else match more with
+    | some lo => mkApp3 (mkConst ``Presupposes) V (extent lo) S
+    | none => mkApp3 (mkConst ``Low) V q S
 /-- the statement without its reducibility class, and its proof if one is found; as closed terms over V, S (and `Low S`) -/
-def spare (c : Name) (m : Letters) (low : Option Bool) (indOnly : Bool) : MetaM (Expr × Expr) := do
+def spare (c : Name) (m : Letters) (low : Option Bool) (indOnly : Bool) (more : Option Bool := none) : MetaM (Expr × Expr) := do
   let ci ← getConstInfo c
   withLocalDecl `V .implicit (mkForall `x .default (mkConst ``Ty) (mkSort 1)) fun V =>
   withLocalDecl `S .implicit (mkApp (mkConst ``Sys) V) fun S =>
   let q := toExpr (low.getD false)
   let strong := m == .built
-  withLocalDeclD `hS (if strong then mkApp2 (mkConst ``Matrices) V S else mkApp3 (mkConst ``Low) V q S) fun hS =>
+  withLocalDeclD `hS (condOf V S strong q more) fun hS =>
   withLocalDeclD `inst (mkApp2 (mkConst ``Reducibility) V S) fun inst => do
     let ty ← instantiateForall ci.type #[V, S]
     withLetters V m indOnly ty (fun _ => return inst) fun xs vals => do
       let e := mkAppN (mkConst c) (#[V, S] ++ vals)
       let stmt ← inferType e
-      let hl ← if strong then mkAppM ``Matrices.low #[hS] else pure hS
-      let (r, _) ← ((elim inst.fvarId! e).run ⟨V, S, if low.isSome then some hl else none, q, if strong then some hS else none⟩).run {}
+      let hl ← if strong then mkAppM ``Matrices.low #[hS] else if more.isSome then mkAppM ``Presupposes.low #[hS] else pure hS
+      let ctx : Ctx := { V, S, q, low := if low.isSome then some hl else none, matrices := if strong then some hS else none, more := more.map (·, hS) }
+      let (r, _) ← ((elim inst.fvarId! e).run ctx).run {}
       let outer := if low.isSome then #[V, S, hS] ++ xs else #[V, S] ++ xs
       return (← mkForallFVars outer stmt.headBeta, ← mkLambdaFVars outer r)
 
@@ -875,12 +1224,12 @@ partial def byCases (inst : FVarId) (c : Expr) (args : Array Expr) (todo : List 
             lem ``yes_of #[n, F, F', F'', hy, hz, k]
       lem ``by_rep #[τ, A, F, h1, h2]
 
-def spareCases (c : Name) (low : Bool) (indOnly : Bool) : MetaM (Expr × Expr) := do
+def spareCases (c : Name) (low : Bool) (indOnly : Bool) (more : Option Bool := none) : MetaM (Expr × Expr) := do
   let ci ← getConstInfo c
   withLocalDecl `V .implicit (mkForall `x .default (mkConst ``Ty) (mkSort 1)) fun V =>
   withLocalDecl `S .implicit (mkApp (mkConst ``Sys) V) fun S => do
   let q := toExpr low
-  withLocalDeclD `hS (mkApp3 (mkConst ``Low) V q S) fun hS =>
+  withLocalDeclD `hS (condOf V S false q more) fun hS =>
   withLocalDeclD `inst (mkApp2 (mkConst ``Reducibility) V S) fun inst => do
     let ty ← instantiateForall ci.type #[V, S]
     withLetters V .any indOnly ty (fun _ => return inst) fun xs vals => do
@@ -897,7 +1246,8 @@ def spareCases (c : Name) (low : Bool) (indOnly : Bool) : MetaM (Expr × Expr) :
       if todo.length > 4 then throwError "too many letters for a search by cases"
       let e := mkAppN (mkConst c) args
       let stmt ← inferType e
-      let (r, _) ← ((byCases inst.fvarId! (mkConst c) args todo).run ⟨V, S, some hS, q, none⟩).run {}
+      let (r, _) ← ((byCases inst.fvarId! (mkConst c) args todo).run
+        ({ V, S, low := some (← if more.isSome then mkAppM ``Presupposes.low #[hS] else pure hS), q, more := more.map (·, hS) } : Ctx)).run {}
       let outer := #[V, S, hS] ++ xs
       return (← mkForallFVars outer stmt.headBeta, ← mkLambdaFVars outer r)
 
@@ -948,7 +1298,7 @@ def equivOf (c : Name) (low indOnly : Bool) : MetaM (Expr × Expr) := do
           unless isF F'' do throwError "not refuted: {F''}"
           let h3 ← match hz with | some h => pure h | none => lem ``iff_refl' #[F']
           if one then lem ``equiv_rep1 #[a, ψ, F, F', h1, hy, h3] else lem ``equiv_rep2 #[a, b, ψ, F, F', h1, hy, h3]
-      let (r, _) ← (act.run ⟨V, S, some hS, q, none⟩).run {}
+      let (r, _) ← (act.run ({ V, S, low := some hS, q } : Ctx)).run {}
       let stmt := (← instantiateMVars (← inferType r)).headBeta
       let outer := #[V, S, hS] ++ xs
       return (← mkForallFVars outer stmt, ← mkLambdaFVars outer r)
@@ -1034,7 +1384,7 @@ partial def contradict (c : Name) (tries : Nat) : MetaM (String × Bool × Expr 
               let h2 ← match h2 with | some h => pure h | none => lem ``iff_refl' #[F']
               lem ``no_of #[n, e, F, F', F'', hn, h1, h2, ← no ⟨one, ψ, e, hn, some (a, b)⟩ F'' 2]
             try
-              let (r, _) ← (act.run ⟨V, S, some hS, toExpr false, none⟩).run {}
+              let (r, _) ← (act.run ({ V, S, low := some hS, q := toExpr false } : Ctx)).run {}
               return some (names.reverse, ← mkLambdaFVars #[V, S, hS, ψ, a, b] r, ← mkLambdaFVars #[V, ψ, a, b] F)
             catch _ => return none
         go (← instantiateForall ci.type #[V, S]) []
@@ -1172,6 +1522,24 @@ partial def ownEval (c : Name) (tries : Nat) : MetaM (String × Expr × Expr) :=
     return (", ".intercalate names, ty, pf)
   throwError "no written formula found"
 
+/-- the premiss of ✱22·94, ✱22·95 and the like, that fα is extensional: for the f's that stand for the letter, ✱20·11 and ✱21·11 -/
+def premiss (t : Expr) : MetaM Expr := do
+  let some n := if t.isAppOf ``ClsExt then some ``clsExt_cls else if t.isAppOf ``RelExt then some ``relExt_rel else none
+    | throwError "a premiss: {t}"
+  let c ← mkConstWithFreshMVarLevels n
+  let (xs, _, r) ← forallMetaTelescope (← inferType c)
+  unless ← isDefEq r t do throwError "a premiss: {t}"
+  instantiateMVars (mkAppN c xs)
+
+/-- the proposition's statement for the family V and system S, at individuals, without the class -/
+def statement (c : Name) (m : Letters) (V S : Expr) (indOnly : Bool := true) : MetaM Expr := do
+  let ci ← getConstInfo c
+  withLocalDeclD `inst (mkApp2 (mkConst ``Reducibility) V S) fun inst => do
+    let ty ← instantiateForall ci.type #[V, S]
+    withLetters V m indOnly ty (fun _ => return inst) fun xs vals => do
+      let stmt := (← inferType (mkAppN (mkConst c) (#[V, S] ++ vals))).headBeta
+      mkForallFVars xs stmt
+
 syntax spareLetters := &"any" <|> &"pred"
 syntax spareSys := &"bare" <|> &"matrix" <|> &"lowest"
 def readSys : TSyntax ``spareSys → Option Bool
@@ -1186,6 +1554,17 @@ def readLetters : TSyntax ``spareLetters → Letters
 elab "spared% " c:ident l:spareLetters s:spareSys : term => do
   let n ← realizeGlobalConstNoOverloadWithInfo c
   let (_, pf) ← withOptions (fun o => maxRecDepth.set o 100000) <| spare n (readLetters l) (readSys s) false
+  return pf
+/-- the proof where formulas with apparent variables for individuals are granted (`Presupposes .individuals`), for individuals and with
+    letters of any order or predicative -/
+elab "sparedMore% " c:ident l:spareLetters : term => do
+  let n ← realizeGlobalConstNoOverloadWithInfo c
+  let (_, pf) ← withOptions (fun o => maxRecDepth.set o 100000) <| spare n (readLetters l) (some false) true (some false)
+  return pf
+/-- the same with letters of any order, by cases -/
+elab "sparedMoreByCases% " c:ident : term => do
+  let n ← realizeGlobalConstNoOverloadWithInfo c
+  let (_, pf) ← withOptions (fun o => maxRecDepth.set o 100000) <| spareCases n false true (some false)
   return pf
 /-- the proof with letters of any order, by cases -/
 elab "sparedByCases% " c:ident : term => do
@@ -1202,4 +1581,20 @@ elab "failsWritten% " c:ident : term => do
   let n ← realizeGlobalConstNoOverloadWithInfo c
   let (_, _, pf) ← withOptions (fun o => maxRecDepth.set o 100000) <| writtenAt n 200
   return pf
+/-- the proof that a function is given, `Rep1 S ψ` or `Rep2 S ψ` with ψ written out in the type expected, from a proof of `Presupposes w S`,
+    w being `.individuals` or `.presupposed` -/
+elab "given% " h:term:max : term <= ty => do
+  let h ← Term.elabTerm h none
+  Term.synthesizeSyntheticMVarsNoPostponing
+  let h ← instantiateMVars h
+  let (``Presupposes, #[V, w, S]) := (← whnfR (← inferType h)).getAppFnArgs | throwError "not a proof of Presupposes: {h}"
+  let w ← whnfR w
+  let lo := w.isConstOf ``Apparent.presupposed
+  unless lo || w.isConstOf ``Apparent.individuals do throwError "not treated: {w}"
+  let ctx : Ctx := { V, S, q := mkConst ``Bool.false, low := some (← mkAppM ``Presupposes.low #[h]), more := some (lo, h) }
+  withOptions (fun o => maxRecDepth.set o 100000) do
+    match (← instantiateMVars ty).getAppFnArgs with
+    | (``Rep1, #[_, a, _, ψ]) => return (← ((rep1 a ψ).run ctx).run {}).1
+    | (``Rep2, #[_, a, b, _, ψ]) => return (← ((rep2 a b ψ).run ctx).run {}).1
+    | _ => throwError "neither Rep1 nor Rep2: {ty}"
 end SpareRed

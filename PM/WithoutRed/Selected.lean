@@ -48,6 +48,41 @@ theorem relEq_rep {q : Bool} (hS : Low q S) (ψ χ : V a → V b → QF V) (hr :
         (q10_24 (fun θ => QF.and (fiff2 (pf2 θ) χ) (ident φ θ)) φ)
     QThm.mp (qcomp k1 (qsyl k2 k3)) (QL.t3_3 _ _ _)
   qiffI (s21_14 hS ψ χ) (QThm.mp hr (QThm.mp (qsyl (q10_11_21 step) (q10_28 _ R)) (QL.t2_04 _ _ _)))
+/-! A description of a class or a relation whose condition is formal equivalence to K: `[(ια)(Φα)] . f(ια)(Φα)` is f{ẑ(Kz)} by ✱20·01,
+    whether a predicative function has the values of K or not. -/
+theorem desc_cls_at (hS : Low false S) (Φ : V (Ty.pred1 a) → QF V) (K : V a → QF V) (h : ∀ χ, QThm S (iff (Φ χ) (fiff (pf χ) K)))
+    (θ : V (Ty.pred1 a)) : QThm S (iff (.all fun χ => iff (Φ χ) (clsEq (pf χ) (pf θ))) (fiff (pf θ) K)) :=
+  have e (χ θ : V (Ty.pred1 a)) := clsEq_rep hS (pf χ) (pf θ) (rep1_var χ)
+  qiffI
+    (qsyl (QThm.mp (QThm.mp (q10_11 fun _ => QL.t4_2 _) (qiffMpr (e θ θ))) (QThm.mp (qsyl (q10_1 _ θ) (QL.t3_27 _ _)) (QL.t2_04 _ _ _)))
+      (qiffMp (h θ)))
+    (q10_11_21 fun χ => qimpIffTransL (h χ) (qimpIffTransR (qcomp
+      (QThm.mp (qsyl (qcomp (QL.t3_27 _ _) (qsyl (QL.t3_26 _ _) (qiffMp (q10_32 (pf θ) K)))) (q10_301 (pf χ) K (pf θ))) (QL.t3_3 _ _ _))
+      (QThm.mp (qsyl (QL.t3_22 _ _) (q10_301 (pf χ) (pf θ) K)) (QL.t3_3 _ _ _))) (qiffSymm (e χ θ))))
+theorem desc_cls (hS : Low false S) (Φ : V (Ty.pred1 a) → QF V) (K : V a → QF V) (G : V (Ty.pred1 a) → QF V)
+    (h : ∀ χ, QThm S (iff (Φ χ) (fiff (pf χ) K))) :
+    QThm S (iff (ex fun θ => QF.and (.all fun χ => iff (Φ χ) (clsEq (pf χ) (pf θ))) (G θ)) (cls K G)) :=
+  q10_11_281 fun θ => iff_neg' (iff_or' (iff_neg' (desc_cls_at hS Φ K h θ)) (iff_refl' _))
+theorem desc_cls_exists (hS : Low false S) (Φ : V (Ty.pred1 a) → QF V) (K : V a → QF V) (h : ∀ χ, QThm S (iff (Φ χ) (fiff (pf χ) K))) :
+    QThm S (iff (ex fun θ => .all fun χ => iff (Φ χ) (clsEq (pf χ) (pf θ))) (ex fun θ => fiff K (pf θ))) :=
+  q10_11_281 fun θ => qiffTrans (desc_cls_at hS Φ K h θ) (q10_32 _ _)
+theorem desc_rel_at (hS : Low false S) (Φ : V (Ty.pred2 a b) → QF V) (K : V a → V b → QF V) (h : ∀ χ, QThm S (iff (Φ χ) (fiff2 (pf2 χ) K)))
+    (θ : V (Ty.pred2 a b)) : QThm S (iff (.all fun χ => iff (Φ χ) (relEq (pf2 χ) (pf2 θ))) (fiff2 (pf2 θ) K)) :=
+  have e (χ θ : V (Ty.pred2 a b)) := relEq_rep hS (pf2 χ) (pf2 θ) (rep2_var χ)
+  qiffI
+    (qsyl (QThm.mp (QThm.mp (q11_11 fun _ _ => QL.t4_2 _) (qiffMpr (e θ θ))) (QThm.mp (qsyl (q10_1 _ θ) (QL.t3_27 _ _)) (QL.t2_04 _ _ _)))
+      (qiffMp (h θ)))
+    (q10_11_21 fun χ => qimpIffTransL (h χ) (qimpIffTransR (qcomp
+      (QThm.mp (qsyl (qcomp (QL.t3_27 _ _) (qsyl (QL.t3_26 _ _) (qiffMp (qfiff2Symm (pf2 θ) K)))) (q11_371 (pf2 χ) K (pf2 θ))) (QL.t3_3 _ _ _))
+      (QThm.mp (qsyl (QL.t3_22 _ _) (q11_371 (pf2 χ) (pf2 θ) K)) (QL.t3_3 _ _ _))) (qiffSymm (e χ θ))))
+theorem desc_rel (hS : Low false S) (Φ : V (Ty.pred2 a b) → QF V) (K : V a → V b → QF V) (G : V (Ty.pred2 a b) → QF V)
+    (h : ∀ χ, QThm S (iff (Φ χ) (fiff2 (pf2 χ) K))) :
+    QThm S (iff (ex fun θ => QF.and (.all fun χ => iff (Φ χ) (relEq (pf2 χ) (pf2 θ))) (G θ)) (rel K G)) :=
+  q10_11_281 fun θ => iff_neg' (iff_or' (iff_neg' (desc_rel_at hS Φ K h θ)) (iff_refl' _))
+theorem desc_rel_exists (hS : Low false S) (Φ : V (Ty.pred2 a b) → QF V) (K : V a → V b → QF V)
+    (h : ∀ χ, QThm S (iff (Φ χ) (fiff2 (pf2 χ) K))) :
+    QThm S (iff (ex fun θ => .all fun χ => iff (Φ χ) (relEq (pf2 χ) (pf2 θ))) (ex fun θ => fiff2 K (pf2 θ))) :=
+  q10_11_281 fun θ => qiffTrans (desc_rel_at hS Φ K h θ) (qfiff2Symm _ _)
 /-! ✱14·17 and ✱14·171 without ✱12·1, for a description with a condition of any order -/
 private theorem T_rep {q : Bool} (hS : Low q S) : QThm S (ex (τ := Ty.pred1 a) fun t => fiff (fun _ => T) fun x => .app1 t x) :=
   rep1_built hS _ (.or (.const (.atom (Nat.succ_pos _)) fun _ => .atom) (.neg (.const (.atom (Nat.succ_pos _)) fun _ => .atom)))
