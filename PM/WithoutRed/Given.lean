@@ -14,6 +14,9 @@ import PM.WithoutRed.EveryReading
   With a relation of classes R in place of one between individuals, R‘‘κ is a class of individuals whose defining function has an apparent
   class. That is why ✱37·352 is a theorem here, and ✱37·351 and ✱37·354 are not (PM/WithoutRed/EveryReading.lean).
 
+  ✱37·71·711·712·713 fail there as well. The last section proves them for the κ and R for which κ!{x̂(xRy)} is given as a function of y, or, with
+  R⃖ for R⃗, κ!{ŷ(xRy)} as a function of x.
+
   `ident_laws` has all that is used of the identity of individuals. Where x = y is `(φ) : φ!x . ⊃ . φ!y` and x is an individual, x = a is not
   granted as a function of x; identity is still reflexive, symmetrical and transitive, by matrices.
 -/
@@ -897,17 +900,166 @@ theorem img_of_section (hS : Presupposes .presupposed S) (φ : V (Ty.pred1 .ind)
   rep1_congr _ _ (fun x => QThm.mp (q10_11 (h x)) (q10_281 _ _))
     (rep1_section (ψ := fun (_ : V (Ty.pred1 .ind)) x => ex fun α => QF.and (clsApp κ (pf α)) (relICApp R x (pf α))) (given% hS) φ hs)
 
-/-! ## F!{R!(x̂, y)} as a function of y
+/-! ## F!{x̂(xRy)} as a function of y
 
-  An argument that is itself given by a formula is left out too. If F has an apparent variable for functions, this is a second-order function
-  of y, and on the third reading F! stands for such F as well. -/
-/-- R⃗‘y ∈ κ is κ!{R!(x̂, y)}. If F!{R!(x̂, y)} were granted as a function of y for every F, `(∃α) . α ∈ κ . α = x̂(xRy)` would be given, which
-    ✱37·71·711·712·713 ask for, and which need not be given in PM/WithoutRed/EveryReading.lean. -/
+  The argument of F! is here the class x̂(xRy). By ✱20·01 the whole is `(∃θ) : θ!x . ≡ₓ . xRy : F!(θ!ẑ)`, in which θ is an apparent function,
+  whether F has one or not. This is another thing than the assignment of p. 55. It is of the kind `(∃φ) . f!(φ!ẑ, y)`, by which PM gives the
+  second-order functions of an individual y (p. 56), and none of the systems of the three readings grants it for every F and R
+  (`not_12_1_context`, PM/WithoutRed/EveryReading.lean). -/
+/-- If it were granted, as a function of y, for every F, then `(∃α) . α ∈ κ . α = x̂(xRy)` would be given, for want of which ✱37·71·711·712·713
+    fail in PM/WithoutRed/EveryReading.lean. -/
 theorem member_of_section {a b : Ty} (hS : Low false S) (R : V (Ty.pred2 a b)) (κ : V (Ty.pred1 (Ty.pred1 a)))
     (hs : ∀ F : V (Ty.pred1 (Ty.pred1 a)), Rep1 S fun y => cls (fun x => .app2 R x y) fun θ => .app1 F θ) :
     Rep1 S fun y => clsEx fun α => QF.and (α ∈ clsApp κ) (clsEq α fun x => .app2 R x y) :=
   have h (p : V a → QF V) : QThm S (iff (ex fun α : V (Ty.pred1 a) => QF.and (pf α ∈ clsApp κ) (fiff (pf α) p)) (cls p fun θ => .app1 κ θ)) :=
     byLogic% 10000
   rep1_congr _ _ (fun _ => qiffTrans (q10_11_281 fun α => qandIffCongr (QL.t4_2 _) (clsEq_rep hS (pf α) _ (rep1_var α))) (h _)) (hs κ)
+/-- If F!{x̂(xRy)} is given as a function of y for every R, then so is F!{ŷ(xRy)} as a function of x: the converse of R is given. -/
+theorem context_conv {a b : Ty} (hS : Low false S) (F : V (Ty.pred1 (Ty.pred1 b)))
+    (hs : ∀ R : V (Ty.pred2 b a), Rep1 S fun y => cls (fun x => .app2 R x y) fun θ => .app1 F θ) (R : V (Ty.pred2 a b)) :
+    Rep1 S fun x => cls (fun y => .app2 R x y) fun θ => .app1 F θ :=
+  have h : QThm S (imp (.all fun P : V (Ty.pred2 b a) => ex fun f : V (Ty.pred1 a) => .all fun x => iff (cls (fun y => .app2 P y x) fun θ => .app1 F θ) (.app1 f x))
+      (imp (ex fun P : V (Ty.pred2 b a) => .all fun y => .all fun x => iff (.app2 R x y) (.app2 P y x))
+        (ex fun f : V (Ty.pred1 a) => .all fun x => iff (cls (fun y => .app2 R x y) fun θ => .app1 F θ) (.app1 f x)))) := byLogic% 10000
+  QThm.mp (rep2_built hS (fun y x => .app2 R x y) (.swap R)) (QThm.mp (q10_11 hs) h)
+
+/-! Where it is granted, and also apparent variables for the functions that an argument presupposes, as on the third reading, the four are
+  theorems (`given_37_71` and the rest below). It is enough that κ!{x̂(xRy)}, or κ!{ŷ(xRy)}, is given for the κ and the R of the proposition.
+
+  In the lemmas N(x, y) is xRy, for R⃗, or yRx, for R⃖, and G(x, y) is the same as it stands in the proposition. -/
+section
+variable {a b : Ty}
+/-- `yWα`, for a relation W of a term to a class. This and the next two are for such relations what `holdsCIApp`, `ex_relCIApp` and `eqCI` are for
+    the relations of a class to a term. -/
+theorem holdsICApp (W : V (Ty.pred2 a (Ty.pred1 b))) (y : V a) (α : V (Ty.pred1 b)) :
+    QThm S (iff (relICHolds y (relICApp W) (pf α)) (relICApp W y (pf α))) := byLogic% 1000
+theorem ex_relICApp {M : V a → V (Ty.pred1 b) → QF V} (x : ∀ y θ χ, QThm S (imp (fiff (pf θ) (pf χ)) (iff (M y θ) (M y χ)))) (hr : Rep2 S M) :
+    QThm S (ex fun W : V (Ty.pred2 a (Ty.pred1 b)) => .all fun y => .all fun α => iff (M y α) (relICApp W y (pf α))) :=
+  have h : QThm S (imp (.all fun y => .all fun θ => .all fun χ => imp (fiff (pf θ) (pf χ)) (iff (M y θ) (M y χ)))
+      (imp (ex fun W : V (Ty.pred2 a (Ty.pred1 b)) => .all fun y => .all fun θ => iff (M y θ) (.app2 W y θ))
+        (ex fun W : V (Ty.pred2 a (Ty.pred1 b)) => .all fun y => .all fun α => iff (M y α) (relICApp W y (pf α))))) := byLogic% 10000
+  QThm.mp hr (QThm.mp (q10_11 fun y => q10_11 fun θ => q10_11 fun χ => x y θ χ) h)
+theorem eqICApp (hS : Low false S) (W W' : V (Ty.pred2 a (Ty.pred1 b))) :
+    QThm S (iff (relIC (relICApp W) fun φ => relIC (relICApp W') fun η => ident φ η)
+      (.all fun y => .all fun α => iff (relICApp W y (pf α)) (relICApp W' y (pf α)))) :=
+  mixEq2 (fun K y α => relICApp K y (pf α)) (fun y α => relICApp W y (pf α)) (fun y α => relICApp W' y (pf α))
+    (fun K K' y α =>
+      have h (E : QF V) : QThm S (imp (imp E (.all fun χ => iff (.app2 K y χ) (.app2 K' y χ)))
+          (imp E (iff (relICApp K y (pf α)) (relICApp K' y (pf α))))) := byLogic% 1000
+      QThm.mp (q10_11_21 fun χ => iff_of_imp (mono_rep (fun f => .app2 f y χ) (rep1_built hS _ (.arg2 y χ)) K K')
+        (mono_rep_neg (fun f => .app2 f y χ) (rep1_built hS _ (.neg (.arg2 y χ))) K K')) (h _))
+    (given2 (fun K y α => relICApp K y (pf α)) W)
+/-- `y ∈ ẑ(Pz) . ≡ . Cy`, if P agrees with C under a hypothesis, and C is given -/
+theorem mem_under {H : QF V} {P C : V a → QF V} (h : ∀ x, QThm S (imp H (iff (P x) (C x)))) (hr : Rep1 S C) (x : V a) :
+    QThm S (imp H (iff (x ∈ P) (C x))) :=
+  have l : QThm S (imp (.all fun x => imp H (iff (P x) (C x))) (imp (ex fun f : V (Ty.pred1 a) => .all fun x => iff (C x) (.app1 f x))
+      (imp H (iff (ex fun φ : V (Ty.pred1 a) => QF.and (.all fun x => iff (.app1 φ x) (P x)) (.app1 φ x)) (C x))))) := byLogic% 10000
+  QThm.mp hr (QThm.mp (q10_11 h) l)
+/-- If C is given, so is β!y . Cy. -/
+theorem rep_and (hS : Low false S) (β : V (Ty.pred1 a)) {C : V a → QF V} (hr : Rep1 S C) : Rep1 S fun y => QF.and (.app1 β y) (C y) :=
+  have l : QThm S (imp (.all fun f : V (Ty.pred1 a) => ex fun γ : V (Ty.pred1 a) => .all fun y => iff (QF.and (.app1 β y) (.app1 f y)) (.app1 γ y))
+      (imp (ex fun f : V (Ty.pred1 a) => .all fun y => iff (C y) (.app1 f y))
+        (ex fun γ : V (Ty.pred1 a) => .all fun y => iff (QF.and (.app1 β y) (C y)) (.app1 γ y)))) := byLogic% 10000
+  QThm.mp hr (QThm.mp (q10_11 fun f => (rep1_built hS _ (.neg (.or (.neg (.app1 β)) (.neg (.app1 f)))) :
+    Rep1 S fun y => QF.and (.app1 β y) (.app1 f y))) l)
+end
+section
+/-- κ!{x̂N(x, y)} -/
+abbrev AtSec (N : V .ind → V .ind → QF V) (κ : V (Ty.pred1 (Ty.pred1 .ind))) (y : V .ind) : QF V := cls (fun x => N x y) fun θ => .app1 κ θ
+/-- If θ is x̂N(x, y), then θ ∈ κ comes to κ!{x̂N(x, y)}. -/
+theorem mem_atSec {N : V .ind → V .ind → QF V} (κ : V (Ty.pred1 (Ty.pred1 .ind))) (θ : V (Ty.pred1 .ind)) (y : V .ind) :
+    QThm S (imp (Sec N θ y) (iff (clsApp κ (pf θ)) (AtSec N κ y))) := byLogic% 10000
+variable {G N : V .ind → V .ind → QF V} (hG : ∀ x z, QThm S (iff (G x z) (N x z))) (hS : Presupposes .presupposed S)
+  (hr : Rep2 S fun θ z => Sec N θ z)
+include hG hS hr
+/-- `[Cnv‘R⃗] . F(Cnv‘R⃗)`, under a hypothesis under which F holds of each relation T of an individual to a class for which yTα . ≡ . α = x̂N(x, y) -/
+theorem arrow_cnv (hr' : Rep2 S fun z θ => Sec N θ z) (H : QF V) (F : (V .ind → (V .ind → QF V) → QF V) → QF V)
+    (hF : ∀ T : V (Ty.pred2 .ind (Ty.pred1 .ind)),
+      QThm S (imp (.all fun y => .all fun α => iff (Sec N α y) (relICApp T y (pf α))) (imp H (F (relICApp T))))) :
+    QThm S (imp H (descIC (relDescFunCI fun α z => clsEq α fun x => G x z) F)) :=
+  have hD (χ : V (Ty.pred2 .ind (Ty.pred1 .ind))) (W : V (Ty.pred2 (Ty.pred1 .ind) .ind)) :
+      QThm S (iff (CnvCI (relICApp χ) (relCIApp W)) (.all fun y => .all fun α => iff (relICApp χ y (pf α)) (relCIApp W (pf α) y))) :=
+    iff_all' _ _ fun y => iff_all' _ _ fun α => qiffIffCongr (holdsICApp χ y α) (holdsCIApp W α y)
+  have l (A B : V (Ty.pred1 .ind) → V .ind → QF V) : QThm S (imp (.all fun α => .all fun y => iff (A α y) (B α y))
+      (.all fun y => .all fun α => iff (A α y) (B α y))) := byLogic% 1000
+  have l' (q s w : V (Ty.pred1 .ind) → V .ind → QF V) : QThm S (imp (.all fun α => .all fun y => iff (q α y) (s α y))
+      (imp (.all fun α => .all fun y => iff (q α y) (w α y)) (.all fun y => .all fun α => iff (w α y) (s α y)))) := byLogic% 10000
+  have e := sec_iff hG hS.low
+  have hΦ := holdsRel (fun (χ : V (Ty.pred2 .ind (Ty.pred1 .ind))) y α => relICApp χ y (pf α)) (fun y α => Sec N α y)
+    (fun χ (W : V (Ty.pred2 (Ty.pred1 .ind) .ind)) => CnvCI (relICApp χ) (relCIApp W)) (fun W y α => relCIApp W (pf α) y)
+    (fun χ χ' => .all fun y => .all fun α => iff (relICApp χ y (pf α)) (relICApp χ' y (pf α)))
+    (fun W W' => .all fun α => .all fun y => iff (relCIApp W (pf α) y) (relCIApp W' (pf α) y))
+    (fun W => .all fun α => .all fun y => iff (clsEq (pf α) fun x => G x y) (relCIApp W (pf α) y))
+    hD (fun _ => q11_11 fun _ _ => iff_refl' _) (fun _ => q11_11 fun _ _ => iff_refl' _) (fun _ _ => QL.t2_08 _) (fun _ _ => l _ _)
+    (fun _ => QThm.mp (q11_11 e) (l' _ _ _)) (ex_relCIApp (fun y θ χ => ext_of (e θ y) (e χ y) (ext_sec N y θ χ)) (rep2_congr _ _ e hr))
+    (rep2_congr _ _ hD (given% hS))
+  have k {τ : Ty} (A F : V τ → QF V) : QThm S (imp (ex fun T => QF.and (A T) (imp H (F T))) (imp H (ex fun T => QF.and (A T) (F T)))) := byLogic% 1000
+  QThm.mp (descOf2 (fun (χ : V (Ty.pred2 .ind (Ty.pred1 .ind))) y α => relICApp χ y (pf α)) (fun y α => Sec N α y) _ (fun T => imp H (F (relICApp T)))
+    (fun κ θ => relIC (relICApp κ) fun φ => relIC (relICApp θ) fun η => ident φ η) hΦ (eqICApp hS.low)
+    (ex_relICApp (fun y θ χ => ext_sec N y θ χ) hr') hF) (k _ _)
+variable (hr1 : ∀ γ : V (Ty.pred1 .ind), Rep1 S fun θ : V (Ty.pred1 .ind) => ex fun z => QF.and (.app1 γ z) (Sec N θ z))
+  (β : V (Ty.pred1 .ind)) (κ : V (Ty.pred1 (Ty.pred1 .ind))) (hs : Rep1 S (AtSec N κ))
+include hr1 hs
+/-- `κ ⊂ R⃗‘‘β . ≡ . (∃γ) . γ ⊂ β . κ = R⃗‘‘γ`: if κ ⊂ R⃗‘‘β, γ is the class of the y in β for which κ!{x̂N(x, y)}. -/
+theorem arrow_sub : QThm S (iff (clsApp κ ⊂ relImgCI (fun α z => clsEq α fun x => G x z) (pf β))
+    (clsEx fun γ => QF.and (γ ⊂ pf β) (clsClsEq (clsApp κ) (relImgCI (fun α z => clsEq α fun x => G x z) γ)))) :=
+  have l (s : V (Ty.pred1 .ind) → V .ind → QF V) (K : V (Ty.pred1 .ind) → QF V) (C : V .ind → QF V) :
+      QThm S (imp (.all fun θ => .all fun y => imp (s θ y) (iff (K θ) (C y)))
+        (imp (ex fun γ : V (Ty.pred1 .ind) => .all fun y => iff (QF.and (.app1 β y) (C y)) (.app1 γ y))
+          (iff (.all fun θ => imp (K θ) (ex fun z => QF.and (.app1 β z) (s θ z)))
+            (ex fun γ : V (Ty.pred1 .ind) => QF.and (.all fun y => imp (.app1 γ y) (.app1 β y))
+              (.all fun θ => iff (K θ) (ex fun z => QF.and (.app1 γ z) (s θ z))))))) := byLogic% 100000
+  qiffTrans (iff_all' _ _ fun θ => qimpIffCongr (memApp κ θ) (mem_sec hG hS.low hr β (hr1 β) θ))
+    (qiffTrans (QThm.mp (rep_and hS.low β hs) (QThm.mp (q10_11 fun θ => q10_11 fun y => mem_atSec κ θ y)
+        (l (Sec N) (fun θ => clsApp κ (pf θ)) (AtSec N κ))))
+      (qiffSymm (q10_11_281 fun γ => qandIffCongr (iff_all' _ _ fun y => qimpIffCongr (spared_20_3 γ y) (spared_20_3 β y))
+        (qiffTrans (eqCC hS.low (ext_clsApp κ) (rep_clsApp hS κ)) (iff_all' _ _ fun θ => iff_right_congr (img_sec hG hS.low hr γ θ))))))
+/-- `κ ⊂ R⃗‘‘β . ⊃ . κ = R⃗‘‘{(Cnv‘R⃗)‘‘κ ∩ β}`: y ∈ (Cnv‘R⃗)‘‘κ comes to κ!{x̂N(x, y)}. -/
+theorem arrow_sub_cnv (hr' : Rep2 S fun z θ => Sec N θ z) (hn : ∀ y, Rep1 S fun x => N x y) :
+    QThm S (imp (clsApp κ ⊂ relImgCI (fun α z => clsEq α fun x => G x z) (pf β))
+      (descIC (relDescFunCI fun α z => clsEq α fun x => G x z) fun T =>
+        clsClsEq (clsApp κ) (relImgCI (fun α z => clsEq α fun x => G x z) (T ʻʻ clsApp κ ∩ pf β)))) :=
+  arrow_cnv hG hS hr hr' _ _ fun T =>
+    have l1 (p C : QF V) (K s t : V (Ty.pred1 .ind) → QF V) : QThm S (imp (iff p (ex fun α => QF.and (K α) (t α)))
+        (imp (.all fun α => imp (s α) (iff (K α) C)) (imp (ex s) (imp (.all fun α => iff (s α) (t α)) (iff p C))))) := byLogic% 10000
+    have g1 (y : V .ind) : QThm S (imp (.all fun y => .all fun α => iff (Sec N α y) (relICApp T y (pf α)))
+        (iff ((relICApp T ʻʻ clsApp κ) y) (AtSec N κ y))) :=
+      qsyl (q10_1 (fun y => .all fun α => iff (Sec N α y) (relICApp T y (pf α))) y) (QThm.mp (QThm.mp (hn y) (q10_11_28 fun _ => flip_iff _ _))
+        (QThm.mp (q10_11 fun α => mem_atSec κ α y) (QThm.mp (q10_11_281 fun α => qandIffCongr (memApp κ α) (holdsICApp T y α))
+          (l1 _ _ (fun α => clsApp κ (pf α)) (fun α => Sec N α y) fun α => relICApp T y (pf α)))))
+    have l2 (H p b C : QF V) (y : V .ind) :
+        QThm S (imp (imp H (iff p C)) (imp (iff b (.app1 β y)) (imp H (iff (QF.and p b) (QF.and (.app1 β y) C))))) := byLogic% 1000
+    have g2 (y : V .ind) := mem_under (fun y => QThm.mp (spared_20_3 β y) (QThm.mp (mem_under g1 hs y) (l2 _ _ _ _ y))) (rep_and hS.low β hs) y
+    have l3 (H e L : QF V) (K : V (Ty.pred1 .ind) → QF V) (s h : V (Ty.pred1 .ind) → V .ind → QF V) (C B : V .ind → QF V) :
+        QThm S (imp (.all fun θ => .all fun y => imp (s θ y) (iff (K θ) (C y))) (imp (.all fun y => imp H (iff (B y) (QF.and (.app1 β y) (C y))))
+          (imp (.all fun θ => .all fun y => iff (h θ y) (s θ y)) (imp (iff L (.all fun θ => imp (K θ) (ex fun z => QF.and (.app1 β z) (s θ z))))
+            (imp (iff e (.all fun θ => iff (K θ) (ex fun y => QF.and (B y) (h θ y)))) (imp H (imp L e))))))) := byLogic% 100000
+    QThm.mp (eqCC (Χ := relImgCI (fun α z => clsEq α fun x => G x z) (relICApp T ʻʻ clsApp κ ∩ pf β)) hS.low (ext_clsApp κ) (rep_clsApp hS κ))
+      (QThm.mp (iff_all' _ _ fun θ => qimpIffCongr (memApp κ θ) (mem_sec hG hS.low hr β (hr1 β) θ))
+        (QThm.mp (q10_11 fun θ => q10_11 fun y => holds_sec hG hS.low hr θ y) (QThm.mp (q10_11 g2)
+          (QThm.mp (q10_11 fun θ => q10_11 fun y => mem_atSec κ θ y) (l3 _ _ _ (fun θ => clsApp κ (pf θ)) (Sec N) _ (AtSec N κ) _)))))
+end
+section
+variable (hS : Presupposes .presupposed S) (R : V (Ty.pred2 .ind .ind)) (β : V (Ty.pred1 .ind)) (κ : V (Ty.pred1 (Ty.pred1 .ind)))
+include hS
+/-- ✱37·71 `κ ⊂ R⃗‘‘β . ⊃ . κ = R⃗‘‘{(Cnv‘R⃗)‘‘κ ∩ β}`, for the κ and the R for which κ!{x̂(xRy)} is given as a function of y -/
+theorem given_37_71 (hs : Rep1 S fun y => cls (fun x => .app2 R x y) fun θ => .app1 κ θ) :
+    QThm S (imp (clsApp κ ⊂ (pf2 R)⃗ ʻʻ pf β) (descIC (relDescFunCI (pf2 R)⃗) fun T => clsClsEq (clsApp κ) ((pf2 R)⃗ ʻʻ (T ʻʻ clsApp κ ∩ pf β)))) :=
+  arrow_sub_cnv (holds_letter R) hS (given% hS) (fun _ => given% hS) β κ hs (given% hS) fun _ => given% hS
+/-- ✱37·711, the same for R⃖, where κ!{ŷ(xRy)} is given as a function of x -/
+theorem given_37_711 (hs : Rep1 S fun x => cls (fun y => .app2 R x y) fun θ => .app1 κ θ) :
+    QThm S (imp (clsApp κ ⊂ (pf2 R)⃖ ʻʻ pf β) (descIC (relDescFunCI (pf2 R)⃖) fun T => clsClsEq (clsApp κ) ((pf2 R)⃖ ʻʻ (T ʻʻ clsApp κ ∩ pf β)))) :=
+  arrow_sub_cnv (G := fun y x => relHolds x (pf2 R) y) (N := fun y x => .app2 R x y) (fun y x => holds_letter R x y) hS (given% hS)
+    (fun _ => given% hS) β κ hs (given% hS) fun _ => given% hS
+/-- ✱37·712 `κ ⊂ R⃗‘‘β . ≡ . (∃γ) . γ ⊂ β . κ = R⃗‘‘γ`, for the same κ and R as ✱37·71 -/
+theorem given_37_712 (hs : Rep1 S fun y => cls (fun x => .app2 R x y) fun θ => .app1 κ θ) :
+    QThm S (iff (clsApp κ ⊂ (pf2 R)⃗ ʻʻ pf β) (clsEx fun γ => QF.and (γ ⊂ pf β) (clsClsEq (clsApp κ) ((pf2 R)⃗ ʻʻ γ)))) :=
+  arrow_sub (holds_letter R) hS (given% hS) (fun _ => given% hS) β κ hs
+/-- ✱37·713, the same for R⃖, for the same κ and R as ✱37·711 -/
+theorem given_37_713 (hs : Rep1 S fun x => cls (fun y => .app2 R x y) fun θ => .app1 κ θ) :
+    QThm S (iff (clsApp κ ⊂ (pf2 R)⃖ ʻʻ pf β) (clsEx fun γ => QF.and (γ ⊂ pf β) (clsClsEq (clsApp κ) ((pf2 R)⃖ ʻʻ γ)))) :=
+  arrow_sub (G := fun y x => relHolds x (pf2 R) y) (N := fun y x => .app2 R x y) (fun y x => holds_letter R x y) hS (given% hS)
+    (fun _ => given% hS) β κ hs
+end
 end WithoutRed
 end PM

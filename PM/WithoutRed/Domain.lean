@@ -4,16 +4,17 @@ import PM.WithoutRed.Refute
 import PM.WithoutRed.Tableau
 import PM.Star37
 /-!
-  Is D‘R, the domain of a relation, a class given by a predicative function (docs/REDUCIBILITY_MAP_RELATIONS.md)?
+  The domain of a relation (docs/REDUCIBILITY_MAP_RELATIONS.md). Is the class x̂{(∃y) . xRy} given by a predicative function, and is the
+  relation D by which PM describes it as D‘R?
 
-  D‘R is x̂{(∃y) . xRy} (✱33·11), whose defining function has an apparent variable for individuals. Where matrices only are
-  granted as predicative (✱12, p. 172), no predicative function need have its values (`not_12_1_dom`), and a term that has the
-  relation R to something need not be a member of it (`not_20_3_dom`). Where apparent variables for individuals are granted
-  too (Introduction, pp. 54 and 57), some predicative function has them (`dom_given`).
+  The defining function of the class has an apparent variable for individuals. Where matrices only are granted as predicative (✱12, p. 172), no
+  predicative function need have its values (`not_12_1_dom`), and a term that has the relation R to something need not be a member of
+  the class (`not_20_3_dom`). Where apparent variables for individuals are granted too (Introduction, pp. 54 and 57), some predicative function
+  has them (`dom_given`).
 
-  PM's proposition ✱33·13, `x ∈ D‘R . ≡ . (∃y) . xRy`, asks for more, since D is itself a relation, of a class to a relation
-  (✱33·01), and `α = x̂{(∃y) . xRy}` has to be a predicative function of α and R. For a predicative R it is a theorem if both are
-  granted (`dom_33_13`). It fails if either is granted for matrices only, whatever is granted of the other: if functions of
+  PM's proposition ✱33·13, `x ∈ D‘R . ≡ . (∃y) . xRy`, asks for more. D‘R is the class that has the relation D to R (✱30·01), D is a relation of
+  a class to a relation (✱33·01), and `α = x̂{(∃y) . xRy}` has to be a predicative function of α and R. For a predicative R it is a theorem if
+  both are granted (`dom_33_13`). It fails if either is granted for matrices only, whatever is granted of the other: if functions of
   individuals are matrices (`not_33_13_individuals`), and if functions of functions are (`not_33_13_functions`). All this is for
   relations between individuals. For a relation of individuals to functions see PM/WithoutRed/EveryReading.lean (`not_33_13_to_functions`).
 -/
@@ -28,7 +29,7 @@ theorem no_iff_of {e p q : QF V} (h : QThm S (imp e (.neg p))) (k : QThm S (imp 
   qsyl h1 (QThm.mp (QL.t3_27 _ _) (QL.t2_16 _ _))
 
 /-! ## The class x̂{(∃y) . xRy} -/
-/-- `(∃y) . R!(x, y)`, for a predicative R: PM's x ∈ D‘R (✱33·13) -/
+/-- `(∃y) . R!(x, y)`, for a predicative R: what PM proves equivalent to x ∈ D‘R (✱33·13) -/
 abbrev domOf (R : V (Ty.pred2 .ind .ind)) : V .ind → QF V := fun x => ex fun y => .app2 R x y
 /-- ✱12·1 fails at `(∃y) . xRy` for a predicative R, with comprehension for matrices, or with less. -/
 theorem not_12_1_dom (Sf : (V : Ty → Type) → Sys V) (hS : ∀ V, MatrixIndividuals (Sf V)) :
@@ -251,15 +252,16 @@ theorem low_onIndividuals : Low false (sysOnIndividuals (V := V)) :=
 theorem low_matrices : Low false (sysMatrices (V := V)) := matrices_sys.low
 theorem low_within : Low false (sysWithin (V := V) .presupposed) := (presupposes_within _).low
 theorem individuals_within : Presupposes .individuals (sysWithin (V := V) .presupposed) := (presupposes_within _).individuals
-/-- So on the second reading every class D‘R is given, R being a predicative relation between individuals (`dom_onIndividuals`), and the relation
-    D of the class D‘R to R need not be: with both, ✱33·13 would be a theorem (`dom_33_13`). -/
+/-- So on the second reading the class x̂{(∃y) . xRy} is given for every predicative relation R between individuals (`dom_onIndividuals`), and the
+    relation D of these classes to the relations R need not be: with both, ✱33·13 would be a theorem (`dom_33_13`). -/
 theorem not_D_onIndividuals : ¬ ∀ V : Ty → Type, QThm (sysOnIndividuals (V := V)) (ex (τ := Ty.pred2 (Ty.pred1 .ind) (Ty.pred2 .ind .ind)) fun φ =>
     clsAll fun α => relAll fun R => iff (clsEq α fun x => ex fun y => relHolds x R y) (relCRApp φ α R)) := fun h =>
   not_33_13_functions (fun _ => sysOnIndividuals) (fun _ => matricesOnly_onIndividuals) fun V R x => dom_33_13 low_onIndividuals R x
     (rep1_congr _ _ (fun x => q10_11_281 fun y => (spared% q21_3 pred bare) R x y) (dom_onIndividuals R)) (h V)
 
-/-! F!{R!(x, ẑ)}, with F and R assigned and x the argument, is no matrix of `Written`: no argument is itself given by a formula. If
-  such functions were granted too, then x̂{(∃y) . xRy} would be given in `sysOnFunctions`: let F!(φ!ẑ) be `(∃y) . φ!y`. -/
+/-! F!{ẑ(xRz)} is by ✱20·01 `(∃θ) : θ!z . ≡_z . xRz : F!(θ!ẑ)`, with the apparent function θ. As a function of x it is granted for every F and R by none
+  of the systems here (`not_12_1_context`, PM/WithoutRed/EveryReading.lean, which has it for the converse of R). If it were granted, then
+  x̂{(∃y) . xRy} would be given in `sysOnFunctions`: let F!(φ!ẑ) be `(∃y) . φ!y`. -/
 theorem dom_of_section (R : V (Ty.pred2 .ind .ind))
     (hF : Rep1 S fun φ : V (Ty.pred1 .ind) => ex fun y => .app1 φ y)
     (hsec : ∀ x, Rep1 S fun y => .app2 R x y)

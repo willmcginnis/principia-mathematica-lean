@@ -1,12 +1,13 @@
 import PM.WithoutRed.Written
 import PM.WithoutRed.Struct
 /-!
-  The domain of a relation, `x̂{(∃y) . xRy}`, where comprehension is granted for matrices only (docs/REDUCIBILITY_MAP_RELATIONS.md).
+  The class `x̂{(∃y) . xRy}`, which PM proves to be the domain of R (✱33·11), where comprehension is granted for matrices only
+  (docs/REDUCIBILITY_MAP_RELATIONS.md).
 
   Comprehension. `MatrixIndividuals S`: the system S has neither ✱12·1 nor ✱12·11, and counts as predicative, among the
   functions of individuals, matrices only (p. 172), F!(φ!ẑ, x) with F and φ assigned being one of them (p. 55). What S admits
-  as a function of functions only, or at a type that is not predicative, is not restricted. So the system that grants every matrix in
-  which no argument is itself given by a formula, and nothing else, is one of them (`matrixIndividuals_matrices`).
+  as a function of functions only, or at a type that is not predicative, is not restricted. So the system that grants every matrix of
+  `Written`, in which each argument is a variable, and nothing else, is one of them (`matrixIndividuals_matrices`).
 
   The structure. The individuals are c, a₀, a₁, a₂, … and b₀, b₁, b₂, …. A predicative function of an individual has at every
   aₙ, from some n on, the value that it has at c (`local1_pt`). A predicative function of two individuals has this property in

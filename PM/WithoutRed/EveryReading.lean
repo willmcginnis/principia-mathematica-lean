@@ -11,11 +11,11 @@ import PM.WithoutRed.Domain
   a function among those of an individual that "we shall not call predicative" (p. 171, under (3): `(∃φ) . φ!x`), and says that the
   axiom "is equivalent to the assumption that 'any combination or disjunction of predicates is equivalent to a single predicate'" (p. 61).
   The simplest case is `(∃φ) . f!(φ!ẑ) . φ!x`, which no predicative function need have the values of (`not_12_1_some`). In the
-  structure R‘‘κ need not be given. The same holds of D‘R, if R is a relation of individuals to functions, so that ✱33·13 fails for such
-  relations (`not_33_13_to_functions`); for relations between individuals it does not. And these fail:
+  structure R‘‘κ need not be given. Neither need the class x̂{(∃φ) . xRφ} be, if R is a relation of individuals to functions φ!ẑ, so that
+  ✱33·13 fails for such relations (`not_33_13_to_functions`); for a relation between individuals x̂{(∃y) . xRy} is given. And these fail:
     ✱37·351, ✱37·354       R‘‘κ and S‘‘κ are such classes.
-    ✱37·71, ✱37·711        (Cnv‘R⃗)‘‘κ is ŷ{(∃α) . α ∈ κ . α = R⃗‘y}, and likewise for R⃖.
-    ✱37·712, ✱37·713       They say that there is a class γ; it would be that one.
+    ✱37·71, ✱37·711        (Cnv‘R⃗)‘‘κ comes to ŷ{(∃α) . α ∈ κ . α = x̂(xRy)}, and likewise for R⃖.
+    ✱37·712, ✱37·713       They ask for a γ such that κ = R⃗‘‘γ, or κ = R⃖‘‘γ. In the structure no given γ is such, for one κ and R.
     ✱38·2, ✱38·22, ✱38·23  With a class for x, α ♀,, y is û{(∃x) . x ∈ α . u(♀y)x} (✱38·03).
   PM has the first six from ✱37·35, ✱37·353, ✱37·65 and ✱37·66 by putting a relation of classes for one of the relations there. For
   relations between individuals those four are theorems where apparent variables for individuals are granted.
@@ -170,6 +170,15 @@ theorem no_some_even (ψ : den r (Ty.pred1 .ind)) :
     ⟨fun c => c ⟨n, isAt_atB _⟩, fun c => c (sameB_self _)⟩⟩)) fun ⟨n, k⟩ =>
       holds_ex.mp ((h (.b (2 * n + 1))).mpr k) fun ⟨_, t⟩ => (holds_and.mp t).1 fun ⟨m, i⟩ =>
         (i (.b (2 * n + 1))).mp (holds_and.mp t).2 fun e => even_ne_odd m n (b_inj (sameB_b e))
+/-- Nor has any predicative function the values of κ!{x̂(xRy)}, that is, by ✱20·01, of `(∃θ) : θ!x . ≡ₓ . xRy : κ!(θ!ẑ)`, for R the equality of
+    b's: it too would be true of just these bₙ. -/
+theorem no_context (ψ : den r (Ty.pred1 .ind)) :
+    ¬ ∀ y : Pt, holds (r := r) (cls (fun x => .app2 eqB x (y : den r .ind)) fun θ => .app1 evens θ) ↔ ¬¬ (struct r).ap1 ψ y := fun h =>
+  odd_of_even ψ (fun n => (h (.b (2 * n))).mp (holds_ex.mpr fun c => c ⟨atB (.b (2 * n)), holds_and.mpr
+    ⟨fun _ => holds_iff.mpr Iff.rfl, fun c => c ⟨n, isAt_atB _⟩⟩⟩)) fun ⟨n, k⟩ =>
+      holds_ex.mp ((h (.b (2 * n + 1))).mpr k) fun ⟨_, t⟩ => (holds_and.mp t).2 fun ⟨m, i⟩ =>
+        (i (.b (2 * n + 1))).mp ((holds_iff.mp ((holds_and.mp t).1 (.b (2 * n + 1) : Pt))).mpr fun c => c (sameB_self _)) fun e =>
+          even_ne_odd m n (b_inj (sameB_b e))
 /-- κ is not R⃗‘‘γ, for any class γ: its members would be the bₙ with an even n. -/
 theorem no_evens {R : Sym (den r) (.rel K I)} (hR : AtRel R) (γ : Sym (den r) K) : ¬ holds (symEq (k := .cls K) (fun α => clsApp evens α) (symImg R γ)) := fun h =>
   holds_eq.mp h fun ⟨_, h1, h2⟩ =>
@@ -264,19 +273,24 @@ open Exchange (den holds I K holds_ex holds_and holds_imp holds_iff holds_ident 
   onB given_epsB given_img mem_univ)
 variable (r : Reading) (Sf : (V : Ty → Type) → Sys V) (hS : ∀ V, IndividualsOnly r (Sf V))
 include hS
-/-- ✱12·1 fails at `(∃φ) . f!(φ!ẑ) . φ!x`, for a predicative f: "x has some one of the predicates that satisfy a function f(φ!ẑ)"
-    (Introduction, p. 61). With classes for the functions φ!ẑ this is the defining function of s‘κ (✱40·02). In the structure f is true of
-    just the functions that are true of one bₙ alone, n even. -/
+/-- ✱12·1 fails at `(∃φ) . f!(φ!ẑ) . φ!x`: "x has some one of the predicates that satisfy a function f(φ!ẑ)" (Introduction, p. 61), for a
+    predicative f (p. 61 does not say of which order f is). With classes for the functions φ!ẑ this is the defining function of s‘κ (✱40·02). In
+    the structure f is true of just the functions that are true of one bₙ alone, n even. -/
 theorem not_12_1_some : ¬ ∀ (V : Ty → Type) (f : V (Ty.pred1 (Ty.pred1 .ind))),
     QThm (Sf V) (ex (τ := Ty.pred1 .ind) fun ψ => fiff (fun x => ex fun φ => QF.and (.app1 f φ) (.app1 φ x)) (pf ψ)) := fun h =>
   holds_ex.mp (Exchange.sound (hS _) (h (den r) Exchange.evens)) fun ⟨ψ, h⟩ => Exchange.no_some_even ψ fun x => holds_iff.mp (h x)
+/-- ✱12·1 fails at F!{x̂(xRy)}, as a function of y, for a predicative F and a predicative relation R between individuals. By ✱20·01 it is
+    `(∃θ) : θ!x . ≡ₓ . xRy : F!(θ!ẑ)`, with the apparent function θ. In the structure F is the f of `not_12_1_some`, and R the equality of b's. -/
+theorem not_12_1_context : ¬ ∀ (V : Ty → Type) (R : V (Ty.pred2 .ind .ind)) (F : V (Ty.pred1 (Ty.pred1 .ind))),
+    Rep1 (Sf V) fun y => cls (fun x => .app2 R x y) fun θ => .app1 F θ := fun h =>
+  holds_ex.mp (Exchange.sound (hS _) (h (den r) eqB evens)) fun ⟨ψ, h⟩ => Exchange.no_context ψ fun y => holds_iff.mp (h y)
 /-- ✱12·1 fails at `(∃α) . α ∈ κ . xRα`, the defining function of R‘‘κ (✱37·01), for a predicative relation R of individuals to classes and a
     predicative class κ of classes. -/
 theorem not_12_1_img : ¬ ∀ (V : Ty → Type) (R : V (Ty.pred2 .ind (Ty.pred1 .ind))) (κ : V (Ty.pred1 (Ty.pred1 .ind))),
     QThm (Sf V) (ex (τ := Ty.pred1 .ind) fun f => fiff (relICApp R ʻʻ clsApp κ) (pf f)) := fun h =>
   holds_ex.mp (Exchange.sound (hS _) (h (den r) pick (univ r (Ty.pred1 .ind)))) fun ⟨ψ, h⟩ => no_picked ψ fun x => holds_iff.mp (h x)
 /-- ✱33·13 `x ∈ D‘R . ≡ . (∃φ) . xRφ` fails for a predicative relation R of individuals to functions φ!ẑ. The library states ✱33·13 for
-    terms of any types. Its defining function `(∃φ) . R!(x, φ!ẑ)` is one of the second-order functions of an individual of p. 56. -/
+    terms of any types. The function `(∃φ) . R!(x, φ!ẑ)` is one of the second-order functions of an individual of p. 56. -/
 theorem not_33_13_to_functions : ¬ ∀ (V : Ty → Type) (R : V (Ty.pred2 .ind (Ty.pred1 .ind))) (x : V .ind),
     QThm (Sf V) (iff (descCls (𝐃 ʻ pf2 R) fun γ => x ∈ γ) (ex fun φ => relHolds x (pf2 R) φ)) := fun h =>
   have at_ (x : Limit.Pt) (φ : den r (Ty.pred1 .ind)) : holds (relHolds (V := den r) (a := .ind) x (pf2 pick) φ) ↔ ¬¬ Exchange.Pick x φ :=
@@ -653,9 +667,10 @@ end Star38
 
 /-! ## ✱37·71 and ✱37·711, where functions of functions are matrices
 
-  Above they fail since `R⃗‘y ∈ κ` need not be given as a function of y. This is κ!{R!(x̂, y)}, and where κ! is a matrix it might be granted
-  (`member_of_section`, PM/WithoutRed/Given.lean). They fail there all the same, whatever functions of individuals are predicative: R⃗ need not
-  be given, and then Cnv‘R⃗ does not exist. κ is the empty class. -/
+  Above they fail since `(∃α) . α ∈ κ . α = x̂(xRy)` need not be given as a function of y. This is a function of an individual, and `MatricesOnly`
+  does not limit those: it is given in a system that grants κ!{x̂(xRy)} for every κ and R (`member_of_section`, PM/WithoutRed/Given.lean). Here they
+  fail all the same, whatever functions of individuals are predicative: R⃗ need not be given, and then Cnv‘R⃗ does not exist. κ is the empty
+  class. -/
 section
 variable {V : Ty → Type} {S : Sys V}
 /-- An empty class of classes is contained in any. -/

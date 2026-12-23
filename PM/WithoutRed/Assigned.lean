@@ -4,12 +4,13 @@ import PM.WithoutRed.Given
 
   "If our function contains no first-order function as apparent variable, we shall obtain a predicative function of x if we assign a value to
   φ!ẑ" (Introduction, p. 55); if it contains one, "the assignment of a value to φ!ẑ gives us a second-order function of x". The systems
-  `sysOnIndividuals` (the second reading) and `sysWithin` (the third) leave the step out, and in the third a variable F! stands for functions
-  of either kind. Here are systems of the two readings that have it. In both F! stands for functions without apparent functions.
+  `sysOnIndividuals` (the second reading) and `sysWithin` (the third) do not grant F!(φ!ẑ, x) for every F (`not_assigned`). Here are two systems
+  that do (`assigned`), one to compare with each. As functions of individuals both grant formulas with apparent variables for individuals only,
+  F!(φ!ẑ, x) among them. Besides, by comprehension,
 
-  `sysAssigned false`, the second reading: of functions of φ!ẑ and x matrices only are predicative, and of functions of functions too.
-  `sysAssigned true`, the third: of functions of φ!ẑ and x those without apparent functions, and of functions of functions those whose
-  apparent variables the arguments presuppose (p. 57).
+  `sysAssigned false`, for the second reading, grants matrices, as functions of φ!ẑ and x and as functions of functions;
+  `sysAssigned true`, for the third, grants as functions of φ!ẑ and x formulas with apparent variables for individuals only, and as functions of
+  functions those whose apparent variables the arguments presuppose (p. 57). So of functions of φ!ẑ and x it grants fewer than `sysWithin`.
 
   What fails within the bound `IndividualsOnly .first` (PM/WithoutRed/EveryReading.lean) fails in both (`individualsOnly_assigned`), what fails
   within `MatricesOnly` fails in the first (`matricesOnly_assigned`), and what is proved from matrices holds in both (`low_assigned`). What is
@@ -97,7 +98,7 @@ def adm2A (third : Bool) : (a b : Ty) → (V a → V b → QF V) → Prop
   | .fn1 _ _, .fn2 _ _ _, ψ => OfFn2 third ψ
   | .fn2 _ _ _, .fn1 _ _, ψ => OfFn2 third ψ
   | .fn2 _ _ _, .fn2 _ _ _, ψ => OfFn2 third ψ
-/-- the second reading, or the third, with the step of p. 55 -/
+/-- F!(φ!ẑ, x) is granted as a function of x: the system to compare with that of the second reading, and with that of the third -/
 abbrev sysAssigned (third : Bool) : Sys V := Sys.predicative ⟨fun {a} k ψ => k = 0 ∧ adm1A third a ψ, fun {a b} k ψ => k = 0 ∧ adm2A third a b ψ⟩
 /-- F!(φ!ẑ, x) is given as a function of x. -/
 theorem assigned (third : Bool) (F : V (Ty.pred2 (Ty.pred1 .ind) .ind)) (φ : V (Ty.pred1 .ind)) : Rep1 (sysAssigned (V := V) third) fun x => .app2 F φ x :=
@@ -141,7 +142,7 @@ theorem matricesOnly_assigned : MatricesOnly (sysAssigned (V := V) false) :=
      | .fn1 _ _, .fn2 _ _ _, _, _, h => h
      | .fn2 _ _ _, .fn1 _ _, _, _, h => h
      | .fn2 _ _ _, .fn2 _ _ _, _, _, h => h⟩
-/-- What is proved with apparent variables for individuals holds on the third reading with the step. -/
+/-- What is proved with apparent variables for individuals holds in the second of them. -/
 theorem presupposes_assigned : Presupposes .individuals (sysAssigned (V := V) true) :=
   have one {ψ : V .ind → QF V} (h : Within .individuals ψ) : Fi .first 1 fun v => ψ v.1 :=
     (((individualsOnly_within .individuals).one rfl ψ ⟨rfl, h⟩ : Fi .second 1 _)).first

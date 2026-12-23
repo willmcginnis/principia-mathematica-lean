@@ -4886,6 +4886,7 @@ import PM
 #print axioms PM.WithoutRed.Exchange.even_ne_odd
 #print axioms PM.WithoutRed.Exchange.holds_evens
 #print axioms PM.WithoutRed.Exchange.no_some_even
+#print axioms PM.WithoutRed.Exchange.no_context
 #print axioms PM.WithoutRed.Exchange.no_evens
 #print axioms PM.WithoutRed.Exchange.evens_sub
 #print axioms PM.WithoutRed.Exchange.only_congr
@@ -4902,6 +4903,7 @@ import PM
 #print axioms PM.WithoutRed.Exchange.holds_isA0'
 #print axioms PM.WithoutRed.Exchange.given_epsB
 #print axioms PM.WithoutRed.not_12_1_some
+#print axioms PM.WithoutRed.not_12_1_context
 #print axioms PM.WithoutRed.not_12_1_img
 #print axioms PM.WithoutRed.not_33_13_to_functions
 #print axioms PM.WithoutRed.fails_37_351
@@ -5086,6 +5088,20 @@ import PM
 #print axioms PM.WithoutRed.rep1_section
 #print axioms PM.WithoutRed.img_of_section
 #print axioms PM.WithoutRed.member_of_section
+#print axioms PM.WithoutRed.context_conv
+#print axioms PM.WithoutRed.holdsICApp
+#print axioms PM.WithoutRed.ex_relICApp
+#print axioms PM.WithoutRed.eqICApp
+#print axioms PM.WithoutRed.mem_under
+#print axioms PM.WithoutRed.rep_and
+#print axioms PM.WithoutRed.mem_atSec
+#print axioms PM.WithoutRed.arrow_cnv
+#print axioms PM.WithoutRed.arrow_sub
+#print axioms PM.WithoutRed.arrow_sub_cnv
+#print axioms PM.WithoutRed.given_37_71
+#print axioms PM.WithoutRed.given_37_711
+#print axioms PM.WithoutRed.given_37_712
+#print axioms PM.WithoutRed.given_37_713
 #print axioms PM.WithoutRed.matrixIndividuals_matrices
 #print axioms PM.WithoutRed.matrixIndividuals_built
 #print axioms PM.WithoutRed.Limit.at_is
