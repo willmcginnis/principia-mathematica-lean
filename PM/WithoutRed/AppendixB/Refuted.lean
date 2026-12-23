@@ -17,8 +17,10 @@ import PM.WithoutRed.AppendixB.Structure
   - ✱12·1, `ExtLandini` and the implication (A) of p. xl are not theorems either (`not_red`, `not_extLandini`, `not_inferA`).
   Linsky (2011, p. 168) leaves it open "whether some other plausible extensional system of ramified type theory" has induction, and
   refers to Hazen (2004) "for the negative conjecture". Whether `Full` is Hazen's system without class abstracts we cannot say, as we know
-  that system from Linsky's quotations only (pp. 159, 160). The axiom of infinity is not granted, and nothing is shown here of the natural
-  numbers, which are classes of classes.
+  that system from Linsky's quotations only (pp. 159, 160). Of his own system Hazen wrote that "it is clear (by the argument from the Second
+  Incompleteness Theorem) that full PA is not interpretable" in it (message to the FOM list, 2007). That is about the natural numbers and
+  the axiom of infinity. Here the axiom of infinity is not granted, and nothing is shown of the natural numbers, which are classes of
+  classes.
 
   The structure is that of PM/WithoutRed/AppendixB/Structure.lean, and the relation, the members x₀ and d and the function "some one number
   bounds x in all the chains" are those of PM/WithoutRed/Induction/Refuted.lean. Every class of an order N at most that holds of the

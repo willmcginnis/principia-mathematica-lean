@@ -7,7 +7,8 @@ import PM.WithoutRed.AppendixB.Extensionality
   - `p89_12`: ✱89·12, "ρ ∈ Cls induct₃ . ⊃ . (∃μ₂) . ρ = μ₂" (1925, p. 653), with "has the same members" for "=". ρ is a class of
     any order, as the grammar allows, and for 3 any higher order may stand. The proof is Russell's of the manuscript that Linsky prints
     (p. 162): the null class is given by a function of the second order, and so is η ∪ ι‘y if η is; hence "(∃μ₂) . ρ = μ₂" is an inductive
-    property, and it is of the third order. Extensionality is not used. By Linsky's account Hazen has this theorem.
+    property, and it is of the third order. Extensionality is not used. Hazen names the
+    general form of ✱89·12 as an example of what this grammar proves and the older one does not (message to the FOM list, 2004).
   - `InferA`: `(α) . fα . ⊃ . fβ` for α of the first order, β of any and f of the first order, the implication (A) of p. xl, which the
     Introduction says one cannot assume of a hypothesis. It is the same as extensionality for functions of functions of the first
     order (`inferA_of_extFirst`, `extFirst_of_inferA`), so `ExtLandini` has it. With it induction by R∗₁ holds for properties of every order

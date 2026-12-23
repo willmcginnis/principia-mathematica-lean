@@ -35,6 +35,7 @@ import PM.Complete
 namespace PM
 namespace AppendixB
 
+set_option genInjectivity false in
 /-- Simple types: individuals, and functions of one and of two arguments. -/
 inductive STy where
   | ind : STy
@@ -53,6 +54,7 @@ inductive STy where
 /-- Variables for each type and order. -/
 abbrev Vars : Type 1 := (a : STy) → Ord a → Type
 
+set_option genInjectivity false in
 /-- Formulas. The argument of a function may be of any order. -/
 inductive BF (V : Vars) where
   | app1 {a : STy} {k : Nat} {o : Ord a} : V (.fn1 a) k → V a o → BF V
