@@ -1,8 +1,8 @@
 import PM.WithoutRed.AppendixB.Support
 import PM.WithoutRed.AppendixB.Refuted
 /-!
-  The axiom of infinity added to the systems of PM/WithoutRed/AppendixB/Grammar.lean. What is shown there not to be a theorem is not one
-  with this axiom either.
+  The axiom of infinity added to the systems of PM/WithoutRed/AppendixB/Grammar.lean. Neither induction in the smaller system, nor `infA` or
+  ✱12·1 in the larger, becomes a theorem by it.
 
   Without cardinal numbers it can be said of the individuals in two ways, and `WithInf` adds both:
   - some one-one relation of the first order holds from every individual to some individual, and to some individual from none (`infRel`);
@@ -11,7 +11,7 @@ import PM.WithoutRed.AppendixB.Refuted
   1. The larger system. Neither `infA m n` nor ✱12·1 follows (`largerInf_not_infA`, `largerInf_not_red`), with apparent variables of any
      orders in comprehension. The structure is that of PM/WithoutRed/AppendixB/Support.lean, with interchanges of odd numbers only. Then
      "x is even and y = x + 2, or x is odd and y = x" is a relation of the first order.
-  2. The smaller system. No order of classes is enough for R∗, not even for one-one relations of the first order (`inf_not_oneOne`). In the
+  2. The smaller system. No order of classes is enough for R∗ (`inf_not_ind`), not even for one-one relations (`inf_not_oneOne`). In the
      structure of PM/WithoutRed/AppendixB/Refuted.lean each chain is finite. Here every chain is that of all numbers 0, 1, 2, …, and for
      tables over it there are all functions of these numbers, of functions of them, and so on. An individual is a sequence of numbers, R is
      "next" at each place of the sequence, x is 0, 0, 0, … and y is 1, 2, 3, ….
@@ -538,6 +538,9 @@ theorem inf_not_oneOne {k i : Nat} (h : k < i) : ¬ Provable (WithInf wideInd) f
     have ⟨_, hd⟩ := lw_surj S (a := .fn2 .ind .ind) sucS
     here_falseN hd (r := 0) (c := every) h (FV.imp_elim (FV.imp_elim (H every ⟨_, fun _ => ⟨_, hd⟩⟩) (infConds.refl _)
       (suc_oneOne hd (r := 0) every) n0 n1) (infConds.refl _) (reachedN hd (Nat.le_refl _) every) (bndsV h))
+/-- So it is not one for all relations of the first order. -/
+theorem inf_not_ind {k i : Nat} (h : k < i) : ¬ Provable (WithInf wideInd) fun _ => p90_112 0 k i := fun H =>
+  inf_not_oneOne S h fun V hV => oneOne_of (H V hV)
 end
 end AppendixB
 end PM

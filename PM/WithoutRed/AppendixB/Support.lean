@@ -397,6 +397,12 @@ theorem ind_true {r k : Nat} (hr : r ≤ k) (i : Nat) : (eval (F := tF N) (p90_1
 inductive withInd {V : Vars} : BF V → Prop where
   | sys {p : BF V} : wideInd p → withInd p
   | ind {r k : Nat} (h : r ≤ k) (i : Nat) : withInd (p90_112 r k i)
+/-- So it has ✱89·34, ✱89·33 and ✱89·29, with any orders for Russell's 5 and 3. -/
+theorem withInd_89_34 (k i : Nat) : Provable withInd fun _ => p89_34 k i := fun _ _ =>
+  p89_34_of (fun h => .ax (.sys (.sys (.compr (h.mono (Nat.zero_le 1)))))) (.ax (.ind (Nat.zero_le k) i))
+theorem withInd_89_33 (k m : Nat) : Provable withInd fun _ => p89_33 k m := fun _ _ =>
+  p89_33_of (fun h => .ax (.sys (.sys (.compr (h.mono (Nat.zero_le 1)))))) (.ax (.ind (Nat.zero_le k) _))
+theorem withInd_89_29 (k m : Nat) : Provable withInd fun _ => p89_29 k m := fun V hV => p89_29_of (withInd_89_33 k m V hV)
 /-- What is a theorem of `wideInd` is one of this system. So what is not a theorem of this system is not one of `wideInd` either, nor of
     `sysInd`. -/
 theorem Provable.with {p : (V : Vars) → BF V} (h : Provable wideInd p) : Provable withInd p := fun V hV => (h V hV).sub .sys

@@ -15,8 +15,10 @@ import PM.WithoutRed.AppendixB.Refuted
 
   So the classes `x̂{(α) . φ(α, x)}`, α ranging over the functions of every order, are to be had in the larger system, for φ without
   apparent functions: they are of the second order if the given terms of φ are of the first (`pi11`). Logicians call this
-  Π¹₁-comprehension. The page just quoted goes on to exclude it: "however φ may be defined, (φ) . f!(φẑ, x) and (∃φ) . f!(φẑ, x) can never
-  be values for φx".
+  Π¹₁-comprehension. The page just quoted goes on: "however φ may be defined, (φ) . f!(φẑ, x) and (∃φ) . f!(φẑ, x) can never be values for
+  φx". It speaks of φ as an apparent variable. No variable takes the functions of every order here either; but the equation says what such
+  a variable would say, and some function of the second order has the values. For one f! Appendix B claims a thing of this kind: that what
+  R∗₅ reaches, R∗ₘ reaches for every m (✱89·33, p. 658).
 
   One such class is p‘κ, κ being the hereditary classes, of every order, to which x belongs. It is hereditary, x belongs to it, and it is
   part of every hereditary class to which x belongs (`least`, `sysAll_least`): so `p‘κ ∈ κ` holds without the restriction with which p. xl

@@ -9,7 +9,7 @@ import PM.WithoutRed.AppendixB.Refuted
      For such a g! the implication is a theorem of both systems, for φ of any order in place of φ₂ (`stroke_A`). For φ, whatever its order,
      agrees at any finite number of individuals with some predicative function: if φ holds of a and not of b, a and b are not identical, by
      ✱13·101 for individuals, and so by ✱13·01 some predicative function holds of a and not of b.
-  2. If g! has apparent variables for individuals, the implication may fail. "If φ is hereditary and holds of x, it holds of y" is such a
+  2. With apparent variables for individuals in g! that is not always so. "If φ is hereditary and holds of x, it holds of y" is such a
      function of φ, and there (A) says that R∗₁ gives induction for φ₂. That is not a theorem of the smaller system (`not_ind`).
   3. For every g! of the first order, g! being itself a variable, it is `infA 0 1` of PM/WithoutRed/AppendixB/Identity.lean. It is a theorem
      of neither system (`not_infA`, `sysAll_not_infA`, in Support.lean).
@@ -127,8 +127,7 @@ theorem agree1 (hI : ∀ {p}, LeibAt .ind 0 p → BThm E A p) (hC : ∀ {p}, Com
               and (.app1 v.2.1 v.1) (.neg (.app1 v.2.2.1 v.1)))
             ((Wr.app1 .v1 .v0).and (Wr.app1 .v2 .v0).neg) (⟨0, φ⟩, ⟨0, θ⟩, ()) ⟨Nat.le_refl 1, Nat.le_refl 1, trivial⟩) fun σ =>
             have e (x : V .ind ()) := allT (φ := fun x => iff (.app1 (.var 0 σ) x) (and (.app1 (.var 0 φ) x) (.neg (.app1 (.var 0 θ) x))))
-                hyp
-              (.var () x)
+                hyp (.var () x)
             have ha : BThm E C (.neg (.app1 α (.var () a))) := hyp.sub hC1
             k σ _ (fun h => .inl (hC1 (.inl (hB h)))) fun x hx => iffTrans (e x) (by
               cases hx with
