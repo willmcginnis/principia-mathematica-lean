@@ -103,7 +103,8 @@ SUBJECT = {2: "immediate consequences of the primitive propositions", 3: "the lo
            42: "miscellaneous propositions on products and sums",
            43: "the relations of a relative product to its factors",
            50: "identity and diversity as relations",
-           51: "unit classes"}
+           51: "unit classes",
+           52: "the cardinal number 1"}
 
 # Chapters that the tables count by ✱10's method but that are also formalized by their own method, which the
 # tables do not count: the directory, the ledger and the page that reports the results by that method. Shown
@@ -596,7 +597,7 @@ PARTS = [("Propositional logic", (1, 2, 3, 4, 5), "range"),
          ("Products and sums of classes of relations, miscellaneous propositions", (41, 42), "chapters"),
          ("Relations of a relative product to its factors", (43,), "chapters"),
          ("Identity and diversity as relations", (50,), "chapters"),
-         ("Unit classes", (51,), "chapters")]
+         ("Unit classes and the cardinal number 1", (51, 52), "chapters")]
 WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
 
 
