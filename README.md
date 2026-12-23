@@ -137,7 +137,18 @@ where PM asserts something about its own system (that two methods are equivalent
 carry over "by merely repeating previous proofs"), the assertion is checked in Lean, not adopted;
 [docs/PM_CLAIMS.md](docs/PM_CLAIMS.md) lists these claims and their status. One does not hold as stated: PM's
 two definitions of "predicative" (p. 56 and p. 172) disagree on some functions PM writes, though with the
-axiom of reducibility they derive the same theorems (row B4). What comes next is in the [roadmap](#roadmap) below and in [docs/ROADMAP.md](docs/ROADMAP.md).
+axiom of reducibility they derive the same theorems (row B4).
+
+Three pages are about the axiom of reducibility itself:
+
+- [docs/CLASSES_GIVE_REDUCIBILITY.md](docs/CLASSES_GIVE_REDUCIBILITY.md): PM remarks that the axiom can be proved if there
+  are classes (p. 60). On the assumptions stated there it can, and for some changes of them there are counter-examples.
+- [docs/REDUCIBILITY_MAP.md](docs/REDUCIBILITY_MAP.md) for ✱12–✱25 and
+  [docs/REDUCIBILITY_MAP_RELATIONS.md](docs/REDUCIBILITY_MAP_RELATIONS.md) for ✱30–✱38: which of the propositions whose
+  proofs here use the axiom are theorems without it, if functions that PM can be read to call predicative are granted
+  in its place.
+
+What comes next is in the [roadmap](#roadmap) below and in [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Where it stands
 

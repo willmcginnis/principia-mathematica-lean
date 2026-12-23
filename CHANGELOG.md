@@ -10,29 +10,21 @@ when a claim is withdrawn, **minor** for new results (new figures, rows or pages
 changes no figure and no claim; a change to layout alone, with nothing withdrawn, is minor if it adds a page
 and a patch otherwise. The latest version and its date are also in [CITATION.cff](CITATION.cff).
 
-## 11.0.0 — 2026-12-23
+## 11.0.0 — 2026-12-24
 
-Ordinal couples and the class 2ᵣ: ✱55 and ✱56 (Vol I, pp. 383–403), all 126 numbered propositions and the 5 definitions. With
-them Section A of Part II, "Unit classes and couples" (✱50–✱56), is formalized: 348 propositions and 11 definitions. 1,725 of
-the 3,235 numbered assertions of Volume I are proved. No released Lean statement changes. We withdraw claims about the
-generality of helper lemmas and which lemmas the released proofs used, so it is a major release.
+Section A of Part II, "Unit classes and couples" (✱50–✱56), is complete: ✱55 and ✱56 are new, and 1,725 of the 3,235 numbered
+assertions of Volume I are proved. Two results are about the axiom of reducibility: PM's remark that it can be proved if
+there are classes (p. 60) is checked, and a second map says which propositions of ✱30 to ✱38 are theorems without it, on
+three readings of "predicative". No released Lean statement changes, but we withdraw claims, so it is a major release: what
+the ledgers of ✱38 to ✱54 said of how general some helper lemmas are and which of them the proofs use, and that ✱12
+confirms the definition of "predicative" on p. 56.
 
-- **Claims withdrawn: what the ledgers of ✱38 to ✱54 say of the helper lemmas.** The proofs and the lists of the propositions
-  that they use are as they were.
-  - **How general a lemma is.** Descriptions left out a condition: that a predicative function gives a letter, that an
-    expression is extensional, that a function preserves identity, that a relation belongs to a function, or that the lemma
-    is only for values of the apparent variables. So they said more than the lemmas prove. We compared the description of
-    every helper lemma of these ledgers with its Lean statement and revised 172 of 416, some of them only to use
-    the same words everywhere. That changes 263 rows.
-  - **Which lemma a proof uses.** Five rows of ✱40 (✱40·36, ✱40·5, ✱40·51, ✱40·52 and ✱40·53) named as used an analogue that the
-    proof does not use.
-  - **In which direction.** Ten rows of ✱41 and ✱51 to ✱54 described the inference by ✱10·23 in the wrong direction.
-  - In all, the explanations in 27 rows are changed.
-- **Each condition now has a standard phrase,** listed in data/README.md, "How a helper lemma is described". A test reads the
-  Lean statement of every helper lemma named in the ledgers from ✱38 on, and asks for the phrase of each condition that it
-  finds. It does not judge whether the phrase is said of the right letter, or the rest of a description.
-- **Not proved:** that 0, 1 and 2, as this section defines them, are cardinal numbers, or that 2ᵣ is an ordinal number. PM leaves
-  both for later (pp. 363, 376 and 395).
+### Ordinal couples and the class 2ᵣ: ✱55 and ✱56 (Vol I, pp. 383–403)
+
+All 126 numbered propositions and the 5 definitions. With them Section A has all its 348 propositions and 11 definitions. It
+is not proved that 0, 1 and 2, as this section defines them, are cardinal numbers, nor that 2ᵣ is an ordinal number. PM leaves
+both for later (pp. 363, 376 and 395).
+
 - **✱55, ordinal couples** (79 propositions). The couple x ↓ y is a relation. It holds of z and w exactly when z = x and w = y
   (✱55·13). To conclude that it holds of x and y themselves, ✱55·132 in Lean requires predicative functions that give x and
   y. Two couples are identical if and only if their first terms are identical and their second terms are (✱55·202).
@@ -59,35 +51,127 @@ generality of helper lemmas and which lemmas the released proofs used, so it is 
 - **The text.** docs/FIDELITY.md has notes on the two chapters: fourteen slips of the print, and where the Gutenberg
   transcription differs from the print. Seven slips occur in six statements. Three concern opening dots, including one in
   ✱55·281, which also has the wrong sign. An AI model read the page images, and a person's check is still to come.
-- **The full statement mutation now finishes on every statement.** The check changes each statement in one place and asks
-  whether its proof still fits.
-  - During development the check did not finish on seven statements of ✱55. From ✱38 on it had compared by a method without a
-    bound. It now uses the faster method there too, and stops the slower one after a fixed number of steps.
-  - A kernel error in a direct comparison formerly counted as a rejection. It now leaves the comparison undecided.
-  - The full run rejected all 22,915 mutants of 1,980 selected statements against their original proof terms, with none
-    undecided. The 21,466 shared with 10.0.0 retained their verdicts.
-  - The run fails if the statements and mutants of a module are not those listed for it, by their numbers and a digest. The
-    side-by-side comparison of the two methods also fails if a statement has no mutant.
-  - When the proof scripts of ✱1–✱5 are run on the mutants, only an error in the theorem counts as a rejection. A mutant that
-    cannot be classified or written out, and a run that Lean gives up, fail the check.
+
+### If there are classes, the axiom of reducibility can be proved (Vol I, pp. 60–61)
+
+PM says so in passing, and it is checked here: [docs/CLASSES_GIVE_REDUCIBILITY.md](docs/CLASSES_GIVE_REDUCIBILITY.md). Row B12 of
+docs/PM_CLAIMS.md goes from "not attempted" to "checked"; 39 of the 79 rows are checked now.
+
+- **The remark is right.** Suppose that every function determines a class, that "x belongs to α" is of the lowest order for x
+  whatever function determined α, and that each formula of that order without bound variables has an equivalent predicative
+  function (the rule of comprehension). Then ✱12·1 is a theorem at every type, by PM's proof. With relations the same proof
+  gives ✱12·11. The assumptions are compatible. Classes and relations as a third kind of object are our reconstruction:
+  PM's own system has none.
+- **The axiom is the smaller assumption,** as PM says too. ✱12·1 and ✱12·11 do not prove that there is a class of all
+  individuals, as an object. About functions the two assumptions prove the same formulas, where the variables for classes
+  have the range of those for predicative functions and the identity of classes with the same members is not assumed.
+- **What the proof uses.** ✱12·1 is not a theorem if classes and relations count as one order higher, and membership with
+  them; nor if a function determines a class or relation only at the orders at which comprehension admits it, and
+  membership has the order of the class or relation; nor if comprehension does not apply to formulas with x ∈ α or xRy.
+  Relations alone are enough for ✱12·1: for some R, φx is equivalent to xRx.
+- **With the identity of classes with the same members** the comparison about functions is false in Lean, because one
+  variable can serve there as a function and as a class. For formulas written out with separate variables the page argues
+  that it holds. That argument is on paper and is not checked in Lean.
+- **Earlier work.** G. Landini gave the deduction in symbols in 1998. The page lists what he, W. Goldfarb and others have
+  said, and which works we have not read.
+- **New files:** PM/Reducibility/ClassTypes.lean, PM/Reducibility/ExistenceOfClasses.lean and
+  PM/Reducibility/ClassContrasts.lean. Their theorems use no axiom of Lean.
+- **Four proofs** can now be followed by a checker without eta for unit-like types: those of `lvl_iff_order`,
+  `lvlArg_iff_orderArg`, `trap_unit` and `trap_unit_compr`.
+
+### Which propositions of ✱30 to ✱38 are theorems without the axiom
+
+A second map, [docs/REDUCIBILITY_MAP_RELATIONS.md](docs/REDUCIBILITY_MAP_RELATIONS.md), asks this of the 471 numbered propositions of these
+chapters whose proofs here use ✱12·1 or ✱12·11.
+
+- **Three readings.** What a predicative function is can be read in PM in three ways, and the page gives the passages. For each
+  reading we take a formal system without the axioms, in which each formula on a stated list agrees with some φ!. This
+  principle is ours, not PM's. With the axioms added, the three systems give the same theorems.
+- **The result,** for the system taken for each reading, with individuals for PM's terms, and with classes and relations that are
+  given by predicative functions:
+
+  | Reading, subject to the restrictions below | Not theorems | Theorems | No result recorded |
+  |---|---|---|---|
+  | 1. a matrix (p. 172) | 244 | 113 | 114 |
+  | 2. for individuals a first-order function, for other arguments a matrix (p. 174) | 202 | 114 | 155 |
+  | 3. a function whose apparent variables its arguments presuppose (Introduction, p. 57) | 14 | 454 | 3 |
+
+  "No result recorded" says that the map records neither a Lean proof nor a Lean refutation.
+- **Two restrictions of the systems matter.** In the second and the third, F!(φ!ẑ, x) with F and φ assigned is not granted in general as a
+  function of x. In none is F!{x̂(xRy)} granted in general as a function of y. If the third system granted the latter for every F
+  and R, four of the 14 would be theorems of it: ✱37·71·711·712·713.
+- **The 14** are ✱37·351·354·71·711·712·713 and ✱38·1·101·11·12·13·131·21·24. ✱33·13, x ∈ D‘R . ≡ . (∃y) . xRy, is not a theorem in the
+  first two systems. In the third it is one for relations between individuals, and not for relations of individuals to
+  predicative functions φ!ẑ. ✱38·2, ✱38·22, ✱38·23 and ✱38·3 fail in the third too where a class or a function stands for an individual.
+  Other propositions may.
+- **This is no objection to PM,** which has both axioms. The page traces PM's own proof of ✱37·351 through ✱20·3 to ✱12·1, and that of
+  ✱38·1 through ✱21·3 to ✱12·11.
+- **Claim withdrawn: that ✱12 confirms the definition of p. 56.** docs/PM_CLAIMS.md (B4) and docs/TYPES_DESIGN.md said that
+  ✱12 also gives the Introduction's account, by which a predicative function is one of the next order above its argument.
+  The sentences about individuals on pp. 171 and 174 can be read in another way, and for two arguments p. 174 says "to a
+  matrix". That the definitions of p. 56 and p. 172 disagree stands (B4).
+- **Lean.** Eleven new modules in PM/WithoutRed/, with three new structures (`Limit.struct`, `Exchange.struct`, `Tagged.struct`), and
+  additions to six. None of the new theorems uses an axiom of Lean.
+- **Programs and data.** scripts/reducibility_map/relations_map.py finds the labels, and Lean's kernel checks each.
+  data/reducibility_map_relations.json has them, and tests/test_reducibility_map_relations.py compares the page with the data. No
+  label of the map of ✱12 to ✱25 changes.
+
+### The check by changed statements
+
+The check changes each statement in one place and asks whether its proof still fits ([docs/STATEMENT_MUTATION.md](docs/STATEMENT_MUTATION.md)). The
+full run now finishes on every statement.
+
+- The full run rejected all 22,915 changed statements ("mutants") of 1,980 selected ones against their original proof terms,
+  with none undecided. The 21,466 shared with 10.0.0 retained their verdicts. It was made before the work on classes and the
+  second map were joined to ✱55 and ✱56. They add no statement to those that the check takes.
+- During development the check did not finish on seven statements of ✱55. From ✱38 on it had compared by a method without a
+  bound. It now uses the faster method there too, and stops the slower one after a fixed number of steps.
+- A kernel error in a direct comparison formerly counted as a rejection. It now leaves the comparison undecided.
+- The run fails if the statements and mutants of a module are not those listed for it, by their numbers and a digest. The
+  side-by-side comparison of the two methods also fails if a statement has no mutant.
+- When the proof scripts of ✱1–✱5 are run on the mutants, only an error in the theorem counts as a rejection. A mutant that
+  cannot be classified or written out, and a run that Lean gives up, fail the check.
 - **docs/STATEMENT_MUTATION.md is corrected.** It says which theorems the check takes, generated lifts and helpers among them;
   what a surviving mutant does and does not show; and that the test on the generated files compares them with the
   repository's data, not with the printed text.
+
+### Other corrections, and what is not done
+
 - **Corrected: the docstring of ✱14·15** (PM/Star14.lean). It said that line (2) is the lemma `qdescAt`. The proof has the steps of that
   lemma, written out.
 - **Corrected: docs/FIDELITY.md on ✱53 and ✱54.** The lists of places where our proofs depart from PM's read as complete. They now
   say that they give the larger departures only.
-- **Two new test files.** One is the test of the ledgers' descriptions above. The other checks Lean docstrings for signs of
-  truncation or placeholders.
-- **Not done.** ✱55 and ✱56 have no export names yet, and docs/REDUCIBILITY_MAP.md does not cover ✱30–✱56. The next chapter is ✱60.
+- **Not done.** ✱55 and ✱56 have no export names yet, and neither map covers ✱40 to ✱43 or ✱50 to ✱56. The next
+  chapter is ✱60.
 
-<details><summary>Figures measured again: build, axioms, ledger rows</summary>
+### Claims withdrawn: what the ledgers of ✱38 to ✱54 say of the helper lemmas
 
-With the figure of 10.0.0 in brackets. 117 build jobs (113); 5420 names in AxiomCheck.lean (4968), 5413 of them with no axioms
-(4961), and the same 7 others; 8565 declarations under PM (8093) plus 100 private declarations (84) in AllAxioms.lean, of which
-the same 40 use an axiom; 1751 PM propositions in RedCheck.lean (1625), 1377 of which use reducibility (1251); 405
-declarations, besides the rule itself, that are not PM propositions and use comprehension (306); 1493 ledger rows of ✱11–✱56
-checked (1367) and the same 36 of ✱9's own ledger; 482 check theorems (468).
+The proofs, and the lists of the propositions that they use, are as they were.
+
+- **How general a lemma is.** Descriptions left out a condition: that a predicative function gives a letter, that an
+  expression is extensional, that a function preserves identity, that a relation belongs to a function, or that the lemma
+  is only for values of the apparent variables. So they said more than the lemmas prove. We compared the description of
+  every helper lemma of these ledgers with its Lean statement and revised 172 of 416, some of them only to use
+  the same words everywhere. That changes 263 rows.
+- **Which lemma a proof uses.** Five rows of ✱40 (✱40·36, ✱40·5, ✱40·51, ✱40·52 and ✱40·53) named as used an analogue that the
+  proof does not use.
+- **In which direction.** Ten rows of ✱41 and ✱51 to ✱54 described the inference by ✱10·23 in the wrong direction.
+- In all, the explanations in 27 rows are changed.
+- **Each condition now has a standard phrase,** listed in data/README.md, "How a helper lemma is described". A test reads the
+  Lean statement of every helper lemma named in the ledgers from ✱38 on, and asks for the phrase of each condition that it
+  finds. It does not judge whether the phrase is said of the right letter, or the rest of a description. A second new test
+  checks Lean docstrings for signs of truncation or placeholders.
+
+<details><summary>Figures measured again: build, axioms, ledger rows, kernel census</summary>
+
+With the figure of 10.0.0 in brackets; docs/VERIFICATION.md, docs/TYPES_DESIGN.md and docs/KERNEL_CENSUS.md have them. 131
+build jobs (113); 6035 names in AxiomCheck.lean (4968), 6028 of them with no axioms (4961), and the same 7 others; 10264
+declarations under PM (8093) plus 137 private declarations (84) in AllAxioms.lean, of which the same 40 use an axiom; 1751
+PM propositions in RedCheck.lean (1625), 1377 of which use reducibility (1251); 524 declarations, besides the rule itself,
+that are not PM propositions and use comprehension (306); 1493 ledger rows of ✱11–✱56 checked (1367) and the same 36 of
+✱9's own ledger; 482 check theorems (468); 3771 derivation theorems in the kernel census (3259), and 7020 declarations in
+their closure (6110), 64 of them used at a universe level above `Type` (53). In its check of two of these declarations the
+kernel unfolds a theorem, core's `Eq.symm`. In 10.0.0 it unfolded none in the closure.
 
 </details>
 

@@ -42,27 +42,32 @@ features of the derivations true, and the list of declarations used at a univers
   structures of the soundness proofs (`qsound`, `qsound_base`), reached from semantic lemmas (the
   counter-models) and from no derivation theorem. That row does not read
   the universe arguments of constants. The table
-  [universe levels above `Type`](#static-universe-levels-above-type-in-the-closure-of-d) does: 55
+  [universe levels above `Type`](#static-universe-levels-above-type-in-the-closure-of-d) does: 64
   declarations of the closure of D use a constant at a universe level of 2 or more (`Sort 2` is
-  `Type 1`). Seven came later: `PM.F9.EExpr.below` and `PM.F9.PExpr.below` with the finite expressions of
+  `Type 1`). Sixteen came later: `PM.F9.EExpr.below` and `PM.F9.PExpr.below` with the finite expressions of
   PM/Found9/Expr.lean, `PM.Arg.below`, `PM.Arg.Sym` and `PM.Arg.Sym._f` with the kinds of argument of
-  PM/Star38.lean, and `PM.CTy.below` and `PM.CQF.below` with the types and formulas of
-  PM/Reducibility/ClassTypes.lean. The other 48 were there before `Style` took the family as a parameter,
+  PM/Star38.lean, `PM.CTy.below` and `PM.CQF.below` with the types and formulas of
+  PM/Reducibility/ClassTypes.lean, and nine with the formulas of PM/WithoutRed/Periodic.lean and
+  PM/WithoutRed/Presupposed.lean, which the map of ✱30 to ✱38 uses: `PM.WithoutRed.Vec`, `PM.WithoutRed.Pos` and
+  `PM.WithoutRed.Env`, the `_f` that Lean generates for each, `PM.WithoutRed.Place.below`,
+  `PM.WithoutRed.Frm.below` and `PM.Ty.ctorElimType`. The other 48 were there before `Style` took the family as a parameter,
   which removed four: `PM.Style`, `PM.Sys` and `PM.OrderCheck` (sorts `Type 1`) and `PM.Style.of` (a
   `match` at level 2, which the row did not see). 24 are Lean core's classes with an argument `outParam (Type w)` (`HAdd`,
   `HSub`, `HMul`, `HDiv`, `HMod`, `HPow`, `HAppend`, `Membership`, their constructors and
   projections), which is `outParam.{w+2}`. 13 compare types for equality: Lean's
   no-confusion constructions and core's decidable equality of `List` and `Prod`, among them
   `PM.F9.PF.noConfusion` and `PM.F9.PF.all.noConfusion`, which compare the parameter `V : Ty → Type`
-  (`Eq.{2} V V'`). 15 are auxiliaries Lean generates with a recursor or `cond` whose motive or result is
+  (`Eq.{2} V V'`). 18 are auxiliaries Lean generates with a recursor or `cond` whose motive or result is
   a type: the `.below` of structural recursion (`PM.Ty.below`, `PM.F.below`, `PM.QF.below`,
   `PM.F9.EF.below`, `PM.F9.PE.below`, `PM.F9.PF.below`, `PM.F9.EExpr.below`, `PM.F9.PExpr.below`,
-  `PM.Arg.below`, `PM.CTy.below`, `PM.CQF.below`, `Nat.below`, `List.below`), an equation lemma
-  (`List.eraseDupsBy.loop.eq_def`) and `PM.F9.PF.ctorElimType`. One is `PM.Vbad`, the degenerate
+  `PM.Arg.below`, `PM.CTy.below`, `PM.CQF.below`, `PM.WithoutRed.Place.below`, `PM.WithoutRed.Frm.below`, `Nat.below`,
+  `List.below`), an equation lemma (`List.eraseDupsBy.loop.eq_def`), `PM.F9.PF.ctorElimType` and `PM.Ty.ctorElimType`. One is `PM.Vbad`, the degenerate
   family of the trap `PM.trap_empty` (PM/Trap.lean), defined by cases into `Type`
-  (`PM.Ty.casesOn.{2}`, `Nat.casesOn.{2}`). Two are `PM.Arg.Sym` and
-  what Lean generates for its recursion: for each kind of argument, the Lean type of what stands for a symbol of the
-  kind (a term, or the defining function of a class or relation). So a checker of the derivations still needs the universe `Type 1`, through these
+  (`PM.Ty.casesOn.{2}`, `Nat.casesOn.{2}`). Eight are four types defined
+  by recursion and what Lean generates for the recursion of each. `PM.Arg.Sym` is, for each kind of argument, the Lean
+  type of what stands for a symbol of the kind (a term, or the defining function of a class or relation).
+  `PM.WithoutRed.Vec`, `PM.WithoutRed.Pos` and `PM.WithoutRed.Env` are the types of k individuals, of k places, and of
+  values for a list of types. So a checker of the derivations still needs the universe `Type 1`, through these
   universe arguments.
 - **They do not need** mutual or nested inductive types, quotients, any axiom, opaque constants, `partial`
   or `unsafe` declarations, `@[implemented_by]`, or `Lean.ofReduceBool`, `Lean.ofReduceNat` and
@@ -87,8 +92,9 @@ features of the derivations true, and the list of declarations used at a univers
   finite structure (all three are named under the dynamic tables below). The check theorems of PM/Statements.lean
   (`check_s2_01_tautology` …) evaluate the truth tables of ✱1–✱5 (`decide`). The bound `rfl` given to
   `PM.Pf.hy` computes `Nat.ble` on list lengths.
-- **In its re-checks, the kernel never unfolded an opaque constant, and in the closure of D no theorem.** Seven
-  metatheorems of PM/WithoutRed/ (`constS_sound` among them) unfold one, core's `Eq.symm`. The kernel did unfold definitions that the
+- **In its re-checks, the kernel never unfolded an opaque constant, and in the closure of (a) no theorem.** Nine
+  metatheorems of PM/WithoutRed/ (`constS_sound` among them) unfold one, core's `Eq.symm`. Two of the nine, `fi_written`
+  and `fi_written2`, are in the closure of D. The kernel did unfold definitions that the
   elaborator treats as `@[irreducible]` (`Nat.modCore`, in core lemmas), and the Lean definitions behind
   `@[extern]` (`Array.push`, `ByteArray.push`, `Char.ofNatAux`, `Nat.add` …), not the compiled code. No
   declaration anywhere in these closures names `Lean.ofReduceBool` or `Lean.ofReduceNat`, the kernel's
@@ -206,7 +212,8 @@ The figures, read as requirements:
   used by universe arguments though no sort `Type 1` is written in the closure of D (the table of
   universe levels above `Type`); structure eta and
   definitional proof irrelevance unless they are shown to be unused (this census cannot tell); delta
-  with the hints `abbrev` and `regular`;
+  with the hints `abbrev` and `regular`, and, where it compares as Lean's kernel does, of one theorem, core's
+  `Eq.symm`, in two proofs;
   `let`; Nat literals with the operations named in the closure of D; and String literals with their
   expansion into bytes.
 - **It can omit:** mutual and nested inductive types (no auto-param reaches the derivations, so
@@ -237,7 +244,7 @@ and say why in the commit.
 The features alone keep the closure of D free of sorts `Type 1` or higher (the feature
 `proofClosure sort.TypeN` is not expected), but not the list of constants used at a universe level above
 `Type`: one more declaration with `outParam.{2}` or `Eq.{2}` adds no feature. `tests/expected_levels.txt`
-pins that list (55 declarations in the closure of D, 58 in the closure of (a)). Its table in the
+pins that list (64 declarations in the closure of D, 58 in the closure of (a)). Its table in the
 generated section, with the nodes and chains, is compared only by `census.py --check`, which neither
 `tests/run_all.sh` nor `scripts/release_check.sh` runs.
 
