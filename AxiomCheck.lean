@@ -4613,6 +4613,10 @@ import PM
 #print axioms PM.qtwiceSum
 #print axioms PM.check_star55_41_needed
 #print axioms PM.check_star55_42_needed
+#print axioms PM.qsym13_21Half
+#print axioms PM.check_star55_41_half
+#print axioms PM.check_star55_13_scope
+#print axioms PM.check_star55_521_scope
 #print axioms PM.qneedCoupleL
 #print axioms PM.qneedCoupleR
 #print axioms PM.qneedSideL
@@ -4691,6 +4695,7 @@ import PM
 #print axioms PM.not_qthm_star55_4_without_given_w
 #print axioms PM.not_qthm_star55_41_without_ext_first
 #print axioms PM.not_qthm_star55_41_without_ext_second
+#print axioms PM.not_qthm_star55_41_with_half
 #print axioms PM.not_qthm_star55_42_without_ext_first
 #print axioms PM.not_qthm_star55_42_without_ext_second
 #print axioms PM.not_qthm_star55_43_without_given_x

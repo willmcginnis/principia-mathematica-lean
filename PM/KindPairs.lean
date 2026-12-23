@@ -209,7 +209,7 @@ theorem qsym35_85 [Reducibility S] {H : QF V} {α : Sym V (.cls k)} (hα : QThm 
     (h : QThm S (imp H (∃!ₖ β))) : QThm S (imp H (symDomCls (α ⇡ₖ β) =ₖ α)) :=
   qsymEqH (qkfunDom.1 _) hα fun _ => qimpIffTransL (qiffTrans (qsym33_13 _ _) (qiffTrans
     (q10_11_281 fun _ => qsym35_103 α β _ _) (q10_35 _ _))) (qimpIffSymm (qsyl h (QL.t4_73 _ _)))
-/-- and ✱35·86: `∃!α . ⊃ . ᗡ'(α ↑ β) = β`. -/
+/-- and ✱35·86: `∃!α . ⊃ . ᗡ'(α ↑ β) = β`, with ∃!α under H, for a β that a predicative function gives. -/
 theorem qsym35_86 [Reducibility S] {H : QF V} {α : Sym V (.cls k)} {β : Sym V (.cls l)} (hβ : QThm S (symGiven β))
     (h : QThm S (imp H (∃!ₖ α))) : QThm S (imp H (symCdomCls (α ⇡ₖ β) =ₖ β)) :=
   qsymEqH (qkfunCdom.1 _) hβ fun _ => qimpIffTransL (qiffTrans (qsym33_131 _ _) (qiffTrans
