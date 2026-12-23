@@ -125,7 +125,7 @@ rewritten to follow PM's Dem. or hint (they have `tacit`).
 | `extra_used` | propositions used that PM does not cite (not chain glue, not a step in `tacit`) |
 | `tacit` | the steps PM leaves tacit throughout that the proof may use silently |
 | `fidelity` | `pm-lines`, `pm-lines+extra` or `unchanged` ([docs/FIDELITY.md](../docs/FIDELITY.md)) |
-| `reason`, `note` | why each extra is needed; other remarks |
+| `reason`, `note` | why each extra is needed; other remarks. A `reason` ends with the helper lemmas that bring extras. From ✱38 on a lemma has the same description in every ledger, and the description names the lemma's conditions, unless it only names the numbered proposition whose lines or analogue the lemma has. The descriptions for a new ledger are taken from the earlier ledgers |
 | `glue`, `glue_kind` | propositions used only for structural moves PM leaves unstated, and their kinds (`chain`, `order`, `under-exists`); ✱11, ✱13, ✱14, ✱20, ✱21, ✱22, ✱23, ✱24, ✱25, ✱30–✱38, ✱40–✱43 and ✱50–✱55 (`star9f` has the fields too, empty in every row) |
 | `scan_check` | the result of checking the 1910 print (3 rows of `replay2_ledger.json`) |
 
