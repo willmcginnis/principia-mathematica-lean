@@ -226,7 +226,7 @@ citation is used.
 
 Where PM prints only "Proof as in" an earlier number (14 propositions of ✱21, after ✱20; ✱14·112, after ✱14·111;
 ✱20·702, after ✱20·701; ✱33·31, ✱33·33, ✱33·351, ✱33·46 and ✱33·48, after ✱33·3, ✱33·32, ✱33·35, ✱33·45 and ✱33·47;
-✱34·351, after ✱34·35; nine of ✱37, five of ✱40, ten of ✱41 to ✱43, three of ✱50, twelve of ✱53
+✱34·351, after ✱34·35; nine of ✱37, five of ✱40, ten of ✱41 to ✱43, three of ✱50, twelve of ✱53,
 five of ✱55 and three of ✱56, below), the proof follows that analogue's, with
 its citations translated, and the row's `pm_text` is `analogue`, as in ✱23, ✱25, ✱32·31 to ✱32·35 and 20 rows of ✱35
 below ([data/README.md](../data/README.md) defines the value). ✱11·13 and ✱11·311 ("Proof as in ✱10·13") keep `hint`:
@@ -645,17 +645,19 @@ takes a variable that the formula does not show.
 **✱56** (47 propositions; `star56_ledger.json`), as recorded: ✱56 1 / 46 of 47. PM gives 31 a Dem., 13 a hint, and three "Proof
 as in" an earlier number of ✱56, which are `analogue`. The `pm-lines` row is ✱56·37. PM goes from every x ↓ y to every member of
 2̇ by ✱56·1, ✱11·11, ✱11·35 and ✱13·12; one lemma has these steps (`qdotElim`), and for two members of 2̇ `qdotElim2` has them. The
-analogues that ✱56 uses besides are in PM/KindPairClasses.lean. Departures, the smaller ones being in the ledger rows only:
+analogues that ✱56 uses besides are in PM/KindPairClasses.lean. Larger departures, the smaller ones being in the ledger rows only:
 - ✱56·104, ✱56·2, ✱56·381, ✱56·39: a proposition is needed that PM does not cite, ✱51·15 in the first, ✱21·43 and ✱14·123 in the
   second, ✱22·56 in the third and ✱52·1 in the fourth.
 - ✱56·12: the first line is ✱55·521, where PM has ✱55·3 and ✱50·11.
-- ✱56·14, ✱56·141, ✱56·15, ✱56·151: R = z ↓ y is kept, where PM puts what ✱55·16 says of D'R and ᗡ'R for it. That D'R is then ι'z
-  is ✱55·15. In ✱56·15 and ✱56·151 the denial of R = x ↓ x becomes x ≠ y by ✱55·202, where PM has ✱4·51, ✱5·61, ✱13·193 and
-  ✱51·23.
+- ✱56·14, ✱56·141, ✱56·15, ✱56·151: R = z ↓ y is kept, where PM puts what ✱55·16 says of D'R and ᗡ'R for it. That D'R is then ι'z,
+  and ᗡ'R is ι'y, is ✱55·15. In ✱56·15, under R = x ↓ y, the denial of R = x ↓ x becomes x ≠ y by ✱55·202, and in ✱56·151, under
+  R = y ↓ x, it becomes y ≠ x. PM has ✱4·51, ✱5·61, ✱13·193 and ✱51·23 for this.
 - ✱56·18: PM's lines are taken if a predicative function gives x. If none does, all three members are true. The two cases are joined
   by ✱4·83, and so x needs no condition.
 - ✱56·22: ✱25·51 is used at Λ̇, where PM has ✱25·53.
-- ✱56·29: the first line comes from ✱55·51 with z(x ↓ y)w, where PM has x(z ↓ w)y. By ✱55·31 the two say the same.
+- ✱56·29: the first line comes from ✱55·51 with z(x ↓ y)w, where PM has x(z ↓ w)y. By ✱55·31 the two say the same. PM takes the
+  implication from left to right to every P and then to every Q, and adds the converse at the end. Here the equivalence is
+  proved for two couples first, and then taken to every Q and to every P.
 
 Nine propositions of ✱56 have a condition that PM does not print, and the proofs of two take variables that the formula does not
 show ([below](#conditions-that-pm-does-not-print)).
@@ -918,19 +920,22 @@ each of two letters. Each letter has a counter-model with its condition left out
 | ✱56·26, ✱56·33 | R | `not_qthm_star56_26_without_given`, `not_qthm_star56_33_without_given` | R a relation between terms |
 | ✱56·261 | S (`T` in Lean) | `not_qthm_star56_261_without_given` | S a relation between terms |
 
-In four of the nine the condition is for one part of the proposition: for x ≠ y . ⊃ . x ↓ y ∈ 2ᵣ in ✱56·17, for the implication
-from right to left in ✱56·26, and for that from left to right, under the hypothesis, in ✱56·261 and ✱56·33. That x ↓ y ∈ 2ᵣ and
-y ↓ x ∈ 2ᵣ are equivalent, the first link of ✱56·17, is proved for all x and y (`check_star56_17_first_link`). What is said above
-of the letters of ✱50 to ✱52 at higher types holds of these too. Where x and y are terms, and R and S relations between terms,
-every condition is a theorem.
+In four of the nine the condition is for one part of the proposition: for x ≠ y . ⊃ . y ↓ x ∈ 2ᵣ in the second link of ✱56·17, for
+the implication from right to left in ✱56·26, and for that from left to right, under the hypothesis, in ✱56·261 and ✱56·33. That
+x ↓ y ∈ 2ᵣ and y ↓ x ∈ 2ᵣ are equivalent, the first link of ✱56·17, is proved for all x and y (`check_star56_17_first_link`). For
+given letters less is enough in two of the four: in ✱56·261, that R ∈ 2̇ implies that some predicative function gives S
+(`check_star56_261_less`), and in ✱56·33, that P, Q ∈ 2̇ implies that some predicative function gives R
+(`check_star56_33_less`). What is said above of the letters of ✱50 to ✱52 at higher types holds of these too. Where x and y are
+terms, and R and S relations between terms, every condition is a theorem.
 
 The other 38 have no condition. In most of them each member of an equivalence, or the hypothesis, asserts that predicative
 functions give the letters, as R ∈ 2̇ and R = x ↓ y do. ✱56·18 is different: x ∼∈ α does not assert that a predicative function
 gives x. If none does, all three members are true.
 
-The proofs of ✱56·24 and ✱56·25 take two variables that the formula does not show, one of the type of x and one of the type of y
-in x ↓ y. They are for ∃!2̇, since there has to be a couple; ∃!−2̇ is proved by Λ̇ without them. For relations between classes or
-relations ∃!2̇ is also proved without the variables (`check_star56_24_classes`).
+The proofs of ✱56·24 and ✱56·25 take two variables that the formula does not show, one of type `V k.ty` and one of type `V l.ty`,
+which give an x and a y for x ↓ y. They are for ∃!2̇, since there has to be a couple: where there are no individuals, ∃!2̇ is
+not a theorem for relations between individuals (`not_qthm_star56_24_no_individuals`). ∃!−2̇ is proved by Λ̇ without the
+variables. For relations between classes or relations ∃!2̇ is also proved without them (`check_star56_24_classes`).
 
 ## Reducibility
 
@@ -1320,8 +1325,9 @@ printed Λ. Some have a premise that PM does not print ([above](#conditions-that
 
   In the numbered items the transcription's statements agree with the print. In the summary (p. 395) it has the formula of ✱56·13
   under the number ✱56·113, where the print has 2ᵣ = 2̇ ∩ C̆''2. In the Dem.s and hints it has no dot after ⊢ in ✱56·17, an italic
-  D twice in the first line of ✱56·19, "✱56✱19" for ✱56·19 in ✱56·191, and "✱56.1" for ✱56·1 in ✱56·27. In the scan of the second
-  edition (1925, pp. 377–385) no other numbered statement is changed. Awaiting a human check.
+  D twice in the first line of ✱56·19, "✱56✱19" for ✱56·19 in ✱56·191, and "✱56.1" for ✱56·1 in ✱56·27. Its mark for p. 400
+  stands before the Dem. of ✱56·26, whose first five lines are on p. 399. In the scan of the second edition (1925, pp. 377–385)
+  no other numbered statement is changed. Awaiting a human check.
 
 </details>
 

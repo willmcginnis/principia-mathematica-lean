@@ -4820,6 +4820,8 @@ import PM
 #print axioms PM.qexDotTwo
 #print axioms PM.check_star56_24_classes
 #print axioms PM.check_star56_17_first_link
+#print axioms PM.check_star56_261_less
+#print axioms PM.check_star56_33_less
 #print axioms PM.qviaGiven
 #print axioms PM.qnoTwoPairs
 #print axioms PM.not_qthm_star56_14_without_given
@@ -4830,6 +4832,7 @@ import PM
 #print axioms PM.not_qthm_star56_16_without_given_y
 #print axioms PM.not_qthm_star56_17_without_given_x
 #print axioms PM.not_qthm_star56_17_without_given_y
+#print axioms PM.not_qthm_star56_24_no_individuals
 #print axioms PM.not_qthm_star56_26_without_given
 #print axioms PM.not_qthm_star56_261_without_given
 #print axioms PM.not_qthm_star56_33_without_given

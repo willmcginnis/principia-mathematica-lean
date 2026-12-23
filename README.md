@@ -20,31 +20,28 @@ exception matter most to a reader:
   stand for functions that PM's notation does not form
   ([Conditions that PM does not print](docs/FIDELITY.md#conditions-that-pm-does-not-print)).
 
-Part II begins with ✱50, and its first three chapters are formalized: identity and diversity as relations (✱50), unit classes
-(✱51), and 1 as the class of all unit classes (✱52). All 137 of their numbered propositions are proved. In 44 the Lean
-statement has a premise, on one or two letters, that PM does not print. Five proofs take variables that the formula does not
-show, two in ✱50·35 and one in each of the other four. That 1 is a cardinal number is not proved.
+Section A of Part II, "Unit classes and couples" (✱50–✱56), is formalized too. All 348 of its numbered propositions are
+proved. The section defines 0, 1, 2 and 2ᵣ. That 0, 1 and 2 are cardinal numbers, and that 2ᵣ is an ordinal number, is not
+proved here: PM leaves both for later (pp. 363, 376 and 395).
 
-The next two chapters are formalized too: miscellaneous propositions on unit classes (✱53), and couples, with 0 as the class
-whose only member is the null class and 2 as the class of all classes of two members (✱54). All 85 of their numbered
-propositions are proved. In 43 the Lean statement has a premise, on one to three letters, that PM does not print.
+- In 142 of the 348 the Lean statement has a premise that PM does not print
+  ([Conditions that PM does not print](docs/FIDELITY.md#conditions-that-pm-does-not-print)).
+- Seven proofs take one or two variables that the formula does not show.
+- In four statements, ✱55·281, ✱55·35, ✱56·121 and ✱56·261, a misprint of the 1910 edition is corrected.
 
-One of the other 42 is ✱54·43: two classes of one member each have no member in common if and only if their union has
-two members. PM says that 1 + 1 = 2 will follow from it "when arithmetical addition has been defined" (p. 379). That
-is ✱110·643, in Volume II, and is not proved here. Nor is it proved that 0 and 2 are cardinal numbers.
+What the chapters are about:
 
-The chapter on ordinal couples is formalized too (✱55). The couple x ↓ y is the relation that holds of x and y and of no
-other pair. Two couples are identical if and only if their first terms are identical and their second terms are
-(✱55·202), so a couple x ↓ y does what is asked of an ordered pair. PM calls ordinal couples "much more important, even in
-cardinal arithmetic, than cardinal couples" (p. 383). All 79 numbered propositions are proved, two of them (✱55·281 and
-✱55·35) with a misprint of the 1910 edition corrected. In 46 the Lean statement has a premise that PM does not print.
-
-The next chapter, ✱56, is on 2ᵣ, the class of the couples x ↓ y with x different from y, and with it Section A of Part II is
-formalized. A relation R is in 2ᵣ if and only if its field, the class of all things that have R to something or to which
-something has R, has two members, and there are no x and y with both xRy and yRx (✱56·37). All 47 numbered propositions are
-proved. In nine the Lean statement has a premise, on one or two letters, that PM does not print, and two proofs take two
-variables that the formula does not show. PM says that 2ᵣ "is (as will be shown later) the ordinal number 2" (p. 395); that is
-not proved here.
+- **✱50 to ✱52:** identity and diversity as relations, unit classes, and 1 as the class of all unit classes.
+- **✱53 and ✱54:** more on unit classes; and couples, with 0 as the class whose only member is the null class and 2 as the
+  class of all classes of two members. By ✱54·43 two classes of one member each have no member in common if and only if their
+  union has two members. PM says that 1 + 1 = 2 will follow from it "when arithmetical addition has been defined" (p. 379).
+  That is ✱110·643, in Volume II, and is not proved here.
+- **✱55:** ordinal couples. The couple x ↓ y is the relation that holds of x and y and of no other pair. Two couples are
+  identical if and only if their first terms are identical and their second terms are (✱55·202), so a couple x ↓ y does what is
+  asked of an ordered pair.
+- **✱56:** 2ᵣ, the class of the couples x ↓ y with x ≠ y. A relation R is a member of 2ᵣ if and only if its field has two members
+  and there are no x and y with both xRy and yRx (✱56·37). The field of R is the class of all things that have R to something or
+  to which something has R.
 
 PM gives two methods for propositions with "for every" and "there exists", one in ✱9 and one in ✱10. The later chapters
 are built here on ✱10's, and ✱9 is also proved by its own method. As formalized here, the two methods prove the same

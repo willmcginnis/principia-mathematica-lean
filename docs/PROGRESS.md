@@ -161,32 +161,32 @@ does not check the rest, such as the corrections and the readings of the print.
 
 ## What is formalized of Part II
 
-The first three chapters of Part II, "Prolegomena to Cardinal Arithmetic", are formalized: ✱50, ✱51 and ✱52. Their four
-definitions are built in, and all 137 numbered propositions are proved. Of these, 44 have a premise, on one or two letters,
-that PM does not print. The proofs of ✱50·13, ✱50·34, ✱52·23 and ✱52·24 take one variable that the formula does not show, and
-that of ✱50·35 takes two ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)).
+Section A of Part II ("Prolegomena to Cardinal Arithmetic") is formalized: "Unit classes and couples", ✱50–✱56. Its 11
+definitions are built in, and all 348 of its numbered propositions are proved.
 
-That 1 is a cardinal number is not proved: PM puts this off until "cardinal number" is defined (p. 363).
+That 0, 1 and 2 are cardinal numbers is not proved, nor that 2ᵣ is an ordinal number. PM puts off the first until "cardinal
+number" is defined (p. 363, of 1) and "to a later stage" (p. 376, of 0 and 2), and says that the second "will be shown later"
+(p. 395).
 
-The next two, ✱53 and ✱54, are formalized too. The two definitions of ✱54 are built in, and all 85 numbered propositions are
-proved. Of these, 43 have a premise, on one to three letters, that PM does not print. No proof takes a variable that the formula
-does not show.
+| Chapters | Definitions | Propositions | With a premise that PM does not print | Given a variable that the formula does not show |
+|---|---|---|---|---|
+| ✱50–✱52, identity and diversity, unit classes, 1 | 4 | 137 | 44, on one or two letters | 5: ✱50·13, ✱50·34, ✱52·23 and ✱52·24 one, ✱50·35 two |
+| ✱53, ✱54, more on unit classes, 0 and 2 | 2 | 85 | 43, on one to three letters, in seven of them on φ too | none |
+| ✱55, ordinal couples | 2 | 79 | 46: 44 on one to five letters, two on φ | none |
+| ✱56, 2ᵣ | 3 | 47 | 9, on one or two letters | 2: ✱56·24 and ✱56·25 two |
+| ✱50–✱56 | 11 | 348 | 142 | 7 |
+
+[FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) says what the premises are and for which letters they are proved.
+In four of the 348 statements a misprint of the 1910 edition is corrected: in ✱55·281, as the authors corrected it, ✱55·35,
+✱56·121 and ✱56·261.
 
 ✱54·43 says of two classes with one member each that their union has two members exactly when they have no member in common.
 It assumes the axiom of reducibility, and puts no extra condition on the two classes. PM says that from it 1 + 1 = 2 will
 follow, "when arithmetical addition has been defined" (p. 379). PM proves 1 + 1 = 2 in Volume II, ✱110·643. This library
-has not reached that proposition. Nor has it proved that 0 and 2 are cardinal numbers.
+has not reached that proposition.
 
-✱55, on ordinal couples, is formalized too. The ordinal couple x ↓ y is the relation that holds of x and y and of no other pair
-(✱55·13). Its two definitions are built in, and all 79 numbered propositions are proved, ✱55·281 and ✱55·35 with a misprint of
-the 1910 edition corrected. Of the 79, 46 have a premise that PM does not print: 44 on one to five letters, and two on the
-function φ. No proof takes a variable that the formula does not show.
-
-✱56, on the ordinal number 2ᵣ, is formalized too, and with it Section A of Part II (✱50–✱56). Its three definitions are built in,
-and all 47 numbered propositions are proved. Of these, nine have a premise, on one or two letters, that PM does not print. The
-proofs of ✱56·24 and ✱56·25 take two variables that the formula does not show.
-
-That 2ᵣ is an ordinal number is not proved. PM says that this "will be shown later" (p. 395).
+The ordinal couple x ↓ y of ✱55 is the relation that holds of x and y and of no other pair (✱55·13). 2ᵣ (✱56) is the class of the
+couples x ↓ y with x ≠ y, and R is a member of it if and only if the field of R has two members and R ∩̇ R̆ = Λ̇ (✱56·37).
 
 ## Not yet done
 
@@ -211,9 +211,9 @@ Different files count different things. These are the units, and how they relate
   - **Proved**: stated, in a file with no `sorry`, `axiom` or `native_decide`, and not merely a primitive
     rule restated. Counted here are 191 propositions whose Lean statement has a premise that PM does not print, or prints
     only in part: 49 of Part I ([the list](#what-is-formalized-of-part-i)), which are four of ✱22 and ✱23, 23 of ✱30–✱38, three
-    of ✱40 and 19 of ✱41–✱43, and of Part II 44 of ✱50–✱52, 43 of ✱53 and ✱54, 46 of ✱55 and nine of ✱56. [FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) says for which
+    of ✱40 and 19 of ✱41–✱43, and 142 of Part II. [FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) says for which
     functions and signs the premises are proved. Counted too are the 26 proved given a variable that PM's formula does not
-    show: 19 of Part I, five of ✱50–✱52 and two of ✱56.
+    show: 19 of Part I and seven of Part II.
   - **Proof compared with PM**: proved, with a ledger row that records what PM gives for the proof (a *Dem.*, a hint or
     a reference to an earlier proof) and what the Lean proof uses (`pm-lines` or `pm-lines+extra`; in
     `replay_ledger.json`, `FAITHFUL` or `REPAIRED`). For 37 propositions of ✱33, ✱35 and ✱43 PM prints no proof, hint or

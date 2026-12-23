@@ -483,8 +483,8 @@ the trap, the styles of predicativity, the two-valued structures at their own va
 (`PM/Models/OwnVariables.lean`), the exotic terms of `PM/Exotic.lean`, ✱13·101 for functions built from
 predicative functions of individuals (`PM/IdentLowest.lean`), the styles without ✱12·1
 (`PM/StylesDiffer.lean`), the other forms of reducibility (`PM/Reducibility/`), counter-models
-to propositions of ✱35, ✱37, ✱38, ✱40–✱43 and ✱50–✱56 without a premise that PM does not print, the refutation of ✱43·491 as
-printed, and propositions of ✱12–✱25 without ✱12·1 and ✱12·11 (`PM/WithoutRed/`).
+to propositions of ✱35, ✱37, ✱38, ✱40–✱43 and ✱50–✱56 without a premise that PM does not print, one to ✱56·24 without
+individuals, the refutation of ✱43·491 as printed, and propositions of ✱12–✱25 without ✱12·1 and ✱12·11 (`PM/WithoutRed/`).
 
 These are facts about the proofs in this library. Which of the propositions of ✱12–✱25 are not theorems without ✱12·1 and
 ✱12·11, and which have another proof, is in [REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md). For ✱30–✱43 and ✱50–✱56 this has not been asked.
