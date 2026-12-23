@@ -459,6 +459,11 @@ term analysis of Part 1, on the whole of that release, finds none of 5,064 hypot
 ✱53 and ✱54 were run alone in the same way in release 10.0.0: 85 statements and 659 mutants, none accepted by the proof term.
 The term analysis of Part 1, on the whole of that release, finds none of 5,559 hypotheses unused in 5,102 theorems.
 
+✱55 came after that release. Each of its 79 statements was run in a process of its own. For 72 the run finished: 542 mutants, none
+accepted by the proof term. For the other seven (✱55·232, ✱55·233, ✱55·43, ✱55·431, ✱55·44, ✱55·632 and ✱55·64) it did not
+finish in the time given, between 2 and 25 minutes, and one of them ran out of memory. 150 of their mutants had been compared by
+then, none accepted.
+
 Mutants by operator, with the number that are tautologies:
 
 | Operator | ✱1–✱5 mutants | tautologies | ✱9–✱25 mutants | skeleton tautologies |

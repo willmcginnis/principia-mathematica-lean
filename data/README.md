@@ -132,7 +132,7 @@ rewritten to follow PM's Dem. or hint (they have `tacit`).
 Rows per file: `replay2` 85; `star11` 55 (51 assertions, 4 rules); `star12` 2 (the primitive propositions
 ✱12·1, ✱12·11); `star13` 25; `star14` 47; `star20` 53 (51 assertions, 2 rules); `star21` 46 (44 assertions, 2
 rules); `star22` 72; `star23` 72; `star24` 70; `star25` 70; `star30` 31; `star31` 25; `star32` 38;
-`star33` 69; `star34` 53; `star35` 97; `star36` 23; `star37` 132; `star38` 13; `star40` 63; `star41` 43; `star42` 9; `star43` 37; `star50` 51; `star51` 51; `star52` 35; `star53` 53; `star54` 32; `star9f` 43 (32 assertions,
+`star33` 69; `star34` 53; `star35` 97; `star36` 23; `star37` 132; `star38` 13; `star40` 63; `star41` 43; `star42` 9; `star43` 37; `star50` 51; `star51` 51; `star52` 35; `star53` 53; `star54` 32; `star55` 79; `star9f` 43 (32 assertions,
 6 primitive propositions, 5 rows on types). (`tests/test_data_readme.py` checks these counts against the files.) The 32
 assertions of `star9f` are the 28 numbered ✱9 propositions and four of ✱10 (✱10·01 for an elementary φ, ✱10·12
 for an elementary p), all proved under the working reading C, the definitions as printed with Russell's ✱8·13
