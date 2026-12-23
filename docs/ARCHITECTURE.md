@@ -559,13 +559,14 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   is a theorem, so is every instance of ✱12·1 for them (`red1_of_red2_compr`). The proof uses ✱10's rules
   at predicative functions of two individuals. That Metamath file lacks those rules, and adding ✱12·11 to
   it does not give ✱12·1.
-- `PM/WithoutRed/`: which propositions of ✱12–✱25 need ✱12·1 or ✱12·11 ([REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md)).
+- `PM/WithoutRed/`: which propositions of ✱12–✱25 and ✱30–✱38 need ✱12·1 or ✱12·11 ([REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md),
+  [REDUCIBILITY_MAP_RELATIONS.md](REDUCIBILITY_MAP_RELATIONS.md)).
   `Basic.lean`: comprehension by clauses that cannot compare variables (`Built`), and lemmas for proofs without
   ✱12·1. `Written.lean`: all matrices, and the formulas written with predicative function variables (`Written`), with
   ✱13·12 at every one of them, by comprehension for matrices (`iff_written`). `Constant.lean`: finite structures in
   which ✱13·101 fails for a variable of the second order, sound with comprehension for all of these formulas
   (`constS_sound`), or at a written formula, sound for those in which F!(φ!ẑ, x) is not counted a predicative function
-  of x (`ownS_sound`). `Struct.lean`: what the two infinite structures have in common (`TStruct.sound`).
+  of x (`ownS_sound`). `Struct.lean`: what the infinite structures have in common (`TStruct.sound`, `PStruct.sound`).
   `Periodic.lean`: ✱12·1 and ✱12·11 fail at x = a, with comprehension for matrices and for quantifiers over individuals
   (`not_12_1_ident`, `not_12_11_ident`). `Entries.lean`: ✱20·112 and seven others on functions of classes and
   relations, which fail with comprehension for matrices and hold with it for all written formulas
@@ -573,7 +574,18 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   using ✱12·1 into one that does not, where they can, or find a formula at which a proposition fails. `Selected.lean`:
   results stated in full. `Tableau.lean` and `NoComprehension.lean`: what ✱1–✱11 alone give, with neither the axioms nor
   comprehension: meta code that looks for a proof by tableaux, proofs such as that of ✱22·43 (`alt_22_43`), and finite
-  structures in which others fail (`Few`, `not_22_33`).
+  structures in which others fail (`Few`, `not_22_33`). For ✱30–✱38: `Presupposed.lean`, comprehension for formulas written
+  out, with apparent variables (`Frm`, `Presupposes`); `Limit.lean`, a structure for matrices alone in which the domain of
+  a predicative relation is given by no predicative function (`Limit.no_dom`); `Absent.lean`, the relations between classes
+  that are not there in `Entries.lean`'s structure; `Refute.lean`, meta code that refutes a proposition by either structure;
+  `Domain.lean`, ✱33·13 and the domain of a relation (`not_12_1_dom`, `dom_given`, `dom_33_13`), the systems for three readings
+  of "predicative", which agree if the axioms are added (`same_with_axioms`), and proofs and refutations by hand; `Symbols.lean`, what the
+  symbols for classes and relations come to in a structure whose functions have propositions of Lean for values; `Exchange.lean`, a
+  structure in which functions of individuals with apparent variables for individuals are predicative and others need not be;
+  `EveryReading.lean`, the propositions of ✱37 and ✱38 that fail in it, and so on each of the three readings (`fails_37_351`);
+  `Tagged.lean`, a structure in which ✱38·3 fails where x and y are functions (`fails_38_3_functions`);
+  `Given.lean`, propositions of ✱37 and ✱38 proved by hand where apparent variables are granted (`pred_37_103`); `Assigned.lean`, systems in
+  which F!(φ!ẑ, x), F and φ being assigned, counts as a function of x (`sysAssigned`).
 
 ## Models
 

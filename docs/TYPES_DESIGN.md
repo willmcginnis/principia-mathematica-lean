@@ -21,7 +21,8 @@ variants of it),
 `PM/Orders.lean` (order checker and golden tests), `PM/Trap.lean` (degenerate variable families),
 `PM/Exotic.lean` (✱13·101 by an exotic term, a fact about the encoding),
 `PM/IdentLowest.lean` (✱13·101 without ✱12·1 for functions built from predicative functions of individuals),
-`PM/WithoutRed/` (which propositions of ✱12–✱25 need ✱12·1 or ✱12·11, [REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md)),
+`PM/WithoutRed/` (which propositions of ✱12–✱25 and ✱30–✱38 need ✱12·1 or ✱12·11, [REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md),
+[REDUCIBILITY_MAP_RELATIONS.md](REDUCIBILITY_MAP_RELATIONS.md)),
 `PM/Vol1.lean` (entry file); checks `RedCheck.lean`, `StyleCheck.lean`, `ClauseSearch.lean`,
 `AxiomCheck.lean`, `AllAxioms.lean`.
 
@@ -70,7 +71,7 @@ PM's text has two definitions.
 
 - **Lowest order.** Intro p. 56: "We will define a function of one variable as *predicative* when it
   is of the next order above that of its argument, i.e. of the lowest order compatible with its having
-  that argument". p. 174 agrees in substance: "for higher types of arguments, predicative functions take
+  that argument". p. 174 can be taken in this sense: "for higher types of arguments, predicative functions take
   the place that first-order functions take in respect of individuals".
 - **Matrix.** ✱12 p. 172: "A function is said to be *predicative* when it is a matrix", and "'Matrix'
   or 'predicative function' is a primitive idea". A matrix is "any function, of however many
@@ -194,8 +195,9 @@ occurring among the arguments is the nth, we call the function predicative if it
 order, i.e. again, if it is of the lowest order compatible with its having the arguments it has." So
 `pred2 a b` (the maximum argument order plus one) is directly supported by p. 56 (after an external review;
 the sentence this note quoted before, "If the highest order of variable occurring in a function …", is
-a paragraph earlier on the same page and says the same for orders in general). ✱12·11's "a predicative
-function of those variables, i.e. to a matrix" (p. 174) agrees. The clause that follows, "A function of
+a paragraph earlier on the same page and says the same for orders in general). ✱12·11 has functions of two
+arguments too, "a predicative function of those variables, i.e. to a matrix" (p. 174); it covers the same case, by
+the other definition of "predicative". The clause that follows, "A function of
 several arguments is predicative if there is one of its arguments such that, when the other arguments
 have values assigned to them, we obtain a predicative function of the one undetermined argument",
 agrees with that rule within this encoding (both partial applications evaluated at `()` in `U`, with
@@ -617,7 +619,8 @@ File lengths are for release 10.0.0.
 | `PM/Trap.lean` | 94 | `trap_empty`, `trap_unit`, `trap_unit_compr`, `trap_unit_compr_of` |
 | `PM/Exotic.lean` | 107 | `ident_imp_of_rep` (✱13·101's steps with line (1) a hypothesis), `nident_of_ne_compr`, `ident_imp_predicative_dec` (✱13·101 with comprehension and without ✱12·1, in each of the four styles, at a family whose variables of x's type have decidable equality, by an exotic term: a fact about the encoding, not about PM) |
 | `PM/IdentLowest.lean` | 201 | `OfPred`, `ident_iff_ofPred` (with comprehension, with or without ✱12·1, in the two p. 55 styles, ✱13·12 for each function of an individual in `OfPred`, built from variables for predicative functions of individuals), `ident_symm_compr`; the steps, with a hypothesis in place of comprehension (`ident_iff_of_reps`, `impIff_neg`, `impIff_or`, `impIff_all`, `ident_left_congr`); `rep_imp_of_rep2`, `rep_of_rep2`, `red1_of_red2_compr` (when ✱12·11 gives ✱12·1) |
-| `PM/WithoutRed/Basic.lean`, `PM/WithoutRed/Written.lean`, `PM/WithoutRed/Constant.lean`, `PM/WithoutRed/Struct.lean`, `PM/WithoutRed/Periodic.lean`, `PM/WithoutRed/Entries.lean`, `PM/WithoutRed/Steps.lean`, `PM/WithoutRed/Spare.lean`, `PM/WithoutRed/Selected.lean`, `PM/WithoutRed/Tableau.lean`, `PM/WithoutRed/NoComprehension.lean` | 301, 184, 436, 161, 541, 422, 178, 1205, 486, 227, 178 | which propositions of ✱12–✱25 need ✱12·1 or ✱12·11 ([REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md)): comprehension by clauses (`Built`, `Written`), `iff_written`; the structures `constS`, `ownS`, `Periodic.struct`, `Entries.struct` and their soundness; `not_12_1_ident`, `not_20_112_matrices`, `written_20_112`; meta code that looks for proofs without the axiom and for formulas at which a proposition fails; the results stated in full; and, with no comprehension either, meta code that looks for proofs by tableaux, and finite structures (`Few`) |
+| `PM/WithoutRed/Basic.lean`, `PM/WithoutRed/Written.lean`, `PM/WithoutRed/Constant.lean`, `PM/WithoutRed/Struct.lean`, `PM/WithoutRed/Periodic.lean`, `PM/WithoutRed/Entries.lean`, `PM/WithoutRed/Steps.lean`, `PM/WithoutRed/Spare.lean`, `PM/WithoutRed/Selected.lean`, `PM/WithoutRed/Tableau.lean`, `PM/WithoutRed/NoComprehension.lean` | 304, 184, 436, 219, 601, 422, 178, 1600, 521, 270, 178 | which propositions of ✱12–✱25 need ✱12·1 or ✱12·11 ([REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md)): comprehension by clauses (`Built`, `Written`), `iff_written`; the structures `constS`, `ownS`, `Periodic.struct`, `Entries.struct` and their soundness; `not_12_1_ident`, `not_20_112_matrices`, `written_20_112`; meta code that looks for proofs without the axiom and for formulas at which a proposition fails; the results stated in full; and, with no comprehension either, meta code that looks for proofs by tableaux, and finite structures (`Few`) |
+| `PM/WithoutRed/Presupposed.lean`, `PM/WithoutRed/Limit.lean`, `PM/WithoutRed/Absent.lean`, `PM/WithoutRed/Refute.lean`, `PM/WithoutRed/Domain.lean`, `PM/WithoutRed/Symbols.lean`, `PM/WithoutRed/Exchange.lean`, `PM/WithoutRed/EveryReading.lean`, `PM/WithoutRed/Tagged.lean`, `PM/WithoutRed/Given.lean`, `PM/WithoutRed/Assigned.lean` | 551, 477, 298, 661, 543, 98, 269, 710, 344, 913, 192 | the same for ✱30–✱38 ([REDUCIBILITY_MAP_RELATIONS.md](REDUCIBILITY_MAP_RELATIONS.md)): comprehension for formulas with apparent variables (`Presupposes`); the structure `Limit.struct`; which definitions by ✱21·08 are absent from `Entries.struct` (`absent_cls`); meta code that refutes by these two structures; ✱33·13 and the domain of a relation; what the symbols for classes and relations come to in a structure; the structure `Exchange.struct`; the propositions of ✱37 and ✱38 that fail on every reading of "predicative"; the structure `Tagged.struct`, for ✱38·3 where x and y are functions; proofs of others with apparent variables granted; and systems in which F!(φ!ẑ, x), F and φ being assigned, counts as a function of x |
 | `RedCheck.lean`, `StyleCheck.lean`, `ClauseSearch.lean` | 122, 76, 47 | rule use vs signatures; every PM proposition under every style and system; the p. 56 search |
 
 ✱13·3 (p. 180) concerns significance, and its proof turns on ✱10·221 (identifying the types of two
