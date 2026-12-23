@@ -10,6 +10,61 @@ when a claim is withdrawn, **minor** for new results (new figures, rows or pages
 changes no figure and no claim; a change to layout alone, with nothing withdrawn, is minor if it adds a page
 and a patch otherwise. The latest version and its date are also in [CITATION.cff](CITATION.cff).
 
+## 9.1.0 — 2026-12-23
+
+Unit classes and cardinal couples: ✱53 and ✱54 (Vol I, pp. 368–382), all 85 numbered propositions, ✱54·43 among them, and the 2
+definitions. 1,599 of the 3,235 numbered assertions of Volume I are proved. No released Lean statement changes. Two things that
+earlier pages said wrongly are corrected (below). No claim is withdrawn beyond the one that 9.0.0 withdrew.
+
+- **✱54·43:** if two classes have one member each, then they have no member in common if and only if their union has two members.
+  This is not 1 + 1 = 2. PM says that 1 + 1 = 2 "will follow" from it, "when arithmetical addition has been defined" (p. 379).
+  That is ✱110·643, in Volume II, and is not proved here. The proof of ✱54·43 uses the axiom of reducibility, and the Lean
+  statement puts no further condition on the two classes.
+- **What is proved.** Propositions on unit classes, among them the sums, products and images of unit classes and couples (✱53, 53
+  propositions), and the class 0, whose only member is the null class, and the class 2 of all classes of two members (✱54,
+  32). Members are things of any kind: individuals or functions, classes, or relations. The proofs use PM's axiom of
+  reducibility, and none of Lean's axioms. Each proposition has a ledger row.
+- **0 and 2 are not proved to be cardinal numbers.** PM leaves that "to a later stage" (p. 376).
+- **43 of the 85 have a premise that PM does not print** (docs/FIDELITY.md, "Conditions that PM does not print"): 28 of ✱53 and
+  fifteen of ✱54. As in ✱50–✱52, PM proves the like of all its classes, relations and functions, and some Lean functions of the
+  required type do not satisfy it.
+  - In all 43 it is that some predicative function gives a letter, or each of two or three letters.
+  - Seven, ✱54·44 to ✱54·443 and ✱54·45 to ✱54·452, have three premises on φ besides: that identical z have equivalent
+    φ(z, x), that they have equivalent φ(z, y), and that for every z identical w have equivalent φ(z, w).
+  - At the lowest types, where x, y, z and w are individuals or functions and R and S relate these, the premises are
+    theorems and the propositions hold as printed. ✱53·24, ✱53·33, ✱53·34 and ✱53·35 are the exceptions: their κ and λ are
+    classes of classes even then. For each letter, and for each premise on φ, a counter-model shows that without it the
+    proposition is not a theorem for all Lean functions.
+- **No variable is added.** None of the 85 is proved given a variable that its formula does not show.
+- **Things of every kind.** PM/KindCouples.lean has the forms of earlier results that ✱53 and ✱54 need. No rule or primitive is
+  added.
+- **The text.** docs/FIDELITY.md has notes on the two chapters: where the Gutenberg transcription differs from the 1910 print,
+  and five slips of the print, all in three demonstrations in ✱54. An AI model read the page images, and a person's check is
+  still to come.
+- **Corrected: ✱54·43 is not "the step before 1+1=2".** The milestones in docs/PROGRESS.md, and docs/ROADMAP.md, called it that.
+  PM's demonstration of ✱110·643 cites ✱54·3 and not ✱54·43 (Vol II, p. 86). The pages now give PM's own words.
+- **Corrected: the places that 9.0.0 missed.** 9.0.0 withdrew the claim that every expression of a class or a relation in PM's
+  notation is proved to be extensional. The wider wording had stayed in docs/ARCHITECTURE.md, docs/CLASSES_OF_CLASSES.md,
+  docs/FIDELITY.md, docs/SEMANTICS.md, docs/TYPES_DESIGN.md and docs/ROADMAP.md, in comments of PM/Star20.lean to
+  PM/Star25.lean, PM/Star31.lean, PM/Star34.lean and PM/Star37.lean, and in the ledgers of ✱22, ✱23, ✱32 and ✱33. They now say
+  what is proved: it holds for expressions of classes of terms and of relations between terms.
+- **Ledger wording.** In ✱41, ✱43 and ✱50–✱52 the descriptions of the helper lemmas `KRel.is` and `KIs.at` now name the
+  conditions under which they apply.
+- **Not done.** ✱53 and ✱54 have no export names yet, and docs/REDUCIBILITY_MAP.md does not cover ✱30–✱54. The next
+  chapter is ✱55.
+
+<details><summary>Figures measured again: build, axioms, ledger rows, mutation</summary>
+
+With the figure of 9.0.0 in brackets; docs/VERIFICATION.md, docs/TYPES_DESIGN.md and docs/KERNEL_CENSUS.md have them. 113
+build jobs (110); 4968 names in AxiomCheck.lean (4643), 4961 of them with no axioms (4636), and the same 7 others; 8093
+declarations (7759) and 84 private ones (78) in AllAxioms.lean, of which the same 40 use an axiom; 1625 PM propositions in
+RedCheck.lean (1540), 1251 of which use reducibility (1166); 306 declarations, besides the rule itself, that are not PM
+propositions and use comprehension (222), the 84 new ones being the counter-models of ✱53 and ✱54 to the statements without a
+premise; 1367 ledger rows of ✱11–✱54 checked (1282) and the same 36 of ✱9's own ledger; 468 check theorems (463). The statement
+mutation of ✱53 and ✱54, run alone, has 85 statements and 659 mutants, and no proof accepts one.
+
+</details>
+
 ## 9.0.0 — 2026-12-23
 
 Identity and diversity as relations, unit classes, and 1 as the class of all unit classes: ✱50–✱52 (Vol I, pp. 349–367), all
