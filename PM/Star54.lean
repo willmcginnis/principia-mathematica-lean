@@ -413,9 +413,9 @@ theorem qthreeOfFour {H a b c d e : QF V} (h1 : QThm S (iff e (.neg a))) (h2 : Q
       (qiffMp (QL.t4_71 _ _)))))                                                  -- (1)
   qimpIffTransL (qiffTrans (qandCongrL _ t) (QL.t5_61 _ _)) (qimpIffSymm (qsyl h3 (qiffMp (QL.t4_71 _ _))))
 
-/-- ✱54·42 `⊢ :: α ∈ 2 . ⊃ :. β ⊂ α . ∃!β . β ≠ α . ≡ . β ∈ ι''α`. PM's Dem., line by line; `qthreeOfFour` has the
-    propositional part of (1) and (2). Nothing is asked of β: each member of the equivalence asserts that some φ!
-    gives it. -/
+/-- ✱54·42 `⊢ :: α ∈ 2 . ⊃ :. β ⊂ α . ∃!β . β ≠ α . ≡ . β ∈ ι''α`. PM's Dem., line by line, with ✱24·54 for ✱24·53 and
+    ✱10·24 for ✱51·161; `qthreeOfFour` has the propositional part of (1) and (2). Nothing is asked of β: each member
+    of the equivalence asserts that some φ! gives it. -/
 theorem q54_42 [Reducibility S] (α β : Sym V (.cls k)) :
     QThm S (imp (α ∈ₖ 𝟐ₖ) (iff (QF.and (QF.and (β ⊂ₖ α) (∃!ₖ β)) (β ≠ₖ α)) (β ∈ₖ ιₖ ʻʻₖ α))) :=
   have hC := Arg.isKind (S := S) (.cls k)
@@ -761,7 +761,7 @@ theorem q54_531 [Reducibility S] (α : Sym V (.cls k)) (x y : Sym V k) :
                                                                                   -- ✱51·16 (3) (2).(3) (4) (1).(4)
 
 /-- ✱54·54 `⊢ :. α ∈ 2 . ≡ : x, y ∈ α . x ≠ y . ⊃_{x,y} . α = ι'x ∪ ι'y : (∃x, y) . x, y ∈ α . x ≠ y`. PM's Dem., line
-    by line. Nothing is asked of α: each member asserts that some φ! gives it. -/
+    by line, with ✱3·35 for ✱5·3 in line (3). Nothing is asked of α: each member asserts that some φ! gives it. -/
 theorem q54_54 [Reducibility S] (α : Sym V (.cls k)) : QThm S (iff (α ∈ₖ 𝟐ₖ) (QF.and
     (symAll fun x => symAll fun y => imp (QF.and (QF.and (x ∈ₖ α) (y ∈ₖ α)) (x ≠ₖ y))
       (symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => α =ₖ β ∪ₖ γ))
