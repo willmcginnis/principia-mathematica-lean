@@ -93,6 +93,8 @@ import PM.WithoutRed.NoComprehension
 import PM.Types.Raise
 import PM.Types.Finite
 import PM.Types.Examples
+import PM.Types.Significance
+import PM.Types.SignificancePilot
 
 /-!
   Entry file for Volume I of Principia Mathematica (1910): ✱1–✱97, as far as built (✱1–✱5, ✱9–✱14,
