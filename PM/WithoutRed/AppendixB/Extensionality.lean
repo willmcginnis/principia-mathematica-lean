@@ -6,21 +6,18 @@ import PM.WithoutRed.AppendixB.Deduction
   2007. Let P hold of φ! if some predicative ψ! has the values of φ!, and let Q hold of every φ!. P and Q agree for all predicative
   φ!, so by the principle they agree for a function χ of any order; Q holds of χ, so P does, and that is ✱12·1.
 
-  `red1_of_ext`, `red2_of_ext`: ✱12·1 and ✱12·11, for arguments of every type. "Predicative" is of the first order here, since in this grammar
-  the order of a function does not depend on the orders of its arguments. What the proof uses:
+  `red1_of_ext`, `red2_of_ext`: ✱12·1 and ✱12·11, for arguments of every type. "Predicative" is of the first order here, since in this
+  grammar the order of a function does not depend on the orders of its arguments. What the proof uses:
   - that one function takes arguments of two orders, φ! and χ;
   - comprehension for apparent variables of lower order, and for arguments of one order at a time (`ComprOne`). It is not needed that the
     function P that comprehension gives has its defining values at arguments of both orders at once: the principle carries them over;
   - the principle twice: once for functions of the arguments x, and once for functions of functions, P and Q.
   Of the principle only cases with ψ(P) an application of P are used.
 
-  `ind_of_extFirst`: for induction much less is enough. `ExtFirst` is the principle for functions P, Q of the first order alone, whose
-  apparent variables are individuals: if they agree for every predicative function of individuals, then they agree for those of every
-  order. With it, induction by R∗₁ holds for properties of every order: "if φ! is hereditary and holds of x, it holds of y" is of the
-  first order as a function of φ!. Whether `ExtFirst` gives ✱12·1 is not settled here.
+  For induction much less than the principle is enough: see `InferA` in PM/WithoutRed/AppendixB/Inductive.lean.
 
-  `red_of_uncounted`: if λx . G(χ, x) counted as a function of the first order for every G of the first order, whatever the order of the given
-  χ, ✱12·1 would follow at once. So a system of this grammar without the axiom has to count the orders of the given variables that
+  `red_of_uncounted`: if λx . G(χ, x) counted as a function of the first order for every G of the first order, whatever the order of the
+  given χ, ✱12·1 would follow at once. So a system of this grammar without the axiom has to count the orders of the given variables that
   stand as arguments, and `Compr` does.
 -/
 namespace PM
@@ -50,8 +47,10 @@ theorem carry {t : STy} (up : Nat → Ord t) (hE : ∀ {p}, ExtLandini p → BTh
     (h0 : ∀ φ : V t (up 0), BThm A (ex fun φ' : V t (up n) => and (D ⟨_, φ'⟩)
       (.all fun F : V (.fn1 t) K => imp (.app1 F φ') (.app1 F φ)))) : BThm A (D ⟨_, χ⟩) :=
   have agree : BThm A (.all fun φ : V t (up 0) => iff (.app1 Q φ) (.app1 P φ)) := .gen fun φ =>
-    iffI (wk (exE (h0 φ) fun φ' => .mp (iffL (allE (wk hP) φ') (andL hyp)) (allE (φ := fun F : V (.fn1 t) K => imp (.app1 F φ') (.app1 F φ)) (andR hyp) P)))
-      (wk (exE (h0 φ) fun φ' => .mp (iffL (allE (wk hQ) φ') (impI hyp)) (allE (φ := fun F : V (.fn1 t) K => imp (.app1 F φ') (.app1 F φ)) (andR hyp) Q)))
+    iffI (wk (exE (h0 φ) fun φ' => .mp (iffL (allE (wk hP) φ') (andL hyp))
+      (allE (φ := fun F : V (.fn1 t) K => imp (.app1 F φ') (.app1 F φ)) (andR hyp) P)))
+      (wk (exE (h0 φ) fun φ' => .mp (iffL (allE (wk hQ) φ') (impI hyp))
+        (allE (φ := fun F : V (.fn1 t) K => imp (.app1 F φ') (.app1 F φ)) (andR hyp) Q)))
   have e : BThm A (imp (.app1 Q χ) (.app1 P χ)) := .mp agree
     (hE (.one (up 0) Q P (Γ := [t]) (M := 0) (fun v => ap1 v.1 v.2.1) (⟨up n, χ⟩, ()) (.app1 .z (.s .z))))
   iffR (allE hP χ) (.mp (iffL (allE hQ χ) (impI hyp)) e)
@@ -66,7 +65,7 @@ theorem collapse {t : STy} (up : Nat → Ord t) (hC : ∀ {p}, ComprOne p → A 
   carry up (fun h => wk (wk (.ax (hE h)))) D χ P Q (wk hyp) hyp fun φ => wk (wk (h0 φ))
 
 /-- ✱12·1 for a function χ of any order n + 1, at arguments of any one type and order: with extensionality in Landini's form some
-    predicative function has its values. A theorem of this system. -/
+    predicative function has its values. A theorem of every system that has `ComprOne` and `ExtLandini`. -/
 theorem red1_of_ext (hC : ∀ {p}, ComprOne p → A p) (hE : ∀ {p}, ExtLandini p → A p) {a : STy} (o : Ord a) {n : Nat}
     (χ : V (.fn1 a) n) : BThm A (ex fun ψ : V (.fn1 a) 0 => .all fun x : V a o => iff (.app1 χ x) (.app1 ψ x)) :=
   collapse (t := .fn1 a) id hC hE (Pred1 o) (lev o + 1) (wr_pred1 o (Nat.lt_succ_self _)) n χ fun φ =>
@@ -75,7 +74,7 @@ theorem red1_of_ext (hC : ∀ {p}, ComprOne p → A p) (hE : ∀ {p}, ExtLandini
     exI φ' (andI (exI φ (.gen fun x => iffSymm (allE hyp x))) (.gen fun F =>
       .mp (.gen fun x => iffSymm (allE hyp x)) (wk (.ax (hE (.one o φ' φ (Γ := [.fn1 (.fn1 a)]) (M := 0) (fun v => ap1 v.2.1 v.1)
         (⟨_, F⟩, ()) (.app1 (.s .z) .z)))))))
-/-- ✱12·11 likewise, for a function of two arguments. A theorem of this system. -/
+/-- ✱12·11 likewise, for a function of two arguments. A theorem of the same systems. -/
 theorem red2_of_ext (hC : ∀ {p}, ComprOne p → A p) (hE : ∀ {p}, ExtLandini p → A p) {a b : STy} (o : Ord a) (u : Ord b) {n : Nat}
     (χ : V (.fn2 a b) n) :
     BThm A (ex fun ψ : V (.fn2 a b) 0 => .all fun x : V a o => .all fun y : V b u => iff (.app2 χ x y) (.app2 ψ x y)) :=
@@ -85,7 +84,7 @@ theorem red2_of_ext (hC : ∀ {p}, ComprOne p → A p) (hE : ∀ {p}, ExtLandini
     exI φ' (andI (exI φ (.gen fun x => .gen fun y => iffSymm (all2E hyp x y))) (.gen fun F =>
       .mp (.gen fun x => .gen fun y => iffSymm (all2E hyp x y)) (wk (.ax (hE (.two o u φ' φ (Γ := [.fn1 (.fn2 a b)]) (M := 0)
         (fun v => ap1 v.2.1 v.1) (⟨_, F⟩, ()) (.app1 (.s .z) .z)))))))
-/-- ✱12·1 for every formula written out, whatever the orders of its variables. A theorem of this system. -/
+/-- ✱12·1 for every formula written out, whatever the orders of its variables. A theorem of the same systems. -/
 theorem red1_written (hC : ∀ {p}, ComprOne p → A p) (hE : ∀ {p}, ExtLandini p → A p) {a : STy} (o : Ord a) {M : Nat} {Γ : List STy}
     {φ : Env V (a :: Γ) → BF V} (h : Wr M φ) (v : Env V Γ) :
     BThm A (ex fun ψ : V (.fn1 a) 0 => .all fun x : V a o => iff (φ (⟨o, x⟩, v)) (.app1 ψ x)) :=
@@ -94,7 +93,7 @@ theorem red1_written (hC : ∀ {p}, ComprOne p → A p) (hE : ∀ {p}, ExtLandin
   exE (wk (red1_of_ext hC hE o χ)) fun ψ => exI ψ (.gen fun x => iffTrans (allE (wk hyp) x) (allE hyp x))
 
 /-- A function χ of any order is λx . G(χ, x) for a G of the first order, `G(φ, x) . ≡ . φx`. So if G(χ, x) always has a predicative
-    equivalent as a function of x, ✱12·1 is a theorem. -/
+    equivalent as a function of x, ✱12·1 is a theorem of every system that has `Compr 0`. -/
 theorem red_of_uncounted (hC : ∀ {p}, Compr 0 p → A p) {a : STy} (o : Ord a) {n : Nat} (χ : V (.fn1 a) n)
     (h : ∀ G : V (.fn2 (.fn1 a) a) 0, BThm A (ex fun ψ : V (.fn1 a) 0 => .all fun x : V a o => iff (.app2 G χ x) (.app1 ψ x))) :
     BThm A (ex fun ψ : V (.fn1 a) 0 => .all fun x : V a o => iff (.app1 χ x) (.app1 ψ x)) :=

@@ -173,7 +173,7 @@ inductive ExtLandini : BF V → Prop where
       (ψ : Env V (.fn2 a b :: Γ) → BF V) (v : Env V Γ) : Wr M ψ →
       ExtLandini (imp (.all fun x : V a o => .all fun y : V b u => iff (.app2 P x y) (.app2 Q x y))
         (imp (ψ (⟨k, P⟩, v)) (ψ (⟨l, Q⟩, v))))
-/-- No argument is of higher order than N, or the order o is N at least: individuals have one order. -/
+/-- The order o is N at least, or the type is that of individuals, which have one order. -/
 @[reducible] def Top (N : Nat) : {a : STy} → Ord a → Prop
   | .ind, _ => True
   | .fn1 _, k => N ≤ k + 1

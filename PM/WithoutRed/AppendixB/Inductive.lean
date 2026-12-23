@@ -8,8 +8,11 @@ import PM.WithoutRed.AppendixB.Extensionality
     any order, as the grammar allows, and for 3 any higher order may stand. The proof is Russell's of the manuscript that Linsky prints
     (p. 162): the null class is given by a function of the second order, and so is η ∪ ι‘y if η is; hence "(∃μ₂) . ρ = μ₂" is an inductive
     property, and it is of the third order. Extensionality is not used. By Linsky's account Hazen has this theorem.
-  - `ind_of_extFirst`: with extensionality for functions of functions of the first order (`ExtFirst`), induction by R∗₁ holds for
-    properties of every order, and so ✱89·34 (`p89_34_of_extFirst`).
+  - `InferA`: `(α) . fα . ⊃ . fβ` for α of the first order, β of any and f of the first order, the implication (A) of p. xl, which the
+    Introduction says one cannot assume of a hypothesis. It is the same as extensionality for functions of functions of the first
+    order (`inferA_of_extFirst`, `extFirst_of_inferA`), so `ExtLandini` has it. With it induction by R∗₁ holds for properties of every order
+    (`ind_of_inferA`), and so do ✱89·29, ✱89·33 and ✱89·34 (`p89_34_of_inferA`).
+  - `p_kappa_mem`: `p‘κ ∈ κ`, the example of p. xl.
 
   R is a relation of the first order between individuals, and k in a name stands for the order k + 1, as in PM/WithoutRed/Induction/.
 -/
@@ -48,7 +51,7 @@ variable {R : V (.fn2 .ind .ind) 0} {x y z : V .ind ()}
 theorem anc_same {k : Nat} (h : BThm A (anc k R x y)) (μ : V (.fn1 .ind) k) : BThm A (Here R (fun z => .app1 μ z) x y) := allE (andR h) μ
 theorem closedE {ψ : V .ind () → BF V} (h : BThm A (Closed R ψ)) {z w : V .ind ()} (k : BThm A (ψ z)) (l : BThm A (.app2 R z w)) :
     BThm A (ψ w) := .mp (andI k l) (all2E (φ := fun z w => imp (and (ψ z) (.app2 R z w)) (ψ w)) h z w)
-/-- One step more. A theorem of these systems, with no rule beyond ✱1 and ✱10. -/
+/-- One step more. A theorem of every system of the kind `BThm A`: it uses no rule beyond ✱1 and ✱10. -/
 theorem anc_step {k : Nat} (h : BThm A (anc k R x y)) (hz : BThm A (.app2 R y z)) : BThm A (anc k R x z) :=
   andI (andL h) (.gen fun μ => impI (closedE (ψ := fun z => .app1 μ z) (andL hyp) (.mp hyp (anc_same (wk h) μ)) (wk hz)))
 theorem anc_self {k : Nat} (h : BThm A (fld R x)) : BThm A (anc k R x x) := andI h (.gen fun _ => impI (andR hyp))
@@ -66,7 +69,7 @@ theorem anc_rep {k : Nat} {ψ : V .ind () → BF V} (h : BThm A (anc k R x y))
 theorem raise (hC : ∀ {p}, ComprOne p → BThm A p) {i k : Nat} (h : i ≤ k) (μ : V (.fn1 .ind) i) :
     BThm A (ex fun ν : V (.fn1 .ind) k => .all fun z : V .ind () => iff (.app1 μ z) (.app1 ν z)) :=
   hC (.one k (Γ := [.fn1 .ind]) (fun v => ap1 v.2.1 v.1) (⟨i, μ⟩, ()) () (.app1 (.s .z) .z) ⟨Nat.succ_le_succ h, trivial⟩)
-/-- R∗ₘ ⪽ R∗ₙ if m > n (the remark under ✱89·01). A theorem of these systems with comprehension by orders. -/
+/-- R∗ₘ ⪽ R∗ₙ if m > n (the remark under ✱89·01). A theorem of every system that has `ComprOne`. -/
 theorem anc_mono (hC : ∀ {p}, ComprOne p → BThm A p) {i k : Nat} (h : i ≤ k) (hx : BThm A (anc k R x y)) : BThm A (anc i R x y) :=
   andI (andL hx) (.gen fun μ => anc_rep hx (raise hC h μ))
 
@@ -124,7 +127,7 @@ theorem second_adj (hC : ∀ {p}, Compr 0 p → BThm A p) {p q : Nat} {ζ : V (.
       (iffI (orE hyp (orL (iffL (wk (wk (wk (e x)))) hyp)) (orR hyp)) (orE hyp (orL (iffR (wk (wk (wk (e x)))) hyp)) (orR hyp)))
       (allE (φ := fun x => iff (.or (.app1 μ x) (ident x y)) (.app1 ν x)) hyp x)))
 /-- ✱89·12: a class ρ of any order that is inductive of the order j + 1, 3 at least, has the members of a class of the second order.
-    A theorem of these systems with comprehension by orders, for all orders of η and η ∪ ι‘y. No extensionality is used. -/
+    A theorem of every system that has `Compr 0`, for all orders of η and η ∪ ι‘y. No extensionality is used. -/
 theorem p89_12 (hC : ∀ {p}, Compr 0 p → A p) {j : Nat} (hj : 2 ≤ j) (p q : Nat) {n : Nat} (ρ : V (.fn1 .ind) n)
     (h : BThm A (Induct j p q ρ)) : BThm A (ex fun μ : V (.fn1 .ind) 1 => .all fun x : V .ind () => iff (.app1 ρ x) (.app1 μ x)) :=
   have hj' {m : Nat} (h : m ≤ 2) : m < j + 1 := Nat.lt_succ_of_le (Nat.le_trans h hj)
@@ -141,7 +144,13 @@ theorem p89_12 (hC : ∀ {p}, Compr 0 p → A p) {j : Nat} (hj : 2 ≤ j) (p q :
       (second_adj (fun h => .ax (.inl (.inl (.inl (hC h))))) (wk hyp) (iffR (wk (wk (hp η))) hyp))))))
     (allE (φ := fun μ => imp (Her p q μ) (.app1 μ ρ)) (wk h) P))
 
-/-! ## A weaker extensionality, with which induction holds -/
+/-! ## The inference (A) of the Introduction, with which induction holds -/
+/-- `(α) . fα . ⊃ . fβ`, where α is a class of the first order and β of any order, for functions f of the first order: the implication
+    (A) of the Introduction (1925, p. xl), which has R∗‘a for β. The page says that "if we have a hypothesis (α) . fα, where α is a first-order
+    class, we cannot assume" it. -/
+inductive InferA : BF V → Prop where
+  | mk {n : Nat} (f : V (.fn1 (.fn1 .ind)) 0) (β : V (.fn1 .ind) n) :
+      InferA (imp (.all fun α : V (.fn1 .ind) 0 => .app1 f α) (.app1 f β))
 /-- `ExtLandini` for functions P, Q of the first order alone, whose arguments are functions of individuals: if they have the same
     values for every predicative argument, P(χ) gives Q(χ) for χ of every order. -/
 inductive ExtFirst : BF V → Prop where
@@ -149,6 +158,24 @@ inductive ExtFirst : BF V → Prop where
       ExtFirst (imp (.all fun φ : V (.fn1 .ind) 0 => iff (.app1 P φ) (.app1 Q φ)) (imp (.app1 P χ) (.app1 Q χ)))
 theorem ExtFirst.landini {p : BF V} : ExtFirst p → ExtLandini p
   | .mk (n := n) P Q χ => .one (0 : Nat) P Q (Γ := [.fn1 .ind]) (M := 0) (fun v => ap1 v.1 v.2.1) (⟨n, χ⟩, ()) (.app1 .z (.s .z))
+/-- Extensionality for functions of functions of the first order gives (A): f agrees with a function that holds of everything. -/
+theorem inferA_of_extFirst (hC : ∀ {p}, Compr 0 p → BThm A p) (hE : ∀ {p}, ExtFirst p → BThm A p) {p : BF V} : InferA p → BThm A p
+  | .mk (n := n) f β => impI (exE (wk (hC (.one 0 (Γ := []) (fun v => .all fun x : V .ind () => imp (ap1 v.1 ⟨(), x⟩) (ap1 v.1 ⟨(), x⟩)) () 0 [n]
+      (.all (a := .ind) () Nat.one_pos ((Wr.app1 (.s .z) .z).imp (.app1 (.s .z) .z))) trivial))) fun Q =>
+    have hQ : BThm (Add (Add A _) _) (allL 0 [n] fun φ : Any V (.fn1 .ind) =>
+      iff (.all fun x : V .ind () => imp (ap1 φ ⟨(), x⟩) (ap1 φ ⟨(), x⟩)) (ap1 ⟨0, Q⟩ φ)) := hyp
+    .mp (iffL (allL_at (.there (.here _)) hQ β) (.gen fun _ => impI hyp)) (.mp (.gen fun φ : V (.fn1 .ind) 0 =>
+      iffI (allE (φ := fun α => .app1 f α) (wk (wk hyp)) φ) (iffL (allL_at (.here _) (wk hQ) φ) (.gen fun _ => impI hyp)))
+        (wk (wk (hE (.mk Q f β))))))
+/-- And (A) gives it back. -/
+theorem extFirst_of_inferA (hC : ∀ {p}, Compr 0 p → BThm A p) (hA : ∀ {p}, InferA p → BThm A p) {p : BF V} : ExtFirst p → BThm A p
+  | .mk (n := n) P Q χ => impI (exE (wk (hC (.one 0 (Γ := [.fn1 (.fn1 .ind), .fn1 (.fn1 .ind)])
+      (fun v => imp (ap1 v.2.1 v.1) (ap1 v.2.2.1 v.1)) (⟨0, P⟩, ⟨0, Q⟩, ()) 0 [n] ((Wr.app1 (.s .z) .z).imp (.app1 (.s (.s .z)) .z))
+      ⟨Nat.le_refl 1, Nat.le_refl 1, trivial⟩))) fun F =>
+    have hF : BThm (Add (Add A _) _) (allL 0 [n] fun φ : Any V (.fn1 .ind) => iff (imp (ap1 ⟨0, P⟩ φ) (ap1 ⟨0, Q⟩ φ)) (ap1 ⟨0, F⟩ φ)) := hyp
+    iffR (allL_at (.there (.here _)) hF χ) (.mp (.gen fun φ : V (.fn1 .ind) 0 => iffL (allL_at (.here _) hF φ)
+      (impI (iffL (allE (φ := fun φ => iff (.app1 P φ) (.app1 Q φ)) (wk (wk hyp)) φ) hyp))) (wk (wk (hA (.mk F χ))))))
+
 /-- "If φ is hereditary and holds of x, it holds of y", as a function of φ. -/
 abbrev HereA (R : Any V (.fn2 .ind .ind)) (φ : Any V (.fn1 .ind)) (x y : Any V .ind) : BF V :=
   imp (and (.all fun z : V .ind () => .all fun w : V .ind () => imp (and (ap1 φ ⟨(), z⟩) (ap2 R ⟨(), z⟩ ⟨(), w⟩)) (ap1 φ ⟨(), w⟩)) (ap1 φ x))
@@ -157,22 +184,46 @@ abbrev HereA (R : Any V (.fn2 .ind .ind)) (φ : Any V (.fn1 .ind)) (x y : Any V 
 theorem wr_hereA : Wr 1 fun v : Env V [.fn1 .ind, .fn2 .ind .ind, .ind, .ind] => HereA v.2.1 v.1 v.2.2.1 v.2.2.2.1 :=
   ((Wr.all (a := .ind) () Nat.one_pos (.all (a := .ind) () Nat.one_pos (((Wr.app1 (.s (.s .z)) (.s .z)).and
     (.app2 (.s (.s (.s .z))) (.s .z) .z)).imp (.app1 (.s (.s .z)) .z)))).and (.app1 .z (.s (.s .z)))).imp (.app1 .z (.s (.s (.s .z))))
-/-- Induction by R∗ₘ, for any m, holds for the properties χ of every order. A theorem of this system. -/
-theorem ind_of_extFirst (hC : ∀ {p}, Compr 0 p → BThm A p) (hE : ∀ {p}, ExtFirst p → BThm A p) {k n : Nat} (χ : V (.fn1 .ind) n)
+/-- With (A), induction by R∗ₘ, for any m, holds for the properties χ of every order. A theorem of every system that has `Compr 0` and
+    (A). "If φ is hereditary and holds of x, it holds of y" is of the first order as a function of φ. If xR∗y, every φ of the first order has it, and so χ has it. -/
+theorem ind_of_inferA (hC : ∀ {p}, Compr 0 p → BThm A p) (hA : ∀ {p}, InferA p → BThm A p) {k n : Nat} (χ : V (.fn1 .ind) n)
     (h : BThm A (anc k R x y)) : BThm A (Here R (fun z => .app1 χ z) x y) :=
   exE (hC (.one 0 (Γ := [.fn2 .ind .ind, .ind, .ind]) (fun v => HereA v.2.1 v.1 v.2.2.1 v.2.2.2.1)
-    (⟨0, R⟩, ⟨(), x⟩, ⟨(), y⟩, ()) 0 [n] wr_hereA ⟨Nat.le_refl 1, Nat.zero_le _, Nat.zero_le _, trivial⟩)) fun P =>
-  exE (wk (hC (.one 0 (Γ := [.ind]) (fun v => imp (ap1 v.1 v.2.1) (ap1 v.1 v.2.1)) (⟨(), x⟩, ()) 0 [n]
-    ((Wr.app1 .z (.s .z)).imp (.app1 .z (.s .z))) ⟨Nat.zero_le _, trivial⟩))) fun Q =>
-  have hP : BThm (Add (Add A _) _) (allL 0 [n] fun φ : Any V (.fn1 .ind) => iff (HereA ⟨0, R⟩ φ ⟨(), x⟩ ⟨(), y⟩) (ap1 ⟨0, P⟩ φ)) := wk hyp
-  have hQ : BThm (Add (Add A _) _) (allL 0 [n] fun φ : Any V (.fn1 .ind) => iff (imp (ap1 φ ⟨(), x⟩) (ap1 φ ⟨(), x⟩)) (ap1 ⟨0, Q⟩ φ)) := hyp
-  have P0 (φ : V (.fn1 .ind) 0) : BThm (Add (Add A _) _) (.app1 P φ) := iffL (allL_at (.here _) hP φ)
-    (anc_same (anc_mono (fun h => wk (wk (hC h.compr))) (Nat.zero_le k) (wk (wk h))) φ)
-  have Q0 (φ : V (.fn1 .ind) 0) : BThm (Add (Add A _) _) (.app1 Q φ) := iffL (allL_at (.here _) hQ φ) (impI hyp)
-  iffR (allL_at (.there (.here _)) hP χ) (.mp (iffL (allL_at (.there (.here _)) hQ χ) (impI hyp))
-    (.mp (.gen fun φ : V (.fn1 .ind) 0 => iffI (wk (P0 φ)) (wk (Q0 φ))) (wk (wk (hE (.mk Q P χ))))))
-/-- ✱89·34 for λ of every order, and with R∗ₘ for any m, the first order included. A theorem of this system. -/
-theorem p89_34_of_extFirst (hC : ∀ {p}, Compr 0 p → A p) (hE : ∀ {p}, ExtFirst p → A p) (k i : Nat) : BThm A (p89_34 k i) :=
-  p89_34_of (fun h => .ax (hC h)) k i fun _ _ _ ν => impI (ind_of_extFirst (fun h => .ax (.inl (hC h))) (fun h => .ax (.inl (hE h))) ν hyp)
+    (⟨0, R⟩, ⟨(), x⟩, ⟨(), y⟩, ()) 0 [n] wr_hereA ⟨Nat.le_refl 1, Nat.zero_le _, Nat.zero_le _, trivial⟩)) fun f =>
+  have hf : BThm (Add A _) (allL 0 [n] fun φ : Any V (.fn1 .ind) => iff (HereA ⟨0, R⟩ φ ⟨(), x⟩ ⟨(), y⟩) (ap1 ⟨0, f⟩ φ)) := hyp
+  iffR (allL_at (.there (.here _)) hf χ) (.mp (.gen fun φ : V (.fn1 .ind) 0 => iffL (allL_at (.here _) hf φ)
+    (anc_same (anc_mono (fun h => wk (hC h.compr)) (Nat.zero_le k) (wk h)) φ)) (wk (hA (.mk f χ))))
+/-- With (A), ✱89·34 for λ of every order, and with R∗ₘ for any m, the first order included. A theorem of the same systems. -/
+theorem p89_34_of_inferA (hC : ∀ {p}, Compr 0 p → BThm A p) (hA : ∀ {p}, InferA p → BThm A p) (k i : Nat) : BThm A (p89_34 k i) :=
+  p89_34_of hC k i fun _ _ _ ν => impI (ind_of_inferA (fun h => wk (hC h)) (fun h => wk (hA h)) ν hyp)
+/-- With (A) all orders reach the same: ✱89·33 for all orders, and so ✱89·29. -/
+theorem p89_33_of_inferA (hC : ∀ {p}, Compr 0 p → BThm A p) (hA : ∀ {p}, InferA p → BThm A p) (k m : Nat) : BThm A (p89_33 k m) :=
+  .gen fun _ => .gen fun _ => .gen fun _ => iffI (anc_mono (fun h => wk (hC h.compr)) (Nat.le_add_right k m) hyp)
+    (andI (andL hyp) (.gen fun μ => ind_of_inferA (fun h => wk (hC h)) (fun h => wk (hA h)) μ hyp))
+theorem p89_29_of_inferA (hC : ∀ {p}, Compr 0 p → BThm A p) (hA : ∀ {p}, InferA p → BThm A p) (k m : Nat) : BThm A (p89_29 k m) :=
+  .gen fun R => impI (wk (allE (p89_33_of_inferA hC hA k m) R))
+/-- So all three hold with extensionality in Landini's form. -/
+theorem inferA_of_ext (hC : ∀ {p}, Compr 0 p → BThm A p) (hE : ∀ {p}, ExtLandini p → BThm A p) {p : BF V} (h : InferA p) : BThm A p :=
+  inferA_of_extFirst hC (fun h => hE h.landini) h
+
+/-! ## An example for the grammar -/
+/-- `p‘κ ∈ κ`, for `κ = α̂(R̆“α ⊂ α . x ∈ α)` (1925, p. xl), the example from which Gödel took the grammar (Linsky, p. 159). κ is of the first
+    order. π is p‘κ, where the members of κ are taken of the order k + 1, so π is of the next order. That π is a κ is a formula of this
+    grammar, and it follows from the definitions of κ and π. -/
+theorem p_kappa_mem {k : Nat} (κ : V (.fn1 (.fn1 .ind)) 0) (π : V (.fn1 .ind) (k + 1))
+    (hκ : BThm A (allL k [k + 1] fun α : Any V (.fn1 .ind) =>
+      iff (and (.all fun z : V .ind () => .all fun w : V .ind () => imp (and (ap1 α ⟨(), z⟩) (.app2 R z w)) (ap1 α ⟨(), w⟩)) (ap1 α ⟨(), x⟩))
+        (ap1 ⟨0, κ⟩ α)))
+    (hπ : BThm A (.all fun y : V .ind () => iff (.all fun α : V (.fn1 .ind) k => imp (.app1 κ α) (.app1 α y)) (.app1 π y))) :
+    BThm A (.app1 κ π) :=
+  have e (y : V .ind ()) : BThm A (iff (.all fun α : V (.fn1 .ind) k => imp (.app1 κ α) (.app1 α y)) (.app1 π y)) :=
+    allE (φ := fun y => iff (.all fun α : V (.fn1 .ind) k => imp (.app1 κ α) (.app1 α y)) (.app1 π y)) hπ y
+  have mem (α : V (.fn1 .ind) k) : BThm (Add A (.app1 κ α)) (and (Closed R fun z => .app1 α z) (.app1 α x)) :=
+    iffR (allL_at (.here _) (wk hκ) α) hyp
+  iffL (allL_at (.there (.here _)) hκ π) (andI
+    (.gen fun z => .gen fun w => impI (iffL (wk (e w)) (.gen fun α => impI (closedE (ψ := fun z => .app1 α z)
+      (andL ((mem α).sub fun h => h.elim (fun h => .inl (.inl h)) .inr))
+      (.mp hyp (allE (φ := fun α : V (.fn1 .ind) k => imp (.app1 κ α) (.app1 α z)) (iffR (wk (wk (e z))) (andL (wk hyp))) α)) (andR (wk hyp))))))
+    (iffL (e x) (.gen fun α => impI (andR (mem α)))))
 end AppendixB
 end PM

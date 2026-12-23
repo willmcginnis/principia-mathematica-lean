@@ -10,10 +10,11 @@ import PM.WithoutRed.AppendixB.Structure
   functions that have the same values for the arguments of some order may replace each other where no variable is of higher order. In it
   - `xR∗ₖy . ⊃ . xR∗ₘy` for k < m is not a theorem, not even of one-one relations (`not_reach`);
   - ✱89·29, ✱89·33 and ✱89·34 are not theorems, whatever orders stand for 3 and 5 (`not_89_29`, `not_89_33`, `not_89_34`);
+  - induction by R∗ₖ is not a theorem for a class of higher order (`not_ind`);
   - no single formula written out has what is asked of R∗ (`no_formula`);
   - ✱89·17, that a part of an inductive class is inductive, is not a theorem for a part of high enough order (`not_89_17`), though ✱89·12 is
     one (`p89_12`);
-  - ✱12·1, `ExtLandini` and `ExtFirst` are not theorems either (`not_red`, `not_extLandini`, `not_extFirst`).
+  - ✱12·1, `ExtLandini` and the implication (A) of p. xl are not theorems either (`not_red`, `not_extLandini`, `not_inferA`).
   Linsky (2011, p. 168) leaves it open "whether some other plausible extensional system of ramified type theory" has induction, and
   refers to Hazen (2004) "for the negative conjecture". Whether `Full` is Hazen's system without class abstracts we cannot say, as we know
   that system from Linsky's quotations only (pp. 159, 160). The axiom of infinity is not granted, and nothing is shown here of the natural
@@ -181,7 +182,8 @@ theorem here_false {ψ : Val N .ind () → BF (Val N)} {c : InfSet} (hψ : ∀ z
     ((hR z.d z.d w.d w.d (fun _ => rfl) (fun _ => rfl) t).mp e2)))
 end
 /-- "Bounded", for a variable of any order above N. -/
-def bnd {i : Nat} (h : N ≤ i) : Val N (.fn1 .ind) i := high (a := .fn1 .ind) i (Nat.lt_succ_of_le h) ⟨bounded (g := false) (N := 0), bounded_resp⟩
+def bnd {i : Nat} (h : N ≤ i) : Val N (.fn1 .ind) i :=
+  high (a := .fn1 .ind) i (Nat.lt_succ_of_le h) ⟨bounded (g := false) (N := 0), bounded_resp⟩
 
 /-! ## No order is enough -/
 /-- `R ∈ 1 → Cls . R ∈ Cls → 1 . ⊃ : xR∗ₖy . ⊃ . xR∗ₘy` for all R, x, y, with classes of the orders k + 1 and i + 1. -/
@@ -224,7 +226,8 @@ theorem not_89_34 {k i : Nat} (h : k < i) : ¬ ∀ V : Vars, BThm (V := V) Full 
           (.gen fun z => .gen fun w => impI (iffL (wk (wk (e z))) (negI (absurd'
             (closedE (ψ := fun z => .app1 μ z) (andL (wk (wk (wk (wk hyp))))) hyp (andR (wk hyp)))
             (iffR (wk (wk (wk (e w)))) (andL (wk hyp)))))))))
-        (allE (φ := fun y' => Down k R (fun z => .app1 ν z) x y') (allE (φ := fun x => .all fun y' : V .ind () => Down k R (fun z => .app1 ν z) x y')
+        (allE (φ := fun y' => Down k R (fun z => .app1 ν z) x y')
+          (allE (φ := fun x => .all fun y' : V .ind () => Down k R (fun z => .app1 ν z) x y')
           (allE (φ := fun ν => .all fun x : V .ind () => .all fun y' : V .ind () => Down k R (fun z => .app1 ν z) x y')
             (allE (φ := fun R => .all fun ν : V (.fn1 .ind) i => .all fun x : V .ind () => .all fun y' : V .ind () =>
               Down k R (fun z => .app1 ν z) x y') (wk (wk (wk (wk (wk hyp))))) R) ν) x) y)))))
@@ -236,14 +239,19 @@ theorem not_red {i : Nat} (h : 0 < i) : ¬ ∀ V : Vars, BThm (V := V) Full
   not_of h fun V => .gen fun _ => .gen fun _ => .gen fun _ => impI (impI (andI (andL hyp) (.gen fun μ =>
     anc_rep (k := 0) (ψ := fun z => .app1 μ z) hyp (allE (φ := fun χ : V (.fn1 .ind) i => ex fun ψ : V (.fn1 .ind) 0 =>
       .all fun x : V .ind () => iff (.app1 χ x) (.app1 ψ x)) (wk (wk hyp)) μ))))
-/-- So extensionality for functions of functions of the first order (`ExtFirst`) is not a theorem of `Full`, nor is it in Landini's form. -/
-theorem not_extFirst : ¬ ∀ (V : Vars) (p : BF V), ExtFirst p → BThm Full p := fun H =>
-  not_89_34 (k := 0) (i := 1) Nat.one_pos fun V => (p89_34_of_extFirst (A := fun p => Compr 0 p ∨ ExtFirst p) .inl .inr 0 1).cut
-    fun h => match h with
-    | .inl h => .ax (.compr h.zero)
-    | .inr h => H V _ h
+/-- So the implication (A) of p. xl (`InferA`) is not a theorem of `Full`, nor is extensionality in Landini's form. -/
+theorem not_inferA : ¬ ∀ (V : Vars) (p : BF V), InferA p → BThm Full p := fun H =>
+  not_89_34 (k := 0) (i := 1) Nat.one_pos fun V => p89_34_of_inferA (fun h => .ax (.compr h.zero)) (H V _) 0 1
 theorem not_extLandini : ¬ ∀ (V : Vars) (p : BF V), ExtLandini p → BThm Full p := fun H =>
-  not_extFirst fun V p h => H V p h.landini
+  not_inferA fun V _ => inferA_of_ext (fun h => .ax (.compr h.zero)) (H V _)
+/-- Induction by R∗ₖ is a theorem for real variables μ of the order of its classes (`anc_same`), and is not a theorem of `Full` when one of
+    higher order is put for μ. So in this system a class of higher order may not be substituted in every asserted proposition. The Introduction
+    allows the substitution in one that "is deduced by logic from a universally-true stroke-function of elementary propositions" (p. xl);
+    here the deduction takes μ itself for the bound class in xR∗ₖy, and p. xli says that such a step "depends upon the possibility of α = β". -/
+theorem not_ind {k i : Nat} (h : k < i) : ¬ ∀ (V : Vars) (R : V (.fn2 .ind .ind) 0) (x y : V .ind ()) (μ : V (.fn1 .ind) i),
+    BThm Full (imp (anc k R x y) (Here R (fun z => .app1 μ z) x y)) := fun H =>
+  not_reach h fun V => .gen fun R => .gen fun x => .gen fun y => impI (impI (andI (andL hyp) (.gen fun μ =>
+    .mp hyp (wk (wk (H V R x y μ))))))
 
 /-! ## A part of an inductive class -/
 /-- ✱89·17 (1925, p. 654), `γ ∈ Cls induct₃ . α ⊂ γ . ⊃ . α ∈ Cls induct₃`, for all γ of the order g + 1 and α of the order i + 1, with

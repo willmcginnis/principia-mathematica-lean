@@ -319,7 +319,8 @@ theorem compr_true {p : BF (Val N)} (h : Compr 1 p) : (eval p).Valid := by
 
 /-- Identity of individuals by ✱13·01 is equality in the structure: "equal to x" is a value with an inner part. -/
 theorem ident_val {x y : Val N .ind ()} {c : InfSet} : (eval (ident x y)).val c ↔ EqD x.d y.d c := by
-  let e : D (.fn1 .ind) := ⟨(dom .ind).eq x.d, fun z z' c (h : EqD z z' c) _ hc => ⟨fun k => EqD.trans k (h.mono hc), fun k => EqD.trans k (h.mono hc).symm⟩⟩
+  let e : D (.fn1 .ind) := ⟨(dom .ind).eq x.d, fun z z' c (h : EqD z z' c) _ hc =>
+    ⟨fun k => EqD.trans k (h.mono hc), fun k => EqD.trans k (h.mono hc).symm⟩⟩
   have he : Low (.fn1 .ind) e fun n => tab1 fun z => beqT (x.d n) z := fun z t hz => lift_congr fun n =>
     (congrArg (beqT (x.d n)) (hz n)).trans (at_tab1 _ _).symm
   exact ⟨fun h => FV.imp_elim (h (low 0 e _ he)) (infConds.refl c) (EqD.refl x.d c),
