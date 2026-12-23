@@ -43,6 +43,8 @@ import PM.Reducibility.Classes
 -/
 namespace PM
 
+-- No injectivity lemmas are generated for `CTy`, `CQF` and `CSys`: none is used, and Lean's would use `propext`.
+set_option genInjectivity false in
 /-- The types of PM/Quant.lean with types of classes, `cls i a`, and of relations, `rel i a b`. -/
 inductive CTy (I : Type) where
   | ind : CTy I
@@ -62,6 +64,7 @@ def CTy.ord (o : I → Nat) : CTy I → Nat
   | .cls i a => a.ord o + 1 + o i
   | .rel i a b => max (a.ord o) (b.ord o) + 1 + o i
 
+set_option genInjectivity false in
 /-- Formulas, as `QF`, with x ∈ α and xRy. -/
 inductive CQF (V : CTy I → Type) where
   | atom : String → List (V .ind) → CQF V
@@ -99,6 +102,7 @@ variable {V : CTy I → Type}
 end CQF
 open CQF
 
+set_option genInjectivity false in
 /-- A system: which rules it has beyond those of ✱1–✱11. `adm1`, `adm2` say what comprehension admits, as
     `Style` does; `cls1 i φ` that the class of index i determined by φ is assumed to exist, `cls2 i φ` the
     relation. -/
