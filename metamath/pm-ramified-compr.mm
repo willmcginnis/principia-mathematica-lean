@@ -8116,7 +8116,7 @@ $( ---- `Lowest A`: A is of the lowest order. It is built from f!x and f!(x, y),
    `Lowest A` is a wff, as [ A =Df B ] is, because mmj2 takes any typecode but |- for one that builds
    expressions, whose statements may have no $e hypotheses. It is no formula of PM. No proof below puts one in for a
    wff variable (scripts/pm_mm/ramified_compr.py checks it); docs/PM_RAMIFIED.md argues that proofs that did would
-   prove no further formula without `Lowest`. $)
+   prove no further formula without `Lowest` from hypotheses without `Lowest`. $)
 $c Lowest $.
 wlow $a wff Lowest p $.
 lo-app1 $a |- Lowest ( f! x ) $.

@@ -47,7 +47,7 @@ The checks (`problems`), each a reason to exit 1:
      the rules, theorems and hypotheses its Lean proof applies, each to the proofs of the same premises
      (pm_ramified.citation_problems), the Lean proofs being read again for this file.
   4. Each statement that builds a formula or a term is the one data/pm_mm_ramified_syntax.txt lists by hand, with
-     no hypothesis and no `$d`, and none builds a term of an atomic sort (pm_ramified.syntax_problems,
+     no `$e` hypothesis and no `$d`, and none builds a term of an atomic sort (pm_ramified.syntax_problems,
      mmkit.term_builders). No proof puts a judgment, or a `Lowest A`, in for a formula variable.
   5. The claims of CLAIMS hold in the finite structures (scripts/pm_mm/ramified_models.py).
 What a proof uses is read from the steps it takes, not from the labels it lists (pm_ramified.cited).
@@ -97,7 +97,7 @@ $( ---- `Lowest A`: A is of the lowest order. It is built from f!x and f!(x, y),
    `Lowest A` is a wff, as [ A =Df B ] is, because mmj2 takes any typecode but |- for one that builds
    expressions, whose statements may have no $e hypotheses. It is no formula of PM. No proof below puts one in for a
    wff variable (scripts/pm_mm/ramified_compr.py checks it); docs/PM_RAMIFIED.md argues that proofs that did would
-   prove no further formula without `Lowest`. $)
+   prove no further formula without `Lowest` from hypotheses without `Lowest`. $)
 $c Lowest $.
 wlow $a wff Lowest p $.
 lo-app1 $a |- Lowest ( f! x ) $.

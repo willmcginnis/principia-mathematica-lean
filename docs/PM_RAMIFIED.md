@@ -141,9 +141,10 @@ second-order function of x" (p. 55).
 
 **A condition written as a formula.** `Lowest A` is a formula of the file, as a judgment `[ A =Df B ]` is, and for the
 same reason ([PM_MM.md](PM_MM.md)): mmj2, a verifier that also checks that a file's statements form a grammar, takes
-any sort but `|-` for one that builds expressions, whose statements may have no essential hypotheses (`$e`). So Metamath allows a proof
-to put a `Lowest A` in for the variable p, and `( Lowest q \/ -. Lowest q )` can be proved, which says nothing in PM. No
-proof in the file does this (checked), and proofs that do it prove no further formula without `Lowest`:
+any sort but `|-` for one that builds expressions, whose statements may have no essential hypotheses (`$e`). So Metamath
+allows a proof to put a `Lowest A` in for the variable p, and `( Lowest q \/ -. Lowest q )` can be proved, which says
+nothing in PM. No proof in the file does this (checked), and proofs that do it prove no further formula without `Lowest`
+from hypotheses without `Lowest`:
 
 <details>
 <summary>Why nothing more is proved</summary>
@@ -595,7 +596,7 @@ function variables is not needed.) The hypotheses of B, with σ applied, are ear
 (ρ′, I′), and by (2) the step is true in (ρ, I). The last step is the conclusion of T. ∎
 
 **What the evaluator tries is enough.** Suppose an assumption does not hold: in some instance its hypotheses are
-true and its conclusion is not. In an assumption `Lowest` stands only right after `|-`. If the conclusion is
+true and its conclusion is not. In an assumption that asserts something `Lowest` stands only right after `|-`. If the conclusion is
 `|- A`, A without `Lowest`, it is false at some s. Keep s fixed at every place but the ρ(x); what is left is a
 value for each of the statement's variables, depending on those a `$d` does not keep out, and an identification
 of some of them, and the evaluator tries all of these. If the conclusion is `|- Lowest A`, in a structure with
