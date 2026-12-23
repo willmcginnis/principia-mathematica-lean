@@ -277,7 +277,6 @@ theorem elt_last : (m : Nat) → elt m m = Shp.last m
 /-! ## What the low orders reach, and what they do not -/
 theorem beqT_of {n : Nat} {a : STy} {x y : Tab n a} (h : x = y) : beqT x y = true := h ▸ beqT_refl x
 theorem beq_of {a b : Nat} (h : a = b) : Nat.beq a b = true := h ▸ beq_self a
-theorem or_left {p q : FV infConds} {c : InfSet} (h : p.val c) : (p.or q).val c := fun t ht k => k.1 t (infConds.refl t) (p.mono ht h)
 /-- The first members, and the last. -/
 abbrev x0 : Val (chF N) .ind () := ⟨fun n => Shp.fst (n + 1), fun _ => (chF N).ind _⟩
 abbrev x1 : Val (chF N) .ind () := ⟨fun n => Shp.last (n + 1), fun _ => (chF N).ind _⟩
@@ -358,9 +357,9 @@ theorem not_89_29 (k : Nat) {m : Nat} (hm : 0 < m) : ¬ Provable wideInd fun _ =
 /-- `(α) . fα . ⊃ . fβ` is not a theorem of `wideInd` for β of higher order than α. For α of the first order it is the implication (A). -/
 theorem not_infA {m n : Nat} (h : m < n) : ¬ Provable wideInd fun _ => infA m n := fun H =>
   not_ind 0 h fun V hV => ind_of_infA compr0 (Nat.le_refl m) (H V hV)
-/-- ✱12·1 for the functions of individuals of the order n + 1, n > 0, is not a theorem of `wideInd`. -/
-theorem not_red {n : Nat} (h : 0 < n) : ¬ Provable wideInd fun _ => red n := fun H =>
-  not_infA h fun V hV => infA_of_red trivial (H V hV)
+/-- That every class of the order n + 1 has the members of some class of the order m + 1, m < n, is not a theorem of `wideInd`. For m = 0 that is
+    ✱12·1 for functions of individuals. -/
+theorem not_red {m n : Nat} (h : m < n) : ¬ Provable wideInd fun _ => red m n := fun H => not_infA h fun V hV => infA_of_red trivial (H V hV)
 /-- Nor is Landini's principle. -/
 theorem not_extLandini : ¬ ∀ V : Vars, (∀ a o, Nonempty (V a o)) → ∀ {p : BF V}, ExtLandini p → BThm True wideInd p := fun H =>
   not_red Nat.one_pos fun V hV => red_of_landini (H V hV) 1

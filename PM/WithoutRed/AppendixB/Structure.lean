@@ -30,6 +30,8 @@ theorem some_elim {I : Type} {f : I → FV P} {q : FV P} {c : P.C} (h : (some' f
     (k : ∀ i r, P.Ext r c → (f i).val r → q.val r) : q.val c := q.reg fun t ht hn => h t ht fun i r hr hi =>
   hn r hr (k i r (P.trans ht hr) hi)
 
+theorem or_left {p q : FV P} {c : P.C} (h : p.val c) : (p.or q).val c := fun t ht k => k.1 t (P.refl t) (p.mono ht h)
+
 /-! ## The values, and their equality -/
 set_option genInjectivity false in
 /-- Individuals, and the truth value of their equality. -/

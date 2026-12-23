@@ -21,7 +21,7 @@ import PM.WithoutRed.AppendixB.Inductive
   For a relation of the order n the classes of R∗ are to be of the order n + 1 (`ind_of_p13_101`).
 
   What follows from what, by the comprehension and the extensionality of both systems. The propositions are, for each order n + 1 of β and χ,
-  - `red n`, ✱12·1 for functions χ of individuals;
+  - `red 0 n`, ✱12·1 for functions χ of individuals;
   - `infA 0 n`, `(α) . fα . ⊃ . fβ`, α being of the first order, f too, and β of the order n + 1. It is the implication (A) of p. xl, which has
     R∗‘a for β; the page says that one cannot assume it of a hypothesis. `infA m n` has α of the order m + 1;
   - `p13_101 0 n`, ✱13·101 for functions of classes, both of the first order: `P = Q . ⊃ : Pβ . ⊃ . Qβ`.
@@ -36,8 +36,9 @@ namespace AppendixB
 variable {V : Vars} {E : Prop} {A : BF V → Prop}
 
 /-! ## Three propositions -/
-/-- ✱12·1 for the functions of individuals of the order n + 1. -/
-abbrev red (n : Nat) : BF V := .all (a := .fn1 .ind) n fun χ => Pred1 (a := .ind) () (.var n χ)
+/-- "Every class of the order n + 1 has the members of some class of the order m + 1." For m = 0 this is ✱12·1 for functions of individuals. -/
+abbrev red (m n : Nat) : BF V := .all (a := .fn1 .ind) n fun χ => ex (a := .fn1 .ind) m fun ψ =>
+  allI fun x => iff (.app1 (.var n χ) x) (.app1 (.var m ψ) x)
 /-- `(α) . fα . ⊃ . fβ`, for f of the first order, α of the order m + 1 and β of the order n + 1. For m = 0 this is the implication (A) of the
     Introduction (1925, p. xl): "if we have a hypothesis (α) . fα, where α is a first-order class, we cannot assume (α) . fα . ⊃ . f(R∗‘a)". -/
 abbrev infA (m n : Nat) : BF V := .all (a := .fn1 (.fn1 .ind)) 0 fun f => .all (a := .fn1 .ind) n fun β =>
@@ -47,12 +48,12 @@ abbrev infA (m n : Nat) : BF V := .all (a := .fn1 (.fn1 .ind)) 0 fun f => .all (
 abbrev p13_101 (r n : Nat) : BF V := .all (a := .fn1 (.fn1 .ind)) r fun P => .all (a := .fn1 (.fn1 .ind)) r fun Q => .all (a := .fn1 .ind) n fun β =>
   imp (idn (a := .fn1 (.fn1 .ind)) r (.var r P) (.var r Q)) (imp (.app1 (.var r P) (.var n β)) (.app1 (.var r Q) (.var n β)))
 
-theorem red_of_landini (hE : ∀ {p}, ExtLandini p → BThm E A p) (n : Nat) : BThm E A (red n) :=
+theorem red_of_landini (hE : ∀ {p}, ExtLandini p → BThm E A p) (n : Nat) : BThm E A (red 0 n) :=
   .gen fun χ => red1_of_landini hE (a := .ind) () (.var n χ)
-theorem infA_of_red (hE : E) {n : Nat} (h : BThm E A (red n)) : BThm E A (infA 0 n) :=
-  .gen fun f => .gen fun β => impI (exE (wk (allE h β)) fun ψ => .mp (allE (φ := fun α => .app1 (.var 0 f) (.var 0 α)) (wk hyp) ψ)
-    (.mp (.gen fun x => iffSymm (allE (φ := fun x => iff (.app1 (.var n β) (.var () x)) (.app1 (.var 0 ψ) (.var () x))) hyp x))
-      (ext_ind hE (.var 0 ψ) (.var n β) (ψ := fun v : TEnv V [.fn1 .ind, .fn1 (.fn1 .ind)] => .app1 v.2.1 v.1) (M := 0) (.app1 .v1 .v0) (.var 0 f, ()))))
+theorem infA_of_red (hE : E) {m n : Nat} (h : BThm E A (red m n)) : BThm E A (infA m n) :=
+  .gen fun f => .gen fun β => impI (exE (wk (allE h β)) fun ψ => .mp (allE (φ := fun α => .app1 (.var 0 f) (.var m α)) (wk hyp) ψ)
+    (.mp (.gen fun x => iffSymm (allE (φ := fun x => iff (.app1 (.var n β) (.var () x)) (.app1 (.var m ψ) (.var () x))) hyp x))
+      (ext_ind hE (.var m ψ) (.var n β) (ψ := fun v : TEnv V [.fn1 .ind, .fn1 (.fn1 .ind)] => .app1 v.2.1 v.1) (M := 0) (.app1 .v1 .v0) (.var 0 f, ()))))
 
 /-- `infA` for a sign f of the first order. -/
 theorem infA_put (hC : ∀ {p}, Compr 0 p → BThm E A p) {m n : Nat} (h : BThm E A (infA m n)) {Γ : List STy} {φ : TEnv V (.fn1 .ind :: Γ) → BF V}
@@ -71,7 +72,7 @@ theorem ind_of_infA (hC : ∀ {p}, Compr 0 p → BThm E A p) {m k i : Nat} (hk :
     ⟨Nat.le_refl 1, Nat.zero_le _, Nat.zero_le _, trivial⟩ (fun φ => anc_same (anc_mono (fun h => wk (hC h)) hk hyp) φ) χ)
 /-- (A) gives ✱12·1 back for functions of individuals if apparent variables of the function's own order are allowed (`Compr 1`): then "some
     predicative function has the values of φ" is itself of the first order as a function of φ. -/
-theorem red_of_infA (hC : ∀ {p}, Compr 1 p → BThm E A p) {n : Nat} (h : BThm E A (infA 0 n)) : BThm E A (red n) :=
+theorem red_of_infA (hC : ∀ {p}, Compr 1 p → BThm E A p) {n : Nat} (h : BThm E A (infA 0 n)) : BThm E A (red 0 n) :=
   have hw : Wr (V := V) (0 + 1 + 1) fun v : TEnv V [.fn1 .ind] => Pred1 (a := .ind) () v.1 := wr_pred1 (a := .ind) () (Nat.lt_succ_self 1)
   .gen fun χ => iffL (.conv1 hw () _) (.mp
     (.gen fun φ : V (.fn1 .ind) 0 => iffR (.conv1 hw () (.var 0 φ)) (exI φ (.gen fun x => iffRfl (.app1 (.var 0 φ) (.var () x)))))

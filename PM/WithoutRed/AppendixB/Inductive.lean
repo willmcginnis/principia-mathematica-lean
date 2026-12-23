@@ -100,6 +100,16 @@ theorem allHere_mono (hC : ∀ {p}, Compr 0 p → BThm E A p) {i k : Nat} (h : i
     ⟨Nat.succ_le_succ h, trivial⟩
 theorem anc_mono (hC : ∀ {p}, Compr 0 p → BThm E A p) {i k : Nat} (h : i ≤ k) (hx : BThm E A (anc k R x y)) : BThm E A (anc i R x y) :=
   andI (andL hx) (allHere_mono hC h (andR hx))
+/-- What is reached from x by all classes of the order i + 1: `ẑ(xR∗z)`, if x is in the field of R. -/
+abbrev reachS (i : Nat) (R : Tm V (.fn2 .ind .ind)) (x : Tm V .ind) : Tm V (.fn1 .ind) := .abs1 fun o z => AllHere i R x (.var o z)
+theorem wr_reach {i : Nat} : Wr (V := V) (i + 2) fun v : TEnv V [.ind, .fn2 .ind .ind, .ind] => AllHere i v.2.1 v.2.2.1 v.1 :=
+  .all (a := .fn1 .ind) i (Nat.lt_succ_self _) (wr_here (Nat.succ_pos _) .z (.s (.s .z)) (.s (.s (.s .z))) (.s .z))
+/-- It is hereditary, and x belongs to it. So induction for this one class gives induction for all those classes. -/
+theorem allHere_of_reachS {i : Nat} : BThm E A (imp (Here R (fun z => .app1 (reachS i R x) z) x y) (AllHere i R x y)) :=
+  have e (z : Tm V .ind) {A : BF V → Prop} := BThm.conv1 (E := E) (A := A) wr_reach (R, x, ()) z
+  impI (iffL (e y) (.mp (andI (closedI fun z w => iffR (e w) (.gen fun μ => impI (closedE (ψ := fun z => .app1 (.var i μ) z) (andL hyp)
+      (.mp hyp (wk (allE (φ := fun μ => Here R (fun z => .app1 (.var i μ) z) x z) (iffL (e z) (andL hyp)) μ))) (andR (wk hyp)))))
+    (iffR (e x) (.gen fun _ => impI (andR hyp)))) hyp))
 end
 
 /-! ## ✱90·112 and the propositions of Appendix B -/
