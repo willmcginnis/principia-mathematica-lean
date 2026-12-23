@@ -488,8 +488,9 @@ theorem pred_37_341 (P Q : V (Ty.pred2 .ind .ind)) :
       qsyl (q10_11_21 fun α : V (Ty.pred1 .ind) => q10_11_21 fun γ : V (Ty.pred1 .ind) =>
           QThm.mp (given% hS : Rep1 S fun y : V .ind => ex fun z : V .ind => QF.and (.app1 γ z) (q y z)) (k (letter θ) α γ))
         (qiffMpr (qiffTrans h (iff_all' _ _ fun α => iff_all' _ _ fun γ => qiffIffCongr (e α γ) (q10_11_281 fun β => qandIffCongr (hQ α β) (hP β γ)))))
-/-- ✱37·67 `z ∈ γ . ⊃_z . E!R‘S‘z : ⊃ . R‘‘S‘‘γ = x̂{(∃z) . z ∈ γ . x = R‘S‘z}` -/
-theorem pred_37_67 (R T : V (Ty.pred2 .ind .ind)) (γ : V (Ty.pred1 .ind)) :
+omit hS in
+/-- ✱37·67 `z ∈ γ . ⊃_z . E!R‘S‘z : ⊃ . R‘‘S‘‘γ = x̂{(∃z) . z ∈ γ . x = R‘S‘z}`, where functions of individuals may have apparent individuals -/
+theorem individuals_37_67 (hS : ForIndividuals S) (R T : V (Ty.pred2 .ind .ind)) (γ : V (Ty.pred1 .ind)) :
     QThm S (imp (fimp (fun z => z ∈ pf γ) fun z => exists1 (pf2 R ʻ pf2 T ʻ z))
       (clsEq (pf2 R ʻʻ pf2 T ʻʻ pf γ) fun x => ex fun z => QF.and (z ∈ pf γ) (desc (pf2 R ʻ pf2 T ʻ z) fun u => ident x u))) :=
   let F (z x : V .ind) : QF V := ex fun w => QF.and (.all fun u => iff (.app2 T u z) (ident u w)) (.app2 R x w)
@@ -508,8 +509,12 @@ theorem pred_37_67 (R T : V (Ty.pred2 .ind .ind)) (γ : V (Ty.pred1 .ind)) :
             iff (ex fun w => QF.and (.all fun u => iff (.app2 T u z) (E u w)) (.app2 R x' w)) (E x' u)) (E x u)))))) := byLogic% 100000
   qsyl (qiffMp hH) (qsyl (q10_11_21 fun x => qsyl (QThm.mp (ident_laws hS.low) (k _ x)) (qiffMpr (qiffIffCongr (hA x) (hB x))))
     (qiffMpr (clsEq_rep hS.low _ _ (rep1_congr _ _ hA (given% hS)))))
-/-- ✱37·68 `z ∈ γ . ⊃_z . P‘Q‘z = R‘z : ⊃ . P‘‘Q‘‘γ = R‘‘γ` -/
-theorem pred_37_68 (P Q R : V (Ty.pred2 .ind .ind)) (γ : V (Ty.pred1 .ind)) :
+theorem pred_37_67 (R T : V (Ty.pred2 .ind .ind)) (γ : V (Ty.pred1 .ind)) :
+    QThm S (imp (fimp (fun z => z ∈ pf γ) fun z => exists1 (pf2 R ʻ pf2 T ʻ z))
+      (clsEq (pf2 R ʻʻ pf2 T ʻʻ pf γ) fun x => ex fun z => QF.and (z ∈ pf γ) (desc (pf2 R ʻ pf2 T ʻ z) fun u => ident x u))) := individuals_37_67 hS.forIndividuals R T γ
+omit hS in
+/-- ✱37·68 `z ∈ γ . ⊃_z . P‘Q‘z = R‘z : ⊃ . P‘‘Q‘‘γ = R‘‘γ`, where functions of individuals may have apparent individuals -/
+theorem individuals_37_68 (hS : ForIndividuals S) (P Q R : V (Ty.pred2 .ind .ind)) (γ : V (Ty.pred1 .ind)) :
     QThm S (imp (fimp (fun z => z ∈ pf γ) fun z => desc2 (pf2 P ʻ pf2 Q ʻ z) (pf2 R ʻ z) fun u v => ident u v)
       (clsEq (pf2 P ʻʻ pf2 Q ʻʻ pf γ) (pf2 R ʻʻ pf γ))) :=
   have hA (x) := img_img (R := P) (T := Q) (γ := γ) (given% hS) x
@@ -530,6 +535,9 @@ theorem pred_37_68 (P Q R : V (Ty.pred2 .ind .ind)) (γ : V (Ty.pred1 .ind)) :
     byLogic% 100000
   qsyl (qiffMp hH) (qsyl (q10_11_21 fun x => qsyl (QThm.mp (ident_laws hS.low) (k _ x)) (qiffMpr (qiffIffCongr (hA x) (hB x))))
     (qiffMpr (clsEq_rep hS.low _ _ (rep1_congr _ _ hA (given% hS)))))
+theorem pred_37_68 (P Q R : V (Ty.pred2 .ind .ind)) (γ : V (Ty.pred1 .ind)) :
+    QThm S (imp (fimp (fun z => z ∈ pf γ) fun z => desc2 (pf2 P ʻ pf2 Q ʻ z) (pf2 R ʻ z) fun u v => ident u v)
+      (clsEq (pf2 P ʻʻ pf2 Q ʻʻ pf γ) (pf2 R ʻʻ pf γ))) := individuals_37_68 hS.forIndividuals P Q R γ
 /-- ✱37·72 `R = P | Q . ⊃ . R⃗‘‘γ = P‘‘‘Q⃗‘‘γ` -/
 theorem pred_37_72 (R P Q : V (Ty.pred2 .ind .ind)) (γ : V (Ty.pred1 .ind)) :
     QThm S (imp (relEq (pf2 R) (pf2 P ❘ pf2 Q)) (clsClsEq ((pf2 R)⃗ ʻʻ pf γ) (pf2 P ʻʻʻ ((pf2 Q)⃗ ʻʻ pf γ)))) :=

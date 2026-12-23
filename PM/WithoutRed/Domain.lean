@@ -247,6 +247,8 @@ theorem low_onIndividuals : Low false (sysOnIndividuals (V := V)) :=
       | .ind, .fn2 _ _ _ => h.written
       | .fn1 _ _, _ => h.written
       | .fn2 _ _ _, _ => h.written⟩⟩
+/-- What is proved for every system that grants apparent variables for individuals in functions of individuals holds on the second reading. -/
+theorem forIndividuals_onIndividuals : ForIndividuals (sysOnIndividuals (V := V)) := ⟨low_onIndividuals, fun _ h => ⟨rfl, h⟩, fun _ h => ⟨rfl, h⟩⟩
 /-- The systems of the other two readings grant them too. The map's program has Lean check its labels for these three systems themselves. -/
 theorem low_matrices : Low false (sysMatrices (V := V)) := matrices_sys.low
 theorem low_within : Low false (sysWithin (V := V) .presupposed) := (presupposes_within _).low

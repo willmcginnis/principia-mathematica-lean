@@ -141,21 +141,21 @@ theorem matricesOnly_assigned : MatricesOnly (sysAssigned (V := V) false) :=
      | .fn1 _ _, .fn2 _ _ _, _, _, h => h
      | .fn2 _ _ _, .fn1 _ _, _, _, h => h
      | .fn2 _ _ _, .fn2 _ _ _, _, _, h => h⟩
+theorem Within.fi {ψ : V .ind → QF V} (h : Within .individuals ψ) : Fi .first 1 fun v => ψ v.1 :=
+  (((individualsOnly_within .individuals).one rfl ψ ⟨rfl, h⟩ : Fi .second 1 _)).first
+theorem Within2.fi {ψ : V .ind → V .ind → QF V} (h : Within2 .individuals ψ) : Fi .first 2 fun v => ψ v.1 v.2.1 :=
+  (((individualsOnly_within .individuals).two rfl ψ ⟨rfl, h⟩ : Fi .second 2 _)).first
 /-- What is proved with apparent variables for individuals holds on the third reading with the step. -/
 theorem presupposes_assigned : Presupposes .individuals (sysAssigned (V := V) true) :=
-  have one {ψ : V .ind → QF V} (h : Within .individuals ψ) : Fi .first 1 fun v => ψ v.1 :=
-    (((individualsOnly_within .individuals).one rfl ψ ⟨rfl, h⟩ : Fi .second 1 _)).first
-  have two {ψ : V .ind → V .ind → QF V} (h : Within2 .individuals ψ) : Fi .first 2 fun v => ψ v.1 v.2.1 :=
-    (((individualsOnly_within .individuals).two rfl ψ ⟨rfl, h⟩ : Fi .second 2 _)).first
   have fn {a : Ty} {ψ : V a → QF V} : Within .individuals ψ → Within .presupposed ψ := fun ⟨A, h, e⟩ => ⟨A, h.mono fun _ => Apparent.presupposed.narrow, e⟩
   have fn2 {a b : Ty} {ψ : V a → V b → QF V} : Within2 .individuals ψ → Within2 .presupposed ψ := fun ⟨A, h, e⟩ =>
     ⟨A, h.mono fun _ => or_imp Apparent.presupposed.narrow Apparent.presupposed.narrow, e⟩
   ⟨rfl, fun {a} ψ h => ⟨rfl, match a, ψ, h with
-      | .ind, _, h => one h
+      | .ind, _, h => h.fi
       | .fn1 _ _, _, h => fn h
       | .fn2 _ _ _, _, h => fn h⟩,
     fun {a b} ψ h => ⟨rfl, match a, b, ψ, h with
-      | .ind, .ind, _, h => two h
+      | .ind, .ind, _, h => h.fi
       | .ind, .fn1 _ _, _, h => h
       | .ind, .fn2 _ _ _, _, h => h
       | .fn1 _ _, .ind, _, h => h
@@ -180,6 +180,11 @@ theorem low_assigned : (third : Bool) → Low false (sysAssigned (V := V) third)
       | .fn1 _ _, .fn2 _ _ _, _, h => h.written
       | .fn2 _ _ _, .fn1 _ _, _, h => h.written
       | .fn2 _ _ _, .fn2 _ _ _, _, h => h.written⟩⟩
+
+/-- What is proved with apparent variables for individuals in functions of individuals only holds on the second reading with the step, and on the
+    third. -/
+theorem forIndividuals_assigned (third : Bool) : ForIndividuals (sysAssigned (V := V) third) :=
+  ⟨low_assigned third, fun _ h => ⟨rfl, h.fi⟩, fun _ h => ⟨rfl, h.fi⟩⟩
 
 /-! ## ✱38·2 -/
 open Arg (Sym)

@@ -158,6 +158,13 @@ theorem rep1_within {w : Apparent} (hS : Presupposes w S) (ψ : V a → QF V) (h
 theorem rep2_within {w : Apparent} (hS : Presupposes w S) (ψ : V a → V b → QF V) (h : Within2 w ψ) : Rep2 S ψ :=
   .compr2 hS.compr ψ (hS.b2 ψ h)
 
+/-- The system grants matrices, and, in functions of one or of two individuals, apparent variables for individuals too: at least what is
+    predicative on the second reading. -/
+structure ForIndividuals (S : Sys V) : Prop where
+  low : Low false S
+  b1 : ∀ ψ : V .ind → QF V, Within .individuals ψ → S.style.adm1 0 ψ
+  b2 : ∀ ψ : V .ind → V .ind → QF V, Within2 .individuals ψ → S.style.adm2 0 ψ
+
 /-! A test by computation, for the programs that look for proofs. -/
 def Term.isPlace {Γ : List Ty} {a : Ty} : Term V Γ a → Bool
   | .place _ => true
@@ -187,6 +194,12 @@ theorem rep1_frm {w : Apparent} (hS : Presupposes w S) (A : Frm V [a]) (h : A.ok
 theorem rep2_frm {w : Apparent} (hS : Presupposes w S) (A : Frm V [a, b])
     (h : A.ok (fun τ => w.at_ a τ || w.at_ b τ) (max a.ord b.ord) = true) : Rep2 S fun x y => A.den (x, y, ()) :=
   rep2_within hS _ ⟨A, Frm.ok_iff h, rfl⟩
+
+theorem rep1_ind (hS : ForIndividuals S) (A : Frm V [.ind]) (h : A.ok (Apparent.individuals.at_ .ind) (Ty.ord .ind) = true) :
+    Rep1 S fun x : V .ind => A.den (x, ()) := .compr1 hS.low.compr _ (hS.b1 _ ⟨A, Frm.ok_iff h, rfl⟩)
+theorem rep2_ind (hS : ForIndividuals S) (A : Frm V [.ind, .ind])
+    (h : A.ok (fun τ => Apparent.individuals.at_ .ind τ || Apparent.individuals.at_ .ind τ) (max (Ty.ord .ind) (Ty.ord .ind)) = true) :
+    Rep2 S fun x y : V .ind => A.den (x, y, ()) := .compr2 hS.low.compr _ (hS.b2 _ ⟨A, Frm.ok_iff h, rfl⟩)
 
 /-! A class context or a relation context with an equivalent defining function -/
 theorem iff_right_congr {p q r : QF V} (h : QThm S (iff q r)) : QThm S (iff (iff p q) (iff p r)) :=
@@ -343,6 +356,9 @@ theorem Built2.within {w : Apparent} {ψ : V a → V b → QF V} (h : Built2 fal
   | all hq => cases hq
 theorem Presupposes.low {w : Apparent} (hS : Presupposes w S) : Low false S :=
   ⟨hS.compr, fun ψ h => hS.b1 ψ h.within, fun ψ h => hS.b2 ψ h.within⟩
+
+theorem Presupposes.forIndividuals {w : Apparent} (hS : Presupposes w S) : ForIndividuals S :=
+  ⟨hS.low, fun ψ h => hS.individuals.b1 ψ h, fun ψ h => hS.individuals.b2 ψ h⟩
 
 /-! ## Systems that have it -/
 theorem Frm.lvl {P : Ty → Bool} {n : Nat} (hP : ∀ τ, P τ = true → τ.ord ≤ n) : {Γ : List Ty} → {A : Frm V Γ} → A.Ok P n → ∀ e, Lvl (A.den e) (n + 1)
