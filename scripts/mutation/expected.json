@@ -1,10 +1,12 @@
 {
-  "about": "Findings of scripts/mutation/mutate.py that have been examined, each with its class (docs/STATEMENT_MUTATION.md). A finding not listed here fails the run, and so, in --full, does an entry no longer found.",
+  "about": "Findings of scripts/mutation/mutate.py that have been examined, each with its class (docs/STATEMENT_MUTATION.md). A finding not listed here fails the run, and so, in --full, does an entry no longer found. `undecided` lists the mutants on which the kernel gives no answer within its bound: they are neither accepted nor rejected.",
   "classes": {
-    "equivalent (renaming)": "Equivalent mutant: two variables exchanged throughout a schematic statement, which is the same proposition under another naming. The proof is a natural-deduction script (`ofPf <| by unfold …; split_iff; …`) that names its hypotheses by position (`hy n`) and no formula, so it proves the renamed statement as well. Not a fidelity problem; the script is still tied to the connectives: every non-renaming mutant of the same statement fails."
+    "equivalent (renaming)": "Equivalent mutant: two variables exchanged throughout a schematic statement, which is the same proposition under another naming. The proof is a natural-deduction script (`ofPf <| by unfold …; split_iff; …`) that names its hypotheses by position (`hy n`) and no formula, so it proves the renamed statement as well. Not a fidelity problem; the script is still tied to the connectives: every non-renaming mutant of the same statement fails.",
+    "not decided (bound)": "The kernel was stopped at the bound of a direct comparison before it had an answer, so nothing is known of this mutant. It counts as neither accepted nor rejected."
   },
   "unusedHypotheses": [],
   "termSurvivors": [],
+  "undecided": [],
   "scriptSurvivors": [],
   "droppableHypotheses": []
 }
