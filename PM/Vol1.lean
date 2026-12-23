@@ -83,6 +83,8 @@ import PM.WithoutRed.Induction.Grant
 import PM.WithoutRed.Induction.MapWritten
 import PM.WithoutRed.Induction.Limits
 import PM.WithoutRed.Induction.Relations
+-- the same question in the grammar of types of Appendix B (1925)
+import PM.WithoutRed.AppendixB.Refuted
 
 /-!
   Entry file for Volume I of Principia Mathematica (1910): ✱1–✱97, as far as built (✱1–✱5, ✱9–✱14,
