@@ -3,7 +3,7 @@
 [← back to the README](../README.md)
 
 Notes for whoever updates the repository's pages. They say which files an update touches, so that the
-README stays a front page that rarely moves and the pages under `docs/` carry the figures.
+README stays a front page and the pages under `docs/` carry the figures.
 
 ## A routine update
 
@@ -173,10 +173,12 @@ The README changes only at a major milestone:
 - **a change to what the proofs establish or to their limits**: the README's section of that name,
   including the number of declarations that use an axiom (`tests/test_axiom_users.py` compares it with
   `tests/expected_axiom_users.txt`), and the foundations described under *What this is*;
+- **a change to the chapter coverage summarized in the README**, as when a chapter is added;
 - **a claim withdrawn** from the README's text (a major version, below).
 
-Edit the README's hand-written text at the same time only where the milestone makes it untrue. A new
-chapter, a new count or a new result is not a major milestone; it belongs on the progress page.
+Edit the README's hand-written text at the same time only where the milestone makes it untrue: update it when
+its account of chapter coverage or of the limits of the proofs changes. Routine changes to counts belong on the
+progress page.
 
 The charts are files of their own, so a chart the README shows changes at every update without
 `README.md` itself changing. The alternative text the README gives a chart carries no routine figure;
@@ -191,6 +193,6 @@ The export names have their own versions ([VERSIONING.md](VERSIONING.md)).
 ## Which page takes what
 
 What each page under `docs/` takes, and how often it changes, is in [docs/README.md](README.md).
-[README.md](../README.md) takes what the project is, how far it is in one chart, the milestones, what the
-proofs establish and how to build, and changes at a major milestone; [CHANGELOG.md](../CHANGELOG.md) takes
-what changed, release by release.
+[README.md](../README.md) takes what the project is, which chapters are formalized, how far it is in one chart, the milestones,
+what the proofs establish and how to build, and changes at a major milestone; [CHANGELOG.md](../CHANGELOG.md)
+takes what changed, release by release.
