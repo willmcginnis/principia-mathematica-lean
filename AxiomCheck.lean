@@ -3946,6 +3946,9 @@ import PM
 #print axioms PM.AppendixB.p89_33_of_inferA
 #print axioms PM.AppendixB.p89_29_of_inferA
 #print axioms PM.AppendixB.inferA_of_ext
+#print axioms PM.AppendixB.red1_of_inferA
+#print axioms PM.AppendixB.idn_functions
+#print axioms PM.AppendixB.extFirst_of_idnFunctions
 #print axioms PM.AppendixB.p_kappa_mem
 #print axioms PM.AppendixB.tru_imp
 #print axioms PM.AppendixB.tru_mp
@@ -3992,6 +3995,7 @@ import PM
 #print axioms PM.AppendixB.not_red
 #print axioms PM.AppendixB.not_inferA
 #print axioms PM.AppendixB.not_extLandini
+#print axioms PM.AppendixB.not_idnFunctions
 #print axioms PM.AppendixB.not_ind
 #print axioms PM.AppendixB.num_le
 #print axioms PM.AppendixB.num_ex

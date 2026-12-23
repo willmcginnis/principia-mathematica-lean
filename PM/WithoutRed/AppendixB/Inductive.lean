@@ -13,6 +13,8 @@ import PM.WithoutRed.AppendixB.Extensionality
     Introduction says one cannot assume of a hypothesis. It is the same as extensionality for functions of functions of the first
     order (`inferA_of_extFirst`, `extFirst_of_inferA`), so `ExtLandini` has it. With it induction by R∗₁ holds for properties of every order
     (`ind_of_inferA`), and so do ✱89·29, ✱89·33 and ✱89·34 (`p89_34_of_inferA`).
+  - `idn_functions`: ✱13·101 holds for functions of individuals and formulas of every order. For functions of functions it would bring
+    back (A) (`extFirst_of_idnFunctions`).
   - `p_kappa_mem`: `p‘κ ∈ κ`, the example of p. xl.
 
   R is a relation of the first order between individuals, and k in a name stands for the order k + 1, as in PM/WithoutRed/Induction/.
@@ -206,6 +208,49 @@ theorem p89_29_of_inferA (hC : ∀ {p}, Compr 0 p → BThm A p) (hA : ∀ {p}, I
 /-- So all three hold with extensionality in Landini's form. -/
 theorem inferA_of_ext (hC : ∀ {p}, Compr 0 p → BThm A p) (hE : ∀ {p}, ExtLandini p → BThm A p) {p : BF V} (h : InferA p) : BThm A p :=
   inferA_of_extFirst hC (fun h => hE h.landini) h
+
+/-- With apparent variables of the function's own order too (`Compr 1`), "some predicative function has the values of φ" is itself of the first
+    order as a function of φ, and then (A) gives ✱12·1 for functions of individuals. With `Compr 0` this proof is not to be had. -/
+theorem red1_of_inferA (hC : ∀ {p}, Compr 1 p → BThm A p) (hA : ∀ {p}, InferA p → BThm A p) {n : Nat} (χ : V (.fn1 .ind) n) :
+    BThm A (ex fun ψ : V (.fn1 .ind) 0 => .all fun x : V .ind () => iff (.app1 χ x) (.app1 ψ x)) :=
+  exE (hC (.one 0 (Γ := []) (fun v => Pred1 (a := .ind) () v.1) () 0 [n] (wr_pred1 (a := .ind) () (Nat.lt_succ_self 1)) trivial)) fun f =>
+  have hf : BThm (Add A _) (allL 0 [n] fun φ : Any V (.fn1 .ind) => iff (Pred1 (a := .ind) () φ) (ap1 ⟨0, f⟩ φ)) := hyp
+  iffR (allL_at (.there (.here _)) hf χ) (.mp (.gen fun φ : V (.fn1 .ind) 0 => iffL (allL_at (.here _) hf φ)
+    (exI φ (.gen fun x => iffRfl (.app1 φ x)))) (wk (hA (.mk f χ))))
+
+/-! ## Identity of functions -/
+/-- P = Q (✱13·01), "every predicative function that holds of P holds of Q", for functions P, Q of one type and of any orders. -/
+abbrev identF {a : STy} {k l : Nat} (P : V (.fn1 a) k) (Q : V (.fn1 a) l) : BF V :=
+  .all fun H : V (.fn1 (.fn1 a)) 0 => imp (.app1 H P) (.app1 H Q)
+/-- ✱13·101 for functions of individuals, at formulas of every order. A theorem of every system that has `Compr 0` and `ExtLow`: "φ holds
+    of x" is of the first order as a function of φ, so identical functions have the same values. -/
+theorem idn_functions (hC : ∀ {p}, Compr 0 p → BThm A p) (hE : ∀ {p}, ExtLow p → BThm A p) {k l : Nat} (P : V (.fn1 .ind) k)
+    (Q : V (.fn1 .ind) l) {Γ : List STy} {M : Nat} {ψ : Env V (.fn1 .ind :: Γ) → BF V} (h : Wr M ψ) (v : Env V Γ) :
+    BThm A (imp (identF P Q) (imp (ψ (⟨k, P⟩, v)) (ψ (⟨l, Q⟩, v)))) :=
+  impI (.mp (.gen fun x : V .ind () =>
+    exE (wk (hC (.one 0 (Γ := [.ind]) (fun v => ap1 v.1 v.2.1) (⟨(), x⟩, ()) k [l] (.app1 .z (.s .z)) ⟨Nat.zero_le _, trivial⟩))) fun H =>
+    exE (wk (wk (hC (.one 0 (Γ := [.ind]) (fun v => .neg (ap1 v.1 v.2.1)) (⟨(), x⟩, ()) k [l] (Wr.app1 .z (.s .z)).neg
+      ⟨Nat.zero_le _, trivial⟩)))) fun K =>
+    have hH : BThm (Add (Add (Add A _) _) _) (allL k [l] fun φ : Any V (.fn1 .ind) => iff (ap1 φ ⟨(), x⟩) (ap1 ⟨0, H⟩ φ)) := wk hyp
+    have hK : BThm (Add (Add (Add A _) _) _) (allL k [l] fun φ : Any V (.fn1 .ind) => iff (.neg (ap1 φ ⟨(), x⟩)) (ap1 ⟨0, K⟩ φ)) := hyp
+    have e (H : V (.fn1 (.fn1 .ind)) 0) : BThm (Add (Add (Add A (identF P Q)) _) _) (imp (.app1 H P) (.app1 H Q)) :=
+      allE (φ := fun H => imp (.app1 H P) (.app1 H Q)) (wk (wk hyp)) H
+    have pq : BThm (Add (Add (Add A _) _) _) (imp (.app1 P x) (.app1 Q x)) :=
+      impI (iffR (wk (allL_at (.there (.here _)) hH Q)) (.mp (iffL (wk (allL_at (.here _) hH P)) hyp) (wk (e H))))
+    have nn : BThm (Add (Add (Add A _) _) _) (imp (.neg (.app1 P x)) (.neg (.app1 Q x))) :=
+      impI (iffR (wk (allL_at (.there (.here _)) hK Q)) (.mp (iffL (wk (allL_at (.here _) hK P)) hyp) (wk (e K))))
+    andI pq (.mp nn (tau (F.imp (F.imp (.neg (.var "p")) (.neg (.var "q"))) (F.imp (.var "q") (.var "p"))) rfl _ _ (.app1 P x) (.app1 P x))))
+    (wk (hE (extLow_ind P Q h v))))
+/-- ✱13·101 for functions of functions, in the one case "P(χ)": identical P and Q have the same value for χ of every order. -/
+inductive IdnFunctions : BF V → Prop where
+  | mk {n : Nat} (P Q : V (.fn1 (.fn1 .ind)) 0) (χ : V (.fn1 .ind) n) :
+      IdnFunctions (imp (identF P Q) (imp (.app1 P χ) (.app1 Q χ)))
+/-- That is no longer harmless. By `ExtLow` functions of functions of the first order that agree for predicative arguments are identical by
+    ✱13·01; so ✱13·101 for them gives `ExtFirst`, and with it (A) and induction for all orders. -/
+theorem extFirst_of_idnFunctions (hE : ∀ {p}, ExtLow p → BThm A p) (hI : ∀ {p}, IdnFunctions p → BThm A p) {p : BF V} :
+    ExtFirst p → BThm A p
+  | .mk P Q χ => impI (.mp (.gen fun H => .mp hyp (wk (hE (.one 1 (0 : Nat) P Q (Γ := [.fn1 (.fn1 (.fn1 .ind))]) (fun v => ap1 v.2.1 v.1)
+      (⟨0, H⟩, ()) (Nat.le_refl 1) (Nat.le_refl 1) (Nat.le_refl 1) (.app1 (.s .z) .z) ⟨Nat.le_refl 1, trivial⟩)))) (wk (hI (.mk P Q χ))))
 
 /-! ## An example for the grammar -/
 /-- `p‘κ ∈ κ`, for `κ = α̂(R̆“α ⊂ α . x ∈ α)` (1925, p. xl), the example from which Gödel took the grammar (Linsky, p. 159). κ is of the first

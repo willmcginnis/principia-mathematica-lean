@@ -14,7 +14,8 @@ import PM.WithoutRed.AppendixB.Structure
   - no single formula written out has what is asked of R∗ (`no_formula`);
   - ✱89·17, that a part of an inductive class is inductive, is not a theorem for a part of high enough order (`not_89_17`), though ✱89·12 is
     one (`p89_12`);
-  - ✱12·1, `ExtLandini` and the implication (A) of p. xl are not theorems either (`not_red`, `not_extLandini`, `not_inferA`).
+  - ✱12·1, `ExtLandini`, the implication (A) of p. xl and ✱13·101 for functions of functions are not theorems either (`not_red`,
+    `not_extLandini`, `not_inferA`, `not_idnFunctions`).
   Linsky (2011, p. 168) leaves it open "whether some other plausible extensional system of ramified type theory" has induction, and
   refers to Hazen (2004) "for the negative conjecture". Whether `Full` is Hazen's system without class abstracts we cannot say, as we know
   that system from Linsky's quotations only (pp. 159, 160). Of his own system Hazen wrote that "it is clear (by the argument from the Second
@@ -246,6 +247,10 @@ theorem not_inferA : ¬ ∀ (V : Vars) (p : BF V), InferA p → BThm Full p := f
   not_89_34 (k := 0) (i := 1) Nat.one_pos fun V => p89_34_of_inferA (fun h => .ax (.compr h.zero)) (H V _) 0 1
 theorem not_extLandini : ¬ ∀ (V : Vars) (p : BF V), ExtLandini p → BThm Full p := fun H =>
   not_inferA fun V _ => inferA_of_ext (fun h => .ax (.compr h.zero)) (H V _)
+/-- ✱13·101 for functions of functions is not a theorem of `Full`; for individuals it is granted, and for functions of individuals it is a
+    theorem (`idn_functions`). -/
+theorem not_idnFunctions : ¬ ∀ (V : Vars) (p : BF V), IdnFunctions p → BThm Full p := fun H =>
+  not_inferA fun V _ => inferA_of_extFirst (fun h => .ax (.compr h.zero)) (extFirst_of_idnFunctions (fun h => .ax (.ext h)) (H V _))
 /-- Induction by R∗ₖ is a theorem for real variables μ of the order of its classes (`anc_same`), and is not a theorem of `Full` when one of
     higher order is put for μ. So in this system a class of higher order may not be substituted in every asserted proposition. The Introduction
     allows the substitution in one that "is deduced by logic from a universally-true stroke-function of elementary propositions" (p. xl);
