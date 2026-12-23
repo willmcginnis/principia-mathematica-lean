@@ -238,8 +238,8 @@ theorem q53_181 [Reducibility S] (lam : Sym V (.cls (.rel k l))) :
 
 /-! ## ✱53·2 to ✱53·25 -/
 
-/-- ✱53·2 `⊢ : κ ∈ 1 . ⊃ . ῐ'κ = p'κ = s'κ`. PM's Dem., line by line; that ῐ'κ has the members of p'κ gives the
-    identity because E!ῐ'κ (✱52·15). The chain is the product of its two links. -/
+/-- ✱53·2 `⊢ : κ ∈ 1 . ⊃ . ῐ'κ = p'κ = s'κ`. PM's Dem., line by line; that ῐ'κ has exactly the same members as p'κ
+    gives the identity because E!ῐ'κ (✱52·15). The chain is the product of its two links. -/
 theorem q53_2 [Reducibility S] (κ : Sym V (.cls (.cls k))) :
     QThm S (imp (κ ∈ₖ 𝟏ₖ) (QF.and (symDesc (ιₖ̆ₖ ʻₖ κ) fun α => α =ₖ pʻκ) (pʻκ =ₖ sʻκ))) :=
   have h := fun φ : V k.ty => q52_601 (S := S) (qextMemCls (Arg.app k φ)) κ       -- ✱52·601 (1)

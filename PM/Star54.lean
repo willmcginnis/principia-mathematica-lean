@@ -1033,8 +1033,8 @@ theorem CoupleGives.givenY [Reducibility S] (h : CoupleGives S x y symOneGiven) 
     (qsyl (QThm.mp (qeqGivenR x y) (QL.t2_16 _ _)) (h.2 _ fun _ _ => qsyl (QL.t3_26 _ _) (qsyl (qiota2Given x y _)
       (QL.t3_27 _ _))))) (QL.t2_18 _)
 
-/-- `z ≠ w : w = y . Tz . ∨ . z = y . Tx`, which between the members of ι'x ∪ ι'y says Tx, and is extensional in w
-    whatever T is. -/
+/-- `z ≠ w : w = y . Tz . ∨ . z = y . Tx`. If predicative functions give x and y, then of x and y, and of y and x, it
+    says x ≠ y . Tx (`qmarkXY`, `qmarkYX`). It is extensional in w whatever T is (`qmarkExt`). -/
 @[reducible] def QF.symMark (T : Sym V k → QF V) (x y z w : Sym V k) : QF V :=
   QF.and (symNe z w) (.or (QF.and (symEq w y) (T z)) (QF.and (symEq z y) (T x)))
 /-- That it is extensional in w. -/
