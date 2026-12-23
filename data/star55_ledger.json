@@ -2072,7 +2072,7 @@
    "definitions",
    "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
   ],
-  "reason": "*38.13 is for terms, and is not used: its lines are *37.1's analogue and *55.122. Among the helpers, with the propositions each brings beyond those named before it: qsymExtImg: R''β is an extensional expression [*13.16, *4.36, *10.11, *10.281, *13.195, *13.15, *13.17, *10.32, *4.2, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *10.23, *2.04, *3.26, *3.3, *3.27, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *10.271, *11.11, *11.371]; qsym37_1: *37.1's analogue for a relation of any kinds [*10.5, *4.84, *4.86, *12.1, *5.32, *10.28]; qsymEqMem: '⊃ ⊢ . Prop' is *10.11 with *20.43's analogue, membership being read by *20.3's, for the class of an extensional expression [*10.321]. Steps carried under an apparent variable inside a helper are under-exists glue.",
+  "reason": "*38.13 is for an operation of the form that *38 asks for (Double), and is not used: its step is had from *37.1's analogue and *55.122. Among the helpers, with the propositions each brings beyond those named before it: qsymExtImg: R''β is an extensional expression [*13.16, *4.36, *10.11, *10.281, *13.195, *13.15, *13.17, *10.32, *4.2, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *10.23, *2.04, *3.26, *3.3, *3.27, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *10.271, *11.11, *11.371]; qsym37_1: *37.1's analogue for a relation of any kinds [*10.5, *4.84, *4.86, *12.1, *5.32, *10.28]; qsymEqMem: '⊃ ⊢ . Prop' is *10.11 with *20.43's analogue, membership being read by *20.3's, for the class of an extensional expression [*10.321]. Steps carried under an apparent variable inside a helper are under-exists glue.",
   "glue": [
    "*10.11",
    "*10.281",
@@ -2155,7 +2155,7 @@
    "definitions",
    "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
   ],
-  "reason": "*38.131 is for terms, and is not used: its lines are *37.1's analogue and *55.123. Among the helpers, with the propositions each brings beyond those named before it: qsymExtImg: R''β is an extensional expression [*13.16, *4.36, *10.11, *10.281, *13.195, *13.15, *13.17, *10.32, *4.2, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *10.23, *2.04, *3.26, *3.3, *3.27, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *10.271, *11.11, *11.371]; qsym37_1: *37.1's analogue for a relation of any kinds [*10.5, *4.84, *4.86, *12.1, *5.32, *10.28]; qsymEqMem: '⊃ ⊢ . Prop' is *10.11 with *20.43's analogue, membership being read by *20.3's, for the class of an extensional expression [*10.321]. Steps carried under an apparent variable inside a helper are under-exists glue.",
+  "reason": "*38.131 is for an operation of the form that *38 asks for (Double), and is not used: its step is had from *37.1's analogue and *55.123. Among the helpers, with the propositions each brings beyond those named before it: qsymExtImg: R''β is an extensional expression [*13.16, *4.36, *10.11, *10.281, *13.195, *13.15, *13.17, *10.32, *4.2, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *10.23, *2.04, *3.26, *3.3, *3.27, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *10.271, *11.11, *11.371]; qsym37_1: *37.1's analogue for a relation of any kinds [*10.5, *4.84, *4.86, *12.1, *5.32, *10.28]; qsymEqMem: '⊃ ⊢ . Prop' is *10.11 with *20.43's analogue, membership being read by *20.3's, for the class of an extensional expression [*10.321]. Steps carried under an apparent variable inside a helper are under-exists glue.",
   "glue": [
    "*10.11",
    "*10.281",
