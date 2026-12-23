@@ -681,8 +681,8 @@ theorem qeitherSame [Reducibility S] (x y z : Sym V k) :
     qsyl (qandMono (QL.t2_08 _) ((Arg.isKind k).symm z x)) ((Arg.isKind k).trans y x z)  -- ✱13·172
   qsyl (qiffMp h1) (QThm.mp (qandI (QL.t2_08 _) h2) (QL.t3_44 _ _ _))              -- [✱13·172.✱2·621]
 
-/-- y ∈ β from γ = β and ẑ(z = y) ⊂ γ, under H, by the class form of ✱51·2 (`qunitSub`). γ is the sum of ẑ(z = y) and
-    another class where it is used, and the inclusion is then ✱22·58. -/
+/-- If H implies that a predicative function gives y and that γ = β, and ẑ(z = y) ⊂ γ, then H implies y ∈ β, by the
+    class form of ✱51·2 (`qunitSub`). Where this is used, the inclusion is had by ✱22·58. -/
 theorem qmemOfUnion [Reducibility S] {H : QF V} {y : Sym V k} {γ β : Sym V (.cls k)}
     (hy : QThm S (imp H (symGiven y))) (h : QThm S (imp H (γ =ₖ β))) (s : QThm S (symUnit y ⊂ₖ γ)) :
     QThm S (imp H (y ∈ₖ β)) :=

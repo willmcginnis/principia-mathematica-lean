@@ -521,8 +521,9 @@ In ✱50 to ✱52 the letters are of any kind too, and 129 of the 137 rows have 
 three "Proof as in" an earlier number of ✱50 (✱50·35, ✱50·75, ✱50·761), which are `analogue`. The one `pm-lines` row is
 ✱50·46. Where a proof takes another way than PM's Dem. or hint, its row says so. The larger departures are these:
 - ✱50·17: line (1) of the Dem., E!!R''α, is not made, since the hypothesis asserts that R'x exists for each x that is used.
-- ✱50·34, ✱50·35: that Λ and V are members of Cls, and Λ̇ and V̇ of Rel, is had for each by ✱20·4 and ✱21·4, where PM has ✱20·41
-  and ✱22·38.
+- ✱50·34: that Λ and V are members of Cls is had for each by the analogue of ✱20·4, where PM cites ✱20·41 and ✱22·38.
+- ✱50·35: that Λ̇ and V̇ are members of Rel is had for each by the analogue of ✱21·4. PM has "Proof as in ✱50·34" and names no
+  propositions; those that correspond are ✱21·41 and ✱23·38.
 - ✱50·58, ✱50·45: ✱50·2 with ✱50·4, and ✱25·51, are used besides, which PM does not name. ✱50·33 uses ✱33·18 for C'J.
 - ✱50·6: the relation is compared between its terms, so that nothing is asked of R, where PM puts R for R ❘ I.
 - ✱50·72: the proof goes back to ✱50·62 and ✱50·63, and does not use ✱50·7 and ✱50·71.

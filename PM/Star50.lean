@@ -759,13 +759,13 @@ theorem check_star50_terms [Reducibility S] {a : Ty} (x y : V a) (α : V a → Q
     QThm S (symDesc (k := .ind a) (𝐈ₖ ʻₖ y) fun z => ident z y) ∧
     QThm S (symEq (k := .cls (.ind a)) (𝐈ₖ ʻʻₖ α) α) :=
   ⟨q50_11 (Arg.given_ind x) (Arg.given_ind y), q50_14 (Arg.given_ind y), q50_16 (k := .ind a) (Arg.given_cls α)⟩
-/-- "This can be proved for all except the lowest type" (p. 351), of ∃̇!J: for classes, given something of the kind of
-    their members, by Λ and V; -/
+/-- "This can be proved for all except the lowest type" (p. 351), of ∃̇!J: for classes, given a variable of their
+    members' type, by Λ and V; -/
 theorem check_star50_33_classes [Reducibility S] (y : V k.ty) :
     QThm S (∃̇!ₖ (𝐉ₖ : Sym V (.rel (.cls k) (.cls k)))) :=
   qexOf (Kind.ext_ex fun θ => qextHoldsL 𝐉ₖ (Arg.app (.cls k) θ)) qgivenNull (qexOf (qextHoldsR 𝐉ₖ Λₖ) qgivenUniv
     (QThm.mp (qsym24_1 y) (qiffMpr (q50_11 qgivenNull qgivenUniv))))
-/-- and for relations, by Λ̇ and V̇. -/
+/-- and for relations, given a variable of the type of each of their two arguments, by Λ̇ and V̇. -/
 theorem check_star50_33_relations [Reducibility S] (x : V k.ty) (y : V l.ty) :
     QThm S (∃̇!ₖ (𝐉ₖ : Sym V (.rel (.rel k l) (.rel k l)))) :=
   qexOf (Kind.ext_ex fun θ => qextHoldsL 𝐉ₖ (Arg.app (.rel k l) θ)) qgivenRNull (qexOf (qextHoldsR 𝐉ₖ Λ̇ₖ) qgivenRUniv

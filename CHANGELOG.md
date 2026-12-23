@@ -24,7 +24,8 @@ assertions of Volume I are proved. No released Lean statement changes, and no re
   proved until 'cardinal number' has been defined" (p. 363). What is proved is about 1 as the class of all unit classes.
 - **44 of the 137 have a premise that PM does not print** (docs/FIDELITY.md, "Conditions that PM does not print"): twelve of ✱50,
   26 of ✱51 and six of ✱52. Each premise says something that PM proves of all its classes, relations and functions. A
-  letter in a Lean statement may stand for any Lean function, and of some of these it is not a theorem.
+  letter in a Lean statement may stand for any Lean function of the required type, and for some of those functions the
+  premise is not a theorem. Eight of the 44 have a premise on each of two letters.
   - In 38 it is that some predicative function gives a letter: for a class α, that (∃φ) . α = ẑ(φ!z), and the like for a relation.
     PM proves this from the axiom of reducibility (✱20·151, ✱21·151).
   - In six, ✱51·234, ✱51·235, ✱51·238, ✱51·239, ✱52·601 and ✱52·602, it is that φ (in ✱52·602, ψ) has equivalent values for
@@ -37,14 +38,17 @@ assertions of Volume I are proved. No released Lean statement changes, and no re
   Each asserts that something exists, or follows from such a proposition, and in Lean a type may have nothing in it.
 - **The scope of ι'x in ✱51·21,** x ∼∈ α − ι'x, is the whole proposition, by PM's convention for descriptions, and so x has a premise.
   With the narrower scope, inside the negation, it is proved without one (`check_star51_21_scope`).
-- **Two remarks of PM's on J** (pp. 351–352) are checked. That there are two different things, ∃̇!J, is proved for classes and for
-  relations, given something of the kind of their members or terms. For individuals a model with one individual shows that it is not a
-  theorem.
+- **Two remarks of PM's on J** (pp. 351–352) are checked. That there are two different things, ∃̇!J, is proved for classes, given a
+  variable of their members' type, and for relations, given a variable of the type of each of their two arguments. For
+  individuals a model with one individual shows that it is not a theorem.
 - **Things of every kind.** PM/KindUnits.lean extends the files of 8.2.0 with the forms of earlier results that ✱50–✱52 need. No
   rule or primitive is added.
 - **The text.** docs/FIDELITY.md has notes on the three chapters: where the Gutenberg transcription differs from the 1910
   print, and three slips of the print, in the proofs of ✱50·54 and ✱50·56 and in the number of ✱52·46. An AI model read the page
   images, and a person's check is still to come.
+- **The extensionality of PM's expressions** (pp. 200, 213) is proved, as before, for expressions of classes of terms and of
+  relations between terms, a term being an individual or a function. docs/PM_CLAIMS.md (D1, D3) and docs/ROADMAP.md now
+  say so. The general result at higher types is open.
 - **Not done.** ✱50–✱52 have no export names yet, and docs/REDUCIBILITY_MAP.md does not cover ✱30–✱52. The next chapter is ✱53.
 
 <details><summary>Figures measured again: build, axioms, ledger rows, mutation</summary>

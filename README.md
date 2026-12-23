@@ -21,8 +21,9 @@ exception matter most to a reader:
   ([Conditions that PM does not print](docs/FIDELITY.md#conditions-that-pm-does-not-print)).
 
 Part II begins with ✱50, and its first three chapters are formalized: identity and diversity as relations (✱50), unit classes
-(✱51), and 1 as the class of all unit classes (✱52). All 137 of their numbered propositions are proved, 44 with a premise of
-the last kind above and five given a variable that the formula does not show. That 1 is a cardinal number is not proved.
+(✱51), and 1 as the class of all unit classes (✱52). All 137 of their numbered propositions are proved. In 44 the Lean
+statement has a premise, on one or two letters, that PM does not print. Five proofs take variables that the formula does not
+show, two in ✱50·35 and one in each of the other four. That 1 is a cardinal number is not proved.
 
 PM gives two methods for propositions with "for every" and "there exists", one in ✱9 and one in ✱10. The later chapters
 are built here on ✱10's, and ✱9 is also proved by its own method. As formalized here, the two methods prove the same

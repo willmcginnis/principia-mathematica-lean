@@ -1862,12 +1862,12 @@
             },
             {
               "id": "v1-ext",
-              "name": "Extensionality of every class and relation expression, proved once (pp. 200, 213)",
+              "name": "Extensionality of expressions of classes of terms and relations between terms (pp. 200, 213)",
               "short": "extensionality",
               "size": "M",
-              "size_reason": "A general theorem over the expressions PM's notation forms, replacing an explicit premise.",
+              "size_reason": "A general theorem over the expressions that `ClsExpr` and `RelExpr` generate, replacing an explicit premise.",
               "status": "done",
-              "status_note": "PM_CLAIMS D1: {claims:D1} (`clsExpr_ext`, `relExpr_ext`). For a Lean function that uses the class otherwise, which PM's notation cannot form, the premise remains.",
+              "status_note": "PM_CLAIMS D1: {claims:D1}. Every expression that `ClsExpr` or `RelExpr` generates is extensional (`clsExpr_ext`, `relExpr_ext`). The general result at higher types remains open. For a Lean function that uses the class otherwise, which PM's notation cannot form, the premise remains.",
               "hard_deps": [
                 "v1-20-24"
               ],
@@ -4147,7 +4147,7 @@
     "✱1–✱5: {progress:✱1–✱5} numbered assertions derived from ✱1·1–✱1·6, and ✱1–✱5 complete for two-valued truth tables.",
     "Vol I: {progress:Vol I} numbered assertions proved (✱1–✱5 from ✱1·1–✱1·6; from ✱9 on, from the primitive propositions of ✱10's method and ✱12·1, ✱12·11), as counted in docs/PROGRESS.md at commit {progress-commit}. Vols II and III are not started.",
     "✱9 by its own method (PM/Found9): {star9f} numbered ✱9 propositions proved in the working reading, the definitions as printed with Russell's ✱8·13 of the second edition carried over to ✱9; under the definitions as printed alone ✱9·31 is derived by another route than PM's, without an exchange rule (docs/STAR9_READINGS.md). Every ✱9 theorem is a ✱10 theorem given a variable of every type; the converse is proved given that assumption too, under every reading, where ✱1·2–✱1·6 hold for every ✱9 proposition given it.",
-    "Every class and relation expression that PM's notation forms is extensional (pp. 200, 213).",
+    "Every expression that `ClsExpr` or `RelExpr` generates, of a class of terms or of a relation between terms, is extensional (pp. 200, 213). The general result at higher types remains open.",
     "No PM derivation depends on any Lean axiom; consistency is shown in a finite model, at the model's variables.",
     "scripts/release_check.sh runs every standing check (tests/run_all.sh), the external checkers, the full statement mutation and the 14 Mathlib counterparts compiled against the pinned Mathlib. It is run by hand, and from release 5.0.0 on a release is pushed only after it has passed on the commit pushed; docs/VERIFICATION.md ('The long checks') says which releases were pushed without a passing run, and the page names the code on which its recorded results of the external checkers and of the full statement mutation were obtained.",
     "PM's claims, with their status, are in PM_CLAIMS.md. {claims-counts}",

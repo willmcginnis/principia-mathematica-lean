@@ -1,7 +1,7 @@
 import PM.Star43
 /-!
   What ✱50 to ✱52 use of the earlier chapters for things of any kind: the signs ≠, α ↿ R ↾ β, α ↑ β, Cls and Rel, the
-  propositions that the Dem.s and hints of the three chapters name, and steps under a hypothesis.
+  further forms of earlier propositions that the proofs of the three chapters use, and steps under a hypothesis.
 
   What was missing. PM/KindCalculus.lean, PM/KindRelations.lean and PM/KindProducts.lean have what ✱40 to ✱43 use of
   ✱20 to ✱37. The Dem.s and hints of ✱50 to ✱52, or our proofs, need besides ✱13·16, ·191, ·195, ·196 and, for classes

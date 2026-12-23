@@ -155,10 +155,14 @@ but for the exceptions listed here. The first is the widest.
 proved in the main system, that each of the 28 of ✱9 has a theorem by ✱9's own method, and the lists of 20, 49 and 19. It
 does not check the rest, such as the corrections and the readings of the print.
 
-Of Part II, "Prolegomena to Cardinal Arithmetic", ✱50–✱52 are formalized: their four definitions are built in and their 137
-numbered propositions proved, 44 with a premise on a letter that PM does not print, and five, ✱50·13, ✱50·34, ✱50·35, ✱52·23 and
-✱52·24, given a variable that the formula does not show ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)). That 1 is
-a cardinal number is not proved: PM puts this off until "cardinal number" is defined (p. 363).
+## What is formalized of Part II
+
+The first three chapters of Part II, "Prolegomena to Cardinal Arithmetic", are formalized: ✱50, ✱51 and ✱52. Their four
+definitions are built in, and all 137 numbered propositions are proved. Of these, 44 have a premise, on one or two letters,
+that PM does not print. The proofs of ✱50·13, ✱50·34, ✱52·23 and ✱52·24 take one variable that the formula does not show, and
+that of ✱50·35 takes two ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)).
+
+That 1 is a cardinal number is not proved: PM puts this off until "cardinal number" is defined (p. 363).
 
 ## Not yet done
 

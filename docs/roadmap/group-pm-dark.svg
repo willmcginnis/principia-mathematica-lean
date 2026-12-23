@@ -146,10 +146,10 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <path d="M615.0,563.9 A5,5 0 0 1 615.0,573.9 Z" class="sp"/>
 <text x="626.0" y="572.9" font-size="12" class="t2">in progress · size M</text>
 <text x="610.0" y="590.9" font-size="12" class="t2">needs: ✱20–✱24</text>
-<text x="42.0" y="662.9" font-size="13" font-weight="700" class="t1">Extensionality of every</text>
-<text x="42.0" y="680.6" font-size="13" font-weight="700" class="t1">class and relation</text>
-<text x="42.0" y="698.3" font-size="13" font-weight="700" class="t1">expression, proved once (pp.</text>
-<text x="42.0" y="715.9" font-size="13" font-weight="700" class="t1">200, 213)</text>
+<text x="42.0" y="662.9" font-size="13" font-weight="700" class="t1">Extensionality of</text>
+<text x="42.0" y="680.6" font-size="13" font-weight="700" class="t1">expressions of classes of</text>
+<text x="42.0" y="698.3" font-size="13" font-weight="700" class="t1">terms and relations between</text>
+<text x="42.0" y="715.9" font-size="13" font-weight="700" class="t1">terms (pp. 200, 213)</text>
 <circle cx="47.0" cy="732.6" r="5" class="sd"/>
 <text x="58.0" y="736.6" font-size="12" class="t2">done · size M</text>
 <text x="42.0" y="754.6" font-size="12" class="t2">needs: ✱20–✱24</text>

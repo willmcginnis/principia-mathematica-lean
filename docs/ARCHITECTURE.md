@@ -496,7 +496,7 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
     terms or for |, and two remarks of PM: ∃!κ is equivalent to p'κ ⊂ s'κ (p. 323), and that p'R⃗''β = V and R''β = Λ if
     β = Λ (p. 320).
 - `PM/KindProducts.lean`: what ✱41 to ✱43 use besides of ✱31 and ✱33 to ✱38, for things of any kind: Cnv, ❘, ↿, ↾ and ⥏ (macros), the
-  relations R❘, ❘R, α↿, ↾α and ⥏α, and the analogues of the propositions that the Dem.s and hints of ✱41 to ✱43 name.
+  relations R❘, ❘R, α↿, ↾α and ⥏α, and the further forms of earlier propositions that the proofs of ✱41 to ✱43 use.
   - R❘, ❘R, Cnv, D, ᗡ, C, s, p, ṡ and ṗ belong to a function F (`KRel`): X has the relation to Y if and only if X = FY, for X
     and Y that predicative functions give. What PM proves of such relations by ✱38·13 with ✱13·195, or by ✱37·63, is
     proved once for them.
@@ -508,8 +508,8 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   - 19 of the 89 have the premise that a predicative function gives a real letter, each with a counter-model without it
     ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)). ✱41·1 and those of ✱43 but ✱43·31 to ✱43·312 are theorems
     without it for terms and relations between terms.
-- `PM/KindUnits.lean`: what ✱50 to ✱52 use besides, for things of any kind: ≠, α ↿ R ↾ β, α ↑ β, Cls and Rel (macros), the analogues of
-  the propositions that the Dem.s and hints of ✱50 to ✱52 name, and steps under a hypothesis.
+- `PM/KindUnits.lean`: what ✱50 to ✱52 use besides, for things of any kind: ≠, α ↿ R ↾ β, α ↑ β, Cls and Rel (macros), the
+  further forms of earlier propositions that the proofs of ✱50 to ✱52 use, and steps under a hypothesis.
   - Where a lemma named `…Under` needs a predicative function to give a letter, it is enough that H implies this. If each
     member of an equivalence implies H, and the equivalence is proved under H, then it holds without H (`qiffOfBoth`).
 - `PM/Star50.lean`, `PM/Star51.lean`, `PM/Star52.lean`: identity and diversity as relations, unit classes, and 1 as the class of all
@@ -522,9 +522,9 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   - 44 of the 137 have a premise on a real letter, each letter with a counter-model without it, and five proofs take a variable
     that the formula does not show ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)).
   - PM says that ∃̇!J "can be proved for all except the lowest type" (p. 351), and that of individuals "we cannot prove" it (p. 352).
-    The first is proved for classes and for relations, given something of the kind of their members or terms
-    (`check_star50_33_classes`, `check_star50_33_relations`). The second is `not_qthm_star50_33_individuals`, by a model with one
-    individual.
+    The first is proved for classes, given a variable of their members' type (`check_star50_33_classes`), and for relations,
+    given a variable of the type of each of their two arguments (`check_star50_33_relations`). The second is
+    `not_qthm_star50_33_individuals`, by a model with one individual.
 - `PM/Trap.lean`: two degenerate variable families at which every formula is a theorem
   ([SEMANTICS.md](SEMANTICS.md)), with ✱12·1, and at the one-element family also with comprehension alone
   (`trap_unit_compr`).
