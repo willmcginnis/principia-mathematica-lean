@@ -456,7 +456,7 @@ whole of that release, finds none of 4,528 hypotheses unused in 4,374 theorems.
 ✱50–✱52 were run alone in the same way in release 9.0.0: 137 statements and 1,028 mutants, none accepted by the proof term. The
 term analysis of Part 1, on the whole of that release, finds none of 5,064 hypotheses unused in 4,777 theorems.
 
-✱53 and ✱54 were run alone in the same way in release 9.1.0: 85 statements and 659 mutants, none accepted by the proof term.
+✱53 and ✱54 were run alone in the same way in release 10.0.0: 85 statements and 659 mutants, none accepted by the proof term.
 The term analysis of Part 1, on the whole of that release, finds none of 5,559 hypotheses unused in 5,102 theorems.
 
 Mutants by operator, with the number that are tautologies:

@@ -172,8 +172,8 @@ does not show.
 
 ✱54·43 says of two classes with one member each that their union has two members exactly when they have no member in common.
 It assumes the axiom of reducibility, and puts no extra condition on the two classes. PM says that from it 1 + 1 = 2 will
-follow, "when arithmetical addition has been defined" (p. 379). That is ✱110·643, in Volume II, and is not proved. Nor is it
-proved that 0 and 2 are cardinal numbers.
+follow, "when arithmetical addition has been defined" (p. 379). PM proves 1 + 1 = 2 in Volume II, ✱110·643. This library
+has not reached that proposition. Nor has it proved that 0 and 2 are cardinal numbers.
 
 ## Not yet done
 
