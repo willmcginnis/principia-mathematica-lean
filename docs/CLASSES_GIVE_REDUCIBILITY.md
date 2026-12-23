@@ -4,9 +4,8 @@
 
 The axiom of reducibility (✱12·1) says that every function φx, however complicated, is true of the same x's as some
 *predicative* function f!x, one of the lowest order that a function of x can have. (✱12·11 says the same for two
-variables.) *Principia* remarks that if there are
-classes, this can be proved (p. 60). Take the class α of the things that satisfy φ. Then φx is equivalent to "x belongs
-to α", and that is predicative.
+variables.) *Principia* remarks that if there are classes, this can be proved (p. 60). Take the class α of the things that
+satisfy φ. Then φx is equivalent to "x belongs to α", and that is predicative.
 
 **The remark is right, provided that "x belongs to α" is of the lowest order whatever function α came from.** PM says
 that it is (p. 173). If membership counts as one order higher, ✱12·1 is no longer a theorem.
@@ -24,16 +23,16 @@ true in the same case, and speaks of no predicates.
 | A class is a predicative function, and x ∈ α is α!x | the assumption itself, letter for letter (`tr_hasClass`) |
 | Classes of things of a type are things of that type | a theorem, but so is every formula, by ∼(x ∈ x) (`classAx_inconsistent`) |
 
-**What is PM's, and what is ours.** The deduction is PM's, and so is the comparison with ✱12·1: that axiom "seems to be the
-essence of the usual assumption of classes; at any rate, it retains as much of classes as we have any use for", and PM
-calls it "the *axiom of classes*, or the *axiom of reducibility*" (p. 174). Others have accepted the deduction since, and
+**What is PM's, and what is ours.** The deduction is PM's. PM also says how close the two assumptions are: ✱12·1 "seems to be
+the essence of the usual assumption of classes; at any rate, it retains as much of classes as we have any use for", and it
+is called "the *axiom of classes*, or the *axiom of reducibility*" (p. 174). Others have accepted the deduction since, and
 Landini (1998) gives it in symbols. Here its assumptions are stated apart and shown to be compatible, and it is shown what
 changes when membership carries an order.
 
 "Theorem" means: derivable whatever the variables of each type range over. "Not a theorem" means that for some function
 this fails, for some choice of the ranges. In rows 2 to 4 it is not assumed that classes with the same members are identical.
-The proofs, in `ClassTypes.lean`, `ExistenceOfClasses.lean` and `ClassContrasts.lean` of `PM/Reducibility/`, use no axiom of
-Lean.
+The proofs are in `Classes.lean`, `ClassTypes.lean`, `ExistenceOfClasses.lean` and `ClassContrasts.lean` of
+`PM/Reducibility/`, and use no axiom of Lean.
 
 ## What PM says
 
