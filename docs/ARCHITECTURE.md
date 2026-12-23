@@ -204,9 +204,9 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
     conditional part of PM's argument: ✱12·1 from an assumption of that form and predicative representatives of
     "x belongs to α" for each α (`red1_of_classAx`).
   - `ClassTypes.lean`, `ExistenceOfClasses.lean`, `ClassContrasts.lean`: types, formulas and systems with classes and
-    relations as objects; ✱12·1 and ✱12·11 from their existence by the proof of p. 60; what the existence of classes
-    proves besides, and what does not prove it; three systems that differ from it in one point each
-    ([CLASSES_GIVE_REDUCIBILITY.md](CLASSES_GIVE_REDUCIBILITY.md)).
+    relations as objects; ✱12·1 and ✱12·11 from their existence by the proof of p. 60, and ✱12·1 from relations alone;
+    what the existence of classes proves besides, and what does not prove it; what is lost when one of the assumptions
+    is changed ([CLASSES_GIVE_REDUCIBILITY.md](CLASSES_GIVE_REDUCIBILITY.md)).
 - *Partial application and p. 56's second clause* (`PM/Pred/Curry.lean`).
   - `curry_order`: the order of a body as a function of two arguments is the larger of the first
     argument's lowest order and the order of the partial application with that argument fixed. So φ!x is of
