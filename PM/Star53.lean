@@ -19,9 +19,10 @@ import PM.KindCouples
     and `taggedRel`, PM/Star40.lean).
   - It is a theorem for a term, a class of terms and a relation between terms (`Arg.given_ind`, `Arg.given_cls`,
     `Arg.given_rel`), for a class of classes of terms that `ClsExpr` builds and for a class of relations between terms
-    that `RelExpr` builds (`Arg.given_clsExpr`, `Arg.given_relExpr`). So where x and y are terms, α, β classes of terms
-    and R, S relations between terms, all hold as printed but ✱53·24, ·33, ·34 and ·35, whose κ and λ are classes of
-    classes even then. PM/Star50.lean says what holds at higher types.
+    that `RelExpr` builds (`Arg.given_clsExpr`, `Arg.given_relExpr`). So where the letters are built on terms, x and y
+    being terms and R, S relations between terms, the condition is a theorem but in ✱53·24, ·33, ·34 and ·35, whose κ
+    and λ are classes of classes even then; these four hold for a κ and a λ that `ClsExpr` builds. α in ✱53·18 and γ in
+    ✱53·62 and ·621 are classes of classes too, and have no condition. PM/Star50.lean says what holds at higher types.
   - Without its condition none of the 28 is a theorem for every Lean function (the counter-models at the end, one for
     each letter). The other 25 ask nothing of their letters: a hypothesis or each member of an equivalence asserts what
     is wanted, or only the members of the class count.
@@ -529,9 +530,9 @@ theorem q53_34 [Reducibility S] {κ lam : Sym V (.cls (.cls k))} (hκ : QThm S (
       (G := fun γ δ => 𝐬ₖ ʻʻₖ (symUnit κ ∪ₖ symUnit lam) =ₖ γ ∪ₖ δ)
       (fun δ => (qmapUnionL δ).ext (Kind.ext_eqR hC _)) fun γ => (qmapUnionR γ).ext (Kind.ext_eqR hC _))))
 
-/-- ✱53·35 `⊢ . s's''(ι'κ ∪ ι'λ) = s'κ ∪ s'λ = s'(κ ∪ λ)`. PM's first Dem., line by line; the second, by ✱42·1, is
-    `check_star53_35_second`. κ and λ have the premise of ✱53·33, for the first link
-    (`not_qthm_star53_35_without_given_kappa`, `not_qthm_star53_35_without_given_lambda`). -/
+/-- ✱53·35 `⊢ . s's''(ι'κ ∪ ι'λ) = s'κ ∪ s'λ = s'(κ ∪ λ)`. PM's first Dem., line by line; it gives both links. The
+    second, by ✱42·1, is followed as far as the first link by `check_star53_35_second`. κ and λ have the premise of
+    ✱53·33, for the first link (`not_qthm_star53_35_without_given_kappa`, `not_qthm_star53_35_without_given_lambda`). -/
 theorem q53_35 [Reducibility S] {κ lam : Sym V (.cls (.cls k))} (hκ : QThm S (symGiven κ))
     (hlam : QThm S (symGiven lam)) :
     QThm S (QF.and
@@ -541,8 +542,9 @@ theorem q53_35 [Reducibility S] {κ lam : Sym V (.cls (.cls k))} (hκ : QThm S (
                                                                                   -- ✱53·34 [✱53·11]
       (qiffMpr (qiotaUnion hκ hlam ((KMap.comp qsumCongr (qmapImg 𝐬ₖ)).ext (Kind.ext_eqL (Arg.isKind _) _)))))
     (q40_171 κ lam)                                                               -- [✱40·171]
-/-- The second proof that PM gives of ✱53·35 (p. 373), by ✱42·1, ✱53·11 and ✱40·171, for the classes that ι'κ and ι'λ
-    are: s's''(ι'κ ∪ ι'λ) = s's'(ι'κ ∪ ι'λ) = s'(κ ∪ λ) = s'κ ∪ s'λ. -/
+/-- The first link of ✱53·35 by the second proof that PM gives (p. 373), by ✱42·1, ✱53·11 and ✱40·171, with the classes
+    put for ι'κ and ι'λ: s's''(ι'κ ∪ ι'λ) = s's'(ι'κ ∪ ι'λ) = s'(κ ∪ λ) = s'κ ∪ s'λ. The last step is the other link,
+    ✱40·171, from right to left. -/
 theorem check_star53_35_second [Reducibility S] {κ lam : Sym V (.cls (.cls k))} (hκ : QThm S (symGiven κ))
     (hlam : QThm S (symGiven lam)) : QThm S (sʻ(𝐬ₖ ʻʻₖ (symUnit κ ∪ₖ symUnit lam)) =ₖ sʻκ ∪ₖ sʻlam) :=
   qsymEqTrans (q42_1 _)                                                           -- ✱42·1
@@ -718,7 +720,7 @@ end Null
 
 section Sides
 variable {H : QF V} {R : Sym V (.rel k l)}
-/-- A proposition about ᗡ'R is one about ŷ{(∃x) . xRy}, if H implies that a predicative function gives R. -/
+/-- G(ᗡ'R) from G{ŷ((∃x) . xRy)}, under H, for an extensional G, if H implies that a predicative function gives R. -/
 theorem qcdomPut [Reducibility S] (gR : QThm S (imp H (symGiven R))) {G : Sym V (.cls l) → QF V}
     (hG : Kind.Ext S (Arg.el (.cls l)) G) (h : QThm S (imp H (G (symCdomCls R)))) :
     QThm S (imp H (symDesc (ᗡₖ ʻₖ R) G)) := qmprIff h (qrelCdom.atUnder gR hG)
@@ -732,7 +734,7 @@ theorem qcdomGiven [Reducibility S] (R : Sym V (.rel k l)) (G : Sym V (.cls l) �
 /-- and so does one about D'R. -/
 theorem qdomGiven [Reducibility S] (R : Sym V (.rel k l)) (G : Sym V (.cls k) → QF V) :
     QThm S (imp (symDesc (𝐃ₖ ʻₖ R) G) (symGiven R)) := qsyl (Kind.descE _) (qfnGiven 𝐃ₖ R)
-/-- G(ι'Λ) from G{ŷ(y = Λ)}, under H. -/
+/-- G(ι'Λ) from G{ŷ(y = Λ)}, under H, for an extensional G. -/
 theorem qnullPut [Reducibility S] {G : Sym V (.cls (.cls k)) → QF V} (hG : Kind.Ext S (Arg.el (.cls (.cls k))) G)
     (h : QThm S (imp H (G (symUnit Λₖ)))) : QThm S (imp H (symDesc (ιₖ ʻₖ Λₖ) G)) :=
   qsyl h (qiffMpr ((qrelIota.is qgivenNull).at hG))
@@ -753,8 +755,8 @@ theorem qrelClsNull [Reducibility S] (R : Sym V (.rel k l)) (φ : V k.ty) :
 end Sides
 
 /-- ✱53·6 `⊢ : R = Λ̇ . ∃!α . ⊃ . R⃗''α = ι'Λ . R⃖''α = ι'Λ`. PM's Dem. from line (2) on (`qimgNull`). Line (1), R⃗'x
-    = Λ, is had from R = Λ̇ by the members (`qrefClsNull`), where PM has ✱33·15·241 and ✱24·13. R relates things of
-    one kind, since R⃗ and R⃖ are taken of one class α. -/
+    = Λ, is derived from R = Λ̇ by comparing the members (`qrefClsNull`), where PM has ✱33·15·241 and ✱24·13. R relates
+    things of one kind, since R⃗ and R⃖ are taken of one class α. -/
 theorem q53_6 [Reducibility S] (R : Sym V (.rel k k)) (α : Sym V (.cls k)) :
     QThm S (imp (QF.and (R =ₖ Λ̇ₖ) (∃!ₖ α)) (QF.and (symDesc (ιₖ ʻₖ Λₖ) fun κ => R⃗ₖ ʻʻₖ α =ₖ κ)
       (symDesc (ιₖ ʻₖ Λₖ) fun κ => R⃖ₖ ʻʻₖ α =ₖ κ))) :=

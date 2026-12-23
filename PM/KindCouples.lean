@@ -14,8 +14,9 @@ import PM.Star52
   which implies what is asked of the argument (`KRel.atUnder`, `qiotaUnionUnder`), and that go on from E!(ιX)(ΦX) with
   the X of which it speaks (`qEOut`, `KRel.viaUnder`).
 
-  Names are as in PM/KindUnits.lean: `qsym24_6` is the analogue of ✱24·6, `…Under` a step under H. None is a numbered
-  proposition of PM.
+  Names are as in PM/KindUnits.lean: `qsym24_6` is the analogue of ✱24·6, `…Under` a step under H. These lemmas
+  include forms of earlier propositions for things of any kind. The numbers of PM stay with the theorems of the
+  chapters.
 -/
 namespace PM
 open QF
@@ -65,14 +66,16 @@ theorem KRel.atUnder [Reducibility S] {R : Sym V (.rel m l)} {F : Sym V l → Sy
 theorem KRel.imp [Reducibility S] {R : Sym V (.rel m l)} {F : Sym V l → Sym V m} (h : KRel S R F) (Y : Sym V l)
     {G : Sym V m → QF V} (hG : Kind.Ext S (Arg.el m) G) : QThm S (QF.imp (symDesc (R ʻₖ Y) G) (G (F Y))) :=
   qimpOfUnder (qsyl (Kind.descE _) (qfnGiven R Y)) (h.atUnder (QL.t2_08 _) hG)
-/-- G(R'(ιY)(ΦY)) . ≡ . G(FY) for the Y that E!(ιY)(ΦY) speaks of, R'(ιY)(ΦY) being as in ✱30·02. -/
+/-- For an extensional G, (Y) : ΦY . ≡ . Y = θ! implies that G(R'(ιY)(ΦY)) . ≡ . G(Fθ!), the inner description being as
+    in ✱30·02. -/
 theorem KRel.viaUnder [Reducibility S] {R : Sym V (.rel m l)} {F : Sym V l → Sym V m} (h : KRel S R F)
     (Φ : Sym V l → QF V) (θ : V l.ty) {G : Sym V m → QF V} (hG : Kind.Ext S (Arg.el m) G) :
     QThm S (QF.imp (symAll fun Y => iff (Φ Y) (Y =ₖ Arg.app l θ))
       (iff (symDesc (symFnVia R (fun Y => Y) Φ) G) (G (F (Arg.app l θ))))) :=
   qdescPutUnder hG (qput (h.1.1 _)) fun χ => qimpIffTransR
     ((Arg.isKind l).descUnder (Φ := Φ) (qextHoldsR R (Arg.app m χ)) θ) (h.val _ ((Arg.isKind l).red_p θ))
-/-- (ιβ)(Φβ) = γ under H, if H implies that (ιβ)(Φβ) exists and that x ∈ (ιβ)(Φβ) . ≡ . x ∈ γ for every x. -/
+/-- For a γ that a predicative function gives: (ιβ)(Φβ) = γ under H, if H implies that (ιβ)(Φβ) exists and that x ∈
+    (ιβ)(Φβ) . ≡ . x ∈ γ for every x. -/
 theorem qdescEqMem [Reducibility S] {Φ : Sym V (.cls k) → QF V} {γ : Sym V (.cls k)} (hγ : QThm S (symGiven γ))
     (hE : QThm S (imp H (symE Φ)))
     (h : ∀ φ, QThm S (imp H (iff (symDesc Φ fun β => Arg.app k φ ∈ₖ β) (Arg.app k φ ∈ₖ γ)))) :
@@ -81,7 +84,8 @@ theorem qdescEqMem [Reducibility S] {Φ : Sym V (.cls k) → QF V} {γ : Sym V (
   qEOut hE fun θ => qmprIff (qsymEqH (hC.red_p θ) hγ fun φ => qimpIffTrans
       (qimpIffSymm (qsyl (QL.t3_27 _ _) (hC.descUnder (Φ := Φ) (qextMemCls (Arg.app k φ)) θ)))
       (qsyl (QL.t3_26 _ _) (h φ))) (qsyl (QL.t3_27 _ _) (hC.descUnder (Φ := Φ) (Kind.ext_eqL hC γ) θ))
-/-- The same for a relation (ιP)(ΦP). -/
+/-- For a T that a predicative function gives: (ιP)(ΦP) = T under H, if H implies that (ιP)(ΦP) exists and that
+    x{(ιP)(ΦP)}y . ≡ . xTy for every x and y. -/
 theorem qdescEqHolds [Reducibility S] {Φ : Sym V (.rel k l) → QF V} {T : Sym V (.rel k l)} (hT : QThm S (symGiven T))
     (hE : QThm S (imp H (symE Φ))) (h : ∀ φ θ, QThm S (imp H
       (iff (symDesc Φ fun P => symHolds (Arg.app k φ) P (Arg.app l θ)) (symHolds (Arg.app k φ) T (Arg.app l θ))))) :
@@ -144,7 +148,8 @@ theorem qsym24_24 [Reducibility S] {α : Sym V (.cls k)} (hα : QThm S (symGiven
 theorem qsym24_43 [Reducibility S] (α β γ : Sym V (.cls k)) : QThm S (iff (α −ₖ β ⊂ₖ γ) (α ⊂ₖ β ∪ₖ γ)) :=
   q10_11_271 fun _ => qiffTrans (QThm.mp (qsym22_32 α β _) (QL.t4_84 _ _ _)) (qiffTrans (QL.t5_6 _ _ _)
     (qiffSymm (QThm.mp (qsym22_34 β γ _) (QL.t4_85 _ _ _))))
-/-- ✱24·6: `α ⊂ β . ⊃ : α ≠ β . ≡ . ∃!(β − α)`, if H implies that predicative functions give α and β. -/
+/-- ✱24·6, `α ⊂ β . ⊃ : α ≠ β . ≡ . ∃!(β − α)`, under H: the equivalence, if H implies α ⊂ β and that predicative
+    functions give α and β. -/
 theorem qsym24_6 [Reducibility S] {H : QF V} {α β : Sym V (.cls k)} (hα : QThm S (imp H (symGiven α)))
     (hβ : QThm S (imp H (symGiven β))) (h : QThm S (imp H (α ⊂ₖ β))) :
     QThm S (imp H (iff (α ≠ₖ β) (∃!ₖ β −ₖ α))) :=
@@ -166,8 +171,8 @@ theorem qpartOut (p q r : QF V) : QThm S (imp (imp q r) (imp (QF.and (.or p q) (
 /-- and `p ⊃ ∼r . ⊃ : p . ⊃ . p ∨ q . ∼r`. -/
 theorem qpartIn (p q r : QF V) : QThm S (imp (imp p (.neg r)) (imp p (QF.and (.or p q) (.neg r)))) :=
   QThm.mp (qcomp (qsyl (QL.t3_27 _ _) (QL.t2_2 _ _)) (qsyl (QL.t3_22 _ _) (QL.t3_35 _ _))) (QL.t3_3 _ _ _)
-/-- The second half of ✱24·494: `ξ ⊂ α . η ⊂ β . α ∩ β = Λ . ⊃ . (ξ ∪ η) − β = ξ`, the hypothesis being implied by H,
-    and that a predicative function gives ξ. -/
+/-- The second half of ✱24·494, `ξ ⊂ α . η ⊂ β . α ∩ β = Λ . ⊃ . (ξ ∪ η) − β = ξ`, under H: the identity, if H implies
+    the hypothesis and that a predicative function gives ξ. -/
 theorem qsumPart [Reducibility S] {H : QF V} {α β ξ η : Sym V (.cls k)} (gξ : QThm S (imp H (symGiven ξ)))
     (h1 : QThm S (imp H (ξ ⊂ₖ α))) (h2 : QThm S (imp H (η ⊂ₖ β))) (h3 : QThm S (imp H (α ∩ₖ β =ₖ Λₖ))) :
     QThm S (imp H ((ξ ∪ₖ η) −ₖ β =ₖ ξ)) :=
@@ -181,8 +186,8 @@ theorem qsumPart [Reducibility S] {H : QF V} {α β ξ η : Sym V (.cls k)} (gξ
     qimpIffTransL (qiffTrans (qsym22_32 _ β x) (qandCongrL _ (qsym22_34 ξ η x))) (qiffUnder
       (qsyl a2 (qpartOut _ _ _))
       (qsyl a1 (qpartIn _ _ _)))
-/-- ✱24·48: `ξ ⊂ α . ξ' ⊂ α . η ⊂ β . η' ⊂ β . α ∩ β = Λ . ⊃ : ξ ∪ η = ξ' ∪ η' . ≡ . ξ = ξ' . η = η'`, the hypothesis
-    being implied by H, and that predicative functions give the four. -/
+/-- ✱24·48, `ξ ⊂ α . ξ' ⊂ α . η ⊂ β . η' ⊂ β . α ∩ β = Λ . ⊃ : ξ ∪ η = ξ' ∪ η' . ≡ . ξ = ξ' . η = η'`, under H: the
+    equivalence, if H implies the hypothesis and that predicative functions give ξ, ξ', η and η'. -/
 theorem qsym24_48 [Reducibility S] {H : QF V} {α β ξ ξ' η η' : Sym V (.cls k)} (gξ : QThm S (imp H (symGiven ξ)))
     (gξ' : QThm S (imp H (symGiven ξ'))) (gη : QThm S (imp H (symGiven η))) (gη' : QThm S (imp H (symGiven η')))
     (h1 : QThm S (imp H (ξ ⊂ₖ α))) (h1' : QThm S (imp H (ξ' ⊂ₖ α))) (h2 : QThm S (imp H (η ⊂ₖ β)))
@@ -204,7 +209,8 @@ theorem qsym24_48 [Reducibility S] {H : QF V} {α β ξ ξ' η η' : Sym V (.cls
     (qeqTransUnder (qsyl p3 (hC.symm _ _)) (qeqTransUnder (qsyl e' (qmapInterL (−ₖα) _ _)) p4))
   qiffUnder (QThm.mp l (QL.t3_3 _ _ _)) (qput (qeqTransUnder (qsyl (QL.t3_26 _ _) (qmapUnionL η _ _))
     (qsyl (QL.t3_27 _ _) (qmapUnionR ξ' _ _))))
-/-- α ∩ Cls = α for a class α of classes that a predicative function gives, since every class is a Cls (✱20·41). -/
+/-- If a predicative function gives κ, then κ ∩ Cls = κ. Each class quantified over is one that a predicative function
+    gives (`red_p`), and so is a Cls by ✱20·4 (`qsym20_4`). -/
 theorem qinterCls [Reducibility S] {κ : Sym V (.cls (.cls k))} (hκ : QThm S (symGiven κ)) :
     QThm S (κ ∩ₖ 𝐂𝐥𝐬ₖ =ₖ κ) :=
   qsymEqI (qgivenInter _ _) hκ fun φ => qiffTrans (qsym22_33 κ 𝐂𝐥𝐬ₖ _) (qiffSymm (QThm.mp
@@ -243,7 +249,7 @@ theorem qextNe [Reducibility S] (Y : Sym V k) : Kind.Ext S (Arg.el k) fun X : Sy
 /-- and in Y. -/
 theorem qextNeR [Reducibility S] (X : Sym V k) : Kind.Ext S (Arg.el k) fun Y : Sym V k => X ≠ₖ Y := fun Y Y' =>
   qsyl ((Arg.isKind k).congrR Y Y' X) (qiffMp (QL.t4_11 _ _))
-/-- ✱25·54: `∃̇!R . ≡ . R ≠ Λ̇`, if H implies that a predicative function gives R. -/
+/-- ✱25·54, `∃̇!R . ≡ . R ≠ Λ̇`, under H, if H implies that a predicative function gives R. -/
 theorem qsym25_54Under [Reducibility S] {H : QF V} {R : Sym V (.rel k l)} (hR : QThm S (imp H (symGiven R))) :
     QThm S (imp H (iff (∃̇!ₖ R) (R ≠ₖ Λ̇ₖ))) :=
   qsyl hR (qgivenImp (G := fun R => iff (∃̇!ₖ R) (R ≠ₖ Λ̇ₖ)) (Kind.ext_iff qextRNonempty (qextNe _))
@@ -285,7 +291,8 @@ theorem qiotaUnion [Reducibility S] (hx : QThm S (symGiven x)) (hy : QThm S (sym
 theorem qmemCouple [Reducibility S] (z x y : Sym V k) :
     QThm S (iff (z ∈ₖ symUnit x ∪ₖ symUnit y) (.or (z =ₖ x) (z =ₖ y))) :=
   qiffTrans (qsym22_34 _ _ z) (qorIffCongr (qmemUnit z x) (qmemUnit z y))
-/-- ✱51·234 for the classes: z ∈ ι'x ∪ ι'y . ⊃_z . ψz : ≡ . ψx . ψy, for an extensional ψ. -/
+/-- ✱51·234 for the classes: z ∈ ι'x ∪ ι'y . ⊃_z . ψz : ≡ . ψx . ψy, under H, for an extensional ψ, if H implies that
+    predicative functions give x and y. -/
 theorem qcoupleAll [Reducibility S] {ψ : Sym V k → QF V} (hψ : Kind.Ext S (Arg.el k) ψ)
     (hx : QThm S (imp H (symGiven x))) (hy : QThm S (imp H (symGiven y))) :
     QThm S (imp H (iff (symAll fun z => imp (z ∈ₖ symUnit x ∪ₖ symUnit y) (ψ z)) (QF.and (ψ x) (ψ y)))) :=
