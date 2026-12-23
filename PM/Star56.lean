@@ -102,12 +102,12 @@ theorem q56_1 [Reducibility S] (R : Sym V (.rel k l)) :
     QThm S (iff (R ∈ₖ 𝟐̇ₖ) (symEx fun x => symEx fun y => symCouple x y fun P => R =ₖ P)) :=
   qsymMem qextDotTwo (QThm.mp (q11_11 fun φ θ => qsyl (qeqCoupleGiven R (Arg.app k φ) (Arg.app l θ)) (QL.t3_26 _ _))
     (qiffMp (q11_35 _ _)))
-/-- What holds of the relation of x ↓ y for every x and y that predicative functions give holds of every R ∈ 2̇, for an
+/-- What holds of the relation of x ↓ y for all values of the apparent variables x and y holds of every R ∈ 2̇, for an
     extensional proposition: PM's "✱11·11·35 . ✱56·1". -/
 theorem qdotElim [Reducibility S] {C : Sym V (.rel k l) → QF V} (hC : Kind.Ext S (Arg.el (.rel k l)) C)
     (h : ∀ φ θ, QThm S (C (symPair (Arg.app k φ) (Arg.app l θ)))) (R : Sym V (.rel k l)) :
     QThm S (imp (R ∈ₖ 𝟐̇ₖ) (C R)) := qsyl (qiffMp (q56_1 R)) (qexCouple hC h R)
-/-- What holds of the relations of x ↓ y and z ↓ w for all x, y, z and w that predicative functions give holds of every
+/-- What holds of the relations of x ↓ y and z ↓ w for all values of the apparent variables x, y, z and w holds of every
     P and Q with P, Q ∈ 2̇, for a proposition extensional in each of the two: the steps of ✱56·29 from (2) to (4), and
     Imp. PM goes to every P first and then to every Q; here it is Q first. -/
 theorem qdotElim2 [Reducibility S] {C : Sym V (.rel k l) → Sym V (.rel m n) → QF V}
@@ -321,7 +321,7 @@ theorem qmemDomIs [Reducibility S] (hR : QThm S (symGiven R)) (α : Sym V (.cls 
 theorem qmemCdomIs [Reducibility S] (hR : QThm S (symGiven R)) (α : Sym V (.cls l)) :
     QThm S (iff (R ∈ₖ symRelCls ᗡₖ α) (symCdomCls R =ₖ α)) :=
   qiffTrans (qmemRelata ᗡₖ α R) (qiffTrans (qrelCdom.val α hR) (qsym13_16 _ _))
-/-- R = z ↓ y implies that D'R = ι'x . ≡ . z = x, for the classes, at z and y that predicative functions give (✱55·15,
+/-- R = z ↓ y implies that D'R = ι'x . ≡ . z = x, for the classes, for values of the apparent variables z and y (✱55·15,
     ✱51·23). -/
 theorem qdomOf [Reducibility S] (φ : V k.ty) (θ : V l.ty) (x : Sym V k) :
     QThm S (imp (symCouple (Arg.app k φ) (Arg.app l θ) fun P => R =ₖ P)
@@ -332,7 +332,7 @@ theorem qdomOf [Reducibility S] (φ : V k.ty) (θ : V l.ty) (x : Sym V k) :
     (qkfunDom.ext (Kind.ext_eqL (Arg.isKind (.cls k)) _)) R) (qiffTrans
       (QThm.mp (QThm.mp gy (qpairDom (Arg.app k φ) (QL.t2_08 _))) ((Arg.isKind (.cls k)).congrL _ _ _))
       (QThm.mp gz (qunitEq (QL.t2_08 _))))
-/-- R = z ↓ y implies that ᗡ'R = ι'x . ≡ . y = x, for the classes, at z and y that predicative functions give. -/
+/-- R = z ↓ y implies that ᗡ'R = ι'x . ≡ . y = x, for the classes, for values of the apparent variables z and y. -/
 theorem qcdomOf [Reducibility S] (φ : V k.ty) (θ : V l.ty) (x : Sym V l) :
     QThm S (imp (symCouple (Arg.app k φ) (Arg.app l θ) fun P => R =ₖ P)
       (iff (symCdomCls R =ₖ symUnit x) (Arg.app l θ =ₖ x))) :=
@@ -501,10 +501,10 @@ theorem q56_17 [Reducibility S] {x y : Sym V k} (hx : QThm S (symGiven x)) (hy :
                                                                                   -- Similarly (2)
   qandI (qiffTrans h1 (qiffSymm h2)) h2                                           -- (1).(2)
 
-/-- `x ∼∈ α . ≡ . (Bx)''α ⊂ 2ᵣ`, for a relation Bx of couples to things which is identical for identical x (`KMap`). If a
-    predicative function gives x, Bx belongs to a function Fx, and Fx y ∈ 2ᵣ . ≡ . y ≠ x for every y that one gives.
-    That (Bx)''α has a member asserts that one gives x. x↓ and ↓x are such, as Bx. If none gives x, then x ∼∈ α, and
-    (Bx)''α has no members. -/
+/-- `x ∼∈ α . ≡ . (Bx)''α ⊂ 2ᵣ`, for a relation Bx of couples to things. B preserves identity (`KMap`). If a predicative
+    function gives x, Bx belongs to Fx. Membership in (Bx)''α implies that one gives x. For values of the apparent
+    variables x and y, Fx y ∈ 2ᵣ . ≡ . y ≠ x. x↓ and ↓x are such, as Bx. If no predicative function gives x, then
+    x ∼∈ α, and (Bx)''α has no members. -/
 theorem qallTwoR [Reducibility S] {B : Sym V k → Sym V (.rel (.rel k k) k)} {F : Sym V k → Sym V k → Sym V (.rel k k)}
     (hB : ∀ {x}, QThm S (symGiven x) → KRel S (B x) (F x))
     (g : ∀ x (α : Sym V (.cls k)) R, QThm S (imp (R ∈ₖ B x ʻʻₖ α) (symGiven x)))
@@ -559,7 +559,7 @@ theorem qdownOffR [Reducibility S] : QThm S (iff (symEx fun y => QF.and (x ≠�
     (qput (qiffSymm (qiffTrans (qsym37_1 _ _ R) (q10_11_281 fun θ => qandIffCongr
       (qiffTrans (qsym22_35 _ ((Arg.isKind k).red_p θ)) (qiffNeg (qiffTrans (qmemUnit _ x) (qsym13_16 _ _))))
       (q55_123 R _ x)))))
-/-- If z ≠ y . R = z ↓ y, for z and y that predicative functions give, then x ∈ D'R . ≡ . z = x (✱55·15, ✱51·15). -/
+/-- If z ≠ y . R = z ↓ y, for values of the apparent variables z and y, then x ∈ D'R . ≡ . z = x (✱55·15, ✱51·15). -/
 theorem qinDomOf [Reducibility S] (φ θ : V k.ty) : QThm S (imp
     (QF.and (Arg.app k φ ≠ₖ Arg.app k θ) (symCouple (Arg.app k φ) (Arg.app k θ) fun P => R =ₖ P))
     (iff (symDesc (𝐃ₖ ʻₖ R) fun α => x ∈ₖ α) (Arg.app k φ =ₖ x))) :=
@@ -570,7 +570,7 @@ theorem qinDomOf [Reducibility S] (φ θ : V k.ty) : QThm S (imp
     (qimpIffTransR (qputCouple gz gy (C := fun P => x ∈ₖ symDomCls P) (qkfunDom.ext (qextMemCls x)) R)
       (qiffTrans (QThm.mp (QThm.mp gy (qpairDom (Arg.app k φ) (QL.t2_08 _))) (qextMemCls x _ _))  -- [✱55·15]
         (qiffTrans (qmemUnit x _) (qsym13_16 _ _)))))                             -- [✱51·15]
-/-- If z ≠ y . R = z ↓ y, for z and y that predicative functions give, then x ∈ ᗡ'R . ≡ . y = x (✱55·15, ✱51·15). -/
+/-- If z ≠ y . R = z ↓ y, for values of the apparent variables z and y, then x ∈ ᗡ'R . ≡ . y = x (✱55·15, ✱51·15). -/
 theorem qinCdomOf [Reducibility S] (φ θ : V k.ty) : QThm S (imp
     (QF.and (Arg.app k φ ≠ₖ Arg.app k θ) (symCouple (Arg.app k φ) (Arg.app k θ) fun P => R =ₖ P))
     (iff (symDesc (ᗡₖ ʻₖ R) fun α => x ∈ₖ α) (Arg.app k θ =ₖ x))) :=
@@ -653,9 +653,9 @@ theorem q56_22 [Reducibility S] : QThm S ((Λ̇ₖ : Sym V (.rel k l)) ∼∈ₖ
   QThm.mp (QThm.mp ((Arg.isKind (.rel k l)).reflX qgivenRNull) (qiffMpr (qsym25_51 qgivenRNull)))  -- ✱25·53
     (QThm.mp (q56_103 Λ̇ₖ) (QL.t2_16 _ _))                                         -- ✱56·103
 /-- ✱56·24 `⊢ . ∃!2̇ . ∃!−2̇` [✱56·22·16 . ✱10·24] The proof takes two variables, of types `V k.ty` and `V l.ty`, which the
-    formula does not show, for ✱56·16: Lean allows a type with nothing in it, and where there are no individuals ∃!2̇ is
-    not a theorem for relations between them (`not_qthm_star56_24_no_individuals`). The proof of ∃!−2̇ does not use the
-    variables, and for relations between classes or relations `check_star56_24_classes` proves ∃!2̇ without them. -/
+    formula does not show, for ✱56·16: Lean allows a type with nothing in it. For relations between individuals, no system
+    on `emptyModel.den` proves ∃!2̇ (`not_qthm_star56_24_no_individuals`). The proof of ∃!−2̇ does not use the variables,
+    and for relations between classes or relations `check_star56_24_classes` proves ∃!2̇ without them. -/
 theorem q56_24 [Reducibility S] (x : V k.ty) (y : V l.ty) :
     QThm S (QF.and (∃!ₖ (𝟐̇ₖ : Sym V (.cls (.rel k l)))) (∃!ₖ −ₖ(𝟐̇ₖ : Sym V (.cls (.rel k l))))) :=
   qandI (qexOf (qextMem 𝟐̇ₖ) (qgivenPair _ _) (qpairDot ((Arg.isKind k).red_p x) ((Arg.isKind l).red_p y)))  -- ✱56·16
@@ -1231,8 +1231,8 @@ theorem not_qthm_star56_17_without_given_y (S : Sys tagModel.den) :
   not_qthm_tagExpr_given _ (qneedImp (qiffMpr (QThm.mp (qthm_withRed (h taggedCls)) (QL.t3_27 _ _)))
     (qsyl (qcoupleGiven _ _ _) (QL.t3_26 _ _)) (QThm.mp (qeqGivenR _ _) (QL.t2_16 _ _)))
 
-/-- ∃!2̇, the first factor of ✱56·24, is not a theorem for the relations between individuals where there are no
-    individuals, in any system: it asserts that there is a couple. -/
+/-- For relations between individuals, no system on `emptyModel.den` proves ∃!2̇, the first conjunct of ✱56·24. The model
+    `emptyModel` has no individuals (PM/Models/Finite.lean). -/
 theorem not_qthm_star56_24_no_individuals (S : Sys emptyModel.den) :
     ¬ QThm S (∃!ₖ (𝟐̇ₖ : Sym emptyModel.den (.cls (.rel (.ind .ind) (.ind .ind))))) := fun h =>
   haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys emptyModel.den) := ⟨rfl⟩

@@ -260,8 +260,8 @@ theorem KRel.atCouple [Reducibility S] {A : Sym V (.rel m (.rel k l))} {F : Sym 
     (h.val (Arg.app m χ) (qgivenPair x y))
 
 /-- ✱55·11 `⊢ . x↓'y = ↓y'x = x ↓ y = ι'x ↑ ι'y` [✱38·11 . ✱55·1] The chain is the product of its three links. In the
-    place of ✱38·11, which is for terms, stand `qrelDownL` and `qrelDownR`: x↓'y and ↓y'x are the relation that x ↓ y
-    is. x and y have the premise of ✱55·1 (`not_qthm_star55_11_without_given_x`,
+    place of ✱38·11, which assumes a binary operation satisfying `Double`, stand `qrelDownL` and `qrelDownR`: x↓'y and
+    ↓y'x are the relation that x ↓ y is. x and y have the premise of ✱55·1 (`not_qthm_star55_11_without_given_x`,
     `not_qthm_star55_11_without_given_y`). -/
 theorem q55_11 [Reducibility S] {x : Sym V k} (hx : QThm S (symGiven x)) {y : Sym V l} (hy : QThm S (symGiven y)) :
     QThm S (QF.and (QF.and
@@ -620,8 +620,8 @@ theorem q55_224 [Reducibility S] {x : Sym V k} (hx : QThm S (symGiven x)) {y : S
     (fun μ => Kind.ext_desc _ fun _ => (qmapInterL μ).ext (Kind.ext_eqL hC _))
     fun κ => Kind.ext_desc _ fun _ => (qmapInterR κ).ext (Kind.ext_eqL hC _)))
 
-/-- ✱55·23 `⊢ . x↓''α = R̂{(∃y) . y ∈ α . R = x ↓ y}` [✱38·13] In its place, which is for terms, ✱37·1 and ✱55·122.
-    Nothing is asked of the letters. -/
+/-- ✱55·23 `⊢ . x↓''α = R̂{(∃y) . y ∈ α . R = x ↓ y}` [✱38·13] ✱38·13 assumes `Double`. Here we use the
+    analogue of ✱37·1, and ✱55·122. Nothing is asked of the letters. -/
 theorem q55_23 [Reducibility S] (x : Sym V k) (α : Sym V (.cls l)) :
     QThm S ((x ↓ₖ) ʻʻₖ α =ₖ fun R => symEx fun y => QF.and (y ∈ₖ α) (symCouple x y fun P => R =ₖ P)) :=
   qsymEqMem (qsymExtImg _ α) fun φ => qiffTrans (qsym37_1 _ α _) (q10_11_281 fun _ =>
@@ -1619,8 +1619,8 @@ theorem qfieldAsym [Reducibility S] (hR : QThm S (symGiven R)) (hx : QThm S (sym
   qimpIffTrans h2 (qdropCase h4 h3)                                               -- (3).(4).✱4·71.✱5·71 (5) (2).(5)
 end Fields2
 
-/-- What holds at every R, x and y that predicative functions give holds under (∃φ) . R = φ! and the like of x and y, for a
-    G extensional in each. -/
+/-- What holds for all values of the apparent variables R, x and y holds under (∃φ) . R = φ! and the like of x and y, for
+    a G extensional in each. -/
 theorem qlift3 {G : Sym V m → Sym V k → Sym V l → QF V}
     (h1 : ∀ x y, Kind.Ext S (Arg.el m) fun R => G R x y)
     (h2 : ∀ R y, Kind.Ext S (Arg.el k) fun x => G R x y) (h3 : ∀ R x, Kind.Ext S (Arg.el l) (G R x))

@@ -92,8 +92,8 @@ theorem qeqCoupleAt [Reducibility S] (α : Sym V (.cls k)) (φ θ : V k.ty) :
 theorem qmapCouple [Reducibility S] (y : Sym V k) :
     KMap S (fun x : Sym V k => symUnit x ∪ₖ symUnit y) ∧ KMap S fun x : Sym V k => symUnit y ∪ₖ symUnit x :=
   ⟨KMap.comp (qmapUnionL _) qkfunUnit.2, KMap.comp (qmapUnionR _) qkfunUnit.2⟩
-/-- What holds of ŷ(y = x) ∪ ẑ(z = y) for every x and y, given Q(x, y), holds of α if (∃x, y) . Q(x, y) . α = ι'x ∪ ι'y,
-    for an extensional proposition. -/
+/-- What holds of ŷ(y = x) ∪ ẑ(z = y), given Q(x, y), for all values of the apparent variables x and y holds of α if
+    (∃x, y) . Q(x, y) . α = ι'x ∪ ι'y, for an extensional proposition. -/
 theorem qcoupleElim [Reducibility S] {C : Sym V (.cls k) → QF V} (hC : Kind.Ext S (Arg.el (.cls k)) C)
     {Q : Sym V k → Sym V k → QF V} (h : ∀ φ θ, QThm S (imp (Q (Arg.app k φ) (Arg.app k θ))
       (C (symUnit (Arg.app k φ) ∪ₖ symUnit (Arg.app k θ))))) (α : Sym V (.cls k)) :
@@ -358,8 +358,8 @@ theorem q54_4 [Reducibility S] {β : Sym V (.cls k)} (hβ : QThm S (symGiven β)
   qiffTrans (qiotaUnion hx hy (qextSubR β)) (qiffTrans (qsubCouple hβ hx hy) (qiffSymm (qorIffCongr (qorIffCongr
     (qorIffCongr (QL.t4_2 _) ((qrelIota.is hx).at e)) ((qrelIota.is hy).at e)) (qiotaUnion hx hy e))))
 
-/-- What holds of ŷ(y = x) ∪ ẑ(z = y) for all different x and y holds of α if α ∈ 2, for an extensional proposition:
-    [✱13·12] [✱11·11·35] [✱54·101]. -/
+/-- What holds of ŷ(y = x) ∪ ẑ(z = y) for all values of the apparent variables x and y with x ≠ y holds of α if α ∈ 2, for
+    an extensional proposition: [✱13·12] [✱11·11·35] [✱54·101]. -/
 theorem qtwoElim [Reducibility S] {C : Sym V (.cls k) → QF V} (hC : Kind.Ext S (Arg.el (.cls k)) C)
     (h : ∀ φ θ, QThm S (imp (Arg.app k φ ≠ₖ Arg.app k θ) (C (symUnit (Arg.app k φ) ∪ₖ symUnit (Arg.app k θ)))))
     (α : Sym V (.cls k)) : QThm S (imp (α ∈ₖ 𝟐ₖ) (C α)) :=
