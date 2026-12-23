@@ -177,9 +177,10 @@ It assumes the axiom of reducibility, and puts no extra condition on the two cla
 follow, "when arithmetical addition has been defined" (p. 379). PM proves 1 + 1 = 2 in Volume II, ✱110·643. This library
 has not reached that proposition. Nor has it proved that 0 and 2 are cardinal numbers.
 
-✱55, on ordinal couples, is formalized too. Its two definitions are built in, and all 79 numbered propositions are proved. Of
-these, 46 have a premise that PM does not print: 44 on one to five letters, and two on the function φ. No proof takes a variable
-that the formula does not show.
+✱55, on ordinal couples, is formalized too. The ordinal couple x ↓ y is the relation that holds of x and y and of no other pair
+(✱55·13). Its two definitions are built in, and all 79 numbered propositions are proved, ✱55·281 and ✱55·35 with a misprint of
+the 1910 edition corrected. Of the 79, 46 have a premise that PM does not print: 44 on one to five letters, and two on the
+function φ. No proof takes a variable that the formula does not show.
 
 ## Not yet done
 

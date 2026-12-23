@@ -34,8 +34,10 @@ two members. PM says that 1 + 1 = 2 will follow from it "when arithmetical addit
 is ✱110·643, in Volume II, and is not proved here. Nor is it proved that 0 and 2 are cardinal numbers.
 
 The chapter on ordinal couples is formalized too (✱55). The couple x ↓ y is the relation that holds of x and y and of no
-other pair, and two couples are identical if and only if their first terms are identical and their second terms are
-(✱55·202). All 79 numbered propositions are proved. In 46 the Lean statement has a premise that PM does not print.
+other pair. Two couples are identical if and only if their first terms are identical and their second terms are
+(✱55·202), so a couple x ↓ y does what is asked of an ordered pair. PM calls ordinal couples "much more important, even in
+cardinal arithmetic, than cardinal couples" (p. 383). All 79 numbered propositions are proved, two of them (✱55·281 and
+✱55·35) with a misprint of the 1910 edition corrected. In 46 the Lean statement has a premise that PM does not print.
 
 PM gives two methods for propositions with "for every" and "there exists", one in ✱9 and one in ✱10. The later chapters
 are built here on ✱10's, and ✱9 is also proved by its own method. As formalized here, the two methods prove the same

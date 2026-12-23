@@ -541,9 +541,11 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
 - `PM/KindPairs.lean`: what ✱55 uses besides, for things of any kind: further forms of propositions of ✱23, ✱25, ✱31, ✱33, ✱35 and ✱37,
   that α ↑ β is identical for identical α and identical β, and ✱13·21, ✱13·22 and ✱14·123 for a pair of things of any two kinds.
 - `PM/Star55.lean`: ordinal couples. x ↓ y (✱55·01) and R'x ↓ y (✱55·02) are macros, for things of any two kinds. All 79 numbered
-  propositions are proved.
+  propositions are proved, ✱55·281 with the authors' own correction and ✱55·35 with Λ̇ for the printed Λ.
   - x ↓ y stands for ι'x ↑ ι'y and so has two descriptions. In a proposition it has the scope that ι'x ↑ ι'y would have in its
-    place, at each place where it is printed. `qcouple` puts the relation ŷ(y = x) ↑ ẑ(z = y) for it.
+    place, at each place where it is printed. `qcouple` puts the relation ŷ(y = x) ↑ ẑ(z = y) for it. Two check theorems show what
+    another scope does to the conditions: ✱55·13 would need one (`check_star55_13_scope`), and ✱55·521 would not
+    (`check_star55_521_scope`).
   - x↓ and ↓y are relations, by ✱38·01 and ✱38·02.
   - 46 of the 79 have a condition that PM does not print: 44 on one to five letters, and two on φ. Each letter, and each
     condition on φ, has a counter-model without it ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)).
