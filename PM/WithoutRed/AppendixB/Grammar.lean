@@ -32,8 +32,8 @@ import PM.Complete
   - `Compr`, comprehension by orders. The sign x̂(Bx) is of order n if its given variables are of order n at most and its apparent variables
     of lower order than n; the variable marked by ^ is neither. What holds of every function of order n holds of it. `Compr 1` allows
     apparent variables of the order n too.
-  - `LeibAt a`, ✱13·101 for the type a: if every function of order n that holds of s holds of t, whatever holds of s holds of t. Here s and
-    t are of order n at most. For n = 1 the hypothesis is `s = t` by ✱13·01.
+  - `LeibAt a`, ✱13·101 for the type a: if every function of order n that holds of s holds of t, whatever holds of s holds of t. For n = 1
+    the hypothesis is `s = t` by ✱13·01. Here s and t are of order n at most; for terms of higher order nothing is granted.
   Both systems have `Compr 0`. `sysInd` has ✱13·101 for individuals, and `sysAll` has it at every type. The axiom of reducibility is in
   neither. PM proves ✱13·101 from ✱12·1 (1910, p. 177). Without that axiom, "or some axiom equivalent in this connection", it says, identity
   could not be defined (p. 60), and strict identity would have to be a primitive idea, with ✱13·101 for a primitive proposition (p. 177).

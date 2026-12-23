@@ -18,6 +18,8 @@ import PM.WithoutRed.AppendixB.Deduction
   `red_of_uncounted`: if λx . G(χ, x) counted as a function of the first order for every G of the first order, whatever the order of the
   given χ, ✱12·1 would follow at once. So a system of this grammar without the axiom has to count the orders of the given variables that
   stand as arguments, and `Compr` does.
+
+  `red_of_member`: ✱12·1 would follow too if "β ∈ P", as a function of P, counted as of the first order for every given β.
 -/
 namespace PM
 namespace AppendixB
@@ -126,5 +128,24 @@ theorem red_of_uncounted (hC : ∀ {p}, Compr 0 p → BThm E A p) {a : STy} (o :
     (.ex (a := .fn1 a) 0 (Nat.succ_lt_succ (Nat.succ_pos _)) (.all o (Nat.lt_of_lt_of_le (Nat.lt_succ_self _) (Nat.le_succ _))
       ((Wr.app2 .v2 .v3 .v0).iff (.app1 .v1 .v0))))))) fun ψ =>
     exI ψ (.gen fun x => iffTrans (iffSymm (.conv2 hG () (.var n χ) (.var o x))) (allE hyp x))
+/-- "β ∈ P" as a function of P, for a given β. If a function F of the first order has its values for all P of the first order, then β has
+    the members of the first-order class `ẑ(F(α̂(z ∈ α)))`, and that is ✱12·1 for β. So if "β ∈ P" always counted as of the first order,
+    whatever the order of β, ✱13·101 would hold at it by ✱13·01, but ✱12·1 would be a theorem as well. -/
+theorem red_of_member (hC : ∀ {p}, Compr 0 p → BThm E A p) {a : STy} (o : Ord a) (ho : lev o ≤ 1) {n : Nat} (β : V (.fn1 a) n)
+    (h : BThm E A (ex (a := .fn1 (.fn1 (.fn1 a))) 0 fun F => .all (a := .fn1 (.fn1 a)) 0 fun P =>
+      iff (.app1 (.var 0 F) (.var 0 P)) (.app1 (.var 0 P) (.var n β)))) : BThm E A (Pred1 o (.var n β)) :=
+  have h1 : Wr (V := V) (0 + 1 + 0) fun v : TEnv V [.fn1 a, a] => .app1 v.1 v.2.1 := .app1 .v0 .v1
+  have h2 : Wr (V := V) (0 + 1 + 0) fun v : TEnv V [a, .fn1 (.fn1 (.fn1 a))] => .app1 v.2.1 (.abs1 fun u α => .app1 (.var u α) v.1) :=
+    .app1 .v1 (.abs1 (φ := fun v : TEnv V [.fn1 a, a, .fn1 (.fn1 (.fn1 a))] => .app1 v.1 v.2.1) (.app1 .v0 .v1))
+  exE h fun F => exS (fun h => wk (hC h)) (k := 0) (φ := fun v : TEnv V [a, .fn1 (.fn1 (.fn1 a))] =>
+      .app1 v.2.1 (.abs1 fun u α => .app1 (.var u α) v.1)) (⟨0, F⟩, ())
+    (ψ := fun w : TEnv V [.fn1 a, .fn1 a] => .all o fun x => iff (.app1 w.2.1 (.var o x)) (.app1 w.1 (.var o x))) (.var n β, ())
+    h2 ⟨Nat.le_refl 1, trivial⟩ (M := lev o + 1) (.all o (Nat.lt_succ_self _) ((Wr.app1 .v2 .v0).iff (.app1 .v1 .v0)))
+    (.gen fun x =>
+      -- `F(α̂(x ∈ α)) . ≡ . β ∈ α̂(x ∈ α)`
+      have e := putS (fun h => wk (hC h)) (k := 0) (φ := fun v : TEnv V [.fn1 a, a] => .app1 v.1 v.2.1) (⟨o, x⟩, ())
+        (ψ := fun w : TEnv V [.fn1 (.fn1 a), .fn1 (.fn1 (.fn1 a)), .fn1 a] => iff (.app1 w.2.1 w.1) (.app1 w.1 w.2.2.1))
+        (.var 0 F, .var n β, ()) h1 ⟨ho, trivial⟩ (M := 0) ((Wr.app1 .v1 .v0).iff (.app1 .v0 .v2)) hyp
+      iffTrans (iffSymm (.conv1 h1 (.var o x, ()) (.var n β))) (iffTrans (iffSymm e) (iffSymm (.conv1 h2 (.var 0 F, ()) (.var o x)))))
 end AppendixB
 end PM

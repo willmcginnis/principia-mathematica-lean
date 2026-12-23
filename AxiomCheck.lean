@@ -3923,6 +3923,7 @@ import PM
 #print axioms PM.AppendixB.idn_iff
 #print axioms PM.AppendixB.leib_of_landini
 #print axioms PM.AppendixB.red_of_uncounted
+#print axioms PM.AppendixB.red_of_member
 #print axioms PM.AppendixB.Wr.mono
 #print axioms PM.AppendixB.Wr.imp
 #print axioms PM.AppendixB.Wr.and
