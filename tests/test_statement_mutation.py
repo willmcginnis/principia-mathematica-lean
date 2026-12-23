@@ -4,7 +4,9 @@
 editing a copy of the source file (docs/STATEMENT_MUTATION.md). An edit that hit the wrong binder, or
 none, would make a needed hypothesis look needed for the wrong reason, or skip it silently. These tests
 pin the edit on each binder form the repository uses, without running Lean; the driver runs `lake build`
-before it analyses anything, and stops if the build fails; the quick tier is a step of tests/run_all.sh
+before it analyses anything, and stops if the build fails; a mutant that the proof accepts, and one on
+which the kernel is stopped before it has an answer, each fail the run unless they are listed, the second
+never counted as rejected; the quick tier is a step of tests/run_all.sh
 and a check an export must pass before upload, the full tier a step of scripts/release_check.sh; and every
 finding listed in scripts/mutation/expected.json has a class the file explains.
 """
@@ -134,19 +136,24 @@ class BuildFirst(unittest.TestCase):
         self.assertIn("lake build failed", str(e.code))
 
 
-class Crash(unittest.TestCase):
-    """`--full` recompiles a theorem without a hypothesis and expects Lean to refuse it. A Lean that is killed,
-    or stops without saying where an error is, has refused nothing, and must fail the run. The meta-program's
-    records and Lean's answer are replaced, so no Lean runs."""
+REFUSED = (1, {5}, "x.lean:5:6: error: type mismatch")   # what Lean answers when a hypothesis is needed
 
-    def run_full(self, answer):
-        slip = {"part": "mut", "decl": "PM.Thm.perm", "op": "substOcc q p", "i": 1, "taut": False, "survives": False,
-                "src": "(PM.F.imp (PM.F.or p q) (PM.F.or p p))"}
-        recs = [{"part": "hypSummary", "theorems": 1, "hypotheses": 1, "byKind": [], "plantedFlagged": [],
-                 "plantedExpected": 0, "generated": []}, slip, {**record("h1"), "part": "hypAll"}]
-        with tempfile.TemporaryDirectory() as d, \
-                mock.patch.object(mutate, "ROOT", pathlib.Path(d)), \
+
+def run_full(answer=REFUSED, part2=(), listed=()):
+    """`mutate.py --full` with the records of the meta-program and Lean's answer replaced, so that no Lean runs:
+    (exit code, output). `part2` is added to the records, `listed` to the `undecided` list of expected.json."""
+    slip = {"part": "mut", "decl": "PM.Thm.perm", "op": "substOcc q p", "i": 1, "taut": False, "survives": False,
+            "src": "(PM.F.imp (PM.F.or p q) (PM.F.or p p))"}
+    recs = [{"part": "hypSummary", "theorems": 1, "hypotheses": 1, "byKind": [], "plantedFlagged": [],
+             "plantedExpected": 0, "generated": []}, slip, {**record("h1"), "part": "hypAll"}, *part2]
+    expected = json.loads(mutate.EXPECTED.read_text(encoding="utf-8"))
+    expected["undecided"] = [{"id": x, "class": "not decided (bound)"} for x in listed]
+    with tempfile.TemporaryDirectory() as d:
+        path = pathlib.Path(d) / "expected.json"
+        path.write_text(json.dumps(expected), encoding="utf-8")
+        with mock.patch.object(mutate, "ROOT", pathlib.Path(d)), \
                 mock.patch.object(mutate, "WORK", pathlib.Path(d) / "work"), \
+                mock.patch.object(mutate, "EXPECTED", path), \
                 mock.patch.object(mutate, "build", lambda: None), \
                 mock.patch.object(mutate, "run_meta", lambda *a, **kw: recs), \
                 mock.patch.object(mutate, "audit_report", lambda recs: None), \
@@ -159,19 +166,109 @@ class Crash(unittest.TestCase):
                 mutate.main()
             except SystemExit as e:
                 return e.code, out.getvalue()
-        return 0, out.getvalue()
+    return 0, out.getvalue()
+
+
+class Crash(unittest.TestCase):
+    """`--full` recompiles a theorem without a hypothesis and expects Lean to refuse it. A Lean that is killed,
+    or stops without saying where an error is, has refused nothing, and must fail the run."""
 
     def test_an_error_in_the_theorem_passes(self):
-        code, out = self.run_full((1, {5}, "x.lean:5:6: error: type mismatch"))
+        code, out = run_full(REFUSED)
         self.assertEqual(code, 0, out)
         self.assertIn("statement mutation: no unexpected finding", out)
 
     def test_a_crash_fails(self):
         for rc, errs in ((-9, set()), (137, set()), (1, set()), (-9, {5}), (0, {5})):
             with self.subTest(rc=rc, errs=errs):
-                code, out = self.run_full((rc, errs, ""))
+                code, out = run_full((rc, errs, ""))
                 self.assertEqual(code, 1, out)
                 self.assertIn(f"no verdict: Lean ended with exit code {rc}", out)
+
+
+def statement(decl, control=True, why=None):
+    return {"part": "stmt", "decl": decl, "module": "PM.M", "isF": False, "control": control,
+            "controlUndecided": why, "fallbacks": 0}
+
+
+def mutant(decl, i, survives, why=None):
+    return {"part": "mut", "decl": decl, "op": "negate", "i": i, "survives": survives, "undecided": why,
+            "taut": False, "src": "", "mutant": "p.neg"}
+
+
+class NotDecided(unittest.TestCase):
+    """A mutant on which the kernel is stopped before it has an answer (docs/STATEMENT_MUTATION.md, "Not
+    decided"): neither rejected nor accepted, counted, listed by statement, and a failure of the run
+    unless expected.json lists it. No Lean runs, but for `test_from_the_kernel_to_the_exit_code`."""
+
+    WHY = "stopped after 7 steps of the kernel"
+
+    def test_all_rejected_passes(self):
+        code, out = run_full(part2=[statement("PM.x"), mutant("PM.x", 0, False), mutant("PM.x", 1, False)])
+        self.assertEqual(code, 0, out)
+        self.assertIn("): 0 of 3 mutants, in 0 of 1 statements", out)
+
+    def test_a_new_one_fails(self):
+        part2 = [statement("PM.x"), statement("PM.y"), mutant("PM.x", 0, False), mutant("PM.x", 1, None, self.WHY),
+                 mutant("PM.y", 0, None, self.WHY), mutant("PM.y", 1, None, self.WHY)]
+        code, out = run_full(part2=part2, listed=["PM.x:negate#1", "PM.y:negate#1"])
+        self.assertEqual(code, 1, out)
+        self.assertIn("): 3 of 5 mutants, in 2 of 2 statements", out)
+        self.assertIn(f"  PM.x: 1 of 2 mutants, 0 of them NEW ({self.WHY})", out)
+        self.assertIn(f"  PM.y: 2 of 2 mutants, 1 of them NEW ({self.WHY})", out)
+        self.assertIn(f"FAILED:\n  not decided: PM.y:negate#0 ({self.WHY})\n", out)
+        self.assertIn("2 statements, 4 mutants, 0 accepted by the original proof term", out)
+
+    def test_a_listed_one_passes_and_is_still_counted(self):
+        code, out = run_full(part2=[statement("PM.x"), mutant("PM.x", 0, None, self.WHY)], listed=["PM.x:negate#0"])
+        self.assertEqual(code, 0, out)
+        self.assertIn("): 1 of 2 mutants, in 1 of 1 statements", out)
+
+    def test_a_listed_one_that_is_decided_is_stale(self):
+        code, out = run_full(part2=[statement("PM.x"), mutant("PM.x", 0, False)], listed=["PM.x:negate#0"])
+        self.assertEqual(code, 1, out)
+        self.assertIn("stale entry of expected.json (undecided): PM.x:negate#0", out)
+
+    def test_an_accepted_one_fails(self):
+        """The control: being listed as not decided does not excuse a mutant that the proof accepts."""
+        code, out = run_full(part2=[statement("PM.x"), mutant("PM.x", 0, True)], listed=["PM.x:negate#0"])
+        self.assertEqual(code, 1, out)
+        self.assertIn("NEW survivor: PM.x:negate#0", out)
+        self.assertIn("term survivor PM.x:negate#0", out)
+
+    def test_an_undecided_control_fails(self):
+        code, out = run_full(part2=[statement("PM.x", None, self.WHY)])
+        self.assertEqual(code, 1, out)
+        self.assertIn(f"control: not decided whether the proof of PM.x checks against its own statement ({self.WHY})", out)
+
+    def test_from_the_kernel_to_the_exit_code(self):
+        """Runs Lean (about 20 s). With a bound of one step, all direct comparisons are stopped: those of ✱9·401,
+        whose normal forms are flagged, control and mutants. ✱38·1, whose normal forms contain
+        constructors that the audit clears, needs no direct comparison, and is decided all the same. The planted
+        statement `loose p q` does not depend on q, so its proof accepts one mutant. The driver fails on the
+        accepted mutant, the undecided ones and the undecided control, and on nothing else."""
+        names = ["PM.F9.f9_401", "PM.q38_1", "PMMutationPlanted.looseStatement"]
+        with contextlib.redirect_stdout(io.StringIO()):
+            recs = mutate.run_meta("part2", only=",".join(names), name="undecided-test", direct_steps=1)
+        stmts = {r["decl"]: r for r in recs if r["part"] == "stmt"}
+        muts = [r for r in recs if r["part"] == "mut"]
+        self.assertEqual(sorted(stmts), names)
+        verdicts = {d: [m["survives"] for m in muts if m["decl"] == d] for d in names}
+        self.assertEqual(verdicts["PM.F9.f9_401"], [None] * 25)
+        self.assertEqual(verdicts["PM.q38_1"], [False] * 4)
+        accepted = [m for m in muts if m["survives"]]
+        self.assertEqual([(m["decl"], m["op"], m["mutant"]) for m in accepted],
+                         [("PMMutationPlanted.looseStatement", "substOcc q p", "PMMutationPlanted.loose p p")])
+        self.assertEqual([stmts[d]["control"] for d in names], [None, True, True])
+        self.assertEqual({m["undecided"] for m in muts if m["survives"] is None},
+                         {"stopped after 1 steps of the kernel"})
+        code, out = run_full(part2=[*stmts.values(), *muts])
+        self.assertEqual(code, 1, out)
+        failed = out[out.index("FAILED:"):].splitlines()[1:]
+        self.assertEqual(sum("  not decided: PM.F9.f9_401:" in x for x in failed), 25)
+        self.assertIn("  term survivor PMMutationPlanted.looseStatement:substOcc q p#0", failed)
+        self.assertEqual(sum("control: not decided whether the proof of PM.F9.f9_401 " in x for x in failed), 1)
+        self.assertEqual(len(failed), 27)
 
 
 class Wiring(unittest.TestCase):
@@ -234,26 +331,28 @@ class Wiring(unittest.TestCase):
 
 class MethodsAgree(unittest.TestCase):
     """The comparison by normal forms gives the same verdicts as the direct one (docs/STATEMENT_MUTATION.md,
-    "How a mutant is compared"), on a fixed sample: one statement of each module with mutants, each among
+    "How a mutant is compared"), on a fixed sample: one statement of each module with mutants up to ✱25,
+    and three from ✱38 on, whose normal forms contain constructors that the audit clears, each among
     the quicker ones for the direct comparison. ✱1·4 carries the seeded slip; ✱9·401's normal forms are
     flagged by the audit, so its comparisons fall back to the direct one. Runs Lean (about 20 s); the full
     comparison is `mutate.py --compare-methods`."""
 
     SAMPLE = ["PM.Thm.perm", "PM.t2_06", "PM.pm2_75", "PM.t4_87", "PM.QL.t4_87", "PM.F9.f9_401",
               "PM.q10_413", "PM.q11_4", "PM.q13_182", "PM.q14_144", "PM.q20_23", "PM.q21_24", "PM.q22_49",
-              "PM.q23_73", "PM.q24_482", "PM.q25_402"]
+              "PM.q23_73", "PM.q24_482", "PM.q25_402", "PM.q38_1", "PM.q50_1", "PM.q55_1"]
 
     def test_a_disagreement_fails(self):
-        """The report the run fails on, without Lean: one mutant and one control that differ, one fallback."""
+        """The report the run fails on, without Lean: one mutant and one control that differ, one fallback, and
+        one on which the direct comparison was stopped, which is no agreement and no disagreement."""
         stmt = {"part": "stmt", "decl": "PM.x", "module": "PM.M", "defeqMs": 0, "normalMs": 0,
                 "controlDirect": True, "controlNormal": True}
         mut = {"part": "mut", "decl": "PM.x", "op": "negate", "i": 0, "survivesDirect": False}
         recs = [dict(stmt, controlNormal=False), dict(mut, survivesNormal=True), dict(mut, i=1, survivesNormal=None),
-                dict(mut, i=2, survivesNormal=False)]
+                dict(mut, i=2, survivesNormal=False), dict(mut, i=3, survivesNormal=False, survivesDirect=None)]
         with contextlib.redirect_stdout(io.StringIO()) as out:
             problems = mutate.compare_report(recs)
         self.assertEqual(len(problems), 2)
-        self.assertIn("2 disagreements, 1 fallbacks", out.getvalue())
+        self.assertIn("2 disagreements, 1 fallbacks, 1 on which the direct comparison was stopped", out.getvalue())
 
     recs = None
 
@@ -288,6 +387,20 @@ class MethodsAgree(unittest.TestCase):
                          [{"decl": f"PMNfTest.failed{k}", "normalFormReached": False, "auditClean": True,
                            "fellBack": True} for k in ("First", "Second", "Third")])
 
+    def test_planted_constructors_and_bound(self):
+        """A constructor of a structure is flagged where it may be applied to the projections of one term, and
+        where the kernel finds the planted function equal to the identity it is flagged; the bound of the
+        direct comparison leaves an equal and an unequal pair undecided, and without it they are accepted and
+        rejected; a proof bound beside a number is flagged as a proof. The meta-program fails otherwise; this pins
+        the record."""
+        st = next(r for r in self.sample_run() if r["part"] == "selfTest")
+        self.assertEqual([(r["decl"].split(".")[-1], r["flagged"], r["equalToArgument"]) for r in st["constructors"]],
+                         [("etaPair", True, True), ("etaPairUnderLambda", True, True), ("etaPairUnitField", True, True),
+                          ("partialPair", True, None), ("swappedPair", False, False), ("literalPair", False, False)])
+        self.assertIn("variable h", st["binders"])
+        self.assertEqual([(r["decl"], r["bounded"], r["verdict"]) for r in st["slow"]],
+                         [("PMNfTest.slowEqual", None, True), ("PMNfTest.slowUnequal", None, False)])
+
     def test_identical_verdicts(self):
         recs = self.sample_run()
         with contextlib.redirect_stdout(io.StringIO()):
@@ -298,6 +411,7 @@ class MethodsAgree(unittest.TestCase):
         self.assertEqual(sorted(stmts), sorted(self.SAMPLE))
         compared = [m for m in muts if m["survivesNormal"] is not None]
         self.assertGreater(len(compared), 300)
+        self.assertEqual([m for m in muts if m["survivesDirect"] is None], [])
         # every statement but ✱9·401 is decided by its normal forms, mutants and control alike
         for d, s in stmts.items():
             self.assertEqual(s["fallbacks"] == 0, d != "PM.F9.f9_401", d)
@@ -310,7 +424,7 @@ class Expected(unittest.TestCase):
     def test_classes_and_ids(self):
         e = json.loads((ROOT / "scripts" / "mutation" / "expected.json").read_text(encoding="utf-8"))
         ids = []
-        for cat in ("unusedHypotheses", "termSurvivors", "scriptSurvivors", "droppableHypotheses"):
+        for cat in mutate.CATEGORIES:
             for x in e[cat]:
                 self.assertIn(x["class"], e["classes"], x["id"])
                 ids.append(x["id"])

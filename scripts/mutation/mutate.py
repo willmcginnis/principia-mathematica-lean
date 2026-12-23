@@ -26,10 +26,14 @@ proposition from ✱9 on). --full adds two recompilations:
                    the theorem, and the copy is compiled.
 
 The kernel compares a proof's type with a mutant after bringing both to normal form by its own
-reductions (--method normal, the default); --method direct compares the terms as they are, which gives
-the same verdicts much more slowly on ✱22–✱25. --compare-methods runs Part 2 with both on every mutant
-(or on --modules, --only, all but --skip) and fails if they differ anywhere (docs/STATEMENT_MUTATION.md,
-"How a mutant is compared").
+reductions (--method normal, the default); --method direct compares the terms as they are, which is much
+slower from ✱22 on. --compare-methods runs Part 2 with both on every mutant (or on --modules, --only, all
+but --skip) and fails if they differ anywhere (docs/STATEMENT_MUTATION.md, "How a mutant is compared").
+
+A direct comparison, which also decides the statements whose normal forms cannot be relied on, stops
+after --direct-steps steps of the kernel, and the meta-program may use MEMORY_MB of memory. A mutant on
+which the kernel is stopped is "not decided": it is neither rejected nor accepted, it is counted and
+listed by statement, and it makes the run fail unless expected.json lists it.
 
 Findings already examined and accepted are listed, with their classification, in
 scripts/mutation/expected.json; anything else makes the run fail. Working files go to .lake/mutation/.
@@ -52,11 +56,13 @@ WORK = ROOT / ".lake" / "mutation"
 ERROR = re.compile(r"^(?P<file>[^\n]*?):(?P<line>\d+):(?P<col>\d+): error")
 REELAB_SAMPLE = 10   # every n-th non-tautological mutant is re-elaborated too
 HYP_SAMPLE = 25      # every n-th hypothesis of a term-mode proof is recompiled too
+MEMORY_MB = 8000     # the meta-program's memory (`lean -M`): a kernel comparison that meets it is not decided
+CATEGORIES = ("unusedHypotheses", "termSurvivors", "undecided", "scriptSurvivors", "droppableHypotheses")
 
 
-def lean(path, env=None):
+def lean(path, env=None, options=()):
     """Compile one file; return (exit code, lines with an error, output)."""
-    r = subprocess.run(["lake", "env", "lean", str(path)], cwd=ROOT, env=env, capture_output=True,
+    r = subprocess.run(["lake", "env", "lean", *options, str(path)], cwd=ROOT, env=env, capture_output=True,
                        text=True)
     out = r.stdout + r.stderr
     lines = {int(m.group("line")) for m in map(ERROR.match, out.splitlines()) if m}
@@ -85,16 +91,18 @@ def build():
         sys.exit("lake build failed: the proofs are not analysed")
 
 
-def run_meta(mode, method="normal", modules="", only="", skip="", name=None):
+def run_meta(mode, method="normal", modules="", only="", skip="", name=None, direct_steps=None):
     """Run the meta-program. `method` is how a proof's type is compared with a mutant: `normal` (the
     kernel's normal forms), `direct` (the terms as they are) or `both`; `modules`, `only` restrict
     Part 2 to some modules or declarations, `skip` leaves some declarations out (comma-separated
-    names)."""
+    names); `direct_steps` is the bound of a direct comparison, if not the meta-program's own."""
     WORK.mkdir(parents=True, exist_ok=True)
     out = WORK / f"{name or mode}.jsonl"
     env = dict(os.environ, PM_MUTATION_MODE=mode, PM_MUTATION_OUT=str(out), PM_MUTATION_METHOD=method,
                PM_MUTATION_MODULES=modules, PM_MUTATION_ONLY=only, PM_MUTATION_SKIP=skip)
-    rc, _, text = lean(LEAN_FILE, env)
+    if direct_steps is not None:
+        env["PM_MUTATION_DIRECT_STEPS"] = str(direct_steps)
+    rc, _, text = lean(LEAN_FILE, env, ("-M", str(MEMORY_MB)))
     if rc != 0:
         print(text)
         sys.exit(f"{LEAN_FILE} failed")
@@ -264,7 +272,8 @@ def run_hyps(hyps, jobs):
 
 def compare_report(recs):
     """The verdicts of the two comparisons on every mutant and control of a `both` run. Returns the
-    problems: any mutant or control on which they differ."""
+    problems: any mutant or control on which they differ. One on which the direct comparison was stopped
+    has no second verdict: it is counted as such, not as an agreement."""
     stmts = [r for r in recs if r["part"] == "stmt"]
     muts = [r for r in recs if r["part"] == "mut"]
     rows = defaultdict(Counter)
@@ -274,8 +283,12 @@ def compare_report(recs):
         c["statements"] += 1
         c["directMs"] += s["defeqMs"]
         c["normalMs"] += s["normalMs"]
+        if s["controlDirect"] is None:
+            c["stopped"] += 1
         if s["controlNormal"] is None:
             c["fallbacks"] += 1
+        elif s["controlDirect"] is None:
+            pass
         elif s["controlNormal"] != s["controlDirect"]:
             c["disagreements"] += 1
             problems.append(f"control of {s['decl']}: direct {s['controlDirect']}, normal forms {s['controlNormal']}")
@@ -283,19 +296,25 @@ def compare_report(recs):
     for m in muts:
         c = rows[mod[m["decl"]]]
         c["mutants"] += 1
+        if m["survivesDirect"] is None:
+            c["stopped"] += 1
         if m["survivesNormal"] is None:
             c["fallbacks"] += 1
+        elif m["survivesDirect"] is None:
+            pass
         elif m["survivesNormal"] != m["survivesDirect"]:
             c["disagreements"] += 1
             problems.append(f"{m['decl']}:{m['op']}#{m['i']}: direct {m['survivesDirect']}, "
                             f"normal forms {m['survivesNormal']}")
     total = sum(rows.values(), Counter())
     print(f"Both comparisons: {total['statements']} statements (and their controls), {total['mutants']} mutants; "
-          f"{total['disagreements']} disagreements, {total['fallbacks']} fallbacks")
-    print(f"  {'module':18} {'stmts':>5} {'mutants':>7} {'disagree':>8} {'fallback':>8} {'direct s':>9} {'normal s':>9}")
+          f"{total['disagreements']} disagreements, {total['fallbacks']} fallbacks, "
+          f"{total['stopped']} on which the direct comparison was stopped")
+    print(f"  {'module':18} {'stmts':>5} {'mutants':>7} {'disagree':>8} {'fallback':>8} {'stopped':>8} "
+          f"{'direct s':>9} {'normal s':>9}")
     for m, c in sorted(rows.items()) + [("total", total)]:
         print(f"  {m:18} {c['statements']:5} {c['mutants']:7} {c['disagreements']:8} {c['fallbacks']:8} "
-              f"{c['directMs'] / 1000:9.1f} {c['normalMs'] / 1000:9.1f}")
+              f"{c['stopped']:8} {c['directMs'] / 1000:9.1f} {c['normalMs'] / 1000:9.1f}")
     return problems
 
 
@@ -313,6 +332,11 @@ def audit_report(recs):
     fc = st["failedClassification"]
     print(f"Planted failed classification: {len(fc)} normal forms in one state, "
           f"{sum(r['fellBack'] for r in fc)} fell back to direct")
+    ct = st["constructors"]
+    print(f"Planted constructors of a structure: {sum(r['flagged'] for r in ct)} of {len(ct)} flagged, the others "
+          "not equal to their argument")
+    print(f"Planted slow comparisons: {len(st['slow'])} not decided when the kernel is stopped, then "
+          f"{', '.join('accepted' if r['verdict'] else 'rejected' for r in st['slow'])}")
     if t["method"] == "direct":
         print("Comparison by direct: the proof's type and each mutant as they are")
         return
@@ -322,7 +346,35 @@ def audit_report(recs):
           f"{t['nfBudget']} steps); audit of {t['auditNodes']} subterms of normal forms: "
           + ("nothing flagged" if not flags else
              f"proofs {t['auditProofs']}, structure constructors {t['auditStructCtors']}, "
-             f"unit-like {t['auditUnitLike']}"))
+             f"unit-like {t['auditUnitLike']}")
+          + f"; met and harmless: {t['auditCleared']}")
+
+
+def undecided_report(stmts, muts, expected, found):
+    """The mutants on which the kernel gave no answer (docs/STATEMENT_MUTATION.md, "Not decided"): how many,
+    listed by statement with the reason. They are never counted as rejected. Returns the problems: any
+    that expected.json does not list."""
+    known = {e["id"] for e in expected["undecided"]}
+    by_decl = defaultdict(list)
+    for m in muts:
+        if m["survives"] is None:
+            by_decl[m["decl"]].append(m)
+    n = sum(map(len, by_decl.values()))
+    total = Counter(m["decl"] for m in muts)
+    print(f"Not decided (the kernel stopped before an answer; neither accepted nor rejected): {n} of {len(muts)} "
+          f"mutants, in {len(by_decl)} of {len(stmts)} statements")
+    problems = []
+    for decl, ms in sorted(by_decl.items()):
+        new = 0
+        for m in ms:
+            key = f"{decl}:{m['op']}#{m['i']}"
+            found["undecided"].add(key)
+            if key not in known:
+                new += 1
+                problems.append(f"not decided: {key} ({m['undecided']})")
+        print(f"  {decl}: {len(ms)} of {total[decl]} mutants, {new} of them NEW "
+              f"({'; '.join(sorted({m['undecided'] for m in ms}))})")
+    return problems
 
 
 # ---------------------------------------------------------------- report
@@ -339,27 +391,31 @@ def main():
     ap.add_argument("--modules", default="", help="--compare-methods only: these modules (comma-separated)")
     ap.add_argument("--only", default="", help="--compare-methods only: these declarations (comma-separated)")
     ap.add_argument("--skip", default="", help="--compare-methods only: not these declarations (comma-separated)")
+    ap.add_argument("--direct-steps", type=int, default=None, metavar="N",
+                    help="stop a direct comparison after N steps of the kernel, 0 for no bound "
+                         "(default: directStepsDefault in StatementMutation.lean)")
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 4)
     args = ap.parse_args()
     t0 = time.time()
     build()
     t_build = time.time() - t0
     if args.compare_methods:
-        recs = run_meta("part2", "both", args.modules, args.only, args.skip, name="compare")
+        recs = run_meta("part2", "both", args.modules, args.only, args.skip, name="compare",
+                        direct_steps=args.direct_steps)
         problems = compare_report(recs)
         audit_report(recs)
         print(f"wall time: {time.time() - t0:.0f} s (lake build {t_build:.0f} s)")
         if problems:
             print("FAILED: the two comparisons differ:\n  " + "\n  ".join(problems))
             sys.exit(1)
-        print("compare methods: identical verdicts")
+        print("compare methods: identical verdicts wherever both gave one")
         return
     mode = "full" if args.full else "quick"
-    recs = run_meta(mode, args.method)
+    recs = run_meta(mode, args.method, direct_steps=args.direct_steps)
     t_meta = time.time() - t0 - t_build
     expected = json.loads(EXPECTED.read_text())
     problems = []
-    for cat in ("unusedHypotheses", "termSurvivors", "scriptSurvivors", "droppableHypotheses"):
+    for cat in CATEGORIES:
         for e in expected[cat]:
             if e.get("class") not in expected["classes"]:
                 problems.append(f"expected.json: {e['id']} has no known class")
@@ -385,12 +441,15 @@ def main():
     stmts = [r for r in recs if r["part"] == "stmt"]
     muts = [r for r in recs if r["part"] == "mut"]
     for r in stmts:
-        if not r["control"]:
+        if r["control"] is None:
+            problems.append(f"control: not decided whether the proof of {r['decl']} checks against its own "
+                            f"statement ({r['controlUndecided']})")
+        elif not r["control"]:
             problems.append(f"control: the proof of {r['decl']} does not check against its own statement")
     # seeded: the ebook's ✱1·4, p ∨ q . ⊃ . p ∨ p (docs/FIDELITY.md), is one of ✱1·4's mutants, not a
     # tautology, and rejected by the proof
     slip = [m for m in muts if m["decl"] == "PM.Thm.perm" and m["src"] == "(PM.F.imp (PM.F.or p q) (PM.F.or p p))"]
-    if not slip or slip[0]["taut"] is not False or slip[0]["survives"]:
+    if not slip or slip[0]["taut"] is not False or slip[0]["survives"] is not False:
         problems.append("seeded: the ebook's reading of ✱1·4 is not a rejected, non-tautological mutant")
     else:
         print(f"Seeded: the ebook's ✱1·4 (p ∨ q . ⊃ . p ∨ p) is mutant {slip[0]['op']}#{slip[0]['i']} of ✱1·4: "
@@ -417,6 +476,7 @@ def main():
             print(f"  {'accepted' if key in known else 'NEW'} survivor: {key} {m['mutant']}")
             if key not in known:
                 problems.append(f"term survivor {key}")
+    problems += undecided_report(stmts, muts, expected, found)
 
     if args.full:
         t1 = time.time()
@@ -470,7 +530,7 @@ def main():
         (WORK / "summary-full.json").write_text(json.dumps(
             {"reelab": re_res, "hyps": h_res}, indent=1, ensure_ascii=False))
     # entries no longer found: in --full every category is measured in full
-    for cat in ("unusedHypotheses", "termSurvivors", "scriptSurvivors", "droppableHypotheses") if args.full else ():
+    for cat in CATEGORIES if args.full else ():
         for e in expected[cat]:
             if e["id"] not in found[cat]:
                 problems.append(f"stale entry of expected.json ({cat}): {e['id']}")
