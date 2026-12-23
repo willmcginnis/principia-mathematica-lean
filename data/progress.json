@@ -1,7 +1,7 @@
 {
  "meta": {
   "what": "Progress of the formalization at one commit, measured by scripts/progress.py from the files committed there (docs/PROGRESS.md). Every number is computed; none is entered by hand.",
-  "commit": "1344e249da29400e378508c8eb28a4935efa8dc6",
+  "commit": "5ec5e7a7b61ca0e8d0b6caefdce4cedffccf71de",
   "commit_date": "2026-12-23",
   "measured_by": "scripts/progress.py 1.6.0",
   "totals_from": [
@@ -11,13 +11,13 @@
  },
  "check_unit": {
   "lifted": 188,
-  "assertions": 1193,
-  "proved": 1189,
+  "assertions": 1330,
+  "proved": 1326,
   "restated": 4,
   "Pp": 7,
   "rules_in_words": 5,
   "helpers": 10,
-  "total": 1403,
+  "total": 1540,
   "proved_2_5": 188
  },
  "vol1": {
@@ -25,15 +25,15 @@
   "Df": 187,
   "Pp": 19,
   "rules_in_words": 13,
-  "stated": 1381,
-  "proved": 1377,
-  "followed": 1327,
+  "stated": 1518,
+  "proved": 1514,
+  "followed": 1464,
   "followed_not_recorded_ranges": [
    "9",
    "10"
   ],
   "items": 3454,
-  "proved_pct": 42.6,
+  "proved_pct": 46.8,
   "chapters": [
    1,
    97
@@ -72,12 +72,12 @@
    "Df": 91,
    "Pp": 0,
    "rules_in_words": 0,
-   "stated": 1016,
-   "proved": 1016,
-   "followed": 1016,
+   "stated": 1153,
+   "proved": 1153,
+   "followed": 1153,
    "followed_not_recorded_ranges": [],
    "items": 1459,
-   "proved_pct": 74.3
+   "proved_pct": 84.3
   },
   "✱60–✱97": {
    "assertions": 1480,
@@ -146,7 +146,10 @@
   "data/star40_ledger.json",
   "data/star41_ledger.json",
   "data/star42_ledger.json",
-  "data/star43_ledger.json"
+  "data/star43_ledger.json",
+  "data/star50_ledger.json",
+  "data/star51_ledger.json",
+  "data/star52_ledger.json"
  ],
  "milestones": [
   {
@@ -233,7 +236,7 @@
    ],
    "volume": "I",
    "status": "in progress",
-   "proved": 1377,
+   "proved": 1514,
    "total": 3235
   },
   {
@@ -688,6 +691,51 @@
    "star10_method": false,
    "own_method": null,
    "subject": "the relations of a relative product to its factors"
+  },
+  {
+   "chapter": 50,
+   "pages": [
+    350,
+    355
+   ],
+   "assertions": 51,
+   "stated": 51,
+   "proved": 51,
+   "followed": 51,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "identity and diversity as relations"
+  },
+  {
+   "chapter": 51,
+   "pages": [
+    357,
+    362
+   ],
+   "assertions": 51,
+   "stated": 51,
+   "proved": 51,
+   "followed": 51,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "unit classes"
+  },
+  {
+   "chapter": 52,
+   "pages": [
+    364,
+    367
+   ],
+   "assertions": 35,
+   "stated": 35,
+   "proved": 35,
+   "followed": 35,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "the cardinal number 1"
   }
  ],
  "checks": [
@@ -695,8 +743,8 @@
    "id": "axiomcheck",
    "file": "AxiomCheck.lean",
    "what": "theorems and models whose axioms it prints",
-   "total": 4240,
-   "count": 4233,
+   "total": 4643,
+   "count": 4636,
    "count_means": "use no axiom",
    "with_axiom": [
     "PM.QModel.classical",
@@ -720,9 +768,9 @@
   {
    "id": "ledgercheck",
    "file": "Checks/LedgerCheck.lean",
-   "what": "rows of the ✱11–✱43 ledgers checked against their proofs",
-   "count": 1145,
-   "count_means": "rows, every row of the 23 files data/star11_ledger.json to data/star43_ledger.json",
+   "what": "rows of the ✱11–✱52 ledgers checked against their proofs",
+   "count": 1282,
+   "count_means": "rows, every row of the 26 files data/star11_ledger.json to data/star52_ledger.json",
    "rows_by_ledger": {
     "data/star11_ledger.json": 55,
     "data/star12_ledger.json": 2,
@@ -746,7 +794,10 @@
     "data/star40_ledger.json": 63,
     "data/star41_ledger.json": 43,
     "data/star42_ledger.json": 9,
-    "data/star43_ledger.json": 37
+    "data/star43_ledger.json": 37,
+    "data/star50_ledger.json": 51,
+    "data/star51_ledger.json": 51,
+    "data/star52_ledger.json": 35
    },
    "source": "the rows of data/star<N>_ledger.json for N from 11"
   },
