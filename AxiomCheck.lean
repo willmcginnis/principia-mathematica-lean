@@ -3978,6 +3978,17 @@ import PM
 #print axioms PM.AppendixB.sysAll_89_17
 #print axioms PM.AppendixB.infA_of_ext
 #print axioms PM.AppendixB.ind_of_formula
+#print axioms PM.AppendixB.wr_104
+#print axioms PM.AppendixB.sign_89_104
+#print axioms PM.AppendixB.p89_104_of
+#print axioms PM.AppendixB.p89_104_low
+#print axioms PM.AppendixB.sysAll_89_104
+#print axioms PM.AppendixB.idn_put
+#print axioms PM.AppendixB.wr_loop
+#print axioms PM.AppendixB.wr_mixed
+#print axioms PM.AppendixB.ident_rfl
+#print axioms PM.AppendixB.mem_of_89_104
+#print axioms PM.AppendixB.p13_101_of_89_104
 #print axioms PM.AppendixB.wr_here
 #print axioms PM.AppendixB.allT
 #print axioms PM.AppendixB.genT
@@ -4154,6 +4165,7 @@ import PM
 #print axioms PM.AppendixB.not_p13_101
 #print axioms PM.AppendixB.not_infA
 #print axioms PM.AppendixB.not_red
+#print axioms PM.AppendixB.not_89_104
 #print axioms PM.AppendixB.not_extLandini
 #print axioms PM.WithoutRed.Built.adm
 #print axioms PM.WithoutRed.Built2.adm

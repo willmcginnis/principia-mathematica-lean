@@ -22,7 +22,8 @@ import PM.WithoutRed.AppendixB.Structure
   not of higher order than the classes of R∗ (`ind_true`): "reached from x" has bounded support if R has. But "of low order", as a function
   of classes, is identical by ✱13·01 with the function that holds of every class, and does not hold of the even numbers. So
   - ✱13·101 for functions of classes, (A) and ✱12·1 do not follow in the first system from induction for all orders (`not_p13_101`,
-    `not_infA`, `not_red`). None of them is the exact price of induction.
+    `not_infA`, `not_red`). None of them is the exact price of induction;
+  - nor does ✱89·104 of Appendix B follow, as a proposition about every class of classes κ of the first order (`not_89_104`).
 -/
 namespace PM
 namespace AppendixB
@@ -423,6 +424,10 @@ theorem not_infA (h : m < n) : ¬ Provable withInd fun _ => infA m n :=
 /-- Nor, for m < n, that every class of the order n + 1 has the members of some class of the order m + 1; for m = 0 that is ✱12·1 for
     functions of individuals. -/
 theorem not_red (h : m < n) : ¬ Provable withInd fun _ => red m n := fun H => not_infA h fun V hV => infA_of_red trivial (H V hV)
+/-- Nor does ✱89·104 of Appendix B, as a proposition about every class of classes κ of the first order, if the classes of R∗ are of the
+    second order or of a higher one: it would give ✱13·101 for functions of classes (`p13_101_of_89_104`). -/
+theorem not_89_104 {k : Nat} (h : 0 < k) : ¬ Provable withInd fun _ => p89_104 k := fun H => not_p13_101 h fun V hV =>
+  p13_101_of_89_104 trivial (fun h => .ax (.sys (.sys (.compr h)))) (fun h => .ax (.sys (.sys (.leib rfl h)))) (H V hV)
 /-- Nor does Landini's principle. -/
 theorem not_extLandini : ¬ ∀ V : Vars, (∀ a o, Nonempty (V a o)) → ∀ {p : BF V}, ExtLandini p → BThm True withInd p := fun H =>
   not_red Nat.one_pos fun V hV => red_of_landini (H V hV) 1

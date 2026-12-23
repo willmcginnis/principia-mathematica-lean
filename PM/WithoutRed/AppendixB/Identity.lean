@@ -38,6 +38,13 @@ import PM.WithoutRed.AppendixB.Inductive
   formula, but the second may not, or it would have (A). `ExtAt 1`, which the second may have, gives with ✱13·101 the same for α of the
   second order. PM/WithoutRed/AppendixB/Support.lean shows that the third does not give the second, nor induction the third, without such
   additions.
+
+  ✱89·104 of Appendix B is `κ = α̂(x ∈ α . R̆“α ⊂ α) . ⊃ : x(R|R∗)z . ⊃ . z ∈ p‘R̆“‘κ` (p. 651).
+  - If κ is no more than a name for the sign on the right, it is a theorem of both systems (`sign_89_104`).
+  - As a proposition about every class of classes κ of the first order, with "=" by ✱13·01, it passes from the identity of two classes of
+    classes to their members. It follows from `p13_101 .ind 0 n`, for R∗ with classes of the order n + 1 (`p89_104_of`). Conversely
+    `p13_101 .ind 0 n` follows from it, if apparent variables of the function's own order are allowed (`p13_101_of_89_104`). So it is a
+    theorem of the second system (`sysAll_89_104`), and for n > 0 not of the first (`not_89_104`, in Support.lean).
 -/
 namespace PM
 namespace AppendixB
@@ -393,5 +400,151 @@ theorem infA_of_ext {d n : Nat} (hC : ∀ {p}, Compr 0 p → BThm E A p) (hX : �
 theorem ind_of_formula {k : Nat} (h : 0 < k) (i : Nat) : BThm False (fun p : BF V => sysAll p ∨ ExtAt 1 p) (p90_112 0 k i) :=
   ind_of_infA (m := 1) (fun h => .ax (.inl (.compr h))) h (infA_of_ext (fun h => .ax (.inl (.compr h))) (fun h => .ax (.inr h))
     (p13_101_of_leib (fun h => .ax (.inl (.leib trivial h))) i))
+
+/-! ## ✱89·104, and ✱13·101 for classes of classes -/
+/-- `x(R|R∗)z . ⊃ . z ∈ p‘R̆“‘κ`, for terms R, κ, x and z. The classes of R∗ and the members α of κ in p‘R̆“‘κ are of the order k + 1. -/
+abbrev in104 (k : Nat) (R : Tm V (.fn2 .ind .ind)) (κ : Tm V (.fn1 (.fn1 .ind))) (x z : Tm V .ind) : BF V :=
+  imp (exInd fun y => and (.app2 R x y) (anc k R y z))
+    (.all (a := .fn1 .ind) k fun α => imp (.app1 κ (.var k α)) (exInd fun u => and (.app1 (.var k α) u) (.app2 R u z)))
+/-- ✱89·104 (p. 651): `κ = α̂(x ∈ α . R̆“α ⊂ α) . ⊃ : x(R|R∗)z . ⊃ . z ∈ p‘R̆“‘κ`, for R and κ of the first order, with "=" by ✱13·01. -/
+abbrev at104 (k : Nat) (R : Tm V (.fn2 .ind .ind)) (κ : Tm V (.fn1 (.fn1 .ind))) (x z : Tm V .ind) : BF V :=
+  imp (idn 0 κ (kap R x)) (in104 k R κ x z)
+abbrev p89_104 (k : Nat) : BF V := .all (a := .fn2 .ind .ind) 0 fun R => .all (a := .fn1 (.fn1 .ind)) 0 fun κ => allI fun x => allI fun z =>
+  at104 k (.var 0 R) (.var 0 κ) x z
+theorem wr_104 {k M : Nat} (h : k + 1 < M) {Γ : List STy} (R : Plc Γ (.fn2 .ind .ind)) (κ : Plc Γ (.fn1 (.fn1 .ind))) (x z : Plc Γ .ind) :
+    Wr (V := V) M fun v => at104 k (R.get v) (κ.get v) (x.get v) (z.get v) :=
+  have h0 : 0 < M := Nat.lt_of_le_of_lt (Nat.zero_le _) h
+  have h1 : 1 < M := Nat.lt_of_le_of_lt (Nat.succ_le_succ (Nat.zero_le k)) h
+  (Wr.all (a := .fn1 (.fn1 (.fn1 .ind))) 0 h1 ((Wr.app1 .v0 (.plc (.s κ))).imp (.app1 .v0 (wr_kap h0 (.s R) (.s x))))).imp
+    ((Wr.ex (a := .ind) () h0 ((Wr.app2 (.plc (.s R)) (.plc (.s x)) .v0).and
+      ((Wr.ex (a := .ind) () h0 ((Wr.app2 (.plc (.s (.s R))) .v1 .v0).or (.app2 (.plc (.s (.s R))) .v0 .v1))).and
+        (.all (a := .fn1 .ind) k h (wr_here h0 .z (.s (.s R)) (.s .z) (.s (.s z))))))).imp
+    (.all (a := .fn1 .ind) k h ((Wr.app1 (.plc (.s κ)) .v0).imp (.ex (a := .ind) () h0 ((Wr.app1 .v1 .v0).and
+      (.app2 (.plc (.s (.s R))) .v0 (.plc (.s (.s z)))))))))
+/-- With the sign α̂(x ∈ α . R̆“α ⊂ α) itself in place of κ this is a theorem of both systems. ✱13·101 is not used. -/
+theorem sign_89_104 (hC : ∀ {p}, Compr 0 p → BThm E A p) (k : Nat) (R : V (.fn2 .ind .ind) 0) (x z : V .ind ()) :
+    BThm E A (in104 k (.var 0 R) (kap (.var 0 R) (.var () x)) (.var () x) (.var () z)) :=
+  impI (.gen fun α => impI (
+    -- α is hereditary and contains x
+    have hα := iffL (kap_iff (.var 0 R) (.var () x) (.var k α)) hyp
+    exE (wk hyp) fun _ =>
+      -- R̆“α is hereditary and contains y
+      have hφ : Wr (V := V) (k + 1 + 0) fun v : TEnv V [.ind, .fn1 .ind, .fn2 .ind .ind] =>
+          exInd fun u => and (.app1 v.2.1 u) (.app2 v.2.2.1 u v.1) :=
+        .ex (a := .ind) () (Nat.succ_pos k) ((Wr.app1 .v2 .v0).and (.app2 .v3 .v0 .v1))
+      .mp (andI (closedI fun w _ => exE (andL hyp) fun _ =>
+          have ⟨t, ht⟩ : ∃ t, w = .var () t := ind_var w
+          exI t (ht ▸ andI (closedE (ψ := fun z => .app1 (.var k α) z) (andL (wk (wk (wk hα)))) (andL hyp) (andR hyp)) (andR (wk hyp))))
+        (exI x (andI (andR (wk hα)) (andL hyp))))
+      (here_put (fun h => wk (wk (wk (hC h)))) (andR (andR hyp)) (φ := fun v : TEnv V [.ind, .fn1 .ind, .fn2 .ind .ind] =>
+        exInd fun u => and (.app1 v.2.1 u) (.app2 v.2.2.1 u v.1)) (⟨k, α⟩, ⟨0, R⟩, ()) hφ
+        ⟨Nat.le_refl _, Nat.succ_le_succ (Nat.zero_le k), trivial⟩)))
+/-- With κ there is one step more, from the identity of two classes of classes to their members, and that is ✱13·101 for functions of
+    classes. -/
+theorem p89_104_of (hC : ∀ {p}, Compr 0 p → BThm E A p) {k : Nat} (h : BThm E A (p13_101 .ind 0 k)) : BThm E A (p89_104 k) :=
+  .gen fun R => .gen fun κ => .gen fun x => .gen fun z =>
+    have e := putS hC (k := 0) (φ := inKap) (⟨0, R⟩, ⟨(), x⟩, ())
+      (ψ := fun w : TEnv V [.fn1 (.fn1 .ind), .fn1 (.fn1 .ind)] => .all (a := .fn1 .ind) k fun α =>
+        imp (idn (a := .fn1 (.fn1 .ind)) 0 w.2.1 w.1) (imp (.app1 w.2.1 (.var k α)) (.app1 w.1 (.var k α)))) (.var 0 κ, ())
+      (wr_inKap Nat.one_pos) ⟨Nat.le_refl 1, Nat.zero_le 1, trivial⟩ (M := k + 2)
+      (.all (a := .fn1 .ind) k (Nat.lt_succ_self _) ((Wr.all (a := .fn1 (.fn1 (.fn1 .ind))) 0 (Nat.succ_lt_succ (Nat.succ_pos k))
+        ((Wr.app1 .v0 .v3).imp (.app1 .v0 .v2))).imp ((Wr.app1 .v2 .v0).imp (.app1 .v1 .v0))))
+      (allE (φ := fun P => .all (a := .fn1 (.fn1 .ind)) 0 fun Q => .all (a := .fn1 .ind) k fun α =>
+        imp (idn (a := .fn1 (.fn1 .ind)) 0 (.var 0 P) (.var 0 Q)) (imp (.app1 (.var 0 P) (.var k α)) (.app1 (.var 0 Q) (.var k α)))) h κ)
+    impI (impI (.gen fun α => impI (.mp (.mp hyp (.mp (wk (wk hyp)) (wk (wk (wk (allE (φ := fun α =>
+        imp (idn (a := .fn1 (.fn1 .ind)) 0 (.var 0 κ) (kap (.var 0 R) (.var () x))) (imp (.app1 (.var 0 κ) (.var k α))
+          (.app1 (kap (.var 0 R) (.var () x)) (.var k α)))) e α))))))
+      (allE (φ := fun α => imp (.app1 (kap (.var 0 R) (.var () x)) (.var k α)) (exInd fun u =>
+        and (.app1 (.var k α) u) (.app2 (.var 0 R) u (.var () z)))) (.mp (wk hyp) (wk (wk (wk (sign_89_104 hC k R x z))))) α))))
+/-- So it is a theorem of both systems if the classes of R∗ are of the first order, -/
+theorem p89_104_low (hC : ∀ {p}, Compr 0 p → BThm E A p) : BThm E A (p89_104 0) := p89_104_of hC (p13_101_low hC .ind (Nat.le_refl 0))
+/-- and a theorem of the second for classes of any one order. -/
+theorem sysAll_89_104 (k : Nat) : Provable sysAll fun _ => p89_104 k := fun _ _ => p89_104_of (fun h => .ax (.compr h)) (sysAll_leib k)
+/-- What is identical by ✱13·01 agrees in every formula of the first order, also with first-order apparent variables if `Compr 1` holds. -/
+theorem idn_put {s : Nat} (hC : ∀ {p}, Compr s p → BThm E A p) {a : STy} {x y : Tm V a} (h : BThm E A (idn 0 x y)) {Γ : List STy}
+    {φ : TEnv V (a :: Γ) → BF V} (hφ : Wr (0 + 1 + s) φ) (v : Env V Γ) (hv : v.le (0 + 1)) : BThm E A (imp (φ (x, v.tm)) (φ (y, v.tm))) :=
+  impI (iffL (wk (.conv1 hφ v.tm y)) (.mp (iffR (wk (.conv1 hφ v.tm x)) hyp) (wk (putS hC (k := 0) v (φ := φ)
+    (ψ := fun w : TEnv V [.fn1 a, a, a] => imp (.app1 w.1 w.2.1) (.app1 w.1 w.2.2.1)) (x, y, ()) hφ hv
+    (M := 0) ((Wr.app1 .v0 .v1).imp (.app1 .v0 .v2)) h))))
+/-- The relation of a to itself alone, and α̂(a ∈ α . R̆“α ⊂ α : ∨ : α ∈ P . ∼(α ∈ Q)) for this relation R. -/
+abbrev loop (a : Tm V .ind) : Tm V (.fn2 .ind .ind) := .abs2 fun o x u y => and (ident (.var o x) a) (ident (.var u y) a)
+abbrev mixed (P Q : Tm V (.fn1 (.fn1 .ind))) (a : Tm V .ind) : Tm V (.fn1 (.fn1 .ind)) := .abs1 fun o α =>
+  .or (.app1 (kap (loop a) a) (.var o α)) (and (.app1 P (.var o α)) (.neg (.app1 Q (.var o α))))
+section
+variable {Γ : List STy}
+theorem wr_loop (a : Plc Γ .ind) : Wr (V := V) 2 fun v => loop (a.get v) :=
+  .abs2 (φ := fun v : TEnv V (.ind :: .ind :: Γ) => and (ident v.1 (a.get v.2.2)) (ident v.2.1 (a.get v.2.2)))
+    ((wr_ident (Nat.lt_succ_self 1) (x := .z) (y := .s (.s a))).and (wr_ident (Nat.lt_succ_self 1) (x := .s .z) (y := .s (.s a))))
+theorem wr_mixed (P Q : Plc Γ (.fn1 (.fn1 .ind))) (a : Plc Γ .ind) : Wr (V := V) 2 fun v : TEnv V (.fn1 .ind :: Γ) =>
+    .or (.app1 (kap (loop (a.get v.2)) (a.get v.2)) v.1) (and (.app1 (P.get v.2) v.1) (.neg (.app1 (Q.get v.2) v.1))) :=
+  have h : 0 < 2 := Nat.succ_pos 1
+  (Wr.app1 (.abs1 (φ := fun v : TEnv V (.fn1 .ind :: .fn1 .ind :: Γ) =>
+      and (Closed (loop (a.get v.2.2)) fun z => .app1 v.1 z) (.app1 v.1 (a.get v.2.2)))
+    ((Wr.all (a := .ind) () h (.all (a := .ind) () h (((Wr.app1 (.plc (.s (.s .z))) .v1).and
+      (.app2 (wr_loop (.s (.s (.s (.s a))))) .v1 .v0)).imp (.app1 (.plc (.s (.s .z))) .v0)))).and (.app1 .v0 (.plc (.s (.s a)))))) .v0).or
+        ((Wr.app1 (.plc (.s P)) .v0).and (Wr.app1 (.plc (.s Q)) .v0).neg)
+end
+theorem ident_rfl (x : Tm V .ind) : BThm E A (ident x x) := .gen fun _ => impI hyp
+/-- If P = Q, β ∈ P and ∼(β ∈ Q), then by ✱89·104 every individual a belongs to β. Let R be the relation of a to itself alone. Then
+    κ = α̂(a ∈ α . R̆“α ⊂ α : ∨ : α ∈ P . ∼(α ∈ Q)) is identical with α̂(a ∈ α . R̆“α ⊂ α), since P = Q. And β ∈ κ, so a ∈ R̆“β. -/
+theorem mem_of_89_104 (hE : E) (hC : ∀ {p}, Compr 1 p → BThm E A p) (hI : ∀ {p}, LeibAt .ind 0 p → BThm E A p) {k : Nat}
+    (h : BThm E A (p89_104 k)) {P Q : V (.fn1 (.fn1 .ind)) 0} {β : V (.fn1 .ind) k} (hPQ : BThm E A (idn 0 (.var 0 P) (.var 0 Q)))
+    (hP : BThm E A (.app1 (.var 0 P) (.var k β))) (hQ : BThm E A (.neg (.app1 (.var 0 Q) (.var k β)))) (a : V .ind ()) :
+    BThm E A (.app1 (.var k β) (.var () a)) :=
+  have hR : Wr (V := V) (0 + 1 + 1) fun v : TEnv V [.ind, .ind, .ind] => and (ident v.1 v.2.2.1) (ident v.2.1 v.2.2.1) :=
+    (wr_ident (Nat.lt_succ_self 1) (x := .z) (y := .s (.s .z))).and (wr_ident (Nat.lt_succ_self 1) (x := .s .z) (y := .s (.s .z)))
+  have hψ : Wr (V := V) (k + 2) fun w : TEnv V [.fn1 (.fn1 .ind), .fn2 .ind .ind] =>
+      allI fun x => allI fun z => at104 k w.2.1 w.1 x z :=
+    .all (a := .ind) () (Nat.succ_pos _) (.all (a := .ind) () (Nat.succ_pos _)
+      (wr_104 (Nat.lt_succ_self _) (.s (.s (.s .z))) (.s (.s .z)) (.s .z) .z))
+  have h1 := allT (φ := fun z => at104 k (loop (.var () a)) (mixed (.var 0 P) (.var 0 Q) (.var () a)) (.var () a) z)
+    (allT (φ := fun x => allI fun z => at104 k (loop (.var () a)) (mixed (.var 0 P) (.var 0 Q) (.var () a)) x z)
+      (putS hC (k := 0) (φ := fun v : TEnv V [.fn1 .ind, .fn1 (.fn1 .ind), .fn1 (.fn1 .ind), .ind] =>
+          .or (.app1 (kap (loop v.2.2.2.1) v.2.2.2.1) v.1) (and (.app1 v.2.1 v.1) (.neg (.app1 v.2.2.1 v.1))))
+        (⟨0, P⟩, ⟨0, Q⟩, ⟨(), a⟩, ()) (ψ := fun w : TEnv V [.fn1 (.fn1 .ind), .fn2 .ind .ind] => allI fun x => allI fun z =>
+          at104 k w.2.1 w.1 x z) (loop (.var () a), ()) (wr_mixed .z (.s .z) (.s (.s .z)))
+        ⟨Nat.le_refl 1, Nat.le_refl 1, Nat.zero_le 1, trivial⟩ hψ
+        (.mp h (hC (.two (a := .ind) (b := .ind) 0 (φ := fun v : TEnv V [.ind, .ind, .ind] => and (ident v.1 v.2.2.1)
+            (ident v.2.1 v.2.2.1)) (⟨(), a⟩, ()) (ψ := fun w : TEnv V [.fn2 .ind .ind] => .all (a := .fn1 (.fn1 .ind)) 0 fun κ =>
+              allI fun x => allI fun z => at104 k w.1 (.var 0 κ) x z) () hR ⟨Nat.zero_le 1, trivial⟩
+          (.all (a := .fn1 (.fn1 .ind)) 0 (Nat.succ_lt_succ (Nat.succ_pos k)) hψ)))))
+      (.var () a)) (.var () a)
+  have hK : BThm E A (idn 0 (mixed (.var 0 P) (.var 0 Q) (.var () a)) (kap (loop (.var () a)) (.var () a))) := .gen fun F => impI (.mp
+    (.mp hyp (wk (idn_put hC hPQ (φ := fun v : TEnv V [.fn1 (.fn1 .ind), .fn1 (.fn1 (.fn1 .ind)), .fn1 (.fn1 .ind), .ind] =>
+        .app1 v.2.1 (mixed v.1 v.2.2.1 v.2.2.2.1)) (.app1 .v1 (.abs1 (wr_mixed .z (.s (.s .z)) (.s (.s (.s .z))))))
+      (⟨0, F⟩, ⟨0, Q⟩, ⟨(), a⟩, ()) ⟨Nat.le_refl 1, Nat.le_refl 1, Nat.zero_le 1, trivial⟩)))
+    (extE hE (mixed (.var 0 Q) (.var 0 Q) (.var () a)) (kap (loop (.var () a)) (.var () a))
+      (ψ := fun v : TEnv V [.fn1 (.fn1 .ind), .fn1 (.fn1 (.fn1 .ind))] => .app1 v.2.1 v.1) (M := 0) (.app1 .v1 .v0) (.var 0 F, ())
+      fun n => .gen fun α => iffTrans (.conv1 (wr_mixed (Γ := [.fn1 (.fn1 .ind), .fn1 (.fn1 .ind), .ind]) .z (.s .z) (.s (.s .z)))
+        (.var 0 Q, .var 0 Q, .var () a, ()) (.var n α)) (iffI (orE hyp hyp (absurd' (andL hyp) (andR hyp))) (orL hyp))))
+  have ra : BThm E A (.app2 (loop (.var () a)) (.var () a) (.var () a)) :=
+    iffR (.conv2 hR (.var () a, ()) (.var () a) (.var () a)) (andI (ident_rfl _) (ident_rfl _))
+  have hb : BThm E A (.app1 (mixed (.var 0 P) (.var 0 Q) (.var () a)) (.var k β)) :=
+    iffR (.conv1 (wr_mixed (Γ := [.fn1 (.fn1 .ind), .fn1 (.fn1 .ind), .ind]) .z (.s .z) (.s (.s .z))) (.var 0 P, .var 0 Q, .var () a, ())
+      (.var k β)) (orR (andI hP hQ))
+  exE (.mp hb (allE (φ := fun α => imp (.app1 (mixed (.var 0 P) (.var 0 Q) (.var () a)) (.var k α)) (exInd fun u =>
+      and (.app1 (.var k α) u) (.app2 (loop (.var () a)) u (.var () a))))
+        (.mp (exI a (andI ra (anc_self (exI a (orL ra))))) (.mp hK h1)) β)) fun u =>
+    iffL (id_cls (fun h => wk (hI h)) (.var k β) (andL (iffL (.conv2 hR (.var () a, ()) (.var () u) (.var () a)) (andR hyp)))) (andL hyp)
+/-- So ✱89·104 gives ✱13·101 for functions of classes back, at the classes of the order it is stated for, if apparent variables of the
+    function's own order are allowed in comprehension: a class to which every individual belongs has the members of `x̂(x = x)`, and there
+    P and Q agree. -/
+theorem p13_101_of_89_104 (hE : E) (hC : ∀ {p}, Compr 1 p → BThm E A p) (hI : ∀ {p}, LeibAt .ind 0 p → BThm E A p) {k : Nat}
+    (h : BThm E A (p89_104 k)) : BThm E A (p13_101 .ind 0 k) :=
+  have hU : Wr (V := V) 2 fun v : TEnv V [.ind] => ident v.1 v.1 := wr_ident (Nat.lt_succ_self 1) (x := .z) (y := .z)
+  have hψ : Wr (V := V) 0 fun v : TEnv V [.fn1 .ind, .fn1 (.fn1 .ind)] => .app1 v.2.1 v.1 := .app1 .v1 .v0
+  .gen fun P => .gen fun Q => .gen fun β => impI (impI (negneg (negI (
+    have e (x : V .ind ()) := iffOf (mem_of_89_104 hE (fun h => wk (wk (wk (hC h)))) (fun h => wk (wk (wk (hI h)))) (wk (wk (wk h)))
+      (wk (wk hyp)) (wk hyp) (hyp (E := E) (A := Add (Add A (idn (a := .fn1 (.fn1 .ind)) 0 (.var 0 P) (.var 0 Q)))
+        (.app1 (.var 0 P) (.var k β))) (e := .neg (.app1 (.var 0 Q) (.var k β)))) x)
+      (iffR (.conv1 hU () (.var () x)) (ident_rfl (.var () x)))
+    have pU := BThm.mp (wk hyp) (.mp (.gen e) (ext_ind hE (.var k β) (.abs1 fun o x => ident (.var o x) (.var o x)) hψ (.var 0 P, ())))
+    have qU := BThm.mp pU (idn_put (fun h => wk (wk (wk (hC h)))) (wk (wk hyp)) (φ := fun v : TEnv V [.fn1 (.fn1 .ind)] =>
+        .app1 v.1 (.abs1 fun o x => ident (.var o x) (.var o x)))
+      (.app1 .v0 (.abs1 (φ := fun v : TEnv V [.ind, .fn1 (.fn1 .ind)] => ident v.1 v.1)
+        (wr_ident (Nat.lt_succ_self 1) (x := .z) (y := .z))))
+      () trivial)
+    absurd' (.mp qU (.mp (.gen fun x => iffSymm (e x)) (ext_ind hE (.abs1 fun o x => ident (.var o x) (.var o x)) (.var k β) hψ
+      (.var 0 Q, ())))) hyp))))
 end AppendixB
 end PM
