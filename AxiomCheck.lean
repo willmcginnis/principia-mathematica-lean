@@ -5799,6 +5799,7 @@ import PM
 #print axioms PM.qnullIn
 #print axioms PM.qneedIff
 #print axioms PM.qneedIffR
+#print axioms PM.not_qthm_star72_14_tagged
 #print axioms PM.not_qthm_star72_182_without_given_x
 #print axioms PM.not_qthm_star72_182_without_given_y
 #print axioms PM.not_qthm_star72_185_without_given

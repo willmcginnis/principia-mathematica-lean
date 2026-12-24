@@ -208,9 +208,9 @@ kinds. Their three definitions are built in, and all 370 of their numbered propo
 |---|---|---|---|---|
 | ✱70, relations with referents and relata in given classes | 1 | 43 | 21, on R | none |
 | ✱71, one-many, many-one and one-one relations | none | 139 | 48, on one letter: 36 on a relation, 6 on a class, 6 on ψ | none |
-| ✱72, more on such relations | none | 114 | 22: 20 on one or two letters, two on φ and ψ | none |
+| ✱72, more on such relations | none | 114 | 23: 20 on one or two letters, two on φ and ψ, one on the sign ♀ | none |
 | ✱73, similarity of classes | 2 | 74 | 41, on one or two letters | none |
-| ✱70–✱73 | 3 | 370 | 132 | none |
+| ✱70–✱73 | 3 | 370 | 133 | none |
 
 A relation R is one-many, R ∈ 1 → Cls, if and only if no two things have R to one thing: that is ✱71·17, for an R that a predicative
 function gives. PM omits the proofs of the propositions on many-one relations (p. 446); they are proved here.
@@ -221,9 +221,10 @@ similar to γ too, α is similar to γ (✱73·32). ✱73·88 is the Schröder-B
 PM takes from Zermelo (p. 487). ✱73·31, ✱73·32 and ✱73·88 have no premise that PM does not print. PM says that two similar classes
 "have the same cardinal number of terms" (p. 476); cardinal numbers are not reached here.
 
-Where the letters stand for terms, functions of a term, classes of terms and relations between terms, each of the 132 premises is a
-theorem, and the proposition holds as printed. In nine propositions of ✱72 and ✱73 a letter stands for a class of classes or of
-relations at every type ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)).
+Where the letters stand for terms, functions of a term, classes of terms and relations between terms, each of the 132 premises on
+letters is a theorem, and the proposition holds as printed. ✱72·14 is about any sign ♀, with the condition on ♀ of ✱38, of which PM
+prints a part. In nine propositions of ✱72 and ✱73 a letter stands for a class of classes or of relations at every type
+([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)).
 
 Two statements are corrected: ✱72·23, by us, which has z for the print's γ, and ✱73·511, by the authors, which has α for its β. In
 ✱70·3 and ✱72·132 only the dots after ⊢ are misprinted.
@@ -249,9 +250,9 @@ Different files count different things. These are the units, and how they relate
   them among 3,454 numbered items.
   - **Stated**: a theorem is named for its PM number (`t<c>_<d>` for ✱2–✱5, `q<c>_<d>` from ✱9 on).
   - **Proved**: stated, in a file with no `sorry`, `axiom` or `native_decide`, and not merely a primitive
-    rule restated. Counted here are 375 propositions whose Lean statement has a premise that PM does not print, or prints only in
+    rule restated. Counted here are 376 propositions whose Lean statement has a premise that PM does not print, or prints only in
     part: 49 of Part I ([the list](#what-is-formalized-of-part-i)), which are four of ✱22 and ✱23, 23 of ✱30–✱38, three of ✱40 and
-    19 of ✱41–✱43, and 326 of Part II. [FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) says for which functions and
+    19 of ✱41–✱43, and 327 of Part II. [FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) says for which functions and
     signs the premises are proved. Counted too are the 26 proved given a variable that PM's formula does not show: 19 of Part I and
     seven of Part II.
   - **Proof compared with PM**: proved, with a ledger row that records what PM gives for the proof (a *Dem.*, a hint or

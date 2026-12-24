@@ -782,8 +782,8 @@ The rows that are `pm-lines` are ✱73·1, ✱73·53 and ✱73·531. Larger depa
 - ✱73·14, ✱73·141: by ✱71·55 for each R.
 - ✱73·61, ✱73·611: from ✱72·184 and ✱73·26, and not from ✱73·27.
 
-Sixty-three propositions of ✱72 and ✱73 have a condition that PM does not print ([below](#conditions-that-pm-does-not-print)). No
-proof takes a variable that the formula does not show.
+Sixty-four propositions of ✱72 and ✱73 have a condition that PM does not print, or prints only in part
+([below](#conditions-that-pm-does-not-print)). No proof takes a variable that the formula does not show.
 
 **Where the print is unclear,** the docstring says so. For example, ✱14·144 and ✱14·145 cite ✱14·111 where
 the unmarked form is ✱14·112, and ✱14·272 cites ✱10·414 for a ✱10·271 step. [ARCHITECTURE.md](ARCHITECTURE.md)
@@ -821,7 +821,7 @@ Of the 28 propositions of ✱62, six have one. They come after those of ✱60 an
 
 Of the 182 propositions of ✱70 and ✱71, 69 have one. They come after those of ✱62.
 
-Of the 188 propositions of ✱72 and ✱73, 63 have one. They come last.
+Of the 188 propositions of ✱72 and ✱73, 64 have one: 63 on a letter, and ✱72·14 on the sign ♀. They come last.
 
 **✱22 and ✱23.** ✱22·94, ✱22·95, ✱23·94 and ✱23·95 have the premise that f, a function of a class or of a relation, is
 extensional (`ClsExt`, `RelExt`).
@@ -1144,16 +1144,18 @@ predicative function gives R, neither is true of any y, and so the second member
 `check_star70_terms` has ✱70·11 and ✱70·13 without the condition, for a relation between terms, and `check_star71_terms` has ✱71·17,
 ✱71·33 and ✱71·46, for a relation between terms, any function of a term, and classes of terms.
 
-**✱72 and ✱73.** 22 of the 114 propositions of ✱72 and 41 of the 74 of ✱73 have a condition, on 29 and 46 letters: that some
-predicative function gives a term, a class or a relation, or, in ✱72·242 and ✱72·243, that identical things have equivalent φ and
-equivalent ψ. For each letter there is a counter-model with its condition left out and the others kept, for every system on the
+**✱72 and ✱73.** 22 of the 114 propositions of ✱72 and 41 of the 74 of ✱73 have a condition on a letter, on 29 and 46 letters: that
+some predicative function gives a term, a class or a relation, or, in ✱72·242 and ✱72·243, that identical things have equivalent φ
+and equivalent ψ. For each letter there is a counter-model with its condition left out and the others kept, for every system on the
 variables of one model. Its name is `not_qthm_star72_502_without_given` and so on, with the letter at the end where there are two
-(`not_qthm_star72_44_without_given_α`), or `not_qthm_star72_242_without_ext_φ` for a condition on φ.
+(`not_qthm_star72_44_without_given_α`), or `not_qthm_star72_242_without_ext_φ` for a condition on φ. ✱72·14, x ♀, ♀ x ∈ 1 → Cls, has
+the condition on ♀ of ✱38, `Double`, of which PM prints one part. PM's part alone is not enough for every Lean function
+(`not_qthm_star72_14_tagged`); the whole is proved for the signs named above for ✱38.
 
-Where the letters stand for terms, functions of a term, classes of terms and relations between terms, each of the conditions is a
-theorem, and the proposition holds as printed. In nine a letter stands for a class of classes or of relations at every type:
-✱72·504, ✱73·4, ✱73·42, ✱73·52, ✱73·521, ✱73·53, ✱73·531, ✱73·62 and ✱73·621. There the condition is proved for the classes that
-`ClsExpr` or `RelExpr` builds, if their members are classes of terms or relations between terms.
+Where the letters stand for terms, functions of a term, classes of terms and relations between terms, each of the conditions on a
+letter is a theorem, and the proposition holds as printed. In nine a letter stands for a class of classes or of relations at every
+type: ✱72·504, ✱73·4, ✱73·42, ✱73·52, ✱73·521, ✱73·53, ✱73·531, ✱73·62 and ✱73·621. There the condition is proved for the classes
+that `ClsExpr` or `RelExpr` builds, if their members are classes of terms or relations between terms.
 
 In the table, "asserts it" is short for "implies that a predicative function gives the letter".
 
@@ -1657,8 +1659,8 @@ In ✱70 and ✱71 every formula is the printed one, but for the dots after ⊢ 
 </details>
 
 In ✱72 and ✱73 two statements have another letter than the print. ✱72·23 has z for the print's γ in R'S'γ, by a correction of our
-own, and ✱73·511 has α for its first β, by the authors' published correction. In ✱72·132 the dots after ⊢ are corrected. Sixty-three
-have a premise that PM does not print ([above](#conditions-that-pm-does-not-print)).
+own, and ✱73·511 has α for its first β, by the authors' published correction. In ✱72·132 the dots after ⊢ are corrected. Sixty-four
+have a premise that PM does not print, or prints only in part ([above](#conditions-that-pm-does-not-print)).
 
 <details><summary>Print and transcription differences in ✱72 and ✱73</summary>
 

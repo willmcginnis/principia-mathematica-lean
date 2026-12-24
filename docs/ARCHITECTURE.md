@@ -610,7 +610,8 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
     (`qproductImg` to `qimgReturnSub`). A and U are R and R̆ for the one, and R̆ and R for the other.
   - ✱72·23 has z for the print's γ. ✱72·57 is proved in another way than PM's, whose line (4) does not always hold
     (`check_star72_57_line_4`).
-  - 22 of the 114 have a condition on one or two letters, and each letter has a counter-model without it.
+  - 22 of the 114 have a condition on one or two letters, and each letter has a counter-model without it. ✱72·14 has the condition
+    on ♀ of ✱38.
 - `PM/Star73.lean`: similarity. α s̄m̄ β (✱73·01), the class of the one-one relations with domain α and converse domain β, is the
   macro `α 𝐬𝐦̄ₖ β`, and sm (✱73·02), a relation between classes of things of any two kinds, is `𝐬𝐦ₖ`. All 74 numbered propositions
   are proved.

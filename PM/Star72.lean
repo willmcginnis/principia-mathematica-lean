@@ -25,17 +25,19 @@ import PM.KindImages
   ✱72·57. Line (4) of PM's Dem. does not hold for every Q, λ and μ (`check_star72_57_line_4`); it has D'Q where ✱72·5
   gives D'(Q ↾ λ). The proposition holds, and is proved here in another way.
 
-  Conditions that PM does not print. 22 of the 114 have a premise, on 29 letters in all.
-  - 20 of them, on 25 letters, ask that some φ! give the letter (`symGiven`), as PM proves of every class and relation
-    (✱20·151, ✱21·151): x and y in ✱72·182, x in ✱72·185; a class in ✱72·44, ·441, ·52 and ·53 (α and β), ·502, ·503
-    and ·51 (α), ·511 (β) and ·504 (λ); a relation in ✱72·49 (P), ·491 and ·57 (Q), ·91, ·911, ·92 and ·921 (S), ·93
-    and ·931 (R). In each the proposition implies, for some values of the other letters, that some φ! gives the
-    letter: always, or because its hypothesis, or one member of its equivalence, holds if none does.
+  Conditions that PM does not print. 23 of the 114 have one: 22 a premise on a letter, on 29 letters in all, and
+  ✱72·14 the condition on ♀ of ✱38 (`Double`), of which PM prints a part (p. 311).
+  - 20 of the 22, on 25 letters, ask that some φ! give the letter (`symGiven`), as PM proves of every class and
+    relation (✱20·151, ✱21·151): x and y in ✱72·182, x in ✱72·185; a class in ✱72·44, ·441, ·52 and ·53 (α and β),
+    ·502, ·503 and ·51 (α), ·511 (β) and ·504 (λ); a relation in ✱72·49 (P), ·491 and ·57 (Q), ·91, ·911, ·92 and ·921
+    (S), ·93 and ·931 (R). In each the proposition implies, for some values of the other letters, that some φ! gives
+    the letter: always, or because its hypothesis, or one member of its equivalence, holds if none does.
   - ✱72·242 and ✱72·243 ask that identical things have equivalent φ, and equivalent ψ, which for terms is ✱13·12.
-  Without a premise none of the 22 is a theorem for every Lean function in the place of the letter (the counter-models
-  at the end, one for each letter). For relations between terms, classes of terms and functions of terms each of the
-  premises is a theorem; three such cases are `check_star72_terms`. The λ of ✱72·504 is a class of classes at every
-  type. The other 92 ask nothing of their letters.
+  Without a premise none of the 22 is a theorem for every Lean function in the place of the letter, nor is ✱72·14 for
+  every ♀ of which the printed part holds (the counter-models at the end, one for each letter and one for ♀). For
+  relations between terms, classes of terms and functions of terms each of the premises is a theorem; three such cases
+  are `check_star72_terms`. The λ of ✱72·504 is a class of classes at every type. The other 91 ask nothing of their
+  letters.
 
   Scope, as in PM/Star51.lean: each printed R'y, D'R, ᗡ'R, C'R, Cl'D'R, D'R_∈, x ↓ y and Cnv'R has the smallest
   printed proposition around it as its scope, and the description written first has the larger scope. In R'S'z the
@@ -105,8 +107,10 @@ theorem q72_13 [Reducibility S] : QThm S ((𝐃ₖ : Sym V (.rel (.cls k) (.rel 
 theorem q72_131 [Reducibility S] : QThm S ((ᗡₖ : Sym V (.rel (.cls l) (.rel k l))) ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) := qrelCdom.one
 /-- ✱72·132 `⊢ . C ∈ 1 → Cls` [✱33·122 . ✱71·166] The hint (`KRel.one`). The print has "⊢ :" for "⊢ .". -/
 theorem q72_132 [Reducibility S] : QThm S ((𝐂ₖ : Sym V (.rel (.cls k) (.rel k k))) ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) := qrelField.one
-/-- ✱72·14 `⊢ . x ♀, ♀ x ∈ 1 → Cls` [✱38·12 . ✱71·166] The hint (`KRel.one`), for any sign ♀ with the condition on ♀
-    of ✱38 (`Double`). Lean has two letters, x for x ♀ and y for ♀ x, which need not be of one type. -/
+/-- ✱72·14 `⊢ . x ♀, ♀ x ∈ 1 → Cls` [✱38·12 . ✱71·166] The hint (`KRel.one`), for a sign ♀ with the condition on ♀ of
+    ✱38 (`Double`), of which PM prints a part, E!(x ♀ y) (p. 311). PM's part alone is not enough for every Lean
+    function (`not_qthm_star72_14_tagged`). Lean has two letters, x for x ♀ and y for ♀ x, which need not be of one
+    type. -/
 theorem q72_14 [Reducibility S] {op : Sym V k → Sym V l → Sym V m} (h : Double S op) (x : Sym V k) (y : Sym V l) :
     QThm S (QF.and (opLeft op x ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (opRight op y ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)) := qandI (h.left x).one (h.right y).one
 /-- ✱72·15 `⊢ . P_∈ ∈ 1 → Cls` [✱37·111 . ✱71·166] The hint (`KRel.one`). -/
@@ -1684,6 +1688,34 @@ theorem qneedIffR {H A B g : QF V} (h : QThm S (imp H (iff A B))) (b : QThm S A)
 section CounterModels
 /-- the kind of the classes of individuals -/
 local notation "cl" => Arg.cls (Arg.ind Ty.ind)
+/-- ✱72·14 is not a theorem for α ♀ β = ẑ(tagExpr α) (`taggedOp`, PM/Star38.lean), of which PM's printed condition
+    E!(x ♀ y) holds (`check_star38_tagged_E`), in any system: ♀ N ∈ 1 → Cls asserts that some φ! gives ♀ N, so that x
+    ♀ N would be the same for identical x. -/
+theorem not_qthm_star72_14_tagged (S : Sys tagModel.den) :
+    ¬ ∀ x y : Sym tagModel.den (.cls (.ind .ind)), QThm S (QF.and
+      (opLeft (k := .cls (.ind .ind)) (l := .cls (.ind .ind)) (m := .cls (.ind .ind)) taggedOp x ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)
+      (opRight (k := .cls (.ind .ind)) (l := .cls (.ind .ind)) (m := .cls (.ind .ind)) taggedOp y ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)) :=
+          fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  let S' : Sys tagModel.den := ⟨S.compr, true, S.style⟩
+  let k : Arg := .cls (.ind .ind)
+  let N : Sym tagModel.den k := Arg.app k (tagModel.lam1 fun _ => true)
+  let T : Sym tagModel.den (.rel k k) := opRight (k := k) (l := k) (m := k) taggedOp N
+  -- some φ! gives ♀N, x̂ŷ(x = taggedOp y)
+  have g : QThm S' (symGiven T) := QThm.mp (QThm.mp (qthm_withRed (h N N)) (QL.t3_27 _ _)) (qmemGiven T _)
+  have t := fun φ θ => QThm.mp g ((Arg.isRel k k).holdsRed (Arg.isKind k) (Arg.isKind k) T φ θ)
+  -- so that identical x and y have identical taggedOp
+  have c : ∀ φ θ, QThm S' (imp (symEq (k := k) (Arg.app k θ) (Arg.app k φ))
+      (symEq (k := k) (taggedOp (Arg.app k θ) N) (taggedOp (Arg.app k φ) N))) :=
+    fun φ θ => qsyl (q10_11_21 fun η => qimpIffTransL (qiffSymm (t η θ))
+        (qimpIffTransR (qextHoldsR T (Arg.app k η) _ _) (t η φ)))
+      (qiffMp ((Arg.isKind k).s183 (Arg.given_cls (taggedOp (Arg.app k θ) N)) (taggedOp (Arg.app k φ) N)))
+  let u : tagModel.den .ind := ()
+  have d : ∀ φ θ, QThm S' (imp (symEq (k := k) (taggedOp (pf θ) N) (taggedOp (pf φ) N))
+      (iff (tagExpr (pf θ)) (tagExpr (pf φ)))) := fun φ θ =>
+    qimpIffTransL (qiffSymm (q20_3 (fun _ => tagExpr (pf θ)) u)) (qimpIffTransR
+      ((Kind.isCls_cls.memEq u) (taggedOp (pf θ) N) (taggedOp (pf φ) N)) (q20_3 (fun _ => tagExpr (pf φ)) u))
+  not_qthm_tagExpr_ext (S := S') fun φ θ => qsyl (c φ θ) (d φ θ)
 /-- ✱72·182 is not a theorem for every Lean function x of the type of a class of classes, in any system: a proposition
     about x ↓ y asserts that predicative functions give x and y. -/
 theorem not_qthm_star72_182_without_given_x (S : Sys tagModel.den) :

@@ -68,10 +68,11 @@ Of Section C, "One-many, many-one, and one-one relations", four chapters are for
   reached here. The last proposition, ✱73·88, is the Schröder-Bernstein theorem: if each of two classes is similar to a part of the
   other, the two are similar.
 
-All 370 of their numbered propositions are proved, 132 with a premise that PM does not print, ✱71·17 among them; the
-Schröder-Bernstein theorem has none. Where the letters stand for terms, functions of a term, classes of terms and relations between
-terms, each premise is a theorem, and the proposition holds as printed. Two statements are corrected: ✱72·23, by us, which has z for
-the print's γ, and ✱73·511, by the authors, which has α for its β. In ✱70·3 and ✱72·132 only the dots after ⊢ are misprinted.
+All 370 of their numbered propositions are proved, 133 with a premise that PM does not print, or prints only in part, ✱71·17 among
+them; the Schröder-Bernstein theorem has none. Where the letters stand for terms, functions of a term, classes of terms and
+relations between terms, each premise on a letter is a theorem, and the proposition holds as printed. Two statements are corrected:
+✱72·23, by us, which has z for the print's γ, and ✱73·511, by the authors, which has α for its β. In ✱70·3 and ✱72·132 only the dots
+after ⊢ are misprinted.
 
 PM gives two methods for propositions with "for every" and "there exists", one in ✱9 and one in ✱10. The later chapters
 are built here on ✱10's, and ✱9 is also proved by its own method. As formalized here, the two methods prove the same
