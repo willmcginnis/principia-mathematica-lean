@@ -162,7 +162,8 @@ Three pages are about the axioms of reducibility themselves:
   ✱30–✱38 three readings of "predicative" are compared: a matrix; for individuals any first-order function; and, as in the
   Introduction, a function whose apparent variables its arguments presuppose. In our systems for them, with individuals for
   PM's terms and a predicative function for each class or relation, 336, 251 and 14 of the 471 propositions are not
-  theorems. If classes and relations may also be arguments of functions, the first two numbers are 297 and 230.
+  theorems. If statements about classes and relations that are defined without apparent variables are granted besides, the
+  first two numbers are 297 and 230.
 
 Two pages are about types:
 
