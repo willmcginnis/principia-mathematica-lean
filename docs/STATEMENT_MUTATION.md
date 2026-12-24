@@ -540,7 +540,8 @@ proofs, 229 sampled from term proofs), and none is accepted; 227 hypotheses cann
 scripts, all 193 controls compile, and none of 1155 tautological mutants and 439 others does. 58 numbered theorems with a
 suffix or in a namespace of their own are not taken. The run took 2583 s with 2 jobs, 912 s of it in the meta-program, on a
 machine doing other work. After `86fe081` release 12.0.0 changes the Lean code in three ways: comments, two steps in the
-proof of `even_` (PM/WithoutRed/Tagged.lean), and a message that Checks/LedgerCheck.lean prints.
+proof of `even_` (PM/WithoutRed/Tagged.lean), and a message that Checks/LedgerCheck.lean prints. Release 13.0.0 adds ✱70
+and ✱71 (below) and files on ✱63 to ✱65. The quick run finds none of its 8555 hypotheses unused, in 7362 theorems.
 
 The files on classes of p. 60, the map of ✱30 to ✱38, and PM/Types/, on typical ambiguity and significance, have no
 statement that Part 2 takes. Part 1 takes their theorems. For release 11.0.0 the search for a hypothesis in a proof
