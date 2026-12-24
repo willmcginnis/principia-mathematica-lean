@@ -87,7 +87,7 @@
   "cited_used": [],
   "extra_used": [],
   "cited_unused": [],
-  "note": "Pp; built into the syntax",
+  "note": "Pp; built into the syntax; not stated",
   "fidelity": "pm-lines",
   "pm_text": "none",
   "tacit": [
@@ -95,7 +95,7 @@
    "*1.11",
    "*9.13 before *9.21 or *9.22"
   ],
-  "reason": "Every phi : V tau -> PF V is a function and phi a, a : V tau, is a proposition.",
+  "reason": "phi : V tau -> PF V has a value phi a, a proposition, for every a : V tau and for nothing else.",
   "glue": [],
   "glue_kind": []
  },
@@ -107,7 +107,7 @@
   "cited_used": [],
   "extra_used": [],
   "cited_unused": [],
-  "note": "Pp; built into the syntax",
+  "note": "Pp; the first half is built into the syntax, the converse is not; not stated",
   "fidelity": "pm-lines",
   "pm_text": "none",
   "tacit": [
@@ -115,7 +115,7 @@
    "*1.11",
    "*9.13 before *9.21 or *9.22"
   ],
-  "reason": "",
+  "reason": "If for some a there is a proposition phi a, there is a function: phi a is written by giving phi an argument. The converse, that every function has an argument, is not built in: V tau may be empty.",
   "glue": [],
   "glue_kind": []
  },
@@ -127,7 +127,7 @@
   "cited_used": [],
   "extra_used": [],
   "cited_unused": [],
-  "note": "being of the same type: Lean's typing of V tau; not stated",
+  "note": "being of the same type: the types tau of the variables take the place of PM's definition; not stated",
   "fidelity": "pm-lines",
   "pm_text": "none",
   "tacit": [
@@ -135,7 +135,7 @@
    "*1.11",
    "*9.13 before *9.21 or *9.22"
   ],
-  "reason": "",
+  "reason": "That the two agree is not proved.",
   "glue": [],
   "glue_kind": []
  },
@@ -147,7 +147,7 @@
   "cited_used": [],
   "extra_used": [],
   "cited_unused": [],
-  "note": "being of the same type: Lean's typing of V tau; not stated",
+  "note": "all propositions are of one Lean type, PF V; not stated",
   "fidelity": "pm-lines",
   "pm_text": "none",
   "tacit": [
@@ -167,7 +167,7 @@
   "cited_used": [],
   "extra_used": [],
   "cited_unused": [],
-  "note": "being of the same type: Lean's typing of V tau; not stated",
+  "note": "the functions can be written directly in Lean; not stated",
   "fidelity": "pm-lines",
   "pm_text": "dem",
   "tacit": [
@@ -187,7 +187,7 @@
   "cited_used": [],
   "extra_used": [],
   "cited_unused": [],
-  "note": "being of the same type: Lean's typing of V tau; not stated",
+  "note": "the functions can be written directly in Lean; not stated",
   "fidelity": "pm-lines",
   "pm_text": "dem",
   "tacit": [
@@ -207,7 +207,7 @@
   "cited_used": [],
   "extra_used": [],
   "cited_unused": [],
-  "note": "being of the same type: Lean's typing of V tau; not stated",
+  "note": "the functions can be written directly in Lean; not stated",
   "fidelity": "pm-lines",
   "pm_text": "none",
   "tacit": [

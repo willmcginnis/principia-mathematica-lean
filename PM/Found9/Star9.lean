@@ -475,8 +475,8 @@ theorem f9_521 (φ : V τ → EF V) (q r : EF V) :
   ✱10·12 for an elementary p. For every p: under every reading, given a variable of every type
   (`distrib_all`, PM/Found9/RepAll.lean, by `Rep.distrib`); under B also from the primitive propositions
   without that assumption (`distrib_convention`, PM/Found9/Base.lean), and with the prenex Switch likewise
-  (`distrib_switch`, PM/Found9/Switch.lean). ✱10·121 and ✱10·122 are ✱9·14 and ✱9·15, built into the
-  syntax. -/
+  (`distrib_switch`, PM/Found9/Switch.lean). ✱10·121 is ✱9·14, built into the syntax, and of
+  ✱10·122, which is ✱9·15, one half is (PM/Found9/Syntax.lean). -/
 
 /-- ✱10·1 `⊢ : (x) . φx . ⊃ . φy` [✱9·2], for every function φ. In A and C its proof uses neither
     rule (`ai_printed`); in L, for a φ with an existential quantifier, it uses Switch (`inst_plus`,

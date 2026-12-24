@@ -24,19 +24,20 @@ import PM.Star61
   - `Meaning.unique`: these are the right meanings of the signs for classes and relations. For each operation PM has a
     proposition that says what it is (✱24·104, ✱24·105, ✱52·11, ✱54·101, ✱22·33, ✱22·34, ✱22·35, ✱51·15, ✱40·11, ✱33·13,
     ✱33·131, ✱33·132, ✱35·1, ✱35·101, ✱35·102, ✱35·103, ✱55·13, ✱37·1, ✱23·33, ✱41·11, ✱60·2, ✱61·2, and for the
-    relations R⃗ and ι ✱32·1 and ✱51·1 with ✱20·33). At values of the letters that predicative functions give, take any
-    way T of giving each reading a value, such that T keeps the letters, that predicative functions give its values, and
-    that these propositions are theorems of them (`Meaning`). Then T gives each sign something identical with what is
-    given here; and if that is so at all such values of the letters, T gives each formula something equivalent
+    relations R⃗ and ι ✱32·1 and ✱51·1 with ✱20·33). At admissible values of the letters (see Limits), take any way T of
+    giving each reading a value, such that T keeps the letters, that its values too are admissible, and that these
+    propositions are theorems of them (`Meaning`). Then T gives each sign something identical with what is given here;
+    and if that is so at all admissible values of the letters, T gives each formula something equivalent
     (`Meaning.form`). So what is proved about the formulas does not depend on how the link between these signs and the
     library was written. ∈, =, ⊂, ∃!, xRy, ⪽, ∃̇!, ∼, ∨ and (x) are read by the library's macros throughout, and what each
     sign asks of its parts is taken for granted (`Reads`, `PReads`).
 
   Limits. The definitions are ours and not PM's. PM defines significance for a propositional function and an argument
   (p. 43), and leaves the types to be gathered from the signs. General function letters φx, classes ẑ(φz) and
-  descriptions are not signs of the fragment. Nothing is said about orders: the kinds are those of the library, whose
-  classes and relations are given by predicative functions. An apparent letter has its kind from the assignment, as a
-  real one has. `Compat` says that the kinds fit, and nothing more.
+  descriptions are not signs of the fragment. Nothing is said about orders. The value of a letter is *admissible* if it is
+  a term, or a class or relation that the system proves identical with one given by a predicative function (`symGiven`).
+  An apparent letter has its kind from the assignment, as a real one has. `Compat` says that the kinds fit, and nothing
+  more.
 
   Every declaration here uses no axiom.
 -/
@@ -456,7 +457,7 @@ theorem Reads.given {ρ : Env V Γ} (hρ : ∀ n, QThm S (symGiven (ρ n))) : {t
 /-- The values T, at the values ρ of the letters, are such as PM says: a letter stands for its value, and of each
     operation PM's proposition about it holds, whatever is put for its parts. -/
 structure Meaning (S : Sys V) (ρ : Env V Γ) (T : (t : Sign) → (k : Arg) → Reads Γ t k → Sym V k) : Prop where
-  /-- what each sign stands for is given by a predicative function -/
+  /-- the value of each sign is admissible -/
   given : ∀ {t k} (r : Reads Γ t k), QThm S (symGiven (T t k r))
   letter : ∀ n, QThm S (T _ _ (.letter n rfl) =ₖ ρ n)
   /-- ✱24·104: x ∈ V -/
@@ -575,8 +576,8 @@ theorem den_meaning {ρ : Env V Γ} (hρ : ∀ n, QThm S (symGiven (ρ n))) : Me
     (qiffTrans (qsym20_43 ((Arg.isKind _).red_p φ) (qkfunUnit.1 _))
       (q10_11_271 fun _ => qiffIffCongr (QL.t4_2 _) (qmemUnit _ _)))
 
-/-- **Correctness, sign by sign.** Where predicative functions give the values of the letters, any values of the signs
-    as `Meaning` asks for them are identical with the ones given here. -/
+/-- **Correctness, sign by sign.** At admissible values of the letters, any values of the signs as `Meaning` asks for
+    them are identical with the ones given here. -/
 theorem Meaning.unique {ρ : Env V Γ} (hρ : ∀ n, QThm S (symGiven (ρ n)))
     {T : (t : Sign) → (k : Arg) → Reads Γ t k → Sym V k} (hT : Meaning S ρ T) : {t : Sign} → {k : Arg} →
     (r : Reads Γ t k) → QThm S (T t k r =ₖ r.den ρ)
@@ -649,10 +650,10 @@ theorem Meaning.unique {ρ : Env V Γ} (hρ : ∀ n, QThm S (symGiven (ρ n)))
   | _, _, .iota _ h => qsymEqRI (hT.given _) qgivenIota fun φ θ =>
       qiffTrans (hT.iota h φ θ) (qiffSymm ((den_meaning hρ).iota h φ θ))
 
-/-- **Correctness, formula by formula.** Let T give values as `Meaning` asks for them wherever predicative functions
-    give the values of the letters. Read with T, a formula then asserts something equivalent to what it asserts when it
-    is read as here. ∈, =, ⊂, ∃!, xRy, ⪽, ∃̇!, ∼, ∨ and (x) are read as in the library on both sides (`PReads.under`),
-    so nothing is tested about them. -/
+/-- **Correctness, formula by formula.** Let T give values as `Meaning` asks for them at all admissible values of the
+    letters. Read with T, a formula then asserts something equivalent to what it asserts when it is read as here.
+    ∈, =, ⊂, ∃!, xRy, ⪽, ∃̇!, ∼, ∨ and (x) are read as in the library on both sides (`PReads.under`), so nothing is
+    tested about them. -/
 theorem Meaning.form {T : Values V Γ} (hT : ∀ ρ, (∀ n, QThm S (symGiven (ρ n))) → Meaning S ρ (T ρ)) :
     {p : Form} → (r : PReads Γ p) → {ρ : Env V Γ} → (∀ n, QThm S (symGiven (ρ n))) →
     QThm S (iff (r.under T ρ) (r.den ρ))
@@ -677,9 +678,9 @@ end Laws
 /-! ## True whenever it is significant -/
 
 /-- PM says of some propositions that they are true whenever they are significant (pp. 146, 208, 419, 435). In the form
-    this takes here: under every assignment at which p can be read, what it asserts is a theorem, for all values of the
-    letters of which the system proves that predicative functions give them, in every system with ✱12·1 and ✱12·11. A
-    value is asked for every letter, also for one that does not occur in p; if there is none, nothing is asserted. -/
+    this takes here: under every assignment at which p can be read, what it asserts is a theorem, for all admissible
+    values of the letters, in every system with ✱12·1 and ✱12·11. A value is asked for every letter, also for one that
+    does not occur in p; if there is none, nothing is asserted. -/
 def Everywhere (p : Form) : Prop := ∀ ⦃V : Ty → Type⦄ (S : Sys V) [Reducibility S] (Γ : Kinds) (r : PReads Γ p)
   (ρ : Env V Γ), (∀ n, QThm S (symGiven (ρ n))) → QThm S (r.den ρ)
 /-- ∼∼p -/

@@ -75,6 +75,8 @@ structure State where
   forms : Array Expr := #[]
   lctx : LocalContext
   fuel : Nat
+  /-- the count of heartbeats at which to stop, if not 0 -/
+  stop : Nat := 0
 abbrev SearchM := StateT State MetaM
 
 /-- add a formula; a pair (p, ∼p) if the branch closes -/
@@ -99,6 +101,7 @@ def add (b : Branch) (p : Expr) : SearchM (Nat × Branch × Option Found) := do
 partial def search (V : Expr) (b : Branch) : SearchM (Option Found) := do
   let s ← get
   if s.fuel == 0 then return none
+  if s.stop != 0 then if (← IO.getNumHeartbeats) > s.stop then return none
   set { s with fuel := s.fuel - 1 }
   let has (p : Expr) := b.known.contains (key p)
   let neg (p : Expr) := mkApp2 (mkConst ``QF.neg) V p
@@ -190,15 +193,17 @@ partial def term (V S : Expr) (forms : Array Expr) (goal : Expr) (on : List (Nat
 end Tableau
 
 /-- a proof of the formula p, in any system S, from ✱1 to ✱11 -/
-def tableau (V S p : Expr) (fuel : Nat) : MetaM Expr := do
+def tableau (V S p : Expr) (fuel : Nat) (million : Nat := 0) : MetaM Expr := do
   let goal ← Tableau.form V p
   let mut vars := []
   for d in ← getLCtx do
-    if d.type.isApp && d.type.appFn! == V then vars := vars ++ [(d.toExpr, ← Tableau.tyForm d.type.appArg!)]
+    let t ← instantiateMVars d.type
+    if t.isApp && t.appFn! == V then vars := vars ++ [(d.toExpr, ← Tableau.tyForm t.appArg!)]
   let go : Tableau.SearchM (Option Tableau.Found) := do
     let (_, b, _) ← Tableau.add { vars } goal
     Tableau.search V b
-  let (r, s) ← go.run { lctx := ← getLCtx, fuel }
+  let now ← IO.getNumHeartbeats
+  let (r, s) ← go.run { lctx := ← getLCtx, fuel, stop := if million == 0 then 0 else now + 1000000 * million }
   let some (P, _) := r | throwError "tableau: nothing found, {s.fuel} steps left"
   withLCtx s.lctx (← getLocalInstances) <| Tableau.term V S s.forms goal [] P
 
@@ -215,6 +220,44 @@ def bare (c : Name) (m : Letters) (indOnly : Bool) (fuel : Nat := 4000) : MetaM 
       let pf ← tableau V S st.appArg! fuel
       let outer := #[V, S] ++ xs ++ ys
       return (← mkForallFVars outer st, ← mkLambdaFVars outer pf)
+/-- the statement of a proposition for individuals, where comprehension is granted, for matrices or for the formulas of
+    `Presupposes` (`more`), and a proof if one is found: it is simplified by `norm`, and what is left proved by ✱1 to ✱11 -/
+def normBare (c : Name) (m : Letters) (more : Option Bool) (fuel : Nat) : MetaM (Expr × Expr) := do
+  let ci ← getConstInfo c
+  withLocalDecl `V .implicit (mkForall `x .default (mkConst ``Ty) (mkSort 1)) fun V =>
+  withLocalDecl `S .implicit (mkApp (mkConst ``Sys) V) fun S =>
+  withLocalDeclD `hS (condOf V S false (mkConst ``Bool.false) more) fun hS => do
+    let stmt ← withLocalDeclD `inst (mkApp2 (mkConst ``Reducibility) V S) fun inst => do
+      withLetters V m true (← instantiateForall ci.type #[V, S]) (fun _ => return inst) fun xs vals => do
+        mkForallFVars xs (← inferType (mkAppN (mkConst c) (#[V, S] ++ vals))).headBeta
+    forallTelescope stmt fun ys st => do
+      unless st.isAppOf ``QThm do throwError "a premiss: {st}"
+      let p := st.appArg!
+      let low ← if more.isSome then mkAppM ``Presupposes.low #[hS] else pure hS
+      let ((q, h), _) ← ((norm p).run { V := V, S := S, low := some low, q := mkConst ``Bool.false, more := more.map (·, hS) }).run {}
+      let pf ← if isT q then mkAppOptM ``PM.WithoutRed.T_thm #[V, S] else tableau V S q fuel 30
+      let pf ← match h with | some h => mkAppM ``QThm.mp #[pf, ← mkAppM ``qiffMpr #[h]] | none => pure pf
+      let outer := #[V, S, hS] ++ ys
+      return (← mkForallFVars outer st, ← mkLambdaFVars outer pf)
+/-- a proof by ✱1 to ✱11 of the formula expected, whose variables are those at hand -/
+elab "byLogic% " n:num : term <= ty => do
+  let ty ← instantiateMVars ty
+  let (``QThm, #[V, S, p]) := (← whnfR ty).getAppFnArgs | throwError "no theorem of a system: {ty}"
+  withOptions (fun o => maxRecDepth.set o 100000) <| tableau V S p n.getNat
+/-- for a proposition, where the formulas of `Presupposes .individuals` are granted, or matrices, at individuals and predicative letters: that it is
+    equivalent to what `norm` makes of it -/
+elab "simplified% " c:ident more:(&"more")? : term => do
+  let c ← realizeGlobalConstNoOverloadWithInfo c
+  let more := if more.isSome then some false else none
+  withOptions (fun o => maxRecDepth.set o 100000) <|
+    withLocalDecl `V .implicit (mkForall `x .default (mkConst ``Ty) (mkSort 1)) fun V =>
+    withLocalDecl `S .implicit (mkApp (mkConst ``Sys) V) fun S =>
+    withLocalDeclD `hS (condOf V S false (mkConst ``Bool.false) more) fun hS => do
+      forallTelescope (← statement c .pred V S) fun ys st => do
+        let low ← if more.isSome then mkAppM ``Presupposes.low #[hS] else pure hS
+        let ((_, h), _) ← ((norm st.appArg!).run { V := V, S := S, low := some low, q := mkConst ``Bool.false, more := more.map (·, hS) }).run {}
+        let some h := h | throwError "nothing to simplify"
+        mkLambdaFVars (#[V, S, hS] ++ ys) h
 /-- the proof found, for letters of `any` order or `pred`icative -/
 elab "byTableau% " c:ident l:spareLetters : term => do
   let n ← realizeGlobalConstNoOverloadWithInfo c

@@ -65,7 +65,9 @@ theorem lvl_iff_order (p : QF U) (n : Nat) : Lvl p n ↔ p.order ≤ n := by
     refine ⟨fun h => ?_, fun h => ?_⟩
     · cases h with
       | all hτ hφ => exact max_le' hτ ((ih () n).mp (hφ ()))
-    · exact .all (max_le_l h) fun y => (ih y n).mpr (max_le_r h)
+    · -- by cases on `y : Unit`, so that a checker without the rule that every value of `Unit` is `()` can follow
+      exact .all (max_le_l h) fun y =>
+        PUnit.rec (motive := fun y => Lvl (φ y) n) ((ih () n).mpr (max_le_r h)) y
 
 instance (p : QF U) (n : Nat) : Decidable (Lvl p n) :=
   decidable_of_iff _ (lvl_iff_order p n).symm

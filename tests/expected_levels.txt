@@ -100,6 +100,8 @@ proofClosure PM.Arg.Sym
 proofClosure PM.Arg.Sym._f
 proofClosure PM.Arg.below
 proofClosure PM.Arg.ctorElimType
+proofClosure PM.CQF.below
+proofClosure PM.CTy.below
 proofClosure PM.F.below
 proofClosure PM.F9.EExpr.below
 proofClosure PM.F9.EF.below
@@ -119,7 +121,16 @@ proofClosure PM.Signif.Reads.below
 proofClosure PM.Signif.Sign.below
 proofClosure PM.Signif.Sign.ctorElimType
 proofClosure PM.Ty.below
+proofClosure PM.Ty.ctorElimType
 proofClosure PM.Vbad
+proofClosure PM.WithoutRed.Env
+proofClosure PM.WithoutRed.Env._f
+proofClosure PM.WithoutRed.Frm.below
+proofClosure PM.WithoutRed.Place.below
+proofClosure PM.WithoutRed.Pos
+proofClosure PM.WithoutRed.Pos._f
+proofClosure PM.WithoutRed.Vec
+proofClosure PM.WithoutRed.Vec._f
 proofClosure Prod.mk.noConfusion
 proofClosure Prod.noConfusion
 proofClosure instDecidableEqProd._proof_2

@@ -108,7 +108,8 @@ SUBJECT = {2: "immediate consequences of the primitive propositions", 3: "the lo
            53: "miscellaneous propositions involving unit classes",
            54: "cardinal couples",
            55: "ordinal couples",
-           56: "the ordinal number 2ᵣ", 60: "sub-classes", 61: "sub-relations"}
+           56: "the ordinal number 2ᵣ", 60: "sub-classes", 61: "sub-relations",
+           62: "the relation of membership of a class"}
 
 # Chapters that the tables count by ✱10's method but that are also formalized by their own method, which the
 # tables do not count: the directory, the ledger and the page that reports the results by that method. Shown
@@ -544,8 +545,8 @@ def markdown(d):
                                                for r in runs) + " not started"
                 s += ")"
                 # the reasons are the ones PM/Star20.lean and PM/Star21.lean give; fail rather than print stale ones
-                why = {tuple(sorted(BUILT_IN)): "about significance, built into the syntax "
-                       "like ✱10·121 and ✱10·122, so not counted as proved"}
+                why = {tuple(sorted(BUILT_IN)): "about significance, built into the syntax, "
+                       "so not counted as proved"}
                 assert set(m["not_proved_started"]) == {i for k in why for i in k}, m["not_proved_started"]
                 s += ". Not counted: " + "; ".join(f"{', '.join(lbl(i) for i in k)} ({w})" for k, w in why.items())
         L.append(f"| {m['what']} | {fmt_pages(m)} | {s} |")
@@ -607,7 +608,8 @@ PARTS = [("Propositional logic", (1, 2, 3, 4, 5), "range"),
          ("Ordinal couples", (55,), "chapters"),
          ("The ordinal number 2ᵣ", (56,), "chapters"),
          ("Sub-classes", (60,), "chapters"),
-         ("Sub-relations", (61,), "chapters")]
+         ("Sub-relations", (61,), "chapters"),
+         ("The relation of membership of a class", (62,), "chapters")]
 WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
 
 
@@ -689,8 +691,8 @@ def checks():
     # the chapters of the first and the last of those ledgers, for the check's label
     first, last = number(ledgers[0]), number(ledgers[-1])
     chapters = f"✱{first}–✱{last}" if first != last else f"✱{first}"
-    # the ✱9 ledger (✱9 by its own method): LedgerCheck checks every row except those it reports as "not
-    # stated, built into the syntax" (method "not stated") and as open (method "open")
+    # the ✱9 ledger (✱9 by its own method): LedgerCheck checks every row except those it reports as not
+    # stated (method "not stated") and as open (method "open")
     star9 = OWN_METHOD[9]["ledger"]
     led9 = json.loads(LG(star9))
     skipped = {k: sum(r.get("method") == k for r in led9) for k in ("not stated", "open")}
@@ -712,8 +714,8 @@ def checks():
          "what": "rows of the ✱9 ledger (✱9 by its own method) checked against their proofs",
          "total": len(led9), "count": len(led9) - sum(skipped.values()), "not_stated": skipped["not stated"],
          "open": skipped["open"],
-         "count_means": f"rows checked, every row of {star9} but the {skipped['not stated']} not stated (built "
-                        "into the syntax)" + (f" and the {skipped['open']} open" if skipped["open"] else ""),
+         "count_means": f"rows checked, every row of {star9} but the {skipped['not stated']} not stated (on "
+                        "types and significance)" + (f" and the {skipped['open']} open" if skipped["open"] else ""),
          "source": f"the rows of {star9}, by their method"},
     ]
 

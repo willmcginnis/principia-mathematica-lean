@@ -161,7 +161,7 @@ leaves tacit), `pm-lines+extra` that it also uses at least one that PM does not 
 propositions in each that are proved as rules (✱20·62, ✱20·633, ✱21·62, ✱21·633, all `pm-lines`), less ✱20·59.
 ✱20·631, ✱20·632, ✱21·631 and ✱21·632 concern significance and are built into the syntax, so they are not counted.
 ✱20·4, ✱20·41, ✱21·4 and ✱21·41 use classes of classes (✱20·03, ✱20·08, ✱20·081, ✱21·03, ✱21·08–✱21·083), built
-as printed. Not done: ✱14·3 as printed; ✱30 onward (✱22–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60 and ✱61, proved after this row's commit `27b4f85`, are not
+as printed. Not done: ✱14·3 as printed; ✱30 onward (✱22–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56 and ✱60–✱62, proved after this row's commit `27b4f85`, are not
 counted in the row: [PROGRESS.md](PROGRESS.md)); whether, with comprehension and without reducibility, the matrix
 style with the p. 55 reading proves p. 171 (1)'s existential (in that system no two styles of predicativity prove the
 same formulas at every variable family, as schemas uniform in the variable family show: `styles_not_equiv`,
@@ -207,7 +207,7 @@ we read it at `3fb187a`, and ours.
 | Types | individuals; propositions of each order; functions of any number of arguments, with the order of their values and an excess | individuals; functions of one and of two arguments, with an excess; no type of propositions |
 | Formulas | finite data, each with its order; a variable is a place in a list of types | built with functions of the host language (`QF`). Beside them there is a finite calculus (`PM/Types/Finite.lean`), into which the proofs of the library are not carried |
 | Typical ambiguity | many theorems have the types as parameters, so that one Lean proof serves many types. `TypicalAmbiguityToy.lean`, which calls itself an isolated architecture test, declares one formula once, with its type as a parameter, puts it at two types, and proves that the two types differ. It says that it does not claim that PM's convention "has already been reconstructed in full". We found no theorem there that turns a proof at one type into a proof at another | the propositions have the types as parameters, likewise; and there are theorems that turn a proof into one at higher types ([TYPICAL_AMBIGUITY.md](TYPICAL_AMBIGUITY.md)) |
-| Significance | ✱10·121 and ✱10·122 are kept as statements of their own kind, each with a rule that gives it for every typed formula with one open place, φx̂ | ✱10·121 and ✱10·122 have no rule and are not proved, since each variable has its type; and for a small part of the signs there are the conditions for a formula printed without types ([SIGNIFICANCE.md](SIGNIFICANCE.md)) |
+| Significance | ✱10·121 and ✱10·122 are kept as statements of their own kind, each with a rule that gives it for every typed formula φx̂ with one place for an apparent variable and any number of real variables | ✱10·121 and ✱10·122 have no rule and are not proved. ✱10·121 is built into the syntax, which fixes the types of arguments. Of ✱10·122 one half is, and its converse is not, since a type may have nothing in it. For a small part of the signs there are the conditions for a formula printed without types ([SIGNIFICANCE.md](SIGNIFICANCE.md)) |
 | ✱63–✱65 | PM's text is recorded, and no proposition of these numbers is derived in its ramified system; its files say that relative types are not yet defined in the syntax | not formalized |
 
 Its finite formulas are nearer to PM's page than ours are, and it has types that ours lacks.

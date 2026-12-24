@@ -1,18 +1,24 @@
 -- The map of which propositions need ✱12·1 or ✱12·11 (docs/REDUCIBILITY_MAP.md): for each numbered proposition whose
 -- library proof uses the axiom, look for a structure in which it fails and for a proof without the axiom, and have
 -- Lean's kernel check whichever is found, as a theorem. Run by reducibility_map.py, which names the chapters in the
--- environment variable RED_MAP_CHAPTERS and the output file in RED_MAP_OUT.
+-- environment variable RED_MAP_CHAPTERS and the output file in RED_MAP_OUT. For ✱30 to ✱38 relations_map.py does the same, for
+-- docs/REDUCIBILITY_MAP_RELATIONS.md.
 --
 -- What a search returns is not trusted. A refutation is a theorem `¬ ∀ V, …` and a proof without the axiom one of
 -- `QThm S` for every S without the class `Reducibility`; the statement of each is made here from the library's own.
--- Theorems written by hand (PM/WithoutRed/Selected.lean, Periodic.lean, Entries.lean, NoComprehension.lean) are used in the
--- same way, for the statement made here. Each is added to the environment with `addDecl`, and its axioms are collected: any axiom at
--- all is an error.
+-- Theorems written by hand (PM/WithoutRed/Selected.lean, Periodic.lean, Entries.lean, NoComprehension.lean, Domain.lean,
+-- EveryReading.lean, Tagged.lean and Given.lean) are used in the same way, for the statement made here. Each is added to the
+-- environment with `addDecl`, and its axioms are collected: any axiom at all is an error.
 import Lean
 import PM
 import PM.WithoutRed.Selected
 import PM.WithoutRed.NoComprehension
+import PM.WithoutRed.Refute
+import PM.WithoutRed.Domain
+import PM.WithoutRed.Assigned
+import PM.WithoutRed.Tagged
 open Lean Meta Elab Command PM PM.WithoutRed
+open SpareRed (premiss statement)
 
 namespace RedMap
 /-! Candidate values, as terms. -/
@@ -29,6 +35,20 @@ partial def values (sh : Expr) : MetaM (Expr × List Expr) := do
     return (mkApp2 (mkConst ``Prod [.zero, .zero]) α β,
       as.flatMap fun a => bs.map fun b => mkApp4 (mkConst ``Prod.mk [.zero, .zero]) α β a b)
   | _ => throwError "not a shape: {sh}"
+/-- Has the shape more values than n? Asked before they are listed: a type of functions of functions can have more than fit in
+    memory. -/
+partial def moreThan (n : Nat) (sh : Expr) : MetaM Bool := return (← left n sh).isNone
+where
+  /-- how many times over the values fit in n, if they do -/
+  left (n : Nat) (sh : Expr) : MetaM (Option Nat) := do
+    let fits (k : Nat) : Option Nat := if n < k then none else some (n / k)
+    let sh ← whnfD sh
+    match sh.getAppFnArgs with
+    | (``Sh.prod, #[A, B]) => do
+      let some m ← left n A | return none
+      left m B
+    | (``Sh.bool, _) => return fits 2
+    | _ => return fits 1
 /-- a long list of values for a letter is cut to its first and last and a few between: a search may fail, never mislead -/
 def cut {α} (l : List α) : List α :=
   if l.length ≤ 4 then l else
@@ -46,15 +66,6 @@ def Model.sm (D : Name) : Model :=
   ⟨D, mkApp (mkConst ``SmData.sh) (mkConst D), mkApp (mkConst ``SmData.struct) (mkConst D), mkApp (mkConst ``refute_base) (mkConst D)⟩
 def Model.few (D : Name) : Model :=
   ⟨D, mkApp (mkConst ``Few.sh) (mkConst D), mkApp (mkConst ``Few.struct) (mkConst D), mkApp (mkConst ``refute_few) (mkConst D)⟩
-
-/-- the premiss of ✱22·94, ✱22·95 and the like, that fα is extensional: for the f's that stand for the letter, ✱20·11 and ✱21·11 -/
-def premiss (t : Expr) : MetaM Expr := do
-  let some n := if t.isAppOf ``ClsExt then some ``clsExt_cls else if t.isAppOf ``RelExt then some ``relExt_rel else none
-    | throwError "a premiss: {t}"
-  let c ← mkConstWithFreshMVarLevels n
-  let (xs, _, r) ← forallMetaTelescope (← inferType c)
-  unless ← isDefEq r t do throwError "a premiss: {t}"
-  instantiateMVars (mkAppN c xs)
 
 /-! The value of a formula in a structure, by a program: the kernel evaluates only the tables of the functions, and then, in
 the theorem, the formula at the values found. -/
@@ -74,6 +85,7 @@ structure Tables where
 abbrev EvalM := StateT Tables MetaM
 def valuesOf (D : Model) (τ : Expr) : EvalM (Array Expr) := do
   if let some v := (← get).vals[τ]? then return v
+  if ← moreThan 65536 (mkApp D.sh τ) then throwError "too many values: {τ}"
   let v := (← values (mkApp D.sh τ)).2.toArray
   modify fun s => { s with vals := s.vals.insert τ v }
   return v
@@ -123,19 +135,29 @@ def filled : EvalM (Array Table) := do
           else pure (mkConst ``Bool.false)
         at_ := at_.push (v.isConstOf ``Bool.true)
     return ⟨at_, vs[1]!.size, if vs.size == 2 then 1 else ys.size⟩
-/-- the truth value; no elementary proposition is true in these structures -/
-def evaluate (tables : Array Table) (env : Array Nat) : Fml → Bool
-  | .atom => false
-  | .neg p => !evaluate tables env p
-  | .or p q => evaluate tables env p || evaluate tables env q
-  | .all n p => (List.range n).all fun i => evaluate tables (env.push i) p
-  | .ap t f x y =>
-    match tables[t]? with
+/-- The truth value, and how many of so many steps are left; it means nothing if none is. No elementary proposition is true in these
+    structures. -/
+partial def evaluate (tables : Array Table) (env : Array Nat) (p : Fml) (steps : Nat) : Bool × Nat :=
+  if steps == 0 then (true, 0) else
+  match p with
+  | .atom => (false, steps - 1)
+  | .neg p => let (v, n) := evaluate tables env p (steps - 1); (!v, n)
+  | .or p q => match evaluate tables env p (steps - 1) with
+    | (true, n) => (true, n)
+    | (false, n) => evaluate tables env q n
+  | .all n p => each p n 0 steps
+  | .ap t f x y => (match tables[t]? with
     | none => false
-    | some T => T.at_[(env[f]! * T.x + env[x]!) * T.y + (y.map (env[·]!)).getD 0]!
+    | some T => T.at_[(env[f]! * T.x + env[x]!) * T.y + (y.map (env[·]!)).getD 0]!, steps - 1)
+where
+  each (p : Fml) (n i steps : Nat) : Bool × Nat :=
+    if i == n then (true, steps) else
+    match evaluate tables (env.push i) p (steps - 1) with
+    | (true, left) => each p n (i + 1) left
+    | (false, left) => (false, left)
 
-/-- values of the letters at which the statement ty is false in D, if one is met among those tried -/
-partial def search (V : Expr) (D : Model) (ty : Expr) : MetaM (Option (List Expr)) := do
+/-- values of the letters at which the statement ty is false in D, if one is met among those tried within so many steps -/
+partial def search (V : Expr) (D : Model) (steps : Nat) (ty : Expr) : MetaM (Option (List Expr)) := do
   (go ty #[] #[]).run' {}
 where
   /-- `vars` the letters that are variables, and `all` all, a proposition or a premiss with what stands for it -/
@@ -154,27 +176,20 @@ where
     let p ← numbered D V (vars.map (·.1)) (← SpareRed.Tableau.form V ty.appArg!)
     let choices ← vars.mapM fun (_, τ) => return cut (List.range (← valuesOf D τ).size)
     let tables ← filled
-    -- `left` counts the choices of values still tried
-    let rec try_ (env : Array Nat) : List (List Nat) → StateM Nat (Option (Array Nat))
+    -- `left` counts the choices of values still tried, and `steps` those of the evaluation
+    let rec try_ (env : Array Nat) : List (List Nat) → StateM (Nat × Nat) (Option (Array Nat))
       | [] => do
-        if (← get) == 0 then return none
-        modify (· - 1)
-        return if evaluate tables env p then none else some env
+        let (left, steps) ← get
+        if left == 0 || steps == 0 then return none
+        let (v, steps) := evaluate tables env p steps
+        set (left - 1, steps)
+        return if v || steps == 0 then none else some env
       | c :: cs => c.findSomeM? fun v => try_ (env.push v) cs
-    let some env := (try_ #[] choices.toList).run' 5000 | return none
+    let some env := (try_ #[] choices.toList).run' (5000, steps) | return none
     let vals ← vars.zipIdx.mapM fun ((x, τ), i) => return (x, (← valuesOf D τ)[env[i]!]!)
     return some (all.toList.map fun
       | .inl x => ((vals.find? (·.1 == x)).map (·.2)).get!
       | .inr v => v)
-
-/-- the proposition's statement for the family V and system S, at individuals, without the class -/
-def statement (c : Name) (m : SpareRed.Letters) (V S : Expr) (indOnly : Bool := true) : MetaM Expr := do
-  let ci ← getConstInfo c
-  withLocalDeclD `inst (mkApp2 (mkConst ``Reducibility) V S) fun inst => do
-    let ty ← instantiateForall ci.type #[V, S]
-    SpareRed.withLetters V m indOnly ty (fun _ => return inst) fun xs vals => do
-      let stmt := (← inferType (mkAppN (mkConst c) (#[V, S] ++ vals))).headBeta
-      mkForallFVars xs stmt
 
 /-- the condition on the system of a refutation -/
 def condition (withCompr : Bool) (V S : Expr) : MetaM Expr := do
@@ -187,7 +202,9 @@ def refute (c : Name) (m : SpareRed.Letters) (D : Model) (withCompr : Bool) : Me
   let famTy := mkForall `x .default (mkConst ``Ty) (mkSort 1)
   let dummy := mkApp (mkConst ``Sys.base) den
   let ty ← statement c m den (mkApp dummy (← mkAppOptM ``Style.primary #[some den]))
-  let some w ← search den D ty | return none
+  -- the formulas of ✱30 to ✱38 can take hours
+  let steps := if ((((c.getString!.drop 1).toString.splitOn "_").head!).toNat?.getD 0) < 30 then 10 ^ 18 else 20 * 1000 * 1000
+  let some w ← search den D steps ty | return none
   let sfTy ← withLocalDecl `V .default famTy fun V => mkForallFVars #[V] (mkApp (mkConst ``Sys) V)
   withLocalDeclD `Sf sfTy fun Sf => do
     let hTy ← withLocalDecl `V .default famTy fun V => do mkForallFVars #[V] (← condition withCompr V (mkApp Sf V))
@@ -236,6 +253,8 @@ structure Cell where
   at_ : String := ""
   /-- the reading of F!(φ!ẑ, x) for which it is shown, if not for both -/
   reading : String := ""
+  /-- the theorem -/
+  thm : Name := .anonymous
 def Cell.json (c : Cell) : Json :=
   .mkObj ([("v", .str c.v)] ++ ([("how", c.how), ("at", c.at_), ("reading", c.reading)].filter (·.2 != "")).map fun (k, s) => (k, .str s))
 
@@ -245,43 +264,79 @@ def baseStructures : List Model :=
 def fewStructures : List Model := [``Few.twins, ``Few.single, ``Few.crossed, ``Few.noUnion, ``Few.pairs,
   ``Few.implications].map .few
 
+/-- It fails with comprehension for matrices, for variables for predicative functions: by the structure of
+    PM/WithoutRed/Entries.lean, whatever functions of individuals are predicative; or by that of PM/WithoutRed/Limit.lean,
+    whatever functions of functions are. -/
+def failsBy (c : Name) (how : String) (x : MetaM (String × Expr × Expr)) (tag : String) : MetaM (Option Cell) := do
+  let why := (← IO.getEnv "RED_MAP_WHY").isSome
+  tryCatchRuntimeEx (withCurrHeartbeats do
+    let (names, ty, pf) ← x
+    let n := `RedMapThm ++ .mkSimple s!"{how}_{c.getString!}_{tag}"
+    record n ty pf
+    return some { v := "N", how := how, at_ := names, thm := n }) fun ex => do
+      if why then IO.eprintln s!"{c} {how}: {(← ex.toMessageData.toString).take 1500}"
+      return none
+def absent (c : Name) (tag : String) : MetaM (Option Cell) := do
+  if let some r ← failsBy c "functions" (SpareRed.Absent.fails c) tag then return some r
+  failsBy c "individuals" (SpareRed.LimitR.fails c) tag
 def spared (c : Name) (m : SpareRed.Letters) (low : Option Bool) (tag : String) : MetaM (Option Cell) := do
   for indOnly in [false, true] do
+    let n := `RedMapThm ++ .mkSimple s!"spared_{c.getString!}_{tag}{if indOnly then "_individuals" else ""}"
     let r ← attempt do
       let (ty, pf) ← SpareRed.spare c m low indOnly
-      record (`RedMapThm ++ .mkSimple s!"spared_{c.getString!}_{tag}{if indOnly then "_individuals" else ""}") ty pf
+      record n ty pf
       return some ()
-    if r.isSome then return some ⟨"S", if indOnly then "individuals" else "", "", ""⟩
+    if r.isSome then return some { v := "S", how := if indOnly then "individuals" else "", thm := n }
+  return none
+/-- so many million heartbeats and no more for a search -/
+def bounded {α} (n : Nat) (x : MetaM α) : MetaM α := withTheReader Core.Context (fun c => { c with maxHeartbeats := n * 1000 * 1000 }) (withCurrHeartbeats x)
+/-- a proof where the formulas of `Presupposes` are granted, for individuals: with quantifiers over individuals, or, failing
+    that, over the functions that the arguments presuppose as well (p. 57) -/
+def sparedMore (c : Name) (m : SpareRed.Letters) : MetaM (Option Cell) := do
+  for lo in [false, true] do
+    for cases in if m == .any && !lo then [false, true] else [false] do
+      -- a proof for predicative letters is looked for longer: few of them are left
+      let n := if m == .any then SpareRed.knownMoreName c lo else `RedMapThm ++ .mkSimple s!"spared_{c.getString!}_P3{if lo then "f" else ""}"
+      let r ← tryCatchRuntimeEx (bounded (if m == .pred then 400 else 100) do
+          let (ty, pf) ← if cases then SpareRed.spareCases c false true (some lo) else SpareRed.spare c m (some false) true (some lo)
+          record n ty pf
+          return none) fun e => return some (← e.toMessageData.toString)
+      match r with
+      | none => return some { v := "S", how := (if lo then "functions" else "") ++ (if cases then (if lo then ", cases" else "cases") else ""), thm := n }
+      | some e => if (← IO.getEnv "RED_MAP_WHY").isSome then IO.eprintln s!"{c} {m == .any} {lo} {cases}: {e.take 700}"
   return none
 /-- by cases on each letter; at individuals only where an order did not come out for the types in general -/
 def byCases (c : Name) (tag : String) : MetaM (Option Cell) := do
+  let name (indOnly : Bool) := `RedMapThm ++ .mkSimple s!"spared_{c.getString!}_{tag}{if indOnly then "_individuals" else ""}"
   let go (indOnly : Bool) : MetaM Unit := do
     let (ty, pf) ← SpareRed.spareCases c false indOnly
-    record (`RedMapThm ++ .mkSimple s!"spared_{c.getString!}_{tag}{if indOnly then "_individuals" else ""}") ty pf
+    record (name indOnly) ty pf
   let r ← tryCatchRuntimeEx (withCurrHeartbeats do go false; return "") fun e => return (← e.toMessageData.toString)
-  if r == "" then return some ⟨"S", "cases", "", ""⟩
+  if r == "" then return some { v := "S", how := "cases", thm := name false }
   unless r.startsWith "order:" do return none
-  if (← attempt do go true; return some ()).isSome then return some ⟨"S", "cases, individuals", "", ""⟩
+  if (← attempt do go true; return some ()).isSome then return some { v := "S", how := "cases, individuals", thm := name true }
   return none
 /-- a proof by ✱1 to ✱11, looked for afresh in so many steps -/
 def tableau (c : Name) (m : SpareRed.Letters) (steps : Nat) (tag : String) : MetaM (Option Cell) := attempt do
   let (ty, pf) ← SpareRed.bare c m false steps
-  record (`RedMapThm ++ .mkSimple s!"spared_{c.getString!}_{tag}") ty pf
-  return some ⟨"S", "", "", ""⟩
+  let n := `RedMapThm ++ .mkSimple s!"spared_{c.getString!}_{tag}"
+  record n ty pf
+  return some { v := "S", thm := n }
 def needed (c : Name) (m : SpareRed.Letters) (withCompr : Bool) (tag : String) : MetaM (Option Cell) := do
   for D in if withCompr then [.sm ``constD] else (if m == .pred then fewStructures else []) ++ baseStructures do
     let r ← attempt do
       let some (ty, pf) ← refute c m D withCompr | return none
       record (`RedMapThm ++ .mkSimple s!"needed_{c.getString!}_{tag}") ty pf
       return some ()
-    if r.isSome then return some ⟨"N", D.name.getString!, "", ""⟩
+    if r.isSome then return some { v := "N", how := D.name.getString! }
   return none
 /-- the library's statement, in every system with the condition, from a theorem that takes the types, then the condition,
     then the letters; a condition on a letter that the theorem does not ask for is passed over -/
-def handSpared (n : Name) (cond : Expr → Expr → Expr) (m : SpareRed.Letters) (c : Name) (tag : String) : MetaM (Option Cell) := attempt do
+def handSpared (n : Name) (cond : Expr → Expr → Expr) (m : SpareRed.Letters) (c : Name) (tag : String)
+    (indOnly : Bool := false) : MetaM (Option Cell) := attempt do
   let (ty, pf) ← withLocalDecl `V .implicit (mkForall `x .default (mkConst ``Ty) (mkSort 1)) fun V =>
     withLocalDecl `S .implicit (mkApp (mkConst ``Sys) V) fun S => withLocalDeclD `hS (cond V S) fun hS => do
-      let st ← statement c m V S false
+      let st ← statement c m V S indOnly
       forallTelescope st fun xs _ => do
         let types ← xs.filterM fun x => return (← inferType x).isConstOf ``Ty
         let letters ← xs.filterM fun x => return !(← inferType x).isConstOf ``Ty
@@ -290,8 +345,9 @@ def handSpared (n : Name) (cond : Expr → Expr → Expr) (m : SpareRed.Letters)
           let .forallE _ d _ _ ← whnf (← inferType pf) | throwError "a letter too many"
           if ← isDefEq d (← inferType x) then pf := mkApp pf x
         return (← mkForallFVars #[V, S, hS] st, ← mkLambdaFVars (#[V, S, hS] ++ xs) pf)
-  record (`RedMapThm ++ .mkSimple s!"spared_{c.getString!}_{tag}") ty pf
-  return some ⟨"S", "by hand", "", ""⟩
+  let n := `RedMapThm ++ .mkSimple s!"spared_{c.getString!}_{tag}"
+  record n ty pf
+  return some { v := "S", how := "by hand", thm := n }
 /-- a proof written by hand in PM/WithoutRed/Selected.lean, of the library's statement: `alt_…` for letters of any order,
     `pred_…` for predicative ones; if `low`, with comprehension for matrices -/
 def byHand (c : Name) (m : SpareRed.Letters) (low : Bool) (tag : String) : MetaM (Option Cell) := do
@@ -302,8 +358,9 @@ def byHand (c : Name) (m : SpareRed.Letters) (low : Bool) (tag : String) : MetaM
   attempt do
     let ty ← withLocalDecl `V .implicit (mkForall `x .default (mkConst ``Ty) (mkSort 1)) fun V =>
       withLocalDecl `S .implicit (mkApp (mkConst ``Sys) V) fun S => do mkForallFVars #[V, S] (← statement c m V S false)
-    record (`RedMapThm ++ .mkSimple s!"spared_{c.getString!}_{tag}") ty (mkConst alt)
-    return some ⟨"S", "by hand", "", ""⟩
+    let n := `RedMapThm ++ .mkSimple s!"spared_{c.getString!}_{tag}"
+    record n ty (mkConst alt)
+    return some { v := "S", how := "by hand", thm := n }
 /-- the theorem written by hand in PM/WithoutRed/ for this proposition, with this name about its number, if there is one -/
 def handName (c : Name) (before after : String) : MetaM (Option Name) := do
   let n := `PM.WithoutRed ++ .mkSimple (before ++ "_".intercalate (key c) ++ after)
@@ -324,7 +381,7 @@ def handNeeds (c : Name) (withCompr : Bool) (tag : String) : MetaM (Option Cell)
         let h := if withCompr then hS else bare
         return (← mkForallFVars #[Sf, hS] (mkApp (mkConst ``Not) all), ← mkLambdaFVars #[Sf, hS] (mkApp2 (mkConst n) Sf h))
     record (`RedMapThm ++ .mkSimple s!"needed_{c.getString!}_{tag}") ty pf
-    return some ⟨"N", "by hand", "", ""⟩
+    return some { v := "N", how := "by hand" }
 /-- the value of a function letter f in the refutations by hand: `x = a` if an argument is an individual x, and otherwise
     that the first argument, a class or relation, is universal -/
 def letterValue (V a t : Expr) : MetaM (String × Expr) := forallTelescope t fun ys r => do
@@ -379,12 +436,12 @@ def depends (c : Name) : MetaM (Option Cell) := do
   let some n' ← handName c "written_" "" | return none
   let some s ← handFails n (mkApp2 (mkConst ``MatricesOnly)) c "matrices" | return none
   let some _ ← handSpared n' (mkApp2 (mkConst ``AllWritten)) .any c "allwritten" | return none
-  return some ⟨"M", "by hand", s, ""⟩
+  return some { v := "M", how := "by hand", at_ := s }
 /-! At written formulas -/
 def keep (c : Name) (tag : String) (x : MetaM (String × Expr × Expr)) : MetaM (Option Cell) := attempt do
   let (names, ty, pf) ← x
   record (`RedMapThm ++ .mkSimple s!"{tag}_{c.getString!}") ty pf
-  return some ⟨"N", "", names, ""⟩
+  return some { v := "N", at_ := names }
 /-- It fails at `x = a`; or it is a theorem at every written formula, with comprehension for matrices. -/
 def written (c : Name) : MetaM (Option Cell) := do
   if let some r ← keep c "written" (SpareRed.writtenAt c 300) then return some r
@@ -393,13 +450,13 @@ def written (c : Name) : MetaM (Option Cell) := do
     -- and it holds there where `x = a` is granted as a function of φ!ẑ and x, as it may be on the second reading
     let some n' ← handName c "ident_" "_second" | return none
     let some _ ← handHolds n' c "second" | return none
-    return some ⟨"N", "by hand", s, "first"⟩
+    return some { v := "N", how := "by hand", at_ := s, reading := "first" }
   for indOnly in [false, true] do
     let r ← attempt do
       let (ty, pf) ← SpareRed.spare c .built (some false) indOnly
       record (`RedMapThm ++ .mkSimple s!"every_{c.getString!}{if indOnly then "_individuals" else ""}") ty pf
       return some ()
-    if r.isSome then return some ⟨"S", if indOnly then "individuals" else "", "", "first"⟩
+    if r.isSome then return some { v := "S", how := if indOnly then "individuals" else "", reading := "first" }
   let some n ← handName c "written_" "" | return none
   return (← handSpared n (mkApp2 (mkConst ``Matrices)) .built c "every").map fun x => { x with reading := "first" }
 /-- the formula that the proposition asserts at the values given for its letters, in order, at individuals; a premiss is
@@ -422,7 +479,7 @@ def ownByHand (n c : Name) (names : String) (vals : Expr → Expr → MetaM (Lis
       return (#[], ← atGiven (← vals V a) (← instantiateForall ci.type #[V, S]))) k)
     fun Sf hS h => return mkApp3 (mkConst n) Sf hS h
   record (`RedMapThm ++ .mkSimple s!"own_{c.getString!}") ty pf
-  return some ⟨"N", "by hand", names, ""⟩
+  return some { v := "N", how := "by hand", at_ := names }
 /-- It fails at a written formula where F!(φ!ẑ, x) is not counted a predicative function of x. -/
 def own (c : Name) : MetaM (Option Cell) := do
   if let some r ← keep c "own" (SpareRed.ownAt c 300) then return some r
@@ -460,10 +517,249 @@ def row (c : Name) : MetaM Json := do
         if r.isSome then return some r
       return none
     else pure none
-  let cell (x : Option Cell) : Json := (x.getD ⟨"O", "", "", ""⟩).json
+  let cell (x : Option Cell) : Json := (x.getD { v := "O" }).json
   let e := match E with | some (some true) => [("E", Json.str "individuals")] | some _ => [("E", .str "yes")] | none => []
   return .mkObj ([("name", .str c.getString!), ("L1", cell L1), ("L0", cell L0), ("P1", cell P1), ("P0", cell P0)] ++ e ++
     (if isN then [("W", cell W)] else []) ++ if isS then [("D", cell D)] else [])
+
+/-- a proof for individuals by simplifying the proposition and proving what is left by ✱1 to ✱11 -/
+def simplified (c : Name) (m : SpareRed.Letters) (more : Option Bool) (steps : Nat) (tag : String) : MetaM (Option Cell) := attempt <| bounded 50 do
+  let (ty, pf) ← SpareRed.normBare c m more steps
+  let n := `RedMapThm ++ .mkSimple s!"simplified_{c.getString!}_{tag}"
+  record n ty pf
+  return some { v := "S", how := "individuals", thm := n }
+/-- the operation by which a proposition of ✱38 is refuted by hand, for individuals -/
+def operation (c : Name) : String :=
+  match (key c)[1]! with
+  | "2" => "x ♀ y = aₙ for x = bₙ, else a₀"
+  | "22" | "23" | "3" => "x ♀ y = y"
+  | _ => "x ♀ y = c"
+def ind : Expr := mkApp (mkConst ``Arg.ind) (mkConst ``Ty.ind)
+/-- The library's statement of a proposition for V and S, without the class, with these types and kinds for the letters that it has for types and
+    for kinds, in order: with the premisses on ♀ and on the real letters as they are, and a predicative function for each letter that stands
+    for a class or for a relation. -/
+partial def statementAt (c : Name) (kinds : List Expr) (V S : Expr) : MetaM Expr := do
+  go (← instantiateForall (← getConstInfo c).type #[V, S]) kinds #[]
+where
+  go (ty : Expr) (kinds : List Expr) (xs : Array Expr) : MetaM Expr := do
+    let .forallE n d b _ := ty | mkForallFVars xs ty.headBeta
+    if d.isAppOf ``PM.Reducibility then return ← withLocalDeclD `inst d fun i => go (b.instantiate1 i) kinds xs
+    if d.isConstOf ``Arg || d.isConstOf ``Ty then
+      let k :: ks := kinds | throwError "too few kinds"
+      return ← go (b.instantiate1 k) ks xs
+    if let (``Arg.Sym, #[_, k]) := d.getAppFnArgs then if k.isAppOf ``Arg.cls then
+      return ← withLocalDeclD n (mkApp V (← whnfR (mkApp (mkConst ``Arg.ty) k))) fun φ => go (b.instantiate1 (mkApp3 (mkConst ``Arg.app) V k φ)) kinds (xs.push φ)
+    -- a relation V a → V b → QF V
+    if d.isArrow then if d.bindingBody!.isArrow then if d.bindingBody!.bindingBody!.isAppOf ``QF then
+      let (a, e) := (d.bindingDomain!.appArg!, d.bindingBody!.bindingDomain!.appArg!)
+      return ← withLocalDeclD n (mkApp V (mkApp2 (mkConst ``Ty.pred2) a e)) fun φ => do
+        go (b.instantiate1 (← withLocalDeclD `x (mkApp V a) fun x => withLocalDeclD `y (mkApp V e) fun y => do
+          mkLambdaFVars #[x, y] (← mkAppOptM ``QF.app2 #[V, a, e, mkNatLit 0, φ, x, y]))) kinds (xs.push φ)
+    withLocalDeclD n d fun x => go (b.instantiate1 x) kinds (xs.push x)
+/-- the statement of a refutation by hand: for predicative letters, for individuals -/
+def statementFor (c : Name) (V S : Expr) : MetaM Expr :=
+  if (key c).head! == "38" then statementAt c [ind, ind, ind] V S else statement c .pred V S
+def famTy : Expr := mkForall `x .default (mkConst ``Ty) (mkSort 1)
+/-- the statement that the proposition fails, for predicative letters, in every family of systems that meets the condition, from its proof pf by
+    hand -/
+def refutedByHand (c : Name) (cond : Expr → Expr → Expr) (pf : Expr) (how tag : String) : MetaM (Option Cell) := attempt do
+  let sfTy ← withLocalDecl `V .default famTy fun V => mkForallFVars #[V] (mkApp (mkConst ``Sys) V)
+  let ty ← withLocalDeclD `Sf sfTy fun Sf => do
+    let hTy ← withLocalDecl `V .default famTy fun V => mkForallFVars #[V] (cond V (mkApp Sf V))
+    withLocalDeclD `hS hTy fun hS => do
+      let all ← withLocalDecl `V .default famTy fun V => do mkForallFVars #[V] (← statementFor c V (mkApp Sf V))
+      mkForallFVars #[Sf, hS] (mkApp (mkConst ``Not) all)
+  let n := `RedMapThm ++ .mkSimple s!"{tag}_{c.getString!}"
+  record n ty pf
+  return some { v := "N", how := how, at_ := if (key c).head! == "38" then operation c else "by hand", thm := n }
+/-- the refutation written by hand in PM/WithoutRed/Domain.lean or PM/WithoutRed/EveryReading.lean, where predicative functions of individuals
+    are matrices, or those of functions -/
+def failsByHand (c : Name) : MetaM (Option Cell) := do
+  if let some n ← handName c "not_" "_individuals" then
+    return ← refutedByHand c (mkApp2 (mkConst ``MatrixIndividuals)) (mkConst n) "individuals" "individuals_hand"
+  let some n ← handName c "not_" "_functions" | return none
+  refutedByHand c (mkApp2 (mkConst ``MatricesOnly)) (mkConst n) "functions" "functions_hand"
+/-- the refutation written by hand in PM/WithoutRed/EveryReading.lean, where predicative functions of individuals have no apparent
+    variables but individuals: for either reading of F!(φ!ẑ, x), or for the first -/
+def failsOnEvery (c : Name) (second : Bool) (tag : String) : MetaM (Option Cell) := do
+  let r := mkConst (if second then ``Reading.second else ``Reading.first)
+  let some pf ← (do
+    unless second do if let some n ← handName c "fails_" "_first" then return some (mkConst n)
+    return (← handName c "fails_" "").map fun n => mkApp (mkConst n) r) | return none
+  refutedByHand c (fun V S => mkApp3 (mkConst ``IndividualsOnly) V r S) pf "variables" s!"every_{tag}"
+/-- The refutations by hand in PM/WithoutRed/EveryReading.lean and Tagged.lean on the third reading where a class or a function stands for an
+    individual: the theorem, the types or kinds of the statement's letters, in order, and what they come to. -/
+def atOtherKinds : List (Name × Expr × List Expr × String × String) :=
+  let cls := [mkApp (mkConst ``Arg.cls) ind, ind, ind]
+  let kind (τ : Name) := mkApp (mkConst ``Arg.ind) (mkConst τ)
+  [(``PM.q33_13, mkApp (mkConst ``not_33_13_to_functions) (mkConst ``Reading.second),
+      [mkConst ``Ty.ind, mkApp (mkConst ``Ty.pred1) (mkConst ``Ty.ind)], "variables", "R a relation of individuals to functions φ!ẑ"),
+   (``PM.q38_2, mkConst ``fails_38_2_class, cls, "variables", "x a class, x ♀ y = c"),
+   (``PM.q38_22, mkConst ``fails_38_22_class, cls, "variables", "x a class, x ♀ y = c"),
+   (``PM.q38_23, mkConst ``fails_38_23_class, cls, "variables", "x a class, x ♀ y = c"),
+   (``PM.q38_3, mkConst ``fails_38_3_functions, [kind ``Tagged.X, kind ``Tagged.Y, mkConst ``Tagged.K], "orders",
+      "y a function of functions φ!ẑ, x a function of such y, x ♀ y = û(x!y)")]
+/-- the statement that the proposition fails there, for the systems for which the theorem has it -/
+def elsewhere (c : Name) : MetaM (Option Cell) := withCurrHeartbeats do
+  let some (_, pf, kinds, how, at_) := atOtherKinds.find? (·.1 == c) | return none
+  let .forallE _ sfTy b _ ← inferType pf | throwError "no family of systems: {pf}"
+  let ty ← withLocalDeclD `Sf sfTy fun Sf => do
+    let .forallE _ hTy _ _ := b.instantiate1 Sf | throwError "no condition: {pf}"
+    withLocalDeclD `hS hTy fun hS => do
+      let all ← withLocalDecl `V .default famTy fun V => do mkForallFVars #[V] (← statementAt c kinds V (mkApp Sf V))
+      mkForallFVars #[Sf, hS] (mkApp (mkConst ``Not) all)
+  let n := `RedMapThm ++ .mkSimple s!"elsewhere_{c.getString!}"
+  record n ty pf
+  return some { v := "N", how := how, at_ := at_, thm := n }
+/-- a proposition of ✱38 for individuals, from the proof n by hand; the condition on ♀, if the proof does not ask for it, is passed over -/
+def holds38ByHand (n c : Name) (cond : Expr → Expr → Expr) : MetaM (Option Cell) := attempt do
+  let (ty, pf) ← withLocalDecl `V .implicit famTy fun V =>
+    withLocalDecl `S .implicit (mkApp (mkConst ``Sys) V) fun S => withLocalDeclD `hS (cond V S) fun hS => do
+      let st ← statementFor c V S
+      forallTelescope st fun xs _ => do
+        let mut pf := mkApp3 (mkConst n) V S hS
+        for x in xs do
+          let .forallE _ d _ _ ← whnf (← inferType pf) | throwError "a letter too many"
+          if ← isDefEq d (← inferType x) then pf := mkApp pf x
+        return (← mkForallFVars #[V, S, hS] st, ← mkLambdaFVars (#[V, S, hS] ++ xs) pf)
+  let n := `RedMapThm ++ .mkSimple s!"spared_{c.getString!}_P3"
+  record n ty pf
+  return some { v := "S", how := "by hand", thm := n }
+/-- the proof written by hand in PM/WithoutRed/Given.lean or PM/WithoutRed/Domain.lean, for predicative letters and at individuals, with
+    apparent variables for individuals granted, or with those for functions too that the arguments presuppose -/
+def moreByHand (c : Name) : MetaM (Option Cell) := do
+  let some n ← handName c "pred_" "" | return none
+  let used := (← getConstInfo n).type.getUsedConstants
+  unless used.contains ``Presupposes do return none
+  let wide := used.contains ``Apparent.presupposed
+  let cond (V S : Expr) := mkApp3 (mkConst ``Presupposes) V (SpareRed.extent wide) S
+  let r ← if (key c).head! == "38" then holds38ByHand n c cond else handSpared n cond .pred c "P3" true
+  return r.map fun x => if wide then { x with how := "functions, by hand" } else x
+/-! ## The systems of the readings
+
+  A label is a theorem about all systems within a bound. That each of the three readings is one of them is a theorem too, and with it the
+  label is one about that system. -/
+inductive SystemOf where
+  | matrices
+  | onIndividuals
+  | within
+  /-- the systems to compare with those of the second and the third reading, in which F!(φ!ẑ, x), F and φ being assigned, is granted as a
+      function of x (PM/WithoutRed/Assigned.lean) -/
+  | assigned (third : Bool)
+def SystemOf.expr (V : Expr) : SystemOf → Expr
+  | .matrices => mkApp (mkConst ``sysMatrices) V
+  | .onIndividuals => mkApp (mkConst ``sysOnIndividuals) V
+  | .within => mkApp2 (mkConst ``sysWithin) V (mkConst ``Apparent.presupposed)
+  | .assigned third => mkApp2 (mkConst ``sysAssigned) V (toExpr third)
+/-- what the system grants at least, and what at most -/
+def SystemOf.bounds : SystemOf → List Name
+  | .matrices => [``low_matrices, ``matricesOnly_matrices, ``matrixIndividuals_matrices, ``individualsOnly_matrices]
+  | .onIndividuals => [``low_onIndividuals, ``matricesOnly_onIndividuals, ``individualsOnly_onIndividuals]
+  | .within => [``low_within, ``individuals_within, ``presupposes_within, ``individualsOnly_within, ``upToTwo_within]
+  | .assigned _ => [``low_assigned, ``presupposes_assigned, ``matricesOnly_assigned, ``individualsOnly_assigned]
+/-- the theorem t, of the systems within some bound, for this one, if the bounds above have it -/
+def SystemOf.instance? (s : SystemOf) (t : Name) : MetaM (Option (Expr × Expr)) := do
+  let meets (goal : Expr) : MetaM (Option Expr) := forallTelescope goal.headBeta fun xs g => do
+    let g ← Core.betaReduce g
+    for l in s.bounds do
+      let st ← saveState
+      let (ms, _, r) ← forallMetaTelescope (← inferType (mkConst l))
+      if ← isDefEq r g then return some (← mkLambdaFVars xs (← instantiateMVars (mkAppN (mkConst l) ms)))
+      st.restore
+    return none
+  let ty := (← getConstInfo t).type
+  if ty.bindingDomain! == famTy then
+    withLocalDecl `V .implicit famTy fun V => do
+      let S := s.expr V
+      let ty ← instantiateForall ty #[V, S]
+      let some pf ← (if ty.isForall && ty.bindingDomain!.isApp && [``Low, ``Presupposes].contains ty.bindingDomain!.getAppFn.constName then
+          return (← meets ty.bindingDomain!).map (mkApp3 (mkConst t) V S) else return some (mkApp2 (mkConst t) V S)) | return none
+      return some (← mkForallFVars #[V] (← Core.betaReduce (← inferType pf)), ← mkLambdaFVars #[V] pf)
+  else
+    let Sf ← withLocalDeclD `V famTy fun V => mkLambdaFVars #[V] (s.expr V)
+    let ty ← instantiateForall ty #[Sf]
+    let some h ← meets ty.bindingDomain! | return none
+    return some (← Core.betaReduce (← instantiateForall ty #[h]), mkApp2 (mkConst t) Sf h)
+/-- the label for this system; an error if it is not one of those that the label is about -/
+def SystemOf.check (s : SystemOf) (c : Name) (x : Option Cell) (tag : String) : MetaM Unit := withCurrHeartbeats do
+  let some x := x | return
+  let some (ty, pf) ← s.instance? x.thm | throwError "{c}: {x.thm} is not about {s.expr (mkConst ``Unit)}"
+  record (`RedMapThm ++ .mkSimple s!"{tag}_{c.getString!}") ty pf
+/-- The second reading, for predicative letters: what the theorem for matrices says of its system, or a proof by hand for individuals. The same
+    comes out where F!(φ!ẑ, x) is granted as a function of x. -/
+def secondPred (c : Name) (P1 : Option Cell) : MetaM (Option Cell) := withCurrHeartbeats do
+  if let some x := P1 then if let some (ty, pf) ← SystemOf.onIndividuals.instance? x.thm then
+    record (`RedMapThm ++ .mkSimple s!"second_{c.getString!}") ty pf
+    SystemOf.check (.assigned false) c x "secondA"
+    return x
+  let some n ← handName c "onIndividuals_" "" | return none
+  let some a ← handName c "assigned_" "" | throwError "no proof for F!(φ!ẑ, x): {c}"
+  for (s, tag, h) in [(SystemOf.onIndividuals, "second", mkConst n), (.assigned false, "secondA", mkConst a)] do
+    let (ty, pf) ← withLocalDecl `V .implicit famTy fun V => do
+      let pf := if tag == "second" then mkApp h V else mkApp2 h V (mkConst ``Bool.false)
+      return (← mkForallFVars #[V] (← statementFor c V (s.expr V)), ← mkLambdaFVars #[V] pf)
+    record (`RedMapThm ++ .mkSimple s!"{tag}_{c.getString!}") ty pf
+  return some { v := "S", how := "individuals, by hand" }
+/-- for predicative letters, matrices being granted -/
+def matricesPred (c : Name) : MetaM (Option Cell) :=
+  orElse (failsOnEvery c false "P1") <| orElse (spared c .pred (some false) "P1") <| orElse (simplified c .pred none 8000 "P1") <| orElse (absent c "P1") <|
+    orElse (byHand c .pred true "P1") (failsByHand c)
+/-- for the same, apparent variables being granted too -/
+def morePred (c : Name) : MetaM (Option Cell) :=
+  orElse (failsOnEvery c true "P3") <| orElse (moreByHand c) <| orElse (sparedMore c .pred) (simplified c .pred (some false) 8000 "P3")
+/-- The rows of ✱30 to ✱38 (docs/REDUCIBILITY_MAP_RELATIONS.md): any function (L) or a predicative one (P) for each letter, with no
+    comprehension (0), or with that of the first reading (1), the second (2) or the third (3); and what fails on the third for another kind
+    of argument (K). A label S carries over from the first reading to the third, and from any function to a predicative one, and a label N
+    the other way. -/
+def rowMore (c : Name) : MetaM Json := withTheReader Core.Context (fun c => { c with maxHeartbeats := 60 * 1000 * 1000 }) do
+  let t0 ← IO.monoMsNow
+  let isS (x : Option Cell) := (x.map (·.v)) == some "S"
+  let isN (x : Option Cell) := (x.map (·.v)) == some "N"
+  let step (s : String) : MetaM Unit := do
+    if let some f ← IO.getEnv "RED_MAP_TIMES" then
+      let h ← IO.FS.Handle.mk f .append
+      h.putStrLn s!"{c} {s} {(← IO.monoMsNow) - t0}"
+  -- a proof by hand for any letters, where matrices are granted, is one in four columns
+  let H ← byHand c .any true "L1"
+  -- what fails where matrices are granted, or apparent variables too, fails where nothing is, so that is asked first
+  let P1 ← if isS H then pure H else matricesPred c
+  let E ← if isN P1 then pure P1 else failsOnEvery c true "P3"
+  step "P1"
+  -- everything written out being granted
+  let W ← needed c .second true "L3"
+  step "W"
+  -- with no comprehension
+  let L0 ← if isN E then pure E else if isN W then pure W else
+    orElse (spared c .any none "L0") <| orElse (tableau c .any 4000 "L0") (needed c .second false "L0")
+  step "L0"
+  let P0 ← if isN E then pure E else if isS L0 then pure L0 else
+    orElse (spared c .pred none "P0") <| orElse (tableau c .pred 4000 "P0") <| orElse (needed c .pred false "P0") (tableau c .pred 20000 "P0")
+  step "P0"
+  let L0 := if L0.isNone && isN P0 then P0 else L0
+  let P1 := if isS P0 then P0 else P1
+  let P3 ← if isS P1 then pure P1 else if isN E && P1.isNone then pure E else morePred c
+  let P2 ← secondPred c P1
+  let K ← elsewhere c
+  -- the labels for the systems themselves
+  SystemOf.matrices.check c P1 "first"
+  SystemOf.within.check c P3 "third"
+  SystemOf.within.check c K "thirdK"
+  -- the same where F!(φ!ẑ, x) is granted as a function of x: for what fails by (e), and for the proofs in which no formula with an apparent
+  -- function is admitted to comprehension
+  if isN P3 || (P1.map (·.how)) == some "variables" then SystemOf.check (.assigned true) c P1 "thirdA"
+  else if isS P3 && !((P3.map (·.how)).getD "").startsWith "functions" then SystemOf.check (.assigned true) c P3 "thirdA"
+  step "P3"
+  let L1 ← if isS L0 then pure L0 else if isS H then pure H else if isN W then pure W else if isN P1 then pure P1 else
+    orElse (spared c .any (some false) "L1") (orElse (byCases c "L1") (simplified c .any none 8000 "L1"))
+  step "L1"
+  let L3 ← if isS L1 then pure L1 else if isN W then pure W else if isN P3 then pure P3 else orElse (sparedMore c .any) (simplified c .any (some false) 8000 "L3")
+  step "L3"
+  let A ← if isN W then keep c "written" (SpareRed.writtenAt c 300) else pure none
+  let cell (x : Option Cell) : Json := (x.getD { v := "O" }).json
+  let ms := (← IO.monoMsNow) - t0
+  if (← IO.getEnv "RED_MAP_WHY").isSome then IO.eprintln s!"{c}: {ms} ms"
+  return .mkObj ([("name", .str c.getString!), ("L0", cell L0), ("L1", cell L1), ("L3", cell L3), ("P0", cell P0), ("P1", cell P1), ("P2", cell P2), ("P3", cell P3)] ++
+    [("K", K), ("W", A)].filterMap fun (k, x) => x.map fun x => (k, cell (some x)))
 end RedMap
 
 set_option maxHeartbeats 1000000
@@ -473,9 +769,27 @@ set_option maxRecDepth 100000
   let some out ← IO.getEnv "RED_MAP_OUT" | throwError "RED_MAP_OUT is not set"
   let h ← IO.FS.Handle.mk out .write
   liftTermElabM do
+    if chapters.any fun k => ((k.splitOn ".").head!.toNat?.getD 0) ≥ 30 then
+      for c in SpareRed.rules do
+        let (ty, pf) ← withCurrHeartbeats <| SpareRed.spare c .pred (some false) true (some false)
+        RedMap.record (SpareRed.ruleName c) ty pf
     for c in ← RedMap.propositions do
       let k := RedMap.key c
       unless chapters.contains k.head! || chapters.contains (k.head! ++ "." ++ ((k[1]!.take 1).toString)) do continue
-      h.putStrLn (← RedMap.row c).compress
+      if let some cells := ← IO.getEnv "RED_MAP_CELLS" then
+        let t0 ← IO.monoMsNow
+        let mut out := [("name", Json.str c.getString!)]
+        for k in cells.splitOn "," do
+          let v ← match k with
+            | "L3" => RedMap.sparedMore c .any
+            | "P3" => RedMap.morePred c
+            | "P1" => RedMap.matricesPred c
+            | _ => pure none
+          out := out ++ [(k, (v.getD { v := "O" }).json)]
+        h.putStrLn (Json.mkObj (out ++ [("ms", toJson ((← IO.monoMsNow) - t0))])).compress
+        h.flush
+        continue
+      let more := (k.head!.toNat?.getD 0) ≥ 30
+      h.putStrLn (← if more then RedMap.rowMore c else RedMap.row c).compress
       h.flush
   h.putStrLn "done"

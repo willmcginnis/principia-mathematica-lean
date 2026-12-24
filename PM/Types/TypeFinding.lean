@@ -1086,7 +1086,7 @@ theorem found_iff {p : Form} {ls ss : List Nat} {ps qs : List (Pat Unk)} (w : p.
 /-- x ∈ x, V ∈ V with one determination, and t'α = t₀'α: nothing. -/
 theorem check_found_none : find (.mem (.letter 0) (.letter 0)) = none ∧ find (.mem (.univ 0) (.univ 0)) = none ∧
     find (.eq (Sign.letter 0).t (Sign.letter 0).t0) = none := ⟨rfl, rfl, rfl⟩
-/-- V ∈ V with two: the second is one kind up. -/
+/-- V ∈ V with two: the second is a class of things of the kind of the first. -/
 theorem check_found_univ : found (.mem (.univ 0) (.univ 1)) [] [0, 1] =
     some ([], [.unk (.sign 0), .cls (.unk (.sign 0))]) := rfl
 set_option maxRecDepth 2000 in

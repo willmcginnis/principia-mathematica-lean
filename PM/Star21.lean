@@ -2,8 +2,8 @@ import PM.Star20
 /-!
   ✱21: general theory of relations (1910 print, pp. 211–216; summary pp. 211–213, definitions p. 213,
   numbered propositions pp. 213–216). The print has 48 numbered propositions, ✱21·1 to ✱21·71. 46 are
-  proved here. ✱21·631 and ✱21·632 concern significance and are built into the syntax, as ✱20·631,
-  ✱20·632 (and ✱10·121, ✱10·122) are.
+  proved here. ✱21·631 and ✱21·632 concern significance and are built into the syntax, as ✱20·631
+  and ✱20·632 are (PM/Star20.lean).
 
   "The proofs of the propositions of this number are usually omitted, since they are exactly analogous
   to those of ✱20, merely substituting ✱12·11 for ✱12·1, and propositions in ✱11 for propositions in

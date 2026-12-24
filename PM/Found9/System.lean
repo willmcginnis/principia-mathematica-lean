@@ -10,7 +10,7 @@ import PM.Found9.Syntax
     ✱9·13  In any assertion containing a real variable, this real variable may be turned into an
            apparent variable of which all possible values are asserted to satisfy the function in
            question.                                             Pp   (`Thm9.gen`)
-    ✱9·14, ✱9·15 (types and significance): built into the syntax (PM/Found9/Syntax.lean).
+    ✱9·14 and one half of ✱9·15 (types and significance): built into the syntax (PM/Found9/Syntax.lean).
   Before these, ✱9 assumes "the primitive ideas and propositions of ✱1 as applied to elementary
   propositions" (p. 134): ✱1·2–✱1·6 for elementary p, q, r (`Thm9.taut` … `Thm9.sum`); ✱1·1 is ✱9·12.
 

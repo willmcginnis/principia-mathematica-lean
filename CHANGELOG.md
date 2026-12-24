@@ -10,29 +10,171 @@ when a claim is withdrawn, **minor** for new results (new figures, rows or pages
 changes no figure and no claim; a change to layout alone, with nothing withdrawn, is minor if it adds a page
 and a patch otherwise. The latest version and its date are also in [CITATION.cff](CITATION.cff).
 
-## 11.0.0 — 2026-12-23
+## 12.0.0 — 2026-12-24
 
-Ordinal couples and the class 2ᵣ: ✱55 and ✱56 (Vol I, pp. 383–403), all 126 numbered propositions and the 5 definitions. With
-them Section A of Part II, "Unit classes and couples" (✱50–✱56), is formalized: 348 propositions and 11 definitions. 1,725 of
-the 3,235 numbered assertions of Volume I are proved. No released Lean statement changes. We withdraw claims about the
-generality of helper lemmas and which lemmas the released proofs used, so it is a major release.
+The first three chapters of Section B of Part II are new: the classes contained in a class (✱60), the relations contained in a
+relation (✱61), and ∈ as a relation (✱62). With them 1,844 of the 3,235 numbered assertions of Volume I are proved. Two further
+results are about types:
 
-- **Claims withdrawn: what the ledgers of ✱38 to ✱54 say of the helper lemmas.** The proofs and the lists of the propositions
-  that they use are as they were.
-  - **How general a lemma is.** Descriptions left out a condition: that a predicative function gives a letter, that an
-    expression is extensional, that a function preserves identity, that a relation belongs to a function, or that the lemma
-    is only for values of the apparent variables. So they said more than the lemmas prove. We compared the description of
-    every helper lemma of these ledgers with its Lean statement and revised 172 of 416, some of them only to use
-    the same words everywhere. That changes 263 rows.
-  - **Which lemma a proof uses.** Five rows of ✱40 (✱40·36, ✱40·5, ✱40·51, ✱40·52 and ✱40·53) named as used an analogue that the
-    proof does not use.
-  - **In which direction.** Ten rows of ✱41 and ✱51 to ✱54 described the inference by ✱10·23 in the wrong direction.
-  - In all, the explanations in 27 rows are changed.
-- **Each condition now has a standard phrase,** listed in data/README.md, "How a helper lemma is described". A test reads the
-  Lean statement of every helper lemma named in the ledgers from ✱38 on, and asks for the phrase of each condition that it
-  finds. It does not judge whether the phrase is said of the right letter, or the rest of a description.
-- **Not proved:** that 0, 1 and 2, as this section defines them, are cardinal numbers, or that 2ᵣ is an ordinal number. PM leaves
-  both for later (pp. 363, 376 and 395).
+- **Typical ambiguity.** PM proves a proposition once, say of individuals, and then uses it at higher types. Put any one type for
+  that of individuals throughout a finite proof from ✱1, ✱10 and ✱12, and change the other types to match: that the result is
+  again a proof is now a theorem. Its proof is short, because the library states each of its rules for every type, as PM assumes
+  of its primitive propositions (p. 172). In the library's own system a formula that is a theorem whatever its variables range
+  over is still one after such a change. If that system also has an axiom of comprehension, by which a formula of suitable order
+  has a function equivalent to it, there is a further condition.
+- **Significance, a pilot.** For a small part of PM's signs it can now be proved when a formula printed without types can be
+  read, that is, when the types of its parts fit together. The definition of this is ours.
+
+Nothing of ✱63 to ✱65, on relative types, is counted as proved. Five of their propositions, one of them only in a special
+case, are examples in the pilot.
+
+No released Lean statement changes. One released claim is withdrawn, so it is a major release: that the syntax of the library has
+✱9·15 and ✱10·122 built in. Both say that if there is a proposition φa there is a function φx̂, "and vice versa". The syntax has
+the first half built in and not the "vice versa".
+
+### Sub-classes, sub-relations and membership: ✱60, ✱61 and ✱62 (Vol I, pp. 404–418)
+
+All 119 numbered propositions and the nine definitions.
+
+- **✱60, the classes contained in a class** (47 propositions). Cl'α is the class of all classes contained in α, and Cl ex'α the class
+  of those that have members. A class has one member exactly when it is the only member of its Cl ex (✱60·38).
+- **✱61, the relations contained in a relation** (44 propositions). PM omits the proofs as "exactly analogous to those in ✱60"
+  (p. 412). Most of ours follow those of ✱60. ✱61·371 to ✱61·373, ✱61·38 and ✱61·391 use propositions of ✱56.
+- **✱62, ∈ as a relation** (28 propositions). PM uses one sign for this relation and for the ∈ of ✱20, and says that no harm comes
+  of it (p. 414). Lean has a sign for each, and ✱62·1 says that they are equivalent. `check_star62_new_meaning` proves seven further
+  propositions with the new meaning of ∈. Three of them keep the premise that they have in the chapter, and four need none. ∈²,
+  which PM calls "strictly meaningless" and allows (p. 416), is ∈ ❘ ∈ with the referent and the relatum of the second ∈ each one
+  type above those of the first.
+- **52 of the 119 have premises that PM does not print** (docs/FIDELITY.md, "Conditions that PM does not print"): 24 of ✱60, 22 of ✱61
+  and six of ✱62. All are of one kind. For each of one, two or four letters, a predicative function must give that letter. PM
+  proves that every class and every relation is given by some predicative function (✱20·151, ✱21·151). Some Lean functions of the
+  required type are given by none. For each of the 63 letters a counter-model shows that without its premise the proposition is not
+  a theorem for all Lean functions.
+- **No formula is corrected,** but for the dots after ⊢ in ✱61·55 and ✱61·56. No proof takes a variable that the formula does not
+  show.
+- **Things of every kind.** The letters stand for individuals or functions, classes, or relations, and for classes and relations of
+  these. PM/KindParts.lean and PM/KindReferents.lean have the forms of earlier results that the three chapters need. No rule or
+  primitive is added. The proofs use PM's axiom of reducibility, and none of Lean's axioms. Each proposition has a ledger row.
+- **The text.** docs/FIDELITY.md has five slips of the print, two of them in statements and there only in the dots, and the places
+  where the Gutenberg transcription differs from the print. An AI model read the page images, and a person's check is still to come.
+
+### Typical ambiguity (Vol I, pp. 68 and 172; Vol II, pp. xii–xiv)
+
+PM says that "so long as the number of individuals is not asserted, but is merely assumed hypothetically, we may replace the type of
+individuals by any other type, provided we make a corresponding change in all the other types occurring in the same context" (p. 68).
+[docs/TYPICAL_AMBIGUITY.md](docs/TYPICAL_AMBIGUITY.md) has the theorems. They are row B16 of docs/PM_CLAIMS.md, new and "partly checked".
+
+- **For finite proofs.** The library now has formulas and proofs from ✱1, ✱10, ✱12·1 and ✱12·11 as finite data. The raised proof has the
+  lines of the old one in the same order, with the types changed and nothing else (`QProof.lines_raise`).
+- **For the library's system.** The library takes the variables of each type from a type of Lean, and a choice of these is called a
+  family of variables. Put any one type for the type of individuals in all the variables of a formula at once. If the formula is a
+  theorem at every family, so is the new one. For ✱1 and ✱10, with or without ✱12·1 and ✱12·11, there is no further condition
+  (`QThm.raise`). To have the formula at one family alone is not enough to have the new one there (`raise_needs_every_family`).
+- **With an axiom of comprehension,** which PM does not state as such, there is a condition. All theorems of one system go to
+  theorems of another exactly when the instances of comprehension, ✱12·1 and ✱12·11 in the first, with their types changed, are
+  theorems of the second (`QThm.raise_iff`). This is so if the second system has all three, in any of the four styles, that is,
+  readings of "predicative" (`QThm.raise_full`).
+- **For classes and relations in the place of individuals.** What has a finite proof is also a theorem of classes, relations, classes
+  of classes and so on, given by predicative functions, in a system with ✱12·1 and ✱12·11 (`QProof.at_kind`).
+- **There is no rule for going down.** In every system with ✱12·1 and ✱12·11, ∃!2 is a theorem for predicative functions, given
+  something they are functions of. For individuals it is not one at every family of variables, even given an individual
+  (`two_has_no_way_back`).
+- **One half of adequacy.** A finite proof gives a theorem of the library's system, if that system has ✱12·1 and ✱12·11 wherever the
+  finite calculus is allowed them (`QProof.toQThm`). Not proved: that what the library proves at every family of variables has a
+  finite proof.
+- **Which primitive propositions.** The page compares both calculi with PM's alternative method (p. 144). ✱11·07 is proved in the
+  library's system. ✱10·121 and ✱10·122, on significance, are neither rules nor theorems (see "Claim withdrawn", below). ✱9's own
+  method is not treated.
+
+### Significance, a pilot
+
+PM prints most formulas without types, and says of some that each is "true whenever it is significant" (p. 419).
+[docs/SIGNIFICANCE.md](docs/SIGNIFICANCE.md) treats this for a small part of PM's signs. It is row B17 of docs/PM_CLAIMS.md, new and "partly checked".
+
+- **The definition is ours.** Each letter has a kind: term, class, relation and so on. Each occurrence of V, Λ, 1 or 2 has a number,
+  and to each number belongs one kind. V and Λ are then classes of things of that kind, and 1 and 2 are classes of such classes. With
+  these kinds a formula can be read or it cannot. This rests on a table of what each sign asks of its parts. The page says for each
+  sign what we go by in PM.
+- **✱63·5, ✱63·16, ✱64·231, ✱65·2, and ✱65·13 with 1.** For each the exact condition is proved, and that the proposition is a theorem
+  wherever it can be read. So is the step that PM takes by ✱63·108 in the proof of ✱65·2 (p. 436). "Theorem" means here:
+  a theorem of every system with ✱12·1 and ✱12·11, for all admissible values of all letters, unused ones included. The value of a
+  letter for a class or a relation is admissible if the system proves it identical with one that a predicative function gives.
+- **Two of PM's warnings are proved with examples.** ✱10·14 is not always significant when its hypothesis is (p. 146). And p and p ⊃ q
+  can each be true whenever they are significant, while q is significant and false: in our example, in a model with one individual
+  (Vol. II, p. 35).
+- **A function finds the kinds** at which a formula can be read, or that there are none, and is proved right in both cases
+  (`find_some`, `find_none`).
+- **Not in it:** general functions φx, classes ẑ(φz), descriptions, Nc and orders.
+
+### Claim withdrawn: that ✱9·15 and ✱10·122 are built into the syntax
+
+✱9·15 is ✱10·122: "If, for some a, there is a proposition φa, then there is a function φx̂, and vice versa" (pp. 138 and 146).
+docs/PM_CLAIMS.md (A12), docs/ARCHITECTURE.md, docs/PROGRESS.md and other pages said that the syntax of the library has this built
+in.
+
+- **Only the first half is.** A proposition φa is written by giving a function φx̂ an argument, so the function is there.
+- **The "vice versa" is not.** It would give every function an argument, and in the library a type may have nothing in it. The
+  theorems are as they were: where a proof needs a thing of some type, the Lean theorem takes one.
+- **No count changes.** ✱9·15 is a primitive proposition and ✱10·122 is counted among the rules in words. Neither has been counted
+  as proved, and docs/PROGRESS.md now lists them among the exceptions in Part I.
+- **What stands.** ✱9·14, which is ✱10·121, is built in: a function takes arguments of one type, and φa is a formula for everything
+  of that type and for nothing else. So is ✱10·221. ✱20·631, ✱20·632, ✱21·631 and ✱21·632 say the same as ✱10·121 and ✱10·122 of classes
+  and relations. They are built in whole, since there always is a class to put for the letter, such as x̂(x = x), and likewise a relation.
+- **Also corrected.** The pages put ✱9·131 and ✱9·6 to ✱9·63 down to Lean's typing. ✱9·131 is PM's definition by steps of "being of the
+  same type". The types of the library take its place, and that the two agree is not proved. By ✱9·6, (x) . φx, (∃x) . φx and
+  their negations are of the same type; here all propositions are of one Lean type. ✱9·61 to ✱9·63 say that functions such as
+  φx̂ ∨ ψx̂ exist, and these can be written directly.
+
+### Other changes, and what is not done
+
+- **The check by changed statements** ([docs/STATEMENT_MUTATION.md](docs/STATEMENT_MUTATION.md)). The full run, on `86fe081`,
+  rejected all 23,465 changed statements ("mutants") of the 2,099 statements that the check takes, 550 mutants of 119 statements of
+  ✱60 to ✱62 among them, and left none undecided. The files on types have no statement that is changed for the mutants. The run finds
+  none of 7,690 hypotheses unused in 6,755 theorems. It compiled 1,034 copies, each with one hypothesis replaced by `True` or one
+  class argument removed, and none is accepted.
+- **docs/VERIFICATION.md names a result of the companion project** proof-checking-across-foundations. Its checker accepts one file with
+  2,231 of the 2,282 theorems whose names begin with `PM.` in release 3.0.0, all 744 numbered propositions that release proves among
+  them.
+- **docs/FORMALIZATION_COMPARISON.md** compares how types are treated in L. Pommeret's formalization and in ours, and lists the
+  numbered rules of his ramified system.
+- **Six short proofs** in `Arity.two`, `QModel.relabel`, `no_all2` and `even_` now use pattern matching or a case split, to avoid
+  relying on eta for structures. No statement changes.
+- **Not done.** ✱60 to ✱62 have no export names yet, and neither reducibility map covers ✱40 to ✱43, ✱50 to ✱56 or ✱60 to ✱62. The next
+  chapter is ✱63, the first on relative types.
+
+<details><summary>Figures measured again: build, axioms, ledger rows, kernel census</summary>
+
+With the figure of 11.0.0 in brackets; docs/VERIFICATION.md, docs/TYPES_DESIGN.md and docs/KERNEL_CENSUS.md have them. 142
+build jobs (131); 6535 names in AxiomCheck.lean (6035), 6528 of them with no axioms (6028), and the same 7 others; 11656
+declarations under PM (10264) plus 169 private declarations (137) in AllAxioms.lean, of which the same 40 use an axiom; 1870
+PM propositions in RedCheck.lean (1751), 1496 of which use reducibility (1377); 594 declarations, besides the rule itself,
+that are not PM propositions and use comprehension (524); 1612 ledger rows of ✱11–✱62 checked (1493) and the same 36 of
+✱9's own ledger; 531 check theorems (482); 4021 derivation theorems in the kernel census (3771), and 7600 declarations in
+their closure (7020), 72 of them used at a universe level above `Type` (64). The eight more are auxiliary declarations that Lean
+generates, one of them for the older type `PM.Arg`.
+
+</details>
+
+## 11.0.0 — 2026-12-24
+
+Section A of Part II, "Unit classes and couples" (✱50–✱56), is complete: ✱55 and ✱56 are new, and 1,725 of the 3,235 numbered
+assertions of Volume I are proved. Two results are about the axioms of reducibility:
+
+- PM's remark that the axiom can be proved if there are classes (p. 60) is checked, on assumptions that are stated below.
+- A second map records proofs and counterexamples for the propositions of ✱30 to ✱38 without the axioms, on three readings of
+  "predicative". In the axioms' place, functions that the reading calls predicative are granted, with some restrictions. For many
+  of the propositions there is no result on the first two readings.
+
+No released Lean statement changes, but we withdraw claims, so it is a major release: what the ledgers of ✱38 to ✱54 said of
+how general some helper lemmas are and which of them the proofs use, and that sentences of ✱12 on pp. 171 and 174 agree with the
+Introduction's definition of "predicative".
+
+### Ordinal couples and the class 2ᵣ: ✱55 and ✱56 (Vol I, pp. 383–403)
+
+All 126 numbered propositions and the 5 definitions. With them Section A has all its 348 propositions and 11 definitions. It
+is not proved that 0, 1 and 2, as this section defines them, are cardinal numbers, nor that 2ᵣ is an ordinal number. PM leaves
+both for later (pp. 363, 376 and 395).
+
 - **✱55, ordinal couples** (79 propositions). The couple x ↓ y is a relation. It holds of z and w exactly when z = x and w = y
   (✱55·13). To conclude that it holds of x and y themselves, ✱55·132 in Lean requires predicative functions that give x and
   y. Two couples are identical if and only if their first terms are identical and their second terms are (✱55·202).
@@ -59,35 +201,146 @@ generality of helper lemmas and which lemmas the released proofs used, so it is 
 - **The text.** docs/FIDELITY.md has notes on the two chapters: fourteen slips of the print, and where the Gutenberg
   transcription differs from the print. Seven slips occur in six statements. Three concern opening dots, including one in
   ✱55·281, which also has the wrong sign. An AI model read the page images, and a person's check is still to come.
-- **The full statement mutation now finishes on every statement.** The check changes each statement in one place and asks
-  whether its proof still fits.
-  - During development the check did not finish on seven statements of ✱55. From ✱38 on it had compared by a method without a
-    bound. It now uses the faster method there too, and stops the slower one after a fixed number of steps.
-  - A kernel error in a direct comparison formerly counted as a rejection. It now leaves the comparison undecided.
-  - The full run rejected all 22,915 mutants of 1,980 selected statements against their original proof terms, with none
-    undecided. The 21,466 shared with 10.0.0 retained their verdicts.
-  - The run fails if the statements and mutants of a module are not those listed for it, by their numbers and a digest. The
-    side-by-side comparison of the two methods also fails if a statement has no mutant.
-  - When the proof scripts of ✱1–✱5 are run on the mutants, only an error in the theorem counts as a rejection. A mutant that
-    cannot be classified or written out, and a run that Lean gives up, fail the check.
-- **docs/STATEMENT_MUTATION.md is corrected.** It says which theorems the check takes, generated lifts and helpers among them;
-  what a surviving mutant does and does not show; and that the test on the generated files compares them with the
-  repository's data, not with the printed text.
+
+### If there are classes, the axiom of reducibility can be proved (Vol I, pp. 60–61)
+
+PM says so in passing, and it is checked here: [docs/CLASSES_GIVE_REDUCIBILITY.md](docs/CLASSES_GIVE_REDUCIBILITY.md). Row B12 of
+docs/PM_CLAIMS.md goes from "not attempted" to "checked"; 39 of the 79 rows are checked now.
+
+- **The remark is right.** Suppose that every function determines a class, that "x belongs to α" is of the lowest order for x
+  whatever function determined α, and that each formula of that order without bound variables has an equivalent predicative
+  function (the rule of comprehension). Then ✱12·1 is a theorem at every type, by PM's proof. With relations the same proof
+  gives ✱12·11. The assumptions are compatible. Classes and relations as a third kind of object are our reconstruction:
+  PM's own system has none.
+- **The axiom is the smaller assumption,** as PM says too. ✱12·1 and ✱12·11 do not prove that there is a class of all
+  individuals, as an object. About functions the two assumptions prove the same formulas, where the variables for classes
+  have the range of those for predicative functions and the identity of classes with the same members is not assumed.
+- **What the proof uses.** ✱12·1 is not a theorem if classes and relations count as one order higher, and membership with
+  them; nor if a function determines a class or relation only at the orders at which comprehension admits it, and
+  membership has the order of the class or relation; nor if comprehension does not apply to formulas with x ∈ α or xRy.
+  Relations alone are enough for ✱12·1: for some R, φx is equivalent to xRx.
+- **With the identity of classes with the same members** the comparison about functions is false in Lean, because one
+  variable can serve there as a function and as a class. For formulas written out with separate variables the page argues
+  that it holds. That argument is on paper and is not checked in Lean.
+- **Earlier work.** G. Landini gave the deduction in symbols in 1998. The page lists what he, W. Goldfarb and others have
+  said, and which works we have not read.
+- **New files:** PM/Reducibility/ClassTypes.lean, PM/Reducibility/ExistenceOfClasses.lean and
+  PM/Reducibility/ClassContrasts.lean. Their theorems use no axiom of Lean.
+- **Four proofs** can now be followed by a checker without eta for unit-like types: those of `lvl_iff_order`,
+  `lvlArg_iff_orderArg`, `trap_unit` and `trap_unit_compr`.
+
+### Which propositions of ✱30 to ✱38 need the axioms of reducibility
+
+A second map, [docs/REDUCIBILITY_MAP_RELATIONS.md](docs/REDUCIBILITY_MAP_RELATIONS.md), for the 471 numbered propositions of these chapters
+whose proofs here use ✱12·1 or ✱12·11.
+
+- **Three readings, and a formal system for each.** What a predicative function is can be read in PM in three ways, given in the
+  table. For each there is a system with the logic of ✱1 to ✱11 and PM's definitions, without the axioms, in which every formula
+  on a stated list agrees with some φ!. That is our addition. With the axioms the three systems have the same theorems.
+- **Two restrictions of these systems.** The second and the third have no general rule by which F!(φ!ẑ, x), F and φ being assigned, is
+  a predicative function of x (p. 55). In none of the three is a statement F!{x̂(xRy)} about a class granted in general as a
+  predicative function of y, or F!{ŷ(xRy)} as one of x. By ✱20·01 these have an apparent function whatever F is, so that they are
+  another thing than the assignment of p. 55.
+- **The result,** with individuals for PM's terms, and a variable for a predicative function in place of each letter for a class
+  or a relation:
+
+  | Reading used to choose the formulas admitted to comprehension, subject to these restrictions | Not theorems | Theorems | No result recorded |
+  |---|---|---|---|
+  | 1. a matrix (p. 172) | 244 | 113 | 114 |
+  | 2. for individuals, a first-order function, and for other arguments a matrix (our reconstruction from pp. 171 and 174) | 202 | 114 | 155 |
+  | 3. a function whose apparent variables its arguments presuppose (Introduction, p. 57) | 14 | 454 | 3 |
+
+  "No result recorded" means that the map records neither a Lean proof nor a Lean refutation for these arguments in this system.
+- **The 14** are ✱37·351·354·71·711·712·713 and ✱38·1·101·11·12·13·131·21·24. Suppose that the third system granted F!{x̂(xRy)} as a
+  predicative function of y for every F and R. Then F!{ŷ(xRy)} would be given as one of x, by way of the converse of R
+  (`context_conv`), and ✱37·71·711·712·713 would be theorems of it: ✱37·71 and ✱37·712 by the first (`given_37_71`,
+  `given_37_712`), ✱37·711 and ✱37·713 by the second (`given_37_711`, `given_37_713`). For the other ten this has not been asked.
+- **✱33·13,** x ∈ D‘R . ≡ . (∃y) . xRy, is not a theorem of the first two systems. In the third it is one for predicative
+  relations between individuals, and not for those of individuals to first-order predicates φ!ẑ. ✱38·2, ✱38·22, ✱38·23 and ✱38·3
+  fail there too where a class or a function stands for an individual. Other propositions may.
+- **This is no objection to PM,** which has both axioms. The page traces ✱37·351 through ✱20·3 to ✱12·1, and explains the implicit
+  use of ✱21·3, and hence of ✱12·11, at ✱38·1.
+- **Claim withdrawn: that three sentences of ✱12 agree with the Introduction's definition of "predicative",** by which a function is
+  predicative if it is of the lowest order that its arguments allow (p. 56). docs/PM_CLAIMS.md (B4) said so of one on p. 171, and
+  docs/TYPES_DESIGN.md of two on p. 174.
+  - The sentence on p. 171 and the first on p. 174 may say only that predicative functions of individuals are among the first-order
+    functions. The new map has both ways of reading them.
+  - The other on p. 174 is about functions of two variables. It says "to a matrix", which is the definition of p. 172.
+  - That the definitions of pp. 56 and 172 disagree, which B4 records, stands.
+- **Lean.** Eleven new modules in PM/WithoutRed/, with three new structures (`Limit.struct`, `Exchange.struct`, `Tagged.struct`), and
+  additions to six. None of the new theorems uses an axiom of Lean. The header of PM/WithoutRed/Periodic.lean now names the
+  class contexts that `Fo` admits.
+- **Programs and data.** scripts/reducibility_map/relations_map.py finds the labels, and Lean's kernel checks each proof and each refutation.
+  data/reducibility_map_relations.json has them, and tests/test_reducibility_map_relations.py compares the page with the data. No
+  label of the map of ✱12 to ✱25 changes.
+
+### The check by changed statements
+
+The check makes one change at a time in a statement and asks whether the original proof still fits
+([docs/STATEMENT_MUTATION.md](docs/STATEMENT_MUTATION.md)).
+
+- **The full run,** on `a6a6271`, reached a verdict on every changed statement ("mutant") of the 1,980 statements that the check
+  takes. It rejected all 22,915 of them against the original proof terms. The 21,466 shared with 10.0.0 retained their verdicts.
+- **Hypotheses.** The run finds none of 7,034 hypotheses unused in 6,232 theorems. It compiled 972 copies, each
+  with one hypothesis replaced by `True` or one class argument removed, and none is accepted. The work on classes and the second map have hypotheses to test, but no statement that is
+  changed for the mutants.
+- During development the check did not finish on seven statements of ✱55. From ✱38 on it had compared by a method without a
+  bound. It now uses the faster method there too, and stops the slower one after a fixed number of steps.
+- A kernel error in a direct comparison formerly counted as a rejection. It now leaves the comparison undecided.
+- The run fails if the statements and mutants of a module are not those listed for it, by their numbers and a digest. The
+  side-by-side comparison of the two methods also fails if a statement has no mutant.
+- When it searches a proof for one hypothesis, the program now looks only once at a part that occurs at many places, as many do
+  in the proofs of the second map. The quick runs with and without this change gave the same results.
+- Where a hypothesis of a helper in a `where` clause is replaced by `True`, the proof that calls the helper can fail too. The full
+  run took this for a fault of its own. It now looks for an error in the helper's own proof, and fails if there is none.
+- When the proof scripts of ✱1–✱5 are run on the mutants, only an error in the theorem counts as a rejection. A mutant that
+  cannot be classified or written out, and a run that Lean gives up, fail the check.
+- **docs/STATEMENT_MUTATION.md is corrected.** It says which theorems the check takes, generated lifts and helpers among them,
+  as docs/VERIFICATION.md now does too; what a surviving mutant does and does not show; and that the test on the generated files
+  compares them with the repository's data, not with the printed text.
+
+### Other corrections, and what is not done
+
 - **Corrected: the docstring of ✱14·15** (PM/Star14.lean). It said that line (2) is the lemma `qdescAt`. The proof has the steps of that
   lemma, written out.
 - **Corrected: docs/FIDELITY.md on ✱53 and ✱54.** The lists of places where our proofs depart from PM's read as complete. They now
   say that they give the larger departures only.
-- **Two new test files.** One is the test of the ledgers' descriptions above. The other checks Lean docstrings for signs of
-  truncation or placeholders.
-- **Not done.** ✱55 and ✱56 have no export names yet, and docs/REDUCIBILITY_MAP.md does not cover ✱30–✱56. The next chapter is ✱60.
+- **Not done.** ✱55 and ✱56 have no export names yet, and neither map covers ✱40 to ✱43 or ✱50 to ✱56. The next
+  chapter is ✱60.
 
-<details><summary>Figures measured again: build, axioms, ledger rows</summary>
+### Claims withdrawn: what the ledgers of ✱38 to ✱54 say of the helper lemmas
 
-With the figure of 10.0.0 in brackets. 117 build jobs (113); 5420 names in AxiomCheck.lean (4968), 5413 of them with no axioms
-(4961), and the same 7 others; 8565 declarations under PM (8093) plus 100 private declarations (84) in AllAxioms.lean, of which
-the same 40 use an axiom; 1751 PM propositions in RedCheck.lean (1625), 1377 of which use reducibility (1251); 405
-declarations, besides the rule itself, that are not PM propositions and use comprehension (306); 1493 ledger rows of ✱11–✱56
-checked (1367) and the same 36 of ✱9's own ledger; 482 check theorems (468).
+The proofs, and the lists of the propositions that they use, are as they were.
+
+- **How general a lemma is.** Descriptions left out a condition: that a predicative function gives a letter, that an
+  expression is extensional, that a function preserves identity, that a relation belongs to a function, or that the lemma
+  is only for values of the apparent variables. So they said more than the lemmas prove. We compared the description of
+  every helper lemma of these ledgers with its Lean statement and revised 172 of 416, some of them only to use
+  the same words everywhere. That changes 263 rows.
+- **Which lemma a proof uses.** Five rows of ✱40 (✱40·36, ✱40·5, ✱40·51, ✱40·52 and ✱40·53) named as used an analogue that the
+  proof does not use.
+- **In which direction.** Ten rows of ✱41 and ✱51 to ✱54 described the inference by ✱10·23 in the wrong direction.
+- **Rows changed.** Twelve more rows now name such a condition in the explanation that stands before the list of helper lemmas.
+  With the five and the ten, that explanation changes in 27 rows, and 24 of these are among the 263. In all, 266 rows change.
+- **The same in docstrings.** The docstrings of twelve lemmas and one definition for ✱40 to ✱54, two sentences of
+  docs/ARCHITECTURE.md and one of docs/FIDELITY.md (on ✱54·26) spoke of the letters that predicative functions give, or of
+  "every x". The Lean statements are about the values of the apparent variables. A letter that a predicative function gives is
+  identical with such a value, and need not be one.
+- **Each condition now has a standard phrase,** listed in data/README.md, "How a helper lemma is described". A test reads the
+  Lean statement of every helper lemma named in the ledgers from ✱38 on, and asks for the phrase of each condition that it
+  finds. It does not judge whether the phrase is said of the right letter, or the rest of a description. A second new test
+  checks Lean docstrings for signs of truncation or placeholders.
+
+<details><summary>Figures measured again: build, axioms, ledger rows, kernel census</summary>
+
+With the figure of 10.0.0 in brackets; docs/VERIFICATION.md, docs/TYPES_DESIGN.md and docs/KERNEL_CENSUS.md have them. 131
+build jobs (113); 6035 names in AxiomCheck.lean (4968), 6028 of them with no axioms (4961), and the same 7 others; 10264
+declarations under PM (8093) plus 137 private declarations (84) in AllAxioms.lean, of which the same 40 use an axiom; 1751
+PM propositions in RedCheck.lean (1625), 1377 of which use reducibility (1251); 524 declarations, besides the rule itself,
+that are not PM propositions and use comprehension (306); 1493 ledger rows of ✱11–✱56 checked (1367) and the same 36 of
+✱9's own ledger; 482 check theorems (468); 3771 derivation theorems in the kernel census (3259), and 7020 declarations in
+their closure (6110), 64 of them used at a universe level above `Type` (53). When that closure is checked again, the kernel
+unfolds a theorem, core's `Eq.symm`, in two proofs, `fi_written` and `fi_written2`. In 10.0.0 it unfolded no theorem there.
 
 </details>
 
