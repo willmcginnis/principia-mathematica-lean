@@ -263,6 +263,11 @@ class Crash(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertIn("statement mutation: no unexpected finding", out)
 
+    def test_the_time_names_the_number_of_jobs(self):
+        """The time of a full run says little without it, and the number is the machine's if none is given."""
+        self.assertRegex(run_full(REFUSED)[1], r"(?m)^wall time: \d+ s with --jobs 1 \(lake build ")
+        self.assertRegex(run_full(REFUSED, mode="--quick")[1], r"(?m)^wall time: \d+ s \(lake build ")
+
     def test_a_crash_fails(self):
         for rc, errs in ((-9, set()), (137, set()), (1, set()), (-9, {5}), (0, {5})):
             with self.subTest(rc=rc, errs=errs):

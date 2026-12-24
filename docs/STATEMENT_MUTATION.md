@@ -538,7 +538,7 @@ The rows up to ✱56 have the counts of release 11.0.0's full run. Part 1 finds 
 theorems. It compiled 1034 copies, each with one hypothesis replaced by `True` or one class argument removed (805 in tactic
 proofs, 229 sampled from term proofs), and none is accepted; 227 hypotheses cannot be edited in the source. Of the ✱1–✱5
 scripts, all 193 controls compile, and none of 1155 tautological mutants and 439 others does. 58 numbered theorems with a
-suffix or in a namespace of their own are not taken. The run took 2583 s with 2 jobs, 912 s of it in the meta-program, on a
+suffix or in a namespace of their own are not taken. The run took 2583 s with 8 jobs, 912 s of it in the meta-program, on a
 machine doing other work. After `86fe081` release 12.0.0 changes the Lean code in three ways: comments, two steps in the
 proof of `even_` (PM/WithoutRed/Tagged.lean), and a message that Checks/LedgerCheck.lean prints. Release 13.0.0 adds ✱70
 and ✱71 (below) and files on ✱63 to ✱65. The quick run finds none of its 8555 hypotheses unused, in 7362 theorems.
@@ -550,7 +550,7 @@ often that the quick run took 727 s without the change, and 31 s with it, on a m
 records of the two runs are the same but for their times.
 
 The run before it, on `a6a6271`, is that of release 11.0.0, without ✱60 to ✱62 and PM/Types/: 6232 theorems with 7034
-hypotheses, 972 such copies, and 22,915 mutants of 1,980 statements. It took 2609 s with 2 jobs. The one before that,
+hypotheses, 972 such copies, and 22,915 mutants of 1,980 statements. It took 2609 s with 8 jobs. The one before that,
 on `b6e1e79`, has the same mutants as that of `a6a6271` with the same verdicts. It was made without the classes and
 the map: 5554 theorems with 6258 hypotheses, and 829 such copies. It took 2312 s with 2 jobs, with a maximum resident
 set of 1.2 GiB. The run on `46ccd5b`, earlier still, was made before the tool pinned which mutants there are and asked
@@ -733,7 +733,7 @@ No fidelity problem was found.
 
 ```
 python3 scripts/mutation/mutate.py --quick   # 31 s in release 11.0.0, on a machine doing other work; in tests/run_all.sh
-python3 scripts/mutation/mutate.py --full    # about 43 minutes with 2 jobs, see Results (--jobs N); in scripts/release_check.sh
+python3 scripts/mutation/mutate.py --full    # about 43 minutes with 8 jobs, see Results (--jobs N); in scripts/release_check.sh
 python3 scripts/mutation/mutate.py --compare-methods [--modules M,…] [--only D,…] [--skip D,…]
 ```
 
