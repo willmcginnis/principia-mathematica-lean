@@ -31,8 +31,9 @@ six outside the 109 have a general φ or f, and are treated one by one. None of 
 
 **One claim is withdrawn, which makes this a major release.** We had said that none of ✱38 holds if matrices (functions without apparent
 variables) are granted and the axioms of reducibility are not. Of ✱38·2, for individuals, this was shown only for an operation x ♀ y that
-we exclude from the rest of ✱38. For individuals and an x ♀ y that meets the condition we set there, ✱38·2 is a theorem of the system that
-grants matrices, with the numbers 0, 1, 2, … as letters for individuals.
+we exclude from the rest of ✱38. There we ask of x ♀ y that it exist, and be the same for identical x and for identical y. For individuals
+and an x ♀ y that meets this condition, ✱38·2 is a theorem of the system that grants matrices, with the numbers 0, 1, 2, … as letters for
+individuals.
 
 ### One-many, many-one and one-one relations: ✱70 and ✱71 (Vol I, pp. 439–461)
 
