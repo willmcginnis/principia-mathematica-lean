@@ -6,9 +6,8 @@ import PM.WithoutRed.ByHand
 
   Suppose that `α = Λ` is given as a function of α: some predicative F! is true of the class Λ and of no other (`EmptyGiven`). If statements F!{ŷ(xRy)}
   are granted as functions of x, then `ŷ(xRy) = Λ` is one, that is `∼(∃y) . xRy`. So the class x̂{(∃y) . xRy} is given for every predicative R, and
-  ŷ{(∃x) . xRy} in the same way. If
-  they are granted also with formulas in the place of xRy, as functions of two individuals, and one within another, then `F!{ẑ∼φ(z, x)}` is `(z) . φ(z, x)`, and
-  everything is given that has apparent variables for individuals only: what the second reading grants besides matrices.
+  ŷ{(∃x) . xRy} in the same way. If they are granted also with formulas in the place of xRy, as functions of two individuals, and one within another, then `F!{ẑ∼φ(z, x)}` is
+  `(z) . φ(z, x)`, and everything is given that has apparent variables for individuals only: what the second reading grants besides matrices.
 
   Now D is defined by `α = x̂{(∃y) . xRy}` (✱33·01), and is given only if some predicative φ!(α, R) has the values of this identity (✱21·01). Put Λ̇ for R, and
   φ!(α, Λ̇) says of α that it is Λ. So a premiss with D‘R in it, which is false unless D is given, makes `α = Λ` given, and with it all of this. That

@@ -9,10 +9,11 @@ import PM.WithoutRed.Uniform
   equivalent (`statement_iff_function`). If not, the statement about the class "may sometimes be true when the original function is false" (p. 78).
 
   PM/WithoutRed/Classes.lean grants the statements about classes. Here the functions are granted instead. An argument is a letter in this library. So letters are chosen that stand for
-  functions of individuals: for each formula ψx one for the function ψx̂, and for each ψ(x, y) one for ψ(x̂, ŷ) (`Names`). As primitive propositions it is added that these letters have the
-  values of the functions, (ψx̂)!x . ≡ₓ . ψx, and that the letter for φ!x̂ is φ (`Named`). `withFunctions N S` grants what S grants, and besides, as functions of one and of two arguments of
-  any types, the formulas that ∼ and ∨ build from elementary propositions, φ!x, R!(x, y), F!A and F!(A, B), where each of A and B is an argument, something given, or the function of
-  individuals that such a formula defines (`FunForm`).
+  functions of individuals: for each formula ψx one for the function ψx̂, and for each ψ(x, y) one for ψ(x̂, ŷ) (`Names`). As primitive propositions it is added, for certain ψ only, that
+  these letters have the values of the functions, (ψx̂)!x . ≡ₓ . ψx, and that the letter for φ!x̂ is φ, and that for R!(x̂, ŷ) R (`Named`). `withFunctions N S` grants what S grants, and
+  besides, as functions of one and of two arguments of any types, the formulas that ∼ and ∨ build from elementary propositions, φ!x, R!(x, y), F!A and F!(A, B), where each of A and B is
+  an argument, something given, or the function of individuals that such a formula defines (`FunForm`). The ψ for which `Named` speaks of the letter are these formulas, and those in which
+  quantifiers over individuals, and any formula without a place, stand besides. A function that is not predicative is applied to given things only.
 
   With this and no more, ✱37·712 and ✱37·713 are not theorems for individuals on the first two readings (`not_37_712_functions_only`, `not_37_713_functions_only`), while they are if the
   statements about classes are granted (`classes_37_712`, `classes_37_713`, PM/WithoutRed/WithClasses.lean). Of the other propositions that are theorems there it has not been asked whether

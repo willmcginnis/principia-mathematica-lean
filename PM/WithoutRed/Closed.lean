@@ -12,7 +12,7 @@ import PM.WithoutRed.Contexts
   A structure of this kind is given by a choice (`Choice`): which functions of one individual are predicative, and which of two. The choice has to be closed
   under what a matrix can do (`Fit`): negation and conjunction, a function of one individual taken as one of two, the two arguments exchanged, one argument
   assigned, and both arguments made the same. Every function of classes and of relations is there. Then all theorems of a system are true in
-  the structure, if its predicative functions of individuals are matrices, whatever functions of functions it grants (`sound`). In particular D, ᗡ, C and
+  the structure, if its predicative functions of individuals are matrices (`MatrixIndividuals`), whatever functions of functions it grants (`sound`). In particular D, ᗡ, C and
   R_∈ are given (`D_true`, …), so that what fails there fails for want of a class or a relation of individuals alone. If the choice contains every function of one
   individual, it is enough that the functions of two are matrices (`sound_pairs`).
 

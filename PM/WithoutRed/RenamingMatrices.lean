@@ -23,7 +23,7 @@ import PM.WithoutRed.WithContexts
   PM asks nothing of ♀ for ✱38·2, since α ♀,, y stands for ♀y‘‘α by definition (✱38·03). For a ♀ that does not meet the condition the proposition fails with matrices alone
   (`not_38_2_individuals`, PM/WithoutRed/EveryReading.lean).
 
-  With a class for x, an individual for y, and x ♀ y = c, a ♀ that meets the condition, ✱38·2 is a theorem of every system that grants matrices, and F!(x, φ!ẑ) and its negation as functions
+  With a class for x, an individual for y, and x ♀ y = c, a ♀ that meets the condition, ✱38·2 is a theorem of every system that grants matrices, and F!(x, φ!ẑ) as a function
   of x, F and φ being assigned (`const_38_2_class`). The system of the first reading is one (`matrices_38_2_class`), and so are those of the first and of the second reading with the statements about
   classes of PM/WithoutRed/Classes.lean (`classes_38_2_class`, PM/WithoutRed/RenamingClasses.lean). In the systems of the second and of the third reading themselves the proposition fails
   for this ♀ (`fails_38_2_class_double`, PM/WithoutRed/EveryReading.lean). Where that function is granted, it has not been asked for other ♀ of classes or relations.
@@ -392,10 +392,10 @@ theorem matrices_38_2 (hS : LetteredLow S) (op : Sym V I → Sym V I → Sym V I
 theorem individuals_38_2 (hS : ForIndividuals S) (op : Sym V I → Sym V I → Sym V I) (α : V (Ty.pred1 .ind)) (y : Sym V I) :
     QThm S (symEq (opImg op (Arg.app K α) y) (symImg (opRight op y) (Arg.app K α))) :=
   star38_2 hS.low (fun P α => rep1_ind hS (.neg (.all .ind (.neg (.neg (.or (.neg (.app1 (.var α) (.place .z))) (.neg (.app2 (.var P) (.place (.s .z)) (.place .z)))))))) rfl) op α y
-/-- ✱38·2 `α ♀,, y = ♀y‘‘α` for a class x and an individual y, where x ♀ y is one individual c for all x and y, if F!(x, φ!ẑ) and its negation are granted as functions of x, F and φ being assigned. For
+/-- ✱38·2 `α ♀,, y = ♀y‘‘α` for a class x and an individual y, where x ♀ y is one individual c for all x and y, if F!(x, φ!ẑ) is granted as a function of x, F and φ being assigned. For
     let α have a member, and let ♀y be given, by P!. Then P!(c, φ!ẑ) for some φ, and P!(u, φ!ẑ) comes to u = c, so that û(P!(u, φ!ẑ)) is ♀y‘‘α. And otherwise ♀y‘‘α is Λ. -/
 theorem const_38_2_class (hS : Low false S)
-    (hP : ∀ (P : V (Ty.pred2 .ind (Ty.pred1 .ind))) (φ : V (Ty.pred1 .ind)), Rep1 S (fun u => .app2 P u φ) ∧ Rep1 S fun u => .neg (.app2 P u φ))
+    (hP : ∀ (P : V (Ty.pred2 .ind (Ty.pred1 .ind))) (φ : V (Ty.pred1 .ind)), Rep1 S fun u => .app2 P u φ)
     (c : Sym V I) (α : V (Ty.pred1 (Ty.pred1 .ind))) (y : Sym V I) :
     QThm S (symEq (opImg (fun _ _ => c : Sym V K → Sym V I → Sym V I) (Arg.app (.cls K) α) y) (symImg (opRight (fun _ _ => c : Sym V K → Sym V I → Sym V I) y) (Arg.app (.cls K) α))) :=
   let sub (P : V (Ty.pred2 .ind (Ty.pred1 .ind))) (u : V .ind) (θ : V (Ty.pred1 .ind)) : QF V :=
@@ -418,15 +418,15 @@ theorem const_38_2_class (hS : Low false S)
           (iff (ex fun θ : V (Ty.pred1 .ind) => QF.and (M θ) (ex fun P => QF.and (G P) (B' P θ))) (.neg T)))))) := byLogic% 100000
   have r (M : V (Ty.pred1 .ind) → QF V) : Rep1 S (img M fun u => ident u c) :=
     by_rep (fun P => ex fun φ => H M (fun u => ident u c) P φ) _
-      (fun P => QThm.mp (q10_11 fun φ => rep1_under (fun u => QThm.mp (mono_rep_neg (fun u => .app2 P u φ) (hP P φ).2 u c)
-        (QThm.mp (i2 P φ u) (QThm.mp (i1 (fun u => ident u c) u) (k1 M _ _ (fun P θ => sub P u θ) P φ _ _)))) (hP P φ).1) (qiffMp (q10_23 _ _)))
+      (fun P => QThm.mp (q10_11 fun φ => rep1_under (fun u => QThm.mp (mono_rep_neg (fun u => .app2 P u φ) (rep1_neg hS (hP P φ)) u c)
+        (QThm.mp (i2 P φ u) (QThm.mp (i1 (fun u => ident u c) u) (k1 M _ _ (fun P θ => sub P u θ) P φ _ _)))) (hP P φ)) (qiffMp (q10_23 _ _)))
       (rep1_under (fun u => QThm.mp i3 (QThm.mp (i1 (fun u => ident u c) c) (QThm.mp (q13_15 c) (k2 M _ _ (fun P θ => sub P c θ) (fun P θ => sub P u θ) fun P φ => .app2 P c φ))))
         (rep1_built hS _ (.neg T_built)))
   QThm.mp (q10_11 fun _ => iff_refl' _) (qiffMpr (clsEq_rep hS _ _ (r fun φ => symMem (Arg.app K φ) (Arg.app (.cls K) α))))
 /-- So it is a theorem of the system of the first reading. In those of the other two ✱38·2 fails for this ♀ (`fails_38_2_class_double`, PM/WithoutRed/EveryReading.lean). -/
 theorem matrices_38_2_class (c : Sym V I) (α : V (Ty.pred1 (Ty.pred1 .ind))) (y : Sym V I) : QThm sysMatrices
     (symEq (opImg (fun _ _ => c : Sym V K → Sym V I → Sym V I) (Arg.app (.cls K) α) y) (symImg (opRight (fun _ _ => c : Sym V K → Sym V I → Sym V I) y) (Arg.app (.cls K) α))) :=
-  const_38_2_class low_matrices (fun P φ => ⟨.compr1 rfl _ ⟨rfl, .left P φ⟩, .compr1 rfl _ ⟨rfl, .neg (.left P φ)⟩⟩) c α y
+  const_38_2_class low_matrices (fun P φ => .compr1 rfl _ ⟨rfl, .left P φ⟩) c α y
 /-- one function of an individual, true throughout, and one of two individuals, false throughout -/
 def noPairs : SmData where
   P1 := .unit

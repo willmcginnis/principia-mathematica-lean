@@ -13,7 +13,11 @@ import PM.WithoutRed.NotGiven
   `withClasses S` is the system that grants what S grants and, besides, such statements as predicative functions: as functions of one and of two arguments of any types, the formulas
   that ∼ and ∨ build from elementary propositions, φ!x, R!(x, y), F!A and F!(A, B), where each of A and B is an argument, something given, or the class or the relation of individuals
   that such a formula with further places for individuals defines (`ClassForm`). So F!{x̂(xRy)} is granted as a function of R and as one of F too, and not only as a function of y,
-  as it is in `withContexts S` and `withStatements S` (PM/WithoutRed/Contexts.lean). What is proved in these is proved here (`withStatements_classes`).
+  as it is in `withContexts S` and `withStatements S` (PM/WithoutRed/Contexts.lean). What is proved in these is proved here (`withStatements_classes`). No quantifier is written in
+  such a formula, though the sign for a class or a relation in it stands for an expression with an apparent function (✱20·01, ✱21·01).
+
+  Since A may be given, F!(φ!ẑ, x) as a function of x, F and φ being assigned, is among the formulas. That is no statement about a class. The system of the first reading grants it
+  without them, and that of the second does not (`not_assigned`, PM/WithoutRed/Assigned.lean).
 
   `ForClasses S` says that S grants matrices and these formulas. `ClassesOnly S` says that S has neither ✱12·1 nor ✱12·11 and that, where an argument is a function, it counts nothing
   else as predicative. `IndividualClasses S` says besides that S counts as predicative, where individuals are the arguments, nothing but such formulas and formulas with apparent

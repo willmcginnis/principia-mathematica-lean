@@ -153,11 +153,11 @@ else: x ♀ y can then be aₙ if x is bₙ, and a₀ if x is none of the b's (`
 reading, for a predicative α (`individuals_38_2`), nor on the third, for any function α (`any_38_2`).
 
 **With a class for x, an individual for y** and one individual c for every x ♀ y the condition is met, and what becomes of ✱38·2 depends on
-F!(φ!ẑ, x) as a function of x, F and φ being assigned. If this and its negation are granted, and matrices are, ✱38·2 is a theorem for this
-♀ and a predicative α (`const_38_2_class`): so on the first reading (`matrices_38_2_class`), and by the second count on both readings that
-have one (`classes_38_2_class`). By the first count it is no theorem on the second and the third reading (`fails_38_2_class_double`), nor is
-it one with the restricted collection of matrices alone (`individualsOnly_built`). For other ♀ of classes or relations it has not been asked
-where F!(φ!ẑ, x) is granted.
+F!(φ!ẑ, x) as a function of x, F and φ being assigned. If this is granted, and matrices are, ✱38·2 is a theorem for this ♀ and a predicative
+α (`const_38_2_class`): so on the first reading (`matrices_38_2_class`), and by the second count on both readings that have one
+(`classes_38_2_class`). By the first count it is no theorem on the second and the third reading (`fails_38_2_class_double`), nor is it one
+with the restricted collection of matrices alone (`individualsOnly_built`). For other ♀ of classes or relations it has not been asked where
+F!(φ!ẑ, x) is granted.
 
 ## Where a class or a function stands for an individual
 
@@ -179,7 +179,6 @@ the top, which is for individuals, all five stand among the theorems.
   be that of c alone, and no predicative function gives it. This ♀ meets [the condition](#the-operation-in-38-and-the-condition-on-it) of
   ✱38. All three fail for it on the second reading too, by the first count. On the first reading, and by the second count, ✱38·2 is a
   theorem for this ♀, and of ✱38·22·23 it has not been asked.
-
 - **✱38·3** (`fails_38_3_functions`). It says of α♀,,, the relation of α ♀,, y to y, that α♀,,‘‘β is γ̂{(∃y) . y ∈ β . γ = α ♀,, y}. In
   γ = α ♀,, y there is again the apparent variable x. Here it is of order 3, while γ and y are of order 2, and neither of them presupposes
   it. The class û(x!y) is V or Λ, as x!y is true or false.

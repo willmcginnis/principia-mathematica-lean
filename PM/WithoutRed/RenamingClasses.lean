@@ -96,8 +96,7 @@ open Exchange (I K)
     PM/WithoutRed/EveryReading.lean). -/
 theorem classes_38_2_class (hS : ForClasses S) (c : Sym V I) (α : V (Ty.pred1 (Ty.pred1 .ind))) (y : Sym V I) : QThm S
     (symEq (opImg (fun _ _ => c : Sym V K → Sym V I → Sym V I) (Arg.app (.cls K) α) y) (symImg (opRight (fun _ _ => c : Sym V K → Sym V I → Sym V I) y) (Arg.app (.cls K) α))) :=
-  const_38_2_class hS.low (fun P φ => ⟨hS.one (φ := fun e : Env V [.ind] => .app2 P e.1 φ) (.app2 (.const P) (.place .z) (.const φ) (.inr rfl)),
-    hS.one (φ := fun e : Env V [.ind] => .neg (.app2 P e.1 φ)) (.neg (.app2 (.const P) (.place .z) (.const φ) (.inr rfl)))⟩) c α y
+  const_38_2_class hS.low (fun P φ => hS.one (φ := fun e : Env V [.ind] => .app2 P e.1 φ) (.app2 (.const P) (.place .z) (.const φ) (.inr rfl))) c α y
 end
 end WithoutRed
 end PM
