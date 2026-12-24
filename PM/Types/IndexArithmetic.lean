@@ -6,8 +6,9 @@ import PM.Types.RangeOfSignificance
 
   p. 421: "We shall have generally tᵐ'tⁿ'κ = tᵐ⁺ⁿ'κ, where we may count suffixes as negative indices, so that tᵐ'tₙ'κ
   = tᵐ⁻ⁿ'κ or tₙ₋ₘ'κ according as m or n is the greater." p. 426, of t³ and t₃, t⁴ and t₄, "etc.": "We shall not prove
-  these analogues, but if occasion arises we shall assume them." Here they are proved, for signs printed without types
-  as in PM/Types/Significance.lean, together with the kinds at which each side can be read.
+  these analogues, but if occasion arises we shall assume them." Proved here: the law, for every row of one or more of
+  t, t₀ and t₁, with the kinds at which each side can be read; and the analogues for the comparisons and the chains
+  described below. The signs are printed without types, as in PM/Types/Significance.lean.
 
   - `Word`: a word is a row of steps t, t₀ and t₁, as in t't₁'t₀'κ. `Word.shift` is the sum of its indices, 1 for t, 0
     for t₀ and −1 for t₁. `Word.need` says how deep a class the sign after it has to be. Clsⁿ j (`clsN`) is Cls
@@ -17,19 +18,20 @@ import PM.Types.RangeOfSignificance
   - `compat_one_sign`, `everywhere_words`: v'x = w'x can be read just when the shifts are equal and x is deep enough
     for both words, and then it is a theorem, in every system with ✱12·1 and ✱12·11 and for all admissible values, if
     neither word is empty. `compat_words` is about two signs, v'x = w'y.
-  - `replace_word`, `replace_iff`: when w may be put for v in every formula at given types, so that what could be read
-    still can. `everywhere_of_replace`: in a theorem, asserted for all types at which it can be read, it is the other
-    way, and v may be put for w. `check_loss_of_truth`, `check_loss_of_truth_one`: two theorems in which w may not be
-    put for v. `reduced_same`: a short form of each word that can be put for it, and it for the short form.
-  - `index`, `index_add`, `word_index`: PM's law for any two integers, and for any number of indices. `law421` and
+  - `replace_word`, `replace_back`: at fixed kinds, when w may be put for v, and v for w, so that what could be read
+    still can and the two formulas are equivalent. `replace_iff`, `replace_both`: for a letter, what is necessary for
+    this if it is to hold at all kinds and in every formula. `everywhere_of_replace`: from the theorem with w at every
+    reading to the theorem with v at every reading. `check_loss_of_truth`, `check_loss_of_truth_one`: two examples in
+    which the step from v to w fails. `reduced_same`: a form of each word that asks for the same.
+  - `index`, `index_add`, `word_index`: PM's law for any two integers, and for one or more indices. `law421` and
     `law421_suffix_first` have it in PM's own terms, index over suffix and suffix over index. `law421_loses`: with an
     index over a suffix the shorter side can be read where the longer cannot.
   - `Atom.chain`: chains of equivalences between such comparisons of two things, at any indices: when they can be read,
     and that they are then true. `chains63_next`: in PM's chains, from ✱63·21 to ✱63·57, when one member can be read
     where another can. `products63_next`: the same for the seven propositions with products, or about three things.
     `check_rest63`: the propositions of ✱63 in the table that are not treated here.
-  - `double_add`: PM's law for the double indices of ✱64. `check_dems64`: the step that PM takes by ✱63·383 and ✱63·41
-    in the Dem.s of ✱64·32 and ✱64·33.
+  - `double_add`: PM's law for the double indices of ✱64. `check_dems64`: the steps that PM takes by ✱63·41·39 and by
+    ✱63·383·41·55 in the Dem.s of ✱64·32 and ✱64·33.
 
   That v'x = w'x is then true is the easy half (`everywhere_words`): each side stands for the class of everything of its
   type. What takes work is where each side can be read, and with it the replacements.
@@ -683,6 +685,18 @@ theorem replace_word {v w : Word} (hv : v ≠ []) (hw : w ≠ []) (h : v.shift =
     ∃ r' : PReads Γ (p.at z (w.on x)), ∀ ⦃V : Ty → Type⦄ (S : Sys V) [Reducibility S] (ρ : Env V Γ),
       (∀ n, QThm S (symGiven (ρ n))) → QThm S (iff (r.den ρ) (r'.den ρ)) :=
   (stands_word hv hw h h' x).form z p r
+/-- **And back.** Let v and w be as in `replace_word`. Under kinds at which v'x can be read, v may also be put for w: if
+    φ(w'x) can be read, so can φ(v'x), and the two are then equivalent. -/
+theorem replace_back {v w : Word} (hv : v ≠ []) (hw : w ≠ []) (h : v.shift = w.shift) (h' : w.need ≤ v.need)
+    (p : Form) (z : Nat) (x : Sign) (d : ∃ k, Nonempty (Reads Γ (v.on x) k)) (r : PReads Γ (p.at z (w.on x))) :
+    ∃ r' : PReads Γ (p.at z (v.on x)), ∀ ⦃V : Ty → Type⦄ (S : Sys V) [Reducibility S] (ρ : Env V Γ),
+      (∀ n, QThm S (symGiven (ρ n))) → QThm S (iff (r.den ρ) (r'.den ρ)) :=
+  have s : Stands Γ (w.on x) (v.on x) := fun _ b => by
+    obtain ⟨_, ⟨a⟩⟩ := d
+    obtain ⟨b'⟩ := reads_of_need h h' ⟨a⟩
+    cases b.unique b'
+    exact ⟨a, fun _ S _ ρ hρ => everywhere_words hw hv x x S Γ (.eq b a) ρ hρ⟩
+  s.form z p r
 /-- **In an inference.** If φ(v'x) is true wherever it can be read, φ(w'x) is true at every assignment at which φ(v'x)
     can be read. At others it may be readable and not true (`check_loss_of_truth`). -/
 theorem true_of_replace {v w : Word} (hv : v ≠ []) (hw : w ≠ []) (h : v.shift = w.shift) (h' : w.need ≤ v.need)
@@ -693,9 +707,10 @@ theorem true_of_replace {v w : Word} (hv : v ≠ []) (hw : w ≠ []) (h : v.shif
   obtain ⟨r1, i⟩ := replace_word hv hw h h' p z x r
   cases r1.eq_of r'
   exact QThm.mp (e S Γ r ρ hρ) (qiffMp (i S ρ hρ))
-/-- **In a theorem, the other way.** Let v and w be as in `replace_word`: one shift, and w needs no more than v. If
-    φ(w'x) is true wherever it can be read, so is φ(v'x). The same holds if both are said only of systems with something
-    of every type, as PM takes for granted (p. 239). -/
+/-- **From a theorem at every reading to another.** Let v and w be as in `replace_word`: one shift, and w needs no
+    more than v. If φ(w'x) is true wherever it can be read, so is φ(v'x). The same holds if both are said only of
+    systems with something of every type, as PM takes for granted (p. 239). When the step from v to w succeeds
+    is not said. -/
 theorem everywhere_of_replace {v w : Word} (hv : v ≠ []) (hw : w ≠ []) (h : v.shift = w.shift) (h' : w.need ≤ v.need)
     (p : Form) (z : Nat) (x : Sign) :
     (Everywhere (p.at z (w.on x)) → Everywhere (p.at z (v.on x))) ∧
@@ -719,8 +734,9 @@ theorem reads_letter {w : Word} {n d : Nat} {b : Ty} (e : Γ.letter n = clsN d (
       | _ + 1, _, h' => exact nomatch h'
   · obtain ⟨i, hi⟩ := Nat.le.dest h
     exact ⟨_, (reads_word w).2 ⟨clsN i (.ind b), ⟨.letter n (e.trans (by rw [← hi, clsN_add]))⟩, rfl⟩⟩
-/-- **When one word may be put for another.** Let x be a letter, and v and w not empty. φ(w'x) can be read wherever
-    φ(v'x) can, for every φẑ, just when v and w have one shift and w needs no more than v. -/
+/-- **When one word may be put for another at all kinds.** Let x be a letter, and v and w not empty. That φ(w'x) can be
+    read wherever φ(v'x) can, for every φẑ and every assignment of kinds, is so just when v and w have one shift and w
+    needs no more than v. Under one assignment less may do (`replace_back`). -/
 theorem replace_iff {v w : Word} (hv : v ≠ []) (hw : w ≠ []) (n : Nat) :
     (∀ (Γ : Kinds) (p : Form) (z : Nat), Compat Γ (p.at z (v.on (.letter n))) →
       Compat Γ (p.at z (w.on (.letter n)))) ↔ v.shift = w.shift ∧ w.need ≤ v.need := by
@@ -739,7 +755,7 @@ theorem replace_iff {v w : Word} (hv : v ≠ []) (hw : w ≠ []) (n : Nat) :
   have k_ : clsN v.depth (.ind .ind) = k := b'.elim fun r => em.symm.trans r.kd_eq
   exact ⟨(compat_one_sign.1 (compat_eq.2 ⟨_, a, k_ ▸ b⟩)).1, (reads_letter en).1 ⟨_, b⟩⟩
 
-/-- And each may be put for the other just when they have one shift and one need. -/
+/-- And each may be put for the other, for every φẑ and every assignment, just when they have one shift and one need. -/
 theorem replace_both {v w : Word} (hv : v ≠ []) (hw : w ≠ []) (n : Nat) :
     (∀ (Γ : Kinds) (p : Form) (z : Nat), Compat Γ (p.at z (v.on (.letter n))) ↔ Compat Γ (p.at z (w.on (.letter n)))) ↔
       v.shift = w.shift ∧ v.need = w.need :=
@@ -1053,7 +1069,7 @@ theorem check_loss_of_truth_one :
     exact not_qthm_of_countermodel oneModel (by decide +kernel) (h (redOnly oneModel.den) something_oneModel
       Γ (.neg (.mem (Reads.t0 (.letter 7 rfl)) (.one 0 rfl))) ρ fun _ => qgivenNull)
 /-- The empty word is left out of the identities with reason. Its shift is that of t₀, but t₀'α = α is not true wherever
-    it can be read: it is false of Λ. -/
+    it can be read: in a structure with one individual it is false when α is the empty class of individuals. -/
 theorem check_empty_word : Word.shift [] = (tSub 0).shift ∧ ¬ Everywhere (.eq ((tSub 0).on (.letter 0)) (Word.on []
     (.letter 0))) := by
   refine ⟨rfl, fun h => ?_⟩
@@ -1062,7 +1078,7 @@ theorem check_empty_word : Word.shift [] = (tSub 0).shift ∧ ¬ Everywhere (.eq
   exact not_qthm_of_countermodel oneModel (by decide +kernel) (h (redOnly oneModel.den)
       Γ (.eq (Reads.t0 (.letter 0 rfl)) (.letter 0 rfl)) ρ fun _ => qgivenNull)
 
-/-! ## A shortest form that asks for the same -/
+/-! ## A normal form that asks for the same -/
 
 /-- The word with the same shift and the same need: tʰ if w needs nothing, else tʰ⁻¹'tₘ, for the need m + 1 and the
     depth h. -/
@@ -1410,8 +1426,9 @@ theorem products63_table : (products63.all fun c => table63.any fun r => r.numbe
     | .one _ => false
     | .iffs _ => false) = true ∧
     (products63.all fun c => c.2.2.all fun b => b.ok && b.settled c.2.1) = true := by decide +kernel
-/-- **PM's products, member by member.** What follows is true wherever it can be read. Where all that is supposed can be
-    read, it can be read just when its two letters are classes to the depths that its own words ask for. -/
+/-- **PM's products, one conclusion at a time.** Each member of what follows is true wherever it can be read. Where all
+    that is supposed can be read, it can be read just when its two letters are classes to the depths that its own words
+    ask for. -/
 theorem products63_next : ∀ c, c ∈ products63 → ∀ Γ, (∀ a, a ∈ c.2.1 → Compat Γ a.form) → ∀ b, b ∈ c.2.2 →
     Everywhere b.form ∧ (Compat Γ b.form ↔ b.Deep Γ) := fun c hc _ h b hb =>
   have g := and_true' (all_true (all_true products63_table.2 c hc) b hb)
@@ -1512,9 +1529,9 @@ theorem laws64_table : (laws64.all fun c => table64.any fun r => r.number == c.1
   decide +kernel
 section
 open Step
-/-- The steps for which the Dem.s of ✱64·32 and ✱64·33 cite ✱63·383 and ✱63·41 (p. 432), with the middle member that
-    these two give: t't₂'α = t't₂'β . ≡ . t₁'α = t₁'β . ≡ . t'α = t'β, and t't₁'α = t't₂'μ . ≡ . t₀'α = t₁'μ . ≡ .
-    t'α = t₀'μ. PM prints the first and the last. -/
+/-- The steps for which the Dem.s of ✱64·32 and ✱64·33 cite ✱63·41·39 and ✱63·383·41·55 (p. 432), with the middle member
+    that PM does not print. t't₂'α = t't₂'β . ≡ . t₁'α = t₁'β by ·41, and . ≡ . t'α = t'β by ·39. t't₁'α = t't₂'μ . ≡ .
+    t₀'α = t₁'μ by ·383 and ·41, and . ≡ . t'α = t₀'μ by ·55. -/
 def dems64 : List (List Atom) :=
   let e x y v w : Atom := ⟨.eq, v, x, w, y⟩
   [[e 3 4 [t, t₁, t₁] [t, t₁, t₁], e 3 4 [t₁] [t₁], e 3 4 [t] [t]],

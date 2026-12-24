@@ -5513,6 +5513,7 @@ import PM
 #print axioms PM.Signif.reads_of_need
 #print axioms PM.Signif.stands_word
 #print axioms PM.Signif.replace_word
+#print axioms PM.Signif.replace_back
 #print axioms PM.Signif.true_of_replace
 #print axioms PM.Signif.everywhere_of_replace
 #print axioms PM.Signif.reads_letter
