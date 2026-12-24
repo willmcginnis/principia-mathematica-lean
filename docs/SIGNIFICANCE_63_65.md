@@ -44,8 +44,8 @@ not be admitted unless every significant interpretation is true" (Vol. II, p. 12
 - *Our reading of "typical determination"*, for which ✱63 has examples and no definition ([below](#pms-condition)).
 - *The transcription.* Lean checks the formulas as they stand in the Lean file. That they are PM's it cannot check. They
   were compared with the text by a program and by eye ([below](#how-to-read-the-table)).
-- *No orders.* Nothing is said about them, as in the rest of the pilot (the work on the page just named, which this one
-  extends).
+- *No orders.* Nothing is said about them here, nor in the rest of the pilot, the work that
+  [SIGNIFICANCE.md](SIGNIFICANCE.md) describes and this page extends.
 
 **What it adds to the rules.** The rules say sign by sign what fits together. Worked out here is which kinds a whole
 formula allows, whether its real letters settle the rest, whether one side of it allows more than another, and where an
@@ -213,8 +213,8 @@ In ten of the eleven the formula itself requires one kind for all the occurrence
 
 > x ∈ t₀'α . ⊃ . R(x) = R<sub>α</sub> . R(x<sub>y</sub>) = R<sub>(α, y)</sub>
 
-This is a product of two identities. The R of the first relates classes of things of x's kind to things of any kind υ.
-That of the second relates them to things of the kind of y. So the two may be different relations
+The conclusion is a product of two identities. The R of the first relates classes of things of x's kind to things of any
+kind υ. That of the second relates them to things of the kind of y. So the two may be different relations
 (`check_two_determinations65_15`, `everywhere65_15`). The table gives this reading first, and after it the narrower one,
 with a single relation R.
 

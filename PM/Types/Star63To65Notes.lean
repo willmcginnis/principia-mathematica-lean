@@ -8,9 +8,9 @@ import PM.Types.RangeOfSignificance
   - `occurrences`: ✱65 with a letter of its own for every occurrence of its typically ambiguous symbol. "Throughout
     this number, R and α do not stand for proper variables, but for typically ambiguous symbols" (p. 434). In ten of the
     eleven propositions the kinds of the occurrences are the same, because the proposition could not be read otherwise.
-    In ✱65·15, a product of two identities, the R of the first and the R of the second may be of different kinds
-    (`occurrence_kinds`, `check_two_determinations65_15`). `occurrences_true`: if occurrences of one kind have one
-    value, all eleven are true wherever they can be read.
+    In ✱65·15, whose conclusion is a product of two identities, the R of the first and the R of the second may be of
+    different kinds (`occurrence_kinds`, `check_two_determinations65_15`). `occurrences_true`: if occurrences of one
+    kind have one value, all eleven are true wherever they can be read.
   - `Narrower`: three Dem.s in ✱63 and ✱64 cite a proposition for a part of it. The part can be read wherever what is
     proved can be read, and the whole cannot (`cites63_391`, `cites64_62`, `cites64_63`).
   - `check_note63_31`: PM's note on the use of ✱10·221 in the Dem. of ✱63·31 (p. 424).
