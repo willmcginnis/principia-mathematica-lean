@@ -378,7 +378,8 @@ types, so which types a printed formula can have is not a question that the libr
 the signs: [SIGNIFICANCE.md](SIGNIFICANCE.md).
 
 A mismatch of types inside one proof is a Lean type error. That is the role of ✱10·221's identification
-of variables (✱13·3's note, p. 180).
+of variables (✱13·3's note, p. 180). It is so because the library's theorems are stated for any family `V` of
+variables. In one particular family, variables of two of PM's types may be of the same Lean type.
 
 **Rejected:**
 - object-level type variables with order inequalities (Holmes 2003's ML-style polymorphism);
