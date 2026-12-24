@@ -245,23 +245,24 @@ theorem step65_2 (z : Nat) (α w y R : Sign) :
     Everywhere (.iff (line65_2 z α w y R) (.and (.mem w y.t) (line65_2 z α w y R))) :=
   everywhere_part (everywhere_mem w (.unit y))
 /-- The line alone is not true whenever it is significant. In effect it says that α is the class of the things that have
-    the relation R to w. With one individual, α being V and R holding between no two things, it is false. -/
+    the relation R to w. With one individual, α being V and R holding between no two things, it is false. (R, α, z, w
+    and y are the letters 0 to 4.) -/
 theorem not_everywhere_line65_2 :
-    ¬ Everywhere (line65_2 0 (.letter 1) (.letter 2) (.letter 3) (.letter 4)) := fun h =>
+    ¬ Everywhere (line65_2 2 (.letter 1) (.letter 3) (.letter 4) (.letter 0)) := fun h =>
   let Γ : Kinds := ⟨fun n => match n with
+    | 0 => .rel (.ind .ind) (.ind .ind)
     | 1 => .cls (.ind .ind)
-    | 4 => .rel (.ind .ind) (.ind .ind)
-    | _ => .ind .ind, fun _ => .ind .ind⟩
+    | _ + 2 => .ind .ind, fun _ => .ind .ind⟩
   let ρ : Env oneModel.den Γ := fun n => match n with
+    | 0 => Arg.app (.rel (.ind .ind) (.ind .ind)) (show oneModel.den (.pred2 .ind .ind) from false)
     | 1 => Arg.app (.cls (.ind .ind)) (show oneModel.den (.pred1 .ind) from true)
-    | 4 => Arg.app (.rel (.ind .ind) (.ind .ind)) (show oneModel.den (.pred2 .ind .ind) from false)
-    | 0 | 2 | 3 | _ + 5 => (show oneModel.den .ind from ())
+    | _ + 2 => (show oneModel.den .ind from ())
   have hρ : ∀ n, QThm (redOnly oneModel.den) (symGiven (ρ n)) := fun n => match n with
-    | 1 | 4 | 0 | 2 | 3 | _ + 5 => (Arg.isKind _).red_p _
-  let a : Reads Γ (.letter 2) (.ind .ind) := .letter 2 rfl
-  let r : PReads Γ (line65_2 0 (.letter 1) (.letter 2) (.letter 3) (.letter 4)) :=
-    .all 0 ((PReads.mem (k := .ind .ind) (.letter 0 rfl) (.letter 1 rfl)).iff
-      ((PReads.mem a (Reads.letter 3 rfl).t).and (.holds (.letter 0 rfl) (.letter 4 rfl) a)))
+    | 0 | 1 | _ + 2 => (Arg.isKind _).red_p _
+  let w : Reads Γ (.letter 3) (.ind .ind) := .letter 3 rfl
+  let r : PReads Γ (line65_2 2 (.letter 1) (.letter 3) (.letter 4) (.letter 0)) :=
+    .all 2 ((PReads.mem (k := .ind .ind) (.letter 2 rfl) (.letter 1 rfl)).iff
+      ((PReads.mem w (Reads.letter 4 rfl).t).and (.holds (.letter 2 rfl) (.letter 0 rfl) w)))
   not_qthm_of_countermodel oneModel rfl (h (redOnly _) Γ r ρ hρ)
 
 /-- ✱65·2: sg'{R₍ₓ,ᵧ₎} = R⃗(xᵧ), written out by ✱32·01·23, ✱65·1·11: the relation R⃗ of t'x ↿ R ↾ t'y is

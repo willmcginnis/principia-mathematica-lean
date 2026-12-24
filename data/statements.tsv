@@ -2124,7 +2124,7 @@ PM.Signif.no_loop	theorem	ef11eea30b83083b	{U : Type} [DecidableEq U] {σ : U �
 PM.Signif.not_compat_self	theorem	15b13a085f36bbc2	{Γ : PM.Signif.Kinds} (x : Nat) : ¬PM.Signif.Compat Γ (PM.Signif.Form.mem (PM.Signif.Sign.letter x) (PM.Signif.Sign.letter x))
 PM.Signif.not_compat_t_ne_t0	theorem	b3a86c8b8b2004c3	{Γ : PM.Signif.Kinds} (α : PM.Signif.Sign) : ¬PM.Signif.Compat Γ (PM.Signif.Form.eq α.t α.t0).neg
 PM.Signif.not_compat_univ_self	theorem	cfa668fbf4eb539d	{Γ : PM.Signif.Kinds} (i : Nat) : ¬PM.Signif.Compat Γ (PM.Signif.Form.mem (PM.Signif.Sign.univ i) (PM.Signif.Sign.univ i))
-PM.Signif.not_everywhere_line65_2	theorem	84bbfad47c3fdf15	: ¬PM.Signif.Everywhere (PM.Signif.line65_2 0 (PM.Signif.Sign.letter 1) (PM.Signif.Sign.letter 2) (PM.Signif.Sign.letter 3) (PM.Signif.Sign.letter 4))
+PM.Signif.not_everywhere_line65_2	theorem	c16fd8c60a1805a5	: ¬PM.Signif.Everywhere (PM.Signif.line65_2 2 (PM.Signif.Sign.letter 1) (PM.Signif.Sign.letter 3) (PM.Signif.Sign.letter 4) (PM.Signif.Sign.letter 0))
 PM.Signif.not_everywhere_two	theorem	88aa99651bdddab5	(j : Nat) : ¬PM.Signif.Everywhere (PM.Signif.Form.ex (PM.Signif.Sign.two j))
 PM.Signif.obeys_congr	theorem	d4b09ad3ac15762d	{U : Type} {σ τ : U → PM.Arg} (h : ∀ (u : U), σ u = τ u) (s : PM.Signif.Sol U) : PM.Signif.Obeys σ s → PM.Signif.Obeys τ s
 PM.Signif.obeys_off	theorem	86b5a0fdbf86ab5e	{U : Type} [DecidableEq U] {σ τ : U → PM.Arg} {u : U} (h : ∀ (v : U), v ≠ u → σ v = τ v) (s : PM.Signif.Sol U) : ¬PM.Signif.InSol u s → PM.Signif.Obeys σ s → PM.Signif.Obeys τ s

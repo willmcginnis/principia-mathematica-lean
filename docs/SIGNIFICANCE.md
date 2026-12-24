@@ -34,11 +34,10 @@ in when it is significant.
 - *It is our definition, not PM's.* PM says what it is for a propositional function to be significant with an argument
   (p. 43). What is defined here is **kind compatibility under a fixed assignment**: with the kinds given, the parts fit.
   It says nothing more.
-- *It is about few signs*: those in [this table](#what-each-sign-asks-of-its-parts). General function letters φx,
-  classes ẑ(φz) and descriptions are not among them. So ✱63·13 and ✱63·108, which have a general φ or f, are not
-  propositions of the pilot; the use that PM makes of ✱63·108 is.
-- *It says nothing about orders.* The classes and relations are those that predicative functions give, as in the rest of
-  the library.
+- *It is about few signs, and not about orders.* The signs are those in [this table](#what-each-sign-asks-of-its-parts).
+  General function letters φx, classes ẑ(φz) and descriptions are not among them. So ✱63·13 and ✱63·108, which have a
+  general φ or f, are not propositions of the pilot; the use that PM makes of ✱63·108 is. The classes and relations are
+  those that predicative functions give, as in the rest of the library.
 - *"Theorem" keeps its premisses.* It means: in every system with ✱12·1 and ✱12·11 ([its primitive
   propositions](TYPICAL_AMBIGUITY.md#which-primitive-propositions)), for all values of the letters that predicative
   functions give. Where a letter has no such value, nothing is asserted.
