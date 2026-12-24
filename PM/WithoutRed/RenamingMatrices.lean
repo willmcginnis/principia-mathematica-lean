@@ -4,20 +4,29 @@ import PM.WithoutRed.WithContexts
 /-!
   ✱38·2 for individuals where matrices are granted, and ✱38·2·22·23·3 in larger systems (docs/REDUCIBILITY_MAP_RELATIONS.md).
 
-  The propositions of ✱38 are about every ♀ that meets a condition: `x = x′ . ⊃ . x ♀ y = x′ ♀ y` is to be a theorem, and the like for y (PM/Star38.lean). Of which system? Of the
-  one that is spoken of; and a larger system may prove this of more ♀. So what is proved for every ♀ of the kind in one system need not hold for every ♀ of the kind in a larger. The
-  proofs in PM/WithoutRed/Renaming.lean ask that the system prove with other letters for the individuals what it proves. Here this is shown
+  The propositions of ✱38 are about every ♀ that meets a condition (`Double`, PM/Star38.lean): `E!(℩u)(u = x ♀ y)` and `x = x′ . ⊃ . x ♀ y = x′ ♀ y` are to be theorems, and the like of
+  the second for y. Of which system? Of the one that is spoken of; and a larger system may prove this of more ♀. So what is proved for every ♀ of the kind in one system need not hold
+  for every ♀ of the kind in a larger. The proofs in PM/WithoutRed/Renaming.lean ask that the system prove with other letters for the individuals what it proves, unless the letters are
+  all in a list. Here this is shown
 
-  - for the system of the first reading, in which the predicative functions are the matrices (`carriesAll_matrices`),
+  - for the system of the first reading, in which the predicative functions are the matrices (`carriesAll_matrices`), and for the one that grants a restricted collection of them,
+    `Built`, and no more (`carriesAll_built`),
   - and for a system to which the statements about classes of PM/WithoutRed/Contexts.lean are added, if it is so without them (`CarriesAll.withContexts`,
     `CarriesAll.withStatements`).
 
-  `matrices_38_2`: ✱38·2 for individuals is a theorem of every such system that grants matrices, for each ♀ that meets the condition. For then x ♀ y is x, or y, or one individual for
-  all x and y (`shape_thm`), and ♀y‘‘α is given by a matrix, or nothing has the relation ♀y to anything and ♀y‘‘α is Λ. PM asks nothing of ♀ for ✱38·2, since α ♀,, y stands for
-  ♀y‘‘α by definition (✱38·03). For a ♀ that does not meet the condition the proposition fails with matrices alone (`not_38_2_individuals`, PM/WithoutRed/EveryReading.lean).
+  `matrices_38_2`: ✱38·2 for individuals is a theorem of every system that grants matrices and meets `Relettered`, for each ♀ that meets the condition in that system. There are two
+  cases. If the letters for individuals are all in a list, `(∃x) . φx` comes to a finite disjunction (`ex_sumOf`), and if ♀y is given, by P!, P‘‘α is given by a matrix. Otherwise the
+  system proves with other letters what it proves, of two letters it can be said whether they are the same, and there is a change of letters, taking on each letter as a value, that puts
+  one letter for just two. Then x ♀ y = x is a theorem for all letters x and y, or x ♀ y = y is, or x ♀ y = c is, c being one letter (`shape_thm`); and ♀y‘‘α is given by a matrix if
+  ♀y is given. If ♀y is not given, in either case, nothing has the relation ♀y to anything, and ♀y‘‘α is Λ.
 
-  With a class for x the condition is not enough on the second and the third reading: ✱38·2 fails there for x ♀ y = c (`fails_38_2_class_double`). On the first it is a theorem for this ♀
-  (`matrices_38_2_class`), since F!(x, φ!ẑ) is granted there as a function of x, F and φ being assigned. For other ♀ of classes or relations it has not been asked on the first reading.
+  PM asks nothing of ♀ for ✱38·2, since α ♀,, y stands for ♀y‘‘α by definition (✱38·03). For a ♀ that does not meet the condition the proposition fails with matrices alone
+  (`not_38_2_individuals`, PM/WithoutRed/EveryReading.lean).
+
+  With a class for x, an individual for y, and x ♀ y = c, a ♀ that meets the condition, ✱38·2 is a theorem of every system that grants matrices, and F!(x, φ!ẑ) and its negation as functions
+  of x, F and φ being assigned (`const_38_2_class`). The system of the first reading is one (`matrices_38_2_class`), and so are those of the first and of the second reading with the statements about
+  classes of PM/WithoutRed/Classes.lean (`classes_38_2_class`, PM/WithoutRed/RenamingClasses.lean). In the systems of the second and of the third reading themselves the proposition fails
+  for this ♀ (`fails_38_2_class_double`, PM/WithoutRed/EveryReading.lean). Where that function is granted, it has not been asked for other ♀ of classes or relations.
 -/
 namespace PM
 namespace WithoutRed
@@ -212,6 +221,49 @@ theorem carriesAll_matrices : CarriesAll (sysMatrices (V := V)) := fun _ _ _ _ p
   ⟨rfl, fun ψ h => by obtain ⟨ψ', k, e⟩ := h.2.ren σ; exact ⟨h.1, ψ', ⟨rfl, k⟩, fun x => e x ▸ iff_refl' _⟩,
     fun ψ h => by obtain ⟨ψ', k, e⟩ := h.2.ren pq pr qr σ; exact ⟨h.1, ψ', ⟨rfl, k⟩, fun x y => e x y ▸ iff_refl' _⟩⟩
 
+/-! ### The restricted collection of matrices, `Built` and `Built2` (PM/WithoutRed/Basic.lean) -/
+theorem lvl_ren (σ : V .ind → V .ind) {n : Nat} {p : QF V} (h : Lvl p n) : Lvl (ren σ p) n := by
+  induction h with
+  | atom h => exact .atom h
+  | app1 h => exact .app1 h
+  | app2 h => exact .app2 h
+  | neg _ ih => exact .neg ih
+  | or _ _ ih1 ih2 => exact .or ih1 ih2
+  | all h _ ih => exact .all h ih
+theorem Built.ren (σ : V .ind → V .ind) {a : Ty} {ψ : V a → QF V} (h : Built false ψ) :
+    ∃ ψ' : V a → QF V, Built false ψ' ∧ ∀ x, PM.WithoutRed.ren σ (ψ x) = ψ' (ren1 σ x) := by
+  induction h with
+  | const h hm => exact ⟨_, .const (lvl_ren σ h) fun e => isMatrix_ren σ (hm e), fun _ => rfl⟩
+  | atom P xs => exact ⟨_, .atom P (xs.map (Option.map σ)), fun x => congrArg (QF.atom P) (getD_ren σ x xs)⟩
+  | app1 f => exact ⟨_, .app1 f, fun _ => rfl⟩
+  | left f z h => exact ⟨_, .left f (ren1 σ z) h, fun _ => rfl⟩
+  | right f z h => exact ⟨_, .right f (ren1 σ z) h, fun _ => rfl⟩
+  | both f => exact ⟨_, .both f, fun _ => rfl⟩
+  | arg1 z => exact ⟨_, .arg1 (ren1 σ z), fun _ => rfl⟩
+  | arg2 z w => exact ⟨_, .arg2 (ren1 σ z) (ren1 σ w), fun _ => rfl⟩
+  | neg _ ih => obtain ⟨_, h, e⟩ := ih; exact ⟨_, .neg h, fun x => congrArg QF.neg (e x)⟩
+  | or _ _ ih1 ih2 =>
+    obtain ⟨_, h, e⟩ := ih1; obtain ⟨_, h', e'⟩ := ih2
+    exact ⟨_, .or h h', fun x => or_eq_or (e x) (e' x)⟩
+  | all hq => cases hq
+theorem Built2.ren (σ : V .ind → V .ind) {a b : Ty} {ψ : V a → V b → QF V} (h : Built2 false ψ) :
+    ∃ ψ' : V a → V b → QF V, Built2 false ψ' ∧ ∀ x y, PM.WithoutRed.ren σ (ψ x y) = ψ' (ren1 σ x) (ren1 σ y) := by
+  induction h with
+  | const h hm => exact ⟨_, .const (lvl_ren σ h) fun e => isMatrix_ren σ (hm e), fun _ _ => rfl⟩
+  | app2 f => exact ⟨_, .app2 f, fun _ _ => rfl⟩
+  | swap f => exact ⟨_, .swap f, fun _ _ => rfl⟩
+  | fst f => exact ⟨_, .fst f, fun _ _ => rfl⟩
+  | snd f => exact ⟨_, .snd f, fun _ _ => rfl⟩
+  | neg _ ih => obtain ⟨_, h, e⟩ := ih; exact ⟨_, .neg h, fun x y => congrArg QF.neg (e x y)⟩
+  | or _ _ ih1 ih2 =>
+    obtain ⟨_, h, e⟩ := ih1; obtain ⟨_, h', e'⟩ := ih2
+    exact ⟨_, .or h h', fun x y => or_eq_or (e x y) (e' x y)⟩
+  | all hq => cases hq
+/-- The system that grants these matrices and no more grants with other letters what it grants. -/
+theorem carriesAll_built : CarriesAll (sysBuilt (V := V) false) := fun _ _ _ _ _ _ _ σ _ =>
+  ⟨rfl, fun ψ h => by obtain ⟨ψ', k, e⟩ := h.2.ren σ; exact ⟨h.1, ψ', ⟨rfl, k⟩, fun x => e x ▸ iff_refl' _⟩,
+    fun ψ h => by obtain ⟨ψ', k, e⟩ := h.2.ren σ; exact ⟨h.1, ψ', ⟨rfl, k⟩, fun x y => e x y ▸ iff_refl' _⟩⟩
+
 /-! ## Statements about classes with other letters -/
 section
 variable {σ : V .ind → V .ind} (hσ : Onto σ)
@@ -263,6 +315,7 @@ structure LetteredLow (S : Sys V) : Prop where
   low : Low false S
   letters : Relettered S
 theorem letteredLow_matrices (V : Ty → Type) (hV : Letters (V .ind)) : LetteredLow (sysMatrices (V := V)) := ⟨matrices_sys.low, carriesAll_matrices.relettered hV⟩
+theorem letteredLow_built (V : Ty → Type) (hV : Letters (V .ind)) : LetteredLow (sysBuilt (V := V) false) := ⟨low_built false, carriesAll_built.relettered hV⟩
 theorem letteredLow_contexts (V : Ty → Type) (hV : Letters (V .ind)) : LetteredLow (withContexts (sysMatrices (V := V))) :=
   ⟨matrices_sys.low.withContexts, carriesAll_matrices.withContexts.relettered hV⟩
 theorem letteredLow_statements (V : Ty → Type) (hV : Letters (V .ind)) : LetteredLow (withStatements (sysMatrices (V := V))) :=
@@ -315,7 +368,7 @@ theorem img_any (hS : Low false S) (op : Sym V I → Sym V I → Sym V I) (y : S
 /-- ✱38·2 `α ♀,, y = ♀y‘‘α` for individuals, for any function α, where apparent variables for individuals are granted. Nothing is asked of ♀. -/
 theorem any_38_2 (hS : Presupposes .individuals S) (op : Sym V I → Sym V I → Sym V I) (α : Sym V K) (y : Sym V I) :
     QThm S (symEq (opImg op α y) (symImg (opRight op y) α)) := img_any hS.low op y (fun φ => pred_38_2 hS op φ y) α
-/-- ✱38·2 for individuals and any function α, in every system that grants matrices and in which letters may be replaced, for each ♀ that meets the condition of ✱38 -/
+/-- ✱38·2 for individuals and any function α, in every system that grants matrices and meets `Relettered`, for each ♀ that meets the condition of ✱38 in that system -/
 theorem matrices_38_2 (hS : LetteredLow S) (op : Sym V I → Sym V I → Sym V I) (h : Double S op) (α : Sym V K) (y : Sym V I) :
     QThm S (symEq (opImg op α y) (symImg (opRight op y) α)) := by
   refine img_any hS.low op y (fun α => ?_) α
@@ -339,7 +392,7 @@ theorem matrices_38_2 (hS : LetteredLow S) (op : Sym V I → Sym V I → Sym V I
 theorem individuals_38_2 (hS : ForIndividuals S) (op : Sym V I → Sym V I → Sym V I) (α : V (Ty.pred1 .ind)) (y : Sym V I) :
     QThm S (symEq (opImg op (Arg.app K α) y) (symImg (opRight op y) (Arg.app K α))) :=
   star38_2 hS.low (fun P α => rep1_ind hS (.neg (.all .ind (.neg (.neg (.or (.neg (.app1 (.var α) (.place .z))) (.neg (.app2 (.var P) (.place (.s .z)) (.place .z)))))))) rfl) op α y
-/-- ✱38·2 `α ♀,, y = ♀y‘‘α` for a class x and an individual y, where x ♀ y is one individual c for all x and y, if F!(x, φ!ẑ) is granted as a function of x, F and φ being assigned. For
+/-- ✱38·2 `α ♀,, y = ♀y‘‘α` for a class x and an individual y, where x ♀ y is one individual c for all x and y, if F!(x, φ!ẑ) and its negation are granted as functions of x, F and φ being assigned. For
     let α have a member, and let ♀y be given, by P!. Then P!(c, φ!ẑ) for some φ, and P!(u, φ!ẑ) comes to u = c, so that û(P!(u, φ!ẑ)) is ♀y‘‘α. And otherwise ♀y‘‘α is Λ. -/
 theorem const_38_2_class (hS : Low false S)
     (hP : ∀ (P : V (Ty.pred2 .ind (Ty.pred1 .ind))) (φ : V (Ty.pred1 .ind)), Rep1 S (fun u => .app2 P u φ) ∧ Rep1 S fun u => .neg (.app2 P u φ))
@@ -370,7 +423,7 @@ theorem const_38_2_class (hS : Low false S)
       (rep1_under (fun u => QThm.mp i3 (QThm.mp (i1 (fun u => ident u c) c) (QThm.mp (q13_15 c) (k2 M _ _ (fun P θ => sub P c θ) (fun P θ => sub P u θ) fun P φ => .app2 P c φ))))
         (rep1_built hS _ (.neg T_built)))
   QThm.mp (q10_11 fun _ => iff_refl' _) (qiffMpr (clsEq_rep hS _ _ (r fun φ => symMem (Arg.app K φ) (Arg.app (.cls K) α))))
-/-- So it is a theorem on the first reading. On the other two ✱38·2 fails for this ♀ (`fails_38_2_class_double`, PM/WithoutRed/EveryReading.lean). -/
+/-- So it is a theorem of the system of the first reading. In those of the other two ✱38·2 fails for this ♀ (`fails_38_2_class_double`, PM/WithoutRed/EveryReading.lean). -/
 theorem matrices_38_2_class (c : Sym V I) (α : V (Ty.pred1 (Ty.pred1 .ind))) (y : Sym V I) : QThm sysMatrices
     (symEq (opImg (fun _ _ => c : Sym V K → Sym V I → Sym V I) (Arg.app (.cls K) α) y) (symImg (opRight (fun _ _ => c : Sym V K → Sym V I → Sym V I) y) (Arg.app (.cls K) α))) :=
   const_38_2_class low_matrices (fun P φ => ⟨.compr1 rfl _ ⟨rfl, .left P φ⟩, .compr1 rfl _ ⟨rfl, .neg (.left P φ)⟩⟩) c α y

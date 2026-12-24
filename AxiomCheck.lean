@@ -8071,6 +8071,7 @@ import PM
 #print axioms PM.WithoutRed.Carries.withClasses
 #print axioms PM.WithoutRed.CarriesAll.withClasses
 #print axioms PM.WithoutRed.letteredLow_classes
+#print axioms PM.WithoutRed.classes_38_2_class
 #print axioms PM.WithoutRed.isMatrix_ren
 #print axioms PM.WithoutRed.getD_ren
 #print axioms PM.WithoutRed.or_eq_or
@@ -8086,6 +8087,10 @@ import PM
 #print axioms PM.WithoutRed.Terms.written
 #print axioms PM.WithoutRed.Written2.ren
 #print axioms PM.WithoutRed.carriesAll_matrices
+#print axioms PM.WithoutRed.lvl_ren
+#print axioms PM.WithoutRed.Built.ren
+#print axioms PM.WithoutRed.Built2.ren
+#print axioms PM.WithoutRed.carriesAll_built
 #print axioms PM.WithoutRed.Context.ren
 #print axioms PM.WithoutRed.St.ren
 #print axioms PM.WithoutRed.Carries.withContexts
@@ -8095,6 +8100,7 @@ import PM
 #print axioms PM.WithoutRed.lettered_contexts
 #print axioms PM.WithoutRed.lettered_statements
 #print axioms PM.WithoutRed.letteredLow_matrices
+#print axioms PM.WithoutRed.letteredLow_built
 #print axioms PM.WithoutRed.letteredLow_contexts
 #print axioms PM.WithoutRed.letteredLow_statements
 #print axioms PM.WithoutRed.ex_sumOf

@@ -5,11 +5,12 @@ import PM.WithoutRed.ByHand
   What becomes a theorem if statements about classes are granted as functions of individuals (docs/REDUCIBILITY_MAP_RELATIONS.md).
 
   Suppose that `α = Λ` is given as a function of α: some predicative F! is true of the class Λ and of no other (`EmptyGiven`). If statements F!{ŷ(xRy)}
-  are granted as functions of x, then `ŷ(xRy) = Λ` is one, that is `∼(∃y) . xRy`. So D‘R is given for every predicative R, and ᗡ‘R in the same way. If
+  are granted as functions of x, then `ŷ(xRy) = Λ` is one, that is `∼(∃y) . xRy`. So the class x̂{(∃y) . xRy} is given for every predicative R, and
+  ŷ{(∃x) . xRy} in the same way. If
   they are granted also with formulas in the place of xRy, as functions of two individuals, and one within another, then `F!{ẑ∼φ(z, x)}` is `(z) . φ(z, x)`, and
   everything is given that has apparent variables for individuals only: what the second reading grants besides matrices.
 
-  Now a relation such as D is given, in PM's way of speaking (✱21·01), only if some predicative φ!(α, R) has the values of `α = D‘R`. Put Λ̇ for R, and
+  Now D is defined by `α = x̂{(∃y) . xRy}` (✱33·01), and is given only if some predicative φ!(α, R) has the values of this identity (✱21·01). Put Λ̇ for R, and
   φ!(α, Λ̇) says of α that it is Λ. So a premiss with D‘R in it, which is false unless D is given, makes `α = Λ` given, and with it all of this. That
   is why some laws with D or ᗡ in a premiss need no axiom where such statements are granted (`EmptyGiven.of_D` and the like).
 
@@ -265,7 +266,7 @@ theorem EmptyGiven.of_given {σ : Ty} (hS : Low false S) (hσ : σ.ord ≤ 1) (E
     QThm.mp (rep1_built hS _ (.left φ θ hσ)) (QThm.mp (q10_11 fun α => h3 α θ) (QThm.mp (h4 θ) l))
   QThm.mp (q10_11 fun φ => qsyl (QL.t3_26 _ _) (qsyl (qcomp (k1 φ) (QL.t2_08 _)) (QThm.mp (qsyl (QThm.mp (q10_11 fun θ => QThm.mp (k2 φ θ) (QL.t2_04 _ _ _)) (qiffMp (q10_23 _ _))) (QL.t2_08 _)) (QL.t3_31 _ _ _))))
     (qiffMp (q10_23 _ _))
-/-- If D is given, `α = Λ` is, since it is `α = D‘Λ̇`; -/
+/-- If D is given, `α = Λ` is, since `αDΛ̇` comes to it; -/
 theorem EmptyGiven.of_D (hS : Low false S) : QThm S (imp (GivenD V .ind .ind) (EmptyGiven V)) :=
   of_given hS (Nat.le_refl _) (fun θ R => fiff2 (fun x y => .app2 θ x y) fun x y => .app2 R x y) Null2 (fun α R => 𝐃 (pf α) (pf2 R)) (null2_given hS)
     (fun _ _ => byLogic% 10000)

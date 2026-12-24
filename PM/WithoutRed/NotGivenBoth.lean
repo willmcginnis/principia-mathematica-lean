@@ -4,10 +4,11 @@ import PM.WithoutRed.EveryReading
   Propositions of ✱33, ✱35 and ✱37 that are no theorems when comprehension is granted for matrices only, the last of three files.
 
   In structure C classes of relations are far out: the class of the null relation alone, and those of it and the relation of m to m. D, ᗡ and C are
-  given there; D⃖, the relation of the class of all relations with the domain α to α, is not, since D⃖‘Λ is the class of the null relation alone. In
-  structure D classes and relations are far out together, the relations of 2m to 2m + 1 and one class for each m: the field of that relation, its
-  domain, or its converse domain. Then `α = C‘R` is true for a far relation and its field, and not for it and another far class; so C is not given,
-  and D and ᗡ are, since no far class is the domain or the converse domain of a far relation. The other two choices do the same for D and for ᗡ.
+  given there; D⃖, the relation to α of the class of all relations with the domain α, is not, since for Λ that class is the class of the null relation
+  alone, and none of the others. In structure D classes and relations are far out together, the relations of 2m to 2m + 1 and one class for each m:
+  the field of that relation, its domain, or its converse domain. Then `α = x̂{(∃y) : xRy . ∨ . yRx}`, by which ✱33·03 defines C, is true for a far
+  relation and its field, and not for it and another far class; so C is not given, and D and ᗡ are, since no far class is the domain or the converse
+  domain of a far relation. The other two choices do the same for D and for ᗡ.
 -/
 namespace PM
 namespace WithoutRed

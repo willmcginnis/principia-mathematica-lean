@@ -1,7 +1,8 @@
 import PM.WithoutRed.Classes
 import PM.WithoutRed.RenamingMatrices
 /-!
-  ✱38·2 for individuals where classes and relations may stand for arguments (`withClasses`, PM/WithoutRed/Classes.lean; docs/REDUCIBILITY_MAP_RELATIONS.md).
+  ✱38·2 where classes and relations may stand for arguments (`withClasses`, PM/WithoutRed/Classes.lean; docs/REDUCIBILITY_MAP_RELATIONS.md): for individuals, and for a class x where
+  x ♀ y is one individual (`classes_38_2_class`).
 
   As in PM/WithoutRed/RenamingMatrices.lean the proposition is about each ♀ that meets the condition of ✱38 in the system itself, and `matrices_38_2` asks that the system prove with
   other letters for the individuals what it proves. A formula of `ClassForm` with σx for each letter x is again such a formula (`ClassForm.ren`). So the system of the first reading
@@ -86,5 +87,17 @@ theorem CarriesAll.withClasses (h : CarriesAll S) : CarriesAll (withClasses S) :
 /-- What `matrices_38_2` asks for -/
 theorem letteredLow_classes (V : Ty → Type) (hV : Letters (V .ind)) : LetteredLow (withClasses (sysMatrices (V := V))) :=
   ⟨matrices_sys.low.withClasses, carriesAll_matrices.withClasses.relettered hV⟩
+section
+open Arg (Sym)
+open Exchange (I K)
+/-- ✱38·2 `α ♀,, y = ♀y‘‘α` for a class x and an individual y, where x ♀ y is one individual c for all x and y, wherever matrices and the formulas of `ClassForm` are granted: so with the system
+    of the first reading and with that of the second, if these formulas are granted besides (`forClasses_matrices`, `forClasses_onIndividuals`). F!(x, φ!ẑ) as a function of x, F and φ being
+    assigned, is among the formulas, and the proof uses no others of them. In the system of the second reading itself the proposition fails for this ♀ (`fails_38_2_class_double`,
+    PM/WithoutRed/EveryReading.lean). -/
+theorem classes_38_2_class (hS : ForClasses S) (c : Sym V I) (α : V (Ty.pred1 (Ty.pred1 .ind))) (y : Sym V I) : QThm S
+    (symEq (opImg (fun _ _ => c : Sym V K → Sym V I → Sym V I) (Arg.app (.cls K) α) y) (symImg (opRight (fun _ _ => c : Sym V K → Sym V I → Sym V I) y) (Arg.app (.cls K) α))) :=
+  const_38_2_class hS.low (fun P φ => ⟨hS.one (φ := fun e : Env V [.ind] => .app2 P e.1 φ) (.app2 (.const P) (.place .z) (.const φ) (.inr rfl)),
+    hS.one (φ := fun e : Env V [.ind] => .neg (.app2 P e.1 φ)) (.neg (.app2 (.const P) (.place .z) (.const φ) (.inr rfl)))⟩) c α y
+end
 end WithoutRed
 end PM

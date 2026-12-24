@@ -8,9 +8,9 @@ import PM.WithoutRed.Classes
   (scripts/reducibility_map/) does so for every proposition concerned. Here are the four for which it finds no proof, ✱37·24, ✱37·355, ✱37·712 and ✱37·713: in the first case they need
   apparent variables for individuals and these classes in one formula (`ForClasses.under_both`).
 
-  Last, what a wider rule would give. If x̂{(∃y) . xRy} too, a class defined with an apparent variable, may stand for the argument of F!, as a function of R, and is a class of the
-  system, as on the second reading, then `α = Λ` is given (`empty_of_domains`), and ✱33·13 is a theorem again (`back_33_13`), and with it all that is proved with apparent variables
-  for individuals.
+  Last, what a wider rule would give. Let x̂{(∃y) . xRy} too, a class defined with an apparent variable, be allowed for the argument of F!, and let F!{x̂((∃y) . xRy)} be given as a
+  function of R for every F!. If this class is given for every R, as it is on the second reading, then `α = Λ` is given (`empty_of_domains`), and ✱33·13 is a theorem (`back_33_13`),
+  and with it all that is proved with apparent variables for individuals. Nothing is said here of F!{D‘R}: where D is not given there is no D‘R, and F!{D‘R} is false for every R.
 -/
 namespace SpareRed
 open Lean Meta Elab Term PM PM.WithoutRed
@@ -332,8 +332,8 @@ theorem classes_37_713 : isTheorem% q37_713 ForClasses := fun _ _ hS R β κ => 
 section
 variable {V : Ty → Type} {S : Sys V}
 /-! ## If a class defined with an apparent variable may stand for the argument too -/
-/-- `α = Λ` is given if D‘R is, and if F!{D‘R} is as a function of R, for every F! and R. For let R be the relation of every individual to the members of α, and x some individual:
-    then `x ∈ D‘R` is `∃!α`. -/
+/-- `α = Λ` is given if the class x̂{(∃y) . xRy} is, for every R, and if F!{x̂((∃y) . xRy)} is given as a function of R, for every F!. For let R be the relation of every individual to
+    the members of α, and x some individual: then `(∃y) . xRy` is `∃!α`. -/
 theorem empty_of_domains (hS : ForClasses S) (hd : ∀ R : V (Ty.pred2 .ind .ind), Rep1 S (domOf R))
     (h : ∀ F : V (Ty.pred1 (Ty.pred1 .ind)), Rep1 S fun R : V (Ty.pred2 .ind .ind) => cls (domOf R) fun θ => .app1 F θ) : QThm S (EmptyGiven V) :=
   QThm.mp T_thm (EmptyGiven.of_each hS fun x =>
@@ -364,7 +364,7 @@ theorem empty_of_domains (hS : ForClasses S) (hd : ∀ R : V (Ty.pred2 .ind .ind
         generalize EmptyGiven V = E; exact byLogic% 10000
       QThm.mp (h F) (QThm.mp (q10_11 fun G => b F G) (n _))
     weak _ (QThm.mp (rep1_built hS.low (fun θ : V (Ty.pred1 .ind) => .app1 θ x) (.arg1 x)) (QThm.mp (q10_11 b') (qiffMp (q10_23 _ _)))))
-/-- ✱33·13 `x ∈ D‘R . ≡ . (∃y) . xRy`, under the same conditions -/
+/-- ✱33·13 `x ∈ D‘R . ≡ . (∃y) . xRy`, under the same two conditions on x̂{(∃y) . xRy} -/
 theorem back_33_13 (hS : ForClasses S) (hd : ∀ R : V (Ty.pred2 .ind .ind), Rep1 S (domOf R))
     (h : ∀ F : V (Ty.pred1 (Ty.pred1 .ind)), Rep1 S fun R : V (Ty.pred2 .ind .ind) => cls (domOf R) fun θ => .app1 F θ) (R : V (Ty.pred2 .ind .ind)) (x : V .ind) :
     QThm S (iff (descCls (𝐃 ʻ pf2 R) fun γ => x ∈ γ) (ex fun y => relHolds x (pf2 R) y)) :=

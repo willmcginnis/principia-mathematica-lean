@@ -578,7 +578,7 @@ variable {V : Ty → Type}
 /-- T has the values of `P | Q` -/
 abbrev isProd (P Q T : V (Ty.pred2 .ind .ind)) : QF V := .all fun x => .all fun z => iff (.app2 T x z) (ex fun y => QF.and (.app2 P x y) (.app2 Q y z))
 abbrev noProd (P Q : V (Ty.pred2 .ind .ind)) : QF V := .neg (ex fun T => isProd P Q T)
-/-- D‘R is not given, and ᗡ‘R is not -/
+/-- the class x̂{(∃y) . xRy} is not given, and ŷ{(∃x) . xRy} is not -/
 abbrev noDom (R : V (Ty.pred2 .ind .ind)) : QF V := .neg (ex fun α : V (Ty.pred1 .ind) => .all fun x => iff (.app1 α x) (ex fun y => .app2 R x y))
 abbrev noCdom (R : V (Ty.pred2 .ind .ind)) : QF V := .neg (ex fun α : V (Ty.pred1 .ind) => .all fun y => iff (.app1 α y) (ex fun x => .app2 R x y))
 /-- everything has R to something, and to everything something has it -/

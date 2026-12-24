@@ -6,9 +6,10 @@ import PM.WithoutRed.FromFacts
   of the proposition and not on the other, or is asserted to be given.
 
   First come classes and relations of individuals in a structure of PM/WithoutRed/Far.lean, in which only classes, relations and classes of
-  relations are far out (`out`), and what it says there that D, ᗡ, C, F, sg, gs, R⃗, R⃖ or R_∈ is given: that `α = D‘R`, say, is in the end the
-  same as a function of α and R. Then structure A, in which the null relation and the relations of m to m alone, m ≥ n, are far out. Since
-  D‘R = Λ for the first and not for the others, neither D nor ᗡ nor C is given, nor sg nor gs; F is. Each refutation says which of these facts,
+  relations are far out (`out`), and what it says there that D, ᗡ, C, F, sg, gs, R⃗, R⃖ or R_∈ is given: that `α = x̂{(∃y) . xRy}`, say, by which
+  ✱33·01 defines D, is in the end the same as a function of α and R. Then structure A, in which the null relation and the relations of m to m
+  alone, m ≥ n, are far out. Since x̂{(∃y) . xRy} is Λ for the first and not for the others, D is not given, and so there is no D‘R; and neither
+  ᗡ nor C is given, nor sg nor gs; F is. Each refutation says which of these facts,
   with the values of the letters, contradict the proposition (`fails%`: the contradiction is a derivation in the calculus, which
   PM/WithoutRed/FromFacts.lean finds).
 -/
@@ -290,7 +291,8 @@ theorem nil_same {T : Type} {P : T → Prop} : ¬¬ ∃ n, ∀ x x', nil n x →
 def A : Out := out nil (Tail (· = no2) fun m => pair m m) nil
 theorem fitA : Fit A := out_fit nil_down (tail_down _ _) nil_down (fun _ => nil_same)
   (fun x y => Tail.none (P := fun ρ : Nat → Nat → Prop => ρ x y) (fun _ e => e ▸ id) fun _ _ h k => h.1.symm.trans k.1) (fun _ => nil_same) fun _ _ _ h => h.elim
-/-- `α = D‘R` is true for Λ and the null relation, and not for Λ and a relation of m to m. -/
+/-- `α = x̂{(∃y) . xRy}`, by which ✱33·01 defines D, is true for Λ and the null relation, and not for Λ and a relation of m to m. So it is with the identities by which ᗡ and C are
+    defined. -/
 theorem A_no (Φ : (Nat → Nat → Prop) → Nat → Prop) (h0 : ∀ x, ¬ Φ no2 x) (h1 : ∀ n, Φ (pair n n) n) :
     ¬ Local2 (Same (F := A)) (Beyond (a := K.ty)) (Same (F := A)) (Beyond (a := L.ty)) fun α R => Is (Φ R.1) α.1 :=
   not_right (cl fitA no1) fun n => ⟨re fitA no2, re fitA (pair n n), .inl rfl, .inr ⟨n, Nat.le_refl n, rfl⟩, fun x => ⟨fun _ => id, fun _ => h0 x⟩, fun h => h.at_ (h1 n) id⟩

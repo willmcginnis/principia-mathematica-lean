@@ -5,8 +5,9 @@ import PM.Star37
   What a description in a premiss supplies, where matrices are granted (docs/REDUCIBILITY_MAP_RELATIONS.md).
 
   D, ᗡ, C, F, R⃗, R⃖ and R_∈ are relations (✱33·01 to ✱33·04, ✱32·01·02, ✱37·02), and by ✱21·08 `αDR` says two things: that the relation D is
-  given, which is a proposition about D alone, and that `α = x̂{(∃y) . xRy}`. So where D‘R stands in a premiss, D is given, and D‘P is there for
-  every other P. That is why a law with D in its premiss and in its conclusion may hold where `E!D‘R` is no theorem.
+  given, which is a proposition about D alone, and that `α = x̂{(∃y) . xRy}`. So where D‘R stands in a premiss, D is given, and then what is said of
+  D‘P, for any other P, comes to what is said of the class x̂{(∃y) . xPy}. That is why a law with D in its premiss and in its conclusion may hold
+  where `E!D‘R` is no theorem.
 -/
 namespace PM
 namespace WithoutRed

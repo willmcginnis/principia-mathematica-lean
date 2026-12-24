@@ -16,7 +16,9 @@ import PM.WithoutRed.Domain
     ✱37·351, ✱37·354       R‘‘κ and S‘‘κ are such classes.
     ✱37·71, ✱37·711        (Cnv‘R⃗)‘‘κ comes to ŷ{(∃α) . α ∈ κ . α = x̂(xRy)}, and likewise for R⃖.
     ✱37·712, ✱37·713       They ask for a γ such that κ = R⃗‘‘γ, or κ = R⃖‘‘γ. In the structure no given γ is such, for one κ and R.
-    ✱38·2, ✱38·22, ✱38·23  With a class for x, α ♀,, y is û{(∃x) . x ∈ α . u(♀y)x} (✱38·03).
+    ✱38·2, ✱38·22, ✱38·23  With a class for x, α ♀,, y is û{(∃x) . x ∈ α . u(♀y)x} (✱38·03). These three are refuted only where F!(x, φ!ẑ)
+                           is not granted as a function of x, F and φ being assigned, as on the second and the third reading. Where it is,
+                           ✱38·2 is a theorem for the ♀ of the refutation (`const_38_2_class`, PM/WithoutRed/RenamingMatrices.lean).
   PM has the first six from ✱37·35, ✱37·353, ✱37·65 and ✱37·66 by putting a relation of classes for one of the relations there. For
   relations between individuals those four are theorems where apparent variables for individuals are granted.
 
@@ -527,8 +529,9 @@ include hS
 theorem fails_38_2_class : ¬ ∀ (V : Ty → Type) (op : Sym V K → Sym V I → Sym V I) (α : V (Ty.pred1 (Ty.pred1 .ind))) (y : Sym V I),
     QThm (Sf V) (symEq (opImg op (Arg.app (.cls K) α) y) (symImg (opRight op y) (Arg.app (.cls K) α))) := fun h =>
   holds_eq.mp (Exchange.sound_contexts (hS _) (h (den false .second) (fun _ _ => pc) (univ false .second _) pc)) fun ⟨φ, k, _⟩ => no_c φ (img_c pc) k
-/-- It fails also if ♀ is to meet the condition that the other propositions have: this ♀ does. On the first reading, whose system is not within this bound, ✱38·2 is a theorem for it
-    (`matrices_38_2_class`, PM/WithoutRed/RenamingMatrices.lean). -/
+/-- It fails also if ♀ is to meet the condition that the other propositions have: this ♀ does. The systems of the second and of the third reading are within this bound. That of the
+    first is not, nor is that of the first or of the second with the statements about classes of PM/WithoutRed/Classes.lean: these grant F!(x, φ!ẑ) as a function of x, F and φ being
+    assigned, and there ✱38·2 is a theorem for this ♀ (`matrices_38_2_class`, PM/WithoutRed/RenamingMatrices.lean; `classes_38_2_class`, PM/WithoutRed/RenamingClasses.lean). -/
 theorem fails_38_2_class_double : ¬ ∀ (V : Ty → Type) (op : Sym V K → Sym V I → Sym V I), Double (Sf V) op → ∀ (α : V (Ty.pred1 (Ty.pred1 .ind))) (y : Sym V I),
     QThm (Sf V) (symEq (opImg op (Arg.app (.cls K) α) y) (symImg (opRight op y) (Arg.app (.cls K) α))) := fun h =>
   holds_eq.mp (Exchange.sound_contexts (hS _) (h (den false .second) (fun _ _ => pc) (double_const pc) (univ false .second _) pc)) fun ⟨φ, k, _⟩ => no_c φ (img_c pc) k

@@ -7,7 +7,7 @@ import PM.WithoutRed.EmptyGiven
   D, ᗡ, C or R_∈ is given; and then `α = Λ` is given (PM/WithoutRed/EmptyGiven.lean).
 
   For seven of them it is enough to grant F!{x̂(xRy)} as a function of y and F!{ŷ(xRy)} as one of x (`ForContexts`). They are theorems of every system that
-  grants matrices, and in which D‘R and ᗡ‘R are given for each given relation R (`ForDomains`). The other eleven speak of products, whose defining function
+  grants matrices, and in which the classes x̂{(∃y) . xRy} and ŷ{(∃x) . xRy} are given for each given relation R (`ForDomains`). The other eleven speak of products, whose defining function
   `(∃y) . xRy . ySz` is a function of two individuals. They are theorems where statements are granted also as functions of two, and about classes that are defined
   by a formula and not by a relation that is given (`ForStatements`). That less is not enough for them, PM/WithoutRed/NoProduct.lean shows (`MatrixPairs`).
 
