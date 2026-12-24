@@ -890,13 +890,15 @@ def classesLabel (c : Name) : MetaM (Option Cell) := withCurrHeartbeats do
   if let some (level, vals, _) := inFiniteValues.find? fun (_, _, qs) => (qs.splitOn " ").contains q then
     unless (← getEnv).contains name do
       let (ty, pf) ← bounded 4000 (SpareRed.fallsAt c vals level)
-      record name ty pf
+      withCurrHeartbeats (record name ty pf)
     return some { v := "N", how := "found", thm := name }
   unless (← getEnv).contains name do
     let (_, pf) ← bounded 4000 (SpareRed.classesProof c)
-    let ty ← withLocalDecl `V .implicit famTy fun V => withLocalDecl `S .implicit (mkApp (mkConst ``Sys) V) fun S => withLocalDeclD `hS (cond V S) fun hS => do
-      mkForallFVars #[V, S, hS] (← statementFor c V S)
-    record name ty pf
+    -- the steps of the search are not counted for what comes after it
+    withCurrHeartbeats do
+      let ty ← withLocalDecl `V .implicit famTy fun V => withLocalDecl `S .implicit (mkApp (mkConst ``Sys) V) fun S => withLocalDeclD `hS (cond V S) fun hS => do
+        mkForallFVars #[V, S, hS] (← statementFor c V S)
+      record name ty pf
   return some { v := "S", how := "found", thm := name }
 /-- The label where classes and relations of individuals, defined without apparent variables, may stand for arguments, on the first or the second reading. A label S stays; for a label N there
     is the proof or the refutation above. For what fails on the first reading alone there is a proof by hand in PM/WithoutRed/WithContexts.lean, or its refutation where statements about
@@ -905,7 +907,7 @@ def SystemOf.withClassesToo (s : SystemOf) (c : Name) (x second : Option Cell) (
   let some x := x | return none
   let e := SystemOf.classes s
   let name := `RedMapThm ++ .mkSimple s!"{tag}_classes_{c.getString!}"
-  let keep (x : Cell) : MetaM Cell := do
+  let keep (x : Cell) : MetaM Cell := withCurrHeartbeats do
     let some (ty, pf) ← e.instance? x.thm | throwError "{c}: {x.thm} is not about {e.expr (mkConst ``Unit)}"
     record name ty pf
     return { x with at_ := "" }
@@ -925,7 +927,7 @@ def SystemOf.withClassesToo (s : SystemOf) (c : Name) (x second : Option Cell) (
       let some v := (← getConstInfo (absentName c)).value? (allowOpaque := true) | throwError "no proof: {absentName c}"
       pure (SpareRed.forClassesToo v)
     else bounded 4000 (SpareRed.firstFails c)
-  let some x ← refutedByHand c (mkApp2 (mkConst ``MatrixClasses)) pf "found" "classes_first" | throwError "{c}: no refutation for {e.expr (mkConst ``Unit)}"
+  let some x ← withCurrHeartbeats (refutedByHand c (mkApp2 (mkConst ``MatrixClasses)) pf "found" "classes_first") | throwError "{c}: no refutation for {e.expr (mkConst ``Unit)}"
   return some (← keep x)
 /-- The second reading, for predicative letters: what the theorem for matrices says of its system; or a refutation by hand that asks only for
     functions of functions to be matrices; or a proof for individuals. The same comes out where F!(φ!ẑ, x) is granted as a function of x. -/
@@ -997,9 +999,6 @@ def rowMore (c : Name) : MetaM Json := withTheReader Core.Context (fun c => { c 
   let with_ := [("P1", ← SystemOf.matrices.withStatementsToo c P1 "first"), ("P2", ← SystemOf.onIndividuals.withStatementsToo c P2 "second"),
     ("P3", ← SystemOf.within.withStatementsToo c P3 "third")].filterMap fun (k, x) => x.map fun x => (k, Json.str x)
   -- the labels for the systems themselves
-  let C1 ← SystemOf.matrices.withClassesToo c P1 P2 "first"
-  let C2 ← SystemOf.onIndividuals.withClassesToo c P2 P2 "second"
-  step "C"
   SystemOf.matrices.check c P1 "first"
   SystemOf.within.check c P3 "third"
   SystemOf.within.check c K "thirdK"
@@ -1015,6 +1014,10 @@ def rowMore (c : Name) : MetaM Json := withTheReader Core.Context (fun c => { c 
     orElse (anyByHand c "L3") <| orElse (sparedMore c .any) (simplified c .any (some false) 8000 "L3")
   step "L3"
   let A ← if isN W then keep c "written" (SpareRed.writtenAt c 300) else pure none
+  -- where classes and relations of individuals may stand for arguments: last, since a search may take many steps
+  let C1 ← SystemOf.matrices.withClassesToo c P1 P2 "first"
+  let C2 ← SystemOf.onIndividuals.withClassesToo c P2 P2 "second"
+  step "C"
   let cell (x : Option Cell) : Json := (x.getD { v := "O" }).json
   let ms := (← IO.monoMsNow) - t0
   if (← IO.getEnv "RED_MAP_WHY").isSome then IO.eprintln s!"{c}: {ms} ms"
