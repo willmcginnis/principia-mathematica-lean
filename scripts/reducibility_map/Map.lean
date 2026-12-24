@@ -771,8 +771,8 @@ def SystemOf.withStatementsToo (s : SystemOf) (c : Name) (x : Option Cell) (tag 
       return true
     for before in ["contexts_", "statements_"] do
       let some t ← handName c before "" | continue
-      let some (ty, pf) ← e.instance? t | continue
-      record name ty pf
+      let some (_, pf) ← e.instance? t | continue
+      record name (← withLocalDecl `V .implicit famTy fun V => do mkForallFVars #[V] (← statementFor c V (e.expr V))) pf
       return false
     throwError "{c}: neither a refutation nor a proof for {e.expr (mkConst ``Unit)}"
   match ← one false, ← one true with
