@@ -165,7 +165,7 @@ def sentences(rows):
             f"{sides['functions']} of them by (f), {sides['individuals']} by (x) and {sides['variables']} by (e)",
             f"The {sides['functions']} and the {sides['variables']} fail on the second reading as well: the {nso['P2'][0]} of the table at the top",
             f"In this way {matrices} of the {nso['P1'][0]} fail, and {matrices} of the {nso['P2'][0]}",
-            f"Of the other {nso['P1'][0] - matrices} and {nso['P2'][0] - matrices} we have not asked it",
+            f"For the other {nso['P1'][0] - matrices} and {nso['P2'][0] - matrices} this release records no such result",
             f"in it the {nso['P2'][0]} and the {nso['P2'][1]} are the same",
             f"In it the {len(fail)} fail as well",
             f"and the {len(third) - len(wide)} proofs hold; of the {len(wide)} marked (p)",
