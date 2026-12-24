@@ -165,11 +165,11 @@ Three pages are about the axioms of reducibility themselves:
 Two pages are about types:
 
 - [docs/TYPICAL_AMBIGUITY.md](docs/TYPICAL_AMBIGUITY.md): PM proves a proposition once, say of individuals, and then uses
-  it at higher types. We prove this of finite proofs from the primitive propositions of ✱1, ✱10 and ✱12: put any one type for
-  that of individuals throughout, change the other types to match, and the result is again a proof. In the library's own
-  system the same is proved of formulas that are theorems whatever their variables range over. If that system also has an
-  axiom of comprehension, by which a formula of suitable order has a function equivalent to it, there is a further
-  condition.
+  it at higher types. Take a finite proof from the primitive propositions of ✱1, ✱10 and ✱12, put any one type for that of
+  individuals throughout, and change the other types to match. We prove that the result is again a proof. In the library's
+  own system a formula that is a theorem whatever its variables range over is still one after such a change. If that system
+  also has an axiom of comprehension, by which a formula of suitable order has a function equivalent to it, there is a
+  further condition.
 - [docs/SIGNIFICANCE.md](docs/SIGNIFICANCE.md): PM prints most of its formulas without types. For a few of PM's signs this
   pilot finds exactly which choices of types make the parts of a printed formula fit together.
 
