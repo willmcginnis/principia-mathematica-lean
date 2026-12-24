@@ -101,6 +101,7 @@ LEAN_SCRIPT = "scripts/pm_mm/RamifiedBase.lean"
 READER_SCRIPT = "scripts/pm_mm/ExportRamified.lean"
 ROOTS = ROOT / "data" / "pm_mm_ramified_roots.txt"
 VOL1 = ROOT / "data" / "vol1.jsonl"
+ITEMS = ROOT / "data" / "vol1_items.json"
 SYNTAX_FILE = ROOT / "data" / "pm_mm_ramified_syntax.txt"
 
 RENAME = {"x": "x0", "y": "y0", "z": "z0", "ph": "ph0"}
@@ -234,10 +235,15 @@ def added_theorems(pm_text, v1):
 # Parts 2-4: the base, fixed text with PM's words read from the transcription
 # ------------------------------------------------------------------------------------------------
 def vol1():
+    """The rows of data/vol1.jsonl, with the pages of data/vol1_items.json: these are those of the print also where the
+    ebook's page mark stands before the wrong proposition (✱11·71 is on p. 166)."""
     out = {}
     for line in VOL1.read_text(encoding="utf-8").splitlines():
         r = json.loads(line)
         out.setdefault(r["id"], r)
+    for i in json.loads(ITEMS.read_text(encoding="utf-8")):
+        if i["id"] in out:
+            out[i["id"]]["page"] = i["page"]
     return out
 
 

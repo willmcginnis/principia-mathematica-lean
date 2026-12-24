@@ -4,7 +4,7 @@ import PM.Types.SignificancePilot
 
   PM leaves the types to be gathered from the signs: "the values which the variable may take are all those with which
   the function is significant" (p. 48). For the fragment of PM/Types/Significance.lean this file gathers them by a
-  function. `find p` returns nothing, or for each letter and each number that V, Λ, 1 and 2 carry in p a pattern: an
+  function. `find p` returns nothing, or for each letter and each number that V, Λ, 1, 2 and ι carry in p a pattern: an
   unknown kind, "class of", "relation of … to …".
 
   - `find_none`: if it returns nothing, p can be read under no assignment.
@@ -52,7 +52,7 @@ def val (σ : U → Arg) : Pat U → Arg
   | .cls p => .cls (p.val σ)
   | .rel p q => .rel (p.val σ) (q.val σ)
 /-- The pattern with a pattern for each unknown. -/
-def bind (g : U → Pat U) : Pat U → Pat U
+def bind {W : Type} (g : U → Pat W) : Pat U → Pat W
   | .unk u => g u
   | .cls p => .cls (p.bind g)
   | .rel p q => .rel (p.bind g) (q.bind g)
@@ -67,7 +67,7 @@ def vars : Pat U → List U → List U
   | .cls p, L => p.vars L
   | .rel p q, L => p.vars (q.vars L)
 /-- A pattern for each unknown, then kinds for the unknowns of these: the same as kinds for the first unknowns. -/
-theorem val_bind (g : U → Pat U) (τ : U → Arg) : (p : Pat U) → (p.bind g).val τ = p.val fun u => (g u).val τ
+theorem val_bind {W : Type} (g : U → Pat W) (τ : W → Arg) : (p : Pat U) → (p.bind g).val τ = p.val fun u => (g u).val τ
   | .unk _ => rfl
   | .cls p => congrArg Arg.cls (val_bind g τ p)
   | .rel p q => by show Arg.rel _ _ = Arg.rel _ _; rw [val_bind g τ p, val_bind g τ q]
@@ -482,7 +482,7 @@ end Solve
 deriving instance DecidableEq for Sign
 
 set_option genInjectivity false in
-/-- The unknown kinds of a formula: those of the letters, those that belong to the numbers of V, Λ, 1 and 2, and for
+/-- The unknown kinds of a formula: those of the letters, those that belong to the numbers of V, Λ, 1, 2 and ι, and for
     each operation the kinds that it asks of its parts. These need not be seen in the sign: the kind of the relata of R
     is not seen in D'R. -/
 inductive Unk where
@@ -515,6 +515,14 @@ def Sign.pat : Sign → Pat Unk
   | .limDom α R => .rel (.unk (.first (.limDom α R))) (.unk (.second (.limDom α R)))
   | .limCdom R β => .rel (.unk (.first (.limCdom R β))) (.unk (.second (.limCdom R β)))
   | .limBoth α R β => .rel (.unk (.first (.limBoth α R β))) (.unk (.second (.limBoth α R β)))
+  | .arrow α β => .rel (.unk (.first (.arrow α β))) (.unk (.second (.arrow α β)))
+  | .pair x y => .rel x.pat y.pat
+  | .img R β => .cls (.unk (.first (.img R β)))
+  | .rinter R T => .rel (.unk (.first (.rinter R T))) (.unk (.second (.rinter R T)))
+  | .rsum lam => .rel (.unk (.first (.rsum lam))) (.unk (.second (.rsum lam)))
+  | .cl α => .cls (.cls (.unk (.first (.cl α))))
+  | .rl P => .cls (.rel (.unk (.first (.rl P))) (.unk (.second (.rl P))))
+  | .iota i => .rel (.cls (.unk (.sign i))) (.unk (.sign i))
 /-- The equations of a sign: what each operation in it asks of its parts. -/
 def Sign.eqs : Sign → Eqs Unk
   | .letter _ => []
@@ -540,16 +548,166 @@ def Sign.eqs : Sign → Eqs Unk
   | .limBoth α R β => (α.pat, .cls (.unk (.first (.limBoth α R β)))) ::
       (R.pat, .rel (.unk (.first (.limBoth α R β))) (.unk (.second (.limBoth α R β)))) ::
       (β.pat, .cls (.unk (.second (.limBoth α R β)))) :: (α.eqs ++ (R.eqs ++ β.eqs))
-/-- The equations of a formula. α ⊂ β asks of α and β what α ∪ β does, and ∃!α what −α does. -/
+  | .arrow α β => (α.pat, .cls (.unk (.first (.arrow α β)))) :: (β.pat, .cls (.unk (.second (.arrow α β)))) ::
+      (α.eqs ++ β.eqs)
+  | .pair x y => x.eqs ++ y.eqs
+  | .img R β => (R.pat, .rel (.unk (.first (.img R β))) (.unk (.second (.img R β)))) ::
+      (β.pat, .cls (.unk (.second (.img R β)))) :: (R.eqs ++ β.eqs)
+  | .rinter R T => (R.pat, .rel (.unk (.first (.rinter R T))) (.unk (.second (.rinter R T)))) ::
+      (T.pat, .rel (.unk (.first (.rinter R T))) (.unk (.second (.rinter R T)))) :: (R.eqs ++ T.eqs)
+  | .rsum lam => (lam.pat, .cls (.rel (.unk (.first (.rsum lam))) (.unk (.second (.rsum lam))))) :: lam.eqs
+  | .cl α => (α.pat, .cls (.unk (.first (.cl α)))) :: α.eqs
+  | .rl P => (P.pat, .rel (.unk (.first (.rl P))) (.unk (.second (.rl P)))) :: P.eqs
+  | .iota _ => []
+/-- The equations of a formula. α ⊂ β asks of α and β what α ∪ β does, ∃!α what −α does, R ⪽ S what R ∩̇ S does, and
+    ∃̇!R what Rl'R does. -/
 def Form.eqs : Form → Eqs Unk
   | .mem x α => (α.pat, .cls x.pat) :: (x.eqs ++ α.eqs)
   | .eq x y => (x.pat, y.pat) :: (x.eqs ++ y.eqs)
   | .sub α β => (Sign.union α β).eqs
   | .ex α => (Sign.compl α).eqs
   | .holds x R y => (R.pat, .rel x.pat y.pat) :: (x.eqs ++ (R.eqs ++ y.eqs))
+  | .rsub R T => (Sign.rinter R T).eqs
+  | .rex R => (Sign.rl R).eqs
   | .neg p => p.eqs
   | .or p q => p.eqs ++ q.eqs
   | .all _ p => p.eqs
+
+/-! ### The same equations, fewer times -/
+
+/-- β is −α. -/
+def isCompl (α : Sign) : Sign → Bool
+  | .compl β => decide (α = β)
+  | .letter _ => false
+  | .univ _ => false
+  | .null _ => false
+  | .one _ => false
+  | .two _ => false
+  | .union _ _ => false
+  | .inter _ _ => false
+  | .unit _ => false
+  | .sum _ => false
+  | .dom _ => false
+  | .cdom _ => false
+  | .fld _ => false
+  | .ref _ => false
+  | .limDom _ _ => false
+  | .limCdom _ _ => false
+  | .limBoth _ _ _ => false
+  | .arrow _ _ => false
+  | .pair _ _ => false
+  | .img _ _ => false
+  | .rinter _ _ => false
+  | .rsum _ => false
+  | .cl _ => false
+  | .rl _ => false
+  | .iota _ => false
+theorem isCompl_eq {α : Sign} : {β : Sign} → isCompl α β = true → β = .compl α
+  | .compl _, h => congrArg Sign.compl (of_decide_eq_true h).symm
+/-- α ∪ −α names α twice, and so its equations are listed twice in `Sign.eqs`: four times in t₀'t₀'α, and so on. Here
+    they are listed once in α ∪ −α, and once in α ↑ α. `find` solves this list, which says the same (`solves_quick`). -/
+def Sign.quick : Sign → Eqs Unk
+  | .letter _ => []
+  | .univ _ => []
+  | .null _ => []
+  | .one _ => []
+  | .two _ => []
+  | .compl α => (α.pat, .cls (.unk (.first (.compl α)))) :: α.quick
+  | .union α β => (α.pat, .cls (.unk (.first (.union α β)))) :: (β.pat, .cls (.unk (.first (.union α β)))) ::
+      (cond (isCompl α β) ((α.pat, .cls (.unk (.first β))) :: α.quick) (α.quick ++ β.quick))
+  | .inter α β => (α.pat, .cls (.unk (.first (.inter α β)))) :: (β.pat, .cls (.unk (.first (.inter α β)))) ::
+      (α.quick ++ β.quick)
+  | .unit x => x.quick
+  | .sum κ => (κ.pat, .cls (.cls (.unk (.first (.sum κ))))) :: κ.quick
+  | .dom R => (R.pat, .rel (.unk (.first (.dom R))) (.unk (.second (.dom R)))) :: R.quick
+  | .cdom R => (R.pat, .rel (.unk (.first (.cdom R))) (.unk (.second (.cdom R)))) :: R.quick
+  | .fld R => (R.pat, .rel (.unk (.first (.fld R))) (.unk (.first (.fld R)))) :: R.quick
+  | .ref R => (R.pat, .rel (.unk (.first (.ref R))) (.unk (.second (.ref R)))) :: R.quick
+  | .limDom α R => (α.pat, .cls (.unk (.first (.limDom α R)))) ::
+      (R.pat, .rel (.unk (.first (.limDom α R))) (.unk (.second (.limDom α R)))) :: (α.quick ++ R.quick)
+  | .limCdom R β => (R.pat, .rel (.unk (.first (.limCdom R β))) (.unk (.second (.limCdom R β)))) ::
+      (β.pat, .cls (.unk (.second (.limCdom R β)))) :: (R.quick ++ β.quick)
+  | .limBoth α R β => (α.pat, .cls (.unk (.first (.limBoth α R β)))) ::
+      (R.pat, .rel (.unk (.first (.limBoth α R β))) (.unk (.second (.limBoth α R β)))) ::
+      (β.pat, .cls (.unk (.second (.limBoth α R β)))) :: (α.quick ++ (R.quick ++ β.quick))
+  | .arrow α β => (α.pat, .cls (.unk (.first (.arrow α β)))) :: (β.pat, .cls (.unk (.second (.arrow α β)))) ::
+      (cond (decide (α = β)) α.quick (α.quick ++ β.quick))
+  | .pair x y => x.quick ++ y.quick
+  | .img R β => (R.pat, .rel (.unk (.first (.img R β))) (.unk (.second (.img R β)))) ::
+      (β.pat, .cls (.unk (.second (.img R β)))) :: (R.quick ++ β.quick)
+  | .rinter R T => (R.pat, .rel (.unk (.first (.rinter R T))) (.unk (.second (.rinter R T)))) ::
+      (T.pat, .rel (.unk (.first (.rinter R T))) (.unk (.second (.rinter R T)))) :: (R.quick ++ T.quick)
+  | .rsum lam => (lam.pat, .cls (.rel (.unk (.first (.rsum lam))) (.unk (.second (.rsum lam))))) :: lam.quick
+  | .cl α => (α.pat, .cls (.unk (.first (.cl α)))) :: α.quick
+  | .rl P => (P.pat, .rel (.unk (.first (.rl P))) (.unk (.second (.rl P)))) :: P.quick
+  | .iota _ => []
+/-- The equations of a formula, in the same way. -/
+def Form.quick : Form → Eqs Unk
+  | .mem x α => (α.pat, .cls x.pat) :: (x.quick ++ α.quick)
+  | .eq x y => (x.pat, y.pat) :: (x.quick ++ y.quick)
+  | .sub α β => (Sign.union α β).quick
+  | .ex α => (Sign.compl α).quick
+  | .holds x R y => (R.pat, .rel x.pat y.pat) :: (x.quick ++ (R.quick ++ y.quick))
+  | .rsub R T => (Sign.rinter R T).quick
+  | .rex R => (Sign.rl R).quick
+  | .neg p => p.quick
+  | .or p q => p.quick ++ q.quick
+  | .all _ p => p.quick
+theorem solves_app {σ : Unk → Arg} {A A' B B' : Eqs Unk} (h : Solves σ A ↔ Solves σ A')
+    (h' : Solves σ B ↔ Solves σ B') :
+    Solves σ (A ++ B) ↔ Solves σ (A' ++ B') :=
+  (solves_append A B).trans ((and_congr h h').trans (solves_append A' B').symm)
+/-- The shorter list says the same: for a sign, -/
+theorem Sign.solves_quick {σ : Unk → Arg} : (t : Sign) → (Solves σ t.quick ↔ Solves σ t.eqs)
+  | .letter _ => Iff.rfl
+  | .univ _ => Iff.rfl
+  | .null _ => Iff.rfl
+  | .one _ => Iff.rfl
+  | .two _ => Iff.rfl
+  | .compl a => and_congr Iff.rfl a.solves_quick
+  | .union α β => and_congr Iff.rfl (and_congr Iff.rfl (by
+      cases h : isCompl α β with
+      | false => exact solves_app α.solves_quick β.solves_quick
+      | true =>
+        cases isCompl_eq h
+        exact (and_congr Iff.rfl α.solves_quick).trans
+          (Iff.trans ⟨fun h => ⟨h.2, h⟩, And.right⟩ (solves_append α.eqs (Sign.compl α).eqs).symm)))
+  | .inter a b => and_congr Iff.rfl (and_congr Iff.rfl (solves_app a.solves_quick b.solves_quick))
+  | .unit x => x.solves_quick
+  | .sum a => and_congr Iff.rfl a.solves_quick
+  | .dom a => and_congr Iff.rfl a.solves_quick
+  | .cdom a => and_congr Iff.rfl a.solves_quick
+  | .fld a => and_congr Iff.rfl a.solves_quick
+  | .ref a => and_congr Iff.rfl a.solves_quick
+  | .limDom a b => and_congr Iff.rfl (and_congr Iff.rfl (solves_app a.solves_quick b.solves_quick))
+  | .limCdom a b => and_congr Iff.rfl (and_congr Iff.rfl (solves_app a.solves_quick b.solves_quick))
+  | .limBoth α R β => and_congr Iff.rfl (and_congr Iff.rfl (and_congr Iff.rfl
+      (solves_app α.solves_quick (solves_app R.solves_quick β.solves_quick))))
+  | .arrow α β => and_congr Iff.rfl (and_congr Iff.rfl (by
+      cases h : decide (α = β) with
+      | false => exact solves_app α.solves_quick β.solves_quick
+      | true =>
+        cases of_decide_eq_true h
+        exact α.solves_quick.trans (Iff.trans ⟨fun h => ⟨h, h⟩, And.right⟩ (solves_append α.eqs α.eqs).symm)))
+  | .pair x y => solves_app x.solves_quick y.solves_quick
+  | .img a b => and_congr Iff.rfl (and_congr Iff.rfl (solves_app a.solves_quick b.solves_quick))
+  | .rinter a b => and_congr Iff.rfl (and_congr Iff.rfl (solves_app a.solves_quick b.solves_quick))
+  | .rsum a => and_congr Iff.rfl a.solves_quick
+  | .cl a => and_congr Iff.rfl a.solves_quick
+  | .rl a => and_congr Iff.rfl a.solves_quick
+  | .iota _ => Iff.rfl
+/-- and for a formula. -/
+theorem Form.solves_quick {σ : Unk → Arg} : (p : Form) → (Solves σ p.quick ↔ Solves σ p.eqs)
+  | .mem x α => and_congr Iff.rfl (solves_app x.solves_quick α.solves_quick)
+  | .eq x y => and_congr Iff.rfl (solves_app x.solves_quick y.solves_quick)
+  | .sub α β => (Sign.union α β).solves_quick
+  | .ex α => (Sign.compl α).solves_quick
+  | .holds x R y => and_congr Iff.rfl (solves_app x.solves_quick (solves_app R.solves_quick y.solves_quick))
+  | .rsub R T => (Sign.rinter R T).solves_quick
+  | .rex R => (Sign.rl R).solves_quick
+  | .neg p => p.solves_quick
+  | .or p q => solves_app p.solves_quick q.solves_quick
+  | .all _ p => p.solves_quick
 
 /-! ### They say what `Compat` says -/
 variable {Γ : Kinds}
@@ -573,6 +731,14 @@ def firstKind (Γ : Kinds) : Sign → Arg
   | .limDom _ R => fst (kd Γ R)
   | .limCdom R _ => fst (kd Γ R)
   | .limBoth _ R _ => fst (kd Γ R)
+  | .arrow α _ => mem1 (kd Γ α)
+  | .pair _ _ => .ind .ind
+  | .img R _ => fst (kd Γ R)
+  | .rinter R _ => fst (kd Γ R)
+  | .rsum lam => fst (mem1 (kd Γ lam))
+  | .cl α => mem1 (kd Γ α)
+  | .rl P => fst (kd Γ P)
+  | .iota _ => .ind .ind
 /-- the kind named by `second t` -/
 def secondKind (Γ : Kinds) : Sign → Arg
   | .letter _ => .ind .ind
@@ -592,6 +758,14 @@ def secondKind (Γ : Kinds) : Sign → Arg
   | .limDom _ R => snd (kd Γ R)
   | .limCdom R _ => snd (kd Γ R)
   | .limBoth _ R _ => snd (kd Γ R)
+  | .arrow _ β => mem1 (kd Γ β)
+  | .pair _ _ => .ind .ind
+  | .img R _ => snd (kd Γ R)
+  | .rinter R _ => snd (kd Γ R)
+  | .rsum lam => snd (mem1 (kd Γ lam))
+  | .cl _ => .ind .ind
+  | .rl P => snd (kd Γ P)
+  | .iota _ => .ind .ind
 /-- The unknowns under an assignment. -/
 def Kinds.unk (Γ : Kinds) : Unk → Arg
   | .letter n => Γ.letter n
@@ -617,6 +791,14 @@ theorem Reads.pat_val : {t : Sign} → {k : Arg} → Reads Γ t k → t.pat.val 
   | _, _, .limDom _ b => congrArg (fun k => Arg.rel (fst k) (snd k)) b.kd_eq
   | _, _, .limCdom a _ => congrArg (fun k => Arg.rel (fst k) (snd k)) a.kd_eq
   | _, _, .limBoth _ b _ => congrArg (fun k => Arg.rel (fst k) (snd k)) b.kd_eq
+  | _, _, .arrow a b => rel_congr (congrArg mem1 a.kd_eq) (congrArg mem1 b.kd_eq)
+  | _, _, .pair a b => rel_congr a.pat_val b.pat_val
+  | _, _, .img a _ => congrArg (fun k => Arg.cls (fst k)) a.kd_eq
+  | _, _, .rinter a _ => congrArg (fun k => Arg.rel (fst k) (snd k)) a.kd_eq
+  | _, _, .rsum a => congrArg (fun k => Arg.rel (fst (mem1 k)) (snd (mem1 k))) a.kd_eq
+  | _, _, .cl a => congrArg (fun k => Arg.cls (.cls (mem1 k))) a.kd_eq
+  | _, _, .rl a => congrArg (fun k => Arg.cls (.rel (fst k) (snd k))) a.kd_eq
+  | _, _, .iota _ h => congrArg (fun k => Arg.rel (.cls k) k) h
 /-- and its equations are solved. -/
 theorem Reads.solves : {t : Sign} → {k : Arg} → Reads Γ t k → Solves Γ.unk t.eqs
   | _, _, .letter _ _ => trivial
@@ -644,6 +826,19 @@ theorem Reads.solves : {t : Sign} → {k : Arg} → Reads Γ t k → Solves Γ.u
       b.pat_val.trans (congrArg (fun k => Arg.rel (fst k) (snd k)) b.kd_eq).symm,
       c.pat_val.trans (congrArg (fun k => Arg.cls (snd k)) b.kd_eq).symm,
       (solves_append _ _).2 ⟨a.solves, (solves_append _ _).2 ⟨b.solves, c.solves⟩⟩⟩
+  | _, _, .arrow a b => ⟨a.pat_val.trans (congrArg (fun k => Arg.cls (mem1 k)) a.kd_eq).symm,
+      b.pat_val.trans (congrArg (fun k => Arg.cls (mem1 k)) b.kd_eq).symm, (solves_append _ _).2 ⟨a.solves, b.solves⟩⟩
+  | _, _, .pair a b => (solves_append _ _).2 ⟨a.solves, b.solves⟩
+  | _, _, .img a b => ⟨a.pat_val.trans (congrArg (fun k => Arg.rel (fst k) (snd k)) a.kd_eq).symm,
+      b.pat_val.trans (congrArg (fun k => Arg.cls (snd k)) a.kd_eq).symm, (solves_append _ _).2 ⟨a.solves, b.solves⟩⟩
+  | _, _, .rinter a b => ⟨a.pat_val.trans (congrArg (fun k => Arg.rel (fst k) (snd k)) a.kd_eq).symm,
+      b.pat_val.trans (congrArg (fun k => Arg.rel (fst k) (snd k)) a.kd_eq).symm,
+      (solves_append _ _).2 ⟨a.solves, b.solves⟩⟩
+  | _, _, .rsum a => ⟨a.pat_val.trans (congrArg (fun k => Arg.cls (.rel (fst (mem1 k)) (snd (mem1 k)))) a.kd_eq).symm,
+      a.solves⟩
+  | _, _, .cl a => ⟨a.pat_val.trans (congrArg (fun k => Arg.cls (mem1 k)) a.kd_eq).symm, a.solves⟩
+  | _, _, .rl a => ⟨a.pat_val.trans (congrArg (fun k => Arg.rel (fst k) (snd k)) a.kd_eq).symm, a.solves⟩
+  | _, _, .iota _ _ => trivial
 /-- So for a formula. -/
 theorem PReads.solves : {p : Form} → PReads Γ p → Solves Γ.unk p.eqs
   | _, .mem a b => ⟨b.pat_val.trans (congrArg Arg.cls a.pat_val).symm, (solves_append _ _).2 ⟨a.solves, b.solves⟩⟩
@@ -652,6 +847,8 @@ theorem PReads.solves : {p : Form} → PReads Γ p → Solves Γ.unk p.eqs
   | _, .ex a => (Reads.compl a).solves
   | _, .holds a r b => ⟨r.pat_val.trans (by rw [Pat.val, a.pat_val, b.pat_val]),
       (solves_append _ _).2 ⟨a.solves, (solves_append _ _).2 ⟨r.solves, b.solves⟩⟩⟩
+  | _, .rsub a b => (Reads.rinter a b).solves
+  | _, .rex a => (Reads.rl a).solves
   | _, .neg a => a.solves
   | _, .or a b => (solves_append _ _).2 ⟨a.solves, b.solves⟩
   | _, .all _ a => a.solves
@@ -686,6 +883,18 @@ theorem Sign.reads_of : (t : Sign) → Solves σ t.eqs → Nonempty (Reads Γ t 
       have h' := (solves_append _ _).1 h; have h'' := (solves_append _ _).1 h'.2
       (Sign.reads_of α h'.1).elim fun a => (Sign.reads_of R h''.1).elim fun b =>
         (Sign.reads_of β h''.2).elim fun c => ⟨.limBoth (a.cast e) (b.cast e') (c.cast e'')⟩
+  | .arrow α β, ⟨e, e', h⟩ => (Sign.reads_of α ((solves_append _ _).1 h).1).elim fun a =>
+      (Sign.reads_of β ((solves_append _ _).1 h).2).elim fun b => ⟨.arrow (a.cast e) (b.cast e')⟩
+  | .pair x y, h => (Sign.reads_of x ((solves_append _ _).1 h).1).elim fun a =>
+      (Sign.reads_of y ((solves_append _ _).1 h).2).elim fun b => ⟨.pair a b⟩
+  | .img R β, ⟨e, e', h⟩ => (Sign.reads_of R ((solves_append _ _).1 h).1).elim fun a =>
+      (Sign.reads_of β ((solves_append _ _).1 h).2).elim fun b => ⟨.img (a.cast e) (b.cast e')⟩
+  | .rinter R T, ⟨e, e', h⟩ => (Sign.reads_of R ((solves_append _ _).1 h).1).elim fun a =>
+      (Sign.reads_of T ((solves_append _ _).1 h).2).elim fun b => ⟨.rinter (a.cast e) (b.cast e')⟩
+  | .rsum lam, ⟨e, h⟩ => (Sign.reads_of lam h).elim fun a => ⟨.rsum (a.cast e)⟩
+  | .cl α, ⟨e, h⟩ => (Sign.reads_of α h).elim fun a => ⟨.cl (a.cast e)⟩
+  | .rl P, ⟨e, h⟩ => (Sign.reads_of P h).elim fun a => ⟨.rl (a.cast e)⟩
+  | .iota i, _ => ⟨.iota i (h2 i)⟩
 /-- So for a formula. -/
 theorem Form.compat_of : (p : Form) → Solves σ p.eqs → Compat Γ p
   | .mem x α, ⟨e, h⟩ => (Sign.reads_of h1 h2 x ((solves_append _ _).1 h).1).elim fun a =>
@@ -698,6 +907,8 @@ theorem Form.compat_of : (p : Form) → Solves σ p.eqs → Compat Γ p
       have h' := (solves_append _ _).1 h; have h'' := (solves_append _ _).1 h'.2
       (Sign.reads_of h1 h2 x h'.1).elim fun a => (Sign.reads_of h1 h2 R h''.1).elim fun b =>
         (Sign.reads_of h1 h2 y h''.2).elim fun c => ⟨.holds a (b.cast e) c⟩
+  | .rsub R T, h => (Sign.reads_of h1 h2 (.rinter R T) h).elim fun r => match r with | .rinter a b => ⟨.rsub a b⟩
+  | .rex R, h => (Sign.reads_of h1 h2 (.rl R) h).elim fun r => match r with | .rl a => ⟨.rex a⟩
   | .neg p, h => compat_neg.2 (Form.compat_of p h)
   | .or p q, h => compat_or.2
       ⟨Form.compat_of p ((solves_append _ _).1 h).1, Form.compat_of q ((solves_append _ _).1 h).2⟩
@@ -712,18 +923,18 @@ theorem compat_iff_solves {p : Form} : Compat Γ p ↔
 /-! ## The function -/
 
 /-- **The kinds at which p can be read**: nothing, or a pattern for each unknown. -/
-def find (p : Form) : Option (Unk → Pat Unk) := solveAll p.eqs
+def find (p : Form) : Option (Unk → Pat Unk) := solveAll p.quick
 /-- **Complete.** If `find` returns nothing, p can be read under no assignment. -/
 theorem find_none {p : Form} (h : find p = none) (Γ : Kinds) : ¬ Compat Γ p := fun c =>
-  (compat_iff_solves.1 c).elim fun σ hσ => solveAll_none h σ hσ.2.2
+  (compat_iff_solves.1 c).elim fun σ hσ => solveAll_none h σ (p.solves_quick.2 hσ.2.2)
 /-- **Sound, and as general as can be.** If `find` returns patterns, then p can be read under Γ if and only if the kinds
     that Γ gives to the letters and the numbers are had from the patterns by putting kinds for the unknowns. -/
 theorem find_some {p : Form} {g : Unk → Pat Unk} (h : find p = some g) (Γ : Kinds) : Compat Γ p ↔
     ∃ τ : Unk → Arg, (∀ n, Γ.letter n = (g (.letter n)).val τ) ∧ ∀ i, Γ.sign i = (g (.sign i)).val τ :=
   compat_iff_solves.trans
-    ⟨fun ⟨σ, h1, h2, h3⟩ => ((solveAll_some h σ).1 h3).elim fun τ hτ =>
+    ⟨fun ⟨σ, h1, h2, h3⟩ => ((solveAll_some h σ).1 (p.solves_quick.2 h3)).elim fun τ hτ =>
         ⟨τ, fun n => (h1 n).trans (hτ _), fun i => (h2 i).trans (hτ _)⟩,
-      fun ⟨τ, h1, h2⟩ => ⟨fun u => (g u).val τ, h1, h2, (solveAll_some h _).2 ⟨τ, fun _ => rfl⟩⟩⟩
+      fun ⟨τ, h1, h2⟩ => ⟨fun u => (g u).val τ, h1, h2, p.solves_quick.1 ((solveAll_some h _).2 ⟨τ, fun _ => rfl⟩)⟩⟩
 /-- There is an assignment under which p can be read if and only if `find` returns something, -/
 theorem significant_iff (p : Form) : (∃ Γ, Compat Γ p) ↔ (find p).isSome = true := by
   cases h : find p with
@@ -739,7 +950,7 @@ instance (p : Form) : Decidable (∃ Γ, Compat Γ p) := decidable_of_iff _ (sig
 def inList (n : Nat) : List Nat → Bool
   | [] => false
   | m :: L => decide (m = n) || inList n L
-/-- The letters of the sign are in the list ls, and the numbers of its V, Λ, 1 and 2 in the list ss. -/
+/-- The letters of the sign are in the list ls, and the numbers of its V, Λ, 1, 2 and ι in the list ss. -/
 def Sign.within (ls ss : List Nat) : Sign → Bool
   | .letter n => inList n ls
   | .univ i => inList i ss
@@ -758,6 +969,14 @@ def Sign.within (ls ss : List Nat) : Sign → Bool
   | .limDom α R => α.within ls ss && R.within ls ss
   | .limCdom R β => R.within ls ss && β.within ls ss
   | .limBoth α R β => α.within ls ss && (R.within ls ss && β.within ls ss)
+  | .arrow α β => α.within ls ss && β.within ls ss
+  | .pair x y => x.within ls ss && y.within ls ss
+  | .img R β => R.within ls ss && β.within ls ss
+  | .rinter R T => R.within ls ss && T.within ls ss
+  | .rsum lam => lam.within ls ss
+  | .cl α => α.within ls ss
+  | .rl P => P.within ls ss
+  | .iota i => inList i ss
 /-- The same for a formula. -/
 def Form.within (ls ss : List Nat) : Form → Bool
   | .mem x α => x.within ls ss && α.within ls ss
@@ -765,6 +984,8 @@ def Form.within (ls ss : List Nat) : Form → Bool
   | .sub α β => α.within ls ss && β.within ls ss
   | .ex α => α.within ls ss
   | .holds x R y => x.within ls ss && (R.within ls ss && y.within ls ss)
+  | .rsub R T => R.within ls ss && T.within ls ss
+  | .rex R => R.within ls ss
   | .neg p => p.within ls ss
   | .or p q => p.within ls ss && q.within ls ss
   | .all _ p => p.within ls ss
@@ -798,6 +1019,18 @@ theorem Reads.move : {t : Sign} → {k : Arg} → Reads Γ t k → t.within ls s
   | _, _, .limBoth a b c, w => (Reads.move a (and_true' w).1).elim fun a =>
       (Reads.move b (and_true' (and_true' w).2).1).elim fun b =>
         (Reads.move c (and_true' (and_true' w).2).2).elim fun c => ⟨.limBoth a b c⟩
+  | _, _, .arrow a b, w => (Reads.move a (and_true' w).1).elim fun a => (Reads.move b (and_true' w).2).elim fun b =>
+      ⟨.arrow a b⟩
+  | _, _, .pair a b, w => (Reads.move a (and_true' w).1).elim fun a => (Reads.move b (and_true' w).2).elim fun b =>
+      ⟨.pair a b⟩
+  | _, _, .img a b, w => (Reads.move a (and_true' w).1).elim fun a => (Reads.move b (and_true' w).2).elim fun b =>
+      ⟨.img a b⟩
+  | _, _, .rinter a b, w => (Reads.move a (and_true' w).1).elim fun a => (Reads.move b (and_true' w).2).elim fun b =>
+      ⟨.rinter a b⟩
+  | _, _, .rsum a, w => (Reads.move a w).elim fun a => ⟨.rsum a⟩
+  | _, _, .cl a, w => (Reads.move a w).elim fun a => ⟨.cl a⟩
+  | _, _, .rl a, w => (Reads.move a w).elim fun a => ⟨.rl a⟩
+  | _, _, .iota i h, w => ⟨.iota i ((h2 i w).symm.trans h)⟩
 /-- So for a formula. -/
 theorem PReads.move : {p : Form} → PReads Γ p → p.within ls ss = true → Compat Γ' p
   | _, .mem a b, w => (a.move h1 h2 (and_true' w).1).elim fun a =>
@@ -810,6 +1043,9 @@ theorem PReads.move : {p : Form} → PReads Γ p → p.within ls ss = true → C
   | _, .holds a r b, w => (a.move h1 h2 (and_true' w).1).elim fun a =>
       (r.move h1 h2 (and_true' (and_true' w).2).1).elim fun r =>
         (b.move h1 h2 (and_true' (and_true' w).2).2).elim fun b => ⟨.holds a r b⟩
+  | _, .rsub a b, w => (a.move h1 h2 (and_true' w).1).elim fun a =>
+      (b.move h1 h2 (and_true' w).2).elim fun b => ⟨.rsub a b⟩
+  | _, .rex a, w => (a.move h1 h2 w).elim fun a => ⟨.rex a⟩
   | _, .neg a, w => compat_neg.2 (PReads.move a w)
   | _, .or a b, w => compat_or.2 ⟨PReads.move a (and_true' w).1, PReads.move b (and_true' w).2⟩
   | _, .all _ a, w => compat_all.2 (PReads.move a w)

@@ -15,7 +15,7 @@ in when it is significant.
 **What is proved here, for these signs**
 
 1. *When a formula can be read.* Each letter has a kind: term, class, relation, class of classes and so on. Each
-   occurrence of V, Λ, 1 or 2 has a number, and to each number belongs one kind. V and Λ are then classes of things of
+   occurrence of V, Λ, 1, 2 or ι has a number, and to each number belongs one kind. V and Λ are then classes of things of
    that kind, and 1 and 2 are classes of such classes. If with these kinds the parts of the formula fit together, it can
    be *read* (`Compat`). For ✱63·5, ✱63·16, ✱64·231, ✱65·2 and ✱65·13 with 1 the exact condition is proved, and that the
    proposition is a theorem wherever it can be read ([table](#the-propositions-of-the-pilot)).
@@ -40,7 +40,8 @@ in when it is significant.
   It says nothing more.
 - *It is about few signs, and not about orders.* The signs are those in [this table](#what-each-sign-asks-of-its-parts).
   General function letters φx, classes ẑ(φz) and descriptions are not among them. So ✱63·13 and ✱63·108, which have a
-  general φ or f, are not propositions of the pilot; the use that PM makes of ✱63·108 is.
+  general φ or f, are not propositions of the pilot; the use that PM makes of ✱63·108 is. The propositions of ✱63 to ✱65
+  are treated on [a page of their own](SIGNIFICANCE_63_65.md), those with a general φ or f one by one.
 - *"Theorem" keeps its premisses.* It means: in every system with ✱12·1 and ✱12·11 ([its primitive
   propositions](TYPICAL_AMBIGUITY.md#which-primitive-propositions)), for all [admissible
   values](#what-each-sign-asks-of-its-parts) of the letters. Every letter has to have a value, one that does not occur in
@@ -57,15 +58,16 @@ of [PM_CLAIMS.md](PM_CLAIMS.md).
 ## What each sign asks of its parts
 
 A *kind* is a type of terms, or the classes of things of a kind, or the relations of things of one kind to things of
-another. An *assignment* gives a kind to each letter, and one to each number that an occurrence of V, Λ, 1 or 2 carries.
-Occurrences with the same number get the same kind, those with different numbers may get different ones. What the number
-gives is the underlying kind: V and Λ are classes of things of that kind, and 1 and 2 are classes of such classes. So V ∈ V,
-printed without types, is one of two formulas here, V₀ ∈ V₀ or V₀ ∈ V₁. The example is Feferman's
+another. An *assignment* gives a kind to each letter, and one to each number that an occurrence of V, Λ, 1, 2 or ι
+carries. Occurrences with the same number get the same kind, those with different numbers may get different ones. What
+the number gives is the underlying kind: V and Λ are classes of things of that kind, 1 and 2 are classes of such
+classes, and ι relates classes of such things to such things. So V ∈ V, printed without types, is one of two formulas
+here, V₀ ∈ V₀ or V₀ ∈ V₁. The example is Feferman's
 ([below](#earlier-work)); we found no V ∈ V in Volume I. What PM does print is κ = Λ . ⊃ . s'κ = Λ (✱40·21), where "the
-two Λ's are of different types" (p. 323), and next to it ✱40·22, Λ ∈ κ . ⊃ . p'κ = Λ, where they "are of the same type".
-A letter has one kind throughout a formula, also when it is *apparent*, that is, bound (PM calls a free letter *real*).
-Where PM prints one apparent letter in two scopes, as in (x) . φx : (x) . ψx, two letters are written here, unless they
-are to be of one kind.
+two Λ's are of different types" (p. 323), and next to it ✱40·22, Λ ∈ κ . ⊃ . p'κ = Λ, where they "are of the same
+type". A letter has one kind throughout a formula, also when it is *apparent*, that is, bound (PM calls a free letter
+*real*). Where PM prints one apparent letter in two scopes, as in (x) . φx : (x) . ψx, two letters are written here,
+unless they are to be of one kind.
 
 | Sign | What it asks | What it then is | In PM |
 |---|---|---|---|
@@ -73,6 +75,8 @@ are to be of one kind.
 | x = y | x and y are of one kind | a proposition | t'x, the type of x, consists of "every y for which there is such a proposition, whether true or false, as 'y = x'" (p. 419) |
 | α ⊂ β | α and β are classes of things of one kind | a proposition | from its definition, x ∈ α . ⊃ₓ . x ∈ β (✱22·01), with one x |
 | ∃!α | α is a class | a proposition | from its definition, (∃x) . x ∈ α (✱24·03) |
+| R ⪽ S | R and S are relations of things of the same two kinds | a proposition | from its definition, xRy . ⊃ₓ,ᵧ . xSy (✱23·01), with one x and one y |
+| ∃̇!R | R is a relation | a proposition | from its definition, (∃x, y) . xRy (✱25·03) |
 | xRy | R is a relation of things of the kind of x to things of the kind of y | a proposition | from its definition (✱21·01·02); any relation R "is of the same type as t₀'D'R ↑ t₀'ᗡ'R" (p. 429), and the type of the null relation is "fixed by the types of the terms concerning which the denial that it holds is significant" (p. 241) |
 | ∼p, p ∨ q | that p, and q, can be read | a proposition | "'p ∨ q' and '∼p' are only significant when p and q are propositions" (pp. 147 and 148) |
 | (x) . p | that p can be read, x having the kind assigned to it | a proposition | "(x) . Fx and (∃x) . Fx only apply to functions" (p. 147); that x has its kind from the assignment is ours |
@@ -82,11 +86,19 @@ are to be of one kind.
 | −α | α is a class of things of some kind | a class of things of that kind | it "consists of all objects, of the type next below α, which are not members of α" (p. 217) |
 | α ∪ β, α ∩ β | α and β are classes of things of one kind | a class of things of that kind | from their definitions (✱22·02·03), with one x |
 | ι'x | nothing | a class of things of the kind of x | "always of the next type above that of x" (p. 420) |
+| ι | nothing | a relation of classes of things of the kind assigned to things of that kind | from its definition as the R⃗ of identity (✱51·01); if R is homogeneous, R⃗ and its companion R⃖ are not, "but relate a class to objects of the type of its members" (p. 256) |
 | s'κ | κ is a class of classes of things of some kind | a class of things of that kind | "It is required for the significance of p'κ and s'κ that κ should be a class of classes" (p. 319); s'κ is "of the next type below that of κ" (p. 420) |
 | D'R, ᗡ'R | R is a relation | a class of things of the kind of its referents, of its relata | R "is of the same type as t₀'D'R ↑ t₀'ᗡ'R" (p. 429) |
 | C'R | R is a relation of things of one kind to things of the same kind | a class of things of that kind | "the field is only significant when R is a homogeneous relation" (p. 260) |
+| R''β | R is a relation, and β is a class of things of the kind of its relata | a class of things of the kind of its referents | from its definition, x̂{(∃y) . y ∈ β . xRy} (✱37·01), with one y |
 | R⃗ | R is a relation | a relation of classes of things of the kind of its referents to things of the kind of its relata | if R goes "from objects of type x to objects of type y, then R⃗ must go from objects of type t'x to objects of type y" (p. 435) |
 | α ↿ R, R ↾ β, α ↿ R ↾ β | R is a relation; α is a class of things of the kind of its referents, β one of the kind of its relata | a relation of the kind of R | from their definitions (✱35·01·02·03) |
+| α ↑ β | α and β are classes | a relation of things of the kind of α's members to things of the kind of β's | from its definition, x̂ŷ(x ∈ α . y ∈ β) (✱35·04); any relation R "is of the same type as t₀'D'R ↑ t₀'ᗡ'R" (p. 429) |
+| x ↓ y | nothing | a relation of things of the kind of x to things of the kind of y | from its definition, ι'x ↑ ι'y (✱55·01) |
+| R ∩̇ S | R and S are relations of things of the same two kinds | a relation of that kind | from its definition (✱23·02), with one x and one y |
+| ṡ'λ | λ is a class of relations of things of some two kinds | a relation of that kind | "should be a class of relations", PM says of λ in ✱53·21, where ṡ'λ occurs with ṗ'λ (p. 370) |
+| Cl'α | α is a class of things of some kind | a class of such classes | the class of all sub-classes of α, from its definition (✱60·01), with one kind for β and α in β ⊂ α; in Cl ex'Λ = Λ ∩ Cls (✱60·33) the Λ on the right "is of higher type than the Λ on the left" (p. 408) |
+| Rl'P | P is a relation | a class of relations of the kind of P | from its definition (✱61·01), with one kind for R and P in R ⪽ P; Rl'(t₀'α ↑ t₀'β) is the type of the relations "whose referents are of the type of members of α while its relata are of the type of members of β" (p. 429) |
 
 The first three columns say what the library does, where these signs have had these types from the start. Much on this
 page rests on them, so the last column says what we go by in PM. "From its definition" means that we infer the row from
@@ -103,8 +115,10 @@ x, for one, the sign = carries no number, and nothing but the assignment settles
 What a sign stands for is given by the library's own definitions (`Reads.den`). One can doubt that the link is right,
 since a wrong link would also give some proposition for every formula. `Meaning.unique` answers this. PM has a
 proposition for each operation that says what its members are, or what it relates to what: for ∩, ∪ and − ✱22·33·34·35,
-for V and Λ ✱24·104·105, for D, ᗡ and C ✱33·13·131·132, for ↿ and ↾ ✱35·1·101·102, for s ✱40·11, for ι ✱51·15, for 1
-✱52·11, for 2 ✱54·101, and for R⃗ ✱32·1, whose α = x̂(xRy) is said here of the members of α, as ✱20·33 allows.
+for V and Λ ✱24·104·105, for D, ᗡ and C ✱33·13·131·132, for ↿ and ↾ ✱35·1·101·102, for s ✱40·11, for ι'x ✱51·15, for 1
+✱52·11, for 2 ✱54·101, for ↑ ✱35·103, for ↓ ✱55·13, for R''β ✱37·1, for ∩̇ ✱23·33, for ṡ ✱41·11, for Cl ✱60·2, for Rl
+✱61·2, for ι ✱51·1, and for R⃗ ✱32·1. In the last two α = ŷ(y = x) and α = x̂(xRy) are said here of the members of α,
+as ✱20·33 allows.
 
 Take a system with ✱12·1 and ✱12·11 and an assignment of kinds. Values for the letters are *admissible* if every letter
 has one, a letter that does not occur in the formula included, and if the system proves of the value of each letter for
@@ -248,6 +262,20 @@ On PM itself:
   is for him "meta-linguistic" (p. 259), and PM's principles about it are statements about which formulas are well
   formed. They "are entirely avoided if the formal grammar is set out" with indices for the types (p. 260). In these
   pages he treats ✱9·131, ✱10·121 and ✱10·122. We have not found ✱63 to ✱65 there.
+- G. Landini, ["Modus Ponens Denied: Whitehead's 1911 Meltdown in *Principia*'s Volume
+  2"](https://bertrandrussellsociety.org/wp-content/uploads/2019/12/brsb_151_spring_2015.pdf#page=19), *Bertrand Russell
+  Society Bulletin* 151 (2015), pp. 15–21. On ✱63 to ✱65: "These sections do not speak about types ... They speak about
+  relative types of classes" (p. 17). He discusses PM's passage on inference (Vol. II, p. 35), and holds that to be "true
+  whenever significant" is not enough for being provable (p. 18). On this page "true" means more: the formula is a
+  theorem at each assignment at which it can be read.
+- G. Landini, ["Principia and z-Principia: Some new work on
+  Infinity"](https://bertrandrussellsociety.org/wp-content/uploads/2022/10/bulletin2022spring-1.pdf#page=24), *The
+  Bertrand Russell Society Bulletin* 165 (2022), pp. 22–28. He gives definitions from ✱63 and ✱65, identifies the
+  relative types with universal classes, and restores simple type indices to ✱63·01. "Relative type notations", he says,
+  "must not be conflated with simple type indices which may be suppressed under conventions of typical ambiguity" (p. 24).
+
+Our question about ✱63 to ✱65 is which assignments are necessary and sufficient for each formula, as transcribed, under
+the rules stated on this page.
 
 On finding types:
 

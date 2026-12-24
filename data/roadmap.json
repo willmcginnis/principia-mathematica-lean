@@ -2281,7 +2281,7 @@
               "size": "M",
               "size_reason": "The paradoxes formalized and shown avoided; consistency beyond a model's variables; every function obtained from matrices; elementary functions and matrices; the hierarchy of propositions from that of functions, which needs a type of propositions (its cost is estimated in TYPES_DESIGN.md §5, Q8).",
               "status": "in progress",
-              "status_note": "B1: {claims:B1}. B16, that what is proved for a lower type is proved for a higher one: {claims:B16} (docs/TYPICAL_AMBIGUITY.md). B17, on significance: {claims:B17}, for a small part of PM's signs (docs/SIGNIFICANCE.md). B3 and B15 are built into the formalization (assumed); B5 and B6 are not attempted.",
+              "status_note": "B1: {claims:B1}. B16, that what is proved for a lower type is proved for a higher one: {claims:B16} (docs/TYPICAL_AMBIGUITY.md). B17, on significance: {claims:B17}, for a small part of PM's signs (docs/SIGNIFICANCE.md) and the propositions of ✱63 to ✱65 (docs/SIGNIFICANCE_63_65.md). B3 and B15 are built into the formalization (assumed); B5 and B6 are not attempted.",
               "hard_deps": [],
               "soft_deps": [
                 "v1-9-14"

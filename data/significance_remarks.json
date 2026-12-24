@@ -1,0 +1,249 @@
+[
+ {
+  "on": [
+   "63·01"
+  ],
+  "page": "p. 419",
+  "quote": "x \"need not be a class, and is in fact subject to no limitation whatever\""
+ },
+ {
+  "on": [
+   "63·02"
+  ],
+  "page": "p. 419",
+  "quote": "\"'t₀'x' is not significant unless x is a class\""
+ },
+ {
+  "on": [
+   "63·03"
+  ],
+  "page": "p. 420",
+  "quote": "\"t₁'κ is the type next below that in which κ is contained. Thus if κ is a class of classes of individuals, t₁'κ is the class of individuals\""
+ },
+ {
+  "on": [
+   "63·1"
+  ],
+  "page": "p. 419",
+  "quote": "\"if (x) . x ∈ τ, then τ is a type. For in that case, 'x ∈ τ' is true whenever it is significant\"; the type of the members of a null α is \"the type to which x belongs when 'x ∈ α' is significant\""
+ },
+ {
+  "on": [
+   "63·102"
+  ],
+  "page": "p. 419",
+  "quote": "t'x consists of \"every y for which there is such a proposition, whether true or false, as 'y = x'\""
+ },
+ {
+  "on": [
+   "63·11"
+  ],
+  "page": "p. 420",
+  "quote": "\"if x either is or is not a member of α, then the type of x is the type which contains α\""
+ },
+ {
+  "on": [
+   "63·16"
+  ],
+  "page": "p. 421",
+  "quote": "it \"is vital to the whole theory of types\""
+ },
+ {
+  "on": [
+   "63·16",
+   "63·181"
+  ],
+  "page": "p. 420",
+  "quote": "\"two ranges of significance which overlap are identical, and two different ranges of significance have no member in common\""
+ },
+ {
+  "on": [
+   "63·18"
+  ],
+  "page": "p. 239, on ✱24·52",
+  "quote": "\"The assumption that there is something is involved in the use of the real variable, which would otherwise be meaningless\""
+ },
+ {
+  "on": [
+   "63·23"
+  ],
+  "page": "p. 424",
+  "quote": "\"Propositions of the same kind as the above can obviously be extended to t³'x, etc.\""
+ },
+ {
+  "on": [
+   "63·31"
+  ],
+  "page": "p. 424",
+  "quote": "the use of ✱10·221 in the Dem. \"depends upon the fact that x ∈ s'κ occurs both in (2) and in (3)\""
+ },
+ {
+  "on": [
+   "63·32"
+  ],
+  "page": "p. 420",
+  "quote": "\"s'κ (if κ is a class of classes) is of the next type below that of κ\""
+ },
+ {
+  "on": [
+   "63·44"
+  ],
+  "page": "p. 426",
+  "quote": "\"It is obvious that the analogues of the above propositions will hold for t³ and t₃, t⁴ and t₄, etc. We shall not prove these analogues, but if occasion arises we shall assume them, referring to the corresponding propositions for t² and t₂\""
+ },
+ {
+  "on": [
+   "63·5"
+  ],
+  "page": "p. 421",
+  "quote": "with ✱63·51 to ·57 it gives \"transformations which enable us to express any relation of type, as between class and members or members of members or etc., that is likely to occur in practice\""
+ },
+ {
+  "on": [
+   "63·61"
+  ],
+  "page": "p. 420",
+  "quote": "\"ι'x is always of the next type above that of x\""
+ },
+ {
+  "on": [
+   "64·01"
+  ],
+  "page": "p. 429",
+  "quote": "\"The type of t₀'α ↑ t₀'α we call t₀₀'α\"; with ✱64·011 to ·041: \"We thus have a means of expressing the type of any relation R in terms of the type of α, provided the types of the domain and converse domain of R are given relatively to α\""
+ },
+ {
+  "on": [
+   "64·11"
+  ],
+  "page": "p. 429",
+  "quote": "t₀'α ↑ t₀'α \"is of the same type as α ↑ α\""
+ },
+ {
+  "on": [
+   "64·16"
+  ],
+  "page": "p. 431",
+  "quote": "\"By putting tₛⁱ'α (where i and s are some index and suffix which have been defined) for α and tₛ′ⁱ′'α for β, the above propositions give results applicable to any of the types defined at the beginning of this number, because of t₀'tₛⁱ'α = tₛⁱ'α\""
+ },
+ {
+  "on": [
+   "64·22"
+  ],
+  "page": "p. 429",
+  "quote": "\"If R is any relation, it is of the same type as t₀'D'R ↑ t₀'ᗡ'R\""
+ },
+ {
+  "on": [
+   "64·231"
+  ],
+  "page": "p. 429",
+  "quote": "\"'C'R ∈ t'C'Q' will only be significant if R and Q are homogeneous relations, which is not required by the rest of the proposition\""
+ },
+ {
+  "on": [
+   "64·24"
+  ],
+  "page": "p. 432",
+  "quote": "\"This proposition is only significant when R and Q are homogeneous relations\""
+ },
+ {
+  "on": [
+   "64·5"
+  ],
+  "page": "p. 429",
+  "quote": "of \"relations whose referents are of the type of members of α while its relata are of the type of members of β\""
+ },
+ {
+  "on": [
+   "64·61"
+  ],
+  "page": "p. 429",
+  "quote": "\"If D'R and ᗡ'R are both of the same type as α, R is of the same type as t₀'α ↑ t₀'α\""
+ },
+ {
+  "on": [
+   "65·01"
+  ],
+  "page": "p. 434",
+  "quote": "\"what α becomes when its members are determined as belonging to the type of x\""
+ },
+ {
+  "on": [
+   "65·01",
+   "65·02"
+  ],
+  "page": "p. 434",
+  "quote": "\"Thus e.g. 'Vₓ' will be everything of the same type as x, i.e. t'x; V(x) will be t't'x\""
+ },
+ {
+  "on": [
+   "65·02"
+  ],
+  "page": "p. 434",
+  "quote": "\"what α becomes when its members are determined as belonging to the type of t'x\""
+ },
+ {
+  "on": [
+   "65·03"
+  ],
+  "page": "p. 434",
+  "quote": "\"what R becomes when its domain is confined within the type of x\""
+ },
+ {
+  "on": [
+   "65·03"
+  ],
+  "page": "p. 434",
+  "quote": "R \"stands for a relation of ambiguous type, such as Λ̇ or V̇\""
+ },
+ {
+  "on": [
+   "65·1"
+  ],
+  "page": "p. 434",
+  "quote": "\"what R becomes when its domain and converse domain are confined respectively within the types of x and y\""
+ },
+ {
+  "on": [
+   "65·12"
+  ],
+  "page": "p. 434",
+  "quote": "\"will have the domain and converse domain confined respectively to the types of t'x and t'y\""
+ },
+ {
+  "on": [
+   "65·13"
+  ],
+  "page": "p. 434",
+  "quote": "\"β is supposed to be a typically ambiguous symbol\"; a symbol such as 1 in α = t'x ∩ 1 \"must, for significance, be determined as meaning that 1 which is of the same type as α\""
+ },
+ {
+  "on": [
+   "65·13"
+  ],
+  "page": "p. 434",
+  "quote": "with 1 for β: \"Since 1 is a class of classes, we shall have to suppose that x is a class\""
+ },
+ {
+  "on": [
+   "65·13"
+  ],
+  "page": "p. 435",
+  "quote": "\"t'x ∩ 1 is typically definite when x is given, whereas 1 is typically ambiguous\""
+ },
+ {
+  "on": [
+   "65·13"
+  ],
+  "page": "p. 435",
+  "quote": "\"The proposition 't'x ∩ 1 = 1' is true whenever it is significant\"; \"The use of the above proposition lies in its enabling us to substitute typically definite symbols for such as are typically ambiguous\""
+ },
+ {
+  "on": [
+   "65·2"
+  ],
+  "page": "p. 435",
+  "quote": "\"if R is typically defined as going from objects of type x to objects of type y, then R⃗ must go from objects of type t'x to objects of type y\""
+ }
+]
