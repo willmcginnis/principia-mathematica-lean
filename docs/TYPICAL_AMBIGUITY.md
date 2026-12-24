@@ -2,10 +2,12 @@
 
 [← back to the documentation](README.md)
 
-Take a proof in which some of the variables are individuals. Put any one type for the type of individuals throughout it,
-and change the types of the other variables to match. The result is again a proof. That is proved here for two systems
-with the primitive propositions of ✱1, ✱10 and ✱12 ([the list](#which-primitive-propositions)): the one that this
-library uses from ✱10 on, and a calculus of finite proofs.
+Take a proof, written out line by line, in which some of the variables are individuals. Put any one type for the type of
+individuals throughout it, and change the types of the other variables to match. The result is again a proof. That is
+proved here for finite proofs from the primitive propositions of ✱1, ✱10 and ✱12 ([the
+list](#which-primitive-propositions)). For the system that this library uses from ✱10 on it is proved of theorems: a
+formula that is a theorem whatever its variables range over is still one when its types are changed so. Where an axiom
+of comprehension is used, that has [a condition](#when-it-holds).
 
 *Principia* (PM) relies on this whenever it proves a proposition once and then uses it in other types. The Introduction
 says: "so long as the number of individuals is not asserted, but is merely assumed hypothetically, we may replace the
@@ -16,19 +18,18 @@ individual, we take a function of order m, and in place of our function of order
 with corresponding changes for any other variables that may be involved". And it gives the reason: "This results from
 the assumption that our primitive propositions are to apply to variables of any order" (p. 172).
 
-**The library makes the same assumption: each of its rules is stated for every type.** So a step with its types changed
-is a step by the same rule, and the proof is a short induction over the steps. What the theorems on this page add to
-that is:
+**The library makes the same assumption: each of its rules is stated for every type.** So a step by a rule of ✱1, ✱10 or
+✱12 with its types changed is a step by the same rule, and the proof is a short induction over the steps. Only of a step
+by comprehension does it have to be shown that what it becomes is a theorem. What the theorems on this page add is:
 
 - *The new proof itself.* PM says that we "see" that a proposition proved in the lowest type holds in the others (Vol.
   II, p. xiii). Here one proof is turned into the other, line by line, and the orders of the new types are as p. 172
   says.
-- *Where PM's reason is not enough.* An axiom of comprehension, which PM does not state as such, would say that a
-  formula of a suitable order determines a function variable equivalent to it. What is put for a predicate letter can
-  have too high an order for that, so there the result has a condition.
-- *Classes and relations in the place of individuals.* A class is not a value of a variable in PM. So a step by ✱12·1 or
-  ✱12·11 does not simply become another such step, and the proof uses that a finite formula treats identical classes
-  alike.
+- *Where PM's reason is not enough.* It is enough for ✱1, ✱10 and ✱12. For an axiom of comprehension, which PM does not
+  state as such, there is [a condition](#when-it-holds).
+- *Classes and relations in the place of individuals.* PM explains a variable class by a variable function. So a step by
+  ✱12·1 or ✱12·11 does not simply become another such step, and the proof uses that a finite formula treats identical
+  classes alike.
 
 **What is proved here**
 
@@ -70,14 +71,14 @@ of point 2 (`QProof`) follow the second.
 
 | In PM | In the library's system | In the finite calculus |
 |---|---|---|
-| ✱1·1, and ✱1·11 for functions of a real variable | one rule, for all formulas: from p and p ⊃ q to q. The p in the two is one formula, so its variables have the same types in both | the same |
+| ✱1·1, and ✱1·11 for functions of one or more real variables | one rule, for all formulas: from p and p ⊃ q to q. The p in the two is one formula, so its variables have the same types in both | the same |
 | ✱1·2 to ✱1·6 | rules, for all formulas, with apparent variables or without | the same |
 | ✱1·7, ✱1·71: ∼p and p ∨ q are elementary propositions if p and q are | no rules. ∼p and p ∨ q are formulas if p and q are | the same |
-| ✱1·72: φp ∨ ψp is an elementary function of the proposition p if φp and ψp are | no rule, and there are no functions of propositions. φx ∨ ψx is a formula if φx and ψx are, with x of one type in both | the same |
+| ✱1·72: φp ∨ ψp is an elementary function if φp and ψp are elementary functions that take elementary propositions as arguments; the same for functions of several arguments | no rule, and there are no functions of propositions. φx ∨ ψx is a formula if φx and ψx are, with x of one type in both | the same |
 | ✱10·1, ✱10·12 (✱9·2, ✱9·25) | rules, for a variable of any type | the same |
 | ✱10·11 (✱9·13) | a rule, for a variable of any type: from a proof of φx for each value of x to (x) . φx | the same, but from one proof of φx, x being a real variable |
 | ✱10·121, ✱10·122 (✱9·14, ✱9·15): what is significant | no rules, and not proved as PM states them. Each variable has a type, φa is a formula for the things a of that type and for nothing else, and a type may have nothing in it | the same |
-| ✱11·07: x and y interchanged | no rule; proved as `q11_07` | no rule, and not proved there |
+| ✱11·07: the two universal quantifiers interchanged, φ(x, y) itself unchanged | no rule; proved as `q11_07` | no rule, and not proved there |
 | ✱12·1, ✱12·11 | rules, in the systems that have them | rules, in the proofs that may use them |
 | ✱9·1, ✱9·11, "not required" in the alternative method (p. 144) | no rules. ✱9's method has a system of its own ([STAR9_FOUNDATION.md](STAR9_FOUNDATION.md)), and raising is not treated for it | no rules |
 | not numbered in PM: comprehension, our reading of ✱10·122 with ✱10·24 ([TYPES_DESIGN.md](TYPES_DESIGN.md)) | a rule, in the systems that have it | no rule |
@@ -123,6 +124,9 @@ on (`Raised V a`). To have the old one at V itself is not enough. At the variabl
 y) . x = y is a theorem for individuals, and for the predicative functions of individuals it is not one
 (`raise_needs_every_family`).
 
+Comprehension says that a formula of a suitable order determines a function variable equivalent to it. What is put for a
+predicate letter can have too high an order for that, and this is where a condition comes from.
+
 Let it be given what is put for the predicate letters. Then every theorem of the first system goes to a theorem of the
 second exactly when the raised forms of the instances of comprehension, ✱12·1 and ✱12·11 that the first has are theorems
 of the second (`QThm.raise_iff`). The rules of ✱1 and ✱10 ask nothing. This is a condition for all theorems together;
@@ -166,8 +170,9 @@ individuals, and PM means both.
 
 - *From individuals to functions.* Then classes of individuals become classes of functions. This is points 1 and 2. It
   needs nothing about classes, since a class is an abbreviation in a formula.
-- *From individuals to classes.* A class is no value of a variable: "f of the class" is an abbreviation (✱20·01), and an
-  apparent class is an apparent predicative function (✱20·07). So the class cannot simply be put for the individual, and
+- *From individuals to classes.* PM uses variables "whose values are classes" (p. 5). But "an expression containing a
+  variable class is always an abbreviation for an expression containing a variable function" (p. 199; ✱20·01·07). So the
+  class cannot simply be put for the individual, and
   PM proves the primitive propositions again for classes (✱20·6 to ✱20·71). This is point 3. The proof uses two things:
   ✱12·1 as in ✱20·112, with ✱12·11 as in ✱20·701 to ✱20·703; and that every formula that can be written treats identical
   classes alike where they stand for individuals, which is proved by going through the finite formula
@@ -213,8 +218,8 @@ of its variables. Which types can be given to a formula printed without them is 
 *Is the general result more than PM says?* In one way: any formula may be put for a predicate letter. PM speaks of
 functions with corresponding types. The more general statement is easier to use and has the same proof.
 
-*Is this the axiom of typical ambiguity?* No. It is a rule: if a formula is a theorem, the raised formula is one. The
-axioms that E. Specker studied say more: that Φ and Φ⁺, which is Φ with all types raised by one, are equivalent, for
+*Is this the axiom of typical ambiguity?* No. It is a rule for raising proofs, under the conditions above: if a formula is
+a theorem at every family of variables, the raised formula is one. The axioms that E. Specker studied say more: that Φ and Φ⁺, which is Φ with all types raised by one, are equivalent, for
 every sentence Φ. The library's system does not prove all such equivalences: that ∃!2 for individuals and ∃!2 for the
 predicative functions of individuals are equivalent is not a theorem at every family of variables, given an individual
 (`two_not_equivalent_raised`).

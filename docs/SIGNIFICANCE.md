@@ -19,11 +19,12 @@ in when it is significant.
    (`Compat`). For ✱63·5, ✱63·16, ✱64·231, ✱65·2 and ✱65·13 with 1 the exact condition is proved, and that the
    proposition is a theorem wherever it can be read ([table](#the-propositions-of-the-pilot)).
 2. *That the signs for classes and relations are read rightly.* For V, Λ, 1, 2 and each operation PM has a proposition
-   that says what it is. Any values of the signs for which these propositions hold are identical with ours, and the
-   formulas are then equivalent ([on what conditions](#what-each-sign-asks-of-its-parts); `Meaning.unique`,
-   `Meaning.form`).
+   that says what it is. Fix the values of the letters. Under [some conditions](#what-each-sign-asks-of-its-parts) these
+   propositions determine what each sign stands for, up to identity (`Meaning.unique`). If the conditions hold whatever
+   admissible values the letters are given, each formula says something equivalent to what it says here
+   (`Meaning.form`).
 3. *What one determination does, and two.* V ∈ V, an example that we have not found in PM, can be read if the second V
-   is one kind up. With one determination for both it cannot be read at all.
+   is a class of things of the kind of the first. With one determination for both it cannot be read at all.
 4. *Where inference goes wrong.* Two propositions p and p ⊃ q that are true whenever they are significant, and q that is
    not (`fallacy`), as in PM's warning in Vol. II, p. 35.
 5. *That the conditions can be computed.* A function finds the kinds at which a formula can be read, or finds that there
@@ -39,8 +40,8 @@ in when it is significant.
   general φ or f, are not propositions of the pilot; the use that PM makes of ✱63·108 is. The classes and relations are
   those that predicative functions give, as in the rest of the library.
 - *"Theorem" keeps its premisses.* It means: in every system with ✱12·1 and ✱12·11 ([its primitive
-  propositions](TYPICAL_AMBIGUITY.md#which-primitive-propositions)), for all values of the letters that predicative
-  functions give. Where a letter has no such value, nothing is asserted.
+  propositions](TYPICAL_AMBIGUITY.md#which-primitive-propositions)), for all [admissible
+  values](#what-each-sign-asks-of-its-parts) of the letters. The theorem does not say that there are any.
 - *It is not ✱63 to ✱65.* These chapters are not formalized yet ([PROGRESS.md](PROGRESS.md)), and nothing here counts
   for them.
 
@@ -52,7 +53,8 @@ of [PM_CLAIMS.md](PM_CLAIMS.md).
 
 A *kind* is a type of terms, or the classes of things of a kind, or the relations of things of one kind to things of
 another. An *assignment* gives a kind to each letter, and one to each number that an occurrence of V, Λ, 1 or 2 carries.
-Occurrences with the same number get the same kind, those with different numbers may get different ones. So V ∈ V,
+Occurrences with the same number get the same kind, those with different numbers may get different ones. What the number
+gives is the underlying kind: V and Λ are classes of things of that kind, and 1 and 2 are classes of such classes. So V ∈ V,
 printed without types, is one of two formulas here, V₀ ∈ V₀ or V₀ ∈ V₁. The example is Feferman's
 ([below](#earlier-work)); we found no V ∈ V in Volume I. What PM does print is κ = Λ . ⊃ . s'κ = Λ (✱40·21), where "the
 two Λ's are of different types" (p. 323), and next to it ✱40·22, Λ ∈ κ . ⊃ . p'κ = Λ, where they "are of the same type".
@@ -97,16 +99,19 @@ What a sign stands for is given by the library's own definitions (`Reads.den`). 
 since a wrong link would also give some proposition for every formula. `Meaning.unique` answers this. PM has a
 proposition for each operation that says what its members are, or what it relates to what: for ∩, ∪ and − ✱22·33·34·35,
 for V and Λ ✱24·104·105, for D, ᗡ and C ✱33·13·131·132, for ↿ and ↾ ✱35·1·101·102, for s ✱40·11, for ι ✱51·15, for 1
-✱52·11, for 2 ✱54·101, and for R⃗ ✱32·1, whose α = x̂(xRy) is said here of the members of α, as ✱20·33 allows. Take a
-system with ✱12·1 and ✱12·11, an assignment, values for the letters that predicative functions give, and any other way
-of giving a value to each sign. Suppose that
+✱52·11, for 2 ✱54·101, and for R⃗ ✱32·1, whose α = x̂(xRy) is said here of the members of α, as ✱20·33 allows.
+
+Take a system with ✱12·1 and ✱12·11 and an assignment of kinds. Values for the letters are *admissible* if every letter
+has one, a letter that does not occur in the formula included, and if the system proves of the value of each letter for
+a class or a relation that it is identical with one given by a predicative function. Of the value of a letter for a term
+nothing is asked. Take admissible values for the letters, and any other way of giving a value to each sign. Suppose that
 
 - each letter keeps its value,
-- the value of each sign is something that a predicative function gives, and
+- the value of each sign meets the same requirement as the value of a letter, and
 - PM's proposition about each operation is a theorem, whatever signs of the pilot its parts are.
 
-Then the value of each sign is identical with the one it has here. If all this is so for every choice of such values for
-the letters, each formula says something equivalent to what it says here (`Meaning.form`). In the proposition for 2, the
+Then the value of each sign is identical with the one it has here. If all this is so for all admissible values of the
+letters, each formula says something equivalent to what it says here (`Meaning.form`). In the proposition for 2, the
 ι'x, ι'y and ∪ that say what a couple is are the library's.
 
 That is about what a sign stands for, and it leaves two things untested. The readings of ∈, =, ⊂, ∃!, xRy, ∼, ∨ and (x)
@@ -123,7 +128,7 @@ are the library's throughout. And the table above is taken for granted: another 
 | The step by ✱63·108 in its Dem. (p. 436). z ∈ α . ≡_z . w ∈ t'y . zRw : ≡ : w ∈ t'y : z ∈ α . ≡_z . w ∈ t'y . zRw | α is a class of things of the kind of z, w is of the kind of y, and R is a relation of the one kind to the other | `compat_line65_2`, `compat_part`, `part65_2` |
 | The first two parts of the conclusion of ✱64·231. D'R ∈ t'D'Q . ᗡ'R ∈ t'ᗡ'Q | R and Q are relations of the same two kinds | `compat64_231_dom` |
 | ✱64·231. R ∈ t'Q . ⊃ . D'R ∈ t'D'Q . ᗡ'R ∈ t'ᗡ'Q . C'R ∈ t'C'Q | R and Q are relations within one kind, the same for both | `compat64_231` |
-| ✱65·13 with 1 for β. α = 1ₓ . ≡ . α = t'x ∩ 1 . ≡ . α ⊂ t'x . α = 1 | x is a class of things of some kind, α is a class of such classes, and each of the three 1's is the class of unit classes of things of that kind | `compat65_13_one` |
+| ✱65·13 with 1 for β. α = 1ₓ . ≡ . α = t'x ∩ 1 . ≡ . α ⊂ t'x . α = 1 | x is a class of things of some kind, α is a class of such classes, and each of the three 1's is the class of unit classes of things of that kind; 1ₓ is 1 ∩ t'x (✱65·01) | `compat65_13_one` |
 | t'x ∩ 1 = 1 (p. 435) | x is a class of things of the kind that belongs to the first 1, and the second 1 is the same 1 | `compat_one` |
 | V ∈ V, with two determinations | the second V is a class of things of the kind of the first | `compat_univ_mem` |
 | V ∈ V with one determination; x ∈ x; t'α ≠ t₀'α | never | `not_compat_univ_self`, `not_compat_self`, `not_compat_t_ne_t0` |
@@ -131,8 +136,8 @@ are the library's throughout. And the table above is taken for granted: another 
 Wherever one of them can be read it is a theorem (`everywhere63_5`, `everywhere63_16`, `everywhere65_2`, `step65_2`,
 `everywhere64_231`, `everywhere65_13_one`, `everywhere_one`, `everywhere_univ_mem`). This holds with any signs of the
 pilot in the places of the real letters, not for letters only. Exactly (`Everywhere`): in every system with ✱12·1 and
-✱12·11, under every assignment at which the formula can be read, for all values of the letters, those that do not occur
-in it included, of which the system proves that predicative functions give them.
+✱12·11, under every assignment at which the formula can be read, for all admissible values of all the letters, those that
+do not occur in it included.
 
 Some remarks on the table.
 
@@ -208,7 +213,8 @@ whether the formula is true.
 
 ## What a logician may ask
 
-*Is this not what a type checker does?* What `find` does is. The difference is where it is done. If Lean accepts a
+*Is this not what a type checker does?* Yes, as far as `find` goes. What is added is a proof that it finds exactly the
+possible readings. If Lean accepts a
 formula with types, that is a judgement about one term of Lean. It is no theorem about the formula as printed, about
 which types it can have and which not. Here the formulas, the readings and the function are data in Lean. So it can be
 proved that the condition is this and no other, that each operation is read as PM's propositions about it say, and that
@@ -245,7 +251,7 @@ On finding types:
   by substituting types for variables" (p. 30; Definition 7 and Theorem 1), found by Robinson's unification. `find_some`
   is a statement of this form.
 - L. Damas and R. Milner, "Principal type-schemes for functional programs", POPL 1982, pp. 207–212: the same question
-  for a programming language, and that it is decidable whether a program has a type (p. 207).
+  for the purely applicative part of ML, and that it is decidable whether a program has a type (p. 207).
 - T. Laan, [*A formalization of the ramified type theory*](https://pure.tue.nl/ws/files/2431002/9413630.pdf) (Eindhoven,
   1994), section 3: rules by which a matrix has a ramified type in a context, after PM.
 - F. Kamareddine, T. Laan and R. Nederpelt, ["Types in logic and mathematics before

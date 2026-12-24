@@ -23,8 +23,8 @@ import PM.Types.Significance
   - ✱65·13 with 1 for β, PM's own example (pp. 434 and 435): x has to be a class, α a class of such classes, and each of
     the three 1's "that 1 which is of the same type as α" (`compat65_13_one`). And "t'x ∩ 1 = 1" (`everywhere_one`).
   - One determination or two. V ∈ V (not PM's example; we have not found it in Vol. I) can be read, and is then true, if
-    the second V is one kind up; with one determination for both it cannot be read at all (`compat_univ_mem`,
-    `not_compat_univ_self`). "t'α ≠ t₀'α" is not significant (Vol. II, p. 35; `not_compat_t_ne_t0`).
+    the second V is a class of things of the kind of the first; with one determination for both it cannot be read at all
+    (`compat_univ_mem`, `not_compat_univ_self`). "t'α ≠ t₀'α" is not significant (Vol. II, p. 35; `not_compat_t_ne_t0`).
   - Inference. ✱10·14 at x ∈ α and x ∈ β: its hypothesis can be read where the whole cannot (`compat10_14_hyp`,
     `compat10_14`, `everywhere10_14`). Vol. II, p. 35 has the other direction: an implication and its hypothesis are
     both true whenever they are significant, and the conclusion does not follow without the types. PM's example there is

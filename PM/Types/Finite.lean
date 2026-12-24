@@ -285,7 +285,8 @@ theorem QExpr.toQF_ren (A : String → QF V) : {Γ : List Ty} → (p : QExpr Γ)
       | .prev v => h _ v
 
 /-- **A finite proof gives a theorem of the library's system**, at every family V, for all values of its real variables
-    and for all propositions put for its letters; if it uses ✱12·1 or ✱12·11 the system must have them. -/
+    and for all propositions put for its letters. If the finite calculus is allowed ✱12·1 and ✱12·11 (`red`), the system
+    must have them. -/
 theorem QProof.toQThm {red : Bool} (hred : red = true → S.red = true) (A : String → QF V) : {Γ : List Ty} →
     {p : QExpr Γ} → QProof red p → (ρ : Env V Γ) → QThm S (p.toQF A ρ)
   | _, _, .mp d e, ρ => .mp (d.toQThm hred A ρ) (e.toQThm hred A ρ)
