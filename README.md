@@ -87,8 +87,8 @@ of the second edition (1925) over to ✱9, an idea of Landini's.
 
 Given a variable of every type, a formula of ✱10 is a theorem exactly when its translation into ✱9 is one,
 under each of the four readings (`star9_iff_star10_all`), and the four readings prove the same propositions
-(`readings_agree`). If there is no variable for individuals, ✱9's method can prove a formula that ✱10's does
-not (`thm9_unsound_empty`).
+(`readings_agree`). Without a variable for individuals this can fail: in one such case (`emptyModel`) ✱9's
+method proves a formula whose translation ✱10's does not (`thm9_unsound_empty`).
 
 The proof goes through a claim of PM's (p. 142): that ✱1–✱5 hold for propositions with any number of apparent
 variables, "by mere repetition of the proofs". That ✱1·2–✱1·6 so hold, however it is proved, we call `Rep`, and

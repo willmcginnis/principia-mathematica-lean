@@ -537,8 +537,9 @@ The rows up to ✱56 have the counts of release 11.0.0's full run. Part 1 finds 
 theorems. It compiled 1034 copies, each with one hypothesis replaced by `True` or one class argument removed (805 in tactic
 proofs, 229 sampled from term proofs), and none is accepted; 227 hypotheses cannot be edited in the source. Of the ✱1–✱5
 scripts, all 193 controls compile, and none of 1155 tautological mutants and 439 others does. 58 numbered theorems with a
-suffix or in a namespace of their own are not taken. The run took 2583 s with 8 jobs, 912 s of it in the meta-program, on a
-machine doing other work. After `86fe081` release 12.0.0 changes only comments in the Lean code.
+suffix or in a namespace of their own are not taken. The run took 2583 s with 2 jobs, 912 s of it in the meta-program, on a
+machine doing other work. After `86fe081` release 12.0.0 changes the Lean code in three ways: comments, two steps in the
+proof of `even_` (PM/WithoutRed/Tagged.lean), and a message that Checks/LedgerCheck.lean prints.
 
 The files on classes of p. 60, the map of ✱30 to ✱38, and PM/Types/, on typical ambiguity and significance, have no
 statement that Part 2 takes. Part 1 takes their theorems. For release 11.0.0 the search for a hypothesis in a proof
@@ -727,7 +728,7 @@ No fidelity problem was found.
 
 ```
 python3 scripts/mutation/mutate.py --quick   # 31 s in release 11.0.0, on a machine doing other work; in tests/run_all.sh
-python3 scripts/mutation/mutate.py --full    # about 43 minutes with 8 jobs, see Results (--jobs N); in scripts/release_check.sh
+python3 scripts/mutation/mutate.py --full    # about 43 minutes with 2 jobs, see Results (--jobs N); in scripts/release_check.sh
 python3 scripts/mutation/mutate.py --compare-methods [--modules M,…] [--only D,…] [--skip D,…]
 ```
 

@@ -112,7 +112,8 @@ but for the exceptions listed here. The first is the widest.
   ✱20·62, ✱20·633, ✱21·62 and ✱21·633, are proved as rules. Four are about significance. They are built into the syntax, and so are
   not proved: ✱20·631, ✱20·632, ✱21·631 and ✱21·632.
 - **Built into the syntax,** of the other items:
-  - ✱1·7, ✱1·71, ✱1·72 and ✱9·61–✱9·63, by which ∼p, p ∨ q and functions such as φx̂ ∨ ψx̂ can be formed;
+  - ✱1·7 and ✱1·71, by which ∼p and p ∨ q can be formed; ✱1·72, by which φp ∨ ψp is a function of the elementary
+    proposition p if φp and ψp are; and ✱9·61–✱9·63, by which functions such as φx̂ ∨ ψx̂ can be formed;
   - ✱9·14, which is ✱10·121, and ✱10·221: a function takes arguments of one type, and φa is a formula for everything of that
     type and for nothing else.
 - **Built in only in part: ✱9·15, which is ✱10·122.** "If, for some a, there is a proposition φa, then there is a function φx̂,
