@@ -127,11 +127,11 @@ in.
 
 ### Other changes, and what is not done
 
-- **The check by changed statements** ([docs/STATEMENT_MUTATION.md](docs/STATEMENT_MUTATION.md)). ✱60 to ✱62 were checked by themselves: 119
-  statements with 550 changed ones ("mutants"). All were rejected and none was left undecided. The last full run is that of
-  release 11.0.0. The files on types have no statement that is changed for the mutants. The quick run finds none of the 7,690
-  hypotheses of the whole library unused. The full run's other test, which removes a hypothesis and compiles again, has not been
-  made on the additions.
+- **The check by changed statements** ([docs/STATEMENT_MUTATION.md](docs/STATEMENT_MUTATION.md)). The full run, on `86fe081`,
+  rejected all 23,465 changed statements ("mutants") of the 2,099 statements that the check takes, 550 mutants of 119 statements of
+  ✱60 to ✱62 among them, and left none undecided. The files on types have no statement that is changed for the mutants. The run finds
+  none of 7,690 hypotheses unused in 6,755 theorems. It compiled 1,034 copies, each with one hypothesis replaced by `True` or one
+  class argument removed, and none is accepted.
 - **docs/VERIFICATION.md names a result of the companion project** proof-checking-across-foundations. Its checker accepts one file with
   2,231 of the 2,282 theorems whose names begin with `PM.` in release 3.0.0, all 744 numbered propositions that release proves among
   them.

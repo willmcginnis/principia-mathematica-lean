@@ -194,6 +194,6 @@ hand and, from release 5.0.0 on, before a release is pushed, are `scripts/releas
 ([docs/VERIFICATION.md](../docs/VERIFICATION.md#the-long-checks)): it stops at once if nanoda's pin is not
 current or one of its four settings is missing, fetches Mathlib, which two of the Python tests need, and
 then runs `tests/run_all.sh`, then the external checkers, then `scripts/mutation/mutate.py --full` (with
-✱56, 2609 s with 2 jobs on a machine doing other work,
+✱62, 2583 s with 8 jobs on a machine doing other work,
 [docs/STATEMENT_MUTATION.md](../docs/STATEMENT_MUTATION.md#results)) and the Mathlib counterparts. Run
 it on your own machine before an export or a release, not on a time-limited remote.
