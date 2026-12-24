@@ -1,0 +1,149 @@
+[
+ {
+  "on": [
+   "63·01"
+  ],
+  "page": "p. 419",
+  "quote": "x \"need not be a class, and is in fact subject to no limitation whatever\""
+ },
+ {
+  "on": [
+   "63·02"
+  ],
+  "page": "p. 419",
+  "quote": "\"'t₀'x' is not significant unless x is a class\""
+ },
+ {
+  "on": [
+   "63·03"
+  ],
+  "page": "p. 420",
+  "quote": "\"t₁'κ is the type next below that in which κ is contained. Thus if κ is a class of classes of individuals, t₁'κ is the class of individuals\""
+ },
+ {
+  "on": [
+   "63·1"
+  ],
+  "page": "p. 419",
+  "quote": "if τ is a type, \"x ∈ τ\" \"is true whenever it is significant\"; the type of the members of a null α is \"the type to which x belongs when 'x ∈ α' is significant\""
+ },
+ {
+  "on": [
+   "63·102"
+  ],
+  "page": "p. 419",
+  "quote": "t'x consists of \"every y for which there is such a proposition, whether true or false, as 'y = x'\""
+ },
+ {
+  "on": [
+   "63·11"
+  ],
+  "page": "p. 420",
+  "quote": "\"if x either is or is not a member of α, then the type of x is the type which contains α\""
+ },
+ {
+  "on": [
+   "63·31"
+  ],
+  "page": "p. 424",
+  "quote": "the use of ✱10·221 in the Dem. \"depends upon the fact that x ∈ s'κ occurs both in (2) and in (3)\""
+ },
+ {
+  "on": [
+   "63·5"
+  ],
+  "page": "p. 421",
+  "quote": "with ✱63·51 to ·57 it gives \"transformations which enable us to express any relation of type, as between class and members or members of members or etc., that is likely to occur in practice\""
+ },
+ {
+  "on": [
+   "64·11"
+  ],
+  "page": "p. 429",
+  "quote": "t₀'α ↑ t₀'α \"is of the same type as α ↑ α\""
+ },
+ {
+  "on": [
+   "64·22"
+  ],
+  "page": "p. 429",
+  "quote": "\"If R is any relation, it is of the same type as t₀'D'R ↑ t₀'ᗡ'R\""
+ },
+ {
+  "on": [
+   "64·231"
+  ],
+  "page": "p. 429",
+  "quote": "\"'C'R ∈ t'C'Q' will only be significant if R and Q are homogeneous relations, which is not required by the rest of the proposition\""
+ },
+ {
+  "on": [
+   "64·24"
+  ],
+  "page": "p. 432",
+  "quote": "\"This proposition is only significant when R and Q are homogeneous relations\""
+ },
+ {
+  "on": [
+   "64·5"
+  ],
+  "page": "p. 429",
+  "quote": "of \"relations whose referents are of the type of members of α while its relata are of the type of members of β\""
+ },
+ {
+  "on": [
+   "64·61"
+  ],
+  "page": "p. 429",
+  "quote": "\"If D'R and ᗡ'R are both of the same type as α, R is of the same type as t₀'α ↑ t₀'α\""
+ },
+ {
+  "on": [
+   "65·01"
+  ],
+  "page": "p. 434",
+  "quote": "\"what α becomes when its members are determined as belonging to the type of x\""
+ },
+ {
+  "on": [
+   "65·02"
+  ],
+  "page": "p. 434",
+  "quote": "\"what α becomes when its members are determined as belonging to the type of t'x\""
+ },
+ {
+  "on": [
+   "65·03"
+  ],
+  "page": "p. 434",
+  "quote": "\"what R becomes when its domain is confined within the type of x\""
+ },
+ {
+  "on": [
+   "65·1"
+  ],
+  "page": "p. 434",
+  "quote": "\"what R becomes when its domain and converse domain are confined respectively within the types of x and y\""
+ },
+ {
+  "on": [
+   "65·12"
+  ],
+  "page": "p. 434",
+  "quote": "\"will have the domain and converse domain confined respectively to the types of t'x and t'y\""
+ },
+ {
+  "on": [
+   "65·13"
+  ],
+  "page": "pp. 434 and 435",
+  "quote": "\"β is supposed to be a typically ambiguous symbol\"; a symbol such as 1 in α = t'x ∩ 1 \"must, for significance, be determined as meaning that 1 which is of the same type as α\""
+ },
+ {
+  "on": [
+   "65·2"
+  ],
+  "page": "p. 435",
+  "quote": "\"if R is typically defined as going from objects of type x to objects of type y, then R⃗ must go from objects of type t'x to objects of type y\""
+ }
+]
