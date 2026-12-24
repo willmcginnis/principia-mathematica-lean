@@ -623,6 +623,10 @@ on ✱55 alone, comparing directly, did not finish on seven (✱55·232, ✱55·
 mutants of ✱60, 44 statements and 247 mutants of ✱61. All were rejected and none was undecided. ✱62 was run alone in the same way: 28
 statements and 73 mutants, all rejected and none undecided.
 
+PM/Types/, on typical ambiguity and significance, came after that run too. It has no statement that Part 2 takes. With it and with
+✱60 to ✱62, the term analysis of Part 1 in the quick run finds none of 7,690 hypotheses unused in 6,755 theorems. The recompilation
+with a hypothesis replaced by `True` or a class argument removed has not been made on these additions.
+
 Mutants by operator, with the number that are tautologies:
 
 | Operator | ✱1–✱5 mutants | tautologies | ✱9–✱25 mutants | skeleton tautologies |
