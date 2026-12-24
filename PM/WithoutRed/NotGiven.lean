@@ -1,11 +1,22 @@
 import PM.WithoutRed.Far
 import PM.WithoutRed.FromFacts
+/-!
+  Propositions of ✱32, ✱33, ✱35 and ✱37 that are no theorems when comprehension is granted for matrices only, whatever functions of individuals
+  are granted: the first of three files (docs/REDUCIBILITY_MAP_RELATIONS.md). In each, D, ᗡ, C, R⃗, sg or a relation like them is given on one side
+  of the proposition and not on the other, or is asserted to be given.
+
+  First come classes and relations of individuals in a structure of PM/WithoutRed/Far.lean, in which only classes, relations and classes of
+  relations are far out (`out`), and what it says there that D, ᗡ, C, F, sg, gs, R⃗, R⃖ or R_∈ is given: that `α = D‘R`, say, is in the end the
+  same as a function of α and R. Then structure A, in which the null relation and the relations of m to m alone, m ≥ n, are far out. Since
+  D‘R = Λ for the first and not for the others, neither D nor ᗡ nor C is given, nor sg nor gs; F is. Each refutation says which of these facts,
+  with the values of the letters, contradict the proposition (`fails%`: the contradiction is a derivation in the calculus, which
+  PM/WithoutRed/FromFacts.lean finds).
+-/
 namespace PM
 namespace WithoutRed
-open QF
-namespace Far
-open PStruct
+open QF Far PStruct
 open Arg (Sym)
+namespace Far
 
 /-! ## A sequence that goes far out -/
 /-- What has a property for one number at most has it for none from some number on. -/
@@ -31,7 +42,20 @@ def out (c : Nat → (Nat → Prop) → Prop) (r : Nat → (Nat → Nat → Prop
   | .fn1 .ind 0, n, χ => c n χ
   | .fn2 .ind .ind 0, n, ρ => r n ρ
   | .fn1 (.fn2 .ind .ind 0) 0, n, κ => l n κ
-  | _, _, _ => False
+  | .ind, _, _ => False
+  | .fn1 .ind (_ + 1), _, _ => False
+  | .fn1 (.fn1 _ _) _, _, _ => False
+  | .fn1 (.fn2 .ind .ind 0) (_ + 1), _, _ => False
+  | .fn1 (.fn2 .ind .ind (_ + 1)) _, _, _ => False
+  | .fn1 (.fn2 .ind (.fn1 _ _) _) _, _, _ => False
+  | .fn1 (.fn2 .ind (.fn2 _ _ _) _) _, _, _ => False
+  | .fn1 (.fn2 (.fn1 _ _) _ _) _, _, _ => False
+  | .fn1 (.fn2 (.fn2 _ _ _) _ _) _, _, _ => False
+  | .fn2 .ind .ind (_ + 1), _, _ => False
+  | .fn2 .ind (.fn1 _ _) _, _, _ => False
+  | .fn2 .ind (.fn2 _ _ _) _, _, _ => False
+  | .fn2 (.fn1 _ _) _ _, _, _ => False
+  | .fn2 (.fn2 _ _ _) _ _, _, _ => False
 section
 variable {c : Nat → (Nat → Prop) → Prop} {r : Nat → (Nat → Nat → Prop) → Prop} {l : Nat → ((Nat → Nat → Prop) → Prop) → Prop}
 theorem out_fit (hc : Down c) (hr : Down r) (hl : Down l) (ec : ∀ x : Nat, ¬¬ ∃ n, ∀ χ χ', c n χ → c n χ' → Eqv (χ x) (χ' x))
@@ -161,12 +185,12 @@ abbrev GivenGs (V : Ty → Type) : QF V := relAR (gs : ((V .ind → QF V) → V 
 theorem givenSg : holds (GivenSg (den F)) ↔ ¬¬ Local2 (Same (F := F)) (Beyond (a := Ty.pred2 K.ty .ind)) (Same (F := F)) (Beyond (a := L.ty))
     fun W R => ∀ (θ : den F K.ty) (y : den F .ind), Is (col R.1 y.1) θ.1 ↔ ¬¬ W.1 θ.1 y.1 :=
   have e (W : den F (Ty.pred2 K.ty .ind)) (R : den F L.ty) : holds (sg (relCIApp W) (pf2 R)) ↔ ∀ (θ : den F K.ty) (y : den F .ind), Is (col R.1 y.1) θ.1 ↔ ¬¬ W.1 θ.1 y.1 :=
-    (eq2 (k := K) (l := I) hF W (pf2 R)⃗).trans (forall_congr' fun θ => forall_congr' fun y => iff_congr (cls_is hF θ fun x => holds_letter R x y) Iff.rfl)
+    (eq2 (k := K) (l := I) hF W (pf2 R)⃗).trans (forall_congr' fun θ => forall_congr' fun y => iff_both (cls_is hF θ fun x => holds_letter R x y) Iff.rfl)
   (el_T hF (k := .rel (.rel K I) L) sg).trans (there2.trans (not_congr (not_congr ⟨fun k => k.congr fun W R => Eqv.of (e W R), fun k => k.congr fun W R => Eqv.of (e W R).symm⟩)))
 theorem givenGs : holds (GivenGs (den F)) ↔ ¬¬ Local2 (Same (F := F)) (Beyond (a := Ty.pred2 K.ty .ind)) (Same (F := F)) (Beyond (a := L.ty))
     fun W R => ∀ (θ : den F K.ty) (x : den F .ind), Is (row R.1 x.1) θ.1 ↔ ¬¬ W.1 θ.1 x.1 :=
   have e (W : den F (Ty.pred2 K.ty .ind)) (R : den F L.ty) : holds (gs (relCIApp W) (pf2 R)) ↔ ∀ (θ : den F K.ty) (x : den F .ind), Is (row R.1 x.1) θ.1 ↔ ¬¬ W.1 θ.1 x.1 :=
-    (eq2 (k := K) (l := I) hF W (pf2 R)⃖).trans (forall_congr' fun θ => forall_congr' fun x => iff_congr (cls_is hF θ fun y => holds_letter R x y) Iff.rfl)
+    (eq2 (k := K) (l := I) hF W (pf2 R)⃖).trans (forall_congr' fun θ => forall_congr' fun x => iff_both (cls_is hF θ fun y => holds_letter R x y) Iff.rfl)
   (el_T hF (k := .rel (.rel K I) L) gs).trans (there2.trans (not_congr (not_congr ⟨fun k => k.congr fun W R => Eqv.of (e W R), fun k => k.congr fun W R => Eqv.of (e W R).symm⟩)))
 theorem givenEps (R : den F (Ty.pred2 .ind .ind)) : holds (GivenEps (pf2 R)) ↔ ¬¬ Local2 (Same (F := F)) (Beyond (a := K.ty)) (Same (F := F)) (Beyond (a := K.ty)) fun α β => Is (im R.1 β.1) α.1 :=
   given_graph hF (l := K) (Ψ := (pf2 R)₍∈₎) fun α β => cls_is hF α (holds_im R β)
@@ -243,8 +267,10 @@ open Lean Meta Elab Term in
     that they are true -/
 elab "fails% " c:ident fit:term:max "[" vs:term,* "]" e:term:max he:term:max : term => do
   let fit ← elabTerm fit none
-  let .app _ F ← whnfR (← inferType fit) | throwError "not a proof of Fit"
-  SpareRed.failsFrom (← realizeGlobalConstNoOverloadWithInfo c) ``MatricesOnly ``PM.WithoutRed.Far.refute (mkApp (mkConst ``PM.WithoutRed.Far.den) F) fit vs.getElems e he
+  let ty ← whnfR (← inferType fit)
+  unless ty.isAppOf ``Fit do throwError "not a proof of Fit"
+  SpareRed.failsFrom (← realizeGlobalConstNoOverloadWithInfo c) ``MatricesOnly ``PM.WithoutRed.Far.refute (mkApp (mkConst ``PM.WithoutRed.Far.den) ty.appArg!) fit
+    vs.getElems e he
 
 /-! ## A. Relations that go far out: D, ᗡ, C, sg and gs are not given, and F is -/
 abbrev nil {T : Type} : Nat → T → Prop := fun _ _ => False
@@ -282,6 +308,7 @@ theorem V2_all : holds (all2 V2) := fun _ _ n => n trivial
 theorem toNone_val : holds (.all fun α => .all fun y => iff (.app2 toNone α y) (.all fun x => iff (.app1 α x) (.app2 (re fitA no2) x y))) := fun _ _ =>
   (struct A).holds_iff.mpr ⟨fun h x => (struct A).holds_iff.mpr (Is.stable h x.1).symm.nn, fun h c => c fun x => (Eqv.of_nn ((struct A).holds_iff.mp (h (num x)))).symm⟩
 
+end Far
 /-- ✱33·51 `x ∈ C‘R . ≡ . xFR` -/
 theorem not_33_51_functions : notTheorem% q33_51 MatricesOnly := fails% q33_51 fitA [num 0, V2]
   (fun V _ R => QF.and (QF.and (.neg (GivenC V .ind)) (GivenF V .ind)) (all2 R)) (hand (hand A_C A_F) V2_all)
@@ -330,6 +357,7 @@ theorem not_37_74_functions : notTheorem% q37_74 MatricesOnly := fails% q37_74 f
 /-- ✱37·75 `α ⊂ D‘R . ≡ : β ∈ R⃖‘‘α . ⊃_β . ∃!β` -/
 theorem not_37_75_functions : notTheorem% q37_75 MatricesOnly := fails% q37_75 fitA [V2, V1]
   (fun V R α => QF.and (.neg (GivenD V .ind .ind)) (QF.and (all2 R) (all1 α))) (hand A_D (hand V2_all V1_all))
+namespace Far
 /-! For ✱37·24 the premiss is to be true: R_∈ is given, and D of it, relations of classes and of classes of classes being near nothing here. -/
 section
 variable (ρ : Nat → Nat → Prop)
@@ -344,15 +372,15 @@ theorem epsA_given : Given (M := struct A) (.rel K K) (pf2 (re fitA ρ))₍∈�
 theorem domCC (κ : den A (Ty.pred1 (Ty.pred1 .ind))) (Φ : den A (Ty.pred2 (Ty.pred1 .ind) (Ty.pred1 .ind))) :
     holds (DomCC (clsApp κ) (relCCApp Φ)) ↔ ∀ θ : den A (Ty.pred1 .ind), (¬¬ ∃ η : den A (Ty.pred1 .ind), Φ.1 θ.1 η.1) ↔ ¬¬ κ.1 θ.1 :=
   (eq1 (k := K) fitA κ fun α => clsEx fun β => relCCHolds α (relCCApp Φ) β).trans
-    (forall_congr' fun θ => iff_congr (holds_ex' fun η => rel2 (k := K) (l := K) Φ θ η) Iff.rfl)
+    (forall_congr' fun θ => iff_both (holds_ex' fun η => rel2 (k := K) (l := K) Φ θ η) Iff.rfl)
 theorem domCC_given : ¬¬ ∃ ψ, Given (M := struct A) (.rel (.cls K) (.rel K K)) DomCC ψ := there2.mpr fun c =>
   c (still (fun _ _ h => h) (fun _ _ h => h) fun h k => Eqv.of ((domCC _ _).trans (Iff.trans (forall_congr' fun θ =>
-    iff_congr (Eqv.ex fun η => k θ η).nn (h θ).nn) (domCC _ _).symm)))
+    iff_both (Eqv.ex fun η => k θ η).nn (h θ).nn) (domCC _ _).symm)))
 theorem premiss_37_24 (α : den A (Ty.pred1 .ind)) (h : ∃ η : den A (Ty.pred1 .ind), Is (im ρ η.1) α.1) :
     holds (descClsCls (clsClsDescFunCC DomCC (pf2 (re fitA ρ))₍∈₎) fun κ => pf α ∈ κ) :=
   (struct A).holds_ex.mpr fun c => domCC_given fun ⟨_, hψ⟩ => c ⟨domEpsA ρ, (struct A).holds_and.mpr ⟨fun κ => (struct A).holds_iff.mpr
     (Iff.trans (rel_of_given (k := .cls K) (l := .rel K K) hψ (given_app (.cls K) κ) (epsA_given ρ)) ((domCC κ (epsA ρ)).trans
-      ((eq1 (k := K) fitA κ fun α => clsApp (domEpsA ρ) α).trans (forall_congr' fun θ => iff_congr (val1 (k := K) (domEpsA ρ) θ) Iff.rfl)).symm)),
+      ((eq1 (k := K) fitA κ fun α => clsApp (domEpsA ρ) α).trans (forall_congr' fun θ => iff_both (val1 (k := K) (domEpsA ρ) θ) Iff.rfl)).symm)),
     (mem1 (k := K) (domEpsA ρ) α).mpr fun c => c h⟩⟩
 end
 /-- If e contradicts q, then e and p contradict p ⊃ q. -/
@@ -360,9 +388,9 @@ theorem no_imp {V : Ty → Type} {S : Sys V} {e p q : QF V} (h : QThm S (imp e (
   QThm.mp h (byLogic% 1000)
 theorem no_sub_dom {V : Ty → Type} {S : Sys V} (hS : Low false S) (R : V (Ty.pred2 .ind .ind)) (α : V (Ty.pred1 .ind)) :
     QThm S (imp (.neg (GivenD V .ind .ind)) (.neg (descCls (𝐃 ʻ pf2 R) fun γ => pf α ⊂ γ))) := byFacts% hS
+end Far
 /-- ✱37·24 `α ∈ D‘R_∈ . ⊃ . α ⊂ D‘R` -/
 theorem not_37_24_functions : notTheorem% q37_24 MatricesOnly := fun _ hS h => refute fitA (hS _) (no_imp (no_sub_dom (low_built _) V2 V1))
   (hand A_D (premiss_37_24 all2' V1 ⟨V1, fun _ => ⟨fun c _ => c ⟨0, trivial, trivial⟩, fun c _ => c trivial⟩⟩)) (h _ V2 V1)
-end Far
 end WithoutRed
 end PM

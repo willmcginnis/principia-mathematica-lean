@@ -7,7 +7,8 @@
 -- What a search returns is not trusted. A refutation is a theorem `¬ ∀ V, …` and a proof without the axiom one of
 -- `QThm S` for every S without the class `Reducibility`; the statement of each is made here from the library's own.
 -- Theorems written by hand (PM/WithoutRed/Selected.lean, Periodic.lean, Entries.lean, NoComprehension.lean, Domain.lean,
--- EveryReading.lean, Tagged.lean, Given.lean, ByHand.lean and Renaming.lean) are used in the same way, for the statement made here.
+-- EveryReading.lean, Tagged.lean, Given.lean, ByHand.lean, Renaming.lean, NotGiven.lean, NotGivenClasses.lean and NotGivenBoth.lean) are
+-- used in the same way, for the statement made here.
 -- Each is added to the environment with `addDecl`, and its axioms are collected: any axiom at all is an error.
 import Lean
 import PM
@@ -19,6 +20,8 @@ import PM.WithoutRed.Assigned
 import PM.WithoutRed.Tagged
 import PM.WithoutRed.ByHand
 import PM.WithoutRed.Renaming
+import PM.WithoutRed.NotGivenClasses
+import PM.WithoutRed.NotGivenBoth
 open Lean Meta Elab Command PM PM.WithoutRed
 open SpareRed (premiss statement)
 
@@ -344,7 +347,7 @@ def handSpared (n : Name) (cond : Expr → Expr → Expr) (m : SpareRed.Letters)
         let letters ← xs.filterM fun x => return !(← inferType x).isConstOf ``Ty
         let mut pf := mkAppN (mkConst n) (#[V, S] ++ types ++ #[hS])
         for x in letters do
-          let .forallE _ d _ _ ← whnf (← inferType pf) | throwError "a letter too many"
+          let .forallE _ d _ _ ← whnf (← inferType pf) | if ← isProof x then continue else throwError "a letter too many"
           if ← isDefEq d (← inferType x) then pf := mkApp pf x
         return (← mkForallFVars #[V, S, hS] st, ← mkLambdaFVars (#[V, S, hS] ++ xs) pf)
   let n := `RedMapThm ++ .mkSimple s!"spared_{c.getString!}_{tag}"
@@ -591,13 +594,16 @@ def refutedByHand (c : Name) (cond : Expr → Expr → Expr) (pf : Expr) (how ta
   let n := `RedMapThm ++ .mkSimple s!"{tag}_{c.getString!}"
   record n ty pf
   return some { v := "N", how := how, at_ := if (key c).head! == "38" then operation c else "by hand", thm := n }
-/-- the refutation written by hand in PM/WithoutRed/Domain.lean or PM/WithoutRed/EveryReading.lean, where predicative functions of individuals
-    are matrices, or those of functions -/
-def failsByHand (c : Name) : MetaM (Option Cell) := do
-  if let some n ← handName c "not_" "_individuals" then
-    return ← refutedByHand c (mkApp2 (mkConst ``MatrixIndividuals)) (mkConst n) "individuals" "individuals_hand"
+/-- the refutation written by hand in PM/WithoutRed/NotGiven.lean and the two files after it, where predicative functions of functions are
+    matrices, whatever those of individuals are -/
+def failsForFunctions (c : Name) : MetaM (Option Cell) := do
   let some n ← handName c "not_" "_functions" | return none
   refutedByHand c (mkApp2 (mkConst ``MatricesOnly)) (mkConst n) "functions" "functions_hand"
+/-- the refutation written by hand in PM/WithoutRed/Domain.lean or PM/WithoutRed/EveryReading.lean, where predicative functions of individuals
+    are matrices, whatever those of functions are; or the one above -/
+def failsByHand (c : Name) : MetaM (Option Cell) := do
+  let some n ← handName c "not_" "_individuals" | failsForFunctions c
+  refutedByHand c (mkApp2 (mkConst ``MatrixIndividuals)) (mkConst n) "individuals" "individuals_hand"
 /-- the refutation written by hand in PM/WithoutRed/EveryReading.lean, where predicative functions of individuals have no apparent
     variables but individuals: for either reading of F!(φ!ẑ, x), or for the first -/
 def failsOnEvery (c : Name) (second : Bool) (tag : String) : MetaM (Option Cell) := do
@@ -711,13 +717,18 @@ def SystemOf.check (s : SystemOf) (c : Name) (x : Option Cell) (tag : String) : 
   let some x := x | return
   let some (ty, pf) ← s.instance? x.thm | throwError "{c}: {x.thm} is not about {s.expr (mkConst ``Unit)}"
   record (`RedMapThm ++ .mkSimple s!"{tag}_{c.getString!}") ty pf
-/-- The second reading, for predicative letters: what the theorem for matrices says of its system, or a proof for individuals, by hand for ✱38·2.
-    The same comes out where F!(φ!ẑ, x) counts as a function of x. -/
+/-- The second reading, for predicative letters: what the theorem for matrices says of its system; or a refutation by hand that asks only for
+    functions of functions to be matrices; or a proof for individuals, by hand for ✱38·2. The same comes out where F!(φ!ẑ, x) counts as a
+    function of x. -/
 def secondPred (c : Name) (P1 : Option Cell) : MetaM (Option Cell) := withCurrHeartbeats do
-  if let some x := P1 then if let some (ty, pf) ← SystemOf.onIndividuals.instance? x.thm then
+  let ofBound (x : Option Cell) : MetaM (Option Cell) := do
+    let some x := x | return none
+    let some (ty, pf) ← SystemOf.onIndividuals.instance? x.thm | return none
     record (`RedMapThm ++ .mkSimple s!"second_{c.getString!}") ty pf
     SystemOf.check (.assigned false) c x "secondA"
-    return x
+    return some x
+  if let some x ← ofBound P1 then return some x
+  if let some x ← ofBound (← failsForFunctions c) then return some x
   let some n ← handName c "onIndividuals_" "" | do
     let some x ← forIndividuals c | return none
     SystemOf.onIndividuals.check c x "second"

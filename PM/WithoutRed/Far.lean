@@ -36,6 +36,8 @@ theorem Eqv.and {P Q R T : Prop} (h : Eqv P Q) (k : Eqv R T) : Eqv (P ∧ R) (Q 
   ⟨fun c a => (not_congr h).mpr (fun n => n a.1) fun p => (not_congr k).mpr (fun n => n a.2) fun r => c ⟨p, r⟩,
    fun c a => (not_congr h).mp (fun n => n a.1) fun p => (not_congr k).mp (fun n => n a.2) fun r => c ⟨p, r⟩⟩
 theorem Eqv.nn {P Q : Prop} (h : Eqv P Q) : ¬¬ P ↔ ¬¬ Q := not_congr h
+/-- `iff_congr`, which in Lean's library uses an axiom -/
+theorem iff_both {P Q R T : Prop} (h : P ↔ Q) (k : R ↔ T) : (P ↔ R) ↔ (Q ↔ T) := ⟨fun e => h.symm.trans (e.trans k), fun e => h.trans (e.trans k.symm)⟩
 theorem Eqv.of_nn {P Q : Prop} (h : ¬¬ P ↔ ¬¬ Q) : Eqv P Q :=
   ⟨fun c q => h.mpr (fun n => n q) c, fun c p => h.mp (fun n => n p) c⟩
 
@@ -105,6 +107,8 @@ def Full : Ty → Type
   | .ind => Nat
   | .fn1 a _ => Full a → Prop
   | .fn2 a b _ => Full a → Full b → Prop
+-- No injectivity lemmas are generated: none is used, and Lean's would use an axiom.
+set_option genInjectivity false in
 /-- which of them are taken, and when two of these are the same for a function of them -/
 structure Side (T : Type) where
   ok : T → Prop
