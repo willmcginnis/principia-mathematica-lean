@@ -93,9 +93,9 @@ but for the exceptions listed here. The first is the widest.
     it is a class of classes or of relations. In ✱32·2, ✱32·201, ✱32·25, ✱32·251, ✱37·12, ✱37·351, ✱37·352, ✱37·354, ✱37·355 and ✱37·5
     it is a relation that has classes on one side or both.
   - Others reach classes of classes and the like through a sign only, as R ∈ D⃖'α does in ✱33·6.
-  - Separate lemmas give the higher forms that the proofs of ✱37–✱43, ✱50–✱56, ✱60–✱62, ✱70 and ✱71 use, some with a condition on a letter, and some
-    only in part. Of ✱24·51, ∼∃!α . ≡ . α = Λ, the implication from right to left is proved for classes of every kind of thing,
-    and the equivalence given that some predicative function gives α. The other forms are not proved
+  - Separate lemmas give the higher forms that the proofs of ✱37–✱43, ✱50–✱56, ✱60–✱62 and ✱70–✱73 use, some with a condition on a
+    letter, and some only in part. Of ✱24·51, ∼∃!α . ≡ . α = Λ, the implication from right to left is proved for classes of every
+    kind of thing, and the equivalence given that some predicative function gives α. The other forms are not proved
     ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md)).
   - ✱35·7 is proved for descriptions of terms. The relations PM names for its use, D, ᗡ and C (p. 280), give descriptions of
     classes, and that form is not proved.
@@ -218,29 +218,45 @@ nine definitions are built in, and all 119 of their numbered propositions are pr
 
 No statement is corrected, but for the dots after ⊢ in ✱61·55 and ✱61·56.
 
-Of Section C of Part II, "One-many, many-one, and one-one relations", ✱70 and ✱71 are formalized, for relations between things of any
-kinds. Their one definition, α → β, is built in, and all 182 of their numbered propositions are proved.
+Of Section C of Part II, "One-many, many-one, and one-one relations", ✱70 to ✱73 are formalized, for relations between things of any
+kinds. Their three definitions are built in, and all 370 of their numbered propositions are proved.
 
 | Chapters | Definitions | Propositions | With a premise that PM does not print | Given a variable that the formula does not show |
 |---|---|---|---|---|
 | ✱70, relations with referents and relata in given classes | 1 | 43 | 21, on R | none |
 | ✱71, one-many, many-one and one-one relations | none | 139 | 48, on one letter: 36 on a relation, 6 on a class, 6 on ψ | none |
-| ✱70, ✱71 | 1 | 182 | 69 | none |
+| ✱72, more on such relations | none | 114 | 23: 20 on one or two letters, two on φ and ψ, one on the sign ♀ | none |
+| ✱73, similarity of classes | 2 | 74 | 41, on one or two letters | none |
+| ✱70–✱73 | 3 | 370 | 133 | none |
 
-A relation R is one-many, R ∈ 1 → Cls, if and only if no two things have R to one thing: that is ✱71·17, for an R that a predicative
-function gives. For relations between terms, that is, individuals or functions, and for classes and functions of terms, all 69 premises
-are theorems, and none of the 182 propositions needs an added premise. PM omits the proofs of the propositions on many-one relations
-(p. 446); they are proved here. No statement is corrected, but for the dots after ⊢ in ✱70·3.
+A relation R is one-many, R ∈ 1 → Cls, if and only if no two things have R to one thing: that is ✱71·17, for an R that a
+predicative function gives. PM omits the proofs of the propositions of ✱71 on many-one relations (p. 446); they are proved here.
+
+In ✱73 a class α is similar to a class β, α sm β, if some one-one relation has α for its domain and β for its converse domain.
+Every class that a predicative function gives is similar to itself (✱73·3); if α is similar to β, β is similar to α (✱73·31),
+and if β is similar to γ too, α is similar to γ (✱73·32). ✱73·88 (`q73_88` in [PM/Star73.lean](../PM/Star73.lean)) is the
+Schröder-Bernstein theorem, "if α is similar to a part of β, and β is similar to a part of α, then α is similar to β" (p. 478).
+It is proved by PM's argument, which PM takes from Zermelo (p. 487). ✱73·31, ✱73·32 and ✱73·88 have no premise that PM does not
+print. PM says that two similar classes "have the same cardinal number of terms" (p. 476); cardinal numbers are not reached
+here.
+
+Where the letters stand for terms, functions of a term, classes of terms and relations between terms, each of the 132 premises on
+letters is a theorem, and the proposition holds as printed. ✱72·14 is about any sign ♀, with the condition on ♀ of ✱38, of which PM
+prints a part. In nine propositions of ✱72 and ✱73 a letter stands for a class of classes or of relations at every type
+([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)).
+
+Two statements are corrected: ✱72·23, by us, which has z for the print's γ, and ✱73·511, by the authors, which has α for its β. In
+✱70·3 and ✱72·132 only the dots after ⊢ are misprinted.
 
 ## Not yet done
 
 - ✱14·3 as printed: it needs a type of propositions, so it is proved as a schema,
   one theorem per instance;
-- the rest of ✱20–✱37 for classes of classes, relations between relations and so on; what ✱37–✱43, ✱50–✱56, ✱60–✱62, ✱70 and ✱71 use of it is
-  proved ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md));
+- the rest of ✱20–✱37 for classes of classes, relations between relations and so on; what ✱37–✱43, ✱50–✱56, ✱60–✱62 and ✱70–✱73 use
+  of it is proved ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md));
 - ✱35·7 for descriptions of classes, which D, ᗡ and C, PM's examples of its use, give; it is proved for descriptions of
   terms;
-- ✱63 to ✱65, and ✱72 onward; functions of three or more arguments; the 1925 second edition. For the formulas of ✱63 to ✱65
+- ✱63 to ✱65, and ✱74 onward; functions of three or more arguments; the 1925 second edition. For the formulas of ✱63 to ✱65
   [a page on significance](SIGNIFICANCE_63_65.md) says at which types they can be read. None of these propositions is counted.
 
 ## Units
@@ -254,11 +270,11 @@ Different files count different things. These are the units, and how they relate
   them among 3,454 numbered items.
   - **Stated**: a theorem is named for its PM number (`t<c>_<d>` for ✱2–✱5, `q<c>_<d>` from ✱9 on).
   - **Proved**: stated, in a file with no `sorry`, `axiom` or `native_decide`, and not merely a primitive
-    rule restated. Counted here are 312 propositions whose Lean statement has a premise that PM does not print, or prints
-    only in part: 49 of Part I ([the list](#what-is-formalized-of-part-i)), which are four of ✱22 and ✱23, 23 of ✱30–✱38, three
-    of ✱40 and 19 of ✱41–✱43, and 263 of Part II. [FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) says for which
-    functions and signs the premises are proved. Counted too are the 26 proved given a variable that PM's formula does not
-    show: 19 of Part I and seven of Part II.
+    rule restated. Counted here are 376 propositions whose Lean statement has a premise that PM does not print, or prints only in
+    part: 49 of Part I ([the list](#what-is-formalized-of-part-i)), which are four of ✱22 and ✱23, 23 of ✱30–✱38, three of ✱40 and
+    19 of ✱41–✱43, and 327 of Part II. [FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) says for which functions and
+    signs the premises are proved. Counted too are the 26 proved given a variable that PM's formula does not show: 19 of Part I and
+    seven of Part II.
   - **Proof compared with PM**: proved, with a ledger row that records what PM gives for the proof (a *Dem.*, a hint or
     a reference to an earlier proof) and what the Lean proof uses (`pm-lines` or `pm-lines+extra`; in
     `replay_ledger.json`, `FAITHFUL` or `REPAIRED`). For 37 propositions of ✱33, ✱35 and ✱43 PM prints no proof, hint or
@@ -268,8 +284,9 @@ Different files count different things. These are the units, and how they relate
     identifies the proof followed. Of ✱61·371, ✱61·372 and ✱61·373 PM says only that they "imperfectly correspond to ✱60·371"
     (p. 412), and the row says what the proof uses. For 60 propositions of ✱71 PM prints neither proof
     nor hint. All but ✱71·612 are on many-one or one-one relations. For these PM says that the results or proofs for one-many relations
-    are to be used with R and R̆ interchanged, or the results of the two sides combined (p. 446). ✱71·612 is ✱71·61 with Q̆ for Q. The
-    count includes all 106, and it includes proofs that take another way: ✱20·59 is not
+    are to be used with R and R̆ interchanged, or the results of the two sides combined (p. 446). ✱71·612 is ✱71·61 with Q̆ for Q. For
+    31 propositions of ✱72 PM prints nothing, and the row names the earlier proposition whose proof is followed or which is used. The
+    count includes all 137, and it includes proofs that take another way: ✱20·59 is not
     proved by its Dem., nor ✱35·94, ✱35·941 and ✱35·942 by their hints, and in some others a step is made another way. See
     [FIDELITY.md](FIDELITY.md#the-labels).
 - **Primitive-rule restatement.** A numbered assertion of PM that is a primitive rule of the embedding, so

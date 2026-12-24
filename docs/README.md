@@ -5,7 +5,7 @@
 | [PRINCIPLES.md](PRINCIPLES.md) | the project's standing design principles | rarely |
 | [ROADMAP.md](ROADMAP.md) | the plan: three groups of tasks (a fourth, checking underneath, is planned on another repository's board, linked from the page), each with its status, size, dependencies, the prior work found for it or a note that it has not yet been searched, and the reason for its place in the order; the statements about incompleteness and consistency, with their hypotheses; scope. Its tables and the charts in [roadmap/](roadmap/) are generated from [data/roadmap.json](../data/roadmap.json) | when the plan or a task's status changes |
 | [PM_CLAIMS.md](PM_CLAIMS.md) | PM's claims about its own system (mostly the Introduction and ✱1–✱21, with some later passages), each with its page and its status: checked in Lean, partly checked, assumed, in progress, not attempted, or shown not to hold as stated | when a claim is checked or added |
-| [PROGRESS.md](PROGRESS.md) | coverage by volume, range, part and chapter; what is formalized of Part I (✱1–✱43), with the exceptions, and of Part II (✱50–✱56, ✱60–✱62, ✱70 and ✱71); what the standing checks cover; milestones; the units counted (generated tables and charts) | at every routine update |
+| [PROGRESS.md](PROGRESS.md) | coverage by volume, range, part and chapter; what is formalized of Part I (✱1–✱43), with the exceptions, and of Part II (✱50–✱56, ✱60–✱62 and ✱70–✱73); what the standing checks cover; milestones; the units counted (generated tables and charts) | at every routine update |
 | [HISTORY.md](HISTORY.md) | the figures of PROGRESS.md at each dated release of the changelog, measured from git, and how each point is measured (generated) | at every record update (the commit the history runs through; the newest release's row while commits dated on its day are added) and a row at each new release |
 | [MAINTAINING.md](MAINTAINING.md) | what a routine update touches (not the README), what counts as a major milestone, the record's versions | rarely |
 | [FIDELITY.md](FIDELITY.md) | how closely the proofs follow PM: labels, glue, the three counts, findings in the text | when a ledgered chapter is added or a count changes |
@@ -33,6 +33,11 @@
 | [VERSIONING.md](VERSIONING.md) | how exported names, statements and proofs change: permanent names locked to their statements, `_vN` for a new statement, frozen reading meanings, deprecations kept forever, SemVer releases with a Merkle root, worked examples | when the versioning rule changes |
 | [EXPORT_LOG.md](EXPORT_LOG.md) | the dated public log of exports and export-tooling fixes | at each export |
 | [TYPES_DESIGN.md](TYPES_DESIGN.md) | design note for ✱12 onward: ramified types, decisions with their pages, acceptance tests, decisions log and open questions | when a design decision is taken |
+
+**The Schröder-Bernstein theorem** is PM's ✱73·88, "if α is similar to a part of β, and β is similar to a part of α, then α is
+similar to β" (p. 478), with a proof that PM says is due to Zermelo. What it says without signs is in [README.md](../README.md), the
+Lean proof is `q73_88` in [PM/Star73.lean](../PM/Star73.lean), and how it follows PM's is in
+[FIDELITY.md](FIDELITY.md#by-chapter).
 
 Elsewhere: [data/README.md](../data/README.md) (ledgers and parsed text), [scripts/README.md](../scripts/README.md)
 (regeneration), [tests/README.md](../tests/README.md) (regression tests), [CONTRIBUTING.md](../CONTRIBUTING.md), [CHANGELOG.md](../CHANGELOG.md).

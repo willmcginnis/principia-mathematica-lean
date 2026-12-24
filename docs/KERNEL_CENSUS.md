@@ -123,9 +123,9 @@ compiler's `_unsafe_rec` copies). Each module is in exactly one group. The lists
 `scripts/kernel_census/KernelCensus.lean`, and a module in none of them stops the run.
 
 - **(a) The PM derivations:** PM/Statements.lean, the replays (Replay, Replay2, Derived, QuantLift),
-  ✱9–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70 and ✱71 (Star10–Star25, Star30–Star38, Star40–Star43, Star50–Star56,
-  Star60–Star62, Star70, Star71, MixedRelations, Kinds, KindCalculus, KindRelations, KindProducts, KindUnits, KindCouples, KindPairs,
-  KindPairClasses, KindParts, KindReferents, KindSides, Chain) and ✱9 by its own method
+  ✱9–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62 and ✱70–✱73 (Star10–Star25, Star30–Star38, Star40–Star43, Star50–Star56,
+  Star60–Star62, Star70–Star73, MixedRelations, Kinds, KindCalculus, KindRelations, KindProducts, KindUnits, KindCouples, KindPairs,
+  KindPairClasses, KindParts, KindReferents, KindSides, KindImages, Chain) and ✱9 by its own method
   (Found9/Base, Star9, Star9_31Printed, Switch, Exch, Simul, Drinker, SimulDrinker).
 - **(f) The foundations:** the syntaxes and proof systems the derivations are built in (Basic, Quant,
   Rules/Reducibility, Rules/Comprehension, Found9/Syntax, Found9/System). These files also hold soundness
