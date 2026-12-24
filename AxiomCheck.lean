@@ -5661,6 +5661,7 @@ import PM
 #print axioms PM.Signif.mem_append
 #print axioms PM.Signif.table_cases
 #print axioms PM.Signif.table_kinds
+#print axioms PM.Signif.table_readable
 #print axioms PM.Signif.check_table_length
 #print axioms PM.Signif.type_eq
 #print axioms PM.Signif.allGiven
@@ -5702,6 +5703,7 @@ import PM
 #print axioms PM.Signif.check_table_grounds
 #print axioms PM.Signif.definition_kinds
 #print axioms PM.Signif.check_definitions_length
+#print axioms PM.Signif.check_table_letters
 #print axioms PM.Signif.occurrence_kinds
 #print axioms PM.Signif.check_occurrences_one
 #print axioms PM.Signif.check_two_determinations65_15

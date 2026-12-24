@@ -2252,6 +2252,7 @@ PM.Signif.check_table_kinds63	theorem	19dda6ed3c775e19	: PM.Signif.table63.all P
 PM.Signif.check_table_kinds64	theorem	403e7046402eedc0	: PM.Signif.table64.all PM.Signif.Row.checkKinds = true
 PM.Signif.check_table_kinds65	theorem	dbd0301863403643	: PM.Signif.table65.all PM.Signif.Row.checkKinds = true
 PM.Signif.check_table_length	theorem	9e8914b06a4e0552	: PM.Signif.table63.length = 64 ∧ PM.Signif.table64.length = 34 ∧ PM.Signif.table65.length = 11 ∧ PM.Signif.table.length = 109
+PM.Signif.check_table_letters	theorem	e6ac7e0eddfeb37d	: (PM.Signif.table.all fun r => (r.form.binds.all fun n => PM.Signif.inList n r.hidden.keys) && ((r.hidden.keys.all fun n => PM.Signif.inList n r.form.binds) && r.shown.keys.all fun n => !PM.Signif.inList n r.form.binds)) = true
 PM.Signif.check_table_truth63	theorem	c86eba6a9e7f7bb0	: PM.Signif.table63.all PM.Signif.Row.checkTruth = true
 PM.Signif.check_table_truth64	theorem	f7c24c115369feca	: PM.Signif.table64.all PM.Signif.Row.checkTruth = true
 PM.Signif.check_table_truth65	theorem	c76783ee6fd5fd05	: PM.Signif.table65.all PM.Signif.Row.checkTruth = true
@@ -2483,6 +2484,7 @@ PM.Signif.table64	definition	3354329513fe05bf	: List PM.Signif.Row
 PM.Signif.table65	definition	ee18d54f7899d8ba	: List PM.Signif.Row
 PM.Signif.table_cases	theorem	9f6ba6887cf1f741	{F : PM.Signif.Row → Prop} (h3 : ∀ (r : PM.Signif.Row), r ∈ PM.Signif.table63 → F r) (h4 : ∀ (r : PM.Signif.Row), r ∈ PM.Signif.table64 → F r) (h5 : ∀ (r : PM.Signif.Row), r ∈ PM.Signif.table65 → F r) (r : PM.Signif.Row) (h : r ∈ PM.Signif.table) : F r
 PM.Signif.table_kinds	theorem	6d7ec099d7f677aa	(r : PM.Signif.Row) : r ∈ PM.Signif.table → r.RightKinds
+PM.Signif.table_readable	theorem	58f11d7b0ad24ab1	(r : PM.Signif.Row) : r ∈ PM.Signif.table → ∃ Γ, PM.Signif.Compat Γ r.form
 PM.Signif.table_true	theorem	fe5ba73f8471969d	(r : PM.Signif.Row) : r ∈ PM.Signif.table → r.Truth
 PM.Signif.thingForms	definition	1d1741ddc8a2f4d8	: List PM.Signif.Form
 PM.Signif.total_cls	theorem	d08490ff23e063c9	{V : PM.Ty → Type} {S : PM.Sys V} [PM.Reducibility S] {k : PM.Arg} {α : PM.Arg.Sym V k.cls} (h : ∀ (φ : V k.ty), PM.QThm S (PM.QF.symMem (k.app φ) α)) : PM.Signif.Total S k.cls α

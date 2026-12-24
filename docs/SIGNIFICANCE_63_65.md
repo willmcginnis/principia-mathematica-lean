@@ -26,9 +26,10 @@ not be admitted unless every significant interpretation is true" (Vol. II, p. 12
    from (x) . φx to φy. This step is right if every sign of φẑ keeps its type, and it can fail if only ẑ does
    ([example](#what-63107-needs)).
 2. *The 109.* For 109 transcribed propositions Lean checks which kinds of the real letters are necessary and sufficient
-   for the formula to be read, and that they settle the kinds of its apparent letters. 106 are true wherever they can be
-   read. For ✱63·18, ✱63·181 and ✱63·382 the system proves each equivalent to ∃!V at the type in question. PM takes the
-   existence that ✱24·52 asserts to be implicit in the use of a real variable (p. 239).
+   for the formula to be read, and that they settle the kinds of its apparent letters. Each can be read at some kinds,
+   and 106 are true wherever they can be read. For ✱63·18, ✱63·181 and ✱63·382 the system proves each equivalent to ∃!V
+   at the type in question. PM takes the existence that ✱24·52 asserts to be implicit in the use of a real variable (p.
+   239).
 3. *✱65.* Its eleven propositions are about "typically ambiguous symbols" (p. 434). They are true wherever they can be
    read, also if each occurrence of such a symbol may have a type of its own. In ✱65·15 the R's of the two identities
    may then differ in type ([below](#65-one-symbol-with-several-determinations)).
@@ -41,8 +42,8 @@ not be admitted unless every significant interpretation is true" (Vol. II, p. 12
   [SIGNIFICANCE.md](SIGNIFICANCE.md#what-each-sign-asks-of-its-parts). We took them from PM. Nothing on this page can
   confirm them: if a rule there is not PM's, neither is what follows from it here.
 - *Our reading of "typical determination"*, for which ✱63 has examples and no definition ([below](#pms-condition)).
-- *The transcription.* Lean checks the formulas as they stand in the Lean file. That they are PM's, and which of their
-  letters are real, was compared with the text by a program and by eye ([below](#how-to-read-the-table)).
+- *The transcription.* Lean checks the formulas as they stand in the Lean file. That they are PM's it cannot check. They
+  were compared with the text by a program and by eye ([below](#how-to-read-the-table)).
 - *No orders.* Nothing is said about them, as in the rest of the pilot (the work on the page just named, which this one
   extends).
 
@@ -258,8 +259,9 @@ found no others. No program looked for them, since each depends on what is put f
 ## How to read the table
 
 - *It can be read just when* gives a kind for each real letter. In square brackets are the kinds of the apparent
-  letters, which follow from the others. Both are proved: under which assignments to all the letters the formula can be
-  read, and for which kinds of the real letters there are kinds for the rest (`table_kinds`, `Row.RightKinds`). In
+  letters, that is, of those bound in the formula (`check_table_letters`). They follow from the others. Both are proved:
+  under which assignments to all the letters the formula can be read, and for which kinds of the real letters there are
+  kinds for the rest (`table_kinds`, `Row.RightKinds`). Every formula can be read at some kinds (`table_readable`). In
   ✱63·64 the sign ι is typically ambiguous too, and is settled by β. PM's rule in Volume II is that when the types of
   the real variables and of the constant symbols are assigned, those of the apparent variables "will then be completely
   determinate" (p. xv).
@@ -275,8 +277,9 @@ found no others. No program looked for them, since each depends on what is put f
   in question ([above](#three-propositions-that-say-that-something-exists)). None is left unsettled (`table_true`).
 - *PM on this* has selected remarks of PM about the proposition. It is blank where we found none. General remarks are
   below, and are not repeated in the rows.
-- PM's braces are written as round brackets. A letter that PM prints twice has one kind, but for the ambiguous symbol in
-  ✱65. a = b = c is a = b . b = c, and p . ≡ . q . ≡ . r is the product of its two links.
+- PM's braces are written as round brackets. A letter that PM prints twice has one kind throughout a row; only for the R
+  of ✱65·15 the row gives two kinds first. a = b = c is a = b . b = c, and p . ≡ . q . ≡ . r is the product of its two
+  links.
 
 The formulas in the Lean file were compared sign by sign with the ebook's by a program
 (`scripts/significance_table.py`), and by eye with page images of the 1910 print, pp. 421 to 436. The program keeps the

@@ -4,6 +4,7 @@ import PM.Types.RangeOfSignificance
   Beside the table of ✱63 to ✱65 (PM/Types/Star63To65.lean; docs/SIGNIFICANCE_63_65.md; claim B17 of docs/PM_CLAIMS.md):
 
   - `definitions`: the 27 definitions of the three chapters, and of what kind the defined sign is (`definition_kinds`).
+  - `check_table_letters`: the letters that the table has as apparent are those that are bound in the formula.
   - `occurrences`: ✱65 with a letter of its own for every occurrence of its typically ambiguous symbol. "Throughout
     this number, R and α do not stand for proper variables, but for typically ambiguous symbols" (p. 434). In ten of the
     eleven propositions the kinds of the occurrences are the same, because the proposition could not be read otherwise.
@@ -75,6 +76,12 @@ theorem definition_kinds : ∀ d, d ∈ definitions → ∀ Γ : Kinds, Compat �
     (f := fun d => condIs (.eq (.letter 20) d.sign) ((20, d.value) :: d.letters) []) (by decide +kernel) d hd) Γ).trans
     ⟨fun ⟨τ, h, _⟩ => ⟨τ, h⟩, fun ⟨τ, h⟩ => ⟨τ, h, trivial⟩⟩
 theorem check_definitions_length : definitions.length = 27 := by decide +kernel
+
+/-- **Which letters are real.** In every row of the table the letters listed as apparent are those that stand in an "(x)"
+    of the formula, and no letter listed as real does. -/
+theorem check_table_letters : (table.all fun r => (r.form.binds.all fun n => inList n r.hidden.keys) &&
+    ((r.hidden.keys.all fun n => inList n r.form.binds) &&
+      r.shown.keys.all fun n => !inList n r.form.binds)) = true := by decide +kernel
 
 /-! ## ✱65 with a kind and a value for each occurrence
 

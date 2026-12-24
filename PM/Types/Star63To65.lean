@@ -16,7 +16,7 @@ import PM.Types.KindConditions
     kinds of all its letters come from the patterns in the row (`Row.RightKinds`, first part). For the real letters
     alone: there are kinds for the rest at which it can be read, just when theirs come from the patterns (second
     part), and the kinds of the rest are then determined (third part). And the same for each side of an implication
-    or equivalence.
+    or equivalence. `table_readable`: every one can be read under some assignment.
   - `table_true`: every row is right about the truth. Three grounds are kept apart. `shape`: the proposition passes the
     test of PM/Types/TrueByShape.lean. `law`: it does not, and is proved here from propositions of the library. `thing`:
     it is true wherever it can be read if there is something of every type, and false of classes of individuals if there
@@ -460,7 +460,9 @@ def table64 : List Row := [
     sides := some [[P ∶ .rel τ σ, Q ∶ .rel τ σ], [P ∶ τ, Q ∶ τ], [P ∶ τ, Q ∶ τ]] },
   { number := "64·63", page := 433, body := .iffs [DʻP ∈ₛ tʻα ∧ₛ ᗡʻP ∈ₛ tʻβ, tʻP =ₛ tʻ(α ↑ₛ β), P ∈ₛ tʻ(α ↑ₛ β)],
     shown := [α ∶ .cls τ, β ∶ .cls σ, P ∶ .rel τ σ] }]
-/-- ✱65: 11 propositions -/
+/-- ✱65: 11 propositions. PM's β, γ and R are here "typically ambiguous symbols" (p. 434). In this table one letter
+    stands for all the occurrences of the symbol. `occurrences` (PM/Types/Star63To65Notes.lean) has a letter for each: in
+    ✱65·15 the first two may then be of another kind than the last two. -/
 def table65 : List Row := [
   { number := "65·13", page := 435, body := .iffs [α =ₛ β₍x₎, α =ₛ tʻx ∩ₛ β, α ⊂ₛ tʻx ∧ₛ α =ₛ β],
     shown := [x ∶ τ, α ∶ .cls τ, β ∶ .cls τ], ground := .law },
@@ -513,6 +515,11 @@ theorem table_kinds : ∀ r, r ∈ table → r.RightKinds := table_cases
   (fun r h => Row.kinds_of (all_true check_table_kinds63 r h)) (fun r h =>
       Row.kinds_of (all_true check_table_kinds64 r h))
   fun r h => Row.kinds_of (all_true check_table_kinds65 r h)
+/-- Every one of them can be read under some assignment. -/
+theorem table_readable : ∀ r, r ∈ table → ∃ Γ, Compat Γ r.form := fun r h =>
+  have o := all_true (l := table) (f := fun r => r.shown.once) (by decide +kernel) r h
+  (((table_kinds r h).real ⟨r.shown.kinds (fun _ => .ind .ind) fun _ => .ind .ind, fun _ => .ind .ind⟩).2
+    ⟨fun _ => .ind .ind, Cond.fits_kinds r.shown o⟩).elim fun Γ h => ⟨Γ, h.2⟩
 theorem check_table_length : table63.length = 64 ∧ table64.length = 34 ∧ table65.length = 11 ∧ table.length = 109 := by
   decide +kernel
 
