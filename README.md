@@ -54,6 +54,21 @@ Of Section B, "Sub-classes, sub-relations, and relative types", three chapters a
 All 119 of their numbered propositions are proved, 52 with a premise that PM does not print. No statement is corrected, but for the
 dots after ⊢ in ✱61·55 and ✱61·56.
 
+Of Section C, "One-many, many-one, and one-one relations", two chapters are formalized:
+
+- **✱70:** the class α → β of the relations R such that, for each y to which something has R, the class of the things that have R to
+  y is in α, and, for each x that has R to something, the class of the things to which x has R is in β;
+- **✱71:** one-many relations, for which α is 1 and β is the class of all classes, 1 → Cls; many-one relations, Cls → 1; and one-one
+  relations, 1 → 1. R is one-many if and only if xRz and yRz together imply x = y, for all x, y and z (✱71·17).
+
+Two results: α → β is the same class whether or not the null class is among the members of α, or of β (✱70·2, ✱70·21). And a one-many
+relation, limited to a class β of arguments, is one-one if and only if it never gives two members of β the same value (✱71·55). PM says
+that most of the relations used to establish correlations in arithmetic are got from a one-many relation by such a limitation (p. 449).
+
+All 182 of their numbered propositions are proved, 69 with a premise that PM does not print, ✱71·17 among them. Where the relations are
+between individuals or functions, and not between classes or relations, the 69 premises are theorems, so none of the 182 needs an
+added premise. No statement is corrected, but for the dots after ⊢ in ✱70·3.
+
 PM gives two methods for propositions with "for every" and "there exists", one in ✱9 and one in ✱10. The later chapters
 are built here on ✱10's, and ✱9 is also proved by its own method. As formalized here, the two methods prove the same
 theorems, each translated into the terms of the other, given a variable of every type: at least one for individuals, and
@@ -327,7 +342,7 @@ Other formalizations of PM, measured on the same scale:
 
 - **Project Gutenberg**, whose eBook #78050 (Vol I) gives the page references
   and is the source of the statements from ✱12 on. (Those of ✱1–✱11, ✱24,
-  ✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56 and ✱60–✱62 were also read against scans of the 1910 print, as were some single
+  ✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70 and ✱71 were also read against scans of the 1910 print, as were some single
   places elsewhere: [docs/FIDELITY.md](docs/FIDELITY.md).) Its volunteers, and the **Distributed Proofreaders**
   volunteers who transcribed the volumes, made a very hard text usable.
 - The [text audit](https://github.com/willmcginnis/principia-mathematica-text-audit)

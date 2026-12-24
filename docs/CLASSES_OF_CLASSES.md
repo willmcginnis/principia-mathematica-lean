@@ -311,6 +311,10 @@ What ✱62 adds (PM/KindReferents.lean and PM/Star62.lean): ∈ as a relation of
 things to classes of classes of them; ∈_∈, a relation of classes to classes of classes, which is s; ∈̆ ❘ ∈, a relation between
 classes; ∈ ↾ κ for a class κ of classes; and sg'(P ❘ ∈), a relation of classes to classes.
 
+What ✱70 and ✱71 add (PM/KindSides.lean, PM/Star70.lean and PM/Star71.lean): α → β, for a class α of classes of things of one kind and
+a class β of classes of things of another, a class of relations of the first things to the second. So 1 → Cls, Cls → 1 and 1 → 1 are
+there for relations between things of any two kinds, such as ι, D and Cl.
+
 Not built yet: the analogues of the rest of ✱20–✱25 for classes of classes, each by repeating the proof as p. 206 says, and
 those of the rest of ✱30–✱37.
 

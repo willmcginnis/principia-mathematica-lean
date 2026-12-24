@@ -700,7 +700,7 @@ theorem q40_44 [Reducibility S] (R : Sym V (.rel (.cls k) l)) (β : Sym V (.cls 
       (symAll fun y => imp (y ∈ₖ β) (symDesc (R ʻₖ y) fun γ => α ⊂ₖ γ)))) :=
   qimpIffTransL (q40_15 (R ʻʻₖ β) α) (qsym37_63 R β (qextSubR α))                   -- [✱40·15] ✱37·63
 
-/-- From y ∈ β . ⊃ . A and y ∈ β . ⊃ . B under H, and A . B . ⊃ . C: y ∈ β . ⊃ . C under H. -/
+/-- p . ⊃ . C under H, for any p, from p . ⊃ . A and p . ⊃ . B under H, and A . B . ⊃ . C (✱4·76). -/
 theorem qunderBoth {H p A B C : QF V} (h1 : QThm S (imp H (imp p A))) (h2 : QThm S (imp H (imp p B)))
     (h : QThm S (imp (QF.and A B) C)) : QThm S (imp H (imp p C)) :=
   qsyl (qcomp h1 h2) (qsyl (qiffMp (QL.t4_76 _ _ _)) (QThm.mp h (QL.t2_05 _ _ _)))

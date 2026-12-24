@@ -3,7 +3,9 @@
 A review found that four ledger files had lost their final newline in a rewrite. The schemas below
 are the fields each ledger's rows have (required, and optional with their types); a row missing a
 field, with a field of the wrong type, or with a field no row of that ledger has, fails. A row whose PM
-text refers to an earlier proof without naming a number must be `analogue` or record why it is not.
+text refers to an earlier proof without naming a number must be `analogue` or record why it is not. No
+row's reason may say that a citation is not used, or that something takes its place, if the row has it in
+`cited_used`.
 """
 import json
 import os
@@ -57,6 +59,8 @@ SCHEMA = {
     "star60": ({**STAR, **GLUE}, {}),
     "star61": ({**STAR, **GLUE}, {}),
     "star62": ({**STAR, **GLUE}, {}),
+    "star70": ({**STAR, **GLUE}, {}),
+    "star71": ({**STAR, **GLUE}, {}),
     "star9f": ({**STAR, **GLUE}, {}),
 }
 VALUES = {"fidelity": {"pm-lines", "pm-lines+extra", "unchanged"},
@@ -68,6 +72,18 @@ GLUE_KINDS = {"chain", "order", "under-exists"}
 REFERENCE = re.compile(r"\b(proof as above|as above|similar proof|proof similar|proof as before|as before|"
                        r"proof is analogous|analogous proof|similarly)\b", re.I)
 NO_NUMBER_REASON = "PM's reference names no number, ruling 63's analogue is an analogous earlier number"
+
+# "*37.62 and *71.16 are not used", "takes the place of *71.5 and *51.51"; not "*4.11 is not used as Transp"
+# (a comma and "and" go on with the list only before its last number: "takes the place of *1.2, and *1.3 is used" ends at *1.2)
+N = r"\*\d+\.\d+(?:[./]\d+)*"
+SAID_UNUSED = re.compile(rf"({N}(?:(?:, and |, | and ){N})*) (?:is|are) not (?:used|needed)(?! as (?!(?:it|they) stand))|"
+                         rf"\bplace of ({N}(?:(?:, and (?={N}(?:\.\s|\.?$|;|:))|, | and ){N})*)")
+
+
+def said_unused(reason):
+    """The numbers that a row's reason says are not used, or are replaced."""
+    return {f"*{a}.{b}" for m in SAID_UNUSED.finditer(reason)
+            for a, bs in re.findall(r"\*(\d+)\.([\d./]*\d)", m[1] or m[2]) for b in re.split(r"[./]", bs)}
 
 
 class LedgerFiles(unittest.TestCase):
@@ -127,6 +143,23 @@ class LedgerFiles(unittest.TestCase):
                         self.assertTrue(r["pm_text"] == "analogue" or NO_NUMBER_REASON in r["note"],
                                         f"{r['pm_text']} without the recorded reason")
         self.assertLessEqual({"*9.35", "*9.521", "*22.69"}, set(found))
+
+    def test_not_used_and_used(self):
+        """Seven rows of ✱70 and ✱71 said that a citation was not used, or was replaced, and had it in `cited_used`,
+        since a helper lemma uses it. Such a row says where it is used."""
+        self.assertEqual(said_unused("*37.62.64, *14.21 and *71.16 are not used: x. A takes the place of *71.5 and *51.51, "
+                                     "and *37.1 is used. *4.11 is not used as Transp. *9.1 is not used as it stands."),
+                         {"*37.62", "*37.64", "*14.21", "*71.16", "*71.5", "*51.51", "*9.1"})
+        self.assertEqual(said_unused("A takes the place of *37.62, *37.64, and *71.16. B takes the place of *1.2, and *1.3 and *1.4 "
+                                     "are used."), {"*37.62", "*37.64", "*71.16", "*1.2"})
+        found = 0
+        for f in self.files():
+            for r in json.loads(f.read_text(encoding="utf-8")):
+                said = said_unused(r.get("reason", ""))
+                found += len(said)
+                with self.subTest(file=f.name, id=r["id"]):
+                    self.assertEqual(sorted(said & set(r.get("cited_used", []))), [], "said to be unused, and in cited_used")
+        self.assertGreater(found, 700)  # the sentences were read
 
 
 if __name__ == "__main__":

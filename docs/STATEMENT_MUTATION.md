@@ -1,7 +1,8 @@
 # Statement mutation: are statements tied to their proofs and to PM?
 
-A *mutant* is a statement with one change. The check rejected all 23,465 mutants of 2,099 statements against their original
-proof terms, and none was undecided ([Results](#results)). From ✱9 on this check makes no comparison with PM's text
+A *mutant* is a statement with one change. The check rejected all 24,838 mutants of 2,281 statements against their original
+proof terms, and none was undecided ([Results](#results)). The full run had 23,465 of them, of 2,099 statements. The other 1,373
+are of ✱70 and ✱71, which came after it and were checked alone. From ✱9 on this check makes no comparison with PM's text
 ([below](#what-this-says-about-the-tie-to-pms-text)).
 
 There are two commands ([How to run](#how-to-run), [Where it runs](#where-it-runs)):
@@ -88,7 +89,7 @@ not show whether the helper needs the hypothesis, so the run fails if the helper
 
 - **✱1–✱5:** every `t…` and `pm2_7…` theorem with a statement `Thm (s… p q …)`, and ✱1·2–✱1·6 against
   `Thm`'s constructors. The definition `s…` is unfolded, and its formula is mutated.
-- **From ✱9 on** (✱9–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56 and ✱60–✱62 so far): the theorems concluding in `QThm` or `Thm9` whose
+- **From ✱9 on** (✱9–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70 and ✱71 so far): the theorems concluding in `QThm` or `Thm9` whose
   names begin `PM.q`, `PM.QL.t` or `PM.F9.f` and continue with a digit and then only digits and underscores. These include the 188
   generated lifts `QL.t…` and helpers such as `q10_11_27`, so they are not the numbered assertions that
   [PROGRESS.md](PROGRESS.md#units) counts.
@@ -627,6 +628,9 @@ on ✱55 alone, comparing directly, did not finish on seven (✱55·232, ✱55·
 
 ✱60, ✱61 and ✱62 were first run alone, on normal forms, before the full run at the head of this section, which has the same
 numbers of statements and mutants for them, and the same verdicts.
+
+✱70 and ✱71 came after that full run. The comparison with the proof term was run on them alone, on normal forms: 43 statements and 341
+mutants of ✱70, and 139 statements and 1,032 mutants of ✱71. All were rejected and none was undecided.
 
 Mutants by operator, with the number that are tautologies:
 
