@@ -287,7 +287,7 @@ def table63 : List Row := [
     hidden := [x ∶ τ], sides := some [[x ∶ τ, α ∶ .cls τ], [α ∶ .cls τ]], ground := .law },
   { number := "63·15", page := 422, body := .one (t₀ʻtʻx =ₛ tʻx), shown := [x ∶ τ] },
   { number := "63·151", page := 422, body := .one (t₀ʻt₀ʻα =ₛ t₀ʻα), shown := [α ∶ .cls τ] },
-  { number := "63·152", page := 423, body := .one (x ∈ₛ t₀ʻtʻx), shown := [x ∶ τ] },
+  { number := "63·152", page := 422, body := .one (x ∈ₛ t₀ʻtʻx), shown := [x ∶ τ] },
   { number := "63·16", page := 423, body := .iffs [x ∈ₛ tʻy, y ∈ₛ tʻx, ∃!ₛ tʻx ∩ₛ tʻy, tʻx =ₛ tʻy],
     shown := [x ∶ τ, y ∶ τ] },
   { number := "63·17", page := 423, body := .imp (y ∈ₛ tʻx ∧ₛ z ∈ₛ tʻy) (z ∈ₛ tʻx), shown := [x ∶ τ, y ∶ τ, z ∶ τ],
@@ -309,7 +309,7 @@ def table63 : List Row := [
   { number := "63·3", page := 424, body := .imp (∀ₛ α, α ∈ₛ κ) (∀ₛ x, x ∈ₛ sₛʻκ), shown := [κ ∶ .cls (.cls τ)],
     hidden := [α ∶ .cls τ, x ∶ τ], sides := some [[α ∶ τ, κ ∶ .cls τ], [x ∶ τ, κ ∶ .cls (.cls τ)]], ground := .law },
   { number := "63·31", page := 424, body := .one (sₛʻ(κ ∪ₛ −ₛκ) =ₛ sₛʻκ ∪ₛ −ₛsₛʻκ), shown := [κ ∶ .cls (.cls τ)] },
-  { number := "63·32", page := 425, body := .one (t₁ʻκ =ₛ sₛʻt₀ʻκ), shown := [κ ∶ .cls (.cls τ)] },
+  { number := "63·32", page := 424, body := .one (t₁ʻκ =ₛ sₛʻt₀ʻκ), shown := [κ ∶ .cls (.cls τ)] },
   { number := "63·321", page := 425, body := .one (t₁ʻκ =ₛ t₁ʻt₀ʻκ =ₛ t₀ʻt₁ʻκ), shown := [κ ∶ .cls (.cls τ)] },
   { number := "63·33", page := 425, body := .imp (t₀ʻκ =ₛ t₀ʻlam) (t₁ʻκ =ₛ t₁ʻlam),
     shown := [κ ∶ .cls (.cls τ), lam ∶ .cls (.cls τ)],
@@ -469,7 +469,7 @@ def table65 : List Row := [
   { number := "65·15", page := 435, body := .imp (x ∈ₛ t₀ʻα) (R⸨x⸩ᵣ =ₛ R₍α₎ᵣ ∧ₛ R⸨x⸤y⸩ =ₛ R₍α, y₎),
     shown := [x ∶ τ, y ∶ σ, α ∶ .cls τ, R ∶ .rel (.cls τ) σ],
     sides := some [[x ∶ τ, α ∶ .cls τ], [x ∶ τ, y ∶ σ, α ∶ .cls τ, R ∶ .rel (.cls τ) σ]], ground := .law },
-  { number := "65·16", page := 436, body := .imp (x ∈ₛ t₀ʻα ∧ₛ y ∈ₛ t₀ʻβ) (R⸨x, y⸩ =ₛ R⸨x⸤β⸩ =ₛ R₍α, β₎),
+  { number := "65·16", page := 435, body := .imp (x ∈ₛ t₀ʻα ∧ₛ y ∈ₛ t₀ʻβ) (R⸨x, y⸩ =ₛ R⸨x⸤β⸩ =ₛ R₍α, β₎),
     shown := [x ∶ τ, y ∶ σ, α ∶ .cls τ, β ∶ .cls σ, R ∶ .rel (.cls τ) (.cls σ)],
     sides := some [[x ∶ τ, y ∶ σ, α ∶ .cls τ, β ∶ .cls σ], [x ∶ τ, y ∶ σ, α ∶ .cls τ, β ∶ .cls σ,
       R ∶ .rel (.cls τ) (.cls σ)]], ground := .law },
@@ -641,10 +641,11 @@ theorem everywhere_limBoth2 (t v R : Sign) :
     cases a.eq_of a'; cases b.eq_of b'; cases d.eq_of d'; cases e.eq_of e'; cases f.eq_of f'; cases g.eq_of g'
     cases c.eq_of c'
     exact limBoth_eq _ _ _ _ fun φ θ => qiffSymm (limBoth_type _ _ _ φ θ)
-/-- ✱65·15 -/
-theorem everywhere65_15 (x y α R : Sign) : Everywhere (Form.imp (x ∈ₛ t₀ʻα)
-    (R⸨x⸩ᵣ =ₛ R₍α₎ᵣ ∧ₛ R⸨x⸤y⸩ =ₛ R₍α, y₎)) :=
-  .imp (.and (everywhere_limDom _ _ R) (everywhere_limBoth _ _ _ _ R))
+/-- ✱65·15, with a relation R for the first identity and a relation R' for the second. In the table R' is R. PM's R is a
+    typically ambiguous symbol, and may have two meanings here (`occurrences_true`, PM/Types/Star63To65Notes.lean). -/
+theorem everywhere65_15 (x y α R R' : Sign) : Everywhere (Form.imp (x ∈ₛ t₀ʻα)
+    (R⸨x⸩ᵣ =ₛ R₍α₎ᵣ ∧ₛ R'⸨x⸤y⸩ =ₛ R'₍α, y₎)) :=
+  .imp (.and (everywhere_limDom _ _ R) (everywhere_limBoth _ _ _ _ R'))
 /-- ✱65·16 -/
 theorem everywhere65_16 (x y α β R : Sign) : Everywhere (Form.imp (x ∈ₛ t₀ʻα ∧ₛ y ∈ₛ t₀ʻβ)
     (R⸨x, y⸩ =ₛ R⸨x⸤β⸩ =ₛ R₍α, β₎)) :=
@@ -672,7 +673,7 @@ theorem laws : ∀ p, p ∈ lawForms → Everywhere p := by
   cases h with | head => exact everywhere63_3 | tail _ h => ?_
   cases h with | head => exact everywhere65_13 _ _ _ | tail _ h => ?_
   cases h with | head => exact everywhere65_14 _ _ _ | tail _ h => ?_
-  cases h with | head => exact everywhere65_15 _ _ _ _ | tail _ h => ?_
+  cases h with | head => exact everywhere65_15 _ _ _ _ _ | tail _ h => ?_
   cases h with | head => exact everywhere65_16 _ _ _ _ _ | tail _ h => ?_
   cases h with | head => exact everywhere65_2 _ _ _ | tail _ h => ?_
   cases h with | head => exact everywhere_limBoth2 _ _ _ | tail _ h => ?_
@@ -730,8 +731,8 @@ theorem exists63_181 (r : PReads Γ (links [α ⊂ₛ t₀ʻβ, β ⊂ₛ t₀ʻ
 end Exists
 /-- the formulas of the rows marked `thing`: ✱63·18, ·181 and ·382 -/
 def thingForms : List Form := [∃!ₛ t₀ʻα, links [α ⊂ₛ t₀ʻβ, β ⊂ₛ t₀ʻα, ∃!ₛ t₀ʻα ∩ₛ t₀ʻβ, t₀ʻα =ₛ t₀ʻβ], ∃!ₛ t₁ʻκ]
-/-- Without individuals ✱63·18 can be read of a class of individuals and is not true, and so with ✱63·181 and ✱63·382.
-    PM has the proposition by ✱10·25, "(x) . φx . ⊃ . (∃x) . φx", and says where the assumption comes from: "The
+/-- Without individuals ✱63·18 can be read of a class of individuals and is not true, and so with ✱63·181, of two such
+    classes, and with ✱63·382, of a class of such classes. PM has ✱63·18 by ✱10·25, "(x) . φx . ⊃ . (∃x) . φx", and says where the assumption comes from: "The
     assumption that there is something is involved in the use of the real variable, which would otherwise be
     meaningless" (p. 239, on ✱24·52). -/
 theorem not_everywhere_thing : ∀ p, p ∈ thingForms → ¬ Everywhere p := by

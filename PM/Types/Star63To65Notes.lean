@@ -1,4 +1,5 @@
 import PM.Types.Star63To65
+import PM.Types.RangeOfSignificance
 /-!
   Beside the table of ✱63 to ✱65 (PM/Types/Star63To65.lean; docs/SIGNIFICANCE_63_65.md; claim B17 of docs/PM_CLAIMS.md):
 
@@ -7,7 +8,8 @@ import PM.Types.Star63To65
     this number, R and α do not stand for proper variables, but for typically ambiguous symbols" (p. 434). In ten of the
     eleven propositions the kinds of the occurrences are the same, because the proposition could not be read otherwise.
     In ✱65·15, a product of two identities, the R of the first and the R of the second may be of different kinds
-    (`occurrence_kinds`, `check_two_determinations65_15`).
+    (`occurrence_kinds`, `check_two_determinations65_15`). `occurrences_true`: if occurrences of one kind have one
+    value, all eleven are true wherever they can be read.
   - `Narrower`: three Dem.s in ✱63 and ✱64 cite a proposition for a part of it. The part can be read wherever what is
     proved can be read, and the whole cannot (`cites63_391`, `cites64_62`, `cites64_63`).
   - `check_note63_31`: PM's note on the use of ✱10·221 in the Dem. of ✱63·31 (p. 424).
@@ -43,7 +45,7 @@ def definitions : List Defn := [
   ⟨"63·03", 421, t₀ʻsₛʻκ, .cls τ, [κ ∶ .cls (.cls τ)]⟩,
   ⟨"63·04", 421, tʻtʻx, .cls (.cls τ), [x ∶ τ]⟩,
   ⟨"63·041", 421, tʻt²ʻx, .cls (.cls (.cls τ)), [x ∶ τ]⟩,
-  ⟨"63·05", 422, t₁ʻt₁ʻκ, .cls τ, [κ ∶ .cls (.cls (.cls τ))]⟩,
+  ⟨"63·05", 421, t₁ʻt₁ʻκ, .cls τ, [κ ∶ .cls (.cls (.cls τ))]⟩,
   ⟨"63·051", 422, t₁ʻt₂ʻκ, .cls τ, [κ ∶ .cls (.cls (.cls (.cls τ)))]⟩,
   ⟨"64·01", 430, tʻ(t₀ʻα ↑ₛ t₀ʻα), .cls (.rel τ τ), [α ∶ .cls τ]⟩,
   ⟨"64·011", 430, tʻ(tʻx ↑ₛ tʻx), .cls (.rel τ τ), [x ∶ τ]⟩,
@@ -74,7 +76,13 @@ theorem definition_kinds : ∀ d, d ∈ definitions → ∀ Γ : Kinds, Compat �
     ⟨fun ⟨τ, h, _⟩ => ⟨τ, h⟩, fun ⟨τ, h⟩ => ⟨τ, h, trivial⟩⟩
 theorem check_definitions_length : definitions.length = 27 := by decide +kernel
 
-/-! ## ✱65 with a kind for each occurrence -/
+/-! ## ✱65 with a kind and a value for each occurrence
+
+  "Throughout this number, R and α do not stand for proper variables, but for typically ambiguous symbols" (p. 434). One
+  letter need not mean one thing, then, wherever it occurs: "When a typically ambiguous symbol, such as 'sm' or 'Nc,'
+  occurs more than once in a given context, it must not be assumed, unless required by the conditions of significance,
+  that it is to receive the same typical determination in each case" (Vol. II, p. 12). So here each occurrence is a
+  letter with a kind and a value of its own. Of the values this is asked: occurrences of one kind have one value. -/
 
 set_option genInjectivity false in
 /-- A proposition of ✱65 in which the occurrences of the ambiguous symbol are the letters 20, 21, …, in the order of the
@@ -84,37 +92,42 @@ structure Apart where
   number : String
   /-- the formula -/
   form : Form
-  /-- the patterns of the occurrences -/
-  symbol : Cond
   /-- the patterns of the other letters -/
   letters : Cond
+  /-- the patterns of the occurrences -/
+  symbol : Cond
+  /-- the occurrences that have the pattern of an earlier one, each with the first that has it -/
+  joins : List (Nat × Nat)
+  /-- the letter that `table65` has for all of them -/
+  letter : Nat
 /-- The eleven. In ✱65·16 and ✱65·3, a = b = c, the middle term is one occurrence. -/
 def occurrences : List Apart :=
   let o (n : Nat) : Sign := .letter (20 + n)
-  [⟨"65·13", links [α =ₛ (o 0)₍x₎, α =ₛ tʻx ∩ₛ (o 1), α ⊂ₛ tʻx ∧ₛ α =ₛ (o 2)], [(20, .cls τ), (21, .cls τ), (22,
-      .cls τ)],
-      [x ∶ τ, α ∶ .cls τ]⟩,
-    ⟨"65·14", .imp (x ∈ₛ t₀ʻα) ((o 0)⸨x⸩ =ₛ (o 1)₍α₎), [(20, .cls (.cls τ)), (21, .cls (.cls τ))], [x ∶ τ, α ∶ .cls τ]⟩,
-    ⟨"65·15", .imp (x ∈ₛ t₀ʻα) ((o 0)⸨x⸩ᵣ =ₛ (o 1)₍α₎ᵣ ∧ₛ (o 2)⸨x⸤y⸩ =ₛ (o 3)₍α, y₎),
-      [(20, .rel (.cls τ) σ), (21, .rel (.cls τ) σ), (22, .rel (.cls τ) υ), (23, .rel (.cls τ) υ)],
-      [x ∶ τ, y ∶ υ, α ∶ .cls τ]⟩,
+  [⟨"65·13", links [α =ₛ (o 0)₍x₎, α =ₛ tʻx ∩ₛ (o 1), α ⊂ₛ tʻx ∧ₛ α =ₛ (o 2)], [x ∶ τ, α ∶ .cls τ],
+      [(20, .cls τ), (21, .cls τ), (22, .cls τ)], [(21, 20), (22, 20)], no β⟩,
+    ⟨"65·14", .imp (x ∈ₛ t₀ʻα) ((o 0)⸨x⸩ =ₛ (o 1)₍α₎), [x ∶ τ, α ∶ .cls τ],
+      [(20, .cls (.cls τ)), (21, .cls (.cls τ))], [(21, 20)], no γ⟩,
+    ⟨"65·15", .imp (x ∈ₛ t₀ʻα) ((o 0)⸨x⸩ᵣ =ₛ (o 1)₍α₎ᵣ ∧ₛ (o 2)⸨x⸤y⸩ =ₛ (o 3)₍α, y₎), [x ∶ τ, y ∶ σ, α ∶ .cls τ],
+      [(20, .rel (.cls τ) υ), (21, .rel (.cls τ) υ), (22, .rel (.cls τ) σ), (23, .rel (.cls τ) σ)],
+      [(21, 20), (23, 22)], no R⟩,
     ⟨"65·16", .imp (x ∈ₛ t₀ʻα ∧ₛ y ∈ₛ t₀ʻβ) ((o 0)⸨x, y⸩ =ₛ (o 1)⸨x⸤β⸩ =ₛ (o 2)₍α, β₎),
+      [x ∶ τ, y ∶ σ, α ∶ .cls τ, β ∶ .cls σ],
       [(20, .rel (.cls τ) (.cls σ)), (21, .rel (.cls τ) (.cls σ)), (22, .rel (.cls τ) (.cls σ))],
-      [x ∶ τ, y ∶ σ, α ∶ .cls τ, β ∶ .cls σ]⟩,
-    ⟨"65·2", sgʻ((o 0)₍x, y₎) =ₛ (refₛ (o 1))⸨x⸤y⸩, [(20, .rel τ σ), (21, .rel τ σ)], [x ∶ τ, y ∶ σ]⟩,
-    ⟨"65·21", (o 0)₍x, y₎ =ₛ ((o 1)₍x, y₎)₍x, y₎, [(20, .rel τ σ), (21, .rel τ σ)], [x ∶ τ, y ∶ σ]⟩,
-    ⟨"65·22", (o 0)⸨x, y⸩ =ₛ ((o 1)⸨x, y⸩)⸨x, y⸩, [(20, .rel (.cls τ) (.cls σ)), (21, .rel (.cls τ) (.cls σ))],
-      [x ∶ τ, y ∶ σ]⟩,
-    ⟨"65·23", (o 0)⸨x⸤y⸩ =ₛ ((o 1)⸨x⸤y⸩)⸨x⸤y⸩, [(20, .rel (.cls τ) σ), (21, .rel (.cls τ) σ)], [x ∶ τ, y ∶ σ]⟩,
-    ⟨"65·24", (o 0)₍x₎ᵣ =ₛ ((o 1)₍x₎ᵣ)₍x₎ᵣ, [(20, .rel τ σ), (21, .rel τ σ)], [x ∶ τ]⟩,
-    ⟨"65·25", (o 0)⸨x⸩ᵣ =ₛ ((o 1)⸨x⸩ᵣ)⸨x⸩ᵣ, [(20, .rel (.cls τ) σ), (21, .rel (.cls τ) σ)], [x ∶ τ]⟩,
-    ⟨"65·3", (o 0)₍β₎ᵣ ʻʻₛ μ =ₛ ((o 1) ʻʻₛ μ)₍β₎ =ₛ (o 2) ʻʻₛ μ ∩ₛ tʻβ, [(20, .rel τ σ), (21, .rel τ σ), (22,
-        .rel τ σ)],
-      [β ∶ τ, μ ∶ .cls σ]⟩]
+      [(21, 20), (22, 20)], no R⟩,
+    ⟨"65·2", sgʻ((o 0)₍x, y₎) =ₛ (refₛ (o 1))⸨x⸤y⸩, [x ∶ τ, y ∶ σ], [(20, .rel τ σ), (21, .rel τ σ)], [(21, 20)], no R⟩,
+    ⟨"65·21", (o 0)₍x, y₎ =ₛ ((o 1)₍x, y₎)₍x, y₎, [x ∶ τ, y ∶ σ], [(20, .rel τ σ), (21, .rel τ σ)], [(21, 20)], no R⟩,
+    ⟨"65·22", (o 0)⸨x, y⸩ =ₛ ((o 1)⸨x, y⸩)⸨x, y⸩, [x ∶ τ, y ∶ σ],
+      [(20, .rel (.cls τ) (.cls σ)), (21, .rel (.cls τ) (.cls σ))], [(21, 20)], no R⟩,
+    ⟨"65·23", (o 0)⸨x⸤y⸩ =ₛ ((o 1)⸨x⸤y⸩)⸨x⸤y⸩, [x ∶ τ, y ∶ σ], [(20, .rel (.cls τ) σ), (21, .rel (.cls τ) σ)],
+      [(21, 20)], no R⟩,
+    ⟨"65·24", (o 0)₍x₎ᵣ =ₛ ((o 1)₍x₎ᵣ)₍x₎ᵣ, [x ∶ τ], [(20, .rel τ σ), (21, .rel τ σ)], [(21, 20)], no R⟩,
+    ⟨"65·25", (o 0)⸨x⸩ᵣ =ₛ ((o 1)⸨x⸩ᵣ)⸨x⸩ᵣ, [x ∶ τ], [(20, .rel (.cls τ) σ), (21, .rel (.cls τ) σ)], [(21, 20)], no R⟩,
+    ⟨"65·3", (o 0)₍β₎ᵣ ʻʻₛ μ =ₛ ((o 1) ʻʻₛ μ)₍β₎ =ₛ (o 2) ʻʻₛ μ ∩ₛ tʻβ, [β ∶ τ, μ ∶ .cls σ],
+      [(20, .rel τ σ), (21, .rel τ σ), (22, .rel τ σ)], [(21, 20), (22, 20)], no R⟩]
 /-- The kinds of the occurrences and of the other letters. -/
 theorem occurrence_kinds : ∀ a, a ∈ occurrences → ∀ Γ : Kinds, Compat Γ a.form ↔
-    ∃ τ, Fits Γ.letter τ (a.symbol ++ a.letters) := fun a ha Γ =>
-  (condIs_iff (ss := []) (all_true (l := occurrences) (f := fun a => condIs a.form (a.symbol ++ a.letters) [])
+    ∃ τ, Fits Γ.letter τ (a.letters ++ a.symbol) := fun a ha Γ =>
+  (condIs_iff (ss := []) (all_true (l := occurrences) (f := fun a => condIs a.form (a.letters ++ a.symbol) [])
     (by decide +kernel) a ha) Γ).trans ⟨fun ⟨τ, h, _⟩ => ⟨τ, h⟩, fun ⟨τ, h⟩ => ⟨τ, h, trivial⟩⟩
 /-- All the patterns are one. -/
 def onePattern : Cond → Bool
@@ -137,12 +150,102 @@ theorem check_two_determinations65_15 : ∃ Γ : Kinds, Compat Γ (.imp (x ∈�
     | 22 => .rel (.cls (.ind .ind)) (.ind .ind)
     | 23 => .rel (.cls (.ind .ind)) (.ind .ind)
     | _ => .ind .ind, fun _ => .ind .ind⟩
-  refine ⟨Γ, (condIs_iff (ls := [(20, .rel (.cls τ) σ), (21, .rel (.cls τ) σ), (22, .rel (.cls τ) υ), (23,
-      .rel (.cls τ) υ),
-    x ∶ τ, y ∶ υ, α ∶ .cls τ]) (ss := []) (by decide +kernel) Γ).2 ⟨fun n => match n with
-      | 1 => .cls (.ind .ind)
+  refine ⟨Γ, (condIs_iff (ls := [x ∶ τ, y ∶ σ, α ∶ .cls τ, (20, .rel (.cls τ) υ), (21, .rel (.cls τ) υ),
+    (22, .rel (.cls τ) σ), (23, .rel (.cls τ) σ)]) (ss := []) (by decide +kernel) Γ).2 ⟨fun n => match n with
+      | 2 => .cls (.ind .ind)
       | _ => .ind .ind, ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, trivial⟩, trivial⟩, fun h => ?_⟩
   exact nomatch (congrArg snd h : Arg.cls (.ind .ind) = .ind .ind)
+
+/-- p with the second letter of each pair in the place of the first, one pair after the other -/
+def Form.join : List (Nat × Nat) → Form → Form
+  | [], p => p
+  | (z, y) :: L, p => join L (p.at z (.letter y))
+/-- None of these letters is apparent, at any step. -/
+def joinable : List (Nat × Nat) → Form → Bool
+  | [], _ => true
+  | (z, y) :: L, p => (p.real z && p.real y) && joinable L (p.at z (.letter y))
+/-- **One letter for several.** For each pair of the list let the two letters be of one kind and have one value under ρ.
+    If p with the one letter for the other is a theorem for the values ρ, so is p. -/
+theorem true_of_join {V : Ty → Type} {S : Sys V} {Γ : Kinds} {ρ : Env V Γ} : (L : List (Nat × Nat)) → {p : Form} →
+    joinable L p = true → (∀ z y, (z, y) ∈ L → ∃ h : Γ.letter z = Γ.letter y, ρ z = h ▸ ρ y) →
+    (∀ r : PReads Γ (p.join L), QThm S (r.den ρ)) → (r : PReads Γ p) → QThm S (r.den ρ)
+  | [], _, _, _, t, r => t r
+  | (z, y) :: L, p, j, h, t, r => by
+    have j := and_true' j
+    have ⟨e, v⟩ := h z y (.head _)
+    have r' : PReads Γ (p.at z (.letter y)) := .toAt (.letter y rfl) e (fun _ _ => rfl) (fun _ => rfl) r
+    have a := true_of_join L j.2 (fun z y m => h z y (.tail _ m)) t r'
+    cases r.eq_of (PReads.unAt e r')
+    exact .mp a (qiffMp (PReads.den_at e (and_true' j.1).1 (and_true' j.1).2 r' (fun _ _ => rfl) v))
+/-- the pattern of the letter n in the list -/
+def Cond.pat (n : Nat) : Cond → Option (Pat Nat)
+  | [] => none
+  | (m, p) :: L => if m = n then some p else pat n L
+theorem Fits.pat {F τ : Nat → Arg} {n : Nat} {p : Pat Nat} : (L : Cond) → Fits F τ L → L.pat n = some p →
+    F n = p.val τ ∧ inList n L.keys = true
+  | (m, q) :: L, h, e => by
+    by_cases o : m = n
+    · subst o
+      have e : some q = some p := (ite_eq_left rfl : (if m = m then some q else Cond.pat m L) = some q).symm.trans e
+      cases e; exact ⟨h.1, or_true.2 (.inl (decide_eq_true rfl))⟩
+    · have e : Cond.pat n L = some p := (ite_eq_right o : (if m = n then some q else Cond.pat n L) = _).symm.trans e
+      have a := Fits.pat L h.2 e
+      exact ⟨a.1, or_true.2 (.inr a.2)⟩
+/-- The two letters of each pair have one pattern in the list. -/
+def samePattern (L : Cond) : List (Nat × Nat) → Bool
+  | [] => true
+  | (z, y) :: J => (match L.pat z with
+    | none => false
+    | some p => match L.pat y with
+      | none => false
+      | some q => decide (p = q)) && samePattern L J
+theorem samePattern_mem {L : Cond} : {J : List (Nat × Nat)} → samePattern L J = true → ∀ {z y}, (z, y) ∈ J →
+    ∃ p, L.pat z = some p ∧ L.pat y = some p
+  | (z, y) :: J, h, _, _, .head _ => by
+    have h := (and_true' h).1
+    cases e : L.pat z with
+    | none => rw [e] at h; cases h
+    | some p => cases e' : L.pat y with
+      | none => rw [e, e'] at h; cases h
+      | some q => rw [e, e'] at h; cases of_decide_eq_true h; exact ⟨p, rfl, rfl⟩
+  | _ :: _, h, _, _, .tail _ m => samePattern_mem (and_true' h).2 m
+/-- The letters of the list are occurrences of one symbol: those of one kind have one value. -/
+def OneSymbol {V : Ty → Type} {Γ : Kinds} (ρ : Env V Γ) (L : List Nat) : Prop :=
+  ∀ m n, inList m L = true → inList n L = true → ∀ h : Γ.letter m = Γ.letter n, ρ m = h ▸ ρ n
+/-- With one letter for the occurrences of one pattern the eleven are true wherever they can be read. -/
+theorem joined_true : ∀ a, a ∈ occurrences → Everywhere (a.form.join a.joins) := by
+  intro a h
+  cases h with | head => exact everywhere65_13 x α (.letter 20) | tail _ h => ?_
+  cases h with | head => exact everywhere65_14 x α (.letter 20) | tail _ h => ?_
+  cases h with | head => exact everywhere65_15 x y α (.letter 20) (.letter 22) | tail _ h => ?_
+  cases h with | head => exact everywhere65_16 x y α β (.letter 20) | tail _ h => ?_
+  cases h with | head => exact everywhere65_2 x y (.letter 20) | tail _ h => ?_
+  cases h with | head => exact everywhere_limBoth2 (ιʻx) (ιʻy) (.letter 20) | tail _ h => ?_
+  cases h with | head => exact everywhere_limBoth2 (ιʻtʻx) (ιʻtʻy) (.letter 20) | tail _ h => ?_
+  cases h with | head => exact everywhere_limBoth2 (ιʻtʻx) (ιʻy) (.letter 20) | tail _ h => ?_
+  cases h with | head => exact everywhere_limDom2 (ιʻx) (.letter 20) | tail _ h => ?_
+  cases h with | head => exact everywhere_limDom2 (ιʻtʻx) (.letter 20) | tail _ h => ?_
+  cases h with | head => exact everywhere65_3 β (.letter 20) μ | tail _ h => cases h
+/-- **✱65 as PM reads it.** Let each occurrence of the ambiguous symbol have a kind and a value of its own, and let those
+    of one kind have one value. Then each of the eleven is a theorem wherever it can be read, for all admissible values.
+    In ✱65·15 the first two occurrences and the last two may then have different kinds, and different values. -/
+theorem occurrences_true : ∀ a, a ∈ occurrences → ∀ {V : Ty → Type} {S : Sys V} [Reducibility S] {Γ : Kinds}
+    (r : PReads Γ a.form) {ρ : Env V Γ}, (∀ n, QThm S (QF.symGiven (ρ n))) → OneSymbol ρ a.symbol.keys →
+      QThm S (r.den ρ) := by
+  intro a ha V S _ Γ r ρ hρ one
+  have c := all_true (l := occurrences) (f := fun a => joinable a.joins a.form && samePattern a.symbol a.joins)
+    (by decide +kernel) a ha
+  have ⟨τ, h⟩ := (occurrence_kinds a ha Γ).1 ⟨r⟩
+  have f := ((Fits.append _ _).1 h).2
+  refine true_of_join a.joins (and_true' c).1 (fun z y m => ?_) (fun r => joined_true a ha S Γ r ρ hρ) r
+  have ⟨p, e, e'⟩ := samePattern_mem (and_true' c).2 m
+  have i := Fits.pat _ f e; have i' := Fits.pat _ f e'
+  have k : Γ.letter z = Γ.letter y := i.1.trans i'.1.symm
+  exact ⟨k, one z y i.2 i'.2 k⟩
+/-- With the letter of the table for all the occurrences they are the formulas of `table65`, in its order. -/
+theorem check_occurrences_rows : (occurrences.map fun a => a.number) = table65.map Row.number ∧
+    (occurrences.map fun a => a.form.join (a.symbol.keys.map fun n => (n, a.letter))) = table65.map Row.form :=
+  ⟨rfl, by decide +kernel⟩
 
 /-! ## What the Dem.s cite
 
