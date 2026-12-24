@@ -772,13 +772,19 @@ with Cls → 1 or 1 → 1 for 1 → Cls, or both, and the row names that one. In
 
 - **✱72·57** is not proved by its Dem. Line (4) there is Q ↾ λ ∈ 1 → Cls . ⊃ . (Q ↾ λ)''(λ ↿ Q̆)''μ = μ ∩ D'Q. By ✱72·5 the right
   member should be μ ∩ D'(Q ↾ λ), and with D'Q the line fails for Q = I, λ = Λ and μ = V (`check_star72_57_line_4`, given a thing of
-  the type). The proof here goes member by member, and the proposition stands as printed.
-- **✱72·65 and ✱72·66** say `(∃R) . R ∈ Cls → 1 . S = R | R̆`. The type of this R is open in PM. Here R relates the things that S
-  relates to classes of such things, as the R that ✱72·64 gives does.
+  the type). The proposition stands as printed, and the slip does its proof no harm. The proposition supposes λ = Q̆''μ, and then
+  μ ∩ D'(Q ↾ λ) and μ ∩ D'Q are one class, since anything in μ that has Q to something has Q to a member of λ. So PM's proof goes
+  through with D'(Q ↾ λ). The proof here goes another way, member by member.
+- **✱72·7** has a Dem. whose line (2) has lost the hypothesis R ∈ 1 → Cls: y, z ∈ D'R . R⃖'y = R⃖'z . ⊃ . y = z. As printed the line
+  fails for R = V̇ between classes, since R⃖'y and R⃖'z are then both V, for every y and z (`check_star72_7_line_2`, given a thing of
+  the type of their members). The proposition has the hypothesis and stands, and with the hypothesis put back the line and the proof
+  are right. The proof here goes by PM's lines with it.
+- **✱72·65 and ✱72·66** say `(∃R) . R ∈ Cls → 1 . S = R | R̆`. The type of this R is open in PM. Here R is a relation of things to
+  classes of such things, the things being those of the type that S is about, as the R that ✱72·64 gives is.
 - **✱73·01** has two descriptions, D⃖'α and ᗡ⃖'β. Each has here the smallest scope. With the largest the class has the same members
   (`check_star73_01_scope`).
-- **✱73·8 to ✱73·88**, the Schröder-Bernstein theorem, follow PM's Dem.s step by step, with small departures that the docstrings
-  name. "Hp ✱73·8", PM's own abbreviation, is a definition in Lean (`symHpChains`).
+- **✱73·8 to ✱73·88**, the Schröder-Bernstein theorem (`q73_88` in [PM/Star73.lean](../PM/Star73.lean)), follow PM's Dem.s step by
+  step, with small departures that the docstrings name. "Hp ✱73·8", PM's own abbreviation, is a definition in Lean (`symHpChains`).
 
 The rows that are `pm-lines` are ✱73·1, ✱73·53 and ✱73·531. Larger departures:
 - ✱72·184: by ✱71·172, with no condition on x. PM's hint, by ✱71·57, would assert E!x ↓ y.
@@ -1676,20 +1682,24 @@ one letter for the two they are the printed formulas. Sixty-four have a premise 
 
 <details><summary>Print and transcription differences in ✱72 and ✱73</summary>
 
-- **✱72 and ✱73** (pp. 462–489), each of the 114 and 76 numbered items and each Dem. read on the 1910 scan. The comparison found 14
-  slips in the print itself. The authors' "Additional Errata to Volume I" (Vol II, 1912, p. [viii]) correct three of them, ✱72·16,
-  ✱73·44 and ✱73·511. We found no entry for the others:
+- **✱72 and ✱73** (pp. 462–489), each of the 114 and 76 numbered items and each Dem. read on the 1910 scan. The comparison found 16
+  slips in the print itself. The authors correct four of them: the Errata page of Volume I the reference before ✱73·8, and the
+  "Additional Errata to Volume I" (Vol II, 1912, p. [viii]) those of ✱72·16, ✱73·44 and ✱73·511. We found no entry for the others:
   - ✱72·132 (p. 464) begins with "⊢ :", where "⊢ ." is wanted, since no other dots come after.
   - ✱72·16 (p. 465), Dem.: "κ ∈ α" for "x ∈ α" in the first line.
   - ✱72·23 (p. 466): x = R'S'γ for x = R'S'z in the statement, and in the Dem. (R | S)'γ and R'S'γ for (R | S)'z and R'S'z. With γ,
     the apparent variable z stands in z ∈ γ alone, and S relates things both to γ and to its members, which the theory of types
     forbids. ✱71·4 and ✱72·2, which PM cites, give z.
-  - ✱72·243 (p. 467), Dem., line (2): ψ(R'w) for φ(R'w), which the statement has.
+  - ✱72·243 (p. 467), Dem., line (2): ψ(R'w) for φ(R'w), which the statement has. As printed the line has φ in its consequent
+    alone, and does not hold for every φ: take I for R, and for ψ a function that nothing satisfies. With φ it holds.
   - ✱72·4 (p. 469), Dem.: "≡ R'y ∈ α ∩ β", with no dot after ≡.
   - ✱72·43 (p. 470), Dem.: the first line has no ⊢ before Hp.
   - ✱72·47 (p. 470), Dem.: the last line has ":" after ⊂ α, where ":." is wanted, since it begins with "⊢ :.".
   - ✱72·57 (p. 472), Dem., line (4): D'Q for D'(Q ↾ λ). As printed the line does not hold for every Q, λ and μ
-    (`check_star72_57_line_4`).
+    (`check_star72_57_line_4`), but it does where λ = Q̆''μ, as in the proposition ([above](#by-chapter)).
+  - ✱72·7 (p. 474), Dem., line (2): the hypothesis R ∈ 1 → Cls is not printed. ✱71·18, which the line cites, has it, and without it
+    the line does not hold for every R, y and z (`check_star72_7_line_2`). With it the line is right, and the proposition has it.
+  - ✱73·2 (p. 480), Dem.: "⊃ . D'R̆ sm ᗡ'R̆" has no dot at its end, though the next line goes on with ⊃.
   - ✱73·44 (p. 483), Dem.: "β = ι'y" for "β = ι'x" in the first line.
   - ✱73·48 (p. 484): the hint cites ✱73·46, Λ sm Λ, where ✱73·47, β sm Λ . ≡ . β = Λ, is what is needed.
   - ✱73·511 (p. 485): "β ⊂ ᗡ'R" for "α ⊂ ᗡ'R".
@@ -1698,11 +1708,20 @@ one letter for the two they are the printed formulas. Sixty-four have a premise 
   - ✱73·86 (p. 489), Dem., line (2): "⊢ :" for "⊢ .".
 
   In the scan of the second edition (1925, pp. 441–467) ✱72·16, ✱72·4, ✱73·44, ✱73·511, ✱73·71 and the reference to ✱94 are
-  corrected. The others are as they were, and no other numbered statement is changed.
+  corrected. The others are as they were. Of the numbered formulas ✱73·511 is corrected; ✱73·01 has brackets round 1 → 1, which is how
+  the definition is read here, and ✱73·241 has them round R̆''α; and in this scan ✱72·921 has lost the dot before ⊃. We found no
+  other difference in the numbered formulas.
+
+  **Lines that need a hypothesis they do not carry.** These slips came up one at a time, so each line of the 85 Dem.s was read
+  once more on the page images for this alone, by an AI model: does what the line prints before ⊃ suffice for what it prints after?
+  The lines about particular values of R, S, α, β and so on were then tried by a program, not kept here, at every such value with two things
+  of each type, and at random ones with three. Reading and program found the same three lines wrong as printed: ✱72·57 (4), ✱72·7 (2) and,
+  by its wrong letter, ✱72·243 (2). In none of the others was a hypothesis found missing. The search is no proof that none is: lines
+  about signs such as sg, ι and x ↓ y were read and not tried.
 
   In statements the transcription differs from the print in these places, and the statements here follow the print: ✱72·25, which
   has lost several signs; ∈ · ᗡ for ∈ | ᗡ in ✱72·27; ᗡ'S' for ᗡ'S in ✱72·61; Cls'D'R for Cl'D'R in ✱73·52; a bracket too many in
-  ✱73·8; and no ⊂ in ✱73·801. It has the authors' three corrections, and ✱94 for ✱95. Elsewhere it has ✱72✱32 for the number ✱72·32,
+  ✱73·8; and no ⊂ in ✱73·801. It has the authors' four corrections, and the ✱ of ✱73·71's hint. Elsewhere it has ✱72✱32 for the number ✱72·32,
   ✱72·62 for ✱73·62 in the note after ✱72·8, ✱73·030 for ✱73·03 in the Dem. of ✱73·701, "Such relation" for "Such a relation" (p.
   477), and a full stop for the raised point in ✱50·2 in the Dem. of ✱72·17. Awaiting a human check.
 

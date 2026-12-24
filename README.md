@@ -61,23 +61,30 @@ Of Section C, "One-many, many-one, and one-one relations", four chapters are for
 - **✱71:** one-many relations, for which α is 1 and β is the class of all classes, 1 → Cls; many-one relations, Cls → 1; and one-one
   relations, 1 → 1. R is one-many if and only if xRz and yRz together imply x = y, for all x, y and z (✱71·17);
 - **✱72:** further propositions on such relations, among them PM's "principle of abstraction" (✱72·66): a relation S is transitive
-  and symmetrical if and only if it is R | R̆ for some many-one R. In Lean this R relates the things that S relates to classes of
-  such things;
+  and symmetrical if and only if it is R | R̆ for some many-one R. In Lean this R is a relation of things to classes of such things,
+  the things being those of the type that S is about;
 - **✱73:** similarity. A class α is similar to a class β, α sm β, if some one-one relation has α for its domain and β for its
   converse domain. PM says that two similar classes "have the same cardinal number of terms" (p. 476); cardinal numbers are not
-  reached here. The last proposition, ✱73·88, is the Schröder-Bernstein theorem: if each of two classes is similar to a part of the
-  other, the two are similar.
+  reached here. The last proposition, ✱73·88, is the Schröder-Bernstein theorem.
+
+**The Schröder-Bernstein theorem** is PM's ✱73·88 (`q73_88` in [PM/Star73.lean](PM/Star73.lean)). In PM's words, "if α is similar to
+a part of β, and β is similar to a part of α, then α is similar to β" (p. 478). That is: if the members of α can be paired off, one to
+one, with the members of a part of β, and those of β with the members of a part of α, then those of α can be paired off with those of
+β. PM says that the proof "is due to Zermelo", and refers to *Math. Annalen*, vol. LXV, of 1908 (pp. 478 and 487). The proof here
+follows PM's, from ✱73·8 to ✱73·88. PM's formula is proved as it is printed, with no added premise. The proof uses PM's axiom of
+reducibility, and no axiom of choice.
 
 Two results of ✱70 and ✱71: α → β is the same class whether or not the null class is among the members of α, or of β (✱70·2,
-✱70·21). And a one-many relation, limited to a class β of arguments, is one-one if and only if it never gives two members of β
-the same value (✱71·55). PM says that most of the relations used to establish correlations in arithmetic are got from a one-many
+✱70·21). And a one-many relation, limited to a class β of arguments, is one-one if and only if it never gives two members of β the
+same value (✱71·55). PM says that most of the relations used to establish correlations in arithmetic are got from a one-many
 relation by such a limitation (p. 449).
 
 All 370 of their numbered propositions are proved, 133 with a premise that PM does not print, or prints only in part, ✱71·17 among
-them; the Schröder-Bernstein theorem has none. Where the letters stand for terms, functions of a term, classes of terms and
-relations between terms, each premise on a letter is a theorem, and the proposition holds as printed. Two statements are corrected:
-✱72·23, by us, which has z for the print's γ, and ✱73·511, by the authors, which has α for its β. In ✱70·3 and ✱72·132 only the dots
-after ⊢ are misprinted.
+them. Where the letters stand for terms, functions of a term, classes of terms and relations between terms, each premise on a
+letter is a theorem, and the proposition holds as printed. In nine propositions of ✱72 and ✱73 a letter is never a class of terms,
+but a class of classes or of relations at every type ([docs/FIDELITY.md](docs/FIDELITY.md#conditions-that-pm-does-not-print)). Two
+statements are corrected: ✱72·23, by us, which has z for the print's γ, and ✱73·511, by the authors, which has α for its β. In
+✱70·3 and ✱72·132 only the dots after ⊢ are misprinted.
 
 PM gives two methods for propositions with "for every" and "there exists", one in ✱9 and one in ✱10. The later chapters
 are built here on ✱10's, and ✱9 is also proved by its own method. As formalized here, the two methods prove the same

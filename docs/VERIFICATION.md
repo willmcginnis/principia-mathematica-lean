@@ -13,11 +13,11 @@ of `tests/run_all.sh`, also need git, network access on their first run and Rust
 
 | Command | Expected result |
 |---|---|
-| `lake build` | builds every file under `PM/`, `Checks/PinnedStatements.lean` (the pinned statements) and `Checks/Canon.lean`, with no errors (145 jobs); the other check files are run by the commands below |
-| `lake env lean AxiomCheck.lean` | 6959 declarations, every public `theorem` declaration written in a file under `PM/` (check theorems included) and the public `def` and `abbrev` declarations written in the source whose full names contain "model", ignoring case; 6952 report "does not depend on any axioms", the other 7 are the three propositional metatheorems and the four declarations of the classical collapse model (below) |
-| `lake env lean AllAxioms.lean` | every declaration under `PM` (12085, with the check theorems of Checks/PinnedStatements.lean) and the 175 private declarations of the PM modules; it lists the 40 that use one of Lean's axioms |
-| `lake env lean RedCheck.lean` | which declarations use ✱12·1 / ✱12·11 or comprehension, from the proofs, compared with the signatures: 0 disagreements among the 2052 PM propositions. It must flag its own test `RedCheckTest.red_with_explicit_evidence`, and fails if it does not |
-| `lake env lean StyleCheck.lean` | every PM proposition instantiated under every style and named system: 2052 of 2052 pass in `Sys.full` of all four styles |
+| `lake build` | builds every file under `PM/`, `Checks/PinnedStatements.lean` (the pinned statements) and `Checks/Canon.lean`, with no errors (148 jobs); the other check files are run by the commands below |
+| `lake env lean AxiomCheck.lean` | 7443 declarations, every public `theorem` declaration written in a file under `PM/` (check theorems included) and the public `def` and `abbrev` declarations written in the source whose full names contain "model", ignoring case; 7436 report "does not depend on any axioms", the other 7 are the three propositional metatheorems and the four declarations of the classical collapse model (below) |
+| `lake env lean AllAxioms.lean` | every declaration under `PM` (12579, with the check theorems of Checks/PinnedStatements.lean) and the 181 private declarations of the PM modules; it lists the 40 that use one of Lean's axioms |
+| `lake env lean RedCheck.lean` | which declarations use ✱12·1 / ✱12·11 or comprehension, from the proofs, compared with the signatures: 0 disagreements among the 2240 PM propositions. It must flag its own test `RedCheckTest.red_with_explicit_evidence`, and fails if it does not |
+| `lake env lean StyleCheck.lean` | every PM proposition instantiated under every style and named system: 2240 of 2240 pass in `Sys.full` of all four styles |
 | `lake env lean ClauseSearch.lean` | p. 56's second clause compared with the lowest-order rule on 2,784,780 cases: no disagreement (about 1 min) |
 | `python3 scripts/kernel_replay.py` | the declarations of every module of the libraries `PM` and `Checks`, except `unsafe` and `partial` ones, given to Lean's kernel again and accepted, and no file under `PM/` left out of the build ([below](#the-kernel-replay)); a step of `run_all.sh` |
 | `python3 scripts/statement_list.py --check` | no theorem or definition listed for the last recorded release changed, or gone from the list, without an entry in CHANGELOG.md, and `data/statements.tsv` up to date ([below](#the-list-of-statements)); a step of `run_all.sh` |
@@ -481,9 +481,9 @@ disagreements.
 | `Reducibility` (✱12·1, ✱12·11) | `q12_1`, `q12_11`, `q12_1_var`, `q12_11_var`; ✱13·101, ✱13·11, ✱13·12, ✱13·13, ✱13·14, ✱13·16, ✱13·171, ✱13·172, ✱13·181, ✱13·182, ✱13·183, ✱13·191–✱13·196, ✱13·21, ✱13·22, ✱13·3; ✱14·12, ✱14·122, ✱14·123, ✱14·124, ✱14·13, ✱14·131, ✱14·14, ✱14·142, ✱14·144, ✱14·145, ✱14·15, ✱14·16, ✱14·17, ✱14·171, ✱14·2, ✱14·202–✱14·205, ✱14·22, ✱14·23, ✱14·241, ✱14·242, ✱14·25, ✱14·26, ✱14·27, ✱14·3, ✱14·31, ✱14·32, ✱14·33, ✱14·331, ✱14·332; ✱20·112–✱20·59, ✱20·7–✱20·81; ✱21·112–✱21·58, ✱21·7–✱21·71; the other 66 of ✱22's 72, the other 66 of ✱23's 72, the other 68 of ✱24's 70 and the other 68 of ✱25's 70, the other 22 of ✱30's 31, all 25 of ✱31, all 38 of ✱32, all 69 of ✱33, all 53 of ✱34, all 97 of ✱35, all 23 of ✱36, the other 131 of ✱37's 132, all 13 of ✱38, all 63 of ✱40, all 43 of ✱41, all 9 of ✱42, all 37 of ✱43, all 51 of ✱50, all 51 of ✱51, all 35 of ✱52, all 53 of ✱53, all 32 of ✱54, all 79 of ✱55, all 47 of ✱56, all 47 of ✱60, all 44 of ✱61, all 28 of ✱62, all 43 of ✱70, all 139 of ✱71, all 114 of ✱72 and all 74 of ✱73, and the variant `q23_45_iff`; `trap_empty`, `trap_unit` |
 | `Comprehension` | `q12_1_of_var` (and the rule statements `comprehension1`, `comprehension2`); `trap_unit_compr` |
 
-RedCheck counts 1496 PM propositions that use ✱12·1 or ✱12·11 and 1 that uses comprehension, the helper
+RedCheck counts 1866 PM propositions that use ✱12·1 or ✱12·11 and 1 that uses comprehension, the helper
 `q12_1_of_var` (not a numbered PM proposition). Besides the rule itself (`comprehension1`, `comprehension2`, the class's field `Comprehension.compr`
-and the constructors `QThm.compr1` and `QThm.compr2`), 594 declarations that are not PM propositions also use
+and the constructors `QThm.compr1` and `QThm.compr2`), 740 declarations that are not PM propositions also use
 comprehension: metatheorems about the system and about ✱9's own method,
 the trap, the styles of predicativity, the two-valued structures at their own variables
 (`PM/Models/OwnVariables.lean`), the exotic terms of `PM/Exotic.lean`, ✱13·101 for functions built from

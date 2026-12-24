@@ -616,15 +616,16 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   - Most propositions on R''α and R̆''α (✱72·34 to ✱72·57) come in pairs, for R ∈ 1 → Cls and for R ∈ Cls → 1. The lines that a pair
     shares are in most cases a lemma about a relation A and the function U''γ of a class γ, if y ∈ U''γ is equivalent to A'y ∈ γ
     (`qproductImg` to `qimgReturnSub`). A and U are R and R̆ for the one, and R̆ and R for the other.
-  - ✱72·23 has z for the print's γ. ✱72·57 is proved in another way than PM's, whose line (4) does not always hold
-    (`check_star72_57_line_4`).
+  - ✱72·23 has z for the print's γ. Two lines of PM's proofs do not always hold as printed, line (4) for ✱72·57
+    (`check_star72_57_line_4`) and line (2) for ✱72·7 (`check_star72_7_line_2`). Both propositions stand, and neither slip harms its
+    proof. ✱72·57 is proved in another way than PM's, and ✱72·7 by PM's lines with the lost hypothesis put back.
   - 22 of the 114 have a condition on one or two letters, and each letter has a counter-model without it. ✱72·14 has the condition
     on ♀ of ✱38.
 - `PM/Star73.lean`: similarity. α s̄m̄ β (✱73·01), the class of the one-one relations with domain α and converse domain β, is the
   macro `α 𝐬𝐦̄ₖ β`, and sm (✱73·02), a relation between classes of things of any two kinds, is `𝐬𝐦ₖ`. All 74 numbered propositions
   are proved.
   - Most of ✱73·11 to ✱73·28 are had from two lemmas, `qcorrLim` on R ↾ β and `qcorrLimDom` on α ↿ R.
-  - ✱73·8 to ✱73·88 are the Schröder-Bernstein theorem, along PM's lines. The class κ of ✱73·8 is `symChains`, and "Hp ✱73·8" is
+  - ✱73·8 to ✱73·88 are the Schröder-Bernstein theorem (`q73_88`), along PM's lines. The class κ of ✱73·8 is `symChains`, and "Hp ✱73·8" is
     `symHpChains`.
   - ✱73·511 has the authors' correction.
   - 41 of the 74 have a condition on one or two letters, and each letter has a counter-model without it. The Schröder-Bernstein

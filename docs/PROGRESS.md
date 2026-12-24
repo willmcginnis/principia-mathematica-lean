@@ -227,15 +227,16 @@ kinds. Their three definitions are built in, and all 370 of their numbered propo
 | ✱73, similarity of classes | 2 | 74 | 41, on one or two letters | none |
 | ✱70–✱73 | 3 | 370 | 133 | none |
 
-A relation R is one-many, R ∈ 1 → Cls, if and only if no two things have R to one thing: that is ✱71·17, for an R that a predicative
-function gives. PM omits the proofs of the propositions on many-one relations
-(p. 446); they are proved here.
+A relation R is one-many, R ∈ 1 → Cls, if and only if no two things have R to one thing: that is ✱71·17, for an R that a
+predicative function gives. PM omits the proofs of the propositions of ✱71 on many-one relations (p. 446); they are proved here.
 
-In ✱73 a class α is similar to a class β, α sm β, if some one-one relation has α for its domain and β for its converse domain. Every
-class that a predicative function gives is similar to itself (✱73·3); if α is similar to β, β is similar to α (✱73·31), and if β is
-similar to γ too, α is similar to γ (✱73·32). ✱73·88 is the Schröder-Bernstein theorem, proved as PM proves it, by the argument that
-PM takes from Zermelo (p. 487). ✱73·31, ✱73·32 and ✱73·88 have no premise that PM does not print. PM says that two similar classes
-"have the same cardinal number of terms" (p. 476); cardinal numbers are not reached here.
+In ✱73 a class α is similar to a class β, α sm β, if some one-one relation has α for its domain and β for its converse domain.
+Every class that a predicative function gives is similar to itself (✱73·3); if α is similar to β, β is similar to α (✱73·31), and
+if β is similar to γ too, α is similar to γ (✱73·32). ✱73·88 (`q73_88` in [PM/Star73.lean](../PM/Star73.lean)) is the
+Schröder-Bernstein theorem, "if α is similar to a part of β, and β is similar to a part of α, then α is similar to β" (p. 478). It
+is proved as PM proves it, by the argument that PM takes from Zermelo (p. 487). ✱73·31, ✱73·32 and ✱73·88 have no premise that PM
+does not print. PM says that two similar classes "have the same cardinal number of terms" (p. 476); cardinal numbers are not
+reached here.
 
 Where the letters stand for terms, functions of a term, classes of terms and relations between terms, each of the 132 premises on
 letters is a theorem, and the proposition holds as printed. ✱72·14 is about any sign ♀, with the condition on ♀ of ✱38, of which PM

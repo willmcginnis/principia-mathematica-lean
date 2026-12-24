@@ -629,9 +629,10 @@ on ✱55 alone, comparing directly, did not finish on seven (✱55·232, ✱55·
 ✱60, ✱61 and ✱62 were first run alone, on normal forms, before the full run at the head of this section, which has the same
 numbers of statements and mutants for them, and the same verdicts.
 
-✱70 to ✱73 came after that full run. The comparison with the proof term was run on them alone, on normal forms: 43 statements and 341
-mutants of ✱70, 139 statements and 1,032 mutants of ✱71, 114 statements and 841 mutants of ✱72, and 74 statements and 605 mutants of ✱73. All were rejected and none was undecided.
-The term analysis of Part 1, on the whole library with them, finds no hypothesis unused.
+✱70 to ✱73 came after that full run. The comparison with the proof term was run on them alone, on normal forms: 43 statements
+and 341 mutants of ✱70, 139 statements and 1,032 mutants of ✱71, 114 statements and 841 mutants of ✱72, and 74 statements and
+605 mutants of ✱73. All were rejected and none was undecided. The term analysis of Part 1, on the whole library with them,
+finds no hypothesis unused.
 
 Mutants by operator, with the number that are tautologies:
 
