@@ -654,15 +654,15 @@ which the script does not list, bind types too: for example `HEq.rec`, `cast`, `
 script and with the same qualifications, on the code that makes `Style` take V as a parameter (ruling 74):
 no repository statement in the closure binds a type below its leading parameters, no inductive type in
 the closure has a constructor field that holds a type, and a repository value binds one only in the
-generated `.below` of the syntaxes and `PM.F9.PF.noConfusion`. In release 12.0.0 the same script, over
-4,021 derivation theorems and a closure of 7,600 constants, finds more. The repository statements that
+generated `.below` of the syntaxes and `PM.F9.PF.noConfusion`. In release 13.0.0 the same script, over
+4,387 derivation theorems and a closure of 8,183 constants, finds more. The repository statements that
 bind a type are those of two auxiliaries that Lean generates for `PM.F9.mem_map_inv`
 (PM/Found9/Expr.lean). The values that bind one are the generated `.below` of the syntaxes, of the finite
 expressions, of the kinds of argument (`PM.Arg.below`), of the types and formulas with classes
 (`PM.CTy.below`, `PM.CQF.below`), of the formulas of PM/WithoutRed/Presupposed.lean (`PM.WithoutRed.Frm.below`,
 `PM.WithoutRed.Place.below`), of the formulas and proofs of PM/Types/Finite.lean (`PM.QExpr.below`, `PM.QProof.below`) and
-of the signs and readings of PM/Types/Significance.lean (`PM.Signif.Sign.below`, `PM.Signif.Reads.below`,
-`PM.Signif.PReads.below`), `PM.Signif.Everywhere`, `PM.F9.PF.noConfusion`, `PM.F9.PExpr.Valid`, `PM.F9.mem_map_inv` and one of its
+of the signs, formulas and readings of PM/Types/Significance.lean (`PM.Signif.Sign.below`, `PM.Signif.Form.below`,
+`PM.Signif.Reads.below`, `PM.Signif.PReads.below`), `PM.Signif.Everywhere`, `PM.F9.PF.noConfusion`, `PM.F9.PExpr.Valid`, `PM.F9.mem_map_inv` and one of its
 auxiliaries, and 25 theorems of PM/WithoutRed/, `PM.WithoutRed.spared_20_3` among them. The levels are still at
 most 2.
 Besides, `PM.Arg.Sym` (PM/Star38.lean) gives a Lean type for each kind of argument by recursion on the kind, which the

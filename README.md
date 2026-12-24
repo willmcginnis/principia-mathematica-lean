@@ -52,7 +52,8 @@ Of Section B, "Sub-classes, sub-relations, and relative types", three chapters a
 - **✱62:** ∈ as a relation, which a thing has to the classes that it is a member of.
 
 All 119 of their numbered propositions are proved, 52 with a premise that PM does not print. No statement is corrected, but for the
-dots after ⊢ in ✱61·55 and ✱61·56.
+dots after ⊢ in ✱61·55 and ✱61·56. The other chapters of the section, ✱63 to ✱65 on relative types, are not formalized, and none of their
+propositions is counted. A [page on types](docs/SIGNIFICANCE_63_65.md) says at which types their formulas can be read.
 
 Of Section C, "One-many, many-one, and one-one relations", two chapters are formalized:
 
@@ -177,7 +178,7 @@ Three pages are about the axioms of reducibility themselves:
   ✱30–✱38 three readings of "predicative" are compared. On them, with individuals for PM's terms and a predicative
   function for each class or relation, 114, 155 and 3 of the 471 propositions have no result.
 
-Two pages are about types:
+Three pages are about types:
 
 - [docs/TYPICAL_AMBIGUITY.md](docs/TYPICAL_AMBIGUITY.md): PM proves a proposition once, say of individuals, and then uses
   it at higher types. Take a finite proof from the primitive propositions of ✱1, ✱10 and ✱12, put any one type for that of
@@ -187,6 +188,10 @@ Two pages are about types:
   further condition.
 - [docs/SIGNIFICANCE.md](docs/SIGNIFICANCE.md): PM prints most of its formulas without types. For a few of PM's signs this
   pilot finds exactly which choices of types make the parts of a printed formula fit together.
+- [docs/SIGNIFICANCE_63_65.md](docs/SIGNIFICANCE_63_65.md): the same for ✱63 to ✱65. For 109 of their 115 propositions, as we
+  transcribed them, Lean checks which types of the letters are necessary and sufficient for the formula to be read. 106 of
+  them are then theorems, under conditions on the values of the letters that the page states. The other six have a general φ
+  or f and are treated one by one.
 
 What comes next is in the [roadmap](#roadmap) below and in [docs/ROADMAP.md](docs/ROADMAP.md).
 
@@ -227,7 +232,7 @@ only at a major milestone ([docs/MAINTAINING.md](docs/MAINTAINING.md)).
 - Every PM theorem, and the ✱1–✱5 completeness theorem, reports
   "does not depend on any axioms" under `#print axioms`.
 - An exhaustive check finds 40 declarations that use Lean's standard axioms
-  (release 12.0.0).
+  (release 13.0.0).
   None is a PM derivation: they are 29 compiler-generated lemmas (14 of them
   for the syntax of ✱9's method), an instance for printing formulas with its
   function, three propositional metatheorems, the check theorem that pins one

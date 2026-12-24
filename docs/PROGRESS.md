@@ -238,7 +238,8 @@ are theorems, and none of the 182 propositions needs an added premise. PM omits 
   proved ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md));
 - ✱35·7 for descriptions of classes, which D, ᗡ and C, PM's examples of its use, give; it is proved for descriptions of
   terms;
-- ✱63 to ✱65, and ✱72 onward; functions of three or more arguments; the 1925 second edition.
+- ✱63 to ✱65, and ✱72 onward; functions of three or more arguments; the 1925 second edition. For the formulas of ✱63 to ✱65
+  [a page on significance](SIGNIFICANCE_63_65.md) says at which types they can be read. None of these propositions is counted.
 
 ## Units
 
