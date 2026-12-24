@@ -396,11 +396,11 @@ theorems on the first two readings (`not_37_712_functions_only`, `not_37_713_fun
 - **What becomes a theorem.** On the second reading 21 of the 251: ✱32·182, ✱33·18·181·182·51, ✱35·881·882,
   ✱37·24·27·271·355·7·701·708·709·712·713·72·721·79·791. On the first these 21 and 18 more, which are theorems on the second by either
   count: ✱34·35·351·361·73·84·841, ✱35·48·481, ✱37·12·262·263·321·322·323·43·431·44·441.
-- **Why.** If α = β is given as a function of α, for one class β, then with x̂(x ∈ β . ≡ . φx) for α so is (x) . φx, and with it every
-  quantifier over individuals. Each of D, ᗡ, C, F, R⃗, R⃖ and R_∈ brings such an identity with it, if it is given. So there are two cases.
-  Either none of them is given, and no description such as D‘R is true of anything; or everything is at hand that can be proved with
-  apparent variables for individuals (`ForClasses.under`). The 39 hold in both. One is ✱33·51, x ∈ C‘R . ≡ . xFR, which fails by the first
-  count because there F can be given without C.
+- **Why.** Let α = β be given as a function of α, for one class β, and let φ!(x̂, ŷ) be a matrix. Then (x) . φ!(x, y) is given as a function
+  of y, since it says that x̂{x ∈ β . ≡ . φ!(x, y)} is β; and so with every quantifier over individuals. Each of D, ᗡ, C, F, R⃗, R⃖ and R_∈
+  brings such an identity with it, if it is given. So there are two cases. Either none of them is given, and no description such as D‘R is
+  true of anything; or everything is at hand that can be proved with apparent variables for individuals (`ForClasses.under`). The 39 hold in
+  both. One is ✱33·51, x ∈ C‘R . ≡ . xFR, which fails by the first count because there F can be given without C.
 - **Classes defined with apparent variables.** On the second reading a function of an individual may have apparent variables for
   individuals. The 230 fail also if, in functions of one or of two individuals, a class for the argument is defined with them. Of functions
   of an individual and a class together this has not been asked. In functions of classes and relations that reading has only matrices.
@@ -561,9 +561,9 @@ By chapter, for predicative letters, on each of the three readings, and on the f
 - **For predicative letters, all of ✱30, most of ✱36 and much of ✱35 hold with matrices.** ✱30 is on descriptions; ✱35 and ✱36 are on
   relations with limited domains, and what x(α ↿ R)y says, x ∈ α . xRy (✱35·1), can be written without an apparent variable if α and R are
   given by predicative functions. The definitions of ✱31 to ✱34 and ✱37 bring in functions that cannot in general. Of ✱38 only ✱38·2 holds
-  with matrices, for individuals and for each ♀ that meets the condition of ✱38. By ✱38·03 it says that the class ♀y‘‘α is identical with
-  itself, and for that it is enough that the class be given. The others turn on x♀, ♀y or α♀,,, which are defined by an identity
-  (✱38·01·02).
+  with matrices, for individuals, for each ♀ that meets [the condition](#the-operation-in-38-and-the-condition-on-it) and for letters of the
+  kinds named there. By ✱38·03 it says that the class ♀y‘‘α is identical with itself, and for that it is enough that the class be given. The
+  others turn on x♀, ♀y or α♀,,, which are defined by an identity (✱38·01·02).
 - **By which bound they fail.** Those that fail with matrices alone for predicative letters, by the first count, do so in structures of
   three sorts, 232 of them by (f), 87 by (x) and 17 by (e). A proposition can fail by more than one. Of those marked (x), ✱37·31·311 fail
   by (f) as well, and of those marked (e), ✱37·351·354·71·711·712·713. The 232, the 17 and ✱37·31·311 fail on the second reading too: the

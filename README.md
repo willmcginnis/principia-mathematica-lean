@@ -182,8 +182,8 @@ Three pages are about the axioms of reducibility themselves:
   ✱30–✱38 three readings of "predicative" are compared: a matrix; for individuals any first-order function; and, as in the
   Introduction, a function whose apparent variables its arguments presuppose. In our systems for them, with individuals for
   PM's terms and a variable for a predicative function in place of each letter for a class or a relation, 336, 251 and 14 of
-  the 471 propositions are not theorems. If more is granted on the first two readings, statements about classes and
-  relations of individuals with no quantifier written in the definitions among it, the numbers there are 297 and 230.
+  the 471 propositions are not theorems. A second count for the first two readings grants more, above all statements about
+  classes and relations of individuals with no quantifier written in the definitions. Its numbers are 297 and 230.
 
 Three pages are about types:
 
