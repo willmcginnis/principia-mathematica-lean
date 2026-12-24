@@ -533,6 +533,12 @@ the ✱1–✱5 scripts, all 193 controls compile, and none of 1155 tautological
 theorems with a suffix or in a namespace of their own are not taken. The run took 2312 s with 2 jobs, 876 s of it in the
 meta-program, on a machine doing other work, with a maximum resident set of 1.2 GiB.
 
+Release 11.0.0 adds to that code the classes of p. 60 and the map of ✱30 to ✱38. Neither has a statement that Part 2
+takes. The quick run on the whole release finds none of 7034 hypotheses unused in 6232 theorems. For this release the
+search for a hypothesis in a proof was changed: a subterm that occurs at many places is searched once. In the proofs of
+that map subterms are repeated so often that the quick run took 727 s without the change, and 31 s with it, on a
+machine doing other work. The 7519 records of the two runs are the same but for their times.
+
 The run before it, on `46ccd5b`, was made before the tool pinned which mutants there are and asked for a verdict of each
 recompilation. It has the same mutants, with the same verdicts and tautology results. An earlier run, on the scripts of `9df6aab` and without ✱56, gave the same verdict on each of its 22,479 mutants. It took
 2560 s with 4 jobs, 921 s of it in the meta-program; release 10.0.0's, without ✱55, had taken 5037 s with 8 jobs, 2380 s

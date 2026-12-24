@@ -17,7 +17,7 @@ assertions of Volume I are proved. Two results are about the axiom of reducibili
 there are classes (p. 60) is checked, and a second map says which propositions of ✱30 to ✱38 are theorems without it, on
 three readings of "predicative". No released Lean statement changes, but we withdraw claims, so it is a major release: what
 the ledgers of ✱38 to ✱54 said of how general some helper lemmas are and which of them the proofs use, and that ✱12
-confirms the definition of "predicative" on p. 56.
+says the same of predicative functions as the Introduction.
 
 ### Ordinal couples and the class 2ᵣ: ✱55 and ✱56 (Vol I, pp. 383–403)
 
@@ -79,37 +79,40 @@ docs/PM_CLAIMS.md goes from "not attempted" to "checked"; 39 of the 79 rows are 
 - **Four proofs** can now be followed by a checker without eta for unit-like types: those of `lvl_iff_order`,
   `lvlArg_iff_orderArg`, `trap_unit` and `trap_unit_compr`.
 
-### Which propositions of ✱30 to ✱38 are theorems without the axiom
+### Which propositions of ✱30 to ✱38 need the axioms of reducibility
 
-A second map, [docs/REDUCIBILITY_MAP_RELATIONS.md](docs/REDUCIBILITY_MAP_RELATIONS.md), asks this of the 471 numbered propositions of these
-chapters whose proofs here use ✱12·1 or ✱12·11.
+A second map, [docs/REDUCIBILITY_MAP_RELATIONS.md](docs/REDUCIBILITY_MAP_RELATIONS.md), for the 471 numbered propositions of these chapters
+whose proofs here use ✱12·1 or ✱12·11.
 
-- **Three readings.** What a predicative function is can be read in PM in three ways, and the page gives the passages. For each
-  reading we take a formal system without the axioms, in which each formula on a stated list agrees with some φ!. This
-  principle is ours, not PM's. With the axioms added, the three systems give the same theorems.
-- **The result,** for the system taken for each reading, with individuals for PM's terms, and with classes and relations that are
-  given by predicative functions:
+- **Three readings, and a formal system for each.** What a predicative function is can be read in PM in three ways, given in the
+  table. For each there is a system with the logic of ✱1 to ✱11 and PM's definitions, without the axioms, in which every formula
+  on a stated list agrees with some φ!. That is our addition. With the axioms the three systems have the same theorems.
+- **Two restrictions of these systems.** The second and the third have no general rule by which F!(φ!ẑ, x), F and φ being assigned, is
+  a predicative function of x (p. 55). In none of the three is a statement F!{x̂(xRy)} about a class granted in general as a
+  predicative function of y. By ✱20·01 it has an apparent function whatever F is, so that it is another thing than the assignment
+  of p. 55.
+- **The result,** with individuals for PM's terms, and with classes and relations that are given by predicative functions:
 
-  | Reading, subject to the restrictions below | Not theorems | Theorems | No result recorded |
+  | Reading used to choose the formulas admitted to comprehension, subject to these restrictions | Not theorems | Theorems | No result recorded |
   |---|---|---|---|
   | 1. a matrix (p. 172) | 244 | 113 | 114 |
-  | 2. for individuals a first-order function, for other arguments a matrix (p. 174) | 202 | 114 | 155 |
+  | 2. for individuals, a first-order function, and for other arguments a matrix (p. 174) | 202 | 114 | 155 |
   | 3. a function whose apparent variables its arguments presuppose (Introduction, p. 57) | 14 | 454 | 3 |
 
-  "No result recorded" says that the map records neither a Lean proof nor a Lean refutation.
-- **Two restrictions of the systems matter.** In the second and the third, F!(φ!ẑ, x) with F and φ assigned is not granted in general as a
-  function of x. In none is F!{x̂(xRy)} granted in general as a function of y. If the third system granted the latter for every F
-  and R, four of the 14 would be theorems of it: ✱37·71·711·712·713.
-- **The 14** are ✱37·351·354·71·711·712·713 and ✱38·1·101·11·12·13·131·21·24. ✱33·13, x ∈ D‘R . ≡ . (∃y) . xRy, is not a theorem in the
-  first two systems. In the third it is one for relations between individuals, and not for relations of individuals to
-  predicative functions φ!ẑ. ✱38·2, ✱38·22, ✱38·23 and ✱38·3 fail in the third too where a class or a function stands for an individual.
-  Other propositions may.
-- **This is no objection to PM,** which has both axioms. The page traces PM's own proof of ✱37·351 through ✱20·3 to ✱12·1, and that of
-  ✱38·1 through ✱21·3 to ✱12·11.
-- **Claim withdrawn: that ✱12 confirms the definition of p. 56.** docs/PM_CLAIMS.md (B4) and docs/TYPES_DESIGN.md said that
-  ✱12 also gives the Introduction's account, by which a predicative function is one of the next order above its argument.
-  The sentences about individuals on pp. 171 and 174 can be read in another way, and for two arguments p. 174 says "to a
-  matrix". That the definitions of p. 56 and p. 172 disagree stands (B4).
+  "No result recorded" means that the map records neither a Lean proof nor a Lean refutation for these arguments in this system.
+- **The 14** are ✱37·351·354·71·711·712·713 and ✱38·1·101·11·12·13·131·21·24. If the third system granted F!{x̂(xRy)} as a predicative
+  function of y for every F and R, ✱37·71·711·712·713 would be theorems of it (`given_37_71`, `given_37_711`, `given_37_712`,
+  `given_37_713`). For the other ten this has not been asked.
+- **✱33·13,** x ∈ D‘R . ≡ . (∃y) . xRy, is not a theorem of the first two systems. In the third it is one for relations between
+  individuals, and not for relations of individuals to first-order predicates φ!ẑ. ✱38·2, ✱38·22, ✱38·23 and ✱38·3 fail there too
+  where a class or a function stands for an individual. Other propositions may.
+- **This is no objection to PM,** which has both axioms. The page traces ✱37·351 through ✱20·3 to ✱12·1, and explains the implicit
+  use of ✱21·3, and hence of ✱12·11, at ✱38·1.
+- **Claim withdrawn: that ✱12 says the same of predicative functions as the Introduction.** By p. 56 they are the functions of the
+  lowest order that their arguments allow. docs/PM_CLAIMS.md (B4) and docs/TYPES_DESIGN.md took the sentences on functions of
+  individuals on pp. 171 and 174 to confirm this. Each can also be read to say only that predicative functions are among the
+  first-order ones. Of functions of two variables p. 174 says "to a matrix", which is the definition of p. 172. The two pages now
+  say so. That PM's two definitions of "predicative" disagree (B4) stands.
 - **Lean.** Eleven new modules in PM/WithoutRed/, with three new structures (`Limit.struct`, `Exchange.struct`, `Tagged.struct`), and
   additions to six. None of the new theorems uses an axiom of Lean.
 - **Programs and data.** scripts/reducibility_map/relations_map.py finds the labels, and Lean's kernel checks each.
@@ -129,6 +132,8 @@ full run now finishes on every statement.
 - A kernel error in a direct comparison formerly counted as a rejection. It now leaves the comparison undecided.
 - The run fails if the statements and mutants of a module are not those listed for it, by their numbers and a digest. The
   side-by-side comparison of the two methods also fails if a statement has no mutant.
+- The search for unused hypotheses looks once at a part of a proof that occurs at many places. In the proofs of the second map
+  such parts occur very often, and the quick run would have taken 727 s instead of 31 s. Its results are the same both ways.
 - When the proof scripts of ✱1–✱5 are run on the mutants, only an error in the theorem counts as a rejection. A mutant that
   cannot be classified or written out, and a run that Lean gives up, fail the check.
 - **docs/STATEMENT_MUTATION.md is corrected.** It says which theorems the check takes, generated lifts and helpers among them;
