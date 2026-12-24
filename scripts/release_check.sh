@@ -11,7 +11,7 @@
 #   - the full statement mutation (scripts/mutation/mutate.py --full, docs/STATEMENT_MUTATION.md): all
 #     statements of ✱1–✱5 and, from ✱9 on, the theorems whose names are `q`, `QL.t` or `F9.f` and a number and
 #     nothing else, which include generated lifts and helpers; the proof scripts re-elaborated, hypotheses recompiled. With
-#     ✱62, 2583 s with 8 jobs (measured on the code of 86fe081, a
+#     ✱71, 3589 s with 4 jobs (measured on the code of cf35e1e, a
 #     machine doing other work; docs/STATEMENT_MUTATION.md, "Results"). A direct comparison stops after a
 #     fixed number of steps, a mutant left undecided fails the run, and the meta-program may use 8000 MB.
 #     MUTATION_JOBS=N in the environment sets the number of jobs (about 1.2 GB each); without it, one

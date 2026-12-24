@@ -133,10 +133,11 @@ theorem. On its first reading of "predicative" only matrices are granted.
   argument is that of the function. They now say so. Five rows of ✱51 name the right lemma for the reflexivity of identity. A new test
   compares each row's list of the citations used with phrases in its reason such as "is not used" and "takes the place of".
 - **The page of ✱11·71.** The two Metamath exports of ✱9 to ✱13·101 gave p. 167. It is p. 166.
-- **The check by changed statements** ([docs/STATEMENT_MUTATION.md](docs/STATEMENT_MUTATION.md)). ✱70 and ✱71 were checked by themselves: all
-  1,373 changed statements ("mutants") of their 182 statements were rejected, and none was left undecided. The last full run, on `86fe081`,
-  was made without them. The files on ✱63 to ✱65 have no statement that is changed for the mutants. The quick run finds none of the 8,555
-  hypotheses of the whole library unused.
+- **The check by changed statements** ([docs/STATEMENT_MUTATION.md](docs/STATEMENT_MUTATION.md)). The full run, on `cf35e1e`, rejected all
+  24,838 changed statements ("mutants") of the 2,281 statements that the check takes, 1,373 mutants of 182 statements of ✱70 and ✱71 among
+  them, and left none undecided. The files on ✱63 to ✱65 have no statement that is changed for the mutants. The run finds none of 8,554
+  hypotheses unused in 7,362 theorems. It compiled 1,135 copies, each with one hypothesis replaced by `True` or one class argument
+  removed, and none is accepted.
 - **A wrong figure.** The pages said that the full runs of releases 11.0.0 and 12.0.0, of 2609 s and 2583 s, used 2 jobs. They used 8.
   `mutate.py --full` now prints the number with the time.
 - **Not done.** ✱70 and ✱71 have no export names yet, and neither reducibility map covers ✱40 to ✱43, ✱50 to ✱56, ✱60 to ✱62, ✱70 or ✱71. The
