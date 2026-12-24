@@ -19,8 +19,11 @@ import PM.Types.KindConditions
     or equivalence.
   - `table_true`: every row is right about the truth. Three grounds are kept apart. `shape`: the proposition passes the
     test of PM/Types/TrueByShape.lean. `law`: it does not, and is proved here from propositions of the library. `thing`:
-    it is true wherever it can be read if there is something of every type, and not without that. These are the three
-    with ∃! before a type of which no member is named (✱63·18, ·181, ·382).
+    it is true wherever it can be read if there is something of every type, and false of classes of individuals if there
+    are no individuals. These are the three with ∃! before a type of which no member is named (✱63·18, ·181, ·382).
+  - `exists63_18`, `exists63_181`, `exists63_382`: what these three ask for, exactly. Each is equivalent to ∃!V for the
+    one type in question, which is ✱24·52. That is a theorem as soon as one thing of the type is given (`exists_univ`),
+    and without any condition if the type is one of classes or of relations (`exists_univ_cls`, `exists_univ_rel`).
 
   What this is not. The conditions are read off the rules in `Reads` and `PReads`, the types that this library gives to
   the signs (docs/SIGNIFICANCE.md has them as a table). That t'x, t₀'α and the others stand for the class V of their
@@ -200,7 +203,7 @@ inductive Ground where
   | shape
   /-- It does not, and it is proved here from propositions of the library (`laws`). -/
   | law
-  /-- It is so only if there is something of the type in question. -/
+  /-- It is so if there is something of every type, and is not true wherever it can be read. -/
   | thing
 set_option genInjectivity false in
 /-- One proposition. -/
@@ -679,11 +682,58 @@ theorem laws : ∀ p, p ∈ lawForms → Everywhere p := by
   cases h with | head => exact everywhere_limDom2 _ _ | tail _ h => ?_
   cases h with | head => exact everywhere65_3 _ _ _ | tail _ h => cases h
 
+/-! ✱63·18, ✱63·181 and ✱63·382, and what they ask for. -/
+section Exists
+variable {V : Ty → Type} {S : Sys V} [Reducibility S] {Γ : Kinds} {ρ : Env V Γ} {k l : Arg}
+/-- ∃!V for things of the kind k, ✱24·52: it is a theorem if one of them is given. "The assumption that there is
+    something, which is equivalent to this proposition, is implicit in the proposition ✱10·1" (p. 239). -/
+theorem exists_univ {X : Sym V k} (hX : QThm S (symGiven X)) : QThm S (∃!ₖ (symUniv : Sym V (.cls k))) :=
+  QThm.mp (qsym24_104 hX) (Kind.ex_at (qextMem _) hX)
+/-- It is one without a condition for classes, since there is always a class, -/
+theorem exists_univ_cls : QThm S (∃!ₖ (symUniv : Sym V (.cls (.cls k)))) := exists_univ (X := symUniv) qgivenUniv
+/-- and for relations. -/
+theorem exists_univ_rel : QThm S (∃!ₖ (symUniv : Sym V (.cls (.rel k l)))) := exists_univ (X := symRUniv) qgivenRUniv
+/-- A class of which everything of its kind is a member exists just when V does. -/
+theorem full_exists (hρ : ∀ n, QThm S (symGiven (ρ n))) {t : Sign} (a : Reads Γ t (.cls k)) (h : t.full = true) :
+    QThm S (iff (∃!ₖ a.den ρ) (∃!ₖ (symUniv : Sym V (.cls k)))) :=
+  QThm.mp (total_eq (a.given hρ) qgivenUniv (full_total hρ a h) fun _ hX => qsym24_104 hX) (qextNonempty _ _)
+omit [Reducibility S] in
+/-- p ≡ q . q ≡ r . r ≡ s is equivalent to r, and so to what r is equivalent to, if p, q and s are theorems. -/
+theorem chain_iff {p q r s e : QF V} (hp : QThm S p) (hq : QThm S q) (hs : QThm S s) (hr : QThm S (iff r e)) :
+    QThm S (iff (QF.and (iff p q) (QF.and (iff q r) (iff r s))) e) :=
+  qiffTrans (qand_true_left (qiffOf2 hp hq)) (qiffTrans (qiffI
+    (qimpMpH (qput hq) (qsyl (QL.t3_26 _ _) (QL.t3_26 _ _)))
+    (qcomp (qcomp (QL.t2_02 _ _) (qput (qput hq))) (qcomp (qput (qput hs)) (QL.t2_02 _ _)))) hr)
+/-- **What ✱63·18 asks for.** If α is a class of things of the kind k, ∃!t₀'α is equivalent to ∃!V for things of the
+    kind k. -/
+theorem exists63_18 (r : PReads Γ (∃!ₛ t₀ʻα)) (h : Γ.letter 3 = .cls k) (hρ : ∀ n, QThm S (symGiven (ρ n))) :
+    QThm S (iff (r.den ρ) (∃!ₖ (symUniv : Sym V (.cls k)))) := match r with
+  | .ex a => by cases a.unique (Reads.letter 3 h).t0; exact full_exists hρ a rfl
+/-- **What ✱63·382 asks for**: the same, κ being a class of classes of things of the kind k. -/
+theorem exists63_382 (r : PReads Γ (∃!ₛ t₁ʻκ)) (h : Γ.letter 7 = .cls (.cls k))
+    (hρ : ∀ n, QThm S (symGiven (ρ n))) : QThm S (iff (r.den ρ) (∃!ₖ (symUniv : Sym V (.cls k)))) := match r with
+  | .ex a => by cases a.unique (Reads.sum (Reads.letter 7 h)).t0; exact full_exists hρ a rfl
+/-- **What ✱63·181 asks for**: the same, α and β being classes of things of the kind k. -/
+theorem exists63_181 (r : PReads Γ (links [α ⊂ₛ t₀ʻβ, β ⊂ₛ t₀ʻα, ∃!ₛ t₀ʻα ∩ₛ t₀ʻβ, t₀ʻα =ₛ t₀ʻβ]))
+    (h : Γ.letter 3 = .cls k) (hρ : ∀ n, QThm S (symGiven (ρ n))) :
+    QThm S (iff (r.den ρ) (∃!ₖ (symUniv : Sym V (.cls k)))) := by
+  have a : Reads Γ α (.cls k) := .letter 3 h
+  have ⟨b⟩ : Nonempty (Reads Γ β (.cls k)) := match compat_iff.1 (compat_and.1 ⟨r⟩).1 with
+    | ⟨⟨.sub c (.union e _)⟩, _⟩ => ⟨e.cast (c.unique a)⟩
+  let p : PReads Γ (α ⊂ₛ t₀ʻβ) := .sub a b.t0
+  let q : PReads Γ (β ⊂ₛ t₀ʻα) := .sub b a.t0
+  let e : PReads Γ (∃!ₛ t₀ʻα ∩ₛ t₀ʻβ) := .ex (.inter a.t0 b.t0)
+  let s : PReads Γ (t₀ʻα =ₛ t₀ʻβ) := .eq a.t0 b.t0
+  cases r.eq_of ((p.iff q).and ((q.iff e).and (e.iff s)))
+  exact chain_iff (everywhere_sub _ _ S Γ p ρ hρ) (everywhere_sub _ _ S Γ q ρ hρ) (everywhere_eq _ _ S Γ s ρ hρ)
+    (full_exists hρ (.inter a.t0 b.t0) rfl)
+end Exists
 /-- the formulas of the rows marked `thing`: ✱63·18, ·181 and ·382 -/
 def thingForms : List Form := [∃!ₛ t₀ʻα, links [α ⊂ₛ t₀ʻβ, β ⊂ₛ t₀ʻα, ∃!ₛ t₀ʻα ∩ₛ t₀ʻβ, t₀ʻα =ₛ t₀ʻβ], ∃!ₛ t₁ʻκ]
 /-- Without individuals ✱63·18 can be read of a class of individuals and is not true, and so with ✱63·181 and ✱63·382.
-    PM has the proposition by ✱10·25, "(x) . φx . ⊃ . (∃x) . φx", which rests on the use of a real variable: that there
-    is something of the type is taken for granted there. -/
+    PM has the proposition by ✱10·25, "(x) . φx . ⊃ . (∃x) . φx", and says where the assumption comes from: "The
+    assumption that there is something is involved in the use of the real variable, which would otherwise be
+    meaningless" (p. 239, on ✱24·52). -/
 theorem not_everywhere_thing : ∀ p, p ∈ thingForms → ¬ Everywhere p := by
   have g : ∀ n : Nat, QThm (redOnly emptyModel.den) (symGiven (symNull : Sym emptyModel.den (.cls (.ind .ind)))) :=
     fun _ => qgivenNull
@@ -733,7 +783,8 @@ theorem check_table_truth63 : table63.all Row.checkTruth = true := by decide +ke
 theorem check_table_truth64 : table64.all Row.checkTruth = true := by decide +kernel
 theorem check_table_truth65 : table65.all Row.checkTruth = true := by decide +kernel
 /-- **Every row of the table is right about the truth**: 93 propositions are true wherever they can be read, by their
-    shape, 13 by a law, and three if there is something of every type (`check_table_grounds`). -/
+    shape, 13 by a law, and three if there is something of every type (`check_table_grounds`; what the three ask for,
+    exactly: `exists63_18`, `exists63_181`, `exists63_382`). -/
 theorem table_true : ∀ r, r ∈ table → r.Truth := table_cases
   (fun r h => Row.truth_of (all_true check_table_truth63 r h)) (fun r h =>
       Row.truth_of (all_true check_table_truth64 r h))

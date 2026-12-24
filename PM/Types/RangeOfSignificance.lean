@@ -14,26 +14,36 @@ import PM.Types.KindConditions
   - φ is a formula p with one of its letters, z, marked. φx is p with x for z (`Form.at`), z being no apparent letter.
   - f(q) is a formula in which q occurs (`Part q`, PM/Types/SignificancePilot.lean). That q occurs in it has to be said:
     a function of propositions that ignored its argument would give nothing.
-  - φ is *typically definite* under Γ if there is one kind at most of things z for which it can be read, when its other
-    letters and signs have the kinds that Γ gives them (`Definite`). PM on ✱63·13: "It is necessary to the use of this
-    proposition that, if φẑ is a typically ambiguous function, it should receive the same typical determination for x
-    and for y" (pp. 420 and 421). ẑ = a is definite, "because here the presence of a renders the function typically
-    determinate", and ẑ = ẑ is not (`check_definite_examples`).
+  - PM's condition on ✱63·13 (pp. 420 and 421) is that, "if φẑ is a typically ambiguous function, it should receive the
+    same typical determination for x and for y". An ambiguous φẑ may be used, then, once it has a determination. Here a
+    `Determination` of φẑ settles the kind of ẑ, those of its apparent letters and those of its V, Λ, 1, 2 and ι; its
+    other letters have the kinds they have outside. φx is a `Value` of φẑ under a determination if x is of the kind that
+    this gives to ẑ. φẑ is `Determinate` if all its determinations give ẑ one kind, as those of ẑ = a do, "because here
+    the presence of a renders the function typically determinate".
+  - φẑ *fixes the kind of z* under Γ (`FixesKind`) if there is one kind at most of things z for which it can be read,
+    when all its other letters, the apparent ones too, and the numbers of its V, Λ, 1, 2 and ι have the kinds that Γ
+    gives them. This asks less than `Determinate`: ẑ ∈ V fixes the kind of z, since V has its kind from Γ, and is
+    typically ambiguous (`check_ambiguous`).
 
   What is then a theorem:
 
-  - `same_type` (✱63·13; ✱63·104): if φ is typically definite, and φx . φy can be read, or φx . ∼φy, then x and y are of
-    one kind, and y ∈ t'x can be read and is true. Whether φx and φy are true plays no part. `same_type_iff`: and this
-    holds of φ only if it is typically definite.
-  - `range_is_type` (✱63·12): if φ is typically definite and φx can be read, then φy can be read just when y ∈ t'x can.
+  - With PM's condition: if φx and φy are values of φẑ under one determination, then y ∈ t'x can be read and is true
+    (`values_of_one`). Under two determinations it can be read just when they give ẑ one kind (`values_of_two`). And the
+    x at which φx is a value under a given determination are of one type (`range_of_one`).
+  - For one formula in which φx and φy both occur. There all but the kind of ẑ has one determination already, since a
+    letter and a number have one kind each throughout (`values_in_one_formula`). `same_type` (✱63·13; ✱63·104): if φẑ
+    fixes the kind of z, and φx . φy can be read, or φx . ∼φy, then x and y are of one kind, and y ∈ t'x can be read and
+    is true. Whether φx and φy are true plays no part. `same_type_iff`: and this holds of φẑ only if it fixes the kind
+    of z. That is little more than the definition; what it adds is `compat_at`.
+  - `range_is_type` (✱63·12): if φẑ fixes the kind of z and φx can be read, then φy can be read just when y ∈ t'x can.
     PM: "if 'φa' is significant, then the range of significance of the function φẑ is the type of a" (p. 420).
-  - `true_part` (✱63·107): if φ is typically definite, (z) . φz is a theorem and φy occurs in a formula that can be
-    read, then φy is a theorem. `true_type_part` (✱63·108) and `true_member_part` (✱63·109) are had from it as PM has
-    them, with ✱63·102 and ✱63·1 for (z) . φz. `not_true_part`: without definiteness it can fail, and the printed
-    implication
-    ✱63·107 is then not true wherever it can be read.
-  - `definite_iff`: whether φ is typically definite under every assignment is decided by what `find` gives for it.
-    `check_uses`: it is so for the functions φ to which PM applies ✱63·12 and ✱63·13 in ✱63 to ✱65.
+  - `true_part` (✱63·107): if φẑ fixes the kind of z, (z) . φz is a theorem and φy occurs in a formula that can be read,
+    y being no apparent letter of φẑ, then φy is a theorem. `true_type_part` (✱63·108) and `true_member_part` (✱63·109)
+    are had from it as PM has them, with ✱63·102 and ✱63·1 for (z) . φz; `use63_108` and `use63_109` have the same
+    without the further letter z that these two ask for. `not_true_part`: if φẑ does not fix the kind of z it can fail,
+    and the printed implication ✱63·107 is then not true wherever it can be read.
+  - `fixesKind_iff`: whether φẑ fixes the kind of z under every assignment is decided by what `find` gives for it.
+    `check_uses`: the functions φẑ to which PM applies ✱63·12, ✱63·13 and ✱63·108 in ✱63 to ✱65 are all determinate.
 
   What is not here: φ and f as letters, of which one could say (φ) or (f); and functions that the fragment cannot write.
 
@@ -206,15 +216,75 @@ theorem compat_at {p : Form} (a : Reads Γ u k) : Compat Γ (p.at z u) ↔ Compa
     fun ⟨r⟩ => ⟨.toAt a (Kinds.put_self z k) (fun _ h => Kinds.put_off k h) (fun _ => rfl) r⟩⟩
 end At
 
-/-! ## Typically definite functions, and ✱63·12, ·13 and ·104 -/
+/-! ## PM's condition: one typical determination for x and for y -/
 
-/-- φẑ is typically definite under Γ: there is one kind at most of things z for which it can be read, its other letters
-    and signs having the kinds that Γ gives them. -/
-def Definite (Γ : Kinds) (p : Form) (z : Nat) : Prop :=
+/-- D is a typical determination of φẑ under Γ. φẑ can be read at D, and the letters that are not apparent in it have in
+    D the kinds that Γ gives them. What D settles is the kind of ẑ, those of the apparent letters, and those that belong
+    to the numbers of V, Λ, 1, 2 and ι. PM does not define the word; this is our reading of pp. 420 and 421. -/
+structure Determination (Γ : Kinds) (p : Form) (z : Nat) (D : Kinds) : Prop where
+  /-- φẑ can be read with these kinds. -/
+  reads : Compat D p
+  /-- They are those of Γ for the letters that are not apparent. -/
+  real : ∀ n, n ≠ z → p.real n = true → D.letter n = Γ.letter n
+/-- φx is a value of φẑ under the determination D: x is of the kind that D gives to ẑ. -/
+def Value (Γ : Kinds) (p : Form) (z : Nat) (D : Kinds) (x : Sign) : Prop :=
+  Determination Γ p z D ∧ Nonempty (Reads Γ x (D.letter z))
+/-- φẑ is typically determinate under Γ, as to its argument: its determinations all give ẑ one kind. PM on ẑ = a: "here
+    the presence of a renders the function typically determinate" (p. 421). -/
+def Determinate (Γ : Kinds) (p : Form) (z : Nat) : Prop :=
+  ∀ D D', Determination Γ p z D → Determination Γ p z D' → D.letter z = D'.letter z
+/-- **✱63·13 and ✱63·104 with PM's condition.** If φẑ has one typical determination for x and for y, then y ∈ t'x can be
+    read, and it is a theorem, for x and y that predicative functions give. Nothing else is asked of φẑ, and whether φx
+    or φy is true is not asked. -/
+theorem values_of_one {p : Form} {z : Nat} {D : Kinds} {x y : Sign} (hx : Value Γ p z D x) (hy : Value Γ p z D y) :
+    ∃ r : PReads Γ (.mem y x.t), ∀ {V : Ty → Type} {S : Sys V} [Reducibility S] {ρ : Env V Γ},
+      (∀ n, QThm S (symGiven (ρ n))) → QThm S (r.den ρ) :=
+  hx.2.elim fun a => hy.2.elim fun b => ⟨.mem b a.t, fun hρ => everywhere_mem y (.unit x) _ Γ _ _ hρ⟩
+/-- With two determinations, one for x and one for y, y ∈ t'x can be read just when the two give ẑ one kind. So it is
+    for "x = x and y = y", which "we must not regard ... as values of one function ẑ = ẑ" (p. 421). -/
+theorem values_of_two {p : Form} {z : Nat} {D D' : Kinds} {x y : Sign} (hx : Value Γ p z D x)
+    (hy : Value Γ p z D' y) : Compat Γ (.mem y x.t) ↔ D.letter z = D'.letter z :=
+  hx.2.elim fun a => hy.2.elim fun b => ⟨fun ⟨r⟩ => match r with
+    | .mem c d => (congrArg mem1 (a.t.unique d)).trans (c.unique b), fun e => ⟨.mem (b.cast e.symm) a.t⟩⟩
+/-- "If 'φa' is significant, then the range of significance of the function φẑ is the type of a" (p. 420): under a given
+    determination, φx being a value, φy is one just when y ∈ t'x can be read. -/
+theorem range_of_one {p : Form} {z : Nat} {D : Kinds} {x y : Sign} (hx : Value Γ p z D x) :
+    Value Γ p z D y ↔ Compat Γ (.mem y x.t) :=
+  hx.2.elim fun a => ⟨fun hy => (values_of_two hx hy).2 rfl, fun ⟨r⟩ => match r with
+    | .mem c d => ⟨hx.1, ⟨c.cast (congrArg mem1 (a.t.unique d)).symm⟩⟩⟩
+/-- That φx is a value, x being a letter that is not apparent in φẑ, says that "φx" can be read with the kinds of the
+    determination. -/
+theorem Value.compat {p : Form} {z x : Nat} {D : Kinds} (h : Value Γ p z D (.letter x)) (hz : x ≠ z)
+    (hx : p.real x = true) : Compat D (p.at z (.letter x)) := h.1.reads.elim fun r => h.2.elim fun a =>
+  ⟨.toAt (.letter x rfl) (a.kd_eq.symm.trans (h.1.real x hz hx).symm) (fun _ _ => rfl) (fun _ => rfl) r⟩
+/-- If φu can be read under Γ, u being of the kind k, then φu is a value under the determination that has k for ẑ and
+    agrees with Γ in all else. -/
+theorem value_of_compat {p : Form} {z : Nat} {u : Sign} {k : Arg} (a : Reads Γ u k) (h : Compat Γ (p.at z u)) :
+    Value Γ p z (Γ.put z k) u :=
+  ⟨⟨(compat_at a).1 h, fun _ hn _ => Kinds.put_off k hn⟩, ⟨a.cast (Kinds.put_self z k).symm⟩⟩
+/-- **What one formula builds in.** If φx . φy can be read under Γ, then φx and φy are values of φẑ under determinations
+    that differ at most in the kind of ẑ: the apparent letters, and the numbers of V, Λ, 1, 2 and ι, have in both the
+    kinds of Γ. -/
+theorem values_in_one_formula {p : Form} {z : Nat} {x y : Sign} {k l : Arg} (a : Reads Γ x k) (b : Reads Γ y l)
+    (h : Compat Γ (.and (p.at z x) (p.at z y))) : Value Γ p z (Γ.put z k) x ∧ Value Γ p z (Γ.put z l) y :=
+  ⟨value_of_compat a (compat_and.1 h).1, value_of_compat b (compat_and.1 h).2⟩
+
+/-! ## Functions that fix the kind of their argument, and ✱63·12, ·13 and ·104 -/
+
+/-- φẑ fixes the kind of z under Γ: there is one kind at most of things z for which it can be read, all its other
+    letters, and the numbers of its V, Λ, 1, 2 and ι, having the kinds that Γ gives them. This is less than PM's
+    "typically determinate" (`determinate_fixes`, `check_ambiguous`). -/
+def FixesKind (Γ : Kinds) (p : Form) (z : Nat) : Prop :=
   ∀ k l, Compat (Γ.put z k) p → Compat (Γ.put z l) p → k = l
-/-- **✱63·13 and ✱63·104.** Let φẑ be typically definite. If φx . φy can be read, or φx . ∼φy, then y ∈ t'x can be read;
-    and it is a theorem, for x and y that predicative functions give. Whether φx or φy is true is not asked. -/
-theorem same_type {p : Form} {z : Nat} {x y : Sign} {k l : Arg} (hd : Definite Γ p z) (a : Reads Γ x k)
+/-- What is typically determinate fixes the kind of z. -/
+theorem determinate_fixes {p : Form} {z : Nat} (h : Determinate Γ p z) : FixesKind Γ p z := fun k l hk hl =>
+  (Kinds.put_self z k).symm.trans ((h _ _ ⟨hk, fun _ hn _ => Kinds.put_off k hn⟩
+    ⟨hl, fun _ hn _ => Kinds.put_off l hn⟩).trans (Kinds.put_self z l))
+/-- **✱63·13 and ✱63·104 in one formula.** Let φẑ fix the kind of z. If φx . φy can be
+    read, or φx . ∼φy, then y ∈ t'x can be read; and it is a theorem, for x and y that predicative functions give.
+    Whether φx or φy is true is not asked. PM's hint for ✱63·104, [✱63·101 . ✱13·14], does use their truth: if φx and
+    ∼φy, then x ≠ y, and so y ∈ −ι'x. -/
+theorem same_type {p : Form} {z : Nat} {x y : Sign} {k l : Arg} (hd : FixesKind Γ p z) (a : Reads Γ x k)
     (b : Reads Γ y l) (h : Compat Γ (.and (p.at z x) (p.at z y)) ∨ Compat Γ (.and (p.at z x) (.neg (p.at z y)))) :
     k = l ∧ ∃ r : PReads Γ (.mem y x.t), ∀ {V : Ty → Type} {S : Sys V} [Reducibility S] {ρ : Env V Γ},
       (∀ n, QThm S (symGiven (ρ n))) → QThm S (r.den ρ) := by
@@ -223,9 +293,9 @@ theorem same_type {p : Form} {z : Nat} {x y : Sign} {k l : Arg} (hd : Definite �
   have e := hd k l ((compat_at a).1 h.1) ((compat_at b).1 h.2)
   cases e
   exact ⟨rfl, .mem b a.t, fun hρ => everywhere_mem y (.unit x) _ Γ _ _ hρ⟩
-/-- **✱63·12**, that the range of significance of φẑ is the type of x. Let φẑ be typically definite, and let φx be
+/-- **✱63·12**, that the range of significance of φẑ is the type of x. Let φẑ fix the kind of z, and let φx be
     significant. Then φy can be read just when y ∈ t'x can. -/
-theorem range_is_type {p : Form} {z : Nat} {x y : Sign} {k l : Arg} (hd : Definite Γ p z) (a : Reads Γ x k)
+theorem range_is_type {p : Form} {z : Nat} {x y : Sign} {k l : Arg} (hd : FixesKind Γ p z) (a : Reads Γ x k)
     (b : Reads Γ y l) (h : Compat Γ (.or (p.at z x) (.neg (p.at z x)))) :
     Compat Γ (.or (p.at z y) (.neg (p.at z y))) ↔ Compat Γ (.mem y x.t) := by
   have hx := (compat_at a).1 (compat_or.1 h).1
@@ -251,12 +321,13 @@ theorem compat_move {p : Form} {ls ss : List Nat} (w : p.within ls ss = true)
     (h1 : ∀ n, inList n ls = true → Γ.letter n = Γ'.letter n) (h2 : ∀ i, inList i ss = true → Γ.sign i = Γ'.sign i) :
     Compat Γ p ↔ Compat Γ' p :=
   ⟨fun ⟨r⟩ => r.move h1 h2 w, fun ⟨r⟩ => r.move (fun n h => (h1 n h).symm) (fun i h => (h2 i h).symm) w⟩
-/-- **PM's proviso is exact.** Let x and y be two letters that do not occur in φẑ. The step from φx . φy to y ∈ t'x,
-    from one formula that can be read to the other, is right for all kinds of x and y if and only if φẑ is typically
-    definite. (ls and ss are lists in which all letters and numbers of p occur.) -/
+/-- Let x and y be two letters that do not occur in φẑ. The step from φx . φy to y ∈ t'x, from one formula that can be
+    read to the other, is right for all kinds of x and y if and only if φẑ fixes the kind of z. This is little more than
+    the definition. What it adds is that φx can be read just when φẑ can be read of things of the kind of x
+    (`compat_at`). (ls and ss are lists in which all letters and numbers of p occur.) -/
 theorem same_type_iff {p : Form} {z x y : Nat} {ls ss : List Nat} (w : p.within ls ss = true)
     (hx : inList x ls = false) (hy : inList y ls = false) (hxy : x ≠ y) :
-    Definite Γ p z ↔ ∀ k l, Compat ((Γ.put x k).put y l) (.and (p.at z (.letter x)) (p.at z (.letter y))) →
+    FixesKind Γ p z ↔ ∀ k l, Compat ((Γ.put x k).put y l) (.and (p.at z (.letter x)) (p.at z (.letter y))) →
       Compat ((Γ.put x k).put y l) (.mem (.letter y) (Sign.letter x).t) := by
   have ex : ∀ k l, ((Γ.put x k).put y l).letter x = k := fun k l =>
     (Kinds.put_off (Γ := Γ.put x k) l hxy).trans (Kinds.put_self x k)
@@ -273,7 +344,7 @@ theorem same_type_iff {p : Form} {z x y : Nat} {ls ss : List Nat} (w : p.within 
       l).symm))
   · exact (ex k l).symm.trans (((compat63_16_members x y).2.1.1 (h k l ((c k l).2 ⟨hk, hl⟩))).trans (ey k l))
 
-/-! ## Whether φ is typically definite can be computed -/
+/-! ## Whether φẑ fixes the kind of z can be computed -/
 
 /-- What `find` gives for φẑ settles the kind of z: its pattern has no unknown that does not occur in the pattern of
     another letter, or of the number of a sign. -/
@@ -295,10 +366,11 @@ theorem has_of_mem {i : Nat} : (p : Pat Nat) → (L : List Nat) → i ∈ p.vars
   | .cls p, L, h => has_of_mem p L h
   | .rel p q, L, h => (has_of_mem p _ h).elim (fun h => .inl (or_true.2 (.inl h))) fun h =>
       (has_of_mem q L h).imp (fun h => or_true.2 (.inr h)) id
-/-- **PM's proviso can be computed.** Let the lists pass as the condition of φẑ, z having the pattern q (`condIs`).
-    Then φẑ is typically definite under every assignment if and only if q has no unknown of its own. -/
-theorem definite_iff {p : Form} {z : Nat} {q : Pat Nat} {ls ss : Cond} (h : condIs p ((z, q) :: ls) ss = true)
-    (o : (Cond.once ((z, q) :: ls) && ss.once) = true) : (∀ Γ, Definite Γ p z) ↔ settles q ls ss = true := by
+/-- **Whether φẑ fixes the kind of z can be computed.** Let the lists pass as the condition of φẑ, z having the
+    pattern q (`condIs`). Then φẑ fixes the kind of z under every assignment if and only if q has no unknown of its own.
+    -/
+theorem fixesKind_iff {p : Form} {z : Nat} {q : Pat Nat} {ls ss : Cond} (h : condIs p ((z, q) :: ls) ss = true)
+    (o : (Cond.once ((z, q) :: ls) && ss.once) = true) : (∀ Γ, FixesKind Γ p z) ↔ settles q ls ss = true := by
   have ⟨o, os⟩ := and_true' o
   have hz : inList z ls.keys = false := not_true (and_true' o).1
   have off : ∀ {Γ : Kinds} {k : Arg} {τ : Nat → Arg}, Fits (Γ.put z k).letter τ ls ↔ Fits Γ.letter τ ls := by
@@ -335,12 +407,71 @@ theorem definite_iff {p : Form} {z : Nat} {q : Pat Nat} {ls ss : Cond} (h : cond
     have ⟨τ, el, a', b'⟩ := c.1 hl
     exact ek.trans ((Pat.val_on q fun i hi => (settles_has hs hi).elim (fun h => Fits.inj ls h a a')
       fun h => Fits.inj ss h b b').trans el.symm)
-/-- PM's two examples on p. 421. ẑ = a is typically definite, a being the letter 1 and ẑ the letter 0; ẑ = ẑ is not. So
+/-- PM's two examples on p. 421. ẑ = a fixes the kind of z, a being the letter 1 and ẑ the letter 0; ẑ = ẑ does not. So
     x = x . y = y gives nothing about the types of x and y (`remark63_13`). -/
-theorem check_definite_examples : (∀ Γ, Definite Γ (.eq (.letter 0) (.letter 1)) 0) ∧
-    ¬ ∀ Γ, Definite Γ (.eq (.letter 0) (.letter 0)) 0 :=
-  ⟨(definite_iff (q := .unk 0) (ls := [(1, .unk 0)]) (ss := []) rfl rfl).2 rfl,
-    fun h => nomatch (definite_iff (q := .unk 0) (ls := []) (ss := []) rfl rfl).1 h⟩
+theorem check_fixesKind_examples : (∀ Γ, FixesKind Γ (.eq (.letter 0) (.letter 1)) 0) ∧
+    ¬ ∀ Γ, FixesKind Γ (.eq (.letter 0) (.letter 0)) 0 :=
+  ⟨(fixesKind_iff (q := .unk 0) (ls := [(1, .unk 0)]) (ss := []) rfl rfl).2 rfl,
+    fun h => nomatch (fixesKind_iff (q := .unk 0) (ls := []) (ss := []) rfl rfl).1 h⟩
+
+theorem mem_of_inList {n : Nat} : {L : List Nat} → inList n L = true → n ∈ L
+  | [], h => nomatch h
+  | m :: L, h => (or_true.1 h).elim (fun e => by have o : m = n := of_decide_eq_true e; subst o; exact .head L)
+      fun h => .tail m (mem_of_inList h)
+/-- If no letter of φẑ is apparent, and no V, Λ, 1, 2 or ι is in it, the two notions are one. (ls is a list in which all
+    its letters occur.) -/
+theorem determinate_of_fixes {p : Form} {z : Nat} {ls : List Nat} (w : p.within ls [] = true)
+    (hr : (ls.all fun n => p.real n) = true) (h : FixesKind Γ p z) : Determinate Γ p z := by
+  have mv : ∀ D, Determination Γ p z D → Compat (Γ.put z (D.letter z)) p := fun D hD =>
+    (compat_move w (fun n hn => by
+      show D.letter n = if n = z then D.letter z else Γ.letter n
+      by_cases e : n = z
+      · subst e; exact (ite_eq_left rfl).symm
+      · exact (hD.real n e (all_mem hr (mem_of_inList hn))).trans (ite_eq_right e).symm)
+      fun _ hi => nomatch hi).1 hD.reads
+  exact fun D D' hD hD' => h _ _ (mv D hD) (mv D' hD')
+/-- (∃w) . w = ẑ, "there is something identical with z", w being the letter 5 -/
+def existsEq : Form := .neg (.all 5 (.neg (.eq (.letter 5) (.letter 0))))
+/-- **Typically ambiguous functions that fix the kind of z.** Of these four PM has the first two (p. 421), and says of V
+    that it is "ambiguous as to type" (p. 229). ẑ = a is typically determinate. ẑ = ẑ, ẑ ∈ V and (∃w) . w = ẑ are
+    ambiguous: under every assignment they have determinations that give ẑ different kinds. But the last two fix the
+    kind of z, since with a number for V and a letter for w, each of one kind, part of the determination is made
+    already. -/
+theorem check_ambiguous : (∀ Γ, Determinate Γ (.eq (.letter 0) (.letter 1)) 0) ∧
+    (∀ Γ, ¬ Determinate Γ (.eq (.letter 0) (.letter 0)) 0) ∧
+    ((∀ Γ, ¬ Determinate Γ (.mem (.letter 0) (.univ 0)) 0) ∧ ∀ Γ, FixesKind Γ (.mem (.letter 0) (.univ 0)) 0) ∧
+    (∀ Γ, ¬ Determinate Γ existsEq 0) ∧ ∀ Γ, FixesKind Γ existsEq 0 := by
+  have at0 : ∀ (Γ : Kinds) (k : Arg), (Γ.put 0 k).letter 0 = k := fun Γ k => Γ.put_self 0 k
+  have ne : (Arg.ind .ind) ≠ .cls (.ind .ind) := fun h => nomatch h
+  refine ⟨fun Γ => determinate_of_fixes (ls := [0, 1]) rfl rfl (check_fixesKind_examples.1 Γ), fun Γ h => ne ?_,
+    ⟨fun Γ h => ne ?_, (fixesKind_iff (q := .unk 0) (ls := []) (ss := [(0, .unk 0)]) rfl rfl).2 rfl⟩,
+    fun Γ h => ne ?_, (fixesKind_iff (q := .unk 0) (ls := [(5, .unk 0)]) (ss := []) rfl rfl).2 rfl⟩
+  · have d : ∀ k, Determination Γ (.eq (.letter 0) (.letter 0)) 0 (Γ.put 0 k) := fun k =>
+      ⟨⟨.eq (.letter 0 rfl) (.letter 0 rfl)⟩, fun _ hn _ => Kinds.put_off k hn⟩
+    exact h _ _ (d (.ind .ind)) (d (.cls (.ind .ind)))
+  · have d : ∀ k, Determination Γ (.mem (.letter 0) (.univ 0)) 0 ⟨(Γ.put 0 k).letter, fun _ => k⟩ := fun k =>
+      ⟨⟨.mem (.letter 0 (at0 Γ k)) (.univ 0 rfl)⟩, fun _ hn _ => Kinds.put_off k hn⟩
+    exact h _ _ (d (.ind .ind)) (d (.cls (.ind .ind)))
+  · have d : ∀ k, Determination Γ existsEq 0 ((Γ.put 0 k).put 5 k) := fun k =>
+      ⟨⟨.neg (.all 5 (.neg (.eq (.letter 5 (k := k) rfl) (.letter 0 rfl))))⟩, fun n hn hr => by
+        have h5 : n ≠ 5 := fun e => by subst e; exact nomatch hr
+        exact (Kinds.put_off (Γ := Γ.put 0 k) k h5).trans (Kinds.put_off k hn)⟩
+    exact h _ _ (d (.ind .ind)) (d (.cls (.ind .ind)))
+/-- **Two determinations in one formula.** x ∈ V . y ∈ V with a number for each V, and (∃w) . w = x : (∃v) . v = y with
+    a letter for each scope, can be read with x an individual and y a class, and y ∈ t'x cannot. -/
+theorem check_two_determinations63_13 : ∃ Γ : Kinds, Compat Γ (.and (.mem (.letter 1) (.univ 0)) (.mem (.letter 2)
+      (.univ 1))) ∧ Compat Γ (.and (.neg (.all 5 (.neg (.eq (.letter 5) (.letter 1)))))
+        (.neg (.all 6 (.neg (.eq (.letter 6) (.letter 2)))))) ∧ ¬ Compat Γ (.mem (.letter 2) (Sign.letter 1).t) := by
+  let Γ : Kinds := ⟨fun n => match n with
+    | 1 => .ind .ind
+    | 5 => .ind .ind
+    | _ => .cls (.ind .ind), fun n => match n with
+    | 0 => .ind .ind
+    | _ => .cls (.ind .ind)⟩
+  exact ⟨Γ, compat_and.2 ⟨⟨.mem (.letter 1 rfl) (.univ 0 rfl)⟩, ⟨.mem (.letter 2 rfl) (.univ 1 rfl)⟩⟩,
+    compat_and.2 ⟨⟨.neg (.all 5 (.neg (.eq (.letter 5 rfl) (.letter 1 rfl))))⟩,
+      ⟨.neg (.all 6 (.neg (.eq (.letter 6 rfl) (.letter 2 rfl))))⟩⟩,
+    fun h => nomatch (compat63_16_members 1 2).2.1.1 h⟩
 
 /-! ## Formulas do not distinguish identical things -/
 
@@ -618,10 +749,18 @@ theorem all_at_letter [Reducibility S] {p : Form} {z y : Nat} (hz : p.real z = t
       fun e _ hX => by cases e; exact hX
     exact qsyl (all_instance _ hρ z (g h (ρ y) (hρ y))) (qiffMpr (PReads.den_at h hz hy r'
       (fun _ hm => (ρ.put_off _ fun e => hm e.symm).symm) (ρ.put_self z _)))
-/-- **✱63·107.** Let φẑ be typically definite. If (z) . φz is a theorem, and φy occurs in a formula q that can be
-    read, then φy can be read and is a theorem. q itself need not be true: this is PM's f(φy). -/
+/-- ✱63·107 with one determination for z and for y: if y is of the kind of z and (z) . φz is a theorem, then φy can be
+    read and is a theorem. Nothing is asked of φẑ but that neither letter is apparent in it, and no f(φy) is needed. -/
+theorem true_part_of_one [Reducibility S] {p : Form} {z y : Nat} (hz : p.real z = true) (hy : p.real y = true)
+    (h : Γ.letter z = Γ.letter y) (r : PReads Γ (.all z p)) {ρ : Env V Γ} (hρ : ∀ n, QThm S (symGiven (ρ n)))
+    (ha : QThm S (r.den ρ)) : ∃ r' : PReads Γ (p.at z (.letter y)), QThm S (r'.den ρ) := match r with
+  | .all _ a => let r' : PReads Γ (p.at z (.letter y)) := .toAt (.letter y rfl) h (fun _ _ => rfl) (fun _ => rfl) a
+    ⟨r', QThm.mp ha (all_at_letter hz hy h (.all z a) r' hρ)⟩
+/-- **✱63·107.** Let φẑ fix the kind of z, y being no apparent letter of it. If (z) . φz is a theorem, and φy occurs in
+    a formula q that can be read, then φy can be read and is a theorem. q itself need not be true: this is PM's f(φy).
+    That φy can be read is what gives z and y one kind. -/
 theorem true_part [Reducibility S] {p q : Form} {z y : Nat} (hz : p.real z = true) (hy : p.real y = true)
-    (hd : Definite Γ p z) (r : PReads Γ (.all z p)) {ρ : Env V Γ} (hρ : ∀ n, QThm S (symGiven (ρ n)))
+    (hd : FixesKind Γ p z) (r : PReads Γ (.all z p)) {ρ : Env V Γ} (hρ : ∀ n, QThm S (symGiven (ρ n)))
     (ha : QThm S (r.den ρ)) (o : Part (p.at z (.letter y)) q) (c : Compat Γ q) :
     ∃ r' : PReads Γ (p.at z (.letter y)), QThm S (r'.den ρ) :=
   match r, o.compat c with
@@ -629,10 +768,10 @@ theorem true_part [Reducibility S] {p q : Form} {z y : Nat} (hz : p.real z = tru
     have same : Compat (Γ.put z (Γ.letter z)) p := (compat_at (.letter z rfl)).1
       ⟨.toAt (.letter z rfl) rfl (fun _ _ => rfl) (fun _ => rfl) r⟩
     ⟨r', QThm.mp ha (all_at_letter hz hy (hd _ _ same ((compat_at (.letter y rfl)).1 ⟨r'⟩)) (.all z r) r' hρ)⟩
-/-- And the printed ✱63·107, (z) . φz : q : ⊃ . φy, whatever q is: for a φẑ that is typically definite under every
+/-- And the printed ✱63·107, (z) . φz : q : ⊃ . φy, whatever q is: for a φẑ that fixes the kind of z under every
     assignment it is true wherever it can be read. -/
 theorem everywhere63_107 {p : Form} (q : Form) {z y : Nat} (hz : p.real z = true) (hy : p.real y = true)
-    (hd : ∀ Γ, Definite Γ p z) : Everywhere (.imp (.and (.all z p) q) (p.at z (.letter y))) :=
+    (hd : ∀ Γ, FixesKind Γ p z) : Everywhere (.imp (.and (.all z p) q) (p.at z (.letter y))) :=
   fun _ _ _ Γ r _ hρ => match compat_imp.1 ⟨r⟩ with
   | ⟨c, ⟨r'⟩⟩ => match compat_and.1 c with
     | ⟨⟨.all _ a⟩, ⟨b⟩⟩ => by
@@ -652,7 +791,7 @@ theorem true_type_part [Reducibility S] {q : Form} {x y z : Nat} (hx : x ≠ z) 
     rw [ite_eq_left rfl, ite_eq_right hx]
   have r : PReads Γ (.all z (.mem (.letter z) (Sign.letter x).t)) := .all z (.mem (.letter z k.symm)
       (Reads.letter x rfl).t)
-  have hd : Definite Γ (.mem (.letter z) (Sign.letter x).t) z := fun k l hk hl => by
+  have hd : FixesKind Γ (.mem (.letter z) (Sign.letter x).t) z := fun k l hk hl => by
     have a := (compat63_16_members x z).2.1.1 hk; have b := (compat63_16_members x z).2.1.1 hl
     rw [Kinds.put_self, Kinds.put_off _ hx] at a b; exact a.symm.trans b
   have t := true_part (p := .mem (.letter z) (Sign.letter x).t) (y := y) rfl rfl hd r hρ
@@ -667,20 +806,30 @@ theorem true_member_part [Reducibility S] {q : Form} {α y z : Nat} (hα : α �
     rw [ite_eq_left rfl, ite_eq_right hα]
   have r : PReads Γ (.all z (.mem (.letter z) (Sign.letter α).t0)) := .all z (.mem (.letter z rfl)
       (Reads.letter α k).t0)
-  have hd : Definite Γ (.mem (.letter z) (Sign.letter α).t0) z := fun k l hk hl => by
+  have hd : FixesKind Γ (.mem (.letter z) (Sign.letter α).t0) z := fun k l hk hl => by
     have a := (compat63_5_members z α).1.1 hk; have b := (compat63_5_members z α).1.1 hl
     rw [Kinds.put_self, Kinds.put_off _ hα] at a b; exact congrArg mem1 (a.symm.trans b)
   have t := true_part (p := .mem (.letter z) (Sign.letter α).t0) (y := y) rfl rfl hd r hρ
     (Everywhere.all z (everywhere_mem _ _) S Γ r ρ hρ) (e.symm ▸ o) c
   exact e ▸ t
+/-- ✱63·109 as `use63_108` has ✱63·108, without a further letter: if y ∈ t₀'α occurs in a formula that can be read, it
+    can be read and is a theorem. -/
+theorem use63_109 (α y : Sign) {p : Form} (h : Part (.mem y α.t0) p) [Reducibility S] (hp : Compat Γ p)
+    {ρ : Env V Γ} (hρ : ∀ n, QThm S (symGiven (ρ n))) : ∃ r : PReads Γ (.mem y α.t0), QThm S (r.den ρ) :=
+  (h.compat hp).elim fun r => ⟨r, everywhere_mem y α S Γ r ρ hρ⟩
+/-- The printed ✱63·13, ✱63·104 and ✱63·108, q being φx . φy, or φx . ∼φy, or f(y ∈ t'x): they are true wherever they
+    can be read, whatever q is, because y ∈ t'x is. -/
+theorem everywhere63_13 (q : Form) (x y : Sign) : Everywhere (.imp q (.mem y x.t)) := (everywhere_mem y (.unit x)).imp
+/-- The printed ✱63·109, q being f(y ∈ t₀'α), likewise. -/
+theorem everywhere63_109 (q : Form) (α y : Sign) : Everywhere (.imp q (.mem y α.t0)) := (everywhere_mem y α).imp
 /-- ∃!−ι'ẑ, "there is something besides z". Nothing in it says of what type z is. -/
 def another : Form := .ex (.compl (.unit (.letter 0)))
-/-- **Without definiteness ✱63·107 fails.** Take ∃!−ι'ẑ for φẑ and "φy ∨ ∼φy" for f(φy). The printed implication can be
-    read with z a class and y an individual. Where there is one individual, every class has another besides it, and the
-    individual has not: so the implication is not true wherever it can be read. -/
-theorem not_true_part : (¬ ∀ Γ, Definite Γ another 0) ∧ ¬ Everywhere (.imp (.and (.all 0 another)
+/-- **If φẑ does not fix the kind of z, ✱63·107 can fail.** Take ∃!−ι'ẑ for φẑ and "φy ∨ ∼φy" for f(φy). The printed
+    implication can be read with z a class and y an individual. Where there is only one individual, every class has
+    another besides it, and the individual has not: so the implication is not true wherever it can be read. -/
+theorem not_true_part : (¬ ∀ Γ, FixesKind Γ another 0) ∧ ¬ Everywhere (.imp (.and (.all 0 another)
     (.or (another.at 0 (.letter 1)) (.neg (another.at 0 (.letter 1))))) (another.at 0 (.letter 1))) := by
-  refine ⟨fun h => (nomatch (definite_iff (q := .unk 0) (ls := []) (ss := []) rfl rfl).1 h), fun h => ?_⟩
+  refine ⟨fun h => (nomatch (fixesKind_iff (q := .unk 0) (ls := []) (ss := []) rfl rfl).1 h), fun h => ?_⟩
   let Γ : Kinds := ⟨fun n => match n with | 0 => .cls (.ind .ind) | _ + 1 => .ind .ind, fun _ => .ind .ind⟩
   let ρ : Env oneModel.den Γ := fun n => match n with
     | 0 => (symNull : Sym oneModel.den (.cls (.ind .ind)))
@@ -723,11 +872,16 @@ theorem uses_cases {F : Use → Prop} : (L : List Use) → {f : Use → Bool} �
     ∀ u, u ∈ L → F u
   | _ :: _, _, h, h', _, .head _ => h _ (and_true' h').1
   | _ :: L, _, h, h', _, .tail _ m => uses_cases L h (and_true' h').2 _ m
-/-- **PM's proviso is met in every one of them.** -/
-theorem check_uses : ∀ u, u ∈ uses → ∀ Γ, Definite Γ u.phi 0 :=
-  uses_cases uses (f := fun u => condIs u.phi ((0, u.arg) :: u.rest) [] &&
-    ((Cond.once ((0, u.arg) :: u.rest) && Cond.once []) && settles u.arg u.rest []))
-    (fun _ h => (definite_iff (and_true' h).1 (and_true' (and_true' h).2).1).2 (and_true' (and_true' h).2).2)
-        (by decide +kernel)
+/-- **In every one of them φẑ is typically determinate**, in PM's sense, under every assignment, and so fixes the kind
+    of z. -/
+theorem check_uses : ∀ u, u ∈ uses → ∀ Γ, Determinate Γ u.phi 0 ∧ FixesKind Γ u.phi 0 :=
+  uses_cases uses (f := fun u => (condIs u.phi ((0, u.arg) :: u.rest) [] && u.phi.within (0 :: u.rest.keys) []) &&
+    ((Cond.once ((0, u.arg) :: u.rest) && Cond.once []) &&
+      (settles u.arg u.rest [] && (0 :: u.rest.keys).all fun n => u.phi.real n)))
+    (fun _ h Γ =>
+      have a := and_true' h
+      have b := and_true' a.2
+      have c := (fixesKind_iff (and_true' a.1).1 b.1).2 (and_true' b.2).1 Γ
+      ⟨determinate_of_fixes (and_true' a.1).2 (and_true' b.2).2 c, c⟩) (by decide +kernel)
 end Signif
 end PM
