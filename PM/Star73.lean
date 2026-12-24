@@ -51,8 +51,8 @@ import PM.Star72
   - before ✱73·8 (p. 487): "✱95" for "✱94", which the authors correct on the Errata page of Vol. I;
   - ✱73·86, Dem., line (2) (p. 489): "⊢ :" for "⊢ .".
   The second edition (1925, pp. 455–467, read on one scan) corrects all but those of ✱73·2, ✱73·48 and ✱73·86. Of the
-  statements it corrects ✱73·511, and it adds brackets, round 1 → 1 in ✱73·01 and round R̆''α in ✱73·241. In the statements, the transcription has Cls'D'R for Cl'D'R in ✱73·52, a bracket too many in ✱73·8,
-  and no ⊂ in ✱73·801.
+  formulas it corrects ✱73·511, and it adds brackets, round 1 → 1 in ✱73·01 and round R̆''α in ✱73·241. In the
+  statements, the transcription has Cls'D'R for Cl'D'R in ✱73·52, a bracket too many in ✱73·8, and no ⊂ in ✱73·801.
 
   What each proof has in common with PM's Dem. or hint, and where it departs, is in its docstring, and
   `data/star73_ledger.json` has a row for each. Names: `q73_1` is ✱73·1, and so on.
@@ -605,8 +605,8 @@ theorem qsimUnitIff [Reducibility S] (β : Sym V (.cls l)) {y : Sym V k} (hy : Q
     QThm S (iff (symHolds β 𝐬𝐦ₖ (symUnit y)) (β ∈ₖ 𝟏ₖ)) :=
   qiffI (qsimUnit β hy) (qoneElim (C := fun β => symHolds β 𝐬𝐦ₖ (symUnit y)) (qextHoldsL _ _) (fun φ =>
     QThm.mp ((Arg.isKind _).red_p φ) (qsimOf (qpairCorr (QL.t2_08 _) (qput hy)))) β)
-/-- ✱73·44 `⊢ :. α ∈ 1 . ⊃ : β sm α . ≡ . β ∈ 1`. PM's line (1). For line (2): if R ∈ β s̄m̄ ι'y, then β is R''ι'y, by
-    ✱37·25 as in PM, which has R̆ and ᗡ'R; R''ι'y is R⃗'y (✱53·301), and E!R'y (✱71·16) gives R⃗'y ∈ 1 (✱53·3)
+/-- ✱73·44 `⊢ :. α ∈ 1 . ⊃ : β sm α . ≡ . β ∈ 1`. PM's line (1). For line (2): if R ∈ β s̄m̄ ι'y, then β is R''ι'y by
+    ✱37·25, which PM uses for R̆ and ᗡ'R; R''ι'y is R⃗'y (✱53·301), and E!R'y (✱71·16) gives R⃗'y ∈ 1 (✱53·3)
     (`qsimUnit`), where PM has ✱53·31, ✱71·165 and ✱52·22. The print has "β = ι'y" for "β = ι'x" in the first line of
     the Dem. -/
 theorem q73_44 [Reducibility S] (α : Sym V (.cls k)) (β : Sym V (.cls l)) :

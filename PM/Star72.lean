@@ -58,8 +58,8 @@ import PM.KindImages
   - ✱72·47, Dem. (p. 470): "⊂ α :" for "⊂ α :.".
   The second edition (1925, pp. 441–454, read on one scan) has the corrected Dem. of ✱72·16 and the dot in the Dem. of
   ✱72·4, and has the others as they were. Its statements are those of 1910, but that ✱72·921 has no dot before ⊃ in
-  that scan. In the statements, the transcription has lost parts of
-  ✱72·25, and has ∈·ᗡ for ∈ | ᗡ in ✱72·27 and ᗡ'S' for ᗡ'S in ✱72·61.
+  that scan. In the statements, the transcription has lost parts of ✱72·25, and has ∈·ᗡ for ∈ | ᗡ in ✱72·27 and ᗡ'S'
+  for ᗡ'S in ✱72·61.
 
   What each proof has in common with PM's Dem. or hint, and where it departs, is in its docstring, and
   `data/star72_ledger.json` has a row for each. Names: `q72_1` is ✱72·1, and so on.
