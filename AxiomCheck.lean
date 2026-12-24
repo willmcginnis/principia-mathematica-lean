@@ -5075,6 +5075,7 @@ import PM
 #print axioms PM.check_raise_two
 #print axioms PM.oneModel
 #print axioms PM.not_two_individuals
+#print axioms PM.raise_needs_every_family
 #print axioms PM.two_functions
 #print axioms PM.two_has_no_way_back
 #print axioms PM.two_not_equivalent_raised

@@ -19,12 +19,13 @@ import PM.Types.Examples
   - `Compat Γ p`: **kind compatibility under a fixed assignment**. There is a reading of p under Γ. There is never more
     than one (`Reads.unique`, `Reads.eq_of`, `PReads.eq_of`), so a formula that can be read says one thing.
   - `Reads.den` and `PReads.den`: what a reading says in the library, sign by sign the library's own macro.
-  - `Meaning.unique`: these are the right meanings. For each operation PM has a proposition that says what it is
-    (✱24·104, ✱24·105, ✱52·11, ✱54·101, ✱22·33, ✱22·34, ✱22·35, ✱51·15, ✱40·11, ✱33·13, ✱33·131, ✱33·132, ✱35·1,
-    ✱35·101, ✱35·102, and for the relation R⃗ its definition ✱32·01 said of members). Take any way T of giving each
+  - `Meaning.unique`: these are the right meanings of the signs for classes and relations. For each operation PM has a
+    proposition that says what it is (✱24·104, ✱24·105, ✱52·11, ✱54·101, ✱22·33, ✱22·34, ✱22·35, ✱51·15, ✱40·11, ✱33·13,
+    ✱33·131, ✱33·132, ✱35·1, ✱35·101, ✱35·102, and for the relation R⃗ ✱32·1 with ✱20·33). Take any way T of giving each
     reading a value for which these propositions are theorems. Then T gives each sign something identical with what is
     given here, and each formula something equivalent (`Meaning.form`). So what is proved about the formulas does not
-    depend on how the link between signs and library was written.
+    depend on how the link between these signs and the library was written. ∈, =, ⊂, ∃!, xRy, ∼, ∨ and (x) are read by
+    the library's macros throughout, and what each sign asks of its parts is taken for granted (`Reads`, `PReads`).
 
   Limits. The definitions are ours and not PM's. PM defines significance for a propositional function and an argument
   (p. 43), and leaves the types to be gathered from the signs. General function letters φx, classes ẑ(φz) and
@@ -406,7 +407,7 @@ structure Meaning (S : Sys V) (ρ : Env V Γ) (T : (t : Sign) → (k : Arg) → 
   /-- ✱33·132 -/
   fld : ∀ {R k} (a : Reads Γ R (.rel k k)) (φ : V k.ty), QThm S (iff (Arg.app k φ ∈ₖ T _ _ (.fld a))
     (symEx fun y => .or (symHolds (Arg.app k φ) (T _ _ a) y) (symHolds y (T _ _ a) (Arg.app k φ))))
-  /-- ✱32·01 by members: αR⃗y . ≡ : x ∈ α . ≡ₓ . xRy -/
+  /-- ✱32·1 with ✱20·33: αR⃗y . ≡ : x ∈ α . ≡ₓ . xRy -/
   ref : ∀ {R k l} (a : Reads Γ R (.rel k l)) (φ : V (Arg.cls k).ty) (θ : V l.ty),
     QThm S (iff (symHolds (Arg.app (.cls k) φ) (T _ _ (.ref a)) (Arg.app l θ))
       (symAll fun x => iff (x ∈ₖ Arg.app (.cls k) φ) (symHolds x (T _ _ a) (Arg.app l θ))))
@@ -499,7 +500,8 @@ theorem Meaning.unique {ρ : Env V Γ} (hρ : ∀ n, QThm S (symGiven (ρ n)))
         (QThm.mp (hT.unique hρ c) (qextMemCls _ _ _))) (qiffSymm (qsym35_102 _ _ _ _ _)))
 
 /-- **Correctness, formula by formula.** Read with any values of which PM's propositions hold, a formula asserts
-    something equivalent to what it asserts when it is read as here. -/
+    something equivalent to what it asserts when it is read as here. ∈, =, ⊂, ∃!, xRy, ∼, ∨ and (x) are read as in the
+    library on both sides (`PReads.under`), so nothing is tested about them. -/
 theorem Meaning.form {T : Values V Γ} (hT : ∀ ρ, (∀ n, QThm S (symGiven (ρ n))) → Meaning S ρ (T ρ)) :
     {p : Form} → (r : PReads Γ p) → {ρ : Env V Γ} → (∀ n, QThm S (symGiven (ρ n))) →
     QThm S (iff (r.under T ρ) (r.den ρ))

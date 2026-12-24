@@ -9,13 +9,13 @@ import PM.Types.Raise
   proofs as they are written: finite, with signs for variables. This file has them.
 
   The calculus. A context Γ is a list of types, one for each real variable in use. `QVar Γ τ` is a variable of type τ
-  in Γ. `QExpr Γ` is a formula with real variables in Γ: propositional letters, f!x and f!(x, y) for function variables
-  of any type `fn1 a k` or `fn2 a b k`, ∼, ∨ and (x), an apparent variable being the last entry of a longer context.
-  Every formula is finite data. `QProof red p` is a proof of p as finite data, from ✱1·1 to ✱1·6, ✱10·1, ✱10·11 and
-  ✱10·12, and, if `red` is true, ✱12·1 and ✱12·11, with substitution written out (`QExpr.ren`). It has no axiom of
-  comprehension; PM states none. A formula has no predicate letters with arguments: every matrix is built from function
-  variables, as on p. 172. Classes, relations and descriptions have no sign here; PM defines them by formulas without
-  them.
+  in Γ. `QExpr Γ` is a formula with real variables in Γ: propositional letters, f!x and f!(x, y) for function
+  variables of any type `fn1 a k` or `fn2 a b k`, ∼, ∨ and (x), an apparent variable being the last entry of a longer
+  context. Every formula is finite data. `QProof red p` is a proof of p as finite data, from ✱1·1 to ✱1·6, ✱10·1,
+  ✱10·11 and ✱10·12, and, if `red` is true, ✱12·1 and ✱12·11, with substitution written out (`QExpr.ren`). It has no
+  axiom of comprehension; PM states none. A formula has no predicate letters with arguments: every matrix is built
+  from function variables. These may be of any order above that of their arguments; those of p. 172 are matrices, of the
+  lowest order. Classes, relations and descriptions have no sign here; PM defines them by formulas without them.
 
   Results.
   - `QProof.raise`: a finite proof, with the type a put for individuals throughout, is a finite proof of the raised

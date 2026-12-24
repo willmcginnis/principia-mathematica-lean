@@ -6362,6 +6362,7 @@ PM.raiseLine	definition	f53fd21a1745da12	(a : PM.Ty) (l : (Γ : List PM.Ty) × P
 PM.raise_13_101	theorem	8861a317238715e8	{V : PM.Ty → Type} {S : PM.Sys V} {a : PM.Ty} [PM.Reducibility S] (ψ : V a → PM.QF V) (x y : V a) : PM.QThm S ((PM.QF.ident x y).imp ((ψ x).imp (ψ y)))
 PM.raise_24_52	theorem	c51e463bad04c843	{V : PM.Ty → Type} {S : PM.Sys V} {a : PM.Ty} [PM.Reducibility S] (y : V a) : PM.QThm S (PM.QF.clsNonempty PM.QF.clsUniv)
 PM.raise_54_43	theorem	0717a2af9d118e66	{V : PM.Ty → Type} {S : PM.Sys V} {a : PM.Ty} [PM.Reducibility S] (α β : PM.Arg.Sym V (PM.Arg.ind a).cls) : PM.QThm S (((PM.QF.symMem α PM.QF.symOne).and (PM.QF.symMem β PM.QF.symOne)).imp ((PM.QF.symEq (PM.QF.symInter α β) PM.QF.symNull).iff (PM.QF.symMem (PM.QF.symUnion α β) PM.QF.symTwo)))
+PM.raise_needs_every_family	theorem	534171c866e2e85b	: (∀ (S : PM.Sys PM.oneModel.den), PM.QThm S (PM.QF.all fun x => PM.QF.all fun y => PM.QF.ident x y)) ∧ ∀ (S : PM.Sys PM.oneModel.den) (A : String → List (PM.oneModel.den PM.Ty.ind.pred1) → PM.QF PM.oneModel.den), ¬PM.QThm S (PM.QF.raise PM.Ty.ind.pred1 A (PM.QF.all fun x => PM.QF.all fun y => PM.QF.ident x y))
 PM.reType	definition	c6e8ce951c88868a	{W : PM.Ty → Type} {σ τ : PM.Ty} (h : σ = τ) (x : W σ) : W τ
 PM.reType_heq	theorem	5eb13d481fe1c25c	{W : PM.Ty → Type} {σ τ : PM.Ty} (h : σ = τ) (x : W σ) : PM.reType h x ≍ x
 PM.reType_reType	theorem	02423d80381917b6	{W : PM.Ty → Type} {σ τ : PM.Ty} (h : σ = τ) (h' : τ = σ) (x : W σ) : PM.reType h' (PM.reType h x) = x
