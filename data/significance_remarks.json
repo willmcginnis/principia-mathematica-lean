@@ -25,7 +25,7 @@
    "63·1"
   ],
   "page": "p. 419",
-  "quote": "if τ is a type, \"x ∈ τ\" \"is true whenever it is significant\"; the type of the members of a null α is \"the type to which x belongs when 'x ∈ α' is significant\""
+  "quote": "\"if (x) . x ∈ τ, then τ is a type. For in that case, 'x ∈ τ' is true whenever it is significant\"; the type of the members of a null α is \"the type to which x belongs when 'x ∈ α' is significant\""
  },
  {
   "on": [
@@ -43,6 +43,28 @@
  },
  {
   "on": [
+   "63·16"
+  ],
+  "page": "p. 421",
+  "quote": "it \"is vital to the whole theory of types\""
+ },
+ {
+  "on": [
+   "63·16",
+   "63·181"
+  ],
+  "page": "p. 420",
+  "quote": "\"two ranges of significance which overlap are identical, and two different ranges of significance have no member in common\""
+ },
+ {
+  "on": [
+   "63·18"
+  ],
+  "page": "p. 239, on ✱24·52",
+  "quote": "\"The assumption that there is something is involved in the use of the real variable, which would otherwise be meaningless\""
+ },
+ {
+  "on": [
    "63·31"
   ],
   "page": "p. 424",
@@ -50,10 +72,35 @@
  },
  {
   "on": [
+   "63·32"
+  ],
+  "page": "p. 420",
+  "quote": "\"s'κ (if κ is a class of classes) is of the next type below that of κ\""
+ },
+ {
+  "on": [
+   "63·383",
+   "63·41",
+   "63·42",
+   "63·43",
+   "63·44"
+  ],
+  "page": "p. 421",
+  "quote": "\"We shall have generally tᵐ'tⁿ'κ = tᵐ⁺ⁿ'κ, where we may count suffixes as negative indices\""
+ },
+ {
+  "on": [
    "63·5"
   ],
   "page": "p. 421",
   "quote": "with ✱63·51 to ·57 it gives \"transformations which enable us to express any relation of type, as between class and members or members of members or etc., that is likely to occur in practice\""
+ },
+ {
+  "on": [
+   "63·61"
+  ],
+  "page": "p. 420",
+  "quote": "\"ι'x is always of the next type above that of x\""
  },
  {
   "on": [
@@ -136,8 +183,15 @@
   "on": [
    "65·13"
   ],
-  "page": "pp. 434 and 435",
+  "page": "p. 434",
   "quote": "\"β is supposed to be a typically ambiguous symbol\"; a symbol such as 1 in α = t'x ∩ 1 \"must, for significance, be determined as meaning that 1 which is of the same type as α\""
+ },
+ {
+  "on": [
+   "65·13"
+  ],
+  "page": "p. 435",
+  "quote": "\"t'x ∩ 1 is typically definite when x is given, whereas 1 is typically ambiguous\""
  },
  {
   "on": [

@@ -78,7 +78,7 @@ unless they are to be of one kind.
 | −α | α is a class of things of some kind | a class of things of that kind | it "consists of all objects, of the type next below α, which are not members of α" (p. 217) |
 | α ∪ β, α ∩ β | α and β are classes of things of one kind | a class of things of that kind | from their definitions (✱22·02·03), with one x |
 | ι'x | nothing | a class of things of the kind of x | "always of the next type above that of x" (p. 420) |
-| ι | nothing | a relation of classes of things of the kind assigned to things of that kind | from its definition as the R⃗ of identity (✱51·01), and from the row for ι'x |
+| ι | nothing | a relation of classes of things of the kind assigned to things of that kind | from its definition as the R⃗ of identity (✱51·01); if R is homogeneous, R⃗ and its companion R⃖ are not, "but relate a class to objects of the type of its members" (p. 256) |
 | s'κ | κ is a class of classes of things of some kind | a class of things of that kind | "It is required for the significance of p'κ and s'κ that κ should be a class of classes" (p. 319); s'κ is "of the next type below that of κ" (p. 420) |
 | D'R, ᗡ'R | R is a relation | a class of things of the kind of its referents, of its relata | R "is of the same type as t₀'D'R ↑ t₀'ᗡ'R" (p. 429) |
 | C'R | R is a relation of things of one kind to things of the same kind | a class of things of that kind | "the field is only significant when R is a homogeneous relation" (p. 260) |
@@ -89,7 +89,7 @@ unless they are to be of one kind.
 | x ↓ y | nothing | a relation of things of the kind of x to things of the kind of y | from its definition, ι'x ↑ ι'y (✱55·01) |
 | R ∩̇ S | R and S are relations of things of the same two kinds | a relation of that kind | from its definition (✱23·02), with one x and one y |
 | ṡ'λ | λ is a class of relations of things of some two kinds | a relation of that kind | "should be a class of relations", PM says of λ in ✱53·21, where ṡ'λ occurs with ṗ'λ (p. 370) |
-| Cl'α | α is a class of things of some kind | a class of such classes | the class of all sub-classes of α, from its definition (✱60·01), with one kind for β and α in β ⊂ α |
+| Cl'α | α is a class of things of some kind | a class of such classes | the class of all sub-classes of α, from its definition (✱60·01), with one kind for β and α in β ⊂ α; in Cl ex'Λ = Λ ∩ Cls (✱60·33) the Λ on the right "is of higher type than the Λ on the left" (p. 408) |
 | Rl'P | P is a relation | a class of relations of the kind of P | from its definition (✱61·01), with one kind for R and P in R ⪽ P; Rl'(t₀'α ↑ t₀'β) is the type of the relations "whose referents are of the type of members of α while its relata are of the type of members of β" (p. 429) |
 
 The first three columns say what the library does, where these signs have had these types from the start. Much on this

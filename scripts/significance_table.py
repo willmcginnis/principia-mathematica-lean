@@ -199,6 +199,7 @@ def kinds(c):
     return ", ".join(f"{a}: {b}" for a, b in c)
 
 
+GROUND = {"shape": "shape", "law": "law", "thing": "if something"}
 ORDINAL = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh"]
 
 
@@ -236,7 +237,7 @@ def tables(table, defs, remarks):
             if r["number"].startswith(ch):
                 k = kinds(r["shown"]) + (f"; [{kinds(r['hidden'])}]" if r["hidden"] else "")
                 lines.append(f"| ✱{r['number']} | {r['page']} | {show(from_body(r['body']))} | {k} | {sides(r)} | "
-                             f"{r['ground']} | {'; '.join(said.get(r['number'], []))} |")
+                             f"{GROUND[r['ground']]} | {'; '.join(said.get(r['number'], []))} |")
         out[ch] = "\n".join(lines)
     book = printed()
     lines = ["| No. | p. | As printed | Kind of the thing defined | Kinds of the letters | PM on this |",

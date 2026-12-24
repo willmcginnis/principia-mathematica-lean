@@ -8,8 +8,8 @@ import PM.Types.Star63To65
     eleven propositions the kinds of the occurrences are the same, because the proposition could not be read otherwise.
     In ✱65·15, a product of two identities, the R of the first and the R of the second may be of different kinds
     (`occurrence_kinds`, `check_two_determinations65_15`).
-  - `cited`: three Dem.s in ✱63 and ✱64 cite a proposition that cannot be read everywhere where what is proved can be
-    read. In each the part that is used can (`cites63_391`, `cites64_62`, `cites64_63`).
+  - `Narrower`: three Dem.s in ✱63 and ✱64 cite a proposition for a part of it. The part can be read wherever what is
+    proved can be read, and the whole cannot (`cites63_391`, `cites64_62`, `cites64_63`).
   - `check_note63_31`: PM's note on the use of ✱10·221 in the Dem. of ✱63·31 (p. 424).
 
   Every declaration here uses no axiom.
@@ -149,7 +149,8 @@ theorem check_two_determinations65_15 : ∃ Γ : Kinds, Compat Γ (.imp (x ∈�
   Whether the premisses of a proof can be read wherever its conclusion can is not to be seen from the table alone: it
   depends on what is put for the letters of the proposition cited. These three were found by reading the Dem.s of the
   three chapters. In each the citation is to a chain of equivalences or a product, of which one part is used, and
-  another part asks for more. PM says so of ✱64·231 (p. 429), and does not say it where it is cited. -/
+  another part asks for more. PM often cites a whole number for one part, and says of ✱64·231 that what its last part
+  asks for "is not required by the rest of the proposition" (p. 429). -/
 
 /-- p can be read at some assignment at which q cannot, and wherever p can be read, q' can. -/
 def Narrower (p q q' : Form) : Prop := (∃ Γ, Compat Γ p ∧ ¬ Compat Γ q) ∧ ∀ Γ, Compat Γ p → Compat Γ q'

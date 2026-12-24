@@ -629,9 +629,10 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   that finds the conditions (`find`), with the proof that it is right.
   Five more are about ✱63 to ✱65 ([SIGNIFICANCE_63_65.md](SIGNIFICANCE_63_65.md)). `Star63To65.lean`: 109 propositions as
   printed, the kinds at which each can be read (`table_kinds`), and that it is then true, for three of them if there is
-  something of every type (`table_true`). `KindConditions.lean` and `TrueByShape.lean`: the two checks behind this.
-  `RangeOfSignificance.lean`: the six propositions with a general φ or f. `Star63To65Notes.lean`: the definitions, the
-  ambiguous letters of ✱65, and three proofs that cite more than can be read.
+  something of the type in question (`table_true`, `exists63_18`). `KindConditions.lean` and `TrueByShape.lean`: the
+  two checks behind this. `RangeOfSignificance.lean`: the six propositions with a general φ or f, and what "the same
+  typical determination for x and for y" (p. 421) comes to. `Star63To65Notes.lean`: the definitions, the ambiguous
+  letters of ✱65, and three proofs that cite a proposition for a part of it, where the whole cannot always be read.
 
 ## Models
 
