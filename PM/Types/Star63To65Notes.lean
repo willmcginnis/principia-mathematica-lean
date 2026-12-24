@@ -212,6 +212,10 @@ theorem samePattern_mem {L : Cond} : {J : List (Nat × Nat)} → samePattern L J
 /-- The letters of the list are occurrences of one symbol: those of one kind have one value. -/
 def OneSymbol {V : Ty → Type} {Γ : Kinds} (ρ : Env V Γ) (L : List Nat) : Prop :=
   ∀ m n, inList m L = true → inList n L = true → ∀ h : Γ.letter m = Γ.letter n, ρ m = h ▸ ρ n
+/-- The letters of L being the occurrences of one symbol in p, p is true wherever it can be read: a theorem at every
+    assignment of kinds, for all admissible values at which occurrences of one kind have one value. -/
+def EverywhereOneSymbol (p : Form) (L : List Nat) : Prop := ∀ ⦃V : Ty → Type⦄ (S : Sys V) [Reducibility S] (Γ : Kinds)
+  (r : PReads Γ p) (ρ : Env V Γ), (∀ n, QThm S (QF.symGiven (ρ n))) → OneSymbol ρ L → QThm S (r.den ρ)
 /-- With one letter for the occurrences of one pattern the eleven are true wherever they can be read. -/
 theorem joined_true : ∀ a, a ∈ occurrences → Everywhere (a.form.join a.joins) := by
   intro a h
@@ -229,9 +233,7 @@ theorem joined_true : ∀ a, a ∈ occurrences → Everywhere (a.form.join a.joi
 /-- **✱65 as PM reads it.** Let each occurrence of the ambiguous symbol have a kind and a value of its own, and let those
     of one kind have one value. Then each of the eleven is a theorem wherever it can be read, for all admissible values.
     In ✱65·15 the first two occurrences and the last two may then have different kinds, and different values. -/
-theorem occurrences_true : ∀ a, a ∈ occurrences → ∀ {V : Ty → Type} {S : Sys V} [Reducibility S] {Γ : Kinds}
-    (r : PReads Γ a.form) {ρ : Env V Γ}, (∀ n, QThm S (QF.symGiven (ρ n))) → OneSymbol ρ a.symbol.keys →
-      QThm S (r.den ρ) := by
+theorem occurrences_true : ∀ a, a ∈ occurrences → EverywhereOneSymbol a.form a.symbol.keys := by
   intro a ha V S _ Γ r ρ hρ one
   have c := all_true (l := occurrences) (f := fun a => joinable a.joins a.form && samePattern a.symbol a.joins)
     (by decide +kernel) a ha

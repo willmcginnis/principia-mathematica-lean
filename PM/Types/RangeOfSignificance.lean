@@ -254,7 +254,8 @@ def Form.Same (p : Form) (Γ Γ' : Kinds) : Prop := (∃ ls ss, p.within ls ss =
 
 /-- D is a typical determination of φẑ under Γ. φẑ can be read at D, and the letters that are not apparent in it have in
     D the kinds that Γ gives them. What D settles is the kind of ẑ, those of the apparent letters, and those that belong
-    to the numbers of V, Λ, 1, 2 and ι. PM does not define the word; this is our reading of pp. 420 and 421. -/
+    to the numbers of V, Λ, 1, 2 and ι. PM does not define the word; this is our reading of pp. 420 and 421. It is right
+    only if the apparent letters have names of their own (the head of the file; `check_bound_names`). -/
 structure Determination (Γ : Kinds) (p : Form) (z : Nat) (D : Kinds) : Prop where
   /-- φẑ can be read with these kinds. -/
   reads : Compat D p
@@ -1043,15 +1044,14 @@ theorem not_true_part : (¬ ∀ Γ, FixesKind Γ another 0) ∧ ¬ Everywhere (.
     | 0 => qgivenNull
     | _ + 1 => (Arg.isKind (S := redOnly oneModel.den) (.ind .ind)).red_p (show oneModel.den .ind from ()))
 
-/-- In the structure with one individual, "there are no couples of individuals" is a theorem of every system with ✱12·1
-    and ✱12·11: any two individuals are identical. -/
-theorem no_couples (S : Sys oneModel.den) [Reducibility S] : QThm S (.neg (twoOf oneModel.den .ind)) :=
-  have no : ∀ {a : Ty} {F : oneModel.den a → QF oneModel.den}, (∀ x, QThm S (.neg (F x))) → QThm S (.neg (ex F)) :=
+/-- If any two things of the type a are identical, there are no couples of them: ∼∃!2 (✱54·101). -/
+theorem no_couples [Reducibility S] {a : Ty} (h : ∀ x y : V a, QThm S (ident x y)) : QThm S (.neg (twoOf V a)) :=
+  have no : ∀ {b : Ty} {F : V b → QF V}, (∀ x, QThm S (.neg (F x))) → QThm S (.neg (ex F)) :=
     fun h => QThm.mp (q10_11 h) (qiffMpr (q10_252 _))
-  have mt : ∀ {p q : QF oneModel.den}, QThm S (.neg q) → QThm S (imp p q) → QThm S (.neg p) :=
+  have mt : ∀ {p q : QF V}, QThm S (.neg q) → QThm S (imp p q) → QThm S (.neg p) :=
     fun h i => QThm.mp h (QThm.mp i (QL.t2_16 _ _))
-  no fun α => mt (no fun x => no fun _ => mt (QThm.mp (q13_15 x) (QL.t2_12 _)) (QL.t3_26 _ _))
-    (qiffMp (q54_101 (Arg.app (.cls (.ind .ind)) α)))
+  no fun α => mt (no fun x => no fun y => mt (QThm.mp (h x y) (QL.t2_12 _)) (QL.t3_26 _ _))
+    (qiffMp (q54_101 (Arg.app (.cls (.ind a)) α)))
 /-- (ẑ = a) . ∃!2, "z is a, and there are couples": a is the letter 1, and 0 the number of 2 -/
 def sameAndCouples : Form := .and (.eq (.letter 0) (.letter 1)) (.ex (.two 0))
 /-- **To be determinate in its argument is not enough for ✱63·107.** In (ẑ = a) . ∃!2 the kind of ẑ is settled by a, and
@@ -1091,7 +1091,7 @@ theorem check_couples :
     · exact q10_11 fun φ => qandI (q13_15 (show oneModel.den .ind from ())) (couple_infers 1 0 1 rfl rfl e
         (Env.given_put hρ ((Arg.isKind _).red_p φ)))
     · exact qandI (q13_15 (show oneModel.den .ind from ())) (couple_infers 1 0 1 rfl rfl e hρ)
-    · exact QThm.mp (no_couples S) (QThm.mp (QL.t3_27 _ _) (QL.t2_16 _ _))
+    · exact QThm.mp (no_couples (a := .ind) fun x _ => q13_15 x) (QThm.mp (QL.t3_27 _ _) (QL.t2_16 _ _))
 
 /-! ## PM's uses of ✱63·12, ·13 and ·108 -/
 

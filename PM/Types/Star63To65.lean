@@ -21,13 +21,14 @@ import PM.Types.KindConditions
     test of PM/Types/TrueByShape.lean. `law`: it does not, and is proved here from propositions of the library. `thing`:
     it is true wherever it can be read if there is something of every type, and false of classes of individuals if there
     are no individuals. These are the three with ∃! before a type of which no member is named (✱63·18, ·181, ·382).
-  - `exists63_18`, `exists63_181`, `exists63_382`: what these three ask for, exactly. Each is equivalent to ∃!V for the
-    one type in question, which is ✱24·52. That is a theorem as soon as one thing of the type is given (`exists_univ`),
-    and without any condition if the type is one of classes or of relations (`exists_univ_cls`, `exists_univ_rel`).
+  - `exists63_18`, `exists63_181`, `exists63_382`: what these three ask for, exactly. The system proves each equivalent
+    to ∃!V for the one type in question, which is ✱24·52. That is a theorem as soon as one thing of the type is given
+    (`exists_univ`), and without any condition if the type is one of classes or of relations (`exists_univ_cls`,
+    `exists_univ_rel`).
 
   What this is not. The conditions are read off the rules in `Reads` and `PReads`, the types that this library gives to
-  the signs (docs/SIGNIFICANCE.md has them as a table). That t'x, t₀'α and the others stand for the class V of their
-  kind is one fact, and it is what most rows marked `shape` repeat. Nothing here counts as a proof of a proposition of
+  the signs (docs/SIGNIFICANCE.md has them as a table). The proofs of the rows marked `shape` repeatedly use one fact,
+  that t'x, t₀'α and the others stand for the class V of their kind. Nothing here counts as a proof of a proposition of
   ✱63 to ✱65: these chapters are not formalized.
 
   Every declaration here uses no axiom.
@@ -732,9 +733,9 @@ end Exists
 /-- the formulas of the rows marked `thing`: ✱63·18, ·181 and ·382 -/
 def thingForms : List Form := [∃!ₛ t₀ʻα, links [α ⊂ₛ t₀ʻβ, β ⊂ₛ t₀ʻα, ∃!ₛ t₀ʻα ∩ₛ t₀ʻβ, t₀ʻα =ₛ t₀ʻβ], ∃!ₛ t₁ʻκ]
 /-- Without individuals ✱63·18 can be read of a class of individuals and is not true, and so with ✱63·181, of two such
-    classes, and with ✱63·382, of a class of such classes. PM has ✱63·18 by ✱10·25, "(x) . φx . ⊃ . (∃x) . φx", and says where the assumption comes from: "The
-    assumption that there is something is involved in the use of the real variable, which would otherwise be
-    meaningless" (p. 239, on ✱24·52). -/
+    classes, and with ✱63·382, of a class of such classes. PM has ✱63·18 by ✱10·25, "(x) . φx . ⊃ . (∃x) . φx", and
+    says where the assumption comes from: "The assumption that there is something is involved in the use of the real
+    variable, which would otherwise be meaningless" (p. 239, on ✱24·52). -/
 theorem not_everywhere_thing : ∀ p, p ∈ thingForms → ¬ Everywhere p := by
   have g : ∀ n : Nat, QThm (redOnly emptyModel.den) (symGiven (symNull : Sym emptyModel.den (.cls (.ind .ind)))) :=
     fun _ => qgivenNull
