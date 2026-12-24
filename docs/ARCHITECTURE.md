@@ -591,10 +591,10 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   for individuals on the third reading, by putting other letters for letters (`pred_38_3`). `Far.lean`, `FromFacts.lean`, `NotGiven.lean`, `NotGivenClasses.lean`
   and `NotGivenBoth.lean`: 51 refutations with matrices as functions of functions, in structures where some of D, ᗡ, C, F, sg, gs, R⃗ and R_∈ are
   given and others are not. `Closed.lean`, `NoProduct.lean` and `NoImage.lean`: 47 with matrices as functions of individuals, where a product R | S or an image
-  R‘‘β is not given. `Contexts.lean`: two extensions of the systems, by F!{x̂(xRy)} as a function of y (`withContexts`) and by all statements about a class that is
-  defined by such a formula (`withStatements`). `LimitContexts.lean`: refutations by meta code, for the first reading so extended.
-  `EmptyGiven.lean`: where α = Λ is given as a function of α, these statements give every function with apparent variables for individuals.
-  `WithContexts.lean`: the 22 propositions that the extensions make theorems (`contexts_37_43`, `statements_34_35`).
+  R‘‘β is not given. `Contexts.lean`: two extensions of the systems, by F!{x̂(xRy)} as a function of y (`withContexts`) and by all formulas that ∼ and ∨ build from
+  elementary propositions, φ!x, R!(x, y) and F!{ẑφz}, φz being such a formula again (`withStatements`). `LimitContexts.lean`: refutations by meta code, for the
+  first reading so extended. `EmptyGiven.lean`: where α = Λ is given as a function of α, these formulas give every function whose apparent variables are for
+  individuals. `WithContexts.lean`: the 22 propositions that the extensions make theorems (`contexts_37_43`, `statements_34_35`).
 
 ## Models
 

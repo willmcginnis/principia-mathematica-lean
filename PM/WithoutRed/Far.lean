@@ -7,7 +7,7 @@ import PM.WithoutRed.Symbols
 
   By ✱21·08 a proposition about D, ᗡ, C, F, R⃗, R⃖, R_∈, sg or gs says first that the relation is given: that some φ!(α̂, R̂) has the values of
   its defining function. In the structure of PM/WithoutRed/Entries.lean none of them is given, and many propositions hold there because neither
-  side does. To see what fails with matrices alone, one needs structures in which one of them is given and another is not.
+  side does. In the structures of this file one of them is given and another is not.
 
   Here every function of individuals is predicative, whatever its values. Of the functions of classes, of relations and of classes of
   relations, those are predicative that are in the end the same: for some n, they have one value for all that is far out to the degree n. What is

@@ -108,7 +108,7 @@ def extended(row, key, extension):
 
 
 def extensions(rows):
-    out = ["| Reading | N | S | N, with F!{x̂(xRy)} and F!{ŷ(xRy)} | S | N, with all such statements | S |", "|---|---|---|---|---|---|---|"]
+    out = ["| Reading | N | S | N, in the narrower extension | S | N, in the wider | S |", "|---|---|---|---|---|---|---|"]
     out += rows_of([name, *(count(rows, key, v) for v in "NS"), *(sum(extended(r, key, e) == v for r in rows) for e in EXTENSIONS for v in "NS")]
                    for key, name in READINGS)
     return "\n".join(out)

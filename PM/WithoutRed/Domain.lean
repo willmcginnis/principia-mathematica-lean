@@ -539,7 +539,7 @@ theorem not_37_43_individuals (Sf : (V : Ty → Type) → Sys V) (hS : ∀ V, Ma
 where
   member {V : Ty → Type} {S : Sys V} (β : V (Ty.pred1 .ind)) (R : V (Ty.pred2 .ind .ind)) (a b : V .ind) :
     QThm S (imp (QF.and (.all fun y => iff (.app1 β y) (cdomOf R y)) (.app2 R a b)) (clsNonempty (pf β))) := byLogic% 1000
-/-- ✱34·35 `∃!R . ᗡ‘R ⊂ D‘P . ⊃ . ∃!(R | P)` fails there: R is the same relation, and P holds between all individuals. -/
+/-- ✱34·35 `∃̇!R . ᗡ‘R ⊂ D‘P . ⊃ . ∃̇!R | P` fails there: R is the same relation, and P holds between all individuals. -/
 theorem not_34_35_individuals (Sf : (V : Ty → Type) → Sys V) (hS : ∀ V, MatrixIndividuals (Sf V)) :
     ¬ ∀ (V : Ty → Type) (R P : V (Ty.pred2 .ind .ind)), QThm (Sf V)
       (imp (QF.and (relNonempty (pf2 R)) (descCls (ᗡ ʻ pf2 R) fun β => descCls (𝐃 ʻ pf2 P) fun α => β ⊂ α)) (relNonempty (pf2 R ❘ pf2 P))) := fun h =>

@@ -9,8 +9,9 @@ import PM.WithoutRed.Entries
   functions that have the same values, as is so of what is said of classes. An argument is always a variable in this library, so that only the first can be written in it.
 
   `withContexts S` is the system that grants what S grants, and besides F!{x̂(xRy)} as a function of y and F!{ŷ(xRy)} as a function of x, for all predicative F and
-  R between individuals. This file says within which bounds it is if S is one of the systems for the three readings. A proposition that fails within such a
-  bound then fails also if these statements are granted.
+  R between individuals. `withStatements S` grants more: as functions of one and of two individuals all formulas built by ∼ and ∨ from elementary propositions, φ!x,
+  R!(x, y) and F!{ẑφz}, where F is a function of one argument and φz again such a formula, with one more place (`St`). This file says within which bounds the two
+  are if S is one of the systems for the three readings. A proposition that fails within such a bound then fails also if these statements are granted.
 
   `MatricesOnly` puts no limit on functions of individuals, and `FirstOrderOnly` (PM/WithoutRed/Periodic.lean) counts these statements among the functions that it
   allows, with any F and with a formula in the place of xRy. The other two are for the first reading. `MatrixContexts` allows as functions of one or of two

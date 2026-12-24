@@ -127,13 +127,13 @@ theorem contexts_37_12 : isTheorem% q37_12 ForContexts := fun V S hS R Q =>
   have l (h a b : QF V) : QThm S (imp (imp a h) (imp (imp b h) (imp (imp h (iff a b)) (iff a b)))) := byLogic% 1000
   QThm.mp (hS.under (domains_37_12 _ _ forDomains R Q)) (QThm.mp (qsyl h2 (EmptyGiven.of_eps hS.low R)) (QThm.mp (qsyl h1 (EmptyGiven.of_eps hS.low R)) (l _ p q)))
 /-! ## Where statements about classes given by formulas are granted -/
-/-- ✱34·35 `∃!R . ᗡ‘R ⊂ D‘P . ⊃ . ∃!(R | P)` -/
+/-- ✱34·35 `∃̇!R . ᗡ‘R ⊂ D‘P . ⊃ . ∃̇!R | P` -/
 theorem statements_34_35 : isTheorem% q34_35 ForStatements := fun _ _ hS R P =>
   premiss (qsyl (QL.t3_27 _ _) (desc_convD R _)) (EmptyGiven.of_convD hS.low) (hS.under ((forIndividuals% q34_35) forIndividuals R P))
-/-- ✱34·351 `∃!R . D‘R ⊂ ᗡ‘P . ⊃ . ∃!P | R` -/
+/-- ✱34·351 `∃̇!R . D‘R ⊂ ᗡ‘P . ⊃ . ∃̇!P | R` -/
 theorem statements_34_351 : isTheorem% q34_351 ForStatements := fun _ _ hS R P =>
   premiss (qsyl (QL.t3_27 _ _) (desc_D R _)) (EmptyGiven.of_D hS.low) (hS.under ((forIndividuals% q34_351) forIndividuals R P))
-/-- ✱34·361 `∃!R . D‘R ⊂ ᗡ‘P . ᗡ‘R ⊂ D‘Q . ⊃ . ∃!P | R | Q` -/
+/-- ✱34·361 `∃̇!R . D‘R ⊂ ᗡ‘P . ᗡ‘R ⊂ D‘Q . ⊃ . ∃̇!P | R | Q` -/
 theorem statements_34_361 : isTheorem% q34_361 ForStatements := fun _ _ hS P R Q =>
   premiss (qsyl (QL.t3_27 _ _) (desc_convD R _)) (EmptyGiven.of_convD hS.low) (hS.under ((forIndividuals% q34_361) forIndividuals P R Q))
 /-- ✱34·73 `C‘P ∩ C‘Q = Λ . ⊃ . (P ⊍ Q)² = P² ⊍ Q²` -/
