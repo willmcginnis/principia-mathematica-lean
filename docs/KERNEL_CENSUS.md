@@ -86,8 +86,8 @@ features of the derivations true, and the list of declarations used at a univers
   finite structure (all three are named under the dynamic tables below). The check theorems of PM/Statements.lean
   (`check_s2_01_tautology` …) evaluate the truth tables of ✱1–✱5 (`decide`). The bound `rfl` given to
   `PM.Pf.hy` computes `Nat.ble` on list lengths.
-- **In its re-checks, the kernel never unfolded an opaque constant, and in the closure of D no theorem.** Seven
-  metatheorems of PM/WithoutRed/ (`constS_sound` among them) unfold one, core's `Eq.symm`. The kernel did unfold definitions that the
+- **In its re-checks, the kernel never unfolded an opaque constant, and only one theorem, core's `Eq.symm`.** Eleven
+  declarations of PM/WithoutRed/ unfold it (`constS_sound` among them), and two of them, `fi_written` and `fi_written2`, are in the closure of D. The kernel did unfold definitions that the
   elaborator treats as `@[irreducible]` (`Nat.modCore`, in core lemmas), and the Lean definitions behind
   `@[extern]` (`Array.push`, `ByteArray.push`, `Char.ofNatAux`, `Nat.add` …), not the compiled code. No
   declaration anywhere in these closures names `Lean.ofReduceBool` or `Lean.ofReduceNat`, the kernel's
