@@ -81,6 +81,8 @@ plain premises and the variable.
 others, is replaced by `True` (a class argument is removed) in a copy of its source file. The copy is cut
 after the theorem and compiled. A tactic proof can find another route where the term analysis sees a use.
 A copy on which Lean neither succeeds nor reports an error, because it was killed for instance, fails the run.
+A helper in a `where` clause is judged by its own proof. The proof that calls it stands above it and no longer fits the
+changed signature, whether or not the helper needs the hypothesis.
 
 **Part 2: statement mutants.** The targets are:
 

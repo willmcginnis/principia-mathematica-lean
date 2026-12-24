@@ -297,6 +297,32 @@ def tactic_proof(h):
     return re.search(r"(:=|=>)\s*(by\b|.*<\|\s*by\b)", body) is not None or "\n  by" in body
 
 
+COMMANDS = ("theorem", "lemma", "def", "abbrev", "instance", "private", "protected", "noncomputable", "@[")
+
+
+def command_start(L, line):
+    """The line (from 1) on which the command begins that has the declaration at `line`: `line` itself, or, for a
+    helper of a `where` clause, which is indented, the line of the theorem or definition that it belongs to."""
+    k = line
+    while k > 1 and (L[k - 1][:1].isspace() or (k < line and not L[k - 1].startswith(COMMANDS))):
+        k -= 1
+    return k
+
+
+def judge_hypothesis(h, L, rc, errs):
+    """What Lean's errors (their lines) in a copy say: `compiles`, whether the declaration's own proof is accepted
+    without the hypothesis, and `harness`, an error before the command it stands in, which no edit of ours can
+    explain. A helper of a `where` clause is called by the proof above it. That proof no longer fits the changed
+    signature, whether or not the helper needs the hypothesis: such an error is counted under `callers` and is no
+    verdict on the helper."""
+    start = command_start(L, h["line"])
+    first = h["line"] if start < h["line"] else h["line"] - 1
+    own = [n for n in errs if n >= first]
+    harness = any(n < start - 1 for n in errs)
+    return {"compiles": not own and (rc == 0 or bool(errs)), "harness": harness,
+            "callers": 0 if harness else len(errs) - len(own)}
+
+
 def run_hyps(hyps, jobs):
     tactic = [h for h in hyps if tactic_proof(h)]
     term = [h for h in hyps if not tactic_proof(h)]
@@ -315,9 +341,8 @@ def run_hyps(hyps, jobs):
         work.append((h, why, path))
     with cf.ThreadPoolExecutor(jobs) as ex:
         for (h, why, path), (rc, errs, out) in zip(work, ex.map(lambda w: lean(w[2]), work)):
-            before = any(n < h["line"] - 1 for n in errs)
             stopped = no_verdict(rc, errs, out) or ("Lean stopped at a limit" if gave_up(out) else None)
-            results.append({**h, "why": why, "compiles": rc == 0 and not errs, "harness": before,
+            results.append({**h, "why": why, **judge_hypothesis(h, module_lines(h["module"]), rc, errs),
                             "noVerdict": stopped, "file": str(path.relative_to(ROOT))})
     return results
 
