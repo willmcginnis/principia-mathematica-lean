@@ -90,23 +90,38 @@ import PM.Exotic
 import PM.IdentLowest
 -- the forms of the axiom of reducibility that PM compares with ✱12·1 (Introduction pp. 60–62): systems
 -- with further primitive propositions, "any combination or disjunction of predicates", functions of a
--- fixed n-th order, and why classes as objects are not stated; two-valued structures used for them
+-- fixed n-th order, and the axiom from the existence of classes; two-valued structures used for them
 import PM.Reducibility.Extension
 import PM.Reducibility.Combination
 import PM.Reducibility.NthOrder
 import PM.Reducibility.Classes
+import PM.Reducibility.ClassTypes
+import PM.Reducibility.ExistenceOfClasses
+import PM.Reducibility.ClassContrasts
 import PM.Models.Tables
--- which propositions need ✱12·1, ✱12·11 (docs/REDUCIBILITY_MAP.md)
+-- which propositions need ✱12·1, ✱12·11 (docs/REDUCIBILITY_MAP.md, docs/REDUCIBILITY_MAP_RELATIONS.md)
 import PM.WithoutRed.Selected
 import PM.WithoutRed.NoComprehension
-
+import PM.WithoutRed.Domain
+import PM.WithoutRed.EveryReading
+import PM.WithoutRed.Given
+import PM.WithoutRed.Assigned
+import PM.WithoutRed.Tagged
+-- typical ambiguity as a theorem about derivations, about finite proofs, and for things of any kind in
+-- the place of individuals (docs/TYPICAL_AMBIGUITY.md)
+import PM.Types.Raise
+import PM.Types.Finite
+import PM.Types.Examples
+import PM.Types.Significance
+import PM.Types.SignificancePilot
+import PM.Types.TypeFinding
 /-!
   Entry file for Volume I of Principia Mathematica (1910): ✱1–✱97, as far as built (✱1–✱5, ✱9–✱14,
   ✱20–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70–✱73, all but a few propositions). It imports the propositional part, the quantifier base, the
   opt-in rules (PM/Rules/), the styles of predicativity (PM/Pred/), the named systems, the semantics, the
   chapters, and results about the system, among them those on the other forms of the axiom of
-  reducibility (PM/Reducibility/). Volumes II and III will get their own entry files (PM/Vol2.lean,
-  PM/Vol3.lean).
+  reducibility (PM/Reducibility/) and on types (PM/Types/). Volumes II and III will get their own entry
+  files (PM/Vol2.lean, PM/Vol3.lean).
 
   Which theorem needs which rule is in its signature (`[Reducibility S]`, `[Comprehension S]`);
   docs/VERIFICATION.md has the table, and RedCheck.lean cross-checks it against the proofs.

@@ -526,7 +526,7 @@ end LedgerCheck
       opens := opens.push id
       continue
     unless env.contains c do
-      -- ✱9·14, ✱9·15, ✱9·131, ✱9·6–✱9·63 are built into the syntax and not stated
+      -- ✱9·14, ✱9·15, ✱9·131, ✱9·6–✱9·63 are not stated (PM/Found9/Syntax.lean says what is built in)
       if method == some "not stated" then
         notStated := notStated + 1
       else
@@ -557,7 +557,7 @@ end LedgerCheck
             let u := if alts.size == 1 then alts[0]! else e
             unless unused.contains ("star9f", id, u) do
               unused := unused.push ("star9f", id, u); unusedField := unusedField.push f
-  logInfo m!"✱9 ledger: {rows} rows checked against their proofs ({notStated} rows not stated, built into the syntax; {opens.size} open: {opens}); {bad.size} propositions used but not listed"
+  logInfo m!"✱9 ledger: {rows} rows checked against their proofs ({notStated} rows on types and significance, not stated; {opens.size} open: {opens}); {bad.size} propositions used but not listed"
   unless missing.isEmpty do logError m!"{path}: rows with no declaration of that name: {missing}"
   for b in bad do logError m!"not listed in its ledger row: {b}"
   reportUnused "✱9 ledger" (knownUnused.filter (·.1 == "star9f")) unused unusedField

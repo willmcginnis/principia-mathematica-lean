@@ -1059,8 +1059,8 @@ class ProgressRecord(unittest.TestCase):
         m = re.search(r"ledgers: (\d+) rows checked against their proofs", out)
         self.assertIsNotNone(m, out[-2000:])
         self.assertEqual(counted["ledgercheck"]["count"], int(m.group(1)))
-        m = re.search(r"✱9 ledger: (\d+) rows checked against their proofs \((\d+) rows not stated, built into "
-                      r"the syntax; (\d+) open", out)
+        m = re.search(r"✱9 ledger: (\d+) rows checked against their proofs \((\d+) rows on types and "
+                      r"significance, not stated; (\d+) open", out)
         self.assertIsNotNone(m, out[-2000:])
         nine = counted["ledgercheck9"]
         self.assertEqual((nine["count"], nine["not_stated"], nine["open"]), tuple(int(x) for x in m.groups()))

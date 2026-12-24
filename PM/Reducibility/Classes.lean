@@ -10,7 +10,8 @@ import PM.Models.OwnVariables
   φẑ. Hence "φx̂" is equivalent to "x belongs to α." But "x belongs to α" is a statement containing no apparent
   variable, and is therefore a predicative function of x."
 
-  This claim is not stated here, because we found no faithful statement of its assumption over the types of
+  This claim is proved in PM/Reducibility/ClassTypes.lean, over types that include types of classes. It is not
+  stated here, because we found no faithful statement of its assumption over the types of
   PM/Quant.lean. The assumption is that, "given any function φẑ of whatever order, there is a class α
   consisting of just those objects which satisfy φẑ" (p. 60). PM adds that, "assuming that there is such an
   entity as the class α", the statement that x belongs to it "is of the first order, since it involves no
@@ -31,8 +32,8 @@ import PM.Models.OwnVariables
   condition. And if c is the type of the members, whatever formula ε is, `ClassAx ε` proves every formula, by
   the function ∼ε(x̂, x̂) (`classAx_inconsistent`; Russell's contradiction); it then gives ✱12·1 only
   because it gives everything. For x a function of type a, the types c other than a are not examined.
-  One way to state it would be to add a type of classes to `Ty` and "belongs to" to the formulas of `QF`, with
-  restrictions meant to keep them consistent; this is not built. Page 61 mentions "the contradictions, which
+  PM/Reducibility/ClassTypes.lean adds types of classes to those of `Ty` and "belongs to" to the formulas of
+  `QF`. Page 61 mentions "the contradictions, which
   require a more complicated treatment if classes are assumed". Every declaration here uses no axiom.
 -/
 namespace PM

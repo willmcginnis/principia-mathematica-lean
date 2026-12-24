@@ -14,6 +14,10 @@ import PM.Star21
   Both structures leave out predicative functions by one kind of condition, `Local1` and `Local2`: a predicative
   function does not tell apart two values that are near enough. What "near" means is given for each type by a `Dom`. For
   most types it is "the same" (`rigid`), and then the condition says nothing.
+
+  A `PStruct`, used in PM/WithoutRed/Exchange.lean, has propositions of Lean for the values of its functions, and says for each
+  formula what it comes to there (`PStruct.holds`). It is a `TStruct` whose truth values are of the form `ofProp P`, so its
+  soundness is a case of `TStruct.sound` (`PStruct.sound`).
 -/
 namespace PM
 namespace WithoutRed
@@ -129,6 +133,60 @@ theorem valid_and {p q : QF M.den} (h : (M.eval p).Valid) (k : (M.eval q).Valid)
 theorem absurd {p q : QF M.den} (h : (M.eval (imp p (.neg q))).Valid) (hp : (M.eval p).Valid) (hq : (M.eval q).Valid) : False :=
   TV.valid_mp hp h [] [] (Ext.refl []) (hq [])
 end TStruct
+
+/-! ## Structures whose functions have propositions of Lean for values -/
+set_option genInjectivity false in
+structure PStruct where
+  den : Ty → Type
+  ap1 : {a : Ty} → {k : Nat} → den (.fn1 a k) → den a → Prop
+  ap2 : {a b : Ty} → {k : Nat} → den (.fn2 a b k) → den a → den b → Prop
+namespace PStruct
+variable (M : PStruct)
+def toT : TStruct := ⟨M.den, fun f x => ofProp (M.ap1 f x), fun f x y => ofProp (M.ap2 f x y)⟩
+/-- What a formula comes to. Double negations stand where Lean, without its axiom of choice, does not leave them out. -/
+def holds : QF M.den → Prop
+  | .atom _ _ => False
+  | .app1 f x => ¬¬ M.ap1 f x
+  | .app2 f x y => ¬¬ M.ap2 f x y
+  | .neg p => ¬ holds p
+  | .or p q => ¬ (¬ holds p ∧ ¬ holds q)
+  | @QF.all _ τ φ => ∀ d : M.den τ, holds (φ d)
+private theorem neg_iff {x : TV} {P : Prop} (h : ∀ s, x.val s ↔ P) (s : List Bool) : x.neg.val s ↔ ¬ P :=
+  ⟨fun k p => k s (Ext.refl s) ((h s).mpr p), fun k t _ hx => k ((h t).mp hx)⟩
+theorem eval_iff : ∀ (p : QF M.den) (s : List Bool), (M.toT.eval p).val s ↔ M.holds p
+  | .atom _ _, _ => Iff.rfl
+  | .app1 _ _, _ => Iff.rfl
+  | .app2 _ _ _, _ => Iff.rfl
+  | .neg p, s => neg_iff (eval_iff p) s
+  | .or p q, s => neg_iff (x := (M.toT.eval p).neg.and (M.toT.eval q).neg)
+      (fun s => and_congr (neg_iff (eval_iff p) s) (neg_iff (eval_iff q) s)) s
+  | .all φ, s => ⟨fun h d => (eval_iff (φ d) s).mp (h d), fun h d => (eval_iff (φ d) s).mpr (h d)⟩
+theorem stable (p : QF M.den) (h : ¬¬ M.holds p) : M.holds p := match p, h with
+  | .atom _ _, h => h id
+  | .app1 _ _, h => fun k => h fun h => h k
+  | .app2 _ _ _, h => fun k => h fun h => h k
+  | .neg _, h => fun k => h fun h => h k
+  | .or _ _, h => fun k => h fun h => h k
+  | .all φ, h => fun d => stable (φ d) fun k => h fun h => k (h d)
+/-- Soundness, where each formula admitted by comprehension has the values of a function of the structure. -/
+theorem sound {S : Sys M.den} (red : S.red = false)
+    (w1 : S.compr = true → ∀ {a : Ty} {k : Nat} (ψ : M.den a → QF M.den), S.style.adm1 k ψ →
+      ∃ f : M.den (.fn1 a k), ∀ x, M.holds (ψ x) ↔ ¬¬ M.ap1 f x)
+    (w2 : S.compr = true → ∀ {a b : Ty} {k : Nat} (ψ : M.den a → M.den b → QF M.den), S.style.adm2 k ψ →
+      ∃ f : M.den (.fn2 a b k), ∀ x y, M.holds (ψ x y) ↔ ¬¬ M.ap2 f x y)
+    {p : QF M.den} (h : QThm S p) : M.holds p :=
+  (M.eval_iff p []).mp (M.toT.sound red (fun hc => fun ψ hψ => have ⟨f, h⟩ := w1 hc ψ hψ; ⟨f, fun x s => (M.eval_iff _ s).trans (h x)⟩)
+    (fun hc => fun ψ hψ => have ⟨f, h⟩ := w2 hc ψ hψ; ⟨f, fun x y s => (M.eval_iff _ s).trans (h x y)⟩) h [])
+/-! The connectives that PM defines. -/
+theorem holds_imp {p q : QF M.den} : M.holds (imp p q) ↔ (M.holds p → M.holds q) :=
+  ⟨fun h hp => M.stable q fun hq => h ⟨fun k => k hp, hq⟩, fun h k => k.1 fun hp => k.2 (h hp)⟩
+theorem holds_and {p q : QF M.den} : M.holds (QF.and p q) ↔ (M.holds p ∧ M.holds q) :=
+  ⟨fun h => ⟨M.stable p fun k => h fun h => h.1 k, M.stable q fun k => h fun h => h.2 k⟩, fun h k => k ⟨fun k => k h.1, fun k => k h.2⟩⟩
+theorem holds_iff {p q : QF M.den} : M.holds (iff p q) ↔ (M.holds p ↔ M.holds q) :=
+  M.holds_and.trans ⟨fun h => ⟨M.holds_imp.mp h.1, M.holds_imp.mp h.2⟩, fun h => ⟨M.holds_imp.mpr h.mp, M.holds_imp.mpr h.mpr⟩⟩
+theorem holds_ex {τ : Ty} {φ : M.den τ → QF M.den} : M.holds (ex φ) ↔ ¬¬ ∃ d, M.holds (φ d) :=
+  ⟨fun h k => h fun d hd => k ⟨d, hd⟩, fun h k => h fun ⟨d, hd⟩ => k d hd⟩
+end PStruct
 
 /-! ## Which functions a structure leaves out -/
 set_option genInjectivity false in

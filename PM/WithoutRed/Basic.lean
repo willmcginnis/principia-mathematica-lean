@@ -145,6 +145,9 @@ abbrev T : QF V := .or (.atom "p" []) (.neg (.atom "p" []))
 theorem T_thm : QThm S (T (V := V)) := QL.t2_11 _
 theorem iff_T {p : QF V} (h : QThm S p) : QThm S (iff p T) :=
   qiffI (QThm.mp T_thm (QL.t2_02 _ _)) (QThm.mp h (QL.t2_02 _ _))
+/-- A quantifier can go whose variable does not occur after it, if its type has a value z. -/
+theorem all_idle {τ : Ty} (z : V τ) (p : QF V) : QThm S (iff (.all fun _ : V τ => p) p) :=
+  qiffI (q10_1 (fun _ => p) z) (q10_11_21 fun _ => QL.t2_08 p)
 theorem all_T {τ : Ty} : QThm S (.all fun _ : V τ => T (V := V)) := q10_11 fun _ => T_thm
 
 /-- Under e ≡ "φ is formally equivalent to ψ". -/

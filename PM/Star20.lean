@@ -2,8 +2,8 @@ import PM.Star14
 /-!
   ✱20: general theory of classes (1910 print, pp. 196–210; summary pp. 196–199, definitions
   pp. 197–200, numbered propositions pp. 200–210). The print has 55 numbered propositions, ✱20·1 to
-  ✱20·81. 53 are proved here. ✱20·631 and ✱20·632 concern significance and are built into the syntax,
-  as ✱10·121 and ✱10·122 are (PM/Star10.lean).
+  ✱20·81. 53 are proved here. ✱20·631 and ✱20·632 concern significance and are built into the syntax:
+  fα is a formula for every class α of the right type, and there always is one, such as x̂(x = x).
 
   Statements are read from the Gutenberg #78050 transcription of the 1910 print (its formula source),
   not from the scan images. Each proof follows PM's Dem. line by line, or uses the propositions of PM's
@@ -65,7 +65,7 @@ import PM.Star14
   every expression of a class of terms that PM's notation forms (`ClsExpr`, `clsExpr_ext`; p. 200).
 
   Not formalized:
-  - ✱20·631, ✱20·632 (significance, built into the syntax as ✱10·121, ✱10·122 are). ✱20·62 and
+  - ✱20·631, ✱20·632 (significance, built into the syntax, as said above). ✱20·62 and
     ✱20·633, the analogues of the rules ✱10·11 and ✱11·07, are proved as rules (`q20_62`, `q20_633`).
   - E!(ια)(φα), which ✱20·56 uses, is not among PM's definitions; p. 206 keeps "the analogues of
     ✱20·01·02 and of ✱14·01" as definitions. `QF.exists1Cls` is the analogue of ✱14·02.
@@ -661,7 +661,7 @@ theorem q20_59 [Reducibility S] (φ : V a → QF V) (F : (V a → QF V) → QF V
 
 /-! ## ✱20·6–✱20·71: classes have the formal properties of individuals
 
-  ✱20·631 and ✱20·632 (significance) are built into the syntax, as ✱10·121 and ✱10·122 are. -/
+  ✱20·631 and ✱20·632 (significance) are built into the syntax: see the head of this file. -/
 
 /-- ✱20·6 `⊢ : (∃α) . fα . ≡ . ∼{(α) . ∼fα}` [✱4·2 . (✱20·071) . (✱10·01) . (✱20·07)]: the analogue of ✱10·01. -/
 theorem q20_6 (F : (V a → QF V) → QF V) : QThm S (iff (clsEx F) (.neg (clsAll fun α => .neg (F α)))) :=

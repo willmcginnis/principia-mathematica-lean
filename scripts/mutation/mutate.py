@@ -297,6 +297,32 @@ def tactic_proof(h):
     return re.search(r"(:=|=>)\s*(by\b|.*<\|\s*by\b)", body) is not None or "\n  by" in body
 
 
+COMMANDS = ("theorem", "lemma", "def", "abbrev", "instance", "private", "protected", "noncomputable", "@[")
+
+
+def command_start(L, line):
+    """The line (from 1) on which the command begins that has the declaration at `line`: `line` itself, or, for a
+    helper of a `where` clause, which is indented, the line of the theorem or definition that it belongs to."""
+    k = line
+    while k > 1 and (L[k - 1][:1].isspace() or (k < line and not L[k - 1].startswith(COMMANDS))):
+        k -= 1
+    return k
+
+
+def judge_hypothesis(h, L, rc, errs):
+    """What Lean's errors (their lines) in a copy say: `compiles`, whether the copy is accepted without the
+    hypothesis; `harness`, an error before the command in which the declaration stands, which the edit cannot
+    explain; and `noVerdict`. A helper of a `where` clause is called by the proof above it. That proof no longer fits
+    the changed signature, whether or not the helper needs the hypothesis. So an error there is no fault of the
+    harness, but if the helper's own proof has none, nothing is known about the helper."""
+    start = command_start(L, h["line"])
+    helper = start < h["line"]
+    harness = any(n < (start if helper else start - 1) for n in errs)
+    only_callers = helper and errs and not harness and all(n < h["line"] for n in errs)
+    return {"compiles": rc == 0 and not errs, "harness": harness,
+            "noVerdict": "an error only in the proof that calls the helper" if only_callers else None}
+
+
 def run_hyps(hyps, jobs):
     tactic = [h for h in hyps if tactic_proof(h)]
     term = [h for h in hyps if not tactic_proof(h)]
@@ -315,10 +341,10 @@ def run_hyps(hyps, jobs):
         work.append((h, why, path))
     with cf.ThreadPoolExecutor(jobs) as ex:
         for (h, why, path), (rc, errs, out) in zip(work, ex.map(lambda w: lean(w[2]), work)):
-            before = any(n < h["line"] - 1 for n in errs)
             stopped = no_verdict(rc, errs, out) or ("Lean stopped at a limit" if gave_up(out) else None)
-            results.append({**h, "why": why, "compiles": rc == 0 and not errs, "harness": before,
-                            "noVerdict": stopped, "file": str(path.relative_to(ROOT))})
+            verdict = judge_hypothesis(h, module_lines(h["module"]), rc, errs)
+            results.append({**h, "why": why, **verdict, "noVerdict": stopped or verdict["noVerdict"],
+                            "file": str(path.relative_to(ROOT))})
     return results
 
 

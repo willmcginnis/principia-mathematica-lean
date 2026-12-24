@@ -16,6 +16,7 @@
 | `export_names.lock` | export names that have been released, each with its Lean declaration, reading and digests; rows are only added; the 196 names of release 1.0.0 (✱1–✱5 and three results about the system), whose Merkle root `scripts/export_names.py --root` prints ([docs/VERSIONING.md](../docs/VERSIONING.md)) | `scripts/export_names.py --write-lock --chapters 1-5`, at a release |
 | `statements.tsv` | the name, kind, digest and signature of every theorem written in the source of the built libraries, and of the definitions their statements use, sorted by name; some definitions are written out in the theorems, or compared on the line of their type, instead ([docs/VERIFICATION.md](../docs/VERIFICATION.md#the-list-of-statements)) | `scripts/statement_list.py` |
 | `reducibility_map.json` | for each numbered proposition of ✱12–✱25 whose proof uses ✱12·1 or ✱12·11, what is known of it without them, by reading of its letters and with and without comprehension (`L1`, `L0`: any order; `P1`, `P0`: predicative): `N` needed, `S` spared, `M` needed with comprehension for matrices and spared with it for every written formula, with the structure or the kind of proof (`how`); for those needed at a letter, what holds when written formulas replace the letters (`W`; `D` where the answer is another if F!(φ!ẑ, x) is not counted a predicative function of x), with the values at which it fails (`at`) and the reading for which it is shown, if not both (`reading`); and `E` for those proved equivalent to the axiom ([docs/REDUCIBILITY_MAP.md](../docs/REDUCIBILITY_MAP.md)) | `scripts/reducibility_map/reducibility_map.py --update` |
+| `reducibility_map_relations.json` | the same for each numbered proposition of ✱30–✱38 whose proof uses ✱12·1 or ✱12·11, for any function (`L`) or a predicative one (`P`) in place of each letter, with no comprehension (`0`) or with that of the first, the second or the third reading on [docs/REDUCIBILITY_MAP_RELATIONS.md](../docs/REDUCIBILITY_MAP_RELATIONS.md) (`1`, `2`, `3`): `N` fails, `S` is a theorem, `O` no result recorded; `how` names the bound and the structure (`functions`, `individuals`, `variables`, `orders`, which the page marks (f), (x), (e) and (o), or one of those of `reducibility_map.json`) or the kind of proof, `at` the values of the letters at which it fails, `K` what fails on the third reading where a class or a function stands for an individual, and `W` what stands for a letter where it fails at a written formula | `scripts/reducibility_map/relations_map.py --update` |
 | `naming/vocabulary.json` | the closed list of words descriptors may use, and the word for each Lean connective | by hand |
 | `naming/readings.json` | the closed list of reading words (A `printed`, C `russell`, L `landini`, B `convention`, P `prenex`) | by hand |
 | `naming/readings.lock` | the reading words and meanings released, which never change; empty, since release 1.0.0 uses no reading | `scripts/export_names.py --write-lock`, at a release |
@@ -118,8 +119,8 @@ rewritten to follow PM's Dem. or hint (they have `tacit`).
 |---|---|
 | `id` | `*N.M` |
 | `page` | page of the 1910 print (`star*` only) |
-| `category` | `assertion`, `rule/prose` or `primitive` (`star*` only); `type` in `star9f` for ✱9·131 and ✱9·6–✱9·63, which are Lean's typing and not stated |
-| `method` | how the Lean proof is built (`explicit`: a proof written out as a Lean term); in `star9f` also `primitive`, `not stated` (built into the syntax) and `open` (not proved; the note says what is) |
+| `category` | `assertion`, `rule/prose` or `primitive` (`star*` only); `type` in `star9f` for ✱9·131 and ✱9·6–✱9·63, on types and on which functions there are, which are not stated |
+| `method` | how the Lean proof is built (`explicit`: a proof written out as a Lean term); in `star9f` also `primitive`, `not stated` (on types and significance; the note says what the syntax has built in) and `open` (not proved; the note says what is) |
 | `pm_text` | what PM gives for the proof: `dem`, `hint`, `none` or `analogue`. For `analogue` PM omits the proof and refers to an earlier proof. The `note` names that proof, ours follows it, and `cited_used` and `cited_unused` have its citations, translated. [Which rows have `analogue`](#which-rows-have-analogue) |
 | `cited_used`, `cited_unused` | PM's citations that the proof uses, and does not use |
 | `extra_used` | propositions used that PM does not cite (not chain glue, not a step in `tacit`) |
@@ -176,7 +177,7 @@ it finds there. The letters are those of PM's proposition, or those that the des
 | `Kind.Ext` | "an extensional G", "G is extensional in x" | identical x have equivalent Gx |
 | `KMap S F` | "F preserves identity" | identical x have identical Fx |
 | `KFun S F` | "F preserves identity and each value of F is one that a predicative function gives" | the condition for the relation x̂ŷ(x = Fy) |
-| `KRel S R F` | "R belongs to F" | xRy ≡ x = Fy for values of the apparent variables, F being as in the row before |
+| `KRel S R F` | "R belongs to F"; "D belongs to x-hat{(∃y) . xRy} as a function of R", where F is named by its value | xRy ≡ x = Fy for values of the apparent variables, F being as in the row before. So R'y is Fy. It is not membership of a class |
 | `KIs S Φ X` | "the known term X" of a description | (ιX)(ΦX) = X is proved |
 | `Double S op` | "the condition on ♀ of *38" | x ♀ y exists, and identical x, and identical y, have identical x ♀ y |
 | `symE`, `E‼` in a hypothesis | "E!R'y", "E!!R''β being asserted" | the description exists; "asserted" where the lemma asks for a proof of it, and not for it under Hp |
@@ -205,7 +206,7 @@ it. The test does not judge the rest of a description.
 - **✱14.** One row per numbered proposition; the variant `q14_21_neg` has no row of its own.
 - **`star9f`.** ✱9 by ✱9's own method (`PM.F9.f9_…`), a second foundation beside the one the other files
   use; its 4 rows for ✱10 are ✱10's propositions proved in ✱9. Its primitive rows (✱9·1–✱9·15) and its
-  rows on types (✱9·131, ✱9·6–✱9·63, built into the syntax and not stated) are not assertions, and
+  rows on types (✱9·131, ✱9·6–✱9·63, not stated) are not assertions, and
   [docs/PROGRESS.md](../docs/PROGRESS.md) does not count it (it counts ✱9 by ✱10's method).
   `Checks/LedgerCheck.lean`, check 3, checks its rows against the proofs, in both directions; `data/fidelity_counts.py` does not
   read it.

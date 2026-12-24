@@ -54,7 +54,7 @@ theorem trap_unit {S : Sys U} [Reducibility S] (p : QF U) : QThm S p :=
   let A : QF U := .app1 (a := .ind) (k := 0) () ()
   -- from (∃f) . P f, P () (every f is ()): ✱10·11 and ✱10·23
   have elim : ∀ P : U (Ty.pred1 .ind) → QF U, QThm S (ex P) → QThm S (P ()) := fun P h =>
-    QThm.mp h (qiffMp (q10_23 P (P ())) |> QThm.mp (q10_11 fun f => QL.t2_08 (P f)))
+    QThm.mp h (qiffMp (q10_23 P (P ())) |> QThm.mp (q10_11 fun f => by cases f; exact QL.t2_08 (P ())))
   have h1 : QThm S (iff q A) := QThm.mp (elim _ (q12_1 fun x => .atom "q" [x]))
     (q10_1 (V := U) (fun x => iff (.atom "q" [x]) (.app1 (a := .ind) (k := 0) () x)) ())
   have h2 : QThm S (iff (.neg q) A) := QThm.mp (elim _ (q12_1 fun x => .neg (.atom "q" [x])))
@@ -72,7 +72,7 @@ theorem trap_unit_compr {S : Sys U} [Comprehension S]
   let q : QF U := .atom "q" [()]
   let A : QF U := .app1 (a := .ind) (k := 0) () ()
   have elim : ∀ P : U (Ty.pred1 .ind) → QF U, QThm S (ex P) → QThm S (P ()) := fun P h =>
-    QThm.mp h (qiffMp (q10_23 P (P ())) |> QThm.mp (q10_11 fun f => QL.t2_08 (P f)))
+    QThm.mp h (qiffMp (q10_23 P (P ())) |> QThm.mp (q10_11 fun f => by cases f; exact QL.t2_08 (P ())))
   have h1 : QThm S (iff q A) := QThm.mp (elim _ (comprehension1 (k := 0) (fun x => .atom "q" [x]) hq))
     (q10_1 (V := U) (fun x => iff (.atom "q" [x]) (.app1 (a := .ind) (k := 0) () x)) ())
   have h2 : QThm S (iff (.neg q) A) := QThm.mp (elim _ (comprehension1 (k := 0)

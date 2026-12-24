@@ -235,40 +235,46 @@ def whereOf (c : Name) : MetaM (List (String × Json)) := do
 abbrev Ignored := NameMap (Array Nat)
 
 /-- Does the fvar `x` occur in `e`, not counting dead `have`/`let` values and arguments in positions
-    the callee ignores? -/
-partial def occurs (ig : Ignored) (x : FVarId) (e : Expr) : Bool :=
-  if !e.hasFVar then false else
-  match e with
-  | .fvar y => y == x
-  | .mdata _ b => occurs ig x b
-  | .proj _ _ b => occurs ig x b
-  | .lam _ t b _ => occurs ig x t || occurs ig x b
-  | .forallE _ t b _ => occurs ig x t || occurs ig x b
-  | .letE _ t v b _ =>
-    if b.hasLooseBVar 0 then occurs ig x t || occurs ig x v || occurs ig x b else occurs ig x b
-  | .app .. =>
-    let f := e.getAppFn
-    let args := e.getAppArgs
-    match f with
-    | .lam _ t b _ =>
-      -- `(fun y => b) a …`: a `have` in term form; its value counts only if `y` is used
-      if b.hasLooseBVar 0 then occurs ig x t || occurs ig x b || args.any (occurs ig x)
-      else occurs ig x b || (args.extract 1 args.size).any (occurs ig x)
-    | .const c _ =>
-      if c == ``letFun && args.size ≥ 4 then
-        match args[3]! with
-        | .lam _ _ b _ =>
-          if b.hasLooseBVar 0 then args.any (occurs ig x)
-          else occurs ig x b || (args.extract 4 args.size).any (occurs ig x)
-        | _ => args.any (occurs ig x)
-      else
-        let ign := (ig.find? c).getD #[]
-        Id.run do
+    the callee ignores? The state holds the subterms in which it was found not to: a subterm that a proof has at many
+    places is searched once. (Where it occurs, the answer for the whole is yes, and the search ends.) -/
+partial def occursIn (ig : Ignored) (x : FVarId) (e : Expr) : StateM (Std.HashSet Expr) Bool := do
+  if !e.hasFVar || (← get).contains e then return false
+  let found ← match e with
+    | .fvar y => pure (y == x)
+    | .mdata _ b => occursIn ig x b
+    | .proj _ _ b => occursIn ig x b
+    | .lam _ t b _ => occursIn ig x t <||> occursIn ig x b
+    | .forallE _ t b _ => occursIn ig x t <||> occursIn ig x b
+    | .letE _ t v b _ =>
+      if b.hasLooseBVar 0 then occursIn ig x t <||> occursIn ig x v <||> occursIn ig x b else occursIn ig x b
+    | .app .. =>
+      let f := e.getAppFn
+      let args := e.getAppArgs
+      match f with
+      | .lam _ t b _ =>
+        -- `(fun y => b) a …`: a `have` in term form; its value counts only if `y` is used
+        if b.hasLooseBVar 0 then occursIn ig x t <||> occursIn ig x b <||> args.anyM (occursIn ig x)
+        else occursIn ig x b <||> (args.extract 1 args.size).anyM (occursIn ig x)
+      | .const c _ =>
+        if c == ``letFun && args.size ≥ 4 then
+          match args[3]! with
+          | .lam _ _ b _ =>
+            if b.hasLooseBVar 0 then args.anyM (occursIn ig x)
+            else occursIn ig x b <||> (args.extract 4 args.size).anyM (occursIn ig x)
+          | _ => args.anyM (occursIn ig x)
+        else
+          let ign := (ig.find? c).getD #[]
+          let mut hit := false
           for i in [:args.size] do
-            if !ign.contains i && occurs ig x args[i]! then return true
-          return false
-    | _ => occurs ig x f || args.any (occurs ig x)
-  | _ => false
+            if !hit && !ign.contains i then hit ← occursIn ig x args[i]!
+          pure hit
+      | _ => occursIn ig x f <||> args.anyM (occursIn ig x)
+    | _ => pure false
+  unless found do modify (·.insert e)
+  return found
+
+def occurs (ig : Ignored) (x : FVarId) (e : Expr) : Bool :=
+  (occursIn ig x e).run' {}
 
 inductive Kind | premise | cls | unref
   deriving BEq, Inhabited
@@ -311,7 +317,8 @@ def hypsOf (type : Expr) : MetaM (Array Hyp) :=
 
 def unusedOf (ig : Ignored) (type value : Expr) (hs : Array Hyp) : MetaM (Array Nat) :=
   forallTelescope type fun xs _ => do
-    let body := value.beta xs
+    -- equal subterms are made one object, so that `occursIn` recognizes them at once
+    let body := ShareCommon.shareCommon' (value.beta xs)
     return (hs.filter fun h => !occurs ig xs[h.idx]!.fvarId! body).map (·.idx)
 
 def isTest (c : Name) : Bool := (`PMMutationTest).isPrefixOf (privateToUserName c)

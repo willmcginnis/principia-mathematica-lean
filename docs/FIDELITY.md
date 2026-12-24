@@ -97,7 +97,7 @@ ledgers are not checked against the proofs this way.
 Since counting glue one way or the other is a choice, `data/fidelity_counts.py` gives three counts of
 `pm-lines` / `pm-lines+extra` for each chapter with a ledger. All three are shown here; that is the
 maintainer's decision ([TYPES_DESIGN.md](TYPES_DESIGN.md) §5, Q7). The counts are for
-release 11.0.0 (`python3 data/fidelity_counts.py`).
+release 12.0.0 (`python3 data/fidelity_counts.py`).
 
 | Chapter | strict (all glue extra) | as recorded (`fidelity`) | all glue tacit |
 |---|---|---|---|
@@ -715,8 +715,9 @@ sign for each, `∈ₖ` and `ϵₖ`.
   ✱37·02. PM says that the new meaning may replace the old from here on. `check_star62_new_meaning` proves the seven other
   propositions that have an ∈ between two expressions with the new meaning there too.
 - **✱62·1.** It says that the two are equivalent. In 21 of the other 27 proofs it is used in the lines that PM takes without it.
-- **∈².** PM calls it "strictly meaningless", since ∈ relates things of one type to things of another, and allows it if the two ∈ of
-  ∈ ❘ ∈ are taken at different types (p. 416). Here the kind of the members is a parameter of ϵₖ, and the two have different ones.
+- **∈².** PM calls it "strictly meaningless", because ∈ is not homogeneous: it relates things of one type to things of another. PM
+  allows ∈ ❘ ∈ if the referent and the relatum of the second ∈ are each one type above those of the first (p. 416). In Lean the first
+  relates things of a kind to classes of them, and the second relates such classes to classes of such classes.
 
 No row is `pm-lines`. Most of the propositions cited are used in their forms for things of any kind, which ask for more than PM cites,
 and ✱62·53 and ✱62·54 turn the identity of ✱62·51 by ✱14·131 for things of any kind, which PM does not cite. Larger departures:
@@ -731,16 +732,20 @@ variable that the formula does not show.
 
 **✱70 and ✱71** (43 and 139 propositions; `star70_ledger.json`, `star71_ledger.json`), as recorded: ✱70 1 / 42 of 43, ✱71 21 / 118 of 139.
 In ✱70 PM gives 15 a Dem., nine a hint and 19 a reference such as "As in ✱70·11" (`analogue`). In ✱71 it gives 35 a Dem. and 44 a
-hint. The other 60 are `none`: they are about many-one relations, or about one-one relations as those that are one-many and many-one,
-and PM leaves their proofs out: "It is thus only necessary to interchange R and R̆, D and ᗡ, R⃗ and R⃖", or to combine results
-(p. 446). Their rows say which proof is repeated or used.
+hint. For the other 60 it gives neither (`none`), and the proofs here are ours. All but one are about many-one or one-one relations. PM
+omits the first since "It is thus only necessary to interchange R and R̆, D and ᗡ, R⃗ and R⃖", and the second where they combine results
+of the two sides (p. 446). For a many-one relation we take the result for its converse, which is one-many, or repeat the proof with the
+sides exchanged; for a one-one relation we also combine the two sides. The one left over is ✱71·612, whose T is one-many: it is ✱71·61
+with Q̆ in the place of Q, and we repeat the lines of ✱71·61. The rows say which proof is repeated or used.
 
 - **One treatment of the two sides.** α → β has a condition on the classes R⃗'y and one on the classes R⃖'x. Each step of ✱70·11 to
   ✱70·18 and of ✱70·43 to ✱70·481 is proved once, for a relation that belongs to a function whose values are classes, and used for both.
 - **A chain** α → β = … = …, or p . ≡ . q . ≡ . r, is the product of its links.
-- **✱71·25.** The Dem. in the 1910 print proves the many-one case, ✱71·251. The authors' list of errata in Volume II gives the Dem. that
-  is wanted, and that is the one followed. PM's other Dem., from ✱70·6, is `check_star71_25_alternative`. ✱70·6 has α twice, so that its
-  R relates things of one kind; with 1 for α the two 1's of ✱71·25 need not be of one kind, and `qprodSided` has a letter for each.
+- **✱71·25.** The hypothesis is about one-many relations, but the 1910 Dem. takes ✱71·17 to give xRy . xRz . ⊃ . y = z, as ✱71·171
+  does for many-one relations. With many-one relations in the hypothesis and ✱71·171 for ✱71·17, its lines prove ✱71·251. The authors'
+  list of errata in Volume II corrects them, and the corrected Dem. is the one followed. PM's other Dem., from ✱70·6, is
+  `check_star71_25_alternative`. ✱70·6 has α twice, so that its R relates things of one kind; with 1 for α the two 1's of ✱71·25 need
+  not be of one kind, and `qprodSided` has a letter for each.
 - **✱71·532** has y in both halves, as an argument of R' and of R̆'. Lean has two letters there, and the printed formula is the case in
   which they are one.
 
@@ -749,7 +754,8 @@ with 1, or 1 and Cls, for α and β. Larger departures:
 - ✱70·2, ✱70·21: from (α ∪ ι'Λ) ∪ ι'Λ = α ∪ ι'Λ and (α − ι'Λ) ∪ ι'Λ = α ∪ ι'Λ (✱22·91), by one lemma. PM has for ✱70·21 the cases
   Λ ∈ α and Λ ∼∈ α.
 - ✱70·6: for each y by itself, in the two cases S⃗'y ∈ α and S⃗'y = Λ. PM uses R_∈''(α ∪ ι'Λ).
-- ✱71·21: from R̆ ∈ β → α . ≡ . R ∈ α → β, which is the core of ✱70·22, and not from ✱71·2.
+- ✱71·21: not from ✱71·2, but from `qsidedConv`, the core of ✱70·22: if a predicative function gives R, then
+  R̆ ∈ β → α . ≡ . R ∈ α → β.
 - ✱71·43, ✱71·45, ✱71·46: from ✱71·31, ✱71·33 and ✱71·17, and not from ✱37·62, ✱37·64 and ✱37·65. So ✱71·45 holds for any ψ.
 - ✱71·48: from ✱71·47 with V for β, and not by the two inclusions.
 - ✱71·5, ✱71·51: from ✱53·4, and not from ✱51·56 and ✱53·31.
@@ -1115,10 +1121,10 @@ with the condition left out, for every system on the variables of one model.
 | ✱62·31, ✱62·42 | κ | `not_qthm_star62_31_without_given`, `not_qthm_star62_42_without_given` | classes of classes of terms that `ClsExpr` builds (`Arg.given_clsExpr`), and any κ that is extensional (`Arg.given_of_ext`) |
 | ✱62·45 | R | `not_qthm_star62_45_without_given` | relations of terms to classes of terms that are extensional in both (`qgivenRel`) |
 
-In ✱62·45 the condition is for the implication from right to left. The other holds for any R (`check_star62_45_half`). For a fixed κ it
-is enough in ✱62·42 that Λ ∼∈ κ imply the condition, and for a fixed R in ✱62·45 that the right member imply it
-(`check_star62_42_less`, `check_star62_45_less`). `check_star62_terms` has ✱62·2, ✱62·21 and ✱62·26 without a condition, for a class of
-terms, a term and a relation between terms.
+In ✱62·45 the condition is for the implication from right to left. The other holds for any R (`check_star62_45_half`). For a fixed κ
+it is enough in ✱62·42 that Λ ∼∈ κ imply the condition, and for a fixed R in ✱62·45 that the right member imply it
+(`check_star62_42_less`, `check_star62_45_less`). `check_star62_terms` has ✱62·2 for every class of terms, ✱62·21 for every term and
+✱62·26 for every relation between terms, without a condition.
 
 **✱70 and ✱71.** 21 of the 43 propositions of ✱70 and 48 of the 139 of ✱71 have a condition on one real letter: that some predicative
 function gives a relation or a class, or that identical things have equivalent ψ. Each has a counter-model with the condition left out,
@@ -1127,12 +1133,12 @@ proposition, or `not_qthm_star71_32_without_ext` for a condition on ψ.
 
 | Proposition | Letter | What fails without the condition | Proved for |
 |---|---|---|---|
-| ✱70·11, ✱70·12, ✱70·13, ✱70·14, ✱70·15, ✱70·16, ✱70·17, ✱70·171, ✱70·18, ✱70·43, ✱70·431, ✱70·44, ✱70·441, ✱70·45, ✱70·451, ✱70·46, ✱70·461, ✱70·47, ✱70·471, ✱70·48, ✱70·481 | R | R ∈ α → β asserts that a predicative function gives R; the other member holds if none does | relations between terms (`Arg.given_rel`) |
+| ✱70·11, ✱70·12, ✱70·13, ✱70·14, ✱70·15, ✱70·16, ✱70·17, ✱70·171, ✱70·18, ✱70·43, ✱70·431, ✱70·44, ✱70·441, ✱70·45, ✱70·451, ✱70·46, ✱70·461, ✱70·47, ✱70·471, ✱70·48, ✱70·481 | R | R ∈ α → β asserts that a predicative function gives R. If none does, the other member holds, under the hypotheses of the three that have one: Λ ∈ α in ✱70·17, Λ ∈ β in ✱70·171, both in ✱70·18 | relations between terms (`Arg.given_rel`) |
 | ✱71·11, ✱71·111, ✱71·112, ✱71·12, ✱71·121, ✱71·122, ✱71·13, ✱71·131, ✱71·132, ✱71·14, ✱71·141, ✱71·142, ✱71·15, ✱71·151, ✱71·152, ✱71·163, ✱71·164, ✱71·165, ✱71·17, ✱71·171, ✱71·172, ✱71·18, ✱71·181, ✱71·182, ✱71·21, ✱71·211, ✱71·212 | R | the same | relations between terms |
 | ✱71·571, ✱71·58, ✱71·59 | R | β ⊂ ᗡ'R asserts that a predicative function gives R; the other member holds for β = Λ | relations between terms |
-| ✱71·22, ✱71·221, ✱71·222, ✱71·35, ✱71·351, ✱71·352 | S | for R = Λ̇, S ∈ 1 → Cls and R = S assert it of S; the rest holds if none gives S | relations between terms |
-| ✱71·46, ✱71·47, ✱71·49, ✱71·491 | α | for R = Λ̇, the conclusion asserts it of α, and α ⊂ R''β holds if none gives α | classes of terms (`Arg.given_cls`) |
-| ✱71·461, ✱71·471 | β | the same of β | classes of terms |
+| ✱71·22, ✱71·221, ✱71·222, ✱71·35, ✱71·351, ✱71·352 | S | Take Λ̇ for R, and an S that no predicative function gives. Then S ⪽ R holds, but S ∈ 1 → Cls, S ∈ Cls → 1 and S ∈ 1 → 1 (✱71·22 to ✱71·222) assert that one gives S. In the other three the conditions on R'y and S'y, or on R̆'x and S̆'x, hold since there is no such y or x, but R = S asserts that one gives S | relations between terms |
+| ✱71·46, ✱71·47, ✱71·49, ✱71·491 | α | Take Λ̇ for R, and an α that no predicative function gives. It has no members, so α ⊂ R''β, α ⊂ ᗡ'R (✱71·49) and α ⊂ D'R (✱71·491) hold. But that α is an image (✱71·46, ✱71·47), or that Cl'α has a property (✱71·49, ✱71·491), asserts that one gives α | classes of terms (`Arg.given_cls`) |
+| ✱71·461, ✱71·471 | β | the same: β ⊂ R̆''α holds, but β is not identical with an image under R̆ | classes of terms |
 | ✱71·32, ✱71·321, ✱71·33, ✱71·331, ✱71·44, ✱71·441 | ψ | for R = I, identical things would have equivalent ψ | functions of terms (✱13·12) |
 
 R ∈ 1 → Cls, y ∈ ᗡ'R and E!R'y each assert that a predicative function gives R. So nothing is asked of R in a proposition whose
@@ -1141,8 +1147,10 @@ hypothesis implies one of them, or in an equivalence each member of which does. 
 R ∈ 1 → Cls . ≡ : y ∈ ᗡ'R . ≡_y . E!R'y, the second member says only that y ∈ ᗡ'R and E!R'y are true of the same y. If no
 predicative function gives R, neither is true of any y, and so the second member holds and the first does not.
 
-`check_star70_terms` has ✱70·11 and ✱70·13 without the condition, for a relation between terms, and `check_star71_terms` has ✱71·17,
-✱71·33 and ✱71·46, for a relation between terms, any function of a term, and classes of terms.
+Where R and S relate terms, that is, individuals or functions, and the classes and functions are of terms, all 69 conditions are
+theorems, and none of the 182 propositions needs an added premise. As examples, `check_star70_terms` has ✱70·11 and
+✱70·13 without the condition, for a relation between terms, and `check_star71_terms` has ✱71·17, ✱71·33 and ✱71·46, for a relation
+between terms, any function of a term, and classes of terms.
 
 **✱72 and ✱73.** 22 of the 114 propositions of ✱72 and 41 of the 74 of ✱73 have a condition on a letter, on 29 and 46 letters: that
 some predicative function gives a term, a class or a relation, or, in ✱72·242 and ✱72·243, that identical things have equivalent φ
@@ -1633,18 +1641,19 @@ In ✱62 every formula is the printed one. Six have a premise that PM does not p
 
 </details>
 
-In ✱70 and ✱71 every formula is the printed one, but for the dots after ⊢ in ✱70·3. Sixty-nine have a premise that PM does not print
-([above](#conditions-that-pm-does-not-print)).
+In ✱70 and ✱71 two formulas are not the printed ones. In ✱70·3 the dots after ⊢ are corrected. ✱71·532 has two letters, y and y′, where
+PM prints y twice, so that it says more: with one kind for both and y for y′ it is PM's formula. Sixty-nine propositions have a premise
+that PM does not print ([above](#conditions-that-pm-does-not-print)).
 
 <details><summary>Print and transcription differences in ✱70 and ✱71</summary>
 
-- **✱70 and ✱71** (pp. 438–461), each of the 44 and 139 numbered items and each Dem. read on the 1910 scan. The comparison found five
+- **✱70 and ✱71** (pp. 439–461), each of the 44 and 139 numbered items and each Dem. read on the 1910 scan. The comparison found five
   slips in the print itself. The authors' "Additional Errata to Volume I" (Vol II, 1912, p. [viii]) correct the fourth, and the second
   edition has that correction (1925, p. 433) and keeps the others (pp. 422, 428 and 431). The published lists have no entry for them:
   - ✱70·21 (p. 441), Dem., line (2): "(β − ι'Λ) ∪ β = β", where ι'Λ is wanted for the second β.
   - ✱70·3 (p. 442) begins with "⊢ .", where "⊢ :" is wanted, since ". ⊃ ." comes after.
   - ✱71·19 (p. 451), Dem., lines (1) and (2): "⊢ ." for "⊢ :", since ". ≡ ." comes after.
-  - ✱71·25 (p. 453), Dem.: it proves the many-one case, which is ✱71·251.
+  - ✱71·25 (p. 453), Dem.: under a hypothesis about one-many relations it has the lines that prove ✱71·251 for many-one ones.
   - ✱71·25, where the summary quotes it (p. 448): "⊢ ." for "⊢ :". On p. 453 it has "⊢ :".
 
   In ✱70·53 (p. 443) line (1) of the Dem. cites ✱70·5·51 for what ✱70·51 and ✱70·52 give at once.

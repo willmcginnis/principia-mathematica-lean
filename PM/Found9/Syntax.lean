@@ -92,9 +92,9 @@ import PM.Quant
   PM prints, which the prenex Switch passes between; `Sep` describes the side condition of ✱8·13 and of
   Landini's Switch, `ExchStep` and `SwitchStep` their steps.
 
-  ✱9·14 and ✱9·15 (significance and types, p. 138) are built into the syntax, as in PM/Quant.lean:
-  every `φ : V τ → PF V` is a function, and `φ a` with `a : V τ` is a proposition. ✱9·131 (being of the
-  same type) is Lean's typing of `V τ`; ✱9·6–✱9·63 are therefore not stated.
+  ✱9·14 (p. 138) is built into the syntax, as in PM/Quant.lean: `φ : V τ → PF V` has a value `φ a` for every
+  `a : V τ` and for nothing else. So is one half of ✱9·15, but not its converse, that a function has an argument.
+  The types τ take the place of ✱9·131 (being of the same type). ✱9·6–✱9·63 are not stated (docs/PROGRESS.md).
 
   Translations to and from the formulas `QF V` of ✱10's method (PM/Quant.lean): `PF.toQ` writes a ✱9
   proposition with ✱10's primitive ideas ((∃x) . φx as ∼(x) . ∼φx, ✱10·01); `QF.toF9 d` computes the ✱9

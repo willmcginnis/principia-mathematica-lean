@@ -76,9 +76,10 @@ REFERENCE = re.compile(r"\b(proof as above|as above|similar proof|proof similar|
 NO_NUMBER_REASON = "PM's reference names no number, ruling 63's analogue is an analogous earlier number"
 
 # "*37.62 and *71.16 are not used", "takes the place of *71.5 and *51.51"; not "*4.11 is not used as Transp"
+# (a comma and "and" go on with the list only before its last number: "takes the place of *1.2, and *1.3 is used" ends at *1.2)
 N = r"\*\d+\.\d+(?:[./]\d+)*"
 SAID_UNUSED = re.compile(rf"({N}(?:(?:, and |, | and ){N})*) (?:is|are) not (?:used|needed)(?! as (?!(?:it|they) stand))|"
-                         rf"\bplace of ({N}(?:(?:, | and ){N})*)")
+                         rf"\bplace of ({N}(?:(?:, and (?={N}(?:\.\s|\.?$|;|:))|, | and ){N})*)")
 
 
 def said_unused(reason):
@@ -151,6 +152,8 @@ class LedgerFiles(unittest.TestCase):
         self.assertEqual(said_unused("*37.62.64, *14.21 and *71.16 are not used: x. A takes the place of *71.5 and *51.51, "
                                      "and *37.1 is used. *4.11 is not used as Transp. *9.1 is not used as it stands."),
                          {"*37.62", "*37.64", "*14.21", "*71.16", "*71.5", "*51.51", "*9.1"})
+        self.assertEqual(said_unused("A takes the place of *37.62, *37.64, and *71.16. B takes the place of *1.2, and *1.3 and *1.4 "
+                                     "are used."), {"*37.62", "*37.64", "*71.16", "*1.2"})
         found = 0
         for f in self.files():
             for r in json.loads(f.read_text(encoding="utf-8")):

@@ -19,9 +19,10 @@ import PM.Star61
   or "we may repeat the various steps of any proof", with R and R̆, D and ᗡ, R⃗ and R⃖ interchanged (p. 446). Both ways
   are used here: R̆ is put for R by `qconvMany`, or the lines are repeated.
 
-  ✱71·25. The 1910 print has under this number a Dem. of the many-one case, which is ✱71·251. The authors correct it in
-  a list of errata in Vol. II, and the corrected Dem. is followed. PM's other Dem., from ✱70·6, is
-  `check_star71_25_alternative`.
+  ✱71·25. The hypothesis is about one-many relations, but the 1910 Dem. argues as for many-one ones: it takes ✱71·17 to
+  give xRy . xRz . ⊃ . y = z, as ✱71·171 does for many-one relations. With many-one relations in the hypothesis and
+  ✱71·171 for ✱71·17, its lines prove ✱71·251. The authors correct it in a list of errata in Vol. II, and the corrected
+  Dem. is followed. PM's other Dem., from ✱70·6, is `check_star71_25_alternative`.
 
   Conditions that PM does not print. 48 of the 139 have a premise on one letter.
   - 30 on R, that some φ! gives it (`symGiven`), as PM proves of every relation (✱21·151): ✱71·11 to ✱71·152, ✱71·163
@@ -345,9 +346,9 @@ theorem qmeetEx [Reducibility S] (α β : Sym V (.cls k)) {F G : V k.ty → QF V
     (hF : ∀ φ, QThm S (iff (Arg.app k φ ∈ₖ α) (F φ))) (hG : ∀ φ, QThm S (iff (Arg.app k φ ∈ₖ β) (G φ))) :
     QThm S (iff (∃!ₖ α ∩ₖ β) (ex fun φ => QF.and (F φ) (G φ))) :=
   q10_11_281 fun φ => qiffTrans (qsym22_33 α β _) (qandIffCongr (hF φ) (hG φ))
-/-- ✱71·18 `⊢ :. R ∈ 1 → Cls . ≡ : ∃!R⃖'x ∩ R⃖'y . ⊃_{x,y} . x = y`. PM's Dem., from ✱71·17 back; ✱32·181 and ✱22·33
-    are used in `qmeetEx`. R has the premise that some φ! gives it, which PM does not print
-    (`not_qthm_star71_18_without_given`). -/
+/-- ✱71·18 `⊢ :. R ∈ 1 → Cls . ≡ : ∃!R⃖'x ∩ R⃖'y . ⊃_{x,y} . x = y`. PM's Dem., from ✱71·17 back; ✱22·33 is used in
+    `qmeetEx`, and ✱32·181 for the class that R⃖'x is (`qmemRelata`). R has the premise that some φ! gives it, which PM
+    does not print (`not_qthm_star71_18_without_given`). -/
 theorem q71_18 [Reducibility S] {R : Sym V (.rel k l)} (hR : QThm S (symGiven R)) : QThm S (iff (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)
     (symAll fun x => symAll fun y => imp (symDesc (R⃖ₖ ʻₖ x) fun γ => symDesc (R⃖ₖ ʻₖ y) fun δ => ∃!ₖ γ ∩ₖ δ)
         (x =ₖ y))) :=
@@ -585,7 +586,7 @@ theorem q71_243 [Reducibility S] (R T : Sym V (.rel k k)) :
     QThm S (imp (QF.and (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (T ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ))
       (symDesc (𝐂ₖ ʻₖ R) fun γ => symDesc (𝐂ₖ ʻₖ T) fun δ => γ ∩ₖ δ =ₖ Λₖ)) (R ⊍ₖ T ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)) :=
   qsyl (QL.t3_22 _ _) (q70_57 𝟏ₖ 𝟏ₖ R T)
-/-- `a ∨ b . c ∨ d . ⊃ . e` under H, if each of the products a . c, a . d, b . c and b . d gives e under H (✱4·4·77).
+/-- `a ∨ b . c ∨ d . ⊃ . e` under H, if each of the products a . c, a . d, b . c and b . d gives e under H (✱3·43·44).
     -/
 theorem qfourCases {H a b c d e : QF V} (h1 : QThm S (imp H (imp a (imp c e))))
     (h2 : QThm S (imp H (imp a (imp d e))))
@@ -652,8 +653,8 @@ theorem q71_245 [Reducibility S] : QThm S (imp (QF.and (QF.and (R ∈ₖ 𝐂�
 end Sums
 section Products
 variable (R : Sym V (.rel k l)) (T : Sym V (.rel l m))
-/-- ✱71·25 `⊢ : R, S ∈ 1 → Cls . ⊃ . R | S ∈ 1 → Cls`. PM's Dem., as corrected in the list of errata in Vol. II: the
-    1910 print proves the many-one case under this number. `check_star71_25_alternative` is PM's other Dem. -/
+/-- ✱71·25 `⊢ : R, S ∈ 1 → Cls . ⊃ . R | S ∈ 1 → Cls`. PM's Dem., as corrected in the list of errata in Vol. II. The
+    1910 Dem. has the lines of ✱71·251 under this hypothesis. `check_star71_25_alternative` is PM's other Dem. -/
 theorem q71_25 [Reducibility S] : QThm S (imp (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (T ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)) (R ❘ₖ T ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)) :=
   have uR := qoneGives (QL.t3_26 (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (T ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ))
   have uT := qoneGives (QL.t3_27 (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (T ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ))
@@ -1737,9 +1738,9 @@ theorem q71_701 [Reducibility S] (Q : Sym V (.rel k l)) (P : Sym V (.rel l m)) (
     QThm S (imp (Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (iff (symHolds x (Q ❘ₖ P) z) (symDesc (Q̆ₖ ʻₖ x) fun y => symHolds y P z))) :=
   qimpIffTransL (qiffTrans (qsym34_1 Q P x z) (q10_11_281 fun _ => qandCongrL _ (qiffSymm (qsym31_11 Q x _))))
     (qimpIffSymm (qsyl (qconvMany Q) (qoneSome Q̆ₖ x fun y => symHolds y P z)))
-/-- PM's other Dem. of ✱71·25 (p. 453), from ✱70·6. In ✱70·6 α occurs in both members, so that R relates things of one
-    kind; PM puts 1 for it, and with R and S as in ✱71·25 the two 1's may be of different kinds. `qprodSided` has a
-    letter of its own for the second. -/
+/-- PM's other Dem. of ✱71·25 (pp. 453–454), from ✱70·6. In ✱70·6 α occurs in both members, so that R relates things
+    of one kind; PM puts 1 for it, and with R and S as in ✱71·25 the two 1's may be of different kinds. `qprodSided`
+    has a letter of its own for the second. -/
 theorem check_star71_25_alternative [Reducibility S] (R : Sym V (.rel j k)) (T : Sym V (.rel k l)) :
     QThm S (imp (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (T ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)) (R ❘ₖ T ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)) :=
   have one : QThm S (imp (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (ιₖ ʻₖ Λₖ) fun κ => R ʻʻʻₖ 𝟏ₖ ⊂ₖ 𝟏ₖ ∪ₖ κ)) :=
