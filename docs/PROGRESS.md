@@ -211,8 +211,9 @@ kinds. Their one definition, α → β, is built in, and all 182 of their number
 | ✱70, ✱71 | 1 | 182 | 69 | none |
 
 A relation R is one-many, R ∈ 1 → Cls, if and only if no two things have R to one thing: that is ✱71·17, for an R that a predicative
-function gives. PM omits the proofs of the propositions on many-one relations (p. 446); they are proved here.
-No statement is corrected, but for the dots after ⊢ in ✱70·3.
+function gives. For relations between terms, that is, individuals or functions, and for classes and functions of terms, all 69 premises
+are theorems, and none of the 182 propositions needs an added premise. PM omits the proofs of the propositions on many-one relations
+(p. 446); they are proved here. No statement is corrected, but for the dots after ⊢ in ✱70·3.
 
 ## Not yet done
 
@@ -247,8 +248,9 @@ Different files count different things. These are the units, and how they relate
     ✱43·2. The other four record how ✱35·473, ✱35·474, ✱43·1 and ✱43·101 are derived from ✱35·471, ✱35·472, ✱38·1 and
     ✱38·101 respectively. For six more, ✱55·121, ✱55·201, ✱55·281, ✱55·283, ✱55·571 and ✱55·581, PM prints nothing and the row
     identifies the proof followed. Of ✱61·371, ✱61·372 and ✱61·373 PM says only that they "imperfectly correspond to ✱60·371"
-    (p. 412), and the row says what the proof uses. For 60 propositions of ✱71, on many-one and on one-one relations, PM prints no
-    proof, and says that the steps of the proofs for one-many relations are to be repeated, or their results combined (p. 446). The
+    (p. 412), and the row says what the proof uses. For 60 propositions of ✱71 PM prints neither proof
+    nor hint. All but ✱71·612 are on many-one or one-one relations. For these PM says that the results or proofs for one-many relations
+    are to be used with R and R̆ interchanged, or the results of the two sides combined (p. 446). ✱71·612 is ✱71·61 with Q̆ for Q. The
     count includes all 106, and it includes proofs that take another way: ✱20·59 is not
     proved by its Dem., nor ✱35·94, ✱35·941 and ✱35·942 by their hints, and in some others a step is made another way. See
     [FIDELITY.md](FIDELITY.md#the-labels).
