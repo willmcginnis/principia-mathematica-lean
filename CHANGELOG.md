@@ -10,21 +10,27 @@ when a claim is withdrawn, **minor** for new results (new figures, rows or pages
 changes no figure and no claim; a change to layout alone, with nothing withdrawn, is minor if it adds a page
 and a patch otherwise. The latest version and its date are also in [CITATION.cff](CITATION.cff).
 
-## 11.1.0 — 2026-12-24
+## 12.0.0 — 2026-12-24
 
 The first three chapters of Section B of Part II are new: the classes contained in a class (✱60), the relations contained in a
 relation (✱61), and ∈ as a relation (✱62). With them 1,844 of the 3,235 numbered assertions of Volume I are proved. Two further
 results are about types:
 
-- **Typical ambiguity.** PM proves a proposition once, say of individuals, and then uses it at higher types. That a finite proof
-  stays a proof when its types are raised is now a theorem. It is a short one: the library states each of its rules for every type,
-  as PM assumes of its primitive propositions (p. 172), so a raised step is a step by the same rule. The theorems of the library's
-  own system can be raised too, with a condition where an axiom of comprehension is used.
+- **Typical ambiguity.** PM proves a proposition once, say of individuals, and then uses it at higher types. Put any one type for
+  that of individuals throughout a finite proof from ✱1, ✱10 and ✱12, and change the other types to match: that the result is
+  again a proof is now a theorem. Its proof is short, because the library states each of its rules for every type, as PM assumes
+  of its primitive propositions (p. 172). In the library's own system a formula that is a theorem whatever its variables range
+  over is still one after such a change. If that system also has an axiom of comprehension, by which a formula of suitable order
+  has a function equivalent to it, there is a further condition.
 - **Significance, a pilot.** For a small part of PM's signs it can now be proved when a formula printed without types can be
   read, that is, when the types of its parts fit together. The definition of this is ours.
 
 Nothing of ✱63 to ✱65, on relative types, is counted as proved. Five of their propositions, one of them only in a special
-case, are examples in the pilot. No released Lean statement changes and no claim is withdrawn, so it is a minor release.
+case, are examples in the pilot.
+
+No released Lean statement changes. One released claim is withdrawn, so it is a major release: that the syntax of the library has
+✱9·15 and ✱10·122 built in. Both say that if there is a proposition φa there is a function φx̂, "and vice versa". The syntax has
+the first half built in and not the "vice versa".
 
 ### Sub-classes, sub-relations and membership: ✱60, ✱61 and ✱62 (Vol I, pp. 404–418)
 
@@ -60,11 +66,14 @@ individuals by any other type, provided we make a corresponding change in all th
 
 - **For finite proofs.** The library now has formulas and proofs from ✱1, ✱10, ✱12·1 and ✱12·11 as finite data. The raised proof has the
   lines of the old one in the same order, with the types changed and nothing else (`QProof.lines_raise`).
-- **For the library's system.** Put any one type for the type of individuals in all the variables of a formula at once. If the
-  formula is a theorem at every family of variables, so is the new one. For ✱1 and ✱10, with or without ✱12·1 and ✱12·11, there is no
-  further condition (`QThm.raise`). For an axiom of comprehension, which PM does not state as such, the exact condition is
-  `QThm.raise_iff`, and it holds in each of the four styles if the new system has comprehension, ✱12·1 and ✱12·11 (`QThm.raise_full`). To have the
-  formula at one family alone is not enough to have the new one there (`raise_needs_every_family`).
+- **For the library's system.** The library takes the variables of each type from a type of Lean, and a choice of these is called a
+  family of variables. Put any one type for the type of individuals in all the variables of a formula at once. If the formula is a
+  theorem at every family, so is the new one. For ✱1 and ✱10, with or without ✱12·1 and ✱12·11, there is no further condition
+  (`QThm.raise`). To have the formula at one family alone is not enough to have the new one there (`raise_needs_every_family`).
+- **With an axiom of comprehension,** which PM does not state as such, there is a condition. All theorems of one system go to
+  theorems of another exactly when the instances of comprehension, ✱12·1 and ✱12·11 in the first, with their types changed, are
+  theorems of the second (`QThm.raise_iff`). This is so if the second system has all three, in any of the four styles, that is,
+  readings of "predicative" (`QThm.raise_full`).
 - **For classes and relations in the place of individuals.** What has a finite proof is also a theorem of classes, relations, classes
   of classes and so on, given by predicative functions, in a system with ✱12·1 and ✱12·11 (`QProof.at_kind`).
 - **There is no rule for going down.** In every system with ✱12·1 and ✱12·11, ∃!2 is a theorem for predicative functions, given
@@ -74,26 +83,47 @@ individuals by any other type, provided we make a corresponding change in all th
   finite calculus is allowed them (`QProof.toQThm`). Not proved: that what the library proves at every family of variables has a
   finite proof.
 - **Which primitive propositions.** The page compares both calculi with PM's alternative method (p. 144). ✱11·07 is proved in the
-  library's system. ✱10·121 and ✱10·122, on significance, are neither rules nor proved: the syntax fixes the types of arguments, and
-  a formula with types may have no argument. ✱9's own method is not treated.
+  library's system. ✱10·121 and ✱10·122, on significance, are neither rules nor theorems (see "Claim withdrawn", below). ✱9's own
+  method is not treated.
 
 ### Significance, a pilot
 
 PM prints most formulas without types, and says of some that each is "true whenever it is significant" (p. 419).
 [docs/SIGNIFICANCE.md](docs/SIGNIFICANCE.md) treats this for a small part of PM's signs. It is row B17 of docs/PM_CLAIMS.md, new and "partly checked".
 
-- **The definition is ours.** The letters, and V, Λ, 1 and 2, are given kinds (term, class, relation and so on), and with these a
-  formula can be read or it cannot. This rests on a table of what each sign asks of its parts. The page says for each sign what
-  we go by in PM.
+- **The definition is ours.** Each letter has a kind: term, class, relation and so on. Each occurrence of V, Λ, 1 or 2 has a number,
+  and to each number belongs one kind. V and Λ are then classes of things of that kind, and 1 and 2 are classes of such classes. With
+  these kinds a formula can be read or it cannot. This rests on a table of what each sign asks of its parts. The page says for each
+  sign what we go by in PM.
 - **✱63·5, ✱63·16, ✱64·231, ✱65·2, and ✱65·13 with 1.** For each the exact condition is proved, and that the proposition is a theorem
-  wherever it can be read. So is the step that PM takes by ✱63·108 in the proof of ✱65·2 (p. 436). Here a theorem is proved in every
-  system with ✱12·1 and ✱12·11, for all admissible values of all letters, unused ones included. The value of a letter for a class
-  or a relation is admissible if the system proves it identical with one that a predicative function gives.
-- **Two of PM's warnings are proved with examples.** ✱10·14 is not always significant when its hypothesis is (p. 146). And where p and
-  p ⊃ q are true whenever they are significant, q need not be (Vol. II, p. 35).
+  wherever it can be read. So is the step that PM takes by ✱63·108 in the proof of ✱65·2 (p. 436). "Theorem" means here:
+  a theorem of every system with ✱12·1 and ✱12·11, for all admissible values of all letters, unused ones included. The value of a
+  letter for a class or a relation is admissible if the system proves it identical with one that a predicative function gives.
+- **Two of PM's warnings are proved with examples.** ✱10·14 is not always significant when its hypothesis is (p. 146). And p and p ⊃ q
+  can each be true whenever they are significant, while q is significant and false: in our example, in a model with one individual
+  (Vol. II, p. 35).
 - **A function finds the kinds** at which a formula can be read, or that there are none, and is proved right in both cases
   (`find_some`, `find_none`).
 - **Not in it:** general functions φx, classes ẑ(φz), descriptions, Nc and orders.
+
+### Claim withdrawn: that ✱9·15 and ✱10·122 are built into the syntax
+
+✱9·15 is ✱10·122: "If, for some a, there is a proposition φa, then there is a function φx̂, and vice versa" (pp. 138 and 146).
+docs/PM_CLAIMS.md (A12), docs/ARCHITECTURE.md, docs/PROGRESS.md and other pages said that the syntax of the library has this built
+in.
+
+- **Only the first half is.** A proposition φa is written by giving a function φx̂ an argument, so the function is there.
+- **The "vice versa" is not.** It would give every function an argument, and in the library a type may have nothing in it. The
+  theorems are as they were: where a proof needs a thing of some type, the Lean theorem takes one.
+- **No count changes.** ✱9·15 is a primitive proposition and ✱10·122 is counted among the rules in words. Neither has been counted
+  as proved, and docs/PROGRESS.md now lists them among the exceptions in Part I.
+- **What stands.** ✱9·14, which is ✱10·121, is built in: a function takes arguments of one type, and φa is a formula for everything
+  of that type and for nothing else. So is ✱10·221. ✱20·631, ✱20·632, ✱21·631 and ✱21·632 say the same as ✱10·121 and ✱10·122 of classes
+  and relations. They are built in whole, since there always is a class to put for the letter, such as x̂(x = x), and likewise a relation.
+- **Also corrected.** The pages put ✱9·131 and ✱9·6 to ✱9·63 down to Lean's typing. ✱9·131 is PM's definition by steps of "being of the
+  same type". The types of the library take its place, and that the two agree is not proved. By ✱9·6, (x) . φx, (∃x) . φx and
+  their negations are of the same type; here all propositions are of one Lean type. ✱9·61 to ✱9·63 say that functions such as
+  φx̂ ∨ ψx̂ exist, and these can be written directly.
 
 ### Other changes, and what is not done
 
