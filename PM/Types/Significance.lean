@@ -1,4 +1,5 @@
 import PM.Types.Examples
+import PM.Star61
 /-!
   Significance, a pilot: signs printed without types, and the kinds at which they can be read (docs/SIGNIFICANCE.md;
   claim B17 of docs/PM_CLAIMS.md).
@@ -8,8 +9,9 @@ import PM.Types.Examples
   data, for the part of PM that the pilot needs, so that it can be said and proved at which kinds a formula can be read.
 
   - `Sign` and `Form`: signs and formulas as printed, without types. A letter is a number, and so is an occurrence of V,
-    Λ, 1 or 2: two occurrences with the same number get the same kind, as PM asks of a typically ambiguous symbol where
-    it must "receive the same typical determination" (p. 421), and two with different numbers may get different ones.
+    Λ, 1, 2 or ι: two occurrences with the same number get the same kind, as PM asks of a typically ambiguous symbol
+    where it must "receive the same typical determination" (p. 421), and two with different numbers may get different
+    ones.
   - `Kinds`: an assignment. It gives each letter and each number a kind: term of a type, class of things of a kind,
     relation of things of one kind to things of another (`Arg`).
   - `Reads Γ t k` and `PReads Γ p`: the ways to read the sign t as something of the kind k, and the formula p as a
@@ -21,8 +23,9 @@ import PM.Types.Examples
   - `Reads.den` and `PReads.den`: what a reading says in the library, sign by sign the library's own macro.
   - `Meaning.unique`: these are the right meanings of the signs for classes and relations. For each operation PM has a
     proposition that says what it is (✱24·104, ✱24·105, ✱52·11, ✱54·101, ✱22·33, ✱22·34, ✱22·35, ✱51·15, ✱40·11, ✱33·13,
-    ✱33·131, ✱33·132, ✱35·1, ✱35·101, ✱35·102, and for the relation R⃗ ✱32·1 with ✱20·33). Take any way T of giving each
-    reading a value for which these propositions are theorems. Then T gives each sign something identical with what is
+    ✱33·131, ✱33·132, ✱35·1, ✱35·101, ✱35·102, ✱35·103, ✱55·13, ✱37·1, ✱23·33, ✱41·11, ✱60·2, ✱61·2, and for the
+    relations R⃗ and ι ✱32·1 and ✱51·1 with ✱20·33). Take any way T of giving each reading a value for which these
+    propositions are theorems. Then T gives each sign something identical with what is
     given here, and each formula something equivalent (`Meaning.form`). So what is proved about the formulas does not
     depend on how the link between these signs and the library was written. ∈, =, ⊂, ∃!, xRy, ∼, ∨ and (x) are read by
     the library's macros throughout, and what each sign asks of its parts is taken for granted (`Reads`, `PReads`).
@@ -79,6 +82,22 @@ inductive Sign where
   | limCdom (R β : Sign)
   /-- α ↿ R ↾ β (✱35·03) -/
   | limBoth (α R β : Sign)
+  /-- α ↑ β (✱35·04) -/
+  | arrow (α β : Sign)
+  /-- x ↓ y (✱55·01) -/
+  | pair (x y : Sign)
+  /-- R''β (✱37·01) -/
+  | img (R β : Sign)
+  /-- R ∩̇ S (✱23·02) -/
+  | rinter (R T : Sign)
+  /-- ṡ'λ (✱41·02) -/
+  | rsum (lam : Sign)
+  /-- Cl'α (✱60·01) -/
+  | cl (α : Sign)
+  /-- Rl'P (✱61·01) -/
+  | rl (P : Sign)
+  /-- ι, the relation of ι'x to x (✱51·01), with the number of its determination -/
+  | iota (i : Nat)
 
 set_option genInjectivity false in
 /-- Formulas, as printed. -/
@@ -93,6 +112,10 @@ inductive Form where
   | ex (α : Sign)
   /-- xRy -/
   | holds (x R y : Sign)
+  /-- R ⪽ S (✱23·01) -/
+  | rsub (R T : Sign)
+  /-- ∃̇!R (✱25·03) -/
+  | rex (R : Sign)
   /-- ∼p -/
   | neg (p : Form)
   /-- p ∨ q -/
@@ -109,8 +132,9 @@ abbrev Form.iff (p q : Form) : Form := .and (.imp p q) (.imp q p)
 /-! ## Readings under an assignment -/
 
 set_option genInjectivity false in
-/-- An assignment of kinds: one to each letter, and one to each number that V, Λ, 1 and 2 can carry. V and Λ with the
-    number i are classes of things of the kind `sign i`; 1 and 2 are classes of such classes. -/
+/-- An assignment of kinds: one to each letter, and one to each number that V, Λ, 1, 2 and ι can carry. V and Λ with the
+    number i are classes of things of the kind `sign i`; 1 and 2 are classes of such classes; ι relates such classes to
+    such things. -/
 structure Kinds where
   /-- the kind of the letter n -/
   letter : Nat → Arg
@@ -140,6 +164,14 @@ inductive Reads (Γ : Kinds) : Sign → Arg → Type where
       Reads Γ (.limCdom R β) (.rel k l)
   | limBoth {α R β : Sign} {k l : Arg} : Reads Γ α (.cls k) → Reads Γ R (.rel k l) → Reads Γ β (.cls l) →
       Reads Γ (.limBoth α R β) (.rel k l)
+  | arrow {α β : Sign} {k l : Arg} : Reads Γ α (.cls k) → Reads Γ β (.cls l) → Reads Γ (.arrow α β) (.rel k l)
+  | pair {x y : Sign} {k l : Arg} : Reads Γ x k → Reads Γ y l → Reads Γ (.pair x y) (.rel k l)
+  | img {R β : Sign} {k l : Arg} : Reads Γ R (.rel k l) → Reads Γ β (.cls l) → Reads Γ (.img R β) (.cls k)
+  | rinter {R T : Sign} {k l : Arg} : Reads Γ R (.rel k l) → Reads Γ T (.rel k l) → Reads Γ (.rinter R T) (.rel k l)
+  | rsum {lam : Sign} {k l : Arg} : Reads Γ lam (.cls (.rel k l)) → Reads Γ (.rsum lam) (.rel k l)
+  | cl {α : Sign} {k : Arg} : Reads Γ α (.cls k) → Reads Γ (.cl α) (.cls (.cls k))
+  | rl {P : Sign} {k l : Arg} : Reads Γ P (.rel k l) → Reads Γ (.rl P) (.cls (.rel k l))
+  | iota (i : Nat) {k : Arg} (h : Γ.sign i = k) : Reads Γ (.iota i) (.rel (.cls k) k)
 
 set_option genInjectivity false in
 /-- The formula p can be read as a proposition under Γ. -/
@@ -149,6 +181,8 @@ inductive PReads (Γ : Kinds) : Form → Type where
   | sub {α β : Sign} {k : Arg} : Reads Γ α (.cls k) → Reads Γ β (.cls k) → PReads Γ (.sub α β)
   | ex {α : Sign} {k : Arg} : Reads Γ α (.cls k) → PReads Γ (.ex α)
   | holds {x R y : Sign} {k l : Arg} : Reads Γ x k → Reads Γ R (.rel k l) → Reads Γ y l → PReads Γ (.holds x R y)
+  | rsub {R T : Sign} {k l : Arg} : Reads Γ R (.rel k l) → Reads Γ T (.rel k l) → PReads Γ (.rsub R T)
+  | rex {R : Sign} {k l : Arg} : Reads Γ R (.rel k l) → PReads Γ (.rex R)
   | neg {p : Form} : PReads Γ p → PReads Γ (.neg p)
   | or {p q : Form} : PReads Γ p → PReads Γ q → PReads Γ (.or p q)
   | all (n : Nat) {p : Form} : PReads Γ p → PReads Γ (.all n p)
@@ -220,6 +254,16 @@ def kd (Γ : Kinds) : Sign → Arg
   | .limDom _ R => kd Γ R
   | .limCdom R _ => kd Γ R
   | .limBoth _ R _ => kd Γ R
+  | .arrow α β => .rel (mem1 (kd Γ α)) (mem1 (kd Γ β))
+  | .pair x y => .rel (kd Γ x) (kd Γ y)
+  | .img R _ => .cls (fst (kd Γ R))
+  | .rinter R _ => kd Γ R
+  | .rsum lam => mem1 (kd Γ lam)
+  | .cl α => .cls (kd Γ α)
+  | .rl P => .cls (kd Γ P)
+  | .iota i => .rel (.cls (Γ.sign i)) (Γ.sign i)
+/-- the relation kind of two kinds that are equal to two others -/
+theorem rel_congr {k k' l l' : Arg} (h : k = k') (h' : l = l') : Arg.rel k l = .rel k' l' := by cases h; cases h'; rfl
 /-- If a sign can be read, its kind is that one. -/
 theorem Reads.kd_eq : {t : Sign} → {k : Arg} → Reads Γ t k → kd Γ t = k
   | _, _, .letter _ h => h
@@ -239,6 +283,14 @@ theorem Reads.kd_eq : {t : Sign} → {k : Arg} → Reads Γ t k → kd Γ t = k
   | _, _, .limDom _ b => b.kd_eq
   | _, _, .limCdom a _ => a.kd_eq
   | _, _, .limBoth _ b _ => b.kd_eq
+  | _, _, .arrow a b => rel_congr (congrArg mem1 a.kd_eq) (congrArg mem1 b.kd_eq)
+  | _, _, .pair a b => rel_congr a.kd_eq b.kd_eq
+  | _, _, .img a _ => congrArg (fun k => Arg.cls (fst k)) a.kd_eq
+  | _, _, .rinter a _ => a.kd_eq
+  | _, _, .rsum a => congrArg mem1 a.kd_eq
+  | _, _, .cl a => congrArg Arg.cls a.kd_eq
+  | _, _, .rl a => congrArg Arg.cls a.kd_eq
+  | _, _, .iota _ h => congrArg (fun k => Arg.rel (.cls k) k) h
 /-- A sign has one kind at most under an assignment. -/
 theorem Reads.unique {t : Sign} {k l : Arg} (a : Reads Γ t k) (b : Reads Γ t l) : k = l :=
   a.kd_eq.symm.trans b.kd_eq
@@ -265,6 +317,16 @@ theorem Reads.eq_of : {t : Sign} → {k : Arg} → (a b : Reads Γ t k) → a = 
   | _, _, .limDom a a', .limDom b b' => by rw [a.eq_of b, a'.eq_of b']
   | _, _, .limCdom a a', .limCdom b b' => by rw [a.eq_of b, a'.eq_of b']
   | _, _, .limBoth a a' a'', .limBoth b b' b'' => by rw [a.eq_of b, a'.eq_of b', a''.eq_of b'']
+  | _, _, .arrow a a', .arrow b b' => by rw [a.eq_of b, a'.eq_of b']
+  | _, _, .pair a a', .pair b b' => by rw [a.eq_of b, a'.eq_of b']
+  | _, _, .img a a', .img b b' => by
+    have h := congrArg snd (a.unique b)
+    cases h; rw [a.eq_of b, a'.eq_of b']
+  | _, _, .rinter a a', .rinter b b' => by rw [a.eq_of b, a'.eq_of b']
+  | _, _, .rsum a, .rsum b => congrArg _ (a.eq_of b)
+  | _, _, .cl a, .cl b => congrArg _ (a.eq_of b)
+  | _, _, .rl a, .rl b => congrArg _ (a.eq_of b)
+  | _, _, .iota _ _, .iota _ _ => rfl
 /-- A formula can be read in one way at most under an assignment. -/
 theorem PReads.eq_of : {p : Form} → (a b : PReads Γ p) → a = b
   | _, .mem a a', .mem b b' => by cases a.unique b; rw [a.eq_of b, a'.eq_of b']
@@ -273,6 +335,9 @@ theorem PReads.eq_of : {p : Form} → (a b : PReads Γ p) → a = b
   | _, .ex a, .ex b => by cases congrArg mem1 (a.unique b); rw [a.eq_of b]
   | _, .holds a r a', .holds b q b' => by
     cases a.unique b; cases a'.unique b'; rw [a.eq_of b, a'.eq_of b', r.eq_of q]
+  | _, .rsub a a', .rsub b b' => by
+    cases congrArg fst (a.unique b); cases congrArg snd (a.unique b); rw [a.eq_of b, a'.eq_of b']
+  | _, .rex a, .rex b => by cases congrArg fst (a.unique b); cases congrArg snd (a.unique b); rw [a.eq_of b]
   | _, .neg a, .neg b => congrArg _ (a.eq_of b)
   | _, .or a a', .or b b' => by rw [a.eq_of b, a'.eq_of b']
   | _, .all _ a, .all _ b => congrArg _ (a.eq_of b)
@@ -303,6 +368,14 @@ def Reads.den (ρ : Env V Γ) : {t : Sign} → {k : Arg} → Reads Γ t k → Sy
   | _, _, .limDom a b => symLimDom (a.den ρ) (b.den ρ)
   | _, _, .limCdom a b => symLimCdom (a.den ρ) (b.den ρ)
   | _, _, .limBoth a b c => symLimBoth (a.den ρ) (b.den ρ) (c.den ρ)
+  | _, _, .arrow a b => symArrow (a.den ρ) (b.den ρ)
+  | _, _, .pair a b => symPair (a.den ρ) (b.den ρ)
+  | _, _, .img a b => symImg (a.den ρ) (b.den ρ)
+  | _, _, .rinter a b => symRInter (a.den ρ) (b.den ρ)
+  | _, _, .rsum a => symRSum (a.den ρ)
+  | _, _, .cl a => symParts (fun β α => symSub β α) (a.den ρ)
+  | _, _, .rl a => symParts (fun R P => symRSub R P) (a.den ρ)
+  | _, _, .iota _ _ => symIota
 
 /-- A way of giving a value to every reading of a sign, for all values of the letters. -/
 abbrev Values (V : Ty → Type) (Γ : Kinds) : Type := Env V Γ → (t : Sign) → (k : Arg) → Reads Γ t k → Sym V k
@@ -313,6 +386,8 @@ def PReads.under (T : Values V Γ) : {p : Form} → PReads Γ p → Env V Γ →
   | _, .sub a b, ρ => symSub (T ρ _ _ a) (T ρ _ _ b)
   | _, .ex a, ρ => symNonempty (T ρ _ _ a)
   | _, .holds a r b, ρ => symHolds (T ρ _ _ a) (T ρ _ _ r) (T ρ _ _ b)
+  | _, .rsub a b, ρ => symRSub (T ρ _ _ a) (T ρ _ _ b)
+  | _, .rex a, ρ => symRNonempty (T ρ _ _ a)
   | _, .neg p, ρ => .neg (p.under T ρ)
   | _, .or p q, ρ => .or (p.under T ρ) (q.under T ρ)
   | _, .all n p, ρ => symAll fun X => p.under T (ρ.put n X)
@@ -323,6 +398,8 @@ def PReads.den : {p : Form} → PReads Γ p → Env V Γ → QF V
   | _, .sub a b, ρ => symSub (a.den ρ) (b.den ρ)
   | _, .ex a, ρ => symNonempty (a.den ρ)
   | _, .holds a r b, ρ => symHolds (a.den ρ) (r.den ρ) (b.den ρ)
+  | _, .rsub a b, ρ => symRSub (a.den ρ) (b.den ρ)
+  | _, .rex a, ρ => symRNonempty (a.den ρ)
   | _, .neg p, ρ => .neg (p.den ρ)
   | _, .or p q, ρ => .or (p.den ρ) (q.den ρ)
   | _, .all n p, ρ => symAll fun X => p.den (ρ.put n X)
@@ -365,6 +442,14 @@ theorem Reads.given {ρ : Env V Γ} (hρ : ∀ n, QThm S (symGiven (ρ n))) : {t
   | _, _, .limDom _ _ => qgivenLimDom _ _
   | _, _, .limCdom _ _ => qgivenLimCdom _ _
   | _, _, .limBoth _ _ _ => qgivenLimBoth _ _ _
+  | _, _, .arrow _ _ => qgivenArrow _ _
+  | _, _, .pair _ _ => qgivenPair _ _
+  | _, _, .img _ _ => qsymGivenImg _ _
+  | _, _, .rinter _ _ => qgivenRInter _ _
+  | _, _, .rsum _ => qgivenRSum _
+  | _, _, .cl _ => qrelCl.1.1 _
+  | _, _, .rl _ => qrelRl.1.1 _
+  | _, _, .iota _ _ => qgivenIota
 
 /-- The values T, at the values ρ of the letters, are such as PM says: a letter stands for its value, and of each
     operation PM's proposition about it holds, whatever is put for its parts. -/
@@ -424,6 +509,36 @@ structure Meaning (S : Sys V) (ρ : Env V Γ) (T : (t : Sign) → (k : Arg) → 
     (θ : V l.ty), QThm S (iff (symHolds (Arg.app k φ) (T _ _ (.limBoth a b c)) (Arg.app l θ))
       (QF.and (QF.and (Arg.app k φ ∈ₖ T _ _ a) (symHolds (Arg.app k φ) (T _ _ b) (Arg.app l θ)))
         (Arg.app l θ ∈ₖ T _ _ c)))
+  /-- ✱35·103: x(α ↑ β)y . ≡ . x ∈ α . y ∈ β -/
+  arrow : ∀ {α β k l} (a : Reads Γ α (.cls k)) (b : Reads Γ β (.cls l)) (φ : V k.ty) (θ : V l.ty),
+    QThm S (iff (symHolds (Arg.app k φ) (T _ _ (.arrow a b)) (Arg.app l θ))
+      (QF.and (Arg.app k φ ∈ₖ T _ _ a) (Arg.app l θ ∈ₖ T _ _ b)))
+  /-- ✱55·13: z(x ↓ y)w . ≡ . z = x . w = y -/
+  pair : ∀ {x y k l} (a : Reads Γ x k) (b : Reads Γ y l) (φ : V k.ty) (θ : V l.ty),
+    QThm S (iff (symHolds (Arg.app k φ) (T _ _ (.pair a b)) (Arg.app l θ))
+      (QF.and (Arg.app k φ =ₖ T _ _ a) (Arg.app l θ =ₖ T _ _ b)))
+  /-- ✱37·1: x ∈ R''β . ≡ . (∃y) . y ∈ β . xRy -/
+  img : ∀ {R β k l} (a : Reads Γ R (.rel k l)) (b : Reads Γ β (.cls l)) (φ : V k.ty),
+    QThm S (iff (Arg.app k φ ∈ₖ T _ _ (.img a b))
+      (symEx fun y => QF.and (y ∈ₖ T _ _ b) (symHolds (Arg.app k φ) (T _ _ a) y)))
+  /-- ✱23·33: x(R ∩̇ S)y . ≡ . xRy . xSy -/
+  rinter : ∀ {R R' k l} (a : Reads Γ R (.rel k l)) (b : Reads Γ R' (.rel k l)) (φ : V k.ty) (θ : V l.ty),
+    QThm S (iff (symHolds (Arg.app k φ) (T _ _ (.rinter a b)) (Arg.app l θ))
+      (QF.and (symHolds (Arg.app k φ) (T _ _ a) (Arg.app l θ)) (symHolds (Arg.app k φ) (T _ _ b) (Arg.app l θ))))
+  /-- ✱41·11: x(ṡ'λ)y . ≡ . (∃R) . R ∈ λ . xRy -/
+  rsum : ∀ {lam k l} (a : Reads Γ lam (.cls (.rel k l))) (φ : V k.ty) (θ : V l.ty),
+    QThm S (iff (symHolds (Arg.app k φ) (T _ _ (.rsum a)) (Arg.app l θ))
+      (symEx fun R => QF.and (R ∈ₖ T _ _ a) (symHolds (Arg.app k φ) R (Arg.app l θ))))
+  /-- ✱60·2: β ∈ Cl'α . ≡ . β ⊂ α -/
+  cl : ∀ {α k} (a : Reads Γ α (.cls k)) (φ : V (Arg.cls k).ty),
+    QThm S (iff (Arg.app (.cls k) φ ∈ₖ T _ _ (.cl a)) (Arg.app (.cls k) φ ⊂ₖ T _ _ a))
+  /-- ✱61·2: R ∈ Rl'P . ≡ . R ⪽ P -/
+  rl : ∀ {P k l} (a : Reads Γ P (.rel k l)) (φ : V (Arg.rel k l).ty),
+    QThm S (iff (Arg.app (.rel k l) φ ∈ₖ T _ _ (.rl a)) (Arg.app (.rel k l) φ ⪽ₖ T _ _ a))
+  /-- ✱51·1 with ✱20·33: αιx . ≡ : y ∈ α . ≡_y . y = x -/
+  iota : ∀ {i k} (h : Γ.sign i = k) (φ : V (Arg.cls k).ty) (θ : V k.ty),
+    QThm S (iff (symHolds (Arg.app (.cls k) φ) (T _ _ (.iota i h)) (Arg.app k θ))
+      (symAll fun y => iff (y ∈ₖ Arg.app (.cls k) φ) (y =ₖ Arg.app k θ)))
 
 /-- The library's macros are such values. -/
 theorem den_meaning {ρ : Env V Γ} (hρ : ∀ n, QThm S (symGiven (ρ n))) : Meaning S ρ fun _ _ r => r.den ρ where
@@ -447,6 +562,16 @@ theorem den_meaning {ρ : Env V Γ} (hρ : ∀ n, QThm S (symGiven (ρ n))) : Me
   limDom _ _ _ _ := qsym35_1 _ _ _ _
   limCdom _ _ _ _ := qsym35_101 _ _ _ _
   limBoth _ _ _ _ _ := qsym35_102 _ _ _ _ _
+  arrow _ _ _ _ := qsym35_103 _ _ _ _
+  pair _ _ _ _ := qpairAt _ _ _ _
+  img _ _ _ := qsym37_1 _ _ _
+  rinter _ _ _ _ := qsym23_33 _ _ _ _
+  rsum _ _ _ := q41_11 _ _ _
+  cl _ φ := qrelCl.partAt _ φ
+  rl _ φ := qrelRl.partAt _ φ
+  iota _ φ θ := qiffTrans (qrelIota.val _ ((Arg.isKind _).red_p θ))
+    (qiffTrans (qsym20_43 ((Arg.isKind _).red_p φ) (qkfunUnit.1 _))
+      (q10_11_271 fun _ => qiffIffCongr (QL.t4_2 _) (qmemUnit _ _)))
 
 /-- **Correctness, sign by sign.** Any values of which PM's propositions hold are identical with the ones given here. -/
 theorem Meaning.unique {ρ : Env V Γ} (hρ : ∀ n, QThm S (symGiven (ρ n)))
@@ -498,6 +623,28 @@ theorem Meaning.unique {ρ : Env V Γ} (hρ : ∀ n, QThm S (symGiven (ρ n)))
       qiffTrans (hT.limBoth a b c φ θ) (qiffTrans (qandIffCongr (qandIffCongr (QThm.mp (hT.unique hρ a)
         (qextMemCls _ _ _)) (QThm.mp (hT.unique hρ b) (qextHoldsAny _ _ _ _)))
         (QThm.mp (hT.unique hρ c) (qextMemCls _ _ _))) (qiffSymm (qsym35_102 _ _ _ _ _)))
+  | _, _, .arrow a b => qsymEqRI (hT.given _) (qgivenArrow _ _) fun φ θ =>
+      qiffTrans (hT.arrow a b φ θ) (qiffTrans (qandIffCongr (QThm.mp (hT.unique hρ a) (qextMemCls _ _ _))
+        (QThm.mp (hT.unique hρ b) (qextMemCls _ _ _))) (qiffSymm (qsym35_103 _ _ _ _)))
+  | _, _, .pair a b => qsymEqRI (hT.given _) (qgivenPair _ _) fun φ θ =>
+      qiffTrans (hT.pair a b φ θ) (qiffTrans (qandIffCongr (QThm.mp (hT.unique hρ a) ((Arg.isKind _).congrR _ _ _))
+        (QThm.mp (hT.unique hρ b) ((Arg.isKind _).congrR _ _ _))) (qiffSymm (qpairAt _ _ _ _)))
+  | _, _, .img a b => qsymEqI (hT.given _) (qsymGivenImg _ _) fun φ =>
+      qiffTrans (hT.img a b φ) (qiffTrans (q10_11_281 fun _ => qandIffCongr
+        (QThm.mp (hT.unique hρ b) (qextMemCls _ _ _)) (QThm.mp (hT.unique hρ a) (qextHoldsAny _ _ _ _)))
+        (qiffSymm (qsym37_1 _ _ _)))
+  | _, _, .rinter a b => qsymEqRI (hT.given _) (qgivenRInter _ _) fun φ θ =>
+      qiffTrans (hT.rinter a b φ θ) (qiffTrans (qandIffCongr (QThm.mp (hT.unique hρ a) (qextHoldsAny _ _ _ _))
+        (QThm.mp (hT.unique hρ b) (qextHoldsAny _ _ _ _))) (qiffSymm (qsym23_33 _ _ _ _)))
+  | _, _, .rsum a => qsymEqRI (hT.given _) (qgivenRSum _) fun φ θ =>
+      qiffTrans (hT.rsum a φ θ) (qiffTrans (q10_11_281 fun _ => qandCongrL _
+        (QThm.mp (hT.unique hρ a) (qextMemCls _ _ _))) (qiffSymm (q41_11 _ _ _)))
+  | _, _, .cl a => qsymEqI (hT.given _) (qrelCl.1.1 _) fun φ =>
+      qiffTrans (hT.cl a φ) (qiffTrans (QThm.mp (hT.unique hρ a) (qextSubR _ _ _)) (qiffSymm (qrelCl.partAt _ φ)))
+  | _, _, .rl a => qsymEqI (hT.given _) (qrelRl.1.1 _) fun φ =>
+      qiffTrans (hT.rl a φ) (qiffTrans (QThm.mp (hT.unique hρ a) (qextRSubR _ _ _)) (qiffSymm (qrelRl.partAt _ φ)))
+  | _, _, .iota _ h => qsymEqRI (hT.given _) qgivenIota fun φ θ =>
+      qiffTrans (hT.iota h φ θ) (qiffSymm ((den_meaning hρ).iota h φ θ))
 
 /-- **Correctness, formula by formula.** Read with any values of which PM's propositions hold, a formula asserts
     something equivalent to what it asserts when it is read as here. ∈, =, ⊂, ∃!, xRy, ∼, ∨ and (x) are read as in the
@@ -515,6 +662,9 @@ theorem Meaning.form {T : Values V Γ} (hT : ∀ ρ, (∀ n, QThm S (symGiven (�
   | _, .holds a r b, _, hρ => qiffTrans (QThm.mp ((hT _ hρ).unique hρ a) (qextHoldsL _ _ _ _))
       (qiffTrans (QThm.mp ((hT _ hρ).unique hρ r) (qextHoldsAny _ _ _ _))
         (QThm.mp ((hT _ hρ).unique hρ b) (qextHoldsR _ _ _ _)))
+  | _, .rsub a b, _, hρ => qiffTrans (QThm.mp ((hT _ hρ).unique hρ a) (qextRSubL _ _ _))
+      (QThm.mp ((hT _ hρ).unique hρ b) (qextRSubR _ _ _))
+  | _, .rex a, _, hρ => QThm.mp ((hT _ hρ).unique hρ a) (qextRNonempty _ _)
   | _, .neg p, _, hρ => qiffNeg (Meaning.form hT p hρ)
   | _, .or p q, _, hρ => qorIffCongr (Meaning.form hT p hρ) (Meaning.form hT q hρ)
   | _, .all _ p, _, hρ => q10_11_271 fun φ => Meaning.form hT p (Env.given_put hρ ((Arg.isKind _).red_p φ))
