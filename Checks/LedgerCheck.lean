@@ -525,7 +525,7 @@ end LedgerCheck
       opens := opens.push id
       continue
     unless env.contains c do
-      -- ✱9·14, ✱9·15, ✱9·131, ✱9·6–✱9·63 are built into the syntax and not stated
+      -- ✱9·14, ✱9·15, ✱9·131, ✱9·6–✱9·63 are not stated (PM/Found9/Syntax.lean says what is built in)
       if method == some "not stated" then
         notStated := notStated + 1
       else

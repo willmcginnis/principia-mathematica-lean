@@ -119,8 +119,8 @@ rewritten to follow PM's Dem. or hint (they have `tacit`).
 |---|---|
 | `id` | `*N.M` |
 | `page` | page of the 1910 print (`star*` only) |
-| `category` | `assertion`, `rule/prose` or `primitive` (`star*` only); `type` in `star9f` for ✱9·131 and ✱9·6–✱9·63, which are Lean's typing and not stated |
-| `method` | how the Lean proof is built (`explicit`: a proof written out as a Lean term); in `star9f` also `primitive`, `not stated` (built into the syntax) and `open` (not proved; the note says what is) |
+| `category` | `assertion`, `rule/prose` or `primitive` (`star*` only); `type` in `star9f` for ✱9·131 and ✱9·6–✱9·63, on types and on which functions there are, which are not stated |
+| `method` | how the Lean proof is built (`explicit`: a proof written out as a Lean term); in `star9f` also `primitive`, `not stated` (on types and significance; the note says what the syntax has built in) and `open` (not proved; the note says what is) |
 | `pm_text` | what PM gives for the proof: `dem`, `hint`, `none` or `analogue`. For `analogue` PM omits the proof and refers to an earlier proof. The `note` names that proof, ours follows it, and `cited_used` and `cited_unused` have its citations, translated. [Which rows have `analogue`](#which-rows-have-analogue) |
 | `cited_used`, `cited_unused` | PM's citations that the proof uses, and does not use |
 | `extra_used` | propositions used that PM does not cite (not chain glue, not a step in `tacit`) |
@@ -206,7 +206,7 @@ it. The test does not judge the rest of a description.
 - **✱14.** One row per numbered proposition; the variant `q14_21_neg` has no row of its own.
 - **`star9f`.** ✱9 by ✱9's own method (`PM.F9.f9_…`), a second foundation beside the one the other files
   use; its 4 rows for ✱10 are ✱10's propositions proved in ✱9. Its primitive rows (✱9·1–✱9·15) and its
-  rows on types (✱9·131, ✱9·6–✱9·63, built into the syntax and not stated) are not assertions, and
+  rows on types (✱9·131, ✱9·6–✱9·63, not stated) are not assertions, and
   [docs/PROGRESS.md](../docs/PROGRESS.md) does not count it (it counts ✱9 by ✱10's method).
   `Checks/LedgerCheck.lean`, check 3, checks its rows against the proofs, in both directions; `data/fidelity_counts.py` does not
   read it.

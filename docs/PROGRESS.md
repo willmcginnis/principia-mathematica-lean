@@ -109,10 +109,19 @@ but for the exceptions listed here. The first is the widest.
     PM's lines takes it by ✱8·13 of the second edition; a proof by another route needs no added rule
     ([STAR9_READINGS.md](STAR9_READINGS.md)).
 - **Items in words.** The 13 rules are those of ✱1–✱14. From ✱20 on such items are among the 1,407 assertions. Four of them,
-  ✱20·62, ✱20·633, ✱21·62 and ✱21·633, are proved as rules. Four are about significance, which is built into the syntax, and so are
+  ✱20·62, ✱20·633, ✱21·62 and ✱21·633, are proved as rules. Four are about significance. They are built into the syntax, and so are
   not proved: ✱20·631, ✱20·632, ✱21·631 and ✱21·632.
-- **Built into the syntax,** of the other items: ✱1·7, ✱1·71, ✱1·72; ✱9·131, ✱9·14, ✱9·15 and ✱9·6–✱9·63; ✱10·121, ✱10·122 and
-  ✱10·221.
+- **Built into the syntax,** of the other items:
+  - ✱1·7, ✱1·71, ✱1·72 and ✱9·61–✱9·63, by which ∼p, p ∨ q and functions such as φx̂ ∨ ψx̂ can be formed;
+  - ✱9·14, which is ✱10·121, and ✱10·221: a function takes arguments of one type, and φa is a formula for everything of that
+    type and for nothing else.
+- **Built in only in part: ✱9·15, which is ✱10·122.** "If, for some a, there is a proposition φa, then there is a function φx̂,
+  and vice versa" (pp. 138 and 146). The first half is built in: a proposition φa is written by giving a function φx̂ an
+  argument. The converse is not. It would give every function an argument, and here a type may have nothing in it.
+- **Replaced: ✱9·131,** PM's definition by steps of "being of the same type". Here two things are of the same type if they are
+  values of variables of one type, in the list of types that [TYPES_DESIGN.md](TYPES_DESIGN.md) gives. That this agrees with
+  PM's definition is not proved. ✱9·6 says that (x) . φx, (∃x) . φx and their negations are of the same type. Here all
+  propositions are of one Lean type.
 - **✱14·3** has a hypothesis about all propositions p and q. The Lean theorem takes instead a proof of it for each pair p and
   q, since the quantifiers of the formulas here cannot range over propositions.
 - **Notation.** Four other definitions have no Lean definition of their own. PM writes p ⊃ q ⊃ r for (p ⊃ q) . (q ⊃ r) (✱3·02),

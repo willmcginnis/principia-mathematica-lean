@@ -53,8 +53,8 @@ this repository, the DjVu page is the printed page + 22). **[MEAS]** was run or 
 
 - Syntax: elementary formulas (predicate letters with argument lists, ∼, ∨) under a prefix of ∀/∃.
   ∼ and ∨ on quantified formulas are functions that compute ✱9·01–✱9·08, like the ✱1·01 macro.
-- ✱9·1, ✱9·11 are axioms; ✱9·12 is modus ponens; ✱9·13 is a generalization rule; ✱9·14, ✱9·15 are
-  built into the syntax (one type of individuals).
+- ✱9·1, ✱9·11 are axioms; ✱9·12 is modus ponens; ✱9·13 is a generalization rule; ✱9·14 and the
+  first half of ✱9·15 are built into the syntax (one type of individuals).
 - Fidelity: highest. It is ✱9 as written.
 - Soundness: by structural induction, as for ✱1. The definitions must be shown to agree with the usual
   semantics of the prenex form. **[EST]** moderate.
@@ -71,15 +71,17 @@ this repository, the DjVu page is the printed page + 22). **[MEAS]** was run or 
 - Propositional functions as Lean functions, with quantification over functions as well as individuals.
 - Fidelity: it fits PM's later numbers (✱12, ✱20) better, but it skips ✱9's and ✱10's point, which is
   about one apparent individual variable. Types and the ramified hierarchy would still be missing. **[EST]**
-- ✱9·1–✱9·15 become theorems of the host logic or are vacuous. Soundness is easy if the formulas are Lean
-  propositions, but then there is no deep embedding and no counter-model test. **[EST]**
+- ✱9·1–✱9·15 become theorems of the host logic or are vacuous, the converse in ✱9·15 for a type that has
+  members. Soundness is easy if the formulas are Lean propositions, but then there is no deep embedding and no
+  counter-model test. **[EST]**
 - Cost: low for ✱10, but it is a different project (shallow, not deep). **[EST]**
 
 ### (c) ✱10's alternative method (chosen)
 
 - Syntax: formulas with ∼, ∨, (x) primitive for all `QF` formulas, with or without apparent variables (individual
   variables only; no ramified orders); ✱10·01–✱10·03 as macros.
-- Primitives: ✱1·1–✱1·6 for all formulas, ✱10·1, ✱10·11, ✱10·12. ✱10·121, ✱10·122 built into the syntax.
+- Primitives: ✱1·1–✱1·6 for all formulas, ✱10·1, ✱10·11, ✱10·12. ✱10·121 and the first half of ✱10·122
+  are built into the syntax; the converse, that every function has an argument, is not assumed.
 - ✱9·1 and ✱9·11 become theorems (✱9·1 is ✱10·24). ✱9·2 is ✱10·1, ✱9·13 is ✱10·11, ✱9·25 is ✱10·12.
 - Fidelity: this is PM's own alternative, and the one ✱10 is written for (PM gives "alternative method"
   proofs for ✱10·23, ✱10·24, ✱10·252–✱10·253, ✱10·27, ✱10·28, ✱10·34, ✱10·36).
@@ -119,10 +121,10 @@ later, beside this foundation (PM/Found9/, [STAR9_FOUNDATION.md](STAR9_FOUNDATIO
 - `liftThm`: replacing the propositional letters of any ✱1–✱5 theorem by ✱10 formulas gives a ✱10
   theorem. `scripts/gen_quant_lift.py` writes PM/QuantLift.lean, which restates all 188 ✱2–✱5 propositions
   for ✱10 formulas. **[MEAS]**
-- PM/Star10.lean proves ✱9·1, ✱9·11, ✱9·12, ✱9·13, ✱9·2, ✱9·21, ✱9·22, ✱9·23, ✱9·24, ✱9·25 and every
-  numbered ✱10 proposition from ✱10·1 to ✱10·57 except ✱10·121, ✱10·122, ✱10·221 (significance rules,
-  built into the syntax): 50 ✱10 propositions and 10 ✱9 ones. Proofs follow PM's alternative-method
-  lines; steps PM leaves tacit are named in each docstring. **[MEAS]**
+- PM/Star10.lean proves ✱9·1, ✱9·11, ✱9·12, ✱9·13, ✱9·2, ✱9·21, ✱9·22, ✱9·23, ✱9·24, ✱9·25 and every numbered
+  ✱10 proposition from ✱10·1 to ✱10·57 except ✱10·121, ✱10·122, ✱10·221 (significance rules; ✱10·121, ✱10·221
+  and the first half of ✱10·122 are built into the syntax): 50 ✱10 propositions and 10 ✱9 ones. Proofs follow
+  PM's alternative-method lines; steps PM leaves tacit are named in each docstring. **[MEAS]**
 - Existence of an individual: PM's proofs of ✱10·25, ✱10·251, ✱10·33, ✱10·34, ✱10·36, ✱10·37 use a real
   variable y. In Lean those statements take `y : V τ`. Without it they fail in the empty
   structure: for ✱10·25 this is checked (`not_qthm_all_imp_ex_empty`, PM/Models/Finite.lean) **[MEAS]**; for

@@ -37,9 +37,9 @@ import PM.Basic
     ✱10·1   ⊢ : (x).φx . ⊃ . φy                       (`QThm.inst`)
     ✱10·11  If φy is true whatever possible argument y may be, then (x).φx is true.   (`QThm.gen`)
     ✱10·12  ⊢ :. (x) . p ∨ φx . ⊃ : p . ∨ . (x) . φx  (`QThm.distrib`)
-    ✱10·121 (significance of φa for a of the same type as x) and ✱10·122 (if there is a proposition φa
-    there is a function φx̂) are built into the syntax: every `φ : V τ → QF V` is a function, and every
-    `φ a` with `a : V τ` is a formula.
+    ✱10·121 (φa is significant just when a is of the type of x) is built into the syntax: `φ : V τ → QF V`
+    has a value `φ a`, a formula, for every `a : V τ` and for nothing else. Of ✱10·122 one half is: `φ a` is
+    written with the function φ. Its converse, that a function has an argument, is not: `V τ` may be empty.
   Opt-in rules, only in a system `S` that has them (`QThm S`; PM/Rules/, PM/Systems.lean):
     Comprehension at a function type (`QThm.compr1`, `QThm.compr2`; class `Comprehension S`): a formula
     ψx that the system's style admits at a function type determines a function variable of that type

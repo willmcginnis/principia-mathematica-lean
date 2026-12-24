@@ -153,9 +153,13 @@ Names: `PM.F9.f9_21` is ✱9·21 by ✱9's method; `PM.q9_21` (PM/Star10.lean) i
   them before the definitions apply. `Prenex t X`: X is one of the propositions the definitions could
   make of t. The quantifiers of each disjunct keep their own order; those of different disjuncts are
   interleaved in some order (`Merge`). Each reading's definitions give one (`prenex_read`).
-- **✱9·14, ✱9·15** (significance, types) are built into the syntax, as ✱10·121, ✱10·122 are in the ✱10
-  system: every `φ : V τ → PF V` is a function and `φ a` (`a : V τ`) is a proposition. ✱9·131 and
-  ✱9·6–✱9·63 are Lean's typing of `V τ` and are not stated. **[MEAS]**
+- **✱9·14** (significance) is built into the syntax, as ✱10·121 is in the ✱10 system: `φ : V τ → PF V` has a
+  value `φ a`, a proposition, for every `a : V τ` and for nothing else. Of **✱9·15** one half is built in: a
+  proposition φa is written by giving a function an argument. Its converse, that every function has an argument,
+  is not, since `V τ` may be empty. The types τ take the place of ✱9·131, PM's definition of "being of the same
+  type"; that the two agree is not proved. By ✱9·6, (x) . φx, (∃x) . φx and their negations are of the same type;
+  here all propositions are of the one type `PF V`. ✱9·61–✱9·63 say that functions such as φx̂ ∨ ψx̂ exist; they can
+  be written directly. None of these is stated in Lean. **[MEAS]**
 
 ## 4. The system `Thm9 S R`
 
@@ -644,7 +648,7 @@ The measurements below are for release 6.0.0, except where a line names another.
 - `Checks/Star9Readings.lean` and `tests/test_star9_readings.py`: the results of each reading, read
   from the statements; the 48 lines of PM/Found9/Star9.lean that cite a definition; and where C uses ✱8·13 and
   L uses Switch (STAR9_READINGS.md, "Where the exchange rule is used"). **[MEAS]**
-- RedCheck and StyleCheck count 1870 PM propositions in release 11.1.0: the 1682 declarations `PM.q…` numbered
+- RedCheck and StyleCheck count 1870 PM propositions in release 12.0.0: the 1682 declarations `PM.q…` numbered
   from ✱9 to ✱62 (`q9…` to `q62…`) and the 188 lifted ✱2–✱5 declarations `PM.QL.t…`.
   The `PM.F9.f…` declarations fall outside that count. **[MEAS]**
 

@@ -545,8 +545,8 @@ def markdown(d):
                                                for r in runs) + " not started"
                 s += ")"
                 # the reasons are the ones PM/Star20.lean and PM/Star21.lean give; fail rather than print stale ones
-                why = {tuple(sorted(BUILT_IN)): "about significance, built into the syntax "
-                       "like ✱10·121 and ✱10·122, so not counted as proved"}
+                why = {tuple(sorted(BUILT_IN)): "about significance, built into the syntax, "
+                       "so not counted as proved"}
                 assert set(m["not_proved_started"]) == {i for k in why for i in k}, m["not_proved_started"]
                 s += ". Not counted: " + "; ".join(f"{', '.join(lbl(i) for i in k)} ({w})" for k, w in why.items())
         L.append(f"| {m['what']} | {fmt_pages(m)} | {s} |")
@@ -691,8 +691,8 @@ def checks():
     # the chapters of the first and the last of those ledgers, for the check's label
     first, last = number(ledgers[0]), number(ledgers[-1])
     chapters = f"✱{first}–✱{last}" if first != last else f"✱{first}"
-    # the ✱9 ledger (✱9 by its own method): LedgerCheck checks every row except those it reports as "not
-    # stated, built into the syntax" (method "not stated") and as open (method "open")
+    # the ✱9 ledger (✱9 by its own method): LedgerCheck checks every row except those it reports as not
+    # stated (method "not stated") and as open (method "open")
     star9 = OWN_METHOD[9]["ledger"]
     led9 = json.loads(LG(star9))
     skipped = {k: sum(r.get("method") == k for r in led9) for k in ("not stated", "open")}
@@ -714,8 +714,8 @@ def checks():
          "what": "rows of the ✱9 ledger (✱9 by its own method) checked against their proofs",
          "total": len(led9), "count": len(led9) - sum(skipped.values()), "not_stated": skipped["not stated"],
          "open": skipped["open"],
-         "count_means": f"rows checked, every row of {star9} but the {skipped['not stated']} not stated (built "
-                        "into the syntax)" + (f" and the {skipped['open']} open" if skipped["open"] else ""),
+         "count_means": f"rows checked, every row of {star9} but the {skipped['not stated']} not stated (on "
+                        "types and significance)" + (f" and the {skipped['open']} open" if skipped["open"] else ""),
          "source": f"the rows of {star9}, by their method"},
     ]
 
