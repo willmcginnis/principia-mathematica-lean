@@ -397,7 +397,12 @@ accepted its 168,558 declaration records, and nanoda checked 176,549 declaration
 require. This page gives no figures for later code; from release 5.0.0 on the step has to pass before a
 release is pushed ([the long checks](#the-long-checks)).
 
-They do not show:
+The companion project [proof-checking-across-foundations](https://github.com/willmcginnis/proof-checking-across-foundations) has a
+checker of its own. It accepts one file with 2,231 of the 2,282 theorems whose names begin with `PM.` in release 3.0.0, all 744
+numbered propositions that release proves among them ([its
+report](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#2231-theorems-of-the-principia-formalization-in-one-file)).
+
+The checks of this page do not show:
 
 - that the statements say what PM says: that is the business of the pinned statements, the ledgers and
   [FIDELITY.md](FIDELITY.md). Both checkers check the export they are given;
