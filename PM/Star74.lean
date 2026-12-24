@@ -1,0 +1,583 @@
+import PM.Star73
+/-!
+  ✱74: one-many and many-one relations with limited fields (1910 print, pp. 490–499; summary pp. 490–491, numbered items
+  pp. 491–499). The print has 86 numbered items, ✱74·1 to ✱74·843, and all are propositions. PM's S is `T` in Lean,
+  where S names the system, and λ is `lam`. The T of ✱74·6 and ✱74·61 is `T`.
+
+  State of the file: a draft. All 86 are stated; a proof that is still to be written is `sorry`.
+
+  What the number is for, in PM's words: "to collect together various propositions in which we have such hypotheses as
+  R ↾ λ ∈ 1 → Cls, κ ↿ R ∈ 1 → Cls, etc. or in which such hypotheses are shown to be deducible from others" (p. 490).
+  PM says that it repeats earlier propositions "for the sake of completeness" (p. 490). ✱74·11 to ✱74·15 are among them:
+  they are ✱71·571 and ·59 and ✱72·45, ·451, ·55, ·551 and ·57, two of them with the class named that the earlier one
+  writes out.
+
+  Types. R, Q, P and S relate things of any kind to things of any kind (`Arg`, PM/Star38.lean), as in ✱71 to ✱73.
+  - ✱74·632 has C'P, so its P and Q relate things of one kind.
+  - The λ of ✱74·63 to ✱74·632 and of ✱74·72 to ✱74·775 is a class of relations, and the κ of ✱74·81 and ✱74·811 and
+    of ✱74·84 to ✱74·843 a class of classes. The κ and λ of ✱74·6 and ✱74·61 are classes of classes, of the types of
+    D'T and ᗡ'T. In the other propositions κ and λ are classes of things of any kind.
+
+  ✱74·511 is corrected here. The print has P̆ ↾ β twice, where β ↿ P̆ is what is wanted: the hypothesis
+  P⃖'x ⊂ β makes β a class of things of the type of the domain of P̆, and P̆ ↾ β would make it one of things of the type
+  of x, the converse domain. The second edition (1925, p. 472) has β ↿ P̆.
+
+  ✱74·761 begins with "Hp ✱74·76", PM's abbreviation for the hypothesis of ✱74·76, which is Q ∈ Cls → 1 . R ∈ 1 → Cls .
+  Q | P | R = Q | P' | R. Its last factor is also the first member of the equivalence that ✱74·761 asserts, and
+  the Dem. of ✱74·77 uses ✱74·761 without it. In Lean the hypothesis has the first two factors alone. That is the
+  stronger proposition, and the one with the whole hypothesis follows from it (`check_star74_761_whole_hp`).
+
+  Conditions that PM does not print. 30 of the 86 have a premise, on 35 letters in all: that some φ! gives the letter
+  (`symGiven`), as PM proves of every class and relation (✱20·151, ✱21·151).
+  - R in ✱74·11 and ·12; Q in ·15, ·151, ·31, ·311, ·43 and ·44; P in ·4;
+  - κ in ✱74·16 and ·17; λ in ·161 and ·171;
+  - α and β in ✱74·26; Q and β in ·27; Q and α in ·271; κ and λ in ·6 and ·61;
+  - λ, a class of relations, in ✱74·72, ·721, ·73, ·731, ·74, ·741, ·75, ·751, ·77, ·771, ·773 and ·775.
+  In each the proposition implies, for some values of the other letters, that some φ! gives the letter. The other 56 ask
+  nothing of their letters.
+
+  Scope, as in PM/Star51.lean: each printed R'y, P⃗'y, D'R, ᗡ'R, C'R, Cl'D'R and D'R_∈ has the smallest printed
+  proposition around it as its scope, and the description written first has the larger scope. In S̆'S'y and Cl'ᗡ'T the
+  inner description has the scope of ✱30·02. So the two D'Q of ✱74·7 are two descriptions. s'κ and ṡ'λ are the class
+  and the relation that ✱40·02 and ✱41·02 define. A chain of ≡ or of = is the product of its links.
+
+  Brackets. P | Q ↾ λ is (P | Q) ↾ λ, by ✱35·25, in ✱74·42, ·43 and ·44, and so is ∈ | D ↾ λ in ✱74·63 and ·631. PM
+  prints the brackets of P | (Q ↾ λ) in ✱74·4. P | κ ↿ Q in ✱74·41 is P | (κ ↿ Q), the one way in which it can be read.
+  `|Q''λ` is `(|Q)''λ`, and `R↾''κ` is `(R↾)''κ`.
+
+  The print. The statements, hints and Dem.s were read from the page images of a scan of the 1910 print and compared
+  with the Gutenberg #78050 transcription. Beside ✱74·511 two places were found in the Dem.s:
+  - ✱74·774, Dem., line (1) (p. 497): "R̆ ∈ Cls → 1", from ✱71·166. It is true, but ✱74·71 with R̆ for Q, by which line
+    (3) follows, has R̆ ∈ 1 → Cls in its hypothesis. That is had from R ∈ Cls → 1 by ✱71·211;
+  - ✱74·84, Dem., the line after (3) (p. 499): "↿R''κ ∈ 1 → Cls" for "↿R''κ ⊂ 1 → Cls".
+  In the statements the transcription has P‘ for P' in ✱74·7, a second ✱ in the hint of ✱74·251, and has lost the curly
+  brackets of ✱74·775.
+
+  Names: `q74_1` is ✱74·1, and so on.
+-/
+namespace PM
+open QF
+open Arg (Sym)
+variable {V : Ty → Type} {S : Sys V} {j k l m n : Arg}
+
+/-! ## ✱74·1 to ✱74·171 -/
+section Limited
+variable (R : Sym V (.rel k l))
+/-- ✱74·1 `⊢ :: R ↾ β ∈ 1 → Cls . ⊃ :. R ↾ β ∈ 1 → 1 . ≡ : y, z ∈ β . R'y = R'z . ⊃_{y,z} . y = z`. From ✱71·54 for R ↾
+    β, with ✱35·7 for both terms (`qlimSame`), where PM has ✱71·55 for R ↾ β and ✱35·31·7. -/
+theorem q74_1 [Reducibility S] (β : Sym V (.cls l)) : QThm S (imp (R ↾ₖ β ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (iff (R ↾ₖ β ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)
+    (symAll fun y => symAll fun z => imp (QF.and (QF.and (y ∈ₖ β) (z ∈ₖ β))
+      (symDesc (R ʻₖ y) fun u => symDesc (R ʻₖ z) fun v => u =ₖ v)) (y =ₖ z)))) :=
+  qimpIffTransR (q71_54 (R ↾ₖ β))
+    (q10_11_271 fun _ => q10_11_271 fun _ => QThm.mp (qlimSame R β _ _) (QL.t4_84 _ _ _))
+/-- ✱74·11 `⊢ :. R ↾ β ∈ 1 → Cls . β ⊂ ᗡ'R . ≡ : E!!R''β` [✱71·571 . (✱37·05)] The hint. R has the premise that some φ!
+    gives it, which PM does not print. -/
+theorem q74_11 [Reducibility S] {R : Sym V (.rel k l)} (hR : QThm S (symGiven R)) (β : Sym V (.cls l)) :
+    QThm S (iff (QF.and (R ↾ₖ β ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (ᗡₖ ʻₖ R) fun γ => β ⊂ₖ γ)) (E‼ₖ R ʻʻ β)) :=
+  qiffSymm (q71_571 hR β)
+/-- ✱74·12 `⊢ :: R ↾ β ∈ 1 → 1 . β ⊂ ᗡ'R . ≡ :. y, z ∈ β . ⊃_{y,z} : R'y = R'z . ≡ . y = z` [✱71·59] The hint. R has the
+    premise that some φ! gives it, which PM does not print. -/
+theorem q74_12 [Reducibility S] {R : Sym V (.rel k l)} (hR : QThm S (symGiven R)) (β : Sym V (.cls l)) :
+    QThm S (iff (QF.and (R ↾ₖ β ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (ᗡₖ ʻₖ R) fun γ => β ⊂ₖ γ))
+      (symAll fun y => symAll fun z => imp (QF.and (y ∈ₖ β) (z ∈ₖ β))
+        (iff (symDesc (R ʻₖ y) fun u => symDesc (R ʻₖ z) fun v => u =ₖ v) (y =ₖ z)))) := qiffSymm (q71_59 hR β)
+/-- ✱74·13 `⊢ : R ∈ 1 → Cls . ⊃ . (R̆)_∈ ↾ Cl'D'R ∈ 1 → 1` [✱72·45] The hint. -/
+theorem q74_13 [Reducibility S] : QThm S (imp (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)
+    (symDesc (symFnVia 𝐂𝐥ₖ (fun γ => γ) (𝐃ₖ ʻₖ R)) fun μ => symEps R̆ₖ ↾ₖ μ ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)) := q72_45 R
+/-- ✱74·131 `⊢ : R ∈ Cls → 1 . ⊃ . R_∈ ↾ Cl'ᗡ'R ∈ 1 → 1` [✱72·451] The hint. -/
+theorem q74_131 [Reducibility S] : QThm S (imp (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ)
+    (symDesc (symFnVia 𝐂𝐥ₖ (fun γ => γ) (ᗡₖ ʻₖ R)) fun μ => symEps R ↾ₖ μ ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)) := q72_451 R
+/-- ✱74·14 `⊢ : R ∈ 1 → Cls . β = R̆''α . ⊃ . α ↿ R = R ↾ β = α ↿ R ↾ β` [✱72·55] -/
+theorem q74_14 [Reducibility S] (α : Sym V (.cls k)) (β : Sym V (.cls l)) :
+    QThm S (imp (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (β =ₖ R̆ₖ ʻʻₖ α))
+      (QF.and (α ↿ₖ R =ₖ R ↾ₖ β) (R ↾ₖ β =ₖ symLimBoth α R β))) := sorry
+/-- ✱74·141 `⊢ : R ∈ Cls → 1 . α = R''β . ⊃ . α ↿ R = R ↾ β = α ↿ R ↾ β` [✱72·551] -/
+theorem q74_141 [Reducibility S] (α : Sym V (.cls k)) (β : Sym V (.cls l)) :
+    QThm S (imp (QF.and (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (α =ₖ R ʻʻₖ β))
+      (QF.and (α ↿ₖ R =ₖ R ↾ₖ β) (R ↾ₖ β =ₖ symLimBoth α R β))) := sorry
+end Limited
+section Return
+variable (Q : Sym V (.rel k l))
+/-- ✱74·15 `⊢ : Q ↾ λ ∈ 1 → Cls . λ = Q̆''κ . ⊃ . κ ∩ D'Q = Q''λ` [✱72·57] The hint. Q has the premise that some φ!
+    gives it, which PM does not print. -/
+theorem q74_15 [Reducibility S] {Q : Sym V (.rel k l)} (hQ : QThm S (symGiven Q)) (κ : Sym V (.cls k))
+    (lam : Sym V (.cls l)) : QThm S (imp (QF.and (Q ↾ₖ lam ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (lam =ₖ Q̆ₖ ʻʻₖ κ))
+      (symDesc (𝐃ₖ ʻₖ Q) fun γ => κ ∩ₖ γ =ₖ Q ʻʻₖ lam)) := q72_57 hQ lam κ
+/-- ✱74·151 `⊢ : κ ↿ Q ∈ Cls → 1 . κ = Q''λ . ⊃ . λ ∩ ᗡ'Q = Q̆''κ`. ✱72·57 for Q̆, whose domain is ᗡ'Q. Q has the
+    premise that some φ! gives it, which PM does not print. -/
+theorem q74_151 [Reducibility S] {Q : Sym V (.rel k l)} (hQ : QThm S (symGiven Q)) (κ : Sym V (.cls k))
+    (lam : Sym V (.cls l)) : QThm S (imp (QF.and (κ ↿ₖ Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (κ =ₖ Q ʻʻₖ lam))
+      (symDesc (ᗡₖ ʻₖ Q) fun γ => lam ∩ₖ γ =ₖ Q̆ₖ ʻʻₖ κ)) :=
+  let H := QF.and (κ ↿ₖ Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (κ =ₖ Q ʻʻₖ lam)
+  have eL := fun C => (qmapInterR (S := S) lam).ext (Kind.ext_eqL (Arg.isKind _) C)
+  -- the hypothesis of ✱72·57 for Q̆: Q̆ ↾ κ ∈ 1 → Cls and κ = Q̆̆''λ
+  have a : QThm S (imp H (Q̆ₖ ↾ₖ κ ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)) := qmpIff (qsyl (QL.t3_26 _ _) (qconvMany (κ ↿ₖ Q)))
+    (qput (QThm.mp (qsym35_51 κ Q) (qextMem _ _ _)))
+  have b : QThm S (imp H (κ =ₖ Q̆ₖ̆ₖ ʻʻₖ lam)) := qeqTransUnder (QL.t3_27 _ _) (qput (qsymEqSymm (qimgConvTwice Q lam)))
+  have c := qsyl (qsyl (qcomp a b) (q72_57 (qkfunConv.1 Q) κ lam)) (qiffMp ((qrelDom.is (qkfunConv.1 Q)).at (eL _)))
+  qcdomPut (qput hQ) (eL _) (qsyl c (qiffMp (QThm.mp (qsym33_2 Q) (eL _ _ _))))
+/-- ✱74·16 `⊢ : Q ↾ λ ∈ 1 → Cls . κ ⊂ D'Q . λ = Q̆''κ . ⊃ . κ = Q''λ` [✱74·15 . ✱22·621] κ has the premise that some
+    φ! gives it, which PM does not print. -/
+theorem q74_16 [Reducibility S] {κ : Sym V (.cls k)} (hκ : QThm S (symGiven κ)) (lam : Sym V (.cls l)) :
+    QThm S (imp (QF.and (QF.and (Q ↾ₖ lam ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (𝐃ₖ ʻₖ Q) fun γ => κ ⊂ₖ γ)) (lam =ₖ Q̆ₖ ʻʻₖ κ))
+      (κ =ₖ Q ʻʻₖ lam)) := sorry
+/-- ✱74·161 `⊢ : κ ↿ Q ∈ Cls → 1 . λ ⊂ ᗡ'Q . κ = Q''λ . ⊃ . λ = Q̆''κ`. λ, `lam` in Lean, has the premise that some φ!
+    gives it, which PM does not print. -/
+theorem q74_161 [Reducibility S] (κ : Sym V (.cls k)) {lam : Sym V (.cls l)} (hlam : QThm S (symGiven lam)) :
+    QThm S (imp (QF.and (QF.and (κ ↿ₖ Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symDesc (ᗡₖ ʻₖ Q) fun γ => lam ⊂ₖ γ)) (κ =ₖ Q ʻʻₖ lam))
+      (lam =ₖ Q̆ₖ ʻʻₖ κ)) := sorry
+/-- ✱74·17 `⊢ : Q ↾ Q̆''κ ∈ 1 → Cls . κ ⊂ D'Q . ⊃ . κ = Q''Q̆''κ` [✱74·16] κ has the premise that some φ! gives it,
+    which PM does not print. -/
+theorem q74_17 [Reducibility S] {κ : Sym V (.cls k)} (hκ : QThm S (symGiven κ)) :
+    QThm S (imp (QF.and (Q ↾ₖ (Q̆ₖ ʻʻₖ κ) ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (𝐃ₖ ʻₖ Q) fun γ => κ ⊂ₖ γ))
+      (κ =ₖ Q ʻʻₖ Q̆ₖ ʻʻₖ κ)) := sorry
+/-- ✱74·171 `⊢ : (Q''λ) ↿ Q ∈ Cls → 1 . λ ⊂ ᗡ'Q . ⊃ . λ = Q̆''Q''λ`. λ, `lam` in Lean, has the premise that some φ!
+    gives it, which PM does not print. -/
+theorem q74_171 [Reducibility S] {lam : Sym V (.cls l)} (hlam : QThm S (symGiven lam)) :
+    QThm S (imp (QF.and ((Q ʻʻₖ lam) ↿ₖ Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symDesc (ᗡₖ ʻₖ Q) fun γ => lam ⊂ₖ γ))
+      (lam =ₖ Q̆ₖ ʻʻₖ Q ʻʻₖ lam)) := sorry
+end Return
+
+/-! ## ✱74·2 to ✱74·271 -/
+section Sides
+variable (Q : Sym V (.rel k l)) (α : Sym V (.cls k)) (β : Sym V (.cls l))
+/-- ✱74·2 `⊢ : Q̆''α ⊂ β . ⊃ . α ↿ Q = α ↿ Q ↾ β`. -/
+theorem q74_2 [Reducibility S] : QThm S (imp (Q̆ₖ ʻʻₖ α ⊂ₖ β) (α ↿ₖ Q =ₖ symLimBoth α Q β)) := sorry
+/-- ✱74·201 `⊢ : Q''β ⊂ α . ⊃ . Q ↾ β = α ↿ Q ↾ β` [Similar proof] -/
+theorem q74_201 [Reducibility S] : QThm S (imp (Q ʻʻₖ β ⊂ₖ α) (Q ↾ₖ β =ₖ symLimBoth α Q β)) := sorry
+/-- ✱74·21 `⊢ . α ↿ Q = α ↿ Q ↾ Q̆''α` [✱74·2] -/
+theorem q74_21 [Reducibility S] : QThm S (α ↿ₖ Q =ₖ symLimBoth α Q (Q̆ₖ ʻʻₖ α)) := sorry
+/-- ✱74·211 `⊢ . Q ↾ β = (Q''β) ↿ Q ↾ β` [✱74·201] -/
+theorem q74_211 [Reducibility S] : QThm S (Q ↾ₖ β =ₖ symLimBoth (Q ʻʻₖ β) Q β) := sorry
+/-- ✱74·22 `⊢ : D'Q ⊂ α . ⊃ . Q = α ↿ Q` [✱35·451] -/
+theorem q74_22 [Reducibility S] : QThm S (imp (symDesc (𝐃ₖ ʻₖ Q) fun γ => γ ⊂ₖ α) (Q =ₖ α ↿ₖ Q)) := sorry
+/-- ✱74·221 `⊢ : ᗡ'Q ⊂ β . ⊃ . Q = Q ↾ β` [✱35·452] -/
+theorem q74_221 [Reducibility S] : QThm S (imp (symDesc (ᗡₖ ʻₖ Q) fun γ => γ ⊂ₖ β) (Q =ₖ Q ↾ₖ β)) := sorry
+/-- ✱74·23 `⊢ : α = Q''Q̆''α . ⊃ . α ↿ Q = Q ↾ Q̆''α = α ↿ Q ↾ Q̆''α` [✱74·21·211] -/
+theorem q74_23 [Reducibility S] : QThm S (imp (α =ₖ Q ʻʻₖ Q̆ₖ ʻʻₖ α)
+    (QF.and (α ↿ₖ Q =ₖ Q ↾ₖ (Q̆ₖ ʻʻₖ α)) (Q ↾ₖ (Q̆ₖ ʻʻₖ α) =ₖ symLimBoth α Q (Q̆ₖ ʻʻₖ α)))) := sorry
+/-- ✱74·231 `⊢ : β = Q̆''Q''β . ⊃ . Q ↾ β = (Q''β) ↿ Q = (Q''β) ↿ Q ↾ β` [✱74·21·211] -/
+theorem q74_231 [Reducibility S] : QThm S (imp (β =ₖ Q̆ₖ ʻʻₖ Q ʻʻₖ β)
+    (QF.and (Q ↾ₖ β =ₖ (Q ʻʻₖ β) ↿ₖ Q) ((Q ʻʻₖ β) ↿ₖ Q =ₖ symLimBoth (Q ʻʻₖ β) Q β))) := sorry
+/-- ✱74·24 `⊢ : α = Q''β . β = Q̆''α . ⊃ . α ↿ Q = Q ↾ β = α ↿ Q ↾ β` [✱74·23] -/
+theorem q74_24 [Reducibility S] : QThm S (imp (QF.and (α =ₖ Q ʻʻₖ β) (β =ₖ Q̆ₖ ʻʻₖ α))
+    (QF.and (α ↿ₖ Q =ₖ Q ↾ₖ β) (Q ↾ₖ β =ₖ symLimBoth α Q β))) := sorry
+/-- ✱74·25 `⊢ : Q ↾ β ∈ 1 → Cls . α ⊂ D'Q . β = Q̆''α . ⊃ . α ↿ Q = Q ↾ β = α ↿ Q ↾ β` [✱74·16·24] Nothing is asked
+    of α, although ✱74·16, which the hint cites, has a premise on that letter. -/
+theorem q74_25 [Reducibility S] : QThm S (imp
+    (QF.and (QF.and (Q ↾ₖ β ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (𝐃ₖ ʻₖ Q) fun γ => α ⊂ₖ γ)) (β =ₖ Q̆ₖ ʻʻₖ α))
+    (QF.and (α ↿ₖ Q =ₖ Q ↾ₖ β) (Q ↾ₖ β =ₖ symLimBoth α Q β))) := sorry
+/-- ✱74·251 `⊢ : α ↿ Q ∈ Cls → 1 . β ⊂ ᗡ'Q . α = Q''β . ⊃ . α ↿ Q = Q ↾ β = α ↿ Q ↾ β` [✱74·161·24] Nothing is asked
+    of β, although ✱74·161, which the hint cites, has a premise on that letter. -/
+theorem q74_251 [Reducibility S] : QThm S (imp
+    (QF.and (QF.and (α ↿ₖ Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symDesc (ᗡₖ ʻₖ Q) fun γ => β ⊂ₖ γ)) (α =ₖ Q ʻʻₖ β))
+    (QF.and (α ↿ₖ Q =ₖ Q ↾ₖ β) (Q ↾ₖ β =ₖ symLimBoth α Q β))) := sorry
+/-- ✱74·26 `⊢ : Q ↾ β ∈ 1 → 1 . α ⊂ D'Q . β = Q̆''α . ≡ . α ↿ Q ∈ 1 → 1 . β ⊂ ᗡ'Q . α = Q''β`. α and β have the
+    premise that some φ! gives each, which PM does not print. -/
+theorem q74_26 [Reducibility S] {α : Sym V (.cls k)} (hα : QThm S (symGiven α)) {β : Sym V (.cls l)}
+    (hβ : QThm S (symGiven β)) : QThm S (iff
+      (QF.and (QF.and (Q ↾ₖ β ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (𝐃ₖ ʻₖ Q) fun γ => α ⊂ₖ γ)) (β =ₖ Q̆ₖ ʻʻₖ α))
+      (QF.and (QF.and (α ↿ₖ Q ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (ᗡₖ ʻₖ Q) fun γ => β ⊂ₖ γ)) (α =ₖ Q ʻʻₖ β))) := sorry
+/-- ✱74·27 `⊢ : Q ↾ β ∈ 1 → 1 . β = Q̆''Q''β . ≡ . (Q''β) ↿ Q ∈ 1 → 1 . β ⊂ ᗡ'Q`. Q and β have the premise that some φ!
+    gives each, which PM does not print. -/
+theorem q74_27 [Reducibility S] {Q : Sym V (.rel k l)} (hQ : QThm S (symGiven Q)) {β : Sym V (.cls l)}
+    (hβ : QThm S (symGiven β)) : QThm S (iff
+      (QF.and (Q ↾ₖ β ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (β =ₖ Q̆ₖ ʻʻₖ Q ʻʻₖ β))
+      (QF.and ((Q ʻʻₖ β) ↿ₖ Q ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (ᗡₖ ʻₖ Q) fun γ => β ⊂ₖ γ))) := sorry
+/-- ✱74·271 `⊢ : α ↿ Q ∈ 1 → 1 . α = Q''Q̆''α . ≡ . Q ↾ Q̆''α ∈ 1 → 1 . α ⊂ D'Q` [✱74·26 with Q̆''α for β] Q and α have
+    the premise that some φ! gives each, which PM does not print. -/
+theorem q74_271 [Reducibility S] {Q : Sym V (.rel k l)} (hQ : QThm S (symGiven Q)) {α : Sym V (.cls k)}
+    (hα : QThm S (symGiven α)) : QThm S (iff
+      (QF.and (α ↿ₖ Q ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (α =ₖ Q ʻʻₖ Q̆ₖ ʻʻₖ α))
+      (QF.and (Q ↾ₖ (Q̆ₖ ʻʻₖ α) ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (𝐃ₖ ʻₖ Q) fun γ => α ⊂ₖ γ))) := sorry
+
+/-! ## ✱74·3 to ✱74·32 -/
+/-- ✱74·3 `⊢ :. Q ↾ β ∈ 1 → Cls : (∃α) . β = Q̆''α : ⊃ . Q̆''Q''β = β`. Nothing is asked of Q, although ✱74·15, which
+    the Dem. cites, has a premise on that letter. -/
+theorem q74_3 [Reducibility S] : QThm S (imp
+    (QF.and (Q ↾ₖ β ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symEx fun α => β =ₖ Q̆ₖ ʻʻₖ α)) (Q̆ₖ ʻʻₖ Q ʻʻₖ β =ₖ β)) := sorry
+/-- ✱74·301 `⊢ :. α ↿ Q ∈ Cls → 1 : (∃β) . α = Q''β : ⊃ . Q''Q̆''α = α` [Similar proof] -/
+theorem q74_301 [Reducibility S] : QThm S (imp
+    (QF.and (α ↿ₖ Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symEx fun β => α =ₖ Q ʻʻₖ β)) (Q ʻʻₖ Q̆ₖ ʻʻₖ α =ₖ α)) := sorry
+/-- ✱74·31 `⊢ : Q ↾ β ∈ 1 → Cls . β ∈ D'(Q̆)_∈ . ⊃ . β = Q̆''Q''β . β ⊂ ᗡ'Q . Q ↾ β = (Q''β) ↿ Q . (Q''β) ↿ Q ∈ 1 →
+    Cls`. Q has the premise that some φ! gives it, which PM does not print. -/
+theorem q74_31 [Reducibility S] {Q : Sym V (.rel k l)} (hQ : QThm S (symGiven Q)) (β : Sym V (.cls l)) :
+    QThm S (imp (QF.and (Q ↾ₖ β ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (𝐃ₖ ʻₖ symEps Q̆ₖ) fun μ => β ∈ₖ μ))
+      (QF.and (QF.and (QF.and (β =ₖ Q̆ₖ ʻʻₖ Q ʻʻₖ β) (symDesc (ᗡₖ ʻₖ Q) fun γ => β ⊂ₖ γ))
+        (Q ↾ₖ β =ₖ (Q ʻʻₖ β) ↿ₖ Q)) ((Q ʻʻₖ β) ↿ₖ Q ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ))) := sorry
+/-- ✱74·311 `⊢ : α ↿ Q ∈ Cls → 1 . α ∈ D'Q_∈ . ⊃ . α = Q''Q̆''α . α ⊂ D'Q . α ↿ Q = Q ↾ Q̆''α . Q ↾ Q̆''α ∈ Cls → 1`
+    [Similar proof] Q has the premise that some φ! gives it, which PM does not print. -/
+theorem q74_311 [Reducibility S] {Q : Sym V (.rel k l)} (hQ : QThm S (symGiven Q)) (α : Sym V (.cls k)) :
+    QThm S (imp (QF.and (α ↿ₖ Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symDesc (𝐃ₖ ʻₖ symEps Q) fun μ => α ∈ₖ μ))
+      (QF.and (QF.and (QF.and (α =ₖ Q ʻʻₖ Q̆ₖ ʻʻₖ α) (symDesc (𝐃ₖ ʻₖ Q) fun γ => α ⊂ₖ γ))
+        (α ↿ₖ Q =ₖ Q ↾ₖ (Q̆ₖ ʻʻₖ α))) (Q ↾ₖ (Q̆ₖ ʻʻₖ α) ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ))) := sorry
+end Sides
+/-- ✱74·32 `⊢ : κ ⊂ ᗡ'R . R ↾ κ ∈ Cls → 1 . ⊃ . R⃗ ↾ κ ∈ 1 → 1`. -/
+theorem q74_32 [Reducibility S] (R : Sym V (.rel k l)) (κ : Sym V (.cls l)) : QThm S (imp
+    (QF.and (symDesc (ᗡₖ ʻₖ R) fun γ => κ ⊂ₖ γ) (R ↾ₖ κ ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ)) (R⃗ₖ ↾ₖ κ ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)) := sorry
+
+/-! ## ✱74·4 to ✱74·44 -/
+section Products
+variable (P : Sym V (.rel k l)) (Q : Sym V (.rel l m))
+/-- ✱74·4 `⊢ : P | (Q ↾ λ) = P | Q . ≡ . Q̆''ᗡ'P ⊂ λ`. P has the premise that some φ! gives it, which PM does not print.
+    -/
+theorem q74_4 [Reducibility S] {P : Sym V (.rel k l)} (hP : QThm S (symGiven P)) (lam : Sym V (.cls m)) :
+    QThm S (iff (P ❘ₖ (Q ↾ₖ lam) =ₖ P ❘ₖ Q) (symDesc (ᗡₖ ʻₖ P) fun γ => Q̆ₖ ʻʻₖ γ ⊂ₖ lam)) := sorry
+/-- ✱74·41 `⊢ : ᗡ'P ∩ D'Q ⊂ κ . ⊃ . P | κ ↿ Q = P | Q`. -/
+theorem q74_41 [Reducibility S] (κ : Sym V (.cls l)) : QThm S (imp
+    (symDesc (ᗡₖ ʻₖ P) fun γ => symDesc (𝐃ₖ ʻₖ Q) fun δ => γ ∩ₖ δ ⊂ₖ κ) (P ❘ₖ (κ ↿ₖ Q) =ₖ P ❘ₖ Q)) := sorry
+/-- ✱74·42 `⊢ : ᗡ'P ⊂ Q''λ . ⊃ . D'(P | Q ↾ λ) = D'P` [✱37·321·401] -/
+theorem q74_42 [Reducibility S] (lam : Sym V (.cls m)) : QThm S (imp (symDesc (ᗡₖ ʻₖ P) fun γ => γ ⊂ₖ Q ʻʻₖ lam)
+    (symDesc (𝐃ₖ ʻₖ ((P ❘ₖ Q) ↾ₖ lam)) fun γ => symDesc (𝐃ₖ ʻₖ P) fun δ => γ =ₖ δ)) := sorry
+/-- ✱74·43 `⊢ : Q''λ ⊂ ᗡ'P . ⊃ . ᗡ'(P | Q ↾ λ) = ᗡ'Q ∩ λ` [✱37·322·401 . ✱35·64] Q has the premise that some φ! gives
+    it, which PM does not print. -/
+theorem q74_43 [Reducibility S] {Q : Sym V (.rel l m)} (hQ : QThm S (symGiven Q)) (lam : Sym V (.cls m)) :
+    QThm S (imp (symDesc (ᗡₖ ʻₖ P) fun γ => Q ʻʻₖ lam ⊂ₖ γ)
+      (symDesc (ᗡₖ ʻₖ ((P ❘ₖ Q) ↾ₖ lam)) fun γ => symDesc (ᗡₖ ʻₖ Q) fun δ => γ =ₖ δ ∩ₖ lam)) := sorry
+/-- ✱74·44 `⊢ : ᗡ'P = Q''λ . ⊃ . D'(P | Q ↾ λ) = D'P . ᗡ'(P | Q ↾ λ) = ᗡ'Q ∩ λ` [✱74·42·43] Q has the premise that
+    some φ! gives it, which PM does not print. -/
+theorem q74_44 [Reducibility S] {Q : Sym V (.rel l m)} (hQ : QThm S (symGiven Q)) (lam : Sym V (.cls m)) :
+    QThm S (imp (symDesc (ᗡₖ ʻₖ P) fun γ => γ =ₖ Q ʻʻₖ lam) (QF.and
+      (symDesc (𝐃ₖ ʻₖ ((P ❘ₖ Q) ↾ₖ lam)) fun γ => symDesc (𝐃ₖ ʻₖ P) fun δ => γ =ₖ δ)
+      (symDesc (ᗡₖ ʻₖ ((P ❘ₖ Q) ↾ₖ lam)) fun γ => symDesc (ᗡₖ ʻₖ Q) fun δ => γ =ₖ δ ∩ₖ lam))) := sorry
+end Products
+
+/-! ## ✱74·5 to ✱74·531 -/
+section Values
+variable (P T : Sym V (.rel k l))
+/-- ✱74·5 `⊢ : E!(P ↾ β)'y . ≡ . y ∈ β . E!P'y . ≡ . (P ↾ β)'y = P'y`. PM's lines, with ✱35·7 for E!(P ↾ β)'y at once
+    (`qsym35_7E`). -/
+theorem q74_5 [Reducibility S] (β : Sym V (.cls l)) (y : Sym V l) : QThm S (QF.and
+    (iff (symE ((P ↾ₖ β) ʻₖ y)) (QF.and (y ∈ₖ β) (symE (P ʻₖ y))))
+    (iff (QF.and (y ∈ₖ β) (symE (P ʻₖ y)))
+      (symDesc ((P ↾ₖ β) ʻₖ y) fun u => symDesc (P ʻₖ y) fun v => u =ₖ v))) :=
+  qandI (qsym35_7E P β y) (qiffSymm (qiffTrans (qsym35_7 P β y _)
+    (qandCongrR _ (qdescSameEq fun _ => QL.t4_2 _))))
+/-- `R⃗'y ⊂ α`, for the class that R⃗'y is, implies `E!(α ↿ R)'y . ≡ . E!R'y . ≡ . R'y = (α ↿ R)'y`: PM's lines of
+    ✱74·51. -/
+theorem qsameValueIn [Reducibility S] (R : Sym V (.rel k l)) (α : Sym V (.cls k)) (y : Sym V l) : QThm S (imp
+    (symRefCls R y ⊂ₖ α) (QF.and (iff (symE ((α ↿ₖ R) ʻₖ y)) (symE (R ʻₖ y)))
+      (iff (symE (R ʻₖ y)) (symDesc (R ʻₖ y) fun u => symDesc ((α ↿ₖ R) ʻₖ y) fun v => u =ₖ v)))) :=
+  have one : ∀ φ, QThm S (imp (symRefCls R y ⊂ₖ α)
+      (iff (symHolds (Arg.app k φ) (α ↿ₖ R) y) (symHolds (Arg.app k φ) R y))) := fun φ =>
+    qimpIffTransL (qsym35_1 α R _ y) (qiffUnder (qput (QL.t3_27 _ _)) (QThm.mp (qcomp (qimpMpH (QL.t3_27 _ _)
+      (qsyl (QL.t3_26 _ _) (qsyl (q10_1 _ φ) (QThm.mp (qiffMpr (qmemReferents R (Arg.app k φ) y)) (QL.t2_06 _ _ _)))))
+      (QL.t3_27 _ _)) (QL.t3_3 _ _ _)))
+  qcomp (qexistsUnder one) (qimpIffTransL (qiffSymm (qdescSameEq fun _ => QL.t4_2 _)) (qdescIffUnder _ fun _ =>
+    qimpIffSymm (qdescCongrUnder _ one)))
+/-- ✱74·51 `⊢ :. P⃗'y ⊂ α . ⊃ : E!(α ↿ P)'y . ≡ . E!P'y . ≡ . P'y = (α ↿ P)'y`. PM's Dem. (`qsameValueIn`). -/
+theorem q74_51 [Reducibility S] (α : Sym V (.cls k)) (y : Sym V l) : QThm S (imp
+    (symDesc (P⃗ₖ ʻₖ y) fun γ => γ ⊂ₖ α) (QF.and
+      (iff (symE ((α ↿ₖ P) ʻₖ y)) (symE (P ʻₖ y)))
+      (iff (symE (P ʻₖ y)) (symDesc (P ʻₖ y) fun u => symDesc ((α ↿ₖ P) ʻₖ y) fun v => u =ₖ v)))) :=
+  qsyl ((qrelReferents P).imp y (qextSubL α)) (qsameValueIn P α y)
+/-- ✱74·511 `⊢ :. P⃖'x ⊂ β . ⊃ : E!(β ↿ P̆)'x . ≡ . E!P̆'x . ≡ . P̆'x = (β ↿ P̆)'x` [Proof as in ✱74·51] So it is here,
+    for P̆ (`qsameValueIn`). The print has P̆ ↾ β for β ↿ P̆ in both places, and the statement is corrected here. The
+    second edition has β ↿ P̆. -/
+theorem q74_511 [Reducibility S] (β : Sym V (.cls l)) (x : Sym V k) : QThm S (imp
+    (symDesc (P⃖ₖ ʻₖ x) fun γ => γ ⊂ₖ β) (QF.and
+      (iff (symE ((β ↿ₖ P̆ₖ) ʻₖ x)) (symE (P̆ₖ ʻₖ x)))
+      (iff (symE (P̆ₖ ʻₖ x)) (symDesc (P̆ₖ ʻₖ x) fun u => symDesc ((β ↿ₖ P̆ₖ) ʻₖ x) fun v => u =ₖ v)))) :=
+  qsyl (qsyl ((qrelRelata P).imp x (qextSubL β)) (qiffMpr (QThm.mp (qrefConv P x) (qextSubL β _ _))))
+    (qsameValueIn P̆ₖ β x)
+/-- ✱74·52 `⊢ : (S''β) ↿ S ∈ 1 → Cls . β ⊂ ᗡ'S . y ∈ β . ⊃ . {(S''β) ↿ S}'y = S'y . E!S'y`. -/
+theorem q74_52 [Reducibility S] (β : Sym V (.cls l)) (y : Sym V l) : QThm S (imp
+    (QF.and (QF.and ((T ʻʻₖ β) ↿ₖ T ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (ᗡₖ ʻₖ T) fun γ => β ⊂ₖ γ)) (y ∈ₖ β))
+    (QF.and (symDesc (((T ʻʻₖ β) ↿ₖ T) ʻₖ y) fun u => symDesc (T ʻₖ y) fun v => u =ₖ v) (symE (T ʻₖ y)))) := sorry
+/-- ✱74·521 `⊢ : S ↾ S̆''β ∈ Cls → 1 . β ⊂ D'S . y ∈ β . ⊃ . {(S̆''β) ↿ S̆}'y = S̆'y . E!S̆'y` [✱74·52 with S̆ for S] -/
+theorem q74_521 [Reducibility S] (β : Sym V (.cls k)) (y : Sym V k) : QThm S (imp
+    (QF.and (QF.and (T ↾ₖ (T̆ₖ ʻʻₖ β) ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symDesc (𝐃ₖ ʻₖ T) fun γ => β ⊂ₖ γ)) (y ∈ₖ β))
+    (QF.and (symDesc (((T̆ₖ ʻʻₖ β) ↿ₖ T̆ₖ) ʻₖ y) fun u => symDesc (T̆ₖ ʻₖ y) fun v => u =ₖ v)
+      (symE (T̆ₖ ʻₖ y)))) := sorry
+/-- ✱74·53 `⊢ : (S''β) ↿ S ∈ 1 → 1 . β ⊂ ᗡ'S . y ∈ β . ⊃ . S̆'S'y = y`. -/
+theorem q74_53 [Reducibility S] (β : Sym V (.cls l)) (y : Sym V l) : QThm S (imp
+    (QF.and (QF.and ((T ʻʻₖ β) ↿ₖ T ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (ᗡₖ ʻₖ T) fun γ => β ⊂ₖ γ)) (y ∈ₖ β))
+    (symDesc (symFnVia T̆ₖ (fun x => x) (T ʻₖ y)) fun u => u =ₖ y)) := sorry
+/-- ✱74·531 `⊢ : S ↾ S̆''β ∈ 1 → 1 . β ⊂ D'S . y ∈ β . ⊃ . S'S̆'y = y` [✱74·53 with S̆ for S] -/
+theorem q74_531 [Reducibility S] (β : Sym V (.cls k)) (y : Sym V k) : QThm S (imp
+    (QF.and (QF.and (T ↾ₖ (T̆ₖ ʻʻₖ β) ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (𝐃ₖ ʻₖ T) fun γ => β ⊂ₖ γ)) (y ∈ₖ β))
+    (symDesc (symFnVia T (fun x => x) (T̆ₖ ʻₖ y)) fun u => u =ₖ y)) := sorry
+end Values
+
+/-! ## ✱74·6 to ✱74·632 -/
+section Families
+variable (T : Sym V (.rel k l)) {κ : Sym V (.cls (.cls k))} (hκ : QThm S (symGiven κ)) {lam : Sym V (.cls (.cls l))}
+  (hlam : QThm S (symGiven lam))
+include hκ hlam
+/-- ✱74·6 `⊢ :. T ∈ 1 → 1 . λ ⊂ Cl'ᗡ'T . κ ⊂ Cl'D'T . ⊃ : κ = T_∈''λ . ≡ . λ = (T̆)_∈''κ`. κ and λ (`lam` in Lean) have
+    the premise that some φ! gives each, which PM does not print. -/
+theorem q74_6 [Reducibility S] : QThm S (imp (QF.and (QF.and (T ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)
+    (symDesc (symFnVia 𝐂𝐥ₖ (fun γ => γ) (ᗡₖ ʻₖ T)) fun μ => lam ⊂ₖ μ))
+      (symDesc (symFnVia 𝐂𝐥ₖ (fun γ => γ) (𝐃ₖ ʻₖ T)) fun μ => κ ⊂ₖ μ))
+    (iff (κ =ₖ symEps T ʻʻₖ lam) (lam =ₖ symEps T̆ₖ ʻʻₖ κ))) := sorry
+/-- ✱74·61 `⊢ :. T ∈ 1 → 1 . ⊃ : λ ⊂ Cl'ᗡ'T . κ = T'''λ . ≡ . κ ⊂ Cl'D'T . λ = T̆'''κ`. κ and λ (`lam` in Lean) have the
+    premise that some φ! gives each, which PM does not print. -/
+theorem q74_61 [Reducibility S] : QThm S (imp (T ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (iff
+    (QF.and (symDesc (symFnVia 𝐂𝐥ₖ (fun γ => γ) (ᗡₖ ʻₖ T)) fun μ => lam ⊂ₖ μ) (κ =ₖ T ʻʻʻₖ lam))
+    (QF.and (symDesc (symFnVia 𝐂𝐥ₖ (fun γ => γ) (𝐃ₖ ʻₖ T)) fun μ => κ ⊂ₖ μ) (lam =ₖ T̆ₖ ʻʻʻₖ κ)))) := sorry
+end Families
+/-- ✱74·62 `⊢ :. y, z ∈ β . y ≠ z . ⊃_{y,z} . S⃗'y ∩ S⃗'z = Λ : ≡ . S ↾ β ∈ Cls → 1`. -/
+theorem q74_62 [Reducibility S] (T : Sym V (.rel k l)) (β : Sym V (.cls l)) : QThm S (iff
+    (symAll fun y => symAll fun z => imp (QF.and (QF.and (y ∈ₖ β) (z ∈ₖ β)) (y ≠ₖ z))
+      (symDesc (T⃗ₖ ʻₖ y) fun γ => symDesc (T⃗ₖ ʻₖ z) fun δ => γ ∩ₖ δ =ₖ Λₖ))
+    (T ↾ₖ β ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ)) := sorry
+/-- ✱74·63 `⊢ :. P, Q ∈ λ . P ≠ Q . ⊃_{P,Q} . D'P ∩ D'Q = Λ : ≡ . ∈ | D ↾ λ ∈ Cls → 1` [✱74·62 . ✱72·27] -/
+theorem q74_63 [Reducibility S] (lam : Sym V (.cls (.rel k l))) : QThm S (iff
+    (symAll fun P => symAll fun Q => imp (QF.and (QF.and (P ∈ₖ lam) (Q ∈ₖ lam)) (P ≠ₖ Q))
+      (symDesc (𝐃ₖ ʻₖ P) fun γ => symDesc (𝐃ₖ ʻₖ Q) fun δ => γ ∩ₖ δ =ₖ Λₖ))
+    ((ϵₖ ❘ₖ 𝐃ₖ) ↾ₖ lam ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ)) := sorry
+/-- ✱74·631 `⊢ :. P, Q ∈ λ . P ≠ Q . ⊃_{P,Q} . ᗡ'P ∩ ᗡ'Q = Λ : ≡ . ∈ | ᗡ ↾ λ ∈ Cls → 1` [✱74·62 . ✱72·27] -/
+theorem q74_631 [Reducibility S] (lam : Sym V (.cls (.rel k l))) : QThm S (iff
+    (symAll fun P => symAll fun Q => imp (QF.and (QF.and (P ∈ₖ lam) (Q ∈ₖ lam)) (P ≠ₖ Q))
+      (symDesc (ᗡₖ ʻₖ P) fun γ => symDesc (ᗡₖ ʻₖ Q) fun δ => γ ∩ₖ δ =ₖ Λₖ))
+    ((ϵₖ ❘ₖ ᗡₖ) ↾ₖ lam ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ)) := sorry
+/-- ✱74·632 `⊢ :. P, Q ∈ λ . P ≠ Q . ⊃_{P,Q} . C'P ∩ C'Q = Λ : ≡ . F ↾ λ ∈ Cls → 1` [✱74·62 . ✱33·5] -/
+theorem q74_632 [Reducibility S] (lam : Sym V (.cls (.rel k k))) : QThm S (iff
+    (symAll fun P => symAll fun Q => imp (QF.and (QF.and (P ∈ₖ lam) (Q ∈ₖ lam)) (P ≠ₖ Q))
+      (symDesc (𝐂ₖ ʻₖ P) fun γ => symDesc (𝐂ₖ ʻₖ Q) fun δ => γ ∩ₖ δ =ₖ Λₖ))
+    (𝐅ₖ ↾ₖ lam ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ)) := sorry
+
+/-! ## ✱74·7 to ✱74·751: |Q and Q| -/
+section Cancel
+/-- The lines of ✱74·7, for the class that D'Q is: `Q ∈ 1 → Cls . P | Q = P' | Q . ⊃ . P ↾ D'Q = P' ↾ D'Q`. -/
+theorem qcancelR [Reducibility S] (Q : Sym V (.rel l m)) (P P' : Sym V (.rel k l)) : QThm S (imp
+    (QF.and (Q ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (P ❘ₖ Q =ₖ P' ❘ₖ Q)) (P ↾ₖ symDomCls Q =ₖ P' ↾ₖ symDomCls Q)) :=
+  have back := fun X : Sym V (.rel k l) => qsyl (QL.t3_26 (Q ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (P ❘ₖ Q =ₖ P' ❘ₖ Q))
+    (qprodReturn (S := S) (qprodDom Q) X)
+  qeqTransUnder (qsyl (back P) ((Arg.isKind _).symm _ _)) (qeqTransUnder
+    (qsyl (QL.t3_27 _ _) ((Double.symRProd (S := S)).2.1 _ _ Q̆ₖ)) (back P'))
+/-- ✱74·7 `⊢ : Q ∈ 1 → Cls . P | Q = P' | Q . ⊃ . P ↾ D'Q = P' ↾ D'Q`. PM's Dem. (`qcancelR`). -/
+theorem q74_7 [Reducibility S] (Q : Sym V (.rel l m)) (P P' : Sym V (.rel k l)) : QThm S (imp
+    (QF.and (Q ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (P ❘ₖ Q =ₖ P' ❘ₖ Q))
+    (symDesc (𝐃ₖ ʻₖ Q) fun γ => symDesc (𝐃ₖ ʻₖ Q) fun δ => P ↾ₖ γ =ₖ P' ↾ₖ δ)) :=
+  let H := QF.and (Q ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (P ❘ₖ Q =ₖ P' ❘ₖ Q)
+  have g : QThm S (imp H (symGiven Q)) := qsyl (QL.t3_26 _ _) (qmemGiven Q _)
+  qmprIff (qcancelR Q P P') (qrelDom.at2Under qrelDom g g
+    (fun _ => (qkfunLimCdom P).ext (Kind.ext_eqL (Arg.isKind _) _))
+    fun _ => (qkfunLimCdom P').ext (Kind.ext_eqR (Arg.isKind _) _))
+/-- ✱74·701 `⊢ : Q ∈ Cls → 1 . Q | P = Q | P' . ⊃ . (ᗡ'Q) ↿ P = (ᗡ'Q) ↿ P'`. -/
+theorem q74_701 [Reducibility S] (Q : Sym V (.rel k l)) (P P' : Sym V (.rel l m)) : QThm S (imp
+    (QF.and (Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (Q ❘ₖ P =ₖ Q ❘ₖ P'))
+    (symDesc (ᗡₖ ʻₖ Q) fun γ => symDesc (ᗡₖ ʻₖ Q) fun δ => γ ↿ₖ P =ₖ δ ↿ₖ P')) := sorry
+/-- ✱74·71 `⊢ :. Q ∈ 1 → Cls . ᗡ'P ⊂ D'Q . ᗡ'P' ⊂ D'Q . ⊃ : P | Q = P' | Q . ≡ . P = P'` [✱74·7 . ✱35·66 . ✱34·28] The
+    hint, for the classes that D'Q, ᗡ'P and ᗡ'P' are (`qcancelR`, `qlimAll`). -/
+theorem q74_71 [Reducibility S] (Q : Sym V (.rel l m)) (P P' : Sym V (.rel k l)) : QThm S (imp
+    (QF.and (QF.and (Q ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (ᗡₖ ʻₖ P) fun γ => symDesc (𝐃ₖ ʻₖ Q) fun δ => γ ⊂ₖ δ))
+      (symDesc (ᗡₖ ʻₖ P') fun γ => symDesc (𝐃ₖ ʻₖ Q) fun δ => γ ⊂ₖ δ))
+    (iff (P ❘ₖ Q =ₖ P' ❘ₖ Q) (P =ₖ P'))) :=
+  let H := QF.and (QF.and (Q ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (ᗡₖ ʻₖ P) fun γ => symDesc (𝐃ₖ ʻₖ Q) fun δ => γ ⊂ₖ δ))
+    (symDesc (ᗡₖ ʻₖ P') fun γ => symDesc (𝐃ₖ ʻₖ Q) fun δ => γ ⊂ₖ δ)
+  have p : QThm S (imp H (P ↾ₖ symDomCls Q =ₖ P)) :=
+    qlimAll (qsyl (qsyl (QL.t3_26 _ _) (QL.t3_27 _ _)) (qcdomGiven P _))
+    (qsyl (qsyl (QL.t3_26 _ _) (QL.t3_27 _ _)) (qsubBoth qrelCdom qrelDom P Q))
+  have p' : QThm S (imp H (P' ↾ₖ symDomCls Q =ₖ P')) := qlimAll (qsyl (QL.t3_27 _ _) (qcdomGiven P' _))
+    (qsyl (QL.t3_27 _ _) (qsubBoth qrelCdom qrelDom P' Q))
+  have hK := Arg.isKind (S := S) (V := V) (.rel k l)
+  qiffUnder
+    (QThm.mp (qeqTransUnder (qsyl (QL.t3_26 _ _) (qsyl p (hK.symm _ _))) (qeqTransUnder
+      (qsyl (qandMono (qsyl (QL.t3_26 _ _) (QL.t3_26 _ _)) (QL.t2_08 _)) (qcancelR Q P P'))
+      (qsyl (QL.t3_26 _ _) p'))) (QL.t3_3 _ _ _))
+    (qput ((Double.symRProd (S := S)).2.1 P P' Q))
+/-- ✱74·711 `⊢ :. Q ∈ Cls → 1 . D'P ⊂ ᗡ'Q . D'P' ⊂ ᗡ'Q . ⊃ : Q | P = Q | P' . ≡ . P = P'`. -/
+theorem q74_711 [Reducibility S] (Q : Sym V (.rel k l)) (P P' : Sym V (.rel l m)) : QThm S (imp
+    (QF.and (QF.and (Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symDesc (𝐃ₖ ʻₖ P) fun γ => symDesc (ᗡₖ ʻₖ Q) fun δ => γ ⊂ₖ δ))
+      (symDesc (𝐃ₖ ʻₖ P') fun γ => symDesc (ᗡₖ ʻₖ Q) fun δ => γ ⊂ₖ δ))
+    (iff (Q ❘ₖ P =ₖ Q ❘ₖ P') (P =ₖ P'))) := sorry
+section OnRight
+variable (Q : Sym V (.rel l m)) {lam : Sym V (.cls (.rel k l))} (hlam : QThm S (symGiven lam))
+include hlam
+/-- ✱74·72 `⊢ :. Q ∈ 1 → Cls : P ∈ λ . ⊃_P . ᗡ'P ⊂ D'Q : ⊃ . (|Q) ↾ λ ∈ (|Q''λ) s̄m̄ λ`. λ, `lam` in Lean, has the
+    premise that some φ! gives it, which PM does not print. -/
+theorem q74_72 [Reducibility S] : QThm S (imp (QF.and (Q ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)
+    (symAll fun P => imp (P ∈ₖ lam) (symDesc (ᗡₖ ʻₖ P) fun γ => symDesc (𝐃ₖ ʻₖ Q) fun δ => γ ⊂ₖ δ)))
+    (symProdR Q ↾ₖ lam ∈ₖ (symProdR Q ʻʻₖ lam) 𝐬𝐦̄ₖ lam)) := sorry
+/-- ✱74·73 `⊢ : Q ∈ 1 → Cls . s'ᗡ''λ ⊂ D'Q . ⊃ . (|Q) ↾ λ ∈ (|Q''λ) s̄m̄ λ` [✱74·72 . ✱40·43] λ, `lam` in Lean, has the
+    premise that some φ! gives it, which PM does not print. -/
+theorem q74_73 [Reducibility S] : QThm S (imp
+    (QF.and (Q ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (𝐃ₖ ʻₖ Q) fun γ => sʻᗡₖ ʻʻₖ lam ⊂ₖ γ))
+    (symProdR Q ↾ₖ lam ∈ₖ (symProdR Q ʻʻₖ lam) 𝐬𝐦̄ₖ lam)) := sorry
+/-- ✱74·74 `⊢ : Q ∈ 1 → Cls . ᗡ'ṡ'λ ⊂ D'Q . ⊃ . (|Q) ↾ λ ∈ (|Q''λ) s̄m̄ λ` [✱74·73 . ✱41·44] λ, `lam` in Lean, has the
+    premise that some φ! gives it, which PM does not print. -/
+theorem q74_74 [Reducibility S] : QThm S (imp
+    (QF.and (Q ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (ᗡₖ ʻₖ ṡʻlam) fun γ => symDesc (𝐃ₖ ʻₖ Q) fun δ => γ ⊂ₖ δ))
+    (symProdR Q ↾ₖ lam ∈ₖ (symProdR Q ʻʻₖ lam) 𝐬𝐦̄ₖ lam)) := sorry
+/-- ✱74·75 `⊢ : α ↿ Q ∈ 1 → Cls . α ⊂ D'Q . s'ᗡ''λ ⊂ α . ⊃ . (|Q) ↾ λ ∈ (|Q''λ) s̄m̄ λ`. λ, `lam` in Lean, has the
+    premise that some φ! gives it, which PM does not print. -/
+theorem q74_75 [Reducibility S] (α : Sym V (.cls l)) : QThm S (imp
+    (QF.and (QF.and (α ↿ₖ Q ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (𝐃ₖ ʻₖ Q) fun γ => α ⊂ₖ γ)) (sʻᗡₖ ʻʻₖ lam ⊂ₖ α))
+    (symProdR Q ↾ₖ lam ∈ₖ (symProdR Q ʻʻₖ lam) 𝐬𝐦̄ₖ lam)) := sorry
+end OnRight
+section OnLeft
+variable (Q : Sym V (.rel k l)) {lam : Sym V (.cls (.rel l m))} (hlam : QThm S (symGiven lam))
+include hlam
+/-- ✱74·721 `⊢ :. Q ∈ Cls → 1 : P ∈ λ . ⊃_P . D'P ⊂ ᗡ'Q : ⊃ . (Q|) ↾ λ ∈ (Q|''λ) s̄m̄ λ`. λ, `lam` in Lean, has the
+    premise that some φ! gives it, which PM does not print. -/
+theorem q74_721 [Reducibility S] : QThm S (imp (QF.and (Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ)
+    (symAll fun P => imp (P ∈ₖ lam) (symDesc (𝐃ₖ ʻₖ P) fun γ => symDesc (ᗡₖ ʻₖ Q) fun δ => γ ⊂ₖ δ)))
+    (symProdL Q ↾ₖ lam ∈ₖ (symProdL Q ʻʻₖ lam) 𝐬𝐦̄ₖ lam)) := sorry
+/-- ✱74·731 `⊢ : Q ∈ Cls → 1 . s'D''λ ⊂ ᗡ'Q . ⊃ . (Q|) ↾ λ ∈ (Q|''λ) s̄m̄ λ`. λ, `lam` in Lean, has the premise that
+    some φ! gives it, which PM does not print. -/
+theorem q74_731 [Reducibility S] : QThm S (imp
+    (QF.and (Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symDesc (ᗡₖ ʻₖ Q) fun γ => sʻ𝐃ₖ ʻʻₖ lam ⊂ₖ γ))
+    (symProdL Q ↾ₖ lam ∈ₖ (symProdL Q ʻʻₖ lam) 𝐬𝐦̄ₖ lam)) := sorry
+/-- ✱74·741 `⊢ : Q ∈ Cls → 1 . D'ṡ'λ ⊂ ᗡ'Q . ⊃ . (Q|) ↾ λ ∈ (Q|''λ) s̄m̄ λ`. λ, `lam` in Lean, has the premise that some
+    φ! gives it, which PM does not print. -/
+theorem q74_741 [Reducibility S] : QThm S (imp
+    (QF.and (Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symDesc (𝐃ₖ ʻₖ ṡʻlam) fun γ => symDesc (ᗡₖ ʻₖ Q) fun δ => γ ⊂ₖ δ))
+    (symProdL Q ↾ₖ lam ∈ₖ (symProdL Q ʻʻₖ lam) 𝐬𝐦̄ₖ lam)) := sorry
+/-- ✱74·751 `⊢ : Q ↾ α ∈ Cls → 1 . α ⊂ ᗡ'Q . s'D''λ ⊂ α . ⊃ . (Q|) ↾ λ ∈ (Q|''λ) s̄m̄ λ` [Proof as in ✱74·75, using
+    ✱74·731, ✱43·48·49] λ, `lam` in Lean, has the premise that some φ! gives it, which PM does not print. -/
+theorem q74_751 [Reducibility S] (α : Sym V (.cls l)) : QThm S (imp
+    (QF.and (QF.and (Q ↾ₖ α ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symDesc (ᗡₖ ʻₖ Q) fun γ => α ⊂ₖ γ)) (sʻ𝐃ₖ ʻʻₖ lam ⊂ₖ α))
+    (symProdL Q ↾ₖ lam ∈ₖ (symProdL Q ʻʻₖ lam) 𝐬𝐦̄ₖ lam)) := sorry
+end OnLeft
+end Cancel
+
+/-! ## ✱74·76 to ✱74·775: Q ‖ R -/
+section Both
+variable (Q : Sym V (.rel j k)) (R : Sym V (.rel l m)) (P P' : Sym V (.rel k l))
+/-- ✱74·76 `⊢ : Q ∈ Cls → 1 . R ∈ 1 → Cls . Q | P | R = Q | P' | R . ⊃ . (ᗡ'Q) ↿ P ↾ D'R = (ᗡ'Q) ↿ P' ↾ D'R` [✱74·7·701]
+    -/
+theorem q74_76 [Reducibility S] : QThm S (imp
+    (QF.and (QF.and (Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)) (Q ❘ₖ P ❘ₖ R =ₖ Q ❘ₖ P' ❘ₖ R))
+    (symDesc (ᗡₖ ʻₖ Q) fun α => symDesc (𝐃ₖ ʻₖ R) fun β => symDesc (ᗡₖ ʻₖ Q) fun γ => symDesc (𝐃ₖ ʻₖ R) fun δ =>
+      symLimBoth α P β =ₖ symLimBoth γ P' δ)) := sorry
+/-- ✱74·761 `⊢ :. Hp ✱74·76 . D'P ⊂ ᗡ'Q . ᗡ'P ⊂ D'R . D'P' ⊂ ᗡ'Q . ᗡ'P' ⊂ D'R . ⊃ : Q | P | R = Q | P' | R . ≡ . P =
+    P'` [✱74·71·711] For "Hp ✱74·76" Lean has Q ∈ Cls → 1 . R ∈ 1 → Cls alone. The third factor of the hypothesis of
+    ✱74·76 is Q | P | R = Q | P' | R, the first member of the equivalence here, and the Dem. of ✱74·77 uses this
+    proposition without it. The proposition with all three factors follows (`check_star74_761_whole_hp`). -/
+theorem q74_761 [Reducibility S] : QThm S (imp
+    (QF.and (QF.and (QF.and (QF.and (QF.and (Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ))
+      (symDesc (𝐃ₖ ʻₖ P) fun γ => symDesc (ᗡₖ ʻₖ Q) fun δ => γ ⊂ₖ δ))
+      (symDesc (ᗡₖ ʻₖ P) fun γ => symDesc (𝐃ₖ ʻₖ R) fun δ => γ ⊂ₖ δ))
+      (symDesc (𝐃ₖ ʻₖ P') fun γ => symDesc (ᗡₖ ʻₖ Q) fun δ => γ ⊂ₖ δ))
+      (symDesc (ᗡₖ ʻₖ P') fun γ => symDesc (𝐃ₖ ʻₖ R) fun δ => γ ⊂ₖ δ))
+    (iff (Q ❘ₖ P ❘ₖ R =ₖ Q ❘ₖ P' ❘ₖ R) (P =ₖ P'))) := sorry
+end Both
+section Parallel
+variable {lam : Sym V (.cls (.rel l m))} (hlam : QThm S (symGiven lam))
+include hlam
+/-- ✱74·77 `⊢ : Q, R ∈ 1 → Cls . s'D''λ ⊂ D'Q . s'ᗡ''λ ⊂ D'R . ⊃ . (Q̆ ‖ R) ↾ λ ∈ 1 → 1 . (Q̆ ‖ R) ↾ λ ∈ {(Q̆ ‖ R)''λ}
+    s̄m̄ λ`. λ, `lam` in Lean, has the premise that some φ! gives it, which PM does not print. -/
+theorem q74_77 [Reducibility S] (Q : Sym V (.rel l k)) (R : Sym V (.rel m n)) : QThm S (imp
+    (QF.and (QF.and (QF.and (Q ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ))
+      (symDesc (𝐃ₖ ʻₖ Q) fun γ => sʻ𝐃ₖ ʻʻₖ lam ⊂ₖ γ)) (symDesc (𝐃ₖ ʻₖ R) fun γ => sʻᗡₖ ʻʻₖ lam ⊂ₖ γ))
+    (QF.and ((Q̆ₖ ‖ₖ R) ↾ₖ lam ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) ((Q̆ₖ ‖ₖ R) ↾ₖ lam ∈ₖ ((Q̆ₖ ‖ₖ R) ʻʻₖ lam) 𝐬𝐦̄ₖ lam))) := sorry
+/-- ✱74·771 `⊢ : Q, R ∈ Cls → 1 . s'D''λ ⊂ ᗡ'Q . s'ᗡ''λ ⊂ ᗡ'R . ⊃ . (Q ‖ R̆) ↾ λ ∈ 1 → 1 . (Q ‖ R̆) ↾ λ ∈ {(Q ‖ R̆)''λ}
+    s̄m̄ λ` [✱74·77 with Q̆, R̆ for Q, R] λ, `lam` in Lean, has the premise that some φ! gives it, which PM does not
+    print. -/
+theorem q74_771 [Reducibility S] (Q : Sym V (.rel k l)) (R : Sym V (.rel n m)) : QThm S (imp
+    (QF.and (QF.and (QF.and (Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ))
+      (symDesc (ᗡₖ ʻₖ Q) fun γ => sʻ𝐃ₖ ʻʻₖ lam ⊂ₖ γ)) (symDesc (ᗡₖ ʻₖ R) fun γ => sʻᗡₖ ʻʻₖ lam ⊂ₖ γ))
+    (QF.and ((Q ‖ₖ R̆ₖ) ↾ₖ lam ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) ((Q ‖ₖ R̆ₖ) ↾ₖ lam ∈ₖ ((Q ‖ₖ R̆ₖ) ʻʻₖ lam) 𝐬𝐦̄ₖ lam))) := sorry
+/-- ✱74·773 `⊢ : Q ↾ α, R ↾ β ∈ Cls → 1 . α ⊂ ᗡ'Q . β ⊂ ᗡ'R . s'D''λ ⊂ α . s'ᗡ''λ ⊂ β . ⊃ . (Q ‖ R̆) ↾ λ ∈ 1 → 1 . (Q ‖
+    R̆) ↾ λ ∈ {(Q ‖ R̆)''λ} s̄m̄ λ`. λ, `lam` in Lean, has the premise that some φ! gives it, which PM does not print.
+    -/
+theorem q74_773 [Reducibility S] (Q : Sym V (.rel k l)) (R : Sym V (.rel n m)) (α : Sym V (.cls l))
+    (β : Sym V (.cls m)) : QThm S (imp
+    (QF.and (QF.and (QF.and (QF.and (QF.and (Q ↾ₖ α ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (R ↾ₖ β ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ))
+      (symDesc (ᗡₖ ʻₖ Q) fun γ => α ⊂ₖ γ)) (symDesc (ᗡₖ ʻₖ R) fun γ => β ⊂ₖ γ))
+      (sʻ𝐃ₖ ʻʻₖ lam ⊂ₖ α)) (sʻᗡₖ ʻʻₖ lam ⊂ₖ β))
+    (QF.and ((Q ‖ₖ R̆ₖ) ↾ₖ lam ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) ((Q ‖ₖ R̆ₖ) ↾ₖ lam ∈ₖ ((Q ‖ₖ R̆ₖ) ʻʻₖ lam) 𝐬𝐦̄ₖ lam))) := sorry
+/-- ✱74·775 `⊢ : Q ↾ s'D''λ, R ↾ s'ᗡ''λ ∈ Cls → 1 . s'D''λ ⊂ ᗡ'Q . s'ᗡ''λ ⊂ ᗡ'R . ⊃ . (Q ‖ R̆) ↾ λ ∈ 1 → 1 . (Q ‖ R̆) ↾
+    λ ∈ {(Q ‖ R̆)''λ} s̄m̄ λ` [✱74·773] λ, `lam` in Lean, has the premise that some φ! gives it, which PM does not
+    print. -/
+theorem q74_775 [Reducibility S] (Q : Sym V (.rel k l)) (R : Sym V (.rel n m)) : QThm S (imp
+    (QF.and (QF.and (QF.and (Q ↾ₖ sʻ𝐃ₖ ʻʻₖ lam ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (R ↾ₖ sʻᗡₖ ʻʻₖ lam ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ))
+      (symDesc (ᗡₖ ʻₖ Q) fun γ => sʻ𝐃ₖ ʻʻₖ lam ⊂ₖ γ)) (symDesc (ᗡₖ ʻₖ R) fun γ => sʻᗡₖ ʻʻₖ lam ⊂ₖ γ))
+    (QF.and ((Q ‖ₖ R̆ₖ) ↾ₖ lam ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) ((Q ‖ₖ R̆ₖ) ↾ₖ lam ∈ₖ ((Q ‖ₖ R̆ₖ) ʻʻₖ lam) 𝐬𝐦̄ₖ lam))) := sorry
+end Parallel
+/-- ✱74·772 `⊢ :. (x) . E!Q'x : (y) . E!R'y : Q, R ∈ Cls → 1 : ⊃ . Q ‖ R̆ ∈ 1 → 1` [✱74·771 . ✱33·431] -/
+theorem q74_772 [Reducibility S] (Q : Sym V (.rel k l)) (R : Sym V (.rel n m)) : QThm S (imp
+    (QF.and (QF.and (symAll fun x => symE (Q ʻₖ x)) (symAll fun y => symE (R ʻₖ y)))
+      (QF.and (Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ))) (Q ‖ₖ R̆ₖ ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)) := sorry
+/-- ✱74·774 `⊢ :. R ∈ Cls → 1 : (y) . E!R'y : ⊃ . |R̆ ∈ 1 → 1`. -/
+theorem q74_774 [Reducibility S] (R : Sym V (.rel l m)) : QThm S (imp
+    (QF.and (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symAll fun y => symE (R ʻₖ y)))
+    ((symProdR R̆ₖ : Sym V (.rel (.rel k l) (.rel k m))) ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)) := sorry
+
+/-! ## ✱74·8 to ✱74·833: a sum of two classes -/
+section Two
+variable (R : Sym V (.rel k l))
+/-- ✱74·8 `⊢ : R ↾ (β ∪ γ) ∈ 1 → Cls . ≡ . R ↾ β, R ↾ γ ∈ 1 → Cls`. PM's lines, from line (1) of ✱71·571 (`qlimOne`),
+    where PM has ✱71·572. -/
+theorem q74_8 [Reducibility S] (β γ : Sym V (.cls l)) : QThm S (iff (R ↾ₖ (β ∪ₖ γ) ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)
+    (QF.and (R ↾ₖ β ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (R ↾ₖ γ ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ))) :=
+  qiffTrans (qlimOne R _) (qiffTrans (qiffTrans (q10_11_271 fun θ => qiffTrans (QThm.mp
+      (qiffTrans (qsym22_33 _ _ (Arg.app l θ)) (qiffTrans (qandCongrL _ (qsym22_34 β γ _)) (qiffTrans (QL.t4_3 _ _)
+        (qiffTrans (QL.t4_4 _ _ _) (qorIffCongr (qiffTrans (QL.t4_3 _ _) (qiffSymm (qsym22_33 β _ _)))
+          (qiffTrans (QL.t4_3 _ _) (qiffSymm (qsym22_33 γ _ _)))))))) (QL.t4_84 _ _ _)) (qiffSymm (QL.t4_77 _ _ _)))
+      (q10_22 _ _)) (qiffSymm (qandIffCongr (qlimOne R β) (qlimOne R γ))))
+/-- ✱74·801 `⊢ : (β ∪ γ) ↿ R ∈ Cls → 1 . ≡ . β ↿ R, γ ↿ R ∈ Cls → 1`. -/
+theorem q74_801 [Reducibility S] (β γ : Sym V (.cls k)) : QThm S (iff ((β ∪ₖ γ) ↿ₖ R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ)
+    (QF.and (β ↿ₖ R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (γ ↿ₖ R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ))) := sorry
+/-- ✱74·81 `⊢ : R ↾ s'κ ∈ 1 → Cls . ≡ . R↾''κ ⊂ 1 → Cls`. -/
+theorem q74_81 [Reducibility S] (κ : Sym V (.cls (.cls l))) : QThm S (iff (R ↾ₖ sʻκ ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)
+    (symLimCdomL R ʻʻₖ κ ⊂ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)) := sorry
+/-- ✱74·811 `⊢ : (s'κ) ↿ R ∈ Cls → 1 . ≡ . ↿R''κ ⊂ Cls → 1`. -/
+theorem q74_811 [Reducibility S] (κ : Sym V (.cls (.cls k))) : QThm S (iff ((sʻκ) ↿ₖ R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ)
+    (symLimDomR R ʻʻₖ κ ⊂ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ)) := sorry
+/-- ✱74·82 `⊢ : (β ∪ γ) ↿ R ∈ 1 → Cls . ≡ . β ↿ R, γ ↿ R ∈ 1 → Cls . R̆''(β − γ) ∩ R̆''γ = Λ`. -/
+theorem q74_82 [Reducibility S] (β γ : Sym V (.cls k)) : QThm S (iff ((β ∪ₖ γ) ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)
+    (QF.and (QF.and (β ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (γ ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ))
+      (R̆ₖ ʻʻₖ (β −ₖ γ) ∩ₖ R̆ₖ ʻʻₖ γ =ₖ Λₖ))) := sorry
+/-- ✱74·821 `⊢ : R ↾ (β ∪ γ) ∈ Cls → 1 . ≡ . R ↾ β, R ↾ γ ∈ Cls → 1 . R''(β − γ) ∩ R''γ = Λ`. -/
+theorem q74_821 [Reducibility S] (β γ : Sym V (.cls l)) : QThm S (iff (R ↾ₖ (β ∪ₖ γ) ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ)
+    (QF.and (QF.and (R ↾ₖ β ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (R ↾ₖ γ ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ))
+      (R ʻʻₖ (β −ₖ γ) ∩ₖ R ʻʻₖ γ =ₖ Λₖ))) := sorry
+/-- ✱74·822 `⊢ : (β ∪ γ) ↿ R ∈ 1 → 1 . ≡ . β ↿ R, γ ↿ R ∈ 1 → 1 . R̆''(β − γ) ∩ R̆''γ = Λ` [✱74·82·801] -/
+theorem q74_822 [Reducibility S] (β γ : Sym V (.cls k)) : QThm S (iff ((β ∪ₖ γ) ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)
+    (QF.and (QF.and (β ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (γ ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ))
+      (R̆ₖ ʻʻₖ (β −ₖ γ) ∩ₖ R̆ₖ ʻʻₖ γ =ₖ Λₖ))) := sorry
+/-- ✱74·823 `⊢ : R ↾ (β ∪ γ) ∈ 1 → 1 . ≡ . R ↾ β, R ↾ γ ∈ 1 → 1 . R''(β − γ) ∩ R''γ = Λ` [✱74·8·821] -/
+theorem q74_823 [Reducibility S] (β γ : Sym V (.cls l)) : QThm S (iff (R ↾ₖ (β ∪ₖ γ) ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)
+    (QF.and (QF.and (R ↾ₖ β ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (R ↾ₖ γ ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ))
+      (R ʻʻₖ (β −ₖ γ) ∩ₖ R ʻʻₖ γ =ₖ Λₖ))) := sorry
+/-- ✱74·83 `⊢ :. R̆''β ∩ R̆''γ = Λ . ⊃ : (β ∪ γ) ↿ R ∈ 1 → Cls . ≡ . β ↿ R, γ ↿ R ∈ 1 → Cls` [✱74·82] -/
+theorem q74_83 [Reducibility S] (β γ : Sym V (.cls k)) : QThm S (imp (R̆ₖ ʻʻₖ β ∩ₖ R̆ₖ ʻʻₖ γ =ₖ Λₖ)
+    (iff ((β ∪ₖ γ) ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (QF.and (β ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (γ ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)))) := sorry
+/-- ✱74·831 `⊢ :. R''β ∩ R''γ = Λ . ⊃ : R ↾ (β ∪ γ) ∈ Cls → 1 . ≡ . R ↾ β, R ↾ γ ∈ Cls → 1`. -/
+theorem q74_831 [Reducibility S] (β γ : Sym V (.cls l)) : QThm S (imp (R ʻʻₖ β ∩ₖ R ʻʻₖ γ =ₖ Λₖ)
+    (iff (R ↾ₖ (β ∪ₖ γ) ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (QF.and (R ↾ₖ β ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (R ↾ₖ γ ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ)))) := sorry
+/-- ✱74·832 `⊢ :. R̆''β ∩ R̆''γ = Λ . ⊃ : (β ∪ γ) ↿ R ∈ 1 → 1 . ≡ . β ↿ R, γ ↿ R ∈ 1 → 1` [✱74·83·801] -/
+theorem q74_832 [Reducibility S] (β γ : Sym V (.cls k)) : QThm S (imp (R̆ₖ ʻʻₖ β ∩ₖ R̆ₖ ʻʻₖ γ =ₖ Λₖ)
+    (iff ((β ∪ₖ γ) ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (QF.and (β ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (γ ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)))) := sorry
+/-- ✱74·833 `⊢ :. R''β ∩ R''γ = Λ . ⊃ : R ↾ (β ∪ γ) ∈ 1 → 1 . ≡ . R ↾ β, R ↾ γ ∈ 1 → 1` [✱74·8·831] -/
+theorem q74_833 [Reducibility S] (β γ : Sym V (.cls l)) : QThm S (imp (R ʻʻₖ β ∩ₖ R ʻʻₖ γ =ₖ Λₖ)
+    (iff (R ↾ₖ (β ∪ₖ γ) ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (QF.and (R ↾ₖ β ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (R ↾ₖ γ ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)))) := sorry
+
+/-! ## ✱74·84 to ✱74·843: the sum of a class of classes -/
+/-- ✱74·84 `⊢ :. (s'κ) ↿ R ∈ 1 → Cls . ≡ : ↿R''κ ⊂ 1 → Cls : β, γ ∈ κ . ⊃_{β,γ} . R̆''(β − γ) ∩ R̆''γ = Λ`. In the Dem.,
+    after line (3), the print has "↿R''κ ∈ 1 → Cls" for "↿R''κ ⊂ 1 → Cls". -/
+theorem q74_84 [Reducibility S] (κ : Sym V (.cls (.cls k))) : QThm S (iff ((sʻκ) ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)
+    (QF.and (symLimDomR R ʻʻₖ κ ⊂ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symAll fun β => symAll fun γ => imp (QF.and (β ∈ₖ κ) (γ ∈ₖ κ))
+      (R̆ₖ ʻʻₖ (β −ₖ γ) ∩ₖ R̆ₖ ʻʻₖ γ =ₖ Λₖ)))) := sorry
+/-- ✱74·841 `⊢ :. R ↾ s'κ ∈ Cls → 1 . ≡ : R↾''κ ⊂ Cls → 1 : β, γ ∈ κ . ⊃_{β,γ} . R''(β − γ) ∩ R''γ = Λ`. -/
+theorem q74_841 [Reducibility S] (κ : Sym V (.cls (.cls l))) : QThm S (iff (R ↾ₖ sʻκ ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ)
+    (QF.and (symLimCdomL R ʻʻₖ κ ⊂ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symAll fun β => symAll fun γ => imp (QF.and (β ∈ₖ κ) (γ ∈ₖ κ))
+      (R ʻʻₖ (β −ₖ γ) ∩ₖ R ʻʻₖ γ =ₖ Λₖ)))) := sorry
+/-- ✱74·842 `⊢ :. (s'κ) ↿ R ∈ 1 → 1 . ≡ : ↿R''κ ⊂ 1 → 1 : β, γ ∈ κ . ⊃_{β,γ} . R̆''(β − γ) ∩ R̆''γ = Λ` [✱74·84·811] -/
+theorem q74_842 [Reducibility S] (κ : Sym V (.cls (.cls k))) : QThm S (iff ((sʻκ) ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)
+    (QF.and (symLimDomR R ʻʻₖ κ ⊂ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symAll fun β => symAll fun γ => imp (QF.and (β ∈ₖ κ) (γ ∈ₖ κ))
+      (R̆ₖ ʻʻₖ (β −ₖ γ) ∩ₖ R̆ₖ ʻʻₖ γ =ₖ Λₖ)))) := sorry
+/-- ✱74·843 `⊢ :. R ↾ s'κ ∈ 1 → 1 . ≡ : R↾''κ ⊂ 1 → 1 : β, γ ∈ κ . ⊃_{β,γ} . R''(β − γ) ∩ R''γ = Λ` [✱74·81·841] -/
+theorem q74_843 [Reducibility S] (κ : Sym V (.cls (.cls l))) : QThm S (iff (R ↾ₖ sʻκ ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)
+    (QF.and (symLimCdomL R ʻʻₖ κ ⊂ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symAll fun β => symAll fun γ => imp (QF.and (β ∈ₖ κ) (γ ∈ₖ κ))
+      (R ʻʻₖ (β −ₖ γ) ∩ₖ R ʻʻₖ γ =ₖ Λₖ)))) := sorry
+end Two
+
+/-! ## Checks -/
+/-- ✱74·761 with the whole hypothesis of ✱74·76 for "Hp ✱74·76", Q | P | R = Q | P' | R among its factors: it follows
+    from ✱74·761 as it is stated here. -/
+theorem check_star74_761_whole_hp [Reducibility S] (Q : Sym V (.rel j k)) (R : Sym V (.rel l m))
+    (P P' : Sym V (.rel k l)) : QThm S (imp
+    (QF.and (QF.and (QF.and (QF.and
+      (QF.and (QF.and (Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)) (Q ❘ₖ P ❘ₖ R =ₖ Q ❘ₖ P' ❘ₖ R))
+      (symDesc (𝐃ₖ ʻₖ P) fun γ => symDesc (ᗡₖ ʻₖ Q) fun δ => γ ⊂ₖ δ))
+      (symDesc (ᗡₖ ʻₖ P) fun γ => symDesc (𝐃ₖ ʻₖ R) fun δ => γ ⊂ₖ δ))
+      (symDesc (𝐃ₖ ʻₖ P') fun γ => symDesc (ᗡₖ ʻₖ Q) fun δ => γ ⊂ₖ δ))
+      (symDesc (ᗡₖ ʻₖ P') fun γ => symDesc (𝐃ₖ ʻₖ R) fun δ => γ ⊂ₖ δ))
+    (iff (Q ❘ₖ P ❘ₖ R =ₖ Q ❘ₖ P' ❘ₖ R) (P =ₖ P'))) :=
+  qsyl (qandMono (qandMono (qandMono (qandMono (QL.t3_26 _ _) (QL.t2_08 _)) (QL.t2_08 _)) (QL.t2_08 _)) (QL.t2_08 _))
+    (q74_761 Q R P P')
+end PM
