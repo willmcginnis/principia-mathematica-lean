@@ -444,14 +444,21 @@ theorem descCls_of (hS : Low false S) {p : V .ind → QF V} (hr : Rep1 S p) {H :
       (imp (ex A) (imp H (ex fun θ => QF.and (B θ) (C θ)))))) := byLogic% 10000
   QThm.mp hr (QThm.mp (q10_11 hG) (QThm.mp (q10_11 fun θ => q10_11_21 fun χ =>
     QThm.mp (clsEq_rep hS (pf χ) (pf θ) (rep1_var χ)) (QThm.mp (hΦ χ) (k _ _ _ _))) (l _ _ _)))
-variable (hS : Presupposes .presupposed S) (hR : Renames S) (hV : Letters (V .ind)) (op : Sym V I → Sym V I → Sym V I) (h : Double S op)
-include hS hR hV h
+/-- What the three are proved from: S grants what the third reading does, it proves with other letters what it proves, and the letters for individuals
+    are of one of the two kinds. -/
+structure Lettered (S : Sys V) : Prop where
+  grants : Presupposes .presupposed S
+  renames : Renames S
+  letters : Letters (V .ind)
+theorem lettered_within (V : Ty → Type) (hV : Letters (V .ind)) : Lettered (sysWithin (V := V) .presupposed) := ⟨presupposes_within _, renames_within _, hV⟩
+variable (hS : Lettered S) (op : Sym V I → Sym V I → Sym V I) (h : Double S op)
+include hS h
 /-- ✱38·3 `α♀,,‘‘β = γ̂{(∃y) . y ∈ β . γ = α ♀,, y} = γ̂{(∃y) . y ∈ β . γ = ♀y‘‘α}` for individuals -/
 theorem pred_38_3 (α β : V (Ty.pred1 .ind)) : QThm S (QF.and
       (symEq (symImg (opLeft (opImg op) (Arg.app K α)) (Arg.app K β)) fun γ => symEx fun y => QF.and (symMem y (Arg.app K β)) (symEq γ (opImg op (Arg.app K α) y)))
       (symEq (k := .cls K) (fun γ => symEx fun y => QF.and (symMem y (Arg.app K β)) (symEq γ (opImg op (Arg.app K α) y)))
         fun γ => symEx fun y => QF.and (symMem y (Arg.app K β)) (symEq γ (symImg (opRight op y) (Arg.app K α))))) :=
-  given_38_3 hS op α β (rep2_congr _ _ (fun γ y => eps_iff (N := Val op y) (fun _ _ => iff_refl' _) hS.low γ α) (rep_opImg hS hR hV h.2.1 h.2.2))
+  given_38_3 hS.grants op α β (rep2_congr _ _ (fun γ y => eps_iff (N := Val op y) (fun _ _ => iff_refl' _) hS.grants.low γ α) (rep_opImg hS.grants hS.renames hS.letters h.2.1 h.2.2))
 /-- ✱38·22 `α♀,,‘y = ♀,,y‘α = α ♀,, y` for individuals -/
 theorem pred_38_22 (α : V (Ty.pred1 .ind)) (y : Sym V I) : QThm S (QF.and
       (symDesc (symFn (opLeft (opImg op) (Arg.app K α)) y) fun β => symDesc (symFn (opRight (opImg op) y) (Arg.app K α)) fun γ => symEq β γ)
@@ -460,27 +467,27 @@ theorem pred_38_22 (α : V (Ty.pred1 .ind)) (y : Sym V I) : QThm S (QF.and
   let W (γ : V .ind → QF V) (y : V .ind) : QF V := clsEq γ (symImg (k := I) (l := I) (opRight op y) (pf α))
   let p (u : V .ind) : QF V := ex fun x => QF.and (.app1 α x) (relHolds u J x)
   have hN (u x : V .ind) : QThm S (iff (relHolds u J x) (relHolds u J x)) := iff_refl' _
-  have e (γ : V (Ty.pred1 .ind)) (y : V .ind) : QThm S (iff (W (pf γ) y) (Img (Val op y) γ α)) := eps_iff (fun _ _ => iff_refl' _) hS.low γ α
+  have e (γ : V (Ty.pred1 .ind)) (y : V .ind) : QThm S (iff (W (pf γ) y) (Img (Val op y) γ α)) := eps_iff (fun _ _ => iff_refl' _) hS.grants.low γ α
   have hr : Rep1 S p := by_given J _ (fun P => rep1_under (fun u => ex_under _ _ _ fun x =>
-      (byLogic% 1000 : QThm S (imp (.all fun u => .all fun x => iff (relHolds u J x) (.app2 P u x)) (iff (relHolds u J x) (.app2 P u x))))) (given% hS))
+      (byLogic% 1000 : QThm S (imp (.all fun u => .all fun x => iff (relHolds u J x) (.app2 P u x)) (iff (relHolds u J x) (.app2 P u x))))) (given% hS.grants))
     (rep1_under (fun u => ex_under _ _ (fun _ => .neg T) fun x => QThm.mp T_thm (byLogic% 1000 : QThm S (imp T
       (imp (.all fun u => .all fun x => .neg (relHolds u J x)) (iff (relHolds u J x) (.neg T))))))
-      (rep1_congr _ (fun _ => .neg T) (fun _ => QThm.mp T_thm (byLogic% 1000)) (rep1_built hS.low _ (.neg T_built))))
+      (rep1_congr _ (fun _ => .neg T) (fun _ => QThm.mp T_thm (byLogic% 1000)) (rep1_built hS.grants.low _ (.neg T_built))))
   have hL (χ : V (Ty.pred1 .ind)) : QThm S (iff (relCIHolds (pf χ) W y) (.all fun u => iff (.app1 χ u) (p u))) :=
-    qiffTrans (holdsCI (fun y θ χ => ext_of (e θ y) (e χ y) (ext_imgL _ α θ χ)) (rep2_congr _ _ e (rep_opImg hS hR hV h.2.1 h.2.2)) χ y) (e χ y)
+    qiffTrans (holdsCI (fun y θ χ => ext_of (e θ y) (e χ y) (ext_imgL _ α θ χ)) (rep2_congr _ _ e (rep_opImg hS.grants hS.renames hS.letters h.2.1 h.2.2)) χ y) (e χ y)
   have hR' (χ : V (Ty.pred1 .ind)) : QThm S (iff (relCCHolds (pf χ) J₍∈₎ (pf α)) (.all fun u => iff (.app1 χ u) (p u))) :=
-    holds_eps hN hS.low (rep_img_any J hS) χ α
-  have eq (θ χ : V (Ty.pred1 .ind)) := clsEq_rep hS.low (pf θ) (pf χ) (rep1_var θ)
+    holds_eps hN hS.grants.low (rep_img_any J hS.grants) χ α
+  have eq (θ χ : V (Ty.pred1 .ind)) := clsEq_rep hS.grants.low (pf θ) (pf χ) (rep1_var θ)
   have f1 (a : QF V) (s t : V .ind → QF V) : QThm S (imp (iff a (.all fun u => iff (s u) (t u))) (imp (.all fun u => iff (p u) (t u)) (imp (.all fun u => iff (p u) (s u)) a))) :=
     byLogic% 10000
   have f2 (a : QF V) (s : V .ind → QF V) : QThm S (imp (iff a (.all fun u => iff (s u) (p u))) (imp (.all fun u => iff (p u) (s u)) (imp T a))) := byLogic% 10000
-  qandI (QThm.mp T_thm (descCls_of hS.low hr _ (fun β => symDesc (symFn (opRight (opImg op) y) (Arg.app K α)) fun γ => symEq β γ) hL fun θ =>
-      qsyl (descCls_of hS.low hr _ (fun γ => clsEq (pf θ) γ) hR' fun χ => QThm.mp (eq θ χ) (f1 _ _ _)) (QL.t2_02 _ _)))
-    (QThm.mp T_thm (descCls_of hS.low hr _ (fun β => W β y) hR' fun θ => QThm.mp (e θ y) (f2 _ _)))
+  qandI (QThm.mp T_thm (descCls_of hS.grants.low hr _ (fun β => symDesc (symFn (opRight (opImg op) y) (Arg.app K α)) fun γ => symEq β γ) hL fun θ =>
+      qsyl (descCls_of hS.grants.low hr _ (fun γ => clsEq (pf θ) γ) hR' fun χ => QThm.mp (eq θ χ) (f1 _ _ _)) (QL.t2_02 _ _)))
+    (QThm.mp T_thm (descCls_of hS.grants.low hr _ (fun β => W β y) hR' fun θ => QThm.mp (e θ y) (f2 _ _)))
 /-- ✱38·23 `E!α♀,,‘y . E!♀,,y‘α` for individuals -/
 theorem pred_38_23 (α : V (Ty.pred1 .ind)) (y : Sym V I) :
     QThm S (QF.and (symE (symFn (opLeft (opImg op) (Arg.app K α)) y)) (symE (symFn (opRight (opImg op) y) (Arg.app K α)))) :=
-  QThm.mp (pred_38_22 hS hR hV op h α y) (QThm.mp (qandI (Kind.descE _) (Kind.descE _)) (QL.t3_47 _ _ _ _))
+  QThm.mp (pred_38_22 hS op h α y) (QThm.mp (qandI (Kind.descE _) (Kind.descE _)) (QL.t3_47 _ _ _ _))
 end
 end WithoutRed
 end PM
