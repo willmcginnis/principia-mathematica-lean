@@ -172,8 +172,12 @@ What the soundness and consistency theorems show, and what they do not. These li
   the same members, such a term proves a sentence without classes that ✱12·1 and ✱12·11 do not prove
   (`existence_identity_not_conservative`, `PM/Reducibility/ClassContrasts.lean`;
   [CLASSES_GIVE_REDUCIBILITY.md](CLASSES_GIVE_REDUCIBILITY.md#if-classes-with-the-same-members-are-identical)).
-- But there is no adequacy theorem: no translation shows that `QF`/`QThm` correspond exactly to PM's finite
-  formulas and derivations. The theorems are stated for arbitrary φ, so they also hold for these terms.
+- One half of adequacy is proved, for ✱1, ✱10, ✱12·1 and ✱12·11: a proof written out as finite data gives a `QThm`
+  theorem at every variable family, in a system that has ✱12·1 and ✱12·11 if the proof may use them (`QProof.toQThm`,
+  `PM/Types/Finite.lean`; [TYPICAL_AMBIGUITY.md](TYPICAL_AMBIGUITY.md)). The other half is not: nothing shows that what
+  `QThm` proves at every family has a finite proof. So there is no adequacy theorem, and `QF`/`QThm` are not shown to
+  correspond exactly to PM's finite formulas and derivations. The theorems are stated for arbitrary φ, so they also hold
+  for these terms.
 
 ## The order checker and p. 56
 

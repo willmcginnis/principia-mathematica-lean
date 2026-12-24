@@ -642,6 +642,18 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   proved for some κ and R: ✱37·71 and ✱37·712 for those for which κ!{x̂(xRy)} is given as a function of y (`given_37_71`), ✱37·711
   and ✱37·713 for those for which κ!{ŷ(xRy)} is given as a function of x (`given_37_711`); `Assigned.lean`, systems in
   which F!(φ!ẑ, x), F and φ being assigned, is granted as a function of x (`sysAssigned`).
+- `PM/Types/`: typical ambiguity as a theorem about proofs ([TYPICAL_AMBIGUITY.md](TYPICAL_AMBIGUITY.md)).
+  `Raise.lean`: a type put for the type of individuals throughout a derivation of `QThm` (`QThm.raise`,
+  `QThm.raise_full`), with the exact condition where there is comprehension (`QThm.raise_iff`) and the four styles.
+  `Finite.lean`: formulas and proofs from ✱1, ✱10, ✱12·1 and ✱12·11 as finite data, variables being places in a list of
+  types. The same change of types in such a proof, line by line (`QProof.lines_raise`); each finite proof as a theorem of
+  `QThm` (`QProof.toQThm`); and what has a finite proof as a theorem about things of any kind that PM/Star38.lean lists,
+  in the place of individuals (`QProof.at_kind`). `Examples.lean`: the defined signs under this change, ✱13·101, ✱54·43
+  and ✱24·52 from their proofs at individuals, a finite proof of ✱13·15, and ∃!2.
+  Three more files are a pilot on significance ([SIGNIFICANCE.md](SIGNIFICANCE.md)). `Significance.lean`: signs and formulas
+  as printed, without types, and when they can be read under an assignment of kinds (`Compat`). `SignificancePilot.lean`:
+  the conditions for some propositions with relative types, and that these are then theorems. `TypeFinding.lean`: a function
+  that finds the conditions (`find`), with the proof that it is right.
 
 ## Models
 

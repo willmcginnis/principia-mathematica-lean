@@ -1975,7 +1975,7 @@
                 ],
                 "known": [
                   {
-                    "work": "l-pommeret/Principia-Mathematica: deep to about ✱70, then shallow (docs/FORMALIZATION_COMPARISON.md)",
+                    "work": "l-pommeret/Principia-Mathematica: deep to about ✱70, then shallow, with nothing derived in ✱63 to ✱65 (docs/FORMALIZATION_COMPARISON.md)",
                     "evidence": "measured",
                     "source": [
                       {
@@ -2281,7 +2281,7 @@
               "size": "M",
               "size_reason": "The paradoxes formalized and shown avoided; consistency beyond a model's variables; every function obtained from matrices; elementary functions and matrices; the hierarchy of propositions from that of functions, which needs a type of propositions (its cost is estimated in TYPES_DESIGN.md §5, Q8).",
               "status": "in progress",
-              "status_note": "B1: {claims:B1}. B3 and B15 are built into the formalization (assumed); B5 and B6 are not attempted.",
+              "status_note": "B1: {claims:B1}. B16, that what is proved for a lower type is proved for a higher one: {claims:B16} (docs/TYPICAL_AMBIGUITY.md). B17, on significance: {claims:B17}, for a small part of PM's signs (docs/SIGNIFICANCE.md). B3 and B15 are built into the formalization (assumed); B5 and B6 are not attempted.",
               "hard_deps": [],
               "soft_deps": [
                 "v1-9-14"
@@ -2298,7 +2298,9 @@
                 "B3",
                 "B5",
                 "B6",
-                "B15"
+                "B15",
+                "B16",
+                "B17"
               ]
             },
             {
@@ -3314,8 +3316,8 @@
               "short": "finite core",
               "size": "M",
               "size_reason": "Finite syntax with named or de Bruijn variables, types and orders; finite derivations; a translation into QF and soundness at every V.",
-              "status": "not started",
-              "status_note": "Today `QF` binds with Lean functions and `QThm.gen` takes one premise for every variable, so a `QThm` derivation can have infinitely branching nodes (docs/SEMANTICS.md). In the plan as it stood, the core is the source for pm.mm beyond ✱5, the Rocq re-check and incompleteness; the Metamath files on ✱9–✱13·101 are written from the Lean terms, without it (docs/PM_RAMIFIED.md).",
+              "status": "in progress",
+              "status_note": "A finite core for ✱1, ✱10·1, ✱10·11, ✱10·12, ✱12·1 and ✱12·11, its variables being places in a list of types, and the easy direction for it are proved (`QProof`, `QProof.toQThm`, PM/Types/Finite.lean; docs/TYPICAL_AMBIGUITY.md). Left: ✱9's own primitive propositions, comprehension, and signs for what ✱13 and ✱14 define, which this core writes out. Today `QF` binds with Lean functions and `QThm.gen` takes one premise for every variable, so a `QThm` derivation can have infinitely branching nodes (docs/SEMANTICS.md). In the plan as it stood, the core is the source for pm.mm beyond ✱5, the Rocq re-check and incompleteness; the Metamath files on ✱9–✱13·101 are written from the Lean terms, without it (docs/PM_RAMIFIED.md).",
               "hard_deps": [
                 "adq-1"
               ],
