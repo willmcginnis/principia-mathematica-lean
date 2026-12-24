@@ -161,26 +161,26 @@ theorem not_37_441_individuals : notTheorem% q37_441 MatrixIndividuals := lacks%
   (fun V R α => QF.and (QF.and (noCdom R) (allDom R)) (QF.and (QF.and (all1 α) (some1 α)) (QF.and (GivenD V .ind .ind) (hasAll1 V .ind))))
   (and_is (and_is M_noCdom M_dom) (and_is (and_is V1_all V1_some) (and_is (D_true fit) V1_has)))
 /-- ✱37·45 `(y) . E!R‘y . ⊃ : ∃!R‘‘β . ≡ . ∃!β` -/
-theorem not_37_45_contexts : notTheorem% q37_45 MatrixContexts := lacksWithContexts% q37_45 fit [M2, V1]
+theorem not_37_45_either : (notTheorem% q37_45 MatrixIndividuals) ∧ notTheorem% q37_45 MatrixContexts := lacksBoth% q37_45 fit [M2, V1]
   (fun _ R β => QF.and (QF.and (noDom R) (.all fun y => ex fun z => only R y z)) (QF.and (all1 β) (some1 β)))
   (and_is (and_is M_noDom fun y => ex_is _ (fn_M.only fit y)) (and_is V1_all V1_some))
 /-- ✱37·451 `(x) . E!R̆‘x . ⊃ : ∃!R̆‘‘α . ≡ . ∃!α` -/
-theorem not_37_451_contexts : notTheorem% q37_451 MatrixContexts := lacksWithContexts% q37_451 fit [M2', V1]
+theorem not_37_451_either : (notTheorem% q37_451 MatrixIndividuals) ∧ notTheorem% q37_451 MatrixContexts := lacksBoth% q37_451 fit [M2', V1]
   (fun _ R α => QF.and (QF.and (noCdom R) (.all fun x => ex fun z => .all fun y => iff (.app2 R x y) (ident y z))) (QF.and (all1 α) (some1 α)))
   (and_is (and_is M_noCdom fun y => ex_is _ (fn_M.only fit y)) (and_is V1_all V1_some))
 /-- ✱37·6 `E!!R‘‘β . ⊃ . R‘‘β = x̂{(∃y) . y ∈ β . x = R‘y}` -/
-theorem not_37_6_contexts : notTheorem% q37_6 MatrixContexts := lacksWithContexts% q37_6 fit [M2, V1] (fun _ R β => QF.and (noImg R β) (one2 R β)) (and_is M_noImg M_one2)
+theorem not_37_6_either : (notTheorem% q37_6 MatrixIndividuals) ∧ notTheorem% q37_6 MatrixContexts := lacksBoth% q37_6 fit [M2, V1] (fun _ R β => QF.and (noImg R β) (one2 R β)) (and_is M_noImg M_one2)
 /-- ✱37·601 `(x) . E!R‘x . ⊃ . R‘‘V = x̂{(∃y) . x = R‘y}` -/
-theorem not_37_601_contexts : notTheorem% q37_601 MatrixContexts := lacksWithContexts% q37_601 fit [M2]
+theorem not_37_601_either : (notTheorem% q37_601 MatrixIndividuals) ∧ notTheorem% q37_601 MatrixContexts := lacksBoth% q37_601 fit [M2]
   (fun _ R => QF.and (noDom R) (.all fun y => ex fun z => only R y z)) (and_is M_noDom fun y => ex_is _ (fn_M.only fit y))
 /-- ✱37·61 `E!!R‘‘β . ⊃ : R‘‘β ⊂ α . ≡ : y ∈ β . ⊃_y . R‘y ∈ α` -/
-theorem not_37_61_contexts : notTheorem% q37_61 MatrixContexts := lacksWithContexts% q37_61 fit [M2, null fit, V1]
+theorem not_37_61_either : (notTheorem% q37_61 MatrixIndividuals) ∧ notTheorem% q37_61 MatrixContexts := lacksBoth% q37_61 fit [M2, null fit, V1]
   (fun _ R α β => QF.and (QF.and (noImg R β) (one2 R β)) (QF.and (some1 β) (none1 α))) (and_is (and_is M_noImg M_one2) (and_is V1_some O1_none))
 /-- ✱37·63 `E!!R‘‘α . ⊃ : x ∈ R‘‘α . ⊃ₓ . ψx : ≡ : y ∈ α . ⊃_y . ψ(R‘y)` -/
-theorem not_37_63_contexts : notTheorem% q37_63 MatrixContexts := lacksWithContexts% q37_63 fit [M2, V1, null fit]
+theorem not_37_63_either : (notTheorem% q37_63 MatrixIndividuals) ∧ notTheorem% q37_63 MatrixContexts := lacksBoth% q37_63 fit [M2, V1, null fit]
   (fun _ R α ψ => QF.and (QF.and (noImg R α) (one2 R α)) (QF.and (some1 α) (none1 ψ))) (and_is (and_is M_noImg M_one2) (and_is V1_some O1_none))
 /-- ✱37·64 `E!!R‘‘α . ⊃ : (∃y) . y ∈ α . ψ(R‘y) . ≡ . (∃x) . x ∈ R‘‘α . ψx` -/
-theorem not_37_64_contexts : notTheorem% q37_64 MatrixContexts := lacksWithContexts% q37_64 fit [M2, V1, V1]
+theorem not_37_64_either : (notTheorem% q37_64 MatrixIndividuals) ∧ notTheorem% q37_64 MatrixContexts := lacksBoth% q37_64 fit [M2, V1, V1]
   (fun _ R α ψ => QF.and (QF.and (noImg R α) (one2 R α)) (QF.and (some1 α) (all1 ψ))) (and_is (and_is M_noImg M_one2) (and_is V1_some V1_all))
 namespace NoImage
 variable {s : Bool}
@@ -259,7 +259,7 @@ theorem mm : (z : Pt) → holds (ident (V := den s C) (a := .ind) (pt (Pt.a 0)) 
 theorem O_some : holds (m := s) (ex fun x => ex fun y => QF.and (.app1 V1 y) (.app2 O2 x y)) := ex_is (pt (Pt.a 0)) (ex_is (pt Pt.c) (and_is (fun n => n trivial) fun n => n rfl))
 end NoImage
 /-- ✱37·35 `(z) . R‘z = P‘Q‘z . ⊃ . (γ) . R‘‘γ = P‘‘Q‘‘γ` -/
-theorem not_37_35_contexts : notTheorem% q37_35 MatrixContexts := lacksWithContexts% q37_35 fit [O2, M2, M2]
+theorem not_37_35_either : (notTheorem% q37_35 MatrixIndividuals) ∧ notTheorem% q37_35 MatrixContexts := lacksBoth% q37_35 fit [O2, M2, M2]
   (fun V R P Q => QF.and (QF.and (.all fun z => ex fun u => QF.and (only R z u) (ex fun v => QF.and (only2 P Q z v) (ident u v))) (SameMembers V))
     (ex fun γ => QF.and (noImg Q γ) (ex fun x => ex fun y => QF.and (.app1 γ y) (.app2 R x y))))
   (and_is (and_is (fun z => ex_is (pt (Pt.a 0)) (and_is (fn_O.only fit z) (ex_is (pt (m (m z.1))) (and_is (two_at fn_M fn_M z) (mm z.1))))) (same_members_true fit))
@@ -273,47 +273,47 @@ theorem not_inImg2 (P : den s C (Ty.pred2 .ind .ind)) (x : den s C .ind) : holds
   (struct s C).holds_ex.mp ((struct s C).holds_and.mp h).1 fun ⟨φ, h⟩ => M_noImg (ex_is φ ((struct s C).holds_and.mp h).1)
 end NoImage
 /-- ✱37·353 `(z) . R‘S‘z = P‘Q‘z . ⊃ . (γ) . R‘‘S‘‘γ = P‘‘Q‘‘γ` -/
-theorem not_37_353_contexts : notTheorem% q37_353 MatrixContexts := lacksWithContexts% q37_353 fit [O2, O2, M2, M2]
+theorem not_37_353_either : (notTheorem% q37_353 MatrixIndividuals) ∧ notTheorem% q37_353 MatrixContexts := lacksBoth% q37_353 fit [O2, O2, M2, M2]
   (fun V R S P Q => QF.and (.all fun z => ex fun u => QF.and (only2 R S z u) (ex fun v => QF.and (only2 P Q z v) (ident u v)))
     (QF.and (SameMembers V) (ex fun γ => QF.and (ex fun x => inImg2 R S γ x) (.all fun x => .neg (inImg2 P Q γ x)))))
   (and_is (fun z => ex_is (pt (Pt.a 0)) (and_is (two_at fn_O fn_O z) (ex_is (pt (m (m z.1))) (and_is (two_at fn_M fn_M z) (mm z.1))))) (and_is (same_members_true fit)
     (ex_is V1 (and_is (ex_is (pt (Pt.a 0)) (ex_is (pt (Pt.a 0)) (and_is (ex_is A1 (and_is
       (fun x => iff_of Iff.rfl (img_at O2 V1 x) ⟨fun h => ⟨Pt.c, trivial, h⟩, fun ⟨_, _, h⟩ => h⟩) fun n => n rfl)) fun n => n rfl))) (not_inImg2 M2)))))
 /-- ✱37·65 `E!!R‘‘β . α ⊂ R‘‘β . ⊃ . α = R‘‘(R̆‘‘α ∩ β)`: here R has bₙ to aₙ too, which are not in β, and so R̆‘‘α is not given. -/
-theorem not_37_65_contexts : notTheorem% q37_65 MatrixContexts := lacksWithContexts% q37_65 fit [K2, B1, B1]
+theorem not_37_65_either : (notTheorem% q37_65 MatrixIndividuals) ∧ notTheorem% q37_65 MatrixContexts := lacksBoth% q37_65 fit [K2, B1, B1]
   (fun V R α β => QF.and (QF.and (one2 R β)
       (.all fun x => imp (.app1 α x) (ex fun φ : V (Ty.pred1 .ind) => QF.and (.all fun x => iff (.app1 φ x) (ex fun y => QF.and (.app1 β y) (.app2 R x y))) (.app1 φ x))))
     (QF.and (.neg (ex fun φ : V (Ty.pred1 .ind) => .all fun y => iff (.app1 φ y) (ex fun x => QF.and (.app1 α x) (.app2 R x y)))) (some1 α)))
   (and_is (and_is
-    (fun y => (struct true C).holds_imp.mpr fun h => (struct true C).stable _ fun n => h fun h => n (match y, h with
+    (fun y => (struct _ C).holds_imp.mpr fun h => (struct _ C).stable _ fun n => h fun h => n (match y, h with
       | ⟨.b k, _⟩, _ => ex_is (pt (Pt.b k)) fun x => iff_of Iff.rfl (ident_pt fit (one_b k) x) (K_b k x.1)))
-    (fun x => (struct true C).holds_imp.mpr fun h => ex_is B1 (and_is (fun x => iff_of Iff.rfl (img_at K2 B1 x) ⟨fun h => ⟨x.1, h, (match x, h with | ⟨.b _, _⟩, _ => rfl)⟩, fun ⟨y, _, h⟩ =>
+    (fun x => (struct _ C).holds_imp.mpr fun h => ex_is B1 (and_is (fun x => iff_of Iff.rfl (img_at K2 B1 x) ⟨fun h => ⟨x.1, h, (match x, h with | ⟨.b _, _⟩, _ => rfl)⟩, fun ⟨y, _, h⟩ =>
       match x, y, h with | ⟨.b _, _⟩, _, _ => trivial⟩) h)))
     (and_is (no_one fit (χ := fun y => ∃ x, isB x ∧ K x y) (fun y => by refine ex_at (C := C) (P := fun x => isB x ∧ K x y.1) fun _ => ?_; exact and_of Iff.rfl Iff.rfl)
       (not_one (fun n => ⟨.b n, trivial, rfl⟩) fun ⟨x, _, h⟩ => match x, h with | .b _, h => h)) (ex_is (pt (Pt.b 0)) fun n => n trivial)))
 /-- ✱37·66 `E!!R‘‘β . ⊃ : α ⊂ R‘‘β . ≡ . (∃γ) . γ ⊂ β . α = R‘‘γ` -/
-theorem not_37_66_contexts : notTheorem% q37_66 MatrixContexts := lacksWithContexts% q37_66 fit [M2, A1, V1]
+theorem not_37_66_either : (notTheorem% q37_66 MatrixIndividuals) ∧ notTheorem% q37_66 MatrixContexts := lacksBoth% q37_66 fit [M2, A1, V1]
   (fun V R α β => QF.and (QF.and (noImg R β) (one2 R β)) (QF.and (some1 α) (ex fun γ : V (Ty.pred1 .ind) => QF.and (.all fun x => imp (.app1 γ x) (.app1 β x))
     (.all fun x => iff (.app1 α x) (ex fun y => QF.and (.app1 γ y) (.app2 R x y))))))
-  (and_is (and_is M_noImg M_one2) (and_is (ex_is (pt (Pt.a 0)) fun n => n rfl) (ex_is B0 (and_is (fun _ => (struct true C).holds_imp.mpr fun _ n => n trivial)
+  (and_is (and_is M_noImg M_one2) (and_is (ex_is (pt (Pt.a 0)) fun n => n rfl) (ex_is B0 (and_is (fun _ => (struct _ C).holds_imp.mpr fun _ n => n trivial)
     fun x => iff_of Iff.rfl (img_at M2 B0 x) (A1_img x.1)))))
 /-- ✱37·67 `z ∈ γ . ⊃_z . E!R‘S‘z : ⊃ . R‘‘S‘‘γ = x̂{(∃z) . z ∈ γ . x = R‘S‘z}` -/
-theorem not_37_67_contexts : notTheorem% q37_67 MatrixContexts := lacksWithContexts% q37_67 fit [M2, M2, V1]
+theorem not_37_67_either : (notTheorem% q37_67 MatrixIndividuals) ∧ notTheorem% q37_67 MatrixContexts := lacksBoth% q37_67 fit [M2, M2, V1]
   (fun V R S γ => QF.and (QF.and (.all fun z => imp (.app1 γ z) (ex fun u => only2 R S z u)) (noImg S γ)) (QF.and (some1 γ) (SameMembers V)))
-  (and_is (and_is (fun z => (struct true C).holds_imp.mpr fun _ => ex_is _ (two_at fn_M fn_M z)) M_noImg) (and_is V1_some (same_members_true fit)))
+  (and_is (and_is (fun z => (struct _ C).holds_imp.mpr fun _ => ex_is _ (two_at fn_M fn_M z)) M_noImg) (and_is V1_some (same_members_true fit)))
 /-- ✱37·68 `z ∈ γ . ⊃_z . P‘Q‘z = R‘z : ⊃ . P‘‘Q‘‘γ = R‘‘γ` -/
-theorem not_37_68_contexts : notTheorem% q37_68 MatrixContexts := lacksWithContexts% q37_68 fit [M2, M2, O2, V1]
+theorem not_37_68_either : (notTheorem% q37_68 MatrixIndividuals) ∧ notTheorem% q37_68 MatrixContexts := lacksBoth% q37_68 fit [M2, M2, O2, V1]
   (fun V P Q R γ => QF.and (QF.and (.all fun z => imp (.app1 γ z) (ex fun u => QF.and (only2 P Q z u) (ex fun v => QF.and (only R z v) (ident u v)))) (noImg Q γ))
     (QF.and (ex fun x => ex fun y => QF.and (.app1 γ y) (.app2 R x y)) (SameMembers V)))
-  (and_is (and_is (fun z => (struct true C).holds_imp.mpr fun _ => ex_is (pt (m (m z.1))) (and_is (two_at fn_M fn_M z) (ex_is (pt (Pt.a 0)) (and_is (fn_O.only fit z) (mm' z.1))))) M_noImg)
+  (and_is (and_is (fun z => (struct _ C).holds_imp.mpr fun _ => ex_is (pt (m (m z.1))) (and_is (two_at fn_M fn_M z) (ex_is (pt (Pt.a 0)) (and_is (fn_O.only fit z) (mm' z.1))))) M_noImg)
     (and_is O_some (same_members_true fit)))
-where mm' : (z : Pt) → holds (ident (V := den true C) (a := .ind) (pt (m (m z))) (pt (Pt.a 0)))
+where mm' {s : Bool} : (z : Pt) → holds (ident (V := den s C) (a := .ind) (pt (m (m z))) (pt (Pt.a 0)))
   | .a _ => same_pt _
   | .b _ => same_pt _
   | .c => same_pt _
 /-- ✱37·69 `y ∈ β . ⊃_y . R‘y = S‘y : ⊃ . R‘‘β = S‘‘β` -/
-theorem not_37_69_contexts : notTheorem% q37_69 MatrixContexts := lacksWithContexts% q37_69 fit [M2, M2, V1]
+theorem not_37_69_either : (notTheorem% q37_69 MatrixIndividuals) ∧ notTheorem% q37_69 MatrixContexts := lacksBoth% q37_69 fit [M2, M2, V1]
   (fun _ R S β => QF.and (.all fun y => imp (.app1 β y) (ex fun u => QF.and (only R y u) (ex fun v => QF.and (only S y v) (ident u v)))) (noImg R β))
-  (and_is (fun y => (struct true C).holds_imp.mpr fun _ => ex_is _ (and_is (fn_M.only fit y) (ex_is _ (and_is (fn_M.only fit y) (same_pt _))))) M_noImg)
+  (and_is (fun y => (struct _ C).holds_imp.mpr fun _ => ex_is _ (and_is (fn_M.only fit y) (ex_is _ (and_is (fn_M.only fit y) (same_pt _))))) M_noImg)
 end WithoutRed
 end PM

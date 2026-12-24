@@ -549,6 +549,9 @@ elab "lacks% " c:ident fit:term:max "[" vs:term,* "]" e:term:max he:term:max : t
 /-- where predicative functions are matrices, and statements about classes and relations are granted as functions of individuals -/
 elab "lacksWithContexts% " c:ident fit:term:max "[" vs:term,* "]" e:term:max he:term:max : term =>
   failsIn ``true ``MatrixContexts ``Closed.refute_contexts c fit vs.getElems e he
+/-- both -/
+elab "lacksBoth% " c:ident fit:term:max "[" vs:term,* "]" e:term:max he:term:max : term => do
+  mkAppM ``And.intro #[← failsIn ``false ``MatrixIndividuals ``Closed.refute c fit vs.getElems e he, ← failsIn ``true ``MatrixContexts ``Closed.refute_contexts c fit vs.getElems e he]
 /-- where predicative functions of two individuals are matrices, and nothing is asked of other functions -/
 elab "lacksOfPairs% " c:ident fit:term:max "[" vs:term,* "]" e:term:max he:term:max : term =>
   failsIn ``false ``MatrixPairs ``Closed.refute_pairs c fit vs.getElems e he

@@ -177,7 +177,7 @@ end NoProduct
 open NoProduct Closed
 /-! ## Propositions of ✱34 -/
 /-- ✱34·23 `P | (Q ∩ R) ⊂ (P | Q) ∩ (P | R)` -/
-theorem not_34_23_contexts : notTheorem% q34_23 MatrixContexts := lacksWithContexts% q34_23 fit [N2, N2, E2]
+theorem not_34_23_either : (notTheorem% q34_23 MatrixIndividuals) ∧ notTheorem% q34_23 MatrixContexts := lacksBoth% q34_23 fit [N2, N2, E2]
   (fun V P Q R => QF.and (noProd P Q) (QF.and
     (ex fun T : V (Ty.pred2 .ind .ind) => .all fun x => .all fun z => iff (.app2 T x z) (ex fun y => QF.and (.app2 P x y) (QF.and (.app2 Q y z) (.app2 R y z))))
     (ex fun x => ex fun y => ex fun z => QF.and (.app2 P x y) (QF.and (.app2 Q y z) (.app2 R y z)))))
@@ -198,36 +198,36 @@ theorem not_34_361_pairs : notTheorem% q34_361 MatrixPairs := lacksOfPairs% q34_
     (QF.and (QF.and (GivenD V .ind .ind) (GivenConvD V .ind .ind)) (QF.and (some2 R) (hasAll1 V .ind))))
   (and_is (and_is N_noProd (and_is (and_is N_cdom N_dom) (and_is N_dom N_cdom))) (and_is (and_is (D_true fit) (convD_true fit)) (and_is N_some V1_has)))
 /-- ✱34·4 `b = P‘c . c = Q‘z . ⊃ . b = (P | Q)‘z` -/
-theorem not_34_4_contexts : notTheorem% q34_4 MatrixContexts := lacksWithContexts% q34_4 fit [Prev2, Next2, pt (.p 0), pt (.r 0), pt (.p 0)]
+theorem not_34_4_either : (notTheorem% q34_4 MatrixIndividuals) ∧ notTheorem% q34_4 MatrixContexts := lacksBoth% q34_4 fit [Prev2, Next2, pt (.p 0), pt (.r 0), pt (.p 0)]
   (fun _ P Q u w z => QF.and (noProd P Q) (QF.and (only P w u) (only Q z w))) (and_is id_noProd (and_is only_P only_Q))
 /-- ✱34·41 `E!P‘Q‘z . ⊃ . P‘Q‘z = (P | Q)‘z` -/
-theorem not_34_41_contexts : notTheorem% q34_41 MatrixContexts := lacksWithContexts% q34_41 fit [Prev2, Next2, pt (.p 0)]
+theorem not_34_41_either : (notTheorem% q34_41 MatrixIndividuals) ∧ notTheorem% q34_41 MatrixContexts := lacksBoth% q34_41 fit [Prev2, Next2, pt (.p 0)]
   (fun _ P Q z => QF.and (noProd P Q) (ex fun c => .all fun x => iff (ex fun w => QF.and (only Q z w) (.app2 P x w)) (ident x c)))
   (and_is id_noProd (ex_is (pt (.p 0)) fun x => iff_of (two_steps x) (ident_at x _) Iff.rfl))
 /-- ✱34·5 `xR²y . ≡ . (∃z) . xRz . zRy` -/
-theorem not_34_5_contexts : notTheorem% q34_5 MatrixContexts := lacksWithContexts% q34_5 fit [N2, pt (.p 0), pt (.p 0)]
+theorem not_34_5_either : (notTheorem% q34_5 MatrixIndividuals) ∧ notTheorem% q34_5 MatrixContexts := lacksBoth% q34_5 fit [N2, pt (.p 0), pt (.p 0)]
   (fun _ R x y => QF.and (noProd R R) (ex fun z => QF.and (.app2 R x z) (.app2 R z y))) (and_is N_noProd (ex_is (pt (.q 0)) (and_is (fun n => n (.inl rfl)) fun n => n (.inr rfl))))
 /-- ✱34·51 `xR³y . ≡ . (∃z, w) . xRz . zRw . wRy` -/
-theorem not_34_51_contexts : notTheorem% q34_51 MatrixContexts := lacksWithContexts% q34_51 fit [N2, pt (.p 0), pt (.p 0)]
+theorem not_34_51_either : (notTheorem% q34_51 MatrixIndividuals) ∧ notTheorem% q34_51 MatrixContexts := lacksBoth% q34_51 fit [N2, pt (.p 0), pt (.p 0)]
   (fun _ R x y => QF.and (noProd R R) (ex fun z => ex fun w => QF.and (.app2 R x z) (QF.and (.app2 R z w) (.app2 R w y))))
   (and_is N_noProd (ex_is (pt (.q 0)) (ex_is (pt (.r 0)) (and_is (fun n => n (.inl rfl)) (and_is (fun n => n (.inl rfl)) fun n => n (.inl rfl))))))
 /-- ✱34·52 `R³ = R | R²`: here R² is given, and R³ is not. -/
-theorem not_34_52_contexts : notTheorem% q34_52 MatrixContexts := lacksWithContexts% q34_52 fit [Next2]
+theorem not_34_52_either : (notTheorem% q34_52 MatrixIndividuals) ∧ notTheorem% q34_52 MatrixContexts := lacksBoth% q34_52 fit [Next2]
   (fun V R => .neg (ex fun W : V (Ty.pred2 .ind .ind) => .all fun x => .all fun z => iff (.app2 W x z) (ex fun y => QF.and (ex fun U => QF.and (isProd R R U) (.app2 U x y)) (.app2 R y z))))
   (no_two fit (ρ := fun x z => ∃ y, Next y x ∧ Next y z) (fun x z => ex_at (P := fun y => Next y x.1 ∧ Next y z.1) fun y => and_of
-    ⟨fun h c => (struct true C).holds_ex.mp h fun ⟨U, h⟩ => have ⟨h1, h2⟩ := (struct true C).holds_and.mp h
-        (prod_at Next2 Next2 x y).mp (((struct true C).holds_iff.mp (h1 x y)).mp h2) fun h => c ((Next_sq _ _).mp h),
+    ⟨fun h c => (struct _ C).holds_ex.mp h fun ⟨U, h⟩ => have ⟨h1, h2⟩ := (struct _ C).holds_and.mp h
+        (prod_at Next2 Next2 x y).mp (((struct _ C).holds_iff.mp (h1 x y)).mp h2) fun h => c ((Next_sq _ _).mp h),
      fun h => by refine ex_is Prev2 (and_is (fun x z => ?_) h); exact iff_of Iff.rfl (prod_at Next2 Next2 x z) (Next_sq x.1 z.1).symm⟩ Iff.rfl) not_id)
 /-- ✱34·54 `xRx . ⊃ . xR²x` -/
-theorem not_34_54_contexts : notTheorem% q34_54 MatrixContexts := lacksWithContexts% q34_54 fit [L2, pt (.p 0)]
+theorem not_34_54_either : (notTheorem% q34_54 MatrixIndividuals) ∧ notTheorem% q34_54 MatrixContexts := lacksBoth% q34_54 fit [L2, pt (.p 0)]
   (fun _ R x => QF.and (noProd R R) (.app2 R x x)) (and_is (noProd_true fit (not_two (fun m => ⟨.q m, .inl (.inl rfl), .inl (.inr rfl)⟩) fun _ _ ⟨y, h, k⟩ => L_same y h k))
     fun n => n (.inr ⟨rfl, rfl⟩))
 /-- ✱34·55 `R² ⊂ S . ≡ : xRy . yRz . ⊃ₓ,y,z . xSz` -/
-theorem not_34_55_contexts : notTheorem% q34_55 MatrixContexts := lacksWithContexts% q34_55 fit [N2, O2]
+theorem not_34_55_either : (notTheorem% q34_55 MatrixIndividuals) ∧ notTheorem% q34_55 MatrixContexts := lacksBoth% q34_55 fit [N2, O2]
   (fun _ R S => QF.and (noProd R R) (ex fun x => ex fun y => ex fun z => QF.and (.app2 R x y) (QF.and (.app2 R y z) (.neg (.app2 S x z)))))
   (and_is N_noProd (ex_is (pt (.p 0)) (ex_is (pt (.q 0)) (ex_is (pt (.r 0)) (and_is (fun n => n (.inl rfl)) (and_is (fun n => n (.inl rfl)) (O2_none _ _)))))))
 /-- ✱34·6 `(R ∩ S)² ⊂ R² ∩ S²` -/
-theorem not_34_6_contexts : notTheorem% q34_6 MatrixContexts := lacksWithContexts% q34_6 fit [N2, A2]
+theorem not_34_6_either : (notTheorem% q34_6 MatrixIndividuals) ∧ notTheorem% q34_6 MatrixContexts := lacksBoth% q34_6 fit [N2, A2]
   (fun V R S => QF.and (noProd R R) (QF.and (ex fun T : V (Ty.pred2 .ind .ind) => .all fun x => .all fun z =>
       iff (.app2 T x z) (ex fun y => QF.and (QF.and (.app2 R x y) (.app2 S x y)) (QF.and (.app2 R y z) (.app2 S y z))))
     (ex fun x => ex fun y => ex fun z => QF.and (QF.and (.app2 R x y) (.app2 S x y)) (QF.and (.app2 R y z) (.app2 S y z)))))
@@ -237,7 +237,7 @@ theorem not_34_6_contexts : notTheorem% q34_6 MatrixContexts := lacksWithContext
     (ex_is (pt (.p 0)) (ex_is (pt (.q 0)) (ex_is (pt (.p 0)) (and_is (and_is (fun n => n (.inl rfl)) fun n => n ⟨.inl rfl, .inr rfl⟩)
       (and_is (fun n => n (.inr rfl)) fun n => n ⟨.inr rfl, .inl rfl⟩)))))))
 /-- ✱34·62 `(R ∪ S)² = R² ∪ R | S ∪ S | R ∪ S²` -/
-theorem not_34_62_contexts : notTheorem% q34_62 MatrixContexts := lacksWithContexts% q34_62 fit [N2, N2]
+theorem not_34_62_either : (notTheorem% q34_62 MatrixIndividuals) ∧ notTheorem% q34_62 MatrixContexts := lacksBoth% q34_62 fit [N2, N2]
   (fun V R S => .neg (ex fun T : V (Ty.pred2 .ind .ind) => .all fun x => .all fun z =>
     iff (.app2 T x z) (ex fun y => QF.and (.or (.app2 R x y) (.app2 S x y)) (.or (.app2 R y z) (.app2 S y z)))))
   (no_two fit (ρ := fun x z => ∃ y, (N x y ∨ N x y) ∧ (N y z ∨ N y z)) (fun x z => by refine ex_at (C := C) (P := fun y => (N x.1 y ∨ N x.1 y) ∧ (N y z.1 ∨ N y z.1)) fun _ => ?_; exact and_of (or_of Iff.rfl Iff.rfl) (or_of Iff.rfl Iff.rfl))
@@ -251,10 +251,10 @@ theorem not_34_73_pairs : notTheorem% q34_73 MatrixPairs := lacksOfPairs% q34_73
     (not_two (fun m => ⟨.q m, .inl (.inl rfl), .inl (.inr rfl)⟩) fun _ _ ⟨y, h, k⟩ => N_same y (h.elim id False.elim) (k.elim id False.elim)))
     (and_is (and_is (C_true fit) (and_is V1_has no_has)) (and_is N_dom O2_none)))
 /-- ✱34·8 `R = R̆ . R² ⊂ R . ⊃ . R = R² = R | R̆` -/
-theorem not_34_8_contexts : notTheorem% q34_8 MatrixContexts := lacksWithContexts% q34_8 fit [N2]
+theorem not_34_8_either : (notTheorem% q34_8 MatrixIndividuals) ∧ notTheorem% q34_8 MatrixContexts := lacksBoth% q34_8 fit [N2]
   (fun _ R => QF.and (noProd R R) (symm2 R)) (and_is N_noProd (symm2_true N_symm))
 /-- ✱34·81 `R = R̆ . R² ⊂ R . ≡ . R = R̆ . R² = R` -/
-theorem not_34_81_contexts : notTheorem% q34_81 MatrixContexts := lacksWithContexts% q34_81 fit [N2]
+theorem not_34_81_either : (notTheorem% q34_81 MatrixIndividuals) ∧ notTheorem% q34_81 MatrixContexts := lacksBoth% q34_81 fit [N2]
   (fun _ R => QF.and (noProd R R) (symm2 R)) (and_is N_noProd (symm2_true N_symm))
 namespace NoProduct
 variable {m : Bool}
@@ -271,7 +271,7 @@ theorem not_34_841_pairs : notTheorem% q34_841 MatrixPairs := lacksOfPairs% q34_
 
 /-! ## Propositions of ✱35 to ✱37 about products -/
 /-- ✱35·26, whose first equation is `(α ↿ R) | (S ↾ β) = α ↿ (R | S) ↾ β` -/
-theorem not_35_26_contexts : notTheorem% q35_26 MatrixContexts := lacksWithContexts% q35_26 fit [V1, N2, N2, V1]
+theorem not_35_26_either : (notTheorem% q35_26 MatrixIndividuals) ∧ notTheorem% q35_26 MatrixContexts := lacksBoth% q35_26 fit [V1, N2, N2, V1]
   (fun V α R S β => .neg (ex fun T : V (Ty.pred2 .ind .ind) => .all fun x => .all fun z =>
     iff (.app2 T x z) (ex fun y => QF.and (QF.and (.app1 α x) (.app2 R x y)) (QF.and (.app2 S y z) (.app1 β z)))))
   (no_two fit (ρ := fun x z => ∃ y, (True ∧ N x y) ∧ N y z ∧ True) (fun x z => by refine ex_at (C := C) (P := fun y => (True ∧ N x.1 y) ∧ N y z.1 ∧ True) fun _ => ?_; exact and_of (and_of Iff.rfl Iff.rfl) (and_of Iff.rfl Iff.rfl))
@@ -297,9 +297,9 @@ theorem limited_true : holds (m := m) (limited (den m C) N2 N2 A1) := and_is N_n
     (and_is (and_is (fun n => n (.inr rfl)) fun n => n (.inr rfl)) fun n => n (.inl rfl)))))))
 end NoProduct
 /-- ✱36·22 `(P ⥏ α) | (Q ⥏ α) ⊂ (P | Q) ⥏ α` -/
-theorem not_36_22_contexts : notTheorem% q36_22 MatrixContexts := lacksWithContexts% q36_22 fit [N2, N2, A1] limited limited_true
+theorem not_36_22_either : (notTheorem% q36_22 MatrixIndividuals) ∧ notTheorem% q36_22 MatrixContexts := lacksBoth% q36_22 fit [N2, N2, A1] limited limited_true
 /-- ✱36·35 `(P ⥏ α)² ⊂ (P²) ⥏ α` -/
-theorem not_36_35_contexts : notTheorem% q36_35 MatrixContexts := lacksWithContexts% q36_35 fit [N2, A1] (fun V P α => limited V P P α) limited_true
+theorem not_36_35_either : (notTheorem% q36_35 MatrixIndividuals) ∧ notTheorem% q36_35 MatrixContexts := lacksBoth% q36_35 fit [N2, A1] (fun V P α => limited V P P α) limited_true
 /-- ✱37·321 `ᗡ‘P ⊂ D‘Q . ⊃ . D‘(P | Q) = D‘P` -/
 theorem not_37_321_pairs : notTheorem% q37_321 MatrixPairs := lacksOfPairs% q37_321 fitAll [N2, N2]
   (fun V P Q => QF.and (QF.and (noProd P Q) (QF.and (allCdom P) (allDom P))) (QF.and (allDom Q) (QF.and (QF.and (GivenD V .ind .ind) (GivenConvD V .ind .ind)) (hasAll1 V .ind))))
@@ -313,7 +313,7 @@ theorem not_37_323_pairs : notTheorem% q37_323 MatrixPairs := lacksOfPairs% q37_
   (fun V P Q => QF.and (QF.and (noProd P Q) (QF.and (allCdom P) (allDom P))) (QF.and (allDom Q) (QF.and (QF.and (GivenD V .ind .ind) (GivenConvD V .ind .ind)) (hasAll1 V .ind))))
   (and_is (and_is N_noProd (and_is N_cdom N_dom)) (and_is N_dom (and_is (and_is (D_true fit) (convD_true fit)) V1_has)))
 /-- ✱37·39 `R²‘‘α = R‘‘R‘‘α` -/
-theorem not_37_39_contexts : notTheorem% q37_39 MatrixContexts := lacksWithContexts% q37_39 fit [N2, V1]
+theorem not_37_39_either : (notTheorem% q37_39 MatrixIndividuals) ∧ notTheorem% q37_39 MatrixContexts := lacksBoth% q37_39 fit [N2, V1]
   (fun V R α => QF.and (QF.and (noProd R R) (SameMembers V))
     (ex fun x => ex fun y => QF.and (ex fun φ : V (Ty.pred1 .ind) => QF.and (.all fun x => iff (.app1 φ x) (ex fun y => QF.and (.app1 α y) (.app2 R x y))) (.app1 φ y)) (.app2 R x y)))
   (and_is (and_is N_noProd (same_members_true fit)) (ex_is (pt (.p 0)) (ex_is (pt (.q 0)) (and_is (ex_is V1 (and_is

@@ -39,6 +39,8 @@ theorem given_referents (hc : S.compr = true) (R : V (Ty.pred2 .ind .ind)) (F : 
 theorem given_relata (hc : S.compr = true) (R : V (Ty.pred2 .ind .ind)) (F : V (Ty.pred1 (Ty.pred1 .ind))) :
     Rep1 (withContexts S) fun x => cls (fun y => .app2 R x y) fun θ => .app1 F θ :=
   .compr1 (S := withContexts S) hc _ (Or.inr ⟨rfl, .relata R F⟩)
+/-- What is proved in S is proved in the extension. -/
+theorem withContexts_of {p : QF V} (h : QThm S p) : QThm (withContexts S) p := QThm.mono (S := S) (S' := withContexts S) id id (fun _ h => Or.inl h) (fun _ h => h) h
 /-! What is granted at least -/
 theorem Low.withContexts {q : Bool} (h : Low q S) : Low q (withContexts S) := ⟨h.compr, fun ψ k => .inl (h.b1 ψ k), h.b2⟩
 theorem Presupposes.withContexts {w : Apparent} (h : Presupposes w S) : Presupposes w (withContexts S) := ⟨h.compr, fun ψ k => .inl (h.b1 ψ k), h.b2⟩
@@ -115,6 +117,7 @@ structure MatrixPairs (S : Sys V) : Prop where
   two : S.compr = true → ∀ ψ : V .ind → V .ind → QF V, S.style.adm2 0 ψ → Written2 false ψ
 theorem matrixContexts_built : MatrixContexts (sysBuilt (V := V) false) :=
   ⟨matricesOnly_built, fun _ _ h => h.2.written.mc rfl .z, fun _ _ h => h.2.written.mc rfl rfl⟩
+theorem matrixPairs_sysMatrices : MatrixPairs (sysMatrices (V := V)) := ⟨rfl, fun _ _ h => h.2⟩
 theorem matrixPairs_built : MatrixPairs (sysBuilt (V := V) false) := ⟨rfl, fun _ _ h => h.2.written⟩
 theorem Context.mc {ψ : V .ind → QF V} : Context ψ → Mc 1 fun v => ψ v.1
   | .referents R F => .cls (.app1 F) (.app2 R .z (.s .z))
@@ -153,6 +156,7 @@ def withStatements (S : Sys V) : Sys V :=
 theorem Low.withStatements {q : Bool} (h : Low q S) : Low q (withStatements S) := ⟨h.compr, fun ψ k => .inl (h.b1 ψ k), fun ψ k => .inl (h.b2 ψ k)⟩
 theorem Presupposes.withStatements {w : Apparent} (h : Presupposes w S) : Presupposes w (withStatements S) :=
   ⟨h.compr, fun ψ k => .inl (h.b1 ψ k), fun ψ k => .inl (h.b2 ψ k)⟩
+theorem withStatements_of {p : QF V} (h : QThm S p) : QThm (withStatements S) p := QThm.mono (S := S) (S' := withStatements S) id id (fun _ h => Or.inl h) (fun _ h => Or.inl h) h
 /-- The first extension is contained in it. -/
 theorem Context.statement : {a : Ty} → {ψ : V a → QF V} → Context ψ → Statement ψ
   | _, _, .referents R F => .mk (φ := fun v => cls (fun x => .app2 R x v.1) fun θ => .app1 F θ) (.cls F (.app2 R (.pos .z) (.pos (.s .z))))

@@ -173,6 +173,26 @@ theorem contexts_37_711 : isTheorem% q37_711 PresupposesContexts := fun _ _ hS R
 theorem contexts_37_712 : isTheorem% q37_712 PresupposesContexts := fun _ _ hS R β κ _ => given_37_712 hS.third R β κ (hS.contexts.referents R κ)
 /-- ✱37·713, the same for R⃖ -/
 theorem contexts_37_713 : isTheorem% q37_713 PresupposesContexts := fun _ _ hS R β κ _ => given_37_713 hS.third R β κ (hS.contexts.relata R κ)
+/-! ## The systems of the three readings with these statements
+
+  What each grants at least, and within which bounds it is. The map's program (scripts/reducibility_map/Map.lean) has Lean check with these that every label N but
+  those of the propositions above is a label of the two extended systems too. A label S is (`withContexts_of`, `withStatements_of`). -/
+section
+variable {V : Ty → Type}
+theorem forContexts_matrixContexts : ForContexts (withContexts (sysMatrices (V := V))) := forContexts low_matrices
+theorem forContexts_matrixStatements : ForContexts (withStatements (sysMatrices (V := V))) := (forStatements low_matrices).contexts
+theorem forStatements_matrixStatements : ForStatements (withStatements (sysMatrices (V := V))) := forStatements low_matrices
+theorem presupposesContexts_withinContexts : PresupposesContexts (withContexts (sysWithin (V := V) .presupposed)) :=
+  ⟨(presupposes_within _).withContexts, forContexts low_within⟩
+theorem presupposesContexts_withinStatements : PresupposesContexts (withStatements (sysWithin (V := V) .presupposed)) :=
+  ⟨(presupposes_within _).withStatements, (forStatements low_within).contexts⟩
+theorem matricesOnly_matrixContexts : MatricesOnly (withContexts (sysMatrices (V := V))) := matricesOnly_matrices.withContexts
+theorem matricesOnly_matrixStatements : MatricesOnly (withStatements (sysMatrices (V := V))) := matricesOnly_matrices.withStatements
+theorem matricesOnly_onIndividualsContexts : MatricesOnly (withContexts (sysOnIndividuals (V := V))) := matricesOnly_onIndividuals.withContexts
+theorem matricesOnly_onIndividualsStatements : MatricesOnly (withStatements (sysOnIndividuals (V := V))) := matricesOnly_onIndividuals.withStatements
+theorem firstOrderOnly_onIndividualsContexts : FirstOrderOnly .first (withContexts (sysOnIndividuals (V := V))) := individualsOnly_onIndividuals.firstOrder.withContexts
+theorem firstOrderOnly_onIndividualsStatements : FirstOrderOnly .first (withStatements (sysOnIndividuals (V := V))) := individualsOnly_onIndividuals.firstOrder.withStatements
+end
 end
 end WithoutRed
 end PM
