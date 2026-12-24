@@ -127,6 +127,18 @@ where
         self.assertEqual(self.judge(6, [4]), (False, False, True))
         self.assertEqual(self.judge(6, [3]), (False, False, True))
 
+    def test_the_run_keeps_it(self):
+        """`run_hyps` hands the missing verdict on, and `main` fails on it (class Crash)."""
+        h = {"module": "X", "decl": "PM.X.foo.half", "line": 6, "endLine": 7, "binder": "k", "kind": "premise", "type": "P"}
+        for errs, missing in (({4}, True), ({4, 7}, False)):
+            with tempfile.TemporaryDirectory() as d, mock.patch.object(mutate, "ROOT", pathlib.Path(d)), \
+                    mock.patch.object(mutate, "WORK", pathlib.Path(d) / "work"), \
+                    mock.patch.object(mutate, "module_lines", lambda module: self.LOCAL), \
+                    mock.patch.object(mutate, "lean", lambda path, env=None: (1, errs, "x.lean:4:0: error: e")):
+                (r,) = mutate.run_hyps([h], 1)
+            self.assertFalse(r["compiles"])
+            self.assertEqual(r["noVerdict"], "an error only in the proof that calls the helper" if missing else None)
+
     def test_call_on_the_line_above_the_helper(self):
         """`foo := half p p where`, with the helper on the next line."""
         L = ["import X", "theorem foo (p : P) : Q := half p p where", "  half (h k : P) : Q :=", "    bar h"]

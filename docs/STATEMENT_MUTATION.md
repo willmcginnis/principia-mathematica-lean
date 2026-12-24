@@ -531,8 +531,9 @@ no unexpected finding":
 | ✱56 | 47 | 436 | 436 | 0 | 0 |
 
 The first two rows have the counts of release 10.0.0's full run in every category. Part 1 finds none of 7034
-hypotheses unused in 6232 theorems. Of the hypotheses, 972 were replaced by `True` and recompiled (757 in tactic
-proofs, 215 sampled from term proofs), and none of the copies compiles; 185 cannot be edited in the source. Of
+hypotheses unused in 6232 theorems. It compiled 972 copies, each with one hypothesis replaced by `True` or one class
+argument removed (757 in tactic proofs, 215 sampled from term proofs), and none is accepted; 185 hypotheses cannot be
+edited in the source. Of
 the ✱1–✱5 scripts, all 193 controls compile, and none of 1155 tautological mutants and 439 others does. 58 numbered
 theorems with a suffix or in a namespace of their own are not taken. The run took 2609 s with 2 jobs, 950 s of it in the
 meta-program, on a machine doing other work.
@@ -543,7 +544,7 @@ proofs of that map subterms are repeated so often that the quick run took 727 s 
 machine doing other work. The 7519 records of the two runs are the same but for their times.
 
 The run before it, on `b6e1e79`, has the same mutants with the same verdicts. It was made without the classes and the map:
-5554 theorems with 6258 hypotheses, 829 of them replaced by `True`. It took 2312 s with 2 jobs, with a maximum resident set
+5554 theorems with 6258 hypotheses, and 829 such copies. It took 2312 s with 2 jobs, with a maximum resident set
 of 1.2 GiB. The one before that, on `46ccd5b`, was made before the tool pinned which mutants there are and asked for a verdict of each
 recompilation. It has the same mutants, with the same verdicts and tautology results. An earlier run, on the scripts of `9df6aab` and without ✱56, gave the same verdict on each of its 22,479 mutants. It took
 2560 s with 4 jobs, 921 s of it in the meta-program; release 10.0.0's, without ✱55, had taken 5037 s with 8 jobs, 2380 s

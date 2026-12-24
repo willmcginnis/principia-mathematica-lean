@@ -136,8 +136,8 @@ The check makes one change at a time in a statement and asks whether the origina
 
 - **The full run,** on `a6a6271`, reached a verdict on every changed statement ("mutant") of the 1,980 statements that the check
   takes. It rejected all 22,915 of them against the original proof terms. The 21,466 shared with 10.0.0 retained their verdicts.
-- **Hypotheses.** The run finds none of 7,034 hypotheses unused in 6,232 theorems. It replaced 972 of them by `True`, and none of
-  these proofs still compiles. The work on classes and the second map have hypotheses to test, but no statement that is
+- **Hypotheses.** The run finds none of 7,034 hypotheses unused in 6,232 theorems. It compiled 972 copies, each
+  with one hypothesis replaced by `True` or one class argument removed, and none is accepted. The work on classes and the second map have hypotheses to test, but no statement that is
   changed for the mutants.
 - During development the check did not finish on seven statements of ✱55. From ✱38 on it had compared by a method without a
   bound. It now uses the faster method there too, and stops the slower one after a fixed number of steps.
