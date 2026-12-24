@@ -70,7 +70,7 @@ def metatheoryModules : List Name := [`PM.Complete, `PM.Star2, `PM.Systems, `PM.
   `PM.Types.Raise, `PM.Types.Finite, `PM.Types.Examples, `PM.Types.Significance,
   `PM.Types.SignificancePilot, `PM.Types.TypeFinding,
   `PM.Types.TrueByShape, `PM.Types.KindConditions, `PM.Types.Star63To65,
-  `PM.Types.Star63To65Notes, `PM.Types.RangeOfSignificance,
+  `PM.Types.Star63To65Notes, `PM.Types.RangeOfSignificance, `PM.Types.IndexArithmetic,
   `PM.Found9.ToStar10, `PM.Found9.FromStar10, `PM.Found9.Equiv, `PM.Found9.Herbrand,
   `PM.Found9.Expr, `PM.Found9.Completeness, `PM.Found9.RepPrenex, `PM.Found9.RepOneVar,
   `PM.Found9.Orders, `PM.Found9.RepAll, `PM.Found9.NoDummy,
