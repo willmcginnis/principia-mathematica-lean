@@ -164,10 +164,10 @@ CONDITIONS = [
 # lemmas with a hypothesis that no condition covers. Their descriptions were compared with it by a reader
 READ = set("""
     KIs.eq KIs.eqL KIs.eqR KIs.outL KRel.partDown KRel.partJoin KRel.partJoinIn KRel.partNone KRel.partOnly
-    KRel.partSelf Kind.IsKind.descPut Kind.qimpAll Kind.qimpEx qandCongrL qandIffCongr qcomp qcoupleMono qexDivers
-    qiffNeg qimgBeyond qimgNullOff qimpIffCongr qimpIffTrans qimpIffTransL qimpImpTrans qinvUnit qmpIff qmprIff qnegUnder
-    qnullPut qonlyFirst qorIffCongr qparLeft qparRight qprodPutR qput qrlSubsets qsym24_411 qsym24_48 qsym33_18
-    qsymEqSymm qthreeOfFour qunderBoth
+    KRel.partSelf Kind.IsKind.descPut Kind.qimpAll Kind.qimpEx qandCongrL qandIffCongr qcaseIn qcomp qcoupleMono
+    qdisjointOf qexDivers qiffNeg qimgBeyond qimgIn qimgNullOff qimpIffCongr qimpIffTrans qimpIffTransL qimpImpTrans
+    qinterAll qinvUnit qmpIff qmprIff qnegUnder qnullPut qonlyFirst qorIffCongr qparLeft qparRight qprodPutR qput
+    qrlSubsets qsidedJoin qsidedLinks qsym24_411 qsym24_48 qsym33_18 qsymEqSymm qthreeOfFour qunderBoth qunionAll
 """.split())
 
 
