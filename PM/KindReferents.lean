@@ -1,6 +1,7 @@
 import PM.KindParts
 /-!
-  For ✱62: sg for things of any kind, ✱33·21 for classes, and ✱14·131 for descriptions of any kind.
+  For ✱62: sg for things of any kind, ✱33·21 for classes, and ✱14·131, from left to right, for descriptions of any
+  kind.
 
   ✱62·34 is about sg'(P ❘ ∈), and ✱32·03 has sg for relations between terms only (PM/Star32.lean). The Dem. of ✱62·5
   and the last lines of that of ✱62·57 need D'R = ᗡ'R̆ (✱33·21) for ι, a relation of classes to things. ✱62·53 and

@@ -632,8 +632,7 @@ theorem q70_53 [Reducibility S] : QThm S (imp (QF.and
   QThm.mp (qsidedJoin α β (q70_51 α R T) (q70_52 β R T) (qsyl (QL.t3_26 _ _) (QL.t3_26 _ _))
       (qsyl (QL.t3_26 _ _) (QL.t3_27 _ _))
     (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _)) (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _))) (QL.t3_3 _ _ _)
-/-- ✱70·54 `⊢ : ᗡ'R ∩ ᗡ'S = Λ . R, S ∈ α → Cls . ⊃ . R ⊍ S ∈ α → Cls`. PM's Dem. (`qunionAll`). Where S⃗'y = Λ, R⃗'y ∪
-    S⃗'y = R⃗'y is had by ✱24·24, for which PM cites ✱24·36. -/
+/-- ✱70·54 `⊢ : ᗡ'R ∩ ᗡ'S = Λ . R, S ∈ α → Cls . ⊃ . R ⊍ S ∈ α → Cls`. PM's Dem. (`qunionAll`). -/
 theorem q70_54 [Reducibility S] : QThm S (imp
     (QF.and (symDesc (ᗡₖ ʻₖ R) fun γ => symDesc (ᗡₖ ʻₖ T) fun δ => γ ∩ₖ δ =ₖ Λₖ)
       (QF.and (R ∈ₖ α ⟶ₖ 𝐂𝐥𝐬ₖ) (T ∈ₖ α ⟶ₖ 𝐂𝐥𝐬ₖ))) (R ⊍ₖ T ∈ₖ α ⟶ₖ 𝐂𝐥𝐬ₖ)) :=

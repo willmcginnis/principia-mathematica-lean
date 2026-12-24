@@ -4,13 +4,13 @@ import PM.Star62
   own proofs of the two numbers cite them, or the proofs given here use them, and they were proved for terms and
   classes of terms, or not for every kind. No sign of the system, no rule and no primitive is added.
 
-  - classes and relations: ✱22·45·65, ✱24·24·34, ✱51·236 for ι'Λ, ✱35·44·441·442, and `R ∩̇ T ⪽ T`;
+  - classes and relations: ✱22·45·65, ✱24·34·36, ✱51·236 for ι'Λ, ✱35·44·441·442, and `R ∩̇ T ⪽ T`;
   - R⃗, R⃖ and R̆: ✱31·33, ✱32·3·31·32·33, ✱33·2, ✱37·301, and that R̆⃗ is R⃖ and R̆⃖ is R⃗. A description R⃗'y or D'R
     is here the class that it is;
   - ᗡ'R and D'R as descriptions: `y ∈ ᗡ'R` and `x ∈ D'R` with no condition on R (✱33·131·13);
   - R''β as a function of R (✱37·13);
   - a proposition that gives R through its apparent variables (`qgivenAll`);
-  - descriptions: ✱30·32 and ✱30·4 for any kind, and when G(R'y) is extensional in y and in R.
+  - descriptions: ✱30·32, from left to right, and ✱30·4 for any kind, and when G(R'y) is extensional in y and in R.
   R, T, P and Q are any Lean functions of their types, and α, β and γ too, unless the description says that a
   predicative function gives the letter. Names: `qsym32_3` is the analogue of ✱32·3, and so on.
 -/
@@ -62,7 +62,7 @@ theorem qsym32_33 [Reducibility S] (R T : Sym V (.rel k l)) (X : Sym V k) :
   qsymEqI ((qkfunRelata _).1 X) (qgivenUnion _ _) fun _ => qiffTrans (qmemRelata _ X _) (qiffTrans (qsym23_34 R T X _)
     (qiffSymm (qiffTrans (qsym22_34 _ _ _) (QThm.mp (qandI (qmemRelata R X _) (qmemRelata T X _))
         (QL.t4_39 _ _ _ _)))))
-/-- `ŷ(yR̆x) = ŷ(xRy)`: R̆⃗'x and R⃖'x are one class (✱32·24·241). -/
+/-- `ŷ(yR̆x) = ŷ(xRy)`: R̆⃗'x and R⃖'x are one class (✱32·24). -/
 theorem qrefConv [Reducibility S] (R : Sym V (.rel k l)) (X : Sym V k) :
     QThm S (symRefCls R̆ₖ X =ₖ symRelCls R X) :=
   qsymEqI ((qkfunReferents _).1 X) ((qkfunRelata _).1 X) fun _ => qiffTrans (qmemReferents _ _ X)
@@ -90,7 +90,7 @@ end Domains
 /-- ✱31·33: the converse of the converse of R is R, for an R that a predicative function gives. -/
 theorem qconvTwice [Reducibility S] {R : Sym V (.rel k l)} (hR : QThm S (symGiven R)) : QThm S (R̆ₖ̆ₖ =ₖ R) :=
   qsymEqRI (qkfunConv.1 _) hR fun _ _ => qiffTrans (qsym31_11 R̆ₖ _ _) (qsym31_11 R _ _)
-/-- ✱33·2 for the classes that D'R̆ and ᗡ'R are: `D'R̆ = ᗡ'R`, for any R. -/
+/-- ✱33·2, with its members exchanged, for the classes that D'R̆ and ᗡ'R are: `D'R̆ = ᗡ'R`, for any R. -/
 theorem qsym33_2 [Reducibility S] (R : Sym V (.rel k l)) : QThm S (symDomCls R̆ₖ =ₖ symCdomCls R) :=
   qsymEqI (qkfunDom.1 R̆ₖ) (qkfunCdom.1 R) fun φ => qiffTrans (qsym33_13 R̆ₖ (Arg.app l φ))
     (qiffTrans (q10_11_281 fun _ => qsym31_11 R _ (Arg.app l φ)) (qiffSymm (qsym33_131 R (Arg.app l φ))))
@@ -106,12 +106,13 @@ theorem qorIn (p q : QF V) : QThm S (imp q (.or p q)) := qsyl (QL.t2_2 q p) (qif
 theorem qsym24_34 [Reducibility S] (α β : Sym V (.cls k)) : QThm S (imp (α =ₖ Λₖ) (α ∩ₖ β =ₖ Λₖ)) :=
   qmprIff (qput (QThm.mp (qsym24_12 β) (qiffMp (QThm.mp qgivenNull (qsym22_621 β (QL.t2_08 _))))))
     ((qmapInterL β).ext (Kind.ext_eqL (Arg.isKind _) Λₖ) α Λₖ)
-/-- `α = Λ . ⊃ . α ∪ β = β`, for a β that a predicative function gives (✱24·24). -/
+/-- `α = Λ . ⊃ . α ∪ β = β`, for a β that a predicative function gives (✱24·36). -/
 theorem qunionNull [Reducibility S] (α : Sym V (.cls k)) {β : Sym V (.cls k)} (hβ : QThm S (symGiven β)) :
     QThm S (imp (α =ₖ Λₖ) (α ∪ₖ β =ₖ β)) :=
   qmprIff (qput (QThm.mp (qsym24_12 β) (qiffMp (QThm.mp hβ (qsym22_62 Λₖ (QL.t2_08 _))))))
     ((qmapUnionL β).ext (Kind.ext_eqL (Arg.isKind _) β) α Λₖ)
-/-- α ∈ κ ∪ ι'Λ . ≡ : α ∈ κ . ∨ . α = Λ, for the class that ι'Λ is (✱51·236). -/
+/-- α ∈ κ ∪ ι'Λ . ≡ : α ∈ κ . ∨ . α = Λ, for the class that ι'Λ is (✱51·236, which has ι'x ∪ β, with the two in the
+    other order). -/
 theorem qmemUnitNull [Reducibility S] (κ : Sym V (.cls (.cls k))) (α : Sym V (.cls k)) :
     QThm S (iff (α ∈ₖ κ ∪ₖ symUnit Λₖ) (.or (α ∈ₖ κ) (α =ₖ Λₖ))) :=
   qiffTrans (qsym22_34 κ _ α) (QThm.mp (qandI (QL.t4_2 _) (qmemUnit α Λₖ)) (QL.t4_39 _ _ _ _))
@@ -145,7 +146,7 @@ variable (Φ : Sym V k → QF V)
 theorem qdescTake [Reducibility S] (G : Sym V k → QF V) :
     QThm S (imp (symDesc Φ G) (symEx fun X => QF.and (Φ X) (G X))) :=
   qimpOfUnder (Kind.descE _) ((Arg.isKind k).d30_33 G)
-/-- ✱30·32 for any Φ: `E!(ιX)(ΦX) . ⊃ . Φ{(ιX)(ΦX)}` -/
+/-- ✱30·32, from left to right, for any Φ: `E!(ιX)(ΦX) . ⊃ . Φ{(ιX)(ΦX)}` -/
 theorem qsym30_32 [Reducibility S] : QThm S (imp (symE Φ) (symDesc Φ Φ)) :=
   qmprIff (Arg.isKind k).exOf (qimpIffTransR ((Arg.isKind k).d30_33 Φ) (q10_11_281 fun _ => qiffSymm (QL.t4_24 _)))
 /-- ✱30·4 at any X, for an extensional Φ of which ΦX implies that a predicative function gives X: `E!(ιX)(ΦX) . ⊃ : X
@@ -159,10 +160,10 @@ theorem qsym30_4 [Reducibility S] {Φ : Sym V k → QF V} (hΦ : Kind.Ext S (Arg
 theorem qeqDescTake [Reducibility S] {Φ : Sym V k → QF V} (hΦ : Kind.Ext S (Arg.el k) Φ) {X : Sym V k}
     (h : QThm S (imp (Φ X) (symGiven X))) : QThm S (imp (symDesc Φ fun Y => X =ₖ Y) (Φ X)) :=
   qimpOfUnder (Kind.descE _) (qsym30_4 hΦ h)
-/-- G(R'Y) is extensional in Y, if G(Y, X) is so for each value X of the apparent variable, -/
+/-- G(A'Y) is extensional in Y, for any A and G, -/
 theorem qextValue [Reducibility S] (A : Sym V (.rel m l)) (G : Sym V m → QF V) :
     Kind.Ext S (Arg.el l) fun Y => symDesc (A ʻₖ Y) G := qextDescArg A fun _ => Kind.ext_const _
-/-- and in R. -/
+/-- and in A. -/
 theorem qextValueRel [Reducibility S] (Y : Sym V l) (G : Sym V m → QF V) :
     Kind.Ext S (Arg.el (.rel m l)) fun A => symDesc (A ʻₖ Y) G :=
   Kind.ext_ex fun _ => Kind.ext_and (Kind.ext_all fun χ => Kind.ext_iff (qextHoldsAny (Arg.app m χ) Y)

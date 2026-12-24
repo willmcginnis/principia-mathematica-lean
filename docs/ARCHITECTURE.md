@@ -589,7 +589,7 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   - Six of the 28 have a condition that PM does not print, on one letter, and each has a counter-model without it
     ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)).
 - `PM/KindSides.lean`: for ✱70 and ✱71, propositions of ✱22 to ✱37 for things of any kind, such as ✱24·34, ✱32·3 to ✱32·33 and ✱37·301;
-  members of ᗡ'R and of D'R with no condition on R; and ✱30·32 and ✱30·4 for descriptions of any kind.
+  members of ᗡ'R and of D'R with no condition on R; and ✱30·32, from left to right, and ✱30·4 for descriptions of any kind.
 - `PM/Star70.lean`: α → β (✱70·01), a macro `α ⟶ₖ β` for a class α of classes of the referents and a class β of classes of the
   relata, whatever the two kinds are. All 43 numbered propositions are proved.
   - A proposition about both sides is had from one about a relation A that belongs to a function F whose values are classes, and the
