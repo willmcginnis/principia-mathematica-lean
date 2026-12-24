@@ -17,10 +17,11 @@ in when it is significant.
    relation, class of classes and so on. The formula can then be read, or it cannot (`Compat`). For ✱63·5, ✱63·16,
    ✱64·231, ✱65·2 and ✱65·13 with 1 the exact condition is proved, and that the proposition is a theorem wherever it can
    be read ([table](#the-propositions-of-the-pilot)).
-2. *That the signs are read rightly.* Any reading of the operations for which PM's own propositions about them hold
-   gives the same classes and relations, and equivalent propositions (`Meaning.unique`, `Meaning.form`).
-3. *What one determination does, and two.* V ∈ V can be read if the second V is one kind up, and with one determination
-   for both it cannot be read at all.
+2. *That the signs for classes and relations are read rightly.* Any reading of V, Λ, 1, 2 and the operations for which
+   PM's own propositions about them hold gives the same classes and relations, and equivalent propositions
+   (`Meaning.unique`, `Meaning.form`). The readings of ∈, =, ⊂, ∃!, xRy and the logical signs are kept fixed in this.
+3. *What one determination does, and two.* V ∈ V, an example that we have not found in PM, can be read if the second V
+   is one kind up. With one determination for both it cannot be read at all.
 4. *Where inference goes wrong.* Two propositions p and p ⊃ q that are true whenever they are significant, and q that is
    not (`fallacy`), as in PM's warning in Vol. II, p. 35.
 5. *That the conditions can be computed.* A function finds the kinds at which a formula can be read, or finds that there
@@ -32,12 +33,13 @@ in when it is significant.
   (p. 43). What is defined here is **kind compatibility under a fixed assignment**: with the kinds given to the letters
   and the ambiguous signs, the kinds of the parts fit. It says nothing more.
 - *It is about few signs*: those in [this table](#what-each-sign-asks-of-its-parts). General function letters φx,
-  classes ẑ(φz), descriptions and cardinals are not among them. So ✱63·13 and ✱63·108, which have a general φ or f, are
-  not propositions of the pilot; the use that PM makes of ✱63·108 is.
+  classes ẑ(φz), descriptions and Nc, the sign for the cardinal number of a class, are not among them. So ✱63·13 and
+  ✱63·108, which have a general φ or f, are not propositions of the pilot; the use that PM makes of ✱63·108 is.
 - *It says nothing about orders.* The classes and relations are those that predicative functions give, as in the rest of
   the library.
-- *"Theorem" keeps its premisses.* It means: in every system with ✱12·1 and ✱12·11, for all values of the letters that
-  predicative functions give.
+- *"Theorem" keeps its premisses.* It means: in every system with ✱12·1 and ✱12·11 ([its primitive
+  propositions](TYPICAL_AMBIGUITY.md#which-primitive-propositions)), for all values of the letters that predicative
+  functions give.
 - *It is not ✱63 to ✱65.* These chapters are not formalized yet ([PROGRESS.md](PROGRESS.md)), and nothing here is
   counted for them.
 
@@ -49,42 +51,53 @@ of [PM_CLAIMS.md](PM_CLAIMS.md).
 
 A *kind* is a type of terms, or the classes of things of a kind, or the relations of things of one kind to things of
 another. An *assignment* gives a kind to each letter, and one to each number that an occurrence of V, Λ, 1 or 2 carries.
-Occurrences with the same number get the same kind, those with different numbers may get different ones. So what PM
-prints as V ∈ V is one of two formulas here, V₀ ∈ V₀ or V₀ ∈ V₁. A letter has one kind throughout a formula, also when
-it is apparent. Where PM prints one apparent letter in two scopes, as in (x) . φx : (x) . ψx, two letters are written
-here, unless they are to be of one kind.
+Occurrences with the same number get the same kind, those with different numbers may get different ones. So V ∈ V,
+printed without types, is one of two formulas here, V₀ ∈ V₀ or V₀ ∈ V₁. The example is Feferman's
+([below](#earlier-work)); we found no V ∈ V in Volume I. What PM does print is κ = Λ . ⊃ . s'κ = Λ (✱40·21), where "the
+two Λ's are of different types" (p. 323), and next to it ✱40·22, Λ ∈ κ . ⊃ . p'κ = Λ, where they "are of the same type".
+A letter has one kind throughout a formula, also when it is apparent. Where PM prints one apparent letter in two scopes,
+as in (x) . φx : (x) . ψx, two letters are written here, unless they are to be of one kind.
 
-| Sign | What it asks | What it then is |
-|---|---|---|
-| x ∈ α | α is a class of things of the kind of x | a proposition |
-| x = y | x and y are of one kind | a proposition |
-| α ⊂ β | α and β are classes of things of one kind | a proposition |
-| ∃!α | α is a class | a proposition |
-| xRy | R is a relation of things of the kind of x to things of the kind of y | a proposition |
-| ∼p, p ∨ q, (x) . p | that p, and q, can be read | a proposition |
-| V, Λ | nothing | a class of things of the kind assigned |
-| 1, 2 | nothing | a class of classes of things of the kind assigned |
-| −α, α ∪ β, α ∩ β | classes of things of one kind | a class of things of that kind |
-| ι'x | nothing | a class of things of the kind of x |
-| s'κ | κ is a class of classes of things of some kind | a class of things of that kind |
-| D'R, ᗡ'R | R is a relation | a class of things of the kind of its referents, of its relata |
-| C'R | R is a relation of things of one kind to things of the same kind | a class of things of that kind |
-| R⃗ | R is a relation | a relation of classes of things of the kind of its referents to things of the kind of its relata |
-| α ↿ R, R ↾ β, α ↿ R ↾ β | R is a relation; α is a class of things of the kind of its referents, β one of the kind of its relata | a relation of the kind of R |
+| Sign | What it asks | What it then is | In PM |
+|---|---|---|---|
+| x ∈ α | α is a class of things of the kind of x | a proposition | where α is null, the type of its members is read as "the type to which x belongs when 'x ∈ α' is significant" (p. 419) |
+| x = y | x and y are of one kind | a proposition | t'x, the type of x, consists of "every y for which there is such a proposition, whether true or false, as 'y = x'" (p. 419) |
+| α ⊂ β | α and β are classes of things of one kind | a proposition | from its definition, x ∈ α . ⊃ₓ . x ∈ β (✱22·01), with one x |
+| ∃!α | α is a class | a proposition | from its definition, (∃x) . x ∈ α (✱24·03) |
+| xRy | R is a relation of things of the kind of x to things of the kind of y | a proposition | the type of the null relation is "fixed by the types of the terms concerning which the denial that it holds is significant" (p. 241); for other relations ours |
+| ∼p, p ∨ q | that p, and q, can be read | a proposition | "'p ∨ q' and '∼p' are only significant when p and q are propositions" (pp. 147 and 148) |
+| (x) . p | that p can be read | a proposition | ours |
+| V, Λ | nothing | a class of things of the kind assigned | both are "ambiguous as to type"; Λ is "of the type next above that of an x concerning which 'x ∈ Λ' is significant and false" (p. 229) |
+| 1 | nothing | a class of classes of things of the kind assigned | "ambiguous as to type: it means 'all unit classes of the type in question'" (p. 363); "1 is a class of classes" (p. 434) |
+| 2 | nothing | a class of classes of things of the kind assigned | from its definition (✱54·02) |
+| −α | α is a class of things of some kind | a class of things of that kind | it "consists of all objects, of the type next below α, which are not members of α" (p. 217) |
+| α ∪ β, α ∩ β | α and β are classes of things of one kind | a class of things of that kind | from their definitions (✱22·02·03), with one x |
+| ι'x | nothing | a class of things of the kind of x | "always of the next type above that of x" (p. 420) |
+| s'κ | κ is a class of classes of things of some kind | a class of things of that kind | "It is required for the significance of p'κ and s'κ that κ should be a class of classes" (p. 319); s'κ is "of the next type below that of κ" (p. 420) |
+| D'R, ᗡ'R | R is a relation | a class of things of the kind of its referents, of its relata | R "is of the same type as t₀'D'R ↑ t₀'ᗡ'R" (p. 429) |
+| C'R | R is a relation of things of one kind to things of the same kind | a class of things of that kind | "the field is only significant when R is a homogeneous relation" (p. 260) |
+| R⃗ | R is a relation | a relation of classes of things of the kind of its referents to things of the kind of its relata | if R goes "from objects of type x to objects of type y, then R⃗ must go from objects of type t'x to objects of type y" (p. 435) |
+| α ↿ R, R ↾ β, α ↿ R ↾ β | R is a relation; α is a class of things of the kind of its referents, β one of the kind of its relata | a relation of the kind of R | from their definitions (✱35·01·02·03) |
 
-The rows are those of the library, where the operations have been given these types from the start. The one for C'R is
-printed: "the field is only significant when R is a homogeneous relation" (p. 260). The other signs of the pilot are
-written out by PM's definitions: t'x is ι'x ∪ −ι'x (✱63·01), t₀'α is α ∪ −α (✱63·02), t²'x is t't'x (✱63·04), and ⊃, .
-and ≡ are made of ∼ and ∨. A formula can be read in one way at most under an assignment (`PReads.eq_of`), so what it
-says there is settled.
+The first three columns say what the library does, where these signs have had these types from the start. Much on this
+page rests on them, so the last column says what we found for each in PM. "From its definition" means that we found no
+remark on its types, and that the row follows from PM's definition of the sign and the rows for ∈, = and xRy. "Ours"
+means that we found nothing. The other signs of the pilot are written out by PM's definitions: t'x is ι'x ∪ −ι'x
+(✱63·01), t₀'α is α ∪ −α (✱63·02), t²'x is t't'x (✱63·04), and ⊃, . and ≡ are made of ∼ and ∨. A formula can be read in
+one way at most under an assignment (`PReads.eq_of`), so what it says there is settled.
 
 What a sign stands for is given by the library's own definitions (`Reads.den`). One can doubt that the link is right,
 since a wrong link would also give some proposition for every formula. `Meaning.unique` answers this. PM has a
 proposition for each operation that says what its members are, or what it relates to what: for ∩, ∪ and − ✱22·33·34·35,
 for V and Λ ✱24·104·105, for D, ᗡ and C ✱33·13·131·132, for ↿ and ↾ ✱35·1·101·102, for s ✱40·11, for ι ✱51·15, for 1
-✱52·11, for 2 ✱54·101, and for R⃗ its definition ✱32·01 said of members. Suppose the signs are read in any way for which
-these are theorems, and which gives each sign something that a predicative function gives. Then each sign stands for
-something identical with what it stands for here.
+✱52·11, for 2 ✱54·101, and for R⃗ ✱32·1, whose α = x̂(xRy) is said here of the members of α, as ✱20·33 allows. Suppose
+the signs are read in any way for which these are theorems, and which gives each sign something that a predicative
+function gives. Then each sign stands for something identical with what it stands for here, and each formula says
+something equivalent (`Meaning.form`).
+
+That is about what a sign stands for, and it leaves two things untested. The readings of ∈, =, ⊂, ∃!, xRy, ∼, ∨ and (x)
+are the library's throughout. And the table above is taken for granted: another table would need another definition of
+`Compat`, and `Meaning` does not say which is right.
 
 ## The propositions of the pilot
 
@@ -116,10 +129,11 @@ Three remarks by PM are in the table.
   II, p. 35).
 
 **✱63·108** is f(y ∈ t'x) . ⊃ . y ∈ t'x: from any proposition in which "y ∈ t'x" occurs, true or not, y ∈ t'x follows.
-Its proof is by ✱63·102, that everything of the type in question is in t'x. As we read it, what f(y ∈ t'x) adds is that
-y is of that type, because otherwise it would not be significant. For the pilot's formulas this can be said and proved:
-if "y ∈ t'x" occurs in p, and p can be read, then "y ∈ t'x" can be read and is a theorem (`use63_108`). PM's use of it
-in the proof of ✱65·2 is `step65_2`.
+PM proves it from ✱63·102, that everything of the type in question is in t'x, and ✱63·107, (x) . φx : f(φy) : ⊃ . φy.
+The step from the type to the truth is in ✱63·107, whose proof uses ✱10·13 and ✱10·221. As we read it, what f(y ∈ t'x)
+adds is that y is of that type, because otherwise it would not be significant. For the pilot's formulas this can be said
+and proved: if "y ∈ t'x" occurs in p, and p can be read, then "y ∈ t'x" can be read and is a theorem (`use63_108`). PM's
+use of it in the proof of ✱65·2 is `step65_2`.
 
 ## One determination or two
 
@@ -142,12 +156,13 @@ in two ways, and PM warns of both.
   arguments of the same type, while the hypothesis does not demand this" (p. 146). With x ∈ α for φx and x ∈ β for ψx
   this is `everywhere10_14`.
 - *q can be read where p cannot.* PM's example is: "it is a fallacy to infer '⊢ . ∃!Nc'α' from the (true) propositions
-  '⊢ : α ∈ Nc'α . ⊃ . ∃!Nc'α' and '⊢ . α ∈ Nc'α'" (Vol. II, p. 35). The pilot has no cardinals, and 2 takes the place of
+  '⊢ : α ∈ Nc'α . ⊃ . ∃!Nc'α' and '⊢ . α ∈ Nc'α'" (Vol. II, p. 35). The pilot has no sign Nc, and 2 takes the place of
   Nc'α. The class ι'ι'x ∪ ι'Λ, whose members are ι'x and Λ, is a couple; if it is, there are couples; both are true
   whenever they are significant; and ∃!2 is not (`fallacy`). The first can be read only where 2 is a class of couples of
-  classes, and ∃!2 fails where 2 is a class of couples of individuals and there is only one individual. PM adds that the
-  implication itself "requires that" the ambiguous sign "should receive the same typical determination in both its
-  occurrences". With two determinations for 2 it is not true whenever it is significant (`two_determinations`).
+  classes, and ∃!2 fails where 2 is a class of couples of individuals and there is only one individual. PM says so
+  itself: ∃!2 can be proved "for any type except that of individuals" (Vol. II, p. xii). PM adds that the implication
+  itself "requires that" the ambiguous sign "should receive the same typical determination in both its occurrences".
+  With two determinations for 2 it is not true whenever it is significant (`two_determinations`).
 
 ## Finding the kinds
 
@@ -169,13 +184,18 @@ after it). What the function does not find is whether the formula is true.
 *Is this not what a type checker does?* What `find` does is. The difference is where it is done. Lean's own type checker
 decides whether a formula with types is well formed. That is a judgement about a term of Lean, not a proposition that
 can be proved in Lean. Here the formulas, the readings and the function are data in Lean. So it can be proved that the
-condition is this and no other, that the readings are PM's operations, and that a proposition is true wherever it can be
-read.
+condition is this and no other, that each operation is read as PM's propositions about it say, and that a proposition is
+true wherever it can be read.
 
 *What would it take for general functions?* A letter φ in φx has an order besides the type of its argument, and an order
 is found from others by taking a maximum and adding. The equations are then no longer between patterns alone. Holmes
 ([below](#earlier-work)) treats this case for PM's propositional functions: a complete method "will require reasoning
 about numerical inequalities" (p. 21). It is not done here.
+
+*If the types were written, would these questions not vanish?* So G. Landini argues of PM's own principles about
+sameness of type ([below](#earlier-work)), and in the rest of the library they have vanished: the types are written, and
+a formula that is not significant cannot be written. But ✱63 to ✱65, and the remark in Volume II, p. 35, are about
+formulas as PM prints them, without types. For these the question remains, and it is one about signs.
 
 *Does it depend on what exists?* Whether a formula can be read does not. Whether it is then true may: ∃!2 is the
 example.
@@ -184,10 +204,19 @@ example.
 
 Nothing on this page is claimed as new in method. We have read the following, as far as the pages given.
 
+On PM itself:
+
+- G. Landini, *Russell's Hidden Substitutional Theory* (Oxford University Press, 1998), pp. 258–263. "Is same type as"
+  is for him "meta-linguistic" (p. 259), and PM's principles about it are statements about which formulas are well
+  formed. They "are entirely avoided if the formal grammar is set out" with indices for the types (p. 260). In these
+  pages he treats ✱9·131, ✱10·121 and ✱10·122. We have not found ✱63 to ✱65 there.
+
+On finding types:
+
 - R. Hindley, "The principal type-scheme of an object in combinatory logic", *Transactions of the American Mathematical
   Society* 146 (1969), pp. 29–60: a pattern of types from which "all the types of X (and no extra types) can be obtained
-  by substituting types for variables" (p. 30, Definition 7, Theorem 1), found by Robinson's unification. `find_some` is
-  a statement of this form.
+  by substituting types for variables" (p. 30; Definition 7 and Theorem 1), found by Robinson's unification. `find_some`
+  is a statement of this form.
 - L. Damas and R. Milner, "Principal type-schemes for functional programs", POPL 1982, pp. 207–212: the same question
   for a programming language, and that it is decidable whether a program has a type (p. 207).
 - T. Laan, [*A formalization of the ramified type theory*](https://pure.tue.nl/ws/files/2431002/9413630.pdf) (Eindhoven,
@@ -197,6 +226,9 @@ Nothing on this page is claimed as new in method. We have read the following, as
   propositional functions, simple (pp. 12–14) and ramified (pp. 21–22), with a program. On p. 37 he describes, for a
   proof checker, the difficulty with inference that [Inference](#inference) is about: from P and P → Q one may only
   infer Q under the assignments of types that P → Q allows.
+
+On ambiguous signs in one formula:
+
 - S. Feferman, ["Typical ambiguity: trying to have your cake and eat it
   too"](https://math.stanford.edu/~feferman/papers/Ambiguity.pdf), sections 2 and 3: V ∈ V read with the second V one
   type higher, and rules for reading A ∈ B when A is of the type of B or of the next.
