@@ -764,8 +764,8 @@ with 1, or 1 and Cls, for α and β. Larger departures:
 Sixty-nine propositions of ✱70 and ✱71 have a condition that PM does not print ([below](#conditions-that-pm-does-not-print)). No proof
 takes a variable that the formula does not show.
 
-**✱72 and ✱73** (114 and 74 propositions; `star72_ledger.json`, `star73_ledger.json`), as recorded: ✱72 0 / 114 of 114, ✱73 3 / 71
-of 74. In ✱72 PM gives 43 a Dem., 36 a hint and four "Proof as in" an earlier number (`analogue`). The other 31 are `none`: PM
+**✱72 and ✱73** (114 and 74 propositions; `star72_ledger.json`, `star73_ledger.json`), as recorded: ✱72 0 / 114 of 114,
+✱73 3 / 71 of 74. In ✱72 PM gives 43 a Dem., 36 a hint and four "Proof as in" an earlier number (`analogue`). The other 31 are `none`: PM
 prints nothing. But for ✱72·72, which is ✱72·71 and ✱72·7 together, each is the like of a proposition before it, with R̆ for R, or
 with Cls → 1 or 1 → 1 for 1 → Cls, or both, and the row names that one. In ✱73 PM gives 42 a Dem., 28 a hint and four a reference
 (`analogue`).
