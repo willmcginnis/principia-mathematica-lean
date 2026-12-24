@@ -262,15 +262,25 @@ def full (F : Out) (a : Ty) : den F (Ty.pred1 a) := ⟨fun _ => True, fun _ => .
 def empty (F : Out) (a : Ty) : den F (Ty.pred1 a) := ⟨fun _ => False, fun _ => .const False⟩
 theorem full_all (a : Ty) : holds (all1 (full F a)) := fun _ n => n trivial
 theorem empty_none (a : Ty) : holds (none1 (empty F a)) := fun _ n => n id
-open Lean Meta Elab Term in
+end Far
+end WithoutRed
+end PM
+namespace SpareRed
+open Lean Meta Elab Term PM PM.WithoutRed
 /-- the proof that a proposition fails where predicative functions of functions are matrices: the structure, the values of the letters, the facts, and
     that they are true -/
 elab "fails% " c:ident fit:term:max "[" vs:term,* "]" e:term:max he:term:max : term => do
   let fit ← elabTerm fit none
   let ty ← whnfR (← inferType fit)
-  unless ty.isAppOf ``Fit do throwError "not a proof of Fit"
-  SpareRed.failsFrom (← realizeGlobalConstNoOverloadWithInfo c) ``MatricesOnly ``PM.WithoutRed.Far.refute (mkApp (mkConst ``PM.WithoutRed.Far.den) ty.appArg!) fit
-    vs.getElems e he
+  unless ty.isAppOf ``Far.Fit do throwError "not a proof of Fit"
+  failsFrom (← realizeGlobalConstNoOverloadWithInfo c) ``MatricesOnly ``Far.refute (mkApp (Lean.mkConst ``Far.den) ty.appArg!) fit vs.getElems e he
+end SpareRed
+namespace PM
+namespace WithoutRed
+open QF Far PStruct
+open Arg (Sym)
+namespace Far
+variable {F : Out}
 
 /-! ## A. Relations that go far out: D, ᗡ, C, sg and gs are not given, and F is -/
 abbrev nil {T : Type} : Nat → T → Prop := fun _ _ => False

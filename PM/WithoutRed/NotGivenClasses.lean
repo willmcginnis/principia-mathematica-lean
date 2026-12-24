@@ -237,5 +237,29 @@ theorem not_37_355_functions : notTheorem% q37_355 MatricesOnly := fun _ hS h =>
     have l := (e' (cl fitB no1)).mpr ((e (cl fitB no1)).mp (hex (num 0) (hand ((mem_of_given (k := I) (cl_gives fitB (holds_im (re fitB rId) W1)) rfl).mpr
       ((holds_im (re fitB rId) W1 (num 0)).mpr fun c => c ⟨0, trivial, rfl⟩)) ((at_ (cl fitB no1) (num 0)).mpr fun _ => Eqv.refl _))))
     (struct B).holds_ex.mp l fun ⟨_, l⟩ => no_holds rId_eps ((struct B).holds_and.mp l).2
+namespace Far
+/-- the class of R⃗‘0 alone, for this R, and that of R⃖‘0 for its converse -/
+def at0 : den B (Ty.pred1 (Ty.pred1 .ind)) := ⟨fun α => Is (col r1 0) α, fun _ => ⟨fun k => Eqv.of (Is.congr (fun _ => Eqv.refl _) (Is.of_same k)), B_end (r1_not 0)⟩⟩
+abbrev only0 : den B (Ty.pred1 .ind) := cl fitB (one 0)
+abbrev col0 : den B (Ty.pred1 .ind) := cl fitB (col r1 0)
+theorem at0_mem : holds (clsEx fun α => α ∈ clsApp at0) := hex col0 ((mem1 (k := K) at0 col0).mpr fun n => n fun _ => Eqv.refl _)
+/-- `(∃γ) . γ ⊂ β . κ = α̂{(∃z) . z ∈ γ . α = R⃗‘z}`, with what makes R⃗‘z a class -/
+abbrev someImg {V : Ty → Type} (G : QF V) (N : V .ind → V .ind → QF V) (β : V (Ty.pred1 .ind)) (κ : V (Ty.pred1 (Ty.pred1 .ind))) : QF V :=
+  ex fun γ : V (Ty.pred1 .ind) => QF.and (.all fun x => imp (.app1 γ x) (.app1 β x)) (.all fun φ => iff (cls (pf φ) fun χ => .app1 κ χ)
+    (ex fun z => QF.and (.app1 γ z) (QF.and G (.all fun x => iff (.app1 φ x) (N x z)))))
+theorem at0_img {G : QF (den B)} (hG : holds G) {N : den B .ind → den B .ind → QF (den B)} (h : ∀ x z, holds (N x z) ↔ ¬¬ r1 x.1 z.1) :
+    holds (someImg G N W1 at0) := hex only0 (hand (fun _ => (struct B).holds_imp.mpr fun _ n => n trivial) fun φ => (struct B).holds_iff.mpr
+  ((val1 (k := K) at0 φ).trans ((holds_ex' (P := fun z : den B .ind => one 0 z.1 ∧ Is (col r1 z.1) φ.1) fun z =>
+    holds_and' Iff.rfl (((struct B).holds_and.trans ⟨fun k => k.2, fun k => ⟨hG, k⟩⟩).trans (all_is φ fun x => h x z))).trans
+      ((ex_num (P := fun z => one 0 z ∧ Is (col r1 z) φ.1)).trans (not_congr (not_congr ⟨fun ⟨z, e, k⟩ => (show z = 0 from e) ▸ k, fun k => ⟨0, rfl, k⟩⟩)))).symm))
+end Far
+/-- ✱37·712 `κ ⊂ R⃗‘‘β . ≡ . (∃γ) . γ ⊂ β . κ = R⃗‘‘γ` -/
+theorem not_37_712_functions : notTheorem% q37_712 MatricesOnly := fails% q37_712 fitB [re fitB r1, W1, at0]
+  (fun _ R β κ => QF.and (QF.and (.neg (clsEx fun α => α ∈ (pf2 R)⃗ ʻʻ pf β)) (clsEx fun α => α ∈ clsApp κ)) (someImg (GivenTo (pf2 R)) (fun x z => .app2 R x z) β κ))
+  (hand (hand (fact (no_imgTo (low_built _) _ W1) (hand r1_to r1_img)) at0_mem) (at0_img r1_to fun _ _ => Iff.rfl))
+/-- ✱37·713 `κ ⊂ R⃖‘‘β . ≡ . (∃γ) . γ ⊂ β . κ = R⃖‘‘γ` -/
+theorem not_37_713_functions : notTheorem% q37_713 MatricesOnly := fails% q37_713 fitB [re fitB r1', W1, at0]
+  (fun _ R β κ => QF.and (QF.and (.neg (clsEx fun α => α ∈ (pf2 R)⃖ ʻʻ pf β)) (clsEx fun α => α ∈ clsApp κ)) (someImg (GivenFrom (pf2 R)) (fun x z => .app2 R z x) β κ))
+  (hand (hand (fact (no_imgFrom (low_built _) _ W1) (hand r1_from r1_img')) at0_mem) (at0_img r1_from fun _ _ => Iff.rfl))
 end WithoutRed
 end PM
