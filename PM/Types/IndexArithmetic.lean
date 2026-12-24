@@ -28,8 +28,9 @@ import PM.Types.RangeOfSignificance
     index over a suffix the shorter side can be read where the longer cannot.
   - `Atom.chain`: chains of equivalences between such comparisons of two things, at any indices: when they can be read,
     and that they are then true. `chains63_next`: in PM's chains, from ✱63·21 to ✱63·57, when one member can be read
-    where another can. `products63_next`: the same for the seven propositions with products, or about three things.
-    `check_rest63`: the propositions of ✱63 in the table that are not treated here.
+    where another can. `products63_next`: for the seven implications with products, or about three things, when each conclusion can be read
+    where all the things supposed can. `check_rest63`: the propositions of ✱63 in the table that are not treated
+    here.
   - `double_add`: PM's law for the double indices of ✱64. `check_dems64`: the steps that PM takes by ✱63·41·39 and by
     ✱63·383·41·55 in the Dem.s of ✱64·32 and ✱64·33.
 

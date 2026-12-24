@@ -15,8 +15,9 @@ them" (p. 426).
 
 **The law is right, for all indices and suffixes.** A formula *can be read* if the types of its parts fit together.
 Wherever the identity can be read, it is a theorem in every system of this library with ✱12·1 and ✱12·11, for all
-[admissible](SIGNIFICANCE_63_65.md) values of the letters. Admissible values give every letter a value, even one that is
-not in the formula. Where there are none, nothing is said.
+[admissible](SIGNIFICANCE_63_65.md) values of the letters. That is, every letter has a value, even one that is not in
+the formula, and for each class or relation the system proves that its value is identical with one given by a
+predicative function. Where there are no such values, nothing is said.
 
 **That it is true is the easy half.** t'x, t₀'α, t₁'κ and the rest each stand for the class of everything of some one
 type. So two of them of the same type are identical at once. What had to be worked out is at which types each side can
@@ -34,10 +35,10 @@ for the case that "κ is a class of classes" (p. 420).
   too, if it can be read at these types.
 - *From a theorem to a theorem.* PM leaves types open, but does not speak of all types at once: "other types cannot be
   included under one assertion-sign, because no variable can travel beyond its type" (Vol. II, p. x). Formulae with open
-  types "must not be admitted unless every significant interpretation is true" (Vol. II, p. 12). So such a formula
-  stands for one theorem at each choice of types at which it can be read. If we have all of these with the shorter side,
-  we have them all with the longer. From the longer to the shorter we get a proof only at the types at which the longer
-  side can be read. The other cases need a further argument, and there the formula may fail.
+  types "must not be admitted unless every significant interpretation is true" (Vol. II, p. 12). In this library we ask
+  for a separate theorem at every choice of types at which the formula can be read. If we have all of these with the
+  shorter side, we have them all with the longer. From the longer to the shorter we get a proof only at the types at
+  which the longer side can be read. The other cases need a further argument, and there the formula may fail.
 
 For example, t't₁'κ ∼∈ 1, "the type of t₁'κ has not just one member", is a theorem wherever it can be read, if we grant
 with PM that there is something of every type. t₀'κ ∼∈ 1 is not. Of a class κ of individuals it says that there is not
@@ -117,9 +118,9 @@ each other in every formula, although t't₁ asks for more than t₀.
 
 **From a theorem to a theorem, v may be put for w.** PM says that to "assert a symbolic form" is "to assert each of the
 propositional functions arising for the set of possible typical determinations which are somewhere enumerated" (Vol. II,
-p. xv). So we take a formula with open types as one assertion for each choice of types at which it can be read. If the
-formula with w'x is true in all these cases, so is the formula with v'x (`everywhere_of_replace`). For where the second
-can be read, the first can too, and there the two are equivalent.
+p. xv). PM limits the assertion to the types so far enumerated. Here we take every choice of types at which the formula
+can be read. If the formula with w'x is true in all these cases, so is the formula with v'x (`everywhere_of_replace`).
+For where the second can be read, the first can too, and there the two are equivalent.
 
 From v to w one gets less. The formula with w'x is then proved only at the types at which v'x can be read
 (`true_of_replace`, `replace_back`). At the others it needs an argument of its own. The two examples below show that it
@@ -208,8 +209,7 @@ any two things of one type.
 
 Let all members of a chain be of this sort, about the same two letters, and let them ask for one distance between them.
 Then the chain is true wherever it can be read. It can be read just when the letters have that distance and are deep
-enough for every member (`Atom.chain`). This is for any indices, so the analogues of these chains for t³ and t₃ hold,
-which PM would assume.
+enough for every member (`Atom.chain`). This holds for any indices, t³ and t₃ included.
 
 Lean checks that the members ask for one distance in the 20 propositions of ✱63 that are chains or implications of this
 sort (`laws63_diff`; that they are the propositions of [the table](SIGNIFICANCE_63_65.md#63-relative-types-of-classes),
