@@ -1,12 +1,7 @@
 import PM.WithoutRed.EveryReading
-import PM.WithoutRed.Contexts
+import PM.WithoutRed.Classes
 /-!
-  A structure in which classes and relations of individuals may stand for the arguments of any matrix (docs/REDUCIBILITY_MAP_RELATIONS.md).
-
-  Comprehension. `IndividualContexts S` (PM/WithoutRed/Contexts.lean): the system S has neither ✱12·1 nor ✱12·11; of functions of functions, and of functions of a function
-  and an individual, it counts matrices only as predicative; and of functions of one or of two individuals only formulas built by ∼, ∨ and quantifiers over individuals
-  from elementary propositions, predicative functions applied to the individuals, and matrices F{A} and F{A, B} in which A and B are classes or relations that such a formula
-  defines, its further places for individuals being filled by the arguments: F!(x̂(xRy), z), as a function of y and z, for example.
+  ✱38 where classes and relations of individuals may stand for the arguments of predicative functions: a structure (docs/REDUCIBILITY_MAP_RELATIONS.md).
 
   The structure. The individuals are those of PM/WithoutRed/Limit.lean: c, a₀, a₁, a₂, … and b₀, b₁, b₂, …. To the degree n, c and the aₘ with m ≥ n correspond to one
   another, and every individual to itself. A function corresponds to itself to the degree n, if it is not predicative, or if it has the same value for arguments that
@@ -14,8 +9,9 @@ import PM.WithoutRed.Contexts
   this degree is one for all classes: there is an n such that for every d ≥ n, F(α, c) and F(α, aₘ) agree if m ≥ d, for each class α to which c and all aₖ with k ≥ d belong, or
   none of them. In the structure of PM/WithoutRed/Exchange.lean the n may depend on α, and there F!(x̂(xRy), z) need not be a predicative function of y and z.
 
-  The formulas above define functions of this kind (`mc_firm`): a class x̂φ(x, y) is the same for an individual y and for one that corresponds to it from the degree of φ on, and
-  corresponds to itself from there on.
+  What is true in it. A formula of `ClassForm`, and one with apparent variables for individuals (`Mc true`), defines a function that corresponds to itself from some degree on
+  (`classForm_firm`, `mc_firm`): a class x̂φ(x, y) is the same for an individual y and for one that corresponds to it from the degree of φ on, and it corresponds to itself from there
+  on. So what a system within the bound `IndividualClasses` (PM/WithoutRed/Classes.lean) proves is true here (`Uniform.sound`); and the propositions of ✱38 below are false.
 -/
 namespace PM
 namespace WithoutRed
@@ -198,21 +194,105 @@ theorem mc_firm {k : Nat} {φ : Vec den k → QF den} (h : Mc true k φ) : Firm 
   | @rel _ φ F hF _ ih => exact firm_put (A := .rel φ) (follows _ (fun _ h => h.elim) fun _ (h : _ = φ) => h ▸ ih) (written_keeps hF)
   | two A B hG _ _ _ _ ih1 ih2 ih3 ih4 => exact firm_put2 (follows A ih1 ih2) (follows B ih3 ih4) (written2_keeps hG)
 
+/-! ## So do the formulas of `ClassForm`, with places for things of any types -/
+section
+variable {Γ : List Ty} {a b : Ty}
+theorem rel_left {e : Corr} : {a : Ty} → {x y : den a} → Rel e x y → Rel e x x
+  | .ind, x, _, _ => Corr.id_self e.deg x
+  | .fn1 _ _, _, _, h => ⟨rfl, h.2⟩
+  | .fn2 _ _ _, _, _, h => ⟨rfl, h.2⟩
+theorem rel_symm {e : Corr} : {a : Ty} → {x y : den a} → Rel e x y → Rel e y x
+  | .ind, _, _, h => id_symm h
+  | .fn1 _ _, _, _, h => ⟨h.1.symm, h.1 ▸ h.2⟩
+  | .fn2 _ _ _, _, _, h => ⟨h.1.symm, h.1 ▸ h.2⟩
+theorem ind_rel (e : Corr) (z : den .ind) : Rel e z z := Corr.id_self e.deg z
+def RelE (e : Corr) (v w : Env den Γ) : Prop := ∀ {a : Ty} (i : Place Γ a), Rel e (i.get v) (i.get w)
+theorem relE_cons {e : Corr} {v w : Env den Γ} {x y : den a} (h : Rel e x y) (k : RelE e v w) : RelE (Γ := a :: Γ) e (x, v) (y, w) := fun
+  | .z => h
+  | .s i => k i
+/-- φ has the same value for what corresponds, from some degree on. -/
+def FirmE (φ : Env den Γ → QF den) : Prop := From fun e => ∀ v w : Env den Γ, RelE e v w → (holds (φ v) ↔ holds (φ w))
+theorem firmE_of {φ : Env den Γ → QF den} (h : From fun e => ∀ v w : Env den Γ, RelE e v w → holds (φ v) → holds (φ w)) : FirmE φ :=
+  h.map fun _ h v w k => ⟨h v w k, h w v fun i => rel_symm (k i)⟩
+theorem spot_rel {X : Env den Γ → den a} (h : Spot den Γ a X) : From fun e => ∀ v w : Env den Γ, RelE e v w → Rel e (X v) (X w) := by
+  cases h with
+  | const c => exact (self _ c).map fun _ h _ _ _ => h
+  | place i => exact .always fun _ _ _ h => h i
+/-- x is what the argument A stands for, when its places are filled with v. -/
+def IsE : {a : Ty} → Filler den Γ a → Env den Γ → den a → Prop
+  | _, .spot X _, v, x => x = X v
+  | _, .cls φ, v, θ => ∀ z : den .ind, holds (.app1 θ z) ↔ holds (φ (z, v))
+  | _, .rel φ, v, ρ => ∀ z w : den .ind, holds (.app2 ρ z w) ↔ holds (φ (z, w, v))
+theorem putE_iff : {a : Ty} → (A : Filler den Γ a) → (g : den a → QF den) → (v : Env den Γ) → (holds (A.put g v) ↔ ¬¬ ∃ x, IsE A v x ∧ holds (g x))
+  | _, .spot X _, g, v => ⟨fun h c => c ⟨X v, rfl, h⟩, fun h => struct.stable _ fun c => h fun ⟨_, (e : _ = X v), h⟩ => c (show holds (g (X v)) from e ▸ h)⟩
+  | _, .cls _, _, _ => struct.holds_ex.trans (not_congr (not_congr (exists_congr fun _ => struct.holds_and.trans (and_congr (forall_congr' fun _ => struct.holds_iff) Iff.rfl))))
+  | _, .rel _, _, _ => struct.holds_ex.trans (not_congr (not_congr (exists_congr fun _ => struct.holds_and.trans
+      (and_congr (forall_congr' fun _ => forall_congr' fun _ => struct.holds_iff) Iff.rfl))))
+/-- What A stands for at v corresponds to something that it stands for at w, if w corresponds to v. -/
+def FollowsE (A : Filler den Γ a) : Prop := From fun e => ∀ v w : Env den Γ, RelE e v w → ∀ x, IsE A v x → ∃ y, IsE A w y ∧ Rel e x y
+theorem followsE : {a : Ty} → (A : Filler den Γ a) → (∀ φ, A.Cls φ → FirmE φ) → (∀ φ, A.Rel φ → FirmE φ) → FollowsE A
+  | _, .spot X hX, _, _ => (spot_rel hX).map fun _ k v w h _ e => ⟨X w, rfl, e ▸ k v w h⟩
+  | _, .cls φ, h, _ => (h φ rfl).map fun e h v w k θ i => ⟨θ, fun z => (i z).trans (h (z, v) (z, w) (relE_cons (ind_rel e z) k)), rfl, fun _ x y l =>
+      (i x).trans ((h (x, v) (y, v) (relE_cons l fun i => rel_left (k i))).trans (i y).symm)⟩
+  | _, .rel φ, _, h => (h φ rfl).map fun e h v w k ρ i => ⟨ρ, fun x y => (i x y).trans (h (x, y, v) (x, y, w) (relE_cons (ind_rel e x) (relE_cons (ind_rel e y) k))), rfl,
+      fun _ x x' y y' l l' => (i x y).trans ((h (x, y, v) (x', y', v) (relE_cons l (relE_cons l' fun i => rel_left (k i)))).trans (i x' y').symm)⟩
+theorem classForm_firm {Γ : List Ty} {φ : Env den Γ → QF den} (h : ClassForm true Γ φ) : FirmE φ := by
+  induction h with
+  | const _ _ => exact .always fun _ _ _ _ => Iff.rfl
+  | any _ _ _ => exact .always fun _ _ _ _ => Iff.rfl
+  | atom _ _ => exact .always fun _ _ _ _ => Iff.rfl
+  | @app1 _ a k f x hf hx hk =>
+    exact ((spot_rel hf).and (spot_rel hx)).map fun _ ⟨h, h'⟩ v w r => by
+      have ⟨e, i⟩ := h v w r
+      show (¬¬ struct.ap1 (f v) (x v)) ↔ ¬¬ struct.ap1 (f w) (x w)
+      rw [← e]
+      exact hk.elim (fun ⟨c, hc⟩ => by subst hc; exact Iff.rfl) fun hk => i hk _ _ (h' v w r)
+  | @app2 _ a b k f x y hf hx hy hk =>
+    exact (((spot_rel hf).and (spot_rel hx)).and (spot_rel hy)).map fun _ ⟨⟨h, h'⟩, h''⟩ v w r => by
+      have ⟨e, i⟩ := h v w r
+      show (¬¬ struct.ap2 (f v) (x v) (y v)) ↔ ¬¬ struct.ap2 (f w) (x w) (y w)
+      rw [← e]
+      exact hk.elim (fun ⟨⟨c, hc⟩, ⟨d, hd⟩⟩ => by subst hc; subst hd; exact Iff.rfl) fun hk => i hk _ _ _ _ (h' v w r) (h'' v w r)
+  | neg _ ih => exact ih.map fun _ h v w hv => not_congr (h v w hv)
+  | or _ _ ih1 ih2 => exact (ih1.and ih2).map fun _ h v w hv => or_iff (h.1 v w hv) (h.2 v w hv)
+  | @one _ a F A hF _ _ ih1 ih2 =>
+    exact firmE_of (((followsE A ih1 ih2).and (spot_rel hF)).map fun _ ⟨hA, hF⟩ v w k h => (putE_iff A _ w).mpr fun c => (putE_iff A _ v).mp h fun ⟨x, i, h⟩ => by
+      have ⟨y, i', r⟩ := hA v w k x i
+      have ⟨e, j⟩ := hF v w k
+      exact c ⟨y, i', show ¬¬ struct.ap1 (F w) y from e ▸ (j rfl x y r).mp h⟩)
+  | @two _ a b F A B hF _ _ _ _ ih1 ih2 ih3 ih4 =>
+    exact firmE_of ((((followsE A ih1 ih2).and (followsE B ih3 ih4)).and (spot_rel hF)).map fun _ ⟨⟨hA, hB⟩, hF⟩ v w k h => (putE_iff A _ w).mpr fun c =>
+      (putE_iff A _ v).mp h fun ⟨x, i, h⟩ => (putE_iff B _ v).mp h fun ⟨z, l, h⟩ => by
+        have ⟨y, i', r⟩ := hA v w k x i
+        have ⟨u, l', r'⟩ := hB v w k z l
+        have ⟨e, j⟩ := hF v w k
+        exact c ⟨y, i', (putE_iff B _ w).mpr fun c => c ⟨u, l', show ¬¬ struct.ap2 (F w) y u from e ▸ (j rfl x y z u r r').mp h⟩⟩)
+end
+
 /-! ## The theorems of the systems within the bound are true there -/
-theorem sound {S : Sys den} (hS : IndividualContexts S) {p : QF den} (h : QThm S p) : holds p :=
+theorem sound {S : Sys den} (hS : IndividualClasses S) {p : QF den} (h : QThm S p) : holds p :=
   have nn (q : QF den) : holds q ↔ ¬¬ holds q := ⟨fun h k => k h, struct.stable q⟩
   struct.sound hS.fns.red
     (fun hc => fun {a k} ψ hψ => ⟨⟨fun x => holds (ψ x), fun hk => by
       subst hk
-      have : Keeps1 ψ := (ind_or a).elim (fun e => by subst e; exact (mc_firm (hS.one hc ψ hψ)).map fun _ h x y k => h (x, ()) (y, ()) ⟨k, trivial⟩) fun ha =>
-        written_keeps (hS.fns.one hc ha ψ hψ)
+      have fin (k : ∃ φ, ClassForm true [a] φ ∧ ψ = fun x => φ (x, ())) : Keeps1 ψ := by
+        have ⟨φ, hφ, e⟩ := k
+        subst e
+        exact (classForm_firm hφ).map fun _ h x y k => h (x, ()) (y, ()) fun | .z => k
+      have : Keeps1 ψ := (ind_or a).elim (fun e => by
+          subst e
+          exact (hS.one hc ψ hψ).elim (fun k => (mc_firm k).map fun _ h x y k => h (x, ()) (y, ()) ⟨k, trivial⟩) fin) fun ha => fin (hS.fns.one hc ha ψ hψ)
       exact this.map fun _ h x y k => not_congr (not_congr (h x y k))⟩, fun x => nn (ψ x)⟩)
     (fun hc => fun {a b k} ψ hψ => ⟨⟨fun x y => holds (ψ x y), fun hk => by
       subst hk
-      have w (hab : a = .ind → b = .ind → False) : Keeps2 ψ := written2_keeps (hS.fns.two hc hab ψ hψ)
+      have fin (k : ∃ φ, ClassForm true [a, b] φ ∧ ψ = fun x y => φ (x, y, ())) : Keeps2 ψ := by
+        have ⟨φ, hφ, e⟩ := k
+        subst e
+        exact (classForm_firm hφ).map fun _ h x x' y y' k k' => h (x, y, ()) (x', y', ()) fun | .z => k | .s .z => k'
+      have w (hab : a = .ind → b = .ind → False) : Keeps2 ψ := fin (hS.fns.two hc hab ψ hψ)
       have : Keeps2 ψ := (ind_or a).elim (fun e => (ind_or b).elim (fun e' => by
           subst e; subst e'
-          exact (mc_firm (hS.two hc ψ hψ)).map fun _ h x x' y y' k k' => h (x, y, ()) (x', y', ()) ⟨k, k', trivial⟩) fun hb => w fun _ => hb) fun ha => w fun e => (ha e).elim
+          exact (hS.two hc ψ hψ).elim (fun k => (mc_firm k).map fun _ h x x' y y' k k' => h (x, y, ()) (x', y', ()) ⟨k, k', trivial⟩) fin) fun hb => w fun _ => hb) fun ha => w fun e => (ha e).elim
       exact this.map fun _ h x x' y y' k k' => not_congr (not_congr (h x x' y y' k k'))⟩, fun x y => nn (ψ x y)⟩) h
 
 /-! ## Identity, and what no function gives -/
@@ -271,19 +351,6 @@ theorem no_left (β : Sym den K) (y : Sym den I) : ¬ holds (symHolds β (opLeft
 
 end Uniform
 
-/-! ## The systems of the first two readings, with these formulas as functions of individuals (`withSubstitutions`), are within the bounds
-
-  Those for the first reading are in PM/WithoutRed/Contexts.lean. -/
-section
-variable {V : Ty → Type}
-theorem matricesOnly_matrixSubstitutions : MatricesOnly (withSubstitutions (sysMatrices (V := V))) := matricesOnly_matrices.withSubstitutions
-theorem matricesOnly_onIndividualsSubstitutions : MatricesOnly (withSubstitutions (sysOnIndividuals (V := V))) := matricesOnly_onIndividuals.withSubstitutions
-theorem individualContexts_onIndividualsSubstitutions : IndividualContexts (withSubstitutions (sysOnIndividuals (V := V))) :=
-  have h := individualsOnly_onIndividuals (V := V)
-  ⟨matricesOnly_onIndividuals.withSubstitutions, fun hc _ k => k.elim (fun k => (h.one hc _ k).mc) fun k => by obtain ⟨φ, h, e⟩ := k.2.of; subst e; exact h.mc,
-   fun hc _ k => k.elim (fun k => (h.two hc _ k).mc) fun k => by obtain ⟨φ, h, e⟩ := k.2.of; subst e; exact h.mc⟩
-end
-
 /-! ## ✱38: what fails also with these formulas
 
   The propositions are those of PM/WithoutRed/EveryReading.lean, and so are the operations: x ♀ y = c, and for ✱38·22·23·3 x ♀ y = y. -/
@@ -291,70 +358,70 @@ section
 open Arg (Sym)
 open PStruct (holds_eq)
 open Exchange (I K)
-open Uniform (den struct pc holds_is no_c no_rel_c no_mem_c no_symE symE_of_desc some_is_c mem_all none_c no_left)
-variable (Sf : (V : Ty → Type) → Sys V) (hS : ∀ V, IndividualContexts (Sf V))
+open Uniform (den struct pc holds_is no_c no_rel_c no_mem_c no_symE symE_of_desc some_is_c mem_all none_c)
+variable (Sf : (V : Ty → Type) → Sys V) (hS : ∀ V, IndividualClasses (Sf V))
 include hS
 /-- ✱38·1 `u(x♀)y . ≡ . u = x ♀ y` -/
-theorem not_38_1_substitutions : ¬ ∀ (V : Ty → Type) (op : Sym V I → Sym V I → Sym V I), Double (Sf V) op → ∀ u x y : Sym V I, QThm (Sf V) (symGiven y) →
+theorem not_38_1_classes : ¬ ∀ (V : Ty → Type) (op : Sym V I → Sym V I → Sym V I), Double (Sf V) op → ∀ u x y : Sym V I, QThm (Sf V) (symGiven y) →
     QThm (Sf V) (iff (symHolds u (opLeft op x) y) (symEq u (op x y))) := fun h =>
   no_rel_c (fun u _ => holds_is u .c)
     ((struct.holds_iff.mp (Uniform.sound (hS _) (h den (fun _ _ => pc) (double_const pc) pc pc pc (symGiven_app I _)))).mpr ((holds_is _ _).mpr rfl))
 /-- ✱38·101 `u(♀y)x . ≡ . u = x ♀ y` -/
-theorem not_38_101_substitutions : ¬ ∀ (V : Ty → Type) (op : Sym V I → Sym V I → Sym V I), Double (Sf V) op → ∀ u x : Sym V I, QThm (Sf V) (symGiven x) → ∀ y : Sym V I,
+theorem not_38_101_classes : ¬ ∀ (V : Ty → Type) (op : Sym V I → Sym V I → Sym V I), Double (Sf V) op → ∀ u x : Sym V I, QThm (Sf V) (symGiven x) → ∀ y : Sym V I,
     QThm (Sf V) (iff (symHolds u (opRight op y) x) (symEq u (op x y))) := fun h =>
   no_rel_c (fun u _ => holds_is u .c)
     ((struct.holds_iff.mp (Uniform.sound (hS _) (h den (fun _ _ => pc) (double_const pc) pc pc (symGiven_app I _) pc))).mpr ((holds_is _ _).mpr rfl))
 /-- ✱38·11 `x♀‘y = ♀y‘x = x ♀ y` -/
-theorem not_38_11_substitutions : ¬ ∀ (V : Ty → Type) (op : Sym V I → Sym V I → Sym V I), Double (Sf V) op → ∀ x : Sym V I, QThm (Sf V) (symGiven x) → ∀ y : Sym V I,
+theorem not_38_11_classes : ¬ ∀ (V : Ty → Type) (op : Sym V I → Sym V I → Sym V I), Double (Sf V) op → ∀ x : Sym V I, QThm (Sf V) (symGiven x) → ∀ y : Sym V I,
     QThm (Sf V) (symGiven y) → QThm (Sf V) (QF.and (symDesc (symFn (opLeft op x) y) fun u => symDesc (symFn (opRight op y) x) fun v => symEq u v)
       (symDesc (symFn (opRight op y) x) fun u => symEq u (op x y))) := fun h =>
   no_symE (fun _ => no_rel_c fun u _ => holds_is u .c)
     (symE_of_desc (struct.holds_and.mp (Uniform.sound (hS _) (h den (fun _ _ => pc) (double_const pc) pc (symGiven_app I _) pc (symGiven_app I _)))).1)
 /-- ✱38·12 `E!x♀‘y . E!♀y‘x` -/
-theorem not_38_12_substitutions : ¬ ∀ (V : Ty → Type) (op : Sym V I → Sym V I → Sym V I), Double (Sf V) op → ∀ x : Sym V I, QThm (Sf V) (symGiven x) → ∀ y : Sym V I,
+theorem not_38_12_classes : ¬ ∀ (V : Ty → Type) (op : Sym V I → Sym V I → Sym V I), Double (Sf V) op → ∀ x : Sym V I, QThm (Sf V) (symGiven x) → ∀ y : Sym V I,
     QThm (Sf V) (symGiven y) → QThm (Sf V) (QF.and (symE (symFn (opLeft op x) y)) (symE (symFn (opRight op y) x))) := fun h =>
   no_symE (fun _ => no_rel_c fun u _ => holds_is u .c)
     (struct.holds_and.mp (Uniform.sound (hS _) (h den (fun _ _ => pc) (double_const pc) pc (symGiven_app I _) pc (symGiven_app I _)))).1
 /-- ✱38·13 `u ∈ x♀‘‘α . ≡ . (∃y) . y ∈ α . u = x ♀ y` -/
-theorem not_38_13_substitutions : ¬ ∀ (V : Ty → Type) (op : Sym V I → Sym V I → Sym V I), Double (Sf V) op → ∀ (u x : Sym V I) (α : V (Ty.pred1 .ind)),
+theorem not_38_13_classes : ¬ ∀ (V : Ty → Type) (op : Sym V I → Sym V I → Sym V I), Double (Sf V) op → ∀ (u x : Sym V I) (α : V (Ty.pred1 .ind)),
     QThm (Sf V) (iff (symMem u (symImg (opLeft op x) (Arg.app K α))) (symEx fun y => QF.and (symMem y (Arg.app K α)) (symEq u (op x y)))) := fun h =>
   no_mem_c (fun u _ => holds_is u .c)
     ((struct.holds_iff.mp (Uniform.sound (hS _) (h den (fun _ _ => pc) (double_const pc) pc pc Uniform.all))).mpr ((some_is_c .c).mpr rfl))
 /-- ✱38·131 `u ∈ ♀y‘‘α . ≡ . (∃x) . x ∈ α . u = x ♀ y` -/
-theorem not_38_131_substitutions : ¬ ∀ (V : Ty → Type) (op : Sym V I → Sym V I → Sym V I), Double (Sf V) op → ∀ (u y : Sym V I) (α : V (Ty.pred1 .ind)),
+theorem not_38_131_classes : ¬ ∀ (V : Ty → Type) (op : Sym V I → Sym V I → Sym V I), Double (Sf V) op → ∀ (u y : Sym V I) (α : V (Ty.pred1 .ind)),
     QThm (Sf V) (iff (symMem u (symImg (opRight op y) (Arg.app K α))) (symEx fun x => QF.and (symMem x (Arg.app K α)) (symEq u (op x y)))) := fun h =>
   no_mem_c (fun u _ => holds_is u .c)
     ((struct.holds_iff.mp (Uniform.sound (hS _) (h den (fun _ _ => pc) (double_const pc) pc pc Uniform.all))).mpr ((some_is_c .c).mpr rfl))
 /-- ✱38·21 `α ♀,, y = û{(∃x) . x ∈ α . u = x ♀ y}` -/
-theorem not_38_21_substitutions : ¬ ∀ (V : Ty → Type) (op : Sym V I → Sym V I → Sym V I), Double (Sf V) op → ∀ (α : V (Ty.pred1 .ind)) (y : Sym V I),
+theorem not_38_21_classes : ¬ ∀ (V : Ty → Type) (op : Sym V I → Sym V I → Sym V I), Double (Sf V) op → ∀ (α : V (Ty.pred1 .ind)) (y : Sym V I),
     QThm (Sf V) (symEq (opImg op (Arg.app K α) y) fun u => symEx fun x => QF.and (symMem x (Arg.app K α)) (symEq u (op x y))) := fun h =>
   holds_eq.mp (Uniform.sound (hS _) (h den (fun _ _ => pc) (double_const pc) Uniform.all pc)) fun ⟨φ, _, k⟩ => no_c φ some_is_c k
 /-- ✱38·24 `∃!α ♀,, y . ≡ . ∃!α` -/
-theorem not_38_24_substitutions : ¬ ∀ (V : Ty → Type) (op : Sym V I → Sym V I → Sym V I), Double (Sf V) op → ∀ (α : V (Ty.pred1 .ind)) (y : Sym V I),
+theorem not_38_24_classes : ¬ ∀ (V : Ty → Type) (op : Sym V I → Sym V I → Sym V I), Double (Sf V) op → ∀ (α : V (Ty.pred1 .ind)) (y : Sym V I),
     QThm (Sf V) (iff (symNonempty (opImg op (Arg.app K α) y)) (symNonempty (Arg.app K α))) := fun h =>
   struct.holds_ex.mp ((struct.holds_iff.mp (Uniform.sound (hS _) (h den (fun _ _ => pc) (double_const pc) Uniform.all pc))).mpr
     (struct.holds_ex.mpr fun k => k ⟨pc, mem_all _⟩)) fun ⟨_, h⟩ => no_mem_c (fun u _ => holds_is u .c) h
 /-- ✱38·22 `α♀,,‘y = ♀,,y‘α = α ♀,, y` -/
-theorem not_38_22_substitutions : ¬ ∀ (V : Ty → Type) (op : Sym V I → Sym V I → Sym V I), Double (Sf V) op → ∀ α : V (Ty.pred1 .ind),
+theorem not_38_22_classes : ¬ ∀ (V : Ty → Type) (op : Sym V I → Sym V I → Sym V I), Double (Sf V) op → ∀ α : V (Ty.pred1 .ind),
     QThm (Sf V) (symGiven (Arg.app K α)) → ∀ y : Sym V I, QThm (Sf V) (symGiven y) → QThm (Sf V) (QF.and
       (symDesc (symFn (opLeft (opImg op) (Arg.app K α)) y) fun β => symDesc (symFn (opRight (opImg op) y) (Arg.app K α)) fun γ => symEq β γ)
       (symDesc (symFn (opRight (opImg op) y) (Arg.app K α)) fun β => symEq β (opImg op (Arg.app K α) y))) := fun h =>
-  no_symE (fun θ => no_left (Arg.app K θ) pc)
+  no_symE (fun θ => Uniform.no_left (Arg.app K θ) pc)
     (symE_of_desc (struct.holds_and.mp (Uniform.sound (hS _) (h den (fun _ y => y) double_snd Uniform.all (symGiven_app K _) pc (symGiven_app I _)))).1)
 /-- ✱38·23 `E!α♀,,‘y . E!♀,,y‘α` -/
-theorem not_38_23_substitutions : ¬ ∀ (V : Ty → Type) (op : Sym V I → Sym V I → Sym V I), Double (Sf V) op → ∀ α : V (Ty.pred1 .ind),
+theorem not_38_23_classes : ¬ ∀ (V : Ty → Type) (op : Sym V I → Sym V I → Sym V I), Double (Sf V) op → ∀ α : V (Ty.pred1 .ind),
     QThm (Sf V) (symGiven (Arg.app K α)) → ∀ y : Sym V I, QThm (Sf V) (symGiven y) →
       QThm (Sf V) (QF.and (symE (symFn (opLeft (opImg op) (Arg.app K α)) y)) (symE (symFn (opRight (opImg op) y) (Arg.app K α)))) := fun h =>
-  no_symE (fun θ => no_left (Arg.app K θ) pc)
+  no_symE (fun θ => Uniform.no_left (Arg.app K θ) pc)
     (struct.holds_and.mp (Uniform.sound (hS _) (h den (fun _ y => y) double_snd Uniform.all (symGiven_app K _) pc (symGiven_app I _)))).1
 /-- ✱38·3 `α♀,,‘‘β = γ̂{(∃y) . y ∈ β . γ = α ♀,, y} = γ̂{(∃y) . y ∈ β . γ = ♀y‘‘α}` -/
-theorem not_38_3_substitutions : ¬ ∀ (V : Ty → Type) (op : Sym V I → Sym V I → Sym V I), Double (Sf V) op → ∀ α β : V (Ty.pred1 .ind), QThm (Sf V) (QF.and
+theorem not_38_3_classes : ¬ ∀ (V : Ty → Type) (op : Sym V I → Sym V I → Sym V I), Double (Sf V) op → ∀ α β : V (Ty.pred1 .ind), QThm (Sf V) (QF.and
     (symEq (symImg (opLeft (opImg op) (Arg.app K α)) (Arg.app K β)) fun γ => symEx fun y => QF.and (symMem y (Arg.app K β)) (symEq γ (opImg op (Arg.app K α) y)))
     (symEq (k := .cls K) (fun γ => symEx fun y => QF.and (symMem y (Arg.app K β)) (symEq γ (opImg op (Arg.app K α) y)))
       fun γ => symEx fun y => QF.and (symMem y (Arg.app K β)) (symEq γ (symImg (opRight op y) (Arg.app K α))))) := fun h =>
   holds_eq.mp (struct.holds_and.mp (Uniform.sound (hS _) (h den (fun _ y => y) double_snd Uniform.all Uniform.all))).1 fun ⟨_, h1, h2⟩ =>
     struct.holds_ex.mp ((h1 Uniform.none).mpr ((h2 Uniform.none).mp (struct.holds_ex.mpr fun c => c ⟨pc, struct.holds_and.mpr ⟨mem_all _, none_c⟩⟩))) fun ⟨_, h⟩ =>
-      no_left _ _ (struct.holds_and.mp h).2
+      Uniform.no_left _ _ (struct.holds_and.mp h).2
 end
 end WithoutRed
 end PM

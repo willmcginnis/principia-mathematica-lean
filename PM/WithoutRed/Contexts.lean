@@ -4,24 +4,21 @@ import PM.WithoutRed.Entries
   Statements about the class x̂(xRy), as functions of y (docs/REDUCIBILITY_MAP_RELATIONS.md).
 
   F!{x̂(xRy)} is by ✱20·01 `(∃θ) : θ!x . ≡ₓ . xRy : F!(θ!ẑ)`. So it has an apparent function θ, and on none of the three readings is it a predicative
-  function of y. But F!(R!(x̂, y)), with the function R!(x̂, y) itself for the argument of F!, is a matrix in y if F! and R! are, and p. 172 allows a function of a
-  matrix "any argument which is a function of the same order and takes arguments of the same type". The two have the same values if F! does not tell apart
-  functions that have the same values, as is so of what is said of classes. An argument is always a variable in this library, so that only the first can be written in it.
+  function of y. But F!(R!(x̂, y)), with the function R!(x̂, y) itself for the argument of F!, has no apparent variable if F! and R! are matrices, and is then a matrix in
+  y by the definition on p. 169. The two have the same value if F! does not tell apart functions that have the same values, as is so of what is said of classes. An
+  argument is always a letter in this library, so that only the first can be written in it.
 
   `withContexts S` is the system that grants what S grants, and besides F!{x̂(xRy)} as a function of y and F!{ŷ(xRy)} as a function of x, for all predicative F and
   R between individuals. `withStatements S` grants more: as functions of one and of two individuals all formulas built by ∼ and ∨ from elementary propositions, φ!x,
-  R!(x, y) and F!{ẑφz}, where F is a function of one argument and φz again such a formula, with one more place (`St`). `withSubstitutions S`, for the first two
-  readings, grants more still: F may have two arguments, and each argument of F may be an individual, a given function, or a class or a relation of individuals that
-  such a formula defines (`Put`): F!(x̂(xRy), z) is one, as a function of y and z. On the third reading this would contain F!(φ!ẑ, x) as a function of x, which p. 55
-  excludes there. This file says within which bounds these systems are if S is one of those for the readings. A proposition that fails within such a bound
-  then fails also if these statements are granted.
+  R!(x, y) and F!{ẑφz}, where F is a function of one argument and φz again such a formula, with one more place (`St`). PM/WithoutRed/Classes.lean has a third extension, for
+  the first two readings, in which such formulas are granted as functions of classes, relations and functions too. This file says within which bounds the first two are if S is
+  one of the systems for the readings. A proposition that fails within such a bound then fails also if these statements are granted.
 
   `MatricesOnly` puts no limit on functions of individuals, and `FirstOrderOnly` (PM/WithoutRed/Periodic.lean) counts these statements among the functions that it
   allows, with any F and with a formula in the place of xRy. `MatrixContexts` is for the first reading. It allows as functions of one or of two individuals the formulas
   that ∼ and ∨ build from elementary propositions, predicative functions of the individuals, and F{A} and F{A, B}, F being a matrix, where such a formula with further places
-  for individuals defines the class or the relation A or B; and as functions of functions matrices. `IndividualContexts`, for the first two readings, allows in
-  these formulas quantifiers over individuals too. `MatrixPairs`, for the first reading and `withContexts`, puts no limit on functions of one individual, nor on
-  functions of functions; of two individuals only matrices are allowed.
+  for individuals defines the class or the relation A or B (`Mc false`); and as functions of functions matrices. `MatrixPairs`, for the first reading and `withContexts`, puts no
+  limit on functions of one individual, nor on functions of functions; of two individuals only matrices are allowed.
 -/
 namespace PM
 namespace WithoutRed
@@ -49,6 +46,7 @@ theorem withContexts_of {p : QF V} (h : QThm S p) : QThm (withContexts S) p := Q
 /-! What is granted at least -/
 theorem Low.withContexts {q : Bool} (h : Low q S) : Low q (withContexts S) := ⟨h.compr, fun ψ k => .inl (h.b1 ψ k), h.b2⟩
 theorem Presupposes.withContexts {w : Apparent} (h : Presupposes w S) : Presupposes w (withContexts S) := ⟨h.compr, fun ψ k => .inl (h.b1 ψ k), h.b2⟩
+theorem ForIndividuals.withContexts (h : ForIndividuals S) : ForIndividuals (withContexts S) := ⟨h.low.withContexts, fun ψ k => .inl (h.b1 ψ k), h.b2⟩
 
 /-! ## The bounds -/
 theorem Context.ind : {a : Ty} → {ψ : V a → QF V} → Context ψ → a = .ind
@@ -159,11 +157,6 @@ structure MatrixContexts (S : Sys V) : Prop where
   fns : MatricesOnly S
   one : S.compr = true → ∀ ψ : V .ind → QF V, S.style.adm1 0 ψ → Mc false 1 fun v => ψ v.1
   two : S.compr = true → ∀ ψ : V .ind → V .ind → QF V, S.style.adm2 0 ψ → Mc false 2 fun v => ψ v.1 v.2.1
-/-- The same, with formulas of `Mc true` -/
-structure IndividualContexts (S : Sys V) : Prop where
-  fns : MatricesOnly S
-  one : S.compr = true → ∀ ψ : V .ind → QF V, S.style.adm1 0 ψ → Mc true 1 fun v => ψ v.1
-  two : S.compr = true → ∀ ψ : V .ind → V .ind → QF V, S.style.adm2 0 ψ → Mc true 2 fun v => ψ v.1 v.2.1
 /-- The system S has neither ✱12·1 nor ✱12·11, and counts as predicative, among the functions of two individuals, matrices only. -/
 structure MatrixPairs (S : Sys V) : Prop where
   red : S.red = false
@@ -208,6 +201,7 @@ def withStatements (S : Sys V) : Sys V :=
 theorem Low.withStatements {q : Bool} (h : Low q S) : Low q (withStatements S) := ⟨h.compr, fun ψ k => .inl (h.b1 ψ k), fun ψ k => .inl (h.b2 ψ k)⟩
 theorem Presupposes.withStatements {w : Apparent} (h : Presupposes w S) : Presupposes w (withStatements S) :=
   ⟨h.compr, fun ψ k => .inl (h.b1 ψ k), fun ψ k => .inl (h.b2 ψ k)⟩
+theorem ForIndividuals.withStatements (h : ForIndividuals S) : ForIndividuals (withStatements S) := ⟨h.low.withStatements, fun ψ k => .inl (h.b1 ψ k), fun ψ k => .inl (h.b2 ψ k)⟩
 theorem withStatements_of {p : QF V} (h : QThm S p) : QThm (withStatements S) p := QThm.mono (S := S) (S' := withStatements S) id id (fun _ h => Or.inl h) (fun _ h => Or.inl h) h
 /-- The first extension is contained in it. -/
 theorem Context.statement : {a : Ty} → {ψ : V a → QF V} → Context ψ → Statement ψ
@@ -264,65 +258,6 @@ theorem FirstOrderOnly.withStatements {r : Reading} (h : FirstOrderOnly r S) : F
     fun hc hr _ hb ψ k => k.elim (h.left hc hr hb ψ) fun k => (hb k.2.ind.2).elim, fun hc hr _ ha ψ k => k.elim (h.right hc hr ha ψ) fun k => (ha k.2.ind.1).elim⟩
 theorem matrixContexts_statements : MatrixContexts (withStatements (sysMatrices (V := V))) :=
   ⟨matricesOnly_matrices.withStatements, fun _ _ h => h.elim (fun h => h.2.mc rfl .z) fun h => by obtain ⟨φ, k, e⟩ := h.2.of; subst e; exact k.mc,
-    fun _ _ h => h.elim (fun h => h.2.mc rfl rfl) fun h => by obtain ⟨φ, k, e⟩ := h.2.of; subst e; exact k.mc⟩
-/-! ## Functions of two arguments, and relations -/
-/-- A formula with places for k individuals, built by ∼ and ∨ from elementary propositions and from F!{A} and F!(A, B). Each of A and B is an individual, fixed or a place, or
-    a fixed function, or a class or a relation of individuals that such a formula with further places defines. -/
-inductive Put : (k : Nat) → (Vec V k → QF V) → Prop where
-  | atom {k : Nat} (P : String) {xs : Vec V k → List (V .ind)} : Terms V k xs → Put k fun v => .atom P (xs v)
-  | one {k : Nat} {a : Ty} (F : V (Ty.pred1 a)) (A : Shape V k a) : (∀ φ, A.Cls φ → Put (k + 1) φ) → (∀ φ, A.Rel φ → Put (k + 2) φ) →
-      Put k fun v => A.put (fun x => .app1 F x) v
-  | two {k : Nat} {a b : Ty} (F : V (Ty.pred2 a b)) (A : Shape V k a) (B : Shape V k b) : (∀ φ, A.Cls φ → Put (k + 1) φ) → (∀ φ, A.Rel φ → Put (k + 2) φ) →
-      (∀ φ, B.Cls φ → Put (k + 1) φ) → (∀ φ, B.Rel φ → Put (k + 2) φ) → Put k fun v => A.put (fun x => B.put (fun y => .app2 F x y) v) v
-  | neg {k : Nat} {φ : Vec V k → QF V} : Put k φ → Put k fun v => .neg (φ v)
-  | or {k : Nat} {φ χ : Vec V k → QF V} : Put k φ → Put k χ → Put k fun v => .or (φ v) (χ v)
-inductive Putting : {a : Ty} → (V a → QF V) → Prop where
-  | mk {φ : Vec V 1 → QF V} : Put 1 φ → Putting (a := .ind) fun x => φ (x, ())
-inductive Putting2 : {a b : Ty} → (V a → V b → QF V) → Prop where
-  | mk {φ : Vec V 2 → QF V} : Put 2 φ → Putting2 (a := .ind) (b := .ind) fun x y => φ (x, y, ())
-/-- what S grants, and these formulas besides, as functions of one and of two individuals -/
-def withSubstitutions (S : Sys V) : Sys V :=
-  ⟨S.compr, S.red, ⟨fun k ψ => S.style.adm1 k ψ ∨ (k = 0 ∧ Putting ψ), fun k ψ => S.style.adm2 k ψ ∨ (k = 0 ∧ Putting2 ψ)⟩⟩
-/-- The formulas of `St` are among them. -/
-theorem St.put {k : Nat} {φ : Vec V k → QF V} (h : St k φ) : Put k φ := by
-  induction h with
-  | atom P h => exact .atom P h
-  | app1 f h => exact .one f (.term _ h) (fun _ h => h.elim) fun _ h => h.elim
-  | app2 f h h' => exact .two f (.term _ h) (.term _ h') (fun _ h => h.elim) (fun _ h => h.elim) (fun _ h => h.elim) fun _ h => h.elim
-  | neg _ ih => exact .neg ih
-  | or _ _ ih1 ih2 => exact .or ih1 ih2
-  | @cls _ φ F _ ih => exact .one F (.cls φ) (fun _ (h : _ = φ) => h ▸ ih) fun _ h => h.elim
-theorem withStatements_substitutions {p : QF V} (h : QThm (withStatements S) p) : QThm (withSubstitutions S) p :=
-  QThm.mono (S := withStatements S) (S' := withSubstitutions S) id id (fun _ h => Or.imp id (fun h => ⟨h.1, match h.2 with | .mk h => .mk h.put⟩) h)
-    (fun _ h => Or.imp id (fun h => ⟨h.1, match h.2 with | .mk h => .mk h.put⟩) h) h
-theorem withSubstitutions_of {p : QF V} (h : QThm S p) : QThm (withSubstitutions S) p := withStatements_substitutions (withStatements_of h)
-theorem Put.mc {q : Bool} {k : Nat} {φ : Vec V k → QF V} (h : Put k φ) : Mc q k φ := by
-  induction h with
-  | atom P _ => exact .atom P _
-  | one F A _ _ ih1 ih2 => cases A with
-    | term X h => exact (St.app1 F h).mc
-    | cls φ => exact .cls (.app1 F) (ih1 _ rfl)
-    | rel φ => exact .rel (.app1 F) (ih2 _ rfl)
-    | fixed c => exact .const _
-  | two F A B _ _ _ _ ih1 ih2 ih3 ih4 => exact .two A B (.app2 F) ih1 ih2 ih3 ih4
-  | neg _ ih => exact .neg ih
-  | or _ _ ih1 ih2 => exact .or ih1 ih2
-theorem Putting.ind : {a : Ty} → {ψ : V a → QF V} → Putting ψ → a = .ind
-  | _, _, .mk _ => rfl
-theorem Putting2.ind : {a b : Ty} → {ψ : V a → V b → QF V} → Putting2 ψ → a = .ind ∧ b = .ind
-  | _, _, _, .mk _ => ⟨rfl, rfl⟩
-theorem Putting.of {ψ : V .ind → QF V} : Putting ψ → ∃ φ, Put 1 φ ∧ ψ = fun x => φ (x, ())
-  | .mk h => ⟨_, h, rfl⟩
-theorem Putting2.of {ψ : V .ind → V .ind → QF V} : Putting2 ψ → ∃ φ, Put 2 φ ∧ ψ = fun x y => φ (x, y, ())
-  | .mk h => ⟨_, h, rfl⟩
-theorem MatricesOnly.withSubstitutions (h : MatricesOnly S) : MatricesOnly (withSubstitutions S) :=
-  ⟨h.red, fun hc _ ha ψ k => k.elim (h.one hc ha ψ) fun k => (ha k.2.ind).elim, fun hc _ _ hab ψ k => k.elim (h.two hc hab ψ) fun k => (hab k.2.ind.1 k.2.ind.2).elim⟩
-/-- So the systems of the first two readings with these formulas are within the two bounds. -/
-theorem matrixContexts_substitutions : MatrixContexts (withSubstitutions (sysMatrices (V := V))) :=
-  ⟨matricesOnly_matrices.withSubstitutions, fun _ _ h => h.elim (fun h => h.2.mc rfl .z) fun h => by obtain ⟨φ, k, e⟩ := h.2.of; subst e; exact k.mc,
-    fun _ _ h => h.elim (fun h => h.2.mc rfl rfl) fun h => by obtain ⟨φ, k, e⟩ := h.2.of; subst e; exact k.mc⟩
-theorem individualContexts_matrixSubstitutions : IndividualContexts (withSubstitutions (sysMatrices (V := V))) :=
-  ⟨matricesOnly_matrices.withSubstitutions, fun _ _ h => h.elim (fun h => h.2.mc rfl .z) fun h => by obtain ⟨φ, k, e⟩ := h.2.of; subst e; exact k.mc,
     fun _ _ h => h.elim (fun h => h.2.mc rfl rfl) fun h => by obtain ⟨φ, k, e⟩ := h.2.of; subst e; exact k.mc⟩
 theorem firstOrderOnly_matrixStatements : FirstOrderOnly .first (withStatements (sysMatrices (V := V))) := firstOrderOnly_matrices.withStatements
 theorem firstOrderOnly_withinStatements (w : Apparent) : FirstOrderOnly .second (withStatements (sysWithin (V := V) w)) := (firstOrderOnly_within w).withStatements

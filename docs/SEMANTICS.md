@@ -104,7 +104,13 @@ What the soundness and consistency theorems show, and what they do not. These li
   individuals are not restricted. `Closed.struct` is given by which functions of one and of two individuals are
   predicative, a choice closed under what a matrix can do; functions of functions are not restricted in its
   first form, and in its second a function of a class depends on the membership of finitely many
-  individuals.
+  individuals. Four more are for systems in which classes and relations of individuals may stand for the arguments
+  of predicative functions. `Uniform.struct` has one individual to which others come nearer and nearer. A
+  predicative function F of a class and an individual has there the same value for this individual and for all
+  that are near enough to it, if the class does not divide them either, and how near is near enough depends on F
+  only. In `FiniteValues.struct` and `CountableValues.struct` a predicative function of classes depends, near
+  each argument, on finitely many of its values, or on countably many. In `FirstOrder.struct` the predicative
+  functions of individuals, of classes and of relations are defined by first-order formulas.
 - The collapse model and `twoModel` are extensional, so they validate sentences that are true only
   extensionally. This does not affect soundness, but such a counter-model can never refute a sentence that is
   false only intensionally. `tagModel` is not extensional: two functions with the same truth table and
