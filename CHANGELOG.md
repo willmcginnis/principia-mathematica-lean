@@ -137,8 +137,8 @@ in.
   them.
 - **docs/FORMALIZATION_COMPARISON.md** compares how types are treated in L. Pommeret's formalization and in ours, and lists the
   numbered rules of his ramified system.
-- **Five short proofs** in `Arity.two`, `QModel.relabel` and `no_all2` now use pattern matching, to avoid relying on eta for
-  structures. No statement changes.
+- **Six short proofs** in `Arity.two`, `QModel.relabel`, `no_all2` and `even_` now use pattern matching or a case split, to avoid
+  relying on eta for structures. No statement changes.
 - **Not done.** ✱60 to ✱62 have no export names yet, and neither reducibility map covers ✱40 to ✱43, ✱50 to ✱56 or ✱60 to ✱62. The next
   chapter is ✱63, the first on relative types.
 
