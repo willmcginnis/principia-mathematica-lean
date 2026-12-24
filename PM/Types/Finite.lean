@@ -9,29 +9,31 @@ import PM.Types.Raise
   proofs as they are written: finite, with signs for variables. This file has them.
 
   The calculus. A context Γ is a list of types, one for each real variable in use. `QVar Γ τ` is a variable of type τ
-  in Γ. `QExpr Γ` is a formula with real variables in Γ: propositional letters, f!x and f!(x, y) for function
-  variables of any type `fn1 a k` or `fn2 a b k`, ∼, ∨ and (x), an apparent variable being the last entry of a longer
-  context. Every formula is finite data. `QProof red p` is a proof of p as finite data, from ✱1·1 to ✱1·6, ✱10·1,
-  ✱10·11 and ✱10·12, and, if `red` is true, ✱12·1 and ✱12·11, with substitution written out (`QExpr.ren`). It has no
-  axiom of comprehension; PM states none. A formula has no predicate letters with arguments: every matrix is built
-  from function variables. These may be of any order above that of their arguments; those of p. 172 are matrices, of the
-  lowest order. Classes, relations and descriptions have no sign here; PM defines them by formulas without them.
+  in Γ. `QExpr Γ` is a formula with real variables in Γ: propositional letters, fx and f(x, y) for function variables of
+  any type `fn1 a k` or `fn2 a b k` (PM writes f!x where f is predicative, k = 0), ∼, ∨ and (x), an apparent variable
+  being the last entry of a longer context. Every formula is finite data. `QProof red p` is a proof of p as finite data,
+  from ✱1·1 to ✱1·6, ✱10·1, ✱10·11 and ✱10·12, and, if `red` is true, ✱12·1 and ✱12·11, with substitution written out
+  (`QExpr.ren`). It has no axiom of comprehension; PM states none. A formula has no predicate letters with arguments:
+  every matrix is built from function variables. These may be of any order above that of their arguments; those of
+  p. 172 are matrices, of the lowest order. Classes, relations and descriptions have no sign here; PM defines them by
+  formulas without them.
 
   Results.
   - `QProof.raise`: a finite proof, with the type a put for individuals throughout, is a finite proof of the raised
     formula. `QProof.lines_raise`: its lines are the lines of the old proof with the types changed, in the same order,
     and nothing else changed: "all our proofs can be repeated symbolically unchanged" (Vol. II, p. xiii).
   - `QProof.toQThm`: a finite proof gives a theorem of the library's system at every family of variables and for every
-    choice of its real variables. This is the easy half of adequacy. The other half, that what is a theorem at every
-    family has a finite proof, is not proved (docs/ROADMAP.md, "Finite syntax and adequacy").
+    choice of its real variables, if the system has ✱12·1 and ✱12·11 when the proof may use them. This is the easy half
+    of adequacy. The other half, that what is a theorem at every family has a finite proof, is not proved
+    (docs/ROADMAP.md, "Finite syntax and adequacy").
   - `QProof.at_kind`: take a kind of thing k: the terms of a type, the classes of things of a kind, the relations of
     things of one kind to things of another, repeated to any height (`Arg`, PM/Star38.lean). If p has a finite proof,
     then p read of things of the kind k in the place of individuals is a theorem of every system with ✱12·1 and ✱12·11.
-    In the reading, f!x with x a thing of the kind k is f{x} by PM's own definition of the thing (✱20·01, ✱20·08,
+    In the reading, fx with x a thing of the kind k is f{x} by PM's own definition of the thing (✱20·01, ✱20·08,
     ✱21·01, ✱21·08), and (x) is a quantifier over the predicative functions that give such things (✱20·07, ✱21·07).
     This is the extensional half of "whatever can be proved for lower types, whether functional or extensional, can also
-    be proved for higher types" (Vol. II, p. xii), for the propositions with a finite proof. The case of ✱12·1 in the
-    proof is what PM proves for classes as ✱20·112 and ✱20·7.
+    be proved for higher types" (Vol. II, p. xii), for the propositions with a finite proof. The cases of ✱12·1 and
+    ✱12·11 in the proof are what PM proves for classes as ✱20·112, ✱20·7 and ✱20·701 to ✱20·703.
   - `ident_at_kind`: x = y, written out by ✱13·01 and read of things of the kind k, is the identity of those things.
 
   Every declaration here uses no axiom.
@@ -55,9 +57,9 @@ set_option genInjectivity false in
 inductive QExpr : List Ty → Type where
   /-- a propositional letter -/
   | letter {Γ : List Ty} (P : String) : QExpr Γ
-  /-- f!x, for a function variable of any order above that of x -/
+  /-- fx, for a function variable f of any order above that of x -/
   | app1 {Γ : List Ty} {a : Ty} {k : Nat} (f : QVar Γ (.fn1 a k)) (x : QVar Γ a) : QExpr Γ
-  /-- f!(x, y) -/
+  /-- f(x, y), likewise -/
   | app2 {Γ : List Ty} {a b : Ty} {k : Nat} (f : QVar Γ (.fn2 a b k)) (x : QVar Γ a) (y : QVar Γ b) : QExpr Γ
   /-- ∼p -/
   | neg {Γ : List Ty} (p : QExpr Γ) : QExpr Γ
@@ -452,7 +454,8 @@ theorem QExpr.extAt2 (A : String → QF V) {Γ : List Ty} : (τ : Ty) → {σ : 
     (Vol. II, p. xii), for propositions with a finite proof: what has a finite proof is a theorem when things of any
     kind k are put for individuals, in every system with ✱12·1 and ✱12·11. The rules of ✱1 and ✱10 carry over as they
     stand. For ✱12·1 the function that ✱12·1 gives at the type of the predicative functions serves, because a finite
-    formula is extensional (`QExpr.atKind_congr`): the argument of ✱20·112. -/
+    formula is extensional (`QExpr.atKind_congr`): the argument of ✱20·112. For ✱12·11 it is the one that ✱12·11 gives,
+    as in ✱20·701. -/
 theorem QProof.at_kind {red : Bool} (k : Arg) (A : String → QF V) : {Γ : List Ty} → {p : QExpr Γ} → QProof red p →
     (ρ : KEnv V k Γ) → QThm S (p.atKind k A ρ)
   | _, _, .mp d e, ρ => .mp (d.at_kind k A ρ) (e.at_kind k A ρ)

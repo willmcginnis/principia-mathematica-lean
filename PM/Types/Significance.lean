@@ -21,11 +21,13 @@ import PM.Types.Examples
   - `Reads.den` and `PReads.den`: what a reading says in the library, sign by sign the library's own macro.
   - `Meaning.unique`: these are the right meanings of the signs for classes and relations. For each operation PM has a
     proposition that says what it is (✱24·104, ✱24·105, ✱52·11, ✱54·101, ✱22·33, ✱22·34, ✱22·35, ✱51·15, ✱40·11, ✱33·13,
-    ✱33·131, ✱33·132, ✱35·1, ✱35·101, ✱35·102, and for the relation R⃗ ✱32·1 with ✱20·33). Take any way T of giving each
-    reading a value for which these propositions are theorems. Then T gives each sign something identical with what is
-    given here, and each formula something equivalent (`Meaning.form`). So what is proved about the formulas does not
-    depend on how the link between these signs and the library was written. ∈, =, ⊂, ∃!, xRy, ∼, ∨ and (x) are read by
-    the library's macros throughout, and what each sign asks of its parts is taken for granted (`Reads`, `PReads`).
+    ✱33·131, ✱33·132, ✱35·1, ✱35·101, ✱35·102, and for the relation R⃗ ✱32·1 with ✱20·33). At values of the letters that
+    predicative functions give, take any way T of giving each reading a value, such that T keeps the letters, that
+    predicative functions give its values, and that these propositions are theorems of them (`Meaning`). Then T gives
+    each sign something identical with what is given here; and if that is so at all such values of the letters, T gives
+    each formula something equivalent (`Meaning.form`). So what is proved about the formulas does not depend on how the
+    link between these signs and the library was written. ∈, =, ⊂, ∃!, xRy, ∼, ∨ and (x) are read by the library's
+    macros throughout, and what each sign asks of its parts is taken for granted (`Reads`, `PReads`).
 
   Limits. The definitions are ours and not PM's. PM defines significance for a propositional function and an argument
   (p. 43), and leaves the types to be gathered from the signs. General function letters φx, classes ẑ(φz) and
@@ -448,7 +450,8 @@ theorem den_meaning {ρ : Env V Γ} (hρ : ∀ n, QThm S (symGiven (ρ n))) : Me
   limCdom _ _ _ _ := qsym35_101 _ _ _ _
   limBoth _ _ _ _ _ := qsym35_102 _ _ _ _ _
 
-/-- **Correctness, sign by sign.** Any values of which PM's propositions hold are identical with the ones given here. -/
+/-- **Correctness, sign by sign.** Where predicative functions give the values of the letters, any values of the signs
+    as `Meaning` asks for them are identical with the ones given here. -/
 theorem Meaning.unique {ρ : Env V Γ} (hρ : ∀ n, QThm S (symGiven (ρ n)))
     {T : (t : Sign) → (k : Arg) → Reads Γ t k → Sym V k} (hT : Meaning S ρ T) : {t : Sign} → {k : Arg} →
     (r : Reads Γ t k) → QThm S (T t k r =ₖ r.den ρ)
@@ -499,9 +502,10 @@ theorem Meaning.unique {ρ : Env V Γ} (hρ : ∀ n, QThm S (symGiven (ρ n)))
         (qextMemCls _ _ _)) (QThm.mp (hT.unique hρ b) (qextHoldsAny _ _ _ _)))
         (QThm.mp (hT.unique hρ c) (qextMemCls _ _ _))) (qiffSymm (qsym35_102 _ _ _ _ _)))
 
-/-- **Correctness, formula by formula.** Read with any values of which PM's propositions hold, a formula asserts
-    something equivalent to what it asserts when it is read as here. ∈, =, ⊂, ∃!, xRy, ∼, ∨ and (x) are read as in the
-    library on both sides (`PReads.under`), so nothing is tested about them. -/
+/-- **Correctness, formula by formula.** Let T give values as `Meaning` asks for them wherever predicative functions
+    give the values of the letters. Read with T, a formula then asserts something equivalent to what it asserts when it
+    is read as here. ∈, =, ⊂, ∃!, xRy, ∼, ∨ and (x) are read as in the library on both sides (`PReads.under`), so
+    nothing is tested about them. -/
 theorem Meaning.form {T : Values V Γ} (hT : ∀ ρ, (∀ n, QThm S (symGiven (ρ n))) → Meaning S ρ (T ρ)) :
     {p : Form} → (r : PReads Γ p) → {ρ : Env V Γ} → (∀ n, QThm S (symGiven (ρ n))) →
     QThm S (iff (r.under T ρ) (r.den ρ))
@@ -523,8 +527,9 @@ end Laws
 /-! ## True whenever it is significant -/
 
 /-- PM says of some propositions that they are true whenever they are significant (pp. 146, 208, 419, 435). In the form
-    this takes here: under every assignment at which p can be read, what it asserts is a theorem, for all values of its
-    letters that predicative functions give, in every system with ✱12·1 and ✱12·11. -/
+    this takes here: under every assignment at which p can be read, what it asserts is a theorem, for all values of the
+    letters of which the system proves that predicative functions give them, in every system with ✱12·1 and ✱12·11. A
+    value is asked for every letter, also for one that does not occur in p; if there is none, nothing is asserted. -/
 def Everywhere (p : Form) : Prop := ∀ ⦃V : Ty → Type⦄ (S : Sys V) [Reducibility S] (Γ : Kinds) (r : PReads Γ p)
   (ρ : Env V Γ), (∀ n, QThm S (symGiven (ρ n))) → QThm S (r.den ρ)
 /-- ∼∼p -/

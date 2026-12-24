@@ -5165,6 +5165,7 @@ import PM
 #print axioms PM.Signif.part65_2
 #print axioms PM.Signif.compat_line65_2
 #print axioms PM.Signif.step65_2
+#print axioms PM.Signif.not_everywhere_line65_2
 #print axioms PM.Signif.compat65_2
 #print axioms PM.Signif.everywhere65_2
 #print axioms PM.Signif.compat64_231_dom
