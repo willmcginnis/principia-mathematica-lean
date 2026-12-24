@@ -159,8 +159,10 @@ Three pages are about the axioms of reducibility themselves:
   [docs/REDUCIBILITY_MAP_RELATIONS.md](docs/REDUCIBILITY_MAP_RELATIONS.md) for ✱30–✱38: of the propositions whose proofs
   here use the axioms, which ones we have shown to be theorems without them, and which we have shown not to be. In the
   axioms' place some functions that PM can be read to call predicative are granted, and the results depend on which. For
-  ✱30–✱38 three readings of "predicative" are compared. On them, with individuals for PM's terms and a predicative
-  function for each class or relation, 114, 155 and 3 of the 471 propositions have no result.
+  ✱30–✱38 three readings of "predicative" are compared: a matrix; for individuals any first-order function; and, as in the
+  Introduction, a function whose apparent variables its arguments presuppose. In our systems for them, with individuals for
+  PM's terms and a predicative function for each class or relation, 336, 251 and 14 of the 471 propositions are not
+  theorems. If classes and relations may also be arguments of functions, the first two numbers are 297 and 230.
 
 Two pages are about types:
 
