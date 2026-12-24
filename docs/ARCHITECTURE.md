@@ -663,7 +663,8 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   function of classes depends, near each argument, on finitely many values of it, with meta code that refutes in it (`falls%`). `CountableValues.lean`: one in which it
   depends on countably many, so that D, R⃗ and R_∈ are given and sg is not (`not_32_2_classes`). `FirstOrderFormulas.lean`, `FirstOrderStruct.lean` and `FirstOrderImages.lean`:
   one in which it is defined by a first-order formula, so that P‘‘‘κ is not given for some P and κ (`not_37_5_classes`). `ClosedClasses.lean`: the structures of
-  `Closed.lean` for the first reading with classes and relations as arguments (`firstFails%`).
+  `Closed.lean` for the first reading with classes and relations as arguments (`firstFails%`). `Twofold.lean`: systems with functions of individuals for arguments
+  and without the statements about classes (`withFunctions`), and a structure in which ✱37·712 and ✱37·713 fail there (`not_37_712_functions_only`).
 - `PM/Types/`: typical ambiguity as a theorem about proofs ([TYPICAL_AMBIGUITY.md](TYPICAL_AMBIGUITY.md)).
   `Raise.lean`: a type put for the type of individuals throughout a derivation of `QThm` (`QThm.raise`,
   `QThm.raise_full`), with the exact condition where there is comprehension (`QThm.raise_iff`) and the four styles.

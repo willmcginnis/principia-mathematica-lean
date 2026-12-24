@@ -114,6 +114,7 @@ import PM.WithoutRed.FiniteValuesByHand
 import PM.WithoutRed.CountableValues
 import PM.WithoutRed.FirstOrderImages
 import PM.WithoutRed.ClosedClasses
+import PM.WithoutRed.Twofold
 -- typical ambiguity as a theorem about derivations, about finite proofs, and for things of any kind in
 -- the place of individuals (docs/TYPICAL_AMBIGUITY.md)
 import PM.Types.Raise

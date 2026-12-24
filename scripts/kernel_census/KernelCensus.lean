@@ -69,7 +69,7 @@ def metatheoryModules : List Name := [`PM.Complete, `PM.Star2, `PM.Systems, `PM.
   `PM.WithoutRed.LimitContexts, `PM.WithoutRed.EmptyGiven, `PM.WithoutRed.WithContexts, `PM.WithoutRed.Uniform,
   `PM.WithoutRed.Classes, `PM.WithoutRed.WithClasses, `PM.WithoutRed.RenamingClasses, `PM.WithoutRed.FiniteValues,
   `PM.WithoutRed.FiniteValuesRelations, `PM.WithoutRed.FiniteValuesByHand, `PM.WithoutRed.CountableValues, `PM.WithoutRed.FirstOrderFormulas,
-  `PM.WithoutRed.FirstOrderStruct, `PM.WithoutRed.FirstOrderImages, `PM.WithoutRed.ClosedClasses,
+  `PM.WithoutRed.FirstOrderStruct, `PM.WithoutRed.FirstOrderImages, `PM.WithoutRed.ClosedClasses, `PM.WithoutRed.Twofold,
   `PM.StylesDiffer, `PM.Models.Tables, `PM.Reducibility.Extension,
   `PM.Reducibility.Combination, `PM.Reducibility.NthOrder, `PM.Reducibility.Classes,
   `PM.Reducibility.ClassTypes, `PM.Reducibility.ExistenceOfClasses, `PM.Reducibility.ClassContrasts,

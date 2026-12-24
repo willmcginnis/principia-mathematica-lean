@@ -110,7 +110,10 @@ What the soundness and consistency theorems show, and what they do not. These li
   that are near enough to it, if the class does not divide them either, and how near is near enough depends on F
   only. In `FiniteValues.struct` and `CountableValues.struct` a predicative function of classes depends, near
   each argument, on finitely many of its values, or on countably many. In `FirstOrder.struct` the predicative
-  functions of individuals, of classes and of relations are defined by first-order formulas.
+  functions of individuals, of classes and of relations are defined by first-order formulas. The last,
+  `Twofold.struct`, is for systems in which functions of individuals stand for arguments and no statements about
+  classes are granted. There the functions ψx̂ that formulas define have a mark, φ!x̂ aside, so that a predicative
+  function can be true of φ!x̂ and false of ψx̂ where the two are true of the same individuals.
 - The collapse model and `twoModel` are extensional, so they validate sentences that are true only
   extensionally. This does not affect soundness, but such a counter-model can never refute a sentence that is
   false only intensionally. `tagModel` is not extensional: two functions with the same truth table and
