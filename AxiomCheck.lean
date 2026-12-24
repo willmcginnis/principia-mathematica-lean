@@ -927,6 +927,11 @@ import PM
 #print axioms PM.KRel.img1
 #print axioms PM.KRel.sumAt
 #print axioms PM.KRel.productAt
+#print axioms PM.check_kind_referents
+#print axioms PM.qkfunSagitta
+#print axioms PM.qrelSagitta
+#print axioms PM.qsym33_21
+#print axioms PM.qdescTurn
 #print axioms PM.check_kind_relations
 #print axioms PM.KFun.ext
 #print axioms PM.KFun.given
