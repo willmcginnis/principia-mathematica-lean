@@ -2148,7 +2148,7 @@
    "definitions",
    "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
   ],
-  "reason": "The identity of *62.51 is turned (qdescTurn). The first of two factors is taken by *3.26. The second of two factors is taken by *3.27. Among the helpers, with the propositions each brings beyond those named before it: qdescTurn: X = Y for two descriptions X and Y gives Y = X, for any two conditions [*13.16, *4.36, *10.11, *10.281, *13.195, *13.15, *13.17, *10.32, *4.2, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *10.23, *2.04, *3.3, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *10.271, *11.11, *11.371]. Steps carried under an apparent variable inside a helper are under-exists glue.",
+  "reason": "The identity of *62.51 is turned by *14.131, which PM does not cite, in its analogue for things of any kind (qdescTurn). The first of two factors is taken by *3.26. The second of two factors is taken by *3.27. Among the helpers, with the propositions each brings beyond those named before it: qdescTurn: *14.131's analogue for things of any kind, from left to right [*13.16, *4.36, *10.11, *10.281, *13.195, *13.15, *13.17, *10.32, *4.2, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *10.23, *2.04, *3.3, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *10.271, *11.11, *11.371]. Steps carried under an apparent variable inside a helper are under-exists glue.",
   "glue": [
    "*10.11",
    "*10.281",
@@ -2222,7 +2222,7 @@
    "definitions",
    "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
   ],
-  "reason": "The identity of *62.51 is turned (qdescTurn). The second of two factors is taken by *3.27. Among the helpers, with the propositions each brings beyond those named before it: qdescTurn: X = Y for two descriptions X and Y gives Y = X, for any two conditions [*3.26, *13.16, *4.36, *10.11, *10.281, *13.195, *13.15, *13.17, *10.32, *4.2, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *10.23, *2.04, *3.3, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *10.271, *11.11, *11.371]. Steps carried under an apparent variable inside a helper are under-exists glue.",
+  "reason": "The identity of *62.51 is turned by *14.131, which PM does not cite, in its analogue for things of any kind (qdescTurn). The second of two factors is taken by *3.27. Among the helpers, with the propositions each brings beyond those named before it: qdescTurn: *14.131's analogue for things of any kind, from left to right [*3.26, *13.16, *4.36, *10.11, *10.281, *13.195, *13.15, *13.17, *10.32, *4.2, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *10.23, *2.04, *3.3, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *10.271, *11.11, *11.371]. Steps carried under an apparent variable inside a helper are under-exists glue.",
   "glue": [
    "*10.11",
    "*10.281",

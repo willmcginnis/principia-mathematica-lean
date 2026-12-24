@@ -519,7 +519,7 @@ Declarations re-checked, and among them those whose check unfolded a constant of
 | not re-checked (inductive types, constructors, recursors, partial or unsafe) | 75 | 221 | 491 | 219 | 384 | 534 | 0 | 394 |
 | rejected | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | unfolded something | 3787 | 222 | 1704 | 305 | 4115 | 4251 | 467 | 2218 |
-| unfoldings in all | 816808 | 5215 | 212179 | 3295 | 824101 | 699706 | 448433 | 569448 |
+| unfoldings in all | 816808 | 5215 | 212179 | 3295 | 824101 | 699706 | 448434 | 569449 |
 | unfolded a constant of the repository | 3764 (779) | 191 (167) | 1352 (816) | · | 3862 (799) | 3862 (919) | 467 (574) | 1943 (733) |
 | unfolded a constant of Lean core | 1377 (186) | 155 (36) | 1091 (207) | 305 (176) | 1637 (229) | 1566 (232) | 246 (147) | 811 (222) |
 | unfolded a definition with hint `abbrev` | 1263 (231) | 201 (147) | 1463 (523) | 215 (90) | 1526 (273) | 1593 (334) | 350 (136) | 1123 (264) |

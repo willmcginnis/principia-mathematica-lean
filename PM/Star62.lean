@@ -14,12 +14,12 @@ import PM.KindReferents
   ✱62·1 is that the two are equivalent.
 
   How each printed ∈ is read.
-  - Where ∈ stands as a relation it is `ϵₖ`: in ∈⃗, ∈⃖, D'∈, ᗡ'∈, ∈̆, ∈ ❘ ∈̆, ∈̆ ❘ ∈, ∈ ❘ R⃗, ∈''κ, ∈², P ❘ ∈, ∈ ↾ κ, R
-    ⪽ ∈ and ∈'α.
-  - Between two letters, as in x ∈ α, α ∈ 1 and Λ ∼∈ κ, it is `∈ₖ`, the old meaning, except that the first ∈ of ✱62·1
-    is the new one. PM says that the new meaning may replace the old "throughout the remainder of this work" (p. 414).
-    The seven other propositions with such an ∈, ✱62·21, ·231, ·4, ·42, ·45, ·52 and ·54, are proved with the new
-    meaning also, under the same premises (`check_star62_new_meaning`).
+  - ∈ between two expressions, as in x ∈ α, α ∈ 1, Λ ∼∈ κ and R'α ∈ α, is that of ✱20, but for the first ∈ of ✱62·1;
+    ∈ by itself, as in D'∈, R ⪽ ∈ and ∈'α, is the relation of ✱62·01. In Lean the one is `∈ₖ` and the other `ϵₖ`.
+    ∈ is also by itself in ∈⃗, ∈⃖, ᗡ'∈, ∈̆, ∈ ❘ ∈̆, ∈̆ ❘ ∈, ∈ ❘ R⃗, ∈''κ, ∈², P ❘ ∈ and ∈ ↾ κ.
+  - PM says that the new meaning may replace the old "throughout the remainder of this work" (p. 414). The seven other
+    propositions with an ∈ between two expressions, ✱62·21, ·231, ·4, ·42, ·45, ·52 and ·54, are proved with the new
+    meaning also, each under the premise that it has here, if it has one (`check_star62_new_meaning`).
   - The small ∈ of ∈_∈ and P_∈ belongs to the sign R_∈ of ✱37·02, `QF.symEps`.
 
   Types. x is a thing of any kind (`Arg`, PM/Star38.lean), α a class of such things and κ a class of such classes. The
@@ -364,13 +364,13 @@ theorem q62_52 [Reducibility S] (α : Sym V (.cls k)) :
     QThm S (QF.and (iff (symE (ϵₖ ʻₖ α)) (α ∈ₖ 𝟏ₖ)) (iff (α ∈ₖ 𝟏ₖ) (symE (ιₖ̆ₖ ʻₖ α)))) :=
   qandI (qiffTrans (Kind.exists1Congr (Φ' := fun x => x ∈ₖ α) fun φ => q62_1 (Arg.app k φ) α) (qiffSymm (q52_11 α)))
     (q52_15 α)
-/-- ✱62·53 `⊢ : E!∈'α . ⊃ . ∈'α = ῐ'α` [✱62·51·52] The identity of ✱62·51 is turned (`qdescTurn`). Nothing is asked of
-    α. -/
+/-- ✱62·53 `⊢ : E!∈'α . ⊃ . ∈'α = ῐ'α` [✱62·51·52] The identity of ✱62·51 is turned by ✱14·131 for things of any kind
+    (`qdescTurn`), which PM does not cite. Nothing is asked of α. -/
 theorem q62_53 [Reducibility S] (α : Sym V (.cls k)) : QThm S (imp (symE (ϵₖ ʻₖ α))
     (symDesc (ϵₖ ʻₖ α) fun x => symDesc (ιₖ̆ₖ ʻₖ α) fun y => x =ₖ y)) :=
   have h := q62_52 (S := S) α
   qsyl (qsyl (qsyl (qiffMp (QThm.mp h (QL.t3_26 _ _))) (qiffMp (QThm.mp h (QL.t3_27 _ _)))) (q62_51 α)) (qdescTurn _ _)
-/-- ✱62·54 `⊢ : α ∈ 1 . ⊃ . ∈'α = ῐ'α` [✱62·51·52] As ✱62·53. -/
+/-- ✱62·54 `⊢ : α ∈ 1 . ⊃ . ∈'α = ῐ'α` [✱62·51·52] As ✱62·53, with ✱14·131 likewise. -/
 theorem q62_54 [Reducibility S] (α : Sym V (.cls k)) : QThm S (imp (α ∈ₖ 𝟏ₖ)
     (symDesc (ϵₖ ʻₖ α) fun x => symDesc (ιₖ̆ₖ ʻₖ α) fun y => x =ₖ y)) :=
   qsyl (qsyl (qiffMp (QThm.mp (q62_52 α) (QL.t3_27 _ _))) (q62_51 α)) (qdescTurn _ _)
@@ -407,32 +407,36 @@ theorem q62_57 [Reducibility S] : QThm S ((ιₖ : Sym V (.rel (.cls k) k))̆ₖ
 /-! ## The new meaning of ∈ -/
 /-- For terms ϵₖ is x̂α̂(x ∈ α) in the notation of the earlier files. -/
 theorem check_star62_01 (a : Ty) : @symMembership V (.ind a) = fun (x : V a) (α : V a → QF V) => x ∈ α := rfl
-/-- ✱62·21, ·231, ·4, ·42, ·45, ·52 and ·54, in this order, with every ∈ that their formulas have between two letters
-    in the new meaning, under the premises that they have with the old. The signs s'κ, ᗡ'R, 1 and the others are those
-    of the propositions, with the old ∈ in their definitions. -/
-theorem check_star62_new_meaning [Reducibility S] {x : Sym V k} (hx : QThm S (symGiven x)) (α : Sym V (.cls k))
-    {κ : Sym V (.cls (.cls k))} (hκ : QThm S (symGiven κ)) {R : Sym V (.rel k (.cls k))} (hR : QThm S (symGiven R)) :
-    QThm S (symDesc (ϵₖ⃖ₖ ʻₖ x) fun κ => κ =ₖ fun α => symHolds x ϵₖ α) ∧
-    QThm S (iff (symDesc (ᗡₖ ʻₖ (ϵₖ : Sym V (.rel k (.cls k)))) fun μ => κ ⊂ₖ μ) (.neg (symHolds Λₖ ϵₖ κ))) ∧
-    QThm S (ϵₖ ↾ₖ κ =ₖ fun x α => QF.and (symHolds x ϵₖ α) (symHolds α ϵₖ κ)) ∧
-    QThm S (imp (.neg (symHolds Λₖ ϵₖ κ)) (symDesc (ᗡₖ ʻₖ (ϵₖ ↾ₖ κ)) fun lam => lam =ₖ κ)) ∧
-    QThm S (iff (QF.and (R ⪽ₖ ϵₖ) (symDesc (ᗡₖ ʻₖ R) fun β => E‼ₖ R ʻʻ β))
-      (symAll fun α => imp (symDesc (ᗡₖ ʻₖ R) fun β => symHolds α ϵₖ β)
-        (symDesc (R ʻₖ α) fun x => symHolds x ϵₖ α))) ∧
-    QThm S (QF.and (iff (symE (ϵₖ ʻₖ α)) (symHolds α ϵₖ 𝟏ₖ)) (iff (symHolds α ϵₖ 𝟏ₖ) (symE (ιₖ̆ₖ ʻₖ α)))) ∧
-    QThm S (imp (symHolds α ϵₖ 𝟏ₖ) (symDesc (ϵₖ ʻₖ α) fun x => symDesc (ιₖ̆ₖ ʻₖ α) fun y => x =ₖ y)) :=
+/-- ✱62·21, ·231, ·4, ·42, ·45, ·52 and ·54, in this order, with the new meaning for every ∈ that their formulas have
+    between two expressions. ✱62·21, ·42 and ·45 have the premise that they have above, and the other four have none.
+    An ∈ in the definition of another sign, as of ⊂, ↾ and E!!R''β, stays the old one. -/
+theorem check_star62_new_meaning [Reducibility S] :
+    (∀ x : Sym V k, QThm S (symGiven x) → QThm S (symDesc (ϵₖ⃖ₖ ʻₖ x) fun κ => κ =ₖ fun α => symHolds x ϵₖ α)) ∧
+    (∀ κ : Sym V (.cls (.cls k)),
+      QThm S (iff (symDesc (ᗡₖ ʻₖ (ϵₖ : Sym V (.rel k (.cls k)))) fun μ => κ ⊂ₖ μ) (.neg (symHolds Λₖ ϵₖ κ)))) ∧
+    (∀ κ : Sym V (.cls (.cls k)), QThm S (ϵₖ ↾ₖ κ =ₖ fun x α => QF.and (symHolds x ϵₖ α) (symHolds α ϵₖ κ))) ∧
+    (∀ κ : Sym V (.cls (.cls k)), QThm S (symGiven κ) →
+      QThm S (imp (.neg (symHolds Λₖ ϵₖ κ)) (symDesc (ᗡₖ ʻₖ (ϵₖ ↾ₖ κ)) fun lam => lam =ₖ κ))) ∧
+    (∀ R : Sym V (.rel k (.cls k)), QThm S (symGiven R) →
+      QThm S (iff (QF.and (R ⪽ₖ ϵₖ) (symDesc (ᗡₖ ʻₖ R) fun β => E‼ₖ R ʻʻ β))
+        (symAll fun α => imp (symDesc (ᗡₖ ʻₖ R) fun β => symHolds α ϵₖ β)
+          (symDesc (R ʻₖ α) fun x => symHolds x ϵₖ α)))) ∧
+    (∀ α : Sym V (.cls k),
+      QThm S (QF.and (iff (symE (ϵₖ ʻₖ α)) (symHolds α ϵₖ 𝟏ₖ)) (iff (symHolds α ϵₖ 𝟏ₖ) (symE (ιₖ̆ₖ ʻₖ α))))) ∧
+    (∀ α : Sym V (.cls k),
+      QThm S (imp (symHolds α ϵₖ 𝟏ₖ) (symDesc (ϵₖ ʻₖ α) fun x => symDesc (ιₖ̆ₖ ʻₖ α) fun y => x =ₖ y))) :=
   have m := fun {j : Arg} (X : Sym V j) (β : Sym V (.cls j)) => q62_1 (S := S) X β
-  ⟨(qrelRelata ϵₖ).is hx, qiffTrans (q62_231 κ) (qiffNeg (qiffSymm (m _ κ))),
-    QThm.mp (q10_11 fun _ => q10_11 fun θ => qandCongrR _ (qiffSymm (m (Arg.app (.cls k) θ) κ)))
+  ⟨fun _ hx => (qrelRelata ϵₖ).is hx, fun κ => qiffTrans (q62_231 κ) (qiffNeg (qiffSymm (m _ κ))),
+    fun κ => QThm.mp (q10_11 fun _ => q10_11 fun θ => qandCongrR _ (qiffSymm (m (Arg.app (.cls k) θ) κ)))
       ((Arg.isRel k (.cls k)).eqOf (qgivenLimCdom ϵₖ κ) fun x α => QF.and (symHolds x ϵₖ α) (symHolds α ϵₖ κ)),
-    qsyl (qiffMp (qiffNeg (m _ κ))) (q62_42 hκ),
-    qiffTrans (q62_45 hR) (q10_11_271 fun θ => qiffTrans
+    fun κ hκ => qsyl (qiffMp (qiffNeg (m _ κ))) (q62_42 hκ),
+    fun R hR => qiffTrans (q62_45 hR) (q10_11_271 fun θ => qiffTrans
       (QThm.mp (qdescIff _ fun _ => qiffSymm (m _ _)) (QL.t4_84 _ _ _))
       (QThm.mp (qdescIff (G := fun x => x ∈ₖ Arg.app (.cls k) θ) (G' := fun x => symHolds x ϵₖ (Arg.app (.cls k) θ))
         (R ʻₖ Arg.app (.cls k) θ) fun _ => qiffSymm (m _ _)) (QL.t4_85 _ _ _))),
-    qandI (qiffTrans (QThm.mp (q62_52 α) (QL.t3_26 _ _)) (qiffSymm (m α 𝟏ₖ)))
+    fun α => qandI (qiffTrans (QThm.mp (q62_52 α) (QL.t3_26 _ _)) (qiffSymm (m α 𝟏ₖ)))
       (qiffTrans (m α 𝟏ₖ) (QThm.mp (q62_52 α) (QL.t3_27 _ _))),
-    qsyl (qiffMp (m α 𝟏ₖ)) (q62_54 α)⟩
+    fun α => qsyl (qiffMp (m α 𝟏ₖ)) (q62_54 α)⟩
 /-- ✱62·4 with the new meaning for its x ∈ α only: ∈ ↾ κ is by ✱35·02 the relation on the right, and the identity is
     ✱21·2, as in PM's hint. -/
 theorem check_star62_4_hint [Reducibility S] (κ : Sym V (.cls (.cls k))) :
@@ -488,19 +492,19 @@ theorem not_qthm_star62_2_without_given (S : Sys tagModel.den) :
     ¬ ∀ α : Sym tagModel.den (.cls cl), QThm S (symDesc (ϵₖ⃗ₖ ʻₖ α) fun β => β =ₖ α) := fun h =>
   haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
   not_qthm_tagExpr_given _ (qneedDesc (qthm_withRed (h taggedCls)))
-/-- ✱62·21 is not a theorem for every Lean function x of a class of classes, in any system: it is a proposition about
-    ∈⃖'x. -/
+/-- ✱62·21 is not a theorem for every Lean function x of the type of a class of classes, in any system: it is a
+    proposition about ∈⃖'x. -/
 theorem not_qthm_star62_21_without_given (S : Sys tagModel.den) :
     ¬ ∀ x : Sym tagModel.den (.cls cl), QThm S (symDesc (ϵₖ⃖ₖ ʻₖ x) fun κ => κ =ₖ fun α => x ∈ₖ α) := fun h =>
   haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
   not_qthm_tagExpr_given _ (qneedDesc (qthm_withRed (h taggedCls)))
-/-- ✱62·26 is not a theorem for every Lean function R of two classes, in any system: the identity asserts that some φ!
-    gives R. -/
+/-- ✱62·26 is not a theorem for every Lean function R of the type of a relation between classes, in any system: the
+    identity asserts that some φ! gives R. -/
 theorem not_qthm_star62_26_without_given (S : Sys tagModel.den) :
     ¬ ∀ R : Sym tagModel.den (.rel cl cl), QThm S (R =ₖ ϵₖ ❘ₖ R⃗ₖ) := fun h =>
   haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
   not_qthm_taggedRel_given _ (QThm.mp (qthm_withRed (h taggedRel)) (qeqGivenL _ _))
-/-- ✱62·31 is not a theorem for every Lean function κ, in any system: it is a proposition about the referents of κ. -/
+/-- ✱62·31 is not a theorem for every Lean function κ, in any system: it is a proposition about ∈²⃗'κ. -/
 theorem not_qthm_star62_31_without_given (S : Sys tagModel.den) :
     ¬ ∀ κ : Sym tagModel.den (.cls cl), QThm S (symDesc (ϵ²ₖ⃗ₖ ʻₖ κ) fun α => α =ₖ sʻκ) := fun h =>
   haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
@@ -513,8 +517,9 @@ theorem not_qthm_star62_42_without_given (S : Sys tagModel.den) :
   haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
   not_qthm_tagExpr_given _ (qneedImp (qthm_withRed (h taggedCls)) (qdescOut _ fun _ => qeqGivenR _ _)
     (QThm.mp (qmemGivenR _ taggedCls) (QL.t2_16 _ _)))
-/-- ✱62·45 is not a theorem for every Lean function R of a class and a class of classes, in any system: if no φ! gives
-    R, then α ∈ ᗡ'R is false for every α, so that the right member holds, and E!!R''ᗡ'R asserts that one does. -/
+/-- ✱62·45 is not a theorem for every Lean function R of the type of a relation of classes to classes of classes, in any
+    system: if no φ! gives R, then α ∈ ᗡ'R is false for every α, so that the right member holds, and E!!R''ᗡ'R asserts
+    that one does. -/
 theorem not_qthm_star62_45_without_given (S : Sys tagModel.den) :
     ¬ ∀ R : Sym tagModel.den (.rel cl (.cls cl)),
       QThm S (iff (QF.and (R ⪽ₖ ϵₖ) (symDesc (ᗡₖ ʻₖ R) fun β => E‼ₖ R ʻʻ β))

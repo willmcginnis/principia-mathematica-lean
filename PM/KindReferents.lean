@@ -1,11 +1,11 @@
 import PM.KindParts
 /-!
-  For ✱62: sg for things of any kind, ✱33·21 for classes, and the identity of two descriptions turned.
+  For ✱62: sg for things of any kind, ✱33·21 for classes, and ✱14·131 for descriptions of any kind.
 
   ✱62·34 is about sg'(P ❘ ∈), and ✱32·03 has sg for relations between terms only (PM/Star32.lean). The Dem. of ✱62·5
   and the last lines of that of ✱62·57 need D'R = ᗡ'R̆ (✱33·21) for ι, a relation of classes to things. ✱62·53 and
-  ✱62·54 have ∈'α = ῐ'α, where ✱62·51 has ῐ'α = ∈'α. Each is proved here for any kinds of the list `Arg`
-  (PM/Star38.lean). No sign of the system, no rule and no primitive is added.
+  ✱62·54 have ∈'α = ῐ'α, where ✱62·51 has ῐ'α = ∈'α, and ✱14·131 turns the one into the other. Each is proved here for
+  any kinds of the list `Arg` (PM/Star38.lean). No sign of the system, no rule and no primitive is added.
 -/
 namespace PM
 open QF
@@ -44,8 +44,8 @@ theorem qsym33_21 [Reducibility S] (R : Sym V (.rel k l)) : QThm S (symDomCls R 
     (qiffTrans (q10_11_281 fun θ => qiffSymm (qsym31_11 R (Arg.app k φ) (Arg.app l θ)))
       (qiffSymm (qsym33_131 R̆ₖ (Arg.app k φ))))
 
-/-- `(ιX)(ΦX) = (ιY)(ΨY) . ⊃ . (ιY)(ΨY) = (ιX)(ΦX)`, for any Φ and Ψ; in each identity the description written first
-    has the larger scope. -/
+/-- ✱14·131 for descriptions of any kind, from left to right: `(ιX)(ΦX) = (ιY)(ΨY) . ⊃ . (ιY)(ΨY) = (ιX)(ΦX)`, for any
+    Φ and Ψ. In each identity the description written first has the larger scope, as in `q14_131`. -/
 theorem qdescTurn [Reducibility S] (Φ Ψ : Sym V k → QF V) :
     QThm S (imp (symDesc Φ fun X => symDesc Ψ fun Y => X =ₖ Y) (symDesc Ψ fun Y => symDesc Φ fun X => Y =ₖ X)) :=
   Kind.qex2Elim fun θ η => qsyl (qcomp (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _)) (qcomp (QL.t3_26 _ _)

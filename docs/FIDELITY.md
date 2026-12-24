@@ -705,16 +705,16 @@ variable that the formula does not show.
 **✱62** (28 propositions; `star62_ledger.json`), as recorded: ✱62 0 / 28 of 28. PM gives 21 a Dem. and seven a hint. PM uses one
 sign for ∈ as ✱20 defines it and for the relation of ✱62·01, and says that this cannot lead to harmful confusions (p. 414). Lean has a
 sign for each, `∈ₖ` and `ϵₖ`.
-- **Which is used where.** ∈ between two letters, as in x ∈ α, is that of ✱20, but for the first ∈ of ✱62·1. Everywhere else, as
-  in D'∈, R ⪽ ∈ and ∈'α, it is the relation, except that the small ∈ of ∈_∈ and P_∈ belongs to the sign R_∈ of ✱37·02. PM says that
-  the new meaning may replace the old from here on. `check_star62_new_meaning` proves the seven other propositions that have an ∈
-  between two letters with the new meaning there too.
+- **Which is used where.** ∈ between two expressions, as in x ∈ α, α ∈ 1, Λ ∼∈ κ and R'α ∈ α, is that of ✱20, but for the first ∈ of
+  ✱62·1; ∈ by itself, as in D'∈, R ⪽ ∈ and ∈'α, is the relation of ✱62·01. The small ∈ of ∈_∈ and P_∈ belongs to the sign R_∈ of
+  ✱37·02. PM says that the new meaning may replace the old from here on. `check_star62_new_meaning` proves the seven other
+  propositions that have an ∈ between two expressions with the new meaning there too.
 - **✱62·1.** It says that the two are equivalent. In 21 of the other 27 proofs it is used in the lines that PM takes without it.
 - **∈².** PM calls it "strictly meaningless", since ∈ relates things of one type to things of another, and allows it if the two ∈ of
   ∈ ❘ ∈ are taken at different types (p. 416). Here the kind of the members is a parameter of ϵₖ, and the two have different ones.
 
 No row is `pm-lines`. Most of the propositions cited are used in their forms for things of any kind, which ask for more than PM cites,
-and ✱62·53 and ✱62·54 turn the identity of ✱62·51. Larger departures:
+and ✱62·53 and ✱62·54 turn the identity of ✱62·51 by ✱14·131 for things of any kind, which PM does not cite. Larger departures:
 - ✱62·4: PM's ✱21·2 would prove it with the new meaning for its x ∈ α (`check_star62_4_hint`). With the old one it is had by ✱62·1 and
   ✱21·13.
 - ✱62·24: ✱11·57 is not needed.
@@ -1482,9 +1482,9 @@ In ✱62 every formula is the printed one. Six have a premise that PM does not p
 
   The numbered statements of the transcription agree with the print. In the summary (p. 414) it has an accented epsilon in three
   places for the ∈′ that PM uses there for the new meaning, and a full stop for the raised point in the numbers ✱62·2, ✱62·231, ✱62·26,
-  ✱62·3 and ✱62·42. In the Dem. of ✱62·34 it has lost the braces of x̂{x(P ❘ ∈)β}. Its mark for p. 418 stands before the remark on
-  ✱62·45, which is printed on p. 417. In the scan of the second edition (1925, pp. 395–399) no numbered statement is changed. Awaiting
-  a human check.
+  ✱62·3 and ✱62·42. On the same page it has ϵ in some places and ∈ in others for the one sign ∈ of the print. In the Dem. of
+  ✱62·34 it has lost the braces of x̂{x(P ❘ ∈)β}. Its mark for p. 418 stands before the remark on ✱62·45, which is printed on p. 417. In
+  the scan of the second edition (1925, pp. 395–399) no numbered statement is changed. Awaiting a human check.
 
 </details>
 
