@@ -36,6 +36,9 @@ not be admitted unless every significant interpretation is true" (Vol. II, p. 12
 4. *Three citations.* The Dem.s of ✱63·391, ✱64·62 and ✱64·63 each cite a proposition for a part of it. That part can be
    read at all the types they need, and the whole cannot ([below](#three-citations-of-which-a-part-is-used)).
 
+PM's law for the indices of t, tᵐ'tⁿ'κ = tᵐ⁺ⁿ'κ with suffixes counted as negative (p. 421), is proved for all indices on
+[a page of its own](TYPE_INDICES.md), with the types at which each side can be read.
+
 **What this rests on**
 
 - *The types that this library gives to the signs*, listed in

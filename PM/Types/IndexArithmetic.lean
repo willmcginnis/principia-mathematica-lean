@@ -1082,6 +1082,7 @@ inductive Compare where
   | has
   /-- w'y ⊂ v'x -/
   | sup
+set_option genInjectivity false in
 /-- v'x and w'y compared; x and y are letters. -/
 structure Atom where
   /-- the way -/
