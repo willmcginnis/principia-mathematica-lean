@@ -101,7 +101,7 @@ Why a rule proved as a theorem is sound:
 - **The name keeps PM's classification visible**, so a reader of a card that is a Lean `theorem` sees from
   `_rule` that PM states it as a rule.
 
-Not exported, so not named yet: all of ✱30–✱38, ✱40–✱43, ✱50–✱56 and ✱60–✱62; ✱1·1 (the constructor `PM.Thm.mp`), ✱1·11, ✱1·7–✱1·72
+Not exported, so not named yet: all of ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70 and ✱71; ✱1·1 (the constructor `PM.Thm.mp`), ✱1·11, ✱1·7–✱1·72
 (formation: the type of formulas), ✱3·03, ✱9·14 and ✱9·15, and the other rules of data/vol1_items.json that no
 declaration states under its number. `tests/test_export_names.py` checks this table: it lists exactly the exported `_rule`
 names, and each file and line declares the theorem named.
