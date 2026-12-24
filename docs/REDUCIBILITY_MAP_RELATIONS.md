@@ -6,12 +6,15 @@ PM proves ✱30 to ✱38, on descriptive functions and on relations, with the he
 both away, and grant only the functions that PM calls *predicative*. Which of the propositions are still theorems? That depends on what a
 predicative function is, and PM can be read on this in [three ways](#what-pm-says-and-where).
 
-**For given classes and relations, with individuals for PM's terms, the system that we take for the Introduction's reading proves 454 of the
-471 propositions whose proofs in this library use the axioms. We have shown that [14 are not](#the-14-that-fail-on-the-third-reading)
-theorems of it, among them ✱37·351 and ✱38·1. Three have no recorded result.** ✱33·13, x ∈ D‘R . ≡ . (∃y) . xRy, is a theorem of that
-system, and of neither of the two that we draw from ✱12. A class or a relation is *given* if its defining function agrees with some
-predicative function. With the axioms the three readings give the same theorems (`same_with_axioms`; a name in this type is that of a
-theorem of this library, which Lean has checked). PM has the axioms, and none of this is an objection to it.
+**With individuals for PM's terms, and a variable for a predicative function in place of each letter for a class or a relation, the system
+that we take for the Introduction's reading proves 454 of the 471 propositions whose proofs in this library use the axioms. We have shown
+that [14 are not](#the-14-that-fail-on-the-third-reading) theorems of it, among them ✱37·351 and ✱38·1. Three have no recorded result.**
+✱33·13, x ∈ D‘R . ≡ . (∃y) . xRy, is a theorem of that system, and of neither of the two that we draw from ✱12. In those two many
+more propositions have no recorded result. With the axioms the three readings give the same theorems (`same_with_axioms`; a name in this
+type is that of a theorem of this library, which Lean has checked). PM has the axioms, and none of this is an objection to it.
+
+Letters for which such a variable is put are called *predicative* below. A class or a relation is *given* if its defining function agrees
+with some predicative function.
 
 For each reading we take a formal system with the logic of ✱1 to ✱11 and PM's definitions. We leave out the axioms, and grant comprehension
 for a stated collection of formulas: for each of them there is a φ! that agrees with it at every argument. This is our addition, and what we
@@ -20,8 +23,9 @@ can depend:
 
 - The second and the third system have no general rule by which F!(φ!ẑ, x), F and φ being assigned, is a predicative function of x.
 - A statement F!{x̂(xRy)} about the class of the terms that have the relation R to y is not in general granted as a predicative function of
-  y, in any of the three. If the third system granted it for every F and R, four of the 14 would be theorems of it: ✱37·71·711·712·713
-  (`given_37_71` to `given_37_713`).
+  y, in any of the three, nor is F!{ŷ(xRy)} as one of x. If the third system granted the first for every F and R, the second would be
+  given too, by way of the converse of R (`context_conv`), and four of the 14 would be theorems of it: ✱37·71 and ✱37·712 by the first
+  (`given_37_71`, `given_37_712`), ✱37·711 and ✱37·713 by the second (`given_37_711`, `given_37_713`).
 
 | Reading used to choose the formulas admitted to comprehension, subject to these restrictions | Not theorems | Theorems | No result recorded |
 |---|---|---|---|
@@ -44,11 +48,11 @@ predicative function of an individual is, from some b on, true of all the b's or
 second b. With classes for functions, this is how the sum s‘κ is defined (✱40·02), and R‘‘κ in ✱37·351 is a class of the same kind.
 
 **What this shows.** The counterexamples distinguish having each class separately from having the relation that assigns it. On the second
-reading the class x̂{(∃y) . xRy} is given for every given relation R between individuals (`dom_onIndividuals`). The relation D need not be
-given (`not_D_onIndividuals`), and D‘R need not exist (✱33·12). They also show how familiar laws of relations can fail even when every
-letter stands for a given class or relation, as the associative law ✱34·21 does on the first.
+reading the class x̂{(∃y) . xRy} is given for every predicative relation R between individuals (`dom_onIndividuals`). The relation D need
+not be given (`not_D_onIndividuals`), and D‘R need not exist (✱33·12). They also show how familiar laws of relations can fail even when
+every letter for a class or a relation is predicative, as the associative law ✱34·21 does on the first.
 
-[REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md) asks the same of ✱12 to ✱25. There no proposition fails for given relations and classes if
+[REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md) asks the same of ✱12 to ✱25. There no proposition fails for predicative letters if
 matrices are granted: what fails, fails where a letter may stand for any function.
 
 ## The 14 that fail on the third reading
@@ -224,7 +228,7 @@ This page does not choose between the readings.
 
 As in [the map of ✱12 to ✱25](REDUCIBILITY_MAP.md#what-is-granted-in-place-of-the-axioms), the axioms ✱12·1 and ✱12·11 are taken away, and
 for each formula ψx on a stated list (∃φ) : ψx . ≡ₓ . φ!x is granted, and likewise for two arguments. We call this *comprehension*.
-*Predicative letters* are letters for classes and relations that are given: a variable for a predicative function is put for each. Two kinds
+*Predicative letters* are letters for classes and relations for each of which a variable for a predicative function is put. Two kinds
 of function are not on the lists: F!(φ!ẑ, x) as a function of x, F and φ being assigned, on the second reading and on the third; and on all
 three F!{x̂(xRy)} as a function of y, and F!{ŷ(xRy)} as a function of x. What PM says of them, and what depends on them, is said
 [at the end of this section](#how-close-these-systems-are-to-pms-words).
@@ -233,7 +237,7 @@ three F!{x̂(xRy)} as a function of y, and F!{ŷ(xRy)} as a function of x. What 
 |---|---|---|
 | nothing | nothing | nothing |
 | **1**, matrices | a restricted collection of matrices, without F!(φ!ẑ, x) for a function of x (`Low false`) | one of three bounds. **(f)**: as predicative functions of classes, relations and other functions, matrices only; functions of individuals are not limited (`MatricesOnly`). **(x)**: as predicative functions of individuals, matrices only, F!(φ!ẑ, x) with F and φ assigned being one; functions that take only functions are not limited (`MatrixIndividuals`). **(e)**: the same as (x), but functions of individuals may have apparent variables for individuals (`IndividualsOnly .first`) |
-| **2**, for individuals first-order functions | the same; for ✱38·2 also P‘‘α for given P and α, between individuals | (f), or the (e) of the row above |
+| **2**, for individuals first-order functions | the same; for ✱38·2 also P‘‘α for predicative P and α, between individuals | (f), or the (e) of the row above |
 | **3**, what the argument presupposes | also each formula written out with apparent variables for individuals, in which what is applied is of the order next above its arguments' at most, and predicative if it is applied to one of its arguments or to an apparent variable (`Presupposes .individuals`). For the proofs marked (p) also those with apparent variables for functions that an argument presupposes (`Presupposes .presupposed`) | for predicative letters, **(e)**: as predicative functions of one or of two individuals, functions with no apparent variables but individuals, among which F!(φ!ẑ, x) with F and φ assigned is not counted; functions that take a function are not limited (`IndividualsOnly .second`). For ✱38·3 [above](#where-a-class-or-a-function-stands-for-an-individual), **(o)**: as predicative functions of arguments of order 2 at most, formulas as in the middle column whose apparent variables are of no higher order than an argument; functions of arguments of higher order are not limited (`UpToTwo`, which also asks for the matrices of row 1, so that the condition on ♀ is a theorem). For a letter for any function, (e) if the proposition fails already for a predicative one, and otherwise everything written out from matrices, with apparent variables of any type (`WrittenOnly`) |
 
 - **Each label is a theorem about all the systems within its bound, and so about the reading's own system.** The first reading is the system

@@ -8,7 +8,8 @@ There are two commands ([How to run](#how-to-run), [Where it runs](#where-it-run
 
 - `python3 scripts/mutation/mutate.py --quick`, on a sample, is a step of `tests/run_all.sh` and a check an export must pass
   before upload;
-- `python3 scripts/mutation/mutate.py --full`, on all the statements, is a step of `scripts/release_check.sh`.
+- `python3 scripts/mutation/mutate.py --full`, on all the statements [that the check takes](#what-it-checks), is a step of
+  `scripts/release_check.sh`.
 
 Lean checks a proof against the statement supplied. We change the statement and ask whether the original proof still
 fits. A surviving change may be an equivalent reformulation. A proof that Lean accepts can still have a statement that
@@ -110,8 +111,9 @@ where ∼p is negated and where the p in it is; each is counted.
 Each mutant gets two results:
 
 - **Does the original proof term check against it?** `Kernel.check` infers the proof's type once, and
-  the kernel's `Kernel.isDefEq` compares it with the mutant, after both are brought to normal form by
-  the kernel's own reductions ([below](#how-a-mutant-is-compared)). The answer is *accepted*, *rejected*, or
+  the kernel's `Kernel.isDefEq` compares it with the mutant. Where an audit of the two permits it, both are first
+  brought to normal form by the kernel's own reductions. Otherwise they are compared directly, as for 33 of the 36 statements
+  of ✱9 ([below](#how-a-mutant-is-compared)). The answer is *accepted*, *rejected*, or
   *not decided*, when the kernel is stopped before it has one ([below](#not-decided)).
 - **Is it a tautology?** This uses the repository's own test `F.isTaut`. It runs as compiled code in quick mode and by
   kernel reduction otherwise. From
@@ -534,7 +536,8 @@ theorems with a suffix or in a namespace of their own are not taken. The run too
 meta-program, on a machine doing other work, with a maximum resident set of 1.2 GiB.
 
 Release 11.0.0 adds to that code the classes of p. 60 and the map of ✱30 to ✱38. Neither has a statement that Part 2
-takes. The quick run on the whole release finds none of 7034 hypotheses unused in 6232 theorems. For this release the
+takes. The quick run on the whole release finds none of 7034 hypotheses unused in 6232 theorems. The recompilation of
+Part 1 has not been made on the hypotheses that they add. For this release the
 search for a hypothesis in a proof was changed: a subterm that occurs at many places is searched once. In the proofs of
 that map subterms are repeated so often that the quick run took 727 s without the change, and 31 s with it, on a
 machine doing other work. The 7519 records of the two runs are the same but for their times.
@@ -711,7 +714,7 @@ No fidelity problem was found.
 ## How to run
 
 ```
-python3 scripts/mutation/mutate.py --quick   # about 10 s idle, under a minute loaded; in tests/run_all.sh
+python3 scripts/mutation/mutate.py --quick   # 31 s in release 11.0.0, on a machine doing other work; in tests/run_all.sh
 python3 scripts/mutation/mutate.py --full    # about 39 minutes with 2 jobs, see Results (--jobs N); in scripts/release_check.sh
 python3 scripts/mutation/mutate.py --compare-methods [--modules M,…] [--only D,…] [--skip D,…]
 ```

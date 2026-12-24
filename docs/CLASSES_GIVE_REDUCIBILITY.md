@@ -8,8 +8,10 @@ variables.) *Principia* remarks that if there are classes, this can be proved (p
 satisfy φ. Then φx is equivalent to "x belongs to α", and that is predicative. In our calculus the rule of *comprehension*
 then gives us some f!x equivalent to it.
 
-**The remark is right if "x belongs to α" is of the lowest order, whatever function α came from.** PM says that it is
-(p. 173). If classes and relations count as one order higher, ✱12·1 is not a theorem.
+**The remark is right if "x belongs to α" is of the lowest order for x, whatever function α came from.** PM calls it "a
+predicative function of x" (p. 60) and "of the first order" (p. 173). We take it to be of the lowest order for an x of any
+type. If classes and relations, and with them x ∈ α and xRy, all count as one order higher, ✱12·1 is not a theorem of our
+system.
 
 *Example.* "Napoleon had all the predicates that make a great general" speaks of all predicates, so it is not itself a
 predicate of Napoleon (p. 59). If there is a class of those who have all these predicates, "Napoleon belongs to it" is

@@ -35,7 +35,7 @@ predicative function of φ!ẑ and x ([below](#classes-and-relations)).
 The page covers ✱12 to ✱25. [REDUCIBILITY_MAP_RELATIONS.md](REDUCIBILITY_MAP_RELATIONS.md) asks the same of ✱30 to ✱38.
 There much turns on which functions count as predicative, and in the system for each reading some propositions are not
 theorems without the axioms. The library also has ✱40 to ✱43 and ✱50 to ✱56. The programs that find the labels have not
-been run on those chapters, and neither page says anything of them.
+been run on those chapters, and neither map classifies their propositions.
 
 ## What is granted in place of the axioms
 

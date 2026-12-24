@@ -134,19 +134,23 @@ The types are PM's 1910 ramified types, with functions of one and two arguments.
 
 The project's design principles are in [docs/PRINCIPLES.md](docs/PRINCIPLES.md). One of them:
 where PM asserts something about its own system (that two methods are equivalent, that proofs
-carry over "by merely repeating previous proofs"), the assertion is checked in Lean, not adopted;
-[docs/PM_CLAIMS.md](docs/PM_CLAIMS.md) lists these claims and their status. One does not hold as stated: PM's
+carry over "by merely repeating previous proofs"), the project aims to check the assertion in Lean.
+[docs/PM_CLAIMS.md](docs/PM_CLAIMS.md) lists these claims, and says which are checked, which are assumed and
+which are still open. One does not hold as stated: PM's
 two definitions of "predicative" (p. 56 and p. 172) disagree on some functions PM writes, though with the
 axiom of reducibility they derive the same theorems (row B4).
 
-Three pages are about the axiom of reducibility itself:
+Three pages are about the axioms of reducibility themselves:
 
 - [docs/CLASSES_GIVE_REDUCIBILITY.md](docs/CLASSES_GIVE_REDUCIBILITY.md): PM remarks that the axiom can be proved if there
-  are classes (p. 60). On the assumptions stated there it can, and for some changes of them there are counter-examples.
+  are classes (p. 60). It can, if every function determines a class, if "x belongs to α" is of the lowest order for x, and if
+  a rule of comprehension, which PM does not state, gives a predicative function equivalent to "x belongs to α". For some
+  changes of these assumptions there are counter-examples.
 - [docs/REDUCIBILITY_MAP.md](docs/REDUCIBILITY_MAP.md) for ✱12–✱25 and
-  [docs/REDUCIBILITY_MAP_RELATIONS.md](docs/REDUCIBILITY_MAP_RELATIONS.md) for ✱30–✱38: which of the propositions whose
-  proofs here use the axiom are theorems without it, if functions that PM can be read to call predicative are granted
-  in its place.
+  [docs/REDUCIBILITY_MAP_RELATIONS.md](docs/REDUCIBILITY_MAP_RELATIONS.md) for ✱30–✱38: of the propositions whose proofs
+  here use the axioms, which ones we have shown to be theorems without them, and which not. In the axioms' place some
+  functions that PM can be read to call predicative are granted, and the results depend on which. For ✱30–✱38 three
+  readings of "predicative" are compared, and on two of them many propositions have no result.
 
 What comes next is in the [roadmap](#roadmap) below and in [docs/ROADMAP.md](docs/ROADMAP.md).
 

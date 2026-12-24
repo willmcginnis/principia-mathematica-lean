@@ -31,7 +31,8 @@ features of the derivations true, and the list of declarations used at a univers
   iota reduction, large elimination out of `Prop` (`Eq`, `And`, `False` …), the K-like recursors
   `Eq.rec`, `HEq.rec` and `True.rec`,
   structure-like types with primitive projections, universe polymorphism with `max` and `imax`,
-  definitional unfolding of definitions with the hints `abbrev` and `regular`, `let`, Nat literals and the
+  definitional unfolding of definitions with the hints `abbrev` and `regular` (and, where it compares as Lean's kernel
+  does, of [one theorem](#what-it-implies-for-a-restricted-checker)), `let`, Nat literals and the
   kernel's Nat operations on them, and String literals.
 - **No sort `Type 1` or higher is written in the closure of D, but universe level 2 is used there.**
   The row "`Type 1` or higher" reads sorts with a constant level, and it is empty for the closure of D;

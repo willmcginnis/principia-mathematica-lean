@@ -617,7 +617,8 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   `EveryReading.lean`, the propositions of ✱37 and ✱38 that fail in it, and so in the systems of all three readings (`fails_37_351`);
   `Tagged.lean`, a structure in which ✱38·3 fails where x and y are functions (`fails_38_3_functions`);
   `Given.lean`, propositions of ✱37 and ✱38 proved by hand where apparent variables are granted (`pred_37_103`), and four that fail there
-  proved for the κ and R for which κ!{x̂(xRy)} is given as a function of y (`given_37_71`); `Assigned.lean`, systems in
+  proved for some κ and R: ✱37·71 and ✱37·712 for those for which κ!{x̂(xRy)} is given as a function of y (`given_37_71`), ✱37·711
+  and ✱37·713 for those for which κ!{ŷ(xRy)} is given as a function of x (`given_37_711`); `Assigned.lean`, systems in
   which F!(φ!ẑ, x), F and φ being assigned, is granted as a function of x (`sysAssigned`).
 
 ## Models
