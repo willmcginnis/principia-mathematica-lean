@@ -44,13 +44,14 @@ import PM.Star72
 
   The print. The statements, hints and Dem.s were read from the page images of a scan of the 1910 print and compared
   with the Gutenberg #78050 transcription. Beside ✱73·511 these slips were found in the print:
+  - ✱73·2, Dem. (p. 480): no dot after "D'R̆ sm ᗡ'R̆", where the next line goes on with ⊃;
   - ✱73·44, Dem., first line (p. 483): "β = ι'y" for "β = ι'x", which the authors correct in the same list;
   - ✱73·48 (p. 484): the hint cites ✱73·46, where ✱73·47 is what is needed;
   - ✱73·71 (p. 486): "[73·701·04]", without ✱;
-  - before ✱73·8 (p. 487): "✱95" for "✱94", whose summary has the explanation that is meant;
+  - before ✱73·8 (p. 487): "✱95" for "✱94", which the authors correct on the Errata page of Vol. I;
   - ✱73·86, Dem., line (2) (p. 489): "⊢ :" for "⊢ .".
-  The second edition corrects all but those of ✱73·48 and ✱73·86, and changes no statement of ✱73 but ✱73·511 (1925,
-  pp. 455–467). In the statements, the transcription has Cls'D'R for Cl'D'R in ✱73·52, a bracket too many in ✱73·8,
+  The second edition (1925, pp. 455–467, read on one scan) corrects all but those of ✱73·2, ✱73·48 and ✱73·86. Of the
+  statements it corrects ✱73·511, and it adds brackets, round 1 → 1 in ✱73·01 and round R̆''α in ✱73·241. In the statements, the transcription has Cls'D'R for Cl'D'R in ✱73·52, a bracket too many in ✱73·8,
   and no ⊂ in ✱73·801.
 
   What each proof has in common with PM's Dem. or hint, and where it departs, is in its docstring, and
@@ -604,9 +605,10 @@ theorem qsimUnitIff [Reducibility S] (β : Sym V (.cls l)) {y : Sym V k} (hy : Q
     QThm S (iff (symHolds β 𝐬𝐦ₖ (symUnit y)) (β ∈ₖ 𝟏ₖ)) :=
   qiffI (qsimUnit β hy) (qoneElim (C := fun β => symHolds β 𝐬𝐦ₖ (symUnit y)) (qextHoldsL _ _) (fun φ =>
     QThm.mp ((Arg.isKind _).red_p φ) (qsimOf (qpairCorr (QL.t2_08 _) (qput hy)))) β)
-/-- ✱73·44 `⊢ :. α ∈ 1 . ⊃ : β sm α . ≡ . β ∈ 1`. PM's line (1). For line (2): if R ∈ β s̄m̄ ι'y, then β is R⃗'y
-    (✱53·301), and E!R'y (✱71·16) gives R⃗'y ∈ 1 (✱53·3) (`qsimUnit`); PM has ✱37·25, ✱53·31, ✱71·165 and ✱52·22, for
-    R̆. The print has "β = ι'y" for "β = ι'x" in the first line of the Dem. -/
+/-- ✱73·44 `⊢ :. α ∈ 1 . ⊃ : β sm α . ≡ . β ∈ 1`. PM's line (1). For line (2): if R ∈ β s̄m̄ ι'y, then β is R''ι'y, by
+    ✱37·25 as in PM, which has R̆ and ᗡ'R; R''ι'y is R⃗'y (✱53·301), and E!R'y (✱71·16) gives R⃗'y ∈ 1 (✱53·3)
+    (`qsimUnit`), where PM has ✱53·31, ✱71·165 and ✱52·22. The print has "β = ι'y" for "β = ι'x" in the first line of
+    the Dem. -/
 theorem q73_44 [Reducibility S] (α : Sym V (.cls k)) (β : Sym V (.cls l)) :
     QThm S (imp (α ∈ₖ 𝟏ₖ) (iff (symHolds β 𝐬𝐦ₖ α) (β ∈ₖ 𝟏ₖ))) :=
   qoneElim (C := fun α => iff (symHolds β 𝐬𝐦ₖ α) (β ∈ₖ 𝟏ₖ)) (Kind.ext_iff (qextHoldsR _ _) (Kind.ext_const _))
@@ -944,17 +946,11 @@ theorem qoffUnit [Reducibility S] (α : Sym V (.cls k)) (φ : V k.ty) :
     QThm S (imp (Arg.app k φ ∼∈ₖ α) (α ∩ₖ symUnit (Arg.app k φ) =ₖ Λₖ)) :=
   qsyl (qsyl (qiffMp (q51_211 ((Arg.isKind _).red_p φ) α)) (qiffMp ((qrelIota.is ((Arg.isKind _).red_p φ)).at
     (qextInterEqL α Λₖ)))) (qiffMp (QThm.mp (qsym22_51 _ α) (Kind.ext_eqL (Arg.isKind _) Λₖ _ _)))
-/-- `x ∼∈ α . ⊃ . α − ι'x = α`, and -/
+/-- `x ∼∈ α . ⊃ . α − ι'x = α`, for the class that ι'x is, an α that a predicative function gives and a value of the
+    apparent variable x (✱51·222). -/
 theorem qlessOff [Reducibility S] {α : Sym V (.cls k)} (hα : QThm S (symGiven α)) (φ : V k.ty) :
     QThm S (imp (Arg.app k φ ∼∈ₖ α) (α −ₖ symUnit (Arg.app k φ) =ₖ α)) :=
   qclsEqUnder (qput (qgivenInter _ _)) (qput hα) fun θ => qdiffAt ((Arg.isKind _).red_p φ) α θ
-/-- `x ∈ α . ⊃ . α = (α − ι'x) ∪ ι'x`, for the class that ι'x is, an α that a predicative function gives and a value
-    of the apparent variable x. -/
-theorem qlessIn [Reducibility S] {α : Sym V (.cls k)} (hα : QThm S (symGiven α)) (φ : V k.ty) :
-    QThm S (imp (Arg.app k φ ∈ₖ α) (α =ₖ (α −ₖ symUnit (Arg.app k φ)) ∪ₖ symUnit (Arg.app k φ))) :=
-  qeqTransUnder (qsym24_411 (qput hα) (qsyl (qiffMp (q51_2 (Arg.app k φ) α))
-      (qiffMp ((qrelIota.is ((Arg.isKind _).red_p φ)).at
-    (qextSubL α))))) (qput (qsym22_57 _ _))
 /-- (α − β) − γ = (α − γ) − β. -/
 theorem qlessSwap [Reducibility S] (α β γ : Sym V (.cls k)) : QThm S ((α −ₖ β) −ₖ γ =ₖ (α −ₖ γ) −ₖ β) :=
   qsymEqI (qgivenInter _ _) (qgivenInter _ _) fun _ => qiffTrans (qsym22_33 _ _ _)
@@ -962,7 +958,7 @@ theorem qlessSwap [Reducibility S] (α β γ : Sym V (.cls k)) : QThm S ((α −
     (qiffTrans (QL.t4_32 _ _ _) (qiffTrans (qandCongrR _ (QL.t4_3 _ _)) (qiffTrans (qiffSymm (QL.t4_32 _ _ _))
       (qiffSymm (qiffTrans (qsym22_33 _ _ _) (qandCongrL _ (qsym22_33 _ _ _))))))))
 /-- α = D − ι'x under H, if H implies α ∪ ι'x = D and x ∼∈ α, for classes α and D that predicative functions give and
-    a value of the apparent variable x (✱24·47). -/
+    a value of the apparent variable x: ✱51·22, with ✱51·211, by ✱24·47. -/
 theorem qlessOf [Reducibility S] {H : QF V} {α D : Sym V (.cls k)} (hα : QThm S (symGiven α)) {φ : V k.ty}
     (gD : QThm S (symGiven D)) (h : QThm S (imp H (α ∪ₖ symUnit (Arg.app k φ) =ₖ D)))
         (n : QThm S (imp H (Arg.app k φ ∼∈ₖ α))) :
@@ -1045,16 +1041,17 @@ theorem qsimLess [Reducibility S] {α : Sym V (.cls k)} (hα : QThm S (symGiven 
        qmprIff (qsyl (qcomp (qsyl (qsyl K1 xb) (qsyl (qsym33_14 R ξ v) (QL.t3_27 _ _))) byy)
            (qiffMpr (qsym22_32 _ _ _)))
          (qsyl (qsyl K1 eC) (qextMemCls b _ _))
-     qmprIff (qmprIff (qsyl (qcomp (qcomp (qcomp (qsyl K1 base) (qput (QThm.mp ((hK _).red_p u)
+     qmpIff (qmpIff (qsyl (qcomp (qcomp (qcomp (qsyl K1 base) (qput (QThm.mp ((hK _).red_p u)
          (qsimOf (qpairCorr (QL.t2_08 _) (qput ((hK _).red_p v))))))) (qput (qlessApart α _)))
              (qput (qlessApart β _)))
            (q73_71 _ _ _ _))
-       (qsyl (qsyl ia (qlessIn hα u)) (qextHoldsL _ _ _ _))) (qsyl (qsyl ib (qlessIn hβ v)) (qextHoldsR _ _ _ _)))
+       (qsyl (qsyl ia (qtakePut ((hK _).red_p u) α)) (qextHoldsL _ _ _ _)))
+       (qsyl (qsyl ib (qtakePut ((hK _).red_p v) β)) (qextHoldsR _ _ _ _)))
 /-- ✱73·72 `⊢ : α ∪ ι'x sm β ∪ ι'y . x ∼∈ α . y ∼∈ β . ⊃ . α sm β`. PM's Dem., for values x and y of the apparent
     variables, with the u and v for which uRy and xRv in the place of R'y and R̆'x; the cases are x = u and x ≠ u
-    (`qsimLess`). The identities of line (8) are had from ✱51·211 and ✱24·47, for ✱51·22. α and β have the premise
-    that some φ! gives each, which PM does not print (`not_qthm_star73_72_without_given_α`,
-    `not_qthm_star73_72_without_given_β`). -/
+    (`qsimLess`). The identities of line (8) are had as PM has them, by ✱51·211 and by ✱51·22 for the classes
+    (`qlessOf`). α and β have the premise that some φ! gives each, which PM does not print
+    (`not_qthm_star73_72_without_given_α`, `not_qthm_star73_72_without_given_β`). -/
 theorem q73_72 [Reducibility S] {α : Sym V (.cls k)} (hα : QThm S (symGiven α)) {β : Sym V (.cls l)}
     (hβ : QThm S (symGiven β)) (x : Sym V k) (y : Sym V l) : QThm S (imp (QF.and (QF.and
       (symDesc (ιₖ ʻₖ x) fun γ => symDesc (ιₖ ʻₖ y) fun δ => symHolds (α ∪ₖ γ) 𝐬𝐦ₖ (β ∪ₖ δ)) (x ∼∈ₖ α)) (y ∼∈ₖ β))
@@ -1276,7 +1273,7 @@ section ChainSplit
 variable {H : QF V} {R : Sym V (.rel k k)} {β : Sym V (.cls k)} {κ : Sym V (.cls (.cls k))}
   (h : QThm S (imp H (symHpChains R β κ)))
 include h
-/-- p'κ − (β − ᗡ'R) = R̆''p'κ under H, if H implies the hypothesis of ✱73·8, and -/
+/-- p'κ − (β − ᗡ'R) = R̆''p'κ under H, if H implies the hypothesis of ✱73·8, for the class that ᗡ'R is, and -/
 theorem qchainRest [Reducibility S] : QThm S (imp H ((pʻκ) −ₖ (β −ₖ symCdomCls R) =ₖ R̆ₖ ʻʻₖ pʻκ)) :=
   qmpIff (qcomp (q10_11_21 fun _ => QThm.mp (qchainBack h _) (QL.t3_3 _ _ _)) (qchainApart h))
     (qsym22_41 (qput (qgivenInter _ _)) (qput (qsymGivenImg _ _)))
@@ -1326,9 +1323,9 @@ theorem q73_83 [Reducibility S] (β : Sym V (.cls k)) (κ : Sym V (.cls (.cls k)
       (Kind.ext_eqL (Arg.isKind _) _))))
     (qmprIff (qchainWhole h) (qrelCdom.atUnder (qchainR h) (((qmapUnionL (R̆ₖ ʻʻₖ pʻκ)).comp (qmapDiffR β)).ext
       (Kind.ext_eqR (Arg.isKind _) _))))
-/-- ✱73·84 `⊢ : Hp ✱73·8 . ⊃ . β = p'κ ∪ (ᗡ'R − R̆''p'κ)`. PM's Dem., with ✱24·411 for ✱22·92, and ✱22·57·7 for the
-    order of the terms. β has the premise that some φ! gives it, which PM does not print
-    (`not_qthm_star73_84_without_given`). -/
+/-- ✱73·84 `⊢ : Hp ✱73·8 . ⊃ . β = p'κ ∪ (ᗡ'R − R̆''p'κ)`. PM's Dem. ✱22·92 is used as ✱24·411, which is the same
+    proposition with the letters changed; ✱22·57·7 are added for the order of the terms. β has the premise that some
+    φ! gives it, which PM does not print (`not_qthm_star73_84_without_given`). -/
 theorem q73_84 [Reducibility S] (hβ : QThm S (symGiven β)) (κ : Sym V (.cls (.cls k))) : QThm S
     (imp (symHpChains R β κ)
     (symDesc (ᗡₖ ʻₖ R) fun γ => β =ₖ pʻκ ∪ₖ (γ −ₖ R̆ₖ ʻʻₖ pʻκ))) :=
@@ -1357,10 +1354,11 @@ theorem q73_85 [Reducibility S] (hβ : QThm S (symGiven β)) : QThm S (imp (QF.a
 end ChainsEnd
 section Bernstein
 variable (R : Sym V (.rel k l)) (T : Sym V (.rel l k))
-/-- D'(R | S) = D'R under H, from ᗡ'R ⊂ D'S under H, for the classes: line (1) of ✱73·86, -/
+/-- D'(R | S) = D'R under H, from ᗡ'R ⊂ D'S under H, for the classes: ✱37·321 for things of any kind, and line (1) of
+    ✱73·86. -/
 theorem qdomOver [Reducibility S] {H : QF V} (h : QThm S (imp H (symCdomCls R ⊂ₖ symDomCls T))) :
     QThm S (imp H (symDomCls (R ❘ₖ T) =ₖ symDomCls R)) := qeqTransUnder (qput (qsym37_32 R T)) (qsym37_27 R h)
-/-- and ᗡ'(R | S) ⊂ ᗡ'S, for the classes: its line (2). -/
+/-- ᗡ'(R | S) ⊂ ᗡ'S, for the classes: the second part of ✱34·36 for things of any kind, and line (2) of ✱73·86. -/
 theorem qprodCdomIn [Reducibility S] : QThm S (symCdomCls (R ❘ₖ T) ⊂ₖ symCdomCls T) :=
   QThm.mp (qsym37_16 T _) (qiffMpr (QThm.mp (qsym37_32c R T) (qextSubL _ _ _)))
 /-- ᗡ'R ⊂ D'S implies that predicative functions give R and S, and the same for the classes that ᗡ'R and D'S are. -/
@@ -1372,7 +1370,7 @@ theorem qcrossed [Reducibility S] : QThm S (imp (symDesc (ᗡₖ ʻₖ R) fun γ
   qcomp g (qmpIff (QL.t2_08 _) (qrelCdom.at2Under qrelDom (qsyl g (QL.t3_26 _ _)) (qsyl g (QL.t3_27 _ _))
     (fun _ => qextSubL _) fun _ => qextSubR _))
 /-- ✱73·86 `⊢ : ᗡ'R ⊂ D'S . ᗡ'S ⊂ D'R . ⊃ . D'(R | S) = D'R . ᗡ'(R | S) ⊂ ᗡ'S . ᗡ'S ⊂ D'(R | S)`. PM's Dem., with
-    ✱37·32·27 for ✱37·321, and ✱37·32·16 for ✱34·36. -/
+    ✱37·321 and ✱34·36 for the classes (`qdomOver`, `qprodCdomIn`). -/
 theorem q73_86 [Reducibility S] : QThm S (imp (QF.and
     (symDesc (ᗡₖ ʻₖ R) fun γ => symDesc (𝐃ₖ ʻₖ T) fun δ => γ ⊂ₖ δ)
     (symDesc (ᗡₖ ʻₖ T) fun γ => symDesc (𝐃ₖ ʻₖ R) fun δ => γ ⊂ₖ δ))
@@ -1408,8 +1406,8 @@ theorem qdomsSim [Reducibility S] {H : QF V} (r : QThm S (imp H (R ∈ₖ 𝟏�
   have s2 := qmpIff (qsyl (qsyl s (QL.t3_27 _ _)) (qiffMp ((qrelDom.is p).at (qextHoldsR 𝐬𝐦ₖ (symCdomCls T)))))
     (qsyl d (qextHoldsR _ _ _ _))
   qsyl (qsyl (qcomp (qsimOf (qsyl t (qsidesCorr T))) s2) (q73_32 _ _ _)) (qsimTurn _ _)
-/-- ✱73·87 `⊢ : R, S ∈ 1 → 1 . ᗡ'R ⊂ D'S . ᗡ'S ⊂ D'R . ⊃ . D'R sm D'S`. PM's Dem., for the classes (`qdomsSim`), with
-    ✱73·32 and ✱73·31 for its last step. -/
+/-- ✱73·87 `⊢ : R, S ∈ 1 → 1 . ᗡ'R ⊂ D'S . ᗡ'S ⊂ D'R . ⊃ . D'R sm D'S`. PM's Dem., for the classes (`qdomsSim`). Its
+    last step uses ✱73·32 and ✱73·31 too, which PM does not cite. -/
 theorem q73_87 [Reducibility S] : QThm S (imp (QF.and (QF.and (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (T ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ))
     (symDesc (ᗡₖ ʻₖ R) fun γ => symDesc (𝐃ₖ ʻₖ T) fun δ => γ ⊂ₖ δ))
     (symDesc (ᗡₖ ʻₖ T) fun γ => symDesc (𝐃ₖ ʻₖ R) fun δ => γ ⊂ₖ δ))

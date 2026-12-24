@@ -5854,6 +5854,7 @@ import PM
 #print axioms PM.q72_94
 #print axioms PM.check_star72_terms
 #print axioms PM.check_star72_57_line_4
+#print axioms PM.check_star72_7_line_2
 #print axioms PM.qdownNeeds
 #print axioms PM.qdescPoint
 #print axioms PM.qidentVal
@@ -6007,7 +6008,6 @@ import PM
 #print axioms PM.q73_71
 #print axioms PM.qoffUnit
 #print axioms PM.qlessOff
-#print axioms PM.qlessIn
 #print axioms PM.qlessSwap
 #print axioms PM.qlessOf
 #print axioms PM.qlessApart

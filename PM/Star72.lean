@@ -22,8 +22,12 @@ import PM.KindImages
   ✱72·23 is corrected here. The print has R'S'γ for R'S'z, in the statement and in the Dem., and so has the second
   edition. As printed, z would stand in z ∈ γ alone, and S would relate things to the class γ and also to its members.
 
-  ✱72·57. Line (4) of PM's Dem. does not hold for every Q, λ and μ (`check_star72_57_line_4`); it has D'Q where ✱72·5
-  gives D'(Q ↾ λ). The proposition holds, and is proved here in another way.
+  Two lines of PM's Dem.s do not hold as they are printed. Both propositions do, and neither slip harms its proof.
+  - ✱72·57, line (4) (`check_star72_57_line_4`), has D'Q where ✱72·5 gives D'(Q ↾ λ). With λ = Q̆''μ, which the
+    proposition supposes, μ ∩ D'(Q ↾ λ) and μ ∩ D'Q are one class, so that the proof goes through. The proof here goes
+    another way.
+  - ✱72·7, line (2) (`check_star72_7_line_2`), has lost R ∈ 1 → Cls, the hypothesis of the proposition, which ✱71·18
+    needs. With it the line holds, and the proof here has it.
 
   Conditions that PM does not print. 23 of the 114 have one: 22 a premise on a letter, on 29 letters in all, and
   ✱72·14 the condition on ♀ of ✱38 (`Double`), of which PM prints a part (p. 311).
@@ -45,15 +49,16 @@ import PM.KindImages
   the product of its links.
 
   The print. The statements, hints and Dem.s were read from the page images of a scan of the 1910 print and compared
-  with the Gutenberg #78050 transcription. Beside ✱72·23 and line (4) of ✱72·57 these slips were found in the print:
+  with the Gutenberg #78050 transcription. Beside ✱72·23 and the two lines these slips were found in the print:
   - ✱72·132 (p. 464): "⊢ :" for "⊢ .";
   - ✱72·16, Dem. (p. 465): "κ ∈ α" for "x ∈ α", which the authors correct in a list of errata in Vol. II;
-  - ✱72·243, Dem., line (2) (p. 467): ψ(R'w) for φ(R'w);
+  - ✱72·243, Dem., line (2) (p. 467): ψ(R'w) for φ(R'w), so that this line too does not hold as printed;
   - ✱72·4, Dem. (p. 469): "≡ R'y" for "≡ . R'y";
   - ✱72·43, Dem. (p. 470): no ⊢ before Hp in the first line;
   - ✱72·47, Dem. (p. 470): "⊂ α :" for "⊂ α :.".
-  The second edition has the corrected Dem. of ✱72·16 and the dot in the Dem. of ✱72·4, and has the others as they
-  were; it changes no statement of ✱72 (1925, pp. 441–454). In the statements, the transcription has lost parts of
+  The second edition (1925, pp. 441–454, read on one scan) has the corrected Dem. of ✱72·16 and the dot in the Dem. of
+  ✱72·4, and has the others as they were. Its statements are those of 1910, but that ✱72·921 has no dot before ⊃ in
+  that scan. In the statements, the transcription has lost parts of
   ✱72·25, and has ∈·ᗡ for ∈ | ᗡ in ✱72·27 and ᗡ'S' for ᗡ'S in ✱72·61.
 
   What each proof has in common with PM's Dem. or hint, and where it departs, is in its docstring, and
@@ -379,9 +384,9 @@ theorem q72_242 [Reducibility S] {φ : Sym V k → QF V} (hφ : Kind.Ext S (Arg.
     (qimpIffTransR (qbackFn (qoneConvL R) (qoneL (QL.t2_08 _)) (qsyl (qoneR (QL.t2_08 _)) (qprodCdom R)) hψ w)
       (qandCongrL _ (qiffSymm (qinCdom R w))))
 end OneOne
-/-- ✱72·243 from left to right, for A in the place of R and B in that of R̆, if wBz and zAw agree at every value of
-    the apparent variables, and so do Fz and (∃w) . zAw, and Ew and (∃z) . zAw. Here ψ is extensional, and φ any
-    function. -/
+/-- ✱72·243 from left to right under A, B ∈ 1 → Cls, for A in the place of R and B in that of R̆, if wBz and zAw agree
+    at every value of the apparent variables, and so do Fz and (∃w) . zAw, and Ew and (∃z) . zAw. Here ψ is
+    extensional, and φ any function. -/
 theorem qcarryOver [Reducibility S] {A : Sym V (.rel k l)} {B : Sym V (.rel l k)}
     (hB : ∀ φ θ, QThm S (iff (symHolds (Arg.app l θ) B (Arg.app k φ)) (symHolds (Arg.app k φ) A (Arg.app l θ))))
     {F : Sym V k → QF V} {E : Sym V l → QF V}
@@ -410,9 +415,9 @@ variable (R : Sym V (.rel k l))
 /-- ✱72·243 `⊢ :: R ∈ 1 → 1 . ⊃ :. z ∈ D'R . φz . ≡_z . ψ(R̆'z) : ≡ : φ(R'w) . ≡_w . w ∈ ᗡ'R . ψw`. PM's Dem. goes by
     ✱72·242. Here the implication from left to right is had at each w from `φ(R'w) . ≡ . (∃z) . zRw . φz` (✱71·33):
     where zRw, z ∈ D'R and R̆'z = w, so that φz and ψw are equivalent (`qcarryOver`). The other implication is the
-    same for R̆, as in PM. φ and ψ need not take arguments of one type. φ and ψ have the premise that identical things
-    have equivalent φ, and equivalent ψ, which PM does not print (`not_qthm_star72_243_without_ext_φ`,
-    `not_qthm_star72_243_without_ext_ψ`). -/
+    same for R̆, as in PM. φ and ψ need not take arguments of one type. In line (2) of its Dem. the print has ψ(R'w)
+    for φ(R'w). φ and ψ have the premise that identical things have equivalent φ, and equivalent ψ, which PM does not
+    print (`not_qthm_star72_243_without_ext_φ`, `not_qthm_star72_243_without_ext_ψ`). -/
 theorem q72_243 [Reducibility S] {φ : Sym V k → QF V} (hφ : Kind.Ext S (Arg.el k) φ) {ψ : Sym V l → QF V}
     (hψ : Kind.Ext S (Arg.el l) ψ) : QThm S (imp (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (iff
       (symAll fun z => iff (QF.and (symDesc (𝐃ₖ ʻₖ R) fun γ => z ∈ₖ γ) (φ z)) (symDesc (R̆ₖ ʻₖ z) ψ))
@@ -434,8 +439,8 @@ theorem q72_25 [Reducibility S] : QThm S (imp (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ �
     (qsyl (QL.t3_26 _ _) (q72_241 R (Arg.app l θ)))
 end OneOne2
 /-- ✱72·26 `⊢ : (y) . E!R'y . ⊃ . R = (∈ | R)⃗`. PM's lines taken at a value y, with w for R'y: w = s'ι'w (✱53·02),
-    ι'w = R⃗'y (`qunitReferents`, for ✱53·31), s'R⃗'y = ∈''R⃗'y (✱62·3, for ✱62·32) and ∈''R⃗'y = (∈ | R)⃗'y (✱37·3,
-    for ✱37·31). ✱34·42 is not needed on this way. -/
+    ι'w = R⃗'y (`qunitReferents`, the second link of ✱53·31), s'R⃗'y = ∈''R⃗'y (✱62·3, for ✱62·32) and ∈''R⃗'y = (∈ |
+    R)⃗'y (✱37·3, for ✱37·31). ✱34·42 is not needed on this way. -/
 theorem q72_26 [Reducibility S] (R : Sym V (.rel (.cls k) l)) :
     QThm S (imp (symAll fun y => symE (R ʻₖ y)) (R =ₖ (ϵₖ ❘ₖ R)⃗ₖ)) :=
   qrelEqUnder (qgivenAll R fun _ θ => qsyl (q10_1 _ θ) (qvalueGivenRel R _)) (qput (qkfunReferents _).given)
@@ -1105,7 +1110,7 @@ theorem q72_54 [Reducibility S] : QThm S (imp (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)
     (qviaPut qrelCnv (qkfunLimCdom _) (qmprIff (qput (hC.reflX (qrelCl.1.1 _))) (qclCdomPut g (Kind.ext_eqL hC _)))
       (Kind.ext_desc _ fun _ => Kind.ext_eqL hK _))
 /-- ✱72·541 `⊢ : R ∈ 1 → 1 . S = R̆ . ⊃ . Cnv'(R_∈ ↾ D'S_∈) = S_∈ ↾ D'R_∈` [✱71·48·481 . ✱72·54] The hint, for the
-    classes; D'S_∈ is had from ✱71·48 for R̆, where PM has ✱71·481. -/
+    classes; D'S_∈ is had from ✱71·48 for R̆, which is ✱71·481 but for D'R̆ in the place of ᗡ'R. -/
 theorem q72_541 [Reducibility S] (T : Sym V (.rel l k)) : QThm S (imp (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (T =ₖ R̆ₖ))
     (symDesc (symFnVia 𝐂𝐧𝐯ₖ (fun μ => symEps R ↾ₖ μ) (𝐃ₖ ʻₖ symEps T)) fun P =>
       symDesc (𝐃ₖ ʻₖ symEps R) fun ν => P =ₖ symEps T ↾ₖ ν)) :=
@@ -1160,8 +1165,9 @@ end Return
 /-- ✱72·57 `⊢ : Q ↾ λ ∈ 1 → Cls . λ = Q̆''μ . ⊃ . μ ∩ D'Q = Q''λ`. From ✱71·17 and ✱37·1·105: if xQy and y ∈ λ, there
     is a z ∈ μ with zQy, and z = x. PM's Dem. is not followed: its line (4), `Q ↾ λ ∈ 1 → Cls . ⊃ . (Q ↾ λ)''(λ ↿
     Q̆)''μ = μ ∩ D'Q`, does not hold for every Q, λ and μ (`check_star72_57_line_4`); by ✱72·5 the right member is μ ∩
-    D'(Q ↾ λ). Q has the premise that some φ! gives it, which PM does not print (`not_qthm_star72_57_without_given`).
-    -/
+    D'(Q ↾ λ). The slip does no harm: if λ = Q̆''μ, as the proposition supposes, μ ∩ D'(Q ↾ λ) = μ ∩ D'Q, so that the
+    line holds as printed, and PM's proof goes through. Q has the premise that some φ! gives it, which PM does not
+    print (`not_qthm_star72_57_without_given`). -/
 theorem q72_57 [Reducibility S] {Q : Sym V (.rel k l)} (hQ : QThm S (symGiven Q)) (lam : Sym V (.cls l))
     (μ : Sym V (.cls k)) : QThm S (imp (QF.and (Q ↾ₖ lam ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (lam =ₖ Q̆ₖ ʻʻₖ μ))
       (symDesc (𝐃ₖ ʻₖ Q) fun γ => μ ∩ₖ γ =ₖ Q ʻʻₖ lam)) :=
@@ -1368,8 +1374,9 @@ theorem qrelataOne1 [Reducibility S] : QThm S (imp (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂
 theorem qreferentsOne1 [Reducibility S] : QThm S (imp (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (R⃗ₖ ↾ₖ symCdomCls R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)) :=
   qlimClsOne (qconvMany R) (qrelReferents R) (fun _ _ => qiffTrans (qmemReferents R _ _) (qiffSymm (qsym31_11 R _ _)))
     fun _ => qiffMp (qsym33_41 R _)
-/-- ✱72·7 `⊢ : R ∈ 1 → Cls . ⊃ . R⃖ ↾ D'R ∈ 1 → 1`. PM's lines; a common member of R⃖'y and R⃖'z gives y = z by
-    ✱71·17, for ✱71·18 (`qlimClsOne`). -/
+/-- ✱72·7 `⊢ : R ∈ 1 → Cls . ⊃ . R⃖ ↾ D'R ∈ 1 → 1`. PM's lines, with R ∈ 1 → Cls in line (2) (`qlimClsOne`). The print
+    does not have it there, and without it the line does not hold for every R, y and z (`check_star72_7_line_2`);
+    ✱71·18, which the line cites, has it. A common member of R⃖'y and R⃖'z gives y = z by ✱71·17, for ✱71·18. -/
 theorem q72_7 [Reducibility S] : QThm S (imp (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (𝐃ₖ ʻₖ R) fun γ => R⃖ₖ ↾ₖ γ ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)) :=
   qdomPut (qmemGiven R _) (qextLimMem _ _) (qrelataOne1 R)
 /-- ✱72·71 `⊢ : R ∈ Cls → 1 . ⊃ . R⃗ ↾ ᗡ'R ∈ 1 → 1`. The lines of ✱72·7 for R̆ (`qlimClsOne`). -/
@@ -1616,6 +1623,31 @@ theorem check_star72_57_line_4 [Reducibility S] (x : V k.ty) : QThm S
     ((qmapInterR _).ext (Kind.ext_eqR (Arg.isKind _) _)))))
         (qeqTransUnder (qput (qsymEqSymm l)) (qeqTransUnder (QL.t2_08 _) (qput r))))
       (QL.t2_16 _ _))
+/-- Line (2) of PM's Dem. of ✱72·7 as printed, `y, z ∈ D'R . R⃖'y = R⃖'z . ⊃ . y = z`, without the hypothesis R ∈ 1 →
+    Cls. It does not hold for every y and z at R = V̇, a relation between classes: R⃖'y and R⃖'z are both V, and the
+    line would give Λ = V. -/
+theorem check_star72_7_line_2 [Reducibility S] (x : V k.ty) :
+    let R : Sym V (.rel (.cls k) (.cls k)) := 𝐕̇ₖ
+    QThm S (.neg (symAll fun y => symAll fun z => imp (QF.and (QF.and (symDesc (𝐃ₖ ʻₖ R) fun γ => y ∈ₖ γ)
+      (symDesc (𝐃ₖ ʻₖ R) fun γ => z ∈ₖ γ)) (symDesc (R⃖ₖ ʻₖ y) fun u => symDesc (R⃖ₖ ʻₖ z) fun v => u =ₖ v))
+        (y =ₖ z))) :=
+  let R : Sym V (.rel (.cls k) (.cls k)) := 𝐕̇ₖ
+  have g := (Arg.isKind (S := S) (V := V) (.cls k)).red_p
+  have hK := Arg.isKind (S := S) (V := V) (.cls (.cls k))
+  have hC := Arg.isKind (S := S) (V := V) (.cls k)
+  have hold := fun φ θ => qsym25_104 (S := S) (g φ) (g θ)
+  have inD := fun φ => QThm.mp (QThm.mp (QThm.mp (hold φ φ) (qsym33_14 R φ φ)) (QL.t3_26 _ _)) (qiffMpr (qinDom R _))
+  have same := fun φ θ => qsymEqI (S := S) ((qkfunRelata R).1 (Arg.app (.cls k) φ))
+    ((qkfunRelata R).1 (Arg.app (.cls k) θ)) fun χ => qiffI (qput (QThm.mp (hold θ χ) (qiffMpr (qmemRelata R _ _))))
+      (qput (QThm.mp (hold φ χ) (qiffMpr (qmemRelata R _ _))))
+  have same' := fun φ θ => QThm.mp (same φ θ) (qiffMpr (((qrelRelata R).is (g φ)).at2 ((qrelRelata R).is (g θ))
+    (fun _ => Kind.ext_eqL hK _) fun _ => Kind.ext_eqR hK _))
+  have t := fun φ θ => QThm.mp (qandI (qandI (inD φ) (inD θ)) (same' φ θ))
+    (QL.t2_27 _ (Arg.app (.cls k) φ =ₖ Arg.app (.cls k) θ))
+  have toEq : QThm S (imp (symAll fun y : Sym V (.cls k) => symAll fun z => y =ₖ z) ((Λₖ : Sym V (.cls k)) =ₖ 𝐕ₖ)) :=
+    qsyl (Kind.all_at (Kind.ext_all fun _ => Kind.ext_eqL hC _) qgivenNull) (Kind.all_at (Kind.ext_eqR hC _) qgivenUniv)
+  QThm.mp (qsym24_1 x) (QThm.mp (qsyl (q10_11_21 fun φ => q10_11_21 fun θ =>
+    qsyl (qsyl (q10_1 _ φ) (q10_1 _ θ)) (t φ θ)) toEq) (QL.t2_16 _ _))
 /-! ## What the premises are for -/
 /-- If (↓ x)_∈ ∈ 1 → 1, then a predicative function gives x: otherwise (↓ x)''Λ and (↓ x)''V are both Λ. φ shows that
     the type of y ↓ x's y has an element. -/
