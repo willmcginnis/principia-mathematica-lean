@@ -6,13 +6,13 @@ import subprocess
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 
-# The ledgers with a per-proposition row for ✱11–✱56, ✱60–✱62, ✱70–✱72, and the chapters fidelity_counts.py reads.
+# The ledgers with a per-proposition row for ✱11–✱56, ✱60–✱62, ✱70–✱73, and the chapters fidelity_counts.py reads.
 STAR_LEDGERS = ["star11", "star12", "star13", "star14", "star20", "star21", "star22", "star23", "star24", "star25",
                 "star30", "star31", "star32", "star33", "star34", "star35", "star36", "star37", "star38", "star40",
-                "star41", "star42", "star43", "star50", "star51", "star52", "star53", "star54", "star55", "star56", "star60", "star61", "star62", "star70", "star71", "star72"]
+                "star41", "star42", "star43", "star50", "star51", "star52", "star53", "star54", "star55", "star56", "star60", "star61", "star62", "star70", "star71", "star72", "star73"]
 COUNTED = ["star11", "star13", "star14", "star20", "star21", "star22", "star23", "star24", "star25", "star30",
            "star31", "star32", "star33", "star34", "star35", "star36", "star37", "star38", "star40",
-           "star41", "star42", "star43", "star50", "star51", "star52", "star53", "star54", "star55", "star56", "star60", "star61", "star62", "star70", "star71", "star72"]
+           "star41", "star42", "star43", "star50", "star51", "star52", "star53", "star54", "star55", "star56", "star60", "star61", "star62", "star70", "star71", "star72", "star73"]
 
 
 def ledger(name):
