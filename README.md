@@ -184,12 +184,12 @@ Three pages are about the axioms of reducibility themselves:
 
 Three pages are about types:
 
-- [docs/TYPICAL_AMBIGUITY.md](docs/TYPICAL_AMBIGUITY.md): PM proves a proposition once, say of individuals, and then uses
-  it at higher types. Take a finite proof from the primitive propositions of ✱1, ✱10 and ✱12, put any one type for that of
-  individuals throughout, and change the other types to match. We prove that the result is again a proof. In the library's
-  own system a formula that is a theorem whatever its variables range over is still one after such a change. If that system
-  also has an axiom of comprehension, by which a formula of suitable order has a function equivalent to it, there is a
-  further condition.
+- [docs/TYPICAL_AMBIGUITY.md](docs/TYPICAL_AMBIGUITY.md): PM proves a proposition once, say of individuals, and then
+  uses it at higher types. Take a finite proof from the rules of ✱1, ✱10 and ✱12 in our finite calculus, put any one
+  type for that of individuals throughout, and change the other types to match. We prove that the result is again a
+  proof. In the library's own system a formula that is a theorem whatever its variables range over is still one after
+  such a change. If that system also has an axiom of comprehension, by which a formula of suitable order has a function
+  equivalent to it, there is a further condition.
 - [docs/SIGNIFICANCE.md](docs/SIGNIFICANCE.md): PM prints most of its formulas without types. For a few of PM's signs this
   pilot finds exactly which choices of types make the parts of a printed formula fit together.
 - [docs/SIGNIFICANCE_63_65.md](docs/SIGNIFICANCE_63_65.md): the same for ✱63 to ✱65. For 109 of their 115 propositions, as we
@@ -333,9 +333,9 @@ and the design notes are
 
 ## Fidelity in brief
 
-Each ledgered proof is labelled `pm-lines` (only PM's citations and the steps
-PM leaves tacit) or `pm-lines+extra` (at least one more proposition, listed
-with the reason). Of the 188 ✱2–✱5 proofs, 140 are `pm-lines` (or `FAITHFUL`) and 48 are `pm-lines+extra`
+Each ledgered proof is labelled `pm-lines` (only the citations of PM's proof or hint, or of one for a like
+proposition that it is compared with, and the steps PM leaves tacit) or `pm-lines+extra` (at least one more
+proposition, listed with the reason). Of the 188 ✱2–✱5 proofs, 140 are `pm-lines` (or `FAITHFUL`) and 48 are `pm-lines+extra`
 (or `REPAIRED`); PM gives a proof to follow for every one. Structural steps PM leaves unstated ("glue")
 can be counted either way, so three counts are given for ✱11 and for each formalized chapter from ✱13 on.
 See [docs/FIDELITY.md](docs/FIDELITY.md).

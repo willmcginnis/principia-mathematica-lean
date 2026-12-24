@@ -31,9 +31,10 @@ six outside the 109 have a general φ or f, and are treated one by one. None of 
 
 **One claim is withdrawn, which makes this a major release.** We had said that none of ✱38 holds if matrices (functions without apparent
 variables) are granted and the axioms of reducibility are not. Of ✱38·2, for individuals, this was shown only for an operation x ♀ y that
-we exclude from the rest of ✱38. There we ask of x ♀ y that it exist, and be the same for identical x and for identical y. For individuals
-and an x ♀ y that meets this condition, ✱38·2 is a theorem of the system that grants matrices, with the numbers 0, 1, 2, … as letters for
-individuals.
+we exclude from the rest of ✱38. There we ask of x ♀ y that it exist, and be the same for identical x and for identical y. Take 0, 1, 2, …
+as the letters for individuals, and let ♀ give a letter for each pair of letters. Let a system grant matrices and no more: every matrix
+that it can write agrees, for every argument, with some predicative function. If this system proves that x ♀ y meets the condition, it
+proves ✱38·2 for a predicative α.
 
 ### One-many, many-one and one-one relations: ✱70 and ✱71 (Vol I, pp. 439–461)
 
@@ -117,10 +118,10 @@ theorem. On its first reading of "predicative" only matrices are granted.
 - **What stands.** The refutation, and with it every label and count of the page. The page now says that they take ✱38·2 without the
   condition. The other twelve fail for a ♀ that meets it.
 - **A limit of our systems, stated more plainly.** The argument of a function is always a letter in them. A matrix such as F!(R!(x̂, y)),
-  as a function of y, cannot be written. PM's definition of a matrix (p. 169) would allow it. Some of the propositions listed as failing
-  on the first two readings, ✱37·712 and ✱37·713 among them, are theorems if statements about classes and relations of individuals,
-  defined without apparent variables, are granted. The page says how such statements are related to such matrices. The proofs are not in
-  this release.
+  as a function of y, cannot be written. PM's definition of a matrix (p. 169) would allow it. Two of the propositions listed as failing on
+  the first two readings are ✱37·712 and ✱37·713. With individuals for terms, and predicative letters for R, β and κ, they are theorems on
+  both if statements about classes and relations of individuals, defined without apparent variables, are granted. The page says how such
+  statements are related to such matrices. The proofs are not in this release.
 
 ### Other changes, and what is not done
 
@@ -129,8 +130,8 @@ theorem. On its first reading of "predicative" only matrices are granted.
   self-checks included), all 1,725 numbered propositions that release 11.0.0 proves, by its own count, among them. The page says what a
   yes gives and what it does not.
 - **The ledgers of ✱40 to ✱62.** Some rows said that a relation "belongs to a class" where it belongs to a function: its value for each
-  argument is that of the function. They now say so. Five rows of ✱51 name the right lemma for the reflexivity of identity. A test now
-  asks that no ledger row say of a citation that it is not used, or is replaced, while listing it as used.
+  argument is that of the function. They now say so. Five rows of ✱51 name the right lemma for the reflexivity of identity. A new test
+  compares each row's list of the citations used with phrases in its reason such as "is not used" and "takes the place of".
 - **The page of ✱11·71.** The two Metamath exports of ✱9 to ✱13·101 gave p. 167. It is p. 166.
 - **The check by changed statements** ([docs/STATEMENT_MUTATION.md](docs/STATEMENT_MUTATION.md)). ✱70 and ✱71 were checked by themselves: all
   1,373 changed statements ("mutants") of their 182 statements were rejected, and none was left undecided. The last full run, on `86fe081`,

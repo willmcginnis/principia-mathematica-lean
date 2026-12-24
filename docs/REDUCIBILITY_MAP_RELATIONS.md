@@ -106,9 +106,9 @@ the Introduction does not count these as predicative (p. 57). Neither does ✱12
   symbolic deductions" (pp. 61 and 62). Of the 14 propositions here it says nothing. They are particular later consequences that can fail
   when the two axioms are taken away together.
 - **PM's own operations.** The signs that PM names for ♀, "∩, ∪, ∩̇, ⊍, |, ↿, ↾, ⥏" (p. 311), have classes or relations for values. The
-  refutations in the last row are for operations whose values are individuals, and do not reach these signs. The map does not treat ✱38
-  for these signs by themselves. ♀ stands here for any function for which x ♀ y exists, and is the same for identical x and for identical
-  y. That is a condition which the library sets, and in each refutation it is a theorem.
+  refutations in the last row are for operations whose values are individuals, and do not reach these signs. The map does not treat ✱38 for
+  these signs by themselves. ♀ stands here for any rule that gives a letter, a class or a relation for two symbols, if x ♀ y exists, and is
+  the same for identical x and for identical y. That is a condition which the library sets, and in each refutation it is a theorem.
 - **On the other readings.** All 14 fail on the first and on the second as well.
 
 For individuals ✱38·31 is a theorem on the third reading (`pred_38_31`), and so is ✱38·2 (`pred_38_2`). For ✱38·22, ✱38·23 and ✱38·3 the
@@ -300,9 +300,10 @@ three F!{x̂(xRy)} as a function of y, and F!{ŷ(xRy)} as a function of x. What 
   of the function itself (p. 78).
 - **What follows on the first two readings if statements about classes are granted.** Take the formulas that ∼ and ∨ build from elementary
   propositions, φ!x, R!(x, y), F!A and F!(A, B), where A and B may also be classes or relations of individuals that such a formula defines.
-  Grant them, besides what the reading grants, as predicative functions of one and of two arguments of any types. Then some of the
-  propositions listed as failing on these readings are theorems, ✱37·712 and ✱37·713 among them on both. Lean has checked this, and the
-  proofs are not in this release. For a system in which F!(R!(x̂, y)) itself can be written this release records no result.
+  Grant them, besides what the reading grants, as predicative functions of one and of two arguments of any types. Then, for individuals and
+  predicative letters, some of the propositions listed as failing on these readings are theorems, ✱37·712 and ✱37·713 among them on both.
+  Lean has checked this, and the proofs are not in this release. For a system in which F!(R!(x̂, y)) itself can be written this release
+  records no result.
 - **What follows if F!{x̂(xRy)} is granted as a function of y.** On the third reading ✱37·71 and ✱37·712 are theorems for every κ and R
   for which κ!{x̂(xRy)} is given as a function of y, and ✱37·711 and ✱37·713 for every κ and R for which κ!{ŷ(xRy)} is given as a function
   of x (`given_37_71`, `given_37_711`, `given_37_712`, `given_37_713`). So these four of the 14 are theorems of a system that grants such
@@ -332,10 +333,12 @@ three F!{x̂(xRy)} as a function of y, and F!{ŷ(xRy)} as a function of x. What 
 - **All is counted for individuals.** An N is shown for them. An S marked (i) is a proof for relations and classes of individuals only. All
   proofs on the third reading are of this kind, except where a proof with matrices is not marked (i). A proposition marked (k) fails on the
   third reading for another [kind of argument](#where-a-class-or-a-function-stands-for-an-individual).
-- **♀ in ✱38 is any function**, not only one for which PM has a sign, if it satisfies the condition that the library sets for it: x ♀ y
-  exists, and is the same for identical x and for identical y. In the refutations for x ♀ y = c and x ♀ y = y that condition is a theorem of
-  every system, and in that for û(x!y) of every system that grants matrices, so that ♀ is not at fault. The library sets no condition for
-  ✱38·2, and the refutation with matrices makes use of that ([below](#when-the-operation-meets-the-condition)).
+- **♀ in ✱38 is any rule that gives a letter, a class or a relation for two symbols**, not only one for which PM has a sign, if it
+  satisfies the condition that the library sets for it: x ♀ y exists, and is the same for identical x and for identical y. For individuals
+  x ♀ y is itself a letter. An operation given by a description, such as a sum, is not treated in this map. In the refutations for x ♀ y =
+  c and x ♀ y = y that condition is a theorem of every system, and in that for û(x!y) of every system that grants matrices, so that ♀ is
+  not at fault. The library sets no condition for ✱38·2, and the refutation with matrices makes use of that
+  ([below](#when-the-operation-meets-the-condition)).
 - **What is not granted is not refuted.** ✱33·13 fails where (∃y) . xRy *need* not agree with a predicative function. For particular
   relations it can: for the universal relation, (∃y) . xRy is true of every x, as φ!x ∨ ∼φ!x is.
 - **An S does not say that the classes and relations in the proposition are given.** αDR . ≡ . α = D‘R (✱33·123) is a theorem
