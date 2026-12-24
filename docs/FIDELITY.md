@@ -743,7 +743,8 @@ and PM leaves their proofs out: "It is thus only necessary to interchange R and 
 - **✱71·532** has y in both halves, as an argument of R' and of R̆'. Lean has two letters there, and the printed formula is the case in
   which they are one.
 
-The rows that are `pm-lines` are ✱70·5 and 21 of ✱71, each a proposition of ✱70 with 1 for α or β. Larger departures:
+The rows that are `pm-lines` are ✱70·5, which is ✱70·22 twice, and 21 of ✱71, each a proposition of ✱70
+with 1, or 1 and Cls, for α and β. Larger departures:
 - ✱70·2, ✱70·21: from (α ∪ ι'Λ) ∪ ι'Λ = α ∪ ι'Λ and (α − ι'Λ) ∪ ι'Λ = α ∪ ι'Λ (✱22·91), by one lemma. PM has for ✱70·21 the cases
   Λ ∈ α and Λ ∼∈ α.
 - ✱70·6: for each y by itself, in the two cases S⃗'y ∈ α and S⃗'y = Λ. PM uses R_∈''(α ∪ ι'Λ).
@@ -1104,10 +1105,14 @@ proposition, or `not_qthm_star71_32_without_ext` for a condition on ψ.
 | ✱71·461, ✱71·471 | β | the same of β | classes of terms |
 | ✱71·32, ✱71·321, ✱71·33, ✱71·331, ✱71·44, ✱71·441 | ψ | for R = I, identical things would have equivalent ψ | functions of terms (✱13·12) |
 
-R ∈ 1 → Cls, y ∈ ᗡ'R and E!R'y each assert that a predicative function gives R. So the propositions with one of them in the hypothesis,
-or in both members, ask nothing of R; ✱71·166 and ✱71·57 are among them. `check_star70_terms` has ✱70·11 and ✱70·13 without the
-condition, for a relation between terms, and `check_star71_terms` has ✱71·17, ✱71·33 and ✱71·46, for a relation between terms, any
-function of a term, and classes of terms.
+R ∈ 1 → Cls, y ∈ ᗡ'R and E!R'y each assert that a predicative function gives R. So nothing is asked of R in a proposition whose
+hypothesis implies one of them, or in an equivalence each member of which does. ✱71·166, with the hypothesis (y) . E!R'y, and
+✱71·57 are among these. It is not enough that one of the three occurs in each member. In ✱71·163,
+R ∈ 1 → Cls . ≡ : y ∈ ᗡ'R . ≡_y . E!R'y, the second member says only that y ∈ ᗡ'R and E!R'y are true of the same y. If no
+predicative function gives R, neither is true of any y, and so the second member holds and the first does not.
+
+`check_star70_terms` has ✱70·11 and ✱70·13 without the condition, for a relation between terms, and `check_star71_terms` has ✱71·17,
+✱71·33 and ✱71·46, for a relation between terms, any function of a term, and classes of terms.
 
 ## Reducibility
 

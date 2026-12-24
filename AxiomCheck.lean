@@ -5347,7 +5347,6 @@ import PM
 #print axioms PM.q71_182
 #print axioms PM.qprodSelf
 #print axioms PM.quniqConv
-#print axioms PM.quniqConvL
 #print axioms PM.qextProdIdent
 #print axioms PM.q71_19
 #print axioms PM.q71_191

@@ -21,8 +21,9 @@ import PM.KindSides
   Conditions that PM does not print. 21 of the 43 have a premise on R, that some φ! gives it (`symGiven`), as PM proves
   of every relation (✱21·151): ✱70·11 to ✱70·18 and ✱70·43 to ✱70·481. For a relation between terms it is a theorem
   (`Arg.given_rel`; `check_star70_terms`).
-  - R ∈ α → β asserts that some φ! gives R, and so does any proposition about ᗡ'R or D'R. In these 21 the other member
-    speaks of R⃗'y, R⃖'x, R⃗''V and the like, and it holds if no φ! gives R, or in ✱70·17 to ✱70·18 it does so if
+  - R ∈ α → β asserts that some φ! gives R, and so do R⃗''ᗡ'R ⊂ α and, for any one y, y ∈ ᗡ'R. In these 21 the other
+    member does not. It speaks of R⃗'y, R⃖'x, R⃗''V and the like, or, in ✱70·11, ·43 and ·431, has y ∈ ᗡ'R as the
+    hypothesis of ⊃_y, or x ∈ D'R as that of ⊃_x. So it holds if no φ! gives R, or in ✱70·17 to ✱70·18 it does so if
     Λ ∈ α, or Λ ∈ β. Without the premise none of the 21 is a theorem for every Lean function (the counter-models at the
     end, one for each).
   - ✱70·1, whose members both assert it, asks nothing of R; nor do ✱70·51 to ✱70·63, where R and S are members of a

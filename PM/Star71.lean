@@ -26,8 +26,8 @@ import PM.Star61
   Conditions that PM does not print. 48 of the 139 have a premise on one letter.
   - 30 on R, that some φ! gives it (`symGiven`), as PM proves of every relation (✱21·151): ✱71·11 to ✱71·152, ✱71·163
     to ✱71·165, ✱71·17 to ✱71·182, ✱71·21 to ✱71·212, ✱71·571, ✱71·58 and ✱71·59. One member of each asserts that some
-    φ! gives R (R ∈ 1 → Cls does so, and any proposition about ᗡ'R), and the other holds if none does, or, in the last
-    three, holds at β = Λ.
+    φ! gives R (R ∈ 1 → Cls does so, and so do β ⊂ ᗡ'R and, for any one y, y ∈ ᗡ'R), and the other holds if none
+    does, or, in the last three, holds at β = Λ.
   - Six on S, the same: ✱71·22, ·221, ·222, ·35, ·351 and ·352.
   - Six on α or β, the same for a class: ✱71·46, ·461, ·47, ·471, ·49 and ·491.
   - Six on ψ, that identical things have equivalent ψ, which for terms is ✱13·12: ✱71·32, ·321, ·33, ·331, ·44 and
@@ -395,17 +395,12 @@ theorem qprodSelf [Reducibility S] {R : Sym V (.rel k l)} {T : Sym V (.rel l k)}
     qiffTrans (qiffIffCongr a b) (qiffTrans (qiffTrans (QThm.mp (QL.t4_3 _ _) (qiffCongrRImp _ _ _))
         (qiffSymm (QL.t4_71 _ _)))
       (qiffSymm (q10_23 _ _))))
-/-- The right member of ✱71·17 for R̆ is equivalent to that of ✱71·171 for R, for any R, -/
+/-- The right member of ✱71·17 for R̆ is equivalent to that of ✱71·171 for R, for any R. -/
 theorem quniqConv [Reducibility S] (R : Sym V (.rel k l)) : QThm S (iff (symUniqL R̆ₖ) (symUniqR R)) :=
   qiffTrans (q10_11_271 fun _ => q10_11_271 fun _ => q10_11_271 fun _ => QThm.mp
     (qandIffCongr (qsym31_11 R _ _) (qsym31_11 R _ _)) (QL.t4_84 _ _ _)) (qiffSymm (q11_21 fun ξ φ θ => imp (QF.and
       (symHolds (Arg.app k ξ) R (Arg.app l φ)) (symHolds (Arg.app k ξ) R (Arg.app l θ)))
           (Arg.app l φ =ₖ Arg.app l θ)))
-/-- and the right member of ✱71·171 for R̆ to that of ✱71·17 for R. -/
-theorem quniqConvL [Reducibility S] (R : Sym V (.rel k l)) : QThm S (iff (symUniqR R̆ₖ) (symUniqL R)) :=
-  qiffTrans (q10_11_271 fun _ => q10_11_271 fun _ => q10_11_271 fun _ => QThm.mp
-    (qandIffCongr (qsym31_11 R _ _) (qsym31_11 R _ _)) (QL.t4_84 _ _ _)) (q11_21 fun ζ φ θ => imp (QF.and
-      (symHolds (Arg.app k φ) R (Arg.app l ζ)) (symHolds (Arg.app k θ) R (Arg.app l ζ))) (Arg.app k φ =ₖ Arg.app k θ))
 section Squares
 variable (R : Sym V (.rel k l))
 /-- P = I ↾ γ is extensional in γ. -/
@@ -717,7 +712,7 @@ theorem q71_261 [Reducibility S] : QThm S (imp (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 
 /-- ✱71·27 `⊢ : R ∈ 1 → Cls . ⊃ . β ↿ R ∈ 1 → Cls` [✱35·44 . ✱71·22] The hint. -/
 theorem q71_27 [Reducibility S] : QThm S (imp (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (β ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)) :=
   qsubIn (q71_22 R (qgivenLimDom β R)) (qsym35_44 β R)
-/-- ✱71·271 `⊢ : R ∈ Cls → 1 . ⊃ . R ↾ γ ∈ Cls → 1` [✱35·442 . ✱71·22] From ✱35·441 and ✱71·221. -/
+/-- ✱71·271 `⊢ : R ∈ Cls → 1 . ⊃ . R ↾ γ ∈ Cls → 1`. From ✱35·441 and ✱71·221. -/
 theorem q71_271 [Reducibility S] : QThm S (imp (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (R ↾ₖ γ ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ)) :=
   qsubIn (q71_221 R (qgivenLimCdom R γ)) (qsym35_441 R γ)
 /-- ✱71·28 `⊢ : R ∈ 1 → Cls . ⊃ . β ↿ R ↾ γ ∈ 1 → Cls` [✱35·442 . ✱71·22] The hint. -/
@@ -1786,14 +1781,14 @@ theorem qoneEmpty [Reducibility S] {H : QF V} {R : Sym V (.rel k l)} (hR : QThm 
     (q10_11_21 fun φ => q10_11_21 fun θ => q10_11_21 fun _ => qsyl (h φ θ)
         (qsyl (QThm.mp (QL.t3_26 _ _) (QL.t2_16 _ _))
       (QL.t2_21 _ _)))) (qiffMpr (q71_172 hR))
-/-- Λ̇ is in 1 → Cls, in Cls → 1 and in 1 → 1. -/
+/-- Λ̇ is in 1 → Cls, in Cls → 1 and in 1 → 1 (✱72·1). -/
 theorem qnullOne [Reducibility S] : QThm S ((Λ̇ₖ : Sym V (.rel k l)) ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) ∧
     QThm S ((Λ̇ₖ : Sym V (.rel k l)) ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) ∧ QThm S ((Λ̇ₖ : Sym V (.rel k l)) ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) :=
   have n := QThm.mp ((Arg.isKind (.rel k l)).reflX qgivenRNull)
       (qoneEmpty (S := S) (V := V) (k := k) (l := l) qgivenRNull
     fun φ θ => qput (qsym25_105 ((Arg.isKind k).red_p φ) ((Arg.isKind l).red_p θ)))
   ⟨QThm.mp n (qoneL (QL.t2_08 _)), QThm.mp n (qoneR (QL.t2_08 _)), n⟩
-/-- 𝐈 is in 1 → Cls and in Cls → 1. -/
+/-- 𝐈 is in 1 → Cls and in Cls → 1 (so ✱72·17, by ✱71·103). -/
 theorem qidentOne [Reducibility S] : QThm S ((𝐈ₖ : Sym V (.rel k k)) ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) ∧
     QThm S ((𝐈ₖ : Sym V (.rel k k)) ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) :=
   have hK := Arg.isKind (S := S) (V := V) k
