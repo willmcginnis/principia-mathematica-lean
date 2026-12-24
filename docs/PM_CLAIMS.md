@@ -8,12 +8,12 @@ treats each such assertion as a claim to check in Lean, not an assumption to ado
 
 **Scope.** The Introduction and ✱1–✱21 of Vol. I (1910), pp. 1–216, read in full for this list; two later remarks of the same kind as D10 are added, ✱25's (p. 241) as D15 and
 ✱23's (p. 226) as D16. One statement of Vol. II (1912, pp. xii and xiii) is added as B16, since it says again, for
-classes too, what p. 172 says. The rest of ✱22–✱25, pp. 217–243, ✱30–✱43, pp. 245–342, and ✱50–✱56, pp. 349–403, have not been read for this list. Claims that
+classes too, what p. 172 says. B17 joins what PM says of significance at ✱10·14 and ✱65 to one passage of Vol. II (p. 35). The rest of ✱22–✱25, pp. 217–243, ✱30–✱43, pp. 245–342, and ✱50–✱56, pp. 349–403, have not been read for this list. Claims that
 merely restate a numbered proposition proved in the body are not listed one by one (row F3).
 
 **Quotations** are PM's words, checked against Project Gutenberg eBook #78050 (the transcription this
 repository's statements come from, [scripts/README.md](../scripts/README.md)); pages are those of the 1910
-print. B16's words from Vol. II were read from page images of the 1912 print. Formulas are written in PM's notation; "…" marks an omission.
+print. The words of B16 and B17 from Vol. II were read from page images of the 1912 print. Formulas are written in PM's notation; "…" marks an omission.
 
 **Status:**
 - **checked**: a Lean theorem, check or construction establishes the claim (the Lean column says which);
@@ -85,6 +85,7 @@ and A29 give what it shows about the two methods.
 | B14 | "all the purposes served by the axiom of reducibility are equally well served if we assume that there is always a function of the nth order (where n is fixed) which is formally equivalent to φx̂, whatever may be the order of φx̂" | 61 | partly checked | without comprehension, we prove a correspondence of theorems under a recursive exchange of types (`red_iff_nth`, `nth_iff_red`, `PM/Reducibility/NthOrder.lean`). With the original types and definitions kept, and every order chosen, for functions of one variable and of two, above the lowest, the n-th order form does not give ✱12·1 for a second-order function variable of individuals, as a schema uniform in the variable family and that variable, in any of the four styles, with or without comprehension (`not_nth_12_1`). Whether the correspondence captures PM's use of representatives in a fixed hierarchy is a separate question, and open. [Details](#details-on-b12-b13-and-b14) |
 | B15 | "If we now extend the axiom of reducibility so as to apply to functions of functions" | 83 | assumed | ✱12·1 is a rule at every type here, so it holds for functions of functions, as PM's typical ambiguity requires; ✱20·112, "Thus the axiom of reducibility still holds for classes as arguments" (p. 200), is proved (`q20_112`) |
 | B16 | "whatever can be proved for lower types, whether functional or extensional, can also be proved for higher types"; "the converse does not hold"; "all our proofs can be repeated symbolically unchanged". On p. 172 the same is said of functions (quoted in B2) | Vol. II, xii, xiii; Vol. I, 172 | partly checked | B2 is met by stating each theorem for arbitrary types. This row is about turning one proof into another. Checked for the library's system: a type put for the type of individuals throughout a theorem leaves a theorem, without further condition for ✱1 and ✱10 with or without ✱12·1 and ✱12·11, and with comprehension under the condition of `QThm.raise_iff` (`QThm.raise`, `QThm.raise_full`, `PM/Types/Raise.lean`). Checked for finite proofs from ✱1, ✱10, ✱12·1 and ✱12·11: the lines of the new proof are those of the old with the types changed (`QProof.lines_raise`), and what has a finite proof is a theorem of classes, relations, classes of classes and so on in the place of individuals, in a system with ✱12·1 and ✱12·11 (`QProof.at_kind`, `PM/Types/Finite.lean`). The converse: ∃!2 is a theorem for predicative functions, given something of the type of their arguments, and not for individuals at every variable family (`two_has_no_way_back`). Open: that what the library proves at every family has a finite proof; functions of three or more arguments, which are not built; ∃!2ᵣ. [TYPICAL_AMBIGUITY.md](TYPICAL_AMBIGUITY.md) |
+| B17 | ✱10·14: "This proposition is true whenever it is significant, but it is not always significant when its hypothesis is significant."; a symbol such as "1," in α = t'x ∩ 1, "must, for significance, be determined as meaning that 1 which is of the same type as α"; "The proposition "t'x ∩ 1 = 1" is true whenever it is significant"; where the conditions of significance of hypothesis and conclusion differ, "fallacies may arise from the use of such implications in inference" | 146, 434, 435; Vol. II, 35 | partly checked | Checked for a small part of PM's signs, read without types: `Compat` says under which assignment of kinds to the letters and to V, Λ, 1 and 2 a formula can be read, and it is our definition, not PM's. ✱10·14 at x ∈ α and x ∈ β (`everywhere10_14`); the 1's of ✱65·13 (`compat65_13_one`, `everywhere65_13_one`); t'x ∩ 1 = 1 (`compat_one`, `everywhere_one`); and the fallacy, with ∃!2 in the place of PM's ∃!Nc'α, since there are no cardinals yet (`fallacy`, `two_determinations`; `PM/Types/SignificancePilot.lean`). Not treated: general functions φx, classes ẑ(φz), descriptions, orders. [SIGNIFICANCE.md](SIGNIFICANCE.md) |
 
 ### Details on B12, B13 and B14
 
@@ -295,7 +296,7 @@ large rather than PM's system:
 
 ## Counts
 
-Release 11.0.0. Of the 80 rows: 38 checked (C2 as a schema, D1 for PM's expressions of classes of terms and
-of relations between terms, A10 under the working reading C); 24 partly checked, and 2 more partly checked with the rest in progress;
+Release 11.0.0. Of the 81 rows: 38 checked (C2 as a schema, D1 for PM's expressions of classes of terms and
+of relations between terms, A10 under the working reading C); 25 partly checked, and 2 more partly checked with the rest in progress;
 1 does not hold as stated (B4); 3 assumed; 1 checked for one part and not attempted for the other (A11); 11
 not attempted. (`tests/test_pm_claims_counts.py` recounts the rows.)

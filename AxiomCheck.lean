@@ -5077,6 +5077,7 @@ import PM
 #print axioms PM.not_two_individuals
 #print axioms PM.two_functions
 #print axioms PM.two_has_no_way_back
+#print axioms PM.two_not_equivalent_raised
 #print axioms PM.QExpr.raise_ren
 #print axioms PM.map_append'
 #print axioms PM.QProof.lines_raise

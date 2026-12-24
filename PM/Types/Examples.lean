@@ -19,7 +19,8 @@ import PM.Types.Finite
     not for lower types. These are ∃!2 and ∃!2ᵣ" (Vol. II, p. xii). ∃!2 is proved here for predicative functions of
     things of any type, given something of that type (`two_functions`, by PM's argument on pp. xii and xiii), and it is
     not a theorem for individuals at every family of variables (`not_two_individuals`: a structure with one individual).
-    So a raised formula may be a theorem where the formula is not (`two_has_no_way_back`). ∃!2ᵣ is not treated.
+    So a raised formula may be a theorem where the formula is not (`two_has_no_way_back`), and the equivalence of the
+    two is not a theorem at every family (`two_not_equivalent_raised`). ∃!2ᵣ is not treated.
 
   Every declaration here uses no axiom.
 -/
@@ -171,5 +172,11 @@ theorem two_has_no_way_back (b : Ty) :
     ¬ ∀ (V : Ty → Type) (S : Sys V) [Reducibility S], V .ind → QThm S (twoOf V .ind) :=
   ⟨fun _ _ _ x _ => two_functions x, fun h =>
     not_two_individuals (redOnly _) (@h oneModel.den (redOnly _) ⟨rfl⟩ ())⟩
+/-- So raising is a rule and not an equivalence: that ∃!2 is equivalent to ∃!2 raised to the type of the predicative
+    functions of individuals is not a theorem at every family of variables, given an individual. (The axioms of typical
+    ambiguity of later type theory assert such equivalences.) -/
+theorem two_not_equivalent_raised : ¬ ∀ (V : Ty → Type) (S : Sys V) [Reducibility S], V .ind →
+    QThm S (iff (twoOf V .ind) (twoOf V (.pred1 .ind))) := fun h =>
+  (two_has_no_way_back .ind).2 fun V S _ x => QThm.mp (two_functions x) (qiffMpr (h V S x))
 
 end PM

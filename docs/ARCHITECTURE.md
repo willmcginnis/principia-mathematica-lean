@@ -610,6 +610,10 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   `QThm` (`QProof.toQThm`); and what has a finite proof as a theorem about things of any kind that PM/Star38.lean lists,
   in the place of individuals (`QProof.at_kind`). `Examples.lean`: the defined signs under this change, ✱13·101, ✱54·43
   and ✱24·52 from their proofs at individuals, a finite proof of ✱13·15, and ∃!2.
+  Three more files are a pilot on significance ([SIGNIFICANCE.md](SIGNIFICANCE.md)). `Significance.lean`: signs and formulas
+  as printed, without types, and when they can be read under an assignment of kinds (`Compat`). `SignificancePilot.lean`:
+  the conditions for some propositions with relative types, and that these are then theorems. `TypeFinding.lean`: a function
+  that finds the conditions (`find`), with the proof that it is right.
 
 ## Models
 
