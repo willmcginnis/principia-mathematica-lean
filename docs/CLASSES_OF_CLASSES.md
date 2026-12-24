@@ -315,6 +315,10 @@ What ✱70 and ✱71 add (PM/KindSides.lean, PM/Star70.lean and PM/Star71.lean):
 a class β of classes of things of another, a class of relations of the first things to the second. So 1 → Cls, Cls → 1 and 1 → 1 are
 there for relations between things of any two kinds, such as ι, D and Cl.
 
+What ✱72 and ✱73 add (PM/KindImages.lean, PM/Star72.lean and PM/Star73.lean): gs, a relation of relations to relations; R̆'''κ and
+p'κ for a class κ of classes of things of any one kind; α s̄m̄ β, a class of relations between things of any two kinds; and sm, a
+relation between classes of things of any two kinds, so that α and ι''α, which are of different types, are similar (✱73·41).
+
 Not built yet: the analogues of the rest of ✱20–✱25 for classes of classes, each by repeating the proof as p. 206 says, and
 those of the rest of ✱30–✱37.
 

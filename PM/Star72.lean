@@ -14,9 +14,10 @@ import PM.KindImages
     classes of things of the same type, as the R = Cnv'(S⃖ ↾ D'S) of ✱72·64 does.
 
   The many-one propositions. PM gives neither proof nor hint for 31 of the 114. But for ✱72·72, which is ✱72·71 and
-  ✱72·7 together, each is the like of one before it, with R̆ for R and Cls → 1 or 1 → 1 for 1 → Cls. They are proved
-  from it, or by the same lines; several of these are a lemma about a relation A and the function U''γ, with `y ∈ U''γ
-  . ≡ . A'y ∈ γ` as a hypothesis, A and U being R and R̆ or R̆ and R (`qproductImg` to `qimgReturnSub`).
+  ✱72·7 together, each is the like of one before it, with R̆ for R, or with Cls → 1 or 1 → 1 for 1 → Cls, or both.
+  They are proved from it, or by the same lines; several of these are a lemma about a relation A and the function
+  U''γ, with `y ∈ U''γ . ≡ . A'y ∈ γ` as a hypothesis, A and U being R and R̆ or R̆ and R (`qproductImg` to
+  `qimgReturnSub`).
 
   ✱72·23 is corrected here. The print has R'S'γ for R'S'z, in the statement and in the Dem., and so has the second
   edition. As printed, z would stand in z ∈ γ alone, and S would relate things to the class γ and also to its members.

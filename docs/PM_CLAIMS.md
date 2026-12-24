@@ -7,7 +7,7 @@ treats each such assertion as a claim to check in Lean, not an assumption to ado
 ([PRINCIPLES.md](PRINCIPLES.md), principle 5). This page lists them, with their status.
 
 **Scope.** The Introduction and ✱1–✱21 of Vol. I (1910), pp. 1–216, read in full for this list; two later remarks of the same kind as D10 are added, ✱25's (p. 241) as D15 and
-✱23's (p. 226) as D16. The rest of ✱22–✱25, pp. 217–243, ✱30–✱43, pp. 245–342, ✱50–✱56, pp. 349–403, ✱60, ✱61 and ✱62 with the summary of Section B before them, pp. 404–418, and ✱70 and ✱71 with the summary of Section C before them, pp. 437–461, have not been read for this list. Claims that
+✱23's (p. 226) as D16. The rest of ✱22–✱25, pp. 217–243, ✱30–✱43, pp. 245–342, ✱50–✱56, pp. 349–403, ✱60, ✱61 and ✱62 with the summary of Section B before them, pp. 404–418, and ✱70 to ✱73 with the summary of Section C before them, pp. 437–489, have not been read for this list. Claims that
 merely restate a numbered proposition proved in the body are not listed one by one (row F3).
 
 **Quotations** are PM's words, checked against Project Gutenberg eBook #78050 (the transcription this
@@ -277,7 +277,7 @@ family.
 |---|---|---|---|---|
 | F1 | Proofs said to repeat another: "[Proof as in ✱…]", "Similar proof", "proved in precisely the same way as" | 111, 140–142, 159, 162, 184, 189, 194, 208, 214–216 | partly checked | the ledgers record how the formalized propositions use the proofs or results to which PM refers, including ✱9's (pp. 140–142) in its own method (`data/star9f_ledger.json`). ✱11·13 and ✱11·311 apply ✱10·13 directly. ✱21·631 and ✱21·632 are built into the syntax. One proof does not repeat as said: ✱9·33's "Proof as above" cannot copy ✱9·32, since the (∃x) analogue of its line (2) is not ✱9·25; the reconstruction uses ✱9·1 at a real variable |
 | F2 | Remarks on use: "This proposition is only used for proving ✱11·2" (p. 159); "Among propositions never subsequently referred to" (p. 128); "not used until we come to the theory of couples" (p. 185); "we have therefore not used this proposition in subsequent proofs" (p. 194); "The first use of the following proposition occurs in the proof of ✱234·12" (p. 166); "This is the first use of the primitive proposition ✱12·11, except in ✱20·701·702·703" (p. 214) | various | not attempted | over the formalized range they could be checked from proof terms, as `Checks/LedgerCheck.lean` reads them; most concern chapters not yet built. The remark on ✱9·11, "only used once" (p. 136), is checked in A11 |
-| F3 | Results the Introduction states informally that are numbered propositions in the body (for example pp. 14–15, 23–24, 26–30, 71, 85–86) | various | partly checked | those of ✱1–✱25, ✱30–✱43, ✱50–✱56, ✱60–✱62, ✱70 and ✱71 are proved with their numbered propositions ([PROGRESS.md](PROGRESS.md)); those of ✱63 to ✱65 and of ✱72 on are not built |
+| F3 | Results the Introduction states informally that are numbered propositions in the body (for example pp. 14–15, 23–24, 26–30, 71, 85–86) | various | partly checked | those of ✱1–✱25, ✱30–✱43, ✱50–✱56, ✱60–✱62 and ✱70–✱73 are proved with their numbered propositions ([PROGRESS.md](PROGRESS.md)); those of ✱63 to ✱65 and of ✱74 on are not built |
 
 ## Not classified
 

@@ -1,8 +1,8 @@
 # Statement mutation: are statements tied to their proofs and to PM?
 
-A *mutant* is a statement with one change. The check rejected all 24,838 mutants of 2,281 statements against their original
-proof terms, and none was undecided ([Results](#results)). The full run had 22,915 of them, of 1,980 statements. The other 1,923
-are of ✱60, ✱61, ✱62, ✱70 and ✱71, which came after it and were checked alone. From ✱9 on this check makes no comparison with PM's text
+A *mutant* is a statement with one change. The check rejected all 26,284 mutants of 2,469 statements against their original
+proof terms, and none was undecided ([Results](#results)). The full run had 22,915 of them, of 1,980 statements. The other 3,369
+are of ✱60, ✱61, ✱62 and ✱70 to ✱73, which came after it and were checked alone. From ✱9 on this check makes no comparison with PM's text
 ([below](#what-this-says-about-the-tie-to-pms-text)).
 
 There are two commands ([How to run](#how-to-run), [Where it runs](#where-it-runs)):
@@ -86,7 +86,7 @@ A copy on which Lean neither succeeds nor reports an error, because it was kille
 
 - **✱1–✱5:** every `t…` and `pm2_7…` theorem with a statement `Thm (s… p q …)`, and ✱1·2–✱1·6 against
   `Thm`'s constructors. The definition `s…` is unfolded, and its formula is mutated.
-- **From ✱9 on** (✱9–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70 and ✱71 so far): the theorems concluding in `QThm` or `Thm9` whose
+- **From ✱9 on** (✱9–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62 and ✱70–✱73 so far): the theorems concluding in `QThm` or `Thm9` whose
   names begin `PM.q`, `PM.QL.t` or `PM.F9.f` and continue with a digit and then only digits and underscores. These include the 188
   generated lifts `QL.t…` and helpers such as `q10_11_27`, so they are not the numbered assertions that
   [PROGRESS.md](PROGRESS.md#units) counts.
@@ -611,6 +611,8 @@ on ✱55 alone, comparing directly, did not finish on seven (✱55·232, ✱55·
 mutants of ✱60, 44 statements and 247 mutants of ✱61. All were rejected and none was undecided. ✱62 was run alone in the same way: 28
 statements and 73 mutants, all rejected and none undecided. ✱70 and ✱71
 likewise: 43 statements and 341 mutants of ✱70, and 139 statements and 1,032 mutants of ✱71, all rejected and none undecided.
+✱72 and ✱73 likewise: 114 statements and 841 mutants of ✱72, and 74 statements and 605 mutants of ✱73, all rejected and none
+undecided. The term analysis of Part 1, on the whole library with them, finds no hypothesis unused.
 
 Mutants by operator, with the number that are tautologies:
 

@@ -436,7 +436,7 @@
    "definitions",
    "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
   ],
-  "reason": "The hint (KRel.one). *33.12 is had as D belonging to the class that D'R is (qrelDom). Among the helpers, with the propositions each brings beyond those named before it: qrelDom: D belongs to the class that D'R is [*10.32, *10.11, *10.271, *4.36, *10.281, *4.2, *13.16, *13.195, *13.15, *13.17, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *10.23, *2.04, *3.26, *3.3, *3.27, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *11.11, *11.371, *12.1, *5.32, *10.28, *10.321, *10.5, *4.84, *4.86, *12.11, *10.27]; KRel.one: if a relation A belongs to a function F, then A ∈ 1 → Cls (*71.166) [*2.27]. Steps carried under an apparent variable inside a helper are under-exists glue.",
+  "reason": "The hint (KRel.one). *33.12 is had as D belonging to x-hat{(∃y) . xRy} as a function of R (qrelDom). Among the helpers, with the propositions each brings beyond those named before it: qrelDom: D belongs to the class that D'R is [*10.32, *10.11, *10.271, *4.36, *10.281, *4.2, *13.16, *13.195, *13.15, *13.17, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *10.23, *2.04, *3.26, *3.3, *3.27, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *11.11, *11.371, *12.1, *5.32, *10.28, *10.321, *10.5, *4.84, *4.86, *12.11, *10.27]; KRel.one: if a relation A belongs to a function F, then A ∈ 1 → Cls (*71.166) [*2.27]. Steps carried under an apparent variable inside a helper are under-exists glue.",
   "glue": [
    "*10.11",
    "*10.271",
@@ -525,7 +525,7 @@
    "definitions",
    "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
   ],
-  "reason": "The hint (KRel.one). *33.121 is had as converse-D belonging to the class that converse-D'R is (qrelCdom). Among the helpers, with the propositions each brings beyond those named before it: qrelCdom: converse-D belongs to the class that converse-D'R is [*10.32, *10.11, *10.271, *4.36, *10.281, *4.2, *13.16, *13.195, *13.15, *13.17, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *10.23, *2.04, *3.26, *3.3, *3.27, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *11.11, *11.371, *12.1, *5.32, *10.28, *10.321, *10.5, *4.84, *4.86, *12.11, *10.27]; KRel.one: if a relation A belongs to a function F, then A ∈ 1 → Cls (*71.166) [*2.27]. Steps carried under an apparent variable inside a helper are under-exists glue.",
+  "reason": "The hint (KRel.one). *33.121 is had as converse-D belonging to ŷ{(∃x) . xRy} as a function of R (qrelCdom). Among the helpers, with the propositions each brings beyond those named before it: qrelCdom: converse-D belongs to the class that converse-D'R is [*10.32, *10.11, *10.271, *4.36, *10.281, *4.2, *13.16, *13.195, *13.15, *13.17, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *10.23, *2.04, *3.26, *3.3, *3.27, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *11.11, *11.371, *12.1, *5.32, *10.28, *10.321, *10.5, *4.84, *4.86, *12.11, *10.27]; KRel.one: if a relation A belongs to a function F, then A ∈ 1 → Cls (*71.166) [*2.27]. Steps carried under an apparent variable inside a helper are under-exists glue.",
   "glue": [
    "*10.11",
    "*10.271",
@@ -615,7 +615,7 @@
    "definitions",
    "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
   ],
-  "reason": "The hint (KRel.one). The print has \"⊢ :\" for \"⊢ .\". *33.122 is had as C belonging to the class that C'R is (qrelField). Among the helpers, with the propositions each brings beyond those named before it: qrelField: C belongs to the class that C'R is [*10.32, *10.11, *10.271, *4.36, *10.281, *4.2, *13.16, *13.195, *13.15, *13.17, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *10.23, *2.04, *3.26, *3.3, *3.27, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *11.11, *11.371, *4.39, *12.1, *5.32, *10.28, *10.321, *10.5, *4.84, *4.86, *12.11, *10.27]; KRel.one: if a relation A belongs to a function F, then A ∈ 1 → Cls (*71.166) [*2.27]. Steps carried under an apparent variable inside a helper are under-exists glue.",
+  "reason": "The hint (KRel.one). The print has \"⊢ :\" for \"⊢ .\". *33.122 is had as C belonging to x-hat{(∃y) : xRy . ∨ . yRx} as a function of R (qrelField). Among the helpers, with the propositions each brings beyond those named before it: qrelField: C belongs to the class that C'R is [*10.32, *10.11, *10.271, *4.36, *10.281, *4.2, *13.16, *13.195, *13.15, *13.17, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *10.23, *2.04, *3.26, *3.3, *3.27, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *11.11, *11.371, *4.39, *12.1, *5.32, *10.28, *10.321, *10.5, *4.84, *4.86, *12.11, *10.27]; KRel.one: if a relation A belongs to a function F, then A ∈ 1 → Cls (*71.166) [*2.27]. Steps carried under an apparent variable inside a helper are under-exists glue.",
   "glue": [
    "*10.11",
    "*10.271",
@@ -3139,7 +3139,7 @@
    "definitions",
    "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
   ],
-  "reason": "The hint. *33.12.121 are had as D and converse-D belonging to the classes that D'R and converse-D'R are (qrelDom, qrelCdom). Among the helpers, with the propositions each brings beyond those named before it: Arg.isKind: every kind of argument has the laws of PM/Kinds.lean: the analogues of *20.11.12.13.14.18.21.22 and *21.11.12.13.14.18.21.22, and *13.12.15.16.17.195 for terms [*13.16, *4.36, *10.11, *10.281, *13.195, *13.15, *13.17, *10.32, *4.2, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *10.23, *2.04, *3.26, *3.3, *3.27, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *10.271, *11.11, *11.371]; qrelDom: D belongs to the class that D'R is [*12.1, *5.32, *10.28, *10.321, *10.5, *4.84, *4.86, *12.11, *10.27]; KRel.is: R'y is Fy when R belongs to F and a predicative function gives y (*30.3's analogue) [*2.27]. Steps carried under an apparent variable inside a helper are under-exists glue.",
+  "reason": "The hint. *33.12.121 are had as D and converse-D belonging to x-hat{(∃y) . xRy} and ŷ{(∃x) . xRy} as functions of R (qrelDom, qrelCdom). Among the helpers, with the propositions each brings beyond those named before it: Arg.isKind: every kind of argument has the laws of PM/Kinds.lean: the analogues of *20.11.12.13.14.18.21.22 and *21.11.12.13.14.18.21.22, and *13.12.15.16.17.195 for terms [*13.16, *4.36, *10.11, *10.281, *13.195, *13.15, *13.17, *10.32, *4.2, *10.301, *4.3, *2.02, *3.43, *3.21, *10.24, *2.08, *3.47, *10.23, *2.04, *3.26, *3.3, *3.27, *3.35, *4.38, *10.35, *10.21, *3.31, *10.1, *10.271, *11.11, *11.371]; qrelDom: D belongs to the class that D'R is [*12.1, *5.32, *10.28, *10.321, *10.5, *4.84, *4.86, *12.11, *10.27]; KRel.is: R'y is Fy when R belongs to F and a predicative function gives y (*30.3's analogue) [*2.27]. Steps carried under an apparent variable inside a helper are under-exists glue.",
   "glue": [
    "*10.11",
    "*10.281",
