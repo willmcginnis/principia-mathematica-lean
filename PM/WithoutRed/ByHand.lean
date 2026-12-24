@@ -135,27 +135,31 @@ theorem mixEq2_right {τ σ ρ : Ty} (EL : V τ → V σ → V ρ → QF V) (Ψ 
       (iff (ex fun φ => QF.and (.all fun χ => .all fun ζ => iff (Ψ χ ζ) (EL φ χ ζ))
         (ex fun θ' => QF.and (.all fun χ => .all fun ζ => iff (EL θ χ ζ) (EL θ' χ ζ)) (E φ θ'))) (fiff2 Ψ (EL θ))))) := byLogic% 100000
   QThm.mp (q10_11 fun φ => q10_11 fun θ => q11_11 fun χ ζ => mono φ θ χ ζ) (QThm.mp (q10_11 fun φ => q13_15 φ) (l fun φ θ => ident φ θ))
-/-- ✱37·12 `(β) . R‘‘β = Q‘β . ≡ . R_∈ = Q`. Each side makes R_∈ given, by Q. -/
-theorem individuals_37_12 (hS : ForIndividuals S) (R : V (Ty.pred2 .ind .ind)) (Q : V (Ty.pred2 (Ty.pred1 .ind) (Ty.pred1 .ind))) :
-    QThm S (iff (clsAll fun β => descCls (relCCApp Q ʻ β) fun γ => clsEq (pf2 R ʻʻ β) γ) (relCCEq (pf2 R)₍∈₎ (relCCApp Q))) :=
+/-- ✱37·12 `(β) . R‘‘β = Q‘β . ≡ . R_∈ = Q`. Each side makes R_∈ given, by Q. Of the class R‘‘β it is asked only that it be given for every β. -/
+theorem images_37_12 (hS : Low false S) (R : V (Ty.pred2 .ind .ind)) (hr' : ∀ β : V (Ty.pred1 .ind), Rep1 S fun x => ex fun y => QF.and (.app1 β y) (.app2 R x y))
+    (Q : V (Ty.pred2 (Ty.pred1 .ind) (Ty.pred1 .ind))) : QThm S (iff (clsAll fun β => descCls (relCCApp Q ʻ β) fun γ => clsEq (pf2 R ʻʻ β) γ) (relCCEq (pf2 R)₍∈₎ (relCCApp Q))) :=
   let W (χ β : V (Ty.pred1 .ind)) : QF V := relCCApp Q (pf χ) (pf β)
-  have hr (β : V (Ty.pred1 .ind)) : Rep1 S (pf2 R ʻʻ pf β) := given% hS
+  have at_ (β : V (Ty.pred1 .ind)) (x : V .ind) : QThm S (iff ((pf2 R ʻʻ pf β) x) (ex fun y => QF.and (.app1 β y) (.app2 R x y))) :=
+    q10_11_281 fun y => qandIffCongr (spared_20_3 β y) (holds_letter R x y)
+  have hr (β : V (Ty.pred1 .ind)) : Rep1 S (pf2 R ʻʻ pf β) := rep1_congr _ _ (at_ β) (hr' β)
   have im (β γ : V (Ty.pred1 .ind)) : QThm S (iff (clsEq (pf2 R ʻʻ pf β) (pf γ)) (fiff (fun x => ex fun y => QF.and (.app1 β y) (.app2 R x y)) (pf γ))) :=
-    qiffTrans (clsEq_rep hS.low _ _ (hr β)) (iff_all' _ _ fun x => qiffIffCongr (q10_11_281 fun y => qandIffCongr (spared_20_3 β y) (holds_letter R x y)) (iff_refl' _))
+    qiffTrans (clsEq_rep hS _ _ (hr β)) (iff_all' _ _ fun x => qiffIffCongr (at_ β x) (iff_refl' _))
   have e1 (β : V (Ty.pred1 .ind)) : QThm S (iff (descCls (relCCApp Q ʻ pf β) fun γ => clsEq (pf2 R ʻʻ pf β) γ) (.all fun χ => iff (Img (letter R) χ β) (W χ β))) :=
     have l (q : V (Ty.pred1 .ind) → QF V) : QThm S (imp (ex fun γ : V (Ty.pred1 .ind) => fiff (fun x => ex fun y => QF.and (.app1 β y) (.app2 R x y)) (pf γ))
         (iff (ex fun γ => QF.and (.all fun χ => iff (q χ) (fiff (pf χ) (pf γ))) (fiff (fun x => ex fun y => QF.and (.app1 β y) (.app2 R x y)) (pf γ)))
           (.all fun χ => iff (Img (letter R) χ β) (q χ)))) := byLogic% 100000
-    qiffTrans (q10_11_281 fun γ => qandIffCongr (iff_all' _ _ fun χ => qiffIffCongr (holdsCCApp Q χ β) (clsEq_rep hS.low (pf χ) (pf γ) (rep1_var χ))) (im β γ))
-      (QThm.mp (given% hS : Rep1 S fun x => ex fun y => QF.and (.app1 β y) (.app2 R x y)) (l fun χ => W χ β))
+    qiffTrans (q10_11_281 fun γ => qandIffCongr (iff_all' _ _ fun χ => qiffIffCongr (holdsCCApp Q χ β) (clsEq_rep hS (pf χ) (pf γ) (rep1_var χ))) (im β γ))
+      (QThm.mp (hr' β) (l fun χ => W χ β))
   have e2 : QThm S (iff (relCCEq (pf2 R)₍∈₎ (relCCApp Q)) (.all fun α => .all fun β => iff (Img (letter R) α β) (W α β))) :=
     qiffTrans (mixEq2_right (fun K α β => relCCApp K (pf α) (pf β)) (fun α β => (pf2 R)₍∈₎ (pf α) (pf β)) Q fun K K' _ _ =>
         have h : QThm S (imp (ident K K') (.all fun χ => .all fun ζ => iff (.app2 K χ ζ) (.app2 K' χ ζ))) := q10_11_21 fun χ => q10_11_21 fun ζ =>
-          iff_of_imp (mono_rep (fun f => .app2 f χ ζ) (rep1_built hS.low _ (.arg2 χ ζ)) K K')
-            (mono_rep_neg (fun f => .app2 f χ ζ) (rep1_built hS.low _ (.neg (.arg2 χ ζ))) K K')
+          iff_of_imp (mono_rep (fun f => .app2 f χ ζ) (rep1_built hS _ (.arg2 χ ζ)) K K')
+            (mono_rep_neg (fun f => .app2 f χ ζ) (rep1_built hS _ (.neg (.arg2 χ ζ))) K K')
         qsyl h (byLogic% 100000))
-      (iff_all' _ _ fun α => iff_all' _ _ fun β => qiffIffCongr (eps_iff (holds_letter R) hS.low α β) (iff_refl' _))
+      (iff_all' _ _ fun α => iff_all' _ _ fun β => qiffIffCongr (eps_iff (holds_letter R) hS α β) (iff_refl' _))
   have sw (A : V (Ty.pred1 .ind) → V (Ty.pred1 .ind) → QF V) : QThm S (iff (.all fun β => .all fun χ => A χ β) (.all fun α => .all fun β => A α β)) := byLogic% 1000
   qiffTrans (iff_all' _ _ e1) (qiffTrans (sw fun χ β => iff (Img (letter R) χ β) (W χ β)) (qiffSymm e2))
+theorem individuals_37_12 (hS : ForIndividuals S) (R : V (Ty.pred2 .ind .ind)) (Q : V (Ty.pred2 (Ty.pred1 .ind) (Ty.pred1 .ind))) :
+    QThm S (iff (clsAll fun β => descCls (relCCApp Q ʻ β) fun γ => clsEq (pf2 R ʻʻ β) γ) (relCCEq (pf2 R)₍∈₎ (relCCApp Q))) := images_37_12 hS.low R (fun _ => given% hS) Q
 end WithoutRed
 end PM
