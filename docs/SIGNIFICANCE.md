@@ -28,9 +28,9 @@ in when it is significant.
 
 **What it is not**
 
-- *It is our definition, not PM's.* PM defines significance for a propositional function and an argument (p. 43) and
-  gives no rules for signs. What is defined here is **kind compatibility under a fixed assignment**: with the kinds
-  given to the letters and the ambiguous signs, the kinds of the parts fit. It says nothing more.
+- *It is our definition, not PM's.* PM says what it is for a propositional function to be significant with an argument
+  (p. 43). What is defined here is **kind compatibility under a fixed assignment**: with the kinds given to the letters
+  and the ambiguous signs, the kinds of the parts fit. It says nothing more.
 - *It is about few signs*: those in [this table](#what-each-sign-asks-of-its-parts). General function letters φx,
   classes ẑ(φz), descriptions and cardinals are not among them. So ✱63·13 and ✱63·108, which have a general φ or f, are
   not propositions of the pilot; the use that PM makes of ✱63·108 is.
@@ -50,7 +50,9 @@ of [PM_CLAIMS.md](PM_CLAIMS.md).
 A *kind* is a type of terms, or the classes of things of a kind, or the relations of things of one kind to things of
 another. An *assignment* gives a kind to each letter, and one to each number that an occurrence of V, Λ, 1 or 2 carries.
 Occurrences with the same number get the same kind, those with different numbers may get different ones. So what PM
-prints as V ∈ V is one of two formulas here, V₀ ∈ V₀ or V₀ ∈ V₁.
+prints as V ∈ V is one of two formulas here, V₀ ∈ V₀ or V₀ ∈ V₁. A letter has one kind throughout a formula, also when
+it is apparent. Where PM prints one apparent letter in two scopes, as in (x) . φx : (x) . ψx, two letters are written
+here, unless they are to be of one kind.
 
 | Sign | What it asks | What it then is |
 |---|---|---|
@@ -81,7 +83,8 @@ since a wrong link would also give some proposition for every formula. `Meaning.
 proposition for each operation that says what its members are, or what it relates to what: for ∩, ∪ and − ✱22·33·34·35,
 for V and Λ ✱24·104·105, for D, ᗡ and C ✱33·13·131·132, for ↿ and ↾ ✱35·1·101·102, for s ✱40·11, for ι ✱51·15, for 1
 ✱52·11, for 2 ✱54·101, and for R⃗ its definition ✱32·01 said of members. Suppose the signs are read in any way for which
-these are theorems. Then each sign stands for something identical with what it stands for here.
+these are theorems, and which gives each sign something that a predicative function gives. Then each sign stands for
+something identical with what it stands for here.
 
 ## The propositions of the pilot
 
@@ -164,9 +167,10 @@ after it). What the function does not find is whether the formula is true.
 ## What a logician may ask
 
 *Is this not what a type checker does?* What `find` does is. The difference is where it is done. Lean's own type checker
-decides whether a formula with types is well formed, but that is no statement inside Lean, and no theorem can mention
-it. Here the formulas, the readings and the function are data in Lean. So it can be proved that the condition is this
-and no other, that the readings are PM's operations, and that a proposition is true wherever it can be read.
+decides whether a formula with types is well formed. That is a judgement about a term of Lean, not a proposition that
+can be proved in Lean. Here the formulas, the readings and the function are data in Lean. So it can be proved that the
+condition is this and no other, that the readings are PM's operations, and that a proposition is true wherever it can be
+read.
 
 *What would it take for general functions?* A letter φ in φx has an order besides the type of its argument, and an order
 is found from others by taking a maximum and adding. The equations are then no longer between patterns alone. Holmes

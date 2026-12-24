@@ -79,8 +79,8 @@ of the second (`QThm.raise_iff`). The rules of ✱1 and ✱10 ask nothing. The c
 | the same, in the lowest-order style that counts a real variable as an argument (p. 54) | the same | function variables | not always, even if individuals stay individuals (`not_raise_lowestOrder_asArgument`) |
 | the same, in the matrix style that counts a real variable as an argument | the same | function variables | not examined |
 
-The four styles are the readings of "predicative" in [TYPES_DESIGN.md](TYPES_DESIGN.md). In the first two rows the
-systems have PM's own axioms, and neither the style nor the letters matter.
+The four styles are the readings of "predicative" in [TYPES_DESIGN.md](TYPES_DESIGN.md). In the first two rows neither
+the style nor the letters matter.
 
 ## Finite proofs
 
@@ -148,6 +148,7 @@ Feferman has it as a theorem (["Typical ambiguity: trying to have your cake and 
 too"](https://math.stanford.edu/~feferman/papers/Ambiguity.pdf), section 3, Theorem 1). Here it is proved for the
 library's system, which has orders and ✱12·1 and ✱12·11, with the condition under which it holds when there is
 comprehension. The axioms of typical ambiguity that E. Specker studied say more, that Φ and Φ⁺ are equivalent for every
-sentence Φ (M. Crabbé, "Ambiguity and stratification", *Fundamenta Mathematicae* 101 (1978), p. 11). They do not follow
-from the rule. That ∃!2 for individuals and ∃!2 for the predicative functions of individuals are equivalent is not a
-theorem at every family of variables, given an individual (`two_not_equivalent_raised`).
+sentence Φ (M. Crabbé, "Ambiguity and stratification", *Fundamenta Mathematicae* 101 (1978), p. 11). The library's
+system has the rule and does not prove all of them: that ∃!2 for individuals and ∃!2 for the predicative functions of
+individuals are equivalent is not a theorem at every family of variables, given an individual
+(`two_not_equivalent_raised`).
