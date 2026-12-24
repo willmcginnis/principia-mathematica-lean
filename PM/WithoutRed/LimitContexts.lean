@@ -79,7 +79,7 @@ theorem none2_right (ψ : den .ind → den .ind → QF den) (w : den .ind) (h : 
     (k : QThm (sysBuilt false) (imp (facts 0) (.neg (ψ w c)))) : holds (.neg (ex (τ := Ty.pred2 .ind .ind) fun f => fiff2 (fun x y => .app2 f x y) ψ)) := fun e =>
   (struct true NoImage.C).holds_ex.mp e fun ⟨f, e⟩ => none_of (one_to (one_right f w)) (fun x => ((struct true NoImage.C).holds_iff.mp (e w x)).symm)
     (fun n => at_ (h n)) (at_ k)
-theorem valid_and (_ : TStruct) (p q : QF den) (h : holds p) (k : holds q) : holds (QF.and p q) := and_is h k
+theorem valid_and (p q : QF den) (h : holds p) (k : holds q) : holds (QF.and p q) := and_is h k
 theorem refute {S : Sys den} (hS : MatrixContexts S) {e p : QF den} (he : holds e) (h : QThm (sysBuilt false) (imp e (.neg p))) (hp : QThm S p) : False :=
   refute_contexts fit hS h he hp
 end LimitContexts
@@ -102,10 +102,12 @@ namespace SpareRed
 open Lean Meta Elab Term PM PM.WithoutRed
 /-- what stands in a proof about Limit, and what is put for it -/
 def limitNames : List (Name × Name) :=
-  [(``MatrixIndividuals, ``MatrixContexts), (``TStruct.valid_and, ``LimitContexts.valid_and)] ++
+  [(``MatrixIndividuals, ``MatrixContexts)] ++
     ([`den, `true1, `false1, `true2, `false2, `pairs, `conv, `oneA, `oneB, `onePair, `c, `a, `b, `facts, `facts_true, `none1, `none2_left, `none2_right, `refute].map
       fun n => (`PM.WithoutRed.Limit ++ n, `PM.WithoutRed.LimitContexts ++ n))
-def inContexts (e : Expr) : Expr := e.replace fun
+partial def inContexts (e : Expr) : Expr := e.replace fun e =>
+  -- `TStruct.valid_and` has the structure for its first argument
+  if e.isAppOf ``TStruct.valid_and then some (mkAppN (mkConst ``LimitContexts.valid_and) ((e.getAppArgs.extract 1 e.getAppNumArgs).map inContexts)) else match e with
   | .const n ls => (limitNames.lookup n).map fun m => mkConst m ls
   | _ => none
 /-- the proof that a proposition fails for predicative letters where predicative functions are matrices, and statements about classes and relations are granted -/

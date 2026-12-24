@@ -10,9 +10,9 @@ import PM.WithoutRed.Contexts
 
   The structure. The individuals are those of PM/WithoutRed/Limit.lean: c, a₀, a₁, a₂, … and b₀, b₁, b₂, …. To the degree n, c and the aₘ with m ≥ n correspond to one
   another, and every individual to itself. A function corresponds to itself to the degree n, if it is not predicative, or if it has the same value for arguments that
-  correspond to this degree; and to nothing else. A predicative function is one that corresponds to itself from some degree on. For a function of a class and an individual
-  this degree is one for all classes: if F is of this kind, F(α, c) and F(α, aₘ) agree from some m on for the classes α that do not tell c from aₘ, m after the same place. In the
-  structure of PM/WithoutRed/Exchange.lean the place may depend on α, and there F!(x̂(xRy), z) need not be a predicative function of y and z.
+  correspond to this degree; and to nothing else. A predicative function is one that corresponds to itself from some degree on. For a function F of a class and an individual
+  this degree is one for all classes: there is an n such that for every d ≥ n, F(α, c) and F(α, aₘ) agree if m ≥ d, for each class α to which c and all aₖ with k ≥ d belong, or
+  none of them. In the structure of PM/WithoutRed/Exchange.lean the n may depend on α, and there F!(x̂(xRy), z) need not be a predicative function of y and z.
 
   The formulas above define functions of this kind (`mc_firm`): a class x̂φ(x, y) is the same for an individual y and for one that corresponds to it from the degree of φ on, and
   corresponds to itself from there on.

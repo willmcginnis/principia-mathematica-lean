@@ -654,17 +654,19 @@ def elsewhere (c : Name) : MetaM (Option Cell) := withCurrHeartbeats do
   let n := `RedMapThm ++ .mkSimple s!"elsewhere_{c.getString!}"
   record n ty pf
   return some { v := "N", how := how, at_ := at_, thm := n }
-/-- a proposition of ✱38 for individuals, from the proof n by hand; a premiss, on ♀ or on a letter, that the proof does not ask for is passed over -/
+/-- the proof pf by hand, for the statement st; a premiss, on ♀ or on a letter, that it does not ask for is passed over -/
+def passOver (st pf : Expr) : MetaM Expr := forallTelescope st fun xs _ => do
+  let mut pf := pf
+  for x in xs do
+    let .forallE _ d _ _ ← whnf (← inferType pf) | if ← isProof x then continue else throwError "a letter too many"
+    if ← isDefEq d (← inferType x) then pf := mkApp pf x
+  mkLambdaFVars xs pf
+/-- a proposition of ✱38 for individuals, from the proof n by hand -/
 def holds38ByHand (n c : Name) (cond : Expr → Expr → Expr) : MetaM (Option Cell) := attempt do
   let (ty, pf) ← withLocalDecl `V .implicit famTy fun V =>
     withLocalDecl `S .implicit (mkApp (mkConst ``Sys) V) fun S => withLocalDeclD `hS (cond V S) fun hS => do
       let st ← statementFor c V S
-      forallTelescope st fun xs _ => do
-        let mut pf := mkApp3 (mkConst n) V S hS
-        for x in xs do
-          let .forallE _ d _ _ ← whnf (← inferType pf) | if ← isProof x then continue else throwError "a letter too many"
-          if ← isDefEq d (← inferType x) then pf := mkApp pf x
-        return (← mkForallFVars #[V, S, hS] st, ← mkLambdaFVars (#[V, S, hS] ++ xs) pf)
+      return (← mkForallFVars #[V, S, hS] st, ← mkLambdaFVars #[V, S, hS] (← passOver st (mkApp3 (mkConst n) V S hS)))
   let n := `RedMapThm ++ .mkSimple s!"spared_{c.getString!}_P3"
   record n ty pf
   return some { v := "S", how := "by hand", thm := n }
@@ -780,7 +782,10 @@ def SystemOf.withStatementsToo (s : SystemOf) (c : Name) (x : Option Cell) (tag 
     for before in ["contexts_", "statements_"] do
       let some t ← handName c before "" | continue
       let some (_, pf) ← e.instance? t | continue
-      record name (← withLocalDecl `V .implicit famTy fun V => do mkForallFVars #[V] (← statementFor c V (e.expr V))) pf
+      let (st, pf) ← withLocalDecl `V .implicit famTy fun V => do
+        let st ← statementFor c V (e.expr V)
+        return (← mkForallFVars #[V] st, ← mkLambdaFVars #[V] (← passOver st (mkApp pf V)))
+      record name st pf
       return false
     throwError "{c}: neither a refutation nor a proof for {e.expr (mkConst ``Unit)}"
   let further : MetaM Unit := do

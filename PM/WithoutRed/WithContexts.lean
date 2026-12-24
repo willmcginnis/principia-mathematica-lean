@@ -68,13 +68,15 @@ elab "forDomains% " c:ident : term => do
         return .continue)
       if b.containsFVar hS.fvarId! then throwError "more is used than the domains"
       mkLambdaFVars (#[V, S, hD] ++ xs[3:].toArray) b
-/-- the statement of the library's proposition c for individuals and predicative letters: that it is a theorem of every system that meets the condition -/
+/-- the statement of the library's proposition c for individuals and predicative letters: that it is a theorem of every system that meets the condition. A premiss that a letter is
+    extensional is left out: a predicative one is. -/
 elab "isTheorem% " c:ident cond:ident : term => do
   let c ← realizeGlobalConstNoOverloadWithInfo c
   let cond ← realizeGlobalConstNoOverloadWithInfo cond
   withLocalDecl `V .default (mkForall `x .default (Lean.mkConst ``PM.Ty) (mkSort 1)) fun V =>
     withLocalDecl `S .default (mkApp (Lean.mkConst ``Sys) V) fun S => do
-      withLocalDeclD `hS (← mkAppM cond #[S]) fun hS => do mkForallFVars #[V, S, hS] (← statement c .pred V S)
+      withLocalDeclD `hS (← mkAppM cond #[S]) fun hS => do
+        mkForallFVars #[V, S, hS] (← forallTelescope (← statement c .pred V S) fun xs p => do mkForallFVars (← xs.filterM fun x => return !(← isProof x)) p)
 end SpareRed
 namespace PM
 namespace WithoutRed
@@ -166,13 +168,13 @@ structure PresupposesContexts {V : Ty → Type} (S : Sys V) : Prop where
   third : Presupposes .presupposed S
   contexts : ForContexts S
 /-- ✱37·71 `κ ⊂ R⃗‘‘β . ⊃ . κ = R⃗‘‘{(Cnv‘R⃗)‘‘κ ∩ β}` -/
-theorem contexts_37_71 : isTheorem% q37_71 PresupposesContexts := fun _ _ hS R β κ _ => given_37_71 hS.third R β κ (hS.contexts.referents R κ)
+theorem contexts_37_71 : isTheorem% q37_71 PresupposesContexts := fun _ _ hS R β κ => given_37_71 hS.third R β κ (hS.contexts.referents R κ)
 /-- ✱37·711, the same for R⃖ -/
-theorem contexts_37_711 : isTheorem% q37_711 PresupposesContexts := fun _ _ hS R β κ _ => given_37_711 hS.third R β κ (hS.contexts.relata R κ)
+theorem contexts_37_711 : isTheorem% q37_711 PresupposesContexts := fun _ _ hS R β κ => given_37_711 hS.third R β κ (hS.contexts.relata R κ)
 /-- ✱37·712 `κ ⊂ R⃗‘‘β . ≡ . (∃γ) . γ ⊂ β . κ = R⃗‘‘γ` -/
-theorem contexts_37_712 : isTheorem% q37_712 PresupposesContexts := fun _ _ hS R β κ _ => given_37_712 hS.third R β κ (hS.contexts.referents R κ)
+theorem contexts_37_712 : isTheorem% q37_712 PresupposesContexts := fun _ _ hS R β κ => given_37_712 hS.third R β κ (hS.contexts.referents R κ)
 /-- ✱37·713, the same for R⃖ -/
-theorem contexts_37_713 : isTheorem% q37_713 PresupposesContexts := fun _ _ hS R β κ _ => given_37_713 hS.third R β κ (hS.contexts.relata R κ)
+theorem contexts_37_713 : isTheorem% q37_713 PresupposesContexts := fun _ _ hS R β κ => given_37_713 hS.third R β κ (hS.contexts.relata R κ)
 /-! Why the extensions stop at classes of individuals: where such statements are granted for classes of classes too, the third reading has got back what ✱12·1 gives for the
   second-order functions of an individual. -/
 section
