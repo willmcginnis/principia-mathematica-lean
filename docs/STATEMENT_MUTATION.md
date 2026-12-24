@@ -492,7 +492,7 @@ module. In quick and full one that
 one listed there that is decided after all.
 
 **There are none**: 22,915 mutants and 1,980 controls of ✱1–✱5 and ✱9–✱56 are all decided, and the list is
-empty (MEASURED, the full run on `b6e1e79`, [Results](#results)).
+empty (MEASURED, the full run on `a6a6271`, [Results](#results)).
 
 What stops the kernel:
 
@@ -520,7 +520,7 @@ and do not use up the steps of the next one.
 
 ## Results
 
-The last full run is on the Lean code and scripts of `b6e1e79`, with ✱1–✱5 and ✱9–✱56. It exited 0, "statement mutation:
+The last full run is on the Lean code and scripts of `a6a6271`, with ✱1–✱5 and ✱9–✱56. It exited 0, "statement mutation:
 no unexpected finding":
 
 | | Statements | Mutants | Rejected by the proof term | Accepted | Not decided |
@@ -530,21 +530,21 @@ no unexpected finding":
 | ✱55 | 79 | 1013 | 1013 | 0 | 0 |
 | ✱56 | 47 | 436 | 436 | 0 | 0 |
 
-The first two rows have the counts of release 10.0.0's full run in every category. Part 1 finds none of 6258
-hypotheses unused in 5554 theorems. Of the hypotheses, 829 were replaced by `True` and recompiled (625 in tactic
-proofs, 204 sampled from term proofs), and none of the copies compiles; 151 cannot be edited in the source. Of
+The first two rows have the counts of release 10.0.0's full run in every category. Part 1 finds none of 7034
+hypotheses unused in 6232 theorems. Of the hypotheses, 972 were replaced by `True` and recompiled (757 in tactic
+proofs, 215 sampled from term proofs), and none of the copies compiles; 185 cannot be edited in the source. Of
 the ✱1–✱5 scripts, all 193 controls compile, and none of 1155 tautological mutants and 439 others does. 58 numbered
-theorems with a suffix or in a namespace of their own are not taken. The run took 2312 s with 2 jobs, 876 s of it in the
-meta-program, on a machine doing other work, with a maximum resident set of 1.2 GiB.
+theorems with a suffix or in a namespace of their own are not taken. The run took 2609 s with 2 jobs, 950 s of it in the
+meta-program, on a machine doing other work.
 
-Release 11.0.0 adds to that code the classes of p. 60 and the map of ✱30 to ✱38. Neither has a statement that Part 2
-takes. The quick run on the whole release finds none of 7034 hypotheses unused in 6232 theorems. The recompilation of
-Part 1 has not been made on the hypotheses that they add. For this release the
-search for a hypothesis in a proof was changed: a subterm that occurs at many places is searched once. In the proofs of
-that map subterms are repeated so often that the quick run took 727 s without the change, and 31 s with it, on a
+The classes of p. 60 and the map of ✱30 to ✱38, new in release 11.0.0, have no statement that Part 2 takes. For this
+release the search for a hypothesis in a proof was changed: a subterm that occurs at many places is searched once. In the
+proofs of that map subterms are repeated so often that the quick run took 727 s without the change, and 31 s with it, on a
 machine doing other work. The 7519 records of the two runs are the same but for their times.
 
-The run before it, on `46ccd5b`, was made before the tool pinned which mutants there are and asked for a verdict of each
+The run before it, on `b6e1e79`, has the same mutants with the same verdicts. It was made without the classes and the map:
+5554 theorems with 6258 hypotheses, 829 of them replaced by `True`. It took 2312 s with 2 jobs, with a maximum resident set
+of 1.2 GiB. The one before that, on `46ccd5b`, was made before the tool pinned which mutants there are and asked for a verdict of each
 recompilation. It has the same mutants, with the same verdicts and tautology results. An earlier run, on the scripts of `9df6aab` and without ✱56, gave the same verdict on each of its 22,479 mutants. It took
 2560 s with 4 jobs, 921 s of it in the meta-program; release 10.0.0's, without ✱55, had taken 5037 s with 8 jobs, 2380 s
 of it in the meta-program. The comparisons of the statements that both have took 1793 s in the older and 207 s in the

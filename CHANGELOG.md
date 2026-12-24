@@ -134,11 +134,11 @@ whose proofs here use ✱12·1 or ✱12·11.
 The check makes one change at a time in a statement and asks whether the original proof still fits
 ([docs/STATEMENT_MUTATION.md](docs/STATEMENT_MUTATION.md)).
 
-- **The full run,** on `b6e1e79`, reached a verdict on every changed statement ("mutant") of the 1,980 statements that the check
+- **The full run,** on `a6a6271`, reached a verdict on every changed statement ("mutant") of the 1,980 statements that the check
   takes. It rejected all 22,915 of them against the original proof terms. The 21,466 shared with 10.0.0 retained their verdicts.
-- **Not covered by it.** The run was made before the work on classes and the second map were joined to ✱55 and ✱56. These
-  additions bring no statement that is changed for the mutants. They bring 776 hypotheses. The quick run finds none of them unused,
-  but the full run's other test of hypotheses, which replaces some by `True` and compiles again, has not been made on them.
+- **Hypotheses.** The run finds none of 7,034 hypotheses unused in 6,232 theorems. It replaced 972 of them by `True`, and none of
+  these proofs still compiles. The work on classes and the second map have hypotheses to test, but no statement that is
+  changed for the mutants.
 - During development the check did not finish on seven statements of ✱55. From ✱38 on it had compared by a method without a
   bound. It now uses the faster method there too, and stops the slower one after a fixed number of steps.
 - A kernel error in a direct comparison formerly counted as a rejection. It now leaves the comparison undecided.
