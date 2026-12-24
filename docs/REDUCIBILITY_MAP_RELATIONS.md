@@ -52,8 +52,9 @@ reading the class x̂{(∃y) . xRy} is given for every predicative relation R be
 not be given (`not_D_onIndividuals`), and D‘R need not exist (✱33·12). They also show how familiar laws of relations can fail even when
 every letter for a class or a relation is predicative, as the associative law ✱34·21 does on the first.
 
-[REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md) asks the same of ✱12 to ✱25. There no proposition fails for predicative letters if
-matrices are granted: what fails, fails where a letter may stand for any function.
+[REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md) asks the same of ✱12 to ✱25. There all 403 propositions are theorems if
+matrices are granted and a variable for a predicative function stands for each letter for a function, a class or a relation, in five
+cases for individuals only. What fails, fails where a letter may stand for any function.
 
 ## The 14 that fail on the third reading
 

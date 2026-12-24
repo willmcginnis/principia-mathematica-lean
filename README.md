@@ -148,9 +148,9 @@ Three pages are about the axioms of reducibility themselves:
   changes of these assumptions there are counter-examples.
 - [docs/REDUCIBILITY_MAP.md](docs/REDUCIBILITY_MAP.md) for ✱12–✱25 and
   [docs/REDUCIBILITY_MAP_RELATIONS.md](docs/REDUCIBILITY_MAP_RELATIONS.md) for ✱30–✱38: of the propositions whose proofs
-  here use the axioms, which ones we have shown to be theorems without them, and which not. In the axioms' place some
-  functions that PM can be read to call predicative are granted, and the results depend on which. For ✱30–✱38 three
-  readings of "predicative" are compared, and on two of them many propositions have no result.
+  here use the axioms, which ones we have shown to be theorems without them, and which we have shown not to be. In the
+  axioms' place some functions that PM can be read to call predicative are granted, and the results depend on which. For
+  ✱30–✱38 three readings of "predicative" are compared. On them 114, 155 and 3 of the 471 propositions have no result.
 
 What comes next is in the [roadmap](#roadmap) below and in [docs/ROADMAP.md](docs/ROADMAP.md).
 

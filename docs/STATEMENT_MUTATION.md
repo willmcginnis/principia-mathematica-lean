@@ -110,10 +110,10 @@ where ∼p is negated and where the p in it is; each is counted.
 
 Each mutant gets two results:
 
-- **Does the original proof term check against it?** `Kernel.check` infers the proof's type once, and
-  the kernel's `Kernel.isDefEq` compares it with the mutant. Where an audit of the two permits it, both are first
-  brought to normal form by the kernel's own reductions. Otherwise they are compared directly, as for 33 of the 36 statements
-  of ✱9 ([below](#how-a-mutant-is-compared)). The answer is *accepted*, *rejected*, or
+- **Does the original proof term check against it?** `Kernel.check` infers the proof's type once.
+  Where an audit of the two permits it, it and the mutant are brought to normal form by the kernel's own reductions, and
+  `Kernel.isDefEq` compares the normal forms. Otherwise the kernel checks `fun h => h` against the implication from the
+  proof's type to the mutant, as for 33 of the 36 statements of ✱9 ([below](#how-a-mutant-is-compared)). The answer is *accepted*, *rejected*, or
   *not decided*, when the kernel is stopped before it has one ([below](#not-decided)).
 - **Is it a tautology?** This uses the repository's own test `F.isTaut`. It runs as compiled code in quick mode and by
   kernel reduction otherwise. From

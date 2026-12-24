@@ -102,7 +102,7 @@ whose proofs here use ✱12·1 or ✱12·11.
   | Reading used to choose the formulas admitted to comprehension, subject to these restrictions | Not theorems | Theorems | No result recorded |
   |---|---|---|---|
   | 1. a matrix (p. 172) | 244 | 113 | 114 |
-  | 2. for individuals, a first-order function, and for other arguments a matrix (p. 174) | 202 | 114 | 155 |
+  | 2. for individuals, a first-order function, and for other arguments a matrix (our reconstruction from pp. 171 and 174) | 202 | 114 | 155 |
   | 3. a function whose apparent variables its arguments presuppose (Introduction, p. 57) | 14 | 454 | 3 |
 
   "No result recorded" means that the map records neither a Lean proof nor a Lean refutation for these arguments in this system.
@@ -125,7 +125,7 @@ whose proofs here use ✱12·1 or ✱12·11.
 - **Lean.** Eleven new modules in PM/WithoutRed/, with three new structures (`Limit.struct`, `Exchange.struct`, `Tagged.struct`), and
   additions to six. None of the new theorems uses an axiom of Lean. The header of PM/WithoutRed/Periodic.lean now names the
   class contexts that `Fo` admits.
-- **Programs and data.** scripts/reducibility_map/relations_map.py finds the labels, and Lean's kernel checks each.
+- **Programs and data.** scripts/reducibility_map/relations_map.py finds the labels, and Lean's kernel checks each proof and each refutation.
   data/reducibility_map_relations.json has them, and tests/test_reducibility_map_relations.py compares the page with the data. No
   label of the map of ✱12 to ✱25 changes.
 
@@ -144,8 +144,8 @@ The check makes one change at a time in a statement and asks whether the origina
 - A kernel error in a direct comparison formerly counted as a rejection. It now leaves the comparison undecided.
 - The run fails if the statements and mutants of a module are not those listed for it, by their numbers and a digest. The
   side-by-side comparison of the two methods also fails if a statement has no mutant.
-- The search for unused hypotheses looks once at a part of a proof that occurs at many places, as many do in the proofs of the
-  second map. Its results are the same both ways.
+- When it searches a proof for one hypothesis, the program now looks only once at a part that occurs at many places, as many do
+  in the proofs of the second map. The quick runs with and without this change gave the same results.
 - When the proof scripts of ✱1–✱5 are run on the mutants, only an error in the theorem counts as a rejection. A mutant that
   cannot be classified or written out, and a run that Lean gives up, fail the check.
 - **docs/STATEMENT_MUTATION.md is corrected.** It says which theorems the check takes, generated lifts and helpers among them,
