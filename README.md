@@ -12,7 +12,7 @@ exception matter most to a reader:
   of individuals or functions and for relations between individuals or functions, with the forms for classes of classes
   and the like that the later chapters use;
 - some numbered assertions of ✱9–✱21 have no proof in the main system, which follows ✱10: four that restate its primitive
-  rules, four about significance, which is built into its syntax, and ✱9·3 to ✱9·521, which are proved apart, by ✱9's own
+  rules, four about significance, which are built into its syntax, and ✱9·3 to ✱9·521, which are proved apart, by ✱9's own
   method;
 - a few are not stated as the 1910 edition prints them, because we read the print there as a slip, in some places with
   Whitehead and Russell's own published correction;
@@ -102,8 +102,8 @@ of the second edition (1925) over to ✱9, an idea of Landini's.
 
 Given a variable of every type, a formula of ✱10 is a theorem exactly when its translation into ✱9 is one,
 under each of the four readings (`star9_iff_star10_all`), and the four readings prove the same propositions
-(`readings_agree`). If there is no variable for individuals, ✱9's method can prove a formula that ✱10's does
-not (`thm9_unsound_empty`).
+(`readings_agree`). Without a variable for individuals this can fail: in one such case (`emptyModel`) ✱9's
+method proves a formula whose translation ✱10's does not (`thm9_unsound_empty`).
 
 The proof goes through a claim of PM's (p. 142): that ✱1–✱5 hold for propositions with any number of apparent
 variables, "by mere repetition of the proofs". That ✱1·2–✱1·6 so hold, however it is proved, we call `Rep`, and
@@ -158,10 +158,37 @@ The types are PM's 1910 ramified types, with functions of one and two arguments.
 
 The project's design principles are in [docs/PRINCIPLES.md](docs/PRINCIPLES.md). One of them:
 where PM asserts something about its own system (that two methods are equivalent, that proofs
-carry over "by merely repeating previous proofs"), the assertion is checked in Lean, not adopted;
-[docs/PM_CLAIMS.md](docs/PM_CLAIMS.md) lists these claims and their status. One does not hold as stated: PM's
+carry over "by merely repeating previous proofs"), the project aims to check the assertion in Lean.
+[docs/PM_CLAIMS.md](docs/PM_CLAIMS.md) lists these claims, and says which are checked, which are assumed and
+which are still open. One does not hold as stated: PM's
 two definitions of "predicative" (p. 56 and p. 172) disagree on some functions PM writes, though with the
-axiom of reducibility they derive the same theorems (row B4). What comes next is in the [roadmap](#roadmap) below and in [docs/ROADMAP.md](docs/ROADMAP.md).
+axiom of reducibility they derive the same theorems (row B4).
+
+Three pages are about the axioms of reducibility themselves:
+
+- [docs/CLASSES_GIVE_REDUCIBILITY.md](docs/CLASSES_GIVE_REDUCIBILITY.md): PM remarks that the axiom can be proved if there
+  are classes (p. 60). It can, if every function determines a class, if "x belongs to α" is of the lowest order for x, and if
+  a rule of comprehension, which PM does not state, gives a predicative function equivalent to "x belongs to α". For some
+  changes of these assumptions there are counter-examples.
+- [docs/REDUCIBILITY_MAP.md](docs/REDUCIBILITY_MAP.md) for ✱12–✱25 and
+  [docs/REDUCIBILITY_MAP_RELATIONS.md](docs/REDUCIBILITY_MAP_RELATIONS.md) for ✱30–✱38: of the propositions whose proofs
+  here use the axioms, which ones we have shown to be theorems without them, and which we have shown not to be. In the
+  axioms' place some functions that PM can be read to call predicative are granted, and the results depend on which. For
+  ✱30–✱38 three readings of "predicative" are compared. On them, with individuals for PM's terms and a predicative
+  function for each class or relation, 114, 155 and 3 of the 471 propositions have no result.
+
+Two pages are about types:
+
+- [docs/TYPICAL_AMBIGUITY.md](docs/TYPICAL_AMBIGUITY.md): PM proves a proposition once, say of individuals, and then uses
+  it at higher types. Take a finite proof from the primitive propositions of ✱1, ✱10 and ✱12, put any one type for that of
+  individuals throughout, and change the other types to match. We prove that the result is again a proof. In the library's
+  own system a formula that is a theorem whatever its variables range over is still one after such a change. If that system
+  also has an axiom of comprehension, by which a formula of suitable order has a function equivalent to it, there is a
+  further condition.
+- [docs/SIGNIFICANCE.md](docs/SIGNIFICANCE.md): PM prints most of its formulas without types. For a few of PM's signs this
+  pilot finds exactly which choices of types make the parts of a printed formula fit together.
+
+What comes next is in the [roadmap](#roadmap) below and in [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Where it stands
 
@@ -200,7 +227,7 @@ only at a major milestone ([docs/MAINTAINING.md](docs/MAINTAINING.md)).
 - Every PM theorem, and the ✱1–✱5 completeness theorem, reports
   "does not depend on any axioms" under `#print axioms`.
 - An exhaustive check finds 40 declarations that use Lean's standard axioms
-  (release 11.0.0).
+  (release 12.0.0).
   None is a PM derivation: they are 29 compiler-generated lemmas (14 of them
   for the syntax of ✱9's method), an instance for printing formulas with its
   function, three propositional metatheorems, the check theorem that pins one
@@ -282,7 +309,8 @@ The expected output of each check is in [docs/VERIFICATION.md](docs/VERIFICATION
 | `PM/Found9/` | ✱9 by its own method, and its agreement with ✱10 |
 | `PM/Star12.lean` and the later `PM/Star*.lean`, `PM/MixedRelations.lean`, `PM/Kind*.lean`, `PM/Rules/`, `PM/Pred/` | ✱12 on, relations with arguments of mixed kinds and propositions for arguments of any kind, rules, styles of predicativity |
 | `PM/Reducibility/` | three claims of PM about the axiom of reducibility (Introduction, pp. 60–62) |
-| `PM/WithoutRed/` | which propositions of ✱12–✱25 need the axiom of reducibility ([docs/REDUCIBILITY_MAP.md](docs/REDUCIBILITY_MAP.md)) |
+| `PM/WithoutRed/` | which propositions of ✱12–✱25 and ✱30–✱38 need the axiom of reducibility ([docs/REDUCIBILITY_MAP.md](docs/REDUCIBILITY_MAP.md), [docs/REDUCIBILITY_MAP_RELATIONS.md](docs/REDUCIBILITY_MAP_RELATIONS.md)) |
+| `PM/Types/` | typical ambiguity as a theorem about proofs, and a pilot on significance ([docs/TYPICAL_AMBIGUITY.md](docs/TYPICAL_AMBIGUITY.md), [docs/SIGNIFICANCE.md](docs/SIGNIFICANCE.md)) |
 | `PM/Models/` | the models: soundness, consistency, counter-models |
 | `*.lean` at the root, `Checks/` | the checks |
 | `tests/` | regression tests and `run_all.sh` ([tests/README.md](tests/README.md)) |

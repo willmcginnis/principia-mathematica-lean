@@ -88,8 +88,9 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="326.0" y="329.5" font-size="13" font-weight="700" class="t1">direction (every core</text>
 <text x="326.0" y="347.2" font-size="13" font-weight="700" class="t1">derivation gives a QThm</text>
 <text x="326.0" y="364.9" font-size="13" font-weight="700" class="t1">theorem)</text>
-<circle cx="331.0" cy="381.5" r="4.25" class="sno"/>
-<text x="342.0" y="385.5" font-size="12" class="t2">not started · size M</text>
+<circle cx="331.0" cy="381.5" r="4.25" class="spo"/>
+<path d="M331.0,376.5 A5,5 0 0 1 331.0,386.5 Z" class="sp"/>
+<text x="342.0" y="385.5" font-size="12" class="t2">in progress · size M</text>
 <text x="326.0" y="403.5" font-size="12" class="t2">needs: adequacy ✱1–✱5</text>
 <text x="610.0" y="258.8" font-size="13" font-weight="700" class="t1">Adequacy, stage 2, the</text>
 <text x="610.0" y="276.5" font-size="13" font-weight="700" class="t1">converse: from QThm back to</text>

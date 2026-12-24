@@ -98,6 +98,75 @@ class SourceEditor(unittest.TestCase):
         self.assertIn("theorem syl {a b c : F} (h1 : True) (h2 : Thm (imp b c))", text)
 
 
+class HypothesisVerdict(unittest.TestCase):
+    """What is concluded from the errors in a copy in which a hypothesis is `True`."""
+    LOCAL = """import X
+/-- the theorem -/
+theorem foo : P → Q
+  | p => half p p
+where
+  half (h k : P) : Q :=
+    bar h
+""".split("\n")
+
+    def judge(self, line, errs, rc=1, L=None):
+        r = mutate.judge_hypothesis({"line": line}, L or self.LOCAL, rc, errs)
+        return r["compiles"], r["harness"], bool(r["noVerdict"])
+
+    def test_command_start(self):
+        self.assertEqual(mutate.command_start(self.LOCAL, 6), 3)
+        self.assertEqual(mutate.command_start(self.LOCAL, 3), 3)
+
+    def test_helper_that_needs_it(self):
+        """The call in line 4 and the helper's own proof both fail."""
+        self.assertEqual(self.judge(6, [4, 7]), (False, False, False))
+        self.assertEqual(self.judge(6, [4, 6]), (False, False, False))
+
+    def test_only_the_call_fails(self):
+        """Nothing is known about the helper then, and the run must say so."""
+        self.assertEqual(self.judge(6, [4]), (False, False, True))
+        self.assertEqual(self.judge(6, [3]), (False, False, True))
+
+    def test_the_run_keeps_it(self):
+        """`run_hyps` hands the missing verdict on, and `main` fails on it (class Crash)."""
+        h = {"module": "X", "decl": "PM.X.foo.half", "line": 6, "endLine": 7, "binder": "k", "kind": "premise", "type": "P"}
+        for errs, missing in (({4}, True), ({4, 7}, False)):
+            with tempfile.TemporaryDirectory() as d, mock.patch.object(mutate, "ROOT", pathlib.Path(d)), \
+                    mock.patch.object(mutate, "WORK", pathlib.Path(d) / "work"), \
+                    mock.patch.object(mutate, "module_lines", lambda module: self.LOCAL), \
+                    mock.patch.object(mutate, "lean", lambda path, env=None: (1, errs, "x.lean:4:0: error: e")):
+                (r,) = mutate.run_hyps([h], 1)
+            self.assertFalse(r["compiles"])
+            self.assertEqual(r["noVerdict"], "an error only in the proof that calls the helper" if missing else None)
+
+    def test_call_on_the_line_above_the_helper(self):
+        """`foo := half p p where`, with the helper on the next line."""
+        L = ["import X", "theorem foo (p : P) : Q := half p p where", "  half (h k : P) : Q :=", "    bar h"]
+        self.assertEqual(self.judge(3, [2], L=L), (False, False, True))
+
+    def test_error_before_the_command(self):
+        """For a helper every line above its command is outside; at the margin the line just above may be an attribute."""
+        for errs in ([1, 7], [2, 7], [2], [1, 4, 7]):
+            self.assertEqual(self.judge(6, errs), (False, True, False))
+        for errs in ([1], [1, 4]):
+            self.assertEqual(self.judge(3, errs), (False, True, False))
+        self.assertEqual(self.judge(3, [2]), (False, False, False))
+
+    def test_theorem(self):
+        self.assertEqual(self.judge(3, [4]), (False, False, False))
+        self.assertEqual(self.judge(3, [], rc=0), (True, False, False))
+        self.assertEqual(self.judge(3, [], rc=1)[0], False)
+
+    def test_repository_file(self):
+        """The helpers of the repository that --full edits: each is found under the theorem it belongs to."""
+        for module, helper, theorem in (("Absent", "  half {n : Nat} {G : I → den (Ty.pred1", "theorem Dep1.cls "),
+                                        ("Absent", "  half {n : Nat} {G : I → den (Ty.pred2", "theorem Dep2.rel "),
+                                        ("Presupposed", "  fn {a : Ty} {e : V a", "theorem view_list ")):
+            L = (ROOT / "PM" / "WithoutRed" / f"{module}.lean").read_text(encoding="utf-8").split("\n")
+            line = next(i for i, x in enumerate(L, 1) if x.startswith(helper))
+            self.assertTrue(L[mutate.command_start(L, line) - 1].startswith(theorem))
+
+
 class BuildFirst(unittest.TestCase):
     """The driver builds before it analyses: run against oleans older than the sources, it would report
     on proofs that are no longer there. `subprocess.run` is replaced, so no Lean runs."""
@@ -181,6 +250,13 @@ def run_full(answer=REFUSED, part2=(), listed=(), counts=None, reelab=(), mode="
 class Crash(unittest.TestCase):
     """`--full` recompiles a theorem without a hypothesis and expects Lean to refuse it. A Lean that is killed,
     or stops without saying where an error is, has refused nothing, and must fail the run."""
+
+    def test_an_error_before_the_theorem_fails(self):
+        """A fault of the harness fails the run, and is not reported as a hypothesis that can go."""
+        code, out = run_full((1, {1}, "x.lean:1:0: error: e"))
+        self.assertEqual(code, 1, out)
+        self.assertIn("harness: error before PM.X.foo", out)
+        self.assertNotIn("compiles without it", out)
 
     def test_an_error_in_the_theorem_passes(self):
         code, out = run_full(REFUSED)

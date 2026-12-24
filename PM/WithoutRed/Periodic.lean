@@ -6,16 +6,17 @@ import PM.WithoutRed.Struct
   "is not a function of the form φ!x" (p. 54), and as a second-order function that "we shall not call predicative"
   (p. 171).
 
-  Comprehension. `Fo r` admits a formula with places for k individuals: built by ∼, ∨ and quantifiers over individuals from
-  elementary propositions and from predicative function variables applied to the places and to anything else.
+  Comprehension. `Fi r` admits a formula with places for k individuals: built by ∼, ∨ and quantifiers over individuals from
+  elementary propositions and from predicative function variables applied to the places and to anything else. `Fo r` admits
+  besides a class context `f{ẑφ(z, …)}`, with places in the function that defines the class.
   `FirstOrderOnly r S`: the system S has neither ✱12·1 nor ✱12·11, and counts as predicative, among the functions of
-  individuals, only those. So both of PM's accounts of a predicative function of an individual are covered: a matrix
-  (p. 172), and a function with no apparent variables but individuals (pp. 54, 57).
+  individuals, only formulas of `Fo r`; `IndividualsOnly r S`: only those of `Fi r`. So both of PM's accounts of a predicative
+  function of an individual are covered: a matrix (p. 172), and a function with no apparent variables but individuals (pp. 54, 57).
 
   The reading r says what F! stands for in F!(φ!ẑ, x). On the first it stands for matrices (pp. 171 to 173), and then
   F!(φ!ẑ, x) is a predicative function of x when F and φ are assigned (p. 55). On the second F! may have apparent
-  variables of its own (p. 56), and then it need not be. So `Fo .second` leaves F!(φ!ẑ, x) out, and
-  `FirstOrderOnly .second` puts no bound on what is admitted as a function of φ!ẑ and x. What S admits as a function of
+  variables of its own (p. 56), and then it need not be. So `Fi .second` and `Fo .second` leave F!(φ!ẑ, x) out, and the bounds
+  for the second put none on what is admitted as a function of φ!ẑ and x. What S admits as a function of
   functions only, or at a type that is not predicative, is not restricted on either.
 
   The structure. The individuals are the natural numbers, and a predicative function of numbers is periodic (`local1_num`),
@@ -51,9 +52,22 @@ def Pos.get {V : Ty → Type} : {k : Nat} → Pos k → Vec V k → V .ind
 section
 variable {V : Ty → Type} {r : Reading}
 /-- A formula with places for k individuals. A function variable applied to a place is predicative, on the second reading
-    with individuals only beside the place; and an apparent variable in whose scope a place stands is an individual, but
-    for the last clause. That is for `f{ẑφ(z, …)}`, a class context by ✱20·01, in which the places stand only in the
-    function that defines the class. A formula without places is any formula. -/
+    with individuals only beside the place; and an apparent variable in whose scope a place stands is an individual. A formula
+    without places is any formula. -/
+inductive Fi (r : Reading) : (k : Nat) → (Vec V k → QF V) → Prop where
+  | const {k : Nat} (p : QF V) : Fi r k fun _ => p
+  | atom {k : Nat} (P : String) (xs : Vec V k → List (V .ind)) : Fi r k fun v => .atom P (xs v)
+  | app1 {k : Nat} (f : V (Ty.pred1 .ind)) (i : Pos k) : Fi r k fun v => .app1 f (i.get v)
+  | app2 {k : Nat} (f : V (Ty.pred2 .ind .ind)) (i j : Pos k) : Fi r k fun v => .app2 f (i.get v) (j.get v)
+  | left {k : Nat} {b : Ty} (f : V (Ty.pred2 .ind b)) (i : Pos k) (z : V b) : (r = .second → b = .ind) →
+      Fi r k fun v => .app2 f (i.get v) z
+  | right {k : Nat} {b : Ty} (f : V (Ty.pred2 b .ind)) (z : V b) (i : Pos k) : (r = .second → b = .ind) →
+      Fi r k fun v => .app2 f z (i.get v)
+  | neg {k : Nat} {φ : Vec V k → QF V} : Fi r k φ → Fi r k fun v => .neg (φ v)
+  | or {k : Nat} {φ χ : Vec V k → QF V} : Fi r k φ → Fi r k χ → Fi r k fun v => .or (φ v) (χ v)
+  | all {k : Nat} {φ : Vec V (k + 1) → QF V} : Fi r (k + 1) φ → Fi r k fun v => .all fun z : V .ind => φ (z, v)
+/-- The same, and also `f{ẑφ(z, …)}`, a class context by ✱20·01, in which the places stand only in the function that defines the
+    class. -/
 inductive Fo (r : Reading) : (k : Nat) → (Vec V k → QF V) → Prop where
   | const {k : Nat} (p : QF V) : Fo r k fun _ => p
   | atom {k : Nat} (P : String) (xs : Vec V k → List (V .ind)) : Fo r k fun v => .atom P (xs v)
@@ -68,10 +82,43 @@ inductive Fo (r : Reading) : (k : Nat) → (Vec V k → QF V) → Prop where
   | all {k : Nat} {φ : Vec V (k + 1) → QF V} : Fo r (k + 1) φ → Fo r k fun v => .all fun z : V .ind => φ (z, v)
   | ctx {k : Nat} {φ : Vec V (k + 1) → QF V} (g : V (Ty.pred1 .ind) → QF V) : Fo r (k + 1) φ →
       Fo r k fun v => cls (fun z : V .ind => φ (z, v)) g
+theorem Fi.fo {k : Nat} {φ : Vec V k → QF V} (h : Fi r k φ) : Fo r k φ := by
+  induction h with
+  | const p => exact .const p
+  | atom P xs => exact .atom P xs
+  | app1 f i => exact .app1 f i
+  | app2 f i j => exact .app2 f i j
+  | left f i z h => exact .left f i z h
+  | right f z i h => exact .right f z i h
+  | neg _ ih => exact .neg ih
+  | or _ _ ih1 ih2 => exact .or ih1 ih2
+  | all _ ih => exact .all ih
+/-- What the second reading admits, the first does. -/
+theorem Fi.first {k : Nat} {φ : Vec V k → QF V} (h : Fi .second k φ) : Fi .first k φ := by
+  induction h with
+  | const p => exact .const p
+  | atom P xs => exact .atom P xs
+  | app1 f i => exact .app1 f i
+  | app2 f i j => exact .app2 f i j
+  | left f i z _ => exact .left f i z nofun
+  | right f z i _ => exact .right f z i nofun
+  | neg _ ih => exact .neg ih
+  | or _ _ ih1 ih2 => exact .or ih1 ih2
+  | all _ ih => exact .all ih
 
 /-- The system `S` has neither ✱12·1 nor ✱12·11, and its comprehension, if it has any, admits as a predicative function of
-    one or of two individuals only formulas of `Fo r`; on the first reading also as one of an individual and a function,
-    the function being given. -/
+    one or of two individuals only formulas of `Fi r`; on the first reading also as one of an individual and a function,
+    the function being given. What is a predicative function of functions only is not limited, nor, on the second reading, what is
+    one of an individual and a function. -/
+structure IndividualsOnly (r : Reading) (S : Sys V) : Prop where
+  red : S.red = false
+  one : S.compr = true → ∀ ψ : V .ind → QF V, S.style.adm1 0 ψ → Fi r 1 fun v => ψ v.1
+  two : S.compr = true → ∀ ψ : V .ind → V .ind → QF V, S.style.adm2 0 ψ → Fi r 2 fun v => ψ v.1 v.2.1
+  left : S.compr = true → r = .first → ∀ {b : Ty}, b ≠ .ind → ∀ ψ : V .ind → V b → QF V, S.style.adm2 0 ψ →
+    ∀ y, Fi r 1 fun v => ψ v.1 y
+  right : S.compr = true → r = .first → ∀ {a : Ty}, a ≠ .ind → ∀ ψ : V a → V .ind → QF V, S.style.adm2 0 ψ →
+    ∀ x, Fi r 1 fun v => ψ x v.1
+/-- The same with the formulas of `Fo r`. -/
 structure FirstOrderOnly (r : Reading) (S : Sys V) : Prop where
   red : S.red = false
   one : S.compr = true → ∀ ψ : V .ind → QF V, S.style.adm1 0 ψ → Fo r 1 fun v => ψ v.1
@@ -80,10 +127,13 @@ structure FirstOrderOnly (r : Reading) (S : Sys V) : Prop where
     ∀ y, Fo r 1 fun v => ψ v.1 y
   right : S.compr = true → r = .first → ∀ {a : Ty}, a ≠ .ind → ∀ ψ : V a → V .ind → QF V, S.style.adm2 0 ψ →
     ∀ x, Fo r 1 fun v => ψ x v.1
+theorem IndividualsOnly.firstOrder {S : Sys V} (h : IndividualsOnly r S) : FirstOrderOnly r S :=
+  ⟨h.red, fun hc ψ hψ => (h.one hc ψ hψ).fo, fun hc ψ hψ => (h.two hc ψ hψ).fo, fun hc hr _ hb ψ hψ y => (h.left hc hr hb ψ hψ y).fo,
+    fun hc hr _ ha ψ hψ x => (h.right hc hr ha ψ hψ x).fo⟩
 
 /-! Matrices are among the formulas of the first reading. -/
-theorem fo_written {a : Ty} {ψ : V a → QF V} (h : Written false ψ) : (ha : a = .ind) → ∀ {k : Nat} (i : Pos k),
-    Fo .first k fun v => ψ (ha ▸ i.get v) := by
+theorem fi_written {a : Ty} {ψ : V a → QF V} (h : Written false ψ) : (ha : a = .ind) → ∀ {k : Nat} (i : Pos k),
+    Fi .first k fun v => ψ (ha ▸ i.get v) := by
   induction h with
   | @const _ p _ => intro _ _ _; exact .const p
   | atom P xs => intro ha _ i; exact .atom P fun v => xs.map fun o => o.getD (i.get v)
@@ -96,11 +146,11 @@ theorem fo_written {a : Ty} {ψ : V a → QF V} (h : Written false ψ) : (ha : a
   | neg _ ih => intro ha _ i; exact .neg (ih ha i)
   | or _ _ ih1 ih2 => intro ha _ i; exact .or (ih1 ha i) (ih2 ha i)
   | all hq => cases hq
-theorem fo_written2 {a b : Ty} {ψ : V a → V b → QF V} (h : Written2 false ψ) : (ha : a = .ind) → (hb : b = .ind) →
-    Fo .first 2 fun v => ψ (ha ▸ Pos.get .z v) (hb ▸ Pos.get (.s .z) v) := by
+theorem fi_written2 {a b : Ty} {ψ : V a → V b → QF V} (h : Written2 false ψ) : (ha : a = .ind) → (hb : b = .ind) →
+    Fi .first 2 fun v => ψ (ha ▸ Pos.get .z v) (hb ▸ Pos.get (.s .z) v) := by
   induction h with
-  | fst h => intro ha _; exact fo_written h ha .z
-  | snd h => intro _ hb; exact fo_written h hb (.s .z)
+  | fst h => intro ha _; exact fi_written h ha .z
+  | snd h => intro _ hb; exact fi_written h hb (.s .z)
   | atom P xs _ _ => intro _ _; exact .atom P fun v => xs (Pos.get .z v) (Pos.get (.s .z) v)
   | app2 f => intro ha hb; subst ha; subst hb; exact .app2 f .z (.s .z)
   | swap f => intro ha hb; subst ha; subst hb; exact .app2 f (.s .z) .z
@@ -115,17 +165,22 @@ theorem fo_written2 {a b : Ty} {ψ : V a → V b → QF V} (h : Written2 false �
   | neg _ ih => intro ha hb; exact .neg (ih ha hb)
   | or _ _ ih1 ih2 => intro ha hb; exact .or (ih1 ha hb) (ih2 ha hb)
   | all hq => cases hq
-theorem firstOrderOnly_matrices : FirstOrderOnly .first (sysMatrices (V := V)) :=
-  ⟨rfl, fun _ _ h => fo_written h.2 rfl .z, fun _ _ h => fo_written2 h.2 rfl rfl,
-   fun _ _ _ _ _ h y => fo_written (h.2.sections.1 y) rfl .z, fun _ _ _ _ _ h x => fo_written (h.2.sections.2 x) rfl .z⟩
+theorem fo_written {a : Ty} {ψ : V a → QF V} (h : Written false ψ) (ha : a = .ind) {k : Nat} (i : Pos k) :
+    Fo .first k fun v => ψ (ha ▸ i.get v) := (fi_written h ha i).fo
+theorem fo_written2 {a b : Ty} {ψ : V a → V b → QF V} (h : Written2 false ψ) (ha : a = .ind) (hb : b = .ind) :
+    Fo .first 2 fun v => ψ (ha ▸ Pos.get .z v) (hb ▸ Pos.get (.s .z) v) := (fi_written2 h ha hb).fo
+theorem individualsOnly_matrices : IndividualsOnly .first (sysMatrices (V := V)) :=
+  ⟨rfl, fun _ _ h => fi_written h.2 rfl .z, fun _ _ h => fi_written2 h.2 rfl rfl,
+   fun _ _ _ _ _ h y => fi_written (h.2.sections.1 y) rfl .z, fun _ _ _ _ _ h x => fi_written (h.2.sections.2 x) rfl .z⟩
+theorem firstOrderOnly_matrices : FirstOrderOnly .first (sysMatrices (V := V)) := individualsOnly_matrices.firstOrder
 
 /-! The formulas of `Built false`, which leave F!(φ!ẑ, x) out, are among those of either reading. -/
 theorem ind_of_ord : {b : Ty} → b.ord ≤ Ty.ord .ind → b = .ind
   | .ind, _ => rfl
   | .fn1 _ _, h => (Nat.not_succ_le_zero _ (Nat.le_trans (Nat.le_add_right _ _) h)).elim
   | .fn2 _ _ _, h => (Nat.not_succ_le_zero _ (Nat.le_trans (Nat.le_add_right _ _) h)).elim
-theorem fo_built {a : Ty} {ψ : V a → QF V} (h : Built false ψ) : (ha : a = .ind) → ∀ {k : Nat} (i : Pos k),
-    Fo r k fun v => ψ (ha ▸ i.get v) := by
+theorem fi_built {a : Ty} {ψ : V a → QF V} (h : Built false ψ) : (ha : a = .ind) → ∀ {k : Nat} (i : Pos k),
+    Fi r k fun v => ψ (ha ▸ i.get v) := by
   induction h with
   | @const _ p _ _ => intro _ _ _; exact .const p
   | atom P xs => intro ha _ i; exact .atom P fun v => xs.map fun o => o.getD (i.get v)
@@ -138,8 +193,8 @@ theorem fo_built {a : Ty} {ψ : V a → QF V} (h : Built false ψ) : (ha : a = .
   | neg _ ih => intro ha _ i; exact .neg (ih ha i)
   | or _ _ ih1 ih2 => intro ha _ i; exact .or (ih1 ha i) (ih2 ha i)
   | all hq => cases hq
-theorem fo_built2 {a b : Ty} {ψ : V a → V b → QF V} (h : Built2 false ψ) : (ha : a = .ind) → (hb : b = .ind) →
-    Fo r 2 fun v => ψ (ha ▸ Pos.get .z v) (hb ▸ Pos.get (.s .z) v) := by
+theorem fi_built2 {a b : Ty} {ψ : V a → V b → QF V} (h : Built2 false ψ) : (ha : a = .ind) → (hb : b = .ind) →
+    Fi r 2 fun v => ψ (ha ▸ Pos.get .z v) (hb ▸ Pos.get (.s .z) v) := by
   induction h with
   | @const p _ _ => intro _ _; exact .const p
   | app2 f => intro ha hb; subst ha; subst hb; exact .app2 f .z (.s .z)
@@ -149,10 +204,15 @@ theorem fo_built2 {a b : Ty} {ψ : V a → V b → QF V} (h : Built2 false ψ) :
   | neg _ ih => intro ha hb; exact .neg (ih ha hb)
   | or _ _ ih1 ih2 => intro ha hb; exact .or (ih1 ha hb) (ih2 ha hb)
   | all hq => cases hq
-theorem firstOrderOnly_built : FirstOrderOnly r (sysBuilt (V := V) false) :=
-  ⟨rfl, fun _ _ h => fo_built h.2 rfl .z, fun _ _ h => fo_built2 h.2 rfl rfl,
-   fun _ hr _ _ _ h y => hr ▸ fo_written (h.2.written.sections.1 y) rfl .z,
-   fun _ hr _ _ _ h x => hr ▸ fo_written (h.2.written.sections.2 x) rfl .z⟩
+theorem fo_built {a : Ty} {ψ : V a → QF V} (h : Built false ψ) (ha : a = .ind) {k : Nat} (i : Pos k) :
+    Fo r k fun v => ψ (ha ▸ i.get v) := (fi_built h ha i).fo
+theorem fo_built2 {a b : Ty} {ψ : V a → V b → QF V} (h : Built2 false ψ) (ha : a = .ind) (hb : b = .ind) :
+    Fo r 2 fun v => ψ (ha ▸ Pos.get .z v) (hb ▸ Pos.get (.s .z) v) := (fi_built2 h ha hb).fo
+theorem individualsOnly_built : IndividualsOnly r (sysBuilt (V := V) false) :=
+  ⟨rfl, fun _ _ h => fi_built h.2 rfl .z, fun _ _ h => fi_built2 h.2 rfl rfl,
+   fun _ hr _ _ _ h y => hr ▸ fi_written (h.2.written.sections.1 y) rfl .z,
+   fun _ hr _ _ _ h x => hr ▸ fi_written (h.2.written.sections.2 x) rfl .z⟩
+theorem firstOrderOnly_built : FirstOrderOnly r (sysBuilt (V := V) false) := individualsOnly_built.firstOrder
 
 /-! ## A system for each reading that admits all of `Fo r` -/
 /-- For functions of individuals the formulas of `Fo r`. For the rest matrices, except that on the second reading a function
