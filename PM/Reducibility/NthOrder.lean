@@ -503,10 +503,11 @@ def QModel.relabel (M : QModel) {ρ : Ty → Nat → Nat} {ρ₂ : Ty → Ty →
   ap2 f x y := M.ap2 f.1 x.1 y.1
   lam1 := fun {a k} g => ⟨M.lam1 fun x => g ⟨x, hK a x⟩, hK (.fn1 a k) _⟩
   lam2 := fun {a b k} g => ⟨M.lam2 fun x y => g ⟨x, hK a x⟩ ⟨y, hK b y⟩, hK (.fn2 a b k) _⟩
-  ap_lam1 _ _ := M.ap_lam1 _ _
-  ap_lam2 _ _ _ := M.ap_lam2 _ _ _
+  -- a match in this proof and the next, and in that of `hA`, for a checker without eta for structures
+  ap_lam1 _ x := match x with | ⟨_, _⟩ => M.ap_lam1 _ _
+  ap_lam2 _ x y := match x, y with | ⟨_, _⟩, ⟨_, _⟩ => M.ap_lam2 _ _ _
   A τ g := M.A (τ.relabel ρ ρ₂) fun x => g ⟨x, hK τ x⟩
-  hA _ _ := (M.hA _ _).trans ⟨fun h x => h x.1, fun h _ => h _⟩
+  hA _ _ := (M.hA _ _).trans ⟨fun h x => match x with | ⟨y, _⟩ => h y, fun h _ => h _⟩
 
 /-- A value of every type, given one of the individuals. -/
 def QModel.pick (M : QModel) (d : M.den .ind) : ∀ τ, M.den τ
