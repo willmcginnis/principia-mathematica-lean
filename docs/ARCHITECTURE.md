@@ -588,8 +588,9 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
 - `PM/Star62.lean`: ∈ as a relation (✱62·01), a macro `ϵₖ` with the kind of the members as its parameter, and ∈² for ∈ ❘ ∈ with the
   second ∈ one kind higher (`ϵ²ₖ`). All 28 numbered propositions are proved.
   - ∈ between two expressions, as in x ∈ α, α ∈ 1, Λ ∼∈ κ and R'α ∈ α, is that of ✱20 (`∈ₖ`), but for the first ∈ of ✱62·1; ∈ by
-    itself, as in D'∈, R ⪽ ∈ and ∈'α, is the relation of ✱62·01 (`ϵₖ`). ✱62·1 says that x ϵₖ α and x ∈ₖ α are equivalent, and
-    `check_star62_new_meaning` has the seven other propositions with an ∈ between two expressions once more, with ϵₖ there.
+    itself, as in D'∈, R ⪽ ∈ and ∈'α, is the relation of ✱62·01 (`ϵₖ`). ✱62·1 says that `symHolds x ϵₖ α` and `x ∈ₖ α` are
+    equivalent. `check_star62_new_meaning` proves the seven other propositions with an ∈ between two expressions once more, with the
+    new meaning wherever such an ∈ occurs.
   - Six of the 28 have a condition that PM does not print, on one letter, and each has a counter-model without it
     ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)).
 - `PM/Trap.lean`: two degenerate variable families at which every formula is a theorem

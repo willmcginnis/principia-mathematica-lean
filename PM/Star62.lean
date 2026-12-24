@@ -9,7 +9,8 @@ import PM.KindReferents
 
   The two meanings of ∈. ✱20 has x ∈ α as a propositional function. By ✱62·01 ∈ is a relation too, and "x ∈ α" is then
   "an instance of the notation 'uRv'" (p. 414). PM has one sign for both, and says that the definition is "strictly
-  incorrect", but "cannot lead to any harmful confusions" (p. 414). Lean needs two signs, as PM's summary has ∈ and ∈′:
+  incorrect", but "cannot lead to any harmful confusions" (p. 414). Here we use two signs, as PM's summary briefly
+  uses ∈ and ∈′:
   `x ∈ₖ α` is the propositional function, and `ϵₖ` is the relation. x ∈ α in the new meaning is `symHolds x ϵₖ α`, and
   ✱62·1 is that the two are equivalent.
 
@@ -445,13 +446,14 @@ theorem check_star62_4_hint [Reducibility S] (κ : Sym V (.cls (.cls k))) :
 
 /-! ## What the premises are for -/
 
-/-- ✱62·2, ✱62·21 and ✱62·26 without a premise, for a class α of terms, a term x and a relation R between terms. -/
-theorem check_star62_terms [Reducibility S] {a b : Ty} (α : Sym V (.cls (.ind a))) (x : V a)
-    (R : Sym V (.rel (.ind a) (.ind b))) :
-    QThm S (symDesc (ϵₖ⃗ₖ ʻₖ α) fun β => β =ₖ α) ∧
-    QThm S (symDesc ((ϵₖ : Sym V (.rel (.ind a) (.cls (.ind a))))⃖ₖ ʻₖ x) fun κ => κ =ₖ fun α => x ∈ₖ α) ∧
-    QThm S (R =ₖ ϵₖ ❘ₖ R⃗ₖ) :=
-  ⟨q62_2 (Arg.given_cls α), q62_21 (Arg.given_ind x), q62_26 (Arg.given_rel R)⟩
+/-- ✱62·2 for every class α of terms, ✱62·21 for every term x and ✱62·26 for every relation R between terms, without a
+    premise. -/
+theorem check_star62_terms [Reducibility S] {a b : Ty} :
+    (∀ α : Sym V (.cls (.ind a)), QThm S (symDesc (ϵₖ⃗ₖ ʻₖ α) fun β => β =ₖ α)) ∧
+    (∀ x : V a, QThm S (symDesc ((ϵₖ : Sym V (.rel (.ind a) (.cls (.ind a))))⃖ₖ ʻₖ x)
+      fun κ => κ =ₖ fun α => x ∈ₖ α)) ∧
+    (∀ R : Sym V (.rel (.ind a) (.ind b)), QThm S (R =ₖ ϵₖ ❘ₖ R⃗ₖ)) :=
+  ⟨fun α => q62_2 (Arg.given_cls α), fun x => q62_21 (Arg.given_ind x), fun R => q62_26 (Arg.given_rel R)⟩
 /-- A proposition about ᗡ'R asserts that a predicative function gives R. -/
 theorem qcdomAsserts [Reducibility S] (R : Sym V (.rel k l)) (G : Sym V (.cls l) → QF V) :
     QThm S (imp (symDesc (ᗡₖ ʻₖ R) G) (symGiven R)) := qsyl (Kind.descE _) (qfnGiven ᗡₖ R)

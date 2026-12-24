@@ -710,8 +710,9 @@ sign for each, `∈ₖ` and `ϵₖ`.
   ✱37·02. PM says that the new meaning may replace the old from here on. `check_star62_new_meaning` proves the seven other
   propositions that have an ∈ between two expressions with the new meaning there too.
 - **✱62·1.** It says that the two are equivalent. In 21 of the other 27 proofs it is used in the lines that PM takes without it.
-- **∈².** PM calls it "strictly meaningless", since ∈ relates things of one type to things of another, and allows it if the two ∈ of
-  ∈ ❘ ∈ are taken at different types (p. 416). Here the kind of the members is a parameter of ϵₖ, and the two have different ones.
+- **∈².** PM calls it "strictly meaningless", because ∈ is not homogeneous: it relates things of one type to things of another. PM
+  allows ∈ ❘ ∈ if the referent and the relatum of the second ∈ are each one type above those of the first (p. 416). In Lean the first
+  relates things of a kind to classes of them, and the second relates such classes to classes of such classes.
 
 No row is `pm-lines`. Most of the propositions cited are used in their forms for things of any kind, which ask for more than PM cites,
 and ✱62·53 and ✱62·54 turn the identity of ✱62·51 by ✱14·131 for things of any kind, which PM does not cite. Larger departures:
@@ -1050,10 +1051,10 @@ with the condition left out, for every system on the variables of one model.
 | ✱62·31, ✱62·42 | κ | `not_qthm_star62_31_without_given`, `not_qthm_star62_42_without_given` | classes of classes of terms that `ClsExpr` builds (`Arg.given_clsExpr`), and any κ that is extensional (`Arg.given_of_ext`) |
 | ✱62·45 | R | `not_qthm_star62_45_without_given` | relations of terms to classes of terms that are extensional in both (`qgivenRel`) |
 
-In ✱62·45 the condition is for the implication from right to left. The other holds for any R (`check_star62_45_half`). For a fixed κ it
-is enough in ✱62·42 that Λ ∼∈ κ imply the condition, and for a fixed R in ✱62·45 that the right member imply it
-(`check_star62_42_less`, `check_star62_45_less`). `check_star62_terms` has ✱62·2, ✱62·21 and ✱62·26 without a condition, for a class of
-terms, a term and a relation between terms.
+In ✱62·45 the condition is for the implication from right to left. The other holds for any R (`check_star62_45_half`). For a fixed κ
+it is enough in ✱62·42 that Λ ∼∈ κ imply the condition, and for a fixed R in ✱62·45 that the right member imply it
+(`check_star62_42_less`, `check_star62_45_less`). `check_star62_terms` has ✱62·2 for every class of terms, ✱62·21 for every term and
+✱62·26 for every relation between terms, without a condition.
 
 ## Reducibility
 
