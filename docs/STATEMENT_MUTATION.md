@@ -492,8 +492,9 @@ module. In quick and full one that
 `scripts/mutation/expected.json` does not list under `undecided` makes the run fail, and so does, in `--full`,
 one listed there that is decided after all.
 
-**There are none**: 24,838 mutants and 2,281 controls of ✱1–✱5, ✱9–✱62, ✱70 and ✱71 are all decided, and the list is
-empty (MEASURED, the full run on `cf35e1e`, [Results](#results)).
+**There are none**: 24,838 mutants and 2,281 controls of ✱1–✱5, ✱9–✱62, ✱70 and ✱71 are all decided, and so are the 1,446
+mutants and 188 controls of ✱72 and ✱73, and the list is empty (MEASURED, the full run on `cf35e1e` and a run on the two chapters
+alone, [Results](#results)).
 
 What stops the kernel:
 
@@ -539,7 +540,7 @@ mutation: no unexpected finding":
 The rows up to ✱62 have the counts of release 12.0.0's full run. Part 1 finds none of 8554 hypotheses unused in 7362
 theorems. It compiled 1135 copies, each with one hypothesis replaced by `True` or one class argument removed (883 in
 tactic proofs, 252 sampled from term proofs), and none is accepted; 279 hypotheses cannot be edited in the source. An
-earlier full run for this release had accepted one copy: the helper theorem `full_total` of PM/Types/TrueByShape.lean had
+earlier full run for release 13.0.0 had accepted one copy: the helper theorem `full_total` of PM/Types/TrueByShape.lean had
 a hypothesis that its proof handed on to itself and used nowhere else. It has been taken out. Of the ✱1–✱5 scripts, all
 193 controls compile, and none of 1155 tautological mutants and 439 others does. 58 numbered theorems with a suffix or in
 a namespace of their own are not taken. The run took 3589 s with 4 jobs, 1625 s of it in the meta-program, on a machine
@@ -551,7 +552,7 @@ was changed: a subterm that occurs at many places is searched once. In the proof
 often that the quick run took 727 s without the change, and 31 s with it, on a machine doing other work. The 7519
 records of the two runs are the same but for their times.
 
-The full run of the release before this one, 12.0.0, is on `86fe081`, without ✱70, ✱71 and the files on ✱63 to ✱65: 6755 theorems with
+The full run of release 12.0.0 is on `86fe081`, without ✱70, ✱71 and the files on ✱63 to ✱65: 6755 theorems with
 7690 hypotheses, 1034 such copies, and 23,465 mutants of 2,099 statements. It took 2583 s with 8 jobs, 912 s of it in the
 meta-program. The one before that, on `a6a6271`, is that of release 11.0.0, without ✱60 to ✱62 and PM/Types/: 6232 theorems with 7034
 hypotheses, 972 such copies, and 22,915 mutants of 1,980 statements. It took 2609 s with 8 jobs. The one on
@@ -636,9 +637,10 @@ numbers of statements and mutants for them, and the same verdicts.
 
 ✱70 and ✱71 too were first run alone in this way, before that full run, with the same numbers and the same verdicts.
 
-✱72 and ✱73 came after that full run. The comparison with the proof term was run on them alone, on normal forms: 114 statements
-and 841 mutants of ✱72, and 74 statements and 605 mutants of ✱73. All were rejected and none was undecided. The term analysis
-of Part 1, on the whole library with them, finds no hypothesis unused.
+✱72 and ✱73 came after that full run. The comparison with the proof term was run on them alone, on normal forms: 114
+statements and 841 mutants of ✱72, and 74 statements and 605 mutants of ✱73. All were rejected and none was undecided. The
+term analysis of Part 1, on the whole library with them and with PM/Types/IndexArithmetic.lean, finds none of 9375
+hypotheses unused in 7964 theorems.
 
 Mutants by operator, with the number that are tautologies:
 
