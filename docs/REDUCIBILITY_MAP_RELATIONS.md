@@ -54,7 +54,8 @@ every letter for a class or a relation is predicative, as the associative law �
 
 [REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md) asks the same of ✱12 to ✱25. There all 403 propositions are theorems if
 matrices are granted and a variable for a predicative function stands for each letter for a function, a class or a relation, in five
-cases for individuals only. What fails, fails where a letter may stand for any function.
+cases for individuals only. With matrices granted, what fails, fails where a letter may stand for any
+function.
 
 ## The 14 that fail on the third reading
 

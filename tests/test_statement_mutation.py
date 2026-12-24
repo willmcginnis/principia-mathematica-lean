@@ -111,7 +111,7 @@ where
 
     def judge(self, line, errs, rc=1, L=None):
         r = mutate.judge_hypothesis({"line": line}, L or self.LOCAL, rc, errs)
-        return r["compiles"], r["harness"], r["callers"]
+        return r["compiles"], r["harness"], bool(r["noVerdict"])
 
     def test_command_start(self):
         self.assertEqual(mutate.command_start(self.LOCAL, 6), 3)
@@ -119,24 +119,30 @@ where
 
     def test_helper_that_needs_it(self):
         """The call in line 4 and the helper's own proof both fail."""
-        self.assertEqual(self.judge(6, [4, 7]), (False, False, 1))
+        self.assertEqual(self.judge(6, [4, 7]), (False, False, False))
+        self.assertEqual(self.judge(6, [4, 6]), (False, False, False))
 
-    def test_helper_that_does_not_need_it(self):
-        """Only the call fails: the helper compiles without the hypothesis, and the run must say so."""
-        self.assertEqual(self.judge(6, [4]), (True, False, 1))
+    def test_only_the_call_fails(self):
+        """Nothing is known about the helper then, and the run must say so."""
+        self.assertEqual(self.judge(6, [4]), (False, False, True))
+        self.assertEqual(self.judge(6, [3]), (False, False, True))
 
     def test_call_on_the_line_above_the_helper(self):
         """`foo := half p p where`, with the helper on the next line."""
         L = ["import X", "theorem foo (p : P) : Q := half p p where", "  half (h k : P) : Q :=", "    bar h"]
-        self.assertEqual(self.judge(3, [2], L=L), (True, False, 1))
+        self.assertEqual(self.judge(3, [2], L=L), (False, False, True))
 
     def test_error_before_the_command(self):
-        self.assertEqual(self.judge(6, [1, 7])[1], True)
-        self.assertEqual(self.judge(3, [1, 4])[1], True)
+        """For a helper every line above its command is outside; at the margin the line just above may be an attribute."""
+        for errs in ([1, 7], [2, 7], [2], [1, 4, 7]):
+            self.assertEqual(self.judge(6, errs), (False, True, False))
+        for errs in ([1], [1, 4]):
+            self.assertEqual(self.judge(3, errs), (False, True, False))
+        self.assertEqual(self.judge(3, [2]), (False, False, False))
 
     def test_theorem(self):
-        self.assertEqual(self.judge(3, [4]), (False, False, 0))
-        self.assertEqual(self.judge(3, [], rc=0), (True, False, 0))
+        self.assertEqual(self.judge(3, [4]), (False, False, False))
+        self.assertEqual(self.judge(3, [], rc=0), (True, False, False))
         self.assertEqual(self.judge(3, [], rc=1)[0], False)
 
     def test_repository_file(self):
@@ -232,6 +238,13 @@ def run_full(answer=REFUSED, part2=(), listed=(), counts=None, reelab=(), mode="
 class Crash(unittest.TestCase):
     """`--full` recompiles a theorem without a hypothesis and expects Lean to refuse it. A Lean that is killed,
     or stops without saying where an error is, has refused nothing, and must fail the run."""
+
+    def test_an_error_before_the_theorem_fails(self):
+        """A fault of the harness fails the run, and is not reported as a hypothesis that can go."""
+        code, out = run_full((1, {1}, "x.lean:1:0: error: e"))
+        self.assertEqual(code, 1, out)
+        self.assertIn("harness: error before PM.X.foo", out)
+        self.assertNotIn("compiles without it", out)
 
     def test_an_error_in_the_theorem_passes(self):
         code, out = run_full(REFUSED)

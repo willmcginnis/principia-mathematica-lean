@@ -146,8 +146,8 @@ The check makes one change at a time in a statement and asks whether the origina
   side-by-side comparison of the two methods also fails if a statement has no mutant.
 - When it searches a proof for one hypothesis, the program now looks only once at a part that occurs at many places, as many do
   in the proofs of the second map. The quick runs with and without this change gave the same results.
-- Where a hypothesis of a helper in a `where` clause is replaced by `True`, the proof above that calls the helper fails too. The
-  full run took this for a fault of its own. It now judges the helper by the helper's own proof.
+- Where a hypothesis of a helper in a `where` clause is replaced by `True`, the proof that calls the helper can fail too. The full
+  run took this for a fault of its own. It now looks for an error in the helper's own proof, and fails if there is none.
 - When the proof scripts of ✱1–✱5 are run on the mutants, only an error in the theorem counts as a rejection. A mutant that
   cannot be classified or written out, and a run that Lean gives up, fail the check.
 - **docs/STATEMENT_MUTATION.md is corrected.** It says which theorems the check takes, generated lifts and helpers among them,
