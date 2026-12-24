@@ -173,6 +173,34 @@ theorem contexts_37_711 : isTheorem% q37_711 PresupposesContexts := fun _ _ hS R
 theorem contexts_37_712 : isTheorem% q37_712 PresupposesContexts := fun _ _ hS R β κ _ => given_37_712 hS.third R β κ (hS.contexts.referents R κ)
 /-- ✱37·713, the same for R⃖ -/
 theorem contexts_37_713 : isTheorem% q37_713 PresupposesContexts := fun _ _ hS R β κ _ => given_37_713 hS.third R β κ (hS.contexts.relata R κ)
+/-! Why the extensions stop at classes of individuals: where such statements are granted for classes of classes too, the third reading has got back what ✱12·1 gives for the
+  second-order functions of an individual. -/
+section
+variable {V : Ty → Type} {S : Sys V}
+/-- If F!{φ̂(f!(x, φ!ẑ))} is given as a function of x for every F, so is `(∃φ) . f!(x, φ!ẑ)`, by p. 56 a second-order function of x. For let F say of a function A of
+    functions that it is true of some φ!ẑ: this is predicative on the third reading, since A presupposes φ. -/
+theorem second_order_of_contexts (hS : Presupposes .presupposed S) (f : V (Ty.pred2 .ind (Ty.pred1 .ind)))
+    (h : ∀ F : V (Ty.pred1 (Ty.pred1 (Ty.pred1 .ind))), Rep1 S fun x => cls (fun φ => .app2 f x φ) fun A => .app1 F A) : Rep1 S fun x => ex fun φ => .app2 f x φ :=
+  have hF : Rep1 S fun A : V (Ty.pred1 (Ty.pred1 .ind)) => ex fun φ => .app1 A φ := given% hS
+  have k (F : V (Ty.pred1 (Ty.pred1 (Ty.pred1 .ind)))) (x : V .ind) : QThm S (imp (ex fun A : V (Ty.pred1 (Ty.pred1 .ind)) => fiff (fun φ => .app2 f x φ) fun φ => .app1 A φ)
+      (imp (fiff (fun A : V (Ty.pred1 (Ty.pred1 .ind)) => ex fun φ => .app1 A φ) fun A => .app1 F A)
+        (iff (cls (fun φ => .app2 f x φ) fun A => .app1 F A) (ex fun φ => .app2 f x φ)))) := byLogic% 100000
+  have l (C N : V .ind → QF V) : QThm S (imp (.all fun x => iff (C x) (N x)) (imp (ex (τ := Ty.pred1 .ind) fun f => fiff C fun x => .app1 f x)
+      (ex (τ := Ty.pred1 .ind) fun f => fiff N fun x => .app1 f x))) := byLogic% 10000
+  QThm.mp hF (QThm.mp (q10_11 fun F => QThm.mp (h F) (QThm.mp (qsyl (q10_11_21 fun x => QThm.mp (rep1_built hS.low _ (.right f x (Nat.zero_le _))) (k F x)) (l _ _)) (QL.t2_04 _ _ _)))
+    (qiffMp (q10_23 _ _)))
+/-- So R‘‘κ would be given, for a relation R of individuals to classes, which ✱37·351 lacks on the third reading. -/
+theorem image_of_contexts (hS : Presupposes .presupposed S) (h : ∀ (f : V (Ty.pred2 .ind (Ty.pred1 .ind))) (F : V (Ty.pred1 (Ty.pred1 (Ty.pred1 .ind)))),
+    Rep1 S fun x => cls (fun φ => .app2 f x φ) fun A => .app1 F A) (R : V (Ty.pred2 .ind (Ty.pred1 .ind))) (κ : V (Ty.pred1 (Ty.pred1 .ind))) :
+    Rep1 S (relICApp R ʻʻ clsApp κ) :=
+  let ψ : V .ind → V (Ty.pred1 .ind) → QF V := fun x α => QF.and (clsApp κ (pf α)) (relICApp R x (pf α))
+  have g : Rep2 S ψ := given% hS
+  have e (x : V .ind) (α : V (Ty.pred1 .ind)) : QThm S (iff (QF.and (pf α ∈ clsApp κ) (relICHolds x (relICApp R) (pf α))) (ψ x α)) := byLogic% 1000
+  have l : QThm S (imp (.all fun f : V (Ty.pred2 .ind (Ty.pred1 .ind)) => ex fun g : V (Ty.pred1 .ind) => fiff (fun x => ex fun φ => .app2 f x φ) fun x => .app1 g x)
+      (imp (ex fun f : V (Ty.pred2 .ind (Ty.pred1 .ind)) => .all fun x => .all fun α => iff (ψ x α) (.app2 f x α))
+        (ex fun g : V (Ty.pred1 .ind) => fiff (fun x => ex (ψ x)) fun x => .app1 g x))) := byLogic% 100000
+  rep1_congr _ _ (fun x => QThm.mp (q10_11 (e x)) (q10_281 _ _)) (QThm.mp g (QThm.mp (q10_11 fun f => second_order_of_contexts hS f (h f)) l))
+end
 /-! ## The systems of the three readings with these statements
 
   What each grants at least, and within which bounds it is. The map's program (scripts/reducibility_map/Map.lean) has Lean check with these that every label N but
