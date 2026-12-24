@@ -645,7 +645,7 @@ theorem true1_all : (eval (.all fun x => .app1 true1 x)).Valid := fun _ _ h => h
 end Limit
 /-- ✱38·2 `α ♀,, y = ♀y‘‘α` fails where predicative functions of individuals are matrices, for individuals: x ♀ y is aₙ if x is bₙ, and a₀ if not, and α is
     universal. `u = x ♀ y` is given as a function of u and x, but α ♀,, y consists of all the aₙ. The library asks nothing of ♀ for ✱38·2, and
-    this refutation makes use of that. -/
+    this refutation makes use of that. For each ♀ that meets the condition of the rest of ✱38 see `matrices_38_2` (PM/WithoutRed/RenamingMatrices.lean). -/
 theorem not_38_2_individuals (Sf : (V : Ty → Type) → Sys V) (hS : ∀ V, MatrixIndividuals (Sf V)) :
     ¬ ∀ (V : Ty → Type) (op : Sym V I → Sym V I → Sym V I) (α : V (Ty.pred1 .ind)) (y : Sym V I),
       QThm (Sf V) (symEq (opImg op (Arg.app K α) y) (symImg (opRight op y) (Arg.app K α))) := fun h =>

@@ -852,7 +852,7 @@ theorem pred_38_31 (op : Sym V I → Sym V I → Sym V I) (κ : V (Ty.pred1 (Ty.
       (qiffMpr (eqCC hS.low (fun θ χ => ext_of (h θ) (h χ) (ext_imgs _ N θ χ)) (rep1_congr _ _ h (rep_imgs_any J hS κ))))
   qandI (qandI (r _ _ e1 e2) (r _ _ e2 e2)) (r _ _ e2 e1)
 /-- ✱38·3 `α♀,,‘‘β = γ̂{(∃y) . y ∈ β . γ = α ♀,, y} = γ̂{(∃y) . y ∈ β . γ = ♀y‘‘α}` for individuals and for each ♀ for which γ = α ♀,, y is
-    given as a function of γ and y. In that function x ♀ y has the variable y. We have no result for every ♀. -/
+    given as a function of γ and y. In that function x ♀ y has the variable y. For each ♀ that meets the condition of ✱38 see `rep_opImg` (PM/WithoutRed/Renaming.lean). -/
 theorem given_38_3 (op : Sym V I → Sym V I → Sym V I) (α β : V (Ty.pred1 .ind))
     (hW : Rep2 S fun (γ : V (Ty.pred1 .ind)) (y : V .ind) => symEq (k := K) (pf γ) (opImg op (Arg.app K α) y)) : QThm S (QF.and
       (symEq (symImg (opLeft (opImg op) (Arg.app K α)) (Arg.app K β)) fun γ => symEx fun y => QF.and (symMem y (Arg.app K β)) (symEq γ (opImg op (Arg.app K α) y)))

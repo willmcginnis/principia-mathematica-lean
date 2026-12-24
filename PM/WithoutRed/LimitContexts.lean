@@ -88,7 +88,7 @@ open Closed NoImage LimitContexts
 open Arg (Sym)
 open Exchange (I K)
 /-- ✱38·2 `α ♀,, y = ♀y‘‘α` fails for individuals in that structure too: x ♀ y is M‘x, for the relation M of PM/WithoutRed/NoImage.lean, and α is
-    universal. `u = x ♀ y` is given as a function of u and x, but α ♀,, y consists of all the aₙ (compare `not_38_2_individuals`). -/
+    universal. `u = x ♀ y` is given as a function of u and x, but α ♀,, y consists of all the aₙ (compare `not_38_2_individuals`). As there, nothing is asked of ♀. -/
 theorem not_38_2_contexts (Sf : (V : Ty → Type) → Sys V) (hS : ∀ V, MatrixContexts (Sf V)) :
     ¬ ∀ (V : Ty → Type) (op : Sym V I → Sym V I → Sym V I) (α : V (Ty.pred1 .ind)) (y : Sym V I),
       QThm (Sf V) (symEq (opImg op (Arg.app K α) y) (symImg (opRight op y) (Arg.app K α))) := fun h =>
