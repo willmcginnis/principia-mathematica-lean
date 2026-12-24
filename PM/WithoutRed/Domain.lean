@@ -342,9 +342,9 @@ abbrev isImg (P : V (Ty.pred2 .ind .ind)) (α β : V (Ty.pred1 .ind)) : QF V :=
   .all fun x => iff (.app1 α x) (ex fun y => QF.and (.app1 β y) (.app2 P x y))
 theorem img_app (P : V (Ty.pred2 .ind .ind)) (φ : V (Ty.pred2 (Ty.pred1 .ind) (Ty.pred1 .ind))) (α β : V (Ty.pred1 .ind)) :
     QThm S (imp (.all fun χ => .all fun ζ => iff (isImg P χ ζ) (.app2 φ χ ζ)) (iff (relCCApp φ (pf α) (pf β)) (.app2 φ α β))) := byLogic% 100000
-theorem eps_isImg (hS : Presupposes .individuals S) (P : V (Ty.pred2 .ind .ind)) (α β : V (Ty.pred1 .ind)) :
+theorem eps_isImg (hS : Low false S) (P : V (Ty.pred2 .ind .ind)) (α β : V (Ty.pred1 .ind)) :
     QThm S (iff ((pf2 P)₍∈₎ (pf α) (pf β)) (isImg P α β)) :=
-  qiffTrans (clsEq_rep hS.low (pf α) (pf2 P ʻʻ pf β) (rep1_var α))
+  qiffTrans (clsEq_rep hS (pf α) (pf2 P ʻʻ pf β) (rep1_var α))
     (iff_all' _ _ fun x => iff_right_congr (q10_11_281 fun y => qandIffCongr (spared_20_3 β y) ((spared% q21_3 pred bare) P x y)))
 theorem eps_given (hS : Presupposes .individuals S) (P : V (Ty.pred2 .ind .ind)) :
     QThm S (ex (τ := Ty.pred2 (Ty.pred1 .ind) (Ty.pred1 .ind)) fun φ => .all fun α => .all fun β => iff ((pf2 P)₍∈₎ (pf α) (pf β)) (relCCApp φ (pf α) (pf β))) :=
@@ -354,7 +354,7 @@ theorem eps_given (hS : Presupposes .individuals S) (P : V (Ty.pred2 .ind .ind))
       (.neg (.or
         (.neg (.neg (.all .ind (.neg (.neg (.or (.neg (.app1 (.place (.s (.s (.s .z)))) (.place .z))) (.neg (.app2 (.var P) (.place (.s .z)) (.place .z)))))))))
         (.app1 (.place (.s .z)) (.place .z))))))) rfl)
-    (q10_11_28 fun φ => q10_11_21 fun α => q10_11_21 fun β => qimpIffTransL (eps_isImg hS P α β)
+    (q10_11_28 fun φ => q10_11_21 fun α => q10_11_21 fun β => qimpIffTransL (eps_isImg hS.low P α β)
       (qimpIffTrans (q11_1 (fun α β => iff (isImg P α β) (.app2 φ α β)) α β) (qimpIffSymm (img_app P φ α β))))
 /-- ✱37·14 `P = Q . ≡ . P_∈ = Q_∈`, for predicative P and Q, where apparent variables for individuals are granted. If xPw and not xQw,
     take ẑ(∼xQz) for β. Then x is a member of P‘‘β and not of Q‘‘β. PM's proof takes the class of w alone, and ẑ(z = w) need not be given here. -/
@@ -369,7 +369,7 @@ theorem pred_37_14 (hS : Presupposes .individuals S) (P Q : V (Ty.pred2 .ind .in
     qsyl h (byLogic% 100000)
   have h1 : QThm S (iff (relCCEq (pf2 P)₍∈₎ (pf2 Q)₍∈₎) G) := qiffTrans
     (mixEq2 (fun φ α β => relCCApp φ (pf α) (pf β)) (fun α β => (pf2 P)₍∈₎ (pf α) (pf β)) (fun α β => (pf2 Q)₍∈₎ (pf α) (pf β)) mono_ (eps_given hS P))
-    (iff_all' _ _ fun α => iff_all' _ _ fun β => qiffTrans (iff_right_congr (eps_isImg hS Q α β)) (iff_left_congr (eps_isImg hS P α β)))
+    (iff_all' _ _ fun α => iff_all' _ _ fun β => qiffTrans (iff_right_congr (eps_isImg hS.low Q α β)) (iff_left_congr (eps_isImg hS.low P α β)))
   have h2 (P Q : V (Ty.pred2 .ind .ind)) (x w : V .ind) :
       QThm S (imp (.all fun α => .all fun β => iff (isImg P α β) (isImg Q α β)) (imp (.app2 P x w) (.app2 Q x w))) :=
     have k (α β : V (Ty.pred1 .ind)) : QThm S (imp (fiff (pf β) fun z => .neg (.app2 Q x z)) (imp (isImg P α β)
@@ -418,27 +418,35 @@ theorem low_onFunctions : Low false (sysOnFunctions (V := V)) :=
       | .fn1 _ _, .fn2 _ _ _ => h.within
       | .fn2 _ _ _, .fn1 _ _ => h.within
       | .fn2 _ _ _, .fn2 _ _ _ => h.within⟩⟩
-/-- `α = x̂{(∃y) . xRy}` is given by φ!(α, R): what `[D‘R] . f(D‘R)` comes to; and the same for `β = ŷ{(∃x) . xRy}` and ᗡ. -/
-theorem desc_of (hS : Low false S) (K : (V .ind → V .ind → QF V) → V .ind → QF V) (K0 : V (Ty.pred2 .ind .ind) → V .ind → QF V)
+section
+variable (hS : Low false S) (K : (V .ind → V .ind → QF V) → V .ind → QF V) (K0 : V (Ty.pred2 .ind .ind) → V .ind → QF V)
     (hK : ∀ R x, QThm S (iff (K (pf2 R) x) (K0 R x))) (hr : Rep2 S fun (α : V (Ty.pred1 .ind)) (R : V (Ty.pred2 .ind .ind)) => fiff (pf α) (K0 R))
     (hx : ∀ (φ : V (Ty.pred2 (Ty.pred1 .ind) (Ty.pred2 .ind .ind))) α R, QThm S (imp (fiff2 (fun α R => fiff (pf α) (K0 R)) fun α R => .app2 φ α R)
-      (iff (relCRApp φ (pf α) (pf2 R)) (.app2 φ α R)))) (R : V (Ty.pred2 .ind .ind)) (G : V (Ty.pred1 .ind) → QF V) :
-    QThm S (iff (ex fun θ => QF.and (.all fun χ => iff (relCRHolds (pf χ) (fun α R => clsEq α (K R)) (pf2 R)) (clsEq (pf χ) (pf θ))) (G θ)) (cls (K0 R) G)) :=
-  let A (φ : V (Ty.pred2 (Ty.pred1 .ind) (Ty.pred2 .ind .ind))) : QF V := clsAll fun α => relAll fun R => iff (clsEq α (K R)) (relCRApp φ α R)
-  have e (α : V (Ty.pred1 .ind)) (R) : QThm S (iff (clsEq (pf α) (K (pf2 R))) (fiff (pf α) (K0 R))) :=
-    qiffTrans (clsEq_rep hS (pf α) (K (pf2 R)) (rep1_var α)) (iff_all' _ _ fun x => iff_right_congr (hK R x))
-  have h : QThm S (ex A) := QThm.mp hr (q10_11_28 fun _ => q10_11_21 fun α => q10_11_21 fun R => qimpIffTransL (e α R)
+      (iff (relCRApp φ (pf α) (pf2 R)) (.app2 φ α R))))
+include hS hK
+theorem clsEq_of (α : V (Ty.pred1 .ind)) (R : V (Ty.pred2 .ind .ind)) : QThm S (iff (clsEq (pf α) (K (pf2 R))) (fiff (pf α) (K0 R))) :=
+  qiffTrans (clsEq_rep hS (pf α) (K (pf2 R)) (rep1_var α)) (iff_all' _ _ fun x => iff_right_congr (hK R x))
+include hr hx
+/-- `α = x̂{(∃y) . xRy}` is given by φ!(α, R), so that D is given; and the same for other relations of a class to a relation. -/
+theorem given_of : QThm S (ex fun φ : V (Ty.pred2 (Ty.pred1 .ind) (Ty.pred2 .ind .ind)) => clsAll fun α => relAll fun R => iff (clsEq α (K R)) (relCRApp φ α R)) :=
+  QThm.mp hr (q10_11_28 fun _ => q10_11_21 fun α => q10_11_21 fun R => qimpIffTransL (clsEq_of hS K K0 hK α R)
     (qimpIffTrans (q11_1 (fun α R => iff (fiff (pf α) (K0 R)) (.app2 _ α R)) α R) (qimpIffSymm (hx _ α R))))
-  desc_cls hS _ (K0 R) G fun χ => qiffTrans (ex_elim' A (fun φ => relCRApp φ (pf χ) (pf2 R)) _
-    (fun _ => qimpIffSymm (qsyl (q10_1 _ χ) (q10_1 _ R))) h) (e χ R)
+/-- What `[D‘R] . f(D‘R)` comes to; and the same for `β = ŷ{(∃x) . xRy}` and ᗡ. -/
+theorem desc_of (R : V (Ty.pred2 .ind .ind)) (G : V (Ty.pred1 .ind) → QF V) :
+    QThm S (iff (ex fun θ => QF.and (.all fun χ => iff (relCRHolds (pf χ) (fun α R => clsEq α (K R)) (pf2 R)) (clsEq (pf χ) (pf θ))) (G θ)) (cls (K0 R) G)) :=
+  desc_cls hS _ (K0 R) G fun χ => qiffTrans (ex_elim' _ (fun φ => relCRApp φ (pf χ) (pf2 R)) _
+    (fun _ => qimpIffSymm (qsyl (q10_1 _ χ) (q10_1 _ R))) (given_of hS K K0 hK hr hx)) (clsEq_of hS K K0 hK χ R)
+end
 abbrev cdomOf (R : V (Ty.pred2 .ind .ind)) : V .ind → QF V := fun y => ex fun x => .app2 R x y
-theorem desc_cdom (R : V (Ty.pred2 .ind .ind)) (G : (V .ind → QF V) → QF V) :
-    QThm (sysOnFunctions (V := V)) (iff (descCls (ᗡ ʻ pf2 R) G) (cls (cdomOf R) fun θ => G (pf θ))) :=
-  desc_of low_onFunctions cdomCls cdomOf (fun R y => q10_11_281 fun x => (spared% q21_3 pred bare) R x y)
-    (.compr2 rfl _ ⟨rfl, .all .ind (.neg (.or
+theorem cdom_onFunctions : Rep2 (sysOnFunctions (V := V)) fun (α : V (Ty.pred1 .ind)) (R : V (Ty.pred2 .ind .ind)) => fiff (pf α) (cdomOf R) :=
+  .compr2 rfl _ ⟨rfl, .all .ind (.neg (.or
       (.neg (.or (.neg (.app1 (.place (.s .z)) (.place .z))) (.neg (.all .ind (.neg (.app2 (.place (.s (.s (.s .z)))) (.place .z) (.place (.s .z))))))))
       (.neg (.or (.neg (.neg (.all .ind (.neg (.app2 (.place (.s (.s (.s .z)))) (.place .z) (.place (.s .z))))))) (.app1 (.place (.s .z)) (.place .z)))))),
-      Frm.ok_iff rfl, rfl⟩) (fun _ _ _ => byLogic% 100000) R fun θ => G (pf θ)
+      Frm.ok_iff rfl, rfl⟩
+theorem desc_cdom (R : V (Ty.pred2 .ind .ind)) (G : (V .ind → QF V) → QF V) :
+    QThm (sysOnFunctions (V := V)) (iff (descCls (ᗡ ʻ pf2 R) G) (cls (cdomOf R) fun θ => G (pf θ))) :=
+  desc_of low_onFunctions cdomCls cdomOf (fun R y => q10_11_281 fun x => (spared% q21_3 pred bare) R x y) cdom_onFunctions
+    (fun _ _ _ => byLogic% 100000) R fun θ => G (pf θ)
 theorem desc_dom (R : V (Ty.pred2 .ind .ind)) (G : (V .ind → QF V) → QF V) :
     QThm (sysOnFunctions (V := V)) (iff (descCls (𝐃 ʻ pf2 R) G) (cls (domOf R) fun θ => G (pf θ))) :=
   desc_of low_onFunctions domCls domOf (fun R x => q10_11_281 fun y => (spared% q21_3 pred bare) R x y) holds_onFunctions

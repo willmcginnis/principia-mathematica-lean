@@ -383,14 +383,11 @@ theorem premiss_37_24 (α : den A (Ty.pred1 .ind)) (h : ∃ η : den A (Ty.pred1
       ((eq1 (k := K) fitA κ fun α => clsApp (domEpsA ρ) α).trans (forall_congr' fun θ => iff_both (val1 (k := K) (domEpsA ρ) θ) Iff.rfl)).symm)),
     (mem1 (k := K) (domEpsA ρ) α).mpr fun c => c h⟩⟩
 end
-/-- If e contradicts q, then e and p contradict p ⊃ q. -/
-theorem no_imp {V : Ty → Type} {S : Sys V} {e p q : QF V} (h : QThm S (imp e (.neg q))) : QThm S (imp (QF.and e p) (.neg (imp p q))) :=
-  QThm.mp h (byLogic% 1000)
 theorem no_sub_dom {V : Ty → Type} {S : Sys V} (hS : Low false S) (R : V (Ty.pred2 .ind .ind)) (α : V (Ty.pred1 .ind)) :
     QThm S (imp (.neg (GivenD V .ind .ind)) (.neg (descCls (𝐃 ʻ pf2 R) fun γ => pf α ⊂ γ))) := byFacts% hS
 end Far
 /-- ✱37·24 `α ∈ D‘R_∈ . ⊃ . α ⊂ D‘R` -/
 theorem not_37_24_functions : notTheorem% q37_24 MatricesOnly := fun _ hS h => refute fitA (hS _) (no_imp (no_sub_dom (low_built _) V2 V1))
-  (hand A_D (premiss_37_24 all2' V1 ⟨V1, fun _ => ⟨fun c _ => c ⟨0, trivial, trivial⟩, fun c _ => c trivial⟩⟩)) (h _ V2 V1)
+  (hand (premiss_37_24 all2' V1 ⟨V1, fun _ => ⟨fun c _ => c ⟨0, trivial, trivial⟩, fun c _ => c trivial⟩⟩) A_D) (h _ V2 V1)
 end WithoutRed
 end PM

@@ -7,8 +7,8 @@
 -- What a search returns is not trusted. A refutation is a theorem `¬ ∀ V, …` and a proof without the axiom one of
 -- `QThm S` for every S without the class `Reducibility`; the statement of each is made here from the library's own.
 -- Theorems written by hand (PM/WithoutRed/Selected.lean, Periodic.lean, Entries.lean, NoComprehension.lean, Domain.lean,
--- EveryReading.lean, Tagged.lean, Given.lean, ByHand.lean, Renaming.lean, NotGiven.lean, NotGivenClasses.lean and NotGivenBoth.lean) are
--- used in the same way, for the statement made here.
+-- EveryReading.lean, Tagged.lean, Given.lean, ByHand.lean, Renaming.lean, NotGiven.lean, NotGivenClasses.lean, NotGivenBoth.lean,
+-- NoProduct.lean and NoImage.lean) are used in the same way, for the statement made here.
 -- Each is added to the environment with `addDecl`, and its axioms are collected: any axiom at all is an error.
 import Lean
 import PM
@@ -22,6 +22,8 @@ import PM.WithoutRed.ByHand
 import PM.WithoutRed.Renaming
 import PM.WithoutRed.NotGivenClasses
 import PM.WithoutRed.NotGivenBoth
+import PM.WithoutRed.NoProduct
+import PM.WithoutRed.NoImage
 open Lean Meta Elab Command PM PM.WithoutRed
 open SpareRed (premiss statement)
 
@@ -599,8 +601,8 @@ def refutedByHand (c : Name) (cond : Expr → Expr → Expr) (pf : Expr) (how ta
 def failsForFunctions (c : Name) : MetaM (Option Cell) := do
   let some n ← handName c "not_" "_functions" | return none
   refutedByHand c (mkApp2 (mkConst ``MatricesOnly)) (mkConst n) "functions" "functions_hand"
-/-- the refutation written by hand in PM/WithoutRed/Domain.lean or PM/WithoutRed/EveryReading.lean, where predicative functions of individuals
-    are matrices, whatever those of functions are; or the one above -/
+/-- the refutation written by hand in PM/WithoutRed/Domain.lean, NoProduct.lean or NoImage.lean, where predicative functions of individuals are
+    matrices, whatever those of functions are; or the one above -/
 def failsByHand (c : Name) : MetaM (Option Cell) := do
   let some n ← handName c "not_" "_individuals" | failsForFunctions c
   refutedByHand c (mkApp2 (mkConst ``MatrixIndividuals)) (mkConst n) "individuals" "individuals_hand"

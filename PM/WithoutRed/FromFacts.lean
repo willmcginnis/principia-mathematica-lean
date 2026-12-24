@@ -21,6 +21,8 @@ variable {V : Ty → Type} {S : Sys V}
 theorem refute_from {e e' p p' : QF V} (h1 : QThm S (iff p p')) (h2 : QThm S (iff e e')) (k : QThm S (imp e' (.neg p'))) : QThm S (imp e (.neg p)) :=
   qsyl (qiffMp h2) (qsyl k (qiffMpr (qiffNeg h1)))
 theorem no_left {e p q : QF V} (h : QThm S (imp e (.neg p))) : QThm S (imp e (.neg (QF.and p q))) := qsyl h (QThm.mp (QL.t3_26 _ _) (QL.t2_16 _ _))
+/-- If e contradicts q, then p and e contradict p ⊃ q. -/
+theorem no_imp {e p q : QF V} (h : QThm S (imp e (.neg q))) : QThm S (imp (QF.and p e) (.neg (imp p q))) := QThm.mp h (byLogic% 1000)
 theorem no_right {e p q : QF V} (h : QThm S (imp e (.neg q))) : QThm S (imp e (.neg (QF.and p q))) := qsyl h (QThm.mp (QL.t3_27 _ _) (QL.t2_16 _ _))
 end
 end WithoutRed
@@ -37,12 +39,15 @@ def lettersType (c : Name) : MetaM Expr :=
   withLocalDecl `V .default famTy fun V => withLocalDecl `S .default (mkApp (mkConst ``Sys) V) fun S => do
     forallTelescope (← statement c .pred V S) fun ys _ => do
       mkForallFVars (#[V] ++ (← ys.filterM fun y => return !(← isProof y))) (mkApp (mkConst ``QF) V)
-/-- e ⊃ ∼p: a conjunct of p is refuted, if one can be with few steps, or else p -/
+/-- e ⊃ ∼p: a conjunct of p is refuted, if one can be with few steps, or else p; and if p is q ⊃ r and the first of the facts is q, r is refuted from
+    the others -/
 partial def refuteAny (V S e p : Expr) (fuel million : Nat) (depth : Nat := 2) : MetaM Expr := do
   if depth > 0 then
     if let some (l, r) ← andForm? p then
       if let some h ← part l then return ← mkAppOptM ``no_left #[V, S, e, l, r, h]
       if let some h ← part r then return ← mkAppOptM ``no_right #[V, S, e, l, r, h]
+  if let (``QF.or, #[_, n, r]) := p.getAppFnArgs then if let some (q, e') ← andForm? e then if n.isAppOf ``QF.neg && n.appArg! == q then
+    return ← mkAppOptM ``no_imp #[V, S, e', q, r, ← refuteAny V S e' r fuel million 0]
   tableau V S (← mkAppM ``QF.imp #[e, ← mkAppM ``QF.neg #[p]]) fuel million
 where part (q : Expr) : MetaM (Option Expr) := tryCatchRuntimeEx (some <$> refuteAny V S e q 1500 8 (depth - 1)) fun _ => return none
 /-- a proof of `∀ {V S}, Low false S → ∀ letters, QThm S (e ⊃ ∼p)` -/
@@ -53,7 +58,10 @@ def refutes (c : Name) (e : Expr) (supplied : Bool) : MetaM Expr :=
       let zs ← ys.filterM fun y => return !(← isProof y)
       let p := st.appArg!
       let e0 := (mkAppN e (#[V] ++ zs)).headBeta
-      let e ← written e0
+      -- facts that are given by a name are written out
+      let named := !(`PM.QF).isPrefixOf (e0.getAppFn.constName?.getD `PM.QF)
+      let e1 ← if named then pure (((← delta? e0).map (·.headBeta)).getD e0) else pure e0
+      let e ← written e1
       let ctx : Ctx := { V := V, S := S, low := some hS, q := mkConst ``Bool.false, supplied := supplied }
       let ((p', h1), _) ← ((norm p).run ctx).run {}
       let ((e', h2), _) ← ((norm e).run ctx).run {}
