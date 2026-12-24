@@ -550,7 +550,7 @@ was changed: a subterm that occurs at many places is searched once. In the proof
 often that the quick run took 727 s without the change, and 31 s with it, on a machine doing other work. The 7519
 records of the two runs are the same but for their times.
 
-The run before it, on `86fe081`, is that of release 12.0.0, without ✱70, ✱71 and the files on ✱63 to ✱65: 6755 theorems with
+The full run of the release before this one, 12.0.0, is on `86fe081`, without ✱70, ✱71 and the files on ✱63 to ✱65: 6755 theorems with
 7690 hypotheses, 1034 such copies, and 23,465 mutants of 2,099 statements. It took 2583 s with 8 jobs, 912 s of it in the
 meta-program. The one before that, on `a6a6271`, is that of release 11.0.0, without ✱60 to ✱62 and PM/Types/: 6232 theorems with 7034
 hypotheses, 972 such copies, and 22,915 mutants of 1,980 statements. It took 2609 s with 8 jobs. The one on

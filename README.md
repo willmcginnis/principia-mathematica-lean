@@ -333,9 +333,10 @@ and the design notes are
 
 ## Fidelity in brief
 
-Each ledgered proof is labelled `pm-lines` (only the citations of PM's proof or hint, or of one for a like
-proposition that it is compared with, and the steps PM leaves tacit) or `pm-lines+extra` (at least one more
-proposition, listed with the reason). Of the 188 ✱2–✱5 proofs, 140 are `pm-lines` (or `FAITHFUL`) and 48 are `pm-lines+extra`
+Apart from the two primitive propositions of ✱12, labelled `unchanged`, each ledgered proof is classed as
+`pm-lines` (only the citations of PM's proof or hint, or of one for a like proposition that it is compared with,
+translated where necessary, and the steps PM leaves tacit) or as `pm-lines+extra` (at least one more proposition,
+listed with the reason). Of the 188 ✱2–✱5 proofs, 140 are `pm-lines` (or `FAITHFUL`) and 48 are `pm-lines+extra`
 (or `REPAIRED`); PM gives a proof to follow for every one. Structural steps PM leaves unstated ("glue")
 can be counted either way, so three counts are given for ✱11 and for each formalized chapter from ✱13 on.
 See [docs/FIDELITY.md](docs/FIDELITY.md).
