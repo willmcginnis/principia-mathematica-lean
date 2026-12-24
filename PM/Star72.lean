@@ -434,8 +434,8 @@ theorem q72_25 [Reducibility S] : QThm S (imp (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ �
     (qsyl (QL.t3_26 _ _) (q72_241 R (Arg.app l θ)))
 end OneOne2
 /-- ✱72·26 `⊢ : (y) . E!R'y . ⊃ . R = (∈ | R)⃗`. PM's lines taken at a value y, with w for R'y: w = s'ι'w (✱53·02),
-    ι'w = R⃗'y (✱53·31), s'R⃗'y = ∈''R⃗'y (✱62·3, for ✱62·32) and ∈''R⃗'y = (∈ | R)⃗'y (✱37·3, for ✱37·31). ✱34·42 is
-    not needed on this way. -/
+    ι'w = R⃗'y (`qunitReferents`, for ✱53·31), s'R⃗'y = ∈''R⃗'y (✱62·3, for ✱62·32) and ∈''R⃗'y = (∈ | R)⃗'y (✱37·3,
+    for ✱37·31). ✱34·42 is not needed on this way. -/
 theorem q72_26 [Reducibility S] (R : Sym V (.rel (.cls k) l)) :
     QThm S (imp (symAll fun y => symE (R ʻₖ y)) (R =ₖ (ϵₖ ❘ₖ R)⃗ₖ)) :=
   qrelEqUnder (qgivenAll R fun _ θ => qsyl (q10_1 _ θ) (qvalueGivenRel R _)) (qput (qkfunReferents _).given)
@@ -1016,8 +1016,8 @@ theorem q72_511 [Reducibility S] (α : Sym V (.cls k)) {β : Sym V (.cls l)} (h�
         (β =ₖ R̆ₖ ʻʻₖ α)) :=
   qsyl (qeqTransUnder (qsyl (QL.t3_27 _ _) (qmapImg R̆ₖ _ _)) (qsyl (QL.t3_26 _ _) (q72_503 R hβ)))
     ((Arg.isKind _).symm _ _)
-/-- ✱72·512 `⊢ :. R ∈ 1 → 1 . β ⊂ ᗡ'R . ⊃ : y ∈ β . ≡ . R'y ∈ R''β`. PM's Dem. Its line (2) is had from ✱72·501, for
-    the class that ᗡ'R is, and β ⊂ ᗡ'R, where PM has ✱72·503; so nothing is asked of β. -/
+/-- ✱72·512 `⊢ :. R ∈ 1 → 1 . β ⊂ ᗡ'R . ⊃ : y ∈ β . ≡ . R'y ∈ R''β`. PM's Dem. Its line (2) is had from the lines of
+    ✱72·501, for the class that ᗡ'R is, and β ⊂ ᗡ'R, where PM has ✱72·503; so nothing is asked of β. -/
 theorem q72_512 [Reducibility S] (y : Sym V l) (β : Sym V (.cls l)) :
     QThm S (imp (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (ᗡₖ ʻₖ R) fun γ => β ⊂ₖ γ))
       (iff (y ∈ₖ β) (symDesc (R ʻₖ y) fun x => x ∈ₖ R ʻʻₖ β))) :=
@@ -1429,8 +1429,8 @@ theorem qcouplesOne [Reducibility S] {N : Sym V (.rel (.rel k l) m)} {P : Sym V 
         qeqTransUnder (qsyl a (QL.t3_27 _ _)) (qeqTransUnder (qsyl yz (hP _ _))
             (qsyl (qsyl b (QL.t3_27 _ _)) (hK.symm _ _))))
 /-- ✱72·8 `⊢ : λ ⊂ D'x ↓ . ⊃ . ᗡ ↾ λ ∈ 1 → 1` [✱55·28·22 . ✱71·58] If P and Q are in λ and ᗡ'P = ᗡ'Q, then P = x ↓ y
-    and Q = x ↓ z for some y and z (✱55·22), ι'y = ι'z and P = Q; so ✱71·55, in the place of ✱71·58 (`qcouplesOne`).
-    Nothing is asked of x: if some P is in D'x ↓, some φ! gives x. -/
+    and Q = x ↓ z for some y and z (`qdownLPair`, for ✱55·22), ι'y = ι'z and P = Q; so ✱71·55, in the place of ✱71·58
+    (`qcouplesOne`). Nothing is asked of x: if some P is in D'x ↓, some φ! gives x. -/
 theorem q72_8 [Reducibility S] (x : Sym V k) (lam : Sym V (.cls (.rel k l))) :
     QThm S (imp (symDesc (𝐃ₖ ʻₖ (x ↓ₖ)) fun κ => lam ⊂ₖ κ) (ᗡₖ ↾ₖ lam ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)) :=
   qcouplesOne (fun _ _ => qdownLPair _ x _) (qmapPairR x) qrelCdom (fun _ => qpairCdom (QL.t2_08 _) _) lam

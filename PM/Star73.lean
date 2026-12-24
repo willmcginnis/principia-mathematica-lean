@@ -477,8 +477,8 @@ theorem q73_301 [Reducibility S] {R : Sym V (.rel k l)} (hR : QThm S (symGiven R
 theorem qsimTurn [Reducibility S] (α : Sym V (.cls k)) (β : Sym V (.cls l)) :
     QThm S (imp (symHolds α 𝐬𝐦ₖ β) (symHolds β 𝐬𝐦ₖ α)) :=
   qsyl (qcomp (QL.t2_08 _) (QL.t2_08 _)) (qsimOut fun _ => qsimOf (qcorrTurn (QL.t3_27 _ _)))
-/-- ✱73·31 `⊢ : α sm β . ≡ . β sm α` [✱73·301·04 . ✱31·52] ✱73·301 from left to right, once for α and β and once for β
-    and α, so that ✱31·52 is not needed. -/
+/-- ✱73·31 `⊢ : α sm β . ≡ . β sm α` [✱73·301·04 . ✱31·52] The lines of ✱73·301 from left to right (`qsimTurn`), once
+    for α and β and once for β and α, so that ✱31·52 is not needed. -/
 theorem q73_31 [Reducibility S] (α : Sym V (.cls k)) (β : Sym V (.cls l)) :
     QThm S (iff (symHolds α 𝐬𝐦ₖ β) (symHolds β 𝐬𝐦ₖ α)) := qiffI (qsimTurn α β) (qsimTurn β α)
 /-- ✱73·311 `⊢ : R ∈ α s̄m̄ β . S ∈ β s̄m̄ γ . ⊃ . R | S ∈ α s̄m̄ γ`. PM's Dem. -/
@@ -758,16 +758,17 @@ theorem q73_511 [Reducibility S] {α : Sym V (.cls l)} (hα : QThm S (symGiven �
     (imp (QF.and (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symDesc (ᗡₖ ʻₖ R) fun γ => α ⊂ₖ γ)) (symHolds (R⃗ₖ ʻʻₖ α) 𝐬𝐦ₖ α)) :=
   qsimOf (qimgCorrIn (qrelReferents R) hα (qsyl (QL.t3_26 _ _) (qreferentsOne1 R))
       (qsyl (QL.t3_27 _ _) (qsubCdom R α)))
-/-- ✱73·52 `⊢ : R ∈ 1 → Cls . α ⊂ Cl'D'R . ⊃ . (R̆)_∈''α sm α`. As ✱73·51, from ✱72·45; PM goes from ✱72·45 by ✱71·55
-    and ✱73·25. α has the premise that some φ! gives it, which PM does not print (`not_qthm_star73_52_without_given`).
-    -/
+/-- ✱73·52 `⊢ : R ∈ 1 → Cls . α ⊂ Cl'D'R . ⊃ . (R̆)_∈''α sm α`. As ✱73·51, from the lines of ✱72·45; PM goes from
+    ✱72·45 by ✱71·55 and ✱73·25. α has the premise that some φ! gives it, which PM does not print
+    (`not_qthm_star73_52_without_given`). -/
 theorem q73_52 [Reducibility S] {α : Sym V (.cls (.cls k))} (hα : QThm S (symGiven α)) : QThm S
     (imp (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (symFnVia 𝐂𝐥ₖ (fun γ => γ) (𝐃ₖ ʻₖ R)) fun μ => α ⊂ₖ μ))
       (symHolds (symEps R̆ₖ ʻʻₖ α) 𝐬𝐦ₖ α)) :=
   qsimOf (qimgCorrIn (qrelEps R̆ₖ) hα (qsyl (QL.t3_26 _ _) (qepsOne (fun _ => qsym33_13 R _) (fun _ γ => q71_37 R _ γ)
     (QL.t2_08 _))) (qmpIff (QL.t3_27 _ _) (qclDomPut (qsyl (QL.t3_26 _ _) (qmemGiven R _)) (qextSubR α))))
-/-- ✱73·521 `⊢ : R ∈ Cls → 1 . β ⊂ Cl'ᗡ'R . ⊃ . R_∈''β sm β` [Proof as in ✱73·52] So it is here, with ✱72·451 for
-    ✱72·45. β has the premise that some φ! gives it, which PM does not print (`not_qthm_star73_521_without_given`). -/
+/-- ✱73·521 `⊢ : R ∈ Cls → 1 . β ⊂ Cl'ᗡ'R . ⊃ . R_∈''β sm β` [Proof as in ✱73·52] So it is here, with the lines of
+    ✱72·451 for those of ✱72·45. β has the premise that some φ! gives it, which PM does not print
+    (`not_qthm_star73_521_without_given`). -/
 theorem q73_521 [Reducibility S] {β : Sym V (.cls (.cls l))} (hβ : QThm S (symGiven β)) : QThm S
     (imp (QF.and (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symDesc (symFnVia 𝐂𝐥ₖ (fun γ => γ) (ᗡₖ ʻₖ R)) fun μ => β ⊂ₖ μ))
       (symHolds (symEps R ʻʻₖ β) 𝐬𝐦ₖ β)) :=

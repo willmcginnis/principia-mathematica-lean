@@ -1164,16 +1164,17 @@ In the table, "asserts it" is short for "implies that a predicative function giv
 | ✱72·182, ✱73·43 | x, y | the proposition is about x ↓ y and asserts it of both | terms (`Arg.given_ind`) |
 | ✱72·185 | x | if no predicative function gives x, (↓ x)''β is Λ for every β | terms |
 | ✱72·242, ✱72·243 | φ, ψ | for R = I, identical things would have equivalent φ, or equivalent ψ | functions of terms (✱13·12) |
-| ✱72·44, ✱72·441, ✱72·52, ✱72·53 | α, β | α = β, or one member of the equivalence, asserts it; the rest holds if none gives the letter, for R = Λ̇ | classes of terms (`Arg.given_cls`) |
-| ✱72·502, ✱72·503, ✱72·51 | α | for R = Λ̇, the conclusion asserts it, and the hypothesis holds if none gives α | classes of terms |
-| ✱72·511 | β | the same of β | classes of terms |
-| ✱72·504 | λ | the same of λ | classes that `ClsExpr` builds (`Arg.given_clsExpr`) |
+| ✱72·44, ✱72·441 | α, β | for R = Λ̇ and Λ for the other letter, the hypothesis holds if none gives the letter, and α = β asserts it | classes of terms (`Arg.given_cls`) |
+| ✱72·52, ✱72·53 | α, β | for R = Λ̇: if none gives α, α ⊂ D'R holds and β = R̆''α for some β, and α = R''β asserts it of α; the like of β, with the sides exchanged | classes of terms |
+| ✱72·502, ✱72·503, ✱72·51 | α | for R = Λ̇ the hypothesis holds if none gives α (in ✱72·51 for β = R̆''α), and the conclusion asserts it | classes of terms |
+| ✱72·511 | β | the same of β, for α = R''β | classes of terms |
+| ✱72·504 | λ | for R = Λ̇, λ ⊂ D'R_∈ holds if none gives λ, and the conclusion asserts it | classes that `ClsExpr` builds (`Arg.given_clsExpr`) |
 | ✱72·49, ✱72·491 | P, Q | ✱72·49 for Q = Λ̇: the right member asserts it of P, and the left holds; ✱72·491 for P = Λ̇: the same of Q | relations between terms (`Arg.given_rel`) |
 | ✱72·57 | Q | the conclusion asserts it; if none gives Q, Q ↾ λ holds between no two things, and the hypothesis holds for λ = Q̆''μ | relations between terms |
-| ✱72·91, ✱72·911, ✱72·92, ✱72·921 | S | the conclusion asserts it; S ⪽ R holds if none gives S | relations between terms |
+| ✱72·91, ✱72·911, ✱72·92, ✱72·921 | S | for R = Λ̇ the hypothesis holds if none gives S, and the conclusion asserts it | relations between terms |
 | ✱72·93, ✱72·931 | R | the left member asserts it; the right holds if none gives R | relations between terms |
-| ✱73·11, ✱73·131, ✱73·141 | α | α sm β asserts it; the right member holds for R = Λ̇ if none gives α | classes of terms |
-| ✱73·12, ✱73·13, ✱73·14, ✱73·15 | β | the same of β | classes of terms |
+| ✱73·11, ✱73·131, ✱73·141 | α | α sm β asserts it; for β = Λ̇̆''α the right member holds, with Λ̇ for R, if none gives α | classes of terms |
+| ✱73·12, ✱73·13, ✱73·14, ✱73·15 | β | the same of β, for α = Λ̇''β | classes of terms |
 | ✱73·142 | R, β | β ⊂ ᗡ'R asserts it of R, and R ↾ β ∈ α s̄m̄ β of β; the other member holds for β = Λ, or for R = Λ̇ | relations between terms; classes of terms |
 | ✱73·21, ✱73·231, ✱73·241, ✱73·51, ✱73·511 | α | the conclusion asserts it; the hypothesis holds for R = Λ̇ if none gives α | classes of terms |
 | ✱73·22, ✱73·23, ✱73·24, ✱73·28 | β | the same of β | classes of terms |
@@ -1186,9 +1187,9 @@ In the table, "asserts it" is short for "implies that a predicative function giv
 | ✱73·45 | x | the proposition is about ι'x | terms |
 | ✱73·61, ✱73·611 | x, α | x ↓''α sm α asserts it of α; if none gives x, x ↓''V is Λ, which is not similar to V | terms; classes of terms |
 | ✱73·62, ✱73·621 | λ | the conclusion asserts it; λ ⊂ D'x ↓ holds if none gives λ | classes of relations that `RelExpr` builds |
-| ✱73·72 | α, β | α sm β asserts it; the hypothesis holds for β = Λ, or α = Λ, if none gives the letter | classes of terms |
-| ✱73·812, ✱73·82 | x | the conclusion is about ι'x; the hypothesis holds for R = Λ̇ and β = Λ if none gives x | terms |
-| ✱73·84, ✱73·841, ✱73·85 | β | the conclusion asserts it; the hypothesis holds for R = Λ̇ if none gives β | classes of terms |
+| ✱73·72 | α, β | for x = y = Λ and β = Λ the hypothesis holds if none gives α, and α sm β asserts it; the same of β, for α = Λ | classes of terms |
+| ✱73·812, ✱73·82 | x | for R = Λ̇, β = Λ and the κ that they determine, the hypothesis holds if none gives x, and the conclusion, which is about ι'x, asserts it | terms |
+| ✱73·84, ✱73·841, ✱73·85 | β | for R = Λ̇ (in the first two with the κ that is determined) the hypothesis holds if none gives β, and the conclusion asserts it | classes of terms |
 
 R ∈ α s̄m̄ β and α sm β each assert that predicative functions give α and β. So nothing is asked of α or β in ✱73·31, ✱73·32,
 ✱73·36, ✱73·37, ✱73·7, ✱73·71 or ✱73·88, whose hypotheses have it or whose members both do. ✱73·72 has α ∪ ι'x sm β ∪ ι'y instead,
@@ -1659,8 +1660,10 @@ In ✱70 and ✱71 every formula is the printed one, but for the dots after ⊢ 
 </details>
 
 In ✱72 and ✱73 two statements have another letter than the print. ✱72·23 has z for the print's γ in R'S'γ, by a correction of our
-own, and ✱73·511 has α for its first β, by the authors' published correction. In ✱72·132 the dots after ⊢ are corrected. Sixty-four
-have a premise that PM does not print, or prints only in part ([above](#conditions-that-pm-does-not-print)).
+own, and ✱73·511 has α for its first β, by the authors' published correction. In ✱72·132 the dots after ⊢ are corrected. Three say
+more in Lean than in the print: ✱72·14 and ✱72·184 have two letters for one printed x, and ✱72·242 has two for z and two for φ. With
+one letter for the two they are the printed formulas. Sixty-four have a premise that PM does not print, or prints only in part
+([above](#conditions-that-pm-does-not-print)).
 
 <details><summary>Print and transcription differences in ✱72 and ✱73</summary>
 
