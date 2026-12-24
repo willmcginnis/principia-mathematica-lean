@@ -7,10 +7,10 @@ both away, and grant only the functions that PM calls *predicative*. Which of th
 predicative function is, and PM can be read on this in [three ways](#what-pm-says-and-where). PM has the axioms, and none of this is an
 objection to it.
 
-In this library 471 propositions of these numbers are proved with the axioms. For each reading we take a formal system without them, and ask
-which of the 471 are theorems of it, with individuals for PM's terms, and a variable for a predicative function in place of each letter for
-a class or a relation. Every one of them has been decided, and Lean, a proof checker, has checked each decision: a proof, or a structure in
-which all theorems of the system are true and the proposition is false.
+In this library 471 propositions of these numbers are proved with the axioms. For each reading we take a formal system without them, which
+has the logic of ✱1 to ✱11 and PM's definitions, and ask which of the 471 are theorems of it, with individuals for PM's terms, and a
+variable for a predicative function in place of each letter for a class or a relation. Every one of them has been decided, and Lean, a proof
+checker, has checked each decision: a proof, or a structure in which all theorems of the system are true and the proposition is false.
 
 | What a predicative function is | Arguments are letters: not theorems | Theorems | Classes and relations may be arguments too: not theorems | Theorems |
 |---|---|---|---|---|
@@ -19,7 +19,8 @@ which all theorems of the system are true and the proposition is false.
 | **3. A function whose apparent variables its arguments presuppose**: it "involves no totality except that of the possible values of the argument, and those that are presupposed by any one of the possible arguments" (Introduction, p. 57; so also pp. 54 to 56) | 14 | 457 | no second count ([why](#classes-and-relations-as-arguments)) | |
 
 - **On the third reading, that of the Introduction, all but 14 are theorems.** [The 14](#the-14-that-fail-on-the-third-reading) are six
-  propositions of ✱37, among them ✱37·351, and eight of ✱38, among them ✱38·1.
+  propositions of ✱37, among them ✱37·351, and eight of ✱38, among them ✱38·1. At least five of the 457, ✱33·13 among them, fail where [a
+  class or a function stands for an individual](#where-a-class-or-a-function-stands-for-an-individual).
 - **On the first and the second, which we draw from ✱12, many more fail, by either count.** One of them is ✱33·13, x ∈ D‘R . ≡ . (∃y) . xRy,
   which is a theorem on the third reading ([why](#the-domain-of-a-relation-on-each-reading)).
 - **Why there are two counts.** A matrix is "any function, of however many variables, which does not involve any apparent variables"
@@ -27,7 +28,7 @@ which all theorems of the system are true and the proposition is false.
   and this function cannot be written there. The second count is for systems that grant such statements about classes and relations, if
   these are defined without apparent variables. In them 39 of the 336 are theorems, and 21 of the 251.
 - **How far the figures hang on our systems.** In place of the axioms each system grants that every formula of a stated collection agrees
-  with some predicative function. Where PM does not settle what belongs to the collection we have chosen, and [another
+  with some predicative function. That is our addition. Where PM does not settle what belongs to the collection we have chosen, and [another
   choice](#how-close-these-systems-are-to-pms-words) can give other figures. With the axioms the three systems have the same theorems
   (`same_with_axioms`; a name in this type is that of a theorem of this library).
 
