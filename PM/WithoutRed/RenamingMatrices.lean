@@ -12,9 +12,12 @@ import PM.WithoutRed.WithContexts
   - and for a system to which the statements about classes of PM/WithoutRed/Contexts.lean are added, if it is so without them (`CarriesAll.withContexts`,
     `CarriesAll.withStatements`).
 
-  `matrices_38_2`: ✱38·2 is a theorem of every such system that grants matrices, for each ♀ that meets the condition. For then x ♀ y is x, or y, or one individual for all x and y
-  (`shape_thm`), and ♀y‘‘α is given by a matrix, or nothing has the relation ♀y to anything and ♀y‘‘α is Λ. PM asks nothing of ♀ for ✱38·2, since α ♀,, y stands for ♀y‘‘α by
-  definition (✱38·03). For a ♀ that does not meet the condition the proposition fails with matrices alone (`not_38_2_individuals`, PM/WithoutRed/EveryReading.lean).
+  `matrices_38_2`: ✱38·2 for individuals is a theorem of every such system that grants matrices, for each ♀ that meets the condition. For then x ♀ y is x, or y, or one individual for
+  all x and y (`shape_thm`), and ♀y‘‘α is given by a matrix, or nothing has the relation ♀y to anything and ♀y‘‘α is Λ. PM asks nothing of ♀ for ✱38·2, since α ♀,, y stands for
+  ♀y‘‘α by definition (✱38·03). For a ♀ that does not meet the condition the proposition fails with matrices alone (`not_38_2_individuals`, PM/WithoutRed/EveryReading.lean).
+
+  With a class for x the condition is not enough on the second and the third reading: ✱38·2 fails there for x ♀ y = c (`fails_38_2_class_double`). On the first it is a theorem for this ♀
+  (`matrices_38_2_class`), since F!(x, φ!ẑ) is granted there as a function of x, F and φ being assigned. For other ♀ of classes or relations it has not been asked on the first reading.
 -/
 namespace PM
 namespace WithoutRed
@@ -336,6 +339,41 @@ theorem matrices_38_2 (hS : LetteredLow S) (op : Sym V I → Sym V I → Sym V I
 theorem individuals_38_2 (hS : ForIndividuals S) (op : Sym V I → Sym V I → Sym V I) (α : V (Ty.pred1 .ind)) (y : Sym V I) :
     QThm S (symEq (opImg op (Arg.app K α) y) (symImg (opRight op y) (Arg.app K α))) :=
   star38_2 hS.low (fun P α => rep1_ind hS (.neg (.all .ind (.neg (.neg (.or (.neg (.app1 (.var α) (.place .z))) (.neg (.app2 (.var P) (.place (.s .z)) (.place .z)))))))) rfl) op α y
+/-- ✱38·2 `α ♀,, y = ♀y‘‘α` for a class x and an individual y, where x ♀ y is one individual c for all x and y, if F!(x, φ!ẑ) is granted as a function of x, F and φ being assigned. For
+    let α have a member, and let ♀y be given, by P!. Then P!(c, φ!ẑ) for some φ, and P!(u, φ!ẑ) comes to u = c, so that û(P!(u, φ!ẑ)) is ♀y‘‘α. And otherwise ♀y‘‘α is Λ. -/
+theorem const_38_2_class (hS : Low false S)
+    (hP : ∀ (P : V (Ty.pred2 .ind (Ty.pred1 .ind))) (φ : V (Ty.pred1 .ind)), Rep1 S (fun u => .app2 P u φ) ∧ Rep1 S fun u => .neg (.app2 P u φ))
+    (c : Sym V I) (α : V (Ty.pred1 (Ty.pred1 .ind))) (y : Sym V I) :
+    QThm S (symEq (opImg (fun _ _ => c : Sym V K → Sym V I → Sym V I) (Arg.app (.cls K) α) y) (symImg (opRight (fun _ _ => c : Sym V K → Sym V I → Sym V I) y) (Arg.app (.cls K) α))) :=
+  let sub (P : V (Ty.pred2 .ind (Ty.pred1 .ind))) (u : V .ind) (θ : V (Ty.pred1 .ind)) : QF V :=
+    ex fun φ : V (Ty.pred1 .ind) => QF.and (.all fun x => iff (.app1 φ x) (.app1 θ x)) (.app2 P u φ)
+  let given (E : V .ind → QF V) (P : V (Ty.pred2 .ind (Ty.pred1 .ind))) : QF V := .all fun u => .all fun θ => iff (E u) (sub P u θ)
+  let img (M : V (Ty.pred1 .ind) → QF V) (E : V .ind → QF V) (u : V .ind) : QF V :=
+    ex fun θ : V (Ty.pred1 .ind) => QF.and (M θ) (ex fun P => QF.and (given E P) (sub P u θ))
+  let H (M : V (Ty.pred1 .ind) → QF V) (E : V .ind → QF V) (P : V (Ty.pred2 .ind (Ty.pred1 .ind))) (φ : V (Ty.pred1 .ind)) : QF V :=
+    QF.and (QF.and (given E P) (ex M)) (.app2 P c φ)
+  have i1 (E : V .ind → QF V) (u) : QThm S (.all fun P => .all fun θ => imp (given E P) (iff (E u) (sub P u θ))) := byLogic% 10000
+  have i2 (P) (φ) (u) : QThm S (imp (.app2 P u φ) (sub P u φ)) := byLogic% 10000
+  have i3 : QThm S (.all fun P => .all fun θ => imp (sub P c θ) (ex fun φ : V (Ty.pred1 .ind) => .app2 P c φ)) := byLogic% 10000
+  have k1 (M : V (Ty.pred1 .ind) → QF V) (e : QF V) (G : V (Ty.pred2 .ind (Ty.pred1 .ind)) → QF V) (B : V (Ty.pred2 .ind (Ty.pred1 .ind)) → V (Ty.pred1 .ind) → QF V)
+      (P) (φ) (p q : QF V) :
+      QThm S (imp (.all fun P => .all fun θ => imp (G P) (iff e (B P θ))) (imp (imp q (B P φ)) (imp (imp e (imp p q)) (imp (QF.and (QF.and (G P) (ex M)) p)
+        (iff (ex fun θ : V (Ty.pred1 .ind) => QF.and (M θ) (ex fun P => QF.and (G P) (B P θ))) q))))) := byLogic% 100000
+  have k2 (M : V (Ty.pred1 .ind) → QF V) (e : QF V) (G : V (Ty.pred2 .ind (Ty.pred1 .ind)) → QF V) (B B' Q : V (Ty.pred2 .ind (Ty.pred1 .ind)) → V (Ty.pred1 .ind) → QF V) :
+      QThm S (imp e (imp (.all fun P => .all fun θ => imp (G P) (iff e (B P θ))) (imp (.all fun P => .all fun θ => imp (B P θ) (ex fun φ => Q P φ))
+        (imp (.neg (ex fun P => ex fun φ => QF.and (QF.and (G P) (ex M)) (Q P φ)))
+          (iff (ex fun θ : V (Ty.pred1 .ind) => QF.and (M θ) (ex fun P => QF.and (G P) (B' P θ))) (.neg T)))))) := byLogic% 100000
+  have r (M : V (Ty.pred1 .ind) → QF V) : Rep1 S (img M fun u => ident u c) :=
+    by_rep (fun P => ex fun φ => H M (fun u => ident u c) P φ) _
+      (fun P => QThm.mp (q10_11 fun φ => rep1_under (fun u => QThm.mp (mono_rep_neg (fun u => .app2 P u φ) (hP P φ).2 u c)
+        (QThm.mp (i2 P φ u) (QThm.mp (i1 (fun u => ident u c) u) (k1 M _ _ (fun P θ => sub P u θ) P φ _ _)))) (hP P φ).1) (qiffMp (q10_23 _ _)))
+      (rep1_under (fun u => QThm.mp i3 (QThm.mp (i1 (fun u => ident u c) c) (QThm.mp (q13_15 c) (k2 M _ _ (fun P θ => sub P c θ) (fun P θ => sub P u θ) fun P φ => .app2 P c φ))))
+        (rep1_built hS _ (.neg T_built)))
+  QThm.mp (q10_11 fun _ => iff_refl' _) (qiffMpr (clsEq_rep hS _ _ (r fun φ => symMem (Arg.app K φ) (Arg.app (.cls K) α))))
+/-- So it is a theorem on the first reading. On the other two ✱38·2 fails for this ♀ (`fails_38_2_class_double`, PM/WithoutRed/EveryReading.lean). -/
+theorem matrices_38_2_class (c : Sym V I) (α : V (Ty.pred1 (Ty.pred1 .ind))) (y : Sym V I) : QThm sysMatrices
+    (symEq (opImg (fun _ _ => c : Sym V K → Sym V I → Sym V I) (Arg.app (.cls K) α) y) (symImg (opRight (fun _ _ => c : Sym V K → Sym V I → Sym V I) y) (Arg.app (.cls K) α))) :=
+  const_38_2_class low_matrices (fun P φ => ⟨.compr1 rfl _ ⟨rfl, .left P φ⟩, .compr1 rfl _ ⟨rfl, .neg (.left P φ)⟩⟩) c α y
 /-- one function of an individual, true throughout, and one of two individuals, false throughout -/
 def noPairs : SmData where
   P1 := .unit

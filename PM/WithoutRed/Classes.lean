@@ -7,7 +7,8 @@ import PM.WithoutRed.NotGiven
   A matrix is a function without apparent variables (✱12, p. 169). For a given y, R!(x̂, y) is an elementary function of x; and F!(R!(x̂, y)), if F! is a matrix, has no apparent
   variable either and so is a matrix in y. In this library an argument is always a letter, so that F!(R!(x̂, y)) itself cannot be written. What can be written is F!{x̂(xRy)}: by
   ✱20·01 it says that F! is true of some predicative function with the values of R!(x̂, y). The two have the same value if F! has the same value for functions that are true of
-  the same things, as it has if what it says is said of a class.
+  the same things. If not, F!{x̂(xRy)} can be true and F!(R!(x̂, y)) false (p. 78); what becomes of ✱37·712 and ✱37·713 if the second is granted and not the first is in
+  PM/WithoutRed/Twofold.lean.
 
   `withClasses S` is the system that grants what S grants and, besides, such statements as predicative functions: as functions of one and of two arguments of any types, the formulas
   that ∼ and ∨ build from elementary propositions, φ!x, R!(x, y), F!A and F!(A, B), where each of A and B is an argument, something given, or the class or the relation of individuals

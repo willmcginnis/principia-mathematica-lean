@@ -7513,6 +7513,8 @@ import PM
 #print axioms PM.WithoutRed.any_38_2
 #print axioms PM.WithoutRed.matrices_38_2
 #print axioms PM.WithoutRed.individuals_38_2
+#print axioms PM.WithoutRed.const_38_2_class
+#print axioms PM.WithoutRed.matrices_38_2_class
 #print axioms PM.WithoutRed.not_38_2_bare
 #print axioms PM.WithoutRed.s20_14
 #print axioms PM.WithoutRed.s21_14

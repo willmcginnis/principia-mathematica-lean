@@ -648,7 +648,7 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   which F!(φ!ẑ, x), F and φ being assigned, is granted as a function of x (`sysAssigned`). What these leave open is settled in further files.
   `Supplied.lean` and `ByHand.lean`: what a description in a premiss makes given, and proofs with matrices. `Renaming.lean`: ✱38·22, ✱38·23 and ✱38·3
   for individuals on the third reading, by putting other letters for letters (`pred_38_3`). `RenamingMatrices.lean`: ✱38·2 for individuals where matrices are granted,
-  for every ♀ that meets the condition of ✱38 (`matrices_38_2`). `Far.lean`, `FromFacts.lean`, `NotGiven.lean`, `NotGivenClasses.lean`
+  for every ♀ that meets the condition of ✱38 (`matrices_38_2`), and on the first reading for a class x if x ♀ y = c (`matrices_38_2_class`). `Far.lean`, `FromFacts.lean`, `NotGiven.lean`, `NotGivenClasses.lean`
   and `NotGivenBoth.lean`: 53 refutations with matrices as functions of functions, in structures where some of D, ᗡ, C, F, sg, gs, R⃗ and R_∈ are
   given and others are not. `Closed.lean`, `NoProduct.lean` and `NoImage.lean`: 47 with matrices as functions of individuals, where a product R | S or an image
   R‘‘β is not given. `Contexts.lean`: two extensions of the systems, by F!{x̂(xRy)} as a function of y (`withContexts`) and by all formulas that ∼ and ∨ build from

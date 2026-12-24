@@ -29,6 +29,7 @@ example := failsForIndividuals% q34_24
 """
 EVERY_READING = """import PM.WithoutRed.Assigned
 import PM.WithoutRed.Tagged
+import PM.WithoutRed.RenamingMatrices
 open PM PM.WithoutRed
 -- a proposition that fails on the third reading, and the example of p. 61, in the systems of all three
 example := fails_37_351 .first (fun _ => sysMatrices) fun _ => firstOrderOnly_matrices
@@ -45,8 +46,12 @@ example := not_12_1_context .first (fun _ => sysOnFunctions) fun _ => matrixIndi
 example (w : Apparent) := not_12_1_context .second (fun _ => sysWithin w) fun _ => individualsOnly_within w
 -- those that fail on the third where a class or a function stands for an individual
 example (w : Apparent) := not_33_13_to_functions .second (fun _ => sysWithin w) fun _ => firstOrderOnly_within w
-example (w : Apparent) := fails_38_2_class (fun _ => sysWithin w) fun _ => firstOrderOnly_within w
+example (w : Apparent) := fails_38_2_class_double (fun _ => sysWithin w) fun _ => firstOrderOnly_within w
 example (w : Apparent) := fails_38_3_functions (fun _ => sysWithin w) fun _ => upToTwo_within w
+-- ✱38·2 for a class x and x ♀ y = c fails on the second as well, and with the restricted matrices, and is a theorem on the first
+example := fails_38_2_class_double (fun _ => sysOnIndividuals) fun _ => individualsOnly_onIndividuals_second.firstOrder
+example := fails_38_2_class_double (fun _ => sysBuilt false) fun _ => individualsOnly_built.firstOrder
+example {V : Ty → Type} := @matrices_38_2_class V
 -- ✱37·71 and ✱37·711 on the first two, whatever functions of individuals are granted
 example := not_37_71_functions (fun _ => sysMatrices) fun _ => matricesOnly_matrices
 example := not_37_71_functions (fun _ => sysOnIndividuals) fun _ => matricesOnly_onIndividuals
@@ -117,6 +122,7 @@ import PM.WithoutRed.CountableValues
 import PM.WithoutRed.FirstOrderImages
 import PM.WithoutRed.ClosedClasses
 import PM.WithoutRed.Uniform
+import PM.WithoutRed.Twofold
 open PM PM.WithoutRed QF
 -- where classes and relations of individuals may be arguments: F!{x̂(xRy)} as a function of R, and F!(x̂(xRy), z) as one of y and z
 example {V : Ty → Type} (F : V (Ty.pred1 (Ty.pred1 .ind))) (y : V .ind) :
@@ -136,7 +142,7 @@ example {V : Ty → Type} {S : Sys V} (hS : ForClasses S) : QThm S (imp (GivenD 
   qsyl (EmptyGiven.of_D hS.low) (hS.under convD_individuals)
 -- on the first reading also what becomes one with statements about classes as functions of individuals
 example := fun V => statements_34_35 V (withClasses sysMatrices) forStatements_matrixClasses
--- ✱38·2 for each ♀ that meets the condition, with matrices, and with classes and relations as arguments; and for any ♀ on the second reading
+-- ✱38·2 for individuals and each ♀ that meets the condition, with matrices, and with classes and relations as arguments; and for any ♀ on the second reading
 example {V : Ty → Type} (hV : Letters (V .ind)) := matrices_38_2 (letteredLow_matrices V hV)
 example {V : Ty → Type} (hV : Letters (V .ind)) := matrices_38_2 (letteredLow_classes V hV)
 example {V : Ty → Type} := individuals_38_2 (S := withClasses (sysOnIndividuals (V := V))) forIndividuals_onIndividuals.withClasses
@@ -155,16 +161,26 @@ example {V : Ty → Type} {S : Sys V} (hS : ForClasses S) (hd : ∀ R : V (Ty.pr
     ∀ (R : V (Ty.pred2 .ind .ind)) (x : V .ind), QThm S (iff (descCls (𝐃 ʻ pf2 R) fun γ => x ∈ γ) (ex fun y => relHolds x (pf2 R) y)) := back_33_13 hS hd h
 example {V : Ty → Type} : ∀ R : V (Ty.pred2 .ind .ind), Rep1 (withClasses (sysOnIndividuals (V := V))) (domOf R) :=
   fun R => QThm.mono (S := sysOnIndividuals) (S' := withClasses sysOnIndividuals) id id (fun _ h => Or.inl h) (fun _ h => Or.inl h) (dom_onIndividuals R)
+-- where F!(R!(x̂, y)) is granted as a function of R and y, and no statements about classes are, ✱37·712 and ✱37·713 fail on the first two readings
+example {V : Ty → Type} (N : Names V) (F : V (Ty.pred1 (Ty.pred1 .ind))) := rep2_function N (S := sysMatrices) rfl F
+example := not_37_712_functions_only (fun _ N => withFunctions N sysMatrices) fun _ N => functionsOnly_matrices N
+example := not_37_713_functions_only (fun _ N => withFunctions N sysOnIndividuals) fun _ N => functionsOnly_onIndividuals N
+-- and it is this proposition that is a theorem where the statements are granted
+example {V : Ty → Type} {S : Sys V} (hS : ForClasses S) (R : V (Ty.pred2 .ind .ind)) (β : V (Ty.pred1 .ind)) (κ : V (Ty.pred1 (Ty.pred1 .ind))) :
+    QThm S (iff (clsApp κ ⊂ (pf2 R)⃗ ʻʻ pf β) (clsEx fun γ => QF.and (γ ⊂ pf β) (clsClsEq (clsApp κ) ((pf2 R)⃗ ʻʻ γ)))) := classes_37_712 V S hS R β κ
 """
 NOT_CLASSES = """import PM.WithoutRed.FiniteValuesByHand
 import PM.WithoutRed.ClosedClasses
 import PM.WithoutRed.Uniform
+import PM.WithoutRed.Twofold
 open PM PM.WithoutRed QF
 -- a law with images is no theorem of the narrower extension by the proof for classes and relations as arguments
 example := fun V => classes_37_24 V (withStatements sysMatrices) forClasses_matrices
 -- the bound for the first reading has not the second in it, and that for the first two not the third
 example := (firstFails% q34_21) (fun _ => withClasses sysOnIndividuals) fun _ => matrixClasses_matrices
 example := not_38_1_classes (fun _ => withClasses (sysWithin .presupposed)) fun _ => individualClasses_onIndividuals
+-- the refutation for functions as arguments does not reach a system that grants the statements about classes besides
+example := not_37_712_functions_only (fun _ N => withFunctions N (withClasses sysMatrices)) fun _ N => functionsOnly_matrices N
 -- what is a theorem is not refuted, and what fails is not proved
 example := falls% q33_51 [1] 0
 example := classes% q33_13
@@ -236,12 +252,12 @@ class TestRelationsMap(unittest.TestCase):
         self.assertEqual(out.count(": error"), 3, out)
 
     def test_classes(self):
-        """what the page says of the first two readings if classes and relations of individuals may be arguments"""
+        """what the page says of the first two readings if classes and relations of individuals may be arguments, and if functions may and classes not"""
         code, out = lean(CLASSES)
         self.assertEqual(code, 0, out)
         code, out = lean(NOT_CLASSES)
         self.assertNotEqual(code, 0)
-        self.assertEqual(out.count(": error"), 5, out)
+        self.assertEqual(out.count(": error"), 6, out)
 
     def test_counts_with_classes(self):
         """39 of what fails on the first reading and 21 of what fails on the second are theorems if classes and relations may be arguments"""

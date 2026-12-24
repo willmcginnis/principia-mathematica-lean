@@ -519,7 +519,7 @@ theorem fails_38_24 : ¬ ∀ (V : Ty → Type) (op : Sym V I → Sym V I → Sym
     (holds_ex.mpr fun k => k ⟨pc, mem_univ (k := I) _⟩)) fun ⟨_, h⟩ => no_mem_c (s := false) (r := r) (fun u _ => holds_is u .c) h
 end
 
-/-! ## On the reading of the Introduction, with a class for x: x ♀ y = c, and α the class of all classes -/
+/-! ## On the second and the third reading, with a class for x: x ♀ y = c, and α the class of all classes -/
 section
 variable (Sf : (V : Ty → Type) → Sys V) (hS : ∀ V, FirstOrderOnly .second (Sf V))
 include hS
@@ -527,7 +527,8 @@ include hS
 theorem fails_38_2_class : ¬ ∀ (V : Ty → Type) (op : Sym V K → Sym V I → Sym V I) (α : V (Ty.pred1 (Ty.pred1 .ind))) (y : Sym V I),
     QThm (Sf V) (symEq (opImg op (Arg.app (.cls K) α) y) (symImg (opRight op y) (Arg.app (.cls K) α))) := fun h =>
   holds_eq.mp (Exchange.sound_contexts (hS _) (h (den false .second) (fun _ _ => pc) (univ false .second _) pc)) fun ⟨φ, k, _⟩ => no_c φ (img_c pc) k
-/-- It fails also if ♀ is to meet the condition that the other propositions have: this ♀ does. -/
+/-- It fails also if ♀ is to meet the condition that the other propositions have: this ♀ does. On the first reading, whose system is not within this bound, ✱38·2 is a theorem for it
+    (`matrices_38_2_class`, PM/WithoutRed/RenamingMatrices.lean). -/
 theorem fails_38_2_class_double : ¬ ∀ (V : Ty → Type) (op : Sym V K → Sym V I → Sym V I), Double (Sf V) op → ∀ (α : V (Ty.pred1 (Ty.pred1 .ind))) (y : Sym V I),
     QThm (Sf V) (symEq (opImg op (Arg.app (.cls K) α) y) (symImg (opRight op y) (Arg.app (.cls K) α))) := fun h =>
   holds_eq.mp (Exchange.sound_contexts (hS _) (h (den false .second) (fun _ _ => pc) (double_const pc) (univ false .second _) pc)) fun ⟨φ, k, _⟩ => no_c φ (img_c pc) k
@@ -645,7 +646,8 @@ theorem true1_all : (eval (.all fun x => .app1 true1 x)).Valid := fun _ _ h => h
 end Limit
 /-- ✱38·2 `α ♀,, y = ♀y‘‘α` fails where predicative functions of individuals are matrices, for individuals: x ♀ y is aₙ if x is bₙ, and a₀ if not, and α is
     universal. `u = x ♀ y` is given as a function of u and x, but α ♀,, y consists of all the aₙ. The library asks nothing of ♀ for ✱38·2, and
-    this refutation makes use of that. For each ♀ that meets the condition of the rest of ✱38 see `matrices_38_2` (PM/WithoutRed/RenamingMatrices.lean). -/
+    this refutation makes use of that. For individuals and each ♀ that meets the condition of the rest of ✱38 see `matrices_38_2`
+    (PM/WithoutRed/RenamingMatrices.lean). -/
 theorem not_38_2_individuals (Sf : (V : Ty → Type) → Sys V) (hS : ∀ V, MatrixIndividuals (Sf V)) :
     ¬ ∀ (V : Ty → Type) (op : Sym V I → Sym V I → Sym V I) (α : V (Ty.pred1 .ind)) (y : Sym V I),
       QThm (Sf V) (symEq (opImg op (Arg.app K α) y) (symImg (opRight op y) (Arg.app K α))) := fun h =>
