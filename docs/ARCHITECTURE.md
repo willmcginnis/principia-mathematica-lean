@@ -627,6 +627,11 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   as printed, without types, and when they can be read under an assignment of kinds (`Compat`). `SignificancePilot.lean`:
   the conditions for some propositions with relative types, and that these are then theorems. `TypeFinding.lean`: a function
   that finds the conditions (`find`), with the proof that it is right.
+  Five more are about ✱63 to ✱65 ([SIGNIFICANCE_63_65.md](SIGNIFICANCE_63_65.md)). `Star63To65.lean`: 109 propositions as
+  printed, the kinds at which each can be read (`table_kinds`), and that it is then true, for three of them if there is
+  something of every type (`table_true`). `KindConditions.lean` and `TrueByShape.lean`: the two checks behind this.
+  `RangeOfSignificance.lean`: the six propositions with a general φ or f. `Star63To65Notes.lean`: the definitions, the
+  ambiguous letters of ✱65, and three proofs that cite more than can be read.
 
 ## Models
 

@@ -99,6 +99,11 @@ import PM.Types.Examples
 import PM.Types.Significance
 import PM.Types.SignificancePilot
 import PM.Types.TypeFinding
+import PM.Types.TrueByShape
+import PM.Types.KindConditions
+import PM.Types.Star63To65
+import PM.Types.Star63To65Notes
+import PM.Types.RangeOfSignificance
 
 /-!
   Entry file for Volume I of Principia Mathematica (1910): ✱1–✱97, as far as built (✱1–✱5, ✱9–✱14,

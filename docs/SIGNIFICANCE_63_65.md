@@ -127,7 +127,8 @@ first is true there, and the second only if there is something of the type.
   ✱63·64 the sign ι is typically ambiguous too, and is settled by β.
 - *Sides that ask for something else* are the hypothesis, the conclusion or the members of a chain of equivalences
   which by themselves can be read at other kinds than the whole. Often this is only because PM's Greek letters stand
-  for classes, which the signs alone do not say: t'α = t'β can be read of two individuals.
+  for classes, which the signs alone do not say: t'α = t'β can be read of two individuals. This too is proved
+  (`table_kinds`).
 - *True*: "shape" means that the formula passes a test of its shape alone (`Form.sure`); "law" that it does not, and
   is proved from propositions of the library; "thing" that it is true if there is something of every type, and not
   without (`table_true`). None is left unsettled.
