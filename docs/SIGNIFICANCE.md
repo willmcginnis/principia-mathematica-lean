@@ -14,19 +14,22 @@ in when it is significant.
 
 **What is proved here, for these signs**
 
-1. *When a formula can be read.* The letters, and each occurrence of V, Λ, 1 and 2, are given a kind: term, class,
-   relation, class of classes and so on. If with these the parts of the formula fit together, it can be *read*
-   (`Compat`). For ✱63·5, ✱63·16, ✱64·231, ✱65·2 and ✱65·13 with 1 the exact condition is proved, and that the
+1. *When a formula can be read.* Each letter has a kind: term, class, relation, class of classes and so on. Each
+   occurrence of V, Λ, 1 or 2 has a number, and to each number belongs one kind. V and Λ are then classes of things of
+   that kind, and 1 and 2 are classes of such classes. If with these kinds the parts of the formula fit together, it can
+   be *read* (`Compat`). For ✱63·5, ✱63·16, ✱64·231, ✱65·2 and ✱65·13 with 1 the exact condition is proved, and that the
    proposition is a theorem wherever it can be read ([table](#the-propositions-of-the-pilot)).
 2. *That the signs for classes and relations are read rightly.* For V, Λ, 1, 2 and each operation PM has a proposition
    that says what it is. Fix the values of the letters. Under [some conditions](#what-each-sign-asks-of-its-parts) these
-   propositions determine what each sign stands for, up to identity (`Meaning.unique`). If the conditions hold whatever
-   admissible values the letters are given, each formula says something equivalent to what it says here
-   (`Meaning.form`).
-3. *What one determination does, and two.* V ∈ V, an example that we have not found in PM, can be read if the second V
-   is a class of things of the kind of the first. With one determination for both it cannot be read at all.
-4. *Where inference goes wrong.* Two propositions p and p ⊃ q that are true whenever they are significant, and q that is
-   not (`fallacy`), as in PM's warning in Vol. II, p. 35.
+   propositions determine what each of these signs stands for, up to identity (`Meaning.unique`). Take another way of
+   reading the signs, and suppose that the conditions hold for every [admissible](#what-each-sign-asks-of-its-parts)
+   choice of values. Then the system proves each formula, read in that way, equivalent to the same formula as it is read
+   here (`Meaning.form`).
+3. *Whether the two V's of V ∈ V can be of one type.* They cannot. This formula, which we have not found in PM, can be
+   read if the second V is a class of things of the kind of the first, and not otherwise. PM's word for the type that such
+   a sign receives in one place is its *typical determination* (p. 421).
+4. *Where inference goes wrong.* An example in which p and p ⊃ q are each true whenever they are significant, and q is
+   significant and false in a model with one individual (`fallacy`). PM warns of such inferences in Vol. II, p. 35.
 5. *That the conditions can be computed.* A function finds the kinds at which a formula can be read, or finds that there
    are none, and it is proved right in both cases (`find_some`, `find_none`).
 
@@ -37,11 +40,13 @@ in when it is significant.
   It says nothing more.
 - *It is about few signs, and not about orders.* The signs are those in [this table](#what-each-sign-asks-of-its-parts).
   General function letters φx, classes ẑ(φz) and descriptions are not among them. So ✱63·13 and ✱63·108, which have a
-  general φ or f, are not propositions of the pilot; the use that PM makes of ✱63·108 is. The classes and relations are
-  those that predicative functions give, as in the rest of the library.
+  general φ or f, are not propositions of the pilot; the use that PM makes of ✱63·108 is.
 - *"Theorem" keeps its premisses.* It means: in every system with ✱12·1 and ✱12·11 ([its primitive
   propositions](TYPICAL_AMBIGUITY.md#which-primitive-propositions)), for all [admissible
-  values](#what-each-sign-asks-of-its-parts) of the letters. The theorem does not say that there are any.
+  values](#what-each-sign-asks-of-its-parts) of the letters. Every letter has to have a value, one that does not occur in
+  the formula too. For a letter for a term any term will do. The value of a letter for a class or a relation has to be one
+  that the system proves identical with one given by a predicative function. The theorem does not say that there are such
+  values.
 - *It is not ✱63 to ✱65.* These chapters are not formalized yet ([PROGRESS.md](PROGRESS.md)), and nothing here counts
   for them.
 

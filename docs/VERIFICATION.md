@@ -405,9 +405,9 @@ report](https://github.com/willmcginnis/proof-checking-across-foundations/blob/m
 The checks of this page do not show:
 
 - that the statements say what PM says: that is the business of the pinned statements, the ledgers and
-  [FIDELITY.md](FIDELITY.md). Both checkers check the export they are given;
+  [FIDELITY.md](FIDELITY.md). Con-leche and nanoda check the export they are given;
 - that the export is faithful to the proofs: lean4export runs on Lean's own runtime and reads the
-  `.olean` files Lean's elaborator wrote. A fault there is shared by both checkers;
+  `.olean` files Lean's elaborator wrote. A fault there is shared by con-leche and nanoda;
 - that con-leche is consistent. Its repository proves, in Lean, that every environment it accepts in
   `--verified` mode has a model in a set theory, ZF without infinity or choice together with an ω-chain of
   Grothendieck universes, so that it accepts no proof of `False` (DOCUMENTED, its README; we build the

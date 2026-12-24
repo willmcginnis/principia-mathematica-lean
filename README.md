@@ -12,7 +12,7 @@ exception matter most to a reader:
   of individuals or functions and for relations between individuals or functions, with the forms for classes of classes
   and the like that the later chapters use;
 - some numbered assertions of ✱9–✱21 have no proof in the main system, which follows ✱10: four that restate its primitive
-  rules, four about significance, which is built into its syntax, and ✱9·3 to ✱9·521, which are proved apart, by ✱9's own
+  rules, four about significance, which are built into its syntax, and ✱9·3 to ✱9·521, which are proved apart, by ✱9's own
   method;
 - a few are not stated as the 1910 edition prints them, because we read the print there as a slip, in some places with
   Whitehead and Russell's own published correction;
@@ -164,10 +164,14 @@ Three pages are about the axioms of reducibility themselves:
 
 Two pages are about types:
 
-- [docs/TYPICAL_AMBIGUITY.md](docs/TYPICAL_AMBIGUITY.md): PM proves a proposition once and uses it at other types. That this
-  is right is here a theorem about proofs, with a condition where an axiom of comprehension is used.
-- [docs/SIGNIFICANCE.md](docs/SIGNIFICANCE.md): a pilot, for a small part of PM's signs, on when a formula printed without
-  types can be read.
+- [docs/TYPICAL_AMBIGUITY.md](docs/TYPICAL_AMBIGUITY.md): PM proves a proposition once, say of individuals, and then uses
+  it at higher types. We prove this of finite proofs from the primitive propositions of ✱1, ✱10 and ✱12: put any one type for
+  that of individuals throughout, change the other types to match, and the result is again a proof. In the library's own
+  system the same is proved of formulas that are theorems whatever their variables range over. If that system also has an
+  axiom of comprehension, by which a formula of suitable order has a function equivalent to it, there is a further
+  condition.
+- [docs/SIGNIFICANCE.md](docs/SIGNIFICANCE.md): PM prints most of its formulas without types. For a few of PM's signs this
+  pilot finds exactly which choices of types make the parts of a printed formula fit together.
 
 What comes next is in the [roadmap](#roadmap) below and in [docs/ROADMAP.md](docs/ROADMAP.md).
 
@@ -208,7 +212,7 @@ only at a major milestone ([docs/MAINTAINING.md](docs/MAINTAINING.md)).
 - Every PM theorem, and the ✱1–✱5 completeness theorem, reports
   "does not depend on any axioms" under `#print axioms`.
 - An exhaustive check finds 40 declarations that use Lean's standard axioms
-  (release 11.1.0).
+  (release 12.0.0).
   None is a PM derivation: they are 29 compiler-generated lemmas (14 of them
   for the syntax of ✱9's method), an instance for printing formulas with its
   function, three propositional metatheorems, the check theorem that pins one

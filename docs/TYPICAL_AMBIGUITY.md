@@ -6,8 +6,9 @@ Take a proof, written out line by line, in which some of the variables are indiv
 individuals throughout it, and change the types of the other variables to match. The result is again a proof. That is
 proved here for finite proofs from the primitive propositions of ✱1, ✱10 and ✱12 ([the
 list](#which-primitive-propositions)). For the system that this library uses from ✱10 on it is proved of theorems: a
-formula that is a theorem whatever its variables range over is still one when its types are changed so. Where an axiom
-of comprehension is used, that has [a condition](#when-it-holds).
+formula that is a theorem whatever its variables range over is still one when its types are changed so. This system can
+also have an axiom of *comprehension*, which says that for a formula φx of suitable order there is a function f, a
+possible value of a variable, with fx equivalent to φx for every x. Where that is used there is [a condition](#when-it-holds).
 
 *Principia* (PM) relies on this whenever it proves a proposition once and then uses it in other types. The Introduction
 says: "so long as the number of individuals is not asserted, but is merely assumed hypothetically, we may replace the
@@ -18,15 +19,17 @@ individual, we take a function of order m, and in place of our function of order
 with corresponding changes for any other variables that may be involved". And it gives the reason: "This results from
 the assumption that our primitive propositions are to apply to variables of any order" (p. 172).
 
-**The library makes the same assumption: each of its rules is stated for every type.** So a step by a rule of ✱1, ✱10 or
-✱12 with its types changed is a step by the same rule, and the proof is a short induction over the steps. Only of a step
-by comprehension does it have to be shown that what it becomes is a theorem. What the theorems on this page add is:
+**The library makes the same assumption: each of its rules is stated for every type.** So a step by a rule of ✱1 or ✱10
+with its types changed is a step by the same rule. So is a step by ✱12·1 or ✱12·11, if the new system has these rules.
+The proof is a short induction over the steps. For finite proofs it needs one lemma, that the types can be changed
+before or after one variable is put for another ([below](#finite-proofs)). Comprehension is different: there it has to be
+shown that what the step becomes is a theorem of the new system. What the theorems on this page add is:
 
 - *The new proof itself.* PM says that we "see" that a proposition proved in the lowest type holds in the others (Vol.
   II, p. xiii). Here one proof is turned into the other, line by line, and the orders of the new types are as p. 172
   says.
-- *Where PM's reason is not enough.* It is enough for ✱1, ✱10 and ✱12. For an axiom of comprehension, which PM does not
-  state as such, there is [a condition](#when-it-holds).
+- *Where PM's reason is not enough.* It is enough as long as the rules of ✱1, ✱10 and ✱12 are kept. For an axiom of
+  comprehension, which PM does not state as such, there is [a condition](#when-it-holds).
 - *Classes and relations in the place of individuals.* PM explains a variable class by a variable function. So a step by
   ✱12·1 or ✱12·11 does not simply become another such step, and the proof uses that a finite formula treats identical
   classes alike.
@@ -77,7 +80,8 @@ of point 2 (`QProof`) follow the second.
 | ✱1·72: φp ∨ ψp is an elementary function if φp and ψp are elementary functions that take elementary propositions as arguments; the same for functions of several arguments | no rule, and there are no functions of propositions. φx ∨ ψx is a formula if φx and ψx are, with x of one type in both | the same |
 | ✱10·1, ✱10·12 (✱9·2, ✱9·25) | rules, for a variable of any type | the same |
 | ✱10·11 (✱9·13) | a rule, for a variable of any type: from a proof of φx for each value of x to (x) . φx | the same, but from one proof of φx, x being a real variable |
-| ✱10·121, ✱10·122 (✱9·14, ✱9·15): what is significant | no rules, and not proved as PM states them. Each variable has a type, φa is a formula for the things a of that type and for nothing else, and a type may have nothing in it | the same |
+| ✱10·121 (✱9·14): if φx is significant, φa is so just when a is of the type of x | no rule and no theorem, but built into the syntax. Each variable has a type, and φa is a formula for the things a of that type and for nothing else | the same |
+| ✱10·122 (✱9·15): if for some a there is a proposition φa, there is a function φx̂, and vice versa | no rule and no theorem. The first half is built into the syntax: φa is written by giving φx̂ an argument. The converse is not: a type may have nothing in it, and then φx̂ has no argument | the same: there may be no real variable of that type |
 | ✱11·07: the two universal quantifiers interchanged, φ(x, y) itself unchanged | no rule; proved as `q11_07` | no rule, and not proved there |
 | ✱12·1, ✱12·11 | rules, in the systems that have them | rules, in the proofs that may use them |
 | ✱9·1, ✱9·11, "not required" in the alternative method (p. 144) | no rules. ✱9's method has a system of its own ([STAR9_FOUNDATION.md](STAR9_FOUNDATION.md)), and raising is not treated for it | no rules |

@@ -18,8 +18,8 @@ import PM.StylesDiffer
   nothing else changes, except that a predicate letter with its arguments is given the formula that `A` says, since
   predicate letters take individuals only (`QF.atom`). The theorems say: if the formula is a theorem of a system S'
   whose variables are those of S with the new types read as the old (`Raised V a`), the raised formula is a theorem of
-  S. The reason is PM's: each rule of `QThm` is stated for every type, so a raised step is a step by the same rule.
-  Comprehension has a condition, since what it admits depends on orders.
+  S. The reason is PM's: each rule of `QThm` is stated for every type, so a raised step is a step by the same rule, if S
+  has it. Comprehension has a condition, since what it admits depends on orders.
 
   When it holds.
   - `QThm.raise_iff`: raising carries the theorems of S' to theorems of S if and only if S has as theorems the raised
