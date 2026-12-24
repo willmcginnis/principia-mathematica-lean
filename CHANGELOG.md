@@ -27,7 +27,8 @@ indices that PM states in ✱63 without a proof is now a theorem.
   t't₁'κ = t₀'κ (✱63·383) the left side can be read only if κ is a class of classes, and the right side if κ is any class. So a
   condition on κ can be lost when the one is put for the other.
 
-No claim is withdrawn, and no released statement changes. No proposition of ✱63 to ✱65 is counted as proved.
+No claim about PM is withdrawn, and no released statement changes. One sentence in the headers of 13 Lean files, about our own notes on
+the proofs, is corrected (below). No proposition of ✱63 to ✱65 is counted as proved.
 
 ### Similarity of classes, and the Schröder-Bernstein theorem: ✱73 (Vol I, pp. 476–489)
 
@@ -49,9 +50,9 @@ All 74 numbered propositions and the two definitions.
 All 114 numbered propositions.
 
 - **The "principle of abstraction"** (✱72·66). A relation S is transitive and symmetrical if and only if it is the relative product of
-  some many-one relation R and its converse. That is, x has S to y just when R relates both to one and the same thing. Here that thing
-  can be taken to be a class of things of the type that S is about (✱72·64). PM says that the principle "embodies a great part of the
-  reasons for our definitions of the various kinds of numbers" (p. 463).
+  some many-one relation R and its converse. That is, there is a many-one R such that x has S to y just when x and y have R to one and the
+  same thing. Here that thing can be taken to be a class of things of the type that S is about (✱72·64). PM says that the principle
+  "embodies a great part of the reasons for our definitions of the various kinds of numbers" (p. 463).
 - **✱72·23 is corrected** by us: both editions have γ where the bound variable z is needed.
 - **Two lines of PM's proofs need a hypothesis that is not printed on them:** line (4) of the proof of ✱72·57, and line (2) of that of
   ✱72·7. Read with only the hypotheses that are printed there, both are false, and each is refuted so in Lean at an instance
@@ -98,13 +99,14 @@ The new page [docs/TYPE_INDICES.md](docs/TYPE_INDICES.md) has the results. They 
   are equivalent. The other way holds too, where the side that asks for more can be read.
 - **From theorem to theorem.** Let a formula with the side that asks for less be a theorem at every choice of types at which it can be
   read. Then so is the formula with the side that asks for more. The other way gives a theorem only at the types at which the side that
-  asks for more can be read. At others the formula can fail. For example, t't₁'κ ∼∈ 1 is a theorem if there is something of every type,
-  as PM assumes, and t₀'κ ∼∈ 1 is not.
-- **The analogues** for higher indices, which PM says that it will assume (p. 426), are proved for identities, memberships and inclusions
-  between types of one thing or of two. They are proved too for chains of equivalences between such formulas about the same two letters,
-  if all ask for one distance between them. For 20 propositions of ✱63 between ·21 and ·57 Lean checks when one member can be read where
-  another can. For the seven implications with products or about three things (✱63·17, ·182, ·2, ·23, ·38, ·384 and ·4) it checks the
-  conclusions one at a time. The double indices of ✱64 follow the same arithmetic in each of their two places.
+  asks for more can be read. At others the formula can fail. For example, t't₁'κ ∼∈ 1, "the type of t₁'κ has not just one member", is a
+  theorem if there is something of every type, as PM assumes, and t₀'κ ∼∈ 1 is not.
+- **Higher indices.** For any indices it is proved when an identity, a membership or an inclusion between types of one thing or of two can
+  be read, and that it is then true. The same is proved of chains of equivalences between such formulas about the same two letters, if
+  all ask for one distance between them. PM has such propositions up to t² and t₂. On p. 426 it says, of those before that place, that it
+  will assume the analogues for higher indices "if occasion arises". For 20 propositions of ✱63 between ·21 and ·57 Lean checks when one
+  member can be read where another can. For the seven implications with products or about three things (✱63·17, ·182, ·2, ·23, ·38, ·384
+  and ·4) it checks the conclusions one at a time. The double indices of ✱64 follow the same arithmetic in each of their two places.
 - **Not covered:** the other 24 propositions of ✱63 in the table of [docs/SIGNIFICANCE_63_65.md](docs/SIGNIFICANCE_63_65.md), which have ι,
   s, Cl, ∃!, −, ∪ or an apparent variable in them, and their analogues; and the chains of ✱64, as chains.
 
