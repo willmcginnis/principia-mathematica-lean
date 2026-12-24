@@ -10,6 +10,141 @@ when a claim is withdrawn, **minor** for new results (new figures, rows or pages
 changes no figure and no claim; a change to layout alone, with nothing withdrawn, is minor if it adds a page
 and a patch otherwise. The latest version and its date are also in [CITATION.cff](CITATION.cff).
 
+## 13.0.0 — 2026-12-24
+
+Two chapters are new, the first of Section C of Part II: relations with given classes of referents and relata (✱70), and one-many,
+many-one and one-one relations (✱71). With them 2,026 of the 3,235 numbered assertions of Volume I are proved. One result of each:
+
+- **✱70.** α → β is a class of relations. R belongs to it if the things that have R to y, for each y to which something has R, form a
+  member of α, and the things to which x has R, for each x that has R to something, form a member of β. The class α → β stays
+  the same if the null class is added to α or to β, or taken from either (✱70·2, ✱70·21).
+- **✱71.** A one-many relation, limited to a class of arguments, is one-one if and only if it never gives two members of that class the
+  same value (✱71·55). PM says that most of the relations used to establish correlations in arithmetic are got from a one-many
+  relation by such a limitation (p. 449).
+
+**The types of ✱63 to ✱65.** These chapters express types relative to other types: t'x is the type of x. For 109 of their 115
+propositions, as we transcribed them, Lean now checks which types of the letters are necessary and sufficient for the formula to be
+read. 106 of the 109 are theorems wherever they can be read, under conditions on the values of the letters that are given below. The other
+six have a general φ or f, and are treated one by one. None of the 115 is counted as proved.
+
+**One claim is withdrawn, which makes this a major release.** We had said that none of ✱38 holds if matrices are granted and the axioms of
+reducibility are not. Of ✱38·2 this was shown only for an operation x ♀ y that we exclude from the rest of ✱38. Where x ♀ y meets the
+condition that we set there, ✱38·2 is a theorem of the system that grants a restricted collection of matrices.
+
+### One-many, many-one and one-one relations: ✱70 and ✱71 (Vol I, pp. 439–461)
+
+All 182 numbered propositions and the one definition.
+
+- **✱70, the class α → β** (43 propositions). α and β are classes of classes. A relation R belongs to α → β if two things hold (✱70·01).
+  For each y to which something has R, the class of the things that have R to y is a member of α. For each x that has R to
+  something, the class of the things to which x has R is a member of β. None of these classes is empty, and so the null class makes no
+  difference in α or in β.
+- **✱71, one-many relations and the like** (139 propositions). One-many relations are 1 → Cls, where 1 is the class of unit classes and
+  Cls the class of all classes; many-one relations are Cls → 1, and one-one relations 1 → 1. R is one-many if and only if xRz and
+  yRz together imply x = y, for all x, y and z (✱71·17). It is so too if and only if "the R of y" exists for just those y to
+  which something has R (✱71·163).
+- **Proofs that PM leaves out.** For 60 propositions of ✱71 PM prints neither proof nor hint, and the proofs are ours. All but one are on
+  many-one or one-one relations. PM says that these follow from the propositions on one-many relations when a relation and its converse
+  are interchanged, or by combining results (p. 446), and they are proved in these ways. The other is ✱71·612, which is ✱71·61 with the
+  converse of Q for Q.
+- **✱71·25,** that the relative product of two one-many relations is one-many. The 1910 proof argues as if the two were many-one; for
+  many-one relations, with ✱71·171 cited for ✱71·17, its lines prove ✱71·251. The authors correct this in the errata of Volume II, and the
+  corrected proof is followed. PM's second proof, from ✱70·6, is proved as well.
+- **69 of the 182 have a premise that PM does not print,** on one letter each (docs/FIDELITY.md, "Conditions that PM does not print"): 21 of
+  ✱70 and 48 of ✱71, ✱71·17 and ✱71·163 among them. Where the relations are between individuals or functions, and not between classes or
+  relations, each premise is a theorem, and none of the 182 needs one. For relations of every kind a counter-model shows, for each of the
+  69, that without its premise the proposition is not a theorem for all Lean functions.
+  - In 63 the premise is that some predicative function gives a relation or a class. PM proves this of every relation and every class
+    (✱21·151, ✱20·151). Some Lean functions of the required type are given by none.
+  - In six it is that identical things have equivalent ψ, which PM proves for every ψ (✱13·12).
+- **No formula is corrected,** but for the dots after ⊢ in ✱70·3. No proof takes a variable that the formula does not show. ✱71·532 is
+  stated with two letters where PM prints y for both, so that PM's formula is a case of it.
+- **Things of every kind.** R may relate individuals or functions, classes, or relations to things of the same or of another of these
+  kinds, so that the chapters apply to relations such as ι and D. PM/KindSides.lean has the forms of earlier results that the two
+  chapters need. No rule or primitive is added. The proofs use PM's axiom of reducibility, and none of Lean's axioms. Each proposition has
+  a ledger row, which says what its proof uses and where it departs from PM's.
+- **The text.** docs/FIDELITY.md has five slips of the 1910 print, one of them that of ✱71·25, and the places where the Gutenberg
+  transcription differs from the print. An AI model read the page images, and a person's check is still to come.
+
+### At which types ✱63 to ✱65 can be read (Vol I, pp. 419–436)
+
+✱63 to ✱65 do not give a complete assignment of types to the letters of each formula. The new page
+[docs/SIGNIFICANCE_63_65.md](docs/SIGNIFICANCE_63_65.md) extends the pilot on significance to them (row B17 of docs/PM_CLAIMS.md).
+
+- **109 propositions, as transcribed.** Lean checks which kinds (types of terms, of classes and so on) of the real letters are necessary
+  and sufficient for the formula to be read, and that they settle the kinds of its apparent letters. 106 are theorems wherever they can
+  be read, in every proof system of this library with ✱12·1 and ✱12·11 and for all admissible values. Values are admissible if every
+  letter, even one absent from the formula, has a value, and if the system proves the value of each letter for a class or a relation
+  identical with one given by a predicative function. ✱63·18, ✱63·181 and ✱63·382 are each proved equivalent to ∃!V (✱24·52) at the type
+  in question.
+- **The six with a general φ or f.** Of ✱63·13, φx . φy . ⊃ . y ∈ t'x, PM says that a typically ambiguous φẑ "should receive the same
+  typical determination for x and for y" (pp. 420 and 421). Lean now has a definition of this, ours, for every φ that can be written with
+  the signs treated. If φx and φy are values of φẑ under one determination, y ∈ t'x can be read and is true. If they are values under two,
+  it can be read just when the two give the argument one kind. ✱63·107 goes from (x) . φx to φy. If (x) . φx is a theorem and φy is a value
+  under the same determination, φy is a theorem for the same admissible values. To keep only the kind of the argument is not enough: in
+  z = a . ∃!2 the kind of z is settled by a, and still the step can fail if the type of 2 changes.
+- **✱65** is about "typically ambiguous symbols" (p. 434). Each occurrence of such a symbol may have a type of its own. Provided
+  occurrences of the same type have the same value, all eleven propositions are theorems wherever they can be read. In ✱65·15 the
+  relations in the two identities may then differ in type.
+- **In three proofs** (✱63·391, ✱64·62, ✱64·63) a proposition is cited for a part of it. The part can be read at all the types needed, and
+  the whole cannot. PM says on p. 429 that only the last part of ✱64·231 requires homogeneous relations.
+- **What it rests on.** The types are those that the library gives to PM's signs. We count no proposition of these chapters as formalized.
+- **Released definitions change.** Ten more signs can be used in formulas without types: ↑, ↓, R''β, ∩̇, ṡ, Cl, Rl, ι, ⪽ and ∃̇!. This
+  extends 21 definitions of the pilot, and one helper theorem, `PM.Signif.Pat.val_bind`, which now says more. No proposition of PM is among
+  them:
+- Changed or removed statements: `PM.Signif.Form`, `PM.Signif.Form.eqs`, `PM.Signif.Form.within`, `PM.Signif.Meaning`,
+  `PM.Signif.PReads`, `PM.Signif.PReads.den`, `PM.Signif.PReads.under`, `PM.Signif.Pat.bind`, `PM.Signif.Pat.val_bind`,
+  `PM.Signif.Reads`, `PM.Signif.Reads.den`, `PM.Signif.Sign`, `PM.Signif.Sign.ctorIdx`, `PM.Signif.Sign.eqs`,
+  `PM.Signif.Sign.pat`, `PM.Signif.Sign.within`, `PM.Signif.find`, `PM.Signif.firstKind`, `PM.Signif.gen`,
+  `PM.Signif.instDecidableEqSign.decEq`, `PM.Signif.kd`, `PM.Signif.secondKind`.
+
+### Claim withdrawn: that none of ✱38 holds with matrices
+
+[docs/REDUCIBILITY_MAP_RELATIONS.md](docs/REDUCIBILITY_MAP_RELATIONS.md) takes the two axioms of reducibility away and asks what is still a
+theorem. On its first reading of "predicative" only matrices are granted.
+
+- **What was wrong.** The page said that none of ✱38 holds on this reading, because x♀ is defined by an identity. For ✱38·2,
+  α ♀,, y = ♀y‘‘α, the refutation uses an x ♀ y for which x = x′ . ⊃ . x ♀ y = x′ ♀ y is not a theorem. PM proves ✱38·2 from a definition
+  alone, and so our statement of it has no condition on ♀. Those of the other twelve propositions of ✱38 have one: x ♀ y exists, and is
+  the same for identical x and for identical y.
+- **What holds.** With this condition ✱38·2 is a theorem of the system that grants a restricted collection of matrices and no more. Lean has
+  checked it for individuals, a predicative α, and letters that are like the numbers. The proof is not in this release. We have not
+  asked it of the system that grants all matrices.
+- **What stands.** The refutation, and with it every label and count of the page. The page now says that they take ✱38·2 without the
+  condition. The other twelve fail for a ♀ that meets it.
+- **A limit of our systems, stated more plainly.** The argument of a function is always a letter in them. A matrix such as F!(R!(x̂, y)),
+  as a function of y, cannot be written. PM's definition of a matrix (p. 169) would allow it. Some of the propositions listed as failing
+  on the first two readings fail for this alone. The page says how that was checked.
+
+### Other changes, and what is not done
+
+- **docs/VERIFICATION.md names a second result of the companion project** proof-checking-across-foundations. Its program
+  `proved-core verify` says yes, at the bound 4, to one file with 6,532 of the 6,599 theorems of release 11.0.0, all 1,725 numbered
+  propositions that this release proves among them. The page says what a yes gives and what it does not.
+- **The ledgers of ✱40 to ✱62.** Some rows said that a relation "belongs to a class" where it belongs to a function: its value for each
+  argument is that of the function. They now say so. Five rows of ✱51 name the right lemma for the reflexivity of identity. A test now
+  asks that no ledger row say of a citation that it is not used, or is replaced, while listing it as used.
+- **The page of ✱11·71.** The two Metamath exports of ✱9 to ✱13·101 gave p. 167. It is p. 166.
+- **The check by changed statements** ([docs/STATEMENT_MUTATION.md](docs/STATEMENT_MUTATION.md)). ✱70 and ✱71 were checked by themselves: all
+  1,373 changed statements ("mutants") of their 182 statements were rejected, and none was left undecided. The last full run, on `86fe081`,
+  was made without them. The files on ✱63 to ✱65 have no statement that is changed for the mutants. The quick run finds none of the 8,555
+  hypotheses of the whole library unused.
+- **Not done.** ✱70 and ✱71 have no export names yet, and neither reducibility map covers ✱40 to ✱43, ✱50 to ✱56, ✱60 to ✱62, ✱70 or ✱71. The
+  propositions of ✱63 to ✱65 are not formalized with their types.
+
+<details><summary>Figures measured again: build, axioms, ledger rows, kernel census</summary>
+
+With the figure of 12.0.0 in brackets; docs/VERIFICATION.md, docs/TYPES_DESIGN.md and docs/KERNEL_CENSUS.md have them. 150
+build jobs (142); 7125 names in AxiomCheck.lean (6535), 7118 of them with no axioms (6528), and the same 7 others; 12795
+declarations under PM (11656) plus 175 private declarations (169) in AllAxioms.lean, of which the same 40 use an axiom; 2052
+PM propositions in RedCheck.lean (1870), 1678 of which use reducibility (1496); 663 declarations, besides the rule itself,
+that are not PM propositions and use comprehension (594); 1794 ledger rows of ✱11–✱62, ✱70 and ✱71 checked (1612) and the same
+36 of ✱9's own ledger; 561 check theorems (531); 4387 derivation theorems in the kernel census (4021), and 8183 declarations
+in their closure (7600), 73 of them used at a universe level above `Type` (72). The one more is `PM.Signif.Form.below`, which Lean
+generates. Four declarations of that closure have a theorem unfolded when the kernel checks them again (two).
+
+</details>
+
 ## 12.0.0 — 2026-12-24
 
 The first three chapters of Section B of Part II are new: the classes contained in a class (✱60), the relations contained in a
