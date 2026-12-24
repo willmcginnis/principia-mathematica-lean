@@ -158,8 +158,8 @@ pattern for each letter and each number.
 
 So it is decidable whether a formula of the pilot is significant under some assignment (`significant_iff`). The
 conditions in the table above were first proved one by one. Lean's kernel also finds them by running the function, for
-example that x has a pattern u and α the pattern "class of u" for ✱63·5 (`found63_5` to `found10_14`). What the function
-does not find is whether the formula is true.
+example that x has a pattern u and α the pattern "class of u" for ✱63·5 (`check_found_star63_5`, and the check theorems
+after it). What the function does not find is whether the formula is true.
 
 ## What a logician may ask
 

@@ -12,9 +12,9 @@ import PM.Types.SignificancePilot
     are had from the patterns by putting kinds for the unknowns (as far as the letters and numbers go).
   - `significant_iff`, and the instance after it: so it is decidable whether there is an assignment at all.
   - `found_iff`: the same as `find_some`, said of the letters and numbers that occur in p. For a given p the patterns
-    are then a matter of computation, which Lean's kernel carries out: `found63_5` to `found10_14` for the formulas of
-    the pilot. The patterns found agree with the conditions proved one by one in PM/Types/SignificancePilot.lean
-    (`found63_5_cond` says it for ✱63·5).
+    are then a matter of computation, which Lean's kernel carries out: `check_found_star63_5` and the check theorems
+    after it, for the formulas of the pilot. The patterns found agree with the conditions proved one by one in
+    PM/Types/SignificancePilot.lean (`check_compat_star63_5` says it for ✱63·5).
 
   The method is unification. Each operation says something of the kinds of its parts, which is an equation between
   patterns (`Sign.eqs`, `Form.eqs`; that the equations say neither more nor less than `Compat` is `compat_iff_solves`).
@@ -848,38 +848,38 @@ theorem found_iff {p : Form} {ls ss : List Nat} {ps qs : List (Pat Unk)} (w : p.
 /-! ## Examples: what is found for the formulas of the pilot -/
 
 /-- x ∈ x, V ∈ V with one determination, and t'α = t₀'α: nothing. -/
-theorem found_none : find (.mem (.letter 0) (.letter 0)) = none ∧ find (.mem (.univ 0) (.univ 0)) = none ∧
+theorem check_found_none : find (.mem (.letter 0) (.letter 0)) = none ∧ find (.mem (.univ 0) (.univ 0)) = none ∧
     find (.eq (Sign.letter 0).t (Sign.letter 0).t0) = none := ⟨rfl, rfl, rfl⟩
 /-- V ∈ V with two: the second is one kind up. -/
-theorem found_univ : found (.mem (.univ 0) (.univ 1)) [] [0, 1] =
+theorem check_found_univ : found (.mem (.univ 0) (.univ 1)) [] [0, 1] =
     some ([], [.unk (.sign 0), .cls (.unk (.sign 0))]) := rfl
 set_option maxRecDepth 2000 in
 /-- ✱63·5, for x and α -/
-theorem found63_5 : ∃ u, found (form63_5 (.letter 0) (.letter 1)) [0, 1] [] = some ([.unk u, .cls (.unk u)], []) :=
-  ⟨_, rfl⟩
+theorem check_found_star63_5 : ∃ u, found (form63_5 (.letter 0) (.letter 1)) [0, 1] [] =
+    some ([.unk u, .cls (.unk u)], []) := ⟨_, rfl⟩
 set_option maxRecDepth 2000 in
 /-- ✱63·16, for x and y -/
-theorem found63_16 : ∃ u, found (form63_16 (.letter 0) (.letter 1)) [0, 1] [] = some ([.unk u, .unk u], []) :=
-  ⟨_, rfl⟩
+theorem check_found_star63_16 : ∃ u, found (form63_16 (.letter 0) (.letter 1)) [0, 1] [] =
+    some ([.unk u, .unk u], []) := ⟨_, rfl⟩
 /-- So the condition of ✱63·5 is had again (`compat63_5`), this time from what the function found. -/
-theorem found63_5_cond (Γ : Kinds) : Compat Γ (form63_5 (.letter 0) (.letter 1)) ↔
+theorem check_compat_star63_5 (Γ : Kinds) : Compat Γ (form63_5 (.letter 0) (.letter 1)) ↔
     ∃ k, Γ.letter 0 = k ∧ Γ.letter 1 = .cls k :=
-  have ⟨u, h⟩ := found63_5
+  have ⟨u, h⟩ := check_found_star63_5
   (found_iff rfl h Γ).trans ⟨fun ⟨τ, a, _⟩ => ⟨τ u, (List.cons.inj a).1, (List.cons.inj (List.cons.inj a).2).1⟩,
     fun ⟨k, a, b⟩ => ⟨fun _ => k, by show [_, _] = [_, _]; rw [a, b]; rfl, rfl⟩⟩
 /-- ✱65·2, for x, y and R -/
-theorem found65_2 : ∃ u v, found (form65_2 (.letter 0) (.letter 1) (.letter 2)) [0, 1, 2] [] =
+theorem check_found_star65_2 : ∃ u v, found (form65_2 (.letter 0) (.letter 1) (.letter 2)) [0, 1, 2] [] =
     some ([.unk u, .unk v, .rel (.unk u) (.unk v)], []) := ⟨_, _, rfl⟩
 /-- ✱64·231, for R and Q: the part about domains, and the whole -/
-theorem found64_231 : (∃ u v, found (form64_231_dom (.letter 0) (.letter 1)) [0, 1] [] =
+theorem check_found_star64_231 : (∃ u v, found (form64_231_dom (.letter 0) (.letter 1)) [0, 1] [] =
       some ([.rel (.unk u) (.unk v), .rel (.unk u) (.unk v)], [])) ∧
     ∃ u, found (form64_231 (.letter 0) (.letter 1)) [0, 1] [] =
       some ([.rel (.unk u) (.unk u), .rel (.unk u) (.unk u)], []) := ⟨⟨_, _, rfl⟩, ⟨_, rfl⟩⟩
 /-- ✱65·13 with 1, for x, α and the three 1's -/
-theorem found65_13_one : ∃ u, found (form65_13_one (.letter 0) (.letter 1) 0 1 2) [0, 1] [0, 1, 2] =
+theorem check_found_star65_13_one : ∃ u, found (form65_13_one (.letter 0) (.letter 1) 0 1 2) [0, 1] [0, 1, 2] =
     some ([.cls (.unk u), .cls (.cls (.unk u))], [.unk u, .unk u, .unk u]) := ⟨_, rfl⟩
 /-- ✱10·14 as on p. 146, for α, β, y and the two apparent letters: the hypothesis, and the whole -/
-theorem found10_14 : (∃ u v w, found form10_14_hyp [0, 1, 2, 3, 4] [] =
+theorem check_found_star10_14 : (∃ u v w, found form10_14_hyp [0, 1, 2, 3, 4] [] =
       some ([.cls (.unk u), .cls (.unk v), .unk w, .unk u, .unk v], [])) ∧
     ∃ u, found form10_14 [0, 1, 2, 3, 4] [] =
       some ([.cls (.unk u), .cls (.unk u), .unk u, .unk u, .unk u], []) := ⟨⟨_, _, _, rfl⟩, ⟨_, rfl⟩⟩

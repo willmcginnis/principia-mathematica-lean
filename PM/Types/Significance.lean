@@ -281,7 +281,7 @@ theorem PReads.eq_of : {p : Form} → (a b : PReads Γ p) → a = b
 /-- Values for the letters, each of the kind that Γ gives the letter. -/
 abbrev Env (V : Ty → Type) (Γ : Kinds) : Type := (n : Nat) → Sym V (Γ.letter n)
 /-- The values ρ, with X for the letter n. -/
-def Env.put (ρ : Env V Γ) (n : Nat) (X : Sym V (Γ.letter n)) : Env V Γ := fun m => if h : m = n then h ▸ X else ρ m
+def Env.put (ρ : Env V Γ) (n : Nat) (X : Sym V (Γ.letter n)) : Env V Γ := fun m => if h : n = m then h ▸ X else ρ m
 
 /-- What a sign stands for when it is read: for each operation, the library's own macro for it. -/
 def Reads.den (ρ : Env V Γ) : {t : Sign} → {k : Arg} → Reads Γ t k → Sym V k
@@ -335,7 +335,7 @@ theorem qiffOfNeg {p q : QF V} (hp : QThm S (.neg p)) (hq : QThm S (.neg q)) : Q
 /-- If predicative functions give X and the values ρ, they give the values ρ with X for the letter n. -/
 theorem Env.given_put {ρ : Env V Γ} (hρ : ∀ n, QThm S (symGiven (ρ n))) {n : Nat} {X : Sym V (Γ.letter n)}
     (hX : QThm S (symGiven X)) (m : Nat) : QThm S (symGiven (ρ.put n X m)) := by
-  show QThm S (symGiven (if h : m = n then h ▸ X else ρ m))
+  show QThm S (symGiven (if h : n = m then h ▸ X else ρ m))
   split
   · next h => cases h; exact hX
   · exact hρ m
