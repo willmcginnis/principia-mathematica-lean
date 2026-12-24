@@ -667,8 +667,8 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   the definitions, ✱65 with a kind and a value for each occurrence of an ambiguous symbol (`occurrences_true`), and three
   proofs that cite a proposition for a part of it, where the whole cannot always be read.
   `IndexArithmetic.lean` ([TYPE_INDICES.md](TYPE_INDICES.md)): rows of t, t₀ and t₁ before a sign, where they can be read
-  (`reads_word`), PM's law of indices on p. 421 (`index_add`, `law421`), and when one row may be put for another
-  (`replace_iff`).
+  (`reads_word`), PM's law of indices on p. 421 (`index_add`, `law421`), and when one row may be put for another in a
+  formula (`replace_iff`) and in a theorem (`everywhere_of_replace`).
 
 ## Models
 
