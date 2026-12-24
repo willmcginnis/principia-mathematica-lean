@@ -246,7 +246,9 @@ theorem no_all2 (F G : den (Ty.pred2 .ind .ind) → QF den)
     (hG : ∃ n, ∀ χ χ', seqs2.near χ n χ χ' → Same (eval (G χ)) (eval (G χ'))) {s : List Bool}
     (h : ∀ φ : den (Ty.pred2 .ind .ind), (eval (iff (rel (pf2 φ) F) (rel (pf2 φ) G))).val s) : False :=
   no_all (τ := Ty.pred2 .ind .ind) (I := Nat × Nat) (fun χ i => (χ : Nat → Nat → TV) i.1 i.2)
-    (fun f => (fun x y => f (x, y) : Nat → Nat → TV)) (fun _ _ => Same.refl _) (fun n i => i.1 < n ∧ i.2 < n)
+    (fun f => (fun x y => f (x, y) : Nat → Nat → TV))
+    (fun _ i => match i with | (_, _) => Same.refl _)  -- a match, for a checker without eta for pairs
+    (fun n i => i.1 < n ∧ i.2 < n)
     (fun n i => match Nat.decLt i.1 n, Nat.decLt i.2 n with
       | .isTrue h, .isTrue k => .isTrue ⟨h, k⟩
       | .isFalse h, _ => .isFalse fun a => h a.1

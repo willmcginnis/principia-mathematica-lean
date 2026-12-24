@@ -1962,7 +1962,8 @@
               "short": "✱60–✱74",
               "size": "L",
               "size_reason": "Typical ambiguity and relative types become central here.",
-              "status": "not started",
+              "status": "in progress",
+              "status_note": "✱60 (the classes contained in a class), ✱61 (the relations contained in a relation) and ✱62 (∈ as a relation) are done, for things of any kind, in PM/Star60.lean, PM/Star61.lean and PM/Star62.lean: 119 propositions, 52 of them with a premise on a real letter that PM does not print, each letter with a counter-model without it (docs/FIDELITY.md). Still to do: ✱63 to ✱65 (relative types) and ✱70 to ✱74 (one-many and one-one relations).",
               "hard_deps": [
                 "v1-40-56"
               ],
@@ -3791,7 +3792,7 @@
               "size": "S",
               "size_reason": "Extends RedCheck and AllAxioms, which exist; kept up per chapter.",
               "status": "in progress",
-              "status_note": "Reducibility tags exist for ✱2–✱5, ✱9–✱25, ✱30–✱38, ✱40–✱43 and ✱50–✱56 of ✱10's method (RedCheck.lean); ✱9's own method is not yet among them; which of the tagged propositions of ✱12–✱25 and ✱30–✱38 need it, and which have another proof, is in docs/REDUCIBILITY_MAP.md and docs/REDUCIBILITY_MAP_RELATIONS.md; infinity and choice are added as the volumes reach them.",
+              "status_note": "Reducibility tags exist for ✱2–✱5, ✱9–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56 and ✱60–✱62 of ✱10's method (RedCheck.lean); ✱9's own method is not yet among them; which of the tagged propositions of ✱12–✱25 and ✱30–✱38 need it, and which have another proof, is in docs/REDUCIBILITY_MAP.md and docs/REDUCIBILITY_MAP_RELATIONS.md; infinity and choice are added as the volumes reach them.",
               "hard_deps": [],
               "soft_deps": [],
               "order": "by dependency",

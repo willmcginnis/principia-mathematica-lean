@@ -217,7 +217,7 @@ structure Arity (V : Ty → Type) (ρ : Ty) (ι : Type) where
   all F := .all fun x => .all fun y => F (x, y)
   app f i := .app2 f i.1 i.2
   intro h := .allIntro fun x => .allIntro fun y => h (x, y)
-  elim h i := .allElim (.allElim h i.1) i.2
+  elim h i := match i with | (x, y) => .allElim (.allElim h x) y  -- a match, for a checker without eta for pairs
 
 /-- `(∃f) : χ(i) . ≡ᵢ . f(i)`: some function of type ρ is formally equivalent to χ. For ρ a predicative
     type it is ✱12·1 (✱12·11) at χ. -/

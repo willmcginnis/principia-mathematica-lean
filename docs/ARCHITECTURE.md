@@ -570,6 +570,28 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
     formula does not show. For relations between individuals, no system on the variables of `emptyModel`, a model without
     individuals, proves ∃!2̇.
   - That 2ᵣ is an ordinal number is not proved: PM says that it "will be shown later" (p. 395).
+- `PM/KindParts.lean`: what ✱60 and ✱61 have in common. Cl, Cl ex, Rl and Rl ex are four relations of one form, κ̂α̂{κ = β̂A(β, α)}, and
+  the lemmas on them are for any A; what a lemma asks of A, such as that it is extensional in β, is a hypothesis of it. Beside these:
+  further forms of propositions of ✱22, ✱23 and ✱25 for things of any kind, and three descriptions read at once.
+- `PM/Star60.lean`: the classes contained in a class. Cl (✱60·01), Cl ex (✱60·02), Cls² (✱60·03) and Cls³ (✱60·04) are macros, for
+  classes of things of any kind. All 47 numbered propositions are proved.
+  - Cl belongs to a function: for an α that some predicative function gives, Cl'α is the class β̂(β ⊂ α) (`qrelCl`).
+  - Cls² and Cls³ are descriptions, since Cl'Cls is one. They occur in ✱60·7, ✱60·71 and ✱60·72 only.
+  - 24 of the 47 have a condition that PM does not print, on one or two letters, and each letter has a counter-model without it
+    ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)).
+- `PM/Star61.lean`: the relations contained in a relation. Rl (✱61·01), Rl ex (✱61·02), Rel² (✱61·03) and Rel³ (✱61·04) are macros, for
+  relations of things of any two kinds; Rel² is a class of relations between relations, and Rel³ one of relations between those. All
+  44 numbered propositions are proved. PM omits the proofs; most here follow those of ✱60, and ✱61·371 to ✱61·373, ✱61·38 and ✱61·391
+  use ✱56. PM has no proposition on Rel² and Rel³; `check_star61_03_04` says which classes they are. 22 of the 44 have a condition that PM does not print, on one, two or four letters.
+- `PM/KindReferents.lean`: for ✱62, sg (✱32·03) for things of any kind, ✱33·21 for classes, and ✱14·131, from left to
+  right, for descriptions of any kind.
+- `PM/Star62.lean`: ∈ as a relation (✱62·01), a macro `ϵₖ` with the kind of the members as its parameter, and ∈² for ∈ ❘ ∈ with the
+  second ∈ one kind higher (`ϵ²ₖ`). All 28 numbered propositions are proved.
+  - ∈ between two expressions, as in x ∈ α, α ∈ 1, Λ ∼∈ κ and R'α ∈ α, is that of ✱20 (`∈ₖ`), but for the first ∈ of ✱62·1; ∈ by
+    itself, as in D'∈, R ⪽ ∈ and ∈'α, is the relation of ✱62·01 (`ϵₖ`). ✱62·1 says that x ϵₖ α and x ∈ₖ α are equivalent, and
+    `check_star62_new_meaning` has the seven other propositions with an ∈ between two expressions once more, with ϵₖ there.
+  - Six of the 28 have a condition that PM does not print, on one letter, and each has a counter-model without it
+    ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)).
 - `PM/Trap.lean`: two degenerate variable families at which every formula is a theorem
   ([SEMANTICS.md](SEMANTICS.md)), with ✱12·1, and at the one-element family also with comprehension alone
   (`trap_unit_compr`).
