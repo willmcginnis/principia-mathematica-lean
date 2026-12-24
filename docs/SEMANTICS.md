@@ -1,4 +1,4 @@
-# Scope of the semantics of ✱9–✱61
+# Scope of the semantics of ✱9–✱62
 
 What the soundness and consistency theorems show, and what they do not. These limits bound what
 "formalizing PM" means here; the README keeps a summary of them. The design behind them is in
@@ -176,7 +176,7 @@ What the soundness and consistency theorems show, and what they do not. These li
 
 - *Not as printed:* ✱14·3, proved as a schema: its propositions as apparent variables need a type of
   propositions ([TYPES_DESIGN.md](TYPES_DESIGN.md) §5, Q8; open: maintainer decision).
-- The rest of ✱20–✱25 for classes of classes; what ✱37, ✱38, ✱40 to ✱43, ✱50 to ✱56, ✱60 and ✱61 use of it is built and proved, (κ) . fκ and
+- The rest of ✱20–✱25 for classes of classes; what ✱37, ✱38, ✱40 to ✱43, ✱50 to ✱56 and ✱60 to ✱62 use of it is built and proved, (κ) . fκ and
   the identity of classes of classes included ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md)). Classes of
   classes themselves are built (✱20·03–✱20·081, ✱21·03–✱21·083), with the extensionality of a class's
   defining expression as an explicit premise of the analogue of ✱20·3, where PM asserts it in general (p. 200). The premise

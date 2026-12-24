@@ -86,7 +86,7 @@ but for the exceptions listed here. The first is the widest.
     it is a class of classes or of relations. In ✱32·2, ✱32·201, ✱32·25, ✱32·251, ✱37·12, ✱37·351, ✱37·352, ✱37·354, ✱37·355 and ✱37·5
     it is a relation that has classes on one side or both.
   - Others reach classes of classes and the like through a sign only, as R ∈ D⃖'α does in ✱33·6.
-  - Separate lemmas give the higher forms that the proofs of ✱37–✱43, ✱50–✱56, ✱60 and ✱61 use, some with a condition on a letter, and some
+  - Separate lemmas give the higher forms that the proofs of ✱37–✱43, ✱50–✱56 and ✱60–✱62 use, some with a condition on a letter, and some
     only in part. Of ✱24·51, ∼∃!α . ≡ . α = Λ, the implication from right to left is proved for classes of every kind of thing,
     and the equivalence given that some predicative function gives α. The other forms are not proved
     ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md)).
@@ -189,14 +189,15 @@ The ordinal couple x ↓ y of ✱55 is a relation. It holds of z and w exactly w
 holds of x and y themselves, ✱55·132 in Lean requires predicative functions that give x and y. 2ᵣ (✱56) is the class of the
 couples x ↓ y with x ≠ y, and R is a member of it if and only if the field of R has two members and R ∩̇ R̆ = Λ̇ (✱56·37).
 
-Of Section B of Part II, "Sub-classes, sub-relations, and relative types", ✱60 and ✱61 are formalized, for things of any kind. Their
-eight definitions are built in, and all 91 of their numbered propositions are proved.
+Of Section B of Part II, "Sub-classes, sub-relations, and relative types", ✱60, ✱61 and ✱62 are formalized, for things of any kind. Their
+nine definitions are built in, and all 119 of their numbered propositions are proved.
 
 | Chapters | Definitions | Propositions | With a premise that PM does not print | Given a variable that the formula does not show |
 |---|---|---|---|---|
 | ✱60, the classes contained in a class | 4 | 47 | 24, on one or two letters | none |
 | ✱61, the relations contained in a relation | 4 | 44 | 22, on one, two or four letters | none |
-| ✱60, ✱61 | 8 | 91 | 46 | none |
+| ✱62, the relation of membership of a class | 1 | 28 | 6, on one letter | none |
+| ✱60–✱62 | 9 | 119 | 52 | none |
 
 No statement is corrected, but for the dots after ⊢ in ✱61·55 and ✱61·56.
 
@@ -204,11 +205,11 @@ No statement is corrected, but for the dots after ⊢ in ✱61·55 and ✱61·56
 
 - ✱14·3 as printed: it needs a type of propositions, so it is proved as a schema,
   one theorem per instance;
-- the rest of ✱20–✱37 for classes of classes, relations between relations and so on; what ✱37–✱43, ✱50–✱56, ✱60 and ✱61 use of it is
+- the rest of ✱20–✱37 for classes of classes, relations between relations and so on; what ✱37–✱43, ✱50–✱56 and ✱60–✱62 use of it is
   proved ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md));
 - ✱35·7 for descriptions of classes, which D, ᗡ and C, PM's examples of its use, give; it is proved for descriptions of
   terms;
-- ✱62 onward; functions of three or more arguments; the 1925 second edition.
+- ✱63 onward; functions of three or more arguments; the 1925 second edition.
 
 ## Units
 
@@ -221,9 +222,9 @@ Different files count different things. These are the units, and how they relate
   them among 3,454 numbered items.
   - **Stated**: a theorem is named for its PM number (`t<c>_<d>` for ✱2–✱5, `q<c>_<d>` from ✱9 on).
   - **Proved**: stated, in a file with no `sorry`, `axiom` or `native_decide`, and not merely a primitive
-    rule restated. Counted here are 237 propositions whose Lean statement has a premise that PM does not print, or prints
+    rule restated. Counted here are 243 propositions whose Lean statement has a premise that PM does not print, or prints
     only in part: 49 of Part I ([the list](#what-is-formalized-of-part-i)), which are four of ✱22 and ✱23, 23 of ✱30–✱38, three
-    of ✱40 and 19 of ✱41–✱43, and 188 of Part II. [FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) says for which
+    of ✱40 and 19 of ✱41–✱43, and 194 of Part II. [FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) says for which
     functions and signs the premises are proved. Counted too are the 26 proved given a variable that PM's formula does not
     show: 19 of Part I and seven of Part II.
   - **Proof compared with PM**: proved, with a ledger row that records what PM gives for the proof (a *Dem.*, a hint or

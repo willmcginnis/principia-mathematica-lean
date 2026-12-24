@@ -307,6 +307,10 @@ of things of any one kind, and Rl and Rl ex, the same for relations of things of
 kind, Cl'α is the class β̂(β ⊂ α) when a predicative function gives α. Cls² and Cls³ are Cl'Cls and Cl'Cls². Cl''κ is there for a class
 κ of classes.
 
+What ✱62 adds (PM/KindReferents.lean and PM/Star62.lean): ∈ as a relation of things of any kind to classes of them; ∈², a relation of
+things to classes of classes of them; ∈_∈, a relation of classes to classes of classes, which is s; ∈̆ ❘ ∈, a relation between classes; ∈ ↾ κ
+for a class κ of classes; and sg'(P ❘ ∈), a relation of classes to classes.
+
 Not built yet: the analogues of the rest of ✱20–✱25 for classes of classes, each by repeating the proof as p. 206 says, and
 those of the rest of ✱30–✱37.
 

@@ -1,8 +1,8 @@
 # Statement mutation: are statements tied to their proofs and to PM?
 
-A *mutant* is a statement with one change. The check rejected all 23,392 mutants of 2,071 statements against their original
-proof terms, and none was undecided ([Results](#results)). The full run had 22,915 of them, of 1,980 statements. The other 477
-are of ✱60 and ✱61, which came after it and were checked alone. From ✱9 on this check makes no comparison with PM's text
+A *mutant* is a statement with one change. The check rejected all 23,465 mutants of 2,099 statements against their original
+proof terms, and none was undecided ([Results](#results)). The full run had 22,915 of them, of 1,980 statements. The other 550
+are of ✱60, ✱61 and ✱62, which came after it and were checked alone. From ✱9 on this check makes no comparison with PM's text
 ([below](#what-this-says-about-the-tie-to-pms-text)).
 
 There are two commands ([How to run](#how-to-run), [Where it runs](#where-it-runs)):
@@ -86,7 +86,7 @@ A copy on which Lean neither succeeds nor reports an error, because it was kille
 
 - **✱1–✱5:** every `t…` and `pm2_7…` theorem with a statement `Thm (s… p q …)`, and ✱1·2–✱1·6 against
   `Thm`'s constructors. The definition `s…` is unfolded, and its formula is mutated.
-- **From ✱9 on** (✱9–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60 and ✱61 so far): the theorems concluding in `QThm` or `Thm9` whose
+- **From ✱9 on** (✱9–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56 and ✱60–✱62 so far): the theorems concluding in `QThm` or `Thm9` whose
   names begin `PM.q`, `PM.QL.t` or `PM.F9.f` and continue with a digit and then only digits and underscores. These include the 188
   generated lifts `QL.t…` and helpers such as `q10_11_27`, so they are not the numbered assertions that
   [PROGRESS.md](PROGRESS.md#units) counts.
@@ -608,7 +608,8 @@ The term analysis of Part 1, on the whole of that release, finds none of 5,559 h
 on ✱55 alone, comparing directly, did not finish on seven (✱55·232, ✱55·233, ✱55·43, ✱55·431, ✱55·44, ✱55·632 and ✱55·64).
 
 ✱60 and ✱61 came after that full run. The comparison with the proof term was run on them alone, on normal forms: 47 statements and 230
-mutants of ✱60, 44 statements and 247 mutants of ✱61. All were rejected and none was undecided.
+mutants of ✱60, 44 statements and 247 mutants of ✱61. All were rejected and none was undecided. ✱62 was run alone in the same way: 28
+statements and 73 mutants, all rejected and none undecided.
 
 Mutants by operator, with the number that are tautologies:
 

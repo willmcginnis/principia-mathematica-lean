@@ -579,6 +579,14 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   relations of things of any two kinds; Rel² is a class of relations between relations, and Rel³ one of relations between those. All
   44 numbered propositions are proved. PM omits the proofs; most here follow those of ✱60, and ✱61·371 to ✱61·373, ✱61·38 and ✱61·391
   use ✱56. PM has no proposition on Rel² and Rel³; `check_star61_03_04` says which classes they are. 22 of the 44 have a condition that PM does not print, on one, two or four letters.
+- `PM/KindReferents.lean`: for ✱62, sg (✱32·03) for things of any kind, ✱33·21 for classes, and that the identity of two
+  descriptions may be turned.
+- `PM/Star62.lean`: ∈ as a relation (✱62·01), a macro `ϵₖ` with the kind of the members as its parameter, and ∈² for ∈ ❘ ∈ with the
+  second ∈ one kind higher (`ϵ²ₖ`). All 28 numbered propositions are proved.
+  - `∈ₖ` stays the ∈ of ✱20, between two letters. ✱62·1 says that x ϵₖ α and x ∈ₖ α are equivalent, and
+    `check_star62_new_meaning` puts ϵₖ for each ∈ₖ in the formulas of seven propositions.
+  - Six of the 28 have a condition that PM does not print, on one letter, and each has a counter-model without it
+    ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)).
 - `PM/Trap.lean`: two degenerate variable families at which every formula is a theorem
   ([SEMANTICS.md](SEMANTICS.md)), with ✱12·1, and at the one-element family also with comprehension alone
   (`trap_unit_compr`).
