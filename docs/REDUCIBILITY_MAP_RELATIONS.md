@@ -38,6 +38,16 @@ or a function stands for an individual, more can fail. For the third reading we 
 [five such refutations](#where-a-class-or-a-function-stands-for-an-individual), that of ✱33·13 among them, and the table does not count
 these.
 
+**Two things to know about the first two rows.**
+
+- **✱38·2 is counted among the 244 for an operation that we exclude from the rest of ✱38.** The refutation takes an x ♀ y for which
+  x = x′ . ⊃ . x ♀ y = x′ ♀ y is not a theorem. For the other propositions of ✱38 the library asks that it be one. Where it is one, and
+  the like holds for y, ✱38·2 is a theorem of the system that grants a restricted collection of matrices
+  ([below](#when-the-operation-meets-the-condition)).
+- **The argument of a function is always a letter in these systems.** A matrix such as F!(R!(x̂, y)), as a function of y, cannot be written in
+  them. This limit is ours and not PM's, and some of the propositions listed as failing on the first two readings fail for it alone
+  ([below](#how-close-these-systems-are-to-pms-words)).
+
 **An example.** On p. 61 PM speaks of the assertion "that x has some one of the predicates that satisfy a function f(φ!ẑ)". Take the case in
 which f is itself predicative. Then this is (∃φ) . f!(φ!ẑ) . φ!x. It has an apparent variable φ, and an individual x presupposes no totality
 of functions (p. 57), so that on none of the readings is it a predicative function of x. Nor need it agree with one (`not_12_1_some`). Let
@@ -280,8 +290,13 @@ three F!{x̂(xRy)} as a function of y, and F!{ŷ(xRy)} as a function of x. What 
   (∃φ) . f!(φ!ẑ, y), which PM gives for second-order functions of an individual (p. 56), and so none of the readings puts it on the list.
   For some F and R it agrees with a predicative function of y all the same. For others it need not, on any of the three readings
   (`not_12_1_context`). The same holds of F!{ŷ(xRy)} as a function of x (`context_conv`). To put the function R!(x̂, y) itself for φ!x̂ in
-  F!(φ!x̂) would be a third thing. An argument is always a variable in these systems, so that this cannot be written in them, and we say
-  nothing about it.
+  F!(φ!x̂) would be a third thing. An argument is always a variable in these systems, so that this cannot be written in them.
+- **That limit is ours, not PM's.** PM calls a matrix "any function, of however many variables, which does not involve any apparent
+  variables" (p. 169). If F! and R! are matrices, F!(R!(x̂, y)) has no apparent variable, and so is a matrix in y. Some of the propositions
+  listed as failing on the first two readings fail for this limit alone, ✱37·712 and ✱37·713 among them on both readings. We take F!{x̂(xRy)}
+  to stand for F!(R!(x̂, y)). If it is granted as a function of F, R and y, and the like for every class and every relation of individuals
+  that a formula without apparent variables defines, these propositions are theorems. Lean has checked this, and the proofs are not in this
+  release.
 - **What follows if such statements are granted.** On the third reading ✱37·71 and ✱37·712 are theorems for every κ and R for which
   κ!{x̂(xRy)} is given as a function of y, and ✱37·711 and ✱37·713 for every κ and R for which κ!{ŷ(xRy)} is given as a function of x
   (`given_37_71`, `given_37_711`, `given_37_712`, `given_37_713`). So these four of the 14 are theorems of a system that grants such
@@ -313,13 +328,29 @@ three F!{x̂(xRy)} as a function of y, and F!{ŷ(xRy)} as a function of x. What 
 - **♀ in ✱38 is any function**, not only one for which PM has a sign, if it satisfies the condition that the library sets for it: x ♀ y
   exists, and is the same for identical x and for identical y. In the refutations for x ♀ y = c and x ♀ y = y that condition is a theorem of
   every system, and in that for û(x!y) of every system that grants matrices, so that ♀ is not at fault. The library sets no condition for
-  ✱38·2, and the refutation with matrices makes use of that.
+  ✱38·2, and the refutation with matrices makes use of that ([below](#when-the-operation-meets-the-condition)).
 - **What is not granted is not refuted.** ✱33·13 fails where (∃y) . xRy *need* not agree with a predicative function. For particular
   relations it can: for the universal relation, (∃y) . xRy is true of every x, as φ!x ∨ ∼φ!x is.
 - **An S does not say that the classes and relations in the proposition are given.** αDR . ≡ . α = D‘R (✱33·123) is a theorem
   with matrices for predicative α and R. Where no predicative function gives D, both sides are false.
 - An N speaks of these formal systems. How a derivation in PM's notation would be carried over is argued, not proved in Lean, on
   [the other page](REDUCIBILITY_MAP.md#from-pms-notation-to-these-systems).
+
+### When the operation meets the condition
+
+✱38·2 is α ♀,, y = ♀y‘‘α. PM has it from the definition ✱38·03 alone, and the library proves it, with the axioms, for every ♀. So the
+program that finds the labels asks for it with no condition on ♀. The refutation (`not_38_2_individuals`) takes x ♀ y = aₙ if x is bₙ, and
+x ♀ y = a₀ if x is none of these. For this ♀ it is not a theorem that x ♀ y is the same for identical x.
+
+Now let ♀ meet the condition of the chapter: that x ♀ y exists, and is the same for identical x and for identical y, are theorems of the
+system that grants the restricted collection of matrices and no more (`sysBuilt false`). Then ✱38·2 is a theorem of that system for
+individuals and a predicative α. Lean has checked this for letters for individuals that are like the numbers 0, 1, 2, …, and the proof is
+not in this release. Here x ♀ y is always one of the letters, so that the condition leaves three cases: it is a theorem that x ♀ y is x,
+or that it is y, or that it is c, for one letter c and all x and y. In each case the class α ♀,, y is given.
+
+So every label N of ✱38·2 on this page is for a ♀ without the condition, and the counts, the 244 at the top among them, take it so. About
+✱38·2 with the condition we have not asked the system of all matrices (`sysMatrices`), nor any system in which a letter stands for any
+function.
 
 ## The structures
 
@@ -385,7 +416,9 @@ By chapter, for predicative letters, on each of the three readings:
 - **For predicative letters, all of ✱30, most of ✱36 and much of ✱35 hold with matrices.** ✱30 is on descriptions; ✱35 and ✱36
   are on relations with limited domains, and what x(α ↿ R)y says, x ∈ α . xRy (✱35·1), can be written without an apparent
   variable if α and R are given by predicative functions. The definitions of ✱31 to ✱34 and ✱37 bring in functions that cannot
-  in general. None of ✱38 holds with matrices: x♀ is defined by an identity (✱38·01).
+  in general. In the table none of ✱38 holds with matrices. Twelve of its 13 propositions fail for a ♀ that meets the condition of the
+  chapter: x♀ is defined by an identity (✱38·01). ✱38·2 is counted for a ♀ that does not, and for one that does it
+  [is a theorem](#when-the-operation-meets-the-condition) of the system that grants the restricted collection.
 - **By which structure they fail.** Those that fail with matrices alone for predicative letters do so in one of three structures, 185 of
   them by (f), 42 by (x) and 17 by (e). They are tried in the order (e) if there is a refutation by hand, (f), (x), so a proposition counted
   under one may fail by another too, as ✱37·71 and ✱37·711, which are counted under (e), do by (f). The 185 and the 17 fail on the second
@@ -456,6 +489,7 @@ predicative letters.
 - (i): a proof for individuals only;
 - (p): in that proof formulas with apparent variables for functions too are admitted to comprehension;
 - (k): for another kind of argument it fails;
+- in the row of ✱38·2 every N is for a ♀ [without the condition of the chapter](#when-the-operation-meets-the-condition);
 - –: no result recorded.
 
 <details>
