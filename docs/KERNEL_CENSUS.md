@@ -287,7 +287,7 @@ Declarations with each feature (static rows), or re-checks that show it (dynamic
 | … `imax` | 5 | 3 | · | 2 | 8 | · | 6 | static |
 | Definitional proof irrelevance | n/d | n/d | n/d | n/d | n/d | n/d | n/d | n/d |
 | Eta for functions; unit-like types | n/d | n/d | n/d | n/d | n/d | n/d | n/d | n/d |
-| Delta: checks that unfold a definition | 5059 | 4399 | 222 | 4195 | 319 | 505 | 2857 | dynamic |
+| Delta: checks that unfold a definition | 5058 | 4399 | 222 | 4194 | 319 | 505 | 2857 | dynamic |
 | … a theorem unfolded | 4 | · | · | 12 | · | · | · | dynamic |
 | Opaque constants | · | · | · | · | 4 | · | · | static |
 | … unfolded | · | · | · | · | · | · | · | dynamic |
@@ -365,7 +365,7 @@ Declarations with each feature (static rows), or re-checks that show it (dynamic
 | **Literals and kernel computation** | | | | | | | | |
 | Nat literals | 204 | 139 | 2228 | 149 | 340 | 942 | 91 | 513 |
 | String literals | 221 | 4 | 128 | 5 | 222 | 264 | 209 | 318 |
-| names `Nat` | 209 | 265 | 4286 | 335 | 521 | 1650 | 94 | 1140 |
+| names `Nat` | 209 | 265 | 4285 | 335 | 521 | 1649 | 94 | 1140 |
 | names `Nat.zero` | 1 | · | 64 | 41 | 41 | 50 | · | 43 |
 | names `Nat.succ` | 3 | · | 193 | 122 | 93 | 160 | · | 126 |
 | names `String` | 32 | 128 | 609 | 27 | 121 | 282 | 14 | 180 |
@@ -448,7 +448,7 @@ The first declarations with the feature, and a shortest chain of uses from a der
 | uses `let` | 1418 | `List.eraseDupsBy.loop.eq_def`, `Nat.add_le_add_left`, `Nat.ble_eq_true_of_le` | `PM.complete` → `PM.mem_eraseDups'` → `PM.mem_loop` → `PM.mem_loop._f` → `List.eraseDupsBy.loop.eq_def` |
 | Nat literals | 942 | `Array.empty`, `BitVec.casesOn`, `BitVec.decEq` | `PM.F9.WithSwitchDrinker.t1_6_aaa` → `String` → `String.ofByteArray` → `ByteArray.IsValidUTF8` → `ByteArray.IsValidUTF8.intro` → `List.utf8Encode` → `List.toByteArray` → `ByteArray.empty` → `ByteArray.emptyWithCapacity` → `Array.empty` |
 | String literals | 264 | `PM.F9.Asserted.eId`, `PM.F9.Drinker.tEM`, `PM.F9.Drinker.tStep` | `PM.F9.distrib_all` → `PM.F9.rep_all` → `PM.F9.rep_of_rules` → `PM.F9.OrderOf.self` → `PM.F9.OrderOf.self._f` → `PM.F9.Asserted.eId` |
-| names `Nat` | 1650 | `Array.empty`, `Array.emptyWithCapacity`, `BitVec` | `PM.F9.WithSwitchDrinker.t1_6_aaa` → `String` → `String.ofByteArray` → `ByteArray.IsValidUTF8` → `ByteArray.IsValidUTF8.intro` → `List.utf8Encode` → `List.toByteArray` → `ByteArray.empty` → `ByteArray.emptyWithCapacity` → `Array.empty` |
+| names `Nat` | 1649 | `Array.empty`, `Array.emptyWithCapacity`, `BitVec` | `PM.F9.WithSwitchDrinker.t1_6_aaa` → `String` → `String.ofByteArray` → `ByteArray.IsValidUTF8` → `ByteArray.IsValidUTF8.intro` → `List.utf8Encode` → `List.toByteArray` → `ByteArray.empty` → `ByteArray.emptyWithCapacity` → `Array.empty` |
 | names `Nat.zero` | 50 | `Nat.add_pos_right`, `Nat.brecOn.go`, `Nat.casesOn` | `PM.F9.WithSwitchDrinker.t1_6_aaa` → `String` → `String.ofByteArray` → `ByteArray.IsValidUTF8` → `ByteArray.IsValidUTF8.intro` → `List.utf8Encode` → `String.utf8EncodeChar` → `UInt8.ofNat` → `BitVec.ofNat` → `BitVec.ofNat._proof_1` → `Nat.pow_pos` → `Nat.pow_pos._f` → `Nat.mul_pos` → `Nat.add_pos_right` |
 | names `Nat.succ` | 160 | `Nat.add_lt_add_left`, `Nat.add_pos_right`, `Nat.add_succ` | `PM.nthAx_of_full` → `PM.admitsLowerApp_of` → `Nat.add_lt_add_left` |
 | names `String` | 282 | `PM.CQF.atom`, `PM.CQF.below`, `PM.CQF.brecOn.go` | `PM.CThm.tr` → `PM.CQF` → `PM.CQF.atom` |
@@ -555,11 +555,11 @@ Declarations re-checked, and among them those whose check unfolded a constant of
 | re-checked | 5426 | 519 | 6308 | 706 | 6131 | 7443 | 561 | 4345 |
 | not re-checked (inductive types, constructors, recursors, partial or unsafe) | 75 | 221 | 969 | 219 | 384 | 740 | 0 | 551 |
 | rejected | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| unfolded something | 4071 | 222 | 4195 | 319 | 4399 | 5059 | 505 | 2857 |
-| unfoldings in all | 819791 | 5215 | 4757399 | 3436 | 827084 | 833907 | 591416 | 4165772 |
-| unfolded a constant of the repository | 4048 (783) | 191 (167) | 3562 (2008) | · | 4146 (803) | 4637 (1291) | 505 (831) | 2498 (1159) |
+| unfolded something | 4071 | 222 | 4194 | 319 | 4399 | 5058 | 505 | 2857 |
+| unfoldings in all | 819791 | 5215 | 4757395 | 3436 | 827084 | 833903 | 591416 | 4165772 |
+| unfolded a constant of the repository | 4048 (783) | 191 (167) | 3561 (2008) | · | 4146 (803) | 4636 (1291) | 505 (831) | 2498 (1159) |
 | unfolded a constant of Lean core | 1446 (186) | 155 (36) | 2843 (229) | 319 (180) | 1706 (229) | 1925 (246) | 272 (177) | 1225 (248) |
-| unfolded a definition with hint `abbrev` | 1360 (231) | 201 (147) | 3705 (1228) | 224 (93) | 1623 (273) | 2161 (596) | 385 (311) | 1645 (552) |
+| unfolded a definition with hint `abbrev` | 1360 (231) | 201 (147) | 3704 (1228) | 224 (93) | 1623 (273) | 2160 (596) | 385 (311) | 1645 (552) |
 | unfolded a definition with hint `regular` | 4017 (717) | 163 (40) | 3596 (939) | 247 (75) | 4253 (738) | 4711 (897) | 496 (666) | 2572 (820) |
 | unfolded a definition with hint `opaque` | · | · | · | · | · | · | · | · |
 | unfolded a theorem | · | · | 12 (6) | · | · | 4 (3) | · | · |
