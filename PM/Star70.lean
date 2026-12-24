@@ -1,7 +1,7 @@
 import PM.KindSides
 /-!
-  ✱70: relations whose classes of referents and of relata belong to given classes (1910 print, pp. 438–445; summary
-  pp. 438–440, numbered items pp. 440–445). The print has 44 numbered items: the definition ✱70·01 (p. 440) and 43
+  ✱70: relations whose classes of referents and of relata belong to given classes (1910 print, pp. 439–445; summary
+  pp. 439–440, numbered items pp. 440–445). The print has 44 numbered items: the definition ✱70·01 (p. 440) and 43
   propositions, ✱70·1 to ✱70·63. All 43 are proved here.
 
     ✱70·01   α → β = R̂(R⃗''ᗡ'R ⊂ α . R⃖''D'R ⊂ β)     Df   (`QF.symSided`, `α ⟶ₖ β`)
@@ -23,11 +23,12 @@ import PM.KindSides
   (`Arg.given_rel`; `check_star70_terms`).
   - R ∈ α → β asserts that some φ! gives R, and so do R⃗''ᗡ'R ⊂ α and, for any one y, y ∈ ᗡ'R. In these 21 the other
     member does not. It speaks of R⃗'y, R⃖'x, R⃗''V and the like, or, in ✱70·11, ·43 and ·431, has y ∈ ᗡ'R as the
-    hypothesis of ⊃_y, or x ∈ D'R as that of ⊃_x. So it holds if no φ! gives R, or in ✱70·17 to ✱70·18 it does so if
-    Λ ∈ α, or Λ ∈ β. Without the premise none of the 21 is a theorem for every Lean function (the counter-models at the
-    end, one for each).
-  - ✱70·1, whose members both assert it, asks nothing of R; nor do ✱70·51 to ✱70·63, where R and S are members of a
-    class in the hypothesis. Nothing is asked of α, β, γ or δ anywhere.
+    hypothesis of ⊃_y, or x ∈ D'R as that of ⊃_x. So, under the printed hypothesis if there is one, it holds if no φ!
+    gives R. Only three of the 21 have a hypothesis: Λ ∈ α in ✱70·17, Λ ∈ β in ✱70·171, and both in ✱70·18. Without
+    the premise none of the 21 is a theorem for every Lean function (the counter-models at the end, one for each).
+  - ✱70·1 asks nothing of R, since each of its members asserts that some φ! gives R. Nor do ✱70·51 to ✱70·63 ask
+    anything of R or S. In ✱70·51 to ✱70·57 the hypothesis has both as members of a class, such as α → Cls; in ✱70·6
+    it has S so, and in ✱70·61 to ✱70·63 R. Nothing is asked of α, β, γ or δ anywhere.
 
   Scope, as in PM/Star51.lean: each printed R⃗'y, ᗡ'R, D'R, C'R and ι'Λ has the smallest printed proposition around it
   as its scope, and the description written first has the larger scope. A chain α → β = … = … is the product of its
