@@ -31,10 +31,10 @@ EVERY_READING = """import PM.WithoutRed.Assigned
 import PM.WithoutRed.Tagged
 open PM PM.WithoutRed
 -- a proposition that fails on the third reading, and the example of p. 61, in the systems of all three
-example := fails_37_351 .first (fun _ => sysMatrices) fun _ => individualsOnly_matrices
-example := fails_37_351 .first (fun _ => sysOnIndividuals) fun _ => individualsOnly_onIndividuals
-example (w : Apparent) := fails_37_351 .second (fun _ => sysWithin w) fun _ => individualsOnly_within w
-example (third : Bool) := fails_37_351 .first (fun _ => sysAssigned third) fun _ => individualsOnly_assigned third
+example := fails_37_351 .first (fun _ => sysMatrices) fun _ => firstOrderOnly_matrices
+example := fails_37_351 .first (fun _ => sysOnIndividuals) fun _ => individualsOnly_onIndividuals.firstOrder
+example (w : Apparent) := fails_37_351 .second (fun _ => sysWithin w) fun _ => firstOrderOnly_within w
+example (third : Bool) := fails_37_351 .first (fun _ => sysAssigned third) fun _ => (individualsOnly_assigned third).firstOrder
 example := not_12_1_some .first (fun _ => sysMatrices) fun _ => individualsOnly_matrices
 example := not_12_1_some .first (fun _ => sysOnIndividuals) fun _ => individualsOnly_onIndividuals
 example (w : Apparent) := not_12_1_some .second (fun _ => sysWithin w) fun _ => individualsOnly_within w
@@ -44,8 +44,8 @@ example := not_12_1_context .first (fun _ => sysOnIndividuals) fun _ => individu
 example := not_12_1_context .first (fun _ => sysOnFunctions) fun _ => matrixIndividuals_onFunctions.individualsOnly
 example (w : Apparent) := not_12_1_context .second (fun _ => sysWithin w) fun _ => individualsOnly_within w
 -- those that fail on the third where a class or a function stands for an individual
-example (w : Apparent) := not_33_13_to_functions .second (fun _ => sysWithin w) fun _ => individualsOnly_within w
-example (w : Apparent) := fails_38_2_class (fun _ => sysWithin w) fun _ => individualsOnly_within w
+example (w : Apparent) := not_33_13_to_functions .second (fun _ => sysWithin w) fun _ => firstOrderOnly_within w
+example (w : Apparent) := fails_38_2_class (fun _ => sysWithin w) fun _ => firstOrderOnly_within w
 example (w : Apparent) := fails_38_3_functions (fun _ => sysWithin w) fun _ => upToTwo_within w
 -- ✱37·71 and ✱37·711 on the first two, whatever functions of individuals are granted
 example := not_37_71_functions (fun _ => sysMatrices) fun _ => matricesOnly_matrices
@@ -73,6 +73,39 @@ example : ¬ Referents := fun h => fails_37_712 .second (fun _ => sysWithin .pre
   fun V R β κ _ => given_37_712 (presupposes_within .presupposed) R β κ (h V R κ)
 example : ¬ Relata := fun h => fails_37_713 .second (fun _ => sysWithin .presupposed) (fun _ => individualsOnly_within .presupposed)
   fun V R β κ _ => given_37_713 (presupposes_within .presupposed) R β κ (h V R κ)
+"""
+EXTENDED = """import PM.WithoutRed.LimitContexts
+import PM.WithoutRed.WithContexts
+import PM.WithoutRed.NoProduct
+import PM.WithoutRed.NotGivenClasses
+open PM PM.WithoutRed QF
+-- where statements F!{x̂(xRy)} are granted besides: a law with ᗡ in its premiss becomes a theorem on the first reading, one about products does not,
+example := fun V => contexts_37_43 V (withContexts sysMatrices) forContexts_matrixContexts
+example := not_34_35_pairs (fun _ => withContexts sysMatrices) fun _ => matrixPairs_matrices
+-- and that becomes one where they are granted as functions of two individuals, and about classes defined by formulas
+example := fun V => statements_34_35 V (withStatements sysMatrices) forStatements_matrixStatements
+-- the associative law and the image law of ✱37·6 fail there as well
+example := (failsWithContexts% q34_21) (fun _ => withStatements sysMatrices) fun _ => matrixContexts_statements
+example := not_37_6_either.2 (fun _ => withStatements sysMatrices) fun _ => matrixContexts_statements
+-- ✱37·351 fails on all three readings with these statements, and ✱38·1 with it
+example := fails_37_351 .first (fun _ => withStatements sysMatrices) fun _ => firstOrderOnly_matrixStatements
+example := fails_37_351 .first (fun _ => withStatements sysOnIndividuals) fun _ => firstOrderOnly_onIndividualsStatements
+example (w : Apparent) := fails_37_351 .second (fun _ => withStatements (sysWithin w)) fun _ => firstOrderOnly_withinStatements w
+example (w : Apparent) := fails_38_1 .second (fun _ => withStatements (sysWithin w)) fun _ => firstOrderOnly_withinStatements w
+-- ✱37·712 fails on the first two and is a theorem on the third
+example := not_37_712_functions (fun _ => withStatements sysMatrices) fun _ => matricesOnly_matrixStatements
+example := not_37_712_functions (fun _ => withStatements sysOnIndividuals) fun _ => matricesOnly_onIndividualsStatements
+example := fun V => contexts_37_712 V (withContexts (sysWithin .presupposed)) presupposesContexts_withinContexts
+-- on the second reading nothing changes: what D‘R asks for there is that D be given, which no such statement makes it
+example := not_33_13_functions (fun _ => withStatements sysOnIndividuals) fun _ => matricesOnly_onIndividualsStatements
+"""
+NOT_EXTENDED = """import PM.WithoutRed.WithContexts
+import PM.WithoutRed.NoProduct
+open PM PM.WithoutRed QF
+-- a law about products is neither refuted in the wider extension nor proved in the narrower, by these theorems
+example := not_34_35_pairs (fun _ => withStatements sysMatrices) fun _ => matrixPairs_matrices
+example := fun V => statements_34_35 V (withContexts sysMatrices) forStatements_matrixStatements
+example := fun V => contexts_37_43 V sysMatrices forContexts_matrixContexts
 """
 GIVEN = """import PM.WithoutRed.Given
 open PM PM.WithoutRed QF
@@ -131,6 +164,25 @@ class TestRelationsMap(unittest.TestCase):
         """what the page says of ✱37·71·711·712·713 if F!{x̂(xRy)} is granted as a function of y"""
         code, out = lean(CONTEXTS)
         self.assertEqual(code, 0, out)
+
+    def test_extensions(self):
+        """what becomes of the labels if statements about classes are granted as functions of individuals, in two extensions"""
+        code, out = lean(EXTENDED)
+        self.assertEqual(code, 0, out)
+        code, out = lean(NOT_EXTENDED)
+        self.assertNotEqual(code, 0)
+        self.assertEqual(out.count(": error"), 3, out)
+
+    def test_changes_in_the_extensions(self):
+        """the data name just the labels N that become S: 18 on the first reading, seven in the narrower extension, and four on the third"""
+        rows = json.loads((DATA / "reducibility_map_relations.json").read_text(encoding="utf-8"))
+        found = {(key, how): [r["name"] for r in rows if r.get("with", {}).get(key) == how] for key in ("P1", "P2", "P3") for how in ("contexts", "statements")}
+        self.assertEqual(found, {
+            ("P1", "contexts"): ["q37_12", "q37_262", "q37_263", "q37_43", "q37_431", "q37_44", "q37_441"],
+            ("P1", "statements"): ["q34_35", "q34_351", "q34_361", "q34_73", "q34_84", "q34_841", "q35_48", "q35_481", "q37_321", "q37_322", "q37_323"],
+            ("P2", "contexts"): [], ("P2", "statements"): [],
+            ("P3", "contexts"): ["q37_71", "q37_711", "q37_712", "q37_713"], ("P3", "statements"): []})
+        self.assertTrue(all(r[key]["v"] == "N" for r in rows for key in r.get("with", {})))
 
     def test_given(self):
         """an apparent class is granted in a function of a class where apparent functions are, and never in one of an individual; an apparent

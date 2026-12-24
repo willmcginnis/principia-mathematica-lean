@@ -8,7 +8,7 @@
 -- `QThm S` for every S without the class `Reducibility`; the statement of each is made here from the library's own.
 -- Theorems written by hand (PM/WithoutRed/Selected.lean, Periodic.lean, Entries.lean, NoComprehension.lean, Domain.lean,
 -- EveryReading.lean, Tagged.lean, Given.lean, ByHand.lean, Renaming.lean, NotGiven.lean, NotGivenClasses.lean, NotGivenBoth.lean,
--- NoProduct.lean and NoImage.lean) are used in the same way, for the statement made here.
+-- NoProduct.lean, NoImage.lean, LimitContexts.lean and WithContexts.lean) are used in the same way, for the statement made here.
 -- Each is added to the environment with `addDecl`, and its axioms are collected: any axiom at all is an error.
 import Lean
 import PM
@@ -23,7 +23,8 @@ import PM.WithoutRed.Renaming
 import PM.WithoutRed.NotGivenClasses
 import PM.WithoutRed.NotGivenBoth
 import PM.WithoutRed.NoProduct
-import PM.WithoutRed.NoImage
+import PM.WithoutRed.LimitContexts
+import PM.WithoutRed.WithContexts
 open Lean Meta Elab Command PM PM.WithoutRed
 open SpareRed (premiss statement)
 
@@ -283,9 +284,16 @@ def failsBy (c : Name) (how : String) (x : MetaM (String × Expr × Expr)) (tag 
     return some { v := "N", how := how, at_ := names, thm := n }) fun ex => do
       if why then IO.eprintln s!"{c} {how}: {(← ex.toMessageData.toString).take 1500}"
       return none
+/-- the theorem that the program's refutation, read in the structure of PM/WithoutRed/LimitContexts.lean, gives -/
+def absentName (c : Name) : Name := `RedMapThm ++ .mkSimple s!"contexts_absent_{c.getString!}"
 def absent (c : Name) (tag : String) : MetaM (Option Cell) := do
   if let some r ← failsBy c "functions" (SpareRed.Absent.fails c) tag then return some r
-  failsBy c "individuals" (SpareRed.LimitR.fails c) tag
+  failsBy c "individuals" (do
+    let (names, ty, pf) ← SpareRed.LimitR.fails c
+    let _ ← attempt do
+      record (absentName c) (SpareRed.inContexts ty) (SpareRed.inContexts pf)
+      return some ()
+    return (names, ty, pf)) tag
 def spared (c : Name) (m : SpareRed.Letters) (low : Option Bool) (tag : String) : MetaM (Option Cell) := do
   for indOnly in [false, true] do
     let n := `RedMapThm ++ .mkSimple s!"spared_{c.getString!}_{tag}{if indOnly then "_individuals" else ""}"
@@ -587,33 +595,39 @@ def famTy : Expr := mkForall `x .default (mkConst ``Ty) (mkSort 1)
 /-- the statement that the proposition fails, for predicative letters, in every family of systems that meets the condition, from its proof pf by
     hand -/
 def refutedByHand (c : Name) (cond : Expr → Expr → Expr) (pf : Expr) (how tag : String) : MetaM (Option Cell) := attempt do
+  let n := `RedMapThm ++ .mkSimple s!"{tag}_{c.getString!}"
+  let cell : Cell := { v := "N", how := how, at_ := if (key c).head! == "38" then operation c else "by hand", thm := n }
+  if (← getEnv).contains n then return some cell
   let sfTy ← withLocalDecl `V .default famTy fun V => mkForallFVars #[V] (mkApp (mkConst ``Sys) V)
   let ty ← withLocalDeclD `Sf sfTy fun Sf => do
     let hTy ← withLocalDecl `V .default famTy fun V => mkForallFVars #[V] (cond V (mkApp Sf V))
     withLocalDeclD `hS hTy fun hS => do
       let all ← withLocalDecl `V .default famTy fun V => do mkForallFVars #[V] (← statementFor c V (mkApp Sf V))
       mkForallFVars #[Sf, hS] (mkApp (mkConst ``Not) all)
-  let n := `RedMapThm ++ .mkSimple s!"{tag}_{c.getString!}"
   record n ty pf
-  return some { v := "N", how := how, at_ := if (key c).head! == "38" then operation c else "by hand", thm := n }
+  return some cell
 /-- the refutation written by hand in PM/WithoutRed/NotGiven.lean and the two files after it, where predicative functions of functions are
     matrices, whatever those of individuals are -/
-def failsForFunctions (c : Name) : MetaM (Option Cell) := do
+def failsForFunctions (c : Name) : MetaM (Option Cell) := withCurrHeartbeats do
   let some n ← handName c "not_" "_functions" | return none
   refutedByHand c (mkApp2 (mkConst ``MatricesOnly)) (mkConst n) "functions" "functions_hand"
 /-- the refutation written by hand in PM/WithoutRed/Domain.lean, NoProduct.lean or NoImage.lean, where predicative functions of individuals are
-    matrices, whatever those of functions are; or the one above -/
-def failsByHand (c : Name) : MetaM (Option Cell) := do
-  let some n ← handName c "not_" "_individuals" | failsForFunctions c
-  refutedByHand c (mkApp2 (mkConst ``MatrixIndividuals)) (mkConst n) "individuals" "individuals_hand"
+    matrices, or those of two individuals, whatever those of functions are; or the one above -/
+def failsByHand (c : Name) : MetaM (Option Cell) := withCurrHeartbeats do
+  let single := mkApp2 (mkConst ``MatrixIndividuals)
+  if let some n ← handName c "not_" "_individuals" then return ← refutedByHand c single (mkConst n) "individuals" "individuals_hand"
+  if let some n ← handName c "not_" "_either" then return ← refutedByHand c single (← mkAppM ``And.left #[mkConst n]) "individuals" "individuals_hand"
+  if let some n ← handName c "not_" "_pairs" then return ← refutedByHand c (mkApp2 (mkConst ``MatrixPairs)) (mkConst n) "individuals" "pairs_hand"
+  failsForFunctions c
 /-- the refutation written by hand in PM/WithoutRed/EveryReading.lean, where predicative functions of individuals have no apparent
-    variables but individuals: for either reading of F!(φ!ẑ, x), or for the first -/
-def failsOnEvery (c : Name) (second : Bool) (tag : String) : MetaM (Option Cell) := do
+    variables but individuals, or none in formulas other than statements about a class: for either reading of F!(φ!ẑ, x), or for the first -/
+def failsOnEvery (c : Name) (second : Bool) (tag : String) : MetaM (Option Cell) := withCurrHeartbeats do
   let r := mkConst (if second then ``Reading.second else ``Reading.first)
   let some pf ← (do
     unless second do if let some n ← handName c "fails_" "_first" then return some (mkConst n)
     return (← handName c "fails_" "").map fun n => mkApp (mkConst n) r) | return none
-  refutedByHand c (fun V S => mkApp3 (mkConst ``IndividualsOnly) V r S) pf "variables" s!"every_{tag}"
+  let cond := if (← inferType pf).getUsedConstants.contains ``FirstOrderOnly then ``FirstOrderOnly else ``IndividualsOnly
+  refutedByHand c (fun V S => mkApp3 (mkConst cond) V r S) pf "variables" s!"every_{tag}"
 /-- The refutations by hand in PM/WithoutRed/EveryReading.lean and Tagged.lean on the third reading where a class or a function stands for an
     individual: the theorem, the types or kinds of the statement's letters, in order, and what they come to. -/
 def atOtherKinds : List (Name × Expr × List Expr × String × String) :=
@@ -675,27 +689,41 @@ inductive SystemOf where
   /-- the systems to compare with those of the second and the third reading, in which F!(φ!ẑ, x), F and φ being assigned, is granted as a
       function of x (PM/WithoutRed/Assigned.lean) -/
   | assigned (third : Bool)
+  /-- the system with the statements F!{x̂(xRy)} besides, or, if wide, with all formulas of `St` (PM/WithoutRed/Contexts.lean) -/
+  | extended (wide : Bool) (s : SystemOf)
 def SystemOf.expr (V : Expr) : SystemOf → Expr
   | .matrices => mkApp (mkConst ``sysMatrices) V
   | .onIndividuals => mkApp (mkConst ``sysOnIndividuals) V
   | .within => mkApp2 (mkConst ``sysWithin) V (mkConst ``Apparent.presupposed)
   | .assigned third => mkApp2 (mkConst ``sysAssigned) V (toExpr third)
+  | .extended wide s => mkApp2 (mkConst (if wide then ``withStatements else ``withContexts)) V (s.expr V)
 /-- what the system grants at least, and what at most -/
 def SystemOf.bounds : SystemOf → List Name
-  | .matrices => [``low_matrices, ``matricesOnly_matrices, ``matrixIndividuals_matrices, ``individualsOnly_matrices]
+  | .matrices => [``low_matrices, ``matricesOnly_matrices, ``matrixIndividuals_matrices, ``individualsOnly_matrices, ``matrixPairs_sysMatrices]
   | .onIndividuals => [``low_onIndividuals, ``forIndividuals_onIndividuals, ``matricesOnly_onIndividuals, ``individualsOnly_onIndividuals]
   | .within => [``low_within, ``individuals_within, ``presupposes_within, ``individualsOnly_within, ``upToTwo_within]
   | .assigned _ => [``low_assigned, ``forIndividuals_assigned, ``presupposes_assigned, ``matricesOnly_assigned, ``individualsOnly_assigned]
+  | .extended false .matrices => [``forContexts_matrixContexts, ``matricesOnly_matrixContexts, ``matrixContexts_matrices, ``matrixPairs_matrices, ``firstOrderOnly_matrixContexts]
+  | .extended true .matrices => [``forContexts_matrixStatements, ``forStatements_matrixStatements, ``matricesOnly_matrixStatements, ``matrixContexts_statements,
+      ``firstOrderOnly_matrixStatements]
+  | .extended false .onIndividuals => [``matricesOnly_onIndividualsContexts, ``firstOrderOnly_onIndividualsContexts]
+  | .extended true .onIndividuals => [``matricesOnly_onIndividualsStatements, ``firstOrderOnly_onIndividualsStatements]
+  | .extended false .within => [``presupposesContexts_withinContexts, ``firstOrderOnly_withinContexts]
+  | .extended true .within => [``presupposesContexts_withinStatements, ``firstOrderOnly_withinStatements]
+  | .extended _ _ => []
 /-- the theorem t, of the systems within some bound, for this one, if the bounds above have it -/
-def SystemOf.instance? (s : SystemOf) (t : Name) : MetaM (Option (Expr × Expr)) := do
-  let meets (goal : Expr) : MetaM (Option Expr) := forallTelescope goal.headBeta fun xs g => do
+partial def SystemOf.instance? (s : SystemOf) (t : Name) : MetaM (Option (Expr × Expr)) := withCurrHeartbeats do
+  let rec meets (goal : Expr) : MetaM (Option Expr) := forallTelescope goal.headBeta fun xs g => do
     let g ← Core.betaReduce g
     for l in s.bounds do
       let st ← saveState
       let (ms, _, r) ← forallMetaTelescope (← inferType (mkConst l))
       if ← isDefEq r g then return some (← mkLambdaFVars xs (← instantiateMVars (mkAppN (mkConst l) ms)))
       st.restore
-    return none
+    -- `IndividualsOnly` is the narrower condition
+    let (``FirstOrderOnly, #[V, r, S]) := g.getAppFnArgs | return none
+    let some h ← meets (mkApp3 (mkConst ``IndividualsOnly) V r S) | return none
+    return some (← mkLambdaFVars xs (← mkAppM ``IndividualsOnly.firstOrder #[h]))
   let ty := (← getConstInfo t).type
   if ty.bindingDomain! == famTy then
     withLocalDecl `V .implicit famTy fun V => do
@@ -707,7 +735,7 @@ def SystemOf.instance? (s : SystemOf) (t : Name) : MetaM (Option (Expr × Expr))
         return ← withLocalDeclD `hV (mkApp (mkConst ``Letters) (mkApp V (mkConst ``Ty.ind))) fun hV => do
           let pf := mkApp3 (mkConst t) V S (mkApp2 (mkConst ``lettered_within) V hV)
           return some (← mkForallFVars #[V, hV] (← Core.betaReduce (← inferType pf)), ← mkLambdaFVars #[V, hV] pf)
-      let some pf ← (if [``Low, ``Presupposes, ``ForIndividuals].contains cond then
+      let some pf ← (if [``Low, ``Presupposes, ``ForIndividuals, ``ForContexts, ``ForStatements, ``PresupposesContexts].contains cond then
           return (← meets ty.bindingDomain!).map (mkApp3 (mkConst t) V S) else return some (mkApp2 (mkConst t) V S)) | return none
       return some (← mkForallFVars #[V] (← Core.betaReduce (← inferType pf)), ← mkLambdaFVars #[V] pf)
   else
@@ -720,6 +748,38 @@ def SystemOf.check (s : SystemOf) (c : Name) (x : Option Cell) (tag : String) : 
   let some x := x | return
   let some (ty, pf) ← s.instance? x.thm | throwError "{c}: {x.thm} is not about {s.expr (mkConst ``Unit)}"
   record (`RedMapThm ++ .mkSimple s!"{tag}_{c.getString!}") ty pf
+/-- What becomes of a label N where statements about classes are granted besides as functions of individuals, in the narrower extension (`withContexts`) and in the
+    wider (`withStatements`). It stays if one of the refutations is one for the system so extended. If none is, there is a proof by hand in
+    PM/WithoutRed/WithContexts.lean, and the label becomes S: in both ("contexts"), or in the wider alone ("statements"). A label S stays (`withContexts_of`,
+    `withStatements_of`). -/
+def SystemOf.withStatementsToo (s : SystemOf) (c : Name) (x : Option Cell) (tag : String) : MetaM (Option String) := withCurrHeartbeats do
+  let some x := x | return none
+  unless x.v == "N" do return none
+  let hand (after : String) (cond : Name) (tag : String) (pick : Expr → MetaM Expr := pure) : MetaM (Option Name) := withCurrHeartbeats do
+    let some n ← handName c "not_" after | return none
+    return (← refutedByHand c (mkApp2 (mkConst cond)) (← pick (mkConst n)) "individuals" tag).map (·.thm)
+  let refuted : List (MetaM (Option Name)) := [pure (some x.thm), return (← failsForFunctions c).map (·.thm),
+    return if (← getEnv).contains (absentName c) then some (absentName c) else none, hand "_either" ``MatrixContexts "contexts_hand" fun e => mkAppM ``And.right #[e],
+    hand "_contexts" ``MatrixContexts "contexts_hand", hand "_pairs" ``MatrixPairs "pairs_hand"]
+  let one (wide : Bool) : MetaM Bool := do
+    let e := SystemOf.extended wide s
+    let name := `RedMapThm ++ .mkSimple s!"{tag}_{if wide then "statements" else "contexts"}_{c.getString!}"
+    for r in refuted do
+      let some t ← r | continue
+      let some (ty, pf) ← e.instance? t | continue
+      record name ty pf
+      return true
+    for before in ["contexts_", "statements_"] do
+      let some t ← handName c before "" | continue
+      let some (ty, pf) ← e.instance? t | continue
+      record name ty pf
+      return false
+    throwError "{c}: neither a refutation nor a proof for {e.expr (mkConst ``Unit)}"
+  match ← one false, ← one true with
+  | true, true => return none
+  | false, false => return some "contexts"
+  | true, false => return some "statements"
+  | false, true => throwError "{c}: a proof in the narrower extension alone"
 /-- The second reading, for predicative letters: what the theorem for matrices says of its system; or a refutation by hand that asks only for
     functions of functions to be matrices; or a proof for individuals, by hand for ✱38·2. The same comes out where F!(φ!ẑ, x) is granted as a
     function of x. -/
@@ -744,10 +804,16 @@ def secondPred (c : Name) (P1 : Option Cell) : MetaM (Option Cell) := withCurrHe
       return (← mkForallFVars #[V] (← statementFor c V (s.expr V)), ← mkLambdaFVars #[V] pf)
     record (`RedMapThm ++ .mkSimple s!"{tag}_{c.getString!}") ty pf
   return some { v := "S", how := "individuals, by hand" }
+/-- refuted by hand and by the program too, whose values for the letters are the ones recorded -/
+def foundToo : List Name := [``PM.q31_13, ``PM.q33_11, ``PM.q33_13, ``PM.q34_1, ``PM.q37_2, ``PM.q37_31, ``PM.q37_311]
 /-- for predicative letters, matrices being granted -/
-def matricesPred (c : Name) : MetaM (Option Cell) :=
-  orElse (failsOnEvery c false "P1") <| orElse (spared c .pred (some false) "P1") <| orElse (simplified c .pred none 8000 "P1") <| orElse (absent c "P1") <|
-    orElse (byHand c .pred true "P1") <| orElse (failsByHand c) (supplied c "P1")
+def matricesPred (c : Name) : MetaM (Option Cell) := do
+  if let some r ← failsOnEvery c false "P1" then return some r
+  if foundToo.contains c then return ← absent c "P1"
+  -- of what is refuted by hand no proof is sought, and no other refutation
+  if ← ["_individuals", "_either", "_pairs", "_functions"].anyM fun after => return (← handName c "not_" after).isSome then return ← failsByHand c
+  orElse (spared c .pred (some false) "P1") <| orElse (simplified c .pred none 8000 "P1") <| orElse (absent c "P1") <|
+    orElse (byHand c .pred true "P1") (supplied c "P1")
 /-- for the same, apparent variables being granted too -/
 def morePred (c : Name) : MetaM (Option Cell) :=
   orElse (failsOnEvery c true "P3") <| orElse (moreByHand c) <| orElse (sparedMore c .pred) (simplified c .pred (some false) 8000 "P3")
@@ -784,6 +850,9 @@ def rowMore (c : Name) : MetaM Json := withTheReader Core.Context (fun c => { c 
   let P3 ← if isS P1 then pure P1 else if isN E && P1.isNone then pure E else morePred c
   let P2 ← secondPred c P1
   let K ← elsewhere c
+  -- where statements about classes are granted as functions of individuals
+  let with_ := [("P1", ← SystemOf.matrices.withStatementsToo c P1 "first"), ("P2", ← SystemOf.onIndividuals.withStatementsToo c P2 "second"),
+    ("P3", ← SystemOf.within.withStatementsToo c P3 "third")].filterMap fun (k, x) => x.map fun x => (k, Json.str x)
   -- the labels for the systems themselves
   SystemOf.matrices.check c P1 "first"
   SystemOf.within.check c P3 "third"
@@ -803,7 +872,7 @@ def rowMore (c : Name) : MetaM Json := withTheReader Core.Context (fun c => { c 
   let ms := (← IO.monoMsNow) - t0
   if (← IO.getEnv "RED_MAP_WHY").isSome then IO.eprintln s!"{c}: {ms} ms"
   return .mkObj ([("name", .str c.getString!), ("L0", cell L0), ("L1", cell L1), ("L3", cell L3), ("P0", cell P0), ("P1", cell P1), ("P2", cell P2), ("P3", cell P3)] ++
-    [("K", K), ("W", A)].filterMap fun (k, x) => x.map fun x => (k, cell (some x)))
+    ([("K", K), ("W", A)].filterMap fun (k, x) => x.map fun x => (k, cell (some x))) ++ if with_.isEmpty then [] else [("with", .mkObj with_)])
 end RedMap
 
 set_option maxHeartbeats 1000000
