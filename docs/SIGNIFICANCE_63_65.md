@@ -23,9 +23,10 @@ interpretation is true" (Vol. II, p. 12).
 1. *The six.* ✱63·13 is φx . φy . ⊃ . y ∈ t'x. PM's condition is that φẑ, if it is typically ambiguous, "should receive
    the same typical determination for x and for y": the types that it leaves open are to be settled, both times in the
    same way. If φx and φy are values of φẑ under one determination, y ∈ t'x can be read and is true. If they are values
-   under two, y ∈ t'x can be read just when the two give ẑ one kind. For φx . ∼φy (✱63·104) it is the same. ✱63·107 goes
-   from (x) . φx to φy. If (x) . φx is a theorem and φy is a value under the same determination, φy is a theorem for the
-   same admissible values. To keep only the kind of ẑ is not enough ([example](#what-63107-needs)).
+   under two, y ∈ t'x can be read just when the two give ẑ one kind. For φx . ∼φy (✱63·104) it is the same. PM's ✱63·107
+   infers φy from (x) . φx and f(φy). In our reading, if (x) . φx is a theorem and φy is a value under the same
+   determination, φy is a theorem for the same admissible values. To keep only the kind of ẑ is not enough
+   ([example](#what-63107-needs)).
 2. *The 109.* For 109 transcribed propositions Lean checks which kinds of the real letters are necessary and sufficient
    for the formula to be read, and that they settle the kinds of its apparent letters. Each can be read at some kinds,
    and 106 are true wherever they can be read. For ✱63·18, ✱63·181 and ✱63·382 the system proves each equivalent to ∃!V

@@ -15,10 +15,11 @@ in when it is significant.
 **What is proved here, for these signs**
 
 1. *When a formula can be read.* Each letter has a kind: term, class, relation, class of classes and so on. Each
-   occurrence of V, Λ, 1, 2 or ι has a number, and to each number belongs one kind. V and Λ are then classes of things of
-   that kind, and 1 and 2 are classes of such classes. If with these kinds the parts of the formula fit together, it can
-   be *read* (`Compat`). For ✱63·5, ✱63·16, ✱64·231, ✱65·2 and ✱65·13 with 1 the exact condition is proved, and that the
-   proposition is a theorem wherever it can be read ([table](#the-propositions-of-the-pilot)).
+   occurrence of V, Λ, 1, 2 or ι has a number, and to each number belongs one kind. V and Λ are then classes of things
+   of that kind, 1 and 2 are classes of such classes, and ι relates classes of such things to such things. If with
+   these kinds the parts of the formula fit together, it can be *read* (`Compat`). For ✱63·5, ✱63·16, ✱64·231, ✱65·2
+   and ✱65·13 with 1 the exact condition is proved, and that the proposition is a theorem wherever it can be read
+   ([table](#the-propositions-of-the-pilot)).
 2. *That the signs for classes and relations are read rightly.* For V, Λ, 1, 2 and each operation PM has a proposition
    that says what it is. Fix the values of the letters. Under [some conditions](#what-each-sign-asks-of-its-parts) these
    propositions determine what each of these signs stands for, up to identity (`Meaning.unique`). Take another way of

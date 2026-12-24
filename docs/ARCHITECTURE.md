@@ -663,23 +663,24 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
 - `PM/Types/`: typical ambiguity as a theorem about proofs ([TYPICAL_AMBIGUITY.md](TYPICAL_AMBIGUITY.md)).
   `Raise.lean`: a type put for the type of individuals throughout a derivation of `QThm` (`QThm.raise`,
   `QThm.raise_full`), with the exact condition where there is comprehension (`QThm.raise_iff`) and the four styles.
-  `Finite.lean`: formulas and proofs from ✱1, ✱10, ✱12·1 and ✱12·11 as finite data, variables being places in a list of
-  types. The same change of types in such a proof, line by line (`QProof.lines_raise`); each finite proof as a theorem of
-  `QThm` (`QProof.toQThm`); and what has a finite proof as a theorem about things of any kind that PM/Star38.lean lists,
-  in the place of individuals (`QProof.at_kind`). `Examples.lean`: the defined signs under this change, ✱13·101, ✱54·43
-  and ✱24·52 from their proofs at individuals, a finite proof of ✱13·15, and ∃!2.
-  Three more files are a pilot on significance ([SIGNIFICANCE.md](SIGNIFICANCE.md)). `Significance.lean`: signs and formulas
-  as printed, without types, and when they can be read under an assignment of kinds (`Compat`). `SignificancePilot.lean`:
-  the conditions for some propositions with relative types, and that these are then theorems. `TypeFinding.lean`: a function
-  that finds the conditions (`find`), with the proof that it is right.
-  Five more are about ✱63 to ✱65 ([SIGNIFICANCE_63_65.md](SIGNIFICANCE_63_65.md)). `Star63To65.lean`: 109 transcribed
-  propositions, the kinds at which each can be read (`table_kinds`), and the truth of 106 wherever readable
-  (`table_true`). Each of the other three is provably equivalent to ∃!V at the type in question (`exists63_18`,
-  `exists63_181`, `exists63_382`). `KindConditions.lean` and `TrueByShape.lean`: the two checks
-  behind this. `RangeOfSignificance.lean`: the six propositions with a general φ or f, what "the same typical
-  determination for x and for y" (p. 421) comes to, and when a function is typically determinate. `Star63To65Notes.lean`:
-  the definitions, ✱65 with a kind and a value for each occurrence of an ambiguous symbol (`occurrences_true`), and three
-  proofs that cite a proposition for a part of it, where the whole cannot always be read.
+  `Finite.lean`: formulas and proofs from ✱1, ✱10, ✱12·1 and ✱12·11 as finite data, variables being places in a list
+  of types. The same change of types in such a proof, line by line (`QProof.lines_raise`); each finite proof as a
+  theorem of `QThm` (`QProof.toQThm`); and what has a finite proof as a theorem about things of any kind that
+  PM/Star38.lean lists, in the place of individuals (`QProof.at_kind`). `Examples.lean`: the defined signs under this
+  change, ✱13·101, ✱54·43 and ✱24·52 from their proofs at individuals, a finite proof of ✱13·15, and ∃!2. Three more
+  files are a pilot on significance ([SIGNIFICANCE.md](SIGNIFICANCE.md)). `Significance.lean`: signs and formulas as
+  printed, without types, and when they can be read under an assignment of kinds (`Compat`). `SignificancePilot.lean`:
+  the conditions for some propositions with relative types, and that these are then theorems. `TypeFinding.lean`: a
+  function that finds the conditions (`find`), with the proof that it is right. Five more are about ✱63 to ✱65
+  ([SIGNIFICANCE_63_65.md](SIGNIFICANCE_63_65.md)). `Star63To65.lean`: 109 transcribed propositions, the kinds at
+  which each can be read (`table_kinds`), and proofs of 106 wherever they can be read, for all admissible values, in
+  every system with ✱12·1 and ✱12·11 (`table_true`). Each of the other three is provably equivalent to ∃!V at the type
+  in question (`exists63_18`, `exists63_181`, `exists63_382`). `KindConditions.lean` and `TrueByShape.lean`: the two
+  checks behind this. `RangeOfSignificance.lean`: the six propositions with a general φ or f, what "the same typical
+  determination for x and for y" (p. 421) comes to, and when a function is typically determinate.
+  `Star63To65Notes.lean`: the definitions; ✱65 with a kind and a value for each occurrence of an ambiguous symbol,
+  occurrences of one kind having one value (`occurrences_true`); and three proofs that cite a proposition for a part
+  of it, where the whole cannot always be read.
 
 ## Models
 
