@@ -794,29 +794,35 @@ variable {A : Sym V (.rel (.cls m) l)} {F : Sym V l → Sym V (.cls m)} {g : QF 
   (hF : ∀ θ, QThm S (imp (∃!ₖ F (Arg.app l θ)) g)) (κ : Sym V (.cls (.cls m)))
 include h hF
 /-- If ∃!FY implies g for every Y, then ∼g implies `∃!A'Y . ⊃_Y . A'Y ∈ κ`, for a relation A that belongs to the
-    function F. The next four have the other right members, and `Λ ∈ κ` is a hypothesis of the last. -/
+    function F. The next five are of the same A, F and g, with the other right members of ✱70·11 to ✱70·18: -/
 theorem qoffSome [Reducibility S] : QThm S (imp (.neg g)
     (symAll fun Y => imp (symDesc (A ʻₖ Y) fun β => ∃!ₖ β) (symDesc (A ʻₖ Y) fun β => β ∈ₖ κ))) :=
   q10_11_21 fun θ => qnotGiven (qsyl (qiffMp ((h.is ((Arg.isKind l).red_p θ)).at qextNonempty)) (hF θ))
+/-- ∼g implies `(Y) : A'Y ∈ κ . ∨ . A'Y = Λ`, -/
 theorem qoffOr [Reducibility S] : QThm S (imp (.neg g)
     (symAll fun Y => .or (symDesc (A ʻₖ Y) fun β => β ∈ₖ κ) (symDesc (A ʻₖ Y) fun β => β =ₖ Λₖ))) :=
   qsyl (qoffSome h hF κ) (qiffMpr (qside15 h κ))
+/-- `(Y) . A'Y ∈ κ ∪ ι'Λ`, -/
 theorem qoffAdd [Reducibility S] : QThm S (imp (.neg g)
     (symAll fun Y => symDesc (A ʻₖ Y) fun β => symDesc (ιₖ ʻₖ Λₖ) fun μ => β ∈ₖ κ ∪ₖ μ)) :=
   qsyl (qoffOr h hF κ) (qiffMpr (qside14 h κ))
+/-- `A''V ⊂ κ ∪ ι'Λ`, -/
 theorem qoffAll [Reducibility S] : QThm S (imp (.neg g) (symDesc (ιₖ ʻₖ Λₖ) fun μ => A ʻʻₖ 𝐕ₖ ⊂ₖ κ ∪ₖ μ)) :=
   qsyl (qoffAdd h hF κ) (qiffMpr (qside13 h κ))
+/-- `D'A ⊂ κ ∪ ι'Λ`, for an A that a predicative function gives, -/
 theorem qoffDom [Reducibility S] (gA : QThm S (symGiven A)) : QThm S (imp (.neg g)
     (symDesc (𝐃ₖ ʻₖ A) fun ν => symDesc (ιₖ ʻₖ Λₖ) fun μ => ν ⊂ₖ κ ∪ₖ μ)) :=
   qsyl (qoffAll h hF κ) (qiffMp (qside16 gA κ))
+/-- and `(Y) . A'Y ∈ κ`, if Λ ∈ κ is proved. -/
 theorem qoffIn [Reducibility S] {κ : Sym V (.cls (.cls m))} (n : QThm S (Λₖ ∈ₖ κ)) :
     QThm S (imp (.neg g) (symAll fun Y => symDesc (A ʻₖ Y) fun β => β ∈ₖ κ)) :=
   qsyl (qoffAdd h hF κ) (qiffMp (QThm.mp n (qside17 h κ)))
 end Off
-/-- Something has R to y, or x has R to something, only if a predicative function gives R. -/
+/-- If something has R to y, a predicative function gives R, -/
 theorem qreferentsGiven [Reducibility S] (R : Sym V (.rel k l)) (θ : V l.ty) :
     QThm S (imp (∃!ₖ symRefCls R (Arg.app l θ)) (symGiven R)) :=
   QThm.mp (q10_11 fun _ => qsyl (qiffMp (qmemReferents R _ _)) (qholdsGivenM _ R _)) (qiffMp (q10_23 _ _))
+/-- and if x has R to something, likewise. -/
 theorem qrelataGiven [Reducibility S] (R : Sym V (.rel k l)) (φ : V k.ty) :
     QThm S (imp (∃!ₖ symRelCls R (Arg.app k φ)) (symGiven R)) :=
   QThm.mp (q10_11 fun _ => qsyl (qiffMp (qmemRelata R _ _)) (qholdsGivenM _ R _)) (qiffMp (q10_23 _ _))

@@ -197,7 +197,7 @@ theorem q71_162 [Reducibility S] : QThm S (iff (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)
 end Exist
 /-- `E!!A''C . ≡ : Y ∈ C . ≡_Y . E!A'Y`, if E!A'Y implies Y ∈ C at every value of the apparent variable Y: line (1) of
     ✱71·163. -/
-theorem qexistsAll [Reducibility S] {A : Sym V (.rel m l)} {C : Sym V (.cls l)}
+theorem qexistsAll {A : Sym V (.rel m l)} {C : Sym V (.cls l)}
     (h : ∀ θ, QThm S (imp (symE (A ʻₖ Arg.app l θ)) (Arg.app l θ ∈ₖ C))) :
     QThm S (iff (E‼ₖ A ʻʻ C) (symAll fun Y => iff (Y ∈ₖ C) (symE (A ʻₖ Y)))) :=
   q10_11_271 fun θ => qiffI (QThm.mp (h θ) (QL.t3_21 _ _)) (QL.t3_26 _ _)
@@ -1809,10 +1809,11 @@ theorem qoffMeet [Reducibility S] {A : Sym V (.rel (.cls m) l)} {F : Sym V l →
   have g := fun φ => h.is ((Arg.isKind (S := S) l).red_p φ)
   qsyl (qiffMp ((g φ).at2 (g θ) (fun δ => (qmapInterL δ).ext qextNonempty) qextNonemptyInter)) (qsyl
     (q10_11_28 fun _ => qsyl (qiffMp (qsym22_33 _ _ _)) (QL.t3_26 _ _)) (hF φ))
-/-- If no predicative function gives R, then R̆ is in 1 → 1, and `R ⪽ T` for any T. -/
+/-- If no predicative function gives R, then R̆ is in 1 → 1, -/
 theorem qoffConv [Reducibility S] (R : Sym V (.rel k l)) : QThm S (imp (.neg (symGiven R)) (R̆ₖ ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)) :=
   qoneEmpty (qkfunConv.1 R) fun φ θ => QThm.mp (qsyl (qiffMp (qsym31_11 R (Arg.app k θ) (Arg.app l φ)))
     (qholdsGivenM _ R _)) (QL.t2_16 _ _)
+/-- and `R ⪽ T` for any T. -/
 theorem qoffSub [Reducibility S] (R T : Sym V (.rel k l)) : QThm S (imp (.neg (symGiven R)) (R ⪽ₖ T)) :=
   q10_11_21 fun _ => q10_11_21 fun _ => qnotGiven (qholdsGivenM _ R _)
 /-- Identical things φ and θ have ψφ and ψθ equivalent, if the half `(∃x) . x = φ . ψx . ⊃ : x = φ . ⊃_x . ψx` holds
