@@ -4,7 +4,7 @@ $( pm-ramified-compr.mm: metamath/pm-ramified.mm (Principia Mathematica *9-*13, 
    readings of "without reducibility", a choice still open (docs/PM_RAMIFIED.md, "Design choices that are open").
 
    Parts 1 to 6 are those of pm-ramified.mm, sha256
-   65506d158df45ab857cafc3c646de1e9783d859c48b063ab012f339ab382d9fe,
+   d7f01ba424e84aef8730aa4428340ef2a5eb4050d76c0b95e8e8738a4052b1b7,
    without *12.1, *12.11 and the theorems that rest on them (*12.1, *12.11, *13.101). Part 7: which formulas
    are of the lowest order, and comprehension for them, which PM never states as a proposition. Part 8: what
    follows of *13.101 and *13.12: this extends Russell's argument for one quantifier over first-order functions,
@@ -7656,7 +7656,7 @@ ${
     NUIUJWYDWYIJWYCUBUNUIVYJWYDPKVYIRUNUIUIUIUOUQURUSVGVG $.
 $}
 
-$( q11_71: PM *11.71, Vol. I (1910) p. 167; Lean PM.q11_71 at ind, ind. $)
+$( q11_71: PM *11.71, Vol. I (1910) p. 166; Lean PM.q11_71 at ind, ind. $)
 ${
   $d ch i $.
   $d ch j $.
