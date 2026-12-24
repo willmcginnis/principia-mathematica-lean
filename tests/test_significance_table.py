@@ -34,6 +34,35 @@ class SignificanceTable(unittest.TestCase):
                 self.assertEqual(len(st.errors(r, defs)), 1)
         self.assertEqual(len(st.errors(rows[1:], defs)), 1)
 
+    def test_pages(self):
+        """The ebook's page mark stands before the wrong proposition here. These four pages were read on the print."""
+        book = st.printed()
+        self.assertEqual([book[n][0] for n in ("63·05", "63·152", "63·32", "65·16")], [421, 422, 424, 435])
+        rows, defs = st.rows(), st.definitions()
+        for r in (rows[0], defs[0]):
+            with self.subTest(number=r["number"]):
+                r["page"] += 1
+                self.assertEqual(len(st.errors(rows, defs)), 1)
+                r["page"] -= 1
+
+    def test_ambiguous_symbol(self):
+        apart = st.occurrences()
+        rows = {r["number"]: r for r in st.rows()}
+        self.assertEqual(list(apart), [n for n in rows if n.startswith("65")])
+        self.assertEqual([n for n, (_, groups) in apart.items() if len(groups) > 1], ["65·15"])
+        self.assertEqual(st.read_when(rows["65·15"], apart),
+                         "x: τ, y: σ, α: Cls τ; R: Rel (Cls τ) υ in R(x) and R<sub>α</sub>, and Rel (Cls τ) σ in "
+                         "R(x<sub>y</sub>) and R<sub>(α, y)</sub>. With one R throughout, R: Rel (Cls τ) σ")
+        for number, (letter, groups) in apart.items():
+            if len(groups) == 1:
+                self.assertEqual(list(groups), [dict(rows[number]["shown"])[letter]])
+
+    def test_a_greek_letter_is_a_class(self):
+        rows = st.rows()
+        self.assertEqual([r["number"] for r in rows if "is a class" in st.read_when(r, {})], ["65·3"])
+        self.assertEqual(st.read_when(rows[-1], {}), "β: τ, μ: Cls σ, R: Rel τ σ. "
+                                                     "If β is a class, β: Cls υ, μ: Cls σ, R: Rel (Cls υ) σ")
+
     def test_remarks_name_rows(self):
         import json
         known = {r["number"] for r in st.rows()} | {d["number"] for d in st.definitions()}

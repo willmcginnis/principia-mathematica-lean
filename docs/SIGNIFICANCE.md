@@ -262,6 +262,20 @@ On PM itself:
   is for him "meta-linguistic" (p. 259), and PM's principles about it are statements about which formulas are well
   formed. They "are entirely avoided if the formal grammar is set out" with indices for the types (p. 260). In these
   pages he treats ✱9·131, ✱10·121 and ✱10·122. We have not found ✱63 to ✱65 there.
+- G. Landini, ["Modus Ponens Denied: Whitehead's 1911 Meltdown in *Principia*'s Volume
+  2"](https://bertrandrussellsociety.org/wp-content/uploads/2019/12/brsb_151_spring_2015.pdf#page=19), *Bertrand Russell
+  Society Bulletin* 151 (2015), pp. 15–21. On ✱63 to ✱65: "These sections do not speak about types ... They speak about
+  relative types of classes" (p. 17). On inference, with Vol. II, p. 35: "should being 'true whenever significant' be
+  sufficient for provability? Certainly not!" (p. 18). On this page "true" means more: the formula is a theorem at each
+  assignment at which it can be read.
+- G. Landini, ["Principia and z-Principia: Some new work on
+  Infinity"](https://bertrandrussellsociety.org/wp-content/uploads/2022/10/bulletin2022spring-1.pdf#page=24), *The
+  Bertrand Russell Society Bulletin* 165 (2022), pp. 22–28. He gives ✱63·01, ✱63·02, ✱65·01 and others ("These are just
+  universal classes") and puts simple type indices into ✱63·01. Relative types, he says, "must not be conflated with
+  simple type indices which may be suppressed under conventions of typical ambiguity" (p. 24).
+
+Our question about ✱63 to ✱65 is which assignments are necessary and sufficient for each formula, as transcribed, under
+the rules stated on this page.
 
 On finding types:
 

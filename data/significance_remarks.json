@@ -65,6 +65,13 @@
  },
  {
   "on": [
+   "63·23"
+  ],
+  "page": "p. 424",
+  "quote": "\"Propositions of the same kind as the above can obviously be extended to t³'x, etc.\""
+ },
+ {
+  "on": [
    "63·31"
   ],
   "page": "p. 424",
@@ -79,14 +86,10 @@
  },
  {
   "on": [
-   "63·383",
-   "63·41",
-   "63·42",
-   "63·43",
    "63·44"
   ],
-  "page": "p. 421",
-  "quote": "\"We shall have generally tᵐ'tⁿ'κ = tᵐ⁺ⁿ'κ, where we may count suffixes as negative indices\""
+  "page": "p. 426",
+  "quote": "\"It is obvious that the analogues of the above propositions will hold for t³ and t₃, t⁴ and t₄, etc. We shall not prove these analogues, but if occasion arises we shall assume them, referring to the corresponding propositions for t² and t₂\""
  },
  {
   "on": [
@@ -104,10 +107,24 @@
  },
  {
   "on": [
+   "64·01"
+  ],
+  "page": "p. 429",
+  "quote": "\"The type of t₀'α ↑ t₀'α we call t₀₀'α\"; with ✱64·011 to ·041: \"We thus have a means of expressing the type of any relation R in terms of the type of α, provided the types of the domain and converse domain of R are given relatively to α\""
+ },
+ {
+  "on": [
    "64·11"
   ],
   "page": "p. 429",
   "quote": "t₀'α ↑ t₀'α \"is of the same type as α ↑ α\""
+ },
+ {
+  "on": [
+   "64·16"
+  ],
+  "page": "p. 431",
+  "quote": "\"By putting tₛⁱ'α (where i and s are some index and suffix which have been defined) for α and tₛ′ⁱ′'α for β, the above propositions give results applicable to any of the types defined at the beginning of this number, because of t₀'tₛⁱ'α = tₛⁱ'α\""
  },
  {
   "on": [
@@ -153,6 +170,14 @@
  },
  {
   "on": [
+   "65·01",
+   "65·02"
+  ],
+  "page": "p. 434",
+  "quote": "\"Thus e.g. 'Vₓ' will be everything of the same type as x, i.e. t'x; V(x) will be t't'x\""
+ },
+ {
+  "on": [
    "65·02"
   ],
   "page": "p. 434",
@@ -164,6 +189,13 @@
   ],
   "page": "p. 434",
   "quote": "\"what R becomes when its domain is confined within the type of x\""
+ },
+ {
+  "on": [
+   "65·03"
+  ],
+  "page": "p. 434",
+  "quote": "R \"stands for a relation of ambiguous type, such as Λ̇ or V̇\""
  },
  {
   "on": [
@@ -190,8 +222,22 @@
   "on": [
    "65·13"
   ],
+  "page": "p. 434",
+  "quote": "with 1 for β: \"Since 1 is a class of classes, we shall have to suppose that x is a class\""
+ },
+ {
+  "on": [
+   "65·13"
+  ],
   "page": "p. 435",
   "quote": "\"t'x ∩ 1 is typically definite when x is given, whereas 1 is typically ambiguous\""
+ },
+ {
+  "on": [
+   "65·13"
+  ],
+  "page": "p. 435",
+  "quote": "\"The proposition 't'x ∩ 1 = 1' is true whenever it is significant\"; \"The use of the above proposition lies in its enabling us to substitute typically definite symbols for such as are typically ambiguous\""
  },
  {
   "on": [

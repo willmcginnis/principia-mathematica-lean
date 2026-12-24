@@ -2,13 +2,14 @@
 """Write the tables of docs/SIGNIFICANCE_63_65.md from the Lean files, and compare the rows with the print.
 
 The rows are read from the source of PM/Types/Star63To65.lean (`table63`, `table64`, `table65`) and
-PM/Types/Star63To65Notes.lean (`definitions`). That the kinds and the grounds in them are right is proved there
-(`table_kinds`, `table_true`, `definition_kinds`); this program only renders them.
+PM/Types/Star63To65Notes.lean (`definitions`, `occurrences`). That the kinds and the grounds in them are right is proved
+there (`table_kinds`, `table_true`, `definition_kinds`, `occurrence_kinds`); this program only renders them.
 
 What Lean cannot check is that a row is the proposition PM prints. So each is compared here with the ebook's text in
 data/vol1.jsonl, sign by sign: the Lean notation and the ebook's LaTeX are brought to one form, in which the signs, the
 brackets and the main connective are kept, and nothing else. Where the ebook differs from the page image of the 1910
-print, SLIPS has both, and the row has to agree with the print.
+print, SLIPS has both, and the row has to agree with the print. The page numbers are compared with
+data/vol1_items.json, which has them from the print where the ebook's page mark stands before the wrong proposition.
 
 PM's own remarks on significance are in data/significance_remarks.json, with their pages. By hand.
 
@@ -25,6 +26,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 ROWS = ROOT / "PM" / "Types" / "Star63To65.lean"
 NOTES = ROOT / "PM" / "Types" / "Star63To65Notes.lean"
 VOL1 = ROOT / "data" / "vol1.jsonl"
+ITEMS = ROOT / "data" / "vol1_items.json"
 REMARKS = ROOT / "data" / "significance_remarks.json"
 PAGE = ROOT / "docs" / "SIGNIFICANCE_63_65.md"
 # number: the ebook's formula, and that of the page image. In ·12, ·16 and ·21 of ✱64 the parser of vol1.jsonl
@@ -71,7 +73,7 @@ def split(t, sep=","):
     """t split at the separators that stand outside all brackets"""
     out, depth, cur = [], 0, ""
     for c in t:
-        depth += (c in "([⟨") - (c in ")]⟩")
+        depth += (c in "([⟨₍⸨") - (c in ")]⟩₎⸩")
         if c == sep and depth == 0:
             out.append(cur)
             cur = ""
@@ -143,8 +145,29 @@ def definitions():
     return out
 
 
+def occurrences():
+    """✱65 with its ambiguous symbol taken apart: for each number the kinds that the symbol has, each with the
+    occurrences that have it, as they stand in the formula"""
+    text = NOTES.read_text(encoding="utf-8")
+    block = re.search(r"def occurrences : List Apart :=\n  let o .*?\n  \[(.*?)\]\n/--", text, flags=re.S)[1]
+    out = {}
+    for m in split(re.sub(r"\s+", " ", block)):
+        number, form, _, symbol, _, letter = split(m[1:-1])
+        letter = letter.removeprefix("no ")
+        stands = {20 + int(i): show(from_sign(letter + rest)) for i, rest in
+                  re.findall(r"\(o (\d)\)((?:⸨[^⸩]*⸩|₍[^₎]*₎)?ᵣ?)", form)}
+        groups = {}
+        for x in split(symbol[1:-1]):
+            i, p = split(x[1:-1])
+            groups.setdefault(pattern(p), []).append(stands[int(i)])
+        out[number.strip('"')] = (letter, groups)
+    return out
+
+
 def printed():
-    """number: (page, formula in the common form), from the ebook, with SLIPS corrected"""
+    """number: (page, formula in the common form, whether it is a definition). The formulas are the ebook's, with SLIPS
+    corrected, and the pages those of the item list."""
+    pages = {x["id"]: x["page"] for x in json.loads(ITEMS.read_text(encoding="utf-8"))}
     out, slips = {}, dict(SLIPS)
     for line in VOL1.read_text(encoding="utf-8").splitlines():
         d = json.loads(line)
@@ -154,7 +177,7 @@ def printed():
                 a, b = slips.pop(n)
                 assert t.count(a) == 1, f"✱{n}: the ebook no longer has {a}"
                 t = t.replace(a, b)
-            out[n] = (d["page"], t, "Df" in d["statement"])
+            out[n] = (pages[d["id"]], t, "Df" in d["statement"])
     assert not slips
     return out
 
@@ -199,7 +222,25 @@ def kinds(c):
     return ", ".join(f"{a}: {b}" for a, b in c)
 
 
-GROUND = {"shape": "shape", "law": "law", "thing": "if something"}
+def read_when(r, apart):
+    """The kinds of the letters at which the row can be read. In ✱65 the ambiguous symbol comes first with the kinds that
+    its occurrences may have, where these are more than one. A small Greek letter is a class (p. 5); where the signs do
+    not say so, the condition is given for a class too."""
+    k = kinds(r["shown"]) + (f"; [{kinds(r['hidden'])}]" if r["hidden"] else "")
+    letter, groups = apart.get(r["number"], ("", {}))
+    if len(groups) > 1:
+        rest = kinds([x for x in r["shown"] if x[0] != letter])
+        each = ", and ".join(f"{p} in {' and '.join(v)}" for p, v in groups.items())
+        return f"{rest}; {letter}: {each}. With one {letter} throughout, {letter}: {dict(r['shown'])[letter]}"
+    for a, b in r["shown"]:
+        if a in "αβγδκλμ" and b in "τσυ":
+            new = next(u for u in "υστ" if u not in k)
+            put = [(x, re.sub(b, f"(Cls {new})", y)) for x, y in r["shown"]]
+            return f"{k}. If {a} is a class, {kinds([(x, re.sub(r'^[(](.*)[)]$', r'\1', y)) for x, y in put])}"
+    return k
+
+
+GROUND = {"shape": "shape", "law": "law", "thing": "≡ ∃!V"}
 ORDINAL = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh"]
 
 
@@ -229,14 +270,13 @@ def tables(table, defs, remarks):
     for x in remarks:
         for n in x["on"]:
             said.setdefault(n, []).append(f"{x['quote']} ({x['page']})")
-    out = {}
+    out, apart = {}, occurrences()
     for ch in ("63", "64", "65"):
         lines = ["| No. | p. | As printed | It can be read just when | Sides that ask for something else | True | PM on this |",
                  "|---|---|---|---|---|---|---|"]
         for r in table:
             if r["number"].startswith(ch):
-                k = kinds(r["shown"]) + (f"; [{kinds(r['hidden'])}]" if r["hidden"] else "")
-                lines.append(f"| ✱{r['number']} | {r['page']} | {show(from_body(r['body']))} | {k} | {sides(r)} | "
+                lines.append(f"| ✱{r['number']} | {r['page']} | {show(from_body(r['body']))} | {read_when(r, apart)} | {sides(r)} | "
                              f"{GROUND[r['ground']]} | {'; '.join(said.get(r['number'], []))} |")
         out[ch] = "\n".join(lines)
     book = printed()
