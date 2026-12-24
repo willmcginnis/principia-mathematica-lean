@@ -189,8 +189,8 @@ theorem q10_281 (φ ψ : V τ → QF V) :
 
 /-! ## ✱9's primitive propositions, in the alternative method
 
-  ✱9·12 is `QThm.mp`, ✱9·13 is `QThm.gen` (= ✱10·11). ✱9·14 and ✱9·15 are built into the syntax (see
-  PM/Quant.lean). ✱9·1 and ✱9·11 "are not required as primitive propositions in the alternative method"
+  ✱9·12 is `QThm.mp`, ✱9·13 is `QThm.gen` (= ✱10·11). ✱9·14 and one half of ✱9·15 are built into the
+  syntax (see PM/Quant.lean). ✱9·1 and ✱9·11 "are not required as primitive propositions in the alternative method"
   (p. 144): they are proved here. -/
 
 /-- ✱9·1 `⊢ : φx . ⊃ . (∃z) . φz` (= ✱10·24) -/

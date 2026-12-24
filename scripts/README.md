@@ -64,7 +64,7 @@ python3 scripts/parse_vol1.py path/to/pg78050-images.html   # data/vol1.jsonl: r
 python3 scripts/vol1_items.py                               # data/vol1_items.json: items 3454
 python3 scripts/gen_lean.py                                 # PM/Statements.lean: statements 193
 python3 scripts/gen_quant_lift.py                           # PM/QuantLift.lean: 188 theorems lifted
-python3 scripts/gen_axiomcheck.py                           # AxiomCheck.lean: 4968 names in release 10.0.0
+python3 scripts/gen_axiomcheck.py                           # AxiomCheck.lean: 6535 names in release 12.0.0
 git diff --stat                                             # expect no change
 lake build
 ```

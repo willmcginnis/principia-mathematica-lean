@@ -505,7 +505,7 @@ theorem qsym35_64 [Reducibility S] (R : Sym V (.rel k l)) (β : Sym V (.cls l)) 
 
 section Descriptions
 variable {H : QF V} {Φ Φ' : Sym V k → QF V}
-/-- G(ιX)(ΦX) . ≡ . G'(ιX)(ΦX) from GX . ≡ . G'X for each X that a predicative function gives. -/
+/-- G(ιX)(ΦX) . ≡ . G'(ιX)(ΦX) from GX . ≡ . G'X at every value of the apparent variable X. -/
 theorem qdescIff {G G' : Sym V k → QF V} (Φ : Sym V k → QF V)
     (h : ∀ φ, QThm S (iff (G (Arg.app k φ)) (G' (Arg.app k φ)))) : QThm S (iff (symDesc Φ G) (symDesc Φ G')) :=
   q10_11_281 fun φ => qandCongrR _ (h φ)

@@ -9,9 +9,11 @@
 #     requiring nanoda's pin to be upstream's head still; tests/run_all.sh runs them too, so the standing
 #     checks are run without them (SKIP_EXTERNAL=1) and they run once, here;
 #   - the full statement mutation (scripts/mutation/mutate.py --full, docs/STATEMENT_MUTATION.md): all
-#     statements of ✱1–✱5 and from ✱9 on, the proof scripts re-elaborated, hypotheses recompiled; with
-#     ✱25, 11 min 43 s with 8 jobs and about 1.94 GiB of memory per process (measured on
-#     the code of 608ba9d, an otherwise idle machine; docs/STATEMENT_MUTATION.md, "Measured code");
+#     statements of ✱1–✱5 and, from ✱9 on, the theorems whose names are `q`, `QL.t` or `F9.f` and a number and
+#     nothing else, which include generated lifts and helpers; the proof scripts re-elaborated, hypotheses recompiled. With
+#     ✱62, 2583 s with 2 jobs (measured on the code of 86fe081, a
+#     machine doing other work; docs/STATEMENT_MUTATION.md, "Results"). A direct comparison stops after a
+#     fixed number of steps, a mutant left undecided fails the run, and the meta-program may use 8000 MB;
 #   - the Mathlib counterparts compiled against the pinned Mathlib (Checks/MathlibCounterparts/, a Lake
 #     project of its own; `lake exe cache get` downloads Mathlib's build, a few GB, the first time);
 #   - each counterpart's file, line and source header in checkouts of the pins,

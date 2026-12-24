@@ -12,7 +12,7 @@ exception matter most to a reader:
   of individuals or functions and for relations between individuals or functions, with the forms for classes of classes
   and the like that the later chapters use;
 - some numbered assertions of ✱9–✱21 have no proof in the main system, which follows ✱10: four that restate its primitive
-  rules, four about significance, which is built into its syntax, and ✱9·3 to ✱9·521, which are proved apart, by ✱9's own
+  rules, four about significance, which are built into its syntax, and ✱9·3 to ✱9·521, which are proved apart, by ✱9's own
   method;
 - a few are not stated as the 1910 edition prints them, because we read the print there as a slip, in some places with
   Whitehead and Russell's own published correction;
@@ -20,18 +20,39 @@ exception matter most to a reader:
   stand for functions that PM's notation does not form
   ([Conditions that PM does not print](docs/FIDELITY.md#conditions-that-pm-does-not-print)).
 
-Part II begins with ✱50, and its first three chapters are formalized: identity and diversity as relations (✱50), unit classes
-(✱51), and 1 as the class of all unit classes (✱52). All 137 of their numbered propositions are proved. In 44 the Lean
-statement has a premise, on one or two letters, that PM does not print. Five proofs take variables that the formula does not
-show, two in ✱50·35 and one in each of the other four. That 1 is a cardinal number is not proved.
+Section A of Part II, "Unit classes and couples" (✱50–✱56), is formalized too. All 348 of its numbered propositions are
+proved. The section defines 0, 1, 2 and 2ᵣ. That 0, 1 and 2 are cardinal numbers, and that 2ᵣ is an ordinal number, is not
+proved here: PM leaves both for later (pp. 363, 376 and 395).
 
-The next two chapters are formalized too: miscellaneous propositions on unit classes (✱53), and couples, with 0 as the class
-whose only member is the null class and 2 as the class of all classes of two members (✱54). All 85 of their numbered
-propositions are proved. In 43 the Lean statement has a premise, on one to three letters, that PM does not print.
+- In 142 of the 348 the Lean statement has a premise that PM does not print
+  ([Conditions that PM does not print](docs/FIDELITY.md#conditions-that-pm-does-not-print)).
+- Seven proofs take one or two variables that the formula does not show.
+- In four statements, ✱55·281, ✱55·35, ✱56·121 and ✱56·261, we correct a misprint of the 1910 edition that changes the
+  formula. In two more, ✱55·262 and ✱55·28, only the dots at the beginning are misprinted.
 
-One of the other 42 is ✱54·43: two classes of one member each have no member in common if and only if their union has
-two members. PM says that 1 + 1 = 2 will follow from it "when arithmetical addition has been defined" (p. 379). That
-is ✱110·643, in Volume II, and is not proved here. Nor is it proved that 0 and 2 are cardinal numbers.
+What the chapters are about:
+
+- **✱50 to ✱52:** identity and diversity as relations, unit classes, and 1 as the class of all unit classes.
+- **✱53 and ✱54:** more on unit classes; and couples, with 0 as the class whose only member is the null class and 2 as the
+  class of all classes of two members. By ✱54·43 two classes of one member each have no member in common if and only if their
+  union has two members. PM says that 1 + 1 = 2 will follow from it "when arithmetical addition has been defined" (p. 379).
+  That is ✱110·643, in Volume II, and is not proved here.
+- **✱55:** ordinal couples. The couple x ↓ y is a relation. It holds of z and w exactly when z = x and w = y (✱55·13). To
+  conclude that it holds of x and y themselves, ✱55·132 in Lean requires predicative functions that give x and y. Two couples
+  are identical if and only if their first terms are identical and their second terms are (✱55·202), so a couple x ↓ y does
+  what is asked of an ordered pair.
+- **✱56:** 2ᵣ, the class of the couples x ↓ y with x ≠ y. A relation R is a member of 2ᵣ if and only if its field has two members
+  and there are no x and y with both xRy and yRx (✱56·37). The field of R is the class of all things that have R to something or
+  to which something has R.
+
+Of Section B, "Sub-classes, sub-relations, and relative types", three chapters are formalized:
+
+- **✱60:** the class Cl'α of all classes contained in α;
+- **✱61:** the class Rl'P of all relations contained in P;
+- **✱62:** ∈ as a relation, which a thing has to the classes that it is a member of.
+
+All 119 of their numbered propositions are proved, 52 with a premise that PM does not print. No statement is corrected, but for the
+dots after ⊢ in ✱61·55 and ✱61·56.
 
 PM gives two methods for propositions with "for every" and "there exists", one in ✱9 and one in ✱10. The later chapters
 are built here on ✱10's, and ✱9 is also proved by its own method. As formalized here, the two methods prove the same
@@ -66,8 +87,8 @@ of the second edition (1925) over to ✱9, an idea of Landini's.
 
 Given a variable of every type, a formula of ✱10 is a theorem exactly when its translation into ✱9 is one,
 under each of the four readings (`star9_iff_star10_all`), and the four readings prove the same propositions
-(`readings_agree`). If there is no variable for individuals, ✱9's method can prove a formula that ✱10's does
-not (`thm9_unsound_empty`).
+(`readings_agree`). Without a variable for individuals this can fail: in one such case (`emptyModel`) ✱9's
+method proves a formula whose translation ✱10's does not (`thm9_unsound_empty`).
 
 The proof goes through a claim of PM's (p. 142): that ✱1–✱5 hold for propositions with any number of apparent
 variables, "by mere repetition of the proofs". That ✱1·2–✱1·6 so hold, however it is proved, we call `Rep`, and
@@ -122,10 +143,37 @@ The types are PM's 1910 ramified types, with functions of one and two arguments.
 
 The project's design principles are in [docs/PRINCIPLES.md](docs/PRINCIPLES.md). One of them:
 where PM asserts something about its own system (that two methods are equivalent, that proofs
-carry over "by merely repeating previous proofs"), the assertion is checked in Lean, not adopted;
-[docs/PM_CLAIMS.md](docs/PM_CLAIMS.md) lists these claims and their status. One does not hold as stated: PM's
+carry over "by merely repeating previous proofs"), the project aims to check the assertion in Lean.
+[docs/PM_CLAIMS.md](docs/PM_CLAIMS.md) lists these claims, and says which are checked, which are assumed and
+which are still open. One does not hold as stated: PM's
 two definitions of "predicative" (p. 56 and p. 172) disagree on some functions PM writes, though with the
-axiom of reducibility they derive the same theorems (row B4). What comes next is in the [roadmap](#roadmap) below and in [docs/ROADMAP.md](docs/ROADMAP.md).
+axiom of reducibility they derive the same theorems (row B4).
+
+Three pages are about the axioms of reducibility themselves:
+
+- [docs/CLASSES_GIVE_REDUCIBILITY.md](docs/CLASSES_GIVE_REDUCIBILITY.md): PM remarks that the axiom can be proved if there
+  are classes (p. 60). It can, if every function determines a class, if "x belongs to α" is of the lowest order for x, and if
+  a rule of comprehension, which PM does not state, gives a predicative function equivalent to "x belongs to α". For some
+  changes of these assumptions there are counter-examples.
+- [docs/REDUCIBILITY_MAP.md](docs/REDUCIBILITY_MAP.md) for ✱12–✱25 and
+  [docs/REDUCIBILITY_MAP_RELATIONS.md](docs/REDUCIBILITY_MAP_RELATIONS.md) for ✱30–✱38: of the propositions whose proofs
+  here use the axioms, which ones we have shown to be theorems without them, and which we have shown not to be. In the
+  axioms' place some functions that PM can be read to call predicative are granted, and the results depend on which. For
+  ✱30–✱38 three readings of "predicative" are compared. On them, with individuals for PM's terms and a predicative
+  function for each class or relation, 114, 155 and 3 of the 471 propositions have no result.
+
+Two pages are about types:
+
+- [docs/TYPICAL_AMBIGUITY.md](docs/TYPICAL_AMBIGUITY.md): PM proves a proposition once, say of individuals, and then uses
+  it at higher types. Take a finite proof from the primitive propositions of ✱1, ✱10 and ✱12, put any one type for that of
+  individuals throughout, and change the other types to match. We prove that the result is again a proof. In the library's
+  own system a formula that is a theorem whatever its variables range over is still one after such a change. If that system
+  also has an axiom of comprehension, by which a formula of suitable order has a function equivalent to it, there is a
+  further condition.
+- [docs/SIGNIFICANCE.md](docs/SIGNIFICANCE.md): PM prints most of its formulas without types. For a few of PM's signs this
+  pilot finds exactly which choices of types make the parts of a printed formula fit together.
+
+What comes next is in the [roadmap](#roadmap) below and in [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Where it stands
 
@@ -164,7 +212,7 @@ only at a major milestone ([docs/MAINTAINING.md](docs/MAINTAINING.md)).
 - Every PM theorem, and the ✱1–✱5 completeness theorem, reports
   "does not depend on any axioms" under `#print axioms`.
 - An exhaustive check finds 40 declarations that use Lean's standard axioms
-  (release 10.0.0).
+  (release 12.0.0).
   None is a PM derivation: they are 29 compiler-generated lemmas (14 of them
   for the syntax of ✱9's method), an instance for printing formulas with its
   function, three propositional metatheorems, the check theorem that pins one
@@ -247,6 +295,7 @@ The expected output of each check is in [docs/VERIFICATION.md](docs/VERIFICATION
 | `PM/Star12.lean` and the later `PM/Star*.lean`, `PM/MixedRelations.lean`, `PM/Kind*.lean`, `PM/Rules/`, `PM/Pred/` | ✱12 on, relations with arguments of mixed kinds and propositions for arguments of any kind, rules, styles of predicativity |
 | `PM/Reducibility/` | three claims of PM about the axiom of reducibility (Introduction, pp. 60–62) |
 | `PM/WithoutRed/` | which propositions of ✱12–✱25 and ✱30–✱38 need the axiom of reducibility ([docs/REDUCIBILITY_MAP.md](docs/REDUCIBILITY_MAP.md), [docs/REDUCIBILITY_MAP_RELATIONS.md](docs/REDUCIBILITY_MAP_RELATIONS.md)) |
+| `PM/Types/` | typical ambiguity as a theorem about proofs, and a pilot on significance ([docs/TYPICAL_AMBIGUITY.md](docs/TYPICAL_AMBIGUITY.md), [docs/SIGNIFICANCE.md](docs/SIGNIFICANCE.md)) |
 | `PM/Models/` | the models: soundness, consistency, counter-models |
 | `*.lean` at the root, `Checks/` | the checks |
 | `tests/` | regression tests and `run_all.sh` ([tests/README.md](tests/README.md)) |
@@ -278,7 +327,7 @@ Other formalizations of PM, measured on the same scale:
 
 - **Project Gutenberg**, whose eBook #78050 (Vol I) gives the page references
   and is the source of the statements from ✱12 on. (Those of ✱1–✱11, ✱24,
-  ✱25, ✱30–✱38, ✱40–✱43 and ✱50–✱54 were also read against scans of the 1910 print, as were some single
+  ✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56 and ✱60–✱62 were also read against scans of the 1910 print, as were some single
   places elsewhere: [docs/FIDELITY.md](docs/FIDELITY.md).) Its volunteers, and the **Distributed Proofreaders**
   volunteers who transcribed the volumes, made a very hard text usable.
 - The [text audit](https://github.com/willmcginnis/principia-mathematica-text-audit)

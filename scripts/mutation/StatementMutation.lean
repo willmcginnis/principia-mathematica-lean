@@ -26,8 +26,11 @@
 --
 -- How the proof's type `pty` is compared with a mutant `mty` (PM_MUTATION_METHOD; the section "How a
 -- mutant is compared" of docs/STATEMENT_MUTATION.md has the measurements):
---   direct   `Kernel.isDefEq env {} pty mty`. On the class and relation statements of ✱22–✱25 the
---            kernel's lazy unfolding explores many unfoldings before it concludes "not equal".
+--   direct   the two terms as they are: the kernel checks `fun h => h` against `pty → mty`, which
+--            asks it `pty ≡ mty`, and stops after a fixed number of its own steps (`decideDirect`).
+--            On the class and relation statements from ✱22 on the kernel's lazy unfolding explores many
+--            unfoldings before it concludes "not equal". A mutant on which it is stopped is recorded as
+--            not decided, neither accepted nor rejected.
 --   normal   (the default) `Kernel.isDefEq env {} (nf pty) (nf mty)`, where `nf` applies `Kernel.whnf`
 --            at the root and then, recursively, in every argument, under every binder and in every
 --            binder type, memoized per statement.
@@ -40,15 +43,21 @@
 -- two trees, are: proof irrelevance and K-like reduction, which need a proof; eta for structures, which
 -- needs an application of a structure's constructor; eta for unit-like types, which needs a term of a
 -- unit-like type (after eta for functions, a function into one); and string-literal expansion, which
--- needs an application of `String`'s constructor. `auditNode` checks every subterm of both normal
+-- needs an application of `String.ofList`. That is a definition, which `nf` unfolds, so in a normal form a
+-- literal can meet an application of `String`'s constructor `String.ofByteArray`, which it equals by eta for
+-- structures; the second field of that is a proof, so the audit flags it. `auditNode` checks every subterm of both normal
 -- forms for these: every node of the tree, projections and the partial applications of an
 -- application's spine included. It decides as the kernel does, which ignores reducibility attributes:
 -- "a proof" and "unit-like" are decided on `Kernel.whnf` of the inferred types (the function the
 -- kernel's `is_prop` and unit-like eta reduce by), the types inferred at transparency `all`; "a
--- structure's constructor" reads the head of the normal form, already the kernel's whnf. A flagged
--- statement is decided by `direct` (the ✱9 statements of PM/Found9/Star9.lean, whose normal forms
--- contain `Reading.mk`, `PProd.mk` and `PUnit.unit`). A comparison also falls back when a normal form
--- needs more than the bound of steps, or the kernel or the inference of a type reports an error.
+-- structure's constructor" reads the head of the normal form, already the kernel's whnf. Two harmless
+-- cases are told apart and not flagged: the constructor of a unit-like type itself (`PUnit.unit`), and
+-- a structure's constructor with a field that shows it is not `S.mk t.1 … t.n` for any `t`
+-- (`auditCtor`). The normal forms from ✱38 on have such constructors, from Lean's compilation of the recursive
+-- definitions on `Arg`. A flagged statement is decided by `direct` (33 of the 36 ✱9 statements of
+-- PM/Found9/Star9.lean, whose normal forms contain `PProd.mk` applied to projections). A comparison also
+-- falls back when a normal form needs more than the bound of steps, or the kernel or the inference of
+-- a type reports an error.
 -- What holds the audit together across the mutants of a statement, which share its state: a subterm
 -- is remembered as audited only once its classification has succeeded, with what it found, and what
 -- it found counts for every later comparison of the statement; a subterm whose classification failed
@@ -143,7 +152,39 @@ def failedFirst : Prop := failedObserve failedProof
 def failedSecond : Prop := failedObserve failedProof ∨ False
 def failedThird : Prop := failedObserve failedProof ∧ True
 attribute [irreducible] FailedSort
+/-! Constructors of a structure (`PMMutation.auditCtor`). The first three are equal to their argument for
+    the kernel (eta for structures; in the third the second field is of a unit-like type), so the audit
+    must flag them; the fourth lacks a field, and is flagged without asking. In the last two a field
+    shows that no term has these projections, and they must not be flagged. -/
+def etaPair : Nat × Nat → Nat × Nat := fun p => (p.1, p.2)
+def etaPairUnderLambda : (Nat → Nat) × Nat → (Nat → Nat) × Nat := fun p => (fun n => p.1 n, p.2)
+def etaPairUnitField : Nat × PUnit.{1} → Nat × PUnit.{1} := fun p => (p.1, PUnit.unit)
+/-- A closed term with a proof in it: no variable tells its second normalization from its first. -/
+def closedProof : {n : Nat // n = 1} := ⟨1, rfl⟩
+/-- As `etaPairUnitField`, with a function into a unit-like type for its second field. -/
+def etaPairUnitFunction : Nat × (Nat → PUnit.{1}) → Nat × (Nat → PUnit.{1}) := fun p => (p.1, fun _ => PUnit.unit)
+def partialPair : Nat → Nat × Nat := Prod.mk 1
+def swappedPair : Nat × Nat → Nat × Nat := fun p => (p.2, p.1)
+def literalPair : Nat × Nat → Nat × Nat := fun p => (p.1, 1)
+/-! Variables for binders (`PMMutation.underBinder`): two nested binders of one type, which need two; and
+    two binders side by side, of different types, the second a proof, which must be flagged. -/
+def nestedBinders : Nat → Nat → Nat × Nat := fun x y => (y, x)
+noncomputable def bindersOfTwoTypes : (Nat → Nat) × (Acc accRel 0 → Nat) := (fun n => n, fun h => pick h)
+/-! Two comparisons that take the kernel thousands of steps: `flips 2000` computes to `false`. -/
+def flips (n : Nat) : Bool := Nat.rec false (fun _ b => !b) n
+def slowLeft : Prop := flips 2000 = flips 2000
+def slowEqual : Prop := false = false
+def slowUnequal : Prop := true = false
 end PMNfTest
+
+/-! Two planted statements for Part 2, analysed only when they are named (`PM_MUTATION_ONLY`,
+    tests/test_statement_mutation.py). `loose` ignores its second variable, so the mutant that replaces
+    `q` by `p` is definitionally equal to the statement, and the proof must be seen to accept it. -/
+namespace PMMutationPlanted
+open PM
+def loose (p _q : F) : F := F.imp p p
+theorem looseStatement (p q : F) : Thm (loose p q) := t2_08 p
+end PMMutationPlanted
 
 namespace PMMutation
 
@@ -194,40 +235,46 @@ def whereOf (c : Name) : MetaM (List (String × Json)) := do
 abbrev Ignored := NameMap (Array Nat)
 
 /-- Does the fvar `x` occur in `e`, not counting dead `have`/`let` values and arguments in positions
-    the callee ignores? -/
-partial def occurs (ig : Ignored) (x : FVarId) (e : Expr) : Bool :=
-  if !e.hasFVar then false else
-  match e with
-  | .fvar y => y == x
-  | .mdata _ b => occurs ig x b
-  | .proj _ _ b => occurs ig x b
-  | .lam _ t b _ => occurs ig x t || occurs ig x b
-  | .forallE _ t b _ => occurs ig x t || occurs ig x b
-  | .letE _ t v b _ =>
-    if b.hasLooseBVar 0 then occurs ig x t || occurs ig x v || occurs ig x b else occurs ig x b
-  | .app .. =>
-    let f := e.getAppFn
-    let args := e.getAppArgs
-    match f with
-    | .lam _ t b _ =>
-      -- `(fun y => b) a …`: a `have` in term form; its value counts only if `y` is used
-      if b.hasLooseBVar 0 then occurs ig x t || occurs ig x b || args.any (occurs ig x)
-      else occurs ig x b || (args.extract 1 args.size).any (occurs ig x)
-    | .const c _ =>
-      if c == ``letFun && args.size ≥ 4 then
-        match args[3]! with
-        | .lam _ _ b _ =>
-          if b.hasLooseBVar 0 then args.any (occurs ig x)
-          else occurs ig x b || (args.extract 4 args.size).any (occurs ig x)
-        | _ => args.any (occurs ig x)
-      else
-        let ign := (ig.find? c).getD #[]
-        Id.run do
+    the callee ignores? The state holds the subterms in which it was found not to: a subterm that a proof has at many
+    places is searched once. (Where it occurs, the answer for the whole is yes, and the search ends.) -/
+partial def occursIn (ig : Ignored) (x : FVarId) (e : Expr) : StateM (Std.HashSet Expr) Bool := do
+  if !e.hasFVar || (← get).contains e then return false
+  let found ← match e with
+    | .fvar y => pure (y == x)
+    | .mdata _ b => occursIn ig x b
+    | .proj _ _ b => occursIn ig x b
+    | .lam _ t b _ => occursIn ig x t <||> occursIn ig x b
+    | .forallE _ t b _ => occursIn ig x t <||> occursIn ig x b
+    | .letE _ t v b _ =>
+      if b.hasLooseBVar 0 then occursIn ig x t <||> occursIn ig x v <||> occursIn ig x b else occursIn ig x b
+    | .app .. =>
+      let f := e.getAppFn
+      let args := e.getAppArgs
+      match f with
+      | .lam _ t b _ =>
+        -- `(fun y => b) a …`: a `have` in term form; its value counts only if `y` is used
+        if b.hasLooseBVar 0 then occursIn ig x t <||> occursIn ig x b <||> args.anyM (occursIn ig x)
+        else occursIn ig x b <||> (args.extract 1 args.size).anyM (occursIn ig x)
+      | .const c _ =>
+        if c == ``letFun && args.size ≥ 4 then
+          match args[3]! with
+          | .lam _ _ b _ =>
+            if b.hasLooseBVar 0 then args.anyM (occursIn ig x)
+            else occursIn ig x b <||> (args.extract 4 args.size).anyM (occursIn ig x)
+          | _ => args.anyM (occursIn ig x)
+        else
+          let ign := (ig.find? c).getD #[]
+          let mut hit := false
           for i in [:args.size] do
-            if !ign.contains i && occurs ig x args[i]! then return true
-          return false
-    | _ => occurs ig x f || args.any (occurs ig x)
-  | _ => false
+            if !hit && !ign.contains i then hit ← occursIn ig x args[i]!
+          pure hit
+      | _ => occursIn ig x f <||> args.anyM (occursIn ig x)
+    | _ => pure false
+  unless found do modify (·.insert e)
+  return found
+
+def occurs (ig : Ignored) (x : FVarId) (e : Expr) : Bool :=
+  (occursIn ig x e).run' {}
 
 inductive Kind | premise | cls | unref
   deriving BEq, Inhabited
@@ -270,7 +317,8 @@ def hypsOf (type : Expr) : MetaM (Array Hyp) :=
 
 def unusedOf (ig : Ignored) (type value : Expr) (hs : Array Hyp) : MetaM (Array Nat) :=
   forallTelescope type fun xs _ => do
-    let body := value.beta xs
+    -- equal subterms are made one object, so that `occursIn` recognizes them at once
+    let body := ShareCommon.shareCommon' (value.beta xs)
     return (hs.filter fun h => !occurs ig xs[h.idx]!.fvarId! body).map (·.idx)
 
 def isTest (c : Name) : Bool := (`PMMutationTest).isPrefixOf (privateToUserName c)
@@ -534,7 +582,7 @@ def ops : Array String := #["orAnd", "dropAntecedent", "iffImp", "negate"]
 
 /-! ## Comparing a proof's type with a mutant
 
-`direct` asks the kernel `Kernel.isDefEq env {} pty mty` of the two terms as they are. `normal`
+`direct` has the kernel check `fun h => h` against `pty → mty`, the two terms as they are. `normal`
 first takes each term to its normal form by the kernel's own reductions and asks `Kernel.isDefEq`
 of the two normal forms; `both` does the two and records both verdicts. -/
 
@@ -549,13 +597,16 @@ def Method.str : Method → String
 
 /-- What the normal forms contain that could make the kernel's comparison more than a comparison of
     trees: a proof (a subterm whose type is a proposition: proof irrelevance, and the K-like
-    reduction of `Eq.rec`), an application of a constructor of a structure (structure eta), a term of
-    a type with one constructor and no fields, or a function into one (unit eta). Checked on every
-    subterm of every normal form; docs/STATEMENT_MUTATION.md. -/
+    reduction of `Eq.rec`), an application of a constructor of a structure that may be `S.mk t.1 … t.n`
+    (structure eta), a term of a type with one constructor and no fields other than that constructor,
+    or a function into one (unit eta). Checked on every subterm of every normal form;
+    docs/STATEMENT_MUTATION.md. -/
 structure Audit where
   proofs : NameSet := {}
   structCtors : NameSet := {}
   unitLike : NameSet := {}
+  /-- the constructors met that are harmless: not flagged, and reported -/
+  cleared : NameSet := {}
   nodes : Nat := 0
 
 def Audit.clean (a : Audit) : Bool := a.proofs.isEmpty && a.structCtors.isEmpty && a.unitLike.isEmpty
@@ -567,6 +618,7 @@ def Audit.merge (a b : Audit) : Audit :=
   { proofs := b.proofs.foldl (·.insert ·) a.proofs
     structCtors := b.structCtors.foldl (·.insert ·) a.structCtors
     unitLike := b.unitLike.foldl (·.insert ·) a.unitLike
+    cleared := b.cleared.foldl (·.insert ·) a.cleared
     nodes := a.nodes + b.nodes }
 
 structure NfState where
@@ -576,6 +628,8 @@ structure NfState where
   canon : Std.HashMap Expr Expr := {}
   /-- the subterms whose classification succeeded, what it found being in `audit` -/
   seen : Std.HashMap Expr Unit := {}
+  /-- the variable that stands for a binder, by the number of binders around it and its type -/
+  vars : Std.HashMap (Nat × Expr) FVarId := {}
   steps : Nat := 0
   /-- the bound was reached, or the kernel failed: this term's comparison falls back to `direct` -/
   over : Bool := false
@@ -625,6 +679,19 @@ partial def unitLikeType? (ty : Expr) : MetaM (Option Bool) := do
       | _ => false
     | none => false
 
+/-- The constructor at the head of `e`, if it is that of a structure as the kernel's eta understands it:
+    one constructor, no indices, not recursive. It reads the head and the environment only: the head of a
+    normal form is already the kernel's whnf, so a constructor behind a definition has been unfolded. -/
+def structureCtor? (env : Environment) (e : Expr) : Option ConstructorVal := do
+  let .const c _ := e.getAppFn | none
+  let some (.ctorInfo v) := env.find? c | none
+  let some (.inductInfo i) := env.find? v.induct | none
+  if i.ctors.length == 1 && i.numIndices == 0 && !i.isRec then some v else none
+
+def bodyUnderFuns : Expr → Expr
+  | .lam _ _ b _ => bodyUnderFuns b
+  | e => e
+
 /-- Record what a subterm of a normal form is (each distinct subterm once). Each test decides as the
     kernel would, whatever the reducibility attributes (the kernel ignores them):
     - a proof: the kernel's `is_prop` on its type, i.e. the type's type, reduced by `Kernel.whnf`, is
@@ -632,10 +699,9 @@ partial def unitLikeType? (ty : Expr) : MetaM (Option Bool) := do
     - unit-like: its type, or the result of its type under `∀`s (a function, which the kernel's eta
       for functions compares at an argument), reduced by `Kernel.whnf`, is a structure with one
       constructor, no indices and no fields (the kernel's eta for unit-like types, which reduces the
-      type by its `whnf`);
-    - an application of a constructor of a structure (one constructor, no indices, not recursive:
-      the kernel's eta for structures). This reads only the head and the environment: the head of a
-      normal form is already the kernel's whnf, so a constructor behind a definition has been unfolded.
+      type by its `whnf`). The type's constructor itself is not flagged: if every term of such a type
+      in the two normal forms is the constructor, eta has nothing to add to a comparison of trees.
+    The constructors of a structure with fields are `auditCtor`'s.
     The types are inferred by `inferType` at transparency `all`, which unfolds what the kernel unfolds:
     inference only has to produce some type of the subterm (any two are definitionally equal), and
     the decisions above are taken on the kernel's own reduction of it. If inference or the kernel
@@ -663,41 +729,80 @@ def auditNode (e : Expr) : NfM Unit := do
     | .sort u => u.normalize.isZero
     | _ => false
   let some unit ← unitLikeType? ty | modify fun s => { s with over := true }
-  let ctorOfStruct := match e.getAppFn with
-    | .const c _ => match env.find? c with
-      | some (.ctorInfo v) => match env.find? v.induct with
-        | some (.inductInfo i) => i.ctors.length == 1 && i.numIndices == 0 && !i.isRec
-        | _ => false
-      | _ => false
-    | _ => false
+  let isUnitCtor := match structureCtor? env e with
+    | some v => v.numFields == 0 && e.getAppNumArgs == v.numParams
+    | none => false
   let nm ← nodeName e
   modify fun s => { s with seen := s.seen.insert e (), audit := { s.audit with
     nodes := s.audit.nodes + 1
     proofs := if isPf then s.audit.proofs.insert nm else s.audit.proofs
-    unitLike := if unit then s.audit.unitLike.insert nm else s.audit.unitLike
-    structCtors := if ctorOfStruct then s.audit.structCtors.insert nm else s.audit.structCtors } }
+    unitLike := if unit && !isUnitCtor then s.audit.unitLike.insert nm else s.audit.unitLike
+    cleared := if isUnitCtor then s.audit.cleared.insert nm else s.audit.cleared } }
 
-/-- The normal form of `e` by the kernel's reductions: `Kernel.whnf` at the root, then the same in
-    every argument, under every binder and in every binder type. Memoized on the term, so a subterm
+/-- Could the subterm `e` of a normal form be `S.mk t.1 … t.n` for some `t`, so that the kernel's eta for
+    structures identifies it with a term that is not an application of the constructor? `e` is a whole
+    subterm (the root, an argument, a body, a binder type), not a partial application on the way to one.
+    It is flagged unless all its fields are there and one of them settles that it cannot: a field `aᵢ`
+    whose type is not unit-like, nor a function type into a unit-like type, and whose head, under its
+    `fun`s, is not the projection `t.i` of anything. For `t.i`, being in normal form, is a projection,
+    or a `fun` over an application of one (eta for functions), or an application of another
+    constructor to projections, and that inner application is a subterm which is flagged itself. This is not
+    so for a String literal `t`, whose projections compute: `String.ofByteArray` applied to them is not flagged
+    here. Its second field is a proof, which `auditNode` flags. A field whose type cannot be classified settles
+    nothing. -/
+def auditCtor (e : Expr) : NfM Unit := do
+  let some v := structureCtor? (← getEnv) e | return
+  if v.numFields == 0 then return
+  let args := e.getAppArgs
+  let mut settled := false
+  if args.size == v.numParams + v.numFields then
+    for i in [:v.numFields] do
+      let a := args[v.numParams + i]!
+      let isProj := match (bodyUnderFuns a).getAppFn with
+        | .proj s j _ => s == v.induct && j == i
+        | _ => false
+      unless settled || isProj do
+        let ty? ← try withTransparency .all do pure (some (← inferType a)) catch _ => pure none
+        if let some ty := ty? then settled := (← unitLikeType? ty) == some false
+  modify fun s => { s with audit := if settled
+    then { s.audit with cleared := s.audit.cleared.insert v.name }
+    else { s.audit with structCtors := s.audit.structCtors.insert v.name } }
+
+/-- Go under a binder of type `t` that has `depth` binders around it, with a variable for it. The variable is
+    the same whenever a binder of the same type is met at the same depth while one statement is treated, so
+    that equal bodies stay equal terms and are normalized once, also in different mutants. Two variables in
+    scope together have different depths, so they differ; and a variable always has the same type, and so
+    have the variables in that type, so what is remembered of a term holds wherever it is met. -/
+def underBinder (depth : Nat) (n : Name) (t : Expr) (bi : BinderInfo) (k : Expr → NfM α) : NfM α := do
+  let x ← match (← get).vars[(depth, t)]? with
+    | some x => pure x
+    | none =>
+      let x ← mkFreshFVarId
+      modify fun s => { s with vars := s.vars.insert (depth, t) x }
+      pure x
+  withLCtx ((← getLCtx).mkLocalDecl x n t bi) (← getLocalInstances) (k (.fvar x))
+
+/-- The normal form of `e`, which has `depth` binders around it, by the kernel's reductions: `Kernel.whnf`
+    at the root, then the same in every argument, under every binder and in every binder type. Memoized on the term, so a subterm
     met again (a definition's parameter used twice) is normalized once and its result shared. Each
     call that is not a cache hit is a step; past `budget` steps, or if the kernel reports an error,
     `over` is set and the comparison of this term falls back to `direct`.
 
-    Every subterm of the result is audited (`auditNode`), by the constructor of `Expr` it has after
-    `Kernel.whnf`:
+    Every subterm of the result is audited (`auditNode`, and `auditCtor` for the whole subterms), by the
+    constructor of `Expr` it has after `Kernel.whnf`:
     - `app` `h a₁ … aₙ`: the application, its head and each partial application `h a₁ … aₖ`
       (0 < k < n), i.e. every `app` node of the spine. The head is a constructor, a variable, a
       constant without a definition (an inductive type, an axiom, a stuck recursor) or a stuck
       projection, whose structure argument is normalized (and audited) in turn; each argument is
       normalized.
-    - `lam`: the function; its binder type and its body (under a fresh variable) are normalized.
+    - `lam`: the function; its binder type and its body (under a variable, `underBinder`) are normalized.
     - `forallE`: a type, not audited itself; its binder type and body are normalized.
     - `proj`: a stuck projection, audited; its structure argument is normalized.
     - `const`, `fvar`, `lit`: audited. `sort`: a type, not audited.
     - `mdata`, `letE`: `Kernel.whnf` removes metadata and reduces a `let` at the root, so neither is
       met; `bvar`, `mvar`: a closed term under fresh variables has neither. If one were met, the
       comparison would fall back to `direct`. -/
-partial def nf (e : Expr) : NfM Expr := do
+partial def nf (depth : Nat) (e : Expr) : NfM Expr := do
   let s ← get
   if s.over then return e
   if let some r := s.cache[e]? then return r
@@ -714,33 +819,80 @@ partial def nf (e : Expr) : NfM Expr := do
     | .app .. =>
       -- only a projection's structure argument can reduce further in the head
       let h' ← match w.getAppFn with
-        | .proj sn i b => pure (.proj sn i (← nf b))
+        | .proj sn i b => pure (.proj sn i (← nf depth b))
         | h => pure h
       auditNode h'
-      let args ← w.getAppArgs.mapM nf
+      let args ← w.getAppArgs.mapM (nf depth)
       -- the partial applications `h' a₁ … aₖ` (k < n) are subterms too
       for k in [1:args.size] do auditNode (mkAppN h' args[:k])
       pure (mkAppN h' args)
     | .lam n t b bi =>
-      let t' ← nf t
-      withLocalDecl n bi t fun x => do
-        let b' ← nf (b.instantiate1 x)
+      let t' ← nf depth t
+      underBinder depth n t bi fun x => do
+        let b' ← nf (depth + 1) (b.instantiate1 x)
         pure (.lam n t' (b'.abstract #[x]) bi)
     | .forallE n t b bi =>
-      let t' ← nf t
-      withLocalDecl n bi t fun x => do
-        let b' ← nf (b.instantiate1 x)
+      let t' ← nf depth t
+      underBinder depth n t bi fun x => do
+        let b' ← nf (depth + 1) (b.instantiate1 x)
         pure (.forallE n t' (b'.abstract #[x]) bi)
-    | .proj sn i b => pure (.proj sn i (← nf b))
+    | .proj sn i b => pure (.proj sn i (← nf depth b))
     | .const .. | .fvar .. | .lit .. | .sort .. => pure w
     | .mdata .. | .letE .. | .bvar .. | .mvar .. =>
       modify fun s => { s with over := true }
       pure w
   let r ← canonical r
   auditNode r
+  auditCtor r
   -- after the bound is reached the results are not normal forms: nothing more is cached
   unless (← get).over do modify fun s => { s with cache := s.cache.insert e r }
   return r
+
+/-- The answer to "are the proof's type and the mutant definitionally equal?". -/
+inductive Verdict
+  | accepted
+  | rejected
+  /-- the kernel gave no answer, and why: neither accepted nor rejected -/
+  | undecided (why : String)
+  deriving BEq, Inhabited
+
+def Verdict.ofBool (b : Bool) : Verdict := if b then .accepted else .rejected
+
+/-- As recorded: true, false or null. -/
+def Verdict.json : Verdict → Json
+  | .accepted => toJson true | .rejected => toJson false | .undecided _ => Json.null
+
+def Verdict.why? : Verdict → Option String
+  | .undecided why => some why | _ => none
+
+/-- The default bound on one direct comparison, in steps of the kernel (`PM_MUTATION_DIRECT_STEPS` sets
+    another, 0 for none). -/
+def directStepsDefault : Nat := 20000000
+
+/-- Does the kernel find `a` and `b`, two closed propositions, equal as they are? It checks the
+    declaration `theorem _ : a → b := fun h => h`, which asks it `a ≡ b`, and stops after `steps` steps.
+    A step is a call of the kernel's checks of a system limit, one for each type inferred, each weak head
+    reduction and each comparison it begins, so where it stops does not depend on the machine. Only a type
+    mismatch is a rejection. A bound reached (steps, memory, the depth of the recursion) or any
+    other error is no answer. The kernel's count of steps belongs to the thread and is never set back
+    within a task, so each comparison is a task of its own. -/
+def decideDirect (env : Environment) (a b : Expr) (steps : Nat) : BaseIO Verdict := do
+  let decl : Declaration := .thmDecl {
+    name := `PMMutation.compared
+    levelParams := (collectLevelParams (collectLevelParams {} a) b).params.toList
+    type := .forallE `h a b .default
+    value := .lam `h a (.bvar 0) .default }
+  -- inside the task's own function: an action `return …` would be evaluated here, before the task starts
+  let task := Task.spawn fun _ =>
+    match env.addDeclCore steps.toUSize 0 decl none with
+    | .ok _ => .accepted
+    | .error (.declTypeMismatch ..) => .rejected
+    | .error .deterministicTimeout => .undecided s!"stopped after {steps} steps of the kernel"
+    | .error .excessiveMemory => .undecided "out of the memory allowed"
+    | .error .deepRecursion => .undecided "recursion too deep"
+    | .error (.other msg) => .undecided s!"kernel error: {msg}"
+    | .error _ => .undecided "kernel error: the comparison does not type-check"
+  IO.wait task
 
 /-- The verdict on two normal forms, or none when it is not to be relied on: the mutant's normal form
     was not reached, the kernel reports an error, or the audit of the statement's normal forms is not
@@ -754,13 +906,13 @@ def verdictOnNormalForms (env : Environment) (clean : Bool) (np : Expr) (nm : Op
     the count of steps is per term. -/
 def nfTop (e : Expr) : NfM (Option Expr × Nat) := do
   modify fun s => { s with steps := 0, over := false }
-  let r ← nf e
+  let r ← nf 0 e
   let s ← get
   return (if s.over then none else some r, s.steps)
 
 /-- Start a statement: a fresh cache and audit (the run's audit keeps what the last one found). -/
 def NfState.next (s : NfState) : NfState :=
-  { s with cache := {}, canon := {}, seen := {}, audit := {}, runAudit := s.runAudit.merge s.audit }
+  { s with cache := {}, canon := {}, seen := {}, vars := {}, audit := {}, runAudit := s.runAudit.merge s.audit }
 
 /-- The default bound on the steps of one normal form (`PM_MUTATION_NF_BUDGET` sets another). The
     largest normal form of the full run takes a few hundred steps (MEASURED,
@@ -772,23 +924,23 @@ def nfBudgetDefault : Nat := 200000
     both normal forms. The audit must flag the proof `pf`, and the verdict of the comparison as
     `normal` makes it (the audit routes it to `direct`) must be `direct`'s; the run fails otherwise.
     The record also gives the verdict on the normal forms with the audit bypassed. -/
-def witnessCheck (l r pf : Name) : MetaM Json := do
+def witnessCheck (l r pf : Name) (steps : Nat) : MetaM Json := do
   let env ← getEnv
   let l := (← getConstInfo l).value!
   let r := (← getConstInfo r).value!
   let ((nl, _), sw) ← (nfTop l).run { budget := 1000 }
   let ((nr, _), sw) ← (nfTop r).run sw
   let some nl := nl | throwError "the witness's normal form is not reached"
-  let direct := match Kernel.isDefEq env {} l r with | .ok b => b | .error _ => false
+  let direct ← decideDirect env l r steps
   let bypassed := verdictOnNormalForms env true nl nr
   let routed := verdictOnNormalForms env sw.audit.clean nl nr
-  let verdict := routed.getD direct
+  let verdict := (routed.map Verdict.ofBool).getD direct
   unless sw.audit.proofs.contains pf && verdict == direct do
     throwError "the audit of normal forms misses the planted proof {pf}: proofs \
-      {sw.audit.proofs.toList}; verdict {verdict}, direct {direct}"
-  return Json.mkObj [("direct", toJson direct), ("normalAuditBypassed", toJson bypassed),
+      {sw.audit.proofs.toList}; verdict {verdict.json}, direct {direct.json}"
+  return Json.mkObj [("direct", direct.json), ("normalAuditBypassed", toJson bypassed),
     ("auditClean", toJson sw.audit.clean), ("proofs", namesJson sw.audit.proofs),
-    ("verdict", toJson verdict)]
+    ("verdict", verdict.json)]
 
 /-- The audit must flag the projection `up` in the normal form of the definition `c` as unit-like. -/
 def unitProjectionCheck (c up : Name) : MetaM Json := do
@@ -797,6 +949,81 @@ def unitProjectionCheck (c up : Name) : MetaM Json := do
     throwError "the audit of normal forms misses the planted unit-like projection {up}: unit-like \
       {su.audit.unitLike.toList}"
   return namesJson su.audit.unitLike
+
+/-- The audit of a constructor of a structure (`auditCtor`): each of `cs` is a function on the type it
+    takes its values in, or, for the partial application, not; it must be flagged or cleared as marked.
+    The record gives, where it makes sense, whether the kernel finds it equal to the identity: a
+    cleared constructor application must not be. -/
+def constructorCheck (cs : List (Name × Bool)) (steps : Nat) : MetaM Json := do
+  let mut rows := #[]
+  for (c, flagged) in cs do
+    let v := (← getConstInfo c).value!
+    let ((_, _), s) ← (nfTop v).run { budget := 1000 }
+    let ty ← inferType v
+    let isId ← match ty with
+      | .forallE n t b bi =>
+        if b != t then pure none else
+          let eq (f : Expr) := mkApp3 (.const ``Eq [Level.one]) ty f (.lam n t (.bvar 0) bi)
+          pure (some (← decideDirect (← getEnv) (eq v) (eq (.lam n t (.bvar 0) bi)) steps))
+      | _ => pure none
+    let got := !s.audit.structCtors.isEmpty
+    unless got == flagged && s.audit.structCtors.contains ``Prod.mk == flagged &&
+        s.audit.cleared.contains ``Prod.mk != flagged do
+      throwError "the audit of normal forms misjudges the planted constructor {c}: flagged \
+        {s.audit.structCtors.toList}, cleared {s.audit.cleared.toList}"
+    if isId.any (· != Verdict.ofBool flagged) then
+      throwError "the planted constructor {c} is not what it is there for"
+    rows := rows.push (Json.mkObj [("decl", toJson (c.toString (escape := false))), ("flagged", toJson got),
+      ("equalToArgument", (isId.map Verdict.json).getD Json.null)])
+  return toJson rows
+
+/-- Between two statements everything remembered of the normal forms is dropped (`NfState.next`): each of `cs`, whose
+    normal form the audit flags, is normalized twice as `analyse` normalizes two statements, and must be flagged
+    both times. A cache or a list of audited subterms kept from the first would hide the finding; the list only
+    for a closed term, since the variables are new. -/
+def betweenStatementsCheck (cs : List Name) : MetaM Json := do
+  let mut rows := #[]
+  for c in cs do
+    let v := (← getConstInfo c).value!
+    let ((_, _), s1) ← (nfTop v).run ({ budget := 1000 } : NfState).next
+    let ((_, _), s2) ← (nfTop v).run s1.next
+    let flagged := [!s1.audit.clean, !s2.audit.clean]
+    unless flagged.all id do
+      throwError "the audit of a statement's normal forms depends on the statement before it: {c} is flagged {flagged}"
+    rows := rows.push (Json.mkObj [("decl", toJson (c.toString (escape := false))), ("flagged", toJson flagged)])
+  return toJson rows
+
+/-- The variables that stand for binders (`underBinder`): `PMNfTest.nestedBinders` is its own normal form, which
+    one variable for both binders would not leave it; and in `PMNfTest.bindersOfTwoTypes` the audit must
+    flag the second variable, a proof, though a number has been met at the same depth. -/
+def binderCheck : MetaM Json := do
+  let nested := (← getConstInfo ``PMNfTest.nestedBinders).value!
+  let ((r, _), _) ← (nfTop nested).run { budget := 1000 }
+  unless r == some nested do throwError "the normal form of nested binders confuses their variables"
+  let ((_, _), s) ← (nfTop (← getConstInfo ``PMNfTest.bindersOfTwoTypes).value!).run { budget := 1000 }
+  unless s.audit.proofs.contains (.str .anonymous "variable h") do
+    throwError "the audit takes a variable of one type for one of another: proofs {s.audit.proofs.toList}"
+  return namesJson s.audit.proofs
+
+/-- The bound of the direct comparison: `PMNfTest.slowLeft` against an equal and an unequal
+    proposition. With 1000 steps neither may be decided, whichever the answer; with `steps`, they must be
+    accepted and rejected. A short comparison after these must be decided within the 1000 steps: were the
+    kernel's count not set back for each comparison, it would be stopped at once. -/
+def slowCheck (steps : Nat) : MetaM Json := do
+  let env ← getEnv
+  let val (c : Name) : MetaM Expr := return (← getConstInfo c).value!
+  let l ← val ``PMNfTest.slowLeft
+  let mut rows := #[]
+  for (c, want) in [(``PMNfTest.slowEqual, Verdict.accepted), (``PMNfTest.slowUnequal, .rejected)] do
+    let short ← decideDirect env l (← val c) 1000
+    let long ← decideDirect env l (← val c) steps
+    unless short.why?.isSome && long == want do
+      throwError "the bound of the direct comparison: {c} is {short.json} in 1000 steps, {long.json} in {steps}"
+    unless (← decideDirect env (← val c) (← val c) 1000) == .accepted do
+      throwError "the bound of the direct comparison counts the steps of the comparisons before it"
+    rows := rows.push (Json.mkObj [("decl", toJson (c.toString (escape := false))), ("bounded", short.json),
+      ("why", toJson short.why?), ("verdict", long.json)])
+  return toJson rows
 
 /-- The definitions `cs`, compared with `True` as `analyse` compares a statement's mutants: one state
     for all normal forms, in this order. Each must fall back to `direct` (its normal form not reached,
@@ -820,8 +1047,17 @@ def failedClassificationCheck (cs : List Name) : MetaM Json := do
   return toJson rows
 
 /-- The planted cases of the comparison, which the run fails without, and its record (`selfTest`):
-    - the audit must flag a proof (`rfl`, which normalizes to `Eq.refl`), a constructor of a
-      structure (`Subtype.mk`) and a term of a unit-like type (`PUnit.unit`);
+    - the audit must flag a proof (`rfl`, which normalizes to `Eq.refl`), and must not flag
+      `Subtype.mk` and `Prod.mk` applied to a literal, nor `PUnit.unit`;
+    - `constructorCheck`: `Prod.mk` applied to its argument's projections, plainly, under a `fun`, with
+      a field of a unit-like type and with one that is a function into such a type, and lacking a field, must be
+      flagged; with the projections exchanged, or a literal for one of them, it must not;
+    - `betweenStatementsCheck`: a constructor, a unit-like projection and a closed proof, each met again in a
+      second statement, are flagged there too;
+    - `binderCheck`: two nested binders of one type keep two variables, and a proof bound beside a number is
+      flagged;
+    - `slowCheck`: a direct comparison that needs more than the bound is not decided, whether the two
+      propositions are equal or not;
     - the witness `PMNfTest.witnessLeft`/`witnessRight` (`witnessCheck`): the projection `b.proof`
       must be flagged as a proof and the comparison must take `direct`'s verdict;
     - the same for `PMNfTest.hiddenLeft`/`hiddenRight`, whose proof is the variable `h` of a type
@@ -834,7 +1070,7 @@ def failedClassificationCheck (cs : List Name) : MetaM Json := do
       fall back, not only the first it is met in;
     - a bound of three steps must stop a normal form that needs more.
     tests/test_statement_mutation.py pins the record. -/
-def nfSelfTest : MetaM Json := do
+def nfSelfTest (steps : Nat) : MetaM Json := do
   let nat := Expr.const ``Nat []
   let planted := mkApp4 (.const ``Prod.mk [Level.zero, Level.zero]) (.const ``PUnit [Level.one]) nat
     (.const ``PUnit.unit [Level.one]) (mkNatLit 1)
@@ -842,23 +1078,31 @@ def nfSelfTest : MetaM Json := do
     (.lam `n nat (mkApp3 (.const ``Eq [Level.one]) nat (.bvar 0) (mkNatLit 1)) .default)
     (mkNatLit 1) (mkApp2 (.const ``rfl [Level.one]) nat (mkNatLit 1))
   let ((r1, _), s) ← (do let a ← nfTop planted; let _ ← nfTop sub; pure a).run { budget := 1000 }
-  unless r1.isSome && s.audit.proofs.contains ``Eq.refl && s.audit.structCtors.contains ``Subtype.mk &&
-      s.audit.unitLike.contains ``PUnit.unit do
-    throwError "the audit of normal forms misses a planted case: proofs {s.audit.proofs.toList}, \
-      structure constructors {s.audit.structCtors.toList}, unit-like {s.audit.unitLike.toList}"
+  let cleared := [``PUnit.unit, ``Prod.mk, ``Subtype.mk]
+  unless r1.isSome && s.audit.proofs.contains ``Eq.refl && cleared.all s.audit.cleared.contains &&
+      s.audit.structCtors.isEmpty && s.audit.unitLike.isEmpty do
+    throwError "the audit of normal forms misjudges a planted case: proofs {s.audit.proofs.toList}, \
+      structure constructors {s.audit.structCtors.toList}, unit-like {s.audit.unitLike.toList}, \
+      cleared {s.audit.cleared.toList}"
   let ((r2, n), _) ← (nfTop sub).run { budget := 3 }
   unless r2.isNone && n == 3 do throwError "the bound on normal forms does not stop a planted term"
   return Json.mkObj [("part", jstr "selfTest"),
     ("witness", ← witnessCheck ``PMNfTest.witnessLeft ``PMNfTest.witnessRight
-      (.str .anonymous s!"projection {``PMNfTest.ProofBox}.1")),
+      (.str .anonymous s!"projection {``PMNfTest.ProofBox}.1") steps),
     ("hiddenProofWitness", ← witnessCheck ``PMNfTest.hiddenLeft ``PMNfTest.hiddenRight
-      (.str .anonymous "variable h")),
+      (.str .anonymous "variable h") steps),
     ("unitProjection", ← unitProjectionCheck ``PMNfTest.unitProjection
       (.str .anonymous s!"projection {``PMNfTest.UnitBox}.1")),
     ("hiddenUnitProjection", ← unitProjectionCheck ``PMNfTest.hiddenUnitProjection
       (.str .anonymous s!"projection {``PMNfTest.HiddenUnitBox}.1")),
     ("failedClassification", ← failedClassificationCheck
-      [``PMNfTest.failedFirst, ``PMNfTest.failedSecond, ``PMNfTest.failedThird])]
+      [``PMNfTest.failedFirst, ``PMNfTest.failedSecond, ``PMNfTest.failedThird]),
+    ("constructors", ← constructorCheck [(``PMNfTest.etaPair, true), (``PMNfTest.etaPairUnderLambda, true),
+      (``PMNfTest.etaPairUnitField, true), (``PMNfTest.etaPairUnitFunction, true), (``PMNfTest.partialPair, true),
+      (``PMNfTest.swappedPair, false), (``PMNfTest.literalPair, false)] steps),
+    ("betweenStatements", ← betweenStatementsCheck [``PMNfTest.etaPair, ``PMNfTest.unitProjection,
+      ``PMNfTest.closedProof]),
+    ("binders", ← binderCheck), ("slow", ← slowCheck steps)]
 
 /-- Replace the `k`-th occurrence of the variable `x` by `y` (the state counts occurrences; binder
     types are left alone). -/
@@ -877,19 +1121,19 @@ partial def replOcc (x y : FVarId) (k : Nat) : Expr → StateM Nat Expr
   | e => return e
 
 /-- Analyse one statement: `stmtTy` is the statement to mutate (for ✱1–✱5 `∀ p …, Thm (s… p …)`),
-    `proof` the original proof term. Writes one record per mutant and returns
-    (mutants, survivors). -/
+    `proof` the original proof term, `steps` the bound of a direct comparison. Writes one record per
+    mutant and returns (mutants, survivors, mutants not decided). -/
 def analyse (out : IO.FS.Handle) (label : Name) (pmNum : String) (stmtTy proof : Expr)
-    (isF fast : Bool) (meth : Method) (nfs : IO.Ref NfState) : MetaM (Nat × Nat) := do
+    (isF fast : Bool) (meth : Method) (steps : Nat) (nfs : IO.Ref NfState) : MetaM (Nat × Nat × Nat) := do
   let env ← getEnv
   let tc0 ← IO.monoMsNow
   let pty ← match Kernel.check env {} proof with
     | .ok t => pure t
     | .error _ => throwError "kernel rejects the proof of {label}"
-  let directOf (mty : Expr) : Bool :=
-    match Kernel.isDefEq env {} pty mty with | .ok b => b | .error _ => false
-  -- the state of `nf`: its cache and audit are per statement
+  -- the state of `nf`: its cache and audit are per statement; so is the elaborator's cache of inferred
+  -- types, which would otherwise keep every subterm of every normal form of the run
   nfs.modify NfState.next
+  Meta.resetCache
   let runNf (e : Expr) : MetaM (Option Expr × Nat) := do
     let (r, s) ← (nfTop e).run (← nfs.get)
     nfs.set s
@@ -919,18 +1163,19 @@ def analyse (out : IO.FS.Handle) (label : Name) (pmNum : String) (stmtTy proof :
       else pure f0
     /- one comparison: the verdict, the direct and the normal-form verdicts where computed, whether
        it fell back, the steps of the mutant's normal form, the milliseconds of each method -/
-    let compare (mty : Expr) : MetaM (Bool × Option Bool × Option Bool × Bool × Nat × Nat × Nat) := do
+    let compare (mty : Expr) : MetaM (Verdict × Option Verdict × Option Bool × Bool × Nat × Nat × Nat) := do
       let (v, n, nMs) ← if meth == .direct then pure (none, 0, 0) else normalOf mty
       let fb := meth != .direct && v.isNone
       -- `direct` runs for its own sake (`direct`, `both`) or as the fallback
       let a ← IO.monoMsNow
-      let d := if meth == .normal && !fb then none else some (directOf mty)
+      let d ← if meth == .normal && !fb then pure none else some <$> decideDirect env pty mty steps
       let b ← IO.monoMsNow
-      let verdict := match meth, d, v with
-        | .normal, _, some x => x
-        | _, some x, _ => x
-        | _, none, some x => x
-        | _, none, none => false
+      -- `direct` decides where it ran and gave an answer, the normal forms elsewhere
+      let verdict := match d, v with
+        | some (.undecided _), some x => .ofBool x
+        | some x, _ => x
+        | none, some x => .ofBool x
+        | none, none => .undecided "not compared"
       return (verdict, d, v, fb, n, b - a, nMs)
     -- control: the unchanged formula, rebuilt the way every mutant is, is accepted
     let (control, controlDirect, controlNormal, controlFb, _, _, _) ←
@@ -962,21 +1207,27 @@ def analyse (out : IO.FS.Handle) (label : Name) (pmNum : String) (stmtTy proof :
         return mkApp (.const ``PM.F.var []) (mkStrLit (← x.fvarId!.getDecl).userName.toString)
       return e.replaceFVars xs vs
     let mut nsurv := 0
+    let mut nundec := 0
     let tc1 ← IO.monoMsNow
     let mut dMs := 0
     let mut nMs := 0
     let mut tMs := 0
     let mut nfMax := nfPty
     let mut fallbacks := if controlFb then 1 else 0
-    let mut disagree := if controlDirect.isSome && controlNormal.isSome && controlDirect != controlNormal
-      then 1 else 0
+    -- the two methods differ on a comparison only if both gave an answer
+    let differ (d : Option Verdict) (n : Option Bool) : Bool := match d, n with
+      | some (.undecided _), _ => false
+      | some x, some y => x != .ofBool y
+      | _, _ => false
+    let mut disagree := if differ controlDirect controlNormal then 1 else 0
     for (op, i, m) in muts do
       let mty ← mkForallFVars xs (mkApp concl.appFn! m)
       let (surv, sd, sn, fb, steps, ms1, ms2) ← compare mty
       let b ← IO.monoMsNow
-      if surv then nsurv := nsurv + 1
+      if surv == .accepted then nsurv := nsurv + 1
+      if surv.why?.isSome then nundec := nundec + 1
       if fb then fallbacks := fallbacks + 1
-      if sd.isSome && sn.isSome && sd != sn then disagree := disagree + 1
+      if differ sd sn then disagree := disagree + 1
       nfMax := max nfMax steps
       let (skel, _) ← (skeleton m).run #[]
       let taut ← if isF then taut fast (← ground m)
@@ -984,11 +1235,12 @@ def analyse (out : IO.FS.Handle) (label : Name) (pmNum : String) (stmtTy proof :
       let c ← IO.monoMsNow
       dMs := dMs + ms1; nMs := nMs + ms2; tMs := tMs + (c - b)
       let src ← if isF then renderF m else pure ""
-      let pp ← if fast && !surv then pure "" else do pure (toString (← ppExpr m)).trimAscii.toString
+      let pp ← if fast && surv == .rejected then pure "" else do pure (toString (← ppExpr m)).trimAscii.toString
       let both := if meth == .both then
-          [("survivesDirect", toJson sd), ("survivesNormal", toJson sn)] else []
+          [("survivesDirect", (sd.map Verdict.json).getD .null), ("survivesNormal", toJson sn)] else []
       let j := Json.mkObj ([("part", jstr "mut"), ("decl", jstr label.toString),
-        ("pm", jstr pmNum), ("op", jstr op), ("i", toJson i), ("survives", toJson surv)] ++ both ++
+        ("pm", jstr pmNum), ("op", jstr op), ("i", toJson i), ("survives", surv.json),
+        ("undecided", toJson surv.why?)] ++ both ++
         [("fallback", toJson fb), ("taut", toJson taut), ("src", jstr src),
         ("mutant", jstr pp)])
       out.putStrLn j.compress
@@ -998,15 +1250,17 @@ def analyse (out : IO.FS.Handle) (label : Name) (pmNum : String) (stmtTy proof :
     let vars ← xs.mapM fun x => return (← x.fvarId!.getDecl).userName.toString
     let j := Json.mkObj ([("part", jstr "stmt"), ("decl", jstr label.toString), ("pm", jstr pmNum)] ++
       (← whereOf label) ++ [("vars", toJson vars), ("stmtDef", jstr (f0.getAppFn.constName?.getD .anonymous).toString),
-      ("control", toJson control), ("mutants", toJson muts.size), ("survivors", toJson nsurv),
+      ("control", control.json), ("controlUndecided", toJson control.why?), ("mutants", toJson muts.size),
+      ("survivors", toJson nsurv), ("undecided", toJson nundec),
       ("taut", toJson t0), ("src", jstr srcOrig), ("isF", toJson isF),
       ("checkMs", toJson (tc1 - tc0)), ("defeqMs", toJson dMs), ("tautMs", toJson tMs),
       ("method", jstr meth.str), ("normalMs", toJson (nMs + (tn1 - tn0))), ("normalStepsMax", toJson nfMax),
       ("fallbacks", toJson fallbacks), ("disagreements", toJson disagree)] ++
-      (if meth == .both then [("controlDirect", toJson controlDirect), ("controlNormal", toJson controlNormal)]
+      (if meth == .both then [("controlDirect", (controlDirect.map Verdict.json).getD .null),
+        ("controlNormal", toJson controlNormal)]
        else []))
     out.putStrLn j.compress
-    return (muts.size, nsurv)
+    return (muts.size, nsurv, nundec)
 
 /-- ✱1–✱5 targets: (label, PM number, statement, proof term). -/
 def targetsF (only : Option (Array Name) := none) : MetaM (Array (Name × String × Expr × Expr)) := do
@@ -1037,7 +1291,8 @@ def targetsF (only : Option (Array Name) := none) : MetaM (Array (Name × String
       out := out.push (c, (s.drop 1).toString, ci.type, Expr.const c [])
   return out
 
-/-- Targets from ✱9 on: the numbered propositions `q…`, `QL.t…`, `F9.f…`. -/
+/-- Targets from ✱9 on: the theorems concluding in `QThm` or `Thm9` named `q`, `QL.t` or `F9.f` and a number and nothing
+    else, the generated lifts and helpers such as `q10_11_27` among them. -/
 def targetsQ : MetaM (Array (Name × String × Expr × Expr)) := do
   let env ← getEnv
   let isNum (s : String) (p : String) : Bool :=
@@ -1061,6 +1316,24 @@ def targetsQ : MetaM (Array (Name × String × Expr × Expr)) := do
     if ok then
       out := out.push (c, "", ci.type, Expr.const c (ci.levelParams.map Level.param))
   return out
+
+/-- The numbered theorems written in the library that Part 2 does not take, `taken` being those it does: with a
+    suffix (`q14_21_neg`), or in a namespace of their own. The number is the name's: a letter or two (`q`, `t`, `f`,
+    `pm`) and a digit. -/
+def numberedNotTaken (taken : Array Name) : MetaM (Array Name) := do
+  let env ← getEnv
+  let isNum (s p : String) : Bool := s.startsWith p && (s.drop p.length).toString.front.isDigit
+  let inn : NameSet := taken.foldl (·.insert ·) {}
+  let out := env.constants.fold (init := #[]) fun acc c ci => match c, ci with
+    | .str _ s, .thmInfo _ => if inRepo (modOf env c) && ["q", "t", "f", "pm"].any (isNum s) && !inn.contains c
+        then acc.push c else acc
+    | _, _ => acc
+  return (← out.filterM fun c => (isWritten c : MetaM Bool)).qsort Name.lt
+
+/-- The planted statement, analysed only if `PM_MUTATION_ONLY` names it. -/
+def targetsPlanted (only : Option (Array Name)) : MetaM (Array (Name × String × Expr × Expr)) := do
+  let c := ``PMMutationPlanted.looseStatement
+  if (only.getD #[]).contains c then return #[(c, "", (← getConstInfo c).type, .const c [])] else return #[]
 
 /-- The fixed sample of ✱1–✱5 for `--quick`: ✱1·4 (whose mutants include the ebook's slip), ✱1·6, and
     eleven explicit terms from ✱2–✱5, three of ✱2 from PM/Replay.lean and the others from
@@ -1087,12 +1360,14 @@ open PMMutation in
   let only := listOf (← IO.getEnv "PM_MUTATION_ONLY")
   let skip := (listOf (← IO.getEnv "PM_MUTATION_SKIP")).getD #[]
   let budget := ((← IO.getEnv "PM_MUTATION_NF_BUDGET").bind String.toNat?).getD nfBudgetDefault
+  let steps := ((← IO.getEnv "PM_MUTATION_DIRECT_STEPS").bind String.toNat?).getD directStepsDefault
   let t0 ← IO.monoMsNow
   liftTermElabM do
     let env ← getEnv
     let keep (c : Name) : Bool :=
       modules.all (·.contains (modOf env c)) && only.all (·.contains c) && !skip.contains c
-    h.putStrLn (← nfSelfTest).compress
+    -- the planted cases are decided under the default bound, whatever bound the run is given
+    h.putStrLn (← nfSelfTest directStepsDefault).compress
     let nfs ← IO.mkRef ({ budget } : NfState)
     if mode == "full" || mode == "quick" || mode == "hyp" then
       let (nt, nh, nu) ← part1 h
@@ -1101,26 +1376,33 @@ open PMMutation in
     let tf := (← targetsF (if mode == "quick" then some quickSample else none)).filter (keep ·.1)
     let mut nm := 0
     let mut ns := 0
+    let mut nu := 0
     if mode != "hyp" then
       for (c, pm, ty, pf) in tf do
-        let (a, b) ← analyse h c pm ty pf true (mode == "quick") meth nfs
-        nm := nm + a; ns := ns + b
-      logInfo m!"✱1–✱5: {tf.size} statements, {nm} mutants, {ns} survivors"
+        let (a, b, u) ← analyse h c pm ty pf true (mode == "quick") meth steps nfs
+        nm := nm + a; ns := ns + b; nu := nu + u
+      logInfo m!"✱1–✱5: {tf.size} statements, {nm} mutants, {ns} survivors, {nu} not decided"
     let t2 ← IO.monoMsNow
     if mode == "full" || mode == "part2" then
-      let tq := (← targetsQ).filter (keep ·.1)
+      let tq := (← targetsQ).filter (keep ·.1) ++ (← targetsPlanted only)
       let mut qm := 0
       let mut qs := 0
+      let mut qu := 0
       for (c, pm, ty, pf) in tq do
-        let (a, b) ← analyse h c pm ty pf false false meth nfs
-        qm := qm + a; qs := qs + b
-      logInfo m!"from ✱9 on: {tq.size} statements, {qm} mutants, {qs} survivors"
+        let (a, b, u) ← analyse h c pm ty pf false false meth steps nfs
+        qm := qm + a; qs := qs + b; qu := qu + u
+      logInfo m!"from ✱9 on: {tq.size} statements, {qm} mutants, {qs} survivors, {qu} not decided"
     let t3 ← IO.monoMsNow
+    if mode == "full" then
+      let left ← numberedNotTaken ((← targetsF).map (·.1) ++ (← targetsQ).map (·.1))
+      h.putStrLn (Json.mkObj [("part", jstr "notTaken"),
+        ("decls", toJson (left.map (·.toString (escape := false))))]).compress
     let au := (← nfs.get).next.runAudit
     let j := Json.mkObj [("part", jstr "timing"), ("hypMs", toJson (t1 - t0)),
       ("fMs", toJson (t2 - t1)), ("qMs", toJson (t3 - t2)),
-      ("method", jstr meth.str), ("nfBudget", toJson budget), ("auditNodes", toJson au.nodes),
+      ("method", jstr meth.str), ("nfBudget", toJson budget), ("directSteps", toJson steps),
+      ("auditNodes", toJson au.nodes),
       ("auditProofs", namesJson au.proofs), ("auditStructCtors", namesJson au.structCtors),
-      ("auditUnitLike", namesJson au.unitLike)]
+      ("auditUnitLike", namesJson au.unitLike), ("auditCleared", namesJson au.cleared)]
     h.putStrLn j.compress
   h.flush

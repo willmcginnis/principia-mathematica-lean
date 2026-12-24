@@ -296,8 +296,8 @@ theorem even_ {n : Nat} {y : den Y} (hy : num y = 2 * n) : holds (symEq (k := .c
   holds_eq.mpr fun c => c ⟨U, given_app (.cls K) U, fun θ => ⟨fun _ => holds_U θ, fun _ => (mem_img θ y).mpr fun c =>
     -- θ is V, if it is true of the one individual, and Λ if not
     have no : ¬ struct.ap1 θ (show den .ind from ()) := fun t =>
-      c ⟨one (2 * n), fun c => c ⟨n, fun _ => Iff.rfl⟩, fun _ => ⟨fun _ c => c hy, fun _ c => c t⟩⟩
-    c ⟨one (2 * (n + 1)), fun c => c ⟨n + 1, fun _ => Iff.rfl⟩, fun _ => ⟨fun t => (t no).elim, fun t => (t fun t =>
+      c ⟨one (2 * n), fun c => c ⟨n, fun _ => Iff.rfl⟩, fun i => by cases i; exact ⟨fun _ c => c hy, fun _ c => c t⟩⟩
+    c ⟨one (2 * (n + 1)), fun c => c ⟨n + 1, fun _ => Iff.rfl⟩, fun i => by cases i; exact ⟨fun t => (t no).elim, fun t => (t fun t =>
       Nat.lt_irrefl (2 * n) (Nat.lt_of_lt_of_eq (Nat.lt_succ_of_lt (Nat.lt_succ_self _)) (t.symm.trans hy))).elim⟩⟩⟩⟩
 /-- for one with an odd number it is not. -/
 theorem odd_ {n : Nat} {y : den Y} (hy : num y = 2 * n + 1) :

@@ -112,10 +112,11 @@ abstraction applied to a variable is reduced, up to the names of bound variables
 identity. The sign `=` has one syntax statement, `wident`, which builds x = y, and `df-ident` (✱13·01) is the
 only assumption that both asserts something and mentions identity (checked).
 
-✱10·121 and ✱10·122 are built into the syntax, as in Lean. Comprehension, the principle that a formula of the
-right order determines a function, is not assumed ([TYPES_DESIGN.md](TYPES_DESIGN.md), decision 6). It is the
-only rule of `PM.QThm` that tests an order, so the four readings of orders this repository distinguishes make no
-difference in this file.
+✱10·121 and ✱10·122 are built into the syntax. In Lean one half of ✱10·122 is not, that every function has an
+argument, since a type may have nothing in it there. Here each type has variables. Comprehension, the
+principle that a formula of the right order determines a function, is not assumed
+([TYPES_DESIGN.md](TYPES_DESIGN.md), decision 6). It is the only rule of `PM.QThm` that tests an order, so the
+four readings of orders this repository distinguishes make no difference in this file.
 
 ## What is in `pm-ramified-compr.mm`
 

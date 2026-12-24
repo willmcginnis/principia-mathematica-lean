@@ -1,18 +1,22 @@
 # Statement mutation: are statements tied to their proofs and to PM?
 
-A trial (the maintainer's rulings on tiered checks and on the statement-mutation trial), now standing in two
-tiers (the maintainer's ruling on checks: the full suite runs on our own machines, a small fast subset on
-time-limited remotes and on the export path). `--quick` is a step of `tests/run_all.sh` and a check an
-export must pass before upload; `--full` is part of `scripts/release_check.sh` ([Where it
-runs](#where-it-runs)).
+A *mutant* is a statement with one change. The check rejected all 23,465 mutants of 2,099 statements against their original
+proof terms, and none was undecided ([Results](#results)). From ✱9 on this check makes no comparison with PM's text
+([below](#what-this-says-about-the-tie-to-pms-text)).
 
-Lean's kernel checks every proof, so mutating a proof teaches nothing. What a kernel check does not show is
-that the statement says what it should. A statement can be weaker than intended (a premise it does not
-need, or one its proof never uses) or wrong in a way a proof can still reach. This trial asks two
-questions:
+There are two commands ([How to run](#how-to-run), [Where it runs](#where-it-runs)):
 
-- **Is each statement tied to its proof?** Change the statement a little. If the original proof still
-  goes through, the proof does not depend on the part that changed.
+- `python3 scripts/mutation/mutate.py --quick`, on a sample, is a step of `tests/run_all.sh` and a check an export must pass
+  before upload;
+- `python3 scripts/mutation/mutate.py --full`, on all the statements [that the check takes](#what-it-checks), is a step of
+  `scripts/release_check.sh`.
+
+Lean checks a proof against the statement supplied. We change the statement and ask whether the original proof still
+fits. A surviving change may be an equivalent reformulation. A proof that Lean accepts can still have a statement that
+is weaker than intended (it has a premise that it does not need, or one that its proof never uses) or wrong in another
+way. We ask two questions:
+
+- **Is each statement tied to its proof?** Change the statement a little. Does the original proof still fit?
 - **Is each statement tied to PM's text?** For ✱1–✱5 the statements are generated from the transcription
   (`scripts/gen_lean.py`), and `PM/Statements.lean` checks each one with a truth table. A misreading that
   is still a tautology passes that check. The question is whether anything else would catch it.
@@ -77,12 +81,19 @@ plain premises and the variable.
 others, is replaced by `True` (a class argument is removed) in a copy of its source file. The copy is cut
 after the theorem and compiled. A tactic proof can find another route where the term analysis sees a use.
 A copy on which Lean neither succeeds nor reports an error, because it was killed for instance, fails the run.
+For a helper in a `where` clause, the proof that calls it can fail as well, since the signature has changed. That error alone does
+not show whether the helper needs the hypothesis, so the run fails if the helper's own proof has none.
 
 **Part 2: statement mutants.** The targets are:
 
 - **✱1–✱5:** every `t…` and `pm2_7…` theorem with a statement `Thm (s… p q …)`, and ✱1·2–✱1·6 against
   `Thm`'s constructors. The definition `s…` is unfolded, and its formula is mutated.
-- **From ✱9 on** (✱9–✱25, ✱30–✱38, ✱40–✱43 and ✱50–✱54 so far): the numbered propositions `q…`, `QL.t…` and `F9.f…`.
+- **From ✱9 on** (✱9–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56 and ✱60–✱62 so far): the theorems concluding in `QThm` or `Thm9` whose
+  names begin `PM.q`, `PM.QL.t` or `PM.F9.f` and continue with a digit and then only digits and underscores. These include the 188
+  generated lifts `QL.t…` and helpers such as `q10_11_27`, so they are not the numbered assertions that
+  [PROGRESS.md](PROGRESS.md#units) counts.
+- **Not taken:** the other numbered theorems, whose name has a suffix (`q14_21_neg`, `q23_45_iff`, `F9.f9_31_printed`) or
+  stands in a namespace of its own. The full run reports 58 of them.
 
 Each statement gets a fixed family of one-change mutants:
 
@@ -95,12 +106,19 @@ Each statement gets a fixed family of one-change mutants:
 | `substOcc` | one occurrence of a variable replaced by another of the same type. This is the shape of the ebook's slip in ✱1·4, `q ∨ p` read as `p ∨ p` ([FIDELITY.md](FIDELITY.md)) |
 | `swap` | two variables of the same type exchanged throughout: a renaming of a schema, so the same proposition. Kept as a control |
 
+The first four operators descend through recognized connectives, binders and wrappers only. Variable changes use
+explicit parameters of the same type occurring in the formula. Two mutants of a statement can be the same formula, as
+where ∼p is negated and where the p in it is; each is counted.
+
 Each mutant gets two results:
 
-- **Does the original proof term check against it?** `Kernel.check` infers the proof's type once, and
-  the kernel's `Kernel.isDefEq` compares it with the mutant, after both are brought to normal form by
-  the kernel's own reductions ([below](#how-a-mutant-is-compared)).
-- **Is it a tautology?** This uses the repository's own test `F.isTaut`, evaluated by the kernel. From
+- **Does the original proof term check against it?** `Kernel.check` infers the proof's type once.
+  Where an audit of the two permits it, it and the mutant are brought to normal form by the kernel's own reductions, and
+  `Kernel.isDefEq` compares the normal forms. Otherwise the kernel checks `fun h => h` against the implication from the
+  proof's type to the mutant, as for 33 of the 36 statements of ✱9 ([below](#how-a-mutant-is-compared)). The answer is *accepted*, *rejected*, or
+  *not decided*, when the kernel is stopped before it has one ([below](#not-decided)).
+- **Is it a tautology?** This uses the repository's own test `F.isTaut`. It runs as compiled code in quick mode and by
+  kernel reduction otherwise. From
   ✱9 on the test is run on the propositional skeleton: each subformula not built by a connective
   (`(x).φx`, `φx`, …) becomes an atom.
 
@@ -110,11 +128,17 @@ tautology, and be rejected.
 
 ### How a mutant is compared
 
-The question for each mutant is whether the proof's type and the mutant are definitionally equal. The
-kernel decides it. There are two ways to ask it (`--method`; `normal` is the default):
+The question for each mutant is whether the proof's type and the mutant are *definitionally equal*: whether Lean's
+kernel takes one for the other, by unfolding definitions and computing, so that a proof of the one is a proof of the
+other. A term's *normal form* is what is left when everything in it that can be unfolded or computed has been. A
+*unit-like* type has one constructor, and that takes no data, so the kernel counts all its elements as one. The kernel
+decides the question. There are two ways to ask it (`--method`; `normal` is the default):
 
-- **`direct`**: `Kernel.isDefEq` on the two terms as they are, the tool's first method. On
-  the class and relation statements of ✱22–✱25 it is slow and memory-hungry: the statement and the
+- **`direct`**: the two terms as they are, the tool's first method. The kernel checks `fun h => h` against
+  "the proof's type → the mutant", which makes it compare the two, and it is stopped after a number of its
+  own steps ([below](#not-decided)). The figures of this page from release 10.0.0 and before were taken with
+  the same question put by `Kernel.isDefEq`, without a bound. On the class and relation statements of ✱22–✱25 it is
+  slow and memory-hungry: the statement and the
   mutant differ at one place deep inside nested definitions, and the kernel's lazy unfolding tries
   many unfoldings before it concludes "not equal". The full run with ✱25 that compared this way, on the
   Lean code and scripts of `07f82e0`, took 9142 s, 8519 s of it in these comparisons, and `/usr/bin/time` reported a
@@ -122,10 +146,12 @@ kernel decides it. There are two ways to ask it (`--method`; `normal` is the def
   spent 3452 s comparing its 24 mutants.
 - **`normal`**: each term is first brought to its normal form, and `Kernel.isDefEq` compares the two
   normal forms. The normal form is computed by the kernel's own `Kernel.whnf`, applied at the root and
-  then, recursively, in every argument, under every binder (with a fresh local variable, abstracted
+  then, recursively, in every argument, under every binder (with a local variable, abstracted
   again afterwards) and in every binder type. The work is memoized for each statement: a subterm met
   again, such as a definition's parameter used twice, is normalized once, and equal results are kept
-  as one shared copy. The proof's type is normalized once for all of its mutants.
+  as one shared copy. While one statement is treated, a binder of the same type with as many binders
+  around it gets the same variable, so what a mutant leaves unchanged under a binder is met again too. The proof's
+  type is normalized once for all of its mutants.
 
 **Why the verdicts should be the same, and how far this is shown.**
 
@@ -146,9 +172,9 @@ compare anything but the two trees, and what each needs in the terms compared:
 |---|---|---|
 | proof irrelevance (`is_def_eq_proof_irrel`) | any two proofs of the same proposition are equal | a proof: a term whose type is a proposition |
 | K-like reduction (`to_cnstr_when_K`) | a recursor of `Eq` (or any K-like type) computes on any proof of `a = a`, not only on `Eq.refl a` | a proof: the recursor's major premise (K-like types are propositions) |
-| eta for structures (`try_eta_struct`) | `S.mk t.1 … t.n` equals `t` | an application of the constructor of a structure (one constructor, no indices, not recursive) |
+| eta for structures (`try_eta_struct`) | `S.mk t.1 … t.n` equals `t` | an application of the constructor of a structure (one constructor, no indices, not recursive) to the projections of one term |
 | eta for unit-like types (`is_def_eq_unit_like`) | any two terms of a structure with no fields are equal | a term of a unit-like type, or, after eta for functions, a function into one |
-| string literals (`try_string_lit_expansion`) | a literal equals `String`'s constructor applied to its contents | an application of `String`'s constructor, a structure's constructor |
+| string literals (`try_string_lit_expansion`) | a literal equals `String.ofList` applied to its characters | an application of `String.ofList`. That is a definition, so in a normal form it is unfolded, to an application of `String`'s constructor `String.ofByteArray`; a literal equals this by eta for structures |
 
 The kernel's other rules are eta for functions, universe levels up to normalization, a Nat literal
 against `Nat.zero` and `Nat.succ` (`is_def_eq_offset`), the Nat operations on literals (`reduce_nat`),
@@ -230,15 +256,25 @@ So the run checks the normal forms for what the table needs:
 
 - **The audit.** Every subterm of both normal forms is checked, each distinct subterm once. Is it a
   proof, that is, is its type a proposition? Is its type a unit-like type, or, under its `∀`s, the type
-  of a function into one? Is it an application of a constructor of a structure? Each question is decided
+  of a function into one, and is it something else than that type's constructor? Is it an application of a
+  constructor of a structure that may be `S.mk t.1 … t.n` for some term `t`? Each question is decided
   as the kernel decides it, whatever the reducibility attributes:
   - a proof: the type of its type, reduced by `Kernel.whnf`, is a sort whose level is zero up to
     normalization. This is the kernel's `is_prop`, which reduces by its own `whnf`;
   - unit-like: its type (or the result of its type under `∀`s), reduced by `Kernel.whnf`, is a structure
-    with one constructor, no indices and no fields, as in the kernel's `is_def_eq_unit_like`;
-  - a structure's constructor: read from the head and the environment only. The head of a normal form is
+    with one constructor, no indices and no fields, as in the kernel's `is_def_eq_unit_like`. The
+    constructor itself, such as `PUnit.unit`, is not flagged: where it is the only term of a unit-like type
+    in the two normal forms, the rule has no two different terms to identify;
+  - a structure's constructor: read from the head and the environment. The head of a normal form is
     already the kernel's weak head normal form, so a constructor hidden behind a definition has been
-    unfolded.
+    unfolded. `S.mk a₁ … aₙ` is flagged unless one field `aᵢ` settles that it is not `S.mk t.1 … t.n`: a
+    field that is not of a unit-like type (nor a function into one), and whose head, under its `fun`s, is
+    not a projection `t.i` of `S`. For the normal form of `t.i`, when `t` is not itself such an application,
+    is that projection, or a `fun` over an application of it, or the constructor of another structure
+    applied to its projections, and that inner application is a subterm which is flagged on its own. This is
+    not so where `t` is a String literal, whose projections compute, so this test passes `String.ofByteArray`
+    applied to them. Its second field is a proof, and the audit flags that. A constructor that lacks a field is
+    flagged.
 
   The types themselves are inferred by `inferType` at transparency `all`, which unfolds whatever the
   kernel unfolds. Inference only has to produce some type of the subterm, and any two are
@@ -250,7 +286,7 @@ So the run checks the normal forms for what the table needs:
     `h a₁ … aₖ` (0 < k < n), so every `app` node of the tree. The head is a constructor, a variable, a
     constant without a definition (an inductive type, an axiom, a stuck recursor) or a stuck
     projection. A projection's structure argument and every argument are normalized and checked in turn;
-  - a function (`lam`): checked; its binder type and its body (under a fresh variable) in turn;
+  - a function (`lam`): checked; its binder type and its body (under a variable) in turn;
   - a projection (`proj`), stuck because its structure argument is not a constructor application:
     checked, the projection itself and then its structure argument;
   - a constant (`const`), a variable (`fvar`), a literal (`lit`): checked;
@@ -258,10 +294,10 @@ So the run checks the normal forms for what the table needs:
     unit-like nor an application; their binder types and bodies are checked;
   - metadata (`mdata`) and `let` (`letE`): `Kernel.whnf` removes metadata and reduces a `let` at the
     root, so neither survives; a loose bound variable (`bvar`) or a metavariable (`mvar`) cannot occur
-    in a closed term opened with fresh variables. If one were met, the comparison would fall back.
-- **The response.** If anything in a statement's normal forms is flagged, every comparison of that
-  statement is decided by `direct` instead, and the normal forms of its remaining mutants are not
-  computed. Such a finding costs time, never the verdict.
+    in a closed term whose binders are opened with variables. If one were met, the comparison would fall back.
+- **The response.** If anything in a statement's normal forms is flagged, the flagged comparison and all subsequent
+  comparisons of that statement are decided by `direct` instead, and the normal forms of its remaining mutants are not
+  computed. A comparison made before the finding keeps its verdict: its own two normal forms were clean.
 - **Across the mutants of a statement.** The mutants of a statement share the normal forms' state:
   the memo of normal forms, the shared copies, the set of subterms checked, and what the audit found.
   The audit holds for each comparison because of what that state may contain. A subterm is in the
@@ -271,9 +307,12 @@ So the run checks the normal forms for what the table needs:
   classified, in this statement, successfully. The shared copies only replace a term by an equal one.
   The state of a normal form that fell back (the count of steps, the flag itself) is reset for the next
   term. So for each comparison, every subterm of both normal forms has been classified successfully in
-  the statement, and none was flagged. The planted case above checks the one way this once failed.
-- **What the audit shows, and what it does not.** With a clean audit the two normal forms contain
-  nothing the table needs, at any position, and every subterm is in weak head normal form. So the
+  the statement, and none was flagged. The planted case above checks the one way this once failed. A
+  variable that stands for a binder is shared by binders of one type only, and never by two that are in scope
+  together, so what is remembered of a subterm holds wherever it is met.
+- **What the audit shows, and what it does not.** With a clean audit the two normal forms contain,
+  at any position, no proof, no term of a unit-like type but its constructor, and no constructor of a
+  structure applied as in `S.mk t.1 … t.n`, and every subterm is in weak head normal form. So the
   kernel's comparison of the two normal forms takes the trees apart in step and compares them as
   trees, up to the other rules above. Two things are not shown. First, that a proof, a constructor or a
   unit-like term that `direct` meets only inside a reduction that removes it from both normal forms
@@ -281,20 +320,42 @@ So the run checks the normal forms for what the table needs:
   kernel's algorithm finds every equality of its own relation; both methods rely on it. So this is a
   conservative syntactic check with a fallback, not a proof of transitivity. The side-by-side check
   below is the evidence for the rest.
+- **A mutant that is not well typed** may be counted as rejected if normalization succeeds. A direct type-checking error
+  leaves it undecided. The tool does not check that each mutant is well typed: the check of all of them by the kernel had not ended after
+  19 minutes when it was tried. None is known. Every operator exchanges a part for one of the same type, which keeps a
+  term well typed unless the type of another part depends on it.
 - **The result** (MEASURED, the full run under [How to run](#how-to-run), [measured
   code](#measured-code)). Nothing is flagged from ✱10 on, nor in ✱1–✱5, among 2,321,447 subterms
-  checked (1,767,312 before the partial applications were checked; the same findings). The 36
+  checked (1,767,312 before the partial applications were checked; the same findings; ✱1–✱25, with an audit
+  that flagged every constructor of a structure and every term of a unit-like type). The 36
   statements of ✱9 (`F9.f…`, PM/Found9/Star9.lean) are flagged: their normal forms contain `Reading.mk` (a reading of ✱9 is a structure) and `PProd.mk` and `PUnit.unit` (from Lean's
   compilation of the recursive definitions they unfold to). No proof is flagged anywhere. All 488 of
   their mutants, and 34 of their 36 controls, are decided by `direct`, which takes 0.3 s for them. These
   522 are all the fallbacks of the run, the same number as on `28757e6`, before the failed
   classifications were fixed: no comparison outside ✱9 meets a subterm whose classification fails, so
   that fault decided no comparison of the full run.
+- **Why the statements from ✱38 on used to fall back.** The kinds of ✱38 are an inductive type `Arg`
+  (PM/Star38.lean), and what a symbol of a kind is, and how it is eliminated, are recursive functions on it.
+  Lean compiles these to `Arg.rec` with pairs, so for a kind that is a variable the normal forms contain
+  `PProd.mk` and `PUnit.unit`. The audit flagged both wherever they stood, and in release 10.0.0 all 2,331
+  mutants of the 387 statements of ✱38, ✱40–✱43 and ✱50–✱54 were left to `direct`. There, as on
+  ✱22–✱25, the kernel unfolds two terms that differ at one place in many different orders. 1383 s of
+  that run went into it, 614 s of them into ✱40·42, and on seven statements of ✱55 it did not finish. These
+  pairs are not of the form `S.mk t.1 … t.n`, and `PUnit.unit` is the only term of its type there, so the
+  audit now passes them, and the normal forms decide: ✱40·42 in 1.0 s, ✱55·43, which `direct` did not
+  finish, in 4.3 s. Only 33 of the 36 statements of ✱9, with 479 mutants, are still decided by `direct`: their
+  normal forms contain `PProd.mk` applied to a `fun` over a projection, which the audit does not tell from that form.
 - **The planted cases.** The run fails unless the audit flags a proof (`rfl`, which normalizes to
-  `Eq.refl`), a structure constructor (`Subtype.mk`), a unit-like term (`PUnit.unit`), the first
+  `Eq.refl`), five uses of `Prod.mk` (on the projections of its argument, the same with a `fun` around one, the
+  same with a field of a unit-like type, the same with one that is a function into such a type, and one that lacks a
+  field), the first
   witness's projection `b.proof` as a proof, the second witness's variable `h` as a proof, and two
   projections of a unit-like type, one plain (`PMNfTest.unitProjection`) and one whose type is `PUnit`
-  behind an irreducible definition (`PMNfTest.hiddenUnitProjection`). It also fails unless the
+  behind an irreducible definition (`PMNfTest.hiddenUnitProjection`). It fails if the audit flags `Prod.mk`
+  on the projections in the wrong order or on a literal, `Subtype.mk` on a literal, or `PUnit.unit`; the
+  kernel must find the first four uses of `Prod.mk` equal to their argument, and these not. It fails if a flagged
+  constructor, projection or closed proof is not flagged again when it comes back in a second statement. It fails if two nested
+  binders of one type are given one variable, or if a proof bound beside a number is not flagged. It also fails unless the
   comparison of each witness takes `direct`'s verdict, and unless each of the third witness's three
   propositions, normalized in one state in that order, falls back to `direct`. The run records all of
   it (record `selfTest`: for each of the first two witnesses `direct` true, the normal forms with the
@@ -307,11 +368,12 @@ So the run checks the normal forms for what the table needs:
   the hidden projection (both checked). A copy of the tool of `608ba9d` that enters a subterm in the set of
   subterms checked before its classification, as before, fails on the third proposition (checked).
 
-**The bound.** A comparison also falls back to `direct` in two other cases. One is a normal form that
+**The bound on a normal form.** A comparison also falls back to `direct` in two other cases. One is a normal form that
 needs more than 200,000 steps, where a step is a call of `Kernel.whnf` on a term not met before in the
 statement. The other is a kernel error. No verdict therefore depends on the bound. The bound counts
 steps rather than seconds, so the fallbacks are the same from run to run. The largest normal form of
-the full run needs 968 steps (✱25·491), and no comparison reaches the bound. A planted case checks that a
+the full run on `608ba9d` needs 968 steps (✱25·491), that of the run on `46ccd5b` 11,647 (✱42·22), and no
+comparison reaches the bound. A planted case checks that a
 bound of three steps stops a term needing more. `PM_MUTATION_NF_BUDGET` sets another bound.
 
 **The check that the verdicts are the same** (MEASURED, on the Lean code and scripts of `608ba9d`, the
@@ -346,8 +408,32 @@ the 30 hypotheses of the check theorems, and three hypotheses whose types change
 Every mutant compared in these checks is rejected by both methods, and every control is accepted by
 both. So the agreement on "accepted" rests on the 999 controls, since no mutant is accepted.
 
-`tests/test_statement_mutation.py` reruns the side-by-side check on a fixed sample of 16 statements, one
-from each module with mutants (about 20 s). That test is part of `tests/run_all.sh`.
+**The same check from ✱38 on** (MEASURED, the scripts of `9df6aab`). The full run of release 10.0.0
+decided 2,331 mutants of ✱38–✱54 by `direct`, without a bound. The full run on `9df6aab` decides them on
+their normal forms, and gives the same verdict on each, and on each control. The two runs
+agree on every mutant they share, 21,466 of 1,854 statements: text, verdict and tautology result. For
+✱55 there is the direct comparison made without a bound when the chapter was added: 542 mutants of 72 statements,
+and 150 of the other seven before it was stopped. The normal forms give the same verdict on all 692.
+
+For the seven statements of ✱55 that did not finish, and ✱40·42, `--compare-methods` with the bound of
+20,000,000 steps gives both verdicts on 429 of 501 mutants, with no disagreement. On the other 72 `direct` was
+stopped. 17 of these have a verdict from the runs without a bound; for 55, all of ✱55, the normal forms are the
+only judge.
+
+| | Mutants | `direct` stopped | `direct` | `normal` |
+|---|---|---|---|---|
+| ✱40·42 | 30 | 15 | 262 s | 2.0 s |
+| ✱55·232 | 17 | 3 | 108 s | 1.7 s |
+| ✱55·233 | 12 | 3 | 116 s | 1.2 s |
+| ✱55·43 | 34 | 4 | 174 s | 4.8 s |
+| ✱55·431 | 109 | 17 | 1753 s | 21.9 s |
+| ✱55·44 | 241 | 20 | 1458 s | 46.7 s |
+| ✱55·632 | 25 | 4 | 503 s | 4.7 s |
+| ✱55·64 | 33 | 6 | 496 s | 6.0 s |
+
+`tests/test_statement_mutation.py` reruns the side-by-side check on a fixed sample of 19 statements (about 20 s). The
+sample takes 16 statements through ✱25, one per module except `PM.Star12`, and ✱38·1, ✱50·1 and ✱55·1. That test is part
+of `tests/run_all.sh`.
 
 **Time by chapter** (MEASURED, [measured code](#measured-code)). The time spent comparing, normal forms
 and their audit included:
@@ -396,9 +482,85 @@ Their mutants are checked against the proof term only.
 Only a tautology can have a proof at all, since ✱1–✱5 is sound (`PM.sound`). The tautological mutants are
 therefore exactly the ones a proof by decision procedure could still prove.
 
+### Not decided
+
+A direct comparison can take the kernel hours, and many gigabytes of memory. So it is stopped, and
+the mutant is then **not decided**: nothing is known of it. It is not counted as rejected, nor as accepted.
+Quick and full list undecided mutants with reasons, by statement. Comparison mode reports aggregate stops, for each
+module. In quick and full one that
+`scripts/mutation/expected.json` does not list under `undecided` makes the run fail, and so does, in `--full`,
+one listed there that is decided after all.
+
+**There are none**: 23,465 mutants and 2,099 controls of ✱1–✱5 and ✱9–✱62 are all decided, and the list is
+empty (MEASURED, the full run on `86fe081`, [Results](#results)).
+
+What stops the kernel:
+
+- **Its own steps**, with the default bound of 20,000,000 for one comparison (`--direct-steps N` sets another, 0 none). A step is
+  one entry into the kernel's type inference, weak head reduction or comparison. The kernel counts them itself, for
+  the option `maxHeartbeats`; no clock and no measure of memory enters, so the same comparison stops at the same step
+  on every machine with the same Lean. The count runs on from one check to the next within a thread, so each
+  comparison is given a task of its own.
+- **Memory**, 8000 MB for the meta-program (`lean -M`). A kernel comparison that meets it is not decided, for that
+  reason; if Lean meets it anywhere else, the run stops and fails. This does depend on the machine, and is there
+  so that the system does not kill the run. The side-by-side check below, in which the kernel was stopped 72 times,
+  had a maximum resident set of 2.2 GiB.
+- **Any other error of the kernel**, recursion too deep for the stack for instance. Up to release 10.0.0 an error
+  of the kernel in a direct comparison was counted as a rejection.
+
+The bound applies to `direct` only. The comparison of two normal forms has none: with a clean audit it takes
+two trees apart in step. Nor has a single step of a normal form, a call of `Kernel.whnf`, a bound of its own: a
+statement whose reduction alone runs on would still hold up the run.
+
+The bound is not what makes the check finish. With the bound alone, and every mutant left to `direct`, 15 of the
+30 mutants of ✱40·42 and 4 of the 34 mutants of ✱55·43 would not be decided (MEASURED; the side-by-side check
+from ✱38 on, below). Planted cases check it in every run: two comparisons that need more than 1000 steps, of an
+equal and an unequal pair, are not decided with that bound, are accepted and rejected with the bound of the run,
+and do not use up the steps of the next one.
+
 ## Results
 
-Results are from the full run on `608ba9d` (`mutate.py --full`; [measured code](#measured-code)),
+The last full run is on the Lean code and scripts of `86fe081`, with ✱1–✱5 and ✱9–✱62. It exited 0, "statement mutation:
+no unexpected finding":
+
+| | Statements | Mutants | Rejected by the proof term | Accepted | Not decided |
+|---|---|---|---|---|---|
+| ✱1–✱5 | 198 | 4668 | 4668 | 0 | 0 |
+| ✱9–✱54 | 1656 | 16798 | 16798 | 0 | 0 |
+| ✱55 | 79 | 1013 | 1013 | 0 | 0 |
+| ✱56 | 47 | 436 | 436 | 0 | 0 |
+| ✱60 | 47 | 230 | 230 | 0 | 0 |
+| ✱61 | 44 | 247 | 247 | 0 | 0 |
+| ✱62 | 28 | 73 | 73 | 0 | 0 |
+
+The rows up to ✱56 have the counts of release 11.0.0's full run. Part 1 finds none of 7690 hypotheses unused in 6755
+theorems. It compiled 1034 copies, each with one hypothesis replaced by `True` or one class argument removed (805 in tactic
+proofs, 229 sampled from term proofs), and none is accepted; 227 hypotheses cannot be edited in the source. Of the ✱1–✱5
+scripts, all 193 controls compile, and none of 1155 tautological mutants and 439 others does. 58 numbered theorems with a
+suffix or in a namespace of their own are not taken. The run took 2583 s with 2 jobs, 912 s of it in the meta-program, on a
+machine doing other work. After `86fe081` release 12.0.0 changes the Lean code in three ways: comments, two steps in the
+proof of `even_` (PM/WithoutRed/Tagged.lean), and a message that Checks/LedgerCheck.lean prints.
+
+The files on classes of p. 60, the map of ✱30 to ✱38, and PM/Types/, on typical ambiguity and significance, have no
+statement that Part 2 takes. Part 1 takes their theorems. For release 11.0.0 the search for a hypothesis in a proof
+was changed: a subterm that occurs at many places is searched once. In the proofs of that map subterms are repeated so
+often that the quick run took 727 s without the change, and 31 s with it, on a machine doing other work. The 7519
+records of the two runs are the same but for their times.
+
+The run before it, on `a6a6271`, is that of release 11.0.0, without ✱60 to ✱62 and PM/Types/: 6232 theorems with 7034
+hypotheses, 972 such copies, and 22,915 mutants of 1,980 statements. It took 2609 s with 2 jobs. The one before that,
+on `b6e1e79`, has the same mutants as that of `a6a6271` with the same verdicts. It was made without the classes and
+the map: 5554 theorems with 6258 hypotheses, and 829 such copies. It took 2312 s with 2 jobs, with a maximum resident
+set of 1.2 GiB. The run on `46ccd5b`, earlier still, was made before the tool pinned which mutants there are and asked
+for a verdict of each recompilation. It has the same mutants, with the same verdicts and tautology results. An earlier
+run, on the scripts of `9df6aab` and without ✱56, gave the same verdict on each of its 22,479 mutants. It took 2560 s
+with 4 jobs, 921 s of it in the meta-program; release 10.0.0's, without ✱55, had taken 5037 s with 8 jobs, 2380 s of
+it in the meta-program. The comparisons of the statements that both have took 1793 s in the older and 207 s in the
+newer.
+
+The rest of this section describes earlier runs, which looked at the results in more detail.
+
+Results below are from the full run on `608ba9d` (`mutate.py --full`; [measured code](#measured-code)),
 comparing on normal forms, with ✱1–✱25 included. It ran to completion and exited 0: "statement mutation:
 no unexpected finding". It took 11 min 43 s with 8 jobs
 ([below](#how-to-run)). A later full run, on the Lean code of `1b3c4e6`, in which eight proofs are
@@ -450,7 +612,8 @@ Part 1, on the whole of that release, finds none of 3,416 hypotheses unused in 3
 has been replaced by `True` and recompiled.
 
 ✱40–✱43 came later still. In release 8.2.0 they were run alone: 152 statements and 595 mutants, none accepted by the proof
-term. For these the comparison on normal forms gives up, so all were compared directly. The term analysis of Part 1, on the
+term. The audit of the normal forms, as it then was, flagged these, so all were compared directly
+([why](#how-a-mutant-is-compared)). The term analysis of Part 1, on the
 whole of that release, finds none of 4,528 hypotheses unused in 4,374 theorems.
 
 ✱50–✱52 were run alone in the same way in release 9.0.0: 137 statements and 1,028 mutants, none accepted by the proof term. The
@@ -458,6 +621,12 @@ term analysis of Part 1, on the whole of that release, finds none of 5,064 hypot
 
 ✱53 and ✱54 were run alone in the same way in release 10.0.0: 85 statements and 659 mutants, none accepted by the proof term.
 The term analysis of Part 1, on the whole of that release, finds none of 5,559 hypotheses unused in 5,102 theorems.
+
+✱55 and ✱56 came after that release, and their 126 statements are in the full runs of release 11.0.0 and later. A first run
+on ✱55 alone, comparing directly, did not finish on seven (✱55·232, ✱55·233, ✱55·43, ✱55·431, ✱55·44, ✱55·632 and ✱55·64).
+
+✱60, ✱61 and ✱62 were first run alone, on normal forms, before the full run at the head of this section, which has the same
+numbers of statements and mutants for them, and the same verdicts.
 
 Mutants by operator, with the number that are tautologies:
 
@@ -497,22 +666,42 @@ all 1186 tautological mutants of ✱1–✱5.
 | harmless: PM's own superfluous premise | an unused hypothesis that PM's statement also has (cite the page) | none |
 | our transcription weaker or stronger than PM | an unused hypothesis PM does not have, or a mutant accepted because our statement says less than PM's | none |
 | a proof that does not use what it claims | an unused hypothesis the docstring or ledger says is used | none |
-| decision procedure instead of PM's derivation | a tautological, non-renaming mutant whose proof script still compiles | none |
+| a script that may decide the formula instead of following PM's derivation | a tautological, non-renaming mutant whose proof script still compiles | none |
 | equivalent mutant | a renaming (`swap`), or a mutant definitionally equal to the statement | 14 script-level `swap`s in the run above; none in the run on the Lean code of `1b3c4e6` |
 
 Findings that have been examined are listed, with their category, in `scripts/mutation/expected.json`.
 Anything else makes the run fail, and so does an entry that `--full` no longer finds.
 
+A part of the check should not fall away unseen:
+
+- **Which statements and mutants there are.** The same file has, for each module, the number of statements, the number of
+  mutants, and a digest of which they are: the name of each statement, and the operator, the number and the text of each
+  mutant. `--full` fails on any difference, and `--quick` on one in its sample. Equal numbers would not do, since one
+  mutant could be lost and another gained. After a chapter is added, the run fails and prints what to put in the file.
+  `tests/test_statement_mutation.py` compares the numbers of statements with the source files, without Lean.
+- **In every mode,** `--compare-methods` included, a statement without a mutant fails the run, and so does one whose own
+  record gives another number of mutants than there are, and a statement or a mutant with two records.
+- **What counts as a rejection by a proof script.** Only an error of Lean's in the theorem. The run fails if whether a mutant
+  of ✱1–✱5 is a tautology is not known, or if the mutant has no source or one with a part that was not rendered; if there is
+  an error in the mutant's own definition, or outside the statements; if Lean panics, or ends in any other way than with
+  exit code 0 and no error or 1 and an error; and if Lean stops at a limit of its own (steps, recursion, memory). Before
+  release 11.0.0 the tool looked only at how Lean ended, and only where a hypothesis is replaced.
+
 ### What a survivor would mean
 
-- **An unused hypothesis.** The theorem holds without it. Either PM's statement has the premise too
-  (harmless; the page should be cited), or our transcription added it (weaker than PM), or a docstring or
-  ledger row claims a use the proof does not make.
+An unused binder or surviving script calls for inspection.
+
+- **An unused hypothesis.** The proof does not use it, so the theorem holds without it. PM's statement may have the
+  premise too (harmless; the page should be cited), our transcription may have added it (weaker than PM), or a docstring
+  or ledger row may claim a use the proof does not make.
 - **A mutant accepted by the proof term.** The mutant is definitionally equal to the statement: the
   operator produced an equivalent formula, or the statement's definition is looser than it reads.
-- **A tautological, non-renaming mutant accepted by the proof script.** The script decides the formula
-  rather than following PM's derivation. That is a fidelity question for the proof, not a wrong statement.
-- **A non-tautology accepted by anything.** Soundness is broken. This is an alarm.
+- **A tautological, non-renaming mutant accepted by the proof script.** The script may decide the formula rather than
+  follow PM's derivation, or it may prove an equivalent reformulation. That is a question about the proof, not a wrong
+  statement.
+- **A non-tautology.** A verified proof of a non-tautology in ✱1–✱5 would contradict soundness (`PM.sound`). From ✱9 on the
+  propositional skeleton may omit reasoning essential to the proof, so a mutant whose skeleton is no tautology can have
+  one.
 
 ### What this says about the tie to PM's text
 
@@ -525,11 +714,10 @@ The other 23 are mutants of the primitive propositions ✱1·2–✱1·6. They h
 check is their only check here. That check ties each constructor to the definition `s1_…` it is declared
 with, and to nothing more: no replay derives a primitive proposition.
 
-What ties the statement to the printed text itself is the generator from `data/vol1.jsonl`. Mutation
-cannot check that. `tests/test_regeneration.py` does: it runs the generators in a scratch copy and
-requires `PM/Statements.lean`, `PM/QuantLift.lean` and every other generated file to come out byte for
-byte as committed. It fails on a line added by hand to any of them, and on a formula of `data/vol1.jsonl`
-changed without regenerating.
+The statements of ✱1–✱5 are generated from `data/vol1.jsonl`. `tests/test_regeneration.py` checks that the committed
+generated files agree byte for byte with regeneration from the repository's data. It fails on a line added by hand to any
+of them, and on a formula of `data/vol1.jsonl` changed without regenerating. Agreement of that data with the printed text
+is a separate question, which neither check asks.
 
 From ✱9 on the statements are written by hand, with PM's formula quoted in each docstring. This trial
 does not compare them with the text.
@@ -539,14 +727,17 @@ No fidelity problem was found.
 ## How to run
 
 ```
-python3 scripts/mutation/mutate.py --quick   # about 10 s idle, under a minute loaded; in tests/run_all.sh
-python3 scripts/mutation/mutate.py --full    # about 12 minutes with 8 jobs, see below (--jobs N); in scripts/release_check.sh
+python3 scripts/mutation/mutate.py --quick   # 31 s in release 11.0.0, on a machine doing other work; in tests/run_all.sh
+python3 scripts/mutation/mutate.py --full    # about 43 minutes with 2 jobs, see Results (--jobs N); in scripts/release_check.sh
 python3 scripts/mutation/mutate.py --compare-methods [--modules M,…] [--only D,…] [--skip D,…]
 ```
 
+`--direct-steps N` sets the bound of a direct comparison in any of them ([Not decided](#not-decided)).
+
 `--method direct` makes `--quick` or `--full` compare the old way ([How a mutant is
 compared](#how-a-mutant-is-compared)). `--compare-methods` runs Part 2 with both comparisons on every
-mutant and exits 1 if they differ anywhere. It runs on all of Part 2 or on the given modules or
+mutant and exits 1 if they differ anywhere, if a module or declaration asked for has no statement, or if no mutant has
+two verdicts. Where `direct` is stopped there is nothing to compare with, and the report counts these mutants apart. It runs on all of Part 2 or on the given modules or
 declarations, and it takes as long as `direct` does (see the table there).
 
 Both modes first run `lake build` on the modules the meta-program imports (`PM`, `Checks.PinnedStatements`).
@@ -577,7 +768,8 @@ normal forms' step counts (`normalStepsMax`) in the 13 statement records, and th
 the audit's node count (`auditNodes`, 0 under `direct`) in the timing record (10 s and 9 s; [measured
 code](#measured-code)).
 
-`--full` runs everything above. With ✱1–✱25, comparing on normal forms, it measured 703 s, 11 min 43 s,
+`--full` runs everything above. Its time with ✱62 is given under [Results](#results). With ✱1–✱25, comparing on
+normal forms, it measured 703 s, 11 min 43 s,
 with `--jobs 8` (the default on an 8-core machine; [measured code](#measured-code)), on a machine doing
 nothing else. These are the figures of one run, not a bound:
 
@@ -631,7 +823,8 @@ A few statements took most of it, each with 6 to 52 mutants: ✱25·431 3452 s a
 For that whole run, `/usr/bin/time -v` reported a maximum resident set of 23,093,504 kB (about 22 GiB),
 247 million major page faults and 118% CPU.
 
-Both modes exit 1 on any finding not in `expected.json`, or if a control, a planted case or the seeded
+Both modes exit 1 on any finding not in `expected.json`, a mutant that is not decided included, or if a control, a
+planted case or the seeded
 case fails. Working files go to `.lake/mutation/`.
 
 ## Where it runs
@@ -654,11 +847,10 @@ What is wired now:
     was skipped and why, and for a commit that has the tool the option fails the check.
 - **`--full` is run by hand**, in `scripts/release_check.sh`, with the other long checks, which from release
   5.0.0 on must pass before a release is pushed ([VERIFICATION.md](VERIFICATION.md#the-long-checks)). That means all of Part 2 and the
-  re-elaboration. The re-elaboration is the part that can tell a proof by PM's derivation from a proof by
-  decision. With ✱25 it measured 11 min 43 s with 8 jobs, comparing on normal forms (2 h 32 min the
-  earlier way; [measured code](#measured-code), above), and it runs on our own machines only.
+  re-elaboration, which can show that a script proves more formulas than its statement. It runs on our own machines only ([its time](#results)).
 - **Hypothesis recompilation stays part of `--full`** (the maintainer's ruling 68). The
   recommendation called it optional: it found nothing beyond the term analysis. It took 313 s in the run on
   `608ba9d`, with ✱25, and costs only time on our own machines.
-- **The link to PM's text** that mutation cannot check is now `tests/test_regeneration.py`, a test in
-  `tests/run_all.sh` ([above](#what-this-says-about-the-tie-to-pms-text)).
+- **The generated statements** are compared with their data by `tests/test_regeneration.py`, a test in `tests/run_all.sh`.
+  Whether that data agrees with the printed text is a separate question
+  ([above](#what-this-says-about-the-tie-to-pms-text)).

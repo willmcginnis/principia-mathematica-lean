@@ -220,7 +220,7 @@ Later numbers write their classes of classes as defining expressions and use `α
   of a relation (✱21·072); in an extensional expression P̆ can be put for it (`qcnvAt`), by ✱31·12 and ✱21·57
   proved for such expressions (`qrel21_57`).
 - ✱54·02: 2 = α̂{(∃x, y) . x ≠ y . α = ι'x ∪ ι'y}, the same way, with ✱22's ∪ (`clsUnion`, PM/Star22.lean).
-- ✱60·01: Cl = κ̂α̂{κ = β̂(β ⊂ α)}, a relation of a class of classes to a class. β̂(β ⊂ α) is a defining
+- ✱60·01: Cl = κ̂α̂{κ = β̂(β ⊂ α)}, a relation of a class of classes to a class (PM/Star60.lean). β̂(β ⊂ α) is a defining
   expression as above; κ = β̂(β ⊂ α) needs identity of classes of classes (below), and κ̂ a relation
   whose referent is a class of classes.
 
@@ -294,6 +294,22 @@ for them. So ✱52·4 has ι'Λ, the class whose only member is the null class, 
 What ✱53 and ✱54 add (PM/KindCouples.lean and the files of the two chapters): 0 and 2 as classes of classes of things of any kind.
 ✱53·24 has the Λ of two types, Λ ∩ Cls for κ and the Λ in ι'Λ, as PM remarks (p. 371), and ✱53·221 has ι'ι'x, the class whose only
 member is ι'x.
+
+What ✱55 adds (PM/KindPairs.lean and PM/Star55.lean): x ↓ y for things of any two kinds, the relations x↓ and ↓y, whose referents are
+couples, and classes of couples such as ↓x''α. ✱55·224 has ι'(x ↓ y), the class whose only member is the couple.
+
+What ✱56 adds (PM/KindPairClasses.lean and PM/Star56.lean): 2̇, a class of relations between things of any two kinds, 2ᵣ, a class of
+relations between things of one kind, and 0ᵣ, the description ι'Λ̇; D̆''1, ᗡ̆''1 and C̆''2, which are classes of relations had from
+classes of classes; and ṡ'μ for a class μ of couples (✱56·4).
+
+What ✱60 and ✱61 add (PM/KindParts.lean, PM/Star60.lean and PM/Star61.lean): Cl and Cl ex, relations of classes of classes to classes
+of things of any one kind, and Rl and Rl ex, the same for relations of things of any two kinds. For a class α of things of any one
+kind, Cl'α is the class β̂(β ⊂ α) when a predicative function gives α. Cls² and Cls³ are Cl'Cls and Cl'Cls². Cl''κ is there for a class
+κ of classes.
+
+What ✱62 adds (PM/KindReferents.lean and PM/Star62.lean): ∈ as a relation of things of any kind to classes of them; ∈², a relation of
+things to classes of classes of them; ∈_∈, a relation of classes to classes of classes, which is s; ∈̆ ❘ ∈, a relation between
+classes; ∈ ↾ κ for a class κ of classes; and sg'(P ❘ ∈), a relation of classes to classes.
 
 Not built yet: the analogues of the rest of ✱20–✱25 for classes of classes, each by repeating the proof as p. 206 says, and
 those of the rest of ✱30–✱37.

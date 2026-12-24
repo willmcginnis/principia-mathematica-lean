@@ -130,8 +130,10 @@ per-declaration tags, which we did not verify. The project also states 404 asser
 of them with proofs, all in its shallow part (no denominator here).
 
 ⁵ For ✱1–✱5 its rules are ✱1·1, ✱1·11 and ✱1·2–✱1·6. Its ramified system has 20 rules, each labelled with a PM
-number, among them ✱12·1 and ✱12·11 (the axiom of reducibility); we have not checked them against PM's own list
-of primitive propositions. 59 PM numbers have deep proofs that take an extra hypothesis that is never discharged,
+number: the same seven, ✱9·1, ✱9·11–✱9·13, ✱10·1, ✱10·11, ✱10·121, ✱10·122, ✱11·07, ✱11·1, ✱11·11, ✱12·1 and ✱12·11 (the
+axiom of reducibility). By their numbers, those of ✱1, ✱9 and ✱12 and ✱11·07 are primitive propositions of PM, those of ✱10
+are primitive in ✱10's alternative method (p. 144), and ✱11·1 and ✱11·11 are propositions that PM proves from ✱10·1 and
+✱10·11 (p. 159). We have not compared what each rule says with the print. 59 PM numbers have deep proofs that take an extra hypothesis that is never discharged,
 such as an assumption about carrying reducibility across scopes; those are counted as not proved, unless the
 same number has another, unconditional proof.
 
@@ -159,7 +161,7 @@ leaves tacit), `pm-lines+extra` that it also uses at least one that PM does not 
 propositions in each that are proved as rules (✱20·62, ✱20·633, ✱21·62, ✱21·633, all `pm-lines`), less ✱20·59.
 ✱20·631, ✱20·632, ✱21·631 and ✱21·632 concern significance and are built into the syntax, so they are not counted.
 ✱20·4, ✱20·41, ✱21·4 and ✱21·41 use classes of classes (✱20·03, ✱20·08, ✱20·081, ✱21·03, ✱21·08–✱21·083), built
-as printed. Not done: ✱14·3 as printed; ✱30 onward (✱22–✱25, ✱30–✱38, ✱40–✱43 and ✱50–✱54, proved after this row's commit `27b4f85`, are not
+as printed. Not done: ✱14·3 as printed; ✱30 onward (✱22–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56 and ✱60–✱62, proved after this row's commit `27b4f85`, are not
 counted in the row: [PROGRESS.md](PROGRESS.md)); whether, with comprehension and without reducibility, the matrix
 style with the p. 55 reading proves p. 171 (1)'s existential (in that system no two styles of predicativity prove the
 same formulas at every variable family, as schemas uniform in the variable family show: `styles_not_equiv`,
@@ -196,6 +198,19 @@ and `n10_253_alt`, whose proof uses `n10_11`, states PM's equivalence. All three
 **Of the deep formalizations in this table, l-pommeret's has proofs in the latest chapters.** Its ramified
 system includes ✱12·1 and ✱12·11. We built it at `3fb187a`. It records per proposition whether a proof
 follows PM's; our ledgers record what PM gives for each proof and what the Lean proof uses.
+
+**How types are treated.** Two of the deep formalizations in the table have PM's types and ✱12·1 and ✱12·11: l-pommeret's, as
+we read it at `3fb187a`, and ours.
+
+| | l-pommeret | ours |
+|---|---|---|
+| Types | individuals; propositions of each order; functions of any number of arguments, with the order of their values and an excess | individuals; functions of one and of two arguments, with an excess; no type of propositions |
+| Formulas | finite data, each with its order; a variable is a place in a list of types | built with functions of the host language (`QF`). Beside them there is a finite calculus (`PM/Types/Finite.lean`), into which the proofs of the library are not carried |
+| Typical ambiguity | many theorems have the types as parameters, so that one Lean proof serves many types. `TypicalAmbiguityToy.lean`, which calls itself an isolated architecture test, declares one formula once, with its type as a parameter, puts it at two types, and proves that the two types differ. It says that it does not claim that PM's convention "has already been reconstructed in full". We found no theorem there that turns a proof at one type into a proof at another | the propositions have the types as parameters, likewise; and there are theorems that turn a proof into one at higher types ([TYPICAL_AMBIGUITY.md](TYPICAL_AMBIGUITY.md)) |
+| Significance | ✱10·121 and ✱10·122 are kept as statements of their own kind, each with a rule that gives it for every typed formula φx̂ with one place for an apparent variable and any number of real variables | ✱10·121 and ✱10·122 have no rule and are not proved. ✱10·121 is built into the syntax, which fixes the types of arguments. Of ✱10·122 one half is, and its converse is not, since a type may have nothing in it. For a small part of the signs there are the conditions for a formula printed without types ([SIGNIFICANCE.md](SIGNIFICANCE.md)) |
+| ✱63–✱65 | PM's text is recorded, and no proposition of these numbers is derived in its ramified system; its files say that relative types are not yet defined in the syntax | not formalized |
+
+Its finite formulas are nearer to PM's page than ours are, and it has types that ours lacks.
 
 **Where proofs go beyond PM's citations.** At least four projects in the table, ours among them, record
 something about this, each in its own way:

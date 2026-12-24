@@ -140,4 +140,6 @@ def main : MetaM Unit := do
 
 end StatementList
 
+-- one command prints every statement, so the time that Lean allows for one command is not enough
+set_option maxHeartbeats 0 in
 run_meta StatementList.main

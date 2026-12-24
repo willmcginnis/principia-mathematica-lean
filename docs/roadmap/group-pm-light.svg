@@ -161,16 +161,16 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="610.0" y="662.9" font-size="13" font-weight="700" class="t1">✱40–✱56: products and sums</text>
 <text x="610.0" y="680.6" font-size="13" font-weight="700" class="t1">of classes; unit classes and</text>
 <text x="610.0" y="698.3" font-size="13" font-weight="700" class="t1">couples, including ✱54·43</text>
-<circle cx="615.0" cy="714.9" r="4.25" class="spo"/>
-<path d="M615.0,709.9 A5,5 0 0 1 615.0,719.9 Z" class="sp"/>
-<text x="626.0" y="718.9" font-size="12" class="t2">in progress · size L</text>
+<circle cx="615.0" cy="714.9" r="5" class="sd"/>
+<text x="626.0" y="718.9" font-size="12" class="t2">done · size L</text>
 <text x="610.0" y="736.9" font-size="12" class="t2">needs: ✱30–✱38, classes of</text>
 <text x="610.0" y="753.3" font-size="12" class="t2">classes</text>
 <text x="42.0" y="808.9" font-size="13" font-weight="700" class="t1">✱60–✱74: sub-classes,</text>
 <text x="42.0" y="826.6" font-size="13" font-weight="700" class="t1">relative types; one-many</text>
 <text x="42.0" y="844.3" font-size="13" font-weight="700" class="t1">and one-one relations</text>
-<circle cx="47.0" cy="861.0" r="4.25" class="sno"/>
-<text x="58.0" y="865.0" font-size="12" class="t2">not started · size L</text>
+<circle cx="47.0" cy="861.0" r="4.25" class="spo"/>
+<path d="M47.0,856.0 A5,5 0 0 1 47.0,866.0 Z" class="sp"/>
+<text x="58.0" y="865.0" font-size="12" class="t2">in progress · size L</text>
 <text x="42.0" y="883.0" font-size="12" class="t2">needs: ✱40–✱56</text>
 <text x="326.0" y="808.9" font-size="13" font-weight="700" class="t1">✱80–✱88: selections, with</text>
 <text x="326.0" y="826.6" font-size="13" font-weight="700" class="t1">the multiplicative axiom as</text>

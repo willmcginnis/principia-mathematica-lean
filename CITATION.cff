@@ -23,16 +23,16 @@ abstract: >-
   relations, the logic of relations, and products and sums of classes:
   Part I of Volume I, ✱1–✱43, but for the exceptions listed in
   docs/PROGRESS.md; and, of Part II, identity and diversity as relations,
-  unit classes, 1 as the class of all unit classes, and cardinal couples
-  (✱50–✱54), 87 of whose 222 propositions have a premise that PM does not
-  print.
+  unit classes, 1 as the class of all unit classes, and cardinal and ordinal
+  couples (✱50–✱56), 142 of whose 348 propositions have a premise that PM
+  does not print.
 authors:
   - family-names: McGinnis
     given-names: Will
 repository-code: "https://github.com/willmcginnis/principia-mathematica-lean"
 license: "MIT OR Apache-2.0"
-version: "10.0.0"
-date-released: "2026-12-23"
+version: "12.0.0"
+date-released: "2026-12-24"
 # version and date-released name the newest versioned release of CHANGELOG.md, the version of the record
 # (tests/test_record_version.py checks it); the export names are versioned apart (docs/VERSIONING.md).
 keywords:

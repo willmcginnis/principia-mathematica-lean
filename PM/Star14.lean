@@ -469,8 +469,8 @@ theorem q14_145 [Reducibility S] (φ ψ : V α → QF V) (a : V α) :
     _ ⊃ desc2 φ ψ fun b c => ident b c := qiffMpr (q14_112 φ ψ fun b c => ident b c)  --   and ✱14·112
 
 /-- ✱14·15 `⊢ :. (ιx)(φx) = b . ⊃ : ψ{(ιx)(φx)} . ≡ . ψb`. In (1), ✱13·195 needs `c = b . F c`, so the
-    factors are commuted (✱4·3) under (∃c) by ✱10·11·281. (2) is `qdescAt`: ✱14·1, ✱13·192, and the
-    step PM leaves tacit between them (✱14·272's argument). -/
+    factors are commuted (✱4·3) under (∃c) by ✱10·11·281. (2) has the steps of `qdescAt`, written out
+    here: ✱14·1, ✱13·192, and the step PM leaves tacit between them (✱14·272's argument). -/
 theorem q14_15 [Reducibility S] (φ ψ : V α → QF V) (b : V α) :
     QThm S (imp (desc φ fun z => ident z b) (iff (desc φ ψ) (ψ b))) :=
   let F : V α → QF V := fun c => fiff φ fun x => ident x c

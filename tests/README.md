@@ -16,6 +16,8 @@ request. Each test was checked to fail when its mistake is put back.
 | (the statements where the axiom of reducibility enters must change only deliberately: a Metamath export of ✱9–✱13·101 is checked against them) | `Checks/PinnedStatements.lean`: ✱12·1, ✱12·11 and ✱13·101 as stated, and ✱13·01's definition, on which ✱13·101's strength rests |
 | (the list of axiom users must change only deliberately) | `test_axiom_users.py` against `expected_axiom_users.txt` |
 | (the declarations used at a universe level above `Type` must change only deliberately) | `test_kernel_census.py` against `expected_levels.txt` |
+| Thirteen docstrings of PM/Star55.lean were broken: eleven formulas were cut at PM's sign "\|" by a step that split a table at it, and two docstrings were the labels "D122" and "D123" | `test_docstring_formulas.py`: in every Lean file, no code span of a docstring is cut, no stray "\|" stands beside one, and no docstring is a placeholder; each kind of fault, planted, is reported |
+| Descriptions of helper lemmas in the ledgers left out conditions. They were corrected three times from lists made by hand, and ✱55's ledger had old wording again, from a list outside the repository | `test_ledger_helper_descriptions.py`: from ✱38 on, a helper lemma has one description in all ledgers, and that description has the standard phrase ([data/README.md](../data/README.md#how-a-helper-lemma-is-described)) for each condition that the test reads in the lemma's signature, `variable` and `include` lines among it; a hypothesis of another form must be in a list of those that a reader has compared; the faults that the reviews found, planted, are reported |
 | (`scripts/kernel_census/type_as_term.lean` copies the census's module groups, which must stay equal) | `test_type_as_term_modules.py`: its `derivationModules`, `foundationModules` and `metatheoryModules` equal `KernelCensus.lean`'s, read as text |
 | A count of proved propositions included primitive propositions | `test_proved_counts.py`: the docs' counts per chapter equal the ledgers' |
 | data/README.md gave the ✱20 and ✱21 ledgers 51 and 44 rows; they have 53 and 46 | `test_data_readme.py`: the rows (and the rows per category) data/README.md gives for each ledger file equal the file's |
@@ -70,13 +72,22 @@ findings listed in `scripts/mutation/expected.json`; and where the tiers run: `-
 `run_all.sh` and as check 0 of `scripts/prove2me/verify.py`, which fails an export if the tool fails or is
 missing (shown with stand-in tools) unless `--no-mutation` skips it for a commit without the tool, recorded
 as skipped with the reason (and refused for a commit with the tool), and `--full` in
-`scripts/release_check.sh`. It also runs Lean once (about 20 s): on a fixed sample of 16 statements, the
+`scripts/release_check.sh`; that a mutant which the kernel does not decide, or which the proof
+accepts, fails the run unless it is listed (with records made up, and with Lean's own at a bound of one step); an
+undecided mutant is counted even if it is listed, and never as rejected; that `--full` and `--quick` fail if the statements
+and mutants of a module are not those that `expected.json` lists, by number and by digest, so that one lost and one gained,
+or two exchanged, are noticed, and every mode fails if a statement has no mutant, or anything two records; and that a mutant
+of ✱1–✱5 whose tautology test has no answer or whose source is missing or not whole, and a recompilation on which Lean gives
+no verdict, fail the run and are not counted as rejections (each planted). It also runs Lean twice (about 20 s each): on a fixed
+sample of 19 statements, the
 kernel's comparison of each mutant on normal forms must give the same verdict as its direct comparison
 (the full side-by-side check is `mutate.py --compare-methods`); and the run's record of the two planted
 witnesses, a proof-valued projection and a proof whose type is a proposition behind an irreducible
 definition, on each of which the two comparisons disagree when the audit of the normal forms is bypassed,
 must show the audit flagging it and the verdict taken from the direct comparison; and the record of the
-planted failed classification must show all three of its propositions falling back.
+planted failed classification must show all three of its propositions falling back; and the records of the
+planted constructors and of the bound of the direct comparison must show which are flagged, and that
+nothing is decided when the kernel is stopped.
 
 `test_pm_ramified.py` also guards a tool: `scripts/pm_mm/pm_ramified.py`, which writes a Metamath export of ✱9–✱13·101 with reducibility (`metamath/pm-ramified.mm`): its base, and in Part 6 the theorems written from the Lean proof terms. The file must be what the script writes, byte for byte, and pass its checks, among them that each statement from PM is, token for token, the one Lean prints for its declaration (`scripts/pm_mm/RamifiedBase.lean`), with each variable's typecode and the `$d` its binders give; and each planted copy must fail them with its own message: ✱10·12 with its conclusion changed, or with its `$d x ph` removed (which every verifier accepts), ✱13·101 added as an axiom, a scaffolding rule asserting a formula, one mentioning identity, a syntax axiom building a predicative function (from a formula, or from f!!; `ramified_sound.py` and `ramified_models.py` must refuse these two as well), a syntax statement given a `$d` (which every verifier accepts), a hypothesis or a variable of another sort, the proof of ✱9·2 citing ✱10·1 itself where Lean's cites the theorem (which every verifier accepts), Part 1 differing from pm.mm, ✱4·71 as added to Part 1 changed, and a proof that puts a judgment in for a formula variable (which every verifier accepts). Lean's side is read too: a statement changed in its output, a constructor of `PM.QThm` added, or a proof term citing another theorem or the same premises in another order, fails. A label that a proof lists and no step uses must not count in the axiom trace. With the verifiers named, as in `test_pm_mm.py`, each must accept the file and reject three copies with one theorem appended that breaks a rule of the base (a `$d` of ✱10·11 missing, beta passing under a quantifier over the variable put in, ✱10·1 cited with a function of two individuals), at that theorem (read from the output of metamath.exe and checkmm), and accept each written correctly. For Part 6: each theorem must be one Lean prints, a statement or `$d` changed on Lean's side fails, the axiom trace of ✱13·101 must contain ✱12·1 and no theorem of ✱9–✱11 rest on reducibility (and ✱13·101's Lean statement without `[Reducibility S]` fails); a proof step replaced by a wrong rule of the same frame must be rejected by every verifier at that theorem; ✱13·101's statement changed, ✱12·11's changed and q10_12's `$d ph x` dropped must each be rejected by every verifier and fail the statement check; and the same `$d` dropped together with ✱10·12's, which no proof then needs, is accepted by every verifier and caught by the statement check (`ramified_models.py` refuses the rule). The file without ✱12·1, ✱12·11 and what rests on them loses three theorems and is accepted. `ramified_sound.py`: Lean must prove every assumption, refuse a judgment rule changed, one without a `$d` it needs (which the statement checks and every verifier accept) and ✱13·101 assumed, and with one `$d` pair of an assumption dropped prove the weakened copy in the five listed cases and refuse the proof written for it in the others, for each of which the full finite structure must give a counterexample. `ramified_models.py`: the finite structures must show what the file's assumptions do not prove without ✱12·1 or ✱12·11 (a result about the file, not about PM: docs/PM_RAMIFIED.md), ✱10·1, ✱10·11 and ✱10·12 at functions of two individuals, which the file lacks, must be true in each, and the limit of the result must show (✱12·1 true exactly when each f!(x, z), z fixed, has a predicative function of x, where ✱12·11 is true); a wrong claim, a rule without a `$d` it needs and a false theorem must each be reported.
 
@@ -144,8 +155,8 @@ standing checks (`SKIP_STANDING=0`), ClauseSearch (`SKIP_SLOW=0`) or the tests t
 exit 0 only when every check ran and passed: a missing setting stops it, a step left out or a Python test
 that skipped itself is named in its last line, and a failed or killed step fails it.
 
-`test_regeneration.py` guards the tie of the statements to PM's text, which no proof checks: it runs every
-generator (`vol1_items.py`, `gen_lean.py`, `gen_quant_lift.py`, `gen_axiomcheck.py`, `export_names.py`) in
+`test_regeneration.py` guards the tie of the generated files to the repository's data, which no proof checks
+(whether the data agrees with PM's text is a separate question): it runs every generator (`vol1_items.py`, `gen_lean.py`, `gen_quant_lift.py`, `gen_axiomcheck.py`, `export_names.py`) in
 a scratch copy, and each file they write must be the committed one, byte for byte; every Lean file whose
 head says it is generated must be listed with its generator. It fails on a line added by hand to each
 generated file, and on ✱2·02 changed in `data/vol1.jsonl` without regenerating.
@@ -187,6 +198,6 @@ hand and, from release 5.0.0 on, before a release is pushed, are `scripts/releas
 ([docs/VERIFICATION.md](../docs/VERIFICATION.md#the-long-checks)): it stops at once if nanoda's pin is not
 current or one of its four settings is missing, fetches Mathlib, which two of the Python tests need, and
 then runs `tests/run_all.sh`, then the external checkers, then `scripts/mutation/mutate.py --full` (with
-✱25, 11 min 43 s with 8 jobs and about 1.94 GiB of memory per process, measured on the code of `608ba9d`,
-[docs/STATEMENT_MUTATION.md](../docs/STATEMENT_MUTATION.md#measured-code)) and the Mathlib counterparts. Run
+✱62, 2583 s with 2 jobs on a machine doing other work,
+[docs/STATEMENT_MUTATION.md](../docs/STATEMENT_MUTATION.md#results)) and the Mathlib counterparts. Run
 it on your own machine before an export or a release, not on a time-limited remote.
