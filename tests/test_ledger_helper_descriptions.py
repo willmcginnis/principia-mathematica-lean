@@ -164,11 +164,13 @@ CONDITIONS = [
 # lemmas with a hypothesis that no condition covers. Their descriptions were compared with it by a reader
 READ = set("""
     KIs.eq KIs.eqL KIs.eqR KIs.outL KRel.partDown KRel.partJoin KRel.partJoinIn KRel.partNone KRel.partOnly
-    KRel.partSelf Kind.IsKind.descPut Kind.qimpAll Kind.qimpEx qandCongrL qandIffCongr qandMono qcaseIn qcdomPut qcomp
-    qconvOne qcoupleMono qdisjointOf qdomPut qexDivers qfourCases qiffNeg qimgBeyond qimgIn qimgNullOff qimpIffCongr
-    qimpIffTrans qimpIffTransL qimpIffTransR qimpImpTrans qinterAll qinvUnit qmpIff qmprIff qnegUnder qnullPut qoneBoth
-    qoneClsSub qoneClsSubR qoneGives qoneGivesR qoneL qoneR qonlyFirst qorIffCongr qparLeft qparRight qprodPutR qput
-    qrlSubsets qsidedJoin qsidedLinks qsym24_411 qsym24_48 qsym33_18 qsymEqSymm qthreeOfFour qunderBoth qunionAll
+    KRel.partSelf Kind.IsKind.descPut Kind.qimpAll Kind.qimpEx qacrossAt qandCongrL qandIffCongr qandMono qbackAt
+    qbackFn qcaseIn qcdomPut qcomp qconvOne qcoupleMono qdisjointOf qdomPut qepsOne qexDivers qfourCases qiffNeg
+    qimgBeyond qimgIn qimgNullOff qimgReturn qimgReturnSub qimgSubCdom qimgSubDom qimpIffCongr qimpIffTrans
+    qimpIffTransL qimpIffTransR qimpImpTrans qinterAll qinvUnit qmpIff qmprIff qnegUnder qnullPut qoneBoth
+    qoneClsSub qoneClsSubR qoneGives qoneGivesR qoneL qoneR qonlyFirst qorIffCongr qparLeft qparRight qpartAt
+    qprodPutR qprodReturn qprodReturnAll qput qrlSubsets qsameImg qsameImgIff qsameSub qsidedJoin qsidedLinks
+    qsym24_411 qsym24_48 qsym33_18 qsymEqSymm qthreeOfFour qunderBoth qunionAll
 """.split())
 
 
