@@ -140,4 +140,6 @@ def main : MetaM Unit := do
 
 end StatementList
 
+-- one command prints every theorem, so its work grows with the library
+set_option maxHeartbeats 0 in
 run_meta StatementList.main
