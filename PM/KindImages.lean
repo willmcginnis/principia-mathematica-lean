@@ -63,7 +63,7 @@ theorem qdescBoth [Reducibility S] (Φ G : Sym V k → QF V) {G' : Sym V k → Q
   qiffI (qcomp (qdescMono Φ fun _ => QL.t3_26 _ _) (qdescMono Φ fun _ => QL.t3_27 _ _)) (qdescJoin Φ G hG)
 /-- `E!(ιX)(ΦX) . ≡ . E!(ιX)(Φ'X)` under H, if H implies that ΦX and Φ'X agree at every value of the apparent variable
     X. -/
-theorem qexistsUnder [Reducibility S] {Φ Φ' : Sym V k → QF V}
+theorem qexistsUnder {Φ Φ' : Sym V k → QF V}
     (h : ∀ χ, QThm S (imp H (iff (Φ (Arg.app k χ)) (Φ' (Arg.app k χ))))) :
     QThm S (imp H (iff (symE Φ) (symE Φ'))) :=
   Kind.qimpEx fun _ => Kind.qimpAll fun χ => qimpIffIffCongr (h χ) (qput (QL.t4_2 _))

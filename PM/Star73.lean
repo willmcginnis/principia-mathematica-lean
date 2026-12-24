@@ -1101,7 +1101,7 @@ theorem q73_72 [Reducibility S] {α : Sym V (.cls k)} (hα : QThm S (symGiven α
 theorem qimgMono [Reducibility S] {H : QF V} (R : Sym V (.rel k l)) {α β : Sym V (.cls l)}
     (h : QThm S (imp H (α ⊂ₖ β))) : QThm S (imp H (R ʻʻₖ α ⊂ₖ R ʻʻₖ β)) := qsyl h (qsym37_2 R α β)
 /-- α ⊂ γ under H, from α ⊂ β and β ⊂ γ under H (✱22·44). -/
-theorem qsubTrans [Reducibility S] {H : QF V} {α β γ : Sym V (.cls k)} (h1 : QThm S (imp H (α ⊂ₖ β)))
+theorem qsubTrans {H : QF V} {α β γ : Sym V (.cls k)} (h1 : QThm S (imp H (α ⊂ₖ β)))
     (h2 : QThm S (imp H (β ⊂ₖ γ))) : QThm S (imp H (α ⊂ₖ γ)) := qsyl (qcomp h1 h2) (qsym22_44 α β γ)
 /-- α ⊂ β − γ under H, from α ⊂ β and α ⊂ −γ under H (✱22·45). -/
 theorem qsubLess [Reducibility S] {H : QF V} {α β γ : Sym V (.cls k)} (h1 : QThm S (imp H (α ⊂ₖ β)))
