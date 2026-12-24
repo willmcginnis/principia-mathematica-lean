@@ -763,16 +763,16 @@ What the repository may not contain, the search that checks it, and the one exce
 
 ## 5. Decisions log and open questions
 
-1. **"Predicative": p. 56 or p. 172?** DECIDED by the maintainer (2026-10-11): both, as a deliberate,
+1. **"Predicative": p. 56 or p. 172?** DECIDED by the maintainer: both, as a deliberate,
    documented style choice, the matrix reading (p. 172) primary as the more elegant one. Done: decision
    3; `PM/Pred/Matrix.lean` (matrix test conjoined with the order check, after an external review),
    `PM/Pred/LowestOrder.lean`, `PM/Pred/Styles.lean`; every PM theorem checked under both
    (`StyleCheck.lean`); consistency for both.
-2. **Keep comprehension?** DECIDED by the maintainer (2026-10-11): keep it, "mark it for what it's for", as its
+2. **Keep comprehension?** DECIDED by the maintainer: keep it, "mark it for what it's for", as its
    own module imported where needed. Done: `PM/Rules/Comprehension.lean`, class `Comprehension S`
    (decisions 6 and 13).
-3. **Real variables count with their own order (p. 55) or as arguments (p. 54)?** DECIDED by the maintainer
-   (2026-10-11 ~19:00): both, as styles, both must pass. Done: decision 5;
+3. **Real variables count with their own order (p. 55) or as arguments (p. 54)?** DECIDED by the maintainer:
+   both, as styles, both must pass. Done: decision 5;
    `PM/Pred/RealOwnOrder.lean` (default) and `PM/Pred/RealAsArgument.lean`, each combined with both
    readings of "predicative" (four styles); every PM theorem checked under every combination
    (`StyleCheck.lean`); consistency for each; golden tests where they differ; `styles_equiv` (and
@@ -780,7 +780,7 @@ What the repository may not contain, the search that checks it, and the one exce
    ("syntactic sugar"?) is made precise by `curry_order` (decision 5): the two readings are the same
    body seen as a closure and as a two-argument function.
 4. **Several-argument predicativity.** Proceeding on the recommended default (no separate type; the maintainer
-   has not objected, 2026-10-11), and SEARCHED as the maintainer asked (item (iii), 2026-10-11 evening): is there a
+   has not objected), and SEARCHED as the maintainer asked: is there a
    function of our types on which p. 56's second clause ("if there is one of its arguments such that,
    when the other arguments have values assigned to them, we obtain a predicative function of the one
    undetermined argument") and the lowest-order rule stated just before it disagree? **None exists
@@ -799,11 +799,11 @@ What the repository may not contain, the search that checks it, and the one exce
    different reading of "assignment of values" (one in which assigning a value can change the order
    of the remaining function other than through max (oᵢ + 1) O) could make the clause differ; that
    question stays open.
-5. **Axiom-free consistency.** DECIDED by the maintainer (2026-10-11): yes, "its own little module". Done:
+5. **Axiom-free consistency.** DECIDED by the maintainer: yes, "its own little module". Done:
    PM/Models/Finite.lean; `consistent`, `consistent_all` and the counter-models use no axioms; the
    classical collapse model is kept as the general one (decision 11).
 
-6. **Classes of classes.** DECIDED by the maintainer (2026-10-12): (A), literal. Done: ✱20·03, ✱20·08,
+6. **Classes of classes.** DECIDED by the maintainer: (A), literal. Done: ✱20·03, ✱20·08,
    ✱20·081 (`Cls`, `clsCls`, `memCls`, with φ!α as `clsApp`), ✱20·4, ✱20·41; ✱21·03, ✱21·08–✱21·083,
    ✱21·4, ✱21·41. Each layer of elimination is one named lemma, statements use the scoped notation
    `α ∈ κ`, and the ✱20·3 of ✱20·4's hint is its analogue for classes of classes (`qcls20_3`, p. 206).
@@ -821,7 +821,7 @@ What the repository may not contain, the search that checks it, and the one exce
    use of ✱22–✱25 is in PM/KindCalculus.lean, for every kind, and what ✱50 to ✱52 use besides is in
    PM/KindUnits.lean, what ✱53 and ✱54 use besides in PM/KindCouples.lean, what ✱55 uses besides in PM/KindPairs.lean, and what ✱56 uses besides
    in PM/KindPairClasses.lean.
-7. **Which fidelity counts to show.** DECIDED by the maintainer (2026-10-12): (A), keep all three.
+7. **Which fidelity counts to show.** DECIDED by the maintainer: (A), keep all three.
    The `fidelity` field counts the steps that join the lines of a chain under a hypothesis (✱4·22, ✱3·43,
    ✱2·02, ✱2·83, ✱2·05, ✱3·26: `glue` of kind `chain`) as tacit and reordering or carrying a step under
    (∃x) (`order`, `under-exists`) as extra. That is a choice, so docs/FIDELITY.md shows three columns per
