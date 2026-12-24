@@ -14,7 +14,9 @@ will hold for t³ and t₃, t⁴ and t₄, etc. We shall not prove these analogu
 them" (p. 426).
 
 **The law is right, for all indices and suffixes.** A formula *can be read* if the types of its parts fit together.
-Wherever the identity can be read, it is a theorem in every system of this library with ✱12·1 and ✱12·11.
+Wherever the identity can be read, it is a theorem in every system of this library with ✱12·1 and ✱12·11, for all
+[admissible](SIGNIFICANCE_63_65.md) values of the letters. Admissible values give every letter a value, even one that is
+not in the formula. Where there are none, nothing is said.
 
 **That it is true is the easy half.** t'x, t₀'α, t₁'κ and the rest each stand for the class of everything of some one
 type. So two of them of the same type are identical at once. What had to be worked out is at which types each side can
@@ -25,40 +27,44 @@ class of classes, the right side if κ is any class. PM does not mention this on
 defines the signs: t₀'x "is not significant unless x is a class" (p. 419), and t₁'κ is defined by s'κ, which PM explains
 for the case that "κ is a class of classes" (p. 420).
 
-**"May be put for" then has two senses, and they go in opposite directions.** Call the side that asks for more the
-longer one, as t't₁'κ is here.
+**Putting one side for the other.** Call the side that asks for more the longer one, as t't₁'κ is here.
 
-| | What may be put for what | The other way |
-|---|---|---|
-| In a formula, at given types of its letters | the shorter for the longer. What could be read still can, and the two formulas are equivalent | the new formula may be one that cannot be read at these types |
-| In a theorem, asserted for all types at which it can be read | the longer for the shorter. A theorem gives a theorem | the new formula is proved only for the types at which the longer side can be read. At others it may fail |
+- *At fixed types*, of the letters and of ambiguous signs such as Λ and 1, the shorter side may be put for the longer in
+  a formula. What could be read still can, and the two formulas are equivalent. The longer may be put for the shorter
+  too, if it can be read at these types.
+- *From a theorem to a theorem.* PM leaves types open, but does not speak of all types at once: "other types cannot be
+  included under one assertion-sign, because no variable can travel beyond its type" (Vol. II, p. x). Formulae with open
+  types "must not be admitted unless every significant interpretation is true" (Vol. II, p. 12). So such a formula
+  stands for one theorem at each choice of types at which it can be read. If we have all of these with the shorter side,
+  we have them all with the longer. From the longer to the shorter we get a proof only at the types at which the longer
+  side can be read. The other cases need a further argument, and there the formula may fail.
 
-For example, t't₁'κ ∼∈ 1, "the type of t₁'κ has not just one member", is a theorem, if we grant with PM that there is
-something of every type. t₀'κ ∼∈ 1 is not. Of a class κ of individuals it says that there is not just one individual,
-and PM says that it cannot prove this (pp. 351 and 352).
+For example, t't₁'κ ∼∈ 1, "the type of t₁'κ has not just one member", is a theorem wherever it can be read, if we grant
+with PM that there is something of every type. t₀'κ ∼∈ 1 is not. Of a class κ of individuals it says that there is not
+just one individual, and PM says that it cannot prove this (pp. 351 and 352).
 
-**PM's letters settle a part of this.** Small Greek letters stand for classes (p. 5). So in ✱63·19, t't₀'α = t'α,
-nothing is lost: the letter already says what the left side asks for. In ✱63·383, ·41 and ·42 a condition is lost, for a
-Greek letter does not say that κ or λ is a class of classes, or of classes of classes. The two places in ✱64 where PM
-names these propositions are [not affected](#pms-own-use-of-it).
+**PM's letters settle a part of this.** The Greek letters used here as variables stand for classes (p. 5). The letter
+alone tells no more. So in ✱63·19, t't₀'α = t'α, nothing is lost: the letter already says what the left side asks for.
+In ✱63·383, ·41 and ·42 a condition is lost, for the letter does not say that κ or λ is a class of classes, or of
+classes of classes. The two places in ✱64 where PM names these propositions are [not affected](#pms-own-use-of-it).
 
 | | |
 |---|---|
 | When can tᵐ'tₙ'κ be read (m not 0)? | Just when κ is a class to the depth n + 1: for n = 0 a class, for n = 1 a class of classes, and so on. The identity on p. 421 can be read just then, too. |
 | When can its right side be read? | tᵐ⁻ⁿ'κ always. tₙ₋ₘ'κ, or t₀'κ if m = n, when κ is a class to the depth n − m + 1. |
-| And if the suffix stands first, as in tₘ'tⁿ'κ? | Then both sides ask for the same. Each may be put for the other in both senses. |
+| And if the suffix stands first, as in tₘ'tⁿ'κ? | Then both sides ask for the same. Each may always be put for the other. |
 
 κ is a *class to the depth* d if it is a class of classes of … , with "class" d times. At least d is meant: a class of
-classes is also a class to the depth 1. To the depth 0, anything will do. *Can be read*, *kind* and *true* are used as
-[on the page on ✱63 to ✱65](SIGNIFICANCE_63_65.md). "Theorem" and "true" mean: for all *admissible* values of the
-letters, as defined there. All this goes by [the types that this library gives to the
-signs](SIGNIFICANCE.md#what-each-sign-asks-of-its-parts). We took them from PM, and nothing here can confirm them.
+classes is also a class to the depth 1. To the depth 0, anything will do. *Can be read*, *kind*, *admissible* and *true*
+are used as [on the page on ✱63 to ✱65](SIGNIFICANCE_63_65.md), and a theorem is what is true in that sense. All this
+goes by [the types that this library gives to the signs](SIGNIFICANCE.md#what-each-sign-asks-of-its-parts). We took them
+from PM, and nothing here can confirm them.
 
 **Nothing of ✱63 to ✱65 counts as proved by this**, and orders are not treated. This is claim B18 of
 [PM_CLAIMS.md](PM_CLAIMS.md). The Lean file is `PM/Types/IndexArithmetic.lean`. None of its declarations uses an axiom
 of Lean.
 
-## Any row of t, t₀ and t₁
+## Rows of t, t₀ and t₁
 
 The law is a case of something simpler. Write one or more of t, t₀ and t₁ one after the other, as in t't₁'t₀'κ. Call
 this a *word*, and count 1 for t, 0 for t₀ and −1 for t₁.
@@ -92,23 +98,35 @@ that κ be a class, and a Greek letter says so. If n is not 0, it asks for a cla
 `law421_suffix_first`, `need_sup_sup`, `need_sup_sub`, `need_sub_sup`, `need_sub_sub`, `need_diffIndex`; for all
 integers at once `index_add`.)
 
-PM introduces κ as a class of classes (p. 420). In t₂'κ (✱63·05, ·392, ·68) it has to be a class of classes of classes.
+When PM explains t₁'κ on p. 420, κ is a class of classes. t₂'κ (✱63·05, ·392, ·68) asks for a class of classes of
+classes.
 
 ## One word for another
 
 Let v and w be words with one sum, and let w ask for no more than v.
 
-**In a formula, w may be put for v.** This holds for every formula that these signs can write. What could be read still
-can, and the new formula is equivalent to the old (`replace_word`). For a letter x nothing less will do: if w'x can be
-read in every formula in which v'x can, then the sums are equal, and w asks for no more than v (`replace_iff`). So each
-may be put for the other just when they have one sum and ask for the same (`replace_both`).
+**At fixed types, w may be put for v.** This holds for any sign x, and for every formula that these signs can write.
+What could be read still can, and the new formula is equivalent to the old (`replace_word`). If v'x can be read at these
+types, then v may also be put for w (`replace_back`).
 
-**In a theorem, v may be put for w.** If a formula with w'x is true wherever it can be read, so is the formula with v'x
-(`everywhere_of_replace`). For where the second can be read, the first can too, and the two are equivalent. From v to w
-one gets less: the formula with w'x is then proved only for the types at which the one with v'x can be read
-(`true_of_replace`). PM warns of such steps in Volume II (p. 35).
+*Is all of this needed?* Yes, if x is a letter and the step is to work in every formula and at every choice of types.
+For if every formula with v'x can still be read with w'x, whatever the types, then the two sums are equal, and w asks
+for no more than v (`replace_iff`). So each may always be put for the other just when they have one sum and ask for the
+same (`replace_both`). At one choice of types less may do. If x is a class of classes, t₀'x and t't₁'x may be put for
+each other in every formula, although t't₁ asks for more than t₀.
 
-*Two examples of the difference, with ✱63·383.*
+**From a theorem to a theorem, v may be put for w.** PM says that to "assert a symbolic form" is "to assert each of the
+propositional functions arising for the set of possible typical determinations which are somewhere enumerated" (Vol. II,
+p. xv). So we take a formula with open types as one assertion for each choice of types at which it can be read. If the
+formula with w'x is true in all these cases, so is the formula with v'x (`everywhere_of_replace`). For where the second
+can be read, the first can too, and there the two are equivalent.
+
+From v to w one gets less. The formula with w'x is then proved only at the types at which v'x can be read
+(`true_of_replace`, `replace_back`). At the others it needs an argument of its own. The two examples below show that it
+can fail there. We have no rule that says for which formulas it does. PM warns of inferences between formulas with
+different conditions of significance in Volume II (p. 35).
+
+*The two examples, with ✱63·383.*
 
 - t't₁'κ ∼∈ 1, "the type of t₁'κ has not just one member". The members of this type are classes, and of these there are
   always at least two, Λ and V, if there is something for them to be classes of. PM takes for granted that there is
@@ -124,28 +142,34 @@ one gets less: the formula with w'x is then proved only for the types at which t
 *A formula that can no longer be read.* Let x be an individual and κ a class of individuals. x ∈ t₀'κ can be read. x ∈
 t't₁'κ cannot: it asks that x be a class, and κ a class of classes (`check_lost`).
 
-*Shortening without loss.* Every word can be replaced, in both senses, by a power of t alone, by a suffix alone, or by a
-power of t before one suffix, so t't₁'t't₁'κ by t't₁'κ (`reduced_same`).
+*Shortening without loss.* For every word there is a power of t alone, or a suffix alone, or a power of t before one
+suffix, that has the same sum and asks for the same. So each may always be put for the other, as t't₁'κ for t't₁'t't₁'κ
+(`reduced_same`).
 
 *The empty word.* A word has at least one step. With none its sum would be 0, like that of t₀, but t₀'α = α is not true
-wherever it can be read. It is false of Λ (`check_empty_word`).
+wherever it can be read. In a structure with one individual it is false when α is the empty class of individuals
+(`check_empty_word`).
 
 ### PM's own use of it
 
-In Volume I we found ✱63·383, ·41 and ·42 cited in ✱63 itself and in two Dem.s of ✱64, those of ✱64·32 and ✱64·33 (p.
-432). There PM passes
+In Volume I we found ✱63·383, ·41 and ·42 cited in ✱63 itself and in two Dem.s of ✱64 (p. 432). With the middle members,
+which PM does not print, the steps are these.
 
-- from t't₂'α = t't₂'β to t'α = t'β, and
-- from t't₁'α = t't₂'μ to t'α = t₀'μ.
+| Dem. of | Steps | Depth asked of the two letters |
+|---|---|---|
+| ✱64·32 | t't₂'α = t't₂'β | 3 and 3 |
+| | ≡ . t₁'α = t₁'β, by ✱63·41 | 2 and 2 |
+| | ≡ . t'α = t'β, by ✱63·39 | 0 and 0 |
+| ✱64·33 | t't₁'α = t't₂'μ | 2 and 3 |
+| | ≡ . t₀'α = t₁'μ, by ✱63·383 and ·41 | 1 and 2 |
+| | ≡ . t'α = t₀'μ, by ✱63·55 | 0 and 1 |
 
-The first formula of each pair asks for more than the second. For ✱64·32 the letters have to be classes of classes of
-classes in the first, and may be anything in the second (`check_dems64`).
-
-These are examples of why the condition does no harm. Each step is an equivalence, and an equivalence is read at one set
-of types for both its members: this is the first sense, a formula at given types, and there the shorter side may be put
-for the longer. The condition shows in the result. ✱64·32 as a whole can be read only of classes of classes of classes,
-though PM's letters α and β do not say so. One cannot use it for classes of individuals. For these PM has ✱64·3, in
-which there is no t₁ or t₂.
+(`check_dems64`.) From line to line less is asked, and here this does no harm. An equivalence is read at one choice of
+types for both its members, and at fixed types the shorter side may be put for the longer. PM also keeps the member that
+asks for the most: each Dem. begins with a comparison of double indices, such as t₂₂'α = t₂₂'β, which stays in the
+result and asks for all the depth that the later members need. So ✱64·32 as a whole can be read only of classes of
+classes of classes, though PM's letters α and β do not say so. One cannot use it for classes of individuals. For these
+PM has ✱64·3, in which there is no t₁ or t₂.
 
 ## PM's chains
 
@@ -155,23 +179,43 @@ relation of type, as between class and members or members of members or etc., th
 
 > ✱63·52. α ∈ t₁'λ . ≡ . α ⊂ t₂'λ . ≡ . λ ⊂ t²'α . ≡ . t'α = t₁'λ . ≡ . t²'α = t₀'λ
 
-Each member compares a word before one letter with a word before another. When it can be read depends on two things
-(`Atom.compat`):
+Each member compares two letters, bare or with a word before them. When can it be read?
 
-1. *The distance.* The one letter has to be a certain number of types above the other. In ✱63·52, λ is two types above
-   α. The number is the difference of the two sums, and for ∈ one more step t is counted on the left.
-2. *The depth.* Each letter has to be a class as deep as the word before it asks.
+1. *Write it as an identity.* For A ∈ B take t'A = B, and for A ⊂ B take t₀'A = t₀'B. The identity can be read just when
+   the member can.
+2. *Count.* On each side take the sum and the depth asked for, as above. A bare letter has the sum 0 and asks for
+   nothing.
+3. *Compare.* The letter on the right has to be as many types above the letter on the left as the sum on the left is
+   greater than the sum on the right (or as many below as it is less). And each letter has to be as deep a class as its
+   side asks (`Atom.compat`).
 
-If the members of a chain ask for one distance, then the chain, whatever its indices, is true wherever it can be read.
-It can be read just when the letters have that distance and are deep enough for every member (`Atom.chain`). So the
-analogues for t³ and t₃ hold, which PM says it will assume.
+For ✱63·52 this gives:
 
-Lean checks that the members of each chain ask for one distance in the 20 propositions of ✱63 that are chains or
-implications of this sort (`laws63_diff`; that they are the propositions of [the
-table](SIGNIFICANCE_63_65.md#63-relative-types-of-classes), `laws63_table`). So where one member can be read, another
-can just when the letters are deep enough for that other one (`chains63_next`). Often the distance gives the depth
-already. In ✱63·5, α is one type above x, so α is a class. The table says which members ask for more depth than another
-member and the distance give:
+| Member | As an identity | Sum at α | Sum at λ | Depth asked of α | Depth asked of λ |
+|---|---|---|---|---|---|
+| α ∈ t₁'λ | t'α = t₁'λ | 1 | −1 | 0 | 2 |
+| α ⊂ t₂'λ | t₀'α = t₀'t₂'λ | 0 | −2 | 1 | 3 |
+| λ ⊂ t²'α | t₀'λ = t₀'t²'α | 2 | 0 | 0 | 1 |
+| t'α = t₁'λ | the same | 1 | −1 | 0 | 2 |
+| t²'α = t₀'λ | the same | 2 | 0 | 0 | 1 |
+
+The sum at α is always 2 more than the sum at λ. So the whole chain can be read just when λ is two types above α and α
+is a class, as the second member asks and PM's letter says. λ is then a class of classes of classes.
+
+*Is it then true?* Yes, if as printed both sides of =, or the right side of ∈ or ⊂, have at least one t, t₀ or t₁
+(`Atom.true`). Otherwise it can fail: x = y and t'x = t'y can be read at the same types, but only the second is true of
+any two things of one type.
+
+Let all members of a chain be of this sort, about the same two letters, and let them ask for one distance between them.
+Then the chain is true wherever it can be read. It can be read just when the letters have that distance and are deep
+enough for every member (`Atom.chain`). This is for any indices, so the analogues of these chains for t³ and t₃ hold,
+which PM would assume.
+
+Lean checks that the members ask for one distance in the 20 propositions of ✱63 that are chains or implications of this
+sort (`laws63_diff`; that they are the propositions of [the table](SIGNIFICANCE_63_65.md#63-relative-types-of-classes),
+`laws63_table`). So where one member can be read, another can just when the letters are deep enough for that other one
+(`chains63_next`). Often the distance gives the depth already. In ✱63·5, α is one type above x, so α is a class. The
+table says which members ask for more depth than another member and the distance give:
 
 | Proposition | Members that ask for more | Do PM's letters say it? |
 |---|---|---|
@@ -184,36 +228,45 @@ member and the distance give:
 | ✱63·35, ·361, ·37, ·371 | the side with t₀: classes | yes |
 | ✱63·21, ·22, ·381, ·391, ·5, ·53, ·56 | none: every member can be read where another can | |
 
-The third column goes by p. 5, where a small Greek letter stands for a class and no more is said.
+The third column goes by p. 5, by which these letters stand for classes. The letter alone tells no more.
 
 This is the difficulty with the reference to ✱63·39 in the proof of ✱63·391 ([three
 citations](SIGNIFICANCE_63_65.md#three-citations-of-which-a-part-is-used)): its first member cannot be read at all the
 types at which the other two can.
 
 **With products, or about three things.** ✱63·2, ·23, ·38, ·384 and ·4 have a product on one side or both, and ✱63·17
-and ·182 pass from two comparisons to a third. For these seven too, what follows is true wherever it can be read. Where
-all that is supposed can be read, it can be read just when its letters are deep enough (`products63_next`). In ✱63·4,
+and ·182 pass from two comparisons to a third. For these seven implications Lean checks the conclusions one at a time.
+Each is true wherever it can be read. Where all that is supposed can be read, it can be read just when its letters are
+deep enough (`products63_next`). In ✱63·4,
 
 > α ∈ t₀'κ . κ ∈ t₀'λ . ⊃ . t₀'α = t₁'κ = t₂'λ
 
 the right side asks that α be a class, which the left does not. In ✱63·384 it is the left side that asks for more, as in
 ✱63·39. In the other five each side can be read where the other can, except that the right sides of ✱63·17 and ·182
-leave out one of the three letters. PM says of ✱63·2 to ·23 that they "can obviously be extended to t³'x, etc." (p.
-424). The proof covers this: it is for any indices (`Atom.next_of`, `Atom.true`).
+leave out one of the three letters. (Which side asks for more is read off [the
+table](SIGNIFICANCE_63_65.md#63-relative-types-of-classes).)
 
-If x is d types above y, and y is e above z, then x is d + e above z (`Above.trans`). And p. 420 says of things in the
-types of the series t'x, t²'x, … : "we can express the type of either of our two objects by means of its relation to the
-other object". That is so for any two things of which one is some number of types above the other. x is b − a types
-above y just when tᵃ⁺¹'x = tᵇ⁺¹'y can be read. Powers of t are enough, and they ask for no depth (`above_iff`).
+PM says of ✱63·2 to ·23 that they "can obviously be extended to t³'x, etc." (p. 424). The rule behind these checks is
+for any indices, and for a conclusion whose distance is given by one of the things supposed, or by two together
+(`Atom.next_of`). For a longer succession of letters the distances can be added step by step: if x is d types above y,
+and y is e above z, then x is d + e above z (`Above.trans`).
+
+p. 420 says of things in the types of the series t'x, t²'x, … : "we can express the type of either of our two objects by
+means of its relation to the other object". That is so for any two things of which one is some number of types above the
+other. x is b − a types above y just when tᵃ⁺¹'x = tᵇ⁺¹'y can be read. Powers of t are enough, and they ask for no depth
+(`above_iff`).
 
 ## The double indices of ✱64
 
 ✱64 writes t₀₀'α for t'(t₀'α ↑ t₀'α), and in general puts any two indices or suffixes before the two sides of ↑: tᵐⁿ,
-tₘₙ, tₘⁿ and ᵐtₙ (p. 429). In each of the two places the arithmetic is that of ✱63, and the places do not affect each
-other (`compat_double`). So if c stands for an index or a suffix after them, it is added in both places: ✱64·312, t²²'x
-= t¹¹'t'x = t₀₀'t²'x, is a case, and so are ✱64·31, ·311 and ·313. This holds for all integers a, b and c, again
-wherever the left side can be read (`double_add`, `laws64_table`). A double index asks for the greater of the two depths
-(`deep_double`).
+tₘₙ, tₘⁿ and ᵐtₙ (p. 429). In tₘⁿ the first place, for the domain, has tₘ, and the second, for the converse domain, has
+tⁿ. In ᵐtₙ they have tᵐ and tₙ. In each place the arithmetic is that of ✱63, and the places do not affect each other
+(`compat_double`).
+
+So count suffixes as negative again, and let a and b be the indices in the two places. If tᶜ'x follows, c is added in
+both places: the result is the type with the indices a + c and b + c before x. ✱64·312, t²²'x = t¹¹'t'x = t₀₀'t²'x, is a
+case, and so are ✱64·31, ·311 and ·313. This holds for all integers a, b and c, again wherever the left side can be read
+(`double_add`, `laws64_table`). A double index asks for the greater of the two depths (`deep_double`).
 
 On p. 431 PM uses t₀'tₛⁱ'α = tₛⁱ'α, "where i and s are some index and suffix which have been defined". This holds, and
 can be read just when the right side can, whether one index or a double one is meant (`index_add`, `double_t0`).
@@ -231,3 +284,22 @@ can be read just when the right side can, whether one index or a double one is m
   ✱65.
 - The places in Volumes II and III where PM uses the law, or an analogue that it says it would assume. We have not
   looked for them.
+
+## Earlier work
+
+- G. Landini, ["Principia and z-Principia: Some new work on
+  Infinity"](https://bertrandrussellsociety.org/wp-content/uploads/2022/10/bulletin2022spring-1.pdf#page=24), *Bertrand
+  Russell Society Bulletin* 165 (2022), p. 24: t'x is the universal class of the type of x, which is what the easy half
+  rests on. He warns that relative types such as t'x "should never be conflated" with an index for the simple type of a
+  variable. This page is about the indices of t, and gives none to the variables.
+- B. Linsky, ["The Notation in *Principia Mathematica*"](https://plato.stanford.edu/entries/pm-notation/), *Stanford
+  Encyclopedia of Philosophy*: t'x, t₀'α and t₁'κ, with a translation into the notation of today.
+- A. Church, ["A Formulation of the Simple Theory of Types"](https://doi.org/10.2307/2266170), *Journal of Symbolic
+  Logic* 5 (1940), pp. 56–57: another notation, in which every variable and constant has its type as a subscript.
+- M. R. Holmes, ["Polymorphic type-checking for the ramified theory of types of Principia
+  Mathematica"](https://randall-holmes.github.io/Papers/rttfinal.pdf#page=37) (2011), p. 37: P → Q may ask more of the
+  types than Q does. A proof checker that infers Q from P and P → Q has to see to it that Q is not then taken at types
+  for which it was not proved.
+
+We do not know of another statement of the law together with the types at which each side can be read, and we have not
+made a search that would show there is none.
