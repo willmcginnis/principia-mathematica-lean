@@ -103,9 +103,9 @@ a and y = a are values of one function ẑ = a, because here the presence of a r
 **Determination and value.** A *determination* of φẑ (`Determination`) settles what the formula leaves open: the kind of
 ẑ, those of the apparent letters, and those of its V, Λ, 1, 2 and ι. The other letters keep the kinds they have. φx is a
 *value* of φẑ under a determination (`Value`) if x is of the kind that this gives to ẑ, and everything in x keeps its
-kinds. Then φx itself can be read under the determination (`Value.compat`). And if x is a letter other than z and nowhere
-bound in φẑ, φx is a value under some determination just when it can be read, the real letters keeping their kinds
-(`value_iff`). For example, V ∈ V is a value of ẑ ∈ V only if the first V may have another type than the second
+kinds. Then φx itself can be read under the determination (`Value.compat`). And if x is a letter other than z and
+nowhere bound in φẑ, φx is a value under some determination just when it can be read, the real letters keeping their
+kinds (`value_iff`). For example, V ∈ V is a value of ẑ ∈ V only if the first V may have another type than the second
 (`check_value_univ`).
 
 If φx and φy are values under one determination, x and y are of one kind. So y ∈ t'x can be read, and it is true, as
@@ -157,10 +157,11 @@ individual.
 - If 2 is the class of couples of individuals, there are none. Then ∼(a = a . ∃!2) is a theorem.
 
 In both cases a is of the kind of ẑ. So from (z) . φz with the first determination one may not go on to φa with the
-second (`check_couples`). The proof uses the variables of the structure `oneModel`, with one individual. In every library
-system over these variables with ✱12·1 and ✱12·11 the first two assertions are theorems for all admissible values, and
-the negation in the second case is a theorem for all values. PM would speak of two functions: "if a symbolic form contains symbols of ambiguous type it represents different
-propositional functions according as the types of its ambiguous symbols are differently adjusted" (Vol. II, p. xv).
+second (`check_couples`). The proof uses the variables of the structure `oneModel`, with one individual. In every
+library system over these variables with ✱12·1 and ✱12·11 the first two assertions are theorems for all admissible
+values, and the negation in the second case is a theorem for all values. PM would speak of two functions: "if a symbolic
+form contains symbols of ambiguous type it represents different propositional functions according as the types of its
+ambiguous symbols are differently adjusted" (Vol. II, p. xv).
 
 In one formula of ours every sign has one kind throughout. There ✱63·107 can fail in another way, if φẑ does not even
 fix the kind of z. Take ∃!−ι'ẑ for φẑ, "there is something besides z", and p ∨ ∼p for f(p). If there is only one
@@ -171,16 +172,16 @@ this is not a case that PM's condition allows.
 ### What our notation builds in
 
 If z occurs in neither x nor y and φx . φy can be read as one formula, the two φ's have one determination already, but
-for the kind of ẑ (`values_in_one_formula`). So from x ∈ V . y ∈ V we may go on to y ∈ t'x, because the two V's are one. If each V has a
-number of its own, or if the second φ has another apparent letter in the place of w in (∃w) . w = ẑ, φx . φy can be read
-where y ∈ t'x cannot (`check_two_determinations63_13`).
+for the kind of ẑ (`values_in_one_formula`). So from x ∈ V . y ∈ V we may go on to y ∈ t'x, because the two V's are one.
+If each V has a number of its own, or if the second φ has another apparent letter in the place of w in (∃w) . w = ẑ, φx
+. φy can be read where y ∈ t'x cannot (`check_two_determinations63_13`).
 
 For two different letters x and y that do not occur in φẑ, the step from φx . φy to y ∈ t'x is right for all kinds of x
 and y if and only if φẑ fixes the kind of z (`same_type_iff`; with one letter for both it is always right,
 `check_one_letter`). This is little more than the definition. What it adds is that φx can be read just when φẑ can be
 read of things of the kind of x (`compat_at`). Given a checked list of the kinds at which φẑ can be read, with z first,
-no letter listed twice and no number of an ambiguous sign listed twice, `fixesKind_iff` decides whether φẑ fixes the kind of z under every assignment.
-`determinate_of_settled` is a test for its being typically determinate.
+no letter listed twice and no number of an ambiguous sign listed twice, `fixesKind_iff` decides whether φẑ fixes the
+kind of z under every assignment. `determinate_of_settled` is a test for its being typically determinate.
 
 ### The truth of φx and φy
 
@@ -216,8 +217,8 @@ So in the eleven propositions of ✱65 each occurrence of the ambiguous symbol (
 gets a letter here, with a kind and a value of its own. Of the values one thing is asked: occurrences of one kind have
 one value. We take this as a condition on what stands for the ambiguous symbol. With it the eleven are true wherever
 they can be read (`occurrences_true`). Without it ✱65·14 is not a theorem for all admissible values: its two γ's must be
-of one kind, but one might be V and the other Λ (`check_one_value`). If one letter is put for all the occurrences, they become the formulas of the table
-(`check_occurrences_rows`).
+of one kind, but one might be V and the other Λ (`check_one_value`). If one letter is put for all the occurrences, they
+become the formulas of the table (`check_occurrences_rows`).
 
 In ten of the eleven the formula itself requires one kind for all the occurrences (`occurrence_kinds`). ✱65·15 does not:
 
