@@ -6,7 +6,8 @@ import PM.Star72
 
     ✱73·01   α s̄m̄ β = 1 → 1 ∩ D⃖'α ∩ ᗡ⃖'β     Df   (`QF.symCorr`, `α 𝐬𝐦̄ₖ β`)
     ✱73·02   sm = α̂β̂(∃!α s̄m̄ β)              Df   (`QF.symSim`, `𝐬𝐦ₖ`)
-  PM's sm with a bar is written s̄m̄ here. PM's S is `T` in Lean, where S names the system, and λ is `lam`.
+  PM's sm with a bar is written s̄m̄ here. PM's S is `T` in Lean, where S names the system, but in ✱73·63 PM's T is
+  `T` and S is `U`. λ is `lam`.
 
   Types. α is a class of things of any kind, and β one of things of any kind (`Arg`, PM/Star38.lean), so that classes
   of two types may be similar, as PM says (p. 476).
@@ -19,8 +20,9 @@ import PM.Star72
   ✱73·511 is corrected here, as the authors correct it in a list of errata in Vol. II: the print has β for the first
   α. The second edition has the corrected statement.
 
-  The Schröder-Bernstein theorem. ✱73·8 to ✱73·88 follow PM's proof, which PM says is due to Zermelo, step by step.
-  "Hp ✱73·8", which is PM's abbreviation for the hypothesis of ✱73·8, is `QF.symHpChains`.
+  The Schröder-Bernstein theorem. ✱73·8 to ✱73·88 follow PM's proof, which PM says is due to Zermelo. The ledger
+  records where steps and citations are changed. "Hp ✱73·8", which is PM's abbreviation for the hypothesis of ✱73·8,
+  is `QF.symHpChains`.
 
   Conditions that PM does not print. 41 of the 74 have a premise, on 46 letters in all: that some φ! gives the letter
   (`symGiven`), as PM proves of every class and relation (✱20·151, ✱21·151).
@@ -54,8 +56,9 @@ import PM.Star72
   formulas it corrects ✱73·511, and it adds brackets, round 1 → 1 in ✱73·01 and round R̆''α in ✱73·241. In the
   statements, the transcription has Cls'D'R for Cl'D'R in ✱73·52, a bracket too many in ✱73·8, and no ⊂ in ✱73·801.
 
-  What each proof has in common with PM's Dem. or hint, and where it departs, is in its docstring, and
-  `data/star73_ledger.json` has a row for each. Names: `q73_1` is ✱73·1, and so on.
+  What each proof has in common with PM's Dem. or hint, and where it departs, is recorded in
+  `data/star73_ledger.json`, with a row for each, and the principal changes are in its docstring too. Names: `q73_1`
+  is ✱73·1, and so on.
 -/
 namespace PM
 namespace QF
@@ -820,7 +823,7 @@ theorem q73_621 [Reducibility S] (x : Sym V l) {lam : Sym V (.cls (.rel k l))} (
   qcomp (qsimOf c) c
 /-- ✱73·63 `⊢ : S ∈ α s̄m̄ β . T ↾ α, T ↾ β ∈ 1 → 1 . α ∪ β ⊂ ᗡ'T . ⊃ . T | S | T̆ ∈ (T''α) s̄m̄ (T''β)`. PM's Dem.;
     `T | S | T̆ = T ↾ α | S | β ↿ T̆` is had from ✱35·481 and ✱35·48, where PM has ✱35·452·453·354. S relates things
-    of one type, since α and β are both contained in ᗡ'T. -/
+    of one type, since α and β are both contained in ᗡ'T. In Lean PM's T is `T`, and S is `U`. -/
 theorem q73_63 [Reducibility S] (T : Sym V (.rel j k)) (U : Sym V (.rel k k)) (α β : Sym V (.cls k)) :
     QThm S (imp (QF.and (QF.and (U ∈ₖ α 𝐬𝐦̄ₖ β) (QF.and (T ↾ₖ α ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (T ↾ₖ β ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)))
       (symDesc (ᗡₖ ʻₖ T) fun γ => α ∪ₖ β ⊂ₖ γ)) (T ❘ₖ U ❘ₖ T̆ₖ ∈ₖ (T ʻʻₖ α) 𝐬𝐦̄ₖ (T ʻʻₖ β))) :=
@@ -964,7 +967,7 @@ theorem qlessOf [Reducibility S] {H : QF V} {α D : Sym V (.cls k)} (hα : QThm 
         (n : QThm S (imp H (Arg.app k φ ∼∈ₖ α))) :
     QThm S (imp H (α =ₖ D −ₖ symUnit (Arg.app k φ))) :=
   qsyl (qmpIff (qcomp (qsyl n (qoffUnit α φ)) h) (qsym24_47 _ (qput hα) (qput gD))) (QL.t3_27 _ _)
-/-- (α − β) ∩ β = Λ (✱24·21). -/
+/-- (α − β) ∩ β = Λ, by ✱22·42·45 and ✱24·311. -/
 theorem qlessApart [Reducibility S] (α β : Sym V (.cls k)) : QThm S ((α −ₖ β) ∩ₖ β =ₖ Λₖ) :=
   QThm.mp (QThm.mp (QThm.mp (qsym22_42 _) (qiffMpr (qsym22_45 (α −ₖ β) α (−ₖβ)))) (QL.t3_27 _ _))
       (qiffMp (qsym24_311 _ _))
@@ -1104,7 +1107,8 @@ theorem qsubTrans {H : QF V} {α β γ : Sym V (.cls k)} (h1 : QThm S (imp H (α
 theorem qsubLess [Reducibility S] {H : QF V} {α β γ : Sym V (.cls k)} (h1 : QThm S (imp H (α ⊂ₖ β)))
     (h2 : QThm S (imp H (α ⊂ₖ −ₖγ))) : QThm S (imp H (α ⊂ₖ β −ₖ γ)) := qsyl (qcomp h1 h2)
         (qiffMp (qsym22_45 α β (−ₖγ)))
-/-- `ᗡ'R ⊂ −(β − ᗡ'R)`, for the class that ᗡ'R is: line (1) of ✱73·811. -/
+/-- `ᗡ'R ⊂ −(β − ᗡ'R)`, for the class that ᗡ'R is: the last two steps of line (1) of ✱73·811 in one, by ✱22·51 and
+    ✱24·311. -/
 theorem qcdomOffRest [Reducibility S] (R : Sym V (.rel k l)) (β : Sym V (.cls l)) :
     QThm S (symCdomCls R ⊂ₖ −ₖ(β −ₖ symCdomCls R)) :=
   QThm.mp (qsymEqTrans (qsym22_51 _ _) (qlessApart β (symCdomCls R))) (qiffMpr (qsym24_311 _ _))
@@ -1118,7 +1122,7 @@ theorem qoffIff [Reducibility S] (x : Sym V k) (α : Sym V (.cls k)) :
       ((qmapCompl.comp qkfunUnit.2).ext (qextSubR α)))
     (fun φ => qiffTrans (q51_36 ((Arg.isKind _).red_p φ) α)
         ((qrelIota.is ((Arg.isKind _).red_p φ)).at (qmapCompl.ext (qextSubR α)))) x
-/-- `x ∼∈ α ∪ β . ⊃ . x ∼∈ α` and `x ∼∈ α ∪ β . ⊃ . x ∼∈ β` (✱22·87). -/
+/-- `x ∼∈ α ∪ β . ⊃ . x ∼∈ α` and `x ∼∈ α ∪ β . ⊃ . x ∼∈ β`, from ✱22·34 by transposition. -/
 theorem qnotUnion [Reducibility S] (α β : Sym V (.cls k)) (x : Sym V k) :
     QThm S (imp (x ∼∈ₖ α ∪ₖ β) (x ∼∈ₖ α)) ∧ QThm S (imp (x ∼∈ₖ α ∪ₖ β) (x ∼∈ₖ β)) :=
   ⟨QThm.mp (qsyl (QL.t2_2 _ _) (qiffMpr (qsym22_34 α β x))) (QL.t2_16 _ _),
@@ -1223,8 +1227,9 @@ theorem qchainBack [Reducibility S] (h : QThm S (imp H (symHpChains R β κ))) (
 end ChainEnd
 section Chains
 variable (R : Sym V (.rel k k)) (β : Sym V (.cls k)) (κ : Sym V (.cls (.cls k)))
-/-- ✱73·8 `⊢ : ᗡ'R ⊂ β . β ⊂ D'R . κ = α̂(α ⊂ D'R . β − ᗡ'R ⊂ α . R̆''α ⊂ α) . ⊃ . D'R ∈ κ . p'κ ⊂ D'R`. PM's Dem. The
-    proof of ✱73·88 from here on is Zermelo's, as PM says (p. 487, with a reference to Math. Annalen, vol. LXV). -/
+/-- ✱73·8 `⊢ : ᗡ'R ⊂ β . β ⊂ D'R . κ = α̂(α ⊂ D'R . β − ᗡ'R ⊂ α . R̆''α ⊂ α) . ⊃ . D'R ∈ κ . p'κ ⊂ D'R`. PM's Dem.,
+    with ✱37·16 for ✱37·25 in line (2). The proof of ✱73·88 from here on is Zermelo's, as PM says (p. 487, with a
+    reference to Math. Annalen, vol. LXV). -/
 theorem q73_8 [Reducibility S] : QThm S (imp (symHpChains R β κ)
     (QF.and (symDesc (𝐃ₖ ʻₖ R) fun γ => γ ∈ₖ κ) (symDesc (𝐃ₖ ʻₖ R) fun γ => pʻκ ⊂ₖ γ))) :=
   have h := QL.t2_08 (S := S) (symHpChains R β κ)
@@ -1238,7 +1243,8 @@ theorem q73_801 [Reducibility S] : QThm S (imp (symHpChains R β κ) (symDesc (�
 theorem q73_802 [Reducibility S] : QThm S (imp (symHpChains R β κ) (R̆ₖ ʻʻₖ pʻκ ⊂ₖ pʻκ)) := qchainTurn (QL.t2_08 _)
 /-- ✱73·81 `⊢ : Hp ✱73·8 . ⊃ . p'κ ∈ κ`. PM's Dem. -/
 theorem q73_81 [Reducibility S] : QThm S (imp (symHpChains R β κ) (pʻκ ∈ₖ κ)) := qchainLeast (QL.t2_08 _)
-/-- ✱73·811 `⊢ : Hp ✱73·8 . ⊃ . R̆''p'κ ⊂ p'κ − (β − ᗡ'R)`. PM's Dem., with ✱24·21·311 for ✱22·8·81·43 in line (1). -/
+/-- ✱73·811 `⊢ : Hp ✱73·8 . ⊃ . R̆''p'κ ⊂ p'κ − (β − ᗡ'R)`. PM's Dem., with ✱22·42·45·51 and ✱24·311 for ✱22·8·81·43
+    in line (1). -/
 theorem q73_811 [Reducibility S] : QThm S (imp (symHpChains R β κ)
     (symDesc (ᗡₖ ʻₖ R) fun γ => R̆ₖ ʻʻₖ pʻκ ⊂ₖ (pʻκ) −ₖ (β −ₖ γ))) :=
   have h := QL.t2_08 (S := S) (symHpChains R β κ)
@@ -1248,22 +1254,24 @@ theorem qchainOut [Reducibility S] (x : Sym V k) : QThm S (imp (QF.and (symHpCha
     (symDesc (ᗡₖ ʻₖ R) fun γ => x ∼∈ₖ (β −ₖ γ) ∪ₖ R̆ₖ ʻʻₖ pʻκ)) (x ∼∈ₖ (β −ₖ symCdomCls R) ∪ₖ R̆ₖ ʻʻₖ pʻκ)) :=
   qsyl (QL.t3_27 _ _) (qrelCdom.imp R (((qmapUnionL (R̆ₖ ʻʻₖ pʻκ)).comp (qmapDiffR β)).ext
     (Kind.ext_of_iff (fun _ => QL.t4_2 _) (qextNeg (qextMemCls x)))))
-/-- ✱73·812 `⊢ : Hp ✱73·8 . x ∼∈ (β − ᗡ'R) ∪ R̆''p'κ . ⊃ . R̆''(p'κ − ι'x) ⊂ p'κ − ι'x`. PM's Dem. x has the premise
-    that some φ! gives it, which PM does not print (`not_qthm_star73_812_without_given`). -/
+/-- ✱73·812 `⊢ : Hp ✱73·8 . x ∼∈ (β − ᗡ'R) ∪ R̆''p'κ . ⊃ . R̆''(p'κ − ι'x) ⊂ p'κ − ι'x`. PM's Dem., with ✱22·34 and
+    transposition for ✱22·87 (`qnotUnion`). x has the premise that some φ! gives it, which PM does not print
+    (`not_qthm_star73_812_without_given`). -/
 theorem q73_812 [Reducibility S] {x : Sym V k} (hx : QThm S (symGiven x)) : QThm S (imp (QF.and (symHpChains R β κ)
     (symDesc (ᗡₖ ʻₖ R) fun γ => x ∼∈ₖ (β −ₖ γ) ∪ₖ R̆ₖ ʻʻₖ pʻκ))
       (symDesc (ιₖ ʻₖ x) fun γ => symDesc (ιₖ ʻₖ x) fun δ => R̆ₖ ʻʻₖ ((pʻκ) −ₖ γ) ⊂ₖ (pʻκ) −ₖ δ)) :=
   qsyl (qchainSmaller (QL.t3_26 _ _) (qput hx) (qchainOut R β κ x)) (qiffMpr ((qrelIota.is hx).at2 (qrelIota.is hx)
     (fun _ => ((qmapImg R̆ₖ).comp (qmapDiffR (pʻκ))).ext (qextSubL _)) fun _ => (qmapDiffR (pʻκ)).ext (qextSubR _)))
-/-- ✱73·82 `⊢ : Hp ✱73·812 . ⊃ . p'κ − ι'x = p'κ . x ∼∈ p'κ`. PM's Dem. x has the premise that some φ! gives it, which
-    PM does not print (`not_qthm_star73_82_without_given`). -/
+/-- ✱73·82 `⊢ : Hp ✱73·812 . ⊃ . p'κ − ι'x = p'κ . x ∼∈ p'κ`. PM's Dem., with ✱22·34 and transposition for ✱22·87
+    (`qnotUnion`). x has the premise that some φ! gives it, which PM does not print
+    (`not_qthm_star73_82_without_given`). -/
 theorem q73_82 [Reducibility S] {x : Sym V k} (hx : QThm S (symGiven x)) : QThm S (imp (QF.and (symHpChains R β κ)
     (symDesc (ᗡₖ ʻₖ R) fun γ => x ∼∈ₖ (β −ₖ γ) ∪ₖ R̆ₖ ʻʻₖ pʻκ))
       (QF.and (symDesc (ιₖ ʻₖ x) fun γ => (pʻκ) −ₖ γ =ₖ pʻκ) (x ∼∈ₖ pʻκ))) :=
   qsyl (qchainNone (QL.t3_26 _ _) (qput hx) (qchainOut R β κ x)) (qandMono (qiffMpr ((qrelIota.is hx).at
     ((qmapDiffR (pʻκ)).ext (Kind.ext_eqL (Arg.isKind _) _)))) (QL.t2_08 _))
-/-- ✱73·821 `⊢ : Hp ✱73·8 . x ∈ p'κ − (β − ᗡ'R) . ⊃ . x ∈ R̆''p'κ`. PM's Dem. The hypothesis x ∈ p'κ implies that some
-    φ! gives x, which ✱73·82 asks. -/
+/-- ✱73·821 `⊢ : Hp ✱73·8 . x ∈ p'κ − (β − ᗡ'R) . ⊃ . x ∈ R̆''p'κ`. PM's Dem., with ✱22·34 and ✱2·53 for ✱5·6. The
+    hypothesis x ∈ p'κ implies that some φ! gives x, which ✱73·82 asks. -/
 theorem q73_821 [Reducibility S] (x : Sym V k) : QThm S (imp (QF.and (symHpChains R β κ)
     (symDesc (ᗡₖ ʻₖ R) fun γ => x ∈ₖ (pʻκ) −ₖ (β −ₖ γ))) (x ∈ₖ R̆ₖ ʻʻₖ pʻκ)) :=
   qsyl (qandR (qrelCdom.imp R (((qmapDiffR (pʻκ)).comp (qmapDiffR β)).ext (qextMemCls x))))
@@ -1423,8 +1431,9 @@ theorem q73_87 [Reducibility S] : QThm S (imp (QF.and (QF.and (QF.and (R ∈ₖ 
     (qrelDom.at2Under qrelDom (qsyl r (qmemGiven _ _)) (qsyl t (qmemGiven _ _)) (fun _ => qextHoldsL _ _) fun _ =>
         qextHoldsR _ _)
 end Bernstein
-/-- ✱73·88 `⊢ : α sm γ . β sm δ . γ ⊂ β . δ ⊂ α . ⊃ . α sm β`. PM's Dem. This is the Schröder-Bernstein theorem. α and
-    δ are of one type, and β and γ of one type, which need not be the same. -/
+/-- ✱73·88 `⊢ : α sm γ . β sm δ . γ ⊂ β . δ ⊂ α . ⊃ . α sm β`. PM's Dem., but that R and S are taken one after the
+    other, and so are the identities D'R = α and D'S = β, without ✱13·22. This is the Schröder-Bernstein theorem. α
+    and δ are of one type, and β and γ of one type, which need not be the same. -/
 theorem q73_88 [Reducibility S] (α δ : Sym V (.cls k)) (β γ : Sym V (.cls l)) :
     QThm S (imp (QF.and (QF.and (QF.and (symHolds α 𝐬𝐦ₖ γ) (symHolds β 𝐬𝐦ₖ δ)) (γ ⊂ₖ β)) (δ ⊂ₖ α))
         (symHolds α 𝐬𝐦ₖ β)) :=

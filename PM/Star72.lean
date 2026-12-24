@@ -22,12 +22,13 @@ import PM.KindImages
   ✱72·23 is corrected here. The print has R'S'γ for R'S'z, in the statement and in the Dem., and so has the second
   edition. As printed, z would stand in z ∈ γ alone, and S would relate things to the class γ and also to its members.
 
-  Two lines of PM's Dem.s do not hold as they are printed. Both propositions do, and neither slip harms its proof.
-  - ✱72·57, line (4) (`check_star72_57_line_4`), has D'Q where ✱72·5 gives D'(Q ↾ λ). With λ = Q̆''μ, which the
-    proposition supposes, μ ∩ D'(Q ↾ λ) and μ ∩ D'Q are one class, so that the proof goes through. The proof here goes
-    another way.
-  - ✱72·7, line (2) (`check_star72_7_line_2`), has lost R ∈ 1 → Cls, the hypothesis of the proposition, which ✱71·18
-    needs. With it the line holds, and the proof here has it.
+  Two lines of PM's Dem.s are false if they are read with only the hypotheses that are printed on them. Each stands as
+  an assertion of its own, without "Hp", PM's abbreviation for the hypothesis of the proposition to be proved. Under
+  that hypothesis both hold, and both Dem.s go through.
+  - ✱72·57, line (4) (`check_star72_57_line_4`): ✱72·5, which it cites, gives μ ∩ D'(Q ↾ λ), and the line has μ ∩ D'Q.
+    The two are one class if λ = Q̆''μ, as the proposition supposes. The proof here goes another way.
+  - ✱72·7, line (2) (`check_star72_7_line_2`): ✱71·18, which it cites, has R ∈ 1 → Cls, and so has the proposition.
+    The proof here has it in the line too.
 
   Conditions that PM does not print. 23 of the 114 have one: 22 a premise on a letter, on 29 letters in all, and
   ✱72·14 the condition on ♀ of ✱38 (`Double`), of which PM prints a part (p. 311).
@@ -38,7 +39,8 @@ import PM.KindImages
     the letter: always, or because its hypothesis, or one member of its equivalence, holds if none does.
   - ✱72·242 and ✱72·243 ask that identical things have equivalent φ, and equivalent ψ, which for terms is ✱13·12.
   Without a premise none of the 22 is a theorem for every Lean function in the place of the letter, nor is ✱72·14 for
-  every ♀ of which the printed part holds (the counter-models at the end, one for each letter and one for ♀). For
+  every ♀ of which the printed part holds (the counter-models at the end, one for each letter and one for ♀). In
+  ✱72·242 both counter-models take one function for φ and for ψ, and each uses one part of the conclusion. For
   relations between terms, classes of terms and functions of terms each of the premises is a theorem; three such cases
   are `check_star72_terms`. The λ of ✱72·504 is a class of classes at every type. The other 91 ask nothing of their
   letters.
@@ -49,20 +51,22 @@ import PM.KindImages
   the product of its links.
 
   The print. The statements, hints and Dem.s were read from the page images of a scan of the 1910 print and compared
-  with the Gutenberg #78050 transcription. Beside ✱72·23 and the two lines these slips were found in the print:
+  with the Gutenberg #78050 transcription. Beside ✱72·23 these slips were found in the print:
   - ✱72·132 (p. 464): "⊢ :" for "⊢ .";
   - ✱72·16, Dem. (p. 465): "κ ∈ α" for "x ∈ α", which the authors correct in a list of errata in Vol. II;
-  - ✱72·243, Dem., line (2) (p. 467): ψ(R'w) for φ(R'w), so that this line too does not hold as printed;
+  - ✱72·243, Dem., line (2) (p. 467): ψ(R'w) for φ(R'w), so that the line, which has "Hp", does not hold for every φ
+    and ψ;
   - ✱72·4, Dem. (p. 469): "≡ R'y" for "≡ . R'y";
   - ✱72·43, Dem. (p. 470): no ⊢ before Hp in the first line;
   - ✱72·47, Dem. (p. 470): "⊂ α :" for "⊂ α :.".
   The second edition (1925, pp. 441–454, read on one scan) has the corrected Dem. of ✱72·16 and the dot in the Dem. of
-  ✱72·4, and has the others as they were. Its statements are those of 1910, but that ✱72·921 has no dot before ⊃ in
-  that scan. In the statements, the transcription has lost parts of ✱72·25, and has ∈·ᗡ for ∈ | ᗡ in ✱72·27 and ᗡ'S'
-  for ᗡ'S in ✱72·61.
+  ✱72·4, and has the others and the two lines as they were. Its statements are those of 1910, but that ✱72·921 has no
+  dot before ⊃ in that scan. In the statements, the transcription has lost parts of ✱72·25, and has ∈·ᗡ for ∈ | ᗡ in
+  ✱72·27 and ᗡ'S' for ᗡ'S in ✱72·61.
 
-  What each proof has in common with PM's Dem. or hint, and where it departs, is in its docstring, and
-  `data/star72_ledger.json` has a row for each. Names: `q72_1` is ✱72·1, and so on.
+  What each proof has in common with PM's Dem. or hint, and where it departs, is recorded in
+  `data/star72_ledger.json`, with a row for each, and the principal changes are in its docstring too. Names: `q72_1`
+  is ✱72·1, and so on.
 -/
 namespace PM
 open QF
@@ -416,8 +420,9 @@ variable (R : Sym V (.rel k l))
     ✱72·242. Here the implication from left to right is had at each w from `φ(R'w) . ≡ . (∃z) . zRw . φz` (✱71·33):
     where zRw, z ∈ D'R and R̆'z = w, so that φz and ψw are equivalent (`qcarryOver`). The other implication is the
     same for R̆, as in PM. φ and ψ need not take arguments of one type. In line (2) of its Dem. the print has ψ(R'w)
-    for φ(R'w). φ and ψ have the premise that identical things have equivalent φ, and equivalent ψ, which PM does not
-    print (`not_qthm_star72_243_without_ext_φ`, `not_qthm_star72_243_without_ext_ψ`). -/
+    for φ(R'w), and with ψ the line does not hold for every φ and ψ. φ and ψ have the premise that identical things
+    have equivalent φ, and equivalent ψ, which PM does not print (`not_qthm_star72_243_without_ext_φ`,
+    `not_qthm_star72_243_without_ext_ψ`). -/
 theorem q72_243 [Reducibility S] {φ : Sym V k → QF V} (hφ : Kind.Ext S (Arg.el k) φ) {ψ : Sym V l → QF V}
     (hψ : Kind.Ext S (Arg.el l) ψ) : QThm S (imp (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (iff
       (symAll fun z => iff (QF.and (symDesc (𝐃ₖ ʻₖ R) fun γ => z ∈ₖ γ) (φ z)) (symDesc (R̆ₖ ʻₖ z) ψ))
@@ -1163,11 +1168,11 @@ theorem q72_551 [Reducibility S] (β : Sym V (.cls l)) : QThm S (imp (R ∈ₖ �
             (QL.t3_27 _ _))) (qcomp (QL.t3_26 _ _) (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)))))))))
 end Return
 /-- ✱72·57 `⊢ : Q ↾ λ ∈ 1 → Cls . λ = Q̆''μ . ⊃ . μ ∩ D'Q = Q''λ`. From ✱71·17 and ✱37·1·105: if xQy and y ∈ λ, there
-    is a z ∈ μ with zQy, and z = x. PM's Dem. is not followed: its line (4), `Q ↾ λ ∈ 1 → Cls . ⊃ . (Q ↾ λ)''(λ ↿
-    Q̆)''μ = μ ∩ D'Q`, does not hold for every Q, λ and μ (`check_star72_57_line_4`); by ✱72·5 the right member is μ ∩
-    D'(Q ↾ λ). The slip does no harm: if λ = Q̆''μ, as the proposition supposes, μ ∩ D'(Q ↾ λ) = μ ∩ D'Q, so that the
-    line holds as printed, and PM's proof goes through. Q has the premise that some φ! gives it, which PM does not
-    print (`not_qthm_star72_57_without_given`). -/
+    is a z ∈ μ with zQy, and z = x. PM's Dem. goes through but is not followed. ✱72·5 gives μ ∩ D'(Q ↾ λ) in its line
+    (4), `Q ↾ λ ∈ 1 → Cls . ⊃ . (Q ↾ λ)''(λ ↿ Q̆)''μ = μ ∩ D'Q`, and this is μ ∩ D'Q if λ = Q̆''μ, as the proposition
+    supposes. The line is printed without that hypothesis, and with the printed one alone it does not hold for every
+    Q, λ and μ (`check_star72_57_line_4`). Q has the premise that some φ! gives it, which PM does not print
+    (`not_qthm_star72_57_without_given`). -/
 theorem q72_57 [Reducibility S] {Q : Sym V (.rel k l)} (hQ : QThm S (symGiven Q)) (lam : Sym V (.cls l))
     (μ : Sym V (.cls k)) : QThm S (imp (QF.and (Q ↾ₖ lam ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (lam =ₖ Q̆ₖ ʻʻₖ μ))
       (symDesc (𝐃ₖ ʻₖ Q) fun γ => μ ∩ₖ γ =ₖ Q ʻʻₖ lam)) :=
@@ -1374,9 +1379,10 @@ theorem qrelataOne1 [Reducibility S] : QThm S (imp (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂
 theorem qreferentsOne1 [Reducibility S] : QThm S (imp (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (R⃗ₖ ↾ₖ symCdomCls R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)) :=
   qlimClsOne (qconvMany R) (qrelReferents R) (fun _ _ => qiffTrans (qmemReferents R _ _) (qiffSymm (qsym31_11 R _ _)))
     fun _ => qiffMp (qsym33_41 R _)
-/-- ✱72·7 `⊢ : R ∈ 1 → Cls . ⊃ . R⃖ ↾ D'R ∈ 1 → 1`. PM's lines, with R ∈ 1 → Cls in line (2) (`qlimClsOne`). The print
-    does not have it there, and without it the line does not hold for every R, y and z (`check_star72_7_line_2`);
-    ✱71·18, which the line cites, has it. A common member of R⃖'y and R⃖'z gives y = z by ✱71·17, for ✱71·18. -/
+/-- ✱72·7 `⊢ : R ∈ 1 → Cls . ⊃ . R⃖ ↾ D'R ∈ 1 → 1`. PM's lines, with R ∈ 1 → Cls, the hypothesis of the proposition,
+    in line (2) (`qlimClsOne`). ✱71·18, which the line cites, has it. The line is printed without it, and so it does
+    not hold for every R, y and z (`check_star72_7_line_2`). A common member of R⃖'y and R⃖'z gives y = z by ✱71·17,
+    for ✱71·18. -/
 theorem q72_7 [Reducibility S] : QThm S (imp (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (𝐃ₖ ʻₖ R) fun γ => R⃖ₖ ↾ₖ γ ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)) :=
   qdomPut (qmemGiven R _) (qextLimMem _ _) (qrelataOne1 R)
 /-- ✱72·71 `⊢ : R ∈ Cls → 1 . ⊃ . R⃗ ↾ ᗡ'R ∈ 1 → 1`. The lines of ✱72·7 for R̆ (`qlimClsOne`). -/
@@ -1607,8 +1613,9 @@ theorem check_star72_terms [Reducibility S] {a b : Ty} (R T : Sym V (.rel (.ind 
     QThm S (imp (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (T ⪽ₖ R)) (symDesc (ᗡₖ ʻₖ T) fun γ => T =ₖ R ↾ₖ γ)) :=
   ⟨qsyl (q72_242 R (Kind.ext_ind φ) (ψ := fun _ => symGiven R) (Kind.ext_const _) z w) (QL.t3_26 _ _),
     q72_44 R (Arg.given_cls α) (Arg.given_cls β), q72_92 R (Arg.given_rel T)⟩
-/-- Line (4) of PM's Dem. of ✱72·57 is false at Q = I, λ = Λ and μ = V: I ↾ Λ is in 1 → Cls, the left member of the
-    identity is Λ, and the right is V. -/
+/-- Line (4) of PM's Dem. of ✱72·57, with only the hypothesis that is printed on it, is false at Q = I, λ = Λ and μ =
+    V: I ↾ Λ is in 1 → Cls, the left member of the identity is Λ, and the right is V. Here λ is not Q̆''μ, as the
+    proposition supposes it to be. -/
 theorem check_star72_57_line_4 [Reducibility S] (x : V k.ty) : QThm S
     (.neg (imp ((𝐈ₖ : Sym V (.rel k k)) ↾ₖ Λₖ ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)
     (symDesc (𝐃ₖ ʻₖ (𝐈ₖ : Sym V (.rel k k))) fun γ => (𝐈ₖ ↾ₖ Λₖ) ʻʻₖ (Λₖ ↿ₖ 𝐈ₖ̆ₖ) ʻʻₖ 𝐕ₖ =ₖ 𝐕ₖ ∩ₖ γ))) :=
@@ -1623,9 +1630,9 @@ theorem check_star72_57_line_4 [Reducibility S] (x : V k.ty) : QThm S
     ((qmapInterR _).ext (Kind.ext_eqR (Arg.isKind _) _)))))
         (qeqTransUnder (qput (qsymEqSymm l)) (qeqTransUnder (QL.t2_08 _) (qput r))))
       (QL.t2_16 _ _))
-/-- Line (2) of PM's Dem. of ✱72·7 as printed, `y, z ∈ D'R . R⃖'y = R⃖'z . ⊃ . y = z`, without the hypothesis R ∈ 1 →
-    Cls. It does not hold for every y and z at R = V̇, a relation between classes: R⃖'y and R⃖'z are both V, and the
-    line would give Λ = V. -/
+/-- Line (2) of PM's Dem. of ✱72·7, `y, z ∈ D'R . R⃖'y = R⃖'z . ⊃ . y = z`, with only the hypothesis that is printed
+    on it. It does not hold for every y and z at R = V̇, a relation between classes: R⃖'y and R⃖'z are both V, and the
+    line would give Λ = V. This R is not in 1 → Cls, as the proposition supposes R to be. -/
 theorem check_star72_7_line_2 [Reducibility S] (x : V k.ty) :
     let R : Sym V (.rel (.cls k) (.cls k)) := 𝐕̇ₖ
     QThm S (.neg (symAll fun y => symAll fun z => imp (QF.and (QF.and (symDesc (𝐃ₖ ʻₖ R) fun γ => y ∈ₖ γ)
@@ -1722,7 +1729,8 @@ section CounterModels
 local notation "cl" => Arg.cls (Arg.ind Ty.ind)
 /-- ✱72·14 is not a theorem for α ♀ β = ẑ(tagExpr α) (`taggedOp`, PM/Star38.lean), of which PM's printed condition
     E!(x ♀ y) holds (`check_star38_tagged_E`), in any system: ♀ N ∈ 1 → Cls asserts that some φ! gives ♀ N, so that x
-    ♀ N would be the same for identical x. -/
+    ♀ N would be the same for identical x. This is about the part of `Double` on x alone, not about the like part on
+    y. -/
 theorem not_qthm_star72_14_tagged (S : Sys tagModel.den) :
     ¬ ∀ x y : Sym tagModel.den (.cls (.ind .ind)), QThm S (QF.and
       (opLeft (k := .cls (.ind .ind)) (l := .cls (.ind .ind)) (m := .cls (.ind .ind)) taggedOp x ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)
@@ -1768,8 +1776,8 @@ theorem not_qthm_star72_185_without_given (S : Sys tagModel.den) :
       QThm S (symEps ((↓ₖ x) : Sym tagModel.den (.rel (.rel cl (.cls cl)) cl)) ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) := fun h =>
   haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
   not_qthm_tagExpr_given _ (qdownNeeds (k := cl) taggedCls (tagModel.lam1 fun _ => true) (qthm_withRed (h taggedCls)))
-/-- ✱72·242 is not a theorem for every Lean function φ of a class, in any system: at R = I it would give that
-    identical z have equivalent φz. -/
+/-- ✱72·242 is not a theorem for every Lean function φ and every ψ of a class, in any system: at R = I, with one
+    function for φ and for ψ, its first part would give that identical z have equivalent φz. -/
 theorem not_qthm_star72_242_without_ext_φ (S : Sys tagModel.den) :
     ¬ ∀ (φ ψ : Sym tagModel.den cl → QF tagModel.den) (R : Sym tagModel.den (.rel cl cl)) (z w : Sym tagModel.den cl),
       QThm S (imp (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (QF.and (iff (symDesc (symFnVia R (fun y => y) (R̆ₖ ʻₖ z)) φ) (QF.and (symDesc
@@ -1779,7 +1787,7 @@ theorem not_qthm_star72_242_without_ext_φ (S : Sys tagModel.den) :
   not_qthm_tagExpr_ext (S := ⟨S.compr, true, S.style⟩) (qextOfHalf (k := cl) (ψ := tagExpr) fun φ θ => qimpImpTransR
     (qdescPoint (qidentVia θ).1 φ) (qsyl (qiffMp (QThm.mp (QThm.mp q72_17
       (qthm_withRed (h tagExpr tagExpr 𝐈ₖ (Arg.app cl θ) (Arg.app cl θ)))) (QL.t3_26 _ _))) (QL.t3_27 _ _)))
-/-- The same for ψ. -/
+/-- The same for ψ, by the second part. -/
 theorem not_qthm_star72_242_without_ext_ψ (S : Sys tagModel.den) :
     ¬ ∀ (φ ψ : Sym tagModel.den cl → QF tagModel.den) (R : Sym tagModel.den (.rel cl cl)) (z w : Sym tagModel.den cl),
       QThm S (imp (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (QF.and (iff (symDesc (symFnVia R (fun y => y) (R̆ₖ ʻₖ z)) φ) (QF.and (symDesc
@@ -1789,8 +1797,8 @@ theorem not_qthm_star72_242_without_ext_ψ (S : Sys tagModel.den) :
   not_qthm_tagExpr_ext (S := ⟨S.compr, true, S.style⟩) (qextOfHalf (k := cl) (ψ := tagExpr) fun φ θ => qimpImpTransR
     (qdescPoint (qidentVia θ).2 φ) (qsyl (qiffMp (QThm.mp (QThm.mp q72_17
       (qthm_withRed (h tagExpr tagExpr 𝐈ₖ (Arg.app cl θ) (Arg.app cl θ)))) (QL.t3_27 _ _))) (QL.t3_27 _ _)))
-/-- ✱72·243 is not a theorem for every Lean function φ of a class, in any system: at R = I and ψw = φ(I'w) the right
-    member holds, and the left would give that identical z have equivalent φz. -/
+/-- ✱72·243 is not a theorem for every Lean function φ of a class, in any system: at R = I and ψw = φ(I'w), which is
+    extensional in w, the right member holds, and the left would give that identical z have equivalent φz. -/
 theorem not_qthm_star72_243_without_ext_φ (S : Sys tagModel.den) :
     ¬ ∀ (φ ψ : Sym tagModel.den cl → QF tagModel.den) (R : Sym tagModel.den (.rel cl cl)),
       QThm S (imp (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (iff (symAll fun z => iff (QF.and (symDesc (𝐃ₖ ʻₖ R) fun γ => z ∈ₖ γ) (φ z))

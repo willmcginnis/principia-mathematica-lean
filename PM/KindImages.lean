@@ -27,8 +27,8 @@ open Arg (Sym)
 variable {V : Ty → Type} {S : Sys V} {j k l m n : Arg}
 /-- For relations between terms this is the gs of PM/Star32.lean. -/
 theorem check_kind_images (a b : Ty) : @symRelataOf V (.ind a) (.ind b) = gs := rfl
-/-- R⃖, as a function of R, preserves identity, and each of its values is one that a predicative function gives
-    (✱32·11), -/
+/-- R⃖, as a function of R, preserves identity (✱32·15, from right to left), and each of its values is one that a
+    predicative function gives, -/
 theorem qkfunRelataOf [Reducibility S] : KFun S (symRelata : Sym V (.rel k l) → Sym V (.rel (.cls l) k)) :=
   ⟨fun R => (qkfunRelata R).given, fun R R' => qsymEqRH (qkfunRelata R).given (qkfunRelata R').given
     fun φ θ =>
