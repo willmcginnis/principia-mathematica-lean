@@ -309,7 +309,7 @@ Declarations with each feature (static rows), or re-checks that show it (dynamic
 | `Lean.ofReduceBool`, `Lean.ofReduceNat`, `Lean.trustCompiler` | · | · | · | · | · | · | · | static |
 | Quot primitives (in the closure) | · | · | · | · | 4 | · | 4 | static |
 | Axioms (in the closure; who uses which: the last table) | · | · | · | · | 3 | · | 2 | static |
-| `Eq` | 1003 | 327 | 292 | 3721 | 281 | 369 | 938 | static |
+| `Eq` | 1003 | 327 | 292 | 3720 | 281 | 369 | 938 | static |
 | `HEq` | 235 | 104 | 70 | 797 | 49 | 1 | 122 | static |
 
 ### Static: the declarations with each feature
@@ -404,7 +404,7 @@ Declarations with each feature (static rows), or re-checks that show it (dynamic
 | names `Quot.sound` | · | · | · | 1 | · | · | · | 1 |
 | names `Classical.choice` | · | · | · | 2 | · | · | · | · |
 | **Equality** | | | | | | | | |
-| names `Eq` | 112 | 292 | 3721 | 281 | 327 | 1003 | 369 | 938 |
+| names `Eq` | 112 | 292 | 3720 | 281 | 327 | 1003 | 369 | 938 |
 | names `HEq` | 50 | 70 | 797 | 49 | 104 | 235 | 1 | 122 |
 | **Other** | | | | | | | | |
 | named `…._unsafe_rec` | 15 | 22 | 161 | · | 15 | · | · | · |

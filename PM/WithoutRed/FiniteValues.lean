@@ -291,7 +291,7 @@ theorem no_Cnv : holds (.neg (relRel (Cnv : (den .ind → den .ind → QF den) �
     let m : den .ind := ⟨n, trivial⟩
     exact (letter no m m).mp ((struct.holds_iff.mp (at1 m m)).mp ((letter one m m).mpr fun c => c ((h1 m m).mp ⟨rfl, rfl⟩))) fun p => (hno m m).mpr p
 /-- p is no theorem of S, if facts of the structure contradict it by the rules and with comprehension for matrices. -/
-theorem refute (_ : Unit) {S : Sys den} (hS : ClassesOnly S) {e p : QF den} (h : QThm (sysBuilt false) (imp e (.neg p))) (he : holds e) (hp : QThm S p) : False :=
+theorem refute {S : Sys den} (hS : ClassesOnly S) {e p : QF den} (h : QThm (sysBuilt false) (imp e (.neg p))) (he : holds e) (hp : QThm S p) : False :=
   struct.holds_imp.mp (sound base (withClasses_of h)) he (sound hS hp)
 end FiniteValues
 end WithoutRed
@@ -479,7 +479,7 @@ def fallsAt (c : Name) (choice : List Nat) (level : Nat := 0) : MetaM (Expr × E
         let eAt := (mkAppN e (#[den] ++ es)).headBeta
         let p := t.headBeta.appArg!
         let he ← factTrue eAt
-        let no ← mkAppOptM ``FiniteValues.refute #[some (mkConst ``Unit.unit), some (mkApp Sf den), some (mkApp hS den), some eAt, some p, some r]
+        let no ← mkAppOptM ``FiniteValues.refute #[some (mkApp Sf den), some (mkApp hS den), some eAt, some p, some r]
         let pf ← mkLambdaFVars #[Sf, hS, h] (mkApp2 no he q)
         return (← mkForallFVars #[Sf, hS] (mkApp (mkConst ``Not) all), pf)
 /-- a proof that c is no theorem of a system within the bound: 1 for a letter that is true of everything, 0 for one that is true of nothing, 2 for the relation of

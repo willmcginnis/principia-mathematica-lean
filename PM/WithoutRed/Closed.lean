@@ -670,7 +670,7 @@ def failsIn (m : Name) (cond refute : Name) (c : Ident) (fit : Syntax) (vs : Arr
   let fit ← elabTerm fit none
   let ty ← whnfR (← inferType fit)
   unless ty.isAppOf ``Closed.Fit || ty.isAppOf ``Closed.FitAll do throwError "not a proof of Fit"
-  failsFrom (← realizeGlobalConstNoOverloadWithInfo c) cond refute (mkApp2 (Lean.mkConst ``Closed.den) (Lean.mkConst m) ty.appArg!) fit vs e he
+  failsFrom (← realizeGlobalConstNoOverloadWithInfo c) cond refute (mkApp2 (Lean.mkConst ``Closed.den) (Lean.mkConst m) ty.appArg!) #[none, some fit] vs e he
 /-- where predicative functions of individuals are matrices, and nothing is asked of functions of functions -/
 elab "lacks% " c:ident fit:term:max "[" vs:term,* "]" e:term:max he:term:max : term =>
   failsIn ``false ``MatrixIndividuals ``Closed.refute c fit vs.getElems e he

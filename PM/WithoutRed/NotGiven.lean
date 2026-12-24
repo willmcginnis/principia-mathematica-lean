@@ -273,7 +273,7 @@ elab "fails% " c:ident fit:term:max "[" vs:term,* "]" e:term:max he:term:max : t
   let fit ← elabTerm fit none
   let ty ← whnfR (← inferType fit)
   unless ty.isAppOf ``Far.Fit do throwError "not a proof of Fit"
-  failsFrom (← realizeGlobalConstNoOverloadWithInfo c) ``MatricesOnly ``Far.refute (mkApp (Lean.mkConst ``Far.den) ty.appArg!) fit vs.getElems e he
+  failsFrom (← realizeGlobalConstNoOverloadWithInfo c) ``MatricesOnly ``Far.refute (mkApp (Lean.mkConst ``Far.den) ty.appArg!) #[none, some fit] vs.getElems e he
 end SpareRed
 namespace PM
 namespace WithoutRed

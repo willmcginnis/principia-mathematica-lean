@@ -98,9 +98,9 @@ elab "notTheorem% " c:ident cond:ident : term => do
     withLocalDeclD `hS hTy fun hS => do
       let all ← withLocalDecl `V .default famTy fun V => do mkForallFVars #[V] (← statement c .pred V (mkApp Sf V))
       mkForallFVars #[Sf, hS] (mkApp (mkConst ``Not) all)
-/-- the proof of such a statement: `refute`, applied to `first`, says that facts of the structure with the values `den` that contradict p refute it; vals
+/-- the proof of such a statement: `refute`, whose arguments before the system are `first`, says that facts of the structure with the values `den` that contradict p refute it; vals
     are the values of the letters, e the facts, and he a proof that they are true -/
-def failsFrom (c cond refute : Name) (den first : Expr) (vals : Array Syntax) (e he : Syntax) : TermElabM Expr := do
+def failsFrom (c cond refute : Name) (den : Expr) (first : Array (Option Expr)) (vals : Array Syntax) (e he : Syntax) : TermElabM Expr := do
   let e ← elabTermEnsuringType e (← lettersType c)
   synthesizeSyntheticMVarsNoPostponing
   let e ← instantiateMVars e
@@ -130,7 +130,7 @@ def failsFrom (c cond refute : Name) (den first : Expr) (vals : Array Syntax) (e
         unless left.isEmpty do throwError "too many values"
         let eAt := (mkAppN e (#[den] ++ es)).headBeta
         let p := t.headBeta.appArg!
-        let no ← mkAppOptM refute #[none, some first, some (mkApp Sf den), some (mkApp hS den), some eAt, some p, some r]
+        let no ← mkAppOptM refute (first ++ #[some (mkApp Sf den), some (mkApp hS den), some eAt, some p, some r])
         let .forallE _ d _ _ ← whnf (← inferType no) | throwError "not as expected: {refute}"
         let he ← elabTermEnsuringType he d
         synthesizeSyntheticMVarsNoPostponing

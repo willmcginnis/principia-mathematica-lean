@@ -256,7 +256,7 @@ theorem base' : ForClasses (withClasses (sysBuilt (V := den) false)) := forClass
 theorem T_true : holds T := sound base T_thm
 theorem hand {p q : QF den} (h : holds p) (k : holds q) : holds (QF.and p q) := struct.holds_and.mpr ⟨h, k⟩
 /-- p is no theorem of S, if facts of the structure contradict it by the rules and with comprehension for matrices. -/
-theorem refute {u : Unit} (_ : u = ()) {S : Sys den} (hS : ClassesOnly S) {e p : QF den} (h : QThm (sysBuilt false) (imp e (.neg p))) (he : holds e) (hp : QThm S p) : False :=
+theorem refute {S : Sys den} (hS : ClassesOnly S) {e p : QF den} (h : QThm (sysBuilt false) (imp e (.neg p))) (he : holds e) (hp : QThm S p) : False :=
   struct.holds_imp.mp (sound base (withClasses_of h)) he (sound hS hp)
 
 /-! ## Values -/
@@ -425,7 +425,7 @@ namespace SpareRed
 open Lean Meta Elab Term PM PM.WithoutRed
 /-- the proof that a proposition fails in the structure: the values of the letters, the facts, and that they are true -/
 elab "failsMany% " c:ident "[" vs:term,* "]" e:term:max he:term:max : term => do
-  failsFrom (← realizeGlobalConstNoOverloadWithInfo c) ``ClassesOnly ``CountableValues.refute (Lean.mkConst ``CountableValues.den) (← mkEqRefl (Lean.mkConst ``Unit.unit)) vs.getElems e he
+  failsFrom (← realizeGlobalConstNoOverloadWithInfo c) ``ClassesOnly ``CountableValues.refute (Lean.mkConst ``CountableValues.den) #[] vs.getElems e he
 end SpareRed
 namespace PM
 namespace WithoutRed

@@ -256,7 +256,7 @@ theorem not_38_31_classes (Sf : (V : Ty → Type) → Sys V) (hS : ∀ V, Classe
   let Y : (den .ind → QF den) → QF den := fun γ => clsEx fun α => QF.and (clsClsMem α (clsApp (top (Ty.pred1 (Ty.pred1 .ind))))) (clsEq γ (J ʻʻ α))
   have at_ (q r : QF den) : QThm (sysBuilt false) (imp (QF.and (QF.and (clsClsEq X Y) q) r) (iff (X (pf (bot (Ty.pred1 .ind)))) (Y (pf (bot (Ty.pred1 .ind)))))) :=
     qsyl (qsyl (QL.t3_26 _ _) (QL.t3_26 _ _)) (clsClsEq_at low X Y _)
-  refute () (hS _) (qsyl (no_iff_of (qsyl (QL.t3_26 _ _) (no_left_img J (clsApp (top (Ty.pred1 (Ty.pred1 .ind)))) (bot (Ty.pred1 .ind)))) (qsyl (QL.t3_27 _ _) (empty_img J (top (Ty.pred1 (Ty.pred1 .ind))) (bot (Ty.pred1 .ind)))))
+  refute (hS _) (qsyl (no_iff_of (qsyl (QL.t3_26 _ _) (no_left_img J (clsApp (top (Ty.pred1 (Ty.pred1 .ind)))) (bot (Ty.pred1 .ind)))) (qsyl (QL.t3_27 _ _) (empty_img J (top (Ty.pred1 (Ty.pred1 .ind))) (bot (Ty.pred1 .ind)))))
       (QThm.mp (at_ _ _) (QL.t2_16 _ _)))
     (hand none' (hand (bot1 .ind 0) (top1 (Ty.pred1 .ind) 0))) (h den (fun _ _ => o) (double_const o) (top _) o)
 end
