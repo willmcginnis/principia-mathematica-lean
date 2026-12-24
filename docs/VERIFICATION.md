@@ -402,19 +402,23 @@ checker of its own. It accepts one file with 2,231 of the 2,282 theorems whose n
 numbered propositions that release proves among them ([its
 report](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#2231-theorems-of-the-principia-formalization-in-one-file)).
 
-On release 11.0.0 it has published this ([its
-report](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#files-with-leans-own-axioms)):
-`proved-core verify` says yes, at the bound 4, to one file with 6,532 of the 6,599 theorems of release 11.0.0 of the Principia
-formalization (theorem records of its own modules, generated lemmas and self-checks included), all 1,725 numbered
-propositions of volume I that this release proves, by its own count, among them. (The bound is on universe
-levels.) To read this rightly:
+On release 12.0.0 it has published this ([its
+report](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#release-1200-of-the-principia-formalization)),
+after [a yes for release 11.0.0](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#files-with-leans-own-axioms):
 
-- The run used ten times the usual work budget.
+> With ten times the usual work budget `proved-core verify` says yes, at the bound 4, to one file with 7,190 of the 7,235 theorems
+> of release 12.0.0. All 1,844 numbered propositions of volume I that this release proves, by its own count, are in it.
+
+The theorems are theorem records of our own modules, generated lemmas and self-checks included. The bound is on universe levels. To
+read this rightly:
+
 - The file uses Lean's three standard axioms and the quotient constants. No derivation of PM in this library
   depends on an axiom of Lean ([below](#leans-axioms)).
 - What a yes gives, by a theorem proved in Lean, is a model of the file in set theory. It is not a derivation in PM's system.
-- That the compiled program computes the function which that theorem is about, and that it reads the file right, is trusted.
-- A yes does not say that Lean's own kernel would accept the file. Lean, con-leche and nanoda did accept this one.
+- That the compiled program computes the function which that theorem is about is trusted. That it reads the file right need no longer
+  be trusted, since the theorem is now about the bytes of the file.
+- A yes does not say that Lean's own kernel would accept the file. Con-leche and nanoda did accept this one, and its declarations are
+  those of the release, which Lean's kernel accepted when it was built.
 
 The checks of this page do not show:
 
