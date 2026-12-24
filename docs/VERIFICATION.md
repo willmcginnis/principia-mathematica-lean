@@ -402,6 +402,20 @@ checker of its own. It accepts one file with 2,231 of the 2,282 theorems whose n
 numbered propositions that release proves among them ([its
 report](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#2231-theorems-of-the-principia-formalization-in-one-file)).
 
+On release 11.0.0 it has published this ([its
+report](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#files-with-leans-own-axioms)):
+`proved-core verify` says yes, at the bound 4, to one file with 6,532 of the 6,599 theorems of release 11.0.0 of the Principia
+formalization (theorem records of its own modules, generated lemmas and self-checks included), all 1,725 numbered
+propositions of volume I that this release proves, by its own count, among them. (The bound is on universe
+levels.) To read this rightly:
+
+- The run used ten times the usual work budget.
+- The file uses Lean's three standard axioms and the quotient constants. No proposition of PM in this library depends on
+  an axiom ([below](#leans-axioms)).
+- What a yes gives, by a theorem proved in Lean, is a model of the file in set theory. It is not a derivation in PM's system.
+- That the compiled program computes the function which that theorem is about, and that it reads the file right, is trusted.
+- A yes does not say that Lean's own kernel would accept the file. Lean, con-leche and nanoda did accept this one.
+
 The checks of this page do not show:
 
 - that the statements say what PM says: that is the business of the pinned statements, the ledgers and
