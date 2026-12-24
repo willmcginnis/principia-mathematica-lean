@@ -25,8 +25,8 @@ import PM.WithoutRed.NotGiven
   refuted from the second or from the third is a theorem in neither.
 
   If `α = Λ` is given as a function of α (`EmptyGiven`), then what is proved with apparent variables for individuals is proved with these formulas too (`ForClasses.under`): for
-  `(z) . φ(z, …)` says that ẑ∼φ(z, …) is Λ, and so does F!{ẑ∼φ(z, …)} for the F! that is true of Λ alone. And `α = Λ` is given as soon as D, ᗡ, C or F is given as a relation of
-  classes to relations or to individuals, or R⃗, R⃖ or R_∈ for some R (`EmptyGiven.of_F` and the like).
+  `(z) . φ(z, …)` says that ẑ∼φ(z, …) is Λ, and so does F!{ẑ∼φ(z, …)} for the F! that is true of Λ alone. And `α = Λ` is given as soon as D, ᗡ, C or F is given for
+  relations between individuals, or R⃗, R⃖ or R_∈ for one such relation R (`EmptyGiven.of_F` and the like).
 -/
 namespace PM
 namespace WithoutRed

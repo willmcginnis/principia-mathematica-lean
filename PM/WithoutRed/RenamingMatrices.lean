@@ -23,10 +23,10 @@ import PM.WithoutRed.WithContexts
   PM asks nothing of ♀ for ✱38·2, since α ♀,, y stands for ♀y‘‘α by definition (✱38·03). For a ♀ that does not meet the condition the proposition fails with matrices alone
   (`not_38_2_individuals`, PM/WithoutRed/EveryReading.lean).
 
-  With a class for x, an individual for y, and x ♀ y = c, a ♀ that meets the condition, ✱38·2 is a theorem of every system that grants matrices, and F!(x, φ!ẑ) as a function
-  of x, F and φ being assigned (`const_38_2_class`). The system of the first reading is one (`matrices_38_2_class`), and so are those of the first and of the second reading with the statements about
-  classes of PM/WithoutRed/Classes.lean (`classes_38_2_class`, PM/WithoutRed/RenamingClasses.lean). In the systems of the second and of the third reading themselves the proposition fails
-  for this ♀ (`fails_38_2_class_double`, PM/WithoutRed/EveryReading.lean). Where that function is granted, it has not been asked for other ♀ of classes or relations.
+  With a class for x, an individual for y, and x ♀ y = c, a ♀ that meets the condition, ✱38·2 is for a predicative α a theorem of every system that grants matrices, and F!(x, φ!ẑ) as a
+  function of x, F and φ being assigned (`const_38_2_class`). The system of the first reading is one (`matrices_38_2_class`), and so are those of the first and of the second reading with
+  the statements about classes of PM/WithoutRed/Classes.lean (`classes_38_2_class`, PM/WithoutRed/RenamingClasses.lean). In the systems of the second and of the third reading themselves
+  the proposition fails for this ♀ (`fails_38_2_class_double`, PM/WithoutRed/EveryReading.lean). Where that function is granted, it has not been asked for other ♀ of classes or relations.
 -/
 namespace PM
 namespace WithoutRed
@@ -388,12 +388,12 @@ theorem matrices_38_2 (hS : LetteredLow S) (op : Sym V I → Sym V I → Sym V I
         · exact .inl ⟨fun u => ident u (op p p), fun u x => ident_put hS.low (ite_eq_right t2 ▸ e x :) u⟩)
     have r' : Rep1 S ((fun u x => ident u (op x y)) ʻʻ pf α) := rep1_congr _ _ (fun u => q10_11_281 fun x => qandIffCongr (spared_20_3 α x) (iff_refl' _)) r
     exact QThm.mp (q10_11 fun u => iff_refl' _) (qiffMpr (clsEq_rep hS.low _ _ r'))
-/-- ✱38·2 for individuals wherever apparent variables for individuals are granted in functions of individuals, as on the second reading. Nothing is asked of ♀. -/
+/-- ✱38·2 for individuals and a predicative α wherever apparent variables for individuals are granted in functions of individuals, as on the second reading. Nothing is asked of ♀. -/
 theorem individuals_38_2 (hS : ForIndividuals S) (op : Sym V I → Sym V I → Sym V I) (α : V (Ty.pred1 .ind)) (y : Sym V I) :
     QThm S (symEq (opImg op (Arg.app K α) y) (symImg (opRight op y) (Arg.app K α))) :=
   star38_2 hS.low (fun P α => rep1_ind hS (.neg (.all .ind (.neg (.neg (.or (.neg (.app1 (.var α) (.place .z))) (.neg (.app2 (.var P) (.place (.s .z)) (.place .z)))))))) rfl) op α y
-/-- ✱38·2 `α ♀,, y = ♀y‘‘α` for a class x and an individual y, where x ♀ y is one individual c for all x and y, if F!(x, φ!ẑ) is granted as a function of x, F and φ being assigned. For
-    let α have a member, and let ♀y be given, by P!. Then P!(c, φ!ẑ) for some φ, and P!(u, φ!ẑ) comes to u = c, so that û(P!(u, φ!ẑ)) is ♀y‘‘α. And otherwise ♀y‘‘α is Λ. -/
+/-- ✱38·2 `α ♀,, y = ♀y‘‘α` for a class x, an individual y and a predicative α, where x ♀ y is one individual c for all x and y, if F!(x, φ!ẑ) is granted as a function of x, F and φ being
+    assigned. For let α have a member, and let ♀y be given, by P!. Then P!(c, φ!ẑ) for some φ, and P!(u, φ!ẑ) comes to u = c, so that û(P!(u, φ!ẑ)) is ♀y‘‘α. And otherwise ♀y‘‘α is Λ. -/
 theorem const_38_2_class (hS : Low false S)
     (hP : ∀ (P : V (Ty.pred2 .ind (Ty.pred1 .ind))) (φ : V (Ty.pred1 .ind)), Rep1 S fun u => .app2 P u φ)
     (c : Sym V I) (α : V (Ty.pred1 (Ty.pred1 .ind))) (y : Sym V I) :

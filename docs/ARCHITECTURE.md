@@ -662,26 +662,30 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   and ✱37·713 for those for which κ!{ŷ(xRy)} is given as a function of x (`given_37_711`); `Assigned.lean`, systems in
   which F!(φ!ẑ, x), F and φ being assigned, is granted as a function of x (`sysAssigned`). What these leave open is settled in further files.
   `Supplied.lean` and `ByHand.lean`: what a description in a premiss makes given, and proofs with matrices. `Renaming.lean`: ✱38·22, ✱38·23 and ✱38·3
-  for individuals on the third reading, by putting other letters for letters (`pred_38_3`). `RenamingMatrices.lean`: ✱38·2 for individuals where matrices are granted,
-  for every ♀ that meets the condition of ✱38, if the letters for individuals are in a finite list or can be changed in a certain way (`LetteredLow`,
-  `matrices_38_2`), and on the first reading for a class x if x ♀ y = c (`matrices_38_2_class`). `Far.lean`, `FromFacts.lean`, `NotGiven.lean`, `NotGivenClasses.lean`
-  and `NotGivenBoth.lean`: 53 refutations with matrices as functions of functions, in structures where some of D, ᗡ, C, F, sg, gs, R⃗ and R_∈ are
-  given and others are not. `Closed.lean`, `NoProduct.lean` and `NoImage.lean`: 47 with matrices as functions of individuals, where a product R | S or an image
-  R‘‘β is not given. `Contexts.lean`: two extensions of the systems, by F!{x̂(xRy)} as a function of y (`withContexts`) and by all formulas that ∼ and ∨ build from
-  elementary propositions, φ!x, R!(x, y) and F!{ẑφz}, φz being such a formula again (`withStatements`). `LimitContexts.lean`: refutations by meta code, for the first reading so extended. `EmptyGiven.lean`: where α = Λ
-  is given as a function of α, these formulas give every function whose apparent variables are for individuals. `WithContexts.lean`: the 22 propositions that the
-  extensions make theorems (`contexts_37_43`, `statements_34_35`). `Uniform.lean`: a structure for functions of a class and an individual, in which eleven
-  propositions of ✱38 fail also if classes and relations may stand for arguments (`not_38_1_classes`), as in the last files, which are for the first two readings.
-  `Classes.lean`: the systems that grant as predicative functions statements about classes and relations of individuals, with no quantifier written in the
-  definitions, and F!(φ!ẑ, x) as a function of x (`withClasses`, `ForClasses`), and three bounds for refutations. `WithClasses.lean`: what this makes a theorem, by the two cases in which α = Λ is
-  given and in which it is not (`classes%`, `classes_37_24`), and ✱33·13, if x̂{(∃y) . xRy} may stand for the argument of every F! too (`back_33_13`).
-  `RenamingClasses.lean`: ✱38·2 there, for individuals, and for a class x if x ♀ y = c (`classes_38_2_class`). `FiniteValues.lean`, `FiniteValuesRelations.lean` and `FiniteValuesByHand.lean`: a structure in which a predicative
-  function of classes depends, near each argument, on finitely many values of it, with meta code that refutes in it (`falls%`). `CountableValues.lean`: one in which it
-  depends on countably many, so that D, R⃗ and R_∈ are given and sg is not (`not_32_2_classes`). `FirstOrderFormulas.lean`, `FirstOrderStruct.lean` and `FirstOrderImages.lean`:
-  one in which it is defined by a first-order formula, so that P‘‘‘κ is not given for some P and κ (`not_37_5_classes`). `ClosedClasses.lean`: the structures of
-  `Closed.lean` for the first reading with classes and relations as arguments (`firstFails%`). `Twofold.lean`: systems with functions of individuals for arguments
-  and without the statements about classes (`withFunctions`), of which functions a letter is assumed to have the values (`Named`), and a structure in which
-  ✱37·712 and ✱37·713 fail there (`not_37_712_functions_only`).
+  for individuals on the third reading, by putting other letters for letters (`pred_38_3`). `RenamingMatrices.lean`: ✱38·2 for individuals where
+  matrices are granted, for every ♀ that meets the condition of ✱38, if the letters for individuals are in a finite list or can be changed in a
+  certain way (`LetteredLow`, `matrices_38_2`), and on the first reading for a class x and a predicative α if x ♀ y = c (`matrices_38_2_class`).
+  `Far.lean`, `FromFacts.lean`, `NotGiven.lean`, `NotGivenClasses.lean` and `NotGivenBoth.lean`: 53 refutations with matrices as functions of
+  functions, in structures where some of D, ᗡ, C, F, sg, gs, R⃗ and R_∈ are given and others are not. `Closed.lean`, `NoProduct.lean` and
+  `NoImage.lean`: 47 with matrices as functions of individuals, where a product R | S or an image R‘‘β is not given. `Contexts.lean`: two extensions
+  of the systems, by F!{x̂(xRy)} as a function of y (`withContexts`) and by all formulas that ∼ and ∨ build from elementary propositions, φ!x,
+  R!(x, y) and F!{ẑφz}, φz being such a formula again (`withStatements`). `LimitContexts.lean`: refutations by meta code, for the first reading so
+  extended. `EmptyGiven.lean`: where α = Λ is given as a function of α, these formulas give every function of individuals whose apparent
+  variables are for individuals. `WithContexts.lean`: the 22 propositions that the extensions make theorems (`contexts_37_43`, `statements_34_35`). `Uniform.lean`: a
+  structure for functions of a class and an individual, in which eleven propositions of ✱38 fail also if classes and relations may stand for arguments
+  (`not_38_1_classes`), as in the last files, which are for the first two readings. `Classes.lean`: the systems that grant as predicative functions
+  statements about classes and relations of individuals, with no quantifier written in the definitions, and F!(φ!ẑ, x) as a function of x
+  (`withClasses`, `ForClasses`), and two bounds for refutations (`ClassesOnly`, `IndividualClasses`). `WithClasses.lean`: what this makes a theorem,
+  by the two cases in which α = Λ is given and in which it is not (`classes%`, `classes_37_24`), and ✱33·13 on the second reading, if
+  F!{x̂((∃y) . xRy)} is granted too, as a function of R for every F (`back_33_13`). `RenamingClasses.lean`: ✱38·2 there, for individuals, and for a
+  class x and a predicative α if x ♀ y = c (`classes_38_2_class`). `FiniteValues.lean`, `FiniteValuesRelations.lean` and `FiniteValuesByHand.lean`: a
+  structure in which a predicative function of classes depends, near each argument, on finitely many values of it, with meta code that refutes in it
+  (`falls%`). `CountableValues.lean`: one in which it depends on countably many, so that D, R⃗ and R_∈ are given and sg is not (`not_32_2_classes`).
+  `FirstOrderFormulas.lean`, `FirstOrderStruct.lean` and `FirstOrderImages.lean`: one in which it is defined by a first-order formula, so that P‘‘‘κ
+  is not given for some P and κ (`not_37_5_classes`). `ClosedClasses.lean`: the structures of `Closed.lean` for the first reading with classes and
+  relations as arguments, and a third bound (`firstFails%`, `MatrixClasses`). `Twofold.lean`: systems with functions of individuals for arguments and
+  without the statements about classes (`withFunctions`), of which functions a letter is assumed to have the values (`Named`), and a structure in
+  which ✱37·712 and ✱37·713 fail there (`not_37_712_functions_only`).
 - `PM/Types/`: typical ambiguity as a theorem about proofs ([TYPICAL_AMBIGUITY.md](TYPICAL_AMBIGUITY.md)).
   `Raise.lean`: a type put for the type of individuals throughout a derivation of `QThm` (`QThm.raise`,
   `QThm.raise_full`), with the exact condition where there is comprehension (`QThm.raise_iff`) and the four styles.

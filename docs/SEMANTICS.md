@@ -102,9 +102,9 @@ What the soundness and consistency theorems show, and what they do not. These li
   is given by what is far out among classes, relations and classes of relations. A predicative function of
   these is in the end the same, that is, it has one value for all that is far enough out, and functions of
   individuals are not restricted. `Closed.struct` is given by which functions of one and of two individuals are
-  predicative, a choice closed under what a matrix can do; functions of functions are not restricted in its
-  first form, and in its second a function of a class depends on the membership of finitely many
-  individuals. Four more are for systems in which classes and relations of individuals may stand for the arguments
+  predicative, a choice closed under what a matrix can do; functions that take only functions are not
+  restricted in its first form, and in its second a function of a class depends on the membership of finitely
+  many individuals. Four more are for systems in which classes and relations of individuals may stand for the arguments
   of predicative functions. `Uniform.struct` has one individual to which others come nearer and nearer. A
   predicative function F of a class and an individual has there the same value for this individual and for all
   that are near enough to it, if the class does not divide them either, and how near is near enough depends on F
