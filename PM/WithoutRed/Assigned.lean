@@ -106,9 +106,9 @@ theorem assigned (third : Bool) (F : V (Ty.pred2 (Ty.pred1 .ind) .ind)) (φ : V 
 /-- In `sysOnIndividuals` and in `sysWithin` it need not be: F!(φ!ẑ, x) may be `x = c`. -/
 theorem not_assigned (Sf : (V : Ty → Type) → Sys V) (hS : ∀ V, IndividualsOnly .second (Sf V)) :
     ¬ ∀ (V : Ty → Type) (F : V (Ty.pred2 (Ty.pred1 .ind) .ind)) (φ : V (Ty.pred1 .ind)), Rep1 (Sf V) fun x => .app2 F φ x := fun h =>
-  let F : Exchange.den .second (Ty.pred2 (Ty.pred1 .ind) .ind) := ⟨fun _ x => (x : Limit.Pt) = .c, fun _ h => nomatch h⟩
-  Exchange.holds_ex.mp (Exchange.sound (hS _) (h _ F (Exchange.univ .second .ind))) fun ⟨ψ, k⟩ =>
-    Exchange.no_c (X := fun x => .app2 F (Exchange.univ .second .ind) x) ψ (fun _ => ⟨Exchange.pt_stable, fun h c => c h⟩) fun x => Exchange.holds_iff.mp (k x)
+  let F : Exchange.den true .second (Ty.pred2 (Ty.pred1 .ind) .ind) := ⟨fun _ x => (x : Limit.Pt) = .c, fun _ h => nomatch h⟩
+  Exchange.holds_ex.mp (Exchange.sound (hS _) (h _ F (Exchange.univ true .second .ind))) fun ⟨ψ, k⟩ =>
+    Exchange.no_c (X := fun x => .app2 F (Exchange.univ true .second .ind) x) ψ (fun _ => ⟨Exchange.pt_stable, fun h c => c h⟩) fun x => Exchange.holds_iff.mp (k x)
 
 /-! ## Their bounds -/
 theorem Mixed.first {third : Bool} {b : Ty} {ψ : V .ind → V b → QF V} (h : Mixed third ψ) (y : V b) : Fi .first 1 fun v => ψ v.1 y := match third, h with
