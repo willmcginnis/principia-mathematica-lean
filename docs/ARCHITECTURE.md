@@ -616,9 +616,10 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   - Most propositions on R''α and R̆''α (✱72·34 to ✱72·57) come in pairs, for R ∈ 1 → Cls and for R ∈ Cls → 1. The lines that a pair
     shares are in most cases a lemma about a relation A and the function U''γ of a class γ, if y ∈ U''γ is equivalent to A'y ∈ γ
     (`qproductImg` to `qimgReturnSub`). A and U are R and R̆ for the one, and R̆ and R for the other.
-  - ✱72·23 has z for the print's γ. Two lines of PM's proofs do not always hold as printed, line (4) for ✱72·57
-    (`check_star72_57_line_4`) and line (2) for ✱72·7 (`check_star72_7_line_2`). Both propositions stand, and neither slip harms its
-    proof. ✱72·57 is proved in another way than PM's, and ✱72·7 by PM's lines with the lost hypothesis put back.
+  - ✱72·23 has z for the print's γ. Two lines of PM's proofs, line (4) for ✱72·57 (`check_star72_57_line_4`) and line (2) for ✱72·7
+    (`check_star72_7_line_2`), are false with only the hypotheses that are printed on them, and hold under the hypothesis of their
+    propositions, so that both proofs go through. ✱72·57 is proved in another way than PM's, and ✱72·7 by PM's lines, with R ∈ 1 →
+    Cls in line (2).
   - 22 of the 114 have a condition on one or two letters, and each letter has a counter-model without it. ✱72·14 has the condition
     on ♀ of ✱38.
 - `PM/Star73.lean`: similarity. α s̄m̄ β (✱73·01), the class of the one-one relations with domain α and converse domain β, is the
