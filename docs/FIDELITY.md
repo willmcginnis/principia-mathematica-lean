@@ -706,8 +706,9 @@ variable that the formula does not show.
 sign for ∈ as ✱20 defines it and for the relation of ✱62·01, and says that this cannot lead to harmful confusions (p. 414). Lean has a
 sign for each, `∈ₖ` and `ϵₖ`.
 - **Which is used where.** ∈ between two letters, as in x ∈ α, is that of ✱20, but for the first ∈ of ✱62·1. Everywhere else, as
-  in D'∈, R ⪽ ∈ and ∈'α, it is the relation; but the small ∈ of ∈_∈ and P_∈ belongs to the sign R_∈ of ✱37·02. PM says that the new meaning may replace the old from here on. For the seven other
-  propositions that have an ∈ between two letters, `check_star62_new_meaning` proves them with the new meaning there too.
+  in D'∈, R ⪽ ∈ and ∈'α, it is the relation, except that the small ∈ of ∈_∈ and P_∈ belongs to the sign R_∈ of ✱37·02. PM says that
+  the new meaning may replace the old from here on. `check_star62_new_meaning` proves the seven other propositions that have an ∈
+  between two letters with the new meaning there too.
 - **✱62·1.** It says that the two are equivalent. In 21 of the other 27 proofs it is used in the lines that PM takes without it.
 - **∈².** PM calls it "strictly meaningless", since ∈ relates things of one type to things of another, and allows it if the two ∈ of
   ∈ ❘ ∈ are taken at different types (p. 416). Here the kind of the members is a parameter of ϵₖ, and the two have different ones.
@@ -717,7 +718,7 @@ and ✱62·53 and ✱62·54 turn the identity of ✱62·51. Larger departures:
 - ✱62·4: PM's ✱21·2 would prove it with the new meaning for its x ∈ α (`check_star62_4_hint`). With the old one it is had by ✱62·1 and
   ✱21·13.
 - ✱62·24: ✱11·57 is not needed.
-- ✱62·33: for ✱62·2 and ✱30·3 the first line has that β∈⃗α is β = x̂(x ∈ α), and that this class is α.
+- ✱62·33: in the place of ✱62·2 and ✱30·3, the first line uses that β∈⃗α is equivalent to β = x̂(x ∈ α), and that this class is α.
 - ✱62·51: the lines are taken for each value b of the apparent variable for which xῐα . ≡_x . x = b. That there is one is E!ῐ'α.
 
 Six propositions of ✱62 have a condition that PM does not print ([below](#conditions-that-pm-does-not-print)). No proof takes a
