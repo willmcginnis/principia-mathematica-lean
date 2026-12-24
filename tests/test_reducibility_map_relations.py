@@ -1,6 +1,7 @@
 """docs/REDUCIBILITY_MAP_RELATIONS.md and data/reducibility_map_relations.json: the page shows the data; Lean finds the committed
-labels again for a part of the map; the theorems by hand reach the systems that the page names; and the programs do not refute
-theorems, prove what fails or grant what is not on the list."""
+labels again for a part of the map, for the systems that its table of what is granted names; the theorems by hand reach the systems that
+the page names; and the programs do not refute theorems, prove what fails or grant what is not on the list."""
+import copy
 import json
 import os
 import pathlib
@@ -11,6 +12,9 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # for `common`, however the tests are run
 from common import DATA, ROOT, run
+
+sys.path.insert(0, str(ROOT / "scripts" / "reducibility_map"))
+import relations_map  # noqa: E402
 
 FALSE_CLAIMS = """import PM.WithoutRed.Domain
 open PM PM.WithoutRed
@@ -52,6 +56,8 @@ example (w : Apparent) := fails_38_3_functions (fun _ => sysWithin w) fun _ => u
 example := fails_38_2_class_double (fun _ => sysOnIndividuals) fun _ => individualsOnly_onIndividuals_second.firstOrder
 example := fails_38_2_class_double (fun _ => sysBuilt false) fun _ => individualsOnly_built.firstOrder
 example {V : Ty → Type} := @matrices_38_2_class V
+-- for individuals it is a theorem with the restricted matrices, with the numbers as letters, for each ♀ that meets the condition
+example := matrices_38_2 (letteredLow_built (fun _ => Nat) letters_nat)
 -- ✱37·71 and ✱37·711 on the first two, whatever functions of individuals are granted
 example := not_37_71_functions (fun _ => sysMatrices) fun _ => matricesOnly_matrices
 example := not_37_71_functions (fun _ => sysOnIndividuals) fun _ => matricesOnly_onIndividuals
@@ -146,6 +152,15 @@ example := fun V => statements_34_35 V (withClasses sysMatrices) forStatements_m
 example {V : Ty → Type} (hV : Letters (V .ind)) := matrices_38_2 (letteredLow_matrices V hV)
 example {V : Ty → Type} (hV : Letters (V .ind)) := matrices_38_2 (letteredLow_classes V hV)
 example {V : Ty → Type} := individuals_38_2 (S := withClasses (sysOnIndividuals (V := V))) forIndividuals_onIndividuals.withClasses
+-- and for a class x where x ♀ y = c, on both: F!(φ!ẑ, x) as a function of x, F and φ being assigned, is granted with the statements about classes
+example {V : Ty → Type} := @classes_38_2_class V (withClasses sysMatrices) forClasses_matrices
+example {V : Ty → Type} := @classes_38_2_class V (withClasses sysOnIndividuals) forClasses_onIndividuals
+example {V : Ty → Type} (F : V (Ty.pred2 (Ty.pred1 .ind) .ind)) (φ : V (Ty.pred1 .ind)) : Rep1 (withClasses (sysOnIndividuals (V := V))) fun x => .app2 F φ x :=
+  forClasses_onIndividuals.one (φ := fun e : Env V [.ind] => .app2 F φ e.1) (.app2 (.const F) (.const φ) (.place .z) (.inr rfl))
+-- the statements and matrices alone do not give what the second reading has: ✱34·1 fails in a system that grants them
+example := not_34_1_individuals (fun _ => sysMatrices) fun _ => matrixIndividuals_matrices
+example := (firstFails% q34_1) (fun _ => withClasses sysMatrices) fun _ => matrixClasses_matrices
+example {V : Ty → Type} : ForClasses (withClasses (sysMatrices (V := V))) := forClasses_matrices
 -- what fails on both: in the structures with finitely many values, with countably many, with first-order formulas, and in that of ✱38
 example := (falls% q33_13 [1] 0) (fun _ => withClasses sysMatrices) fun _ => classesOnly_matrices
 example := (falls% q33_13 [1] 0) (fun _ => withClasses sysOnIndividuals) fun _ => classesOnly_onIndividuals
@@ -226,7 +241,38 @@ class TestRelationsMap(unittest.TestCase):
             self.assertEqual(proc.returncode, 0, proc.stdout)
             lines = out.read_text(encoding="utf-8").splitlines()
         self.assertEqual(lines[-1], "done")
-        self.assertEqual([json.loads(line) for line in lines[:-1]], want)
+        rows = [json.loads(line) for line in lines[:-1]]
+        relations_map.check_granted(rows, relations_map.PAGE.read_text(encoding="utf-8"), whole=False)
+        self.assertEqual(rows, want)
+
+    def test_granted(self):
+        """a label is refused if its theorem asks more of a system, or limits it more, than the page's table says for its column"""
+        page = relations_map.PAGE.read_text(encoding="utf-8")
+        data = {r["name"]: r for r in json.loads((DATA / "reducibility_map_relations.json").read_text(encoding="utf-8"))}
+
+        def check(name, text=page, **asks):
+            row = {"name": name, **{k: v for k, v in copy.deepcopy(data[name]).items() if k in asks}, "asks": asks}
+            relations_map.check_granted([row], text, whole=False)
+
+        check("q34_1", P1="MatrixIndividuals", P2="ForIndividuals", C1="MatrixClasses", C2="ForIndividuals", P3="Presupposes .individuals")
+        check("q38_2", P1="LetteredLow", C1="LetteredLow", P2="ForIndividuals", K="FirstOrderOnly .second")
+        check("q33_51", C1="ForClasses", C2="ForClasses")
+        check("q33_13", P1="MatricesOnly", C1="ClassesOnly", C2="ClassesOnly")
+        cell = next(line for line in page.splitlines() if line.startswith("| **2**, if classes")).split(" | ")[1]
+        less = page.replace(cell, "the restricted matrices and the statements (`ForClasses`)")  # the table as it stood once
+        self.assertNotEqual(less, page)
+        for text, name, asks in (
+                (less, "q34_1", {"C2": "ForIndividuals"}),
+                (page, "q34_1", {"P2": "Presupposes .individuals"}),  # a proof that asks for more than the column's reading grants
+                (page, "q34_1", {"C1": "ClassesOnly .first"}),  # a condition that the table does not name
+                (page, "q34_35", {"P1": "MatrixPairs"}),  # not one of the ten
+                (page, "q33_13", {"P1": "LetteredLow"}),
+                (page, "q33_13", {"C1": "MatrixClasses", "C2": "ClassesOnly"}),  # it fails on both, and this bound has not the second in it
+                (page, "q38_3", {"P3": "Presupposes .presupposed"}),  # its mark says (l)
+                (page, "q34_1", {})):
+            with self.subTest(name=name, asks=asks), self.assertRaises(SystemExit):
+                row = {"name": name, **copy.deepcopy(data[name]), "asks": asks} if not asks else None
+                relations_map.check_granted([row], text, whole=False) if row else check(name, text, **asks)
 
     def test_refuters(self):
         """what the refuters find only by dropping an idle quantifier, or by putting a class for an identity"""

@@ -271,6 +271,8 @@ structure Cell where
   reading : String := ""
   /-- the theorem -/
   thm : Name := .anonymous
+  /-- what the theorem asks of a system, where `thm` is its instance for one system (`asked`) -/
+  asks : String := ""
 def Cell.json (c : Cell) : Json :=
   .mkObj ([("v", .str c.v)] ++ ([("how", c.how), ("at", c.at_), ("reading", c.reading)].filter (·.2 != "")).map fun (k, s) => (k, .str s))
 
@@ -351,7 +353,7 @@ def needed (c : Name) (m : SpareRed.Letters) (withCompr : Bool) (tag : String) :
       let some (ty, pf) ← refute c m D withCompr | return none
       record (`RedMapThm ++ .mkSimple s!"needed_{c.getString!}_{tag}") ty pf
       return some ()
-    if r.isSome then return some { v := "N", how := D.name.getString! }
+    if r.isSome then return some { v := "N", how := D.name.getString!, thm := `RedMapThm ++ .mkSimple s!"needed_{c.getString!}_{tag}" }
   return none
 /-- the library's statement, in every system with the condition, from a theorem that takes the types, then the condition,
     then the letters; a condition on a letter that the theorem does not ask for is passed over -/
@@ -708,6 +710,38 @@ def moreByHand (c : Name) : MetaM (Option Cell) := do
   let cond (V S : Expr) := mkApp3 (mkConst ``Presupposes) V (SpareRed.extent wide) S
   let r ← if (key c).head! == "38" then holds38ByHand n c cond "P3" else handSpared n cond .pred c "P3" true
   return r.map fun x => if wide then { x with how := "functions, by hand" } else x
+/-! ## What a label asks of a system
+
+  The page's table of what is granted names, for each column, what a proof asks a system to grant at least and what a refutation asks it to grant at most. Here the condition is read
+  off the theorem of a label, and relations_map.py compares it with that table. -/
+def conditions : List Name := [``Low, ``LetteredLow, ``ForIndividuals, ``Presupposes, ``Lettered, ``ForContexts, ``ForStatements, ``PresupposesContexts, ``ForClasses, ``MatricesOnly,
+  ``MatrixIndividuals, ``MatrixPairs, ``MatrixContexts, ``IndividualsOnly, ``FirstOrderOnly, ``ClassesOnly, ``IndividualClasses, ``MatrixClasses, ``UpToTwo, ``WrittenOnly]
+/-- the condition on the system in the theorem t, as the page writes it, `Low false` or `IndividualsOnly .first`; or that it grants nothing; or that there is none -/
+def asked (t : Name) : MetaM String := do
+  let some ci := (← getEnv).find? t | throwError "no theorem: {t}"
+  let named (e : Expr) : Option String := do
+    let e := e.headBeta
+    let c ← e.getAppFn.constName?
+    guard (conditions.contains c)
+    return " ".intercalate (c.getString! :: e.getAppArgs.toList.filterMap fun a => match a.constName? with
+      | some (.str (.str _ "Bool") s) => some s
+      | some (.str _ s) => some ("." ++ s)
+      | _ => none)
+  let ty := ci.type
+  if ty.bindingDomain! != famTy' then
+    -- a refutation: for every family of systems of which each meets the condition
+    let cond := ty.bindingBody!.bindingDomain!.bindingBody!
+    if let some s := named cond then return s
+    unless cond.isAppOf ``And && (cond.getUsedConstants.contains ``Sys.compr) && (cond.getUsedConstants.contains ``Sys.red) do throwError "{t}: a condition not known: {cond}"
+    return "nothing"
+  -- a proof: for every V and every system S that meets the condition
+  let rest := ty.bindingBody!
+  unless rest.isForall && rest.bindingDomain!.isAppOf ``Sys do throwError "{t} is about one system"
+  if let some s := (if rest.bindingBody!.isForall then named rest.bindingBody!.bindingDomain! else none) then return s
+  if ci.type.getUsedConstants.any conditions.contains then throwError "{t}: a condition not at its place"
+  return "nothing"
+where famTy' : Expr := mkForall `x .default (mkConst ``Ty) (mkSort 1)
+
 /-! ## The systems of the readings
 
   A label is a theorem about all systems within a bound. That each of the three readings is one of them is a theorem too, and with it the
@@ -922,7 +956,7 @@ def SystemOf.withClassesToo (s : SystemOf) (c : Name) (x second : Option Cell) (
       let st ← statementFor c V (e.expr V)
       return (← mkForallFVars #[V] st, ← mkLambdaFVars #[V] (← passOver st (mkApp pf V)))
     record name st pf
-    return some { v := "S", how := "by hand", thm := name }
+    return some { v := "S", how := "by hand", thm := name, asks := ← asked t }
   let pf ← if (← getEnv).contains (absentName c) then do
       let some v := (← getConstInfo (absentName c)).value? (allowOpaque := true) | throwError "no proof: {absentName c}"
       pure (SpareRed.forClassesToo v)
@@ -962,7 +996,7 @@ def morePred (c : Name) : MetaM (Option Cell) :=
     comprehension (0), or with that of the first reading (1), the second (2) or the third (3); what fails on the third for another kind
     of argument (K); and the label for a predicative function on the first and the second reading where classes and relations of individuals may
     stand for arguments (C). A label S carries over from the first reading to the third, and from any function to a predicative one, and a
-    label N the other way. -/
+    label N the other way. Last, what the theorem of each label asks of a system (`asks`), which relations_map.py compares with the page. -/
 def rowMore (c : Name) : MetaM Json := withTheReader Core.Context (fun c => { c with maxHeartbeats := 60 * 1000 * 1000 }) do
   let t0 ← IO.monoMsNow
   let isS (x : Option Cell) := (x.map (·.v)) == some "S"
@@ -1019,11 +1053,13 @@ def rowMore (c : Name) : MetaM Json := withTheReader Core.Context (fun c => { c 
   let C2 ← SystemOf.onIndividuals.withClassesToo c P2 P2 "second"
   step "C"
   let cell (x : Option Cell) : Json := (x.getD { v := "O" }).json
+  let asks ← [("L0", L0), ("L1", L1), ("L3", L3), ("P0", P0), ("P1", P1), ("P2", P2), ("P3", P3), ("C1", C1), ("C2", C2), ("K", K)].filterMapM fun (k, x) =>
+    x.mapM fun x => return (k, Json.str (← if x.asks == "" then asked x.thm else pure x.asks))
   let ms := (← IO.monoMsNow) - t0
   if (← IO.getEnv "RED_MAP_WHY").isSome then IO.eprintln s!"{c}: {ms} ms"
   return .mkObj ([("name", .str c.getString!), ("L0", cell L0), ("L1", cell L1), ("L3", cell L3), ("P0", cell P0), ("P1", cell P1), ("P2", cell P2), ("P3", cell P3),
     ("C1", cell C1), ("C2", cell C2)] ++
-    ([("K", K), ("W", A)].filterMap fun (k, x) => x.map fun x => (k, cell (some x))) ++ if with_.isEmpty then [] else [("with", .mkObj with_)])
+    ([("K", K), ("W", A)].filterMap fun (k, x) => x.map fun x => (k, cell (some x))) ++ (if with_.isEmpty then [] else [("with", .mkObj with_)]) ++ [("asks", .mkObj asks)])
 end RedMap
 
 set_option maxHeartbeats 1000000
