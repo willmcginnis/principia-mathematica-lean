@@ -170,8 +170,8 @@ Lean checks that the members of each chain ask for one distance in the 20 propos
 implications of this sort (`laws63_diff`; that they are the propositions of [the
 table](SIGNIFICANCE_63_65.md#63-relative-types-of-classes), `laws63_table`). So where one member can be read, another
 can just when the letters are deep enough for that other one (`chains63_next`). Often the distance gives the depth
-already. In ✱63·5, α is one type above x, so α is a class. In the other cases a member can ask for more depth than
-another member and the distance give:
+already. In ✱63·5, α is one type above x, so α is a class. The table says which members ask for more depth than another
+member and the distance give:
 
 | Proposition | Members that ask for more | Do PM's letters say it? |
 |---|---|---|
