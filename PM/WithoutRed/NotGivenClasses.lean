@@ -160,7 +160,7 @@ theorem not_37_791_functions : notTheorem% q37_791 MatricesOnly := fails% q37_79
       (ex_num (P := fun y => Is (row r1' y) α.1))))) (fun ⟨y, h⟩ => r1_not y h) fun m c => c ⟨m + 1, fun _ => Eqv.refl _⟩)
 
 namespace Far
-/-! ✱37·352, ✱37·355 and ✱37·5 are evaluated by hand: in each a law for every individual or class holds, and the law for the classes of them does not. -/
+/-! ✱37·351, ✱37·352, ✱37·354, ✱37·355 and ✱37·5 are evaluated by hand: in each a law for every individual or class holds, and the law for the classes of them does not. -/
 /-- a relation of classes that holds of α, whatever stands on the other side, if α has the members of χ -/
 def onlyL (χ : Nat → Prop) (h : ¬ Is χ (one 0)) (b : Ty) : den B (Ty.pred2 (Ty.pred1 .ind) b) := ⟨fun θ _ => Is χ θ, fun _ =>
   (Local1.fst ⟨fun k => Eqv.of (Is.congr (fun _ => Eqv.refl _) (Is.of_same k)), B_end h⟩)⟩
@@ -237,6 +237,42 @@ theorem not_37_355_functions : notTheorem% q37_355 MatricesOnly := fun _ hS h =>
     have l := (e' (cl fitB no1)).mpr ((e (cl fitB no1)).mp (hex (num 0) (hand ((mem_of_given (k := I) (cl_gives fitB (holds_im (re fitB rId) W1)) rfl).mpr
       ((holds_im (re fitB rId) W1 (num 0)).mpr fun c => c ⟨0, trivial, rfl⟩)) ((at_ (cl fitB no1) (num 0)).mpr fun _ => Eqv.refl _))))
     (struct B).holds_ex.mp l fun ⟨_, l⟩ => no_holds rId_eps ((struct B).holds_and.mp l).2
+namespace Far
+/-- 0 has this relation to every class, and nothing else has it to any. -/
+def zeroTo : den B (Ty.pred2 .ind (Ty.pred1 .ind)) := ⟨fun x _ => x = (0 : Nat), fun _ => (local_ind fitB fun x => x.1 = (0 : Nat)).fst⟩
+theorem zeroTo_at {X : Sym (den B) K} {χ : den B (Ty.pred1 .ind)} (hX : Given (M := struct B) K X χ) (x : den B .ind) :
+    holds (symHolds (k := I) (l := K) x (relICApp zeroTo) X) ↔ ¬¬ x.1 = (0 : Nat) :=
+  (rel_of_given (k := I) (l := K) (given_app (.rel I K) zeroTo) (given_app I x) hX).trans (val2 (k := I) (l := K) zeroTo x χ)
+/-- `(ιx)(Φx) = (ιx)(Ψx)`, if 0 alone satisfies either -/
+theorem desc2_zero {Φ Ψ : den B .ind → QF (den B)} (h : ∀ x, holds (Φ x) ↔ ¬¬ x.1 = (0 : Nat)) (k : ∀ x, holds (Ψ x) ↔ ¬¬ x.1 = (0 : Nat)) :
+    holds (desc2 Φ Ψ fun u v => ident u v) :=
+  hex (num 0) (hand (all_iff fun x => (h x).trans (ident_num x (num 0)).symm)
+    (hex (num 0) (hand (all_iff fun x => (k x).trans (ident_num x (num 0)).symm) (ident_self fitB _))))
+/-- Identity has no R_∈ that is given, so that R‘‘‘κ has no members. -/
+theorem no_img3 {X : Sym (den B) K} {κ : Sym (den B) (.cls K)} (h : holds (symMem (k := K) X (symImg (k := K) (l := K) (pf2 (re fitB rId))₍∈₎ κ))) : False :=
+  (holds_mem (k := K)).mp h fun ⟨_, _, _, _, l⟩ => (struct B).holds_ex.mp l fun ⟨_, l⟩ => no_holds rId_eps ((struct B).holds_and.mp l).2
+/-- 0 is a member of R‘‘κ, for κ the class of all classes and this R. -/
+theorem zero_img : holds ((relICApp zeroTo ʻʻ clsApp (full B (Ty.pred1 .ind))) (num 0)) :=
+  hex (cl fitB no1) (hand ((mem1 (k := K) (full B _) _).mpr fun c => c trivial) ((zeroTo_at (given_app K _) _).mpr fun c => c rfl))
+end Far
+/-- ✱37·351 `(α) . R‘α = P‘Q‘‘α . ⊃ . (κ) . R‘‘κ = P‘‘Q‘‘‘κ`: R‘α and P‘α are 0 for every α, and Q is identity. Then R‘‘κ has 0 for a member, and Q‘‘‘κ has none. -/
+theorem not_37_351_functions : notTheorem% q37_351 MatricesOnly := fun _ hS h =>
+  have k := (struct B).holds_imp.mp (Far.sound fitB (hS _) (h (den B) zeroTo zeroTo (re fitB rId))) fun α =>
+    desc2_zero (zeroTo_at (given_app K α)) (zeroTo_at (cl_gives fitB (holds_im (re fitB rId) α)))
+  eq_vals fitB (k := I) (k (full B _)) fun ⟨_, e, e'⟩ => (struct B).holds_ex.mp ((e' (num 0)).mpr ((e (num 0)).mp zero_img)) fun ⟨_, l⟩ =>
+    no_img3 ((struct B).holds_and.mp l).1
+/-- ✱37·354 `(α) . R‘S‘α = P‘Q‘‘α . ⊃ . (κ) . R‘‘S‘‘κ = P‘‘Q‘‘‘κ`: the same with S‘α = 0 for every α, and R‘y = 0 for every y -/
+theorem not_37_354_functions : notTheorem% q37_354 MatricesOnly := fun _ hS h =>
+  have at0 (x y : den B .ind) : holds (relHolds x (pf2 (re fitB r0)) y) ↔ ¬¬ x.1 = (0 : Nat) := holds_letter (re fitB r0) x y
+  have k := (struct B).holds_imp.mp (Far.sound fitB (hS _) (h (den B) (re fitB r0) zeroTo zeroTo (re fitB rId))) fun α =>
+    desc2_zero (fun x => ⟨fun h => fun c => (struct B).holds_ex.mp h fun ⟨y, h⟩ => (at0 x y).mp ((struct B).holds_and.mp h).2 c,
+        fun h => hex (num 0) (hand (all_iff fun u => (zeroTo_at (given_app K α) u).trans (ident_num u (num 0)).symm) ((at0 x _).mpr h))⟩)
+      (zeroTo_at (cl_gives fitB (holds_im (re fitB rId) α)))
+  have g : Given (M := struct B) K (relICApp zeroTo ʻʻ clsApp (full B (Ty.pred1 .ind))) (cl fitB (· = 0)) := cl_gives fitB fun x =>
+    ⟨fun h c => (struct B).holds_ex.mp h fun ⟨α, h⟩ => (zeroTo_at (given_app K α) x).mp ((struct B).holds_and.mp h).2 c,
+     fun h => hex (cl fitB no1) (hand ((mem1 (k := K) (full B _) _).mpr fun c => c trivial) ((zeroTo_at (given_app K _) _).mpr h))⟩
+  eq_vals fitB (k := I) (k (full B _)) fun ⟨_, e, e'⟩ => (struct B).holds_ex.mp ((e' (num 0)).mpr ((e (num 0)).mp
+    (hex (num 0) (hand ((mem_of_given (k := I) g rfl).mpr zero_img) ((at0 _ _).mpr fun c => c rfl))))) fun ⟨_, l⟩ => no_img3 ((struct B).holds_and.mp l).1
 namespace Far
 /-- the class of R⃗‘0 alone, for this R, and that of R⃖‘0 for its converse -/
 def at0 : den B (Ty.pred1 (Ty.pred1 .ind)) := ⟨fun α => Is (col r1 0) α, fun _ => ⟨fun k => Eqv.of (Is.congr (fun _ => Eqv.refl _) (Is.of_same k)), B_end (r1_not 0)⟩⟩

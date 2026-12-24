@@ -45,7 +45,7 @@ SIDES = {"functions": " (f)", "individuals": " (x)", "variables": " (e)", "order
 FAIL = ["✱37·351·354", "✱37·71·711·712·713", "✱38·1·101·11·12·13·131·21·24"]
 ELSEWHERE = ["✱33·13", "✱38·2·22·23", "✱38·3"]
 # counted under (x) and under (e), and refuted by (f) as well (not_37_31_functions to not_37_713_functions)
-BY_MATRICES_TOO = [("individuals", ["✱37·31·311"]), ("variables", ["✱37·71·711·712·713"])]
+BY_MATRICES_TOO = [("individuals", ["✱37·31·311"]), ("variables", ["✱37·351·354", "✱37·71·711·712·713"])]
 # where statements about classes are granted besides: F!{x̂(xRy)} as a function of y and F!{ŷ(xRy)} as a function of x, or all formulas of `St`
 EXTENSIONS = ["contexts", "statements"]
 READINGS = [("P1", "1, matrices"), ("P2", "2, first-order functions of individuals"), ("P3", "3, what the argument presupposes")]
