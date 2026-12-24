@@ -158,10 +158,11 @@ What the soundness and consistency theorems show, and what they do not. These li
   matrices in function variables of one or two arguments (`iff_written`, `PM/WithoutRed/Written.lean`;
   [REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md)).
 - One half of adequacy is proved, for ✱1, ✱10, ✱12·1 and ✱12·11: a proof written out as finite data gives a `QThm`
-  theorem at every variable family (`QProof.toQThm`, `PM/Types/Finite.lean`; [TYPICAL_AMBIGUITY.md](TYPICAL_AMBIGUITY.md)).
-  The other half is not: nothing shows that what `QThm` proves at every family has a finite proof. So there is no
-  adequacy theorem, and `QF`/`QThm` are not shown to correspond exactly to PM's finite formulas and derivations. The
-  theorems are stated for arbitrary φ, so they also hold for these terms.
+  theorem at every variable family, in a system that has ✱12·1 and ✱12·11 if the proof may use them (`QProof.toQThm`,
+  `PM/Types/Finite.lean`; [TYPICAL_AMBIGUITY.md](TYPICAL_AMBIGUITY.md)). The other half is not: nothing shows that what
+  `QThm` proves at every family has a finite proof. So there is no adequacy theorem, and `QF`/`QThm` are not shown to
+  correspond exactly to PM's finite formulas and derivations. The theorems are stated for arbitrary φ, so they also hold
+  for these terms.
 
 ## The order checker and p. 56
 

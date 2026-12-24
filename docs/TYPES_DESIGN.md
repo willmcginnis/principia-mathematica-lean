@@ -367,13 +367,13 @@ Lean's parameters are more general than PM's uniform shift: any assignment of ty
 formula well-typed. Every instance is still a statement at fixed types, which is what PM asserts.
 
 PM's remark is about a proof, and a theorem about derivations states it so. If a formula is a theorem of `QThm` at every
-variable family, so is the formula with a type put for the type of individuals throughout (`QThm.raise`,
-`PM/Types/Raise.lean`). The same holds for proofs written out as finite data (`PM/Types/Finite.lean`;
-[TYPICAL_AMBIGUITY.md](TYPICAL_AMBIGUITY.md)).
+variable family, so is the formula with a type put for the type of individuals throughout: always without comprehension
+(`QThm.raise`, `PM/Types/Raise.lean`), and with it under a condition (`QThm.raise_iff`). The same holds for proofs
+written out as finite data (`PM/Types/Finite.lean`; [TYPICAL_AMBIGUITY.md](TYPICAL_AMBIGUITY.md)).
 
-PM's formulas are printed without types, and the types are gathered from them. Here they are written with their types, so
-which types a printed formula can have is not a question that the library can put, except for a small part of the signs:
-[SIGNIFICANCE.md](SIGNIFICANCE.md).
+Most of PM's formulas are printed without types, and the types are gathered from them. Here all are written with their
+types, so which types a printed formula can have is not a question that the library can put, except for a small part of
+the signs: [SIGNIFICANCE.md](SIGNIFICANCE.md).
 
 A mismatch of types inside one proof is a Lean type error. That is the role of ✱10·221's identification
 of variables (✱13·3's note, p. 180).
