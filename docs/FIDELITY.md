@@ -671,7 +671,8 @@ than PM cites; so no row is `pm-lines`. What ✱60 and ✱61 share is in PM/Kind
 the ledger rows only:
 - ✱60·321: PM reads Cl'α = ι'α as an equivalence for every β and takes Λ for β by ✱10·1. Here Λ is taken at once, as a member of the
   two classes.
-- ✱60·33: in line (1) β = Λ is had from β ⊂ Λ by ✱24·13, where PM has β ∈ ι'Λ in between. That Λ ∩ Cls is Λ is had by ✱20·4.
+- ✱60·33: in line (1), at every value of the apparent variable β, ✱24·13 replaces β ⊂ Λ by β = Λ, where PM uses β ∈ ι'Λ. That
+  Λ ∩ Cls is Λ is had by ✱20·4.
 - ✱60·361: the proof uses ✱24·51, which PM does not cite.
 - ✱60·362, ✱60·39: the members of the sums are had by ✱51·232 and ✱22·34.
 - ✱60·38: line (2) starts from α ∈ ι'α, where PM has ✱60·361 and ✱51·161. ✱2·77 joins the lines.

@@ -189,8 +189,8 @@ theorem q60_32 [Reducibility S] : QThm S (symDesc (𝐂𝐥ₖ ʻₖ (Λₖ : Sy
 theorem q60_321 [Reducibility S] (α : Sym V (.cls k)) :
     QThm S (iff (α =ₖ Λₖ) (symDesc (𝐂𝐥ₖ ʻₖ α) fun κ => symDesc (ιₖ ʻₖ α) fun μ => κ =ₖ μ)) :=
   qrelCl.partOnly qextSubL qgivenNull qsym24_12 qclNull α
-/-- Cl ex'Λ = Λ for the class that Cl ex'Λ is. PM's Dem. of ✱60·33, but for line (1): β ⊂ Λ . ∃!β is had at once
-    (✱60·21), and β = Λ from β ⊂ Λ by ✱24·13, where PM has β ∈ ι'Λ in between. -/
+/-- Cl ex'Λ = Λ for the class that Cl ex'Λ is. PM's Dem. of ✱60·33, but for line (1): at every value of the apparent
+    variable β, ✱60·21 gives β ⊂ Λ . ∃!β and ✱24·13 replaces β ⊂ Λ by β = Λ. PM goes by way of β ∈ ι'Λ. -/
 theorem qclExNull [Reducibility S] : QThm S ((fun β : Sym V (.cls k) => QF.and (β ⊂ₖ Λₖ) (∃!ₖ β)) =ₖ Λₖ) :=
   QThm.mp (q10_11 fun φ => QThm.mp (QL.t3_24 _) (qiffMpr (qiffNeg (qiffTrans (qrelClEx.partAt Λₖ φ)
       (qandIffCongr (qiffSymm (qsym24_13 ((Arg.isKind (.cls k)).red_p φ)))         -- ✱60·21.✱24·13·54 (1)
