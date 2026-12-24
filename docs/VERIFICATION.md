@@ -14,8 +14,8 @@ of `tests/run_all.sh`, also need git, network access on their first run and Rust
 | Command | Expected result |
 |---|---|
 | `lake build` | builds every file under `PM/`, `Checks/PinnedStatements.lean` (the pinned statements) and `Checks/Canon.lean`, with no errors (124 jobs); the other check files are run by the commands below |
-| `lake env lean AxiomCheck.lean` | 5501 declarations, every public `theorem` declaration written in a file under `PM/` (check theorems included) and the public `def` and `abbrev` declarations written in the source whose full names contain "model", ignoring case; 5494 report "does not depend on any axioms", the other 7 are the three propositional metatheorems and the four declarations of the classical collapse model (below) |
-| `lake env lean AllAxioms.lean` | every declaration under `PM` (9451, with the check theorems of Checks/PinnedStatements.lean) and the 97 private declarations of the PM modules; it lists the 40 that use one of Lean's axioms |
+| `lake env lean AxiomCheck.lean` | 5517 declarations, every public `theorem` declaration written in a file under `PM/` (check theorems included) and the public `def` and `abbrev` declarations written in the source whose full names contain "model", ignoring case; 5510 report "does not depend on any axioms", the other 7 are the three propositional metatheorems and the four declarations of the classical collapse model (below) |
+| `lake env lean AllAxioms.lean` | every declaration under `PM` (9472, with the check theorems of Checks/PinnedStatements.lean) and the 97 private declarations of the PM modules; it lists the 40 that use one of Lean's axioms |
 | `lake env lean RedCheck.lean` | which declarations use ✱12·1 / ✱12·11 or comprehension, from the proofs, compared with the signatures: 0 disagreements among the 1625 PM propositions. It must flag its own test `RedCheckTest.red_with_explicit_evidence`, and fails if it does not |
 | `lake env lean StyleCheck.lean` | every PM proposition instantiated under every style and named system: 1625 of 1625 pass in `Sys.full` of all four styles |
 | `lake env lean ClauseSearch.lean` | p. 56's second clause compared with the lowest-order rule on 2,784,780 cases: no disagreement (about 1 min) |
@@ -478,7 +478,7 @@ disagreements.
 
 RedCheck counts 1251 PM propositions that use ✱12·1 or ✱12·11 and 1 that uses comprehension, the helper
 `q12_1_of_var` (not a numbered PM proposition). Besides the rule itself (`comprehension1`, `comprehension2`, the class's field `Comprehension.compr`
-and the constructors `QThm.compr1` and `QThm.compr2`), 411 declarations that are not PM propositions also use
+and the constructors `QThm.compr1` and `QThm.compr2`), 421 declarations that are not PM propositions also use
 comprehension: metatheorems about the system and about ✱9's own method,
 the trap, the styles of predicativity, the two-valued structures at their own variables
 (`PM/Models/OwnVariables.lean`), the exotic terms of `PM/Exotic.lean`, ✱13·101 for functions built from

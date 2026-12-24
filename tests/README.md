@@ -102,14 +102,16 @@ proof without the axiom must fail on ✱13·101 for a letter of any order, on �
 non-predicative function variable applied to x must not count as a written formula.
 
 `test_reducibility_map_relations.py` does the same for `scripts/reducibility_map/relations_map.py` and
-[docs/REDUCIBILITY_MAP_RELATIONS.md](../docs/REDUCIBILITY_MAP_RELATIONS.md): the page and the data must agree, and Lean must
-find a part of ✱31 again. The programs that refute by a structure must fail on ✱31·11 and ✱35·1, which are theorems where
-matrices are granted, and the one that proves with apparent variables on ✱31·1 and ✱20·3 for a letter of any order. They must
-refute ✱34·3, ✱34·21 and ✱34·24, which take a step of their own. The refutation of ✱37·351 by hand, and that
-of the page's example, must apply to the systems of all three readings of "predicative" on the page, and the refutations of ✱33·13, ✱38·2 and ✱38·3 for
-other arguments than individuals to the third. And `given%`, which looks up whether a function is granted, must refuse a function of an
-individual with a class as apparent variable, a function of φ!ẑ with an apparent relation, which φ!ẑ does not presuppose, and a function of a class
-with an apparent class where apparent variables for functions are not granted.
+[docs/REDUCIBILITY_MAP_RELATIONS.md](../docs/REDUCIBILITY_MAP_RELATIONS.md): the page and the data must agree, and Lean
+must find a part of ✱31 again. The programs that refute by a structure must fail on ✱31·11 and ✱35·1, which are theorems
+where matrices are granted, and the one that proves with apparent variables on ✱31·1 and ✱20·3 for a letter of any
+order. They must refute ✱34·3, ✱34·21 and ✱34·24, which take a step of their own. The refutation of ✱37·351 by hand,
+that of the page's example and that of F!{x̂(xRy)} as a function of y must apply to the systems of all three readings of
+"predicative" on the page, and the refutations of ✱33·13, ✱38·2 and ✱38·3 for other arguments than individuals to the
+third. ✱37·71·711·712·713, which fail in the third, must be theorems of a system that also grants F!{x̂(xRy)} for every
+F and R. And `given%`, which looks up whether a function is granted, must refuse a function of an individual with a
+class as apparent variable, a function of φ!ẑ with an apparent relation, which φ!ẑ does not presuppose, and a function
+of a class with an apparent class where apparent variables for functions are not granted.
 
 `test_external_checkers.py` also guards a tool: the scan of the export that `scripts/external_checkers.py`
 runs beside con-leche and nanoda ([docs/VERIFICATION.md](../docs/VERIFICATION.md#external-checkers)). On
