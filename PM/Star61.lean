@@ -46,8 +46,9 @@ import PM.Star60
   E! of ✱61·14 and ✱61·15, "Λ̇ ∈ Rl'P" for the ∃!Rl'P of ✱61·31, and 2 for the 2̇ of ✱61·391. The second edition
   changes no statement of ✱61 (pp. 393–394).
 
-  What each proof uses, and where it departs from the one of ✱60 with the same decimal part, is in its docstring, and
-  `data/star61_ledger.json` has a row for each. Names: `q61_1` is ✱61·1, and so on.
+  What each proof uses, and where it departs from the one of ✱60 with the same decimal part, is recorded in
+  `data/star61_ledger.json`, with a row for each, and the principal changes are in its docstring too. Names: `q61_1` is
+  ✱61·1, and so on.
 -/
 namespace PM
 open QF

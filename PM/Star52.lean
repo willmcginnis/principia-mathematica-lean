@@ -38,9 +38,9 @@ import PM.Star51
   it (1925, p. 350), and changes no statement (pp. 347–351). The authors' published lists have no entry for these
   pages.
 
-  What each proof has in common with PM's Dem. or hint, and where it departs, is in its docstring, and
-  `data/star52_ledger.json` has a row for each. Names: `q52_1` is ✱52·1, and so on. PM's φ is `ψ` where φ is wanted
-  for a predicative function.
+  What each proof has in common with PM's Dem. or hint, and where it departs, is recorded in `data/star52_ledger.json`,
+  with a row for each, and the principal changes are in its docstring too. Names: `q52_1` is ✱52·1, and so on. PM's φ is
+  `ψ` where φ is wanted for a predicative function.
 -/
 namespace PM
 open QF

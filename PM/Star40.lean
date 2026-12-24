@@ -54,7 +54,7 @@ import PM.KindRelations
   - ✱40·69: the arrow is → for ← in line (1), at the last P, and in line (2), at both (p. 329). The "Additional Errata"
     correct them.
 
-  What each proof has in common with PM's Dem. or hint, and where it departs, is in its docstring.
+  The principal changes that a proof makes to PM's Dem. or hint are in its docstring.
   `data/star40_ledger.json` records, per proposition, which cited propositions are used, which are not and what stands
   in their place, and which further ones the proof uses. In the Dem.s x, α and γ are real letters that are then made
   apparent (✱10·11·21); here they are first letters that some φ! gives, and a real letter of the statement is had

@@ -40,8 +40,8 @@ import PM.KindSides
   ·481, ·5, ·51, ·54, ·6 and ·62), and it is the print that is formalized. The second edition has both slips and
   changes no statement of ✱70 (1925, pp. 420–425).
 
-  What each proof has in common with PM's Dem. or hint, and where it departs, is in its docstring, and
-  `data/star70_ledger.json` has a row for each. Names: `q70_1` is ✱70·1, and so on.
+  What each proof has in common with PM's Dem. or hint, and where it departs, is recorded in `data/star70_ledger.json`,
+  with a row for each, and the principal changes are in its docstring too. Names: `q70_1` is ✱70·1, and so on.
 -/
 namespace PM
 open QF
