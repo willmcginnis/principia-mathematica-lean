@@ -596,6 +596,20 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
     new meaning wherever such an ∈ occurs.
   - Six of the 28 have a condition that PM does not print, on one letter, and each has a counter-model without it
     ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)).
+- `PM/KindSides.lean`: for ✱70 and ✱71, propositions of ✱22 to ✱37 for things of any kind, such as ✱24·34, ✱32·3 to ✱32·33 and ✱37·301;
+  members of ᗡ'R and of D'R with no condition on R; and ✱30·32, from left to right, and ✱30·4 for descriptions of any kind.
+- `PM/Star70.lean`: α → β (✱70·01), a macro `α ⟶ₖ β` for a class α of classes of the referents and a class β of classes of the
+  relata, whatever the two kinds are. All 43 numbered propositions are proved.
+  - A proposition about both sides is had from one about a relation A that belongs to a function F whose values are classes, and the
+    class of the Y for which FY has a member (`qside11` to `qsideAll`). For the referents A is R⃗, and for the relata it is R⃖.
+  - `qprodSided` is ✱70·6 with a class of its own in the consequent. PM's has α twice, which makes R a relation between things of one
+    kind.
+  - 21 of the 43 have the condition that a predicative function gives R, and each has a counter-model without it.
+- `PM/Star71.lean`: 1 → Cls, Cls → 1 and 1 → 1, which are α → β for 1 and Cls and have no macro of their own. All 139 numbered
+  propositions are proved.
+  - Those on Cls → 1 are had from those on 1 → Cls by R̆ ∈ 1 → Cls (`qconvMany`), or by the same lines. PM names both ways (p. 446).
+  - ✱71·25 follows the Dem. that the authors' list of errata gives. `check_star71_25_alternative` follows PM's other Dem., from ✱70·6.
+  - 48 of the 139 have a condition on one letter, and each has a counter-model without it.
 - `PM/Trap.lean`: two degenerate variable families at which every formula is a theorem
   ([SEMANTICS.md](SEMANTICS.md)), with ✱12·1, and at the one-element family also with comprehension alone
   (`trap_unit_compr`).
@@ -668,15 +682,24 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
 - `PM/Types/`: typical ambiguity as a theorem about proofs ([TYPICAL_AMBIGUITY.md](TYPICAL_AMBIGUITY.md)).
   `Raise.lean`: a type put for the type of individuals throughout a derivation of `QThm` (`QThm.raise`,
   `QThm.raise_full`), with the exact condition where there is comprehension (`QThm.raise_iff`) and the four styles.
-  `Finite.lean`: formulas and proofs from ✱1, ✱10, ✱12·1 and ✱12·11 as finite data, variables being places in a list of
-  types. The same change of types in such a proof, line by line (`QProof.lines_raise`); each finite proof as a theorem of
-  `QThm` (`QProof.toQThm`); and what has a finite proof as a theorem about things of any kind that PM/Star38.lean lists,
-  in the place of individuals (`QProof.at_kind`). `Examples.lean`: the defined signs under this change, ✱13·101, ✱54·43
-  and ✱24·52 from their proofs at individuals, a finite proof of ✱13·15, and ∃!2.
-  Three more files are a pilot on significance ([SIGNIFICANCE.md](SIGNIFICANCE.md)). `Significance.lean`: signs and formulas
-  as printed, without types, and when they can be read under an assignment of kinds (`Compat`). `SignificancePilot.lean`:
-  the conditions for some propositions with relative types, and that these are then theorems. `TypeFinding.lean`: a function
-  that finds the conditions (`find`), with the proof that it is right.
+  `Finite.lean`: formulas and proofs from ✱1, ✱10, ✱12·1 and ✱12·11 as finite data, variables being places in a list
+  of types. The same change of types in such a proof, line by line (`QProof.lines_raise`); each finite proof as a
+  theorem of `QThm` (`QProof.toQThm`); and what has a finite proof as a theorem about things of any kind that
+  PM/Star38.lean lists, in the place of individuals (`QProof.at_kind`). `Examples.lean`: the defined signs under this
+  change, ✱13·101, ✱54·43 and ✱24·52 from their proofs at individuals, a finite proof of ✱13·15, and ∃!2. Three more
+  files are a pilot on significance ([SIGNIFICANCE.md](SIGNIFICANCE.md)). `Significance.lean`: signs and formulas as
+  printed, without types, and when they can be read under an assignment of kinds (`Compat`). `SignificancePilot.lean`:
+  the conditions for some propositions with relative types, and that these are then theorems. `TypeFinding.lean`: a
+  function that finds the conditions (`find`), with the proof that it is right. Five more are about ✱63 to ✱65
+  ([SIGNIFICANCE_63_65.md](SIGNIFICANCE_63_65.md)). `Star63To65.lean`: 109 transcribed propositions, the kinds at
+  which each can be read (`table_kinds`), and proofs of 106 wherever they can be read, for all admissible values, in
+  every system with ✱12·1 and ✱12·11 (`table_true`). Each of the other three is provably equivalent to ∃!V at the type
+  in question (`exists63_18`, `exists63_181`, `exists63_382`). `KindConditions.lean` and `TrueByShape.lean`: the two
+  checks behind this. `RangeOfSignificance.lean`: the six propositions with a general φ or f, what "the same typical
+  determination for x and for y" (p. 421) comes to, and when a function is typically determinate.
+  `Star63To65Notes.lean`: the definitions; ✱65 with a kind and a value for each occurrence of an ambiguous symbol,
+  occurrences of one kind having one value (`occurrences_true`); and three proofs that cite a proposition for a part
+  of it, where the whole cannot always be read.
 
 ## Models
 

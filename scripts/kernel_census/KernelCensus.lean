@@ -37,7 +37,7 @@ namespace KernelCensus
 
 /-! ## The groups -/
 
-/-- (a) PM's derivations: the statements, the replays, ✱9–✱56, ✱60–✱62 and ✱9 by its own method. -/
+/-- (a) PM's derivations: the statements, the replays, ✱9–✱56, ✱60–✱62, ✱70, ✱71 and ✱9 by its own method. -/
 def derivationModules : List Name := [`PM.Statements, `PM.Replay, `PM.Replay2, `PM.Derived,
   `PM.QuantLift, `PM.Star10, `PM.Star11, `PM.Star12, `PM.Star13, `PM.Star14, `PM.Star20, `PM.Star21,
   `PM.Star22, `PM.Star23, `PM.Star24, `PM.Star25, `PM.Star30, `PM.Star31, `PM.MixedRelations, `PM.Star32, `PM.Star33,
@@ -45,7 +45,7 @@ def derivationModules : List Name := [`PM.Statements, `PM.Replay, `PM.Replay2, `
   `PM.KindCalculus, `PM.KindRelations, `PM.Star40, `PM.KindProducts, `PM.Star41, `PM.Star42, `PM.Star43,
   `PM.KindUnits, `PM.Star50, `PM.Star51, `PM.Star52,
   `PM.KindCouples, `PM.Star53, `PM.Star54,
-  `PM.KindPairs, `PM.Star55, `PM.KindPairClasses, `PM.Star56, `PM.KindParts, `PM.Star60, `PM.Star61, `PM.KindReferents, `PM.Star62,
+  `PM.KindPairs, `PM.Star55, `PM.KindPairClasses, `PM.Star56, `PM.KindParts, `PM.Star60, `PM.Star61, `PM.KindReferents, `PM.Star62, `PM.KindSides, `PM.Star70, `PM.Star71,
   `PM.Chain, `PM.Found9.Base, `PM.Found9.Star9, `PM.Found9.Star9_31Printed, `PM.Found9.Switch,
   `PM.Found9.Exch, `PM.Found9.Simul, `PM.Found9.Drinker, `PM.Found9.SimulDrinker]
 
@@ -75,6 +75,8 @@ def metatheoryModules : List Name := [`PM.Complete, `PM.Star2, `PM.Systems, `PM.
   `PM.Reducibility.ClassTypes, `PM.Reducibility.ExistenceOfClasses, `PM.Reducibility.ClassContrasts,
   `PM.Types.Raise, `PM.Types.Finite, `PM.Types.Examples, `PM.Types.Significance,
   `PM.Types.SignificancePilot, `PM.Types.TypeFinding,
+  `PM.Types.TrueByShape, `PM.Types.KindConditions, `PM.Types.Star63To65,
+  `PM.Types.Star63To65Notes, `PM.Types.RangeOfSignificance,
   `PM.Found9.ToStar10, `PM.Found9.FromStar10, `PM.Found9.Equiv, `PM.Found9.Herbrand,
   `PM.Found9.Expr, `PM.Found9.Completeness, `PM.Found9.RepPrenex, `PM.Found9.RepOneVar,
   `PM.Found9.Orders, `PM.Found9.RepAll, `PM.Found9.NoDummy,

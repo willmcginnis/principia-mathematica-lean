@@ -38,14 +38,14 @@ release or version date) may stay in the text, marked `<!-- source-date -->` on 
 line. A page or section that moves is moved outright, with the links to it changed in the same commit and
 nothing left behind where it was. `tests/test_doc_hygiene.py` checks the dates.
 
-It does **not** touch `README.md`. Check before committing: `git diff --stat` should not list it, and
-`python3 scripts/progress.py --check`, `python3 scripts/render.py --check` and
-`python3 scripts/roadmap_chart.py --check` must pass (all three are steps of `tests/run_all.sh`, and the last
-is also run by `tests/test_roadmap.py`).
-`render.py --check` fails if a region of README.md that it writes (the sentence on ✱9 by its own method,
-the chart and its alternative text, the milestones, the companions) differs from what it renders from the
-data, and `tests/test_progress_record.py` fails if the README's paragraph on where the figures are differs
-from the wording it pins. The README's other hand-written text is not checked for figures.
+It does **not** touch `README.md`, unless the count of proved assertions of Volume I in its opening changes.
+Check before committing: `git diff --stat` should not list it, and `python3 scripts/progress.py --check`,
+`python3 scripts/render.py --check` and `python3 scripts/roadmap_chart.py --check` must pass (all three are
+steps of `tests/run_all.sh`, and the last is also run by `tests/test_roadmap.py`). `render.py --check` fails if
+a region of README.md that it writes (the sentence on ✱9 by its own method, the chart and its alternative text,
+the milestones, the companions) differs from what it renders from the data, and `tests/test_progress_record.py`
+fails if the README's paragraph on where the figures are differs from the wording it pins, or if the count in
+the README's opening is not the record's. The README's other hand-written text is not checked for figures.
 
 **A new dated release in CHANGELOG.md** makes `progress.py --check` fail until `progress.py --update` has
 been run at a commit that contains it, so the history ([docs/HISTORY.md](HISTORY.md)) cannot fall behind
@@ -173,7 +173,8 @@ The README changes only at a major milestone:
 - **a change to what the proofs establish or to their limits**: the README's section of that name,
   including the number of declarations that use an axiom (`tests/test_axiom_users.py` compares it with
   `tests/expected_axiom_users.txt`), and the foundations described under *What this is*;
-- **a change to the chapter coverage summarized in the README**, as when a chapter is added;
+- **a change to the chapter coverage summarized in the README**, as when a chapter is added, with the count of proved
+  assertions in its opening;
 - **a claim withdrawn** from the README's text (a major version, below).
 
 Edit the README's hand-written text at the same time only where the milestone makes it untrue: update it when

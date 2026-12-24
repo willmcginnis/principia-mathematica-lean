@@ -84,7 +84,7 @@ the Introduction does not count these as predicative (p. 57). Neither does ✱12
   demonstration cites ✱12·1 (p. 203). ✱38·1, u(x♀)y . ≡ . u = x ♀ y, is referred to the definition ✱38·01 alone (p. 312). But the step
   from the relation ûŷ(u = x ♀ y) to its defining function is ✱21·3, which cites ✱12·11 (p. 214). This is what the printed proofs
   depend on. That no other proof does without the axioms is what the counterexamples show, for these systems, and both axioms are away
-  in them: which of the two a proposition needs has not been asked.
+  in them: which of the two a proposition needs is not said here.
 - **PM names the general uses of the axioms**, in the theory of classes (✱20), in that of relations (✱21), and in that of identity, "if
   identity is to be defined (as we have done, in ✱13·01)", where the use "is embodied in the proof of ✱13·101" (p. 175). In Chapter II of
   the Introduction the axiom of reducibility "is equivalent to the assumption that 'any combination or disjunction of predicates is

@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="366" viewBox="0 0 880 366" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 <title>How much of Principia Mathematica is formalized</title>
-<desc>At commit 303b7df. Vol I: 1,844 of 3,235 numbered assertions proved (57.0%), 1,794 of the proofs compared with PM, 1,848 stated. By range: ✱1–✱5 188 of 188 proved; ✱9–✱14 173 of 199 proved; ✱20–✱56 1,364 of 1,368 proved; ✱60–✱97 119 of 1,480 proved. Vol II: 3,898 distinct numbered labels, definitions included; the assertion total is unknown; 0 stated, 0 proved. Vol III: not yet counted.</desc>
+<desc>At commit 4faecdb. Vol I: 2,026 of 3,235 numbered assertions proved (62.6%), 1,976 of the proofs compared with PM, 2,030 stated. By range: ✱1–✱5 188 of 188 proved; ✱9–✱14 173 of 199 proved; ✱20–✱56 1,364 of 1,368 proved; ✱60–✱97 301 of 1,480 proved. Vol II: 3,898 distinct numbered labels, definitions included; the assertion total is unknown; 0 stated, 0 proved. Vol III: not yet counted.</desc>
 <rect x="0.0" y="0.0" width="880.0" height="366.0" rx="0" fill="#0d1117"/>
 <text x="16.0" y="26.0" fill="#f0f6fc" font-size="15" font-weight="700" text-anchor="start">How much of Principia Mathematica is formalized</text>
-<text x="16.0" y="46.0" fill="#9198a1" font-size="12" text-anchor="start">Numbered assertions of Vol I and of each of its ranges, at commit 303b7df; Vol II&#x27;s assertions are not yet</text>
+<text x="16.0" y="46.0" fill="#9198a1" font-size="12" text-anchor="start">Numbered assertions of Vol I and of each of its ranges, at commit 4faecdb; Vol II&#x27;s assertions are not yet</text>
 <text x="16.0" y="62.0" fill="#9198a1" font-size="12" text-anchor="start">counted, so it is given as its numbered labels and its counts. From data/progress.json; the same counts are in</text>
 <text x="16.0" y="78.0" fill="#9198a1" font-size="12" text-anchor="start">the tables of docs/PROGRESS.md.</text>
 <rect x="16.0" y="97.0" width="10.0" height="10.0" rx="2" fill="#0aac23"/>
@@ -16,13 +16,13 @@
 <text x="32.0" y="126.0" fill="#9198a1" font-size="12" text-anchor="start">not stated</text>
 <text x="16.0" y="155.0" fill="#f0f6fc" font-size="12" font-weight="700" text-anchor="start">Vol I (✱1–✱97)</text>
 <rect x="186.0" y="142.0" width="472.0" height="20.0" rx="3" fill="#262c36"/>
-<rect x="186.0" y="142.0" width="258.4" height="20.0" rx="3" fill="#0aac23"/>
-<text x="190.0" y="156.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">1,794</text>
-<rect x="446.4" y="142.0" width="7.2" height="20.0" rx="3" fill="#00a888"/>
-<rect x="455.6" y="142.0" width="1.5" height="20.0" rx="3" fill="#338ced"/>
-<rect x="459.1" y="142.0" width="199.8" height="20.0" rx="3" fill="#8b949e"/>
-<text x="463.1" y="156.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">1,387</text>
-<text x="668.0" y="156.0" fill="#9198a1" font-size="11" text-anchor="start">1,844 of 3,235 proved (57.0%)</text>
+<rect x="186.0" y="142.0" width="284.6" height="20.0" rx="3" fill="#0aac23"/>
+<text x="190.0" y="156.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">1,976</text>
+<rect x="472.6" y="142.0" width="7.2" height="20.0" rx="3" fill="#00a888"/>
+<rect x="481.8" y="142.0" width="1.5" height="20.0" rx="3" fill="#338ced"/>
+<rect x="485.3" y="142.0" width="173.6" height="20.0" rx="3" fill="#8b949e"/>
+<text x="489.3" y="156.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">1,205</text>
+<text x="668.0" y="156.0" fill="#9198a1" font-size="11" text-anchor="start">2,026 of 3,235 proved (62.6%)</text>
 <text x="30.0" y="185.0" fill="#f0f6fc" font-size="12" text-anchor="start">✱1–✱5</text>
 <rect x="186.0" y="172.0" width="472.0" height="20.0" rx="3" fill="#262c36"/>
 <rect x="186.0" y="172.0" width="472.0" height="20.0" rx="3" fill="#0aac23"/>
@@ -46,11 +46,11 @@
 <text x="668.0" y="246.0" fill="#9198a1" font-size="11" text-anchor="start">1,364 of 1,368 proved (99.7%)</text>
 <text x="30.0" y="275.0" fill="#f0f6fc" font-size="12" text-anchor="start">✱60–✱97</text>
 <rect x="186.0" y="262.0" width="472.0" height="20.0" rx="3" fill="#262c36"/>
-<rect x="186.0" y="262.0" width="37.8" height="20.0" rx="3" fill="#0aac23"/>
-<text x="190.0" y="276.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">119</text>
-<rect x="225.8" y="262.0" width="432.2" height="20.0" rx="3" fill="#8b949e"/>
-<text x="229.8" y="276.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">1,361</text>
-<text x="668.0" y="276.0" fill="#9198a1" font-size="11" text-anchor="start">119 of 1,480 proved (8.0%)</text>
+<rect x="186.0" y="262.0" width="95.6" height="20.0" rx="3" fill="#0aac23"/>
+<text x="190.0" y="276.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">301</text>
+<rect x="283.6" y="262.0" width="374.4" height="20.0" rx="3" fill="#8b949e"/>
+<text x="287.6" y="276.0" fill="#0b0b0b" font-size="11" font-weight="700" text-anchor="start">1,179</text>
+<text x="668.0" y="276.0" fill="#9198a1" font-size="11" text-anchor="start">301 of 1,480 proved (20.3%)</text>
 <text x="16.0" y="311.0" fill="#f0f6fc" font-size="12" font-weight="700" text-anchor="start">Vol II (✱100–✱234)</text>
 <text x="186.0" y="307.0" fill="#9198a1" font-size="11" text-anchor="start">3,898 distinct numbered labels, definitions included; the assertion total is unknown</text>
 <text x="186.0" y="321.0" fill="#9198a1" font-size="11" text-anchor="start">0 stated, 0 proved, 0 proofs compared with PM</text>

@@ -694,7 +694,8 @@ def main():
         for e in expected[cat]:
             if e["id"] not in found[cat]:
                 problems.append(f"stale entry of expected.json ({cat}): {e['id']}")
-    print(f"wall time: {time.time() - t0:.0f} s (lake build {t_build:.0f} s, Lean meta-program {t_meta:.0f} s)")
+    jobs = f" with --jobs {args.jobs}" if args.full else ""  # --quick recompiles nothing, and has no use for them
+    print(f"wall time: {time.time() - t0:.0f} s{jobs} (lake build {t_build:.0f} s, Lean meta-program {t_meta:.0f} s)")
     if problems:
         print("FAILED:\n  " + "\n  ".join(problems))
         sys.exit(1)

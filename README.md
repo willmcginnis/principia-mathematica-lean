@@ -4,6 +4,9 @@ This project formalizes Whitehead and Russell's *Principia Mathematica* (PM; fir
 a proof assistant. PM's formulas and rules of proof are represented inside Lean, which checks every
 derivation made with them. This is called a deep embedding.
 
+Of the 3,235 numbered assertions of Volume I, [2,026 are proved](docs/PROGRESS.md). The latest chapters, ✱70 and ✱71,
+begin the section on one-many, many-one and one-one relations.
+
 Part I of Volume I, ✱1–✱43, is formalized, but for the exceptions listed under
 [What is formalized of Part I](docs/PROGRESS.md#what-is-formalized-of-part-i). Volume I runs to ✱97. Four kinds of
 exception matter most to a reader:
@@ -52,7 +55,24 @@ Of Section B, "Sub-classes, sub-relations, and relative types", three chapters a
 - **✱62:** ∈ as a relation, which a thing has to the classes that it is a member of.
 
 All 119 of their numbered propositions are proved, 52 with a premise that PM does not print. No statement is corrected, but for the
-dots after ⊢ in ✱61·55 and ✱61·56.
+dots after ⊢ in ✱61·55 and ✱61·56. The other chapters of the section, ✱63 to ✱65 on relative types, are not formalized, and none of their
+propositions is counted. A [page on types](docs/SIGNIFICANCE_63_65.md) says at which types their formulas can be read.
+
+Of Section C, "One-many, many-one, and one-one relations", two chapters are formalized:
+
+- **✱70:** the class α → β of relations. Let a predicative function give R, as PM proves of every relation (✱21·151). Then R
+  belongs to α → β just when two things hold (✱70·11). For each y to which something has R, the class of the things that have
+  R to y is in α. For each x that has R to something, the class of the things to which x has R is in β.
+- **✱71:** one-many relations, for which α is 1 and β is the class of all classes, 1 → Cls; many-one relations, Cls → 1; and one-one
+  relations, 1 → 1. R is one-many if and only if xRz and yRz together imply x = y, for all x, y and z (✱71·17).
+
+Two results: α → β is the same class whether or not the null class is among the members of α, or of β (✱70·2, ✱70·21). And a one-many
+relation, limited to a class β of arguments, is one-one if and only if it never gives two members of β the same value (✱71·55). PM says
+that most of the relations used to establish correlations in arithmetic are got from a one-many relation by such a limitation (p. 449).
+
+All 182 of their numbered propositions are proved, 69 with a premise that PM does not print, ✱71·17 among them. Where the relations are
+between individuals or functions, and not between classes or relations, the 69 premises are theorems, so none of the 182 needs an
+added premise. No statement is corrected, but for the dots after ⊢ in ✱70·3.
 
 PM gives two methods for propositions with "for every" and "there exists", one in ✱9 and one in ✱10. The later chapters
 are built here on ✱10's, and ✱9 is also proved by its own method. As formalized here, the two methods prove the same
@@ -165,16 +185,20 @@ Three pages are about the axioms of reducibility themselves:
   theorems. If statements about classes and relations that are defined without apparent variables are granted besides, the
   first two numbers are 297 and 230.
 
-Two pages are about types:
+Three pages are about types:
 
-- [docs/TYPICAL_AMBIGUITY.md](docs/TYPICAL_AMBIGUITY.md): PM proves a proposition once, say of individuals, and then uses
-  it at higher types. Take a finite proof from the primitive propositions of ✱1, ✱10 and ✱12, put any one type for that of
-  individuals throughout, and change the other types to match. We prove that the result is again a proof. In the library's
-  own system a formula that is a theorem whatever its variables range over is still one after such a change. If that system
-  also has an axiom of comprehension, by which a formula of suitable order has a function equivalent to it, there is a
-  further condition.
+- [docs/TYPICAL_AMBIGUITY.md](docs/TYPICAL_AMBIGUITY.md): PM proves a proposition once, say of individuals, and then
+  uses it at higher types. Take a finite proof from the rules of ✱1, ✱10 and ✱12 in our finite calculus, put any one
+  type for that of individuals throughout, and change the other types to match. We prove that the result is again a
+  proof. In the library's own system a formula that is a theorem whatever its variables range over is still one after
+  such a change. If that system also has an axiom of comprehension, by which a formula of suitable order has a function
+  equivalent to it, there is a further condition.
 - [docs/SIGNIFICANCE.md](docs/SIGNIFICANCE.md): PM prints most of its formulas without types. For a few of PM's signs this
   pilot finds exactly which choices of types make the parts of a printed formula fit together.
+- [docs/SIGNIFICANCE_63_65.md](docs/SIGNIFICANCE_63_65.md): the same for ✱63 to ✱65. For 109 of their 115 propositions, as we
+  transcribed them, Lean checks which types of the letters are necessary and sufficient for the formula to be read. 106 of
+  them are then theorems, under conditions on the values of the letters that the page states. The six outside the 109 have a
+  general φ or f and are treated one by one.
 
 What comes next is in the [roadmap](#roadmap) below and in [docs/ROADMAP.md](docs/ROADMAP.md).
 
@@ -215,7 +239,7 @@ only at a major milestone ([docs/MAINTAINING.md](docs/MAINTAINING.md)).
 - Every PM theorem, and the ✱1–✱5 completeness theorem, reports
   "does not depend on any axioms" under `#print axioms`.
 - An exhaustive check finds 40 declarations that use Lean's standard axioms
-  (release 12.0.0).
+  (release 13.0.0).
   None is a PM derivation: they are 29 compiler-generated lemmas (14 of them
   for the syntax of ✱9's method), an instance for printing formulas with its
   function, three propositional metatheorems, the check theorem that pins one
@@ -298,7 +322,7 @@ The expected output of each check is in [docs/VERIFICATION.md](docs/VERIFICATION
 | `PM/Star12.lean` and the later `PM/Star*.lean`, `PM/MixedRelations.lean`, `PM/Kind*.lean`, `PM/Rules/`, `PM/Pred/` | ✱12 on, relations with arguments of mixed kinds and propositions for arguments of any kind, rules, styles of predicativity |
 | `PM/Reducibility/` | three claims of PM about the axiom of reducibility (Introduction, pp. 60–62) |
 | `PM/WithoutRed/` | which propositions of ✱12–✱25 and ✱30–✱38 need the axiom of reducibility ([docs/REDUCIBILITY_MAP.md](docs/REDUCIBILITY_MAP.md), [docs/REDUCIBILITY_MAP_RELATIONS.md](docs/REDUCIBILITY_MAP_RELATIONS.md)) |
-| `PM/Types/` | typical ambiguity as a theorem about proofs, and a pilot on significance ([docs/TYPICAL_AMBIGUITY.md](docs/TYPICAL_AMBIGUITY.md), [docs/SIGNIFICANCE.md](docs/SIGNIFICANCE.md)) |
+| `PM/Types/` | typical ambiguity as a theorem about proofs, a pilot on significance, and at which types ✱63 to ✱65 can be read ([docs/TYPICAL_AMBIGUITY.md](docs/TYPICAL_AMBIGUITY.md), [docs/SIGNIFICANCE.md](docs/SIGNIFICANCE.md), [docs/SIGNIFICANCE_63_65.md](docs/SIGNIFICANCE_63_65.md)) |
 | `PM/Models/` | the models: soundness, consistency, counter-models |
 | `*.lean` at the root, `Checks/` | the checks |
 | `tests/` | regression tests and `run_all.sh` ([tests/README.md](tests/README.md)) |
@@ -312,9 +336,10 @@ and the design notes are
 
 ## Fidelity in brief
 
-Each ledgered proof is labelled `pm-lines` (only PM's citations and the steps
-PM leaves tacit) or `pm-lines+extra` (at least one more proposition, listed
-with the reason). Of the 188 ✱2–✱5 proofs, 140 are `pm-lines` (or `FAITHFUL`) and 48 are `pm-lines+extra`
+Apart from the two primitive propositions of ✱12, labelled `unchanged`, each ledgered proof is classed as
+`pm-lines` (only the citations of PM's proof or hint, or of one for a like proposition that it is compared with,
+translated where necessary, and the steps PM leaves tacit) or as `pm-lines+extra` (at least one more proposition,
+listed with the reason). Of the 188 ✱2–✱5 proofs, 140 are `pm-lines` (or `FAITHFUL`) and 48 are `pm-lines+extra`
 (or `REPAIRED`); PM gives a proof to follow for every one. Structural steps PM leaves unstated ("glue")
 can be counted either way, so three counts are given for ✱11 and for each formalized chapter from ✱13 on.
 See [docs/FIDELITY.md](docs/FIDELITY.md).
@@ -330,7 +355,7 @@ Other formalizations of PM, measured on the same scale:
 
 - **Project Gutenberg**, whose eBook #78050 (Vol I) gives the page references
   and is the source of the statements from ✱12 on. (Those of ✱1–✱11, ✱24,
-  ✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56 and ✱60–✱62 were also read against scans of the 1910 print, as were some single
+  ✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70 and ✱71 were also read against scans of the 1910 print, as were some single
   places elsewhere: [docs/FIDELITY.md](docs/FIDELITY.md).) Its volunteers, and the **Distributed Proofreaders**
   volunteers who transcribed the volumes, made a very hard text usable.
 - The [text audit](https://github.com/willmcginnis/principia-mathematica-text-audit)

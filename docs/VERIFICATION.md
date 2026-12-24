@@ -13,21 +13,21 @@ of `tests/run_all.sh`, also need git, network access on their first run and Rust
 
 | Command | Expected result |
 |---|---|
-| `lake build` | builds every file under `PM/`, `Checks/PinnedStatements.lean` (the pinned statements) and `Checks/Canon.lean`, with no errors (171 jobs); the other check files are run by the commands below |
-| `lake env lean AxiomCheck.lean` | 7934 declarations, every public `theorem` declaration written in a file under `PM/` (check theorems included) and the public `def` and `abbrev` declarations written in the source whose full names contain "model", ignoring case; 7927 report "does not depend on any axioms", the other 7 are the three propositional metatheorems and the four declarations of the classical collapse model (below) |
-| `lake env lean AllAxioms.lean` | every declaration under `PM` (15108, with the check theorems of Checks/PinnedStatements.lean) and the 175 private declarations of the PM modules; it lists the 40 that use one of Lean's axioms |
-| `lake env lean RedCheck.lean` | which declarations use ✱12·1 / ✱12·11 or comprehension, from the proofs, compared with the signatures: 0 disagreements among the 1870 PM propositions. It must flag its own test `RedCheckTest.red_with_explicit_evidence`, and fails if it does not |
-| `lake env lean StyleCheck.lean` | every PM proposition instantiated under every style and named system: 1870 of 1870 pass in `Sys.full` of all four styles |
+| `lake build` | builds every file under `PM/`, `Checks/PinnedStatements.lean` (the pinned statements) and `Checks/Canon.lean`, with no errors (179 jobs); the other check files are run by the commands below |
+| `lake env lean AxiomCheck.lean` | 8524 declarations, every public `theorem` declaration written in a file under `PM/` (check theorems included) and the public `def` and `abbrev` declarations written in the source whose full names contain "model", ignoring case; 8517 report "does not depend on any axioms", the other 7 are the three propositional metatheorems and the four declarations of the classical collapse model (below) |
+| `lake env lean AllAxioms.lean` | every declaration under `PM` (16247, with the check theorems of Checks/PinnedStatements.lean) and the 181 private declarations of the PM modules; it lists the 40 that use one of Lean's axioms |
+| `lake env lean RedCheck.lean` | which declarations use ✱12·1 / ✱12·11 or comprehension, from the proofs, compared with the signatures: 0 disagreements among the 2052 PM propositions. It must flag its own test `RedCheckTest.red_with_explicit_evidence`, and fails if it does not |
+| `lake env lean StyleCheck.lean` | every PM proposition instantiated under every style and named system: 2052 of 2052 pass in `Sys.full` of all four styles |
 | `lake env lean ClauseSearch.lean` | p. 56's second clause compared with the lowest-order rule on 2,784,780 cases: no disagreement (about 1 min) |
 | `python3 scripts/kernel_replay.py` | the declarations of every module of the libraries `PM` and `Checks`, except `unsafe` and `partial` ones, given to Lean's kernel again and accepted, and no file under `PM/` left out of the build ([below](#the-kernel-replay)); a step of `run_all.sh` |
 | `python3 scripts/statement_list.py --check` | no theorem or definition listed for the last recorded release changed, or gone from the list, without an entry in CHANGELOG.md, and `data/statements.tsv` up to date ([below](#the-list-of-statements)); a step of `run_all.sh` |
 | `python3 scripts/reducibility_map/reducibility_map.py --check` | run by hand, about 20 minutes with six chapters at a time (`-j 6`): Lean finds every label of [REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md) again, as a theorem that uses no axiom, and the page's tables are those of `data/reducibility_map.json`; exit code 0. `tests/test_reducibility_map.py`, a step of `run_all.sh`, compares the page with the data and finds ✱12 and part of ✱20 again |
 | `python3 scripts/reducibility_map/relations_map.py --check` | run by hand, between two and three hours with two parts at a time (`-j 2`; a process can need 5 GB of memory; `--parts 33.1,34.2` checks the propositions whose numbers begin so): the same for [REDUCIBILITY_MAP_RELATIONS.md](REDUCIBILITY_MAP_RELATIONS.md) and `data/reducibility_map_relations.json`. `tests/test_reducibility_map_relations.py`, a step of `run_all.sh`, compares the page with the data and finds a part of ✱31 again |
 | `python3 data/fidelity_counts.py` | the three fidelity counts per chapter ([FIDELITY.md](FIDELITY.md)); any other line it prints is an inconsistency in a ledger |
-| `lake env lean Checks/LedgerCheck.lean` | citations against proof terms: every proposition a `PM/Chain.lean` docstring cites is used by its proof (15 declarations), every PM proposition the proof of a ledger row of ✱11–✱62 uses is listed in the row (1612 rows), and, conversely, every proposition the row claims as used (`cited_used`, `extra_used`, `glue`) is used by the proof, through helpers (a definition counts where a declaration realizing it is referenced, a primitive proposition where its constructor is applied); the same both ways for the ledger of ✱9's own method, `data/star9f_ledger.json` (36 rows with a proof, for the working reading C and, for ✱9·31, also L and the cross-check B; 7 more, on types and significance, are not stated); 0 disagreements, and nothing left unresolved in `tests/ledger_unlisted_uses.txt` or `tests/ledger_unused_claims.txt`. `tests/ledger_negative.sh` (a step of run_all.sh) checks that a fabricated claim, a fabricated definition and a removed use each make it fail. The ✱2–✱5 ledgers are not checked against the proofs |
+| `lake env lean Checks/LedgerCheck.lean` | citations against proof terms: every proposition a `PM/Chain.lean` docstring cites is used by its proof (15 declarations), every PM proposition the proof of a ledger row of ✱11–✱62, ✱70 and ✱71 uses is listed in the row (1794 rows), and, conversely, every proposition the row claims as used (`cited_used`, `extra_used`, `glue`) is used by the proof, through helpers (a definition counts where a declaration realizing it is referenced, a primitive proposition where its constructor is applied); the same both ways for the ledger of ✱9's own method, `data/star9f_ledger.json` (36 rows with a proof, for the working reading C and, for ✱9·31, also L and the cross-check B; 7 more, on types and significance, are not stated); 0 disagreements, and nothing left unresolved in `tests/ledger_unlisted_uses.txt` or `tests/ledger_unused_claims.txt`. `tests/ledger_negative.sh` (a step of run_all.sh) checks that a fabricated claim, a fabricated definition and a removed use each make it fail. The ✱2–✱5 ledgers are not checked against the proofs |
 | `lake env lean Checks/Star9Readings.lean` | ✱9 under its four readings (A as printed; C as printed + ✱8·13, the working reading; L, our formalization of Landini's ✱9+, a cross-check; B, the cross-check): for each ✱9 proposition the readings under which it is derived, read from the Lean statements, the one-variable cases of ✱1·2–✱1·6 left by each search, and the coverage with drinkers under A, C and L, and where C's proofs use ✱8·13 and L's use Switch (occurrences of `Thm9.exch` and `Thm9.switch` in the proof terms, ✱8·13's by the kinds of the quantifiers it exchanges; each combination of p. 142 searched again without and with the rule, and with drinkers, the drinkers counted); `scripts/star9_readings.py` writes them to [STAR9_READINGS.md](STAR9_READINGS.md), and `tests/test_star9_readings.py` pins them |
-| `python3 scripts/mutation/mutate.py --quick` | the quick tier of the statement mutation ([STATEMENT_MUTATION.md](STATEMENT_MUTATION.md)), a step of `run_all.sh` and a check an export must pass before upload; runs `lake build` first: no unused hypothesis in the theorems written in the source (the 531 check theorems included), the seven planted cases flagged; no proof term of 13 sampled ✱1–✱5 statements accepts any of their 469 one-change mutants; 31 s in release 11.0.0, on a machine doing other work |
-| `python3 scripts/mutation/mutate.py --full` | run by hand, with `scripts/release_check.sh` ([below](#the-long-checks)): the same for all 198 ✱1–✱5 statements and the 1,901 theorems that it takes from ✱9–✱62, generated lifts and helpers among them, 23,465 mutants in all ([STATEMENT_MUTATION.md](STATEMENT_MUTATION.md#results)), 1,034 copies of proofs recompiled, each with one hypothesis replaced by `True` or one class argument removed, and the proof scripts re-elaborated against every tautological mutant of the ✱1–✱5 statements proved in the replay files (all but ✱1·2–✱1·6, `Thm`'s constructors, which have no script). No mutant survives, none is left undecided, and `scripts/mutation/expected.json` lists no finding. The kernel compares each proof's type with each mutant on normal forms, or, for 33 statements of ✱9, directly; a direct comparison stops after 20,000,000 steps, and a mutant left undecided fails the run ([STATEMENT_MUTATION.md](STATEMENT_MUTATION.md#how-a-mutant-is-compared)). The run fails too if the statements and mutants of a module are not those that this file lists, by their numbers and a digest; if whether a ✱1–✱5 mutant is a tautology is not known; and if Lean gives no verdict on a recompiled file. The last run took 2583 s with 2 jobs on a machine doing other work (on the Lean code and scripts of `86fe081`) |
+| `python3 scripts/mutation/mutate.py --quick` | the quick tier of the statement mutation ([STATEMENT_MUTATION.md](STATEMENT_MUTATION.md)), a step of `run_all.sh` and a check an export must pass before upload; runs `lake build` first: no unused hypothesis in the theorems written in the source (the 561 check theorems included), the seven planted cases flagged; no proof term of 13 sampled ✱1–✱5 statements accepts any of their 469 one-change mutants; 31 s in release 11.0.0, on a machine doing other work |
+| `python3 scripts/mutation/mutate.py --full` | run by hand, with `scripts/release_check.sh` ([below](#the-long-checks)): the same for all 198 ✱1–✱5 statements and the 2,083 theorems that it takes from ✱9–✱62, ✱70 and ✱71, generated lifts and helpers among them, 24,838 mutants in all ([STATEMENT_MUTATION.md](STATEMENT_MUTATION.md#results)), copies of proofs recompiled (1,135 in the last run), each with one hypothesis replaced by `True` or one class argument removed, and the proof scripts re-elaborated against every tautological mutant of the ✱1–✱5 statements proved in the replay files (all but ✱1·2–✱1·6, `Thm`'s constructors, which have no script). No mutant survives, none is left undecided, and `scripts/mutation/expected.json` lists no finding. The kernel compares each proof's type with each mutant on normal forms, or, for 33 statements of ✱9, directly; a direct comparison stops after 20,000,000 steps, and a mutant left undecided fails the run ([STATEMENT_MUTATION.md](STATEMENT_MUTATION.md#how-a-mutant-is-compared)). The run fails too if the statements and mutants of a module are not those that this file lists, by their numbers and a digest; if whether a ✱1–✱5 mutant is a tautology is not known; and if Lean gives no verdict on a recompiled file. The last run took 3589 s with 4 jobs on a machine doing other work (on the Lean code and scripts of `cf35e1e`) |
 | `python3 scripts/kernel_census/census.py --ratchet` | the features of Lean's kernel that the PM derivations and their closure use equal `tests/expected_kernel_features.txt`, the axiom users equal `tests/expected_axiom_users.txt`, and the declarations of those closures used at a universe level above `Type` equal `tests/expected_levels.txt` ([KERNEL_CENSUS.md](KERNEL_CENSUS.md)); about 15 s, run by `tests/test_kernel_census.py` |
 | `python3 scripts/kernel_census/census.py --check` | the full kernel census (the static walk of every declaration and its closure; the kernel's re-check of each theorem, definition and opaque constant, with its unfoldings recorded, inductive types, constructors, recursors and `partial` or `unsafe` definitions excepted; the check theorems included) agrees with the tables of [KERNEL_CENSUS.md](KERNEL_CENSUS.md); about 80 s, not part of `run_all.sh` |
 | `python3 scripts/external_checkers.py` | the proofs re-checked by two kernels independent of Lean's, con-leche and nanoda, on an export of `PM` and `Checks.PinnedStatements`, with a scan of the export, the checkers' counts reconciled with it, a check that no declaration of the repository has an implementation attribute, and ten negative controls ([below](#external-checkers)); a step of `run_all.sh`; the first run fetches and builds the tools (about 3 min more), later runs take about 3 min |
@@ -36,14 +36,14 @@ of `tests/run_all.sh`, also need git, network access on their first run and Rust
 
 `AxiomCheck.lean` is generated by `scripts/gen_axiomcheck.py` ([scripts/README.md](../scripts/README.md)).
 It covers every public `theorem` declaration written in a file under `PM/`, found by globbing, with its namespace (the ✱2–✱5
-theorems, `complete`, ✱9–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱9's own foundation in `PM/Found9/`, the rule, style and model modules), and
+theorems, `complete`, ✱9–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70, ✱71, ✱9's own foundation in `PM/Found9/`, the rule, style and model modules), and
 the public `def` and `abbrev` declarations written in the source whose full names contain "model", ignoring
 case (`finModel`, `twoModel`, `tagModel`, `QModel.collapse`, `QModel.classical` and others), not every
 definition of a model: `ordStruct`, `Cohen.den`, `Cohen.eval` and `Cohen.generic`, for example, are not
 listed, and AllAxioms.lean covers them with every other declaration.
 `tests/test_axiomcheck_coverage.py` checks that it is up to date, and `tests/test_regeneration.py` that it
-and every other generated file are their generator's output, byte for byte. The "1870 PM propositions" of
-RedCheck and StyleCheck are the theorems of ✱9–✱62 by ✱10's method whose names begin with `q` and a PM
+and every other generated file are their generator's output, byte for byte. The "2052 PM propositions" of
+RedCheck and StyleCheck are the theorems of ✱9–✱62, ✱70 and ✱71 by ✱10's method whose names begin with `q` and a PM
 number (`q34_1`, and variants such as `q12_1_var`; not helpers such as `qandMid`) and the 188 lifted copies of
 ✱2–✱5 (`PM.QL.t…`; ✱9's own method, `PM.F9.f…`, is not among them), a different unit from the assertions
 counted in [PROGRESS.md](PROGRESS.md); that page defines both and, for the commit it names, sorts that commit's
@@ -394,13 +394,27 @@ declaration of the export of `8dbf6e2`, that commit's PM proofs and pinned state
 the axiom policy above; and that no declaration of that export rests on `sorryAx` or on compiled code.
 With nanoda at `7aa17cf`, every part of the step also passed on release 3.0.0 (`11fd166`): con-leche
 accepted its 168,558 declaration records, and nanoda checked 176,549 declarations, as the export's counts
-require. This page gives no figures for later code; from release 5.0.0 on the step has to pass before a
-release is pushed ([the long checks](#the-long-checks)).
+require. The figures here for our own runs of the two checkers stop at release 3.0.0; from release 5.0.0 on
+the step has to pass before a release is pushed ([the long checks](#the-long-checks)).
 
 The companion project [proof-checking-across-foundations](https://github.com/willmcginnis/proof-checking-across-foundations) has a
 checker of its own. It accepts one file with 2,231 of the 2,282 theorems whose names begin with `PM.` in release 3.0.0, all 744
 numbered propositions that release proves among them ([its
 report](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#2231-theorems-of-the-principia-formalization-in-one-file)).
+
+On release 11.0.0 it has published this ([its
+report](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#files-with-leans-own-axioms)):
+`proved-core verify` says yes, at the bound 4, to one file with 6,532 of the 6,599 theorems of release 11.0.0 of the Principia
+formalization (theorem records of its own modules, generated lemmas and self-checks included), all 1,725 numbered
+propositions of volume I that this release proves, by its own count, among them. (The bound is on universe
+levels.) To read this rightly:
+
+- The run used ten times the usual work budget.
+- The file uses Lean's three standard axioms and the quotient constants. No derivation of PM in this library
+  depends on an axiom of Lean ([below](#leans-axioms)).
+- What a yes gives, by a theorem proved in Lean, is a model of the file in set theory. It is not a derivation in PM's system.
+- That the compiled program computes the function which that theorem is about, and that it reads the file right, is trusted.
+- A yes does not say that Lean's own kernel would accept the file. Lean, con-leche and nanoda did accept this one.
 
 The checks of this page do not show:
 
@@ -423,7 +437,7 @@ The checks of this page do not show:
 
 ## Lean's axioms
 
-Every PM theorem (✱2–✱5, ✱9–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56 and ✱60–✱62, and ✱9 by its own method in `PM/Found9/`) and the completeness theorem
+Every PM theorem (✱2–✱5, ✱9–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70 and ✱71, and ✱9 by its own method in `PM/Found9/`) and the completeness theorem
 `complete` report "does not depend on any axioms" under `#print axioms`. PM's primitive propositions are not
 Lean axioms: they are the rules of the embedded proof systems (`Thm`, `QThm`, and `Thm9` for ✱9's method).
 
@@ -478,21 +492,21 @@ disagreements.
 | Rule | Theorems that take it |
 |---|---|
 | none (hold in every system) | all 188 lifted ✱2–✱5 (`QL.t…`); all of ✱9–✱11; ✱13·1, ✱13·15, ✱13·17, ✱13·18, ✱13·19; ✱14·1, ✱14·101, ✱14·11, ✱14·111, ✱14·112, ✱14·113, ✱14·121, ✱14·18, ✱14·201, ✱14·21, `q14_21_neg`, ✱14·24, ✱14·271, ✱14·272, ✱14·28, ✱14·34; ✱20·1, ✱20·11, ✱20·111, ✱20·6, ✱20·61, ✱20·62, ✱20·63, ✱20·633, ✱20·64; ✱21·1, ✱21·11, ✱21·111, ✱21·6, ✱21·61, ✱21·62, ✱21·63, ✱21·633, ✱21·64; ✱22·1, ✱22·4, ✱22·42, ✱22·44, ✱22·441, ✱22·46; ✱23·1, ✱23·4, ✱23·42, ✱23·44, ✱23·441, ✱23·46; ✱24·5, ✱24·58; ✱25·5, ✱25·58; ✱30·1, ✱30·11, ✱30·15, ✱30·16, ✱30·17, ✱30·18, ✱30·2, ✱30·34, ✱30·5; ✱37·104 |
-| `Reducibility` (✱12·1, ✱12·11) | `q12_1`, `q12_11`, `q12_1_var`, `q12_11_var`; ✱13·101, ✱13·11, ✱13·12, ✱13·13, ✱13·14, ✱13·16, ✱13·171, ✱13·172, ✱13·181, ✱13·182, ✱13·183, ✱13·191–✱13·196, ✱13·21, ✱13·22, ✱13·3; ✱14·12, ✱14·122, ✱14·123, ✱14·124, ✱14·13, ✱14·131, ✱14·14, ✱14·142, ✱14·144, ✱14·145, ✱14·15, ✱14·16, ✱14·17, ✱14·171, ✱14·2, ✱14·202–✱14·205, ✱14·22, ✱14·23, ✱14·241, ✱14·242, ✱14·25, ✱14·26, ✱14·27, ✱14·3, ✱14·31, ✱14·32, ✱14·33, ✱14·331, ✱14·332; ✱20·112–✱20·59, ✱20·7–✱20·81; ✱21·112–✱21·58, ✱21·7–✱21·71; the other 66 of ✱22's 72, the other 66 of ✱23's 72, the other 68 of ✱24's 70 and the other 68 of ✱25's 70, the other 22 of ✱30's 31, all 25 of ✱31, all 38 of ✱32, all 69 of ✱33, all 53 of ✱34, all 97 of ✱35, all 23 of ✱36, the other 131 of ✱37's 132, all 13 of ✱38, all 63 of ✱40, all 43 of ✱41, all 9 of ✱42, all 37 of ✱43, all 51 of ✱50, all 51 of ✱51, all 35 of ✱52, all 53 of ✱53, all 32 of ✱54, all 79 of ✱55, all 47 of ✱56, all 47 of ✱60, all 44 of ✱61 and all 28 of ✱62, and the variant `q23_45_iff`; `trap_empty`, `trap_unit` |
+| `Reducibility` (✱12·1, ✱12·11) | `q12_1`, `q12_11`, `q12_1_var`, `q12_11_var`; ✱13·101, ✱13·11, ✱13·12, ✱13·13, ✱13·14, ✱13·16, ✱13·171, ✱13·172, ✱13·181, ✱13·182, ✱13·183, ✱13·191–✱13·196, ✱13·21, ✱13·22, ✱13·3; ✱14·12, ✱14·122, ✱14·123, ✱14·124, ✱14·13, ✱14·131, ✱14·14, ✱14·142, ✱14·144, ✱14·145, ✱14·15, ✱14·16, ✱14·17, ✱14·171, ✱14·2, ✱14·202–✱14·205, ✱14·22, ✱14·23, ✱14·241, ✱14·242, ✱14·25, ✱14·26, ✱14·27, ✱14·3, ✱14·31, ✱14·32, ✱14·33, ✱14·331, ✱14·332; ✱20·112–✱20·59, ✱20·7–✱20·81; ✱21·112–✱21·58, ✱21·7–✱21·71; the other 66 of ✱22's 72, the other 66 of ✱23's 72, the other 68 of ✱24's 70 and the other 68 of ✱25's 70, the other 22 of ✱30's 31, all 25 of ✱31, all 38 of ✱32, all 69 of ✱33, all 53 of ✱34, all 97 of ✱35, all 23 of ✱36, the other 131 of ✱37's 132, all 13 of ✱38, all 63 of ✱40, all 43 of ✱41, all 9 of ✱42, all 37 of ✱43, all 51 of ✱50, all 51 of ✱51, all 35 of ✱52, all 53 of ✱53, all 32 of ✱54, all 79 of ✱55, all 47 of ✱56, all 47 of ✱60, all 44 of ✱61, all 28 of ✱62, all 43 of ✱70 and all 139 of ✱71, and the variant `q23_45_iff`; `trap_empty`, `trap_unit` |
 | `Comprehension` | `q12_1_of_var` (and the rule statements `comprehension1`, `comprehension2`); `trap_unit_compr` |
 
-RedCheck counts 1496 PM propositions that use ✱12·1 or ✱12·11 and 1 that uses comprehension, the helper
+RedCheck counts 1678 PM propositions that use ✱12·1 or ✱12·11 and 1 that uses comprehension, the helper
 `q12_1_of_var` (not a numbered PM proposition). Besides the rule itself (`comprehension1`, `comprehension2`, the class's field `Comprehension.compr`
-and the constructors `QThm.compr1` and `QThm.compr2`), 594 declarations that are not PM propositions also use
+and the constructors `QThm.compr1` and `QThm.compr2`), 1025 declarations that are not PM propositions also use
 comprehension: metatheorems about the system and about ✱9's own method,
 the trap, the styles of predicativity, the two-valued structures at their own variables
 (`PM/Models/OwnVariables.lean`), the exotic terms of `PM/Exotic.lean`, ✱13·101 for functions built from
 predicative functions of individuals (`PM/IdentLowest.lean`), the styles without ✱12·1
 (`PM/StylesDiffer.lean`), the other forms of reducibility (`PM/Reducibility/`), raising in types (`PM/Types/Raise.lean`), counter-models
-to propositions of ✱35, ✱37, ✱38, ✱40–✱43, ✱50–✱56 and ✱60–✱62 without a premise that PM does not print, one to ✱56·24 without
+to propositions of ✱35, ✱37, ✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70 and ✱71 without a premise that PM does not print, one to ✱56·24 without
 individuals, the refutation of ✱43·491 as printed, and propositions of ✱12–✱25 and
 ✱30–✱38 without ✱12·1 and ✱12·11 (`PM/WithoutRed/`).
 
 These are facts about the proofs in this library. Which of the propositions of ✱12–✱25 are not theorems without ✱12·1 and
 ✱12·11, and which have another proof, is in [REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md). For ✱30–✱38 the same is asked in
-[REDUCIBILITY_MAP_RELATIONS.md](REDUCIBILITY_MAP_RELATIONS.md). For ✱40–✱43, ✱50–✱56 and ✱60–✱62 it has not been asked.
+[REDUCIBILITY_MAP_RELATIONS.md](REDUCIBILITY_MAP_RELATIONS.md). For ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70 and ✱71 this release records no such result.

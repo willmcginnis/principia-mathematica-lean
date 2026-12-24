@@ -263,6 +263,11 @@ class Crash(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertIn("statement mutation: no unexpected finding", out)
 
+    def test_the_time_names_the_number_of_jobs(self):
+        """The time of a full run says little without it, and the number is the machine's if none is given."""
+        self.assertRegex(run_full(REFUSED)[1], r"(?m)^wall time: \d+ s with --jobs 1 \(lake build ")
+        self.assertRegex(run_full(REFUSED, mode="--quick")[1], r"(?m)^wall time: \d+ s \(lake build ")
+
     def test_a_crash_fails(self):
         for rc, errs in ((-9, set()), (137, set()), (1, set()), (-9, {5}), (0, {5})):
             with self.subTest(rc=rc, errs=errs):
@@ -534,7 +539,7 @@ class Wiring(unittest.TestCase):
         run_all = (ROOT / "tests" / "run_all.sh").read_text(encoding="utf-8")
         self.assertRegex(run_all, r"\npython3 scripts/mutation/mutate\.py --quick \|\| fail ")
         release = (ROOT / "scripts" / "release_check.sh").read_text(encoding="utf-8")
-        self.assertRegex(release, r"\npython3 scripts/mutation/mutate\.py --full \|\| fail ")
+        self.assertRegex(release, r'\npython3 scripts/mutation/mutate\.py --full \$\{MUTATION_JOBS:\+--jobs "\$MUTATION_JOBS"\} \|\| fail ')
 
     def test_export_check_fails_with_the_tool(self):
         spec = importlib.util.spec_from_file_location("verify", ROOT / "scripts" / "prove2me" / "verify.py")
