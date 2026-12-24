@@ -168,6 +168,7 @@ end Print
 
 /-! ## The rows -/
 
+set_option genInjectivity false in
 /-- The main form of a proposition: p, or p . ⊃ . q, or p . ≡ . q . ≡ . r …, which is the product of its links. -/
 inductive Body where
   /-- p -/
@@ -201,6 +202,7 @@ inductive Ground where
   | law
   /-- It is so only if there is something of the type in question. -/
   | thing
+set_option genInjectivity false in
 /-- One proposition. -/
 structure Row where
   /-- PM's number -/

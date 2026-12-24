@@ -596,8 +596,8 @@ theorem PReads.den_at : {p : Form} → p.real z = true → p.real y = true → (
   | .or _ _, hz, hy, .or r r1, _, _, h1, h2 => qorIffCongr (PReads.den_at (and_true' hz).1 (and_true' hy).1 r h1 h2)
       (PReads.den_at (and_true' hz).2 (and_true' hy).2 r1 h1 h2)
   | .all n _, hz, hy, .all _ r, ρ1, ρ2, h1, h2 => q10_11_271 fun φ =>
-    have nz : n ≠ z := of_decide_eq_false (not_true (and_true' hz).1)
-    have ny : n ≠ y := of_decide_eq_false (not_true (and_true' hy).1)
+    have nz : n ≠ z := fun e => nomatch (decide_eq_true e).symm.trans (not_true (and_true' hz).1)
+    have ny : n ≠ y := fun e => nomatch (decide_eq_true e).symm.trans (not_true (and_true' hy).1)
     PReads.den_at (and_true' hz).2 (and_true' hy).2 r (fun m hm => by
         show (if h : n = m then h ▸ Arg.app _ φ else ρ1 m) = if h : n = m then h ▸ Arg.app _ φ else ρ2 m
         split
@@ -695,6 +695,7 @@ theorem not_true_part : (¬ ∀ Γ, Definite Γ another 0) ∧ ¬ Everywhere (.i
 
 /-! ## PM's uses of ✱63·12, ·13 and ·108 -/
 
+set_option genInjectivity false in
 /-- A function φẑ to which PM applies one of them. -/
 structure Use where
   /-- where, and which -/

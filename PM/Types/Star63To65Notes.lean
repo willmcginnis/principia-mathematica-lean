@@ -20,6 +20,7 @@ open Print
 
 /-! ## The definitions -/
 
+set_option genInjectivity false in
 /-- A definition: its number and page, the definiens, its kind, and the kinds of its letters. -/
 structure Defn where
   /-- PM's number -/
@@ -75,6 +76,7 @@ theorem check_definitions_length : definitions.length = 27 := by decide +kernel
 
 /-! ## ✱65 with a kind for each occurrence -/
 
+set_option genInjectivity false in
 /-- A proposition of ✱65 in which the occurrences of the ambiguous symbol are the letters 20, 21, …, in the order of the
     print. -/
 structure Apart where

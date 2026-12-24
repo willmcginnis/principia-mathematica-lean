@@ -112,6 +112,7 @@ proofClosure PM.F9.PF.noConfusion
 proofClosure PM.QExpr.below
 proofClosure PM.QF.below
 proofClosure PM.QProof.below
+proofClosure PM.Signif.Form.below
 proofClosure PM.Signif.Form.ctorElimType
 proofClosure PM.Signif.PReads.below
 proofClosure PM.Signif.Reads.below
