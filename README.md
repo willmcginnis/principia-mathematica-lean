@@ -45,6 +45,10 @@ What the chapters are about:
   and there are no x and y with both xRy and yRx (✱56·37). The field of R is the class of all things that have R to something or
   to which something has R.
 
+Of Section B, "Sub-classes, sub-relations, and relative types", ✱60 and ✱61 are formalized: the class Cl'α of all classes contained in
+α, and the class Rl'P of all relations contained in P. All 91 of their numbered propositions are proved, 46 with a premise that PM does
+not print. No statement is corrected, but for the dots after ⊢ in ✱61·55 and ✱61·56.
+
 PM gives two methods for propositions with "for every" and "there exists", one in ✱9 and one in ✱10. The later chapters
 are built here on ✱10's, and ✱9 is also proved by its own method. As formalized here, the two methods prove the same
 theorems, each translated into the terms of the other, given a variable of every type: at least one for individuals, and
@@ -290,7 +294,7 @@ Other formalizations of PM, measured on the same scale:
 
 - **Project Gutenberg**, whose eBook #78050 (Vol I) gives the page references
   and is the source of the statements from ✱12 on. (Those of ✱1–✱11, ✱24,
-  ✱25, ✱30–✱38, ✱40–✱43 and ✱50–✱56 were also read against scans of the 1910 print, as were some single
+  ✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60 and ✱61 were also read against scans of the 1910 print, as were some single
   places elsewhere: [docs/FIDELITY.md](docs/FIDELITY.md).) Its volunteers, and the **Distributed Proofreaders**
   volunteers who transcribed the volumes, made a very hard text usable.
 - The [text audit](https://github.com/willmcginnis/principia-mathematica-text-audit)

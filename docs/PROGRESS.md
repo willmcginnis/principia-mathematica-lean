@@ -86,7 +86,7 @@ but for the exceptions listed here. The first is the widest.
     it is a class of classes or of relations. In ✱32·2, ✱32·201, ✱32·25, ✱32·251, ✱37·12, ✱37·351, ✱37·352, ✱37·354, ✱37·355 and ✱37·5
     it is a relation that has classes on one side or both.
   - Others reach classes of classes and the like through a sign only, as R ∈ D⃖'α does in ✱33·6.
-  - Separate lemmas give the higher forms that the proofs of ✱37–✱43 and ✱50–✱56 use, some with a condition on a letter, and some
+  - Separate lemmas give the higher forms that the proofs of ✱37–✱43, ✱50–✱56, ✱60 and ✱61 use, some with a condition on a letter, and some
     only in part. Of ✱24·51, ∼∃!α . ≡ . α = Λ, the implication from right to left is proved for classes of every kind of thing,
     and the equivalence given that some predicative function gives α. The other forms are not proved
     ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md)).
@@ -189,15 +189,26 @@ The ordinal couple x ↓ y of ✱55 is a relation. It holds of z and w exactly w
 holds of x and y themselves, ✱55·132 in Lean requires predicative functions that give x and y. 2ᵣ (✱56) is the class of the
 couples x ↓ y with x ≠ y, and R is a member of it if and only if the field of R has two members and R ∩̇ R̆ = Λ̇ (✱56·37).
 
+Of Section B of Part II, "Sub-classes, sub-relations, and relative types", ✱60 and ✱61 are formalized, for things of any kind. Their
+eight definitions are built in, and all 91 of their numbered propositions are proved.
+
+| Chapters | Definitions | Propositions | With a premise that PM does not print | Given a variable that the formula does not show |
+|---|---|---|---|---|
+| ✱60, the classes contained in a class | 4 | 47 | 24, on one or two letters | none |
+| ✱61, the relations contained in a relation | 4 | 44 | 22, on one, two or four letters | none |
+| ✱60, ✱61 | 8 | 91 | 46 | none |
+
+No statement is corrected, but for the dots after ⊢ in ✱61·55 and ✱61·56.
+
 ## Not yet done
 
 - ✱14·3 as printed: it needs a type of propositions, so it is proved as a schema,
   one theorem per instance;
-- the rest of ✱20–✱37 for classes of classes, relations between relations and so on; what ✱37–✱43 and ✱50–✱56 use of it is
+- the rest of ✱20–✱37 for classes of classes, relations between relations and so on; what ✱37–✱43, ✱50–✱56, ✱60 and ✱61 use of it is
   proved ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md));
 - ✱35·7 for descriptions of classes, which D, ᗡ and C, PM's examples of its use, give; it is proved for descriptions of
   terms;
-- ✱60 onward; functions of three or more arguments; the 1925 second edition.
+- ✱62 onward; functions of three or more arguments; the 1925 second edition.
 
 ## Units
 
@@ -210,9 +221,9 @@ Different files count different things. These are the units, and how they relate
   them among 3,454 numbered items.
   - **Stated**: a theorem is named for its PM number (`t<c>_<d>` for ✱2–✱5, `q<c>_<d>` from ✱9 on).
   - **Proved**: stated, in a file with no `sorry`, `axiom` or `native_decide`, and not merely a primitive
-    rule restated. Counted here are 191 propositions whose Lean statement has a premise that PM does not print, or prints
+    rule restated. Counted here are 237 propositions whose Lean statement has a premise that PM does not print, or prints
     only in part: 49 of Part I ([the list](#what-is-formalized-of-part-i)), which are four of ✱22 and ✱23, 23 of ✱30–✱38, three
-    of ✱40 and 19 of ✱41–✱43, and 142 of Part II. [FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) says for which
+    of ✱40 and 19 of ✱41–✱43, and 188 of Part II. [FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) says for which
     functions and signs the premises are proved. Counted too are the 26 proved given a variable that PM's formula does not
     show: 19 of Part I and seven of Part II.
   - **Proof compared with PM**: proved, with a ledger row that records what PM gives for the proof (a *Dem.*, a hint or
@@ -221,7 +232,8 @@ Different files count different things. These are the units, and how they relate
     reference. Thirty-two rows compare the proof with that of an earlier proposition, and ✱43·102's with that of the later
     ✱43·2. The other four record how ✱35·473, ✱35·474, ✱43·1 and ✱43·101 are derived from ✱35·471, ✱35·472, ✱38·1 and
     ✱38·101 respectively. For six more, ✱55·121, ✱55·201, ✱55·281, ✱55·283, ✱55·571 and ✱55·581, PM prints nothing and the row
-    identifies the proof followed. The count includes all 43, and it includes proofs that take another way: ✱20·59 is not
+    identifies the proof followed. Of ✱61·371, ✱61·372 and ✱61·373 PM says only that they "imperfectly correspond to ✱60·371"
+    (p. 412), and the row says what the proof uses. The count includes all 46, and it includes proofs that take another way: ✱20·59 is not
     proved by its Dem., nor ✱35·94, ✱35·941 and ✱35·942 by their hints, and in some others a step is made another way. See
     [FIDELITY.md](FIDELITY.md#the-labels).
 - **Primitive-rule restatement.** A numbered assertion of PM that is a primitive rule of the embedding, so
@@ -362,7 +374,7 @@ milestones in PM's text above: each is reached by several tasks of the roadmap.
 <!-- generated:milestones-table:start -->
 | Milestone | State | Tasks that reach it | done | in progress | not started |
 |---|---|---|---|---|---|
-| Vol I checked | in progress | 23 | 10 | 10 | 3 |
+| Vol I checked | in progress | 23 | 10 | 11 | 2 |
 | Vol II checked | not started | 4 | 0 | 0 | 4 |
 | Vol III checked | not started | 3 | 0 | 0 | 3 |
 | First edition audited | in progress | 9 | 0 | 4 | 5 |
