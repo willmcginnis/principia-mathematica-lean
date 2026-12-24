@@ -527,6 +527,10 @@ include hS
 theorem fails_38_2_class : ¬ ∀ (V : Ty → Type) (op : Sym V K → Sym V I → Sym V I) (α : V (Ty.pred1 (Ty.pred1 .ind))) (y : Sym V I),
     QThm (Sf V) (symEq (opImg op (Arg.app (.cls K) α) y) (symImg (opRight op y) (Arg.app (.cls K) α))) := fun h =>
   holds_eq.mp (Exchange.sound_contexts (hS _) (h (den false .second) (fun _ _ => pc) (univ false .second _) pc)) fun ⟨φ, k, _⟩ => no_c φ (img_c pc) k
+/-- It fails also if ♀ is to meet the condition that the other propositions have: this ♀ does. -/
+theorem fails_38_2_class_double : ¬ ∀ (V : Ty → Type) (op : Sym V K → Sym V I → Sym V I), Double (Sf V) op → ∀ (α : V (Ty.pred1 (Ty.pred1 .ind))) (y : Sym V I),
+    QThm (Sf V) (symEq (opImg op (Arg.app (.cls K) α) y) (symImg (opRight op y) (Arg.app (.cls K) α))) := fun h =>
+  holds_eq.mp (Exchange.sound_contexts (hS _) (h (den false .second) (fun _ _ => pc) (double_const pc) (univ false .second _) pc)) fun ⟨φ, k, _⟩ => no_c φ (img_c pc) k
 /-- ✱38·22 `α♀,,‘y = ♀,,y‘α = α ♀,, y` -/
 theorem fails_38_22_class : ¬ ∀ (V : Ty → Type) (op : Sym V K → Sym V I → Sym V I), Double (Sf V) op → ∀ α : V (Ty.pred1 (Ty.pred1 .ind)),
     QThm (Sf V) (symGiven (Arg.app (.cls K) α)) → ∀ y : Sym V I, QThm (Sf V) (symGiven y) → QThm (Sf V) (QF.and

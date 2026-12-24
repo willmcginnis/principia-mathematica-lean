@@ -131,8 +131,8 @@ compiler's `_unsafe_rec` copies). Each module is in exactly one group. The lists
   theorems, which is why they are neither (a) nor (b).
 - **(b) The metatheorems and models:** Complete, Star2, Systems, Orders, Trap, Exotic, IdentLowest,
   WithoutRed/Basic, Written, Constant, Struct, Periodic, Entries, Steps, Selected, NoComprehension, Presupposed, Limit, Absent, Domain, Symbols,
-  Exchange, EveryReading, Tagged, Given, Assigned, Supplied, ByHand, Renaming, FromFacts, Far, NotGiven, NotGivenClasses, NotGivenBoth, Contexts,
-  Closed, NoProduct, NoImage, LimitContexts, EmptyGiven and WithContexts, Pred/*,
+  Exchange, EveryReading, Tagged, Given, Assigned, Supplied, ByHand, Renaming, RenamingMatrices, FromFacts, Far, NotGiven, NotGivenClasses, NotGivenBoth, Contexts,
+  Closed, NoProduct, NoImage, LimitContexts, EmptyGiven, WithContexts and Uniform, Pred/*,
   StylesEquiv, StylesDiffer, Models/*, Found9/ToStar10, FromStar10, Equiv, Herbrand, Expr, Completeness, RepPrenex,
   RepOneVar, Found9/Orders, RepAll, NoDummy, Reducibility/*, Types/*, and Checks/PinnedStatements.lean.
 - **(m) Meta code and notation:** WithoutRed/Spare.lean, WithoutRed/Tableau.lean, WithoutRed/Refute.lean, Found9/SearchTactic.lean, Found9/DrinkerTactic.lean and

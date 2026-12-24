@@ -44,7 +44,7 @@ def metatheoryModules : List Name := [`PM.Complete, `PM.Star2, `PM.Systems, `PM.
   `PM.WithoutRed.NoComprehension, `PM.WithoutRed.Presupposed, `PM.WithoutRed.Limit, `PM.WithoutRed.Absent,
   `PM.WithoutRed.Domain, `PM.WithoutRed.Symbols, `PM.WithoutRed.Exchange, `PM.WithoutRed.EveryReading,
   `PM.WithoutRed.Tagged, `PM.WithoutRed.Given, `PM.WithoutRed.Assigned, `PM.WithoutRed.Supplied, `PM.WithoutRed.ByHand,
-  `PM.WithoutRed.Renaming, `PM.WithoutRed.FromFacts, `PM.WithoutRed.Far, `PM.WithoutRed.NotGiven, `PM.WithoutRed.NotGivenClasses,
+  `PM.WithoutRed.Renaming, `PM.WithoutRed.RenamingMatrices, `PM.WithoutRed.FromFacts, `PM.WithoutRed.Far, `PM.WithoutRed.NotGiven, `PM.WithoutRed.NotGivenClasses,
   `PM.WithoutRed.NotGivenBoth, `PM.WithoutRed.Contexts, `PM.WithoutRed.Closed, `PM.WithoutRed.NoProduct, `PM.WithoutRed.NoImage,
   `PM.WithoutRed.LimitContexts, `PM.WithoutRed.EmptyGiven, `PM.WithoutRed.WithContexts, `PM.WithoutRed.Uniform,
   `PM.StylesDiffer, `PM.Models.Tables, `PM.Reducibility.Extension,

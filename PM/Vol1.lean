@@ -102,6 +102,7 @@ import PM.WithoutRed.Given
 import PM.WithoutRed.Assigned
 import PM.WithoutRed.Tagged
 import PM.WithoutRed.Renaming
+import PM.WithoutRed.RenamingMatrices
 import PM.WithoutRed.NotGivenClasses
 import PM.WithoutRed.NotGivenBoth
 import PM.WithoutRed.NoProduct

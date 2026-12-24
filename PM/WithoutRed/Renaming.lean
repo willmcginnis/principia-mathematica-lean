@@ -17,9 +17,11 @@ import PM.WithoutRed.Given
   4. If there are only finitely many letters, there may be no such σ, and then `γ = α ♀,, y` is the sum of the products `y = c . γ = α ♀,, c`, c being each
      letter in turn (`someOf`).
 
-  The theorems are for every system that grants what the third reading does (`Presupposes`), in which letters may be replaced (`Renames`), the letters
-  being of the kind of 2 or of 4 (`Letters`). The numbers will do (`letters_nat`). That a type is of the one kind or the other is no theorem here: it
-  is so by classical reasoning with the axiom of choice. A system that grants more and in which a letter is a name with axioms of its own is not covered.
+  The theorems are for every system that grants what the third reading does (`Presupposes`) and in which letters may be replaced, if there are endless
+  ones (`Relettered`). For the system of the third reading it is enough that the letters are of the kind of 2 or of 4 (`Letters`), and the numbers will
+  do (`letters_nat`). That a type is of the one kind or the other is no theorem here: it is so by classical reasoning with the axiom of choice. A system
+  that grants more and in which a letter is a name with axioms of its own is not covered. A letter may be replaced where what a system grants it grants
+  with other letters (`Carries`); PM/WithoutRed/RenamingMatrices.lean shows this for further systems.
 -/
 namespace PM
 namespace WithoutRed
@@ -44,6 +46,13 @@ def ren (σ : V .ind → V .ind) : QF V → QF V
 def Onto {X : Type} (σ : X → X) : Prop := ∀ i, ∃ j, σ j = i
 /-- What S proves, it proves with other letters for the individuals. -/
 def Renames (S : Sys V) : Prop := ∀ σ : V .ind → V .ind, Onto σ → ∀ p, QThm S p → QThm S (ren σ p)
+/-- S has neither ✱12·1 nor ✱12·11, and what it grants it grants with σx for x: for every function ψ that it counts as predicative there is another, ψ′, such that
+    ψx, if σx is put for each letter x, comes to ψ′(σx). -/
+structure Carries (S : Sys V) (σ : V .ind → V .ind) : Prop where
+  red : S.red = false
+  one : ∀ {a : Ty} {k : Nat} (ψ : V a → QF V), S.style.adm1 k ψ → k = 0 ∧ ∃ ψ' : V a → QF V, S.style.adm1 0 ψ' ∧ ∀ x, QThm S (iff (ren σ (ψ x)) (ψ' (ren1 σ x)))
+  two : ∀ {a b : Ty} {k : Nat} (ψ : V a → V b → QF V), S.style.adm2 k ψ →
+    k = 0 ∧ ∃ ψ' : V a → V b → QF V, S.style.adm2 0 ψ' ∧ ∀ x y, QThm S (iff (ren σ (ψ x y)) (ψ' (ren1 σ x) (ren1 σ y)))
 
 theorem ren1_onto {σ : V .ind → V .ind} (h : Onto σ) : {a : Ty} → (z : V a) → ∃ w : V a, ren1 σ w = z
   | .ind, z => h z
@@ -106,8 +115,8 @@ theorem Frm.Ok.ren {P : Ty → Bool} {n : Nat} (σ : V .ind → V .ind) : {Γ : 
   | _, .neg A, h => Frm.Ok.ren (A := A) σ h
   | _, .or _ _, h => ⟨h.1.ren σ, h.2.ren σ⟩
   | _, .all _ _, h => ⟨h.1, h.2.ren σ⟩
-/-- The system that grants the formulas of a reading and no more is such. -/
-theorem renames_within (w : Apparent) : Renames (sysWithin (V := V) w) := fun σ h p hp => by
+/-- If S grants with σx for x what it grants, it proves with σx for x what it proves. -/
+theorem Carries.thm {σ : V .ind → V .ind} (h : Carries S σ) : ∀ p, QThm S p → QThm S (ren σ p) := fun p hp => by
   induction hp with
   | mp _ _ ih1 ih2 => exact .mp ih1 ih2
   | taut p => exact .taut _
@@ -119,19 +128,21 @@ theorem renames_within (w : Apparent) : Renames (sysWithin (V := V) w) := fun σ
   | gen _ ih => exact .gen ih
   | distrib p φ => exact .distrib (ren σ p) fun x => ren σ (φ x)
   | @compr1 a k hc ψ hψ =>
-    obtain ⟨rfl, A, hA, rfl⟩ := hψ
-    have l (B C D : V a → QF V) (f : V (Ty.pred1 a)) (x : V a) (y : V a) : QThm (sysWithin (V := V) w) (imp (iff (B x) (C y))
-        (imp (fiff C fun y => .app1 f y) (iff (B x) (.app1 f y)))) := byLogic% 1000
-    exact QThm.mp (rep1_within (presupposes_within w) _ ⟨A.ren σ, hA.ren σ, rfl⟩) (q10_11_28 fun f => q10_11_21 fun x =>
-      QThm.mp (A.den_ren h (x, ())) (l (fun x => ren σ (A.den (x, ()))) (fun x => (A.ren σ).den (x, ())) (fun x => (A.ren σ).den (x, ())) f x (ren1 σ x)))
+    obtain ⟨rfl, ψ', hψ', e⟩ := h.one ψ hψ
+    have l (B C : V a → QF V) (f : V (Ty.pred1 a)) (x y : V a) : QThm S (imp (iff (B x) (C y)) (imp (fiff C fun y => .app1 f y) (iff (B x) (.app1 f y)))) := byLogic% 1000
+    exact QThm.mp (.compr1 (S := S) hc ψ' hψ' : Rep1 S ψ') (q10_11_28 fun f => q10_11_21 fun x => QThm.mp (e x) (l (fun x => ren σ (ψ x)) ψ' f x (ren1 σ x)))
   | @compr2 a b k hc ψ hψ =>
-    obtain ⟨rfl, A, hA, rfl⟩ := hψ
-    have l (p : QF V) (C : V a → V b → QF V) (f : V (Ty.pred2 a b)) (x : V a) (y : V b) : QThm (sysWithin (V := V) w) (imp (iff p (C x y))
+    obtain ⟨rfl, ψ', hψ', e⟩ := h.two ψ hψ
+    have l (p : QF V) (C : V a → V b → QF V) (f : V (Ty.pred2 a b)) (x : V a) (y : V b) : QThm S (imp (iff p (C x y))
         (imp (.all fun x => .all fun y => iff (C x y) (.app2 f x y)) (iff p (.app2 f x y)))) := byLogic% 1000
-    exact QThm.mp (rep2_within (presupposes_within w) _ ⟨A.ren σ, hA.ren σ, rfl⟩) (q10_11_28 fun f => q10_11_21 fun x => q10_11_21 fun y =>
-      QThm.mp (A.den_ren h (x, y, ())) (l _ (fun x y => (A.ren σ).den (x, y, ())) f (ren1 σ x) (ren1 σ y)))
-  | red1 hr => cases hr
-  | red2 hr => cases hr
+    exact QThm.mp (.compr2 (S := S) hc ψ' hψ' : Rep2 S ψ') (q10_11_28 fun f => q10_11_21 fun x => q10_11_21 fun y => QThm.mp (e x y) (l _ ψ' f (ren1 σ x) (ren1 σ y)))
+  | red1 hr => exact Bool.noConfusion (h.red.symm.trans hr)
+  | red2 hr => exact Bool.noConfusion (h.red.symm.trans hr)
+/-- So it is for the system that grants the formulas of a reading and no more. -/
+theorem carries_within (w : Apparent) {σ : V .ind → V .ind} (h : Onto σ) : Carries (sysWithin (V := V) w) σ :=
+  ⟨rfl, fun ψ hψ => by obtain ⟨rfl, A, hA, rfl⟩ := hψ; exact ⟨rfl, _, ⟨rfl, A.ren σ, hA.ren σ, rfl⟩, fun x => A.den_ren h (x, ())⟩,
+    fun ψ hψ => by obtain ⟨rfl, A, hA, rfl⟩ := hψ; exact ⟨rfl, _, ⟨rfl, A.ren σ, hA.ren σ, rfl⟩, fun x y => A.den_ren h (x, y, ())⟩⟩
+theorem renames_within (w : Apparent) : Renames (sysWithin (V := V) w) := fun _ h => (carries_within w h).thm
 
 /-! ## Which functions of two individuals satisfy the condition of ✱38 -/
 section
@@ -411,12 +422,26 @@ theorem letters_nat : Letters Nat := .inr ⟨⟨inferInstance⟩, Nat.pred, 0, 1
   | 0, _ + 2, e => nomatch e
   | _ + 2, 0, e => nomatch e
   | _ + 1, _ + 1, e => .inl (congrArg Nat.succ e)⟩
-variable (hR : Renames S) (hV : Letters (V .ind)) (h1 : ∀ x x' y, QThm S (imp (ident x x') (ident (op x y) (op x' y))))
+/-- The letters for individuals are all in a list, or they are endless, as `Letters` has it, and S proves with other letters what it proves. -/
+def Relettered (S : Sys V) : Prop :=
+  (∃ l : List (V .ind), ∀ x, x ∈ l) ∨ (Renames S ∧ Nonempty (DecidableEq (V .ind)) ∧ ∃ (σ : V .ind → V .ind) (p q : V .ind), p ≠ q ∧ Merge σ p q)
+/-- `Carries S σ` for every σ that takes on each letter as a value, if there are three letters and it can be said of two whether they are the same -/
+def CarriesAll (S : Sys V) : Prop :=
+  DecidableEq (V .ind) → ∀ p q r : V .ind, p ≠ q → p ≠ r → q ≠ r → ∀ σ : V .ind → V .ind, Onto σ → Carries S σ
+omit hS in
+theorem CarriesAll.relettered (h : CarriesAll S) (hV : Letters (V .ind)) : Relettered S := by
+  rcases hV with l | ⟨⟨i⟩, σ, p, q, pq, hσ⟩
+  · exact .inl l
+  · obtain ⟨r, rp, rq⟩ := hσ.third pq
+    exact .inr ⟨fun σ' h' => (h i p q r pq (fun e => rp e.symm) (fun e => rq e.symm) σ' h').thm, ⟨i⟩, σ, p, q, pq, hσ⟩
+omit hS in
+theorem carriesAll_within (w : Apparent) : CarriesAll (sysWithin (V := V) w) := fun _ _ _ _ _ _ _ _ h => carries_within w h
+variable (hV : Relettered S) (h1 : ∀ x x' y, QThm S (imp (ident x x') (ident (op x y) (op x' y))))
   (h2 : ∀ x y y', QThm S (imp (ident y y') (ident (op x y) (op x y'))))
-include hR hV h1 h2
+include hV h1 h2
 /-- `γ = α ♀,, y` is given as a function of γ and y. -/
 theorem rep_opImg : Rep2 S fun (γ : V (Ty.pred1 .ind)) y => Img (Val op y) γ α := by
-  rcases hV with ⟨l, hl⟩ | ⟨⟨_⟩, σ, p, q, pq, hσ⟩
+  rcases hV with ⟨l, hl⟩ | ⟨hR, ⟨_⟩, σ, p, q, pq, hσ⟩
   · exact rep2_congr _ _ (fun γ y => have h := someOf_iff (F := fun γ c => Img (Val op c) γ α) (γ := γ) (img_put hS.low h2 γ y) l
       qiffI (h.2 (hl y)) h.1) (rep_someOf hS (fun c => rep_fixed hS fun x => op x c) l)
   · have h (x y : V .ind) : QThm S (ident (op x y) (shape op p q x y)) := shape_thm hR hσ pq h1 h2 x y
@@ -444,13 +469,11 @@ theorem descCls_of (hS : Low false S) {p : V .ind → QF V} (hr : Rep1 S p) {H :
       (imp (ex A) (imp H (ex fun θ => QF.and (B θ) (C θ)))))) := byLogic% 10000
   QThm.mp hr (QThm.mp (q10_11 hG) (QThm.mp (q10_11 fun θ => q10_11_21 fun χ =>
     QThm.mp (clsEq_rep hS (pf χ) (pf θ) (rep1_var χ)) (QThm.mp (hΦ χ) (k _ _ _ _))) (l _ _ _)))
-/-- What the three are proved from: S grants what the third reading does, it proves with other letters what it proves, and the letters for individuals
-    are of one of the two kinds. -/
+/-- What the three are proved from: S grants what the third reading does, and the letters for individuals are all in a list, or S proves with other letters what it proves. -/
 structure Lettered (S : Sys V) : Prop where
   grants : Presupposes .presupposed S
-  renames : Renames S
-  letters : Letters (V .ind)
-theorem lettered_within (V : Ty → Type) (hV : Letters (V .ind)) : Lettered (sysWithin (V := V) .presupposed) := ⟨presupposes_within _, renames_within _, hV⟩
+  letters : Relettered S
+theorem lettered_within (V : Ty → Type) (hV : Letters (V .ind)) : Lettered (sysWithin (V := V) .presupposed) := ⟨presupposes_within _, (carriesAll_within _).relettered hV⟩
 variable (hS : Lettered S) (op : Sym V I → Sym V I → Sym V I) (h : Double S op)
 include hS h
 /-- ✱38·3 `α♀,,‘‘β = γ̂{(∃y) . y ∈ β . γ = α ♀,, y} = γ̂{(∃y) . y ∈ β . γ = ♀y‘‘α}` for individuals -/
@@ -458,7 +481,7 @@ theorem pred_38_3 (α β : V (Ty.pred1 .ind)) : QThm S (QF.and
       (symEq (symImg (opLeft (opImg op) (Arg.app K α)) (Arg.app K β)) fun γ => symEx fun y => QF.and (symMem y (Arg.app K β)) (symEq γ (opImg op (Arg.app K α) y)))
       (symEq (k := .cls K) (fun γ => symEx fun y => QF.and (symMem y (Arg.app K β)) (symEq γ (opImg op (Arg.app K α) y)))
         fun γ => symEx fun y => QF.and (symMem y (Arg.app K β)) (symEq γ (symImg (opRight op y) (Arg.app K α))))) :=
-  given_38_3 hS.grants op α β (rep2_congr _ _ (fun γ y => eps_iff (N := Val op y) (fun _ _ => iff_refl' _) hS.grants.low γ α) (rep_opImg hS.grants hS.renames hS.letters h.2.1 h.2.2))
+  given_38_3 hS.grants op α β (rep2_congr _ _ (fun γ y => eps_iff (N := Val op y) (fun _ _ => iff_refl' _) hS.grants.low γ α) (rep_opImg hS.grants hS.letters h.2.1 h.2.2))
 /-- ✱38·22 `α♀,,‘y = ♀,,y‘α = α ♀,, y` for individuals -/
 theorem pred_38_22 (α : V (Ty.pred1 .ind)) (y : Sym V I) : QThm S (QF.and
       (symDesc (symFn (opLeft (opImg op) (Arg.app K α)) y) fun β => symDesc (symFn (opRight (opImg op) y) (Arg.app K α)) fun γ => symEq β γ)
@@ -474,7 +497,7 @@ theorem pred_38_22 (α : V (Ty.pred1 .ind)) (y : Sym V I) : QThm S (QF.and
       (imp (.all fun u => .all fun x => .neg (relHolds u J x)) (iff (relHolds u J x) (.neg T))))))
       (rep1_congr _ (fun _ => .neg T) (fun _ => QThm.mp T_thm (byLogic% 1000)) (rep1_built hS.grants.low _ (.neg T_built))))
   have hL (χ : V (Ty.pred1 .ind)) : QThm S (iff (relCIHolds (pf χ) W y) (.all fun u => iff (.app1 χ u) (p u))) :=
-    qiffTrans (holdsCI (fun y θ χ => ext_of (e θ y) (e χ y) (ext_imgL _ α θ χ)) (rep2_congr _ _ e (rep_opImg hS.grants hS.renames hS.letters h.2.1 h.2.2)) χ y) (e χ y)
+    qiffTrans (holdsCI (fun y θ χ => ext_of (e θ y) (e χ y) (ext_imgL _ α θ χ)) (rep2_congr _ _ e (rep_opImg hS.grants hS.letters h.2.1 h.2.2)) χ y) (e χ y)
   have hR' (χ : V (Ty.pred1 .ind)) : QThm S (iff (relCCHolds (pf χ) J₍∈₎ (pf α)) (.all fun u => iff (.app1 χ u) (p u))) :=
     holds_eps hN hS.grants.low (rep_img_any J hS.grants) χ α
   have eq (θ χ : V (Ty.pred1 .ind)) := clsEq_rep hS.grants.low (pf θ) (pf χ) (rep1_var θ)
