@@ -539,7 +539,7 @@ class Wiring(unittest.TestCase):
         run_all = (ROOT / "tests" / "run_all.sh").read_text(encoding="utf-8")
         self.assertRegex(run_all, r"\npython3 scripts/mutation/mutate\.py --quick \|\| fail ")
         release = (ROOT / "scripts" / "release_check.sh").read_text(encoding="utf-8")
-        self.assertRegex(release, r"\npython3 scripts/mutation/mutate\.py --full \|\| fail ")
+        self.assertRegex(release, r'\npython3 scripts/mutation/mutate\.py --full \$\{MUTATION_JOBS:\+--jobs "\$MUTATION_JOBS"\} \|\| fail ')
 
     def test_export_check_fails_with_the_tool(self):
         spec = importlib.util.spec_from_file_location("verify", ROOT / "scripts" / "prove2me" / "verify.py")
