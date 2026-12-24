@@ -37,11 +37,12 @@ import PM.Types.KindConditions
 
   - With PM's condition: if φx and φy are values of φẑ under one determination, then y ∈ t'x can be read and is true
     (`values_of_one`). Under two determinations it can be read just when they give ẑ one kind (`values_of_two`), and so
-    whenever φẑ is determinate in its argument (`values_of_determinate`). And the x at which φx is a value under a given
-    determination are of one type (`range_of_one`).
+    whenever φẑ is determinate in its argument (`values_of_determinate`). If φx is a value under a given determination,
+    and what occurs in y keeps its kinds under it, then φy is a value under it just when y ∈ t'x can be read
+    (`range_of_one`).
   - ✱63·107 is about truth, and so the determination has to be one in all of φẑ, not in its argument only. If (z) . φz
-    is a theorem under a determination, and φy is a value under the same, then φy is a theorem under it (`true_value`,
-    `true_part_of_one`). In (ẑ = a) . ∃!2 the kind of ẑ is settled by a. Yet (z) . φz can be a theorem with 2 for couples
+    is a theorem under a determination, and φy is a value under the same, then φy is a theorem under it, for the same
+    admissible values (`true_value`, `true_part_of_one`). In (ẑ = a) . ∃!2 the kind of ẑ is settled by a. Yet (z) . φz can be a theorem with 2 for couples
     of classes, and ∼φa with 2 for couples of individuals (`check_couples`).
   - For one formula in which φx and φy both occur. There all but the kind of ẑ has one determination already, since a
     letter and a number have one kind each throughout (`values_in_one_formula`). `same_type` (✱63·13; ✱63·104): if φẑ
@@ -324,8 +325,10 @@ theorem values_of_determinate {p : Form} {z : Nat} {D D' : Kinds} {x y : Sign} (
   ((values_of_two hx hy).2 (hd D D' hx.determination hy.determination)).elim fun r =>
     ⟨r, fun hρ => everywhere_mem y (.unit x) _ Γ r _ hρ⟩
 /-- "If 'φa' is significant, then the range of significance of the function φẑ is the type of a" (p. 420). Let φx be a
-    value under a given determination, and let what occurs in y have in it the kinds that Γ gives it, as for a letter
-    that is not apparent in φẑ. Then φy is a value just when y ∈ t'x can be read. -/
+    value under a given determination, and let what occurs in y have in it the kinds that Γ gives it. This holds of
+    itself for a letter y other than z that is not apparent in φẑ. For other signs it is needed: with x a class, φx can
+    be a value of ẑ ∈ V₀ and V₀ ∈ t'x can be read, while V₀ ∈ V₀ cannot. Then φy is a value just when y ∈ t'x can be
+    read. -/
 theorem range_of_one {p : Form} {z : Nat} {D : Kinds} {x y : Sign} (hx : Value Γ p z D x) (hy : y.Same Γ D) :
     Value Γ p z D y ↔ Compat Γ (.mem y x.t) :=
   hx.argument.elim fun a => ⟨fun h => (values_of_two hx h).2 rfl, fun ⟨r⟩ => match r with
@@ -610,6 +613,21 @@ theorem check_ambiguous : ∀ Γ,
         have h5 : n ≠ 5 := fun e => by subst e; exact nomatch hr
         exact (Kinds.put_off (Γ := Γ.put 0 k) k h5).trans (Kinds.put_off k hn)⟩
     exact h _ _ (d (.ind .ind)) (d (.cls (.ind .ind)))
+/-- **Which occurrences have one type is decided first.** In ẑ ∈ V . a ∈ V let the two V's have one number, 0. Then a
+    settles the kind of ẑ, and the function is typically determinate. With the numbers 0 and 1 it is not even
+    determinate in its argument. PM does not in general require one type for both: "it must not be assumed, unless
+    required by the conditions of significance, that it is to receive the same typical determination in each case"
+    (Vol. II, p. 12). a is the letter 1. -/
+theorem check_numbering : ∀ Γ,
+    Determinate Γ (.and (.mem (.letter 0) (.univ 0)) (.mem (.letter 1) (.univ 0))) 0 ∧
+    ¬ DeterminateArgument Γ (.and (.mem (.letter 0) (.univ 0)) (.mem (.letter 1) (.univ 1))) 0 := by
+  refine fun Γ => ⟨determinate_of_settled (ls := [(1, .unk 0)]) (ls' := [(0, .unk 0)]) (ss := [(0, .unk 0)])
+    rfl rfl rfl rfl rfl Γ, fun h => ?_⟩
+  have d : ∀ k, Determination Γ (.and (.mem (.letter 0) (.univ 0)) (.mem (.letter 1) (.univ 1))) 0
+      ⟨(Γ.put 0 k).letter, fun i => if i = 0 then k else Γ.letter 1⟩ := fun k =>
+    ⟨compat_and.2 ⟨⟨.mem (.letter 0 (Γ.put_self 0 k)) (.univ 0 rfl)⟩, ⟨.mem (.letter 1 rfl) (.univ 1 rfl)⟩⟩,
+      fun _ hn _ => Kinds.put_off k hn⟩
+  exact nomatch (h _ _ (d (.ind .ind)) (d (.cls (.ind .ind))) : Arg.ind .ind = .cls (.ind .ind))
 /-- **An argument with an ambiguous sign of its own.** V₀, that is V with the number 0, is no value of ẑ ∈ V₀ under any
     determination: the two V's would have one number, and "V₀ ∈ V₀" cannot be read. V₁ is a value of it under some. -/
 theorem check_value_univ : (∀ Γ D, ¬ Value Γ (.mem (.letter 0) (.univ 0)) 0 D (.univ 0)) ∧
@@ -1058,7 +1076,9 @@ def sameAndCouples : Form := .and (.eq (.letter 0) (.letter 1)) (.ex (.two 0))
     the type of 2 is open. So under every assignment it is determinate in its argument and not typically determinate.
     Let there be one individual, a. With 2 for the couples of classes of individuals (the determination D), (z) . φz and
     φa are theorems. With 2 for the couples of individuals (D'), ∼φa is one. φa is a value of φẑ under both, and both
-    give every letter the same kind. PM would speak of two functions: "if a symbolic form contains symbols of ambiguous
+    give every letter the same kind. The proof uses the variables of `oneModel`; the theorems are had in every system over
+    these variables with ✱12·1 and ✱12·11, the first two for all admissible values, ∼φa for all values. PM would speak
+    of two functions: "if a symbolic form contains symbols of ambiguous
     type it represents different propositional functions according as the types of its ambiguous symbols are differently
     adjusted" (Vol. II, p. xv). -/
 theorem check_couples :

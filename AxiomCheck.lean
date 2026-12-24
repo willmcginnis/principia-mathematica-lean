@@ -5649,6 +5649,7 @@ import PM
 #print axioms PM.Signif.determinate_of_fixes
 #print axioms PM.Signif.check_determinate
 #print axioms PM.Signif.check_ambiguous
+#print axioms PM.Signif.check_numbering
 #print axioms PM.Signif.check_value_univ
 #print axioms PM.Signif.check_bound_names
 #print axioms PM.Signif.check_one_letter
@@ -5814,6 +5815,7 @@ import PM
 #print axioms PM.Signif.samePattern_mem
 #print axioms PM.Signif.joined_true
 #print axioms PM.Signif.occurrences_true
+#print axioms PM.Signif.check_one_value
 #print axioms PM.Signif.check_occurrences_rows
 #print axioms PM.Signif.cites63_391
 #print axioms PM.Signif.cites64_62

@@ -10,7 +10,7 @@ import PM.Types.RangeOfSignificance
     eleven propositions the kinds of the occurrences are the same, because the proposition could not be read otherwise.
     In ✱65·15, whose conclusion is a product of two identities, the R of the first and the R of the second may be of
     different kinds (`occurrence_kinds`, `check_two_determinations65_15`). `occurrences_true`: if occurrences of one
-    kind have one value, all eleven are true wherever they can be read.
+    kind have one value, all eleven are true wherever they can be read. That condition is needed (`check_one_value`).
   - `Narrower`: three Dem.s in ✱63 and ✱64 cite a proposition for a part of it. The part can be read wherever what is
     proved can be read, and the whole cannot (`cites63_391`, `cites64_62`, `cites64_63`).
   - `check_note63_31`: PM's note on the use of ✱10·221 in the Dem. of ✱63·31 (p. 424).
@@ -89,7 +89,8 @@ theorem check_table_letters : (table.all fun r => (r.form.binds.all fun n => inL
   letter need not mean one thing, then, wherever it occurs: "When a typically ambiguous symbol, such as 'sm' or 'Nc,'
   occurs more than once in a given context, it must not be assumed, unless required by the conditions of significance,
   that it is to receive the same typical determination in each case" (Vol. II, p. 12). So here each occurrence is a
-  letter with a kind and a value of its own. Of the values this is asked: occurrences of one kind have one value. -/
+  letter with a kind and a value of its own. Of the values this is asked, as a condition on what stands for the
+  ambiguous symbol: occurrences of one kind have one value. -/
 
 set_option genInjectivity false in
 /-- A proposition of ✱65 in which the occurrences of the ambiguous symbol are the letters 20, 21, …, in the order of the
@@ -251,6 +252,33 @@ theorem occurrences_true : ∀ a, a ∈ occurrences → EverywhereOneSymbol a.fo
   have i := Fits.pat _ f e; have i' := Fits.pat _ f e'
   have k : Γ.letter z = Γ.letter y := i.1.trans i'.1.symm
   exact ⟨k, one z y i.2 i'.2 k⟩
+open QF in
+open Arg (Sym) in
+/-- **Why occurrences of one kind are to have one value.** ✱65·14 with a letter for each γ is not a theorem at all
+    admissible values, though it can be read only with the two of one kind (`occurrence_kinds`). In the proof there is
+    one individual, the first γ is V and the second Λ. Then γ(x) is t't'x, and that is not Λ. -/
+theorem check_one_value : ¬ Everywhere (.imp (x ∈ₛ t₀ʻα) ((Sign.letter 20)⸨x⸩ =ₛ (Sign.letter 21)₍α₎)) := fun h => by
+  let Γ : Kinds := ⟨fun n => match n with
+    | 0 | 1 | 2 => .ind .ind
+    | 3 => .cls (.ind .ind)
+    | _ + 4 => .cls (.cls (.ind .ind)), fun _ => .ind .ind⟩
+  let ρ : Env oneModel.den Γ := fun n => match n with
+    | 0 | 1 | 2 => (show oneModel.den .ind from ())
+    | 3 => (symNull : Sym oneModel.den (.cls (.ind .ind)))
+    | m + 4 => (if m = 16 then symUniv else symNull : Sym oneModel.den (.cls (.cls (.ind .ind))))
+  have g := (Arg.isKind (S := redOnly oneModel.den) (.ind .ind)).red_p (show oneModel.den .ind from ())
+  let a : Reads Γ x (.ind .ind) := .letter 0 rfl
+  let b : Reads Γ α (.cls (.ind .ind)) := .letter 3 rfl
+  let r : PReads Γ (.imp (x ∈ₛ t₀ʻα) ((Sign.letter 20)⸨x⸩ =ₛ (Sign.letter 21)₍α₎)) := .or (.neg (.mem a b.t0))
+    (.eq (.inter (.letter 20 rfl) a.t.t) (.inter (.letter 21 rfl) b.t))
+  exact not_qthm_of_countermodel oneModel (by decide +kernel) (h (redOnly oneModel.den) Γ r ρ fun n => match n with
+    | 0 | 1 | 2 => g
+    | 3 => qgivenNull
+    | m + 4 => by
+      show QThm _ (symGiven (if m = 16 then symUniv else symNull : Sym oneModel.den (.cls (.cls (.ind .ind)))))
+      split
+      · exact qgivenUniv
+      · exact qgivenNull)
 /-- With the letter of the table for all the occurrences they are the formulas of `table65`, in its order. -/
 theorem check_occurrences_rows : (occurrences.map fun a => a.number) = table65.map Row.number ∧
     (occurrences.map fun a => a.form.join (a.symbol.keys.map fun n => (n, a.letter))) = table65.map Row.form :=

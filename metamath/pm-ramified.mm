@@ -7697,7 +7697,7 @@ ${
     NUIUJWYDWYIJWYCUBUNUIVYJWYDPKVYIRUNUIUIUIUOUQURUSVGVG $.
 $}
 
-$( q11_71: PM *11.71, Vol. I (1910) p. 167; Lean PM.q11_71 at ind, ind. $)
+$( q11_71: PM *11.71, Vol. I (1910) p. 166; Lean PM.q11_71 at ind, ind. $)
 ${
   $d ch i $.
   $d ch j $.

@@ -16,11 +16,11 @@ The first three chapters of Section B of Part II are new: the classes contained 
 relation (✱61), and ∈ as a relation (✱62). With them 1,844 of the 3,235 numbered assertions of Volume I are proved. Two further
 results are about types:
 
-- **Typical ambiguity.** PM proves a proposition once, say of individuals, and then uses it at higher types. Put any one type for
-  that of individuals throughout a finite proof from ✱1, ✱10 and ✱12, and change the other types to match: that the result is
-  again a proof is now a theorem. Its proof is short, because the library states each of its rules for every type, as PM assumes
-  of its primitive propositions (p. 172). In the library's own system a formula that is a theorem whatever its variables range
-  over is still one after such a change. If that system also has an axiom of comprehension, by which a formula of suitable order
+- **Typical ambiguity.** PM proves a proposition once, say of individuals, and then uses it at higher types. In our
+  finite proofs from ✱1, ✱10 and ✱12, put any one type for that of individuals throughout, and change the other types to match.
+  We prove that the result is again a proof. The argument is short, because the library states each of its rules for every type,
+  as PM assumes of its primitive propositions (p. 172). In the library's own system a formula that is a theorem whatever its
+  variables range over is still one after such a change. If that system also has an axiom of comprehension, by which a formula of suitable order
   has a function equivalent to it, there is a further condition.
 - **Significance, a pilot.** For a small part of PM's signs it can now be proved when a formula printed without types can be
   read, that is, when the types of its parts fit together. The definition of this is ours.
@@ -28,9 +28,9 @@ results are about types:
 Nothing of ✱63 to ✱65, on relative types, is counted as proved. Five of their propositions, one of them only in a special
 case, are examples in the pilot.
 
-No released Lean statement changes. One released claim is withdrawn, so it is a major release: that the syntax of the library has
-✱9·15 and ✱10·122 built in. Both say that if there is a proposition φa there is a function φx̂, "and vice versa". The syntax has
-the first half built in and not the "vice versa".
+One claim is withdrawn, which makes this a major release. We had said that the syntax of the library has ✱9·15 and ✱10·122 built in:
+if there is a proposition φa, there is a function φx̂, "and vice versa". Whoever writes φa does have the function φx̂. But the "vice
+versa" would give every function an argument, and here a type may have nothing in it. No released Lean statement changes.
 
 ### Sub-classes, sub-relations and membership: ✱60, ✱61 and ✱62 (Vol I, pp. 404–418)
 
@@ -137,8 +137,8 @@ in.
   them.
 - **docs/FORMALIZATION_COMPARISON.md** compares how types are treated in L. Pommeret's formalization and in ours, and lists the
   numbered rules of his ramified system.
-- **Six short proofs** in `Arity.two`, `QModel.relabel`, `no_all2` and `even_` now use pattern matching or a case split, to avoid
-  relying on eta for structures. No statement changes.
+- **Five short proofs** in `Arity.two`, `QModel.relabel` and `no_all2` now use pattern matching, to avoid relying on eta for
+  structures. Two steps in the proof of `even_` take the only thing of the type `Unit` by cases. No statement changes.
 - **Not done.** ✱60 to ✱62 have no export names yet, and neither reducibility map covers ✱40 to ✱43, ✱50 to ✱56 or ✱60 to ✱62. The next
   chapter is ✱63, the first on relative types.
 
