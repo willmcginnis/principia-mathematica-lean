@@ -120,13 +120,18 @@ The new page [docs/TYPE_INDICES.md](docs/TYPE_INDICES.md) has the results. They 
   1,446 changed statements ("mutants") of their 188 statements were rejected, and none was left undecided. The last full run, on
   `cf35e1e`, was made without them. PM/Types/IndexArithmetic.lean has no statement that is changed for the mutants. The quick run finds
   none of 9,375 hypotheses unused in the 7,964 theorems of the whole library.
+- **docs/VERIFICATION.md names a new result of the companion project** proof-checking-across-foundations: "With ten times the usual work
+  budget `proved-core verify` says yes, at the bound 4, to one file with 7,190 of the 7,235 theorems of release 12.0.0. All 1,844 numbered
+  propositions of volume I that this release proves, by its own count, are in it." The page says what a yes gives and what it does not.
+- **Two examples have other proofs:** `PM.raise_54_43` and `PM.raise_needs_every_family` in PM/Types/Examples.lean. That program declined
+  the two in release 12.0.0, and it accepted them, with these proofs, in a changed copy of that release. The statements are the same.
 - **Not done.** ✱72 and ✱73 have no export names yet, and neither reducibility map covers them. ✱74, the last chapter of Section C, is not
   formalized, and neither are ✱63 to ✱65 with their types.
 
 <details><summary>Figures measured again: build, axioms, ledger rows, kernel census</summary>
 
 With the figure of 13.0.0 in brackets; docs/VERIFICATION.md, docs/TYPES_DESIGN.md and docs/KERNEL_CENSUS.md have them. 154
-build jobs (150); 7727 names in AxiomCheck.lean (7125), 7720 of them with no axioms (7118), and the same 7 others; 13684
+build jobs (150); 7727 names in AxiomCheck.lean (7125), 7720 of them with no axioms (7118), and the same 7 others; 13685
 declarations under PM (12795) plus 181 private declarations (175) in AllAxioms.lean, of which the same 40 use an axiom; 2240
 PM propositions in RedCheck.lean (2052), 1866 of which use reducibility (1678); 740 declarations, besides the rule itself,
 that are not PM propositions and use comprehension (663); 1982 ledger rows of ✱11–✱62 and ✱70–✱73 checked (1794) and the same
