@@ -705,7 +705,7 @@ theorem exists_univ_rel : QThm S (∃!ₖ (symUniv : Sym V (.cls (.rel k l)))) :
 /-- A class of which everything of its kind is a member exists just when V does. -/
 theorem full_exists (hρ : ∀ n, QThm S (symGiven (ρ n))) {t : Sign} (a : Reads Γ t (.cls k)) (h : t.full = true) :
     QThm S (iff (∃!ₖ a.den ρ) (∃!ₖ (symUniv : Sym V (.cls k)))) :=
-  QThm.mp (total_eq (a.given hρ) qgivenUniv (full_total hρ a h) fun _ hX => qsym24_104 hX) (qextNonempty _ _)
+  QThm.mp (total_eq (a.given hρ) qgivenUniv (full_total a h) fun _ hX => qsym24_104 hX) (qextNonempty _ _)
 omit [Reducibility S] in
 /-- p ≡ q . q ≡ r . r ≡ s is equivalent to r, and so to what r is equivalent to, if p, q and s are theorems. -/
 theorem chain_iff {p q r s e : QF V} (hp : QThm S p) (hq : QThm S q) (hs : QThm S s) (hr : QThm S (iff r e)) :

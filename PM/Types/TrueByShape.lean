@@ -99,7 +99,7 @@ def Total (S : Sys V) : (k : Arg) → Sym V k → Prop
 /-- What is a member wherever it is a value of an apparent variable is one wherever a predicative function gives it. -/
 theorem total_cls {k : Arg} {α : Sym V (.cls k)} (h : ∀ φ, QThm S (Arg.app k φ ∈ₖ α)) : Total S (.cls k) α :=
   fun X hX => QThm.mp hX (qgivenImp (qextMem α) h X)
-theorem full_total {ρ : Env V Γ} (hρ : ∀ n, QThm S (symGiven (ρ n))) : {t : Sign} → {k : Arg} → (r : Reads Γ t k) →
+theorem full_total {ρ : Env V Γ} : {t : Sign} → {k : Arg} → (r : Reads Γ t k) →
     t.full = true → Total S k (r.den ρ)
   | _, _, .univ _ _, _ => fun _ hX => qsym24_104 hX
   | .union α β, _, .union a b, h => fun X hX => (or_true' h).elim
@@ -108,21 +108,21 @@ theorem full_total {ρ : Env V Γ} (hρ : ∀ n, QThm S (symGiven (ρ n))) : {t 
           have e : α = γ := of_decide_eq_true h
           subst e; cases a.eq_of b; exact mem_type hX _)
       fun h => (or_true' h).elim
-        (fun h => QThm.mp (QThm.mp (full_total hρ a h X hX) (QL.t2_2 _ _)) (qiffMpr (qsym22_34 _ _ _)))
-        fun h => QThm.mp (QThm.mp (full_total hρ b h X hX) (.add _ _)) (qiffMpr (qsym22_34 _ _ _))
-  | _, _, .inter a b, h => fun X hX => QThm.mp (qandI (full_total hρ a (and_true' h).1 X hX)
-      (full_total hρ b (and_true' h).2 X hX)) (qiffMpr (qsym22_33 _ _ _))
+        (fun h => QThm.mp (QThm.mp (full_total a h X hX) (QL.t2_2 _ _)) (qiffMpr (qsym22_34 _ _ _)))
+        fun h => QThm.mp (QThm.mp (full_total b h X hX) (.add _ _)) (qiffMpr (qsym22_34 _ _ _))
+  | _, _, .inter a b, h => fun X hX => QThm.mp (qandI (full_total a (and_true' h).1 X hX)
+      (full_total b (and_true' h).2 X hX)) (qiffMpr (qsym22_33 _ _ _))
   | _, _, .sum a, h => fun X hX => QThm.mp (qsym24_104 hX) (qiffMpr (QThm.mp
-      (QThm.mp (full_total hρ a h symUniv qgivenUniv) (q40_221 _)) (qextMemCls X _ _)))
-  | _, _, .arrow a b, h => fun X Y hX hY => QThm.mp (qandI (full_total hρ a (and_true' h).1 X hX)
-      (full_total hρ b (and_true' h).2 Y hY)) (qiffMpr (qsym35_103 _ _ _ _))
-  | _, _, .rsum a, h => fun X Y hX hY => QThm.mp (QThm.mp (qandI (full_total hρ a h symRUniv qgivenRUniv)
+      (QThm.mp (full_total a h symUniv qgivenUniv) (q40_221 _)) (qextMemCls X _ _)))
+  | _, _, .arrow a b, h => fun X Y hX hY => QThm.mp (qandI (full_total a (and_true' h).1 X hX)
+      (full_total b (and_true' h).2 Y hY)) (qiffMpr (qsym35_103 _ _ _ _))
+  | _, _, .rsum a, h => fun X Y hX hY => QThm.mp (QThm.mp (qandI (full_total a h symRUniv qgivenRUniv)
       (qsym25_104 hX hY)) (Kind.ex_at (Kind.ext_and (qextMem _) (qextHoldsAny X Y)) qgivenRUniv))
           (qiffMpr (q41_11 _ _ _))
   | _, _, .cl a, h => total_cls fun φ => QThm.mp
-      (q10_11 fun θ => qput (full_total hρ a h _ ((Arg.isKind _).red_p θ))) (qiffMpr (qrelCl.partAt _ φ))
+      (q10_11 fun θ => qput (full_total a h _ ((Arg.isKind _).red_p θ))) (qiffMpr (qrelCl.partAt _ φ))
   | _, _, .rl a, h => total_cls fun φ => QThm.mp (q10_11 fun θ => q10_11 fun χ => qput
-      (full_total hρ a h _ _ ((Arg.isKind _).red_p θ) ((Arg.isKind _).red_p χ))) (qiffMpr (qrelRl.partAt _ φ))
+      (full_total a h _ _ ((Arg.isKind _).red_p θ) ((Arg.isKind _).red_p χ))) (qiffMpr (qrelRl.partAt _ φ))
 /-- Two such classes are identical, and two such relations. -/
 theorem total_eq : {k : Arg} → {A B : Sym V k} → QThm S (symGiven A) → QThm S (symGiven B) → Total S k A →
     Total S k B → QThm S (A =ₖ B)
@@ -147,20 +147,20 @@ theorem something_given (h : ∀ a, Nonempty (V a)) : (k : Arg) → ∃ X : Sym 
 theorem sure_den {g : Bool} (hg : g = true → ∀ k : Arg, ∃ X : Sym V k, QThm S (symGiven X)) :
     (t : Bool) → (p : Form) → p.sure g t = true → (r : PReads Γ p) → {ρ : Env V Γ} →
     (∀ n, QThm S (symGiven (ρ n))) → QThm S (cond t (r.den ρ) (.neg (r.den ρ)))
-  | true, .mem _ _, h, .mem a b, _, hρ => full_total hρ b h _ (a.given hρ)
+  | true, .mem _ _, h, .mem a b, _, hρ => full_total b h _ (a.given hρ)
   | true, .eq α β, h, .eq a b, _, hρ => (or_true' h).elim
-      (fun h => total_eq (a.given hρ) (b.given hρ) (full_total hρ a (and_true' h).1) (full_total hρ b (and_true' h).2))
+      (fun h => total_eq (a.given hρ) (b.given hρ) (full_total a (and_true' h).1) (full_total b (and_true' h).2))
       fun h => by
         have e : α = β := of_decide_eq_true h
         subst e; cases a.eq_of b; exact (Arg.isKind _).reflX (a.given hρ)
   | true, .sub α β, h, .sub a b, _, hρ => (or_true' h).elim
-      (fun h => q10_11 fun φ => qput (full_total hρ b h _ ((Arg.isKind _).red_p φ)))
+      (fun h => q10_11 fun φ => qput (full_total b h _ ((Arg.isKind _).red_p φ)))
       fun h => by
         have e : α = β := of_decide_eq_true h
         subst e; cases a.eq_of b; exact q10_11 fun φ => QL.t2_08 _
   | true, .rsub R T, h, .rsub a b, _, hρ => (or_true' h).elim
       (fun h => q10_11 fun φ => q10_11 fun θ =>
-        qput (full_total hρ b h _ _ ((Arg.isKind _).red_p φ) ((Arg.isKind _).red_p θ)))
+        qput (full_total b h _ _ ((Arg.isKind _).red_p φ) ((Arg.isKind _).red_p θ)))
       fun h => by
         have e : R = T := of_decide_eq_true h
         subst e
@@ -169,8 +169,8 @@ theorem sure_den {g : Bool} (hg : g = true → ∀ k : Arg, ∃ X : Sym V k, QTh
   | true, .ex α, h, .ex a, _, hρ =>
       have h' : α.full = true ∧ (g || α.point) = true := and_true' h
       ((or_true' h'.2).elim (fun h => hg h _) (point_given hρ a)).elim fun _ hX =>
-        QThm.mp (full_total hρ a h'.1 _ hX) (Kind.ex_at (qextMem _) hX)
-  | true, .holds _ _ _, h, .holds a r b, _, hρ => full_total hρ r h _ _ (a.given hρ) (b.given hρ)
+        QThm.mp (full_total a h'.1 _ hX) (Kind.ex_at (qextMem _) hX)
+  | true, .holds _ _ _, h, .holds a r b, _, hρ => full_total r h _ _ (a.given hρ) (b.given hρ)
   | true, .neg p, h, .neg a, _, hρ => sure_den hg false p h a hρ
   | false, .neg p, h, .neg a, _, hρ => QThm.mp (sure_den hg true p h a hρ) (QL.t2_12 _)
   | true, .or p q, h, .or a b, _, hρ => (or_true' h).elim
