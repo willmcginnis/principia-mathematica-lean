@@ -313,6 +313,13 @@ def coverage_paragraph_errors(readme):
         return [f"README.md's paragraph on where the figures are differs from the pinned one: {paragraph!r}"]
     return []
 
+def opening_count_errors(readme, record):
+    """Why the count of proved assertions in README.md's opening is not the record's ([] if it is)."""
+    want = f"Of the {record['vol1']['assertions']:,} numbered assertions of Volume I, [{record['vol1']['proved']:,} are proved](docs/PROGRESS.md)."
+    opening = " ".join(readme.split("\n## ", 1)[0].split())
+    return [] if want in opening else [f"README.md's opening does not say {want!r}"]
+
+
 class ProgressRecord(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -1084,6 +1091,12 @@ class ProgressRecord(unittest.TestCase):
         self.assertEqual(cells[1:], [p.n(v2["stated"]), p.n(v2["proved"]), p.n(v2["followed"]),
                                      charts.vol2_labels_text(v2) + "ᶜ", "—"])
         self.assertEqual((p.share_cell(None), p.share_cell(0.0)), ("—", f"`{p.bar(0.0)}` 0%"))
+
+    def test_the_count_in_the_opening(self):
+        """README.md's opening has the record's count of proved assertions; with another count the check fails."""
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertEqual(opening_count_errors(readme, self.record), [])
+        self.assertTrue(opening_count_errors(readme, json.loads(bump(json.dumps(self.record), "vol1", "proved"))))
 
     def test_the_coverage_paragraph_is_pinned(self):
         """README.md's paragraph on where the figures are is the pinned one, word for word, and states no

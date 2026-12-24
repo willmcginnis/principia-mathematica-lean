@@ -4,6 +4,9 @@ This project formalizes Whitehead and Russell's *Principia Mathematica* (PM; fir
 a proof assistant. PM's formulas and rules of proof are represented inside Lean, which checks every
 derivation made with them. This is called a deep embedding.
 
+Of the 3,235 numbered assertions of Volume I, [2,026 are proved](docs/PROGRESS.md). The latest chapters, ✱70 and ✱71,
+begin the section on one-many, many-one and one-one relations.
+
 Part I of Volume I, ✱1–✱43, is formalized, but for the exceptions listed under
 [What is formalized of Part I](docs/PROGRESS.md#what-is-formalized-of-part-i). Volume I runs to ✱97. Four kinds of
 exception matter most to a reader:
@@ -57,8 +60,9 @@ propositions is counted. A [page on types](docs/SIGNIFICANCE_63_65.md) says at w
 
 Of Section C, "One-many, many-one, and one-one relations", two chapters are formalized:
 
-- **✱70:** the class α → β of the relations R such that, for each y to which something has R, the class of the things that have R to
-  y is in α, and, for each x that has R to something, the class of the things to which x has R is in β;
+- **✱70:** the class α → β of relations. Let a predicative function give R, as PM proves of every relation (✱21·151). Then R
+  belongs to α → β just when two things hold (✱70·11). For each y to which something has R, the class of the things that have
+  R to y is in α. For each x that has R to something, the class of the things to which x has R is in β.
 - **✱71:** one-many relations, for which α is 1 and β is the class of all classes, 1 → Cls; many-one relations, Cls → 1; and one-one
   relations, 1 → 1. R is one-many if and only if xRz and yRz together imply x = y, for all x, y and z (✱71·17).
 
@@ -176,7 +180,7 @@ Three pages are about the axioms of reducibility themselves:
   here use the axioms, which ones we have shown to be theorems without them, and which we have shown not to be. In the
   axioms' place some functions that PM can be read to call predicative are granted, and the results depend on which. For
   ✱30–✱38 three readings of "predicative" are compared. On them, with individuals for PM's terms and a predicative
-  function for each class or relation, 114, 155 and 3 of the 471 propositions have no result.
+  function for each class or relation, this release's map records no result for 114, 155 and 3 of the 471 propositions.
 
 Three pages are about types:
 
@@ -190,8 +194,8 @@ Three pages are about types:
   pilot finds exactly which choices of types make the parts of a printed formula fit together.
 - [docs/SIGNIFICANCE_63_65.md](docs/SIGNIFICANCE_63_65.md): the same for ✱63 to ✱65. For 109 of their 115 propositions, as we
   transcribed them, Lean checks which types of the letters are necessary and sufficient for the formula to be read. 106 of
-  them are then theorems, under conditions on the values of the letters that the page states. The other six have a general φ
-  or f and are treated one by one.
+  them are then theorems, under conditions on the values of the letters that the page states. The six outside the 109 have a
+  general φ or f and are treated one by one.
 
 What comes next is in the [roadmap](#roadmap) below and in [docs/ROADMAP.md](docs/ROADMAP.md).
 
@@ -315,7 +319,7 @@ The expected output of each check is in [docs/VERIFICATION.md](docs/VERIFICATION
 | `PM/Star12.lean` and the later `PM/Star*.lean`, `PM/MixedRelations.lean`, `PM/Kind*.lean`, `PM/Rules/`, `PM/Pred/` | ✱12 on, relations with arguments of mixed kinds and propositions for arguments of any kind, rules, styles of predicativity |
 | `PM/Reducibility/` | three claims of PM about the axiom of reducibility (Introduction, pp. 60–62) |
 | `PM/WithoutRed/` | which propositions of ✱12–✱25 and ✱30–✱38 need the axiom of reducibility ([docs/REDUCIBILITY_MAP.md](docs/REDUCIBILITY_MAP.md), [docs/REDUCIBILITY_MAP_RELATIONS.md](docs/REDUCIBILITY_MAP_RELATIONS.md)) |
-| `PM/Types/` | typical ambiguity as a theorem about proofs, and a pilot on significance ([docs/TYPICAL_AMBIGUITY.md](docs/TYPICAL_AMBIGUITY.md), [docs/SIGNIFICANCE.md](docs/SIGNIFICANCE.md)) |
+| `PM/Types/` | typical ambiguity as a theorem about proofs, a pilot on significance, and at which types ✱63 to ✱65 can be read ([docs/TYPICAL_AMBIGUITY.md](docs/TYPICAL_AMBIGUITY.md), [docs/SIGNIFICANCE.md](docs/SIGNIFICANCE.md), [docs/SIGNIFICANCE_63_65.md](docs/SIGNIFICANCE_63_65.md)) |
 | `PM/Models/` | the models: soundness, consistency, counter-models |
 | `*.lean` at the root, `Checks/` | the checks |
 | `tests/` | regression tests and `run_all.sh` ([tests/README.md](tests/README.md)) |
