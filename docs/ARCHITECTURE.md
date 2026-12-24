@@ -586,7 +586,15 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   `Tagged.lean`, a structure in which ✱38·3 fails where x and y are functions (`fails_38_3_functions`);
   `Given.lean`, propositions of ✱37 and ✱38 proved by hand where apparent variables are granted (`pred_37_103`), and four that fail there
   proved for the κ and R for which κ!{x̂(xRy)} is given as a function of y (`given_37_71`); `Assigned.lean`, systems in
-  which F!(φ!ẑ, x), F and φ being assigned, is granted as a function of x (`sysAssigned`).
+  which F!(φ!ẑ, x), F and φ being assigned, is granted as a function of x (`sysAssigned`). What these leave open is settled in further files.
+  `Supplied.lean` and `ByHand.lean`: what a description in a premiss makes given, and proofs with matrices. `Renaming.lean`: ✱38·22, ✱38·23 and ✱38·3
+  for individuals on the third reading, by putting other letters for letters (`pred_38_3`). `Far.lean`, `FromFacts.lean`, `NotGiven.lean`, `NotGivenClasses.lean`
+  and `NotGivenBoth.lean`: 51 refutations with matrices as functions of functions, in structures where some of D, ᗡ, C, F, sg, gs, R⃗ and R_∈ are
+  given and others are not. `Closed.lean`, `NoProduct.lean` and `NoImage.lean`: 47 with matrices as functions of individuals, where a product R | S or an image
+  R‘‘β is not given. `Contexts.lean`: two extensions of the systems, by F!{x̂(xRy)} as a function of y (`withContexts`) and by all statements about a class that is
+  defined by such a formula (`withStatements`). `LimitContexts.lean`: refutations by meta code, for the first reading so extended.
+  `EmptyGiven.lean`: where α = Λ is given as a function of α, these statements give every function with apparent variables for individuals.
+  `WithContexts.lean`: the 22 propositions that the extensions make theorems (`contexts_37_43`, `statements_34_35`).
 
 ## Models
 

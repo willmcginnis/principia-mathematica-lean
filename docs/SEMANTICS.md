@@ -97,7 +97,13 @@ What the soundness and consistency theorems show, and what they do not. These li
   is for systems whose predicative functions of individuals have no apparent variables but individuals. A
   seventh, `Tagged.struct`, of the same kind, has one individual and many functions with the same values. It is
   for systems in which a predicative function of arguments of order 2 at most has no apparent variable of
-  a higher order than an argument.
+  a higher order than an argument. Two kinds more, infinite and of the same sort, are made from data. `Far.struct`
+  is given by what is far out among classes, relations and classes of relations. A predicative function of
+  these is in the end the same, that is, it has one value for all that is far enough out, and functions of
+  individuals are not restricted. `Closed.struct` is given by which functions of one and of two individuals are
+  predicative, a choice closed under what a matrix can do; functions of functions are not restricted in its
+  first form, and in its second a function of a class depends on the membership of finitely many
+  individuals.
 - The collapse model and `twoModel` are extensional, so they validate sentences that are true only
   extensionally. This does not affect soundness, but such a counter-model can never refute a sentence that is
   false only intensionally. `tagModel` is not extensional: two functions with the same truth table and
