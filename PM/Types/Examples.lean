@@ -12,12 +12,13 @@ import PM.Types.Finite
     any classes α and β of things of the type a. The library proves both propositions at every type directly
     (`q13_101`, `q54_43`), so these are illustrations and not new facts. `raise_24_52`: the real variable of ✱24·52 is
     raised with the rest, so what comes out has the same assumption at the type a, a variable of that type.
-  - A finite proof. ✱13·15, x = x, from ✱1·2, ✱1·3, ✱1·6, ✱1·1 and ✱10·11 in PM's order (✱2·08's Dem.): its six lines at
-    individuals, the same six lines at any type a (`check_finite13_15_lines`), and what it says of a class and of a
-    relation (`check_finite13_15_cls`, `check_finite13_15_rel`).
-  - Every family. That a formula is a theorem at one family of variables is not enough: at the variables of a structure
-    with one individual, (x, y) . x = y is a theorem for individuals and not for their predicative functions
-    (`raise_needs_every_family`).
+  - A finite proof. ✱13·15, x = x, from ✱1·2, ✱1·3, ✱1·6, ✱1·1 and ✱10·11, with the two inferences of ✱2·08's Dem. (the
+    premisses stand in another order): its six lines at individuals, the same six lines at any type a
+    (`check_finite13_15_lines`), and what it says of a class and of a relation (`check_finite13_15_cls`,
+    `check_finite13_15_rel`).
+  - Which family. That a formula is a theorem at a family V does not make the raised one a theorem there: at the
+    variables of our structure with one individual, (x, y) . x = y is a theorem for individuals and not for their
+    predicative functions (`raise_needs_every_family`). `QThm.raise` asks for it at `Raised V a`.
   - No way back. "the converse does not hold. In Vol. I. only two propositions occur which can be proved for higher but
     not for lower types. These are ∃!2 and ∃!2ᵣ" (Vol. II, p. xii). ∃!2 is proved here for predicative functions of
     things of any type, given something of that type (`two_functions`, by PM's argument on pp. xii and xiii), and it is
@@ -143,9 +144,10 @@ def oneModel : QModel := finModel .unit fun _ _ => true
 /-- At its variables ∃!2 for individuals is false, so it is not a theorem of any system there. -/
 theorem not_two_individuals (S : Sys oneModel.den) : ¬ QThm S (twoOf oneModel.den .ind) :=
   not_qthm_of_countermodel oneModel rfl
-/-- **One family of variables is not enough.** At the variables of the structure with one individual, (x, y) . x = y is
-    a theorem for individuals, in every system. With the predicative functions of individuals put for them it is a
-    theorem of no system there. So typical ambiguity is about what is a theorem at every family of variables. -/
+/-- **The same family of variables is not enough.** Take the variables of the structure with one individual. There
+    (x, y) . x = y is a theorem for individuals, in every system. With the predicative functions of individuals put for
+    them it is a theorem of no system there. What is a theorem at every family is one at `Raised V a`, and that is
+    enough (`QThm.raise`). -/
 theorem raise_needs_every_family :
     (∀ S : Sys oneModel.den, QThm S (.all fun x : oneModel.den .ind => .all fun y => ident x y)) ∧
     ∀ (S : Sys oneModel.den) (A : String → List (oneModel.den (.pred1 .ind)) → QF oneModel.den),

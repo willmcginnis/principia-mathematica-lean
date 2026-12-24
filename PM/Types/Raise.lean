@@ -15,11 +15,11 @@ import PM.StylesDiffer
   B2). Here it is a theorem about derivations. Take a type a. `Ty.raise a` puts a for the type of individuals in every
   type: ι becomes a, the type of functions of individuals becomes that of functions of things of type a, and so on.
   `QF.raise a A` does the same to a formula: each apparent variable of type τ becomes one of type `a.raise τ`, and
-  nothing else changes, except that a predicate letter with individuals as arguments is given the formula that `A`
-  says, since predicate letters take individuals only (`QF.atom`). The theorems say: if the formula is a theorem of a
-  system S', the raised formula is a theorem of a system S. The reason is PM's: each rule of `QThm` is stated for every
-  type, so a raised step is a step by the same rule. Comprehension has a condition, since what it admits depends on
-  orders.
+  nothing else changes, except that a predicate letter with its arguments is given the formula that `A` says, since
+  predicate letters take individuals only (`QF.atom`). The theorems say: if the formula is a theorem of a system S'
+  whose variables are those of S with the new types read as the old (`Raised V a`), the raised formula is a theorem of
+  S. The reason is PM's: each rule of `QThm` is stated for every type, so a raised step is a step by the same rule.
+  Comprehension has a condition, since what it admits depends on orders.
 
   When it holds.
   - `QThm.raise_iff`: raising carries the theorems of S' to theorems of S if and only if S has as theorems the raised
@@ -171,8 +171,8 @@ theorem QThm.raise_iff : (∀ p, QThm S' p → QThm S (p.raise a A)) ↔ RaisedR
     fun φ hr => h _ (.red1 hr φ), fun φ hr => h _ (.red2 hr φ)⟩, fun h _ hp => hp.raise_of h⟩
 
 /-- **p. 172, without comprehension.** A theorem of ✱1 and ✱10, or of ✱1, ✱10, ✱12·1 and ✱12·11, is a theorem of the
-    same system when the type a is put for individuals throughout, whatever formulas are put for the predicate
-    letters. -/
+    same system, or of one with more rules, when the type a is put for individuals throughout, whatever formulas are put
+    for the predicate letters. -/
 theorem QThm.raise (hc : S'.compr = false) (hr : S'.red = true → S.red = true) {p : QF (Raised V a)}
     (h : QThm S' p) : QThm S (p.raise a A) :=
   h.raise_of ⟨fun _ h => (Bool.noConfusion (hc.symm.trans h)), fun _ h => (Bool.noConfusion (hc.symm.trans h)),

@@ -15,7 +15,8 @@ import PM.Types.Significance
   - p. 421 on ✱63·13: x = x . y = y can be read whatever x and y are, so nothing follows about their types; from x = a
     and y = a it does (`remark63_13`).
   - ✱63·108, f(y ∈ t'x) . ⊃ . y ∈ t'x, as it is used: where a formula in which y ∈ t'x occurs can be read, y ∈ t'x is a
-    theorem (`use63_108`). The step on p. 436 that PM takes by it, in the proof of ✱65·2, is `step65_2`.
+    theorem (`use63_108`). The step on p. 436 that PM takes by it, in the proof of ✱65·2, is `step65_2`: an equivalence,
+    whose left side is not true whenever it is significant (`not_everywhere_line65_2`).
   - ✱65·2: just when R relates things of the kind of x to things of the kind of y (`compat65_2`).
   - ✱64·231: the parts about D'R and ᗡ'R for relations between any two kinds, and with C'R only for relations within one
     kind (`compat64_231_dom`, `compat64_231`), as PM says on p. 429.
@@ -215,7 +216,8 @@ theorem everywhere_part {q p : Form} (hq : Everywhere q) : Everywhere (.iff p (.
       cases r.eq_of (a.iff (b.and a))
       exact qiffSymm (qand_true_left (hq S Γ b ρ hρ))
 
-/-- z ∈ α . ≡_z . w ∈ t'y . zRw: the right side of line (2) in the Dem. of ✱65·2 (p. 436) -/
+/-- z ∈ α . ≡_z . w ∈ t'y . zRw: the second member of the chain of equivalences that ends in line (2), in the Dem. of
+    ✱65·2 (p. 436) -/
 def line65_2 (z : Nat) (α w y R : Sign) : Form :=
   .all z (.iff (.mem (.letter z) α) (.and (.mem w y.t) (.holds (.letter z) R w)))
 /-- w ∈ t'y occurs in it, -/
@@ -242,6 +244,25 @@ theorem compat_line65_2 (z α w y R : Nat) :
 theorem step65_2 (z : Nat) (α w y R : Sign) :
     Everywhere (.iff (line65_2 z α w y R) (.and (.mem w y.t) (line65_2 z α w y R))) :=
   everywhere_part (everywhere_mem w (.unit y))
+/-- The line alone is not true whenever it is significant. In effect it says that α is the class of the things that have
+    the relation R to w. With one individual, α being V and R holding between no two things, it is false. -/
+theorem not_everywhere_line65_2 :
+    ¬ Everywhere (line65_2 0 (.letter 1) (.letter 2) (.letter 3) (.letter 4)) := fun h =>
+  let Γ : Kinds := ⟨fun n => match n with
+    | 1 => .cls (.ind .ind)
+    | 4 => .rel (.ind .ind) (.ind .ind)
+    | _ => .ind .ind, fun _ => .ind .ind⟩
+  let ρ : Env oneModel.den Γ := fun n => match n with
+    | 1 => Arg.app (.cls (.ind .ind)) (show oneModel.den (.pred1 .ind) from true)
+    | 4 => Arg.app (.rel (.ind .ind) (.ind .ind)) (show oneModel.den (.pred2 .ind .ind) from false)
+    | 0 | 2 | 3 | _ + 5 => (show oneModel.den .ind from ())
+  have hρ : ∀ n, QThm (redOnly oneModel.den) (symGiven (ρ n)) := fun n => match n with
+    | 1 | 4 | 0 | 2 | 3 | _ + 5 => (Arg.isKind _).red_p _
+  let a : Reads Γ (.letter 2) (.ind .ind) := .letter 2 rfl
+  let r : PReads Γ (line65_2 0 (.letter 1) (.letter 2) (.letter 3) (.letter 4)) :=
+    .all 0 ((PReads.mem (k := .ind .ind) (.letter 0 rfl) (.letter 1 rfl)).iff
+      ((PReads.mem a (Reads.letter 3 rfl).t).and (.holds (.letter 0 rfl) (.letter 4 rfl) a)))
+  not_qthm_of_countermodel oneModel rfl (h (redOnly _) Γ r ρ hρ)
 
 /-- ✱65·2: sg'{R₍ₓ,ᵧ₎} = R⃗(xᵧ), written out by ✱32·01·23, ✱65·1·11: the relation R⃗ of t'x ↿ R ↾ t'y is
     t²'x ↿ R⃗ ↾ t'y. -/
@@ -489,7 +510,7 @@ theorem not_everywhere_two (j : Nat) : ¬ Everywhere (.ex (.two j)) := fun h =>
       (Arg.isKind (S := redOnly oneModel.den) (.ind .ind)).red_p (show oneModel.den .ind from ()))
 /-- **The fallacy.** Vol. II, p. 35: "it is a fallacy to infer '⊢ . ∃!Nc'α' from the (true) propositions
     '⊢ : α ∈ Nc'α . ⊃ . ∃!Nc'α' and '⊢ . α ∈ Nc'α.'" Here with 2: p and p ⊃ q are true whenever they are significant,
-    and q is not. -/
+    and q is not. (With one number for Λ and 2, i = j, p cannot be read at all: `compat_couple`, `ne_cls`.) -/
 theorem fallacy (x i j : Nat) : Everywhere (.mem (couple (.letter x) i) (.two j)) ∧
     Everywhere (.imp (.mem (couple (.letter x) i) (.two j)) (.ex (.two j))) ∧ ¬ Everywhere (.ex (.two j)) :=
   ⟨everywhere_couple _ i j, everywhere_couple_imp _ i j, not_everywhere_two j⟩
