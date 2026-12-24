@@ -176,7 +176,7 @@ it finds there. The letters are those of PM's proposition, or those that the des
 | `Kind.Ext` | "an extensional G", "G is extensional in x" | identical x have equivalent Gx |
 | `KMap S F` | "F preserves identity" | identical x have identical Fx |
 | `KFun S F` | "F preserves identity and each value of F is one that a predicative function gives" | the condition for the relation x̂ŷ(x = Fy) |
-| `KRel S R F` | "R belongs to F" | xRy ≡ x = Fy for values of the apparent variables, F being as in the row before |
+| `KRel S R F` | "R belongs to F"; "D belongs to x-hat{(∃y) . xRy} as a function of R", where F is named by its value | xRy ≡ x = Fy for values of the apparent variables, F being as in the row before. So R'y is Fy. It is not membership of a class |
 | `KIs S Φ X` | "the known term X" of a description | (ιX)(ΦX) = X is proved |
 | `Double S op` | "the condition on ♀ of *38" | x ♀ y exists, and identical x, and identical y, have identical x ♀ y |
 | `symE`, `E‼` in a hypothesis | "E!R'y", "E!!R''β being asserted" | the description exists; "asserted" where the lemma asks for a proof of it, and not for it under Hp |
