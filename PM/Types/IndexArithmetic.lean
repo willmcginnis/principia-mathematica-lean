@@ -17,19 +17,27 @@ import PM.Types.RangeOfSignificance
   - `compat_one_sign`, `everywhere_words`: v'x = w'x can be read just when the shifts are equal and x is deep enough
     for both words, and then it is a theorem, in every system with ✱12·1 and ✱12·11 and for all admissible values, if
     neither word is empty. `compat_words` is about two signs, v'x = w'y.
-  - `replace_word`, `replace_iff`: when w may be put for v in every formula. `reduced_same`: a short form of each word
-    that can be put for it, and it for the short form.
+  - `replace_word`, `replace_iff`: when w may be put for v in every formula at given types, so that what could be read
+    still can. `everywhere_of_replace`: in a theorem, asserted for all types at which it can be read, it is the other
+    way, and v may be put for w. `check_loss_of_truth`, `check_loss_of_truth_one`: two theorems in which w may not be
+    put for v. `reduced_same`: a short form of each word that can be put for it, and it for the short form.
   - `index`, `index_add`, `word_index`: PM's law for any two integers, and for any number of indices. `law421` and
     `law421_suffix_first` have it in PM's own terms, index over suffix and suffix over index. `law421_loses`: with an
     index over a suffix the shorter side can be read where the longer cannot.
-  - `chains63_next`: in PM's chains of equivalences, from ✱63·21 to ✱63·57, when one member can be read where another
-    can.
-  - `double_add`: the same for the double indices of ✱64.
+  - `Atom.chain`: chains of equivalences between such comparisons of two things, at any indices: when they can be read,
+    and that they are then true. `chains63_next`: in PM's chains, from ✱63·21 to ✱63·57, when one member can be read
+    where another can. `products63_next`: the same for the seven propositions with products, or about three things.
+    `check_rest63`: the propositions of ✱63 in the table that are not treated here.
+  - `double_add`: PM's law for the double indices of ✱64. `check_dems64`: the step that PM takes by ✱63·383 and ✱63·41
+    in the Dem.s of ✱64·32 and ✱64·33.
+
+  That v'x = w'x is then true is the easy half (`everywhere_words`): each side stands for the class of everything of its
+  type. What takes work is where each side can be read, and with it the replacements.
 
   What this rests on is what PM/Types/Significance.lean rests on: the types that this library gives to the signs. What
   is proved is about signs; no proposition of ✱63 to ✱65 counts as proved by it. An identity that can be read nowhere
   is true "wherever it can be read" and says nothing. So each statement of that form stands beside one that says where
-  it can be read. Not here: orders, and words with ι, s or Cl in them.
+  it can be read. Not here: orders, and words with ι, s, Cl, −, ∪ or ∩ in them.
 
   Every declaration here uses no axiom.
 -/
@@ -39,7 +47,10 @@ open Arg (Sym)
 namespace Signif
 variable {V : Ty → Type} {S : Sys V} {Γ Γ' : Kinds}
 
-/-! ## Numbers and kinds -/
+/-! ## Numbers and kinds
+
+  Some of these are in Lean's core library too (`Nat.add_left_cancel`, `Nat.sub_eq_zero_of_le`,
+  `Nat.add_sub_cancel_left`). The proofs there use the axiom propext, and are given again without it. -/
 
 /-- closes an equation between two sums of the same terms in different orders, without propext -/
 macro "sum_ac" : tactic => `(tactic| (
@@ -260,7 +271,7 @@ theorem shift_nums : (w : Word) → w.shift = Int.subNatNat w.depth w.need
       | h + 2 => exact (diff_add 0 1 (h + 2) m).trans (diff_eq_iff.2 (by
           show 0 + (h + 2) + m = h + 1 + (1 + m)
           rw [Nat.zero_add, ← Nat.add_assoc]))
-/-- Two words have one shift just when their numbers diffIndex. -/
+/-- Two words have one shift just when depth − need is the same for both. -/
 theorem shift_eq_iff {v w : Word} : v.shift = w.shift ↔ v.depth + w.need = w.depth + v.need := by
   rw [shift_nums, shift_nums]; exact diff_eq_iff
 /-- **Indices are added.** -/
@@ -394,8 +405,7 @@ theorem compat_one_sign {v w : Word} {x : Sign} : Compat Γ (.eq (v.on x) (w.on 
     obtain ⟨j', b, e'⟩ := (reads_word w).1 b
     have h : clsN v.need j = clsN w.need j' := a.elim fun r => b.elim fun r' => r.unique r'
     refine ⟨shift_eq_iff.2 ?_, ?_⟩
-    · have h' : clsN w.need j' = clsN w.need j' := rfl
-      exact (clsN_eq _ _ h).elim
+    · exact (clsN_eq _ _ h).elim
         (fun ⟨i, e1, e2⟩ => by
           have := clsN_num (j := j') (m := v.depth + i) (n := w.depth) (by rw [clsN_add, ← e2, ← e, e'])
           rw [e1, ← this]; sum_ac)
@@ -415,10 +425,6 @@ theorem compat_one_sign {v w : Word} {x : Sign} : Compat Γ (.eq (v.on x) (w.on 
         have d : v.depth = w.depth + i := (add_cancel w.need (by rw [Nat.add_comm, h, e]; sum_ac))
         exact ⟨_, (reads_word v).2 ⟨j, a, rfl⟩, (reads_word w).2 ⟨clsN i j, (deeper _ _).1
             (e ▸ a), by rw [d, clsN_add]⟩⟩
-
-/-- Two words before one sign give things of one kind only if their shifts are equal. -/
-theorem shift_of_kind {v w : Word} {x : Sign} {k : Arg} (a : Reads Γ (v.on x) k) (b : Reads Γ (w.on x) k) :
-    v.shift = w.shift := (compat_one_sign.1 (compat_eq.2 ⟨k, ⟨a⟩, ⟨b⟩⟩)).1
 
 /-! ## They are then identical -/
 
@@ -687,6 +693,18 @@ theorem true_of_replace {v w : Word} (hv : v ≠ []) (hw : w ≠ []) (h : v.shif
   obtain ⟨r1, i⟩ := replace_word hv hw h h' p z x r
   cases r1.eq_of r'
   exact QThm.mp (e S Γ r ρ hρ) (qiffMp (i S ρ hρ))
+/-- **In a theorem, the other way.** Let v and w be as in `replace_word`: one shift, and w needs no more than v. If
+    φ(w'x) is true wherever it can be read, so is φ(v'x). The same holds if both are said only of systems with something
+    of every type, as PM takes for granted (p. 239). -/
+theorem everywhere_of_replace {v w : Word} (hv : v ≠ []) (hw : w ≠ []) (h : v.shift = w.shift) (h' : w.need ≤ v.need)
+    (p : Form) (z : Nat) (x : Sign) :
+    (Everywhere (p.at z (w.on x)) → Everywhere (p.at z (v.on x))) ∧
+      (EverywhereIfSomething (p.at z (w.on x)) → EverywhereIfSomething (p.at z (v.on x))) := by
+  refine ⟨fun e V S _ Γ r ρ hρ => ?_, fun e V S _ hV Γ r ρ hρ => ?_⟩
+  · obtain ⟨r', i⟩ := replace_word hv hw h h' p z x r
+    exact QThm.mp (e S Γ r' ρ hρ) (qiffMpr (i S ρ hρ))
+  · obtain ⟨r', i⟩ := replace_word hv hw h h' p z x r
+    exact QThm.mp (e S hV Γ r' ρ hρ) (qiffMpr (i S ρ hρ))
 /-- A letter for a class to the depth d, of individuals, can have a word before it just when the word needs no more
     than d. -/
 theorem reads_letter {w : Word} {n d : Nat} {b : Ty} (e : Γ.letter n = clsN d (.ind b)) :
@@ -996,10 +1014,44 @@ theorem check_lost : ∃ Γ, Compat Γ (.mem (.letter 0) ((tSub 0).on (.letter 1
     exact Nat.not_succ_le_self 1 h
 /-- With ✱63·383 one may pass from t't₁'α to t₀'α only where the first can be read. ∃!t't₁'α is true wherever it can be
     read, since t₁'α is a member. ∃!t₀'α (✱63·18) is not: of a class of individuals it says that there is an individual.
-    -/
+    PM takes that for granted (p. 239), so for PM this is no example. `check_loss_of_truth_one` is one. -/
 theorem check_loss_of_truth : Everywhere (.ex ((tSup 1).on ((tSub 1).on (.letter 3)))) ∧
     ¬ Everywhere (.ex ((tSub 0).on (.letter 3))) :=
   ⟨everywhere_of_sure (by decide), not_everywhere_thing _ (.head _)⟩
+/-- A class D of classes, of which every class of its kind is a member, is not a unit class if there is something of the
+    kind k: Λ and V are two members (✱24·1, ✱52·16). -/
+theorem total_not_one [Reducibility S] {k : Arg} (y : V k.ty) {D : Sym V (.cls (.cls k))}
+    (h : ∀ X : Sym V (.cls k), QThm S (symGiven X) → QThm S (X ∈ₖ D)) : QThm S (.neg (D ∈ₖ 𝟏ₖ)) := by
+  let G (X Y : Sym V (.cls k)) : QF V := imp (QF.and (X ∈ₖ D) (Y ∈ₖ D)) (X =ₖ Y)
+  have h1 : ∀ Y, Kind.Ext S (Arg.el (.cls k)) fun X => G X Y := fun Y => Kind.ext_imp
+    (Kind.ext_and (qextMem D) (Kind.ext_const _)) (Kind.ext_eqL (Arg.isKind (.cls k)) Y)
+  have h2 : ∀ X, Kind.Ext S (Arg.el (.cls k)) (G X) := fun X => Kind.ext_imp
+    (Kind.ext_and (Kind.ext_const _) (qextMem D)) (Kind.ext_eqR (Arg.isKind (.cls k)) X)
+  have e : QThm S (imp (D ∈ₖ 𝟏ₖ) (G Λₖ 𝐕ₖ)) := qsyl (qsyl (qiffMp (q52_16 D)) (QL.t3_27 _ _))
+    (qsyl (Kind.all_at (G := fun X => symAll fun Y => G X Y) (Kind.ext_all fun φ => h1 (Arg.app (.cls k) φ)) qgivenNull)
+      (Kind.all_at (h2 Λₖ) qgivenUniv))
+  exact QThm.mp (qsym24_1 y) (QThm.mp (qimpMpH (qput (qandI (h _ qgivenNull) (h _ qgivenUniv))) e) (QL.t2_16 _ _))
+/-- In the structure with one individual there is something of every type. -/
+theorem something_oneModel (a : Ty) : Nonempty (oneModel.den a) := match a with
+  | .ind => ⟨()⟩
+  | .fn1 a _ => ⟨Sh.lam (a.sh .unit) .bool fun _ => true⟩
+  | .fn2 a b _ => ⟨Sh.lam (a.sh .unit) ((b.sh .unit).pow .bool) fun _ => Sh.lam (b.sh .unit) .bool fun _ => true⟩
+/-- **A theorem in which t₀'κ may not be put for t't₁'κ, with what PM takes for granted**: that there is something of
+    every type (p. 239). t't₁'κ ∼∈ 1 is then true wherever it can be read. Its members are classes, and of these there
+    are at least Λ and V. t₀'κ ∼∈ 1 is not: of a class κ of individuals it says that there is not just one individual.
+    PM says on pp. 351 and 352 that this cannot be proved from its primitive propositions. -/
+theorem check_loss_of_truth_one :
+    EverywhereIfSomething (.neg (.mem ((tSup 1).on ((tSub 1).on (.letter 7))) (.one 0))) ∧
+      ¬ EverywhereIfSomething (.neg (.mem ((tSub 0).on (.letter 7)) (.one 0))) := by
+  refine ⟨fun V S _ hV Γ r ρ hρ => ?_, fun h => ?_⟩
+  · exact match r with
+      | .neg (.mem (.union (.unit (.union a b)) c) (.one _ _)) => (hV _).elim fun y =>
+        total_not_one y (full_total hρ (.union (.unit (.union a b)) c)
+          (full_word (w := tSup 1 ++ tSub 1) (fun h => nomatch h) (.letter 7)))
+  · let Γ : Kinds := ⟨fun _ => .cls (.ind .ind), fun _ => .ind .ind⟩
+    let ρ : Env oneModel.den Γ := fun _ => (symNull : Sym oneModel.den (.cls (.ind .ind)))
+    exact not_qthm_of_countermodel oneModel (by decide +kernel) (h (redOnly oneModel.den) something_oneModel
+      Γ (.neg (.mem (Reads.t0 (.letter 7 rfl)) (.one 0 rfl))) ρ fun _ => qgivenNull)
 /-- The empty word is left out of the identities with reason. Its shift is that of t₀, but t₀'α = α is not true wherever
     it can be read: it is false of Λ. -/
 theorem check_empty_word : Word.shift [] = (tSub 0).shift ∧ ¬ Everywhere (.eq ((tSub 0).on (.letter 0)) (Word.on []
@@ -1167,6 +1219,54 @@ theorem Atom.true {a : Atom} (h : a.ok = true) : Everywhere a.form := by
   | sub => exact everywhere_sub_word _ (g h) _
   | has => exact everywhere_mem_word _ (g h) _
   | sup => exact everywhere_sub_word _ (g h) _
+/-- how deep the two letters of a member have to be -/
+def Atom.Deep (Γ : Kinds) (a : Atom) : Prop := (∃ j, Nonempty (Reads Γ (.letter a.x) (clsN a.left.need j))) ∧
+  ∃ j, Nonempty (Reads Γ (.letter a.y) (clsN a.right.need j))
+/-- p ≡ q . q ≡ r …, a chain of equivalences, can be read just when each member can. -/
+theorem compat_links : (l : List Form) → l ≠ [] → (Compat Γ (links l) ↔ ∀ p, p ∈ l → Compat Γ p)
+  | [], h => absurd rfl h
+  | [p], _ => ⟨fun h _ hq => match hq with | .head _ => h, fun h => h p (.head _)⟩
+  | [p, q], _ => compat_iff.trans ⟨fun h _ hr => match hr with
+      | .head _ => h.1
+      | .tail _ (.head _) => h.2, fun h => ⟨h p (.head _), h q (.tail _ (.head _))⟩⟩
+  | p :: q :: r :: l, _ => compat_and.trans ((and_congr compat_iff
+      (compat_links (q :: r :: l) fun h => nomatch h)).trans ⟨fun h s hs => match hs with
+        | .head _ => h.1.1
+        | .tail _ hs => h.2 s hs,
+        fun h => ⟨⟨h p (.head _), h q (.tail _ (.head _))⟩, fun s hs => h s (.tail _ hs)⟩⟩)
+/-- It is true wherever it can be read, if each member is. -/
+theorem everywhere_links : (l : List Form) → (∀ p, p ∈ l → Everywhere p) → Everywhere (links l)
+  | [], _ => everywhere_of_sure rfl
+  | [p], h => h p (.head _)
+  | [p, q], h => (h p (.head _)).iff (h q (.tail _ (.head _)))
+  | p :: q :: r :: l, h => ((h p (.head _)).iff (h q (.tail _ (.head _)))).and
+      (everywhere_links (q :: r :: l) fun s hs => h s (.tail _ hs))
+theorem mem_forms {l : List Atom} {p : Form} (h : p ∈ l.map Atom.form) : ∃ a, a ∈ l ∧ a.form = p := by
+  induction l with
+  | nil => cases h
+  | cons a l ih => cases h with
+    | head => exact ⟨a, .head _, rfl⟩
+    | tail _ h => exact (ih h).elim fun b hb => ⟨b, .tail _ hb.1, hb.2⟩
+theorem forms_mem {l : List Atom} {a : Atom} (h : a ∈ l) : a.form ∈ l.map Atom.form := by
+  induction h with
+  | head => exact .head _
+  | tail _ _ ih => exact .tail _ ih
+/-- **A whole chain, at any indices.** Let the members be such formulas about the same x and y, and let them ask for one
+    distance. The chain of equivalences is then true wherever it can be read. It can be read just when x is that far
+    above y, and both are deep enough for every member. -/
+theorem Atom.chain {a : Atom} {l : List Atom} (h : ∀ b, b ∈ l → b.x = a.x ∧ b.y = a.y ∧ b.diff = a.diff)
+    (ok : ∀ b, b ∈ a :: l → b.ok = Bool.true) :
+    Everywhere (links ((a :: l).map Atom.form)) ∧ ∀ Γ, Compat Γ (links ((a :: l).map Atom.form)) ↔
+      Above Γ a.diff (.letter a.x) (.letter a.y) ∧ ∀ b, b ∈ a :: l → b.Deep Γ := by
+  refine ⟨everywhere_links _ fun p hp => (mem_forms hp).elim fun b hb => hb.2 ▸ Atom.true (ok b hb.1), fun Γ =>
+    (compat_links ((a :: l).map Atom.form) fun h => nomatch h).trans ⟨fun c => ⟨(a.compat.1 (c _ (.head _))).1,
+      fun b hb => (b.compat.1 (c _ (forms_mem hb))).2⟩, fun c p hp => ?_⟩⟩
+  obtain ⟨b, hb, e⟩ := mem_forms hp
+  subst e
+  refine b.compat.2 ⟨?_, c.2 b hb⟩
+  cases hb with
+  | head => exact c.1
+  | tail _ hb => obtain ⟨e1, e2, e3⟩ := h b hb; rw [e1, e2, e3]; exact c.1
 /-- **Any distance of types can be expressed** (p. 420: "given any two objects …, we can express the type of either of
     our two objects by means of its relation to the other object"). x is b − a types above y just when tᵃ⁺¹'x = tᵇ⁺¹'y
     can be read. Indices are enough, and they ask nothing further of x and y. -/
@@ -1255,6 +1355,77 @@ theorem chains63_next : ∀ c, c ∈ chains63 → ∀ a, a ∈ c.2 → ∀ b, b 
   rw [← ex, ← ey]
   exact Atom.next ex.symm ey.symm (of_decide_eq_true (and_true' h.2).2) r
 
+section
+open Step
+/-- The propositions of ✱63 that have a product of such formulas on one side or are about three things: first what is
+    supposed, then what follows. a = b = c is a = b . b = c. -/
+def products63 : List (String × List Atom × List Atom) :=
+  let e x y v w : Atom := ⟨.eq, v, x, w, y⟩
+  let m x y v w : Atom := ⟨.mem, v, x, w, y⟩
+  let s x y v w : Atom := ⟨.sub, v, x, w, y⟩
+  let c x y v w : Atom := ⟨.sup, v, x, w, y⟩
+  [("63·17", [m 1 0 [] [t], m 2 1 [] [t]], [m 2 0 [] [t]]),
+    ("63·182", [s 3 4 [] [t₀], s 4 5 [] [t₀]], [s 3 5 [] [t₀]]),
+    ("63·2", [m 0 3 [] [t₀], m 3 7 [] [t₀]], [e 0 3 [t, t] [t], e 3 7 [t] [t₀]]),
+    ("63·23", [c 0 3 [t] [], c 3 7 [t] []], [e 0 3 [t, t] [t], e 3 7 [t] [t₀]]),
+    ("63·38", [m 3 7 [] [t₀], m 0 3 [] [t₀]], [e 0 3 [t] [t₀], e 3 7 [t₀] [t₁]]),
+    ("63·384", [e 7 8 [t₁] [t₁]], [e 7 8 [t₀] [t₀], e 7 8 [t] [t]]),
+    ("63·4", [m 3 7 [] [t₀], m 7 8 [] [t₀]], [e 3 7 [t₀] [t₁], e 7 8 [t₁] [t₁, t₁]])]
+end
+/-- the distance that b asks for is asked by a member of the list, or by two together, as in `Above.trans` -/
+def Atom.settled (l : List Atom) (b : Atom) : Bool := l.any fun a => decide (a.x = b.x) &&
+  ((decide (a.y = b.y) && decide (a.diff = b.diff)) ||
+    l.any fun c => decide (a.y = c.x) && (decide (c.y = b.y) && decide (a.diff + c.diff = b.diff)))
+theorem mem_of_any {α : Type} {f : α → Bool} : {l : List α} → l.any f = true → ∃ a, a ∈ l ∧ f a = true
+  | a :: _, h => (or_true' h).elim (fun h => ⟨a, .head _, h⟩) fun h => (mem_of_any h).elim fun b hb =>
+      ⟨b, .tail _ hb.1, hb.2⟩
+/-- Where all of l can be read, b can just when its two letters are deep enough. -/
+theorem Atom.next_of {l : List Atom} {b : Atom} (h : b.settled l = Bool.true) (c : ∀ a, a ∈ l → Compat Γ a.form) :
+    Compat Γ b.form ↔ b.Deep Γ := by
+  refine b.compat.trans ⟨fun h => h.2, fun d => ⟨?_, d⟩⟩
+  obtain ⟨a, ha, h⟩ := mem_of_any h
+  have h := and_true' h
+  have ex : a.x = b.x := of_decide_eq_true h.1
+  have ca := (a.compat.1 (c a ha)).1
+  rw [ex] at ca
+  cases or_true' h.2 with
+  | inl h =>
+    have h := and_true' h
+    have ey : a.y = b.y := of_decide_eq_true h.1
+    have ed : a.diff = b.diff := of_decide_eq_true h.2
+    rw [ey, ed] at ca; exact ca
+  | inr h =>
+    obtain ⟨a', ha', h⟩ := mem_of_any h
+    have h := and_true' h
+    have e1 : a.y = a'.x := of_decide_eq_true h.1
+    have e2 : a'.y = b.y := of_decide_eq_true (and_true' h.2).1
+    have e3 : a.diff + a'.diff = b.diff := of_decide_eq_true (and_true' h.2).2
+    have ca' := (a'.compat.1 (c a' ha')).1
+    rw [← e1, e2] at ca'
+    exact e3 ▸ ca.trans ca'
+/-- Each is the row of `table63` with its number, and what follows asks for a distance that what is supposed asks for.
+    -/
+theorem products63_table : (products63.all fun c => table63.any fun r => r.number == c.1 && match r.body with
+    | .imp p q => isProduct p c.2.1 && isProduct q c.2.2
+    | .one _ => false
+    | .iffs _ => false) = true ∧
+    (products63.all fun c => c.2.2.all fun b => b.ok && b.settled c.2.1) = true := by decide +kernel
+/-- **PM's products, member by member.** What follows is true wherever it can be read. Where all that is supposed can be
+    read, it can be read just when its two letters are classes to the depths that its own words ask for. -/
+theorem products63_next : ∀ c, c ∈ products63 → ∀ Γ, (∀ a, a ∈ c.2.1 → Compat Γ a.form) → ∀ b, b ∈ c.2.2 →
+    Everywhere b.form ∧ (Compat Γ b.form ↔ b.Deep Γ) := fun c hc _ h b hb =>
+  have g := and_true' (all_true (all_true products63_table.2 c hc) b hb)
+  ⟨Atom.true g.1, Atom.next_of g.2 h⟩
+/-- The propositions of `table63` that are not in the three lists. They have ι, s, Cl, −, ∪, ∃! or an apparent variable
+    in them. -/
+def rest63 : List String := ["63·1", "63·101", "63·102", "63·106", "63·11", "63·14", "63·16", "63·18", "63·181",
+  "63·3", "63·31", "63·32", "63·34", "63·382", "63·61", "63·62", "63·621", "63·63", "63·64", "63·65", "63·66", "63·661",
+  "63·67", "63·68"]
+/-- Every row of `table63` is in one of the four lists, and no row in two. -/
+theorem check_rest63 : (let l := laws63.map (·.1) ++ (chains63.map (·.1) ++ (products63.map (·.1) ++ rest63))
+    (table63.all fun r => l.any fun s => s == r.number) && decide (l.length = table63.length)) = true := by
+  decide +kernel
+
 /-! ## The double indices of ✱64 -/
 
 /-- PM's types of relations: t'(v'α ↑ w'α). With tᵐ and tⁿ for v and w it is tᵐⁿ'α, with tₘ and tₙ it is tₘₙ'α, and
@@ -1319,6 +1490,14 @@ theorem deep_double {v w : Word} (hv : v ≠ []) (hw : w ≠ []) (x : Sign) :
     obtain ⟨_, ⟨a⟩⟩ := g hv ((deep_iff v x).2 a)
     obtain ⟨_, ⟨b⟩⟩ := g hw ((deep_iff w x).2 b)
     exact ⟨_, ⟨Reads.t (.arrow a b)⟩⟩
+/-- p. 431: "t₀'tₛⁱ'α = tₛⁱ'α", if tₛⁱ is a double index. (If it is one index or one suffix, it is a case of
+    `index_add`.) It can be read just when its right side can. -/
+theorem double_t0 (v w : Word) (x : Sign) : Everywhere (.eq (double v w x).t0 (double v w x)) ∧
+    ∀ Γ, Compat Γ (.eq (double v w x).t0 (double v w x)) ↔ ∃ k, Nonempty (Reads Γ (double v w x) k) :=
+  ⟨everywhere_of_sure (or_left (by
+      rw [show (double v w x).t0.full = true from full_t0 _, show (double v w x).full = true from full_t0 _]; rfl)),
+    fun _ => ⟨fun h => (compat_eq.1 h).elim fun k h => ⟨k, h.2⟩, fun ⟨_, ⟨r⟩⟩ => match r with
+      | .union a b => ⟨.eq (Reads.t0 (.union a b)) (.union a b)⟩⟩⟩
 /-- ✱64·31 to ·313 are such sums: here they are written with double indices. -/
 def laws64 : List (String × Form) :=
   let x : Sign := .letter 0
@@ -1331,5 +1510,23 @@ def laws64 : List (String × Form) :=
       (double (tSub 0) (tSub 0) ((tSub 2).on α)))]
 theorem laws64_table : (laws64.all fun c => table64.any fun r => r.number == c.1 && decide (c.2 = r.form)) = true := by
   decide +kernel
+section
+open Step
+/-- The steps for which the Dem.s of ✱64·32 and ✱64·33 cite ✱63·383 and ✱63·41 (p. 432), with the middle member that
+    these two give: t't₂'α = t't₂'β . ≡ . t₁'α = t₁'β . ≡ . t'α = t'β, and t't₁'α = t't₂'μ . ≡ . t₀'α = t₁'μ . ≡ .
+    t'α = t₀'μ. PM prints the first and the last. -/
+def dems64 : List (List Atom) :=
+  let e x y v w : Atom := ⟨.eq, v, x, w, y⟩
+  [[e 3 4 [t, t₁, t₁] [t, t₁, t₁], e 3 4 [t₁] [t₁], e 3 4 [t] [t]],
+    [e 3 9 [t, t₁] [t, t₁, t₁], e 3 9 [t₀] [t₁], e 3 9 [t] [t₀]]]
+end
+/-- They are true wherever they can be read. The members ask for less and less: for ✱64·32 that both letters be classes
+    to the depth 3, then 2, then 0; for ✱64·33 that α and μ be so to the depths 2 and 3, then 1 and 2, then 0 and 1. -/
+theorem check_dems64 : (dems64.all fun l => l.all fun a => a.ok) = true ∧
+    (dems64.map fun l => l.map fun a => (a.left.need, a.right.need)) =
+      [[(3, 3), (2, 2), (0, 0)], [(2, 3), (1, 2), (0, 1)]] ∧ ∀ l, l ∈ dems64 → Everywhere (links (l.map Atom.form)) :=
+  have h : (dems64.all fun l => l.all fun a => a.ok) = true := by decide +kernel
+  ⟨h, by decide +kernel, fun _ hl => everywhere_links _ fun _ hp => (mem_forms hp).elim fun _ hb =>
+    hb.2 ▸ Atom.true (all_true (all_true h _ hl) _ hb.1)⟩
 end Signif
 end PM
