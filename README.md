@@ -4,8 +4,9 @@ This project formalizes Whitehead and Russell's *Principia Mathematica* (PM; fir
 a proof assistant. PM's formulas and rules of proof are represented inside Lean, which checks every
 derivation made with them. This is called a deep embedding.
 
-Of the 3,235 numbered assertions of Volume I, [2,026 are proved](docs/PROGRESS.md). The latest chapters, ✱70 and ✱71,
-begin the section on one-many, many-one and one-one relations.
+Of the 3,235 numbered assertions of Volume I, [2,214 are proved](docs/PROGRESS.md). The latest chapters are ✱72, with
+further propositions on one-many, many-one and one-one relations, and ✱73, on the similarity of classes. The last proposition
+of ✱73 is the Schröder-Bernstein theorem, with the proof that PM takes from Zermelo.
 
 Part I of Volume I, ✱1–✱43, is formalized, but for the exceptions listed under
 [What is formalized of Part I](docs/PROGRESS.md#what-is-formalized-of-part-i). Volume I runs to ✱97. Four kinds of
@@ -58,7 +59,7 @@ All 119 of their numbered propositions are proved, 52 with a premise that PM doe
 dots after ⊢ in ✱61·55 and ✱61·56. The other chapters of the section, ✱63 to ✱65 on relative types, are not formalized, and none of their
 propositions is counted. A [page on types](docs/SIGNIFICANCE_63_65.md) says at which types their formulas can be read.
 
-Of Section C, "One-many, many-one, and one-one relations", four chapters are formalized:
+Of Section C, "One-many, many-one, and one-one relations", four of the five chapters are formalized; ✱74 is not:
 
 - **✱70:** the class α → β of relations. Let a predicative function give R, as PM proves of every relation (✱21·151). Then R
   belongs to α → β just when two things hold (✱70·11). For each y to which something has R, the class of the things that have
@@ -73,23 +74,23 @@ Of Section C, "One-many, many-one, and one-one relations", four chapters are for
   reached here. The last proposition, ✱73·88, is the Schröder-Bernstein theorem.
 
 **The Schröder-Bernstein theorem** is PM's ✱73·88 (`q73_88` in [PM/Star73.lean](PM/Star73.lean)). In PM's words, "if α is similar to
-a part of β, and β is similar to a part of α, then α is similar to β" (p. 478). That is: if the members of α can be paired off, one to
-one, with the members of a part of β, and those of β with the members of a part of α, then those of α can be paired off with those of
-β. PM says that the proof "is due to Zermelo", and refers to *Math. Annalen*, vol. LXV, of 1908 (pp. 478 and 487). The proof here
-follows PM's, from ✱73·8 to ✱73·88. PM's formula is proved as it is printed, with no added premise. The proof uses PM's axiom of
-reducibility, and no axiom of choice.
+a part of β, and β is similar to a part of α, then α is similar to β" (p. 478). That is: if the members of α can be paired off, one
+to one, with the members of a part of β, and those of β with the members of a part of α, then those of α can be paired off with
+those of β. PM says that the proof "is due to Zermelo", and refers to *Math. Annalen*, vol. LXV, of 1908 (pp. 478 and 487). The
+proof here follows PM's argument, from ✱73·8 to ✱73·88, and the ledger records the changes of steps and citations. PM's formula is
+proved as it is printed, with no added premise. The proof uses PM's axiom of reducibility, and no axiom of choice.
 
 Two results of ✱70 and ✱71: α → β is the same class whether or not the null class is among the members of α, or of β (✱70·2,
 ✱70·21). And a one-many relation, limited to a class β of arguments, is one-one if and only if it never gives two members of β the
 same value (✱71·55). PM says that most of the relations used to establish correlations in arithmetic are got from a one-many
 relation by such a limitation (p. 449).
 
-All 370 of their numbered propositions are proved, 133 with a premise that PM does not print, or prints only in part, ✱71·17 among
-them. Where the letters stand for terms, functions of a term, classes of terms and relations between terms, each premise on a
+All 370 numbered propositions of ✱70 to ✱73 are proved, 133 with a premise that PM does not print, or prints only in part, ✱71·17
+among them. Where the letters stand for terms, functions of a term, classes of terms and relations between terms, each premise on a
 letter is a theorem, and the proposition holds as printed. In nine propositions of ✱72 and ✱73 a letter is never a class of terms,
 but a class of classes or of relations at every type ([docs/FIDELITY.md](docs/FIDELITY.md#conditions-that-pm-does-not-print)). Two
-statements are corrected: ✱72·23, by us, which has z for the print's γ, and ✱73·511, by the authors, which has α for its β. In
-✱70·3 and ✱72·132 only the dots after ⊢ are misprinted.
+statements are corrected: ✱72·23, by us, which has z for the print's γ, and ✱73·511, by the authors, which has α for its β. In ✱70·3
+and ✱72·132 only the dots after ⊢ are misprinted.
 
 PM gives two methods for propositions with "for every" and "there exists", one in ✱9 and one in ✱10. The later chapters
 are built here on ✱10's, and ✱9 is also proved by its own method. As formalized here, the two methods prove the same
@@ -199,7 +200,7 @@ Three pages are about the axioms of reducibility themselves:
   ✱30–✱38 three readings of "predicative" are compared. On them, with individuals for PM's terms and a predicative
   function for each class or relation, this release's map records no result for 114, 155 and 3 of the 471 propositions.
 
-Three pages are about types:
+Four pages are about types:
 
 - [docs/TYPICAL_AMBIGUITY.md](docs/TYPICAL_AMBIGUITY.md): PM proves a proposition once, say of individuals, and then
   uses it at higher types. Take a finite proof from the rules of ✱1, ✱10 and ✱12 in our finite calculus, put any one
@@ -213,6 +214,10 @@ Three pages are about types:
   transcribed them, Lean checks which types of the letters are necessary and sufficient for the formula to be read. 106 of
   them are then theorems, under conditions on the values of the letters that the page states. The six outside the 109 have a
   general φ or f and are treated one by one.
+- [docs/TYPE_INDICES.md](docs/TYPE_INDICES.md): PM writes t²'x for t't'x and t₂'κ for t₁'t₁'κ, and on p. 421 states without proof the
+  law tᵐ'tⁿ'κ = tᵐ⁺ⁿ'κ, with suffixes counted as negative indices. Lean proves it for all indices: wherever the identity can be read,
+  it is a theorem, under conditions on the values of the letters that the page states. The two sides do not always ask the same of
+  κ, and the page says when one may be put for the other.
 
 What comes next is in the [roadmap](#roadmap) below and in [docs/ROADMAP.md](docs/ROADMAP.md).
 
@@ -253,7 +258,7 @@ only at a major milestone ([docs/MAINTAINING.md](docs/MAINTAINING.md)).
 - Every PM theorem, and the ✱1–✱5 completeness theorem, reports
   "does not depend on any axioms" under `#print axioms`.
 - An exhaustive check finds 40 declarations that use Lean's standard axioms
-  (release 13.0.0).
+  (release 13.1.0).
   None is a PM derivation: they are 29 compiler-generated lemmas (14 of them
   for the syntax of ✱9's method), an instance for printing formulas with its
   function, three propositional metatheorems, the check theorem that pins one
@@ -336,7 +341,7 @@ The expected output of each check is in [docs/VERIFICATION.md](docs/VERIFICATION
 | `PM/Star12.lean` and the later `PM/Star*.lean`, `PM/MixedRelations.lean`, `PM/Kind*.lean`, `PM/Rules/`, `PM/Pred/` | ✱12 on, relations with arguments of mixed kinds and propositions for arguments of any kind, rules, styles of predicativity |
 | `PM/Reducibility/` | three claims of PM about the axiom of reducibility (Introduction, pp. 60–62) |
 | `PM/WithoutRed/` | which propositions of ✱12–✱25 and ✱30–✱38 need the axiom of reducibility ([docs/REDUCIBILITY_MAP.md](docs/REDUCIBILITY_MAP.md), [docs/REDUCIBILITY_MAP_RELATIONS.md](docs/REDUCIBILITY_MAP_RELATIONS.md)) |
-| `PM/Types/` | typical ambiguity as a theorem about proofs, a pilot on significance, and at which types ✱63 to ✱65 can be read ([docs/TYPICAL_AMBIGUITY.md](docs/TYPICAL_AMBIGUITY.md), [docs/SIGNIFICANCE.md](docs/SIGNIFICANCE.md), [docs/SIGNIFICANCE_63_65.md](docs/SIGNIFICANCE_63_65.md)) |
+| `PM/Types/` | typical ambiguity as a theorem about proofs, a pilot on significance, at which types ✱63 to ✱65 can be read, and the arithmetic of type indices ([docs/TYPICAL_AMBIGUITY.md](docs/TYPICAL_AMBIGUITY.md), [docs/SIGNIFICANCE.md](docs/SIGNIFICANCE.md), [docs/SIGNIFICANCE_63_65.md](docs/SIGNIFICANCE_63_65.md), [docs/TYPE_INDICES.md](docs/TYPE_INDICES.md)) |
 | `PM/Models/` | the models: soundness, consistency, counter-models |
 | `*.lean` at the root, `Checks/` | the checks |
 | `tests/` | regression tests and `run_all.sh` ([tests/README.md](tests/README.md)) |
