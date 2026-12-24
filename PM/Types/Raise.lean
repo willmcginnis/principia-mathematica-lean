@@ -1,14 +1,15 @@
 import PM.StylesEquiv
 import PM.StylesDiffer
 /-!
-  Typical ambiguity as a theorem about derivations (Vol. I, p. 172; Vol. II, p. xii; claim B16 of docs/PM_CLAIMS.md;
-  the page is docs/TYPICAL_AMBIGUITY.md).
+  Typical ambiguity as a theorem about derivations (Vol. I, pp. 68 and 172; Vol. II, p. xii; claim B16 of
+  docs/PM_CLAIMS.md; the page is docs/TYPICAL_AMBIGUITY.md).
 
-  p. 172: "if we prove any proposition on the assumption that one of our variables is an individual, and another is a
-  function of order n, the proof will still hold if, in place of an individual, we take a function of order m, and in
-  place of our function of order n we take a function of order n + m, with corresponding changes for any other variables
-  that may be involved. This results from the assumption that our primitive propositions are to apply to variables of
-  any order."
+  p. 68: "we may replace the type of individuals by any other type, provided we make a corresponding change in all the
+  other types occurring in the same context." p. 172: "if we prove any proposition on the assumption that one of our
+  variables is an individual, and another is a function of order n, the proof will still hold if, in place of an
+  individual, we take a function of order m, and in place of our function of order n we take a function of order n + m,
+  with corresponding changes for any other variables that may be involved. This results from the assumption that our
+  primitive propositions are to apply to variables of any order."
 
   Elsewhere in the library this is met by stating each theorem for arbitrary types, which are Lean parameters (claim
   B2). Here it is a theorem about derivations. Take a type a. `Ty.raise a` puts a for the type of individuals in every

@@ -3,7 +3,7 @@
 [← back to the documentation](README.md)
 
 PM prints no types. A formula is *significant* if the types of its parts fit together, and otherwise it says nothing: "x
-∈ x" is neither true nor false. "Significance is a property of signs" (Vol. I, p. 68, note). In the rest of this library
+∈ x" is neither true nor false. "Significance is a property of signs" (Vol. I, p. 50, note). In the rest of this library
 a formula comes with the types of its variables, so a formula that is not significant cannot be written down, and
 nothing can be said about it. This page describes a pilot, on a small part of PM's signs, in which it can.
 

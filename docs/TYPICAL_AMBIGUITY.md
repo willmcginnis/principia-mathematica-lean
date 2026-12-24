@@ -2,12 +2,14 @@
 
 [← back to the documentation](README.md)
 
-PM proves a proposition once and then uses it in other types. Its ground is a remark about proofs: "if we prove any
-proposition on the assumption that one of our variables is an individual, and another is a function of order n, the
-proof will still hold if, in place of an individual, we take a function of order m, and in place of our function of
-order n we take a function of order n + m, with corresponding changes for any other variables that may be involved"
-(Vol. I, p. 172). Volume II states it for classes as well: "whatever can be proved for lower types, whether functional
-or extensional, can also be proved for higher types" (p. xii).
+PM proves a proposition once and then uses it in other types. The Introduction says of it: "we may replace the type of
+individuals by any other type, provided we make a corresponding change in all the other types occurring in the same
+context" (Vol. I, p. 68). ✱12 says why, by a remark about proofs: "if we prove any proposition on the assumption that
+one of our variables is an individual, and another is a function of order n, the proof will still hold if, in place of
+an individual, we take a function of order m, and in place of our function of order n we take a function of order n + m,
+with corresponding changes for any other variables that may be involved" (p. 172). Volume II states it for classes as
+well: "whatever can be proved for lower types, whether functional or extensional, can also be proved for higher types"
+(p. xii).
 
 **What is proved here**
 
@@ -22,13 +24,15 @@ or extensional, can also be proved for higher types" (p. xii).
 
 **What is not proved**
 
-- *Nothing goes down.* What holds in a higher type need not hold in a lower one. ∃!2 is a theorem for functions, given
-  something they are functions of, and not for individuals (`two_has_no_way_back`), as PM says (Vol. II, p. xii).
+- *Nothing goes down.* PM says that "there will be existence-theorems which hold for higher types but not for lower
+  types" (Vol. I, p. 68). ∃!2 is a theorem for functions, given something they are functions of, and not for individuals
+  (`two_has_no_way_back`; Vol. II, p. xii).
 - *All types move together*, with one type for individuals. Nothing is said about changing the type of one variable and
   not that of another.
 - *Nothing is said about further assumptions.* That there is an individual, how many there are, or the multiplicative
   axiom is not a primitive proposition here. As a hypothesis inside a proposition such an assumption is raised with the
-  rest, and what it then says is about the higher type.
+  rest, and what it then says is about the higher type. PM says the same of the number of individuals: the type may be
+  replaced so long as this number "is not asserted, but is merely assumed hypothetically" (p. 68).
 - *Points 2 and 3 are about propositions with a finite proof.* That the theorems of the library have finite proofs is
   not proved; see [what a logician may ask](#what-a-logician-may-ask).
 
@@ -115,7 +119,7 @@ proved.
 ## Existence
 
 Raising adds no assumption that something exists, and it takes none away. ✱24·52, ∃!V, has a real variable in its proof,
-and "The assumption that there is something … is involved in the use of the real variable" (p. 239). When the proof is
+and "The assumption that there is something is involved in the use of the real variable" (p. 239). When the proof is
 raised, the real variable is raised too, and the assumption is then that there is something of the new type
 (`raise_24_52`). In the finite calculus the types of the real variables in use are written beside each formula, and they
 are raised with it.

@@ -3,7 +3,7 @@ import PM.Types.Examples
   Significance, a pilot: signs printed without types, and the kinds at which they can be read (docs/SIGNIFICANCE.md;
   claim B17 of docs/PM_CLAIMS.md).
 
-  "Significance is a property of signs" (Vol. I, p. 68, note). Elsewhere in the library a formula comes with the types
+  "Significance is a property of signs" (Vol. I, p. 50, note). Elsewhere in the library a formula comes with the types
   of its variables. x ∈ x is then no formula at all, and nothing can be said about it. Here the signs themselves are
   data, for the part of PM that the pilot needs, so that it can be said and proved at which kinds a formula can be read.
 

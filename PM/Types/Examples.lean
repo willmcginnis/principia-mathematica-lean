@@ -81,8 +81,8 @@ theorem raise_54_43 [Reducibility S] (α β : Sym V (.cls (.ind a))) :
     (S' := redOnly _) rfl (fun _ => Reducibility.red)
     (q54_43 (V := Raised V a) (k := .ind .ind) (fun x => .atom "α" [x]) (fun x => .atom "β" [x]))
 /-- ✱24·52, ∃!V, at every type, from its proof at individuals. PM's proof has a real variable y, and "The assumption
-    that there is something … is involved in the use of the real variable" (p. 239). The variable is raised too: y is
-    now a variable of the type a. -/
+    that there is something is involved in the use of the real variable" (p. 239). The variable is raised too: y is now
+    a variable of the type a. -/
 theorem raise_24_52 [Reducibility S] (y : V a) : QThm S (clsNonempty (clsUniv : V a → QF V)) :=
   QThm.raise (A := fun P _ => .atom P []) (S' := redOnly _) rfl (fun _ => Reducibility.red)
     (q24_52 (V := Raised V a) (a := .ind) y)
