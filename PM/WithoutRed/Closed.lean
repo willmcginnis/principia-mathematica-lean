@@ -18,8 +18,9 @@ import PM.WithoutRed.Contexts
 
   A second structure from the same choice (m = true; the first has m = false) has fewer functions of functions. A function of a class α of individuals is there
   if it is built by negation and conjunction from the propositions `x ∈ α`, for some individuals x, or has the values of such a function (`Settled`); so with relations,
-  and with two arguments. A matrix is of this kind, and it depends on the membership of finitely many individuals only. So a statement F!{x̂φ(x, y)}, F! being
-  a matrix, comes to a matrix as a function of y (`mc_good`), and the theorems of a system are true in this structure also if it grants such statements as
+  and with two of these for arguments. A function of α and an individual z may be built from `z ∈ α` and from chosen functions of z besides. A matrix is of this kind, and
+  it depends on the membership of finitely many individuals only. So a statement F!{x̂φ(x, y)}, F! being a matrix, comes to a matrix as a function of y, and
+  F!(x̂φ(x, y), z) to one as a function of y and z (`mc_good`), and the theorems of a system are true in this structure also if it grants such statements as
   functions of individuals, functions of functions being matrices (`sound_contexts`). Here D, ᗡ, C and R_∈ are not given.
 
   PM/WithoutRed/NoProduct.lean and PM/WithoutRed/NoImage.lean make two choices.
@@ -94,6 +95,17 @@ theorem IsInd.eq {I : Type} {a : Ty} {e : I → Full I a} : IsInd I a e → a = 
 inductive Values (I : Type) : (a : Ty) → (ι : Type) → (ι → Full I a → Prop) → Prop where
   | cls : Values I (Ty.pred1 .ind) I fun x χ => χ x
   | rel : Values I (Ty.pred2 .ind .ind) (I × I) fun p ρ => ρ p.1 p.2
+/-- The same with a further individual z: x and y may each be z (`none`). -/
+inductive ValuesAt (I : Type) : (a : Ty) → (ι : Type) → (ι → I → Full I a → Prop) → Prop where
+  | cls : ValuesAt I (Ty.pred1 .ind) (Option I) fun x z χ => χ (x.getD z)
+  | rel : ValuesAt I (Ty.pred2 .ind .ind) (Option I × Option I) fun p z ρ => ρ (p.1.getD z) (p.2.getD z)
+/-- a is the type of individuals, p being the individual itself. -/
+inductive IsPt (I : Type) : (a : Ty) → (Full I a → I) → Prop where
+  | mk : IsPt I .ind fun x => x
+/-- what a function of a class or a relation x and of an individual z is built from: the values of x, also at z, and the chosen functions of z -/
+def valAt {C : Choice} {T ι : Type} {A : Type} (val : ι → C.I → A → Prop) (x : T → A) (z : T → C.I) : ι ⊕ { χ // C.one χ } → T → Prop
+  | .inl i, t => val i (z t) (x t)
+  | .inr χ, t => χ.1 (z t)
 section
 variable (m : Bool) (C : Choice) {a b : Ty} {okA : Full C.I a → Prop} {okB : Full C.I b → Prop}
 /-- which functions of one argument are predicative: those of an individual that are chosen; and, if m, those of a class or of a relation of individuals that are
@@ -101,11 +113,15 @@ variable (m : Bool) (C : Choice) {a b : Ty} {okA : Full C.I a → Prop} {okB : F
 def One (g : { x // okA x } → Prop) : Prop :=
   (∀ e, IsInd C.I a e → ∀ h : ∀ x, okA (e x), C.one fun x => g ⟨e x, h x⟩) ∧
   (m = true → ∀ ι val, Values C.I a ι val → Settled (fun (i : ι) (x : { x // okA x }) => val i x.1) g)
-/-- the same for two arguments together -/
-def Two (g : { x // okA x } → { y // okB y } → Prop) : Prop :=
-  (∀ e e', IsInd C.I a e → IsInd C.I b e' → ∀ (h : ∀ x, okA (e x)) (h' : ∀ y, okB (e' y)), C.two fun x y => g ⟨e x, h x⟩ ⟨e' y, h' y⟩) ∧
-  (m = true → ∀ ι val ι' val', Values C.I a ι val → Values C.I b ι' val' →
-    Settled (T := { x // okA x } × { y // okB y }) (fun i : ι ⊕ ι' => i.elim (fun i p => val i p.1.1) fun i p => val' i p.2.1) fun p => g p.1 p.2)
+/-- the same for two arguments together; and for a class or a relation and an individual -/
+structure Two (g : { x // okA x } → { y // okB y } → Prop) : Prop where
+  ind : ∀ e e', IsInd C.I a e → IsInd C.I b e' → ∀ (h : ∀ x, okA (e x)) (h' : ∀ y, okB (e' y)), C.two fun x y => g ⟨e x, h x⟩ ⟨e' y, h' y⟩
+  fns : m = true → ∀ ι val ι' val', Values C.I a ι val → Values C.I b ι' val' →
+    Settled (T := { x // okA x } × { y // okB y }) (fun i : ι ⊕ ι' => i.elim (fun i p => val i p.1.1) fun i p => val' i p.2.1) fun p => g p.1 p.2
+  left : m = true → ∀ ι val p, ValuesAt C.I a ι val → IsPt C.I b p →
+    Settled (T := { x // okA x } × { y // okB y }) (valAt (C := C) val (fun t => t.1.1) fun t => p t.2.1) fun t => g t.1 t.2
+  right : m = true → ∀ ι val p, IsPt C.I a p → ValuesAt C.I b ι val →
+    Settled (T := { x // okA x } × { y // okB y }) (valAt (C := C) val (fun t => t.2.1) fun t => p t.1.1) fun t => g t.1 t.2
 end
 /-- which functions are there: of two arguments, those that are predicative of both together, and of each when the other is assigned -/
 def ok (m : Bool) (C : Choice) : (a : Ty) → Full C.I a → Prop
@@ -145,12 +161,12 @@ section
 variable (hF : Fit C)
 theorem One.any (ha : a ≠ .ind) (g : den false C a → Prop) : One false C g := ⟨fun _ e => (ha e.eq).elim, fun h => nomatch h⟩
 theorem Two.any (h : a = .ind → b = .ind → False) (g : den false C a → den false C b → Prop) : Two false C g :=
-  ⟨fun _ _ e e' => (h e.eq e'.eq).elim, fun h => nomatch h⟩
+  ⟨fun _ _ e e' => (h e.eq e'.eq).elim, fun h => (nomatch h), fun h => (nomatch h), fun h => nomatch h⟩
 theorem one_of {g : den m C .ind → Prop} (h : C.one fun x => g (pt x)) : One m C g := ⟨fun _ e _ => (match e with | .mk => h), fun _ _ _ e => nomatch e⟩
 theorem one_to {g : den m C .ind → Prop} (h : One m C g) : C.one fun x => g (pt x) := h.1 _ .mk fun _ => trivial
 theorem two_of {g : den m C .ind → den m C .ind → Prop} (h : C.two fun x y => g (pt x) (pt y)) : Two m C g :=
-  ⟨fun _ _ e e' _ _ => (match e, e' with | .mk, .mk => h), fun _ _ _ _ _ e => nomatch e⟩
-theorem two_to {g : den m C .ind → den m C .ind → Prop} (h : Two m C g) : C.two fun x y => g (pt x) (pt y) := h.1 _ _ .mk .mk (fun _ => trivial) fun _ => trivial
+  ⟨fun _ _ e e' _ _ => (match e, e' with | .mk, .mk => h), fun _ _ _ _ _ e => (nomatch e), fun _ _ _ _ e => (nomatch e), fun _ _ _ _ _ e => nomatch e⟩
+theorem two_to {g : den m C .ind → den m C .ind → Prop} (h : Two m C g) : C.two fun x y => g (pt x) (pt y) := h.ind _ _ .mk .mk (fun _ => trivial) fun _ => trivial
 theorem one_fn (f : den m C (Ty.pred1 a)) : One m C fun x : den m C a => f.1 x.1 := f.2 rfl
 theorem two_fn (f : den m C (Ty.pred2 a b)) : Two m C fun (x : den m C a) (y : den m C b) => f.1 x.1 y.1 := (f.2 rfl).1
 theorem one_left (f : den m C (Ty.pred2 a b)) (z : den m C b) : One m C fun x : den m C a => f.1 x.1 z.1 := (f.2 rfl).2.1 z
@@ -163,19 +179,29 @@ theorem One.neg {g : den m C a → Prop} (k : One m C g) : One m C fun x => ¬ g
 theorem One.and {g g' : den m C a → Prop} (k : One m C g) (k' : One m C g') : One m C fun x => g x ∧ g' x :=
   ⟨fun e i o => hF.and1 (k.1 e i o) (k'.1 e i o), fun hm _ _ v => (k.2 hm _ _ v).and (k'.2 hm _ _ v)⟩
 theorem Two.congr {g g' : den m C a → den m C b → Prop} (h : ∀ x y, Eqv (g x y) (g' x y)) (k : Two m C g) : Two m C g' :=
-  ⟨fun e e' i i' o o' => hF.congr2 (fun _ _ => h _ _) (k.1 e e' i i' o o'), fun hm _ _ _ _ v v' => (k.2 hm _ _ _ _ v v').congr fun p => h p.1 p.2⟩
+  ⟨fun e e' i i' o o' => hF.congr2 (fun _ _ => h _ _) (k.ind e e' i i' o o'), fun hm _ _ _ _ v v' => (k.fns hm _ _ _ _ v v').congr fun p => h p.1 p.2,
+   fun hm _ _ _ v e => (k.left hm _ _ _ v e).congr fun p => h p.1 p.2, fun hm _ _ _ e v => (k.right hm _ _ _ e v).congr fun p => h p.1 p.2⟩
 theorem Two.neg {g : den m C a → den m C b → Prop} (k : Two m C g) : Two m C fun x y => ¬ g x y :=
-  ⟨fun e e' i i' o o' => hF.neg2 (k.1 e e' i i' o o'), fun hm _ _ _ _ v v' => (k.2 hm _ _ _ _ v v').neg⟩
+  ⟨fun e e' i i' o o' => hF.neg2 (k.ind e e' i i' o o'), fun hm _ _ _ _ v v' => (k.fns hm _ _ _ _ v v').neg, fun hm _ _ _ v e => (k.left hm _ _ _ v e).neg,
+   fun hm _ _ _ e v => (k.right hm _ _ _ e v).neg⟩
 theorem Two.and {g g' : den m C a → den m C b → Prop} (k : Two m C g) (k' : Two m C g') : Two m C fun x y => g x y ∧ g' x y :=
-  ⟨fun e e' i i' o o' => hF.and2 (k.1 e e' i i' o o') (k'.1 e e' i i' o o'), fun hm _ _ _ _ v v' => (k.2 hm _ _ _ _ v v').and (k'.2 hm _ _ _ _ v v')⟩
+  ⟨fun e e' i i' o o' => hF.and2 (k.ind e e' i i' o o') (k'.ind e e' i i' o o'), fun hm _ _ _ _ v v' => (k.fns hm _ _ _ _ v v').and (k'.fns hm _ _ _ _ v v'),
+   fun hm _ _ _ v e => (k.left hm _ _ _ v e).and (k'.left hm _ _ _ v e), fun hm _ _ _ e v => (k.right hm _ _ _ e v).and (k'.right hm _ _ _ e v)⟩
 theorem Two.swap {g : den m C a → den m C b → Prop} (k : Two m C g) : Two m C fun y x => g x y :=
-  ⟨fun e e' i i' o o' => hF.swap (k.1 e' e i' i o' o), fun hm _ _ _ _ v v' =>
-    (k.2 hm _ _ _ _ v' v).comap (fun p : den m C b × den m C a => (p.2, p.1)) fun | .inl i => .val (Sum.inr i) | .inr i => .val (Sum.inl i)⟩
+  ⟨fun e e' i i' o o' => hF.swap (k.ind e' e i' i o' o), fun hm _ _ _ _ v v' =>
+    (k.fns hm _ _ _ _ v' v).comap (fun p : den m C b × den m C a => (p.2, p.1)) fun | .inl i => .val (Sum.inr i) | .inr i => .val (Sum.inl i),
+   fun hm _ _ _ v e => (k.right hm _ _ _ e v).comap (fun p : den m C b × den m C a => (p.2, p.1)) fun | .inl i => .val (Sum.inl i) | .inr i => .val (Sum.inr i),
+   fun hm _ _ _ e v => (k.left hm _ _ _ v e).comap (fun p : den m C b × den m C a => (p.2, p.1)) fun | .inl i => .val (Sum.inl i) | .inr i => .val (Sum.inr i)⟩
 theorem One.fst {g : den m C a → Prop} (k : One m C g) : Two m C fun (x : den m C a) (_ : den m C b) => g x :=
-  ⟨fun e _ i _ o _ => hF.fst (k.1 e i o), fun hm _ _ _ _ v _ => (k.2 hm _ _ v).comap (fun p : den m C a × den m C b => p.1) fun i => .val (Sum.inl i)⟩
+  ⟨fun e _ i _ o _ => hF.fst (k.1 e i o), fun hm _ _ _ _ v _ => (k.2 hm _ _ v).comap (fun p : den m C a × den m C b => p.1) fun i => .val (Sum.inl i),
+   fun hm _ _ _ v _ => (by
+    cases v with
+    | cls => exact (k.2 hm _ _ .cls).comap (fun p : den m C (Ty.pred1 .ind) × den m C b => p.1) fun i => .val (Sum.inl (some i))
+    | rel => exact (k.2 hm _ _ .rel).comap (fun p : den m C (Ty.pred2 .ind .ind) × den m C b => p.1) fun i => .val (Sum.inl (some i.1, some i.2))),
+   fun _ _ _ _ e _ => (by cases e; exact .val (Sum.inr (⟨fun x => g (pt x), one_to k⟩ : { χ // C.one χ })))⟩
 theorem one_both (f : den m C (Ty.pred2 a a)) : One m C fun x : den m C a => f.1 x.1 x.1 :=
-  ⟨fun e i o => hF.both ((two_fn f).1 e e i i o o), fun hm _ _ v =>
-    ((two_fn f).2 hm _ _ _ _ v v).comap (fun x : den m C a => (x, x)) fun | .inl i => .val i | .inr i => .val i⟩
+  ⟨fun e i o => hF.both ((two_fn f).ind e e i i o o), fun hm _ _ v =>
+    ((two_fn f).fns hm _ _ _ _ v v).comap (fun x : den m C a => (x, x)) fun | .inl i => .val i | .inr i => .val i⟩
 theorem written_one {ψ : den m C a → QF (den m C)} (h : Written false ψ) : One m C fun x => holds (ψ x) := by
   induction h with
   | const p => exact .const hF _
@@ -190,27 +216,33 @@ theorem written_one {ψ : den m C a → QF (den m C)} (h : Written false ψ) : O
   | or _ _ ih1 ih2 => exact ((ih1.neg hF).and hF (ih2.neg hF)).neg hF
   | all hq => cases hq
 theorem written_two {ψ : den m C a → den m C b → QF (den m C)} (h : Written2 false ψ) : Two m C fun x y => holds (ψ x y) := by
-  -- a function applied to one of its arguments is not one of two individuals, nor of two functions of individuals
-  have no_l {b c : Ty} {k : Nat} (g : den m C (.fn1 b k) → den m C b → Prop) : Two m C g :=
-    ⟨fun _ _ e => (nomatch e), fun _ _ _ _ _ v v' => by cases v; cases v'⟩
-  have no_r {b c : Ty} {k : Nat} (g : den m C (.fn2 b c k) → den m C b → Prop) : Two m C g :=
-    ⟨fun _ _ e => (nomatch e), fun _ _ _ _ _ v v' => by cases v; cases v'⟩
-  have no_s {b c : Ty} {k : Nat} (g : den m C (.fn2 b c k) → den m C c → Prop) : Two m C g :=
-    ⟨fun _ _ e => (nomatch e), fun _ _ _ _ _ v v' => by cases v; cases v'⟩
+  -- a function applied to one of its arguments is not one of two individuals, nor of two functions of individuals; if it is one of a class or a relation and an
+  -- individual, it is one of the values from which these are built
+  have on1 {b : Ty} : Two m C fun (f : den m C (Ty.pred1 b)) (x : den m C b) => f.1 x.1 :=
+    ⟨fun _ _ e => (nomatch e), fun _ _ _ _ _ v v' => (by cases v; cases v'), fun _ _ _ _ v e => (by cases v; cases e; exact .val (Sum.inl none)), fun _ _ _ _ e => nomatch e⟩
+  have onL {b c : Ty} (w : den m C c) : Two m C fun (f : den m C (Ty.pred2 b c)) (x : den m C b) => f.1 x.1 w.1 :=
+    ⟨fun _ _ e => (nomatch e), fun _ _ _ _ _ v v' => (by cases v; cases v'), fun _ _ _ _ v e => (by cases v; cases e; exact .val (Sum.inl (none, some w.1))),
+     fun _ _ _ _ e => nomatch e⟩
+  have onR {b c : Ty} (w : den m C b) : Two m C fun (f : den m C (Ty.pred2 b c)) (x : den m C c) => f.1 w.1 x.1 :=
+    ⟨fun _ _ e => (nomatch e), fun _ _ _ _ _ v v' => (by cases v; cases v'), fun _ _ _ _ v e => (by cases v; cases e; exact .val (Sum.inl (some w.1, none))),
+     fun _ _ _ _ e => nomatch e⟩
+  have onB {b : Ty} : Two m C fun (f : den m C (Ty.pred2 b b)) (x : den m C b) => f.1 x.1 x.1 :=
+    ⟨fun _ _ e => (nomatch e), fun _ _ _ _ _ v v' => (by cases v; cases v'), fun _ _ _ _ v e => (by cases v; cases e; exact .val (Sum.inl (none, none))),
+     fun _ _ _ _ e => nomatch e⟩
   induction h with
   | fst h => exact (written_one hF h).fst hF
   | snd h => exact ((written_one hF h).fst hF).swap hF
   | atom _ _ _ _ => exact (One.const hF False).fst hF
   | app2 f => exact ((two_fn f).neg hF).neg hF
   | swap f => exact (((two_fn f).swap hF).neg hF).neg hF
-  | on1 => exact no_l (c := .ind) _
-  | on1' => exact (no_l (c := .ind) fun x y => (struct m C).holds (.app1 x y)).swap hF
-  | onL w => exact no_r _
-  | onR w => exact no_s _
-  | onB => exact no_r _
-  | onL' w => exact (no_r fun x y => (struct m C).holds (.app2 x y w)).swap hF
-  | onR' w => exact (no_s fun x y => (struct m C).holds (.app2 x w y)).swap hF
-  | onB' => exact (no_r fun x y => (struct m C).holds (.app2 x y y)).swap hF
+  | on1 => exact (on1.neg hF).neg hF
+  | on1' => exact ((on1.neg hF).neg hF).swap hF
+  | onL w => exact ((onL w).neg hF).neg hF
+  | onR w => exact ((onR w).neg hF).neg hF
+  | onB => exact (onB.neg hF).neg hF
+  | onL' w => exact (((onL w).neg hF).neg hF).swap hF
+  | onR' w => exact (((onR w).neg hF).neg hF).swap hF
+  | onB' => exact ((onB.neg hF).neg hF).swap hF
   | neg _ ih => exact ih.neg hF
   | or _ _ ih1 ih2 => exact ((ih1.neg hF).and hF (ih2.neg hF)).neg hF
   | all hq => cases hq
@@ -228,26 +260,34 @@ theorem Filled.cons {k : Nat} {s : C.I → C.I → Vec (den m C) k} {t : C.I →
     (h' : (∀ x y, t x y = pt x) ∨ (∀ x y, t x y = pt y) ∨ ∃ z, ∀ x y, t x y = z) : Filled (k := k + 1) fun x y => (t x y, s x y) := fun
   | none => h'
   | some i => h i
-theorem good_one {k : Nat} {g : den m C .ind → Prop} (h : C.one fun x => g (pt x)) (i : Pos k) : Good fun v : Vec (den m C) k => g (i.get v) := fun _ hs =>
+omit hF in
+/-- a place or a fixed individual, when the places are filled -/
+theorem Filled.view {k : Nat} {s : C.I → C.I → Vec (den m C) k} (hs : Filled s) {X : Vec (den m C) k → den m C .ind} (h : ViewV (den m C) k X) :
+    (∀ x y, X (s x y) = pt x) ∨ (∀ x y, X (s x y) = pt y) ∨ ∃ z, ∀ x y, X (s x y) = z := match h with
+  | .const c => .inr (.inr ⟨c, fun _ _ => rfl⟩)
+  | .pos i => hs i
+/-- A chosen function of one individual, or of two, is such a function of places and fixed individuals. -/
+theorem good_one {k : Nat} {g : den m C .ind → Prop} (h : C.one fun x => g (pt x)) {X : Vec (den m C) k → den m C .ind} (hX : ViewV (den m C) k X) :
+    Good fun v => g (X v) := fun _ hs =>
   have to {z w : den m C .ind} (e : z = w) : Eqv (g w) (g z) := e ▸ Eqv.refl _
-  (hs i).elim (fun e => hF.congr2 (fun x y => to (e x y)) (hF.fst h)) fun hs =>
+  (hs.view hX).elim (fun e => hF.congr2 (fun x y => to (e x y)) (hF.fst h)) fun hs =>
     hs.elim (fun e => hF.congr2 (fun x y => to (e x y)) (hF.swap (hF.fst h))) fun ⟨_, e⟩ => hF.congr2 (fun x y => to (e x y)) (hF.fst (hF.const _))
-theorem good_two {k : Nat} (f : den m C (Ty.pred2 .ind .ind)) (i j : Pos k) : Good fun v : Vec (den m C) k => f.1 (i.get v).1 (j.get v).1 := fun _ hs =>
-  have to {z w z' w' : den m C .ind} (e : z = z') (e' : w = w') : Eqv (f.1 z'.1 w'.1) (f.1 z.1 w.1) := e ▸ e' ▸ Eqv.refl _
-  have f2 := two_to (two_fn f)
-  have l (z : den m C .ind) := one_to (one_left f z)
-  have r (z : den m C .ind) := one_to (one_right f z)
-  have b := one_to (one_both hF f)
-  match hs i, hs j with
+theorem good_two {k : Nat} {g : den m C .ind → den m C .ind → Prop} (h : C.two fun x y => g (pt x) (pt y)) {X Y : Vec (den m C) k → den m C .ind}
+    (hX : ViewV (den m C) k X) (hY : ViewV (den m C) k Y) : Good fun v => g (X v) (Y v) := fun _ hs =>
+  have to {z w z' w' : den m C .ind} (e : z = z') (e' : w = w') : Eqv (g z' w') (g z w) := e ▸ e' ▸ Eqv.refl _
+  have l (z : den m C .ind) : C.one fun x => g (pt x) z := hF.left h z.1
+  have r (z : den m C .ind) : C.one fun y => g z (pt y) := hF.left (hF.swap h) z.1
+  have b := hF.both h
+  match hs.view hX, hs.view hY with
   | .inl e, .inl e' => hF.congr2 (fun x y => to (e x y) (e' x y)) (hF.fst b)
-  | .inl e, .inr (.inl e') => hF.congr2 (fun x y => to (e x y) (e' x y)) f2
+  | .inl e, .inr (.inl e') => hF.congr2 (fun x y => to (e x y) (e' x y)) h
   | .inl e, .inr (.inr ⟨z, e'⟩) => hF.congr2 (fun x y => to (e x y) (e' x y)) (hF.fst (l z))
-  | .inr (.inl e), .inl e' => hF.congr2 (fun x y => to (e x y) (e' x y)) (hF.swap f2)
+  | .inr (.inl e), .inl e' => hF.congr2 (fun x y => to (e x y) (e' x y)) (hF.swap h)
   | .inr (.inl e), .inr (.inl e') => hF.congr2 (fun x y => to (e x y) (e' x y)) (hF.swap (hF.fst b))
   | .inr (.inl e), .inr (.inr ⟨z, e'⟩) => hF.congr2 (fun x y => to (e x y) (e' x y)) (hF.swap (hF.fst (l z)))
   | .inr (.inr ⟨z, e⟩), .inl e' => hF.congr2 (fun x y => to (e x y) (e' x y)) (hF.fst (r z))
   | .inr (.inr ⟨z, e⟩), .inr (.inl e') => hF.congr2 (fun x y => to (e x y) (e' x y)) (hF.swap (hF.fst (r z)))
-  | .inr (.inr ⟨z, e⟩), .inr (.inr ⟨w, e'⟩) => hF.congr2 (fun x y => to (e x y) (e' x y)) (hF.fst (hF.const (f.1 z.1 w.1)))
+  | .inr (.inr ⟨z, e⟩), .inr (.inr ⟨w, e'⟩) => hF.congr2 (fun x y => to (e x y) (e' x y)) (hF.fst (hF.const (g z w)))
 theorem Good.congr {k : Nat} {P Q : Vec (den m C) k → Prop} (h : ∀ v, Eqv (P v) (Q v)) (p : Good P) : Good Q := fun s hs => hF.congr2 (fun x y => h (s x y)) (p s hs)
 theorem Good.neg {k : Nat} {P : Vec (den m C) k → Prop} (p : Good P) : Good fun v => ¬ P v := fun s hs => hF.neg2 (p s hs)
 theorem Good.and {k : Nat} {P Q : Vec (den m C) k → Prop} (p : Good P) (q : Good Q) : Good fun v => P v ∧ Q v := fun s hs => hF.and2 (p s hs) (q s hs)
@@ -264,48 +304,136 @@ theorem Settled.good {k : Nat} {T ι : Type} {val : ι → T → Prop} {g : T �
 omit hF in
 theorem filled_const {k : Nat} (v : Vec (den m C) k) : Filled fun _ _ => v := fun i => .inr (.inr ⟨i.get v, fun _ _ => rfl⟩)
 omit hF in
+/-- with places or fixed individuals for the first place, and for the first two -/
+theorem Good.at1 {k : Nat} {P : Vec (den m C) (k + 1) → Prop} (p : Good P) {X : Vec (den m C) k → den m C .ind} (hX : ViewV (den m C) k X) :
+    Good fun v => P (X v, v) := fun s hs => p (fun x y => (X (s x y), s x y)) (hs.cons (hs.view hX))
+omit hF in
+theorem Good.at2 {k : Nat} {P : Vec (den m C) (k + 2) → Prop} (p : Good P) {X Y : Vec (den m C) k → den m C .ind} (hX : ViewV (den m C) k X)
+    (hY : ViewV (den m C) k Y) : Good fun v => P (X v, Y v, v) := fun s hs => p (fun x y => (X (s x y), Y (s x y), s x y)) ((hs.cons (hs.view hY)).cons (hs.view hX))
+omit hF in
 theorem vals_cls (g : den true C (Ty.pred1 .ind) → Prop) (h : One true C g) : Settled (fun (x : C.I) (χ : den true C (Ty.pred1 .ind)) => χ.1 x) g := h.2 rfl _ _ .cls
 omit hF in
 theorem vals_rel (g : den true C (Ty.pred2 .ind .ind) → Prop) (h : One true C g) :
     Settled (fun (p : C.I × C.I) (ρ : den true C (Ty.pred2 .ind .ind)) => ρ.1 p.1 p.2) g := h.2 rfl _ _ .rel
-/-- F{α} comes to Fθ, if θ gives α, and F is a matrix. -/
-theorem holds_cls {F : den true C (Ty.pred1 .ind) → QF (den true C)} (h : Written false F) {P : den true C .ind → QF (den true C)}
+/-- The class x̂φ(x, v), and the relation x̂ŷφ(x, y, v), are there. -/
+def clsAt {k : Nat} {φ : Vec (den true C) (k + 1) → QF (den true C)} (h : Good fun v => holds (φ v)) (v : Vec (den true C) k) : den true C (Ty.pred1 .ind) :=
+  ⟨fun z : C.I => holds (φ (pt z, v)), fun _ => one_of (hF.both (h (fun x _ => (pt x, v)) ((filled_const v).cons (.inl fun _ _ => rfl))))⟩
+def relAt {k : Nat} {φ : Vec (den true C) (k + 2) → QF (den true C)} (h : Good fun v => holds (φ v)) (v : Vec (den true C) k) : den true C (Ty.pred2 .ind .ind) :=
+  have two : C.two fun z w => holds (φ (pt z, pt w, v)) :=
+    h (fun x y => (pt x, pt y, v)) (((filled_const v).cons (t := fun _ y => pt y) (.inr (.inl fun _ _ => rfl))).cons (.inl fun _ _ => rfl))
+  ⟨fun z w : C.I => holds (φ (pt z, pt w, v)), fun _ => ⟨two_of two, fun w => one_of (hF.left two w.1), fun z => one_of (hF.left (hF.swap two) z.1)⟩⟩
+omit hF in
+/-- F{α} comes to Fθ, if θ gives α, and F is predicative. -/
+theorem holds_cls {F : den true C (Ty.pred1 .ind) → QF (den true C)} (h : One true C fun χ => holds (F χ)) {P : den true C .ind → QF (den true C)}
     (θ : den true C (Ty.pred1 .ind)) (e : ∀ x, holds (P x) ↔ ¬¬ θ.1 x.1) : holds (cls P F) ↔ holds (F θ) := by
-  have v := vals_cls _ (written_one hF h)
   refine ⟨fun k => (struct true C).stable _ fun c => (struct true C).holds_ex.mp k fun ⟨χ, k⟩ => ?_, fun k => PStruct.ex_is θ (PStruct.and_is (fun x => (struct true C).holds_iff.mpr (e x).symm) k)⟩
   have ⟨k1, k2⟩ := (struct true C).holds_and.mp k
-  exact (v.same (t := χ) (t' := θ) fun x => Eqv.of_nn (((struct true C).holds_iff.mp (k1 (pt x))).trans (e _))).mpr c k2
-theorem holds_rel {F : den true C (Ty.pred2 .ind .ind) → QF (den true C)} (h : Written false F) {P : den true C .ind → den true C .ind → QF (den true C)}
+  exact ((vals_cls _ h).same (t := χ) (t' := θ) fun x => Eqv.of_nn (((struct true C).holds_iff.mp (k1 (pt x))).trans (e _))).mpr c k2
+omit hF in
+theorem holds_rel {F : den true C (Ty.pred2 .ind .ind) → QF (den true C)} (h : One true C fun χ => holds (F χ)) {P : den true C .ind → den true C .ind → QF (den true C)}
     (θ : den true C (Ty.pred2 .ind .ind)) (e : ∀ x y, holds (P x y) ↔ ¬¬ θ.1 x.1 y.1) : holds (rel P F) ↔ holds (F θ) := by
-  have v := vals_rel _ (written_one hF h)
   refine ⟨fun k => (struct true C).stable _ fun c => (struct true C).holds_ex.mp k fun ⟨χ, k⟩ => ?_, fun k => PStruct.ex_is θ (PStruct.and_is (fun x y => (struct true C).holds_iff.mpr (e x y).symm) k)⟩
   have ⟨k1, k2⟩ := (struct true C).holds_and.mp k
-  exact (v.same (t := χ) (t' := θ) fun p => Eqv.of_nn (((struct true C).holds_iff.mp (k1 (pt p.1) (pt p.2))).trans (e _ _))).mpr c k2
+  exact ((vals_rel _ h).same (t := χ) (t' := θ) fun p => Eqv.of_nn (((struct true C).holds_iff.mp (k1 (pt p.1) (pt p.2))).trans (e _ _))).mpr c k2
+section
+variable {k : Nat}
+omit hF in
+/-- The formulas that define A are good. -/
+abbrev Cls1 {a : Ty} (A : Shape (den true C) k a) : Prop := ∀ φ, A.Cls φ → Good fun v => holds (φ v)
+omit hF in
+abbrev Rel1 {a : Ty} (A : Shape (den true C) k a) : Prop := ∀ φ, A.Rel φ → Good fun v => holds (φ v)
+/-- What an argument stands for, as a function of the places, -/
+def value : {a : Ty} → (A : Shape (den true C) k a) → Cls1 A → Rel1 A → Vec (den true C) k → den true C a
+  | _, .term X _, _, _ => X
+  | _, .cls φ, h, _ => clsAt hF (h φ rfl)
+  | _, .rel φ, _, h => relAt hF (h φ rfl)
+  | _, .fixed c, _, _ => fun _ => c
+/-- g{A} comes to g of that, if g is predicative. -/
+theorem put_value : {a : Ty} → (A : Shape (den true C) k a) → (a1 : Cls1 A) → (a2 : Rel1 A) → {g : den true C a → QF (den true C)} → One true C (fun x => holds (g x)) →
+    (v : Vec (den true C) k) → (holds (A.put g v) ↔ holds (g (value hF A a1 a2 v)))
+  | _, .term _ _, _, _, _, _, _ => Iff.rfl
+  | _, .cls φ, a1, _, _, h, v => holds_cls h (P := fun z => φ (z, v)) (clsAt hF (a1 φ rfl) v) fun _ => ⟨fun k c => c k, (struct true C).stable _⟩
+  | _, .rel φ, _, a2, _, h, v => holds_rel h (P := fun z w => φ (z, w, v)) (relAt hF (a2 φ rfl) v) fun _ _ => ⟨fun k c => c k, (struct true C).stable _⟩
+  | _, .fixed _, _, _, _, _, _ => Iff.rfl
+omit hF in
+/-- `none` stands for the individual that is the other argument. -/
+theorem point {Y : Vec (den true C) k → den true C .ind} (h : ViewV (den true C) k Y) : (i : Option C.I) → ViewV (den true C) k (b := .ind) fun v => pt (i.getD (Y v).1)
+  | none => h
+  | some z => .const (pt z)
+/-- A predicative function of what A stands for is chosen, as a function of the places; -/
+theorem one_value : {a : Ty} → (A : Shape (den true C) k a) → (a1 : Cls1 A) → (a2 : Rel1 A) → {g : den true C a → Prop} → One true C g →
+    Good fun v => g (value hF A a1 a2 v)
+  | _, .term _ hX, _, _, _, h => good_one hF (one_to h) hX
+  | _, .cls φ, a1, _, _, h => (vals_cls _ h).good hF (clsAt hF (a1 φ rfl)) fun z => (a1 φ rfl).at1 (.const (pt z))
+  | _, .rel φ, _, a2, _, h => (vals_rel _ h).good hF (relAt hF (a2 φ rfl)) fun p => (a2 φ rfl).at2 (.const (pt p.1)) (.const (pt p.2))
+  | _, .fixed c, _, _, g, _ => good_const hF (g c)
+/-- and one of what A and B stand for. -/
+theorem two_value : {a b : Ty} → (A : Shape (den true C) k a) → (a1 : Cls1 A) → (a2 : Rel1 A) → (B : Shape (den true C) k b) → (b1 : Cls1 B) → (b2 : Rel1 B) →
+    {g : den true C a → den true C b → Prop} → Two true C g → (∀ y, One true C fun x => g x y) → (∀ x, One true C (g x)) →
+    Good fun v => g (value hF A a1 a2 v) (value hF B b1 b2 v)
+  | _, _, .fixed c, _, _, B, b1, b2, _, _, _, r => one_value hF B b1 b2 (r c)
+  | _, _, .term X hX, a1, a2, .fixed c, _, _, _, _, l, _ => one_value hF (.term X hX) a1 a2 (l c)
+  | _, _, .cls φ, a1, a2, .fixed c, _, _, _, _, l, _ => one_value hF (.cls φ) a1 a2 (l c)
+  | _, _, .rel φ, a1, a2, .fixed c, _, _, _, _, l, _ => one_value hF (.rel φ) a1 a2 (l c)
+  | _, _, .term _ hX, _, _, .term _ hY, _, _, _, h, _, _ => good_two hF (two_to h) hX hY
+  | _, _, .cls φ, a1, _, .cls χ, b1, _, _, h, _, _ =>
+    (h.fns rfl _ _ _ _ .cls .cls).good hF (fun v => (clsAt hF (a1 φ rfl) v, clsAt hF (b1 χ rfl) v)) fun
+      | .inl z => (a1 φ rfl).at1 (.const (pt z))
+      | .inr z => (b1 χ rfl).at1 (.const (pt z))
+  | _, _, .cls φ, a1, _, .rel χ, _, b2, _, h, _, _ =>
+    (h.fns rfl _ _ _ _ .cls .rel).good hF (fun v => (clsAt hF (a1 φ rfl) v, relAt hF (b2 χ rfl) v)) fun
+      | .inl z => (a1 φ rfl).at1 (.const (pt z))
+      | .inr p => (b2 χ rfl).at2 (.const (pt p.1)) (.const (pt p.2))
+  | _, _, .rel φ, _, a2, .cls χ, b1, _, _, h, _, _ =>
+    (h.fns rfl _ _ _ _ .rel .cls).good hF (fun v => (relAt hF (a2 φ rfl) v, clsAt hF (b1 χ rfl) v)) fun
+      | .inl p => (a2 φ rfl).at2 (.const (pt p.1)) (.const (pt p.2))
+      | .inr z => (b1 χ rfl).at1 (.const (pt z))
+  | _, _, .rel φ, _, a2, .rel χ, _, b2, _, h, _, _ =>
+    (h.fns rfl _ _ _ _ .rel .rel).good hF (fun v => (relAt hF (a2 φ rfl) v, relAt hF (b2 χ rfl) v)) fun
+      | .inl p => (a2 φ rfl).at2 (.const (pt p.1)) (.const (pt p.2))
+      | .inr p => (b2 χ rfl).at2 (.const (pt p.1)) (.const (pt p.2))
+  | _, _, .cls φ, a1, _, .term Y hY, _, _, _, h, _, _ =>
+    (h.left rfl _ _ _ .cls .mk).good hF (fun v => (clsAt hF (a1 φ rfl) v, Y v)) fun
+      | .inl i => (a1 φ rfl).at1 (point hY i)
+      | .inr χ => good_one hF (g := fun x => χ.1 x.1) χ.2 hY
+  | _, _, .rel φ, _, a2, .term Y hY, _, _, _, h, _, _ =>
+    (h.left rfl _ _ _ .rel .mk).good hF (fun v => (relAt hF (a2 φ rfl) v, Y v)) fun
+      | .inl p => (a2 φ rfl).at2 (point hY p.1) (point hY p.2)
+      | .inr χ => good_one hF (g := fun x => χ.1 x.1) χ.2 hY
+  | _, _, .term X hX, _, _, .cls φ, b1, _, _, h, _, _ =>
+    (h.right rfl _ _ _ .mk .cls).good hF (fun v => (X v, clsAt hF (b1 φ rfl) v)) fun
+      | .inl i => (b1 φ rfl).at1 (point hX i)
+      | .inr χ => good_one hF (g := fun x => χ.1 x.1) χ.2 hX
+  | _, _, .term X hX, _, _, .rel φ, _, b2, _, h, _, _ =>
+    (h.right rfl _ _ _ .mk .rel).good hF (fun v => (X v, relAt hF (b2 φ rfl) v)) fun
+      | .inl p => (b2 φ rfl).at2 (point hX p.1) (point hX p.2)
+      | .inr χ => good_one hF (g := fun x => χ.1 x.1) χ.2 hX
+end
 /-- Formulas with places for individuals only, with statements about classes and relations -/
-theorem mc_good {k : Nat} {φ : Vec (den true C) k → QF (den true C)} (h : Mc k φ) : Good fun v => holds (φ v) := by
+theorem mc_good {k : Nat} {φ : Vec (den true C) k → QF (den true C)} (h : Mc false k φ) : Good fun v => holds (φ v) := by
   induction h with
   | const p => exact good_const hF _
   | atom _ _ => exact good_const hF False
-  | app1 f i => exact ((good_one hF (one_to (one_fn f)) i).neg hF).neg hF
-  | app2 f i j => exact ((good_two hF f i j).neg hF).neg hF
-  | left f i z => exact ((good_one hF (one_to (one_left f z)) i).neg hF).neg hF
-  | right f z i => exact ((good_one hF (one_to (one_right f z)) i).neg hF).neg hF
+  | app1 f i => exact ((good_one hF (one_to (one_fn f)) (.pos i)).neg hF).neg hF
+  | app2 f i j => exact ((good_two hF (two_to (two_fn f)) (.pos i) (.pos j)).neg hF).neg hF
+  | left f i z => exact ((good_one hF (one_to (one_left f z)) (.pos i)).neg hF).neg hF
+  | right f z i => exact ((good_one hF (one_to (one_right f z)) (.pos i)).neg hF).neg hF
   | neg _ ih => exact ih.neg hF
   | or _ _ ih1 ih2 => exact ((ih1.neg hF).and hF (ih2.neg hF)).neg hF
+  | all hq => cases hq
   | @cls k φ F h _ ih =>
-    -- θ v, the class of the z for which φ(z, v), is given, and F{θ} is built from finitely many of its values
-    let θ (v : Vec (den true C) k) : den true C (Ty.pred1 .ind) := ⟨fun z : C.I => holds (φ (pt z, v)), fun _ => one_of
-      (hF.both (ih (fun x _ => (pt x, v)) ((filled_const v).cons (.inl fun _ _ => rfl))))⟩
-    exact ((vals_cls _ (written_one hF h)).good hF θ fun z s hs => ih (fun x y => (pt z, s x y)) (hs.cons (.inr (.inr ⟨pt z, fun _ _ => rfl⟩)))).congr hF fun v =>
-      Eqv.of (holds_cls hF h (P := fun z => φ (z, v)) (θ v) fun z => ⟨fun k c => c k, (struct true C).stable _⟩).symm
+    have ih1 (χ) (hχ : (Shape.cls (k := k) φ).Cls χ) : Good fun v => holds (χ v) := by cases hχ; exact ih
+    exact (one_value hF (.cls φ) ih1 (fun _ h => h.elim) (written_one hF h)).congr hF fun v => (Eqv.of (put_value hF (.cls φ) ih1 (fun _ h => h.elim) (written_one hF h) v)).symm
   | @rel k φ F h _ ih =>
-    let θ (v : Vec (den true C) k) : den true C (Ty.pred2 .ind .ind) :=
-      have two : C.two fun z w => holds (φ (pt z, pt w, v)) :=
-        ih (fun x y => (pt x, pt y, v)) (((filled_const v).cons (t := fun _ y => pt y) (.inr (.inl fun _ _ => rfl))).cons (.inl fun _ _ => rfl))
-      ⟨fun z w : C.I => holds (φ (pt z, pt w, v)), fun _ => ⟨two_of two, fun w => one_of (hF.left two w.1), fun z => one_of (hF.left (hF.swap two) z.1)⟩⟩
-    exact ((vals_rel _ (written_one hF h)).good hF θ fun p s hs => ih (fun x y => (pt p.1, pt p.2, s x y))
-        ((hs.cons (t := fun _ _ => pt p.2) (.inr (.inr ⟨pt p.2, fun _ _ => rfl⟩))).cons (.inr (.inr ⟨pt p.1, fun _ _ => rfl⟩)))).congr hF fun v =>
-      Eqv.of (holds_rel hF h (P := fun z w => φ (z, w, v)) (θ v) fun z w => ⟨fun k c => c k, (struct true C).stable _⟩).symm
+    have ih2 (χ) (hχ : (Shape.rel (k := k) φ).Rel χ) : Good fun v => holds (χ v) := by cases hχ; exact ih
+    exact (one_value hF (.rel φ) (fun _ h => h.elim) ih2 (written_one hF h)).congr hF fun v => (Eqv.of (put_value hF (.rel φ) (fun _ h => h.elim) ih2 (written_one hF h) v)).symm
+  | @two k a b G A B hG _ _ _ _ a1 a2 b1 b2 =>
+    -- G{A, B} comes to G of what A and B stand for
+    have r (x) : One true C fun y => holds (G x y) := written_one hF (hG.sections.2 x)
+    have l (y) : One true C fun x => holds (G x y) := written_one hF (hG.sections.1 y)
+    refine (two_value hF A a1 a2 B b1 b2 (written_two hF hG) l r).congr hF fun v => (Eqv.of ?_).symm
+    have inner (x) : holds (B.put (G x) v) ↔ holds (G x (value hF B b1 b2 v)) := put_value hF B b1 b2 (r x) v
+    exact (put_value hF A a1 a2 ((l (value hF B b1 b2 v)).congr hF fun x => (Eqv.of (inner x)).symm) v).trans (inner _)
 
 /-! ## The theorems of the systems within the bounds are true there -/
 /-- if what the system admits as a predicative function is one of the structure -/

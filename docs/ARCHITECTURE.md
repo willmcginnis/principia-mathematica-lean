@@ -589,12 +589,14 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   which F!(φ!ẑ, x), F and φ being assigned, is granted as a function of x (`sysAssigned`). What these leave open is settled in further files.
   `Supplied.lean` and `ByHand.lean`: what a description in a premiss makes given, and proofs with matrices. `Renaming.lean`: ✱38·22, ✱38·23 and ✱38·3
   for individuals on the third reading, by putting other letters for letters (`pred_38_3`). `Far.lean`, `FromFacts.lean`, `NotGiven.lean`, `NotGivenClasses.lean`
-  and `NotGivenBoth.lean`: 51 refutations with matrices as functions of functions, in structures where some of D, ᗡ, C, F, sg, gs, R⃗ and R_∈ are
+  and `NotGivenBoth.lean`: 53 refutations with matrices as functions of functions, in structures where some of D, ᗡ, C, F, sg, gs, R⃗ and R_∈ are
   given and others are not. `Closed.lean`, `NoProduct.lean` and `NoImage.lean`: 47 with matrices as functions of individuals, where a product R | S or an image
   R‘‘β is not given. `Contexts.lean`: two extensions of the systems, by F!{x̂(xRy)} as a function of y (`withContexts`) and by all formulas that ∼ and ∨ build from
-  elementary propositions, φ!x, R!(x, y) and F!{ẑφz}, φz being such a formula again (`withStatements`). `LimitContexts.lean`: refutations by meta code, for the
-  first reading so extended. `EmptyGiven.lean`: where α = Λ is given as a function of α, these formulas give every function whose apparent variables are for
-  individuals. `WithContexts.lean`: the 22 propositions that the extensions make theorems (`contexts_37_43`, `statements_34_35`).
+  elementary propositions, φ!x, R!(x, y) and F!{ẑφz}, φz being such a formula again (`withStatements`); and, for the first two readings, a system with functions F
+  of two arguments besides (`withSubstitutions`). `LimitContexts.lean`: refutations by meta code, for the first reading so extended. `EmptyGiven.lean`: where α = Λ
+  is given as a function of α, these formulas give every function whose apparent variables are for individuals. `WithContexts.lean`: the 22 propositions that the
+  extensions make theorems (`contexts_37_43`, `statements_34_35`). `Uniform.lean`: a structure for functions of a class and an individual, in which eleven
+  propositions of ✱38 fail with F of two arguments too (`not_38_1_substitutions`).
 
 ## Models
 

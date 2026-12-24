@@ -95,6 +95,7 @@ import PM.WithoutRed.NotGivenBoth
 import PM.WithoutRed.NoProduct
 import PM.WithoutRed.LimitContexts
 import PM.WithoutRed.WithContexts
+import PM.WithoutRed.Uniform
 
 /-!
   Entry file for Volume I of Principia Mathematica (1910): ✱1–✱97, as far as built (✱1–✱5, ✱9–✱14,

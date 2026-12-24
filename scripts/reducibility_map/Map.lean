@@ -8,7 +8,8 @@
 -- `QThm S` for every S without the class `Reducibility`; the statement of each is made here from the library's own.
 -- Theorems written by hand (PM/WithoutRed/Selected.lean, Periodic.lean, Entries.lean, NoComprehension.lean, Domain.lean,
 -- EveryReading.lean, Tagged.lean, Given.lean, ByHand.lean, Renaming.lean, NotGiven.lean, NotGivenClasses.lean, NotGivenBoth.lean,
--- NoProduct.lean, NoImage.lean, LimitContexts.lean and WithContexts.lean) are used in the same way, for the statement made here.
+-- NoProduct.lean, NoImage.lean, LimitContexts.lean, WithContexts.lean and Uniform.lean) are used in the same way, for the statement made
+-- here.
 -- Each is added to the environment with `addDecl`, and its axioms are collected: any axiom at all is an error.
 import Lean
 import PM
@@ -25,6 +26,7 @@ import PM.WithoutRed.NotGivenBoth
 import PM.WithoutRed.NoProduct
 import PM.WithoutRed.LimitContexts
 import PM.WithoutRed.WithContexts
+import PM.WithoutRed.Uniform
 open Lean Meta Elab Command PM PM.WithoutRed
 open SpareRed (premiss statement)
 
@@ -691,12 +693,15 @@ inductive SystemOf where
   | assigned (third : Bool)
   /-- the system with the statements F!{x̂(xRy)} besides, or, if wide, with all formulas of `St` (PM/WithoutRed/Contexts.lean) -/
   | extended (wide : Bool) (s : SystemOf)
+  /-- for the first two readings, the system with all formulas of `Put` besides: functions F may have two arguments there, and relations for arguments -/
+  | substituted (s : SystemOf)
 def SystemOf.expr (V : Expr) : SystemOf → Expr
   | .matrices => mkApp (mkConst ``sysMatrices) V
   | .onIndividuals => mkApp (mkConst ``sysOnIndividuals) V
   | .within => mkApp2 (mkConst ``sysWithin) V (mkConst ``Apparent.presupposed)
   | .assigned third => mkApp2 (mkConst ``sysAssigned) V (toExpr third)
   | .extended wide s => mkApp2 (mkConst (if wide then ``withStatements else ``withContexts)) V (s.expr V)
+  | .substituted s => mkApp2 (mkConst ``withSubstitutions) V (s.expr V)
 /-- what the system grants at least, and what at most -/
 def SystemOf.bounds : SystemOf → List Name
   | .matrices => [``low_matrices, ``matricesOnly_matrices, ``matrixIndividuals_matrices, ``individualsOnly_matrices, ``matrixPairs_sysMatrices]
@@ -710,7 +715,10 @@ def SystemOf.bounds : SystemOf → List Name
   | .extended true .onIndividuals => [``matricesOnly_onIndividualsStatements, ``firstOrderOnly_onIndividualsStatements]
   | .extended false .within => [``presupposesContexts_withinContexts, ``firstOrderOnly_withinContexts]
   | .extended true .within => [``presupposesContexts_withinStatements, ``firstOrderOnly_withinStatements]
+  | .substituted .matrices => [``matricesOnly_matrixSubstitutions, ``matrixContexts_substitutions, ``individualContexts_matrixSubstitutions]
+  | .substituted .onIndividuals => [``matricesOnly_onIndividualsSubstitutions, ``individualContexts_onIndividualsSubstitutions]
   | .extended _ _ => []
+  | .substituted _ => []
 /-- the theorem t, of the systems within some bound, for this one, if the bounds above have it -/
 partial def SystemOf.instance? (s : SystemOf) (t : Name) : MetaM (Option (Expr × Expr)) := withCurrHeartbeats do
   let rec meets (goal : Expr) : MetaM (Option Expr) := forallTelescope goal.headBeta fun xs g => do
@@ -751,7 +759,7 @@ def SystemOf.check (s : SystemOf) (c : Name) (x : Option Cell) (tag : String) : 
 /-- What becomes of a label N where statements about classes are granted besides as functions of individuals, in the narrower extension (`withContexts`) and in the
     wider (`withStatements`). It stays if one of the refutations is one for the system so extended. If none is, there is a proof by hand in
     PM/WithoutRed/WithContexts.lean, and the label becomes S: in both ("contexts"), or in the wider alone ("statements"). A label S stays (`withContexts_of`,
-    `withStatements_of`). -/
+    `withStatements_of`). On the first two readings a label N that is left has to be one for `withSubstitutions` too, or there is an error. -/
 def SystemOf.withStatementsToo (s : SystemOf) (c : Name) (x : Option Cell) (tag : String) : MetaM (Option String) := withCurrHeartbeats do
   let some x := x | return none
   unless x.v == "N" do return none
@@ -775,8 +783,16 @@ def SystemOf.withStatementsToo (s : SystemOf) (c : Name) (x : Option Cell) (tag 
       record name (← withLocalDecl `V .implicit famTy fun V => do mkForallFVars #[V] (← statementFor c V (e.expr V))) pf
       return false
     throwError "{c}: neither a refutation nor a proof for {e.expr (mkConst ``Unit)}"
+  let further : MetaM Unit := do
+    let e := SystemOf.substituted s
+    if e.bounds.isEmpty then return
+    for r in refuted ++ [hand "_substitutions" ``IndividualContexts "substitutions_hand"] do
+      let some t ← r | continue
+      let some (ty, pf) ← e.instance? t | continue
+      return ← record (`RedMapThm ++ .mkSimple s!"{tag}_substitutions_{c.getString!}") ty pf
+    throwError "{c}: no refutation for {e.expr (mkConst ``Unit)}"
   match ← one false, ← one true with
-  | true, true => return none
+  | true, true => further; return none
   | false, false => return some "contexts"
   | true, false => return some "statements"
   | false, true => throwError "{c}: a proof in the narrower extension alone"

@@ -78,6 +78,7 @@ EXTENDED = """import PM.WithoutRed.LimitContexts
 import PM.WithoutRed.WithContexts
 import PM.WithoutRed.NoProduct
 import PM.WithoutRed.NotGivenClasses
+import PM.WithoutRed.Uniform
 open PM PM.WithoutRed QF
 -- where statements F!{x̂(xRy)} are granted besides: a law with ᗡ in its premiss becomes a theorem on the first reading, one about products does not,
 example := fun V => contexts_37_43 V (withContexts sysMatrices) forContexts_matrixContexts
@@ -98,14 +99,30 @@ example := not_37_712_functions (fun _ => withStatements sysOnIndividuals) fun _
 example := fun V => contexts_37_712 V (withContexts (sysWithin .presupposed)) presupposesContexts_withinContexts
 -- on the second reading nothing changes: what D‘R asks for there is that D be given, which no such statement makes it
 example := not_33_13_functions (fun _ => withStatements sysOnIndividuals) fun _ => matricesOnly_onIndividualsStatements
+-- nor does anything on the first two readings if F may have two arguments, and relations for arguments: ✱37·6 by (x), ✱37·351 by (f), ✱38 by (e)
+example := not_37_6_either.2 (fun _ => withSubstitutions sysMatrices) fun _ => matrixContexts_substitutions
+example := not_37_351_functions (fun _ => withSubstitutions sysOnIndividuals) fun _ => matricesOnly_onIndividualsSubstitutions
+example := not_38_1_substitutions (fun _ => withSubstitutions sysMatrices) fun _ => individualContexts_matrixSubstitutions
+example := not_38_22_substitutions (fun _ => withSubstitutions sysOnIndividuals) fun _ => individualContexts_onIndividualsSubstitutions
+-- F!(x̂(xRy), z) is then given as a function of y and z
+example {V : Ty → Type} (R : V (Ty.pred2 .ind .ind)) (F : V (Ty.pred2 (Ty.pred1 .ind) .ind)) :
+    Rep2 (withSubstitutions (sysMatrices (V := V))) fun y z => cls (fun x => .app2 R x y) fun θ => .app2 F θ z :=
+  .compr2 (S := withSubstitutions sysMatrices) rfl _ (.inr ⟨rfl, .mk (φ := fun v : Vec V 2 => cls (fun x => .app2 R x v.1) fun θ => .app2 F θ v.2.1)
+    (.two F (.cls fun v : Vec V 3 => .app2 R v.1 v.2.1) (.term _ (.pos (.s .z)))
+      (fun _ h => by cases h; exact .two R (.term _ (.pos .z)) (.term _ (.pos (.s .z))) (fun _ h => h.elim) (fun _ h => h.elim) (fun _ h => h.elim) fun _ h => h.elim)
+      (fun _ h => h.elim) (fun _ h => h.elim) fun _ h => h.elim)⟩)
 """
 NOT_EXTENDED = """import PM.WithoutRed.WithContexts
 import PM.WithoutRed.NoProduct
+import PM.WithoutRed.Uniform
 open PM PM.WithoutRed QF
 -- a law about products is neither refuted in the wider extension nor proved in the narrower, by these theorems
 example := not_34_35_pairs (fun _ => withStatements sysMatrices) fun _ => matrixPairs_matrices
 example := fun V => statements_34_35 V (withContexts sysMatrices) forStatements_matrixStatements
 example := fun V => contexts_37_43 V sysMatrices forContexts_matrixContexts
+-- the bound for matrices has not the second reading in it, and that for the first two not the third
+example := not_37_6_either.2 (fun _ => withSubstitutions sysOnIndividuals) fun _ => matrixContexts_substitutions
+example := not_38_1_substitutions (fun _ => withSubstitutions (sysWithin .presupposed)) fun _ => individualContexts_onIndividualsSubstitutions
 """
 GIVEN = """import PM.WithoutRed.Given
 open PM PM.WithoutRed QF
@@ -171,7 +188,7 @@ class TestRelationsMap(unittest.TestCase):
         self.assertEqual(code, 0, out)
         code, out = lean(NOT_EXTENDED)
         self.assertNotEqual(code, 0)
-        self.assertEqual(out.count(": error"), 3, out)
+        self.assertEqual(out.count(": error"), 5, out)
 
     def test_changes_in_the_extensions(self):
         """the data name just the labels N that become S: 18 on the first reading, seven in the narrower extension, and four on the third"""

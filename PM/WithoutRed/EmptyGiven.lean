@@ -143,7 +143,6 @@ end
 /-- Fixed individuals may stand in some of the places. -/
 theorem St.comp {k : Nat} {φ : Vec V k → QF V} (h : St k φ) : ∀ {j : Nat} (θ : Vec V j → Vec V k), (∀ i : Pos k, ViewV V j fun v => i.get (θ v)) → St j fun v => φ (θ v) := by
   induction h with
-  | const p => intro _ _ _; exact .const p
   | atom P h => intro _ _ hθ; exact .atom P (terms_comp hθ h)
   | app1 f h => intro _ _ hθ; exact .app1 f (view_comp hθ h)
   | app2 f h h' => intro _ _ hθ; exact .app2 f (view_comp hθ h) (view_comp hθ h')
