@@ -654,7 +654,8 @@ which the script does not list, bind types too: for example `HEq.rec`, `cast`, `
 script and with the same qualifications, on the code that makes `Style` take V as a parameter (ruling 74):
 no repository statement in the closure binds a type below its leading parameters, no inductive type in
 the closure has a constructor field that holds a type, and a repository value binds one only in the
-generated `.below` of the syntaxes and `PM.F9.PF.noConfusion`. In release 13.1.0 the same script, over 4,769 derivation theorems and a closure of 8,753 constants, finds more. The
+generated `.below` of the syntaxes and `PM.F9.PF.noConfusion`. In release 13.1.0 the same script, over
+4,769 derivation theorems and a closure of 8,753 constants, finds more. The
 repository statements that bind a type are those of `PM.Signif.replace_word` and `PM.Signif.Stands.form`
 (PM/Types/IndexArithmetic.lean), of one auxiliary that Lean generates for the second, and of two that it generates for
 `PM.F9.mem_map_inv` (PM/Found9/Expr.lean). The values that bind one are the generated `.below` of the syntaxes, of the
