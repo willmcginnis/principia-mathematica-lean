@@ -12,10 +12,11 @@ one](#the-six-with-a-general-φ-or-f).
 **Words used below.** A *kind* is a type of terms, or the classes of things of a kind (Cls τ), or the relations of
 things of one kind to things of another (Rel τ σ). τ, σ and υ stand for any kinds, equal or not. A formula *can be read*
 at given kinds if its parts then fit together. PM's *real* letters are the free ones, its *apparent* letters the bound
-ones. *True* means: a theorem in every system with ✱12·1 and ✱12·11, for all admissible values of the letters. Values
-are *admissible* if every letter has one, and if the system proves of the value of each letter for a class or a relation
-that it is identical with one given by a predicative function. So PM would have it: typically ambiguous formulae "must
-not be admitted unless every significant interpretation is true" (Vol. II, p. 12).
+ones. *True* means: a theorem in every proof system of this library with ✱12·1 and ✱12·11, for all admissible values of
+the letters. Values are *admissible* if every letter, even one absent from the formula, has a value, and if the system
+proves of the value of each letter for a class or a relation that it is identical with one given by a predicative
+function. So PM would have it: typically ambiguous formulae "must not be admitted unless every significant
+interpretation is true" (Vol. II, p. 12).
 
 **What is proved**
 
@@ -23,16 +24,17 @@ not be admitted unless every significant interpretation is true" (Vol. II, p. 12
    the same typical determination for x and for y": the types that it leaves open are to be settled, both times in the
    same way. If φx and φy are values of φẑ under one determination, y ∈ t'x can be read and is true. If they are values
    under two, y ∈ t'x can be read just when the two give ẑ one kind. For φx . ∼φy (✱63·104) it is the same. ✱63·107 goes
-   from (x) . φx to φy. This step is right if every sign of φẑ keeps its type, and it can fail if only ẑ does
-   ([example](#what-63107-needs)).
+   from (x) . φx to φy. If (x) . φx is a theorem and φy is a value under the same determination, φy is a theorem for the
+   same admissible values. To keep only the kind of ẑ is not enough ([example](#what-63107-needs)).
 2. *The 109.* For 109 transcribed propositions Lean checks which kinds of the real letters are necessary and sufficient
    for the formula to be read, and that they settle the kinds of its apparent letters. Each can be read at some kinds,
    and 106 are true wherever they can be read. For ✱63·18, ✱63·181 and ✱63·382 the system proves each equivalent to ∃!V
    at the type in question. PM takes the existence that ✱24·52 asserts to be implicit in the use of a real variable (p.
    239).
-3. *✱65.* Its eleven propositions are about "typically ambiguous symbols" (p. 434). They are true wherever they can be
-   read, also if each occurrence of such a symbol may have a type of its own. In ✱65·15 the R's of the two identities
-   may then differ in type ([below](#65-one-symbol-with-several-determinations)).
+3. *✱65.* Its eleven propositions are about "typically ambiguous symbols" (p. 434). Each occurrence of such a symbol may
+   have a type of its own. Provided occurrences of the same type have the same value, all eleven propositions are true
+   wherever they can be read. In ✱65·15 the R's of the two identities may then differ in type
+   ([below](#65-one-symbol-with-several-determinations)).
 4. *Three citations.* The Dem.s of ✱63·391, ✱64·62 and ✱64·63 each cite a proposition for a part of it. That part can be
    read at all the types they need, and the whole cannot ([below](#three-citations-of-which-a-part-is-used)).
 
@@ -53,9 +55,10 @@ inference fails. All this is about symbols. PM says of its own propositions on t
 largely from the fact that they can be interpreted as dealing with the symbols rather than directly with the objects
 denoted by the symbols" (Vol. II, p. 35).
 
-**Nothing of ✱63 to ✱65 counts as proved.** These chapters are not formalized ([PROGRESS.md](PROGRESS.md)). The proofs
-for 93 of the 109 repeatedly use one fact: t'x, t₀'α, t₁'κ and the others stand, wherever they can be read, for the
-class of everything of their kind. Beside it they use rules for sums, products, subrelations and witnesses.
+These results concern the significance and truth of the transcriptions. The project counts no proposition of these
+chapters as formalized ([PROGRESS.md](PROGRESS.md)). The proofs for 93 of the 109 repeatedly use one fact: t'x, t₀'α,
+t₁'κ and the others stand, wherever they can be read, for the class of everything of their kind. Beside it they use
+rules for sums, products, subrelations and witnesses.
 
 The Lean files are `PM/Types/RangeOfSignificance.lean` (the six), `PM/Types/Star63To65.lean` (the table),
 `PM/Types/Star63To65Notes.lean` (definitions, ✱65, citations), and `PM/Types/KindConditions.lean` and
@@ -74,7 +77,7 @@ can be read for one kind of z at most. The words are explained below the table.
 |---|---|---|---|---|
 | ✱63·13 | φx . φy . ⊃ . y ∈ t'x | If φx and φy are values of φẑ under one determination, y ∈ t'x can be read and is true. Under two, it can be read just when both give ẑ one kind. | If φẑ fixes the kind of z and φx . φy can be read, y ∈ t'x can be read and is true. | `values_of_one`, `values_of_two`; `same_type`, `same_type_iff` |
 | ✱63·104 | φx . ∼φy . ⊃ . y ∈ t'x | The same. | The same, with φx . ∼φy for φx . φy. | `values_of_one`; `same_type` |
-| ✱63·12 | φx ∨ ∼φx . ⊃ : φy ∨ ∼φy . ≡<sub>y</sub> . y ∈ t'x | If φx is a value of φẑ under a given determination, φy is one just when y ∈ t'x can be read. | If φẑ fixes the kind of z and φx can be read, φy can be read just when y ∈ t'x can. | `range_of_one`; `range_is_type` |
+| ✱63·12 | φx ∨ ∼φx . ⊃ : φy ∨ ∼φy . ≡<sub>y</sub> . y ∈ t'x | Suppose φx is a value under a given determination, and everything in y keeps its kinds under it. Then φy is a value under it just when y ∈ t'x can be read. | If φẑ fixes the kind of z and φx can be read, φy can be read just when y ∈ t'x can. | `range_of_one`; `range_is_type` |
 | ✱63·107 | (x) . φx : f(φy) : ⊃ . φy | If (x) . φx is a theorem under a determination of φẑ, and φy is a value under the same one, φy is a theorem under it. | If (x) . φx is a theorem, φẑ fixes the kind of its argument, and φy occurs in a formula that can be read, φy is a theorem. | `true_value`, `true_part_of_one`; `true_part`, `everywhere63_107` |
 | ✱63·108 | f(y ∈ t'x) . ⊃ . y ∈ t'x | | If y ∈ t'x occurs in a formula that can be read, it is a theorem. | `use63_108`, `true_type_part` |
 | ✱63·109 | f(y ∈ t₀'α) . ⊃ . y ∈ t₀'α | | If y ∈ t₀'α occurs in a formula that can be read, it is a theorem. | `use63_109`, `true_member_part` |
@@ -100,9 +103,10 @@ a and y = a are values of one function ẑ = a, because here the presence of a r
 **Determination and value.** A *determination* of φẑ (`Determination`) settles what the formula leaves open: the kind of
 ẑ, those of the apparent letters, and those of its V, Λ, 1, 2 and ι. The other letters keep the kinds they have. φx is a
 *value* of φẑ under a determination (`Value`) if x is of the kind that this gives to ẑ, and everything in x keeps its
-kinds. Then φx itself can be read under the determination (`Value.compat`). And if x is a letter, φx is a value under
-some determination just when it can be read, the real letters keeping their kinds (`value_iff`). For example, V ∈ V is a
-value of ẑ ∈ V only if the first V may have another type than the second (`check_value_univ`).
+kinds. Then φx itself can be read under the determination (`Value.compat`). And if x is a letter other than z and nowhere
+bound in φẑ, φx is a value under some determination just when it can be read, the real letters keeping their kinds
+(`value_iff`). For example, V ∈ V is a value of ẑ ∈ V only if the first V may have another type than the second
+(`check_value_univ`).
 
 If φx and φy are values under one determination, x and y are of one kind. So y ∈ t'x can be read, and it is true, as
 everything of the kind of x is in t'x (`values_of_one`). With two determinations y ∈ t'x can be read just when the two
@@ -114,7 +118,10 @@ comes from our notation, where a V has a number and an apparent letter has a nam
 
 - φẑ is *typically determinate* (`Determinate`) if it has one determination at most: when its real letters have their
   kinds, nothing in it is left open. This is how we read PM. "When the meaning has been assigned to a symbolic form and
-  a propositional function thereby obtained, all ambiguity of type has vanished" (Vol. II, p. xv).
+  a propositional function thereby obtained, all ambiguity of type has vanished" (Vol. II, p. xv). This test is applied
+  after deciding which occurrences must have one type. In ẑ ∈ V . a ∈ V the kind of a settles that of ẑ if the two V's
+  have one number, and not if each has its own (`check_numbering`). PM's general convention does not require them to
+  have one (Vol. II, p. 12).
 - It is *determinate in its argument* (`DeterminateArgument`) if all its determinations give ẑ one kind. Something else
   in it may be open.
 - It *fixes the kind of z* (`FixesKind`) if it can be read for one kind of z at most, once all its other letters and
@@ -140,17 +147,19 @@ needed.
 
 ### What ✱63·107 needs
 
-The step from (x) . φx to φy is right if one determination is kept in every sign of φẑ (`true_value`). A typically
-determinate φẑ has only one. To be determinate in its argument is not enough. Take z = a . ∃!2. The kind of z is settled
-by a, but the type of 2 is open. Let a be the only individual.
+The step from (x) . φx to φy is right if φy is a value of φẑ under the same determination (`true_value`). Every sign of
+φẑ then keeps its type. A typically determinate φẑ that can be read has only one determination. To be determinate in its
+argument is not enough. Take z = a . ∃!2. The kind of z is settled by a, but the type of 2 is open. Let a be the only
+individual.
 
 - If 2 is the class of couples of classes of individuals, there are couples, since Λ and V are two such classes. Then
   (z) . z = a . ∃!2 is a theorem, and a = a . ∃!2 is one.
 - If 2 is the class of couples of individuals, there are none. Then ∼(a = a . ∃!2) is a theorem.
 
 In both cases a is of the kind of ẑ. So from (z) . φz with the first determination one may not go on to φa with the
-second (`check_couples`, for every system with ✱12·1 and ✱12·11 over the variables of a structure with one individual).
-PM would speak of two functions: "if a symbolic form contains symbols of ambiguous type it represents different
+second (`check_couples`). The proof uses the variables of the structure `oneModel`, with one individual. In every library
+system over these variables with ✱12·1 and ✱12·11 the first two assertions are theorems for all admissible values, and
+the negation in the second case is a theorem for all values. PM would speak of two functions: "if a symbolic form contains symbols of ambiguous type it represents different
 propositional functions according as the types of its ambiguous symbols are differently adjusted" (Vol. II, p. xv).
 
 In one formula of ours every sign has one kind throughout. There ✱63·107 can fail in another way, if φẑ does not even
@@ -161,16 +170,16 @@ this is not a case that PM's condition allows.
 
 ### What our notation builds in
 
-If φx . φy is written as one formula, the two φ's have one determination already, but for the kind of ẑ
-(`values_in_one_formula`). So from x ∈ V . y ∈ V we may go on to y ∈ t'x, because the two V's are one. If each V has a
+If z occurs in neither x nor y and φx . φy can be read as one formula, the two φ's have one determination already, but
+for the kind of ẑ (`values_in_one_formula`). So from x ∈ V . y ∈ V we may go on to y ∈ t'x, because the two V's are one. If each V has a
 number of its own, or if the second φ has another apparent letter in the place of w in (∃w) . w = ẑ, φx . φy can be read
 where y ∈ t'x cannot (`check_two_determinations63_13`).
 
 For two different letters x and y that do not occur in φẑ, the step from φx . φy to y ∈ t'x is right for all kinds of x
 and y if and only if φẑ fixes the kind of z (`same_type_iff`; with one letter for both it is always right,
 `check_one_letter`). This is little more than the definition. What it adds is that φx can be read just when φẑ can be
-read of things of the kind of x (`compat_at`). Given a checked list of the kinds at which φẑ can be read, with z first
-and no letter twice, `fixesKind_iff` decides whether φẑ fixes the kind of z under every assignment.
+read of things of the kind of x (`compat_at`). Given a checked list of the kinds at which φẑ can be read, with z first,
+no letter listed twice and no number of an ambiguous sign listed twice, `fixesKind_iff` decides whether φẑ fixes the kind of z under every assignment.
 `determinate_of_settled` is a test for its being typically determinate.
 
 ### The truth of φx and φy
@@ -205,8 +214,9 @@ required by the conditions of significance, that it is to receive the same typic
 
 So in the eleven propositions of ✱65 each occurrence of the ambiguous symbol (β in ✱65·13, γ in ✱65·14, R in the others)
 gets a letter here, with a kind and a value of its own. Of the values one thing is asked: occurrences of one kind have
-one value, because at one type the symbol has one meaning. With this the eleven are true wherever they can be read
-(`occurrences_true`). If one letter is put for all the occurrences, they become the formulas of the table
+one value. We take this as a condition on what stands for the ambiguous symbol. With it the eleven are true wherever
+they can be read (`occurrences_true`). Without it ✱65·14 is not a theorem for all admissible values: its two γ's must be
+of one kind, but one might be V and the other Λ (`check_one_value`). If one letter is put for all the occurrences, they become the formulas of the table
 (`check_occurrences_rows`).
 
 In ten of the eleven the formula itself requires one kind for all the occurrences (`occurrence_kinds`). ✱65·15 does not:

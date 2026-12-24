@@ -270,9 +270,9 @@ On PM itself:
   theorem at each assignment at which it can be read.
 - G. Landini, ["Principia and z-Principia: Some new work on
   Infinity"](https://bertrandrussellsociety.org/wp-content/uploads/2022/10/bulletin2022spring-1.pdf#page=24), *The
-  Bertrand Russell Society Bulletin* 165 (2022), pp. 22–28. He gives ✱63·01, ✱63·02, ✱65·01 and others ("These are just
-  universal classes") and puts simple type indices into ✱63·01. "Relative type notations", he says, "must not be
-  conflated with simple type indices which may be suppressed under conventions of typical ambiguity" (p. 24).
+  Bertrand Russell Society Bulletin* 165 (2022), pp. 22–28. He gives definitions from ✱63 and ✱65, identifies the
+  relative types with universal classes, and restores simple type indices to ✱63·01. "Relative type notations", he says,
+  "must not be conflated with simple type indices which may be suppressed under conventions of typical ambiguity" (p. 24).
 
 Our question about ✱63 to ✱65 is which assignments are necessary and sufficient for each formula, as transcribed, under
 the rules stated on this page.
