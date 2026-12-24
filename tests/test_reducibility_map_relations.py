@@ -78,7 +78,7 @@ EXTENDED = """import PM.WithoutRed.LimitContexts
 import PM.WithoutRed.WithContexts
 import PM.WithoutRed.NoProduct
 import PM.WithoutRed.NotGivenClasses
-import PM.WithoutRed.Uniform
+import PM.WithoutRed.RenamingMatrices
 open PM PM.WithoutRed QF
 -- where statements F!{x̂(xRy)} are granted besides: a law with ᗡ in its premiss becomes a theorem on the first reading, one about products does not,
 example := fun V => contexts_37_43 V (withContexts sysMatrices) forContexts_matrixContexts
@@ -99,30 +99,75 @@ example := not_37_712_functions (fun _ => withStatements sysOnIndividuals) fun _
 example := fun V => contexts_37_712 V (withContexts (sysWithin .presupposed)) presupposesContexts_withinContexts
 -- on the second reading nothing changes: what D‘R asks for there is that D be given, which no such statement makes it
 example := not_33_13_functions (fun _ => withStatements sysOnIndividuals) fun _ => matricesOnly_onIndividualsStatements
--- nor does anything on the first two readings if F may have two arguments, and relations for arguments: ✱37·6 by (x), ✱37·351 by (f), ✱38 by (e)
-example := not_37_6_either.2 (fun _ => withSubstitutions sysMatrices) fun _ => matrixContexts_substitutions
-example := not_37_351_functions (fun _ => withSubstitutions sysOnIndividuals) fun _ => matricesOnly_onIndividualsSubstitutions
-example := not_38_1_substitutions (fun _ => withSubstitutions sysMatrices) fun _ => individualContexts_matrixSubstitutions
-example := not_38_22_substitutions (fun _ => withSubstitutions sysOnIndividuals) fun _ => individualContexts_onIndividualsSubstitutions
--- F!(x̂(xRy), z) is then given as a function of y and z
-example {V : Ty → Type} (R : V (Ty.pred2 .ind .ind)) (F : V (Ty.pred2 (Ty.pred1 .ind) .ind)) :
-    Rep2 (withSubstitutions (sysMatrices (V := V))) fun y z => cls (fun x => .app2 R x y) fun θ => .app2 F θ z :=
-  .compr2 (S := withSubstitutions sysMatrices) rfl _ (.inr ⟨rfl, .mk (φ := fun v : Vec V 2 => cls (fun x => .app2 R x v.1) fun θ => .app2 F θ v.2.1)
-    (.two F (.cls fun v : Vec V 3 => .app2 R v.1 v.2.1) (.term _ (.pos (.s .z)))
-      (fun _ h => by cases h; exact .two R (.term _ (.pos .z)) (.term _ (.pos (.s .z))) (fun _ h => h.elim) (fun _ h => h.elim) (fun _ h => h.elim) fun _ h => h.elim)
-      (fun _ h => h.elim) (fun _ h => h.elim) fun _ h => h.elim)⟩)
+-- ✱38·2, and on the third reading ✱38·22·23·3, stay theorems, with other letters for letters
+example {V : Ty → Type} (hV : Letters (V .ind)) := matrices_38_2 (letteredLow_statements V hV)
+example {V : Ty → Type} (hV : Letters (V .ind)) := pred_38_3 (lettered_statements V hV)
 """
 NOT_EXTENDED = """import PM.WithoutRed.WithContexts
 import PM.WithoutRed.NoProduct
-import PM.WithoutRed.Uniform
 open PM PM.WithoutRed QF
 -- a law about products is neither refuted in the wider extension nor proved in the narrower, by these theorems
 example := not_34_35_pairs (fun _ => withStatements sysMatrices) fun _ => matrixPairs_matrices
 example := fun V => statements_34_35 V (withContexts sysMatrices) forStatements_matrixStatements
 example := fun V => contexts_37_43 V sysMatrices forContexts_matrixContexts
--- the bound for matrices has not the second reading in it, and that for the first two not the third
-example := not_37_6_either.2 (fun _ => withSubstitutions sysOnIndividuals) fun _ => matrixContexts_substitutions
-example := not_38_1_substitutions (fun _ => withSubstitutions (sysWithin .presupposed)) fun _ => individualContexts_onIndividualsSubstitutions
+"""
+CLASSES = """import PM.WithoutRed.RenamingClasses
+import PM.WithoutRed.FiniteValuesByHand
+import PM.WithoutRed.CountableValues
+import PM.WithoutRed.FirstOrderImages
+import PM.WithoutRed.ClosedClasses
+import PM.WithoutRed.Uniform
+open PM PM.WithoutRed QF
+-- where classes and relations of individuals may be arguments: F!{x̂(xRy)} as a function of R, and F!(x̂(xRy), z) as one of y and z
+example {V : Ty → Type} (F : V (Ty.pred1 (Ty.pred1 .ind))) (y : V .ind) :
+    Rep1 (withClasses (sysMatrices (V := V))) fun R : V (Ty.pred2 .ind .ind) => cls (fun x => .app2 R x y) fun θ => .app1 F θ :=
+  forClasses_matrices.one (φ := fun e : Env V [Ty.pred2 .ind .ind] => cls (fun x => .app2 e.1 x y) fun θ => .app1 F θ)
+    (.cls F (.app2 (.place (.s .z)) (.place .z) (.const y) (.inr rfl)))
+example {V : Ty → Type} (R : V (Ty.pred2 .ind .ind)) (F : V (Ty.pred2 (Ty.pred1 .ind) .ind)) :
+    Rep2 (withClasses (sysMatrices (V := V))) fun y z => cls (fun x => .app2 R x y) fun θ => .app2 F θ z :=
+  forClasses_matrices.two (φ := fun e : Env V [.ind, .ind] => cls (fun x => .app2 R x e.1) fun θ => .app2 F θ e.2.1)
+    (.two (.cls fun e : Env V [.ind, .ind, .ind] => .app2 R e.1 e.2.1) (.spot (fun e => e.2.1) (.place (.s .z))) (.const F)
+      (fun _ e => e ▸ .app2 (.const R) (.place .z) (.place (.s .z)) (.inr rfl)) (fun _ => False.elim) (fun _ => False.elim) fun _ => False.elim)
+-- what becomes a theorem on the first two readings, by hand and by the search; and where D is given, ᗡ is
+example := fun V => classes_37_712 V (withClasses sysMatrices) forClasses_matrices
+example := fun V => classes_37_24 V (withClasses sysOnIndividuals) forClasses_onIndividuals
+example : isTheorem% q33_51 ForClasses := classes% q33_51
+example {V : Ty → Type} {S : Sys V} (hS : ForClasses S) : QThm S (imp (GivenD V .ind .ind) (GivenConvD V .ind .ind)) :=
+  qsyl (EmptyGiven.of_D hS.low) (hS.under convD_individuals)
+-- on the first reading also what becomes one with statements about classes as functions of individuals
+example := fun V => statements_34_35 V (withClasses sysMatrices) forStatements_matrixClasses
+-- ✱38·2 for each ♀ that meets the condition, with matrices, and with classes and relations as arguments; and for any ♀ on the second reading
+example {V : Ty → Type} (hV : Letters (V .ind)) := matrices_38_2 (letteredLow_matrices V hV)
+example {V : Ty → Type} (hV : Letters (V .ind)) := matrices_38_2 (letteredLow_classes V hV)
+example {V : Ty → Type} := individuals_38_2 (S := withClasses (sysOnIndividuals (V := V))) forIndividuals_onIndividuals.withClasses
+-- what fails on both: in the structures with finitely many values, with countably many, with first-order formulas, and in that of ✱38
+example := (falls% q33_13 [1] 0) (fun _ => withClasses sysMatrices) fun _ => classesOnly_matrices
+example := (falls% q33_13 [1] 0) (fun _ => withClasses sysOnIndividuals) fun _ => classesOnly_onIndividuals
+example := not_33_44_classes (fun _ => withClasses sysOnIndividuals) fun _ => classesOnly_onIndividuals
+example := not_32_2_classes (fun _ => withClasses sysOnIndividuals) fun _ => classesOnly_onIndividuals
+example := not_37_5_classes (fun _ => withClasses sysOnIndividuals) fun _ => individualClasses_onIndividuals
+example := not_38_1_classes (fun _ => withClasses sysMatrices) fun _ => individualClasses_matrices
+-- and on the first alone
+example := (firstFails% q34_21) (fun _ => withClasses sysMatrices) fun _ => matrixClasses_matrices
+-- ✱33·13 is a theorem again on the second reading, if x̂{(∃y) . xRy} may be the argument of F! too
+example {V : Ty → Type} {S : Sys V} (hS : ForClasses S) (hd : ∀ R : V (Ty.pred2 .ind .ind), Rep1 S (domOf R))
+    (h : ∀ F : V (Ty.pred1 (Ty.pred1 .ind)), Rep1 S fun R : V (Ty.pred2 .ind .ind) => cls (domOf R) fun θ => .app1 F θ) :
+    ∀ (R : V (Ty.pred2 .ind .ind)) (x : V .ind), QThm S (iff (descCls (𝐃 ʻ pf2 R) fun γ => x ∈ γ) (ex fun y => relHolds x (pf2 R) y)) := back_33_13 hS hd h
+example {V : Ty → Type} : ∀ R : V (Ty.pred2 .ind .ind), Rep1 (withClasses (sysOnIndividuals (V := V))) (domOf R) :=
+  fun R => QThm.mono (S := sysOnIndividuals) (S' := withClasses sysOnIndividuals) id id (fun _ h => Or.inl h) (fun _ h => Or.inl h) (dom_onIndividuals R)
+"""
+NOT_CLASSES = """import PM.WithoutRed.FiniteValuesByHand
+import PM.WithoutRed.ClosedClasses
+import PM.WithoutRed.Uniform
+open PM PM.WithoutRed QF
+-- a law with images is no theorem of the narrower extension by the proof for classes and relations as arguments
+example := fun V => classes_37_24 V (withStatements sysMatrices) forClasses_matrices
+-- the bound for the first reading has not the second in it, and that for the first two not the third
+example := (firstFails% q34_21) (fun _ => withClasses sysOnIndividuals) fun _ => matrixClasses_matrices
+example := not_38_1_classes (fun _ => withClasses (sysWithin .presupposed)) fun _ => individualClasses_onIndividuals
+-- what is a theorem is not refuted, and what fails is not proved
+example := falls% q33_51 [1] 0
+example := classes% q33_13
 """
 GIVEN = """import PM.WithoutRed.Given
 open PM PM.WithoutRed QF
@@ -188,7 +233,23 @@ class TestRelationsMap(unittest.TestCase):
         self.assertEqual(code, 0, out)
         code, out = lean(NOT_EXTENDED)
         self.assertNotEqual(code, 0)
+        self.assertEqual(out.count(": error"), 3, out)
+
+    def test_classes(self):
+        """what the page says of the first two readings if classes and relations of individuals may be arguments"""
+        code, out = lean(CLASSES)
+        self.assertEqual(code, 0, out)
+        code, out = lean(NOT_CLASSES)
+        self.assertNotEqual(code, 0)
         self.assertEqual(out.count(": error"), 5, out)
+
+    def test_counts_with_classes(self):
+        """39 of what fails on the first reading and 21 of what fails on the second are theorems if classes and relations may be arguments"""
+        rows = json.loads((DATA / "reducibility_map_relations.json").read_text(encoding="utf-8"))
+        became = {k: [r["name"] for r in rows if r[k]["v"] == "N" and r[c]["v"] == "S"] for k, c in (("P1", "C1"), ("P2", "C2"))}
+        self.assertEqual({k: len(names) for k, names in became.items()}, {"P1": 39, "P2": 21})
+        self.assertLess(set(became["P2"]), set(became["P1"]))
+        self.assertEqual({k: sum(r[k]["v"] == "N" for r in rows) for k in ("P1", "C1", "P2", "C2", "P3")}, {"P1": 336, "C1": 297, "P2": 251, "C2": 230, "P3": 14})
 
     def test_changes_in_the_extensions(self):
         """the data name just the labels N that become S: 18 on the first reading, seven in the narrower extension, and four on the third"""

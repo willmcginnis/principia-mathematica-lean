@@ -125,8 +125,13 @@ class as apparent variable, a function of φ!ẑ with an apparent relation, whic
 of a class with an apparent class where apparent variables for functions are not granted. Where statements
 F!{x̂(xRy)} are granted besides as functions of y, ✱37·43 must be a theorem on the first reading and ✱34·35 not; where
 they are granted with formulas for R too, ✱34·35 as well. ✱34·21, ✱37·6 and ✱37·712 must still fail there, ✱33·13 on the
-second reading, and ✱37·351 on all three, while ✱37·712 becomes a theorem on the third. Three of these claims must be
-refused for a system that they are not about. And the data must name just the labels that change in the two extensions.
+second reading, and ✱37·351 on all three, while ✱37·712 becomes a theorem on the third, and ✱38·2 and ✱38·3 stay
+theorems there. Three of these claims must be refused for a system that they are not about, and the data must name just
+the labels that change in the two extensions. Where classes and relations of individuals may be arguments, ✱37·24 and
+✱37·712 must be theorems on the first two readings, ✱33·51 by the search, and ✱38·2 for every ♀ that meets the condition
+of ✱38; ✱33·13, ✱33·44, ✱32·2, ✱37·5 and ✱38·1 must fail there, each in its structure, and ✱34·21 on the first. ✱33·13 must be a
+theorem again if a class defined with an apparent variable may be an argument too. Five false claims must be refused, among
+them a refutation of ✱33·51 and a proof of ✱33·13.
 
 `test_external_checkers.py` also guards a tool: the scan of the export that `scripts/external_checkers.py`
 runs beside con-leche and nanoda ([docs/VERIFICATION.md](../docs/VERIFICATION.md#external-checkers)). On
