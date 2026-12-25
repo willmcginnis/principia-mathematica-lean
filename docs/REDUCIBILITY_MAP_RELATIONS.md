@@ -923,7 +923,8 @@ about every choice of systems, one for each family, that meet the condition in t
 ### The structures
 
 Each refutation is a structure in which all theorems of the systems that meet a condition are true, and the proposition is false. The table names
-the condition, and the one property of the structure that the refutations use.
+the condition, and the one property of the structure that the refutations use. In `Entries`, `Far`, `FiniteValues` and `Twofold` the individuals
+are the numbers 0, 1, 2, …; in `Limit`, `Exchange` and `Uniform` they are c, a₀, a₁, a₂, … and b₀, b₁, b₂, ….
 
 | Structure | Condition | The property |
 |---|---|---|
