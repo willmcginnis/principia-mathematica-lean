@@ -111,7 +111,7 @@ which are still open. One example is from the Preface: the explanation of types 
 slightly" from that in ✱12, which "is stricter" (p. viii). The two definitions of "predicative" (p. 56 and p. 172) do
 differ on some functions PM writes, though with the axiom of reducibility they derive the same theorems (row B4).
 
-Five pages are about the axioms of reducibility themselves:
+Six pages are about the axioms of reducibility themselves:
 
 - [docs/CLASSES_GIVE_REDUCIBILITY.md](docs/CLASSES_GIVE_REDUCIBILITY.md): PM remarks that the axiom can be proved if there
   are classes (p. 60). It can, if every function determines a class, if "x belongs to α" is of the lowest order for x, and if
@@ -128,6 +128,10 @@ Five pages are about the axioms of reducibility themselves:
   the 471 propositions are not theorems. A second count for the first two readings grants more, above all statements about
   classes and relations of individuals. Its numbers are 297 and 230. The page says
   [exactly what is granted](docs/REDUCIBILITY_MAP_RELATIONS.md#exactly-what-is-granted).
+- [docs/PM_RAMIFIED.md](docs/PM_RAMIFIED.md): 36 selected propositions of ✱13 and ✱14, on identity and descriptions. 22 can
+  still be proved when the axiom is replaced by what it says of the simplest formulas only. The other 14 cannot, if their
+  letters stand for functions whose order is not stated. What the 14 have in common is ✱13·101: if x = y, then what holds
+  of x holds of y. The proofs are written out in two files, which three short independent programs check.
 - [docs/MATHEMATICAL_INDUCTION.md](docs/MATHEMATICAL_INDUCTION.md): in the second edition (1925) Russell argues that
   mathematical induction can do without the axiom, if the classes in its definition are of the fifth order. For relations
   between individuals no order is enough in two systems that have the types of the first edition and in which we grant,

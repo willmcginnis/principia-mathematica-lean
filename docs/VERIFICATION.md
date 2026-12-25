@@ -410,12 +410,15 @@ and con-agua's theorems go back to con-leche's, so these are three programs and 
 con-ron's theorem, in the version that was run, uses one axiom besides Lean's three. Con-ron's authors have since
 removed it; the companion project did not build a version without it. These runs do not establish the hypotheses of the checkers' theorems.
 
-On release 12.0.0 it has published this ([its
-report](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#release-1200-of-the-principia-formalization)),
-after [a yes for release 11.0.0](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#files-with-leans-own-axioms):
+On release 13.0.0 it has published this ([its
+report](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#release-1300-of-the-principia-formalization)),
+after a yes for [release 11.0.0](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#files-with-leans-own-axioms)
+and one for [release 12.0.0](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#release-1200-of-the-principia-formalization):
 
-> With ten times the usual work budget `proved-core verify` says yes, at the bound 4, to one file with 7,190 of the 7,235 theorems
-> of release 12.0.0. All 1,844 numbered propositions of volume I that this release proves, by its own count, are in it.
+> With ten times the usual work budget `proved-core verify` says yes, at the bound 4, to one file with 7,848 of the 7,908
+> theorems of the Principia formalization's release 13.0.0, all 2,026 numbered propositions of volume I that this release
+> proves, by its own count, among them. That is measured, by a run of the compiled program. At the usual budget it declines
+> this file.
 
 The theorems are theorem records of our own modules, generated lemmas and self-checks included. The bound is on universe levels. To
 read this rightly:
