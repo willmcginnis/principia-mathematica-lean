@@ -235,7 +235,7 @@ theorem same_with_axioms (st : Style V) (w : Apparent) (p : QF V) :
   ⟨⟨of_axioms (S := Sys.full sysMatrices.style) (fun _ _ _ _ h => h.1) fun _ _ _ _ _ h => h.1, back⟩,
     ⟨of_axioms (S := Sys.full sysOnIndividuals.style) (fun _ _ _ _ h => h.1) fun _ _ _ _ _ h => h.1, back⟩,
     ⟨of_axioms (S := Sys.full (sysWithin w).style) (fun _ _ _ _ h => h.1) fun _ _ _ _ _ h => h.1, back⟩⟩
-/-- On the second reading matrices are granted, as on the first. So whatever is proved from this alone (`Low false`) holds on both. -/
+/-- The system of the second reading grants the restricted matrices (`Low false`), as that of the first does. So what is proved from this alone holds on both. -/
 theorem low_onIndividuals : Low false (sysOnIndividuals (V := V)) :=
   ⟨rfl, fun {a} _ h => ⟨rfl, match a with
       | .ind => h.within

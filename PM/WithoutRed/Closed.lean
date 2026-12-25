@@ -18,8 +18,8 @@ import PM.WithoutRed.Contexts
   A second structure from the same choice (m = true; the first has m = false) has fewer functions of functions. A function of a class α of individuals is there if it is built
   by negation and conjunction from the propositions `x ∈ α`, for some individuals x, or has the values of such a function (`Settled`); so with relations, and with two of these
   for arguments. A function of α and an individual z may be built from `z ∈ α` and from chosen functions of z besides. A matrix is of this kind, and it depends on the
-  membership of finitely many individuals only. So a statement F!{x̂φ(x, y)}, F! being a matrix, comes to a matrix as a function of y, and F!(x̂φ(x, y), z) to one as a
-  function of y and z (`mc_good`), and the theorems of a system that meets `MatrixContexts` are true in this structure (`sound_contexts`). Here D, ᗡ, C and R_∈ are not given.
+  membership of finitely many individuals only. So what a formula of `Mc false` says of x and y, when they and given individuals are put for its places, is one of the
+  functions of two individuals chosen (`mc_good`), and the theorems of a system that meets `MatrixContexts` are true in this structure (`sound_contexts`).
 
   PM/WithoutRed/NoProduct.lean and PM/WithoutRed/NoImage.lean make two choices.
 -/

@@ -161,7 +161,7 @@ theorem statements_37_322 : isTheorem% q37_322 ForStatements := fun _ _ hS P Q =
 theorem statements_37_323 : isTheorem% q37_323 ForStatements := fun _ _ hS P Q =>
   premiss (desc_convD P _) (EmptyGiven.of_convD hS.low) (hS.under ((forIndividuals% q37_323) forIndividuals P Q))
 /-! ## On the third reading -/
-/-- S grants what the third reading does, and the statements F!{x̂(xRy)} and F!{ŷ(xRy)} besides. -/
+/-- S grants what the third reading does, and the statements F!{x̂(xRy)} and F!{ŷ(xRy)} are given in it. -/
 structure PresupposesContexts {V : Ty → Type} (S : Sys V) : Prop where
   third : Presupposes .presupposed S
   contexts : ForContexts S

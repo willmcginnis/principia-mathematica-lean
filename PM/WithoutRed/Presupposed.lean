@@ -155,8 +155,8 @@ theorem rep1_within {w : Apparent} (hS : Presupposes w S) (ψ : V a → QF V) (h
 theorem rep2_within {w : Apparent} (hS : Presupposes w S) (ψ : V a → V b → QF V) (h : Within2 w ψ) : Rep2 S ψ :=
   .compr2 hS.compr ψ (hS.b2 ψ h)
 
-/-- The system grants matrices, and, in functions of one or of two individuals, apparent variables for individuals too: at least what is
-    predicative on the second reading. -/
+/-- The system grants the restricted matrices (`Low false`), and, in functions of one or of two individuals, apparent variables for individuals too. That of the
+    second reading does (`forIndividuals_onIndividuals`, PM/WithoutRed/Domain.lean). -/
 structure ForIndividuals (S : Sys V) : Prop where
   low : Low false S
   b1 : ∀ ψ : V .ind → QF V, Within .individuals ψ → S.style.adm1 0 ψ
@@ -371,6 +371,8 @@ theorem presupposes_lowestOrder (w : Apparent) : Presupposes w (Sys.predicative 
 /-- The system that grants exactly these, without ✱12·1 and ✱12·11. -/
 abbrev sysWithin (w : Apparent) : Sys V := Sys.predicative ⟨fun k ψ => k = 0 ∧ Within w ψ, fun k ψ => k = 0 ∧ Within2 w ψ⟩
 theorem presupposes_within (w : Apparent) : Presupposes w (sysWithin (V := V) w) := ⟨rfl, fun _ h => ⟨rfl, h⟩, fun _ h => ⟨rfl, h⟩⟩
+/-- What an argument presupposes is of no higher order than the argument. So the system that goes by order, as p. 56 does, grants what the system for p. 57 grants. -/
+theorem presupposed_orders : Presupposes .presupposed (sysWithin (V := V) .orders) := ⟨rfl, fun _ h => ⟨rfl, h.wide⟩, fun _ h => ⟨rfl, h.wide⟩⟩
 
 /-! ## It is within the bounds under which propositions are shown to fail -/
 /-- a term as a function of x: a variable, or x itself -/

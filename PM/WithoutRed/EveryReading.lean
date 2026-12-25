@@ -1,9 +1,10 @@
 import PM.WithoutRed.Exchange
 import PM.WithoutRed.Domain
 /-!
-  Propositions of ✱33, ✱37 and ✱38 that are no theorems on any of the three readings of "predicative" that docs/REDUCIBILITY_MAP_RELATIONS.md compares. They are
-  refuted under `IndividualsOnly` or `FirstOrderOnly` (PM/WithoutRed/Periodic.lean), in the structure of PM/WithoutRed/Exchange.lean, in which (∃y) . xRy, with y
-  an individual, is always given.
+  Propositions of ✱33, ✱37 and ✱38 that are no theorems in the systems for the readings of "predicative" that docs/REDUCIBILITY_MAP_RELATIONS.md compares. What is
+  refuted here under `IndividualsOnly r` or `FirstOrderOnly r` (PM/WithoutRed/Periodic.lean) for both r fails on all three readings; what is refuted for `.second`
+  alone fails on the second and the third, and for `.first` alone on the first and the second. The structure is that of PM/WithoutRed/Exchange.lean, in which
+  (∃y) . xRy, with y an individual, is always given. The last two sections refute ✱38·2·31 and ✱37·71·711 under `MatrixIndividuals` and `MatricesOnly`.
 
   "There is a class". For a relation R of an individual to a class, and a class κ of classes, R‘‘κ is x̂{(∃α) . α ∈ κ . xRα} (✱37·01).
   Its defining function has an apparent variable for classes, that is, for predicative functions, and x is an individual. PM names such

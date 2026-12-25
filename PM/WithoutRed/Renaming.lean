@@ -473,6 +473,8 @@ structure Lettered (S : Sys V) : Prop where
   grants : Presupposes .presupposed S
   letters : Relettered S
 theorem lettered_within (V : Ty → Type) (hV : Letters (V .ind)) : Lettered (sysWithin (V := V) .presupposed) := ⟨presupposes_within _, (carriesAll_within _).relettered hV⟩
+/-- And so does the system that goes by order, as p. 56 does. -/
+theorem lettered_orders (V : Ty → Type) (hV : Letters (V .ind)) : Lettered (sysWithin (V := V) .orders) := ⟨presupposed_orders, (carriesAll_within _).relettered hV⟩
 variable (hS : Lettered S) (op : Sym V I → Sym V I → Sym V I) (h : Double S op)
 include hS h
 /-- ✱38·3 `α♀,,‘‘β = γ̂{(∃y) . y ∈ β . γ = α ♀,, y} = γ̂{(∃y) . y ∈ β . γ = ♀y‘‘α}` for individuals -/

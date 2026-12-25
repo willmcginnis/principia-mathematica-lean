@@ -7,8 +7,8 @@ import PM.WithoutRed.NotGiven
   Why they are granted is said on the page. An argument is always a letter in this library. So F!(R!(x̂, y)), with the function R!(x̂, y) itself for the argument, cannot be
   written, and F!{x̂(xRy)} stands in its place; what becomes of ✱37·712 and ✱37·713 if the first is granted and not the second is in PM/WithoutRed/Twofold.lean.
 
-  `ClassForm` is the kind of formula, and `withClasses S` grants these formulas and what S grants. What is proved in `withContexts S` and `withStatements S`
-  (PM/WithoutRed/Contexts.lean) is proved here (`withStatements_classes`).
+  `ClassForm` is the kind of formula. If S has comprehension, `withClasses S` grants these formulas and what S grants. What is proved in `withContexts S` and
+  `withStatements S` (PM/WithoutRed/Contexts.lean) is proved here (`withStatements_classes`).
 
   `ForClasses` is what the proofs ask of a system, and `ClassesOnly` and `IndividualClasses` are what the refutations allow it. The systems of the first and of the second reading
   with these formulas meet all three. So what is proved from the first is a theorem in both, and what is refuted from the second or from the third is a theorem in neither.
@@ -79,10 +79,10 @@ theorem ClassForm.cls {Γ : List Ty} {φ : Env V (.ind :: Γ) → QF V} (F : V (
 theorem ClassForm.rel {Γ : List Ty} {φ : Env V (.ind :: .ind :: Γ) → QF V} (F : V (Ty.pred2 .ind (Ty.pred2 .ind .ind))) {x : Env V Γ → V .ind} (hx : Spot V Γ .ind x)
     (h : ClassForm free (.ind :: .ind :: Γ) φ) : ClassForm free Γ fun e => QF.rel (fun z w : V .ind => φ (z, w, e)) fun θ => .app2 F (x e) θ :=
   .two (.spot x hx) (.rel φ) (.const F) (fun _ => False.elim) (fun _ => False.elim) (fun _ => False.elim) fun _ e => e ▸ h
-/-- what S grants, and these formulas besides, as functions of one and of two arguments -/
+/-- what S grants, and, if S has comprehension, these formulas besides, as functions of one and of two arguments -/
 def withClasses (S : Sys V) : Sys V := ⟨S.compr, S.red, ⟨fun {a} k ψ => S.style.adm1 k ψ ∨ (k = 0 ∧ ∃ φ : Env V [a] → QF V, ClassForm false [a] φ ∧ ψ = fun x => φ (x, ())),
   fun {a b} k ψ => S.style.adm2 k ψ ∨ (k = 0 ∧ ∃ φ : Env V [a, b] → QF V, ClassForm false [a, b] φ ∧ ψ = fun x y => φ (x, y, ()))⟩⟩
-/-- S grants matrices and these formulas. -/
+/-- S grants the restricted matrices (`Low false`), and these formulas are given in it. -/
 structure ForClasses (S : Sys V) : Prop where
   low : Low false S
   one : ∀ {a : Ty} {φ : Env V [a] → QF V}, ClassForm false [a] φ → Rep1 S fun x => φ (x, ())

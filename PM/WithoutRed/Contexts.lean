@@ -5,9 +5,9 @@ import PM.WithoutRed.Entries
 
   F!{x̂(xRy)} is by ✱20·01 `(∃θ) : θ!x . ≡ₓ . xRy : F!(θ!ẑ)`, with an apparent function θ. Why such statements are granted is said on the page.
 
-  `withContexts S` and `withStatements S` grant what S grants, and such statements besides: those of `Context`, and those of `St`. PM/WithoutRed/Classes.lean has a third
-  extension. This file says which conditions the first two meet if S is one of the systems for the readings. A proposition that fails under such a condition then fails also if
-  these statements are granted.
+  If S has comprehension, `withContexts S` and `withStatements S` grant what S grants, and such statements besides: those of `Context`, and those of `St`.
+  PM/WithoutRed/Classes.lean has a third extension. This file says which conditions the first two meet if S is one of the systems for the readings. A proposition that fails
+  under such a condition then fails also if these statements are granted.
 
   `MatrixContexts` and `MatrixPairs` are two such conditions for the first reading; the first is about the formulas of `Mc`.
 -/
@@ -24,7 +24,7 @@ inductive Context : {a : Ty} → (V a → QF V) → Prop where
       Context fun y : V .ind => cls (fun x => .app2 R x y) fun θ => .app1 F θ
   | relata (R : V (Ty.pred2 .ind .ind)) (F : V (Ty.pred1 (Ty.pred1 .ind))) :
       Context fun x : V .ind => cls (fun y => .app2 R x y) fun θ => .app1 F θ
-/-- what S grants, and these statements besides -/
+/-- what S grants, and, if S has comprehension, these statements besides -/
 def withContexts (S : Sys V) : Sys V := ⟨S.compr, S.red, ⟨fun k ψ => S.style.adm1 k ψ ∨ (k = 0 ∧ Context ψ), S.style.adm2⟩⟩
 theorem given_referents (hc : S.compr = true) (R : V (Ty.pred2 .ind .ind)) (F : V (Ty.pred1 (Ty.pred1 .ind))) :
     Rep1 (withContexts S) fun y => cls (fun x => .app2 R x y) fun θ => .app1 F θ :=
@@ -186,7 +186,7 @@ inductive Statement : {a : Ty} → (V a → QF V) → Prop where
   | mk {φ : Vec V 1 → QF V} : St 1 φ → Statement (a := .ind) fun x => φ (x, ())
 inductive Statement2 : {a b : Ty} → (V a → V b → QF V) → Prop where
   | mk {φ : Vec V 2 → QF V} : St 2 φ → Statement2 (a := .ind) (b := .ind) fun x y => φ (x, y, ())
-/-- what S grants, and these formulas besides, as functions of one and of two individuals -/
+/-- what S grants, and, if S has comprehension, these formulas besides, as functions of one and of two individuals -/
 def withStatements (S : Sys V) : Sys V :=
   ⟨S.compr, S.red, ⟨fun k ψ => S.style.adm1 k ψ ∨ (k = 0 ∧ Statement ψ), fun k ψ => S.style.adm2 k ψ ∨ (k = 0 ∧ Statement2 ψ)⟩⟩
 theorem Low.withStatements {q : Bool} (h : Low q S) : Low q (withStatements S) := ⟨h.compr, fun ψ k => .inl (h.b1 ψ k), fun ψ k => .inl (h.b2 ψ k)⟩

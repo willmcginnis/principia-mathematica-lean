@@ -14,8 +14,8 @@ import PM.WithoutRed.WithContexts
   and two letters can be made one (`Merge`). Then x ♀ y = x is a theorem for all letters x and y, or x ♀ y = y is, or x ♀ y = c is, c being one letter (`shape_thm`); and ♀y‘‘α is
   given by a matrix if ♀y is given. If ♀y is not given, in either case, nothing has the relation ♀y to anything, and ♀y‘‘α is Λ.
 
-  PM asks nothing of ♀ for ✱38·2, since α ♀,, y stands for ♀y‘‘α by definition (✱38·03). For a ♀ that does not meet the condition the proposition fails under `MatrixIndividuals`
-  (`not_38_2_individuals`, PM/WithoutRed/EveryReading.lean).
+  PM refers ✱38·2 to the definition ✱38·03 alone, by which α ♀,, y stands for ♀y‘‘α, and the library's proof with the axioms asks nothing of ♀ (`q38_2`, PM/Star38.lean). For
+  a ♀ that does not meet the condition the proposition fails under `MatrixIndividuals` (`not_38_2_individuals`, PM/WithoutRed/EveryReading.lean).
 
   `const_38_2_class` is ✱38·2 for a class x, an individual y, x ♀ y = c and a predicative α. The system of the first reading meets what it asks (`matrices_38_2_class`), and so do
   those of the first and of the second reading with the statements about classes of PM/WithoutRed/Classes.lean (`classes_38_2_class`, PM/WithoutRed/RenamingClasses.lean). In the
@@ -303,7 +303,7 @@ theorem lettered_statements (V : Ty → Type) (hV : Letters (V .ind)) : Lettered
 section
 open Arg (Sym)
 open Exchange (I K)
-/-- What ✱38·2 is proved from: S grants matrices, and the letters for individuals are all in a list, or S proves with other letters what it proves. -/
+/-- What ✱38·2 is proved from: S grants the restricted matrices (`Low false`), and the letters for individuals are all in a list, or S proves with other letters what it proves. -/
 structure LetteredLow (S : Sys V) : Prop where
   low : Low false S
   letters : Relettered S
@@ -361,7 +361,7 @@ theorem img_any (hS : Low false S) (op : Sym V I → Sym V I → Sym V I) (y : S
 /-- ✱38·2 `α ♀,, y = ♀y‘‘α` for individuals, for any function α, where apparent variables for individuals are granted. Nothing is asked of ♀. -/
 theorem any_38_2 (hS : Presupposes .individuals S) (op : Sym V I → Sym V I → Sym V I) (α : Sym V K) (y : Sym V I) :
     QThm S (symEq (opImg op α y) (symImg (opRight op y) α)) := img_any hS.low op y (fun φ => pred_38_2 hS op φ y) α
-/-- ✱38·2 for individuals and any function α, in every system that grants matrices and meets `Relettered`, for each ♀ that meets the condition of ✱38 in that system -/
+/-- ✱38·2 for individuals and any function α, in every system that meets `LetteredLow`, for each ♀ that meets the condition of ✱38 in that system -/
 theorem matrices_38_2 (hS : LetteredLow S) (op : Sym V I → Sym V I → Sym V I) (h : Double S op) (α : Sym V K) (y : Sym V I) :
     QThm S (symEq (opImg op α y) (symImg (opRight op y) α)) := by
   refine img_any hS.low op y (fun α => ?_) α

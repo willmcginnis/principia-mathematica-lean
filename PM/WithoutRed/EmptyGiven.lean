@@ -12,9 +12,9 @@ import PM.WithoutRed.ByHand
   φ!(α, Λ̇) says of α that it is Λ. So a premiss with D‘R in it, which is false unless D is given, makes `α = Λ` given, and with it all of this. That
   is why some laws with D or ᗡ in a premiss need no axiom where such statements are granted (`EmptyGiven.of_D` and the like).
 
-  `provable_under`: if each case of comprehension in a system S' follows in S from a proposition H, then what S' proves follows in S from H. So a theorem of `sysIndividuals`
-  is one of S under the premiss that `α = Λ` is given, if S meets `ForStatements` (`ForStatements.under`), and one of `sysDomains` if S meets `ForContexts`
-  (`ForContexts.under`).
+  `provable_under`: let S' have neither axiom of reducibility. If each case of its comprehension follows in S from a proposition H, then so does each of its theorems. So
+  every theorem of `sysIndividuals` follows in S from the premiss that `α = Λ` is given, if S meets `ForStatements` (`ForStatements.under`), and every theorem of
+  `sysDomains`, if S meets `ForContexts` (`ForContexts.under`).
 -/
 namespace PM
 namespace WithoutRed
@@ -24,7 +24,7 @@ variable {V : Ty → Type} {S S' : Sys V}
 
 /-! ## A proposition from which comprehension follows -/
 theorem weak (H : QF V) {p : QF V} (h : QThm S p) : QThm S (imp H p) := QThm.mp h (QL.t2_02 _ _)
-/-- If each case of the comprehension of S' follows in S from H, then what S' proves does. -/
+/-- If S' has neither axiom of reducibility, and each case of its comprehension follows in S from H, then so does each of its theorems. -/
 theorem provable_under {H : QF V} (hr : S'.red = false)
     (h1 : ∀ {a : Ty} {k : Nat} (ψ : V a → QF V), S'.style.adm1 k ψ → QThm S (imp H (ex (τ := .fn1 a k) fun f => fiff ψ fun x => .app1 f x)))
     (h2 : ∀ {a b : Ty} {k : Nat} (ψ : V a → V b → QF V), S'.style.adm2 k ψ →
@@ -52,7 +52,7 @@ def EmptyGiven (V : Ty → Type) : QF V := ex fun F : V (Ty.pred1 (Ty.pred1 .ind
 theorem EmptyGiven.elim {p : QF V} (h : ∀ F, QThm S (imp (TestsEmpty F) p)) : QThm S (imp (EmptyGiven V) p) := QThm.mp (q10_11 h) (qiffMp (q10_23 _ _))
 
 /-! ## The domains -/
-/-- S has comprehension for matrices, and for F!{x̂(xRy)} and F!{ŷ(xRy)} as functions of an individual. -/
+/-- S grants the restricted matrices (`Low false`), and F!{x̂(xRy)} and F!{ŷ(xRy)} are given in it as functions of an individual. -/
 structure ForContexts (S : Sys V) : Prop where
   low : Low false S
   referents : ∀ (R : V (Ty.pred2 .ind .ind)) (F : V (Ty.pred1 (Ty.pred1 .ind))), Rep1 S fun y => cls (fun x => .app2 R x y) fun θ => .app1 F θ
@@ -66,7 +66,7 @@ theorem none_given (ρ : V .ind → V .ind → QF V) (hr : ∀ x, Rep1 S (ρ x))
   have l (C N : V .ind → QF V) : QThm S (imp (.all fun x => iff (C x) (N x)) (imp (ex (τ := Ty.pred1 .ind) fun f => fiff C fun x => .app1 f x)
       (ex (τ := Ty.pred1 .ind) fun f => fiff N fun x => .app1 f x))) := byLogic% 10000
   QThm.mp h (QThm.mp (qsyl (q10_11_21 fun x => QThm.mp (hr x) (k x)) (l _ _)) (QL.t2_04 _ _ _))
-/-- S has comprehension for matrices, and the domain and the converse domain of every predicative relation of individuals are given. -/
+/-- S grants the restricted matrices, and the domain and the converse domain of every predicative relation of individuals are given in it. -/
 structure ForDomains (S : Sys V) : Prop where
   low : Low false S
   dom : ∀ R : V (Ty.pred2 .ind .ind), Rep1 S (domOf R)
@@ -75,7 +75,7 @@ structure ForDomains (S : Sys V) : Prop where
 inductive IsDomain : {a : Ty} → (V a → QF V) → Prop where
   | dom (R : V (Ty.pred2 .ind .ind)) : IsDomain (domOf R)
   | cdom (R : V (Ty.pred2 .ind .ind)) : IsDomain (cdomOf R)
-/-- The system that grants matrices and these. -/
+/-- The system that grants the restricted matrices and these. -/
 abbrev sysDomains : Sys V := Sys.predicative ⟨fun k ψ => k = 0 ∧ (Built false ψ ∨ IsDomain ψ), fun k ψ => k = 0 ∧ Built2 false ψ⟩
 theorem forDomains : ForDomains (sysDomains (V := V)) :=
   ⟨⟨rfl, fun _ h => ⟨rfl, .inl h⟩, fun _ h => ⟨rfl, h⟩⟩, fun R => .compr1 rfl _ ⟨rfl, .inr (.dom R)⟩, fun R => .compr1 rfl _ ⟨rfl, .inr (.cdom R)⟩⟩
@@ -115,7 +115,7 @@ theorem ForContexts.under (hS : ForContexts S) {p : QF V} (h : QThm (sysDomains 
     (fun ψ h => by obtain ⟨rfl, h⟩ := h; exact weak _ (rep2_built hS.low ψ h)) h
 
 /-! ## Apparent variables for individuals -/
-/-- S has comprehension for matrices, and for the formulas of `St` as functions of one and of two individuals. -/
+/-- S grants the restricted matrices, and the formulas of `St` are given in it as functions of one and of two individuals. -/
 structure ForStatements (S : Sys V) : Prop where
   low : Low false S
   one : ∀ {φ : Vec V 1 → QF V}, St 1 φ → Rep1 S fun x => φ (x, ())
@@ -207,7 +207,7 @@ inductive InIndividuals : {a : Ty} → (V a → QF V) → Prop where
 inductive InIndividuals2 : {a b : Ty} → (V a → V b → QF V) → Prop where
   | mk (A : Frm V [.ind, .ind]) : A.Ok (fun τ => Apparent.individuals.at_ .ind τ || Apparent.individuals.at_ .ind τ) 0 →
       InIndividuals2 (a := .ind) (b := .ind) fun x y => A.den (x, y, ())
-/-- The system that grants matrices and these. -/
+/-- The system that grants the restricted matrices and these. -/
 abbrev sysIndividuals : Sys V := Sys.predicative ⟨fun k ψ => k = 0 ∧ (Built false ψ ∨ InIndividuals ψ), fun k ψ => k = 0 ∧ (Built2 false ψ ∨ InIndividuals2 ψ)⟩
 theorem forIndividuals : ForIndividuals (sysIndividuals (V := V)) :=
   ⟨⟨rfl, fun _ h => ⟨rfl, .inl h⟩, fun _ h => ⟨rfl, .inl h⟩⟩, fun _ ⟨A, h, e⟩ => ⟨rfl, .inr (e ▸ .mk A h)⟩, fun _ ⟨A, h, e⟩ => ⟨rfl, .inr (e ▸ .mk A h)⟩⟩

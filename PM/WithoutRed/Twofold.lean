@@ -9,8 +9,8 @@ import PM.WithoutRed.Uniform
   equivalent (`statement_iff_function`). If not, the statement about the class "may sometimes be true when the original function is false" (p. 78).
 
   PM/WithoutRed/Classes.lean grants the statements about classes. Here the functions are granted instead. An argument is a letter in this library. So `Names` chooses letters that
-  stand for functions of individuals, `Named` has what is added about them as primitive propositions, `withFunctions N S` grants functions with such letters for arguments besides
-  what S grants, and `FunctionsOnly` limits what is granted. `FunForm` is the kind of formula of which they speak.
+  stand for functions of individuals, `Named` has what is added about them as primitive propositions, and `FunctionsOnly` limits what is granted. If S has comprehension,
+  `withFunctions N S` grants functions with such letters for arguments besides what S grants. `FunForm` is the kind of formula of which they speak.
 
   Under `FunctionsOnly` ✱37·712 and ✱37·713 are not theorems for individuals (`not_37_712_functions_only`, `not_37_713_functions_only`). Under `ForClasses` they are
   (`classes_37_712`, `classes_37_713`, PM/WithoutRed/WithClasses.lean). Of the other propositions that are theorems there it has not been asked whether the functions are enough.
@@ -48,7 +48,7 @@ inductive FunForm (N : Names V) (wide : Bool) : (Γ : List Ty) → (Env V Γ →
   | neg {Γ : List Ty} {φ : Env V Γ → QF V} : FunForm N wide Γ φ → FunForm N wide Γ fun e => .neg (φ e)
   | or {Γ : List Ty} {φ χ : Env V Γ → QF V} : FunForm N wide Γ φ → FunForm N wide Γ χ → FunForm N wide Γ fun e => .or (φ e) (χ e)
   | all {Γ : List Ty} {φ : Env V (.ind :: Γ) → QF V} : wide = true → FunForm N wide (.ind :: Γ) φ → FunForm N wide Γ fun e => .all fun z : V .ind => φ (z, e)
-/-- what S grants, and these formulas besides, as functions of one and of two arguments -/
+/-- what S grants, and, if S has comprehension, these formulas besides, as functions of one and of two arguments -/
 def withFunctions (N : Names V) (S : Sys V) : Sys V := ⟨S.compr, S.red,
   ⟨fun {a} k ψ => S.style.adm1 k ψ ∨ (k = 0 ∧ ∃ φ : Env V [a] → QF V, FunForm N false [a] φ ∧ ψ = fun x => φ (x, ())),
     fun {a b} k ψ => S.style.adm2 k ψ ∨ (k = 0 ∧ ∃ φ : Env V [a, b] → QF V, FunForm N false [a, b] φ ∧ ψ = fun x y => φ (x, y, ()))⟩⟩
