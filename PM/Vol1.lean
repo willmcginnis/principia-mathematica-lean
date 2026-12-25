@@ -32,7 +32,7 @@ import PM.Models.Finite
 import PM.Models.OwnVariables
 import PM.Models.Cohen
 import PM.Models.Graded
--- ✱12–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70–✱73
+-- ✱12–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70–✱74
 import PM.Star12
 import PM.Star13
 import PM.Star14
@@ -82,6 +82,8 @@ import PM.Star71
 import PM.KindImages
 import PM.Star72
 import PM.Star73
+import PM.KindLimits
+import PM.KindCorrelates
 import PM.Star74
 import PM.KindSubrelations
 import PM.KindLimitSums
@@ -123,7 +125,7 @@ import PM.Types.SignificancePilot
 import PM.Types.TypeFinding
 /-!
   Entry file for Volume I of Principia Mathematica (1910): ✱1–✱97, as far as built (✱1–✱5, ✱9–✱14,
-  ✱20–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70–✱73, all but a few propositions). It imports the propositional part, the quantifier base, the
+  ✱20–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70–✱74, all but a few propositions). It imports the propositional part, the quantifier base, the
   opt-in rules (PM/Rules/), the styles of predicativity (PM/Pred/), the named systems, the semantics, the
   chapters, and results about the system, among them those on the other forms of the axiom of
   reducibility (PM/Reducibility/) and on types (PM/Types/). Volumes II and III will get their own entry

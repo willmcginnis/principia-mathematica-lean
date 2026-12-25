@@ -63,6 +63,7 @@ SCHEMA = {
     "star71": ({**STAR, **GLUE}, {}),
     "star72": ({**STAR, **GLUE}, {}),
     "star73": ({**STAR, **GLUE}, {}),
+    "star74": ({**STAR, **GLUE}, {}),
     "star9f": ({**STAR, **GLUE}, {}),
 }
 VALUES = {"fidelity": {"pm-lines", "pm-lines+extra", "unchanged"},
