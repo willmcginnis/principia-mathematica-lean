@@ -332,7 +332,7 @@ refuted on the hypothesis that there is a relation such as that of n + 1 to n am
 (`check_star95_42_to_45_as_printed`, `check_star95_62_as_printed`). The second edition corrects ten of the eleven, and strikes out the last, for
 which the correction is ours ([docs/FIDELITY.md](docs/FIDELITY.md#what-the-proofs-found-in-the-text)).
 
-### False formulas in the print
+### 42 cases in the print of 1910
 
 We count 42 propositions of Volume I in the 1910 print. On the readings and hypotheses given in
 [docs/FIDELITY.md](docs/FIDELITY.md#what-the-proofs-found-in-the-text), 23 statements are false, and 17 other demonstrations contain
