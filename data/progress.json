@@ -1,7 +1,7 @@
 {
  "meta": {
   "what": "Progress of the formalization at one commit, measured by scripts/progress.py from the files committed there (docs/PROGRESS.md). Every number is computed; none is entered by hand.",
-  "commit": "cd0063a8e93192ea5e68cdd4cc1dfc14d4116bf4",
+  "commit": "1f238014ef4ac6b0d5069b28ace9b0422e3a40ce",
   "commit_date": "2026-12-25",
   "measured_by": "scripts/progress.py 1.7.0",
   "totals_from": [
@@ -1175,8 +1175,8 @@
    "id": "axiomcheck",
    "file": "AxiomCheck.lean",
    "what": "theorems and models whose axioms it prints",
-   "total": 12240,
-   "count": 12233,
+   "total": 17215,
+   "count": 17208,
    "count_means": "use no axiom",
    "with_axiom": [
     "PM.QModel.classical",
@@ -1192,7 +1192,7 @@
   {
    "id": "allaxioms",
    "file": "AllAxioms.lean",
-   "what": "declarations that use one of Lean's axioms",
+   "what": "axiom users outside the separately counted declarations in the structure files",
    "count": 40,
    "count_means": "declarations, each listed with its axioms in tests/expected_axiom_users.txt",
    "source": "tests/expected_axiom_users.txt, which tests/test_axiom_users.py compares with AllAxioms.lean"
