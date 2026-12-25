@@ -160,7 +160,7 @@ theorem t2_38 (p : F) (q : F) (r : F) : Thm (s2_38 p q r) :=
     Thm.mp h2 (Thm.mp h1 (t2_05 (imp q r) (imp (.or p q) (.or p r)) (imp (.or p q) (.or r p))))
   Thm.mp h21 (Thm.mp h3 (t2_05 (imp q r) (imp (.or p q) (.or r p)) (imp (.or q p) (.or r p))))
 
-/-- *2.4 — FAITHFUL. The implication chain uses Syll (✱2·05) tacitly. -/
+/-- *2.4 (FAITHFUL). The implication chain uses Syll (✱2·05) tacitly. -/
 theorem t2_4 (p : F) (q : F) : Thm (s2_4 p q) :=
   (Thm.mp (t2_31 p p q) (Thm.mp (Thm.mp (Thm.taut p) (t2_38 q (.or p p) p)) (t2_05 (.or p (.or p q)) (.or (.or p p) q) (.or p q))))
 
