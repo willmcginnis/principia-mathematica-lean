@@ -834,12 +834,12 @@ so that none assumes that there is something of a type. The two refutations of l
 an earlier proof (`analogue`): ✱74·201, ✱74·301, ✱74·311, ✱74·511 and ✱74·751. The other 13 are `none`: PM prints nothing. Each is the like of
 the proposition before it with the two sides of the relation interchanged, and the row says how it is had.
 
-- **A line with real x and z.** In the Dem. of ✱74·84, line (3) starts from an equivalence. Its left member is
-  `β, γ ∈ κ . ⊃_{β,γ} . R̆''(β − γ) ∩ R̆''γ = Λ`, and its right member `β, γ ∈ κ . x ∈ β − γ . xRz . ⊃_{β,γ} . ∼(∃y) . y ∈ γ . yRz`. The
-  subscripts are β and γ alone, so that the right member is about one x and one z. From left to right the equivalence holds, and the
-  Dem. uses it so, and goes through. From right to left it fails for some κ, R, x and z (`check_star74_84_line_3`, given a thing of
-  the type). With x and z among the subscripts it would hold both ways. Whether this is a slip or a short way of writing is for the
-  reader to judge. It is among the 25 counted [below](#what-the-proofs-found-in-the-text), read as it is printed.
+- **A line with real x and z.** In the Dem. of ✱74·84, line (3) starts from an equivalence. Its left member is `β, γ ∈ κ . ⊃_{β,γ} .
+  R̆''(β − γ) ∩ R̆''γ = Λ`, and its right member `β, γ ∈ κ . x ∈ β − γ . xRz . ⊃_{β,γ} . ∼(∃y) . y ∈ γ . yRz`. The subscripts are β and
+  γ alone, so that the right member is about one x and one z. From left to right the equivalence holds, and the Dem. uses it so, and
+  goes through. From right to left it fails for some κ, R, x and z (`check_star74_84_line_3`, given a thing of the type). With x and z
+  among the subscripts it would hold both ways. Whether this is a slip or a short way of writing is for the reader to judge. It is among
+  the 42 counted [below](#what-the-proofs-found-in-the-text), read as it is printed.
 - **Three references** of the Dem.s, and one of a hint, are to another number than the step needs: at ✱74·71, ✱74·8, ✱74·82 and
   ✱74·84 ([below](#what-the-proofs-found-in-the-text)). The proofs here use the numbers that are needed, and the rows say so.
 - **✱74·774, line (1),** has R̆ ∈ Cls → 1, by ✱71·166. That is true (`check_star74_774_line_1`), but ✱74·71, by which line (3)
@@ -956,7 +956,8 @@ lemma that says the same of the classes. Larger departures:
   by ✱90·12, and then by ✱91·504 and ✱91·542.
 - ✱93·38: x is in p'ᗡ''Pot'P if it is in C'P and no term of B⃗'P has P_✱ to it. PM goes by ✱93·36.
 - ✱93·4: by an induction on the powers in the form of ✱91·17·171, with the lemma of ✱93·31 for the step.
-- ✱93·412 and ✱93·42: at a term, with T | P for P | T. PM has a chain of classes, by ✱93·261, ✱40·37 or ✱72·34, ✱43·411 and ✱91·24.
+- ✱93·412 and ✱93·42: at a term. For ✱93·412 each power T is M | P, with M in Potid'P; for ✱93·42, if yPx and x is in ᗡ'(T | P), y
+  is in ᗡ'T, since P is one-many. PM has a chain of classes, by ✱93·261, ✱40·37 or ✱72·34, ✱43·411 and ✱91·24.
 
 **✱94** (27 propositions; `star94_ledger.json`), as recorded: ✱94 0 / 27 of 27. PM gives 19 a Dem. and seven a hint, and for ✱94·13 it refers to the proof of
 ✱94·12. Larger departures:
@@ -1548,7 +1549,7 @@ gives a class, a relation or a term. On eight it is that identical things have e
 variables of one model, named as those of ✱80 are, with `_without_ext` for a condition on φ. It states the same of the proposition as those do.
 In each the values that the proof gives to the other letters meet their conditions, so that each condition is needed. In ✱91·521 and ✱91·522
 the value of P is made from R; it is a converse, and some predicative function gives every converse. (The counter-models themselves drop all
-the conditions of a proposition together.)
+the conditions of a proposition together, but that those for φ in ✱91·371 and ✱91·373 keep the one on R.)
 
 Where the letters stand for terms, classes of terms and relations between terms, each condition that a predicative function gives the letter is a
 theorem and can be left out. In ✱88·22, ✱88·411, ✱88·42, ✱88·441 and ✱88·53 the letter is a class of classes at every type.
@@ -1632,11 +1633,12 @@ following PM's lines. The reused letter in ✱10·23 was identified by Neo-Princ
 earlier by comparison ([below](#found-in-the-text-by-comparison-not-by-a-proof)). The errata themselves are kept in the [text
 audit](https://github.com/willmcginnis/principia-mathematica-text-audit).
 
-**False formulas in the print.** By one rule we count 42 propositions of Volume I with a false formula in the 1910 print. In 23 the
-statement is false, and in 17 a line of the Dem. (at ✱20·703 if two different predicative functions can have one extension). At ✱34·6 a
-step between two lines fails, taken alone. At ✱34·12 the printed braces lack z; read as constant in z, the equality is false. ✱74·511 is
-false where the types on the two sides are one, and without meaning where they are not. ✱95·42 to ✱95·45 and ✱95·62 can fail only if some
-type is infinite, which PM does not assert.
+**False formulas in the print.** We count 42 propositions of Volume I in the 1910 print. On the readings and hypotheses given below, 23
+statements are false, and 17 other demonstrations contain a false line. At ✱34·6 a step fails, taken alone. At ✱34·12 the braces lack z,
+and the equality fails if it is read as constant in z. Lean gives counterexamples under these readings and hypotheses. The line of
+✱20·703 is false if two different predicative functions can have one extension, and that of ✱14·111 if there are two different terms.
+✱74·511 is false where the types on the two sides are one, and without meaning where they are not. ✱95·42 to ✱95·45 and ✱95·62 can fail
+only if some type is infinite, which PM does not assert.
 
 The rule: a formula is counted that has a meaning and, as we read it, is false as it is printed. Not counted are a line that wants only
 "Hp" or a dot, a formula without meaning, and ✱95·46, whose hypothesis cannot be met, with the four propositions that share it. ✱63 to ✱65
@@ -1650,11 +1652,12 @@ were not examined. A language model's list was the lead; the page images decided
 | neither: 13 | ✱20·703, ✱32·24, ✱34·12, ✱34·36, ✱37·68, ✱54·41, ✱72·243, ✱74·84, ✱82·41, ✱82·411, ✱85·72, ✱95·302, ✱97·231 |
 | the errata, but the second edition puts the change in the wrong place: 1 | ✱14·111 |
 
-Of these changes of the second edition Linsky (2011, pp. 25 and 26) lists nearly all among the suggestions that Alfred Boskovitz sent
-to Russell in 1923; ✱93·132 he has among other differences (p. 28), and ✱95·431, ✱95·44 and ✱95·45 change with ✱95·43, whose
-hypothesis they cite. All 42 propositions are proved here, as printed or as corrected, some with further premises. The printed forms
-are refuted in PM/AsPrinted.lean (19), PM/AsPrinted90.lean (6), and at the ends of PM/Star74.lean (✱74·84), PM/Star82.lean,
-PM/Star85.lean, and PM/Star93.lean to PM/Star97.lean.
+Linsky (2011, pp. 25 and 26) lists eleven of the fifteen further corrections, and the deletion, among the suggestions of Alfred
+Boskovitz's letter of 1923. ✱95·411 stands there under the number ✱95·41. Three more, ✱95·431, ✱95·44 and ✱95·45, take over the
+hypothesis of ✱95·43. ✱93·132 he lists apart, among other differences of the two editions (p. 28). All 42 propositions are proved
+here, as printed or as corrected, some with further premises. The printed forms are refuted in PM/AsPrinted.lean (19),
+PM/AsPrinted90.lean (6), and at the ends of PM/Star74.lean (✱74·84), PM/Star82.lean, PM/Star85.lean, and PM/Star93.lean to
+PM/Star97.lean.
 
 - **✱1·4.** Gutenberg #78050 has `p ∨ q . ⊃ . p ∨ p`; the 1910 print has `q ∨ p`. The transcribed form
   is not a theorem: it is false when p is false and q is true, and the system is sound
@@ -2287,10 +2290,10 @@ the axiom of reducibility. In the authors' lists of errata we found no entry for
 
 - **✱82·23 and ✱82·231.** Take λ = ι'Λ, the couples Λ ↓ Λ and V ↓ Λ for Q, and Λ ↓ Λ for P and for R. Then Q ↾ λ ∈ Cls → 1 and R ∈
   (P | Q)_Δ'λ. But R | Q̆ has the couple Λ ↓ V, which P has not. So R | Q̆ is no selection. The Dem. of ✱82·23 uses ✱71·25, which
-  needs Cls → 1, and also ✱72·59, which needs 1 → Cls. The second factor of ✱82·231 holds as printed. The note after ✱85·13 (p.
-  552) says that ✱82·231 requires as to Q⃗ only Q⃗ ↾ λ ∈ Cls → 1. That is right for Q⃗, which is itself in 1 → Cls. For Q in
-  general the weaker hypothesis does not suffice in ✱82·231. The note is gone in the second edition (p. 527). Linsky (2011, pp. 25
-  and 26) has both changes, and that of the note, among those that Boskovitz suggested. He says that there were over 162
+  needs Cls → 1, and also ✱72·59, which needs 1 → Cls. The second factor of ✱82·231 holds as printed. The note after ✱85·13 (p. 552)
+  says that ✱82·231 requires as to Q⃗ only Q⃗ ↾ λ ∈ Cls → 1. That is right for Q⃗, which is itself in 1 → Cls. For Q in general
+  the weaker hypothesis does not suffice in ✱82·231. The note is gone in the second edition (p. 527). Linsky (2011, pp. 25 and 26)
+  has both changes, that of the note, and that of ✱84·422 among those that Boskovitz suggested. He says that there were over 162
   suggestions, of which 44 were adopted, lists the adopted ones, whose identification he credits to Seyed Mousavian (n. 16), and
   prints some of the rejected. We have not seen Boskovitz's full letter, and do not know whether ✱82·41, ✱82·411, ✱85·72 or others
   of our list are in it.
@@ -2345,12 +2348,11 @@ D''P_Δ'κ is not D''R_Δ'κ. With P and R exchanged the factor on R fails. With
 </details>
 
 In ✱88 and ✱90 to ✱92 no formula is corrected. In ✱88·33 to ✱88·39 the two halves of the equivalence are stated apart, each with the types that it
-needs. In ✱93 to ✱97 thirteen statements differ from the print. Eleven of the propositions, as we read them, are false as printed. ✱93·31 has no
-meaning, and the hypothesis of ✱95·46 cannot be met. ✱95·47, ✱95·471, ✱95·51 and ✱95·511 have that hypothesis too, and are stated with the mended one.
-The second edition (1925) corrects twelve of the thirteen, and strikes the other one out. According to Linsky (2011) most of these changes go back to
-Boskovitz's letter: he has those of ✱95·37, ✱95·411 (printed as ✱95·41), ✱95·42, ✱95·43, ✱95·46, ✱95·62 and ✱97·402, and the striking out, in his list
-of them (p. 26), and those of ✱93·132 and ✱93·31 among other differences of the two editions (p. 28). In the authors' lists of errata we found no
-entry for any of the thirteen.
+needs. In ✱93 to ✱97 we count thirteen corrections of statements. Eleven of those thirteen statements, as we read them, are false as printed. ✱93·31
+has no meaning, and the hypothesis of ✱95·46 cannot be met. Four further statements, ✱95·47, ✱95·471, ✱95·51 and ✱95·511, inherit the corrected
+hypothesis of ✱95·46. The second edition (1925) corrects twelve of the thirteen, and strikes the other one out. Linsky (2011, p. 26) lists the changes
+of ✱95·37, ✱95·411 (under ✱95·41), ✱95·42, ✱95·43, ✱95·46, ✱95·62 and ✱97·402, and the striking out, among Boskovitz's suggestions, and those of
+✱93·132 and ✱93·31 among other differences of the two editions (p. 28). In the authors' lists of errata we found no entry for any of the thirteen.
 
 | Proposition | The 1910 print | Stated here | Second edition | The printed form refuted |
 |---|---|---|---|---|
@@ -2383,15 +2385,14 @@ of their hypotheses, which the second edition drops (p. 575), and ✱92·13 and 
 
 <details><summary>Print and transcription differences in ✱88 and ✱90 to ✱97</summary>
 
-- **The print** (pp. 561–568 and 576–666), each numbered item and each Dem. read on the 1910 scan. Seven lines of the Dem.s are false as they stand,
-  as we read them, beside those of the propositions that are false. An eighth, ✱95·7 (5), is of no use as it stands: its two classes have no common
-  member whatever R and S are, if the types let it have a meaning, and what the Dem. needs is that of two others. Line (2) of ✱96·33 wants only
-  "Hp", and so is not among the 42 at the head of this section.
+- **The print** (pp. 561–568 and 576–666), each numbered item and each Dem. read on the 1910 scan. The table lists seven demonstrations with a false
+  line, as we read them, beside those of the propositions that are false. Six enter the count at the head of this section. Line (2) of ✱96·33 needs
+  only "Hp". Line (5) of ✱95·7 is true when it has a meaning, but does not give what the Dem. needs, that two other classes have no common member.
 
   | Place | Printed | Wanted | Corrected | Refuted |
   |---|---|---|---|---|
   | ✱91·33 (1), p. 592 | Potid'P | Potid'R | by the authors' errata | `check_star91_33_line_1` |
-  | ✱93·36, from the third line on, p. 614 | R | P | by the authors' errata | `check_star93_36_last_line` |
+  | ✱93·36, from the third line on, p. 614 | R | P | by the authors' errata | the last link, `check_star93_36_last_link`; and the first and last member are not equivalent, `check_star93_36_last_line` |
   | ✱95·21 (2), p. 628 | S' \| R \| Q' | S' \| R \| T' | by the authors' errata | `check_star95_21_line_2` |
   | ✱95·302 (1), p. 629, and so ✱95·303 | T ∈ Potid'Q . ⊃ . ᗡ'(R \| T) ⊂ ᗡ'Q | Hp . ⊃ : T ∈ Potid'Q . ⊃ . ᗡ'(R \| T) ⊂ D'Q | not in 1925 | `check_star95_302_line_1`, under Hp |
   | ✱95·7 (4), p. 636 | ᗡ'S − ᗡ'R | D'S − ᗡ'R | in 1925, p. 606 | `check_star95_7_line_4` |
@@ -2434,7 +2435,8 @@ of their hypotheses, which the second edition drops (p. 575), and ✱92·13 and 
 - **The transcription** differs from the print in these places, and the statements here follow the print:
   - ✱88: "Cls² excl" for "Cls ex² excl" in ✱88·3 to ✱88·35, a last line too many after the Dem.s of ✱88·12 and ✱88·14, and
     Λ ∈ κ for Λ ∼∈ κ in ✱88·37 where the summary quotes it (p. 562), which turns the proposition round.
-  - ✱91: in ✱91·6 line (2) has lost an S; in the Dem. of ✱91·271 ✱91·17 stands for ✱91·171.
+  - ✱91: in ✱91·6 line (2) has lost an S; in the Dem. of ✱91·271 ✱91·17 stands for ✱91·171. The transcription applies
+    the authors' corrections at ✱91·33 (1) and ✱95·21 (2). At ✱93·36 it changes R to P, but not in xR_✱y.
   - ✱92: P | Q ∈ Potid'R for P, Q ∈ Potid'R in ✱92·191.
   - ✱93: ✱93·12 and ✱93·2 have the numbers ✱92·12 and ✱92·2; the Dem. of ✱93·27 has lost a ∼; ✱93·4 has p for P six times.
   - ✱94: T for T' in lines (2) and (3) of the Dem. of ✱94·12, and in the summary D'S for D'R.

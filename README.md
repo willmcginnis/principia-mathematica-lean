@@ -7,7 +7,12 @@ derivation made with them. This is called a deep embedding.
 Every chapter of Volume I but ✱63 to ✱65 is represented here. The main system proves 3,090 of the volume's 3,235 numbered
 assertions, subject to the exceptions listed under
 [What is formalized of Part I](docs/PROGRESS.md#what-is-formalized-of-part-i), to restrictions of type, to premises that PM does
-not print, and to corrections of the print. Of the exceptions in Part I four kinds matter most to a reader:
+not print, and to corrections of the print. Of the 145 that are left, 115 are in ✱63 to ✱65 and 30 in Part I.
+
+[docs/FIDELITY.md](docs/FIDELITY.md#what-the-proofs-found-in-the-text) records 42 cases in the 1910 print, 23 of them false
+statements, on the readings given there. We claim neither priority nor completeness for this list.
+
+Of the exceptions in Part I four kinds matter most to a reader:
 
 - PM means the propositions of ✱20–✱37 for classes and relations of every type, and here most of them are proved for classes
   of individuals or functions and for relations between individuals or functions, with the forms for classes of classes
@@ -119,8 +124,9 @@ it is a relation of things to classes. There the premise on it stays
 ([docs/FIDELITY.md](docs/FIDELITY.md#conditions-that-pm-does-not-print)). Seven statements are corrected. Five propositions, as we read
 them, are false as printed: ✱82·23, ✱82·231, ✱82·41, ✱82·411 and ✱85·72. For each the negation of a case of the printed form is proved
 (`check_star82_23_as_printed` and the four like it). The second edition corrects the first two, and prints the other three as the first
-does; for these the correction is ours. ✱81·23 and ✱84·422 have no meaning as printed, and are corrected by the authors, ✱84·422 in the
-second edition ([docs/FIDELITY.md](docs/FIDELITY.md#what-the-proofs-found-in-the-text)).
+does; for these the correction is ours. ✱81·23 and ✱84·422 have no meaning as printed. The authors' errata correct ✱81·23. The second
+edition corrects ✱84·422, as Boskovitz suggested (Linsky 2011, p. 25; see
+[docs/FIDELITY.md](docs/FIDELITY.md#what-the-proofs-found-in-the-text)).
 
 Of Section E, "Inductive relations", all eight chapters are formalized:
 
@@ -144,19 +150,20 @@ Of Section E, "Inductive relations", all eight chapters are formalized:
 
 All 472 of their numbered propositions are proved, and seven that PM asserts without a number. 137 of the 479 have a premise on a letter that PM does
 not print; there too each premise is a theorem for relations between terms and classes of terms, and can be left out. The exceptions are eight forms
-of induction, on any function φ, with the premise that identical things have equivalent φ. Thirteen statements of ✱93 to ✱97 are corrected, and the
-correction of one of them, ✱95·46, holds for four more that have its hypothesis (✱95·47, ✱95·471, ✱95·51 and ✱95·511). Eleven of these propositions,
-as we read them, are false as printed: ✱93·132, ✱95·37, ✱95·411, ✱95·42, ✱95·43, ✱95·431, ✱95·44, ✱95·45, ✱95·62, ✱97·402, and one after ✱96·492. For
-five of them the negation of a case of the printed form is proved (`check_star93_132_as_printed` and the like). The other six, ✱95·42 to ✱95·45 and
-✱95·62, are refuted on the hypothesis that there is a relation such as that of n + 1 to n among the finite numbers, which PM does not assert
-(`check_star95_42_to_45_as_printed`, `check_star95_62_as_printed`). The second edition corrects ten of the eleven, most of them as Alfred Boskovitz
-had suggested in 1923, according to Linsky (2011), and strikes out the last, for which the correction is ours
-([docs/FIDELITY.md](docs/FIDELITY.md#what-the-proofs-found-in-the-text)).
+of induction, on any function φ, with the premise that identical things have equivalent φ. We count thirteen corrections of statements in ✱93 to ✱97.
+Four further statements, ✱95·47, ✱95·471, ✱95·51 and ✱95·511, inherit the corrected hypothesis of ✱95·46. Eleven of the thirteen, as we read them,
+are false as printed: ✱93·132, ✱95·37, ✱95·411, ✱95·42, ✱95·43, ✱95·431, ✱95·44, ✱95·45, ✱95·62, ✱97·402, and one after ✱96·492. For five of them the
+negation of a case of the printed form is proved (`check_star93_132_as_printed` and the like). The other six, ✱95·42 to ✱95·45 and ✱95·62, are
+refuted on the hypothesis that there is a relation such as that of n + 1 to n among the finite numbers, which PM does not assert
+(`check_star95_42_to_45_as_printed`, `check_star95_62_as_printed`). The second edition corrects ten of the eleven, and strikes out the last, for
+which the correction is ours ([docs/FIDELITY.md](docs/FIDELITY.md#what-the-proofs-found-in-the-text)).
 
-In all, 42 propositions of Volume I have a false formula in the 1910 print, as we read it: in 23 the statement, in 17 a line of the
-demonstration, and ✱34·6 and ✱34·12 apart. The authors' errata correct 12 of them and the second edition 15 more; it strikes out one,
-changes ✱14·111 in the wrong place, and leaves 13 as they were. Each printed form is refuted in Lean, some under a hypothesis.
-[docs/FIDELITY.md](docs/FIDELITY.md#what-the-proofs-found-in-the-text) lists the 42 and says who corrects each.
+We count 42 propositions of Volume I in the 1910 print. On the readings and hypotheses given in
+[docs/FIDELITY.md](docs/FIDELITY.md#what-the-proofs-found-in-the-text), 23 statements are false, and 17 other demonstrations contain
+a false line. At ✱34·6 a step fails, taken alone. At ✱34·12 the braces lack z, and the equality fails if it is read as constant in z.
+Lean gives counterexamples under these readings and hypotheses. The authors' errata correct 12 of the 42 and the second edition 15
+more; it strikes out one, changes ✱14·111 in the wrong place, and leaves 13 as they were. Linsky (2011, pp. 25 and 26) lists eleven
+of the fifteen, and the one struck out, among the suggestions of Alfred Boskovitz's letter of 1923.
 
 PM gives two methods for propositions with "for every" and "there exists", one in ✱9 and one in ✱10. The later chapters
 are built here on ✱10's, and ✱9 is also proved by its own method. As formalized here, the two methods prove the same

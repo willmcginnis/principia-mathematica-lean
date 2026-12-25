@@ -654,8 +654,9 @@ end Sums
 section Products
 variable (R : Sym V (.rel k l)) (T : Sym V (.rel l m))
 /-- ✱71·25 `⊢ : R, S ∈ 1 → Cls . ⊃ . R | S ∈ 1 → Cls`. PM's Dem., as corrected in the list of errata in Vol. II. The
-    1910 Dem. has the lines of ✱71·251 under this hypothesis, and two of them are false so (`check_star71_25_first_line`,
-    `check_star71_25_line_2`). `check_star71_25_alternative` is PM's other Dem. -/
+    1910 Dem. has lines that prove ✱71·251 with its many-one hypothesis and ✱71·171 for ✱71·17; under the one-many
+    hypothesis that is printed two of them are false (`check_star71_25_first_line`, `check_star71_25_line_2`).
+    `check_star71_25_alternative` is PM's other Dem. -/
 theorem q71_25 [Reducibility S] : QThm S (imp (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (T ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)) (R ❘ₖ T ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)) :=
   have uR := qoneGives (QL.t3_26 (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (T ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ))
   have uT := qoneGives (QL.t3_27 (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (T ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ))

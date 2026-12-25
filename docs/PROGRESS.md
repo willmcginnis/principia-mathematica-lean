@@ -290,9 +290,10 @@ classes (✱85·53, ✱85·54), and has the proposition that PM calls the source
 Where the letters stand for terms, classes of terms and relations between terms, each of the premises is a theorem and can be left out. In ✱80·84, in
 47 propositions of ✱83 to ✱85, and in five of ✱88, a letter is a class of classes at every type, and in ✱83·27, ✱83·271 and ✱85·11 a relation of
 things to classes; there the premise on it stays. Seven statements are corrected. ✱81·23 has ι'R'y for the print's ι'R⃗'y, by the authors' correction.
-✱82·23 and ✱82·231 have 1 → 1 for the print's Cls → 1, and ✱84·422 has κ for its last α, as in the second edition. As we read them, ✱82·23, ✱82·231,
-✱82·41 (in its second factor), ✱82·411 and ✱85·72 are false as printed, each refuted by a check theorem (`check_star82_23_as_printed` and the like).
-The last three are the same in the second edition, and their correction is ours ([FIDELITY.md](FIDELITY.md#what-the-proofs-found-in-the-text)).
+✱82·23 and ✱82·231 have 1 → 1 for the print's Cls → 1, and ✱84·422 has κ for its last α, as in the second edition, which here follows suggestions of
+Alfred Boskovitz (Linsky 2011, p. 25). As we read them, ✱82·23, ✱82·231, ✱82·41 (in its second factor), ✱82·411 and ✱85·72 are false as printed, each
+refuted by a check theorem (`check_star82_23_as_printed` and the like). The last three are the same in the second edition, and their correction is
+ours ([FIDELITY.md](FIDELITY.md#what-the-proofs-found-in-the-text)).
 
 Of Section E of Part II, "Inductive relations", all eight chapters are formalized, ✱90 to ✱97, for relations between things of any kinds. Their
 15 definitions are built in, and all 472 of their numbered propositions are proved, with seven more that PM asserts without a number.
@@ -323,14 +324,16 @@ circle, or a line that runs into a circle, with one junction at most (✱96·47,
 families are the same or have no common member (✱97·16), so that they divide the field.
 
 Where the letters stand for terms, classes of terms and relations between terms, each of the premises on a letter other than φ is a theorem and can be
-left out. Thirteen statements are corrected, all in ✱93 to ✱97. Twelve are as the second edition has them: ✱93·132, ✱93·31, ✱95·37, ✱95·411, ✱95·42,
-✱95·43, ✱95·431, ✱95·44, ✱95·45, ✱95·46, ✱95·62 and ✱97·402. The other is the second proposition after ✱96·492, which that edition strikes out.
-✱95·47, ✱95·471, ✱95·51 and ✱95·511 have the hypothesis of ✱95·46, and so its correction. All but ✱93·31 and ✱95·46 are false as printed, as we read
-them, six of them where there is a relation such as that of n + 1 to n. The check theorems that refute the printed forms are in the table of
-[FIDELITY.md](FIDELITY.md#what-the-proofs-found-in-the-text).
+left out. We count thirteen corrections of statements, all in ✱93 to ✱97. Twelve are as the second edition has them: ✱93·132, ✱93·31, ✱95·37, ✱95·411,
+✱95·42, ✱95·43, ✱95·431, ✱95·44, ✱95·45, ✱95·46, ✱95·62 and ✱97·402. The other is the second proposition after ✱96·492, which that edition strikes
+out. Four further statements, ✱95·47, ✱95·471, ✱95·51 and ✱95·511, inherit the corrected hypothesis of ✱95·46. Of the thirteen all but ✱93·31 and
+✱95·46 are false as printed, as we read them, six of them where there is a relation such as that of n + 1 to n. The check theorems that refute the
+printed forms are in the table of [FIDELITY.md](FIDELITY.md#what-the-proofs-found-in-the-text).
 
-In all, 42 propositions of Volume I have a false formula in the 1910 print, as we read it: in 23 the statement, in 17 a line of the Dem., and
-✱34·6 and ✱34·12 apart. [FIDELITY.md](FIDELITY.md#what-the-proofs-found-in-the-text) lists them and says who corrects each.
+We count 42 propositions of Volume I in the 1910 print. On the readings and hypotheses given in
+[FIDELITY.md](FIDELITY.md#what-the-proofs-found-in-the-text), 23 statements are false, and 17 other demonstrations contain a false line. At
+✱34·6 a step fails, taken alone. At ✱34·12 the braces lack z, and the equality fails if it is read as constant in z. Lean gives
+counterexamples under these readings and hypotheses.
 
 ## Not yet done
 

@@ -876,8 +876,8 @@ theorem qgenAnc [Reducibility S] {H : QF V} {P : Sym V (.rel k k)} (h : QThm S (
             (qconvIn (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)))) (qimgHas _ _ _ _)))
           (q40_141 _ _ _))
 /-- ✱93·36 `⊢ : P ∈ 1 → Cls . ⊃ . s'gen'P = P̆_✱''B⃗'P`. PM's Dem., in which the print has R for P from the third line
-    on (p. 614; the authors' errata correct it, and `check_star93_36_last_line` in PM/AsPrinted90.lean refutes the last
-    line). By ✱93·32 for the class, ✱37·105 and ✱41·11; ṡ'Potid'P is P_✱ (`qancPotidSum`). -/
+    on (p. 614; the authors' errata correct it, and `check_star93_36_last_link` in PM/AsPrinted90.lean refutes the last
+    link). By ✱93·32 for the class, ✱37·105 and ✱41·11; ṡ'Potid'P is P_✱ (`qancPotidSum`). -/
 theorem q93_36 [Reducibility S] (P : Sym V (.rel k k)) :
     QThm S (imp (P ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (𝐁ₖ⃗ₖ ʻₖ P) fun α => sʻ𝐠𝐞𝐧ʻP =ₖ P✱ₖ̆ₖ ʻʻₖ α)) :=
   qmprIff (qgenAnc (QL.t2_08 _)) (qrelBeg.atUnder (qmemGiven P _)
@@ -1072,19 +1072,19 @@ theorem qallPowHer [Reducibility S] {H : QF V} {P : Sym V (.rel k k)} (g : QThm 
         (qcdomOut (qallPowId (qweak (qweak (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _))))
           (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _))) fun _ =>
           qcdomHas (qprodIn (QL.t3_27 _ _) (qweak (qweak (qweak (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)))))))
-/-- ✱93·412 `⊢ . P̆''p'ᗡ''Pot'P ⊂ p'ᗡ''Pot'P`. Shown at a term: a member of P̆''p'ᗡ''Pot'P is one step on from a member
-    of every ᗡ'T, and ᗡ'(T | P) is in ᗡ'T by exchange (`qpotFactor`). PM has it by a chain of classes, ✱93·261, ✱40·37,
-    ✱43·411 and ✱91·24. P has the premise that some φ! gives it, which PM does not print
-    (`not_qthm_star93_412_without_given`). -/
+/-- ✱93·412 `⊢ . P̆''p'ᗡ''Pot'P ⊂ p'ᗡ''Pot'P`. Shown at a term: each T of Pot'P is M | P for an M of Potid'P
+    (`qpotFactor`). If xPy and x is in ᗡ'M, y is in ᗡ'(M | P). PM has it by a chain of classes, ✱93·261, ✱40·37, ✱43·411
+    and ✱91·24. P has the premise that some φ! gives it, which PM does not print (`not_qthm_star93_412_without_given`).
+    -/
 theorem q93_412 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
     QThm S (symPot P fun lam => symPot P fun ρ => P̆ₖ ʻʻₖ pʻᗡₖ ʻʻₖ lam ⊂ₖ pʻᗡₖ ʻʻₖ ρ) :=
   QThm.mp (QThm.mp hP (qallPowHer (QL.t2_08 _))) (qiffMpr ((qpotIs hP).at2 (qpotIs hP)
     (G := fun lam ρ => P̆ₖ ʻʻₖ pʻᗡₖ ʻʻₖ lam ⊂ₖ pʻᗡₖ ʻʻₖ ρ)
     (fun _ => ((qmapImg P̆ₖ).comp (KMap.comp qproductCongr (qmapImg ᗡₖ))).ext (qextSubL _))
       fun _ => (KMap.comp qproductCongr (qmapImg ᗡₖ)).ext (qextSubR _)))
-/-- ✱93·42 `⊢ : P ∈ 1 → Cls . ⊃ . P̆''p'ᗡ''Pot'P = p'ᗡ''Pot'P`. Shown at a term: y ∈ ᗡ'(T | P) gives a z with zPy, and P
-    ∈ 1 → Cls makes z the x of the hypothesis (`qoneOut`). T | P is P | T. PM has it by a chain of identities between
-    classes, ✱93·261, ✱72·34, ✱43·411 and ✱91·24. -/
+/-- ✱93·42 `⊢ : P ∈ 1 → Cls . ⊃ . P̆''p'ᗡ''Pot'P = p'ᗡ''Pot'P`. Shown at a term, beside ✱93·412: if yPx and x is in ᗡ'(T
+    | P), what T reaches before x is y, since P ∈ 1 → Cls (`qoneOut`), and so y is in ᗡ'T. PM has it by a chain of
+    identities between classes, ✱93·261, ✱72·34, ✱43·411 and ✱91·24. -/
 theorem q93_42 [Reducibility S] (P : Sym V (.rel k k)) :
     QThm S (imp (P ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symPot P fun lam => symPot P fun ρ => P̆ₖ ʻʻₖ pʻᗡₖ ʻʻₖ lam =ₖ pʻᗡₖ ʻʻₖ ρ)) :=
   let D := pʻᗡₖ ʻʻₖ symPotCls P

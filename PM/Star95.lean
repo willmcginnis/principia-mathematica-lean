@@ -48,11 +48,12 @@ import PM.KindEqualFactors
 
   The false propositions. Eight of the 58 are false in the print and are mended here as the second edition has them:
   ✱95·37 (`check_star95_37_as_printed`), ✱95·411 (`check_star95_411_as_printed`), ✱95·42, ·43, ·431, ·44 and ·45, which
-  lean on ✱95·411, and ✱95·62. The last six can fail only where some type is infinite, which PM does not assert. They
-  are refuted wherever there is a relation P in Cls → 1 with D'P ⊂ ᗡ'P and a member of B⃗'P̆
-  (`check_star95_42_to_45_as_printed`), or one in 1 → 1 (`check_star95_62_as_printed`). In ✱95·46 a sign is mended
-  without which its hypothesis cannot be met; the same hypothesis stands in ✱95·47, ·471, ·51 and ·511. In a finite type
-  D'P ⊂ ᗡ'P and P ∈ Cls → 1 give D'P = ᗡ'P, so that B⃗'P̆ is null and most of ✱95·36 to ✱95·62 says nothing.
+  lean on ✱95·411, and ✱95·62. The last six can fail only where some type is infinite, which PM does not assert. Both
+  checks ask for a relation P with D'P ⊂ ᗡ'P and a member of B⃗'P̆. In `check_star95_42_to_45_as_printed` P is many-one,
+  a is a member of B⃗'P̆, b and c are two different things of the type of Q, and P, a, b and c are given. In
+  `check_star95_62_as_printed` P is one-one. In ✱95·46 a sign is mended without which its hypothesis cannot be met; the
+  same hypothesis stands in ✱95·47, ·471, ·51 and ·511. In a finite type D'P ⊂ ᗡ'P and P ∈ Cls → 1 give D'P = ᗡ'P, so
+  that B⃗'P̆ is null and most of ✱95·36 to ✱95·62 says nothing.
 
   The print. The statements, hints and Dem.s were read on the page images of a scan of the 1910 print and compared with
   the Gutenberg #78050 transcription. The formulas are those of the print but for these. Lines (4) and (5) of the Dem.

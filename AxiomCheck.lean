@@ -61,6 +61,7 @@ import PM
 #print axioms PM.refute97_231
 #print axioms PM.check_star91_33_line_1
 #print axioms PM.check_star93_36_last_line
+#print axioms PM.check_star93_36_last_link
 #print axioms PM.check_star95_21_line_2
 #print axioms PM.check_star95_302_line_1
 #print axioms PM.check_star95_7_line_4
