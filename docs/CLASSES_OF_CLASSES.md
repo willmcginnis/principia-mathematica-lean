@@ -315,6 +315,12 @@ What ✱70 and ✱71 add (PM/KindSides.lean, PM/Star70.lean and PM/Star71.lean):
 a class β of classes of things of another, a class of relations of the first things to the second. So 1 → Cls, Cls → 1 and 1 → 1 are
 there for relations between things of any two kinds, such as ι, D and Cl.
 
+What ✱72 and ✱73 add (PM/KindImages.lean, PM/Star72.lean and PM/Star73.lean): ✱72 adds gs for relations of things of any two
+kinds. R̆'''κ and p'κ were there before; ✱72·34 now says, for κ a class of classes of things of any one kind, that p'R̆'''κ =
+R̆''p'κ if R ∈ 1 → Cls and ∃!κ. ✱73 adds α s̄m̄ β, a class of relations between things of any two kinds, and sm, a relation
+between classes of things of any two kinds. So a class and the class of the unit classes of its members can be similar, though
+they are of different types: if a predicative function gives α, then ι''α sm α (✱73·41).
+
 Not built yet: the analogues of the rest of ✱20–✱25 for classes of classes, each by repeating the proof as p. 206 says, and
 those of the rest of ✱30–✱37.
 

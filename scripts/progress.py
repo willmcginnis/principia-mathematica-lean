@@ -111,7 +111,9 @@ SUBJECT = {2: "immediate consequences of the primitive propositions", 3: "the lo
            56: "the ordinal number 2ᵣ", 60: "sub-classes", 61: "sub-relations",
            62: "the relation of membership of a class",
            70: "relations whose classes of referents and of relata belong to given classes",
-           71: "one-many, many-one and one-one relations"}
+           71: "one-many, many-one and one-one relations",
+           72: "miscellaneous propositions concerning one-many, many-one and one-one relations",
+           73: "similarity of classes"}
 
 # Chapters that the tables count by ✱10's method but that are also formalized by their own method, which the
 # tables do not count: the directory, the ledger and the page that reports the results by that method. Shown
@@ -613,7 +615,9 @@ PARTS = [("Propositional logic", (1, 2, 3, 4, 5), "range"),
          ("Sub-relations", (61,), "chapters"),
          ("The relation of membership of a class", (62,), "chapters"),
          ("Relations with referents and relata in given classes", (70,), "chapters"),
-         ("One-many, many-one and one-one relations", (71,), "chapters")]
+         ("One-many, many-one and one-one relations", (71,), "chapters"),
+         ("Miscellaneous propositions on one-many, many-one and one-one relations", (72,), "chapters"),
+         ("Similarity of classes", (73,), "chapters")]
 WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
 
 

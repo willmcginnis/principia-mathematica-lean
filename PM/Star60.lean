@@ -47,8 +47,8 @@ import PM.KindParts
   of ✱60·14 and ✱60·15, and the statement of ✱60·371 in the place of that of ✱60·38. The second edition changes no
   statement of ✱60 (1925, pp. 389–392).
 
-  What each proof has in common with PM's Dem. or hint, and where it departs, is in its docstring, and
-  `data/star60_ledger.json` has a row for each. Names: `q60_1` is ✱60·1, and so on.
+  What each proof has in common with PM's Dem. or hint, and where it departs, is recorded in `data/star60_ledger.json`,
+  with a row for each, and the principal changes are in its docstring too. Names: `q60_1` is ✱60·1, and so on.
 -/
 namespace PM
 open QF

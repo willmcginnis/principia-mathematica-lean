@@ -358,7 +358,8 @@ theorem q30_42 [Reducibility S] (R S' : V a → V b → QF V) :
 
 /-- ✱30·5 `⊢ : E!P'Q'z . ⊃ . E!Q'z`. PM's Dem., one line per line; "[✱13·15]" takes bP(Q'z) from
     bP(Q'z) . ≡ . b = b (`qiff_refl_elim`), and in the last line ✱14·21, for the description Q'z in bP(Q'z), acts
-    under (∃b), which is removed by ✱10·11·23. -/
+    under (∃b), which is removed by ✱10·11·23. For ✱30·2 stands ✱14·11, applied to the condition xP(Q'z), since Q'z is
+    a description. -/
 theorem q30_5 (P : V a → V b → QF V) (Q : V b → V c → QF V) (z : V c) :
     QThm S (imp (exists1 (P ʻ Q ʻ z)) (exists1 (Q ʻ z))) :=
   let F : V a → QF V := fun x => desc (Q ʻ z) fun w => relHolds x P w               -- xP(Q'z)

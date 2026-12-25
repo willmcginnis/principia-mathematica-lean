@@ -47,9 +47,9 @@ import PM.Star50
   first line of that of ✱51·55. No slip was found in the print. The second edition changes no statement (1925, pp.
   341–346), and the authors' published lists have no entry for these pages.
 
-  What each proof has in common with PM's Dem. or hint, and where it departs, is in its docstring, and
-  `data/star51_ledger.json` has a row for each. Names: `q51_1` is ✱51·1, and so on. PM's φ is `ψ`, φ being kept for
-  predicative functions.
+  What each proof has in common with PM's Dem. or hint, and where it departs, is recorded in `data/star51_ledger.json`,
+  with a row for each, and the principal changes are in its docstring too. Names: `q51_1` is ✱51·1, and so on. PM's φ is
+  `ψ`, φ being kept for predicative functions.
 -/
 namespace PM
 open QF

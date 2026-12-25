@@ -610,6 +610,27 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   - Those on Cls → 1 are had from those on 1 → Cls by R̆ ∈ 1 → Cls (`qconvMany`), or by the same lines. PM names both ways (p. 446).
   - ✱71·25 follows the Dem. that the authors' list of errata gives. `check_star71_25_alternative` follows PM's other Dem., from ✱70·6.
   - 48 of the 139 have a condition on one letter, and each has a counter-model without it.
+- `PM/KindImages.lean`: for ✱72 and ✱73, gs (✱32·04) for relations between things of any kinds, and propositions of ✱14 to ✱37 for
+  things of any kind, such as ✱14·15, ✱33·26, ✱34·81, ✱37·25 and ✱37·401.
+- `PM/Star72.lean`: all 114 numbered propositions of ✱72, for relations between things of any two kinds. It defines no sign of PM's.
+  - Most propositions on R''α and R̆''α (✱72·34 to ✱72·57) come in pairs, for R ∈ 1 → Cls and for R ∈ Cls → 1. The lines that a pair
+    shares are in most cases a lemma about a relation A and the function U''γ of a class γ, if y ∈ U''γ is equivalent to A'y ∈ γ
+    (`qproductImg` to `qimgReturnSub`). A and U are R and R̆ for the one, and R̆ and R for the other.
+  - ✱72·23 has z for the print's γ. Two lines of PM's proofs, line (4) for ✱72·57 (`check_star72_57_line_4`) and line (2) for ✱72·7
+    (`check_star72_7_line_2`), are false with only the hypotheses that are printed on them, and hold under the hypothesis of their
+    propositions, so that both proofs go through. ✱72·57 is proved in another way than PM's, and ✱72·7 by PM's lines, with R ∈ 1 →
+    Cls in line (2).
+  - 22 of the 114 have a condition on one or two letters, and each letter has a counter-model without it. ✱72·14 has the condition
+    on ♀ of ✱38.
+- `PM/Star73.lean`: similarity. α s̄m̄ β (✱73·01), the class of the one-one relations with domain α and converse domain β, is the
+  macro `α 𝐬𝐦̄ₖ β`, and sm (✱73·02), a relation between classes of things of any two kinds, is `𝐬𝐦ₖ`. All 74 numbered propositions
+  are proved.
+  - Most of ✱73·11 to ✱73·28 are had from two lemmas, `qcorrLim` on R ↾ β and `qcorrLimDom` on α ↿ R.
+  - ✱73·8 to ✱73·88 are the Schröder-Bernstein theorem (`q73_88`), along PM's lines. The class κ of ✱73·8 is `symChains`, and "Hp ✱73·8" is
+    `symHpChains`.
+  - ✱73·511 has the authors' correction.
+  - 41 of the 74 have a condition on one or two letters, and each letter has a counter-model without it. The Schröder-Bernstein
+    theorem has none.
 - `PM/Trap.lean`: two degenerate variable families at which every formula is a theorem
   ([SEMANTICS.md](SEMANTICS.md)), with ✱12·1, and at the one-element family also with comprehension alone
   (`trap_unit_compr`).
@@ -705,6 +726,9 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   `Star63To65Notes.lean`: the definitions; ✱65 with a kind and a value for each occurrence of an ambiguous symbol,
   occurrences of one kind having one value (`occurrences_true`); and three proofs that cite a proposition for a part
   of it, where the whole cannot always be read.
+  `IndexArithmetic.lean` ([TYPE_INDICES.md](TYPE_INDICES.md)): rows of t, t₀ and t₁ before a sign, where they can be read
+  (`reads_word`), PM's law of indices on p. 421 (`index_add`, `law421`), and when one row may be put for another at fixed
+  types (`replace_word`, `replace_back`) and from theorem to theorem (`everywhere_of_replace`).
 
 ## Models
 

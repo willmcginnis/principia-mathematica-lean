@@ -61,8 +61,8 @@ import PM.KindReferents
   both in the dots at the end of a line of a Dem.: in the last line of ✱62·55 ":" for ":.", and in the third line of
   ✱62·22 ":" for ".". The second edition has both and changes no statement of ✱62 (1925, pp. 395–399).
 
-  What each proof has in common with PM's Dem. or hint, and where it departs, is in its docstring, and
-  `data/star62_ledger.json` has a row for each. Names: `q62_1` is ✱62·1, and so on.
+  What each proof has in common with PM's Dem. or hint, and where it departs, is recorded in `data/star62_ledger.json`,
+  with a row for each, and the principal changes are in its docstring too. Names: `q62_1` is ✱62·1, and so on.
 -/
 namespace PM
 open QF

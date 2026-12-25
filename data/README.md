@@ -12,7 +12,7 @@
 | `progress_history.json` | Vol I's progress at each dated release of `CHANGELOG.md`, measured from git at a commit chosen by rule and then stored and kept, or the reason a release cannot be measured; with a `"renamed"` table of release headings corrected after they were stored ([docs/HISTORY.md](../docs/HISTORY.md)) | `scripts/progress.py --update` (the same check) |
 | `roadmap.json` | the roadmap: groups, subgroups and tasks, each with status, size, dependencies, order, prior work and the rows of `docs/PM_CLAIMS.md` it checks, and the repositories whose source the prior work was read in, each at a full commit; and the work planned on another repository's board (`tracked_elsewhere`: its address once, each part's place on it once, what this repository builds of it, and its tasks and milestones as they stood when they moved); the companion repositories (`companions`), whose line on the README is generated from it ([docs/ROADMAP.md](../docs/ROADMAP.md)) | by hand; drawn and listed by `scripts/roadmap_chart.py`, its milestones drawn by `scripts/render.py` |
 | `star9f_ledger.json` | ✱9 by its own method (PM/Found9): one row per ✱9 number, and for ✱10·01 (for an elementary φ), ✱10·1, ✱10·11 and ✱10·12 (for an elementary p), proved by ✱9's method ([docs/STAR9_FOUNDATION.md](../docs/STAR9_FOUNDATION.md)) | by hand, with the proofs |
-| `export_names.json` | the export name of every PM proposition the repository states (✱30–✱71 excepted, which have none yet), with its PM number, PM's name, slot, reading, the digests of its statement and of the definitions it uses, a descriptor for titles and search, and its source ([docs/NAMING.md](../docs/NAMING.md)) | `scripts/export_names.py` |
+| `export_names.json` | the export name of every PM proposition the repository states (✱30–✱73 excepted, which have none yet), with its PM number, PM's name, slot, reading, the digests of its statement and of the definitions it uses, a descriptor for titles and search, and its source ([docs/NAMING.md](../docs/NAMING.md)) | `scripts/export_names.py` |
 | `export_names.lock` | export names that have been released, each with its Lean declaration, reading and digests; rows are only added; the 196 names of release 1.0.0 (✱1–✱5 and three results about the system), whose Merkle root `scripts/export_names.py --root` prints ([docs/VERSIONING.md](../docs/VERSIONING.md)) | `scripts/export_names.py --write-lock --chapters 1-5`, at a release |
 | `significance_remarks.json` | for the table of [docs/SIGNIFICANCE_63_65.md](../docs/SIGNIFICANCE_63_65.md): what PM prints about the types in a proposition or definition of ✱63 to ✱65, with the page | by hand |
 | `statements.tsv` | the name, kind, digest and signature of every theorem written in the source of the built libraries, and of the definitions their statements use, sorted by name; some definitions are written out in the theorems, or compared on the line of their type, instead ([docs/VERIFICATION.md](../docs/VERIFICATION.md#the-list-of-statements)) | `scripts/statement_list.py` |
@@ -128,13 +128,13 @@ rewritten to follow PM's Dem. or hint (they have `tacit`).
 | `tacit` | the steps PM leaves tacit throughout that the proof may use silently |
 | `fidelity` | `pm-lines`, `pm-lines+extra` or `unchanged` ([docs/FIDELITY.md](../docs/FIDELITY.md)) |
 | `reason`, `note` | why each extra is needed; other remarks. A `reason` ends with the helper lemmas that bring extras. From ✱38 on a lemma has the same description in every ledger, and the description names each condition of the lemma in a [standard phrase](#how-a-helper-lemma-is-described). The descriptions for a new ledger are taken from the earlier ledgers |
-| `glue`, `glue_kind` | propositions used only for structural moves PM leaves unstated, and their kinds (`chain`, `order`, `under-exists`); ✱11, ✱13, ✱14, ✱20, ✱21, ✱22, ✱23, ✱24, ✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70 and ✱71 (`star9f` has the fields too, empty in every row) |
+| `glue`, `glue_kind` | propositions used only for structural moves PM leaves unstated, and their kinds (`chain`, `order`, `under-exists`); ✱11, ✱13, ✱14, ✱20, ✱21, ✱22, ✱23, ✱24, ✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62 and ✱70–✱73 (`star9f` has the fields too, empty in every row) |
 | `scan_check` | the result of checking the 1910 print (3 rows of `replay2_ledger.json`) |
 
 Rows per file: `replay2` 85; `star11` 55 (51 assertions, 4 rules); `star12` 2 (the primitive propositions
 ✱12·1, ✱12·11); `star13` 25; `star14` 47; `star20` 53 (51 assertions, 2 rules); `star21` 46 (44 assertions, 2
 rules); `star22` 72; `star23` 72; `star24` 70; `star25` 70; `star30` 31; `star31` 25; `star32` 38;
-`star33` 69; `star34` 53; `star35` 97; `star36` 23; `star37` 132; `star38` 13; `star40` 63; `star41` 43; `star42` 9; `star43` 37; `star50` 51; `star51` 51; `star52` 35; `star53` 53; `star54` 32; `star55` 79; `star56` 47; `star60` 47; `star61` 44; `star62` 28; `star70` 43; `star71` 139; `star9f` 43 (32 assertions,
+`star33` 69; `star34` 53; `star35` 97; `star36` 23; `star37` 132; `star38` 13; `star40` 63; `star41` 43; `star42` 9; `star43` 37; `star50` 51; `star51` 51; `star52` 35; `star53` 53; `star54` 32; `star55` 79; `star56` 47; `star60` 47; `star61` 44; `star62` 28; `star70` 43; `star71` 139; `star72` 114; `star73` 74; `star9f` 43 (32 assertions,
 6 primitive propositions, 5 rows on types). (`tests/test_data_readme.py` checks these counts against the files.) The 32
 assertions of `star9f` are the 28 numbered ✱9 propositions and four of ✱10 (✱10·01 for an elementary φ, ✱10·12
 for an elementary p), all proved under the working reading C, the definitions as printed with Russell's ✱8·13
@@ -198,7 +198,7 @@ it. The test does not judge the rest of a description.
   - only PM's citations: 94 (`FAITHFUL`, in `PM/Replay.lean`) + 46 (`pm-lines`) = 140;
   - with extras: 9 (`REPAIRED`, in `PM/Replay.lean`) + 39 (`pm-lines+extra`) = 48;
   - no PM proof to follow: none (`unchanged`). 140 + 48 = 188.
-- **✱11, ✱20, ✱21, ✱22, ✱24, ✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70, ✱71.** Count rows with `category` = `assertion` for the assertion tables. The rule rows
+- **✱11, ✱20, ✱21, ✱22, ✱24, ✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70–✱73.** Count rows with `category` = `assertion` for the assertion tables. The rule rows
   (✱11·07, ✱11·11, ✱11·13, ✱11·311; ✱20·62, ✱20·633; ✱21·62, ✱21·633) are proved too. PM states
   these rules in words. The item list `vol1_items.json`, and with it [docs/PROGRESS.md](../docs/PROGRESS.md), counts
   those of ✱20 and ✱21 as assertions and excludes ✱11's (✱11·07 is `Pp` there, as PM marks it). `data/fidelity_counts.py` leaves all eight out.

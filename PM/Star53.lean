@@ -42,9 +42,9 @@ import PM.KindCouples
   ι'λ for s'λ in ✱53·35, and in ✱53·6 no star before 24·13 and no bracket before ∃x. No slip was found in the print. The
   second edition changes no statement (1925, pp. 353–358). The authors' published lists have no entry for these pages.
 
-  What each proof has in common with PM's Dem. or hint, and where it departs, is in its docstring, and
-  `data/star53_ledger.json` has a row for each. Names: `q53_1` is ✱53·1, and so on. PM's λ is `lam`, and PM's relation
-  S is `T`, `S` being the system of rules.
+  What each proof has in common with PM's Dem. or hint, and where it departs, is recorded in `data/star53_ledger.json`,
+  with a row for each, and the principal changes are in its docstring too. Names: `q53_1` is ✱53·1, and so on. PM's λ is
+  `lam`, and PM's relation S is `T`, `S` being the system of rules.
 -/
 namespace PM
 open QF
