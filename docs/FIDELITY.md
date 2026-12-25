@@ -1488,6 +1488,11 @@ which Neo-Principia's audit identified, and the two points at ✱35·89, found e
 ([below](#found-in-the-text-by-comparison-not-by-a-proof)). The errata themselves are kept in the
 [text audit](https://github.com/willmcginnis/principia-mathematica-text-audit).
 
+**False formulas in the print.** In at least 26 propositions of ✱14 to ✱85 a formula is false as printed in 1910, as we read it:
+the statement in 13, a line of the Dem. in 13 (lines that only want "Hp" not counted). The authors' errata correct nine, the
+second edition four more; twelve stand uncorrected, and ✱14·111 is still false in the second. Mended, all are proved here, and check
+theorems refute the printed formulas. A language model's list was the lead; the page images decided.
+
 - **✱1·4.** Gutenberg #78050 has `p ∨ q . ⊃ . p ∨ p`; the 1910 print has `q ∨ p`. The transcribed form
   is not a theorem: it is false when p is false and q is true, and the system is sound
   (`PM/Star2.lean`, `star1_4_variant_not_a_theorem`). This rests on a checked countervaluation, not on a
