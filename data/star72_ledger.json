@@ -2852,7 +2852,7 @@
    "*14.21",
    "*71.163"
   ],
-  "note": "phi and psi have a premise that PM does not print: that identical things have equivalent phi, and equivalent psi; takes [Reducibility S]",
+  "note": "phi and psi have a premise that PM does not print: that identical things have equivalent phi, and equivalent psi; in line (2) of the Dem. the print has psi(R'w) for phi(R'w) (p. 467), and is false so (check_star72_243_line_2); takes [Reducibility S]",
   "fidelity": "pm-lines+extra",
   "pm_text": "dem",
   "tacit": [

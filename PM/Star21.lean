@@ -174,7 +174,8 @@ theorem q21_11 (ψ χ : V a → V b → QF V) (f : V (Ty.pred2 a b) → QF V) :
 /-- ✱21·111 `⊢ :. f{φ!(x̂, ŷ)} . ≡_φ . g{φ!(x̂, ŷ)} : ⊃ : f{x̂ŷφ!(x, y)} . ≡_φ . g{x̂ŷφ!(x, y)}`
     [Fact . ✱11·11·3 . ✱10·281 . ✱21·1]. As in ✱20·111, f(ψ!(x̂, ŷ)) ≡ g(ψ!(x̂, ŷ)) is ✱10·1 at ψ, and
     "Fact" for the ≡ of products is ✱4·36 on the second factor (with ✱4·3). ✱11·11·3 generalizes over
-    (φ, ψ), and ✱10·281 is carried under (φ). -/
+    (φ, ψ), and ✱10·281 is carried under (φ). The print has g{φ!(x, y)} in the hypothesis (p. 213), without the
+    circumflexes, so that g has no function for its argument. -/
 theorem q21_111 (f g : V (Ty.pred2 a b) → QF V) :
     QThm S (imp (fiff f g) (fiff (fun φ => rel (pf2 φ) f) (fun φ => rel (pf2 φ) g))) :=
   let A : V (Ty.pred2 a b) → V (Ty.pred2 a b) → QF V := fun φ ψ => QF.and (fiff2 (pf2 ψ) (pf2 φ)) (f ψ)

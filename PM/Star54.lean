@@ -366,8 +366,8 @@ theorem qtwoElim [Reducibility S] {C : Sym V (.cls k) → QF V} (hC : Kind.Ext S
   qsyl (qiffMp (q54_101 α)) (qcoupleElim hC (Q := fun x y => x ≠ₖ y) h α)
 
 /-- ✱54·41 `⊢ :: α ∈ 2 . ⊃ :. β ⊂ α . ⊃ : β = Λ . ∨ . β ∈ 1 . ∨ . β ∈ 2`. PM's Dem., line by line; `qtwoElim` has
-    the steps from every x and y with x ≠ y to an α ∈ 2. β has the premise of ✱54·4
-    (`not_qthm_star54_41_without_given`). -/
+    the steps from every x and y with x ≠ y to an α ∈ 2. In line (3) the print has "β ⊂ α :" for "β ⊂ α . ⊃ :" (p. 378),
+    and is false so (`check_star54_41_line_3`). β has the premise of ✱54·4 (`not_qthm_star54_41_without_given`). -/
 theorem q54_41 [Reducibility S] (α : Sym V (.cls k)) {β : Sym V (.cls k)} (hβ : QThm S (symGiven β)) :
     QThm S (imp (α ∈ₖ 𝟐ₖ) (imp (β ⊂ₖ α) (.or (.or (β =ₖ Λₖ) (β ∈ₖ 𝟏ₖ)) (β ∈ₖ 𝟐ₖ)))) :=
   qtwoElim (C := fun α => imp (β ⊂ₖ α) (.or (.or (β =ₖ Λₖ) (β ∈ₖ 𝟏ₖ)) (β ∈ₖ 𝟐ₖ)))

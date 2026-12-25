@@ -458,7 +458,8 @@ theorem q74_51 [Reducibility S] (α : Sym V (.cls k)) (y : Sym V l) : QThm S (im
   qsyl ((qrelReferents P).imp y (qextSubL α)) (qsameValueIn P α y)
 /-- ✱74·511 `⊢ :. P⃖'x ⊂ β . ⊃ : E!(β ↿ P̆)'x . ≡ . E!P̆'x . ≡ . P̆'x = (β ↿ P̆)'x` [Proof as in ✱74·51] It is that of
     ✱74·51 here too, for P̆ (`qsameValueIn`). The print has P̆ ↾ β for β ↿ P̆ in both places, and the statement is
-    corrected here. The second edition has β ↿ P̆. -/
+    corrected here. Where P relates things of one kind the printed form has a meaning and is false
+    (`check_star74_511_as_printed`). The second edition has β ↿ P̆. -/
 theorem q74_511 [Reducibility S] (β : Sym V (.cls l)) (x : Sym V k) : QThm S (imp
     (symDesc (P⃖ₖ ʻₖ x) fun γ => γ ⊂ₖ β) (QF.and
       (iff (symE ((β ↿ₖ P̆ₖ) ʻₖ x)) (symE (P̆ₖ ʻₖ x)))

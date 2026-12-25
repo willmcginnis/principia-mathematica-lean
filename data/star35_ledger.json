@@ -4893,7 +4893,7 @@
    "*25.15"
   ],
   "cited_unused": [],
-  "note": "the statement follows Whitehead and Russell's Additional Errata to Volume I (Vol II, 1912, p. [viii]): the print has beta ↑ gamma for the second member of the first identity (p. 289), where the correction, and the Dem., have alpha ↑ gamma; the transcription has the corrected form; takes [Reducibility S]",
+  "note": "the statement follows Whitehead and Russell's Additional Errata to Volume I (Vol II, 1912, p. [viii]): the print has beta ↑ gamma for the second member of the first identity (p. 289), where the correction, and the Dem., have alpha ↑ gamma, and is false so (check_star35_89_as_printed); the transcription has the corrected form; takes [Reducibility S]",
   "fidelity": "pm-lines+extra",
   "pm_text": "dem",
   "tacit": [

@@ -1192,8 +1192,8 @@ theorem q55_41 [Reducibility S] (R : Sym V (.rel k l)) {x z : Sym V k} {y w : Sy
         (qsym13_21Under h1 (qsyl g1 (QL.t3_26 _ _)) (qsyl g1 (QL.t3_27 _ _)))
         (qsym13_21Under h2 (qsyl g2 (QL.t3_26 _ _)) (qsyl g2 (QL.t3_27 _ _)))      -- [✱13·21]
 /-- ✱55·42 `⊢ :: R = x ↓ y ⊍ z ↓ w . ⊃ :. (∃a, b) . aRb . φ(a, b) . ≡ : φ(x, y) . ∨ . φ(z, w)`. PM's Dem., line by line;
-    ✱13·22 is `qsym13_22Under`. In its line [✱4·4] the print has ":" after "(∃a, b)", where ":." is wanted. PM's φ is
-    `ψ`. φ has the premise of ✱55·41 (`not_qthm_star55_42_without_ext_first`, `not_qthm_star55_42_without_ext_second`);
+    ✱13·22 is `qsym13_22Under`. In its line [✱4·4] the print has ":" after "(∃a, b)", where ":." is wanted, and is false
+    so (`check_star55_42_line_of_star4_4`). PM's φ is `ψ`. φ has the premise of ✱55·41 (`not_qthm_star55_42_without_ext_first`, `not_qthm_star55_42_without_ext_second`);
     the half from left to right is what this proposition gives, if it holds for every R with x and y for z and w, and
     predicative functions give x and y (`check_star55_42_needed`). Nothing is asked of the letters. -/
 theorem q55_42 [Reducibility S] (R : Sym V (.rel k l)) {x z : Sym V k} {y w : Sym V l} {ψ : Sym V k → Sym V l → QF V}

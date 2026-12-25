@@ -2984,7 +2984,7 @@
   "cited_unused": [
    "*35.71"
   ],
-  "note": "[Proof as in *43.49]: with *43.481 for *43.48; the statement has β ↿ R where the print has alpha ↿ R (p. 342), and the print is not a theorem (not_qthm_star43_491_printed); takes [Reducibility S]",
+  "note": "[Proof as in *43.49]: with *43.481 for *43.48; the statement has β ↿ R where the print has alpha ↿ R (p. 342), and the print is not a theorem (not_qthm_star43_491_printed, check_star43_491_as_printed); takes [Reducibility S]",
   "fidelity": "pm-lines+extra",
   "pm_text": "analogue",
   "tacit": [

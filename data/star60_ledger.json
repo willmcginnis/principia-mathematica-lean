@@ -3098,7 +3098,7 @@
    "*40.41",
    "*60.14"
   ],
-  "note": "β has a premise that PM does not print: that some predicative function gives it; takes [Reducibility S]",
+  "note": "β has a premise that PM does not print: that some predicative function gives it; in the last line of the Dem. the print has gamma for β (p. 410), and is false so (check_star60_53_last_line); the correction is in Whitehead and Russell's Additional Errata to Volume I (Vol II, 1912, p. [viii]); takes [Reducibility S]",
   "fidelity": "pm-lines+extra",
   "pm_text": "dem",
   "tacit": [

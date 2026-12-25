@@ -988,7 +988,7 @@
    "*13.12",
    "*11.35"
   ],
-  "note": "β has a premise that PM does not print: that some predicative function gives it; takes [Reducibility S]",
+  "note": "β has a premise that PM does not print: that some predicative function gives it; in line (3) of the Dem. the print has \"β ⊂ alpha : β = Λ\" for \"β ⊂ alpha . ⊃ : β = Λ\" (p. 378), and is false so (check_star54_41_line_3); takes [Reducibility S]",
   "fidelity": "pm-lines+extra",
   "pm_text": "dem",
   "tacit": [
