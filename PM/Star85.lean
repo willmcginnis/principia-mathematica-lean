@@ -4,15 +4,13 @@ import PM.KindRelationSums
 import PM.KindSubclassSelections
 /-!
   ✱85: miscellaneous propositions (1910 print, pp. 549–560; summary pp. 549–551, numbered items pp. 551–560). The print
-  has 47 numbered items: the definition ✱85·5 (p. 556) and 46 propositions, ✱85·1 to ✱85·81.
+  has 47 numbered items: the definition ✱85·5 (p. 556) and 46 propositions, ✱85·1 to ✱85·81, all proved here.
 
     ✱85·5   P ↧ y = ↓y''P⃗'y   Df   (`QF.symCouplesTo`; `QF.symCouplesOf`, `P↧ₖ`, for P↧)
 
   What the number is for: ✱85·44 "is the source of the associative law in cardinal multiplication" (p. 549); ✱85·53 and
   ✱85·54 reduce selections for any relation to selections from a class of classes; ✱85·63 is on Zermelo's axiom, which
   is not assumed. PM's S is `T` in Lean, where S names the system, and λ is `lam`.
-
-  State of the file: a draft. All 46 are stated; a proof that is still to be written is `sorry`.
 
   Types. The letters are of any kinds that the formula allows. In ✱85·22 to ✱85·44 X, M and N select from classes of
   relations, and in ✱85·3 to ✱85·34 P relates relations to things, as PM says (p. 554). In ✱85·7 to ✱85·71 R relates

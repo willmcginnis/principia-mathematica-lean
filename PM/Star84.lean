@@ -3,7 +3,7 @@ import PM.KindExclusiveImages
 /-!
   ✱84: classes of mutually exclusive classes (1910 print, pp. 540–548; summary pp. 540–541, numbered items pp. 541–548).
   The print has 53 numbered items: the definitions ✱84·01, ✱84·02 and ✱84·03 (p. 541) and 50 propositions, ✱84·1 to
-  ✱84·62.
+  ✱84·62, all proved here.
 
     ✱84·01   Cls² excl = κ̂(α, β ∈ κ . α ≠ β . ⊃_{α,β} . α ∩ β = Λ)   Df   (`QF.symCls2Excl`, `𝐂𝐥𝐬²𝐞𝐱𝐜𝐥ₖ`)
     ✱84·02   Cl excl'γ = Cls² excl ∩ Cl'γ                         Df   (`QF.symClExcl`)
@@ -11,8 +11,6 @@ import PM.KindExclusiveImages
 
   What the number is for: κ ∈ Cls² excl is the condition ∈ ↾ κ ∈ Cls → 1 (✱84·14), with which ✱81 applies to ∈_Δ'κ. PM's
   S is `T` in Lean, where S names the system, and λ is `lam`; the α and β of ✱84·43 are κ and `lam`.
-
-  State of the file: a draft. All 50 are stated; a proof that is still to be written is `sorry`.
 
   Types. κ, λ, γ and δ are classes of classes of things of any one kind. In ✱84·5 to ✱84·55 R relates things of any two
   kinds. In ✱84·2 Λ ∩ Cls is the null-class of classes. In ✱84·21 the two signs Cls are of different types.

@@ -319,6 +319,15 @@ What ✱72 and ✱73 add (PM/KindImages.lean, PM/Star72.lean and PM/Star73.lean)
 p'κ for a class κ of classes of things of any one kind; α s̄m̄ β, a class of relations between things of any two kinds; and sm, a
 relation between classes of things of any two kinds, so that α and ι''α, which are of different types, are similar (✱73·41).
 
+What ✱74 adds (PM/KindLimits.lean, PM/KindCorrelates.lean and PM/Star74.lean): T'''λ and T_∈''λ for a class λ of classes of things of
+any one kind, which are one expression in Lean; ↿R''κ and R↾''κ, classes of relations; and (|Q) ↾ λ and (Q ‖ R̆) ↾ λ for a class λ of
+relations between things of any two kinds, each a relation of relations to relations.
+
+What ✱80 and ✱81 add (PM/KindSubrelations.lean, PM/KindLimitSums.lean, PM/KindRemainders.lean, PM/Star80.lean and PM/Star81.lean):
+P_Δ, a relation of classes of relations to classes of things of any one kind; P_Δ'κ, a class of relations between things of any two
+kinds; ṡ'P_Δ'κ, the sum of its members; D''P_Δ'κ, a class of classes; P_Δ''κ for a class κ of classes, a class of classes of
+relations; and ↿(P ↾ κ), a relation of relations to classes.
+
 Not built yet: the analogues of the rest of ✱20–✱25 for classes of classes, each by repeating the proof as p. 206 says, and
 those of the rest of ✱30–✱37.
 

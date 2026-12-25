@@ -3,13 +3,11 @@ import PM.KindTypeClasses
 import PM.KindSelectedClasses
 /-!
   ✱83: selections from classes of classes (1910 print, pp. 531–539; summary pp. 531–532, numbered items pp. 532–539).
-  The print has 54 numbered items, ✱83·1 to ✱83·904, and all are propositions. PM's S is `T` in Lean, where S names the
-  system, and λ is `lam`.
+  The print has 54 numbered items, ✱83·1 to ✱83·904. All are propositions, and all are proved here. PM's S is
+  `T` in Lean, where S names the system, and λ is `lam`.
 
   What the number is for: it puts ∈ for P in ✱80. A member R of ∈_Δ'κ picks out of each class α that is a member of κ a
   "representative" R'α (p. 531).
-
-  State of the file: a draft. All 54 are stated; a proof that is still to be written is `sorry`.
 
   Types. κ and λ are classes of classes of things of any one kind, α and β classes of such things, and R, S, M and Q
   relations of such things to classes of them. ∈ is `ϵₖ` (✱62). ✱83·8 and ✱83·81 are about types; the four definitions

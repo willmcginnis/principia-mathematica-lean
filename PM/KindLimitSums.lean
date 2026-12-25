@@ -1,11 +1,11 @@
 import PM.KindSubrelations
 /-!
   Steps under a hypothesis, and limited relations and sums, for ✱80·1 to ✱80·69 (PM/Star80.lean): what the proofs there
-    use beside the propositions of ✱22 to ✱74 and PM/KindSubrelations.lean.
+  use beside the propositions of ✱22 to ✱74 and PM/KindSubrelations.lean.
 
   Inference under a hypothesis H: products, cases, refutation and existence, each from propositions of ✱2 to ✱4 and ✱10.
-    For things of any kind: ✱35·31, ✱35·412 and ✱35·644 on R ↾ β, ✱23·72, and ✱33·241. No sign of the system, no rule
-    and no primitive is added, and the sign P_Δ does not occur.
+  For things of any kind: ✱35·31, ✱35·412 and ✱35·644 on R ↾ β, ✱23·72, and ✱33·241. No sign of the system, no rule
+  and no primitive is added, and the sign P_Δ does not occur.
 -/
 namespace PM
 open QF
@@ -134,7 +134,7 @@ theorem qrSubTake [Reducibility S] (h : QThm S (imp H (R ⪽ₖ T))) (m : QThm S
     QThm S (imp H (symHolds x T y)) := qsyl (qcomp m h) (qsym23_46 _ _ _ _)
 /-- or from xRy and R = T under H. -/
 theorem qrEqTake [Reducibility S] (h : QThm S (imp H (R =ₖ T))) (m : QThm S (imp H (symHolds x R y))) :
-    QThm S (imp H (symHolds x T y)) := qextGet (G := fun R => symHolds x R y) (qextHoldsAny x y) h m  
+    QThm S (imp H (symHolds x T y)) := qextGet (G := fun R => symHolds x R y) (qextHoldsAny x y) h m
 /-- xRy asserts that a predicative function gives x. -/
 theorem qholdsLeft [Reducibility S] (x : Sym V k) (R : Sym V (.rel k l)) (y : Sym V l) :
     QThm S (imp (symHolds x R y) (symGiven x)) := qsyl (qholdsGivenAll x R y) (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _))

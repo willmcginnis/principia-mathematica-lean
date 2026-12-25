@@ -3,14 +3,12 @@ import PM.KindProductSteps
 import PM.KindProductMaps
 /-!
   ✱82: selections from relative products (1910 print, pp. 524–530; summary p. 524, numbered items pp. 524–530). The
-  print has 32 numbered items, ✱82·2 to ✱82·53, and all are propositions. PM's S is `T` in Lean, where S names the
-  system, and λ is `lam`.
+  print has 32 numbered items, ✱82·2 to ✱82·53. All are propositions, and all are proved here. PM's S is `T` in
+  Lean, where S names the system, and λ is `lam`.
 
   What the number is for: under a suitable hypothesis on Q, the class (P | Q)_Δ'λ consists of the members of P_Δ'Q''λ,
   each multiplied by Q (✱82·27 to ✱82·272), has the same domains (✱82·32), and is similar to it (✱82·45). ✱85 puts ∈ for
   P and Q⃗ for Q.
-
-  State of the file: a draft. All 32 are stated; a proof that is still to be written is `sorry`.
 
   Types. P relates things of any kind to things of any second kind, and Q things of the second to things of any third; κ
   is a class of things of the second and λ of the third. In ✱82·4 to ✱82·43 T stands before P, and P relates things to
