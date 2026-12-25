@@ -846,7 +846,7 @@ Larger departures:
 Thirty propositions of ✱74 have a condition that PM does not print ([below](#conditions-that-pm-does-not-print)). No proof of a
 numbered proposition takes a variable that the formula does not show.
 
-**✱80** (75 propositions; `star80_ledger.json`), as recorded: 1 / 74. PM gives 57 a Dem. and 18 a hint. The row that is `pm-lines`
+**✱80** (75 propositions; `star80_ledger.json`), as recorded: ✱80 1 / 74 of 75. PM gives 57 a Dem. and 18 a hint. The row that is `pm-lines`
 is ✱80·63. The first proofs of the chapter turn on one class: P_Δ'κ is the class of the relations R for which R ∈ 1 → Cls, R ⪽ P and
 ᗡ'R = κ, if predicative functions give P and κ (`qrelSels`). Many of the later proofs use an earlier proposition by its lines, with
 P_Δ'κ as that class, and not as it stands; the rows name each. Larger departures:
@@ -862,14 +862,14 @@ P_Δ'κ as that class, and not as it stands; the rows name each. Larger departur
 - ✱80·93 and ✱80·94: from right to left by couples and the lines of ✱80·651, and not by ✱80·69, which has premises. Nothing is asked
   of a letter in ✱80·93.
 
-**✱81** (18 propositions; `star81_ledger.json`), as recorded: 0 / 18. PM gives 15 a Dem. and three a hint. Larger departures:
+**✱81** (18 propositions; `star81_ledger.json`), as recorded: ✱81 0 / 18 of 18. PM gives 15 a Dem. and three a hint. Larger departures:
 - ✱81·12 and ✱81·13: from the equivalence of yR̆x, y ∈ κ . xPy and y(κ ↿ P̆)x for an x in D'R, at each y. PM goes by ✱71·361.
 - ✱81·212: two members of μ ∩ P⃗'y are identical, by ✱71·17 in the place of ✱71·1.
 - ✱81·221, the half from right to left: from ✱81·14 alone. PM uses ✱81·22 and ✱81·212.
 
 In ✱81·23 the Dem. is followed with R'y for R⃗'y in line (2) too, as the authors correct it.
 
-**✱82** (32 propositions; `star82_ledger.json`), as recorded: 0 / 32. PM gives 19 a Dem. and 13 a hint. Most of the proofs, as in
+**✱82** (32 propositions; `star82_ledger.json`), as recorded: ✱82 0 / 32 of 32. PM gives 19 a Dem. and 13 a hint. Most of the proofs, as in
 ✱80, use an earlier proposition by its lines, under the hypothesis. Larger departures:
 - ✱82·23, ✱82·231, ✱82·24, ✱82·241 and ✱82·41: at couples and their middle terms, where PM has identities of relations.
 - ✱82·272, ✱82·291: not from ✱82·27, but by ✱74·3 and the lines of ✱82·26.
@@ -878,7 +878,7 @@ In ✱81·23 the Dem. is followed with R'y for R⃗'y in line (2) too, as the au
 - ✱82·43: from ✱82·42, and from ✱82·27 with T | P for P and Cnv'(Q ↾ λ) for Q. PM uses ✱82·27 for λ ↿ Q̆ first.
 - ✱82·53: with ✱81·3 for ✱81·31, each of the two classes of domains being the one that ✱81·3 gives.
 
-**✱83** (54 propositions; `star83_ledger.json`), as recorded: 7 / 47. PM gives 23 a Dem. and 31 a hint. The seven rows that are
+**✱83** (54 propositions; `star83_ledger.json`), as recorded: ✱83 7 / 47 of 54. PM gives 23 a Dem. and 31 a hint. The seven rows that are
 `pm-lines` are ✱83·1, ✱83·22, ✱83·23, ✱83·25, ✱83·3, ✱83·31 and ✱83·902, each a proposition of ✱80 at ∈. Larger departures:
 - ✱83·11, ✱83·14, ✱83·26, ✱83·42, ✱83·71 and ✱83·903: not from the proposition that PM names, but from one of ✱80 or a lemma on κ ⊂ 1.
 - ✱83·43 and ✱83·72: ῐ ↾ κ is a selection from κ, and each selection is ῐ ↾ κ. PM has the two from ✱83·42 and ✱83·43.
@@ -889,14 +889,14 @@ In ✱81·23 the Dem. is followed with R'y for R⃗'y in line (2) too, as the au
 - ✱83·8 and ✱83·81: the class t₁₀'κ is made of a class and its complement, and so has every relation of the type for a member. PM goes by
   propositions of ✱63 and ✱64, which are not proved here.
 
-**✱84** (50 propositions; `star84_ledger.json`), as recorded: 0 / 50. PM gives 21 a Dem. and 29 a hint. Larger departures:
+**✱84** (50 propositions; `star84_ledger.json`), as recorded: ✱84 0 / 50 of 50. PM gives 21 a Dem. and 29 a hint. Larger departures:
 - ✱84·135, ✱84·14 and ✱84·43: the halves apart, where PM has a chain of equivalences.
 - ✱84·23: two members of ι'α are both α (✱84·11). PM takes it from ✱84·21.
 - ✱84·3 and ✱84·41: by the lines of ✱81·1 and ✱81·21, which have a premise on κ. Under the hypothesis κ is given.
 - ✱84·5, ✱84·51, ✱84·521 and ✱84·522: at a common member of two classes R⃗'y, by ✱84·14. PM goes by ✱84·11, ✱84·134 and ✱74·62.
 - ✱84·55: a common member of P_Δ'α and P_Δ'β has both α and β for its converse domain. PM goes by ✱80·82.
 
-**✱85** (46 propositions; `star85_ledger.json`), as recorded: 0 / 46. PM gives 28 a Dem. and 18 a hint. Larger departures:
+**✱85** (46 propositions; `star85_ledger.json`), as recorded: ✱85 0 / 46 of 46. PM gives 28 a Dem. and 18 a hint. Larger departures:
 - ✱85·11: at each class, by the lines of ✱82·23, ✱82·231 and ✱82·2. PM takes it from ✱82·32.
 - ✱85·22: the parts of PM's Dem., had at values. That one λ has one M ↾ α is had from the converse domain of a common member.
 - ✱85·243 to ✱85·25: at couples of ṡ'D'X and their relata. PM goes by ✱72·32, ✱50·17 and ✱41·44.
