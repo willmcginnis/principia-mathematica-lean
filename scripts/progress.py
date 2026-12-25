@@ -116,7 +116,11 @@ SUBJECT = {2: "immediate consequences of the primitive propositions", 3: "the lo
            73: "similarity of classes",
            74: "one-many and many-one relations with limited fields",
            80: "elementary properties of selections",
-           81: "selections from many-one relations"}
+           81: "selections from many-one relations",
+           82: "selections from relative products",
+           83: "selections from classes of classes",
+           84: "classes of mutually exclusive classes",
+           85: "miscellaneous propositions on selections"}
 
 # Chapters that the tables count by ✱10's method but that are also formalized by their own method, which the
 # tables do not count: the directory, the ledger and the page that reports the results by that method. Shown
@@ -623,7 +627,11 @@ PARTS = [("Propositional logic", (1, 2, 3, 4, 5), "range"),
          ("Similarity of classes", (73,), "chapters"),
          ("One-many and many-one relations with limited fields", (74,), "chapters"),
          ("Elementary properties of selections", (80,), "chapters"),
-         ("Selections from many-one relations", (81,), "chapters")]
+         ("Selections from many-one relations", (81,), "chapters"),
+         ("Selections from relative products", (82,), "chapters"),
+         ("Selections from classes of classes", (83,), "chapters"),
+         ("Classes of mutually exclusive classes", (84,), "chapters"),
+         ("Miscellaneous propositions on selections", (85,), "chapters")]
 WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
 
 

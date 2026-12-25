@@ -30,7 +30,7 @@ import PM.KindExclusiveImages
   propositions ask nothing of their letters. Without its premises none of the 20 is a theorem for every Lean function in
   the place of the letter (the counter-models at the end, one for each of the 28 letters). For classes of terms the
   premises on α and β are theorems (`check_star84_terms`). κ, λ, γ and δ are classes of classes at every type, and in
-    the counter-model for ✱84·411 μ is one.
+  the counter-model for ✱84·411 μ is one.
 
   Scope, as in PM/Star51.lean, PM/Star80.lean and PM/Star81.lean: each printed description has the smallest printed
   proposition around it as its scope, and the one written first has the larger scope. Cl excl'γ is short for a formula
@@ -44,7 +44,7 @@ import PM.KindExclusiveImages
   the Gutenberg #78050 transcription. Beside ✱84·422 no slip was found in the print. The transcription has "Cls² excl"
   for the "Cls ex² excl" of the print in ✱84·03, ·13, ·131, ·132, ·133, ·134, ·135, ·35, ·5 and ·52.
   Every line of the Dem.s was also read for a line that is false, or that needs a hypothesis that is not printed. None
-    was found. That is one reading, and no program tried the lines.
+  was found. That is one reading, and no program tried the lines.
 
   What each proof has in common with PM's Dem. or hint, and where it departs, is recorded in `data/star84_ledger.json`,
   with a row for each, and the principal changes are in its docstring too.
