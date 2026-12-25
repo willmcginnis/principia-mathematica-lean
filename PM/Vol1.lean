@@ -88,6 +88,12 @@ import PM.KindLimitSums
 import PM.KindRemainders
 import PM.Star80
 import PM.Star81
+import PM.KindProductSteps
+import PM.Star82
+import PM.KindTypeClasses
+import PM.Star83
+import PM.Star84
+import PM.Star85
 -- order checker, golden tests, degenerate families, exotic terms in the predicative fragment, and what
 -- ✱13·101 needs there for functions built from predicative functions of individuals
 import PM.Orders
