@@ -260,26 +260,64 @@ theorem q74_271 [Reducibility S] {Q : Sym V (.rel k l)} (hQ : QThm S (symGiven Q
 /-- ✱74·3 `⊢ :. Q ↾ β ∈ 1 → Cls : (∃α) . β = Q̆''α : ⊃ . Q̆''Q''β = β`. Nothing is asked of Q, although ✱74·15, which
     the Dem. cites, has a premise on that letter. -/
 theorem q74_3 [Reducibility S] : QThm S (imp
-    (QF.and (Q ↾ₖ β ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symEx fun α => β =ₖ Q̆ₖ ʻʻₖ α)) (Q̆ₖ ʻʻₖ Q ʻʻₖ β =ₖ β)) := sorry
+    (QF.and (Q ↾ₖ β ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symEx fun α => β =ₖ Q̆ₖ ʻʻₖ α)) (Q̆ₖ ʻʻₖ Q ʻʻₖ β =ₖ β)) :=
+  qexR fun θ =>
+    let α := Arg.app (V := V) (.cls k) θ
+    qeqTransUnder (qsyl (qturnUnder (qreturnDom Q α β)) (qmapImg Q̆ₖ _ _))
+      (qeqTransUnder (qput (qimgDomWithin Q α)) (qturnUnder (QL.t3_27 _ _)))
 /-- ✱74·301 `⊢ :. α ↿ Q ∈ Cls → 1 : (∃β) . α = Q''β : ⊃ . Q''Q̆''α = α` [Similar proof] -/
 theorem q74_301 [Reducibility S] : QThm S (imp
-    (QF.and (α ↿ₖ Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symEx fun β => α =ₖ Q ʻʻₖ β)) (Q ʻʻₖ Q̆ₖ ʻʻₖ α =ₖ α)) := sorry
+    (QF.and (α ↿ₖ Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symEx fun β => α =ₖ Q ʻʻₖ β)) (Q ʻʻₖ Q̆ₖ ʻʻₖ α =ₖ α)) :=
+  qexR fun θ =>
+    let β := Arg.app (V := V) (.cls l) θ
+    qeqTransUnder (qsyl (qturnUnder (qreturnCdom Q α β)) (qmapImg Q _ _))
+      (qeqTransUnder (qput (qsym37_26 Q β)) (qturnUnder (QL.t3_27 _ _)))
 /-- ✱74·31 `⊢ : Q ↾ β ∈ 1 → Cls . β ∈ D'(Q̆)_∈ . ⊃ . β = Q̆''Q''β . β ⊂ ᗡ'Q . Q ↾ β = (Q''β) ↿ Q . (Q''β) ↿ Q ∈ 1 →
     Cls`. Q has the premise that some φ! gives it, which PM does not print. -/
 theorem q74_31 [Reducibility S] {Q : Sym V (.rel k l)} (hQ : QThm S (symGiven Q)) (β : Sym V (.cls l)) :
     QThm S (imp (QF.and (Q ↾ₖ β ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (𝐃ₖ ʻₖ symEps Q̆ₖ) fun μ => β ∈ₖ μ))
       (QF.and (QF.and (QF.and (β =ₖ Q̆ₖ ʻʻₖ Q ʻʻₖ β) (symDesc (ᗡₖ ʻₖ Q) fun γ => β ⊂ₖ γ))
-        (Q ↾ₖ β =ₖ (Q ʻʻₖ β) ↿ₖ Q)) ((Q ʻʻₖ β) ↿ₖ Q ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ))) := sorry
+        (Q ↾ₖ β =ₖ (Q ʻʻₖ β) ↿ₖ Q)) ((Q ʻʻₖ β) ↿ₖ Q ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ))) :=
+  have a := qturnUnder (qsyl (qandR (qiffMp (qinDomEps Q̆ₖ β))) (q74_3 Q β))
+  have c := qsyl (qsyl a (q74_231 Q β)) (QL.t3_26 _ _)
+  qcomp (qcomp (qcomp a (qimgSubCdom Q (qput hQ) (Q ʻʻₖ β) β a)) c)
+    (qmpIff (QL.t3_26 _ _) (qsyl c (qextMem _ _ _)))
 /-- ✱74·311 `⊢ : α ↿ Q ∈ Cls → 1 . α ∈ D'Q_∈ . ⊃ . α = Q''Q̆''α . α ⊂ D'Q . α ↿ Q = Q ↾ Q̆''α . Q ↾ Q̆''α ∈ Cls → 1`
     [Similar proof] Q has the premise that some φ! gives it, which PM does not print. -/
 theorem q74_311 [Reducibility S] {Q : Sym V (.rel k l)} (hQ : QThm S (symGiven Q)) (α : Sym V (.cls k)) :
     QThm S (imp (QF.and (α ↿ₖ Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symDesc (𝐃ₖ ʻₖ symEps Q) fun μ => α ∈ₖ μ))
       (QF.and (QF.and (QF.and (α =ₖ Q ʻʻₖ Q̆ₖ ʻʻₖ α) (symDesc (𝐃ₖ ʻₖ Q) fun γ => α ⊂ₖ γ))
-        (α ↿ₖ Q =ₖ Q ↾ₖ (Q̆ₖ ʻʻₖ α))) (Q ↾ₖ (Q̆ₖ ʻʻₖ α) ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ))) := sorry
+        (α ↿ₖ Q =ₖ Q ↾ₖ (Q̆ₖ ʻʻₖ α))) (Q ↾ₖ (Q̆ₖ ʻʻₖ α) ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ))) :=
+  have a := qturnUnder (qsyl (qandR (qiffMp (qinDomEps Q α))) (q74_301 Q α))
+  have c := qsyl (qsyl a (q74_23 Q α)) (QL.t3_26 _ _)
+  qcomp (qcomp (qcomp a (qimgSubDom Q (qput hQ) α (Q̆ₖ ʻʻₖ α) a)) c)
+    (qmpIff (QL.t3_26 _ _) (qsyl c (qextMem _ _ _)))
 end Sides
 /-- ✱74·32 `⊢ : κ ⊂ ᗡ'R . R ↾ κ ∈ Cls → 1 . ⊃ . R⃗ ↾ κ ∈ 1 → 1`. -/
 theorem q74_32 [Reducibility S] (R : Sym V (.rel k l)) (κ : Sym V (.cls l)) : QThm S (imp
-    (QF.and (symDesc (ᗡₖ ʻₖ R) fun γ => κ ⊂ₖ γ) (R ↾ₖ κ ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ)) (R⃗ₖ ↾ₖ κ ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)) := sorry
+    (QF.and (symDesc (ᗡₖ ʻₖ R) fun γ => κ ⊂ₖ γ) (R ↾ₖ κ ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ)) (R⃗ₖ ↾ₖ κ ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)) :=
+  qmprIff (q10_11_21 fun φ => q10_11_21 fun θ => QThm.mp (
+    let y := Arg.app (V := V) l φ
+    let z := Arg.app (V := V) l θ
+    let H := QF.and (symDesc (ᗡₖ ʻₖ R) fun γ => κ ⊂ₖ γ) (R ↾ₖ κ ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ)
+    let I := QF.and (y ∈ₖ κ) (z ∈ₖ κ)
+    let E := symDesc (R⃗ₖ ʻₖ y) fun u => symDesc (R⃗ₖ ʻₖ z) fun v => u =ₖ v
+    have iy := qsyl (QL.t3_27 H (QF.and I E)) (qsyl (QL.t3_26 _ _) (QL.t3_26 _ _))
+    have iz := qsyl (QL.t3_27 H (QF.and I E)) (qsyl (QL.t3_26 _ _) (QL.t3_27 _ _))
+    have e : QThm S (imp (QF.and H (QF.and I E)) (symRefCls R y =ₖ symRefCls R z)) :=
+      qmpIff (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)) ((qrelReferents R).at2Under (qrelReferents R)
+        (qput ((Arg.isKind _).red_p φ)) (qput ((Arg.isKind _).red_p θ)) (fun δ => Kind.ext_eqL (Arg.isKind _) δ)
+        fun γ => Kind.ext_eqR (Arg.isKind _) γ)
+    have x := qsyl (qsyl (qcomp iy (qsyl (QL.t3_26 _ _) (qsyl (QL.t3_26 _ _) (qsubCdom R κ))))
+      (qsym22_46 κ (symCdomCls R) y)) (qiffMp (qsym33_131 R y))
+    qsyl (qcomp (QL.t2_08 _) x) (qexR fun χ =>
+      have xz := qmpIff (QL.t3_27 (QF.and H (QF.and I E)) (symHolds (Arg.app k χ) R y)) (qimpIffTransL
+        (qiffSymm (qmemReferents R (Arg.app k χ) y)) (qimpIffTransR (qsyl (qsyl (QL.t3_26 _ _) e)
+          (qextMemCls (Arg.app k χ) _ _)) (qmemReferents R (Arg.app k χ) z)))
+      qimpMpH (qcomp (qsyl (qcomp (QL.t3_27 _ _) (qsyl (QL.t3_26 _ _) iy)) (qiffMpr (qsym35_101 R κ _ y)))
+          (qsyl (qcomp xz (qsyl (QL.t3_26 _ _) iz)) (qiffMpr (qsym35_101 R κ _ z))))
+        (qsyl (qsyl (QL.t3_26 _ _) (qsyl (QL.t3_26 _ _) (QL.t3_27 _ _))) (qmanyAny (R ↾ₖ κ) _ y z)))) (QL.t3_3 _ _ _))
+    (qput (QThm.mp (qrelReferents R).one (q71_55 R⃗ₖ κ)))
 
 /-! ## ✱74·4 to ✱74·44 -/
 section Products
