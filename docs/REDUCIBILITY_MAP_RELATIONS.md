@@ -174,7 +174,7 @@ individuals (item 8). Then 39 of the 336 are theorems, and 21 of the 251.
   examples.
 - **The second reading,** as said above, and the second count.
 - **♀ in ✱38.** PM's ♀ stands for its signs, "or any functional sign to be hereafter defined and satisfying the condition (x, y) . E!(x ♀ y)"
-  (p. 311). In the table's results on ✱38, proofs and refutations alike, x, y and x ♀ y are individuals, and ♀ meets this condition, as we read
+  (p. 311). In the labels S and N of ✱38, for proofs and refutations alike, x, y and x ♀ y are individuals, and ♀ meets this condition, as we read
   it, and two that PM does not print (item 29). ✱38·2 is taken with them too. An individual x ♀ y is one of the letters, so that an operation
   given by a description, as a sum would be, is not covered.
 
@@ -198,7 +198,7 @@ individuals (item 8). Then 39 of the 336 are theorems, and 21 of the 251.
   | ✱38·2·22·23 | x is a class, y an individual, and x ♀ y one individual c (`fails_38_2_class_double`, `fails_38_22_class`, `fails_38_23_class`) |
   | ✱38·3 | y is a function of functions φ!ẑ, x a function of such y, and x ♀ y is û(x!y) (`fails_38_3_functions`) |
 
-- **✱38 for PM's own signs.** All the table's results on ✱38 are for operations on individuals. The theorem on ∩ named above is not in the table.
+- **✱38 for PM's own signs.** The labels S and N of ✱38 are for operations on individuals. The theorem on ∩ named above is not in the table.
 - **Four proofs of ✱38 ask something of the supply of letters** for individuals (item 16): that of ✱38·2 on the first reading and those of
   ✱38·22·23·3 on the third.
 - **All this is about formal systems.** How a derivation in PM's notation would be carried over is argued, not proved in Lean, on
@@ -969,8 +969,8 @@ For what fails only where nothing is granted there are the [structures of the ot
 writes `data/reducibility_map_relations.json` and the tables of this page. The searches are not trusted. Each result is a theorem, stated from
 the library's own statement of the proposition, that Lean's kernel checks and that uses no axiom of Lean. Whether the words of an item above say
 what its definition in Lean says, no program can tell. They were compared by reading, and the program stops if either has changed since. A
-search stops after a fixed number of steps, so that a run finds the same labels again. Where it found nothing there may be a proof or a refutation by hand; the data file says so. If
-there is no result, the data do not say why the search failed.
+search stops after a fixed number of steps, so that a run finds the same labels again. Where it found nothing there may be a proof or a
+refutation by hand; the data file says so. If there is no result, the data do not say why the search failed.
 
 ### Counts for the nine cases
 
