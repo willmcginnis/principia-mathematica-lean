@@ -39,7 +39,8 @@ theorem qmanyMake [Reducibility S] {R : Sym V (.rel k l)} (hR : QThm S (symGiven
       (symHolds (Arg.app k φ) R (Arg.app l χ)))) (Arg.app l θ =ₖ Arg.app l χ))) :
     QThm S (imp H (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ)) :=
   qmprIff (q10_11_21 fun φ => q10_11_21 fun θ => q10_11_21 fun χ => qded (h φ θ χ)) (qput (q71_171 hR))
-/-- P ⪽ P' and Q ⪽ Q' under H give P | Q ⪽ P' | Q' under H (✱34·34). -/
+/-- P ⪽ P' and Q ⪽ Q' under H give P | Q ⪽ P' | Q' under H, at each pair of values; PM
+    has it as ✱34·34. -/
 theorem qprodMono [Reducibility S] {P P' : Sym V (.rel k l)} {Q Q' : Sym V (.rel l m)}
     (h1 : QThm S (imp H (P ⪽ₖ P'))) (h2 : QThm S (imp H (Q ⪽ₖ Q'))) : QThm S (imp H (P ❘ₖ Q ⪽ₖ P' ❘ₖ Q')) :=
   qrSubOf fun _ _ => qprodOut (QL.t3_27 _ _) fun _ =>

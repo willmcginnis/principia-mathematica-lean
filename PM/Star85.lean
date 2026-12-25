@@ -33,9 +33,10 @@ import PM.KindSubclassSelections
   - On α and κ: ✱85·601.
   - On κ and λ: ✱85·45.
   In each the proposition implies, for some values of the other letters, that some φ! gives the letter; the other 19
-  propositions ask nothing of their letters. Without its premises none of the 27 is a theorem for every Lean function in
-  the place of the letter (the counter-models at the end, one for each of the 38 letters). For relations between terms
-  and classes of terms each of the premises is a theorem; four such cases are in `check_star85_terms`.
+  propositions ask nothing of their letters. Without the premises on any of its letters none of the 27 is a theorem
+  for every Lean function in their place (the counter-models at the end, one for each of the 38 letters). For
+  relations between terms and classes of terms each of the premises is a theorem; four such cases are in
+  `check_star85_terms`.
 
   Scope, as in PM/Star51.lean, PM/Star80.lean and PM/Star81.lean: each printed description has the smallest printed
   proposition around it as its scope, and the one written first has the larger scope. In X'P_Δ'α, R'T'β, R'Cl'β,
@@ -964,9 +965,9 @@ theorem qcouplesSame [Reducibility S] {H : QF V} {φ : V k.ty} {θ χ : V (Arg.c
   qexOut (qsyl (qeqTake e m) (qiffMp ((qrelDownR gβ).mem _ _))) fun _ =>
     qsyl (qmpIff (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)) (qpairEq (qput gx) (qput gα) (qput gβ))) (QL.t3_27 _ _)
 /-- ✱85·601 `⊢ . ∈ ↧ α = ↓α''α . ∈ ↧ α sm α . ∈↧''κ sm κ . ∈↧ ∈ 1 → 1 . E!∈↧'α`. α is wanted for the first two factors
-    and the last, κ for the third. PM's Dem. but for ∈↧ ∈ Cls → 1 where α = Λ: if neither α nor β has a member, both
-    are Λ, by ✱24·51. PM goes by ✱73·47. α and κ have the premise that some φ! gives each, which PM does not print
-    (`not_qthm_star85_601_without_given_α`, `not_qthm_star85_601_without_given_κ`). -/
+    and the last, κ for the third. PM's Dem. but for ∈↧ ∈ Cls → 1 where α = Λ: if neither α nor β has a member, both are
+    Λ, by ✱24·51's analogue. PM goes by ✱73·47. α and κ have the premise that some φ! gives each, which PM does not
+    print (`not_qthm_star85_601_without_given_α`, `not_qthm_star85_601_without_given_κ`). -/
 theorem q85_601 [Reducibility S] {α : Sym V (.cls k)} (hα : QThm S (symGiven α))
     {κ : Sym V (.cls (.cls k))} (hκ : QThm S (symGiven κ)) : QThm S (QF.and (QF.and (QF.and (QF.and
     (symCouplesTo ϵₖ α fun μ => μ =ₖ (↓ₖ α) ʻʻₖ α) (symCouplesTo ϵₖ α fun μ => symHolds μ 𝐬𝐦ₖ α))

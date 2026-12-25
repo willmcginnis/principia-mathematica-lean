@@ -6765,11 +6765,9 @@ import PM
 #print axioms PM.qnoneNull
 #print axioms PM.qnoneOff
 #print axioms PM.qnoneRNull
-#print axioms PM.qnoneROff
 #print axioms PM.qnoneImg
 #print axioms PM.qnoneImgR
 #print axioms PM.qnoneLim
-#print axioms PM.qnoneLimR
 #print axioms PM.qnoneLimL
 #print axioms PM.qnoneMeet
 #print axioms PM.qnoneJoin
@@ -6937,7 +6935,6 @@ import PM
 #print axioms PM.not_qthm_star83_902_without_given_lambda
 #print axioms PM.not_qthm_star83_904_without_given
 #print axioms PM.qextExcl
-#print axioms PM.qgivenExcl
 #print axioms PM.qdnegOut
 #print axioms PM.qapartTransp
 #print axioms PM.q84_1

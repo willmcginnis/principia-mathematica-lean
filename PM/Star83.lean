@@ -20,9 +20,9 @@ import PM.KindSelectedClasses
   - On κ: ✱83·12, ·13, ·43, ·44, ·55, ·56, ·57, ·58, ·72, ·73, ·74, ·8, ·81 and ·904.
   - On κ and λ: ✱83·3, ·31, ·63, ·64, ·641, ·65 and ·902.
   In each the proposition implies, for some values of the other letters, that some φ! gives the letter; the other 27
-  propositions ask nothing of their letters. Without its premises none of the 27 is a theorem for every Lean function in
-  the place of the letter (the counter-models at the end, one for each of the 34 letters). For classes of terms the
-  premise on α is a theorem (`check_star83_terms`). κ and λ are classes of classes at every type.
+  propositions ask nothing of their letters. Without the premises on any of its letters none of the 27 is a theorem
+  for every Lean function in their place (the counter-models at the end, one for each of the 34 letters). For classes
+  of terms the premise on α is a theorem (`check_star83_terms`). κ and λ are classes of classes at every type.
 
   Scope, as in PM/Star51.lean, PM/Star80.lean and PM/Star81.lean: each printed description has the smallest printed
   proposition around it as its scope, and the one written first has the larger scope. In ∈_Δ'ι'α, ∈_Δ'(κ ∪ ι'α),

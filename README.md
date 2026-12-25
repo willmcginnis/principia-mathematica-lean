@@ -105,14 +105,15 @@ Of Section D, "Selections", ✱80 to ✱85 are formalized:
 - **✱85:** miscellaneous propositions, with the one that PM calls the source of the associative law of multiplication (✱85·44), and the
   reduction of all selections to selections from classes of classes (✱85·53, ✱85·54).
 
-All 275 of their numbered propositions are proved, 146 with a premise on a letter that PM does not print. Where the letters stand for
-terms, classes of terms and relations between terms, each premise is a theorem, and the proposition holds as printed. In 48 of
-them, in ✱80 and ✱83 to ✱85, a letter is never a class of terms, but a class of classes at every type. Seven statements are corrected. Five
-propositions are false as printed: ✱82·23, ✱82·231, ✱82·41, ✱82·411 and ✱85·72. The second edition corrects the first two, and the other three
-are false in it too; for these the correction is ours. ✱81·23 and ✱84·422 have no meaning as printed, and are corrected by the authors, ✱84·422
-in the second edition ([docs/FIDELITY.md](docs/FIDELITY.md#what-the-proofs-found-in-the-text)). That there is a selection from each class κ contained in the
-converse domain of P is not proved in these chapters. PM treats it with the multiplicative axiom (✱88), which is not reached here, and
-no proof here uses that axiom.
+All 275 of their numbered propositions are proved, 146 with a premise on a letter that PM does not print. Where the letters stand
+for terms, classes of terms and relations between terms, each premise is a theorem, and the proposition holds as printed. In 48 of
+them, in ✱80 and ✱83 to ✱85, a letter is never a class of terms, but a class of classes at every type. There the premise on it
+stays ([docs/FIDELITY.md](docs/FIDELITY.md#conditions-that-pm-does-not-print)). Seven statements are corrected. Five propositions
+are false as printed: ✱82·23, ✱82·231, ✱82·41, ✱82·411 and ✱85·72. The second edition corrects the first two, and the other three
+are false in it too; for these the correction is ours. ✱81·23 and ✱84·422 have no meaning as printed, and are corrected by the
+authors, ✱84·422 in the second edition ([docs/FIDELITY.md](docs/FIDELITY.md#what-the-proofs-found-in-the-text)). That there is a
+selection from each class κ contained in the converse domain of P is not proved in these chapters. PM treats it with the
+multiplicative axiom (✱88), which is not reached here, and no proof here uses that axiom.
 
 PM gives two methods for propositions with "for every" and "there exists", one in ✱9 and one in ✱10. The later chapters
 are built here on ✱10's, and ✱9 is also proved by its own method. As formalized here, the two methods prove the same

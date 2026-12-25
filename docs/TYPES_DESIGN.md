@@ -651,18 +651,18 @@ File lengths are for release 12.0.0.
 | `PM/KindRemainders.lean` | 145 | for ✱80·7 to ✱80·94 and ✱81, for things of any kind: ✱24·4 and ✱25·491 on sums less a term, the members of −α, and relations whose converse domains have no common member |
 | `PM/Star80.lean` | 2491 | ✱80·01 (a macro, with the notation 𝚫ₖ): P_Δ, for a relation P between things of any two kinds; all 75 numbered propositions ✱80·1–✱80·94, 37 with the premise that a predicative function gives one, two or three real letters; counter-models to the 37 without it, one for each letter; ✱80·4 without its factor y ∈ κ |
 | `PM/Star81.lean` | 730 | all 18 numbered propositions ✱81·1–✱81·31, eight with the premise that a predicative function gives two or three real letters; counter-models to the eight without it, one for each letter |
-| `PM/KindProductSteps.lean` | 48 | for ✱82, for things of any kind: relative products and relations of 1 → Cls under a hypothesis |
+| `PM/KindProductSteps.lean` | 49 | for ✱82, for things of any kind: relative products and relations of 1 → Cls under a hypothesis |
 | `PM/KindProductMaps.lean` | 40 | for ✱82: relative products and images under a hypothesis |
-| `PM/Star82.lean` | 1705 | all 32 numbered propositions ✱82·2–✱82·53, 27 with the premise that a predicative function gives one or two real letters; ✱82·23, ✱82·231, ✱82·41 and ✱82·411 corrected, and their printed forms refuted; counter-models to the 27 without the premise, one for each letter |
+| `PM/Star82.lean` | 1697 | all 32 numbered propositions ✱82·2–✱82·53, 27 with the premise that a predicative function gives one or two real letters; ✱82·23, ✱82·231, ✱82·41 and ✱82·411 corrected, and their printed forms refuted; counter-models to the 27 without the premise, one for each letter |
 | `PM/KindTypeClasses.lean` | 46 | ✱63·01, ✱63·02, ✱63·03 and ✱64·021 (macros): t'x, t₀'α, t₁'κ and t₁₀'α, each the class of all things of a kind |
 | `PM/KindSelectedClasses.lean` | 39 | for ✱83: classes and domains under a hypothesis |
 | `PM/Star83.lean` | 1279 | all 54 numbered propositions ✱83·1–✱83·904, 27 with the premise on one or two real letters; counter-models to the 27 without it, one for each letter; ✱83·54, ✱83·56, ✱83·57 and ✱83·73 without their factor κ ∩ λ = Λ |
-| `PM/KindExclusiveImages.lean` | 53 | for ✱84, for things of any kind: membership and images under a hypothesis |
-| `PM/Star84.lean` | 1081 | ✱84·01, ✱84·02 and ✱84·03 (macros): Cls² excl, Cl excl'γ and Cls ex² excl; all 50 numbered propositions ✱84·1–✱84·62, 20 with the premise on one or two real letters; counter-models to the 20 without it, one for each letter |
+| `PM/KindExclusiveImages.lean` | 54 | for ✱84, for things of any kind: membership and images under a hypothesis |
+| `PM/Star84.lean` | 1079 | ✱84·01, ✱84·02 and ✱84·03 (macros): Cls² excl, Cl excl'γ and Cls ex² excl; all 50 numbered propositions ✱84·1–✱84·62, 20 with the premise on one or two real letters; counter-models to the 20 without it, one for each letter |
 | `PM/KindRelationSums.lean` | 73 | for ✱85, for things of any kind: the sums ṡ'λ of classes of relations, and ṡ''D''λ |
 | `PM/KindCoupleClasses.lean` | 25 | for ✱85·56: R ⊍ Λ̇ and α ∪ Λ, which predicative functions give |
 | `PM/KindSubclassSelections.lean` | 94 | for ✱85: classes of referents and selections from sub-classes under a hypothesis |
-| `PM/Star85.lean` | 1829 | ✱85·5 (a macro): P ↧ y; all 46 numbered propositions ✱85·1–✱85·81, 27 with the premise on one or two real letters; ✱85·72 corrected, and its printed form refuted; counter-models to the 27 without the premise, one for each letter |
+| `PM/Star85.lean` | 1830 | ✱85·5 (a macro): P ↧ y; all 46 numbered propositions ✱85·1–✱85·81, 27 with the premise on one or two real letters; ✱85·72 corrected, and its printed form refuted; counter-models to the 27 without the premise, one for each letter |
 | `PM/Orders.lean` | 171 | decidable order checker; order tests |
 | `PM/Trap.lean` | 94 | `trap_empty`, `trap_unit`, `trap_unit_compr`, `trap_unit_compr_of` |
 | `PM/Exotic.lean` | 107 | `ident_imp_of_rep` (✱13·101's steps with line (1) a hypothesis), `nident_of_ne_compr`, `ident_imp_predicative_dec` (✱13·101 with comprehension and without ✱12·1, in each of the four styles, at a family whose variables of x's type have decidable equality, by an exotic term: a fact about the encoding, not about PM) |

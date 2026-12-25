@@ -28,9 +28,10 @@ import PM.KindProductMaps
   - On P and κ: ✱82·24, ·25, ·26 and ·27.
   - On P and λ: ✱82·261, ·271, ·28, ·29, ·32, ·4, ·411, ·42, ·43, ·45, ·5 and ·51.
   In each the proposition implies, for some values of the other letters, that some φ! gives the letter; the other five
-  propositions ask nothing of their letters. Without its premises none of the 27 is a theorem for every Lean function in
-  the place of the letter (the counter-models at the end, one for each of the 44 letters). For relations between terms
-  and classes of terms each of the premises is a theorem; three such cases are in `check_star82_terms`.
+  propositions ask nothing of their letters. Without the premises on any of its letters none of the 27 is a theorem
+  for every Lean function in their place (the counter-models at the end, one for each of the 44 letters). For
+  relations between terms and classes of terms each of the premises is a theorem; three such cases are in
+  `check_star82_terms`.
 
   Scope, as in PM/Star51.lean, PM/Star80.lean and PM/Star81.lean: each printed description has the smallest printed
   proposition around it as its scope, and the one written first has the larger scope. In P_Δ'κ for the class Q''λ or
@@ -1015,14 +1016,10 @@ theorem qnoneNull [Reducibility S] (φ) : QThm S (imp H (.neg (Arg.app k φ ∈�
 /-- nor has α, if no predicative function gives it; -/
 theorem qnoneOff [Reducibility S] (α : Sym V (.cls k)) (φ) :
     QThm S (imp (.neg (symGiven α)) (.neg (Arg.app k φ ∈ₖ α))) := QThm.mp (qmemGivenR _ α) (QL.t2_16 _ _)
-/-- Λ̇ holds between nothing, -/
+/-- Λ̇ holds between nothing. -/
 theorem qnoneRNull [Reducibility S] (φ θ) :
     QThm S (imp H (.neg (symHolds (Arg.app k φ) (Λ̇ₖ : Sym V (.rel k l)) (Arg.app l θ)))) :=
   qput (qsym25_105 ((Arg.isKind k).red_p φ) ((Arg.isKind l).red_p θ))
-/-- nor does R, if no predicative function gives it. -/
-theorem qnoneROff [Reducibility S] (R : Sym V (.rel k l)) (φ θ) :
-    QThm S (imp (.neg (symGiven R)) (.neg (symHolds (Arg.app k φ) R (Arg.app l θ)))) :=
-  QThm.mp (qholdsGivenM _ R _) (QL.t2_16 _ _)
 /-- So R''β has no member, if β has none -/
 theorem qnoneImg [Reducibility S] (R : Sym V (.rel k l)) (b : ∀ θ, QThm S (imp H (.neg (Arg.app l θ ∈ₖ β)))) (φ) :
     QThm S (imp H (.neg (Arg.app k φ ∈ₖ R ʻʻₖ β))) :=
@@ -1032,15 +1029,10 @@ theorem qnoneImgR [Reducibility S] (β : Sym V (.cls l))
     (r : ∀ φ θ, QThm S (imp H (.neg (symHolds (Arg.app k φ) R (Arg.app l θ))))) (φ) :
     QThm S (imp H (.neg (Arg.app k φ ∈ₖ R ʻʻₖ β))) :=
   qnoneOut (qiffMp (qsym37_1 R β _)) fun θ => qsyl (r φ θ) (QThm.mp (QL.t3_27 _ _) (QL.t2_16 _ _))
-/-- R ↾ β holds between nothing, if β has no member; -/
+/-- R ↾ β holds between nothing, if β has no member. -/
 theorem qnoneLim [Reducibility S] (R : Sym V (.rel k l)) (b : ∀ θ, QThm S (imp H (.neg (Arg.app l θ ∈ₖ β)))) (φ θ) :
     QThm S (imp H (.neg (symHolds (Arg.app k φ) (R ↾ₖ β) (Arg.app l θ)))) :=
   qsyl (b θ) (QThm.mp (qlimR (QL.t2_08 _)) (QL.t2_16 _ _))
-/-- or R holds between nothing, -/
-theorem qnoneLimR [Reducibility S] (β : Sym V (.cls l))
-    (r : ∀ φ θ, QThm S (imp H (.neg (symHolds (Arg.app k φ) R (Arg.app l θ))))) (φ θ) :
-    QThm S (imp H (.neg (symHolds (Arg.app k φ) (R ↾ₖ β) (Arg.app l θ)))) :=
-  qsyl (r φ θ) (QThm.mp (qlimL (QL.t2_08 _)) (QL.t2_16 _ _))
 /-- and α ↿ R likewise. -/
 theorem qnoneLimL [Reducibility S] (R : Sym V (.rel k l)) (a : ∀ φ, QThm S (imp H (.neg (Arg.app k φ ∈ₖ α)))) (φ θ) :
     QThm S (imp H (.neg (symHolds (Arg.app k φ) (α ↿ₖ R) (Arg.app l θ)))) :=
@@ -1070,7 +1062,7 @@ theorem qnoneREq [Reducibility S] (hR : QThm S (symGiven R)) (hT : QThm S (symGi
     QThm S (imp H (R =ₖ T)) := qrelEqUnder (qput hR) (qput hT) fun φ θ =>
   qiffIn (qclash (QL.t3_27 _ _) (qweak (r φ θ))) (qclash (QL.t3_27 _ _) (qweak (t φ θ)))
 /-- A class that has no member is contained in any class, -/
-theorem qnoneSub [Reducibility S] (γ : Sym V (.cls k)) (a : ∀ φ, QThm S (imp H (.neg (Arg.app k φ ∈ₖ α)))) :
+theorem qnoneSub (γ : Sym V (.cls k)) (a : ∀ φ, QThm S (imp H (.neg (Arg.app k φ ∈ₖ α)))) :
     QThm S (imp H (α ⊂ₖ γ)) := q10_11_21 fun φ => qsyl (a φ) (QL.t2_21 _ _)
 /-- in D'Λ̇ -/
 theorem qnoneDom [Reducibility S] (a : ∀ φ, QThm S (imp H (.neg (Arg.app k φ ∈ₖ α)))) :

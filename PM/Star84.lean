@@ -27,10 +27,10 @@ import PM.KindExclusiveImages
   - On κ and μ: ✱84·411.
   - On λ and δ: ✱84·28.
   In each the proposition implies, for some values of the other letters, that some φ! gives the letter; the other 30
-  propositions ask nothing of their letters. Without its premises none of the 20 is a theorem for every Lean function in
-  the place of the letter (the counter-models at the end, one for each of the 28 letters). For classes of terms the
-  premises on α and β are theorems (`check_star84_terms`). κ, λ, γ and δ are classes of classes at every type, and in
-  the counter-model for ✱84·411 μ is one.
+  propositions ask nothing of their letters. Without the premises on any of its letters none of the 20 is a theorem
+  for every Lean function in their place (the counter-models at the end, one for each of the 28 letters). For classes
+  of terms the premises on α and β are theorems (`check_star84_terms`). κ, λ, γ and δ are classes of classes at every
+  type, and in the counter-model for ✱84·411 μ is one.
 
   Scope, as in PM/Star51.lean, PM/Star80.lean and PM/Star81.lean: each printed description has the smallest printed
   proposition around it as its scope, and the one written first has the larger scope. Cl excl'γ is short for a formula
@@ -92,12 +92,10 @@ variable (κ : Sym V (.cls (.cls k)))
 theorem qextExcl [Reducibility S] : Kind.Ext S (Arg.el (.cls (.cls k))) (symCls2Excl : Sym V (.cls (.cls (.cls k)))) :=
   Kind.ext_all fun _ => Kind.ext_all fun _ => Kind.ext_imp (Kind.ext_and (Kind.ext_and (qextMemCls _) (qextMemCls _))
     (Kind.ext_const _)) (Kind.ext_const _)
-/-- so that some φ! gives Cls² excl. -/
-theorem qgivenExcl [Reducibility S] : QThm S (symGiven (𝐂𝐥𝐬²𝐞𝐱𝐜𝐥ₖ : Sym V (.cls (.cls (.cls k))))) :=
-  (Arg.isCls _).redOf (Arg.isKind _) qextExcl
 /-- ∼∼A under H gives A under H (✱2·14). -/
 theorem qdnegOut {H A : QF V} (h : QThm S (imp H (.neg (.neg A)))) : QThm S (imp H A) := qsyl h (QL.t2_14 _)
-/-- α ≠ β . ⊃ . α ∩ β = Λ is ∃!α ∩ β . ⊃ . α = β, at classes that some φ! gives and under two factors (✱4·1, ✱24·51). -/
+/-- α ≠ β . ⊃ . α ∩ β = Λ is ∃!α ∩ β . ⊃ . α = β, at classes that some φ! gives and under two factors, by ✱24·51
+    and transposition. -/
 theorem qapartTransp [Reducibility S] (α β : Sym V (.cls k)) (p : QF V) :
     QThm S (iff (imp (QF.and p (α ≠ₖ β)) (α ∩ₖ β =ₖ Λₖ)) (imp (QF.and p (∃!ₖ α ∩ₖ β)) (α =ₖ β))) :=
   have n := qsym24_51n (qgivenInter (S := S) α β)
