@@ -18,7 +18,10 @@ numbers.
 β, and those of β with the members of a part of α, then those of α can be paired off with those of β. The proof here
 follows PM's argument, which PM says "is due to Zermelo" (pp. 478 and 487). The chapter's *ledger*, a table with a row
 for each proof, compares the citations. It and the comments describe some differences of steps. PM's formula is proved
-as it is printed, with no added premise. The proof uses PM's axiom of reducibility, and no axiom of choice.
+as it is printed, with no added premise. The proof uses PM's axiom of reducibility, and no axiom of choice. Without the
+axiom ✱73·88 is not a theorem of our systems for classes of individuals, if all the relations that pair their members
+off have to be predicative. It is one, with the pairing written out, if the relation asserted may be of the second order
+([docs/SCHROEDER_BERNSTEIN.md](docs/SCHROEDER_BERNSTEIN.md)).
 
 Many other statements have a premise that PM does not print, and some correct the print.
 [docs/FIDELITY.md](docs/FIDELITY.md#what-the-proofs-found-in-the-text) records 42 cases in the 1910 print, 23 of them false
@@ -117,7 +120,7 @@ which are still open. One example is from the Preface: the explanation of types 
 slightly" from that in ✱12, which "is stricter" (p. viii). The two definitions of "predicative" (p. 56 and p. 172) do
 differ on some functions PM writes, though with the axiom of reducibility they derive the same theorems (row B4).
 
-Six pages are about the axioms of reducibility themselves:
+Ten pages are about the axioms of reducibility themselves:
 
 - [docs/CLASSES_GIVE_REDUCIBILITY.md](docs/CLASSES_GIVE_REDUCIBILITY.md): PM remarks that the axiom can be proved if there
   are classes (p. 60). It can, if every function determines a class, if "x belongs to α" is of the lowest order for x, and if
@@ -134,6 +137,25 @@ Six pages are about the axioms of reducibility themselves:
   the 471 propositions are not theorems. A second count for the first two readings grants more, above all statements about
   classes and relations of individuals. Its numbers are 297 and 230. The page says
   [exactly what is granted](docs/REDUCIBILITY_MAP_RELATIONS.md#exactly-what-is-granted).
+- [docs/REDUCIBILITY_MAP_40_TO_81.md](docs/REDUCIBILITY_MAP_40_TO_81.md): the same question for ✱40–✱81, at the lowest
+  types and on the Introduction's readings; for ✱40–✱43 the data file has all three. Of the 1,168 propositions 743 are
+  theorems without the axioms, and 397 are not. The other 28, all of ✱73, fail on our reading of p. 57 with functions of
+  one and two arguments, and hold on that of p. 56. Of the 743, 467 mention identity as a relation, when PM's
+  definitions are written out.
+- [docs/REDUCIBILITY_AT_THE_LOWEST_TYPES.md](docs/REDUCIBILITY_AT_THE_LOWEST_TYPES.md): on the Introduction's account of
+  "predicative", as we read it, in our formal system and at the lowest types, 439 of 1,649 numbered assertions of
+  ✱30–✱81 (without ✱63–✱65) are not theorems without the axiom, on our reading of p. 57, and 411 on that of p. 56. The
+  411 are recovered exactly by two relative products, and the 439 by these together with similarity.
+- [docs/SCHROEDER_BERNSTEIN.md](docs/SCHROEDER_BERNSTEIN.md): ✱73·88 without the axiom, for classes of individuals. If the given
+  correlations and the one asserted are all predicative, it is a theorem of none of our systems for the three readings. For
+  correlations of higher orders the answer depends on the order, and on how "correlates" is said: written out, or by PM's
+  signs 1 → 1, D and ᗡ.
+- [docs/REDUCIBILITY_AT_ALL_TYPES.md](docs/REDUCIBILITY_AT_ALL_TYPES.md): what some of PM's propositions say
+  about the axioms if they are asserted for all types. Where "predicative" goes by order, as in the Introduction (p. 56), ✱34·1, on
+  the relative product, is then equivalent to ✱12·11 for every function of a given order. Where it means a matrix, as in ✱12, five
+  propositions together (✱32·11, ✱33·11, ✱33·111, ✱34·1, ✱42·12) give what the axioms give for functions expressed through
+  classes and relations. Both assume that what PM calls predicative is a value of φ!, which PM does not state as a general
+  rule. For classes, with union in place of the relative product, the first result is in substance due to Marcel Crabbé.
 - [docs/PM_RAMIFIED.md](docs/PM_RAMIFIED.md): 36 selected propositions of ✱13 and ✱14, on identity and descriptions. 22
   can still be proved when the axiom is replaced by what it says of the simplest formulas only. The other 14 cannot, if
   their letters stand for functions whose order is not stated. What the 14 have in common is ✱13·101: if x = y, then
@@ -376,8 +398,9 @@ only at a major milestone ([docs/MAINTAINING.md](docs/MAINTAINING.md)).
 - No `sorry`, no `native_decide`, no added axioms.
 - Every PM theorem, and the ✱1–✱5 completeness theorem, reports
   "does not depend on any axioms" under `#print axioms`.
-- An exhaustive check finds 40 declarations that use Lean's standard axioms
-  (release 16.0.0). None is a PM derivation: they are 29 compiler-generated lemmas (14 of them for
+- An exhaustive check finds 1,174 lemmas about structures that use Lean's standard axioms, and 40 other
+  declarations (release 16.1.0). None is a PM derivation. The lemmas are on the way to results on the axiom of
+  reducibility, which use none themselves. The 40 are 29 compiler-generated lemmas (14 of them for
   the syntax of ✱9's method), an instance for printing formulas with its function, three
   propositional metatheorems, the check theorem that pins one of them, and a general classical
   model. Details: [docs/VERIFICATION.md](docs/VERIFICATION.md).
@@ -457,7 +480,7 @@ The expected output of each check is in [docs/VERIFICATION.md](docs/VERIFICATION
 | `PM/Found9/` | ✱9 by its own method, and its agreement with ✱10 |
 | `PM/Star12.lean` and the later `PM/Star*.lean`, `PM/MixedRelations.lean`, `PM/Kind*.lean`, `PM/Rules/`, `PM/Pred/` | ✱12 on, relations with arguments of mixed kinds and propositions for arguments of any kind, rules, styles of predicativity |
 | `PM/Reducibility/` | three claims of PM about the axiom of reducibility (Introduction, pp. 60–62) |
-| `PM/WithoutRed/` | which propositions of ✱12–✱25 and ✱30–✱38 need the axiom of reducibility ([docs/REDUCIBILITY_MAP.md](docs/REDUCIBILITY_MAP.md), [docs/REDUCIBILITY_MAP_RELATIONS.md](docs/REDUCIBILITY_MAP_RELATIONS.md)); mathematical induction without it ([docs/MATHEMATICAL_INDUCTION.md](docs/MATHEMATICAL_INDUCTION.md), [docs/APPENDIX_B_INDUCTION.md](docs/APPENDIX_B_INDUCTION.md)) |
+| `PM/WithoutRed/` | which propositions of ✱12–✱25 and ✱30–✱38 need the axiom of reducibility ([docs/REDUCIBILITY_MAP.md](docs/REDUCIBILITY_MAP.md), [docs/REDUCIBILITY_MAP_RELATIONS.md](docs/REDUCIBILITY_MAP_RELATIONS.md)), and at the lowest types those of ✱40–✱81 ([docs/REDUCIBILITY_MAP_40_TO_81.md](docs/REDUCIBILITY_MAP_40_TO_81.md)) and what those of ✱30–✱81 come to ([docs/REDUCIBILITY_AT_THE_LOWEST_TYPES.md](docs/REDUCIBILITY_AT_THE_LOWEST_TYPES.md)); mathematical induction without it ([docs/MATHEMATICAL_INDUCTION.md](docs/MATHEMATICAL_INDUCTION.md), [docs/APPENDIX_B_INDUCTION.md](docs/APPENDIX_B_INDUCTION.md)); whether ✱73·88 needs it ([docs/SCHROEDER_BERNSTEIN.md](docs/SCHROEDER_BERNSTEIN.md)); what some propositions say of it if they are asserted for all types ([docs/REDUCIBILITY_AT_ALL_TYPES.md](docs/REDUCIBILITY_AT_ALL_TYPES.md)) |
 | `PM/Types/` | typical ambiguity as a theorem about proofs, a pilot on significance, at which types ✱63 to ✱65 can be read, and the arithmetic of type indices ([docs/TYPICAL_AMBIGUITY.md](docs/TYPICAL_AMBIGUITY.md), [docs/SIGNIFICANCE.md](docs/SIGNIFICANCE.md), [docs/SIGNIFICANCE_63_65.md](docs/SIGNIFICANCE_63_65.md), [docs/TYPE_INDICES.md](docs/TYPE_INDICES.md)) |
 | `PM/Models/` | the models: soundness, consistency, counter-models |
 | `*.lean` at the root, `Checks/` | the checks |

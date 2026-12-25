@@ -6,6 +6,10 @@ source whose full names contain "model", ignoring case (not every definition of 
 every declaration). Run `lake env lean AxiomCheck.lean`; every line should say "does not depend on any axioms",
 except the declarations listed in tests/expected_axiom_users.txt (docs/VERIFICATION.md says why).
 
+A theorem of a file that tests/structure_files.txt names is left out: it is about structures and may use an axiom
+(AllAxioms.lean covers it). The results that the commands of PM/WithoutRed/FoProofs.lean and InShuffle.lean make
+(`granted q50_17 …`, `needs q50_1 …`) are printed, whatever the file, under the names the commands give them.
+
 Files are found by globbing PM/**/*.lean, so a new file is covered without editing this script;
 tests/test_axiomcheck_coverage.py checks that AxiomCheck.lean is what this script generates."""
 import re, pathlib
@@ -13,6 +17,28 @@ import re, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
 THM = r"(?:protected )?theorem ([\w.']+)"
 DEF = r"(?:noncomputable )?(?:protected )?(?:def|abbrev) ([\w.]+)"
+
+
+# the commands that make results, and the names of what each makes for a proposition
+MADE = {"granted": ["pred"], "identical": ["identity"], "needs": ["needs", "fails"], "needs_units": ["needs", "fails"],
+        "sums": ["sums", "fails"], "with_sums": ["with_sums"], "gives_sums": ["gives_sums", "fails"],
+        "with_exclusive": ["with_exclusive"], "gives_exclusive": ["gives_exclusive", "fails"],
+        "with_unit": ["with_unit"], "gives_unit": ["gives_unit"], "with_product": ["with_product"]}
+RESULT = r"(" + "|".join(MADE) + r")((?: q[0-9]+_[0-9]+)+)"
+
+
+def structure_files():
+    """The files that tests/structure_files.txt names."""
+    lines = (root / "tests" / "structure_files.txt").read_text(encoding="utf-8").splitlines()
+    return [l.split("#")[0].strip() for l in lines if l.split("#")[0].strip()]
+
+
+def made(text):
+    """The full names of the results that the commands of a file make."""
+    for m in re.finditer(r"^" + RESULT + r"\b", text, re.M):
+        for q in m.group(2).split():
+            for kind in MADE[m.group(1)]:
+                yield f"PM.WithoutRed.{kind}_{q[1:]}"
 
 
 def files():
@@ -48,9 +74,11 @@ def full(ns, name):
 
 
 def names():
-    out = []
+    out, about = [], structure_files()
     for f in files():
-        for name, thm in declared((root / f).read_text(encoding="utf-8")):
+        text = (root / f).read_text(encoding="utf-8")
+        out += [n for n in made(text) if n not in out]
+        for name, thm in declared(text) if f not in about else ():
             local = name.removeprefix("PM.")
             if thm or "Model" in local or "model" in local.lower():
                 full = name if name.startswith("PM.") else f"PM.{name}"

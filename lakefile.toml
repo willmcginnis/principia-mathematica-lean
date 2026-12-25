@@ -10,4 +10,4 @@ name = "PM"
 
 [[lean_lib]]
 name = "Checks"
-roots = ["Checks.PinnedStatements", "Checks.Canon"]
+roots = ["Checks.PinnedStatements", "Checks.Canon", "Checks.StructureFiles"]

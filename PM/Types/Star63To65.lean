@@ -499,8 +499,21 @@ def table : List Row := table63 ++ (table64 ++ table65)
 theorem all_true {A : Type} {f : A → Bool} : {l : List A} → l.all f = true → ∀ a, a ∈ l → f a = true
   | _ :: _, h, _, .head _ => (and_true' h).1
   | _ :: _, h, _, .tail _ h' => all_true (and_true' h).2 _ h'
-theorem check_table_kinds63 : table63.all Row.checkKinds = true := by decide +kernel
-theorem check_table_kinds64 : table64.all Row.checkKinds = true := by decide +kernel
+/-- What holds of the first n of a list, and of the rest, holds of all. So a long table can be checked in pieces. -/
+theorem all_pieces {A : Type} {f : A → Bool} : (n : Nat) → {l : List A} → (l.take n).all f = true → (l.drop n).all f = true →
+    l.all f = true
+  | 0, _, _, h => h
+  | _ + 1, [], _, _ => rfl
+  | n + 1, _ :: _, h, h' => by
+    rw [List.all_cons, (and_true' h).1]
+    exact all_pieces n (and_true' h).2 h'
+theorem check_table_kinds63 : table63.all Row.checkKinds = true := all_pieces 8 (by decide +kernel) (all_pieces 8
+  (by decide +kernel) (all_pieces 8 (by decide +kernel) (all_pieces 8 (by decide +kernel) (all_pieces 8
+  (by decide +kernel) (all_pieces 8 (by decide +kernel) (all_pieces 8 (by decide +kernel) (by decide +kernel)))))))
+theorem check_table_kinds64 : table64.all Row.checkKinds = true := all_pieces 4 (by decide +kernel) (all_pieces 4
+  (by decide +kernel) (all_pieces 4 (by decide +kernel) (all_pieces 4 (by decide +kernel) (all_pieces 4
+  (by decide +kernel) (all_pieces 4 (by decide +kernel) (all_pieces 4 (by decide +kernel) (all_pieces 4
+  (by decide +kernel) (by decide +kernel))))))))
 theorem check_table_kinds65 : table65.all Row.checkKinds = true := by decide +kernel
 theorem mem_append {A : Type} {a : A} : (l : List A) → {m : List A} → a ∈ l ++ m → a ∈ l ∨ a ∈ m
   | [], _, h => .inr h

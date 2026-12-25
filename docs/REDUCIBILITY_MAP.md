@@ -34,8 +34,11 @@ predicative function of φ!ẑ and x ([below](#classes-and-relations)).
 
 The page covers ✱12 to ✱25. [REDUCIBILITY_MAP_RELATIONS.md](REDUCIBILITY_MAP_RELATIONS.md) asks the same of ✱30 to ✱38.
 There much turns on which functions count as predicative, and in the system for each reading some propositions are not
-theorems without the axioms. Neither map in this release classifies propositions from ✱40 on.
-Mathematical induction without the two axioms, for relations between individuals, is on [a page of its own](MATHEMATICAL_INDUCTION.md).
+theorems without the axioms. [REDUCIBILITY_MAP_40_TO_81.md](REDUCIBILITY_MAP_40_TO_81.md) asks it of ✱40 to ✱81, at the
+lowest types. The Introduction's readings cover the whole range; for ✱40 to ✱43 its data file has all three. No map in this release classifies propositions after ✱81. Mathematical induction without the two axioms, for relations between
+individuals, is on [a page of its own](MATHEMATICAL_INDUCTION.md), and so is ✱73·88, the [Schröder-Bernstein
+theorem](SCHROEDER_BERNSTEIN.md). [Another page](REDUCIBILITY_AT_ALL_TYPES.md) asks what some propositions say of the
+axioms if they are asserted for all types.
 
 ## What is granted in place of the axioms
 

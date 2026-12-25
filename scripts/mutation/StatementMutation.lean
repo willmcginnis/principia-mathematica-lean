@@ -208,6 +208,7 @@ def isWritten (c : Name) : MetaM Bool := return (← findDeclarationRangesCore? 
     declaration range must carry one, or the run fails. -/
 def generatedMark? (env : Environment) (c : Name) : Option String :=
   if c.isInternal then some "internal name"
+  else if (`PM.WithoutRed.Derived).isPrefixOf c then some "derivation written by PM/WithoutRed/FromModels.lean"
   else if isReservedName env c then some "reserved name (equation lemma)"
   else if isAuxRecursor env c || isNoConfusion env c then some "auxiliary recursor"
   else if Meta.isMatcherCore env c || Meta.Match.isMatchEqnTheorem env c then some "matcher"

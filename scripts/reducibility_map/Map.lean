@@ -575,7 +575,7 @@ where
   go (ty : Expr) (kinds : List Expr) (xs : Array Expr) : MetaM Expr := do
     let .forallE n d b _ := ty | mkForallFVars xs ty.headBeta
     if d.isAppOf ``PM.Reducibility then return ← withLocalDeclD `inst d fun i => go (b.instantiate1 i) kinds xs
-    if d.isConstOf ``Arg || d.isConstOf ``Ty then
+    if d.isConstOf ``PM.Arg || d.isConstOf ``Ty then
       let k :: ks := kinds | throwError "too few kinds"
       return ← go (b.instantiate1 k) ks xs
     if let (``Arg.Sym, #[_, k]) := d.getAppFnArgs then if k.isAppOf ``Arg.cls && !any then

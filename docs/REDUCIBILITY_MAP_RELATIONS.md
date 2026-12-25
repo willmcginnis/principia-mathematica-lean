@@ -36,6 +36,10 @@ This page has two parts. The first, down to the [table of the propositions](#the
 and what fails. The second, [Exactly what is granted](#exactly-what-is-granted), has the conditions, each of them once, beside its definition
 in Lean. The systems of the three readings are its items 5, 6 and 7, and the second count is item 8.
 
+For ✱40 to ✱81 the question is asked in [REDUCIBILITY_MAP_40_TO_81.md](REDUCIBILITY_MAP_40_TO_81.md). The Introduction's readings cover the
+whole range; for ✱40 to ✱43 its data file has all three. [REDUCIBILITY_AT_THE_LOWEST_TYPES.md](REDUCIBILITY_AT_THE_LOWEST_TYPES.md) says from
+what the 14 follow, with the failures of ✱40 to ✱81.
+
 ## An example
 
 PM says that the axiom "is equivalent to the assumption that 'any combination or disjunction of predicates is equivalent to a single
@@ -141,8 +145,9 @@ as p. 56 does.
 functions of individuals it does not say. The page has the figures for all three.
 
 **P. 56 goes by order, and p. 57 by what is presupposed.** Our third system follows p. 57 and admits functions of one or two arguments. If its
-restriction on apparent variables were replaced by the order restriction of p. 56, no label would change (item 31). PM also
-allows functions of three arguments. An idle third argument can supply a totality the other two do not presuppose. We have not examined such functions.
+restriction on apparent variables were replaced by the order restriction of p. 56, no label would change (item 31). PM also allows functions
+of three arguments. An idle third argument can supply a totality the other two do not presuppose. For ✱73 we have examined [holding constant a
+third argument](REDUCIBILITY_MAP_40_TO_81.md#similar-classes-the-28) of no higher order than one of the others.
 
 **On the third, assigning κ and R leaves α apparent.** (∃α) . α ∈ κ . xRα, which ✱37·351 asks for, is a predicative function of κ, R and x
 together, by the second sentence quoted from p. 56: when R and x are assigned, it is one of κ. That does not make it a predicative function of
@@ -191,8 +196,10 @@ individuals (item 8). Then 39 of the 336 are theorems, and 21 of the 251.
   predicative function need give D. Where none does, both sides are false.
 - **The results are for individuals.** 88 of the 457 are proved for arguments of any type, and the others for individuals. PM's rule on p. 172
   raises the orders of all the variables together. To raise some and leave others changes their relative orders, as when PM takes a relation of
-  individuals to classes such as Cnv‘R⃗ (✱37·71). On the third reading these five are not theorems for the arguments named. There may be more: we
-  have not looked for them.
+  individuals to classes such as Cnv‘R⃗ (✱37·71). On the third reading these five are not theorems for the arguments named. ✱33·11 and ✱34·1
+  are not theorems either, if they are asserted for all types: where all is granted that p. 56 calls predicative, ✱33·11 so asserted gives
+  ✱12·1 back, and ✱34·1 both axioms ([REDUCIBILITY_AT_ALL_TYPES.md](REDUCIBILITY_AT_ALL_TYPES.md)). There may be more: we have not looked
+  for them.
 
   | | It fails where |
   |---|---|

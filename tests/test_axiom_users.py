@@ -4,15 +4,18 @@ known axioms, and the docs give their number.
 Guards against a new axiom user going unnoticed (e.g. a PM derivation picking up `propext` or
 `Classical.choice` through a library lemma): AllAxioms.lean's report must equal
 tests/expected_axiom_users.txt, and every declaration AxiomCheck.lean prints as depending on axioms
-must be one of them, with the same axioms. When the ✱9 foundation added eight `injEq` lemmas, the count
+must be one of them, with the same axioms. The lemmas about structures in the files that
+tests/structure_files.txt names are counted apart, by a rule that a result about derivations does not pass; the
+rule is tried here on two of each kind. When the ✱9 foundation added eight `injEq` lemmas, the count
 cited in README.md, CONTRIBUTING.md and docs/ stayed at 25: each place that gives it is read here and
-compared with the list. A release review later found README.md still giving 8 `injEq` lemmas for the
+compared with the list, and the number of the lemmas about structures with the report. A release review later found README.md still giving 8 `injEq` lemmas for the
 syntax of ✱9's method after there were 14, so that number is read and compared too. Runs `lake env lean`,
 so the project must be built.
 """
 import os
 import re
 import sys
+import tempfile
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # for `common`, however the tests are run
@@ -21,11 +24,18 @@ from common import ROOT, run
 
 # Where the docs give the number of axiom users, and of compiler-generated `injEq` lemmas among them.
 COUNT_CITED = [
-    ("README.md", r"An exhaustive check finds (\d+) declarations that use"),
+    ("README.md", r"use Lean's standard axioms, and (\d+) other declarations"),
     ("CONTRIBUTING.md", r"still (\d+) declarations using an axiom"),
-    ("docs/VERIFICATION.md", r"it lists the (\d+) that use one of Lean's axioms"),
-    ("docs/VERIFICATION.md", r"finds (\d+) declarations that use Lean's standard axioms"),
-    ("docs/TYPES_DESIGN.md", r"Exactly (\d+) use an axiom"),
+    ("docs/VERIFICATION.md", r"and lists the (\d+) other declarations that do"),
+    ("docs/VERIFICATION.md", r"\*\*(\d+) other declarations:\*\*"),
+    ("docs/TYPES_DESIGN.md", r"and exactly (\d+) other declarations:"),
+]
+# ... and of the lemmas about structures, which the report counts apart.
+APART_CITED = [
+    ("README.md", r"An exhaustive check finds ([\d,]+) lemmas about structures that use"),
+    ("docs/VERIFICATION.md", r"it counts the ([\d,]+) lemmas about structures that use one of Lean's axioms"),
+    ("docs/VERIFICATION.md", r"\*\*([\d,]+) lemmas about structures\*\*"),
+    ("docs/TYPES_DESIGN.md", r"\. ([\d,]+) lemmas about structures use an axiom"),
 ]
 INJEQ_CITED = [
     ("docs/VERIFICATION.md", r"(\d+) `injEq` lemmas"),
@@ -51,12 +61,55 @@ class AxiomUsers(unittest.TestCase):
     def test_axiom_users_as_expected(self):
         code, out = run(["lake", "env", "lean", "AllAxioms.lean"])
         self.assertEqual(code, 0, out)
-        m = re.search(r"(\d+) use an axiom: \[(.*)\]\s*$", out, re.S)
+        m = re.search(r"; (\d+) use an axiom: \[(.*)\]\s*$", out, re.S)
         self.assertIsNotNone(m, f"unexpected AllAxioms output:\n{out}")
         found = {name: sorted(axs.replace(",", " ").split())
                  for name, axs in re.findall(r"\(([^\s,()]+),\s*\[([^\]]*)\]\)", m.group(2))}
         self.assertEqual(int(m.group(1)), len(found), "could not parse every entry of the report")
         self.assertEqual(found, expected())
+        apart = re.search(r"; (\d+) lemmas about structures", out)
+        self.assertIsNotNone(apart, f"unexpected AllAxioms output:\n{out}")
+        for f, pat in APART_CITED:
+            with self.subTest(file=f, pattern=pat):
+                cited = re.findall(pat, " ".join((ROOT / f).read_text(encoding="utf-8").split()))
+                self.assertEqual([int(x.replace(",", "")) for x in cited], [int(apart.group(1))])
+
+    def test_rule_for_structure_files(self):
+        """The rule of tests/structure_files.txt (Checks/StructureFiles.lean) sets apart a lemma about structures in
+        a listed file, and neither a result in one nor a lemma of another file: with the axiom user
+        `PM.QModel.classical` and a result that names `PM.QThm` it says no. A statement by way of `FollowsFrom`, a definition
+        that comes to `PM.QThm`, counts as one that names it."""
+        src = """import PM.Vol1
+import Checks.StructureFiles
+open Lean Elab Command
+private def hidden (V : PM.Ty → Type) (S : PM.Sys V) (p : PM.QF V) : Prop := PM.QThm S p
+def Elsewhere.said (V : PM.Ty → Type) (S : PM.Sys V) (p : PM.QF V) : Prop := PM.QThm S p
+theorem by_private (V S p) (h : hidden V S p) : hidden V S p := h
+theorem by_other (V S p) (h : Elsewhere.said V S p) : Elsewhere.said V S p := h
+run_cmd do
+  let env ← getEnv
+  let files ← StructureFiles.listed
+  for c in [`PM.WithoutRed.Sem.two, `PM.WithoutRed.pred_50_17, `PM.WithoutRed.fails_50_1, `PM.QModel.classical] do
+    unless env.contains c do throwError "{c} is not there"
+    logInfo m!"{c}: {StructureFiles.aboutStructures env files c}"
+  for c in [`by_private, `by_other, `Nat.add_comm] do
+    let some i := env.find? c | throwError "{c}"
+    logInfo m!"planted {c}: {StructureFiles.speaksOfDerivation env i}"
+  let some i := env.find? `PM.WithoutRed.FollowsFrom.mp | throwError "FollowsFrom.mp is not there"
+  logInfo m!"by a definition: {StructureFiles.speaksOfDerivation env i} {i.type.getUsedConstants.contains `PM.QThm}"
+"""
+        with tempfile.TemporaryDirectory() as d:
+            f = os.path.join(d, "Rule.lean")
+            with open(f, "w", encoding="utf-8") as h:
+                h.write(src)
+            code, out = run(["lake", "env", "lean", f])
+        self.assertEqual(code, 0, out)
+        self.assertEqual(re.findall(r"(PM\.\S+): (true|false)", out),
+                         [("PM.WithoutRed.Sem.two", "true"), ("PM.WithoutRed.pred_50_17", "false"),
+                          ("PM.WithoutRed.fails_50_1", "false"), ("PM.QModel.classical", "false")])
+        self.assertIn("by a definition: true false", out)
+        # a private definition, and one outside the namespace PM, are looked through too
+        self.assertEqual(re.findall(r"planted (\S+): (true|false)", out), [("by_private", "true"), ("by_other", "true"), ("Nat.add_comm", "false")])
 
     def test_axiomcheck_within_expected(self):
         code, out = run(["lake", "env", "lean", "AxiomCheck.lean"])

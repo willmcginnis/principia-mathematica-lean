@@ -795,6 +795,64 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   `MatrixClasses`). `Twofold.lean`: systems with functions of individuals for arguments and without the statements about
   classes (`withFunctions`, `Named`), and a structure in which ✱37·712 and ✱37·713 fail there
   (`not_37_712_functions_only`).
+  For ✱73·88, the Schröder-Bernstein theorem ([SCHROEDER_BERNSTEIN.md](SCHROEDER_BERNSTEIN.md)): `TwoRows.lean`, two
+  rows of individuals, and a count by which a relation that far out does not tell the rows apart does not correlate
+  them all with all but one (`Rows.no_bijection`), with no formula in it; `Similar.lean`, what α sm β comes to in a
+  structure in which sm and the signs that define it are given (`PStruct.holds_sim`); `Rows.lean`, the structure for
+  the systems that meet `IndividualsOnly`; `SchroederBernstein.lean`, ✱73·85, ✱73·87 and ✱73·88 fail in it
+  (`fails_73_88`), and so in the systems of the three readings; `SchroederBernsteinSteps.lean`, so do
+  ✱73·801·81·82·83·84·841 (`fails_73_81`), though the first five are true there when written out (`written_steps`);
+  `SchroederBernsteinOrder.lean`, with matrices alone a correlation of the second order can be proved to be one
+  (`second_order_73_88`); `SchroederBernsteinAssigned.lean`, a predicative one if the chain by which it is defined
+  is given (`from_chain`), and a system beyond that bound in which it is (`assigned_73_88`), and in which much else
+  is (`assigned_all`); `SchroederBernsteinRule.lean`, in that system ✱12·1 holds for the functions of one argument
+  that are written out with predicative letters (`assigned_12_1`); `Families.lean` and
+  `SchroederBernsteinClasses.lean`, a second structure on the same rows, in which the three fail also if classes and
+  relations may stand for arguments (`classes_fail_73_88`). For relations of higher orders:
+  `SchroederBernsteinAnyOrder.lean`, a correlation made with classes of classes, for given relations of any order
+  (`any_order_73_88`); `SchroederBernsteinOrders.lean`, a system that grants functions of every order
+  (`sysOrdersFrm`), and of which order the correlation is in it (`order_kept`, `order_raised`); `ManyRows.lean`,
+  `ManyRowsCount.lean` and `ColouredRows.lean`, individuals in many rows with marks, and the count, with no formula
+  in them; `SchroederBernsteinSecondOrder.lean` and `SchroederBernsteinPredicativeClasses.lean`, structures on them
+  in which ✱73·88 fails for relations of the second order (`second_order_fails_predicative`); `UnitClasses.lean`, it
+  holds for them if unit classes are predicative, and with the pointwise reading of ✱70·11
+  (`second_order_with_units`, `pointwise_order_kept`); `AssignedSections.lean`, two systems in which F!(c, x) is a
+  predicative function of x, in the second of which there is a predicative correlation (`all_assigned_first_order`)
+  and ✱12·1 is back (`red1_allAssigned`); `SchroederBernsteinSigns.lean`, with the signs 1 → 1, D and ᗡ as they are
+  defined it fails for relations of every order (`signs_fail`), and with ✱20·01 changed to admit functions of the
+  order in question, in the pointwise reading of ✱70·11, it holds from the third on and not for the second
+  (`redefined_kept`, `redefined_fails`); `CorrelationsOfEachOrder.lean`, two classes with a correlation of order n +
+  1 and none of order n (`Moves.and_so_on`); `SimilarOrders.lean`, similarity by a relation of some order as a
+  schema (`similar_73_88`); `SchroederBernsteinWeaker.lean`, ✱12·11 does not follow from ✱73·88
+  (`weaker_than_12_11`); `SchroederBernsteinSupposed.lean`, suppositions under which there is a predicative
+  correlation. For PM's propositions asserted for all types
+  ([REDUCIBILITY_AT_ALL_TYPES.md](REDUCIBILITY_AT_ALL_TYPES.md)): `AllTypesByOrder.lean`, to be read first, ✱34·1 as
+  an equivalent of ✱12·11 and ✱33·11 as one of ✱12·1 where all is granted that p. 56 calls predicative
+  (`reducible2_iff_34_1`, `reducible1_iff_33_11`), and that p. 56 alone gives neither (`not_34_1_by_order`,
+  `not_33_11_by_order`); `AllTypes.lean`, from the domain and the relative product, for formulas written out with
+  predicative letters, where only such formulas are granted (`rep2_of_products`); `AllTypesPrinted.lean`, that
+  ✱33·11, ✱34·1 and ✱40·11 assert these operations (`products_of_34_1`, `written_iff_34_1`); `AllTypesClasses.lean`,
+  ✱12·1 from the sums of classes of classes, after Crabbé (`rep1_of_sums`); `AllTypesKinds.lean`, ✱34·1 with a
+  relation for the middle term (`rep2_of_relations`); `IdentityByMatrices.lean`, that = is formal equivalence for
+  given classes and relations of any kind, by matrices alone (`eq_coext`). The like where "predicative" means a
+  matrix (✱12), for classes and relations: `MatrixStatement.lean`, to be read first, the five propositions ✱32·11,
+  ✱33·11, ✱33·111, ✱34·1 and ✱42·12 and the formulas; `MatrixOperations.lean` and `MatrixCalculus.lean`, what the
+  five give (complement, quantifier, pairs); `MatrixFormulas.lean`, that every such formula then defines a class or
+  relation that is given (`krep_of_five`); `MatrixConverse.lean`, the converse (`krep_iff_five`), and that matrices
+  alone do not give the five (`not_five_matrices`); `MatrixLetter.lean`, that the five leave ✱12·1 open for a letter
+  of the second order (`not_letter_five`).
+- `PM/WithoutRed/OneStep/` and `PM/WithoutRed/TwoSteps/`: what single cases of ✱12·11 give. `OneStep/`: two relative products, and the functions that
+  define R∗ and the powers of a relation. `TwoSteps/`: two sums of relations, and the 294 propositions of ✱30–✱56 that follow from them
+  (`Strength.lean`); the 439 of ✱30–✱81, and what recovers them (`ToStar81.lean`); `Carried.lean` and `Stronger.lean`, systems with both products
+  and without "sm" ([REDUCIBILITY_AT_THE_LOWEST_TYPES.md](REDUCIBILITY_AT_THE_LOWEST_TYPES.md)).
+- `PM/WithoutRed/`, for ✱40–✱81 ([REDUCIBILITY_MAP_40_TO_81.md](REDUCIBILITY_MAP_40_TO_81.md)). The results: `Holds….lean` and `Star….lean` with
+  `Granted`, and `Star55Sums.lean`, theorems without the axiom; `Fails….lean`, `SumsAndProducts.lean` and the other `Star….lean` with `Identity`, `Sums` or
+  `Exclusive`, propositions that are not, and what they give back; `OneUnitClass.lean` and `OneUnitClassMore.lean`, 33 that turn on one class of one
+  individual, and `NoUnitClass.lean`, a structure without one; `SomeLetters.lean`, that there are letters as some converses suppose; `LGivesBack.lean` and `FromOneProduct.lean`, what follows from one
+  relative product (`LU`). The programs that prove them: `Letters.lean`, `Reads.lean` and `Deduce.lean`, statements for predicative letters and tactics
+  for derivations under a hypothesis (`Follows.lean`); `Reader.lean`, `FromModels.lean`, `Settle.lean` and `FoProofs.lean`, which read a proposition in a
+  structure and turn a proof there into a derivation. The structures: `Exchange.lean`, `Supports.lean`, `Rows.lean`, `Shuffle.lean`, and `Blocks.lean`
+  for "sm" (`SimilarNotGiven.lean`), against `ThreePlaces.lean`, where a third argument gives it.
 - `PM/WithoutRed/Induction/`: mathematical induction without ✱12·1 and ✱12·11, and ✱89·29, ✱89·33 and ✱89·34 of the
   second edition ([MATHEMATICAL_INDUCTION.md](MATHEMATICAL_INDUCTION.md)). `Formulas.lean`: formulas written out, with the
   orders of their variables (`Wr`), and comprehension by orders (`Orders`, `sysOrders`, `sysOwn`). `Ancestral.lean`: R∗ with

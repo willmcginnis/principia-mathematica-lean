@@ -302,7 +302,7 @@ def run_census(mode):
 def library_files():
     """The source files of the library targets of lakefile.toml."""
     return sorted(ROOT.glob("PM/**/*.lean")) + [ROOT / "PM.lean", ROOT / "Checks" / "PinnedStatements.lean",
-                                                 ROOT / "Checks" / "Canon.lean"]
+                                                 ROOT / "Checks" / "Canon.lean", ROOT / "Checks" / "StructureFiles.lean"]
 
 
 EXAMPLE = re.compile(r"^\s*example\b")
@@ -431,7 +431,8 @@ def report(c):
     out += ["", "### The three axioms: the declarations of the repository that depend on each", ""]
     exp = expected_axiom_users()
     out += ["Declarations of (a), (f), (b) and the checks, and separately of (m), whose closure contains "
-            "the axiom.", "",
+            "the axiom.", "", "Lemmas about structures, in the files that tests/structure_files.txt names, are not in the first number: "
+            + ", ".join(f"{v.get('structures', 0)} use `{a}`" for a, v in sorted(c["axiomUsers"].items())) + ".", "",
             "| Axiom | (a), (f), (b), checks | of them in tests/expected_axiom_users.txt | the others | (m) |",
             "|---|---:|---:|---|---:|"]
     for a, v in sorted(c["axiomUsers"].items()):

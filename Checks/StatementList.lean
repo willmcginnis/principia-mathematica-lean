@@ -28,6 +28,7 @@ import Lean
 import PM
 import Checks.PinnedStatements
 import Checks.Canon
+import Checks.StructureFiles
 open Lean Meta PMCanon
 
 namespace StatementList

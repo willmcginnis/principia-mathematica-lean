@@ -336,12 +336,12 @@ theorem rep_img_shape (hS : Low false S) (α : V (Ty.pred1 .ind)) (J : V .ind �
       q10_11 fun P => q10_11 fun x => rep1_built hS _ (.left P x (Nat.le_refl _))
     have l : QThm S (imp (.all fun u => .all fun x => iff (J u x) (E u)) (imp (.all fun P : V (Ty.pred2 .ind .ind) => .all fun x => ex fun f : V (Ty.pred1 .ind) =>
         fiff (fun u => .app2 P u x) fun u => .app1 f u) (imp (ex fun f : V (Ty.pred1 .ind) => .all fun u => .neg (.app1 f u))
-          (ex fun f : V (Ty.pred1 .ind) => fiff (fun u => ex fun x => QF.and (.app1 α x) (relHolds u J x)) fun u => .app1 f u)))) := byLogic% 1000000
+          (ex fun f : V (Ty.pred1 .ind) => fiff (fun u => ex fun x => QF.and (.app1 α x) (relHolds u J x)) fun u => .app1 f u)))) := byLogic% 30000
     exact QThm.mp hno (QThm.mp hsec (QThm.mp (q11_11 h) l))
   · have hs (u x : V .ind) : QThm S (imp (ident u x) (imp (.app1 α x) (.app1 α u))) := mono_rep_neg (fun x => .app1 α x) (rep1_built hS _ (.neg (.app1 α))) u x
     have l (D : V .ind → V .ind → QF V) : QThm S (imp (.all fun u => .all fun x => iff (J u x) (D u x)) (imp (.all fun u => .all fun x => imp (D u x) (imp (.app1 α x) (.app1 α u)))
         (imp (.all fun u => D u u) (imp (ex fun f : V (Ty.pred1 .ind) => .all fun u => .neg (.app1 f u))
-          (ex fun f : V (Ty.pred1 .ind) => fiff (fun u => ex fun x => QF.and (.app1 α x) (relHolds u J x)) fun u => .app1 f u))))) := byLogic% 1000000
+          (ex fun f : V (Ty.pred1 .ind) => fiff (fun u => ex fun x => QF.and (.app1 α x) (relHolds u J x)) fun u => .app1 f u))))) := byLogic% 30000
     exact QThm.mp hno (QThm.mp (q10_11 fun u => q13_15 u) (QThm.mp (q11_11 hs) (QThm.mp (q11_11 h) (l fun u v => ident u v))))
 /-- If ✱38·2 holds for every predicative α, it holds for a function α of any order: if no predicative function has its values, then it has no member, and ♀y‘‘α is Λ. -/
 theorem img_any (hS : Low false S) (op : Sym V I → Sym V I → Sym V I) (y : Sym V I)

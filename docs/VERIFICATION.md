@@ -13,9 +13,9 @@ of `tests/run_all.sh`, also need git, network access on their first run and Rust
 
 | Command | Expected result |
 |---|---|
-| `lake build` | builds every file under `PM/`, `Checks/PinnedStatements.lean` (the pinned statements) and `Checks/Canon.lean`, with no errors (255 jobs); the other check files are run by the commands below |
-| `lake env lean AxiomCheck.lean` | 12240 declarations, every public `theorem` declaration written in a file under `PM/` (check theorems included) and the public `def` and `abbrev` declarations written in the source whose full names contain "model", ignoring case; 12233 report "does not depend on any axioms", the other 7 are the three propositional metatheorems and the four declarations of the classical collapse model (below) |
-| `lake env lean AllAxioms.lean` | every declaration under `PM` (22062, with the check theorems of Checks/PinnedStatements.lean) and the 242 private declarations of the PM modules; it lists the 40 that use one of Lean's axioms |
+| `lake build` | builds every file under `PM/`, `Checks/PinnedStatements.lean` (the pinned statements) and `Checks/Canon.lean`, with no errors (528 jobs); the other check files are run by the commands below |
+| `lake env lean AxiomCheck.lean` | 17215 declarations, every public `theorem` declaration written in a file under `PM/` (check theorems included) and the public `def` and `abbrev` declarations written in the source whose full names contain "model", ignoring case; 17208 report "does not depend on any axioms", the other 7 are the three propositional metatheorems and the four declarations of the classical collapse model (below) |
+| `lake env lean AllAxioms.lean` | every declaration under `PM` (34304, with the check theorems of Checks/PinnedStatements.lean) and the 2243 private declarations of the PM modules; it counts the 1,174 lemmas about structures that use one of Lean's axioms ([below](#leans-axioms)), and lists the 40 other declarations that do |
 | `lake env lean RedCheck.lean` | which declarations use ✱12·1 / ✱12·11 or comprehension, from the proofs, compared with the signatures: 0 disagreements among the 3123 PM propositions. It must flag its own test `RedCheckTest.red_with_explicit_evidence`, and fails if it does not |
 | `lake env lean StyleCheck.lean` | every PM proposition instantiated under every style and named system: 3123 of 3123 pass in `Sys.full` of all four styles |
 | `lake env lean ClauseSearch.lean` | p. 56's second clause compared with the lowest-order rule on 2,784,780 cases: no disagreement (about 1 min) |
@@ -23,13 +23,14 @@ of `tests/run_all.sh`, also need git, network access on their first run and Rust
 | `python3 scripts/statement_list.py --check` | no theorem or definition listed for the last recorded release changed, or gone from the list, without an entry in CHANGELOG.md, and `data/statements.tsv` up to date ([below](#the-list-of-statements)); a step of `run_all.sh` |
 | `python3 scripts/reducibility_map/reducibility_map.py --check` | run by hand, about 20 minutes with six chapters at a time (`-j 6`): Lean finds every label of [REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md) again, as a theorem that uses no axiom, and the page's tables are those of `data/reducibility_map.json`; exit code 0. `tests/test_reducibility_map.py`, a step of `run_all.sh`, compares the page with the data and finds ✱12 and part of ✱20 again |
 | `python3 scripts/reducibility_map/relations_map.py --check` | run by hand, between one and three hours with two parts at a time (`-j 2`; a process can need 5 GB of memory; `--parts 33.1,34.2` checks the propositions whose numbers begin so): the same for [REDUCIBILITY_MAP_RELATIONS.md](REDUCIBILITY_MAP_RELATIONS.md) and `data/reducibility_map_relations.json`; and what the theorem of each label asks of a system must be what the second part of that page says for the column. `tests/test_reducibility_map_relations.py`, a step of `run_all.sh`, compares the page with the data and finds a part of ✱31 again |
+| `python3 scripts/reducibility_map/map_40_to_81.py --check` | under two minutes: Lean finds the theorems behind [REDUCIBILITY_MAP_40_TO_81.md](REDUCIBILITY_MAP_40_TO_81.md) by their names, compares the statement of each with the library's own, made there again by another program, and refuses one that uses an axiom or has a premiss other than the bound on the system; of a theorem that says what a proposition gives back it checks that it starts from the library's statement, and records, by tags, what else it supposes, unless a theorem (`PM/WithoutRed/SomeLetters.lean`) says that there is such a letter, and what follows. What it finds is `data/reducibility_map_40_to_81.json`, and the page has the table, the lists and the figures that follow from it. What the page says on paper, or of the words of PM, it does not check. `tests/test_reducibility_map_40_to_81.py`, a step of `run_all.sh`, runs it |
 | `python3 data/fidelity_counts.py` | the three fidelity counts per chapter ([FIDELITY.md](FIDELITY.md)); any other line it prints is an inconsistency in a ledger |
 | `lake env lean Checks/LedgerCheck.lean` | citations against proof terms: every proposition a `PM/Chain.lean` docstring cites is used by its proof (15 declarations), every PM proposition the proof of a ledger row of ✱11–✱62, ✱70–✱74, ✱80–✱85, ✱88 and ✱90–✱97 uses is listed in the row (2858 rows), and, conversely, every proposition the row claims as used (`cited_used`, `extra_used`, `glue`) is used by the proof, through helpers (a definition counts where a declaration realizing it is referenced, a primitive proposition where its constructor is applied); the same both ways for the ledger of ✱9's own method, `data/star9f_ledger.json` (36 rows with a proof, for the working reading C and, for ✱9·31, also L and the cross-check B; 7 more, on types and significance, are not stated); 0 disagreements, and nothing left unresolved in `tests/ledger_unlisted_uses.txt` or `tests/ledger_unused_claims.txt`. `tests/ledger_negative.sh` (a step of run_all.sh) checks that a fabricated claim, a fabricated definition and a removed use each make it fail. LedgerCheck does not read the ledgers of ✱2–✱5: `tests/test_prove2me_explanations.py` compares them with the names that the Lean source of those proofs and of the derived rules has |
 | `lake env lean Checks/Star9Readings.lean` | ✱9 under its four readings (A as printed; C as printed + ✱8·13, the working reading; L, our formalization of Landini's ✱9+, a cross-check; B, the cross-check): for each ✱9 proposition the readings under which it is derived, read from the Lean statements, the one-variable cases of ✱1·2–✱1·6 left by each search, and the coverage with drinkers under A, C and L, and where C's proofs use ✱8·13 and L's use Switch (occurrences of `Thm9.exch` and `Thm9.switch` in the proof terms, ✱8·13's by the kinds of the quantifiers it exchanges; each combination of p. 142 searched again without and with the rule, and with drinkers, the drinkers counted); `scripts/star9_readings.py` writes them to [STAR9_READINGS.md](STAR9_READINGS.md), and `tests/test_star9_readings.py` pins them |
 | `python3 scripts/mutation/mutate.py --quick` | the quick tier of the statement mutation ([STATEMENT_MUTATION.md](STATEMENT_MUTATION.md)), a step of `run_all.sh` and a check an export must pass before upload; runs `lake build` first: no unused hypothesis in the theorems written in the source (the 663 check theorems included), the seven planted cases flagged; no proof term of 13 sampled ✱1–✱5 statements accepts any of their 469 one-change mutants; 31 s in release 11.0.0, on a machine doing other work |
 | `python3 scripts/mutation/mutate.py --full` | run by hand, with `scripts/release_check.sh` ([below](#the-long-checks)): the same for all 198 ✱1–✱5 statements and the 3,147 theorems that it takes from ✱9–✱62, ✱70–✱74, ✱80–✱85, ✱88 and ✱90–✱97, generated lifts and helpers among them, 37,009 mutants in all ([STATEMENT_MUTATION.md](STATEMENT_MUTATION.md#results)), copies of proofs recompiled (1,233 in the last run), each with one hypothesis replaced by `True` or one class argument removed, and the proof scripts re-elaborated against every tautological mutant of the ✱1–✱5 statements proved in the replay files (all but ✱1·2–✱1·6, `Thm`'s constructors, which have no script). No mutant survives, none is left undecided, and `scripts/mutation/expected.json` lists no finding. The kernel compares each proof's type with each mutant on normal forms, or, for 33 statements of ✱9, directly; a direct comparison stops after 20,000,000 steps, and a mutant left undecided fails the run ([STATEMENT_MUTATION.md](STATEMENT_MUTATION.md#how-a-mutant-is-compared)). The run fails too if the statements and mutants of a module are not those that this file lists, by their numbers and a digest; if whether a ✱1–✱5 mutant is a tautology is not known; and if Lean gives no verdict on a recompiled file. The last run, on the Lean code and scripts of `eadb13e`, before ✱74 and the chapters after it, took 4056 s with 4 jobs on a machine doing other work |
-| `python3 scripts/kernel_census/census.py --ratchet` | the features of Lean's kernel that the PM derivations and their closure use equal `tests/expected_kernel_features.txt`, the axiom users equal `tests/expected_axiom_users.txt`, and the declarations of those closures used at a universe level above `Type` equal `tests/expected_levels.txt` ([KERNEL_CENSUS.md](KERNEL_CENSUS.md)); about 15 s, run by `tests/test_kernel_census.py` |
-| `python3 scripts/kernel_census/census.py --check` | the full kernel census (the static walk of every declaration and its closure; the kernel's re-check of each theorem, definition and opaque constant, with its unfoldings recorded, inductive types, constructors, recursors and `partial` or `unsafe` definitions excepted; the check theorems included) agrees with the tables of [KERNEL_CENSUS.md](KERNEL_CENSUS.md); about 80 s, not part of `run_all.sh` |
+| `python3 scripts/kernel_census/census.py --ratchet` | the features of Lean's kernel that the PM derivations and their closure use equal `tests/expected_kernel_features.txt`, the axiom users equal `tests/expected_axiom_users.txt`, and the declarations of those closures used at a universe level above `Type` equal `tests/expected_levels.txt` ([KERNEL_CENSUS.md](KERNEL_CENSUS.md)); about seven minutes of processor time, run by `tests/test_kernel_census.py` |
+| `python3 scripts/kernel_census/census.py --check` | the full kernel census (the static walk of every declaration and its closure; the kernel's re-check of each theorem, definition and opaque constant, with its unfoldings recorded, inductive types, constructors, recursors and `partial` or `unsafe` definitions excepted; the check theorems included) agrees with the tables of [KERNEL_CENSUS.md](KERNEL_CENSUS.md); about 25 minutes of processor time, not part of `run_all.sh` |
 | `python3 scripts/external_checkers.py` | the proofs re-checked by two kernels independent of Lean's, con-leche and nanoda, on an export of `PM` and `Checks.PinnedStatements`, with a scan of the export, the checkers' counts reconciled with it, a check that no declaration of the repository has an implementation attribute, and ten negative controls ([below](#external-checkers)); a step of `run_all.sh`; the first run fetches and builds the tools (about 3 min more), later runs take about 3 min |
 | `tests/run_all.sh` | the regression tests of [tests/](../tests/README.md), the checks of the Metamath files ([PM_MM.md](PM_MM.md), [PM_RAMIFIED.md](PM_RAMIFIED.md)) among them, and all of the above but `mutate.py --full` and `census.py --check` (`SKIP_SLOW=1` leaves out ClauseSearch, `SKIP_EXTERNAL=1` the external checkers); ends with "all checks passed", or, if something was left out, a Python test that skipped itself included, says so and names it |
 | `scripts/release_check.sh` | run by hand ([below](#the-long-checks)): `tests/run_all.sh`, then the long checks; ends with "all release checks passed" only if every one of them ran and passed |
@@ -514,20 +515,26 @@ and con-agua's theorems go back to con-leche's, so these are three programs and 
 con-ron's theorem, in the version that was run, uses one axiom besides Lean's three. Con-ron's authors have since
 removed it; the companion project did not build a version without it. These runs do not establish the hypotheses of the checkers' theorems.
 
-On release 13.0.0 it has published this ([its changelog](https://github.com/willmcginnis/proof-checking-across-foundations/blob/4fcfb25b648ecc62d1090c6451fc95226ae26e40/CHANGELOG.md#L27);
-[its report](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#release-1300-of-the-principia-formalization) has the details),
-after a yes for [release 11.0.0](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#files-with-leans-own-axioms)
-and one for [release 12.0.0](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#release-1200-of-the-principia-formalization):
+On release 14.0.0 of this library its result is this ([its report](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#release-1400-of-the-principia-formalization) has the
+details), after one for [release 11.0.0](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#files-with-leans-own-axioms),
+one for [release 12.0.0](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#release-1200-of-the-principia-formalization)
+and one for [release 13.0.0](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#release-1300-of-the-principia-formalization):
 
-> With ten times the usual work budget `proved-core verify` says yes, at the bound 4, to one file with 7,848 of the 7,908
-> theorems of the Principia formalization's release 13.0.0, all 2,026 numbered propositions of volume I that this release
-> proves, by its own count, among them. That is measured, by a run of the compiled program. At the usual budget it declines
-> this file.
+**With ten times the usual work budget `proved-core verify` says yes, with structure eta, to one file with 8,482 of the 8,531 theorems
+of release 14.0.0, all 2,214 numbered propositions that this release proves among them; and yes by con-leche's rules alone to one with
+8,465, again with all 2,214.**
 
-The theorems are theorem records of our own modules, generated lemmas and self-checks included. The bound is on universe levels. To
-read this rightly:
+*Structure eta* says that a value of a structure is the structure's constructor at its fields. It is one rule more than those of
+con-leche's published proof fragment. The project has proved that the rule is safe; con-leche's authors have not endorsed it. For the
+propositions con-leche's own rules are enough, as the second file shows. Left out of both files are 43 theorems that rest on nested
+inductive types or opaque constants, which the program does not read, and six that are or use `check_table_kinds63` or
+`check_table_kinds64`. In that release each of these two was one computation over a whole table. Now each is made in small pieces
+(PM/Types/Star63To65.lean); the program has not been run on that.
 
-- The file uses Lean's three standard axioms and the quotient constants. No derivation of PM in this library
+The theorems are theorem records of our own modules, generated lemmas and self-checks included. Both answers hold at the bound 4, a
+bound on universe levels. To read them rightly:
+
+- The files use Lean's three standard axioms and the quotient constants. No derivation of PM in this library
   depends on an axiom of Lean ([below](#leans-axioms)).
 - What a yes gives, by a theorem proved in Lean, is a model of the file in set theory, at the universe levels that the model
   covers. It is not a derivation in PM's system.
@@ -537,8 +544,8 @@ read this rightly:
   the model covers, are counted on what is written out. But for this choice of a level, the part of the program that reads
   the file is not among the things trusted. [Its page has the whole
   list](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#a-yes-is-about-the-bytes-of-the-file).
-- A yes does not say that Lean's own kernel would accept the file. Con-leche and nanoda did accept this one, and each of its
-  declaration records is the same, field for field, as in the release's export, once the numbers by which records refer to each
+- A yes does not say that Lean's own kernel would accept the file. Con-leche and nanoda did accept both, and each declaration
+  record of the larger is the same, field for field, as in the release's export, once the numbers by which records refer to each
   other are looked up.
 
 Lean's own kernel has checked a proof that two lists of declarations, for ✱2 and ✱54 of release 11.0.0, each with all that the chapter
@@ -587,8 +594,15 @@ Every PM theorem (✱2–✱5, ✱9–✱25, ✱30–✱38, ✱40–✱43, ✱50
 `complete` report "does not depend on any axioms" under `#print axioms`. PM's primitive propositions are not
 Lean axioms: they are the rules of the embedded proof systems (`Thm`, `QThm`, and `Thm9` for ✱9's method).
 
-The exhaustive check (`AllAxioms.lean`) finds 40 declarations that use Lean's standard axioms. None of them is
+The exhaustive check (`AllAxioms.lean`) finds two kinds of declarations that use Lean's standard axioms. None of either is
 a PM derivation, an axiom-free consistency theorem or a counter-model.
+
+**1,174 lemmas about structures**, in the files that `tests/structure_files.txt` names. They say what a proposition of ✱40 to ✱81
+comes to in a structure, and are proved in Lean's classical logic. A program (PM/WithoutRed/FromModels.lean) takes such a proof
+as a pattern, and writes a derivation that uses no axiom. A declaration of these files whose statement speaks of a derivation,
+by name or by way of a definition, may use none (`Checks/StructureFiles.lean`; `tests/test_axiom_users.py`).
+
+**40 other declarations:**
 
 - *Compiler-generated* (`propext` only): 29 `injEq` lemmas, and a `Repr` instance and its function (for
   printing formulas). Lean generated the `injEq` lemmas for constructors with arguments; 14 of them are
@@ -643,7 +657,7 @@ disagreements.
 
 RedCheck counts 2748 PM propositions that use ✱12·1 or ✱12·11 and 1 that uses comprehension, the helper
 `q12_1_of_var` (not a numbered PM proposition). Besides the rule itself (`comprehension1`, `comprehension2`, the class's field `Comprehension.compr`
-and the constructors `QThm.compr1` and `QThm.compr2`), 1601 declarations that are not PM propositions also use
+and the constructors `QThm.compr1` and `QThm.compr2`), 4948 declarations that are not PM propositions also use
 comprehension: metatheorems about the system and about ✱9's own method,
 the trap, the styles of predicativity, the two-valued structures at their own variables
 (`PM/Models/OwnVariables.lean`), the exotic terms of `PM/Exotic.lean`, ✱13·101 for functions built from
@@ -651,8 +665,14 @@ predicative functions of individuals (`PM/IdentLowest.lean`), the styles without
 (`PM/StylesDiffer.lean`), the other forms of reducibility (`PM/Reducibility/`), raising in types (`PM/Types/Raise.lean`), counter-models
 to propositions of ✱35, ✱37, ✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70–✱74, ✱80–✱85, ✱88 and ✱90–✱97 without a premise that PM does not print, one to ✱56·24 without
 individuals, the refutation of ✱43·491 as printed, and propositions of ✱12–✱25 and
-✱30–✱38, and mathematical induction, without ✱12·1 and ✱12·11 (`PM/WithoutRed/`).
+✱30–✱38, of ✱40–✱81, of ✱73·88 for relations of higher orders, of some propositions asserted for all types, and of
+mathematical induction, without ✱12·1 and ✱12·11 (`PM/WithoutRed/`).
 
-These are facts about the proofs in this library. Which of the propositions of ✱12–✱25 are not theorems without ✱12·1 and
-✱12·11, and which have another proof, is in [REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md). For ✱30–✱38 the same is asked in
-[REDUCIBILITY_MAP_RELATIONS.md](REDUCIBILITY_MAP_RELATIONS.md). Neither map in this release classifies propositions from ✱40 on.
+These are facts about the proofs in this library. Which of the propositions of ✱12–✱25 are not theorems without ✱12·1
+and ✱12·11, and which have another proof, is in [REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md). For ✱30–✱38 the same is
+asked in [REDUCIBILITY_MAP_RELATIONS.md](REDUCIBILITY_MAP_RELATIONS.md). For ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70–✱74, ✱80 and
+✱81 it is asked at the lowest types, on the Introduction's account of "predicative", in
+[REDUCIBILITY_MAP_40_TO_81.md](REDUCIBILITY_MAP_40_TO_81.md). From what those of ✱30–✱81 follow that are not theorems is
+in [REDUCIBILITY_AT_THE_LOWEST_TYPES.md](REDUCIBILITY_AT_THE_LOWEST_TYPES.md).
+[SCHROEDER_BERNSTEIN.md](SCHROEDER_BERNSTEIN.md) treats ✱73·801·81·82·83·84·841·85·87·88 on three readings, and varies
+the order of the correlators for ✱73·88. No map in this release classifies propositions after ✱81.

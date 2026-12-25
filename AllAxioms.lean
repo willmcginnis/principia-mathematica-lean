@@ -3,10 +3,12 @@
 -- the selection printed by AxiomCheck.lean. Compiler-internal auxiliaries (`match_`, `proof_`, `eq_` …)
 -- are reached through the declarations that use them, since `collectAxioms` is transitive.
 -- The pinned statements are imported too: their check theorems (`PM.check_pinned_…`) are under `PM`.
+-- A lemma about structures in a file that tests/structure_files.txt names is counted apart (Checks/StructureFiles.lean).
 -- Run with `lake env lean AllAxioms.lean`; it reports how many were checked and lists any that use an axiom.
 import Lean
 import PM
 import Checks.PinnedStatements
+import Checks.StructureFiles
 open Lean Elab Command
 
 #eval show CommandElabM Unit from do
@@ -15,8 +17,11 @@ open Lean Elab Command
     if (`PM).isPrefixOf c && !c.isInternal then acc.push c else acc
   let priv := env.constants.fold (init := #[]) fun acc c _ =>
     if c.toString.startsWith "_private.PM." then acc.push c else acc
+  let files ← StructureFiles.listed
+  let mut apart : Nat := 0
   let mut bad : Array (Name × Array Name) := #[]
   for c in pub ++ priv do
     let axs ← liftCoreM (Lean.collectAxioms c)
-    if axs.size > 0 then bad := bad.push (c, axs)
-  logInfo m!"checked {pub.size} declarations under PM and {priv.size} private PM declarations; {bad.size} use an axiom: {bad}"
+    if axs.size > 0 then
+      if StructureFiles.aboutStructures env files c then apart := apart + 1 else bad := bad.push (c, axs)
+  logInfo m!"checked {pub.size} declarations under PM and {priv.size} private PM declarations; {apart} lemmas about structures, in the files of tests/structure_files.txt, use an axiom; {bad.size} use an axiom: {bad}"

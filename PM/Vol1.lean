@@ -165,12 +165,27 @@ import PM.WithoutRed.CountableValues
 import PM.WithoutRed.FirstOrderImages
 import PM.WithoutRed.ClosedClasses
 import PM.WithoutRed.Twofold
+-- ✱34·1 and ✱33·11, asserted for all types, are equivalent to ✱12·11 and ✱12·1, "predicative" being read as on p. 56
+import PM.WithoutRed.AllTypesByOrder
+import PM.WithoutRed.IdentityByMatrices
+-- ✱32·11, ✱33·11, ✱33·111, ✱34·1 and ✱42·12, for all types, and the same axioms for classes and relations, "predicative" meaning a matrix (✱12)
+import PM.WithoutRed.MatrixConverse
+import PM.WithoutRed.MatrixLetter
 -- mathematical induction without ✱12·1, ✱12·11 (docs/MATHEMATICAL_INDUCTION.md)
 import PM.WithoutRed.Induction.Page55
 import PM.WithoutRed.Induction.Grant
 import PM.WithoutRed.Induction.MapWritten
 import PM.WithoutRed.Induction.Limits
 import PM.WithoutRed.Induction.Relations
+-- relative products that are given, single instances of ✱12·11: what they give of ✱90, ✱91, and what not
+import PM.WithoutRed.OneStep.Limits
+import PM.WithoutRed.OneStep.Separate
+import PM.WithoutRed.TwoSteps.Whole
+import PM.WithoutRed.TwoSteps.Converse
+import PM.WithoutRed.TwoSteps.Joined
+import PM.WithoutRed.TwoSteps.Signs
+import PM.WithoutRed.TwoSteps.Apart
+import PM.WithoutRed.TwoSteps.Tags
 -- the same question in a grammar of types that some find in Appendix B, 1925 (docs/APPENDIX_B_INDUCTION.md)
 import PM.WithoutRed.AppendixB.Refuted
 import PM.WithoutRed.AppendixB.Support
@@ -178,6 +193,124 @@ import PM.WithoutRed.AppendixB.Cantor
 import PM.WithoutRed.AppendixB.Sums
 import PM.WithoutRed.AppendixB.ImplicationA
 import PM.WithoutRed.AppendixB.Infinity
+-- ✱73·88, the Schröder-Bernstein theorem, without the axiom of reducibility (docs/SCHROEDER_BERNSTEIN.md)
+import PM.WithoutRed.SchroederBernsteinSteps
+import PM.WithoutRed.SchroederBernsteinOrder
+import PM.WithoutRed.SchroederBernsteinAssigned
+import PM.WithoutRed.SchroederBernsteinRule
+import PM.WithoutRed.SchroederBernsteinAnyOrder
+import PM.WithoutRed.SchroederBernsteinOrders
+import PM.WithoutRed.SimilarOrders
+import PM.WithoutRed.SchroederBernsteinSecondOrder
+import PM.WithoutRed.SchroederBernsteinWeaker
+import PM.WithoutRed.SchroederBernsteinSupposed
+import PM.WithoutRed.CorrelationsOfEachOrder
+import PM.WithoutRed.UnitClasses
+import PM.WithoutRed.AssignedSections
+import PM.WithoutRed.SchroederBernsteinSigns
+import PM.WithoutRed.SchroederBernsteinPredicativeClasses
+import PM.WithoutRed.SchroederBernsteinClasses
+-- which propositions of ✱50 to ✱56 are theorems without the axiom of reducibility, at the lowest types (docs/REDUCIBILITY_MAP_40_TO_81.md)
+import PM.WithoutRed.Star50Granted
+import PM.WithoutRed.Star50Identity
+import PM.WithoutRed.Star51Granted
+import PM.WithoutRed.Star51Identity
+import PM.WithoutRed.Star52Granted
+import PM.WithoutRed.Star52Identity
+import PM.WithoutRed.Star53Granted
+import PM.WithoutRed.Star53Identity
+import PM.WithoutRed.Star54Granted
+import PM.WithoutRed.Star54Identity
+import PM.WithoutRed.Star55Granted
+import PM.WithoutRed.Star55Sums
+import PM.WithoutRed.Star55Products
+import PM.WithoutRed.Star55Identity
+import PM.WithoutRed.Star56Granted
+import PM.WithoutRed.Star56Pairs
+import PM.WithoutRed.Star56Identity
+import PM.WithoutRed.OneUnitClass
+import PM.WithoutRed.OneUnitClassMore
+import PM.WithoutRed.SomeLetters
+import PM.WithoutRed.SumsAndProducts
+-- and those of ✱40 to ✱43
+import PM.WithoutRed.HoldsStar43Classes
+import PM.WithoutRed.FailsStar42
+import PM.WithoutRed.FailsStar43
+import PM.WithoutRed.FailsImages
+import PM.WithoutRed.FailsSupports
+import PM.WithoutRed.MatricesStar41
+import PM.WithoutRed.MatricesStar43
+import PM.WithoutRed.MatricesClosed
+-- and those of ✱60 to ✱62 and ✱70 to ✱73, with what gives back those that fail
+import PM.WithoutRed.FailsMixed
+import PM.WithoutRed.FailsStar60A
+import PM.WithoutRed.FailsStar61A
+import PM.WithoutRed.FailsStar62A
+import PM.WithoutRed.FailsStar71
+import PM.WithoutRed.FailsStar72A
+import PM.WithoutRed.FailsStar72B
+import PM.WithoutRed.FailsStar72C
+import PM.WithoutRed.FailsStar73A
+import PM.WithoutRed.FailsStar73B
+import PM.WithoutRed.FailsStar73C
+import PM.WithoutRed.FailsStar73D
+import PM.WithoutRed.FailsStar73E
+import PM.WithoutRed.FailsSums
+import PM.WithoutRed.GivesSimilar
+import PM.WithoutRed.GrantedSimilar
+import PM.WithoutRed.HoldsHandG
+import PM.WithoutRed.HoldsHandI
+import PM.WithoutRed.HoldsHandJ
+import PM.WithoutRed.HoldsParts
+import PM.WithoutRed.HoldsStar60
+import PM.WithoutRed.HoldsStar61
+import PM.WithoutRed.HoldsStar62
+import PM.WithoutRed.HoldsStar70
+import PM.WithoutRed.HoldsStar71A
+import PM.WithoutRed.HoldsStar71B
+import PM.WithoutRed.HoldsStar71C
+import PM.WithoutRed.HoldsStar72A
+import PM.WithoutRed.HoldsStar72B
+import PM.WithoutRed.HoldsStar72C
+import PM.WithoutRed.HoldsStar73
+import PM.WithoutRed.HoldsStar73E
+import PM.WithoutRed.HoldsStar73F
+import PM.WithoutRed.HoldsStar73G
+import PM.WithoutRed.HoldsStar73H
+import PM.WithoutRed.LGivesBack
+import PM.WithoutRed.SimilarGrantedB
+import PM.WithoutRed.ThreePlaces
+-- and those of ✱74, ✱80 and ✱81
+import PM.WithoutRed.OrderSystem
+import PM.WithoutRed.InSorts
+import PM.WithoutRed.Star74Granted1
+import PM.WithoutRed.Star74Granted2
+import PM.WithoutRed.Star74Granted3
+import PM.WithoutRed.Star74Granted4
+import PM.WithoutRed.Star74Granted5
+import PM.WithoutRed.Star74Granted6
+import PM.WithoutRed.Star80Granted1
+import PM.WithoutRed.Star80Granted2
+import PM.WithoutRed.Star80Granted3
+import PM.WithoutRed.Star80Granted4
+import PM.WithoutRed.Star80Granted5
+import PM.WithoutRed.Star80Granted6
+import PM.WithoutRed.Star80Granted7
+import PM.WithoutRed.Star80Granted8
+import PM.WithoutRed.Star80Granted9
+import PM.WithoutRed.Star80Granted10
+import PM.WithoutRed.Star81Granted1
+import PM.WithoutRed.Star81Granted2
+import PM.WithoutRed.Star80Similar
+import PM.WithoutRed.Star81Similar
+import PM.WithoutRed.FromOneProduct
+-- what the propositions of ✱30 to ✱81 that are no theorems come to: two relative products, and "sm" (docs/REDUCIBILITY_AT_THE_LOWEST_TYPES.md)
+import PM.WithoutRed.TwoSteps.ToStar81
+import PM.WithoutRed.TwoSteps.SimFree
+import PM.WithoutRed.TwoSteps.Product34
+import PM.WithoutRed.TwoSteps.ThirdWithin
+import PM.WithoutRed.TwoSteps.ThirdAny
+import PM.WithoutRed.TwoSteps.Stronger
 -- typical ambiguity as a theorem about derivations, about finite proofs, and for things of any kind in
 -- the place of individuals (docs/TYPICAL_AMBIGUITY.md)
 import PM.Types.Raise

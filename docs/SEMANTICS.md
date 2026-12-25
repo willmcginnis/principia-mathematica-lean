@@ -94,7 +94,7 @@ What the soundness and consistency theorems show, and what they do not. These li
   with two truth values does at its own variables (`qsound_of_predicativeSound`). For systems with no
   comprehension at all `PM/WithoutRed/` has finite structures besides (`Few` in `NoComprehension.lean`,
   `isOne` and the like in `Constant.lean`, `noPairs` in `RenamingMatrices.lean`). The other structures
-  there, but for those in its folders `Induction/` and `AppendixB/`, are for the conditions that
+  there, but for those in its folders `Induction/` and `AppendixB/` and those for ✱73·88, are for the conditions that
   [REDUCIBILITY_MAP_RELATIONS.md](REDUCIBILITY_MAP_RELATIONS.md#exactly-what-is-granted) lists, with the
   one property of each that the refutations use. These are infinite; `Tagged.struct` has one individual, and
   infinitely many functions with the same values. `Limit.struct`, with the truth values of the Cohen model
@@ -117,6 +117,13 @@ What the soundness and consistency theorems show, and what they do not. These li
   the letter chosen for a function ψx̂ of which `Named` speaks has a mark, except possibly for φ!x̂, so
   that a predicative function can be true of φ!x̂ and false of ψx̂ where the two are true of the same
   individuals.
+- For ✱73·88 ([SCHROEDER_BERNSTEIN.md](SCHROEDER_BERNSTEIN.md)) there are six structures. In three the individuals stand in two
+  endless rows. A predicative function of individuals does not tell the rows apart far enough out in `Rows.struct`, for
+  `IndividualsOnly`, and in `Families.struct`, for `IndividualClasses`. `Moves.struct` is for a system that grants functions of
+  every order (`sysOrdersFrm`). There every function of order n or lower has a finite set of individuals such that the permutations
+  within the rows that fix each of these preserve it. `ManyRows.struct` and `ManyRows.Coloured.struct`, for the same system, have
+  infinitely many rows, and marks on the individuals. `Swaps.struct` is for `IndividualsOnly`. Its individuals are the numbers,
+  every class of them is predicative, and ✱73·88 is true in it and ✱12·11 is not.
 - For the systems that satisfy `Below g N` of `PM/WithoutRed/Induction/Formulas.lean`, which have neither ✱12·1 nor
   ✱12·11 and whose comprehension is bounded up to the order N, there is a structure for each order N (`chains`,
   `PM/WithoutRed/Induction/Structure.lean`; [MATHEMATICAL_INDUCTION.md](MATHEMATICAL_INDUCTION.md)): a value of a

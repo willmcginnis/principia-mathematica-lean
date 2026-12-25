@@ -16,6 +16,7 @@ request. Each test was checked to fail when its mistake is put back.
 | Claims stated more strongly than proved (now `styles_equiv`, `realPhi_every_system`, `second_clause_iff_lowestOrder`, ...) | `Checks/PinnedStatements.lean` |
 | (the statements where the axiom of reducibility enters must change only deliberately: a Metamath export of ✱9–✱13·101 is checked against them) | `Checks/PinnedStatements.lean`: ✱12·1, ✱12·11 and ✱13·101 as stated, and ✱13·01's definition, on which ✱13·101's strength rests |
 | (the list of axiom users must change only deliberately) | `test_axiom_users.py` against `expected_axiom_users.txt` |
+| (lemmas about structures may use Lean's axioms; no result about what can be derived may) | the list `structure_files.txt` and one rule, `Checks/StructureFiles.lean`: a declaration of a listed file may use an axiom only if its statement does not name `PM.QThm`. AllAxioms.lean and the census count these apart. `test_axiom_users.py` tries the rule on both kinds, and still fails for a result (`pred_…`, `needs_…`, `fails_…` and the like) that uses one, whatever its file; `test_axiomcheck_coverage.py`: AxiomCheck.lean prints every such result. The reason: for ✱50 to ✱56 without reducibility a program takes a proof about structures, in Lean's classical logic, as a pattern, and writes a derivation without axioms. The patterns are some 600 declarations, a third of them parts that Lean splits off and names by number, so a line for each would change with every proof and be read by no one |
 | (the declarations used at a universe level above `Type` must change only deliberately) | `test_kernel_census.py` against `expected_levels.txt` |
 | (the words of the conditions in [docs/REDUCIBILITY_MAP_RELATIONS.md](../docs/REDUCIBILITY_MAP_RELATIONS.md) and their definitions in Lean must change only when a reader has compared them) | `test_reducibility_map_relations.py` against `expected_conditions.txt` |
 | Thirteen docstrings of PM/Star55.lean were broken: eleven formulas were cut at PM's sign "\|" by a step that split a table at it, and two docstrings were the labels "D122" and "D123" | `test_docstring_formulas.py`: in every Lean file, no code span of a docstring is cut, no stray "\|" stands beside one, and no docstring is a placeholder; each kind of fault, planted, is reported |
@@ -122,6 +123,13 @@ the committed labels again for ✱12 and for part of ✱20; and a label cannot b
 proof without the axiom must fail on ✱13·101 for a letter of any order, on ✱20·112 with comprehension for matrices, and on
 ✱22·33 without comprehension; a refutation of ✱13·15, a written formula at which ✱13·15 fails, and one at which ✱22·68 fails must each be refused; and a
 non-predicative function variable applied to x must not count as a written formula.
+
+`test_lowest_types_count.py`: `scripts/reducibility_map/lowest_types_count.py` refuses a number that is counted twice or not at all.
+`test_to_star81_count.py`: docs/REDUCIBILITY_AT_THE_LOWEST_TYPES.md has the counts and lists that `scripts/reducibility_map/to_star81_count.py` makes.
+
+`test_reducibility_map_40_to_81.py`: Lean must find the verdicts of `data/reducibility_map_40_to_81.json` again, and
+docs/REDUCIBILITY_MAP_40_TO_81.md must have their table, lists and figures. Planted faults must be refused: a theorem, or a converse, under the name of another
+proposition; a refutation or a converse with a premiss of its own; a converse whose condition is not written down; and a page with another number.
 
 `test_reducibility_map_relations.py` does the same for `scripts/reducibility_map/relations_map.py` and
 [docs/REDUCIBILITY_MAP_RELATIONS.md](../docs/REDUCIBILITY_MAP_RELATIONS.md): the page and the data must agree, and

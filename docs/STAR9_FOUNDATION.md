@@ -629,7 +629,7 @@ The measurements below are for release 6.0.0, except where a line names another.
   PM/Found9/RepPrenex.lean 0.5 s, Drinker.lean 0.5 s, DrinkerTactic.lean 1.6 s and RepOneVar.lean
   1.0 s. On those of release 6.0.0: Orders.lean 1.2 s to 1.4 s, RepAll.lean 1.2 s to 1.4 s and
   NoDummy.lean 1.6 s to 1.7 s, with other builds running on the machine. **[MEAS]**
-- `AllAxioms.lean`: 40 declarations use an axiom. The 14 axiom users in ✱9's syntax are `injEq`
+- `AllAxioms.lean`: 40 declarations use an axiom, lemmas about structures apart ([VERIFICATION.md](VERIFICATION.md#leans-axioms)). The 14 axiom users in ✱9's syntax are `injEq`
   lemmas generated for the following types; `EExpr` and `PExpr` (PM/Found9/Expr.lean) are declared
   without them:
   - `EF` (5), `PF` (3);
