@@ -1942,7 +1942,9 @@ The factor y ∈ κ in the hypothesis of ✱80·4 is not needed: it follows from
 
   The transcription differs from the print in these places, and the statements here follow the print: ✱80·13 has λ P_Δ'κ for λ P_Δ κ;
   ✱80·291 begins with "⊢ :." for "⊢ :"; the Dem. of ✱80·91 has Q̆ for Q̂, twice; that of ✱81·11 has ✱3·11 for ✱31·11; and that of
-  ✱81·26 has (2) for (3) as the number of a line. In ✱81·23 the transcription has the authors' correction in the Dem. and not in
+  ✱81·26 has (2) for (3) as the number of a line. In the Dem.s of ✱80·74 (the line that cites ✱35·31) and ✱80·83 (before β) a pair of
+  curly brackets does not show. In that of ✱80·34 a full stop is put for the raised point in ✱80·14, in that of ✱80·511 a dot
+  stands after "(1)" in line (2), and the paragraph before ✱80·92 has 80·9·91 for ✱80·9·91. In ✱81·23 the transcription has the authors' correction in the Dem. and not in
   the statement. Awaiting a human check.
 
 </details>

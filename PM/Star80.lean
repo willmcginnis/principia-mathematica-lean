@@ -53,7 +53,7 @@ import PM.KindRemainders
   ✱80·41 for a y "where y ∈ ᗡ'P"; the proposition has y ∈ κ.
 
   The transcription differs from the print in ✱80·13, where it has "λ P_Δ'κ" for λ P_Δ κ; in ✱80·291, whose statement
-  begins with "⊢ :." for "⊢ :"; and in the Dem. of ✱80·91, where it has Q̆ for Q̂ twice.
+  begins with "⊢ :." for "⊢ :"; and in the Dem. of ✱80·91, where it has Q̆ for Q̂ twice. docs/FIDELITY.md has the rest.
 
   What each proof has in common with PM's Dem. or hint, and where it departs, is recorded in `data/star80_ledger.json`,
   with a row for each, and the principal changes are in its docstring too. ✱80·14 is used in the proofs as `qselsMem`,
