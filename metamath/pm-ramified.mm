@@ -1,8 +1,8 @@
-$( pm-ramified.mm: a Metamath export of Principia Mathematica *9-*13.101 (Whitehead and Russell,
-   Vol. I, 1910) with the axiom of reducibility, under *10's alternative method, written by
+$( pm-ramified.mm: a Metamath export of Principia Mathematica *9-*13.101, with propositions of *13, *14 and *20
+   (Whitehead and Russell, Vol. I, 1910) with the axiom of reducibility, under *10's alternative method, written by
    scripts/pm_mm/pm_ramified.py 0.5.0. Do not edit: regenerate.
 
-   Built under design choices that are not yet decided: the export is written from the Lean proof terms;
+   Built under design choices that are not yet decided: the export is written from the Lean proof terms, but for Part 7;
    types are fixed (one typecode per type used); a real function variable is a term applied to variables
    and putting a variable in is beta, a judgment, never an equality; *4.71 and *5.61, which pm.mm lacks,
    are added here only.
@@ -32,7 +32,8 @@ $( pm-ramified.mm: a Metamath export of Principia Mathematica *9-*13.101 (Whiteh
 
    What is checked (pm_ramified.py --check): Part 1 is pm.mm renamed, token for token, up to the theorems
    added, each of which is its Lean theorem's statement; each ax- and df-
-   statement (Part 1's included) is, token for token, its Lean declaration's statement at the types used,
+   statement (Part 1's included; not the five of Part 7, which ramified_sound.py checks) is, token for token, its
+   Lean declaration's statement at the types used,
    printed by Lean (scripts/pm_mm/RamifiedBase.lean) with the typecode of each variable and the $d its
    binders give; every $a is syntax, from PM or scaffolding by name; each syntax statement is the one listed
    by hand in data/pm_mm_ramified_syntax.txt, and none builds a term of an individual or predicative sort; no

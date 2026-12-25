@@ -3,7 +3,7 @@
 reducibility (✱12·1, ✱12·11) under ✱10's alternative method, with propositions of ✱13, ✱14 and ✱20 added, and its checks.
 
 The file is built under these design choices, which are not yet decided: the export is written from the Lean
-proof terms (as pm.mm's is); types are fixed (one typecode per type used: individuals `ind`, predicative
+proof terms (as pm.mm's is), but for Part 7; types are fixed (one typecode per type used: individuals `ind`, predicative
 functions of one and of two individuals `p1`, `p2`; any other function is schematic and has no stated
 order); a real function variable is a term applied to variables
 (`( ph y )` is Lean's `φ y`), and putting a variable into a function is beta, stated as pm.mm's judgment
@@ -35,11 +35,12 @@ The checks (`problems`), each a reason to exit 1:
   1. Part 1 is metamath/pm.mm from its first section on, token for token outside comments, with exactly the
      wff variables x, y, z, ph renamed x0, y0, z0, ph0 (RENAME): the individual variables of ✱9–✱13 are
      x, y, z, and checkmm refuses one token declared with two typecodes; pm.mm itself is unchanged.
-  2. Every statement from PM (an `ax-` or `df-` label) is, token for token, the statement Lean prints for the
+  2. Every statement from PM (an `ax-` or `df-` label), but the five definitions of Part 7 (which ramified_sound.py has
+     Lean prove by unfolding), is, token for token, the statement Lean prints for the
      declaration it names (scripts/pm_mm/RamifiedBase.lean, run under `lake env lean`): its hypotheses in
      order, its conclusion, the typecode of every variable in them, and its `$d` pairs among them, which
-     Lean derives from its binders. The labels Lean prints and the file's `ax-` and `df-` labels are the
-     same set, and every constructor of PM.QThm is printed or left out by name (comprehension, LEFT_OUT).
+     Lean derives from its binders. The labels Lean prints and the file's `ax-` and `df-` labels but those
+     five are the same set, and every constructor of PM.QThm is printed or left out by name (comprehension, LEFT_OUT).
      Only ✱12·1 and ✱12·11 carry the system flag of reducibility.
   3. Every `$a` is in exactly one list: syntax (SYNTAX), from PM (the labels Lean prints) or scaffolding
      (SCAFFOLD); every `$p` is a pm.mm theorem or a lemma of Part 5 (DERIVED); every `$f` is a known
@@ -600,11 +601,11 @@ def proved_block(text_so_far, label, stmt, hyps, step, dvs=(), comment=""):
 # ------------------------------------------------------------------------------------------------
 def header(pm_text):
     digest = hashlib.sha256(pm_text.encode("utf-8")).hexdigest()
-    return f"""$( pm-ramified.mm: a Metamath export of Principia Mathematica *9-*13.101 (Whitehead and Russell,
-   Vol. I, 1910) with the axiom of reducibility, under *10's alternative method, written by
+    return f"""$( pm-ramified.mm: a Metamath export of Principia Mathematica *9-*13.101, with propositions of *13, *14 and *20
+   (Whitehead and Russell, Vol. I, 1910) with the axiom of reducibility, under *10's alternative method, written by
    scripts/pm_mm/pm_ramified.py {__version__}. Do not edit: regenerate.
 
-   Built under design choices that are not yet decided: the export is written from the Lean proof terms;
+   Built under design choices that are not yet decided: the export is written from the Lean proof terms, but for Part 7;
    types are fixed (one typecode per type used); a real function variable is a term applied to variables
    and putting a variable in is beta, a judgment, never an equality; *4.71 and *5.61, which pm.mm lacks,
    are added here only.
@@ -634,7 +635,8 @@ def header(pm_text):
 
    What is checked (pm_ramified.py --check): Part 1 is pm.mm renamed, token for token, up to the theorems
    added, each of which is its Lean theorem's statement; each ax- and df-
-   statement (Part 1's included) is, token for token, its Lean declaration's statement at the types used,
+   statement (Part 1's included; not the five of Part 7, which ramified_sound.py checks) is, token for token, its
+   Lean declaration's statement at the types used,
    printed by Lean (scripts/pm_mm/RamifiedBase.lean) with the typecode of each variable and the $d its
    binders give; every $a is syntax, from PM or scaffolding by name; each syntax statement is the one listed
    by hand in data/pm_mm_ramified_syntax.txt, and none builds a term of an individual or predicative sort; no

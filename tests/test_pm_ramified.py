@@ -1,9 +1,9 @@
 """metamath/pm-ramified.mm, a Metamath export of ✱9–✱13·101 with reducibility, written by
 scripts/pm_mm/pm_ramified.py: the committed file is what the script writes, byte for byte, and passes its
-checks (each statement from PM is its Lean declaration's, token for token, with the typecode of each variable
+checks (each statement from PM, but the five definitions of Part 7, is its Lean declaration's, token for token, with the typecode of each variable
 and the `$d` its binders give; Part 1 is pm.mm with four wff variables renamed; every `$a` is classified, and
 each that builds a formula or a term is the one data/pm_mm_ramified_syntax.txt lists; no term of an individual
-or predicative sort is built; no scaffolding asserts a formula; no assumption but ✱13·01 and the syntax of =
+or predicative sort is built; no scaffolding asserts a formula; no assumption but ✱13·01, ✱14·01, ✱14·02 and the syntax of =
 mentions identity; each proof of Part 6 cites what its Lean proof term cites); and each statement plant must
 fail those checks with its own message.
 

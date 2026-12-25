@@ -202,7 +202,8 @@ class TestPmRamifiedCompr(unittest.TestCase):
             star.STATEMENTS["q13_12"].statement)))))
 
     def test_back_to_13_101(self):
-        """In a copy with the 17 assumed, ✱13·101 is proved 17 times, each time from one of them; in a copy with ✱13·101
+        """In a copy with the 17 assumed, ✱13·101 is proved 17 times, each time from one of them and
+        with no `$d`, as pm-ramified.mm has it; in a copy with ✱13·101
         assumed, the 14 of ✱13 and ✱14 are proved, and nothing else is assumed. TestVerifiers has both copies accepted."""
         t = text()
         for kind, assumed in (("back", star.BY_REDUCIBILITY), ("forth", ["q13_101"])):
@@ -213,9 +214,10 @@ class TestPmRamifiedCompr(unittest.TestCase):
             self.assertEqual([lab for lab in new if db.labels[lab].kind == "$a"], assumed)
             mine = [lab for lab in new if db.labels[lab].kind == "$p"]
             if kind == "back":
-                self.assertEqual(mine, [f"13.101-by-{lab}" for lab in assumed])
+                self.assertEqual(mine, [f"13.101-{how}-{lab}" for lab in assumed for how in ("at", "by")])
                 for lab in assumed:
-                    self.assertEqual(" ".join(db.labels[f"13.101-by-{lab}"].toks), star.Q13_101)
+                    a = db.labels[f"13.101-by-{lab}"]
+                    self.assertEqual((" ".join(a.toks), a.essentials, a.dvs), (star.Q13_101, [], set()))
                     self.assertEqual(trace[f"13.101-by-{lab}"] & set(assumed), {lab})
             else:
                 self.assertEqual({lab for lab in mine if lab != "desc-at"},

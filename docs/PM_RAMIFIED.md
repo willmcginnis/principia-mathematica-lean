@@ -16,13 +16,18 @@ runs accept both files.
 Throughout, **x = y is the identity PM defines in ✱13·01**: (φ) . φ!x ⊃ φ!y, with φ ranging over the predicative
 functions of one individual.
 
-**Which propositions of ✱13 and ✱14 need the axiom.** Of the 36 proved with it, 22 have a proof in the second file,
-without it. The other 14 have none there: ✱13·12·191·192·195·21·22 and ✱14·122·123·124·15·203·26·32·332. They have
-one thing in common: each is about a function φ, ψ or χ whose order is not stated, and gives back ✱13·101, x = y
-. ⊃ . ψx ⊃ ψy, if it is assumed of every such function; and ✱13·101, so assumed, gives all 14. So for these 36, in
-this system, what the axiom contributes is ✱13·101, which agrees with what PM says of the theory of identity,
-quoted below. Of the nine of ✱20, three have no proof without the axiom: ✱20·12, ✱20·3 and ✱20·5 ([the
-list](#13-14-and-20-one-by-one)).
+**Which of 36 propositions of ✱13 and ✱14 need the axiom.** The 36 are a selection.
+[REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md) asks the same, in Lean and with stronger comprehension, of the others
+whose proofs use the axiom, and finds nine more that fail for a letter: ✱13·13·14·193·194·196 and ✱14·242·25·3·331.
+All 36 are proved with the axiom, and 22 of them in the second file, where that comprehension stands in its place.
+The other 14 have no proof there:
+✱13·12·191·192·195·21·22 and ✱14·122·123·124·15·203·26·32·332. They have one thing in common: each is about a
+function φ, ψ or χ whose order is not stated, and gives back ✱13·101, x = y . ⊃ . ψx ⊃ ψy, if it is assumed of
+every such function; and ✱13·101, so assumed, gives all 14. This is about the letters: at every formula built from
+predicative functions of individuals as in the first point below, all 14 hold in the second file too, by an
+induction that is in words. So for these 36, in this system, what the axiom contributes is ✱13·101, which agrees
+with what PM says of the theory of identity, quoted below. Of nine propositions of ✱20, three have no proof in the
+second file: ✱20·12, ✱20·3 and ✱20·5 ([the list](#13-14-and-20-one-by-one)).
 
 PM says of the first of its two axioms of reducibility, ✱12·1, that it "is also essential to the theory of
 identity, if identity is to be defined (as we have done, in ✱13·01); its use in the theory of identity is embodied
@@ -145,10 +150,10 @@ the class.
 
 Here f is a schematic function, of two individuals in the third row and of a predicative function in the fourth.
 Where two descriptions stand in one formula, the first has the larger scope, as PM says on p. 182, and a
-description has a larger scope than a class, as in the demonstration of ✱20·5 (p. 204). ✱14·04 has no sign: it is
-✱14·03 with the descriptions exchanged. Nor has ✱20·07: an apparent variable α is written out as an apparent φ!,
-with ẑ(φ!z) for α. **What is left out of ✱20** is above all the identity of classes, ẑ(ψz) = ẑ(χz) (✱20·13, ✱20·15
-and what uses them): it is ✱13·01 between predicative functions, so it needs variables for predicative functions of
+description has a larger scope than a class, as PM says before ✱20·5 (p. 204). ✱14·04 has no sign: it is ✱14·03
+with the descriptions exchanged. Nor has ✱20·07: an apparent variable α is written out as an apparent φ!, with
+ẑ(φ!z) for α. **What is left out of ✱20** is above all the identity of classes, ẑ(ψz) = ẑ(χz) (✱20·13, ✱20·15 and
+what uses them): it is ✱13·01 between predicative functions, so it needs variables for predicative functions of
 those, a type the files do not have. Classes of classes, and "Cls", are left out too.
 
 ## What is in `pm-ramified-compr.mm`
@@ -258,7 +263,7 @@ unused in `pm-ramified.mm` are unused here too.
 ## ✱13, ✱14 and ✱20, one by one
 
 All 45 propositions are proved in `pm-ramified.mm`, with the axiom. The last column of the list says what is known
-of each in `pm-ramified-compr.mm`, without it:
+of each in `pm-ramified-compr.mm`, which has comprehension at the lowest order in its place:
 
 - *logic*: proved there, without comprehension either;
 - *comprehension*: proved there, and the proof uses comprehension at the lowest order, which does not say that it
@@ -268,7 +273,7 @@ of each in `pm-ramified-compr.mm`, without it:
 <details>
 <summary>The list, in the order of the print: 11 by logic, 17 with comprehension, 17 with no proof</summary>
 
-| | PM's formula | Without the axiom |
+| | PM's formula | In the second file |
 |---|---|---|
 | ✱13·11 | :. x = y . ≡ : φ!x . ≡_φ . φ!y | comprehension |
 | ✱13·12 | : x = y . ⊃ . ψx ≡ ψy | no proof |
@@ -318,8 +323,8 @@ of each in `pm-ramified-compr.mm`, without it:
 
 </details>
 
-The other numbered propositions of ✱13 and ✱14 are not in the files; the 45 are a selection, not all that could be
-proved there.
+But for ✱13·1 and ✱13·101, the other numbered propositions of ✱13 and ✱14 are not in the files; the 45 are a
+selection, not all that could be proved there.
 
 **How "no proof" is known.** Each of the 17 is false in a structure of two individuals in which every assumption of
 the file is true: the predicative functions are the constant ones, so that the two individuals are identical by
@@ -329,7 +334,7 @@ first individual only and x the second: the left side is true, the right side fa
 `python3 scripts/pm_mm/ramified_compr.py models` tries every case.
 
 **What the 17 have in common.** Added to the second file as an assumption, for every function, each of them gives
-✱13·101. A Metamath proof of this for each is written by
+✱13·101, with no condition on x, y or ψ. A Metamath proof of this for each is written by
 `python3 scripts/pm_mm/ramified_compr.py plant back --out FILE`, and `plant forth` writes the reverse, the 14 of
 ✱13 and ✱14 from ✱13·101 assumed; the verifiers accept both files. For instance, take φt in ✱14·203 to be t = x .
 ψt, where ψx is true: something satisfies it, and any two things that do are identical with x, so E!(℩t)(φt); by
@@ -342,15 +347,16 @@ program checks that last remark.
 **How far this goes.** Like the result on ✱13·101, it is about the letters. The proofs of the 14 from ✱13·101 use
 it at the letters of the proposition, at φ(z, w) with one argument fixed, and at ∼χy and p ≡ χy. So by [the
 induction below](#what-is-proved-of-13101), which is in words, the 14 hold wherever the letters stand for formulas
-built from predicative functions of individuals as described there. For ✱20·3 that is not so to the same extent: in
-Lean it fails where ψx is x = a ([REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md)).
+built from predicative functions of individuals as described there. Not so ✱20·3: x = a is such a formula, and in
+Lean, with comprehension for formulas without function quantifiers, ✱20·3 fails where ψx is x = a
+([REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md)).
 
-**What PM's proofs use.** PM proves ✱14·17 and ✱14·171 by ✱12·1. They have a proof without it: what they need is
-some predicative function that is true of the b in question, and f!x ∨ ∼f!x determines one. In the proofs of this
-list comprehension serves two purposes only, that one and the symmetry of identity, ✱13·16. The three marks of
-identity stand apart: x = x (✱13·15) and transitivity (✱13·17) are proved without the axiom and without
-comprehension. PM says that if strict identity were a primitive idea, ✱13·15·16·17 would have to be primitive
-propositions with ✱13·101 (p. 177); here identity is still the defined one.
+**What PM's proofs use.** PM proves ✱14·17 and ✱14·171 by ✱12·1. They have a proof in the second file, without it:
+what they need is some predicative function that is true of the b in question, and f!x ∨ ∼f!x determines one. In
+the proofs of this list comprehension serves two purposes only, that one and the symmetry of identity, ✱13·16. The
+three marks of identity stand apart: x = x (✱13·15) and transitivity (✱13·17) are proved without the axiom and
+without comprehension. PM says that if strict identity were a primitive idea, ✱13·15·16·17 would have to be
+primitive propositions with ✱13·101 (p. 177); here identity is still the defined one.
 
 **Whose proofs they are.** The proofs of the 45 are neither PM's nor written from Lean: a program expands them into
 Metamath's steps from short outlines written for these files (`scripts/pm_mm/ramified_star13_20.py`). They do not
@@ -443,14 +449,16 @@ So:
    equivalent to the axiom of reducibility ([below](#13101-and-121-under-pms-alternative-axiom)).
 5. ✱12·11 has no proof from the rest of `pm-ramified.mm` with ✱12·1, nor ✱12·1 from the rest with ✱12·11.
 
-**Results 1 and 2 are about the letter ψ.** In ✱13·101 ψ is a letter for a function of no stated order. No clause of
+**Results 1 and 2 are about the letter ψ**, and for the 14 propositions of ✱13 and ✱14 about their letters
+([above](#13-14-and-20-one-by-one)). In ✱13·101 ψ is a letter for a function of no stated order. No clause of
 `Lowest` applies to it, so comprehension says nothing of it, and in the structure it may be a function that tells
-the two individuals apart. By the section above it is not a function that the second file can write from predicative
-functions of individuals with the quantifiers named there. So this is no example of two terms alike in all
-predicative functions and unlike in a non-predicative one. PM's own second-order functions of x are of the form
+the two individuals apart. By the section above it is not a function that the second file can write from
+predicative functions of individuals with the quantifiers named there. So this is no example of two terms alike in
+all predicative functions and unlike in a non-predicative one. PM's own second-order functions of x are of the form
 (φ) . f!(φ!ẑ, x) or (∃φ) . f!(φ!ẑ, x), f a predicative function of the second order (pp. 55–56). The files have no
-variable such as this f, so they do not decide whether one of these can tell x from y when x = y. If f!(φ!ẑ, x) is a
-truth-function of values of φ, as the 1925 Introduction has it, they are among the formulas just named, and cannot.
+variable such as this f, so they do not decide whether one of these can tell x from y when x = y. If f!(φ!ẑ, x) is
+a truth-function of values of φ, as the 1925 Introduction has it, they are among the formulas just named, and
+cannot.
 
 In Lean, which has such variables, it turns on whether f!(φ!ẑ, x), with a value given to φ, is granted as a
 predicative function of x ([REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md)). P. 55 says that it is one if f contains no
@@ -582,15 +590,15 @@ They are about `PM.QThm`, and about functions of a stated order.
 - **The verifiers** check that each theorem follows from the assumptions, so the exporter is not trusted for this.
   The verifiers' own code is.
 - **The statements.** Each primitive proposition, definition and theorem taken from Lean is compared, token for
-  token, with what Lean prints for it. The 45 propositions of ✱13, ✱14 and ✱20 are compared in two ways: PM's
-  formula in the comment of each, sign by sign and with its dots, with the transcription of the 1910 print; and the
-  statement itself by Lean, which has to accept the library's theorem of that number as a proof of it, read in
-  Lean, with only definitions unfolded (for ✱13·22 and ✱14·111, whose product p . q . r is (p . q) . r here by
-  ✱4·34, up to that grouping). The syntax, the eight assumptions of Part 7 and the ten theorems of the table above
-  are compared with lists kept by hand. That the Lean statements are PM's rests on reading them against the text
-  ([FIDELITY.md](FIDELITY.md)).
-- **The proofs** written from Lean apply the rules and theorems that the Lean proofs apply. Those of the 45 are
-  compared with nothing: the verifiers are the check on them.
+  token, with what Lean prints for it. The five definitions of ✱14 and ✱20 Lean proves by unfolding the library's.
+  The 45 propositions of ✱13, ✱14 and ✱20 are compared in two ways: PM's formula in the comment of each, sign by
+  sign and with its dots, with the transcription of the 1910 print; and the statement itself by Lean, which has to
+  accept the library's theorem of that number as a proof of it, read in Lean, with only definitions unfolded (for
+  ✱13·22 and ✱14·111, whose product p . q . r is (p . q) . r here by ✱4·34, up to that grouping). The syntax, the
+  eight assumptions of Part 7 and the ten theorems of the table above are compared with lists kept by hand. That
+  the Lean statements are PM's rests on reading them against the text ([FIDELITY.md](FIDELITY.md)).
+- **The proofs** written from Lean apply the rules and theorems that the Lean proofs apply. Those of the 45 are not
+  compared with Lean's or PM's; the verifiers check them.
 - **The assumptions** are each proved in Lean, in a stated reading, the rules on judgments included, and are all
   true in the first structure of each file.
 - **Not checked by any program**: the induction over all A above; the argument that `Lowest A` as a formula adds no
@@ -604,31 +612,32 @@ They are about `PM.QThm`, and about functions of a stated order.
 byte and fails unless, among other things (its docstring lists them all):
 
 - Part 1 is pm.mm with four variables renamed; its theorems are compared with Lean by pm.mm's own check;
-- each primitive proposition and definition of PM, each of the five theorems added to ✱4 and ✱5, and each
-  theorem of Part 6, is token for token the statement Lean prints for its declaration, with the sort of each
-  variable and the `$d` its binders give (`$d x p`: what is put in for p may not contain x). A variable that a
-  Lean theorem takes only for its proof, such as the y of ✱10·25, is not in the Metamath statement;
+- each primitive proposition and definition of PM but the five definitions of Part 7 (which `ramified_sound.py` has
+  Lean prove by unfolding), each of the five theorems added to ✱4 and ✱5, and each theorem of Part 6, is token for
+  token the statement Lean prints for its declaration, with the sort of each variable and the `$d` its binders give
+  (`$d x p`: what is put in for p may not contain x). A variable that a Lean theorem takes only for its proof, such
+  as the y of ✱10·25, is not in the Metamath statement;
 - each statement that builds formulas is the one listed by hand in `data/pm_mm_ramified_syntax.txt`, with no
   condition on its use;
-- each proof of Part 6, its judgment steps left out, applies the rules, theorems and hypotheses that the Lean
-  proof applies, each to proofs of the same premises. One addition is allowed: a hypothesis given for every y
-  may be generalized over y and then instantiated;
-- each theorem's proof rests on ✱12·1 or ✱12·11 exactly when Lean's statement has `[Reducibility S]`, which is
-  so for ✱12·1, ✱12·11 and ✱13·101 only;
+- each proof of Part 6, its judgment steps left out, applies the rules, theorems and hypotheses that the Lean proof
+  applies, each to proofs of the same premises. One addition is allowed: a hypothesis given for every y may be
+  generalized over y and then instantiated;
+- each proof of Part 6 rests on ✱12·1 or ✱12·11 exactly when Lean's statement has `[Reducibility S]`, which is so
+  for ✱12·1, ✱12·11 and ✱13·101 only;
 - no proof puts a judgment in for a formula variable, which Metamath would allow.
 
 The check also requires that Part 7 has the statements and `$d` that `scripts/pm_mm/ramified_star13_20.py` gives,
 and that no proof there puts a judgment in for a formula.
 
-`python3 scripts/pm_mm/ramified_compr.py --check` does the same for `pm-ramified-compr.mm`. Its Parts 1 to 6
-must be those of `pm-ramified.mm` without the axiom, its new assumptions the eight of Part 7 beside the
-statement `wlow`, which builds `Lowest p`, and the proofs of Part 6 are compared with Lean's again. Nine of its
-new theorems are written from Lean (PM/IdentLowest.lean and what it imports), and their statements and citations
-are compared with Lean's in the same way. `bt-both` and the theorems of the table above, whose proofs use Part
-7, have no Lean statement in this notation to be compared with: their hypotheses, conclusions and `$d` are
-compared with a table written by hand in `tests/test_pm_ramified_compr.py`. The checks on what builds a formula
-and on judgments put in for formulas cover the whole file, and no proof of it puts a `Lowest A` in for a formula
-variable.
+`python3 scripts/pm_mm/ramified_compr.py --check` does the same for `pm-ramified-compr.mm`. Its Parts 1 to 6 must
+be those of `pm-ramified.mm` without the axiom, its new assumptions the eight of Part 7, beside the statement
+`wlow`, which builds `Lowest p`, and the definitions of Part 9, and the proofs of Part 6 are compared with Lean's
+again. Nine of its new theorems are written from Lean (PM/IdentLowest.lean and what it imports), and their
+statements and citations are compared with Lean's in the same way. `bt-both` and the theorems of the table above,
+whose proofs use Part 7, have no Lean statement in this notation to be compared with: their hypotheses, conclusions
+and `$d` are compared with a table written by hand in `tests/test_pm_ramified_compr.py`. The checks on what builds
+a formula and on judgments put in for formulas cover the whole file, and no proof of it puts a `Lowest A` in for a
+formula variable.
 
 `--check` does not ask whether a judgment rule is true. With the `$d y z` of `cv-ball00` dropped in the
 generator it passes, and the verifiers accept the file. The next two programs refuse it.

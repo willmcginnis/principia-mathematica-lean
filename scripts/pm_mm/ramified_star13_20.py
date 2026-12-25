@@ -14,7 +14,8 @@ The first file proves all 45. The second proves the 28 that are not in BY_REDUCI
 which it uses comprehension where the first file uses ✱12·1. The 17 of BY_REDUCIBILITY have no proof there: ramified_compr.py
 evaluates them in its finite structures.
 
-What the 17 have in common: any one of them, assumed of every function, gives ✱13·101 back in the second file, and
+The result is about the letters of the 17, which stand for functions of no stated order. What the 17 have in common: any
+one of them, assumed of every function, gives ✱13·101 back in the second file, with no `$d`, and
 ✱13·101, assumed so, gives the 14 of them that belong to ✱13 and ✱14. `consequences` writes these derivations in two copies of
 the file, for the verifiers (tests/test_pm_ramified_compr.py).
 
@@ -1082,9 +1083,17 @@ BACK = {
 Q13_101 = "|- ( ( x = y ) -> ( ( ps x ) -> ( ps y ) ) )"
 
 
+def _unconditioned(lab):
+    """✱13·101 from 13.101-at-…, which may keep x, y and ψ apart: at a new variable for y, which ✱10·11 generalizes and
+    ✱10·1 puts back at any y."""
+    g = Given("( x = x )")
+    p = gen(_cite(g, f"13.101-at-{lab}", "( ( x = k ) -> ( ( ps x ) -> ( ps k ) ) )", x="x", y="k", ps="ps"), "k").inst("y")
+    return Step("ax-mp", [Step("q13_15", x="x"), p.step], p="( x = x )", q=Q13_101[3:])
+
+
 def consequences(text, which):
     """`text`, the file without the axiom, with more in it. "back": each of BY_REDUCIBILITY assumed (`$a`), and ✱13·101
-    proved from each alone, as 13.101-by-q13_12 and so on. "forth": ✱13·101 assumed, and the 14 of BY_REDUCIBILITY that
+    proved from each alone, as 13.101-by-q13_12 and so on, after 13.101-at-q13_12, which may have a `$d`. "forth": ✱13·101 assumed, and the 14 of BY_REDUCIBILITY that
     belong to ✱13 and ✱14 proved, as in the file with the axiom."""
     if which == "forth":
         text += "\n" + _assumed(text, "q13_101", Q13_101)
@@ -1094,8 +1103,9 @@ def consequences(text, which):
     for lab in BY_REDUCIBILITY:
         text += "\n" + _assumed(text, lab, STATEMENTS[lab].statement)
     for lab in BY_REDUCIBILITY:
-        text += "\n" + theorem(text, f"13.101-by-{lab}", [], Q13_101, lambda hyp, lab=lab: imp(
+        text += "\n" + theorem(text, f"13.101-at-{lab}", [], Q13_101, lambda hyp, lab=lab: imp(
             Given("( x = y )"), "( ps x )", BACK[lab]).step, "")
+        text += "\n" + theorem(text, f"13.101-by-{lab}", [], Q13_101, lambda hyp, lab=lab: _unconditioned(lab), "")
     return text
 
 
@@ -1193,7 +1203,7 @@ def theorem(text, label, hyps, stmt, outline, note):
         raise MMError(f"{label}: proves {' '.join(concl)}; $d of a variable with itself: {b.bad}")
     want = pairs_of(stmt[3:], db.vartype) if not hyps else set()
     more = [sorted(p) for p in b.dv if p <= used and p not in want and not ramified_writer.cross_sort(p, db.vartype)]
-    if more and label in STATEMENTS:
+    if more and (label in STATEMENTS or label.startswith("13.101-by-")):
         raise MMError(f"{label}: its proof needs $d {more}, which its statement's binders do not give")
     out = ([note] if note else []) + ["${"] + [f"  $d {' '.join(p)} $." for p in sorted(map(sorted, b.dv | want))]
     mandatory = [m[1] for m in db.labels[label].mand]

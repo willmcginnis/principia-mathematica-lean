@@ -1,15 +1,16 @@
-$( pm-ramified-compr.mm: metamath/pm-ramified.mm (Principia Mathematica *9-*13, Vol. I, 1910, by *10's
-   alternative method) WITHOUT the axiom of reducibility and WITH comprehension at the lowest order, written
+$( pm-ramified-compr.mm: metamath/pm-ramified.mm (Principia Mathematica *9-*14, with nine propositions of
+   *20, Vol. I, 1910, by *10's alternative method) WITHOUT the axiom of reducibility and WITH comprehension at the lowest order, written
    by scripts/pm_mm/ramified_compr.py 0.3.0. Do not edit: regenerate. It takes one of three
    readings of "without reducibility", a choice still open (docs/PM_RAMIFIED.md, "Design choices that are open").
 
    Parts 1 to 6 are those of pm-ramified.mm, sha256
-   6130d9c048d61a13d88dbe25ed8507f86047d72db0dba811afa8b462b534fa16,
+   89c700793181d1313f6cfadb43cde7fa36258c0e88e3554202727c067d810b54,
    without *12.1, *12.11 and the theorems that rest on them (*12.1, *12.11, *13.101). Part 7: which formulas
    are of the lowest order, and comprehension for them, which PM never states as a proposition. Part 8: what
    follows of *13.101 and *13.12: this extends Russell's argument for one quantifier over first-order functions,
    Introduction to the second edition (1925), Vol. I, pp. xxxvii-xxxviii. Part 9: definitions of *14 and *20, and those
-   of the 45 propositions of Part 7 of pm-ramified.mm that have a proof here, 28 with *13.15 of Part 8.
+   of the 45 propositions of Part 7 of pm-ramified.mm that have a proof here, 28 with *13.15 of Part 8. The other 17
+   have none, by the structure named next, and this too is about their letters.
 
    *13.101 for a letter ps whose order is not given has no proof in this file: scripts/pm_mm/ramified_compr.py
    evaluates every assumption in a structure of two individuals in which they are true and it is false. The
