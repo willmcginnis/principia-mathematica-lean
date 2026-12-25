@@ -12,9 +12,9 @@ design notes give the reasons for the choices summarized here: [STAR9_DESIGN.md]
 - `PM/Statements.lean`: the statement of every ✱2–✱5 proposition, as read from the 1910 printed scan, each
   checked to be a tautology by `decide`. It is generated from `data/vol1.jsonl` by `scripts/gen_lean.py`,
   with ✱1·4 corrected to the print ([scripts/README.md](../scripts/README.md)).
-- `PM/Replay.lean`: 103 propositions replayed as explicit `Thm` terms built from PM's own cited
-  propositions. In release 3.0.0, 94 use only the propositions PM cites and the steps it leaves tacit; 9 also
-  need at least one proposition PM does not cite, each recorded in `data/replay_ledger.json`.
+- `PM/Replay.lean`: 103 propositions replayed as explicit `Thm` terms, most of them found by a search from the
+  propositions PM cites. 94 use only those and the steps PM leaves tacit; 9 use at least one proposition PM does
+  not cite, and six of the 9 none that PM cites. `data/replay_ledger.json` records it for each.
 - `PM/Derived.lean` and `PM/Replay2.lean`: derived rules (syllogism, ∧/≡ introduction and elimination, a
   deduction theorem) and the remaining 85 propositions. In release 3.0.0 all 85 are written from PM's own proof, 39 of
   them with at least one proposition PM does not cite ([FIDELITY.md](FIDELITY.md)).

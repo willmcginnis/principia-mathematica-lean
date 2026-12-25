@@ -94,7 +94,7 @@ The proofs aim to follow PM's own: in the main one Lean line per line of PM's *D
 bracketed hint, a proof built from the hint. (By ✱9's method, ✱9·3's Lean proof takes its line (4) from line (2), with
 no step for line (3).) There is a ledger for ✱2–✱5, for ✱9 by its own method (with the four ✱10 results it proves) and
 for each formalized chapter from ✱11 on. For each proposition it records what the proof needs that PM does not cite,
-and, in all but the ledgers of ✱2–✱5, which of PM's citations it does not use. The docstrings, which are the comments at
+and which of PM's citations it does not use. The docstrings, which are the comments at
 the Lean theorems, describe the principal changes, but not always all of them. ✱1, whose numbered items are primitive
 propositions and a definition, has no ledger rows; ✱9–✱10 by ✱10's method have no ledger, and their docstrings name the
 steps PM leaves tacit ([docs/FIDELITY.md](docs/FIDELITY.md)). Where a registered repair adds a rule (✱8·13 in the
@@ -323,7 +323,7 @@ The limits matter as much
 
 The work here is split into three groups that run side by side. Each group is split into subgroups, and each subgroup into chapter-sized or stage-sized tasks. Each task lists the prior work found for it, or says that it has not yet been searched. The full plan, with every task and its status, and the reason each task waits (a dependency or a choice), is in [docs/ROADMAP.md](docs/ROADMAP.md), with the [dependency view](docs/ROADMAP.md#dependency-view).
 
-**Checking underneath.** Checks of these derivations by independent Lean kernels, by Metamath and Rocq checkers and in ZFC, and the verification of the part of Lean's kernel that they use, are planned and tracked on the board of [proof-checking-across-foundations](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#checking-work-for-the-principia-formalization).
+**Checking underneath.** Checks of these derivations by independent Lean kernels, by Metamath and Rocq checkers and in ZFC, and the verification of the part of Lean's kernel that the derivations use, are planned and tracked on the board of [proof-checking-across-foundations](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#checking-work-for-the-principia-formalization).
 <!-- generated:roadmap:end -->
 
 ## Build and check

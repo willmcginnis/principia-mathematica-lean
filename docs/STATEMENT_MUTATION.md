@@ -722,8 +722,9 @@ An unused binder or surviving script calls for inspection.
 
 Leaving out the renamings, 836 one-change mutants of ✱1–✱5 are tautologies. A misreading of that shape
 would pass `PM/Statements.lean`'s truth-table test. Every one is rejected by the proof term. For the 813
-mutants of statements proved in the replay files, the proof script rejects them too. The replays follow
-PM's cited propositions, so such a misreading would have broken its replay.
+mutants of statements proved in the replay files, the proof script rejects them too. So such a misreading
+would have broken its replay. In all but six of the 188 proofs a replay uses propositions that PM cites
+([FIDELITY.md](FIDELITY.md#by-chapter)).
 
 The other 23 are mutants of the primitive propositions ✱1·2–✱1·6. They have no script, so the term
 check is their only check here. That check ties each constructor to the definition `s1_…` it is declared

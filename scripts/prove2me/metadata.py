@@ -118,6 +118,7 @@ def main(argv):
     led1 = {x["id"]: x for x in load("data", "replay_ledger.json")}
     led2 = {x["id"]: x for x in load("data", "replay2_ledger.json")}
     pm_names = {r["number"]: r["name"] for r in load("data", "naming", "pm_names.json")["names"]}
+    shared = shared_names(load("data", "naming", "pm_names.json")["names"])
     cps = load("data", "naming", "counterparts.json")
     cp_by = {r["export"]: r for r in cps["counterparts"]}
     readings = {r["word"]: r for r in load("data", "naming", "readings.json").values()}
@@ -182,7 +183,7 @@ def main(argv):
         source = (f"Whitehead and Russell, Principia Mathematica, Vol. I (1910), {star(pm)}"
                   + (f", p. {page}" if page else "") + f"; formalization: {nd['source']}")
         meta["nodes"][n] = {"theorem_title": title, "natural_language_statement": nls, "source": source,
-                            "tags": [], "explanation": explanation(pm, label, f, vars_, nd, led1, led2, is_pp),
+                            "tags": [], "explanation": explanation(pm, label, f, vars_, nd, led1, led2, is_pp, shared),
                             "pm": pm, "pm_name": pname, "page": page, "formula_latex": f["latex"]}
     for d in man["definitions"]:
         meta["definitions"][d["definition_name"]] = definition_meta(d, cfg, bundles, repo, out)
@@ -191,43 +192,65 @@ def main(argv):
     print(f"metadata: {len(meta['definitions'])} definitions, {len(meta['nodes'])} cards, longest title {longest} characters")
 
 
+def shared_names(names):
+    """The names that PM gives to several propositions (Simp, Syll, Transp), each with its numbers."""
+    by = {}
+    for r in names:
+        by.setdefault(r["name"], []).append(r["number"])
+    return [(n, ids) for n, ids in by.items() if len(ids) > 1]
+
+
 def tacit_steps(row):
     """The steps PM leaves tacit that a ledger row lists: a derived rule's name (Syll) or a proposition."""
     return ", ".join(re.sub(r"\*(\d+)\.(\d+)", lambda m: star(f"*{m.group(1)}.{m.group(2)}"), t) for t in row["tacit"])
 
 
-def explanation(pm, label, f, vars_, nd, led1, led2, is_pp):
-    """A card's proof explanation. What it says of PM's proof is what the ledger records: PM's citations, those
-    the derivation adds and the steps PM leaves tacit; not that the derivation follows PM's proof throughout."""
+def citations(ids, shared=()):
+    """The propositions as text; those of a name that PM gives to several of them (`shared`: name, numbers) together."""
+    out, left = [], list(ids)
+    for name, numbers in shared:
+        both = [c for c in left if c in numbers]
+        if len(both) > 1:
+            out.append(f"{name} ({', '.join(star(c) for c in both)})")
+            left = [c for c in left if c not in both]
+    out = [star(c) for c in left] + out
+    return ", ".join(out[:-1]) + " and " + out[-1] if len(out) > 1 else out[0]
+
+
+def compared(row, extra, shared):
+    """What a ledger row records of a derivation: which of PM's citations it uses and which not, what it adds and
+    which steps PM leaves tacit. Not that the derivation follows PM's proof throughout: the ledgers do not say that."""
+    used, unused = row["cited_used"], row["cited_unused"]
+    if used:
+        s = f"The derivation uses {citations(used)}, which PM cites."
+        if unused:
+            s += f" PM also cites {citations(unused, shared)}, which it does not use."
+        if extra:
+            s += f" It also uses {citations(extra)}, which PM does not cite."
+    else:
+        s = (f"The derivation uses none of the propositions that PM cites: {citations(unused, shared)}. It uses "
+             f"{citations(extra)}, which PM does not cite.")
+    return s + (f" Steps that PM leaves tacit: {tacit_steps(row)}." if row.get("tacit") else "")
+
+
+def explanation(pm, label, f, vars_, nd, led1, led2, is_pp, shared=()):
     expl = [f"We prove PM {label}:", f"$$\n{f['latex']}\n$$", "for all formulas " + vars_ + ", as a theorem of PM's system ✱1."]
     if is_pp:
         expl.append(f"{star(pm)} is a primitive proposition of PM, so the derivation is one step: the constructor "
                     f"`PM.Thm.{CTOR[pm]}` of the theorems of ✱1, at the given formulas.")
     elif pm in led2:
         L = led2[pm]
-        cited = ", ".join(star(c) for c in L["cited_used"]) or "nothing"
-        # some notes go on with how the ledger came to have the row, which is of no use on a card
-        note = L["note"].split(" The Dem. is in the Gutenberg text")[0].rstrip(".")
-        printed = "demonstration" if L["pm_text"] == "dem" else "hint"
-        expl.append(f"**Proof idea.** The derivation was written from PM's {printed}, and a ledger in the source "
-                    f"repository compares the two ({note}). PM's citations used: {cited}.")
-        if L["extra_used"]:
-            expl.append("**Steps PM leaves tacit.** The derivation also uses "
-                        + ", ".join(star(c) for c in L["extra_used"])
-                        + (f", which PM does not cite: {L['reason']}" if L["reason"] else ", which PM does not cite."))
-        if L.get("tacit"):
-            expl.append(f"Tacit steps done by derived rules: {tacit_steps(L)}.")
+        how = ("It is written out step by step from PM's demonstration." if L["pm_text"] == "dem" else
+               "PM prints a hint here and no demonstration; the derivation is written out step by step from the hint.")
+        expl.append(f"**Proof idea.** {compared(L, L['extra_used'], shared)} {how}")
+        if L["reason"]:
+            why = "Why it adds what PM does not cite" if L["extra_used"] else "A note on the citations"
+            expl.append(f"{why}: {L['reason']}" + ("" if L["reason"].endswith(".") else "."))
     elif pm in led1:
         L = led1[pm]
-        cited = ", ".join(star(c) for c in L["cited"]) or "nothing"
-        if L["tag"] == "FAITHFUL":
-            uses = "The derivation uses no other proposition" + (
-                f", but for steps that PM leaves tacit ({tacit_steps(L)})" if L.get("tacit") else "")
-        else:
-            uses = (f"The derivation also uses {', '.join(star(c) for c in L['extra'])}, which PM's text does not "
-                    "cite")
-        expl.append(f"**Proof idea.** For this proposition PM cites {cited}. {uses} (recorded in the source "
-                    f"repository's ledger as {L['tag']}).")
+        expl.append(f"**Proof idea.** {compared(L, L['extra'], shared)}")
+    if pm in led1:
+        expl.append("A ledger in the source repository records this comparison.")
     if pm in PROOF_NOTES:
         expl.append(PROOF_NOTES[pm])
     if nd["node_deps"]:

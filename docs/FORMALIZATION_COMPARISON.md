@@ -118,6 +118,8 @@ We compiled all four derivations.
 and 65 also need at least one proposition PM does not cite (listed per proof in our ledgers). At the row's
 commit the other 11 were recorded as having no PM proof to follow, because our parsed transcription data had no
 Dem. lines for them; PM prints a Dem. for each, and they now follow it ([FIDELITY.md](FIDELITY.md)). 112 + 65 + 11 = 188.
+Our ledgers compare citations. Six of the 188 proofs use none of the propositions PM cites
+([FIDELITY.md](FIDELITY.md#by-chapter) names them).
 
 ² The project also proves ✱4·8 and ✱4·81, under the names `n_8` and `n_81`. They are not counted, because S goes
 by the full PM number in the name.

@@ -103,16 +103,18 @@ There are two schemas.
 | Field | Meaning |
 |---|---|
 | `id` | `*N.M` |
-| `tag` | result of the replay search, or of a later rewrite after PM's lines: `FAITHFUL`, a proof from the propositions PM cites alone (and the steps in `tacit`); `REPAIRED`, one that also needs those in `extra`; `UNRESOLVED`, none found |
+| `tag` | result of the replay search, or of a later rewrite after PM's lines: `FAITHFUL`, a proof from the propositions PM cites alone (and the steps in `tacit`); `REPAIRED`, one that needs those in `extra`, which PM does not cite; `UNRESOLVED`, none found |
 | `in_lean` | whether that replay is a theorem of `PM/Replay.lean` (absent for `UNRESOLVED`) |
-| `cited` | the propositions PM cites |
+| `cited` | the propositions PM cites. Three of PM's names, Syll, Transp and Simp, belong to several propositions each; where PM cites by such a name, all of them are here |
+| `cited_used`, `cited_unused` | for the proofs of `PM/Replay.lean`: PM's citations that the proof uses, and does not use. A citation by a shared name is used if the proof uses one of its propositions; the others are then in neither list |
 | `extra` | propositions used that PM does not cite |
 | `tacit` | for a proof rewritten after PM's lines: the steps PM leaves tacit that it uses (`Syll`, `*3.03`), as in `replay2_ledger.json` |
 | `uses_unresolved`, `repair_src` | bookkeeping of the search: cited propositions that were themselves unresolved, and where a repair came from |
 
 Counts: 100 `FAITHFUL`, 45 `REPAIRED`, 43 `UNRESOLVED`. `in_lean` is true for 103 rows (94 `FAITHFUL`,
 9 `REPAIRED`): the 103 theorems of `PM/Replay.lean`. 22 of the 94 were `REPAIRED` by the search and were
-rewritten to follow PM's Dem. or hint (they have `tacit`).
+rewritten to follow PM's Dem. or hint (they have `tacit`, as has ✱2·4). Ten of the 103 leave out something that PM cites, and six of
+the ten use nothing that PM cites (`cited_used` is empty).
 
 **`replay2_ledger.json` and `star*_ledger.json`** (the second schema):
 
