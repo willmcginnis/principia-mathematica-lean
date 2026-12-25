@@ -56,10 +56,12 @@ a letter, such as Cl't₁'κ, still gives everything of one type ([more below](#
 
 - *When is the row one of PM's types?* Strike out each s'ι and s'Cl (✱53·02, ✱60·5), beginning next to the letter. If
   nothing is left before the letter, the row stands for the letter itself. Otherwise pass over any s and Cl in front. If
-  the next sign is t, t₀ or t₁, the row stands for one of PM's types. Both hold wherever the row can be read. In every
-  other case the row stands neither for the letter nor for a row of t, t₀ and t₁. An identity between the two may be
-  readable at some types, but then it is not a theorem at all the types at which it can be read, even if we grant that
-  there is something of every type.
+  the next sign is t, t₀ or t₁, the row stands for one of PM's types. Both identities are theorems wherever the original
+  row can be read, for all admissible values in every system with ✱12·1 and ✱12·11. In every other case the row stands
+  neither for the letter nor for a row of t, t₀ and t₁. If an identity between the two can be read somewhere, it is not
+  a theorem at all the types at which it can be read, even if we grant that there is something of every type. A general
+  identity is meant here, not agreement at one value of the letter: Cl's'κ and ι's'κ both equal κ if κ is ι'Λ, the unit
+  class of the empty class, and both differ from κ if κ is Λ.
 - *Do the two sides ask the same?* Not in ✱63·67 and ·68. Cl't₁'κ = t₀'κ asks on the left that κ be a class of classes,
   on the right only that it be a class; Cl't₂'κ = t₁'κ asks for one more on each side. PM's letter κ does not say that κ
   is a class of classes. The identity as a whole requires the greater depth. PM's proofs on p. 428 meet that
@@ -67,7 +69,7 @@ a letter, such as Cl't₁'κ, still gives everything of one type ([more below](#
 
 So no row of t, t₀ and t₁ agrees with ι'x at every reading of the letter x. For a class α more holds. If there is
 something of the type of the members of α, then ∼(ι'α = t'α) is a theorem, in the same systems and for all admissible
-values: Λ and V are then two members of t'α, and ι'α has only one member (`iota_differs`).
+values: Λ and V are then two different members of t'α, and ι'α has only one member (`iota_differs`).
 
 | | |
 |---|---|
@@ -303,12 +305,12 @@ cannot (`check_e`). PM says that "E!x" is "nonsense even when x = R'y and E!R'y"
 s'Cl'α, the row stands for the letter itself (`letter_iff`). As above, a condition may be lost: s'Cl'x asks that x be a
 class, and x does not.
 
-**When it is neither one of PM's types nor the letter**, by the same rule, no index of PM stands for it at every reading
-of the letter (`new_iff`). ι'x, s'κ and Cl'α are such rows (`iota_new`, `sum_new`, `cl_new`), and so are rows with the
-sum 0 such as Cl's'κ and ι's'κ (`zero_new`). These two are of the type of κ, but they do not stand for κ: if κ is Λ they
-have a member, Cl's'Λ having Λ (✱60·3) and ι's'Λ having s'Λ (✱51·16) (`letter_iff`, `row_member`). We have no rule for
-when two rows of this sort stand for the same. Two that differ after striking out can: ι'Cl't'x = ι't²'x, by ✱63·66
-(`two_reduced`).
+**When it is neither one of PM's types nor the letter**, by the same rule, no index of PM stands for it (`new_iff`): if
+the identity of the two can be read somewhere, it is not a theorem at every reading, even if there is something of every
+type. ι'x, s'κ and Cl'α are such rows (`iota_new`, `sum_new`, `cl_new`), and so are rows with the sum 0 such as Cl's'κ
+and ι's'κ (`zero_new`). These two are of the type of κ, but they do not stand for κ: if κ is Λ they have a member,
+Cl's'Λ having Λ (✱60·3) and ι's'Λ having s'Λ (✱51·16) (`letter_iff`, `row_member`). We have no rule for when two rows of
+this sort stand for the same. Two that differ after striking out can: ι'Cl't'x = ι't²'x, by ✱63·66 (`two_reduced`).
 
 ∃! and E! may stand in front of a row, but none of these eight signs in front of them, since what they give is a
 proposition: ∃! asks that a class follow, and E! a description (✱14·02), as in E!ι'x, ✱51·12 (`says_iff`; which signs we

@@ -7,6 +7,10 @@ import PM.Types.RowsOfSigns
   has x alone for a member. PM counts ι'x one type up and s'κ one type down (p. 420), and gives the identities of p. 405
   with ι and Cl.
 
+  A row before the letter x *stands for* the letter x, or for a word v before x, if the identity of the two can be read
+  somewhere and is a theorem wherever it can be read, for all admissible values in every system with ✱12·1 and ✱12·11.
+  So a general identity is meant, and not agreement at one value of x.
+
   - `Ops.isType`: the sign that comes first after any s and Cl is t, t₀ or t₁, as in Cl't₁'κ. `ops_index`: such a row
     stands for the single index of PM that is its sum, wherever the row can be read. This is the law of p. 421 with s
     and Cl added. PM has cases of it: t'x = t₀'ι'x and t'α = t₀'Cl'α = Cl't₀'α on p. 405 (`check_p405`), and ✱63·101,
@@ -16,12 +20,12 @@ import PM.Types.RowsOfSigns
     wherever the first can be read, in every formula of the fragment. The fragment has no E!, and there it fails: for a
     letter α for a class, E!s'ι'α can be read and E!α cannot (`check_e`).
   - `covered_iff`: **which rows are covered by PM's indices**. A row before a letter stands for some word of one or more
-    of t, t₀ and t₁ if and only if its reduced form passes `isType`. That the other rows stand for none holds even if
-    something of every type is granted. If the reduced form is empty, as for s'Cl'α, the row stands for the letter
-    itself (`red_same`).
-  - `letter_iff`: **a row before a letter stands for that letter itself if and only if its reduced form is empty**. For
-    any other row that can be compared with the letter, as Cl's'κ, the identity fails when the letter is Λ, a class deep
-    enough: if there is something of every type, w'Λ has a member (`row_member`).
+    of t, t₀ and t₁ if and only if its reduced form passes `isType`. For any other row and any such word: if their
+    identity can be read somewhere, it is not a theorem at every reading, even if something of every type is granted.
+  - `letter_iff`: **a row before a letter stands for that letter itself if and only if its reduced form is empty**, as
+    for s'Cl'α. For any other row whose identity with the letter can be read somewhere, as Cl's'κ, the identity fails
+    when the letter is Λ, a class deep enough: in every system with ✱12·1 and ✱12·11 and something of every type, w'Λ
+    has a member (`row_member`).
   - `new_iff`: so a row before a letter stands for no word of t, t₀ and t₁, the empty word included, just when its
     reduced form is neither empty nor passes `isType`. `iota_new`, `sum_new`, `cl_new`: ι'x, s'κ and Cl'α are such.
     `iota_differs`: for a class α the identity ι'α = t'α is refuted for all admissible values, in every system with
@@ -286,8 +290,8 @@ theorem unit_not_univ {k : Arg} (y : V k.ty) (α : Sym V (.cls k)) : QThm S (.ne
   exact QThm.mp (qsym24_1 y) (QThm.mp (qsyl (qcomp (g qgivenNull) (qsyl (g qgivenUniv) ((Arg.isKind _).symm _ _)))
     ((Arg.isKind _).trans _ _ _)) (QL.t2_16 _ _))
 /-- **ι'α = t'α, for a class α**: the identity is refuted, whatever admissible value α has, in every system with ✱12·1
-    and ✱12·11, if there is something of the kind of the members of α. α itself need not have members. t'α then has two
-    members, Λ and V, and ι'α has α alone. -/
+    and ✱12·11, if there is something of the kind of the members of α. α itself need not have members. t'α then has at
+    least two members, Λ and V, and ι'α has α alone. -/
 theorem iota_differs {α : Sign} {k : Arg} (r : Reads Γ α (.cls k)) {ρ : Env V Γ}
     (hρ : ∀ n, QThm S (symGiven (ρ n))) (y : V k.ty) :
     QThm S ((PReads.neg (.eq (.unit r) r.t)).den ρ) := by
@@ -414,9 +418,10 @@ theorem member_not_null {k : Arg} {X : Sym V k} {α : Sym V (.cls k)} (h : QThm 
     QThm S (.neg (α =ₖ Λₖ)) :=
   QThm.mp (qsym24_105 X) (QThm.mp (qsyl (qextMemCls X α Λₖ) (qsyl (QL.t3_26 _ _) (QThm.mp h (QL.t2_27 _ _))))
     (QL.t2_16 _ _))
-/-- **What a row has for a member.** Let there be something of every type, and let the first sign of the row not be s,
-    or let the row pass `isType`. Then w'x has a member, for all admissible values: ι'y has y (✱51·16), Cl'α has Λ
-    (✱60·3), and a type has everything of a kind of which there is something. -/
+/-- **What a row has for a member.** Let x be any sign and let w be a nonempty row such that w'x can be read. Suppose
+    the first sign differs from s or the row passes `isType`. In every system with ✱12·1 and ✱12·11 and something of
+    every type, w'x has a member for all admissible values of the letters: ι'y has y (✱51·16), Cl'α has Λ (✱60·3), and a
+    type has everything of a kind of which there is something. -/
 theorem row_member (hV : ∀ a, Nonempty (V a)) {x : Sign} {ρ : Env V Γ} (hρ : ∀ n, QThm S (symGiven (ρ n))) :
     (o : Op) → (w : Ops) → (o = .s → w.isType = true) → {k : Arg} → (r : Reads Γ (o.on (w.on x)) (.cls k)) →
     ∃ X : Sym V k, QThm S (X ∈ₖ r.den ρ)
@@ -439,11 +444,12 @@ theorem s_row : (w : Ops) → Ops.Reduced (.s :: w) → w.isType = false → ∃
   | .t :: _, _, h' => nomatch h'
   | .t₀ :: _, _, h' => nomatch h'
   | .t₁ :: _, _, h' => nomatch h'
-/-- **Which rows stand for the letter itself.** Let w be a row of the six signs and x a letter. If red w is empty, then
-    w'x = x can be read somewhere, and it is true wherever it can be read. If not, w'x = x either can be read nowhere,
-    or it is not true wherever it can be read, even in the systems with something of every type. For then red w has a
-    first sign. If it can be compared with x its shift is 0, so that it is not s's'…'s. So red w'Λ has a member, and it
-    is not Λ. -/
+/-- **Which rows stand for the letter itself.** Let w be a row of the six signs and x a letter. A row stands for the
+    letter x if their identity can be read somewhere and is a theorem wherever it can be read, for all admissible values
+    in every system with ✱12·1 and ✱12·11. If red w is empty, w'x stands for x. If not, w'x = x can be read nowhere, or
+    it is not a theorem at every reading, even in the systems with something of every type. For then red w has a first
+    sign. If it can be compared with x its shift is 0, so that it is not s's'…'s. So red w'Λ has a member, and it is not
+    Λ. -/
 theorem letter_iff (w : Ops) (n : Nat) :
     (w.red = [] → (∃ Γ, Compat Γ (.eq (w.on (.letter n)) (.letter n))) ∧
       Everywhere (.eq (w.on (.letter n)) (.letter n))) ∧
@@ -489,8 +495,9 @@ theorem letter_iff (w : Ops) (n : Nat) :
 
 /-! ## The three new signs -/
 
-/-- What it is for a row to be covered by no word of t, t₀ and t₁, the empty one included: if w'x = v'x can be read
-    somewhere, it is not true wherever it can be read, even if there is something of every type. -/
+/-- What it is for a row w to be covered by no word v of t, t₀ and t₁, the empty one included: if w'x = v'x can be read
+    somewhere, it is not a theorem at every reading, for all admissible values in every system with ✱12·1 and ✱12·11,
+    even if only the systems with something of every type are taken. -/
 def Ops.New (w : Ops) : Prop := ∀ (v : Word) (n : Nat), (∃ Γ, Compat Γ (.eq (w.on (.letter n)) (v.on (.letter n)))) →
   ¬ EverywhereIfSomething (.eq (w.on (.letter n)) (v.on (.letter n)))
 /-- **The rows that are covered by no word at all**: those whose reduced form does not pass `isType` and is not empty
