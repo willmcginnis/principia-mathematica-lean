@@ -734,7 +734,10 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   of it, where the whole cannot always be read.
   `IndexArithmetic.lean` ([TYPE_INDICES.md](TYPE_INDICES.md)): rows of t, t₀ and t₁ before a sign, where they can be read
   (`reads_word`), PM's law of indices on p. 421 (`index_add`, `law421`), and when one row may be put for another at fixed
-  types (`replace_word`, `replace_back`) and from theorem to theorem (`everywhere_of_replace`).
+  types (`replace_word`, `replace_back`) and from theorem to theorem (`everywhere_of_replace`). `RowsOfSigns.lean`: rows with
+  ι, s and Cl in them, and ∃! or E! before them, and where they can be read (`reads_ops`, `says_iff`). `RowsCompared.lean`:
+  which rows before a letter stand for a word of one or more of t, t₀ and t₁
+  (`covered_iff`), and which for the letter itself (`letter_iff`).
 
 ## Models
 

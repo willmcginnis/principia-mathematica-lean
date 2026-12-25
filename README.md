@@ -155,7 +155,8 @@ Four pages are about types:
   p. 421 it states without proof the law tᵐ'tⁿ'κ = tᵐ⁺ⁿ'κ, with suffixes counted as negative indices. Lean proves it for
   all indices: wherever both sides are significant, they stand for the same type, under conditions on the values of the
   letters that the page states. But one side may be significant where the other is not. So putting the one for the other
-  can remove a condition on the type of κ, and the page says when it may be done.
+  can remove a condition on the type of κ, and the page says when it may be done. It also asks when a
+  row before a letter, with ι, s or Cl among the signs, still gives everything of one type, as Cl't₁'κ does.
 
 What comes next is in the [roadmap](#roadmap) below and in [docs/ROADMAP.md](docs/ROADMAP.md).
 

@@ -134,6 +134,8 @@ import PM.Types.Star63To65
 import PM.Types.Star63To65Notes
 import PM.Types.RangeOfSignificance
 import PM.Types.IndexArithmetic
+import PM.Types.RowsOfSigns
+import PM.Types.RowsCompared
 /-!
   Entry file for Volume I of Principia Mathematica (1910): ✱1–✱97, as far as built (✱1–✱5, ✱9–✱14,
   ✱20–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70–✱73, all but a few propositions). It imports the propositional part, the quantifier base, the
