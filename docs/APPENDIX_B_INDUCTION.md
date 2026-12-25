@@ -14,9 +14,9 @@ of R, and let y belong to every hereditary class of order m that contains x. We 
 hereditary class of any order that contains x? The inference to that is induction by R∗ₘ. Russell argues that m = 5 is enough. (*Orders* are
 1, 2, 3, …; what speaks of all functions of order n is of a higher order than n.)
 
-**What all three grant.** ✱12·1 is not granted, and it is not a theorem of any of them, not even of the larger (`sysAll_not_red`). Granted
-are comprehension by orders, which *Principia* does not state, and extensionality: functions that have the same values for the arguments of
-every order may replace each other. This is a rule with a separate premise for each order.
+**What all three grant.** ✱12·1 is not granted, and it is not a theorem of any of them, not even of the larger (`sysAll_not_red`,
+`not_red`). Granted are comprehension by orders, which *Principia* does not state, and extensionality: functions that have the same values
+for the arguments of every order may replace each other. This is a rule with a separate premise for each order.
 
 **What is answered.** By ✱13·01 x = y means that every predicative function that holds of x holds of y. By ✱13·101 whatever holds of x then
 holds of y, which *Principia* proves by ✱12·1. Here we grant a form of ✱13·101: for terms of order n at most, "=" speaks of the functions of
@@ -35,8 +35,9 @@ grammar is not Russell's at all. Nothing is proved here about the natural number
 
 **What may be known already.** That induction can be proved in such a grammar is not new: by Linsky's account Landini proved it in 1996, by
 a principle from which ✱12·1 follows (pp. 166 to 168). We have read neither Hazen (2004) nor Hazen and Davoren (2000), and do not know
-whether either contains either of our results. More is [below](#whose-the-ideas-are). With the types of the first edition no order is enough
-in the two systems of [another page](MATHEMATICAL_INDUCTION.md).
+whether either paper contains our positive result for the larger system or our negative result for the smaller. More is
+[below](#whose-the-ideas-are). With the types of the first edition no order is enough in the two systems of
+[another page](MATHEMATICAL_INDUCTION.md).
 
 ## The three systems
 
@@ -93,10 +94,11 @@ the example against unions covers every member of λ.
 
 Take the chains 0, 1; then 0, 1, 2; then 0, 1, 2, 3; and so on, all at once. An individual names a member of each, R is "next", x is the
 first member of every chain and y the last. Choose an order, however high, and call it and those below it low. A class of low order is given
-chain by chain, so if it is hereditary and contains x, it contains y. A class of high order need not be: "some one number bounds z in all
-but finitely many chains of the infinite selection considered" is hereditary and contains x, but not y. Now κ and α̂(α ∈ κ . y ∈ α) have the
-same low members, so by ✱13·01 they are identical; but "bounded" is a member of the first alone, and ✱13·101 is false of them. What the
-smaller system proves is true here.
+chain by chain, so if it is hereditary and contains x, it contains y. Statements are judged on infinite selections of the chains, as in
+[the example on the other page](MATHEMATICAL_INDUCTION.md#an-example). A class of high order need not be given chain by chain: "some one
+number bounds z in all but finitely many chains of the infinite selection considered" is hereditary and contains x, but not y. Now κ and
+α̂(α ∈ κ . y ∈ α) have the same low members, so by ✱13·01 they are identical; but "bounded" is a member of the first alone, and ✱13·101 is
+false of them. What the smaller system proves is true here.
 
 ## Exact rules and order restrictions
 
@@ -130,8 +132,8 @@ follows about other works is Linsky's account, by page, where a page of his is g
 - **Landini** (1996) proves induction in this grammar, and ✱89·17, by a stronger principle: functions that agree for the arguments of some
   one order may replace each other everywhere (pp. 166 to 168). We do not know whether he uses the class S defined above.
 - **Hazen and Davoren** (2000) object that this is too strong: it gives ✱12·1 (pp. 166 to 168; so it does here, `red1_of_landini`).
-- **Hazen** (2004) made the grammar exact: Linsky quotes his types, each with an order, and his rule that a function applies to an argument
-  if the simple types fit (pp. 159, 160). Our grammar follows that quotation. Linsky calls it "an open question whether some other plausible
+- **Hazen** (2004) made the grammar exact: Linsky quotes his types, with an order for each non-individual type, and his rule that a
+  function applies to an argument if the simple types fit (pp. 159, 160). Our grammar follows that quotation. Linsky calls it "an open question whether some other plausible
   extensional system of ramified type theory (or so-called “predicative analysis”) will have such a result", by which we take him to mean
   induction without the axiom, and refers to this paper "for the negative conjecture" (p. 168). Whether our larger system is one that Hazen
   would count, we cannot say.

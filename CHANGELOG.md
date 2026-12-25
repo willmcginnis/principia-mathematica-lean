@@ -24,8 +24,8 @@ statement changes, and no released claim is withdrawn.
   - In the smaller system, which grants ✱13·101 for individuals alone, no order is enough (`not_ind`).
   - The third adds induction to the smaller system. ✱13·101 for functions of classes still does not follow (`not_p13_101`).
 - **What may be known already.** That induction can be proved in such a grammar is not new: by Linsky's account Gregory Landini proved it in
-  1996, by a stronger principle. We have not read Hazen (2004) or Hazen and Davoren (2000), and do not know whether
-  either contains either result.
+  1996, by a stronger principle. We have read neither Hazen (2004) nor Hazen and Davoren (2000), and do not know whether either paper
+  contains our positive result for the larger system or our negative result for the smaller.
 - **What is not answered.** Which rules Russell intended. If the index on the variable under the ^ on pp. 650 and 653 confines membership to
   one order, the grammar here does not render those definitions. Nothing is proved about the natural numbers.
 - **The page also has** what each system does with what the second edition says of unions of classes, of Cantor's argument, of extensionality
