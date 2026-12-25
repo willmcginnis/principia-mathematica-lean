@@ -102,6 +102,8 @@ import PM.KindRelationSums
 import PM.KindCoupleClasses
 import PM.KindSubclassSelections
 import PM.Star85
+-- the formulas of ✱14 to ✱74 that are false in the print of 1910, each refuted
+import PM.AsPrinted
 -- order checker, golden tests, degenerate families, exotic terms in the predicative fragment, and what
 -- ✱13·101 needs there for functions built from predicative functions of individuals
 import PM.Orders

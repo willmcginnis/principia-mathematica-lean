@@ -663,6 +663,7 @@ File lengths are for release 12.0.0.
 | `PM/KindCoupleClasses.lean` | 25 | for ✱85·56: R ⊍ Λ̇ and α ∪ Λ, which predicative functions give |
 | `PM/KindSubclassSelections.lean` | 94 | for ✱85: classes of referents and selections from sub-classes under a hypothesis |
 | `PM/Star85.lean` | 1830 | ✱85·5 (a macro): P ↧ y; all 46 numbered propositions ✱85·1–✱85·81, 27 with the premise on one or two real letters; ✱85·72 corrected, and its printed form refuted; counter-models to the 27 without any of their premises, one for each letter |
+| `PM/AsPrinted.lean` | 710 | twenty places of ✱14 to ✱74 where the print of 1910 has a false formula: the printed formula as a definition, and its refutation at particular values of the letters |
 | `PM/Orders.lean` | 171 | decidable order checker; order tests |
 | `PM/Trap.lean` | 94 | `trap_empty`, `trap_unit`, `trap_unit_compr`, `trap_unit_compr_of` |
 | `PM/Exotic.lean` | 107 | `ident_imp_of_rep` (✱13·101's steps with line (1) a hypothesis), `nident_of_ne_compr`, `ident_imp_predicative_dec` (✱13·101 with comprehension and without ✱12·1, in each of the four styles, at a family whose variables of x's type have decidable equality, by an exotic term: a fact about the encoding, not about PM) |
