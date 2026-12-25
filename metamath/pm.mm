@@ -4,9 +4,9 @@ $( pm.mm: Principia Mathematica *1-*5 (Whitehead and Russell, Vol. I, 1910) as a
 
    Source digest (sha256 of every file the export reads: the Lean files, the two exporter
    files, the subject list and the data files):
-   8ce0584b1b901304c959e1f606ee3a0d2d8c9c32d2e9291a1428107cd629fc1a; Lean 4.34.1.
+   f0dba319978a3b2079d25b6e6418f57adbd223c6317f8fef6b58830d66dc5251; Lean 4.34.1.
    Source commit (the last commit that changed one of those files; they are unchanged since):
-   918a6509551ca20937cd050411ae5db365cea83e.
+   f4116b4795d3b4017345426ec0111f1384c15a98.
    Theorems: 193 ($p), of them 193 of the 195 in data/pm_mm_roots.txt;
    not exported: 2 (data/pm_mm_index.json says why).
 
