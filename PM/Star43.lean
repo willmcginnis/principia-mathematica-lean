@@ -360,7 +360,8 @@ theorem q43_42 [Reducibility S] (R : Sym V (.rel k l)) (lam : Sym V (.cls (.rel 
       _ ≡ symHolds x (R ❘ₖ ṡʻlam) z := qiffSymm (qiffTrans (qsym34_1 R (ṡʻlam) x z)
           (q10_11_281 fun η => qandCongrR _ (q41_11 lam (Arg.app l η) z)))         -- [✱41·11.✱34·1]
 
-/-- ✱43·421 `⊢ . ṡ'❘R''λ = (ṡ'λ) ❘ R` [Proof as in ✱43·42] The lines of ✱43·42, with ✱43·101 for ✱43·1. -/
+/-- ✱43·421 `⊢ . ṡ'❘R''λ = (ṡ'λ) ❘ R` [Proof as in ✱43·42] The lines of ✱43·42, with the condition on ♀ of ✱38
+    in place of ✱43·101. -/
 theorem q43_421 [Reducibility S] (R : Sym V (.rel l m)) (lam : Sym V (.cls (.rel k l))) :
     QThm S (ṡʻsymProdR R ʻʻₖ lam =ₖ (ṡʻlam) ❘ₖ R) :=
   qsymEqRI (qgivenRSum _) (qgivenRProd _ _) fun φ θ =>
