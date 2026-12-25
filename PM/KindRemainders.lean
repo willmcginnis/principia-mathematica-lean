@@ -1,11 +1,11 @@
 import PM.KindLimitSums
 /-!
   Remainders of classes and relations, for ✱80·7 to ✱80·94 (PM/Star80.lean) and ✱81 (PM/Star81.lean): what the proofs
-    there use beside the propositions of ✱22 to ✱74 and PM/KindLimitSums.lean.
+  there use beside the propositions of ✱22 to ✱74 and PM/KindLimitSums.lean.
 
   For things of any kind and under a hypothesis: ✱24·4 and ✱25·491 on sums less a term, the members of −α, and relations
   whose converse domains have no common member. No sign of the system, no rule and no primitive is added, and the sign
-    P_Δ does not occur.
+  P_Δ does not occur.
 -/
 namespace PM
 open QF
