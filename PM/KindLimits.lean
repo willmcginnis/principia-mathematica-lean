@@ -55,7 +55,7 @@ theorem qbothOfCdom [Reducibility S] (h : QThm S (imp H (Q ʻʻₖ β ⊂ₖ α)
     (qimpIffTransR (qsyl (qimpImpTrans (qput (qsyl (QL.t3_22 _ _) (qimgHas Q (Arg.app k φ) (Arg.app l θ) β)))
       (qsyl h (q10_1 (fun φ => imp (Arg.app k φ ∈ₖ Q ʻʻₖ β) (Arg.app k φ ∈ₖ α)) φ))) (qiffMp (QL.t4_71 _ _)))
       (qiffSymm (qiffTrans (qsym35_102 α Q β _ _) (qiffTrans (QL.t4_32 _ _ _) (QL.t4_3 _ _)))))
-/-- `β = γ : A = Q ↾ β = α ↿ Q ↾ β : ⊃ : A = Q ↾ γ = α ↿ Q ↾ γ` under H, for any A, Q, α, β and γ. -/
+/-- Under H, `A = Q ↾ γ = α ↿ Q ↾ γ`, if H implies β = γ and `A = Q ↾ β = α ↿ Q ↾ β`, for any A, Q, α, β and γ. -/
 theorem qchainPut [Reducibility S] {A : Sym V (.rel k l)} {β γ : Sym V (.cls l)} (e : QThm S (imp H (β =ₖ γ)))
     (h : QThm S (imp H (QF.and (A =ₖ Q ↾ₖ β) (Q ↾ₖ β =ₖ symLimBoth α Q β)))) :
     QThm S (imp H (QF.and (A =ₖ Q ↾ₖ γ) (Q ↾ₖ γ =ₖ symLimBoth α Q γ))) :=

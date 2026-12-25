@@ -2424,7 +2424,7 @@ theorem refute95_37 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiv
     QThm S (.neg (QF.printed95_37 (Λ̇ₖ : Sym V (.rel k l)) P Λ̇ₖ (𝐈ₖ ↾ₖ symFldCls P) ((𝐈ₖ ↾ₖ symFldCls P) ❘ₖ P)
       (𝐈ₖ ↾ₖ symFldCls Λ̇ₖ) (𝐈ₖ ↾ₖ symFldCls Λ̇ₖ))) :=
   have g := fun {i j : Arg} => qgivenRNull (S := S) (V := V) (k := i) (l := j)
-  have none := fun {i j : Arg} (α : Sym V (.cls i)) (β : Sym V (.cls j)) => qnoneSub (S := S) α β
+  have none := fun {i j : Arg} (α : Sym V (.cls i)) (β : Sym V (.cls j)) => qnullRelSides (S := S) α β
   have q := QThm.mp (q72_1 (S := S) (V := V) (k := l) (l := l)) (qoneL (QL.t2_08 _))
   have b1 := QThm.mp (none (symBegCls P̆ₖ) (Λₖ : Sym V (.cls l))).1 (qiffMpr ((qrelDom.is g).at2
     (qrelBeg.is (qkfunConv.1 P)) (G := fun α β => α ⊂ₖ β) (fun _ => qextSubL _) fun _ => qextSubR _))
@@ -2462,7 +2462,7 @@ theorem refute95_411 [Reducibility S] {x : Sym V k} (hx : QThm S (symGiven x)) :
     QThm S (.neg (QF.printed95_411 (symPair x x) Λ̇ₖ Λ̇ₖ (symPair x x) (𝐈ₖ ↾ₖ symFldCls Λ̇ₖ) (𝐈ₖ ↾ₖ symFldCls Λ̇ₖ))) :=
   have g := qgivenRNull (S := S) (V := V) (k := k) (l := k)
   have o := q72_1 (S := S) (V := V) (k := k) (l := k)
-  have s := qnoneSub (S := S) (k := k) (l := k)
+  have s := qnullRelSides (S := S) (k := k) (l := k)
   qrefuteImp (qandI (qandI (qandI (QThm.mp o (qoneR (QL.t2_08 _))) (QThm.mp o (qoneL (QL.t2_08 _))))
       (qdomInCdom g (s _ Λₖ).1)) (qcdomInDom g (s Λₖ _).2))
     (qsyl (qimpMpH (qput (qandI (qandI (qpotidSelf g) (qpotidSelf g)) (q95_13 _ _ (qgivenPair x x)))) (QL.t2_08 _))

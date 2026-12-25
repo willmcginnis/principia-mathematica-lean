@@ -39,7 +39,7 @@ theorem qorCongr {p q r s : QF V} (h : QThm S (iff p q)) (h' : QThm S (iff r s))
     QThm S (iff (.or p r) (.or q s)) :=
   qiffTrans (QThm.mp h (QL.t4_37 _ _ _)) (QThm.mp h' (qorCongrRImp _ _ _))
 /-- D'Λ̇ and ᗡ'Λ̇, for the classes, are contained in every class. -/
-theorem qnoneSub [Reducibility S] (α : Sym V (.cls k)) (β : Sym V (.cls l)) :
+theorem qnullRelSides [Reducibility S] (α : Sym V (.cls k)) (β : Sym V (.cls l)) :
     QThm S (symDomCls (Λ̇ₖ : Sym V (.rel k l)) ⊂ₖ α) ∧ QThm S (symCdomCls (Λ̇ₖ : Sym V (.rel k l)) ⊂ₖ β) :=
   ⟨q10_11 fun _ => qdomOut (QL.t2_08 _) fun _ => qclash (QL.t3_27 _ _) (qput (qrnone _ _)),
     q10_11 fun _ => qcdomOut (QL.t2_08 _) fun _ => qclash (QL.t3_27 _ _) (qput (qrnone _ _))⟩

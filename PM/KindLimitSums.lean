@@ -1,11 +1,11 @@
 import PM.KindSubrelations
 /-!
   Steps under a hypothesis, and limited relations and sums, for ✱80·1 to ✱80·69 (PM/Star80.lean): what the proofs there
-    use beside the propositions of ✱22 to ✱74 and PM/KindSubrelations.lean.
+  use beside the propositions of ✱22 to ✱74 and PM/KindSubrelations.lean.
 
   Inference under a hypothesis H: products, cases, refutation and existence, each from propositions of ✱2 to ✱4 and ✱10.
-    For things of any kind: ✱35·31, ✱35·412 and ✱35·644 on R ↾ β, ✱23·72, and ✱33·241. No sign of the system, no rule
-    and no primitive is added, and the sign P_Δ does not occur.
+  For things of any kind: ✱35·412 and ✱35·644 on R ↾ β, and ✱33·241. No sign of the system, no rule
+  and no primitive is added, and the sign P_Δ does not occur.
 -/
 namespace PM
 open QF
@@ -42,13 +42,13 @@ end Steps
 section Members
 variable {H C : QF V} {α β : Sym V (.cls k)} {X Y : Sym V k} {P Q R T : Sym V (.rel k l)} {x : Sym V k} {y : Sym V l}
 /-- GX under H, if H implies GY and X = Y, for an extensional G (✱13·12). -/
-theorem qextPut [Reducibility S] {G : Sym V k → QF V} (hG : Kind.Ext S (Arg.el k) G) (e : QThm S (imp H (X =ₖ Y)))
+theorem qextPut {G : Sym V k → QF V} (hG : Kind.Ext S (Arg.el k) G) (e : QThm S (imp H (X =ₖ Y)))
     (h : QThm S (imp H (G Y))) : QThm S (imp H (G X)) := qmprIff h (qsyl e (hG X Y))
 /-- GY under H, if H implies GX and X = Y, for an extensional G (✱13·12). -/
-theorem qextGet [Reducibility S] {G : Sym V k → QF V} (hG : Kind.Ext S (Arg.el k) G) (e : QThm S (imp H (X =ₖ Y)))
+theorem qextGet {G : Sym V k → QF V} (hG : Kind.Ext S (Arg.el k) G) (e : QThm S (imp H (X =ₖ Y)))
     (h : QThm S (imp H (G X))) : QThm S (imp H (G Y)) := qmpIff h (qsyl e (hG X Y))
 /-- (∃Y) . GY under H, if H implies GX and that a predicative function gives X, for an extensional G (✱10·24). -/
-theorem qexIn [Reducibility S] {G : Sym V k → QF V} (hG : Kind.Ext S (Arg.el k) G) (hX : QThm S (imp H (symGiven X)))
+theorem qexIn {G : Sym V k → QF V} (hG : Kind.Ext S (Arg.el k) G) (hX : QThm S (imp H (symGiven X)))
     (h : QThm S (imp H (G X))) : QThm S (imp H (symEx G)) := qimpMpH h (qexUnder hG hX)
 /-- X ∈ α ∩ β under H, from X ∈ α and X ∈ β under H; -/
 theorem qmeetIn [Reducibility S] (h1 : QThm S (imp H (X ∈ₖ α))) (h2 : QThm S (imp H (X ∈ₖ β))) :
@@ -134,7 +134,7 @@ theorem qrSubTake [Reducibility S] (h : QThm S (imp H (R ⪽ₖ T))) (m : QThm S
     QThm S (imp H (symHolds x T y)) := qsyl (qcomp m h) (qsym23_46 _ _ _ _)
 /-- or from xRy and R = T under H. -/
 theorem qrEqTake [Reducibility S] (h : QThm S (imp H (R =ₖ T))) (m : QThm S (imp H (symHolds x R y))) :
-    QThm S (imp H (symHolds x T y)) := qextGet (G := fun R => symHolds x R y) (qextHoldsAny x y) h m  
+    QThm S (imp H (symHolds x T y)) := qextGet (G := fun R => symHolds x R y) (qextHoldsAny x y) h m
 /-- xRy asserts that a predicative function gives x. -/
 theorem qholdsLeft [Reducibility S] (x : Sym V k) (R : Sym V (.rel k l)) (y : Sym V l) :
     QThm S (imp (symHolds x R y) (symGiven x)) := qsyl (qholdsGivenAll x R y) (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _))
@@ -169,7 +169,7 @@ theorem qoneOut [Reducibility S] {z : Sym V k} (h : QThm S (imp H (R ∈ₖ 𝟏
     (h2 : QThm S (imp H (symHolds z R y))) : QThm S (imp H (x =ₖ z)) :=
   qimpMpH (qcomp h1 h2) (qsyl (qoneGives h) (quniqAny R x z y))
 /-- P ⪽ Q under H, from the same at values of the variables. -/
-theorem qrSubOf [Reducibility S] (h : ∀ φ θ, QThm S (imp (QF.and H (symHolds (Arg.app k φ) P (Arg.app l θ)))
+theorem qrSubOf (h : ∀ φ θ, QThm S (imp (QF.and H (symHolds (Arg.app k φ) P (Arg.app l θ)))
     (symHolds (Arg.app k φ) Q (Arg.app l θ)))) : QThm S (imp H (P ⪽ₖ Q)) :=
   q10_11_21 fun φ => q10_11_21 fun θ => qded (h φ θ)
 /-- R ⪽ P ⊍ T under H, if H implies R ⪽ P, -/
@@ -179,14 +179,13 @@ theorem qrSubL [Reducibility S] (h : QThm S (imp H (R ⪽ₖ P))) (T : Sym V (.r
 theorem qrSubR [Reducibility S] (h : QThm S (imp H (R ⪽ₖ P))) (T : Sym V (.rel k l)) : QThm S (imp H (R ⪽ₖ T ⊍ₖ P)) :=
   qrSubOf fun _ _ => qrJoinR (qrSubTake (qweak h) (QL.t3_27 _ _))
 /-- R ⪽ U under H, if H implies R ⪽ P and P ⪽ U (✱23·44). -/
-theorem qrSubTrans [Reducibility S] {U : Sym V (.rel k l)} (h : QThm S (imp H (R ⪽ₖ P))) (h' : QThm S (imp H (P ⪽ₖ U)))
-    :
+theorem qrSubTrans {U : Sym V (.rel k l)} (h : QThm S (imp H (R ⪽ₖ P))) (h' : QThm S (imp H (P ⪽ₖ U))) :
     QThm S (imp H (R ⪽ₖ U)) := qsyl (qcomp h h') (qsym23_44 _ _ _)
 /-- `∃!(ιμ)(Φμ)` under H, from X ∈ (ιμ)(Φμ) under H, for any Φ and X; -/
 theorem qdescHas [Reducibility S] {Φ : Sym V (.cls k) → QF V} (h : QThm S (imp H (symDesc Φ fun μ => X ∈ₖ μ))) :
     QThm S (imp H (symDesc Φ fun μ => ∃!ₖ μ)) := qsyl h (qdescMono Φ fun _ => qexOfMem X _)
 /-- and from it, what follows from X ∈ (ιμ)(Φμ) at each value of X. -/
-theorem qdescHasOut [Reducibility S] {Φ : Sym V (.cls k) → QF V} (h : QThm S (imp H (symDesc Φ fun μ => ∃!ₖ μ)))
+theorem qdescHasOut {Φ : Sym V (.cls k) → QF V} (h : QThm S (imp H (symDesc Φ fun μ => ∃!ₖ μ)))
     (h1 : ∀ φ, QThm S (imp (QF.and H (symDesc Φ fun μ => Arg.app k φ ∈ₖ μ)) C)) : QThm S (imp H C) :=
   qexOut (qsyl h (qiffMp (qdescSome Φ))) h1
 /-- `κ ∩ ᗡ'Q = Λ`, for the class that ᗡ'Q is, from the same with the description ᗡ'Q. -/
@@ -198,10 +197,10 @@ end Members
 /-! ## Classes less a class, and with it again -/
 section Remainders
 variable {H : QF V} {α β : Sym V (.cls k)}
-/-- `(α − β) ∩ β = Λ`. -/
+/-- `(α − β) ∩ β = Λ`, at each value: `qlessApart` (PM/Star73.lean) under a hypothesis. PM has it from ✱24·21. -/
 theorem qremApart [Reducibility S] (α β : Sym V (.cls k)) : QThm S (imp H ((α −ₖ β) ∩ₖ β =ₖ Λₖ)) :=
   qapartUnder fun _ => qlessNot (QL.t3_27 _ _)
-/-- `α ∩ (β − α) = Λ` (✱24·21). -/
+/-- `α ∩ (β − α) = Λ`, at each value; PM has it from ✱24·21. -/
 theorem qremApartR [Reducibility S] (α β : Sym V (.cls k)) : QThm S (imp H (α ∩ₖ (β −ₖ α) =ₖ Λₖ)) :=
   qapartUnder fun _ => qrefute (qweak (QL.t3_27 _ _)) (qlessNot (QL.t3_27 _ _))
 /-- `(α ∩ β) ∩ (α − β) = Λ`. -/
@@ -229,23 +228,12 @@ end Remainders
 /-! ## Sums of relations, and limited relations -/
 section Sums
 variable (R T P Q : Sym V (.rel k l)) (β γ : Sym V (.cls l))
-/-- ✱23·72 for things of any kind: `R ⪽ P . S ⪽ Q . ⊃ . R ⊍ S ⪽ P ⊍ Q`. -/
-theorem qsubSum [Reducibility S] : QThm S (imp (QF.and (R ⪽ₖ P) (T ⪽ₖ Q)) (R ⊍ₖ T ⪽ₖ P ⊍ₖ Q)) :=
-  q10_11_21 fun φ => q10_11_21 fun θ => qsyl (qandMono
-      (q11_1 (fun φ θ => imp (symHolds (Arg.app k φ) R (Arg.app l θ)) (symHolds (Arg.app k φ) P (Arg.app l θ))) φ θ)
-      (q11_1 (fun φ θ => imp (symHolds (Arg.app k φ) T (Arg.app l θ)) (symHolds (Arg.app k φ) Q (Arg.app l θ))) φ θ))
-    (qsyl (QL.t3_48 _ _ _ _) (qimpCongr (qiffMp (qsym23_34 R T _ _)) (qiffMpr (qsym23_34 P Q _ _))))
 /-- ✱35·412 for things of any kind: `R ↾ (β ∪ γ) = R ↾ β ⊍ R ↾ γ`. -/
 theorem qlimUnion [Reducibility S] : QThm S (R ↾ₖ (β ∪ₖ γ) =ₖ (R ↾ₖ β) ⊍ₖ (R ↾ₖ γ)) :=
   qsymEqRI (qgivenLimCdom _ _) (qgivenRUnion _ _) fun _ _ => qiffTrans (qsym35_101 R _ _ _) (qiffTrans
     (qandCongrR _ (qsym22_34 β γ _)) (qiffTrans (QL.t4_4 _ _ _) (qiffSymm (qiffTrans (qsym23_34 _ _ _ _)
       (qorIffCongr (qsym35_101 R β _ _) (qsym35_101 R γ _ _))))))
-/-- ✱35·31 for things of any kind: `(R ↾ β) ↾ γ = R ↾ (β ∩ γ)`; -/
-theorem qlimTwice [Reducibility S] : QThm S ((R ↾ₖ β) ↾ₖ γ =ₖ R ↾ₖ (β ∩ₖ γ)) :=
-  qsymEqRI (qgivenLimCdom _ _) (qgivenLimCdom _ _) fun _ _ => qiffTrans (qsym35_101 _ γ _ _) (qiffTrans
-    (qandCongrL _ (qsym35_101 R β _ _)) (qiffTrans (QL.t4_32 _ _ _) (qiffSymm (qiffTrans (qsym35_101 R _ _ _)
-      (qandCongrR _ (qsym22_33 β γ _))))))
-/-- so `(R ↾ β) ↾ β = R ↾ β`. -/
+/-- `(R ↾ β) ↾ β = R ↾ β`. -/
 theorem qlimSelf [Reducibility S] : QThm S ((R ↾ₖ β) ↾ₖ β =ₖ R ↾ₖ β) :=
   qsymEqRI (qgivenLimCdom _ _) (qgivenLimCdom _ _) fun _ _ => qiffTrans (qsym35_101 _ β _ _) (qiffTrans
     (qandCongrL _ (qsym35_101 R β _ _)) (qiffTrans (QL.t4_32 _ _ _) (qiffTrans (qandCongrR _ (qiffSymm (QL.t4_24 _)))
@@ -258,7 +246,7 @@ end Sums
 section Under
 variable {H : QF V}
 /-- If H implies that ᗡ'S and β have no common member, for the class that ᗡ'S is, then `(R ⊍ S) ↾ β = R ↾ β` under H,
-    for any R and S (✱35·644); -/
+    for any R and S (✱35·644). -/
 theorem qlimSum [Reducibility S] (R T : Sym V (.rel k l)) (β : Sym V (.cls l))
     (h : QThm S (imp H (symCdomCls T ∩ₖ β =ₖ Λₖ))) : QThm S (imp H ((R ⊍ₖ T) ↾ₖ β =ₖ R ↾ₖ β)) :=
   qsymEqRH (qgivenLimCdom _ _) (qgivenLimCdom _ _) fun φ θ => qimpIffTransL (qiffTrans (qsym35_101 _ β _ _)
@@ -269,10 +257,6 @@ theorem qlimSum [Reducibility S] (R T : Sym V (.rel k l)) (β : Sym V (.cls l))
           (q10_1 (fun θ => imp (Arg.app l θ ∈ₖ symCdomCls T) (Arg.app l θ ∼∈ₖ β)) θ)))))))
     (qcomp (qsyl (QL.t3_27 _ _) (qsyl (QL.t3_26 _ _) (QL.t2_2 _ _))) (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _))))
       (qiffSymm (qsym35_101 R β _ _)))
-/-- and R ⊍ S is S ⊍ R (✱23·57). -/
-theorem qsumTurn [Reducibility S] (R T : Sym V (.rel k l)) : QThm S (R ⊍ₖ T =ₖ T ⊍ₖ R) :=
-  qsymEqRI (qgivenRUnion _ _) (qgivenRUnion _ _) fun _ _ => qiffTrans (qsym23_34 R T _ _) (qiffTrans (QL.t4_31 _ _)
-    (qiffSymm (qsym23_34 T R _ _)))
 /-- ✱33·241 for things of any kind: `ᗡ'R = Λ . ≡ . R = Λ̇` under H, for the class that ᗡ'R is, if H implies that a
     predicative function gives R. -/
 theorem qcdomNone [Reducibility S] {R : Sym V (.rel k l)} (hR : QThm S (imp H (symGiven R))) :
