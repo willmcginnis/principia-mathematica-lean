@@ -1502,4 +1502,877 @@ theorem q80_94 [Reducibility S] {β : Sym V (.cls l)} (hβ : QThm S (symGiven β
       have v := QL.t3_27 (S := S) _ (symHolds _ P z)
       qdescHas (qselsViaIn E (qsyl v (qholdsRight _ P z)) (qselsOver (qweak (QL.t3_27 _ _)) (qselsPair v))))
 end Two
+/-! ### What the counter-models use: P-selections from Λ, and what holds if no φ! gives a letter -/
+section Needs
+variable {j : Arg} {H A B C g : QF V}
+/-- g is proved, if A implies `B . ≡ . C`, C implies g, and ∼g implies A and B; -/
+theorem qneedR (h : QThm S (imp A (iff B C))) (a : QThm S (imp (.neg g) A)) (b : QThm S (imp (.neg g) B))
+    (c : QThm S (imp C g)) : QThm S g :=
+  QThm.mp (qsyl (qimpMpH b (qsyl (qsyl a h) (QL.t3_26 _ _))) c) (QL.t2_18 _)
+/-- or if B implies g, and ∼g implies A and C. -/
+theorem qneedL (h : QThm S (imp A (iff B C))) (a : QThm S (imp (.neg g) A)) (b : QThm S (imp (.neg g) C))
+    (c : QThm S (imp B g)) : QThm S g :=
+  QThm.mp (qsyl (qimpMpH b (qsyl (qsyl a h) (QL.t3_27 _ _))) c) (QL.t2_18 _)
+/-- (∃φ) . Dφ implies what every Dφ implies. -/
+theorem qexGives {τ : Ty} {D : V τ → QF V} (h : ∀ x, QThm S (imp (D x) C)) : QThm S (imp (ex D) C) :=
+  QThm.mp (q10_11 h) (qiffMp (q10_23 _ _))
+/-- A proposition about P_Δ'κ asserts that a predicative function gives P, -/
+theorem qselsNeedsRel [Reducibility S] (P : Sym V (.rel k l)) (κ : Sym V (.cls l))
+    (G : Sym V (.cls (.rel k l)) → QF V) : QThm S (imp (symDesc (P𝚫ₖ ʻₖ κ) G) (symGiven P)) :=
+  qsyl (qselsGiven P κ G) (QL.t3_26 _ _)
+/-- and that one gives κ. -/
+theorem qselsNeedsCls [Reducibility S] (P : Sym V (.rel k l)) (κ : Sym V (.cls l))
+    (G : Sym V (.cls (.rel k l)) → QF V) : QThm S (imp (symDesc (P𝚫ₖ ʻₖ κ) G) (symGiven κ)) :=
+  qsyl (qselsGiven P κ G) (QL.t3_27 _ _)
+/-- E!P_Δ'κ asserts that a predicative function gives P. -/
+theorem qselsExists [Reducibility S] (P : Sym V (.rel k l)) (κ : Sym V (.cls l)) :
+    QThm S (imp (symE (P𝚫ₖ ʻₖ κ)) (symGiven P)) :=
+  qsyl (Arg.isKind _).exOf (qexGives fun _ => qsyl (qiffMp (qselsAt P κ _)) (qsyl (QL.t3_26 _ _) (QL.t3_26 _ _)))
+/-- R = Λ̇ under H, if H implies that a predicative function gives R and that R holds between no two things. -/
+theorem qisNull [Reducibility S] {R : Sym V (.rel k l)} (gR : QThm S (imp H (symGiven R)))
+    (n : ∀ φ θ, QThm S (imp H (.neg (symHolds (Arg.app k φ) R (Arg.app l θ))))) : QThm S (imp H (R =ₖ Λ̇ₖ)) :=
+  qrelEqUnder gR (qput qgivenRNull) fun φ θ => qiffIn (qclash (QL.t3_27 _ _) (qweak (n φ θ)))
+    (qclash (QL.t3_27 _ _) (qput (qsym25_105 ((Arg.isKind k).red_p φ) ((Arg.isKind l).red_p θ))))
+/-- R ∈ P_Δ'μ under H, if H implies R = Λ̇, μ = Λ and that a predicative function gives P (✱80·26). -/
+theorem qselsNull [Reducibility S] {P R : Sym V (.rel k l)} {μ : Sym V (.cls l)} (hP : QThm S (imp H (symGiven P)))
+    (r : QThm S (imp H (R =ₖ Λ̇ₖ))) (m : QThm S (imp H (μ =ₖ Λₖ))) :
+    QThm S (imp H (symDesc (P𝚫ₖ ʻₖ μ) fun ν => R ∈ₖ ν)) :=
+  qselsMake hP (qextPut (G := fun R => R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (qextMem _) r (qput qnullOne.1))
+    (qextPut (G := fun R => R ⪽ₖ P) (qextRSubL P) r (qput (qsym25_12 P)))
+    (qeqTransUnder (qeqTransUnder (qsyl r (qkfunCdom.2 _ _)) (qput qnullSides.1)) (qturnUnder m))
+variable (T : Sym V (.rel k l)) (β : Sym V (.cls l)) (α : Sym V (.cls k))
+/-- Λ̇ = Λ̇ -/
+theorem qnullIs0 [Reducibility S] : QThm S (imp H ((Λ̇ₖ : Sym V (.rel k l)) =ₖ Λ̇ₖ)) :=
+  qput ((Arg.isKind _).reflX qgivenRNull)
+/-- Λ = Λ -/
+theorem qclsNull0 [Reducibility S] : QThm S (imp H ((Λₖ : Sym V (.cls k)) =ₖ Λₖ)) :=
+  qput ((Arg.isKind _).reflX qgivenNull)
+/-- Λ̇ ↾ β = Λ̇, -/
+theorem qnullLim [Reducibility S] : QThm S (imp H ((Λ̇ₖ : Sym V (.rel k l)) ↾ₖ β =ₖ Λ̇ₖ)) :=
+  qisNull (qput (qgivenLimCdom _ β)) fun φ θ => qrefute (qlimL (QL.t3_27 _ _))
+    (qput (qsym25_105 ((Arg.isKind k).red_p φ) ((Arg.isKind l).red_p θ)))
+/-- and so Λ̇ ↾ β ∈ Cls → 1, -/
+theorem qnullLimMany [Reducibility S] : QThm S ((Λ̇ₖ : Sym V (.rel k l)) ↾ₖ β ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) :=
+  QThm.mp (qgivenRNull (k := k) (l := l)) (qextPut (G := fun R => R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (qextMem _) (qnullLim β)
+    (qput qnullOne.2.1))
+/-- R ↾ Λ = Λ̇, whatever R is, -/
+theorem qlimByNull [Reducibility S] : QThm S (imp H (T ↾ₖ Λₖ =ₖ Λ̇ₖ)) :=
+  qisNull (qput (qgivenLimCdom T Λₖ)) fun _ θ => qrefute (qlimR (QL.t3_27 _ _)) (qput (qsym24_105 (Arg.app l θ)))
+/-- Λ̇ ∩̇ R = Λ̇, -/
+theorem qnullMeet [Reducibility S] : QThm S (imp H ((Λ̇ₖ : Sym V (.rel k l)) ∩̇ₖ T =ₖ Λ̇ₖ)) :=
+  qisNull (qput (qgivenRInter _ T)) fun φ θ => qrefute (qrMeetL (QL.t3_27 _ _))
+    (qput (qsym25_105 ((Arg.isKind k).red_p φ) ((Arg.isKind l).red_p θ)))
+/-- (Λ̇ ⊍ Λ̇) ↾ β = Λ̇, and Λ̇ ⊍ Λ̇ = Λ̇. -/
+theorem qnullSum [Reducibility S] : QThm S (imp H ((Λ̇ₖ : Sym V (.rel k l)) ⊍ₖ Λ̇ₖ =ₖ Λ̇ₖ)) ∧
+    QThm S (imp H (((Λ̇ₖ : Sym V (.rel k l)) ⊍ₖ Λ̇ₖ) ↾ₖ β =ₖ Λ̇ₖ)) :=
+  have n := fun φ θ => qsym25_105 (S := S) ((Arg.isKind k).red_p φ) ((Arg.isKind l).red_p θ)
+  ⟨qisNull (qput (qgivenRUnion _ _)) fun φ θ => qabsurd (qrJoinOut (QL.t3_27 _ _) (qclash (QL.t3_27 _ _) (qput (n φ θ)))
+      (qclash (QL.t3_27 _ _) (qput (n φ θ)))),
+    qisNull (qput (qgivenLimCdom _ β)) fun φ θ => qabsurd (qrJoinOut (qlimL (QL.t3_27 _ _)) (qclash (QL.t3_27 _ _)
+      (qput (n φ θ))) (qclash (QL.t3_27 _ _) (qput (n φ θ))))⟩
+/-- If no predicative function gives R: R ∩̇ U = Λ̇, for any U; -/
+theorem qoffMeetRel [Reducibility S] (U : Sym V (.rel k l)) : QThm S (imp (.neg (symGiven T)) (T ∩̇ₖ U =ₖ Λ̇ₖ)) :=
+  qisNull (qput (qgivenRInter T U)) fun _ _ => qrefute (qsyl (qrMeetL (QL.t3_27 _ _)) (qholdsGivenM _ T _))
+      (QL.t3_26 _ _)
+/-- if none gives α: α ∩ γ = Λ, for any γ, -/
+theorem qoffMeetCls [Reducibility S] (γ : Sym V (.cls k)) : QThm S (imp (.neg (symGiven α)) (α ∩ₖ γ =ₖ Λₖ)) :=
+  qapartUnder fun _ => qabsurd (qclash (qsyl (qweak (QL.t3_27 _ _)) (qmemGivenR _ α)) (qweak (QL.t3_26 _ _)))
+/-- γ ∩ α = Λ, -/
+theorem qoffMeetClsR [Reducibility S] (γ : Sym V (.cls k)) : QThm S (imp (.neg (symGiven α)) (γ ∩ₖ α =ₖ Λₖ)) :=
+  qmeetTurn (qoffMeetCls α γ)
+/-- α ∪ Λ = Λ -/
+theorem qoffJoin [Reducibility S] : QThm S (imp (.neg (symGiven α)) (α ∪ₖ Λₖ =ₖ Λₖ)) := qoffUnion α qgivenNull
+/-- and Λ ∪ α = Λ. -/
+theorem qoffJoinR [Reducibility S] : QThm S (imp (.neg (symGiven α)) (Λₖ ∪ₖ α =ₖ Λₖ)) :=
+  qeqTransUnder (qput (qsym22_57 Λₖ α)) (qoffJoin α)
+/-- Λ ∩ γ = Λ -/
+theorem qnullMeetCls [Reducibility S] (γ : Sym V (.cls k)) : QThm S (imp H (Λₖ ∩ₖ γ =ₖ Λₖ)) :=
+  qput (QThm.mp ((Arg.isKind _).reflX qgivenNull) (qsym24_34 Λₖ γ))
+/-- G(ᗡ'Λ̇) under H, if H implies GΛ, for an extensional G. -/
+theorem qcdomNullPut [Reducibility S] {G : Sym V (.cls l) → QF V} (hG : Kind.Ext S (Arg.el (.cls l)) G)
+    (h : QThm S (imp H (G Λₖ))) : QThm S (imp H (symDesc (ᗡₖ ʻₖ (Λ̇ₖ : Sym V (.rel k l))) G)) :=
+  qcdomPut (qput qgivenRNull) hG (qextPut hG (qput qnullSides.1) h)
+/-- β ∩ ᗡ'Λ̇ = Λ under H, if H implies β ∩ Λ = Λ. -/
+theorem qcdomNullMeet [Reducibility S] {β : Sym V (.cls l)} (h : QThm S (imp H (β ∩ₖ Λₖ =ₖ Λₖ))) :
+    QThm S (imp H (symDesc (ᗡₖ ʻₖ (Λ̇ₖ : Sym V (.rel k l))) fun γ => β ∩ₖ γ =ₖ Λₖ)) :=
+  qcdomNullPut ((qmapInterR β).ext (Kind.ext_eqL (Arg.isKind _) _)) h
+/-- ᗡ'Λ̇ ∩ ᗡ'Λ̇ = Λ -/
+theorem qcdomNulls [Reducibility S] : QThm S (imp H (symDesc (ᗡₖ ʻₖ (Λ̇ₖ : Sym V (.rel k l))) fun γ =>
+    symDesc (ᗡₖ ʻₖ (Λ̇ₖ : Sym V (.rel j l))) fun δ => γ ∩ₖ δ =ₖ Λₖ)) :=
+  qcdomNullPut (G := fun γ => symDesc (ᗡₖ ʻₖ (Λ̇ₖ : Sym V (.rel j l))) fun δ => γ ∩ₖ δ =ₖ Λₖ) (Kind.ext_desc
+    (F := fun δ γ => γ ∩ₖ δ =ₖ Λₖ) _ fun δ => (qmapInterL (Arg.app _ δ)).ext (Kind.ext_eqL (Arg.isKind _) _))
+    (qcdomNullMeet (qnullMeetCls Λₖ))
+/-- If no predicative function gives β: ∃!(x ↓ z)_Δ'(β ∪ ι'z), with the relation that x ↓ z is, for x and z that are
+    given; for β ∪ ι'z is then ι'z. -/
+theorem qoffPair [Reducibility S] (β : Sym V (.cls l)) {x : Sym V k} {z : Sym V l} (hx : QThm S (symGiven x))
+    (hz : QThm S (symGiven z)) : QThm S (imp (.neg (symGiven β))
+      (symDesc (symFnVia (symPair x z)𝚫ₖ (fun α => β ∪ₖ α) (ιₖ ʻₖ z)) fun μ => ∃!ₖ μ)) :=
+  qdescHas (qselsViaIn ⟨fun _ => qgivenUnion _ _, qmapUnionR β⟩ (qput hz)
+      (qselsMove (qselsPair (qpairHas (qput hx) (qput hz)))
+    (qturnUnder (qoffUnion β (qkfunUnit.1 z)))))
+end Needs
+section CounterModels
+/-- the kind of the classes of individuals -/
+local notation "cl" => Arg.cls (Arg.ind Ty.ind)
+/-- ✱80·11 is not a theorem for every Lean function P of the type of a relation between classes, in any system: at κ = Λ
+    it is about P_Δ'κ, and so asserts that some φ! gives P. -/
+theorem not_qthm_star80_11_without_given_P (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl)),
+      QThm S (symDesc (P𝚫ₖ ʻₖ κ) fun lam => symDesc (𝐑𝐥ₖ ʻₖ P) fun μ => symDesc (ᗡₖ⃖ₖ ʻₖ κ) fun ν => lam =ₖ
+          (𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) ∩ₖ μ ∩ₖ ν) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (qthm_withRed (h taggedRel Λₖ)) (qselsNeedsRel _ _ _))
+/-- ✱80·11 is not a theorem for every Lean function κ of the type of a class of classes, in any system: at P = Λ̇ it is
+    about P_Δ'κ, and so asserts that some φ! gives κ. -/
+theorem not_qthm_star80_11_without_given_κ (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl)),
+      QThm S (symDesc (P𝚫ₖ ʻₖ κ) fun lam => symDesc (𝐑𝐥ₖ ʻₖ P) fun μ => symDesc (ᗡₖ⃖ₖ ʻₖ κ) fun ν => lam =ₖ
+          (𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) ∩ₖ μ ∩ₖ ν) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (QThm.mp (qthm_withRed (h Λ̇ₖ taggedCls)) (qselsNeedsCls _ _ _))
+/-- ✱80·12 is not a theorem for every Lean function P of the type of a relation between classes, in any system: at κ = Λ
+    it asserts E!P_Δ'κ, and so that some φ! gives P. -/
+theorem not_qthm_star80_12_without_given_P (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl)),
+      QThm S (symE (P𝚫ₖ ʻₖ κ)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (qthm_withRed (h taggedRel Λₖ)) (qselsExists _ _))
+/-- ✱80·12 is not a theorem for every Lean function κ of the type of a class of classes, in any system: at P = Λ̇ it
+    asserts E!P_Δ'κ, and so that some φ! gives κ. -/
+theorem not_qthm_star80_12_without_given_κ (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl)),
+      QThm S (symE (P𝚫ₖ ʻₖ κ)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (QThm.mp (qthm_withRed (h Λ̇ₖ taggedCls)) (qfnGiven _ _))
+/-- ✱80·14 is not a theorem for every Lean function P of the type of a relation between classes, in any system: at R =
+    Λ̇ and κ = Λ the right member holds, and the left, which is about P_Δ'κ, asserts that some φ! gives P. -/
+theorem not_qthm_star80_14_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (R : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl)),
+      QThm S (iff (symDesc (P𝚫ₖ ʻₖ κ) fun μ => R ∈ₖ μ) (QF.and (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (R ⪽ₖ P))
+          (symDesc (ᗡₖ ʻₖ R) fun γ => γ =ₖ κ))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (QThm.mp (qandI (qandI qnullOne.1 (qsym25_12 _))
+      (QThm.mp qnullSides.1 (qiffMpr ((qrelCdom.is qgivenRNull).at
+      (Kind.ext_eqL (Arg.isKind _) _))))) (qiffMpr (qthm_withRed (h taggedRel Λ̇ₖ Λₖ)))) (qselsNeedsRel _ _ _))
+/-- ✱80·15 is not a theorem for every Lean function P of the type of a relation between classes, in any system: at Q =
+    Λ̇ and κ = Λ, if no φ! gives P, then P ⪽ Q holds, and the consequent, which is about P_Δ'κ, asserts that some φ!
+    gives P. -/
+theorem not_qthm_star80_15_without_given_P (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (Q : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl)),
+      QThm S (imp (P ⪽ₖ Q) (symDesc (P𝚫ₖ ʻₖ κ) fun μ => symDesc (Q𝚫ₖ ʻₖ κ) fun ν => μ ⊂ₖ ν)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (qneedImp (qthm_withRed (h taggedRel Λ̇ₖ Λₖ)) (qselsNeedsRel _ _ _) (qoffSub _ _))
+/-- ✱80·15 is not a theorem for every Lean function Q of the type of a relation between classes, in any system: at P =
+    Λ̇ and κ = Λ the hypothesis holds, and the consequent, which is about Q_Δ'κ, asserts that some φ! gives Q. -/
+theorem not_qthm_star80_15_without_given_Q (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (Q : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl)),
+      QThm S (imp (P ⪽ₖ Q) (symDesc (P𝚫ₖ ʻₖ κ) fun μ => symDesc (Q𝚫ₖ ʻₖ κ) fun ν => μ ⊂ₖ ν)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (QThm.mp (qsym25_12 _) (qthm_withRed (h Λ̇ₖ taggedRel Λₖ)))
+      (qdescOut _ fun _ => (qselsNeedsRel _ _ _)))
+/-- ✱80·15 is not a theorem for every Lean function κ of the type of a class of classes, in any system: at P = Q = Λ̇
+    the hypothesis holds, and the consequent, which is about P_Δ'κ, asserts that some φ! gives κ. -/
+theorem not_qthm_star80_15_without_given_κ (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (Q : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl)),
+      QThm S (imp (P ⪽ₖ Q) (symDesc (P𝚫ₖ ʻₖ κ) fun μ => symDesc (Q𝚫ₖ ʻₖ κ) fun ν => μ ⊂ₖ ν)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (QThm.mp (QThm.mp (qsym25_12 _) (qthm_withRed (h Λ̇ₖ Λ̇ₖ taggedCls))) (qselsNeedsCls _ _ _))
+/-- ✱80·16 is not a theorem for every Lean function Q of the type of a relation between classes, in any system: at P = R
+    = Λ̇ and κ = Λ the hypothesis holds, and the consequent, which is about Q_Δ'κ, asserts that some φ! gives Q. -/
+theorem not_qthm_star80_16_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (Q : Sym tagModel.den (.rel cl cl)) (R : Sym tagModel.den (.rel cl cl))
+        (κ : Sym tagModel.den (.cls cl)),
+      QThm S (imp (QF.and (symDesc (P𝚫ₖ ʻₖ κ) fun μ => R ∈ₖ μ) (R ⪽ₖ Q)) (symDesc (Q𝚫ₖ ʻₖ κ) fun μ => R ∈ₖ μ))
+          := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (QThm.mp (qandI (QThm.mp qgivenRNull (qselsNull (QL.t2_08 _) qnullIs0 qclsNull0))
+      (qsym25_12 _)) (qthm_withRed (h Λ̇ₖ taggedRel Λ̇ₖ Λₖ))) (qselsNeedsRel _ _ _))
+/-- ✱80·17 is not a theorem for every Lean function P of the type of a relation between classes, in any system: at Q =
+    Λ̇ and κ = Λ the hypothesis holds, and the consequent, which is about P_Δ'κ, asserts that some φ! gives P. -/
+theorem not_qthm_star80_17_without_given_P (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (Q : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl)),
+      QThm S (imp (Q ⪽ₖ P) (symDesc (Q𝚫ₖ ʻₖ κ) fun lam => symDesc (P𝚫ₖ ʻₖ κ) fun μ => symDesc (𝐑𝐥ₖ ʻₖ Q)
+          fun ν => lam =ₖ μ ∩ₖ ν)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (QThm.mp (qsym25_12 _) (qthm_withRed (h taggedRel Λ̇ₖ Λₖ)))
+      (qdescOut _ fun _ => (qselsNeedsRel _ _ _)))
+/-- ✱80·17 is not a theorem for every Lean function Q of the type of a relation between classes, in any system: at P =
+    Λ̇ and κ = Λ, if no φ! gives Q, then Q ⪽ P holds, and the consequent, which is about Q_Δ'κ, asserts that some φ!
+    gives Q. -/
+theorem not_qthm_star80_17_without_given_Q (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (Q : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl)),
+      QThm S (imp (Q ⪽ₖ P) (symDesc (Q𝚫ₖ ʻₖ κ) fun lam => symDesc (P𝚫ₖ ʻₖ κ) fun μ => symDesc (𝐑𝐥ₖ ʻₖ Q)
+          fun ν => lam =ₖ μ ∩ₖ ν)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (qneedImp (qthm_withRed (h Λ̇ₖ taggedRel Λₖ)) (qselsNeedsRel _ _ _) (qoffSub _ _))
+/-- ✱80·17 is not a theorem for every Lean function κ of the type of a class of classes, in any system: at P = Q = Λ̇
+    the hypothesis holds, and the consequent, which is about P_Δ'κ, asserts that some φ! gives κ. -/
+theorem not_qthm_star80_17_without_given_κ (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (Q : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl)),
+      QThm S (imp (Q ⪽ₖ P) (symDesc (Q𝚫ₖ ʻₖ κ) fun lam => symDesc (P𝚫ₖ ʻₖ κ) fun μ => symDesc (𝐑𝐥ₖ ʻₖ Q)
+          fun ν => lam =ₖ μ ∩ₖ ν)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (QThm.mp (QThm.mp (qsym25_12 _) (qthm_withRed (h Λ̇ₖ Λ̇ₖ taggedCls))) (qselsNeedsCls _ _ _))
+/-- ✱80·21 is not a theorem for every Lean function P of the type of a relation between classes, in any system: at κ =
+    Λ, if no φ! gives P, then no proposition about ᗡ'P holds, so that ∼(κ ⊂ ᗡ'P) does, and the consequent, which is
+    about P_Δ'κ, asserts that some φ! gives P. -/
+theorem not_qthm_star80_21_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl)),
+      QThm S (imp (.neg (symDesc (ᗡₖ ʻₖ P) fun γ => κ ⊂ₖ γ)) (symDesc (P𝚫ₖ ʻₖ κ) fun μ => μ =ₖ Λₖ)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (qneedImp (qthm_withRed (h taggedRel Λₖ)) (qselsNeedsRel _ _ _)
+      (QThm.mp (qcdomGiven _ _) (QL.t2_16 _ _)))
+/-- ✱80·22 is not a theorem for every Lean function P of the type of a relation between classes, in any system: at Q =
+    Λ̇ and κ = Λ the hypothesis holds, and the consequent, which is about P_Δ'κ, asserts that some φ! gives P. -/
+theorem not_qthm_star80_22_without_given_P (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (Q : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl)),
+      QThm S (imp (P ↾ₖ κ =ₖ Q ↾ₖ κ) (symDesc (P𝚫ₖ ʻₖ κ) fun μ => symDesc (Q𝚫ₖ ʻₖ κ) fun ν => μ =ₖ ν)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (QThm.mp (QThm.mp (qsym24_105 (Λₖ : Sym tagModel.den cl))
+      (qeqTransUnder (qlimByNull _) (qturnUnder (qlimByNull _)))) (qthm_withRed (h taggedRel Λ̇ₖ Λₖ)))
+        (qselsNeedsRel _ _ _))
+/-- ✱80·22 is not a theorem for every Lean function Q of the type of a relation between classes, in any system: at P =
+    Λ̇ and κ = Λ the hypothesis holds, and the consequent, which is about Q_Δ'κ, asserts that some φ! gives Q. -/
+theorem not_qthm_star80_22_without_given_Q (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (Q : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl)),
+      QThm S (imp (P ↾ₖ κ =ₖ Q ↾ₖ κ) (symDesc (P𝚫ₖ ʻₖ κ) fun μ => symDesc (Q𝚫ₖ ʻₖ κ) fun ν => μ =ₖ ν)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (QThm.mp (QThm.mp (qsym24_105 (Λₖ : Sym tagModel.den cl))
+      (qeqTransUnder (qlimByNull _) (qturnUnder (qlimByNull _)))) (qthm_withRed (h Λ̇ₖ taggedRel Λₖ)))
+        (qdescOut _ fun _ => (qselsNeedsRel _ _ _)))
+/-- ✱80·22 is not a theorem for every Lean function κ of the type of a class of classes, in any system: at P = Q = Λ̇
+    the hypothesis holds, and the consequent, which is about P_Δ'κ, asserts that some φ! gives κ. -/
+theorem not_qthm_star80_22_without_given_κ (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (Q : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl)),
+      QThm S (imp (P ↾ₖ κ =ₖ Q ↾ₖ κ) (symDesc (P𝚫ₖ ʻₖ κ) fun μ => symDesc (Q𝚫ₖ ʻₖ κ) fun ν => μ =ₖ ν)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (QThm.mp (QThm.mp ((Arg.isKind _).reflX (qgivenLimCdom _ _))
+      (qthm_withRed (h Λ̇ₖ Λ̇ₖ taggedCls))) (qselsNeedsCls _ _ _))
+/-- ✱80·23 is not a theorem for every Lean function P of the type of a relation between classes, in any system: at κ = Λ
+    it is about P_Δ'κ, and so asserts that some φ! gives P. -/
+theorem not_qthm_star80_23_without_given_P (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl)),
+      QThm S (symDesc (P𝚫ₖ ʻₖ κ) fun μ => symDesc ((P ↾ₖ κ)𝚫ₖ ʻₖ κ) fun ν => μ =ₖ ν) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (qthm_withRed (h taggedRel Λₖ)) (qselsNeedsRel _ _ _))
+/-- ✱80·23 is not a theorem for every Lean function κ of the type of a class of classes, in any system: at P = Λ̇ it is
+    about P_Δ'κ, and so asserts that some φ! gives κ. -/
+theorem not_qthm_star80_23_without_given_κ (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl)),
+      QThm S (symDesc (P𝚫ₖ ʻₖ κ) fun μ => symDesc ((P ↾ₖ κ)𝚫ₖ ʻₖ κ) fun ν => μ =ₖ ν) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (QThm.mp (qthm_withRed (h Λ̇ₖ taggedCls)) (qselsNeedsCls _ _ _))
+/-- ✱80·24 is not a theorem for every Lean function κ of the type of a class of classes, in any system: at P = Λ̇ and Q
+    = P ↾ κ, if no φ! gives κ, then κ ⊂ ᗡ'P holds, and the consequent, which is about P_Δ'κ, asserts that some φ! gives
+    κ. -/
+theorem not_qthm_star80_24_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (Q : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl)),
+      QThm S (imp (QF.and (symDesc (ᗡₖ ʻₖ P) fun γ => κ ⊂ₖ γ) (Q =ₖ P ↾ₖ κ))
+          (symDesc (P𝚫ₖ ʻₖ κ) fun μ => symDesc (symFnVia Q𝚫ₖ (fun γ => γ) (ᗡₖ ʻₖ Q)) fun ν => μ =ₖ ν)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedImp (qthm_withRed (h Λ̇ₖ (Λ̇ₖ ↾ₖ taggedCls) taggedCls)) (qselsNeedsCls _ _ _)
+      (qcomp (qoffSides _).2 (qput ((Arg.isKind _).reflX (qgivenLimCdom _ _)))))
+/-- ✱80·26 is not a theorem for every Lean function P of the type of a relation between classes, in any system: it is
+    about P_Δ'Λ, and so asserts that some φ! gives P. -/
+theorem not_qthm_star80_26_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)),
+      QThm S (symDesc (P𝚫ₖ ʻₖ Λₖ) fun μ => symDesc (ιₖ ʻₖ Λ̇ₖ) fun ν => μ =ₖ ν) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (qthm_withRed (h taggedRel)) (qselsNeedsRel _ _ _))
+/-- ✱80·28 is not a theorem for every Lean function P of the type of a relation between classes, in any system: at κ = V
+    the hypothesis holds, and the consequent, which is about P_Δ'κ, asserts that some φ! gives P. -/
+theorem not_qthm_star80_28_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl)),
+      QThm S (imp (∃!ₖ κ) (symDesc (P𝚫ₖ ʻₖ κ) fun μ => Λ̇ₖ ∼∈ₖ μ)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (QThm.mp (qexUniv (X := (Λₖ : Sym tagModel.den cl)) qgivenNull)
+      (qthm_withRed (h taggedRel 𝐕ₖ))) (qselsNeedsRel _ _ _))
+/-- ✱80·45 is not a theorem for every Lean function P of the type of a relation between classes, in any system: at y = Λ
+    it is about P_Δ'ι'y, and so asserts that some φ! gives P. -/
+theorem not_qthm_star80_45_without_given_P (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (y : Sym tagModel.den cl),
+      QThm S (symDesc (symFnVia P𝚫ₖ (fun α => α) (ιₖ ʻₖ y)) fun μ => symDesc (P⃗ₖ ʻₖ y) fun α => μ =ₖ (↓ₖ y) ʻʻₖ α)
+          := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (qthm_withRed (h taggedRel Λₖ)) (qsyl (qselsViaGiven _ _ _ _) (QL.t3_26 _ _)))
+/-- ✱80·45 is not a theorem for every Lean function y of the type of a class of classes, in any system: at P = Λ̇ it is
+    about P_Δ'ι'y, and so asserts that some φ! gives y. -/
+theorem not_qthm_star80_45_without_given_y (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl (.cls cl))) (y : Sym tagModel.den ((.cls cl))),
+      QThm S (symDesc (symFnVia P𝚫ₖ (fun α => α) (ιₖ ʻₖ y)) fun μ => symDesc (P⃗ₖ ʻₖ y) fun α => μ =ₖ (↓ₖ y) ʻʻₖ α)
+          := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (QThm.mp (qthm_withRed (h Λ̇ₖ taggedCls)) (qsyl (qselsViaGiven _ _ _ _)
+      (qsyl (QL.t3_27 _ _) (qfnGiven _ _))))
+/-- ✱80·52 is not a theorem for every Lean function κ of the type of a class of classes, in any system: at λ = Λ and
+    with Λ̇ for the relations, if no φ! gives κ, then κ ∪ λ = Λ and the hypothesis holds, and the consequent, which is
+    about P_Δ'κ, asserts that some φ! gives κ. -/
+theorem not_qthm_star80_52_without_given_κ (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (Q : Sym tagModel.den (.rel cl cl)) (M : Sym tagModel.den (.rel cl cl))
+        (κ : Sym tagModel.den (.cls cl)) (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (QF.and (QF.and (symDesc (ᗡₖ ʻₖ Q) fun γ => κ ∩ₖ γ =ₖ Λₖ)
+          (symDesc (ᗡₖ ʻₖ P) fun γ => lam ∩ₖ γ =ₖ Λₖ)) (symDesc ((P ⊍ₖ Q)𝚫ₖ ʻₖ (κ ∪ₖ lam)) fun μ => M ∈ₖ μ))
+            (QF.and (symDesc (P𝚫ₖ ʻₖ κ) fun μ => M ↾ₖ κ ∈ₖ μ) (symDesc (Q𝚫ₖ ʻₖ lam) fun μ => M ↾ₖ lam ∈ₖ μ)))
+              := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedImp (qthm_withRed (h Λ̇ₖ Λ̇ₖ Λ̇ₖ taggedCls Λₖ))
+      (qsyl (QL.t3_26 _ _) (qselsNeedsCls _ _ _)) (qcomp (qcomp (qcdomNullMeet (qoffMeetCls _ _))
+        (qcdomNullMeet (qnullMeetCls _))) (qselsNull (qput (qgivenRUnion _ _)) qnullIs0 (qoffJoin _))))
+/-- ✱80·52 is not a theorem for every Lean function λ of the type of a class of classes, in any system: at κ = Λ and
+    with Λ̇ for the relations, if no φ! gives λ, then κ ∪ λ = Λ and the hypothesis holds, and the consequent, which is
+    about Q_Δ'λ, asserts that some φ! gives λ. -/
+theorem not_qthm_star80_52_without_given_lambda (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (Q : Sym tagModel.den (.rel cl cl)) (M : Sym tagModel.den (.rel cl cl))
+        (κ : Sym tagModel.den (.cls cl)) (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (QF.and (QF.and (symDesc (ᗡₖ ʻₖ Q) fun γ => κ ∩ₖ γ =ₖ Λₖ)
+          (symDesc (ᗡₖ ʻₖ P) fun γ => lam ∩ₖ γ =ₖ Λₖ)) (symDesc ((P ⊍ₖ Q)𝚫ₖ ʻₖ (κ ∪ₖ lam)) fun μ => M ∈ₖ μ))
+            (QF.and (symDesc (P𝚫ₖ ʻₖ κ) fun μ => M ↾ₖ κ ∈ₖ μ) (symDesc (Q𝚫ₖ ʻₖ lam) fun μ => M ↾ₖ lam ∈ₖ μ)))
+              := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedImp (qthm_withRed (h Λ̇ₖ Λ̇ₖ Λ̇ₖ Λₖ taggedCls))
+      (qsyl (QL.t3_27 _ _) (qselsNeedsCls _ _ _)) (qcomp (qcomp (qcdomNullMeet (qnullMeetCls _))
+        (qcdomNullMeet (qoffMeetCls _ _))) (qselsNull (qput (qgivenRUnion _ _)) qnullIs0 (qoffJoinR _))))
+/-- ✱80·53 is not a theorem for every Lean function κ of the type of a class of classes, in any system: at λ = Λ and
+    with Λ̇ for the relations, if no φ! gives κ, then κ ∪ λ = Λ, and the hypothesis and the left member of the
+    equivalence hold; the right, which is about P_Δ'κ, asserts that some φ! gives κ. -/
+theorem not_qthm_star80_53_without_given_κ (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (Q : Sym tagModel.den (.rel cl cl)) (M : Sym tagModel.den (.rel cl cl))
+        (κ : Sym tagModel.den (.cls cl)) (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (QF.and (symDesc (ᗡₖ ʻₖ Q) fun γ => κ ∩ₖ γ =ₖ Λₖ) (symDesc (ᗡₖ ʻₖ P) fun γ => lam ∩ₖ γ =ₖ Λₖ))
+          (iff (symDesc ((P ⊍ₖ Q)𝚫ₖ ʻₖ (κ ∪ₖ lam)) fun μ => M ∈ₖ μ) (symEx fun R => symEx fun T => QF.and
+            (QF.and (symDesc (P𝚫ₖ ʻₖ κ) fun μ => R ∈ₖ μ) (symDesc (Q𝚫ₖ ʻₖ lam) fun μ => T ∈ₖ μ)) (M =ₖ R ⊍ₖ T))))
+              := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedR (qthm_withRed (h Λ̇ₖ Λ̇ₖ Λ̇ₖ taggedCls Λₖ))
+      (qcomp (qcdomNullMeet (qoffMeetCls _ _)) (qcdomNullMeet (qnullMeetCls _)))
+        (qselsNull (qput (qgivenRUnion _ _)) qnullIs0 (qoffJoin _))
+      (qexGives fun _ => qexGives fun _ => (qsyl (QL.t3_26 _ _) (qsyl (QL.t3_26 _ _) (qselsNeedsCls _ _ _)))))
+/-- ✱80·53 is not a theorem for every Lean function λ of the type of a class of classes, in any system: at κ = Λ and
+    with Λ̇ for the relations, if no φ! gives λ, then κ ∪ λ = Λ, and the hypothesis and the left member of the
+    equivalence hold; the right, which is about Q_Δ'λ, asserts that some φ! gives λ. -/
+theorem not_qthm_star80_53_without_given_lambda (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (Q : Sym tagModel.den (.rel cl cl)) (M : Sym tagModel.den (.rel cl cl))
+        (κ : Sym tagModel.den (.cls cl)) (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (QF.and (symDesc (ᗡₖ ʻₖ Q) fun γ => κ ∩ₖ γ =ₖ Λₖ) (symDesc (ᗡₖ ʻₖ P) fun γ => lam ∩ₖ γ =ₖ Λₖ))
+          (iff (symDesc ((P ⊍ₖ Q)𝚫ₖ ʻₖ (κ ∪ₖ lam)) fun μ => M ∈ₖ μ) (symEx fun R => symEx fun T => QF.and
+            (QF.and (symDesc (P𝚫ₖ ʻₖ κ) fun μ => R ∈ₖ μ) (symDesc (Q𝚫ₖ ʻₖ lam) fun μ => T ∈ₖ μ)) (M =ₖ R ⊍ₖ T))))
+              := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedR (qthm_withRed (h Λ̇ₖ Λ̇ₖ Λ̇ₖ Λₖ taggedCls))
+      (qcomp (qcdomNullMeet (qnullMeetCls _)) (qcdomNullMeet (qoffMeetCls _ _)))
+        (qselsNull (qput (qgivenRUnion _ _)) qnullIs0 (qoffJoinR _))
+      (qexGives fun _ => qexGives fun _ => (qsyl (QL.t3_26 _ _) (qsyl (QL.t3_27 _ _) (qselsNeedsCls _ _ _)))))
+/-- ✱80·54 is not a theorem for every Lean function κ of the type of a class of classes, in any system: at λ = Λ and
+    with Λ̇ for the relations, if no φ! gives κ, then κ ∪ λ = Λ, and the hypothesis and, with M = Λ̇ ⊍ Λ̇, the right
+    member of the equivalence hold; the left, which is about P_Δ'κ, asserts that some φ! gives κ. -/
+theorem not_qthm_star80_54_without_given_κ (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (Q : Sym tagModel.den (.rel cl cl)) (R : Sym tagModel.den (.rel cl cl))
+        (T : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl)) (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (QF.and (symDesc (ᗡₖ ʻₖ Q) fun γ => κ ∩ₖ γ =ₖ Λₖ) (symDesc (ᗡₖ ʻₖ P) fun γ => lam ∩ₖ γ =ₖ Λₖ))
+          (iff (QF.and (symDesc (P𝚫ₖ ʻₖ κ) fun μ => R ∈ₖ μ) (symDesc (Q𝚫ₖ ʻₖ lam) fun μ => T ∈ₖ μ))
+            (symEx fun M => QF.and (QF.and (symDesc ((P ⊍ₖ Q)𝚫ₖ ʻₖ (κ ∪ₖ lam)) fun μ => M ∈ₖ μ) (R =ₖ M ↾ₖ κ))
+              (T =ₖ M ↾ₖ lam)))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedL (qthm_withRed (h Λ̇ₖ Λ̇ₖ Λ̇ₖ Λ̇ₖ taggedCls Λₖ))
+      (qcomp (qcdomNullMeet (qoffMeetCls _ _)) (qcdomNullMeet (qnullMeetCls _)))
+        (qjoinedIn (qselsNull (qput (qgivenRUnion _ _)) (qnullSum Λₖ).1 (qoffJoin _)) (qturnUnder (qnullSum _).2)
+      (qturnUnder (qnullSum _).2))
+      (qsyl (QL.t3_26 _ _) (qselsNeedsCls _ _ _)))
+/-- ✱80·54 is not a theorem for every Lean function λ of the type of a class of classes, in any system: at κ = Λ and
+    with Λ̇ for the relations, if no φ! gives λ, then κ ∪ λ = Λ, and the hypothesis and, with M = Λ̇ ⊍ Λ̇, the right
+    member of the equivalence hold; the left, which is about Q_Δ'λ, asserts that some φ! gives λ. -/
+theorem not_qthm_star80_54_without_given_lambda (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (Q : Sym tagModel.den (.rel cl cl)) (R : Sym tagModel.den (.rel cl cl))
+        (T : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl)) (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (QF.and (symDesc (ᗡₖ ʻₖ Q) fun γ => κ ∩ₖ γ =ₖ Λₖ) (symDesc (ᗡₖ ʻₖ P) fun γ => lam ∩ₖ γ =ₖ Λₖ))
+          (iff (QF.and (symDesc (P𝚫ₖ ʻₖ κ) fun μ => R ∈ₖ μ) (symDesc (Q𝚫ₖ ʻₖ lam) fun μ => T ∈ₖ μ))
+            (symEx fun M => QF.and (QF.and (symDesc ((P ⊍ₖ Q)𝚫ₖ ʻₖ (κ ∪ₖ lam)) fun μ => M ∈ₖ μ) (R =ₖ M ↾ₖ κ))
+              (T =ₖ M ↾ₖ lam)))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedL (qthm_withRed (h Λ̇ₖ Λ̇ₖ Λ̇ₖ Λ̇ₖ Λₖ taggedCls))
+      (qcomp (qcdomNullMeet (qnullMeetCls _)) (qcdomNullMeet (qoffMeetCls _ _)))
+        (qjoinedIn (qselsNull (qput (qgivenRUnion _ _)) (qnullSum Λₖ).1 (qoffJoinR _)) (qturnUnder (qnullSum _).2)
+      (qturnUnder (qnullSum _).2))
+      (qsyl (QL.t3_27 _ _) (qselsNeedsCls _ _ _)))
+/-- ✱80·6 is not a theorem for every Lean function λ of the type of a class of classes, in any system: at P = R = Λ̇ and
+    κ = Λ, if no φ! gives λ, then the hypothesis holds, and the consequent, which is about P_Δ'λ, asserts that some φ!
+    gives λ. -/
+theorem not_qthm_star80_6_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (R : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl))
+        (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (QF.and (symDesc (P𝚫ₖ ʻₖ κ) fun μ => R ∈ₖ μ) (lam ⊂ₖ κ))
+          (symDesc (P𝚫ₖ ʻₖ lam) fun μ => R ↾ₖ lam ∈ₖ μ)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedImp (qthm_withRed (h Λ̇ₖ Λ̇ₖ Λₖ taggedCls)) (qselsNeedsCls _ _ _)
+      (qcomp (qselsNull (qput qgivenRNull) qnullIs0 qclsNull0) (qnoMembers _ _)))
+/-- ✱80·62 is not a theorem for every Lean function κ of the type of a class of classes, in any system: at λ = Λ and
+    with Λ̇ for the relations, if no φ! gives κ, then κ ∪ λ = Λ and the hypothesis holds, and the consequent, which is
+    about P_Δ'κ, asserts that some φ! gives κ. -/
+theorem not_qthm_star80_62_without_given_κ (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (M : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl))
+        (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (symDesc (P𝚫ₖ ʻₖ (κ ∪ₖ lam)) fun μ => M ∈ₖ μ) (QF.and (symDesc (P𝚫ₖ ʻₖ κ) fun μ => M ↾ₖ κ ∈ₖ μ)
+          (symDesc (P𝚫ₖ ʻₖ lam) fun μ => M ↾ₖ lam ∈ₖ μ))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedImp (qthm_withRed (h Λ̇ₖ Λ̇ₖ taggedCls Λₖ))
+      (qsyl (QL.t3_26 _ _) (qselsNeedsCls _ _ _)) (qselsNull (qput qgivenRNull) qnullIs0 (qoffJoin _)))
+/-- ✱80·62 is not a theorem for every Lean function λ of the type of a class of classes, in any system: at κ = Λ and
+    with Λ̇ for the relations, if no φ! gives λ, then κ ∪ λ = Λ and the hypothesis holds, and the consequent, which is
+    about P_Δ'λ, asserts that some φ! gives λ. -/
+theorem not_qthm_star80_62_without_given_lambda (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (M : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl))
+        (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (symDesc (P𝚫ₖ ʻₖ (κ ∪ₖ lam)) fun μ => M ∈ₖ μ) (QF.and (symDesc (P𝚫ₖ ʻₖ κ) fun μ => M ↾ₖ κ ∈ₖ μ)
+          (symDesc (P𝚫ₖ ʻₖ lam) fun μ => M ↾ₖ lam ∈ₖ μ))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedImp (qthm_withRed (h Λ̇ₖ Λ̇ₖ Λₖ taggedCls))
+      (qsyl (QL.t3_27 _ _) (qselsNeedsCls _ _ _)) (qselsNull (qput qgivenRNull) qnullIs0 (qoffJoinR _)))
+/-- ✱80·621 is not a theorem for every Lean function κ of the type of a class of classes, in any system: at λ = Λ and
+    with Λ̇ for the relations, if no φ! gives κ, then κ ∪ λ = Λ and the hypothesis holds, and the consequent, which is
+    about P_Δ'κ, asserts that some φ! gives κ. -/
+theorem not_qthm_star80_621_without_given_κ (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (M : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl))
+        (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (symDesc (P𝚫ₖ ʻₖ (κ ∪ₖ lam)) fun μ => M ↾ₖ (κ ∪ₖ lam) ∈ₖ μ)
+          (QF.and (symDesc (P𝚫ₖ ʻₖ κ) fun μ => M ↾ₖ κ ∈ₖ μ) (symDesc (P𝚫ₖ ʻₖ lam) fun μ => M ↾ₖ lam ∈ₖ μ))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedImp (qthm_withRed (h Λ̇ₖ Λ̇ₖ taggedCls Λₖ))
+      (qsyl (QL.t3_26 _ _) (qselsNeedsCls _ _ _)) (qselsNull (qput qgivenRNull) (qnullLim _) (qoffJoin _)))
+/-- ✱80·621 is not a theorem for every Lean function λ of the type of a class of classes, in any system: at κ = Λ and
+    with Λ̇ for the relations, if no φ! gives λ, then κ ∪ λ = Λ and the hypothesis holds, and the consequent, which is
+    about P_Δ'λ, asserts that some φ! gives λ. -/
+theorem not_qthm_star80_621_without_given_lambda (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (M : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl))
+        (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (symDesc (P𝚫ₖ ʻₖ (κ ∪ₖ lam)) fun μ => M ↾ₖ (κ ∪ₖ lam) ∈ₖ μ)
+          (QF.and (symDesc (P𝚫ₖ ʻₖ κ) fun μ => M ↾ₖ κ ∈ₖ μ) (symDesc (P𝚫ₖ ʻₖ lam) fun μ => M ↾ₖ lam ∈ₖ μ))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedImp (qthm_withRed (h Λ̇ₖ Λ̇ₖ Λₖ taggedCls))
+      (qsyl (QL.t3_27 _ _) (qselsNeedsCls _ _ _)) (qselsNull (qput qgivenRNull) (qnullLim _) (qoffJoinR _)))
+/-- ✱80·63 is not a theorem for every Lean function κ of the type of a class of classes, in any system: at λ = Λ and
+    with Λ̇ for the relations, if no φ! gives κ, then κ ∪ λ = Λ and the right member holds; the left, which is about
+    P_Δ'κ, asserts that some φ! gives κ. -/
+theorem not_qthm_star80_63_without_given_κ (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (M : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl))
+        (lam : Sym tagModel.den (.cls cl)),
+      QThm S (iff (QF.and (symDesc (P𝚫ₖ ʻₖ κ) fun μ => M ↾ₖ κ ∈ₖ μ) (symDesc (P𝚫ₖ ʻₖ lam) fun μ => M ↾ₖ lam ∈ₖ μ))
+          (symDesc (P𝚫ₖ ʻₖ (κ ∪ₖ lam)) fun μ => M ↾ₖ (κ ∪ₖ lam) ∈ₖ μ)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedImp (qiffMpr (qthm_withRed (h Λ̇ₖ Λ̇ₖ taggedCls Λₖ)))
+      (qsyl (QL.t3_26 _ _) (qselsNeedsCls _ _ _)) (qselsNull (qput qgivenRNull) (qnullLim _) (qoffJoin _)))
+/-- ✱80·63 is not a theorem for every Lean function λ of the type of a class of classes, in any system: at κ = Λ and
+    with Λ̇ for the relations, if no φ! gives λ, then κ ∪ λ = Λ and the right member holds; the left, which is about
+    P_Δ'λ, asserts that some φ! gives λ. -/
+theorem not_qthm_star80_63_without_given_lambda (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (M : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl))
+        (lam : Sym tagModel.den (.cls cl)),
+      QThm S (iff (QF.and (symDesc (P𝚫ₖ ʻₖ κ) fun μ => M ↾ₖ κ ∈ₖ μ) (symDesc (P𝚫ₖ ʻₖ lam) fun μ => M ↾ₖ lam ∈ₖ μ))
+          (symDesc (P𝚫ₖ ʻₖ (κ ∪ₖ lam)) fun μ => M ↾ₖ (κ ∪ₖ lam) ∈ₖ μ)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedImp (qiffMpr (qthm_withRed (h Λ̇ₖ Λ̇ₖ Λₖ taggedCls)))
+      (qsyl (QL.t3_27 _ _) (qselsNeedsCls _ _ _)) (qselsNull (qput qgivenRNull) (qnullLim _) (qoffJoinR _)))
+/-- ✱80·64 is not a theorem for every Lean function κ of the type of a class of classes, in any system: at λ = Λ and
+    with Λ̇ for the relations, if no φ! gives κ, then κ ∪ λ = Λ, and the hypothesis and the right member of the
+    equivalence hold; the left, which is about P_Δ'κ, asserts that some φ! gives κ. -/
+theorem not_qthm_star80_64_without_given_κ (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (M : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl))
+        (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (symDesc (ᗡₖ ʻₖ M) fun γ => γ =ₖ κ ∪ₖ lam) (iff (QF.and (symDesc (P𝚫ₖ ʻₖ κ) fun μ => M ↾ₖ κ ∈ₖ μ)
+          (symDesc (P𝚫ₖ ʻₖ lam) fun μ => M ↾ₖ lam ∈ₖ μ)) (symDesc (P𝚫ₖ ʻₖ (κ ∪ₖ lam)) fun μ => M ∈ₖ μ))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedL (qthm_withRed (h Λ̇ₖ Λ̇ₖ taggedCls Λₖ))
+      (qcdomNullPut (Kind.ext_eqL (Arg.isKind _) _) (qturnUnder (qoffJoin _)))
+      (qselsNull (qput qgivenRNull) qnullIs0 (qoffJoin _)) (qsyl (QL.t3_26 _ _) (qselsNeedsCls _ _ _)))
+/-- ✱80·64 is not a theorem for every Lean function λ of the type of a class of classes, in any system: at κ = Λ and
+    with Λ̇ for the relations, if no φ! gives λ, then κ ∪ λ = Λ, and the hypothesis and the right member of the
+    equivalence hold; the left, which is about P_Δ'λ, asserts that some φ! gives λ. -/
+theorem not_qthm_star80_64_without_given_lambda (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (M : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl))
+        (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (symDesc (ᗡₖ ʻₖ M) fun γ => γ =ₖ κ ∪ₖ lam) (iff (QF.and (symDesc (P𝚫ₖ ʻₖ κ) fun μ => M ↾ₖ κ ∈ₖ μ)
+          (symDesc (P𝚫ₖ ʻₖ lam) fun μ => M ↾ₖ lam ∈ₖ μ)) (symDesc (P𝚫ₖ ʻₖ (κ ∪ₖ lam)) fun μ => M ∈ₖ μ))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedL (qthm_withRed (h Λ̇ₖ Λ̇ₖ Λₖ taggedCls))
+      (qcdomNullPut (Kind.ext_eqL (Arg.isKind _) _) (qturnUnder (qoffJoinR _)))
+      (qselsNull (qput qgivenRNull) qnullIs0 (qoffJoinR _)) (qsyl (QL.t3_27 _ _) (qselsNeedsCls _ _ _)))
+/-- ✱80·66 is not a theorem for every Lean function κ of the type of a class of classes, in any system: at λ = Λ and
+    with Λ̇ for the relations, if no φ! gives κ, then κ ∪ λ = Λ, and the hypothesis and the left member of the
+    equivalence hold; the right, which is about P_Δ'κ, asserts that some φ! gives κ. -/
+theorem not_qthm_star80_66_without_given_κ (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (M : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl))
+        (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (κ ∩ₖ lam =ₖ Λₖ) (iff (symDesc (P𝚫ₖ ʻₖ (κ ∪ₖ lam)) fun μ => M ∈ₖ μ)
+          (symEx fun R => symEx fun T => QF.and (QF.and (symDesc (P𝚫ₖ ʻₖ κ) fun μ => R ∈ₖ μ)
+            (symDesc (P𝚫ₖ ʻₖ lam) fun μ => T ∈ₖ μ)) (M =ₖ R ⊍ₖ T)))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedR (qthm_withRed (h Λ̇ₖ Λ̇ₖ taggedCls Λₖ)) (qoffMeetCls _ _)
+      (qselsNull (qput qgivenRNull) qnullIs0 (qoffJoin _))
+      (qexGives fun _ => qexGives fun _ => (qsyl (QL.t3_26 _ _) (qsyl (QL.t3_26 _ _) (qselsNeedsCls _ _ _)))))
+/-- ✱80·66 is not a theorem for every Lean function λ of the type of a class of classes, in any system: at κ = Λ and
+    with Λ̇ for the relations, if no φ! gives λ, then κ ∪ λ = Λ, and the hypothesis and the left member of the
+    equivalence hold; the right, which is about P_Δ'λ, asserts that some φ! gives λ. -/
+theorem not_qthm_star80_66_without_given_lambda (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (M : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl))
+        (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (κ ∩ₖ lam =ₖ Λₖ) (iff (symDesc (P𝚫ₖ ʻₖ (κ ∪ₖ lam)) fun μ => M ∈ₖ μ)
+          (symEx fun R => symEx fun T => QF.and (QF.and (symDesc (P𝚫ₖ ʻₖ κ) fun μ => R ∈ₖ μ)
+            (symDesc (P𝚫ₖ ʻₖ lam) fun μ => T ∈ₖ μ)) (M =ₖ R ⊍ₖ T)))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedR (qthm_withRed (h Λ̇ₖ Λ̇ₖ Λₖ taggedCls)) (qnullMeetCls _)
+      (qselsNull (qput qgivenRNull) qnullIs0 (qoffJoinR _))
+      (qexGives fun _ => qexGives fun _ => (qsyl (QL.t3_26 _ _) (qsyl (QL.t3_27 _ _) (qselsNeedsCls _ _ _)))))
+/-- ✱80·67 is not a theorem for every Lean function κ of the type of a class of classes, in any system: at λ = Λ and
+    with Λ̇ for the relations, if no φ! gives κ, then κ ∪ λ = Λ, and the hypothesis and, with M = Λ̇ ⊍ Λ̇, the right
+    member of the equivalence hold; the left, which is about P_Δ'κ, asserts that some φ! gives κ. -/
+theorem not_qthm_star80_67_without_given_κ (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (R : Sym tagModel.den (.rel cl cl)) (T : Sym tagModel.den (.rel cl cl))
+        (κ : Sym tagModel.den (.cls cl)) (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (κ ∩ₖ lam =ₖ Λₖ) (iff (QF.and (symDesc (P𝚫ₖ ʻₖ κ) fun μ => R ∈ₖ μ)
+          (symDesc (P𝚫ₖ ʻₖ lam) fun μ => T ∈ₖ μ)) (symEx fun M => QF.and
+            (QF.and (symDesc (P𝚫ₖ ʻₖ (κ ∪ₖ lam)) fun μ => M ∈ₖ μ) (R =ₖ M ↾ₖ κ)) (T =ₖ M ↾ₖ lam)))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedL (qthm_withRed (h Λ̇ₖ Λ̇ₖ Λ̇ₖ taggedCls Λₖ)) (qoffMeetCls _ _)
+      (qjoinedIn (qselsNull (qput qgivenRNull) (qnullSum Λₖ).1 (qoffJoin _)) (qturnUnder (qnullSum _).2)
+      (qturnUnder (qnullSum _).2))
+      (qsyl (QL.t3_26 _ _) (qselsNeedsCls _ _ _)))
+/-- ✱80·67 is not a theorem for every Lean function λ of the type of a class of classes, in any system: at κ = Λ and
+    with Λ̇ for the relations, if no φ! gives λ, then κ ∪ λ = Λ, and the hypothesis and, with M = Λ̇ ⊍ Λ̇, the right
+    member of the equivalence hold; the left, which is about P_Δ'λ, asserts that some φ! gives λ. -/
+theorem not_qthm_star80_67_without_given_lambda (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (R : Sym tagModel.den (.rel cl cl)) (T : Sym tagModel.den (.rel cl cl))
+        (κ : Sym tagModel.den (.cls cl)) (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (κ ∩ₖ lam =ₖ Λₖ) (iff (QF.and (symDesc (P𝚫ₖ ʻₖ κ) fun μ => R ∈ₖ μ)
+          (symDesc (P𝚫ₖ ʻₖ lam) fun μ => T ∈ₖ μ)) (symEx fun M => QF.and
+            (QF.and (symDesc (P𝚫ₖ ʻₖ (κ ∪ₖ lam)) fun μ => M ∈ₖ μ) (R =ₖ M ↾ₖ κ)) (T =ₖ M ↾ₖ lam)))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedL (qthm_withRed (h Λ̇ₖ Λ̇ₖ Λ̇ₖ Λₖ taggedCls)) (qnullMeetCls _)
+      (qjoinedIn (qselsNull (qput qgivenRNull) (qnullSum Λₖ).1 (qoffJoinR _)) (qturnUnder (qnullSum _).2)
+      (qturnUnder (qnullSum _).2))
+      (qsyl (QL.t3_27 _ _) (qselsNeedsCls _ _ _)))
+/-- ✱80·69 is not a theorem for every Lean function κ of the type of a class of classes, in any system: at P = Λ̇ and λ
+    = Λ, if no φ! gives κ, then κ ∪ λ = Λ and the left member holds; the right, which is about P_Δ'κ, asserts that some
+    φ! gives κ. -/
+theorem not_qthm_star80_69_without_given_κ (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl)) (lam : Sym tagModel.den (.cls cl)),
+      QThm S (iff (symDesc (P𝚫ₖ ʻₖ (κ ∪ₖ lam)) fun μ => ∃!ₖ μ) (QF.and (symDesc (P𝚫ₖ ʻₖ κ) fun μ => ∃!ₖ μ)
+          (symDesc (P𝚫ₖ ʻₖ lam) fun μ => ∃!ₖ μ))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedImp (qiffMp (qthm_withRed (h Λ̇ₖ taggedCls Λₖ)))
+      (qsyl (QL.t3_26 _ _) (qselsNeedsCls _ _ _)) (qdescHas (qselsNull (qput qgivenRNull) qnullIs0 (qoffJoin _))))
+/-- ✱80·69 is not a theorem for every Lean function λ of the type of a class of classes, in any system: at P = Λ̇ and κ
+    = Λ, if no φ! gives λ, then κ ∪ λ = Λ and the left member holds; the right, which is about P_Δ'λ, asserts that some
+    φ! gives λ. -/
+theorem not_qthm_star80_69_without_given_lambda (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl)) (lam : Sym tagModel.den (.cls cl)),
+      QThm S (iff (symDesc (P𝚫ₖ ʻₖ (κ ∪ₖ lam)) fun μ => ∃!ₖ μ) (QF.and (symDesc (P𝚫ₖ ʻₖ κ) fun μ => ∃!ₖ μ)
+          (symDesc (P𝚫ₖ ʻₖ lam) fun μ => ∃!ₖ μ))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedImp (qiffMp (qthm_withRed (h Λ̇ₖ Λₖ taggedCls)))
+      (qsyl (QL.t3_27 _ _) (qselsNeedsCls _ _ _)) (qdescHas (qselsNull (qput qgivenRNull) qnullIs0 (qoffJoinR _))))
+/-- ✱80·7 is not a theorem for every Lean function κ of the type of a class of classes, in any system: at λ = Λ and with
+    Λ̇ for the relations, if no φ! gives κ, then κ ∪ λ = Λ and the hypothesis holds, and the consequent, which is about
+    P_Δ'κ, asserts that some φ! gives κ. -/
+theorem not_qthm_star80_7_without_given_κ (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (Q : Sym tagModel.den (.rel cl cl)) (M : Sym tagModel.den (.rel cl cl))
+        (κ : Sym tagModel.den (.cls cl)) (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (QF.and (QF.and (QF.and (symDesc (ᗡₖ ʻₖ P) fun γ => symDesc (ᗡₖ ʻₖ Q) fun δ => γ ∩ₖ δ =ₖ Λₖ)
+          (symDesc (ᗡₖ ʻₖ P) fun γ => κ ⊂ₖ γ)) (symDesc (ᗡₖ ʻₖ Q) fun γ => lam ⊂ₖ γ))
+            (symDesc ((P ⊍ₖ Q)𝚫ₖ ʻₖ (κ ∪ₖ lam)) fun μ => M ∈ₖ μ)) (QF.and (symDesc (P𝚫ₖ ʻₖ κ) fun μ => M ∩̇ₖ ∸ₖQ ∈ₖ μ)
+              (symDesc (Q𝚫ₖ ʻₖ lam) fun μ => M ∩̇ₖ ∸ₖP ∈ₖ μ))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedImp (qthm_withRed (h Λ̇ₖ Λ̇ₖ Λ̇ₖ taggedCls Λₖ))
+      (qsyl (QL.t3_26 _ _) (qselsNeedsCls _ _ _)) (qcomp (qcomp (qcomp qcdomNulls (qoffSides _).2) (qput qnullIn.2))
+      (qselsNull (qput (qgivenRUnion _ _)) qnullIs0 (qoffJoin _))))
+/-- ✱80·7 is not a theorem for every Lean function λ of the type of a class of classes, in any system: at κ = Λ and with
+    Λ̇ for the relations, if no φ! gives λ, then κ ∪ λ = Λ and the hypothesis holds, and the consequent, which is about
+    Q_Δ'λ, asserts that some φ! gives λ. -/
+theorem not_qthm_star80_7_without_given_lambda (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (Q : Sym tagModel.den (.rel cl cl)) (M : Sym tagModel.den (.rel cl cl))
+        (κ : Sym tagModel.den (.cls cl)) (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (QF.and (QF.and (QF.and (symDesc (ᗡₖ ʻₖ P) fun γ => symDesc (ᗡₖ ʻₖ Q) fun δ => γ ∩ₖ δ =ₖ Λₖ)
+          (symDesc (ᗡₖ ʻₖ P) fun γ => κ ⊂ₖ γ)) (symDesc (ᗡₖ ʻₖ Q) fun γ => lam ⊂ₖ γ))
+            (symDesc ((P ⊍ₖ Q)𝚫ₖ ʻₖ (κ ∪ₖ lam)) fun μ => M ∈ₖ μ)) (QF.and (symDesc (P𝚫ₖ ʻₖ κ) fun μ => M ∩̇ₖ ∸ₖQ ∈ₖ μ)
+              (symDesc (Q𝚫ₖ ʻₖ lam) fun μ => M ∩̇ₖ ∸ₖP ∈ₖ μ))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedImp (qthm_withRed (h Λ̇ₖ Λ̇ₖ Λ̇ₖ Λₖ taggedCls))
+      (qsyl (QL.t3_27 _ _) (qselsNeedsCls _ _ _)) (qcomp (qcomp (qcomp qcdomNulls (qput qnullIn.2)) (qoffSides _).2)
+      (qselsNull (qput (qgivenRUnion _ _)) qnullIs0 (qoffJoinR _))))
+/-- ✱80·71 is not a theorem for every Lean function M of the type of a relation between classes, in any system: at P = Q
+    = Λ̇ and κ = λ = Λ, if no φ! gives M, then M ∸ Q = Λ̇ and M ∸ P = Λ̇, and the hypothesis holds; the consequent, M ∈
+    (P ⊍ Q)_Δ'(κ ∪ λ), asserts that some φ! gives M. -/
+theorem not_qthm_star80_71_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (Q : Sym tagModel.den (.rel cl cl)) (M : Sym tagModel.den (.rel cl cl))
+        (κ : Sym tagModel.den (.cls cl)) (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (QF.and (QF.and (symDesc (ᗡₖ ʻₖ P) fun γ => symDesc (ᗡₖ ʻₖ Q) fun δ => γ ∩ₖ δ =ₖ Λₖ)
+          (symDesc (P𝚫ₖ ʻₖ κ) fun μ => M ∩̇ₖ ∸ₖQ ∈ₖ μ)) (symDesc (Q𝚫ₖ ʻₖ lam) fun μ => M ∩̇ₖ ∸ₖP ∈ₖ μ))
+            (symDesc ((P ⊍ₖ Q)𝚫ₖ ʻₖ (κ ∪ₖ lam)) fun μ => M ∈ₖ μ)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (qneedImp (qthm_withRed (h Λ̇ₖ Λ̇ₖ taggedRel Λₖ Λₖ)) (qdescOut _ fun _ => qmemGiven _ _)
+      (qcomp (qcomp qcdomNulls (qselsNull (qput qgivenRNull) (qoffMeetRel _ _) qclsNull0))
+        (qselsNull (qput qgivenRNull) (qoffMeetRel _ _) qclsNull0)))
+/-- ✱80·72 is not a theorem for every Lean function M of the type of a relation between classes, in any system: at P = Q
+    = Λ̇ and κ = λ = Λ, if no φ! gives M, then M ∸ Q = Λ̇ and M ∸ P = Λ̇, and the right member of the equivalence holds;
+    the left asserts that some φ! gives M. -/
+theorem not_qthm_star80_72_without_given_M (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (Q : Sym tagModel.den (.rel cl cl)) (M : Sym tagModel.den (.rel cl cl))
+        (κ : Sym tagModel.den (.cls cl)) (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (QF.and (QF.and (symDesc (ᗡₖ ʻₖ P) fun γ => symDesc (ᗡₖ ʻₖ Q) fun δ => γ ∩ₖ δ =ₖ Λₖ)
+          (symDesc (ᗡₖ ʻₖ P) fun γ => κ ⊂ₖ γ)) (symDesc (ᗡₖ ʻₖ Q) fun γ => lam ⊂ₖ γ))
+            (iff (symDesc ((P ⊍ₖ Q)𝚫ₖ ʻₖ (κ ∪ₖ lam)) fun μ => M ∈ₖ μ) (QF.and
+              (symDesc (P𝚫ₖ ʻₖ κ) fun μ => M ∩̇ₖ ∸ₖQ ∈ₖ μ) (symDesc (Q𝚫ₖ ʻₖ lam) fun μ => M ∩̇ₖ ∸ₖP ∈ₖ μ)))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (qneedL (qthm_withRed (h Λ̇ₖ Λ̇ₖ taggedRel Λₖ Λₖ))
+      (qcomp (qcomp qcdomNulls (qput qnullIn.2)) (qput qnullIn.2))
+      (qcomp (qselsNull (qput qgivenRNull) (qoffMeetRel _ _) qclsNull0)
+        (qselsNull (qput qgivenRNull) (qoffMeetRel _ _) qclsNull0)) (qdescOut _ fun _ => qmemGiven _ _))
+/-- ✱80·72 is not a theorem for every Lean function κ of the type of a class of classes, in any system: at λ = Λ and
+    with Λ̇ for the relations, if no φ! gives κ, then κ ∪ λ = Λ, and the hypothesis and the left member of the
+    equivalence hold; the right, which is about P_Δ'κ, asserts that some φ! gives κ. -/
+theorem not_qthm_star80_72_without_given_κ (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (Q : Sym tagModel.den (.rel cl cl)) (M : Sym tagModel.den (.rel cl cl))
+        (κ : Sym tagModel.den (.cls cl)) (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (QF.and (QF.and (symDesc (ᗡₖ ʻₖ P) fun γ => symDesc (ᗡₖ ʻₖ Q) fun δ => γ ∩ₖ δ =ₖ Λₖ)
+          (symDesc (ᗡₖ ʻₖ P) fun γ => κ ⊂ₖ γ)) (symDesc (ᗡₖ ʻₖ Q) fun γ => lam ⊂ₖ γ))
+            (iff (symDesc ((P ⊍ₖ Q)𝚫ₖ ʻₖ (κ ∪ₖ lam)) fun μ => M ∈ₖ μ) (QF.and
+              (symDesc (P𝚫ₖ ʻₖ κ) fun μ => M ∩̇ₖ ∸ₖQ ∈ₖ μ) (symDesc (Q𝚫ₖ ʻₖ lam) fun μ => M ∩̇ₖ ∸ₖP ∈ₖ μ)))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedR (qthm_withRed (h Λ̇ₖ Λ̇ₖ Λ̇ₖ taggedCls Λₖ))
+      (qcomp (qcomp qcdomNulls (qoffSides _).2) (qput qnullIn.2)) (qselsNull (qput (qgivenRUnion _ _)) qnullIs0
+        (qoffJoin _))
+      (qsyl (QL.t3_26 _ _) (qselsNeedsCls _ _ _)))
+/-- ✱80·72 is not a theorem for every Lean function λ of the type of a class of classes, in any system: at κ = Λ and
+    with Λ̇ for the relations, if no φ! gives λ, then κ ∪ λ = Λ, and the hypothesis and the left member of the
+    equivalence hold; the right, which is about Q_Δ'λ, asserts that some φ! gives λ. -/
+theorem not_qthm_star80_72_without_given_lambda (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (Q : Sym tagModel.den (.rel cl cl)) (M : Sym tagModel.den (.rel cl cl))
+        (κ : Sym tagModel.den (.cls cl)) (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (QF.and (QF.and (symDesc (ᗡₖ ʻₖ P) fun γ => symDesc (ᗡₖ ʻₖ Q) fun δ => γ ∩ₖ δ =ₖ Λₖ)
+          (symDesc (ᗡₖ ʻₖ P) fun γ => κ ⊂ₖ γ)) (symDesc (ᗡₖ ʻₖ Q) fun γ => lam ⊂ₖ γ))
+            (iff (symDesc ((P ⊍ₖ Q)𝚫ₖ ʻₖ (κ ∪ₖ lam)) fun μ => M ∈ₖ μ) (QF.and
+              (symDesc (P𝚫ₖ ʻₖ κ) fun μ => M ∩̇ₖ ∸ₖQ ∈ₖ μ) (symDesc (Q𝚫ₖ ʻₖ lam) fun μ => M ∩̇ₖ ∸ₖP ∈ₖ μ)))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedR (qthm_withRed (h Λ̇ₖ Λ̇ₖ Λ̇ₖ Λₖ taggedCls))
+      (qcomp (qcomp qcdomNulls (qput qnullIn.2)) (qoffSides _).2) (qselsNull (qput (qgivenRUnion _ _)) qnullIs0
+        (qoffJoinR _))
+      (qsyl (QL.t3_27 _ _) (qselsNeedsCls _ _ _)))
+/-- ✱80·73 is not a theorem for every Lean function P of the type of a relation between classes, in any system: at κ = λ
+    = Λ, Q = P ↾ κ and R = P ↾ λ the hypothesis holds, and the consequent, which is about P_Δ'(κ ∪ λ), asserts that some
+    φ! gives P. -/
+theorem not_qthm_star80_73_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (Q : Sym tagModel.den (.rel cl cl)) (R : Sym tagModel.den (.rel cl cl))
+        (κ : Sym tagModel.den (.cls cl)) (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (QF.and (Q =ₖ P ↾ₖ κ) (R =ₖ P ↾ₖ lam)) (symDesc (P𝚫ₖ ʻₖ (κ ∪ₖ lam)) fun μ => symDesc
+          ((Q ⊍ₖ R)𝚫ₖ ʻₖ (κ ∪ₖ lam)) fun ν => μ =ₖ ν)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (QThm.mp (qandI ((Arg.isKind _).reflX (qgivenLimCdom _ _))
+      ((Arg.isKind _).reflX (qgivenLimCdom _ _))) (qthm_withRed (h taggedRel (taggedRel ↾ₖ Λₖ) (taggedRel ↾ₖ Λₖ)
+        Λₖ Λₖ))) (qselsNeedsRel _ _ _))
+/-- ✱80·731 is not a theorem for every Lean function κ of the type of a class of classes, in any system: at P = Λ̇, Q =
+    P ↾ κ, R = P ↾ λ and λ = Λ, if no φ! gives κ, then κ ∪ λ = Λ and the hypothesis holds, and the consequent asserts
+    that one does. -/
+theorem not_qthm_star80_731_without_given_κ (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (Q : Sym tagModel.den (.rel cl cl)) (R : Sym tagModel.den (.rel cl cl))
+        (κ : Sym tagModel.den (.cls cl)) (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (QF.and (QF.and (Q =ₖ P ↾ₖ κ) (R =ₖ P ↾ₖ lam)) (symDesc (ᗡₖ ʻₖ P) fun γ => κ ∪ₖ lam ⊂ₖ γ))
+          (QF.and (symDesc (ᗡₖ ʻₖ Q) fun γ => κ =ₖ γ) (symDesc (ᗡₖ ʻₖ R) fun γ => lam =ₖ γ))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedImp (qthm_withRed (h Λ̇ₖ (Λ̇ₖ ↾ₖ taggedCls) (Λ̇ₖ ↾ₖ Λₖ) taggedCls Λₖ))
+      (qsyl (QL.t3_26 _ _) (qdescOut _ fun _ => qeqGivenL _ _)) (qcomp (qput
+        (qandI ((Arg.isKind _).reflX (qgivenLimCdom _ _))
+      ((Arg.isKind _).reflX (qgivenLimCdom _ _)))) (qcdomNullPut (qextSubR _) (qsubOfEq (qoffJoin _)))))
+/-- ✱80·731 is not a theorem for every Lean function λ of the type of a class of classes, in any system: at P = Λ̇, Q =
+    P ↾ κ, R = P ↾ λ and κ = Λ, if no φ! gives λ, then κ ∪ λ = Λ and the hypothesis holds, and the consequent asserts
+    that one does. -/
+theorem not_qthm_star80_731_without_given_lambda (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (Q : Sym tagModel.den (.rel cl cl)) (R : Sym tagModel.den (.rel cl cl))
+        (κ : Sym tagModel.den (.cls cl)) (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (QF.and (QF.and (Q =ₖ P ↾ₖ κ) (R =ₖ P ↾ₖ lam)) (symDesc (ᗡₖ ʻₖ P) fun γ => κ ∪ₖ lam ⊂ₖ γ))
+          (QF.and (symDesc (ᗡₖ ʻₖ Q) fun γ => κ =ₖ γ) (symDesc (ᗡₖ ʻₖ R) fun γ => lam =ₖ γ))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedImp (qthm_withRed (h Λ̇ₖ (Λ̇ₖ ↾ₖ Λₖ) (Λ̇ₖ ↾ₖ taggedCls) Λₖ taggedCls))
+      (qsyl (QL.t3_27 _ _) (qdescOut _ fun _ => qeqGivenL _ _)) (qcomp (qput
+        (qandI ((Arg.isKind _).reflX (qgivenLimCdom _ _))
+      ((Arg.isKind _).reflX (qgivenLimCdom _ _)))) (qcdomNullPut (qextSubR _) (qsubOfEq (qoffJoinR _)))))
+/-- ✱80·75 is not a theorem for every Lean function κ of the type of a class of classes, in any system: at λ = Λ and
+    with Λ̇ for the relations, if no φ! gives κ, then κ ∪ λ = Λ and the hypothesis holds, and the consequent, which is
+    about P_Δ'κ, asserts that some φ! gives κ. -/
+theorem not_qthm_star80_75_without_given_κ (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (M : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl))
+        (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (QF.and (κ ∩ₖ lam =ₖ Λₖ) (symDesc (P𝚫ₖ ʻₖ (κ ∪ₖ lam)) fun μ => M ∈ₖ μ))
+          (QF.and (symDesc (P𝚫ₖ ʻₖ κ) fun μ => M ∩̇ₖ ∸ₖ(P ↾ₖ lam) ∈ₖ μ)
+            (symDesc (P𝚫ₖ ʻₖ lam) fun μ => M ∩̇ₖ ∸ₖ(P ↾ₖ κ) ∈ₖ μ))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedImp (qthm_withRed (h Λ̇ₖ Λ̇ₖ taggedCls Λₖ))
+      (qsyl (QL.t3_26 _ _) (qselsNeedsCls _ _ _)) (qcomp (qoffMeetCls _ _)
+        (qselsNull (qput qgivenRNull) qnullIs0 (qoffJoin _))))
+/-- ✱80·75 is not a theorem for every Lean function λ of the type of a class of classes, in any system: at κ = Λ and
+    with Λ̇ for the relations, if no φ! gives λ, then κ ∪ λ = Λ and the hypothesis holds, and the consequent, which is
+    about P_Δ'λ, asserts that some φ! gives λ. -/
+theorem not_qthm_star80_75_without_given_lambda (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (M : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl))
+        (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (QF.and (κ ∩ₖ lam =ₖ Λₖ) (symDesc (P𝚫ₖ ʻₖ (κ ∪ₖ lam)) fun μ => M ∈ₖ μ))
+          (QF.and (symDesc (P𝚫ₖ ʻₖ κ) fun μ => M ∩̇ₖ ∸ₖ(P ↾ₖ lam) ∈ₖ μ)
+            (symDesc (P𝚫ₖ ʻₖ lam) fun μ => M ∩̇ₖ ∸ₖ(P ↾ₖ κ) ∈ₖ μ))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedImp (qthm_withRed (h Λ̇ₖ Λ̇ₖ Λₖ taggedCls))
+      (qsyl (QL.t3_27 _ _) (qselsNeedsCls _ _ _)) (qcomp (qnullMeetCls _)
+        (qselsNull (qput qgivenRNull) qnullIs0 (qoffJoinR _))))
+/-- ✱80·761 is not a theorem for every Lean function λ of the type of a class of classes, in any system: at P = M = R =
+    Λ̇ and κ = Λ, if no φ! gives λ, then κ ∪ λ = Λ and the hypothesis holds, and the consequent, which is about P_Δ'λ,
+    asserts that some φ! gives λ. -/
+theorem not_qthm_star80_761_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (R : Sym tagModel.den (.rel cl cl)) (M : Sym tagModel.den (.rel cl cl))
+        (κ : Sym tagModel.den (.cls cl)) (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (QF.and (QF.and (QF.and (κ ∩ₖ lam =ₖ Λₖ) (symDesc (P𝚫ₖ ʻₖ (κ ∪ₖ lam)) fun μ => M ∈ₖ μ))
+          (symDesc (P𝚫ₖ ʻₖ κ) fun μ => R ∈ₖ μ)) (R ⪽ₖ M)) (symDesc (P𝚫ₖ ʻₖ lam) fun μ => M ∩̇ₖ ∸ₖR ∈ₖ μ)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedImp (qthm_withRed (h Λ̇ₖ Λ̇ₖ Λ̇ₖ Λₖ taggedCls)) (qselsNeedsCls _ _ _)
+      (qcomp (qcomp (qcomp (qnullMeetCls _) (qselsNull (qput qgivenRNull) qnullIs0 (qoffJoinR _)))
+        (qselsNull (qput qgivenRNull) qnullIs0 qclsNull0))
+      (qput (qsym23_42 _))))
+/-- ✱80·77 is not a theorem for every Lean function R of the type of a relation between classes, in any system: at P = M
+    = Λ̇ and κ = μ = Λ, if no φ! gives R, then R ⪽ M and the hypothesis hold; the consequent, R ∈ P_Δ'κ, asserts that
+    some φ! gives R. -/
+theorem not_qthm_star80_77_without_given_R (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (R : Sym tagModel.den (.rel cl cl)) (M : Sym tagModel.den (.rel cl cl))
+        (κ : Sym tagModel.den (.cls cl)) (μ : Sym tagModel.den (.cls cl)),
+      QThm S (imp (QF.and (QF.and (QF.and (symDesc (P𝚫ₖ ʻₖ μ) fun ν => M ∈ₖ ν)
+          (symDesc (P𝚫ₖ ʻₖ (μ −ₖ κ)) fun ν => M ∩̇ₖ ∸ₖR ∈ₖ ν)) (R ⪽ₖ M)) (κ ⊂ₖ μ))
+            (symDesc (P𝚫ₖ ʻₖ κ) fun ν => R ∈ₖ ν)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (qneedImp (qthm_withRed (h Λ̇ₖ taggedRel Λ̇ₖ Λₖ Λₖ)) (qdescOut _ fun _ => qmemGiven _ _)
+      (qcomp (qcomp (qcomp (qselsNull (qput qgivenRNull) qnullIs0 qclsNull0)
+      (qselsNull (qput qgivenRNull) (qnullMeet _) (qnullMeetCls _))) (qoffSub _ _)) (qput (qsym22_42 _))))
+/-- ✱80·77 is not a theorem for every Lean function κ of the type of a class of classes, in any system: at P = M = R =
+    Λ̇ and μ = Λ, if no φ! gives κ, then κ ⊂ μ and the hypothesis hold, and the consequent, which is about P_Δ'κ,
+    asserts that some φ! gives κ. -/
+theorem not_qthm_star80_77_without_given_κ (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (R : Sym tagModel.den (.rel cl cl)) (M : Sym tagModel.den (.rel cl cl))
+        (κ : Sym tagModel.den (.cls cl)) (μ : Sym tagModel.den (.cls cl)),
+      QThm S (imp (QF.and (QF.and (QF.and (symDesc (P𝚫ₖ ʻₖ μ) fun ν => M ∈ₖ ν)
+          (symDesc (P𝚫ₖ ʻₖ (μ −ₖ κ)) fun ν => M ∩̇ₖ ∸ₖR ∈ₖ ν)) (R ⪽ₖ M)) (κ ⊂ₖ μ))
+            (symDesc (P𝚫ₖ ʻₖ κ) fun ν => R ∈ₖ ν)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedImp (qthm_withRed (h Λ̇ₖ Λ̇ₖ Λ̇ₖ taggedCls Λₖ)) (qselsNeedsCls _ _ _)
+      (qcomp (qcomp (qcomp (qselsNull (qput qgivenRNull) qnullIs0 qclsNull0)
+      (qselsNull (qput qgivenRNull) (qnullMeet _) (qnullMeetCls _))) (qput (qsym23_42 _))) (qnoMembers _ _)))
+/-- ✱80·771 is not a theorem for every Lean function R of the type of a relation between classes, in any system: at P =
+    M = Λ̇ and κ = λ = Λ, if no φ! gives R, then R ⪽ M and the hypothesis hold; the consequent, R ∈ P_Δ'κ, asserts that
+    some φ! gives R. -/
+theorem not_qthm_star80_771_without_given_R (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (R : Sym tagModel.den (.rel cl cl)) (M : Sym tagModel.den (.rel cl cl))
+        (κ : Sym tagModel.den (.cls cl)) (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (QF.and (QF.and (QF.and (κ ∩ₖ lam =ₖ Λₖ) (symDesc (P𝚫ₖ ʻₖ (κ ∪ₖ lam)) fun μ => M ∈ₖ μ))
+          (symDesc (P𝚫ₖ ʻₖ lam) fun μ => M ∩̇ₖ ∸ₖR ∈ₖ μ)) (R ⪽ₖ M)) (symDesc (P𝚫ₖ ʻₖ κ) fun μ => R ∈ₖ μ)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (qneedImp (qthm_withRed (h Λ̇ₖ taggedRel Λ̇ₖ Λₖ Λₖ)) (qdescOut _ fun _ => qmemGiven _ _)
+      (qcomp (qcomp (qcomp (qnullMeetCls _) (qselsNull (qput qgivenRNull) qnullIs0 (qput (qsym22_56 qgivenNull))))
+      (qselsNull (qput qgivenRNull) (qnullMeet _) qclsNull0)) (qoffSub _ _)))
+/-- ✱80·771 is not a theorem for every Lean function κ of the type of a class of classes, in any system: at P = M = R =
+    Λ̇ and λ = Λ, if no φ! gives κ, then κ ∪ λ = Λ and the hypothesis holds, and the consequent, which is about P_Δ'κ,
+    asserts that some φ! gives κ. -/
+theorem not_qthm_star80_771_without_given_κ (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (R : Sym tagModel.den (.rel cl cl)) (M : Sym tagModel.den (.rel cl cl))
+        (κ : Sym tagModel.den (.cls cl)) (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (QF.and (QF.and (QF.and (κ ∩ₖ lam =ₖ Λₖ) (symDesc (P𝚫ₖ ʻₖ (κ ∪ₖ lam)) fun μ => M ∈ₖ μ))
+          (symDesc (P𝚫ₖ ʻₖ lam) fun μ => M ∩̇ₖ ∸ₖR ∈ₖ μ)) (R ⪽ₖ M)) (symDesc (P𝚫ₖ ʻₖ κ) fun μ => R ∈ₖ μ)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedImp (qthm_withRed (h Λ̇ₖ Λ̇ₖ Λ̇ₖ taggedCls Λₖ)) (qselsNeedsCls _ _ _)
+      (qcomp (qcomp (qcomp (qoffMeetCls _ _) (qselsNull (qput qgivenRNull) qnullIs0 (qoffJoin _)))
+      (qselsNull (qput qgivenRNull) (qnullMeet _) qclsNull0)) (qput (qsym23_42 _))))
+/-- ✱80·82 is not a theorem for every Lean function P of the type of a relation between classes, in any system: at α = Λ
+    and β = V the hypothesis holds, and the consequent, which is about P_Δ'α, asserts that some φ! gives P. -/
+theorem not_qthm_star80_82_without_given_P (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (α : Sym tagModel.den (.cls cl)) (β : Sym tagModel.den (.cls cl)),
+      QThm S (imp (α ≠ₖ β) (symDesc (P𝚫ₖ ʻₖ α) fun μ => symDesc (P𝚫ₖ ʻₖ β) fun ν => μ ∩ₖ ν =ₖ Λₖ)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (QThm.mp (qsym24_1 (k := cl) (tagModel.lam1 fun _ => true))
+      (qthm_withRed (h taggedRel Λₖ 𝐕ₖ))) (qselsNeedsRel _ _ _))
+/-- ✱80·82 is not a theorem for every Lean function α of the type of a class of classes, in any system: at P = Λ̇ and β
+    = Λ, if no φ! gives α, then α ≠ β holds, and the consequent, which is about P_Δ'α, asserts that some φ! gives α. -/
+theorem not_qthm_star80_82_without_given_α (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (α : Sym tagModel.den (.cls cl)) (β : Sym tagModel.den (.cls cl)),
+      QThm S (imp (α ≠ₖ β) (symDesc (P𝚫ₖ ʻₖ α) fun μ => symDesc (P𝚫ₖ ʻₖ β) fun ν => μ ∩ₖ ν =ₖ Λₖ)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedImp (qthm_withRed (h Λ̇ₖ taggedCls Λₖ)) (qselsNeedsCls _ _ _)
+      (QThm.mp (qeqGivenL _ _) (QL.t2_16 _ _)))
+/-- ✱80·82 is not a theorem for every Lean function β of the type of a class of classes, in any system: at P = Λ̇ and α
+    = Λ, if no φ! gives β, then α ≠ β holds, and the consequent, which is about P_Δ'β, asserts that some φ! gives β. -/
+theorem not_qthm_star80_82_without_given_β (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (α : Sym tagModel.den (.cls cl)) (β : Sym tagModel.den (.cls cl)),
+      QThm S (imp (α ≠ₖ β) (symDesc (P𝚫ₖ ʻₖ α) fun μ => symDesc (P𝚫ₖ ʻₖ β) fun ν => μ ∩ₖ ν =ₖ Λₖ)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedImp (qthm_withRed (h Λ̇ₖ Λₖ taggedCls)) (qdescOut _ fun _ => (qselsNeedsCls _ _ _))
+      (QThm.mp (qeqGivenR _ _) (QL.t2_16 _ _)))
+/-- ✱80·84 is not a theorem for every Lean function P of the type of a relation between classes, in any system: at κ =
+    ι'Λ, if no φ! gives P, then P_Δ''κ has no member and the hypothesis holds; the consequent, P_Δ''κ sm κ, gives it
+    one, since Λ is a κ, and so asserts that some φ! gives P. -/
+theorem not_qthm_star80_84_without_given_P (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls (.cls cl))),
+      QThm S (imp (Λₖ ∼∈ₖ P𝚫ₖ ʻʻₖ κ) (symHolds (P𝚫ₖ ʻʻₖ κ) 𝐬𝐦ₖ κ)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (qneedImp (qthm_withRed (h taggedRel (symUnit Λₖ)))
+      (qsyl (qmprIff (qexUnit (qput qgivenNull)) (q73_36 _ _)) (qexGives fun _ =>
+      qsyl (qiffMp (qsym37_1 _ _ _)) (qexGives fun _ => qsyl (QL.t3_27 _ _) (qsyl (qiffMp (qselsAt _ _ _))
+        (qsyl (QL.t3_26 _ _) (QL.t3_26 _ _)))))) (QThm.mp (qsyl (qiffMp (qsym37_1 _ _ _)) (qexGives fun _ =>
+      qsyl (QL.t3_27 _ _) (qsyl (qiffMp (qselsAt _ _ _)) (qsyl (QL.t3_26 _ _) (QL.t3_26 _ _))))) (QL.t2_16 _ _)))
+/-- ✱80·84 is not a theorem for every Lean function κ of the type of a class of classes, in any system: at P = Λ̇, a
+    relation of individuals to individuals, if no φ! gives κ, then P_Δ''κ has no member and the hypothesis holds; the
+    consequent, P_Δ''κ sm κ, asserts that some φ! gives κ. -/
+theorem not_qthm_star80_84_without_given_κ (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel (.ind .ind) (.ind .ind))) (κ : Sym tagModel.den (.cls cl)),
+      QThm S (imp (Λₖ ∼∈ₖ P𝚫ₖ ʻʻₖ κ) (symHolds (P𝚫ₖ ʻʻₖ κ) 𝐬𝐦ₖ κ)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedImp (qthm_withRed (h Λ̇ₖ taggedCls)) (qholdsRight _ _ _)
+      (QThm.mp (qsyl (qiffMp (qsym37_1 _ _ _)) (qexGives fun _ =>
+      qsyl (QL.t3_26 _ _) (qmemGivenR _ _))) (QL.t2_16 _ _)))
+/-- ✱80·92 is not a theorem for every Lean function P of the type of a relation between classes, in any system: at y = Λ
+    and z = V the hypothesis holds, and the consequent, which is about P_Δ'(ι'y ∪ ι'z), asserts that some φ! gives P. -/
+theorem not_qthm_star80_92_without_given_P (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (y : Sym tagModel.den cl) (z : Sym tagModel.den cl),
+      QThm S (imp (y ≠ₖ z) (symDesc (symFnUnion P𝚫ₖ y z) fun μ => 𝐃ₖ ʻʻₖ μ =ₖ fun ξ => symEx fun u => symEx fun v =>
+          QF.and (QF.and (symHolds u P y) (symHolds v P z)) (symDesc (ιₖ ʻₖ u) fun α => symDesc (ιₖ ʻₖ v)
+              fun β => ξ =ₖ α ∪ₖ β))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (QThm.mp (qsym24_1 (k := .ind .ind) ()) (qthm_withRed (h taggedRel Λₖ 𝐕ₖ)))
+      (qsyl (qselsTwoGiven _ _ _ _) (QL.t3_26 _ _)))
+/-- ✱80·92 is not a theorem for every Lean function y of the type of a class of classes, in any system: at P = Λ̇ and z
+    = Λ, if no φ! gives y, then y ≠ z holds, and the consequent, which is about P_Δ'(ι'y ∪ ι'z), asserts that one does.
+    -/
+theorem not_qthm_star80_92_without_given_y (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl (.cls cl))) (y : Sym tagModel.den ((.cls cl)))
+        (z : Sym tagModel.den ((.cls cl))),
+      QThm S (imp (y ≠ₖ z) (symDesc (symFnUnion P𝚫ₖ y z) fun μ => 𝐃ₖ ʻʻₖ μ =ₖ fun ξ => symEx fun u => symEx fun v =>
+          QF.and (QF.and (symHolds u P y) (symHolds v P z)) (symDesc (ιₖ ʻₖ u) fun α => symDesc (ιₖ ʻₖ v)
+              fun β => ξ =ₖ α ∪ₖ β))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedImp (qthm_withRed (h Λ̇ₖ taggedCls Λₖ))
+      (qsyl (qselsTwoGiven _ _ _ _) (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _)))
+      (QThm.mp (qeqGivenL _ _) (QL.t2_16 _ _)))
+/-- ✱80·92 is not a theorem for every Lean function z of the type of a class of classes, in any system: at P = Λ̇ and y
+    = Λ, if no φ! gives z, then y ≠ z holds, and the consequent, which is about P_Δ'(ι'y ∪ ι'z), asserts that one does.
+    -/
+theorem not_qthm_star80_92_without_given_z (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl (.cls cl))) (y : Sym tagModel.den ((.cls cl)))
+        (z : Sym tagModel.den ((.cls cl))),
+      QThm S (imp (y ≠ₖ z) (symDesc (symFnUnion P𝚫ₖ y z) fun μ => 𝐃ₖ ʻʻₖ μ =ₖ fun ξ => symEx fun u => symEx fun v =>
+          QF.and (QF.and (symHolds u P y) (symHolds v P z)) (symDesc (ιₖ ʻₖ u) fun α => symDesc (ιₖ ʻₖ v)
+              fun β => ξ =ₖ α ∪ₖ β))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedImp (qthm_withRed (h Λ̇ₖ Λₖ taggedCls))
+      (qsyl (qselsTwoGiven _ _ _ _) (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)))
+      (QThm.mp (qeqGivenR _ _) (QL.t2_16 _ _)))
+/-- ✱80·94 is not a theorem for every Lean function β of the type of a class of classes, in any system: at P = Λ ↓ Λ and
+    z = Λ, if no φ! gives β, then β ∪ ι'z = ι'z and the left member holds, since P is a selection from ι'z; the right,
+    which is about P_Δ'β, asserts that some φ! gives β. -/
+theorem not_qthm_star80_94_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (β : Sym tagModel.den (.cls cl)) (z : Sym tagModel.den cl),
+      QThm S (iff (symDesc (symFnVia P𝚫ₖ (fun α => β ∪ₖ α) (ιₖ ʻₖ z)) fun μ => ∃!ₖ μ)
+          (QF.and (symDesc (P𝚫ₖ ʻₖ β) fun μ => ∃!ₖ μ) (symDesc (ᗡₖ ʻₖ P) fun γ => z ∈ₖ γ))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedImp (qiffMp (qthm_withRed (h (symPair Λₖ Λₖ) taggedCls Λₖ)))
+      (qsyl (QL.t3_26 _ _) (qselsNeedsCls _ _ _)) (qoffPair _ qgivenNull qgivenNull))
+end CounterModels
 end PM
