@@ -21,7 +21,7 @@ import PM.Star80
   on P and κ, ✱81·212 on P, κ and μ, and ✱81·31 on P, Q and κ. In each the proposition implies, for some values of the
   other letters, that some φ! gives the letter. In the other ten R ∈ P_Δ'κ,
   μ ∈ D''P_Δ'κ, μ ∈ D''P_Δ'(κ − ι'y) or μ ∩ P⃗'y ∈ 1 stands in the hypothesis, and nothing is asked of the letters.
-  Without its premises none of the eight is a theorem for every Lean function in the place of the letter (the
+  Without the premises on any of its letters none of the eight is a theorem for every Lean function in their place (the
   counter-models at the end, one for each of the 18 letters). For relations between terms and classes of terms each of
   the premises is a theorem; two such cases are in `check_star81_terms`.
 
@@ -64,8 +64,8 @@ theorem q81_1 [Reducibility S] {P : Sym V (.rel k l)} (hP : QThm S (symGiven P))
       qoneBoth (qselsOne h) (qsyl (qcomp (QL.t3_26 _ _) (qselsLim h))
         (q71_221 _ ((Arg.isKind (.rel k l)).red_p φ)))) (QL.t3_3 _ _ _))
     (qput (((qrelSels hP).is hκ).at (qextSubL _)))
-/-- From P ↾ κ ∈ Cls → 1 and R ∈ P_Δ'κ under H: R ∈ Cls → 1 under H (✱80·291, ✱71·221). With ✱80·14 this is ✱81·1 for
-    one R. -/
+/-- From P ↾ κ ∈ Cls → 1 and R ∈ P_Δ'κ under H: R ∈ Cls → 1 under H, by the lines of ✱80·291 and ✱71·221. With
+    ✱80·14 this is ✱81·1 for one R. -/
 theorem qselsMany [Reducibility S] {H : QF V} {P R : Sym V (.rel k l)} {κ : Sym V (.cls l)}
     (m : QThm S (imp H (P ↾ₖ κ ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ))) (h : QThm S (imp H (symDesc (P𝚫ₖ ʻₖ κ) fun ν => R ∈ₖ ν))) :
     QThm S (imp H (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ)) := qoneClsSubR (qsyl (qselsOne h) (qmemGiven R _)) m (qselsLim h)
@@ -81,8 +81,8 @@ theorem qselsAtDom [Reducibility S] {H : QF V} {P R : Sym V (.rel k l)} {κ : Sy
       (qextHoldsR R x)
       (qmanyOut (qweak (qweak m)) (qrSubTake (qweak (qweak (qselsLim h))) (QL.t3_27 _ _))
         (qweak (qlimIn (qsyl c (qsyl (QL.t3_26 _ _) (QL.t3_27 _ _))) (qsyl c (QL.t3_27 _ _))))) (QL.t3_27 _ _))
-/-- ✱81·11 `⊢ : P ↾ κ ∈ Cls → 1 . R ∈ P_Δ'κ . x ∈ D'R . ⊃ . E!R̆'x . x(P ↾ κ)R̆'x`. PM's Dem., with R ∈ Cls → 1 from
-    ✱80·291 and ✱71·221 (`qselsMany`) in the place of ✱81·1, which has premises. -/
+/-- ✱81·11 `⊢ : P ↾ κ ∈ Cls → 1 . R ∈ P_Δ'κ . x ∈ D'R . ⊃ . E!R̆'x . x(P ↾ κ)R̆'x`. PM's Dem., with R ∈ Cls → 1 by the
+    lines of ✱80·291 and ✱71·221 (`qselsMany`) in the place of ✱81·1, which has premises. -/
 theorem q81_11 [Reducibility S] : QThm S (imp
     (QF.and (QF.and (P ↾ₖ κ ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symDesc (P𝚫ₖ ʻₖ κ) fun ν => R ∈ₖ ν)) (symDesc (𝐃ₖ ʻₖ R) fun γ => x ∈ₖ γ))
     (QF.and (symE (R̆ₖ ʻₖ x)) (symDesc (R̆ₖ ʻₖ x) fun y => symHolds x (P ↾ₖ κ) y))) :=

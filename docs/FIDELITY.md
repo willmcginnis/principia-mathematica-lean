@@ -2000,15 +2000,15 @@ more in Lean than in the print, as its "Hp" is read ([above](#by-chapter)). Thir
 
 </details>
 
-In ✱80 every statement is as in the print. In ✱81 one differs: ✱81·23 has ι'R'y for ι'R⃗'y, as the authors correct it. 45 have a
-premise that PM does not print ([above](#conditions-that-pm-does-not-print)).
+In ✱80 every statement is as in the print. In ✱81 one differs: ✱81·23 has ι'R'y for ι'R⃗'y, as the authors correct it. Of the 93,
+45 have a premise that PM does not print ([above](#conditions-that-pm-does-not-print)).
 
 The factor y ∈ κ in the hypothesis of ✱80·4 is not needed: it follows from R ∈ P_Δ'κ and xRy (`check_star80_4_without_factor`).
 
 <details><summary>Print and transcription differences in ✱80 and ✱81</summary>
 
 - **✱80** (pp. 506–518), each of the 76 numbered items and each Dem. read on the 1910 scan. The comparison found four slips in the
-  print itself, all in the points of two Dem.s. In the authors' lists of errata we found no entry for any of them:
+  print itself, all in the dots, or the sign ⊢, of two Dem.s. In the authors' lists of errata we found no entry for any of them:
   - ✱80·53 (p. 512), Dem., lines (1) and (2): "⊢ ." is wanted at the beginning, before the number of the proposition used, as in
     other lines of the kind.
   - ✱80·53 (p. 512), Dem., line (3): "Hp . ⊃ . M ∈ (P ⊍ Q)_Δ'(κ ∪ λ) . ⊃ ." for "Hp . ⊃ : M ∈ (P ⊍ Q)_Δ'(κ ∪ λ) . ⊃ .", as line (4) has
@@ -2107,8 +2107,8 @@ this was checked: an AI model read each place on the page images of the Wikimedi
 corrections on the page image of the Vol II errata described at ✱23·81 above (DjVu page 14 of the Vol II
 scan). The Vol I scan is of one copy, from the University of Michigan library (title page 1910), in which a
 reader has written by hand (on p. 14, "states" is struck through); the readings below are of the print, not of
-the handwriting. The second edition's readings are as Linsky gives them: no copy of the second edition was
-consulted for these places.
+the handwriting. The second edition's reading of ✱35·89 is as Linsky gives it, and no copy was consulted for it. That of
+✱81·23 was also read in a scan (p. 499).
 
 - **✱35·89** (p. 289, DjVu page 311), the enunciation. The 1910 print has
   `⊢ : ∃ ! β . ⊃ . (α ↑ β) | (β ↑ γ) = (β ↑ γ) : ∼∃ ! β . ⊃ . (α ↑ β) | (β ↑ γ) = Λ̇`. The transcription

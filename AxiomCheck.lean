@@ -891,14 +891,11 @@ import PM
 #print axioms PM.qsym24_41
 #print axioms PM.qlessBack
 #print axioms PM.qiotaSubUnder
-#print axioms PM.qsubSum
 #print axioms PM.qlimUnion
-#print axioms PM.qlimTwice
 #print axioms PM.qlimSelf
 #print axioms PM.qmapLim
 #print axioms PM.qmapLimL
 #print axioms PM.qlimSum
-#print axioms PM.qsumTurn
 #print axioms PM.qcdomNone
 #print axioms PM.qlimShort
 #print axioms PM.qlimCdom
@@ -6579,7 +6576,6 @@ import PM
 #print axioms PM.qnullSum
 #print axioms PM.qoffMeetRel
 #print axioms PM.qoffMeetCls
-#print axioms PM.qoffMeetClsR
 #print axioms PM.qoffJoin
 #print axioms PM.qoffJoinR
 #print axioms PM.qnullMeetCls
