@@ -107,7 +107,7 @@ PAIR = "( \\ z . ( \\ w . ( ( z = x ) /\\ ( w = y ) ) ) )"
 MEMBERS = (f"( fiff ( \\ ps! . ( desc ph ( \\ y . {_in('y', PSVALUES)} ) ) ) ( \\ ps! . {_in('vb', PSVALUES)} ) )")
 B = "PM's b is the variable vb, since b is a formula variable in the file."
 BC = "PM's b and c are the variables vb and vc, since b and c are formula variables in the file."
-CHAIN = "PM's p . =: q . =: r means that p = q and q = r; it is written so."
+CHAIN = "The chain of equivalences means (p <-> q) and (q <-> r), as in *4.02; it is written so."
 
 _ALL = [
     Statement("q13_11", "✱13·11", "⊢ :. x = y . ≡ : φ!x . ≡_φ . φ!y",
@@ -184,7 +184,7 @@ _ALL = [
               f"( ( {_only('vb')} <-> ( desc ph ( \\ y . ( y = vb ) ) ) ) /\\ ( ( ( desc ph ( \\ y . ( y = vb ) ) ) <-> "
               "( fiff ph ( \\ x . ( vb = x ) ) ) ) /\\ ( ( fiff ph ( \\ x . ( vb = x ) ) ) <-> "
               "( desc ph ( \\ y . ( vb = y ) ) ) ) ) )",
-              "PM's p . =: q . =: r . =: s means that p = q, q = r and r = s; it is written so. " + B),
+              "The chain of equivalences means (p <-> q), (q <-> r) and (r <-> s), as in *4.02; it is written so. " + B),
     Statement("q14_203", "✱14·203", "⊢ :. E!(℩x)(φx) . ≡ : (∃x) . φx : φx . φy . ⊃_{x,y} . x = y",
               f"( ( descex ph ) <-> ( ( ex ph ) /\\ {UNIQUE} ) )"),
     Statement("q14_204", "✱14·204", "⊢ :. E!(℩x)(φx) . ≡ : (∃b) . (℩x)(φx) = b",
@@ -1217,7 +1217,7 @@ def part(text, marker, reducibility, pages):
    the print stands in the comment of each numbered proposition; it was compared, sign by sign and with its dots, with
    the transcription of the 1910 print (Project Gutenberg #78050), and Lean accepts the statement below it as that of the
    theorem of that name (scripts/pm_mm/ramified_sound.py). The proofs were expanded by a program from outlines written
-   for this file. They do not follow the steps PM prints. The rules and lemmas without a number are not PM's. $)
+   for these files. They do not follow the steps PM prints. The rules and lemmas without a number are not PM's. $)
 {DEFINITIONS}"""
     for lab in labels(reducibility):
         hyps, stmt, outline, note = entry(lab, reducibility)

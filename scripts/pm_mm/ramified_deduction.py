@@ -1,7 +1,7 @@
 """ramified_deduction: proofs under a hypothesis, written as citations, for scripts/pm_mm/ramified_star13_20.py.
 
 A `Proof` stands for |- ( h -> A ): h is the product of the hypotheses in force (`Given`), A its conclusion. Each
-function below takes such proofs and gives one more, as one citation or two of a theorem of the database: `inst` is
+function below takes such proofs and gives one more, by citations of assumptions and theorems of the database: `inst` is
 ✱10·1 under a hypothesis, `ex_elim` the use of (∃x) . φx, and so on. The result is a tree of citations (mmkit.Step),
 which ramified_writer.CBuilder turns into Metamath's steps, adding the judgment steps where a definition is unfolded
 or a variable put in. Nothing here is trusted: a citation that does not fit fails there, and the verifiers check what

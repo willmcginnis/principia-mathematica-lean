@@ -35,7 +35,7 @@ The checks (`problems`), each a reason to exit 1:
   1. Part 1 is metamath/pm.mm from its first section on, token for token outside comments, with exactly the
      wff variables x, y, z, ph renamed x0, y0, z0, ph0 (RENAME): the individual variables of ✱9–✱13 are
      x, y, z, and checkmm refuses one token declared with two typecodes; pm.mm itself is unchanged.
-  2. Every statement from PM (an `ax-` or `df-` label), but the five definitions of Part 7 (which ramified_sound.py has
+  2. Every `ax-` and `df-` statement, but the five definitions of Part 7 (which ramified_sound.py has
      Lean prove by unfolding), is, token for token, the statement Lean prints for the
      declaration it names (scripts/pm_mm/RamifiedBase.lean, run under `lake env lean`): its hypotheses in
      order, its conclusion, the typecode of every variable in them, and its `$d` pairs among them, which

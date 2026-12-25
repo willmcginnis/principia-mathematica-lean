@@ -1,33 +1,41 @@
 # ✱9–✱14 in Metamath, with the axiom of reducibility and without it
 
-This page is about two Metamath databases. A Metamath database is a text file of assumptions, definitions and
-proofs that independent programs, the Metamath verifiers, can check. The three verifiers this repository's CI
-runs accept both files.
+Of 36 selected propositions of ✱13 and ✱14, on identity and descriptions, 22 can still be proved when the axiom of
+reducibility is replaced by what it says of the simplest formulas only: a formula built from predicative functions of
+individuals, with no quantifier over functions, is formally equivalent to a predicative function. We call this
+*comprehension at the lowest order*; PM never states it as a proposition. The other 14 cannot be proved so. As general
+statements, about functions whose order is not stated, they are equivalent to ✱13·101, x = y . ⊃ . ψx ⊃ ψy: assumed of
+every function, each of the 14 gives ✱13·101, and ✱13·101 gives them all. So what these 36 need of the axiom, beyond
+comprehension at the lowest order, is ✱13·101. That agrees with what PM says of the theory of identity, quoted below.
 
-- **`metamath/pm-ramified.mm`** proves 119 numbered propositions of Principia Mathematica (Vol. I, 1910): those
-  of ✱9–✱11 that this repository proves by ✱10's alternative method, ✱12·1 and ✱12·11, which are the axiom of
-  reducibility, and ✱13·1 and ✱13·101. Their proofs are written from this repository's Lean proofs, and the file
-  contains [pm.mm](PM_MM.md), the export of ✱1–✱5. It proves 45 propositions more, 36 of ✱13 and ✱14 (identity and
-  descriptions) and nine of ✱20 (classes), by proofs of its own.
-- **`metamath/pm-ramified-compr.mm`** is the same file without ✱12·1, ✱12·11 and what rests on them, and with
-  *comprehension at the lowest order*: a formula built from predicative functions of individuals with no
-  quantifier over functions determines a predicative function. PM never states this as a proposition.
+- **The 14** are ✱13·12·191·192·195·21·22 and ✱14·122·123·124·15·203·26·32·332. In each, a letter φ, ψ or χ stands for a
+  function whose order is not stated, and it is for such a letter that the proposition cannot be proved. Where the
+  letters stand for formulas built from predicative functions of individuals by ∼, ∨ and quantifiers over individuals and
+  over predicative functions of one individual, all 14 can be proved, by [an induction](#what-is-proved-of-13101) that
+  is given in words.
+- **Classes.** Of nine propositions of ✱20, six can be proved in the same way and three cannot: ✱20·12, ✱20·3 and ✱20·5.
+  Each of the three gives ✱13·101 too, but does not follow from it. [The list](#13-14-and-20-one-by-one) has all 45.
+- **How the two answers are known.** The proofs are written out in full in two files, described next, which three
+  independent programs check. That a proposition cannot be proved is shown by a structure of two individuals in which
+  everything assumed is true and the proposition is false ([below](#what-has-no-proof)).
 
 Throughout, **x = y is the identity PM defines in ✱13·01**: (φ) . φ!x ⊃ φ!y, with φ ranging over the predicative
-functions of one individual.
+functions of one individual. The 36 are a selection. [REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md) asks the same, under
+several assumptions about comprehension, of the others whose proofs use the axiom, and finds nine more that fail for such
+a letter: ✱13·13·14·193·194·196 and ✱14·242·25·3·331.
 
-**Which of 36 propositions of ✱13 and ✱14 need the axiom.** The 36 are a selection.
-[REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md) asks the same, in Lean and with stronger comprehension, of the others
-whose proofs use the axiom, and finds nine more that fail for a letter: ✱13·13·14·193·194·196 and ✱14·242·25·3·331.
-All 36 are proved with the axiom, and 22 of them in the second file, where that comprehension stands in its place.
-The other 14 have no proof there:
-✱13·12·191·192·195·21·22 and ✱14·122·123·124·15·203·26·32·332. They have one thing in common: each is about a
-function φ, ψ or χ whose order is not stated, and gives back ✱13·101, x = y . ⊃ . ψx ⊃ ψy, if it is assumed of
-every such function; and ✱13·101, so assumed, gives all 14. This is about the letters: at every formula built from
-predicative functions of individuals as in the first point below, all 14 hold in the second file too, by an
-induction that is in words. So for these 36, in this system, what the axiom contributes is ✱13·101, which agrees
-with what PM says of the theory of identity, quoted below. Of nine propositions of ✱20, three have no proof in the
-second file: ✱20·12, ✱20·3 and ✱20·5 ([the list](#13-14-and-20-one-by-one)).
+**The two files.** They are Metamath databases. A Metamath database is a text file of assumptions, definitions and
+proofs, in which every step is written out, so that a short program, a Metamath verifier, can check it. The three
+verifiers this repository's CI runs accept both files. Lean, named below, is the proof assistant in which the library of
+this repository is written.
+
+- **`metamath/pm-ramified.mm`** has the axiom of reducibility. It proves 119 numbered propositions of Principia
+  Mathematica (Vol. I, 1910): those of ✱9–✱11 that this repository proves by ✱10's alternative method, ✱12·1 and
+  ✱12·11, which are the axiom, and ✱13·1 and ✱13·101. Their proofs are written from this repository's Lean proofs, and
+  the file contains [pm.mm](PM_MM.md), the export of ✱1–✱5. It proves 45 propositions more, the 36 of ✱13 and ✱14 and the
+  nine of ✱20, by proofs of its own.
+- **`metamath/pm-ramified-compr.mm`**, the second file, has comprehension at the lowest order in place of ✱12·1 and
+  ✱12·11. It proves 116 of the 119, all but those two and ✱13·101, and 28 of the 45.
 
 PM says of the first of its two axioms of reducibility, ✱12·1, that it "is also essential to the theory of
 identity, if identity is to be defined (as we have done, in ✱13·01); its use in the theory of identity is embodied
@@ -62,9 +70,9 @@ of ✱10 is a theorem exactly when its translation into ✱9 is one, given a var
 2011, pp. 130–132). Comprehension order by order, without reducibility, is stated by Landini (*Russell's Hidden
 Substitutional Theory*, 1998, p. 285). This repository's own are the two machine-checked files, the Lean proofs,
 the induction over nested quantifiers and the finite structures. Whether a proposition of ✱12–✱25 needs the axiom
-is also asked, in Lean and with stronger comprehension, in [REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md); for the 37
-of the 45 that stand in its table the two answers agree. No claim is made that any of the results was unknown
-before.
+is also asked, in Lean and under several assumptions about comprehension, in
+[REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md); for the 37 of the 45 that stand in its table the two answers agree. No claim
+is made that any of the results was unknown before.
 
 <details>
 <summary>Design choices that are open</summary>
@@ -72,7 +80,7 @@ before.
 The files are built under five choices, each the maintainer's to decide:
 
 - they are written from the Lean proof terms and not from a finite core, but for the 45 propositions of ✱13, ✱14
-  and ✱20;
+  and ✱20 in the first file and 27 of them in the second;
 - their types are fixed;
 - a variable is put into a function by a judgment, never through an equality;
 - ✱4·71 and ✱5·61, which pm.mm lacks, are added here and not to pm.mm;
@@ -351,16 +359,17 @@ built from predicative functions of individuals as described there. Not so ✱20
 Lean, with comprehension for formulas without function quantifiers, ✱20·3 fails where ψx is x = a
 ([REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md)).
 
-**What PM's proofs use.** PM proves ✱14·17 and ✱14·171 by ✱12·1. They have a proof in the second file, without it:
-what they need is some predicative function that is true of the b in question, and f!x ∨ ∼f!x determines one. In
-the proofs of this list comprehension serves two purposes only, that one and the symmetry of identity, ✱13·16. The
-three marks of identity stand apart: x = x (✱13·15) and transitivity (✱13·17) are proved without the axiom and
+**What PM's proofs use.** PM proves ✱14·17 and ✱14·171 by ✱12·1. They have a proof in the second file, without it.
+Both proofs use the symmetry of identity (✱13·16) and a predicative function that is true of everything, and there each
+of the two comes by comprehension, the second at f!x ∨ ∼f!x. In the proofs of this list comprehension serves these two
+purposes only. The three marks of identity stand apart: x = x (✱13·15) and transitivity (✱13·17) are proved without the axiom and
 without comprehension. PM says that if strict identity were a primitive idea, ✱13·15·16·17 would have to be
 primitive propositions with ✱13·101 (p. 177); here identity is still the defined one.
 
-**Whose proofs they are.** The proofs of the 45 are neither PM's nor written from Lean: a program expands them into
-Metamath's steps from short outlines written for these files (`scripts/pm_mm/ramified_star13_20.py`). They do not
-follow PM's demonstrations, and the files do not say that they do. The verifiers check every step.
+**Whose proofs they are.** A program expands the 45 proofs in the first file, and 27 of the 28 in the second, into
+Metamath's steps from short outlines written for these files (`scripts/pm_mm/ramified_star13_20.py`). They are not
+written from Lean and do not follow PM's demonstrations, and the files do not say that they do. The remaining one,
+✱13·15 in the second file, is written from its Lean proof. The verifiers check every step.
 
 ## What is proved of ✱13·101
 
@@ -590,15 +599,16 @@ They are about `PM.QThm`, and about functions of a stated order.
 - **The verifiers** check that each theorem follows from the assumptions, so the exporter is not trusted for this.
   The verifiers' own code is.
 - **The statements.** Each primitive proposition, definition and theorem taken from Lean is compared, token for
-  token, with what Lean prints for it. The five definitions of ✱14 and ✱20 Lean proves by unfolding the library's.
+  token, with what Lean prints for it. The five definitions of ✱14 and ✱20 are not taken from Lean; it proves them by
+  unfolding the library's.
   The 45 propositions of ✱13, ✱14 and ✱20 are compared in two ways: PM's formula in the comment of each, sign by
   sign and with its dots, with the transcription of the 1910 print; and the statement itself by Lean, which has to
   accept the library's theorem of that number as a proof of it, read in Lean, with only definitions unfolded (for
   ✱13·22 and ✱14·111, whose product p . q . r is (p . q) . r here by ✱4·34, up to that grouping). The syntax, the
   eight assumptions of Part 7 and the ten theorems of the table above are compared with lists kept by hand. That
   the Lean statements are PM's rests on reading them against the text ([FIDELITY.md](FIDELITY.md)).
-- **The proofs** written from Lean apply the rules and theorems that the Lean proofs apply. Those of the 45 are not
-  compared with Lean's or PM's; the verifiers check them.
+- **The proofs** written from Lean apply the rules and theorems that the Lean proofs apply. Those expanded from outlines
+  are not compared with Lean's or PM's; the verifiers check them.
 - **The assumptions** are each proved in Lean, in a stated reading, the rules on judgments included, and are all
   true in the first structure of each file.
 - **Not checked by any program**: the induction over all A above; the argument that `Lowest A` as a formula adds no

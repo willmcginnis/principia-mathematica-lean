@@ -4,7 +4,7 @@ $( pm-ramified-compr.mm: metamath/pm-ramified.mm (Principia Mathematica *9-*14, 
    readings of "without reducibility", a choice still open (docs/PM_RAMIFIED.md, "Design choices that are open").
 
    Parts 1 to 6 are those of pm-ramified.mm, sha256
-   89c700793181d1313f6cfadb43cde7fa36258c0e88e3554202727c067d810b54,
+   694a29f68b14730fcb1d686d99cd4763c5db219cd9d0e7319981c47f0c5a2158,
    without *12.1, *12.11 and the theorems that rest on them (*12.1, *12.11, *13.101). Part 7: which formulas
    are of the lowest order, and comprehension for them, which PM never states as a proposition. Part 8: what
    follows of *13.101 and *13.12: this extends Russell's argument for one quantifier over first-order functions,
@@ -8512,7 +8512,7 @@ $( ==== Part 9. *13, *14 and *20: definitions and theorems, by scripts/pm_mm/ram
    the print stands in the comment of each numbered proposition; it was compared, sign by sign and with its dots, with
    the transcription of the 1910 print (Project Gutenberg #78050), and Lean accepts the statement below it as that of the
    theorem of that name (scripts/pm_mm/ramified_sound.py). The proofs were expanded by a program from outlines written
-   for this file. They do not follow the steps PM prints. The rules and lemmas without a number are not PM's. $)
+   for these files. They do not follow the steps PM prints. The rules and lemmas without a number are not PM's. $)
 
 $( ---- From PM's text: the definitions *14.01, *14.02, *14.03, *20.01 and *20.02, as judgments. A description or a class
    has no meaning alone (pp. 69-71 and 75): PM defines propositions in which one stands, and each sign here writes out such a
@@ -10225,7 +10225,7 @@ ${
     QLIBRLSHABITLUAUDUEUGUBUC $.
 $}
 
-$( q14_202: PM *14.202, Vol. I (1910) p. 189: |- :. ph x . <->_x . x = b : <-> : (ix)(ph x) = b : <-> : ph x . <->_x . b = x : <-> : b = (ix)(ph x). PM's p . =: q . =: r . =: s means that p = q, q = r and r = s; it is written so. PM's b is the variable vb, since b is a formula variable in the file. $)
+$( q14_202: PM *14.202, Vol. I (1910) p. 189: |- :. ph x . <->_x . x = b : <-> : (ix)(ph x) = b : <-> : ph x . <->_x . b = x : <-> : b = (ix)(ph x). The chain of equivalences means (p <-> q), (q <-> r) and (r <-> s), as in *4.02; it is written so. PM's b is the variable vb, since b is a formula variable in the file. $)
 ${
   $d i m $.
   $d i n $.

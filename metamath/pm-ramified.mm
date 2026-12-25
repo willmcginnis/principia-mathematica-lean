@@ -8271,7 +8271,7 @@ $( ==== Part 7. *13, *14 and *20: definitions and theorems, by scripts/pm_mm/ram
    the print stands in the comment of each numbered proposition; it was compared, sign by sign and with its dots, with
    the transcription of the 1910 print (Project Gutenberg #78050), and Lean accepts the statement below it as that of the
    theorem of that name (scripts/pm_mm/ramified_sound.py). The proofs were expanded by a program from outlines written
-   for this file. They do not follow the steps PM prints. The rules and lemmas without a number are not PM's. $)
+   for these files. They do not follow the steps PM prints. The rules and lemmas without a number are not PM's. $)
 
 $( ---- From PM's text: the definitions *14.01, *14.02, *14.03, *20.01 and *20.02, as judgments. A description or a class
    has no meaning alone (pp. 69-71 and 75): PM defines propositions in which one stands, and each sign here writes out such a
@@ -9818,7 +9818,7 @@ ${
     PACDQRSTMUIUFUDUIUIUFUKUFUHUAMABCUBMUC $.
 $}
 
-$( q14_122: PM *14.122, Vol. I (1910) p. 185: |- :. ph x . <->_x . x = b : <-> : ph x . ->_x . x = b : ph b : <-> : ph x . ->_x . x = b : (Ex) . ph x. PM's p . =: q . =: r means that p = q and q = r; it is written so. PM's b is the variable vb, since b is a formula variable in the file. $)
+$( q14_122: PM *14.122, Vol. I (1910) p. 185: |- :. ph x . <->_x . x = b : <-> : ph x . ->_x . x = b : ph b : <-> : ph x . ->_x . x = b : (Ex) . ph x. The chain of equivalences means (p <-> q) and (q <-> r), as in *4.02; it is written so. PM's b is the variable vb, since b is a formula variable in the file. $)
 ${
   $d i n $.
   $d i ph $.
@@ -9855,7 +9855,7 @@ ${
     USUSYRUSVJUQVGVK $.
 $}
 
-$( q14_123: PM *14.123, Vol. I (1910) p. 185: |- :. ph(z, w) . <->_{z,w} . z = x . w = y : <-> : ph(z, w) . ->_{z,w} . z = x . w = y : ph(x, y) : <-> : ph(z, w) . ->_{z,w} . z = x . w = y : (Ez, w) . ph(z, w). PM's p . =: q . =: r means that p = q and q = r; it is written so. $)
+$( q14_123: PM *14.123, Vol. I (1910) p. 185: |- :. ph(z, w) . <->_{z,w} . z = x . w = y : <-> : ph(z, w) . ->_{z,w} . z = x . w = y : ph(x, y) : <-> : ph(z, w) . ->_{z,w} . z = x . w = y : (Ez, w) . ph(z, w). The chain of equivalences means (p <-> q) and (q <-> r), as in *4.02; it is written so. $)
 ${
   $d d j $.
   $d d o $.
@@ -11095,7 +11095,7 @@ ${
     QLIBRLSHABITLUAUDUEUGUBUC $.
 $}
 
-$( q14_202: PM *14.202, Vol. I (1910) p. 189: |- :. ph x . <->_x . x = b : <-> : (ix)(ph x) = b : <-> : ph x . <->_x . b = x : <-> : b = (ix)(ph x). PM's p . =: q . =: r . =: s means that p = q, q = r and r = s; it is written so. PM's b is the variable vb, since b is a formula variable in the file. $)
+$( q14_202: PM *14.202, Vol. I (1910) p. 189: |- :. ph x . <->_x . x = b : <-> : (ix)(ph x) = b : <-> : ph x . <->_x . b = x : <-> : b = (ix)(ph x). The chain of equivalences means (p <-> q), (q <-> r) and (r <-> s), as in *4.02; it is written so. PM's b is the variable vb, since b is a formula variable in the file. $)
 ${
   $d i m $.
   $d i n $.
@@ -11405,7 +11405,7 @@ ${
     UDVPWJUYRKCWIVHUPVLVLUEUF $.
 $}
 
-$( q14_26: PM *14.26, Vol. I (1910) p. 192: |- :. E!(ix)(ph x) . -> : (Ex) . ph x . ps x . <-> . ps{(ix)(ph x)} . <-> . ph x ->_x ps x. PM's p . =: q . =: r means that p = q and q = r; it is written so. $)
+$( q14_26: PM *14.26, Vol. I (1910) p. 192: |- :. E!(ix)(ph x) . -> : (Ex) . ph x . ps x . <-> . ps{(ix)(ph x)} . <-> . ph x ->_x ps x. The chain of equivalences means (p <-> q) and (q <-> r), as in *4.02; it is written so. $)
 ${
   $d i n $.
   $d i ph $.
