@@ -65,8 +65,8 @@ here is measured from git by `scripts/progress.py` and written to
 <!-- generated:history-table:start -->
 | Release | Commit, and its date (UTC) | Commit chosen by | Vol I: stated / proved / proofs compared with PM | Proved by range (✱1–✱5; ✱9–✱14; ✱20–✱56; ✱60–✱97) |
 |---|---|---|---|---|
-| 16.0.0 (2026-12-25) | `eb7a6b9`, 2026-12-25 | newest entry | 3,094 / 3,090 / 3,040 | 188; 173; 1,364; 1,365 |
-| 15.0.0 (2026-12-25) | `8b1ffa1`, 2026-12-25 | newest entry | 2,218 / 2,214 / 2,164 | 188; 173; 1,364; 489 |
+| 16.0.0 (2026-12-25) | `fca272a`, 2026-12-25 | newest entry | 3,094 / 3,090 / 3,040 | 188; 173; 1,364; 1,365 |
+| 15.0.0 (2026-12-25) | `e376fbf`, 2026-12-25 | newest entry | 2,218 / 2,214 / 2,164 | 188; 173; 1,364; 489 |
 | 14.2.0 (2026-12-25) | `d552ce7`, 2026-12-25 | newest entry | 2,218 / 2,214 / 2,164 | 188; 173; 1,364; 489 |
 | 14.1.0 (2026-12-25) | `5ed3c98`, 2026-12-25 | newest entry | 2,218 / 2,214 / 2,164 | 188; 173; 1,364; 489 |
 | 14.0.0 (2026-12-25) | `7e2744a`, 2026-12-25 | newest entry | 2,218 / 2,214 / 2,164 | 188; 173; 1,364; 489 |
@@ -106,7 +106,7 @@ here is measured from git by `scripts/progress.py` and written to
 
 | History through commit | Releases measured |
 |---|---|
-| `eb7a6b9` | 36 of 38 |
+| `fca272a` | 36 of 38 |
 
 The commit of each release is chosen by one of these rules, as `scripts/progress.py` states them in `data/progress_history.json`:
 
