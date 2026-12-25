@@ -755,8 +755,7 @@ inductive SystemOf where
   | assigned (third : Bool)
   /-- the system with the statements F!{x̂(xRy)} besides, or, if wide, with all formulas of `St` (PM/WithoutRed/Contexts.lean) -/
   | extended (wide : Bool) (s : SystemOf)
-  /-- for the first two readings, the system in which classes and relations of individuals, defined without apparent variables, may stand for
-      arguments (PM/WithoutRed/Classes.lean) -/
+  /-- for the first two readings, `withClasses` of the system: the page's second count (PM/WithoutRed/Classes.lean) -/
   | classes (s : SystemOf)
 def SystemOf.expr (V : Expr) : SystemOf → Expr
   | .matrices => mkApp (mkConst ``sysMatrices) V
@@ -934,7 +933,7 @@ def classesLabel (c : Name) : MetaM (Option Cell) := withCurrHeartbeats do
         mkForallFVars #[V, S, hS] (← statementFor c V S)
       record name ty pf
   return some { v := "S", how := "found", thm := name }
-/-- The label where classes and relations of individuals, defined without apparent variables, may stand for arguments, on the first or the second reading. A label S stays; for a label N there
+/-- The label by the page's second count, for `withClasses` of the system of the first or the second reading. A label S stays; for a label N there
     is the proof or the refutation above. For what fails on the first reading alone there is a proof by hand in PM/WithoutRed/WithContexts.lean, or its refutation where statements about
     classes are functions of individuals only is one here too (PM/WithoutRed/ClosedClasses.lean). -/
 def SystemOf.withClassesToo (s : SystemOf) (c : Name) (x second : Option Cell) (tag : String) : MetaM (Option Cell) := withCurrHeartbeats do

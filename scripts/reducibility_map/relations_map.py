@@ -13,8 +13,8 @@ their limits, and there is no result by hand, the data say O: no result recorded
 the clock, so that a run finds the same labels again. A chapter is run in parts, one process for each first digit after the point;
 -j parts at a time. A process can need 5 GB of memory.
 
-C1 and C2 are the labels for a predicative function on the first and the second reading where classes and relations of individuals, defined
-without apparent variables, may stand for arguments (PM/WithoutRed/Classes.lean).
+C1 and C2 are the labels for a predicative function on the first and the second reading by the page's second count (`withClasses`,
+PM/WithoutRed/Classes.lean).
 
 The key "with" of a row names the labels N of the three readings that become S where statements about classes are granted besides as
 functions of individuals only (PM/WithoutRed/Contexts.lean): "contexts" in both extensions, "statements" in the wider alone. Of every other
