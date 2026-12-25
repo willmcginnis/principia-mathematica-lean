@@ -325,24 +325,58 @@ variable (P : Sym V (.rel k l)) (Q : Sym V (.rel l m))
 /-- ✱74·4 `⊢ : P | (Q ↾ λ) = P | Q . ≡ . Q̆''ᗡ'P ⊂ λ`. P has the premise that some φ! gives it, which PM does not print.
     -/
 theorem q74_4 [Reducibility S] {P : Sym V (.rel k l)} (hP : QThm S (symGiven P)) (lam : Sym V (.cls m)) :
-    QThm S (iff (P ❘ₖ (Q ↾ₖ lam) =ₖ P ❘ₖ Q) (symDesc (ᗡₖ ʻₖ P) fun γ => Q̆ₖ ʻʻₖ γ ⊂ₖ lam)) := sorry
+    QThm S (iff (P ❘ₖ (Q ↾ₖ lam) =ₖ P ❘ₖ Q) (symDesc (ᗡₖ ʻₖ P) fun γ => Q̆ₖ ʻʻₖ γ ⊂ₖ lam)) :=
+  qiffTrans (QThm.mp (qsym35_23 P Q lam) (Kind.ext_eqL (Arg.isKind _) (P ❘ₖ Q) _ _))
+    (qiffTrans (qlimAllIff (qgivenRProd P Q) lam) (qiffTrans (QThm.mp (qsym37_32c P Q) (qextSubL lam _ _))
+      (qiffSymm ((qrelCdom.is hP).at ((qmapImg Q̆ₖ).ext (qextSubL lam))))))
 /-- ✱74·41 `⊢ : ᗡ'P ∩ D'Q ⊂ κ . ⊃ . P | κ ↿ Q = P | Q`. -/
 theorem q74_41 [Reducibility S] (κ : Sym V (.cls l)) : QThm S (imp
-    (symDesc (ᗡₖ ʻₖ P) fun γ => symDesc (𝐃ₖ ʻₖ Q) fun δ => γ ∩ₖ δ ⊂ₖ κ) (P ❘ₖ (κ ↿ₖ Q) =ₖ P ❘ₖ Q)) := sorry
+    (symDesc (ᗡₖ ʻₖ P) fun γ => symDesc (𝐃ₖ ʻₖ Q) fun δ => γ ∩ₖ δ ⊂ₖ κ) (P ❘ₖ (κ ↿ₖ Q) =ₖ P ❘ₖ Q)) :=
+  let H := symDesc (ᗡₖ ʻₖ P) fun γ => symDesc (𝐃ₖ ʻₖ Q) fun δ => γ ∩ₖ δ ⊂ₖ κ
+  have s := qmpIff (QL.t2_08 H) (qrelCdom.at2Under qrelDom (qsyl (Kind.descE _) (qfnGiven ᗡₖ P))
+    (qsyl (qdescE2 _ _ _) (qfnGiven 𝐃ₖ Q)) (fun δ => (qmapInterL δ).ext (qextSubL κ))
+    fun γ => (qmapInterR γ).ext (qextSubL κ))
+  qsymEqRH (qgivenRProd _ _) (qgivenRProd _ _) fun φ θ => qimpIffTransL (qsym34_1 P (κ ↿ₖ Q) _ _)
+    (qimpIffTransR (Kind.qimpEx fun η =>
+      let x := Arg.app (V := V) k φ
+      let y := Arg.app (V := V) l η
+      let z := Arg.app (V := V) m θ
+      have b : QThm S (imp (QF.and H (QF.and (symHolds x P y) (symHolds y Q z))) (y ∈ₖ κ)) :=
+        qsyl (qcomp (qsyl (QL.t3_27 _ _) (qsyl (qandMono (qsyl (qsym33_14 P φ η) (QL.t3_27 _ _))
+          (qsyl (qsym33_14 Q η θ) (QL.t3_26 _ _))) (qiffMpr (qsym22_33 _ _ y)))) (qsyl (QL.t3_26 _ _) s))
+          (qsym22_46 _ κ y)
+      qimpIffTransL (qandCongrR _ (qsym35_1 κ Q y z)) (qiffUnder (qput (qandR (QL.t3_27 _ _)))
+        (QThm.mp (qcomp (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _)) (qcomp b (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _))))
+          (QL.t3_3 _ _ _)))) (qiffSymm (qsym34_1 P Q _ _)))
 /-- ✱74·42 `⊢ : ᗡ'P ⊂ Q''λ . ⊃ . D'(P | Q ↾ λ) = D'P` [✱37·321·401] -/
 theorem q74_42 [Reducibility S] (lam : Sym V (.cls m)) : QThm S (imp (symDesc (ᗡₖ ʻₖ P) fun γ => γ ⊂ₖ Q ʻʻₖ lam)
-    (symDesc (𝐃ₖ ʻₖ ((P ❘ₖ Q) ↾ₖ lam)) fun γ => symDesc (𝐃ₖ ʻₖ P) fun δ => γ =ₖ δ)) := sorry
+    (symDesc (𝐃ₖ ʻₖ ((P ❘ₖ Q) ↾ₖ lam)) fun γ => symDesc (𝐃ₖ ʻₖ P) fun δ => γ =ₖ δ)) :=
+  qmprIff (qeqTransUnder (qput (QThm.mp (qsymEqSymm (qsym35_23 P Q lam)) (qkfunDom.2 _ _)))
+      (qdomOverAny P (Q ↾ₖ lam) (qmpIff (qrelCdom.imp P (qextSubL (Q ʻʻₖ lam)))
+        (qput (QThm.mp (qsymEqSymm (qsym37_401 Q lam)) (qextSubR _ _ _))))))
+    (qrelDom.at2Under qrelDom (qput (qgivenLimCdom _ lam)) (qcdomGiven P _)
+      (fun δ => Kind.ext_eqL (Arg.isKind _) δ) fun γ => Kind.ext_eqR (Arg.isKind _) γ)
 /-- ✱74·43 `⊢ : Q''λ ⊂ ᗡ'P . ⊃ . ᗡ'(P | Q ↾ λ) = ᗡ'Q ∩ λ` [✱37·322·401 . ✱35·64] Q has the premise that some φ! gives
     it, which PM does not print. -/
 theorem q74_43 [Reducibility S] {Q : Sym V (.rel l m)} (hQ : QThm S (symGiven Q)) (lam : Sym V (.cls m)) :
     QThm S (imp (symDesc (ᗡₖ ʻₖ P) fun γ => Q ʻʻₖ lam ⊂ₖ γ)
-      (symDesc (ᗡₖ ʻₖ ((P ❘ₖ Q) ↾ₖ lam)) fun γ => symDesc (ᗡₖ ʻₖ Q) fun δ => γ =ₖ δ ∩ₖ lam)) := sorry
+      (symDesc (ᗡₖ ʻₖ ((P ❘ₖ Q) ↾ₖ lam)) fun γ => symDesc (ᗡₖ ʻₖ Q) fun δ => γ =ₖ δ ∩ₖ lam)) :=
+  qmprIff (qeqTransUnder (qput (QThm.mp (qsymEqSymm (qsym35_23 P Q lam)) (qkfunCdom.2 _ _)))
+      (qeqTransUnder (qcdomOver P (Q ↾ₖ lam) (qmpIff (qrelCdom.imp P (qextSubR (Q ʻʻₖ lam)))
+        (qput (QThm.mp (qsymEqSymm (qsym37_401 Q lam)) (qextSubL _ _ _)))))
+        (qput (qsymEqTrans (qsym35_64 Q lam) (qsym22_51 _ _)))))
+    (qrelCdom.at2Under qrelCdom (qput (qgivenLimCdom _ lam)) (qput hQ)
+      (fun δ => Kind.ext_eqL (Arg.isKind _) (δ ∩ₖ lam)) fun γ => (qmapInterL lam).ext (Kind.ext_eqR (Arg.isKind _) γ))
 /-- ✱74·44 `⊢ : ᗡ'P = Q''λ . ⊃ . D'(P | Q ↾ λ) = D'P . ᗡ'(P | Q ↾ λ) = ᗡ'Q ∩ λ` [✱74·42·43] Q has the premise that
     some φ! gives it, which PM does not print. -/
 theorem q74_44 [Reducibility S] {Q : Sym V (.rel l m)} (hQ : QThm S (symGiven Q)) (lam : Sym V (.cls m)) :
     QThm S (imp (symDesc (ᗡₖ ʻₖ P) fun γ => γ =ₖ Q ʻʻₖ lam) (QF.and
       (symDesc (𝐃ₖ ʻₖ ((P ❘ₖ Q) ↾ₖ lam)) fun γ => symDesc (𝐃ₖ ʻₖ P) fun δ => γ =ₖ δ)
-      (symDesc (ᗡₖ ʻₖ ((P ❘ₖ Q) ↾ₖ lam)) fun γ => symDesc (ᗡₖ ʻₖ Q) fun δ => γ =ₖ δ ∩ₖ lam))) := sorry
+      (symDesc (ᗡₖ ʻₖ ((P ❘ₖ Q) ↾ₖ lam)) fun γ => symDesc (ᗡₖ ʻₖ Q) fun δ => γ =ₖ δ ∩ₖ lam))) :=
+  have g := qcdomGiven (S := S) P fun γ => γ =ₖ Q ʻʻₖ lam
+  have e := qrelCdom.imp (S := S) P (Kind.ext_eqL (Arg.isKind _) (Q ʻʻₖ lam))
+  qcomp (qsyl (qcdomPut g (qextSubL _) (qsubOfEq e)) (q74_42 P Q lam))
+    (qsyl (qcdomPut g (qextSubR _) (qsubOfEq (qturnUnder e))) (q74_43 P hQ lam))
 end Products
 
 /-! ## ✱74·5 to ✱74·531 -/
