@@ -13,7 +13,8 @@ the note after ✱32·35 for ✱32·31 to ✱32·35), the comparison is with tha
 PM prints no proof, hint or reference. Thirty-two rows compare the proof with that of an earlier proposition, and
 ✱43·102's with that of the later ✱43·2. The other four record how ✱35·473, ✱35·474, ✱43·1 and ✱43·101 are derived from
 ✱35·471, ✱35·472, ✱38·1 and ✱38·101 respectively. A Lean step may combine several printed steps, and a printed step
-may require several Lean steps; the docstrings and ledgers record the differences. Steps that PM leaves tacit
+may require several Lean steps; the ledgers record the differences, and the docstrings describe the principal ones.
+Steps that PM leaves tacit
 throughout are done silently, and a file header lists them: `PM/Replay2.lean`'s for ✱2–✱5, and `PM/Star11.lean`'s from
 ✱11 on (Syll, ✱3·2, ✱4·21, ✱4·22, the definitions, and ✱10·11 with ✱10·27/271/28/281, pp. 161–162). Every other
 proposition a proof needs is recorded per proposition, in a ledger, with the reason. ✱9–✱10 name their tacit steps in
