@@ -84,14 +84,17 @@ mutation, and the Mathlib counterparts, which download Mathlib. The maintainer r
 from release 5.0.0 on before a release is pushed; a pull request does not need it.
 
 If you add theorems, also run `python3 scripts/gen_axiomcheck.py`, so that `AxiomCheck.lean` covers them.
+If you change `PM/Basic.lean`, `PM/Statements.lean`, `PM/Replay.lean`, `PM/Derived.lean` or `PM/Replay2.lean`,
+run `python3 scripts/gen_generic.py`, which writes their String-free twin again ([docs/GENERIC_TWIN.md](docs/GENERIC_TWIN.md)).
 Then follow [docs/MAINTAINING.md](docs/MAINTAINING.md#a-routine-update), *A routine update*: the work, then
 the record. Pages say what is true now, with no dates in running text or headings and nothing kept at an
 old place; when, by whom and why something changed goes in the commit message, and what changed in CHANGELOG.md
 ([docs/MAINTAINING.md](docs/MAINTAINING.md#a-routine-update)). Update the counts in `docs/FIDELITY.md` if they
 change, and add a line to `CHANGELOG.md`. A routine update does not touch `README.md`, which changes only at a
 major milestone ([docs/MAINTAINING.md](docs/MAINTAINING.md)). Do not edit
-generated files (`PM/Statements.lean`, `PM/QuantLift.lean`, `AxiomCheck.lean`, the counterpart checks) by
-hand; `tests/test_regeneration.py` fails if one differs from its generator's output. See
+generated files (`PM/Statements.lean`, `PM/QuantLift.lean`, `AxiomCheck.lean`, the counterpart checks,
+`PM/Generic.lean`, `PM/Generic/` and `PM/GenericInstances.lean`) by hand; `tests/test_regeneration.py` fails if
+one differs from its generator's output. See
 [scripts/README.md](scripts/README.md).
 
 ## Questions, corrections and proposals

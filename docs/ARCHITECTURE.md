@@ -20,6 +20,13 @@ design notes give the reasons for the choices summarized here: [STAR9_DESIGN.md]
   them with at least one proposition PM does not cite ([FIDELITY.md](FIDELITY.md)).
 - `PM/Complete.lean`: a Kalmár-style completeness theorem, `complete : p.isTaut = true → Thm p`. No replay
   depends on it.
+- `PM/Generic/` (entry file `PM/Generic.lean`): the String-free twin of ✱1–✱5, the five files above
+  generated again by `scripts/gen_generic.py` with the type of variable names a parameter (`F N` for any
+  `N : Type`), without the semantics and the truth-table checks. `PM/GenericInstances.lean`, generated
+  with it, derives each of the 193 released ✱1–✱5 propositions (✱1·2–✱1·6 and the 188 theorems of the
+  replay files) from its twin at `N := String`; the three released results about the system (soundness,
+  completeness, the ✱1·4 variant) concern the semantics the twin leaves out
+  ([GENERIC_TWIN.md](GENERIC_TWIN.md)).
 - `PM/Star2.lean`: the one-letter difference between the Gutenberg #78050 transcription of ✱1·4 (`p ∨ p`)
   and the 1910 print (`q ∨ p`): the variant is not a theorem, which is how the slip was found.
 

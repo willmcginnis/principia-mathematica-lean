@@ -23,10 +23,14 @@ import unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # for `common`, however the tests are run
 from common import ROOT
 
-# generator, in the order they must run (gen_quant_lift.py reads PM/Statements.lean), and what it writes
+# generator, in the order they must run (gen_generic.py and gen_quant_lift.py read PM/Statements.lean,
+# gen_axiomcheck.py reads what gen_generic.py writes), and what it writes
 GENERATORS = [
     (["scripts/vol1_items.py"], ["data/vol1_items.json"]),
     (["scripts/gen_lean.py"], ["PM/Statements.lean"]),
+    (["scripts/gen_generic.py"], ["PM/Generic/Basic.lean", "PM/Generic/Statements.lean", "PM/Generic/Replay.lean",
+                                  "PM/Generic/Derived.lean", "PM/Generic/Replay2.lean", "PM/Generic.lean",
+                                  "PM/GenericInstances.lean"]),
     (["scripts/gen_quant_lift.py"], ["PM/QuantLift.lean"]),
     (["scripts/gen_axiomcheck.py"], ["AxiomCheck.lean"]),
     (["scripts/export_names.py"], ["data/export_names.json", "Checks/Counterparts.lean",

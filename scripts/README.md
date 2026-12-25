@@ -8,6 +8,7 @@ path. Building the Lean project needs none of them: their outputs are committed.
 | `parse_vol1.py HTML` | Project Gutenberg eBook #78050, HTML edition | `data/vol1.jsonl` |
 | `vol1_items.py` | `data/vol1.jsonl` | `data/vol1_items.json` |
 | `gen_lean.py` | `data/vol1.jsonl` | `PM/Statements.lean` |
+| `gen_generic.py` | `PM/Basic.lean`, `PM/Statements.lean`, `PM/Replay.lean`, `PM/Derived.lean`, `PM/Replay2.lean` | the String-free twin of ✱1–✱5, `PM/Generic/*.lean` and `PM/Generic.lean`, and the check of it against the released files, `PM/GenericInstances.lean` (`--check`: exit 1 if one is not up to date or `PM/Generic/` holds a file it does not write; exit 2 on a source it has no rule for; [docs/GENERIC_TWIN.md](../docs/GENERIC_TWIN.md)) |
 | `gen_quant_lift.py` | `PM/Statements.lean`, `PM/Replay.lean`, `PM/Replay2.lean` | `PM/QuantLift.lean` |
 | `gen_axiomcheck.py` | the PM source files | `AxiomCheck.lean` |
 | `statement_list.py` | the output of `Checks/StatementList.lean` (after a `lake build`); with `--check` also `CHANGELOG.md`, and the lists of the recorded releases, from git | `data/statements.tsv`. `--check` writes nothing: exit 1 if the list is or was recorded out of date, or if a theorem or definition of an earlier release's list changed, or is gone from the list, without its entry in `CHANGELOG.md`; exit 2 if something cannot be read ([docs/VERIFICATION.md](../docs/VERIFICATION.md#the-list-of-statements)) |
@@ -65,7 +66,8 @@ python3 scripts/parse_vol1.py path/to/pg78050-images.html   # data/vol1.jsonl: r
 python3 scripts/vol1_items.py                               # data/vol1_items.json: items 3454
 python3 scripts/gen_lean.py                                 # PM/Statements.lean: statements 193
 python3 scripts/gen_quant_lift.py                           # PM/QuantLift.lean: 188 theorems lifted
-python3 scripts/gen_axiomcheck.py                           # AxiomCheck.lean: 7727 names in release 14.0.0
+python3 scripts/gen_generic.py                              # PM/Generic/, PM/GenericInstances.lean: 193 check theorems
+python3 scripts/gen_axiomcheck.py                           # AxiomCheck.lean: 8175 names
 git diff --stat                                             # expect no change
 lake build
 ```
