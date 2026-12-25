@@ -14,7 +14,9 @@ stated under.
 
 Sources, all read from the commit exported:
   formulas      scripts/prove2me/render_formulas.lean, from the elaborated statement definitions
-  printed text  data/vol1.jsonl: PM's printed statement (Gutenberg #78050 transcription) and page
+  printed text  data/vol1.jsonl: PM's printed statement (Gutenberg #78050 transcription)
+  pages         data/vol1_items.json: those of the print also where the ebook's page mark stands before the wrong
+                proposition
   PM's names    data/naming/pm_names.json; the three laws PM's Introduction gives with their numbers
   counterparts  data/naming/counterparts.json
   readings      data/naming/readings.json
@@ -112,6 +114,7 @@ def main(argv):
     for l in open(os.path.join(repo, "data", "vol1.jsonl"), encoding="utf-8"):
         x = json.loads(l)
         vol1.setdefault(x["id"], x)
+    pages = {x["id"]: x["page"] for x in load("data", "vol1_items.json")}
     led1 = {x["id"]: x for x in load("data", "replay_ledger.json")}
     led2 = {x["id"]: x for x in load("data", "replay2_ledger.json")}
     pm_names = {r["number"]: r["name"] for r in load("data", "naming", "pm_names.json")["names"]}
@@ -131,7 +134,7 @@ def main(argv):
         pm = e["pm"]
         f = forms[f"PM.s{pm[1:].replace('.', '_')}"]
         v = vol1.get(pm, {})
-        page = v.get("page")
+        page = pages.get(pm)
         pname = pm_names.get(pm)
         label = star(pm) + (f" ({pname})" if pname else "")
         title = f"PM {label}: ${f['latex']}$"
@@ -188,7 +191,14 @@ def main(argv):
     print(f"metadata: {len(meta['definitions'])} definitions, {len(meta['nodes'])} cards, longest title {longest} characters")
 
 
+def tacit_steps(row):
+    """The steps PM leaves tacit that a ledger row lists: a derived rule's name (Syll) or a proposition."""
+    return ", ".join(re.sub(r"\*(\d+)\.(\d+)", lambda m: star(f"*{m.group(1)}.{m.group(2)}"), t) for t in row["tacit"])
+
+
 def explanation(pm, label, f, vars_, nd, led1, led2, is_pp):
+    """A card's proof explanation. What it says of PM's proof is what the ledger records: PM's citations, those
+    the derivation adds and the steps PM leaves tacit; not that the derivation follows PM's proof throughout."""
     expl = [f"We prove PM {label}:", f"$$\n{f['latex']}\n$$", "for all formulas " + vars_ + ", as a theorem of PM's system ✱1."]
     if is_pp:
         expl.append(f"{star(pm)} is a primitive proposition of PM, so the derivation is one step: the constructor "
@@ -196,23 +206,28 @@ def explanation(pm, label, f, vars_, nd, led1, led2, is_pp):
     elif pm in led2:
         L = led2[pm]
         cited = ", ".join(star(c) for c in L["cited_used"]) or "nothing"
-        expl.append(f"**Proof idea.** The derivation follows PM's own demonstration ({L['note']}). "
-                    f"PM's citations used: {cited}.")
+        # some notes go on with how the ledger came to have the row, which is of no use on a card
+        note = L["note"].split(" The Dem. is in the Gutenberg text")[0].rstrip(".")
+        printed = "demonstration" if L["pm_text"] == "dem" else "hint"
+        expl.append(f"**Proof idea.** The derivation was written from PM's {printed}, and a ledger in the source "
+                    f"repository compares the two ({note}). PM's citations used: {cited}.")
         if L["extra_used"]:
             expl.append("**Steps PM leaves tacit.** The derivation also uses "
                         + ", ".join(star(c) for c in L["extra_used"])
                         + (f", which PM does not cite: {L['reason']}" if L["reason"] else ", which PM does not cite."))
         if L.get("tacit"):
-            expl.append("Tacit steps done by derived rules: "
-                        + ", ".join(re.sub(r"\*(\d+)\.(\d+)", lambda m: star(f"*{m.group(1)}.{m.group(2)}"), t)
-                                    for t in L["tacit"]) + ".")
+            expl.append(f"Tacit steps done by derived rules: {tacit_steps(L)}.")
     elif pm in led1:
         L = led1[pm]
         cited = ", ".join(star(c) for c in L["cited"]) or "nothing"
-        expl.append(f"**Proof idea.** The derivation replays PM's demonstration, which cites {cited}"
-                    + (". It is FAITHFUL: it uses exactly PM's citations." if L["tag"] == "FAITHFUL" else
-                       f". It is REPAIRED: it also uses {', '.join(star(c) for c in L['extra'])}, which PM's text "
-                       "does not cite (recorded in the source repository's ledger)."))
+        if L["tag"] == "FAITHFUL":
+            uses = "The derivation uses no other proposition" + (
+                f", but for steps that PM leaves tacit ({tacit_steps(L)})" if L.get("tacit") else "")
+        else:
+            uses = (f"The derivation also uses {', '.join(star(c) for c in L['extra'])}, which PM's text does not "
+                    "cite")
+        expl.append(f"**Proof idea.** For this proposition PM cites {cited}. {uses} (recorded in the source "
+                    f"repository's ledger as {L['tag']}).")
     if pm in PROOF_NOTES:
         expl.append(PROOF_NOTES[pm])
     if nd["node_deps"]:
