@@ -1,22 +1,29 @@
 import PM.Types.RowsOfSigns
 /-!
-  When a row of t, t₀, t₁, ι, s and Cl stands for a type, and when it does not.
+  When a row of t, t₀, t₁, ι, s and Cl stands for a type, and when it does not (docs/TYPE_INDICES.md).
 
   PM/Types/RowsOfSigns.lean says where such a row can be read. For the types ι counts as t, s as t₁, and Cl as t't₀.
   This file is about what the rows stand for, and there the new signs differ: t'x is everything of the type of x, ι'x
   has x alone for a member.
 
   - `Ops.isType`: the sign that comes first after any s and Cl is t, t₀ or t₁, as in Cl't₁'κ. `ops_index`: such a row
-    stands for the single index of PM that is its sum, wherever it can be read. This is PM's law of p. 421 with s and Cl
-    added, and it has ✱63·101, ·31, ·32, ·34, ·61, ·65, ·66, ·661, ·67 and ·68 as cases (`laws63_ops`).
+    stands for the single index of PM that is its sum, wherever the row can be read. This is the law of p. 421 with s
+    and Cl added. PM has cases of it: t'x = t₀'ι'x and t'α = t₀'Cl'α = Cl't₀'α on p. 405 (`check_p405`), and ✱63·101,
+    ·31, ·32, ·34, ·61, ·65, ·66, ·661, ·67 and ·68 (`laws63_ops`). `check_sides63`: in ✱63·67 and ·68 the left side
+    asks for a deeper class than the right, and PM's letter does not say so.
   - `Ops.red`: the row with each s'ι and each s'Cl left out (✱53·02, ✱60·5). `red_same`: it stands for the same,
-    wherever the first can be read, in every formula.
-  - `covered_iff`: **which rows are covered by PM's indices**. A row, before a letter, stands for some word of t, t₀ and
-    t₁ if and only if its reduced form passes `isType`.
-  - `iota_new`, `sum_new`, `cl_new`: so ι'x, s'κ and Cl'α, rows of one sign, are not covered. There are no shorter ones.
+    wherever the first can be read, in every formula of the fragment. The fragment has no E!: E!s'ι'α can be read and
+    E!α cannot (`check_e`).
+  - `covered_iff`: **which rows are covered by PM's indices**. A row before a letter stands for some word of one or more
+    of t, t₀ and t₁ if and only if its reduced form passes `isType`. If the reduced form is empty, as for s'Cl'α, the
+    row stands for the letter itself (`red_same`).
+  - `iota_new`, `sum_new`, `cl_new`: so none of ι'x, s'κ and Cl'α, before a letter, stands for a word of t, t₀ and t₁.
+    `iota_differs`: more than that, for every class α the identity ι'α = t'α is refuted, if there is something of the
+    kind of the members of α.
 
-  When two rows that are not types stand for the same is not settled here: `red_same` gives cases, and nothing is proved
-  about their being all.
+  When two rows that are not types stand for the same is not settled here. `red_same` gives cases. They are not all:
+  ι'Cl't'x = ι't²'x (`two_reduced`). Nor is a row that is no type and has the sum 0, as Cl's'κ, compared with the letter
+  alone.
 
   Every declaration here uses no axiom.
 -/
@@ -73,8 +80,8 @@ theorem compat_index {w : Ops} (h : w ≠ []) (x : Sign) :
   exact (compat_eq.trans ((exists_congr fun _ => and_congr (reads_ops_word w) Iff.rfl).trans compat_eq.symm)).trans
     (e.trans (exists_congr fun _ => (reads_ops_word w).symm))
 /-- **PM's law of indices, with s and Cl added.** Let w be a row that passes `isType`, and let its indices add up to a,
-    s counting −1 and Cl 1. Then w'x = index a'x is true wherever it can be read, and it can be read just when w'x can.
-    -/
+    ι and Cl counting 1 and s counting −1. Then w'x = index a'x is true wherever it can be read, and it can be read just
+    when w'x can. -/
 theorem ops_index {w : Ops} (h : w.isType = true) (x : Sign) :
     Everywhere (.eq (w.on x) ((index w.shift).on x)) ∧
       ∀ Γ, Compat Γ (.eq (w.on x) ((index w.shift).on x)) ↔ ∃ k, Nonempty (Reads Γ (w.on x) k) :=
@@ -101,6 +108,22 @@ theorem laws63_ops : (oplaws63.all fun c => (rest63.any fun s => s == c.1) &&
     ((table63.any fun r => r.number == c.1 && [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].any fun n =>
         isRowForm n r.form c.2) &&
       (c.2.all fun w => w.isType && c.2.all fun v => decide (v.shift = w.shift)))) = true := by decide +kernel
+
+/-- **What each side asks for.** In six of the ten the members ask for the same depth. In ✱63·65 and ·661 the left side
+    asks for a class and the right for nothing, and there PM's letter α stands for a class. In ✱63·67, Cl't₁'κ = t₀'κ,
+    the left asks for a class of classes and the right for a class; in ✱63·68, Cl't₂'κ = t₁'κ, for one more each. -/
+theorem check_sides63 : (oplaws63.map fun c => (c.1, c.2.map Ops.need)) =
+    [("63·101", [0, 0, 0]), ("63·31", [2, 2]), ("63·32", [2, 2]), ("63·34", [1, 1, 1]), ("63·61", [0, 0]),
+      ("63·65", [1, 0]), ("63·66", [0, 0]), ("63·661", [1, 0]), ("63·67", [2, 1]), ("63·68", [3, 2])] := rfl
+/-- p. 405: "t'α = t₀'Cl'α = Cl't₀'α". Each identity can be read just when α is a class, and is then true. -/
+theorem check_p405 (α : Sign) :
+    (Everywhere (.eq α.t (Sign.t0 (.cl α))) ∧ Everywhere (.eq (Sign.t0 (.cl α)) (.cl α.t0))) ∧
+      ∀ Γ, (Compat Γ (.eq α.t (Sign.t0 (.cl α))) ↔ ∃ j, Nonempty (Reads Γ α (.cls j))) ∧
+        (Compat Γ (.eq (Sign.t0 (.cl α)) (.cl α.t0)) ↔ ∃ j, Nonempty (Reads Γ α (.cls j))) :=
+  ⟨⟨everywhere_ops (v := [.t]) (w := [.t₀, .cl]) rfl rfl α α,
+      everywhere_ops (v := [.t₀, .cl]) (w := [.cl, .t₀]) rfl rfl α α⟩,
+    fun _ => ⟨(compat_one_ops (v := [.t]) (w := [.t₀, .cl])).trans ⟨fun h => h.2, fun h => ⟨rfl, h⟩⟩,
+      (compat_one_ops (v := [.t₀, .cl]) (w := [.cl, .t₀])).trans ⟨fun h => h.2, fun h => ⟨rfl, h⟩⟩⟩⟩
 
 /-! ## s'ι and s'Cl left out -/
 
@@ -162,7 +185,8 @@ theorem stands_red : (w : Ops) → (x : Sign) → Stands Γ (w.on x) (w.red.on x
   | [], _ => .refl _
   | o :: w, x => ((stands_red w x).op o).trans (stands_join o (Ops.red w) x)
 /-- **Leaving out s'ι and s'Cl.** w'x = red w'x is true wherever it can be read, and it can be read just when w'x can.
-    If a formula can be read with w'x, it can be read with red w'x, and the two are equivalent (`Stands.form`). -/
+    If a formula of the fragment can be read with w'x, it can be read with red w'x, and the two are equivalent for all
+    admissible values (`Stands.form`). `Form` has no E!, and for E! this fails (`check_e`). -/
 theorem red_same (w : Ops) (x : Sign) :
     Everywhere (.eq (w.on x) (w.red.on x)) ∧
       (∀ Γ, Compat Γ (.eq (w.on x) (w.red.on x)) ↔ ∃ k, Nonempty (Reads Γ (w.on x) k)) ∧
@@ -181,6 +205,24 @@ theorem red_same (w : Ops) (x : Sign) :
 /-- What is lost is a condition: s'ι'x and s'Cl'x can be read just when x is a class, and x always. -/
 theorem check_red_need : Ops.need [.s, .iota] = 1 ∧ Ops.need [.s, .cl] = 1 ∧ Ops.red [.s, .iota] = [] ∧
     Ops.red [.s, .cl] = [] ∧ Ops.need [] = 0 := ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+/-- **Two reduced rows can differ and stand for the same**: ι'Cl't'x = ι't²'x, by ✱63·66 under ι. Neither is a type, and
+    the identity can be read wherever x can. -/
+theorem two_reduced (x : Sign) :
+    (Ops.red [.iota, .cl, .t] = [.iota, .cl, .t] ∧ Ops.red [.iota, .t, .t] = [.iota, .t, .t]) ∧
+    (Ops.isType [.iota, .cl, .t] = false ∧ Ops.isType [.iota, .t, .t] = false) ∧
+    Everywhere (.eq (Ops.on [.iota, .cl, .t] x) (Ops.on [.iota, .t, .t] x)) ∧
+    ∀ Γ, Compat Γ (.eq (Ops.on [.iota, .cl, .t] x) (Ops.on [.iota, .t, .t] x)) ↔ ∃ k, Nonempty (Reads Γ x k) := by
+  have st : ∀ Γ, Stands Γ (Ops.on [.cl, .t] x) (Ops.on [.t, .t] x) := fun Γ k r =>
+    (ops_reads_of_need (v := [.cl, .t]) (w := [.t, .t]) rfl (Nat.le_refl _) ⟨r⟩).elim fun r' =>
+      ⟨r', fun _ S _ ρ hρ => everywhere_ops (v := [.cl, .t]) (w := [.t, .t]) rfl rfl x x S Γ (.eq r r') ρ hρ⟩
+  refine ⟨⟨rfl, rfl⟩, ⟨rfl, rfl⟩, fun V S _ Γ r ρ hρ => ?_, fun Γ => ?_⟩
+  · match r with
+    | .eq a b =>
+      obtain ⟨b', h⟩ := (st Γ).op .iota a
+      cases b'.eq_of b
+      exact h S ρ hρ
+  · exact compat_one_ops.trans ⟨fun ⟨_, j, h⟩ => ⟨j, h⟩, fun ⟨j, h⟩ => ⟨rfl, j, h⟩⟩
 
 /-! ## Rows that do not stand for a type -/
 
@@ -238,6 +280,15 @@ theorem unit_not_univ {k : Arg} (y : V k.ty) (α : Sym V (.cls k)) : QThm S (.ne
       (qiffMp (qmemUnit X α))
   exact QThm.mp (qsym24_1 y) (QThm.mp (qsyl (qcomp (g qgivenNull) (qsyl (g qgivenUniv) ((Arg.isKind _).symm _ _)))
     ((Arg.isKind _).trans _ _ _)) (QL.t2_16 _ _))
+/-- **For a class α, ι'α is not the type of α**: ι'α = t'α is refuted, whatever admissible value α has, in every system
+    with ✱12·1 and ✱12·11, if there is something of the kind of the members of α. t'α has Λ and V for members, and ι'α
+    has α alone. -/
+theorem iota_differs {α : Sign} {k : Arg} (r : Reads Γ α (.cls k)) {ρ : Env V Γ}
+    (hρ : ∀ n, QThm S (symGiven (ρ n))) (y : V k.ty) :
+    QThm S ((PReads.neg (.eq (.unit r) r.t)).den ρ) := by
+  have h : QThm S (r.t.den ρ =ₖ 𝐕ₖ) := total_eq (r.t.given hρ) qgivenUniv (full_total r.t (full_t0 _))
+    fun _ hX => qsym24_104 hX
+  exact QThm.mp (unit_not_univ y (r.den ρ)) (QThm.mp (qiffMp (QThm.mp h ((Arg.isKind _).congrR _ _ _))) (QL.t2_16 _ _))
 /-- Cl'α = V only if α = V: V is then a sub-class of α. -/
 theorem cl_univ {k : Arg} {α : Sym V (.cls k)} (hα : QThm S (symGiven α)) :
     QThm S (imp (symParts (fun β α => symSub β α) α =ₖ 𝐕ₖ) (α =ₖ 𝐕ₖ)) := by
@@ -348,7 +399,7 @@ theorem covered_iff (w : Ops) (n : Nat) :
       exact not_both oneModel (qsymEqTrans (qsymEqSymm (ha S ρ hρ)) (qsymEqTrans h1 h2))
         (not_univ (S := S) something_oneModel n w.red (reduced_red w) t a').1
 
-/-! ## The smallest rows -/
+/-! ## The three new signs -/
 
 /-- What it is for a row to be covered by no word of t, t₀ and t₁, the empty one included: if w'x = v'x can be read
     somewhere, it is not true wherever it can be read, even if there is something of every type. -/
@@ -361,23 +412,12 @@ theorem new_of {w : Ops} (s : w.shift ≠ 0) (h : w.red.isType = false) : w.New 
   | cons a v =>
     have := (covered_iff w n).2 ⟨a :: v, fun h => (nomatch h), c, e⟩
     rw [h] at this; exact nomatch this
-/-- **ι'x is not covered**: t'x is of its type, but has everything of the type of x for a member. -/
+/-- **ι'x is not covered**: t'x is of its type, but has everything of the type of x for a member (`iota_differs`, for a
+    class). -/
 theorem iota_new : Ops.New [.iota] := new_of (by decide) rfl
 /-- **s'κ is not covered**: t₁'κ is of its type, but s'Λ = Λ. -/
 theorem sum_new : Ops.New [.s] := new_of (by decide) rfl
 /-- **Cl'α is not covered**: t'α is of its type, but Cl'Λ = ι'Λ (✱60·32). -/
 theorem cl_new : Ops.New [.cl] := new_of (by decide) rfl
-/-- As to where they can be read, ι'x and t'x are alike, and s'κ and t₁'κ. Cl'α asks for a class, as t't₀'α does; t'α
-    does not. -/
-theorem check_smallest : Ops.nums [.iota] = Ops.nums [.t] ∧ Ops.nums [.s] = Ops.nums [.t₁] ∧
-    Ops.nums [.cl] = Ops.nums [.t, .t₀] ∧ Ops.nums [.cl] ≠ Ops.nums [.t] := ⟨rfl, rfl, rfl, by decide⟩
-/-- The smallest row with ∃! is ∃!x, and the smallest with E! has two signs, as E!ι'x: E!x cannot be read (✱14·02). What
-    they give is a proposition, and no row of the six gives one. -/
-theorem check_smallest_marks (x : Sign) : ¬ (∃ q, Says Γ x [.e] q) ∧
-    (Says Γ x [.ex] none ↔ ∃ j, Nonempty (Reads Γ x (.cls j))) ∧
-    (Says Γ x [.e, .op .iota] none ↔ ∃ j, Nonempty (Reads Γ x j)) ∧ ∀ w : Ops, ¬ Says Γ x w.marks none :=
-  ⟨fun ⟨_, h⟩ => (nomatch h), says_ex_iff [],
-    (says_e_iff [.iota]).trans ⟨fun h => h.2, fun h => ⟨fun h => (nomatch h), h⟩⟩,
-    fun w h => by cases w <;> exact nomatch h⟩
 end Signif
 end PM
