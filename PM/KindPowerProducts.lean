@@ -19,4 +19,13 @@ theorem qprodIdentMid [Reducibility S] (T : Sym V (.rel j k)) (R : Sym V (.rel k
     QThm S (T ❘ₖ 𝐈ₖ ❘ₖ R =ₖ T ❘ₖ R) :=
   qsymEqTrans (qsym34_21 T 𝐈ₖ R) (qsymEqRI (qgivenRProd _ _) (qgivenRProd _ _) fun _ θ => qiffTrans
     (qsym34_1 _ _ _ _) (qiffTrans (q10_11_281 fun η => qandCongrR _ (qprodIdentL R η θ)) (qiffSymm (qsym34_1 _ _ _ _))))
+/-- p'ᗡ''λ preserves identity in λ. -/
+theorem qmapCdomProduct [Reducibility S] : KMap S fun lam : Sym V (.cls (.rel k l)) => pʻᗡₖ ʻʻₖ lam :=
+  KMap.comp qproductCongr (qmapImg ᗡₖ)
+/-- If two descriptions give X and Y and F and G preserve identity, their equation under F and G says FX = GY. -/
+theorem qmapDescEq [Reducibility S] {Φ : Sym V k → QF V} {Ψ : Sym V l → QF V} {X : Sym V k} {Y : Sym V l}
+    {F : Sym V k → Sym V m} {G : Sym V l → Sym V m} (a : KIs S Φ X) (b : KIs S Ψ Y) (f : KMap S F) (g : KMap S G) :
+    QThm S (iff (symDesc Φ fun U => symDesc Ψ fun W => F U =ₖ G W) (F X =ₖ G Y)) :=
+  a.at2 b (G := fun U W => F U =ₖ G W) (fun _ => f.ext (Kind.ext_eqL (Arg.isKind _) _))
+    fun _ => g.ext (Kind.ext_eqR (Arg.isKind _) _)
 end PM
