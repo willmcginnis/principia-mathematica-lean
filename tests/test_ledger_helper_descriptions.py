@@ -164,16 +164,18 @@ CONDITIONS = [
 # lemmas with a hypothesis that no condition covers. Their descriptions were compared with it by a reader
 READ = set("""
     KIs.eq KIs.eqL KIs.eqR KIs.outL KRel.partDown KRel.partJoin KRel.partJoinIn KRel.partNone KRel.partOnly
-    KRel.partSelf Kind.IsKind.descPut Kind.qimpAll Kind.qimpEx qacrossAt qandCongrL qandIffCongr qandMono qbackAt
-    qbackFn qcaseIn qcdomPut qchainAbove qchainApart qchainBack qchainCover qchainDom qchainLeast qchainNone
-    qchainRest qchainSim qchainSmaller qchainTurn qchainWhole qcomp qconvOne qcorrImgL qcorrImgR qcorrIn qcorrL
-    qcorrOne qcorrSubL qcorrTurn qcoupleMono qdisjointOf qdomOver qdomPut qdomsSim qepsOne qexDivers qfourCases
+    KRel.partSelf Kind.IsKind.descPut Kind.qimpAll Kind.qimpAndIffCongr Kind.qimpEx qacrossAt qandCongrL
+    qandIffCongr qandMono qapartLess qapartSame qbackAt qbackFn qbackLim qbothOfCdom qbothOfDom qcaseIn qcdomOver
+    qcdomPut qchainAbove qchainApart qchainBack qchainCover qchainDom qchainLeast qchainNone qchainPut qchainRest
+    qchainSim qchainSmaller qchainTurn qchainWhole qcomp qconvOne qcorrImgL qcorrImgR qcorrIn qcorrL qcorrOne
+    qcorrSubL qcorrTurn qcoupleMono qdisjointOf qdomOver qdomOverAny qdomPut qdomsSim qepsOne qexDivers qfourCases
     qiffNeg qimgBeyond qimgCorr qimgCorrIn qimgIn qimgNullOff qimgReturn qimgReturnSub qimgSubCdom qimgSubDom
-    qimpIffCongr qimpIffTrans qimpIffTransL qimpIffTransR qimpImpTrans qinterAll qinvUnit qlimCorr qlimCorrDom
-    qlimOneOne qlimOneOneDom qlimSim qlimSimDom qmpIff qmprIff qnegUnder qnullPut qoneBoth qoneClsSub qoneClsSubR
-    qoneGives qoneGivesR qoneL qoneR qonlyFirst qorIffCongr qparLeft qparRight qpartAt qprodPutR qprodReturn
-    qprodReturnAll qput qrlSubsets qsameImg qsameImgIff qsameSub qsidedJoin qsidedLinks qsimOf qsubTrans qsumCorr
-    qsym24_411 qsym24_48 qsym33_18 qsymEqSymm qthreeOfFour qunderBoth qunionAll
+    qimpIffCongr qimpIffTrans qimpIffTransL qimpIffTransR qimpImpTrans qinterAll qinvUnit qlimAll qlimAllDom
+    qlimCorr qlimCorrDom qlimOneOne qlimOneOneDom qlimSim qlimSimDom qmpIff qmprIff qnegUnder qnullPut qoneBoth
+    qoneClsSub qoneClsSubR qoneGives qoneGivesR qoneL qoneR qonlyFirst qorIffCongr qparCorr qparLeft qparRight
+    qpartAt qprodPutR qprodReturn qprodReturnAll qprodSubCdom qput qrlSubsets qsameImg qsameImgIff qsameSides
+    qsameSub qsidedJoin qsidedLinks qsimOf qsubBothPut qsubMeet qsubOfEq qsubTrans qsumCorr qsym24_411 qsym24_48
+    qsym33_18 qsymEqSymm qthreeOfFour qturnUnder qunderBoth qunionAll
 """.split())
 
 

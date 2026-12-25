@@ -713,8 +713,8 @@ theorem q74_74 [Reducibility S] : QThm S (imp
       (qput (QThm.mp (qcdomRSum lam) (qextSubL (symDomCls Q) _ _)))))) (q74_73 Q hlam)
 /-- ✱74·75 `⊢ : α ↿ Q ∈ 1 → Cls . α ⊂ D'Q . s'ᗡ''λ ⊂ α . ⊃ . (|Q) ↾ λ ∈ (|Q''λ) s̄m̄ λ`. From ✱40·43, P | Q = P | (α ↿
     Q) for each P ∈ λ (✱35·48), so that ✱74·71 for α ↿ Q gives `P | Q = P' | Q . ≡ . P = P'`; then ✱73·28. PM takes
-    the whole of (|Q) ↾ λ and |Q''λ over to α ↿ Q, by ✱43·481·491, and uses ✱74·73. λ, `lam` in Lean, has the premise
-    that some φ! gives it, which PM does not print (`not_qthm_star74_75_without_given`). -/
+    the whole of `(|Q) ↾ λ` and `|Q''λ` over to α ↿ Q, by ✱43·481·491, and uses ✱74·73. λ, `lam` in Lean, has the
+    premise that some φ! gives it, which PM does not print (`not_qthm_star74_75_without_given`). -/
 theorem q74_75 [Reducibility S] (α : Sym V (.cls l)) : QThm S (imp
     (QF.and (QF.and (α ↿ₖ Q ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (𝐃ₖ ʻₖ Q) fun γ => α ⊂ₖ γ)) (sʻᗡₖ ʻʻₖ lam ⊂ₖ α))
     (symProdR Q ↾ₖ lam ∈ₖ (symProdR Q ʻʻₖ lam) 𝐬𝐦̄ₖ lam)) :=
