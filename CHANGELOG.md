@@ -32,8 +32,8 @@ withdrawn, that three corrections of the 1910 print are our own.
 - **✱74** collects propositions on one-many and many-one relations with limited fields.
 - **✱80 to ✱85, selections.** A selection from a class of classes picks one member from each. ✱85·44 is the source, as PM says, of
   the associative law of multiplication.
-- **✱88, the multiplicative axiom.** It says that there is a selection from every class of mutually exclusive classes that are not
-  null (✱88·32 has it in this form). PM does not assume it, and neither do we. Where it is needed it stands as a hypothesis in the
+- **✱88, the multiplicative axiom.** An equivalent form of it is that there is a selection from every class of mutually exclusive
+  classes that are not null (✱88·32). PM does not assume it, and neither do we. Where it is needed it stands as a hypothesis in the
   formula. PM proves other statements equivalent to it, among them Zermelo's axiom (✱88·33). The equivalences are proved here as
   schemata, with the types that each direction needs.
 - **✱90 to ✱92, the ancestral relation and the powers of a relation.** Here is mathematical induction without numbers (✱90·112). It
@@ -61,8 +61,8 @@ withdrawn, that three corrections of the 1910 print are our own.
 - **Some need infinitely many things.** Six of the false statements, ✱95·42 to ✱95·45 and ✱95·62, can fail only where there are
   infinitely many things of some type. PM does not assert that, so the refutation has a hypothesis: that there is a relation such as
   that of n + 1 to n. ✱74·511 is false where the types on the two sides are one, and without meaning where they are not.
-- **✱14·111.** The note at the theorem now says that both the print (p. 184) and the transcription have "x = c" twice in the last line
-  of the proof. Before, it spoke of the transcription only.
+- **✱14·111.** The note at the theorem now says that the print itself has "x = c" twice in the last line of the proof (p. 184), and that
+  the line is false so. Before, it spoke of the transcription only.
 - **Corrected for another reason** are four more of the new propositions. ✱81·23, ✱84·422 and ✱93·31 have no meaning as printed, and
   the hypothesis of ✱95·46 can never hold; ✱95·47, ✱95·471, ✱95·51 and ✱95·511 have the same hypothesis. The authors correct ✱81·23 in
   their errata, and the second edition has the other three. It corrects ✱84·422 as Boskovitz suggested (Linsky 2011, p. 25).
@@ -110,7 +110,15 @@ withdrawn, that three corrections of the 1910 print are our own.
 
 <details><summary>Figures measured again: build, axioms, kernel</summary>
 
-FIGURES
+With the figure of 15.0.0 in brackets; docs/VERIFICATION.md, docs/TYPES_DESIGN.md, docs/KERNEL_CENSUS.md and
+docs/STATEMENT_MUTATION.md have them. 255 build jobs (212); 12240 names in AxiomCheck.lean (9970), 12233 of them with no axioms
+(9963), and the same 7 others; 22062 declarations (19677) and 242 private ones (191) in AllAxioms.lean, of which the same 40 use an
+axiom. RedCheck.lean counts 3123 PM propositions (2240), 2748 of which use the axiom of reducibility (1866), and none disagrees with
+its signature; StyleCheck.lean passes all 3123. Declarations that are not PM propositions and use comprehension: 1601 (1175), the
+new ones all counter-models. The ledgers from ✱11 on have 2858 rows (1982). The statement mutation covers 37,009 changed formulas of
+3,345 statements (26,284 of 2,469); those of the new chapters, and of ✱33, ✱34, ✱35, ✱38 and ✱54 with their changed files, were
+tested apart. The kernel census has 6653 derivation theorems (4997), which with all that they use are 11174 declarations (9383). The
+ratchet of the census is unchanged: the same features of the kernel, and the same 74 declarations at a universe level above `Type`.
 
 </details>
 

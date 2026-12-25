@@ -303,6 +303,6 @@ large rather than PM's system:
 
 ## Counts
 
-Release 15.0.0. Of the 82 rows: 39 checked (C2 as a schema, D1 for PM's expressions of classes of terms and
+Release 16.0.0. Of the 82 rows: 39 checked (C2 as a schema, D1 for PM's expressions of classes of terms and
 of relations between terms, A10 under the working reading C); 27 partly checked, and 2 more partly checked with the rest in progress;
 3 assumed; 1 checked for one part and not attempted for the other (A11); 10 not attempted. (`tests/test_pm_claims_counts.py` recounts the rows.)
