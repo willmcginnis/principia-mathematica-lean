@@ -89,7 +89,7 @@ abbrev line3 {i j : Nat} (α : V (.fn1 .ind i)) (β : V (.fn1 .ind j)) (y : V .i
     (clsSubset (fun z => .app1 α z) (clsUnion (fun z => .app1 β z) (unitCls y))))
     (clsEq (fun z => .app1 α z) (clsUnion (fun z => .app1 β z) (unitCls y)))
 end
-/-- Line (3) of ✱89·16 is not a theorem of any system here, with ✱12·1 and ✱12·11 or without them, for α and β of any orders; and not
+/-- Line (3) of ✱89·16 is not a theorem of any system with these types, with ✱12·1 and ✱12·11 or without them, for α and β of any orders; and not
     with ✱13·101 for functions of every order and extensionality added. The structure has two individuals, y and another. -/
 theorem not_89_16_3 (i j : Nat) (Sf : (V : Ty → Type) → Sys V) :
     ¬ ∀ (V : Ty → Type) (α : V (.fn1 .ind i)) (β : V (.fn1 .ind j)) (y : V .ind), QThmWith (Sf V) Ext (line3 α β y) := fun h =>

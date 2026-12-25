@@ -12,19 +12,20 @@ and a patch otherwise. The latest version and its date are also in [CITATION.cff
 
 ## Unreleased
 
-Mathematical induction without the axiom of reducibility, in a grammar like that of Appendix B (1925). No released Lean statement
-changes, and no released claim is withdrawn.
+Mathematical induction without the axiom of reducibility, in a grammar that some find in Appendix B (1925). No released Lean
+statement changes, and no released claim is withdrawn.
 
 - **Three systems of ours in which a function of classes takes classes of every order**
   ([docs/APPENDIX_B_INDUCTION.md](docs/APPENDIX_B_INDUCTION.md)). By Bernard Linsky's account (2011) others find such a grammar in the second
   edition. None of the systems is put forward as Russell's, and none has ✱12·1. Lean has checked, for relations of the first order between
   individuals:
-  - If ✱13·101 is granted at every type, R∗ₘ gives induction for the properties of every order, for every m from 2 up (`sysAll_ind`).
-  - If it is granted for individuals alone, no order is enough (`not_ind`).
-  - So it is one sufficient principle, not the only one: the third system has induction granted, and not ✱13·101 for functions of classes
-    (`not_p13_101`).
+  - The larger system grants ✱13·101 at every type. In it R∗ₘ gives induction for the properties of every order, for every m from 2 up
+    (`sysAll_ind`). ✱12·1 is not a theorem of it (`sysAll_not_red`).
+  - In the smaller system, which grants ✱13·101 for individuals alone, no order is enough (`not_ind`).
+  - The third adds induction to the smaller system. ✱13·101 for functions of classes still does not follow (`not_p13_101`).
 - **What may be known already.** That induction can be proved in such a grammar is not new: by Linsky's account Gregory Landini proved it in
-  1996, by a stronger principle. We have not read Hazen (2004) or Hazen and Davoren (2000), which may already have both answers.
+  1996, by a stronger principle. We have not read Hazen (2004) or Hazen and Davoren (2000), and do not know whether
+  either contains either result.
 - **What is not answered.** Which rules Russell intended. If the index on the variable under the ^ on pp. 650 and 653 confines membership to
   one order, the grammar here does not render those definitions. Nothing is proved about the natural numbers.
 - **The page also has** what each system does with what the second edition says of unions of classes, of Cantor's argument, of extensionality

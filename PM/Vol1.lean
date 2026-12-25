@@ -113,7 +113,7 @@ import PM.WithoutRed.Induction.Grant
 import PM.WithoutRed.Induction.MapWritten
 import PM.WithoutRed.Induction.Limits
 import PM.WithoutRed.Induction.Relations
--- the same question in a grammar of types like that of Appendix B, 1925 (docs/APPENDIX_B_INDUCTION.md)
+-- the same question in a grammar of types that some find in Appendix B, 1925 (docs/APPENDIX_B_INDUCTION.md)
 import PM.WithoutRed.AppendixB.Refuted
 import PM.WithoutRed.AppendixB.Support
 import PM.WithoutRed.AppendixB.Cantor

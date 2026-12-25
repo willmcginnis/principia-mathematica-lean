@@ -2,8 +2,8 @@ import PM.Complete
 /-!
   Two small systems of ours with a grammar of types like the one that by Linsky's account Gödel, Davoren and Hazen, and Landini find in
   the second edition (1925): a function of functions takes arguments of every order. They differ in one grant, ✱13·101 for functions of functions. With it mathematical
-  induction holds for the properties of every order (PM/WithoutRed/AppendixB/Identity.lean), and without it there is no order of classes
-  that is enough (PM/WithoutRed/AppendixB/Refuted.lean), for the propositions about R∗ and the inductive classes stated there. The grant is
+  induction holds for the properties of every order (PM/WithoutRed/AppendixB/Identity.lean), and in the smaller, without it, no order of classes
+  is enough (PM/WithoutRed/AppendixB/Refuted.lean), for the propositions about R∗ and the inductive classes stated there. The grant is
   sufficient for induction; it does not follow from induction (`not_p13_101`, Support.lean). It has other consequences. A formula is
   derivable for the functions of every order exactly when one equation is, within bounds on its orders (AllOrders.lean). With the grant
   there are sums s‘λ of members of every order (Sums.lean), and Cantor's argument goes through for the classes of every order together
@@ -23,7 +23,7 @@ import PM.Complete
   159). And Hazen (2004): "There is a BMT type i of individuals. For every non-individual type t . . . and every positive integer n, there
   is a BMT-type t/n of propositional functions (or propositions) of level n and simple type t", with the rule that F[a₁, …, aₙ] is a
   formula if the simple types fit (pp. 159, 160). Of the works on this grammar we have read Landini (1996) in part, and Hazen (2004) and
-  Hazen and Davoren (2000) not at all; they may already have what is proved here (docs/APPENDIX_B_INDUCTION.md). The systems here are ours,
+  Hazen and Davoren (2000) not at all, and do not know whether they have what is proved here (docs/APPENDIX_B_INDUCTION.md). The systems are ours,
   made after those quotations, and stand beside the types of PM/Quant.lean, which are those of the first edition.
 
   Types and orders. `STy` has the simple types: individuals, functions of one argument, and functions of two. A variable has a simple type

@@ -697,8 +697,8 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   `Relations.lean`: ✱89·29 and ✱89·33 with ✱12·1 and without ✱12·11. `Limits.lean`: `Ext`
   makes no system here inconsistent (`ext_consistent`), and line (3) of the proof of ✱89·16 is not a theorem of any
   (`not_89_16_3`).
-- `PM/WithoutRed/AppendixB/`: the same question in a grammar in which a function of functions takes arguments of every order, like
-  that of Appendix B, 1925 ([APPENDIX_B_INDUCTION.md](APPENDIX_B_INDUCTION.md)). The names are in `PM.AppendixB`, and some are
+- `PM/WithoutRed/AppendixB/`: the same question in a grammar in which a function of functions takes arguments of every order,
+  one that some find in Appendix B, 1925 ([APPENDIX_B_INDUCTION.md](APPENDIX_B_INDUCTION.md)). The names are in `PM.AppendixB`, and some are
   also names in `PM.WithoutRed`. `Grammar.lean`: formulas, theorems (`BThm`), comprehension by orders, and the systems `sysInd`
   (the smaller) and `sysAll` (the larger). `Deduction.lean`: proofs from a hypothesis. `Extensionality.lean`: an extensionality
   that compares arguments of one order only gives ✱12·1 (`red1_of_landini`). `Inductive.lean`: R∗ and the inductive classes, and

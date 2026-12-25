@@ -187,8 +187,9 @@ in it, except Landini's of 1996, and that only in an imperfect text.
 - **The other grammar** was seen in Appendix B by Gödel, by Davoren and Hazen, and by Landini (pp. 158 to 160, 166, 168). Landini (1996)
   proves there, by a further principle of extensionality, ✱89·17, which Russell drew from ✱89·16, and with it induction. Hazen and Davoren
   (2000) derive the axiom from that principle. Landini (2007) acknowledges this, and suggests that his principle is the "further axiom"
-  Russell looked for. Linsky leaves open whether another plausible system of the kind has induction, and cites Hazen (2004) for the
-  conjecture that none has (pp. 166 to 168).
+  Russell looked for. Linsky calls it "an open question whether some other plausible extensional system of ramified type theory (or
+  so-called “predicative analysis”) will have such a result", by which we take him to mean induction without the axiom, and refers to
+  Hazen (2004) "for the negative conjecture" (p. 168).
 
 ## Objections
 

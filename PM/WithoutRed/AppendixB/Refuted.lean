@@ -2,8 +2,8 @@ import PM.WithoutRed.Induction.Refuted
 import PM.WithoutRed.AppendixB.Identity
 import PM.WithoutRed.AppendixB.Structure
 /-!
-  Without ✱13·101 for functions of classes induction fails, in the grammar of PM/WithoutRed/AppendixB/Grammar.lean: no order of classes is
-  enough.
+  In the smaller system, without ✱13·101 for functions of classes, induction fails: no order of classes is enough. The grammar is that of
+  PM/WithoutRed/AppendixB/Grammar.lean.
 
   The system is the smaller one, `sysInd`, with what `wideInd` adds to it: apparent variables of a function's own order, and the formula
   `ExtAt 0` for extensionality. What is not a theorem of `wideInd` is not one of `sysInd` (`Provable.wide`). In it

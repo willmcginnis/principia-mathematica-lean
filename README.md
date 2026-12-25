@@ -130,11 +130,11 @@ Five pages are about the axioms of reducibility themselves:
   The idea is not ours: by Bernard Linsky's account (2011) John Myhill proved in 1974 that no order is enough for the
   natural numbers. We have not read his paper, and claim no priority for our proof. Here nothing is shown about the
   natural numbers, or about Appendix B on another reading of its types.
-- [docs/APPENDIX_B_INDUCTION.md](docs/APPENDIX_B_INDUCTION.md): the same question in three systems of ours with a grammar like
-  the one that others find in Appendix B, where a function of classes takes classes of every order. If ✱13·101 is granted at
-  every type, induction holds for the properties of every order, for relations of the first order between individuals. If it
-  is granted for individuals alone, no order is enough. That induction can be proved in such a grammar is not new, and works
-  that we have not read may already have both answers.
+- [docs/APPENDIX_B_INDUCTION.md](docs/APPENDIX_B_INDUCTION.md): three systems of ours use a grammar that, by Linsky's account,
+  others find in Appendix B: a function of classes takes classes of every order. For relations of the first order between
+  individuals the larger proves induction by R∗ₘ, that is by classes of order m, for every m from 2 up, granting ✱13·101 at
+  every type. In the smaller, which grants it for individuals alone, no m suffices. The third adds induction to the smaller
+  system. By Linsky's account Landini proved induction with a stronger principle in 1996.
 
 Four pages are about types:
 
@@ -369,7 +369,7 @@ The expected output of each check is in [docs/VERIFICATION.md](docs/VERIFICATION
 | `PM/Found9/` | ✱9 by its own method, and its agreement with ✱10 |
 | `PM/Star12.lean` and the later `PM/Star*.lean`, `PM/MixedRelations.lean`, `PM/Kind*.lean`, `PM/Rules/`, `PM/Pred/` | ✱12 on, relations with arguments of mixed kinds and propositions for arguments of any kind, rules, styles of predicativity |
 | `PM/Reducibility/` | three claims of PM about the axiom of reducibility (Introduction, pp. 60–62) |
-| `PM/WithoutRed/` | which propositions of ✱12–✱25 and ✱30–✱38 need the axiom of reducibility ([docs/REDUCIBILITY_MAP.md](docs/REDUCIBILITY_MAP.md), [docs/REDUCIBILITY_MAP_RELATIONS.md](docs/REDUCIBILITY_MAP_RELATIONS.md)); mathematical induction without it ([docs/MATHEMATICAL_INDUCTION.md](docs/MATHEMATICAL_INDUCTION.md)) |
+| `PM/WithoutRed/` | which propositions of ✱12–✱25 and ✱30–✱38 need the axiom of reducibility ([docs/REDUCIBILITY_MAP.md](docs/REDUCIBILITY_MAP.md), [docs/REDUCIBILITY_MAP_RELATIONS.md](docs/REDUCIBILITY_MAP_RELATIONS.md)); mathematical induction without it ([docs/MATHEMATICAL_INDUCTION.md](docs/MATHEMATICAL_INDUCTION.md), [docs/APPENDIX_B_INDUCTION.md](docs/APPENDIX_B_INDUCTION.md)) |
 | `PM/Types/` | typical ambiguity as a theorem about proofs, a pilot on significance, at which types ✱63 to ✱65 can be read, and the arithmetic of type indices ([docs/TYPICAL_AMBIGUITY.md](docs/TYPICAL_AMBIGUITY.md), [docs/SIGNIFICANCE.md](docs/SIGNIFICANCE.md), [docs/SIGNIFICANCE_63_65.md](docs/SIGNIFICANCE_63_65.md), [docs/TYPE_INDICES.md](docs/TYPE_INDICES.md)) |
 | `PM/Models/` | the models: soundness, consistency, counter-models |
 | `*.lean` at the root, `Checks/` | the checks |
