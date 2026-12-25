@@ -36,8 +36,8 @@ from pathlib import Path
 
 import charts
 
-VERSION = "1.4.0"
-RELEASED = "2026-12-04"
+VERSION = "1.5.0"
+RELEASED = "2026-12-25"
 
 REPO = Path(__file__).resolve().parent.parent
 DATA = REPO / "data"
@@ -94,18 +94,6 @@ def stamp(sources: list[str]) -> list[str]:
     return ["", f"<sub>Generated from {names} by `scripts/render.py`.</sub>"]
 
 
-def elsewhere_milestones(roadmap: dict) -> str | None:
-    """A sentence on the milestones tracked on another board, linked there, or None."""
-    te = roadmap.get("tracked_elsewhere") or {}
-    ms = te.get("milestones") or []
-    if not ms:
-        return None
-    links = " and ".join(f"[{e['milestone']['name']}]({te['base']}{e['anchor']})" for e in ms)
-    return (f"Tracked elsewhere: {links}, the milestones of "
-            + " and ".join(f"[{g['group']['name'].lower()}]({te['base']}{g['anchor']})" for g in te["groups"])
-            + f", on the board of {te['board']}.")
-
-
 def page(path: str, depth: int, anchor: str = "") -> str:
     """A link to a repository file, given by its path from the root, from a file `depth` directories down."""
     target = path[len("docs/"):] if depth == 1 and path.startswith("docs/") else "../" * depth + path
@@ -132,9 +120,6 @@ def block_readme_milestones(depth: int) -> list[str]:
         out += ["", "Not met yet:", ""] + [f"- **{m['name']}**: {m['short']}" for m in open_]
     out += ["", (f"A milestone is met when every task that reaches it is done; what each needs: "
                  f"{page('docs/ROADMAP.md', depth, 'how-the-plan-is-organized')}.")]
-    other = elsewhere_milestones(roadmap)
-    if other:
-        out += ["", other]
     return out + stamp(["roadmap"])
 
 
@@ -195,13 +180,13 @@ def block_star9_own_method(depth: int) -> list[str]:
 
 def block_companions(depth: int) -> list[str]:
     """The companion repositories: those listed in data/roadmap.json ("companions"), each address given there
-    once; the board of the work tracked elsewhere is the repository of tracked_elsewhere's base."""
+    once; the board of the work tracked elsewhere is the repository of tracked_elsewhere's address."""
     _, _, roadmap = inputs()
-    te = roadmap.get("tracked_elsewhere") or {}
+    board = roadmap["tracked_elsewhere"]["url"]
     items = []
     for c in roadmap.get("companions") or []:
-        if c.get("board") and not te.get("base", "").startswith(c["url"] + "/"):
-            raise DataError(f"companion {c['name']}: the board of tracked_elsewhere ({te.get('base')}) is not in "
+        if c.get("board") and not board.startswith(c["url"] + "/"):
+            raise DataError(f"companion {c['name']}: the board of tracked_elsewhere ({board}) is not in "
                             f"{c['url']}")
         items.append(f"[**{c['name']}**]({c['url']}), {c['what']}")
     if not items:
@@ -229,9 +214,6 @@ def block_milestones_table(depth: int) -> list[str]:
                      states.count("in progress"), states.count("not started")])
     out = table(["Milestone", "State", "Tasks that reach it", "done", "in progress", "not started"], rows)
     out += ["", f"What each milestone needs, and its tasks: {page('docs/ROADMAP.md', depth, 'how-the-plan-is-organized')}."]
-    other = elsewhere_milestones(roadmap)
-    if other:
-        out += ["", other]
     return out + stamp(["roadmap"])
 
 

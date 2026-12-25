@@ -12,8 +12,8 @@ on its own terms (well-formed XML, one theme of a light and dark pair with no me
 suits the theme, the two files of a pair differing only in colour, no scripts or external references, no
 text outside the image, no two texts overlapping, with width estimates independent of the drawing code's).
 
-Dependencies are also stated in words in docs/ROADMAP.md ("the second stage gates pm.mm beyond ✱5", "are
-helped by the finite core"). `roadmap_chart.prose_deps_errors` reads every sentence of the page's hand-written
+Dependencies are also stated in words in docs/ROADMAP.md ("the second stage gates the first-order
+presentation of PM", "are helped by the finite core"). `roadmap_chart.prose_deps_errors` reads every sentence of the page's hand-written
 prose: each one that uses a gate word (needs, gates, waits for, requires, ...) or a soft word (helps,
 benefits) must end with a `<!-- deps: ... -->` comment naming its dependencies as task ids; each `gates`
 pair must be a hard dependency in the data, each `helps` pair a soft one, each `not` pair no hard one; and
@@ -170,7 +170,7 @@ class Roadmap(unittest.TestCase):
         self.assertFails(text, "says adq-2 gates e2-8a, but adq-2 is not a hard dependency of e2-8a")
 
     def test_gates_changed_to_helps_fails(self):
-        self.assertFails(mutated("first-order core) gates pm.mm", "first-order core) helps pm.mm"),
+        self.assertFails(mutated("first-order core) gates the first-order", "first-order core) helps the first-order"),
                          "but the annotation has no helps clause")
 
     def test_does_not_gate_changed_to_gates_fails(self):
@@ -227,96 +227,35 @@ class Roadmap(unittest.TestCase):
         leaves["v1-ext"]["status"] = "in progress"
         self.claims_fail(leaves, "v1-ext: every claim it covers is checked")
 
-    # Work tracked on another board ("tracked_elsewhere"): kept as it was, linked from one address.
+    # Checks planned on another board ("tracked_elsewhere"): a sentence with one link, and what is done here.
 
-    def test_tracked_elsewhere_is_kept_as_it_moved(self):
-        """The group and the two milestones that moved are, field for field, those of the commit they were
-        copied from (e17bcd9), so no state was changed in moving them; they are not tasks or milestones here."""
-        import json
-        import subprocess
-        old = json.loads(subprocess.run(["git", "show", "e17bcd9:data/roadmap.json"], cwd=ROOT, capture_output=True,
-                                        text=True, check=True).stdout)
-        now = json.loads((ROOT / "data" / "roadmap.json").read_text(encoding="utf-8"))
-        te = now["tracked_elsewhere"]
-        self.assertEqual([e["group"] for e in te["groups"]], [g for g in old["groups"] if g["id"] == "under"])
-        self.assertEqual([e["milestone"] for e in te["milestones"]],
-                         [m for m in old["milestones"] if m["id"] in ("ms-kernel", "ms-fragment-zf")])
-        self.assertEqual([m["id"] for m in now["milestones"]], ["ms-vol1", "ms-vol2", "ms-vol3", "ms-ed1"])
-        self.assertNotIn("under", [g["id"] for g in now["groups"]])
-        moved = [lf for e in te["groups"] for sg in e["group"]["subgroups"] for lf in sg["leaves"]]
-        self.assertEqual(sorted(lf["status"] for lf in moved), ["done"] * 2 + ["not started"] * 21)
-
-    def test_the_board_address_is_given_once(self):
-        text = (ROOT / "data" / "roadmap.json").read_text(encoding="utf-8")
-        te = roadmap_chart.elsewhere(roadmap_chart.load()[0])
-        self.assertEqual(text.count("proof-checking-across-foundations/blob/"), 1)
-        for anchor in [e["anchor"] for e in te["groups"]] + [e["other_tasks_anchor"] for e in te["groups"]] + \
-                [e["anchor"] for e in te["milestones"]]:
-            self.assertEqual(text.count(f'"{anchor}"'), 1, anchor)
-
-    def test_every_moved_task_is_linked_to_its_place(self):
-        d, leaves, _ = roadmap_chart.load()
+    def test_tracked_elsewhere_is_a_sentence_and_a_link(self):
+        """The board's address is in the data once; the sentence with its link is on docs/ROADMAP.md and
+        README.md; and the section of docs/ROADMAP.md links each page on what is done here."""
+        data = (ROOT / "data" / "roadmap.json").read_text(encoding="utf-8")
+        self.assertEqual(data.count("proof-checking-across-foundations/blob/"), 1)
+        d = roadmap_chart.load()[0]
         te = roadmap_chart.elsewhere(d)
-        page = PAGE.read_text(encoding="utf-8")
-        section = page.split("### Tracked elsewhere", 1)[1].split("\n## ", 1)[0]
-        for e in te["groups"]:
-            for sg in e["group"]["subgroups"]:
-                for lf in sg["leaves"]:
-                    anchors = [m["anchor"] for m in te["milestones"] if lf["id"] in m["milestone"]["reached_by"]]
-                    row = next(l for l in section.splitlines() if l.startswith(f"| {lf['name']} |"))
-                    for a in anchors or [e["other_tasks_anchor"]]:
-                        self.assertIn(te["base"] + a, row, lf["id"])
-            readme = (ROOT / "README.md").read_text(encoding="utf-8")
-            self.assertIn(te["base"] + e["anchor"], readme)
-        for lid in roadmap_chart.MOVED:
-            self.assertNotIn(lid, [x for g in d["groups"] for sg in g["subgroups"] for x in
-                                   [lf["id"] for lf in sg["leaves"]]])
-
-    def test_tracked_elsewhere_gives_status_and_what_is_built_here(self):
-        """The section on the work tracked elsewhere gives each moved task's status as it was kept (a column
-        of the table, and the counts), and says what this repository builds of it (`kept_here`)."""
-        d, _, _ = roadmap_chart.load()
-        te = roadmap_chart.elsewhere(d)
+        self.assertEqual(set(te), {"what", "name", "summary", "board", "url", "done_here"})
+        sentence = roadmap_chart.elsewhere_sentence(d)
+        self.assertIn(f"]({te['url']})", sentence)
         section = PAGE.read_text(encoding="utf-8").split("### Tracked elsewhere", 1)[1].split("\n## ", 1)[0]
-        # only what stays true whether or not metamath/pm.mm is there; the export's status is pinned by
-        # test_metamath_export_sentence_follows_the_tree, which follows the tree
-        self.assertIn("Their status, as kept when they moved: 2 done, 21 not started.", section)
-        for e in te["groups"]:
-            self.assertIn(e["kept_here"], section)
-            for lf in [lf for sg in e["group"]["subgroups"] for lf in sg["leaves"]]:
-                row = next(l for l in section.splitlines() if l.startswith(f"| {lf['name']} |"))
-                self.assertEqual(row.split(" | ")[1], lf["status"], lf["id"])
+        for text in (section, (ROOT / "README.md").read_text(encoding="utf-8")):
+            self.assertIn(sentence, text)
+        self.assertTrue(te["done_here"])
+        for x in te["done_here"]:
+            self.assertIn(f"- {x['what']}: [{x['where']}](", section)
 
-    def test_metamath_export_sentence_follows_the_tree(self):
-        """The sentence that this repository has no Metamath export (`kept_here`, and docs/ROADMAP.md, which
-        is generated from it) is there exactly when metamath/pm.mm is not: the test passes with no pm.mm and
-        the sentence, or with pm.mm and no such sentence. metamath/pm.mm is in the repository, so the sentence
-        must be absent, and it cannot come back unnoticed. This is the one test of the export's current
-        status; the other tests of the section pin only what stays true whether or not the export is there."""
-        claim = "this repository has no Metamath export"
-        sentence = ("As of 2026-11-29 this repository has no Metamath export; one is being built on an "
-                    "unmerged branch (directly from the Lean derivations of ✱1–✱5; the rows below that build "
-                    "pm.mm from a finite core are the plan as it stood when the work moved), and checking it "
-                    "with Metamath verifiers is tracked on the other board.")
-        te = roadmap_chart.elsewhere(roadmap_chart.load()[0])
-        in_data = [e["anchor"] for e in te["groups"] if claim in e.get("kept_here", "")]
-        page = PAGE.read_text(encoding="utf-8")
-        in_page = claim in page
-        if (ROOT / "metamath" / "pm.mm").exists():
-            self.assertFalse(in_data or in_page,
-                             "metamath/pm.mm is in the repository, but data/roadmap.json "
-                             f"(tracked_elsewhere, kept_here) or docs/ROADMAP.md still says \"{claim}\": "
-                             "the sentence must be updated, and docs/ROADMAP.md regenerated")
-        else:
-            self.assertTrue(in_data and in_page,
-                            "metamath/pm.mm is not in the repository, so data/roadmap.json "
-                            f"(tracked_elsewhere, kept_here) and docs/ROADMAP.md must say \"{claim}\"")
-            section = page.split("### Tracked elsewhere", 1)[1].split("\n## ", 1)[0]
-            self.assertIn(sentence, section)
+    def test_a_done_here_page_that_is_not_there_fails(self):
+        d, leaves, _ = roadmap_chart.load()
+        d = copy.deepcopy(d)
+        d["tracked_elsewhere"]["done_here"][0]["where"] = "docs/NONESUCH.md"
+        with self.assertRaises(SystemExit) as cm:
+            roadmap_chart.validate(d, leaves)
+        self.assertIn("tracked_elsewhere: docs/NONESUCH.md does not exist", str(cm.exception))
 
     def test_no_field_that_nothing_reads(self):
-        """The groups of this plan carry no "tagline", which nothing drew or listed (the moved group keeps its
-        own, as it moved)."""
+        """The groups of this plan carry no "tagline", which nothing drew or listed."""
         d = roadmap_chart.load()[0]
         self.assertEqual([g["id"] for g in d["groups"] if "tagline" in g], [])
 
@@ -329,21 +268,20 @@ class Roadmap(unittest.TestCase):
         line = readme.split("<!-- generated:readme-companions:start -->\n", 1)[1].split("\n", 1)[0]
         boards = [c for c in d["companions"] if c.get("board")]
         self.assertEqual(len(boards), 1)
-        self.assertTrue(d["tracked_elsewhere"]["base"].startswith(boards[0]["url"] + "/blob/"))
+        self.assertTrue(d["tracked_elsewhere"]["url"].startswith(boards[0]["url"] + "/blob/"))
         for c in d["companions"]:
             self.assertIn(f"[**{c['name']}**]({c['url']})", line)
             name = c["url"].rstrip("/").rsplit("/", 1)[1]
             for url in re.findall(r"https://github\.com/[\w.-]+/" + re.escape(name) + r"(?=[)/#])", readme):
                 self.assertEqual(url, c["url"])
 
-    def test_a_task_here_cannot_need_a_task_tracked_elsewhere(self):
+    def test_an_unknown_dependency_fails(self):
         d, leaves, _ = roadmap_chart.load()
-        here = copy.deepcopy(roadmap_chart.here(leaves))
-        moved = {k: v for k, v in leaves.items() if k in roadmap_chart.MOVED}
-        here["x-ml-1"]["hard_deps"] = ["sm-2"]
+        leaves = copy.deepcopy(leaves)
+        leaves["x-ml-1"]["hard_deps"] = ["nonesuch"]
         with self.assertRaises(SystemExit) as cm:
-            roadmap_chart.validate(d, here, moved)
-        self.assertIn("x-ml-1: hard_deps sm-2 is tracked elsewhere", str(cm.exception))
+            roadmap_chart.validate(d, leaves)
+        self.assertIn("x-ml-1: unknown hard_deps nonesuch", str(cm.exception))
 
     def test_a_dependency_sentence_without_an_annotation_fails(self):
         self.assertFails(mutated("<!-- deps: gates v1-rep > v1-both -->", ""), "has no deps annotation")

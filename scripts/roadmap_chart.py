@@ -56,8 +56,8 @@ from xml.sax.saxutils import escape
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import charts  # noqa: E402  (the palette, scripts/charts.py)
 
-VERSION = "3.0.0"
-RELEASED = "2026-12-22"
+VERSION = "4.0.0"
+RELEASED = "2026-12-25"
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data", "roadmap.json")
@@ -348,26 +348,21 @@ def fill_all(obj, facts, where="data"):
     return obj
 
 
-# The tasks of work tracked on another board (data/roadmap.json, "tracked_elsewhere"), kept as they stood
-# when they moved. They are known to the checks (a soft dependency or a sentence of the prose may name
-# one), but they are not drawn, listed or counted as tasks of this plan.
-MOVED = set()
-
-
 def elsewhere(d):
-    """data/roadmap.json's "tracked_elsewhere", or an empty one."""
-    return d.get("tracked_elsewhere") or {"board": "", "base": "", "groups": [], "milestones": []}
+    """data/roadmap.json's "tracked_elsewhere": checks planned and tracked on another repository's board."""
+    return d["tracked_elsewhere"]
 
 
-def board_link(d, anchor, text=None):
-    """A Markdown link to a place on the other board: the base given once, the anchor given once."""
+def elsewhere_sentence(d, linked=True):
+    """The one sentence on that work, with the board's address as a Markdown link, or plain (for a chart)."""
     te = elsewhere(d)
-    return f"[{text or te['board']}]({te['base']}{anchor})"
+    board = f"[{te['board']}]({te['url']})" if linked else te["board"]
+    return f"{te['summary']} are planned and tracked on the board of {board}."
 
 
 def load(path=DATA):
     d = fill_all(json.loads(read(path)), repo_facts())
-    leaves, owner, moved = {}, {}, {}
+    leaves, owner = {}, {}
     for gi, g in enumerate(d["groups"]):
         for sg in g["subgroups"]:
             for lf in sg["leaves"]:
@@ -375,32 +370,16 @@ def load(path=DATA):
                     raise SystemExit(f"duplicate leaf id {lf['id']}")
                 leaves[lf["id"]] = lf
                 owner[lf["id"]] = (gi, g, sg)
-    for e in elsewhere(d)["groups"]:
-        for sg in e["group"]["subgroups"]:
-            for lf in sg["leaves"]:
-                if lf["id"] in leaves or lf["id"] in moved:
-                    raise SystemExit(f"duplicate leaf id {lf['id']}")
-                moved[lf["id"]] = lf
-    MOVED.clear()
-    MOVED.update(moved)
-    validate(d, leaves, moved)
-    leaves.update(moved)
+    validate(d, leaves)
     errs = claims_errors(leaves, claim_rows())
     if errs:
         raise SystemExit("roadmap.json, claims of PM_CLAIMS.md:\n  " + "\n  ".join(errs))
     return d, leaves, owner
 
 
-def here(leaves):
-    """The tasks of this plan, without those tracked elsewhere."""
-    return {k: v for k, v in leaves.items() if k not in MOVED}
-
-
-def validate(d, leaves, moved=None):
-    """leaves: the tasks of this plan; moved: those tracked elsewhere, which a soft dependency may name."""
-    moved = moved or {}
+def validate(d, leaves):
     errs = []
-    for lid, lf in {**leaves, **moved}.items():
+    for lid, lf in leaves.items():
         for k in ("name", "short", "size", "size_reason", "status", "hard_deps", "soft_deps", "order", "prior_work"):
             if k not in lf:
                 errs.append(f"{lid}: missing {k}")
@@ -410,9 +389,7 @@ def validate(d, leaves, moved=None):
             errs.append(f"{lid}: status")
         for k in ("hard_deps", "soft_deps", "placed_after"):
             for dep in lf.get(k, []):
-                if dep in moved and lid in leaves and k != "soft_deps":
-                    errs.append(f"{lid}: {k} {dep} is tracked elsewhere; only a soft dependency may name it")
-                elif dep not in leaves and dep not in moved:
+                if dep not in leaves:
                     errs.append(f"{lid}: unknown {k} {dep}")
         if lf.get("order") == "by choice":
             if not lf.get("placed_after") or not lf.get("order_reason"):
@@ -449,25 +426,14 @@ def validate(d, leaves, moved=None):
         for r in m["reached_by"]:
             if r not in leaves:
                 errs.append(f"milestone {m['id']}: unknown leaf {r}")
-    leaves = {**leaves, **moved}
     te = elsewhere(d)
-    if te["groups"] or te["milestones"]:
-        if not te.get("base", "").startswith("https://") or not te.get("board"):
-            errs.append("tracked_elsewhere: needs 'board' and an https 'base'")
-        anchors = [e["anchor"] for e in te["groups"]] + [e.get("other_tasks_anchor") for e in te["groups"]] + \
-            [e["anchor"] for e in te["milestones"]]
-        if any(not a or not a.startswith("#") for a in anchors) or len(set(anchors)) != len(anchors):
-            errs.append(f"tracked_elsewhere: every anchor must start with # and be given once: {anchors}")
-        for e in te["groups"]:
-            for x in e.get("done_here", []):
-                if x["task"] not in moved or moved[x["task"]]["status"] != "done":
-                    errs.append(f"tracked_elsewhere: done_here names {x['task']}, not a done task of the group")
-                if not os.path.exists(os.path.join(ROOT, x["where"].split("#")[0])):
-                    errs.append(f"tracked_elsewhere: {x['where']} does not exist")
-        ids = {m["id"] for m in d["milestones"]}
-        for e in te["milestones"]:
-            if e["milestone"]["id"] in ids:
-                errs.append(f"milestone {e['milestone']['id']} is both here and tracked elsewhere")
+    if not te["url"].startswith("https://"):
+        errs.append("tracked_elsewhere: needs an https 'url'")
+    for x in te["done_here"]:
+        if not os.path.exists(os.path.join(ROOT, x["where"].split("#")[0])):
+            errs.append(f"tracked_elsewhere: {x['where']} does not exist")
+    if errs:     # before the graph is walked, which an unknown task would stop without saying where it is named
+        raise SystemExit("roadmap.json:\n  " + "\n  ".join(errs))
     # cycles, over hard dependencies and over hard + choice edges together
     for kinds in (("hard_deps",), ("hard_deps", "placed_after")):
         state = {}
@@ -649,18 +615,15 @@ def overview(d, leaves, owner, W=900):
                 f"{count_words(len(d['milestones']))} milestones.")
     y = 42
     cv.text(M, y, "Roadmap", 24, bold=True)
-    te = elsewhere(d)
     intro = (f"{count_words(len(d['groups'])).capitalize()} groups of work run side by side. Each is split into "
-             "subgroups and chapter-sized or stage-sized tasks, each with the prior work found for it so far.")
-    if te["groups"]:
-        intro += (f" {count_words(len(te['groups'])).capitalize()} more, with its milestones, is planned on "
-                  "another repository's board.")
+             "subgroups and chapter-sized or stage-sized tasks, each with the prior work found for it so far. "
+             "Further checks of the derivations are planned on another repository's board.")
     y = cv.para(M, y + 26, intro, 14, W - 2 * M, "t2") + 20
     colw, gap = (W - 2 * M - 16) / 2, 16
-    cards = [("group", gi, g) for gi, g in enumerate(d["groups"])] + [("elsewhere", None, e) for e in te["groups"]]
+    cards = [("group", gi, g) for gi, g in enumerate(d["groups"])] + [("elsewhere", None, None)]
     for row in range(0, len(cards), 2):
         placed = [(kind, gi, g, M + col * (colw + gap)) for col, (kind, gi, g) in enumerate(cards[row:row + 2])]
-        h = max(card_height(g, colw) if kind == "group" else elsewhere_card_height(d, g, colw)
+        h = max(card_height(g, colw) if kind == "group" else elsewhere_card_height(d, colw)
                 for kind, gi, g, x in placed)
         for kind, gi, g, x in placed:
             box = (x, y, x + colw, y + h)
@@ -668,7 +631,7 @@ def overview(d, leaves, owner, W=900):
             yy = y + 30
             if kind == "elsewhere":
                 cv.rect(x, y, colw, h, "cardx", back=True)
-                for line in elsewhere_card_lines(d, g, maxw):
+                for line in elsewhere_card_lines(d, maxw):
                     text, size, cls, bold, gap_before = line
                     yy += gap_before
                     cv.text(tx, yy, text, size, cls, bold, inside=box)
@@ -711,24 +674,19 @@ def overview(d, leaves, owner, W=900):
     return cv
 
 
-def elsewhere_card_lines(d, e, maxw):
+def elsewhere_card_lines(d, maxw):
     """The text of a card for work tracked elsewhere: (text, size, class, bold, space before it)."""
     te = elsewhere(d)
     out = [("Tracked elsewhere", 12.5, "t3", False, 0)]
     out += [(ln, 18, "t1", True, 26 if i == 0 else 18 * 1.25)
-            for i, ln in enumerate(wrap(e["group"]["name"], maxw, 18, True))]
+            for i, ln in enumerate(wrap(te["name"], maxw, 18, True))]
     out += [(ln, 13.5, "t2", False, 24 if i == 0 else 13.5 * 1.32)
-            for i, ln in enumerate(wrap(e["summary"], maxw, 13.5))]
-    ms = "; ".join(m["milestone"]["name"] for m in te["milestones"])
-    out += [(ln, 13, "t1", False, 26 if i == 0 else 13 * 1.32)
-            for i, ln in enumerate(wrap(f"Its milestones: {ms}", maxw, 13))]
-    out += [(ln, 12.5, "t3", False, 25 if i == 0 else 12.5 * 1.32)
-            for i, ln in enumerate(wrap(f"Planned and tracked on the board of {te['board']}", maxw, 12.5))]
+            for i, ln in enumerate(wrap(elsewhere_sentence(d, linked=False), maxw, 13.5))]
     return out
 
 
-def elsewhere_card_height(d, e, colw):
-    return 30 + sum(line[4] for line in elsewhere_card_lines(d, e, colw - 34)) + 0.24 * 12.5 + 22
+def elsewhere_card_height(d, colw):
+    return 30 + sum(line[4] for line in elsewhere_card_lines(d, colw - 34)) + 0.24 * 13.5 + 22
 
 
 def card_height(g, colw):
@@ -837,7 +795,6 @@ def draw_leaf(cv, bx, by, bw, bh, lf, lines, pad):
 
 def deps_chart(d, leaves, owner, colw=180):
     """The narrowest of the routings, over the tasks of this plan."""
-    leaves = here(leaves)
     cands = [deps_routed(d, leaves, owner, colw, r, rl) for r in ("early", "late") for rl in (False, True)]
     return min(cands, key=lambda cv: cv.w)
 
@@ -1048,14 +1005,9 @@ def count_words(n):
 
 def overview_alt(d):
     """The overview chart's alternative text, from the data."""
-    te = elsewhere(d)
-    alt = (f"Roadmap overview: {count_words(len(d['groups']))} groups of work "
-           f"({'; '.join(g['name'] for g in d['groups'])}) and {count_words(len(d['milestones']))} milestones "
-           f"({'; '.join(m['name'] for m in d['milestones'])})")
-    for e in te["groups"]:
-        alt += (f"; tracked elsewhere: {e['group']['name']}, with {count_words(len(te['milestones']))} milestones "
-                f"({'; '.join(m['milestone']['name'] for m in te['milestones'])})")
-    return alt
+    return (f"Roadmap overview: {count_words(len(d['groups']))} groups of work "
+            f"({'; '.join(g['name'] for g in d['groups'])}) and {count_words(len(d['milestones']))} milestones "
+            f"({'; '.join(m['name'] for m in d['milestones'])}); tracked elsewhere: {elsewhere(d)['name']}")
 
 
 def picture(name, alt, prefix):
@@ -1071,7 +1023,7 @@ DEPS_ALT = "Dependency view: every task, the hard dependencies between them, and
 
 
 def names(leaves, ids):
-    return ", ".join(leaves[x]["short"] + (" (tracked elsewhere)" if x in MOVED else "") for x in ids) or "nothing"
+    return ", ".join(leaves[x]["short"] for x in ids) or "nothing"
 
 
 def status_counts(c):
@@ -1145,7 +1097,6 @@ def md_sources(d):
 
 
 def md_evidence(leaves):
-    leaves = here(leaves)
     c = {e: 0 for e in EVIDENCE}
     for lf in leaves.values():
         for k in lf["prior_work"].get("known", []):
@@ -1176,13 +1127,11 @@ def md_tables(d, leaves, owner):
                 out.append(f"| {lf['name']} | {status} | {lf['size']}: {lf['size_reason']} | "
                            f"{names(leaves, lf['hard_deps'])} | {names(leaves, lf['soft_deps'])} | {order} |")
             out += ["", "Prior work:", ""] + md_prior_work(sg, d.get("sources", {})) + [""]
-    if elsewhere(d)["groups"]:
-        out += [md_elsewhere(d, leaves), ""]
+    out += [md_elsewhere(d), ""]
     return "\n".join(out).rstrip("\n")
 
 
 def md_choice(d, leaves):
-    leaves = here(leaves)
     rows = ["| Task | Placed after | Why |", "|---|---|---|"]
     for lf in leaves.values():
         if lf["order"] == "by choice":
@@ -1210,48 +1159,18 @@ def md_now(d, leaves):
 def md_milestones(d):
     rows = ["| Milestone | True when |", "|---|---|"]
     rows += [f"| {m['name']} | {m['true_when']} |" for m in d["milestones"]]
-    te = elsewhere(d)
-    if te["milestones"]:
-        rows += ["", f"{count_words(len(te['milestones'])).capitalize()} more, for the work tracked elsewhere "
-                     f"([below](#tracked-elsewhere)), are planned on the board of {board_link(d, '', te['board'])}:", "",
-                 "| Milestone | True when |", "|---|---|"]
-        rows += [f"| {board_link(d, e['anchor'], e['milestone']['name'])} | {e['milestone']['true_when']} |"
-                 for e in te["milestones"]]
     return "\n".join(rows)
 
 
-def md_elsewhere(d, leaves):
-    """The section of docs/ROADMAP.md on the work tracked elsewhere: what it is, where it is tracked, what of
-    it this repository has done, and where each of its tasks is tracked."""
+def md_elsewhere(d):
+    """The section of docs/ROADMAP.md on the checks tracked elsewhere: a sentence with the link, and what
+    this repository has done of them."""
     te = elsewhere(d)
-    out = []
-    for e in te["groups"]:
-        g = e["group"]
-        tasks = [lf for sg in g["subgroups"] for lf in sg["leaves"]]
-        where = {}
-        for m in te["milestones"]:
-            for r in m["milestone"]["reached_by"]:
-                where.setdefault(r, []).append(board_link(d, m["anchor"], m["milestone"]["name"]))
-        ms = " and ".join(board_link(d, m["anchor"], m["milestone"]["name"]) for m in te["milestones"])
-        out += ["### Tracked elsewhere", "",
-                f"**{g['name']}.** {e['summary']} It is planned and tracked on the board of "
-                f"{board_link(d, e['anchor'], te['board'])}, with its milestones {ms}. Its "
-                f"{len(tasks)} tasks, with the prior work found for each, are kept in "
-                "[data/roadmap.json](../data/roadmap.json) (`tracked_elsewhere`) as they stood when they moved, "
-                f"on {te['moved_on']}; they are not updated here." + (f" {e['kept_here']}" if e.get("kept_here") else ""),
-                ""]
-        if e.get("done_here"):
-            out += ["Done, and documented in this repository:", ""]
-            for x in e["done_here"]:
-                link = x["where"][len("docs/"):] if x["where"].startswith("docs/") else "../" + x["where"]
-                out.append(f"- {leaves[x['task']]['name']}: [{x['where']}]({link})")
-            out.append("")
-        n = status_counts(counts(tasks))
-        out += [f"Their status, as kept when they moved: {n}.", "",
-                f"| Task | Status when it moved ({te['moved_on']}) | Tracked at |", "|---|---|---|"]
-        for lf in tasks:
-            at = where.get(lf["id"]) or [board_link(d, e["other_tasks_anchor"], "other checking work")]
-            out.append(f"| {lf['name']} | {lf['status']} | {'; '.join(at)} |")
+    out = ["### Tracked elsewhere", "", f"**{te['name']}.** {elsewhere_sentence(d)}", "",
+           "Done, and documented in this repository:", ""]
+    for x in te["done_here"]:
+        link = x["where"][len("docs/"):] if x["where"].startswith("docs/") else "../" + x["where"]
+        out.append(f"- {x['what']}: [{x['where']}]({link})")
     return "\n".join(out)
 
 
@@ -1263,11 +1182,7 @@ def md_readme(d, leaves, owner):
     """The README's region: the overview chart and a pointer to the plan. Its tasks and their status are
     in docs/ROADMAP.md, so the README changes when the groups or the milestones do, not with each task."""
     out = [picture("overview", overview_alt(d), "docs/roadmap/"), "", d["meta"]["readme_intro"]]
-    te = elsewhere(d)
-    for e in te["groups"]:
-        ms = " and ".join(board_link(d, m["anchor"], m["milestone"]["name"]) for m in te["milestones"])
-        out += ["", f"**{e['group']['name']}.** {e['summary']} It is planned and tracked, with its milestones "
-                    f"{ms}, on the board of {board_link(d, e['anchor'], te['board'])}."]
+    out += ["", f"**{elsewhere(d)['name']}.** {elsewhere_sentence(d)}"]
     return "\n".join(out)
 
 

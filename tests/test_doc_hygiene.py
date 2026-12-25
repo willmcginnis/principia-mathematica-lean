@@ -35,11 +35,10 @@ keeps. Three checks, each a function run on the repository and, with a mistake p
   `"2026-01-03": "2026-01-04"`), also when it is broken across a line break. A code span that holds a date
   and nothing else is read as text. In Markdown only the literal comment `<!-- source-date -->`, outside
   code, marks a line, and a marked line may carry one date, not two. Generated regions are read too (the
-  rule holds for prose generated from data/), except the frozen copy of the tasks tracked on another
-  repository's board, which keeps the wording recorded when they moved (FROZEN). The files and sections the
-  first check does not read are not read either, nor docs/VERSIONING.md, whose regime is the maintainer's
-  open question. Years, year ranges of the printings (1910-13), proposition numbers (✱24·41), page ranges
-  (pp. 1910-12) and versions (2026.1) are not dates.
+  rule holds for prose generated from data/). The files and sections the first check does not read are not
+  read either, nor docs/VERSIONING.md, whose regime is the maintainer's open question. Years, year ranges of
+  the printings (1910-13), proposition numbers (✱24·41), page ranges (pp. 1910-12) and versions (2026.1) are
+  not dates.
 - `restated_findings`: a paragraph of a Markdown page other than docs/PRINCIPLES.md that shares
   RESTATED_SHINGLES or more runs of six words with one principle's section of docs/PRINCIPLES.md, unless it
   links docs/PRINCIPLES.md (a Markdown link that resolves to it from the page) and fewer than half of its own
@@ -86,10 +85,6 @@ REFERENCE_LABEL = re.compile(r"\[(?!\^)[^\]]+\]:")
 REFERENCE = re.compile(REFERENCE_LABEL.pattern + r"\s*(?:<[^<>]*>|\S+)(?=\s*$|\s+[\"'(])")
 # Not read for dates, beyond NOT_READ: the versioning regime is the maintainer's open question.
 DATES_NOT_READ = {"docs/VERSIONING.md"}
-# The frozen copy of the tasks tracked on another repository's board: within the generated region named, the
-# section under the heading keeps the wording recorded when the work moved (docs/MAINTAINING.md), and is not
-# read for dates. It ends at the next heading of its level or above, or at the region's end.
-FROZEN = {"docs/ROADMAP.md": ("plan", "### Tracked elsewhere")}
 MD_MARKER = "<!-- %s -->" % MARKER
 # A table's delimiter row (|---|:--:|, or --- | --- without outer pipes); the row before it is the header.
 DELIMITER_ROW = re.compile(r"\s*\|?(?:\s*:?-+:?\s*\|)+\s*(?::?-+:?\s*)?\|?\s*")
@@ -129,11 +124,10 @@ def tracked(suffixes):
 
 def markdown_lines(text, rel, generated_read=False):
     """The lines of a Markdown page that are prose to read, one to each line of the page; others are blank.
-    Generated regions are blank unless generated_read, and then only the frozen section of FROZEN is."""
+    Generated regions are blank unless generated_read."""
     lines = text.split("\n")
-    keep, fence, generated, dated, frozen = [], None, None, False, False
+    keep, fence, generated, dated = [], None, None, False
     section = DATED_SECTIONS.get(rel)
-    region, frozen_heading = FROZEN.get(rel, (None, None))
     for line in lines:
         start = re.match(r"\s*<!-- generated:([a-z0-9_]+):start -->", line)
         if fence:      # closed by a line of the same character, at least as many, and nothing else
@@ -152,19 +146,10 @@ def markdown_lines(text, rel, generated_read=False):
             continue
         if generated:
             if f"<!-- generated:{generated}:end -->" in line:
-                generated, frozen = None, False
+                generated = None
                 keep.append("")
                 continue
-            if not generated_read:
-                keep.append("")
-                continue
-            heading = re.match(r"(#{1,6})\s", line)
-            if generated == region and heading:
-                if line.rstrip() == frozen_heading:
-                    frozen = True
-                elif len(heading[1]) <= len(frozen_heading.split()[0]):
-                    frozen = False
-            keep.append("" if frozen else line)
+            keep.append(line if generated_read else "")
             continue
         if start and f"<!-- generated:{start[1]}:end -->" not in line:
             generated = start[1]
@@ -579,13 +564,8 @@ class DocHygiene(unittest.TestCase):
                                ("> Measured in October\n> 2026.", "x.md:1")]:
             with self.subTest(planted):  # reported on the line GitHub shows the date on, as prose
                 self.assertEqual([w for w, _ in file_dated_prose("x.md", planted)], [where])
-        frozen = ("# Roadmap\n\n<!-- generated:plan:start -->\n### Tracked elsewhere\n\nThe tasks as they stood "
-                  "when they moved.\n\n%s\n<!-- generated:plan:end -->\n")
-        for planted in ["### Done here\n\nMeasured 2026-10-15.", "## Next\n\nMeasured 2026-10-15."]:
-            with self.subTest(planted):  # the frozen copy ends at the next heading of its level or above
-                self.assertTrue(file_dated_prose("docs/ROADMAP.md", frozen % planted))
-        self.assertTrue(file_dated_prose("docs/OTHER.md", frozen % "Moved on 2026-11-29."))
-        self.assertTrue(file_dated_prose("docs/ROADMAP.md", (frozen % "Moved on 2026-11-29.").replace("plan", "now")))
+        self.assertTrue(file_dated_prose("docs/ROADMAP.md", "# Roadmap\n\n<!-- generated:plan:start -->\n### Tracked "
+                                         "elsewhere\n\nMeasured 2026-10-15.\n<!-- generated:plan:end -->\n"))
         for code, suffix in [('"""A tool.\n\nMeasured 2026-10-15 on 608ba9d.\n"""\nx = 1\n', ".py"),
                              ("x = 1  # read on 2026-11-29 with git ls-remote\n", ".py"),
                              ("x = 1  # read in November 2026 with git ls-remote\n", ".py"),
@@ -643,14 +623,10 @@ class DocHygiene(unittest.TestCase):
                      "Run `git log\n--since=2026-10-15` to list them.",
                      "Date | Notes\n--- | ---\n2026-10-15",
                      "> Tool | Measured\n> --- | ---\n> Lean | 2026-10-15",
-                     "<!-- generated:x:start -->\n| Task | Status when it moved (2026-11-29) |\n|---|---|\n"
+                     "<!-- generated:x:start -->\n| Task | Status (2026-11-29) |\n|---|---|\n"
                      "| a | not started |\n<!-- generated:x:end -->"]:
             with self.subTest(fine):
                 self.assertEqual(file_dated_prose("x.md", "# A page\n\n%s\n" % fine), [])
-        frozen = ("# Roadmap\n\n<!-- generated:plan:start -->\n## Plan\n\nText.\n\n### Tracked elsewhere\n\n"
-                  "The tasks as they stood when they moved on 2026-11-29.\n\n#### A part of it\n\n"
-                  "Measured 2026-10-15.\n<!-- generated:plan:end -->\n\nAfter the region.\n")
-        self.assertEqual(file_dated_prose("docs/ROADMAP.md", frozen), [])
         log = "# Design\n\n## 5. Decisions log\n\n1. DECIDED (2026-10-11).\n\n## 6. Next\n"
         self.assertEqual(file_dated_prose("docs/TYPES_DESIGN.md", log), [])
         self.assertTrue(file_dated_prose("docs/OTHER.md", log))

@@ -32,8 +32,8 @@ Documents state the current rule or fact: when, by whom and why it changed goes 
 CHANGELOG.md says what changed. No date stands in a heading or in running text outside CHANGELOG.md,
 docs/HISTORY.md, docs/EXPORT_LOG.md, the decisions log (docs/TYPES_DESIGN.md §5) and docs/VERSIONING.md,
 whose regime is an open question: a measurement identifies the code, version or conditions it covers, and
-any date needed to scope it goes in a table cell. The same rule applies to prose generated from data/. The
-frozen `tracked_elsewhere` copy retains its recorded wording. A date that identifies a source (a source's own
+any date needed to scope it goes in a table cell. The same rule applies to prose generated from data/.
+A date that identifies a source (a source's own
 release or version date) may stay in the text, marked `<!-- source-date -->` on its line, one such date to a
 line. A page or section that moves is moved outright, with the links to it changed in the same commit and
 nothing left behind where it was. `tests/test_doc_hygiene.py` checks the dates.
