@@ -85,6 +85,7 @@ import PM.Star73
 import PM.Star74
 import PM.KindSubrelations
 import PM.KindLimitSums
+import PM.KindRemainders
 import PM.Star80
 import PM.Star81
 -- order checker, golden tests, degenerate families, exotic terms in the predicative fragment, and what
