@@ -107,9 +107,9 @@ The project's design principles are in [docs/PRINCIPLES.md](docs/PRINCIPLES.md).
 where PM asserts something about its own system (that two methods are equivalent, that proofs
 carry over "by merely repeating previous proofs"), the project aims to check the assertion in Lean.
 [docs/PM_CLAIMS.md](docs/PM_CLAIMS.md) lists these claims, and says which are checked, which are assumed and
-which are still open. One does not hold as stated: PM's
-two definitions of "predicative" (p. 56 and p. 172) disagree on some functions PM writes, though with the
-axiom of reducibility they derive the same theorems (row B4).
+which are still open. One example is from the Preface: the explanation of types in the Introduction "differs
+slightly" from that in ✱12, which "is stricter" (p. viii). The two definitions of "predicative" (p. 56 and p. 172) do
+differ on some functions PM writes, though with the axiom of reducibility they derive the same theorems (row B4).
 
 Three pages are about the axioms of reducibility themselves:
 
