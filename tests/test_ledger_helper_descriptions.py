@@ -164,16 +164,30 @@ CONDITIONS = [
 # lemmas with a hypothesis that no condition covers. Their descriptions were compared with it by a reader
 READ = set("""
     KIs.eq KIs.eqL KIs.eqR KIs.outL KRel.partDown KRel.partJoin KRel.partJoinIn KRel.partNone KRel.partOnly
-    KRel.partSelf Kind.IsKind.descPut Kind.qimpAll Kind.qimpEx qacrossAt qandCongrL qandIffCongr qandMono qbackAt
-    qbackFn qcaseIn qcdomPut qchainAbove qchainApart qchainBack qchainCover qchainDom qchainLeast qchainNone
-    qchainRest qchainSim qchainSmaller qchainTurn qchainWhole qcomp qconvOne qcorrImgL qcorrImgR qcorrIn qcorrL
-    qcorrOne qcorrSubL qcorrTurn qcoupleMono qdisjointOf qdomOver qdomPut qdomsSim qepsOne qexDivers qfourCases
-    qiffNeg qimgBeyond qimgCorr qimgCorrIn qimgIn qimgNullOff qimgReturn qimgReturnSub qimgSubCdom qimgSubDom
-    qimpIffCongr qimpIffTrans qimpIffTransL qimpIffTransR qimpImpTrans qinterAll qinvUnit qlimCorr qlimCorrDom
-    qlimOneOne qlimOneOneDom qlimSim qlimSimDom qmpIff qmprIff qnegUnder qnullPut qoneBoth qoneClsSub qoneClsSubR
-    qoneGives qoneGivesR qoneL qoneR qonlyFirst qorIffCongr qparLeft qparRight qpartAt qprodPutR qprodReturn
-    qprodReturnAll qput qrlSubsets qsameImg qsameImgIff qsameSub qsidedJoin qsidedLinks qsimOf qsubTrans qsumCorr
-    qsym24_411 qsym24_48 qsym33_18 qsymEqSymm qthreeOfFour qunderBoth qunionAll
+    KRel.partSelf Kind.IsKind.descPut Kind.qimpAll Kind.qimpAndIffCongr Kind.qimpEx qacrossAt qandCongrL qandCongrR
+    qandIffCongr qandMono qapart qapartLess qapartSame qapartSub qbackAt qbackFn qbackLim qbackProdAt qbackProdImage
+    qbothOfCdom qbothOfDom qcaseIn qcases qcdomHas qcdomOver qcdomPut qchainAbove qchainApart qchainBack qchainCover
+    qchainDom qchainLeast qchainNone qchainPut qchainRest qchainSim qchainSmaller qchainTurn qchainWhole qclash
+    qcomp qconvIn qconvOne qcorrImgL qcorrImgR qcorrIn qcorrL qcorrOne qcorrSubL qcorrTurn qcoupleExcl qcoupleMono
+    qdescHas qdescHasOut qdiffOther qdisjointOf qdomHas qdomOver qdomOverAny qdomPut qdomsIn qdomsOut qdomsSim
+    qdomsUnionIn qepsOne qeqTake qexDivers qexclMany qexclNonemptyReferents qexclOut qexclReferents qexclSame
+    qfourCases qhalf qhalfR qiffIn qiffNeg qimgBeyond qimgCorr qimgCorrIn qimgIn qimgNullOff qimgReturn
+    qimgReturnSub qimgSubCdom qimgSubDom qimpIffCongr qimpIffTrans qimpIffTransL qimpIffTransR qimpImpTrans qimpMpH
+    qinterAll qinvUnit qjoinCancel qjoinL qjoinOut qjoinR qjoinedIn qlessBack qlessIn qlessSum qlimAll qlimAllDom
+    qlimCdom qlimCorr qlimCorrDom qlimL qlimOneOne qlimOneOneDom qlimOther qlimR qlimShort qlimSim qlimSimDom
+    qmanyOut qmeetIn qmeetL qmeetPart qmeetR qmpIff qmprIff qnegUnder qnullPut qoneBoth qoneClsSub qoneClsSubR
+    qoneGives qoneGivesR qoneL qoneR qonlyFirst qorIffCongr qparCorr qparLeft qparRight qpartAt qpartsMem qpartsOut
+    qprodLimitEq qprodMono qprodPutR qprodReturn qprodReturnAll qprodSubCdom qput qrJoinL qrJoinR qrSubTake qrefute
+    qrlSubsets qsameImg qsameImgIff qsameSides qsameSub qselRelAt qselsAdd qselsApart qselsArg qselsArgSub
+    qselsAtDom qselsBack qselsBackR qselsByRefs qselsCdom qselsDomEq qselsDomainsOfImage qselsDrop qselsFactor
+    qselsFactors qselsFromDom qselsGivenCls qselsGivenRel qselsHalf qselsImgIn qselsIsLim qselsIsPair qselsLeft
+    qselsLeftReturn qselsLess qselsLessValue qselsLim qselsLimit qselsMake qselsMany qselsMeetOne qselsMid
+    qselsMinus qselsMove qselsOfCls qselsOnUnits qselsOne qselsOver qselsPair qselsPart qselsProd qselsProdDom
+    qselsProdImage qselsRest qselsReturnFull qselsSame qselsSplit qselsSub qselsSum qselsSumOf qselsSumsApart
+    qselsSwap qselsThrough qselsTurn qselsTwoHas qselsTwoIs qselsTwoOut qselsUnitOut qselsValue qselsValueIs
+    qselsViaIn qselsViaMem qselsViaOut qselsWhole qsidedJoin qsidedLinks qsimOf qsubBothPut qsubMeet qsubOfEq
+    qsubTake qsubTrans qsumCorr qsumDomsAll qsumLess qsumSelCdom qsumSelOut qsym24_411 qsym24_48 qsym33_18
+    qsymEqSymm qthreeOfFour qturnUnder qtypeOf qunderBoth qunionAll qvaluesPass qweak
 """.split())
 
 

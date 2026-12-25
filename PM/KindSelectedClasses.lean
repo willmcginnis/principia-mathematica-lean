@@ -19,7 +19,7 @@ theorem qmeetPart [Reducibility S] {μ α β γ δ : Sym V (.cls k)} (g : QThm S
 theorem qextDoms [Reducibility S] (Φ : Sym V (.cls (.rel k l)) → QF V) :
     Kind.Ext S (Arg.el (.cls k)) fun μ => symDesc Φ fun ν => μ ∈ₖ 𝐃ₖ ʻʻₖ ν :=
   Kind.ext_desc (F := fun ν μ => μ ∈ₖ 𝐃ₖ ʻʻₖ ν) Φ fun _ => qextMem _
-/-- Under H, μ − α = μ ∩ β if H gives μ ⊂ α ∪ β and α ∩ β = Λ (✱24·491). -/
+/-- Under H, μ − α = μ ∩ β if H gives μ ⊂ α ∪ β and α ∩ β = Λ, at each value; PM has it as ✱24·491. -/
 theorem qdiffOther [Reducibility S] {μ α β : Sym V (.cls k)} (s : QThm S (imp H (μ ⊂ₖ α ∪ₖ β)))
     (d : QThm S (imp H (α ∩ₖ β =ₖ Λₖ))) : QThm S (imp H (μ −ₖ α =ₖ μ ∩ₖ β)) :=
   qsymEqH (qgivenInter _ _) (qgivenInter _ _) fun _ => qiffIn

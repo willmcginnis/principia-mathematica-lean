@@ -7,7 +7,8 @@ open QF
 open Arg (Sym)
 variable {V : Ty → Type} {S : Sys V} {k l : Arg} {H : QF V}
 
-/-- G(∈⃗'α) is Gα under H if G is extensional and H implies that a predicative function gives α (✱62·2). -/
+/-- G(∈⃗'α) is Gα under H if G is extensional and H implies that a predicative function gives α: the
+    lines of ✱62·2 under a hypothesis. -/
 theorem qmembersAtUnder [Reducibility S] {α : Sym V (.cls k)} (hα : QThm S (imp H (symGiven α)))
     {G : Sym V (.cls k) → QF V} (hG : Kind.Ext S (Arg.el (.cls k)) G) :
     QThm S (imp H (iff (symDesc (ϵₖ⃗ₖ ʻₖ α) G) (G α))) :=

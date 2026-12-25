@@ -32,7 +32,7 @@ variable {V : Ty → Type} {k : Arg}
 end QF
 open QF
 variable {V : Ty → Type} {S : Sys V} {k : Arg}
-/-- Whatever some φ! gives is a member of α ∪ −α (✱22·88): of t₀'α, and of t₁'κ. -/
+/-- Whatever some φ! gives is a member of α ∪ −α, and so of t₀'α and of t₁'κ. PM says it of all values (✱22·88). -/
 theorem qtypeAny [Reducibility S] {x : Sym V k} (hx : QThm S (symGiven x)) (α : Sym V (.cls k)) :
     QThm S (x ∈ₖ symTypeZero α) :=
   QThm.mp (QL.t2_11 (x ∈ₖ α)) (qorOut (QL.t2_08 _) (qjoinL (QL.t3_27 _ _))

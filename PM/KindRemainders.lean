@@ -1,11 +1,11 @@
 import PM.KindLimitSums
 /-!
   Remainders of classes and relations, for ✱80·7 to ✱80·94 (PM/Star80.lean) and ✱81 (PM/Star81.lean): what the proofs
-    there use beside the propositions of ✱22 to ✱74 and PM/KindLimitSums.lean.
+  there use beside the propositions of ✱22 to ✱74 and PM/KindLimitSums.lean.
 
   For things of any kind and under a hypothesis: ✱24·4 and ✱25·491 on sums less a term, the members of −α, and relations
   whose converse domains have no common member. No sign of the system, no rule and no primitive is added, and the sign
-    P_Δ does not occur.
+  P_Δ does not occur.
 -/
 namespace PM
 open QF
@@ -23,7 +23,8 @@ theorem qcomplOut [Reducibility S] {φ : V k.ty} (h : QThm S (imp H (Arg.app k �
 /-- `β ∩ α = Λ` under H, from `α ∩ β = Λ` under H. -/
 theorem qmeetTurn [Reducibility S] (h : QThm S (imp H (α ∩ₖ β =ₖ Λₖ))) : QThm S (imp H (β ∩ₖ α =ₖ Λₖ)) :=
   qeqTransUnder (qput (qsym22_51 β α)) h
-/-- α ∩ β = Λ under H, if H implies γ ∩ δ = Λ, α ⊂ γ and β ⊂ δ (✱22·49, ✱24·13). -/
+/-- α ∩ β = Λ under H, if H implies γ ∩ δ = Λ, α ⊂ γ and β ⊂ δ: at each value, where PM has
+    ✱22·48 or ✱22·49, and ✱24·13. -/
 theorem qapartSub [Reducibility S] {γ δ : Sym V (.cls k)} (h : QThm S (imp H (γ ∩ₖ δ =ₖ Λₖ)))
     (h1 : QThm S (imp H (α ⊂ₖ γ))) (h2 : QThm S (imp H (β ⊂ₖ δ))) : QThm S (imp H (α ∩ₖ β =ₖ Λₖ)) :=
   qapartUnder fun _ => qabsurd (qapart (qweak (qweak h)) (qsubTake (qweak (qweak h1)) (qweak (QL.t3_27 _ _)))
@@ -42,14 +43,14 @@ theorem qunitsApart [Reducibility S] {x y : Sym V k} (h : QThm S (imp H (x ≠�
 end Classes
 
 /-- E(X, δ, β) with descriptions for δ and β, that for δ having the larger scope, is extensional in X if E is. -/
-theorem qextDesc2 [Reducibility S] {Φ Ψ : Sym V (.cls k) → QF V} {E : Sym V m → Sym V (.cls k) → Sym V (.cls k) → QF V}
+theorem qextDesc2 {Φ Ψ : Sym V (.cls k) → QF V} {E : Sym V m → Sym V (.cls k) → Sym V (.cls k) → QF V}
     (h : ∀ δ β, Kind.Ext S (Arg.el m) fun X => E X δ β) :
     Kind.Ext S (Arg.el m) fun X => symDesc Φ fun δ => symDesc Ψ fun β => E X δ β :=
   Kind.ext_desc (F := fun δ X => symDesc Ψ fun β => E X δ β) Φ fun φ =>
     Kind.ext_desc (F := fun β X => E X (Arg.app (.cls k) φ) β) Ψ fun θ => h _ (Arg.app (.cls k) θ)
 /-- E(X, Y) with a description for each of the two, that for X having the larger scope, is E of two classes under H, if
     under H each description is that class and E is extensional. -/
-theorem qdescPut2 [Reducibility S] {Φ Ψ : Sym V (.cls k) → QF V} {a b : Sym V (.cls k)}
+theorem qdescPut2 {Φ Ψ : Sym V (.cls k) → QF V} {a b : Sym V (.cls k)}
     {E : Sym V (.cls k) → Sym V (.cls k) → QF V}
     (h : ∀ {G : Sym V (.cls k) → QF V}, Kind.Ext S (Arg.el (.cls k)) G → QThm S (imp H (iff (symDesc Φ G) (G a))))
     (h' : ∀ {G : Sym V (.cls k) → QF V}, Kind.Ext S (Arg.el (.cls k)) G → QThm S (imp H (iff (symDesc Ψ G) (G b))))
@@ -73,8 +74,8 @@ theorem qdescLess [Reducibility S] {Φ₁ Φ₂ Φ₃ Φ₄ : Sym V (.cls k) →
 
 section Relations
 variable {P Q M : Sym V (.rel k l)}
-/-- `M ∸ Q = M ∩̇ P` under H, if H implies M ⪽ P ⊍ Q and ᗡ'P ∩ ᗡ'Q = Λ, for the classes that ᗡ'P and ᗡ'Q are (✱25·491,
-    ✱33·33). -/
+/-- `M ∸ Q = M ∩̇ P` under H, if H implies M ⪽ P ⊍ Q and ᗡ'P ∩ ᗡ'Q = Λ, for the classes that ᗡ'P and ᗡ'Q are, at each
+    pair of values; PM has it from ✱25·491 and ✱33·33. -/
 theorem qlessOther [Reducibility S] (s : QThm S (imp H (M ⪽ₖ P ⊍ₖ Q)))
     (d : QThm S (imp H (symCdomCls P ∩ₖ symCdomCls Q =ₖ Λₖ))) : QThm S (imp H (M ∩̇ₖ ∸ₖQ =ₖ M ∩̇ₖ P)) :=
   qrelEqUnder (qput (qgivenRInter _ _)) (qput (qgivenRInter _ _)) fun φ θ => qiffIn
@@ -84,7 +85,7 @@ theorem qlessOther [Reducibility S] (s : QThm S (imp H (M ⪽ₖ P ⊍ₖ Q)))
     (qrLessIn (qrMeetL (QL.t3_27 _ _)) (qabsurd (qapart (qweak (qweak d)) (qcdomHas (qweak (qrMeetR (QL.t3_27 _ _))))
       (qcdomHas (QL.t3_27 _ _)))))
 /-- `M = (M ∸ Q) ⊍ (M ∸ P)` under H, if H implies ᗡ'P ∩ ᗡ'Q = Λ, for the classes that the two are, and that a
-    predicative function gives M (✱25·493, ✱33·33). -/
+    predicative function gives M, at each pair of values; PM has it from ✱25·493 and ✱33·33. -/
 theorem qlessSum [Reducibility S] (hM : QThm S (imp H (symGiven M)))
     (d : QThm S (imp H (symCdomCls P ∩ₖ symCdomCls Q =ₖ Λₖ))) :
     QThm S (imp H (M =ₖ (M ∩̇ₖ ∸ₖQ) ⊍ₖ (M ∩̇ₖ ∸ₖP))) :=
