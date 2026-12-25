@@ -32,12 +32,12 @@ import PM.KindProducts
 
   Proofs. For ✱41·1 to ✱41·27 PM gives none, "when they are exactly analogous to those of propositions with the same
   decimal part in ✱40" (p. 331). Each is compared here with the Dem. or hint of that proposition, with (x, y) for x,
-  and its docstring says where it departs from it. For ✱41·3 to ✱41·6 PM gives a Dem. (12), a hint (2), or "Proof as
-  in" an earlier number (5). `data/star41_ledger.json` records, per proposition, which cited propositions are used,
-  which are not and what stands in their place, and which further ones the proof uses. In the Dem.s x, y and R are
-  real letters that are then made apparent; here they are first letters that some φ! gives, and a real letter of the
-  statement is had from these by `qofMem`. Steps done silently are those of PM/Star11.lean's header and of
-  PM/Star14.lean's.
+  and its docstring describes some differences from it. For ✱41·3 to ✱41·6 PM gives a Dem. (12), a hint (2), or
+  "Proof as in" an earlier number (5). `data/star41_ledger.json` records, per proposition, which cited propositions
+  are used, which are not and what stands in their place, and which further ones the proof uses. In the Dem.s x, y
+  and R are real letters that are then made apparent; here they are first letters that some φ! gives, and a real
+  letter of the statement is had from these by `qofMem`. Steps done silently are those of PM/Star11.lean's header
+  and of PM/Star14.lean's.
 
   The print. Statements and Dem. lines were read from the page images of a scan of the 1910 print and compared with
   the Gutenberg #78050 transcription, and the print is followed. In statements the transcription drops the ' after the

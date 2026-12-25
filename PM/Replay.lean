@@ -3,9 +3,9 @@ import PM.Statements
   Replay, part 1: 103 propositions of ✱2–✱5 as explicit `Thm` terms, tagged as in
   data/replay_ledger.json: FAITHFUL (only propositions PM cites, and the listed tacit steps) or REPAIRED (the
   propositions listed as `extra`, in some without any that PM cites). A search found most terms. Those written as `have`
-  lines follow PM's Dem. or bracketed hint, one Lean line per PM line, and use only the tacit steps of
-  PM/Replay2.lean's header: Syll in a `⊃`-chain (✱2·05, ✱2·06) and ✱3·03 (by ✱3·2), named in each
-  docstring and in the ledger row's `tacit`.
+  lines follow PM's Dem. or bracketed hint, in the main one Lean line per PM line, and use only the
+  tacit steps of PM/Replay2.lean's header: Syll in a `⊃`-chain (✱2·05, ✱2·06) and ✱3·03 (by ✱3·2),
+  named in each docstring and in the ledger row's `tacit`.
 -/
 namespace PM
 open F

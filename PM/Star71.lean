@@ -48,8 +48,8 @@ import PM.Star61
   451). The second edition has both, has the corrected Dem. of ✱71·25, and changes no statement of ✱71 (1925, pp.
   428–440). The transcription has R̆ for R̂ in ✱71·01, ·02 and ·03, and has lost the braces in ✱71·41.
 
-  What each proof has in common with PM's Dem. or hint, and where it departs, is recorded in `data/star71_ledger.json`,
-  with a row for each, and the principal changes are in its docstring too. Names: `q71_1` is ✱71·1, and so on.
+  The ledger `data/star71_ledger.json` has a row for each proof, which compares its citations with those of PM's Dem.
+  or hint. The row and the docstring describe some differences of steps. Names: `q71_1` is ✱71·1, and so on.
 -/
 namespace PM
 open QF

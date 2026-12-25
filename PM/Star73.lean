@@ -21,8 +21,8 @@ import PM.Star72
   α. The second edition has the corrected statement.
 
   The Schröder-Bernstein theorem. ✱73·8 to ✱73·88 follow PM's proof, which PM says is due to Zermelo. The ledger
-  records where steps and citations are changed. "Hp ✱73·8", which is PM's abbreviation for the hypothesis of ✱73·8,
-  is `QF.symHpChains`.
+  compares the citations, and it and the docstrings describe some differences of steps. "Hp ✱73·8", which is PM's
+  abbreviation for the hypothesis of ✱73·8, is `QF.symHpChains`.
 
   Conditions that PM does not print. 41 of the 74 have a premise, on 46 letters in all: that some φ! gives the letter
   (`symGiven`), as PM proves of every class and relation (✱20·151, ✱21·151).
@@ -56,9 +56,8 @@ import PM.Star72
   formulas it corrects ✱73·511, and it adds brackets, round 1 → 1 in ✱73·01 and round R̆''α in ✱73·241. In the
   statements, the transcription has Cls'D'R for Cl'D'R in ✱73·52, a bracket too many in ✱73·8, and no ⊂ in ✱73·801.
 
-  What each proof has in common with PM's Dem. or hint, and where it departs, is recorded in
-  `data/star73_ledger.json`, with a row for each, and the principal changes are in its docstring too. Names: `q73_1`
-  is ✱73·1, and so on.
+  The ledger `data/star73_ledger.json` has a row for each proof, which compares its citations with those of PM's
+  Dem. or hint. The row and the docstring describe some differences of steps. Names: `q73_1` is ✱73·1, and so on.
 -/
 namespace PM
 namespace QF

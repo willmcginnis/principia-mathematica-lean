@@ -5,10 +5,11 @@ import PM.Models.Finite
   ✱11: theory of two apparent variables (1910 print, pp. 157–167; summary pp. 157–158, numbered
   propositions pp. 159–167), in ✱10's alternative method (PM/Quant.lean).
 
-  Statements are read from the scans. Each proof follows PM's Dem. line by line where PM prints one,
-  or, where PM prints only a bracketed hint, uses the hinted propositions in PM's order; the comment
-  on each Lean line gives PM's line or hint. `data/star11_ledger.json` records, per proposition,
-  which cited propositions are used and which further ones were needed.
+  Statements are read from the scans. Each proof is written from PM's Dem., though not always line
+  by line, where PM prints one, or, where PM prints only a bracketed hint, uses the hinted
+  propositions in PM's order; the comment on each Lean line gives PM's line or hint.
+  `data/star11_ledger.json` records, per proposition, which cited propositions are used and which
+  further ones were needed.
 
   Definitions. ✱11·01–✱11·06 are macros (`QF.all2`, `QF.all3`, `QF.ex2`, `QF.ex3`, `QF.fimp2`,
   `QF.fiff2`), so "(x, y) . φ(x, y)" is literally "(x) : (y) . φ(x, y)", as ✱11·01 says. The two

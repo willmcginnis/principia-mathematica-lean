@@ -55,12 +55,13 @@ import PM.Kinds
   - In ✱37·68's Dem., the last line, R''z stands for R''γ (p. 308). Neither the Errata page of Vol I nor Whitehead and
     Russell's lists in Vol II and Vol III have an entry for these pages.
 
-  Each proof follows PM's Dem. line by line, with the differences its docstring names, or, where PM gives only a
-  bracketed hint, is built from the hint, not always in its order. For "Similar proof" and "Proof as in" the proof
-  followed is that of the proposition named in the docstring, with the differences named there. A step that PM takes on
-  D'R, ᗡ'R, C'R, R⃗'y or R⃖'x as on a class is made by putting the class for the description. `data/star37_ledger.json`
-  records, per proposition, which cited propositions are used, which are not and what stands in their place, and which
-  further ones the proof uses. Steps done silently are those of PM/Star11.lean's header and of PM/Star14.lean's.
+  Each proof is written from PM's Dem., with differences that its docstring describes in part, or, where PM gives only
+  a bracketed hint, is built from the hint, not always in its order. For "Similar proof" and "Proof as in" the proof
+  followed is that of the proposition named in the docstring, with differences that it describes in part. A step that
+  PM takes on D'R, ᗡ'R, C'R, R⃗'y or R⃖'x as on a class is made by putting the class for the description.
+  `data/star37_ledger.json` records, per proposition, which cited propositions are used, which are not and what stands
+  in their place, and which further ones the proof uses. Steps done silently are those of PM/Star11.lean's header and
+  of PM/Star14.lean's.
 
   Names: `q37_1` is ✱37·1, and so on. PM's relation S is `S'`, `S` being the system of rules.
 -/

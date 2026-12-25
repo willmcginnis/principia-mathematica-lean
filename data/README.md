@@ -203,7 +203,7 @@ it. The test does not judge the rest of a description.
   `replay_ledger.json`'s `tag`. So:
   - only PM's citations and the steps PM leaves tacit: 94 (`FAITHFUL`, in `PM/Replay.lean`) + 46 (`pm-lines`) = 140;
   - with extras: 9 (`REPAIRED`, in `PM/Replay.lean`) + 39 (`pm-lines+extra`) = 48;
-  - no PM proof to follow: none (`unchanged`). 140 + 48 = 188.
+  - no demonstration or hint in PM: none (`unchanged`). 140 + 48 = 188.
 - **✱11, ✱20, ✱21, ✱22, ✱24, ✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70–✱73.** Count rows with `category` = `assertion` for the assertion tables. The rule rows
   (✱11·07, ✱11·11, ✱11·13, ✱11·311; ✱20·62, ✱20·633; ✱21·62, ✱21·633) are proved too. PM states
   these rules in words. The item list `vol1_items.json`, and with it [docs/PROGRESS.md](../docs/PROGRESS.md), counts

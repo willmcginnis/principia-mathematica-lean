@@ -69,9 +69,9 @@ import PM.KindPairs
   R̂ in ✱55·22 and ·221; no braces after R̂ in ✱55·23 and ·231; the errata applied in ✱55·281; ⊍ for ∩̇ in ✱55·3; no
   braces round x ↓ y ⊍ z ↓ w in ✱55·4.
 
-  What each proof has in common with PM's Dem. or hint, and where it departs, is recorded in `data/star55_ledger.json`,
-  with a row for each, and the principal changes are in its docstring too. Names: `q55_1` is ✱55·1, and so on. The steps
-  for the relations come before the propositions that use them.
+  The ledger `data/star55_ledger.json` has a row for each proof, which compares its citations with those of PM's Dem. or
+  hint. The row and the docstring describe some differences of steps. Names: `q55_1` is ✱55·1, and so on. The steps for
+  the relations come before the propositions that use them.
 -/
 namespace PM
 open QF

@@ -2,11 +2,11 @@ import PM.QuantLift
 /-!
   ✱9's primitive propositions and ✱10's propositions, proved in ✱10's alternative method (PM/Quant.lean).
 
-  Statements are read from the 1910 print (pp. 136–156). Each proof follows PM's alternative-method
-  proof line by line where PM gives one; `PM.QL.tX` is ✱X lifted to formulas with apparent variables
-  (PM/QuantLift.lean). As in PM/Replay2.lean, the only silent steps are the ones PM leaves tacit:
-  joining two lines by ✱3·2 (or ✱4·01 for "≡"), and reading a definition (✱1·01, ✱3·01, ✱4·01,
-  ✱10·01–✱10·03), which in Lean is definitional.
+  Statements are read from the 1910 print (pp. 136–156). Each proof is written from PM's
+  alternative-method proof where PM gives one, though not always line by line; `PM.QL.tX` is ✱X
+  lifted to formulas with apparent variables (PM/QuantLift.lean). As in PM/Replay2.lean, the silent
+  steps are ones that PM leaves tacit: joining two lines by ✱3·2 (or ✱4·01 for "≡"), and reading a
+  definition (✱1·01, ✱3·01, ✱4·01, ✱10·01–✱10·03), which in Lean is definitional.
 
   Names: `q10_1` is ✱10·1, `q9_1` is ✱9·1, and so on. φ, ψ, χ are functions `V τ → QF V`; p, q are formulas;
   x, y are real variables (elements of `V τ`). Every theorem holds at every type τ.

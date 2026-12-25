@@ -1,8 +1,8 @@
 import PM.Star71
 /-!
   For ✱72 and ✱73: some propositions of ✱14 to ✱37, for things of any kind of the list `Arg` (PM/Star38.lean). PM's
-  own proofs of the two numbers cite them, or the proofs given here use them, and they were proved for terms and
-  classes of terms, or not for every kind. No sign of the system, no rule and no primitive is added.
+  demonstrations or hints of the two numbers cite them, or the proofs given here use them, and they were proved for
+  terms and classes of terms, or not for every kind. No sign of the system, no rule and no primitive is added.
 
   - gs of ✱32·04, for relations of things of any kinds (`QF.symRelataOf`, `𝐠𝐬ₖ`), which ✱72·121 needs; sg is in
     PM/KindReferents.lean. For relations between terms it is the gs of PM/Star32.lean (`check_kind_images`);

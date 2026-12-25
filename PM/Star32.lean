@@ -51,9 +51,9 @@ import PM.MixedRelations
   lines of ✱32·101 and ✱32·211 have x where the variable is y (the docstring of ✱32·24), for which neither that
   list nor the Errata page bound into Vol I has an entry.
 
-  Each proof follows PM's Dem. line by line, with the differences its docstring names (✱32·3 and ✱32·24, for
-  instance, use ✱32·21 where the Dem. cites ✱32·23), or, where PM gives only a bracketed hint, is built from the
-  hint, not always in its order; the comment on a Lean line gives PM's line or hint. For "Similar proof"
+  Each proof is written from PM's Dem., with differences that its docstring describes in part (✱32·3 and ✱32·24,
+  for instance, use ✱32·21 where the Dem. cites ✱32·23), or, where PM gives only a bracketed hint, is built from
+  the hint, not always in its order; the comment on a Lean line gives PM's line or hint. For "Similar proof"
   (✱32·15, ✱32·241) and for ✱32·31 to ✱32·35 the proof followed is that of the proposition named in the
   docstring. `data/star32_ledger.json` records, per proposition, which cited propositions are used, which are
   not and what stands in their place, and which further ones the proof uses. "The use of ✱20·57 will in general

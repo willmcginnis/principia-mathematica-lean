@@ -16,8 +16,8 @@ design notes give the reasons for the choices summarized here: [STAR9_DESIGN.md]
   propositions PM cites. 94 use only those and the steps PM leaves tacit; 9 use at least one proposition PM does
   not cite, and six of the 9 none that PM cites. `data/replay_ledger.json` records it for each.
 - `PM/Derived.lean` and `PM/Replay2.lean`: derived rules (syllogism, ∧/≡ introduction and elimination, a
-  deduction theorem) and the remaining 85 propositions. In release 3.0.0 all 85 are written from PM's own proof, 39 of
-  them with at least one proposition PM does not cite ([FIDELITY.md](FIDELITY.md)).
+  deduction theorem) and the remaining 85 propositions. In release 3.0.0 all 85 are written from PM's demonstration or
+  hint, 39 of them with at least one proposition PM does not cite ([FIDELITY.md](FIDELITY.md)).
 - `PM/Complete.lean`: a Kalmár-style completeness theorem, `complete : p.isTaut = true → Thm p`. No replay
   depends on it.
 - `PM/Star2.lean`: the one-letter difference between the Gutenberg #78050 transcription of ✱1·4 (`p ∨ p`)
@@ -41,8 +41,8 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   ✱10·121 and ✱10·221, on the types of arguments, are built into the syntax: a function takes arguments of one
   type, and φa is a formula for everything of that type and for nothing else. Of ✱10·122 one half is built in: a
   proposition φa is written by giving a function φx̂ an argument. Its converse, that every function has an
-  argument, is not, since a type may have nothing in it here. The proofs follow PM's lines; each docstring names
-  the steps PM leaves tacit. Each theorem holds at every type of its apparent variable.
+  argument, is not, since a type may have nothing in it here. The proofs follow PM's lines; the docstrings name
+  steps that PM leaves tacit. Each theorem holds at every type of its apparent variable.
 - `PM/Found9/` (namespace `PM.F9`): ✱9 by its own method, beside the foundation above and changing none of
   it ([STAR9_FOUNDATION.md](STAR9_FOUNDATION.md)). Elementary formulas `EF` and ✱9 propositions `PF`, with
   ∼ and ∨ of quantified propositions computed by ✱9·01–✱9·08: as printed (`PF.orPrinted`), as in

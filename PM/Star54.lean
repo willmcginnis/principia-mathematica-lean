@@ -51,9 +51,8 @@ import PM.Star53
   statement (pp. 360–365). The authors' published lists have one entry for these pages, on a reference in the remark
   after ✱54·6 (p. 382), which the transcription follows.
 
-  What each proof has in common with PM's Dem. or hint, and where it departs, is recorded in `data/star54_ledger.json`,
-  with a row for each, and the principal changes are in its docstring too. Names: `q54_1` is ✱54·1, and so on. PM's φ is
-  `ψ`.
+  The ledger `data/star54_ledger.json` has a row for each proof, which compares its citations with those of PM's Dem. or
+  hint. The row and the docstring describe some differences of steps. Names: `q54_1` is ✱54·1, and so on. PM's φ is `ψ`.
 -/
 namespace PM
 open QF

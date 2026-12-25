@@ -6,9 +6,9 @@ import PM.Derived
   the primitive propositions, earlier `t…` theorems and the derived rules of PM.Derived.
 
   Proofs written as `have` lines follow PM's own Dem. (or, where PM prints only a bracketed hint, the
-  propositions of the hint in PM's order), one Lean line per PM line; the comment above each line is
-  PM's line. Every proposition such a proof cites appears literally (`tX_Y`, `Thm.perm`, …). The only
-  steps PM leaves tacit that are done by helpers are:
+  propositions of the hint in PM's order), in the main one Lean line per PM line; the comment above
+  each line is PM's line. Every proposition such a proof cites appears literally (`tX_Y`, `Thm.perm`,
+  …). The only steps PM leaves tacit that are done by helpers are:
   * ✱1·1 / ✱1·11 (`Thm.mp`); the definitions ✱1·01, ✱3·01, ✱4·01 (definitional in Lean);
   * ✱3·03, joining two asserted propositions (`andIh`, and `iffIh` for `≡`);
   * Syll in PM's `⊃`-chains `⊢ : a . ⊃ . b : ⊃ . c`, and for a bracketed citation `[✱x·y]` applied to the

@@ -6,11 +6,11 @@ import PM.Star14
   fα is a formula for every class α of the right type, and there always is one, such as x̂(x = x).
 
   Statements are read from the Gutenberg #78050 transcription of the 1910 print (its formula source),
-  not from the scan images. Each proof follows PM's Dem. line by line, or uses the propositions of PM's
-  bracketed hint in PM's order, with the differences that its docstring or ledger row names (✱20·59 is not
-  proved by its Dem.); the comment on each Lean line gives PM's line or hint.
-  `data/star20_ledger.json` records, per proposition, which cited propositions are used and which
-  further ones were needed.
+  not from the scan images. Each proof is written from PM's Dem., or uses the propositions of PM's
+  bracketed hint in PM's order, with differences that its docstring or ledger row describes in part
+  (✱20·59 is not proved by its Dem.); the comment on each Lean line gives PM's line or hint.
+  `data/star20_ledger.json` records, per proposition, which cited propositions are used and which further
+  ones were needed.
 
   Classes are incomplete symbols: ẑ(ψz) has meaning only in a context f{ẑ(ψz)}, defined by ✱20·01 in
   terms of a predicative function φ!ẑ formally equivalent to ψẑ. As for descriptions (PM/Star14.lean),

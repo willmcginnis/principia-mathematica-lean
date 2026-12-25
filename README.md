@@ -12,9 +12,9 @@ are ✱72, with further propositions on one-many, many-one and one-one relations
 [PM/Star73.lean](PM/Star73.lean)). In PM's words, "if α is similar to a part of β, and β is similar to a part of α, then
 α is similar to β" (p. 478). That is: if the members of α can be paired off, one to one, with the members of a part of
 β, and those of β with the members of a part of α, then those of α can be paired off with those of β. The proof here
-follows PM's argument, which PM says "is due to Zermelo" (pp. 478 and 487). The changes of steps and citations are
-recorded in the chapter's *ledger*, a table with a row for each proof. PM's formula is proved as it is printed, with no
-added premise. The proof uses PM's axiom of reducibility, and no axiom of choice.
+follows PM's argument, which PM says "is due to Zermelo" (pp. 478 and 487). The chapter's *ledger*, a table with a row
+for each proof, compares the citations. It and the comments describe some differences of steps. PM's formula is proved
+as it is printed, with no added premise. The proof uses PM's axiom of reducibility, and no axiom of choice.
 
 Many other statements have a premise that PM does not print, and a few correct a slip of the print. The chapters, some
 of their results and the exceptions are under [What is formalized](#what-is-formalized).
@@ -94,12 +94,12 @@ The proofs aim to follow PM's own: in the main one Lean line per line of PM's *D
 bracketed hint, a proof built from the hint. (By ✱9's method, ✱9·3's Lean proof takes its line (4) from line (2), with
 no step for line (3).) There is a ledger for ✱2–✱5, for ✱9 by its own method (with the four ✱10 results it proves) and
 for each formalized chapter from ✱11 on. For each proposition it records what the proof needs that PM does not cite,
-and which of PM's citations it does not use. The docstrings, which are the comments at
-the Lean theorems, describe the principal changes, but not always all of them. ✱1, whose numbered items are primitive
-propositions and a definition, has no ledger rows; ✱9–✱10 by ✱10's method have no ledger, and their docstrings name the
-steps PM leaves tacit ([docs/FIDELITY.md](docs/FIDELITY.md)). Where a registered repair adds a rule (✱8·13 in the
-working reading of ✱9, Switch in reading L; [docs/REPAIRS.md](docs/REPAIRS.md)), the proofs that use it are derived from
-PM's primitive propositions and that rule.
+and which of PM's citations it does not use. The ledgers, and the docstrings, which are the comments at the Lean
+theorems, describe some differences of steps. ✱1, whose numbered items are primitive propositions and a definition, has
+no ledger rows; ✱9–✱10 by ✱10's method have no ledger, and their docstrings name steps that PM leaves tacit
+([docs/FIDELITY.md](docs/FIDELITY.md)). Where a registered repair adds a rule (✱8·13 in the working reading of ✱9,
+Switch in reading L; [docs/REPAIRS.md](docs/REPAIRS.md)), the proofs that use it are derived from PM's primitive
+propositions and that rule.
 
 The types are PM's 1910 ramified types, with functions of one and two arguments.
 
@@ -395,15 +395,16 @@ and the design notes are
 Apart from the two primitive propositions of ✱12, labelled `unchanged`, each ledgered proof is classed as `pm-lines`
 (only the citations of PM's proof or hint, or of one for a like proposition that it is compared with, translated where
 necessary, and the steps PM leaves tacit) or as `pm-lines+extra` (at least one more proposition, listed, with the
-reason except in the first ledger of ✱2–✱5). For ✱2–✱5 the ledgers compare citations. The first, for the 103 proofs of
-`PM/Replay.lean`, lists the propositions that a proof adds, without a reason for each, and does not compare the proofs
-step by step. Of the 188 ✱2–✱5 proofs, 140 are `pm-lines` (or `FAITHFUL`) and 48 are `pm-lines+extra` (or `REPAIRED`);
-PM gives a proof to follow for every one. Structural steps PM leaves unstated ("glue") can be counted either way, so
-three counts are given for ✱11 and for each formalized chapter from ✱13 on. See [docs/FIDELITY.md](docs/FIDELITY.md).
+reason except in the first ledger of ✱2–✱5). The ledgers compare citations. The first ledger of ✱2–✱5, for the 103
+proofs of `PM/Replay.lean`, lists the propositions that a proof adds, without a reason for each, and does not compare
+the proofs step by step. Of the 188 ✱2–✱5 proofs, 140 are `pm-lines` (or `FAITHFUL`) and 48 are `pm-lines+extra` (or
+`REPAIRED`); PM gives a demonstration or hint for every one. Structural steps PM leaves unstated ("glue") can be
+counted either way, so three counts are given for ✱11 and for each formalized chapter from ✱13 on. See
+[docs/FIDELITY.md](docs/FIDELITY.md).
 
-Following PM line by line also found things in the text, among them a
-transcription slip in ✱1·4 (the transcribed form is not a theorem) and a
-dropped citation in ✱4·42, both confirmed against the print by the text audit.
+Following PM's lines also found things in the text, among them a transcription slip in ✱1·4 (the
+transcribed form is not a theorem) and a dropped citation in ✱4·42, both confirmed against the print
+by the text audit.
 
 Other formalizations of PM, measured on the same scale:
 [docs/FORMALIZATION_COMPARISON.md](docs/FORMALIZATION_COMPARISON.md).

@@ -116,8 +116,8 @@ We compiled all four derivations.
 
 ¹ A historical figure. At `27b4f85` we counted 177 proofs of ✱2–✱5 as following PM's. That classification overstated what
 the ledgers establish. They recorded 112 proofs without additional propositions and 65 with them. The other 11 were recorded as having no PM proof to follow, because our parsed transcription data had no
-Dem. lines for them; PM prints a Dem. for each, and they now follow it ([FIDELITY.md](FIDELITY.md)). 112 + 65 + 11 = 188.
-The ledgers compare citations. Today six of the 188 proofs use none of the propositions PM cites
+Dem. lines for them; PM prints a Dem. for each, and they are now written from it ([FIDELITY.md](FIDELITY.md)). 112 + 65 +
+11 = 188. The ledgers compare citations. Today six of the 188 proofs use none of the propositions PM cites
 ([FIDELITY.md](FIDELITY.md#by-chapter) names them).
 
 ² The project also proves ✱4·8 and ✱4·81, under the names `n_8` and `n_81`. They are not counted, because S goes

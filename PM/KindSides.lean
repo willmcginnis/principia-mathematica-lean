@@ -1,8 +1,8 @@
 import PM.Star62
 /-!
   For ✱70 and ✱71: some propositions of ✱22 to ✱37, for things of any kind of the list `Arg` (PM/Star38.lean). PM's
-  own proofs of the two numbers cite them, or the proofs given here use them, and they were proved for terms and
-  classes of terms, or not for every kind. No sign of the system, no rule and no primitive is added.
+  demonstrations or hints of the two numbers cite them, or the proofs given here use them, and they were proved for
+  terms and classes of terms, or not for every kind. No sign of the system, no rule and no primitive is added.
 
   - classes and relations: ✱22·45·65, ✱24·34·36, ✱51·236 for ι'Λ, ✱35·44·441·442, and `R ∩̇ T ⪽ T`;
   - R⃗, R⃖ and R̆: ✱31·33, ✱32·3·31·32·33, ✱33·2, ✱37·301, and that R̆⃗ is R⃖ and R̆⃖ is R⃗. A description R⃗'y or D'R

@@ -60,8 +60,8 @@ and the labels in [docs/FIDELITY.md](docs/FIDELITY.md). When you add or change a
   glue or a step in the row's `tacit` list (an equivalence read as an implication outside a chain is
   tacit; see docs/FIDELITY.md);
 - list structural steps in `glue` with their `glue_kind` (`chain`, `order`, `under-exists`);
-- set `fidelity`: `pm-lines` if `extra_used` is empty, otherwise `pm-lines+extra` (`unchanged` if there is
-  no PM proof to follow, neither the item's own nor that of a proposition its note names);
+- set `fidelity`: `pm-lines` if `extra_used` is empty, otherwise `pm-lines+extra` (`unchanged` if PM gives
+  no demonstration or hint, neither for the item nor for a proposition its note names);
 - keep the file's formatting, with a newline at the end.
 
 ## Before you open a pull request

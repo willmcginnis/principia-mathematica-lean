@@ -5,10 +5,10 @@ import PM.Star13
   (below). ✱14·21 was the usability test of the ramified base (docs/TYPES_DESIGN.md, test U4).
 
   Statements are read from the Gutenberg #78050 transcription of the 1910 print (its formula source), not
-  from the scan images. Each proof follows PM's Dem. line by line, or uses the propositions of PM's
-  bracketed hint in PM's order; the comment on each Lean line gives PM's line or hint.
-  `data/star14_ledger.json` records, per proposition, which cited propositions are used and which further
-  ones were needed.
+  from the scan images. Each proof is written from PM's Dem., though not always line by line, or uses
+  the propositions of PM's bracketed hint in PM's order; the comment on each Lean line gives PM's line or
+  hint. `data/star14_ledger.json` records, per proposition, which cited propositions are used and which
+  further ones were needed.
 
   Descriptions are incomplete symbols (PM p. 66 and ✱14 summary): `(ιx)(φx)` has no meaning by itself,
   only in a context. So there is no term for it. ✱14·01 is a macro that takes the description's

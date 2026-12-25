@@ -62,16 +62,15 @@ import PM.Star34
   - ✱35·832 is printed without the sign of assertion (p. 288).
   Neither the Errata page of Vol I nor the list in Vol II has an entry for the last three.
 
-  Each proof follows PM's Dem. line by line, with the differences its docstring names, or, where PM gives only a
+  Each proof is written from PM's Dem., with differences that its docstring describes in part, or, where PM gives only a
   bracketed hint, is built from the hint, not always in its order; ✱35·94, ✱35·941 and ✱35·942 are not proved by their hints
-  (above). The comments give PM's lines and hints. For "Similar
-  proof", "Proof similar to that of" and "Proof as in" the proof followed is that of the proposition named in the
-  docstring. ✱35·101, ·102, ·103, ·472, ·473 and ·474 have no proof or hint in the print: the first three follow
-  ✱35·1, ✱35·472 follows ✱35·471, and ✱35·473 and ✱35·474 are got from these two by ✱35·21. A step that PM takes
-  on D'R, ᗡ'R or C'R as on a class is made by putting the class for the description (`qdescClsAt` and the lemmas after
-  it, PM/Star32.lean, PM/Star33.lean and below). `data/star35_ledger.json` records, per proposition, which cited
-  propositions are used, which are not and what stands in their place, and which further ones the proof uses. Steps
-  done silently are those of PM/Star11.lean's header and of PM/Star14.lean's.
+  (above). The comments give PM's lines and hints. For "Similar proof", "Proof similar to that of" and "Proof as in" the
+  proof followed is that of the proposition named in the docstring. ✱35·101, ·102, ·103, ·472, ·473 and ·474 have no proof
+  or hint in the print: the first three follow ✱35·1, ✱35·472 follows ✱35·471, and ✱35·473 and ✱35·474 are got from these
+  two by ✱35·21. A step that PM takes on D'R, ᗡ'R or C'R as on a class is made by putting the class for the description
+  (`qdescClsAt` and the lemmas after it, PM/Star32.lean, PM/Star33.lean and below). `data/star35_ledger.json` records, per
+  proposition, which cited propositions are used, which are not and what stands in their place, and which further ones the
+  proof uses. Steps done silently are those of PM/Star11.lean's header and of PM/Star14.lean's.
 
   Names: `q35_1` is ✱35·1, and so on. P, Q, R, S are relations and α, β, γ, δ classes, as in PM; the system of rules is
   `S`, so PM's relation S is `S'` in Lean statements, and PM's α' and β' are `α'` and `β'`.

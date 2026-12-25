@@ -6,9 +6,10 @@ import PM.Star21
 
   Statements are read from the Gutenberg #78050 transcription of the 1910 print (its formula source),
   not from the scan images; no entry of the text audit's list of errors falls on pp. 219–225. Each
-  proof follows PM's Dem. line by line, or uses the propositions of PM's bracketed hint in PM's order;
-  the comment on each Lean line gives PM's line or hint. `data/star22_ledger.json` records, per
-  proposition, which cited propositions are used and which further ones were needed.
+  proof is written from PM's Dem., though not always line by line, or uses the propositions of PM's
+  bracketed hint in PM's order; the comment on each Lean line gives PM's line or hint.
+  `data/star22_ledger.json` records, per proposition, which cited propositions are used and which
+  further ones were needed.
 
   The definitions are macros (`@[reducible]`), like ✱20·01 (docs/TYPES_DESIGN.md decision 9). A class
   is written by its defining function (PM/Star20.lean), so each operation that PM defines as a class

@@ -7,21 +7,20 @@ fields are described in [data/README.md](../data/README.md); the counts below ar
 
 ## The standard
 
-The ledgers cover ✱2–✱5, ✱9 by its own method, and each formalized chapter from ✱11 on. A row compares the proof with
-PM's *Dem.* or bracketed hint where one is given. Where PM refers to an earlier proof instead ("Proof as in ✱35·93", or
-the note after ✱32·35 for ✱32·31 to ✱32·35), the comparison is with that proof. For 37 propositions of ✱33, ✱35 and ✱43
-PM prints no proof, hint or reference. Thirty-two rows compare the proof with that of an earlier proposition, and
-✱43·102's with that of the later ✱43·2. The other four record how ✱35·473, ✱35·474, ✱43·1 and ✱43·101 are derived from
-✱35·471, ✱35·472, ✱38·1 and ✱38·101 respectively. A Lean step may combine several printed steps, and a printed step
-may require several Lean steps; from ✱9 on the ledgers record the differences, and the docstrings describe the principal ones.
-Steps that PM leaves tacit
-throughout are done silently, and a file header lists them: `PM/Replay2.lean`'s for ✱2–✱5, and `PM/Star11.lean`'s from
-✱11 on (Syll, ✱3·2, ✱4·21, ✱4·22, the definitions, and ✱10·11 with ✱10·27/271/28/281, pp. 161–162). Every other
-proposition a proof needs is recorded per proposition, in a ledger, with the reason except in the first ledger of
-✱2–✱5. ✱9–✱10 name their tacit steps in each docstring.
+The ledgers cover ✱2–✱5, ✱9 by its own method, and each formalized chapter from ✱11 on. A row compares the citations of the
+proof with those of PM's *Dem.* or bracketed hint where one is given. Where PM refers to an earlier proof instead ("Proof as
+in ✱35·93", or the note after ✱32·35 for ✱32·31 to ✱32·35), the comparison is with that proof. For 37 propositions of ✱33,
+✱35 and ✱43 PM prints no proof, hint or reference. Thirty-two rows make the comparison with the proof of an earlier
+proposition, and ✱43·102's with that of the later ✱43·2. The other four record how ✱35·473, ✱35·474, ✱43·1 and ✱43·101 are
+derived from ✱35·471, ✱35·472, ✱38·1 and ✱38·101 respectively. A Lean step may combine several printed steps, and a printed
+step may require several Lean steps. The ledgers compare citations. The ledgers and comments describe some differences of
+steps. Steps that PM leaves tacit throughout are done silently, and a file header lists them: `PM/Replay2.lean`'s for ✱2–✱5,
+and `PM/Star11.lean`'s from ✱11 on (Syll, ✱3·2, ✱4·21, ✱4·22, the definitions, and ✱10·11 with ✱10·27/271/28/281, pp.
+161–162). Every other proposition a proof needs is recorded per proposition, in a ledger, with the reason except in the first
+ledger of ✱2–✱5. The docstrings of ✱9–✱10 name tacit steps.
 
-For ✱2–✱5 the ledgers compare citations. The first, for the 103 proofs of `PM/Replay.lean`, lists the propositions
-that a proof adds, without a reason for each, and does not compare the proofs step by step.
+The first ledger of ✱2–✱5, for the 103 proofs of `PM/Replay.lean`, lists the propositions that a proof adds,
+without a reason for each, and does not compare the proofs step by step.
 
 ## The labels
 
@@ -33,8 +32,8 @@ Each ledger row has a `fidelity` field:
   `reason` says why. The label does not say how closely such a proof keeps to PM's lines. ✱20·59 is not proved
   by its Dem., nor ✱35·94, ✱35·941 and ✱35·942 by their hints. In ✱5·36, ✱5·54, ✱20·19, ✱21·19, ✱30·41, ✱37·12, ✱37·24, ✱37·702,
   ✱37·703 and ✱38·24, among others, a proposition that PM cites is not used, and the row says why.
-- **`unchanged`**: there is no PM proof to follow (the transcription has no Dem. and no hint, or the item is a
-  primitive proposition), so the earlier proof is kept (here the two rows of ✱12).
+- **`unchanged`**: PM gives no demonstration or hint (the item is a primitive proposition, or the
+  transcription has neither), so the earlier proof is kept (here the two rows of ✱12).
 
 The ✱2–✱5 ledger of `PM/Replay.lean` is older and uses tags instead: `FAITHFUL` (only the propositions PM
 cites, and the tacit steps listed in the row's `tacit` where it has one) and `REPAIRED` (at least one that
@@ -199,8 +198,8 @@ release 15.0.0 (`python3 data/fidelity_counts.py`).
   has what PM prints (`pm_cites`) and what the proof does not use (`cited_unused`).
 - 0 are `unchanged`: the transcription's data (`data/vol1.jsonl`) recorded no Dem. lines for eleven rows,
   which were `unchanged` for that reason, but PM prints a Dem. for each (✱4·7, ✱4·71, ✱4·72, ✱4·78,
-  ✱4·79, ✱5·15, ✱5·16, ✱5·17, ✱5·71, ✱5·74, ✱5·75), and the proofs now follow it. The parser now reads
-  these Dems, which are set `\begin {array}` (with a space).
+  ✱4·79, ✱5·15, ✱5·16, ✱5·17, ✱5·71, ✱5·74, ✱5·75), and the proofs are now written from it. The parser
+  now reads these Dems, which are set `\begin {array}` (with a space).
 
 `PM/Replay.lean` replays 103 propositions as explicit `Thm` terms, in all but the six just named
 from propositions that PM cites, alone or with others. Most were found by a search; 22 that the search could only prove with further propositions (`REPAIRED`)
@@ -208,9 +207,9 @@ have since been rewritten to follow PM's Dem. or hint with its citations alone a
 (`FAITHFUL`). The 9 still `REPAIRED` need a step PM leaves tacit (✱3·2, ✱4·54, ✱5·13, ✱5·14) or a
 proposition proved only in `PM/Replay2.lean` (✱2·85, ✱4·51, ✱4·55, ✱4·67, ✱5·62).
 The other 85 were first proved with derived rules (`PM/Derived.lean`). 85 of these, all of them, have since
-been rewritten in `PM/Replay2.lean` from PM's own proof. Of the 46 that are `pm-lines`, 43 also use
-tacit steps, and 28 follow only a bracketed hint, because PM prints no Dem. lines for them.
-The 39 `pm-lines+extra` proofs need, for example:
+been rewritten in `PM/Replay2.lean` from PM's demonstration or hint. Of the 46 that are `pm-lines`,
+43 also use tacit steps, and 28 follow only a bracketed hint, because PM prints no Dem. lines for
+them. The 39 `pm-lines+extra` proofs need, for example:
 - Comp (✱3·43) to join two halves into a product or an equivalence;
 - Id (✱2·08) for the trivial half `p ⊃ p` of such a join or of a replacement;
 - ✱4·11 to remove a double negation inside a larger formula;
@@ -220,20 +219,20 @@ The 39 `pm-lines+extra` proofs need, for example:
 - ✱4·21 to turn an equivalence round inside a line, and ✱4·38, ✱4·39 or ✱4·86 to replace a part of a
   product, a sum or an equivalence.
 
-**✱9–✱10.** The proofs follow PM's lines, and each docstring names the steps PM leaves tacit. There is no
-per-proposition ledger for ✱9–✱10 by ✱10's method, the method these counts and
-[PROGRESS.md](PROGRESS.md) cover, so they count 0 in its column "Proof compared with PM". ✱9 by its own
-method (`PM/Found9`) has a ledger, `data/star9f_ledger.json`, which these counts do not read
+**✱9–✱10.** The proofs follow PM's lines, and the docstrings name steps that PM leaves tacit. There is no
+per-proposition ledger for ✱9–✱10 by ✱10's method, the method these counts and [PROGRESS.md](PROGRESS.md)
+cover, so they count 0 in its column "Proof compared with PM". ✱9 by its own method (`PM/Found9`) has a
+ledger, `data/star9f_ledger.json`, which these counts do not read
 ([STAR9_FOUNDATION.md](STAR9_FOUNDATION.md)).
 
-**✱11** (51 assertions; `star11_ledger.json`). All 51 follow PM's Dem. lines or bracketed hint: 34
-`pm-lines`, 17 `pm-lines+extra`. Typical reasons for an extra:
+**✱11** (51 assertions; `star11_ledger.json`). All 51 are written from PM's Dem. or bracketed hint:
+34 `pm-lines`, 17 `pm-lines+extra`. Typical reasons for an extra:
 - ✱10·33 or ✱10·35 used with the factors in the other order (✱4·3);
 - double negations PM drops silently;
 - three places where PM cites a proposition that does not give the step (the hints of ✱11·341 and
   ✱11·371, and line 4 of ✱11·6's Dem.; see their docstrings).
 
-**✱12** (`star12_ledger.json`). The two primitive propositions have no Dem. to follow (`unchanged`).
+**✱12** (`star12_ledger.json`). The two primitive propositions have no Dem. (`unchanged`).
 
 **✱13, ✱14, ✱20, ✱21** (`star13_ledger.json` … `star21_ledger.json`), as recorded: ✱13 12 / 13 of 25; ✱14
 9 / 38 of 47; ✱20 20 / 33 of 53 and ✱21 14 / 32 of 46 (rules included). Typical extras:
@@ -262,8 +261,8 @@ the maintainer has been asked whether such references count. These rows, found i
 hints (`data/vol1.jsonl`), are listed here; `tests/test_ledger_files.py` checks that every row whose hint
 is such a reference is `analogue` or carries the reason:
 - ✱9 (`star9f_ledger.json`, pp. 140–142): ✱9·33 and ✱9·35 ("Proof as above"); ✱9·361, ✱9·37 and ✱9·371
-  ("Similar proof"); ✱9·401, ✱9·41, ✱9·411, ✱9·42, ✱9·421, ✱9·501, ✱9·511 and ✱9·521 ("As above"). Each
-  note names what changes from the proof above it (✱9·35: ✱9·34's proof, with ✱9·22, ✱9·06 for ✱9·21,
+  ("Similar proof"); ✱9·401, ✱9·41, ✱9·411, ✱9·42, ✱9·421, ✱9·501, ✱9·511 and ✱9·521 ("As above"). The
+  notes describe changes from the proof above (✱9·35: ✱9·34's proof, with ✱9·22, ✱9·06 for ✱9·21,
   ✱9·04).
 - ✱22 (`star22_ledger.json`): ✱22·391, ✱22·392 ("[Similar proof]", p. 220) and ✱22·69 ("[Similar proof,
   by ✱4·41]", p. 223), which follow the lines of ✱22·39 and ✱22·68.
@@ -280,7 +279,7 @@ is such a reference is `analogue` or carries the reason:
 - ✱37 (`star37_ledger.json`): ✱37·201, ✱37·211, ✱37·221, ✱37·301, ✱37·311, ✱37·401, ✱37·502 and ✱37·52 ("[Similar proof]", pp. 298, 299,
   301, 303, 305), each of which follows the lines of the proposition named in its note.
 - ✱40 (`star40_ledger.json`): ✱40·36 and ✱40·41 ("[Similar proof]", pp. 325, 326), which take the lines of ✱40·35 and ✱40·4 with
-  the changes named in their rows.
+  changes that their rows describe in part.
 - ✱53 (`star53_ledger.json`): ✱53·21 ("[Similar proof]", p. 370), which takes the lines of ✱53·2 with ✱41·1 and ✱41·11 for ✱40·1 and
   ✱40·11.
 
@@ -553,7 +552,8 @@ In ✱50 to ✱52 the letters are of any kind too, and 129 of the 137 rows have 
 
 **✱50** (51 propositions; `star50_ledger.json`), as recorded: ✱50 1 / 50 of 51. PM gives 26 of them a Dem., 22 a hint, and
 three "Proof as in" an earlier number of ✱50 (✱50·35, ✱50·75, ✱50·761), which are `analogue`. The one `pm-lines` row is
-✱50·46. Where a proof takes another way than PM's Dem. or hint, its row says so. The larger departures are these:
+✱50·46. The rows and docstrings describe some of the places where a proof takes another way than PM's Dem. or
+hint. Larger departures:
 - ✱50·17: line (1) of the Dem., E!!R''α, is not made, since the hypothesis asserts that R'x exists for each x that is used.
 - ✱50·34: that Λ and V are members of Cls is had for each by the analogue of ✱20·4, where PM cites ✱20·41 and ✱22·38.
 - ✱50·35: that Λ̇ and V̇ are members of Rel is had for each by the analogue of ✱21·4. PM has "Proof as in ✱50·34" and names no
@@ -639,7 +639,7 @@ Twenty-eight propositions of ✱53 and fifteen of ✱54 have a condition that PM
 as in" an earlier number of ✱55, which are `analogue`. For six (✱55·121, ✱55·201, ✱55·281, ✱55·283, ✱55·571 and ✱55·581) it prints
 nothing, and the row says which proof is followed. x ↓ y stands for ι'x ↑ ι'y (✱55·01) and so has two descriptions. A proof is
 made for the relation ŷ(y = x) ↑ ẑ(z = y), which is then put for them. The analogues that ✱55 uses besides are in
-PM/KindPairs.lean. Larger departures, the smaller ones being in the ledger rows only:
+PM/KindPairs.lean. Larger departures (the ledger rows describe some smaller ones):
 - ✱55·122, ✱55·123: PM has ✱55·11, which has a condition here. The two are had from ✱38·01 and ✱38·02 by the step of ✱21·3, and have
   none.
 - ✱55·161: that the two classes are identical is had from their members, where PM has ✱20·15.
@@ -669,7 +669,7 @@ takes a variable that the formula does not show.
 **✱56** (47 propositions; `star56_ledger.json`), as recorded: ✱56 1 / 46 of 47. PM gives 31 a Dem., 13 a hint, and three "Proof
 as in" an earlier number of ✱56, which are `analogue`. The `pm-lines` row is ✱56·37. PM goes from every x ↓ y to every member of
 2̇ by ✱56·1, ✱11·11, ✱11·35 and ✱13·12; one lemma has these steps (`qdotElim`), and for two members of 2̇ `qdotElim2` has them. The
-analogues that ✱56 uses besides are in PM/KindPairClasses.lean. Larger departures, the smaller ones being in the ledger rows only:
+analogues that ✱56 uses besides are in PM/KindPairClasses.lean. Larger departures (the ledger rows describe some smaller ones):
 - ✱56·104, ✱56·2, ✱56·381, ✱56·39: a proposition is needed that PM does not cite, ✱51·15 in the first, ✱21·43 and ✱14·123 in the
   second, ✱22·56 in the third and ✱52·1 in the fourth.
 - ✱56·12: the first line is ✱55·521, where PM has ✱55·3 and ✱50·11.
@@ -688,8 +688,8 @@ show ([below](#conditions-that-pm-does-not-print)).
 
 **✱60** (47 propositions; `star60_ledger.json`), as recorded: ✱60 0 / 47 of 47. PM gives 13 a Dem., 33 a hint, and ✱60·56 "Proof as
 in ✱60·55", which is `analogue`. Every proof takes steps with Cl or Cl ex as a relation that belongs to a function, which ask for more
-than PM cites; so no row is `pm-lines`. What ✱60 and ✱61 share is in PM/KindParts.lean. Larger departures, the smaller ones being in
-the ledger rows only:
+than PM cites; so no row is `pm-lines`. What ✱60 and ✱61 share is in PM/KindParts.lean. Larger departures (the ledger rows describe
+some smaller ones):
 - ✱60·321: PM reads Cl'α = ι'α as an equivalence for every β and takes Λ for β by ✱10·1. Here Λ is taken at once, as a member of the
   two classes.
 - ✱60·33: in line (1), at every value of the apparent variable β, ✱24·13 replaces β ⊂ Λ by β = Λ, where PM uses β ∈ ι'Λ. That
@@ -714,7 +714,7 @@ variable that the formula does not show.
 propositions are the analogues of those of ✱60 with the same decimal part, and that "Proofs are omitted, as they are exactly analogous
 to those in ✱60" (p. 412). So 41 rows are `analogue`, each compared with the proof of its number of ✱60, translated. The rows of ✱61·371,
 ✱61·372 and ✱61·373, which PM says "imperfectly correspond to ✱60·371", are `none`. The proofs follow those of ✱60, departures
-included, but for these:
+included. Larger differences:
 - ✱61·371, ✱61·372, ✱61·373: by ✱56·261. In ✱61·373, ✱56·121 first gives R ∈ 2̇ from R ∈ 2ᵣ.
 - ✱61·38: line (1) comes from ✱56·262.
 - ✱61·391: by ✱56·33.
@@ -805,9 +805,9 @@ with Cls → 1 or 1 → 1 for 1 → Cls, or both, and the row names that one. In
 - **✱73·01** has two descriptions, D⃖'α and ᗡ⃖'β. Each has here the smallest scope. With the largest the class has the same members
   (`check_star73_01_scope`).
 - **✱73·8 to ✱73·88**, the Schröder-Bernstein theorem (`q73_88` in [PM/Star73.lean](../PM/Star73.lean)), follow PM's argument. The
-  ledger records where steps and citations are changed. In line (3) of ✱73·841, for example, that p'κ and ᗡ'R − R̆''p'κ have no
-  common member is had from the two parts of p'κ (✱73·83, ✱22·59), and not by ✱24·492. "Hp ✱73·8", PM's own abbreviation, is a
-  definition in Lean (`symHpChains`).
+  ledger compares the citations, and it and the docstrings describe some differences of steps. In line (3) of ✱73·841, for
+  example, that p'κ and ᗡ'R − R̆''p'κ have no common member is had from the two parts of p'κ (✱73·83, ✱22·59), and not by ✱24·492.
+  "Hp ✱73·8", PM's own abbreviation, is a definition in Lean (`symHpChains`).
 
 The rows that are `pm-lines` are ✱73·1, ✱73·53 and ✱73·531. Larger departures:
 - ✱72·184: by ✱71·172, with no condition on x. PM's hint, by ✱71·57, would assert E!x ↓ y.

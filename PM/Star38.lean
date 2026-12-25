@@ -81,8 +81,8 @@ import PM.Star37
   ✱38·3 "γ = α ♀,, γ" for "γ = α ♀,, y" and "γ ∈ β" for the second "y ∈ β". The Errata page of Vol I and Whitehead and
   Russell's lists in Vol II and Vol III have no entry for these pages.
 
-  PM gives ✱38·24 a Dem. and the others a bracketed hint, and each proof is built from these, with the differences its
-  docstring names. A proposition that PM cites for relations between terms is replaced by its analogue for any kind.
+  PM gives ✱38·24 a Dem. and the others a bracketed hint, and each proof is built from these. Its docstring describes
+  some differences. A proposition that PM cites for relations between terms is replaced by its analogue for any kind.
   `data/star38_ledger.json` records, per proposition, which cited propositions are used, which are not and what stands
   in their place, and which further ones the proof uses. Steps done silently are those of PM/Star11.lean's header and
   of PM/Star14.lean's.

@@ -27,12 +27,13 @@ import PM.Star22
   audit's list of errors for Vol I; and ✱24·431, p. 235 ((α ∩ β), not (α ∩ γ), as we read the scan; the audit's
   human check could not confirm it). The transcription mistypes the label of ✱24·51 as `*24*51`.
 
-  Each proof follows PM's Dem. line by line, or uses the propositions of PM's bracketed hint in PM's order;
-  the comment on each Lean line gives PM's line or hint. `data/star24_ledger.json` records, per proposition,
-  which cited propositions are used and which further ones were needed. Steps done silently are those of
-  PM/Star11.lean's header and PM/Star14.lean's. A displayed chain is a `calc` block (PM/Chain.lean); so is a
-  chain of identities of classes, "α = β [✱x] = γ", joined by ✱20·22 (`≐`, below). Two steps recur that PM
-  does not cite, each named in the docstrings and listed in the ledger:
+  Each proof is written from PM's Dem., though not always line by line, or uses the propositions of PM's
+  bracketed hint in PM's order; the comment on each Lean line gives PM's line or hint.
+  `data/star24_ledger.json` records, per proposition, which cited propositions are used and which further
+  ones were needed. Steps done silently are those of PM/Star11.lean's header and PM/Star14.lean's. A
+  displayed chain is a `calc` block (PM/Chain.lean); so is a chain of identities of classes, "α = β [✱x] =
+  γ", joined by ✱20·22 (`≐`, below). Two steps recur that PM does not cite, each named in the docstrings and
+  listed in the ledger:
   - putting a class for an identical one inside an expression ("equals for equals"): ✱20·18 for the
     expression, with ✱20·2 (`qclsEqCongr`), or ✱22·481, ✱22·551 where PM's lines use them;
   - using a proposition about an apparent class (✱24·11, ✱24·12) at a real one: the class analogue of ✱10·1

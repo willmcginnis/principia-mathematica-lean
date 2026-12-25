@@ -41,12 +41,12 @@ import PM.Star21
   ✱30·4 and ✱30·41. ∃! is defined for classes (✱24·03) and E! for descriptions (✱14·02); the print is followed.
   No other difference in the numbered statements was found.
 
-  Each proof follows PM's Dem. line by line, with the differences its docstring names (in ✱30·501, for example,
-  the second line differs from the print), or, where PM gives only a bracketed hint, is built from the hint,
-  not always in its order; the comment on each Lean line gives PM's line or hint. `data/star30_ledger.json`
-  records, per proposition, which cited propositions are used, which are not and what stands in their place,
-  and which further ones the proof uses. Steps done silently are those of PM/Star11.lean's header and of
-  PM/Star14.lean's.
+  Each proof is written from PM's Dem., with differences that its docstring describes in part (in ✱30·501, for
+  example, the second line differs from the print), or, where PM gives only a bracketed hint, is built from the
+  hint, not always in its order; the comment on each Lean line gives PM's line or hint.
+  `data/star30_ledger.json` records, per proposition, which cited propositions are used, which are not and what
+  stands in their place, and which further ones the proof uses. Steps done silently are those of
+  PM/Star11.lean's header and of PM/Star14.lean's.
 
   Names: `q30_1` is ✱30·1, and so on. P, Q, R, S are relations, as in PM; φ, ψ, χ, f are contexts of a term.
 -/

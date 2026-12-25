@@ -36,9 +36,9 @@ import PM.Star42
 
   Proofs. "The following propositions are for the most part immediate consequences of the definitions, and proofs are
   therefore usually omitted" (p. 341): PM gives a Dem. for 6 of the 37, a hint for 9, "Proof as in" an earlier number
-  for 4, and nothing for 18. The docstrings say what the proof of each of the 18 is, and for the others where the
-  proof departs from PM's. `data/star43_ledger.json` has a row for each. Two sets of steps are made once for all:
-  `KRel.prodEq` has the lines of ✱43·2 for relations that belong to functions, given its two hypotheses, and `qlimWhole` those of ✱43·31.
+  for 4, and nothing for 18. The docstrings say what the proof of each of the 18 is, and for the others describe some differences from
+  PM's. `data/star43_ledger.json` has a row for each. Two sets of steps are made once for all: `KRel.prodEq` has the lines of ✱43·2 for
+  relations that belong to functions, given its two hypotheses, and `qlimWhole` those of ✱43·31.
 
   The print. Statements and Dem.s were read from the page images of a scan of the 1910 print and compared with the
   Gutenberg #78050 transcription, and the print is followed but for ✱43·491. The transcription has | for ‖ in the

@@ -19,10 +19,10 @@ cites the page of the 1910 print that warrants it.
   reported as such: ✱22·84 and ✱22·85 have ∪ for the print's ∨ between classes, ✱34·12 has S⃗'z for the print's S⃗'x, since z
   does not occur in the printed expression after x̂ẑ, and ✱43·491 has β for the print's α. Λ and V are read as Λ̇ and V̇ where a
   relation is meant.
-- Proofs aim to follow PM's own: the lines of a *Dem.*, or the propositions of a bracketed hint. Where steps are
-  combined, split or taken another way, the docstring or the ledger says so. What a proof needs beyond PM's
-  citations is recorded, not silently supplied ([FIDELITY.md](FIDELITY.md)). The first ledger of ✱2–✱5 records
-  less ([its limits](FIDELITY.md#the-standard)).
+- Proofs aim to follow PM's own: the lines of a *Dem.*, or the propositions of a bracketed hint. Steps may be
+  combined, split or taken another way. The ledgers, which compare citations, and the comments describe some of
+  these differences, not all. What a proof needs beyond PM's citations is recorded, not silently supplied
+  ([FIDELITY.md](FIDELITY.md)). The first ledger of ✱2–✱5 records less ([its limits](FIDELITY.md#the-standard)).
 - Apparent slips in the print itself are reported, not corrected in silence ([FIDELITY.md](FIDELITY.md)).
 - Pages are cited as `p. 194` or `pp. 194–195` ([CONTRIBUTING.md](../CONTRIBUTING.md)).
 
@@ -32,8 +32,8 @@ Nothing a proof relies on is left for the reader to infer. Where a structural st
 a named lemma or a `calc` chain, so that it is stated once and visible wherever it is used, not hidden.
 
 - Every PM proposition a proof uses is listed in its ledger row, for the chapters that have a ledger (✱2–✱5, ✱9
-  by its own method, and ✱11 on; for ✱9–✱10 by ✱10's method the docstrings name the steps PM leaves tacit): PM's
-  citations, the steps PM leaves tacit (named in each row and in the file headers), glue, and every other
+  by its own method, and ✱11 on; for ✱9–✱10 by ✱10's method the docstrings name steps that PM leaves tacit):
+  PM's citations, the steps PM leaves tacit (named in each row and in the file headers), glue, and every other
   proposition, with the reason. The first ledger of ✱2–✱5 has no reasons ([its
   limits](FIDELITY.md#the-standard)). `Checks/LedgerCheck.lean` checks the rows of the other ledgers against the
   proof terms, and the converse: what a row claims as used, its proof uses ([FIDELITY.md](FIDELITY.md)). The

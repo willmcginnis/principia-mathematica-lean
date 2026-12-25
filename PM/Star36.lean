@@ -23,10 +23,10 @@ import PM.Star35
   ✱36·35, and an italic a for α in ✱36·31. The print is followed. Neither the Errata page of Vol I nor Whitehead and
   Russell's "Additional Errata to Volume I" (Vol II, 1912, p. [viii]) has an entry for these two pages.
 
-  Each proof follows PM's Dem. line by line, with the differences its docstring names, or, where PM gives only a
-  bracketed hint, is built from the hint, not always in its order. `data/star36_ledger.json` records, per proposition,
-  which cited propositions are used, which are not, and which further ones the proof uses. Steps done silently are
-  those of PM/Star11.lean's header and of PM/Star14.lean's.
+  Each proof is written from PM's Dem., with differences that its docstring describes in part, or, where PM gives only
+  a bracketed hint, is built from the hint, not always in its order. `data/star36_ledger.json` records, per
+  proposition, which cited propositions are used, which are not, and which further ones the proof uses. Steps done
+  silently are those of PM/Star11.lean's header and of PM/Star14.lean's.
 
   Names: `q36_11` is ✱36·11, and so on; PM's relation S is `S'`, `S` being the system of rules.
 -/

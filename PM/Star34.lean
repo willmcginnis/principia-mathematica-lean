@@ -44,14 +44,13 @@ import PM.Star33
     docstrings say what is used. Neither the Errata page bound into Vol I nor the "Additional Errata" in Vol II has
     an entry for these places or for ✱34·12.
 
-  Each proof follows PM's Dem. line by line, with the differences its docstring names (✱34·73, for example, takes
-  PM's identities from the other end), or, where PM gives only a bracketed hint, is built from the hint, not always in
-  its order; the comments give PM's lines and hints. For "Similar proof" (✱34·203, ✱34·24, ✱34·26, ✱34·28, ✱34·703) the
-  proof followed is that of the proposition before, named in the docstring, and for "Proof as in ✱34·35" (✱34·351) that
-  of ✱34·35. A step that PM takes on D'R, ᗡ'R, C'R or R⃖'x as on a class is made by putting the class for the description (`qdescClsAt` and
-  the lemmas after it, PM/Star32.lean and PM/Star33.lean). `data/star34_ledger.json` records, per proposition, which
-  cited propositions are used, which are not and what stands in their place, and which further ones the proof uses.
-  Steps done silently are those of PM/Star11.lean's header and of PM/Star14.lean's.
+  Each proof is written from PM's Dem., with differences that its docstring describes in part (✱34·73, for example, takes PM's identities
+  from the other end), or, where PM gives only a bracketed hint, is built from the hint, not always in its order; the comments give PM's
+  lines and hints. For "Similar proof" (✱34·203, ✱34·24, ✱34·26, ✱34·28, ✱34·703) the proof followed is that of the proposition before,
+  named in the docstring, and for "Proof as in ✱34·35" (✱34·351) that of ✱34·35. A step that PM takes on D'R, ᗡ'R, C'R or R⃖'x as on a
+  class is made by putting the class for the description (`qdescClsAt` and the lemmas after it, PM/Star32.lean and PM/Star33.lean).
+  `data/star34_ledger.json` records, per proposition, which cited propositions are used, which are not and what stands in their place, and
+  which further ones the proof uses. Steps done silently are those of PM/Star11.lean's header and of PM/Star14.lean's.
 
   Names: `q34_1` is ✱34·1, and so on. P, Q, R, S are relations, as in PM; the system of rules is `S`, so PM's
   relation S is `S'` in Lean statements, and PM's R' is `R'`.
