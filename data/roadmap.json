@@ -108,7 +108,7 @@
       }
     ],
     "prior_work": {
-      "what": "The prior work found for the tasks planned there is on",
+      "what": "The prior work found for the tasks listed there is on",
       "page": "this page as it stood when they moved to that board",
       "url": "https://github.com/willmcginnis/principia-mathematica-lean/blob/e17bcd9/docs/ROADMAP.md#2-checking-underneath"
     }

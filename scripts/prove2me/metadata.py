@@ -281,9 +281,9 @@ def explanation(pm, label, f, vars_, nd, led1, led2, is_pp, names):
         expl.append(f"**PM's citations and this derivation.** {compared(L, L['extra_used'], names)}")
         expl.append("The derivation is written out step by step from PM's demonstration." if L["pm_text"] == "dem" else
                     "PM prints a hint here and no demonstration. The derivation is written out step by step from the hint.")
-        if L["reason"]:
+        if L["reason"] and pm not in PROOF_NOTES:     # which says the same for a reader without the ledger
             why = "Why it adds what PM does not cite" if L["extra_used"] else "A note on the citations"
-            expl.append(f"{why}: {L['reason']}" + ("" if L["reason"].endswith(".") else "."))
+            expl.append(f"{why}: {L['reason']}" + ("" if L["reason"].endswith((".", ".)")) else "."))
     elif pm in led1:
         L = led1[pm]
         expl.append(f"**PM's citations and this derivation.** {compared(L, L['extra'], names)}")

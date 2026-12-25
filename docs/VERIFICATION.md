@@ -448,7 +448,7 @@ this alpha work, which neither uses the checker described above nor says anythin
 (`757ca2d`) states them, under one of our four readings: A, the definitions as printed with no rule added
 ([STAR9_READINGS.md](STAR9_READINGS.md)). A certificate is a list of steps in a small first-order copy of the rules that ✱9 uses,
 ✱1·2–✱1·6, ✱9·1, ✱9·11, ✱9·12 and ✱9·13. Lean proves that if a library of propositional
-certificates and that of the ✱9 certificates each pass their check, then every proposition they certify is derivable in the copy; and Lean
+certificates and that of the ✱9 certificates each pass their check, then every proposition that the ✱9 library certifies is derivable in the copy; and Lean
 has checked that both pass. A second theorem carries each derivation over to `Thm9`, our system for ✱9, and gives the proposition in the very form
 in which this repository declares it. Lean reports no axiom for any of this. Trusted are Lean's kernel, and two things that a reader has
 to look at: that `757ca2d` is the code meant, and that `Reading.printed` is reading A. A derivation in the copy gives a theorem here, and

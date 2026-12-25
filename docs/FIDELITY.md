@@ -42,7 +42,8 @@ it combines with `replay2_ledger.json`.
 derived rule of `PM/Derived.lean` that it names. What a proof writes out without referring to it is not counted. So the
 proof of ✱2·36 is not said to use Syll, although it writes out two instances of ✱2·05 from Sum; and that of ✱5·14 is not
 said to use Simp, although it writes out one of ✱2·02 from Add. PM gives three names to several propositions each, Simp,
-Syll and Transp. A citation by such a name counts as used if the proof uses one of them.
+Syll and Transp. A citation by such a name counts as used if the proof uses one of them, and the row lists each one it uses,
+also where the proof uses it only for a step in `tacit`.
 
 ## Glue
 
@@ -96,8 +97,8 @@ declaration that realizes it (`QF.desc`).
 ✱70–✱73, and of ✱9's own ledger, in both directions: each proposition a proof uses is listed in its row, and each proposition a row
 claims as used (`cited_used`, `extra_used`, `glue`) is used by its proof, through helpers; a definition counts as used where its
 realizing declaration is referenced, and ✱1·2–✱1·6, ✱10·1, ✱10·11, ✱10·12, ✱12·1, ✱12·11 and the rule (✱1·1, ✱1·11) where their
-constructor is applied. A row lists ✱3·26 or ✱3·27 as extra or glue only if its proof uses it in one of the listed ways. It does not
-read the ✱2–✱5 ledgers. `tests/test_prove2me_explanations.py` compares those with the names in the Lean source.
+constructor is applied. A row lists ✱3·26 or ✱3·27 as extra or glue only if its proof uses it in one of the listed ways. LedgerCheck
+does not read the ✱2–✱5 ledgers. `tests/test_prove2me_explanations.py` compares those with the names in the Lean source.
 
 ## The three counts
 

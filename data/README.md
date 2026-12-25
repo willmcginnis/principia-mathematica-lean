@@ -110,7 +110,7 @@ There are two schemas.
 | `cited` | the same as numbers. PM gives three names, Syll, Transp and Simp, to several propositions each; where PM cites by such a name, all of them that come before the proposition are here |
 | `cited_used`, `cited_unused` | for the proofs of `PM/Replay.lean`: PM's citations that the proof uses, and does not use, in the sense that [docs/FIDELITY.md](../docs/FIDELITY.md#the-labels) gives. Of a name with several propositions, those not used are in neither list if one is used |
 | `extra` | propositions used that PM does not cite |
-| `note` | what a proof writes out in place of a citation (✱2·36, ✱5·14) |
+| `note` | what a proof writes out in place of a citation (✱2·36, ✱5·14); a citation that stands just before PM's demonstration and not in it (✱2·31) |
 | `tacit` | for a proof rewritten after PM's lines: the steps PM leaves tacit that it uses (`Syll`, `*3.03`), as in `replay2_ledger.json` |
 | `uses_unresolved`, `repair_src` | bookkeeping of the search: cited propositions that were themselves unresolved, and where a repair came from |
 

@@ -1,12 +1,17 @@
 """The proof explanations of a Prove2Me export (scripts/prove2me/metadata.py) said of every derivation of ✱2–✱5 that it
 "follows PM's own demonstration" or "replays PM's demonstration", and of 72 that it "uses exactly PM's citations". The
-ledgers do not show the first, and the second was false of four (docs/EXPORT_LOG.md). Each of the 188 explanations must now
-say what its ledger row records: what PM prints as its citations, a name that PM gives to several propositions (Simp, Syll,
+ledgers do not show the first. Of the 72, 22 derivations differ from the numbers listed on their own cards, and four still do
+when a name that PM gives to several propositions counts as one citation (docs/EXPORT_LOG.md). Each of the 188 explanations
+must now say what its ledger row records: what PM prints as its citations, a name that PM gives to several propositions (Simp, Syll,
 Transp) as a name; which of them the proof uses and which not; what it adds; what PM leaves tacit.
 
 `expected` writes that paragraph again from the ledgers, with code and wording of its own and without the generator's
 functions, and the two must be equal, character for character. The faults that an earlier form of this test let pass
 must fail: another tacit step, one name for another, a second sentence that calls an unused citation used.
+
+expected_prove2me_explanations.txt has all that an explanation says of its own proposition, one line for each, as it was read
+against PM's text (Gutenberg #78050) and the proof. A changed line there is to be read in the same way before it is accepted; tests/README.md
+says which faults stay possible.
 
 The ledgers are compared with the proofs, by the names in PM/Replay.lean and PM/Replay2.lean and by what the derived rules
 of PM/Derived.lean refer to; *use* is defined in docs/FIDELITY.md. The citations that a proof leaves out are pinned here,
@@ -20,11 +25,13 @@ import os
 import re
 import sys
 import unittest
+import unittest.mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # for `common`, however the tests are run
 from common import ROOT
 
 METADATA = ROOT / "scripts" / "prove2me" / "metadata.py"
+PINS = ROOT / "tests" / "expected_prove2me_explanations.txt"
 sys.path.insert(0, str(METADATA.parent))  # metadata.py imports export.py from its directory
 spec = importlib.util.spec_from_file_location("metadata", METADATA)
 metadata = importlib.util.module_from_spec(spec)
@@ -123,12 +130,29 @@ def proofs(path, rules):
         r"^theorem t(\d+_\d+)\b.*?:=(.*?)(?=^theorem |^end )", code_of(path), re.M | re.S)}
 
 
+def printed(row):
+    """The propositions that PM's citations stand for, each name for all that have it."""
+    return {"*" + n.replace("·", ".") for c in row["pm_cites"] for n in SEVERAL.get(c, [ONE.get(c) or c[1:]])}
+
+
 def ledger_faults(row, direct, through):
-    """Where a ledger row and its proof disagree: used and not listed, listed and not used, listed as unused and used."""
-    listed = set(row["cited_used"]) | set(row.get("extra_used", row.get("extra")))
-    tacit = set().union(*(TACIT_USES[t] for t in row.get("tacit", [])))
-    unused = set(row["cited_unused"])
-    return [sorted(x) for x in ((direct | through) - listed - tacit, listed - direct - through, unused & (direct | through)) if x]
+    """Where a ledger row and its proof disagree: used and not listed (a tacit step covers only what PM does not cite), listed
+    and not used, listed as unused and used, listed as an addition though PM cites it, a tacit step that the proof has not."""
+    used, added = direct | through, set(row.get("extra_used", row.get("extra")))
+    listed, tacit = set(row["cited_used"]) | added, row.get("tacit", [])
+    covered = set().union(*(TACIT_USES[t] for t in tacit)) - printed(row)
+    faults = (used - listed - covered, listed - used, used & set(row["cited_unused"]), added & printed(row))
+    return [sorted(x) for x in faults if x] + [t for t in tacit if not TACIT_USES[t] & used]
+
+
+def own(text, pm):
+    """What an explanation says of its proposition alone, on one line: the paragraphs that all have are taken out."""
+    parts = text.split("\n\n")
+    for same in (f"We prove PM {pm}:", "$$\np\n$$", "for all formulas $p$, as a theorem of PM's system ✱1.", "Source proof: S.",
+                 "Here *uses* means *refers to*, directly or through a derived rule. An instance of a proposition that a derivation "
+                 "writes out from other propositions is not counted. A ledger in the source repository records the comparison."):
+        parts.remove(same)
+    return f"{pm} " + " ¶ ".join(parts).replace("**PM's citations and this derivation.** ", "", 1)
 
 
 def omitted(row):
@@ -170,6 +194,24 @@ class Explanations(unittest.TestCase):
             with self.subTest(pm):
                 self.assertEqual(self.paragraph(pm), expected(row))
 
+    def explanation(self, pm, row=None):
+        """The whole explanation, for a proposition's row or for another row in its place."""
+        leds = [{**led, pm: row} if row and pm in led else led for led in (self.led1, self.led2)]
+        return metadata.explanation(pm, pm, {"latex": "p"}, "$p$", CARD, *leds, False, self.names)
+
+    def test_each_explanation_is_the_one_read(self):
+        read = [x for x in PINS.read_text(encoding="utf-8").splitlines() if not x.startswith("#")]
+        self.assertEqual([x.split(" ", 1)[0] for x in read], list(self.rows))
+        for line in read:
+            pm = line.split(" ", 1)[0]
+            with self.subTest(pm):
+                self.assertEqual(own(self.explanation(pm), pm), line)
+        # the controls: a sentence outside the compared paragraph, and the numbers for the name Transp
+        with unittest.mock.patch.dict(metadata.PROOF_NOTES, {"*4.63": "The derivation uses ✱4·11."}):
+            self.assertNotIn(own(self.explanation("*4.63"), "*4.63"), read)
+        row = {**self.rows["*2.45"], "pm_cites": ["*2.2", "*2.16", "*2.17"]}
+        self.assertNotIn(own(self.explanation("*2.45", row), "*2.45"), read)
+
     def test_faults_that_passed_once_fail(self):
         """Another tacit step on ✱2·4; Syll called Simp on ✱2·36; a second sentence on ✱4·63 that uses ✱4·11."""
         row = {pm: copy.deepcopy(self.rows[pm]) for pm in ("*2.4", "*2.36", "*4.63")}
@@ -188,13 +230,10 @@ class Explanations(unittest.TestCase):
 
     def test_no_claim_that_the_proof_follows_pms(self):
         for pm in self.rows:
-            text = metadata.explanation(pm, pm, {"latex": "p"}, "$p$", CARD, self.led1, self.led2, False, self.names)
+            text = self.explanation(pm)
             with self.subTest(pm):
                 for claim in ("own demonstration", "replays", "exactly PM's citations", "Hilbert term", "vol1.jsonl"):
                     self.assertNotIn(claim, text)
-                self.assertIn("*uses* means *refers to*", text)
-                if pm in self.led2:
-                    self.assertIn("from PM's demonstration" if self.led2[pm]["pm_text"] == "dem" else "PM prints a hint", text)
 
     def test_the_ledgers_are_those_of_the_proofs(self):
         self.assertEqual(self.rules["syl"], {"*2.05"})
@@ -211,6 +250,13 @@ class Explanations(unittest.TestCase):
         row = copy.deepcopy(self.rows["*5.3"])
         row["cited_used"] = ["*2.06" if c == "*2.05" else c for c in row["cited_used"]]
         self.assertTrue(ledger_faults(row, *self.proofs["*5.3"]))
+
+    def test_other_faults_of_a_row_fail(self):
+        """A tacit step that the proof has not; a citation as an addition; one used only through a derived rule, left out."""
+        for pm, key, value in (("*2.4", "tacit", ["Syll", "*3.03"]), ("*2.85", "extra", self.rows["*2.85"]["extra"] + ["*1.3"]),
+                               ("*3.44", "cited_used", [c for c in self.rows["*3.44"]["cited_used"] if c not in ("*2.05", "*2.06")])):
+            with self.subTest(pm):
+                self.assertTrue(ledger_faults({**self.rows[pm], key: value}, *self.proofs[pm]))
 
     def test_the_omitted_citations(self):
         self.assertEqual({pm: omitted(r) for pm, r in self.rows.items() if omitted(r)}, OMITTED)
@@ -230,8 +276,10 @@ class Explanations(unittest.TestCase):
                     mine = set(SEVERAL.get(c, [ONE.get(c) or c[1:].replace(".", "·")]))
                     seen |= mine
                     self.assertTrue(mine & set(used + unused), c)
-                    if c in SEVERAL:
-                        self.assertFalse(mine & set(used) and mine & set(unused) - {n[1:].replace(".", "·") for n in row["pm_cites"]}, c)
+                    if c in SEVERAL and mine & set(used):
+                        self.assertFalse(mine & set(unused) - {n[1:].replace(".", "·") for n in row["pm_cites"]}, c)
+                    elif c in SEVERAL:
+                        self.assertEqual(mine & set(unused), {n for n in mine if n.split("·") < pm[1:].split(".")}, c)
                 self.assertEqual(set(used + unused) - seen, set())
 
     def test_pages_are_those_of_the_list_of_items(self):

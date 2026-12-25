@@ -532,6 +532,7 @@
   ],
   "cited_unused": [],
   "extra": [],
+  "note": "PM names Syll just before its demonstration, in explaining how a chain of implications is written.",
   "uses_unresolved": [],
   "in_lean": true,
   "repair_src": []

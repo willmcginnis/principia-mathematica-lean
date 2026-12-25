@@ -28,10 +28,10 @@ the same acceptances and rejections for each of the six, and metamath-knife the 
 theorem's axioms; a check of pm.mm as committed at 7c9b1fa, by `proof-checking-across-foundations` with
 its own scripts and those six verifiers, gave the verdicts it expected (§ "Checking it").
 
-The derivations are those of this repository's Lean files at the source commit the index names, where no
-Lean file but the exporter (`scripts/pm_mm/ExportDerivations.lean`) differs from e17bcd9, but for comments in
-`PM/Replay.lean`, not of 6b95af9:
-the statements of all 193 are the same at both, and 20 proofs differ (commit 1b3c4e6 rewrote them to
+The derivations are those of this repository's Lean files at the source commit the index names. Of the six Lean modules
+that the exporter (`scripts/pm_mm/ExportDerivations.lean`) imports, directly or through one another, only comments in
+`PM/Replay.lean` differ from e17bcd9. Compared with 6b95af9,
+the statements of all 193 are the same, and 20 proofs differ (commit 1b3c4e6 rewrote them to
 follow PM's lines): t2_08, t2_32, t2_38, t2_521, t2_56, t2_68, t3_27, t3_31, t4_1, t4_13, t4_21, t4_25,
 t4_3, t4_31, t4_33, t4_64, t4_8, t4_81, t5_25, t5_4 (measured by running the exporter on a
 `git archive` of 6b95af9 and comparing the trees; that database, not committed, was also accepted by all
@@ -254,7 +254,7 @@ the same by unfolding a definition), the two must be equal once ✱1·01, ✱3·
 the path from the root to each place where the two differ, on both sides, and nowhere else (the counts per
 theorem are the index's *definitional steps*). A difference that
 unfolding does not remove makes the theorem not exported, with the reason, and every theorem citing it. The exporter searches for nothing (many of the Lean terms it reads were themselves found by a search over
-PM's cited propositions, `PM/Replay.lean`'s header says). Proofs are written compressed; steps used twice
+PM's cited propositions). Proofs are written compressed; steps used twice
 are saved once.
 
 ### What is trusted

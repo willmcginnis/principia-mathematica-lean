@@ -351,7 +351,7 @@ Prior work:
 
 **Checking underneath.** The board of [proof-checking-across-foundations](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#checking-work-for-the-principia-formalization) lists our original plans for independent checks in Lean, Metamath, Rocq and ZFC, and for verifying the part of Lean's kernel that the derivations use. It keeps the tasks' original statuses and links them to its own work.
 
-The prior work found for the tasks planned there is on [this page as it stood when they moved to that board](https://github.com/willmcginnis/principia-mathematica-lean/blob/e17bcd9/docs/ROADMAP.md#2-checking-underneath).
+The prior work found for the tasks listed there is on [this page as it stood when they moved to that board](https://github.com/willmcginnis/principia-mathematica-lean/blob/e17bcd9/docs/ROADMAP.md#2-checking-underneath).
 
 Done, and documented in this repository:
 
