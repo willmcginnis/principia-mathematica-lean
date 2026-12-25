@@ -99,24 +99,24 @@ end
 section
 variable {V : Ty → Type} {S : Sys V} {g : Bool} {N M : Nat} {Γ : List Ty} {a : Ty}
 /-- `xRu` and `uRx`, u a further variable, R and x as before. -/
-theorem app2_under (hR : (Ty.pred2 a a).ord ≤ N) (R : Arg V Γ (Ty.pred2 a a)) (x : Arg V Γ a) :
+theorem app2_under (hR : (Ty.pred2 a a).ord ≤ N) (R : Operand V Γ (Ty.pred2 a a)) (x : Operand V Γ a) :
     Wide g N M (Γ := a :: Γ) (fun v => .app2 (R.get v.2) (x.get v.2) v.1) ∧
       Wide g N M (Γ := a :: Γ) fun v => .app2 (R.get v.2) v.1 (x.get v.2) :=
   ⟨.congr (fun v => congr (congr (congrArg QF.app2 (shift_get v.1 v.2 R).symm) (shift_get v.1 v.2 x).symm) rfl)
       (.app2 (shift R) (shift x) (.plc .z) hR),
    .congr (fun v => congr (congr (congrArg QF.app2 (shift_get v.1 v.2 R).symm) rfl) (shift_get v.1 v.2 x).symm)
       (.app2 (shift R) (.plc .z) (shift x) hR)⟩
-theorem fld_written (ha : a.ord < M) (hR : (Ty.pred2 a a).ord ≤ N) (R : Arg V Γ (Ty.pred2 a a)) (x : Arg V Γ a) :
+theorem fld_written (ha : a.ord < M) (hR : (Ty.pred2 a a).ord ≤ N) (R : Operand V Γ (Ty.pred2 a a)) (x : Operand V Γ a) :
     Wide g N M fun v => fld (R.get v) (x.get v) :=
   .ex (φ := fun v => .or (.app2 (R.get v.2) (x.get v.2) v.1) (.app2 (R.get v.2) v.1 (x.get v.2))) ha
     ((app2_under hR R x).1.or (app2_under hR R x).2)
 /-- Induction from x to y for a property that is written out is written out. -/
-theorem here_written (ha : a.ord < M) (hR : (Ty.pred2 a a).ord ≤ N) (R : Arg V Γ (Ty.pred2 a a)) {ψ : Env V (a :: Γ) → QF V}
-    (h : Wide g N M ψ) (x y : Arg V Γ a) : Wide g N M fun v => Here (R.get v) (fun z => ψ (z, v)) (x.get v) (y.get v) :=
-  have at' {Δ : List Ty} (σ : Put V Γ Δ) (k : Env V Δ → Env V Γ) (e : ∀ v, putEnv σ v = k v) (z : Arg V Δ a) :
+theorem here_written (ha : a.ord < M) (hR : (Ty.pred2 a a).ord ≤ N) (R : Operand V Γ (Ty.pred2 a a)) {ψ : Env V (a :: Γ) → QF V}
+    (h : Wide g N M ψ) (x y : Operand V Γ a) : Wide g N M fun v => Here (R.get v) (fun z => ψ (z, v)) (x.get v) (y.get v) :=
+  have at' {Δ : List Ty} (σ : Put V Γ Δ) (k : Env V Δ → Env V Γ) (e : ∀ v, putEnv σ v = k v) (z : Operand V Δ a) :
       Wide g N M fun v => ψ (z.get v, k v) :=
     .congr (fun v => congrArg (fun w => ψ (z.get v, w)) (e v).symm) (h.put fun | _, .z => z | τ, .s i => σ τ i)
-  have in2 (z : Arg V (a :: a :: Γ) a) : Wide g N M fun v => ψ (z.get v, v.2.2) :=
+  have in2 (z : Operand V (a :: a :: Γ) a) : Wide g N M fun v => ψ (z.get v, v.2.2) :=
     at' (fun _ i => .plc (.s (.s i))) (fun v => v.2.2) (fun _ => putEnv_eq _ _ fun _ _ => rfl) z
   have rw : Wide g N M (Γ := a :: a :: Γ) fun v => .app2 (R.get v.2.2) v.2.1 v.1 :=
     .congr (fun v => congrArg (fun q => QF.app2 q v.2.1 v.1) ((shift_get v.1 v.2 (shift R)).trans (shift_get v.2.1 v.2.2 R)).symm)
@@ -125,7 +125,7 @@ theorem here_written (ha : a.ord < M) (hR : (Ty.pred2 a a).ord ≤ N) (R : Arg V
     .all (φ := fun v => .all fun w => imp (QF.and (ψ v) (.app2 (R.get v.2) v.1 w)) (ψ (w, v.2))) ha
       (.all (φ := fun v => imp (QF.and (ψ v.2) (.app2 (R.get v.2.2) v.2.1 v.1)) (ψ (v.1, v.2.2))) ha
         (((in2 (.plc (.s .z))).and rw).imp (in2 (.plc .z))))
-  have pt (t : Arg V Γ a) : Wide g N M fun v => ψ (t.get v, v) :=
+  have pt (t : Operand V Γ a) : Wide g N M fun v => ψ (t.get v, v) :=
     at' (fun _ i => .plc i) (fun v => v) (fun _ => putEnv_eq _ _ fun _ _ => rfl) t
   (cl.and (pt x)).imp (pt y)
 /-- xR∗ₖy is written out in variables of order k at most, k = j + 1. -/

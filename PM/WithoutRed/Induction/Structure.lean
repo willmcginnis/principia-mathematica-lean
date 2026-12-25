@@ -266,13 +266,13 @@ theorem all_step {τ : Ty} (hτ : τ.ord ≤ N) {s : InfSet} {f : denC g N τ �
 def envAt (n : Nat) : {Γ : List Ty} → Env (denC g N) Γ → Env (chainS n).den Γ
   | [], _ => ()
   | _ :: _, v => (seq v.1 n, envAt n v.2)
-def argAt (n : Nat) {Γ : List Ty} {τ : Ty} : Arg (denC g N) Γ τ → Arg (chainS n).den Γ τ
+def argAt (n : Nat) {Γ : List Ty} {τ : Ty} : Operand (denC g N) Γ τ → Operand (chainS n).den Γ τ
   | .plc i => .plc i
   | .con c => .con (seq c n)
 theorem plc_at (n : Nat) : {Γ : List Ty} → {τ : Ty} → (i : Plc Γ τ) → (v : Env (denC g N) Γ) → i.get (envAt n v) = seq (i.get v) n
   | _, _, .z, _ => rfl
   | _, _, .s i, v => plc_at n i v.2
-theorem arg_at (n : Nat) {Γ : List Ty} {τ : Ty} : (x : Arg (denC g N) Γ τ) → (v : Env (denC g N) Γ) →
+theorem arg_at (n : Nat) {Γ : List Ty} {τ : Ty} : (x : Operand (denC g N) Γ τ) → (v : Env (denC g N) Γ) →
     (argAt n x).get (envAt n v) = seq (x.get v) n
   | .plc i, v => plc_at n i v
   | .con _, _ => rfl

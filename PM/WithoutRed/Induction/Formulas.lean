@@ -58,10 +58,10 @@ def Plc.get {V : Ty → Type} : {Γ : List Ty} → {τ : Ty} → Plc Γ τ → E
   | _, _, .s i, v => Plc.get i v.2
 set_option genInjectivity false in
 /-- What may stand as an argument or be applied: a place, or a given variable. -/
-inductive Arg (V : Ty → Type) (Γ : List Ty) (τ : Ty) : Type where
-  | plc : Plc Γ τ → Arg V Γ τ
-  | con : V τ → Arg V Γ τ
-def Arg.get {V : Ty → Type} {Γ : List Ty} {τ : Ty} : Arg V Γ τ → Env V Γ → V τ
+inductive Operand (V : Ty → Type) (Γ : List Ty) (τ : Ty) : Type where
+  | plc : Plc Γ τ → Operand V Γ τ
+  | con : V τ → Operand V Γ τ
+def Operand.get {V : Ty → Type} {Γ : List Ty} {τ : Ty} : Operand V Γ τ → Env V Γ → V τ
   | .plc i, v => i.get v
   | .con c, _ => c
 
@@ -70,10 +70,10 @@ variable {V : Ty → Type}
 /-- φ is a formula with places Γ, each function variable applied in it being of order N at most and each apparent variable of
     order less than M. -/
 inductive Wr (N M : Nat) : {Γ : List Ty} → (Env V Γ → QF V) → Prop where
-  | atom {Γ : List Ty} (P : String) (xs : List (Arg V Γ .ind)) : Wr N M fun v => .atom P (xs.map fun x => x.get v)
-  | app1 {Γ : List Ty} {a : Ty} {k : Nat} (f : Arg V Γ (.fn1 a k)) (x : Arg V Γ a) : (Ty.fn1 a k).ord ≤ N →
+  | atom {Γ : List Ty} (P : String) (xs : List (Operand V Γ .ind)) : Wr N M fun v => .atom P (xs.map fun x => x.get v)
+  | app1 {Γ : List Ty} {a : Ty} {k : Nat} (f : Operand V Γ (.fn1 a k)) (x : Operand V Γ a) : (Ty.fn1 a k).ord ≤ N →
       Wr N M fun v => .app1 (f.get v) (x.get v)
-  | app2 {Γ : List Ty} {a b : Ty} {k : Nat} (f : Arg V Γ (.fn2 a b k)) (x : Arg V Γ a) (y : Arg V Γ b) :
+  | app2 {Γ : List Ty} {a b : Ty} {k : Nat} (f : Operand V Γ (.fn2 a b k)) (x : Operand V Γ a) (y : Operand V Γ b) :
       (Ty.fn2 a b k).ord ≤ N → Wr N M fun v => .app2 (f.get v) (x.get v) (y.get v)
   | neg {Γ : List Ty} {φ : Env V Γ → QF V} : Wr N M φ → Wr N M fun v => .neg (φ v)
   | or {Γ : List Ty} {φ χ : Env V Γ → QF V} : Wr N M φ → Wr N M χ → Wr N M fun v => .or (φ v) (χ v)
@@ -111,13 +111,13 @@ theorem Wr.lvl {N : Nat} (hN : 0 < N) {Γ : List Ty} {φ : Env V Γ → QF V} (h
 inductive Wide (g : Bool) (N M : Nat) : {Γ : List Ty} → (Env V Γ → QF V) → Prop where
   | const {Γ : List Ty} (p : QF V) : Wide g N M (Γ := Γ) fun _ => p
   | atom {Γ : List Ty} (P : String) (xs : Env V Γ → List (V .ind)) : Wide g N M fun v => .atom P (xs v)
-  | app1 {Γ : List Ty} {a : Ty} {k : Nat} (f : Arg V Γ (.fn1 a k)) (x : Arg V Γ a) : (Ty.fn1 a k).ord ≤ N →
+  | app1 {Γ : List Ty} {a : Ty} {k : Nat} (f : Operand V Γ (.fn1 a k)) (x : Operand V Γ a) : (Ty.fn1 a k).ord ≤ N →
       Wide g N M fun v => .app1 (f.get v) (x.get v)
-  | app2 {Γ : List Ty} {a b : Ty} {k : Nat} (f : Arg V Γ (.fn2 a b k)) (x : Arg V Γ a) (y : Arg V Γ b) :
+  | app2 {Γ : List Ty} {a b : Ty} {k : Nat} (f : Operand V Γ (.fn2 a b k)) (x : Operand V Γ a) (y : Operand V Γ b) :
       (Ty.fn2 a b k).ord ≤ N → Wide g N M fun v => .app2 (f.get v) (x.get v) (y.get v)
-  | left {Γ : List Ty} {a b : Ty} (F : V (Ty.pred2 a b)) (x : Arg V Γ a) (z : V b) : g = true → (Ty.pred1 a).ord ≤ N →
+  | left {Γ : List Ty} {a b : Ty} (F : V (Ty.pred2 a b)) (x : Operand V Γ a) (z : V b) : g = true → (Ty.pred1 a).ord ≤ N →
       Wide g N M fun v => .app2 F (x.get v) z
-  | right {Γ : List Ty} {a b : Ty} (F : V (Ty.pred2 b a)) (z : V b) (x : Arg V Γ a) : g = true → (Ty.pred1 a).ord ≤ N →
+  | right {Γ : List Ty} {a b : Ty} (F : V (Ty.pred2 b a)) (z : V b) (x : Operand V Γ a) : g = true → (Ty.pred1 a).ord ≤ N →
       Wide g N M fun v => .app2 F z (x.get v)
   | neg {Γ : List Ty} {φ : Env V Γ → QF V} : Wide g N M φ → Wide g N M fun v => .neg (φ v)
   | or {Γ : List Ty} {φ χ : Env V Γ → QF V} : Wide g N M φ → Wide g N M χ → Wide g N M fun v => .or (φ v) (χ v)
@@ -170,7 +170,7 @@ def Out2 {a b : Ty} (ψ : V a → V b → QF V) : Prop := ∃ g N M, Wide g N M 
 
 /-! ## Substitution -/
 /-- Something put for each place: another place, or a given variable. -/
-abbrev Put (V : Ty → Type) (Γ Δ : List Ty) : Type := ∀ τ, Plc Γ τ → Arg V Δ τ
+abbrev Put (V : Ty → Type) (Γ Δ : List Ty) : Type := ∀ τ, Plc Γ τ → Operand V Δ τ
 def putEnv {Δ : List Ty} : {Γ : List Ty} → Put V Γ Δ → Env V Δ → Env V Γ
   | [], _, _ => ()
   | _ :: _, σ, v => ((σ _ .z).get v, putEnv (fun τ i => σ τ (.s i)) v)
@@ -178,19 +178,19 @@ theorem putEnv_get {Δ : List Ty} : {Γ : List Ty} → (σ : Put V Γ Δ) → (v
     i.get (putEnv σ v) = (σ τ i).get v
   | _ :: _, _, _, _, .z => rfl
   | _ :: _, σ, v, _, .s i => putEnv_get (fun τ i => σ τ (.s i)) v i
-def putArg {Γ Δ : List Ty} (σ : Put V Γ Δ) {τ : Ty} : Arg V Γ τ → Arg V Δ τ
+def putArg {Γ Δ : List Ty} (σ : Put V Γ Δ) {τ : Ty} : Operand V Γ τ → Operand V Δ τ
   | .plc i => σ τ i
   | .con c => .con c
-theorem putArg_get {Γ Δ : List Ty} (σ : Put V Γ Δ) (v : Env V Δ) {τ : Ty} : (x : Arg V Γ τ) → x.get (putEnv σ v) = (putArg σ x).get v
+theorem putArg_get {Γ Δ : List Ty} (σ : Put V Γ Δ) (v : Env V Δ) {τ : Ty} : (x : Operand V Γ τ) → x.get (putEnv σ v) = (putArg σ x).get v
   | .plc i => putEnv_get σ v i
   | .con _ => rfl
-def shift {Δ : List Ty} {τ ρ : Ty} : Arg V Δ τ → Arg V (ρ :: Δ) τ
+def shift {Δ : List Ty} {τ ρ : Ty} : Operand V Δ τ → Operand V (ρ :: Δ) τ
   | .plc i => .plc (.s i)
   | .con c => .con c
 def under {Γ Δ : List Ty} (ρ : Ty) (σ : Put V Γ Δ) : Put V (ρ :: Γ) (ρ :: Δ)
   | _, .z => .plc .z
   | τ, .s i => shift (σ τ i)
-theorem shift_get {Δ : List Ty} {τ ρ : Ty} (z : V ρ) (v : Env V Δ) : (x : Arg V Δ τ) → (shift x).get (z, v) = x.get v
+theorem shift_get {Δ : List Ty} {τ ρ : Ty} (z : V ρ) (v : Env V Δ) : (x : Operand V Δ τ) → (shift x).get (z, v) = x.get v
   | .plc _ => rfl
   | .con _ => rfl
 theorem putEnv_shift {Δ : List Ty} {ρ : Ty} (z : V ρ) (v : Env V Δ) : {Γ : List Ty} → (σ : Put V Γ Δ) →

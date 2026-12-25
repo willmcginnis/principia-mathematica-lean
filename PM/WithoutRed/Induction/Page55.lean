@@ -141,9 +141,9 @@ theorem two_same_55 {a b : Ty} (e : a.ord = b.ord) (ψ : V a → V b → QF V)
 /-! Every formula in predicative function variables that meets the condition of p. 55 is admitted as F!(φ!ẑ, x). -/
 /-- φ is written out in predicative function variables, of any orders, with every apparent variable of order less than M. -/
 inductive PredVars (M : Nat) : {Γ : List Ty} → (Env V Γ → QF V) → Prop where
-  | atom {Γ : List Ty} (P : String) (xs : List (Arg V Γ .ind)) : PredVars M fun v => .atom P (xs.map fun x => x.get v)
-  | app1 {Γ : List Ty} {a : Ty} (f : Arg V Γ (Ty.pred1 a)) (x : Arg V Γ a) : PredVars M fun v => .app1 (f.get v) (x.get v)
-  | app2 {Γ : List Ty} {a b : Ty} (f : Arg V Γ (Ty.pred2 a b)) (x : Arg V Γ a) (y : Arg V Γ b) :
+  | atom {Γ : List Ty} (P : String) (xs : List (Operand V Γ .ind)) : PredVars M fun v => .atom P (xs.map fun x => x.get v)
+  | app1 {Γ : List Ty} {a : Ty} (f : Operand V Γ (Ty.pred1 a)) (x : Operand V Γ a) : PredVars M fun v => .app1 (f.get v) (x.get v)
+  | app2 {Γ : List Ty} {a b : Ty} (f : Operand V Γ (Ty.pred2 a b)) (x : Operand V Γ a) (y : Operand V Γ b) :
       PredVars M fun v => .app2 (f.get v) (x.get v) (y.get v)
   | neg {Γ : List Ty} {φ : Env V Γ → QF V} : PredVars M φ → PredVars M fun v => .neg (φ v)
   | or {Γ : List Ty} {φ χ : Env V Γ → QF V} : PredVars M φ → PredVars M χ → PredVars M fun v => .or (φ v) (χ v)
@@ -153,13 +153,13 @@ theorem pred2_low {a b : Ty} : {N : Nat} → a.ord < N → b.ord < N → (Ty.pre
   | _ + 1, h, k => Nat.succ_le_succ (max_le' (Nat.le_of_lt_succ h) (Nat.le_of_lt_succ k))
 /-- Where every place is of order less than N, an application of a predicative function, of whatever order, is of the kind `Wide true N`:
     if the function is of order above N, at most one argument is a place. -/
-theorem wide_app1 {N M : Nat} {Γ : List Ty} (hΓ : ∀ τ, Plc Γ τ → τ.ord < N) {a : Ty} : (f : Arg V Γ (Ty.pred1 a)) → (x : Arg V Γ a) →
+theorem wide_app1 {N M : Nat} {Γ : List Ty} (hΓ : ∀ τ, Plc Γ τ → τ.ord < N) {a : Ty} : (f : Operand V Γ (Ty.pred1 a)) → (x : Operand V Γ a) →
     Wide true N M fun v => .app1 (f.get v) (x.get v)
   | .plc i, x => .app1 (.plc i) x (Nat.le_of_lt (hΓ _ i))
   | .con f, .plc i => .app1 (.con f) (.plc i) (hΓ _ i)
   | .con f, .con x => .const (.app1 f x)
-theorem wide_app2 {N M : Nat} {Γ : List Ty} (hΓ : ∀ τ, Plc Γ τ → τ.ord < N) {a b : Ty} : (f : Arg V Γ (Ty.pred2 a b)) →
-    (x : Arg V Γ a) → (y : Arg V Γ b) →
+theorem wide_app2 {N M : Nat} {Γ : List Ty} (hΓ : ∀ τ, Plc Γ τ → τ.ord < N) {a b : Ty} : (f : Operand V Γ (Ty.pred2 a b)) →
+    (x : Operand V Γ a) → (y : Operand V Γ b) →
     Wide true N M fun v => .app2 (f.get v) (x.get v) (y.get v)
   | .plc i, x, y => .app2 (.plc i) x y (Nat.le_of_lt (hΓ _ i))
   | .con f, .plc i, .plc k => .app2 (.con f) (.plc i) (.plc k) (pred2_low (hΓ _ i) (hΓ _ k))

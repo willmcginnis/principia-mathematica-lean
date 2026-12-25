@@ -72,7 +72,7 @@ def EnvEq (s : P.C) : {Γ : List Ty} → Env M.den Γ → Env M.den Γ → Prop
 theorem plc_eq {s : P.C} : {Γ : List Ty} → {τ : Ty} → (i : Plc Γ τ) → {v w : Env M.den Γ} → E.EnvEq s v w → E.eq (i.get v) (i.get w) s
   | _, _, .z, _, _, h => h.1
   | _, _, .s i, _, _, h => plc_eq i h.2
-theorem arg_eq {s : P.C} {Γ : List Ty} {τ : Ty} : (x : Arg M.den Γ τ) → {v w : Env M.den Γ} → E.EnvEq s v w → E.eq (x.get v) (x.get w) s
+theorem arg_eq {s : P.C} {Γ : List Ty} {τ : Ty} : (x : Operand M.den Γ τ) → {v w : Env M.den Γ} → E.EnvEq s v w → E.eq (x.get v) (x.get w) s
   | .plc i, _, _, h => E.plc_eq i h
   | .con c, _, _, _ => E.refl c s
 /-- A formula written out, in variables of any orders, has the same truth value at equal values of its variables. -/

@@ -104,7 +104,7 @@ def relEqv : Equality relS where
 theorem few_wr {Γ : List Ty} {φ : Env relS.den Γ → QF relS.den} (h : Wr 1 1 φ) : (∀ τ, Plc Γ τ → τ = .ind) →
     ∃ L : List (Nat → Prop), ∀ v w, (∀ i : Plc Γ .ind, Agree L (i.get v) (i.get w)) → FV.EqAt () (relS.eval (φ v)) (relS.eval (φ w)) := by
   have arg {Γ : List Ty} {L : List (Nat → Prop)} {v w : Env relS.den Γ} (e : ∀ i : Plc Γ .ind, Agree L (i.get v) (i.get w)) :
-      (x : Arg relS.den Γ .ind) → Agree L (x.get v) (x.get w)
+      (x : Operand relS.den Γ .ind) → Agree L (x.get v) (x.get w)
     | .plc i => e i
     | .con c => .refl L c
   have no {n : Nat} : ¬ n + 1 ≤ 0 := Nat.not_succ_le_zero _
