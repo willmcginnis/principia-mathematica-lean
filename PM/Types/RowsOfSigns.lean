@@ -18,7 +18,8 @@ import PM.Types.IndexArithmetic
     break the form of the theorem: what they give has no kind, and nothing of the eight can stand before it. `says_iff`
     is the exact condition for any row of the eight signs before any sign x.
   - `Sign.described`: E! asks for a description. Which signs of the fragment are read as descriptions is a ruling of
-    this file: those that PM prints in the form R'y, and t'x, t₀'α and t₁'κ, which are written out as α ∪ −α.
+    this file: those that PM prints in the form R'y, and t'x, t₀'α and t₁'κ. Our signs do not distinguish t₀'α from
+    α ∪ −α, so that sign is let in too. PM's E!(x ♀ y) of p. 311 is left out; PM/Star38.lean reads it.
     `says_e_sign`: the answer goes by the whole sign after E!, however it is divided into a row and an x.
 
   What the rows stand for is in PM/Types/RowsCompared.lean. As in PM/Types/IndexArithmetic.lean all this is about signs,
@@ -295,10 +296,12 @@ theorem ops_letter (w : Ops) (n : Nat) :
     : φx . ≡ₓ . x = b (✱14·02); of a letter PM says that the definition gives "no meaning to 'E!x'" (p. 183). The signs
     of the fragment that PM prints in the form R'y are descriptions by ✱30·01: ι'x, s'κ, D'R, ᗡ'R, C'R, ṡ'λ, Cl'α and
     Rl'P. PM has E!D'R as ✱33·12, E!ι'x as ✱51·12 and E!Cl'α as ✱60·14. For a sign like s'κ, which is defined without
-    its relation, the relation is "tacitly assumed to be also defined" (p. 318). So it is with t'x, t₀'α and t₁'κ. PM
-    uses ✱30·37, on R'y = R'z, for s, for t and for t₁ in ✱63·33·361·54; we take t₀ as they are. Here these three are
-    written out, as a class α with −α added, so that sign is let in. A letter is no description, and of the other signs,
-    as V and α ∩ β, we say that E! is not read before them: we found no place in Volume I where PM writes it there. -/
+    its relation, the relation is "tacitly assumed to be also defined" (p. 318). PM uses ✱30·37, on R'y = R'z, for s, t
+    and t₁ in ✱63·33, ·361 and ·54. We treat t₀ likewise. Our signs do not distinguish t₀'α from α ∪ −α, so we also
+    admit E!(α ∪ −α), where the two α are written alike. PM's definition of E! does not require this last convention. Of
+    any other sign we found one use in Volume I: on p. 311 PM writes E!(x ♀ y), with α ∩ β and α ∪ β among the examples
+    of x ♀ y, and gives no definition of this use. PM/Star38.lean reads it as E!(ιu)(u = x ♀ y). We leave that use out
+    here, so that "cannot be read" is for these signs a ruling of ours. -/
 def Sign.described : Sign → Bool
   | .unit _ => true
   | .sum _ => true
@@ -476,8 +479,8 @@ theorem check_e (R : Sign) (n : Nat) : (Says Γ (.dom R) [.e] none ↔ ∃ k, No
 /-- **Where E!w'x can be read it is true**, for all admissible values of the letters, in every system with ✱12·1 and
     ✱12·11: (∃b) : u = w'x . ≡ᵤ . u = b. The condition u = w'x is that of the description R'x, for the relation R =
     ûx̂(u = w'x) that PM assumes to be defined with such a function (p. 318). By `qsymE_iff` this says that a
-    predicative function gives what w'x stands for (`Reads.given`), and no more. PM has it by ✱14·21, as for E!p'κ,
-    E!ι'x and E!Cl'α. -/
+    predicative function gives what w'x stands for (`Reads.given`), and no more. For PM's own relations ι and Cl there
+    is `exists_true_own`. PM uses ✱14·21 for E!p'κ, E!ι'x and E!Cl'α. -/
 theorem exists_true {w : Ops} {x : Sign} (h : Says Γ x (.e :: w.marks) none) :
     ∃ (k : Arg) (r : Reads Γ (w.on x) k), ∀ ⦃V : Ty → Type⦄ (S : Sys V) [Reducibility S] (ρ : Env V Γ),
       (∀ n, QThm S (symGiven (ρ n))) → QThm S (symE fun u => u =ₖ r.den ρ) := by

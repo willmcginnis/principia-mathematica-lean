@@ -4,7 +4,8 @@ import PM.Types.RowsOfSigns
 
   PM/Types/RowsOfSigns.lean says where such a row can be read. For the types ι counts as t, s as t₁, and Cl as t't₀.
   This file is about what the rows stand for, and there the new signs differ: t'x is everything of the type of x, ι'x
-  has x alone for a member.
+  has x alone for a member. PM counts ι'x one type up and s'κ one type down (p. 420), and gives the identities of p. 405
+  with ι and Cl.
 
   - `Ops.isType`: the sign that comes first after any s and Cl is t, t₀ or t₁, as in Cl't₁'κ. `ops_index`: such a row
     stands for the single index of PM that is its sum, wherever the row can be read. This is the law of p. 421 with s
@@ -18,13 +19,16 @@ import PM.Types.RowsOfSigns
     of t, t₀ and t₁ if and only if its reduced form passes `isType`. That the other rows stand for none holds even if
     something of every type is granted. If the reduced form is empty, as for s'Cl'α, the row stands for the letter
     itself (`red_same`).
-  - `iota_new`, `sum_new`, `cl_new`: so none of ι'x, s'κ and Cl'α, before a letter, stands for a word of t, t₀ and t₁.
-    `iota_differs`: more than that, for a class α the identity ι'α = t'α is refuted for all admissible values, in every
-    system with ✱12·1 and ✱12·11, if there is something of the kind of the members of α.
+  - `letter_iff`: **a row before a letter stands for that letter itself if and only if its reduced form is empty**. For
+    any other row that can be compared with the letter, as Cl's'κ, the identity fails when the letter is Λ, a class deep
+    enough: if there is something of every type, w'Λ has a member (`row_member`).
+  - `new_iff`: so a row before a letter stands for no word of t, t₀ and t₁, the empty word included, just when its
+    reduced form is neither empty nor passes `isType`. `iota_new`, `sum_new`, `cl_new`: ι'x, s'κ and Cl'α are such.
+    `iota_differs`: for a class α the identity ι'α = t'α is refuted for all admissible values, in every system with
+    ✱12·1 and ✱12·11, if there is something of the kind of the members of α.
 
   When two rows that are not types stand for the same is not settled here. `red_same` gives cases. They are not all:
-  ι'Cl't'x = ι't²'x (`two_reduced`). Nor is a row that is no type and has the sum 0, as Cl's'κ, compared with the letter
-  alone.
+  ι'Cl't'x = ι't²'x (`two_reduced`).
 
   Every declaration here uses no axiom.
 -/
@@ -207,8 +211,8 @@ theorem red_same (w : Ops) (x : Sign) :
 theorem check_red_need : Ops.need [.s, .iota] = 1 ∧ Ops.need [.s, .cl] = 1 ∧ Ops.red [.s, .iota] = [] ∧
     Ops.red [.s, .cl] = [] ∧ Ops.need [] = 0 := ⟨rfl, rfl, rfl, rfl, rfl⟩
 
-/-- **Two reduced rows can differ and stand for the same**: ι'Cl't'x = ι't²'x, by ✱63·66 under ι. Neither is a type, and
-    the identity can be read wherever x can. -/
+/-- **Two reduced rows can differ and stand for the same**: ι'Cl't'x = ι't²'x, by ✱63·66 under ι. Neither passes
+    `isType`, and the identity can be read wherever x can. -/
 theorem two_reduced (x : Sign) :
     (Ops.red [.iota, .cl, .t] = [.iota, .cl, .t] ∧ Ops.red [.iota, .t, .t] = [.iota, .t, .t]) ∧
     (Ops.isType [.iota, .cl, .t] = false ∧ Ops.isType [.iota, .t, .t] = false) ∧
@@ -274,16 +278,16 @@ variable [Reducibility S]
 theorem null_not_univ {k : Arg} (y : V k.ty) {α : Sym V (.cls k)} (h : QThm S (α =ₖ Λₖ)) :
     QThm S (.neg (α =ₖ 𝐕ₖ)) :=
   QThm.mp (qsym24_1 y) (QThm.mp (QThm.mp h (qsyl ((Arg.isKind _).congrL α Λₖ 𝐕ₖ) (QL.t3_26 _ _))) (QL.t2_16 _ _))
-/-- ι'α = V is refuted for a class α of a kind of which there is something: both Λ and V would be α. -/
+/-- For a class α, ι'α = V is refuted if there is something of the kind of its members: both Λ and V would be α. -/
 theorem unit_not_univ {k : Arg} (y : V k.ty) (α : Sym V (.cls k)) : QThm S (.neg (symUnit α =ₖ 𝐕ₖ)) := by
   have g : ∀ {X : Sym V (.cls k)}, QThm S (symGiven X) → QThm S (imp (symUnit α =ₖ 𝐕ₖ) (X =ₖ α)) := fun {X} hX =>
     qsyl (qsyl (qextMemCls X (symUnit α) 𝐕ₖ) (qsyl (QL.t3_27 _ _) (QThm.mp (qsym24_104 hX) (QL.t2_27 _ _))))
       (qiffMp (qmemUnit X α))
   exact QThm.mp (qsym24_1 y) (QThm.mp (qsyl (qcomp (g qgivenNull) (qsyl (g qgivenUniv) ((Arg.isKind _).symm _ _)))
     ((Arg.isKind _).trans _ _ _)) (QL.t2_16 _ _))
-/-- **For a class α, ι'α is not the type of α**: ι'α = t'α is refuted, whatever admissible value α has, in every system
-    with ✱12·1 and ✱12·11, if there is something of the kind of the members of α. t'α has Λ and V for members, and ι'α
-    has α alone. -/
+/-- **ι'α = t'α, for a class α**: the identity is refuted, whatever admissible value α has, in every system with ✱12·1
+    and ✱12·11, if there is something of the kind of the members of α. α itself need not have members. t'α then has two
+    members, Λ and V, and ι'α has α alone. -/
 theorem iota_differs {α : Sign} {k : Arg} (r : Reads Γ α (.cls k)) {ρ : Env V Γ}
     (hρ : ∀ n, QThm S (symGiven (ρ n))) (y : V k.ty) :
     QThm S ((PReads.neg (.eq (.unit r) r.t)).den ρ) := by
@@ -302,6 +306,12 @@ end
 
 /-- Every letter is a class of things of the kind j. -/
 def deepKinds (j : Arg) : Kinds := ⟨fun _ => .cls j, fun _ => .ind .ind⟩
+/-- With j deep enough, such a letter is a class to the depth i. -/
+theorem deep_letter (n : Nat) {i m N : Nat} (h : i + m = N) :
+    ∃ l, Nonempty (Reads (deepKinds (clsN N (.ind .ind))) (.letter n) (clsN i l)) :=
+  ⟨clsN (m + 1) (.ind .ind), ⟨.letter n (by
+    show Arg.cls (clsN N (.ind .ind)) = _
+    rw [← clsN_add, ← Nat.add_assoc, h]; rfl)⟩⟩
 /-- the letters all being Λ -/
 def nullEnv (V : Ty → Type) (j : Arg) : Env V (deepKinds j) := fun _ => (symNull : Sym V (.cls j))
 /-- A row before a class gives a class. -/
@@ -315,8 +325,8 @@ theorem reads_deep_cls {j : Arg} (n : Nat) : (w : Ops) → {k : Arg} → Reads (
     | .iota _ => ⟨_, rfl⟩
     | .s _ => ⟨_, rfl⟩
     | .cl _ => ⟨_, rfl⟩
-/-- **A reduced row that does not pass `isType` is not a type.** Let the letter be Λ, and let there be something of
-    every type. Then w'Λ = V is refuted, wherever w'Λ can be read. And s's'…'Λ = Λ (✱40·21). -/
+/-- **A reduced row that does not pass `isType`, before Λ.** Let the letter be Λ, and let there be something of every
+    type. Then w'Λ = V is refuted, wherever w'Λ can be read. And s's'…'Λ = Λ (✱40·21). -/
 theorem not_univ [Reducibility S] (hV : ∀ a, Nonempty (V a)) {j : Arg} (n : Nat) : (w : Ops) → w.Reduced →
     w.isType = false → {k : Arg} → (r : Reads (deepKinds j) (w.on (.letter n)) (.cls k)) →
     QThm S (.neg (r.den (nullEnv V j) =ₖ 𝐕ₖ)) ∧
@@ -378,14 +388,9 @@ theorem covered_iff (w : Ops) (n : Nat) :
       let j := clsN (w.need + v.ops.need) (.ind .ind)
       have s : w.shift = v.ops.shift := by
         rw [← ops_on] at c₀; exact (compat_one_ops.1 c₀).1
-      have d : ∀ {i m : Nat}, i + m = w.need + v.ops.need →
-          ∃ l, Nonempty (Reads (deepKinds j) (.letter n) (clsN i l)) := fun {i m} h =>
-        ⟨clsN (m + 1) (.ind .ind), ⟨.letter n (by
-          show Arg.cls (clsN (w.need + v.ops.need) (.ind .ind)) = _
-          rw [← clsN_add, ← Nat.add_assoc, h]; rfl)⟩⟩
       have c : Compat (deepKinds j) (.eq (w.on (.letter n)) (v.ops.on (.letter n))) := compat_one_ops.2 ⟨s,
-        (max_cases w.need v.ops.need).elim (fun ⟨_, _, e⟩ => by rw [e]; exact d (Nat.add_comm _ _))
-          fun ⟨_, _, e⟩ => by rw [e]; exact d rfl⟩
+        (max_cases w.need v.ops.need).elim (fun ⟨_, _, e⟩ => by rw [e]; exact deep_letter n (Nat.add_comm _ _))
+          fun ⟨_, _, e⟩ => by rw [e]; exact deep_letter n rfl⟩
       rw [ops_on] at c
       obtain ⟨k, ⟨a⟩, ⟨b⟩⟩ := compat_eq.1 c
       obtain ⟨i, hi⟩ := reads_deep_cls n w a
@@ -400,25 +405,119 @@ theorem covered_iff (w : Ops) (n : Nat) :
       exact not_both oneModel (qsymEqTrans (qsymEqSymm (ha S ρ hρ)) (qsymEqTrans h1 h2))
         (not_univ (S := S) something_oneModel n w.red (reduced_red w) t a').1
 
+/-! ## The letter itself -/
+
+section
+variable [Reducibility S]
+/-- α = Λ is refuted, if α has a member. -/
+theorem member_not_null {k : Arg} {X : Sym V k} {α : Sym V (.cls k)} (h : QThm S (X ∈ₖ α)) :
+    QThm S (.neg (α =ₖ Λₖ)) :=
+  QThm.mp (qsym24_105 X) (QThm.mp (qsyl (qextMemCls X α Λₖ) (qsyl (QL.t3_26 _ _) (QThm.mp h (QL.t2_27 _ _))))
+    (QL.t2_16 _ _))
+/-- **What a row has for a member.** Let there be something of every type, and let the first sign of the row not be s,
+    or let the row pass `isType`. Then w'x has a member, for all admissible values: ι'y has y (✱51·16), Cl'α has Λ
+    (✱60·3), and a type has everything of a kind of which there is something. -/
+theorem row_member (hV : ∀ a, Nonempty (V a)) {x : Sign} {ρ : Env V Γ} (hρ : ∀ n, QThm S (symGiven (ρ n))) :
+    (o : Op) → (w : Ops) → (o = .s → w.isType = true) → {k : Arg} → (r : Reads Γ (o.on (w.on x)) (.cls k)) →
+    ∃ X : Sym V k, QThm S (X ∈ₖ r.den ρ)
+  | .t, w, _, k, r => (something_given hV k).elim fun X h => ⟨X, full_total r (full_ops (w := .t :: w) rfl x) X h⟩
+  | .t₀, w, _, k, r => (something_given hV k).elim fun X h => ⟨X, full_total r (full_ops (w := .t₀ :: w) rfl x) X h⟩
+  | .t₁, w, _, k, r => (something_given hV k).elim fun X h => ⟨X, full_total r (full_ops (w := .t₁ :: w) rfl x) X h⟩
+  | .s, w, e, k, r => (something_given hV k).elim fun X h =>
+      ⟨X, full_total r (full_ops (w := .s :: w) (e rfl) x) X h⟩
+  | .iota, _, _, _, .unit a => ⟨a.den ρ, QThm.mp ((Arg.isKind _).reflX (a.given hρ)) (qiffMpr (qmemUnit _ _))⟩
+  | .cl, _, _, _, .cl a => ⟨Λₖ, QThm.mp (qsym24_12 (a.den ρ)) (qiffMpr (qsym20_3 (qextSubL (a.den ρ)) qgivenNull))⟩
+end
+/-- A reduced row that begins with s and does not pass `isType` is s's'…'s, and its shift is less than 0. -/
+theorem s_row : (w : Ops) → Ops.Reduced (.s :: w) → w.isType = false → ∃ m, Ops.shift (.s :: w) = .negSucc m
+  | [], _, _ => ⟨0, rfl⟩
+  | .s :: w, h, h' => (s_row w h.2 h').elim fun m e => ⟨m + 1, by
+      show Op.index .s + Ops.shift (.s :: w) = _
+      rw [e]; show Int.negSucc (0 + m).succ = _; rw [Nat.zero_add]⟩
+  | .iota :: _, h, _ => h.1.elim
+  | .cl :: _, h, _ => h.1.elim
+  | .t :: _, _, h' => nomatch h'
+  | .t₀ :: _, _, h' => nomatch h'
+  | .t₁ :: _, _, h' => nomatch h'
+/-- **Which rows stand for the letter itself.** Let w be a row of the six signs and x a letter. If red w is empty, then
+    w'x = x can be read somewhere, and it is true wherever it can be read. If not, w'x = x either can be read nowhere,
+    or it is not true wherever it can be read, even in the systems with something of every type. For then red w has a
+    first sign. If it can be compared with x its shift is 0, so that it is not s's'…'s. So red w'Λ has a member, and it
+    is not Λ. -/
+theorem letter_iff (w : Ops) (n : Nat) :
+    (w.red = [] → (∃ Γ, Compat Γ (.eq (w.on (.letter n)) (.letter n))) ∧
+      Everywhere (.eq (w.on (.letter n)) (.letter n))) ∧
+    ((∃ Γ, Compat Γ (.eq (w.on (.letter n)) (.letter n))) ∧
+      EverywhereIfSomething (.eq (w.on (.letter n)) (.letter n)) → w.red = []) := by
+  refine ⟨fun h => ?_, fun ⟨⟨Γ₀, c₀⟩, e⟩ => ?_⟩
+  · have r := red_same w (.letter n)
+    rw [h] at r
+    exact ⟨((ops_letter w n).2.1 (.ind .ind)).elim fun Γ g => ⟨Γ, (r.2.1 Γ).2 ⟨_, g.2⟩⟩, r.1⟩
+  · -- the letter is Λ, a class to a depth at which w'x can be read
+    let j := clsN w.need (.ind .ind)
+    have c : Compat (deepKinds j) (.eq (w.on (.letter n)) (Ops.on [] (.letter n))) := compat_one_ops.2
+      ⟨(compat_one_ops (w := []).1 c₀).1, (max_cases w.need 0).elim (fun ⟨_, _, e⟩ => by
+        rw [show max w.need (Ops.need []) = 0 from e]; exact deep_letter n (Nat.zero_add _))
+        fun ⟨_, _, e⟩ => by rw [show max w.need (Ops.need []) = w.need from e]; exact deep_letter n (m := 0) rfl⟩
+    obtain ⟨k, ⟨a⟩, ⟨b⟩⟩ := compat_eq.1 c
+    obtain ⟨i, hi⟩ := reads_deep_cls n w a
+    subst hi
+    let S := redOnly oneModel.den
+    let ρ := nullEnv oneModel.den j
+    have hρ : ∀ n, QThm S (symGiven (ρ n)) := fun _ => qgivenNull
+    obtain ⟨a', ha⟩ := stands_red w (.letter n) a
+    have h1 : QThm S (a'.den ρ =ₖ b.den ρ) :=
+      qsymEqTrans (qsymEqSymm (ha S ρ hρ)) (e S something_oneModel _ (.eq a b) ρ hρ)
+    have h2 : QThm S (b.den ρ =ₖ Λₖ) := by
+      have l : (b' : Reads (deepKinds j) (.letter n) (.cls i)) → QThm S (b'.den ρ =ₖ Λₖ) := fun b' => match b' with
+        | .letter _ h => by cases h; exact (Arg.isKind _).reflX qgivenNull
+      exact l b
+    have sh : w.red.shift = 0 :=
+      (compat_one_ops (w := []).1 (compat_eq.2 ⟨_, ⟨a'⟩, ⟨b⟩⟩)).1
+    have hr := reduced_red w
+    generalize w.red = v at a' h1 sh hr
+    cases v with
+    | nil => rfl
+    | cons o v =>
+      have t : o = .s → Ops.isType v = true := fun ho => by
+        subst ho
+        cases t : Ops.isType v with
+        | true => rfl
+        | false => exact (s_row v hr t).elim fun m e => nomatch e.symm.trans sh
+      exact (row_member (S := S) something_oneModel hρ o v t a').elim fun X hX =>
+        (not_both oneModel (qsymEqTrans h1 h2) (member_not_null hX)).elim
+
 /-! ## The three new signs -/
 
 /-- What it is for a row to be covered by no word of t, t₀ and t₁, the empty one included: if w'x = v'x can be read
     somewhere, it is not true wherever it can be read, even if there is something of every type. -/
 def Ops.New (w : Ops) : Prop := ∀ (v : Word) (n : Nat), (∃ Γ, Compat Γ (.eq (w.on (.letter n)) (v.on (.letter n)))) →
   ¬ EverywhereIfSomething (.eq (w.on (.letter n)) (v.on (.letter n)))
-/-- A row with a shift that is not 0, and whose reduced form does not pass `isType`, is new. -/
-theorem new_of {w : Ops} (s : w.shift ≠ 0) (h : w.red.isType = false) : w.New := fun v n c e => by
-  cases v with
-  | nil => exact c.elim fun Γ c => s (compat_one_ops (w := []).1 c).1
-  | cons a v =>
-    have := (covered_iff w n).2 ⟨a :: v, fun h => (nomatch h), c, e⟩
-    rw [h] at this; exact nomatch this
+/-- **The rows that are covered by no word at all**: those whose reduced form does not pass `isType` and is not empty
+    (`covered_iff`, `letter_iff`). -/
+theorem new_iff {w : Ops} : w.New ↔ w.red.isType = false ∧ w.red ≠ [] := by
+  refine ⟨fun h => ⟨?_, fun e => ?_⟩, fun ⟨h, h'⟩ v n c e => ?_⟩
+  · cases t : w.red.isType with
+    | false => rfl
+    | true =>
+      obtain ⟨c, e⟩ := (covered_iff w 0).1 t
+      exact (h _ 0 c fun _ S _ _ Γ r ρ hρ => e S Γ r ρ hρ).elim
+  · obtain ⟨c, g⟩ := (letter_iff w 0).1 e
+    exact h [] 0 c fun _ S _ _ Γ r ρ hρ => g S Γ r ρ hρ
+  · cases v with
+    | nil => exact h' ((letter_iff w n).2 ⟨c, e⟩)
+    | cons a v =>
+      have := (covered_iff w n).2 ⟨a :: v, fun h => (nomatch h), c, e⟩
+      rw [h] at this; exact nomatch this
 /-- **ι'x is not covered**: t'x is of its type, but has everything of the type of x for a member (`iota_differs`, for a
     class). -/
-theorem iota_new : Ops.New [.iota] := new_of (by decide) rfl
+theorem iota_new : Ops.New [.iota] := new_iff.2 ⟨rfl, fun h => nomatch h⟩
 /-- **s'κ is not covered**: t₁'κ is of its type, but s'Λ = Λ. -/
-theorem sum_new : Ops.New [.s] := new_of (by decide) rfl
+theorem sum_new : Ops.New [.s] := new_iff.2 ⟨rfl, fun h => nomatch h⟩
 /-- **Cl'α is not covered**: t'α is of its type, but Cl'Λ = ι'Λ (✱60·32). -/
-theorem cl_new : Ops.New [.cl] := new_of (by decide) rfl
+theorem cl_new : Ops.New [.cl] := new_iff.2 ⟨rfl, fun h => nomatch h⟩
+/-- Cl's'κ (✱60·57) and ι's'κ (✱83·72) are of the type of κ, and neither is covered: not by t₀, and not by κ itself. -/
+theorem zero_new : Ops.New [.cl, .s] ∧ Ops.New [.iota, .s] ∧ Ops.shift [.cl, .s] = 0 ∧ Ops.shift [.iota, .s] = 0 :=
+  ⟨new_iff.2 ⟨rfl, fun h => nomatch h⟩, new_iff.2 ⟨rfl, fun h => nomatch h⟩, rfl, rfl⟩
 end Signif
 end PM

@@ -49,21 +49,25 @@ alone tells no more. So in ✱63·19, t't₀'α = t'α, nothing is lost: the let
 In ✱63·383, ·41 and ·42 a condition is lost, for the letter does not say that κ or λ is a class of classes, or of
 classes of classes. The two places in ✱64 where PM names these propositions are [not affected](#pms-own-use-of-it).
 
-**With ι, s and Cl in the row**, as in Cl't₁'κ, two questions of this page have an answer of their own
-([below](#rows-with-ι-s-and-cl)).
+**With ι, s and Cl in the row.** ι'x is the class whose only member is x, s'κ is the class of the members of members of
+κ, and Cl'α is the class of the sub-classes of α. PM already counts ι'x one type up and s'κ one type down (p. 420), and
+gives t'x = t₀'ι'x and t'α = t₀'Cl'α = Cl't₀'α (p. 405). We ask when a whole row of these signs and t, t₀ and t₁ before
+a letter, such as Cl't₁'κ, still gives everything of one type ([more below](#rows-with-ι-s-and-cl)).
 
-- *Is the row still a type?* Take a row of t, t₀, t₁, ι, s and Cl before a letter. Strike out each s'ι and s'Cl (✱53·02,
-  ✱60·5), beginning next to the letter, and then pass over any s and Cl in front. If the next sign is t, t₀ or t₁, the row
-  stands for one of PM's types, wherever it can be read. If not, no row of one or more of t, t₀ and t₁ stands for it. An
-  identity between the two may be readable at some types, but then it is not a theorem at all the types at which it can be
-  read, even if we grant that there is something of every type.
+- *When is the row one of PM's types?* Strike out each s'ι and s'Cl (✱53·02, ✱60·5), beginning next to the letter. If
+  nothing is left before the letter, the row stands for the letter itself. Otherwise pass over any s and Cl in front. If
+  the next sign is t, t₀ or t₁, the row stands for one of PM's types. Both hold wherever the row can be read. In every
+  other case the row stands neither for the letter nor for a row of t, t₀ and t₁. An identity between the two may be
+  readable at some types, but then it is not a theorem at all the types at which it can be read, even if we grant that
+  there is something of every type.
 - *Do the two sides ask the same?* Not in ✱63·67 and ·68. Cl't₁'κ = t₀'κ asks on the left that κ be a class of classes,
-  on the right only that it be a class; Cl't₂'κ = t₁'κ asks for one more on each side. PM's letter κ does not say that κ is
-  a class of classes.
+  on the right only that it be a class; Cl't₂'κ = t₁'κ asks for one more on each side. PM's letter κ does not say that κ
+  is a class of classes. The identity as a whole requires the greater depth. PM's proofs on p. 428 meet that
+  requirement: they rest on ✱63·51 and ·52, which speak of α ⊂ t₁'κ and of α ⊂ t₂'λ.
 
-By this rule ι'x is no type. For a class α more holds: that ι'α is not t'α is itself a theorem, in the same systems and
-for all admissible values, if there is something of the type of the members of α. For Λ and V are both of the type of α,
-and ι'α has one member only (`iota_differs`).
+So no row of t, t₀ and t₁ agrees with ι'x at every reading of the letter x. For a class α more holds. If there is
+something of the type of the members of α, then ∼(ι'α = t'α) is a theorem, in the same systems and for all admissible
+values: Λ and V are then two members of t'α, and ι'α has only one member (`iota_differs`).
 
 | | |
 |---|---|
@@ -275,17 +279,16 @@ other. x is b − a types above y just when tᵃ⁺¹'x = tᵇ⁺¹'y can be rea
 
 ## Rows with ι, s and Cl
 
-PM has such rows where it introduces the signs: "t'x = ι'x ∪ −ι'x = t₀'ι'x, and t'α = t₀'Cl'α = Cl't₀'α" (p. 405). It also
-says how two of the signs count. ι'x "is always of the next type above that of x, and s'κ (if κ is a class of classes) is of the next
-type below that of κ" (p. 420). So for the types ι does what t does, and s what t₁ does; and Cl does what t't₀ does, for
-Cl'α asks that α be a class. With these put for them, the depth and the sum of a row are found
-[as before](#rows-of-t-t₀-and-t₁) (`reads_ops_word`, `reads_ops`). Cl's'κ, for example, has the sum 0 and asks that κ be a
-class of classes.
+PM has such rows where it introduces the signs: "t'x = ι'x ∪ −ι'x = t₀'ι'x, and t'α = t₀'Cl'α = Cl't₀'α" (p. 405). It
+also says how two of the signs count. ι'x "is always of the next type above that of x, and s'κ (if κ is a class of
+classes) is of the next type below that of κ" (p. 420). Cl'α asks that α be a class, and is of the next type above that
+of α. So count ι as t, s as t₁ and Cl as t't₀ to find the depth and the sum of a row, [as before](#rows-of-t-t₀-and-t₁)
+(`reads_ops_word`, `reads_ops`). Cl's'κ, for example, has the sum 0 and asks that κ be a class of classes.
 
-**When the row is a type**, by the rule on the first screen, it is the type whose index is the sum, and this identity can
-be read just when the row can (`covered_iff`, `ops_index`, `compat_index`). ✱63·101, ·31, ·32, ·34, ·61, ·65, ·66, ·661,
-·67 and ·68 are cases (`laws63_ops`). In six of them the sides ask for the same depth. In the other four the left side
-asks for more (`check_sides63`):
+**When the row is one of PM's types**, by the rule on the first screen, it is the type whose index is the sum, and this
+identity can be read just when the row can (`covered_iff`, `ops_index`, `compat_index`). ✱63·101, ·31, ·32, ·34, ·61,
+·65, ·66, ·661, ·67 and ·68 are cases (`laws63_ops`). In six of them the sides ask for the same depth. In the other four
+the left side asks for more (`check_sides63`):
 
 | Proposition | Depth that the left asks for | Depth that the right asks for | Does PM's letter say it? |
 |---|---|---|---|
@@ -294,19 +297,23 @@ asks for more (`check_sides63`):
 | ✱63·67, Cl't₁'κ = t₀'κ | 2 | 1 | not for the left side |
 | ✱63·68, Cl't₂'κ = t₁'κ | 3 | 2 | for neither side |
 
-**s'ι and s'Cl may be struck out** at fixed types in every formula that these signs can write (`red_same`). E! is not among
-them, and directly after E! this fails: for a letter α that stands for a class, E!s'ι'α can be read, and E!α cannot
-(`check_e`). PM says that "E!x" is "nonsense even when x = R'y and E!R'y" (p. 294). If nothing is left, as in s'Cl'α, the
-row stands for the letter itself. As above, a condition may be lost: s'Cl'x asks that x be a class, and x does not.
+**s'ι and s'Cl may be struck out** at fixed types in every formula that these signs can write (`red_same`). E! is not
+among them, and directly after E! this fails: for a letter α that stands for a class, E!s'ι'α can be read, and E!α
+cannot (`check_e`). PM says that "E!x" is "nonsense even when x = R'y and E!R'y" (p. 294). If nothing is left, as in
+s'Cl'α, the row stands for the letter itself (`letter_iff`). As above, a condition may be lost: s'Cl'x asks that x be a
+class, and x does not.
 
-**When the row is no type**, no index of PM stands for it, and we say no more. ι'x, s'κ and Cl'α are such rows
-(`iota_new`, `sum_new`, `cl_new`). We have no rule for when two such rows stand for the same. Two that differ after
-striking out can: ι'Cl't'x = ι't²'x, by ✱63·66 (`two_reduced`). Nor is a row like Cl's'κ, with the sum 0, compared with κ
-itself.
+**When it is neither one of PM's types nor the letter**, by the same rule, no index of PM stands for it at every reading
+of the letter (`new_iff`). ι'x, s'κ and Cl'α are such rows (`iota_new`, `sum_new`, `cl_new`), and so are rows with the
+sum 0 such as Cl's'κ and ι's'κ (`zero_new`). These two are of the type of κ, but they do not stand for κ: if κ is Λ they
+have a member, Cl's'Λ having Λ (✱60·3) and ι's'Λ having s'Λ (✱51·16) (`letter_iff`, `row_member`). We have no rule for
+when two rows of this sort stand for the same. Two that differ after striking out can: ι'Cl't'x = ι't²'x, by ✱63·66
+(`two_reduced`).
 
 ∃! and E! may stand in front of a row, but none of these eight signs in front of them, since what they give is a
 proposition: ∃! asks that a class follow, and E! a description (✱14·02), as in E!ι'x, ✱51·12 (`says_iff`; which signs we
-read as descriptions is said at `Sign.described`).
+read as descriptions is said at `Sign.described`). On p. 311 PM also writes E!(x ♀ y), with α ∩ β among the examples of
+x ♀ y, and gives no definition of this use. It is left out here; PM/Star38.lean reads it as E!(ιu)(u = x ♀ y).
 
 ## The double indices of ✱64
 
@@ -327,9 +334,9 @@ can be read just when the right side can, whether one index or a double one is m
 
 - **14 of the 64 propositions of ✱63 in [the table](SIGNIFICANCE_63_65.md#63-relative-types-of-classes)**, because they
   have other signs in them or are of another form: ✱63·62, ·621 and ·63, implications with ι; ·64, with ι''β; ·16, ·18,
-  ·181 and ·382, with ∃!; ·1, ·102, ·106, ·11, ·14 and ·3, with −, ∪ or an apparent variable. (`check_rest63` lists these
-  and the ten with ι, s and Cl that are treated above.) The table has their kinds at the indices that PM prints. Nothing is
-  said of the analogues for t³ and t₃.
+  ·181 and ·382, with ∃!; ·1, ·102, ·106, ·11, ·14 and ·3, with −, ∪ or an apparent variable. (`check_rest63` lists
+  these and the ten with ι, s and Cl that are treated above.) The table has their kinds at the indices that PM prints.
+  Nothing is said of the analogues for t³ and t₃.
 - The six of ✱63 with a general φ or f. They are [on the other
   page](SIGNIFICANCE_63_65.md#the-six-with-a-general-φ-or-f).
 - The chains of ✱64 between double indices and memberships (✱64·3, ·32 to ·34), as chains. Their members are treated one
