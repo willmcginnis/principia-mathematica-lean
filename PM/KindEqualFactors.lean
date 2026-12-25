@@ -34,7 +34,7 @@ theorem qfactorDomSub [Reducibility S] {R : Sym V (.rel k l)} {P : Sym V (.rel j
   qmpIff h (qrelDom.at2Under qrelCdom (qsyl h (qdomGiven R _)) (qsyl h (qdescOut _ fun _ => qcdomGiven P _))
     (G := symSub) qextSubL qextSubR)
 /-- For any T, R and U, D'(T | R | U) = ᗡ'(Ŭ | R̆ | T̆) for the classes. -/
-theorem qfactorReverse [Reducibility S] (T : Sym V (.rel k k)) (R : Sym V (.rel k l)) (U : Sym V (.rel l l)) :
+theorem qfactorReverse [Reducibility S] (T : Sym V (.rel j k)) (R : Sym V (.rel k l)) (U : Sym V (.rel l m)) :
     QThm S (symDomCls (T ❘ₖ R ❘ₖ U) =ₖ symCdomCls (Ŭₖ ❘ₖ R̆ₖ ❘ₖ T̆ₖ)) :=
   qsymEqTrans (qsym33_21 _) (KMap.put qkfunCdom.2 (qsymEqTrans (qsym34_2 (T ❘ₖ R) U)
     (qsymEqTrans (qprodPutR Ŭₖ (qsym34_2 T R)) (qsymEqSymm (qsym34_21 Ŭₖ R̆ₖ T̆ₖ)))))
