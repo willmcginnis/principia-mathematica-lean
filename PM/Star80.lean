@@ -10,8 +10,6 @@ import PM.KindRemainders
   PM calls P_Δ'κ the class of "P-selections from κ" (p. 502): the one-many relations contained in P whose converse
   domain is κ. PM's S is `T` in Lean, where S names the system, and λ is `lam`.
 
-  State of the file: a draft. All 75 are stated; a proof that is still to be written is `sorry`.
-
   Types. P relates things of any kind to things of any kind (`Arg`, PM/Star38.lean), and κ is a class of things of the
   second. So P_Δ'κ is a class of relations of the type of P, and P_Δ a relation of such classes to classes of the type
   of κ. P may be ∈, or F, or itself a relation of relations. The κ of ✱80·84 is a class of classes, and P_Δ''κ a class
