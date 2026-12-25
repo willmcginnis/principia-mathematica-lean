@@ -3898,7 +3898,7 @@
    "*11.3",
    "*34.1"
   ],
-  "note": "the 1910 Dem. has the lines of *71.251, of which two are false under this hypothesis (p. 453; check_star71_25_first_line, check_star71_25_line_2); the corrected Dem. of the Additional Errata to Volume I (Vol II, 1912, p. [viii]) is followed; takes [Reducibility S]",
+  "note": "the 1910 Dem. has lines that prove *71.251 with the many-one hypothesis and *71.171 for *71.17, and two of them are false under this hypothesis (p. 453; check_star71_25_first_line, check_star71_25_line_2); the corrected Dem. of the Additional Errata to Volume I (Vol II, 1912, p. [viii]) is followed; takes [Reducibility S]",
   "fidelity": "pm-lines+extra",
   "pm_text": "dem",
   "tacit": [

@@ -510,7 +510,7 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
 - `PM/Star41.lean`, `PM/Star42.lean`, `PM/Star43.lean`: products and sums of classes of relations, the miscellaneous propositions on
   products and sums, and the relations of a relative product to its factors. ṗ'λ, ṡ'λ and R ‖ S (✱41·01, ✱41·02, ✱43·01) are
   macros, for relations of things of any kinds. All 89 numbered propositions are proved.
-  - ✱43·491 is stated with β for the printed α, a correction of our own; the printed statement is refuted
+  - ✱43·491 is stated with the second edition's β for the printed α, as Boskovitz suggested; the printed statement is refuted
     (`not_qthm_star43_491_printed`).
   - 19 of the 89 have the premise that a predicative function gives a real letter, each with a counter-model without it
     ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)). ✱41·1 and those of ✱43 but ✱43·31 to ✱43·312 are theorems
@@ -679,9 +679,9 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   and relations that nothing gives, and classes of referents.
 - `PM/Star85.lean`: P ↧ y (✱85·5) and all 46 numbered propositions of ✱85. ✱85·72 is false as printed, and is stated with λ for the first β
   (`check_star85_72_as_printed`). 27 of the 46 have a condition on one or two letters, and there are counter-models as in ✱80.
-- `PM/AsPrinted.lean`: twenty places of ✱14 to ✱74 where a formula of the 1910 print is false, among them a step from one line to the next
-  (✱34·6) and a line that is false by the strict rule for dots alone (✱55·42). Each printed formula is a definition (`QF.printed…`), and a
-  check theorem refutes it at particular values of its letters.
+- `PM/AsPrinted.lean`: twenty places of ✱14 to ✱74 in the 1910 print are examined. Counterexamples are given under the stated readings and
+  hypotheses, including a step taken alone at ✱34·6 and the strict reading of the dots at ✱55·42. Each printed formula is a definition
+  (`QF.printed…`), and a check theorem refutes it at particular values of its letters.
 - `PM/Trap.lean`: two degenerate variable families at which every formula is a theorem
   ([SEMANTICS.md](SEMANTICS.md)), with ✱12·1, and at the one-element family also with comprehension alone
   (`trap_unit_compr`).

@@ -124,7 +124,7 @@
    "*11.11"
   ],
   "cited_unused": [],
-  "note": "the print has S-referents'x in the braces (p. 270, and so the transcription); *34.11 has S-referents'z, which is what is stated here, and the printed form is false (check_star34_12_as_printed); takes [Reducibility S]",
+  "note": "the print has S-referents'x in the braces (p. 270, and so the transcription); *34.11 has S-referents'z, which is what is stated here, and the printed braces lack z, contrary to the convention of *11 (p. 157): read as constant in z, the equality is false (check_star34_12_as_printed); takes [Reducibility S]",
   "fidelity": "pm-lines+extra",
   "pm_text": "hint",
   "tacit": [

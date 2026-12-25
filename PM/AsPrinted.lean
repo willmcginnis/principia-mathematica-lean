@@ -1,14 +1,16 @@
 import PM.Star82
 /-!
-  Formulas of ✱14 to ✱74 that are false in the print of 1910, at twenty places. For each place the formula is a
-  definition here (`QF.printed…`), with the letters that the print has, so that it can be compared with the page, and a
-  theorem refutes it at particular values of the letters. ✱82 and ✱85 have the like at the end of PM/Star82.lean and
-  PM/Star85.lean, and line (3) of ✱74·84 at the end of PM/Star74.lean.
+  Twenty places of ✱14 to ✱74 in the print of 1910 are examined. Counterexamples are given under the stated readings and
+  hypotheses, including a step taken alone at ✱34·6 and the strict reading of the dots at ✱55·42. For each place the
+  formula is a definition here (`QF.printed…`), with the letters that the print has, so that it can be compared with the
+  page, and a theorem refutes it at particular values of the letters. ✱82 and ✱85 have the like at the end of
+  PM/Star82.lean and PM/Star85.lean, and line (3) of ✱74·84 at the end of PM/Star74.lean.
 
   Of a proposition the formula is the statement. Of a line of a Dem. it is the line as an implication from the
   hypothesis that it is printed under, or the step between it and the line before it or after it. At ✱34·6 the line is
   true, and the step from it to the next is false. The line of ✱55·42 is false by the strict rule for dots alone, and
-  docs/FIDELITY.md does not count it among the false formulas. The other nineteen are false by a letter or a sign.
+  docs/FIDELITY.md does not count it. At ✱34·12 the braces after x̂ẑ lack z, against the convention of ✱11 (p. 157) and
+  ✱21·01 (p. 211), and the formula is read here as constant in z. The other seventeen are false by a letter or a sign.
 
   | Place (1910) | Printed | Wanted | Here |
   |---|---|---|---|
@@ -18,7 +20,7 @@ import PM.Star82
   | ✱25·37 (p. 242) | zRw | zSw | `check_star25_37_as_printed` |
   | ✱25·412 (p. 242) | R ⪽ Q | S ⪽ Q | `check_star25_412_as_printed` |
   | ✱32·24, line (1) of Dem. (p. 258) | αR⃖x, α(gs'R)x | y for x | `check_star32_24_line_1` |
-  | ✱34·12 (p. 270) | S⃗'x | S⃗'z | `check_star34_12_as_printed` |
+  | ✱34·12, read as constant in z (p. 270) | S⃗'x | S⃗'z | `check_star34_12_as_printed` |
   | ✱34·36, line (2) of Dem. (p. 273) | ᗡ'P | ᗡ'Q | `check_star34_36_line_2` |
   | ✱34·6, the step from the fourth line of Dem. (p. 275) | xRz . zSy | xRz . zRy | `check_star34_6_fourth_line` |
   | ✱35·89 (p. 289) | (β ↑ γ) for the product | (α ↑ γ) | `check_star35_89_as_printed` |
@@ -44,8 +46,9 @@ import PM.Star82
   and ✱72·23 (p. 466). The types of this repository do not admit them either. A formula with a sign for classes where
   one for relations is wanted, or with ≡ between classes, has no meaning either. docs/FIDELITY.md has those places.
 
-  Types. ✱34·12, line (2) of ✱34·36, line (2) of ✱72·243 and ✱74·511 have a meaning as printed only where the types on
-  the two sides of the relation are one. The definitions take them so. Where they are not one there is no meaning.
+  Types. As printed, ✱34·12 requires that the domain and the converse domain of R | S be of one type, line (2) of
+  ✱34·36 the same of Q, line (2) of ✱72·243 of R, and ✱74·511 of P. The definitions take them so. Otherwise there is
+  no meaning.
 
   The values. Λ and V, the null-class and the universal class, stand for two different things in most of the theorems.
   Where the things are classes, that there are any needs no premise, and where they are classes of classes, that Λ and V
@@ -154,7 +157,8 @@ theorem check_star14_111_second_edition : QThm S (imp (nident p q) (.neg
 end Terms
 /-- Line (2) of the Dem. of ✱20·703 is false in the print of 1910, if φ! and χ! are two different predicative
     functions with the same extension: take `x = φ!` for f(x, y). There is a g! that is equivalent to f, as Hp (1)
-    asks, and for it the line fails at χ!. That they differ is the hypothesis `nident χ φ`. -/
+    asks, and for it the line fails at χ!. That they differ is the hypothesis `nident χ φ`. A function with both
+    arguments, `x = φ! . y = φ!`, would serve as well. -/
 theorem check_star20_703_line_2 [Reducibility S] {a : Ty} (φ χ : V (Ty.pred1 a)) :
     let f : V (Ty.pred1 a) → V (Ty.pred1 a) → QF V := fun x _ => ident x φ
     QThm S (imp (QF.and (fiff (pf φ) (pf χ)) (nident χ φ)) (ex fun g => .neg (QF.printed20_703_line_2 f g))) :=
@@ -202,7 +206,8 @@ theorem check_star20_703_line_2_mended [Reducibility S] {a b : Ty} (f : V (Ty.pr
 /-- And that of the third and the last: `α = x̂(yRx) . ≡ . α(gs'R)x`. -/
 @[reducible] def QF.printed32_24_line_1_end (R : Sym V (.rel k k)) (α : Sym V (.cls k)) (x y : Sym V k) : QF V :=
   iff (α =ₖ fun x => symHolds y R x) (symDesc (𝐠𝐬ₖ ʻₖ R) fun A => symHolds α A x)
-/-- ✱34·12 as the print has it (p. 270): `R | S = x̂ẑ{∃!(R⃖'x ∩ S⃗'x)}`. -/
+/-- ✱34·12 as the print has it (p. 270): `R | S = x̂ẑ{∃!(R⃖'x ∩ S⃗'x)}`. The braces lack z, contrary to the convention
+    of ✱11 (p. 157), and are read here as constant in z. -/
 @[reducible] def QF.printed34_12 (R : Sym V (.rel k l)) (T : Sym V (.rel l k)) : QF V :=
   R ❘ₖ T =ₖ fun x _ => symDesc (R⃖ₖ ʻₖ x) fun γ => symDesc (T⃗ₖ ʻₖ x) fun δ => ∃!ₖ γ ∩ₖ δ
 /-- Line (2) of the Dem. of ✱34·36 as the print has it (p. 273): `z ∈ ᗡ'(P | Q) . ⊃ : z ∈ ᗡ'P`. -/
@@ -267,7 +272,8 @@ theorem check_star35_89_as_printed [Reducibility S] :
       (qsym24_105 _)))
 variable {x y : Sym V k} (hx : QThm S (symGiven x)) (hy : QThm S (symGiven y)) (hne : QThm S (y ≠ₖ x))
 include hx hy hne in
-/-- Both equivalences of ✱32·24 fail for any two different things x and y of one kind, with I for R and ι'y for α. -/
+/-- The step of ✱32·24 that cites ✱32·101, and the equivalence of the third member and the last, fail for any two
+    different things x and y of one kind, with I for R and ι'y for α. -/
 theorem refute32_24 [Reducibility S] : QThm S (.neg (QF.printed32_24_line_1 𝐈ₖ (symUnit y) x y)) ∧
     QThm S (.neg (QF.printed32_24_line_1_end 𝐈ₖ (symUnit y) x y)) :=
   have a : QThm S (symUnit y =ₖ symRelCls (𝐈ₖ : Sym V (.rel k k)) y) := qsymEqI (qkfunUnit.1 y) ((qkfunRelata 𝐈ₖ).1 y)
@@ -279,7 +285,7 @@ theorem refute32_24 [Reducibility S] : QThm S (.neg (QF.printed32_24_line_1 𝐈
       (qsyl (qiffMp (qmemRelata 𝐈ₖ x y)) (qiffMp (q50_1 x y)))) (qneTurn hne)
   ⟨qnotIffL a b, qnotIffL a (qfalseBy (qiffMp ((qrelRelataOf.is qgivenIdent).at (qextHoldsAny _ _))) b)⟩
 include hx hy hne in
-/-- ✱34·12 as printed fails for any two different things x and y of one kind. -/
+/-- ✱34·12 as printed, read as constant in z, fails for any two different things x and y of one kind. -/
 theorem refute34_12 [Reducibility S] : QThm S (.neg (QF.printed34_12 (symPair x x) (symPair x y))) :=
   let R := symPair x x
   let T := symPair x y
@@ -317,15 +323,16 @@ theorem refute34_6 [Reducibility S] :
   qnotImp (qandI (p (qpairTrue hx hy)) (p a)) (qfalseBy (qsyl (QL.t3_26 _ _) (qsyl (qiffMp (qsym34_1 _ _ _ _))
     (qexOut (H := symEx fun z => QF.and (symHolds x (symPair x y) z) (symHolds z (symPair x y) x)) (QL.t2_08 _) fun _ =>
       qsyl (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)) (qsyl (qiffMp (qpairAt _ _ _ _)) (QL.t3_27 _ _))))) (qneTurn hne))
-/-- Line (1) of the Dem. of ✱32·24 is false in the print of 1910, in its last two members: take I for R, Λ for x, V
-    for y and ι'V for α. Then α is x̂(yRx), and neither αR⃖x nor α(gs'R)x. With y for that x both members are right
+/-- In line (1) of the Dem. of ✱32·24, as the print of 1910 has it, the step that cites ✱32·101 fails, and so does the
+    equivalence of the third member and the last: take I for R, Λ for x, V for y and ι'V for α. Then α is x̂(yRx), and
+    neither αR⃖x nor α(gs'R)x. The final step, which cites ✱32·211, holds. With y for that x both members are right
     (`q32_24`). -/
 theorem check_star32_24_line_1 [Reducibility S] :
     let x : Sym V (.cls (.cls k)) := Λₖ; let y : Sym V (.cls (.cls k)) := 𝐕ₖ
     QThm S (.neg (QF.printed32_24_line_1 𝐈ₖ (symUnit y) x y)) ∧
       QThm S (.neg (QF.printed32_24_line_1_end 𝐈ₖ (symUnit y) x y)) := refute32_24 qgivenNull qgivenUniv qunivNotNull
-/-- ✱34·12 is false in the print of 1910: take Λ ↓ Λ for R and Λ ↓ V for S. Then R | S has the couple Λ ↓ V, and R⃖'Λ
-    ∩ S⃗'Λ has no member. -/
+/-- ✱34·12 as the print of 1910 has it lacks z in the braces. Read as constant in z, the equality is false: take Λ ↓ Λ
+    for R and Λ ↓ V for S. Then R | S has the couple Λ ↓ V, and R⃖'Λ ∩ S⃗'Λ has no member. -/
 theorem check_star34_12_as_printed [Reducibility S] :
     let x : Sym V (.cls (.cls k)) := Λₖ; let y : Sym V (.cls (.cls k)) := 𝐕ₖ
     QThm S (.neg (QF.printed34_12 (symPair x x) (symPair x y))) := refute34_12 qgivenNull qgivenUniv qunivNotNull
@@ -671,8 +678,8 @@ theorem refute73_511 [Reducibility S] :
       (to (QThm.mp yy (qjoinR (QL.t2_08 _)))))) (qneTurn hne))
 end Correlates
 /-- The first line of the Dem. of ✱71·25 is false in the print of 1910, where the authors' errata have `ySx . zSx` for
-    `xRy . xRz`: take Λ ↓ Λ ⊍ Λ ↓ V for R and S, Λ for x and y, and V for z. The printed lines are those that prove
-    ✱71·251, on Cls → 1. -/
+    `xRy . xRz`: take Λ ↓ Λ ⊍ Λ ↓ V for R and S, Λ for x and y, and V for z. With the many-one hypothesis, and ✱71·171
+    for ✱71·17, the printed lines prove ✱71·251. -/
 theorem check_star71_25_first_line [Reducibility S] :
     let x : Sym V (.cls (.cls k)) := Λₖ; let y : Sym V (.cls (.cls k)) := 𝐕ₖ; let R := symPair x x ⊍ₖ symPair x y
     QThm S (.neg (QF.printed71_25_first_line R R x x y)) := (refute71_25 qgivenNull qgivenUniv qunivNotNull).1
@@ -682,7 +689,7 @@ theorem check_star71_25_line_2 [Reducibility S] :
     let x : Sym V (.cls (.cls k)) := Λₖ; let y : Sym V (.cls (.cls k)) := 𝐕ₖ; let R := symPair x x ⊍ₖ symPair x y
     QThm S (.neg (QF.printed71_25_line_2 R R x x y)) := (refute71_25 qgivenNull qgivenUniv qunivNotNull).2
 /-- Line (2) of the Dem. of ✱72·243 is false in the print of 1910: take I for R, `x = x` for φx and `x ≠ x` for ψx.
-    With φ for its second ψ it is the second half of `q72_243`. -/
+    With φ for its second ψ it is one half of `q72_243`, under the premises there on φ and ψ. -/
 theorem check_star72_243_line_2 [Reducibility S] :
     QThm S (.neg (QF.printed72_243_line_2 (𝐈ₖ : Sym V (.rel (.cls k) (.cls k))) (fun x => x =ₖ x) fun x => x ≠ₖ x)) :=
   have hK := Arg.isKind (S := S) (V := V) (.cls k)
