@@ -689,8 +689,8 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   the soundness of structures that take them (`FStruct.sound`). `Chains.lean` and `Structure.lean`: the structure of all
   finite chains (`chains`). `Refuted.lean`: ✱89·29 and ✱89·33, for a positive increase of the order, and ✱89·34, for λ of
   higher order, fail in it (`not_89_29`, `not_89_33`, `not_89_34`). `Predicative.lean`: reaching by properties of the two
-  forms of p. 56 alone (`ancP`). `NoDefinition.lean`: a lower order need not reach what a higher one does with these tests
-  either (`not_reachP`), no single formula written out does what is asked of R∗ (`no_formula`), and the results collected
+  forms of p. 56 alone (`ancP`). `NoDefinition.lean`: with these tests too, a higher order need not
+  reach all that a lower one does (`not_reachP`), no single formula written out does what is asked of R∗ (`no_formula`), and the results collected
   (`NoOrderEnough`). `Page55.lean`: `sys55`, and what pp. 55 and 56 grant. `Grant.lean`: if F! is any function of its order
   and F!(φ!ẑ, x) is always predicative in x, for φ of every order, ✱12·1 is back (`red_of_predicative_grant`).
   `MapWritten.lean`: induction in the widest system of the map with the three grants added (`sysBoth`, `Ext`, `both_89`).
