@@ -3,13 +3,13 @@
  "lean": "4.34.1",
  "source_digest": "8ce0584b1b901304c959e1f606ee3a0d2d8c9c32d2e9291a1428107cd629fc1a",
  "source_commit": {
-  "commit": "55bfca1893dbc45ddf33e4ff55eb25523006f704",
+  "commit": "918a6509551ca20937cd050411ae5db365cea83e",
   "means": "the last commit that changed a file the export reads (pm_mm.py's source_files: the Lean files, the two exporter files, the subject list, the data files); each of those files is, where the outputs were generated, what it is at that commit"
  },
  "databases": [
   {
    "file": "metamath/pm.mm",
-   "sha256": "6d063242ff71eaf4ba53c64fec7d258efd370dfb437644bef448ab87a675abc3",
+   "sha256": "b1726c5c9d671a8940a3909fad08bec5cbf97e38026c52c7dbe8c1cf1ecb47c5",
    "theorems": 193,
    "assumed": 21,
    "assumed_by_class": {
@@ -44,7 +44,7 @@
   },
   {
    "file": "metamath/pm-unfolded.mm",
-   "sha256": "ee14a695fc3077be1d5bdd14920a6115045d5b42f5dfaf919970d94b933d42f2",
+   "sha256": "63eb782a7f832c2d98415866092ee13f76834d4378fab77690890e9fa8a408ff",
    "theorems": 193,
    "assumed": 8,
    "assumed_by_class": {

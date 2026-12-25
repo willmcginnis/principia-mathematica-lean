@@ -14,7 +14,7 @@ $( pm-ramified.mm: a Metamath export of Principia Mathematica *9-*13.101, with p
    This is a fragment at fixed types, not PM's hierarchy of orders.
 
    Part 1 is metamath/pm.mm, sha256
-   6d063242ff71eaf4ba53c64fec7d258efd370dfb437644bef448ab87a675abc3,
+   b1726c5c9d671a8940a3909fad08bec5cbf97e38026c52c7dbe8c1cf1ecb47c5,
    from its first section on, with its wff variables x, y, z, ph renamed x0, y0, z0, ph0 (x, y, z are
    individuals here; checkmm refuses a token declared with two typecodes); its statements and proofs are
    otherwise pm.mm's. Added after it: *4.71 and *5.61, which the proofs of *10.55 and *10.57 cite, and the

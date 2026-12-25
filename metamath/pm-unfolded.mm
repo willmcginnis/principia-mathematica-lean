@@ -3,7 +3,7 @@ $( pm-unfolded.mm: the theorems of pm.mm with every definition unfolded, generat
    edit: regenerate (docs/PM_MM.md).
 
    Source digest (as in pm.mm): 8ce0584b1b901304c959e1f606ee3a0d2d8c9c32d2e9291a1428107cd629fc1a.
-   Source commit: 55bfca1893dbc45ddf33e4ff55eb25523006f704.
+   Source commit: 918a6509551ca20937cd050411ae5db365cea83e.
    Theorems: 193 ($p), those of pm.mm, with the same labels and in the same order.
 
    What is asserted ($a): the syntax of -. and \/ (wn, wo), PM's rule *1.1 (ax-mp) and its
