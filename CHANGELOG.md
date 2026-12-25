@@ -12,22 +12,20 @@ and a patch otherwise. The latest version and its date are also in [CITATION.cff
 
 ## 16.0.0 — 2026-12-25
 
-Every chapter of Volume I but ✱63 to ✱65 is now represented. 3,090 of the volume's 3,235 numbered assertions are proved in the
-main system, 2,214 before. The exceptions of Part I stand as before. The proofs are subject to restrictions of type, to premises
-that PM does not print, and to corrections of the print. New are ✱74, ✱80 to ✱85, ✱88 and ✱90 to ✱97 (pp. 490–568 and 576–666):
-876 numbered propositions, all proved, and seven that PM asserts without a number.
+Every chapter of Volume I but ✱63 to ✱65 is now represented. 3,090 of the volume's 3,235 numbered assertions are proved in the main
+system; the last release had 2,214. Of the 145 that are left, 115 are in ✱63 to ✱65 and 30 in Part I, whose exceptions stand as before.
+The proofs are subject to restrictions of type, to premises that PM does not print, and to corrections of the print. New are ✱74, ✱80 to
+✱85, ✱88 and ✱90 to ✱97 (pp. 490–568 and 576–666): 876 numbered propositions, all proved, and seven that PM asserts without a number.
 
-Two small claims about the print are withdrawn: that the correction of ✱43·491 is our own, and that a slip in the proof of
-✱14·111 is one of the transcription.
+20 statements of earlier chapters said less than the page. Eight are widened, and twelve have a wider theorem beside them. One claim is
+withdrawn, that three corrections of the 1910 print are our own.
 
 ### Withdrawn
 
-- **That the correction of ✱43·491 is our own** (docs/PROGRESS.md, docs/PRINCIPLES.md, docs/FIDELITY.md, docs/ARCHITECTURE.md). It is
-  the second edition's: that edition prints β where the first has α, as we had noted beside our claim. Linsky (2011, p. 25) has the
-  change among those that Alfred Boskovitz suggested. README.md and docs/PROGRESS.md also said that we correct ✱55·35 and ✱56·261.
-  The second edition has both corrections. No statement in Lean changes.
-- **That "x = c", which stands twice in the last line of the proof of ✱14·111, is a slip of the transcription** (the comment at the
-  theorem, and its ledger row). It is in the print of 1910 (p. 184). With it the line is false.
+- **That we correct ✱43·491, ✱55·35 and ✱56·261** (README.md, docs/PROGRESS.md, docs/PRINCIPLES.md, docs/FIDELITY.md and
+  docs/ARCHITECTURE.md). The corrections are the second edition's. For ✱43·491 we had noted that it prints β, where the first has α, and
+  still called the correction our own. Linsky (2011, p. 25) has that change among those that Alfred Boskovitz suggested. No statement in
+  Lean changes.
 
 ### Selections, the multiplicative axiom, and inductive relations
 
@@ -35,12 +33,13 @@ Two small claims about the print are withdrawn: that the correction of ✱43·49
 - **✱80 to ✱85, selections.** A selection from a class of classes picks one member from each. ✱85·44 is the source, as PM says, of
   the associative law of multiplication.
 - **✱88, the multiplicative axiom.** It says that there is a selection from every class of mutually exclusive classes that are not
-  null. PM does not assume it, and neither do we. Where it is needed it stands as a hypothesis in the formula. PM proves other
-  statements equivalent to it, among them Zermelo's axiom (✱88·33). The equivalences are proved here as schemata, with the types
-  that each direction needs.
-- **✱90 to ✱92, the ancestral relation and the powers of a relation.** Here is mathematical induction without numbers (✱90·112).
+  null (✱88·32 has it in this form). PM does not assume it, and neither do we. Where it is needed it stands as a hypothesis in the
+  formula. PM proves other statements equivalent to it, among them Zermelo's axiom (✱88·33). The equivalences are proved here as
+  schemata, with the types that each direction needs.
+- **✱90 to ✱92, the ancestral relation and the powers of a relation.** Here is mathematical induction without numbers (✱90·112). It
+  requires that identical things have equivalent φ.
 - **✱93 to ✱95, generations.** They lead to a second proof of the Schröder-Bernstein theorem, which PM calls "essentially the same
-  as Bernstein's" (p. 618).
+  as Bernstein's" (p. 618). We prove the two formulas with which PM ends it (p. 636).
 - **✱96 and ✱97** describe the descendants of a term under a many-one relation, and the families in the field of a relation, which
   divide it if the relation is one-one.
 - **Premises that PM does not print.** 322 of the 883 new propositions have one; one of the 322 is without a number. Mostly it says
@@ -48,25 +47,72 @@ Two small claims about the print are withdrawn: that the correction of ✱43·49
   the letters stand for terms, classes of terms and relations between terms, such a premise is a theorem. For each letter that has
   one an example shows that it cannot simply be left out here ([docs/FIDELITY.md](docs/FIDELITY.md#conditions-that-pm-does-not-print)).
 
-### False formulas in the print of 1910
+### 42 cases in the print of 1910
 
-- **42 propositions of Volume I have a false formula in the 1910 print, as we read it.** In 23 the statement is false, in 17 a line
-  of the demonstration, and ✱34·6 and ✱34·12 are apart. [docs/FIDELITY.md](docs/FIDELITY.md#what-the-proofs-found-in-the-text) lists
-  them and says who corrects each. Each printed form is refuted by a theorem, some under a hypothesis (PM/AsPrinted.lean,
-  PM/AsPrinted90.lean and the chapter files).
+- **What they are.** On the readings and hypotheses given in [docs/FIDELITY.md](docs/FIDELITY.md#what-the-proofs-found-in-the-text), 23
+  statements of Volume I are false as printed, and 17 other demonstrations contain a false line. At ✱34·6 a step fails, taken alone.
+  At ✱34·12 the braces lack z, and the equality fails if it is read as constant in z. Lean gives counterexamples under these
+  readings and hypotheses (PM/AsPrinted.lean, PM/AsPrinted90.lean and the chapter files). We claim neither priority nor
+  completeness for this list.
 - **Who corrects them.** The authors' errata correct twelve. The second edition corrects fifteen more, strikes one out, and changes
   ✱14·111 in the wrong place. Thirteen stand in both editions, among them the statements ✱34·12, ✱82·41, ✱82·411 and ✱85·72. Linsky
-  (2011) lists most of the second edition's changes among the suggestions that Alfred Boskovitz sent to Russell in 1923.
+  (2011, pp. 25 and 26) lists eleven of the fifteen, and the one struck out, among the suggestions that Alfred Boskovitz sent to
+  Russell in 1923.
 - **Some need infinitely many things.** Six of the false statements, ✱95·42 to ✱95·45 and ✱95·62, can fail only where there are
   infinitely many things of some type. PM does not assert that, so the refutation has a hypothesis: that there is a relation such as
   that of n + 1 to n. ✱74·511 is false where the types on the two sides are one, and without meaning where they are not.
-- **Four more of the new propositions are corrected for another reason.** ✱81·23, ✱84·422 and ✱93·31 have no meaning as printed, and
+- **✱14·111.** The note at the theorem now says that both the print (p. 184) and the transcription have "x = c" twice in the last line
+  of the proof. Before, it spoke of the transcription only.
+- **Corrected for another reason** are four more of the new propositions. ✱81·23, ✱84·422 and ✱93·31 have no meaning as printed, and
   the hypothesis of ✱95·46 can never hold; ✱95·47, ✱95·471, ✱95·51 and ✱95·511 have the same hypothesis. The authors correct ✱81·23 in
-  their errata, and the second edition has the other three.
+  their errata, and the second edition has the other three. It corrects ✱84·422 as Boskovitz suggested (Linsky 2011, p. 25).
+
+### Statements that said less than the page
+
+- **How they were found.** We had the 1,470 numbered propositions of ✱30 to ✱38, ✱40 to ✱43, ✱50 to ✱56, ✱60 to ✱62 and ✱70 to ✱73 written
+  a second time by another AI model, and compared the two in Lean. For 1,355 of them the two now have the same formula after definitions
+  and proved conditions are supplied. [docs/VERIFICATION.md](docs/VERIFICATION.md#the-statements-written-twice) says what the other model
+  had seen of our work, and what the comparison shows. ✱74 and the chapters after it are not in it.
+- **What was wrong.** In 20 ours covered fewer types than the page allows, or had a premise stronger than is needed. Nothing that was
+  released is false.
+- **Eight are now proved in a wider form, under their numbers.** ✱33·29 now allows the three types the print leaves open, reading the
+  first two Λ as null relations. ✱54·44, ✱54·441, ✱54·442, ✱54·443, ✱54·45, ✱54·451 and ✱54·452 keep conditions that the page does not
+  print, and the one on φ is now weaker: φ need only have equivalent values at identical pairs, at the pairs that they name.
+  Counter-models show that each of these premises on φ is needed, one for each pair.
+- **Twelve keep their form, and still say less than the page.** A second theorem beside each has the wider one: ✱33·28, ✱35·93, ✱35·931,
+  ✱35·94, ✱35·941, ✱37·71, ✱37·711, ✱37·712, ✱37·713, ✱38·31, ✱50·76 and ✱50·761. In seven of them the wider theorem is given something of
+  a further type, and the numbered one is not, so that neither has the other for a case. The other five follow from the wider form. They
+  keep theirs because the map of what needs the axiom of reducibility (docs/REDUCIBILITY_MAP_RELATIONS.md) refers to them as they are.
 
 ### For those who run the checks
 
-CHECKS
+- **The comparison can be run again**: `python3 scripts/second_statement.py --check`, a new step of `scripts/release_check.sh`. The other
+  model's statements are in Checks/SecondStatement/.
+- **The mutation run is faster from ✱9 on**, where it tests by compiled code whether a changed formula is a tautology by its
+  propositional form. That test sorts the changed formulas, and no verdict rests on it.
+- **What the ledgers record** is said in the new chapters as in the others: they compare citations, and they and the comments describe
+  some differences of steps. A new test, `tests/test_ledger_lines_in_helpers.py`, finds a row that calls a citation unused where a lemma
+  of ours has its lines.
+- In the history of releases (docs/HISTORY.md) the newest release keeps its commit once CHANGELOG.md has an entry for the next one, and
+  `scripts/progress.py --update` stops with a message if the new heading is not committed (`scripts/progress.py` 1.7.0).
+- Changed or removed statements: `PM.not_coupleGives_markTurned`, `PM.not_qthm_star54_441_without_ext_first_x`,
+  `PM.not_qthm_star54_441_without_ext_first_y`, `PM.not_qthm_star54_441_without_ext_second`,
+  `PM.not_qthm_star54_442_without_ext_first_x`, `PM.not_qthm_star54_442_without_ext_first_y`,
+  `PM.not_qthm_star54_442_without_ext_second`, `PM.not_qthm_star54_443_without_ext_first_x`,
+  `PM.not_qthm_star54_443_without_ext_first_y`, `PM.not_qthm_star54_443_without_ext_second`,
+  `PM.not_qthm_star54_44_without_ext_first_x`, `PM.not_qthm_star54_44_without_ext_first_y`,
+  `PM.not_qthm_star54_44_without_ext_second`, `PM.not_qthm_star54_451_without_ext_first_x`,
+  `PM.not_qthm_star54_451_without_ext_first_y`, `PM.not_qthm_star54_451_without_ext_second`,
+  `PM.not_qthm_star54_452_without_ext_first_x`, `PM.not_qthm_star54_452_without_ext_first_y`,
+  `PM.not_qthm_star54_452_without_ext_second`, `PM.not_qthm_star54_45_without_ext_first_x`,
+  `PM.not_qthm_star54_45_without_ext_first_y`, `PM.not_qthm_star54_45_without_ext_second`, `PM.q33_29`, `PM.q54_44`, `PM.q54_441`,
+  `PM.q54_442`, `PM.q54_443`, `PM.q54_45`, `PM.q54_451`, `PM.q54_452`.
+
+<details><summary>Figures measured again: build, axioms, kernel</summary>
+
+FIGURES
+
+</details>
 
 ## 15.0.0 — 2026-12-25
 

@@ -8,7 +8,7 @@ import PM.Star97
   | Place (1910) | Printed | Wanted | Here |
   |---|---|---|---|
   | ✱91·33, line (1) of Dem. (p. 592) | Potid'P | Potid'R | `check_star91_33_line_1` |
-  | ✱93·36, last line of Dem. (p. 614) | R̆_✱''B⃗'R | P̆_✱''B⃗'P | `check_star93_36_last_line` |
+  | ✱93·36, last link of Dem. (p. 614) | R | P | `check_star93_36_last_link`, `check_star93_36_last_line` |
   | ✱95·21, line (2) of Dem. (p. 628) | S' \| R \| Q' | S' \| R \| T' | `check_star95_21_line_2` |
   | ✱95·302, line (1) of Dem. (p. 629) | ᗡ'Q at the end | D'Q, under Hp | `check_star95_302_line_1` |
   | ✱95·7, line (4) of Dem. (p. 636) | ᗡ'S − ᗡ'R | D'S − ᗡ'R | `check_star95_7_line_4` |
@@ -31,10 +31,15 @@ variable {V : Ty → Type} {S : Sys V} {k : Arg}
 /-- Line (1) of the Dem. of ✱91·33 as the print has it (p. 592): `I ↾ C'R ∈ Potid'P`. -/
 @[reducible] def QF.printed91_33_line_1 (P R : Sym V (.rel k k)) : QF V :=
   symDesc (𝐂ₖ ʻₖ R) fun γ => symPotid P fun lam => 𝐈ₖ ↾ₖ γ ∈ₖ lam
-/-- The last line of the Dem. of ✱93·36 as the print has it (p. 614), with its Hp: `P ∈ 1 → Cls . ⊃ : y ∈ s'gen'P . ≡ .
-    y ∈ R̆_✱''B⃗'R`. -/
+/-- The first and the last member of the chain of equivalences of the Dem. of ✱93·36 as the print has it (p. 614), under
+    its Hp: `P ∈ 1 → Cls . ⊃ : y ∈ s'gen'P . ≡ . y ∈ R̆_✱''B⃗'R`. -/
 @[reducible] def QF.printed93_36_last_line (P R : Sym V (.rel k k)) (y : Sym V k) : QF V := imp (P ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)
   (iff (y ∈ₖ sʻ𝐠𝐞𝐧ʻP) (symDesc (𝐁ₖ⃗ₖ ʻₖ R) fun α => y ∈ₖ R✱ₖ̆ₖ ʻʻₖ α))
+/-- The last link of that chain as the print has it, from the last member but one to the last, under the Hp: `P ∈ 1 → Cls
+    . ⊃ : (∃x) . x ∈ B⃗'P . xR_✱y . ≡ . y ∈ R̆_✱''B⃗'R`. -/
+@[reducible] def QF.printed93_36_last_link (P R : Sym V (.rel k k)) (y : Sym V k) : QF V := imp (P ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)
+  (iff (symEx fun x => QF.and (symDesc (𝐁ₖ⃗ₖ ʻₖ P) fun α => x ∈ₖ α) (symHolds x R✱ₖ y))
+    (symDesc (𝐁ₖ⃗ₖ ʻₖ R) fun α => y ∈ₖ R✱ₖ̆ₖ ʻʻₖ α))
 /-- X ∈ Pot'P ∪ ι'I. -/
 @[reducible] def QF.inPotOrI (P X : Sym V (.rel k k)) : QF V :=
   symPot P fun lam => symDesc (ιₖ ʻₖ 𝐈ₖ) fun κ => X ∈ₖ lam ∪ₖ κ
@@ -89,9 +94,11 @@ theorem refute91_33 [Reducibility S] : QThm S (.neg (QF.printed91_33_line_1 Λ̇
       (qclash (QL.t3_27 _ _) (qput (qsym25_105 hx ((Arg.isKind k).red_p φ))))
       (qclash (QL.t3_27 _ _) (qput (qsym25_105 ((Arg.isKind k).red_p φ) hx)))))) (QL.t2_01 _)
 include hx hy hne in
-/-- The last line of ✱93·36 as printed fails for P = Λ̇ and R = x ↓ y: y is reached by R_✱ from x, with which R begins,
-    and s'gen'Λ̇ has no member. -/
-theorem refute93_36 [Reducibility S] : QThm S (.neg (QF.printed93_36_last_line Λ̇ₖ (symPair x y) y)) :=
+/-- In ✱93·36 as printed, for P = Λ̇ and R = x ↓ y, the last member of the chain is true, y being reached by R_✱ from x,
+    with which R begins. The first is false, since s'gen'Λ̇ has no member, and so is the last but one, since B⃗'Λ̇ has
+    none. So the first and the last are not equivalent, and the last link fails. -/
+theorem refute93_36 [Reducibility S] : QThm S (.neg (QF.printed93_36_last_line Λ̇ₖ (symPair x y) y)) ∧
+    QThm S (.neg (QF.printed93_36_last_link Λ̇ₖ (symPair x y) y)) :=
   let R := symPair x y
   have gR : QThm S (symGiven R) := qgivenPair _ _
   have r : ∀ {H : QF V}, QThm S (imp H (symHolds x R y)) := qpairHas (qput hx) (qput hy)
@@ -100,12 +107,18 @@ theorem refute93_36 [Reducibility S] : QThm S (.neg (QF.printed93_36_last_line �
       (qiffMpr (qsym22_32 _ _ _)))
   have m : QThm S (y ∈ₖ R✱ₖ̆ₖ ʻʻₖ symBegCls R) := QThm.mp gR (qsyl (qcomp (qput b)
     (qconvIn (qancStep (qancSelf (qfieldLeft r)) r))) (qimgHas _ y x _))
+  have last := QThm.mp m (qiffMpr ((qrelBeg.is gR).at ((qmapImg _).ext (qextMemCls y))))
+  -- B⃗'Λ̇ has no member
+  have none : ∀ {H C : QF V} {z : Sym V k}, QThm S (imp H (z ∈ₖ symBegCls Λ̇ₖ)) → QThm S (imp H C) := fun h =>
+    qdomOut (qmeetL h) fun _ => qclash (QL.t3_27 _ _) (qput (qrnone _ _))
   have n : QThm S (.neg (y ∈ₖ sʻ𝐠𝐞𝐧ʻΛ̇ₖ)) := QThm.mp (qabsurd (H := y ∈ₖ sʻ𝐠𝐞𝐧ʻΛ̇ₖ) (A := y ∈ₖ sʻ𝐠𝐞𝐧ʻΛ̇ₖ)
     (qexOut (qsyl (qeqTake (qput (QThm.mp (QThm.mp qnullOne.1 (q93_36 Λ̇ₖ)) (qiffMp ((qrelBeg.is qgivenRNull).at
       (G := fun α => sʻ𝐠𝐞𝐧ʻΛ̇ₖ =ₖ Λ̇ₖ✱ₖ̆ₖ ʻʻₖ α) ((qmapImg _).ext (Kind.ext_eqR (Arg.isKind _) _)))))) (QL.t3_27 _ _))
-        (qiffMp (qsym37_1 _ _ y))) fun _ => qdomOut (qmeetL (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _))) fun _ =>
-          qclash (QL.t3_27 _ _) (qput (qrnone _ _)))) (QL.t2_01 _)
-  qnotImp qnullOne.1 (qnotIffR n (QThm.mp m (qiffMpr ((qrelBeg.is gR).at ((qmapImg _).ext (qextMemCls y))))))
+        (qiffMp (qsym37_1 _ _ y))) fun _ => none (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _)))) (QL.t2_01 _)
+  let E := symEx fun x => QF.and (symDesc (𝐁ₖ⃗ₖ ʻₖ Λ̇ₖ) fun α => x ∈ₖ α) (symHolds x R✱ₖ y)
+  have e : QThm S (.neg E) := QThm.mp (qexOut (H := E) (QL.t2_08 _) fun _ => none (qmpIff (qsyl (QL.t3_27 _ _)
+    (QL.t3_26 _ _)) (qput ((qrelBeg.is qgivenRNull).at (qextMemCls _))))) (QL.t2_01 _)
+  ⟨qnotImp qnullOne.1 (qnotIffR n last), qnotImp qnullOne.1 (qnotIffR e last)⟩
 include hx in
 /-- Line (2) of ✱95·21 as printed fails for P = Q = R = x ↓ x, S = T = I and Q' = Λ̇: P | M | Q relates x to x, and S' |
     R | Λ̇ relates nothing. -/
@@ -242,11 +255,16 @@ end Lines
     have Potid'R, and so the line holds (`qpotidSelf`). -/
 theorem check_star91_33_line_1 [Reducibility S] :
     QThm S (.neg (QF.printed91_33_line_1 Λ̇ₖ (symPair (Λₖ : Sym V (.cls k)) Λₖ))) := refute91_33 qgivenNull
-/-- The last line of the Dem. of ✱93·36 is false in the print of 1910, where it has R for P: take Λ̇ for P, Λ ↓ V for R
-    and V for y. The authors' errata have P. With P for R it is `q93_36`. -/
+/-- In the Dem. of ✱93·36 the print of 1910 has R for P: take Λ̇ for P, Λ ↓ V for R and V for y. Under Hp the first and
+    the last member of the printed chain are not equivalent then. The authors' errata have P. With P for R they are
+    (`q93_36`). -/
 theorem check_star93_36_last_line [Reducibility S] :
     let x : Sym V (.cls (.cls k)) := Λₖ; let y : Sym V (.cls (.cls k)) := 𝐕ₖ
-    QThm S (.neg (QF.printed93_36_last_line Λ̇ₖ (symPair x y) y)) := refute93_36 qgivenNull qgivenUniv qunivNotNull
+    QThm S (.neg (QF.printed93_36_last_line Λ̇ₖ (symPair x y) y)) := (refute93_36 qgivenNull qgivenUniv qunivNotNull).1
+/-- The last link of that chain is false in the print of 1910, at the same values. -/
+theorem check_star93_36_last_link [Reducibility S] :
+    let x : Sym V (.cls (.cls k)) := Λₖ; let y : Sym V (.cls (.cls k)) := 𝐕ₖ
+    QThm S (.neg (QF.printed93_36_last_link Λ̇ₖ (symPair x y) y)) := (refute93_36 qgivenNull qgivenUniv qunivNotNull).2
 /-- Line (2) of the Dem. of ✱95·21 is false in the print of 1910, where it has Q' for T' at the end: take Λ ↓ Λ for P, Q
     and R, I for S and T, and Λ̇ for Q'. The authors' errata have T'. -/
 theorem check_star95_21_line_2 [Reducibility S] : let P := symPair (Λₖ : Sym V (.cls k)) Λₖ
@@ -263,7 +281,8 @@ theorem check_star95_7_line_4 [Reducibility S] :
     let x : Sym V (.cls (.cls k)) := Λₖ; let y : Sym V (.cls (.cls k)) := 𝐕ₖ
     QThm S (.neg (QF.printed95_7_line_4 (symPair x y) (symPair y x))) := refute95_7 qgivenNull qgivenUniv qunivNotNull
 /-- Line (1) of the Dem. of ✱97·231 is false in the print of 1910, where its x is real: take Λ, V and ι'Λ, three classes
-    of classes, Λ ↓ V ⊍ Λ ↓ ι'Λ for R, and Λ for x. With (x) for the real x it is one half of `q97_231`. -/
+    of classes, Λ ↓ V ⊍ Λ ↓ ι'Λ for R, and Λ for x. Put ⊃_x for ⊃ in its right member and the line holds; line (2) of
+    the Dem. has the reverse inclusion, and so the equality of `q97_231`. -/
 theorem check_star97_231_line_1 [Reducibility S] :
     let x : Sym V (.cls (.cls (.cls k))) := Λₖ; let y : Sym V (.cls (.cls (.cls k))) := 𝐕ₖ
     let z : Sym V (.cls (.cls (.cls k))) := symUnit Λₖ

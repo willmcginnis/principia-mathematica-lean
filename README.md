@@ -4,8 +4,9 @@ This project formalizes Whitehead and Russell's *Principia Mathematica* (PM; fir
 a proof assistant. PM's formulas and rules of proof are represented inside Lean, which checks every
 derivation made with them. This is called a deep embedding.
 
-Of the 3,235 numbered assertions of Volume I, [3,090 are proved](docs/PROGRESS.md). Every chapter but ✱63 to ✱65 is
-represented: Part I, ✱1–✱43, with some exceptions, and in Part II ✱50–✱56, ✱60–✱62, ✱70–✱74, ✱80–✱85, ✱88 and ✱90–✱97.
+Of the 3,235 numbered assertions of Volume I, [3,090 are proved](docs/PROGRESS.md). Of the 145 that are left, 115 are in
+✱63 to ✱65 and 30 in Part I. Every other chapter is represented: Part I, ✱1–✱43, with some exceptions, and in Part II
+✱50–✱56, ✱60–✱62, ✱70–✱74, ✱80–✱85, ✱88 and ✱90–✱97.
 The latest chapters are ✱74, on relations with limited fields; ✱80 to ✱88, on selections and the multiplicative axiom,
 which PM does not assume and neither do we; and ✱90 to ✱97, on inductive relations, with mathematical induction without
 numbers.
@@ -18,9 +19,10 @@ follows PM's argument, which PM says "is due to Zermelo" (pp. 478 and 487). The 
 for each proof, compares the citations. It and the comments describe some differences of steps. PM's formula is proved
 as it is printed, with no added premise. The proof uses PM's axiom of reducibility, and no axiom of choice.
 
-Many other statements have a premise that PM does not print, and some correct the print. 42 propositions of the volume have a
-false formula in the 1910 edition, as we read it. The chapters, some of their results, the exceptions and the 42 are under
-[What is formalized](#what-is-formalized).
+Many other statements have a premise that PM does not print, and some correct the print.
+[docs/FIDELITY.md](docs/FIDELITY.md#what-the-proofs-found-in-the-text) records 42 cases in the 1910 print, 23 of them false
+statements, on the readings given there. We claim neither priority nor completeness for this list. The chapters, some of
+their results, the exceptions and the 42 are under [What is formalized](#what-is-formalized).
 
 <!-- generated:readme-companions:start -->
 Companion repositories: [**Principia Mathematica text audit**](https://github.com/willmcginnis/principia-mathematica-text-audit), which checks the digital texts of PM against scans of the printed books; and [**Proof checking across foundations**](https://github.com/willmcginnis/proof-checking-across-foundations), the progress record of a companion project that is building a small checker for the fragment of Lean these derivations use, with the aim of proving it sound; its README says what exists so far.
@@ -294,8 +296,9 @@ it is a relation of things to classes. There the premise on it stays
 ([docs/FIDELITY.md](docs/FIDELITY.md#conditions-that-pm-does-not-print)). Seven statements are corrected. Five propositions, as we read
 them, are false as printed: ✱82·23, ✱82·231, ✱82·41, ✱82·411 and ✱85·72. For each the negation of a case of the printed form is proved
 (`check_star82_23_as_printed` and the four like it). The second edition corrects the first two, and prints the other three as the first
-does; for these the correction is ours. ✱81·23 and ✱84·422 have no meaning as printed, and are corrected by the authors, ✱84·422 in the
-second edition ([docs/FIDELITY.md](docs/FIDELITY.md#what-the-proofs-found-in-the-text)).
+does; for these the correction is ours. ✱81·23 and ✱84·422 have no meaning as printed. The authors' errata correct ✱81·23. The second
+edition corrects ✱84·422, as Boskovitz suggested (Linsky 2011, p. 25; see
+[docs/FIDELITY.md](docs/FIDELITY.md#what-the-proofs-found-in-the-text)).
 
 ### Part II, Section E: ✱90–✱97
 
@@ -321,21 +324,22 @@ Of Section E, "Inductive relations", all eight chapters are formalized:
 
 All 472 of their numbered propositions are proved, and seven that PM asserts without a number. 137 of the 479 have a premise on a letter that PM does
 not print; there too each premise is a theorem for relations between terms and classes of terms, and can be left out. The exceptions are eight forms
-of induction, on any function φ, with the premise that identical things have equivalent φ. Thirteen statements of ✱93 to ✱97 are corrected, and the
-correction of one of them, ✱95·46, holds for four more that have its hypothesis (✱95·47, ✱95·471, ✱95·51 and ✱95·511). Eleven of these propositions,
-as we read them, are false as printed: ✱93·132, ✱95·37, ✱95·411, ✱95·42, ✱95·43, ✱95·431, ✱95·44, ✱95·45, ✱95·62, ✱97·402, and one after ✱96·492. For
-five of them the negation of a case of the printed form is proved (`check_star93_132_as_printed` and the like). The other six, ✱95·42 to ✱95·45 and
-✱95·62, are refuted on the hypothesis that there is a relation such as that of n + 1 to n among the finite numbers, which PM does not assert
-(`check_star95_42_to_45_as_printed`, `check_star95_62_as_printed`). The second edition corrects ten of the eleven, most of them as Alfred Boskovitz
-had suggested in 1923, according to Linsky (2011), and strikes out the last, for which the correction is ours
-([docs/FIDELITY.md](docs/FIDELITY.md#what-the-proofs-found-in-the-text)).
+of induction, on any function φ, with the premise that identical things have equivalent φ. We count thirteen corrections of statements in ✱93 to ✱97.
+Four further statements, ✱95·47, ✱95·471, ✱95·51 and ✱95·511, inherit the corrected hypothesis of ✱95·46. Eleven of the thirteen, as we read them,
+are false as printed: ✱93·132, ✱95·37, ✱95·411, ✱95·42, ✱95·43, ✱95·431, ✱95·44, ✱95·45, ✱95·62, ✱97·402, and one after ✱96·492. For five of them the
+negation of a case of the printed form is proved (`check_star93_132_as_printed` and the like). The other six, ✱95·42 to ✱95·45 and ✱95·62, are
+refuted on the hypothesis that there is a relation such as that of n + 1 to n among the finite numbers, which PM does not assert
+(`check_star95_42_to_45_as_printed`, `check_star95_62_as_printed`). The second edition corrects ten of the eleven, and strikes out the last, for
+which the correction is ours ([docs/FIDELITY.md](docs/FIDELITY.md#what-the-proofs-found-in-the-text)).
 
 ### False formulas in the print
 
-In all, 42 propositions of Volume I have a false formula in the 1910 print, as we read it: in 23 the statement, in 17 a line of the
-demonstration, and ✱34·6 and ✱34·12 apart. The authors' errata correct 12 of them and the second edition 15 more; it strikes out one,
-changes ✱14·111 in the wrong place, and leaves 13 as they were. Each printed form is refuted in Lean, some under a hypothesis.
-[docs/FIDELITY.md](docs/FIDELITY.md#what-the-proofs-found-in-the-text) lists the 42 and says who corrects each.
+We count 42 propositions of Volume I in the 1910 print. On the readings and hypotheses given in
+[docs/FIDELITY.md](docs/FIDELITY.md#what-the-proofs-found-in-the-text), 23 statements are false, and 17 other demonstrations contain
+a false line. At ✱34·6 a step fails, taken alone. At ✱34·12 the braces lack z, and the equality fails if it is read as constant in z.
+Lean gives counterexamples under these readings and hypotheses. The authors' errata correct 12 of the 42 and the second edition 15
+more; it strikes out one, changes ✱14·111 in the wrong place, and leaves 13 as they were. Linsky (2011, pp. 25 and 26) lists eleven
+of the fifteen, and the one struck out, among the suggestions of Alfred Boskovitz's letter of 1923.
 
 ## Where it stands
 

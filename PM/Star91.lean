@@ -34,12 +34,12 @@ import PM.KindPowerSums
   - On R: ✱91·13, ·15, ·16, ·23, ·231, ·24, ·263, ·264, ·281, ·283, ·302, ·303, ·304, ·31, ·33, ·331, ·35, ·351, ·352,
     ·371, ·373, ·41, ·411, ·504, ·513, ·54, ·543, ·544, ·55, ·7 and ·75.
   - On x: ✱91·62 and ·74.
-  - On R and P: ✱91·42, ·421, ·521 and ·522.
-  In each the proposition implies, for some values of the other letters, that some φ! gives the letter; the other 61
-  propositions ask nothing of theirs, ✱91·17 and ✱91·171 having the premise on φ only. Without its premises none of
-  the 52 is a theorem for every Lean function in the place of the letter (the counter-models at the end, one for each
-  of the 54 letters and four for φ). For relations between terms, and terms, the premises on the letters are theorems;
-  four such cases are in `check_star91_terms`.
+  - On R and P: ✱91·42, ·421, ·521 and ·522. In each the proposition implies, for some values of the other letters, that
+    some φ! gives the letter; the other 61 propositions ask nothing of theirs, ✱91·17 and ✱91·171 having the premise on
+    φ only. Without its premises none of the 52 is a theorem for every Lean function in the place of the letter (the
+    counter-models at the end, one for each of the 54 letters and four for φ; those for φ in ✱91·371 and ✱91·373 keep
+    the premise on R). For relations between terms, and terms, the premises on the letters are theorems; four such cases
+    are in `check_star91_terms`.
 
   φ in ✱91·17, ·171, ·371 and ·373 stands for a function of a relation, and has the premise that identical relations
   have equivalent φ, as ψ has in ✱71·32.
