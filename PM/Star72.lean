@@ -419,7 +419,7 @@ variable (R : Sym V (.rel k l))
     ✱72·242. Here the implication from left to right is had at each w from `φ(R'w) . ≡ . (∃z) . zRw . φz` (✱71·33):
     where zRw, z ∈ D'R and R̆'z = w, so that φz and ψw are equivalent (`qcarryOver`). The other implication is the
     same for R̆, as in PM. φ and ψ need not take arguments of one type. In line (2) of its Dem. the print has ψ(R'w)
-    for φ(R'w), and with ψ the line does not hold for every φ and ψ. φ and ψ have the premise that identical things
+    for φ(R'w), and with ψ the line does not hold for every φ and ψ (`check_star72_243_line_2`). φ and ψ have the premise that identical things
     have equivalent φ, and equivalent ψ, which PM does not print (`not_qthm_star72_243_without_ext_φ`,
     `not_qthm_star72_243_without_ext_ψ`). -/
 theorem q72_243 [Reducibility S] {φ : Sym V k → QF V} (hφ : Kind.Ext S (Arg.el k) φ) {ψ : Sym V l → QF V}

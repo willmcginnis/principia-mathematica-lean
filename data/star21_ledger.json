@@ -92,7 +92,7 @@
    "Fact (*3.45)",
    "*21.1"
   ],
-  "note": "",
+  "note": "the print has g{phi!(x, y)} in the hypothesis, without circumflexes (p. 213)",
   "fidelity": "pm-lines+extra",
   "pm_text": "hint",
   "tacit": [

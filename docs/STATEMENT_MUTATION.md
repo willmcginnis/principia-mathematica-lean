@@ -1,7 +1,8 @@
 # Statement mutation: are statements tied to their proofs and to PM?
 
-A *mutant* is a statement with one change. The check rejected all 26,284 mutants of 2,469 statements against their
-original proof terms, and none was undecided ([Results](#results)). From ✱9 on this check makes no comparison with PM's
+A *mutant* is a statement with one change. The check rejected all 37,009 mutants of 3,345 statements against their
+original proof terms, and none was undecided ([Results](#results)). The full run had 26,284 of them, of 2,469 statements. The other 10,725
+are of ✱74, ✱80 to ✱85, ✱88 and ✱90 to ✱97, which came after it and were checked alone. From ✱9 on this check makes no comparison with PM's
 text ([below](#what-this-says-about-the-tie-to-pms-text)).
 
 There are two commands ([How to run](#how-to-run), [Where it runs](#where-it-runs)):
@@ -88,12 +89,13 @@ not show whether the helper needs the hypothesis, so the run fails if the helper
 
 - **✱1–✱5:** every `t…` and `pm2_7…` theorem with a statement `Thm (s… p q …)`, and ✱1·2–✱1·6 against
   `Thm`'s constructors. The definition `s…` is unfolded, and its formula is mutated.
-- **From ✱9 on** (✱9–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62 and ✱70–✱73 so far): the theorems concluding in `QThm` or `Thm9` whose
+- **From ✱9 on** (✱9–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70–✱74, ✱80–✱85, ✱88 and ✱90–✱97 so far): the theorems concluding in `QThm` or `Thm9` whose
   names begin `PM.q`, `PM.QL.t` or `PM.F9.f` and continue with a digit and then only digits and underscores. These include the 188
   generated lifts `QL.t…` and helpers such as `q10_11_27`, so they are not the numbered assertions that
   [PROGRESS.md](PROGRESS.md#units) counts.
 - **Not taken:** the other numbered theorems, whose name has a suffix (`q14_21_neg`, `q23_45_iff`, `F9.f9_31_printed`) or
-  stands in a namespace of its own. The full run reports 58 of them.
+  stands in a namespace of its own. So the seven propositions of ✱95 and ✱96 that PM asserts without a number (`q95_71_a`
+  and so on) have no mutants. The full run reports 58 of them.
 
 Each statement gets a fixed family of one-change mutants:
 
@@ -117,10 +119,11 @@ Each mutant gets two results:
   `Kernel.isDefEq` compares the normal forms. Otherwise the kernel checks `fun h => h` against the implication from the
   proof's type to the mutant, as for 33 of the 36 statements of ✱9 ([below](#how-a-mutant-is-compared)). The answer is *accepted*, *rejected*, or
   *not decided*, when the kernel is stopped before it has one ([below](#not-decided)).
-- **Is it a tautology?** This uses the repository's own test `F.isTaut`. It runs as compiled code in quick mode and by
+- **Is it a tautology?** This uses the repository's own test `F.isTaut`. For ✱1–✱5 it runs as compiled code in quick mode and by
   kernel reduction otherwise. From
   ✱9 on the test is run on the propositional skeleton: each subformula not built by a connective
-  (`(x).φx`, `φx`, …) becomes an atom.
+  (`(x).φx`, `φx`, …) becomes an atom. There it always runs as compiled code. Its result is a figure in the report and no
+  part of a verdict, and in the kernel the table doubles with each atom: ✱95 alone would take more than three hours.
 
 The control for each statement is the unchanged formula, rebuilt the way mutants are. The proof must check
 against it. A second seeded case is the ebook's ✱1·4: it must turn up among ✱1·4's mutants, not be a
@@ -491,8 +494,9 @@ module. In quick and full one that
 `scripts/mutation/expected.json` does not list under `undecided` makes the run fail, and so does, in `--full`,
 one listed there that is decided after all.
 
-**There are none**: 26,284 mutants and 2,469 controls of ✱1–✱5, ✱9–✱62 and ✱70–✱73 are all decided, and the list is empty
-(MEASURED, the full run on `eadb13e`, [Results](#results)).
+**There are none**: 37,009 mutants and 3,345 controls of ✱1–✱5, ✱9–✱62, ✱70–✱74, ✱80–✱85, ✱88 and ✱90–✱97 are all
+decided, and the list is empty (MEASURED, the full run on `eadb13e` and, for ✱74 and after, the runs on those chapters
+alone, [Results](#results)).
 
 What stops the kernel:
 
@@ -642,6 +646,15 @@ numbers of statements and mutants for them, and the same verdicts.
 
 ✱70 and ✱71, and then ✱72 and ✱73, were first run alone in this way too, before that full run, with the same numbers and the
 same verdicts.
+
+✱74, ✱80 to ✱85, ✱88 and ✱90 to ✱97 came after that full run. The comparison with the proof term was run on them alone, on
+normal forms: 86 statements and 869 mutants of ✱74, 75 statements and 1,249 mutants of ✱80, 18 statements and 239 mutants of
+✱81, 32 statements and 349 mutants of ✱82, 54 statements and 345 mutants of ✱83, 50 statements and 412 mutants of ✱84, 46
+statements and 437 mutants of ✱85, 43 statements and 259 mutants of ✱88, 43 statements and 264 mutants of ✱90, 113
+statements and 828 mutants of ✱91, 41 statements and 889 mutants of ✱92, 57 statements and 421 mutants of ✱93, 27 statements
+and 267 mutants of ✱94, 58 statements and 1,772 mutants of ✱95, 82 statements and 1,562 mutants of ✱96, and 51 statements
+and 563 mutants of ✱97. All were rejected and none was undecided. The term analysis of Part 1, on the whole library with
+them, finds no hypothesis unused.
 
 Mutants by operator, with the number that are tautologies:
 

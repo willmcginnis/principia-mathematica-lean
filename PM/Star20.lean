@@ -742,7 +742,8 @@ theorem q20_702 [Reducibility S] {b : Ty} (f : V b → V (Ty.pred1 a) → QF V) 
     scope. (1): PM's ✱10·311 is used for both added factors at once: ✱11·1 at (χ, θ), and ✱4·36 with ✱4·3
     twice (`qandCongrRImp`). "[✱20·1 . ✱10·35]" brings (∃χ, θ) to ✱20·01's form by ✱10·35 under (∃χ)
     (✱10·11·281). In (3), (2) is an implication, carried under (∃g) by ✱10·11·28 (PM prints
-    "✱10·11·281"). -/
+    "✱10·11·281"). In (2) the print has g!{φ!ẑ, ψ!ẑ}, functions for the classes (p. 208), and the line does not hold
+    so for every f and g if two different functions have one extension (`check_star20_703_line_2`). -/
 theorem q20_703 [Reducibility S] {a' : Ty} (f : V (Ty.pred1 a) → V (Ty.pred1 a') → QF V) :
     QThm S (ex (τ := Ty.pred2 (Ty.pred1 a) (Ty.pred1 a')) fun g =>
       fiff2 (fun φ ψ => cls (pf φ) fun χ => cls (pf ψ) fun θ => f χ θ)

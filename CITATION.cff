@@ -25,11 +25,10 @@ abstract: >-
   docs/PROGRESS.md; and, of Part II, identity and diversity as relations,
   unit classes, 1 as the class of all unit classes, and cardinal and ordinal
   couples (✱50–✱56), sub-classes, sub-relations and membership as a
-  relation (✱60–✱62), one-many, many-one and one-one relations (✱70–✱72),
-  and the similarity of classes, with the Schröder-Bernstein theorem (✱73).
-  Some propositions have a premise that PM does not print;
-  docs/FIDELITY.md lists them.
-authors:
+  relation (✱60–✱62), one-many, many-one and one-one relations (✱70–✱72, ✱74), the similarity of
+  classes, with the Schröder-Bernstein theorem (✱73), selections and the multiplicative axiom
+  (✱80–✱85, ✱88), and inductive relations (✱90–✱97). Some propositions have a premise that PM does
+  not print; docs/FIDELITY.md lists them. authors:
   - family-names: McGinnis
     given-names: Will
 repository-code: "https://github.com/willmcginnis/principia-mathematica-lean"

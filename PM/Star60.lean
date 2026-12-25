@@ -446,7 +446,8 @@ theorem q60_52 [Reducibility S] (κ : Sym V (.cls (.cls k))) {β : Sym V (.cls k
 /-- ✱60·53 `⊢ : β ⊂ p'κ . ≡ . β ∈ p'Cl''κ`. PM's Dem., but that for ✱40·41, ✱60·14 and the step from Cl'γ to its class,
     ✱40·1 and ✱37·63 for a relation that belongs to a function are used (`KRel.partProduct`). β has the premise that
     some φ! gives it, which PM does not print; it is for the implication from left to right
-    (`not_qthm_star60_53_without_given`). Nothing is asked of κ. -/
+    (`not_qthm_star60_53_without_given`). Nothing is asked of κ. In the last line the print has γ for β (p. 410), which
+    the authors correct, and is false so (`check_star60_53_last_line`). -/
 theorem q60_53 [Reducibility S] (κ : Sym V (.cls (.cls k))) {β : Sym V (.cls k)} (hβ : QThm S (symGiven β)) :
     QThm S (iff (β ⊂ₖ pʻκ) (β ∈ₖ pʻ𝐂𝐥ₖ ʻʻₖ κ)) :=
   qiffTrans (q40_15 κ β) (qrelCl.partProduct qextSubL κ hβ)

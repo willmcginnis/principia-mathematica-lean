@@ -166,9 +166,10 @@ structure in which everything is true that follows from the system with the gran
 
 The propositions of ✱89 are taken for relations between individuals. The entries named `anc_` hold for arguments of every type. The "not
 both" for T and the "no" for ✱89·29, ✱89·33 and ✱89·34 are collected in `NoOrderEnough`, and proved for `sysOrders` and `sysMatrices` too.
-The files are in `PM/WithoutRed/Induction/`. ✱89 and ✱90 are not formalized here as chapters; R∗ₖ is written out as in ✱90·111. No theorem
-named on this page uses an axiom of Lean. The step from the notation of *Principia* to the systems is argued, not proved, as in
-[the map](REDUCIBILITY_MAP.md#from-pms-notation-to-these-systems).
+The files are in `PM/WithoutRed/Induction/`. ✱89 is not formalized here as a chapter. ✱90 is, with the axiom of reducibility
+([PM/Star90.lean](../PM/Star90.lean); induction is ✱90·112, `q90_112`). R∗ₖ is written out as in ✱90·111. No theorem named on this page
+uses an axiom of Lean. The step from the notation of *Principia* to the systems is argued, not proved, as in [the
+map](REDUCIBILITY_MAP.md#from-pms-notation-to-these-systems).
 
 </details>
 

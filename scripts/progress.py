@@ -113,7 +113,23 @@ SUBJECT = {2: "immediate consequences of the primitive propositions", 3: "the lo
            70: "relations whose classes of referents and of relata belong to given classes",
            71: "one-many, many-one and one-one relations",
            72: "miscellaneous propositions concerning one-many, many-one and one-one relations",
-           73: "similarity of classes"}
+           73: "similarity of classes",
+           74: "one-many and many-one relations with limited fields",
+           80: "elementary properties of selections",
+           81: "selections from many-one relations",
+           82: "selections from relative products",
+           83: "selections from classes of classes",
+           84: "classes of mutually exclusive classes",
+           85: "miscellaneous propositions on selections",
+           88: "conditions for the existence of selections",
+           90: "the ancestral relation",
+           91: "powers of a relation",
+           92: "powers of one-many and many-one relations",
+           93: "inductive analysis of the field of a relation",
+           94: "powers of relative products",
+           95: "the equi-factor relation",
+           96: "the posterity of a term",
+           97: "analysis of the field of a relation into families"}
 
 # Chapters that the tables count by ✱10's method but that are also formalized by their own method, which the
 # tables do not count: the directory, the ledger and the page that reports the results by that method. Shown
@@ -384,6 +400,7 @@ def compute(lists=None):
     # the wider unit of RedCheck.lean and StyleCheck.lean (their `isPMProp`): the public declarations named
     # PM.q<s> with s starting with a digit, and every PM.QL.<s>; each sorted into the units of docs/PROGRESS.md
     unit = {"lifted": 0, "assertions": 0, "proved": 0, "restated": 0, "Pp": 0, "rules_in_words": 0, "other": []}
+    unproved = []
     for f, s in src.items():
         for name, _ in declared(s):
             parts = name.split(".")
@@ -395,10 +412,17 @@ def compute(lists=None):
             i = f"*{mm.group(1)}.{mm.group(2)}" if mm else None
             if c == "assertion":
                 unit["assertions"] += 1
-                unit["proved" if i in proved else "restated" if i in restated else "other"] += 1
+                if i in proved: unit["proved"] += 1
+                elif i in restated: unit["restated"] += 1
+                else: unproved.append(lbl(i))
             elif c == "Pp": unit["Pp"] += 1
             elif c == "rule/prose": unit["rules_in_words"] += 1
             else: unit["other"].append(name)
+    if unproved:
+        log.error(f"{LEAN_REF} states {len(unproved)} assertions that it does not prove ({', '.join(unproved[:3])}, ...), "
+                  "and cannot be measured. If it was chosen for a release, a newer release's heading in CHANGELOG.md "
+                  "is not committed yet: commit that heading, then run python3 scripts/progress.py --update")
+        sys.exit(2)
     unit["helpers"] = len(unit.pop("other"))
     unit["total"] = unit["lifted"] + unit["assertions"] + unit["Pp"] + unit["rules_in_words"] + unit["helpers"]
     assert unit["assertions"] == unit["proved"] + unit["restated"], unit
@@ -617,7 +641,23 @@ PARTS = [("Propositional logic", (1, 2, 3, 4, 5), "range"),
          ("Relations with referents and relata in given classes", (70,), "chapters"),
          ("One-many, many-one and one-one relations", (71,), "chapters"),
          ("Miscellaneous propositions on one-many, many-one and one-one relations", (72,), "chapters"),
-         ("Similarity of classes", (73,), "chapters")]
+         ("Similarity of classes", (73,), "chapters"),
+         ("One-many and many-one relations with limited fields", (74,), "chapters"),
+         ("Elementary properties of selections", (80,), "chapters"),
+         ("Selections from many-one relations", (81,), "chapters"),
+         ("Selections from relative products", (82,), "chapters"),
+         ("Selections from classes of classes", (83,), "chapters"),
+         ("Classes of mutually exclusive classes", (84,), "chapters"),
+         ("Miscellaneous propositions on selections", (85,), "chapters"),
+         ("Conditions for the existence of selections", (88,), "chapters"),
+         ("The ancestral relation", (90,), "chapters"),
+         ("Powers of a relation", (91,), "chapters"),
+         ("Powers of one-many and many-one relations", (92,), "chapters"),
+         ("Inductive analysis of the field of a relation", (93,), "chapters"),
+         ("Powers of relative products", (94,), "chapters"),
+         ("The equi-factor relation", (95,), "chapters"),
+         ("The posterity of a term", (96,), "chapters"),
+         ("Analysis of the field of a relation into families", (97,), "chapters")]
 WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
 
 

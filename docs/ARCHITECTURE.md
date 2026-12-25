@@ -510,7 +510,7 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
 - `PM/Star41.lean`, `PM/Star42.lean`, `PM/Star43.lean`: products and sums of classes of relations, the miscellaneous propositions on
   products and sums, and the relations of a relative product to its factors. ṗ'λ, ṡ'λ and R ‖ S (✱41·01, ✱41·02, ✱43·01) are
   macros, for relations of things of any kinds. All 89 numbered propositions are proved.
-  - ✱43·491 is stated with β for the printed α, a correction of our own; the printed statement is refuted
+  - ✱43·491 is stated with the second edition's β for the printed α, as Boskovitz suggested; the printed statement is refuted
     (`not_qthm_star43_491_printed`).
   - 19 of the 89 have the premise that a predicative function gives a real letter, each with a counter-model without it
     ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)). ✱41·1 and those of ✱43 but ✱43·31 to ✱43·312 are theorems
@@ -631,6 +631,90 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   - ✱73·511 has the authors' correction.
   - 41 of the 74 have a condition on one or two letters, and each letter has a counter-model without it. The Schröder-Bernstein
     theorem has none.
+- `PM/KindLimits.lean`: for ✱74·1 to ✱74·531, relations with limited fields: α ↿ Q ↾ β if Q''β is contained in α, or Q̆''α in β
+  (`qbothOfCdom`, `qbothOfDom`); ✱72·57 for the class that D'Q or ᗡ'Q is (`qreturnDom`, `qreturnCdom`); and ✱35·66, ✱37·321 and
+  ✱37·322 for things of any kind.
+- `PM/KindCorrelates.lean`: for ✱74·6 to ✱74·843, correlators of classes of relations, and sums of classes: when (β ∪ γ) ↿ R and
+  (s'κ) ↿ R are in 1 → Cls (`qtwoOne`, `qsumApartOne`), and A ↾ λ as a correlator of A''λ with λ (`qsameCorr`, from ✱73·28).
+- `PM/Star74.lean`: all 86 numbered propositions of ✱74, for relations between things of any two kinds. It defines no sign of PM's.
+  - Most of the propositions come in pairs, for 1 → Cls and for Cls → 1. Some of the second are had from the first with R̆ for R
+    (`qmanyTurnDom`, `qmanyTurnCdom`), and the others by like lines.
+  - ✱74·511 has β ↿ P̆ for the print's P̆ ↾ β. Line (1) of the Dem. of ✱74·774 is true, but is not what line (3) needs
+    (`check_star74_774_line_1`). In that of ✱74·84 the equivalence from which line (3) starts does not hold from right to left for
+    every x and z (`check_star74_84_line_3`), and it is used from left to right.
+  - "Hp ✱74·76" in ✱74·761 is read as the first two factors of that hypothesis (`check_star74_761_whole_hp`).
+  - 30 of the 86 have a condition on one or two letters. Each letter has a counter-model without its condition, which keeps the
+    condition on the other letter where there are two.
+- `PM/KindSubrelations.lean`: for ✱80 and ✱81, ✱33·263 and ✱33·264 for the classes that D'R and ᗡ'R are, ι'x under a hypothesis, and
+  ∃!(ιμ)(Φμ) for any description.
+- `PM/KindLimitSums.lean`: for ✱80·1 to ✱80·69, inference under a hypothesis (products, cases, refutation, existence), and limited
+  relations and their sums under one: R ↾ (β ∪ γ), and P ⊍ Q limited to a class with no member in ᗡ'Q.
+- `PM/KindRemainders.lean`: for ✱80·7 to ✱80·94 and ✱81, classes and relations less a part of them.
+- `PM/Star80.lean`: P_Δ (✱80·01), a relation of classes of relations to classes, is the macro `P𝚫ₖ`, for a relation P between things
+  of any two kinds. All 75 numbered propositions of ✱80 are proved.
+  - The class that P_Δ'κ is, R̂(R ∈ 1 → Cls . R ⪽ P . ᗡ'R = κ), is `symSelectionCls P κ`. `qselsMem` says that R ∈ P_Δ'κ is
+    equivalent to membership of it, if some predicative function gives P. Most of the proofs work with that class under a hypothesis.
+  - The factor y ∈ κ of ✱80·4 is not used (`check_star80_4_without_factor`).
+  - 37 of the 75 have a condition on one, two or three letters. Each letter has a counter-model, to the proposition without any of its
+    conditions.
+- `PM/Star81.lean`: all 18 numbered propositions of ✱81, on selections from κ when P ↾ κ is many-one. It defines no sign of PM's.
+  - Most of them are had from two lemmas: for x in D'R, yR̆x is equivalent to y ∈ κ . xPy (`qselsAtDom`), and R is
+    (D'R) ↿ P ↾ κ (`qselsIsLim`).
+  - ✱81·23 has the authors' correction. Eight of the 18 have a condition on two or three letters, with counter-models as in ✱80.
+- `PM/KindProductSteps.lean` and `PM/KindProductMaps.lean`: for ✱82, relative products and images under a hypothesis.
+- `PM/Star82.lean`: all 32 numbered propositions of ✱82, on selections from P | Q. It defines no sign of PM's.
+  - ✱82·23, ✱82·231, ✱82·41 and ✱82·411 are false as printed. They are stated with 1 → 1 for Cls → 1, and `check_star82_23_as_printed` and
+    three theorems like it refute the printed forms.
+  - 27 of the 32 have a condition on one or two letters, and there are counter-models as in ✱80.
+- `PM/KindTypeClasses.lean`: t'x, t₀'α, t₁'κ and t₁₀'α (✱63·01, ✱63·02, ✱63·03 and ✱64·021), for ✱83·8 and ✱83·81. It has no proposition of ✱63
+  or ✱64.
+- `PM/KindSelectedClasses.lean`: for ✱83, classes and domains under a hypothesis.
+- `PM/Star83.lean`: all 54 numbered propositions of ✱83, on ∈_Δ'κ. It defines no sign of PM's.
+  - ✱83·54, ✱83·56, ✱83·57 and ✱83·73 hold without their factor κ ∩ λ = Λ (`check_star83_54_without_factor` and the like).
+  - 27 of the 54 have a condition on one or two letters, and there are counter-models as in ✱80.
+- `PM/KindExclusiveImages.lean`: for ✱84, membership and images under a hypothesis.
+- `PM/Star84.lean`: Cls² excl, Cl excl'γ and Cls ex² excl (✱84·01, ✱84·02 and ✱84·03), and all 50 numbered propositions of ✱84. ✱84·422 has the
+  correction of the second edition. 20 of the 50 have a condition on one or two letters, and there are counter-models as in ✱80.
+- `PM/KindRelationSums.lean`, `PM/KindCoupleClasses.lean` and `PM/KindSubclassSelections.lean`: for ✱85, the sums ṡ'λ of classes of relations, classes
+  and relations that nothing gives, and classes of referents.
+- `PM/Star85.lean`: P ↧ y (✱85·5) and all 46 numbered propositions of ✱85. ✱85·72 is false as printed, and is stated with λ for the first β
+  (`check_star85_72_as_printed`). 27 of the 46 have a condition on one or two letters, and there are counter-models as in ✱80.
+- `PM/KindMultipliable.lean`: for ✱88, three lemmas on x ∈ ᗡ'R . α = R⃗'x ∪ ι'x and the like as functions.
+- `PM/Star88.lean`: Rel Mult, Cls² Mult and Mult ax (✱88·01, ✱88·02 and ✱88·03), and all 43 numbered propositions of ✱88. `symMultAx k` is the
+  multiplicative axiom for classes of classes of things of the kind k. It is a formula, which stands as a hypothesis where PM uses it.
+  - ✱88·33 to ✱88·39 are stated as products of two implications, each with the kind for which its half of the proof uses Mult ax.
+  - 9 of the 43 have a condition on one letter, and there are counter-models as in ✱80.
+- `PM/KindHereditary.lean` and `PM/KindAncestrySteps.lean`: for ✱90, classes that are hereditary for a relation, for things of any kind.
+- `PM/Star90.lean`: R_✱ (✱90·01) and all 43 numbered propositions of ✱90. Some predicative function gives R_✱, whatever R is.
+  - ✱90·112 is induction, for any φ of which identical things have equivalent φ.
+  - 15 of the 43 have a condition, on one or two letters or on φ, and there are counter-models as in ✱80.
+- `PM/KindPowerSteps.lean` and `PM/KindPowerSums.lean`: for ✱91, images and sums of relations under a hypothesis.
+- `PM/Star91.lean`: R_st, R_ts, Pot'R, Potid'R and R_po (✱91·01 to ✱91·05), and all 113 numbered propositions of ✱91. R_ts is R_✱ of ✱90 for the relation
+  | R between relations. Pot'R and Potid'R are descriptions, with the proposition for their scope.
+  - 52 of the 113 have a condition on one or two letters or on φ, and there are counter-models as in ✱80.
+- `PM/KindOneManyPowers.lean`: for ✱92, converses of products, and products with the converse of a one-many relation.
+- `PM/Star92.lean`: all 41 numbered propositions of ✱92, none with a condition. ✱92·13, ✱92·131 and ✱92·144 to ✱92·147 hold without a factor of their
+  hypotheses (`check_star92_144_without_factor` and the like).
+- `PM/KindGenerations.lean`: for ✱93, differences and products of classes as functions, and two relations for the refutations.
+- `PM/Star93.lean`: B, min_P, max_P and gen'P (✱93·01 to ✱93·03), and all 57 numbered propositions of ✱93.
+  - ✱93·132 is false as printed, as we read it, and is stated with the factor C'P (`check_star93_132_as_printed`).
+  - 25 of the 57 have a condition on one or two letters, and there are counter-models as in ✱80.
+- `PM/KindPowerProducts.lean`: for ✱94 and ✱95, the relative product as a function of one factor.
+- `PM/Star94.lean`: all 27 numbered propositions of ✱94, none with a condition.
+- `PM/KindEqualFactors.lean`: for ✱95, equal factors and domains under a hypothesis.
+- `PM/Star95.lean`: P ✱ Q (✱95·01), all 58 numbered propositions of ✱95, and two that have no number (`q95_71_a`, `q95_71_b`).
+  - Eight are false as printed, as we read them, and are stated as the second edition has them. ✱95·42 to ✱95·45 and ✱95·62 are refuted on the
+    hypothesis that there is a relation such as that of n + 1 to n (`check_star95_42_to_45_as_printed`, `check_star95_62_as_printed`).
+  - 11 of the 60 have a condition, on one or two letters or on φ, and there are counter-models as in ✱80.
+- `PM/KindPosterity.lean` and `PM/KindJunctions.lean`: for ✱96, images and descriptions under a hypothesis.
+- `PM/Star96.lean`: I_R'x and J_R'x (✱96·01 and ✱96·02), all 82 numbered propositions of ✱96, and five that have no number. 20 of the 87 have a
+  condition on one or two letters, and there are counter-models as in ✱80.
+- `PM/Star97.lean`: R⃡'x (✱97·01) and all 51 numbered propositions of ✱97. ✱97·402 is false as printed, as we read it, and is stated with x ∈ D'R
+  (`check_star97_402_as_printed`). 14 of the 51 have a condition on one or two letters, and there are counter-models as in ✱80.
+- `PM/AsPrinted.lean`: twenty places of ✱14 to ✱74 in the 1910 print are examined. Counterexamples are given under the stated readings and
+  hypotheses, including a step taken alone at ✱34·6 and the strict reading of the dots at ✱55·42. Each printed formula is a definition
+  (`QF.printed…`), and a check theorem refutes it at particular values of its letters. `PM/AsPrinted90.lean` has the same for six lines of
+  Dem.s of ✱91 to ✱97.
 - `PM/Trap.lean`: two degenerate variable families at which every formula is a theorem
   ([SEMANTICS.md](SEMANTICS.md)), with ✱12·1, and at the one-element family also with comprehension alone
   (`trap_unit_compr`).

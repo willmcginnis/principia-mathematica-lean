@@ -797,7 +797,7 @@
               "size": "L",
               "size_reason": "Typical ambiguity and relative types become central here.",
               "status": "in progress",
-              "status_note": "✱60 (the classes contained in a class), ✱61 (the relations contained in a relation), ✱62 (∈ as a relation), ✱70 (relations with referents and relata in given classes), ✱71 (one-many, many-one and one-one relations), ✱72 (more on them, with the principle of abstraction) and ✱73 (similarity, with the Schröder-Bernstein theorem) are done, for things of any kind, in PM/Star60.lean, PM/Star61.lean, PM/Star62.lean, PM/Star70.lean, PM/Star71.lean, PM/Star72.lean and PM/Star73.lean: 489 propositions, 184 of them with a premise on a real letter that PM does not print, each letter with a counter-model without it, and ✱72·14 with the condition on ♀ of ✱38 (docs/FIDELITY.md). Still to do: ✱63 to ✱65 (relative types) and ✱74 (one-many and many-one relations with limited fields).",
+              "status_note": "✱60 (the classes contained in a class), ✱61 (the relations contained in a relation), ✱62 (∈ as a relation), ✱70 (relations with referents and relata in given classes), ✱71 (one-many, many-one and one-one relations), ✱72 (more on them, with the principle of abstraction), ✱73 (similarity, with the Schröder-Bernstein theorem) and ✱74 (one-many and many-one relations with limited fields) are done, for things of any kind, in PM/Star60.lean, PM/Star61.lean, PM/Star62.lean, PM/Star70.lean, PM/Star71.lean, PM/Star72.lean, PM/Star73.lean and PM/Star74.lean: 575 propositions, 214 of them with a premise on a real letter that PM does not print, each letter with a counter-model without it, and ✱72·14 with the condition on ♀ of ✱38 (docs/FIDELITY.md). Still to do: ✱63 to ✱65 (relative types).",
               "hard_deps": [
                 "v1-40-56"
               ],
@@ -841,7 +841,8 @@
               "short": "✱80–✱88",
               "size": "M",
               "size_reason": "Selections and ✱88's multiplicative axiom, carried as an explicit hypothesis as PM states it.",
-              "status": "not started",
+              "status": "done",
+              "status_note": "✱80 to ✱85 and ✱88 are done, for things of any kind, in PM/Star80.lean to PM/Star88.lean: elementary properties of selections, selections from many-one relations, from relative products and from classes of classes, classes of mutually exclusive classes, miscellaneous propositions, and the multiplicative axiom, which stands as a hypothesis in the formulas. That is 318 propositions, 155 of them with a premise on a real letter that PM does not print, each letter with a counter-model without it. Five, as we read them, are false as printed and are corrected (docs/FIDELITY.md).",
               "hard_deps": [
                 "v1-60-74"
               ],
@@ -875,7 +876,8 @@
               "short": "✱90–✱97",
               "size": "L",
               "size_reason": "The ancestral and induction in ramified types; the base for Vol II and Appendix B.",
-              "status": "not started",
+              "status": "done",
+              "status_note": "✱90 to ✱97 are done, for things of any kind, in PM/Star90.lean to PM/Star97.lean: the ancestral relation, powers of a relation, generations, powers of relative products, the equi-factor relation, the posterity of a term, and families. That is 472 propositions and seven without a number, 137 of the 479 with a premise that PM does not print, each letter with a counter-model. Eleven, as we read them, are false as printed and are corrected (docs/FIDELITY.md).",
               "status_note": "Some properties of the ancestral with classes of one order are proved already, in PM/WithoutRed/Induction/.",
               "hard_deps": [
                 "v1-60-74",
@@ -2632,7 +2634,7 @@
               "size": "S",
               "size_reason": "Extends RedCheck and AllAxioms, which exist; kept up per chapter.",
               "status": "in progress",
-              "status_note": "Reducibility tags exist for ✱2–✱5, ✱9–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62 and ✱70–✱73 of ✱10's method (RedCheck.lean); ✱9's own method is not yet among them; which of the tagged propositions of ✱12–✱25 and ✱30–✱38 need it, and which have another proof, is in docs/REDUCIBILITY_MAP.md and docs/REDUCIBILITY_MAP_RELATIONS.md; infinity and choice are added as the volumes reach them.",
+              "status_note": "Reducibility tags exist for ✱2–✱5, ✱9–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70–✱74, ✱80–✱85, ✱88 and ✱90–✱97 of ✱10's method (RedCheck.lean); ✱9's own method is not yet among them; which of the tagged propositions of ✱12–✱25 and ✱30–✱38 need it, and which have another proof, is in docs/REDUCIBILITY_MAP.md and docs/REDUCIBILITY_MAP_RELATIONS.md; infinity and choice are added as the volumes reach them.",
               "hard_deps": [],
               "soft_deps": [],
               "order": "by dependency",

@@ -163,17 +163,49 @@ CONDITIONS = [
 ]
 # lemmas with a hypothesis that no condition covers. Their descriptions were compared with it by a reader
 READ = set("""
-    KIs.eq KIs.eqL KIs.eqR KIs.outL KRel.partDown KRel.partJoin KRel.partJoinIn KRel.partNone KRel.partOnly
-    KRel.partSelf Kind.IsKind.descPut Kind.qimpAll Kind.qimpEx qacrossAt qandCongrL qandIffCongr qandMono qbackAt
-    qbackFn qcaseIn qcdomPut qchainAbove qchainApart qchainBack qchainCover qchainDom qchainLeast qchainNone
-    qchainRest qchainSim qchainSmaller qchainTurn qchainWhole qcomp qconvOne qcorrImgL qcorrImgR qcorrIn qcorrL
-    qcorrOne qcorrSubL qcorrTurn qcoupleMono qdisjointOf qdomOver qdomPut qdomsSim qepsOne qexDivers qfourCases
-    qiffNeg qimgBeyond qimgCorr qimgCorrIn qimgIn qimgNullOff qimgReturn qimgReturnSub qimgSubCdom qimgSubDom
-    qimpIffCongr qimpIffTrans qimpIffTransL qimpIffTransR qimpImpTrans qinterAll qinvUnit qlimCorr qlimCorrDom
-    qlimOneOne qlimOneOneDom qlimSim qlimSimDom qmpIff qmprIff qnegUnder qnullPut qoneBoth qoneClsSub qoneClsSubR
-    qoneGives qoneGivesR qoneL qoneR qonlyFirst qorIffCongr qparLeft qparRight qpartAt qprodPutR qprodReturn
-    qprodReturnAll qput qrlSubsets qsameImg qsameImgIff qsameSub qsidedJoin qsidedLinks qsimOf qsubTrans qsumCorr
-    qsym24_411 qsym24_48 qsym33_18 qsymEqSymm qthreeOfFour qunderBoth qunionAll
+    KIs.eq KIs.eqL KIs.eqR KIs.out KIs.outL KRel.partDown KRel.partJoin KRel.partJoinIn KRel.partNone KRel.partOnly
+    KRel.partSelf Kind.IsKind.descPut Kind.qimpAll Kind.qimpAndIffCongr Kind.qimpEx qabsurd qacrossAt qallPowBase
+    qallPowId qallPowLift qallPowTake qancCdomTest qancCover qancDistinct qancDomTest qancInd qancIndBack qancLeft
+    qancPowerOut qancRight qancSelf qancStep qancStepBack qancTake qancTakeBack qancTrans qancestralGiven qandCongrL
+    qandCongrR qandIffCongr qandMono qapart qapartLess qapartSame qapartSub qbackAt qbackCompl qbackFn qbackLim
+    qbackProdAt qbackProdImage qbegSim qbothOfCdom qbothOfDom qcaseIn qcases qcdomHas qcdomOver qcdomPut qchainAbove
+    qchainApart qchainBack qchainCover qchainDom qchainLeast qchainNone qchainPut qchainRest qchainSim qchainSmaller
+    qchainTurn qchainWhole qclash qcommuteLimit qcommuteRpo qcomp qconvIn qconvOne qconvOut qconvSplit qcorrImgL
+    qcorrImgR qcorrIn qcorrL qcorrOne qcorrSubL qcorrTurn qcoupleExcl qcoupleMono qded qdescHas qdescHasOut
+    qdiffOther qdisjointOf qdomHas qdomOver qdomOverAny qdomPut qdomsIn qdomsOut qdomsSim qdomsUnionIn qepsOne
+    qeqTake qeqTransUnder qequiApply qequiBack qequiCdoms qequiCorrCdom qequiCorrDom qequiDoms qequiFactor
+    qequiFactors qequiGenSim qequiInd qequiLess qequiLessAt qequiNotR qequiPart qequiSameCdom qequiSameDom
+    qequiSameL qequiSameR qequiSim qequiStep qequiSumOne qequiSwap qequiTwice qexDivers qexclMany
+    qexclNonemptyReferents qexclOut qexclReferents qexclSame qfactorBegLeft qfactorBegRight qfactorCdomSub
+    qfactorGeneration qfactorLeft qfactorMissLeft qfactorMissRight qfactorRight qfactorTurn qfamAll qfamBeg
+    qfamEndValue qfamFullDom qfamGenClosed qfamGenImg qfamImgSub qfamLoopAt qfamLoopPass qfamNonemptyRecip
+    qfamOfMember qfamRecip qfamSame qfamSingle qfamStepDom qfamStepSel qfieldCdomEq qfieldDomEq qfieldLeft
+    qfieldMono qfieldRight qforwardImage qfourCases qgenAnc qgenImage qgenIn qgenIsDom qgenIsField qhalf qhalfR
+    qherCompl qherTake qiffIn qiffNeg qiffUnder qimgBeyond qimgCorr qimgCorrIn qimgIdSum qimgIn qimgMono qimgNullOff
+    qimgReturn qimgReturnSub qimgSplit qimgSubCdom qimgSubDom qimpIffCongr qimpIffTrans qimpIffTransL qimpIffTransR
+    qimpImpTrans qimpMpH qinterAll qinvUnit qjoinCancel qjoinL qjoinOut qjoinR qjoinedIn qjunctionAhead
+    qjunctionAncSplit qjunctionBefore qjunctionBoth qjunctionEnter qjunctionLoop qjunctionNext qjunctionPair
+    qjunctionPrev qjunctionSingle qjunctionVia qlaterCdom qlessBack qlessIn qlessNot qlessSum qlimAll qlimAllDom
+    qlimAtField qlimCdom qlimCorr qlimCorrDom qlimL qlimOneOne qlimOneOneDom qlimOther qlimR qlimShort qlimSim
+    qlimSimDom qloopAt qloopPowers qmanyOut qmeetIn qmeetL qmeetPart qmeetR qminApart qminNext qminPower qmpIff
+    qmprIff qmultGraph qmultIn qmultOut qnamedGiven qnegUnder qnullPut qoneBoth qoneClsSub qoneClsSubR qoneGives
+    qoneGivesR qoneL qoneOut qoneR qonlyFirst qorCongr qorIffCongr qorOut qparCorr qparLeft qparRight qpartAt
+    qpartsMem qpartsOut qpostCases qpostCompare qpostNoCycle qpostRestrict qpostRestrictedField qpostSides
+    qpotFactor qpotIn qpotLeftImage qpotLift qpotOut qpotToId qpotidBothSub qpotidField qpotidOut
+    qpotidRightId qpotidSub qpowerRange qprodIn qprodLimitEq qprodManyLim qprodMono qprodOneLim qprodOut qprodPutL
+    qprodPutR qprodReturn qprodReturnAll qprodSubCdom qput qrJoinL qrJoinOut qrJoinR qrMeetL qrSubL qrSubR qrSubTake
+    qrSubTrans qrefCommute qrefPower qrefSplit qrefute qrelProductImage qrlSubsets qrpoIn qsameImg qsameImgIff
+    qsameSides qsameSub qselRelAt qselectingGraph qselsAdd qselsApart qselsArg qselsArgSub qselsAtDom qselsBack
+    qselsBackR qselsByRefs qselsCdom qselsDomEq qselsDomainsOfImage qselsDrop qselsFactor qselsFactors qselsFromDom
+    qselsGivenCls qselsGivenRel qselsHalf qselsImgIn qselsIsLim qselsIsPair qselsLeft qselsLeftReturn qselsLess
+    qselsLessValue qselsLim qselsLimit qselsMake qselsMany qselsMeetOne qselsMid qselsMinus qselsMove qselsOfCls
+    qselsOnUnits qselsOne qselsOver qselsPair qselsPart qselsProd qselsProdDom qselsProdImage qselsRest
+    qselsReturnFull qselsSame qselsSplit qselsSub qselsSum qselsSumOf qselsSumsApart qselsSwap qselsThrough
+    qselsTurn qselsTwoHas qselsTwoIs qselsTwoOut qselsUnitOut qselsValue qselsValueIs qselsVia qselsViaIn
+    qselsViaMem qselsViaOut qselsWhole qsidedJoin qsidedLinks qsimOf qstCommute qstInd qsubBothPut qsubFieldClass
+    qsubMeet qsubNamed qsubOfEq qsubTake qsubTrans qsumCorr qsumDomsAll qsumDomsOut qsumLess qsumSelCdom qsumSelOut
+    qsym24_411 qsym24_48 qsym33_18 qsymEqSymm qsymEqTrans qthreeOfFour qtsCommute qtsConv qtsCriterion qtsFactor
+    qtsIdSubAnc qtsImageId qtsInd qturnUnder qturnedBeg qturnedGen qtypeOf qunderBoth qunionAll qvaluesPass qweak
 """.split())
 
 

@@ -32,7 +32,7 @@ import PM.Models.Finite
 import PM.Models.OwnVariables
 import PM.Models.Cohen
 import PM.Models.Graded
--- ✱12–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70–✱73
+-- ✱12–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70–✱74, ✱80–✱85, ✱88, ✱90–✱97
 import PM.Star12
 import PM.Star13
 import PM.Star14
@@ -82,6 +82,49 @@ import PM.Star71
 import PM.KindImages
 import PM.Star72
 import PM.Star73
+import PM.KindLimits
+import PM.KindCorrelates
+import PM.Star74
+import PM.KindSubrelations
+import PM.KindLimitSums
+import PM.KindRemainders
+import PM.Star80
+import PM.Star81
+import PM.KindProductSteps
+import PM.KindProductMaps
+import PM.Star82
+import PM.KindTypeClasses
+import PM.KindSelectedClasses
+import PM.Star83
+import PM.KindExclusiveImages
+import PM.Star84
+import PM.KindRelationSums
+import PM.KindCoupleClasses
+import PM.KindSubclassSelections
+import PM.Star85
+import PM.KindMultipliable
+import PM.Star88
+import PM.KindHereditary
+import PM.KindAncestrySteps
+import PM.Star90
+import PM.KindPowerSteps
+import PM.KindPowerSums
+import PM.Star91
+import PM.KindOneManyPowers
+import PM.Star92
+import PM.KindGenerations
+import PM.Star93
+import PM.KindPowerProducts
+import PM.Star94
+import PM.KindEqualFactors
+import PM.Star95
+import PM.KindPosterity
+import PM.KindJunctions
+import PM.Star96
+import PM.Star97
+-- formulas of ✱14 to ✱74, and lines of Dem.s of ✱91 to ✱97, that are false in the print of 1910, each refuted
+import PM.AsPrinted
+import PM.AsPrinted90
 -- order checker, golden tests, degenerate families, exotic terms in the predicative fragment, and what
 -- ✱13·101 needs there for functions built from predicative functions of individuals
 import PM.Orders
@@ -152,7 +195,7 @@ import PM.Types.RowsOfSigns
 import PM.Types.RowsCompared
 /-!
   Entry file for Volume I of Principia Mathematica (1910): ✱1–✱97, as far as built (✱1–✱5, ✱9–✱14,
-  ✱20–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70–✱73, all but a few propositions). It imports the propositional part, the quantifier base, the
+  ✱20–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70–✱74, ✱80–✱85, ✱88, ✱90–✱97, all but a few propositions). It imports the propositional part, the quantifier base, the
   opt-in rules (PM/Rules/), the styles of predicativity (PM/Pred/), the named systems, the semantics, the
   chapters, and results about the system, among them those on the other forms of the axiom of
   reducibility (PM/Reducibility/) and on types (PM/Types/). Volumes II and III will get their own entry
