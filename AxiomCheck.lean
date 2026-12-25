@@ -8602,6 +8602,7 @@ import PM
 #print axioms PM.WithoutRed.Frm.lvl
 #print axioms PM.WithoutRed.presupposes_lowestOrder
 #print axioms PM.WithoutRed.presupposes_within
+#print axioms PM.WithoutRed.presupposed_orders
 #print axioms PM.WithoutRed.View.const_of_ord
 #print axioms PM.WithoutRed.view_term
 #print axioms PM.WithoutRed.view_list
@@ -8664,6 +8665,7 @@ import PM
 #print axioms PM.WithoutRed.rep_opImg
 #print axioms PM.WithoutRed.descCls_of
 #print axioms PM.WithoutRed.lettered_within
+#print axioms PM.WithoutRed.lettered_orders
 #print axioms PM.WithoutRed.pred_38_3
 #print axioms PM.WithoutRed.pred_38_22
 #print axioms PM.WithoutRed.pred_38_23
