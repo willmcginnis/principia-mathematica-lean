@@ -5,8 +5,9 @@ import PM.Star73
 
   α ↿ Q ↾ β as a function of α and of β, and when α ↿ Q or Q ↾ β is the same relation; the way back from an image,
   ✱72·57 for the class that D'Q is and for its like with ᗡ'Q; ✱35·66 and ✱37·322 for things of any kind; D'(Q_∈);
-  R̆'R'y. `qdomOver` (PM/Star73.lean) has ✱37·321 only for a T whose converse domain is of the kind of the domain of R;
-  `qdomOverAny` has it for any T. No sign of the system, no rule and no primitive is added.
+  R̆'R'y; the hypothesis of ✱74·521 turned into that of ✱74·52. `qdomOver` (PM/Star73.lean) has ✱37·321 only for a T
+  whose converse domain is of the kind of the domain of R; `qdomOverAny` has it for any T. No sign of the system, no
+  rule and no primitive is added.
 -/
 namespace PM
 open QF
@@ -125,5 +126,11 @@ theorem qbackValue [Reducibility S] {A : Sym V (.rel k l)} {B : Sym V (.rel l k)
             (qexR fun φ => qsyl (qcomp (QL.t3_27 _ _) (qmprIff (QL.t3_27 _ _) (qsyl (QL.t3_26 _ _)
               (qextHoldsR A (Arg.app k φ) (Arg.app l θ) y)))) (q10_24 (fun φ => QF.and
               (symHolds (Arg.app k φ) A y) (symHolds (Arg.app k φ) A (Arg.app l θ))) φ)))) (QL.t3_3 _ _ _)))))
+/-- `S ↾ S̆''β ∈ Cls → 1 . β ⊂ D'S . ⊃ . (S̆''β) ↿ S̆ ∈ 1 → Cls . β ⊂ ᗡ'S̆`, for any S and β. -/
+theorem qlimHypConv [Reducibility S] (T : Sym V (.rel k l)) (β : Sym V (.cls k)) : QThm S (imp
+    (QF.and (T ↾ₖ (T̆ₖ ʻʻₖ β) ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symDesc (𝐃ₖ ʻₖ T) fun γ => β ⊂ₖ γ))
+    (QF.and ((T̆ₖ ʻʻₖ β) ↿ₖ T̆ₖ ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (ᗡₖ ʻₖ T̆ₖ) fun γ => β ⊂ₖ γ))) :=
+  qandMono (qmpIff (qconvMany (T ↾ₖ (T̆ₖ ʻʻₖ β))) (qput (QThm.mp (qsym35_52 T (T̆ₖ ʻʻₖ β)) (qextMem _ _ _))))
+    (qcdomPut (qput (qkfunConv.1 T)) (qextSubR β) (qsubDom T β))
 end Whole
 end PM

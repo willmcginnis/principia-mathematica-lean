@@ -434,12 +434,6 @@ theorem q74_52 [Reducibility S] (β : Sym V (.cls l)) (y : Sym V l) : QThm S (im
   have v := qsyl sub (qsameValueIn T (T ʻʻₖ β) y)
   have e := qmpIff (qsyl (qcomp (qsyl (QL.t3_26 _ _) (QL.t3_26 _ _)) c) (qoneE L y)) (qsyl v (QL.t3_26 _ _))
   qcomp (qsyl (qmpIff e (qsyl v (QL.t3_27 _ _))) (qdescTurn _ _)) e
-/-- `S ↾ S̆''β ∈ Cls → 1 . β ⊂ D'S . ⊃ . (S̆''β) ↿ S̆ ∈ 1 → Cls . β ⊂ ᗡ'S̆`, for any S and β. -/
-theorem qlimHypConv [Reducibility S] (β : Sym V (.cls k)) : QThm S (imp
-    (QF.and (T ↾ₖ (T̆ₖ ʻʻₖ β) ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symDesc (𝐃ₖ ʻₖ T) fun γ => β ⊂ₖ γ))
-    (QF.and ((T̆ₖ ʻʻₖ β) ↿ₖ T̆ₖ ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (ᗡₖ ʻₖ T̆ₖ) fun γ => β ⊂ₖ γ))) :=
-  qandMono (qmpIff (qconvMany (T ↾ₖ (T̆ₖ ʻʻₖ β))) (qput (QThm.mp (qsym35_52 T (T̆ₖ ʻʻₖ β)) (qextMem _ _ _))))
-    (qcdomPut (qput (qkfunConv.1 T)) (qextSubR β) (qsubDom T β))
 /-- ✱74·521 `⊢ : S ↾ S̆''β ∈ Cls → 1 . β ⊂ D'S . y ∈ β . ⊃ . {(S̆''β) ↿ S̆}'y = S̆'y . E!S̆'y` [✱74·52 with S̆ for S] -/
 theorem q74_521 [Reducibility S] (β : Sym V (.cls k)) (y : Sym V k) : QThm S (imp
     (QF.and (QF.and (T ↾ₖ (T̆ₖ ʻʻₖ β) ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symDesc (𝐃ₖ ʻₖ T) fun γ => β ⊂ₖ γ)) (y ∈ₖ β))
