@@ -403,6 +403,13 @@ checker of its own. It accepts one file with 2,231 of the 2,282 theorems whose n
 numbered propositions that release proves among them ([its
 report](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#2231-theorems-of-the-principia-formalization-in-one-file)).
 
+It has also given the whole export of release 3.0.0, 168,558 declaration records, to three checkers by others, each with a theorem about
+what it accepts: con-leche, con-ron, which is written in Rust, and con-agua, in x86-64 assembly. Each accepted the export, and each rejected
+a copy in which one theorem has the proof of another ([its
+report](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/verification.md)). By their own accounts con-ron's
+and con-agua's theorems go back to con-leche's, so these are three programs and not three separate proofs of soundness; and the version of
+con-ron that was run takes one axiom besides Lean's three.
+
 On release 12.0.0 it has published this ([its
 report](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#release-1200-of-the-principia-formalization)),
 after [a yes for release 11.0.0](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#files-with-leans-own-axioms):
