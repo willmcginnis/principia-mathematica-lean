@@ -329,8 +329,7 @@ theorem qmembersRUnder [Reducibility S] {R T : Sym V (.rel k l)} (hR : QThm S (i
       (symAll fun X => symAll fun Y => iff (symHolds X R Y) (symHolds X T Y))))
     (Kind.ext_imp (Kind.ext_const _) (Kind.ext_iff (Kind.ext_eqL hK _)
       (Kind.ext_all fun _ => Kind.ext_all fun _ => Kind.ext_iff (qextHoldsAny _ _) (Kind.ext_const _)))) a R))
-/-- An identity of relations from the pairs between which they hold, under H. Only the counter-models of
-    PM/Star50.lean use it. -/
+/-- An identity of relations from the pairs between which they hold, under H. -/
 theorem qrelEqUnder [Reducibility S] {R T : Sym V (.rel k l)} (hR : QThm S (imp H (symGiven R)))
     (hT : QThm S (imp H (symGiven T))) (h : ∀ φ θ, QThm S (imp H
       (iff (symHolds (Arg.app k φ) R (Arg.app l θ)) (symHolds (Arg.app k φ) T (Arg.app l θ))))) :

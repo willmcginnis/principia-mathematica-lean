@@ -198,7 +198,8 @@ theorem q92_14 [Reducibility S] (R Q : Sym V (.rel k k)) :
         (qput (qprodCdomIn _ _))) (qcomp (qeqSelf (qput (qkfunDom.1 R))) (qput (qsym22_42 _)))
   qmprIff (qsyl r (QL.t3_26 _ _)) (qrelDom.at2Under qrelDom (qsyl (qpotOut q) (qholdsLeft _ _ _)) g
     (G := fun α β => α =ₖ β) (fun _ => Kind.ext_eqL (Arg.isKind _) _) fun _ => Kind.ext_eqR (Arg.isKind _) _)
-/-- ✱92·141 `⊢ : D'R ⊂ ᗡ'R . Q ∈ Pot'R . ⊃ . ᗡ'Q = ᗡ'R`. The counterpart of ✱92·14. -/
+/-- ✱92·141 `⊢ : D'R ⊂ ᗡ'R . Q ∈ Pot'R . ⊃ . ᗡ'Q = ᗡ'R`. PM prints no proof. The lines of ✱92·14, for the
+    converse domains. -/
 theorem q92_141 [Reducibility S] (R Q : Sym V (.rel k k)) :
     QThm S (imp (QF.and (symDesc (𝐃ₖ ʻₖ R) fun α => symDesc (ᗡₖ ʻₖ R) fun β => α ⊂ₖ β)
       (symPot R fun lam => Q ∈ₖ lam)) (symDesc (ᗡₖ ʻₖ Q) fun α => symDesc (ᗡₖ ʻₖ R) fun β => α =ₖ β)) :=
@@ -231,7 +232,8 @@ theorem q92_142 [Reducibility S] (R Q : Sym V (.rel k k)) :
         (qsubTrans (qput (qprodCdomIn _ _)) (qweak c))) (qcomp a b)
   qmprIff (qsyl e (QL.t3_26 _ _)) (qrelDom.at2Under qrelDom (qsyl (qpotidOut q) (qholdsLeft _ _ _)) g
     (G := fun α β => α =ₖ β) (fun _ => Kind.ext_eqL (Arg.isKind _) _) fun _ => Kind.ext_eqR (Arg.isKind _) _)
-/-- ✱92·143 `⊢ : D'R ⊂ ᗡ'R . Q ∈ Potid'R . ⊃ . ᗡ'Q = ᗡ'R`. The counterpart of ✱92·142. -/
+/-- ✱92·143 `⊢ : D'R ⊂ ᗡ'R . Q ∈ Potid'R . ⊃ . ᗡ'Q = ᗡ'R`. PM prints no proof. The lines of ✱92·142, for the
+    converse domains. -/
 theorem q92_143 [Reducibility S] (R Q : Sym V (.rel k k)) :
     QThm S (imp (QF.and (symDesc (𝐃ₖ ʻₖ R) fun α => symDesc (ᗡₖ ʻₖ R) fun β => α ⊂ₖ β)
       (symPotid R fun lam => Q ∈ₖ lam)) (symDesc (ᗡₖ ʻₖ Q) fun α => symDesc (ᗡₖ ʻₖ R) fun β => α =ₖ β)) :=

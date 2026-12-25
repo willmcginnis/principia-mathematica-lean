@@ -652,9 +652,10 @@ theorem qfieldIdent [Reducibility S] : QThm S
 /-- A function of a class that is false of α ∪ β as it is written, and true of the class that a variable φ!
     determines: it is not extensional. -/
 def joinless (α : Sym V (.cls (.ind .ind))) (x : V .ind) : QF V :=
-  match α x with
-  | .or .. => .neg (imp (.atom "p" []) (.atom "p" []))
-  | _ => imp (.atom "p" []) (.atom "p" [])
+  QF.casesOn (motive := fun _ => QF V) (α x) (fun _ _ => imp (.atom "p" []) (.atom "p" []))
+    (fun _ _ => imp (.atom "p" []) (.atom "p" []))
+    (fun _ _ _ => imp (.atom "p" []) (.atom "p" [])) (fun _ => imp (.atom "p" []) (.atom "p" []))
+    (fun _ _ => .neg (imp (.atom "p" []) (.atom "p" []))) (@fun _ _ => imp (.atom "p" []) (.atom "p" []))
 section CounterModels
 /-- the kind of the classes of individuals -/
 local notation "cl" => Arg.cls (Arg.ind Ty.ind)

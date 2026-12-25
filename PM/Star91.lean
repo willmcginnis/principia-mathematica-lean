@@ -1527,14 +1527,16 @@ end Turned
 /-- A function of a relation that is false of R ⊍ T as it is written, and true of the relation that a variable φ!
     determines, of a relative product and of I ↾ γ: it is not extensional. -/
 def joinlessR (R : Sym V (.rel (.ind .ind) (.ind .ind))) (x y : V .ind) : QF V :=
-  match R x y with
-  | .or .. => .neg (imp (.atom "p" []) (.atom "p" []))
-  | _ => imp (.atom "p" []) (.atom "p" [])
+  QF.casesOn (motive := fun _ => QF V) (R x y) (fun _ _ => imp (.atom "p" []) (.atom "p" []))
+    (fun _ _ => imp (.atom "p" []) (.atom "p" []))
+    (fun _ _ _ => imp (.atom "p" []) (.atom "p" [])) (fun _ => imp (.atom "p" []) (.atom "p" []))
+    (fun _ _ => .neg (imp (.atom "p" []) (.atom "p" []))) (@fun _ _ => imp (.atom "p" []) (.atom "p" []))
 /-- A function that is true of the relation that a variable φ! determines, and false of others as they are written. -/
 def variableR (R : Sym V (.rel (.ind .ind) (.ind .ind))) (x y : V .ind) : QF V :=
-  match R x y with
-  | .app2 .. => imp (.atom "p" []) (.atom "p" [])
-  | _ => .neg (imp (.atom "p" []) (.atom "p" []))
+  QF.casesOn (motive := fun _ => QF V) (R x y) (fun _ _ => .neg (imp (.atom "p" []) (.atom "p" [])))
+    (fun _ _ => .neg (imp (.atom "p" []) (.atom "p" [])))
+    (fun _ _ _ => imp (.atom "p" []) (.atom "p" [])) (fun _ => .neg (imp (.atom "p" []) (.atom "p" [])))
+    (fun _ _ => .neg (imp (.atom "p" []) (.atom "p" []))) (@fun _ _ => .neg (imp (.atom "p" []) (.atom "p" [])))
 section CounterModels
 /-- the kind of the classes of individuals -/
 local notation "cl" => Arg.cls (Arg.ind Ty.ind)
