@@ -29,10 +29,10 @@ descriptions and classes. No further proposition of PM is proved, and no Lean st
   does. Future exports will say what PM cites, which citations the derivation uses, what it adds and what PM leaves tacit. This
   release leaves the public cards unchanged ([docs/EXPORT_LOG.md](docs/EXPORT_LOG.md)).
 - **That PM takes its two definitions of "predicative" (pp. 56 and 172) to agree** (docs/PM_CLAIMS.md, row B4; README.md;
-  docs/PRINCIPLES.md). We had said that it does, and that they do not. PM's Preface says that the explanation of types in the
-  Introduction "differs slightly" from that in ✱12, which "is stricter" (p. viii). In Lean the two definitions do differ, and the
-  later is the stricter; with the axioms the two give the same theorems, as we had said. The row is now "partly checked"; it was
-  "does not hold as stated".
+  docs/PRINCIPLES.md). We had said that PM takes them to agree and that they do not agree. PM's Preface says that the
+  explanation of types in the Introduction "differs slightly" from that in ✱12, which "is stricter" (p. viii). In Lean the two
+  definitions do differ, and the later is the stricter; with the axioms the two give the same theorems, as we had said. The row
+  is now "partly checked"; it was "does not hold as stated".
 
 ### The map of ✱30 to ✱38: all 471 propositions decided, on three readings of "predicative"
 
@@ -113,11 +113,12 @@ individuals for PM's terms, and a variable for a predicative function in place o
   docs/FIDELITY.md no longer says that all 48 proofs with an added proposition were written from PM's: 39 were, and a search found
   the other nine. A test compares both ledgers with the proofs, and the text of each explanation with one that was read against
   PM's text.
-- **Four results of the companion project** proof-checking-across-foundations are in docs/VERIFICATION.md, with their limits. Its
-  checker says yes to one file with 7,848 of the 7,908 theorems of our release 13.0.0, among them all 2,026 numbered propositions
-  that it proves. The 28 numbered propositions of ✱9 are derived again from checked certificates, under the definitions as
-  printed. The export of release 3.0.0 is accepted by three checkers. And for ✱2 and ✱54 of release 11.0.0 Lean's own kernel has
-  checked a proof that lists of their declarations pass the rules of one of these checkers.
+- **Four results of the companion project** proof-checking-across-foundations are in docs/VERIFICATION.md, with their limits.
+  Its checker, with ten times its usual work budget, says yes to one file with 7,848 of the 7,908 theorems of our release
+  13.0.0, among them all 2,026 numbered propositions that it proves. The 28 numbered propositions of ✱9 are derived again from
+  checked certificates, under the definitions as printed. The export of release 3.0.0 is accepted by three checkers. And for ✱2
+  and ✱54 of release 11.0.0 Lean's own kernel has checked a proof that lists of their declarations pass the rules of one of
+  these checkers.
 - **A link to the companion board replaces the old list of 23 tasks** in data/roadmap.json and docs/ROADMAP.md, and the two
   milestones are gone from the README and the charts. What this repository has done of those checks stays listed, and the prior
   work found for them is linked. `roadmap_chart.py` 4.0.0, `render.py` 1.5.0, `charts.py` 1.3.0.
