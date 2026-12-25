@@ -98,6 +98,7 @@ import PM.KindExclusiveImages
 import PM.Star84
 import PM.KindRelationSums
 import PM.KindCoupleClasses
+import PM.KindSubclassSelections
 import PM.Star85
 -- order checker, golden tests, degenerate families, exotic terms in the predicative fragment, and what
 -- ✱13·101 needs there for functions built from predicative functions of individuals
