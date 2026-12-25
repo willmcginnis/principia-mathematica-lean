@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """pm_ramified.py: writes metamath/pm-ramified.mm, a Metamath export of PM ✱9–✱13·101 with the axiom of
-reducibility (✱12·1, ✱12·11) under ✱10's alternative method, and its checks.
+reducibility (✱12·1, ✱12·11) under ✱10's alternative method, with propositions of ✱13, ✱14 and ✱20 added, and its checks.
 
 The file is built under these design choices, which are not yet decided: the export is written from the Lean
 proof terms (as pm.mm's is); types are fixed (one typecode per type used: individuals `ind`, predicative
@@ -16,7 +16,9 @@ new sorts, Part 3 PM's primitive propositions and definitions of ✱10–✱13·
 (scaffolding, not PM's), Part 5 nine judgment lemmas derived from them, Part 6 the theorems of ✱9–✱13·101: every theorem scripts/pm_mm/ExportRamified.lean reads (the
 119 roots of data/pm_mm_ramified_roots.txt at individuals and what their proofs cite, at the types cited),
 each written from its Lean proof term by scripts/pm_mm/ramified_writer.py, except those NOT_EXPORTED lists
-with the reason (none today; the build fails if the writer fails on another, or writes one of them).
+with the reason (none today; the build fails if the writer fails on another, or writes one of them). Part 7 is
+written by scripts/pm_mm/ramified_star13_20.py: definitions of ✱14 and ✱20, and propositions of ✱13, ✱14 and ✱20 whose
+proofs are not from Lean.
 
     python3 scripts/pm_mm/pm_ramified.py             write metamath/pm-ramified.mm (after the checks)
     python3 scripts/pm_mm/pm_ramified.py --check     exit 1 unless the file is what this script writes,
@@ -49,8 +51,8 @@ The checks (`problems`), each a reason to exit 1:
      such axiom would make ✱10·1 at `p1` comprehension).
   5. Every scaffolding statement is a judgment `[ A =Df B ]`, with judgments as its hypotheses, except
      `cv-mp` (from |- A and [ A =Df B ], |- B): no scaffolding asserts a formula.
-  6. The sign of identity `=` occurs in no assumption but `wident`, which builds x = y, and `df-ident`
-     (✱13·01), the only one of the two that asserts something. Theorems of Part 6 may state it.
+  6. The sign of identity `=` occurs in no assumption but `wident`, which builds x = y, `df-ident` (✱13·01), and the
+     definitions `df-desc` and `df-descex` of Part 7 (✱14·01, ✱14·02), which PM states with it. Theorems may state it.
   7. Every theorem of Part 6, and every one added to Part 1, is, token for token, the statement Lean prints
      for the declaration and types its label names (RamifiedBase.lean with PM_MM_RAMIFIED_THMS): its hypotheses, conclusion, the typecode of
      every variable, and exactly the `$d` pairs among them that Lean's binders give (a `$d` dropped from a
@@ -64,6 +66,9 @@ The checks (`problems`), each a reason to exit 1:
      the emitted proof is decoded and compared with the reader's tree). One addition is allowed: a hypothesis
      ∀ y, … may be generalized over its variables (✱10·11) and instantiated at others (✱10·1, with ✱1·1). A
      verifier accepts any valid proof, so it does not see a proof that cites something else.
+ 10. Part 7 has the theorems of scripts/pm_mm/ramified_star13_20.py, each with the statement written there and, for a
+     numbered proposition, the `$d` its binders give. Its five definitions and its statements are compared with Lean's
+     by scripts/pm_mm/ramified_sound.py, and its proofs with nothing: there is no Lean proof behind them.
 
 None of these checks asks whether a judgment rule is true: `--check` accepts a file whose PART4 states a false
 one, provided this script writes it. scripts/pm_mm/ramified_sound.py, which has Lean prove each `$a |-`, the
@@ -90,9 +95,10 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from mmkit import (read_db, tokenize, Assertion, Builder, Step, Hyp, MMError, wrap, COMMENT,  # noqa: E402
                    proofs, term_builders)
 import pm_mm  # noqa: E402
+import ramified_star13_20 as star  # noqa: E402
 import ramified_writer  # noqa: E402
 
-__version__ = "0.4.0"
+__version__ = "0.5.0"
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 PM_MM = ROOT / "metamath" / "pm.mm"
@@ -107,6 +113,7 @@ SYNTAX_FILE = ROOT / "data" / "pm_mm_ramified_syntax.txt"
 RENAME = {"x": "x0", "y": "y0", "z": "z0", "ph": "ph0"}
 PART1_START = "$( ---- Not from PM's text: constants, variables, formula building, the syntax of judgments. $)"
 MARK = {n: f"$( ==== Part {n}" for n in range(1, 7)}
+MARK7 = "$( ==== Part 7"                 # the end of Part 6, in pm-ramified.mm and in pm-ramified-compr.mm
 MARK_ADDED = "$( ==== Added to Part 1"
 
 # ✱1–✱5 theorems the proofs of Part 6 cite and pm.mm lacks (scripts/pm_mm/RamifiedSubject.lean finds them):
@@ -130,7 +137,7 @@ PM_SYNTAX = ["wn", "wo", "wi", "wa", "wb", "wdf"]
 NEW_SYNTAX = ["wap", "wap-p1", "wap-p2", "wapp1", "wapp2", "wall", "wall-p1", "wall-p2", "tlam", "tlam-p1",
               "tlam-p2", "tlam2", "tlam3", "tap2", "tap3", "wex", "wex-p1", "wex-p2", "wfimp", "wfimp-p1",
               "wfiff", "wfiff-p1", "wall2", "wall3", "wex2", "wex3", "wfimp2", "wfiff2", "wident"]
-SYNTAX = PM_SYNTAX + NEW_SYNTAX
+SYNTAX = PM_SYNTAX + NEW_SYNTAX + star.SYNTAX
 PM_SCAFFOLD = ["cv-refl", "cv-sym", "cv-trans", "cv-neg", "cv-or", "cv-mp"]
 NEW_SCAFFOLD = ["cv-beta0", "cv-bvac0", "cv-bneg0", "cv-bor0", "cv-bap0", "cv-bapp0",
                 "cv-bapp2a", "cv-bapp2b", "cv-ball00", "cv-bsh0", "cv-ball01", "cv-beta1", "cv-bvac1", "cv-bneg1", "cv-bor1", "cv-bap1",
@@ -139,7 +146,7 @@ NEW_SCAFFOLD = ["cv-beta0", "cv-bvac0", "cv-bneg0", "cv-bor0", "cv-bap0", "cv-ba
                 "cv-bl3", "cv-bap2a", "cv-bap2b", "cv-bap3a", "cv-bap3b", "cv-bap3c", "cv-bap3d"]
 SCAFFOLD = PM_SCAFFOLD + NEW_SCAFFOLD
 DERIVED = ["cv-imp", "cv-and", "cv-iff", "bt-imp0", "bt-and0", "bt-iff0", "bt-imp1", "bt-and1", "bt-iff1"]
-IDENTITY_OK = {"wident", "df-ident"}
+IDENTITY_OK = {"wident", "df-ident", "df-desc", "df-descex"}     # ✱14·01 and ✱14·02 are defined by x = b
 
 # PM's number, and a note, for each statement from PM; its words are quoted from data/vol1.jsonl
 FROM_PM = {
@@ -621,7 +628,9 @@ def header(pm_text):
    proofs cite at the types cited), each written from its Lean proof term, one citation per node (a hypothesis
    given for every y and used at another variable is generalized and instantiated), with the judgment steps
    where Lean's kernel identified two formulas derived from Parts 1, 4 and 5; scripts/pm_mm/pm_ramified.py
-   lists those not written, with the reason.
+   lists those not written, with the reason. Part 7: the definitions *14.01, *14.02, *14.03, *20.01 and *20.02, and
+   45 propositions of *13, *14 and *20, whose proofs were expanded by a program from outlines written for this file
+   (scripts/pm_mm/ramified_star13_20.py); they are not Lean's and do not follow PM's steps.
 
    What is checked (pm_ramified.py --check): Part 1 is pm.mm renamed, token for token, up to the theorems
    added, each of which is its Lean theorem's statement; each ax- and df-
@@ -629,7 +638,8 @@ def header(pm_text):
    printed by Lean (scripts/pm_mm/RamifiedBase.lean) with the typecode of each variable and the $d its
    binders give; every $a is syntax, from PM or scaffolding by name; each syntax statement is the one listed
    by hand in data/pm_mm_ramified_syntax.txt, and none builds a term of an individual or predicative sort; no
-   scaffolding asserts a formula; the sign = occurs in no $a but wident, its syntax, and df-ident (*13.01);
+   scaffolding asserts a formula; the sign = occurs in no $a but wident, its syntax, df-ident (*13.01), and
+   df-desc and df-descex (*14.01, *14.02);
    each theorem of Part 6 is its Lean declaration's statement at its types, token for token, with exactly the
    $d Lean's binders give, its proof cites what the Lean proof term cites, and its axiom trace contains *12.1
    or *12.11 exactly when Lean's statement needs reducibility.
@@ -735,7 +745,8 @@ def build_text(added, reader=None, thm_entries=None):
         text += "\n" + proved_block(text, lab, stmt, hyps, step, comment=LEMMA_COMMENT[lab])
     if reader is None:
         return text, {}
-    return export_part6(text, reader, thm_entries, v1)
+    text, report = export_part6(text, reader, thm_entries, v1)
+    return star.part(text, MARK7, True, {num: r["page"] for num, r in v1.items()}), report
 
 
 def unexpected(report):
@@ -832,7 +843,7 @@ def part6_labels(text):
     """The labels of the theorems of Part 6, in order."""
     if MARK[6] not in text:
         return []
-    return re.findall(r"(?m)^  (\S+) \$p ", text[text.index(MARK[6]):])
+    return re.findall(r"(?m)^  (\S+) \$p ", text[text.index(MARK[6]):].split(MARK7)[0])
 
 
 # ------------------------------------------------------------------------------------------------
@@ -978,7 +989,7 @@ def problems(text, lean, pm_text):
     try:
         decoded = proofs(text, db)
     except MMError as e:
-        return out + [f"a proof does not decode: {e}"]
+        return out + syntax_problems(db) + [f"a proof does not decode: {e}"]
     pm_db = read_db(pm_text)
     pm_theorems = {lab for lab in pm_db.order if pm_db.labels[lab].kind == "$p"}
     pm_floats = {lab for lab, a in pm_db.labels.items() if isinstance(a, tuple) and a[0] == "f"}
@@ -992,12 +1003,13 @@ def problems(text, lean, pm_text):
                 out.append(f"{lab}: the variable {v} of sort {tc} lacks its sort's suffix {SUFFIX[tc]!r}")
     from_pm = {lab for lab in db.order if db.labels[lab].kind == "$a" and lab.startswith(("ax-", "df-"))}
     exported = added_labels(text) + part6_labels(text)      # the theorems compared with Lean's below
+    part7 = set(star.labels(True))
     for lab in db.order:
         a = db.labels[lab]
         if a.kind == "$p":
-            if lab not in pm_theorems and lab not in DERIVED and lab not in exported:
+            if lab not in pm_theorems and lab not in DERIVED and lab not in exported and lab not in part7:
                 out.append(f"{lab}: a $p that is neither a pm.mm theorem, one added to Part 1, a lemma of Part "
-                           f"5 nor a theorem of Part 6")
+                           f"5 nor a theorem of Part 6 or Part 7")
             continue
         classes = [c for c, ok in (("syntax", lab in SYNTAX), ("from PM", lab in from_pm),
                                    ("scaffolding", lab in SCAFFOLD)) if ok]
@@ -1011,9 +1023,9 @@ def problems(text, lean, pm_text):
         if lab not in db.labels:
             out.append(f"{lab}: listed but not in the file")
     # 2. from PM: Lean's statements
-    if set(entries) != from_pm:
+    if set(entries) != from_pm - set(star.JUDGMENTS):
         out.append(f"the ax- and df- labels are not those Lean prints: only in the file "
-                   f"{sorted(from_pm - set(entries))}, only Lean's {sorted(set(entries) - from_pm)}")
+                   f"{sorted(from_pm - set(star.JUDGMENTS) - set(entries))}, only Lean's {sorted(set(entries) - from_pm)}")
     for lab in sorted(from_pm & set(entries)):
         a, e = db.labels[lab], entries[lab]
         hyps = [" ".join(m[2]) for m in a.essentials]
@@ -1058,6 +1070,7 @@ def problems(text, lean, pm_text):
         if bool(red) != bool(e["system"]) or (e["system"] and e["system"] != ["Reducibility S"]):
             out.append(f"{lab}: its axiom trace has {red or 'no reducibility'}, but Lean's statement needs "
                        f"{e['system'] or 'nothing of the system'}")
+    out += star.problems(db, True)                          # 10
     printed = {e["lean"] for e in entries.values()}
     for c in ctors:
         if c not in printed and c not in LEFT_OUT:
@@ -1090,7 +1103,7 @@ def problems(text, lean, pm_text):
     # 6. identity only in *13.01 (a theorem of Part 6 may state it: it is proved, not assumed)
     for lab in db.order:
         a = db.labels[lab]
-        if lab in exported:
+        if lab in exported or lab in part7:
             continue
         if "=" in a.toks or any("=" in m[2] for m in a.essentials):
             if lab not in IDENTITY_OK:
@@ -1175,9 +1188,8 @@ def plant(kind, text):
     if kind == "predicative-application":
         return _replace_once(text, "tap3 $a ab00 ( ph3 x ) $.", "tap3 $a ab00 ( ph3 x ) $.\ntbad $a p1 ( f!! y ) $.")
     if kind == "syntax-dv":
-        # a function no longer formally equivalent to itself: no proof here needs it, so every verifier accepts
-        return _replace_once(text, "wfiff-p1 $a wff ( fiff ph' ps' ) $.",
-                             "${ $d ph' ps' $.\n  wfiff-p1 $a wff ( fiff ph' ps' ) $. $}")
+        # a function of f!! no longer applied to a variable it contains: no proof here needs it, so every verifier accepts
+        return _replace_once(text, "wap-p2 $a wff ( ph'' x!! ) $.", "${ $d ph'' x!! $.\n  wap-p2 $a wff ( ph'' x!! ) $. $}")
     if kind == "syntax-hypothesis":
         return _replace_once(text, "wfiff-p1 $a wff ( fiff ph' ps' ) $.",
                              "${ wfiff-p1.1 $e |- ( all ph' ) $.\n  wfiff-p1 $a wff ( fiff ph' ps' ) $. $}")
@@ -1265,8 +1277,9 @@ def _cut(text, label):
 
 def without_reducibility(text):
     """The file without ✱12·1 and ✱12·11 and without the theorems that rest on them."""
-    trace = axiom_traces(text, read_db(text))
-    for lab in [t for t in part6_labels(text) if trace[t] & REDUCIBILITY_RULES] + sorted(REDUCIBILITY_RULES):
+    db = read_db(text)
+    trace = axiom_traces(text, db)
+    for lab in [t for t in db.order if trace.get(t, set()) & REDUCIBILITY_RULES] + sorted(REDUCIBILITY_RULES):
         text = _cut(text, lab)
     return text
 

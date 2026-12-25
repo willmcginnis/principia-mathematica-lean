@@ -33,6 +33,7 @@ The checks run Lean (`lake env lean scripts/pm_mm/RamifiedBase.lean`) after a `l
 import itertools
 import os
 import pathlib
+import re
 import subprocess
 import sys
 import tempfile
@@ -46,6 +47,7 @@ sys.path.insert(0, str(ROOT / "scripts" / "pm_mm"))
 import pm_ramified  # noqa: E402
 import ramified_models  # noqa: E402
 import ramified_sound  # noqa: E402
+import ramified_star13_20 as star  # noqa: E402
 
 DB = ROOT / "metamath" / "pm-ramified.mm"
 
@@ -65,7 +67,7 @@ EXPECTED = {
     "predicative-term": "tbad: a syntax axiom builds a term of sort p1",
     "part1-drift": "Part 1 is not metamath/pm.mm renamed",
     "predicative-application": "tbad: a syntax axiom builds a term of sort p1",
-    "syntax-dv": "wfiff-p1: a syntax statement with $d",
+    "syntax-dv": "wap-p2: a syntax statement with $d",
     "syntax-hypothesis": "wfiff-p1: a syntax statement with a hypothesis",
     "syntax-sort": "wfiff-p1: the syntax statement",
     "citation-drift": "q9_2: its proof does not follow the Lean proof term: ax-10.1 where the term has q10_1",
@@ -220,14 +222,14 @@ class TestPmRamified(unittest.TestCase):
         lean_statements = sum(1 for x in says for _ in ramified_sound.identifications(x.variables(), x.dvs))
         used = set().union(*pm_ramified.cited(text, db).values())
         unused = [lab for lab in pm_ramified.SCAFFOLD if lab not in used]
-        self.assertEqual([x.label for x in says if x.label not in used and x.label not in unused], ["df-fiff-p1"])
+        self.assertEqual([x.label for x in says if x.label not in used and x.label not in unused], [])
         pairs = sum(len(x.dvs) for x in says)
         harmless = len(TestRamifiedSound.HARMLESS)
         for s in (f"proves {len(pm_ramified.roots())} numbered propositions",
                   f"the {n - len(pm_ramified.roots())} theorems and instances at other types that their proofs cite",
                   f"No proof in the file uses {len(unused)} of the {len(pm_ramified.SCAFFOLD)} judgment rules: "
                   + ", ".join(f"`{lab}`" for lab in unused) + ".",
-                  f"all {ax} primitive propositions are used.", "Nor does any use the definition `df-fiff-p1`",
+                  f"all {ax} primitive propositions are used.",
                   f"The assumptions of `pm-ramified.mm` have {pairs} `$d` pairs",
                   f"holds in {harmless} cases, which Lean proves. In the other {pairs - harmless} Lean refuses",
                   f"{len(a)} assumed statements (`$a`): {len(a) - len(says)} build formulas and terms, and "
@@ -239,13 +241,16 @@ class TestPmRamified(unittest.TestCase):
             self.assertIn(s, page)
 
     def test_the_file_without_reducibility(self):
-        """Without ✱12·1 and ✱12·11, three theorems go, ✱12·1, ✱12·11 and ✱13·101, and nothing else."""
+        """Without ✱12·1 and ✱12·11, three theorems of Part 6 go, ✱12·1, ✱12·11 and ✱13·101, and those of Part 7 that rest
+        on the axiom."""
         text = db_text()
         cut = pm_ramified.plant("without-reducibility", text)
+        trace = pm_ramified.axiom_traces(text, pm_ramified.read_db(text))
+        rest = {lab for lab in star.labels(True) if trace[lab] & pm_ramified.REDUCIBILITY_RULES}
         gone = set(pm_ramified.part6_labels(text)) - set(pm_ramified.part6_labels(cut))
         self.assertEqual(gone, {"q12_1", "q12_11", "q13_101"})
         db, dbc = pm_ramified.read_db(text), pm_ramified.read_db(cut)
-        self.assertEqual(set(db.order) - set(dbc.order), gone | pm_ramified.REDUCIBILITY_RULES)
+        self.assertEqual(set(db.order) - set(dbc.order), gone | rest | pm_ramified.REDUCIBILITY_RULES)
 
     def test_axiom_trace_of_13_101(self):
         """The axiom trace of ✱13·101 contains ✱12·1, and no theorem of ✱9–✱11 rests on reducibility; Lean's
@@ -265,6 +270,80 @@ class TestPmRamified(unittest.TestCase):
         changed["q13_101"]["system"] = []
         bad = pm_ramified.problems(text, (entries, ctors, changed, trees), pm_text())
         self.assertTrue(any(b.startswith("q13_101: its axiom trace") for b in bad), bad)
+
+
+class TestStar13To20(unittest.TestCase):
+    """Part 7, written by scripts/pm_mm/ramified_star13_20.py: the definitions of ✱14 and ✱20 and 45 propositions."""
+
+    # TeX's signs in data/vol1.jsonl, and those of the module's `printed`
+    TEX = ((r"\\begin\{align\}|\\end\{align\}|&|\\\\|\s", ""), (r"\\q?quad.*|\[\\text\{\*.*", ""), (r"\\,", ""), (r"\\colon\\ldotp", ":."), (r"\\colon", ":"),
+           (r"\\ldotp", "."), (r"\\vdash", "⊢"), (r"\\supset", "⊃"), (r"\\equiv", "≡"), (r"\\exists", "∃"), (r"\\sim", "∼"),
+           (r"\\phi", "φ"), (r"\\psi", "ψ"), (r"\\chi", "χ"), (r"\\alpha", "α"), (r"\\text\{E\}", "E"), (r"\\hat\{z\}", "ẑ"),
+           (r"\\in(?![a-z])", "∈"), (r"\\[{}]", "|"), (r"[{}]", ""))
+
+    def test_the_formulas_are_the_prints(self):
+        """PM's formula of each proposition, with its dots, is that of data/vol1.jsonl, the transcription of the print; and
+        it stands in the file's comment."""
+        v1, text = pm_ramified.vol1(), db_text()
+        self.assertEqual(len(star.STATEMENTS), 45)
+        for lab, s in star.STATEMENTS.items():
+            with self.subTest(lab):
+                tex = v1[star.in_ascii(s.number)]["statement"].replace("\\{", "\\|").replace("\\}", "\\|")
+                for a, b in self.TEX:
+                    tex = re.sub(a, b, tex)
+                mine = re.sub(r"_\{([^}]*)\}", r"_\1", s.printed)
+                self.assertEqual(tex.replace("\\|", "|"), re.sub(r"[{}]", "|", re.sub(r"\s", "", mine)))
+                self.assertIn(f"$( {lab}: PM {star.in_ascii(s.number)}, Vol. I (1910) p. ", text)
+
+    def test_lean_accepts_the_statements(self):
+        """Lean accepts each statement as that of the library's theorem of its name, and not one that was changed."""
+        text = db_text()
+        self.assertEqual(ramified_sound.statement_problems(text)[0], [])
+        self.assertEqual(ramified_sound.statement_problems(text)[1][0], 45)
+        changed = text
+        for lab, old, new in (("q14_12", "( x = y )", "( y = x )"), ("q13_195", "( ( y = x )", "( ( x = y )"),
+                              ("q14_113", "( desc2 ph ps ph2 )", "( desc2 ps ph ph2 )"), ("q20_5", "( desc ph ps )", "( desc ps ph )")):
+            i = changed.index(f"\n  {lab} $p ")
+            j = changed.index("$=", i)
+            changed = changed[:i] + pm_ramified._replace_once(changed[i:j], old, new) + changed[j:]
+        self.assertEqual({b.split(":")[0] for b in ramified_sound.statement_problems(changed)[0]},
+                         {"q14_12", "q13_195", "q14_113", "q20_5"})
+        bad = pm_ramified.problems(changed, lean(), pm_text())
+        self.assertEqual({b.split(":")[0] for b in bad}, {"q14_12", "q13_195", "q14_113", "q20_5"}, bad)
+
+    def test_a_changed_definition_is_refused(self):
+        """✱14·01 with φb for ψb, and ✱20·01 with its equivalence turned into an implication: Lean refuses both."""
+        text = db_text()
+        for lab, old, new in (("df-desc", "/\\ ( ps vb ) ) ) ) ] $.", "/\\ ( ph vb ) ) ) ) ] $."),
+                              ("df-cls", "( ( fiff ( \\ x . ( ph! x ) ) ps ) /\\ ( ph' ph! ) ) ) ) ] $.",
+                               "( ( fimp ( \\ x . ( ph! x ) ) ps ) /\\ ( ph' ph! ) ) ) ) ] $.")):
+            with self.subTest(lab):
+                bad = ramified_sound.problems(pm_ramified._replace_once(text, old, new))[0]
+                self.assertEqual([b.split(":")[0] for b in bad], [lab])
+
+    def test_a_dollar_d_dropped_or_a_theorem_missing_fails(self):
+        text = db_text()
+        i = text.index("\n  q14_18 $p ")
+        j = text.rindex("${", 0, i)
+        fewer = text[:j] + pm_ramified._replace_once(text[j:i], "  $d m ph $.\n", "") + text[i:]
+        self.assertEqual(pm_ramified.problems(fewer, lean(), pm_text()), [])         # m is no variable of the statement
+        db = pm_ramified.read_db(text)
+        a = db.labels["q14_12"]
+        a.dvs = a.dvs - {frozenset(("ph", "x"))}
+        self.assertEqual([b.split(":")[0] for b in star.problems(db, True)], ["q14_12"])
+        gone = pm_ramified._cut(text, "q20_52")
+        self.assertIn("q20_52: not proved in the file", pm_ramified.problems(gone, lean(), pm_text()))
+
+    def test_what_rests_on_the_axiom(self):
+        """The propositions that have no proof without the axiom rest on ✱12·1 here; those of ✱13 and ✱14 cite it through
+        ✱13·101 alone, and ✱20·12 and ✱20·3 cite it directly."""
+        text = db_text()
+        db = pm_ramified.read_db(text)
+        trace, cites = pm_ramified.axiom_traces(text, db), pm_ramified.cited(text, db)
+        for lab in star.BY_REDUCIBILITY:
+            self.assertIn("ax-12.1", trace[lab], lab)
+        self.assertEqual({lab for lab in star.labels(True) if "ax-12.1" in cites[lab]}, {"true-pred", "q20_12", "q20_3"})
+        self.assertFalse({lab for lab in star.labels(True) if "ax-12.11" in trace[lab]})
 
 
 class TestRamifiedSound(unittest.TestCase):

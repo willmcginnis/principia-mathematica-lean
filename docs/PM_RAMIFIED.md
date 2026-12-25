@@ -1,4 +1,4 @@
-# ✱9–✱13·101 in Metamath, with the axiom of reducibility and without it
+# ✱9–✱14 in Metamath, with the axiom of reducibility and without it
 
 This page is about two Metamath databases. A Metamath database is a text file of assumptions, definitions and
 proofs that independent programs, the Metamath verifiers, can check. The three verifiers this repository's CI
@@ -6,14 +6,23 @@ runs accept both files.
 
 - **`metamath/pm-ramified.mm`** proves 119 numbered propositions of Principia Mathematica (Vol. I, 1910): those
   of ✱9–✱11 that this repository proves by ✱10's alternative method, ✱12·1 and ✱12·11, which are the axiom of
-  reducibility, and ✱13·1 and ✱13·101. The proofs are written from this repository's Lean proofs, and the file
-  contains [pm.mm](PM_MM.md), the export of ✱1–✱5.
+  reducibility, and ✱13·1 and ✱13·101. Their proofs are written from this repository's Lean proofs, and the file
+  contains [pm.mm](PM_MM.md), the export of ✱1–✱5. It proves 45 propositions more, 36 of ✱13 and ✱14 (identity and
+  descriptions) and nine of ✱20 (classes), by proofs of its own.
 - **`metamath/pm-ramified-compr.mm`** is the same file without ✱12·1, ✱12·11 and what rests on them, and with
   *comprehension at the lowest order*: a formula built from predicative functions of individuals with no
   quantifier over functions determines a predicative function. PM never states this as a proposition.
 
 Throughout, **x = y is the identity PM defines in ✱13·01**: (φ) . φ!x ⊃ φ!y, with φ ranging over the predicative
 functions of one individual.
+
+**Which propositions of ✱13 and ✱14 need the axiom.** Of the 36 proved with it, 22 have a proof in the second file,
+without it. The other 14 have none there: ✱13·12·191·192·195·21·22 and ✱14·122·123·124·15·203·26·32·332. They have
+one thing in common: each is about a function φ, ψ or χ whose order is not stated, and gives back ✱13·101, x = y
+. ⊃ . ψx ⊃ ψy, if it is assumed of every such function; and ✱13·101, so assumed, gives all 14. So for these 36, in
+this system, what the axiom contributes is ✱13·101, which agrees with what PM says of the theory of identity,
+quoted below. Of the nine of ✱20, three have no proof without the axiom: ✱20·12, ✱20·3 and ✱20·5 ([the
+list](#13-14-and-20-one-by-one)).
 
 PM says of the first of its two axioms of reducibility, ✱12·1, that it "is also essential to the theory of
 identity, if identity is to be defined (as we have done, in ✱13·01); its use in the theory of identity is embodied
@@ -40,22 +49,25 @@ functions" (p. 177). What the two files show about this:
   is proved in Lean ([REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md), which asks of each proposition of ✱12–✱25 whether it needs the axiom).
 
 Both files are fragments, at fixed types. Neither has a hierarchy of orders, a type beyond those in the table
-below, anything of ✱13 after ✱13·101 but the few theorems listed, or anything of ✱9's own method. That a formula
+below, all of ✱13, ✱14 or ✱20, or anything of ✱9's own method. That a formula
 of ✱10 is a theorem exactly when its translation into ✱9 is one, given a variable of every type, is proved in Lean
 (`star9_iff_star10_all`, [STAR9_FOUNDATION.md](STAR9_FOUNDATION.md), §12) and is not carried over to these files.
 
-**What is cited and what is ours.** Linsky discusses Russell's argument (*The Evolution of Principia
-Mathematica*, 2011, pp. 130–132). Comprehension order by order, without reducibility, is stated by Landini
-(*Russell's Hidden Substitutional Theory*, 1998, p. 285). This repository's own are the two machine-checked files,
-the Lean proofs, the induction over nested quantifiers and the finite structures. No claim is made that any of
-the results was unknown before.
+**What is cited and what is ours.** Linsky discusses Russell's argument (*The Evolution of Principia Mathematica*,
+2011, pp. 130–132). Comprehension order by order, without reducibility, is stated by Landini (*Russell's Hidden
+Substitutional Theory*, 1998, p. 285). This repository's own are the two machine-checked files, the Lean proofs,
+the induction over nested quantifiers and the finite structures. Whether a proposition of ✱12–✱25 needs the axiom
+is also asked, in Lean and with stronger comprehension, in [REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md); for the 37
+of the 45 that stand in its table the two answers agree. No claim is made that any of the results was unknown
+before.
 
 <details>
 <summary>Design choices that are open</summary>
 
 The files are built under five choices, each the maintainer's to decide:
 
-- they are written from the Lean proof terms and not from a finite core;
+- they are written from the Lean proof terms and not from a finite core, but for the 45 propositions of ✱13, ✱14
+  and ✱20;
 - their types are fixed;
 - a variable is put into a function by a judgment, never through an equality;
 - ✱4·71 and ✱5·61, which pm.mm lacks, are added here and not to pm.mm;
@@ -71,7 +83,8 @@ The files are built under five choices, each the maintainer's to decide:
 **Theorems.** Part 6 of the file holds the numbered propositions of ✱9–✱13·101, which
 `data/pm_mm_ramified_roots.txt` lists, and the 33 theorems and instances at other types that their proofs cite.
 Before it come pm.mm's 193 theorems, five more of ✱4 and ✱5 (✱4·71 and ✱5·61, cited by the proofs of ✱10·55 and
-✱10·57, and ✱4·7, ✱4·72, ✱4·74, cited by theirs) and nine lemmas about judgments.
+✱10·57, and ✱4·7, ✱4·72, ✱4·74, cited by theirs) and nine lemmas about judgments. Part 7 holds five definitions of ✱14
+and ✱20, 45 propositions of ✱13, ✱14 and ✱20, and the rules and lemmas their proofs share.
 
 **Orders.** The file keeps one distinction of PM's orders. Predicative functions of individuals are sorts of
 their own, and a quantifier may range over them. Any other function is schematic: it stands for whatever formula
@@ -97,20 +110,20 @@ will not be used as an apparent variable" (p. 173), that is, as a bound one. Not
 **Notation.** `( ph y )` is φy, `( \ x . p )` is the function whose value for x is p, and `( all ph )` is (x) .
 φx, as Lean's `QF` writes them.
 
-**Assumptions.** The file has 110 assumed statements (`$a`): 35 build formulas and terms, and 75 assert
+**Assumptions.** The file has 120 assumed statements (`$a`): 40 build formulas and terms, and 80 assert
 something.
 
 | Assumed | Count | Which |
 |---|---|---|
 | Primitive propositions of PM | 14 | ✱1·1–✱1·6; ✱10·1, ✱10·11, ✱10·12, at individuals (`ax-10.1`, `ax-10.11`, `ax-10.12`) and at predicative functions of an individual (`…-p1`); ✱12·1 (`ax-12.1`) and ✱12·11 (`ax-12.11`), at individuals |
-| Definitions of PM, as judgments | 17 | ✱1·01, ✱3·01, ✱4·01; ✱10·01 (at three types), ✱10·02, ✱10·03 (at two); ✱11·01–✱11·06; ✱13·01 |
+| Definitions of PM, as judgments | 22 | ✱1·01, ✱3·01, ✱4·01; ✱10·01 (at three types), ✱10·02, ✱10·03 (at two); ✱11·01–✱11·06; ✱13·01; ✱14·01, ✱14·02, ✱14·03; ✱20·01, ✱20·02 |
 | Judgment rules, not PM's | 44 | pm.mm's six; 38 for putting a variable into a function, for judgments inside a formula, and for the name of a bound variable |
 
 A judgment `[ A =Df B ]` says that A and B are the same formula once the definitions are unfolded and every
 abstraction applied to a variable is reduced, up to the names of bound variables and up to writing (x) . φx with
 φ itself or with the function whose value for x is φx (eta). It is pm.mm's judgment, widened. It is never PM's
-identity. The sign `=` has one syntax statement, `wident`, which builds x = y, and `df-ident` (✱13·01) is the
-only assumption that both asserts something and mentions identity (checked).
+identity. The sign `=` has one syntax statement, `wident`, which builds x = y. Of the assumptions that assert
+something, three mention identity: `df-ident` (✱13·01), and ✱14·01 and ✱14·02, which PM states with it (checked).
 
 ✱10·121 and ✱10·122 are built into the syntax. In Lean one half of ✱10·122 is not, that every function has an
 argument, since a type may have nothing in it there. Here each type has variables. Comprehension, the
@@ -118,12 +131,33 @@ principle that a formula of the right order determines a function, is not assume
 ([TYPES_DESIGN.md](TYPES_DESIGN.md), decision 6). It is the only rule of `PM.QThm` that tests an order, so the
 four readings of orders this repository distinguishes make no difference in this file.
 
+**Descriptions and classes.** They are "incomplete symbols" (pp. 69–71 and 75): PM defines only propositions in
+which one stands, and so do the files. A sign shows the whole proposition that is the scope of the description or
+the class.
+
+| Sign | PM | Defined by |
+|---|---|---|
+| `( desc ph ps )` | [(℩x)(φx)] . ψ(℩x)(φx) | ✱14·01 |
+| `( descex ph )` | E!(℩x)(φx) | ✱14·02 |
+| `( desc2 ph ps ph2 )` | [(℩x)(φx), (℩x)(ψx)] . f{(℩x)(φx), (℩x)(ψx)} | ✱14·03 |
+| `( cls ph' ps )` | f{ẑ(ψz)} | ✱20·01 |
+| `( x e. ph! )` | x ∈ (φ!ẑ) | ✱20·02 |
+
+Here f is a schematic function, of two individuals in the third row and of a predicative function in the fourth.
+Where two descriptions stand in one formula, the first has the larger scope, as PM says on p. 182, and a
+description has a larger scope than a class, as in the demonstration of ✱20·5 (p. 204). ✱14·04 has no sign: it is
+✱14·03 with the descriptions exchanged. Nor has ✱20·07: an apparent variable α is written out as an apparent φ!,
+with ẑ(φ!z) for α. **What is left out of ✱20** is above all the identity of classes, ẑ(ψz) = ẑ(χz) (✱20·13, ✱20·15
+and what uses them): it is ✱13·01 between predicative functions, so it needs variables for predicative functions of
+those, a type the files do not have. Classes of classes, and "Cls", are left out too.
+
 ## What is in `pm-ramified-compr.mm`
 
 It holds 149 of the 152 theorems of Part 6 of `pm-ramified.mm`, all but ✱12·1, ✱12·11 and ✱13·101; eight
-assumptions about formulas of the lowest order (Part 7), with which it has 81 that assert something; and the
-theorems of the next section (Part 8). It has one more way to build a formula, `Lowest p`, which states a condition
-on p and is no formula of PM.
+assumptions about formulas of the lowest order (Part 7), with which, and with the five definitions of Part 9, it
+has 86 that assert something; the theorems of the section on ✱13·101 below (Part 8); and 27 of the 45 propositions
+of Part 7 of `pm-ramified.mm`, ✱13·15 being in Part 8 already (Part 9). It has one more way to build a formula,
+`Lowest p`, which states a condition on p and is no formula of PM.
 
 **The principle.** `|- Lowest A` says that the formula A is built by these clauses, and by nothing else:
 
@@ -211,16 +245,116 @@ uses `lo-all`.
 <details>
 <summary>Assumptions that no proof uses</summary>
 
-In `pm-ramified.mm` all 14 primitive propositions are used. No proof in the file uses 11 of the 44 judgment
-rules: `cv-beta0`, `cv-bsh0`, `cv-ball01`, `cv-beta1`, `cv-ball11`, `cv-bsh1`, `cv-eta1`, `cv-bap2b`,
-`cv-bap3b`, `cv-bap3c`, `cv-bap3d`. Nor does any use the definition `df-fiff-p1`, ✱10·03 at predicative
-functions of an individual. They complete the families the others belong to, and are checked like them.
+In `pm-ramified.mm` all 14 primitive propositions are used. No proof in the file uses 7 of the 44 judgment rules:
+`cv-beta1`, `cv-bsh1`, `cv-eta1`, `cv-bap2b`, `cv-bap3b`, `cv-bap3c`, `cv-bap3d`. They complete the families the
+others belong to, and are checked like them.
 
-In `pm-ramified-compr.mm` no proof uses `lo-or`, `lo-conv` or `cmp-2`, which complete the principle, nor, now
-that ✱12·11 is gone, `df-ex-p2`, `cv-all-p2` and `cv-red-p2`. Its proofs do use `df-fiff-p1` and `cv-bap2b`; the
-other ten rules unused in `pm-ramified.mm` are unused here too.
+In `pm-ramified-compr.mm` no proof uses `lo-conv` or `cmp-2`, which complete the principle, nor, now
+that ✱12·11 is gone, `df-ex-p2`, `cv-all-p2` and `cv-red-p2`. Its proofs do use `cv-bap2b`; the other six rules
+unused in `pm-ramified.mm` are unused here too.
 
 </details>
+
+## ✱13, ✱14 and ✱20, one by one
+
+All 45 propositions are proved in `pm-ramified.mm`, with the axiom. The last column of the list says what is known
+of each in `pm-ramified-compr.mm`, without it:
+
+- *logic*: proved there, without comprehension either;
+- *comprehension*: proved there, and the proof uses comprehension at the lowest order, which does not say that it
+  must;
+- *no proof*: it has none there, nor with ✱12·11 added.
+
+<details>
+<summary>The list, in the order of the print: 11 by logic, 17 with comprehension, 17 with no proof</summary>
+
+| | PM's formula | Without the axiom |
+|---|---|---|
+| ✱13·11 | :. x = y . ≡ : φ!x . ≡_φ . φ!y | comprehension |
+| ✱13·12 | : x = y . ⊃ . ψx ≡ ψy | no proof |
+| ✱13·15 | . x = x | logic |
+| ✱13·16 | : x = y . ≡ . y = x | comprehension |
+| ✱13·17 | : x = y . y = z . ⊃ . x = z | logic |
+| ✱13·183 | :. x = y . ≡ : z = x . ≡_z . z = y | comprehension |
+| ✱13·191 | :. y = x . ⊃_y . φy : ≡ . φx | no proof |
+| ✱13·192 | :. (∃c) : x = b . ≡_x . x = c : ψc : ≡ . ψb | no proof |
+| ✱13·195 | : (∃y) . y = x . φy . ≡ . φx | no proof |
+| ✱13·21 | :. z = x . w = y . ⊃_{z,w} . φ(z, w) : ≡ . φ(x, y) | no proof |
+| ✱13·22 | : (∃z, w) . z = x . w = y . φ(z, w) . ≡ . φ(x, y) | no proof |
+| ✱14·111 | :. [(℩x)(ψx)] . f{(℩x)(φx), (℩x)(ψx)} . ≡ : (∃b, c) : φx . ≡_x . x = b : ψx . ≡_x . x = c : f(b, c) | logic |
+| ✱14·113 | : [(℩x)(ψx)] . f{(℩x)(φx), (℩x)(ψx)} . ≡ . f{(℩x)(φx), (℩x)(ψx)} | logic |
+| ✱14·12 | :. E!(℩x)(φx) . ⊃ : φx . φy . ⊃_{x,y} . x = y | comprehension |
+| ✱14·121 | :. φx . ≡_x . x = b : φx . ≡_x . x = c : ⊃ . b = c | logic |
+| ✱14·122 | :. φx . ≡_x . x = b : ≡ : φx . ⊃_x . x = b : φb : ≡ : φx . ⊃_x . x = b : (∃x) . φx | no proof |
+| ✱14·123 | :. φ(z, w) . ≡_{z,w} . z = x . w = y : ≡ : φ(z, w) . ⊃_{z,w} . z = x . w = y : φ(x, y) : ≡ : φ(z, w) . ⊃_{z,w} . z = x . w = y : (∃z, w) . φ(z, w) | no proof |
+| ✱14·124 | :. (∃x, y) : φ(z, w) . ≡_{z,w} . z = x . w = y : ≡ : (∃x, y) . φ(x, y) : φ(z, w) . φ(u, v) . ⊃_{z,w,u,v} . z = u . w = v | no proof |
+| ✱14·131 | : (℩x)(φx) = (℩x)(ψx) . ≡ . (℩x)(ψx) = (℩x)(φx) | comprehension |
+| ✱14·142 | : a = (℩x)(φx) . (℩x)(φx) = (℩x)(ψx) . ⊃ . a = (℩x)(ψx) | comprehension |
+| ✱14·144 | : (℩x)(φx) = (℩x)(ψx) . (℩x)(ψx) = (℩x)(χx) . ⊃ . (℩x)(φx) = (℩x)(χx) | comprehension |
+| ✱14·15 | :. (℩x)(φx) = b . ⊃ : ψ{(℩x)(φx)} . ≡ . ψb | no proof |
+| ✱14·16 | :. (℩x)(φx) = (℩x)(ψx) . ⊃ : χ{(℩x)(φx)} . ≡ . χ{(℩x)(ψx)} | comprehension |
+| ✱14·17 | :. (℩x)(φx) = b . ≡ : ψ!(℩x)(φx) . ≡_ψ . ψ!b | comprehension |
+| ✱14·171 | :. (℩x)(φx) = b . ≡ : ψ!b . ⊃_ψ . ψ!(℩x)(φx) | comprehension |
+| ✱14·18 | :. E!(℩x)(φx) . ⊃ : (x) . ψx . ⊃ . ψ(℩x)(φx) | logic |
+| ✱14·202 | :. φx . ≡_x . x = b : ≡ : (℩x)(φx) = b : ≡ : φx . ≡_x . b = x : ≡ : b = (℩x)(φx) | comprehension |
+| ✱14·203 | :. E!(℩x)(φx) . ≡ : (∃x) . φx : φx . φy . ⊃_{x,y} . x = y | no proof |
+| ✱14·204 | :. E!(℩x)(φx) . ≡ : (∃b) . (℩x)(φx) = b | comprehension |
+| ✱14·205 | : ψ(℩x)(φx) . ≡ . (∃b) . b = (℩x)(φx) . ψb | comprehension |
+| ✱14·22 | : E!(℩x)(φx) . ≡ . φ(℩x)(φx) | logic |
+| ✱14·241 | :. E!(℩x)(φx) . ⊃ : φy . ≡_y . y = (℩x)(φx) | logic |
+| ✱14·26 | :. E!(℩x)(φx) . ⊃ : (∃x) . φx . ψx . ≡ . ψ{(℩x)(φx)} . ≡ . φx ⊃_x ψx | no proof |
+| ✱14·27 | :. E!(℩x)(φx) . ⊃ : φx ≡_x ψx . ≡ . (℩x)(φx) = (℩x)(ψx) | comprehension |
+| ✱14·32 | :. E!(℩x)(φx) . ≡ : [(℩x)(φx)] . ∼χ(℩x)(φx) . ≡ . ∼{[(℩x)(φx)] . χ(℩x)(φx)} | no proof |
+| ✱14·332 | :: E!(℩x)(φx) . ⊃ :. [(℩x)(φx)] . p ≡ χ(℩x)(φx) . ≡ : p . ≡ . [(℩x)(φx)] . χ(℩x)(φx) | no proof |
+| ✱20·11 | :. ψx . ≡_x . χx : ⊃ : f{ẑ(ψz)} . ≡ . f{ẑ(χz)} | logic |
+| ✱20·111 | :. f(φ!ẑ) . ≡_φ . g(φ!ẑ) : ⊃ : f{ẑ(φ!z)} . ≡_φ . g{ẑ(φ!z)} | logic |
+| ✱20·12 | : (∃φ) : φ!x . ≡_x . ψx : f{ẑ(ψz)} . ≡ . f{ẑ(φ!z)} | no proof |
+| ✱20·3 | : x ∈ ẑ(ψz) . ≡ . ψx | no proof |
+| ✱20·34 | :. x = y . ≡ : x ∈ α . ⊃_α . y ∈ α | logic |
+| ✱20·35 | :. x = y . ≡ : x ∈ α . ≡_α . y ∈ α | comprehension |
+| ✱20·5 | : (℩x)(φx) ∈ ẑ(ψz) . ≡ . ψ{(℩x)(φx)} | no proof |
+| ✱20·51 | :. (℩x)(φx) = b . ≡ : (℩x)(φx) ∈ α . ≡_α . b ∈ α | comprehension |
+| ✱20·52 | :. E!(℩x)(φx) . ≡ : (∃b) : (℩x)(φx) ∈ α . ≡_α . b ∈ α | comprehension |
+
+</details>
+
+The other numbered propositions of ✱13 and ✱14 are not in the files; the 45 are a selection, not all that could be
+proved there.
+
+**How "no proof" is known.** Each of the 17 is false in a structure of two individuals in which every assumption of
+the file is true: the predicative functions are the constant ones, so that the two individuals are identical by
+✱13·01, and the letter tells them apart. It is the first structure of the file's own table
+[below](#what-has-no-proof) that refutes ✱13·101. Take ✱13·195, (∃y) . y = x . φy . ≡ . φx, with φ true of the
+first individual only and x the second: the left side is true, the right side false.
+`python3 scripts/pm_mm/ramified_compr.py models` tries every case.
+
+**What the 17 have in common.** Added to the second file as an assumption, for every function, each of them gives
+✱13·101. A Metamath proof of this for each is written by
+`python3 scripts/pm_mm/ramified_compr.py plant back --out FILE`, and `plant forth` writes the reverse, the 14 of
+✱13 and ✱14 from ✱13·101 assumed; the verifiers accept both files. For instance, take φt in ✱14·203 to be t = x .
+ψt, where ψx is true: something satisfies it, and any two things that do are identical with x, so E!(℩t)(φt); by
+✱14·02 there is a b such that φt . ≡ₜ . t = b; then x = b, and if x = y also y = b, so φy, so ψy. The three of ✱20
+do not follow from ✱13·101 in turn: ✱20·12 contains ✱12·1, and in the [infinite
+structure](#13101-in-place-of-121-with-comprehension) below, where ✱13·101 is true, ✱20·12, ✱20·3 and ✱20·5 are
+false (the last two by the function true of the even numbers, which no predicative function is equivalent to). No
+program checks that last remark.
+
+**How far this goes.** Like the result on ✱13·101, it is about the letters. The proofs of the 14 from ✱13·101 use
+it at the letters of the proposition, at φ(z, w) with one argument fixed, and at ∼χy and p ≡ χy. So by [the
+induction below](#what-is-proved-of-13101), which is in words, the 14 hold wherever the letters stand for formulas
+built from predicative functions of individuals as described there. For ✱20·3 that is not so to the same extent: in
+Lean it fails where ψx is x = a ([REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md)).
+
+**What PM's proofs use.** PM proves ✱14·17 and ✱14·171 by ✱12·1. They have a proof without it: what they need is
+some predicative function that is true of the b in question, and f!x ∨ ∼f!x determines one. In the proofs of this
+list comprehension serves two purposes only, that one and the symmetry of identity, ✱13·16. The three marks of
+identity stand apart: x = x (✱13·15) and transitivity (✱13·17) are proved without the axiom and without
+comprehension. PM says that if strict identity were a primitive idea, ✱13·15·16·17 would have to be primitive
+propositions with ✱13·101 (p. 177); here identity is still the defined one.
+
+**Whose proofs they are.** The proofs of the 45 are neither PM's nor written from Lean: a program expands them into
+Metamath's steps from short outlines written for these files (`scripts/pm_mm/ramified_star13_20.py`). They do not
+follow PM's demonstrations, and the files do not say that they do. The verifiers check every step.
 
 ## What is proved of ✱13·101
 
@@ -288,9 +422,9 @@ assumptions of the two files in structures of two individuals, trying every case
 | | the two constant ones; all | ✱12·1 | ✱12·1, ✱13·101, ✱13·101 for ψẑ = f!(ẑ, z), and (∃g) : g!x . ≡ₓ . f!(x, z) | ✱12·11, and ✱13·101 for ψ predicative |
 | | the two true of exactly one individual; all | ✱12·1 | ✱12·1, and (∃g) : g!x . ≡ₓ . f!(x, z) | ✱12·11, ✱13·101 |
 | | all; the two constant ones | ✱12·11 | ✱12·11 | ✱12·1, ✱13·101, and (∃g) : g!x . ≡ₓ . f!(x, z) |
-| `pm-ramified-compr.mm` | all; all | none | a formula p | ✱12·1, ✱12·11, ✱13·101 |
-| | the two constant ones; the two constant ones | none | ✱12·1, ✱12·11, ✱13·101 | ✱13·101 for ψẑ = f!(ẑ, z), and (∃g) : g!x . ≡ₓ . f!(x, z) |
-| | the same, and for f of two individuals (f) is read as false and (∃f) as true | none | ✱12·1, ✱13·101 | ✱12·11, ✱13·101 for ψẑ = f!(ẑ, z), and (∃g) : g!x . ≡ₓ . f!(x, z) |
+| `pm-ramified-compr.mm` | all; all | none | a formula p | ✱12·1, ✱12·11, ✱13·101, and the 17 of [the list](#13-14-and-20-one-by-one) |
+| | the two constant ones; the two constant ones | none | ✱12·1, ✱12·11, ✱13·101, the 17 | ✱13·101 for ψẑ = f!(ẑ, z), and (∃g) : g!x . ≡ₓ . f!(x, z) |
+| | the same, and for f of two individuals (f) is read as false and (∃f) as true | none | ✱12·1, ✱13·101, the 17 | ✱12·11, ✱13·101 for ψẑ = f!(ẑ, z), and (∃g) : g!x . ≡ₓ . f!(x, z) |
 
 The reading in the last row is not PM's sense of a quantifier. It serves here because the file assumes little of
 the quantifiers over predicative functions of two individuals: that (∃f) is ∼(f) . ∼, that two formulas which
@@ -300,8 +434,8 @@ neither file has, ✱10·11 is false in it; all three are true in the other six 
 So:
 
 1. With comprehension at the lowest order and neither ✱12·1 nor ✱12·11, ✱13·101 has no proof, and neither has
-   ✱12·1 or ✱12·11.
-2. With ✱12·11 added to `pm-ramified-compr.mm`, ✱12·1 and ✱13·101 have no proof.
+   ✱12·1 or ✱12·11, or any of the 17 propositions of the list.
+2. With ✱12·11 added to `pm-ramified-compr.mm`, ✱12·1, ✱13·101 and the 17 have no proof.
 3. From the assumptions of `pm-ramified.mm` without ✱12·1, ✱13·101 has no proof, even with ✱12·11 kept. Without
    comprehension even its case x = y . ⊃ . f!(x, z) ⊃ f!(y, z) has none.
 4. Adding ✱13·101 to `pm-ramified.mm` in place of ✱12·1 does not give ✱12·1. In Lean ✱12·1 for a function
@@ -445,18 +579,23 @@ They are about `PM.QThm`, and about functions of a stated order.
 
 ## What is checked, and what is trusted
 
-- **The verifiers** check that each theorem follows from the assumptions, so the exporter is not trusted for
-  this. The verifiers' own code is.
+- **The verifiers** check that each theorem follows from the assumptions, so the exporter is not trusted for this.
+  The verifiers' own code is.
 - **The statements.** Each primitive proposition, definition and theorem taken from Lean is compared, token for
-  token, with what Lean prints for it. The syntax, the eight assumptions of Part 7 and the ten theorems of the
-  table above are compared with lists kept by hand. That the Lean statements are PM's rests on reading them
-  against the text ([FIDELITY.md](FIDELITY.md)).
-- **The proofs** written from Lean apply the rules and theorems that the Lean proofs apply.
+  token, with what Lean prints for it. The 45 propositions of ✱13, ✱14 and ✱20 are compared in two ways: PM's
+  formula in the comment of each, sign by sign and with its dots, with the transcription of the 1910 print; and the
+  statement itself by Lean, which has to accept the library's theorem of that number as a proof of it, read in
+  Lean, with only definitions unfolded (for ✱13·22 and ✱14·111, whose product p . q . r is (p . q) . r here by
+  ✱4·34, up to that grouping). The syntax, the eight assumptions of Part 7 and the ten theorems of the table above
+  are compared with lists kept by hand. That the Lean statements are PM's rests on reading them against the text
+  ([FIDELITY.md](FIDELITY.md)).
+- **The proofs** written from Lean apply the rules and theorems that the Lean proofs apply. Those of the 45 are
+  compared with nothing: the verifiers are the check on them.
 - **The assumptions** are each proved in Lean, in a stated reading, the rules on judgments included, and are all
   true in the first structure of each file.
 - **Not checked by any program**: the induction over all A above; the argument that `Lowest A` as a formula adds no
-  theorem without `Lowest`; the step from the assumptions to the theorems, in a structure and in Lean, which is proved in words; and the
-  infinite structure.
+  theorem without `Lowest`; the step from the assumptions to the theorems, in a structure and in Lean, which is
+  proved in words; and the infinite structure.
 
 <details>
 <summary>The checks in detail</summary>
@@ -478,6 +617,9 @@ byte and fails unless, among other things (its docstring lists them all):
   so for ✱12·1, ✱12·11 and ✱13·101 only;
 - no proof puts a judgment in for a formula variable, which Metamath would allow.
 
+The check also requires that Part 7 has the statements and `$d` that `scripts/pm_mm/ramified_star13_20.py` gives,
+and that no proof there puts a judgment in for a formula.
+
 `python3 scripts/pm_mm/ramified_compr.py --check` does the same for `pm-ramified-compr.mm`. Its Parts 1 to 6
 must be those of `pm-ramified.mm` without the axiom, its new assumptions the eight of Part 7 beside the
 statement `wlow`, which builds `Lowest p`, and the proofs of Part 6 are compared with Lean's again. Nine of its
@@ -495,18 +637,18 @@ generator it passes, and the verifiers accept the file. The next two programs re
 formula is a `QF V`, for an arbitrary family of variables V; `|- A` is `QThm S A`, for an arbitrary system S, with
 `S.red = true` for ✱12·1 and ✱12·11 only; a judgment is the equality of its two sides as formulas of Lean. A
 formula or function variable may depend on every variable of the statement that no `$d` keeps out of it, and two
-variables with no `$d` between them may be the same: each such case is a Lean statement of its own, 188 in all.
+variables with no `$d` between them may be the same: each such case is a Lean statement of its own, 193 in all.
 The proofs for the rules under a quantifier use Lean's axiom `Quot.sound`, through `funext`.
 
-With `metamath/pm-ramified-compr.mm` as its argument it has Lean prove that file's assumptions, as 195 Lean
+With `metamath/pm-ramified-compr.mm` as its argument it has Lean prove that file's assumptions, as 200 Lean
 statements. `|- Lowest A` is read as "A may be a value of a function of order 1" (`Lvl A 1`), and `cmp-1` and
 `cmp-2` as `QThm.compr1` and `QThm.compr2` (PM/Quant.lean) for a system with comprehension that admits such
 formulas at the types of the predicative functions of one and of two individuals.
 
-**Are the `$d` needed?** The assumptions of `pm-ramified.mm` have 83 `$d` pairs. With one pair dropped, the
-assumption still holds in 5 cases, which Lean proves. In the other 78 Lean refuses the proof written for the
+**Are the `$d` needed?** The assumptions of `pm-ramified.mm` have 92 `$d` pairs. With one pair dropped, the
+assumption still holds in 5 cases, which Lean proves. In the other 87 Lean refuses the proof written for the
 rule. A refused proof does not show that the weakened rule is false; the first structure does, with a
-counterexample to each of the 78.
+counterexample to each of the 87.
 
 </details>
 

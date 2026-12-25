@@ -67,7 +67,7 @@ from mmkit import read_db, Parser, MMError, term_builders  # noqa: E402
 from pm_ramified import axiom_traces  # noqa: E402
 from ramified_sound import APPLY, LAM, TY, assumptions, identifications, may_contain  # noqa: E402
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 DB = ROOT / "metamath" / "pm-ramified.mm"
@@ -206,10 +206,23 @@ class Reading:
             return f[x][y]
         return self.quantified(t.label, [self.val(k, env, known) for k in kids])
 
+    def same(self, x, y):
+        """x = y"""
+        return all(not f[x] or f[y] for f in self.st.values["p1"])
+
     def quantified(self, lab, a):
         ind = self.st.values["ind"]
         if lab == "wident":                                           # ✱13·01
-            return all(not f[a[0]] or f[a[1]] for f in self.st.values["p1"])
+            return self.same(*a)
+        if lab in ("wdesc", "wdescex", "wdesc2"):                     # ✱14·01, ✱14·02, ✱14·03
+            here = [b for b in ind if all(a[0](x) == self.same(x, b) for x in ind)]
+            if lab == "wdesc2":
+                return any(a[2](b)(c) for b in here for c in ind if all(a[1](x) == self.same(x, c) for x in ind))
+            return any(lab == "wdescex" or a[1](b) for b in here)
+        if lab == "wcls":                                             # ✱20·01
+            return any(all(f[x] == a[1](x) for x in ind) and a[0](f) for f in self.st.values["p1"])
+        if lab == "wmem":                                             # ✱20·02
+            return a[1][a[0]]
         sort = "p1" if lab.endswith("-p1") else "p2" if lab.endswith("-p2") else "ind"
         dom = self.st.values[sort]
         base = lab.removesuffix("-p1").removesuffix("-p2")
