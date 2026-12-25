@@ -198,8 +198,8 @@ individuals (item 8). Then 39 of the 336 are theorems, and 21 of the 251.
   raises the orders of all the variables together. To raise some and leave others changes their relative orders, as when PM takes a relation of
   individuals to classes such as Cnv‘R⃗ (✱37·71). On the third reading these five are not theorems for the arguments named. ✱33·11 and ✱34·1
   are not theorems either, if they are asserted for all types: where all is granted that p. 56 calls predicative, ✱33·11 so asserted gives
-  ✱12·1 back, and ✱34·1 both axioms ([REDUCIBILITY_AT_ALL_TYPES.md](REDUCIBILITY_AT_ALL_TYPES.md)). There may be more: we have not looked
-  for them.
+  ✱12·1 back, and ✱34·1 both axioms ([REDUCIBILITY_AT_ALL_TYPES.md](REDUCIBILITY_AT_ALL_TYPES.md)). There may be more. We give no
+  exhaustive list.
 
   | | It fails where |
   |---|---|

@@ -13,11 +13,13 @@ and a patch otherwise. The latest version and its date are also in [CITATION.cff
 ## 16.1.0 — 2026-12-26
 
 Four new pages ask what *Principia* loses without the axiom of reducibility. Leave ✱12·1 and ✱12·11 out, and grant only that the functions
-which we read as predicative each agree with a predicative function. Then the Schröder-Bernstein theorem, ✱73·88, is not a theorem for the
-relations of which PM's (∃R) speaks. Of 1,168 propositions of ✱40 to ✱81, at the lowest types, 743 remain theorems and 397 do not. What is
-lost in ✱30 to ✱81 at these types comes back if and only if two relative products are given, and on one of two readings similarity as well.
-And if ✱34·1 is asserted at all compatible types, and predicative means what p. 56 says, it gives back ✱12·11 for functions of any given
-order.
+which we read as predicative are *given*, that is, that each agrees with a predicative function. Then the Schröder-Bernstein theorem, ✱73·88,
+is not a theorem for the relations of which PM's (∃R) speaks. Of 1,168 propositions of ✱40 to ✱81, at the lowest types, 743 remain theorems
+and 397 do not. Of 1,649 numbered assertions of ✱30 to ✱81, 439 are not theorems at these types on one of our two readings, and 411 on the
+other. The 411 are all theorems if and only if two relative products are given; the 439, if and only if these and similarity are. Eleven of
+them we take in a special case: for x ♀ y we take only x, y and a fixed individual as values. And if ✱34·1 is asserted at all compatible
+types, and predicative means what p. 56 says, it gives back ✱12·11 for functions of any given order. There we grant a predicative function
+for every family of formulas within the bound of order, even for families that PM could not write.
 
 All this is about our reconstruction of PM's system. That what is predicative is a value of φ! is our rule; PM does not state it as a
 general one. Functions have one or two arguments here. PM has the axiom, and none of this is an objection to it. No numbered proposition is
@@ -46,31 +48,36 @@ added, none changes, and nothing is withdrawn.
   mention identity as a relation, when PM's definitions are written out. If identity between individuals is granted, at least 977 are theorems.
 - **What brings them back** ([docs/REDUCIBILITY_AT_THE_LOWEST_TYPES.md](docs/REDUCIBILITY_AT_THE_LOWEST_TYPES.md)). Of the 1,649 numbered
   assertions of ✱30 to ✱81 that we formalize, 439 are not theorems without the axiom on our reading of p. 57, and 411 on that of p. 56. The 411
-  are all theorems if and only if two relative products are given: P | Q through relations between individuals, and the same one type up. The
-  439 are if and only if these are and also "sm" between classes of individuals, which does not follow from the products. ✱73·88 follows from
-  the first product alone. For eleven of the 439 we take x ♀ y to be x, then y, then a fixed individual; none of PM's examples on p. 311 is
-  of this kind. Of higher types this says nothing.
-- **R∗ and the powers of a relation.** In PM's own signs R∗, Pot‘R, Potid‘R, R_po and R_ts are given if two sums of relations are, to which
-  the products come (`PM/WithoutRed/TwoSteps/Signs.lean`).
+  are all theorems if and only if two relative products are given: P | Q through relations between individuals, and the same one type up. All
+  439 are theorems exactly when both products and "sm" between classes of individuals are given; "sm" does not follow from the products.
+  ✱73·88 follows from the first product alone. For eleven of the 439 we take only x, y and a fixed individual as values of x ♀ y; none of
+  PM's examples on p. 311 is of this kind. Three of the others, ✱38·22, ✱38·23 and ✱38·3, are proved without the axiom only on a condition on
+  the supply and renaming of letters. Of higher types this says nothing.
+- **R∗ and the powers of a relation.** For a predicative relation R between individuals, R∗, Pot‘R, Potid‘R, R_po and R_ts, in PM's own signs,
+  are given if two sums of relations are given (`PM/WithoutRed/TwoSteps/Signs.lean`). The two products imply these sums.
 
 ### If propositions are asserted for all types
 
 - **By order** ([docs/REDUCIBILITY_AT_ALL_TYPES.md](docs/REDUCIBILITY_AT_ALL_TYPES.md)). If "predicative" goes by order (p. 56), ✱34·1, on the
-  relative product, is equivalent to ✱12·11 for functions of any given order, and gives ✱12·1 too.
+  relative product, is equivalent to ✱12·11 for functions of any given order, and gives ✱12·1 too. We prove this granting
+  a predicative function for every family of formulas within the bound of order.
 - **By matrices.** If it means a matrix (✱12), ✱32·11, ✱33·11, ✱33·111, ✱34·1 and ✱42·12 together give the form of both axioms for individuals, for
-  formulas built from membership, relations and identity. A second-order letter can escape.
-- **Whose idea it is.** For classes, with union in place of the relative product, the first result is in substance due to Marcel Crabbé (1976);
-  M. Randall Holmes (2023) states it in terms close to ours. The proof by matrices uses the method of von Neumann, Bernays and Gödel.
+  formulas built from membership, relations applied and identity. The five do not give reducibility for an
+  arbitrary second-order function letter.
+- **Whose idea it is.** For classes, with predicative union in place of the relative product, the first result is in substance due to Marcel
+  Crabbé (1976 and 1978); M. Randall Holmes (2023) states it in terms close to ours. The proof by matrices uses the method of von Neumann, Bernays and Gödel.
 
 ### For those who run the checks
 
-- **Lemmas about structures may now use Lean's axioms, and are counted apart.** 1,174 lemmas do, in the files that `tests/structure_files.txt`
-  names. They say what a proposition comes to in a structure. A program takes their proofs as patterns, and writes derivations that use no axiom.
-  A declaration whose statement speaks of a derivation gets no such leave (`Checks/StructureFiles.lean`), and the 40 others that use an axiom are
+- **Declarations of listed files may now use Lean's axioms, and are counted apart.** 1,174 declarations in the files listed in
+  `tests/structure_files.txt` do. They include lemmas about structures whose proofs a program uses as patterns for axiom-free derivations. A
+  declaration whose statement speaks of a derivation gets no such leave (`Checks/StructureFiles.lean`), and the 40 others that use an axiom are
   those of before.
-- **A checker with a proof of its own says yes to 8,482 of the 8,531 theorems of release 14.0.0**, with one rule more than con-leche's, and to
-  8,465 without it. All 2,214 numbered propositions which that release proves are among both. This is a result of the companion project
-  proof-checking-across-foundations; docs/VERIFICATION.md has its limits. The two checks in PM/Types/Star63To65.lean that it did not take, `check_table_kinds63` and `check_table_kinds64`, are now made in pieces.
+- **A checker with a proof of its own says yes to 8,482 of the 8,531 theorems of release 14.0.0**, with ten times the usual budget, at the bound
+  4, and with structure eta added to con-leche's published proof fragment; without that rule, to 8,465. All 2,214 numbered propositions which that
+  release proves are among both. This is a result of the companion project proof-checking-across-foundations; docs/VERIFICATION.md has its limits.
+  It declined two generated helpers, `check_table_kinds63._proof_1_1` and `check_table_kinds64._proof_1_1`. The checks that they belong to, in
+  PM/Types/Star63To65.lean, are now made in pieces.
 - **New programs.** `scripts/reducibility_map/map_40_to_81.py --check` has Lean find the theorem behind each verdict of
   `data/reducibility_map_40_to_81.json` again, and compares its statement with the library's own. `lowest_types_count.py` and `to_star81_count.py`,
   beside it, make the counts of the page on ✱30 to ✱81 from the ledgers, the maps and the Lean files.
@@ -79,7 +86,7 @@ added, none changes, and nothing is withdrawn.
 
 With the figure of 16.0.0 in brackets; docs/VERIFICATION.md, docs/TYPES_DESIGN.md and docs/KERNEL_CENSUS.md have them. 528 build
 jobs (255); 17215 names in AxiomCheck.lean (12240), 17208 of them with no axioms (12233), and the same 7 others; 34304 declarations
-(22062) and 2243 private ones (242) in AllAxioms.lean, of which 1,174 lemmas about structures use an axiom (none), and the same 40
+(22062) and 2243 private ones (242) in AllAxioms.lean, of which 1,174 in the listed files use an axiom (none), and the same 40
 others. Declarations that are not PM propositions and use comprehension: 4948 (1601). The kernel census has 11520 derivation
 theorems (6653), which with all that they use are 17132 declarations (11174); 83 of these use a constant at a universe level above
 `Type` (74). The increase is all from PM/WithoutRed/. The counts of RedCheck.lean for PM propositions, of StyleCheck.lean, of the
