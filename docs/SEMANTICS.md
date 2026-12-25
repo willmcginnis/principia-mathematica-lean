@@ -99,11 +99,12 @@ What the soundness and consistency theorems show, and what they do not. These li
   seventh, `Tagged.struct`, of the same kind, has one individual and many functions with the same values. It is
   for systems in which a predicative function of arguments of order 2 at most has no apparent variable of
   a higher order than an argument.
-- For systems without ✱12·1 and ✱12·11 whose comprehension is by orders there is a structure for each order N
-  (`chains`, `PM/WithoutRed/Induction/Structure.lean`; [MATHEMATICAL_INDUCTION.md](MATHEMATICAL_INDUCTION.md)): a value of a
-  type of order N at most is a sequence of values, one over each of infinitely many finite chains, and its truth values
-  are sets of infinite selections of the chains. ✱13·101 for functions of every order, and extensionality for functions
-  of one type, are true in it.
+- For the systems that satisfy `Below g N` of `PM/WithoutRed/Induction/Formulas.lean`, which have neither ✱12·1 nor
+  ✱12·11 and whose comprehension is bounded up to the order N, there is a structure for each order N (`chains`,
+  `PM/WithoutRed/Induction/Structure.lean`; [MATHEMATICAL_INDUCTION.md](MATHEMATICAL_INDUCTION.md)): a value of a
+  type of order N at most is a sequence of values, one over each of infinitely many finite chains, and its truth
+  values are sets of infinite selections of the chains. ✱13·101 for functions of every order, and extensionality
+  for functions of one type, are true in it.
 - The collapse model and `twoModel` are extensional, so they validate sentences that are true only
   extensionally. This does not affect soundness, but such a counter-model can never refute a sentence that is
   false only intensionally. `tagModel` is not extensional: two functions with the same truth table and

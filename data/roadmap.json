@@ -2042,6 +2042,7 @@
               "size": "L",
               "size_reason": "The ancestral and induction in ramified types; the base for Vol II and Appendix B.",
               "status": "not started",
+              "status_note": "Some properties of the ancestral with classes of one order are proved already, in PM/WithoutRed/Induction/.",
               "hard_deps": [
                 "v1-60-74",
                 "v1-80-88"
@@ -2714,7 +2715,7 @@
                     "cite": "G. Landini, 'Quantification Theory in ✱9 of Principia Mathematica', History and Philosophy of Logic 21(1) (2000), 57–77, doi:10.1080/01445340050044646, §6, pp. 75–76; read in full"
                   },
                   {
-                    "work": "Hazen and Davoren (2000), 'Russell's 1925 logic': both editions reconstructed",
+                    "work": "Hazen and Davoren (2000), 'Russell's 1925 logic', not read; cited by Linsky (2011, pp. 159, 167)",
                     "evidence": "documented"
                   },
                   {
@@ -2731,7 +2732,7 @@
               "size": "M",
               "size_reason": "The argument is a known dead end as stated: the step that fails (reported around ✱89·16) is located, and a narrower replacement is proved, or a countermodel to the step is given.",
               "status": "in progress",
-              "status_note": "Line (3) of the proof of ✱89·16 is not a theorem of any system here, with ✱12·1 and ✱12·11 or without them (`not_89_16_3`). For relations between individuals ✱89·29 and ✱89·33, for any m above 0, and ✱89·34, for λ of any higher order, are not theorems, whatever numbers stand for Russell's 3 and 5, in two systems that have the types of the first edition and neither axiom, with comprehension by orders (in the second limited for functions of two arguments), ✱13·101 for functions of every order and extensionality granted (`own_not_89`, `s55_not_89`); docs/MATHEMATICAL_INDUCTION.md says what is granted and what is not shown. A narrower replacement, and the other grammar that Gödel, Hazen and Landini find in Appendix B, are still to do.",
+              "status_note": "Line (3) of the proof of ✱89·16 is not a theorem of any system here, with ✱12·1 and ✱12·11 or without them (`not_89_16_3`); by the account of Linsky (2011, p. 152) Gödel had called it false in 1944. For relations between individuals ✱89·29 and ✱89·33, for any m above 0, and ✱89·34, for λ of any higher order, are not theorems, whatever numbers stand for Russell's 3 and 5, in two systems that have the types of the first edition and neither axiom, with comprehension by orders (in the second limited for functions of two arguments), ✱13·101 for functions of every order and extensionality granted (`own_not_89`, `s55_not_89`); docs/MATHEMATICAL_INDUCTION.md says what is granted and what is not shown. A narrower replacement, and the other grammar that by Linsky's account (pp. 158–160, 166–168) others find in Appendix B, are still to do.",
               "hard_deps": [
                 "v1-90-97"
               ],
@@ -2745,19 +2746,19 @@
                 ],
                 "known": [
                   {
-                    "work": "Gödel (1944), 'Russell's mathematical logic': the objection to ✱89",
+                    "work": "Gödel (1944), 'Russell's mathematical logic', not read; by the account of Linsky (2011, p. 152) he objects to the proof of ✱89·16 and calls the question unsolved",
                     "evidence": "documented"
                   },
                   {
-                    "work": "Myhill (1974), not read; by the account of Linsky (2011, pp. 148–153, 168): no fixed order is enough",
+                    "work": "Myhill (1974), not read; by Linsky's account (pp. 148–153, 168) he proves that no fixed order is enough for the natural numbers",
                     "evidence": "documented"
                   },
                   {
-                    "work": "Hazen (2004): the reconstruction does not validate induction",
+                    "work": "Hazen (2004), not read; cited by Linsky (p. 168, n. 25) for a negative conjecture about induction",
                     "evidence": "documented"
                   },
                   {
-                    "work": "Landini (1996): defends a reconstruction",
+                    "work": "Landini (1996); by Linsky's account (pp. 166–168) he proves ✱89·17 with a further principle of extensionality",
                     "evidence": "documented"
                   }
                 ]

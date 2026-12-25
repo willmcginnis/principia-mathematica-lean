@@ -124,11 +124,12 @@ Four pages are about the axioms of reducibility themselves:
   ✱30–✱38 three readings of "predicative" are compared. On them, with individuals for PM's terms and a predicative
   function for each class or relation, this release's map records no result for 114, 155 and 3 of the 471 propositions.
 - [docs/MATHEMATICAL_INDUCTION.md](docs/MATHEMATICAL_INDUCTION.md): in the second edition (1925) Russell argues that
-  mathematical induction can do without the axiom, if the classes in its definition are of the fifth order. In two systems
-  that have the types of the first edition, and other grants in the axiom's place, no order is enough: this is proved for
-  relations between individuals. The idea is not ours: by Bernard Linsky's account (2011) John Myhill proved in 1974, in a
-  paper that we have not read, that no order is enough for the natural numbers. Here nothing is shown about the natural
-  numbers, or about Appendix B on another reading of its types.
+  mathematical induction can do without the axiom, if the classes in its definition are of the fifth order. For relations
+  between individuals no order is enough in two systems that have the types of the first edition and in which we grant,
+  in the axiom's place, comprehension by orders, ✱13·101 for functions of every order, and extensionality within a type.
+  The idea is not ours: by Bernard Linsky's account (2011) John Myhill proved in 1974 that no order is enough for the
+  natural numbers. We have not read his paper, and claim no priority for our proof. Here nothing is shown about the
+  natural numbers, or about Appendix B on another reading of its types.
 
 Four pages are about types:
 

@@ -687,12 +687,14 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   classes of one order (`anc`), and what holds of it. `Extensional.lean`: ✱13·101 for functions of every order, and
   extensionality, as further primitive propositions (`Ext`). `Forcing.lean`: truth values from any set of conditions, and
   the soundness of structures that take them (`FStruct.sound`). `Chains.lean` and `Structure.lean`: the structure of all
-  finite chains (`chains`). `Refuted.lean`: ✱89·29, ✱89·33 and ✱89·34 fail in it (`not_89_29`, `not_89_33`, `not_89_34`).
-  `Predicative.lean`: the same if what is reached is tested by properties of the two forms of p. 56 alone (`not_reachP`).
-  `NoDefinition.lean`: no single formula written out does what is asked of R∗ (`no_formula`), and the results collected
+  finite chains (`chains`). `Refuted.lean`: ✱89·29 and ✱89·33, for a positive increase of the order, and ✱89·34, for λ of
+  higher order, fail in it (`not_89_29`, `not_89_33`, `not_89_34`). `Predicative.lean`: reaching by properties of the two
+  forms of p. 56 alone (`ancP`). `NoDefinition.lean`: a lower order need not reach what a higher one does with these tests
+  either (`not_reachP`), no single formula written out does what is asked of R∗ (`no_formula`), and the results collected
   (`NoOrderEnough`). `Page55.lean`: `sys55`, and what pp. 55 and 56 grant. `Grant.lean`: if F! is any function of its order
-  and F!(φ!ẑ, x) is always predicative in x, ✱12·1 is back (`grant_iff_red`). `MapWritten.lean`: induction in the widest
-  system of the map (`both_89`). `Relations.lean`: ✱89·29 and ✱89·33 with ✱12·1 and without ✱12·11. `Limits.lean`: `Ext`
+  and F!(φ!ẑ, x) is always predicative in x, for φ of every order, ✱12·1 is back (`red_of_predicative_grant`).
+  `MapWritten.lean`: induction in the widest system of the map with the three grants added (`sysBoth`, `Ext`, `both_89`).
+  `Relations.lean`: ✱89·29 and ✱89·33 with ✱12·1 and without ✱12·11. `Limits.lean`: `Ext`
   makes no system here inconsistent (`ext_consistent`), and line (3) of the proof of ✱89·16 is not a theorem of any
   (`not_89_16_3`).
 - `PM/Types/`: typical ambiguity as a theorem about proofs ([TYPICAL_AMBIGUITY.md](TYPICAL_AMBIGUITY.md)).

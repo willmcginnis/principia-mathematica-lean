@@ -259,8 +259,8 @@ theorem below_sysMatrices (N : Nat) : Below true N (sysMatrices (V := V)) :=
 end
 
 /-! ## No order is enough -/
-/-- `NoOrderEnough` of `sys55`: PM's ✱89·29, ✱89·33 and ✱89·34 are not theorems of it, whatever the numbers, and no formula T(R, x, y) has
-    both of what `no_formula` says; also with ✱13·101 for functions of every order and extensionality. -/
+/-- `NoOrderEnough` of `sys55`: PM's ✱89·29, ✱89·33 and ✱89·34 are not theorems of it, whatever the numbers and for m > 0, and no formula
+    T(R, x, y) has both of what `no_formula` says; also with ✱13·101 for functions of every order and extensionality. -/
 theorem s55_not_89 : NoOrderEnough fun V => sys55 (V := V) := no_order_enough _ fun N _ => below_55 N
 /-- The same of the map's system with comprehension for matrices alone. -/
 theorem sysMatrices_not_89 : NoOrderEnough fun V => sysMatrices (V := V) := no_order_enough _ fun N _ => below_sysMatrices N

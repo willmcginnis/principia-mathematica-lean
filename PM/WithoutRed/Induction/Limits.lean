@@ -9,8 +9,8 @@ import PM.Star24
 
   `not_89_16_3`: line (3) of the proof of ✱89·16 (1925, p. 654), `∃! α − β . α ⊂ β ∪ ι‘y . ⊃ . α = β ∪ ι‘y`, is not a theorem of any
   system here, and neither the axiom of reducibility nor extensionality helps. It fails if α is ι‘y and β another unit class. Gödel (1944)
-  calls it "evidently false", as Linsky (2011, p. 152) quotes him. That the proof fails, and that ✱89·29 is not a theorem without the axiom
-  (`not_89_29`), are two different facts, and neither is used for the other.
+  calls it "evidently false", as Linsky (2011, p. 152) quotes him. That the proof fails, and that ✱89·29 for m > 0 is not a theorem of
+  the two systems of docs/MATHEMATICAL_INDUCTION.md (`own_not_89`, `s55_not_89`), are two different facts, and neither is used for the other.
 -/
 namespace PM
 namespace WithoutRed

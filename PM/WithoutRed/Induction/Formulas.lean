@@ -270,7 +270,7 @@ theorem below_sys (N : Nat) : Below false N (sysOrders (V := V)) where
   two _ _ _ _ h _ k := (k.mono h (Nat.le_succ_of_le h)).wide
   left := nofun
   right := nofun
-/-- The same with apparent variables of the type's own order admitted, and with any formula as a part without x. That is more than
+/-- The same with apparent variables of the type's own order admitted, and with any formula as a part without places. That is more than
     the rule of p. 56 allows: x = a has a predicative equivalent here (`own_beyond_55`, PM/WithoutRed/Induction/Page55.lean). -/
 def styleOwn : Style V where
   adm1 {a} j ψ := Wide false (Ty.fn1 a j).ord ((Ty.fn1 a j).ord + 1) (Γ := [a]) fun v => ψ v.1

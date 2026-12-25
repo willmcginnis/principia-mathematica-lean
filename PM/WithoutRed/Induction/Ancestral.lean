@@ -10,9 +10,10 @@ import PM.Complete
   Here `anc j R x y` is xR∗ₘy with m = j + 1 for individuals x, y: its variable is of the type `fn1 a j`, whose order is
   j above the lowest. It is written out as in ✱90·111, with functions for classes and the field written out too, so that
   ✱20·01 and ✱21·01, which speak of predicative functions, do not enter. R is a predicative function of two arguments,
-  as in ✱21. For relations of individuals x and y are individuals; the theorems of this file hold at every type.
+  as in ✱21. For relations of individuals x and y are individuals; the theorems named `anc_` hold at every type, and ✱89·29, ✱89·33 and ✱89·34
+  are taken for individuals.
 
-  Proved here in every system with comprehension for formulas written out (`Orders1`), at every type:
+  Proved here in every system with comprehension for formulas written out (`Orders1`):
   - a class of higher order reaches no more: xR∗ₘy . ⊃ . xR∗ₖy for k ≤ m (`anc_mono`; the remark under ✱89·01);
   - induction for the properties of the same order (`anc_same`), the members of the field (`anc_self`), one step more (`anc_step`)
     and transitivity (`anc_trans`), these four with no rule beyond ✱1 to ✱11.

@@ -24,7 +24,7 @@ import PM.WithoutRed.Selected
   In `sysWritten` alone:
   - Induction by classes of the first order holds for every property ψ, but for the terms identical with the first
     (`written_induction`): if xR∗₁y, and ψ is closed under R and holds of x, then y = x or ψy.
-  - ✱89·33 is still not a theorem (`written_not_89`), but for another reason: two individuals that are identical by ✱13·01 may
+  - ✱89·33 is still not a theorem for m > 0 (`written_not_89`), but for another reason: two individuals that are identical by ✱13·01 may
     differ in a function that is not predicative (PM, p. 177). ✱13·101 for functions of every order takes that reason away.
 -/
 namespace PM
@@ -226,7 +226,7 @@ theorem written_not_reach {j i : Nat} (h : j < i) : ¬ ∀ V, QThm (sysWritten (
     (fun z w => FV.imp_intro fun _ _ e n => ((idStruct i).and_elim e).2 fun e => n fun k => by cases k; exact nomatch e.2)
     (fun n => n (by intro k; cases k)))
   exact this fun k => k rfl
-/-- Nor is ✱89·33, the equation read as an equivalence, for any numbers. -/
+/-- Nor is ✱89·33, the equation read as an equivalence, whatever order it starts from and for every m > 0. -/
 theorem written_not_89 (j m : Nat) (hm : 0 < m) : ¬ ∀ V, QThm (sysWritten (V := V)) (p89_33' j m) := fun h =>
   written_not_reach (Nat.lt_add_of_pos_right hm : j < j + m) fun V => QThm.mp (h V)
     (q10_11_27 fun R => q10_11_21 fun x => q10_11_21 fun y =>

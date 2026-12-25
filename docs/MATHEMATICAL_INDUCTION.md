@@ -15,11 +15,12 @@ that the fifth order is enough: "so far as mathematical induction is concerned, 
 provided “R∗” is understood to mean “R∗₅”" (p. 658).
 
 **What is shown. In the two systems described [below](#what-is-granted) no order is enough for induction.** They have the types of the first
-edition (1910), in which a function takes arguments of one type and one order only. They lack the axiom, and three things are granted in its
-place. The proof checker Lean has verified of both, for relations between individuals:
+edition (1910): each argument place of a function admits one type, of one order. They lack the axiom. In its place we grant three things that
+the first edition does not assume: comprehension by orders, which says what functions there are; ✱13·101 for functions of every order; and
+extensionality within a type. The proof checker Lean has verified of both, for relations between individuals:
 
-- Russell's equations R∗₍₃₊ₘ₎ = R∗₃, for one-many and many-one relations (✱89·29), and R∗₍₅₊ₘ₎ = R∗₅ (✱89·33) are not theorems for any m
-  above 0. Nor, for any higher order, is induction by R∗₅ for the properties of that order (✱89·34). That is so whatever numbers stand for 3
+- Russell's equations R∗₍₃₊ₘ₎ = R∗₃, for relations that are one-many or many-one (✱89·29), and R∗₍₅₊ₘ₎ = R∗₅ (✱89·33) are not theorems for
+  any m above 0. Nor is ✱89·34, induction by R∗₅, a theorem for the properties of any higher order. That is so whatever numbers stand for 3
   and 5, and also if the equations are to say only that both sides reach the same terms (`own_not_89`, `s55_not_89`). If the axiom is added,
   all three are theorems.
 - No single formula T(R, x, y) with just these three free variables, [written out](#what-is-granted) by ∼, ∨ and quantifiers of any order,
@@ -28,13 +29,14 @@ place. The proof checker Lean has verified of both, for relations between indivi
 
 **Whose the idea is.** That no fixed order is enough is not our idea. We know of it from Bernard Linsky's book *The Evolution of Principia
 Mathematica* (2011, pp. 148 to 153, 168). By his account John Myhill proved it for the natural numbers in 1974, after Hao Wang had asserted
-it (1962) and James Royse had sketched the argument (1969). We have not read these three. The proof here may be Myhill's, or may be known
-otherwise, and we claim no priority for it. [More of what Linsky reports](#whose-the-ideas-are) is below.
+it (1962) and James Royse had sketched the argument (1969). As Linsky quotes him, the main purpose of Myhill's paper is to answer "in the
+negative" the question whether ✱89·29 has a correct proof (p. 153). We have not read these three. The proof here may be Myhill's, or may be
+known otherwise, and we claim no priority for it. [More of what Linsky reports](#whose-the-ideas-are) is below.
 
 **What is not shown.**
 
-- **Nothing is settled about Appendix B on another reading of its types.** These are in dispute. By Linsky's account Gödel, Hazen and
-  Landini find in it a grammar in which functions of functions take arguments of any order (pp. 158 to 160, 166 to 168).
+- **Nothing is settled about Appendix B on another reading of its types.** These are in dispute. By Linsky's account Gödel, Davoren and
+  Hazen, and Landini find in it a grammar in which functions take arguments of the fitting simple type, of any order (pp. 158 to 166).
 - **Nothing is shown about the natural numbers.** In *Principia* they are classes of classes; the relations here are between individuals.
   Nor is anything shown with the axiom of infinity.
 - **Induction need not fail wherever the axiom is lacking.** With the same three grants, a [wider comprehension](#a-wider-comprehension)
@@ -51,12 +53,14 @@ fails at only finitely many of its chains. Whatever the two systems prove is tru
   the first member contains the last.
 - **"For all" works chain by chain too, over the low orders.** If a statement about all classes of a low order fails on infinitely many
   chains, choose on each of these a class for which it fails. Together they make one class of that order for which it fails.
-- **By a high order y is not reached.** At a high order every property counts that does not depend on finitely many chains, given chain by
-  chain or not. One is: some one number is at least as large as this member in all but finitely many chains of the selection. The first
-  member has it. If a member has it, so has the next. The last member has it for no selection: the last members are 1, 2, 3, … .
+- **By a high order y is not reached.** At a high order a property need not be given chain by chain. It counts if on each selection it is
+  the same for individuals that coincide on all but finitely many chains of that selection. One is: some one number is at least as large as
+  this member in all but finitely many chains of the selection. The first member has it. If a member has it, so has the next. The last
+  member has it for no selection: the last members are 1, 2, 3, … .
 
 So this property is hereditary, x has it, and y does not. It is the same with any formula T(R, x, y) in variables of low order that has 1.
-What T reaches from x is given chain by chain, contains the first member and is hereditary, so it contains y. And any order could be chosen.
+Every infinite selection has an infinite part on which what T reaches from x is given chain by chain. There it contains the first member and
+is hereditary, so it contains y. And any order could be chosen.
 
 ## What is granted
 
@@ -86,20 +90,22 @@ Both systems admit somewhat more than the rule of *Principia* for orders. `sysOr
   apparent variable, is a function of the nth order, then the function in which it occurs is of the n + 1th order" (p. 56). It does not say
   how a given function is counted. Here it counts at its own order, as φ!x does on page 55 when a value is assigned to φ. That is our
   convention. Russell's μₘ, "a variable class of the mth order" (1925, p. 650), is here a variable for functions of order m.
-- **More than the rule allows.** Both systems also admit apparent variables of the function's own order, and any formula as a part without
-  x, which makes the result stronger. So some predicative function of x has in them the values of x = a, that is, of (φ) : φ!x . ⊃ . φ!a,
-  which *Principia* calls second-order, not predicative (pp. 54, 171).
+- **More than the rule allows.** Both systems also admit apparent variables of the function's own order, and any formula as a part
+  independent of x and of the variables bound outside that part, which makes the result stronger. So some predicative function of x has in
+  them the values of x = a, that is, of (φ) : φ!x . ⊃ . φ!a, which *Principia* calls second-order, not predicative (pp. 54, 171).
 - **Predicative apparent variables.** *Principia* holds that it needs no others (pp. 56, 173), since every function of x that is not
   predicative has the form (φ) . F!(φ!û, x) or (∃φ) . F!(φ!û, x) (p. 56). The failure remains if reaching is tested by properties of these
-  two forms alone, and the second is enough for 2 to fail (`not_reachP`, `no_definitionP`). At the first order φ is here an individual.
+  two forms alone, and the second is enough for 2 to fail (`not_reachP`, `no_definitionP`). Here φ ranges over one type at each order:
+  individuals, φ!ẑ, f!(φ̂!ẑ) and so on.
 
 </details>
 
 ### F!(φ!ẑ, x) as a function of x
 
-The two systems differ on one question. When a value is assigned to φ!ẑ, is F!(φ!ẑ, x) a predicative function of x? `sysOwn` follows what
-*Principia* says of this on pp. 55 and 56, and `sys55` what it says on p. 172; each grants somewhat more. If F! may be any function of its
-order, and F!(φ!ẑ, x) is always predicative in x, for φ of every order, that is ✱12·1 again (`red_of_predicative_grant`, `grant_iff_red`).
+The two systems differ on one question. Once φ!ẑ has a value, does some predicative function of x have the same values as F!(φ!ẑ, x)?
+`sysOwn` follows what *Principia* says of this on pp. 55 and 56, and `sys55` what it says on p. 172; each grants somewhat more. With
+comprehension by orders for functions of one and of two arguments, to grant this of every F!(φ!ẑ, x), for φ of every order, is to have ✱12·1
+for the function variables of x of every order (`red_of_predicative_grant`).
 
 <details>
 <summary>The passages, and what each system grants</summary>
@@ -119,7 +125,7 @@ rows; the last needs neither.
 | Passage | System | What is granted | Is an order enough? |
 |---|---|---|---|
 | Pages 55 and 56 | `sysOrders` | Comprehension by orders alone. F! may be any function of its order | no (`orders_not_89`) |
-| Pages 55 and 56, and more | `sysOwn` | Comprehension by orders with the additions named above. What the two pages say is proved in restricted forms: for page 55 F! is written out, in functions of the order of φ! at most (`p55_own`), and for page 56 a formula takes the place of the given f! (`p56_own`). In every case a function of x of the next order has the values (`p55_second`). But F!(φ!ẑ, x) can also be predicative in x where page 55 has "a second-order function of x", and x = a is predicative in x too (`own_beyond_55`) | no (`own_not_89`) |
+| Pages 55 and 56, and more | `sysOwn` | Comprehension by orders with the additions named above. What the two pages say is proved in restricted forms: for page 55 F! is written out, in functions of the order of φ! at most and with apparent variables of lower order (`p55_own`); for page 56 the given f! is replaced by a formula in functions of the order of F! at most, with apparent variables of lower order than F! (`p56_own`). In every case a function of x of the next order has the values (`p55_second`). But F!(φ!ẑ, x) can also be predicative in x where page 55 has "a second-order function of x", and x = a is predicative in x too (`own_beyond_55`) | no (`own_not_89`) |
 | Page 172, and more | `sys55` | The first half of page 55 without its condition, hence the name: F!(φ!ẑ, x) is always predicative in x. In return F! is limited to functions that are predicative in each argument when the other is assigned, as every matrix is; page 56 asks this of one argument only | no (`s55_not_89`; for matrices alone `sysMatrices_not_89`) |
 | More than page 55 grants | both at once | F! may be any function of its order, and F!(φ!ẑ, x) is always predicative in x. That is ✱12·1 again: any function g of x is an F!(φ!ẑ, x) in which φ, of high enough order, is idle | yes, any order; proved with the two equations read as equivalences (`p89_29_of_red`, `p89_33_of_red`, `p89_34_of_red`) |
 
@@ -130,9 +136,10 @@ rows; the last needs neither.
 The widest system of [the map of reducibility](REDUCIBILITY_MAP.md) counts as predicative every function of x that is written out in
 predicative function variables, whatever its apparent variables. Among them are x = a, (φ) . F!(φ!ẑ, x) and (∃φ) . F!(φ!ẑ, x), which
 *Principia* calls second-order functions (pp. 55, 171). For all of these its comprehension is ✱12·1 under another name (`widest_p56_all`,
-`widest_p56_ex`). A part without x may be anything, so (∃z) . z = x . ψz is among them too, for every ψ. By ✱13·101 for every ψ it is
-equivalent to ψx, and so ✱12·1 and ✱12·11 hold for whatever is written out (`written_12_1_ext`, `written_12_11_ext`). With the three grants
-added, ✱89·29, ✱89·33 and ✱89·34 are theorems of this system for all orders (`both_89`). It is consistent (`ext_consistent`).
+`widest_p56_ex`). Here a part without x may be anything, also under a quantifier, so (∃z) . z = x . ψz is among them too, for every ψ. By
+✱13·101 for every ψ it is equivalent to ψx, and so ✱12·1 and ✱12·11 hold for whatever is written out (`written_12_1_ext`,
+`written_12_11_ext`). With the three grants added, ✱89·29, ✱89·33 and ✱89·34 are theorems of this system for all orders (`both_89`,
+`p89_34_low`). It is consistent (`ext_consistent`).
 
 ## The statements
 
@@ -175,12 +182,12 @@ in it, except Landini's of 1996, and that only in an imperfect text.
   that Myhill was to publish, "apparently arrived at independently" (p. 151).
 - **Myhill** (1974), "The undefinability of the set of natural numbers in the ramified Principia", treats induction for the natural numbers
   in the system of the first edition, with a principle of extensionality and without the axiom, and proves that no order is enough (pp. 148
-  to 150, 168). As Linsky quotes him, the main purpose of the paper is to answer "in the negative" the question whether a correct proof of
-  ✱89·29 could be given (p. 153).
-- **The other grammar** was seen in Appendix B by Gödel, and by Hazen and Landini (pp. 158 to 160, 168). Landini (1996) proves there, by a
-  further principle of extensionality, ✱89·17, which Russell drew from ✱89·16, and with it induction. Hazen and Davoren (2000) derive the
-  axiom from that principle. Landini grants this, and holds that his principle is the "further axiom" Russell looked for. Linsky leaves open
-  whether another plausible system of the kind has induction; Hazen conjectures not (pp. 166 to 168).
+  to 150, 168).
+- **The other grammar** was seen in Appendix B by Gödel, by Davoren and Hazen, and by Landini (pp. 158 to 160, 166, 168). Landini (1996)
+  proves there, by a further principle of extensionality, ✱89·17, which Russell drew from ✱89·16, and with it induction. Hazen and Davoren
+  (2000) derive the axiom from that principle. Landini (2007) acknowledges this, and suggests that his principle is the "further axiom"
+  Russell looked for. Linsky leaves open whether another plausible system of the kind has induction, and cites Hazen (2004) for the
+  conjecture that none has (pp. 166 to 168).
 
 ## Objections
 

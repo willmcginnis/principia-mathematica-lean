@@ -2,7 +2,7 @@ import PM.WithoutRed.Induction.Ancestral
 import PM.WithoutRed.Induction.Structure
 /-!
   ✱89·29, ✱89·33 and ✱89·34 without the axiom of reducibility: for relations between individuals they are not theorems of the systems
-  described here, whatever order of classes stands for Russell's fifth.
+  described here, for m > 0 in the two equations and for λ of higher order in ✱89·34, whatever order of classes stands for Russell's fifth.
 
   In 1925 Russell tried to do without ✱12·1, and argued that induction survives if R∗ is defined with classes of the fifth order: ✱89·33
   `⊢ . R∗₍₅₊ₘ₎ = R∗₅`, and ✱89·34, where λ "is supposed to be of any order, however high" (Appendix B, p. 658). That no fixed order
@@ -18,9 +18,9 @@ import PM.WithoutRed.Induction.Structure
   Which systems. The types and orders are those of 1910: each function takes arguments of one type, which has one order. ✱12·1 and
   ✱12·11 are taken away, and comprehension is granted in their place (PM/WithoutRed/Induction/Formulas.lean). That grant is ours, not
   PM's. The systems refuted are those of the kind `Below g N`. A comprehension wider than theirs can bring induction back
-  (PM/WithoutRed/Induction/MapWritten.lean). By Linsky's account (2011) Gödel, Hazen and Landini each saw another grammar in Appendix B, one in
-  which a function may take arguments of any order (pp. 158 to 160), and Hazen and Landini disagree on identity and extensionality
-  in it (p. 163). About a system with that grammar nothing is shown here.
+  (PM/WithoutRed/Induction/MapWritten.lean). By Linsky's account (2011) Gödel, Davoren and Hazen, and Landini saw another grammar in
+  Appendix B, one in which a function may take arguments of the fitting simple type, of any order (pp. 158 to 160, 166), and Hazen and
+  Landini disagree on identity and extensionality in it (p. 163). About a system with that grammar nothing is shown here.
 
   `not_reach`: for an order k and any higher order m, `xR∗ₖy . ⊃ . xR∗ₘy` is not a theorem, not even of one-one relations. The
   formula has no real variable. It is not a theorem of any system of the kind `Below g N`, k ≤ N < m. Such a system may have
