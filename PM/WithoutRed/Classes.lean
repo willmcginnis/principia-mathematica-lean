@@ -221,7 +221,7 @@ theorem Frm.classForm (hS : ForClasses S) {P : Ty → Bool} {n : Nat} (hP : ∀ 
     ⟨_, .or hφ hχ, fun e => impIff_or (i e) (j e)⟩
   | _, .all .ind A, h =>
     have ⟨φ, hφ, i⟩ := classForm hS hP F A h.2
-    ⟨_, .cls F (.neg hφ), fun e => all_step F (fun z => A.den (z, e)) (fun z => φ (z, e)) (hS.one (ClassForm.at (.neg hφ) e)) fun z => i (z, e)⟩
+    ⟨_, .cls F (.neg hφ), fun e => all_as_class F (fun z => A.den (z, e)) (fun z => φ (z, e)) (hS.one (ClassForm.at (.neg hφ) e)) fun z => i (z, e)⟩
   | _, .all (.fn1 _ _) _, h => nomatch hP _ h.1
   | _, .all (.fn2 _ _ _) _, h => nomatch hP _ h.1
 theorem individuals_ind {a τ : Ty} (h : Apparent.individuals.at_ a τ = true) : τ = .ind := by

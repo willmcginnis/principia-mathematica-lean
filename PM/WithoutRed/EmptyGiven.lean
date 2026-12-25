@@ -177,7 +177,7 @@ theorem st_app2 {k : Nat} {b c : Ty} {l : Nat} {F : Vec V k → V (.fn2 b c l)} 
   cases hF with
   | const f => exact .app2 f hX hY
 /-- `(z) . a(z)` is `F!{ẑ∼b(z)}`, if a and b are equivalent. -/
-theorem all_step (F : V (Ty.pred1 (Ty.pred1 .ind))) (a b : V .ind → QF V) (hr : Rep1 S fun z => .neg (b z)) (h : ∀ z, QThm S (imp (TestsEmpty F) (iff (a z) (b z)))) :
+theorem all_as_class (F : V (Ty.pred1 (Ty.pred1 .ind))) (a b : V .ind → QF V) (hr : Rep1 S fun z => .neg (b z)) (h : ∀ z, QThm S (imp (TestsEmpty F) (iff (a z) (b z)))) :
     QThm S (imp (TestsEmpty F) (iff (.all a) (cls (fun z => .neg (b z)) fun θ => .app1 F θ))) :=
   have l : QThm S (imp (ex (τ := Ty.pred1 .ind) fun f => fiff (fun z => .neg (b z)) fun z => .app1 f z) (imp (.all fun z => iff (a z) (b z)) (imp (TestsEmpty F)
       (iff (.all a) (cls (fun z => .neg (b z)) fun θ => .app1 F θ))))) := byLogic% 100000
@@ -198,7 +198,7 @@ theorem Frm.st (hS : ForStatements S) {P : Ty → Bool} (hP : ∀ τ, P τ = tru
     have ⟨φ, hφ, i⟩ := st hS hP F A h.2 (fun v : Vec V (k + 1) => (v.1, e v.2)) fun
       | .z => .pos .z
       | .s i => viewV_snd (he i)
-    ⟨_, .cls F (.neg hφ), fun v => all_step F (fun z => A.den (z, e v)) (fun z => φ (z, v)) (hS.one (St.at (.neg hφ) v)) fun z => i (z, v)⟩
+    ⟨_, .cls F (.neg hφ), fun v => all_as_class F (fun z => A.den (z, e v)) (fun z => φ (z, v)) (hS.one (St.at (.neg hφ) v)) fun z => i (z, v)⟩
   | _, .all (.fn1 _ _) _, h, _, _, _ => nomatch ind_of_ord (hP _ h.1)
   | _, .all (.fn2 _ _ _) _, h, _, _, _ => nomatch ind_of_ord (hP _ h.1)
 /-- a function of one individual, or of two, all of whose apparent variables are individuals -/
