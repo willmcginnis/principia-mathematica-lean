@@ -197,7 +197,7 @@ def selection_errors(repo, history):
     unless the heading has since been corrected); by "commit date", it is a commit of the line before the
     first CHANGELOG.md dated on or before the release's date (or a corrected heading's), and the last such
     while the heading is uncorrected. The newest release's commit must be the last candidate that descends
-    from it. Commits stored earlier are not required to be the last candidate: they are kept."""
+    from it, unless CHANGELOG.md has an entry under "## Unreleased". Commits stored earlier are not required to be the last candidate: they are kept."""
     through = history["meta"]["through_commit"]
     renamed = history.get("renamed", {})
     fmt = ["--date=format-local:%Y-%m-%d"]
@@ -258,7 +258,8 @@ def selection_errors(repo, history):
             elif day > made_under[-10:]:
                 errs.append(f"{name}: {c[:7]} is dated {day}, after the date of the heading it was made under, "
                             f"{made_under}")
-            if name == now[0]:
+            above = RELEASE_HEADING.split(git_in(repo, "show", f"{through}:CHANGELOG.md"))[0]
+            if name == now[0] and not above.partition("## Unreleased")[2].strip():
                 later = [x for x in candidates if x != c and is_ancestor(repo, c, x)]
                 if later:
                     errs.append(f"{name}: the newest release, but {later[-1][:7]}, a later candidate descending "
@@ -707,6 +708,23 @@ class ProgressRecord(unittest.TestCase):
             self.assertEqual(rule_errors(h), [])
             p.stored_history = lambda ref: None                           # git alone
             self.assertEqual(by_name(p.history("HEAD"))["2026-01-01"]["commit"], r4)
+
+    def test_work_for_the_next_release_is_not_counted_for_the_last(self):
+        """In a scratch repository: an entry under "## Unreleased" freezes the newest release's commit on its own day; an
+        empty "## Unreleased" does not."""
+        with tempfile.TemporaryDirectory() as d:
+            repo = Scratch(Path(d) / "repo")
+            p = stubbed(repo)
+            released = changelog("## 2026-01-01")
+            repo.commit("2026-01-01", {"CHANGELOG.md": released})
+            refresh(repo, p, "2026-01-01")
+            c2 = repo.commit("2026-01-01", {"CHANGELOG.md": released.replace("\n## ", "\n## Unreleased\n\n## ", 1)})
+            h, _ = refresh(repo, p, "2026-01-01")
+            self.assertEqual(by_name(h)["2026-01-01"]["commit"], c2)
+            repo.commit("2026-01-01", {"CHANGELOG.md": released.replace("\n## ", "\n## Unreleased\n\n- new\n\n## ", 1)})
+            h, _ = refresh(repo, p, "2026-01-01")
+            self.assertEqual(by_name(h)["2026-01-01"]["commit"], c2)
+            self.assertEqual(selection_errors(repo.path, h), [])
 
     def test_a_newest_release_with_no_qualifying_commit(self):
         """In a scratch repository: a heading of 2026-11-30 first committed on 2026-12-01 (UTC) gives the newest

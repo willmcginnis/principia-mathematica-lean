@@ -39,7 +39,9 @@ import PM.Kinds
   function of the required type. ✱37·706 and ✱37·707 have the premise that ψ, and ✱37·71, ✱37·711, ✱37·712 and ✱37·713
   the premise that κ, is extensional: PM treats this as automatic (✱20·11, p. 200), and `clsExpr_ext` proves it for
   every expression that `ClsExpr` builds. Without it the six are not theorems for every Lean function (the
-  counter-models at the end of the file). For an apparent κ the premise is ✱20·11 and nothing is assumed
+  counter-models at the end of the file). For κ less is enough, that some φ! gives it: the four are proved so in
+  PM/WiderStatements.lean (`check_star37_71_given` and the three after it), and the forms here follow, since an
+  extensional κ is given by some φ! (`qgivenOfClsExt`). For an apparent κ the premise is ✱20·11 and nothing is assumed
   (`check_star37_712_apparent`). The other 126 have no premise that PM does not print: in ✱37·12 and ✱37·5, Q, and in
   ✱37·351 to ✱37·355, R, P, Q and S, may be any Lean function of the arguments, and so may ψ in ✱37·708 and ✱37·709.
 
@@ -1860,22 +1862,26 @@ theorem qimgBack [Reducibility S] {Q : (V a → QF V) → V b → QF V} (hQ : �
 
 /-- ✱37·71 `⊢ : κ ⊂ R⃗''β . ⊃ . κ = R⃗''{(Cnv'R⃗)''κ ∩ β}` [✱37·65], with the analogue `Kind.s37_65` of ✱37·65 and
     ✱32·12; Cnv'R⃗ has the identity as its scope. The premise that κ is extensional is not in the print, and without
-    it the statement is not a theorem for every Lean function κ of a class (`not_qthm_star37_71_without_ext`). -/
+    it the statement is not a theorem for every Lean function κ of a class (`not_qthm_star37_71_without_ext`);
+    that some φ! gives κ is enough (`check_star37_71_given`, PM/WiderStatements.lean). -/
 theorem q37_71 [Reducibility S] (R : V a → V b → QF V) (β : V b → QF V) (κ : (V a → QF V) → QF V) (hκ : ClsExt S κ) :
     QThm S (imp (κ ⊂ R⃗ ʻʻ β) (descIC (relDescFunCI R⃗) fun T => clsClsEq κ (R⃗ ʻʻ (T ʻʻ κ ∩ β)))) :=
   qimgBack (qreferentsExt R) β (qreferentsE R β) hκ
 
 /-- ✱37·711 `⊢ : κ ⊂ R⃖''β . ⊃ . κ = R⃖''{(Cnv'R⃖)''κ ∩ β}` [✱37·65], as ✱37·71, with ✱32·121. The premise that κ is
     extensional is not in the print, and without it the statement is not a theorem for every Lean function κ of a
-    class (`not_qthm_star37_711_without_ext`). -/
+    class (`not_qthm_star37_711_without_ext`);
+    that some φ! gives κ is enough (`check_star37_711_given`, PM/WiderStatements.lean). -/
 theorem q37_711 [Reducibility S] (R : V a → V b → QF V) (β : V a → QF V) (κ : (V b → QF V) → QF V) (hκ : ClsExt S κ) :
     QThm S (imp (κ ⊂ R⃖ ʻʻ β) (descIC (relDescFunCI R⃖) fun T => clsClsEq κ (R⃖ ʻʻ (T ʻʻ κ ∩ β)))) :=
   qimgBack (qrelataExt R) β (qrelataE R β) hκ
 
 /-- ✱37·712 `⊢ : κ ⊂ R⃗''β . ≡ . (∃γ) . γ ⊂ β . κ = R⃗''γ` [✱37·66], with the analogue `Kind.s37_66` of ✱37·66 and
     ✱32·12. The premise that κ is extensional is not in the print, and without it the statement is not a theorem for
-    every Lean function κ of a class (`not_qthm_star37_712_without_ext`). The premise is for the implication from
-    left to right; the other holds for any κ, since κ = R⃗''γ asserts that some φ! agrees with κ (`qredOfEq`). -/
+    every Lean function κ of a class (`not_qthm_star37_712_without_ext`);
+    that some φ! gives κ is enough (`check_star37_712_given`, PM/WiderStatements.lean). The premise is for the
+    implication from left to right; the other holds for any κ, since κ = R⃗''γ asserts that some φ! agrees with κ
+    (`qredOfEq`). -/
 theorem q37_712 [Reducibility S] (R : V a → V b → QF V) (β : V b → QF V) (κ : (V a → QF V) → QF V) (hκ : ClsExt S κ) :
     QThm S (iff (κ ⊂ R⃗ ʻʻ β) (clsEx fun γ => QF.and (γ ⊂ β) (clsClsEq κ (R⃗ ʻʻ γ)))) :=
   QThm.mp (qreferentsE R β) (Kind.s37_66 Kind.kind_cls Kind.isCls_clsCls Kind.isKind_ind Kind.isCls_cls Kind.isRel_relCI
@@ -1883,7 +1889,9 @@ theorem q37_712 [Reducibility S] (R : V a → V b → QF V) (β : V b → QF V) 
 
 /-- ✱37·713 `⊢ : κ ⊂ R⃖''β . ≡ . (∃γ) . γ ⊂ β . κ = R⃖''γ` [✱37·66], as ✱37·712, with ✱32·121. The premise that κ is
     extensional is not in the print, and without it the statement is not a theorem for every Lean function κ of a
-    class (`not_qthm_star37_713_without_ext`). The premise is for the implication from left to right, as in ✱37·712. -/
+    class (`not_qthm_star37_713_without_ext`);
+    that some φ! gives κ is enough (`check_star37_713_given`, PM/WiderStatements.lean). The premise is for the
+    implication from left to right, as in ✱37·712. -/
 theorem q37_713 [Reducibility S] (R : V a → V b → QF V) (β : V a → QF V) (κ : (V b → QF V) → QF V) (hκ : ClsExt S κ) :
     QThm S (iff (κ ⊂ R⃖ ʻʻ β) (clsEx fun γ => QF.and (γ ⊂ β) (clsClsEq κ (R⃖ ʻʻ γ)))) :=
   QThm.mp (qrelataE R β) (Kind.s37_66 Kind.kind_cls Kind.isCls_clsCls Kind.isKind_ind Kind.isCls_cls Kind.isRel_relCI

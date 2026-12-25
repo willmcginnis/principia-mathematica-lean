@@ -16,6 +16,8 @@
 #     fixed number of steps, a mutant left undecided fails the run, and the meta-program may use 8000 MB.
 #     MUTATION_JOBS=N in the environment sets the number of jobs (about 1.2 GB each); without it, one
 #     for each processor;
+#   - our statements compared with those that another AI model wrote (scripts/second_statement.py,
+#     docs/VERIFICATION.md, "The statements, written twice");
 #   - the Mathlib counterparts compiled against the pinned Mathlib (Checks/MathlibCounterparts/, a Lake
 #     project of its own; `lake exe cache get` downloads Mathlib's build, a few GB, the first time);
 #   - each counterpart's file, line and source header in checkouts of the pins,
@@ -83,6 +85,9 @@ python3 scripts/external_checkers.py --nanoda-upstream require || fail "external
 
 step "statement mutation, full (docs/STATEMENT_MUTATION.md)"
 python3 scripts/mutation/mutate.py --full ${MUTATION_JOBS:+--jobs "$MUTATION_JOBS"} || fail "statement mutation --full"
+
+step "the statements, written twice (docs/VERIFICATION.md)"
+python3 scripts/second_statement.py --check || fail "scripts/second_statement.py --check"
 
 step "Mathlib counterparts against the pinned Mathlib (Checks/MathlibCounterparts/)"
 python3 scripts/export_names.py --check >/dev/null || fail "Checks/MathlibCounterparts/MathlibCounterparts.lean is not up to date"

@@ -4403,7 +4403,7 @@
    "*50.73",
    "*30.36"
   ],
-  "note": "P and R have a premise that PM does not print: that predicative functions give them; takes [Reducibility S]",
+  "note": "P and R have a premise that PM does not print: that predicative functions give them; Q relates things of one kind, and check_star50_76_any_type has it for two, given a term of each further type; takes [Reducibility S]",
   "fidelity": "pm-lines+extra",
   "pm_text": "dem",
   "tacit": [
@@ -4495,7 +4495,7 @@
    "*50.73",
    "*30.36"
   ],
-  "note": "[Proof as in *50.76]; P and R have a premise that PM does not print: that predicative functions give them; takes [Reducibility S]",
+  "note": "[Proof as in *50.76]; P and R have a premise that PM does not print: that predicative functions give them; Q relates things of one kind, and check_star50_761_any_type has it for two, given a term of each further type; takes [Reducibility S]",
   "fidelity": "pm-lines+extra",
   "pm_text": "analogue",
   "tacit": [

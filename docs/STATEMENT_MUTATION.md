@@ -656,6 +656,9 @@ and 267 mutants of ✱94, 58 statements and 1,772 mutants of ✱95, 82 statement
 and 563 mutants of ✱97. All were rejected and none was undecided. The term analysis of Part 1, on the whole library with
 them, finds no hypothesis unused.
 
+✱33·29 and seven statements of ✱54 were widened after that full run. ✱33, ✱34, ✱35, ✱38 and ✱54, whose files changed with
+them, were run again, with the same numbers of statements and mutants and the same verdicts.
+
 Mutants by operator, with the number that are tautologies:
 
 | Operator | ✱1–✱5 mutants | tautologies | ✱9–✱25 mutants | skeleton tautologies |

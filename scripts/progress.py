@@ -25,7 +25,8 @@ newest entry and whose commit date is on or before the release's date (a daily s
 chosen this way never counts work committed after the release's day), or, for a release older than the
 first commit with a CHANGELOG.md, the last commit of the line whose commit date is on or before the
 release's date. The newest release's commit moves to the last such commit at each run while it is the
-newest, if that commit descends from the one stored; every other stored commit is kept, also where its
+newest and CHANGELOG.md has nothing under "Unreleased", if that commit descends from the one stored; every
+other stored commit is kept, also where its
 release's heading has since been corrected to a date before it, and the run stops (`HistoryError`) if one
 is no longer an ancestor of the commit measured. A stored heading that CHANGELOG.md no longer has stops the
 run until data/progress_history.json's "renamed" table says what became of it (its heading now, or null if
@@ -67,8 +68,8 @@ import json, logging, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen_axiomcheck import declared   # (full name, is theorem) of a Lean file's public declarations
 
-VERSION = "1.6.0"
-RELEASED = "2026-12-22"
+VERSION = "1.7.0"
+RELEASED = "2026-12-25"
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEAN_GIT = R
@@ -791,6 +792,12 @@ def releases(text):
     return out
 
 
+def has_unreleased(text):
+    """Whether a CHANGELOG.md has an entry under "## Unreleased", above its newest release: work for the next one."""
+    m = re.search(r"^## Unreleased[^\n]*\n(.*?)(?=^ {0,3}## |\Z)", text, re.M | re.S)
+    return bool(m and m[1].strip())
+
+
 def release_name(rel):
     """A release as its heading names it: "X.Y.Z — YYYY-MM-DD", or the date alone."""
     return f"{rel[0]} — {rel[1]}" if rel[0] else rel[1]
@@ -917,8 +924,8 @@ RULES = {
                     "for it when it is chosen. It is chosen when the release is first measured, then stored in "
                     "data/progress_history.json and kept, also if the release's heading is later corrected to "
                     "a date before that commit's; only the newest release's commit moves, at each "
-                    "update, to the last such commit that descends from it, until a newer release heading "
-                    "appears. If no commit qualifies, the release is not measurable",
+                    "update, to the last such commit that descends from it, until a newer release heading, "
+                    "or an entry under \"Unreleased\", appears. If no commit qualifies, the release is not measurable",
     "commit date": "for a release older than the first commit with a CHANGELOG.md, which no commit has as its "
                    "newest entry: the last commit of the first-parent line whose commit date, as git records "
                    "it, in UTC, is on or before the release's date, stored and kept in the same way",
@@ -1065,7 +1072,8 @@ def history(ref, lists=None):
     release with no stored commit is given one from git."""
     line = [x.split("\t") for x in git("log", "--first-parent", "--reverse", "--format=%H\t%cd",
                                          UTC_DAY, ref).splitlines()]
-    now = releases(git("show", f"{ref}:CHANGELOG.md"))
+    changelog = git("show", f"{ref}:CHANGELOG.md")
+    now, next_begun = releases(changelog), has_unreleased(changelog)
     names = [release_name(r) for r in now]
     prev = stored_history(ref)
     kept, renamed = carry_over(*prev, now, ref) if prev is not None else ({}, {})
@@ -1092,7 +1100,7 @@ def history(ref, lists=None):
         reason = None
         if stored:
             commit, rule = stored, kept[name]["rule"]
-            if (version, day) == now[0] and in_time:
+            if (version, day) == now[0] and in_time and not next_begun:
                 last = line[max(in_time)][0]
                 if last != commit and ancestor(commit, last):
                     commit, rule = last, "newest entry"

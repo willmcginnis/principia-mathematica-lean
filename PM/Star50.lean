@@ -33,6 +33,11 @@ import PM.KindUnits
   the classes, or of the terms of the relations. ✱24·1 and ✱25·1 take the same. Lean allows a type with nothing in it,
   and PM does not.
 
+  Types. P❘ and ❘P relate P ❘ Q and Q ❘ P to Q, and Q may have to do with things of any kind besides those of P.
+  ✱50·76 and ✱50·761 are stated for the kind that the I of the Dem. has. For another kind they hold if there is
+  something of it (`check_star50_76_any_type`, `check_star50_761_any_type`, PM/WiderStatements.lean); neither form has
+  the other for a case.
+
   A remark of PM on ✱50·33 (pp. 351–352): that ∃̇!J "can be proved for all except the lowest type", and that of
   individuals "we cannot prove" it. The first is proved for classes and for relations, given something of the kind of
   their members or terms (`check_star50_33_classes`, `check_star50_33_relations`). For the second, ∃̇!J for individuals
@@ -712,7 +717,9 @@ theorem q50_75 [Reducibility S] (R : Sym V (.rel l m)) : QThm S ((𝐈ₖ : Sym 
     qprodPutL (qprodIdentLEq ((Arg.isKind (.rel k l)).red_p θ)) R
 
 /-- ✱50·76 `⊢ : P❘ = R❘ . ≡ . P = R`. PM's Dem.; (2) uses ✱50·4 where PM has ✱50·73, and the relation of P to I where
-    PM has ✱30·36. P❘ and R❘ relate to a Q whose terms are of one kind, as the I of the Dem. asks. P and R have the
+    PM has ✱30·36. P❘ and R❘ relate to a Q whose terms are of one kind, as the I of the Dem. asks; the print does not
+    ask it, and `check_star50_76_any_type` (PM/WiderStatements.lean) has Q relate to things of any kind of which there
+    is something. P and R have the
     premise that some φ! gives them, which PM does not print; it is for the implication from left to right
     (`not_qthm_star50_76_without_given_P`, `not_qthm_star50_76_without_given_R`). -/
 theorem q50_76 [Reducibility S] {P R : Sym V (.rel k l)} (hP : QThm S (symGiven P)) (hR : QThm S (symGiven R)) :
@@ -731,8 +738,8 @@ theorem q50_76 [Reducibility S] {P R : Sym V (.rel k l)} (hP : QThm S (symGiven 
         (hK.congrR _ _ _)) (qiffSymm (q43_1 _ R g)))                              -- ✱34·27.✱30·41 (1)
   qiffI h2 h1                                                                     -- (1).(2)
 
-/-- ✱50·761 `⊢ : ❘P = ❘R . ≡ . P = R` [Proof as in ✱50·76] P and R have the same premise
-    (`not_qthm_star50_761_without_given_P`, `not_qthm_star50_761_without_given_R`). -/
+/-- ✱50·761 `⊢ : ❘P = ❘R . ≡ . P = R` [Proof as in ✱50·76] Q is as there (`check_star50_761_any_type`), and
+    P and R have the same premise (`not_qthm_star50_761_without_given_P`, `not_qthm_star50_761_without_given_R`). -/
 theorem q50_761 [Reducibility S] {P R : Sym V (.rel k l)} (hP : QThm S (symGiven P)) (hR : QThm S (symGiven R)) :
     QThm S (iff (symProdR (k := k) P =ₖ symProdR R) (P =ₖ R)) :=
   have hK := Arg.isKind (S := S) (.rel k l)

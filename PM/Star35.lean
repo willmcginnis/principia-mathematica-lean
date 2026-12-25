@@ -28,10 +28,11 @@ import PM.Star34
   asks for one: in ✱35·68, ✱35·892 and ✱35·895 (a square), and in ✱35·9, ✱35·91, ✱35·92 and ✱35·932, ✱35·942 (a
   field). In ✱35·7 and ✱35·71 R'y is a description of a term (`desc`). PM illustrates the use of ✱35·7 with D, ᗡ and C
   (p. 280), whose descriptions D'R, ᗡ'R and C'R are of classes (`descCls`); that would be a separate analogue, not proved
-  here. ✱35·93, ✱35·931, ✱35·94 and ✱35·941 are stated for relations of one type too, since ✱35·93's Dem. uses α ↑ α;
-  `check_star35_93_two_types` has ✱35·93 for two types, given a term of the second. ✱35·641, ✱35·642 and ✱35·75 cite
-  ✱33·241, which contains C'R and so is stated for one type: the steps it takes for D'R and ᗡ'R alone are used
-  (`qdomNull`, `qcdomNull`).
+  here. ✱35·93, ✱35·931, ✱35·94 and ✱35·941 are stated for relations of one type too, since ✱35·93's Dem. uses α ↑ α.
+  The print does not ask for this, and the four are proved for relations between two types as well, given a term of the
+  second (`check_star35_93_two_types` and the three after it); neither form has the other for a case. ✱35·641, ✱35·642
+  and ✱35·75 cite ✱33·241, which contains C'R and so is stated for one type: the steps it takes for D'R and ᗡ'R alone
+  are used (`qdomNull`, `qcdomNull`).
 
   Scope, as in PM/Star33.lean: the smallest printed proposition a description occurs in, and of several the one
   written first has the larger scope. So D'R in ✱35·35 has the whole identity, and in D'(α ↿ R) = α ∩ D'R each has it.
@@ -316,17 +317,6 @@ theorem qcdomCongr [Reducibility S] (R T : V a → V b → QF V) :
     QThm S (imp (relEq R T) (clsEq (cdomCls R) (cdomCls T))) :=
   qsyl (qiffMp (q21_43 R T)) (qsyl (qiffMp (q11_2 _)) (qsyl (q10_11_27 fun _ => q10_281 _ _)
     (qiffMp (q20_15 (cdomCls R) (cdomCls T)))))
-
-/-- `⊢ : D'R = Λ . ≡ . R = Λ̇` for a relation R whose terms may be of two types: ✱33·241 contains C'R, and so is stated
-    for one type (PM/Star33.lean). It is ✱33·241's own hint, Transp on ∃!D'R . ≡ . ∃̇!R (`qdomNonempty`, line (1) of
-    ✱33·24's Dem.), with ✱24·51 and ✱25·51. -/
-theorem qdomNull [Reducibility S] (R : V a → V b → QF V) :
-    QThm S (iff (descCls (𝐃 ʻ R) fun α => clsEq α Λ) (relEq R Λ̇)) :=
-  qiffTrans (qiffSymm (qdescNull (q33_11 R))) (qiffTrans (qiffNeg (qdomNonempty R)) (q25_51 R))
-/-- `⊢ : ᗡ'R = Λ . ≡ . R = Λ̇`, as `qdomNull`, from `qcdomNonempty`. -/
-theorem qcdomNull [Reducibility S] (R : V a → V b → QF V) :
-    QThm S (iff (descCls (ᗡ ʻ R) fun β => clsEq β Λ) (relEq R Λ̇)) :=
-  qiffTrans (qiffSymm (qdescNull (q33_111 R))) (qiffTrans (qiffNeg (qcdomNonempty R)) (q25_51 R))
 
 /-! ## ✱35·1–✱35·18 -/
 
@@ -1703,7 +1693,7 @@ theorem q35_895 [Reducibility S] (α β : V a → QF V) :
 theorem qdomNullRel [Reducibility S] :
     QThm S (QF.and (clsEq (domCls (Λ̇ : V a → V a → QF V)) Λ) (clsEq (cdomCls (Λ̇ : V a → V a → QF V)) Λ)) :=
   let U : V a → V a → QF V := Λ̇
-  have h := q33_29 (S := S) (V := V) (a := a)
+  have h := q33_29 (S := S) (V := V) (a := a) (b := a) (c := a)
   have d := QThm.mp (QThm.mp h (QL.t3_26 _ _)) (qiffMp (qdescEq2 (q33_11 U) (q33_111 U)))
   have h' := QThm.mp h (QL.t3_27 _ _)
   have e := QThm.mp (QThm.mp h' (QL.t3_26 _ _)) (qiffMp (qdescEq2 (q33_111 U) (q33_112 U)))
@@ -1852,14 +1842,15 @@ theorem qexDesc [Reducibility S] {Φ : (V a → V b → QF V) → (V c → QF V)
 /-- ✱35·93 `⊢ : (R) . φ(D'R) . ≡ . (α) . φα`, for an expression φ of a class that is extensional (`hφ`, a premise that
     PM does not print; without it the statement does not hold for every Lean φ, `not_qthm_star35_93_without_ext`;
     `clsExpr_ext` proves it for the φ that `ClsExpr` builds); D'R has φ(D'R) as its scope. R relates terms of one
-    type, that of the members of α, since the Dem. uses D'(α ↑ α). For a relation between two types see
-    `check_star35_93_two_types`. PM's Dem., line by line (`qallDesc`). -/
+    type, that of the members of α, since the Dem. uses D'(α ↑ α). For a relation between two types, given a term of the
+    second, see `check_star35_93_two_types`. PM's Dem., line by line (`qallDesc`). -/
 theorem q35_93 [Reducibility S] (φ : (V a → QF V) → QF V) (hφ : ClsExt S φ) :
     QThm S (iff (relAll fun R : V a → V a → QF V => descCls (𝐃 ʻ R) φ) (clsAll φ)) :=
   qallDesc (fun R => q33_11 R) (fun R => q33_12 R) (fun R T => qdomCongr R T) (fun α => α ⇡ α)
     (fun α => QThm.mp (qarrowSelfCls α) (QL.t3_26 _ _)) φ hφ
 
-/-- ✱35·931 `⊢ : (R) . φ(ᗡ'R) . ≡ . (α) . φα` [Proof as in ✱35·93]. φ and R are as there. -/
+/-- ✱35·931 `⊢ : (R) . φ(ᗡ'R) . ≡ . (α) . φα` [Proof as in ✱35·93]. φ and R are as there; for two types see
+    `check_star35_931_two_types`. -/
 theorem q35_931 [Reducibility S] (φ : (V a → QF V) → QF V) (hφ : ClsExt S φ) :
     QThm S (iff (relAll fun R : V a → V a → QF V => descCls (ᗡ ʻ R) φ) (clsAll φ)) :=
   qallDesc (fun R => q33_111 R) (fun R => q33_121 R) (fun R T => qcdomCongr R T) (fun α => α ⇡ α)
@@ -1907,13 +1898,15 @@ theorem qexDescAny [Reducibility S] {Φ : (V a → V b → QF V) → (V c → QF
 
 /-- ✱35·94 `⊢ : (∃R) . φ(D'R) . ≡ . (∃α) . φα` [✱35·93 . Transp], for any expression φ of a class; R is as in ✱35·93. The
     hint is not followed: ✱35·93 has a premise about φ, which this statement does without, both its members putting φ
-    only at an apparent class (`qexDescAny`). The proof by the hint is `check_star35_94_transp`. -/
+    only at an apparent class (`qexDescAny`). The proof by the hint is `check_star35_94_transp`; for two types see
+    `check_star35_94_two_types`. -/
 theorem q35_94 [Reducibility S] (φ : (V a → QF V) → QF V) :
     QThm S (iff (relEx fun R : V a → V a → QF V => descCls (𝐃 ʻ R) φ) (clsEx φ)) :=
   qexDescAny (fun R => q33_11 R) (fun R T => qdomCongr R T) (fun α => α ⇡ α)
     (fun α => QThm.mp (qarrowSelfCls α) (QL.t3_26 _ _)) φ
 
-/-- ✱35·941 `⊢ : (∃R) . φ(ᗡ'R) . ≡ . (∃α) . φα` [✱35·931 . Transp], as ✱35·94. -/
+/-- ✱35·941 `⊢ : (∃R) . φ(ᗡ'R) . ≡ . (∃α) . φα` [✱35·931 . Transp], as ✱35·94; for two types see
+    `check_star35_941_two_types`. -/
 theorem q35_941 [Reducibility S] (φ : (V a → QF V) → QF V) :
     QThm S (iff (relEx fun R : V a → V a → QF V => descCls (ᗡ ʻ R) φ) (clsEx φ)) :=
   qexDescAny (fun R => q33_111 R) (fun R T => qcdomCongr R T) (fun α => α ⇡ α)
@@ -1940,12 +1933,37 @@ theorem check_star35_942_transp [Reducibility S] (φ : (V a → QF V) → QF V) 
     QThm S (iff (relEx fun R : V a → V a → QF V => descCls (𝐂 ʻ R) φ) (clsEx φ)) :=
   qexDesc (fun R => q33_112 R) φ hφ (q35_932 _ (clsExt_neg hφ))                    -- ✱35·932 . Transp
 
+/-- D'(α ↑ V) = α and ᗡ'(V ↑ α) = α, for the classes, V being of another type of which a term y is given (✱24·52): from
+    ✱35·85 and ✱35·86. -/
+theorem qdomArrowUniv [Reducibility S] (y : V b) (α : V a → QF V) :
+    QThm S (clsEq (domCls (α ⇡ (𝐕 : V b → QF V))) α) :=
+  QThm.mp (QThm.mp (q24_52 y) (q35_85 α 𝐕)) (qiffMp (qdescEqL (q33_11 _) α))
+theorem qcdomUnivArrow [Reducibility S] (y : V b) (α : V a → QF V) :
+    QThm S (clsEq (cdomCls ((𝐕 : V b → QF V) ⇡ α)) α) :=
+  QThm.mp (QThm.mp (q24_52 y) (q35_86 𝐕 α)) (qiffMp (qdescEqL (q33_111 _) α))
+
 /-- ✱35·93 for relations between terms of two types, given a term y of the second (as ✱24·52 is given one): α ↑ V,
-    whose domain is α by ✱35·85, takes the place of α ↑ α. Not a PM proposition. -/
+    whose domain is α by ✱35·85, takes the place of α ↑ α. If there were nothing of the second type, the only D'R would
+    be Λ. `q35_93` is for one type, and wants no term. -/
 theorem check_star35_93_two_types [Reducibility S] (y : V b) (φ : (V a → QF V) → QF V) (hφ : ClsExt S φ) :
     QThm S (iff (relAll fun R : V a → V b → QF V => descCls (𝐃 ʻ R) φ) (clsAll φ)) :=
-  qallDesc (fun R => q33_11 R) (fun R => q33_12 R) (fun R T => qdomCongr R T) (fun α => α ⇡ 𝐕)
-    (fun α => QThm.mp (QThm.mp (q24_52 y) (q35_85 α 𝐕)) (qiffMp (qdescEqL (q33_11 _) α))) φ hφ
+  qallDesc (fun R => q33_11 R) (fun R => q33_12 R) (fun R T => qdomCongr R T) (fun α => α ⇡ 𝐕) (qdomArrowUniv y) φ hφ
+
+/-- ✱35·931 likewise, by V ↑ α and ✱35·86; `q35_931` is for one type, and wants no term. -/
+theorem check_star35_931_two_types [Reducibility S] (y : V b) (φ : (V a → QF V) → QF V) (hφ : ClsExt S φ) :
+    QThm S (iff (relAll fun R : V b → V a → QF V => descCls (ᗡ ʻ R) φ) (clsAll φ)) :=
+  qallDesc (fun R => q33_111 R) (fun R => q33_121 R) (fun R T => qcdomCongr R T) (fun α => 𝐕 ⇡ α)
+    (qcdomUnivArrow y) φ hφ
+
+/-- ✱35·94 likewise; `q35_94` is for one type, and wants no term. -/
+theorem check_star35_94_two_types [Reducibility S] (y : V b) (φ : (V a → QF V) → QF V) :
+    QThm S (iff (relEx fun R : V a → V b → QF V => descCls (𝐃 ʻ R) φ) (clsEx φ)) :=
+  qexDescAny (fun R => q33_11 R) (fun R T => qdomCongr R T) (fun α => α ⇡ 𝐕) (qdomArrowUniv y) φ
+
+/-- ✱35·941 likewise; `q35_941` is for one type, and wants no term. -/
+theorem check_star35_941_two_types [Reducibility S] (y : V b) (φ : (V a → QF V) → QF V) :
+    QThm S (iff (relEx fun R : V b → V a → QF V => descCls (ᗡ ʻ R) φ) (clsEx φ)) :=
+  qexDescAny (fun R => q33_111 R) (fun R T => qcdomCongr R T) (fun α => 𝐕 ⇡ α) (qcdomUnivArrow y) φ
 
 /-! ## ✱35·93, ✱35·931 and ✱35·932 without the premise that φ is extensional -/
 

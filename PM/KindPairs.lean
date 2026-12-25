@@ -8,10 +8,10 @@ import PM.Star54
   and ·81; and that α ↑ β is identical for identical α and identical β, and is given by a predicative function
   (`Double.symArrow`, `qgivenArrow`). They are here, once for the kinds that `Arg` lists (PM/Star38.lean).
 
-  Two apparent variables. ✱13·21, ✱13·22 and ✱14·123 are here for a pair of things of any two kinds, under a
-  hypothesis H which implies that predicative functions give them. ✱13·21 and ✱13·22 are about any function of two
-  variables, as is ✱55·41; the condition that they ask of a Lean function here is `PairExt`: that it has equivalent
-  values at identical pairs, at the pair in question.
+  Two apparent variables. ✱13·22 and ✱14·123 are here for a pair of things of any two kinds, under a hypothesis H which
+  implies that predicative functions give them. ✱13·22 is about any function of two variables, as are ✱13·21
+  (`qsym13_21Under`, PM/Star54.lean) and ✱55·41; the condition that they ask of a Lean function here is `PairExt`
+  (PM/Star54.lean): that it has equivalent values at identical pairs, at the pair in question.
 
   Names are as in PM/KindUnits.lean: `qsym23_57` is the analogue of ✱23·57, `…Under` a step under H. None is a
   numbered proposition of PM.
@@ -29,25 +29,12 @@ theorem qdescEx {τ : Ty} (Φ : Sym V k → QF V) (G : V τ → Sym V k → QF V
     QThm S (iff (ex fun y => symDesc Φ (G y)) (symDesc Φ fun X => ex fun y => G y X)) :=
   qiffTrans (q11_23 _) (q10_11_281 fun _ => q10_35 _ _)
 
-/-- Identical pairs give equivalent propositions, at x and y: z = x . w = y . ⊃ : ψ(z, w) . ≡ . ψ(x, y), for z and w of
-    the forms `Arg.app k ξ` and `Arg.app l η`, the values of the apparent variables. -/
-def PairExt (S : Sys V) (ψ : Sym V k → Sym V l → QF V) (x : Sym V k) (y : Sym V l) : Prop :=
-  ∀ φ θ, QThm S (QF.imp (QF.and (Arg.app k φ =ₖ x) (Arg.app l θ =ₖ y)) (iff (ψ (Arg.app k φ) (Arg.app l θ)) (ψ x y)))
-/-- It holds if identical z have equivalent ψ(z, y) and, for every z, identical w have equivalent ψ(z, w). -/
-theorem PairExt.ofExt {ψ : Sym V k → Sym V l → QF V} {x : Sym V k} {y : Sym V l}
-    (h1 : Kind.Ext S (Arg.el k) fun z => ψ z y) (h2 : ∀ z, Kind.Ext S (Arg.el l) (ψ z)) : PairExt S ψ x y := fun φ θ =>
-  qimpIffTrans (qsyl (QL.t3_27 _ _) (h2 (Arg.app k φ) (Arg.app l θ) y)) (qsyl (QL.t3_26 _ _) (h1 (Arg.app k φ) x))
 /-- XRY has the property at any X and Y. -/
 theorem qpairHolds [Reducibility S] (R : Sym V (.rel k l)) (x : Sym V k) (y : Sym V l) :
     PairExt S (fun z w => symHolds z R w) x y := .ofExt (qextHoldsL R y) (qextHoldsR R)
 
 section Under
 variable {H : QF V} {ψ : Sym V k → Sym V l → QF V} {x : Sym V k} {y : Sym V l}
-/-- (∃z, w) . z = x . w = y, if H implies that predicative functions give x and y. -/
-theorem qexPair [Reducibility S] (hx : QThm S (imp H (symGiven x))) (hy : QThm S (imp H (symGiven y))) :
-    QThm S (imp H (symEx fun z => symEx fun w => QF.and (z =ₖ x) (w =ₖ y))) :=
-  qsyl (qcomp (qsyl hx (q10_11_28 fun _ => (Arg.isKind k).symm _ _)) (qsyl hy (q10_11_28 fun _ => (Arg.isKind l).symm _ _)))
-    (qiffMpr (qiffTrans (q10_11_281 fun _ => q10_35 _ _) (qex_and_perm _ _)))
 /-- ✱13·22: `(∃z, w) . z = x . w = y . ψ(z, w) . ≡ . ψ(x, y)`, for a ψ as in `PairExt`, if H implies that predicative
     functions give x and y. -/
 theorem qsym13_22Under [Reducibility S] (e : PairExt S ψ x y) (hx : QThm S (imp H (symGiven x)))
@@ -60,15 +47,6 @@ theorem qsym13_22Under [Reducibility S] (e : PairExt S ψ x y) (hx : QThm S (imp
         qiffTrans (q10_11_281 fun _ => qex_and_perm _ _) (qex_and_perm _ _)
     _ ≡ QF.and (ψ x y) (symEx fun z => symEx fun w => QF.and (z =ₖ x) (w =ₖ y)) := QL.t4_3 _ _
     _ ≡[H] ψ x y := qimpIffSymm (qsyl (qexPair hx hy) (QL.t4_73 _ _))
-/-- ✱13·21: `z = x . w = y . ⊃_{z,w} . ψ(z, w) : ≡ . ψ(x, y)`, likewise. -/
-theorem qsym13_21Under [Reducibility S] (e : PairExt S ψ x y) (hx : QThm S (imp H (symGiven x)))
-    (hy : QThm S (imp H (symGiven y))) :
-    QThm S (imp H (iff (symAll fun z => symAll fun w => imp (QF.and (z =ₖ x) (w =ₖ y)) (ψ z w)) (ψ x y))) :=
-  calc symAll (fun z => symAll fun w => imp (QF.and (z =ₖ x) (w =ₖ y)) (ψ z w))
-      ≡ symAll (fun z => symAll fun w => imp (QF.and (z =ₖ x) (w =ₖ y)) (ψ x y)) :=
-        q10_11_271 fun φ => q10_11_271 fun θ => QThm.mp (e φ θ) (qiffMp (QL.t5_74 _ _ _))
-    _ ≡ imp (symEx fun z => symEx fun w => QF.and (z =ₖ x) (w =ₖ y)) (ψ x y) := q11_35 _ _
-    _ ≡[H] ψ x y := qsyl (qexPair hx hy) (QL.t5_5 _ _)
 /-- XRY gives ∃̇!R, for any X and Y. -/
 theorem qexHolds [Reducibility S] (R : Sym V (.rel k l)) (x : Sym V k) (y : Sym V l) :
     QThm S (imp (symHolds x R y) (∃̇!ₖ R)) :=

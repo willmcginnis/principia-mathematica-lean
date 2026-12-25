@@ -53,7 +53,7 @@ def derivationModules : List Name := [`PM.Statements, `PM.Replay, `PM.Replay2, `
   `PM.KindPowerSums, `PM.Star91, `PM.KindOneManyPowers, `PM.Star92, `PM.KindGenerations, `PM.Star93,
   `PM.KindPowerProducts, `PM.Star94, `PM.KindEqualFactors, `PM.Star95, `PM.KindPosterity, `PM.KindJunctions,
   `PM.Star96, `PM.Star97,
-  `PM.AsPrinted, `PM.AsPrinted90,
+  `PM.AsPrinted, `PM.AsPrinted90, `PM.WiderStatements,
   `PM.Chain, `PM.Found9.Base, `PM.Found9.Star9, `PM.Found9.Star9_31Printed, `PM.Found9.Switch,
   `PM.Found9.Exch, `PM.Found9.Simul, `PM.Found9.Drinker, `PM.Found9.SimulDrinker]
 

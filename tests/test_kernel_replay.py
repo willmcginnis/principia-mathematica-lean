@@ -153,7 +153,9 @@ class TestTheoremsNotReplayed(unittest.TestCase):
         self.assertIn("PM/Star24.lean", built)
         self.assertEqual({f for f in tracked() if f.endswith(".lean") and f not in built
                           and states.search(re.sub(r"/-.*?-/", "", (ROOT / f).read_text(encoding="utf-8"), flags=re.S))},
-                         {"RedCheck.lean", "scripts/mutation/StatementMutation.lean"},
+                         {"RedCheck.lean", "scripts/mutation/StatementMutation.lean",
+                          # scripts/second_statement.py --check builds these two and asks which axioms they use
+                          "Checks/SecondStatement/ByHand.lean", "Checks/SecondStatement/Compare.lean"},
                          "a theorem in a file that `lake build` does not build (CONTRIBUTING.md)")
 
 
