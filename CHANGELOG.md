@@ -10,10 +10,13 @@ when a claim is withdrawn, **minor** for new results (new figures, rows or pages
 changes no figure and no claim; a change to layout alone, with nothing withdrawn, is minor if it adds a page
 and a patch otherwise. The latest version and its date are also in [CITATION.cff](CITATION.cff).
 
-## Unreleased
+## 14.2.0 — 2026-12-25
 
-Mathematical induction without the axiom of reducibility, in a grammar that some find in Appendix B (1925). No released Lean
+Two results that add no proved proposition to the count. The first is about Appendix B of the second edition (1925), where Russell argues
+that mathematical induction can do without the axiom of reducibility. The second is about PM's count of types in ✱63. No released Lean
 statement changes, and no released claim is withdrawn.
+
+**Mathematical induction without the axiom of reducibility, in a grammar that some find in Appendix B.**
 
 - **Three systems of ours in which a function of classes takes classes of every order**
   ([docs/APPENDIX_B_INDUCTION.md](docs/APPENDIX_B_INDUCTION.md)). By Bernard Linsky's account (2011) others find such a grammar in the second
@@ -31,12 +34,35 @@ statement changes, and no released claim is withdrawn.
 - **The page also has** what each system does with what the second edition says of unions of classes, of Cantor's argument, of extensionality
   and of the implication (A), with the places.
 
-<details><summary>Figures measured again: build, axioms</summary>
+**Type indices with ι, s and Cl (✱63, pp. 419 to 428).** PM counts the unit class ι'x one type up and the sum s'κ one type down (p. 420), and
+gives t'x = t₀'ι'x and t'α = t₀'Cl'α = Cl't₀'α, with Cl'α for the class of the sub-classes of α (p. 405).
+[docs/TYPE_INDICES.md](docs/TYPE_INDICES.md) now treats whole rows of these signs and t, t₀ and t₁, such as Cl't₁'κ
+(`PM/Types/RowsOfSigns.lean`, `PM/Types/RowsCompared.lean`).
 
-With the figure of 14.1.0 in brackets; docs/VERIFICATION.md and docs/TYPES_DESIGN.md have them. 181 build jobs (168); 8488 names in
-AxiomCheck.lean (8075), 8481 of them with no axioms (8068), and the same 7 others; 15896 declarations (14660) and 185 private ones (181) in
-AllAxioms.lean, of which the same 40 use an axiom. What the kernel census says of the derivation theorems is unchanged: the new files have a
-calculus of their own.
+- **At which types a row can be read.** For the types ι counts as t, s as t₁ and Cl as t't₀, so that the count for rows of t, t₀ and t₁ gives
+  the answer.
+- **What a row before a letter stands for.** Strike out each s'ι and s'Cl (✱53·02, ✱60·5), beginning next to the letter. If nothing is left,
+  the row stands for the letter itself. If t, t₀ or t₁ then comes first after any s and Cl, it stands for the type whose index is its sum.
+  Both hold wherever the row can be read, for all admissible values of the letters, in every system with ✱12·1 and ✱12·11. Every other row
+  stands neither for the letter nor for a row of t, t₀ and t₁: if the identity can be read somewhere, it is not a theorem at all the types
+  at which it can be read, even if there is something of every type. General identities are meant, not agreement at one value of the letter.
+- **Ten more propositions of ✱63 are cases**: ·101, ·31, ·32, ·34, ·61, ·65, ·66, ·661, ·67 and ·68. In four of them the two sides require
+  different depths. In ✱63·67, Cl't₁'κ = t₀'κ, the left side can be read only if κ is a class of classes, the right side if κ is any class;
+  in ✱63·68 each side asks for one more. PM's letter κ does not say so. Its proofs meet the requirement of the identity as a whole.
+- **ι'α and t'α.** For a class α, ι'α = t'α is refuted for all admissible values, in every system with ✱12·1 and ✱12·11, if there is
+  something of the type of the members of α.
+- **∃! and E! before a row.** When such a formula can be read is settled for every sign x, with a ruling of ours on which signs count as
+  descriptions. PM's E!(x ♀ y) of p. 311 is left out there; `PM/Star38.lean` has it.
+- Claim B18 stays "partly checked". Of the 64 propositions of ✱63, 14 are now left out in place of 24. No proposition of ✱63 is counted as
+  proved by this. When two rows stand for the same, if neither is one of PM's types or the letter, is not settled.
+
+<details><summary>Figures measured again: build, axioms, kernel</summary>
+
+With the figure of 14.1.0 in brackets; docs/VERIFICATION.md, docs/TYPES_DESIGN.md and docs/KERNEL_CENSUS.md have them. 183 build jobs (168);
+8562 names in AxiomCheck.lean (8075), 8555 of them with no axioms (8068), and the same 7 others; 16216 declarations (14660) and 185 private
+ones (181) in AllAxioms.lean, of which the same 40 use an axiom. The kernel census has 4819 derivation theorems (4814), which with all that
+they use are 8872 declarations (8867). The five more are about type indices; the files on Appendix B have a calculus of their own. The counts
+of RedCheck.lean, StyleCheck.lean and the ledgers are unchanged, and so are the 74 declarations at a universe level above `Type`.
 
 </details>
 
