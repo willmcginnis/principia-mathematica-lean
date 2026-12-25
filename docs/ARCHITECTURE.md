@@ -681,6 +681,20 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   proved for some κ and R: ✱37·71 and ✱37·712 for those for which κ!{x̂(xRy)} is given as a function of y (`given_37_71`), ✱37·711
   and ✱37·713 for those for which κ!{ŷ(xRy)} is given as a function of x (`given_37_711`); `Assigned.lean`, systems in
   which F!(φ!ẑ, x), F and φ being assigned, is granted as a function of x (`sysAssigned`).
+- `PM/WithoutRed/Induction/`: mathematical induction without ✱12·1 and ✱12·11, and ✱89·29, ✱89·33 and ✱89·34 of the
+  second edition ([MATHEMATICAL_INDUCTION.md](MATHEMATICAL_INDUCTION.md)). `Formulas.lean`: formulas written out, with the
+  orders of their variables (`Wr`), and comprehension by orders (`Orders`, `sysOrders`, `sysOwn`). `Ancestral.lean`: R∗ with
+  classes of one order (`anc`), and what holds of it. `Extensional.lean`: ✱13·101 for functions of every order, and
+  extensionality, as further primitive propositions (`Ext`). `Forcing.lean`: truth values from any set of conditions, and
+  the soundness of structures that take them (`FStruct.sound`). `Chains.lean` and `Structure.lean`: the structure of all
+  finite chains (`chains`). `Refuted.lean`: ✱89·29, ✱89·33 and ✱89·34 fail in it (`not_89_29`, `not_89_33`, `not_89_34`).
+  `Predicative.lean`: the same if what is reached is tested by properties of the two forms of p. 56 alone (`not_reachP`).
+  `NoDefinition.lean`: no single formula written out does what is asked of R∗ (`no_formula`), and the results collected
+  (`NoOrderEnough`). `Page55.lean`: `sys55`, and what pp. 55 and 56 grant. `Grant.lean`: if F! is any function of its order
+  and F!(φ!ẑ, x) is always predicative in x, ✱12·1 is back (`grant_iff_red`). `MapWritten.lean`: induction in the widest
+  system of the map (`both_89`). `Relations.lean`: ✱89·29 and ✱89·33 with ✱12·1 and without ✱12·11. `Limits.lean`: `Ext`
+  makes no system here inconsistent (`ext_consistent`), and line (3) of the proof of ✱89·16 is not a theorem of any
+  (`not_89_16_3`).
 - `PM/Types/`: typical ambiguity as a theorem about proofs ([TYPICAL_AMBIGUITY.md](TYPICAL_AMBIGUITY.md)).
   `Raise.lean`: a type put for the type of individuals throughout a derivation of `QThm` (`QThm.raise`,
   `QThm.raise_full`), with the exact condition where there is comprehension (`QThm.raise_iff`) and the four styles.

@@ -198,7 +198,7 @@ Prior work:
 |---|---|---|---|---|---|
 | Record the edition differences, and the new Introduction's claims | not started | S: A list from reading, no proofs. | nothing | nothing | by dependency |
 | ✱8 and Appendix A, in place of ✱9 | not started | M: A second quantification theory, compared with ✱9 and ✱10. | ✱9 beside ✱10 | finite core, edition differences | by dependency |
-| Appendix B (✱89, induction without reducibility): locate the failing step and prove a narrower replacement | not started | M: The argument is a known dead end as stated: the step that fails (reported around ✱89·16) is located, and a narrower replacement is proved, or a countermodel to the step is given. | ✱90–✱97 | edition differences | by dependency |
+| Appendix B (✱89, induction without reducibility): locate the failing step and prove a narrower replacement | in progress. Line (3) of the proof of ✱89·16 is not a theorem of any system here, with ✱12·1 and ✱12·11 or without them (`not_89_16_3`). For relations between individuals ✱89·29 and ✱89·33, for any m above 0, and ✱89·34, for λ of any higher order, are not theorems, whatever numbers stand for Russell's 3 and 5, in two systems that have the types of the first edition and neither axiom, with comprehension by orders (in the second limited for functions of two arguments), ✱13·101 for functions of every order and extensionality granted (`own_not_89`, `s55_not_89`); docs/MATHEMATICAL_INDUCTION.md says what is granted and what is not shown. A narrower replacement, and the other grammar that Gödel, Hazen and Landini find in Appendix B, are still to do. | M: The argument is a known dead end as stated: the step that fails (reported around ✱89·16) is located, and a narrower replacement is proved, or a countermodel to the step is given. | ✱90–✱97 | edition differences | by dependency |
 | Appendix C: truth-functions and extensionality | not started | M: Builds on the truth-function results of ✱14 and the extensionality work. | ✱9–✱14 | extensionality, edition differences | by dependency |
 | Full second-edition pass | not started | L: The revised calculus carried through the volumes, as a second pass. | edition differences, ✱8 and Appendix A, Appendix B, Appendix C | nothing | by choice, after ✱250–✱276, ✱300–✱375. After Vol III, as a second pass over a finished first edition. |
 
@@ -206,7 +206,7 @@ Prior work:
 
 - **edition differences** (ideas). Linsky, The Evolution of Principia Mathematica (2011) (*documented*); PM-MATS's citation graph includes the 1925 edition's ✱8 (56 numbers) and ✱89 (43) (*measured*: [PM-MATS@53c587c src/pmdata.json](https://github.com/LogicalAtomist/PM-MATS/blob/53c587ce95c5c66d2489f10b8b5b2dce10e522a4/src/pmdata.json)).
 - **✱8 and Appendix A** (ideas). No mechanization found. ✱8 and Appendix A are treated together; a treatment with the stroke alone misses the change to quantification. Russell's ✱8·13: the order of x and y in a prefix may be changed, in both directions, when a stroke separates their occurrences (a primitive proposition) (*measured*: [Internet Archive item principia-mathematica_l2o7Ic0GMLeSLqcPnq, Principia_Mathematica_vol1.pdf, Appendix A, p. 636 (PDF page 680)](https://archive.org/details/principia-mathematica_l2o7Ic0GMLeSLqcPnq)); Landini (2000), §6: ✱8's single set of definitions and its rule ✱8·13 avoid ✱9's flaw (*documented*: G. Landini, 'Quantification Theory in ✱9 of Principia Mathematica', History and Philosophy of Logic 21(1) (2000), 57–77, doi:10.1080/01445340050044646, §6, pp. 75–76; read in full); Hazen and Davoren (2000), 'Russell's 1925 logic': both editions reconstructed (*documented*); a paper on ✱8 and the empty domain (History and Philosophy of Logic) (*documented*).
-- **Appendix B** (ideas). Gödel (1944), 'Russell's mathematical logic': the objection to ✱89 (*documented*); Myhill (1974): no collapse at any finite order (*documented*); Hazen (2004): the reconstruction does not validate induction (*documented*); Landini (1996): defends a reconstruction (*documented*).
+- **Appendix B** (ideas). Gödel (1944), 'Russell's mathematical logic': the objection to ✱89 (*documented*); Myhill (1974), not read; by the account of Linsky (2011, pp. 148–153, 168): no fixed order is enough (*documented*); Hazen (2004): the reconstruction does not validate induction (*documented*); Landini (1996): defends a reconstruction (*documented*).
 - **Appendix C** (ideas). Nothing mechanized found. Hazen, on the 1925 Introduction and Appendix C; Russell concedes losses there (*documented*).
 - **second-edition pass** (nothing found).
 
@@ -401,7 +401,7 @@ Their status, as kept when they moved: 2 done, 21 not started.
 Every task under way, and every task whose gates are all done and that is not held back by choice: <!-- deps: none -->
 
 <!-- generated:now:start -->
-- **PM itself.** Under way: ✱9–✱14; classes of classes; ✱60–✱74; order-seeing model; ✱9 claims; metatheorems ✱1–✱11; reducibility claims; hierarchy claims; descriptions claims; class claims; non-theorems; whole-work claims. Can start: both foundations; Vol II list; edition differences; ✱8 and Appendix A.
+- **PM itself.** Under way: ✱9–✱14; classes of classes; ✱60–✱74; order-seeing model; ✱9 claims; metatheorems ✱1–✱11; reducibility claims; hierarchy claims; descriptions claims; class claims; non-theorems; whole-work claims; Appendix B. Can start: both foundations; Vol II list; edition differences; ✱8 and Appendix A.
 - **Comparing across.** Under way: other formalizations; Vol I–II text; Vol III text; dots check; platform export. Can start: set.mm comparison.
 - **Results about PM.** Under way: finite core; C complete; assumption tags. Can start: adequacy ✱1–✱5.
 <!-- generated:now:end -->
@@ -654,14 +654,14 @@ which the script does not list, bind types too: for example `HEq.rec`, `cast`, `
 script and with the same qualifications, on the code that makes `Style` take V as a parameter (ruling 74):
 no repository statement in the closure binds a type below its leading parameters, no inductive type in
 the closure has a constructor field that holds a type, and a repository value binds one only in the
-generated `.below` of the syntaxes and `PM.F9.PF.noConfusion`. In release 14.0.0 the same script, over
-4,769 derivation theorems and a closure of 8,753 constants, finds more. The
+generated `.below` of the syntaxes and `PM.F9.PF.noConfusion`. In release 14.1.0 the same script, over
+4,814 derivation theorems and a closure of 8,867 constants, finds more. The
 repository statements that bind a type are those of `PM.Signif.replace_word` and `PM.Signif.Stands.form`
 (PM/Types/IndexArithmetic.lean), of one auxiliary that Lean generates for the second, and of two that it generates for
 `PM.F9.mem_map_inv` (PM/Found9/Expr.lean). The values that bind one are the generated `.below` of the syntaxes, of the
 finite expressions, of the kinds of argument (`PM.Arg.below`), of the types and formulas with classes (`PM.CTy.below`,
 `PM.CQF.below`), of the formulas of PM/WithoutRed/Presupposed.lean (`PM.WithoutRed.Frm.below`,
-`PM.WithoutRed.Place.below`), of the formulas and proofs of PM/Types/Finite.lean (`PM.QExpr.below`, `PM.QProof.below`)
+`PM.WithoutRed.Place.below`), of the places of PM/WithoutRed/Induction/Formulas.lean (`PM.WithoutRed.Plc.below`), of the formulas and proofs of PM/Types/Finite.lean (`PM.QExpr.below`, `PM.QProof.below`)
 and of the signs, formulas and readings of PM/Types/Significance.lean (`PM.Signif.Sign.below`, `PM.Signif.Form.below`,
 `PM.Signif.Reads.below`, `PM.Signif.PReads.below`), `PM.Signif.Everywhere`, `PM.Signif.Stands` with four theorems of
 PM/Types/IndexArithmetic.lean (`PM.Signif.true_of_replace` among them) and two auxiliaries of theirs,
@@ -700,7 +700,11 @@ makes reducibility an explicit, selectable rule, so that the tags can show which
 **The 1925 edition.** Its new Introduction explores doing without the axiom of reducibility, and Russell
 discusses there what is then lost. Appendix B argues for induction without reducibility; steps of its proof
 (✱89·12, ✱89·16) are disputed, and the argument is reported to fail as stated. The task is to locate the
-step that fails and prove a narrower replacement, not to promise a reconstruction of the whole.
+step that fails and prove a narrower replacement, not to promise a reconstruction of the whole. So far, line (3)
+of the proof of ✱89·16 is shown not to be a theorem, with reducibility or without it. For relations between individuals,
+✱89·29 and ✱89·33 for any m above 0, and ✱89·34 for λ of any higher order, are shown not to be theorems of two systems
+that have the types of the first edition and, in place of reducibility, what
+[MATHEMATICAL_INDUCTION.md](MATHEMATICAL_INDUCTION.md) says is granted.
 
 **Decision procedures.** Each produces ordinary PM derivations that the kernel checks, which requires PM
 derivations of the fragment's axioms and inference steps. <!-- deps: none --> The monadic fragment is defined as a restricted
@@ -728,7 +732,7 @@ and [VERIFICATION.md](VERIFICATION.md):
 - Every expression that `ClsExpr` or `RelExpr` generates, of a class of terms or of a relation between terms, is extensional (pp. 200, 213). The general result at higher types remains open.
 - No PM derivation depends on any Lean axiom; consistency is shown in a finite model, at the model's variables.
 - scripts/release_check.sh runs every standing check (tests/run_all.sh), the external checkers, the full statement mutation and the 14 Mathlib counterparts compiled against the pinned Mathlib. It is run by hand, and from release 5.0.0 on a release is pushed only after it has passed on the commit pushed; docs/VERIFICATION.md ('The long checks') says which releases were pushed without a passing run, and the page names the code on which its recorded results of the external checkers and of the full statement mutation were obtained.
-- PM's claims, with their status, are in PM_CLAIMS.md. Release 14.0.0. Of the 82 rows: 39 checked (C2 as a schema, D1 for PM's expressions of classes of terms and of relations between terms, A10 under the working reading C); 26 partly checked, and 2 more partly checked with the rest in progress; 1 does not hold as stated (B4); 3 assumed; 1 checked for one part and not attempted for the other (A11); 10 not attempted.
+- PM's claims, with their status, are in PM_CLAIMS.md. Release 14.1.0. Of the 82 rows: 39 checked (C2 as a schema, D1 for PM's expressions of classes of terms and of relations between terms, A10 under the working reading C); 26 partly checked, and 2 more partly checked with the rest in progress; 1 does not hold as stated (B4); 3 assumed; 1 checked for one part and not attempted for the other (A11); 10 not attempted.
 - Known limits: no adequacy theorem yet (the formula type has terms that match no finite PM formula, and a `QThm` derivation can have infinitely branching nodes); the models of the full system forget orders. Of the four systems of each of the four styles in `PM/Pred/` (with or without comprehension, with or without ✱12·1 and ✱12·11), `ordStruct` validates only the base system, which has neither. In each of those styles, a structure with two truth values that validates comprehension without ✱12·1 at its own variables validates ✱12·1; the Cohen model, with more than two, shows that ✱12·1 for a second-order function variable of individuals is not a theorem of the systems without it, in each of the four styles, as a schema uniform in the variable family and the function. Three variants of it show that, without ✱12·1 and with comprehension, no two of the four styles prove the same formulas at every variable family, as schemas uniform in the variable family show.
 <!-- generated:established:end -->
 

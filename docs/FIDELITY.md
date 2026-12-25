@@ -97,7 +97,7 @@ ledgers are not checked against the proofs this way.
 Since counting glue one way or the other is a choice, `data/fidelity_counts.py` gives three counts of
 `pm-lines` / `pm-lines+extra` for each chapter with a ledger. All three are shown here; that is the
 maintainer's decision ([TYPES_DESIGN.md](TYPES_DESIGN.md) §5, Q7). The counts are for
-release 14.0.0 (`python3 data/fidelity_counts.py`).
+release 14.1.0 (`python3 data/fidelity_counts.py`).
 
 | Chapter | strict (all glue extra) | as recorded (`fidelity`) | all glue tacit |
 |---|---|---|---|

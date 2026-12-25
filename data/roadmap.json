@@ -2730,7 +2730,8 @@
               "short": "Appendix B",
               "size": "M",
               "size_reason": "The argument is a known dead end as stated: the step that fails (reported around ✱89·16) is located, and a narrower replacement is proved, or a countermodel to the step is given.",
-              "status": "not started",
+              "status": "in progress",
+              "status_note": "Line (3) of the proof of ✱89·16 is not a theorem of any system here, with ✱12·1 and ✱12·11 or without them (`not_89_16_3`). For relations between individuals ✱89·29 and ✱89·33, for any m above 0, and ✱89·34, for λ of any higher order, are not theorems, whatever numbers stand for Russell's 3 and 5, in two systems that have the types of the first edition and neither axiom, with comprehension by orders (in the second limited for functions of two arguments), ✱13·101 for functions of every order and extensionality granted (`own_not_89`, `s55_not_89`); docs/MATHEMATICAL_INDUCTION.md says what is granted and what is not shown. A narrower replacement, and the other grammar that Gödel, Hazen and Landini find in Appendix B, are still to do.",
               "hard_deps": [
                 "v1-90-97"
               ],
@@ -2748,7 +2749,7 @@
                     "evidence": "documented"
                   },
                   {
-                    "work": "Myhill (1974): no collapse at any finite order",
+                    "work": "Myhill (1974), not read; by the account of Linsky (2011, pp. 148–153, 168): no fixed order is enough",
                     "evidence": "documented"
                   },
                   {

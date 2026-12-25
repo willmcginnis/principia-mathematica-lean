@@ -127,6 +127,7 @@ proofClosure PM.WithoutRed.Env
 proofClosure PM.WithoutRed.Env._f
 proofClosure PM.WithoutRed.Frm.below
 proofClosure PM.WithoutRed.Place.below
+proofClosure PM.WithoutRed.Plc.below
 proofClosure PM.WithoutRed.Pos
 proofClosure PM.WithoutRed.Pos._f
 proofClosure PM.WithoutRed.Vec

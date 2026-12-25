@@ -180,7 +180,10 @@ no first-order function as apparent variable. Comprehension in the four styles, 
 at the predicative type, since a variable F is of order 2. Comprehension for all matrices, F! standing for one, does
 (`rep1_matrix`, PM/WithoutRed/Written.lean). It then gives x = y . ⊃ . (φ) . F!(φ!ẑ, x) ⊃ (φ) . F!(φ!ẑ, y) without the
 alternative (`written_13_101_all`), so that such a function is no example of what B11 says; ✱12·1 at (φ) . F!(φ!ẑ, x) it
-does not give, since that function can be x = a (`not_12_1_ident`; [REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md)).
+does not give, since that function can be x = a (`not_12_1_ident`; [REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md)). If F! may
+be any function of its order (`Orders`), then to grant a predicative equivalent to every F!(φ!ẑ, x), F!(f!(φ̂!ẑ), x) and so
+on, as a function of x, is to grant ✱12·1 for the function variables of x of every order (`red_of_predicative_grant`,
+`grant_of_red`, PM/WithoutRed/Induction/Grant.lean; [MATHEMATICAL_INDUCTION.md](MATHEMATICAL_INDUCTION.md)).
 
 *Open.* Whether the alternative gives ✱12·1 at (φ) . F!(φ!ẑ, x) where no representatives of its sections are granted.
 Whether, with comprehension, the alternative gives ✱12·1 for a function variable of higher order without an exotic
@@ -300,7 +303,7 @@ large rather than PM's system:
 
 ## Counts
 
-Release 14.0.0. Of the 82 rows: 39 checked (C2 as a schema, D1 for PM's expressions of classes of terms and
+Release 14.1.0. Of the 82 rows: 39 checked (C2 as a schema, D1 for PM's expressions of classes of terms and
 of relations between terms, A10 under the working reading C); 26 partly checked, and 2 more partly checked with the rest in progress;
 1 does not hold as stated (B4); 3 assumed; 1 checked for one part and not attempted for the other (A11); 10
 not attempted. (`tests/test_pm_claims_counts.py` recounts the rows.)

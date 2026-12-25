@@ -111,7 +111,7 @@ which are still open. One does not hold as stated: PM's
 two definitions of "predicative" (p. 56 and p. 172) disagree on some functions PM writes, though with the
 axiom of reducibility they derive the same theorems (row B4).
 
-Three pages are about the axioms of reducibility themselves:
+Four pages are about the axioms of reducibility themselves:
 
 - [docs/CLASSES_GIVE_REDUCIBILITY.md](docs/CLASSES_GIVE_REDUCIBILITY.md): PM remarks that the axiom can be proved if there
   are classes (p. 60). It can, if every function determines a class, if "x belongs to α" is of the lowest order for x, and if
@@ -123,6 +123,11 @@ Three pages are about the axioms of reducibility themselves:
   axioms' place some functions that PM can be read to call predicative are granted, and the results depend on which. For
   ✱30–✱38 three readings of "predicative" are compared. On them, with individuals for PM's terms and a predicative
   function for each class or relation, this release's map records no result for 114, 155 and 3 of the 471 propositions.
+- [docs/MATHEMATICAL_INDUCTION.md](docs/MATHEMATICAL_INDUCTION.md): in the second edition (1925) Russell argues that
+  mathematical induction can do without the axiom, if the classes in its definition are of the fifth order. In two systems
+  that have the types of the first edition, and other grants in the axiom's place, no order is enough: this is proved for
+  relations between individuals. That no order is enough is, so far as we know, John Myhill's idea (1974). We have not read
+  his paper. Nothing is shown about the natural numbers, or about Appendix B on another reading of its types.
 
 Four pages are about types:
 
@@ -275,7 +280,7 @@ only at a major milestone ([docs/MAINTAINING.md](docs/MAINTAINING.md)).
 - Every PM theorem, and the ✱1–✱5 completeness theorem, reports
   "does not depend on any axioms" under `#print axioms`.
 - An exhaustive check finds 40 declarations that use Lean's standard axioms
-  (release 14.0.0).
+  (release 14.1.0).
   None is a PM derivation: they are 29 compiler-generated lemmas (14 of them
   for the syntax of ✱9's method), an instance for printing formulas with its
   function, three propositional metatheorems, the check theorem that pins one
@@ -357,7 +362,7 @@ The expected output of each check is in [docs/VERIFICATION.md](docs/VERIFICATION
 | `PM/Found9/` | ✱9 by its own method, and its agreement with ✱10 |
 | `PM/Star12.lean` and the later `PM/Star*.lean`, `PM/MixedRelations.lean`, `PM/Kind*.lean`, `PM/Rules/`, `PM/Pred/` | ✱12 on, relations with arguments of mixed kinds and propositions for arguments of any kind, rules, styles of predicativity |
 | `PM/Reducibility/` | three claims of PM about the axiom of reducibility (Introduction, pp. 60–62) |
-| `PM/WithoutRed/` | which propositions of ✱12–✱25 and ✱30–✱38 need the axiom of reducibility ([docs/REDUCIBILITY_MAP.md](docs/REDUCIBILITY_MAP.md), [docs/REDUCIBILITY_MAP_RELATIONS.md](docs/REDUCIBILITY_MAP_RELATIONS.md)) |
+| `PM/WithoutRed/` | which propositions of ✱12–✱25 and ✱30–✱38 need the axiom of reducibility ([docs/REDUCIBILITY_MAP.md](docs/REDUCIBILITY_MAP.md), [docs/REDUCIBILITY_MAP_RELATIONS.md](docs/REDUCIBILITY_MAP_RELATIONS.md)); mathematical induction without it ([docs/MATHEMATICAL_INDUCTION.md](docs/MATHEMATICAL_INDUCTION.md)) |
 | `PM/Types/` | typical ambiguity as a theorem about proofs, a pilot on significance, at which types ✱63 to ✱65 can be read, and the arithmetic of type indices ([docs/TYPICAL_AMBIGUITY.md](docs/TYPICAL_AMBIGUITY.md), [docs/SIGNIFICANCE.md](docs/SIGNIFICANCE.md), [docs/SIGNIFICANCE_63_65.md](docs/SIGNIFICANCE_63_65.md), [docs/TYPE_INDICES.md](docs/TYPE_INDICES.md)) |
 | `PM/Models/` | the models: soundness, consistency, counter-models |
 | `*.lean` at the root, `Checks/` | the checks |

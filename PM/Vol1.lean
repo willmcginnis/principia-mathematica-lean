@@ -107,6 +107,12 @@ import PM.WithoutRed.EveryReading
 import PM.WithoutRed.Given
 import PM.WithoutRed.Assigned
 import PM.WithoutRed.Tagged
+-- mathematical induction without ✱12·1, ✱12·11 (docs/MATHEMATICAL_INDUCTION.md)
+import PM.WithoutRed.Induction.Page55
+import PM.WithoutRed.Induction.Grant
+import PM.WithoutRed.Induction.MapWritten
+import PM.WithoutRed.Induction.Limits
+import PM.WithoutRed.Induction.Relations
 -- typical ambiguity as a theorem about derivations, about finite proofs, and for things of any kind in
 -- the place of individuals (docs/TYPICAL_AMBIGUITY.md)
 import PM.Types.Raise
