@@ -1,9 +1,9 @@
 {
  "meta": {
   "what": "Progress of the formalization at one commit, measured by scripts/progress.py from the files committed there (docs/PROGRESS.md). Every number is computed; none is entered by hand.",
-  "commit": "8b1ffa1df797055531cdc29b7d037dbecfce468e",
+  "commit": "c592bc935789fb92b0ad63668a6123d1ab84e474",
   "commit_date": "2026-12-25",
-  "measured_by": "scripts/progress.py 1.6.0",
+  "measured_by": "scripts/progress.py 1.7.0",
   "totals_from": [
    "data/vol1_items.json",
    "data/vol2_labels.json"
@@ -11,13 +11,13 @@
  },
  "check_unit": {
   "lifted": 188,
-  "assertions": 2030,
-  "proved": 2026,
+  "assertions": 2906,
+  "proved": 2902,
   "restated": 4,
   "Pp": 7,
   "rules_in_words": 5,
-  "helpers": 10,
-  "total": 2240,
+  "helpers": 17,
+  "total": 3123,
   "proved_2_5": 188
  },
  "vol1": {
@@ -25,15 +25,15 @@
   "Df": 187,
   "Pp": 19,
   "rules_in_words": 13,
-  "stated": 2218,
-  "proved": 2214,
-  "followed": 2164,
+  "stated": 3094,
+  "proved": 3090,
+  "followed": 3040,
   "followed_not_recorded_ranges": [
    "9",
    "10"
   ],
   "items": 3454,
-  "proved_pct": 68.4,
+  "proved_pct": 95.5,
   "chapters": [
    1,
    97
@@ -84,12 +84,12 @@
    "Df": 62,
    "Pp": 0,
    "rules_in_words": 0,
-   "stated": 489,
-   "proved": 489,
-   "followed": 489,
+   "stated": 1365,
+   "proved": 1365,
+   "followed": 1365,
    "followed_not_recorded_ranges": [],
    "items": 1542,
-   "proved_pct": 33.0
+   "proved_pct": 92.2
   }
  },
  "vol2": {
@@ -160,7 +160,23 @@
   "data/star70_ledger.json",
   "data/star71_ledger.json",
   "data/star72_ledger.json",
-  "data/star73_ledger.json"
+  "data/star73_ledger.json",
+  "data/star74_ledger.json",
+  "data/star80_ledger.json",
+  "data/star81_ledger.json",
+  "data/star82_ledger.json",
+  "data/star83_ledger.json",
+  "data/star84_ledger.json",
+  "data/star85_ledger.json",
+  "data/star88_ledger.json",
+  "data/star90_ledger.json",
+  "data/star91_ledger.json",
+  "data/star92_ledger.json",
+  "data/star93_ledger.json",
+  "data/star94_ledger.json",
+  "data/star95_ledger.json",
+  "data/star96_ledger.json",
+  "data/star97_ledger.json"
  ],
  "milestones": [
   {
@@ -247,7 +263,7 @@
    ],
    "volume": "I",
    "status": "in progress",
-   "proved": 2214,
+   "proved": 3090,
    "total": 3235
   },
   {
@@ -912,6 +928,246 @@
    "star10_method": false,
    "own_method": null,
    "subject": "similarity of classes"
+  },
+  {
+   "chapter": 74,
+   "pages": [
+    491,
+    499
+   ],
+   "assertions": 86,
+   "stated": 86,
+   "proved": 86,
+   "followed": 86,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "one-many and many-one relations with limited fields"
+  },
+  {
+   "chapter": 80,
+   "pages": [
+    506,
+    518
+   ],
+   "assertions": 75,
+   "stated": 75,
+   "proved": 75,
+   "followed": 75,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "elementary properties of selections"
+  },
+  {
+   "chapter": 81,
+   "pages": [
+    519,
+    523
+   ],
+   "assertions": 18,
+   "stated": 18,
+   "proved": 18,
+   "followed": 18,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "selections from many-one relations"
+  },
+  {
+   "chapter": 82,
+   "pages": [
+    524,
+    530
+   ],
+   "assertions": 32,
+   "stated": 32,
+   "proved": 32,
+   "followed": 32,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "selections from relative products"
+  },
+  {
+   "chapter": 83,
+   "pages": [
+    532,
+    539
+   ],
+   "assertions": 54,
+   "stated": 54,
+   "proved": 54,
+   "followed": 54,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "selections from classes of classes"
+  },
+  {
+   "chapter": 84,
+   "pages": [
+    541,
+    548
+   ],
+   "assertions": 50,
+   "stated": 50,
+   "proved": 50,
+   "followed": 50,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "classes of mutually exclusive classes"
+  },
+  {
+   "chapter": 85,
+   "pages": [
+    551,
+    560
+   ],
+   "assertions": 46,
+   "stated": 46,
+   "proved": 46,
+   "followed": 46,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "miscellaneous propositions on selections"
+  },
+  {
+   "chapter": 88,
+   "pages": [
+    562,
+    568
+   ],
+   "assertions": 43,
+   "stated": 43,
+   "proved": 43,
+   "followed": 43,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "conditions for the existence of selections"
+  },
+  {
+   "chapter": 90,
+   "pages": [
+    577,
+    584
+   ],
+   "assertions": 43,
+   "stated": 43,
+   "proved": 43,
+   "followed": 43,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "the ancestral relation"
+  },
+  {
+   "chapter": 91,
+   "pages": [
+    587,
+    600
+   ],
+   "assertions": 113,
+   "stated": 113,
+   "proved": 113,
+   "followed": 113,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "powers of a relation"
+  },
+  {
+   "chapter": 92,
+   "pages": [
+    602,
+    606
+   ],
+   "assertions": 41,
+   "stated": 41,
+   "proved": 41,
+   "followed": 41,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "powers of one-many and many-one relations"
+  },
+  {
+   "chapter": 93,
+   "pages": [
+    609,
+    616
+   ],
+   "assertions": 57,
+   "stated": 57,
+   "proved": 57,
+   "followed": 57,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "inductive analysis of the field of a relation"
+  },
+  {
+   "chapter": 94,
+   "pages": [
+    620,
+    625
+   ],
+   "assertions": 27,
+   "stated": 27,
+   "proved": 27,
+   "followed": 27,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "powers of relative products"
+  },
+  {
+   "chapter": 95,
+   "pages": [
+    627,
+    636
+   ],
+   "assertions": 58,
+   "stated": 58,
+   "proved": 58,
+   "followed": 58,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "the equi-factor relation"
+  },
+  {
+   "chapter": 96,
+   "pages": [
+    640,
+    653
+   ],
+   "assertions": 82,
+   "stated": 82,
+   "proved": 82,
+   "followed": 82,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "the posterity of a term"
+  },
+  {
+   "chapter": 97,
+   "pages": [
+    656,
+    666
+   ],
+   "assertions": 51,
+   "stated": 51,
+   "proved": 51,
+   "followed": 51,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "analysis of the field of a relation into families"
   }
  ],
  "checks": [
@@ -919,8 +1175,8 @@
    "id": "axiomcheck",
    "file": "AxiomCheck.lean",
    "what": "theorems and models whose axioms it prints",
-   "total": 9970,
-   "count": 9963,
+   "total": 12240,
+   "count": 12233,
    "count_means": "use no axiom",
    "with_axiom": [
     "PM.QModel.classical",
@@ -944,9 +1200,9 @@
   {
    "id": "ledgercheck",
    "file": "Checks/LedgerCheck.lean",
-   "what": "rows of the ✱11–✱73 ledgers checked against their proofs",
-   "count": 1982,
-   "count_means": "rows, every row of the 37 files data/star11_ledger.json to data/star73_ledger.json",
+   "what": "rows of the ✱11–✱97 ledgers checked against their proofs",
+   "count": 2858,
+   "count_means": "rows, every row of the 53 files data/star11_ledger.json to data/star97_ledger.json",
    "rows_by_ledger": {
     "data/star11_ledger.json": 55,
     "data/star12_ledger.json": 2,
@@ -984,7 +1240,23 @@
     "data/star70_ledger.json": 43,
     "data/star71_ledger.json": 139,
     "data/star72_ledger.json": 114,
-    "data/star73_ledger.json": 74
+    "data/star73_ledger.json": 74,
+    "data/star74_ledger.json": 86,
+    "data/star80_ledger.json": 75,
+    "data/star81_ledger.json": 18,
+    "data/star82_ledger.json": 32,
+    "data/star83_ledger.json": 54,
+    "data/star84_ledger.json": 50,
+    "data/star85_ledger.json": 46,
+    "data/star88_ledger.json": 43,
+    "data/star90_ledger.json": 43,
+    "data/star91_ledger.json": 113,
+    "data/star92_ledger.json": 41,
+    "data/star93_ledger.json": 57,
+    "data/star94_ledger.json": 27,
+    "data/star95_ledger.json": 58,
+    "data/star96_ledger.json": 82,
+    "data/star97_ledger.json": 51
    },
    "source": "the rows of data/star<N>_ledger.json for N from 11"
   },
