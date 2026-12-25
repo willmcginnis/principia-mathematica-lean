@@ -120,131 +120,563 @@ theorem q96_103 [Reducibility S] (R : Sym V (.rel k k)) (x : Sym V k) : QThm S (
     which PM does not print. -/
 theorem q96_104 [Reducibility S] (R : Sym V (.rel k k)) {x : Sym V k} (hx : QThm S (symGiven x)) :
     QThm S (QF.and (iff (𝐈₍R₎ʻx =ₖ Λₖ) (symDesc (R✱ₖ⃖ₖ ʻₖ x) fun α => α ↿ₖ R₍ₚₒ₎ₖ ⪽ₖ 𝐉ₖ))
-      (iff (symDesc (R✱ₖ⃖ₖ ʻₖ x) fun α => α ↿ₖ R₍ₚₒ₎ₖ ⪽ₖ 𝐉ₖ) (symDesc (R✱ₖ⃖ₖ ʻₖ x) fun α => 𝐉₍R₎ʻx =ₖ α))) := sorry
+      (iff (symDesc (R✱ₖ⃖ₖ ʻₖ x) fun α => α ↿ₖ R₍ₚₒ₎ₖ ⪽ₖ 𝐉ₖ) (symDesc (R✱ₖ⃖ₖ ʻₖ x) fun α => 𝐉₍R₎ʻx =ₖ α))) :=
+  let A := symRelCls R✱ₖ x
+  have d := (qrelRelata R✱ₖ).is hx
+  have e := (qmapLeftRestriction (S := S) R₍ₚₒ₎ₖ).ext (qextRSubL 𝐉ₖ)
+  have u := QThm.mp (QThm.mp (q96_102 R hx) (QL.t3_26 _ _))
+    (qiffMp (d.at (Kind.ext_eqL (Arg.isKind _) _)))
+  have a : QThm S (imp (𝐈₍R₎ʻx =ₖ Λₖ) (𝐉₍R₎ʻx =ₖ A)) :=
+    qsyl (qeqTransUnder (qput u) (qeqTransUnder (qmapUnionR 𝐉₍R₎ʻx _ _)
+      (qput (qsym24_24 (Arg.given_of_ext (qextJR R x)))))) ((Arg.isKind _).symm _ _)
+  have b : QThm S (imp (𝐉₍R₎ʻx =ₖ A) (A ↿ₖ R₍ₚₒ₎ₖ ⪽ₖ 𝐉ₖ)) :=
+    qextGet (G := fun α => α ↿ₖ R₍ₚₒ₎ₖ ⪽ₖ 𝐉ₖ) e (QL.t2_08 _) (qput (q96_103 R x))
+  have c : QThm S (imp (A ↿ₖ R₍ₚₒ₎ₖ ⪽ₖ 𝐉ₖ) (𝐈₍R₎ʻx =ₖ Λₖ)) :=
+    qsyl (q10_11_21 fun φ =>
+      let y := Arg.app k φ
+      have g := (Arg.isKind k).red_p (S := S) φ
+      have h := qiffMp (q96_1 (S := S) R x y)
+      qrefute (qput ((Arg.isKind k).reflX g))
+        (qsyl (qrSubTake (QL.t3_26 _ _) (qsyl (qsyl (QL.t3_27 _ _) (qsyl h
+          (qandMono (qiffMpr (qmemRelata R✱ₖ x y)) (QL.t2_08 _)))) (qiffMpr (qsym35_1 A R₍ₚₒ₎ₖ y y))))
+          (qiffMp (q50_11 g g)))) (qiffMp (qsym24_15 (Arg.given_of_ext (qextIR R x))))
+  qandI (qiffTrans (qiffI (qsyl a b) c) (qiffSymm (d.at e)))
+    (qiffTrans (d.at e) (qiffTrans (qiffI (qsyl c a) b) (qiffSymm (d.at (Kind.ext_eqR (Arg.isKind _) _)))))
 /-- ✱96·11 `⊢ . (α ↿ R)_po ⪽ α ↿ R_po` -/
 theorem q96_11 [Reducibility S] (R : Sym V (.rel k k)) (α : Sym V (.cls k)) :
-    QThm S ((α ↿ₖ R)₍ₚₒ₎ₖ ⪽ₖ α ↿ₖ R₍ₚₒ₎ₖ) := sorry
+    QThm S ((α ↿ₖ R)₍ₚₒ₎ₖ ⪽ₖ α ↿ₖ R₍ₚₒ₎ₖ) :=
+  let T := α ↿ₖ R
+  have s : QThm S (T ⪽ₖ R) :=
+    q10_11 fun _ => q10_11 fun _ => qsyl (qiffMp (qsym35_1 α R _ _)) (QL.t3_27 _ _)
+  have a := QThm.mp s (q90_18 T R)
+  q10_11 fun _ => q10_11 fun _ => qprodOut (qrEqTake (qput (qrpoFirst T)) (QL.t2_08 _)) fun _ =>
+    have r := qsyl (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _)) (qiffMp (qsym35_1 α R _ _))
+    qsyl (qcomp (qsyl r (QL.t3_26 _ _)) (qrEqTake (qput (qsymEqSymm (qrpoFirst R)))
+      (qprodIn (qsyl r (QL.t3_27 _ _)) (qrSubTake (qput a) (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _))))))
+      (qiffMpr (qsym35_1 _ _ _ _))
 /-- ✱96·111 `⊢ : R̆''α ⊂ α . ⊃ . (α ↿ R)_po = α ↿ R_po` -/
 theorem q96_111 [Reducibility S] (R : Sym V (.rel k k)) (α : Sym V (.cls k)) :
-    QThm S (imp (R̆ₖ ʻʻₖ α ⊂ₖ α) ((α ↿ₖ R)₍ₚₒ₎ₖ =ₖ α ↿ₖ R₍ₚₒ₎ₖ)) := sorry
+    QThm S (imp (R̆ₖ ʻʻₖ α ⊂ₖ α) ((α ↿ₖ R)₍ₚₒ₎ₖ =ₖ α ↿ₖ R₍ₚₒ₎ₖ)) :=
+  let T := α ↿ₖ R
+  qsymEqRH (qgivenRpo T) (qgivenLimDom _ _) fun φ θ =>
+    let x := Arg.app k φ
+    let z := Arg.app k θ
+    have h := qiffMp (qsym35_1 (S := S) α R₍ₚₒ₎ₖ x z)
+    qiffIn (qrSubTake (qput (q96_11 R α)) (QL.t3_27 _ _))
+      (qprodOut (qrEqTake (qput (qrpoFirst R)) (qsyl (qsyl (QL.t3_27 _ _) h) (QL.t3_27 _ _))) fun _ =>
+        have a := qweak (qsyl (qsyl (QL.t3_27 _ _) h) (QL.t3_26 _ _))
+        have r := qsyl (QL.t3_27 _ _) (QL.t3_26 _ _)
+        have c := qweak (QL.t3_26 _ _)
+        qsyl (qancInd (φ := fun y => QF.and (y ∈ₖ α) (symHolds x T₍ₚₒ₎ₖ y))
+          (Kind.ext_and (qextMem α) (qextHoldsR _ _)) (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _))
+          (fun _ _ =>
+            have i := qsyl (QL.t3_27 _ _) (QL.t3_26 _ _)
+            have m := qsyl i (QL.t3_26 _ _)
+            have s := qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)
+            qcomp (qherTake (qweak c) m s) (qrSubTake (qput (q91_511 T)) (qprodIn (qsyl i (QL.t3_27 _ _))
+              (qsyl (qcomp m s) (qiffMpr (qsym35_1 α R _ _))))))
+          (qcomp (qherTake c a r) (qrSubTake (qput (q91_502 T))
+            (qsyl (qcomp a r) (qiffMpr (qsym35_1 α R _ _)))))) (QL.t3_27 _ _))
+/-- If xR_✱y under H, then x = y or xR_poy under H. -/
+theorem qpostCases [Reducibility S] {H : QF V} {R : Sym V (.rel k k)} {x y : Sym V k}
+    (h : QThm S (imp H (symHolds x R✱ₖ y))) : QThm S (imp H (.or (x =ₖ y) (symHolds x R₍ₚₒ₎ₖ y))) :=
+  qrJoinOut (qrEqTake (qput (qancRpo R)) h)
+    (qsyl (qsyl (qlimL (QL.t3_27 _ _)) (qiffMp (q50_1 x y))) (QL.t2_2 _ _))
+    (qsyl (QL.t3_27 _ _) (qorIn _ _))
+/-- If under H α is hereditary for R and lies in the field of α ↿ R, then (α ↿ R)_✱ = α ↿ R_✱ under H. -/
+theorem qpostRestrict [Reducibility S] {H : QF V} {R : Sym V (.rel k k)} {α : Sym V (.cls k)}
+    (c : QThm S (imp H (R̆ₖ ʻʻₖ α ⊂ₖ α))) (f : QThm S (imp H (α ⊂ₖ symFldCls (α ↿ₖ R)))) :
+    QThm S (imp H ((α ↿ₖ R)✱ₖ =ₖ α ↿ₖ R✱ₖ)) :=
+  let T := α ↿ₖ R
+  have s : QThm S (T ⪽ₖ R) :=
+    q10_11 fun _ => q10_11 fun _ => qsyl (qiffMp (qsym35_1 α R _ _)) (QL.t3_27 _ _)
+  have a := QThm.mp s (q90_18 T R)
+  have t : QThm S (imp H (symFldCls T ⊂ₖ α)) :=
+    q10_11_21 fun _ => qded (qexOut (qsyl (QL.t3_27 _ _) (qiffMp (qsym33_132 T _))) fun _ =>
+      qorOut (QL.t3_27 _ _) (qsyl (qsyl (QL.t3_27 _ _) (qiffMp (qsym35_1 α R _ _))) (QL.t3_26 _ _))
+        (have b := qsyl (QL.t3_27 _ _) (qiffMp (qsym35_1 α R _ _))
+         qherTake (qweak (qweak (qweak c))) (qsyl b (QL.t3_26 _ _)) (qsyl b (QL.t3_27 _ _))))
+  qsymEqRH (qgivenAncestral _) (qgivenLimDom _ _) fun φ θ =>
+    let x := Arg.app k φ
+    let y := Arg.app k θ
+    have h := qsyl (QL.t3_27 _ _) (qiffMp (qsym35_1 (S := S) α R✱ₖ x y))
+    have m := qsyl h (QL.t3_26 _ _)
+    qiffIn (qsyl (qcomp (qsubTake (qweak t) (qancLeft (QL.t3_27 _ _))) (qrSubTake (qput a) (QL.t3_27 _ _)))
+        (qiffMpr (qsym35_1 α R✱ₖ x y)))
+      (qorOut (qpostCases (qsyl h (QL.t3_27 _ _)))
+        (qextGet (G := fun z => symHolds x T✱ₖ z) (qextHoldsR _ x) (QL.t3_27 _ _)
+          (qweak (qancSelf (qsubTake (qweak f) m))))
+        (qrSubTake (qput (qrpoAnc T)) (qrEqTake (qweak (qweak (qturnUnder (qsyl c (q96_111 R α)))))
+          (qsyl (qcomp (qweak m) (QL.t3_27 _ _)) (qiffMpr (qsym35_1 α R₍ₚₒ₎ₖ x y))))))
 /-- ✱96·112 `⊢ : α ⊂ D'R . R̆''α ⊂ α . ⊃ . (α ↿ R)_✱ = α ↿ R_✱` -/
 theorem q96_112 [Reducibility S] (R : Sym V (.rel k k)) (α : Sym V (.cls k)) :
-    QThm S (imp (QF.and (symDesc (𝐃ₖ ʻₖ R) fun β => α ⊂ₖ β) (R̆ₖ ʻʻₖ α ⊂ₖ α)) ((α ↿ₖ R)✱ₖ =ₖ α ↿ₖ R✱ₖ)) := sorry
+    QThm S (imp (QF.and (symDesc (𝐃ₖ ʻₖ R) fun β => α ⊂ₖ β) (R̆ₖ ʻʻₖ α ⊂ₖ α)) ((α ↿ₖ R)✱ₖ =ₖ α ↿ₖ R✱ₖ)) :=
+  have d := qmpIff (QL.t2_08 _) (qrelDom.atUnder (qdomGiven (S := S) R (fun β => α ⊂ₖ β)) (qextSubR α))
+  qpostRestrict (QL.t3_27 _ _) (q10_11_21 fun _ => qded
+    (qdomOut (qsubTake (qweak (qsyl (QL.t3_26 _ _) d)) (QL.t3_27 _ _)) fun _ =>
+      qfieldLeft (qsyl (qcomp (qweak (QL.t3_27 _ _)) (QL.t3_27 _ _)) (qiffMpr (qsym35_1 α R _ _)))))
+/-- Equal relations have equal proper ancestrals. -/
+theorem qpostMapRpo [Reducibility S] : KMap S (symRpo : Sym V (.rel k k) → Sym V (.rel k k)) :=
+  fun R T => qeqTransUnder (qput (qrpoFirst R))
+    (qeqTransUnder (Double.symRProd.2.1 R T R✱ₖ)
+      (qeqTransUnder (qsyl (qmapAncestral R T) (Double.symRProd.2.2 T _ _)) (qput (qsymEqSymm (qrpoFirst T)))))
 /-- ✱96·121 `⊢ : R''α ⊂ α . ⊃ . (R ↾ α)_po = R_po ↾ α` [Proof as in ✱96·111] -/
 theorem q96_121 [Reducibility S] (R : Sym V (.rel k k)) (α : Sym V (.cls k)) :
-    QThm S (imp (R ʻʻₖ α ⊂ₖ α) ((R ↾ₖ α)₍ₚₒ₎ₖ =ₖ R₍ₚₒ₎ₖ ↾ₖ α)) := sorry
+    QThm S (imp (R ʻʻₖ α ⊂ₖ α) ((R ↾ₖ α)₍ₚₒ₎ₖ =ₖ R₍ₚₒ₎ₖ ↾ₖ α)) :=
+  have c := qextPut (G := fun β => β ⊂ₖ α) (qextSubL α) (qput (qimgConvTwice (S := S) R α))
+    (QL.t2_08 (R ʻʻₖ α ⊂ₖ α))
+  have e := qsymEqTrans (q91_53 (S := S) (R ↾ₖ α)) (qpostMapRpo.put (qsym35_52 R α))
+  have b := qsymEqTrans (qsym35_52 (S := S) R₍ₚₒ₎ₖ α) (QThm.mp (q91_53 R) (Double.symLimDom.2.2 α _ _))
+  qmpIff (qeqTransUnder (qput e) (qeqTransUnder (qsyl c (q96_111 R̆ₖ α)) (qput (qsymEqSymm b))))
+    (qconvEq _ _ (qput (qgivenRpo _)) (qgivenLimCdom _ _))
 /-- ✱96·122 `⊢ : α ⊂ ᗡ'R . R''α ⊂ α . ⊃ . (R ↾ α)_✱ = R_✱ ↾ α` [Proof as in ✱96·112] -/
 theorem q96_122 [Reducibility S] (R : Sym V (.rel k k)) (α : Sym V (.cls k)) :
-    QThm S (imp (QF.and (symDesc (ᗡₖ ʻₖ R) fun β => α ⊂ₖ β) (R ʻʻₖ α ⊂ₖ α)) ((R ↾ₖ α)✱ₖ =ₖ R✱ₖ ↾ₖ α)) := sorry
+    QThm S (imp (QF.and (symDesc (ᗡₖ ʻₖ R) fun β => α ⊂ₖ β) (R ʻʻₖ α ⊂ₖ α)) ((R ↾ₖ α)✱ₖ =ₖ R✱ₖ ↾ₖ α)) :=
+  have c := qextPut (G := fun β => β ⊂ₖ α) (qextSubL α) (qput (qimgConvTwice (S := S) R α))
+    (QL.t2_08 (R ʻʻₖ α ⊂ₖ α))
+  have d := qmpIff (QL.t2_08 _) (qrelCdom.atUnder (qcdomGiven (S := S) R (fun β => α ⊂ₖ β)) (qextSubR α))
+  have f := qdomPut (qput (qkfunConv.1 R)) (qextSubR α)
+    (qextPut (G := fun β => α ⊂ₖ β) (qextSubR α) (qput (qsym33_2 R)) d)
+  have e := qsymEqTrans (qsymEqSymm (q90_132 (S := S) (R ↾ₖ α))) (qmapAncestral.put (qsym35_52 R α))
+  have b := qsymEqTrans (qsym35_52 (S := S) R✱ₖ α)
+    (QThm.mp (qsymEqSymm (q90_132 R)) (Double.symLimDom.2.2 α _ _))
+  qmpIff (qeqTransUnder (qput e) (qeqTransUnder (qsyl (qandMono f c) (q96_112 R̆ₖ α)) (qput (qsymEqSymm b))))
+    (qconvEq _ _ (qput (qgivenAncestral _)) (qgivenLimCdom _ _))
+/-- The posterity class of any x is hereditary for R. -/
+theorem qpostClosed [Reducibility S] (R : Sym V (.rel k k)) (x : Sym V k) :
+    QThm S (R̆ₖ ʻʻₖ symRelCls R✱ₖ x ⊂ₖ symRelCls R✱ₖ x) :=
+  QThm.mp (q10_11 fun _ => q10_11 fun _ =>
+    qsyl (qancStep (qsyl (QL.t3_26 _ _) (qiffMp (qmemRelata _ _ _))) (QL.t3_27 _ _))
+      (qiffMpr (qmemRelata _ _ _))) (qiffMpr (qsym37_171 R _ _))
 /-- ✱96·13 `⊢ . (R⃖_✱'x) ↿ R_po = {(R⃖_✱'x) ↿ R}_po` [✱96·111 . ✱90·163] x has the premise that some φ! gives it, which
     PM does not print. -/
 theorem q96_13 [Reducibility S] (R : Sym V (.rel k k)) {x : Sym V k} (hx : QThm S (symGiven x)) :
-    QThm S (symDesc (R✱ₖ⃖ₖ ʻₖ x) fun α => symDesc (R✱ₖ⃖ₖ ʻₖ x) fun β => α ↿ₖ R₍ₚₒ₎ₖ =ₖ (β ↿ₖ R)₍ₚₒ₎ₖ) := sorry
+    QThm S (symDesc (R✱ₖ⃖ₖ ʻₖ x) fun α => symDesc (R✱ₖ⃖ₖ ʻₖ x) fun β => α ↿ₖ R₍ₚₒ₎ₖ =ₖ (β ↿ₖ R)₍ₚₒ₎ₖ) :=
+  have d := (qrelRelata R✱ₖ).is hx
+  d.eq d (qmapLeftRestriction _) (qpostMapRpo.comp (qmapLeftRestriction R))
+    (qsymEqSymm (QThm.mp (qpostClosed R x) (q96_111 R _)))
+/-- When x is in the domain of R and R ⪽ T ⪽ R_✱, restricting T to the posterity of x gives that class as field. -/
+theorem qpostRestrictedField [Reducibility S] {R T : Sym V (.rel k k)} (x : Sym V k)
+    (s : QThm S (R ⪽ₖ T)) (t : QThm S (T ⪽ₖ R✱ₖ)) :
+    QThm S (imp (x ∈ₖ symDomCls R) (symFldCls (symRelCls R✱ₖ x ↿ₖ T) =ₖ symRelCls R✱ₖ x)) :=
+  let A := symRelCls R✱ₖ x
+  have b : QThm S (imp (x ∈ₖ symDomCls R) (x ∈ₖ symFldCls (A ↿ₖ T))) :=
+    qdomOut (QL.t2_08 _) fun _ =>
+      have r := QL.t3_27 _ _
+      qfieldLeft (qsyl (qcomp (qsyl (qancSelf (qfieldLeft r)) (qiffMpr (qmemRelata _ _ _)))
+        (qrSubTake (qput s) r)) (qiffMpr (qsym35_1 A T _ _)))
+  qsymEqH (qkfunField.1 _) ((qkfunRelata R✱ₖ).1 x) fun φ =>
+    let y := Arg.app k φ
+    qiffIn (qexOut (qsyl (QL.t3_27 _ _) (qiffMp (qsym33_132 (A ↿ₖ T) y))) fun _ =>
+      qorOut (QL.t3_27 _ _) (qsyl (qsyl (QL.t3_27 _ _) (qiffMp (qsym35_1 A T _ _))) (QL.t3_26 _ _))
+        (have r := qsyl (QL.t3_27 _ _) (qiffMp (qsym35_1 A T _ _))
+         qsyl (qancTrans (qsyl (qsyl r (QL.t3_26 _ _)) (qiffMp (qmemRelata _ _ _)))
+           (qrSubTake (qput t) (qsyl r (QL.t3_27 _ _)))) (qiffMpr (qmemRelata _ _ _))))
+      (qorOut (qpostCases (qsyl (QL.t3_27 _ _) (qiffMp (qmemRelata R✱ₖ x y))))
+        (qextGet (G := fun z => z ∈ₖ symFldCls (A ↿ₖ T)) (qextMem _) (QL.t3_27 _ _)
+          (qweak (qweak b)))
+        (qprodOut (qrEqTake (qput (qrpoLast R)) (QL.t3_27 _ _)) fun _ =>
+          qfieldRight (qsyl (qcomp (qsyl (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _)) (qiffMpr (qmemRelata _ _ _)))
+            (qrSubTake (qput s) (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)))) (qiffMpr (qsym35_1 A T _ _)))))
 /-- ✱96·131 `⊢ . x ∈ D'R . ⊃ . (R⃖_✱'x) ↿ R_✱ = {(R⃖_✱'x) ↿ R}_✱` [✱96·112 . ✱90·163] Its hint would need R⃖_✱'x ⊂ D'R;
     ✱96·13·151 and ✱91·54 give it. -/
 theorem q96_131 [Reducibility S] (R : Sym V (.rel k k)) (x : Sym V k) :
     QThm S (imp (symDesc (𝐃ₖ ʻₖ R) fun α => x ∈ₖ α) (symDesc (R✱ₖ⃖ₖ ʻₖ x) fun α => symDesc (R✱ₖ⃖ₖ ʻₖ x)
-      fun β => α ↿ₖ R✱ₖ =ₖ (β ↿ₖ R)✱ₖ)) := sorry
+      fun β => α ↿ₖ R✱ₖ =ₖ (β ↿ₖ R)✱ₖ)) :=
+  have d := qiffMp (qinDom (S := S) R x)
+  have g := qsyl d (qmemGiven x _)
+  have f := qsyl d (qpostRestrictedField x (qsym23_42 R) (q90_151 R))
+  qmprIff (qturnUnder (qpostRestrict (qput (qpostClosed R x)) (qsubOfEq (qturnUnder f))))
+    ((qrelRelata R✱ₖ).at2Under (qrelRelata R✱ₖ) g g (G := fun α β => α ↿ₖ R✱ₖ =ₖ (β ↿ₖ R)✱ₖ)
+      (fun _ => (qmapLeftRestriction _).ext (Kind.ext_eqL (Arg.isKind _) _))
+      fun _ => (qmapAncestral.comp (qmapLeftRestriction R)).ext (Kind.ext_eqR (Arg.isKind _) _))
 /-- ✱96·14 `⊢ : x ∈ C'R . ⊃ . R⃖_✱'x = ι'x ∪ R⃖_po'x` [✱91·54 . ✱32·33] -/
 theorem q96_14 [Reducibility S] (R : Sym V (.rel k k)) (x : Sym V k) :
     QThm S (imp (symDesc (𝐂ₖ ʻₖ R) fun α => x ∈ₖ α) (symDesc (R✱ₖ⃖ₖ ʻₖ x) fun α => symDesc (ιₖ ʻₖ x)
-      fun β => symDesc (R₍ₚₒ₎ₖ⃖ₖ ʻₖ x) fun γ => α =ₖ β ∪ₖ γ)) := sorry
+      fun β => symDesc (R₍ₚₒ₎ₖ⃖ₖ ʻₖ x) fun γ => α =ₖ β ∪ₖ γ)) :=
+  have f := qiffMp (qinField (S := S) R x)
+  have g := qsyl f (qmemGiven x _)
+  qmprIff (qsymEqH ((qkfunRelata R✱ₖ).1 x) (qgivenUnion _ _) fun φ =>
+    let y := Arg.app k φ
+    qiffIn (qorOut (qpostCases (qsyl (QL.t3_27 _ _) (qiffMp (qmemRelata R✱ₖ x y))))
+        (qjoinL (qsyl (qturnUnder (QL.t3_27 _ _)) (qiffMpr (qmemUnit y x))))
+        (qjoinR (qsyl (QL.t3_27 _ _) (qiffMpr (qmemRelata _ _ _)))))
+      (qsyl (qjoinOut (QL.t3_27 _ _)
+        (qextPut (G := fun z => symHolds x R✱ₖ z) (qextHoldsR _ _)
+          (qsyl (QL.t3_27 _ _) (qiffMp (qmemUnit y x))) (qweak (qweak (qancSelf f))))
+        (qrSubTake (qput (qrpoAnc R)) (qsyl (QL.t3_27 _ _) (qiffMp (qmemRelata _ _ _)))))
+        (qiffMpr (qmemRelata _ _ _))))
+    (qthreeUnder (qrelRelata R✱ₖ) qrelIota (qrelRelata R₍ₚₒ₎ₖ) g g g (G := fun α β γ => α =ₖ β ∪ₖ γ)
+      (fun _ _ => Kind.ext_eqL (Arg.isKind _) _) (fun _ _ => (qmapUnionL _).ext (Kind.ext_eqR (Arg.isKind _) _))
+      fun _ _ => (qmapUnionR _).ext (Kind.ext_eqR (Arg.isKind _) _))
 /-- ✱96·141 `⊢ . C'(α ↿ R_✱) = R̆_✱''α` -/
 theorem q96_141 [Reducibility S] (R : Sym V (.rel k k)) (α : Sym V (.cls k)) :
-    QThm S (symDesc (𝐂ₖ ʻₖ ((α ↿ₖ R✱ₖ))) fun β => β =ₖ R✱ₖ̆ₖ ʻʻₖ α) := sorry
+    QThm S (symDesc (𝐂ₖ ʻₖ ((α ↿ₖ R✱ₖ))) fun β => β =ₖ R✱ₖ̆ₖ ʻʻₖ α) :=
+  (qrelField.is (qgivenLimDom α R✱ₖ)).eqL .id
+    (qsymEqI (qkfunField.1 _) (qsymGivenImg _ _) fun φ =>
+      let z := Arg.app k φ
+      qiffI (qexOut (qiffMp (qsym33_132 _ _)) fun _ =>
+        qorOut (QL.t3_27 _ _)
+          (have h := qsyl (QL.t3_27 _ _) (qiffMp (qsym35_1 α R✱ₖ z _))
+           qforwardImage (qsyl h (QL.t3_26 _ _)) (qancSelf (qancLeft (qsyl h (QL.t3_27 _ _)))))
+          (qeqTake (qput (qsym37_4 α R✱ₖ)) (qcdomHas (QL.t3_27 _ _))))
+        (qsubTake (qput (QThm.mp (qsym33_161 _) (QL.t3_27 _ _)))
+          (qeqTake (qput (qsymEqSymm (qsym37_4 α R✱ₖ))) (QL.t2_08 _))))
+/-- For any R the domain class of R_po is that of R. -/
+theorem qpostDom [Reducibility S] (R : Sym V (.rel k k)) : QThm S (symDomCls R₍ₚₒ₎ₖ =ₖ symDomCls R) :=
+  qsymEqI (qkfunDom.1 _) (qkfunDom.1 _) fun _ => qiffI
+    (qdomOut (QL.t2_08 _) fun _ => qprodOut (qrEqTake (qput (qrpoFirst R)) (QL.t3_27 _ _)) fun _ =>
+      qdomHas (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _)))
+    (qdomOut (QL.t2_08 _) fun _ => qdomHas (qrSubTake (qput (q91_502 R)) (QL.t3_27 _ _)))
+/-- The field of α ↿ R_po is the union of α ∩ D'R and the proper successors of α, with the domain as a class. -/
+theorem qpostFieldSum [Reducibility S] (R : Sym V (.rel k k)) (α : Sym V (.cls k)) :
+    QThm S (symFldCls (α ↿ₖ R₍ₚₒ₎ₖ) =ₖ α ∩ₖ symDomCls R ∪ₖ R₍ₚₒ₎ₖ̆ₖ ʻʻₖ α) :=
+  qsymEqTrans (qsym33_16 _) (qsymEqTrans ((qmapUnionL _).put
+    (qsymEqTrans (qsym35_61 _ _) ((qmapInterR α).put (qpostDom R)))) ((qmapUnionR _).put (qsym37_4 _ _)))
 /-- ✱96·142 `⊢ . C'(α ↿ R_po) = (α ∩ D'R) ∪ R̆_po''α` [✱35·61 . ✱37·4 . ✱91·504] R has the premise that some φ! gives
     it, which PM does not print. -/
 theorem q96_142 [Reducibility S] (α : Sym V (.cls k)) {R : Sym V (.rel k k)} (hR : QThm S (symGiven R)) :
-    QThm S (symDesc (𝐂ₖ ʻₖ ((α ↿ₖ R₍ₚₒ₎ₖ))) fun β => symDesc (𝐃ₖ ʻₖ R) fun γ => β =ₖ α ∩ₖ γ ∪ₖ R₍ₚₒ₎ₖ̆ₖ ʻʻₖ α) := sorry
+    QThm S (symDesc (𝐂ₖ ʻₖ ((α ↿ₖ R₍ₚₒ₎ₖ))) fun β => symDesc (𝐃ₖ ʻₖ R) fun γ => β =ₖ α ∩ₖ γ ∪ₖ R₍ₚₒ₎ₖ̆ₖ ʻʻₖ α) :=
+  (qrelField.is (qgivenLimDom α R₍ₚₒ₎ₖ)).eq (qrelDom.is hR) .id
+    ((qmapUnionL _).comp (qmapInterR α)) (qpostFieldSum R α)
+/-- For any α and R the field of α ↿ R_po is the posterity of α ∩ D'R, with the domain as a class. -/
+theorem qpostFieldImage [Reducibility S] (R : Sym V (.rel k k)) (α : Sym V (.cls k)) :
+    QThm S (symFldCls (α ↿ₖ R₍ₚₒ₎ₖ) =ₖ R✱ₖ̆ₖ ʻʻₖ (α ∩ₖ symDomCls R)) :=
+  have d := QThm.mp (qsym33_161 (S := S) R) (QL.t3_26 _ _)
+  qsymEqTrans (qpostFieldSum R α) (qsymEqI (qgivenUnion _ _) (qsymGivenImg _ _) fun _ => qiffI
+    (qjoinOut (QL.t2_08 _)
+      (qforwardImage (QL.t3_27 _ _) (qancSelf (qsubTake (qput d) (qmeetR (QL.t3_27 _ _)))))
+      (qexOut (qsyl (QL.t3_27 _ _) (qiffMp (qsym37_105 R₍ₚₒ₎ₖ α _))) fun _ =>
+        have r := qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)
+        qforwardImage (qmeetIn (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _)) (qeqTake (qput (qpostDom R)) (qdomHas r)))
+          (qrSubTake (qput (qrpoAnc R)) r)))
+    (qexOut (qiffMp (qsym37_105 R✱ₖ _ _)) fun _ =>
+      have m := qsyl (QL.t3_27 _ _) (QL.t3_26 _ _)
+      qorOut (qpostCases (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)))
+        (qjoinL (qextGet (G := fun z => z ∈ₖ α ∩ₖ symDomCls R) (qextMem _) (QL.t3_27 _ _) (qweak m)))
+        (qjoinR (qforwardImage (qweak (qmeetL m)) (QL.t3_27 _ _)))))
 /-- ✱96·143 `⊢ . C'(α ↿ R_po) = R̆_✱''(α ∩ D'R)`. R has the premise that some φ! gives it, which PM does not print. -/
 theorem q96_143 [Reducibility S] (α : Sym V (.cls k)) {R : Sym V (.rel k k)} (hR : QThm S (symGiven R)) :
-    QThm S (symDesc (𝐂ₖ ʻₖ ((α ↿ₖ R₍ₚₒ₎ₖ))) fun β => symDesc (𝐃ₖ ʻₖ R) fun γ => β =ₖ R✱ₖ̆ₖ ʻʻₖ (α ∩ₖ γ)) := sorry
+    QThm S (symDesc (𝐂ₖ ʻₖ ((α ↿ₖ R₍ₚₒ₎ₖ))) fun β => symDesc (𝐃ₖ ʻₖ R) fun γ => β =ₖ R✱ₖ̆ₖ ʻʻₖ (α ∩ₖ γ)) :=
+  (qrelField.is (qgivenLimDom α R₍ₚₒ₎ₖ)).eq (qrelDom.is hR) .id
+    ((qmapImg R✱ₖ̆ₖ).comp (qmapInterR α)) (qpostFieldImage R α)
 /-- ✱96·144 `⊢ : α ∩ ᗡ'R ⊂ R̆_✱''(α ∩ D'R) . ⊃ . C'(α ↿ R_po) = R̆_✱''α` -/
 theorem q96_144 [Reducibility S] (R : Sym V (.rel k k)) (α : Sym V (.cls k)) :
     QThm S (imp (symDesc (ᗡₖ ʻₖ R) fun β => symDesc (𝐃ₖ ʻₖ R) fun γ => α ∩ₖ β ⊂ₖ R✱ₖ̆ₖ ʻʻₖ (α ∩ₖ γ))
-      (symDesc (𝐂ₖ ʻₖ ((α ↿ₖ R₍ₚₒ₎ₖ))) fun β => β =ₖ R✱ₖ̆ₖ ʻʻₖ α)) := sorry
+      (symDesc (𝐂ₖ ʻₖ ((α ↿ₖ R₍ₚₒ₎ₖ))) fun β => β =ₖ R✱ₖ̆ₖ ʻʻₖ α)) :=
+  let H := symDesc (ᗡₖ ʻₖ R) fun β => symDesc (𝐃ₖ ʻₖ R) fun γ => α ∩ₖ β ⊂ₖ R✱ₖ̆ₖ ʻʻₖ (α ∩ₖ γ)
+  have g : QThm S (imp H (symGiven R)) := qcdomGiven R _
+  have h := qmpIff (QL.t2_08 H) (qrelCdom.at2Under qrelDom g g
+    (G := fun β γ => α ∩ₖ β ⊂ₖ R✱ₖ̆ₖ ʻʻₖ (α ∩ₖ γ)) (fun _ => (qmapInterR α).ext (qextSubL _))
+    fun _ => ((qmapImg _).comp (qmapInterR α)).ext (qextSubR _))
+  have e := qpostFieldImage (S := S) R α
+  have u := qpostFieldSum (S := S) R α
+  have p := qimgIdSum (S := S) α (qancRpoConv R)
+  qsyl (qsymEqH (qkfunField.1 _) (qsymGivenImg _ _) fun _ => qiffIn
+    (qsubTake (qimgMono R✱ₖ̆ₖ (qput (qsym22_43 α _))) (qeqTake (qput e) (QL.t3_27 _ _)))
+    (qjoinOut (qeqTake (qput p) (QL.t3_27 _ _))
+      (have m := qmeetL (QL.t3_27 _ _)
+       qjoinOut (qeqTake (qput (qsym33_16 R)) (qmeetR (QL.t3_27 _ _)))
+         (qeqTake (qput (qsymEqSymm u)) (qjoinL (qmeetIn (qweak m) (QL.t3_27 _ _))))
+         (qeqTake (qput (qsymEqSymm e)) (qsubTake (qweak (qweak (qweak h))) (qmeetIn (qweak m) (QL.t3_27 _ _)))))
+      (qeqTake (qput (qsymEqSymm u)) (qjoinR (QL.t3_27 _ _)))))
+    (qiffMpr ((qrelField.is (qgivenLimDom α R₍ₚₒ₎ₖ)).at (Kind.ext_eqL (Arg.isKind _) _)))
+/-- If R and x are given, D'T = D'R and R_✱ | T = R_po, then restricting T on the left to the posterity of x gives
+    domain R⃖_✱'x ∩ D'R and converse domain R⃖_po'x. -/
+theorem qpostSides [Reducibility S] {R T : Sym V (.rel k k)} (hR : QThm S (symGiven R))
+    {x : Sym V k} (hx : QThm S (symGiven x)) (d : QThm S (symDomCls T =ₖ symDomCls R))
+    (p : QThm S (R✱ₖ ❘ₖ T =ₖ R₍ₚₒ₎ₖ)) :
+    QThm S (QF.and (symDesc (symFnVia 𝐃ₖ (fun α => α ↿ₖ T) (R✱ₖ⃖ₖ ʻₖ x)) fun β => symDesc (R✱ₖ⃖ₖ ʻₖ x)
+      fun γ => symDesc (𝐃ₖ ʻₖ R) fun δ => β =ₖ γ ∩ₖ δ) (symDesc (symFnVia ᗡₖ (fun α => α ↿ₖ T) (R✱ₖ⃖ₖ ʻₖ x))
+      fun β => symDesc (R₍ₚₒ₎ₖ⃖ₖ ʻₖ x) fun γ => β =ₖ γ)) :=
+  have a := (qrelRelata R✱ₖ).is hx
+  have f : KFun S fun α => α ↿ₖ T := ⟨fun α => qgivenLimDom α T, qmapLeftRestriction T⟩
+  qandI (QThm.mp (qsymEqTrans (qsym35_61 _ T) ((qmapInterR _).put d))
+    (qiffMpr ((qrelDom.via f a).at3 a (qrelDom.is hR) (G := fun β γ δ => β =ₖ γ ∩ₖ δ)
+      (fun _ _ => Kind.ext_eqL (Arg.isKind _) _) (fun _ _ => (qmapMeetL _).ext (Kind.ext_eqR (Arg.isKind _) _))
+      fun _ _ => (qmapInterR _).ext (Kind.ext_eqR (Arg.isKind _) _))))
+    ((qrelCdom.via f a).eq ((qrelRelata R₍ₚₒ₎ₖ).is hx) .id .id
+      (qsymEqTrans (qsym37_4 _ T) (qrelProductImage x p)))
 /-- ✱96·15 `⊢ : D'{(R⃖_✱'x) ↿ R} = R⃖_✱'x ∩ D'R . ᗡ'{(R⃖_✱'x) ↿ R} = R⃖_po'x`. R and x have the premise that some φ!
     gives each, which PM does not print. -/
 theorem q96_15 [Reducibility S] {R : Sym V (.rel k k)} (hR : QThm S (symGiven R))
     {x : Sym V k} (hx : QThm S (symGiven x)) :
     QThm S (QF.and (symDesc (symFnVia 𝐃ₖ (fun α => α ↿ₖ R) (R✱ₖ⃖ₖ ʻₖ x)) fun β => symDesc (R✱ₖ⃖ₖ ʻₖ x)
       fun γ => symDesc (𝐃ₖ ʻₖ R) fun δ => β =ₖ γ ∩ₖ δ) (symDesc (symFnVia ᗡₖ (fun α => α ↿ₖ R) (R✱ₖ⃖ₖ ʻₖ x))
-      fun β => symDesc (R₍ₚₒ₎ₖ⃖ₖ ʻₖ x) fun γ => β =ₖ γ)) := sorry
+      fun β => symDesc (R₍ₚₒ₎ₖ⃖ₖ ʻₖ x) fun γ => β =ₖ γ)) :=
+  qpostSides hR hx ((Arg.isKind _).reflX (qkfunDom.1 R)) (qsymEqSymm (qrpoLast R))
+/-- If H gives x and under H the field of T restricted on the left to the posterity class of x is that class,
+    the same equality holds under H with R⃖_✱'x and the field written as descriptions. -/
+theorem qpostFieldPut [Reducibility S] {H : QF V} (R T : Sym V (.rel k k)) {x : Sym V k}
+    (g : QThm S (imp H (symGiven x)))
+    (e : QThm S (imp H (symFldCls (symRelCls R✱ₖ x ↿ₖ T) =ₖ symRelCls R✱ₖ x))) :
+    QThm S (imp H (symDesc (symFnVia 𝐂ₖ (fun α => α ↿ₖ T) (R✱ₖ⃖ₖ ʻₖ x)) fun β => symDesc (R✱ₖ⃖ₖ ʻₖ x)
+      fun γ => β =ₖ γ)) :=
+  qmprIff (qmprIff e (qpostUnder R g (Kind.ext_eqR (Arg.isKind _) _)))
+    (qdescPutUnder (G := fun β => symDesc (R✱ₖ⃖ₖ ʻₖ x) fun γ => β =ₖ γ)
+      (Kind.ext_desc _ fun _ => Kind.ext_eqL (Arg.isKind _) _)
+      (qput (qkfunField.1 (symRelCls R✱ₖ x ↿ₖ T))) fun φ =>
+        qimpIffTransR (qpostUnder R g (G := fun α => symHolds (Arg.app (.cls k) φ) 𝐂ₖ (α ↿ₖ T))
+          ((qmapLeftRestriction T).ext (qextHoldsR _ _))) (qrelField.val _ (qgivenLimDom _ _)))
 /-- ✱96·151 `⊢ : x ∈ D'R . ⊃ . C'{(R⃖_✱'x) ↿ R} = R⃖_✱'x` -/
 theorem q96_151 [Reducibility S] (R : Sym V (.rel k k)) (x : Sym V k) :
     QThm S (imp (symDesc (𝐃ₖ ʻₖ R) fun α => x ∈ₖ α) (symDesc (symFnVia 𝐂ₖ (fun α => α ↿ₖ R) (R✱ₖ⃖ₖ ʻₖ x))
-      fun β => symDesc (R✱ₖ⃖ₖ ʻₖ x) fun γ => β =ₖ γ)) := sorry
+      fun β => symDesc (R✱ₖ⃖ₖ ʻₖ x) fun γ => β =ₖ γ)) :=
+  have d := qiffMp (qinDom (S := S) R x)
+  qpostFieldPut R R (qsyl d (qmemGiven _ _)) (qsyl d (qpostRestrictedField x (qsym23_42 R) (q90_151 R)))
 /-- ✱96·152 `⊢ . R̆_✱''R⃖_✱'x = R⃖_✱'x` [✱90·17] x has the premise that some φ! gives it, which PM does not print. -/
 theorem q96_152 [Reducibility S] (R : Sym V (.rel k k)) {x : Sym V k} (hx : QThm S (symGiven x)) :
-    QThm S (symDesc (R✱ₖ⃖ₖ ʻₖ x) fun α => symDesc (R✱ₖ⃖ₖ ʻₖ x) fun β => R✱ₖ̆ₖ ʻʻₖ α =ₖ β) := sorry
+    QThm S (symDesc (R✱ₖ⃖ₖ ʻₖ x) fun α => symDesc (R✱ₖ⃖ₖ ʻₖ x) fun β => R✱ₖ̆ₖ ʻʻₖ α =ₖ β) :=
+  have a := (qrelRelata R✱ₖ).is hx
+  a.eq a (qmapImg R✱ₖ̆ₖ) .id (qrelProductImage x (q90_17 R))
 /-- ✱96·153 `⊢ . R̆_✱''R⃖_po'x = R̆_po''R⃖_✱'x = R⃖_po'x` [✱91·574] x has the premise that some φ! gives it, which PM
     does not print. -/
 theorem q96_153 [Reducibility S] (R : Sym V (.rel k k)) {x : Sym V k} (hx : QThm S (symGiven x)) :
     QThm S (QF.and (symDesc (R₍ₚₒ₎ₖ⃖ₖ ʻₖ x) fun α => symDesc (R✱ₖ⃖ₖ ʻₖ x)
       fun β => R✱ₖ̆ₖ ʻʻₖ α =ₖ R₍ₚₒ₎ₖ̆ₖ ʻʻₖ β) (symDesc (R✱ₖ⃖ₖ ʻₖ x) fun α => symDesc (R₍ₚₒ₎ₖ⃖ₖ ʻₖ x)
-      fun β => R₍ₚₒ₎ₖ̆ₖ ʻʻₖ α =ₖ β)) := sorry
+      fun β => R₍ₚₒ₎ₖ̆ₖ ʻʻₖ α =ₖ β)) :=
+  have a := (qrelRelata R✱ₖ).is hx
+  have b := (qrelRelata R₍ₚₒ₎ₖ).is hx
+  have e := QThm.mp (QThm.mp (q91_574 (S := S) R) (QL.t3_26 _ _)) (QL.t3_26 _ _)
+  have p := QThm.mp e (QL.t3_27 _ _)
+  have r := qrelProductImage x (qsymEqTrans (QThm.mp e (QL.t3_26 _ _)) p)
+  qandI (b.eq a (qmapImg R✱ₖ̆ₖ) (qmapImg R₍ₚₒ₎ₖ̆ₖ) (qsymEqTrans (qrelProductImage x p) (qsymEqSymm r)))
+    (a.eq b (qmapImg R₍ₚₒ₎ₖ̆ₖ) .id r)
 /-- ✱96·154 `⊢ . C'{(R⃖_✱'x) ↿ R_✱} = R⃖_✱'x` [✱96·141·152] x has the premise that some φ! gives it, which PM does not
     print. -/
 theorem q96_154 [Reducibility S] (R : Sym V (.rel k k)) {x : Sym V k} (hx : QThm S (symGiven x)) :
     QThm S (symDesc (symFnVia 𝐂ₖ (fun α => α ↿ₖ R✱ₖ) (R✱ₖ⃖ₖ ʻₖ x)) fun β => symDesc (R✱ₖ⃖ₖ ʻₖ x)
-      fun γ => β =ₖ γ) := sorry
+      fun γ => β =ₖ γ) :=
+  let A := symRelCls R✱ₖ x
+  have a := (qrelRelata R✱ₖ).is hx
+  have f : KFun S fun α => α ↿ₖ R✱ₖ := ⟨fun α => qgivenLimDom α _, qmapLeftRestriction _⟩
+  have e := QThm.mp (q96_141 (S := S) R A)
+    (qiffMp ((qrelField.is (qgivenLimDom A R✱ₖ)).at (Kind.ext_eqL (Arg.isKind _) _)))
+  (qrelField.via f a).eq a .id .id (qsymEqTrans e (qrelProductImage x (q90_17 R)))
+/-- Following R_✱ by R_po gives R_po for any R. -/
+theorem qpostProduct [Reducibility S] (R : Sym V (.rel k k)) : QThm S (R✱ₖ ❘ₖ R₍ₚₒ₎ₖ =ₖ R₍ₚₒ₎ₖ) :=
+  have e := QThm.mp (QThm.mp (q91_574 (S := S) R) (QL.t3_26 _ _)) (QL.t3_26 _ _)
+  qsymEqTrans (QThm.mp e (QL.t3_26 _ _)) (QThm.mp e (QL.t3_27 _ _))
 /-- ✱96·155 `⊢ . D'{(R⃖_✱'x) ↿ R_po} = R⃖_✱'x ∩ D'R . ᗡ'{(R⃖_✱'x) ↿ R_po} = R⃖_po'x`. R and x have the premise that some
     φ! gives each, which PM does not print. -/
 theorem q96_155 [Reducibility S] {R : Sym V (.rel k k)} (hR : QThm S (symGiven R))
     {x : Sym V k} (hx : QThm S (symGiven x)) :
     QThm S (QF.and (symDesc (symFnVia 𝐃ₖ (fun α => α ↿ₖ R₍ₚₒ₎ₖ) (R✱ₖ⃖ₖ ʻₖ x)) fun β => symDesc (R✱ₖ⃖ₖ ʻₖ x)
       fun γ => symDesc (𝐃ₖ ʻₖ R) fun δ => β =ₖ γ ∩ₖ δ) (symDesc (symFnVia ᗡₖ (fun α => α ↿ₖ R₍ₚₒ₎ₖ)
-      (R✱ₖ⃖ₖ ʻₖ x)) fun β => symDesc (R₍ₚₒ₎ₖ⃖ₖ ʻₖ x) fun γ => β =ₖ γ)) := sorry
+      (R✱ₖ⃖ₖ ʻₖ x)) fun β => symDesc (R₍ₚₒ₎ₖ⃖ₖ ʻₖ x) fun γ => β =ₖ γ)) :=
+  qpostSides hR hx (qpostDom R) (qpostProduct R)
 /-- ✱96·156 `⊢ . C'{(R⃖_✱'x) ↿ R_po} = (ι'x ∩ D'R) ∪ R⃖_po'x`. R and x have the premise that some φ! gives each, which
     PM does not print. -/
 theorem q96_156 [Reducibility S] {R : Sym V (.rel k k)} (hR : QThm S (symGiven R))
     {x : Sym V k} (hx : QThm S (symGiven x)) :
     QThm S (symDesc (symFnVia 𝐂ₖ (fun α => α ↿ₖ R₍ₚₒ₎ₖ) (R✱ₖ⃖ₖ ʻₖ x)) fun β => symDesc (ιₖ ʻₖ x)
-      fun γ => symDesc (𝐃ₖ ʻₖ R) fun δ => symDesc (R₍ₚₒ₎ₖ⃖ₖ ʻₖ x) fun ε => β =ₖ γ ∩ₖ δ ∪ₖ ε) := sorry
+      fun γ => symDesc (𝐃ₖ ʻₖ R) fun δ => symDesc (R₍ₚₒ₎ₖ⃖ₖ ʻₖ x) fun ε => β =ₖ γ ∩ₖ δ ∪ₖ ε) :=
+  let A := symRelCls R✱ₖ x
+  let B := symRelCls R₍ₚₒ₎ₖ x
+  let D := symDomCls R
+  have a := (qrelRelata R✱ₖ).is hx
+  have f : KFun S fun α => α ↿ₖ R₍ₚₒ₎ₖ := ⟨fun α => qgivenLimDom α _, qmapLeftRestriction _⟩
+  have e := qsymEqTrans (qpostFieldSum (S := S) R A)
+    ((qmapUnionR _).put (qrelProductImage x (qpostProduct R)))
+  have b : QThm S (A ∩ₖ D ∪ₖ B =ₖ symUnit x ∩ₖ D ∪ₖ B) :=
+    qsymEqI (qgivenUnion _ _) (qgivenUnion _ _) fun φ =>
+      let z := Arg.app k φ
+      qiffI (qjoinOut (QL.t2_08 _)
+        (qorOut (qpostCases (qsyl (qmeetL (QL.t3_27 _ _)) (qiffMp (qmemRelata R✱ₖ x z))))
+          (qjoinL (qmeetIn (qsyl (qturnUnder (QL.t3_27 _ _)) (qiffMpr (qmemUnit z x)))
+            (qweak (qmeetR (QL.t3_27 _ _))))) (qjoinR (qsyl (QL.t3_27 _ _) (qiffMpr (qmemRelata _ _ _)))))
+        (qjoinR (QL.t3_27 _ _)))
+        (qjoinOut (QL.t2_08 _)
+          (have d := qmeetR (QL.t3_27 _ _)
+           have m := qsyl (qmeetL (QL.t3_27 _ _)) (qiffMp (qmemUnit z x))
+           have r := qancSelf (qsubTake (qput (QThm.mp (qsym33_161 R) (QL.t3_26 _ _))) d)
+           qjoinL (qmeetIn (qsyl (qextGet (G := fun y => symHolds y R✱ₖ z) (qextHoldsL _ _) m r)
+             (qiffMpr (qmemRelata _ _ _))) d)) (qjoinR (QL.t3_27 _ _)))
+  QThm.mp (qsymEqTrans e b) (qiffMpr (qiffTrans ((qrelField.via f a).at
+    (G := fun β => symDesc (ιₖ ʻₖ x) fun γ => symDesc (𝐃ₖ ʻₖ R) fun δ =>
+      symDesc (R₍ₚₒ₎ₖ⃖ₖ ʻₖ x) fun ε => β =ₖ γ ∩ₖ δ ∪ₖ ε)
+    (Kind.ext_desc _ fun _ => Kind.ext_desc _ fun _ => Kind.ext_desc _ fun _ => Kind.ext_eqL (Arg.isKind _) _))
+    ((qrelIota.is hx).at3 (qrelDom.is hR) ((qrelRelata R₍ₚₒ₎ₖ).is hx)
+      (G := fun γ δ ε => symFldCls (A ↿ₖ R₍ₚₒ₎ₖ) =ₖ γ ∩ₖ δ ∪ₖ ε)
+      (fun _ _ => ((qmapUnionL _).comp (qmapMeetL _)).ext (Kind.ext_eqR (Arg.isKind _) _))
+      (fun _ _ => ((qmapUnionL _).comp (qmapInterR _)).ext (Kind.ext_eqR (Arg.isKind _) _))
+      fun _ _ => (qmapUnionR _).ext (Kind.ext_eqR (Arg.isKind _) _))))
 /-- ✱96·157 `⊢ : x ∈ D'R . ⊃ . C'{(R⃖_✱'x) ↿ R_po} = R⃖_✱'x` [✱96·156·14] -/
 theorem q96_157 [Reducibility S] (R : Sym V (.rel k k)) (x : Sym V k) :
     QThm S (imp (symDesc (𝐃ₖ ʻₖ R) fun α => x ∈ₖ α) (symDesc (symFnVia 𝐂ₖ (fun α => α ↿ₖ R₍ₚₒ₎ₖ) (R✱ₖ⃖ₖ ʻₖ x))
-      fun β => symDesc (R✱ₖ⃖ₖ ʻₖ x) fun γ => β =ₖ γ)) := sorry
+      fun β => symDesc (R✱ₖ⃖ₖ ʻₖ x) fun γ => β =ₖ γ)) :=
+  have d := qiffMp (qinDom (S := S) R x)
+  qpostFieldPut R R₍ₚₒ₎ₖ (qsyl d (qmemGiven _ _)) (qsyl d (qpostRestrictedField x (q91_502 R) (qrpoAnc R)))
+/-- A proper ancestral link from a descendant of x puts x in the domain class of R. -/
+theorem qpostSource [Reducibility S] (R : Sym V (.rel k k)) (x y z : Sym V k) :
+    QThm S (imp (symHolds y (symRelCls R✱ₖ x ↿ₖ R₍ₚₒ₎ₖ) z) (x ∈ₖ symDomCls R)) :=
+  have h := qiffMp (qsym35_1 (S := S) (symRelCls R✱ₖ x) R₍ₚₒ₎ₖ y z)
+  qeqTake (qput (qpostDom R)) (qdomHas (qrEqTake (qput (qpostProduct R))
+    (qprodIn (qsyl (qsyl h (QL.t3_26 _ _)) (qiffMp (qmemRelata _ _ _))) (qsyl h (QL.t3_27 _ _)))))
 /-- ✱96·158 `⊢ : x ∼∈ D'R . ⊃ . (R⃖_✱'x) ↿ R_po = Λ̇`. x has the premise that some φ! gives it, which PM does not print.
     -/
 theorem q96_158 [Reducibility S] (R : Sym V (.rel k k)) {x : Sym V k} (hx : QThm S (symGiven x)) :
-    QThm S (imp (symDesc (𝐃ₖ ʻₖ R) fun α => x ∼∈ₖ α) (symDesc (R✱ₖ⃖ₖ ʻₖ x) fun α => α ↿ₖ R₍ₚₒ₎ₖ =ₖ Λ̇ₖ)) := sorry
+    QThm S (imp (symDesc (𝐃ₖ ʻₖ R) fun α => x ∼∈ₖ α) (symDesc (R✱ₖ⃖ₖ ʻₖ x) fun α => α ↿ₖ R₍ₚₒ₎ₖ =ₖ Λ̇ₖ)) :=
+  have n := qmpIff (QL.t2_08 _) (qrelDom.atUnder (qdomGiven (S := S) R (fun α => x ∼∈ₖ α))
+    (qextNeg (qextMemCls x)))
+  qsyl (qsyl (q10_11_21 fun _ => q10_11_21 fun _ => qrefute
+    (qsyl (QL.t3_27 _ _) (qpostSource R x _ _)) (qweak n))
+    (qiffMp (qsym25_15 (qgivenLimDom (symRelCls R✱ₖ x) R₍ₚₒ₎ₖ))))
+    (qiffMpr (((qrelRelata R✱ₖ).is hx).at ((qmapLeftRestriction _).ext (Kind.ext_eqL (Arg.isKind _) _))))
 /-- ✱96·159 `⊢ : ∃̇!(R⃖_✱'x) ↿ R_po . ⊃ . C'{(R⃖_✱'x) ↿ R_po} = R⃖_✱'x` [✱96·157·158] -/
 theorem q96_159 [Reducibility S] (R : Sym V (.rel k k)) (x : Sym V k) :
     QThm S (imp (symDesc (R✱ₖ⃖ₖ ʻₖ x) fun α => ∃̇!ₖ (α ↿ₖ R₍ₚₒ₎ₖ))
       (symDesc (symFnVia 𝐂ₖ (fun α => α ↿ₖ R₍ₚₒ₎ₖ) (R✱ₖ⃖ₖ ʻₖ x)) fun β => symDesc (R✱ₖ⃖ₖ ʻₖ x)
-      fun γ => β =ₖ γ)) := sorry
+      fun γ => β =ₖ γ)) :=
+  have g := qpostGiven (S := S) R x fun α => ∃̇!ₖ (α ↿ₖ R₍ₚₒ₎ₖ)
+  have h := qmpIff (QL.t2_08 _) (qpostUnder R g (G := fun α => ∃̇!ₖ (α ↿ₖ R₍ₚₒ₎ₖ))
+    ((qmapLeftRestriction _).ext qextRNonempty))
+  qsyl (qexOut h fun _ => qexOut (QL.t3_27 _ _) fun _ => qsyl (QL.t3_27 _ _) (qpostSource R x _ _))
+    (qsyl (qiffMpr (qinDom R x)) (q96_157 R x))
 /-- ✱96·16 `⊢ . (R⃖_✱'x) ↿ R = R ⥏ R⃖_✱'x`. x has the premise that some φ! gives it, which PM does not print. -/
 theorem q96_16 [Reducibility S] (R : Sym V (.rel k k)) {x : Sym V k} (hx : QThm S (symGiven x)) :
-    QThm S (symDesc (R✱ₖ⃖ₖ ʻₖ x) fun α => symDesc (R✱ₖ⃖ₖ ʻₖ x) fun β => α ↿ₖ R =ₖ R ⥏ₖ β) := sorry
+    QThm S (symDesc (R✱ₖ⃖ₖ ʻₖ x) fun α => symDesc (R✱ₖ⃖ₖ ʻₖ x) fun β => α ↿ₖ R =ₖ R ⥏ₖ β) :=
+  let A := symRelCls R✱ₖ x
+  have d := (qrelRelata R✱ₖ).is hx
+  d.eq d (qmapLeftRestriction R) (Double.symLimFld.2.2 R)
+    (qsymEqRI (qgivenLimDom _ _) (Double.symLimFld.given _ _) fun _ _ =>
+      qiffTrans (qsym35_1 A R _ _) (qiffTrans (qiffI (qcomp (QL.t2_08 _)
+        (qherTake (qput (qpostClosed R x)) (QL.t3_26 _ _) (QL.t3_27 _ _))) (QL.t3_26 _ _))
+        (qiffSymm (qsym35_102 A R A _ _))))
 
 /-! ## ✱96·2 to ✱96·32: one-many relations -/
 /-- ✱96·2 `⊢ : R ∈ 1 → Cls . ⊃ . (R⃖_✱'x) ↿ R = R ↾ R⃖_po'x`. x has the premise that some φ! gives it, which PM does not
     print. -/
 theorem q96_2 [Reducibility S] (R : Sym V (.rel k k)) {x : Sym V k} (hx : QThm S (symGiven x)) :
     QThm S (imp (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (R✱ₖ⃖ₖ ʻₖ x) fun α => symDesc (R₍ₚₒ₎ₖ⃖ₖ ʻₖ x) fun β => α ↿ₖ
-      R =ₖ R ↾ₖ β)) := sorry
+      R =ₖ R ↾ₖ β)) :=
+  have e := qrelProductImage (S := S) x (qsymEqSymm (qrpoLast R))
+  qsyl (qeqTransUnder (qsyl (q72_55 R (symRelCls R✱ₖ x)) (QL.t3_26 _ _)) (qput ((qmapLim R).put e)))
+    (qiffMpr (((qrelRelata R✱ₖ).is hx).at2 ((qrelRelata R₍ₚₒ₎ₖ).is hx) (G := fun α β => α ↿ₖ R =ₖ R ↾ₖ β)
+      (fun _ => (qmapLeftRestriction R).ext (Kind.ext_eqL (Arg.isKind _) _))
+      fun _ => (qmapLim R).ext (Kind.ext_eqR (Arg.isKind _) _)))
 /-- ✱96·21 `⊢ : R ∈ 1 → Cls . xBR . ⊃ . (R⃖_✱'x) ↿ R = R ↾ R⃖_✱'x` -/
 theorem q96_21 [Reducibility S] (R : Sym V (.rel k k)) (x : Sym V k) :
     QThm S (imp (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symHolds x 𝐁ₖ R)) (symDesc (R✱ₖ⃖ₖ ʻₖ x) fun α => symDesc
-      (R✱ₖ⃖ₖ ʻₖ x) fun β => α ↿ₖ R =ₖ R ↾ₖ β)) := sorry
+      (R✱ₖ⃖ₖ ʻₖ x) fun β => α ↿ₖ R =ₖ R ↾ₖ β)) :=
+  let A := symRelCls R✱ₖ x
+  have b := QL.t3_27 (S := S) (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symHolds x 𝐁ₖ R)
+  have g := qsyl b (qholdsLeft _ _ _)
+  have n := qsyl (qsyl (qsyl b (qiffMp (qbegAt x R))) (qiffMp (qsym22_32 _ _ _))) (QL.t3_27 _ _)
+  have s := qsyl (qsyl (QL.t3_26 _ _) (q92_11 (S := S) R)) (QL.t3_26 _ _)
+  qmprIff (qsymEqRH (qgivenLimDom A R) (qgivenLimCdom R A) fun φ θ =>
+    let y := Arg.app k φ
+    let z := Arg.app k θ
+    have h := qsyl (QL.t3_27 _ _) (qiffMp (qsym35_1 (S := S) A R y z))
+    have r := qlimL (QL.t3_27 (S := S) _ (symHolds y (R ↾ₖ A) z))
+    qiffIn (qlimIn (qsyl h (QL.t3_27 _ _)) (qherTake (qput (qpostClosed R x))
+      (qsyl h (QL.t3_26 _ _)) (qsyl h (QL.t3_27 _ _))))
+      (qsyl (qcomp (qsyl (qorOut (qpostCases (qsyl (qlimR (QL.t3_27 _ _)) (qiffMp (qmemRelata R✱ₖ x z))))
+        (qclash (qextPut (G := fun w => w ∈ₖ symCdomCls R) (qextMem _) (QL.t3_27 _ _)
+          (qcdomHas (qweak r))) (qweak (qweak n)))
+        (qrSubTake (qweak (qweak s)) (qprodIn (QL.t3_27 _ _) (qconvIn (qweak r)))))
+        (qiffMpr (qmemRelata R✱ₖ x y))) r) (qiffMpr (qsym35_1 A R y z))))
+    ((qrelRelata R✱ₖ).at2Under (qrelRelata R✱ₖ) g g (G := fun α β => α ↿ₖ R =ₖ R ↾ₖ β)
+      (fun _ => (qmapLeftRestriction R).ext (Kind.ext_eqL (Arg.isKind _) _))
+      fun _ => (qmapLim R).ext (Kind.ext_eqR (Arg.isKind _) _))
 /-- ✱96·22 `⊢ : R ∈ 1 → Cls . ∼(xRx) . ⊃ . (R⃖_✱'x) ↿ R ⪽ J`. J is diversity. x has the premise that some φ! gives it,
     which PM does not print. -/
 theorem q96_22 [Reducibility S] (R : Sym V (.rel k k)) {x : Sym V k} (hx : QThm S (symGiven x)) :
     QThm S (imp (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (.neg (symHolds x R x))) (symDesc (R✱ₖ⃖ₖ ʻₖ x) fun α => α ↿ₖ
-      R ⪽ₖ 𝐉ₖ)) := sorry
+      R ⪽ₖ 𝐉ₖ)) :=
+  let A := symRelCls R✱ₖ x
+  have m := QL.t3_26 (S := S) (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (.neg (symHolds x R x))
+  qsyl (qrSubOf fun φ θ =>
+    let y := Arg.app k φ
+    let z := Arg.app k θ
+    have h := qsyl (QL.t3_27 _ _) (qiffMp (qsym35_1 (S := S) A R y z))
+    qsyl (qrefute (B := symHolds x R x)
+      (qancIndBack (φ := fun w => symHolds w R w) (qextLoop R)
+        (qweak (qsyl (qsyl h (QL.t3_26 _ _)) (qiffMp (qmemRelata _ _ _))))
+        (fun _ _ =>
+          have r := qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)
+          qextPut (G := fun w => symHolds _ R w) (qextHoldsR R _)
+            (qoneOut (qweak (qweak (qweak m))) r (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _))) r)
+        (qextPut (G := fun w => symHolds y R w) (qextHoldsR _ _) (QL.t3_27 _ _) (qweak (qsyl h (QL.t3_27 _ _)))))
+      (qweak (qweak (QL.t3_27 _ _)))) (qiffMpr (q50_11 ((Arg.isKind k).red_p φ) ((Arg.isKind k).red_p θ))))
+    (qiffMpr (((qrelRelata R✱ₖ).is hx).at ((qmapLeftRestriction R).ext (qextRSubL 𝐉ₖ))))
+/-- Under H, if R is one-many, x begins R and xR_✱y, then y does not lie on a proper cycle. -/
+theorem qpostNoCycle [Reducibility S] {H : QF V} {R : Sym V (.rel k k)} {x y : Sym V k}
+    (m : QThm S (imp H (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ))) (b : QThm S (imp H (symHolds x 𝐁ₖ R)))
+    (h : QThm S (imp H (symHolds x R✱ₖ y))) : QThm S (imp H (.neg (symHolds y R₍ₚₒ₎ₖ y))) :=
+  have e := qmpIff (qsyl m (q92_112 R)) (qrelDom.atUnder (qsyl m (qmemGiven _ _))
+    ((qmapLim R₍ₚₒ₎ₖ).ext (Kind.ext_eqR (Arg.isKind _) _)))
+  have n := qsyl (qsyl (qsyl b (qiffMp (qbegAt x R))) (qiffMp (qsym22_32 _ _ _))) (QL.t3_27 _ _)
+  qrefute (qprodOut (qrEqTake (qput (qrpoLast R))
+    (qancIndBack (φ := fun w => symHolds w R₍ₚₒ₎ₖ w) (qextLoop _) (qweak h)
+      (fun _ _ =>
+        have r := qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)
+        qlimL (qrEqTake (qweak (qweak e))
+          (qprodIn (qprodIn r (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _))) (qconvIn r))))
+      (QL.t3_27 _ _))) fun _ => qcdomHas (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _))) (qweak n)
 /-- ✱96·23 `⊢ : R ∈ 1 → Cls . xBR . ⊃ . I_R'x = Λ . (R⃖_✱'x) ↿ R_po ⪽ J`. J is diversity. -/
 theorem q96_23 [Reducibility S] (R : Sym V (.rel k k)) (x : Sym V k) :
     QThm S (imp (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symHolds x 𝐁ₖ R)) (QF.and (𝐈₍R₎ʻx =ₖ Λₖ) (symDesc (R✱ₖ⃖ₖ ʻₖ x)
-      fun α => α ↿ₖ R₍ₚₒ₎ₖ ⪽ₖ 𝐉ₖ))) := sorry
+      fun α => α ↿ₖ R₍ₚₒ₎ₖ ⪽ₖ 𝐉ₖ))) :=
+  have m := QL.t3_26 (S := S) (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symHolds x 𝐁ₖ R)
+  have b := QL.t3_27 (S := S) (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symHolds x 𝐁ₖ R)
+  have g := qsyl b (qholdsLeft _ _ _)
+  qcomp (qsyl (q10_11_21 fun _ =>
+    have h := qsyl (QL.t3_27 _ _) (qiffMp (q96_1 (S := S) R x _))
+    qrefute (qsyl h (QL.t3_27 _ _)) (qpostNoCycle (qweak m) (qweak b) (qsyl h (QL.t3_26 _ _))))
+    (qiffMp (qsym24_15 (Arg.given_of_ext (qextIR R x)))))
+    (qmprIff (qrSubOf fun φ θ =>
+      let y := Arg.app k φ
+      have h := qsyl (QL.t3_27 _ _) (qiffMp (qsym35_1 (S := S) (symRelCls R✱ₖ x) R₍ₚₒ₎ₖ y (Arg.app k θ)))
+      have r := qsyl (qsyl h (QL.t3_26 _ _)) (qiffMp (qmemRelata R✱ₖ x y))
+      qsyl (qrefute (qextPut (G := fun z => symHolds y R₍ₚₒ₎ₖ z) (qextHoldsR _ _) (QL.t3_27 _ _)
+        (qweak (qsyl h (QL.t3_27 _ _)))) (qweak (qpostNoCycle (qweak m) (qweak b) r)))
+        (qiffMpr (q50_11 ((Arg.isKind k).red_p φ) ((Arg.isKind k).red_p θ))))
+      (qpostUnder R g (G := fun α => α ↿ₖ R₍ₚₒ₎ₖ ⪽ₖ 𝐉ₖ) ((qmapLeftRestriction _).ext (qextRSubL _))))
 /-- ✱96·24 `⊢ : R ∈ 1 → Cls . C'R = R̆_✱''B⃗'R . ⊃ . R_po ⪽ J`. J is diversity. -/
 theorem q96_24 [Reducibility S] (R : Sym V (.rel k k)) :
     QThm S (imp (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (𝐂ₖ ʻₖ R) fun α => symDesc (𝐁ₖ⃗ₖ ʻₖ R)
-      fun β => α =ₖ R✱ₖ̆ₖ ʻʻₖ β)) (R₍ₚₒ₎ₖ ⪽ₖ 𝐉ₖ)) := sorry
+      fun β => α =ₖ R✱ₖ̆ₖ ʻʻₖ β)) (R₍ₚₒ₎ₖ ⪽ₖ 𝐉ₖ)) :=
+  have g := qsyl (QL.t3_26 _ _) (qmemGiven (S := S) R (𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ))
+  have e := qmpIff (QL.t3_27 _ _) (qrelField.at2Under qrelBeg g g (G := fun α β => α =ₖ R✱ₖ̆ₖ ʻʻₖ β)
+    (fun _ => Kind.ext_eqL (Arg.isKind _) _) fun _ => (qmapImg _).ext (Kind.ext_eqR (Arg.isKind _) _))
+  qrSubOf fun φ θ =>
+    let y := Arg.app k φ
+    let z := Arg.app k θ
+    have f := qancLeft (qrSubTake (qput (qrpoAnc R)) (QL.t3_27 _ _))
+    qexOut (qsyl (qeqTake (qweak e) f) (qiffMp (qsym37_105 R✱ₖ _ y))) fun ξ =>
+      let x := Arg.app k ξ
+      have b := qsyl (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _)) (qiffMpr (qbegAt x R))
+      have s := qsyl (qsyl (qcomp (qweak (qweak (QL.t3_26 _ _))) b) (q96_23 R x)) (QL.t3_27 _ _)
+      have d := ((qrelRelata R✱ₖ).is ((Arg.isKind k).red_p (S := S) ξ)).at
+        (G := fun α => α ↿ₖ R₍ₚₒ₎ₖ ⪽ₖ 𝐉ₖ) ((qmapLeftRestriction _).ext (qextRSubL _))
+      qrSubTake (qsyl s (qiffMp d)) (qsyl (qcomp
+        (qsyl (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)) (qiffMpr (qmemRelata R✱ₖ x y)))
+        (qweak (QL.t3_27 _ _))) (qiffMpr (qsym35_1 _ _ y z)))
+/-- Under H two ancestors x and z of y are comparable by R_✱ if R is one-many under H. -/
+theorem qpostCompare [Reducibility S] {H : QF V} {R : Sym V (.rel k k)} {x y z : Sym V k}
+    (m : QThm S (imp H (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ))) (a : QThm S (imp H (symHolds x R✱ₖ y)))
+    (b : QThm S (imp H (symHolds z R✱ₖ y))) :
+    QThm S (imp H (.or (symHolds x R✱ₖ z) (symHolds z R✱ₖ x))) :=
+  qrJoinOut (qrEqTake (qsyl m (q92_31 R)) (qprodIn a (qconvIn b)))
+    (qsyl (QL.t3_27 _ _) (QL.t2_2 _ _)) (qsyl (qconvOut (QL.t3_27 _ _)) (qorIn _ _))
 /-- ✱96·25 `⊢ :. R ∈ 1 → Cls . xBR . xR_✱y : yR_✱z . ∨ . zR_✱y : ⊃ . xR_✱z` -/
 theorem q96_25 [Reducibility S] (R : Sym V (.rel k k)) (x y z : Sym V k) :
     QThm S (imp (QF.and (QF.and (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symHolds x 𝐁ₖ R)) (symHolds x R✱ₖ y))
-      (.or (symHolds y R✱ₖ z) (symHolds z R✱ₖ y))) (symHolds x R✱ₖ z)) := sorry
+      (.or (symHolds y R✱ₖ z) (symHolds z R✱ₖ y))) (symHolds x R✱ₖ z)) :=
+  have p := QL.t3_26 (S := S) (QF.and (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symHolds x 𝐁ₖ R)) (symHolds x R✱ₖ y))
+    (.or (symHolds y R✱ₖ z) (symHolds z R✱ₖ y))
+  have a := qsyl p (QL.t3_27 _ _)
+  have b := qsyl p (QL.t3_26 _ _)
+  have n := qsyl (qsyl (qsyl (qsyl b (QL.t3_27 _ _)) (qiffMp (qbegAt x R)))
+    (qiffMp (qsym22_32 _ _ _))) (QL.t3_27 _ _)
+  qorOut (QL.t3_27 _ _) (qancTrans (qweak a) (QL.t3_27 _ _))
+    (qorOut (qpostCompare (qweak (qsyl b (QL.t3_26 _ _))) (qweak a) (QL.t3_27 _ _)) (QL.t3_27 _ _)
+      (qorOut (qpostCases (QL.t3_27 _ _))
+        (qextPut (G := fun w => symHolds x R✱ₖ w) (qextHoldsR _ _) (QL.t3_27 _ _)
+          (qweak (qweak (qweak (qancSelf (qancLeft a))))))
+        (qprodOut (qrEqTake (qput (qrpoLast R)) (QL.t3_27 _ _)) fun _ =>
+          qclash (qcdomHas (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _))) (qweak (qweak (qweak (qweak n)))))))
 /-- ẑ(xR_✱z) is a hereditary class (✱90·163), for any x: with xR_✱y and yR_✱z under H, xR_✱z under H. -/
 theorem qpostTrans [Reducibility S] {H : QF V} {R : Sym V (.rel k k)} {x y z : Sym V k}
     (h1 : QThm S (imp H (symHolds x R✱ₖ y))) (h2 : QThm S (imp H (symHolds y R✱ₖ z))) :
@@ -262,28 +694,91 @@ theorem q96_3 [Reducibility S] (R : Sym V (.rel k k)) (x y : Sym V k) :
       (fun _ => qextSubL _) fun _ => qextSubR _)
 /-- ✱96·301 `⊢ : xR_✱y . ⊃ . R⃗_✱'x ⊂ R⃗_✱'y` [✱90·17] -/
 theorem q96_301 [Reducibility S] (R : Sym V (.rel k k)) (x y : Sym V k) :
-    QThm S (imp (symHolds x R✱ₖ y) (symDesc (R✱ₖ⃗ₖ ʻₖ x) fun α => symDesc (R✱ₖ⃗ₖ ʻₖ y) fun β => α ⊂ₖ β)) := sorry
+    QThm S (imp (symHolds x R✱ₖ y) (symDesc (R✱ₖ⃗ₖ ʻₖ x) fun α => symDesc (R✱ₖ⃗ₖ ʻₖ y) fun β => α ⊂ₖ β)) :=
+  qmprIff (q10_11_21 fun _ => qded (qsyl (qpostTrans
+    (qsyl (QL.t3_27 _ _) (qiffMp (qmemReferents R✱ₖ _ x))) (QL.t3_26 _ _))
+    (qiffMpr (qmemReferents R✱ₖ _ y))))
+    ((qrelReferents R✱ₖ).at2Under (qrelReferents R✱ₖ) (qholdsLeft x _ y) (qholdsRight x _ y)
+      (G := fun α β => α ⊂ₖ β) (fun _ => qextSubL _) fun _ => qextSubR _)
 /-- ✱96·302 `⊢ :. R ∈ Cls → 1 . xR_✱y . xR_✱z . ⊃ : yR_✱z . ∨ . zR_✱y` [✱92·311] -/
 theorem q96_302 [Reducibility S] (R : Sym V (.rel k k)) (x y z : Sym V k) :
     QThm S (imp (QF.and (QF.and (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symHolds x R✱ₖ y)) (symHolds x R✱ₖ z))
-      (.or (symHolds y R✱ₖ z) (symHolds z R✱ₖ y))) := sorry
+      (.or (symHolds y R✱ₖ z) (symHolds z R✱ₖ y))) :=
+  qrJoinOut (qrEqTake (qsyl (qsyl (QL.t3_26 _ _) (QL.t3_26 _ _)) (q92_311 R))
+    (qprodIn (qconvIn (qsyl (QL.t3_26 _ _) (QL.t3_27 _ _))) (QL.t3_27 _ _)))
+    (qsyl (QL.t3_27 _ _) (QL.t2_2 _ _)) (qsyl (qconvOut (QL.t3_27 _ _)) (qorIn _ _))
 /-- ✱96·303 `⊢ :. R ∈ Cls → 1 . xR_✱y . xR_✱z . y ≠ z . ⊃ : yR_poz . ∨ . zR_poy` [✱96·302 . ✱91·542] -/
 theorem q96_303 [Reducibility S] (R : Sym V (.rel k k)) (x y z : Sym V k) :
     QThm S (imp (QF.and (QF.and (QF.and (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symHolds x R✱ₖ y)) (symHolds x R✱ₖ z)) (y ≠ₖ z))
-      (.or (symHolds y R₍ₚₒ₎ₖ z) (symHolds z R₍ₚₒ₎ₖ y))) := sorry
+      (.or (symHolds y R₍ₚₒ₎ₖ z) (symHolds z R₍ₚₒ₎ₖ y))) :=
+  have n := QL.t3_27 (S := S) (QF.and (QF.and (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symHolds x R✱ₖ y))
+    (symHolds x R✱ₖ z)) (y ≠ₖ z)
+  qorOut (qsyl (QL.t3_26 _ _) (q96_302 R x y z))
+    (qsyl (qancDistinct (QL.t3_27 _ _) (qweak n)) (QL.t2_2 _ _))
+    (qsyl (qancDistinct (QL.t3_27 _ _) (qrefute (qturnUnder (QL.t3_27 _ _)) (qweak (qweak n)))) (qorIn _ _))
+/-- Membership of z in the union of the ancestors and descendants of x means zR_✱x or xR_✱z. -/
+theorem qpostComparable [Reducibility S] (R : Sym V (.rel k k)) (x z : Sym V k) :
+    QThm S (iff (z ∈ₖ symRefCls R✱ₖ x ∪ₖ symRelCls R✱ₖ x)
+      (.or (symHolds z R✱ₖ x) (symHolds x R✱ₖ z))) :=
+  qiffTrans (qsym22_34 _ _ _) (qorCongr (qmemReferents _ _ _) (qmemRelata _ _ _))
 /-- ✱96·31 `⊢ : R ∈ Cls → 1 . xR_✱y . ⊃ . R⃖_✱'x ⊂ R⃗_✱'y ∪ R⃖_✱'y` [✱96·302] The print numbers it ✱95·31 (p. 644), a
     slip that the second edition corrects. -/
 theorem q96_31 [Reducibility S] (R : Sym V (.rel k k)) (x y : Sym V k) :
     QThm S (imp (QF.and (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symHolds x R✱ₖ y)) (symDesc (R✱ₖ⃖ₖ ʻₖ x) fun α => symDesc
-      (R✱ₖ⃗ₖ ʻₖ y) fun β => symDesc (R✱ₖ⃖ₖ ʻₖ y) fun γ => α ⊂ₖ β ∪ₖ γ)) := sorry
+      (R✱ₖ⃗ₖ ʻₖ y) fun β => symDesc (R✱ₖ⃖ₖ ʻₖ y) fun γ => α ⊂ₖ β ∪ₖ γ)) :=
+  have a := QL.t3_27 (S := S) (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symHolds x R✱ₖ y)
+  have g := qsyl a (qholdsRight _ _ _)
+  qmprIff (q10_11_21 fun φ => qded
+    (qsyl (qsyl (qcomp (qcomp (qweak (QL.t3_26 _ _)) (qsyl (QL.t3_27 _ _) (qiffMp (qmemRelata R✱ₖ x _))))
+      (qweak a)) (q96_302 R x (Arg.app k φ) y)) (qiffMpr (qpostComparable R y _))))
+    (qthreeUnder (qrelRelata R✱ₖ) (qrelReferents R✱ₖ) (qrelRelata R✱ₖ) (qsyl a (qholdsLeft _ _ _)) g g
+      (G := fun α β γ => α ⊂ₖ β ∪ₖ γ) (fun _ _ => qextSubL _) (fun _ _ => (qmapUnionL _).ext (qextSubR _))
+      fun _ _ => (qmapUnionR _).ext (qextSubR _))
 /-- ✱96·311 `⊢ : R ∈ 1 → Cls . xR_✱y . ⊃ . R⃗_✱'y ⊂ R⃗_✱'x ∪ R⃖_✱'x` [✱92·31] -/
 theorem q96_311 [Reducibility S] (R : Sym V (.rel k k)) (x y : Sym V k) :
     QThm S (imp (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symHolds x R✱ₖ y)) (symDesc (R✱ₖ⃗ₖ ʻₖ y) fun α => symDesc
-      (R✱ₖ⃗ₖ ʻₖ x) fun β => symDesc (R✱ₖ⃖ₖ ʻₖ x) fun γ => α ⊂ₖ β ∪ₖ γ)) := sorry
+      (R✱ₖ⃗ₖ ʻₖ x) fun β => symDesc (R✱ₖ⃖ₖ ʻₖ x) fun γ => α ⊂ₖ β ∪ₖ γ)) :=
+  have a := QL.t3_27 (S := S) (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symHolds x R✱ₖ y)
+  have g := qsyl a (qholdsLeft _ _ _)
+  qmprIff (q10_11_21 fun _ => qded (qsyl (qpostCompare (qweak (QL.t3_26 _ _))
+    (qsyl (QL.t3_27 _ _) (qiffMp (qmemReferents R✱ₖ _ y))) (qweak a)) (qiffMpr (qpostComparable R x _))))
+    (qthreeUnder (qrelReferents R✱ₖ) (qrelReferents R✱ₖ) (qrelRelata R✱ₖ) (qsyl a (qholdsRight _ _ _)) g g
+      (G := fun α β γ => α ⊂ₖ β ∪ₖ γ) (fun _ _ => qextSubL _) (fun _ _ => (qmapUnionL _).ext (qextSubR _))
+      fun _ _ => (qmapUnionR _).ext (qextSubR _))
 /-- ✱96·32 `⊢ : R ∈ 1 → 1 . xR_✱y . ⊃ . R⃗_✱'x ∪ R⃖_✱'x = R⃗_✱'y ∪ R⃖_✱'y` -/
 theorem q96_32 [Reducibility S] (R : Sym V (.rel k k)) (x y : Sym V k) :
     QThm S (imp (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symHolds x R✱ₖ y)) (symDesc (R✱ₖ⃗ₖ ʻₖ x) fun α => symDesc
-      (R✱ₖ⃖ₖ ʻₖ x) fun β => symDesc (R✱ₖ⃗ₖ ʻₖ y) fun γ => symDesc (R✱ₖ⃖ₖ ʻₖ y) fun δ => α ∪ₖ β =ₖ γ ∪ₖ δ)) := sorry
+      (R✱ₖ⃖ₖ ʻₖ x) fun β => symDesc (R✱ₖ⃗ₖ ʻₖ y) fun γ => symDesc (R✱ₖ⃖ₖ ʻₖ y) fun δ => α ∪ₖ β =ₖ γ ∪ₖ δ)) :=
+  let A := symRefCls R✱ₖ x
+  let B := symRelCls R✱ₖ x
+  let C := symRefCls R✱ₖ y
+  let D := symRelCls R✱ₖ y
+  have a := QL.t3_27 (S := S) (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symHolds x R✱ₖ y)
+  have gx := qsyl a (qholdsLeft _ _ _)
+  have gy := qsyl a (qholdsRight _ _ _)
+  have e : QThm S (imp (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symHolds x R✱ₖ y)) (A ∪ₖ B =ₖ C ∪ₖ D)) :=
+    qsymEqH (qgivenUnion _ _) (qgivenUnion _ _) fun φ =>
+      let z := Arg.app k φ
+      qiffIn (qjoinOut (QL.t3_27 _ _)
+        (qjoinL (qsyl (qpostTrans (qsyl (QL.t3_27 _ _) (qiffMp (qmemReferents _ _ _))) (qweak (qweak a)))
+          (qiffMpr (qmemReferents _ _ _))))
+        (qsyl (qsyl (qcomp (qcomp (qoneR (qweak (qweak (QL.t3_26 _ _))))
+          (qsyl (QL.t3_27 _ _) (qiffMp (qmemRelata _ _ _)))) (qweak (qweak a))) (q96_302 R x z y))
+          (qiffMpr (qpostComparable R y z))))
+        (qjoinOut (QL.t3_27 _ _)
+          (qsyl (qpostCompare (qoneL (qweak (qweak (QL.t3_26 _ _))))
+            (qsyl (QL.t3_27 _ _) (qiffMp (qmemReferents _ _ _))) (qweak (qweak a))) (qiffMpr (qpostComparable R x z)))
+          (qjoinR (qsyl (qpostTrans (qweak (qweak a)) (qsyl (QL.t3_27 _ _) (qiffMp (qmemRelata _ _ _))))
+            (qiffMpr (qmemRelata _ _ _)))))
+  qmprIff e (qimpIffTrans ((qrelReferents R✱ₖ).atUnder gx
+    (G := fun α => symDesc (R✱ₖ⃖ₖ ʻₖ x) fun β => symDesc (R✱ₖ⃗ₖ ʻₖ y) fun γ =>
+      symDesc (R✱ₖ⃖ₖ ʻₖ y) fun δ => α ∪ₖ β =ₖ γ ∪ₖ δ)
+    (Kind.ext_desc _ fun _ => Kind.ext_desc _ fun _ => Kind.ext_desc _ fun _ =>
+      (qmapUnionL _).ext (Kind.ext_eqL (Arg.isKind _) _)))
+    (qthreeUnder (qrelRelata R✱ₖ) (qrelReferents R✱ₖ) (qrelRelata R✱ₖ) gx gy gy
+      (G := fun β γ δ => A ∪ₖ β =ₖ γ ∪ₖ δ) (fun _ _ => (qmapUnionR _).ext (Kind.ext_eqL (Arg.isKind _) _))
+      (fun _ _ => (qmapUnionL _).ext (Kind.ext_eqR (Arg.isKind _) _))
+      fun _ _ => (qmapUnionR _).ext (Kind.ext_eqR (Arg.isKind _) _)))
 
 /-! ## ✱96·33 to ✱96·352: many-one relations -/
 /-- ✱96·33 `⊢ : R ∈ Cls → 1 . xRx . ⊃ . R⃖_✱'x = ι'x`. Line (2) of the Dem. lacks "Hp", and is false so, in both
@@ -308,29 +803,112 @@ theorem q96_33 [Reducibility S] (R : Sym V (.rel k k)) (x : Sym V k) :
     any finite cycle of terms" (p. 645). -/
 theorem q96_331 [Reducibility S] (R : Sym V (.rel k k)) (x y : Sym V k) :
     QThm S (imp (QF.and (QF.and (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symHolds x R y)) (symHolds y R x)) (symDesc (R✱ₖ⃖ₖ ʻₖ x)
-      fun α => symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => α =ₖ β ∪ₖ γ)) := sorry
+      fun α => symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => α =ₖ β ∪ₖ γ)) :=
+  let U := symUnit x ∪ₖ symUnit y
+  have p := QL.t3_26 (S := S) (QF.and (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symHolds x R y)) (symHolds y R x)
+  have m := qsyl p (QL.t3_26 _ _)
+  have r := qsyl p (QL.t3_27 _ _)
+  have s := QL.t3_27 (S := S) (QF.and (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symHolds x R y)) (symHolds y R x)
+  have g := qsyl r (qholdsLeft _ _ _)
+  have c : QThm S (imp (QF.and (QF.and (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symHolds x R y)) (symHolds y R x))
+      (R̆ₖ ʻʻₖ U ⊂ₖ U)) :=
+    qherMake fun _ θ =>
+      let w := Arg.app k θ
+      have t := qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)
+      qjoinOut (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _))
+        (qjoinR (qsyl (qmanyOut (qweak (qweak m))
+          (qextGet (G := fun z => symHolds z R w) (qextHoldsL _ _) (qsyl (QL.t3_27 _ _) (qiffMp (qmemUnit _ x)))
+            (qweak t))
+          (qweak (qweak r))) (qiffMpr (qmemUnit w y))))
+        (qjoinL (qsyl (qmanyOut (qweak (qweak m))
+          (qextGet (G := fun z => symHolds z R w) (qextHoldsL _ _) (qsyl (QL.t3_27 _ _) (qiffMp (qmemUnit _ y)))
+            (qweak t))
+          (qweak (qweak s))) (qiffMpr (qmemUnit w x))))
+  qmprIff (qsymEqH ((qkfunRelata R✱ₖ).1 x) (qgivenUnion _ _) fun _ => qiffIn
+    (qancTake (qsyl (QL.t3_27 _ _) (qiffMp (qmemRelata _ _ _))) (qweak c)
+      (qjoinL (qsyl (qeqSelf (qweak g)) (qiffMpr (qmemUnit x x)))))
+    (qsyl (qjoinOut (QL.t3_27 _ _)
+      (qextPut (G := fun w => symHolds x R✱ₖ w) (qextHoldsR _ _) (qsyl (QL.t3_27 _ _) (qiffMp (qmemUnit _ x)))
+        (qweak (qweak (qancSelf (qfieldLeft r)))))
+      (qextPut (G := fun w => symHolds x R✱ₖ w) (qextHoldsR _ _) (qsyl (QL.t3_27 _ _) (qiffMp (qmemUnit _ y)))
+        (qrSubTake (qput (q90_151 R)) (qweak (qweak r))))) (qiffMpr (qmemRelata _ _ _))))
+    (qthreeUnder (qrelRelata R✱ₖ) qrelIota qrelIota g g (qsyl r (qholdsRight _ _ _))
+      (G := fun α β γ => α =ₖ β ∪ₖ γ) (fun _ _ => Kind.ext_eqL (Arg.isKind _) _)
+      (fun _ _ => (qmapUnionL _).ext (Kind.ext_eqR (Arg.isKind _) _))
+      fun _ _ => (qmapUnionR _).ext (Kind.ext_eqR (Arg.isKind _) _))
+/-- For any z and R, membership of z in the class of terms on cycles means zR_poz. -/
+theorem qpostLoopAt [Reducibility S] (R : Sym V (.rel k k)) (z : Sym V k) :
+    QThm S (iff (z ∈ₖ fun w => symHolds w R₍ₚₒ₎ₖ w) (symHolds z R₍ₚₒ₎ₖ z)) :=
+  qsymMem (ψ := fun w => symHolds w R₍ₚₒ₎ₖ w) (qextLoop _) (qholdsLeft _ _ _)
 /-- ✱96·34 `⊢ : R ∈ Cls → 1 . ⊃ . R̆_po''ẑ(zR_poz) ⊂ ẑ(zR_poz)` -/
 theorem q96_34 [Reducibility S] (R : Sym V (.rel k k)) :
     QThm S (imp (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (R₍ₚₒ₎ₖ̆ₖ ʻʻₖ (fun z => symHolds z R₍ₚₒ₎ₖ z : Sym V (.cls k)) ⊂ₖ fun z =>
-      symHolds z R₍ₚₒ₎ₖ z)) := sorry
+      symHolds z R₍ₚₒ₎ₖ z)) :=
+  let L : Sym V (.cls k) := fun z => symHolds z R₍ₚₒ₎ₖ z
+  have e := qmpIff (q92_113 (S := S) R) (qrelCdom.atUnder (qmemGiven R _)
+    ((qmapLeftRestriction R₍ₚₒ₎ₖ).ext (Kind.ext_eqR (Arg.isKind _) _)))
+  have c : QThm S (imp (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (R̆ₖ ʻʻₖ L ⊂ₖ L)) :=
+    qherMake fun φ θ =>
+      let z := Arg.app k φ
+      let w := Arg.app k θ
+      have r := qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)
+      have l := qsyl (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _)) (qiffMp (qpostLoopAt R z))
+      have p := qrEqTake (qweak e) (qprodIn (qprodIn (qconvIn r) l) r)
+      qsyl (qsyl (qsyl p (qiffMp (qsym35_1 _ _ w w))) (QL.t3_27 _ _)) (qiffMpr (qpostLoopAt R w))
+  qherMake fun _ _ => qancTake (qrSubTake (qput (qrpoAnc R)) (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)))
+    (qweak c) (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _))
 /-- ✱96·341 `⊢ : R ∈ Cls → 1 . ⊃ . R̆_po''I_R'x ⊂ I_R'x` -/
 theorem q96_341 [Reducibility S] (R : Sym V (.rel k k)) (x : Sym V k) :
-    QThm S (imp (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (R₍ₚₒ₎ₖ̆ₖ ʻʻₖ 𝐈₍R₎ʻx ⊂ₖ 𝐈₍R₎ʻx)) := sorry
+    QThm S (imp (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (R₍ₚₒ₎ₖ̆ₖ ʻʻₖ 𝐈₍R₎ʻx ⊂ₖ 𝐈₍R₎ʻx)) :=
+  qherMake fun φ θ =>
+    let z := Arg.app k φ
+    let w := Arg.app k θ
+    have h := qsyl (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _)) (qiffMp (q96_1 R x z))
+    have r := qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)
+    qsyl (qcomp (qpostTrans (qsyl h (QL.t3_26 _ _)) (qrSubTake (qput (qrpoAnc R)) r))
+      (qsyl (qherTake (qweak (q96_34 R)) (qsyl (qsyl h (QL.t3_27 _ _)) (qiffMpr (qpostLoopAt R z))) r)
+        (qiffMp (qpostLoopAt R w)))) (qiffMpr (q96_1 R x w))
 /-- ✱96·342 `⊢ : R ∈ Cls → 1 . ⊃ . R̆_✱''I_R'x ⊂ I_R'x` [✱96·341 . ✱91·71] -/
 theorem q96_342 [Reducibility S] (R : Sym V (.rel k k)) (x : Sym V k) :
-    QThm S (imp (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (R✱ₖ̆ₖ ʻʻₖ 𝐈₍R₎ʻx ⊂ₖ 𝐈₍R₎ʻx)) := sorry
+    QThm S (imp (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (R✱ₖ̆ₖ ʻʻₖ 𝐈₍R₎ʻx ⊂ₖ 𝐈₍R₎ʻx)) :=
+  qherMake fun _ _ => qancTake (qrEqTake (qput (qsymEqSymm (q91_602 R)))
+    (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _))) (qweak (q96_341 R x)) (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _))
 /-- ✱96·35 `⊢ :. R ∈ Cls → 1 . ⊃ : ∼(wR_pow) . zR_pow . ⊃ . ∼(zR_poz)` [✱96·34 . Transp] -/
 theorem q96_35 [Reducibility S] (R : Sym V (.rel k k)) (w z : Sym V k) :
     QThm S (imp (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (imp (QF.and (.neg (symHolds w R₍ₚₒ₎ₖ w)) (symHolds z R₍ₚₒ₎ₖ w))
-      (.neg (symHolds z R₍ₚₒ₎ₖ z)))) := sorry
+      (.neg (symHolds z R₍ₚₒ₎ₖ z)))) :=
+  qded (qrefute (qsyl (qherTake (qweak (qweak (q96_34 R)))
+    (qsyl (QL.t3_27 _ _) (qiffMpr (qpostLoopAt R z))) (qweak (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _))))
+    (qiffMp (qpostLoopAt R w))) (qweak (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _))))
 /-- ✱96·351 `⊢ : R ∈ Cls → 1 . ⊃ . R_po''J_R'x ∩ R⃖_✱'x ⊂ J_R'x`. x has the premise that some φ! gives it, which PM does
     not print. -/
 theorem q96_351 [Reducibility S] (R : Sym V (.rel k k)) {x : Sym V k} (hx : QThm S (symGiven x)) :
-    QThm S (imp (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symDesc (R✱ₖ⃖ₖ ʻₖ x) fun α => (R₍ₚₒ₎ₖ ʻʻₖ 𝐉₍R₎ʻx) ∩ₖ α ⊂ₖ 𝐉₍R₎ʻx)) := sorry
+    QThm S (imp (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symDesc (R✱ₖ⃖ₖ ʻₖ x) fun α => (R₍ₚₒ₎ₖ ʻʻₖ 𝐉₍R₎ʻx) ∩ₖ α ⊂ₖ 𝐉₍R₎ʻx)) :=
+  let J := 𝐉₍R₎ʻx
+  qsyl (q10_11_21 fun φ =>
+    let z := Arg.app k φ
+    qded (qexOut (qsyl (qmeetL (QL.t3_27 _ _)) (qiffMp (qsym37_1 R₍ₚₒ₎ₖ J z))) fun θ =>
+      let w := Arg.app k θ
+      have m := qsyl (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _)) (qiffMp (q96_101 R x w))
+      have n := qimpMpH (qcomp (qsyl m (QL.t3_27 _ _)) (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)))
+        (qweak (qweak (q96_35 R w z)))
+      qsyl (qcomp (qweak (qsyl (qmeetR (QL.t3_27 _ _)) (qiffMp (qmemRelata R✱ₖ x z)))) n)
+        (qiffMpr (q96_101 R x z))))
+    (qiffMpr (((qrelRelata R✱ₖ).is hx).at (G := fun α => (R₍ₚₒ₎ₖ ʻʻₖ J) ∩ₖ α ⊂ₖ J)
+      ((qmapInterR _).ext (qextSubL J))))
 /-- ✱96·352 `⊢ : R ∈ Cls → 1 . ⊃ . R_✱''J_R'x ∩ R⃖_✱'x ⊂ J_R'x` [✱91·543 . ✱96·351] x has the premise that some φ! gives
     it, which PM does not print. -/
 theorem q96_352 [Reducibility S] (R : Sym V (.rel k k)) {x : Sym V k} (hx : QThm S (symGiven x)) :
-    QThm S (imp (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symDesc (R✱ₖ⃖ₖ ʻₖ x) fun α => (R✱ₖ ʻʻₖ 𝐉₍R₎ʻx) ∩ₖ α ⊂ₖ 𝐉₍R₎ʻx)) := sorry
+    QThm S (imp (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symDesc (R✱ₖ⃖ₖ ʻₖ x) fun α => (R✱ₖ ʻʻₖ 𝐉₍R₎ʻx) ∩ₖ α ⊂ₖ 𝐉₍R₎ʻx)) :=
+  let J := 𝐉₍R₎ʻx
+  have a := (qrelRelata R✱ₖ).is hx
+  have s := qsyl (q96_351 R hx) (qiffMp (a.at (G := fun α => (R₍ₚₒ₎ₖ ʻʻₖ J) ∩ₖ α ⊂ₖ J)
+    ((qmapInterR _).ext (qextSubL J))))
+  have e := qimgIdSum (S := S) J (qancRpo R)
+  qsyl (q10_11_21 fun _ => qded (qjoinOut (qeqTake (qput e) (qmeetL (QL.t3_27 _ _)))
+    (qmeetL (QL.t3_27 _ _)) (qsubTake (qweak (qweak s))
+      (qmeetIn (QL.t3_27 _ _) (qweak (qmeetR (QL.t3_27 _ _)))))))
+    (qiffMpr (a.at (G := fun α => (R✱ₖ ʻʻₖ J) ∩ₖ α ⊂ₖ J) ((qmapInterR _).ext (qextSubL J))))
 
 /-! ## ✱96·4 to ✱96·442: two terms with one successor -/
 /-- ✱96·4 `⊢ : R ∈ Cls → 1 . S, T ∈ Pot'R . ySy . yTz . ⊃ . zSz` -/
