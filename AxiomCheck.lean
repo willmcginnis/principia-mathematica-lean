@@ -7855,7 +7855,7 @@ import PM
 #print axioms PM.WithoutRed.terms_of
 #print axioms PM.WithoutRed.st_app1
 #print axioms PM.WithoutRed.st_app2
-#print axioms PM.WithoutRed.all_step
+#print axioms PM.WithoutRed.all_as_class
 #print axioms PM.WithoutRed.Frm.st
 #print axioms PM.WithoutRed.forIndividuals
 #print axioms PM.WithoutRed.ForStatements.under
@@ -8900,6 +8900,7 @@ import PM
 #print axioms PM.WithoutRed.eq_low
 #print axioms PM.WithoutRed.ap1_resp
 #print axioms PM.WithoutRed.ap2_resp
+#print axioms PM.WithoutRed.all_step
 #print axioms PM.WithoutRed.plc_at
 #print axioms PM.WithoutRed.arg_at
 #print axioms PM.WithoutRed.seq_left

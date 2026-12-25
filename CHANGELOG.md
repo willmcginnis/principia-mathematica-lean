@@ -10,6 +10,132 @@ when a claim is withdrawn, **minor** for new results (new figures, rows or pages
 changes no figure and no claim; a change to layout alone, with nothing withdrawn, is minor if it adds a page
 and a patch otherwise. The latest version and its date are also in [CITATION.cff](CITATION.cff).
 
+## 15.0.0 — 2026-12-25
+
+Two things that we had said are withdrawn: that our proofs of ✱2–✱5 follow PM's, as our public cards on Prove2Me have it, and that PM
+takes its two definitions of "predicative" to agree. They stand first below. New are two results about the axioms of reducibility. Of all
+471 propositions of ✱30 to ✱38 whose proofs here use the axioms, it is now decided whether they are theorems of our systems without them;
+the answer depends on what a predicative function is. And the same is asked of propositions of ✱13, ✱14 and ✱20, on identity,
+descriptions and classes. No further proposition of PM is proved, and no Lean statement of one changes.
+
+### Withdrawn
+
+- **That our proofs of ✱2–✱5 follow PM's.** Every explanation on our 188 cards on Prove2Me for the numbered propositions of ✱2–✱5
+  said that the derivation follows PM's demonstration (85) or replays it (103). The ledgers establish neither: they compare
+  citations. 72 of the explanations also listed PM's citations by number and said that the derivation uses exactly these. 22 of
+  these derivations differ from the numbers on their own cards. PM gives the names Simp, Syll and Transp to several propositions
+  each. If such a name counts as one citation, four still differ: ✱2·36 omits Syll, ✱3·45 omits Id, ✱4·63 omits ✱4·62 and ✱4·11,
+  and ✱2·4 adds ✱2·05, tacitly. The cards for ✱2·53 and ✱3·24 each say of two propositions that PM does not cite them, though PM
+  does. Future exports will say what PM cites, which citations the derivation uses, what it adds and what PM leaves tacit. This
+  release leaves the public cards unchanged ([docs/EXPORT_LOG.md](docs/EXPORT_LOG.md)).
+- **That PM takes its two definitions of "predicative" (pp. 56 and 172) to agree** (docs/PM_CLAIMS.md, row B4; README.md;
+  docs/PRINCIPLES.md). We had said that it does, and that they do not. PM's Preface says that the explanation of types in the
+  Introduction "differs slightly" from that in ✱12, which "is stricter" (p. viii). In Lean the two definitions do differ, and the
+  later is the stricter; with the axioms the two give the same theorems, as we had said. The row is now "partly checked"; it was
+  "does not hold as stated".
+
+### The map of ✱30 to ✱38: all 471 propositions decided, on three readings of "predicative"
+
+[docs/REDUCIBILITY_MAP_RELATIONS.md](docs/REDUCIBILITY_MAP_RELATIONS.md) asks which of the 471 propositions of ✱30 to ✱38 whose
+proofs here use the axioms of reducibility are theorems without them. All 471 are decided in our systems. The answer depends on what a
+predicative function is. If it is a matrix, as PM has it in ✱12, 135 are theorems without either axiom. On PM's account in the
+Introduction 457 are, and on a reading that we reconstruct from ✱12, 220. PM's Preface says that the explanation of types in ✱12 is the
+one assumed in the rest of the book (p. viii). Even the law that x belongs to the domain of R just when x bears R to something (✱33·13)
+is a theorem on the Introduction's account alone.
+
+This is about our systems. In place of the axioms they grant that the formulas of a stated collection agree with predicative
+functions. PM states no such rule, and which formulas belong to the collection is in part our choice. The propositions are taken with
+individuals for PM's terms, and a variable for a predicative function in place of each letter for a class or a relation.
+
+| What a predicative function is | First count: not theorems | Theorems | Second count: not theorems | Theorems | Before, by the first count: not theorems, theorems, no result |
+|---|---|---|---|---|---|
+| 1. a matrix (PM in ✱12, p. 172) | 336 | 135 | 297 | 174 | 244, 113, 114 |
+| 2. for individuals a first-order function, and for other arguments a matrix (our reconstruction from pp. 171 and 174) | 251 | 220 | 230 | 241 | 202, 114, 155 |
+| 3. a function whose apparent variables its arguments presuppose (PM in the Introduction, p. 57) | 14 | 457 | none | | 14, 454, 3 |
+
+- **The second count** grants more, above all statements F!{x̂(xRy)} about classes and relations of individuals. If F! and R! are
+  matrices, F!(R!(x̂, y)) is one in y by the definition on p. 169. An argument in our systems is always a letter, so that we cannot
+  write this application. For the second count we grant the statement about the class instead. Then 39 of the 336 are theorems, and 21 of
+  the 251; ✱33·51, x ∈ C‘R . ≡ . xFR, is one of the 21. The statement is not the function: if functions of individuals may be arguments
+  and these statements are not granted, ✱37·712 and ✱37·713 are not theorems on the first two readings (`not_37_712_functions_only`,
+  `not_37_713_functions_only`). For the other 37 of the 39 this has not been asked.
+- **✱38.** Throughout ✱38, including ✱38·2, the operation is one on individuals, and must exist and preserve identity in each argument.
+  With this condition ✱38·2 is a theorem on the first reading, by either count, for either supply of letters for individuals that the
+  page describes (`matrices_38_2`). Release 13.0.0 withdrew the claim that it is not; the refutation at an operation without the
+  condition stands (`not_38_2_individuals`). For such an operation ✱38·2 was still counted among the 244. ✱38·22, ✱38·23 and ✱38·3 are
+  theorems on the third reading for predicative class letters and either supply of individual letters (`pred_38_22`, `pred_38_23`,
+  `pred_38_3`). ✱38·1 fails on each reading, but for ∩ between predicative classes of individuals it is a theorem on the third
+  (`inter_38_1`).
+- **The page** has two parts: one for readers of PM, and one, "Exactly what is granted", with each condition on a system once, beside
+  its definition in Lean.
+- Each S or N has a theorem. The program compares its hypotheses with the table, including what four proofs of ✱38 ask of the letters for
+  individuals. It stops if the words of a condition, or its definition in Lean, have changed since a reader last compared them.
+- Still without a result are 204 cells of the other four columns, 352 before: for letters for any function, and where nothing is
+  granted.
+- **Lean.** 29 new modules in PM/WithoutRed/. None of the new theorems uses an axiom of Lean.
+- **Statements that change.** Of the 86 changed statements under `Exchange`, 79 take the new Boolean parameter. `evens`, `evens_sub`,
+  `holds_evens`, `no_context`, `no_evens`, `no_some_even` and `odd_of_even` use its old setting, `true`. Eighteen refutations by this
+  structure have a weaker hypothesis, `FirstOrderOnly` in place of `IndividualsOnly`, and `eps_isImg` has `Low false` in place of
+  `Presupposes .individuals`. So each of these nineteen says more than before. No name is gone, and none of them is an exported name.
+- Changed or removed statements: `PM.WithoutRed.Exchange.*`, `PM.WithoutRed.eps_isImg`, `PM.WithoutRed.fails_37_351`,
+  `PM.WithoutRed.fails_37_354`, `PM.WithoutRed.fails_38_1`, `PM.WithoutRed.fails_38_101`, `PM.WithoutRed.fails_38_11`,
+  `PM.WithoutRed.fails_38_12`, `PM.WithoutRed.fails_38_13`, `PM.WithoutRed.fails_38_131`, `PM.WithoutRed.fails_38_21`,
+  `PM.WithoutRed.fails_38_22_class`, `PM.WithoutRed.fails_38_22_first`, `PM.WithoutRed.fails_38_23_class`,
+  `PM.WithoutRed.fails_38_23_first`, `PM.WithoutRed.fails_38_24`, `PM.WithoutRed.fails_38_2_class`,
+  `PM.WithoutRed.fails_38_3_first`, `PM.WithoutRed.not_12_1_img`, `PM.WithoutRed.not_33_13_to_functions`.
+
+### Identity, descriptions and classes: propositions of ✱13, ✱14 and ✱20
+
+- **Identity and descriptions without the axiom of reducibility, one proposition at a time**
+  ([docs/PM_RAMIFIED.md](docs/PM_RAMIFIED.md)). Of 36 selected propositions of ✱13 and ✱14, 22 can still be proved when
+  *comprehension at the lowest order* replaces the axiom: a formula built from predicative functions of individuals, with
+  no quantifier over functions, is formally equivalent to a predicative function. The other 14 cannot be proved so. What
+  they have in common is ✱13·101, x = y . ⊃ . ψx ⊃ ψy: assumed of every function, each of them gives it, and it gives
+  all 14. PM says that the axiom's use in the theory of identity "is embodied in the proof of ✱13·101" (p. 175).
+  - This is about letters for functions of no stated order. Where the letters stand for formulas built from predicative
+    functions of individuals by ∼, ∨ and quantifiers over individuals and over such functions of one individual, all 14
+    can be proved, by an induction that is in words and that no program checks.
+  - Of nine propositions of ✱20, on classes, six can be proved in the same way. ✱20·3, ✱20·5 and ✱20·12 cannot; each of
+    them gives ✱13·101, and does not follow from it (the last by an infinite structure, in words).
+  - PM proves ✱14·17 and ✱14·171 by the axiom. They are among the 22.
+  - `metamath/pm-ramified.mm` now proves all 45, with the axiom, and `metamath/pm-ramified-compr.mm` the 28, with
+    comprehension in its place. Three independent programs check both files. The 17 are refuted by a structure of two
+    individuals in which every assumption is true and each of them is false. A program expands the 45 proofs in the first
+    file and 27 in the second from outlines written for these files; they do not follow PM's steps. The second file's
+    proof of ✱13·15, which it had before, is written from Lean.
+
+### The proofs of ✱2–✱5, and what others have checked
+
+- **What the ledgers of ✱2–✱5 record.** The first ledger now has the used and unused citations of its 103 proofs in
+  `PM/Replay.lean`, and both ledgers have PM's citations of propositions by name or number, without definitions and the rules
+  ✱1·1, ✱1·11 and ✱3·03. In the present first ledger ten of the 103 proofs omit a citation, and six use none. docs/FIDELITY.md
+  says what "use" means here, and four rows of the second ledger now list what their proofs use through a derived rule.
+  docs/FIDELITY.md no longer says that all 48 proofs with an added proposition were written from PM's: 39 were, and a search found
+  the other nine. A test compares both ledgers with the proofs, and the text of each explanation with one that was read against
+  PM's text.
+- **Four results of the companion project** proof-checking-across-foundations are in docs/VERIFICATION.md, with their limits. Its
+  checker says yes to one file with 7,848 of the 7,908 theorems of our release 13.0.0, among them all 2,026 numbered propositions
+  that it proves. The 28 numbered propositions of ✱9 are derived again from checked certificates, under the definitions as
+  printed. The export of release 3.0.0 is accepted by three checkers. And for ✱2 and ✱54 of release 11.0.0 Lean's own kernel has
+  checked a proof that lists of their declarations pass the rules of one of these checkers.
+- **A link to the companion board replaces the old list of 23 tasks** in data/roadmap.json and docs/ROADMAP.md, and the two
+  milestones are gone from the README and the charts. What this repository has done of those checks stays listed, and the prior
+  work found for them is linked. `roadmap_chart.py` 4.0.0, `render.py` 1.5.0, `charts.py` 1.3.0.
+- **The Metamath files of ✱1–✱5 are made again**, since comments of `PM/Replay.lean` changed. No theorem, axiom or proof in them
+  does.
+
+<details><summary>Figures measured again: build, axioms, kernel</summary>
+
+With the figure of 14.2.0 in brackets; docs/VERIFICATION.md, docs/TYPES_DESIGN.md and docs/KERNEL_CENSUS.md have them. 212 build jobs
+(183); 9970 names in AxiomCheck.lean (8562), 9963 of them with no axioms (8555), and the same 7 others; 19677 declarations (16216) and
+191 private ones (185) in AllAxioms.lean, of which the same 40 use an axiom. Declarations that are not PM propositions and use
+comprehension: 1175 (809). The kernel census has 4997 derivation theorems (4819), which with all that they use are 9383 declarations
+(8872). The increase is all from the map of ✱30 to ✱38. The other counts of RedCheck.lean, and those of StyleCheck.lean and the ledgers,
+are unchanged, and so are the 74 declarations, among the derivation theorems and what they use, that use a constant at a universe level
+above `Type`.
+
+</details>
+
 ## 14.2.0 — 2026-12-25
 
 Two results that add no proved proposition to the count. The first is about Appendix B of the second edition (1925), where Russell argues
