@@ -15,7 +15,7 @@ import PM.WithoutRed.Given
      apparent P! does: where x ♀ y is y, `u = y` is given as a function of u and x if and only if `(∃φ) : φ!v . ≡ᵥ . v = y`, and φ! is of
      the type of γ (`val_snd`).
   4. If there are only finitely many letters, there may be no such σ, and then `γ = α ♀,, y` is the sum of the products `y = c . γ = α ♀,, c`, c being each
-     letter in turn (`someOf`).
+     letter in turn (`someOf`). Each product is equivalent to a predicative function of γ and y, and so is the sum.
 
   The theorems are for every system that meets `Lettered`. The system of the third reading does if its letters meet `Letters` (`lettered_within`), and the
   numbers do (`letters_nat`). That every type does is no theorem here: it is so by classical reasoning with the axiom of choice. A system that grants more

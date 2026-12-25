@@ -162,9 +162,9 @@ individuals (item 8). Then 39 of the 336 are theorems, and 21 of the 251.
   examples.
 - **The second reading,** as said above, and the second count.
 - **♀ in ✱38.** PM's ♀ stands for its signs, "or any functional sign to be hereafter defined and satisfying the condition (x, y) . E!(x ♀ y)"
-  (p. 311). In our results on ✱38, proofs and refutations alike, x, y and x ♀ y are individuals, and ♀ meets this condition, as we read it, and
-  two that PM does not print (item 29). ✱38·2 is taken with them too. An individual x ♀ y is one of the letters, so that an operation given by
-  a description, as a sum would be, is not covered.
+  (p. 311). In the table's results on ✱38, proofs and refutations alike, x, y and x ♀ y are individuals, and ♀ meets this condition, as we read
+  it, and two that PM does not print (item 29). ✱38·2 is taken with them too. An individual x ♀ y is one of the letters, so that an operation
+  given by a description, as a sum would be, is not covered.
 
 ## What is not shown
 
@@ -186,7 +186,7 @@ individuals (item 8). Then 39 of the 336 are theorems, and 21 of the 251.
   | ✱38·2·22·23 | x is a class, y an individual, and x ♀ y one individual c (`fails_38_2_class_double`, `fails_38_22_class`, `fails_38_23_class`) |
   | ✱38·3 | y is a function of functions φ!ẑ, x a function of such y, and x ♀ y is û(x!y) (`fails_38_3_functions`) |
 
-- **✱38 for PM's own signs.** But for the one theorem on ∩ named above, the results are for operations on individuals.
+- **✱38 for PM's own signs.** But for the one theorem on ∩ named above, the table's results on ✱38 are for operations on individuals.
 - **Four proofs of ✱38 ask something of the supply of letters** for individuals (item 16): that of ✱38·2 on the first reading and those of
   ✱38·22·23·3 on the third.
 - **All this is about formal systems.** How a derivation in PM's notation would be carried over is argued, not proved in Lean, on

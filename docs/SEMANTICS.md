@@ -94,9 +94,9 @@ What the soundness and consistency theorems show, and what they do not. These li
   with two truth values does at its own variables (`qsound_of_predicativeSound`). The other structures of
   `PM/WithoutRed/` are for the conditions that
   [REDUCIBILITY_MAP_RELATIONS.md](REDUCIBILITY_MAP_RELATIONS.md#exactly-what-is-granted) lists, with the
-  one property of each that the refutations use. All are infinite but `Tagged.struct`, which has one
-  individual, and many functions with the same values. `Limit.struct`, with the truth values of the Cohen
-  model too, is for `MatrixIndividuals`. The functions of the rest have propositions of Lean for values.
+  one property of each that the refutations use. All are infinite; `Tagged.struct` has one individual, and
+  infinitely many functions with the same values. `Limit.struct`, with the truth values of the Cohen model
+  too, is for `MatrixIndividuals`. The functions of the rest have propositions of Lean for values.
   `Exchange.struct` is for `IndividualsOnly` and `FirstOrderOnly`, and `Tagged.struct` for `UpToTwo`. Two
   kinds are made from data. `Far.struct`, for `MatricesOnly`, is given by what is far out among classes,
   relations and classes of relations. A predicative function of these is in the end the same, that is, it
