@@ -31,8 +31,9 @@ for the case that "κ is a class of classes" (p. 420).
 **Putting one side for the other.** Call the side that asks for more the longer one, as t't₁'κ is here.
 
 - *At fixed types*, of the letters and of ambiguous signs such as Λ and 1, the shorter side may be put for the longer in
-  a formula. What could be read still can, and the two formulas are equivalent. The longer may be put for the shorter
-  too, if it can be read at these types.
+  any formula that can be written with the signs of [our list](SIGNIFICANCE.md#what-each-sign-asks-of-its-parts). What
+  could be read still can, and the two formulas are equivalent. The longer may be put for the shorter too, if it can be
+  read at these types.
 - *From a theorem to a theorem.* PM leaves types open, but does not speak of all types at once: "other types cannot be
   included under one assertion-sign, because no variable can travel beyond its type" (Vol. II, p. x). Formulae with open
   types "must not be admitted unless every significant interpretation is true" (Vol. II, p. 12). In this library we ask
@@ -106,15 +107,16 @@ classes.
 
 Let v and w be words with one sum, and let w ask for no more than v.
 
-**At fixed types, w may be put for v.** This holds for any sign x, and for every formula that these signs can write.
-What could be read still can, and the new formula is equivalent to the old (`replace_word`). If v'x can be read at these
-types, then v may also be put for w (`replace_back`).
+**At fixed types, w may be put for v.** This holds for any sign x, and for every formula that can be written with the
+signs of [our list](SIGNIFICANCE.md#what-each-sign-asks-of-its-parts). What could be read still can, and the new formula
+is equivalent to the old (`replace_word`). If v'x can be read at these types, then v may also be put for w
+(`replace_back`).
 
-*Is all of this needed?* Yes, if x is a letter and the step is to work in every formula and at every choice of types.
-For if every formula with v'x can still be read with w'x, whatever the types, then the two sums are equal, and w asks
+*Is all of this needed?* Yes, if x is a letter and the step is to work in every such formula and at every choice of
+types. For if every one with v'x can still be read with w'x, whatever the types, then the two sums are equal, and w asks
 for no more than v (`replace_iff`). So each may always be put for the other just when they have one sum and ask for the
 same (`replace_both`). At one choice of types less may do. If x is a class of classes, t₀'x and t't₁'x may be put for
-each other in every formula, although t't₁ asks for more than t₀.
+each other in every such formula, although t't₁ asks for more than t₀.
 
 **From a theorem to a theorem, v may be put for w.** PM says that to "assert a symbolic form" is "to assert each of the
 propositional functions arising for the set of possible typical determinations which are somewhere enumerated" (Vol. II,

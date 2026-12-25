@@ -97,7 +97,7 @@ ledgers are not checked against the proofs this way.
 Since counting glue one way or the other is a choice, `data/fidelity_counts.py` gives three counts of
 `pm-lines` / `pm-lines+extra` for each chapter with a ledger. All three are shown here; that is the
 maintainer's decision ([TYPES_DESIGN.md](TYPES_DESIGN.md) §5, Q7). The counts are for
-release 13.1.0 (`python3 data/fidelity_counts.py`).
+release 14.0.0 (`python3 data/fidelity_counts.py`).
 
 | Chapter | strict (all glue extra) | as recorded (`fidelity`) | all glue tacit |
 |---|---|---|---|
@@ -1182,10 +1182,14 @@ extensional, for φ and for ψ, and each uses one of the two parts of the conclu
 every Lean function (`not_qthm_star72_14_tagged`): the sign ♀ of that counter-model gives different values for identical x. Nothing
 is shown there of the like part on y. The whole condition is proved for the signs named above for ✱38.
 
-Where the letters stand for terms, functions of a term, classes of terms and relations between terms, each of the conditions on a
-letter is a theorem, and the proposition holds as printed. In nine a letter stands for a class of classes or of relations at every
-type: ✱72·504, ✱73·4, ✱73·42, ✱73·52, ✱73·521, ✱73·53, ✱73·531, ✱73·62 and ✱73·621. There the condition is proved for the classes
-that `ClsExpr` or `RelExpr` builds, if their members are classes of terms or relations between terms.
+In 54 of these 63 propositions each letter with a condition can stand for a term, a function of a term, a class of terms or a
+relation between terms. When it does, the condition is a theorem, and the proposition holds without it, ✱73·511 with the
+authors' correction. In the other nine the letter stands for a class of classes or of relations at every type: ✱72·504, ✱73·4,
+✱73·42, ✱73·52, ✱73·521, ✱73·53, ✱73·531, ✱73·62 and ✱73·621. There the condition is proved for the classes that `ClsExpr` or
+`RelExpr` builds, if their members are classes of terms or relations between terms.
+
+With the 69 of ✱70 and ✱71, 132 of the 370 propositions of ✱70 to ✱73 have a condition on a letter, on 144 letters: 123 of the
+first sort, and these nine.
 
 In the table, "asserts it" is short for "implies that a predicative function gives the letter".
 

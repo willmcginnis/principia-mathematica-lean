@@ -414,11 +414,17 @@ read this rightly:
 
 - The file uses Lean's three standard axioms and the quotient constants. No derivation of PM in this library
   depends on an axiom of Lean ([below](#leans-axioms)).
-- What a yes gives, by a theorem proved in Lean, is a model of the file in set theory. It is not a derivation in PM's system.
-- That the compiled program computes the function which that theorem is about is trusted. That it reads the file right need no longer
-  be trusted, since the theorem is now about the bytes of the file.
-- A yes does not say that Lean's own kernel would accept the file. Con-leche and nanoda did accept this one, and its declarations are
-  those of the release, which Lean's kernel accepted when it was built.
+- What a yes gives, by a theorem proved in Lean, is a model of the file in set theory, at the universe levels that the model
+  covers. It is not a derivation in PM's system.
+- That theorem is about the bytes of the file. Trusted are, among other things, that the program was given these bytes; that
+  the compiled program computes the function which the theorem is about; that the project's description of the export format
+  is right; and that no projection is written out at a needlessly high universe level, since the bound, and the levels that
+  the model covers, are counted on what is written out. But for this choice of a level, the part of the program that reads
+  the file is not among the things trusted. [Its page has the whole
+  list](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#a-yes-is-about-the-bytes-of-the-file).
+- A yes does not say that Lean's own kernel would accept the file. Con-leche and nanoda did accept this one, and each of its
+  declaration records is the same, field for field, as in the release's export, once the numbers by which records refer to each
+  other are looked up.
 
 The checks of this page do not show:
 

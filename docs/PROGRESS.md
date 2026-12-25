@@ -236,14 +236,16 @@ In ✱73 a class α is similar to a class β, α sm β, if some one-one relation
 Every class that a predicative function gives is similar to itself (✱73·3); if α is similar to β, β is similar to α (✱73·31),
 and if β is similar to γ too, α is similar to γ (✱73·32). ✱73·88 (`q73_88` in [PM/Star73.lean](../PM/Star73.lean)) is the
 Schröder-Bernstein theorem, "if α is similar to a part of β, and β is similar to a part of α, then α is similar to β" (p. 478).
-It is proved by PM's argument, which PM takes from Zermelo (p. 487). ✱73·31, ✱73·32 and ✱73·88 have no premise that PM does not
-print. PM says that two similar classes "have the same cardinal number of terms" (p. 476); cardinal numbers are not reached
+It is proved by PM's argument, which PM says is due to Zermelo (pp. 478 and 487). ✱73·31, ✱73·32 and ✱73·88 have no premise that PM
+does not print. PM says that two similar classes "have the same cardinal number of terms" (p. 476); cardinal numbers are not reached
 here.
 
-Where the letters stand for terms, functions of a term, classes of terms and relations between terms, each of the 132 premises on
-letters is a theorem, and the proposition holds as printed. ✱72·14 is about any sign ♀, with the condition on ♀ of ✱38, of which PM
-prints a part. In nine propositions of ✱72 and ✱73 a letter stands for a class of classes or of relations at every type
-([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)).
+Of the 133 propositions with a premise, 132 have it on one or two letters, 144 letters in all. In 123 of the 132 each letter
+with a premise can stand for a term, a function of a term, a class of terms or a relation between terms. When it does, the
+premise is a theorem, and the proposition holds without it, ✱73·511 with the authors' correction. In the other nine, of ✱72 and
+✱73, the letter stands for a class of classes or of relations at every type
+([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)). The remaining one, ✱72·14, is about any sign ♀, with the
+condition on ♀ of ✱38, of which PM prints a part.
 
 Two statements are corrected: ✱72·23, by us, which has z for the print's γ, and ✱73·511, by the authors, which has α for its β. In
 ✱70·3 and ✱72·132 only the dots after ⊢ are misprinted.

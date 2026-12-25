@@ -10,40 +10,45 @@ when a claim is withdrawn, **minor** for new results (new figures, rows or pages
 changes no figure and no claim; a change to layout alone, with nothing withdrawn, is minor if it adds a page
 and a patch otherwise. The latest version and its date are also in [CITATION.cff](CITATION.cff).
 
-## 13.1.0 — 2026-12-25
+## 14.0.0 — 2026-12-25
 
 Two more chapters of Section C of Part II are new: ✱72, with further propositions on one-many, many-one and one-one relations, and
 ✱73, on the similarity of classes. With them 2,214 of the 3,235 numbered assertions of Volume I are proved. And the law for type
 indices that PM states in ✱63 without a proof is now a theorem.
 
-- **Similarity, and the Schröder-Bernstein theorem (✱73).** Two classes are similar if a one-one relation pairs off the members of the
-  one with those of the other. ✱73·88 says, in PM's words: "if α is similar to a part of β, and β is similar to a part of α, then α is
-  similar to β" (p. 478). PM says that the proof is due to Zermelo. The proof here follows PM's argument. It uses the axiom of
-  reducibility, and no axiom of choice.
-- **Type indices (p. 421).** PM writes t'x for the type of x, t₀'κ for the type of the members of a class κ, and t₁'κ for the type next
-  below that. It writes t²'x for t't'x, t₂'κ for t₁'t₁'κ, and so on. Its law is tᵐ'tⁿ'κ = tᵐ⁺ⁿ'κ, "where we may count suffixes as
-  negative indices". This holds for all indices: wherever the types of the letters let the identity be read, it is a theorem, under
-  conditions on the values of the letters that are given below. But its two sides do not always ask the same of κ. Of
-  t't₁'κ = t₀'κ (✱63·383) the left side can be read only if κ is a class of classes, and the right side if κ is any class. So a
-  condition on κ can be lost when the one is put for the other.
+- **Similarity, and the Schröder-Bernstein theorem (✱73).** Two classes are similar if a one-one relation pairs off the members of the one
+  with those of the other. ✱73·88 says, in PM's words: "if α is similar to a part of β, and β is similar to a part of α, then α is similar
+  to β" (p. 478). PM says that the proof is due to Zermelo. The proof here follows PM's argument. It uses the axiom of reducibility, and
+  no axiom of choice.
+- **Type indices (p. 421).** PM has signs for the type of a thing and for the types above and below it, and numbers them. It says, without
+  a proof, that these numbers can be added, those below counting as negative. That is now proved for all of them: wherever both sides are
+  significant, which is PM's word for having a meaning, they stand for one and the same type. What may surprise is that one side can be
+  significant where the other is not. PM writes t'x for the type of x, t₀'κ for the type of the members of a class κ, and t₁'κ for the
+  type next below that. In t't₁'κ = t₀'κ (✱63·383) the left side is significant only if κ is a class of classes. For the right side any
+  class κ will do. So a condition on κ can be lost when the one is put for the other. Throughout, a letter for a class or a relation has
+  to stand for one that a predicative function gives, as PM proves of all of them. The law in PM's signs, and the exact conditions, are
+  [below](#the-arithmetic-of-type-indices-vol-i-pp-421-and-426).
 
-No claim about PM is withdrawn, and no released statement changes. One sentence in the headers of 13 Lean files, about our own notes on
-the proofs, is corrected (below). No proposition of ✱63 to ✱65 is counted as proved.
+**One claim is withdrawn, which makes this a major release.** It is about our own documentation. The headers of 13 Lean files said that
+where a proof departs from the one that it follows, its docstring says so. In each of the 13 files at least one docstring leaves out a
+departure. The ledgers record the departures. No claim about PM, or about what is proved, is withdrawn, and no released Lean statement
+changes. No proposition of ✱63 to ✱65 is counted as proved.
 
 ### Similarity of classes, and the Schröder-Bernstein theorem: ✱73 (Vol I, pp. 476–489)
 
 All 74 numbered propositions and the two definitions.
 
-- **The Schröder-Bernstein theorem** (✱73·88, `q73_88` in PM/Star73.lean). PM refers to Zermelo's paper of 1908 for the proof (pp. 478
-  and 487). The proof here follows PM's argument from ✱73·8 to ✱73·88, and the ledger records the changes of steps and citations. PM's
-  formula is proved as it is printed, without an added premise.
+- **The Schröder-Bernstein theorem** (✱73·88, `q73_88` in PM/Star73.lean). PM says on pp. 478 and 487 that the proof is due to Zermelo,
+  and refers on p. 487 to his paper of 1908. The proof here follows PM's argument from ✱73·8 to ✱73·88, and the ledger records the changes
+  of steps and citations. PM's formula is proved as it is printed, without an added premise.
 - **Similarity.** α is similar to β if some one-one relation has α for its domain and β for its converse domain (✱73·01, ✱73·02, ✱73·1).
   PM says that similar classes "have the same cardinal number of terms" (p. 476). Cardinal numbers themselves come later in PM and are
   not reached here. If α is similar to β, β is similar to α (✱73·31), and if β is then similar to γ, α is similar to γ (✱73·32). A class
   that a predicative function gives, as PM proves of every class, is similar to itself (✱73·3).
 - **Classes of different types.** α and β may be of two types, as PM says (p. 476). So a class that a predicative function gives is
   similar to the class of the unit classes of its members, which is of higher type (✱73·41).
-- **✱73·511 is corrected** as the authors correct it in the errata of Volume II: the 1910 print has β where α is meant.
+- **✱73·511 is corrected** as the authors correct it in the list of errata to Volume I that is printed in Volume II: the 1910 print has β
+  where α is meant.
 
 ### More on one-many, many-one and one-one relations: ✱72 (Vol I, pp. 462–475)
 
@@ -55,25 +60,29 @@ All 114 numbered propositions.
   "embodies a great part of the reasons for our definitions of the various kinds of numbers" (p. 463).
 - **✱72·23 is corrected** by us: both editions have γ where the bound variable z is needed.
 - **Two lines of PM's proofs need a hypothesis that is not printed on them:** line (4) of the proof of ✱72·57, and line (2) of that of
-  ✱72·7. Read with only the hypotheses that are printed there, both are false, and each is refuted so in Lean at an instance
-  (`check_star72_57_line_4`, `check_star72_7_line_2`). Under the hypothesis of the proposition both hold, and both proofs go through.
-  Whether the omission is a slip or a short way of writing is for the reader to judge. All 85 printed proofs of the two chapters were
-  then read again for other such lines, and none was found. Line (2) of the proof of ✱72·243 has a wrong letter, and does not hold even
-  under the hypothesis.
+  ✱72·7. Read with only the hypotheses that are printed there, both are false. Lean refutes each by a counterexample
+  (`check_star72_57_line_4`, `check_star72_7_line_2`). Under the hypothesis of the proposition both hold. The Lean proof of ✱72·7 has PM's
+  lines, with the hypothesis added; that of ✱72·57 goes another way. Whether the omission is a slip or a short way of writing is for the
+  reader to judge. All 85 printed proofs of the two chapters were then read again for other such lines, and none was found. That search,
+  by an AI model and in part by a program, does not prove that there is none. Line (2) of the proof of ✱72·243 has a wrong letter, and
+  does not hold even under the hypothesis.
 - **Proofs that PM leaves out.** For 31 propositions PM prints neither proof nor hint. ✱72·72 joins two others. Each of the other 30 is an
   earlier one with a relation and its converse interchanged, or with "many-one" or "one-one" for "one-many", or both. It is proved from
   that one or in the same way.
 
 ### Both chapters
 
-- **64 of the 188 have a premise that PM does not print, or prints only in part** (docs/FIDELITY.md, "Conditions that PM does not
-  print"): 23 of ✱72 and 41 of ✱73.
-  - In 61 the premise is that some predicative function gives a term, a class or a relation. PM proves this of every class and every
-    relation (✱20·151, ✱21·151). In two, ✱72·242 and ✱72·243, it is that identical things have equivalent φ, and equivalent ψ. ✱72·14 is
-    about any sign ♀, and has the condition on ♀ of ✱38.
-  - Where the letters stand for terms, functions of a term, classes of terms and relations between terms, each premise on a letter is a
-    theorem. In nine propositions a letter stands for a class of classes or of relations at every type. For these nine the premise is
-    proved for the classes of classes of terms that `ClsExpr` builds, and the classes of relations between terms that `RelExpr` builds.
+- **64 of the 188 have a premise that PM does not print, or prints only in part** (docs/FIDELITY.md, "Conditions that PM does not print"):
+  23 of ✱72 and 41 of ✱73. ✱72·14 is about any sign ♀, and has the condition on ♀ of ✱38. The other 63 have a premise on one or two
+  letters, 75 letters in all.
+  - In 61 of the 63 the premise is that some predicative function gives a term, a class or a relation. PM proves this of every class and
+    every relation (✱20·151, ✱21·151). In two, ✱72·242 and ✱72·243, it is that identical things have equivalent φ, and equivalent ψ.
+  - In 54 of the 63 each letter with a premise can stand for a term, a function of a term, a class of terms or a relation between terms.
+    When it does, the premise is a theorem, and the proposition holds without it, ✱73·511 with the authors' correction.
+  - In the other nine the letter stands for a class of classes or of relations at every type. For these the premise is proved for the
+    classes of classes of terms that `ClsExpr` builds, and the classes of relations between terms that `RelExpr` builds.
+  - So of the 370 propositions of ✱70 to ✱73 there are 132 with a premise on a letter, on 144 letters: 123 of the first sort, and these
+    nine.
   - For each letter with a premise, and for ♀, a counter-model shows that without the premises the proposition is not a theorem for all
     Lean functions.
 - **No rule or primitive is added.** The proofs use PM's axiom of reducibility, and none of Lean's axioms. No proof of a numbered
@@ -87,35 +96,45 @@ All 114 numbered propositions.
 
 The new page [docs/TYPE_INDICES.md](docs/TYPE_INDICES.md) has the results. They are row B18 of docs/PM_CLAIMS.md, new and "partly checked".
 
-- **The law** is proved for all indices and suffixes, and for every row of one or more of t, t₀ and t₁. Wherever the identity can be
-  read, it is a theorem in every system of this library with ✱12·1 and ✱12·11, for all admissible values of the letters. Values are
-  admissible if every letter has one, even a letter that is not in the formula, and if for each class or relation the system proves that
-  its value is identical with one given by a predicative function. That the identity is then true is immediate, since each side stands
-  for the class of everything of one type. Orders are not treated.
-- **Where the two sides can be read** is the content. tᵐ'tₙ'κ, with m not 0, asks that κ be a class to the depth n + 1: a class for
-  n = 0, a class of classes for n = 1, and so on. tᵐ⁻ⁿ'κ asks nothing, and tₙ₋ₘ'κ asks for the depth n − m + 1. If the suffix stands
-  first, as in tₘ'tⁿ'κ, both sides ask for the same.
-- **One side for the other, at given types.** The side that asks for less may be put for the other in every formula, and the two formulas
-  are equivalent. The other way holds too, where the side that asks for more can be read.
+- **The law** is tᵐ'tⁿ'κ = tᵐ⁺ⁿ'κ, "where we may count suffixes as negative indices" (p. 421). Here t²'x is t't'x, t₂'κ is t₁'t₁'κ, and so
+  on. It is proved for all indices and suffixes, and for every row of one or more of t, t₀ and t₁. A formula *can be read*, as our pages
+  say, if the types of its parts fit together. Wherever the identity can be read, it is a theorem in every system of this library with
+  ✱12·1 and ✱12·11, for all admissible values of the letters. Values are admissible if every letter has one, even a letter that is not in
+  the formula, and if for each class or relation the system proves that its value is identical with one given by a predicative function.
+  That the identity is then true is immediate, since each side stands for the class of everything of one type. Orders are not treated.
+- **Where the two sides can be read** is the content. tᵐ'tₙ'κ, with m not 0, asks that κ be a class to the depth n + 1: a class for n = 0,
+  a class of classes for n = 1, and so on. The other side asks for less. If m > n it is tᵐ⁻ⁿ'κ, and asks nothing of κ. If m = n it is
+  t₀'κ, and asks for a class; this is the case of ✱63·383. If m < n it is tₙ₋ₘ'κ, and asks for the depth n − m + 1. If the suffix stands
+  first, as in tₘ'tⁿ'κ, both sides ask for the same depth.
+- **One side for the other, at fixed types.** The side that asks for less may be put for the other in every formula that can be written
+  with [the signs treated here](docs/SIGNIFICANCE.md#what-each-sign-asks-of-its-parts). The two formulas are then equivalent for all
+  admissible values. The other way holds too, where the side that asks for more can be read.
 - **From theorem to theorem.** Let a formula with the side that asks for less be a theorem at every choice of types at which it can be
   read. Then so is the formula with the side that asks for more. The other way gives a theorem only at the types at which the side that
   asks for more can be read. At others the formula can fail. For example, t't₁'κ ∼∈ 1, "the type of t₁'κ has not just one member", is a
   theorem if there is something of every type, as PM assumes, and t₀'κ ∼∈ 1 is not.
 - **Higher indices.** For any indices it is proved when an identity, a membership or an inclusion between types of one thing or of two can
-  be read, and that it is then true. The same is proved of chains of equivalences between such formulas about the same two letters, if
-  all ask for one distance between them. PM has such propositions up to t² and t₂. On p. 426 it says, of those before that place, that it
-  will assume the analogues for higher indices "if occasion arises". For 20 propositions of ✱63 between ·21 and ·57 Lean checks when one
-  member can be read where another can. For the seven implications with products or about three things (✱63·17, ·182, ·2, ·23, ·38, ·384
-  and ·4) it checks the conclusions one at a time. The double indices of ✱64 follow the same arithmetic in each of their two places.
+  be read, and that it is then true. The same is proved of chains of equivalences between such formulas about the same two letters, if all
+  ask for one distance between them. PM has such propositions up to t² and t₂. After ✱63·44 it says of "the above propositions" that it
+  will assume their analogues for higher indices "if occasion arises" (p. 426). The chains ✱63·5 to ✱63·57 come after this remark. For 20
+  propositions of ✱63 between ·21 and ·57 Lean checks when one member can be read where another can. For the seven implications with
+  products or about three things (✱63·17, ·182, ·2, ·23, ·38, ·384 and ·4) it checks the conclusions one at a time. The double indices of
+  ✱64 follow the same arithmetic in each of their two places.
 - **Not covered:** the other 24 propositions of ✱63 in the table of [docs/SIGNIFICANCE_63_65.md](docs/SIGNIFICANCE_63_65.md), which have ι,
-  s, Cl, ∃!, −, ∪ or an apparent variable in them, and their analogues; and the chains of ✱64, as chains.
+  s, Cl, ∃!, −, ∪ or an apparent variable in them, and their analogues; the six of ✱63 with a general φ or f; the chains of ✱64, as
+  chains, and the rest of ✱64 but ✱64·31 to ✱64·313; and all of ✱65.
+
+### Claim withdrawn: that the docstrings of 13 files name every departure
+
+- **What was wrong.** The headers of 13 files (✱40, ✱50 to ✱56, ✱60 to ✱62, ✱70 and ✱71) said that what a proof has in common with the one
+  that it follows, and where it departs from it, is in its docstring. In each of these files at least one docstring leaves out a departure
+  that the ledger has. For example, PM cites ✱10·29 for ✱54·44. The proof here does not need it, and its docstring does not say so.
+- **What holds.** The ledgers record the departures, in a row for each proposition. The headers now say this, and that the docstrings have
+  the principal changes. README.md, which named the docstrings and the ledgers together, now says what each of them has. ✱30·5 is the one
+  docstring to which something is added: that ✱14·11 is applied in the place of ✱30·2.
 
 ### Other changes, and what is not done
 
-- **What the files of ✱40 to ✱71 say of their proofs.** The headers of 13 files (✱40, ✱50 to ✱56, ✱60 to ✱62, ✱70 and ✱71) said that a
-  docstring names every place where its proof departs from the one that it follows. In each of these files at least one docstring leaves
-  out a departure that the ledger has. The headers now say that the ledger records the departures, and that the principal changes are in
-  the docstrings. Nothing else in these files changes.
 - **The check by changed statements** ([docs/STATEMENT_MUTATION.md](docs/STATEMENT_MUTATION.md)). ✱72 and ✱73 were checked by themselves: all
   1,446 changed statements ("mutants") of their 188 statements were rejected, and none was left undecided. The last full run, on
   `cf35e1e`, was made without them. PM/Types/IndexArithmetic.lean has no statement that is changed for the mutants. The quick run finds
@@ -123,8 +142,9 @@ The new page [docs/TYPE_INDICES.md](docs/TYPE_INDICES.md) has the results. They 
 - **docs/VERIFICATION.md names a new result of the companion project** proof-checking-across-foundations: "With ten times the usual work
   budget `proved-core verify` says yes, at the bound 4, to one file with 7,190 of the 7,235 theorems of release 12.0.0. All 1,844 numbered
   propositions of volume I that this release proves, by its own count, are in it." The page says what a yes gives and what it does not.
-- **Two examples have other proofs:** `PM.raise_54_43` and `PM.raise_needs_every_family` in PM/Types/Examples.lean. That program declined
-  the two in release 12.0.0, and it accepted them, with these proofs, in a changed copy of that release. The statements are the same.
+- **Two examples have other proofs:** `PM.raise_54_43` and `PM.raise_needs_every_family` in PM/Types/Examples.lean. The companion project
+  reports that `proved-core verify` declined both in release 12.0.0, and accepted a copy of it in which three lines of their proofs were
+  changed. The same three lines are changed here. The statements are the same.
 - **Not done.** ✱72 and ✱73 have no export names yet, and neither reducibility map covers them. ✱74, the last chapter of Section C, is not
   formalized, and neither are ✱63 to ✱65 with their types.
 
