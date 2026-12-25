@@ -4945,7 +4945,7 @@
    "*55.4",
    "*13.22"
   ],
-  "note": "PM's phi has a premise that PM does not print, at x and y and at z and w: that phi(a, b) and phi(x, y) are equivalent if a = x and b = y, for a and b that are values of the apparent variables (*13.12, a theorem where a and b are terms); in the line of *4.4 the print has \":\" for \":.\" after (Ea, b), so that a and b are free in the second term (p. 390), and is false so (check_star55_42_line_of_star4_4); takes [Reducibility S]",
+  "note": "PM's phi has a premise that PM does not print, at x and y and at z and w: that phi(a, b) and phi(x, y) are equivalent if a = x and b = y, for a and b that are values of the apparent variables (*13.12, a theorem where a and b are terms); in the line of *4.4 the print has \":\" for \":.\" after (Ea, b), so that a and b are free in the second term (p. 390), and is false by the strict rule for dots (check_star55_42_line_of_star4_4); takes [Reducibility S]",
   "fidelity": "pm-lines+extra",
   "pm_text": "dem",
   "tacit": [

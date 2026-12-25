@@ -1,12 +1,14 @@
 import PM.Star82
 /-!
-  Formulas of ✱14 to ✱74 that are false in the print of 1910. For each place the formula is a definition here
-  (`QF.printed…`), with the letters that the print has, so that it can be compared with the page, and a theorem refutes
-  it at particular values of the letters. ✱82 and ✱85 have the like at the end of PM/Star82.lean and PM/Star85.lean, and
-  line (3) of ✱74·84 at the end of PM/Star74.lean.
+  Formulas of ✱14 to ✱74 that are false in the print of 1910, at twenty places. For each place the formula is a
+  definition here (`QF.printed…`), with the letters that the print has, so that it can be compared with the page, and a
+  theorem refutes it at particular values of the letters. ✱82 and ✱85 have the like at the end of PM/Star82.lean and
+  PM/Star85.lean, and line (3) of ✱74·84 at the end of PM/Star74.lean.
 
   Of a proposition the formula is the statement. Of a line of a Dem. it is the line as an implication from the
-  hypothesis that it is printed under, or the step between it and the line before it or after it.
+  hypothesis that it is printed under, or the step between it and the line before it or after it. At ✱34·6 the line is
+  true, and the step from it to the next is false. The line of ✱55·42 is false by the strict rule for dots alone, and
+  docs/FIDELITY.md does not count it among the false formulas. The other nineteen are false by a letter or a sign.
 
   | Place (1910) | Printed | Wanted | Here |
   |---|---|---|---|
@@ -18,15 +20,15 @@ import PM.Star82
   | ✱32·24, line (1) of Dem. (p. 258) | αR⃖x, α(gs'R)x | y for x | `check_star32_24_line_1` |
   | ✱34·12 (p. 270) | S⃗'x | S⃗'z | `check_star34_12_as_printed` |
   | ✱34·36, line (2) of Dem. (p. 273) | ᗡ'P | ᗡ'Q | `check_star34_36_line_2` |
-  | ✱34·6, fourth line of Dem. (p. 275) | xRz . zSy | xRz . zRy | `check_star34_6_fourth_line` |
+  | ✱34·6, the step from the fourth line of Dem. (p. 275) | xRz . zSy | xRz . zRy | `check_star34_6_fourth_line` |
   | ✱35·89 (p. 289) | (β ↑ γ) for the product | (α ↑ γ) | `check_star35_89_as_printed` |
   | ✱37·68, last line of Dem. (p. 308) | R''z | R''γ | `check_star37_68_last_line` |
   | ✱40·69, line (1) of Dem. (p. 329) | p'P⃗''α | p'P⃖''α | `check_star40_69_line_1` |
   | ✱43·491 (p. 342) | α ↿ R | β ↿ R | `check_star43_491_as_printed` |
   | ✱54·41, line (3) of Dem. (p. 378) | β ⊂ α : | β ⊂ α . ⊃ : | `check_star54_41_line_3` |
-  | ✱55·42, the line of ✱4·4 in Dem. (p. 390) | (∃a, b) : | (∃a, b) :. | `check_star55_42_line_of_star4_4` |
+  | ✱55·42, the line of ✱4·4 in Dem., by the rule for dots (p. 390) | (∃a, b) : | (∃a, b) :. | `check_star55_42_line_of_star4_4` |
   | ✱60·53, last line of Dem. (p. 410) | γ ∈ p'Cl''κ | β ∈ p'Cl''κ | `check_star60_53_last_line` |
-  | ✱71·25, first line and line (2) of Dem. (p. 453) | the lines of ✱71·251 | uRy . vRy . ⊃ . u = v, and so on | `check_star71_25_first_line`, `check_star71_25_line_2` |
+  | ✱71·25, first line and line (2) of Dem. (p. 453) | xRy . xRz; x(R \| S)u . x(R \| S)v | ySx . zSx; u(R \| S)x . v(R \| S)x | `check_star71_25_first_line`, `check_star71_25_line_2` |
   | ✱72·243, line (2) of Dem. (p. 467) | ψ(R'w) | φ(R'w) | `check_star72_243_line_2` |
   | ✱73·511 (p. 485) | β ⊂ ᗡ'R | α ⊂ ᗡ'R | `check_star73_511_as_printed` |
   | ✱74·511 (p. 494) | P̆ ↾ β | β ↿ P̆ | `check_star74_511_as_printed` |
@@ -41,6 +43,9 @@ import PM.Star82
   ✱21·111 (p. 213), ✱22·84 and ✱22·85 (p. 224), ✱37·67, line (3) of Dem. (p. 308), ✱72·16, line (1) of Dem. (p. 465),
   and ✱72·23 (p. 466). The types of this repository do not admit them either. A formula with a sign for classes where
   one for relations is wanted, or with ≡ between classes, has no meaning either. docs/FIDELITY.md has those places.
+
+  Types. ✱34·12, line (2) of ✱34·36, line (2) of ✱72·243 and ✱74·511 have a meaning as printed only where the types on
+  the two sides of the relation are one. The definitions take them so. Where they are not one there is no meaning.
 
   The values. Λ and V, the null-class and the universal class, stand for two different things in most of the theorems.
   Where the things are classes, that there are any needs no premise, and where they are classes of classes, that Λ and V
@@ -183,7 +188,7 @@ theorem check_star20_703_line_2_mended [Reducibility S] {a b : Ty} (f : V (Ty.pr
 /-! ## ✱23 to ✱35 -/
 /-- ✱23·81 as the print of 1910 has it (p. 228): `R ⪽ S . ≡ . ∸R ⪽ ∸S`. -/
 @[reducible] def QF.printed23_81 (R T : Sym V (.rel k l)) : QF V := iff (R ⪽ₖ T) (∸ₖR ⪽ₖ ∸ₖT)
-/-- ✱25·37 as the print has it (p. 242): `R ∩̇ S = Λ̇ . ≡ : xRy . zRw . ⊃_{x,y,z,w} : x ≠ z . ∨ . y ≠ w`. -/
+/-- ✱25·37 as the print has it (p. 242): `R ∩̇ S = Λ̇ . ≡ :. xRy . zRw . ⊃_{x,y,z,w} : x ≠ z . ∨ . y ≠ w`. -/
 @[reducible] def QF.printed25_37 (R T : Sym V (.rel k l)) : QF V := iff (R ∩̇ₖ T =ₖ Λ̇ₖ)
   (symAll fun x => symAll fun y => symAll fun z => symAll fun w =>
     imp (QF.and (symHolds x R y) (symHolds z R w)) (.or (x ≠ₖ z) (y ≠ₖ w)))
@@ -408,8 +413,8 @@ theorem refute43_491 [Reducibility S] :
       (qexOut (H := symEx fun z => QF.and (symHolds x R z) (symHolds z (Λₖ ↿ₖ R) x)) (C := .neg (x =ₖ x)) (QL.t2_08 _)
         fun _ => qclash (qsyl (qsyl (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)) (qiffMp (qsym35_1 _ _ _ _))) (QL.t3_26 _ _))
           (qput (qsym24_105 _))))) (qnotNot ((Arg.isKind k).reflX hx)))
-/-- The last line of the Dem. of ✱37·68 is false in the print of 1910, if its last z is a real variable for a class:
-    take I for P, Q and R, ι'Λ for γ, and Λ for that z. With γ for it the line is ✱37·6 (`q37_68`). -/
+/-- The last line of the Dem. of ✱37·68 is false in the print of 1910. Its last z is real, and is taken for a class,
+    as R'' asks: take I for P, Q and R, ι'Λ for γ, and Λ for that z. With γ for it the line is ✱37·6 (`q37_68`). -/
 theorem check_star37_68_last_line [Reducibility S] :
     QThm S (.neg (QF.printed37_68_last_line 𝐈ₖ 𝐈ₖ 𝐈ₖ (symUnit (Λₖ : Sym V (.cls k))) Λₖ)) := refute37_68 qgivenNull
 /-- Line (1) of the Dem. of ✱40·69 is false in the print of 1910: take Λ ↓ V for P and ι'Λ for α. With ← for its last
@@ -535,9 +540,9 @@ theorem check_star54_41_line_3_mended [Reducibility S] (α : Sym V (.cls k)) {β
         QF.and (symDesc (ιₖ ʻₖ x) fun γ => symDesc (ιₖ ʻₖ y) fun δ => α =ₖ γ ∪ₖ δ) (x ≠ₖ y))
       (imp (β ⊂ₖ α) (.or (.or (β =ₖ Λₖ) (β ∈ₖ 𝟏ₖ)) (β ∈ₖ 𝟐ₖ)))) :=
   qsyl (qsyl (q10_11_28 fun _ => q10_11_28 fun _ => QL.t3_22 _ _) (qiffMpr (q54_101 α))) (q54_41 α hβ)
-/-- The line [✱4·4] of the Dem. of ✱55·42 is false in the print of 1910, where the line before it and the line after
-    it are true: take Λ for x and y, V for z and w, Λ for the a and b that are left real, and `a = V . b = V` for φ(a,
-    b). -/
+/-- The line [✱4·4] of the Dem. of ✱55·42 as printed is false by the strict rule for dots (p. 10), where the line
+    before it and the line after it are true: take Λ for x and y, V for z and w, Λ for the a and b that are left real,
+    and `a = V . b = V` for φ(a, b). -/
 theorem check_star55_42_line_of_star4_4 [Reducibility S] :
     let x : Sym V (.cls (.cls k)) := Λₖ; let z : Sym V (.cls (.cls k)) := 𝐕ₖ
     let φ : Sym V (.cls (.cls k)) → Sym V (.cls (.cls k)) → QF V := fun a b => QF.and (a =ₖ z) (b =ₖ z)
@@ -665,13 +670,14 @@ theorem refute73_511 [Reducibility S] :
     qmanyOut (qoneR (qsyl w (qsyl (QL.t3_26 _ _) (QL.t3_26 _ _)))) (to (QThm.mp xx (qjoinL (QL.t2_08 _))))
       (to (QThm.mp yy (qjoinR (QL.t2_08 _)))))) (qneTurn hne))
 end Correlates
-/-- The first line of the Dem. of ✱71·25 is false in the print of 1910: take Λ ↓ Λ ⊍ Λ ↓ V for R and S, Λ for x and y,
-    and V for z. The lines are those that prove ✱71·251, on Cls → 1, and the authors' errata give the right ones
-    (`q71_25`). -/
+/-- The first line of the Dem. of ✱71·25 is false in the print of 1910, where the authors' errata have `ySx . zSx` for
+    `xRy . xRz`: take Λ ↓ Λ ⊍ Λ ↓ V for R and S, Λ for x and y, and V for z. The printed lines are those that prove
+    ✱71·251, on Cls → 1. -/
 theorem check_star71_25_first_line [Reducibility S] :
     let x : Sym V (.cls (.cls k)) := Λₖ; let y : Sym V (.cls (.cls k)) := 𝐕ₖ; let R := symPair x x ⊍ₖ symPair x y
     QThm S (.neg (QF.printed71_25_first_line R R x x y)) := (refute71_25 qgivenNull qgivenUniv qunivNotNull).1
-/-- Line (2) of the Dem. of ✱71·25 is false in the print of 1910, with the same values. -/
+/-- Line (2) of the Dem. of ✱71·25 is false in the print of 1910, with the same values. The authors' errata have `u(R
+    | S)x . v(R | S)x` for `x(R | S)u . x(R | S)v`, and the line is then `q71_25`. -/
 theorem check_star71_25_line_2 [Reducibility S] :
     let x : Sym V (.cls (.cls k)) := Λₖ; let y : Sym V (.cls (.cls k)) := 𝐕ₖ; let R := symPair x x ⊍ₖ symPair x y
     QThm S (.neg (QF.printed71_25_line_2 R R x x y)) := (refute71_25 qgivenNull qgivenUniv qunivNotNull).2
@@ -700,8 +706,8 @@ theorem check_star73_511_as_printed [Reducibility S] :
     QThm S (.neg (QF.printed73_511 (Λ̇ₖ : Sym V (.rel l (.cls (.cls k)))) (symUnit x ∪ₖ symUnit y) Λₖ)) :=
   refute73_511 qgivenNull qgivenUniv qunivNotNull
 /-- ✱74·511 is false in the print of 1910, in both its equivalences, where P relates things of one kind: take Λ ↓ V
-    for P, Λ for x and ι'V for β. Then P̆'x is V, and nothing has P̆ ↾ β to x. In two kinds the print has no meaning.
-    -/
+    for P, Λ for x and ι'V for β. Then P̆'x is V, and nothing has P̆ ↾ β to x. Where P relates things of two kinds the
+    printed form has no meaning. -/
 theorem check_star74_511_as_printed [Reducibility S] :
     let x : Sym V (.cls (.cls k)) := Λₖ; let y : Sym V (.cls (.cls k)) := 𝐕ₖ
     QThm S (.neg (QF.printed74_511 (symPair x y) (symUnit y) x)) ∧

@@ -679,8 +679,9 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   and relations that nothing gives, and classes of referents.
 - `PM/Star85.lean`: P ↧ y (✱85·5) and all 46 numbered propositions of ✱85. ✱85·72 is false as printed, and is stated with λ for the first β
   (`check_star85_72_as_printed`). 27 of the 46 have a condition on one or two letters, and there are counter-models as in ✱80.
-- `PM/AsPrinted.lean`: twenty places of ✱14 to ✱74 where the print of 1910 has a false formula. Each printed formula is a definition
-  (`QF.printed…`), and a check theorem refutes it at particular values of its letters.
+- `PM/AsPrinted.lean`: twenty places of ✱14 to ✱74 where a formula of the 1910 print is false, among them a step from one line to the next
+  (✱34·6) and a line that is false by the strict rule for dots alone (✱55·42). Each printed formula is a definition (`QF.printed…`), and a
+  check theorem refutes it at particular values of its letters.
 - `PM/Trap.lean`: two degenerate variable families at which every formula is a theorem
   ([SEMANTICS.md](SEMANTICS.md)), with ✱12·1, and at the one-element family also with comprehension alone
   (`trap_unit_compr`).
