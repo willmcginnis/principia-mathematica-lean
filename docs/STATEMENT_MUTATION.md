@@ -1,8 +1,8 @@
 # Statement mutation: are statements tied to their proofs and to PM?
 
-A *mutant* is a statement with one change. The check rejected all 30,184 mutants of 2,830 statements against their original
-proof terms, and none was undecided ([Results](#results)). The full run had 23,465 of them, of 2,099 statements. The other 6,719
-are of ✱70 to ✱74 and ✱80 to ✱85, which came after it and were checked alone. From ✱9 on this check makes no comparison with PM's text
+A *mutant* is a statement with one change. The check rejected all 37,009 mutants of 3,345 statements against their original
+proof terms, and none was undecided ([Results](#results)). The full run had 23,465 of them, of 2,099 statements. The other 13,544
+are of ✱70 to ✱74, ✱80 to ✱85, ✱88 and ✱90 to ✱97, which came after it and were checked alone. From ✱9 on this check makes no comparison with PM's text
 ([below](#what-this-says-about-the-tie-to-pms-text)).
 
 There are two commands ([How to run](#how-to-run), [Where it runs](#where-it-runs)):
@@ -629,11 +629,12 @@ on ✱55 alone, comparing directly, did not finish on seven (✱55·232, ✱55·
 ✱60, ✱61 and ✱62 were first run alone, on normal forms, before the full run at the head of this section, which has the same
 numbers of statements and mutants for them, and the same verdicts.
 
-✱70 to ✱74 and ✱80 to ✱85 came after that full run. The comparison with the proof term was run on them alone, on normal forms: 43 statements
+✱70 to ✱74, ✱80 to ✱85, ✱88 and ✱90 to ✱97 came after that full run. The comparison with the proof term was run on them alone, on normal forms: 43 statements
 and 341 mutants of ✱70, 139 statements and 1,032 mutants of ✱71, 114 statements and 841 mutants of ✱72, 74 statements and
 605 mutants of ✱73, 86 statements and 869 mutants of ✱74, 75 statements and 1,249 mutants of ✱80, 18 statements and 239 mutants of
-✱81, 32 statements and 349 mutants of ✱82, 54 statements and 345 mutants of ✱83, 50 statements and 412 mutants of ✱84, and 46 statements
-and 437 mutants of ✱85. All were rejected and none was undecided. The term analysis of Part 1, on the whole library with them,
+✱81, 32 statements and 349 mutants of ✱82, 54 statements and 345 mutants of ✱83, 50 statements and 412 mutants of ✱84, 46 statements
+and 437 mutants of ✱85, 43 statements and 259 mutants of ✱88, 43 statements and 264 mutants of ✱90, 113 statements and 828 mutants of ✱91, 41 statements and 889 mutants of ✱92,
+57 statements and 421 mutants of ✱93, 27 statements and 267 mutants of ✱94, 58 statements and 1,772 mutants of ✱95, 82 statements and 1,562 mutants of ✱96, and 51 statements and 563 mutants of ✱97. All were rejected and none was undecided. The term analysis of Part 1, on the whole library with them,
 finds no hypothesis unused.
 
 Mutants by operator, with the number that are tautologies:
