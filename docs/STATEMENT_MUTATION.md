@@ -89,7 +89,7 @@ not show whether the helper needs the hypothesis, so the run fails if the helper
 
 - **✱1–✱5:** every `t…` and `pm2_7…` theorem with a statement `Thm (s… p q …)`, and ✱1·2–✱1·6 against
   `Thm`'s constructors. The definition `s…` is unfolded, and its formula is mutated.
-- **From ✱9 on** (✱9–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70–✱74 and ✱80–✱85 so far): the theorems concluding in `QThm` or `Thm9` whose
+- **From ✱9 on** (✱9–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70–✱74, ✱80–✱85, ✱88 and ✱90–✱97 so far): the theorems concluding in `QThm` or `Thm9` whose
   names begin `PM.q`, `PM.QL.t` or `PM.F9.f` and continue with a digit and then only digits and underscores. These include the 188
   generated lifts `QL.t…` and helpers such as `q10_11_27`, so they are not the numbered assertions that
   [PROGRESS.md](PROGRESS.md#units) counts.

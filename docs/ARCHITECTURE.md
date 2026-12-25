@@ -679,6 +679,38 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   and relations that nothing gives, and classes of referents.
 - `PM/Star85.lean`: P ↧ y (✱85·5) and all 46 numbered propositions of ✱85. ✱85·72 is false as printed, and is stated with λ for the first β
   (`check_star85_72_as_printed`). 27 of the 46 have a condition on one or two letters, and there are counter-models as in ✱80.
+- `PM/KindMultipliable.lean`: for ✱88, three lemmas on x ∈ ᗡ'R . α = R⃗'x ∪ ι'x and the like as functions.
+- `PM/Star88.lean`: Rel Mult, Cls² Mult and Mult ax (✱88·01, ✱88·02 and ✱88·03), and all 43 numbered propositions of ✱88. `symMultAx k` is the
+  multiplicative axiom for classes of classes of things of the kind k. It is a formula, which stands as a hypothesis where PM uses it.
+  - ✱88·33 to ✱88·39 are stated as products of two implications, each with the kind for which its half of the proof uses Mult ax.
+  - 9 of the 43 have a condition on one letter, and there are counter-models as in ✱80.
+- `PM/KindHereditary.lean` and `PM/KindAncestrySteps.lean`: for ✱90, classes that are hereditary for a relation, for things of any kind.
+- `PM/Star90.lean`: R_✱ (✱90·01) and all 43 numbered propositions of ✱90. Some predicative function gives R_✱, whatever R is.
+  - ✱90·112 is induction, for any φ of which identical things have equivalent φ.
+  - 15 of the 43 have a condition, on one or two letters or on φ, and there are counter-models as in ✱80.
+- `PM/KindPowerSteps.lean` and `PM/KindPowerSums.lean`: for ✱91, images and sums of relations under a hypothesis.
+- `PM/Star91.lean`: R_st, R_ts, Pot'R, Potid'R and R_po (✱91·01 to ✱91·05), and all 113 numbered propositions of ✱91. R_ts is R_✱ of ✱90 for the relation
+  | R between relations. Pot'R and Potid'R are descriptions, with the proposition for their scope.
+  - 52 of the 113 have a condition on one or two letters or on φ, and there are counter-models as in ✱80.
+- `PM/KindOneManyPowers.lean`: for ✱92, converses of products, and products with the converse of a one-many relation.
+- `PM/Star92.lean`: all 41 numbered propositions of ✱92, none with a condition. ✱92·13, ✱92·131 and ✱92·144 to ✱92·147 hold without a factor of their
+  hypotheses (`check_star92_144_without_factor` and the like).
+- `PM/KindGenerations.lean`: for ✱93, differences and products of classes as functions, and two relations for the refutations.
+- `PM/Star93.lean`: B, min_P, max_P and gen'P (✱93·01 to ✱93·03), and all 57 numbered propositions of ✱93.
+  - ✱93·132 is false as printed, as we read it, and is stated with the factor C'P (`check_star93_132_as_printed`).
+  - 25 of the 57 have a condition on one or two letters, and there are counter-models as in ✱80.
+- `PM/KindPowerProducts.lean`: for ✱94 and ✱95, the relative product as a function of one factor.
+- `PM/Star94.lean`: all 27 numbered propositions of ✱94, none with a condition.
+- `PM/KindEqualFactors.lean`: for ✱95, equal factors and domains under a hypothesis.
+- `PM/Star95.lean`: P ✱ Q (✱95·01), all 58 numbered propositions of ✱95, and two that have no number (`q95_71_a`, `q95_71_b`).
+  - Eight are false as printed, as we read them, and are stated as the second edition has them. ✱95·42 to ✱95·45 and ✱95·62 are refuted on the
+    hypothesis that there is a relation such as that of n + 1 to n (`check_star95_42_to_45_as_printed`, `check_star95_62_as_printed`).
+  - 11 of the 60 have a condition, on one or two letters or on φ, and there are counter-models as in ✱80.
+- `PM/KindPosterity.lean` and `PM/KindJunctions.lean`: for ✱96, images and descriptions under a hypothesis.
+- `PM/Star96.lean`: I_R'x and J_R'x (✱96·01 and ✱96·02), all 82 numbered propositions of ✱96, and five that have no number. 20 of the 87 have a
+  condition on one or two letters, and there are counter-models as in ✱80.
+- `PM/Star97.lean`: R⃡'x (✱97·01) and all 51 numbered propositions of ✱97. ✱97·402 is false as printed, as we read it, and is stated with x ∈ D'R
+  (`check_star97_402_as_printed`). 14 of the 51 have a condition on one or two letters, and there are counter-models as in ✱80.
 - `PM/Trap.lean`: two degenerate variable families at which every formula is a theorem
   ([SEMANTICS.md](SEMANTICS.md)), with ✱12·1, and at the one-element family also with comprehension alone
   (`trap_unit_compr`).

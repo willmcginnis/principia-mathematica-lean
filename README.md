@@ -5,8 +5,8 @@ a proof assistant. PM's formulas and rules of proof are represented inside Lean,
 derivation made with them. This is called a deep embedding.
 
 Part I of Volume I, ✱1–✱43, is formalized, but for the exceptions listed under
-[What is formalized of Part I](docs/PROGRESS.md#what-is-formalized-of-part-i). Volume I runs to ✱97. Four kinds of
-exception matter most to a reader:
+[What is formalized of Part I](docs/PROGRESS.md#what-is-formalized-of-part-i). Of Part II of Volume I, ✱50–✱97, every chapter is
+formalized but ✱63 to ✱65. Of the exceptions in Part I four kinds matter most to a reader:
 
 - PM means the propositions of ✱20–✱37 for classes and relations of every type, and here most of them are proved for classes
   of individuals or functions and for relations between individuals or functions, with the forms for classes of classes
@@ -90,7 +90,7 @@ statements are corrected: ✱72·23, by us, which has z for the print's γ; ✱7
 as in the second edition, which has β ↿ P̆ for the print's P̆ ↾ β. In
 ✱70·3 and ✱72·132 only the dots after ⊢ are misprinted.
 
-Of Section D, "Selections", ✱80 to ✱85 are formalized:
+Of Section D, "Selections", all seven chapters are formalized:
 
 - **✱80:** elementary properties of selections. A P-selection from a class κ is a one-many relation that is contained in P and has κ
   for its converse domain: it gives for each y in κ one x that has P to y. P_Δ'κ is the class of them. For P = ∈ and a class κ of
@@ -103,17 +103,46 @@ Of Section D, "Selections", ✱80 to ✱85 are formalized:
   (✱83·41);
 - **✱84:** classes of mutually exclusive classes. For such a class κ of classes, each selection from κ is one-one (✱84·3);
 - **✱85:** miscellaneous propositions, with the one that PM calls the source of the associative law of multiplication (✱85·44), and the
-  reduction of all selections to selections from classes of classes (✱85·53, ✱85·54).
+  reduction of all selections to selections from classes of classes (✱85·53, ✱85·54);
+- **✱88:** conditions for the existence of selections. PM defines the multiplicative axiom, Mult ax, and does not assume it. It proves that
+  other statements are equivalent to it. One is Zermelo's axiom: for every class α there is a selection from the class of its sub-classes that are
+  not null (✱88·33). Here as in PM the axiom is a hypothesis in a formula, never a premise of a proof.
 
-All 275 of their numbered propositions are proved, 146 with a premise on a letter that PM does not print. Where the letters stand
-for terms, classes of terms and relations between terms, each premise is a theorem, and the proposition holds as printed. In 48 of
-them, in ✱80 and ✱83 to ✱85, a letter is never a class of terms, but a class of classes at every type. There the premise on it
-stays ([docs/FIDELITY.md](docs/FIDELITY.md#conditions-that-pm-does-not-print)). Seven statements are corrected. Five propositions
-are false as printed: ✱82·23, ✱82·231, ✱82·41, ✱82·411 and ✱85·72. The second edition corrects the first two, and the other three
-are false in it too; for these the correction is ours. ✱81·23 and ✱84·422 have no meaning as printed, and are corrected by the
-authors, ✱84·422 in the second edition ([docs/FIDELITY.md](docs/FIDELITY.md#what-the-proofs-found-in-the-text)). That there is a
-selection from each class κ contained in the converse domain of P is not proved in these chapters. PM treats it with the
-multiplicative axiom (✱88), which is not reached here, and no proof here uses that axiom.
+All 318 numbered propositions of Section D are proved, 155 with a premise on a letter that PM does not print. Where the letters stand
+for terms, classes of terms and relations between terms, each premise is a theorem, and the proposition holds as printed. In 53 of
+them, in ✱80, ✱83 to ✱85 and ✱88, a letter is never a class of terms, but a class of classes at every type. There the premise on it
+stays ([docs/FIDELITY.md](docs/FIDELITY.md#conditions-that-pm-does-not-print)). Seven statements are corrected. Five propositions,
+as we read them, are false as printed: ✱82·23, ✱82·231, ✱82·41, ✱82·411 and ✱85·72. For each the negation of a case of the printed form
+is proved (`check_star82_23_as_printed` and the four like it). The second edition corrects the first two, and prints the other three
+as the first does; for these the correction is ours. ✱81·23 and ✱84·422 have no meaning as printed, and are corrected by the
+authors, ✱84·422 in the second edition ([docs/FIDELITY.md](docs/FIDELITY.md#what-the-proofs-found-in-the-text)).
+
+Of Section E, "Inductive relations", all eight chapters are formalized:
+
+- **✱90:** the ancestral relation. For x in the field of R, x has R_✱ to y if y has every property that x has and that R hands on. Mathematical
+  induction for R_✱ is ✱90·112;
+- **✱91:** powers of a relation. PM defines the class of R, R², R³ and so on without saying "and so on". R_po is the sum of these powers, and R_✱
+  adds identity in the field of R (✱91·54);
+- **✱92:** powers of one-many and many-one relations. If R is one-many, a power of R multiplied by the converse of a power is contained in the sum
+  of a power and its converse (✱92·17);
+- **✱93:** the terms with which a relation begins, those one step from them, and so on: its generations. The terms of the field that belong
+  to no generation are those that every power of the relation can reach (✱93·274, ✱93·275);
+- **✱94:** powers of relative products. ✱94·53 and ✱94·54 compare what the powers of R | S leave over with what those of S | R leave;
+- **✱95:** the relations R, P | R | Q, P² | R | Q² and so on. With ✱94 the chapter gives a second proof of the Schröder-Bernstein theorem, which PM
+  calls "essentially the same as Bernstein's" (p. 618);
+- **✱96:** the posterity of a term. If each term has one successor at most, the posterity of x is a line, a circle, or a line that runs into a circle.
+  One term at most has two predecessors in it, and it is where the two meet (✱96·47, ✱96·475);
+- **✱97:** the field of a relation divided into families, a family being a term with its ancestors and its posterity. For a one-one relation two
+  families are the same or have no common member (✱97·16).
+
+All 472 of their numbered propositions are proved, and seven that PM asserts without a number. 137 of the 479 have a premise on a letter that PM
+does not print; there too each premise is a theorem for relations between terms and classes of terms. The exceptions are eight forms of induction,
+on any function φ, with the premise that identical things have equivalent φ.
+Thirteen statements of ✱93 to ✱97 are corrected. Eleven of these propositions, as we read them, are false as printed: ✱93·132, ✱95·37, ✱95·411, ✱95·42, ✱95·43, ✱95·431,
+✱95·44, ✱95·45, ✱95·62, ✱97·402, and one after ✱96·492. For five of them the negation of a case of the printed
+form is proved (`check_star93_132_as_printed` and the like). The other six, ✱95·42 to ✱95·45 and ✱95·62, are refuted on the hypothesis that there is
+a relation such as that of n + 1 to n among the finite numbers, which PM does not assert (`check_star95_42_to_45_as_printed`,
+`check_star95_62_as_printed`). The second edition corrects ten of the eleven, and strikes out the last, for which the correction is ours ([docs/FIDELITY.md](docs/FIDELITY.md#what-the-proofs-found-in-the-text)).
 
 PM gives two methods for propositions with "for every" and "there exists", one in ✱9 and one in ✱10. The later chapters
 are built here on ✱10's, and ✱9 is also proved by its own method. As formalized here, the two methods prove the same
@@ -388,7 +417,7 @@ Other formalizations of PM, measured on the same scale:
 
 - **Project Gutenberg**, whose eBook #78050 (Vol I) gives the page references
   and is the source of the statements from ✱12 on. (Those of ✱1–✱11, ✱24,
-  ✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70–✱74 and ✱80–✱85 were also read against scans of the 1910 print, as were some single places
+  ✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70–✱74, ✱80–✱85, ✱88 and ✱90–✱97 were also read against scans of the 1910 print, as were some single places
   elsewhere: [docs/FIDELITY.md](docs/FIDELITY.md).) Its volunteers, and the **Distributed Proofreaders** volunteers who transcribed
   the volumes, made a very hard text usable.
 - The [text audit](https://github.com/willmcginnis/principia-mathematica-text-audit)

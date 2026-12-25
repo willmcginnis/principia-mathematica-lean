@@ -91,7 +91,7 @@ but for the exceptions listed here. The first is the widest.
     it is a class of classes or of relations. In ✱32·2, ✱32·201, ✱32·25, ✱32·251, ✱37·12, ✱37·351, ✱37·352, ✱37·354, ✱37·355 and ✱37·5
     it is a relation that has classes on one side or both.
   - Others reach classes of classes and the like through a sign only, as R ∈ D⃖'α does in ✱33·6.
-  - Separate lemmas give the higher forms that the proofs of ✱37–✱43, ✱50–✱56, ✱60–✱62, ✱70–✱74 and ✱80–✱85 use, some with a condition on a
+  - Separate lemmas give the higher forms that the proofs of ✱37–✱43, ✱50–✱56, ✱60–✱62, ✱70–✱74, ✱80–✱85, ✱88 and ✱90–✱97 use, some with a condition on a
     letter, and some only in part. Of ✱24·51, ∼∃!α . ≡ . α = Λ, the implication from right to left is proved for classes of every
     kind of thing, and the equivalence given that some predicative function gives α. The other forms are not proved
     ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md)).
@@ -252,8 +252,8 @@ Three statements are corrected: ✱72·23, by us, which has z for the print's γ
 ✱74·511, as in the second edition, which has β ↿ P̆ for the print's P̆ ↾ β. In
 ✱70·3 and ✱72·132 only the dots after ⊢ are misprinted.
 
-Of Section D of Part II, "Selections", ✱80 to ✱85 are formalized, for relations between things of any kinds. Their five definitions
-are built in, and all 275 of their numbered propositions are proved.
+Of Section D of Part II, "Selections", ✱80 to ✱85 and ✱88 are formalized, for relations between things of any kinds. Their eight
+definitions are built in, and all 318 of their numbered propositions are proved. The first edition has no ✱86, ✱87 or ✱89.
 
 | Chapters | Definitions | Propositions | With a premise that PM does not print | Given a variable that the formula does not show |
 |---|---|---|---|---|
@@ -263,13 +263,18 @@ are built in, and all 275 of their numbered propositions are proved.
 | ✱83, selections from classes of classes | none | 54 | 27, on one or two letters | none |
 | ✱84, classes of mutually exclusive classes | 3 | 50 | 20, on one or two letters | none |
 | ✱85, miscellaneous propositions | 1 | 46 | 27, on one or two letters | none |
-| ✱80–✱85 | 5 | 275 | 146 | none |
+| ✱88, conditions for the existence of selections | 3 | 43 | 9, on one letter | none |
+| ✱80–✱85, ✱88 | 8 | 318 | 155 | none |
 
 A P-selection from a class κ is a one-many relation R that is contained in P and has κ for its converse domain: it gives for each y in
 κ one x that has P to y. P_Δ'κ is the class of the P-selections from κ (✱80·14). For P = ∈ and a class κ of classes, R gives for each
 class in κ one of its members. The one selection from the null class is the null relation (✱80·26). If κ is not contained in ᗡ'P
-there is none (✱80·21). That there is one for each class κ contained in ᗡ'P is not proved in ✱80 to ✱85. PM treats it with the multiplicative
-axiom (✱88), which is not reached here, and no proof here uses that axiom.
+there is none (✱80·21). That there is one for each class κ contained in ᗡ'P is not proved: the multiplicative axiom
+says it, for classes of classes that exclude one another.
+
+✱88 defines the multiplicative axiom, and proves propositions equivalent to it, Zermelo's axiom among them (✱88·33). PM does not assume the axiom,
+and neither does any proof here: where it is needed, it is a hypothesis in the formula. PM writes no type for it. In ✱88·33 to ✱88·39 the two halves of
+a proof use it for different types, and each half is stated here with its own.
 
 If P ↾ κ is a many-one relation, P_Δ'κ consists of one-one relations (✱81·1), and is similar to the class of their domains (✱81·21).
 
@@ -279,20 +284,54 @@ common member; for such a κ each selection from κ is one-one (✱84·3). ✱85
 classes (✱85·53, ✱85·54), and has the proposition that PM calls the source of the associative law of multiplication (✱85·44, p. 549).
 
 Where the letters stand for terms, classes of terms and relations between terms, each of the premises is a theorem, and the
-proposition holds as printed. In ✱80·84, and in 47 propositions of ✱83 to ✱85, a letter is a class of classes at every type. Seven statements are
+proposition holds as printed. In ✱80·84, in 47 propositions of ✱83 to ✱85, and in five of ✱88, a letter is a class of classes at every type. Seven statements are
 corrected. ✱81·23 has ι'R'y for the print's ι'R⃗'y, by the authors' correction. ✱82·23 and ✱82·231 have 1 → 1 for the print's Cls → 1, and ✱84·422
-has κ for its last α, as in the second edition. ✱82·41 (in its second factor), ✱82·411 and ✱85·72 are false in both editions, and the correction
-is ours ([FIDELITY.md](FIDELITY.md#what-the-proofs-found-in-the-text)).
+has κ for its last α, as in the second edition. As we read them, ✱82·23, ✱82·231, ✱82·41 (in its second factor), ✱82·411 and ✱85·72 are
+false as printed, each refuted by a check theorem (`check_star82_23_as_printed` and the like). The last three are the same in the second edition, and
+their correction is ours ([FIDELITY.md](FIDELITY.md#what-the-proofs-found-in-the-text)).
+
+Of Section E of Part II, "Inductive relations", all eight chapters are formalized, ✱90 to ✱97, for relations between things of any kinds. Their
+15 definitions are built in, and all 472 of their numbered propositions are proved, with seven more that PM asserts without a number.
+
+| Chapters | Definitions | Propositions | With a premise that PM does not print | Given a variable that the formula does not show |
+|---|---|---|---|---|
+| ✱90, the ancestral relation | 2 | 43 | 15: 14 on one or two letters, one on φ | none |
+| ✱91, powers of a relation | 5 | 113 | 52: 50 on one or two letters, two of them on φ too, and two on φ only | none |
+| ✱92, powers of one-many and many-one relations | none | 41 | none | none |
+| ✱93, the generations of a relation | 4 | 57 | 25, on one or two letters | none |
+| ✱94, powers of relative products | none | 27 | none | none |
+| ✱95, the equi-factor relation | 1 | 58, and 2 without a number | 11: eight on one or two letters, three on φ | none |
+| ✱96, the posterity of a term | 2 | 82, and 5 without a number | 20, on one or two letters | none |
+| ✱97, the field divided into families | 1 | 51 | 14, on one or two letters | none |
+| ✱90–✱97 | 15 | 472, and 7 without a number | 137 | none |
+
+If x is in the field of R, x has R_✱ to y when y is in every class that has x and is hereditary, that is, that has with a term all to which the
+term has R (✱90·1). ✱90·112 is the principle of induction for it. ✱91 has the class Pot'R of R, R², R³ and so on, and R_po, their sum; R_✱ is R_po with
+identity in the field of R (✱91·54). ✱92 has what holds of the powers if R is one-many or many-one. All of this is without numbers: finite
+numbers are defined from it in Volume II.
+
+✱93 divides the field of a relation P into generations: B⃗'P, the terms with which P begins, the terms one step from it and no more, and so on
+(✱93·3). What belongs to no generation is in the converse domain of every power of P (✱93·274, ✱93·275). ✱94 and ✱95 compare the powers and
+generations of R | S with those of S | R, and give a second proof of the Schröder-Bernstein theorem, which PM calls "essentially
+the same as Bernstein's" (p. 618). ✱96 is about
+the posterity of x when R is many-one: a line, a circle, or a line that runs into a circle, with one junction at most (✱96·47, ✱96·475). ✱97 divides
+the field into families; for a one-one R two families are the same or have no common member (✱97·16).
+
+Where the letters stand for terms, classes of terms and relations between terms, each of the premises on a letter other than φ is a theorem, and the
+proposition holds as printed. Thirteen statements are corrected, all in ✱93 to ✱97. Twelve are as the second edition has them: ✱93·132, ✱93·31, ✱95·37,
+✱95·411, ✱95·42, ✱95·43, ✱95·431, ✱95·44, ✱95·45, ✱95·46, ✱95·62 and ✱97·402. The other is the second proposition after ✱96·492, which that edition strikes
+out. All but ✱93·31 and ✱95·46 are false as printed, as we read them, six of them where there is a
+relation such as that of n + 1 to n. The check theorems that refute the printed forms are in the table of [FIDELITY.md](FIDELITY.md#what-the-proofs-found-in-the-text).
 
 ## Not yet done
 
 - ✱14·3 as printed: it needs a type of propositions, so it is proved as a schema,
   one theorem per instance;
-- the rest of ✱20–✱37 for classes of classes, relations between relations and so on; what ✱37–✱43, ✱50–✱56, ✱60–✱62, ✱70–✱74 and ✱80–✱85 use
+- the rest of ✱20–✱37 for classes of classes, relations between relations and so on; what ✱37–✱43, ✱50–✱56, ✱60–✱62, ✱70–✱74, ✱80–✱85, ✱88 and ✱90–✱97 use
   of it is proved ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md));
 - ✱35·7 for descriptions of classes, which D, ᗡ and C, PM's examples of its use, give; it is proved for descriptions of
   terms;
-- ✱63 to ✱65, and ✱88 onward; functions of three or more arguments; the 1925 second edition.
+- ✱63 to ✱65, and Volumes II and III; functions of three or more arguments; the 1925 second edition.
 
 ## Units
 
@@ -467,7 +506,7 @@ milestones in PM's text above: each is reached by several tasks of the roadmap.
 <!-- generated:milestones-table:start -->
 | Milestone | State | Tasks that reach it | done | in progress | not started |
 |---|---|---|---|---|---|
-| Vol I checked | in progress | 23 | 10 | 12 | 1 |
+| Vol I checked | in progress | 23 | 12 | 11 | 0 |
 | Vol II checked | not started | 4 | 0 | 0 | 4 |
 | Vol III checked | not started | 3 | 0 | 0 | 3 |
 | First edition audited | in progress | 9 | 0 | 4 | 5 |

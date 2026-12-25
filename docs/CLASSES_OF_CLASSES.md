@@ -332,6 +332,11 @@ What ✱82 to ✱85 add (PM/Star82.lean to PM/Star85.lean and the eight files be
 Cl excl'γ for a class γ of classes, which is one too; ∈_Δ'P_Δ''κ, a class of relations between relations and classes of relations; ṡ''D''λ, a class of
 relations; P ↧ y, a class of couples, and P↧''α, a class of such classes; and t'x, t₀'α, t₁'κ and t₁₀'α, each the class of all things of a kind.
 
+What ✱88 and ✱90 to ✱97 add (PM/Star88.lean, PM/Star90.lean to PM/Star97.lean and the eleven files before them): Rel Mult, a class of relations, and Cls² Mult, a
+class of classes of classes; R_✱ for a relation R between things of any one kind, and so R_ts and R_st, relations between relations; Pot'R and Potid'R,
+classes of relations; min_P, a relation of things to classes, and gen'P, a class of classes; P ✱ Q, a relation of classes of relations to relations;
+and R⃡, a relation of classes to things. ✱97·46 has gen'R and D''∈_Δ'R⃖_✱''B⃗'R, classes of classes of things of any one kind.
+
 Not built yet: the analogues of the rest of ✱20–✱25 for classes of classes, each by repeating the proof as p. 206 says, and
 those of the rest of ✱30–✱37.
 
