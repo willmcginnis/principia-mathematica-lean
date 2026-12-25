@@ -105,7 +105,7 @@ There are two schemas.
 | `id` | `*N.M` |
 | `tag` | result of the replay search, or of a later rewrite after PM's lines: `FAITHFUL`, a proof from the propositions PM cites alone (and the steps in `tacit`); `REPAIRED`, one that needs those in `extra`, which PM does not cite; `UNRESOLVED`, none found |
 | `in_lean` | whether that replay is a theorem of `PM/Replay.lean` (absent for `UNRESOLVED`) |
-| `cited` | the propositions PM cites. Three of PM's names, Syll, Transp and Simp, belong to several propositions each; where PM cites by such a name, all of them are here |
+| `cited` | the propositions PM cites. Three of PM's names, Syll, Transp and Simp, belong to several propositions each; where PM cites by such a name, all of them that come before the proposition are here |
 | `cited_used`, `cited_unused` | for the proofs of `PM/Replay.lean`: PM's citations that the proof uses, and does not use. A citation by a shared name is used if the proof uses one of its propositions; the others are then in neither list |
 | `extra` | propositions used that PM does not cite |
 | `tacit` | for a proof rewritten after PM's lines: the steps PM leaves tacit that it uses (`Syll`, `*3.03`), as in `replay2_ledger.json` |
