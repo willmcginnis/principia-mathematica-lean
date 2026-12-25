@@ -93,8 +93,8 @@ What the soundness and consistency theorems show, and what they do not. These li
   with two truth values, validates such comprehension and not ✱12·1, which in the four styles no structure
   with two truth values does at its own variables (`qsound_of_predicativeSound`). For systems with no
   comprehension at all `PM/WithoutRed/` has finite structures besides (`Few` in `NoComprehension.lean`,
-  `isOne` and the like in `Constant.lean`, `noPairs` in `RenamingMatrices.lean`). Its other structures are
-  for the conditions that
+  `isOne` and the like in `Constant.lean`, `noPairs` in `RenamingMatrices.lean`). The other structures
+  there, but for those in its folders `Induction/` and `AppendixB/`, are for the conditions that
   [REDUCIBILITY_MAP_RELATIONS.md](REDUCIBILITY_MAP_RELATIONS.md#exactly-what-is-granted) lists, with the
   one property of each that the refutations use. These are infinite; `Tagged.struct` has one individual, and
   infinitely many functions with the same values. `Limit.struct`, with the truth values of the Cohen model
