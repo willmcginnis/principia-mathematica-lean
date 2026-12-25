@@ -92,6 +92,7 @@ import PM.KindProductSteps
 import PM.KindProductMaps
 import PM.Star82
 import PM.KindTypeClasses
+import PM.KindSelectedClasses
 import PM.Star83
 import PM.KindExclusiveImages
 import PM.Star84
