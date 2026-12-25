@@ -25,7 +25,8 @@ statement changes, and no released claim is withdrawn.
   - The larger system grants ✱13·101 at every type. In it R∗ₘ gives induction for the properties of every order, for every m from 2 up
     (`sysAll_ind`). ✱12·1 is not a theorem of it (`sysAll_not_red`).
   - In the smaller system, which grants ✱13·101 for individuals alone, no order is enough (`not_ind`).
-  - The third adds induction to the smaller system. ✱13·101 for functions of classes still does not follow (`not_p13_101`).
+  - The third adds induction by R∗ₘ to the smaller system, for every m from 2 up. Even then ✱13·101 for functions of classes does not
+    follow, when the class put as argument is of higher order than the functions (`not_p13_101`).
 - **What may be known already.** That induction can be proved in such a grammar is not new: by Linsky's account Gregory Landini proved it in
   1996, by a stronger principle. We have read neither Hazen (2004) nor Hazen and Davoren (2000), and do not know whether either paper
   contains our positive result for the larger system or our negative result for the smaller.
@@ -53,8 +54,9 @@ gives t'x = t₀'ι'x and t'α = t₀'Cl'α = Cl't₀'α, with Cl'α for the cla
   something of the type of the members of α.
 - **∃! and E! before a row.** When such a formula can be read is settled for every sign x, with a ruling of ours on which signs count as
   descriptions. PM's E!(x ♀ y) of p. 311 is left out there; `PM/Star38.lean` has it.
-- Claim B18 stays "partly checked". Of the 64 propositions of ✱63, 14 are now left out in place of 24. No proposition of ✱63 is counted as
-  proved by this. When two rows stand for the same, if neither is one of PM's types or the letter, is not settled.
+- Claim B18 stays "partly checked". Of the 64 propositions of ✱63 in the table, 14 are now left out in place of 24; the six with a general
+  φ or f are treated separately. No proposition of ✱63 is counted as proved by this. When two rows stand for the same, if neither is one
+  of PM's types or the letter, is not settled.
 
 <details><summary>Figures measured again: build, axioms, kernel</summary>
 
@@ -62,7 +64,8 @@ With the figure of 14.1.0 in brackets; docs/VERIFICATION.md, docs/TYPES_DESIGN.m
 8562 names in AxiomCheck.lean (8075), 8555 of them with no axioms (8068), and the same 7 others; 16216 declarations (14660) and 185 private
 ones (181) in AllAxioms.lean, of which the same 40 use an axiom. The kernel census has 4819 derivation theorems (4814), which with all that
 they use are 8872 declarations (8867). The five more are about type indices; the files on Appendix B have a calculus of their own. The counts
-of RedCheck.lean, StyleCheck.lean and the ledgers are unchanged, and so are the 74 declarations at a universe level above `Type`.
+of RedCheck.lean, StyleCheck.lean and the ledgers are unchanged, and so are the 74 declarations, among the
+derivation theorems and what they use, that use a constant at a universe level above `Type`.
 
 </details>
 
