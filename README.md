@@ -90,6 +90,21 @@ statements are corrected: ✱72·23, by us, which has z for the print's γ; ✱7
 as in the second edition, which has β ↿ P̆ for the print's P̆ ↾ β. In
 ✱70·3 and ✱72·132 only the dots after ⊢ are misprinted.
 
+Of Section D, "Selections", the first two chapters are formalized:
+
+- **✱80:** elementary properties of selections. A P-selection from a class κ is a one-many relation that is contained in P and has κ
+  for its converse domain: it gives for each y in κ one x that has P to y. P_Δ'κ is the class of them. For P = ∈ and a class κ of
+  classes, a selection gives for each class in κ one of its members. The only selection from the null class is the null relation
+  (✱80·26);
+- **✱81:** selections from many-one relations. If P ↾ κ is many-one, P_Δ'κ consists of one-one relations (✱81·1), and is similar to
+  the class of their domains (✱81·21).
+
+All 93 of their numbered propositions are proved, 45 with a premise on a letter that PM does not print. Where the letters stand for
+terms, classes of terms and relations between terms, each premise is a theorem, and the proposition holds as printed. One statement is
+corrected: ✱81·23, by the authors, which has ι'R'y for the print's ι'R⃗'y. That there is a selection from each class κ contained in the
+converse domain of P is not proved in these chapters. PM treats it with the multiplicative axiom (✱88), which is not reached here, and
+no proof here uses that axiom.
+
 PM gives two methods for propositions with "for every" and "there exists", one in ✱9 and one in ✱10. The later chapters
 are built here on ✱10's, and ✱9 is also proved by its own method. As formalized here, the two methods prove the same
 theorems, each translated into the terms of the other, given a variable of every type: at least one for individuals, and
@@ -363,7 +378,7 @@ Other formalizations of PM, measured on the same scale:
 
 - **Project Gutenberg**, whose eBook #78050 (Vol I) gives the page references
   and is the source of the statements from ✱12 on. (Those of ✱1–✱11, ✱24,
-  ✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62 and ✱70–✱74 were also read against scans of the 1910 print, as were some single places
+  ✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70–✱74, ✱80 and ✱81 were also read against scans of the 1910 print, as were some single places
   elsewhere: [docs/FIDELITY.md](docs/FIDELITY.md).) Its volunteers, and the **Distributed Proofreaders** volunteers who transcribed
   the volumes, made a very hard text usable.
 - The [text audit](https://github.com/willmcginnis/principia-mathematica-text-audit)

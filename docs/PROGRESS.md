@@ -91,7 +91,7 @@ but for the exceptions listed here. The first is the widest.
     it is a class of classes or of relations. In ✱32·2, ✱32·201, ✱32·25, ✱32·251, ✱37·12, ✱37·351, ✱37·352, ✱37·354, ✱37·355 and ✱37·5
     it is a relation that has classes on one side or both.
   - Others reach classes of classes and the like through a sign only, as R ∈ D⃖'α does in ✱33·6.
-  - Separate lemmas give the higher forms that the proofs of ✱37–✱43, ✱50–✱56, ✱60–✱62 and ✱70–✱74 use, some with a condition on a
+  - Separate lemmas give the higher forms that the proofs of ✱37–✱43, ✱50–✱56, ✱60–✱62, ✱70–✱74, ✱80 and ✱81 use, some with a condition on a
     letter, and some only in part. Of ✱24·51, ∼∃!α . ≡ . α = Λ, the implication from right to left is proved for classes of every
     kind of thing, and the equivalence given that some predicative function gives α. The other forms are not proved
     ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md)).
@@ -252,15 +252,36 @@ Three statements are corrected: ✱72·23, by us, which has z for the print's γ
 ✱74·511, as in the second edition, which has β ↿ P̆ for the print's P̆ ↾ β. In
 ✱70·3 and ✱72·132 only the dots after ⊢ are misprinted.
 
+Of Section D of Part II, "Selections", ✱80 and ✱81 are formalized, for relations between things of any kinds. Their one definition,
+P_Δ, is built in, and all 93 of their numbered propositions are proved.
+
+| Chapters | Definitions | Propositions | With a premise that PM does not print | Given a variable that the formula does not show |
+|---|---|---|---|---|
+| ✱80, elementary properties of selections | 1 | 75 | 37, on one, two or three letters | none |
+| ✱81, selections from many-one relations | none | 18 | 8, on two or three letters | none |
+| ✱80, ✱81 | 1 | 93 | 45 | none |
+
+A P-selection from a class κ is a one-many relation R that is contained in P and has κ for its converse domain: it gives for each y in
+κ one x that has P to y. P_Δ'κ is the class of the P-selections from κ (✱80·14). For P = ∈ and a class κ of classes, R gives for each
+class in κ one of its members. The one selection from the null class is the null relation (✱80·26). If κ is not contained in ᗡ'P
+there is none (✱80·21). That there is one for each class κ contained in ᗡ'P is not proved in ✱80 and ✱81. PM treats it with the multiplicative
+axiom (✱88), which is not reached here, and no proof here uses that axiom.
+
+If P ↾ κ is a many-one relation, P_Δ'κ consists of one-one relations (✱81·1), and is similar to the class of their domains (✱81·21).
+
+Where the letters stand for terms, classes of terms and relations between terms, each of the premises is a theorem, and the
+proposition holds as printed. The κ of ✱80·84 is a class of classes at every type. One statement is corrected: ✱81·23, by the
+authors, which has ι'R'y for the print's ι'R⃗'y.
+
 ## Not yet done
 
 - ✱14·3 as printed: it needs a type of propositions, so it is proved as a schema,
   one theorem per instance;
-- the rest of ✱20–✱37 for classes of classes, relations between relations and so on; what ✱37–✱43, ✱50–✱56, ✱60–✱62 and ✱70–✱74 use
+- the rest of ✱20–✱37 for classes of classes, relations between relations and so on; what ✱37–✱43, ✱50–✱56, ✱60–✱62, ✱70–✱74, ✱80 and ✱81 use
   of it is proved ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md));
 - ✱35·7 for descriptions of classes, which D, ᗡ and C, PM's examples of its use, give; it is proved for descriptions of
   terms;
-- ✱63 to ✱65, and ✱80 onward; functions of three or more arguments; the 1925 second edition.
+- ✱63 to ✱65, and ✱82 onward; functions of three or more arguments; the 1925 second edition.
 
 ## Units
 
@@ -273,9 +294,9 @@ Different files count different things. These are the units, and how they relate
   them among 3,454 numbered items.
   - **Stated**: a theorem is named for its PM number (`t<c>_<d>` for ✱2–✱5, `q<c>_<d>` from ✱9 on).
   - **Proved**: stated, in a file with no `sorry`, `axiom` or `native_decide`, and not merely a primitive
-    rule restated. Counted here are 406 propositions whose Lean statement has a premise that PM does not print, or prints only in
+    rule restated. Counted here are 451 propositions whose Lean statement has a premise that PM does not print, or prints only in
     part: 49 of Part I ([the list](#what-is-formalized-of-part-i)), which are four of ✱22 and ✱23, 23 of ✱30–✱38, three of ✱40 and
-    19 of ✱41–✱43, and 357 of Part II. [FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) says for which functions and
+    19 of ✱41–✱43, and 402 of Part II. [FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) says for which functions and
     signs the premises are proved. Counted too are the 26 proved given a variable that PM's formula does not show: 19 of Part I and
     seven of Part II.
   - **Proof compared with PM**: proved, with a ledger row that records what PM gives for the proof (a *Dem.*, a hint or

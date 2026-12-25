@@ -40,7 +40,7 @@ it combines with `replay2_ledger.json`.
 ## Glue
 
 `glue` is a separate field of the ✱11, ✱13, ✱14, ✱20, ✱21, ✱22, ✱23, ✱24, ✱25, ✱30–✱38, ✱40–✱43,
-✱50–✱56, ✱60–✱62 and ✱70–✱74 ledgers. It leaves `fidelity` unchanged and lists the propositions a proof uses only for structural
+✱50–✱56, ✱60–✱62, ✱70–✱74, ✱80 and ✱81 ledgers. It leaves `fidelity` unchanged and lists the propositions a proof uses only for structural
 moves PM leaves unstated, each with its kind (`glue_kind`):
 
 - **`chain`**: joining the lines of a displayed chain. These are the `Trans` instances of `PM/Chain.lean`:
@@ -85,8 +85,8 @@ same Lean statement as the line before, and the proof uses nothing for it. Such 
 definition itself (✱14·01) is listed in `cited_used` only where the proof states or uses the Lean
 declaration that realizes it (`QF.desc`).
 
-`Checks/LedgerCheck.lean` applies these rules to every row of the ledgers of ✱11–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62 and
-✱70–✱74, and of ✱9's own ledger, in both directions: each proposition a proof uses is listed in its row, and each proposition a row
+`Checks/LedgerCheck.lean` applies these rules to every row of the ledgers of ✱11–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70–✱74,
+✱80 and ✱81, and of ✱9's own ledger, in both directions: each proposition a proof uses is listed in its row, and each proposition a row
 claims as used (`cited_used`, `extra_used`, `glue`) is used by its proof, through helpers; a definition counts as used where its
 realizing declaration is referenced, and ✱1·2–✱1·6, ✱10·1, ✱10·11, ✱10·12, ✱12·1, ✱12·11 and the rule (✱1·1, ✱1·11) where their
 constructor is applied. A row lists ✱3·26 or ✱3·27 as extra or glue only if its proof uses it in one of the listed ways. The ✱2–✱5
@@ -138,6 +138,8 @@ release 12.0.0 (`python3 data/fidelity_counts.py`).
 | ✱72 (114) | 0 / 114 | 0 / 114 | 0 / 114 |
 | ✱73 (74) | 3 / 71 | 3 / 71 | 4 / 70 |
 | ✱74 (86) | 5 / 81 | 5 / 81 | 5 / 81 |
+| ✱80 (75) | 1 / 74 | 1 / 74 | 1 / 74 |
+| ✱81 (18) | 0 / 18 | 0 / 18 | 0 / 18 |
 
 - ✱11 is counted without its four numbered rules (✱11·07, ✱11·11, ✱11·13, ✱11·311). ✱20 and ✱21 are
   counted without their two rules each (✱20·62, ✱20·633, ✱21·62, ✱21·633, all `pm-lines`).
@@ -177,6 +179,7 @@ release 12.0.0 (`python3 data/fidelity_counts.py`).
   exchanges the factors of the hypothesis (✱3·22).
 - In ✱72 the three counts agree. In ✱73 the last column differs from the recorded one at ✱73·27, whose only extra does the same.
 - In ✱74 the three counts agree.
+- In ✱80 and ✱81 the three counts agree.
 
 ## By chapter
 
@@ -837,10 +840,37 @@ Larger departures:
 Thirty propositions of ✱74 have a condition that PM does not print ([below](#conditions-that-pm-does-not-print)). No proof of a
 numbered proposition takes a variable that the formula does not show.
 
+**✱80** (75 propositions; `star80_ledger.json`), as recorded: 1 / 74. PM gives 57 a Dem. and 18 a hint. The row that is `pm-lines`
+is ✱80·63. The first proofs of the chapter turn on one class: P_Δ'κ is the class of the relations R for which R ∈ 1 → Cls, R ⪽ P and
+ᗡ'R = κ, if predicative functions give P and κ (`qrelSels`). Many of the later proofs use an earlier proposition by its lines, with
+P_Δ'κ as that class, and not as it stands; the rows name each. Larger departures:
+- ✱80·22: from R ⪽ P one has R ⪽ P ↾ κ (✱80·291), which is Q ↾ κ; PM has an equivalence under ᗡ'R = κ.
+- ✱80·28: if Λ̇ were a P-selection from κ, κ would be ᗡ'Λ̇, which is Λ. PM goes by ∃̇!R for each selection R.
+- ✱80·33 and ✱80·81: shorter than the Dem.s. ✱80·81 has α = ᗡ'R = β for a common member R, where PM goes by ✱80·8.
+- ✱80·35, ✱80·44, ✱80·511 and ✱80·74: at values x and y, where PM has identities by ✱37, ✱53 or ✱35.
+- ✱80·46: from the lemma of ✱80·45, and not from ✱80·45, which has two premises. Nothing is asked of P and y.
+- ✱80·77: R ∈ P_Δ'κ is had directly from R ⪽ M and ᗡ'R = κ. PM applies ✱80·76 to M ∸ R, and shows that M ∸ (M ∸ R) = R.
+- ✱80·83: by what λ P_Δ α says of λ, in the place of ✱80·12 and ✱80·13, so that nothing is asked of P.
+- ✱80·84: P_Δ ↾ κ is itself the correlator (✱73·28). PM limits P_Δ to −ι'Λ and uses ✱80·83 and ✱73·22.
+- ✱80·91: M is the sum of M ↾ ι'y and M ↾ ι'z, and each of them is a couple. PM goes by ✱71·6.
+- ✱80·93 and ✱80·94: from right to left by couples and the lines of ✱80·651, and not by ✱80·69, which has premises. Nothing is asked
+  of a letter in ✱80·93.
+
+**✱81** (18 propositions; `star81_ledger.json`), as recorded: 0 / 18. PM gives 15 a Dem. and three a hint. Larger departures:
+- ✱81·12 and ✱81·13: from the equivalence of yR̆x, y ∈ κ . xPy and y(κ ↿ P̆)x for an x in D'R, at each y. PM goes by ✱71·361.
+- ✱81·212: two members of μ ∩ P⃗'y are identical, by ✱71·17 in the place of ✱71·1.
+- ✱81·221, the half from right to left: from ✱81·14 alone. PM uses ✱81·22 and ✱81·212.
+
+In ✱81·23 the Dem. is followed with R'y for R⃗'y in line (2) too, as the authors correct it.
+
+Of the propositions of ✱80, 37 have a condition that PM does not print, and of those of ✱81 eight
+([below](#conditions-that-pm-does-not-print)). No proof of a numbered proposition of ✱80 or ✱81 takes a variable that the formula does
+not show.
+
 **Where the print is unclear,** the docstring says so. For example, ✱14·144 and ✱14·145 cite ✱14·111 where
 the unmarked form is ✱14·112, and ✱14·272 cites ✱10·414 for a ✱10·271 step. [ARCHITECTURE.md](ARCHITECTURE.md)
 lists such places for some files, and [What the proofs found in the text](#what-the-proofs-found-in-the-text)
-those of ✱30–✱43, ✱50–✱56, ✱60–✱62 and ✱70–✱74.
+those of ✱30–✱43, ✱50–✱56, ✱60–✱62, ✱70–✱74, ✱80 and ✱81.
 
 ## Conditions that PM does not print
 
@@ -876,7 +906,9 @@ Of the 182 propositions of ✱70 and ✱71, 69 have one. They come after those o
 Of the 188 propositions of ✱72 and ✱73, 64 have one: 63 on a letter, and ✱72·14 on the sign ♀. They come after
 those of ✱70 and ✱71.
 
-Of the 86 propositions of ✱74, 30 have one. They come last.
+Of the 86 propositions of ✱74, 30 have one. They come after those of ✱72 and ✱73.
+
+Of the 93 propositions of ✱80 and ✱81, 45 have one. They come last.
 
 **✱22 and ✱23.** ✱22·94, ✱22·95, ✱23·94 and ✱23·95 have the premise that f, a function of a class or of a relation, is
 extensional (`ClsExt`, `RelExt`).
@@ -1291,6 +1323,44 @@ classes of terms or relations between terms.
 
 ✱74·772 is ✱74·771 for V, which some predicative function gives. `check_star74_terms` has ✱74·26 and ✱74·4 without the conditions,
 for relations between terms and classes of terms.
+
+**✱80 and ✱81.** 37 of the 75 propositions of ✱80 have a condition on a letter, on 69 letters in all, and eight of the 18 of ✱81, on
+18 letters: that some predicative function gives a class, a relation or a term. P_Δ'κ is a description, and a proposition about it
+asserts that predicative functions give P and κ. So nothing is asked of P and κ where P_Δ'κ stands in the hypothesis. In the other 48
+propositions nothing is asked of any letter. For each of the 87 letters there is a counter-model, for every system on the variables of
+one model, named as those of ✱72 to ✱74 are (`not_qthm_star80_14_without_given`, `not_qthm_star80_11_without_given_κ`; λ is `lambda`
+in the names). It states that the proposition, without the conditions on any of its letters, is not a theorem for all Lean functions
+in their place.
+
+Where the letters stand for terms, classes of terms and relations between terms, each condition is a theorem, and the proposition
+holds as printed. In ✱80·84 κ is a class of classes at every type. There the condition is proved for the classes that `ClsExpr`
+builds, if their members are classes of terms.
+
+| Proposition | Letter | What fails without the condition |
+|---|---|---|
+| ✱80·11, ✱80·12, ✱80·23 | P, κ | the proposition is about P_Δ'κ and has no hypothesis, and so asserts it of P (at κ = Λ) and of κ (at P = Λ̇) |
+| ✱80·14, ✱80·26 | P | in ✱80·14, for R = Λ̇ and κ = Λ, the right member holds, and the left asserts it; ✱80·26 is about P_Δ'Λ |
+| ✱80·15, ✱80·17, ✱80·22 | P, Q, κ | with Λ̇ for the other relations, and κ = Λ for P and Q, the hypothesis holds, or holds if none gives the letter, and the consequent asserts it |
+| ✱80·16 | Q | for P = R = Λ̇ and κ = Λ the hypothesis holds, and the consequent asserts it |
+| ✱80·21 | P | if none gives P, κ ⊂ ᗡ'P holds for no κ, and so the hypothesis holds, and the consequent asserts it |
+| ✱80·24 | κ | for P = Λ̇ and Q = P ↾ κ the hypothesis holds if none gives κ, and the consequent asserts it |
+| ✱80·28 | P | for κ = V the hypothesis holds, and the consequent asserts it |
+| ✱80·45 | P, y | the proposition is about P_Δ'ι'y and has no hypothesis, and so asserts it of P (at y = Λ) and of y (at P = Λ̇) |
+| ✱80·52, ✱80·53, ✱80·54, ✱80·62, ✱80·621, ✱80·63, ✱80·64, ✱80·66, ✱80·67, ✱80·69, ✱80·7, ✱80·731, ✱80·75; ✱80·72 | κ, λ | with Λ for the other class, κ ∪ λ = Λ if none gives the letter; so with Λ̇ for the relations (in ✱80·731 for P, with Q = P ↾ κ and R = P ↾ λ) the hypothesis, or one member of the equivalence, holds, and the rest asserts it |
+| ✱80·6, ✱80·761 | λ | for κ = Λ and with Λ̇ for the relations the hypothesis holds if none gives λ, and the consequent asserts it |
+| ✱80·71, ✱80·72 | M | for P = Q = Λ̇ and κ = λ = Λ, M ∸ Q and M ∸ P are Λ̇ if none gives M, and so selections; that M is one asserts it |
+| ✱80·73 | P | for κ = λ = Λ, Q = P ↾ κ and R = P ↾ λ the hypothesis holds, and the consequent asserts it |
+| ✱80·77, ✱80·771 | R, κ | with Λ and Λ̇ for the other letters the hypothesis holds if none gives the letter, and the consequent asserts it |
+| ✱80·82 | P; α, β | for α = Λ and β = V the hypothesis holds, and the consequent asserts it of P; for P = Λ̇ and Λ for the other class α ≠ β holds if none gives the letter, and the consequent asserts it |
+| ✱80·84 | P, κ | for κ = ι'Λ (for the letter P) or P = Λ̇ (for κ), P_Δ''κ has no member if none gives the letter, and so the hypothesis holds; the consequent P_Δ''κ sm κ asserts it |
+| ✱80·92 | P; y, z | for y = Λ and z = V the hypothesis holds, and the consequent asserts it of P; for P = Λ̇ and Λ for the other letter y ≠ z holds if none gives the letter, and the consequent asserts it |
+| ✱80·94 | β | for P = Λ ↓ Λ and z = Λ, β ∪ ι'z = ι'z if none gives β, and the left member holds; the right asserts it |
+| ✱81·1, ✱81·21, ✱81·211, ✱81·22, ✱81·221, ✱81·3 | P, κ | for κ = Λ (for the letter P) or P = Λ̇ (for κ), and in ✱81·3 for λ = P⃗''κ, the hypothesis holds, and the consequent, which is about P_Δ'κ, asserts it |
+| ✱81·212 | P, κ, μ | with Λ and Λ̇ for the other letters the hypothesis holds, in the cases of κ and μ if none gives the letter, and the consequent asserts it |
+| ✱81·31 | P, Q, κ | with Λ̇ for the other relations, and κ = Λ for P and Q, the hypothesis holds, and the consequent asserts it |
+
+For relations between terms and classes of terms, `check_star80_terms` has ✱80·12, ✱80·14 and ✱80·53 without the conditions, and
+✱80·84 with the one on κ, and `check_star81_terms` has ✱81·21 and ✱81·22 without them.
 
 ## Reducibility
 
@@ -1844,10 +1914,43 @@ more in Lean than in the print, as its "Hp" is read ([above](#by-chapter)). Thir
 
 </details>
 
+In ✱80 every statement is as in the print. In ✱81 one differs: ✱81·23 has ι'R'y for ι'R⃗'y, as the authors correct it. 45 have a
+premise that PM does not print ([above](#conditions-that-pm-does-not-print)).
+
+The factor y ∈ κ in the hypothesis of ✱80·4 is not needed: it follows from R ∈ P_Δ'κ and xRy (`check_star80_4_without_factor`).
+
+<details><summary>Print and transcription differences in ✱80 and ✱81</summary>
+
+- **✱80** (pp. 506–518), each of the 76 numbered items and each Dem. read on the 1910 scan. The comparison found four slips in the
+  print itself, all in the points of two Dem.s. In the authors' lists of errata we found no entry for any of them:
+  - ✱80·53 (p. 512), Dem., lines (1) and (2): "⊢ ." is wanted at the beginning, before the number of the proposition used, as in
+    other lines of the kind.
+  - ✱80·53 (p. 512), Dem., line (3): "Hp . ⊃ . M ∈ (P ⊍ Q)_Δ'(κ ∪ λ) . ⊃ ." for "Hp . ⊃ : M ∈ (P ⊍ Q)_Δ'(κ ∪ λ) . ⊃ .", as line (4) has
+    it.
+  - ✱80·66 (p. 513), Dem., the line before line (4): ":" is wanted at the end, as in the like lines of ✱80·53 and ✱80·54.
+
+  The summary of the chapter (p. 505) explains ✱80·41 for a y "where y ∈ ᗡ'P". The proposition has y ∈ κ. If there is a P-selection R
+  from κ, κ is contained in ᗡ'P (✱80·2).
+- **✱81** (pp. 519–523), each of the 18 numbered items and each Dem. read on the 1910 scan. ✱81·23 has ι'R⃗'y for ι'R'y in the
+  statement and in line (2) of its Dem. (p. 522), and the authors correct both ([below](#found-in-the-text-by-comparison-not-by-a-proof)). No
+  other slip was found.
+
+  The lines of the 57 Dem.s of ✱80 and the 15 of ✱81 were read for a line that is false and for a hypothesis that is needed and not
+  printed, on the page images, by an AI model, as for ✱72 to ✱74. None was found beside line (2) of ✱81·23. They have not been tried by
+  a program. In the scan of the second edition (1925) the places of the slips were read. ✱81·23 is corrected there (p. 499), and
+  ✱80·66 has the ":" (p. 491). ✱80·53 is as it was (p. 489). The other formulas of ✱80 and ✱81 have not been compared with that edition.
+
+  The transcription differs from the print in these places, and the statements here follow the print: ✱80·13 has λ P_Δ'κ for λ P_Δ κ;
+  ✱80·291 begins with "⊢ :." for "⊢ :"; the Dem. of ✱80·91 has Q̆ for Q̂, twice; that of ✱81·11 has ✱3·11 for ✱31·11; and that of
+  ✱81·26 has (2) for (3) as the number of a line. In ✱81·23 the transcription has the authors' correction in the Dem. and not in
+  the statement. Awaiting a human check.
+
+</details>
+
 ## Found in the text by comparison, not by a proof
 
-The points below were not found by a proof. ✱81 is not formalized here; ✱35·89 is, and its two points are also
-among the notes on ✱35 above. They came out of
+The points below were not found by a proof. ✱35·89 and ✱81·23 are formalized here, and the points on them are also
+among the notes on ✱35 and ✱81 above. They came out of
 comparing the Gutenberg transcription (#78050) with Linsky's list of changes made in the second edition (B.
 Linsky, *The Evolution of Principia Mathematica*, 2011, p. 28), and reading each place in the 1910 print. How
 this was checked: an AI model read each place on the page images of the Wikimedia Commons scan
