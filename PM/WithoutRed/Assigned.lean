@@ -5,16 +5,12 @@ import PM.WithoutRed.Given
   "If our function contains no first-order function as apparent variable, we shall obtain a predicative function of x if we assign a value to
   φ!ẑ" (Introduction, p. 55); if it contains one, "the assignment of a value to φ!ẑ gives us a second-order function of x". The systems
   `sysOnIndividuals` (the second reading) and `sysWithin` (the third) do not grant F!(φ!ẑ, x) for every F (`not_assigned`). Here are two systems
-  that do (`assigned`), one to compare with each. As functions of individuals both grant formulas with apparent variables for individuals only,
-  F!(φ!ẑ, x) among them. Besides, by comprehension,
+  that do (`assigned`), `sysAssigned false` to compare with the first of these and `sysAssigned true` with the second. What they grant is said
+  in `adm1A` and `adm2A`.
 
-  `sysAssigned false`, for the second reading, grants matrices, as functions of φ!ẑ and x and as functions of functions;
-  `sysAssigned true`, for the third, grants as functions of φ!ẑ and x formulas with apparent variables for individuals only, and as functions of
-  functions those whose apparent variables the arguments presuppose (p. 57). So of functions of φ!ẑ and x it grants fewer than `sysWithin`.
-
-  What fails within the bound `IndividualsOnly .first` (PM/WithoutRed/EveryReading.lean) fails in both (`individualsOnly_assigned`), what fails
-  within `MatricesOnly` fails in the first (`matricesOnly_assigned`), and what is proved from matrices holds in both (`low_assigned`). What is
-  proved with apparent variables for individuals holds in the second (`presupposes_assigned`).
+  Both meet `IndividualsOnly .first` (`individualsOnly_assigned`), `Low false` (`low_assigned`) and `ForIndividuals`
+  (`forIndividuals_assigned`); the first meets `MatricesOnly` besides (`matricesOnly_assigned`), and the second `Presupposes .individuals`
+  (`presupposes_assigned`).
 -/
 namespace PM
 namespace WithoutRed

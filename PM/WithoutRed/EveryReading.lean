@@ -1,10 +1,9 @@
 import PM.WithoutRed.Exchange
 import PM.WithoutRed.Domain
 /-!
-  Propositions of ✱33, ✱37 and ✱38 that need an axiom of reducibility on every reading of "predicative" that
-  docs/REDUCIBILITY_MAP_RELATIONS.md compares: that is, wherever the predicative functions of individuals have no apparent variables but
-  individuals. Each is refuted in the structure of PM/WithoutRed/Exchange.lean, in which (∃y) . xRy, with y an individual, is always
-  given.
+  Propositions of ✱33, ✱37 and ✱38 that are no theorems on any of the three readings of "predicative" that docs/REDUCIBILITY_MAP_RELATIONS.md compares. They are
+  refuted under `IndividualsOnly` or `FirstOrderOnly` (PM/WithoutRed/Periodic.lean), in the structure of PM/WithoutRed/Exchange.lean, in which (∃y) . xRy, with y
+  an individual, is always given.
 
   "There is a class". For a relation R of an individual to a class, and a class κ of classes, R‘‘κ is x̂{(∃α) . α ∈ κ . xRα} (✱37·01).
   Its defining function has an apparent variable for classes, that is, for predicative functions, and x is an individual. PM names such
@@ -16,11 +15,11 @@ import PM.WithoutRed.Domain
     ✱37·351, ✱37·354       R‘‘κ and S‘‘κ are such classes.
     ✱37·71, ✱37·711        (Cnv‘R⃗)‘‘κ comes to ŷ{(∃α) . α ∈ κ . α = x̂(xRy)}, and likewise for R⃖.
     ✱37·712, ✱37·713       They ask for a γ such that κ = R⃗‘‘γ, or κ = R⃖‘‘γ. In the structure no given γ is such, for one κ and R.
-    ✱38·2, ✱38·22, ✱38·23  With a class for x, α ♀,, y is û{(∃x) . x ∈ α . u(♀y)x} (✱38·03). These three are refuted only where F!(x, φ!ẑ)
-                           is not granted as a function of x, F and φ being assigned, as on the second and the third reading. Where it is,
-                           ✱38·2 is a theorem for the ♀ of the refutation (`const_38_2_class`, PM/WithoutRed/RenamingMatrices.lean).
+    ✱38·2, ✱38·22, ✱38·23  With a class for x, α ♀,, y is û{(∃x) . x ∈ α . u(♀y)x} (✱38·03). These three are refuted under
+                           `FirstOrderOnly .second` only. For the ♀ of the refutation ✱38·2 is a theorem under another condition
+                           (`const_38_2_class`, PM/WithoutRed/RenamingMatrices.lean).
   PM has the first six from ✱37·35, ✱37·353, ✱37·65 and ✱37·66 by putting a relation of classes for one of the relations there. For
-  relations between individuals those four are theorems where apparent variables for individuals are granted.
+  relations between individuals those four are theorems on the second and the third reading.
 
   Identity of individuals. ✱38·1, ✱38·101, ✱38·11, ✱38·12, ✱38·13, ✱38·131, ✱38·21 and ✱38·24 fail for operations whose values are
   individuals. x♀ is the relation of u to y when u = x ♀ y (✱38·01), and by ✱13·01 `u = z` is `(φ) : φ!u . ⊃ . φ!z`, with an apparent
@@ -28,16 +27,16 @@ import PM.WithoutRed.Domain
   φ!x" (p. 54). In the structure no predicative function is true of the individual c alone, and for x ♀ y = c nothing has the relation
   x♀ to anything. The signs that PM names for ♀, ∩, ∪, | and the others, have classes and relations for values, not individuals.
 
-  Where the reading of F! is the first, that is, where matrices are predicative for functions of functions, ✱38·22, ✱38·23 and ✱38·3
-  fail for individuals too, with x ♀ y = y. ✱38·2 is not refuted there. The system of the second reading is within the bounds for both
-  readings of F!, so that all these propositions fail on it.
+  Under `FirstOrderOnly .first` ✱38·22, ✱38·23 and ✱38·3 fail for individuals too, with x ♀ y = y (`fails_38_22_first` and the like). The system of the second reading
+  meets both `IndividualsOnly .first` and `IndividualsOnly .second` (`individualsOnly_onIndividuals`, `individualsOnly_onIndividuals_second`), so that what is refuted
+  under either, or under `FirstOrderOnly` of either, fails on it.
 
   The letters of the propositions of ✱37 stand here for predicative functions, and so does α in ✱38. So the propositions fail as the
   library states them, for any function.
 
-  Statements about classes. If F!{x̂(xRy)} is granted as a function of y, for every F and R (PM/WithoutRed/Contexts.lean), ✱37·71·711·712·713 are theorems on the
-  third reading (`given_37_71` and the rest, PM/WithoutRed/Given.lean). All the others named here fail also then. They are refuted in the second structure of
-  PM/WithoutRed/Exchange.lean, under the weaker condition `FirstOrderOnly`.
+  Statements about classes. ✱37·71·711·712·713 are refuted under `IndividualsOnly`, and the others under the weaker `FirstOrderOnly`, in the second structure of
+  PM/WithoutRed/Exchange.lean. The systems for the readings meet the second also if statements about classes are granted besides as functions of individuals
+  (PM/WithoutRed/Contexts.lean). Then the four are theorems on the third reading (PM/WithoutRed/Given.lean).
 -/
 namespace PM
 namespace WithoutRed

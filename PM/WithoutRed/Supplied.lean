@@ -2,7 +2,7 @@ import PM.WithoutRed.Tableau
 import PM.WithoutRed.Selected
 import PM.Star37
 /-!
-  What a description in a premiss supplies, where matrices are granted (docs/REDUCIBILITY_MAP_RELATIONS.md).
+  What a description in a premiss supplies, under `Low false` (docs/REDUCIBILITY_MAP_RELATIONS.md).
 
   D, ᗡ, C, F, R⃗, R⃖ and R_∈ are relations (✱33·01 to ✱33·04, ✱32·01·02, ✱37·02), and by ✱21·08 `αDR` says two things: that the relation D is
   given, which is a proposition about D alone, and that `α = x̂{(∃y) . xRy}`. So where D‘R stands in a premiss, D is given, and then what is said of

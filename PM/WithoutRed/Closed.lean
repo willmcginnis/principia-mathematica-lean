@@ -9,19 +9,17 @@ import PM.WithoutRed.Contexts
   A product `R | S` and an image `R‘‘β` are formed with an apparent variable, `(∃y) . xRy . ySz` and `(∃y) . y ∈ β . xRy`. If predicative functions of
   individuals are matrices, neither need be given when R, S and β are; and most of what ✱34 and ✱37 say is false of a product or an image that is not.
 
-  A structure of this kind is given by a choice (`Choice`): which functions of one individual are predicative, and which of two. The choice has to be closed
-  under what a matrix can do (`Fit`): negation and conjunction, a function of one individual taken as one of two, the two arguments exchanged, one argument
-  assigned, and both arguments made the same. Every function of classes and of relations is there. Then all theorems of a system are true in
-  the structure, if its predicative functions of individuals are matrices (`MatrixIndividuals`), whatever functions of functions it grants (`sound`). In particular D, ᗡ, C and
-  R_∈ are given (`D_true`, …), so that what fails there fails for want of a class or a relation of individuals alone. If the choice contains every function of one
-  individual, it is enough that the functions of two are matrices (`sound_pairs`).
+  A structure of this kind is given by a choice (`Choice`): which functions of one individual are predicative, and which of two. The choice has to be closed under what a
+  matrix can do (`Fit`): negation and conjunction, a function of one individual taken as one of two, the two arguments exchanged, one argument assigned, and both arguments
+  made the same. Every function of classes and of relations is there. Then all theorems of a system that meets `MatrixIndividuals` are true in the structure (`sound`). In
+  particular D, ᗡ, C and R_∈ are given (`D_true`, …), so that what fails there fails for want of a class or a relation of individuals alone. If the choice contains every
+  function of one individual, `MatrixPairs` is enough (`sound_pairs`).
 
-  A second structure from the same choice (m = true; the first has m = false) has fewer functions of functions. A function of a class α of individuals is there
-  if it is built by negation and conjunction from the propositions `x ∈ α`, for some individuals x, or has the values of such a function (`Settled`); so with relations,
-  and with two of these for arguments. A function of α and an individual z may be built from `z ∈ α` and from chosen functions of z besides. A matrix is of this kind, and
-  it depends on the membership of finitely many individuals only. So a statement F!{x̂φ(x, y)}, F! being a matrix, comes to a matrix as a function of y, and
-  F!(x̂φ(x, y), z) to one as a function of y and z (`mc_good`), and the theorems of a system are true in this structure also if it grants such statements as
-  functions of individuals, functions of functions being matrices (`sound_contexts`). Here D, ᗡ, C and R_∈ are not given.
+  A second structure from the same choice (m = true; the first has m = false) has fewer functions of functions. A function of a class α of individuals is there if it is built
+  by negation and conjunction from the propositions `x ∈ α`, for some individuals x, or has the values of such a function (`Settled`); so with relations, and with two of these
+  for arguments. A function of α and an individual z may be built from `z ∈ α` and from chosen functions of z besides. A matrix is of this kind, and it depends on the
+  membership of finitely many individuals only. So a statement F!{x̂φ(x, y)}, F! being a matrix, comes to a matrix as a function of y, and F!(x̂φ(x, y), z) to one as a
+  function of y and z (`mc_good`), and the theorems of a system that meets `MatrixContexts` are true in this structure (`sound_contexts`). Here D, ᗡ, C and R_∈ are not given.
 
   PM/WithoutRed/NoProduct.lean and PM/WithoutRed/NoImage.lean make two choices.
 -/

@@ -2,10 +2,10 @@ import PM.WithoutRed.Given
 /-!
   ✱38·3, ✱38·22 and ✱38·23 for individuals on the third reading (docs/REDUCIBILITY_MAP_RELATIONS.md).
 
-  ♀ stands for any function of two individuals whose values are individuals and which respects identity: x = x′ . ⊃ . x ♀ y = x′ ♀ y, and
-  so for y; each of these is to be a theorem (PM/Star38.lean). By ✱37·01 the three propositions need `γ = α ♀,, y` as a predicative function of γ and y, and
-  by ✱38·02 that contains `(∃P) : P!(v, x) . ≡ᵥ,ₓ . v = x ♀ y : P!(u, x)`. The relation P! is there an apparent variable which neither γ nor y
-  presupposes, so the third reading does not grant the function as it is written. For every ♀ of the kind it is equivalent to one that it grants:
+  ♀ stands for any operation on individuals that meets `Double` (PM/Star38.lean). By ✱37·01 the three propositions need `γ = α ♀,, y` as a predicative
+  function of γ and y, and by ✱38·02 that contains `(∃P) : P!(v, x) . ≡ᵥ,ₓ . v = x ♀ y : P!(u, x)`. The relation P! is there an apparent variable which
+  neither γ nor y presupposes, so the third reading does not grant the function as it is written. For every ♀ of the kind it is equivalent to one that it
+  grants:
 
   1. Letters are of the notation, not of the logic. If p is a theorem, so is p with σx for every letter x for an individual, where σ takes on
      every letter as a value (`Renames`; `renames_within` for the system of the third reading).
@@ -17,11 +17,10 @@ import PM.WithoutRed.Given
   4. If there are only finitely many letters, there may be no such σ, and then `γ = α ♀,, y` is the sum of the products `y = c . γ = α ♀,, c`, c being each
      letter in turn (`someOf`).
 
-  The theorems are for every system that grants what the third reading does (`Presupposes`) and in which letters may be replaced, if there are endless
-  ones (`Relettered`). For the system of the third reading it is enough that the letters are of the kind of 2 or of 4 (`Letters`), and the numbers will
-  do (`letters_nat`). That a type is of the one kind or the other is no theorem here: it is so by classical reasoning with the axiom of choice. A system
-  that grants more and in which a letter is a name with axioms of its own is not covered. A letter may be replaced where what a system grants it grants
-  with other letters (`Carries`); PM/WithoutRed/RenamingMatrices.lean shows this for further systems.
+  The theorems are for every system that meets `Lettered`. The system of the third reading does if its letters meet `Letters` (`lettered_within`), and the
+  numbers do (`letters_nat`). That every type does is no theorem here: it is so by classical reasoning with the axiom of choice. A system that grants more
+  and in which a letter is a name with axioms of its own is not covered. `Carries` says when a letter may be replaced; PM/WithoutRed/RenamingMatrices.lean
+  shows this for further systems.
 -/
 namespace PM
 namespace WithoutRed

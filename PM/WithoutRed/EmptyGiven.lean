@@ -4,17 +4,17 @@ import PM.WithoutRed.ByHand
 /-!
   What becomes a theorem if statements about classes are granted as functions of individuals (docs/REDUCIBILITY_MAP_RELATIONS.md).
 
-  Suppose that `α = Λ` is given as a function of α: some predicative F! is true of the class Λ and of no other (`EmptyGiven`). If statements F!{ŷ(xRy)}
-  are granted as functions of x, then `ŷ(xRy) = Λ` is one, that is `∼(∃y) . xRy`. So the class x̂{(∃y) . xRy} is given for every predicative R, and
-  ŷ{(∃x) . xRy} in the same way. If they are granted also with formulas in the place of xRy, as functions of two individuals, and one within another, then `F!{ẑ∼φ(z, x)}` is
-  `(z) . φ(z, x)`, and everything is given that has apparent variables for individuals only: what the second reading grants besides matrices.
+  Suppose that `α = Λ` is given as a function of α: some predicative F! is true of the class Λ and of no other (`EmptyGiven`). Then F!{ŷ(xRy)} says `∼(∃y) . xRy`, and
+  F!{ẑ∼φ(z, x)} says `(z) . φ(z, x)`. So in a system that meets `ForContexts` the classes x̂{(∃y) . xRy} and ŷ{(∃x) . xRy} are given for every predicative R, and in one that
+  meets `ForStatements` everything of the kind `InIndividuals` and `InIndividuals2` is.
 
   Now D is defined by `α = x̂{(∃y) . xRy}` (✱33·01), and is given only if some predicative φ!(α, R) has the values of this identity (✱21·01). Put Λ̇ for R, and
   φ!(α, Λ̇) says of α that it is Λ. So a premiss with D‘R in it, which is false unless D is given, makes `α = Λ` given, and with it all of this. That
   is why some laws with D or ᗡ in a premiss need no axiom where such statements are granted (`EmptyGiven.of_D` and the like).
 
-  `provable_under`: if each case of comprehension in a system S' follows in S from a proposition H, then what S' proves follows in S from H. So a proof on
-  the second reading becomes one in S under the premiss that `α = Λ` is given (`ForStatements.under`), and one from the domains alone too (`ForContexts.under`).
+  `provable_under`: if each case of comprehension in a system S' follows in S from a proposition H, then what S' proves follows in S from H. So a theorem of `sysIndividuals`
+  is one of S under the premiss that `α = Λ` is given, if S meets `ForStatements` (`ForStatements.under`), and one of `sysDomains` if S meets `ForContexts`
+  (`ForContexts.under`).
 -/
 namespace PM
 namespace WithoutRed

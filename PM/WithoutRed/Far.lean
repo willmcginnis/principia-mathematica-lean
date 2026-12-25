@@ -2,20 +2,20 @@ import PM.WithoutRed.Entries
 import PM.WithoutRed.Supplied
 import PM.WithoutRed.Symbols
 /-!
-  Structures in which some relations between classes and relations are there and others are not, where comprehension is granted for matrices
-  only (docs/REDUCIBILITY_MAP_RELATIONS.md).
+  Structures in which some relations between classes and relations are there and others are not, for systems that meet `MatricesOnly`
+  (docs/REDUCIBILITY_MAP_RELATIONS.md).
 
   By ✱21·08 a proposition about D, ᗡ, C, F, R⃗, R⃖, R_∈, sg or gs says first that the relation is given: that some φ!(α̂, R̂) has the values of
   its defining function. In the structure of PM/WithoutRed/Entries.lean none of them is given, and many propositions hold there because neither
   side does. In the structures of this file one of them is given and another is not.
 
-  Here every function of individuals is predicative, whatever its values. Of the functions of classes, of relations and of classes of
-  relations, those are predicative that are in the end the same: for some n, they have one value for all that is far out to the degree n. What is
-  far out is chosen for each structure (`Far`): the classes {m}, m ≥ n, and Λ, for example. Then `α = Λ` is no predicative function of α, since
-  it is true of Λ and false of {m}, and `x ∈ α` is one, for every x, since x is no member of {m} for m > x. A function of two arguments has to
-  be in the end the same in each of them, the other being fixed, and in both together. What is written without apparent variables from functions
-  of this kind is of this kind (`written_local`, `written2_local`), if what is far out is so for each individual (`Fit`); so the theorems of a
-  system with comprehension for matrices are true in the structure, whatever functions of individuals the system grants (`sound`).
+  Here every function of individuals is predicative, whatever its values. Of the functions of classes, of relations and of classes of relations,
+  those are predicative that are in the end the same: for some n, they have one value for all that is far out to the degree n. What is far out is
+  chosen for each structure (`Far`): the classes {m}, m ≥ n, and Λ, for example. Then `α = Λ` is no predicative function of α, since it is true
+  of Λ and false of {m}, and `x ∈ α` is one, for every x, since x is no member of {m} for m > x. A function of two arguments has to be in the end
+  the same in each of them, the other being fixed, and in both together. What is written without apparent variables from functions of this kind
+  is of this kind (`written_local`, `written2_local`), if what is far out is so for each individual (`Fit`); so the theorems of a system that
+  meets `MatricesOnly` are true in the structure (`sound`).
 
   The proof is constructive, and "for some n" stands under a double negation throughout, as truth does in a `PStruct`.
 -/

@@ -4,9 +4,8 @@ import PM.WithoutRed.Supplied
   Laws of ✱31 to ✱37 for predicative letters, proved by hand (docs/REDUCIBILITY_MAP_RELATIONS.md). For these the program of
   PM/WithoutRed/Spare.lean and that of PM/WithoutRed/Tableau.lean find no proof within their limits.
 
-  Where matrices are granted: ✱31·51·52, since for each predicative relation there is its converse; ✱32·25·251, since
-  both sides say that the relation sg (or gs) is given and that A has the values by which it is defined; ✱34·42 and ✱35·71, since the relation described in the premiss is
-  that of the conclusion. Where apparent variables for individuals are granted besides in functions of individuals: ✱37·12.
+  Under `Low false`: ✱31·51·52, since for each predicative relation there is its converse; ✱32·25·251, since both sides say that the relation sg (or gs) is given and that
+  A has the values by which it is defined; ✱34·42 and ✱35·71, since the relation described in the premiss is that of the conclusion. Under `ForIndividuals`: ✱37·12.
 -/
 namespace PM
 namespace WithoutRed

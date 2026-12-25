@@ -4,9 +4,8 @@ import PM.WithoutRed.RenamingMatrices
   ✱38·2 where classes and relations may stand for arguments (`withClasses`, PM/WithoutRed/Classes.lean; docs/REDUCIBILITY_MAP_RELATIONS.md): for individuals, and for a class x
   and a predicative α where x ♀ y is one individual (`classes_38_2_class`).
 
-  As in PM/WithoutRed/RenamingMatrices.lean the proposition is about each ♀ that meets the condition of ✱38 in the system itself, and `matrices_38_2` asks that the system prove with
-  other letters for the individuals what it proves. A formula of `ClassForm` with σx for each letter x is again such a formula (`ClassForm.ren`). So the system of the first reading
-  has the property with these formulas too.
+  As in PM/WithoutRed/RenamingMatrices.lean the proposition is about each ♀ that meets the condition of ✱38 in the system itself, and `matrices_38_2` asks for `LetteredLow`. A
+  formula of `ClassForm` with σx for each letter x is again such a formula (`ClassForm.ren`). So the system of the first reading has the property with these formulas too.
 -/
 namespace PM
 namespace WithoutRed

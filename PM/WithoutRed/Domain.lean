@@ -7,16 +7,15 @@ import PM.Star37
   The domain of a relation (docs/REDUCIBILITY_MAP_RELATIONS.md). Is the class x̂{(∃y) . xRy} given by a predicative function, and is the
   relation D by which PM describes it as D‘R?
 
-  The defining function of the class has an apparent variable for individuals. Where matrices only are granted as predicative (✱12, p. 172), no
-  predicative function need have its values (`not_12_1_dom`), and a term that has the relation R to something need not be a member of
-  the class (`not_20_3_dom`). Where apparent variables for individuals are granted too (Introduction, pp. 54 and 57), some predicative function
-  has them (`dom_given`).
+  The defining function of the class has an apparent variable for individuals. Under `MatrixIndividuals` no predicative function need have its
+  values (`not_12_1_dom`), and a term that has the relation R to something need not be a member of the class (`not_20_3_dom`). Under
+  `Presupposes .individuals` some predicative function has them (`dom_given`).
 
   PM's proposition ✱33·13, `x ∈ D‘R . ≡ . (∃y) . xRy`, asks for more. D‘R is the class that has the relation D to R (✱30·01), D is a relation of
   a class to a relation (✱33·01), and `α = x̂{(∃y) . xRy}` has to be a predicative function of α and R. For a predicative R it is a theorem if
-  both are granted (`dom_33_13`). It fails if either is granted for matrices only, whatever is granted of the other: if functions of
-  individuals are matrices (`not_33_13_individuals`), and if functions of functions are (`not_33_13_functions`). All this is for
-  relations between individuals. For a relation of individuals to functions see PM/WithoutRed/EveryReading.lean (`not_33_13_to_functions`).
+  both are granted (`dom_33_13`). It fails under `MatrixIndividuals` (`not_33_13_individuals`) and under `MatricesOnly` (`not_33_13_functions`).
+  All this is for relations between individuals. For a relation of individuals to functions see PM/WithoutRed/EveryReading.lean
+  (`not_33_13_to_functions`).
 -/
 namespace PM
 namespace WithoutRed

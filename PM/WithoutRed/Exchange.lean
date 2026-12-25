@@ -2,14 +2,9 @@ import PM.WithoutRed.Periodic
 import PM.WithoutRed.Limit
 import PM.WithoutRed.Symbols
 /-!
-  A structure for the systems in which a predicative function of individuals has apparent variables for individuals at most
-  (docs/REDUCIBILITY_MAP_RELATIONS.md). PM/WithoutRed/EveryReading.lean shows with it that some propositions of ✱37 and ✱38 fail on
-  each of the three readings of "predicative" that the page compares.
-
-  Comprehension. `IndividualsOnly r S` (PM/WithoutRed/Periodic.lean): the system S has neither ✱12·1 nor ✱12·11, and counts as
-  predicative, among the functions of individuals, only formulas built by ∼, ∨ and quantifiers over individuals from predicative
-  function variables. On the first reading of F! a function of an individual and a function is limited in the same way for each value
-  of the function; on the second it is not limited. What S admits as a function of functions only is not limited on either.
+  A structure for the systems that meet `IndividualsOnly` or `FirstOrderOnly` (PM/WithoutRed/Periodic.lean; docs/REDUCIBILITY_MAP_RELATIONS.md).
+  PM/WithoutRed/EveryReading.lean shows with it that some propositions of ✱37 and ✱38 fail on each of the three readings of "predicative" that the page
+  compares.
 
   The structure. The individuals are those of PM/WithoutRed/Limit.lean: c, a₀, a₁, a₂, … and b₀, b₁, b₂, …. A `Corr` is a
   correspondence between individuals: c and the aₙ correspond to themselves, and from some n on to one another; the bₙ correspond
@@ -22,7 +17,8 @@ import PM.WithoutRed.Symbols
   A second structure has only those correspondences in which each bₙ corresponds to itself (s = false; the first has s = true). There a class of bₙ is always
   given, and more besides: a statement F{x̂φ(x, y)} about a class, as a function of y, has the property if φ has it, whatever F is (`Firm.ctx`). For then the
   classes x̂φ(x, y) and x̂φ(x, y') are the same if y and y' correspond, as x corresponds to itself; in the first structure they would only correspond, and F may
-  tell them apart. So what fails in the second fails also in systems that grant such statements (`FirstOrderOnly`, `sound_contexts`).
+  tell them apart. So the theorems of a system that meets `FirstOrderOnly` are true in the second (`sound_contexts`), and those of one that meets
+  `IndividualsOnly` in both (`sound`).
 
   Identity is identity (`holds_ident`). So PM/WithoutRed/Symbols.lean says what the symbols for classes and relations come to there.
 -/

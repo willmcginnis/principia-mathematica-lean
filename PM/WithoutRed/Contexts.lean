@@ -3,22 +3,13 @@ import PM.WithoutRed.Entries
 /-!
   Statements about the class x̂(xRy), as functions of y (docs/REDUCIBILITY_MAP_RELATIONS.md).
 
-  F!{x̂(xRy)} is by ✱20·01 `(∃θ) : θ!x . ≡ₓ . xRy : F!(θ!ẑ)`. So it has an apparent function θ, and on none of the three readings is it a predicative
-  function of y. But F!(R!(x̂, y)), with the function R!(x̂, y) itself for the argument of F!, has no apparent variable if F! and R! are matrices, and is then a matrix in
-  y by the definition on p. 169. The two have the same value if F! does not tell apart functions that have the same values, as is so of what is said of classes. An
-  argument is always a letter in this library, so that only the first can be written in it.
+  F!{x̂(xRy)} is by ✱20·01 `(∃θ) : θ!x . ≡ₓ . xRy : F!(θ!ẑ)`, with an apparent function θ. Why such statements are granted is said on the page.
 
-  `withContexts S` is the system that grants what S grants, and besides F!{x̂(xRy)} as a function of y and F!{ŷ(xRy)} as a function of x, for all predicative F and
-  R between individuals. `withStatements S` grants more: as functions of one and of two individuals all formulas built by ∼ and ∨ from elementary propositions, φ!x,
-  R!(x, y) and F!{ẑφz}, where F is a function of one argument and φz again such a formula, with one more place (`St`). PM/WithoutRed/Classes.lean has a third extension, for
-  the first two readings, in which such formulas are granted as functions of classes, relations and functions too. This file says within which bounds the first two are if S is
-  one of the systems for the readings. A proposition that fails within such a bound then fails also if these statements are granted.
+  `withContexts S` and `withStatements S` grant what S grants, and such statements besides: those of `Context`, and those of `St`. PM/WithoutRed/Classes.lean has a third
+  extension. This file says which conditions the first two meet if S is one of the systems for the readings. A proposition that fails under such a condition then fails also if
+  these statements are granted.
 
-  `MatricesOnly` puts no limit on functions of individuals, and `FirstOrderOnly` (PM/WithoutRed/Periodic.lean) counts these statements among the functions that it
-  allows, with any F and with a formula in the place of xRy. `MatrixContexts` is for the first reading. It allows as functions of one or of two individuals the formulas
-  that ∼ and ∨ build from elementary propositions, predicative functions of the individuals, and F{A} and F{A, B}, F being a matrix, where such a formula with further places
-  for individuals defines the class or the relation A or B (`Mc false`); and as functions of functions matrices. `MatrixPairs`, for the first reading and `withContexts`, puts no
-  limit on functions of one individual, nor on functions of functions; of two individuals only matrices are allowed.
+  `MatrixContexts` and `MatrixPairs` are two such conditions for the first reading; the first is about the formulas of `Mc`.
 -/
 namespace PM
 namespace WithoutRed

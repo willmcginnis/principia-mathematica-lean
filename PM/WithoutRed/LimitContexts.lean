@@ -2,8 +2,8 @@ import PM.WithoutRed.NoImage
 import PM.WithoutRed.Refute
 import PM.WithoutRed.EveryReading
 /-!
-  What the program of PM/WithoutRed/Refute.lean refutes in the structure of PM/WithoutRed/Limit.lean, refuted where statements about classes and relations are
-  granted as functions of individuals (docs/REDUCIBILITY_MAP_RELATIONS.md).
+  What the program of PM/WithoutRed/Refute.lean refutes in the structure of PM/WithoutRed/Limit.lean, refuted under `MatrixContexts` (PM/WithoutRed/Contexts.lean)
+  (docs/REDUCIBILITY_MAP_RELATIONS.md).
 
   The program looks for values of the letters and for facts of that structure from which ∼p follows by ✱1 to ✱11 and with comprehension for matrices. The facts are
   about individuals, and about classes and relations of individuals: that the relation of each aₙ to its bₙ is given, that what stands in it to something is not, and so

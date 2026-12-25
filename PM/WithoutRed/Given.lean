@@ -1,8 +1,7 @@
 import PM.WithoutRed.EveryReading
 /-!
-  Propositions of ✱37 and ✱38 for predicative letters and individuals, proved where formulas with apparent variables for individuals and
-  for predicative functions of individuals are granted (`Presupposes`, PM/WithoutRed/Presupposed.lean; docs/REDUCIBILITY_MAP_RELATIONS.md).
-  The programs do not find proofs of them within their limits. No axiom of reducibility is used.
+  Propositions of ✱37 and ✱38 for predicative letters and individuals, proved under `Presupposes` (PM/WithoutRed/Presupposed.lean;
+  docs/REDUCIBILITY_MAP_RELATIONS.md). The programs do not find proofs of them within their limits. No axiom of reducibility is used.
 
   The proofs do not follow PM's. Each symbol for a class or a relation is brought to a formula without symbols, by the definitions, and what
   is left is proved by the logic of ✱1 to ✱11 (`byLogic%`). ✱20·01 and ✱21·08 eliminate a symbol by way of a predicative function that has
@@ -14,8 +13,9 @@ import PM.WithoutRed.EveryReading
   With a relation of classes R in place of one between individuals, R‘‘κ is a class of individuals whose defining function has an apparent
   class. That is why ✱37·352 is a theorem here, and ✱37·351 and ✱37·354 are not (PM/WithoutRed/EveryReading.lean).
 
-  ✱37·71·711·712·713 fail there as well. The last section proves them for the κ and R for which κ!{x̂(xRy)} is given as a function of y, or, with
-  R⃖ for R⃗, κ!{ŷ(xRy)} as a function of x.
+  ✱37·71·711·712·713 fail there as well. The last section but one proves them for the κ and R for which κ!{x̂(xRy)} is given as a function of y,
+  or, with R⃖ for R⃗, κ!{ŷ(xRy)} as a function of x. ✱38·1 fails there for an operation on individuals; the last section proves it for ∩ between
+  predicative classes of individuals.
 
   `ident_laws` has all that is used of the identity of individuals. Where x = y is `(φ) : φ!x . ⊃ . φ!y` and x is an individual, x = a is not
   granted as a function of x; identity is still reflexive, symmetrical and transitive, by matrices.
@@ -1068,6 +1068,24 @@ theorem given_37_713 (hs : Rep1 S fun x => cls (fun y => .app2 R x y) fun θ => 
     QThm S (iff (clsApp κ ⊂ (pf2 R)⃖ ʻʻ pf β) (clsEx fun γ => QF.and (γ ⊂ pf β) (clsClsEq (clsApp κ) ((pf2 R)⃖ ʻʻ γ)))) :=
   arrow_sub (G := fun y x => relHolds x (pf2 R) y) (N := fun y x => .app2 R x y) (fun y x => holds_letter R x y) hS (given% hS)
     (fun _ => given% hS) β κ hs
+end
+
+/-! ## ✱38·1 for ∩ between classes of individuals -/
+section
+open Arg (Sym)
+open Exchange (I K)
+/-- ✱38·1 `γ(α∩)β . ≡ . γ = α ∩ β`, ∩ standing for ♀, for predicative classes of individuals. For an operation on individuals ✱38·1 fails on the
+    third reading (`fails_38_1`, PM/WithoutRed/EveryReading.lean). -/
+theorem inter_38_1 (hS : Presupposes .individuals S) (α β γ : V (Ty.pred1 .ind)) :
+    QThm S (iff (symHolds (k := K) (l := K) (Arg.app K γ) (opLeft (k := K) (l := K) (m := K) (fun a b => a ∩ b) (Arg.app K α)) (Arg.app K β))
+      (symEq (k := K) (Arg.app K γ) (pf α ∩ pf β : V .ind → QF V))) :=
+  let W (c b : V .ind → QF V) : QF V := clsEq c (pf α ∩ b)
+  have m (b : V (Ty.pred1 .ind)) (x : V .ind) : QThm S (iff ((pf α ∩ pf b : V .ind → QF V) x) (QF.and (.app1 α x) (.app1 b x))) :=
+    qandIffCongr (spared_20_3 α x) (spared_20_3 b x)
+  have e (c b : V (Ty.pred1 .ind)) : QThm S (iff (W (pf c) (pf b)) (fiff (pf c) fun x => QF.and (.app1 α x) (.app1 b x))) :=
+    qiffTrans (clsEq_rep hS.low (pf c) _ (rep1_var c)) (iff_all' _ _ fun x => iff_right_congr (m b x))
+  holdsCC (W := W) (fun b θ χ => ext_of (e θ b) (e χ b) (byLogic% 10000)) (fun c θ χ => ext_of (e c θ) (e c χ) (byLogic% 10000))
+    (rep2_congr _ _ e (given% hS)) γ β
 end
 end WithoutRed
 end PM

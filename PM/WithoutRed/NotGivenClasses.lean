@@ -1,7 +1,7 @@
 import PM.WithoutRed.NotGiven
 /-!
-  Propositions of ✱32 and ✱37 that are no theorems when comprehension is granted for matrices only, the second of three files: those about R⃗, R⃖
-  and R_∈ for one relation R of individuals, and about classes of classes formed with them.
+  Propositions of ✱32 and ✱37 that are no theorems under `MatricesOnly`, the second of three files: those about R⃗, R⃖ and R_∈ for one relation R of
+  individuals, and about classes of classes formed with them.
 
   In structure B the class of 0 alone and the classes of 0 and m + 1, m ≥ n, are far out. A function of α and y that is true of the first and of
   none of the others is not in the end the same; so R⃗ is not given if R⃗‘y is the class of 0 alone for some y, and it is given if it is so for no y

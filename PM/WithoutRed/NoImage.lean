@@ -1,8 +1,8 @@
 import PM.WithoutRed.Closed
 import PM.WithoutRed.NotGiven
 /-!
-  Propositions of ✱37 that are no theorems when predicative functions of individuals are matrices, because the image `R‘‘β` of a class that is given, by a
-  relation that is given, need not be given: the second of two files (docs/REDUCIBILITY_MAP_RELATIONS.md).
+  Propositions of ✱37 that are no theorems under `MatrixIndividuals`, because the image `R‘‘β` of a class that is given, by a relation that is given, need not be
+  given: the second of two files (docs/REDUCIBILITY_MAP_RELATIONS.md).
 
   The classes and relations are those of the structure of PM/WithoutRed/Limit.lean. The individuals are c, a₀, a₁, … and b₀, b₁, …, and a function of one of them
   is predicative if from some k on it has one value for c and all aₖ (`C`).
@@ -11,9 +11,8 @@ import PM.WithoutRed.NotGiven
   given (`not_dom_M`). So `x ∈ M‘‘V` is false for every x, where `(∃y) . x = M‘y` is not. The propositions of ✱37·6 to ✱37·69, on relations R for which R‘y
   exists for every y in question, fail for this relation; for ✱37·65 another is taken.
 
-  Fourteen are refuted also for systems that grant statements about classes and relations as functions of individuals (`MatrixContexts`). The other six have D or
-  ᗡ in a premiss, or R_∈ on one side (✱37·12). That has to be given for the premiss, or the side, to be true, and they are theorems where F!{x̂(xRy)} is
-  granted as a function of y (PM/WithoutRed/WithContexts.lean).
+  Fourteen are refuted also under `MatrixContexts`. The other six have D or ᗡ in a premiss, or R_∈ on one side (✱37·12). That has to be given for the premiss, or
+  the side, to be true, and they are theorems under `ForContexts` (PM/WithoutRed/WithContexts.lean).
 -/
 namespace PM
 namespace WithoutRed

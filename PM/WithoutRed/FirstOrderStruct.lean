@@ -3,9 +3,9 @@ import PM.WithoutRed.EveryReading
 /-!
   A structure in which the predicative functions of classes and relations of individuals are defined by first-order formulas (docs/REDUCIBILITY_MAP_RELATIONS.md).
 
-  A class or a relation of individuals is there if a formula of PM/WithoutRed/FirstOrderFormulas.lean defines it, and a predicative function of classes and relations of individuals if
-  such a formula with places for them defines it. What a system within the bound `IndividualClasses` (PM/WithoutRed/Classes.lean) proves is true here (`FirstOrder.sound`). The systems
-  of the first and of the second reading, with classes and relations of individuals for the arguments of their predicative functions, are within it.
+  A class or a relation of individuals is there if a formula of PM/WithoutRed/FirstOrderFormulas.lean defines it, and a predicative function of classes and relations of individuals
+  if such a formula with places for them defines it. What a system within the bound `IndividualClasses` (PM/WithoutRed/Classes.lean) proves is true here (`FirstOrder.sound`).
+  `withClasses sysMatrices` and `withClasses sysOnIndividuals` are within it (`individualClasses_matrices`, `individualClasses_onIndividuals`).
 -/
 namespace PM
 namespace WithoutRed

@@ -4,29 +4,18 @@ import PM.WithoutRed.NotGiven
 /-!
   Classes and relations of individuals for the arguments of predicative functions (docs/REDUCIBILITY_MAP_RELATIONS.md): what is granted, and what follows from it.
 
-  A matrix is a function without apparent variables (✱12, p. 169). For a given y, R!(x̂, y) is an elementary function of x; and F!(R!(x̂, y)), if F! is a matrix, has no apparent
-  variable either and so is a matrix in y. In this library an argument is always a letter, so that F!(R!(x̂, y)) itself cannot be written. What can be written is F!{x̂(xRy)}: by
-  ✱20·01 it says that F! is true of some predicative function with the values of R!(x̂, y). The two have the same value if F! has the same value for functions that are true of
-  the same things. If not, F!{x̂(xRy)} can be true and F!(R!(x̂, y)) false (p. 78); what becomes of ✱37·712 and ✱37·713 if the second is granted and not the first is in
-  PM/WithoutRed/Twofold.lean.
+  Why they are granted is said on the page. An argument is always a letter in this library. So F!(R!(x̂, y)), with the function R!(x̂, y) itself for the argument, cannot be
+  written, and F!{x̂(xRy)} stands in its place; what becomes of ✱37·712 and ✱37·713 if the first is granted and not the second is in PM/WithoutRed/Twofold.lean.
 
-  `withClasses S` is the system that grants what S grants and, besides, such statements as predicative functions: as functions of one and of two arguments of any types, the formulas
-  that ∼ and ∨ build from elementary propositions, φ!x, R!(x, y), F!A and F!(A, B), where each of A and B is an argument, something given, or the class or the relation of individuals
-  that such a formula with further places for individuals defines (`ClassForm`). So F!{x̂(xRy)} is granted as a function of R and as one of F too, and not only as a function of y,
-  as it is in `withContexts S` and `withStatements S` (PM/WithoutRed/Contexts.lean). What is proved in these is proved here (`withStatements_classes`). No quantifier is written in
-  such a formula, though the sign for a class or a relation in it stands for an expression with an apparent function (✱20·01, ✱21·01).
+  `ClassForm` is the kind of formula, and `withClasses S` grants these formulas and what S grants. What is proved in `withContexts S` and `withStatements S`
+  (PM/WithoutRed/Contexts.lean) is proved here (`withStatements_classes`).
 
-  Since A may be given, F!(φ!ẑ, x) as a function of x, F and φ being assigned, is among the formulas. That is no statement about a class. The system of the first reading grants it
-  without them, and that of the second does not (`not_assigned`, PM/WithoutRed/Assigned.lean).
+  `ForClasses` is what the proofs ask of a system, and `ClassesOnly` and `IndividualClasses` are what the refutations allow it. The systems of the first and of the second reading
+  with these formulas meet all three. So what is proved from the first is a theorem in both, and what is refuted from the second or from the third is a theorem in neither.
 
-  `ForClasses S` says that S grants matrices and these formulas. `ClassesOnly S` says that S has neither ✱12·1 nor ✱12·11 and that, where an argument is a function, it counts nothing
-  else as predicative. `IndividualClasses S` says besides that S counts as predicative, where individuals are the arguments, nothing but such formulas and formulas with apparent
-  variables for individuals. The systems of the first and of the second reading with these formulas meet all three. So what is proved from the first is a theorem in both, and what is
-  refuted from the second or from the third is a theorem in neither.
-
-  If `α = Λ` is given as a function of α (`EmptyGiven`), then what is proved with apparent variables for individuals is proved with these formulas too (`ForClasses.under`): for
-  `(z) . φ(z, …)` says that ẑ∼φ(z, …) is Λ, and so does F!{ẑ∼φ(z, …)} for the F! that is true of Λ alone. And `α = Λ` is given as soon as D, ᗡ, C or F is given for
-  relations between individuals, or R⃗, R⃖ or R_∈ for one such relation R (`EmptyGiven.of_F` and the like).
+  If `α = Λ` is given as a function of α (`EmptyGiven`), then every theorem of `sysWithin .individuals` is proved with these formulas too (`ForClasses.under`): for `(z) . φ(z, …)`
+  says that ẑ∼φ(z, …) is Λ, and so does F!{ẑ∼φ(z, …)} for the F! that is true of Λ alone. And `α = Λ` is given as soon as D, ᗡ, C or F is given for relations between individuals,
+  or R⃗, R⃖ or R_∈ for one such relation R (`EmptyGiven.of_F` and the like).
 -/
 namespace PM
 namespace WithoutRed

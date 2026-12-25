@@ -7471,6 +7471,7 @@ import PM
 #print axioms PM.WithoutRed.given_37_711
 #print axioms PM.WithoutRed.given_37_712
 #print axioms PM.WithoutRed.given_37_713
+#print axioms PM.WithoutRed.inter_38_1
 #print axioms PM.WithoutRed.matrixIndividuals_matrices
 #print axioms PM.WithoutRed.matrixIndividuals_built
 #print axioms PM.WithoutRed.Limit.at_is

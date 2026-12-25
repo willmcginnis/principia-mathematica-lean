@@ -2,17 +2,16 @@ import PM.WithoutRed.Absent
 import PM.WithoutRed.Tableau
 import PM.WithoutRed.Limit
 /-!
-  Meta code that refutes a proposition where comprehension is granted for matrices only (docs/REDUCIBILITY_MAP_RELATIONS.md), by
-  the structure of PM/WithoutRed/Entries.lean. It is not part of any argument: it builds a proof term, and Lean's kernel checks
-  the term.
+  Meta code that refutes a proposition under `MatricesOnly` (docs/REDUCIBILITY_MAP_RELATIONS.md), by the structure of
+  PM/WithoutRed/Entries.lean. It is not part of any argument: it builds a proof term, and Lean's kernel checks the term.
 
   `(∃φ) : ψ(α, R) . ≡ . φ!(α, R) : f(φ!)` stands in a proposition for f(α̂R̂ψ(α, R)), by ✱21·08. Where ψ(α, R) is an identity
   α = x̂(…), no φ will do in the structure (PM/WithoutRed/Absent.lean), and the whole is put false. The class and the relation of
   everything, or of nothing, are put for the letters. What is left is simplified, and its negation derived.
 
-  `LimitR` does the same with the structure of PM/WithoutRed/Limit.lean, where functions of functions are all there, and
-  `(∃y) . xRy` has the values of no predicative function of x for the relation `pairs`. A class or relation context whose
-  defining function is true of every aₙ and not of c is put false.
+  `LimitR` does the same under `MatrixIndividuals` with the structure of PM/WithoutRed/Limit.lean, where functions of functions
+  are all there, and `(∃y) . xRy` has the values of no predicative function of x for the relation `pairs`. A class or relation
+  context whose defining function is true of every aₙ and not of c is put false.
 
   A failure means only that nothing was found.
 -/

@@ -8,22 +8,19 @@ import PM.WithoutRed.Constant
   that is the totality of individuals, so that `(∃y) . xRy` is a predicative function of x; for φ!ẑ it is that of the
   individuals too, and that of the functions φ!ẑ. By pp. 172 and 175 a predicative function has no apparent variable at all.
 
-  `Frm V Γ` is a formula written out: built by ∼, ∨ and quantifiers from elementary propositions and applications, a term
-  being a place, one for each type in Γ, or a variable of V. Its value at values for the places is `Frm.den`. So no such
+  `Frm` is a formula written out, with places; `Frm.Ok` limits it, and `Apparent` says which apparent variables it may have; `Within`
+  and `Within2` say of a function that it is such a formula. What these grant is read off them in the second part of the page. No such
   formula compares variables, and it is one formula for all values of its apparent variables.
 
-  Which apparent variables a function may have (`Apparent`) is said by the types of its arguments: individuals only; those that an
-  argument presupposes, as p. 57 has it, which are of the type of an argument, or of the type of an argument of such a one, and so on
-  down to individuals (`brings`); or, more widely, all of no higher order than an argument, since p. 56 goes by order.
+  Of the three collections in `Apparent`, `presupposed` follows p. 57, and `orders`, which is wider, p. 56, where PM goes by order.
 
-  `Frm.Ok P n` limits a formula as a function of arguments of order n at most: P says of what types its apparent variables may be. What
-  is applied is of order n + 1 at most, and predicative if it is applied to a place. So F!(φ!ẑ, x), as a function of an individual
-  x, is left out, and what is proved with these formulas holds on both readings of F! (docs/REDUCIBILITY_MAP.md).
+  F!(φ!ẑ, x), as a function of an individual x, is left out. So what is proved with these formulas holds on both readings of F!
+  (docs/REDUCIBILITY_MAP.md).
 
-  `Presupposes w S`: the system S has comprehension at least for these. The style of the Introduction with real variables at
-  their own order has it (`presupposes_lowestOrder`), and so has `sysWithin w`, which grants exactly these. That system is
-  within the bounds under which propositions are shown to fail at a letter and at `x = a` (`writtenOnly_within`,
-  `firstOrderOnly_within`), and within that of PM/WithoutRed/Exchange.lean (`individualsOnly_within`).
+  `Presupposes w` is what the proofs ask of a system, and `sysWithin w` grants just that. The style of the Introduction with real
+  variables at their own order has it too (`presupposes_lowestOrder`). `sysWithin w` meets `WrittenOnly`, `FirstOrderOnly` and
+  `IndividualsOnly`, under which propositions are shown to fail (`writtenOnly_within`, `firstOrderOnly_within`,
+  `individualsOnly_within`).
 -/
 namespace PM
 namespace WithoutRed

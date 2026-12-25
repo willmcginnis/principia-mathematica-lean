@@ -1,23 +1,16 @@
 import PM.WithoutRed.Written
 import PM.WithoutRed.Struct
 /-!
-  ✱12·1 and ✱12·11 fail at `x = a`, that is at `(φ) : φ!x . ⊃ . φ!a`, with comprehension for the matrices that the reading
-  admits (all, on the first) and with apparent variables for individuals admitted besides (docs/REDUCIBILITY_MAP.md). PM gives this function of x as one that
-  "is not a function of the form φ!x" (p. 54), and as a second-order function that "we shall not call predicative"
-  (p. 171).
+  ✱12·1 and ✱12·11 fail at `x = a`, that is at `(φ) : φ!x . ⊃ . φ!a`, under `FirstOrderOnly` (docs/REDUCIBILITY_MAP.md). PM gives this function of x as one
+  that "is not a function of the form φ!x" (p. 54), and as a second-order function that "we shall not call predicative" (p. 171).
 
-  Comprehension. `Fi r` admits a formula with places for k individuals: built by ∼, ∨ and quantifiers over individuals from
-  elementary propositions and from predicative function variables applied to the places and to anything else. `Fo r` admits
-  besides a class context `f{ẑφ(z, …)}`, with places in the function that defines the class.
-  `FirstOrderOnly r S`: the system S has neither ✱12·1 nor ✱12·11, and counts as predicative, among the functions of
-  individuals, only formulas of `Fo r`; `IndividualsOnly r S`: only those of `Fi r`. So both of PM's accounts of a predicative
-  function of an individual are covered: a matrix (p. 172), and a function with no apparent variables but individuals (pp. 54, 57).
+  Comprehension. `Fi r` is the kind of formula of which `IndividualsOnly r` speaks, and `Fo r`, which has class contexts besides, that of `FirstOrderOnly r`.
+  So both of PM's accounts of a predicative function of an individual are covered: a matrix (p. 172), and a function with no apparent variables but
+  individuals (pp. 54, 57).
 
-  The reading r says what F! stands for in F!(φ!ẑ, x). On the first it stands for matrices (pp. 171 to 173), and then
-  F!(φ!ẑ, x) is a predicative function of x when F and φ are assigned (p. 55). On the second F! may have apparent
-  variables of its own (p. 56), and then it need not be. So `Fi .second` and `Fo .second` leave F!(φ!ẑ, x) out, and the bounds
-  for the second put none on what is admitted as a function of φ!ẑ and x. What S admits as a function of
-  functions only, or at a type that is not predicative, is not restricted on either.
+  The reading r says what F! stands for in F!(φ!ẑ, x). On the first it stands for matrices (pp. 171 to 173), and then F!(φ!ẑ, x) is a predicative function of
+  x when F and φ are assigned (p. 55). On the second F! may have apparent variables of its own (p. 56), and then it need not be. So `Fi .second` and
+  `Fo .second` leave F!(φ!ẑ, x) out.
 
   The structure. The individuals are the natural numbers, and a predicative function of numbers is periodic (`local1_num`),
   one of two numbers with a common period for both. On the first reading one of a number and a function has a period in the

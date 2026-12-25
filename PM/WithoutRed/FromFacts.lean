@@ -6,10 +6,10 @@ import PM.WithoutRed.Supplied
   kernel checks the term.
 
   A structure is known by facts that are true in it: that D is not given and F is, that R is the universal relation, that a certain class of classes is given
-  by no predicative function. `refutes% c e` derives e ⊃ ∼p for the proposition p of the name c, its letters being predicative and for
-  individuals, and a formula e in these letters: p and e are simplified by `norm` (PM/WithoutRed/Spare.lean), with what a description by D, C, R⃗ or R_∈
-  makes given (PM/WithoutRed/Supplied.lean), and the rest is proved by ✱1 to ✱11 (PM/WithoutRed/Tableau.lean). So the derivation holds in every
-  system that grants matrices, and the facts alone are about the structure.
+  by no predicative function. `refutes% c e` derives e ⊃ ∼p for the proposition p of the name c, its letters being predicative and for individuals, and a
+  formula e in these letters: p and e are simplified by `norm` (PM/WithoutRed/Spare.lean), with what a description by D, C, R⃗ or R_∈ makes given
+  (PM/WithoutRed/Supplied.lean), and the rest is proved by ✱1 to ✱11 (PM/WithoutRed/Tableau.lean). So the derivation holds in every system that meets
+  `Low false`, and the facts alone are about the structure.
 
   `byFacts%` proves in the same way a formula that is written out.
 -/

@@ -9,9 +9,7 @@ import PM.WithoutRed.EveryReading
   true or false. That x ♀ y exists, and is the same for identical x and for identical y, is a theorem of every system that grants matrices
   (`double_op`).
 
-  Comprehension. `UpToTwo S`: the system S grants matrices, and as predicative functions of arguments of order 2 at most only formulas
-  whose apparent variables are of no higher order than an argument. What it grants of arguments of higher order is not limited. The
-  systems of the third reading are such (`upToTwo_within`).
+  The condition is `UpToTwo`. The systems `sysWithin` meet it (`upToTwo_within`).
 
   The structure. There is one individual. A function of one argument has a number besides its values, so that there are many functions
   with the same values: ✱13·01 tells them apart, and ✱20·01 does not. A `Corr` (PM/WithoutRed/Exchange.lean) permutes the numbers of

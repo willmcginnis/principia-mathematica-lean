@@ -1,16 +1,16 @@
 import PM.WithoutRed.Classes
 /-!
-  What becomes a theorem where classes and relations of individuals may stand for arguments (`ForClasses`, PM/WithoutRed/Classes.lean; docs/REDUCIBILITY_MAP_RELATIONS.md).
+  What becomes a theorem under `ForClasses` (PM/WithoutRed/Classes.lean; docs/REDUCIBILITY_MAP_RELATIONS.md).
 
-  Either `α = Λ` is given as a function of α, or it is not. If it is, every proposition follows that is a theorem where apparent variables for individuals are granted
-  (`ForClasses.under`). If it is not, then neither D, ᗡ, C and F nor R⃗, R⃖ and R_∈ for any R are given: no description of D‘R, R⃗‘y and the like is true, and from that some
-  propositions follow too (`withoutEmpty`). `classes% q` looks for a proof of the proposition of q in both cases and puts the two together. The map's program
-  (scripts/reducibility_map/) does so for every proposition concerned. Here are the four for which it finds no proof, ✱37·24, ✱37·355, ✱37·712 and ✱37·713: in the first case they need
-  apparent variables for individuals and these classes in one formula (`ForClasses.under_both`).
+  Either `α = Λ` is given as a function of α, or it is not. If it is, every theorem of `sysWithin .individuals` follows (`ForClasses.under`). If it is not, then neither D, ᗡ, C and
+  F nor R⃗, R⃖ and R_∈ for any R are given: no description of D‘R, R⃗‘y and the like is true, and from that some propositions follow too (`withoutEmpty`). `classes% q` looks for a
+  proof of the proposition of q in both cases and puts the two together. The map's program (scripts/reducibility_map/) does so for every proposition concerned. Here are the four
+  for which it finds no proof, ✱37·24, ✱37·355, ✱37·712 and ✱37·713: in the first case they need apparent variables for individuals and these classes in one formula
+  (`ForClasses.under_both`).
 
-  Last, what a wider rule would give. Let x̂{(∃y) . xRy} too, a class defined with an apparent variable, be allowed for the argument of F!, and let F!{x̂((∃y) . xRy)} be given as a
-  function of R for every F!. If this class is given for every R, as it is on the second reading, then `α = Λ` is given (`empty_of_domains`), and ✱33·13 is a theorem (`back_33_13`),
-  and with it all that is proved with apparent variables for individuals. Nothing is said here of F!{D‘R}: where D is not given there is no D‘R, and F!{D‘R} is false for every R.
+  Last, what a wider rule would give. If F!{x̂((∃y) . xRy)} is given as a function of R for every F!, and the class x̂{(∃y) . xRy} for every R, then `α = Λ` is given
+  (`empty_of_domains`), and ✱33·13 is a theorem (`back_33_13`), and with it every theorem of `sysWithin .individuals`. Nothing is said here of F!{D‘R}: where D is not given there
+  is no D‘R, and F!{D‘R} is false for every R.
 -/
 namespace SpareRed
 open Lean Meta Elab Term PM PM.WithoutRed

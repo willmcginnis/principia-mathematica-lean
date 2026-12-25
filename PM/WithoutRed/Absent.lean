@@ -1,8 +1,7 @@
 import PM.WithoutRed.Entries
 import PM.WithoutRed.Steps
 /-!
-  Relations of classes and relations that are not there where comprehension is granted for matrices only
-  (docs/REDUCIBILITY_MAP_RELATIONS.md).
+  Relations of classes and relations that need not be given under `MatricesOnly` (docs/REDUCIBILITY_MAP_RELATIONS.md).
 
   By ✱21·08 a proposition about D, that is α̂R̂[α = x̂{(∃y) . xRy}] (✱33·01), says that some predicative function φ!(α̂, R̂) has
   the values of the defining function. In the structure of PM/WithoutRed/Entries.lean every function of individuals is

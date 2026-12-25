@@ -1,15 +1,13 @@
 import PM.WithoutRed.EmptyGiven
 /-!
-  What becomes a theorem where statements about classes are granted as functions of individuals (docs/REDUCIBILITY_MAP_RELATIONS.md).
+  What becomes a theorem under `ForContexts` or `ForStatements` (docs/REDUCIBILITY_MAP_RELATIONS.md).
 
-  Eighteen propositions of ✱34 to ✱37 are no theorems when predicative functions of individuals are matrices (PM/WithoutRed/NoProduct.lean, NoImage.lean and
-  Domain.lean), but are if such statements are granted besides. Each has D‘R, ᗡ‘R or C‘R in a premiss, or R_∈ on one side (✱37·12), and so can be used only where
-  D, ᗡ, C or R_∈ is given; and then `α = Λ` is given (PM/WithoutRed/EmptyGiven.lean).
+  Eighteen propositions of ✱34 to ✱37 are no theorems under `MatrixIndividuals` or `MatrixPairs` (PM/WithoutRed/NoProduct.lean, NoImage.lean and Domain.lean), and are theorems
+  under `ForContexts` or `ForStatements`. Each has D‘R, ᗡ‘R or C‘R in a premiss, or R_∈ on one side (✱37·12), and so can be used only where D, ᗡ, C or R_∈ is given; and then
+  `α = Λ` is given (PM/WithoutRed/EmptyGiven.lean).
 
-  For seven of them it is enough to grant F!{x̂(xRy)} as a function of y and F!{ŷ(xRy)} as one of x (`ForContexts`). They are theorems of every system that
-  grants matrices, and in which the classes x̂{(∃y) . xRy} and ŷ{(∃x) . xRy} are given for each given relation R (`ForDomains`). The other eleven speak of products, whose defining function
-  `(∃y) . xRy . ySz` is a function of two individuals. They are theorems where statements are granted also as functions of two, and about classes that are defined
-  by a formula and not by a relation that is given (`ForStatements`). That less is not enough for them, PM/WithoutRed/NoProduct.lean shows (`MatrixPairs`).
+  For seven of them `ForContexts` is enough. They are proved from `ForDomains`. The other eleven speak of products, whose defining function `(∃y) . xRy . ySz` is a function of two
+  individuals, and are proved from `ForStatements`. That `ForContexts` is not enough for them, PM/WithoutRed/NoProduct.lean shows (`MatrixPairs`).
 
   On the third reading ✱37·71, ✱37·711, ✱37·712 and ✱37·713 become theorems (`given_37_71` and the rest, PM/WithoutRed/Given.lean).
 

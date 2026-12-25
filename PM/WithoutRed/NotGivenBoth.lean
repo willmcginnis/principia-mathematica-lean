@@ -1,7 +1,7 @@
 import PM.WithoutRed.NotGiven
 import PM.WithoutRed.EveryReading
 /-!
-  Propositions of ✱33, ✱35 and ✱37 that are no theorems when comprehension is granted for matrices only, the last of three files.
+  Propositions of ✱33, ✱35 and ✱37 that are no theorems under `MatricesOnly`, the last of three files.
 
   In structure C classes of relations are far out: the class of the null relation alone, and those of it and the relation of m to m. D, ᗡ and C are
   given there; D⃖, the relation to α of the class of all relations with the domain α, is not, since for Λ that class is the class of the null relation

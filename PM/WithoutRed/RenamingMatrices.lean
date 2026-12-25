@@ -4,29 +4,22 @@ import PM.WithoutRed.WithContexts
 /-!
   ✱38·2 for individuals where matrices are granted, and ✱38·2·22·23·3 in larger systems (docs/REDUCIBILITY_MAP_RELATIONS.md).
 
-  The propositions of ✱38 are about every ♀ that meets a condition (`Double`, PM/Star38.lean): `E!(℩u)(u = x ♀ y)` and `x = x′ . ⊃ . x ♀ y = x′ ♀ y` are to be theorems, and the like of
-  the second for y. Of which system? Of the one that is spoken of; and a larger system may prove this of more ♀. So what is proved for every ♀ of the kind in one system need not hold
-  for every ♀ of the kind in a larger. The proofs in PM/WithoutRed/Renaming.lean ask that the system prove with other letters for the individuals what it proves, unless the letters are
-  all in a list. Here this is shown
+  The propositions of ✱38 are about every ♀ that meets `Double` (PM/Star38.lean) in the system that is spoken of, and a larger system may prove this of more ♀. So what is proved
+  for every ♀ of the kind in one system need not hold for every ♀ of the kind in a larger. The proofs ask for `Relettered` (PM/WithoutRed/Renaming.lean) besides. Here this is shown
+  for `sysMatrices` (`carriesAll_matrices`) and `sysBuilt false` (`carriesAll_built`), and for `withContexts S` and `withStatements S` (PM/WithoutRed/Contexts.lean), if it is
+  so for S (`CarriesAll.withContexts`, `CarriesAll.withStatements`).
 
-  - for the system of the first reading, in which the predicative functions are the matrices (`carriesAll_matrices`), and for the one that grants a restricted collection of them,
-    `Built`, and no more (`carriesAll_built`),
-  - and for a system to which the statements about classes of PM/WithoutRed/Contexts.lean are added, if it is so without them (`CarriesAll.withContexts`,
-    `CarriesAll.withStatements`).
+  `matrices_38_2` is ✱38·2 for individuals, under `LetteredLow` and for each ♀ that meets `Double` in the system. There are two cases. If the letters for individuals are all in a
+  list, `(∃x) . φx` comes to a finite disjunction (`ex_sumOf`), and if ♀y is given, by P!, P‘‘α is given by a matrix. Otherwise the system proves with other letters what it proves,
+  and two letters can be made one (`Merge`). Then x ♀ y = x is a theorem for all letters x and y, or x ♀ y = y is, or x ♀ y = c is, c being one letter (`shape_thm`); and ♀y‘‘α is
+  given by a matrix if ♀y is given. If ♀y is not given, in either case, nothing has the relation ♀y to anything, and ♀y‘‘α is Λ.
 
-  `matrices_38_2`: ✱38·2 for individuals is a theorem of every system that grants matrices and meets `Relettered`, for each ♀ that meets the condition in that system. There are two
-  cases. If the letters for individuals are all in a list, `(∃x) . φx` comes to a finite disjunction (`ex_sumOf`), and if ♀y is given, by P!, P‘‘α is given by a matrix. Otherwise the
-  system proves with other letters what it proves, of two letters it can be said whether they are the same, and there is a change of letters, taking on each letter as a value, that puts
-  one letter for just two. Then x ♀ y = x is a theorem for all letters x and y, or x ♀ y = y is, or x ♀ y = c is, c being one letter (`shape_thm`); and ♀y‘‘α is given by a matrix if
-  ♀y is given. If ♀y is not given, in either case, nothing has the relation ♀y to anything, and ♀y‘‘α is Λ.
-
-  PM asks nothing of ♀ for ✱38·2, since α ♀,, y stands for ♀y‘‘α by definition (✱38·03). For a ♀ that does not meet the condition the proposition fails with matrices alone
+  PM asks nothing of ♀ for ✱38·2, since α ♀,, y stands for ♀y‘‘α by definition (✱38·03). For a ♀ that does not meet the condition the proposition fails under `MatrixIndividuals`
   (`not_38_2_individuals`, PM/WithoutRed/EveryReading.lean).
 
-  With a class for x, an individual for y, and x ♀ y = c, a ♀ that meets the condition, ✱38·2 is for a predicative α a theorem of every system that grants matrices, and F!(x, φ!ẑ) as a
-  function of x, F and φ being assigned (`const_38_2_class`). The system of the first reading is one (`matrices_38_2_class`), and so are those of the first and of the second reading with
-  the statements about classes of PM/WithoutRed/Classes.lean (`classes_38_2_class`, PM/WithoutRed/RenamingClasses.lean). In the systems of the second and of the third reading themselves
-  the proposition fails for this ♀ (`fails_38_2_class_double`, PM/WithoutRed/EveryReading.lean). Where that function is granted, it has not been asked for other ♀ of classes or relations.
+  `const_38_2_class` is ✱38·2 for a class x, an individual y, x ♀ y = c and a predicative α. The system of the first reading meets what it asks (`matrices_38_2_class`), and so do
+  those of the first and of the second reading with the statements about classes of PM/WithoutRed/Classes.lean (`classes_38_2_class`, PM/WithoutRed/RenamingClasses.lean). In the
+  systems of the second and of the third reading themselves the proposition fails for this ♀ (`fails_38_2_class_double`, PM/WithoutRed/EveryReading.lean).
 -/
 namespace PM
 namespace WithoutRed

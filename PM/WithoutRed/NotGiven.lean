@@ -1,9 +1,8 @@
 import PM.WithoutRed.Far
 import PM.WithoutRed.FromFacts
 /-!
-  Propositions of ✱32, ✱33, ✱35 and ✱37 that are no theorems when comprehension is granted for matrices only, whatever functions of individuals
-  are granted: the first of three files (docs/REDUCIBILITY_MAP_RELATIONS.md). In each, D, ᗡ, C, R⃗, sg or a relation like them is given on one side
-  of the proposition and not on the other, or is asserted to be given.
+  Propositions of ✱32, ✱33, ✱35 and ✱37 that are no theorems under `MatricesOnly`: the first of three files (docs/REDUCIBILITY_MAP_RELATIONS.md).
+  In each, D, ᗡ, C, R⃗, sg or a relation like them is given on one side of the proposition and not on the other, or is asserted to be given.
 
   First come classes and relations of individuals in a structure of PM/WithoutRed/Far.lean, in which only classes, relations and classes of
   relations are far out (`out`), and what it says there that D, ᗡ, C, F, sg, gs, R⃗, R⃖ or R_∈ is given: that `α = x̂{(∃y) . xRy}`, say, by which

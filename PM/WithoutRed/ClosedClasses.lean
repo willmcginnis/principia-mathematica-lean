@@ -3,15 +3,14 @@ import PM.WithoutRed.Closed
 import PM.WithoutRed.LimitContexts
 import PM.WithoutRed.NoProduct
 /-!
-  The first reading with classes and relations of individuals for arguments (docs/REDUCIBILITY_MAP_RELATIONS.md): what fails because functions of individuals have to be matrices too.
+  The first reading with classes and relations of individuals for arguments (docs/REDUCIBILITY_MAP_RELATIONS.md): what fails under `MatrixClasses`.
 
   The structures of PM/WithoutRed/Closed.lean (with m = true) serve there for `withContexts` and `withStatements`, and they serve here (`Closed.sound_classes`). In them a predicative
   function of a class α is built by ∼ and ∧ from propositions `x ∈ α` for given individuals x. If φ(z, α) is such a function of α for each z, and F! another, then F!{ẑφ(z, α)} is
   built from propositions φ(x, α), and so again from propositions `x ∈ α`. It is the same with relations, and with individuals beside them.
 
-  `MatrixClasses S` says that S has neither ✱12·1 nor ✱12·11 and counts as predicative matrices and the formulas of `ClassForm` only. `firstFails% q` makes a proof that the
-  proposition of q is no theorem of such a system from the one for `MatrixContexts`, which stands in the library (`not_X_contexts`) or is found by the map's program
-  (scripts/reducibility_map/), with `Closed.sound_classes` in the place of `Closed.sound_contexts`.
+  `firstFails% q` makes a proof that the proposition of q is no theorem of such a system from the one for `MatrixContexts`, which stands in the library (`not_X_contexts`) or is
+  found by the map's program (scripts/reducibility_map/), with `Closed.sound_classes` in the place of `Closed.sound_contexts`.
 -/
 namespace PM
 namespace WithoutRed

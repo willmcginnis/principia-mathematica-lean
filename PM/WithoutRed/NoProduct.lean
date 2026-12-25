@@ -1,8 +1,8 @@
 import PM.WithoutRed.Closed
 import PM.WithoutRed.NotGiven
 /-!
-  Propositions of ✱34 to ✱37 that are no theorems when predicative functions of individuals are matrices, because the product `R | S` of two relations
-  that are given need not be given: the first of two files (docs/REDUCIBILITY_MAP_RELATIONS.md).
+  Propositions of ✱34 to ✱37 that are no theorems under `MatrixIndividuals`, because the product `R | S` of two relations that are given need not be given: the first
+  of two files (docs/REDUCIBILITY_MAP_RELATIONS.md).
 
   The individuals stand in circles of three: pₙ, qₙ and rₙ, for each n. Every function of one individual is predicative, so that every class of individuals
   is given. A function of two is predicative if its value for x and y is settled by three things: whether y comes next after x in a circle, whether x comes
@@ -14,10 +14,9 @@ import PM.WithoutRed.NotGiven
   relation to pₘ (`not_two`). What ✱34 says of products fails for this relation, or for a part of it. For ✱34·52 the relation of each to
   the next is taken, whose square is its converse, and whose cube is not predicative.
 
-  Sixteen are refuted also for systems that grant statements about classes and relations as functions of individuals (`MatrixContexts`). Eleven have D, ᗡ or C in a
-  premiss, which has to be given for the premiss to be true. In a system that grants all such statements they are theorems (PM/WithoutRed/WithContexts.lean).
-  They are refuted for systems whose predicative functions of two individuals are matrices, whatever else is granted (`MatrixPairs`): so also if F!{x̂(xRy)}
-  is granted as a function of y, but no statement as a function of two individuals.
+  Sixteen are refuted also under `MatrixContexts`. Eleven have D, ᗡ or C in a premiss, which has to be given for the premiss to be true. Under
+  `ForStatements` they are theorems (PM/WithoutRed/WithContexts.lean). They are refuted under `MatrixPairs`, which `withContexts sysMatrices` meets too
+  (`matrixPairs_matrices`).
 -/
 namespace PM
 namespace WithoutRed
