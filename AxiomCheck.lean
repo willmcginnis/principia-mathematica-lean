@@ -52,6 +52,19 @@ import PM
 #print axioms PM.check_star72_243_line_2
 #print axioms PM.check_star73_511_as_printed
 #print axioms PM.check_star74_511_as_printed
+#print axioms PM.qextHoldsBoth
+#print axioms PM.refute91_33
+#print axioms PM.refute93_36
+#print axioms PM.refute95_21
+#print axioms PM.refute95_302
+#print axioms PM.refute95_7
+#print axioms PM.refute97_231
+#print axioms PM.check_star91_33_line_1
+#print axioms PM.check_star93_36_last_line
+#print axioms PM.check_star95_21_line_2
+#print axioms PM.check_star95_302_line_1
+#print axioms PM.check_star95_7_line_4
+#print axioms PM.check_star97_231_line_1
 #print axioms PM.sound
 #print axioms PM.not_thm_of_countermodel
 #print axioms PM.qimpIffTrans
@@ -880,7 +893,6 @@ import PM
 #print axioms PM.qmeetMembersTurn
 #print axioms PM.qmapDiff
 #print axioms PM.qkfunDiff
-#print axioms PM.qmapMeetL
 #print axioms PM.qrnone
 #print axioms PM.qfieldNone
 #print axioms PM.qorCongr
@@ -1301,7 +1313,6 @@ import PM
 #print axioms PM.qlessSum
 #print axioms PM.qlimOther
 #print axioms PM.qlimLess
-#print axioms PM.qcdomsMeet
 #print axioms PM.qdomHas
 #print axioms PM.qdomOut
 #print axioms PM.qmanyOut
@@ -8116,7 +8127,6 @@ import PM
 #print axioms PM.q96_24
 #print axioms PM.qpostCompare
 #print axioms PM.q96_25
-#print axioms PM.qpostTrans
 #print axioms PM.q96_3
 #print axioms PM.q96_301
 #print axioms PM.q96_302
@@ -8188,7 +8198,6 @@ import PM
 #print axioms PM.q96_502
 #print axioms PM.q96_51
 #print axioms PM.q96_52
-#print axioms PM.qrpoHas
 #print axioms PM.refute96_492_b
 #print axioms PM.check_star96_492_b_as_printed
 #print axioms PM.check_star96_terms

@@ -400,6 +400,7 @@ def compute(lists=None):
     # the wider unit of RedCheck.lean and StyleCheck.lean (their `isPMProp`): the public declarations named
     # PM.q<s> with s starting with a digit, and every PM.QL.<s>; each sorted into the units of docs/PROGRESS.md
     unit = {"lifted": 0, "assertions": 0, "proved": 0, "restated": 0, "Pp": 0, "rules_in_words": 0, "other": []}
+    unproved = []
     for f, s in src.items():
         for name, _ in declared(s):
             parts = name.split(".")
@@ -411,10 +412,17 @@ def compute(lists=None):
             i = f"*{mm.group(1)}.{mm.group(2)}" if mm else None
             if c == "assertion":
                 unit["assertions"] += 1
-                unit["proved" if i in proved else "restated" if i in restated else "other"] += 1
+                if i in proved: unit["proved"] += 1
+                elif i in restated: unit["restated"] += 1
+                else: unproved.append(lbl(i))
             elif c == "Pp": unit["Pp"] += 1
             elif c == "rule/prose": unit["rules_in_words"] += 1
             else: unit["other"].append(name)
+    if unproved:
+        log.error(f"{LEAN_REF} states {len(unproved)} assertions that it does not prove ({', '.join(unproved[:3])}, ...), "
+                  "and cannot be measured. If it was chosen for a release, a newer release's heading in CHANGELOG.md "
+                  "is not committed yet: commit that heading, then run python3 scripts/progress.py --update")
+        sys.exit(2)
     unit["helpers"] = len(unit.pop("other"))
     unit["total"] = unit["lifted"] + unit["assertions"] + unit["Pp"] + unit["rules_in_words"] + unit["helpers"]
     assert unit["assertions"] == unit["proved"] + unit["restated"], unit

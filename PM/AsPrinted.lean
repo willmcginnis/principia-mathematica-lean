@@ -4,7 +4,9 @@ import PM.Star82
   hypotheses, including a step taken alone at ✱34·6 and the strict reading of the dots at ✱55·42. For each place the
   formula is a definition here (`QF.printed…`), with the letters that the print has, so that it can be compared with the
   page, and a theorem refutes it at particular values of the letters. ✱82 and ✱85 have the like at the end of
-  PM/Star82.lean and PM/Star85.lean, and line (3) of ✱74·84 at the end of PM/Star74.lean.
+  PM/Star82.lean and PM/Star85.lean, and line (3) of ✱74·84 at the end of PM/Star74.lean. Six lines of Dem.s of ✱91 to
+  ✱97 are in PM/AsPrinted90.lean, and the false statements of ✱93 to ✱97 at the ends of PM/Star93.lean to
+  PM/Star97.lean.
 
   Of a proposition the formula is the statement. Of a line of a Dem. it is the line as an implication from the
   hypothesis that it is printed under, or the step between it and the line before it or after it. At ✱34·6 the line is

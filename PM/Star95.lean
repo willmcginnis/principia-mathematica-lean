@@ -18,8 +18,8 @@ import PM.KindEqualFactors
   of l. (P ‖ Q)_✱ is ✱90·01 for a relation between such relations. In ✱95·33, ·351 and ·352 the letters among S, S', T
   and T' that no hypothesis binds to P or Q have types of their own, m and n.
 
-  Descriptions. (P ✱ Q)'R is R⃗'Y for the relation (P ‖ Q)_✱, and has the proposition for its scope. A proposition about
-  it asserts that some φ! gives R (`qequiAt`).
+  Descriptions. (P ✱ Q)'R is Y⃗'R, with (P ‖ Q)_✱ for Y, and has the proposition for its scope. A proposition about it
+  asserts that some φ! gives R (`qequiAt`).
 
   Conditions that PM does not print. 8 of the 60 have a premise, on 11 letters in all: that some φ! gives the letter
   (`symGiven`), as PM proves of every class and relation (✱20·151, ✱21·151).
@@ -47,12 +47,12 @@ import PM.KindEqualFactors
   Brackets. S̆ | S | S' | N | T' | T | T̆ and the like are grouped from the left.
 
   The false propositions. Eight of the 58 are false in the print and are mended here as the second edition has them:
-  ✱95·37 (`check_star95_37_as_printed`), ✱95·411 (`check_star95_411_as_printed`), ✱95·42, ·43, ·431, ·44 and ·45,
-  which lean on ✱95·411, and ✱95·62. The last six can fail only where some type is infinite, which PM does not assert.
-  They are refuted wherever there is a relation P in Cls → 1 with D'P ⊂ ᗡ'P and a member of B⃗'P̆
+  ✱95·37 (`check_star95_37_as_printed`), ✱95·411 (`check_star95_411_as_printed`), ✱95·42, ·43, ·431, ·44 and ·45, which
+  lean on ✱95·411, and ✱95·62. The last six can fail only where some type is infinite, which PM does not assert. They
+  are refuted wherever there is a relation P in Cls → 1 with D'P ⊂ ᗡ'P and a member of B⃗'P̆
   (`check_star95_42_to_45_as_printed`), or one in 1 → 1 (`check_star95_62_as_printed`). In ✱95·46 a sign is mended
-  without which its hypothesis cannot be met. In a finite type D'P ⊂ ᗡ'P and P ∈ Cls → 1 give D'P = ᗡ'P, so that B⃗'P̆
-  is null and most of ✱95·36 to ✱95·62 says nothing.
+  without which its hypothesis cannot be met; the same hypothesis stands in ✱95·47, ·471, ·51 and ·511. In a finite type
+  D'P ⊂ ᗡ'P and P ∈ Cls → 1 give D'P = ᗡ'P, so that B⃗'P̆ is null and most of ✱95·36 to ✱95·62 says nothing.
 
   The print. The statements, hints and Dem.s were read on the page images of a scan of the 1910 print and compared with
   the Gutenberg #78050 transcription. The formulas are those of the print but for these. Lines (4) and (5) of the Dem.
@@ -253,9 +253,11 @@ theorem qfactorStep [Reducibility S] {P : Sym V (.rel k k)} (g : QThm S (symGive
    qsyl (qorOut h (qsyl (QL.t3_27 _ _) (q91_282 P X))
     (qextPut (qextMemDesc _) (qeqTransUnder (qsyl (QL.t3_27 _ _) (qmapProdR P _ _))
       (qput (qprodIdentLEq g))) (qput p))) (put _)⟩
-/-- ✱95·21 `⊢ : M ∈ (P ✱ Q)'R . ⊃ . (∃S, T) . S ∈ Pot'P ∪ ι'I . T ∈ Pot'Q ∪ ι'I . M = S | R | T`. PM's Dem. The
-    induction is `qequiInd`, for ✱95·11, with ✱91·351·36 for the step. P and Q have the premise that some φ! gives each,
-    which PM does not print (`not_qthm_star95_21_without_given_P`, `not_qthm_star95_21_without_given_Q`). -/
+/-- ✱95·21 `⊢ : M ∈ (P ✱ Q)'R . ⊃ . (∃S, T) . S ∈ Pot'P ∪ ι'I . T ∈ Pot'Q ∪ ι'I . M = S | R | T`. PM's Dem., in which
+    the print has Q' for T' at the end of line (2) (p. 628; the authors' errata correct it, and `check_star95_21_line_2`
+    in PM/AsPrinted90.lean refutes the line). The induction is `qequiInd`, for ✱95·11, with ✱91·351·36 for the step. P
+    and Q have the premise that some φ! gives each, which PM does not print (`not_qthm_star95_21_without_given_P`,
+    `not_qthm_star95_21_without_given_Q`). -/
 theorem q95_21 [Reducibility S] (R : Sym V (.rel k l)) (M : Sym V (.rel k l))
     {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) {Q : Sym V (.rel l l)} (hQ : QThm S (symGiven Q)) :
     QThm S (imp (symDesc ((P ∗ₖ Q) ʻₖ R) fun lam => M ∈ₖ lam) (symEx fun T => symEx fun U => QF.and
@@ -436,7 +438,9 @@ theorem qfactorRight [Reducibility S] {H : QF V} {Q U : Sym V (.rel l l)}
 /-- ✱95·302 `⊢ :. ᗡ'Q ⊂ D'Q . ᗡ'R ⊂ D'Q . ⊃ : T ∈ Potid'Q . ⊃ . ᗡ'(R | T) ⊂ D'Q`. C'Q is D'Q, and ᗡ'T is in C'Q for
     every T of Potid'Q (`qpotidField`). So the line (1) of the Dem., which has ᗡ'Q for D'Q, is not needed. Line (1) of
     the Dem. (p. 629) has ᗡ'Q at the end in both editions, and is false: for Q = x ↓ y ⊍ y ↓ y, R = x ↓ x and T = I ↾
-    C'Q the converse domain of R | T is ι'x. It cites ✱91·271, which is about Pot'Q. The line holds with D'Q. -/
+    C'Q the converse domain of R | T is ι'x (`check_star95_302_line_1`, PM/AsPrinted90.lean). It cites ✱91·271, which is
+    about Pot'Q. Under Hp the line holds with D'Q.
+    -/
 theorem q95_302 [Reducibility S] (R : Sym V (.rel k l)) (Q : Sym V (.rel l l)) (U : Sym V (.rel l l)) :
     QThm S (imp (QF.and (symDesc (ᗡₖ ʻₖ Q) fun α => symDesc (𝐃ₖ ʻₖ Q) fun β => α ⊂ₖ β) (symDesc (ᗡₖ ʻₖ R)
       fun α => symDesc (𝐃ₖ ʻₖ Q) fun β => α ⊂ₖ β)) (imp (symPotid Q fun lam => U ∈ₖ lam)
@@ -699,11 +703,11 @@ theorem q95_351 [Reducibility S] (R : Sym V (.rel k l)) (Q : Sym V (.rel l l)) (
   have m := qmpIff (qsyl w (QL.t3_27 _ _))
     (qrelCdom.at2Under qrelCdom (qput (qgivenRProd _ _)) (qput (qgivenRProd _ _))
       (G := fun α β => ∃!ₖ (α ∩ₖ β))
-      (fun _ => (qmapMeetL _).ext qextNonempty) fun _ => (qmapInterR _).ext qextNonempty)
+      (fun _ => (qmapInterL _).ext qextNonempty) fun _ => (qmapInterR _).ext qextNonempty)
   have d := qsyl (qcomp (qweak p) (QL.t3_27 _ _)) (q93_24 Q U U')
   have e := qmpIff d (qfactorMin (qweak u) (G := fun α =>
     symDesc (symFnVia ((𝐦𝐢𝐧ₖ Q)⃗ₖ) (fun γ => γ) (ᗡₖ ʻₖ U')) fun β => α ∩ₖ β =ₖ Λₖ)
-    (Kind.ext_desc (F := fun β α => α ∩ₖ β =ₖ Λₖ) _ fun _ => (qmapMeetL _).ext (Kind.ext_eqL (Arg.isKind _) _)))
+    (Kind.ext_desc (F := fun β α => α ∩ₖ β =ₖ Λₖ) _ fun _ => (qmapInterL _).ext (Kind.ext_eqL (Arg.isKind _) _)))
   have f := qmpIff e (qfactorMin (qweak v) (qextInterEq _ Λₖ))
   qded (qsyl (qabsurd (qexOut (qweak m) fun _ => qapart (qweak f)
     (qsubTake (qweak (qweak a)) (qmeetL (QL.t3_27 _ _)))
@@ -740,12 +744,12 @@ theorem q95_352 [Reducibility S] (R : Sym V (.rel k l)) (P : Sym V (.rel k k)) (
   have m := qmpIff (qsyl w (QL.t3_27 _ _))
     (qrelDom.at2Under qrelDom (qput (qgivenRProd _ _)) (qput (qgivenRProd _ _))
       (G := fun α β => ∃!ₖ (α ∩ₖ β))
-      (fun _ => (qmapMeetL _).ext qextNonempty) fun _ => (qmapInterR _).ext qextNonempty)
-  have n := qextGet qextNonempty (qput (qsymEqTrans ((qmapMeetL _).put (qfactorReverse T R U))
+      (fun _ => (qmapInterL _).ext qextNonempty) fun _ => (qmapInterR _).ext qextNonempty)
+  have n := qextGet qextNonempty (qput (qsymEqTrans ((qmapInterL _).put (qfactorReverse T R U))
     ((qmapInterR _).put (qfactorReverse T' R U')))) m
   have c := qmprIff n (qrelCdom.at2Under qrelCdom (qput (qgivenRProd _ _)) (qput (qgivenRProd _ _))
       (G := fun α β => ∃!ₖ (α ∩ₖ β))
-      (fun _ => (qmapMeetL _).ext qextNonempty) fun _ => (qmapInterR _).ext qextNonempty)
+      (fun _ => (qmapInterL _).ext qextNonempty) fun _ => (qmapInterR _).ext qextNonempty)
   have e := qimpMpH (qcomp (qcomp (qfactorTurn t) (qfactorTurn v)) c)
     (qsyl (qcomp (qsyl (qsyl h (QL.t3_26 _ _)) (qconvMany P)) b) (q95_351 R̆ₖ P̆ₖ Ŭₖ U'̆ₖ T̆ₖ T'̆ₖ))
   qded (qeqTransUnder (qturnUnder (qfactorTwice (qsyl (qpotidOut t) (qholdsLeft _ _ _))))
@@ -786,7 +790,7 @@ theorem q95_36 [Reducibility S] (R : Sym V (.rel k l)) (P : Sym V (.rel k k)) (Q
     (qsubOfEq (qsyl (qsyl w (QL.t3_27 _ _)) (qkfunCdom.2 _ _)))
   have r := qmprIff m (qrelCdom.at2Under qrelCdom (qput (qgivenRProd _ _)) (qput (qgivenRProd _ _))
       (G := fun α β => ∃!ₖ (α ∩ₖ β))
-      (fun _ => (qmapMeetL _).ext qextNonempty) fun _ => (qmapInterR _).ext qextNonempty)
+      (fun _ => (qmapInterL _).ext qextNonempty) fun _ => (qmapInterR _).ext qextNonempty)
   qded (qimpMpH (qcomp (qcomp u (qsyl y (QL.t3_27 _ _))) r) (qsyl a (q95_351 R Q T T' U U')))
 /-- Under H, if some φ! gives P and D'R ⊂ B⃗'P̆, then D'R ⊂ ᗡ'P. -/
 theorem qfactorBegLeft [Reducibility S] {H : QF V} {R : Sym V (.rel k l)} {P : Sym V (.rel k k)}
@@ -833,7 +837,7 @@ theorem q95_361 [Reducibility S] (R : Sym V (.rel k l)) (P : Sym V (.rel k k)) (
     (qsubOfEq (qsyl (qsyl w (QL.t3_27 _ _)) (qkfunDom.2 _ _)))
   have r := qmprIff m (qrelDom.at2Under qrelDom (qput (qgivenRProd _ _)) (qput (qgivenRProd _ _))
       (G := fun α β => ∃!ₖ (α ∩ₖ β))
-      (fun _ => (qmapMeetL _).ext qextNonempty) fun _ => (qmapInterR _).ext qextNonempty)
+      (fun _ => (qmapInterL _).ext qextNonempty) fun _ => (qmapInterR _).ext qextNonempty)
   qded (qimpMpH (qcomp t r) (qsyl a (q95_352 R P T T' U U')))
 /-- ✱95·37 `⊢ :. P ∈ Cls → 1 . Q ∈ 1 → Cls . D'R ⊂ B⃗'P̆ . ᗡ'R ⊂ B⃗'Q . ∃̇!R . D'P ⊂ ᗡ'P . ᗡ'Q ⊂ D'Q . ⊃ : S, S' ∈
     Potid'P . T, T' ∈ Potid'Q . S | R | T = S' | R | T' . ⊃ . S = S' . T = T'` [✱95·36·361] The hint. ✱95·36·361. ∃̇!R
@@ -878,7 +882,7 @@ theorem qfactorMissRight [Reducibility S] {H : QF V} {R X : Sym V (.rel k l)} {Q
   have g := qsyl u (qpotGiven Q _)
   have r := qsyl h (qdescOut _ fun _ => qcdomGiven R _)
   have m := qmpIff h (qrelBeg.at2Under qrelCdom g r (G := fun α β => ∃!ₖ (α ∩ₖ β))
-      (fun _ => (qmapMeetL _).ext qextNonempty) fun _ => (qmapInterR _).ext qextNonempty)
+      (fun _ => (qmapInterL _).ext qextNonempty) fun _ => (qmapInterR _).ext qextNonempty)
   have b := qmpIff (qsyl (qsyl u (q91_271 Q U)) (QL.t3_27 _ _))
     (qrelCdom.at2Under qrelCdom (qsyl (qpotOut u) (qholdsLeft _ _ _)) g (G := symSub) qextSubL qextSubR)
   qexOut m fun _ => qrefute
@@ -900,7 +904,7 @@ theorem qfactorMissLeft [Reducibility S] {H : QF V} {R X : Sym V (.rel k l)} {P 
   have r := qsyl h (qdescOut _ fun _ => qdomGiven R _)
   have m := qmpIff h (qrelBeg.at2Under qrelDom (qput (qkfunConv.1 P)) r
       (G := fun α β => ∃!ₖ (α ∩ₖ β))
-      (fun _ => (qmapMeetL _).ext qextNonempty) fun _ => (qmapInterR _).ext qextNonempty)
+      (fun _ => (qmapInterL _).ext qextNonempty) fun _ => (qmapInterR _).ext qextNonempty)
   have b := qmpIff (qsyl (qsyl t (q91_271 P T)) (QL.t3_26 _ _))
     (qrelDom.at2Under qrelDom (qsyl (qpotOut t) (qholdsLeft _ _ _)) g (G := symSub) qextSubL qextSubR)
   have c := qsubTrans (qsubTrans (qput s) b) (qsubOfEq (qput (qsym33_21 P)))
@@ -948,10 +952,10 @@ theorem q95_383 [Reducibility S] (R : Sym V (.rel k l)) (P : Sym V (.rel k k)) (
   have c := qmpIff b (qrelCdom.at2Under qrelBeg (qweak r) q (G := symSub) qextSubL qextSubR)
   have l := qmprIff (qfactorMeet (qweak (qsyl n (qiffMpr (qexDom R)))) d (qput (qsym22_42 _)))
     (qrelBeg.at2Under qrelDom (qweak p) (qweak r) (G := fun α β => ∃!ₖ (α ∩ₖ β))
-      (fun _ => (qmapMeetL _).ext qextNonempty) fun _ => (qmapInterR _).ext qextNonempty)
+      (fun _ => (qmapInterL _).ext qextNonempty) fun _ => (qmapInterR _).ext qextNonempty)
   have u := qmprIff (qfactorMeet (qweak (qsyl n (qiffMpr (qexCdom R)))) c (qput (qsym22_42 _)))
     (qrelBeg.at2Under qrelCdom q (qweak r) (G := fun α β => ∃!ₖ (α ∩ₖ β))
-      (fun _ => (qmapMeetL _).ext qextNonempty) fun _ => (qmapInterR _).ext qextNonempty)
+      (fun _ => (qmapInterL _).ext qextNonempty) fun _ => (qmapInterR _).ext qextNonempty)
   qsyl (qorOut (QL.t3_27 _ _) (qsyl l (QL.t2_2 _ _)) (qsyl u (qorIn _ _))) (q95_382 R P Q T U)
 
 /-! ## ✱95·4 to ✱95·471: equal factors -/
@@ -1580,8 +1584,9 @@ theorem q95_46 [Reducibility S] (R : Sym V (.rel k l)) (P : Sym V (.rel k k)) (Q
           (qweak ((qrelReferents (P ‖ₖ Q)✱ₖ).atUnder r (qextMemCls (R ❘ₖ U)))))))
       ((qrelReferents (P ‖ₖ Q)✱ₖ).atUnder r (G := fun lam => R ❘ₖ U ∼∈ₖ lam) (qextNeg (qextMemCls (R ❘ₖ U)))))
 /-- ✱95·47 `⊢ : Hp ✱95·46 . S ∈ Potid'P . T, T' ∈ Potid'Q . S | R | T, S | R | T' ∈ (P ✱ Q)'R . ⊃ . T = T'`. PM's Dem.
-    By ✱91·45, with a U of Potid'Q. U is I ↾ C'Q or a power, and by the lemmas of ✱95·45 and ✱95·46 it is no power
-    (`qequiSameR`). -/
+    By ✱91·45, with a U of Potid'Q on the right. Line (1) of the Dem. (p. 633) cites ✱91·45 and has U on the left, which
+    is ✱91·46; the second edition has that number (p. 603). U is I ↾ C'Q or a power, and by the lemmas of ✱95·45 and
+    ✱95·46 it is no power (`qequiSameR`). -/
 theorem q95_47 [Reducibility S] (R : Sym V (.rel k l)) (P : Sym V (.rel k k)) (Q : Sym V (.rel l l))
     (T : Sym V (.rel k k)) (U U' : Sym V (.rel l l)) :
     QThm S (imp (QF.and (QF.and (QF.and (QF.and
@@ -2374,8 +2379,9 @@ theorem qturnedGen [Reducibility S] {H : QF V} {R : Sym V (.rel k l)} {T : Sym V
 /-- ✱95·7 `⊢ : R, S ∈ 1 → 1 . ᗡ'R ⊂ D'S . ᗡ'S ⊂ D'R . ⊃ . B⃗'(R | S) sm B⃗'(S | R)`. PM's division of the two classes
     into two parts each, shown at values. The second part of B⃗'(R | S) is S̆''(D'S − ᗡ'R), so that ✱73·21·71 give the
     similarity; PM turns both parts about by ✱71·38·381. In both the lines (4) and (5) of the Dem. ᗡ'S − ᗡ'R stands for
-    D'S − ᗡ'R in the print (p. 636). So (4) is false: for R = x ↓ y and S = y ↓ x it makes Λ similar to ι'x. The second
-    edition corrects both (p. 606). -/
+    D'S − ᗡ'R in the print (p. 636). So (4) is false: for R = x ↓ y and S = y ↓ x it makes Λ similar to ι'x
+    (`check_star95_7_line_4`, PM/AsPrinted90.lean). Line (5) is true with the wrong term, if the two differences are of
+    one type, and does not give what ✱73·71 asks. The second edition corrects both (p. 606). -/
 theorem q95_7 [Reducibility S] (R : Sym V (.rel k l)) (T : Sym V (.rel l k)) :
     QThm S (imp (QF.and (QF.and (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (T ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)) (symDesc (ᗡₖ ʻₖ R) fun α => symDesc
       (𝐃ₖ ʻₖ T) fun β => α ⊂ₖ β)) (symDesc (ᗡₖ ʻₖ T) fun α => symDesc (𝐃ₖ ʻₖ R) fun β => α ⊂ₖ β))
@@ -2395,9 +2401,9 @@ theorem q95_71 [Reducibility S] (R : Sym V (.rel k l)) (T : Sym V (.rel l k)) :
   have h2 := qsyl h3 (QL.t3_26 _ _)
   qturnedGen (qsyl h2 (QL.t3_26 _ _)) (qsyl h2 (QL.t3_27 _ _)) (qsubNamed qrelCdom qrelDom (qsyl h3 (QL.t3_27 _ _)))
     (qsubNamed qrelCdom qrelDom (QL.t3_27 _ _))
-/-- Without a number, after ✱95·71: `⊢ : R, S ∈ 1 → 1 . ᗡ'R ⊂ D'S . ᗡ'S ⊂ D'R . ⊃ . C'(R | S) sm C'(S | R)`. As PM says,
-    from ✱95·71 and ✱94·53 by ✱93·274·275 and ✱73·71. PM says that ✱95·71 and ✱94·53 or ✱94·54 give this, by ✱93·274·275
-    and ✱73·71: they "together reconstitute the Schröder-Bernstein theorem". -/
+/-- Without a number, after ✱95·71: `⊢ : R, S ∈ 1 → 1 . ᗡ'R ⊂ D'S . ᗡ'S ⊂ D'R . ⊃ . C'(R | S) sm C'(S | R)`. (Printed
+    without the sign of assertion.) As PM says, from ✱95·71 and ✱94·53 or ✱94·54, by ✱93·274·275 and ✱73·71: they
+    "together reconstitute the Schröder-Bernstein theorem". Here ✱94·53 is taken. -/
 theorem q95_71_a [Reducibility S] (R : Sym V (.rel k l)) (T : Sym V (.rel l k)) :
     QThm S (imp (QF.and (QF.and (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (T ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)) (symDesc (ᗡₖ ʻₖ R) fun α => symDesc
       (𝐃ₖ ʻₖ T) fun β => α ⊂ₖ β)) (symDesc (ᗡₖ ʻₖ T) fun α => symDesc (𝐃ₖ ʻₖ R) fun β => α ⊂ₖ β))
@@ -2428,7 +2434,8 @@ theorem q95_71_a [Reducibility S] (R : Sym V (.rel k l)) (T : Sym V (.rel l k)) 
     (qrelField.at2Under qrelField (qput g) (qput g') (G := fun α β => symHolds α 𝐬𝐦ₖ β) (fun _ => qextHoldsL 𝐬𝐦ₖ _)
       fun _ => qextHoldsR 𝐬𝐦ₖ _)
 /-- Without a number, after ✱95·71: `⊢ : R, S ∈ 1 → 1 . ᗡ'R ⊂ D'S . ᗡ'S ⊂ D'R . ⊃ . C'(R | S) = D'R . C'(S | R) = D'S`.
-    PM gives no proof. ✱37·321 and ✱33·181. The print has "with this hypothesis" for the formula before it. -/
+    (Printed without the sign of assertion, and with the words "with this hypothesis" for the hypothesis of the formula
+    before it.) PM gives no proof. ✱37·321 and ✱33·181. -/
 theorem q95_71_b [Reducibility S] (R : Sym V (.rel k l)) (T : Sym V (.rel l k)) :
     QThm S (imp (QF.and (QF.and (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (T ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)) (symDesc (ᗡₖ ʻₖ R) fun α => symDesc
       (𝐃ₖ ʻₖ T) fun β => α ⊂ₖ β)) (symDesc (ᗡₖ ʻₖ T) fun α => symDesc (𝐃ₖ ʻₖ R) fun β => α ⊂ₖ β))
@@ -2552,7 +2559,8 @@ namespace QF
     fun β => α ⊂ₖ β)) (symDesc (ᗡₖ ʻₖ Q) fun α => symDesc (𝐃ₖ ʻₖ Q) fun β => α ⊂ₖ β)) (imp (symDesc ((P ∗ₖ Q) ʻₖ R)
     fun lam => symDesc (ιₖ ʻₖ R) fun κ => M ∈ₖ lam −ₖ κ) (symDesc ((P ∗ₖ Q) ʻₖ R) fun lam => P̆ₖ ❘ₖ M ❘ₖ
     Q̆ₖ ∈ₖ lam))
-/-- ✱95·43 as the print of 1910 has it (p. 632), with Hp ✱95·41 and no condition on R. -/
+/-- ✱95·43 as the print of 1910 has it (p. 632), with Hp ✱95·382, and with Hp ✱95·41 for Hp ✱95·411: without D'R ⊂ C'P
+    and ᗡ'R ⊂ C'Q. -/
 @[reducible] def printed95_43 (R : Sym V (.rel k l)) (P : Sym V (.rel k k)) (Q : Sym V (.rel l l)) (T : Sym V
     (.rel k k)) (U : Sym V (.rel l l)) : QF V :=
   imp (QF.and (QF.and (QF.and (QF.and (P ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (Q ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)) (symDesc (𝐃ₖ ʻₖ P) fun α => symDesc
@@ -2561,7 +2569,8 @@ namespace QF
     fun α => symDesc (ᗡₖ ʻₖ R) fun β => ∃!ₖ (α ∩ₖ β)))) (imp (QF.and (QF.and (symPotid P fun lam => T ∈ₖ lam)
     (symPotid Q fun lam => U ∈ₖ lam)) (symDesc ((P ∗ₖ Q) ʻₖ R) fun lam => P ❘ₖ T ❘ₖ R ❘ₖ U ❘ₖ Q ∈ₖ lam))
     (symDesc ((P ∗ₖ Q) ʻₖ R) fun lam => T ❘ₖ R ❘ₖ U ∈ₖ lam))
-/-- ✱95·431 as the print of 1910 has it (p. 632), with Hp ✱95·41 and no condition on R. -/
+/-- ✱95·431 as the print of 1910 has it (p. 632), with Hp ✱95·43 as printed: Hp ✱95·382, and not D'R ⊂ C'P or ᗡ'R ⊂ C'Q.
+    -/
 @[reducible] def printed95_431 (R : Sym V (.rel k l)) (P : Sym V (.rel k k)) (Q : Sym V (.rel l l)) (M : Sym V
     (.rel k l)) (T : Sym V (.rel k k)) (U : Sym V (.rel l l)) : QF V :=
   imp (QF.and (QF.and (QF.and (QF.and (QF.and (QF.and (QF.and (QF.and (P ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (Q ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ))
@@ -2570,7 +2579,8 @@ namespace QF
     (symDesc (𝐁ₖ⃗ₖ ʻₖ Q) fun α => symDesc (ᗡₖ ʻₖ R) fun β => ∃!ₖ (α ∩ₖ β)))) (symPotid P fun lam => T ∈ₖ lam))
     (symPotid Q fun lam => U ∈ₖ lam)) (symDesc ((P ∗ₖ Q) ʻₖ R) fun lam => M ∈ₖ lam)) (symDesc ((P ∗ₖ Q) ʻₖ R)
     fun lam => P ❘ₖ T ❘ₖ M ❘ₖ U ❘ₖ Q ∈ₖ lam)) (symDesc ((P ∗ₖ Q) ʻₖ R) fun lam => T ❘ₖ M ❘ₖ U ∈ₖ lam)
-/-- ✱95·44 as the print of 1910 has it (p. 632), with Hp ✱95·41 and no condition on R. -/
+/-- ✱95·44 as the print of 1910 has it (p. 632), with Hp ✱95·43 as printed: Hp ✱95·382, and not D'R ⊂ C'P or ᗡ'R ⊂ C'Q.
+    -/
 @[reducible] def printed95_44 (R : Sym V (.rel k l)) (P : Sym V (.rel k k)) (Q : Sym V (.rel l l)) (M : Sym V
     (.rel k l)) (T : Sym V (.rel k k)) (U : Sym V (.rel l l)) : QF V :=
   imp (QF.and (QF.and (QF.and (QF.and (QF.and (QF.and (P ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (Q ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)) (symDesc (𝐃ₖ ʻₖ P)
@@ -2580,7 +2590,8 @@ namespace QF
     (symPotid Q fun lam => U ∈ₖ lam)) (imp (QF.and (symDesc ((P ∗ₖ Q) ʻₖ R) fun lam => M ∈ₖ lam)
     (symDesc ((P ∗ₖ Q) ʻₖ R) fun lam => T ❘ₖ M ❘ₖ U ∈ₖ lam)) (symDesc ((P ∗ₖ Q) ʻₖ R) fun lam => T ❘ₖ R ❘ₖ
     U ∈ₖ lam))
-/-- ✱95·45 as the print of 1910 has it (p. 633), with Hp ✱95·41 and no condition on R. -/
+/-- ✱95·45 as the print of 1910 has it (p. 633), with Hp ✱95·43 as printed: Hp ✱95·382, and not D'R ⊂ C'P or ᗡ'R ⊂ C'Q.
+    -/
 @[reducible] def printed95_45 (R : Sym V (.rel k l)) (P : Sym V (.rel k k)) (Q : Sym V (.rel l l)) (T : Sym V
     (.rel k k)) (T' : Sym V (.rel k k)) (U : Sym V (.rel l l)) (U' : Sym V (.rel l l)) : QF V :=
   imp (QF.and (QF.and (QF.and (QF.and (QF.and (P ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (Q ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)) (symDesc (𝐃ₖ ʻₖ P)
@@ -2631,10 +2642,11 @@ theorem qforkNo [Reducibility S] {H : QF V} {P : Sym V (.rel k k)} {a : Sym V k}
     QThm S (imp H (.neg (symDesc ((P ∗ₖ symPair b b) ʻₖ (symPair a b ⊍ₖ symPair a c)) fun lam => N ∈ₖ lam))) :=
   qabsurd (qclash (qimpMpH (qweak h) (qforkMember (qweak o) hc (QL.t3_27 _ _))) (qweak (qabsurd (n _))))
 /-- ✱95·42, ✱95·43, ✱95·431, ✱95·44 and ✱95·45 are false as printed, wherever there is a P in Cls → 1 with D'P ⊂ ᗡ'P and
-    a member a of B⃗'P̆, and any two things b and c. PM's system proves it, with no axiom of infinity; that there is
-    such a P it does not prove. Q is b ↓ b and R is a ↓ b ⊍ a ↓ c. P | R | Q is in (P ✱ Q)'R, and P̆ | (P | R | Q) | Q̆
-    relates a to b and not to c, and so does (I ↾ C'P) | R | (I ↾ C'Q), so that neither is a member. For P one may think
-    of the relation of n + 1 to n among the numbers, and of a as 0. -/
+    a member a of B⃗'P̆, and two different things b and c of the kind of Q, P, a, b and c all being given. PM's system
+    proves it, with no axiom of infinity; that there is such a P it does not prove. Q is b ↓ b and R is a ↓ b ⊍ a ↓ c. P
+    | R | Q is in (P ✱ Q)'R, and P̆ | (P | R | Q) | Q̆ relates a to b and not to c, and so does (I ↾ C'P) | R | (I ↾
+    C'Q), so that neither is a member. For P one may think of the relation of n + 1 to n among the numbers, and of a as
+    0. -/
 theorem check_star95_42_to_45_as_printed [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P))
     {a : Sym V k} (ha : QThm S (symGiven a)) {b c : Sym V l} (hb : QThm S (symGiven b)) (hc : QThm S (symGiven c)) :
     let Q := symPair b b; let R := symPair a b ⊍ₖ symPair a c; let M := P ❘ₖ R ❘ₖ Q

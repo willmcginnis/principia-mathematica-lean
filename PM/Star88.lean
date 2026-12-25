@@ -20,9 +20,9 @@ import PM.KindMultipliable
   Types. Mult ax is a proposition without a real letter, and PM writes no type for it. `symMultAx k` is Mult ax for
   classes of classes of things of the kind k. ✱88·3, ✱88·31 and ✱88·32 are about one kind. In ✱88·33 and ✱88·35 to
   ✱88·39 the two halves of PM's Dem. use it for two different kinds, since a class of classes that need not exclude one
-  another is replaced by one that does, whose members are classes of couples (✱85·54, ✱85·63). These are stated as
-  products of two implications, each with its kind; and so is ✱88·34, where Mult ax has one kind and R two. Nothing here
-  says that one kind would not do.
+  another is replaced by one that does, whose members are classes of couples (✱85·54, ✱85·63). So these equivalences are
+  proved as schemata, with the types that each direction needs: each is stated as the product of two implications. In
+  ✱88·34 Mult ax has one kind in both, and R two. Nothing here says that one kind would not do.
 
   Conditions that PM does not print. 9 of the 43 have a premise, on 9 letters in all: that some φ! gives the letter
   (`symGiven`), as PM proves of every class and relation (✱20·151, ✱21·151).
@@ -644,8 +644,9 @@ theorem q88_44 [Reducibility S] (κ : Sym V (.cls (.cls k))) :
       qsyl (qcomp (qsyl (qsyl a (QL.t3_26 _ _)) (q40_13 κ α)) b) (qiffMpr (qrelClEx.partAt (sʻκ) φ))
   qsyl (qcomp (qiffMp ((qrelClEx.is (qgivenSum κ)).at (qextMem _))) (qput s))
     (qsyl (q88_22 _ (qgivenInter _ _)) (qiffMpr (qzeroIs.at ((qmapDiffR κ).ext (qextMem _)))))
-/-- ✱88·441 `⊢ : Λ ∼∈ κ . Cl ex's'κ ∈ Cls² Mult . ⊃ . κ ∈ Cls² Mult` [✱88·44] The hint, with ✱88·22 for κ ⊂ κ − ι'Λ. κ
-    has the premise that some φ! gives it, which PM does not print (`not_qthm_star88_441_without_given`). -/
+/-- ✱88·441 `⊢ : Λ ∼∈ κ . Cl ex's'κ ∈ Cls² Mult . ⊃ . κ ∈ Cls² Mult` [✱88·44] The hint, with ✱88·22 to take the
+    multipliability from κ − ι'Λ to κ. That κ ⊂ κ − ι'Λ is had from Λ ∼∈ κ. κ has the premise that some φ! gives it,
+    which PM does not print (`not_qthm_star88_441_without_given`). -/
 theorem q88_441 [Reducibility S] {κ : Sym V (.cls (.cls k))} (hκ : QThm S (symGiven κ)) :
     QThm S (imp (QF.and (Λₖ ∼∈ₖ κ) (symDesc (𝐂𝐥𝐞𝐱ₖ ʻₖ sʻκ) fun μ => μ ∈ₖ 𝐂𝐥𝐬²𝐌𝐮𝐥𝐭ₖ)) (κ ∈ₖ 𝐂𝐥𝐬²𝐌𝐮𝐥𝐭ₖ)) :=
   have s : QThm S (imp (Λₖ ∼∈ₖ κ) (κ ⊂ₖ κ −ₖ symUnit Λₖ)) :=

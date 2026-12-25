@@ -1094,7 +1094,7 @@ theorem q80_7 [Reducibility S] {κ lam : Sym V (.cls l)} (hκ : QThm S (symGiven
     (symDesc ((P ⊍ₖ Q)𝚫ₖ ʻₖ (κ ∪ₖ lam)) fun μ => M ∈ₖ μ)
   have hp := qsyl h (qsyl (QL.t3_26 _ _) (QL.t3_27 _ _))
   have hq := qsyl h (QL.t3_27 _ _)
-  have d := qsyl h (qsyl (qsyl (QL.t3_26 _ _) (QL.t3_26 _ _)) (qcdomsMeet P Q))
+  have d := qsyl h (qsyl (qsyl (QL.t3_26 _ _) (QL.t3_26 _ _)) (qdisjointCdom P Q))
   have sp := qsyl hp (qrelCdom.imp P (qextSubR κ))
   have sq := qsyl hq (qrelCdom.imp Q (qextSubR lam))
   have e1 := qapartSub (β := symCdomCls Q) d sp (qput (qsym22_42 _))
@@ -1118,7 +1118,7 @@ theorem q80_71 [Reducibility S] {M : Sym V (.rel k l)} (hM : QThm S (symGiven M)
   have b := QL.t3_27 (S := S) A (symDesc (Q𝚫ₖ ʻₖ lam) fun μ => M ∩̇ₖ ∸ₖP ∈ₖ μ)
   have h := QL.t3_26 (S := S) A (symDesc (Q𝚫ₖ ʻₖ lam) fun μ => M ∩̇ₖ ∸ₖP ∈ₖ μ)
   have a := qsyl h (QL.t3_27 _ _)
-  have d := qsyl h (qsyl (QL.t3_26 _ _) (qcdomsMeet P Q))
+  have d := qsyl h (qsyl (QL.t3_26 _ _) (qdisjointCdom P Q))
   qextPut (qextMemDesc _) (qlessSum (qput hM) d) (qselsSumOf a b (qapartSub d (qselsArgSub a) (qselsArgSub b)))
 /-- ✱80·72 `⊢ :. ᗡ'P ∩ ᗡ'Q = Λ . κ ⊂ ᗡ'P . λ ⊂ ᗡ'Q . ⊃ : M ∈ (P ⊍ Q)_Δ'(κ ∪ λ) . ≡ . M ∸ Q ∈ P_Δ'κ . M ∸ P ∈ Q_Δ'λ`
     [✱80·7·71] The hint. M, κ and λ (`lam` in Lean) have the premise that some φ! gives each, which PM does not print

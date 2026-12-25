@@ -646,8 +646,9 @@ theorem qrefCommute [Reducibility S] {R Q : Sym V (.rel k k)} (g : QThm S (symGi
       (qiffSymm (qmemReferents _ _ _)))
 /-- ✱91·33 `⊢ . Potid'R = R⃗_st'(I ↾ C'R)`. By induction on P both ways, as P commutes with R throughout
     (`qrefCommute`). PM takes Potid'R for μ in ✱91·1 for one of the two halves; in line (1) of the Dem. the print has
-    Potid'P for Potid'R (p. 592), and PM corrects it in the errata. R has the premise that some φ! gives it, which PM
-    does not print (`not_qthm_star91_33_without_given`). -/
+    Potid'P for Potid'R (p. 592), which is false (`check_star91_33_line_1`, PM/AsPrinted90.lean), and PM corrects it in
+    the errata. R has the premise that some φ! gives it, which PM does not print (`not_qthm_star91_33_without_given`).
+    -/
 theorem q91_33 [Reducibility S] {R : Sym V (.rel k k)} (hR : QThm S (symGiven R)) :
     QThm S (symPotid R fun α => symDesc (symFnVia R₍ₛₜ₎ₖ⃗ₖ (fun γ => 𝐈ₖ ↾ₖ γ) (𝐂ₖ ʻₖ R)) fun β => α =ₖ β) :=
   (qpotidIs hR).eq ((qrelReferents R₍ₛₜ₎ₖ).via qkfunLimIdent (qrelField.is hR)) KMap.id KMap.id

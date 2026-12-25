@@ -20,10 +20,6 @@ theorem qmapDiff [Reducibility S] {F G : Sym V l → Sym V (.cls k)} (hF : KMap 
 /-- and some φ! gives it for each Y. -/
 theorem qkfunDiff [Reducibility S] {F G : Sym V l → Sym V (.cls k)} (hF : KMap S F) (hG : KMap S G) :
     KFun S fun Y => symDiff (F Y) (G Y) := ⟨fun _ => qgivenInter _ _, qmapDiff hF hG⟩
-/-- α ∩ γ, as a function of α, preserves identity. -/
-theorem qmapMeetL [Reducibility S] (γ : Sym V (.cls k)) : KMap S fun α : Sym V (.cls k) => α ∩ₖ γ := fun α α' =>
-  qsymEqH (qgivenInter _ _) (qgivenInter _ _) fun φ => qimpIffTransL (qsym22_33 _ _ _) (qimpIffTransR (qsyl
-    (qextMemCls (Arg.app k φ) α α') (QL.t4_36 _ _ _)) (qiffSymm (qsym22_33 _ _ _)))
 /-- ∼(xΛ̇y) for any x and y (✱25·105). -/
 theorem qrnone [Reducibility S] (x : Sym V k) (y : Sym V l) :
     QThm S (.neg (symHolds x (Λ̇ₖ : Sym V (.rel k l)) y)) :=

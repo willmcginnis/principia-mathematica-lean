@@ -713,7 +713,8 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   (`check_star97_402_as_printed`). 14 of the 51 have a condition on one or two letters, and there are counter-models as in ✱80.
 - `PM/AsPrinted.lean`: twenty places of ✱14 to ✱74 in the 1910 print are examined. Counterexamples are given under the stated readings and
   hypotheses, including a step taken alone at ✱34·6 and the strict reading of the dots at ✱55·42. Each printed formula is a definition
-  (`QF.printed…`), and a check theorem refutes it at particular values of its letters.
+  (`QF.printed…`), and a check theorem refutes it at particular values of its letters. `PM/AsPrinted90.lean` has the same for six lines of
+  Dem.s of ✱91 to ✱97.
 - `PM/Trap.lean`: two degenerate variable families at which every formula is a theorem
   ([SEMANTICS.md](SEMANTICS.md)), with ✱12·1, and at the one-element family also with comprehension alone
   (`trap_unit_compr`).

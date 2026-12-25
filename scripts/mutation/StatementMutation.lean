@@ -20,9 +20,10 @@
 -- variables of the same type exchanged throughout (a renaming: an equivalent statement, kept as a
 -- control). For each mutant: whether the original proof term type-checks against it (`Kernel.check` of
 -- the proof once, then `Kernel.isDefEq` of its type with the mutant), and whether it is a tautology by
--- the repository's own test `F.isTaut`, evaluated by the kernel (from ✱9 on: of its propositional
--- skeleton, each subformula not built by a connective an atom). The control of each statement is the
--- unchanged formula, rebuilt the way the mutants are; the proof must check against it.
+-- the repository's own test `F.isTaut`: for ✱1–✱5 of the formula, evaluated by the kernel (by compiled
+-- code in quick mode); from ✱9 on of its propositional skeleton, each subformula not built by a
+-- connective an atom, evaluated by compiled code. The control of each statement is the unchanged
+-- formula, rebuilt the way the mutants are; the proof must check against it.
 --
 -- How the proof's type `pty` is compared with a mutant `mty` (PM_MUTATION_METHOD; the section "How a
 -- mutant is compared" of docs/STATEMENT_MUTATION.md has the measurements):

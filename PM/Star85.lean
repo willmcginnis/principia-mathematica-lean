@@ -12,9 +12,10 @@ import PM.KindSubclassSelections
   ✱85·54 reduce selections for any relation to selections from a class of classes; ✱85·63 is on Zermelo's axiom, which
   is not assumed. PM's S is `T` in Lean, where S names the system, and λ is `lam`.
 
-  Types. The letters are of any kinds that the formula allows. In ✱85·22 to ✱85·44 X, M and N select from classes of
-  relations, and in ✱85·3 to ✱85·34 P relates relations to things, as PM says (p. 554). In ✱85·7 to ✱85·71 R relates
-  classes to classes or to classes of classes.
+  Types. The letters are of any kinds that the formula allows, but that in ✱85·601 α and κ have one kind of things below
+  them, though nothing in the formula binds the two. In ✱85·22 to ✱85·44 X, M and N select from classes of relations,
+  and in ✱85·3 to ✱85·34 P relates relations to things, as PM says (p. 554). In ✱85·7 to ✱85·71 R relates classes to
+  classes or to classes of classes.
 
   Corrected here. ✱85·72 is false in the print, which has (S''β) ↿ S ∈ 1 → 1 where (S''λ) ↿ S ∈ 1 → 1 is needed. The
   second edition prints the same (p. 534), and no list of errata that was looked at has it. At the end of the file the

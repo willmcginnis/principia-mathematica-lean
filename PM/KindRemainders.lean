@@ -110,13 +110,6 @@ theorem qlimLess [Reducibility S] (lam : Sym V (.cls l)) (s : QThm S (imp H (M �
     (qrLessIn (qlimL (QL.t3_27 _ _)) (qrefute (qlimR (QL.t3_27 _ _)) (qweak (qcomplOut (qlimR (QL.t3_27 _ _))))))
     (qlimIn (qrMeetL (QL.t3_27 _ _)) (qcomplIn (qrefute (qlimIn (qrSubTake (qweak (qweak s))
       (qweak (qrMeetL (QL.t3_27 _ _)))) (QL.t3_27 _ _)) (qweak (qrLessNot (QL.t3_27 _ _))))))
-/-- `ᗡ'P ∩ ᗡ'Q = Λ` for the classes that the two are, from the same with the descriptions. -/
-theorem qcdomsMeet [Reducibility S] (P Q : Sym V (.rel k l)) :
-    QThm S (imp (symDesc (ᗡₖ ʻₖ P) fun γ => symDesc (ᗡₖ ʻₖ Q) fun δ => γ ∩ₖ δ =ₖ Λₖ)
-      (symCdomCls P ∩ₖ symCdomCls Q =ₖ Λₖ)) :=
-  qsyl (qrelCdom.imp P (G := fun γ => symDesc (ᗡₖ ʻₖ Q) fun δ => γ ∩ₖ δ =ₖ Λₖ) (Kind.ext_desc
-    (F := fun δ γ => γ ∩ₖ δ =ₖ Λₖ) _ fun δ => (qmapInterL (Arg.app _ δ)).ext (Kind.ext_eqL (Arg.isKind _) _)))
-    (qcdomMeet _ Q)
 /-- x ∈ D'M under H, for the class that D'M is, from xMy under H, -/
 theorem qdomHas [Reducibility S] {x : Sym V k} {y : Sym V l} (h : QThm S (imp H (symHolds x M y))) :
     QThm S (imp H (x ∈ₖ symDomCls M)) := qsyl (qexIn (qextHoldsR M x) (qsyl h (qholdsRight x M y)) h)

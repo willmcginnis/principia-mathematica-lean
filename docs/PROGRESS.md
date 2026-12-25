@@ -132,10 +132,11 @@ but for the exceptions listed here. The first is the widest.
   and p ≡ q ≡ r likewise (✱4·02); here the product is written out. ✱2·33 and ✱4·34 only place brackets.
 - **Changed statements.** In these a letter or a sign of the 1910 print is changed.
   - By the authors' own published corrections: ✱23·81, ✱25·37, ✱25·412, ✱35·89 and ✱40·18.
-  - By corrections of our own: ✱22·84 and ✱22·85 (∪ in place of ∨), ✱34·12 (S⃗'z in place of S⃗'x) and ✱43·491.
-  - ✱43·491 has α in the 1910 edition where the 1925 edition has β. The statement as printed in 1910 is refuted in Lean; the
-    one with β is proved. We found no entry for ✱43·491 in the authors' errata lists. An AI model read the page images, and
-    a person's check is still to come ([FIDELITY.md](FIDELITY.md#what-the-proofs-found-in-the-text)).
+  - By corrections of our own: ✱22·84 and ✱22·85 (∪ in place of ∨) and ✱34·12 (S⃗'z in place of S⃗'x).
+  - As in the second edition: ✱43·491, which has α in the 1910 edition where the 1925 edition has β, a change that Alfred
+    Boskovitz had suggested (Linsky 2011, p. 25). The statement as printed in 1910 is refuted in Lean; the one with β is
+    proved. We found no entry for ✱43·491 in the authors' errata lists. An AI model read the page images, and a person's
+    check is still to come ([FIDELITY.md](FIDELITY.md#what-the-proofs-found-in-the-text)).
   - Λ or V is read as Λ̇ or V̇, a relation, in ✱33·28, ✱33·29, ✱33·32, ✱34·301 and ✱34·32.
 - **Three readings of the print.** ✱35·832 is taken as an assertion, though the print leaves out ⊢. In ✱37·38 the arrow
   printed over R is read as over R², which is what the hint, ✱37·3, gives. Cnv'P ⥏ α in ✱36·34 is read as Cnv'(P ⥏ α); the other
@@ -192,8 +193,9 @@ number" is defined (p. 363, of 1) and "to a later stage" (p. 376, of 0 and 2), a
 | ✱50–✱56 | 11 | 348 | 142 | 7 |
 
 [FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) says what the premises are and for which letters they are proved.
-In four of the 348 statements we correct a misprint of the 1910 edition that changes the formula: in ✱55·281, as the authors
-corrected it, ✱55·35, ✱56·121 and ✱56·261. In two more, ✱55·262 and ✱55·28, only the dots at the beginning are misprinted.
+In four of the 348 statements a misprint of the 1910 edition that changes the formula is corrected: ✱55·281 as the authors
+correct it, ✱55·35 and ✱56·261 as the second edition has them, and ✱56·121 by us. In two more, ✱55·262 and ✱55·28, only the
+dots at the beginning are misprinted.
 
 ✱54·43 says of two classes with one member each that their union has two members exactly when they have no member in common.
 It assumes the axiom of reducibility, and puts no extra condition on the two classes. PM says that from it 1 + 1 = 2 will
@@ -245,12 +247,12 @@ if R ↾ β is, for each class β in κ (✱74·81).
 
 Of the 163 propositions with a premise, ✱72·14 is about any sign ♀, with the condition on ♀ of ✱38, of which PM prints a part. The
 other 162 have premises on letters. Where the letters stand for terms, functions of a term, classes of terms and relations between
-terms, each premise on a letter is a theorem, and the proposition holds as printed. In 23 propositions of ✱72 to ✱74 a letter stands
-for a class of classes or of relations at every type ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)).
+terms, each premise on a letter is a theorem and can be left out. In 23 propositions of ✱72 to ✱74 a letter stands for a class of
+classes or of relations at every type ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)).
 
 Three statements are corrected: ✱72·23, by us, which has z for the print's γ; ✱73·511, by the authors, which has α for its β; and
-✱74·511, as in the second edition, which has β ↿ P̆ for the print's P̆ ↾ β. In
-✱70·3 and ✱72·132 only the dots after ⊢ are misprinted.
+✱74·511, as in the second edition, which has β ↿ P̆ for the print's P̆ ↾ β. The printed form of ✱74·511 is false where the types
+on the two sides are one, and without meaning where they are not. In ✱70·3 and ✱72·132 only the dots after ⊢ are misprinted.
 
 Of Section D of Part II, "Selections", ✱80 to ✱85 and ✱88 are formalized, for relations between things of any kinds. Their eight
 definitions are built in, and all 318 of their numbered propositions are proved. The first edition has no ✱86, ✱87 or ✱89.
@@ -272,9 +274,11 @@ class in κ one of its members. The one selection from the null class is the nul
 there is none (✱80·21). That there is one for each class κ contained in ᗡ'P is not proved: the multiplicative axiom
 says it, for classes of classes that exclude one another.
 
-✱88 defines the multiplicative axiom, and proves propositions equivalent to it, Zermelo's axiom among them (✱88·33). PM does not assume the axiom,
-and neither does any proof here: where it is needed, it is a hypothesis in the formula. PM writes no type for it. In ✱88·33 to ✱88·39 the two halves of
-a proof use it for different types, and each half is stated here with its own.
+✱88 defines the multiplicative axiom, and proves propositions equivalent to it, Zermelo's axiom among them (✱88·33). PM does not assume the axiom, and
+neither does any proof here: where it is needed, it is a hypothesis in the formula. PM writes no type for it. The equivalences are proved as schemata,
+with the types that each direction needs. ✱88·32 is an equivalence for one type. In ✱88·33 the axiom for relations of things to classes of them gives
+Zermelo's axiom for the things, and that gives the axiom for the things. ✱88·35 to ✱88·39 are stated as two implications in the like way. In ✱88·34
+the axiom is for one type in both, and the relations are not.
 
 If P ↾ κ is a many-one relation, P_Δ'κ consists of one-one relations (✱81·1), and is similar to the class of their domains (✱81·21).
 
@@ -283,12 +287,12 @@ If Q ↾ λ is a one-one relation and λ ⊂ ᗡ'Q, (P | Q)_Δ'λ is similar to 
 common member; for such a κ each selection from κ is one-one (✱84·3). ✱85 reduces selections for any relation P to selections from a class of
 classes (✱85·53, ✱85·54), and has the proposition that PM calls the source of the associative law of multiplication (✱85·44, p. 549).
 
-Where the letters stand for terms, classes of terms and relations between terms, each of the premises is a theorem, and the
-proposition holds as printed. In ✱80·84, in 47 propositions of ✱83 to ✱85, and in five of ✱88, a letter is a class of classes at every type. Seven statements are
-corrected. ✱81·23 has ι'R'y for the print's ι'R⃗'y, by the authors' correction. ✱82·23 and ✱82·231 have 1 → 1 for the print's Cls → 1, and ✱84·422
-has κ for its last α, as in the second edition. As we read them, ✱82·23, ✱82·231, ✱82·41 (in its second factor), ✱82·411 and ✱85·72 are
-false as printed, each refuted by a check theorem (`check_star82_23_as_printed` and the like). The last three are the same in the second edition, and
-their correction is ours ([FIDELITY.md](FIDELITY.md#what-the-proofs-found-in-the-text)).
+Where the letters stand for terms, classes of terms and relations between terms, each of the premises is a theorem and can be left out. In ✱80·84, in
+47 propositions of ✱83 to ✱85, and in five of ✱88, a letter is a class of classes at every type, and in ✱83·27, ✱83·271 and ✱85·11 a relation of
+things to classes; there the premise on it stays. Seven statements are corrected. ✱81·23 has ι'R'y for the print's ι'R⃗'y, by the authors' correction.
+✱82·23 and ✱82·231 have 1 → 1 for the print's Cls → 1, and ✱84·422 has κ for its last α, as in the second edition. As we read them, ✱82·23, ✱82·231,
+✱82·41 (in its second factor), ✱82·411 and ✱85·72 are false as printed, each refuted by a check theorem (`check_star82_23_as_printed` and the like).
+The last three are the same in the second edition, and their correction is ours ([FIDELITY.md](FIDELITY.md#what-the-proofs-found-in-the-text)).
 
 Of Section E of Part II, "Inductive relations", all eight chapters are formalized, ✱90 to ✱97, for relations between things of any kinds. Their
 15 definitions are built in, and all 472 of their numbered propositions are proved, with seven more that PM asserts without a number.
@@ -310,18 +314,23 @@ term has R (✱90·1). ✱90·112 is the principle of induction for it. ✱91 ha
 identity in the field of R (✱91·54). ✱92 has what holds of the powers if R is one-many or many-one. All of this is without numbers: finite
 numbers are defined from it in Volume II.
 
-✱93 divides the field of a relation P into generations: B⃗'P, the terms with which P begins, the terms one step from it and no more, and so on
-(✱93·3). What belongs to no generation is in the converse domain of every power of P (✱93·274, ✱93·275). ✱94 and ✱95 compare the powers and
-generations of R | S with those of S | R, and give a second proof of the Schröder-Bernstein theorem, which PM calls "essentially
-the same as Bernstein's" (p. 618). ✱96 is about
-the posterity of x when R is many-one: a line, a circle, or a line that runs into a circle, with one junction at most (✱96·47, ✱96·475). ✱97 divides
-the field into families; for a one-one R two families are the same or have no common member (✱97·16).
+✱93 has the generations of a relation P. For a power T of P, or identity in its field, the generation is what of C'P is in ᗡ'T and not in ᗡ'(T | P).
+The first is B⃗'P, the terms with which P begins, and if P is one-many the others are the classes T̆''B⃗'P (✱93·3). A term of the field that belongs
+to no generation is in the converse domain of every power of P (✱93·274, ✱93·275). ✱94 and ✱95 compare the powers and generations of R | S with
+those of S | R, and give a second proof of the Schröder-Bernstein theorem, which PM calls "essentially the same as Bernstein's" (p. 618). The two
+formulas with which PM ends that proof (p. 636) are among the seven without a number. ✱96 is about the posterity of x when R is many-one: a line, a
+circle, or a line that runs into a circle, with one junction at most (✱96·47, ✱96·475). ✱97 has the families in the field of R; if R is one-one, two
+families are the same or have no common member (✱97·16), so that they divide the field.
 
-Where the letters stand for terms, classes of terms and relations between terms, each of the premises on a letter other than φ is a theorem, and the
-proposition holds as printed. Thirteen statements are corrected, all in ✱93 to ✱97. Twelve are as the second edition has them: ✱93·132, ✱93·31, ✱95·37,
-✱95·411, ✱95·42, ✱95·43, ✱95·431, ✱95·44, ✱95·45, ✱95·46, ✱95·62 and ✱97·402. The other is the second proposition after ✱96·492, which that edition strikes
-out. All but ✱93·31 and ✱95·46 are false as printed, as we read them, six of them where there is a
-relation such as that of n + 1 to n. The check theorems that refute the printed forms are in the table of [FIDELITY.md](FIDELITY.md#what-the-proofs-found-in-the-text).
+Where the letters stand for terms, classes of terms and relations between terms, each of the premises on a letter other than φ is a theorem and can be
+left out. Thirteen statements are corrected, all in ✱93 to ✱97. Twelve are as the second edition has them: ✱93·132, ✱93·31, ✱95·37, ✱95·411, ✱95·42,
+✱95·43, ✱95·431, ✱95·44, ✱95·45, ✱95·46, ✱95·62 and ✱97·402. The other is the second proposition after ✱96·492, which that edition strikes out.
+✱95·47, ✱95·471, ✱95·51 and ✱95·511 have the hypothesis of ✱95·46, and so its correction. All but ✱93·31 and ✱95·46 are false as printed, as we read
+them, six of them where there is a relation such as that of n + 1 to n. The check theorems that refute the printed forms are in the table of
+[FIDELITY.md](FIDELITY.md#what-the-proofs-found-in-the-text).
+
+In all, 42 propositions of Volume I have a false formula in the 1910 print, as we read it: in 23 the statement, in 17 a line of the Dem., and
+✱34·6 and ✱34·12 apart. [FIDELITY.md](FIDELITY.md#what-the-proofs-found-in-the-text) lists them and says who corrects each.
 
 ## Not yet done
 
@@ -331,7 +340,12 @@ relation such as that of n + 1 to n. The check theorems that refute the printed 
   of it is proved ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md));
 - ✱35·7 for descriptions of classes, which D, ᗡ and C, PM's examples of its use, give; it is proved for descriptions of
   terms;
-- ✱63 to ✱65, and Volumes II and III; functions of three or more arguments; the 1925 second edition.
+- three remarks in the text of Section E that apply its propositions to later parts of PM: on first derivatives of
+  well-ordered series, after ✱95·65 (pp. 635 and 636); two formulas on finite classes and progressions in the summary of
+  ✱96 (p. 638); and the order types of families in the summary of ✱97 (p. 655). They need definitions of Volumes II and
+  III, and are not among the numbered assertions;
+- ✱63 to ✱65, though four definitions of ✱63 and ✱64 are used already in ✱83·8 and ✱83·81, and the class 1(Cls) of
+  ✱65·02 in ✱84·21; Volumes II and III; functions of three or more arguments; the 1925 second edition.
 
 ## Units
 

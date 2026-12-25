@@ -191,7 +191,7 @@ READ = set("""
     qmprIff qmultGraph qmultIn qmultOut qnamedGiven qnegUnder qnullPut qoneBoth qoneClsSub qoneClsSubR qoneGives
     qoneGivesR qoneL qoneOut qoneR qonlyFirst qorCongr qorIffCongr qorOut qparCorr qparLeft qparRight qpartAt
     qpartsMem qpartsOut qpostCases qpostCompare qpostNoCycle qpostRestrict qpostRestrictedField qpostSides
-    qpostTrans qpotFactor qpotIn qpotLeftImage qpotLift qpotOut qpotToId qpotidBothSub qpotidField qpotidOut
+    qpotFactor qpotIn qpotLeftImage qpotLift qpotOut qpotToId qpotidBothSub qpotidField qpotidOut
     qpotidRightId qpotidSub qpowerRange qprodIn qprodLimitEq qprodManyLim qprodMono qprodOneLim qprodOut qprodPutL
     qprodPutR qprodReturn qprodReturnAll qprodSubCdom qput qrJoinL qrJoinOut qrJoinR qrMeetL qrSubL qrSubR qrSubTake
     qrSubTrans qrefCommute qrefPower qrefSplit qrefute qrelProductImage qrlSubsets qrpoIn qsameImg qsameImgIff

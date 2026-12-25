@@ -6,7 +6,9 @@ import PM.KindPowerProducts
 
   What the number is for: how the powers of R | S go with those of S | R, and that p'ᗡ''Pot'(R | S) and p'ᗡ''Pot'(S | R)
   are similar if one of the two is one-one and the other fits it (✱94·53·54). With ✱95·71 this is a second proof of the
-  Schröder-Bernstein theorem (✱73·88). Only ✱94·64 is used later, in ✱95·23.
+  Schröder-Bernstein theorem (✱73·88). "The only proposition of this number which is ever subsequently referred to is
+  the last, ✱94·64" (p. 618), in ✱95·23; but the two formulas without a number after ✱95·71 (p. 636) rest on ✱94·53 or
+  ✱94·54.
 
   All 27 are proved here. PM's S is `T` in Lean, where S names the system, and PM's T is `U`.
 

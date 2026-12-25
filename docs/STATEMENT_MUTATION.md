@@ -94,7 +94,8 @@ not show whether the helper needs the hypothesis, so the run fails if the helper
   generated lifts `QL.t…` and helpers such as `q10_11_27`, so they are not the numbered assertions that
   [PROGRESS.md](PROGRESS.md#units) counts.
 - **Not taken:** the other numbered theorems, whose name has a suffix (`q14_21_neg`, `q23_45_iff`, `F9.f9_31_printed`) or
-  stands in a namespace of its own. The full run reports 58 of them.
+  stands in a namespace of its own. So the seven propositions of ✱95 and ✱96 that PM asserts without a number (`q95_71_a`
+  and so on) have no mutants. The full run reports 58 of them.
 
 Each statement gets a fixed family of one-change mutants:
 
