@@ -93,6 +93,7 @@ import PM.KindProductMaps
 import PM.Star82
 import PM.KindTypeClasses
 import PM.Star83
+import PM.KindExclusiveImages
 import PM.Star84
 import PM.Star85
 -- order checker, golden tests, degenerate families, exotic terms in the predicative fragment, and what
