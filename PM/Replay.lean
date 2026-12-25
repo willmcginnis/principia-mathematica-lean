@@ -1,8 +1,8 @@
 import PM.Statements
 /-!
   Replay, part 1: 103 propositions of ✱2–✱5 as explicit `Thm` terms, tagged as in
-  data/replay_ledger.json: FAITHFUL (only the propositions PM cites) or REPAIRED (also those listed as
-  `extra`). Most terms were found by a search over PM's cited propositions. Those written as `have`
+  data/replay_ledger.json: FAITHFUL (only propositions PM cites, and the listed tacit steps) or REPAIRED (the
+  propositions listed as `extra`, in some without any that PM cites). A search found most terms. Those written as `have`
   lines follow PM's Dem. or bracketed hint, one Lean line per PM line, and use only the tacit steps of
   PM/Replay2.lean's header: Syll in a `⊃`-chain (✱2·05, ✱2·06) and ✱3·03 (by ✱3·2), named in each
   docstring and in the ledger row's `tacit`.
@@ -160,7 +160,7 @@ theorem t2_38 (p : F) (q : F) (r : F) : Thm (s2_38 p q r) :=
     Thm.mp h2 (Thm.mp h1 (t2_05 (imp q r) (imp (.or p q) (.or p r)) (imp (.or p q) (.or r p))))
   Thm.mp h21 (Thm.mp h3 (t2_05 (imp q r) (imp (.or p q) (.or r p)) (imp (.or q p) (.or r p))))
 
-/-- *2.4 — FAITHFUL -/
+/-- *2.4 — FAITHFUL. The implication chain uses Syll (✱2·05) tacitly. -/
 theorem t2_4 (p : F) (q : F) : Thm (s2_4 p q) :=
   (Thm.mp (t2_31 p p q) (Thm.mp (Thm.mp (Thm.taut p) (t2_38 q (.or p p) p)) (t2_05 (.or p (.or p q)) (.or (.or p p) q) (.or p q))))
 
