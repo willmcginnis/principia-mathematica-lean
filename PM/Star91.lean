@@ -67,7 +67,9 @@ variable {V : Ty → Type} {k l : Arg}
 @[reducible] def symPot (R : Sym V (.rel k k)) (G : Sym V (.cls (.rel k k)) → QF V) : QF V :=
   symDesc (symFn (symReferents (symRts R)) R) G
 /-- ✱91·04 `Potid'R = R⃗_ts'(I ↾ C'R)` Df (p. 587), the powers of R and I ↾ C'R; `symPotid R G` is G(Potid'R). C'R has
-    the scope of ✱30·02. -/
+    the scope of ✱30·02. By the letter of ✱50·01 I is x̂ŷ(x = y), and xIy is x = y by ✱21·3, which PM has for relations
+    that a predicative function gives. With the axioms of reducibility one gives I, and nothing hangs on this; without
+    them it is a point to mind. -/
 @[reducible] def symPotid (R : Sym V (.rel k k)) (G : Sym V (.cls (.rel k k)) → QF V) : QF V :=
   symDesc (symFnVia (symReferents (symRts R)) (fun γ => symLimCdom symIdent γ) (symFn symField R)) G
 /-- ✱91·05 `R_po = ṡ'Pot'R` Df (p. 587). The scope of the description Pot'R is x(ṡ'Pot'R)y, for an x and a y, so that
