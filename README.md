@@ -100,8 +100,9 @@ Of Section D, "Selections", the first two chapters are formalized:
   the class of their domains (✱81·21).
 
 All 93 of their numbered propositions are proved, 45 with a premise on a letter that PM does not print. Where the letters stand for
-terms, classes of terms and relations between terms, each premise is a theorem, and the proposition holds as printed. One statement is
-corrected: ✱81·23, by the authors, which has ι'R'y for the print's ι'R⃗'y. That there is a selection from each class κ contained in the
+terms, classes of terms and relations between terms, each premise is a theorem, and the proposition holds as printed. The κ of ✱80·84
+is a class of classes at every type, and so is κ where P is ∈. There the premise on κ stays
+([docs/FIDELITY.md](docs/FIDELITY.md#conditions-that-pm-does-not-print)). One statement is corrected: ✱81·23, by the authors, which has ι'R'y for the print's ι'R⃗'y. That there is a selection from each class κ contained in the
 converse domain of P is not proved in these chapters. PM treats it with the multiplicative axiom (✱88), which is not reached here, and
 no proof here uses that axiom.
 

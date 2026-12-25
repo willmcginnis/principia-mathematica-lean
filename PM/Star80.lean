@@ -23,11 +23,11 @@ import PM.KindRemainders
   - On κ and λ: ✱80·52, ·53, ·54, ·62, ·621, ·63, ·64, ·66, ·67, ·69, ·7, ·731 and ·75; on M, κ and λ: ·72; on R and κ:
     ·77 and ·771.
   In each the proposition implies, for some values of the other letters, that some φ! gives the letter. P_Δ'κ is a
-  description, and a proposition about it asserts that predicative functions give P and κ (`qselsGiven`). So "R ∈ P_Δ'κ"
-  in a hypothesis gives P, κ and R, and the other 38 ask nothing of their letters. Without its premises none of the 37
-  is a theorem for every Lean function in the place of the letter (the counter-models at the end, one for each of the 69
-  letters). For relations between terms and classes of terms each of the premises is a theorem; four such cases are in
-  `check_star80_terms`. The κ of ✱80·84 is a class of classes at every type.
+  description, and a proposition about it asserts that predicative functions give P and κ (`qselsGiven`). So "R ∈
+  P_Δ'κ" in a hypothesis gives P, κ and R, and the other 38 ask nothing of their letters. Without the premises on any
+  of its letters none of the 37 is a theorem for every Lean function in their place (the counter-models at the end,
+  one for each of the 69 letters). For relations between terms and classes of terms each of the premises is a theorem;
+  four such cases are in `check_star80_terms`. The κ of ✱80·84 is a class of classes at every type.
 
   Scope, as in PM/Star51.lean: each printed P_Δ'κ, Rl'P, ᗡ⃖'κ, D'R, ᗡ'R, R'y, P⃗'y, ι'y and x ↓ y has the smallest
   printed proposition around it as its scope, and the description written first has the larger scope. In ✱80·01 and
@@ -41,8 +41,8 @@ import PM.KindRemainders
   λ of ✱80·74 and ✱80·75 is M ∸ (P ↾ λ), as the Dem.s use them.
 
   The print. Every statement, hint and Dem. was read on the page images of a scan of the 1910 print and compared with
-  the Gutenberg #78050 transcription. No statement was found wrong. These slips were found, all in the points of two
-  Dem.s:
+  the Gutenberg #78050 transcription. No statement was found wrong. These slips were found, all in the dots, or the
+  sign ⊢, of two Dem.s:
   - ✱80·53 (p. 512): lines (1) and (2) begin "✱80·52 . ⊃ ⊢" and "✱80·29 . ⊃ ⊢", without the "⊢ ." that stands before
     the number elsewhere;
   - ✱80·53, line (3) (p. 512): "Hp . ⊃ . M ∈ (P ⊍ Q)_Δ'(κ ∪ λ) . ⊃ ." where "Hp . ⊃ : M ∈ …" is wanted, as in line (4);
@@ -363,9 +363,9 @@ theorem qselsPut2 [Reducibility S] {H : QF V} {P Q : Sym V (.rel k l)} {κ lam :
   qmprIff (qmprIff e (qselsUnder hQ hlam (Kind.ext_eqR (Arg.isKind _) _)))
     (qselsUnder hP hκ (G := fun μ => symDesc (Q𝚫ₖ ʻₖ lam) fun ν => μ =ₖ ν)
       (Kind.ext_desc _ fun _ => Kind.ext_eqL (Arg.isKind _) _))
-/-- ✱80·22 `⊢ : P ↾ κ = Q ↾ κ . ⊃ . P_Δ'κ = Q_Δ'κ`. The two halves by ✱80·291 and ✱35·441 (`qselsSwap`): R ⪽ P gives R
-    ⪽ P ↾ κ, which is Q ↾ κ, and that is contained in Q. PM has the equivalence of R ⪽ P and R ⪽ P ↾ κ under ᗡ'R = κ.
-    P, Q and κ have the premise that some φ! gives each, which PM does not print
+/-- ✱80·22 `⊢ : P ↾ κ = Q ↾ κ . ⊃ . P_Δ'κ = Q_Δ'κ`. The two halves by the lines of ✱80·291, and by ✱35·441
+    (`qselsSwap`): R ⪽ P gives R ⪽ P ↾ κ, which is Q ↾ κ, and that is contained in Q. PM has the equivalence of R ⪽ P
+    and R ⪽ P ↾ κ under ᗡ'R = κ. P, Q and κ have the premise that some φ! gives each, which PM does not print
     (`not_qthm_star80_22_without_given_P`, `not_qthm_star80_22_without_given_Q`,
     `not_qthm_star80_22_without_given_κ`). -/
 theorem q80_22 [Reducibility S] {P Q : Sym V (.rel k l)} (hP : QThm S (symGiven P)) (hQ : QThm S (symGiven Q))
@@ -481,8 +481,8 @@ theorem q80_32 [Reducibility S] (y : Sym V l) : QThm S (imp (symDesc (P𝚫ₖ �
     (qweak (qselsArg h y))
   qcomp (qiffIn (q80_3 P R κ y) a) (qiffIn (qsyl (qcomp (QL.t3_26 _ _) a) (q80_31 P R κ y)) (qsyl (QL.t3_27 _ _)
     (Kind.descE _)))
-/-- ✱80·33 `⊢ : R ∈ P_Δ'κ . ⊃ . D'R ⊂ P''κ`. Shorter than PM's Dem.: by ✱80·291, D'R ⊂ D'(P ↾ κ), which is P''κ by
-    ✱37·401. -/
+/-- ✱80·33 `⊢ : R ∈ P_Δ'κ . ⊃ . D'R ⊂ P''κ`. Shorter than PM's Dem.: by the lines of ✱80·291, D'R ⊂ D'(P ↾ κ), which
+    is P''κ by ✱37·401. -/
 theorem q80_33 [Reducibility S] : QThm S (imp (symDesc (P𝚫ₖ ʻₖ κ) fun μ => R ∈ₖ μ)
     (symDesc (𝐃ₖ ʻₖ R) fun γ => γ ⊂ₖ P ʻʻₖ κ)) :=
   have h := QL.t2_08 (S := S) (symDesc (P𝚫ₖ ʻₖ κ) fun μ => R ∈ₖ μ)
@@ -610,8 +610,8 @@ theorem q80_41 [Reducibility S] : QThm S (imp
   qimpMpH (qsyl (qcomp (qselsOne r) (qmprIff (qsyl h (QL.t3_27 _ _)) (qselsArg r y))) (qoneHas R y))
     (qdescMonoH _ fun φ => qded (qsyl (qcomp (qcomp (qweak h) (QL.t3_27 _ _)) (qweak (QL.t3_27 _ _)))
       (q80_4 P R κ (Arg.app k φ) x' y)))
-/-- ✱80·42 `⊢ : ∃!P_Δ'κ . ⊃ . ṡ'P_Δ'κ = P ↾ κ`. PM's Dem., with ✱80·4 (`qselsTurn`) at an x that has R to y, in the
-    place of ✱80·41. -/
+/-- ✱80·42 `⊢ : ∃!P_Δ'κ . ⊃ . ṡ'P_Δ'κ = P ↾ κ`. PM's Dem., with the lines of ✱80·4 (`qselsTurn`) at an x that has R to
+    y, in the place of ✱80·41. -/
 theorem q80_42 [Reducibility S] : QThm S (imp (symDesc (P𝚫ₖ ʻₖ κ) fun μ => ∃!ₖ μ)
     (symDesc (P𝚫ₖ ʻₖ κ) fun μ => ṡʻμ =ₖ P ↾ₖ κ)) :=
   have g := qsyl (QL.t2_08 (S := S) (symDesc (P𝚫ₖ ʻₖ κ) fun μ => ∃!ₖ μ)) (qselsGiven P κ _)
@@ -1438,15 +1438,14 @@ theorem qselsTwoHas [Reducibility S] {H : QF V} {P : Sym V (.rel k l)} {y z : Sy
   have a := qselsPair hu
   have b := qselsPair hv
   qselsSum (qselsGivenRel a) a b (qunitsApart n) (qselsSub a) (qselsSub b)
-/-- From M ∈ P_Δ'κ and y ∈ κ under H, what follows from yM-referents: C under H, if it follows from φ!My at each value.
-    -/
+/-- C under H, from M ∈ P_Δ'κ and y ∈ κ under H, if C follows from xMy at each value of x. -/
 theorem qselsTake [Reducibility S] {H C : QF V} {P M : Sym V (.rel k l)} {κ : Sym V (.cls l)} {y : Sym V l}
     (m : QThm S (imp H (symDesc (P𝚫ₖ ʻₖ κ) fun μ => M ∈ₖ μ))) (hy : QThm S (imp H (y ∈ₖ κ)))
     (h : ∀ φ, QThm S (imp (QF.and H (symHolds (Arg.app k φ) M y)) C)) : QThm S (imp H C) :=
   qcdomOut (qmprIff hy (qselsArg m y)) h
-/-- ✱80·9 `⊢ :. y ≠ z . ⊃ : M ∈ P_Δ'(ι'y ∪ ι'z) . ≡ . (∃u, v) . uPy . vPz . M = u ↓ y ⊍ v ↓ z`. The halves of M by
-    ✱80·62 and the lines of ✱80·66, and each half a couple by the lines of ✱80·44 (`qselsTwoIs`); and back by the
-    lines of ✱80·65 (`qselsTwoHas`). -/
+/-- ✱80·9 `⊢ :. y ≠ z . ⊃ : M ∈ P_Δ'(ι'y ∪ ι'z) . ≡ . (∃u, v) . uPy . vPz . M = u ↓ y ⊍ v ↓ z`. The halves of M by the
+    lines of ✱80·6 and ✱80·66, and each half a couple by the lines of ✱80·44 (`qselsTwoIs`); and back by the lines of
+    ✱80·65 (`qselsTwoHas`). -/
 theorem q80_9 [Reducibility S] : QThm S (imp (y ≠ₖ z)
     (iff (symDesc (symFnUnion P𝚫ₖ y z) fun μ => M ∈ₖ μ) (symEx fun u => symEx fun v =>
       QF.and (QF.and (symHolds u P y) (symHolds v P z))
@@ -1556,9 +1555,9 @@ theorem q80_92 [Reducibility S] {P : Sym V (.rel k l)} (hP : QThm S (symGiven P)
             (qeqTransUnder (qmpIff (qsyl f (QL.t3_27 _ _)) (un χ φ ψ)) (qturnUnder
               (qdomPairs _ _ (qput hy) (qput hz))))))))
     (qselsTwo (qput hP) (qput hy) (qput hz) ((qmapImg 𝐃ₖ).ext (Kind.ext_eqL (Arg.isKind _) _)))
-/-- ✱80·93 `⊢ : ∃!P_Δ'(ι'y ∪ ι'z) . ≡ . y, z ∈ ᗡ'P` [✱80·46·69] Not by the hint. From left to right by ✱80·2, since y
-    and z are members of ι'y ∪ ι'z; from right to left by the couples u ↓ y and v ↓ z and ✱80·651 (`qselsOver`).
-    Nothing is asked of P, y and z, although ✱80·69, which the hint cites, has premises. -/
+/-- ✱80·93 `⊢ : ∃!P_Δ'(ι'y ∪ ι'z) . ≡ . y, z ∈ ᗡ'P` [✱80·46·69] Not by the hint. From left to right by the lines of
+    ✱80·2, since y and z are members of ι'y ∪ ι'z; from right to left by the couples u ↓ y and v ↓ z and the lines of
+    ✱80·651 (`qselsOver`). Nothing is asked of P, y and z, although ✱80·69, which the hint cites, has premises. -/
 theorem q80_93 [Reducibility S] : QThm S (iff (symDesc (symFnUnion P𝚫ₖ y z) fun μ => ∃!ₖ μ)
     (QF.and (symDesc (ᗡₖ ʻₖ P) fun γ => y ∈ₖ γ) (symDesc (ᗡₖ ʻₖ P) fun γ => z ∈ₖ γ))) :=
   have h := QL.t2_08 (S := S) (symDesc (symFnUnion P𝚫ₖ y z) fun μ => ∃!ₖ μ)
@@ -1694,9 +1693,6 @@ theorem qoffMeetRel [Reducibility S] (U : Sym V (.rel k l)) : QThm S (imp (.neg 
 /-- if none gives α: α ∩ γ = Λ, for any γ, -/
 theorem qoffMeetCls [Reducibility S] (γ : Sym V (.cls k)) : QThm S (imp (.neg (symGiven α)) (α ∩ₖ γ =ₖ Λₖ)) :=
   qapartUnder fun _ => qabsurd (qclash (qsyl (qweak (QL.t3_27 _ _)) (qmemGivenR _ α)) (qweak (QL.t3_26 _ _)))
-/-- γ ∩ α = Λ, -/
-theorem qoffMeetClsR [Reducibility S] (γ : Sym V (.cls k)) : QThm S (imp (.neg (symGiven α)) (γ ∩ₖ α =ₖ Λₖ)) :=
-  qmeetTurn (qoffMeetCls α γ)
 /-- α ∪ Λ = Λ -/
 theorem qoffJoin [Reducibility S] : QThm S (imp (.neg (symGiven α)) (α ∪ₖ Λₖ =ₖ Λₖ)) := qoffUnion α qgivenNull
 /-- and Λ ∪ α = Λ. -/
