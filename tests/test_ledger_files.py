@@ -23,7 +23,7 @@ GLUE = {"glue": list, "glue_kind": list}
 # file stem: (required fields, optional fields)
 SCHEMA = {
     "replay": ({"id": str, "tag": str, "cited": list},
-               {"pm_cites": list, "analogue": str, "cited_used": list, "cited_unused": list, "extra": list, "note": str,
+               {"pm_cites": list, "analogue": str, "hint": list, "cited_used": list, "cited_unused": list, "extra": list, "note": str,
                 "tacit": list, "uses_unresolved": list, "in_lean": bool, "repair_src": list}),
     "replay2": ({k: STAR[k] for k in STAR if k not in ("page", "category", "tacit")},
                 {"pm_cites": list, "tacit": list, "scan_check": dict}),

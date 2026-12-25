@@ -128,10 +128,10 @@ Six pages are about the axioms of reducibility themselves:
   the 471 propositions are not theorems. A second count for the first two readings grants more, above all statements about
   classes and relations of individuals. Its numbers are 297 and 230. The page says
   [exactly what is granted](docs/REDUCIBILITY_MAP_RELATIONS.md#exactly-what-is-granted).
-- [docs/PM_RAMIFIED.md](docs/PM_RAMIFIED.md): 36 selected propositions of ✱13 and ✱14, on identity and descriptions. 22 can
-  still be proved when the axiom is replaced by what it says of the simplest formulas only. The other 14 cannot, if their
-  letters stand for functions whose order is not stated. What the 14 have in common is ✱13·101: if x = y, then what holds
-  of x holds of y. The proofs are written out in two files, which three short independent programs check.
+- [docs/PM_RAMIFIED.md](docs/PM_RAMIFIED.md): 36 selected propositions of ✱13 and ✱14, on identity and descriptions. 22
+  can still be proved when the axiom is replaced by what it says of the simplest formulas only. The other 14 cannot, if
+  their letters stand for functions whose order is not stated. What the 14 have in common is ✱13·101: if x = y, then
+  what holds of x holds of y. Three independent programs check the proofs, which are written out in two files.
 - [docs/MATHEMATICAL_INDUCTION.md](docs/MATHEMATICAL_INDUCTION.md): in the second edition (1925) Russell argues that
   mathematical induction can do without the axiom, if the classes in its definition are of the fifth order. For relations
   between individuals no order is enough in two systems that have the types of the first edition and in which we grant,
@@ -392,13 +392,14 @@ and the design notes are
 
 ## Fidelity in brief
 
-Apart from the two primitive propositions of ✱12, labelled `unchanged`, each ledgered proof is classed as
-`pm-lines` (only the citations of PM's proof or hint, or of one for a like proposition that it is compared with,
-translated where necessary, and the steps PM leaves tacit) or as `pm-lines+extra` (at least one more proposition,
-listed with the reason). Of the 188 ✱2–✱5 proofs, 140 are `pm-lines` (or `FAITHFUL`) and 48 are `pm-lines+extra`
-(or `REPAIRED`); PM gives a proof to follow for every one. Structural steps PM leaves unstated ("glue")
-can be counted either way, so three counts are given for ✱11 and for each formalized chapter from ✱13 on.
-See [docs/FIDELITY.md](docs/FIDELITY.md).
+Apart from the two primitive propositions of ✱12, labelled `unchanged`, each ledgered proof is classed as `pm-lines`
+(only the citations of PM's proof or hint, or of one for a like proposition that it is compared with, translated where
+necessary, and the steps PM leaves tacit) or as `pm-lines+extra` (at least one more proposition, listed, with the
+reason except in the first ledger of ✱2–✱5). For ✱2–✱5 the ledgers compare citations. The first, for the 103 proofs of
+`PM/Replay.lean`, lists the propositions that a proof adds, without a reason for each, and does not compare the proofs
+step by step. Of the 188 ✱2–✱5 proofs, 140 are `pm-lines` (or `FAITHFUL`) and 48 are `pm-lines+extra` (or `REPAIRED`);
+PM gives a proof to follow for every one. Structural steps PM leaves unstated ("glue") can be counted either way, so
+three counts are given for ✱11 and for each formalized chapter from ✱13 on. See [docs/FIDELITY.md](docs/FIDELITY.md).
 
 Following PM line by line also found things in the text, among them a
 transcription slip in ✱1·4 (the transcribed form is not a theorem) and a

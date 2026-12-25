@@ -89,8 +89,8 @@ def expected(row):
             (direct if n in num else left).append("✱" + n)
     left.sort(key=lambda x: x.startswith("any"))
     text = "**PM's citations and this derivation.** "
-    text += (f"PM gives no proof but says that it is analogous to that of ✱{row['analogue'][1:].replace('.', '·')}, which cites "
-             if "analogue" in row else "PM cites ") + said(cites) + ". "
+    text += (f"PM prints the hint [Syll . Perm . Sum] and says that the proof is exactly analogous to that of "
+             f"✱{row['analogue'][1:].replace('.', '·')}, which cites " if "analogue" in row else "PM cites ") + said(cites) + ". "
     if num:
         text += "The derivation uses" + (" " + "; ".join([said(direct)] + by_name) if direct else ", " + "; ".join(by_name)) + ". "
         if left:

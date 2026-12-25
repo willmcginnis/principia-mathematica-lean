@@ -20,8 +20,9 @@ cites the page of the 1910 print that warrants it.
   does not occur in the printed expression after x̂ẑ, and ✱43·491 has β for the print's α. Λ and V are read as Λ̇ and V̇ where a
   relation is meant.
 - Proofs aim to follow PM's own: the lines of a *Dem.*, or the propositions of a bracketed hint. Where steps are
-  combined, split or taken another way, the docstring or the ledger says so. What a proof needs beyond PM's citations
-  is recorded, not silently supplied ([FIDELITY.md](FIDELITY.md)).
+  combined, split or taken another way, the docstring or the ledger says so. What a proof needs beyond PM's
+  citations is recorded, not silently supplied ([FIDELITY.md](FIDELITY.md)). The first ledger of ✱2–✱5 records
+  less ([its limits](FIDELITY.md#the-standard)).
 - Apparent slips in the print itself are reported, not corrected in silence ([FIDELITY.md](FIDELITY.md)).
 - Pages are cited as `p. 194` or `pp. 194–195` ([CONTRIBUTING.md](../CONTRIBUTING.md)).
 
@@ -30,12 +31,13 @@ cites the page of the 1910 print that warrants it.
 Nothing a proof relies on is left for the reader to infer. Where a structural step recurs, it is folded into
 a named lemma or a `calc` chain, so that it is stated once and visible wherever it is used, not hidden.
 
-- Every PM proposition a proof uses is listed in its ledger row, for the chapters that have a ledger (✱2–✱5,
-  ✱9 by its own method, and ✱11 on; for ✱9–✱10 by ✱10's method the docstrings name the steps PM leaves
-  tacit): PM's citations, the steps PM leaves tacit (named in each row and in the file headers), glue, and
-  every other proposition with the reason.
-  `Checks/LedgerCheck.lean` checks this against the proof terms, and the converse: what a row claims as
-  used, its proof uses ([FIDELITY.md](FIDELITY.md)). The ✱2–✱5 ledgers are not yet checked this way.
+- Every PM proposition a proof uses is listed in its ledger row, for the chapters that have a ledger (✱2–✱5, ✱9
+  by its own method, and ✱11 on; for ✱9–✱10 by ✱10's method the docstrings name the steps PM leaves tacit): PM's
+  citations, the steps PM leaves tacit (named in each row and in the file headers), glue, and every other
+  proposition, with the reason. The first ledger of ✱2–✱5 has no reasons ([its
+  limits](FIDELITY.md#the-standard)). `Checks/LedgerCheck.lean` checks the rows of the other ledgers against the
+  proof terms, and the converse: what a row claims as used, its proof uses ([FIDELITY.md](FIDELITY.md)). The
+  ✱2–✱5 ledgers are not yet checked this way.
 - Displayed chains are `calc` blocks, usually one step per printed line, joined by `Trans` instances proved once
   (`PM/Chain.lean`). Each layer of eliminating a class of classes is one named lemma
   ([CLASSES_OF_CLASSES.md](CLASSES_OF_CLASSES.md)).
@@ -51,8 +53,9 @@ theorem is required to pass under each.
 - "Predicative" has two definitions (p. 56 and p. 172), and a real function variable's order two readings
   (p. 55 and p. 54). They make four styles; every PM proposition is checked under all four
   (`StyleCheck.lean`), consistency is proved for each, and `styles_equiv` shows that with reducibility they
-  derive the same theorems ([TYPES_DESIGN.md](TYPES_DESIGN.md), decisions 3 and 5; §5, Q1 and Q3). The two
-  definitions do not pick out the same functions, as PM's Preface says (p. viii; [PM_CLAIMS.md](PM_CLAIMS.md), B4).
+  derive the same theorems ([TYPES_DESIGN.md](TYPES_DESIGN.md), decisions 3 and 5; §5, Q1 and Q3). PM's
+  Preface says that the later explanation of types is stricter (p. viii). The two definitions of "predicative" pick out
+  different functions in our formalization ([PM_CLAIMS.md](PM_CLAIMS.md), B4).
 - When the maintainer decides, the decision and its date go into the decisions log, and the options that
   were weighed stay recorded there.
 

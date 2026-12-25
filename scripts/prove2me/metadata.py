@@ -241,7 +241,8 @@ def compared(row, extra, names):
         return f"{c} ({star(n[0])})" if len(n) == 1 else f"{c} (the name of {stars(n)})"
     cites = joined([as_printed(c) for c in printed])
     if row.get("analogue"):
-        out = [f"PM gives no proof but says that it is analogous to that of {star(row['analogue'])}, which cites {cites}."]
+        out = [f"PM prints the hint [{' . '.join(row['hint'])}] and says that the proof is exactly analogous to that of "
+               f"{star(row['analogue'])}, which cites {cites}."]
     else:
         out = [f"PM cites {cites}."]
     single = [names[c][0] if c in names else c for c in printed if c not in several]

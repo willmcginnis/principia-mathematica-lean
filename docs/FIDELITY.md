@@ -13,12 +13,15 @@ the note after ✱32·35 for ✱32·31 to ✱32·35), the comparison is with tha
 PM prints no proof, hint or reference. Thirty-two rows compare the proof with that of an earlier proposition, and
 ✱43·102's with that of the later ✱43·2. The other four record how ✱35·473, ✱35·474, ✱43·1 and ✱43·101 are derived from
 ✱35·471, ✱35·472, ✱38·1 and ✱38·101 respectively. A Lean step may combine several printed steps, and a printed step
-may require several Lean steps; the ledgers record the differences, and the docstrings describe the principal ones.
+may require several Lean steps; from ✱9 on the ledgers record the differences, and the docstrings describe the principal ones.
 Steps that PM leaves tacit
 throughout are done silently, and a file header lists them: `PM/Replay2.lean`'s for ✱2–✱5, and `PM/Star11.lean`'s from
 ✱11 on (Syll, ✱3·2, ✱4·21, ✱4·22, the definitions, and ✱10·11 with ✱10·27/271/28/281, pp. 161–162). Every other
-proposition a proof needs is recorded per proposition, in a ledger, with the reason. ✱9–✱10 name their tacit steps in
-each docstring.
+proposition a proof needs is recorded per proposition, in a ledger, with the reason except in the first ledger of
+✱2–✱5. ✱9–✱10 name their tacit steps in each docstring.
+
+For ✱2–✱5 the ledgers compare citations. The first, for the 103 proofs of `PM/Replay.lean`, lists the propositions
+that a proof adds, without a reason for each, and does not compare the proofs step by step.
 
 ## The labels
 
@@ -187,8 +190,8 @@ release 15.0.0 (`python3 data/fidelity_counts.py`).
 ## By chapter
 
 **✱2–✱5** (188 propositions; `replay_ledger.json`, `replay2_ledger.json`).
-- 140 proofs use only the propositions PM cites: 94 in `PM/Replay.lean`, 46 in `PM/Replay2.lean`.
-- 48 use at least one further proposition, each listed: 9 + 39. The 39 are written from PM's proof; three of them, ✱4·32,
+- 140 proofs use only propositions PM cites and the steps PM leaves tacit: 94 in `PM/Replay.lean`, 46 in `PM/Replay2.lean`.
+- 48 use at least one further proposition, each listed: 9 + 39. The 39 are written from PM's demonstration or hint; three of them, ✱4·32,
   ✱5·36 and ✱5·54, leave out one proposition that PM cites, for the reason their rows give. The 9 are not written from it:
   a search found them, in the case of ✱3·2 with the proposition that Elkind's Rocq formalization uses there. Six of the 9 (✱4·51,
   ✱4·54, ✱4·55, ✱4·67, ✱5·14 and ✱5·62) use none of the propositions PM cites, in the sense [above](#the-labels).

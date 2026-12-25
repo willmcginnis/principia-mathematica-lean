@@ -410,8 +410,8 @@ and con-agua's theorems go back to con-leche's, so these are three programs and 
 con-ron's theorem, in the version that was run, uses one axiom besides Lean's three. Con-ron's authors have since
 removed it; the companion project did not build a version without it. These runs do not establish the hypotheses of the checkers' theorems.
 
-On release 13.0.0 it has published this ([its
-report](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#release-1300-of-the-principia-formalization)),
+On release 13.0.0 it has published this ([its changelog](https://github.com/willmcginnis/proof-checking-across-foundations/blob/4fcfb25b648ecc62d1090c6451fc95226ae26e40/CHANGELOG.md#L27);
+[its report](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#release-1300-of-the-principia-formalization) has the details),
 after a yes for [release 11.0.0](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#files-with-leans-own-axioms)
 and one for [release 12.0.0](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#release-1200-of-the-principia-formalization):
 

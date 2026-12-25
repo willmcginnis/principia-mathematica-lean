@@ -225,8 +225,8 @@ instance of c from those of e₁ … eₙ. So PM's system derives every such `$p
 
 (A) is the reading that matters for "the same derivations": each proof, its definitional steps erased, is
 a derivation in PM's system, written by the exporter step for step from the Lean term (that correspondence
-is the exporter's, § "What is trusted"; it is not PM's own printed proof, and how close the Lean terms
-follow PM's lines is the replay ledgers' business). (B) is the guarantee about the axiom
+is the exporter's, § "What is trusted"; it is not PM's own printed proof. The replay ledgers compare the citations of
+the Lean terms with PM's, and the first of them does not compare the proofs step by step). (B) is the guarantee about the axiom
 system. Neither needs PM's consistency; (B) needs its completeness, which is proved in Lean.
 
 ## How a proof is exported

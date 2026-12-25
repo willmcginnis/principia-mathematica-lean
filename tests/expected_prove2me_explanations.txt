@@ -29,8 +29,8 @@
 *2.31 PM cites Syll (the name of ✱2·05, ✱2·06, ✱3·33 and ✱3·34), ✱2·3, Assoc (✱1·5) and Perm (✱1·4). The derivation uses ✱2·3, ✱1·5 and ✱1·4; of those called Syll, ✱2·05 and ✱2·06. PM names Syll just before its demonstration, in explaining how a chain of implications is written.
 *2.32 PM cites Perm (✱1·4), Assoc (✱1·5) and ✱2·3. The derivation uses ✱1·4, ✱1·5 and ✱2·3. Steps that PM leaves tacit: the links of a chain of implications are joined (Syll).
 *2.36 PM cites Perm (✱1·4), Syll (the name of ✱2·05, ✱2·06, ✱3·33 and ✱3·34) and Sum (✱1·6). The derivation uses ✱1·4 and ✱1·6. It does not use any of those called Syll, though PM cites them. In place of Syll it writes out two instances of ✱2·05 from Sum (✱1·6).
-*2.37 PM gives no proof but says that it is analogous to that of ✱2·36, which cites Perm (✱1·4), Syll (the name of ✱2·05, ✱2·06, ✱3·33 and ✱3·34) and Sum (✱1·6). The derivation uses ✱1·4 and ✱1·6; of those called Syll, ✱2·06.
-*2.38 PM gives no proof but says that it is analogous to that of ✱2·36, which cites Perm (✱1·4), Syll (the name of ✱2·05, ✱2·06, ✱3·33 and ✱3·34) and Sum (✱1·6). The derivation uses ✱1·4 and ✱1·6; of those called Syll, ✱2·05 and ✱2·06.
+*2.37 PM prints the hint [Syll . Perm . Sum] and says that the proof is exactly analogous to that of ✱2·36, which cites Perm (✱1·4), Syll (the name of ✱2·05, ✱2·06, ✱3·33 and ✱3·34) and Sum (✱1·6). The derivation uses ✱1·4 and ✱1·6; of those called Syll, ✱2·06.
+*2.38 PM prints the hint [Syll . Perm . Sum] and says that the proof is exactly analogous to that of ✱2·36, which cites Perm (✱1·4), Syll (the name of ✱2·05, ✱2·06, ✱3·33 and ✱3·34) and Sum (✱1·6). The derivation uses ✱1·4 and ✱1·6; of those called Syll, ✱2·05 and ✱2·06.
 *2.4 PM cites ✱2·31, Taut (✱1·2) and ✱2·38. The derivation uses ✱2·31, ✱1·2 and ✱2·38. Steps that PM leaves tacit: the links of a chain of implications are joined (Syll).
 *2.41 PM cites Assoc (✱1·5), Taut (✱1·2) and Sum (✱1·6). The derivation uses ✱1·5, ✱1·2 and ✱1·6.
 *2.42 PM cites ✱2·4. The derivation uses ✱2·4.

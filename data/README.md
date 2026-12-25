@@ -106,10 +106,10 @@ There are two schemas.
 | `tag` | result of the replay search, or of a later rewrite after PM's lines: `FAITHFUL`, a proof from the propositions PM cites alone (and the steps in `tacit`); `REPAIRED`, one that needs those in `extra`, which PM does not cite; `UNRESOLVED`, none found |
 | `in_lean` | whether that replay is a theorem of `PM/Replay.lean` (absent for `UNRESOLVED`) |
 | `pm_cites` | for the proofs of `PM/Replay.lean`: PM's citations as PM prints them, a number or a name (`Transp`). Definitions, ✱1·1, ✱1·11 and ✱3·03 are left out |
-| `analogue` | the proposition to whose proof PM refers in place of a proof (✱2·37, ✱2·38); `pm_cites` has its citations |
+| `analogue`, `hint` | for ✱2·37 and ✱2·38, whose proofs PM calls exactly analogous to an earlier one: that proposition, whose citations `pm_cites` has, and the bracketed hint that PM prints besides |
 | `cited` | the same as numbers. PM gives three names, Syll, Transp and Simp, to several propositions each; where PM cites by such a name, all of them that come before the proposition are here |
 | `cited_used`, `cited_unused` | for the proofs of `PM/Replay.lean`: PM's citations that the proof uses, and does not use, in the sense that [docs/FIDELITY.md](../docs/FIDELITY.md#the-labels) gives. Of a name with several propositions, those not used are in neither list if one is used |
-| `extra` | propositions used that PM does not cite |
+| `extra` | propositions used that PM does not cite, without a reason for each |
 | `note` | what a proof writes out in place of a citation (✱2·36, ✱5·14); a citation that stands just before PM's demonstration and not in it (✱2·31) |
 | `tacit` | for a proof rewritten after PM's lines: the steps PM leaves tacit that it uses (`Syll`, `*3.03`), as in `replay2_ledger.json` |
 | `uses_unresolved`, `repair_src` | bookkeeping of the search: cited propositions that were themselves unresolved, and where a repair came from |
@@ -201,7 +201,7 @@ it. The test does not judge the rest of a description.
   `PM/Replay.lean`, for example because they use an unresolved proposition). **For these 85,
   `replay2_ledger.json` takes precedence.** For the other 103 (the proofs of `PM/Replay.lean`), use
   `replay_ledger.json`'s `tag`. So:
-  - only PM's citations: 94 (`FAITHFUL`, in `PM/Replay.lean`) + 46 (`pm-lines`) = 140;
+  - only PM's citations and the steps PM leaves tacit: 94 (`FAITHFUL`, in `PM/Replay.lean`) + 46 (`pm-lines`) = 140;
   - with extras: 9 (`REPAIRED`, in `PM/Replay.lean`) + 39 (`pm-lines+extra`) = 48;
   - no PM proof to follow: none (`unchanged`). 140 + 48 = 188.
 - **✱11, ✱20, ✱21, ✱22, ✱24, ✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70–✱73.** Count rows with `category` = `assertion` for the assertion tables. The rule rows

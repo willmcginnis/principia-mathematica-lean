@@ -12,27 +12,39 @@ and a patch otherwise. The latest version and its date are also in [CITATION.cff
 
 ## 15.0.0 — 2026-12-25
 
-Two things that we had said are withdrawn: that our proofs of ✱2–✱5 follow PM's, as our public cards on Prove2Me have it, and that PM
-takes its two definitions of "predicative" to agree. They stand first below. New are two results about the axioms of reducibility. Of all
-471 propositions of ✱30 to ✱38 whose proofs here use the axioms, it is now decided whether they are theorems of our systems without them;
-the answer depends on what a predicative function is. And the same is asked of propositions of ✱13, ✱14 and ✱20, on identity,
-descriptions and classes. No further proposition of PM is proved, and no Lean statement of one changes.
+Withdrawn are claims about how closely our proofs of ✱2–✱5 follow PM's, and our claim that PM takes its two definitions of
+"predicative" to agree. They stand first below.
+
+Without the axioms of reducibility, 135 of the 471 propositions of ✱30–✱38 examined here remain theorems in our system for
+✱12, 457 in our system for the Introduction, and 220 on our reconstruction. Of 36 selected propositions on identity and
+descriptions, 22 survive if, in the axiom's place, only the simplest formulas are granted an equivalent predicative function
+(*comprehension at the lowest order*). The remaining 14 are then each equivalent to ✱13·101. Of nine on classes, six
+survive. No further numbered proposition is added to the Lean library, and no statement of one changes.
 
 ### Withdrawn
 
-- **That our proofs of ✱2–✱5 follow PM's.** Every explanation on our 188 cards on Prove2Me for the numbered propositions of ✱2–✱5
-  said that the derivation follows PM's demonstration (85) or replays it (103). The ledgers establish neither: they compare
-  citations. 72 of the explanations also listed PM's citations by number and said that the derivation uses exactly these. 22 of
-  these derivations differ from the numbers on their own cards. PM gives the names Simp, Syll and Transp to several propositions
-  each. If such a name counts as one citation, four still differ: ✱2·36 omits Syll, ✱3·45 omits Id, ✱4·63 omits ✱4·62 and ✱4·11,
-  and ✱2·4 adds ✱2·05, tacitly. The cards for ✱2·53 and ✱3·24 each say of two propositions that PM does not cite them, though PM
-  does. Future exports will say what PM cites, which citations the derivation uses, what it adds and what PM leaves tacit. This
-  release leaves the public cards unchanged ([docs/EXPORT_LOG.md](docs/EXPORT_LOG.md)).
+- **What our public cards say of our proofs of ✱2–✱5.** Every explanation on our 188 cards on Prove2Me for the numbered
+  propositions of ✱2–✱5 said that the derivation follows PM's demonstration (85) or replays it (103). The ledgers establish
+  neither: they compare citations. 72 of the explanations also listed PM's citations by number and said that the derivation
+  uses exactly these. 22 of these derivations differ from the numbers on their own cards. PM gives the names Simp, Syll and
+  Transp to several propositions each. If such a name counts as one citation, four still differ: ✱2·36 omits Syll, ✱3·45
+  omits Id, ✱4·63 omits ✱4·62 and ✱4·11, and ✱2·4 adds ✱2·05, tacitly. The cards for ✱2·53 and ✱3·24 each say of two
+  propositions that PM does not cite them, though PM does. Eleven explanations also say that there is no PM proof to follow.
+  PM prints a demonstration for every one (docs/FIDELITY.md lists the eleven); our transcription program had missed them.
+  For ✱4·7, for example, we said that PM does not cite ✱3·27, with which PM's demonstration begins. Future exports will say
+  what PM cites, which citations the derivation uses, what it adds and what PM leaves tacit. This release leaves the public
+  cards unchanged ([docs/EXPORT_LOG.md](docs/EXPORT_LOG.md)).
+- **What our own pages said of the same proofs.** We counted 177 proofs of ✱2–✱5 as following PM's
+  (docs/FORMALIZATION_COMPARISON.md). The ledgers do not establish that. We said that all 48 proofs with an added
+  proposition were written from PM's proof (docs/FIDELITY.md). 39 were written from PM's demonstration or hint; a search
+  found the other nine. Of the 140 without one we said that they use only the propositions PM cites. Many of them also use
+  steps that PM leaves tacit. And we said that the ledgers record every difference of steps, and give a reason for each
+  added proposition (docs/FIDELITY.md, docs/PRINCIPLES.md, README.md). The first ledger of ✱2–✱5 does neither.
 - **That PM takes its two definitions of "predicative" (pp. 56 and 172) to agree** (docs/PM_CLAIMS.md, row B4; README.md;
   docs/PRINCIPLES.md). We had said that PM takes them to agree and that they do not agree. PM's Preface says that the
-  explanation of types in the Introduction "differs slightly" from that in ✱12, which "is stricter" (p. viii). In Lean the two
-  definitions do differ, and the later is the stricter; with the axioms the two give the same theorems, as we had said. The row
-  is now "partly checked"; it was "does not hold as stated".
+  explanation of types in the Introduction "differs slightly" from that in ✱12, which "is stricter" (p. viii). In Lean the
+  two definitions do differ, and the later is the stricter; with the axioms the two give the same theorems, as we had said.
+  The row is now "partly checked"; it was "does not hold as stated".
 
 ### The map of ✱30 to ✱38: all 471 propositions decided, on three readings of "predicative"
 
@@ -95,8 +107,8 @@ individuals for PM's terms, and a variable for a predicative function in place o
   - This is about letters for functions of no stated order. Where the letters stand for formulas built from predicative
     functions of individuals by ∼, ∨ and quantifiers over individuals and over such functions of one individual, all 14
     can be proved, by an induction that is in words and that no program checks.
-  - Of nine propositions of ✱20, on classes, six can be proved in the same way. ✱20·3, ✱20·5 and ✱20·12 cannot; each of
-    them gives ✱13·101, and does not follow from it (the last by an infinite structure, in words).
+  - The second file proves six of nine selected propositions of ✱20, on classes. ✱20·3, ✱20·5 and ✱20·12 each give ✱13·101 when
+    assumed for every function. Even with ✱13·101 added, none follows (by an infinite structure, in words).
   - PM proves ✱14·17 and ✱14·171 by the axiom. They are among the 22.
   - `metamath/pm-ramified.mm` now proves all 45, with the axiom, and `metamath/pm-ramified-compr.mm` the 28, with
     comprehension in its place. Three independent programs check both files. The 17 are refuted by a structure of two
@@ -107,12 +119,11 @@ individuals for PM's terms, and a variable for a predicative function in place o
 ### The proofs of ✱2–✱5, and what others have checked
 
 - **What the ledgers of ✱2–✱5 record.** The first ledger now has the used and unused citations of its 103 proofs in
-  `PM/Replay.lean`, and both ledgers have PM's citations of propositions by name or number, without definitions and the rules
-  ✱1·1, ✱1·11 and ✱3·03. In the present first ledger ten of the 103 proofs omit a citation, and six use none. docs/FIDELITY.md
-  says what "use" means here, and four rows of the second ledger now list what their proofs use through a derived rule.
-  docs/FIDELITY.md no longer says that all 48 proofs with an added proposition were written from PM's: 39 were, and a search found
-  the other nine. A test compares both ledgers with the proofs, and the text of each explanation with one that was read against
-  PM's text.
+  `PM/Replay.lean`, and both ledgers have PM's citations of propositions by name or number, without definitions and the
+  rules ✱1·1, ✱1·11 and ✱3·03. In the present first ledger ten of the 103 proofs omit a citation, and six use none.
+  docs/FIDELITY.md says what "use" means here, and four rows of the second ledger now list what their proofs use through a
+  derived rule. A test compares both ledgers with the proofs, and the text of each explanation with one that was read
+  against PM's text.
 - **Four results of the companion project** proof-checking-across-foundations are in docs/VERIFICATION.md, with their limits.
   Its checker, with ten times its usual work budget, says yes to one file with 7,848 of the 7,908 theorems of our release
   13.0.0, among them all 2,026 numbered propositions that it proves. The 28 numbered propositions of ✱9 are derived again from

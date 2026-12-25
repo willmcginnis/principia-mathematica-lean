@@ -3,21 +3,23 @@
 Of 36 selected propositions of ✱13 and ✱14, on identity and descriptions, 22 can still be proved when the axiom of
 reducibility is replaced by what it says of the simplest formulas only: a formula built from predicative functions of
 individuals, with no quantifier over functions, is formally equivalent to a predicative function. We call this
-*comprehension at the lowest order*; PM never states it as a proposition. The other 14 cannot be proved so. As general
-statements, about functions whose order is not stated, they are equivalent to ✱13·101, x = y . ⊃ . ψx ⊃ ψy: assumed of
-every function, each of the 14 gives ✱13·101, and ✱13·101 gives them all. So what these 36 need of the axiom, beyond
-comprehension at the lowest order, is ✱13·101. That agrees with what PM says of the theory of identity, quoted below.
+*comprehension at the lowest order*; PM never states it as a proposition. The other 14 have no proof from the
+assumptions of the second of the two files described below when their function letters have no stated order. Over those
+assumptions, each of the 14, taken as a general statement, is equivalent to ✱13·101, x = y . ⊃ . ψx ⊃ ψy. Thus adding
+✱13·101 suffices for all 36, and any one of the 14 gives it back. That agrees with what PM says of the theory of
+identity, quoted below.
 
 - **The 14** are ✱13·12·191·192·195·21·22 and ✱14·122·123·124·15·203·26·32·332. In each, a letter φ, ψ or χ stands for a
   function whose order is not stated, and it is for such a letter that the proposition cannot be proved. Where the
   letters stand for formulas built from predicative functions of individuals by ∼, ∨ and quantifiers over individuals and
   over predicative functions of one individual, all 14 can be proved, by [an induction](#what-is-proved-of-13101) that
   is given in words.
-- **Classes.** Of nine propositions of ✱20, six can be proved in the same way and three cannot: ✱20·12, ✱20·3 and ✱20·5.
-  Each of the three gives ✱13·101 too, but does not follow from it. [The list](#13-14-and-20-one-by-one) has all 45.
-- **How the two answers are known.** The proofs are written out in full in two files, described next, which three
-  independent programs check. That a proposition cannot be proved is shown by a structure of two individuals in which
-  everything assumed is true and the proposition is false ([below](#what-has-no-proof)).
+- **Classes.** The second file proves six of nine selected propositions of ✱20. The other three, ✱20·12, ✱20·3 and ✱20·5,
+  each give ✱13·101 when assumed for every function. Even with ✱13·101 added, none follows, as
+  [an infinite structure](#13101-in-place-of-121-with-comprehension) shows, in words.
+- **How we know.** Three independent programs check the proofs in the two files. A structure of two individuals
+  satisfies every assumption of the second file and refutes all 17 propositions marked "no proof" in
+  [the list](#13-14-and-20-one-by-one) ([below](#what-has-no-proof)).
 
 Throughout, **x = y is the identity PM defines in ✱13·01**: (φ) . φ!x ⊃ φ!y, with φ ranging over the predicative
 functions of one individual. The 36 are a selection. [REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md) asks the same, under
@@ -336,8 +338,8 @@ selection, not all that could be proved there.
 
 **How "no proof" is known.** Each of the 17 is false in a structure of two individuals in which every assumption of
 the file is true: the predicative functions are the constant ones, so that the two individuals are identical by
-✱13·01, and the letter tells them apart. It is the first structure of the file's own table
-[below](#what-has-no-proof) that refutes ✱13·101. Take ✱13·195, (∃y) . y = x . φy . ≡ . φx, with φ true of the
+✱13·01, and the letter tells them apart. This is the second structure listed for `pm-ramified-compr.mm`
+[below](#what-has-no-proof). Take ✱13·195, (∃y) . y = x . φy . ≡ . φx, with φ true of the
 first individual only and x the second: the left side is true, the right side false.
 `python3 scripts/pm_mm/ramified_compr.py models` tries every case.
 
