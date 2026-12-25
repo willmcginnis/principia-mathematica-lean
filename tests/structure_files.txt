@@ -1,0 +1,108 @@
+# The files whose lemmas are about structures, not about what can be derived, and may use Lean's axioms
+# (propext, Classical.choice, Quot.sound). They prove what a proposition comes to in a structure; the programs of
+# PM/WithoutRed/FromModels.lean take such a proof as a pattern and write a derivation that uses no axiom.
+# The rule (Checks/StructureFiles.lean): a declaration of one of these files may use an axiom only if its statement
+# does not speak of a derivation, that is, does not name PM.QThm, itself or by way of a definition. So every result of a table (pred_…, identity_…,
+# needs_…, fails_…, sums_…) must be free of axioms, in these files as elsewhere. AllAxioms.lean and the census apply
+# the rule; tests/test_axiom_users.py and tests/test_kernel_census.py fail if it is broken.
+# Add a file only deliberately, and say why in the commit.
+PM/WithoutRed/FromModels.lean
+PM/WithoutRed/ModelKinds.lean
+PM/WithoutRed/ReadSymbols.lean
+PM/WithoutRed/Settle.lean
+PM/WithoutRed/InShuffle.lean
+PM/WithoutRed/ReadTables.lean
+PM/WithoutRed/Separated.lean
+PM/WithoutRed/Principles.lean
+PM/WithoutRed/ProductInStructures.lean
+PM/WithoutRed/SimilarLow.lean
+PM/WithoutRed/SimilarHigh.lean
+# Programs that write statements for predicative letters, and tactics: what they take from Lean uses its axioms. The one lemma in Reads.lean speaks of derivations, and may use none.
+PM/WithoutRed/Letters.lean
+PM/WithoutRed/Reads.lean
+PM/WithoutRed/Deduce.lean
+# The program that reads: the function by which Lean registers its option (pm.readTables) uses an axiom of Lean.
+PM/WithoutRed/Reader.lean
+# In the files of results: the parts that Lean splits off from a proof about structures (private, `_proof_…`).
+PM/WithoutRed/Star50Granted.lean
+PM/WithoutRed/Star50Identity.lean
+PM/WithoutRed/Star51Granted.lean
+PM/WithoutRed/Star51Identity.lean
+PM/WithoutRed/Star52Granted.lean
+PM/WithoutRed/Star52Identity.lean
+PM/WithoutRed/Star53Granted.lean
+PM/WithoutRed/Star53Identity.lean
+PM/WithoutRed/Star54Granted.lean
+PM/WithoutRed/Star54Identity.lean
+PM/WithoutRed/Star55Granted.lean
+PM/WithoutRed/Star55Identity.lean
+PM/WithoutRed/Star56Granted.lean
+PM/WithoutRed/Star56Identity.lean
+PM/WithoutRed/OneUnitClass.lean
+PM/WithoutRed/OneUnitClassMore.lean
+# What the sums of classes of relations come to in a structure; from it the commands of Command.lean make their derivations.
+PM/WithoutRed/TwoSteps/Sums.lean
+PM/WithoutRed/TwoSteps/Tall.lean
+PM/WithoutRed/TwoSteps/Command.lean
+PM/WithoutRed/TwoSteps/Col.lean
+PM/WithoutRed/TwoSteps/Hand37.lean
+PM/WithoutRed/TwoSteps/Exact.lean
+PM/WithoutRed/TwoSteps/Converse.lean
+# The files of results of those commands: the parts that Lean splits off, as above.
+PM/WithoutRed/TwoSteps/Rows38x.lean
+PM/WithoutRed/TwoSteps/Rows38y.lean
+PM/WithoutRed/TwoSteps/Rows38c.lean
+PM/WithoutRed/TwoSteps/Rows40a.lean
+PM/WithoutRed/TwoSteps/Rows40b.lean
+PM/WithoutRed/TwoSteps/Rows41a.lean
+PM/WithoutRed/TwoSteps/Rows41b.lean
+PM/WithoutRed/TwoSteps/Rows42.lean
+PM/WithoutRed/TwoSteps/Rows43.lean
+PM/WithoutRed/TwoSteps/Rows52.lean
+PM/WithoutRed/Star74Granted1.lean
+PM/WithoutRed/Star74Granted2.lean
+PM/WithoutRed/Star74Granted3.lean
+PM/WithoutRed/Star74Granted4.lean
+PM/WithoutRed/Star74Granted5.lean
+PM/WithoutRed/Star74Granted6.lean
+PM/WithoutRed/Star80Granted1.lean
+PM/WithoutRed/Star80Granted2.lean
+PM/WithoutRed/Star80Granted3.lean
+PM/WithoutRed/Star80Granted4.lean
+PM/WithoutRed/Star80Granted5.lean
+PM/WithoutRed/Star80Granted6.lean
+PM/WithoutRed/Star80Granted7.lean
+PM/WithoutRed/Star80Granted8.lean
+PM/WithoutRed/Star80Granted9.lean
+PM/WithoutRed/Star80Granted10.lean
+PM/WithoutRed/Star81Granted1.lean
+PM/WithoutRed/Star81Granted2.lean
+PM/WithoutRed/Star80Similar.lean
+PM/WithoutRed/Star81Similar.lean
+PM/WithoutRed/Star74Identity.lean
+PM/WithoutRed/Star80Identity.lean
+PM/WithoutRed/Star81Identity.lean
+PM/WithoutRed/Star74Sums.lean
+PM/WithoutRed/Star74ProductsSums1.lean
+PM/WithoutRed/Star74ProductsSums2.lean
+PM/WithoutRed/Star74ProductsSums3.lean
+PM/WithoutRed/Star74ProductsSums4.lean
+PM/WithoutRed/Star74Exclusive.lean
+PM/WithoutRed/TwoSteps/Match.lean
+PM/WithoutRed/TwoSteps/Cols.lean
+PM/WithoutRed/TwoSteps/SimUp.lean
+PM/WithoutRed/TwoSteps/SimBridge.lean
+PM/WithoutRed/TwoSteps/SimOnly.lean
+PM/WithoutRed/TwoSteps/SimOnly73.lean
+PM/WithoutRed/TwoSteps/Rows60.lean
+PM/WithoutRed/TwoSteps/Rows71.lean
+PM/WithoutRed/TwoSteps/Rows72.lean
+PM/WithoutRed/TwoSteps/Rows73.lean
+PM/WithoutRed/TwoSteps/Sim73a.lean
+PM/WithoutRed/TwoSteps/Sim73b.lean
+PM/WithoutRed/TwoSteps/Sim73c.lean
+PM/WithoutRed/TwoSteps/Sim73d.lean
+PM/WithoutRed/TwoSteps/Sim73e.lean
+PM/WithoutRed/TwoSteps/Sim73f.lean
+PM/WithoutRed/TwoSteps/Sim73g.lean
+PM/WithoutRed/TwoSteps/Back73a.lean
