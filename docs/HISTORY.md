@@ -102,11 +102,11 @@ here is measured from git by `scripts/progress.py` and written to
 
 | History through commit | Releases measured |
 |---|---|
-| `7e2744a` | 32 of 34 |
+| `1840769` | 32 of 34 |
 
 The commit of each release is chosen by one of these rules, as `scripts/progress.py` states them in `data/progress_history.json`:
 
-- **newest entry**: a daily snapshot: the last commit of the first-parent line whose CHANGELOG.md has this release as its newest entry and whose commit date, as git records it, in UTC, is on or before the release's date, so that no work committed after the release's day is counted for it when it is chosen. It is chosen when the release is first measured, then stored in data/progress_history.json and kept, also if the release's heading is later corrected to a date before that commit's; only the newest release's commit moves, at each update, to the last such commit that descends from it, until a newer release heading appears. If no commit qualifies, the release is not measurable.
+- **newest entry**: a daily snapshot: the last commit of the first-parent line whose CHANGELOG.md has this release as its newest entry and whose commit date, as git records it, in UTC, is on or before the release's date, so that no work committed after the release's day is counted for it when it is chosen. It is chosen when the release is first measured, then stored in data/progress_history.json and kept, also if the release's heading is later corrected to a date before that commit's; only the newest release's commit moves, at each update, to the last such commit that descends from it, until a newer release heading, or an entry under "Unreleased", appears. If no commit qualifies, the release is not measurable.
 - **commit date**: for a release older than the first commit with a CHANGELOG.md, which no commit has as its newest entry: the last commit of the first-parent line whose commit date, as git records it, in UTC, is on or before the release's date, stored and kept in the same way.
 
 <sub>Generated from `data/progress_history.json` by `scripts/render.py`.</sub>

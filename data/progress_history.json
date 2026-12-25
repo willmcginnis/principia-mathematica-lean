@@ -1,10 +1,10 @@
 {
  "meta": {
   "what": "Vol I's progress at each dated release of CHANGELOG.md, measured from git by scripts/progress.py at a commit stored here and kept (docs/HISTORY.md). No number is entered by hand.",
-  "through_commit": "7e2744a786233fd4f8a0dc0998b1170dea2283d2",
-  "measured_by": "scripts/progress.py 1.6.0, with the totals of data/vol1_items.json at the commit the history runs through",
+  "through_commit": "18407694ea7498940ce9281264fd3a9968752bfe",
+  "measured_by": "scripts/progress.py 1.7.0, with the totals of data/vol1_items.json at the commit the history runs through",
   "rules": {
-   "newest entry": "a daily snapshot: the last commit of the first-parent line whose CHANGELOG.md has this release as its newest entry and whose commit date, as git records it, in UTC, is on or before the release's date, so that no work committed after the release's day is counted for it when it is chosen. It is chosen when the release is first measured, then stored in data/progress_history.json and kept, also if the release's heading is later corrected to a date before that commit's; only the newest release's commit moves, at each update, to the last such commit that descends from it, until a newer release heading appears. If no commit qualifies, the release is not measurable",
+   "newest entry": "a daily snapshot: the last commit of the first-parent line whose CHANGELOG.md has this release as its newest entry and whose commit date, as git records it, in UTC, is on or before the release's date, so that no work committed after the release's day is counted for it when it is chosen. It is chosen when the release is first measured, then stored in data/progress_history.json and kept, also if the release's heading is later corrected to a date before that commit's; only the newest release's commit moves, at each update, to the last such commit that descends from it, until a newer release heading, or an entry under \"Unreleased\", appears. If no commit qualifies, the release is not measurable",
    "commit date": "for a release older than the first commit with a CHANGELOG.md, which no commit has as its newest entry: the last commit of the first-parent line whose commit date, as git records it, in UTC, is on or before the release's date, stored and kept in the same way"
   },
   "renamed": "release headings corrected after they were stored: the heading as stored, and its heading now (null: the release was removed), entered by the maintainer. scripts/progress.py infers none: a heading stored that CHANGELOG.md no longer has stops it until it is stated here"
