@@ -40,8 +40,9 @@ import PM.KindSides
   ·481, ·5, ·51, ·54, ·6 and ·62), and it is the print that is formalized. The second edition has both slips and
   changes no statement of ✱70 (1925, pp. 420–425).
 
-  The ledger `data/star70_ledger.json` has a row for each proof, which compares its citations with those of PM's Dem.
-  or hint. The row and the docstring describe some differences of steps. Names: `q70_1` is ✱70·1, and so on.
+  The ledger `data/star70_ledger.json` has a row for each proof of a numbered proposition, which compares its citations with those
+  of PM's Dem. or hint where PM gives one. The row and the docstring describe some differences of steps. Names: `q70_1` is ✱70·1,
+  and so on.
 -/
 namespace PM
 open QF

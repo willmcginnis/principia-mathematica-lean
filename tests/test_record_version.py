@@ -42,6 +42,31 @@ def citation_errors(changelog, cff):
     return errs
 
 
+def fields(cff):
+    """The top-level fields of CITATION.cff, name -> its lines: a name at the left margin, up to the next one. A
+    field that a join of two texts has put at the end of another's line is not one. No YAML library is needed."""
+    out, name = {}, None
+    for line in cff.splitlines():
+        m = re.match(r"([A-Za-z][A-Za-z-]*):(?= |$)", line)
+        if m:
+            name = m[1]
+            out[name] = []
+        if name and not line.startswith("#"):
+            out[name].append(line)
+    return out
+
+
+def field_errors(cff):
+    """Why CITATION.cff has not its title, authors, version and date as fields of their own ([] if it has)."""
+    f = fields(cff)
+    errs = [f"CITATION.cff has no field {k}" for k in ("cff-version", "title", "abstract", "authors", "version", "date-released") if k not in f]
+    if not re.search(r"(?m)^\s+- family-names: \S", "\n".join(f.get("authors", []))):
+        errs.append("CITATION.cff's authors have no family name")
+    errs += [f"CITATION.cff's {k} holds the name of another field: {line.strip()!r}" for k, lines in f.items() for line in lines[1:]
+             if re.search(r"(?:^|\s)(?:authors|title|version|date-released|abstract|license|keywords|repository-code):(?:\s|$)", line)]
+    return errs
+
+
 def order_errors(changelog):
     """Why CHANGELOG.md's release headings are not in order ([] if they are)."""
     errs = [f"a heading names a date or a version but is not a release heading of the form read: "
@@ -81,6 +106,27 @@ class RecordVersion(unittest.TestCase):
 
     def test_citation_gives_the_newest_version(self):
         self.assertEqual(citation_errors(self.changelog, self.cff), [])
+
+    def test_citation_has_its_fields(self):
+        """title, authors, version and date-released are fields of their own; with authors at the end of the abstract's
+        last line, as a join of two texts once left it, the check fails."""
+        self.assertEqual(field_errors(self.cff), [])
+        joined = self.cff.replace("\nauthors:", " authors:", 1)
+        self.assertNotEqual(joined, self.cff)
+        self.assertTrue(field_errors(joined))
+        self.assertTrue(field_errors(self.cff.replace('\nversion: "', '\nversoin: "', 1)))
+
+    def test_citation_is_yaml(self):
+        """A YAML library, where there is one, reads the same fields."""
+        try:
+            import yaml
+        except ImportError:
+            self.skipTest("no YAML library here; test_citation_has_its_fields reads the file without one")
+        data = yaml.safe_load(self.cff)
+        self.assertEqual(set(data), set(fields(self.cff)))
+        self.assertTrue(data["title"] and data["abstract"])
+        self.assertTrue(data["authors"][0]["family-names"])
+        self.assertEqual(citation_errors(self.changelog, f'version: "{data["version"]}"\ndate-released: "{data["date-released"]}"\n'), [])
 
     def test_a_mismatch_fails(self):
         """The same check fails on a CITATION.cff whose version or date differs, and on a newer versioned

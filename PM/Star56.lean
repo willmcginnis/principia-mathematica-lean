@@ -54,8 +54,9 @@ import PM.KindPairClasses
   second edition changes no statement but ✱56·261 (pp. 377–385). In statements the transcription agrees with the
   print, except that its summary has ✱56·13 in the place of ✱56·113.
 
-  The ledger `data/star56_ledger.json` has a row for each proof, which compares its citations with those of PM's Dem.
-  or hint. The row and the docstring describe some differences of steps. Names: `q56_1` is ✱56·1, and so on.
+  The ledger `data/star56_ledger.json` has a row for each proof of a numbered proposition, which compares its citations with those
+  of PM's Dem. or hint where PM gives one. The row and the docstring describe some differences of steps. Names: `q56_1` is ✱56·1,
+  and so on.
 -/
 namespace PM
 open QF

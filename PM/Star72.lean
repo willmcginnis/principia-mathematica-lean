@@ -64,8 +64,9 @@ import PM.KindImages
   dot before ⊃ in that scan. In the statements, the transcription has lost parts of ✱72·25, and has ∈·ᗡ for ∈ | ᗡ in
   ✱72·27 and ᗡ'S' for ᗡ'S in ✱72·61.
 
-  The ledger `data/star72_ledger.json` has a row for each proof, which compares its citations with those of PM's
-  Dem. or hint. The row and the docstring describe some differences of steps. Names: `q72_1` is ✱72·1, and so on.
+  The ledger `data/star72_ledger.json` has a row for each proof of a numbered proposition, which compares its citations with those
+  of PM's Dem. or hint where PM gives one. The row and the docstring describe some differences of steps. Names: `q72_1` is ✱72·1,
+  and so on.
 -/
 namespace PM
 open QF

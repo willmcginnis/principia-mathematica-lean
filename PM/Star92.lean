@@ -32,8 +32,8 @@ import PM.KindOneManyPowers
   proofs of those for R ∈ Cls → 1, "as these are always exactly analogous" (p. 602): their docstrings say of which
   proposition they are the counterpart.
 
-  The ledger `data/star92_ledger.json` has a row for each proof, which compares its citations with those of
-  PM's Dem. or hint. The row and the docstring describe some differences of steps.
+  The ledger `data/star92_ledger.json` has a row for each proof of a numbered proposition, which compares its citations
+  with those of PM's Dem. or hint where PM gives one. The row and the docstring describe some differences of steps.
 
   Names: `q92_1` is ✱92·1, and so on.
 -/

@@ -4,9 +4,10 @@ This project formalizes Whitehead and Russell's *Principia Mathematica* (PM; fir
 a proof assistant. PM's formulas and rules of proof are represented inside Lean, which checks every
 derivation made with them. This is called a deep embedding.
 
-Of the 3,235 numbered assertions of Volume I, [3,090 are proved](docs/PROGRESS.md). Of the 145 that are left, 115 are in
-✱63 to ✱65 and 30 in Part I. Every other chapter is represented: Part I, ✱1–✱43, with some exceptions, and in Part II
-✱50–✱56, ✱60–✱62, ✱70–✱74, ✱80–✱85, ✱88 and ✱90–✱97.
+The main system [proves 3,090](docs/PROGRESS.md) of the 3,235 numbered assertions of Volume I, subject to restrictions of
+type, additional premises and corrections to the print. Of the 145 that are left, 115 are in ✱63 to ✱65 and 30 in Part I,
+where all 28 of ✱9 are proved apart, by its own method. Every other chapter is represented: Part I, ✱1–✱43, with some
+exceptions, and in Part II ✱50–✱56, ✱60–✱62, ✱70–✱74, ✱80–✱85, ✱88 and ✱90–✱97.
 The latest chapters are ✱74, on relations with limited fields; ✱80 to ✱88, on selections and the multiplicative axiom,
 which PM does not assume and neither do we; and ✱90 to ✱97, on inductive relations, with mathematical induction without
 numbers.

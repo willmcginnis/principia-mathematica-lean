@@ -384,9 +384,9 @@ Different files count different things. These are the units, and how they relate
   them among 3,454 numbered items.
   - **Stated**: a theorem is named for its PM number (`t<c>_<d>` for ✱2–✱5, `q<c>_<d>` from ✱9 on).
   - **Proved**: stated, in a file with no `sorry`, `axiom` or `native_decide`, and not merely a primitive
-    rule restated. Counted here are 552 propositions whose Lean statement has a premise that PM does not print, or prints only in
+    rule restated. Counted here are 697 propositions whose Lean statement has a premise that PM does not print, or prints only in
     part: 49 of Part I ([the list](#what-is-formalized-of-part-i)), which are four of ✱22 and ✱23, 23 of ✱30–✱38, three of ✱40 and
-    19 of ✱41–✱43, and 503 of Part II. [FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) says for which functions and
+    19 of ✱41–✱43, and 648 of Part II. [FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) says for which functions and
     signs the premises are proved. Counted too are the 26 proved given a variable that PM's formula does not show: 19 of Part I and
     seven of Part II.
   - **Proof compared with PM**: proved, with a ledger row that records what PM gives for the proof (a *Dem.*, a hint or

@@ -56,8 +56,9 @@ import PM.Star72
   formulas it corrects ✱73·511, and it adds brackets, round 1 → 1 in ✱73·01 and round R̆''α in ✱73·241. In the
   statements, the transcription has Cls'D'R for Cl'D'R in ✱73·52, a bracket too many in ✱73·8, and no ⊂ in ✱73·801.
 
-  The ledger `data/star73_ledger.json` has a row for each proof, which compares its citations with those of PM's
-  Dem. or hint. The row and the docstring describe some differences of steps. Names: `q73_1` is ✱73·1, and so on.
+  The ledger `data/star73_ledger.json` has a row for each proof of a numbered proposition, which compares its citations with those
+  of PM's Dem. or hint where PM gives one. The row and the docstring describe some differences of steps. Names: `q73_1` is ✱73·1,
+  and so on.
 -/
 namespace PM
 namespace QF

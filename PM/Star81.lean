@@ -39,8 +39,8 @@ import PM.Star80
   correction in the Dem. of ✱81·23 and not in the statement; it has "✱3·11" for the ✱31·11 of ✱81·11, Dem.; and (2) for
   the number (3) of a line of ✱81·26, Dem.
 
-  The ledger `data/star81_ledger.json` has a row for each proof, which compares its citations with those of
-  PM's Dem. or hint. The row and the docstring describe some differences of steps.
+  The ledger `data/star81_ledger.json` has a row for each proof of a numbered proposition, which compares its citations
+  with those of PM's Dem. or hint where PM gives one. The row and the docstring describe some differences of steps.
 
   Names: `q81_1` is ✱81·1, and so on.
 -/

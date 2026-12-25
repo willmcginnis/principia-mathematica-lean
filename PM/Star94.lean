@@ -33,8 +33,8 @@ import PM.KindPowerProducts
   Every line of the Dem.s was also read, once, for a line that is false or needs a hypothesis that is not printed.
   None was found. No program tried the lines.
 
-  The ledger `data/star94_ledger.json` has a row for each proof, which compares its citations with those of
-  PM's Dem. or hint. The row and the docstring describe some differences of steps.
+  The ledger `data/star94_ledger.json` has a row for each proof of a numbered proposition, which compares its citations
+  with those of PM's Dem. or hint where PM gives one. The row and the docstring describe some differences of steps.
 
   Names: `q94_1` is ✱94·1, and so on.
 -/

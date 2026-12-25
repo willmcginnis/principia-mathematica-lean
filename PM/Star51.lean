@@ -47,9 +47,9 @@ import PM.Star50
   first line of that of ✱51·55. No slip was found in the print. The second edition changes no statement (1925, pp.
   341–346), and the authors' published lists have no entry for these pages.
 
-  The ledger `data/star51_ledger.json` has a row for each proof, which compares its citations with those of PM's Dem. or
-  hint. The row and the docstring describe some differences of steps. Names: `q51_1` is ✱51·1, and so on. PM's φ is `ψ`,
-  φ being kept for predicative functions.
+  The ledger `data/star51_ledger.json` has a row for each proof of a numbered proposition, which compares its
+  citations with those of PM's Dem. or hint where PM gives one. The row and the docstring describe some
+  differences of steps. Names: `q51_1` is ✱51·1, and so on. PM's φ is `ψ`, φ being kept for predicative functions.
 -/
 namespace PM
 open QF

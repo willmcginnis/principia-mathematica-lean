@@ -75,9 +75,9 @@ import PM.KindCorrelates
   In the statements the transcription has P‘ for P' in ✱74·7, a second ✱ in the hint of ✱74·251, and has lost the curly
   brackets of ✱74·775.
 
-  The ledger `data/star74_ledger.json` has a row for each proof, which compares its citations with those of
-  PM's Dem. or hint. The row and the docstring describe some differences of steps. Names: `q74_1` is ✱74·1,
-  and so on.
+  The ledger `data/star74_ledger.json` has a row for each proof of a numbered proposition, which
+  compares its citations with those of PM's Dem. or hint where PM gives one. The row and the
+  docstring describe some differences of steps. Names: `q74_1` is ✱74·1, and so on.
 -/
 namespace PM
 open QF

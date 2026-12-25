@@ -39,8 +39,8 @@ import PM.KindSelectedClasses
   Every line of the Dem.s was also read for a line that is false, or that needs a hypothesis that is not printed. Beside
   the line of ✱83·74 none was found. That is one reading, and no program tried the lines.
 
-  The ledger `data/star83_ledger.json` has a row for each proof, which compares its citations with those of
-  PM's Dem. or hint. The row and the docstring describe some differences of steps.
+  The ledger `data/star83_ledger.json` has a row for each proof of a numbered proposition, which compares its citations
+  with those of PM's Dem. or hint where PM gives one. The row and the docstring describe some differences of steps.
 
   Names: `q83_1` is ✱83·1, and so on.
 -/

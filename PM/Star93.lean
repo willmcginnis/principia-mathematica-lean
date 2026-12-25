@@ -50,8 +50,8 @@ import PM.KindGenerations
   Beside the first line of the Dem. of ✱93·132, which drops the factor C'P, none was found. No program tried the
   lines.
 
-  The ledger `data/star93_ledger.json` has a row for each proof, which compares its citations with those of
-  PM's Dem. or hint. The row and the docstring describe some differences of steps.
+  The ledger `data/star93_ledger.json` has a row for each proof of a numbered proposition, which compares its citations
+  with those of PM's Dem. or hint where PM gives one. The row and the docstring describe some differences of steps.
 
   Names: `q93_1` is ✱93·1, and so on.
 -/

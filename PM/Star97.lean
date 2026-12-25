@@ -42,8 +42,8 @@ import PM.Star96
   Beside line (1) of the Dem. of ✱97·231 and the Dem. of ✱97·402 none was found. The formula before ✱97·3 (p. 660)
   lacks ∈_Δ' and has no meaning without; the second edition has it (p. 628). No program tried the lines.
 
-  The ledger `data/star97_ledger.json` has a row for each proof, which compares its citations with those of
-  PM's Dem. or hint. The row and the docstring describe some differences of steps.
+  The ledger `data/star97_ledger.json` has a row for each proof of a numbered proposition, which compares its citations
+  with those of PM's Dem. or hint where PM gives one. The row and the docstring describe some differences of steps.
 
   Names: `q97_1` is ✱97·1, and so on.
 -/

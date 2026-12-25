@@ -60,8 +60,8 @@ import PM.KindPowerSums
   Every line of the Dem.s was also read for a line that is false, or that needs a hypothesis that is not printed. None
   was found beside line (1) of ✱91·33. That is a reading, and not a proof of the lines.
 
-  The ledger `data/star91_ledger.json` has a row for each proof, which compares its citations with those of
-  PM's Dem. or hint. The row and the docstring describe some differences of steps.
+  The ledger `data/star91_ledger.json` has a row for each proof of a numbered proposition, which compares its citations
+  with those of PM's Dem. or hint where PM gives one. The row and the docstring describe some differences of steps.
 
   Names: `q91_1` is ✱91·1, and so on.
 -/

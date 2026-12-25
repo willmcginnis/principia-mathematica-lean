@@ -62,8 +62,8 @@ import PM.KindEqualFactors
   Beside those lines and the Dem.s of the propositions that are false as printed none was found; the docstrings of
   ✱95·1, ✱95·3 and ✱95·6 name smaller wants of the Dem.s. No program tried the lines.
 
-  The ledger `data/star95_ledger.json` has a row for each proof, which compares its citations with those of
-  PM's Dem. or hint. The row and the docstring describe some differences of steps.
+  The ledger `data/star95_ledger.json` has a row for each proof of a numbered proposition, which compares its citations
+  with those of PM's Dem. or hint where PM gives one. The row and the docstring describe some differences of steps.
 
   Names: `q95_1` is ✱95·1, and so on.
 -/

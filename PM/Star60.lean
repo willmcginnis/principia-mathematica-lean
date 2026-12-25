@@ -47,8 +47,9 @@ import PM.KindParts
   of ✱60·14 and ✱60·15, and the statement of ✱60·371 in the place of that of ✱60·38. The second edition changes no
   statement of ✱60 (1925, pp. 389–392).
 
-  The ledger `data/star60_ledger.json` has a row for each proof, which compares its citations with those of PM's Dem.
-  or hint. The row and the docstring describe some differences of steps. Names: `q60_1` is ✱60·1, and so on.
+  The ledger `data/star60_ledger.json` has a row for each proof of a numbered proposition, which compares its citations with those
+  of PM's Dem. or hint where PM gives one. The row and the docstring describe some differences of steps. Names: `q60_1` is ✱60·1,
+  and so on.
 -/
 namespace PM
 open QF

@@ -47,8 +47,8 @@ import PM.KindJunctions
   Every line of the Dem.s was also read, once, for a line that is false or needs a hypothesis that is not printed.
   Line (2) of the Dem. of ✱96·33 lacks "Hp", and beside it none was found. No program tried the lines.
 
-  The ledger `data/star96_ledger.json` has a row for each proof, which compares its citations with those of
-  PM's Dem. or hint. The row and the docstring describe some differences of steps.
+  The ledger `data/star96_ledger.json` has a row for each proof of a numbered proposition, which compares its citations
+  with those of PM's Dem. or hint where PM gives one. The row and the docstring describe some differences of steps.
 
   Names: `q96_1` is ✱96·1, and so on.
 -/

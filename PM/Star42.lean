@@ -30,9 +30,9 @@ import PM.Star41
   with its exponent, and the transcription over F alone. The authors' published lists have no entry for these pages,
   and the second edition changes no statement (1925, pp. 320–323).
 
-  The ledger `data/star42_ledger.json` has a row for each proof, which compares its citations with
-  those of PM's Dem. or hint. The row and the docstring describe some differences of steps. Names:
-  `q42_1` is ✱42·1, and so on. PM's λ is `lam`.
+  The ledger `data/star42_ledger.json` has a row for each proof of a numbered proposition, which
+  compares its citations with those of PM's Dem. or hint where PM gives one. The row and the
+  docstring describe some differences of steps. Names: `q42_1` is ✱42·1, and so on. PM's λ is `lam`.
 -/
 namespace PM
 open QF

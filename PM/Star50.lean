@@ -55,8 +55,9 @@ import PM.KindUnits
   of ✱50·56 the sign ! is missing after ∃̇. Both are so in the second edition too (1925, p. 338), which changes no
   statement of the chapter (pp. 334–339). The authors' published lists have no entry for these pages.
 
-  The ledger `data/star50_ledger.json` has a row for each proof, which compares its citations with those of PM's Dem.
-  or hint. The row and the docstring describe some differences of steps. Names: `q50_1` is ✱50·1, and so on.
+  The ledger `data/star50_ledger.json` has a row for each proof of a numbered proposition, which compares its citations with those
+  of PM's Dem. or hint where PM gives one. The row and the docstring describe some differences of steps. Names: `q50_1` is ✱50·1,
+  and so on.
 -/
 namespace PM
 open QF

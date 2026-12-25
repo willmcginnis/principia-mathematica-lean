@@ -55,9 +55,9 @@ import PM.KindRemainders
   The transcription differs from the print in ✱80·13, where it has "λ P_Δ'κ" for λ P_Δ κ; in ✱80·291, whose statement
   begins with "⊢ :." for "⊢ :"; and in the Dem. of ✱80·91, where it has Q̆ for Q̂ twice. docs/FIDELITY.md has the rest.
 
-  The ledger `data/star80_ledger.json` has a row for each proof, which compares its citations with those of
-  PM's Dem. or hint. The row and the docstring describe some differences of steps. ✱80·14 is used in the
-  proofs as `qselsMem`, for any P, κ and R, and its three parts as `qselsOne`, `qselsSub` and `qselsCdom`.
+  The ledger `data/star80_ledger.json` has a row for each proof of a numbered proposition, which compares its citations
+  with those of PM's Dem. or hint where PM gives one. The row and the docstring describe some differences of steps. ✱80·14
+  is used in the proofs as `qselsMem`, for any P, κ and R, and its three parts as `qselsOne`, `qselsSub` and `qselsCdom`.
 
   Names: `q80_1` is ✱80·1, and so on.
 -/

@@ -316,7 +316,7 @@ def coverage_paragraph_errors(readme):
 
 def opening_count_errors(readme, record):
     """Why the count of proved assertions in README.md's opening is not the record's ([] if it is)."""
-    want = f"Of the {record['vol1']['assertions']:,} numbered assertions of Volume I, [{record['vol1']['proved']:,} are proved](docs/PROGRESS.md)."
+    want = f"The main system [proves {record['vol1']['proved']:,}](docs/PROGRESS.md) of the {record['vol1']['assertions']:,} numbered assertions of Volume I"
     opening = " ".join(readme.split("\n## ", 1)[0].split())
     return [] if want in opening else [f"README.md's opening does not say {want!r}"]
 

@@ -61,8 +61,9 @@ import PM.KindReferents
   both in the dots at the end of a line of a Dem.: in the last line of ✱62·55 ":" for ":.", and in the third line of
   ✱62·22 ":" for ".". The second edition has both and changes no statement of ✱62 (1925, pp. 395–399).
 
-  The ledger `data/star62_ledger.json` has a row for each proof, which compares its citations with those of PM's Dem.
-  or hint. The row and the docstring describe some differences of steps. Names: `q62_1` is ✱62·1, and so on.
+  The ledger `data/star62_ledger.json` has a row for each proof of a numbered proposition, which compares its citations with those
+  of PM's Dem. or hint where PM gives one. The row and the docstring describe some differences of steps. Names: `q62_1` is ✱62·1,
+  and so on.
 -/
 namespace PM
 open QF
