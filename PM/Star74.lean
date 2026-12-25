@@ -158,54 +158,103 @@ end Return
 section Sides
 variable (Q : Sym V (.rel k l)) (α : Sym V (.cls k)) (β : Sym V (.cls l))
 /-- ✱74·2 `⊢ : Q̆''α ⊂ β . ⊃ . α ↿ Q = α ↿ Q ↾ β`. -/
-theorem q74_2 [Reducibility S] : QThm S (imp (Q̆ₖ ʻʻₖ α ⊂ₖ β) (α ↿ₖ Q =ₖ symLimBoth α Q β)) := sorry
+theorem q74_2 [Reducibility S] : QThm S (imp (Q̆ₖ ʻʻₖ α ⊂ₖ β) (α ↿ₖ Q =ₖ symLimBoth α Q β)) :=
+  qbothOfDom Q α β (QL.t2_08 _)
 /-- ✱74·201 `⊢ : Q''β ⊂ α . ⊃ . Q ↾ β = α ↿ Q ↾ β` [Similar proof] -/
-theorem q74_201 [Reducibility S] : QThm S (imp (Q ʻʻₖ β ⊂ₖ α) (Q ↾ₖ β =ₖ symLimBoth α Q β)) := sorry
+theorem q74_201 [Reducibility S] : QThm S (imp (Q ʻʻₖ β ⊂ₖ α) (Q ↾ₖ β =ₖ symLimBoth α Q β)) :=
+  qbothOfCdom Q α β (QL.t2_08 _)
 /-- ✱74·21 `⊢ . α ↿ Q = α ↿ Q ↾ Q̆''α` [✱74·2] -/
-theorem q74_21 [Reducibility S] : QThm S (α ↿ₖ Q =ₖ symLimBoth α Q (Q̆ₖ ʻʻₖ α)) := sorry
+theorem q74_21 [Reducibility S] : QThm S (α ↿ₖ Q =ₖ symLimBoth α Q (Q̆ₖ ʻʻₖ α)) :=
+  QThm.mp (qsym22_42 _) (q74_2 Q α (Q̆ₖ ʻʻₖ α))
 /-- ✱74·211 `⊢ . Q ↾ β = (Q''β) ↿ Q ↾ β` [✱74·201] -/
-theorem q74_211 [Reducibility S] : QThm S (Q ↾ₖ β =ₖ symLimBoth (Q ʻʻₖ β) Q β) := sorry
+theorem q74_211 [Reducibility S] : QThm S (Q ↾ₖ β =ₖ symLimBoth (Q ʻʻₖ β) Q β) :=
+  QThm.mp (qsym22_42 _) (q74_201 Q (Q ʻʻₖ β) β)
 /-- ✱74·22 `⊢ : D'Q ⊂ α . ⊃ . Q = α ↿ Q` [✱35·451] -/
-theorem q74_22 [Reducibility S] : QThm S (imp (symDesc (𝐃ₖ ʻₖ Q) fun γ => γ ⊂ₖ α) (Q =ₖ α ↿ₖ Q)) := sorry
+theorem q74_22 [Reducibility S] : QThm S (imp (symDesc (𝐃ₖ ʻₖ Q) fun γ => γ ⊂ₖ α) (Q =ₖ α ↿ₖ Q)) :=
+  qrelEqUnder (qdomGiven Q _) (qput (qgivenLimDom α Q)) fun φ θ =>
+    qimpIffTransR (qsyl (qrelDom.imp Q (qextSubL α)) (qsymDomIn Q α φ θ))
+      (qiffSymm (qiffTrans (qsym35_1 α Q _ _) (QL.t4_3 _ _)))
 /-- ✱74·221 `⊢ : ᗡ'Q ⊂ β . ⊃ . Q = Q ↾ β` [✱35·452] -/
-theorem q74_221 [Reducibility S] : QThm S (imp (symDesc (ᗡₖ ʻₖ Q) fun γ => γ ⊂ₖ β) (Q =ₖ Q ↾ₖ β)) := sorry
+theorem q74_221 [Reducibility S] : QThm S (imp (symDesc (ᗡₖ ʻₖ Q) fun γ => γ ⊂ₖ β) (Q =ₖ Q ↾ₖ β)) :=
+  qturnUnder (qlimAll (qcdomGiven Q _) (qrelCdom.imp Q (qextSubL β)))
 /-- ✱74·23 `⊢ : α = Q''Q̆''α . ⊃ . α ↿ Q = Q ↾ Q̆''α = α ↿ Q ↾ Q̆''α` [✱74·21·211] -/
 theorem q74_23 [Reducibility S] : QThm S (imp (α =ₖ Q ʻʻₖ Q̆ₖ ʻʻₖ α)
-    (QF.and (α ↿ₖ Q =ₖ Q ↾ₖ (Q̆ₖ ʻʻₖ α)) (Q ↾ₖ (Q̆ₖ ʻʻₖ α) =ₖ symLimBoth α Q (Q̆ₖ ʻʻₖ α)))) := sorry
+    (QF.and (α ↿ₖ Q =ₖ Q ↾ₖ (Q̆ₖ ʻʻₖ α)) (Q ↾ₖ (Q̆ₖ ʻʻₖ α) =ₖ symLimBoth α Q (Q̆ₖ ʻʻₖ α)))) :=
+  have two := qeqTransUnder (qput (q74_211 Q (Q̆ₖ ʻʻₖ α)))
+    (qsyl (qturnUnder (QL.t2_08 (α =ₖ Q ʻʻₖ Q̆ₖ ʻʻₖ α))) (qLimBothPutL Q (Q̆ₖ ʻʻₖ α) _ _))
+  qcomp (qeqTransUnder (qput (q74_21 Q α)) (qturnUnder two)) two
 /-- ✱74·231 `⊢ : β = Q̆''Q''β . ⊃ . Q ↾ β = (Q''β) ↿ Q = (Q''β) ↿ Q ↾ β` [✱74·21·211] -/
 theorem q74_231 [Reducibility S] : QThm S (imp (β =ₖ Q̆ₖ ʻʻₖ Q ʻʻₖ β)
-    (QF.and (Q ↾ₖ β =ₖ (Q ʻʻₖ β) ↿ₖ Q) ((Q ʻʻₖ β) ↿ₖ Q =ₖ symLimBoth (Q ʻʻₖ β) Q β))) := sorry
+    (QF.and (Q ↾ₖ β =ₖ (Q ʻʻₖ β) ↿ₖ Q) ((Q ʻʻₖ β) ↿ₖ Q =ₖ symLimBoth (Q ʻʻₖ β) Q β))) :=
+  have two := qeqTransUnder (qput (q74_21 Q (Q ʻʻₖ β)))
+    (qsyl (qturnUnder (QL.t2_08 (β =ₖ Q̆ₖ ʻʻₖ Q ʻʻₖ β))) (qLimBothPut Q (Q ʻʻₖ β) _ _))
+  qcomp (qeqTransUnder (qput (q74_211 Q β)) (qturnUnder two)) two
 /-- ✱74·24 `⊢ : α = Q''β . β = Q̆''α . ⊃ . α ↿ Q = Q ↾ β = α ↿ Q ↾ β` [✱74·23] -/
 theorem q74_24 [Reducibility S] : QThm S (imp (QF.and (α =ₖ Q ʻʻₖ β) (β =ₖ Q̆ₖ ʻʻₖ α))
-    (QF.and (α ↿ₖ Q =ₖ Q ↾ₖ β) (Q ↾ₖ β =ₖ symLimBoth α Q β))) := sorry
+    (QF.and (α ↿ₖ Q =ₖ Q ↾ₖ β) (Q ↾ₖ β =ₖ symLimBoth α Q β))) :=
+  qchainPut Q α (qturnUnder (QL.t3_27 _ _))
+    (qsyl (qeqTransUnder (QL.t3_26 _ _) (qsyl (QL.t3_27 _ _) (qmapImg Q _ _))) (q74_23 Q α))
+/-- `α ↿ Q = Q ↾ β = α ↿ Q ↾ β` under H, if H implies Q̆''α ⊂ β and Q''β ⊂ α, for any Q, α and β: ✱74·2 and
+    ✱74·201 together. -/
+theorem qsameSides [Reducibility S] {H : QF V} (h1 : QThm S (imp H (Q̆ₖ ʻʻₖ α ⊂ₖ β)))
+    (h2 : QThm S (imp H (Q ʻʻₖ β ⊂ₖ α))) : QThm S (imp H
+      (QF.and (α ↿ₖ Q =ₖ Q ↾ₖ β) (Q ↾ₖ β =ₖ symLimBoth α Q β))) :=
+  have two := qsyl h2 (q74_201 Q α β)
+  qcomp (qeqTransUnder (qsyl h1 (q74_2 Q α β)) (qturnUnder two)) two
 /-- ✱74·25 `⊢ : Q ↾ β ∈ 1 → Cls . α ⊂ D'Q . β = Q̆''α . ⊃ . α ↿ Q = Q ↾ β = α ↿ Q ↾ β` [✱74·16·24] Nothing is asked
     of α, although ✱74·16, which the hint cites, has a premise on that letter. -/
 theorem q74_25 [Reducibility S] : QThm S (imp
     (QF.and (QF.and (Q ↾ₖ β ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (𝐃ₖ ʻₖ Q) fun γ => α ⊂ₖ γ)) (β =ₖ Q̆ₖ ʻʻₖ α))
-    (QF.and (α ↿ₖ Q =ₖ Q ↾ₖ β) (Q ↾ₖ β =ₖ symLimBoth α Q β))) := sorry
+    (QF.and (α ↿ₖ Q =ₖ Q ↾ₖ β) (Q ↾ₖ β =ₖ symLimBoth α Q β))) :=
+  qsameSides Q α β (qsubOfEq (qturnUnder (QL.t3_27 _ _))) (qmpIff (qput (qsym22_43 α (symDomCls Q)))
+    (qsyl (qsyl (qandMono (QL.t3_26 _ _) (QL.t2_08 _)) (qreturnDom Q α β)) (qextSubL α _ _)))
 /-- ✱74·251 `⊢ : α ↿ Q ∈ Cls → 1 . β ⊂ ᗡ'Q . α = Q''β . ⊃ . α ↿ Q = Q ↾ β = α ↿ Q ↾ β` [✱74·161·24] Nothing is asked
     of β, although ✱74·161, which the hint cites, has a premise on that letter. -/
 theorem q74_251 [Reducibility S] : QThm S (imp
     (QF.and (QF.and (α ↿ₖ Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symDesc (ᗡₖ ʻₖ Q) fun γ => β ⊂ₖ γ)) (α =ₖ Q ʻʻₖ β))
-    (QF.and (α ↿ₖ Q =ₖ Q ↾ₖ β) (Q ↾ₖ β =ₖ symLimBoth α Q β))) := sorry
+    (QF.and (α ↿ₖ Q =ₖ Q ↾ₖ β) (Q ↾ₖ β =ₖ symLimBoth α Q β))) :=
+  qsameSides Q α β (qmpIff (qput (qsym22_43 β (symCdomCls Q)))
+      (qsyl (qsyl (qandMono (QL.t3_26 _ _) (QL.t2_08 _)) (qreturnCdom Q α β)) (qextSubL β _ _)))
+    (qsubOfEq (qturnUnder (QL.t3_27 _ _)))
 /-- ✱74·26 `⊢ : Q ↾ β ∈ 1 → 1 . α ⊂ D'Q . β = Q̆''α . ≡ . α ↿ Q ∈ 1 → 1 . β ⊂ ᗡ'Q . α = Q''β`. α and β have the
     premise that some φ! gives each, which PM does not print. -/
 theorem q74_26 [Reducibility S] {α : Sym V (.cls k)} (hα : QThm S (symGiven α)) {β : Sym V (.cls l)}
     (hβ : QThm S (symGiven β)) : QThm S (iff
       (QF.and (QF.and (Q ↾ₖ β ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (𝐃ₖ ʻₖ Q) fun γ => α ⊂ₖ γ)) (β =ₖ Q̆ₖ ʻʻₖ α))
-      (QF.and (QF.and (α ↿ₖ Q ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (ᗡₖ ʻₖ Q) fun γ => β ⊂ₖ γ)) (α =ₖ Q ʻʻₖ β))) := sorry
+      (QF.and (QF.and (α ↿ₖ Q ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (ᗡₖ ʻₖ Q) fun γ => β ⊂ₖ γ)) (α =ₖ Q ʻʻₖ β))) :=
+  have l := qandMono (qandMono (qoneL (QL.t2_08 (Q ↾ₖ β ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ))) (QL.t2_08 (symDesc (𝐃ₖ ʻₖ Q) fun γ => α ⊂ₖ γ)))
+    (QL.t2_08 (β =ₖ Q̆ₖ ʻʻₖ α))
+  have r := qandMono (qandMono (qoneR (QL.t2_08 (α ↿ₖ Q ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ))) (QL.t2_08 (symDesc (ᗡₖ ʻₖ Q) fun γ => β ⊂ₖ γ)))
+    (QL.t2_08 (α =ₖ Q ʻʻₖ β))
+  qiffI
+    (qcomp (qcomp
+      (qmprIff (qsyl (QL.t3_26 _ _) (QL.t3_26 _ _))
+        (qsyl (qsyl (qsyl l (q74_25 Q α β)) (QL.t3_26 _ _)) (qextMem _ _ _)))
+      (qimgSubCdom Q (qsyl (QL.t3_26 _ _) (qsyl (QL.t3_27 _ _) (qdomGiven Q _))) α β (QL.t3_27 _ _)))
+      (qsyl l (q74_16 Q hα β)))
+    (qcomp (qcomp
+      (qmpIff (qsyl (QL.t3_26 _ _) (QL.t3_26 _ _))
+        (qsyl (qsyl (qsyl r (q74_251 Q α β)) (QL.t3_26 _ _)) (qextMem _ _ _)))
+      (qimgSubDom Q (qsyl (QL.t3_26 _ _) (qsyl (QL.t3_27 _ _) (qcdomGiven Q _))) α β (QL.t3_27 _ _)))
+      (qsyl r (q74_161 Q α hβ)))
 /-- ✱74·27 `⊢ : Q ↾ β ∈ 1 → 1 . β = Q̆''Q''β . ≡ . (Q''β) ↿ Q ∈ 1 → 1 . β ⊂ ᗡ'Q`. Q and β have the premise that some φ!
     gives each, which PM does not print. -/
 theorem q74_27 [Reducibility S] {Q : Sym V (.rel k l)} (hQ : QThm S (symGiven Q)) {β : Sym V (.cls l)}
     (hβ : QThm S (symGiven β)) : QThm S (iff
       (QF.and (Q ↾ₖ β ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (β =ₖ Q̆ₖ ʻʻₖ Q ʻʻₖ β))
-      (QF.and ((Q ʻʻₖ β) ↿ₖ Q ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (ᗡₖ ʻₖ Q) fun γ => β ⊂ₖ γ))) := sorry
+      (QF.and ((Q ʻʻₖ β) ↿ₖ Q ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (ᗡₖ ʻₖ Q) fun γ => β ⊂ₖ γ))) :=
+  have s := QThm.mp (qsym37_15 Q β) (qiffMpr ((qrelDom.is hQ).at (qextSubR (Q ʻʻₖ β))))
+  qiffTrans (qandCongrL _ (QThm.mp s (QL.t4_73 _ _))) (qiffTrans (q74_26 Q (qsymGivenImg Q β) hβ)
+    (qiffSymm (QThm.mp ((Arg.isKind _).reflX (qsymGivenImg Q β)) (QL.t4_73 _ _))))
 /-- ✱74·271 `⊢ : α ↿ Q ∈ 1 → 1 . α = Q''Q̆''α . ≡ . Q ↾ Q̆''α ∈ 1 → 1 . α ⊂ D'Q` [✱74·26 with Q̆''α for β] Q and α have
     the premise that some φ! gives each, which PM does not print. -/
 theorem q74_271 [Reducibility S] {Q : Sym V (.rel k l)} (hQ : QThm S (symGiven Q)) {α : Sym V (.cls k)}
     (hα : QThm S (symGiven α)) : QThm S (iff
       (QF.and (α ↿ₖ Q ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (α =ₖ Q ʻʻₖ Q̆ₖ ʻʻₖ α))
-      (QF.and (Q ↾ₖ (Q̆ₖ ʻʻₖ α) ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (𝐃ₖ ʻₖ Q) fun γ => α ⊂ₖ γ))) := sorry
+      (QF.and (Q ↾ₖ (Q̆ₖ ʻʻₖ α) ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (𝐃ₖ ʻₖ Q) fun γ => α ⊂ₖ γ))) :=
+  have s := QThm.mp (qsym37_16 Q α) (qiffMpr ((qrelCdom.is hQ).at (qextSubR (Q̆ₖ ʻʻₖ α))))
+  qiffTrans (qandCongrL _ (QThm.mp s (QL.t4_73 _ _))) (qiffTrans (qiffSymm (q74_26 Q hα (qsymGivenImg Q̆ₖ α)))
+    (qiffSymm (QThm.mp ((Arg.isKind _).reflX (qsymGivenImg Q̆ₖ α)) (QL.t4_73 _ _))))
 
 /-! ## ✱74·3 to ✱74·32 -/
 /-- ✱74·3 `⊢ :. Q ↾ β ∈ 1 → Cls : (∃α) . β = Q̆''α : ⊃ . Q̆''Q''β = β`. Nothing is asked of Q, although ✱74·15, which
