@@ -23,7 +23,7 @@ variants of it),
 `PM/IdentLowest.lean` (✱13·101 without ✱12·1 for functions built from predicative functions of individuals),
 `PM/WithoutRed/` (which propositions of ✱12–✱25 and ✱30–✱38 need ✱12·1 or ✱12·11, [REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md),
 [REDUCIBILITY_MAP_RELATIONS.md](REDUCIBILITY_MAP_RELATIONS.md); mathematical induction without them,
-[MATHEMATICAL_INDUCTION.md](MATHEMATICAL_INDUCTION.md)),
+[MATHEMATICAL_INDUCTION.md](MATHEMATICAL_INDUCTION.md) and [APPENDIX_B_INDUCTION.md](APPENDIX_B_INDUCTION.md)),
 `PM/Vol1.lean` (entry file); checks `RedCheck.lean`, `StyleCheck.lean`, `ClauseSearch.lean`,
 `AxiomCheck.lean`, `AllAxioms.lean`.
 
@@ -570,7 +570,7 @@ The theorems derived, StyleCheck's table and RedCheck's report are unchanged.
 
 ## 2. What was built
 
-File lengths are for release 14.1.0.
+File lengths are for the next release.
 
 | File | Lines | Contents |
 |---|---|---|
@@ -651,6 +651,7 @@ File lengths are for release 14.1.0.
 | `PM/WithoutRed/Basic.lean`, `PM/WithoutRed/Written.lean`, `PM/WithoutRed/Constant.lean`, `PM/WithoutRed/Struct.lean`, `PM/WithoutRed/Periodic.lean`, `PM/WithoutRed/Entries.lean`, `PM/WithoutRed/Steps.lean`, `PM/WithoutRed/Spare.lean`, `PM/WithoutRed/Selected.lean`, `PM/WithoutRed/Tableau.lean`, `PM/WithoutRed/NoComprehension.lean` | 304, 184, 436, 219, 601, 424, 178, 1600, 521, 270, 178 | which propositions of ✱12–✱25 need ✱12·1 or ✱12·11 ([REDUCIBILITY_MAP.md](REDUCIBILITY_MAP.md)): comprehension by clauses (`Built`, `Written`), `iff_written`; the structures `constS`, `ownS`, `Periodic.struct`, `Entries.struct` and their soundness; `not_12_1_ident`, `not_20_112_matrices`, `written_20_112`; meta code that looks for proofs without the axiom and for formulas at which a proposition fails; the results stated in full; and, with no comprehension either, meta code that looks for proofs by tableaux, and finite structures (`Few`) |
 | `PM/WithoutRed/Presupposed.lean`, `PM/WithoutRed/Limit.lean`, `PM/WithoutRed/Absent.lean`, `PM/WithoutRed/Refute.lean`, `PM/WithoutRed/Domain.lean`, `PM/WithoutRed/Symbols.lean`, `PM/WithoutRed/Exchange.lean`, `PM/WithoutRed/EveryReading.lean`, `PM/WithoutRed/Tagged.lean`, `PM/WithoutRed/Given.lean`, `PM/WithoutRed/Assigned.lean` | 551, 478, 298, 661, 545, 98, 269, 725, 344, 1065, 193 | the same for ✱30–✱38 ([REDUCIBILITY_MAP_RELATIONS.md](REDUCIBILITY_MAP_RELATIONS.md)): comprehension for formulas with apparent variables (`Presupposes`); the structure `Limit.struct`; which definitions by ✱21·08 are absent from `Entries.struct` (`absent_cls`); meta code that refutes by these two structures; ✱33·13 and the domain of a relation; what the symbols for classes and relations come to in a structure; the structure `Exchange.struct`; the propositions of ✱37 and ✱38 that fail on every reading of "predicative"; the structure `Tagged.struct`, for ✱38·3 where x and y are functions; proofs of others with apparent variables granted, of ✱37·71 and ✱37·712 for the κ and R for which κ!{x̂(xRy)} is given as a function of y, and of ✱37·711 and ✱37·713 for those for which κ!{ŷ(xRy)} is given as a function of x; and systems in which F!(φ!ẑ, x), F and φ being assigned, is granted as a function of x |
 | `PM/WithoutRed/Induction/Formulas.lean`, `PM/WithoutRed/Induction/Ancestral.lean`, `PM/WithoutRed/Induction/Extensional.lean`, `PM/WithoutRed/Induction/Forcing.lean`, `PM/WithoutRed/Induction/Chains.lean`, `PM/WithoutRed/Induction/Structure.lean`, `PM/WithoutRed/Induction/Refuted.lean`, `PM/WithoutRed/Induction/Predicative.lean`, `PM/WithoutRed/Induction/NoDefinition.lean`, `PM/WithoutRed/Induction/Page55.lean`, `PM/WithoutRed/Induction/Grant.lean`, `PM/WithoutRed/Induction/MapWritten.lean`, `PM/WithoutRed/Induction/Relations.lean`, `PM/WithoutRed/Induction/Limits.lean` | 328, 230, 116, 208, 244, 355, 352, 107, 244, 273, 104, 235, 254, 101 | mathematical induction without ✱12·1 and ✱12·11 ([MATHEMATICAL_INDUCTION.md](MATHEMATICAL_INDUCTION.md)): comprehension by orders (`Wr`, `Orders`, `sysOrders`, `sysOwn`, `sys55`), R∗ with classes of one order (`anc`), the further primitive propositions `Ext`, the structure `chains` and its soundness; `not_89_29`, `not_89_33`, `not_89_34`, `no_formula`, `NoOrderEnough`; `grant_iff_red`, `both_89`, `own_12_1_alone`, `s55_12_1_alone`, `red1_not_89_29`, `not_89_16_3` |
+| `PM/WithoutRed/AppendixB/Grammar.lean`, `PM/WithoutRed/AppendixB/Deduction.lean`, `PM/WithoutRed/AppendixB/Extensionality.lean`, `PM/WithoutRed/AppendixB/Inductive.lean`, `PM/WithoutRed/AppendixB/Identity.lean`, `PM/WithoutRed/AppendixB/Structure.lean`, `PM/WithoutRed/AppendixB/Refuted.lean`, `PM/WithoutRed/AppendixB/Support.lean`, `PM/WithoutRed/AppendixB/AllOrders.lean`, `PM/WithoutRed/AppendixB/Cantor.lean`, `PM/WithoutRed/AppendixB/Sums.lean`, `PM/WithoutRed/AppendixB/ImplicationA.lean`, `PM/WithoutRed/AppendixB/Infinity.lean` | 326, 151, 151, 322, 625, 322, 532, 443, 113, 189, 265, 179, 546 | mathematical induction in systems whose functions take arguments of every order ([APPENDIX_B_INDUCTION.md](APPENDIX_B_INDUCTION.md)), with a calculus of their own (`BThm`): `sysInd`, `sysAll`, `sys90`; `sysAll_ind`, `not_ind`, `sys90_not_ind`, `sysAll_not_red`, `sysAll_every`, `cantor`, `sum_exists`, `stroke_A`, `inf_not_ind` |
 | `PM/Types/Raise.lean`, `PM/Types/Finite.lean`, `PM/Types/Examples.lean` | 347, 528, 197 | typical ambiguity as a theorem about proofs: `Ty.raise`, `QF.raise`, `QThm.raise_iff`, `QThm.raise`, `QThm.raise_full`, `QThm.raise_styles`; formulas and proofs as finite data (`QExpr`, `QProof`), `QProof.raise`, `QProof.lines_raise`, `QProof.toQThm`, `QProof.at_kind`; raised theorems, one finite proof, why the same family is not enough (`raise_needs_every_family`), and ∃!2 (`two_has_no_way_back`) |
 | `PM/Types/Significance.lean`, `PM/Types/SignificancePilot.lean`, `PM/Types/TypeFinding.lean` | 720, 539, 1123 | a pilot on significance ([SIGNIFICANCE.md](SIGNIFICANCE.md)): signs and formulas without types (`Sign`, `Form`), kind compatibility under a fixed assignment (`Compat`), what a reading says (`Reads.den`, `PReads.den`), how PM's propositions determine the operations on classes and relations up to identity at admissible values of the letters (`Meaning.unique`), and that formulas are then equivalent, if this holds at all admissible values (`Meaning.form`); ✱63·5, ✱63·16, ✱64·231, ✱65·2 and ✱65·13 with 1, V ∈ V, ✱10·14 as on p. 146, and the fallacy of Vol. II, p. 35; a function that finds the kinds (`find`, `find_none`, `find_some`, `found_iff`) |
 | `PM/Types/Star63To65.lean`, `PM/Types/RangeOfSignificance.lean`, `PM/Types/Star63To65Notes.lean`, `PM/Types/KindConditions.lean`, `PM/Types/TrueByShape.lean` | 808, 1158, 364, 229, 194 | ✱63 to ✱65 on significance ([SIGNIFICANCE_63_65.md](SIGNIFICANCE_63_65.md)): 109 propositions as printed, without types, the kinds at which each can be read (`table_kinds`), and that it is then a theorem in every system with ✱12·1 and ✱12·11 for all admissible values of the letters, but for three that are each equivalent to ∃!V at the type in question (`table_true`, `exists63_18`, `exists63_181`, `exists63_382`); the six with a general φ or f, for each φ and f that the signs of the pilot can write (`Determination`, `Value`, `Determinate`, `values_of_one`, `true_value`, `same_type_iff`, `range_is_type`, `true_part`); the definitions, ✱65 with a kind and a value for each occurrence of an ambiguous symbol (`occurrences_true`), and three proofs that cite a proposition for a part of it. No proposition of these chapters is proved by them for the record |
@@ -753,12 +754,12 @@ itself. The per-proposition ledgers have the format of `data/star11_ledger.json`
     joined by Comp under ✱10·11·28). The elimination at the end is ✱10·23 plus Comm, 2 lines.
   - The remaining ✱13 proofs reach ✱12·1 only through ✱13·101, at no further cost (✱14·17, ✱14·171 and ✱20 cite ✱12·1 directly).
   - Each direct use in ✱20 costs 1–2 lines, mostly turning ψ ≡ₓ φ! into φ! ≡ₓ ψ (✱10·32 under ∃).
-- **Build:** `lake build`, 168 jobs in release 14.1.0.
+- **Build:** `lake build`, 181 jobs in the next release.
 
 ## 4. Axioms
 
-In release 14.1.0, `AxiomCheck.lean` lists 8075 names: every public theorem under `PM/`, check theorems
-included, and the public definitions whose names contain "model" ([VERIFICATION.md](VERIFICATION.md)); 8068
+In the next release, `AxiomCheck.lean` lists 8488 names: every public theorem under `PM/`, check theorems
+included, and the public definitions whose names contain "model" ([VERIFICATION.md](VERIFICATION.md)); 8481
 report no axioms. The other 7 are the
 three propositional metatheorems and four declarations of the classical collapse model (below). Every PM
 theorem (✱2–✱5, the `q…` theorems of ✱9–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62 and ✱70–✱73, and ✱9 by its own method, `PM.F9.f…`), `complete`, `qsound`, `QThm.mono`,
@@ -774,7 +775,7 @@ PM/Found9/NoDummy.lean (`complete_AE_russell`, `drinker_russell`, `rep_iff_prene
 `second_clause_iff_lowestOrder`, `anyLe_iff_le_maxL`, `lvl_iff_order`, `lvlArg_iff_orderArg`, the trap
 theorems and the golden theorems are axiom-free.
 
-`AllAxioms.lean`: all 14660 declarations under `PM` in release 14.1.0 and all 181 private declarations of the PM modules
+`AllAxioms.lean`: all 15896 declarations under `PM` in the next release and all 185 private declarations of the PM modules
 (`_private.PM.…`, skipped before an external review; none uses an axiom). Exactly 40 use an axiom:
 
 | Declarations | Axioms | Why |

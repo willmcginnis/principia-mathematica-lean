@@ -113,6 +113,13 @@ import PM.WithoutRed.Induction.Grant
 import PM.WithoutRed.Induction.MapWritten
 import PM.WithoutRed.Induction.Limits
 import PM.WithoutRed.Induction.Relations
+-- the same question in a grammar of types like that of Appendix B, 1925 (docs/APPENDIX_B_INDUCTION.md)
+import PM.WithoutRed.AppendixB.Refuted
+import PM.WithoutRed.AppendixB.Support
+import PM.WithoutRed.AppendixB.Cantor
+import PM.WithoutRed.AppendixB.Sums
+import PM.WithoutRed.AppendixB.ImplicationA
+import PM.WithoutRed.AppendixB.Infinity
 -- typical ambiguity as a theorem about derivations, about finite proofs, and for things of any kind in
 -- the place of individuals (docs/TYPICAL_AMBIGUITY.md)
 import PM.Types.Raise

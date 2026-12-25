@@ -105,6 +105,10 @@ What the soundness and consistency theorems show, and what they do not. These li
   type of order N at most is a sequence of values, one over each of infinitely many finite chains, and its truth
   values are sets of infinite selections of the chains. ✱13·101 for functions of every order, and extensionality
   for functions of one type, are true in it.
+- For the systems of [APPENDIX_B_INDUCTION.md](APPENDIX_B_INDUCTION.md), in which a function takes arguments of every order,
+  there are structures of another kind (`Frame`, `PM/WithoutRed/AppendixB/Structure.lean`): a function has a value for every
+  argument, whatever the orders, and a variable of low order takes only some of the functions as values. Extensionality is
+  true in them.
 - The collapse model and `twoModel` are extensional, so they validate sentences that are true only
   extensionally. This does not affect soundness, but such a counter-model can never refute a sentence that is
   false only intensionally. `tagModel` is not extensional: two functions with the same truth table and

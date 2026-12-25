@@ -10,6 +10,35 @@ when a claim is withdrawn, **minor** for new results (new figures, rows or pages
 changes no figure and no claim; a change to layout alone, with nothing withdrawn, is minor if it adds a page
 and a patch otherwise. The latest version and its date are also in [CITATION.cff](CITATION.cff).
 
+## Unreleased
+
+Mathematical induction without the axiom of reducibility, in a grammar like that of Appendix B (1925). No released Lean statement
+changes, and no released claim is withdrawn.
+
+- **Three systems of ours in which a function of classes takes classes of every order**
+  ([docs/APPENDIX_B_INDUCTION.md](docs/APPENDIX_B_INDUCTION.md)). By Bernard Linsky's account (2011) others find such a grammar in the second
+  edition. None of the systems is put forward as Russell's, and none has ✱12·1. Lean has checked, for relations of the first order between
+  individuals:
+  - If ✱13·101 is granted at every type, R∗ₘ gives induction for the properties of every order, for every m from 2 up (`sysAll_ind`).
+  - If it is granted for individuals alone, no order is enough (`not_ind`).
+  - So it is one sufficient principle, not the only one: the third system has induction granted, and not ✱13·101 for functions of classes
+    (`not_p13_101`).
+- **What may be known already.** That induction can be proved in such a grammar is not new: by Linsky's account Gregory Landini proved it in
+  1996, by a stronger principle. We have not read Hazen (2004) or Hazen and Davoren (2000), which may already have both answers.
+- **What is not answered.** Which rules Russell intended. If the index on the variable under the ^ on pp. 650 and 653 confines membership to
+  one order, the grammar here does not render those definitions. Nothing is proved about the natural numbers.
+- **The page also has** what each system does with what the second edition says of unions of classes, of Cantor's argument, of extensionality
+  and of the implication (A), with the places.
+
+<details><summary>Figures measured again: build, axioms</summary>
+
+With the figure of 14.1.0 in brackets; docs/VERIFICATION.md and docs/TYPES_DESIGN.md have them. 181 build jobs (168); 8488 names in
+AxiomCheck.lean (8075), 8481 of them with no axioms (8068), and the same 7 others; 15896 declarations (14660) and 185 private ones (181) in
+AllAxioms.lean, of which the same 40 use an axiom. What the kernel census says of the derivation theorems is unchanged: the new files have a
+calculus of their own.
+
+</details>
+
 ## 14.1.0 — 2026-12-25
 
 Mathematical induction without the axiom of reducibility. In the second edition (1925) Russell argues that induction can do without the

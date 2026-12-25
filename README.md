@@ -111,7 +111,7 @@ which are still open. One does not hold as stated: PM's
 two definitions of "predicative" (p. 56 and p. 172) disagree on some functions PM writes, though with the
 axiom of reducibility they derive the same theorems (row B4).
 
-Four pages are about the axioms of reducibility themselves:
+Five pages are about the axioms of reducibility themselves:
 
 - [docs/CLASSES_GIVE_REDUCIBILITY.md](docs/CLASSES_GIVE_REDUCIBILITY.md): PM remarks that the axiom can be proved if there
   are classes (p. 60). It can, if every function determines a class, if "x belongs to α" is of the lowest order for x, and if
@@ -130,6 +130,11 @@ Four pages are about the axioms of reducibility themselves:
   The idea is not ours: by Bernard Linsky's account (2011) John Myhill proved in 1974 that no order is enough for the
   natural numbers. We have not read his paper, and claim no priority for our proof. Here nothing is shown about the
   natural numbers, or about Appendix B on another reading of its types.
+- [docs/APPENDIX_B_INDUCTION.md](docs/APPENDIX_B_INDUCTION.md): the same question in three systems of ours with a grammar like
+  the one that others find in Appendix B, where a function of classes takes classes of every order. If ✱13·101 is granted at
+  every type, induction holds for the properties of every order, for relations of the first order between individuals. If it
+  is granted for individuals alone, no order is enough. That induction can be proved in such a grammar is not new, and works
+  that we have not read may already have both answers.
 
 Four pages are about types:
 

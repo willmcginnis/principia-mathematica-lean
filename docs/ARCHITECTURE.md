@@ -697,6 +697,17 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   `Relations.lean`: ✱89·29 and ✱89·33 with ✱12·1 and without ✱12·11. `Limits.lean`: `Ext`
   makes no system here inconsistent (`ext_consistent`), and line (3) of the proof of ✱89·16 is not a theorem of any
   (`not_89_16_3`).
+- `PM/WithoutRed/AppendixB/`: the same question in a grammar in which a function of functions takes arguments of every order, like
+  that of Appendix B, 1925 ([APPENDIX_B_INDUCTION.md](APPENDIX_B_INDUCTION.md)). The names are in `PM.AppendixB`, and some are
+  also names in `PM.WithoutRed`. `Grammar.lean`: formulas, theorems (`BThm`), comprehension by orders, and the systems `sysInd`
+  (the smaller) and `sysAll` (the larger). `Deduction.lean`: proofs from a hypothesis. `Extensionality.lean`: an extensionality
+  that compares arguments of one order only gives ✱12·1 (`red1_of_landini`). `Inductive.lean`: R∗ and the inductive classes, and
+  the third system, `sys90`. `Identity.lean`: with ✱13·101 at every type there is induction (`sysAll_ind`). `Structure.lean`:
+  structures for the grammar. `Refuted.lean`: in the smaller system no order is enough (`not_ind`). `Support.lean`: what the
+  larger system does not have, ✱12·1 among it (`sysAll_not_red`), and what induction does not give (`not_p13_101`).
+  `AllOrders.lean`: an equation that says "for every order" (`sysAll_every`). `Cantor.lean`, `Sums.lean`, `ImplicationA.lean`:
+  Cantor's argument, unions of classes, and the implication (A) of the Introduction of 1925. `Infinity.lean`: the same with an
+  axiom of infinity.
 - `PM/Types/`: typical ambiguity as a theorem about proofs ([TYPICAL_AMBIGUITY.md](TYPICAL_AMBIGUITY.md)).
   `Raise.lean`: a type put for the type of individuals throughout a derivation of `QThm` (`QThm.raise`,
   `QThm.raise_full`), with the exact condition where there is comprehension (`QThm.raise_iff`) and the four styles.

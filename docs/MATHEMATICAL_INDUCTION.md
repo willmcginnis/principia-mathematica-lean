@@ -37,6 +37,7 @@ known otherwise, and we claim no priority for it. [More of what Linsky reports](
 
 - **Nothing is settled about Appendix B on another reading of its types.** These are in dispute. By Linsky's account Gödel, Davoren and
   Hazen, and Landini find in it a grammar in which functions take arguments of the fitting simple type, of any order (pp. 158 to 166).
+  [Another page](APPENDIX_B_INDUCTION.md) asks the question of three systems with such a grammar.
 - **Nothing is shown about the natural numbers.** In *Principia* they are classes of classes; the relations here are between individuals.
   Nor is anything shown with the axiom of infinity.
 - **Induction need not fail wherever the axiom is lacking.** With the same three grants, a [wider comprehension](#a-wider-comprehension)
