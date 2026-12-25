@@ -178,16 +178,6 @@ theorem qdescSubsetUnionAt [Reducibility S] {Φ'' : (V a → QF V) → QF V} {φ
     (fun _ _ => clsExpr_ext (.all fun _ => .or (.neg (.const _)) (.clsOf (fun _ => by cls_expr) fun _ => .const _)))
 end Desc
 
-/-- Line (1) of ✱33·24's Dem., `⊢ : ∃!D'R . ≡ . ∃̇!R`, for a relation R whose terms may be of two types: ✱33·24
-    contains C'R, and so is stated for one type (PM/Star33.lean). The steps are that line's: ✱33·13, ✱25·5. -/
-theorem qdomNonempty [Reducibility S] (R : V a → V b → QF V) :
-    QThm S (iff (descCls (𝐃 ʻ R) fun α => clsNonempty α) (relNonempty R)) :=
-  qiffTrans (qdescNonempty (q33_11 R)) (qiffTrans (q10_11_281 fun x => q33_13 R x) (qiffSymm (q25_5 R)))
-/-- Line (2), `⊢ : ∃!ᗡ'R . ≡ . ∃̇!R`, in the same way: ✱33·131, ✱11·23, ✱25·5. -/
-theorem qcdomNonempty [Reducibility S] (R : V a → V b → QF V) :
-    QThm S (iff (descCls (ᗡ ʻ R) fun β => clsNonempty β) (relNonempty R)) :=
-  qiffTrans (qdescNonempty (q33_111 R))
-    (qiffTrans (q10_11_281 fun y => q33_131 R y) (qiffTrans (q11_23 _) (qiffSymm (q25_5 R))))
 /-- `⊢ . D'R ⊂ C'R`, `⊢ . ᗡ'R ⊂ C'R` (✱33·161) with the classes put for the descriptions. -/
 theorem qdomFld [Reducibility S] (R : V a → V a → QF V) : QThm S (domCls R ⊂ fldCls R) :=
   QThm.mp (QThm.mp (q33_161 R) (QL.t3_26 _ _)) (qiffMp (qdescSubsetAt (q33_11 R) (q33_112 R)))

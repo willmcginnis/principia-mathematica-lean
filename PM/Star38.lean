@@ -50,7 +50,8 @@ import PM.Star37
   The condition is proved for the eight signs that PM names, for classes of terms and relations between terms
   (`Double.inter` to `Double.limFld`), for a function of two classes of terms whose value is a class of terms and which
   is formed as `ClsExpr` allows, in each of its arguments (`Double.ofClsExpr`), and for α ♀,, y where x ♀ y has it
-  (`Double.img`), as p. 312 says. Conversely, suppose ✱38·1, ✱38·101 and the first part of ✱38·12 for every u and for
+  (`Double.img`), as p. 312 says. ✱38·2 asks nothing of ♀, and ✱38·31 need not (`check_star38_31_any_operation`).
+  Conversely, suppose ✱38·1, ✱38·101 and the first part of ✱38·12 for every u and for
   all x and y that predicative functions give: the three parts follow for such x and y (`check_star38_double_needed`).
 
   The other reading, x ♀ y as a description (ιv)Φ(v, x, y) like the R'y of ✱30, is at the end of the file. There x ♀ y
@@ -446,7 +447,8 @@ theorem q38_3 [Reducibility S] (h : Double S op) (α : Sym V (.cls k)) (β : Sym
       (QThm.mp (q38_2 op α (Arg.app l η)) ((Arg.isKind (.cls m)).congrR _ _ _)))
 
 /-- ✱38·31 `⊢ . ♀,,y''κ = γ̂{(∃α) . α ∈ κ . γ = α ♀,, y} = γ̂{(∃α) . α ∈ κ . γ = ♀y''α} = ♀y'''κ` [✱38·131·2 .
-    ✱37·103], as ✱38·3, with the analogue of ✱37·103 (`qsym37_103`) for the last link. -/
+    ✱37·103], as ✱38·3, with the analogue of ✱37·103 (`qsym37_103`) for the last link. The condition on ♀ is that of the
+    chapter; the proposition holds without it (`check_star38_31_any_operation`). -/
 theorem q38_31 [Reducibility S] (h : Double S op) (κ : Sym V (.cls (.cls k))) (y : Sym V l) :
     QThm S (QF.and (QF.and
       (symEq (symImg (opRight (opImg op) y) κ) fun γ => symEx fun α => QF.and (symMem α κ) (symEq γ (opImg op α y)))
@@ -455,6 +457,27 @@ theorem q38_31 [Reducibility S] (h : Double S op) (κ : Sym V (.cls (.cls k))) (
       (symEq (k := .cls (.cls m)) (fun γ => symEx fun α => QF.and (symMem α κ) (symEq γ (symImg (opRight op y) α)))
         (symImgEps (opRight op y) κ))) :=
   qandI (qandI (qsymEqMem (qsymExtImg _ κ) fun φ => q38_131 h.img (Arg.app (.cls m) φ) y κ)
+    ((Arg.isCls (.cls m)).eqI (Arg.isKind (.cls m)) (qextFam (l := .cls k) _) fun _ => q10_11_281 fun η => qandCongrR _
+      (QThm.mp (q38_2 op (Arg.app (.cls k) η) y) ((Arg.isKind (.cls m)).congrR _ _ _))))
+    (QThm.mp (qsymEqMem (qsymExtImg (symEps (opRight op y)) κ) fun φ =>
+        qsym37_103 (opRight op y) (Arg.app (.cls m) φ) κ) ((Arg.isKind (.cls (.cls m))).symm _ _))
+
+/-- ✱38·31 for any ♀, without its condition: ♀ stands only in ♀y''α, for the one y, and ♀y''α is a class that some φ!
+    gives whatever ♀ is. So ✱38·131 is used for the operation that has ♀y''α for its value whatever the second argument.
+    `q38_31` is a case of this. -/
+theorem check_star38_31_any_operation [Reducibility S] (op : Sym V k → Sym V l → Sym V m)
+    (κ : Sym V (.cls (.cls k))) (y : Sym V l) :
+    QThm S (QF.and (QF.and
+      (symEq (symImg (opRight (opImg op) y) κ) fun γ => symEx fun α => QF.and (symMem α κ) (symEq γ (opImg op α y)))
+      (symEq (k := .cls (.cls m)) (fun γ => symEx fun α => QF.and (symMem α κ) (symEq γ (opImg op α y)))
+        fun γ => symEx fun α => QF.and (symMem α κ) (symEq γ (symImg (opRight op y) α))))
+      (symEq (k := .cls (.cls m)) (fun γ => symEx fun α => QF.and (symMem α κ) (symEq γ (symImg (opRight op y) α)))
+        (symImgEps (opRight op y) κ))) :=
+  have hd : Double S (fun (α : Sym V (.cls k)) (_ : Sym V l) => opImg op α y) :=
+    ⟨fun α _ => QThm.mp (qsymGivenImg (opRight op y) α) (qiffMpr (qsymE_iff (opImg op α y))),
+      fun α β _ => Kind.imgCongr (Arg.isKind m) (Arg.isCls m) (Arg.isCls k) (Arg.isRel m k) (opRight op y) α β,
+      fun α _ _ => QThm.mp ((Arg.isKind (.cls m)).reflX (qsymGivenImg (opRight op y) α)) (QL.t2_02 _ _)⟩
+  qandI (qandI (qsymEqMem (qsymExtImg _ κ) fun φ => q38_131 hd (Arg.app (.cls m) φ) y κ)
     ((Arg.isCls (.cls m)).eqI (Arg.isKind (.cls m)) (qextFam (l := .cls k) _) fun _ => q10_11_281 fun η => qandCongrR _
       (QThm.mp (q38_2 op (Arg.app (.cls k) η) y) ((Arg.isKind (.cls m)).congrR _ _ _))))
     (QThm.mp (qsymEqMem (qsymExtImg (symEps (opRight op y)) κ) fun φ =>

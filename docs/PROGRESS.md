@@ -102,7 +102,9 @@ but for the exceptions listed here. The first is the widest.
   - ✱35·7 is proved for descriptions of terms. The relations PM names for its use, D, ᗡ and C (p. 280), give descriptions of
     classes, and that form is not proved.
   - In ✱35·93, ✱35·931, ✱35·94 and ✱35·941, R relates terms of one type, as α ↑ α does in the Dem. of ✱35·93. The
-    propositions as printed do not ask for this. ✱35·93 is also proved for two types, given a term of the second.
+    propositions as printed do not ask for this. The four are also proved for two types, given a term of the second. It is
+    the same with ✱33·28, where V̇ relates terms of one type, and with ✱50·76 and ✱50·761, where P❘ and ❘P are taken as
+    functions of a relation whose terms are of one kind.
   - In ✱38 and ✱40–✱43 the letters may stand for terms, and for classes and relations built on them to any height, wherever
     PM's signs allow it. The conditions named below remain.
 - **✱9 and ✱10.** The main system is built on ✱10's method, and 1,377 of the 1,407 are proved in it.

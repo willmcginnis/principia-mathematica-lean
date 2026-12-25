@@ -410,8 +410,9 @@ this as automatic (✱20·11, p. 200). Without it they are not theorems for ever
 determining function ([ARCHITECTURE.md](ARCHITECTURE.md)). ✱35·94, ✱35·941 and ✱35·942 are proved without the premise, and so
 not by PM's hint, "✱35·93 . Transp" (✱35·931 and ✱35·932 in the other two), which gives them for an extensional φ; that
 proof is `check_star35_94_transp`, and likewise for the other two. All six statements quantify over relations whose
-terms have one type. C requires this in ✱35·932 and ✱35·942; the other four follow the choice of α ↑ α in ✱35·93's Dem. A
-separate theorem proves ✱35·93 for two types, given a term of the second (`check_star35_93_two_types`).
+terms have one type. C requires this in ✱35·932 and ✱35·942; the other four follow the choice of α ↑ α in ✱35·93's Dem., and
+say less than the print, which leaves the type of the other terms open. Four separate theorems prove them for two types,
+given a term of the second (`check_star35_93_two_types` and the three after it). Neither form has the other for a case.
 
 The 20 rows with "Similar proof to ✱35·…", "Proof similar to that of ✱35·…" or "Proof as in ✱35·…" are `analogue`. PM
 prints neither a proof nor a reference for ✱35·101, ✱35·102, ✱35·103, ✱35·472, ✱35·473 and ✱35·474 (`none`): the first
@@ -441,6 +442,8 @@ listed with their reasons in the ledger, are:
 extensional. PM treats this as automatic (✱20·11, p. 200); `clsExpr_ext` proves it for every ψ or κ built by `ClsExpr`, so
 the six hold as printed for those functions of classes of terms. Without it they are not theorems for every Lean function
 ([Conditions that PM does not print](#conditions-that-pm-does-not-print)); [ARCHITECTURE.md](ARCHITECTURE.md) says why.
+For κ less is enough, that some predicative function gives it, and `check_star37_71_given` and the three after it
+(PM/WiderStatements.lean) prove the four so; the numbered forms follow from them (`qgivenOfClsExt`).
 
 In ✱37·24, ✱37·31, ✱37·34, ✱37·43, ✱37·47, ✱37·5, ✱37·66, ✱37·72 and ✱37·76, among others, a step of the Dem. is made by another proposition than
 the one it cites; `cited_unused` names the one and the reason the other. In ✱37·12 the analogue of ✱30·42 is used alone, in
@@ -548,8 +551,9 @@ three "Proof as in" an earlier number of ✱50 (✱50·35, ✱50·75, ✱50·761
 - ✱50·6: the relation is compared between its terms, so that nothing is asked of R, where PM puts R for R ❘ I.
 - ✱50·72: the proof goes back to ✱50·62 and ✱50·63, and does not use ✱50·7 and ✱50·71.
 - ✱50·76, ✱50·761: ✱50·4 is used where PM has ✱50·73, and ✱43·1 or ✱43·101 for the step of ✱30·36. PM's Dem. takes the value of
-  P❘ and R❘ at I. So they are taken here as functions of a relation Q whose two terms are of one kind, and the statements
-  do not speak of a Q between things of two kinds.
+  P❘ and R❘ at I. So they are taken here as functions of a relation Q whose two terms are of one kind. The print does not
+  ask for this. `check_star50_76_any_type` and `check_star50_761_any_type` (PM/WiderStatements.lean) have a Q that relates
+  things of the one kind to things of any other of which there is something.
 
 **✱51** (51 propositions; `star51_ledger.json`), as recorded: ✱51 1 / 50 of 51. PM gives 23 a Dem. and 28 a hint. The one
 `pm-lines` row is ✱51·43. ι'x is a description, and most proofs are made for the class that it is, ŷ(y = x), which is then
@@ -857,7 +861,7 @@ the propositions hold as printed, in ✱38 for a sign ♀ that has the condition
 | ✱31·51, ✱31·52 | f, a function of a relation, is extensional | `not_qthm_star31_51_without_ext`, `not_qthm_star31_52_without_ext` | every f that `RelExpr` builds (`relExpr_ext`) |
 | ✱35·93, ✱35·931, ✱35·932 | φ, a function of a class, is extensional | `not_qthm_star35_93_without_ext` and the two like it | every φ that `ClsExpr` builds (`clsExpr_ext`) |
 | ✱37·706, ✱37·707 | ψ, a function of a class, is extensional | `not_qthm_star37_706_without_ext`, `not_qthm_star37_707_without_ext` | every ψ that `ClsExpr` builds (`clsExpr_ext`) |
-| ✱37·71, ✱37·711, ✱37·712, ✱37·713 | κ, a class of classes, is extensional | `not_qthm_star37_71_without_ext` and the three like it | every κ that `ClsExpr` builds (`clsExpr_ext`) |
+| ✱37·71, ✱37·711, ✱37·712, ✱37·713 | κ, a class of classes, is extensional; that some φ! gives κ is enough (`check_star37_71_given` and the three like it) | `not_qthm_star37_71_without_ext` and the three like it | every κ that `ClsExpr` builds (`clsExpr_ext`) |
 | ✱38·1, ✱38·101, ✱38·11, ✱38·12, ✱38·22, ✱38·23 | some predicative function gives y in ✱38·1, x in ✱38·101, each of x and y in ✱38·11 and ✱38·12, and each of α and y in ✱38·22 and ✱38·23 | `not_qthm_star38_1_without_given` and the five like it | terms, classes of terms and relations between terms (`Arg.given_ind`, `Arg.given_cls`, `Arg.given_rel`); classes of classes of terms that `ClsExpr` builds, and classes of relations between terms that `RelExpr` builds (`Arg.given_clsExpr`, `Arg.given_relExpr`) |
 
 `ClsExpr` and `RelExpr` generate the expressions of a class of terms and of a relation between terms that PM's notation forms
@@ -970,13 +974,13 @@ second factor, ∃!−1, does not use it: it is by Λ.
 **✱53 and ✱54.** Of their 85 propositions 43 have a condition on a letter, 28 of ✱53 and fifteen of ✱54. The conditions are the
 two of ✱50 to ✱52.
 - **In all 43 some predicative function has to give a real letter,** or each of two or three letters.
-- **In seven, ✱54·44 to ✱54·443 and ✱54·45 to ✱54·452, φ has three conditions besides:** that identical z have equivalent
-  φ(z, x), that they have equivalent φ(z, y), and that, whatever z is, identical w have equivalent φ(z, w). PM proves this,
-  for every w, of every φ (✱13·12, and ✱20·18 for a class). The proofs use the first argument's extensionality only at w = x
-  and at w = y.
+- **In seven, ✱54·44 to ✱54·443 and ✱54·45 to ✱54·452, φ has a condition besides:** that it has equivalent values at
+  identical pairs, at the pairs that the proposition names (`PairExt`). These are (x, x), (x, y), (y, x) and (y, y), or in
+  ✱54·441 to ✱54·443, where z ≠ w, (x, y) and (y, x). PM proves this, for all pairs, of every φ (✱13·12, and ✱20·18 for a
+  class).
 
-Each letter has a counter-model with its condition left out, and φ has one for each of its three conditions, for every system
-on the variables of one model.
+Each letter has a counter-model with its condition left out, and φ has one for each pair, for every system on the variables
+of one model.
 
 | Propositions | Letter | Counter-model with the condition left out | Proved for, at the lowest types |
 |---|---|---|---|
@@ -993,7 +997,7 @@ on the variables of one model.
 | ✱54·4 | β, x and y | `not_qthm_star54_4_without_given_beta`, `not_qthm_star54_4_without_given_x`, `not_qthm_star54_4_without_given_y` | β a class of terms, x and y terms |
 | ✱54·41, ✱54·411 | β | `not_qthm_star54_41_without_given`, `not_qthm_star54_411_without_given` | β a class of terms |
 | ✱54·56 | α | `not_qthm_star54_56_without_given` | α a class of terms |
-| ✱54·44, ✱54·441, ✱54·442, ✱54·443, ✱54·45, ✱54·451, ✱54·452 | x and y; and φ, in z at w = x, in z at w = y, and in w | `not_qthm_star54_44_without_given_x`, `not_qthm_star54_44_without_given_y`, `not_qthm_star54_44_without_ext_first_x`, `not_qthm_star54_44_without_ext_first_y`, `not_qthm_star54_44_without_ext_second` and so on | x, y, z and w terms (`Kind.ext_ind` for φ) |
+| ✱54·44, ✱54·441, ✱54·442, ✱54·443, ✱54·45, ✱54·451, ✱54·452 | x and y; and φ, at each of the pairs | `not_qthm_star54_44_without_given_x`, `not_qthm_star54_44_without_given_y`, `not_qthm_star54_44_without_pair_xx`, `not_qthm_star54_44_without_pair_xy`, `not_qthm_star54_44_without_pair_yx`, `not_qthm_star54_44_without_pair_yy` and so on | x, y, z and w terms (`Kind.ext_ind` with `PairExt.ofExt` for φ) |
 
 What is said above of the letters of ✱50 to ✱52 at higher types holds of these too. So where the letters are built on terms,
 x, y, z and w being terms and R and S relations between terms, every condition is a theorem but those on κ and λ in ✱53·24,

@@ -38,7 +38,7 @@ import PM.KindPairs
     (✱20·151), and α stands for nothing else. A Lean letter may be any Lean function of its type, and of some of these
     it is not a theorem (`taggedCls`, PM/Star50.lean).
   - In ✱55·41 and ·42 it is of φ: that φ(a, b) and φ(x, y) are equivalent if a = x and b = y, and the like at z and w
-    (`PairExt`, PM/KindPairs.lean). Here a and b are values of the apparent variables, of the forms
+    (`PairExt`, PM/Star54.lean). Here a and b are values of the apparent variables, of the forms
     `Arg.app k ξ` and `Arg.app l η`. PM proves the like of every φ (✱13·12, and ✱20·18 for a class). The Dem.s use it
     at these two pairs. The letters have no condition there.
   - Where x, y, z and w are terms, α and β classes of terms and P, Q, R and S relations between terms, `symGiven` is a

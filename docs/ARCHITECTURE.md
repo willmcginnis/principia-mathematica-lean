@@ -419,7 +419,7 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   - ✱35·94, ✱35·941 and ✱35·942 are proved for every φ, without that premise, and not by PM's hint, "✱35·93 . Transp", which
     gives them for an extensional φ. The proof by the hint is kept in check theorems.
   - ✱35·93 to ✱35·942 quantify over relations whose terms have one type. C requires this in ✱35·932 and ✱35·942; the
-    other four follow the choice of α ↑ α in ✱35·93's Dem. A check theorem has ✱35·93 for two types, given a term of the
+    other four follow the choice of α ↑ α in ✱35·93's Dem. Check theorems have the four for two types, given a term of the
     second.
 - `PM/Star36.lean`: relations with limited fields. P ⥏ α (✱36·01) is the macro α ↿ P ↾ α.
   - All 23 numbered propositions ✱36·11–✱36·4 are proved. The hints of nine of them cite one proposition of ✱35 and
@@ -442,7 +442,8 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
     [FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print) lists the propositions with such a premise. In ✱37·706 and
     ✱37·707 the class R⃗'y or R⃖'x may be given by two predicative functions, which a Lean ψ may tell apart. In the other
     four a Lean κ may agree with no predicative function; then nothing is a member of κ, so that κ ⊂ R⃗''β holds, while κ =
-    R⃗''γ fails, since it asserts such a function. For an apparent κ the premise is ✱20·11, and check theorems have that form
+    R⃗''γ fails, since it asserts such a function. That there is one is enough, and check theorems in PM/WiderStatements.lean
+    have the four with that premise. For an apparent κ the premise is ✱20·11, and check theorems have that form
     of ✱37·71 and ✱37·712. In ✱37·12, ✱37·351 to ✱37·355, ✱37·5, ✱37·708 and ✱37·709 the real relations, and ψ, may be any
     Lean functions of a class.
   - ✱37·351 and ✱37·354 are stated for relations of a term to a class, so that R'α and R'S'α are descriptions of terms.
@@ -466,7 +467,8 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
     relations between terms, for a function of two classes of terms that `ClsExpr` builds in each argument
     (`Double.ofClsExpr`), and for α ♀,, y whenever x ♀ y satisfies `Double` (`Double.img`).
   - x♀ (✱38·01), ♀y (✱38·02) and α ♀,, y (✱38·03) are macros. All 13 numbered propositions ✱38·1–✱38·31 are proved, and check
-    theorems state ✱38·1 and ✱38·13 at ∩, and ✱38·1 (which is then ✱43·1), ✱38·3 and ✱38·11 at |.
+    theorems state ✱38·1 and ✱38·13 at ∩, and ✱38·1 (which is then ✱43·1), ✱38·3 and ✱38·11 at |. ✱38·31 holds without the
+    condition on ♀ too (`check_star38_31_any_operation`).
   - ✱38·1, ✱38·101, ✱38·11, ✱38·12, ✱38·22 and ✱38·23 have a premise that PM does not print: that some predicative
     function gives y in ✱38·1, x in ✱38·101, each of x and y in ✱38·11 and ✱38·12, and each of α and y in ✱38·22 and ✱38·23.
     For terms, classes of terms and relations between terms it is a
@@ -541,12 +543,16 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   - What is proved of ŷ(y = x) ∪ ẑ(z = y) for all different x and y holds of every α ∈ 2, if it is extensional in α (`qtwoElim`), as
     `qoneElim` has it for 1.
   - 43 of the 85 have a premise on one to three letters, each letter with a counter-model without it
-    ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)). ✱54·43 has none.
+    ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)). ✱54·43 has none. Seven have one on φ, a function of two
+    things: that it has equivalent values at identical pairs, at the pairs named (`PairExt`).
   - ✱54·43 is not the proposition 1 + 1 = 2, which is ✱110·643 and is not proved here. PM's Dem. of ✱110·643 cites ✱54·3 and not
     ✱54·43.
   - That 0 and 2 are cardinal numbers is not proved: PM leaves it "to a later stage" (p. 376).
 - `PM/KindPairs.lean`: what ✱55 uses besides, for things of any kind: further forms of propositions of ✱23, ✱25, ✱31, ✱33, ✱35 and ✱37,
-  that α ↑ β is identical for identical α and identical β, and ✱13·21, ✱13·22 and ✱14·123 for a pair of things of any two kinds.
+  that α ↑ β is identical for identical α and identical β, and ✱13·22 and ✱14·123 for a pair of things of any two kinds (✱13·21
+  is in PM/Star54.lean).
+- `PM/WiderStatements.lean`: ✱50·76, ✱50·761 and ✱37·71 to ✱37·713 for more types, or with a weaker premise, than the numbered
+  theorems have. The wider forms of ✱33·28, ✱35·93, ✱35·931, ✱35·94, ✱35·941 and ✱38·31 are check theorems in their own chapters.
 - `PM/Star55.lean`: ordinal couples. x ↓ y (✱55·01) and R'x ↓ y (✱55·02) are macros, for things of any two kinds. All 79 numbered
   propositions are proved, ✱55·281 with the authors' own correction and ✱55·35 with Λ̇ for the printed Λ.
   - x ↓ y stands for ι'x ↑ ι'y and so has two descriptions. In a proposition it has the scope that ι'x ↑ ι'y would have in its

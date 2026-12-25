@@ -944,7 +944,7 @@
   "cited_unused": [
    "*37.103"
   ],
-  "note": "*38.131 for ♀,,; the chain of identities is the product of its three links, grouped from the left; takes [Reducibility S]",
+  "note": "*38.131 for ♀,,; the chain of identities is the product of its three links, grouped from the left; holds without the condition on ♀ too (check_star38_31_any_operation); takes [Reducibility S]",
   "fidelity": "pm-lines+extra",
   "pm_text": "hint",
   "tacit": [

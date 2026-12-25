@@ -23,15 +23,16 @@ import PM.Star53
     ✱54·56; and x and y in the seven of the next item. PM proves this of every class (✱20·151), and α stands for nothing
     else. A Lean letter may be any Lean function of its type, and of some of these it is not a theorem (`taggedCls`,
     PM/Star50.lean).
-  - In ✱54·44, ·441, ·442, ·443, ·45, ·451 and ·452 there are three of φ besides: that identical z have equivalent φ(z,
-    x), that they have equivalent φ(z, y), and that for every z identical w have equivalent φ(z, w) (`Kind.Ext`). PM
-    proves this, for every w, of every φ (✱13·12, and ✱20·18 for a class). A Lean function φ of two classes need not
-    have the properties.
+  - In ✱54·44, ·441, ·442, ·443, ·45, ·451 and ·452 there is one of φ besides: that it has equivalent values at
+    identical pairs, at the pairs that the proposition names (`PairExt`): (x, x), (x, y), (y, x) and (y, y), or in
+    ✱54·441 to ·443, where z ≠ w, (x, y) and (y, x). PM proves this, for all pairs, of every φ (✱13·12, and ✱20·18 for
+    a class). A Lean function φ of two classes need not have the property. A φ that is extensional in both arguments
+    has it at every pair (`PairExt.ofExt`).
   - Where x, y, z and w are terms and α, β classes of terms, all of these are theorems (`Arg.given_ind`,
-    `Arg.given_cls`, `Kind.ext_ind`), and all 32 hold as printed. PM/Star50.lean and PM/Star51.lean say for which other
-    letters and functions they are.
+    `Arg.given_cls`; `Kind.ext_ind` with `PairExt.ofExt`), and all 32 hold as printed. PM/Star50.lean and
+    PM/Star51.lean say for which other letters and functions they are.
   - Without its condition none of the fifteen is a theorem for every Lean function (the counter-models at the end: one
-    for each letter, and for φ one for each of its three conditions). The other 17, ✱54·43 among them, ask nothing of
+    for each letter, and for φ one for each pair). The other 17, ✱54·43 among them, ask nothing of
     their letters, since a hypothesis such as α ∈ 1, or each member of an equivalence, asserts what is wanted.
 
   Scope, as in PM/Star51.lean: each printed ι'x has the smallest printed proposition around it as its scope. "x, y ∈
@@ -483,14 +484,98 @@ theorem q54_43 [Reducibility S] (α β : Sym V (.cls k)) :
               (G := fun α β => α ∩ₖ β =ₖ Λₖ) (fun β => qextInterEqL β Λₖ) fun α => qextInterEq α Λₖ))
             (q51_231 gx gy)))) α β                                                -- [✱51·231]
 
-/-! ## ✱54·44 to ✱54·46 -/
+/-! ## Functions of two things -/
 
+/-- Identical pairs give equivalent propositions, at x and y: z = x . w = y . ⊃ : ψ(z, w) . ≡ . ψ(x, y), for z and w of
+    the forms `Arg.app k ξ` and `Arg.app l η`, the values of the apparent variables. -/
+def PairExt {l : Arg} (S : Sys V) (ψ : Sym V k → Sym V l → QF V) (x : Sym V k) (y : Sym V l) : Prop :=
+  ∀ φ θ, QThm S (QF.imp (QF.and (Arg.app k φ =ₖ x) (Arg.app l θ =ₖ y)) (iff (ψ (Arg.app k φ) (Arg.app l θ)) (ψ x y)))
+/-- It holds if identical z have equivalent ψ(z, y) and, for every z, identical w have equivalent ψ(z, w). -/
+theorem PairExt.ofExt {l : Arg} {ψ : Sym V k → Sym V l → QF V} {x : Sym V k} {y : Sym V l}
+    (h1 : Kind.Ext S (Arg.el k) fun z => ψ z y) (h2 : ∀ z, Kind.Ext S (Arg.el l) (ψ z)) : PairExt S ψ x y := fun φ θ =>
+  qimpIffTrans (qsyl (QL.t3_27 _ _) (h2 (Arg.app k φ) (Arg.app l θ) y)) (qsyl (QL.t3_26 _ _) (h1 (Arg.app k φ) x))
+/-- ∼ψ has it if ψ has. -/
+theorem PairExt.neg {l : Arg} {ψ : Sym V k → Sym V l → QF V} {x : Sym V k} {y : Sym V l} (e : PairExt S ψ x y) :
+    PairExt S (fun z w => .neg (ψ z w)) x y := fun φ θ => qsyl (e φ θ) (qiffMp (QL.t4_11 _ _))
+section Under
+variable {l : Arg} {H : QF V} {ψ : Sym V k → Sym V l → QF V} {x : Sym V k} {y : Sym V l}
+/-- (∃z, w) . z = x . w = y, if H implies that predicative functions give x and y. -/
+theorem qexPair [Reducibility S] (hx : QThm S (imp H (symGiven x))) (hy : QThm S (imp H (symGiven y))) :
+    QThm S (imp H (symEx fun z => symEx fun w => QF.and (z =ₖ x) (w =ₖ y))) :=
+  qsyl (qcomp (qsyl hx (q10_11_28 fun _ => (Arg.isKind k).symm _ _))
+      (qsyl hy (q10_11_28 fun _ => (Arg.isKind l).symm _ _)))
+    (qiffMpr (qiffTrans (q10_11_281 fun _ => q10_35 _ _) (qex_and_perm _ _)))
+/-- ✱13·21: `z = x . w = y . ⊃_{z,w} . ψ(z, w) : ≡ . ψ(x, y)`, for a ψ as in `PairExt`, if H implies that
+    predicative functions give x and y. -/
+theorem qsym13_21Under [Reducibility S] (e : PairExt S ψ x y) (hx : QThm S (imp H (symGiven x)))
+    (hy : QThm S (imp H (symGiven y))) :
+    QThm S (imp H (iff (symAll fun z => symAll fun w => imp (QF.and (z =ₖ x) (w =ₖ y)) (ψ z w)) (ψ x y))) :=
+  calc symAll (fun z => symAll fun w => imp (QF.and (z =ₖ x) (w =ₖ y)) (ψ z w))
+      ≡ symAll (fun z => symAll fun w => imp (QF.and (z =ₖ x) (w =ₖ y)) (ψ x y)) :=
+        q10_11_271 fun φ => q10_11_271 fun θ => QThm.mp (e φ θ) (qiffMp (QL.t5_74 _ _ _))
+    _ ≡ imp (symEx fun z => symEx fun w => QF.and (z =ₖ x) (w =ₖ y)) (ψ x y) := q11_35 _ _
+    _ ≡[H] ψ x y := qsyl (qexPair hx hy) (QL.t5_5 _ _)
+end Under
+/-- `(a, b) : a = z . b = w . ⊃ . ψ(a, b)`: a function that is extensional in z and in w, whatever ψ is. -/
+@[reducible] def symClosed (ψ : Sym V k → Sym V k → QF V) (z w : Sym V k) : QF V :=
+  symAll fun a => symAll fun b => imp (QF.and (a =ₖ z) (b =ₖ w)) (ψ a b)
+/-- With members z and w of a class ẑ(Mz), M extensional, ψ and the function `symClosed ψ` say the same. -/
+theorem qclosedAll [Reducibility S] {M : Sym V k → QF V} (hM : Kind.Ext S (Arg.el k) M) (ψ : Sym V k → Sym V k → QF V) :
+    QThm S (iff (symAll fun z => symAll fun w => imp (QF.and (M z) (M w)) (ψ z w))
+      (symAll fun z => symAll fun w => imp (QF.and (M z) (M w)) (symClosed ψ z w))) :=
+  let X := symAll fun z => symAll fun w => imp (QF.and (M z) (M w)) (ψ z w)
+  have inst : ∀ (F : Sym V k → Sym V k → QF V) φ θ, QThm S (imp (symAll fun z => symAll fun w => F z w)
+      (F (Arg.app k φ) (Arg.app k θ))) := fun F φ θ =>
+    qsyl (q10_1 (fun φ => symAll fun w => F (Arg.app k φ) w) φ) (q10_1 (fun θ => F (Arg.app k φ) (Arg.app k θ)) θ)
+  have refl := fun φ => (Arg.isKind (S := S) (V := V) k).refl φ
+  qiffI
+    (q10_11_21 fun φ => q10_11_21 fun θ => QThm.mp (q10_11_21 fun α => q10_11_21 fun β =>
+        let Y := QF.and (M (Arg.app k φ)) (M (Arg.app k θ))
+        let Z := QF.and (Arg.app k α =ₖ Arg.app k φ) (Arg.app k β =ₖ Arg.app k θ)
+        have z : QThm S (imp (QF.and (QF.and X Y) Z) Z) := QL.t3_27 _ _
+        have y : QThm S (imp (QF.and (QF.and X Y) Z) Y) := qsyl (QL.t3_26 _ _) (QL.t3_27 _ _)
+        have x : QThm S (imp (QF.and (QF.and X Y) Z) X) := qsyl (QL.t3_26 _ _) (QL.t3_26 _ _)
+        have ma := qmprIff (qsyl y (QL.t3_26 _ _)) (qsyl (qsyl z (QL.t3_26 _ _)) (hM (Arg.app k α) (Arg.app k φ)))
+        have mb := qmprIff (qsyl y (QL.t3_27 _ _)) (qsyl (qsyl z (QL.t3_27 _ _)) (hM (Arg.app k β) (Arg.app k θ)))
+        QThm.mp (qimpMpH (qcomp ma mb) (qsyl x (inst (fun z w => imp (QF.and (M z) (M w)) (ψ z w)) α β)))
+            (QL.t3_3 _ _ _))
+      (QL.t3_3 _ _ _))
+    (q10_11_21 fun φ => q10_11_21 fun θ => qsyl (inst (fun z w => imp (QF.and (M z) (M w)) (symClosed ψ z w)) φ θ)
+      (QThm.mp (qsyl (inst (fun a b => imp (QF.and (a =ₖ Arg.app k φ) (b =ₖ Arg.app k θ)) (ψ a b)) φ θ)
+        (QThm.mp (qandI (refl φ) (refl θ)) (QL.t2_27 _ _))) (QL.t2_05 _ _ _)))
+/-- `(∃a, b) . a = z . b = w . ψ(a, b)`, written with `symClosed` for ∼ψ; extensional in z and in w too. -/
+@[reducible] def symMet (ψ : Sym V k → Sym V k → QF V) (z w : Sym V k) : QF V :=
+  .neg (symClosed (fun a b => .neg (ψ a b)) z w)
+/-- What `qclosedAll` says of (z, w), said of (∃z, w): ✱11·52 twice, and `qclosedAll` for ∼ψ. -/
+theorem qmetEx [Reducibility S] {M : Sym V k → QF V} (hM : Kind.Ext S (Arg.el k) M) (ψ : Sym V k → Sym V k → QF V) :
+    QThm S (iff (symEx fun z => symEx fun w => QF.and (QF.and (M z) (M w)) (ψ z w))
+      (symEx fun z => symEx fun w => QF.and (QF.and (M z) (M w)) (symMet ψ z w))) :=
+  qiffTrans (q11_52 _ _) (qiffTrans (qiffNeg (qiffTrans (qclosedAll hM fun a b => .neg (ψ a b))
+      (q10_11_271 fun _ => q10_11_271 fun _ => QThm.mp (QL.t4_13 _) (QL.t4_85 _ _ _)))) (qiffSymm (q11_52 _ _)))
+/-- `symClosed ψ` and `symMet ψ` are extensional in both arguments. -/
+theorem qclosedExt [Reducibility S] (ψ : Sym V k → Sym V k → QF V) :
+    (∀ w, Kind.Ext S (Arg.el k) fun z => symClosed ψ z w) ∧ ∀ z, Kind.Ext S (Arg.el k) (symClosed ψ z) :=
+  have hK := Arg.isKind (S := S) (V := V) k
+  ⟨fun _ => Kind.ext_all fun _ => Kind.ext_all fun _ =>
+      Kind.ext_imp (Kind.ext_and (Kind.ext_eqR hK _) (Kind.ext_const _)) (Kind.ext_const _),
+    fun _ => Kind.ext_all fun _ => Kind.ext_all fun _ =>
+      Kind.ext_imp (Kind.ext_and (Kind.ext_const _) (Kind.ext_eqR hK _)) (Kind.ext_const _)⟩
+theorem qmetExt [Reducibility S] (ψ : Sym V k → Sym V k → QF V) :
+    (∀ w, Kind.Ext S (Arg.el k) fun z => symMet ψ z w) ∧ ∀ z, Kind.Ext S (Arg.el k) (symMet ψ z) :=
+  have h := qclosedExt (S := S) fun a b => .neg (ψ a b)
+  ⟨fun w z z' => qsyl (h.1 w z z') (qiffMp (QL.t4_11 _ _)), fun z w w' => qsyl (h.2 z w w') (qiffMp (QL.t4_11 _ _))⟩
+/-- At a pair at which identical pairs have equivalent ψ, each says what ψ says (✱13·21). -/
+theorem qclosedAt [Reducibility S] {ψ : Sym V k → Sym V k → QF V} {a b : Sym V k} (ga : QThm S (symGiven a))
+    (gb : QThm S (symGiven b)) (e : PairExt S ψ a b) : QThm S (iff (symClosed ψ a b) (ψ a b)) :=
+  QThm.mp ga (qsym13_21Under e (QL.t2_08 _) (qput gb))
+theorem qmetAt [Reducibility S] {ψ : Sym V k → Sym V k → QF V} {a b : Sym V k} (ga : QThm S (symGiven a))
+    (gb : QThm S (symGiven b)) (e : PairExt S ψ a b) : QThm S (iff (symMet ψ a b) (ψ a b)) :=
+  qiffTrans (qiffNeg (qclosedAt ga gb e.neg)) (qiffSymm (QL.t4_13 _))
+
+/-! ## ✱54·44 to ✱54·46 -/
 section Pairs
 variable {x y : Sym V k} (hx : QThm S (symGiven x)) (hy : QThm S (symGiven y)) {ψ : Sym V k → Sym V k → QF V}
-  (h1x : Kind.Ext S (Arg.el k) fun z => ψ z x) (h1y : Kind.Ext S (Arg.el k) fun z => ψ z y)
-  (h2 : ∀ z, Kind.Ext S (Arg.el k) (ψ z))
 
-section Members
 include hx hy
 /-- z ∈ ι'x ∪ ι'y . w ∈ ι'x ∪ ι'y, with the classes put for the descriptions, at x and y that predicative functions
     give. -/
@@ -499,17 +584,13 @@ theorem qtwoMembers [Reducibility S] (z w : Sym V k) : QThm S (iff
       (symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => w ∈ₖ β ∪ₖ γ))
     (QF.and (z ∈ₖ symUnit x ∪ₖ symUnit y) (w ∈ₖ symUnit x ∪ₖ symUnit y))) :=
   qandIffCongr (qiotaUnion hx hy (qextMemCls z)) (qiotaUnion hx hy (qextMemCls w))
-end Members
 
-include hx hy h1x h1y h2
-/-- ✱54·44 `⊢ :. z, w ∈ ι'x ∪ ι'y . ⊃_{z,w} . φ(z, w) : ≡ . φ(x, x) . φ(x, y) . φ(y, x) . φ(y, y)`. PM's Dem., line by
-    line. PM's φ is `ψ`. "z, w ∈ ι'x ∪ ι'y" is z ∈ ι'x ∪ ι'y . w ∈ ι'x ∪ ι'y (✱20·04), with ι'x and ι'y printed in
-    each. φ has three premises: that identical z have equivalent φ(z, x) (`h1x`) and equivalent φ(z, y) (`h1y`), and
-    that for every z identical w have equivalent φ(z, w) (`h2`). x and y have the premise that some φ! gives them. PM
-    prints none of these (`not_qthm_star54_44_without_ext_first_x`, `not_qthm_star54_44_without_ext_first_y`,
-    `not_qthm_star54_44_without_ext_second`, `not_qthm_star54_44_without_given_x`,
-    `not_qthm_star54_44_without_given_y`). -/
-theorem q54_44 [Reducibility S] : QThm S (iff
+include hx hy
+/-- ✱54·44 for a φ that is extensional in both arguments: PM's Dem., line by line. "z, w ∈ ι'x ∪ ι'y" is z ∈ ι'x ∪ ι'y .
+    w ∈ ι'x ∪ ι'y (✱20·04), with ι'x and ι'y printed in each. ✱54·44 itself asks less of φ. -/
+theorem qpairsAll [Reducibility S]
+    (h1x : Kind.Ext S (Arg.el k) fun z => ψ z x) (h1y : Kind.Ext S (Arg.el k) fun z => ψ z y)
+    (h2 : ∀ z, Kind.Ext S (Arg.el k) (ψ z)) : QThm S (iff
     (symAll fun z => symAll fun w => imp
       (QF.and (symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => z ∈ₖ β ∪ₖ γ)
         (symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => w ∈ₖ β ∪ₖ γ)) (ψ z w))
@@ -530,63 +611,10 @@ theorem q54_44 [Reducibility S] : QThm S (iff
                                                                                   -- [✱51·234.✱10·29]
     _ ≡ QF.and (QF.and (QF.and (ψ x x) (ψ x y)) (ψ y x)) (ψ y y) := qiffSymm (QL.t4_32 _ _ _)
 
-/-- ✱54·441 `⊢ :: z, w ∈ ι'x ∪ ι'y . z ≠ w . ⊃_{z,w} . φ(z, w) : ≡ :. x = y : ∨ : φ(x, y) . φ(y, x)`. PM's Dem., line
-    by line. The premises are those of ✱54·44 (`not_qthm_star54_441_without_ext_first_x`,
-    `not_qthm_star54_441_without_ext_first_y`, `not_qthm_star54_441_without_ext_second`,
-    `not_qthm_star54_441_without_given_x`, `not_qthm_star54_441_without_given_y`). -/
-theorem q54_441 [Reducibility S] : QThm S (iff
-    (symAll fun z => symAll fun w => imp (QF.and
-      (QF.and (symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => z ∈ₖ β ∪ₖ γ)
-        (symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => w ∈ₖ β ∪ₖ γ)) (z ≠ₖ w)) (ψ z w))
-    (.or (x =ₖ y) (QF.and (ψ x y) (ψ y x)))) :=
-  have hK := Arg.isKind (S := S) k
-  have r : ∀ {z : Sym V k}, QThm S (symGiven z) → QThm S (.or (z =ₖ z) (ψ z z)) := fun g =>
-    QThm.mp (hK.reflX g) (QL.t2_2 _ _)                                            -- ✱13·15
-  calc symAll (fun z => symAll fun w => imp (QF.and
-        (QF.and (symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => z ∈ₖ β ∪ₖ γ)
-          (symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => w ∈ₖ β ∪ₖ γ)) (z ≠ₖ w)) (ψ z w))
-      ≡ symAll (fun z => symAll fun w => imp
-        (QF.and (symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => z ∈ₖ β ∪ₖ γ)
-          (symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => w ∈ₖ β ∪ₖ γ)) (.or (z =ₖ w) (ψ z w))) :=
-        q10_11_271 fun _ => q10_11_271 fun _ => QL.t5_6 _ _ _                      -- ✱5·6
-    _ ≡ QF.and (QF.and (QF.and (.or (x =ₖ x) (ψ x x)) (.or (x =ₖ y) (ψ x y))) (.or (y =ₖ x) (ψ y x)))
-          (.or (y =ₖ y) (ψ y y)) := q54_44 hx hy (ψ := fun z w => .or (z =ₖ w) (ψ z w))
-        (qextOr (Kind.ext_eqL hK x) h1x) (qextOr (Kind.ext_eqL hK y) h1y)
-        fun z => qextOr (Kind.ext_eqR hK z) (h2 z)                                -- [✱54·44]
-    _ ≡ QF.and (.or (x =ₖ y) (ψ x y)) (.or (y =ₖ x) (ψ y x)) := qiffTrans
-        (qiffTrans (QL.t4_3 _ _) (qand_true_left (r hy))) (qandCongrL _ (qand_true_left (r hx)))  -- [✱13·15]
-    _ ≡ .or (x =ₖ y) (QF.and (ψ x y) (ψ y x)) := qiffTrans (qandCongrR _ (qorIffCongr (qsym13_16 y x) (QL.t4_2 _)))
-        (qiffSymm (QL.t4_41 _ _ _))                                               -- [✱13·16.✱4·41]
-
-/-- ✱54·442 `⊢ :: x ≠ y . ⊃ :. z, w ∈ ι'x ∪ ι'y . z ≠ w . ⊃_{z,w} . φ(z, w) : ≡ . φ(x, y) . φ(y, x)` [✱54·441] The
-    premises are those of ✱54·44 (`not_qthm_star54_442_without_ext_first_x`, `not_qthm_star54_442_without_ext_first_y`,
-    `not_qthm_star54_442_without_ext_second`, `not_qthm_star54_442_without_given_x`,
-    `not_qthm_star54_442_without_given_y`). -/
-theorem q54_442 [Reducibility S] : QThm S (imp (x ≠ₖ y) (iff
-    (symAll fun z => symAll fun w => imp (QF.and
-      (QF.and (symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => z ∈ₖ β ∪ₖ γ)
-        (symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => w ∈ₖ β ∪ₖ γ)) (z ≠ₖ w)) (ψ z w))
-    (QF.and (ψ x y) (ψ y x)))) :=
-  qimpIffTransL (q54_441 hx hy h1x h1y h2) (qimpIffSymm (QL.t4_74 _ _))              -- ✱54·441
-
-/-- ✱54·443 `⊢ :: x ≠ y : φ(x, y) . ≡ . φ(y, x) : ⊃ :. z, w ∈ ι'x ∪ ι'y . z ≠ w . ⊃_{z,w} . φ(z, w) : ≡ . φ(x, y)`
-    [✱54·442] The premises are those of ✱54·44 (`not_qthm_star54_443_without_ext_first_x`,
-    `not_qthm_star54_443_without_ext_first_y`, `not_qthm_star54_443_without_ext_second`,
-    `not_qthm_star54_443_without_given_x`, `not_qthm_star54_443_without_given_y`). -/
-theorem q54_443 [Reducibility S] : QThm S (imp (QF.and (x ≠ₖ y) (iff (ψ x y) (ψ y x))) (iff
-    (symAll fun z => symAll fun w => imp (QF.and
-      (QF.and (symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => z ∈ₖ β ∪ₖ γ)
-        (symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => w ∈ₖ β ∪ₖ γ)) (z ≠ₖ w)) (ψ z w))
-    (ψ x y))) :=
-  qimpIffTrans (qsyl (QL.t3_26 _ _) (q54_442 hx hy h1x h1y h2))                      -- ✱54·442
-    (qimpIffSymm (qsyl (QL.t3_27 _ _) (qsyl (QL.t3_26 _ _) (qiffMp (QL.t4_71 _ _)))))
-
-/-- ✱54·45 `⊢ :. (∃z, w) . z, w ∈ ι'x ∪ ι'y . φ(z, w) . ≡ : φ(x, x) . ∨ . φ(x, y) . ∨ . φ(y, x) . ∨ . φ(y, y)`
-    [✱51·235] The hint is used twice, for w and then for z. The premises are those of ✱54·44
-    (`not_qthm_star54_45_without_ext_first_x`, `not_qthm_star54_45_without_ext_first_y`,
-    `not_qthm_star54_45_without_ext_second`, `not_qthm_star54_45_without_given_x`,
-    `not_qthm_star54_45_without_given_y`). -/
-theorem q54_45 [Reducibility S] : QThm S (iff
+/-- ✱54·45 for such a φ, by its hint, ✱51·235, used for w and then for z. -/
+theorem qpairsEx [Reducibility S]
+    (h1x : Kind.Ext S (Arg.el k) fun z => ψ z x) (h1y : Kind.Ext S (Arg.el k) fun z => ψ z y)
+    (h2 : ∀ z, Kind.Ext S (Arg.el k) (ψ z)) : QThm S (iff
     (symEx fun z => symEx fun w => QF.and
       (QF.and (symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => z ∈ₖ β ∪ₖ γ)
         (symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => w ∈ₖ β ∪ₖ γ)) (ψ z w))
@@ -606,31 +634,133 @@ theorem q54_45 [Reducibility S] : QThm S (iff
     _ ≡ .or (.or (ψ x x) (ψ x y)) (.or (ψ y x) (ψ y y)) := some (qextOr h1x h1y)  -- ✱51·235
     _ ≡ .or (.or (.or (ψ x x) (ψ x y)) (ψ y x)) (ψ y y) := qiffSymm (QL.t4_33 _ _ _)
 
+/-- ✱54·44 `⊢ :. z, w ∈ ι'x ∪ ι'y . ⊃_{z,w} . φ(z, w) : ≡ . φ(x, x) . φ(x, y) . φ(y, x) . φ(y, y)`. PM's φ is `ψ`. PM's
+    Dem., line by line, is `qpairsAll`, for `symClosed ψ`, which is extensional in both arguments and says what ψ says
+    of all members of a class together (`qclosedAll`), and what ψ says at each of the four pairs (✱13·21). Of φ it is
+    asked that it has equivalent values at identical pairs, at the four pairs that the proposition names (`PairExt`),
+    and of x and y that some φ! gives them. PM prints none of these (`not_qthm_star54_44_without_pair_xx`,
+    `not_qthm_star54_44_without_pair_xy`, `not_qthm_star54_44_without_pair_yx`, `not_qthm_star54_44_without_pair_yy`,
+    `not_qthm_star54_44_without_given_x`, `not_qthm_star54_44_without_given_y`). -/
+theorem q54_44 [Reducibility S] (exx : PairExt S ψ x x) (exy : PairExt S ψ x y) (eyx : PairExt S ψ y x)
+    (eyy : PairExt S ψ y y) : QThm S (iff
+    (symAll fun z => symAll fun w => imp
+      (QF.and (symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => z ∈ₖ β ∪ₖ γ)
+        (symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => w ∈ₖ β ∪ₖ γ)) (ψ z w))
+    (QF.and (QF.and (QF.and (ψ x x) (ψ x y)) (ψ y x)) (ψ y y))) :=
+  have h := qclosedExt (S := S) ψ
+  qiffTrans (qclosedAll (M := fun z => symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => z ∈ₖ β ∪ₖ γ)
+      (Kind.ext_desc _ fun _ => Kind.ext_desc _ fun _ => qextMem _) ψ)
+    (qiffTrans (qpairsAll hx hy (h.1 x) (h.1 y) h.2) (qandIffCongr (qandIffCongr (qandIffCongr (qclosedAt hx hx exx)
+      (qclosedAt hx hy exy)) (qclosedAt hy hx eyx)) (qclosedAt hy hy eyy)))
+
+/-- ✱54·441 `⊢ :: z, w ∈ ι'x ∪ ι'y . z ≠ w . ⊃_{z,w} . φ(z, w) : ≡ :. x = y : ∨ : φ(x, y) . φ(y, x)`. PM's Dem., line
+    by line. The premises are those of ✱54·44 at the pairs (x, y) and (y, x), since z = w ∨ φ(z, w) has equivalent
+    values at identical pairs at (x, x) and (y, y) whatever φ is (`not_qthm_star54_441_without_pair_xy`,
+    `not_qthm_star54_441_without_pair_yx`, `not_qthm_star54_441_without_given_x`,
+    `not_qthm_star54_441_without_given_y`). -/
+theorem q54_441 [Reducibility S] (exy : PairExt S ψ x y) (eyx : PairExt S ψ y x) : QThm S (iff
+    (symAll fun z => symAll fun w => imp (QF.and
+      (QF.and (symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => z ∈ₖ β ∪ₖ γ)
+        (symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => w ∈ₖ β ∪ₖ γ)) (z ≠ₖ w)) (ψ z w))
+    (.or (x =ₖ y) (QF.and (ψ x y) (ψ y x)))) :=
+  have hK := Arg.isKind (S := S) k
+  have same : ∀ {a : Sym V k}, QThm S (symGiven a) → PairExt S (fun z w => .or (z =ₖ w) (ψ z w)) a a := fun g _ _ =>
+    qsyl (qcomp (qsyl (qsyl (qcomp (QL.t3_26 _ _) (qsyl (QL.t3_27 _ _) (hK.symm _ _))) (hK.trans _ _ _)) (QL.t2_2 _ _))
+      (qput (QThm.mp (hK.reflX g) (QL.t2_2 _ _)))) (QL.t5_1 _ _)
+  have other : ∀ {a b : Sym V k}, PairExt S ψ a b → PairExt S (fun z w => .or (z =ₖ w) (ψ z w)) a b :=
+      fun {a b} e φ θ =>
+    qorUnder (qimpIffTrans (qsyl (QL.t3_26 _ _) (hK.congrL (Arg.app k φ) a (Arg.app k θ)))
+      (qsyl (QL.t3_27 _ _) (hK.congrR (Arg.app k θ) b a))) (e φ θ)
+  have r : ∀ {z : Sym V k}, QThm S (symGiven z) → QThm S (.or (z =ₖ z) (ψ z z)) := fun g =>
+    QThm.mp (hK.reflX g) (QL.t2_2 _ _)                                            -- ✱13·15
+  calc symAll (fun z => symAll fun w => imp (QF.and
+        (QF.and (symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => z ∈ₖ β ∪ₖ γ)
+          (symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => w ∈ₖ β ∪ₖ γ)) (z ≠ₖ w)) (ψ z w))
+      ≡ symAll (fun z => symAll fun w => imp
+        (QF.and (symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => z ∈ₖ β ∪ₖ γ)
+          (symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => w ∈ₖ β ∪ₖ γ)) (.or (z =ₖ w) (ψ z w))) :=
+        q10_11_271 fun _ => q10_11_271 fun _ => QL.t5_6 _ _ _                      -- ✱5·6
+    _ ≡ QF.and (QF.and (QF.and (.or (x =ₖ x) (ψ x x)) (.or (x =ₖ y) (ψ x y))) (.or (y =ₖ x) (ψ y x)))
+          (.or (y =ₖ y) (ψ y y)) := q54_44 hx hy (ψ := fun z w => .or (z =ₖ w) (ψ z w))
+        (same hx) (other exy) (other eyx) (same hy)                               -- [✱54·44]
+    _ ≡ QF.and (.or (x =ₖ y) (ψ x y)) (.or (y =ₖ x) (ψ y x)) := qiffTrans
+        (qiffTrans (QL.t4_3 _ _) (qand_true_left (r hy))) (qandCongrL _ (qand_true_left (r hx)))  -- [✱13·15]
+    _ ≡ .or (x =ₖ y) (QF.and (ψ x y) (ψ y x)) := qiffTrans (qandCongrR _ (qorIffCongr (qsym13_16 y x) (QL.t4_2 _)))
+        (qiffSymm (QL.t4_41 _ _ _))                                               -- [✱13·16.✱4·41]
+
+
+/-- ✱54·442 `⊢ :: x ≠ y . ⊃ :. z, w ∈ ι'x ∪ ι'y . z ≠ w . ⊃_{z,w} . φ(z, w) : ≡ . φ(x, y) . φ(y, x)` [✱54·441] The
+    premises are those of ✱54·441 (`not_qthm_star54_442_without_pair_xy`, `not_qthm_star54_442_without_pair_yx`,
+    `not_qthm_star54_442_without_given_x`, `not_qthm_star54_442_without_given_y`). -/
+theorem q54_442 [Reducibility S] (exy : PairExt S ψ x y) (eyx : PairExt S ψ y x) : QThm S (imp (x ≠ₖ y) (iff
+    (symAll fun z => symAll fun w => imp (QF.and
+      (QF.and (symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => z ∈ₖ β ∪ₖ γ)
+        (symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => w ∈ₖ β ∪ₖ γ)) (z ≠ₖ w)) (ψ z w))
+    (QF.and (ψ x y) (ψ y x)))) :=
+  qimpIffTransL (q54_441 hx hy exy eyx) (qimpIffSymm (QL.t4_74 _ _))              -- ✱54·441
+
+
+/-- ✱54·443 `⊢ :: x ≠ y : φ(x, y) . ≡ . φ(y, x) : ⊃ :. z, w ∈ ι'x ∪ ι'y . z ≠ w . ⊃_{z,w} . φ(z, w) : ≡ . φ(x, y)`
+    [✱54·442] The premises are those of ✱54·441 (`not_qthm_star54_443_without_pair_xy`,
+    `not_qthm_star54_443_without_pair_yx`, `not_qthm_star54_443_without_given_x`,
+    `not_qthm_star54_443_without_given_y`). -/
+theorem q54_443 [Reducibility S] (exy : PairExt S ψ x y) (eyx : PairExt S ψ y x) :
+    QThm S (imp (QF.and (x ≠ₖ y) (iff (ψ x y) (ψ y x))) (iff
+    (symAll fun z => symAll fun w => imp (QF.and
+      (QF.and (symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => z ∈ₖ β ∪ₖ γ)
+        (symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => w ∈ₖ β ∪ₖ γ)) (z ≠ₖ w)) (ψ z w))
+    (ψ x y))) :=
+  qimpIffTrans (qsyl (QL.t3_26 _ _) (q54_442 hx hy exy eyx))                      -- ✱54·442
+    (qimpIffSymm (qsyl (QL.t3_27 _ _) (qsyl (QL.t3_26 _ _) (qiffMp (QL.t4_71 _ _)))))
+
+
+/-- ✱54·45 `⊢ :. (∃z, w) . z, w ∈ ι'x ∪ ι'y . φ(z, w) . ≡ : φ(x, x) . ∨ . φ(x, y) . ∨ . φ(y, x) . ∨ . φ(y, y)`
+    [✱51·235] The hint is followed in `qpairsEx`, for `symMet ψ`, which is extensional and says what ψ says of all
+    members together (`qmetEx`) and at each of the four pairs. The premises are those of ✱54·44
+    (`not_qthm_star54_45_without_pair_xx`, `not_qthm_star54_45_without_pair_xy`, `not_qthm_star54_45_without_pair_yx`,
+    `not_qthm_star54_45_without_pair_yy`, `not_qthm_star54_45_without_given_x`,
+    `not_qthm_star54_45_without_given_y`). -/
+theorem q54_45 [Reducibility S] (exx : PairExt S ψ x x) (exy : PairExt S ψ x y) (eyx : PairExt S ψ y x)
+    (eyy : PairExt S ψ y y) : QThm S (iff
+    (symEx fun z => symEx fun w => QF.and
+      (QF.and (symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => z ∈ₖ β ∪ₖ γ)
+        (symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => w ∈ₖ β ∪ₖ γ)) (ψ z w))
+    (.or (.or (.or (ψ x x) (ψ x y)) (ψ y x)) (ψ y y))) :=
+  have h := qmetExt (S := S) ψ
+  qiffTrans (qmetEx (M := fun z => symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => z ∈ₖ β ∪ₖ γ)
+      (Kind.ext_desc _ fun _ => Kind.ext_desc _ fun _ => qextMem _) ψ)
+    (qiffTrans (qpairsEx hx hy (h.1 x) (h.1 y) h.2) (qorIffCongr (qorIffCongr (qorIffCongr (qmetAt hx hx exx)
+      (qmetAt hx hy exy)) (qmetAt hy hx eyx)) (qmetAt hy hy eyy)))
+
 /-- ✱54·451 `⊢ :: ∼φ(x, x) . ∼φ(y, y) . ⊃ :. (∃z, w) . z, w ∈ ι'x ∪ ι'y . φ(z, w) . ≡ : φ(x, y) . ∨ . φ(y, x)` [✱54·45]
-    The premises are those of ✱54·44 (`not_qthm_star54_451_without_ext_first_x`,
-    `not_qthm_star54_451_without_ext_first_y`, `not_qthm_star54_451_without_ext_second`,
+    The premises are those of ✱54·44 (`not_qthm_star54_451_without_pair_xx`, `not_qthm_star54_451_without_pair_xy`,
+    `not_qthm_star54_451_without_pair_yx`, `not_qthm_star54_451_without_pair_yy`,
     `not_qthm_star54_451_without_given_x`, `not_qthm_star54_451_without_given_y`). -/
-theorem q54_451 [Reducibility S] : QThm S (imp (QF.and (.neg (ψ x x)) (.neg (ψ y y))) (iff
+theorem q54_451 [Reducibility S] (exx : PairExt S ψ x x) (exy : PairExt S ψ x y) (eyx : PairExt S ψ y x)
+    (eyy : PairExt S ψ y y) : QThm S (imp (QF.and (.neg (ψ x x)) (.neg (ψ y y))) (iff
     (symEx fun z => symEx fun w => QF.and
       (QF.and (symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => z ∈ₖ β ∪ₖ γ)
         (symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => w ∈ₖ β ∪ₖ γ)) (ψ z w))
     (.or (ψ x y) (ψ y x)))) :=
-  qimpIffTransL (qiffTrans (q54_45 hx hy h1x h1y h2) (qiffTrans (QL.t4_31 _ _)
+  qimpIffTransL (qiffTrans (q54_45 hx hy exx exy eyx eyy) (qiffTrans (QL.t4_31 _ _)
       (qorIffCongr (QL.t4_2 _) (QL.t4_33 _ _ _))))
     (qimpIffTrans (qimpIffSymm (qsyl (QL.t3_27 _ _) (QL.t4_74 _ _)))              -- ✱54·45
       (qimpIffSymm (qsyl (QL.t3_26 _ _) (QL.t4_74 _ _))))
 
+
 /-- ✱54·452 `⊢ :: ∼φ(x, x) . ∼φ(y, y) : φ(x, y) . ≡ . φ(y, x) : ⊃ : (∃z, w) . z, w ∈ ι'x ∪ ι'y . φ(z, w) . ≡ . φ(x, y)`
-    [✱54·451] The premises are those of ✱54·44 (`not_qthm_star54_452_without_ext_first_x`,
-    `not_qthm_star54_452_without_ext_first_y`, `not_qthm_star54_452_without_ext_second`,
-    `not_qthm_star54_452_without_given_x`, `not_qthm_star54_452_without_given_y`). -/
-theorem q54_452 [Reducibility S] : QThm S (imp
+    [✱54·451] The premises are those of ✱54·44 (`not_qthm_star54_452_without_pair_xx`,
+    `not_qthm_star54_452_without_pair_xy`, `not_qthm_star54_452_without_pair_yx`,
+    `not_qthm_star54_452_without_pair_yy`, `not_qthm_star54_452_without_given_x`,
+    `not_qthm_star54_452_without_given_y`). -/
+theorem q54_452 [Reducibility S] (exx : PairExt S ψ x x) (exy : PairExt S ψ x y) (eyx : PairExt S ψ y x)
+    (eyy : PairExt S ψ y y) : QThm S (imp
     (QF.and (QF.and (.neg (ψ x x)) (.neg (ψ y y))) (iff (ψ x y) (ψ y x))) (iff
     (symEx fun z => symEx fun w => QF.and
       (QF.and (symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => z ∈ₖ β ∪ₖ γ)
         (symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => w ∈ₖ β ∪ₖ γ)) (ψ z w))
     (ψ x y))) :=
-  qimpIffTrans (qsyl (QL.t3_26 _ _) (q54_451 hx hy h1x h1y h2))                      -- ✱54·451
+  qimpIffTrans (qsyl (QL.t3_26 _ _) (q54_451 hx hy exx exy eyx eyy))                      -- ✱54·451
     (qimpIffTransL (QL.t4_31 _ _) (qimpIffSymm (qsyl (QL.t3_27 _ _) (qsyl (QL.t3_27 _ _) (qiffMp (QL.t4_72 _ _))))))
 end Pairs
 
@@ -642,10 +772,11 @@ theorem q54_46 [Reducibility S] {x y : Sym V k} (hx : QThm S (symGiven x)) (hy :
       (QF.and (symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => z ∈ₖ β ∪ₖ γ)
         (symDesc (ιₖ ʻₖ x) fun β => symDesc (ιₖ ʻₖ y) fun γ => w ∈ₖ β ∪ₖ γ)) (z ≠ₖ w)) (x ≠ₖ y)) :=
   have hK := Arg.isKind (S := S) k
+  have ne : ∀ a b : Sym V k, PairExt S (fun z w => z ≠ₖ w) a b := fun _ b => .ofExt (qextNe b) fun z => qextNeR z
   have n : ∀ {z : Sym V k}, QThm S (symGiven z) → QThm S (.neg (z ≠ₖ z)) := fun g =>
     QThm.mp (hK.reflX g) (QL.t2_12 _)                                             -- ✱13·15
   QThm.mp (qandI (qandI (n hx) (n hy)) (qiffNeg (qsym13_16 x y)))                  -- ✱13·16
-    (q54_452 hx hy (ψ := fun z w => z ≠ₖ w) (qextNe x) (qextNe y) fun z => qextNeR z)  -- ✱54·452
+    (q54_452 hx hy (ψ := fun z w => z ≠ₖ w) (ne x x) (ne x y) (ne y x) (ne y y))      -- ✱54·452
 
 /-! ## ✱54·5 to ✱54·6 -/
 
@@ -1086,6 +1217,21 @@ end Mark
 theorem qextNeg {G : Sym V k → QF V} (h : Kind.Ext S (Arg.el k) G) : Kind.Ext S (Arg.el k) fun X => .neg (G X) :=
   fun X Y => qsyl (h X Y) (qiffMp (QL.t4_11 _ _))
 
+/-- That Tu implies Tx for u = x, if it does so where x is not the class θ, for any θ: θ is taken for Λ and for V, of
+    which x is not both. -/
+theorem qhalfOfNe [Reducibility S] {T : Sym V (.cls k) → QF V} (c : V k.ty) (φ η : V (Arg.cls k).ty)
+    (a : ∀ θ, QThm S (imp (Arg.app (.cls k) φ ≠ₖ Arg.app (.cls k) θ) (imp (Arg.app (.cls k) η =ₖ Arg.app (.cls k) φ)
+      (imp (T (Arg.app (.cls k) η)) (T (Arg.app (.cls k) φ)))))) :
+    QThm S (imp (Arg.app (.cls k) η =ₖ Arg.app (.cls k) φ) (imp (T (Arg.app (.cls k) η)) (T (Arg.app (.cls k) φ)))) :=
+  have hK := Arg.isKind (S := S) (.cls k)
+  let x := Arg.app (V := V) (.cls k) φ
+  let u := Arg.app (V := V) (.cls k) η
+  let K : QF V := imp (u =ₖ x) (imp (T u) (T x))
+  have b : ∀ {Y : Sym V (.cls k)}, QThm S (symGiven Y) → QThm S (imp (x ≠ₖ Y) K) := fun g =>
+    QThm.mp (q10_11 a) (Kind.all_at (Kind.ext_imp (qextNeR x) (Kind.ext_const K)) g)
+  have n : QThm S (.or (x ≠ₖ Λₖ) (x ≠ₖ 𝐕ₖ)) := QThm.mp (QThm.mp (qsym24_1 c) (QThm.mp (qsyl
+    (qandMono (hK.symm x Λₖ) (QL.t2_08 _)) (hK.trans Λₖ x 𝐕ₖ)) (QL.t2_16 _ _))) (qiffMp (QL.t4_51 _ _))
+  QThm.mp n (QThm.mp (qandI (b qgivenNull) (b qgivenUniv)) (QL.t3_44 _ _ _))
 /-- That identical x have equivalent Tx, from `CoupleGives` for the mark of T at all x and y: for u = x the mark is Tu
     at u and y, and Tx at x and y; and y is taken for Λ and for V, of which x is not both. -/
 theorem qmarkHalf [Reducibility S] {T : Sym V (.cls k) → QF V} (c : V k.ty)
@@ -1099,7 +1245,7 @@ theorem qmarkHalf [Reducibility S] {T : Sym V (.cls k) → QF V} (c : V k.ty)
   let x := Arg.app (V := V) (.cls k) φ
   let u := Arg.app (V := V) (.cls k) η
   let K : QF V := imp (u =ₖ x) (imp (T u) (T x))
-  have a : ∀ θ, QThm S (imp (x ≠ₖ Arg.app (.cls k) θ) K) := fun θ =>
+  qhalfOfNe c φ η fun θ =>
     let y := Arg.app (V := V) (.cls k) θ
     let H : QF V := QF.and (QF.and (x ≠ₖ y) (u =ₖ x)) (T u)
     have p : QThm S (imp H (x ≠ₖ y)) := qsyl (QL.t3_26 _ _) (QL.t3_26 _ _)
@@ -1109,19 +1255,106 @@ theorem qmarkHalf [Reducibility S] {T : Sym V (.cls k) → QF V} (c : V k.ty)
       (qput (QThm.mp (QThm.mp (hK.refl θ) (QThm.add _ _)) (qiffMpr (qmemCouple y x y))))
     QThm.mp (QThm.mp (qimpMpH (qcomp (qcomp m (qmprIff p (qsyl q (qextNe y u x)))) (QL.t3_27 _ _)) (qsyl p (h φ θ η)))
       (QL.t3_3 _ _ _)) (QL.t3_3 _ _ _)
-  have b : ∀ {Y : Sym V (.cls k)}, QThm S (symGiven Y) → QThm S (imp (x ≠ₖ Y) K) := fun g =>
-    QThm.mp (q10_11 a) (Kind.all_at (Kind.ext_imp (qextNeR x) (Kind.ext_const K)) g)
-  have n : QThm S (.or (x ≠ₖ Λₖ) (x ≠ₖ 𝐕ₖ)) := QThm.mp (QThm.mp (qsym24_1 c) (QThm.mp (qsyl
-    (qandMono (hK.symm x Λₖ) (QL.t2_08 _)) (hK.trans Λₖ x 𝐕ₖ)) (QL.t2_16 _ _))) (qiffMp (QL.t4_51 _ _))
-  QThm.mp n (QThm.mp (qandI (b qgivenNull) (b qgivenUniv)) (QL.t3_44 _ _ _))
+
+/-- `x ≠ y . z = x . w = x . Tz`: a mark at the pair (x, x). Identical pairs give equivalent values at (x, y), (y, x)
+    and (y, y), where it is false (`qselfMarkAt`), and not at (x, x). -/
+@[reducible] def QF.symSelfMark (T : Sym V k → QF V) (x y z w : Sym V k) : QF V :=
+  QF.and (symNe x y) (QF.and (QF.and (symEq z x) (symEq w x)) (T z))
+/-- A is incompatible with B if with both a proposition and its denial follow. -/
+theorem qnotBoth {A B C : QF V} (h1 : QThm S (imp (QF.and A B) C)) (h2 : QThm S (imp (QF.and A B) (.neg C))) :
+    QThm S (imp A (.neg B)) :=
+  QThm.mp (QThm.mp (QL.t3_24 C) (QThm.mp (qcomp h1 h2) (QL.t2_16 _ _))) (QL.t2_14 _)
+/-- A ψ that is false at every pair identical with a given one is false there, and has equivalent values. -/
+theorem PairExt.ofFalse [Reducibility S] {ψ : Sym V k → Sym V k → QF V} {α β : V k.ty}
+    (h : ∀ φ θ, QThm S (imp (QF.and (Arg.app k φ =ₖ Arg.app k α) (Arg.app k θ =ₖ Arg.app k β))
+      (.neg (ψ (Arg.app k φ) (Arg.app k θ))))) :
+    PairExt S ψ (Arg.app k α) (Arg.app k β) ∧ QThm S (.neg (ψ (Arg.app k α) (Arg.app k β))) :=
+  have n := QThm.mp (qandI ((Arg.isKind k).refl α) ((Arg.isKind k).refl β)) (h α β)
+  ⟨fun φ θ => qsyl (qcomp (h φ θ) (qput n)) (QL.t5_21 _ _), n⟩
+section Self
+variable [Reducibility S] (T : Sym V k → QF V) (φ θ : V k.ty)
+/-- z = a . z = b . ⊃ . b = a, under H -/
+theorem qmeetEq {H : QF V} {z a b : Sym V k} (h1 : QThm S (imp H (z =ₖ a))) (h2 : QThm S (imp H (z =ₖ b))) :
+    QThm S (imp H (b =ₖ a)) :=
+  qsyl (qcomp (qsyl h2 ((Arg.isKind k).symm _ _)) h1) ((Arg.isKind k).trans _ _ _)
+/-- The mark at (a, b), if z = a . w = b and z = x . w = x together give x = y. -/
+theorem qselfMarkAt {α β : V k.ty} (h : ∀ η ζ, QThm S (imp (QF.and (QF.and (Arg.app k η =ₖ Arg.app k α)
+      (Arg.app k ζ =ₖ Arg.app k β)) (QF.and (Arg.app k η =ₖ Arg.app k φ) (Arg.app k ζ =ₖ Arg.app k φ)))
+        (Arg.app k φ =ₖ Arg.app k θ))) :
+    PairExt S (symSelfMark T (Arg.app k φ) (Arg.app k θ)) (Arg.app k α) (Arg.app k β) ∧
+      QThm S (.neg (symSelfMark T (Arg.app k φ) (Arg.app k θ) (Arg.app k α) (Arg.app k β))) :=
+  PairExt.ofFalse fun η ζ => qnotBoth (qsyl (qandMono (QL.t2_08 _) (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _))) (h η ζ))
+    (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _))
+/-- It is false at (x, y), at (y, x) and at (y, y). -/
+theorem qselfMarkXY : PairExt S (symSelfMark T (Arg.app k φ) (Arg.app k θ)) (Arg.app k φ) (Arg.app k θ) ∧
+    QThm S (.neg (symSelfMark T (Arg.app k φ) (Arg.app k θ) (Arg.app k φ) (Arg.app k θ))) :=
+  qselfMarkAt T φ θ fun _ _ => qmeetEq (qsyl (QL.t3_26 _ _) (QL.t3_27 _ _)) (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _))
+theorem qselfMarkYX : PairExt S (symSelfMark T (Arg.app k φ) (Arg.app k θ)) (Arg.app k θ) (Arg.app k φ) ∧
+    QThm S (.neg (symSelfMark T (Arg.app k φ) (Arg.app k θ) (Arg.app k θ) (Arg.app k φ))) :=
+  qselfMarkAt T φ θ fun _ _ => qmeetEq (qsyl (QL.t3_26 _ _) (QL.t3_26 _ _)) (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _))
+theorem qselfMarkYY : PairExt S (symSelfMark T (Arg.app k φ) (Arg.app k θ)) (Arg.app k θ) (Arg.app k θ) ∧
+    QThm S (.neg (symSelfMark T (Arg.app k φ) (Arg.app k θ) (Arg.app k θ) (Arg.app k θ))) :=
+  qselfMarkAt T φ θ fun _ _ => qmeetEq (qsyl (QL.t3_26 _ _) (QL.t3_26 _ _)) (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _))
+/-- `symMarkNe` has equivalent values at pairs identical with (z, z), -/
+theorem qmarkNeAtSelf (x y : Sym V k) (α : V k.ty) : PairExt S (symMarkNe T x y) (Arg.app k α) (Arg.app k α) :=
+  (PairExt.ofFalse fun η ζ => qnotBoth (C := Arg.app k η =ₖ Arg.app k ζ)
+      (qsyl (QL.t3_26 _ _) (qsyl (qcomp (QL.t3_26 _ _)
+      (qsyl (QL.t3_27 _ _) ((Arg.isKind k).symm _ _))) ((Arg.isKind k).trans _ _ _)))
+    (qsyl (QL.t3_27 _ _) (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _)))).1
+/-- and with (z, x); so of the four pairs only (x, y) is left. -/
+theorem qmarkNeAtFirst (x y z : Sym V k) : PairExt S (symMarkNe T x y) z x :=
+  .ofExt (qmarkNeExtAt T x y) (qmarkNeExt T x y)
+end Self
+
+/-- What each of ✱54·44, ✱54·45, ✱54·451 and ✱54·452 gives for a τ that is false at the three pairs beside (a, a), a
+    being x or y, when it is taken for τ or for ∼τ: for z and a in ι'x ∪ ι'y, τ(z, a) implies τ(a, a). -/
+def SelfGives (S : Sys V) (x y : Sym V k) (τ : Sym V k → Sym V k → QF V) (α : V k.ty) : Prop :=
+  ∀ η, QThm S (imp (symBothIn x y (Arg.app k η) (Arg.app k α)) (imp (τ (Arg.app k η) (Arg.app k α))
+    (τ (Arg.app k α) (Arg.app k α))))
+section Gives
+variable {x y : Sym V k} {τ : Sym V k → Sym V k → QF V} {α : V k.ty}
+theorem SelfGives.ofAll (h : QThm S (imp (.neg (τ (Arg.app k α) (Arg.app k α)))
+    (symAll fun z => symAll fun w => imp (symBothIn x y z w) (.neg (τ z w))))) : SelfGives S x y τ α := fun η =>
+  qsyl (QThm.mp (qsyl h (qsyl
+      (q10_1 (fun φ => symAll fun w => imp (symBothIn x y (Arg.app k φ) w) (.neg (τ (Arg.app k φ) w))) η)
+      (q10_1 (fun θ => imp (symBothIn x y (Arg.app k η) (Arg.app k θ)) (.neg (τ (Arg.app k η) (Arg.app k θ)))) α)))
+    (QL.t2_04 _ _ _)) (QL.t2_17 _ _)
+theorem SelfGives.ofEx (h : QThm S (imp (symEx fun z => symEx fun w => QF.and (symBothIn x y z w) (τ z w))
+    (τ (Arg.app k α) (Arg.app k α)))) : SelfGives S x y τ α := fun η =>
+  QThm.mp (qsyl (qsyl (q10_24 (fun θ => QF.and (symBothIn x y (Arg.app k η) (Arg.app k θ))
+      (τ (Arg.app k η) (Arg.app k θ))) α)
+    (q10_24 (fun φ => symEx fun w => QF.and (symBothIn x y (Arg.app k φ) w) (τ (Arg.app k φ) w)) η)) h) (QL.t3_3 _ _ _)
+/-- From an equivalence of (∃z, w) with a false D under P, if ∼τ(a, a) gives P. -/
+theorem SelfGives.ofCond {P D : QF V} (p : QThm S (imp (.neg (τ (Arg.app k α) (Arg.app k α))) P)) (d : QThm S (.neg D))
+    (h : QThm S (imp P (iff (symEx fun z => symEx fun w => QF.and (symBothIn x y z w) (τ z w)) D))) :
+    SelfGives S x y τ α :=
+  .ofEx (QThm.mp (qsyl (qsyl p (qsyl h (QL.t3_26 _ _))) (QThm.mp d (QThm.mp (QL.t2_16 _ _) (QL.t2_04 _ _ _))))
+    (QL.t2_17 _ _))
+end Gives
+/-- `p ∨ q` implies p, if ∼q. -/
+theorem qleftOf {p q r : QF V} (h : QThm S (imp p r)) (n : QThm S (.neg q)) : QThm S (imp (.or p q) r) :=
+  QThm.mp (qandI h (QThm.mp n (QL.t2_21 _ _))) (QL.t3_44 _ _ _)
+/-- The half of the extensionality of T that `SelfGives` gives for the mark at (x, x), x and y being φ and θ: B is
+    z, x ∈ ι'x ∪ ι'y. -/
+theorem qselfHalf [Reducibility S] {T : Sym V k → QF V} {φ θ η : V k.ty} {B : QF V}
+    (b : QThm S (imp (Arg.app k η =ₖ Arg.app k φ) B))
+    (g : QThm S (imp B (imp (symSelfMark T (Arg.app k φ) (Arg.app k θ) (Arg.app k η) (Arg.app k φ))
+      (symSelfMark T (Arg.app k φ) (Arg.app k θ) (Arg.app k φ) (Arg.app k φ))))) :
+    QThm S (imp (Arg.app k φ ≠ₖ Arg.app k θ) (imp (Arg.app k η =ₖ Arg.app k φ)
+      (imp (T (Arg.app k η)) (T (Arg.app k φ))))) :=
+  let H := QF.and (QF.and (Arg.app k φ ≠ₖ Arg.app k θ) (Arg.app k η =ₖ Arg.app k φ)) (T (Arg.app k η))
+  have e : QThm S (imp H (Arg.app k η =ₖ Arg.app k φ)) := qsyl (QL.t3_26 _ _) (QL.t3_27 _ _)
+  have m : QThm S (imp H (symSelfMark T (Arg.app k φ) (Arg.app k θ) (Arg.app k η) (Arg.app k φ))) :=
+    qcomp (qsyl (QL.t3_26 _ _) (QL.t3_26 _ _)) (qcomp (qcomp e (qput ((Arg.isKind k).refl φ))) (QL.t3_27 _ _))
+  QThm.mp (QThm.mp (qsyl (qimpMpH m (qsyl e (qsyl b g))) (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _))) (QL.t3_3 _ _ _))
+    (QL.t3_3 _ _ _)
 end Pairs
 
 section CounterModels
 /-- the kind of the classes of individuals -/
 local notation "cl" => Arg.cls (Arg.ind Ty.ind)
 
-/-- `CoupleGives` for the mark of `tagExpr`, or for the mark with its arguments exchanged, holds in no system for all
-    x and y that predicative functions give. -/
+/-- `CoupleGives` for the mark of `tagExpr` holds in no system for all x and y that predicative functions give. -/
 theorem not_coupleGives_mark {S : Sys tagModel.den} [Reducibility S]
     (h : ∀ φ θ : tagModel.den (Ty.pred1 .ind), CoupleGives S (Arg.app cl φ) (Arg.app cl θ)
       (symMark (k := cl) tagExpr (Arg.app cl φ) (Arg.app cl θ))) : False :=
@@ -1132,22 +1365,31 @@ theorem not_coupleGives_mark {S : Sys tagModel.den} [Reducibility S]
       (qcomp (QL.t3_26 _ _) (qcomp (qsyl (QL.t3_26 _ _) (QL.t3_27 _ _)) (qsyl (qsyl (QL.t3_27 _ _)
         (qcomp (qput ((Arg.isKind cl).refl θ)) (QL.t2_08 _))) (QL.t2_2 _ _)))))) ((h φ θ).1 η θ))
       (qsyl (qiffMp (qmarkXY (k := cl) tagExpr φ θ)) (QL.t3_27 _ _))) θ φ))
-/-- The second half. -/
-theorem not_coupleGives_markTurned {S : Sys tagModel.den} [Reducibility S]
-    (h : ∀ φ θ : tagModel.den (Ty.pred1 .ind), CoupleGives S (Arg.app cl φ) (Arg.app cl θ)
-      fun z w => symMark (k := cl) tagExpr (Arg.app cl φ) (Arg.app cl θ) w z) : False :=
-  not_coupleGives_mark (S := S) fun φ θ =>
-    have e := qmarkSame (S := S) (k := cl) tagExpr φ θ
-    ⟨fun η ζ => qimpImpTransR (qimpImpTrans (qput (qandMono (qcomp (qsyl (QL.t3_26 _ _) (QL.t3_22 _ _))
-        (qsyl (QL.t3_27 _ _) (qiffMp (qiffNeg (qsym13_16 _ _))))) (QL.t2_08 _))) ((h φ θ).1 ζ η)) (qiffMpr e),
-      fun g hg => qimpImpTrans (qput (qiffMp e)) ((h φ θ).2 g hg)⟩
-
 /-- The same with x and y exchanged in the mark, which has the factor x ≠ y. -/
 theorem not_coupleGives_markSwapped {S : Sys tagModel.den} [Reducibility S]
     (h : ∀ φ θ : tagModel.den (Ty.pred1 .ind), CoupleGives S (Arg.app cl φ) (Arg.app cl θ)
       (symMarkNe (k := cl) tagExpr (Arg.app cl θ) (Arg.app cl φ))) : False :=
   not_coupleGives_mark (S := S) fun φ θ => ((h θ φ).turn ((Arg.isKind cl).red_p θ) ((Arg.isKind cl).red_p φ)
     (qiffSymm (qmarkNeSame (k := cl) tagExpr φ θ))).ofNe
+
+/-- Nor does `SelfGives` for the mark of `tagExpr` at (x, x), -/
+theorem not_selfGives_x {S : Sys tagModel.den} [Reducibility S]
+    (h : ∀ φ θ : tagModel.den (Ty.pred1 .ind), SelfGives S (Arg.app cl φ) (Arg.app cl θ)
+      (symSelfMark (k := cl) tagExpr (Arg.app cl φ) (Arg.app cl θ)) φ) : False :=
+  not_qthm_tagExpr_ext (S := S) (qextOfHalf (k := cl) (ψ := tagExpr) fun α η => qsyl ((Arg.isKind cl).symm _ _)
+    (qhalfOfNe (k := .ind .ind) (T := tagExpr) () η α fun θ => qselfHalf (k := cl) (qsyl
+      (qcomp (qsyl (QL.t2_2 _ _) (qiffMpr (qmemCouple _ _ _)))
+        (qput (QThm.mp (QThm.mp ((Arg.isKind cl).refl η) (QL.t2_2 _ _)) (qiffMpr (qmemCouple _ _ _)))))
+      (qiffMpr (qtwoMembers ((Arg.isKind cl).red_p η) ((Arg.isKind cl).red_p θ) _ _))) (h η θ α)))
+/-- or for the mark at (y, y). -/
+theorem not_selfGives_y {S : Sys tagModel.den} [Reducibility S]
+    (h : ∀ φ θ : tagModel.den (Ty.pred1 .ind), SelfGives S (Arg.app cl φ) (Arg.app cl θ)
+      (symSelfMark (k := cl) tagExpr (Arg.app cl θ) (Arg.app cl φ)) θ) : False :=
+  not_qthm_tagExpr_ext (S := S) (qextOfHalf (k := cl) (ψ := tagExpr) fun α η => qsyl ((Arg.isKind cl).symm _ _)
+    (qhalfOfNe (k := .ind .ind) (T := tagExpr) () η α fun θ => qselfHalf (k := cl) (qsyl
+      (qcomp (qsyl (QThm.add _ _) (qiffMpr (qmemCouple _ _ _)))
+        (qput (QThm.mp (QThm.mp ((Arg.isKind cl).refl η) (QThm.add _ _)) (qiffMpr (qmemCouple _ _ _)))))
+      (qiffMpr (qtwoMembers ((Arg.isKind cl).red_p θ) ((Arg.isKind cl).red_p η) _ _))) (h θ η α)))
 
 /-- ✱54·21 is not a theorem for every Lean function x of a class, in any system: it is ✱51·41. -/
 theorem not_qthm_star54_21_without_given (S : Sys tagModel.den) :
@@ -1287,27 +1529,32 @@ theorem not_qthm_star54_44_without_given_y (S : Sys tagModel.den) :
         (qiffMp (QL.t4_11 _ _)))
       (fun z w w' => qsyl (qoneGivenExt.2 z w w') (qiffMp (QL.t4_11 _ _))) taggedCls))) qgivenUniv)
 
-/-- nor for every ψ, although predicative functions give x and y, and ψ(z, w) is extensional in w and ψ(z, y) in z; -/
-theorem not_qthm_star54_44_without_ext_first_x (S : Sys tagModel.den) :
+/-- nor for every ψ, although predicative functions give x and y, and ψ has equivalent values at identical pairs at
+    (x, y), (y, x) and (y, y); -/
+theorem not_qthm_star54_44_without_pair_xx (S : Sys tagModel.den) :
     ¬ ∀ (ψ : Sym tagModel.den cl → Sym tagModel.den cl → QF tagModel.den) (φ θ : tagModel.den (Ty.pred1 .ind)),
-        Kind.Ext (⟨S.compr, true, S.style⟩ : Sys tagModel.den) (Arg.el cl) (fun z => ψ z (Arg.app cl θ)) →
-          (∀ z, Kind.Ext (⟨S.compr, true, S.style⟩ : Sys tagModel.den) (Arg.el cl) (ψ z)) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl φ) (Arg.app cl θ) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl θ) (Arg.app cl φ) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl θ) (Arg.app cl θ) →
       QThm S (iff (symAll fun z => symAll fun w => imp
           (symBothIn (Arg.app cl φ) (Arg.app cl θ) z w) (ψ z w))
         (QF.and (QF.and (QF.and (ψ (Arg.app cl φ) (Arg.app cl φ)) (ψ (Arg.app cl φ) (Arg.app cl θ)))
             (ψ (Arg.app cl θ) (Arg.app cl φ))) (ψ (Arg.app cl θ) (Arg.app cl θ)))) := fun h =>
   haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
-  not_coupleGives_markSwapped (S := ⟨S.compr, true, S.style⟩) fun φ θ =>
-    qgives44 (qmarkNeSelf (k := cl) tagExpr _ _ φ)
-      (qmarkNeSelf (k := cl) tagExpr _ _ θ) (qiffSymm (qmarkNeSame (k := cl) tagExpr θ φ))
-    (qthm_withRed (h (fun z w => .neg (symMarkNe (k := cl) tagExpr (Arg.app cl θ) (Arg.app cl φ) z w))
-      φ θ (qextNeg (qmarkNeExtAt (k := cl) tagExpr _ _)) fun z => qextNeg (qmarkNeExt (k := cl) tagExpr _ _ z)))
+  not_selfGives_x (S := ⟨S.compr, true, S.style⟩) fun φ θ =>
+    have pxy := qselfMarkXY (S := (⟨S.compr, true, S.style⟩ : Sys tagModel.den)) (k := cl) tagExpr φ θ
+    have pyx := qselfMarkYX (S := (⟨S.compr, true, S.style⟩ : Sys tagModel.den)) (k := cl) tagExpr φ θ
+    have pyy := qselfMarkYY (S := (⟨S.compr, true, S.style⟩ : Sys tagModel.den)) (k := cl) tagExpr φ θ
+    .ofAll (qsyl (qcomp (qcomp (qcomp (QL.t2_08 _) (qput pxy.2)) (qput pyx.2)) (qput pyy.2))
+      (qiffMpr (qthm_withRed (h (fun z w => .neg (symSelfMark (k := cl) tagExpr (Arg.app cl φ) (Arg.app cl θ) z w))
+        φ θ pxy.1.neg pyx.1.neg pyy.1.neg))))
 
-/-- nor for every ψ, although they do, and ψ(z, w) is extensional in w and ψ(z, x) in z; -/
-theorem not_qthm_star54_44_without_ext_first_y (S : Sys tagModel.den) :
+/-- nor for every ψ, although they do, and ψ has equivalent values at identical pairs at (x, x), (y, x) and (y, y); -/
+theorem not_qthm_star54_44_without_pair_xy (S : Sys tagModel.den) :
     ¬ ∀ (ψ : Sym tagModel.den cl → Sym tagModel.den cl → QF tagModel.den) (φ θ : tagModel.den (Ty.pred1 .ind)),
-        Kind.Ext (⟨S.compr, true, S.style⟩ : Sys tagModel.den) (Arg.el cl) (fun z => ψ z (Arg.app cl φ)) →
-          (∀ z, Kind.Ext (⟨S.compr, true, S.style⟩ : Sys tagModel.den) (Arg.el cl) (ψ z)) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl φ) (Arg.app cl φ) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl θ) (Arg.app cl φ) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl θ) (Arg.app cl θ) →
       QThm S (iff (symAll fun z => symAll fun w => imp
           (symBothIn (Arg.app cl φ) (Arg.app cl θ) z w) (ψ z w))
         (QF.and (QF.and (QF.and (ψ (Arg.app cl φ) (Arg.app cl φ)) (ψ (Arg.app cl φ) (Arg.app cl θ)))
@@ -1317,21 +1564,49 @@ theorem not_qthm_star54_44_without_ext_first_y (S : Sys tagModel.den) :
     CoupleGives.ofNe (qgives44 (qmarkNeSelf (k := cl) tagExpr _ _ φ)
       (qmarkNeSelf (k := cl) tagExpr _ _ θ) (qmarkNeSame (k := cl) tagExpr φ θ)
     (qthm_withRed (h (fun z w => .neg (symMarkNe (k := cl) tagExpr (Arg.app cl φ) (Arg.app cl θ) z w))
-      φ θ (qextNeg (qmarkNeExtAt (k := cl) tagExpr _ _)) fun z => qextNeg (qmarkNeExt (k := cl) tagExpr _ _ z))))
+      φ θ
+      (qmarkNeAtSelf (k := cl) tagExpr (Arg.app cl φ) (Arg.app cl θ) φ).neg
+      (qmarkNeAtFirst (k := cl) tagExpr (Arg.app cl φ) (Arg.app cl θ) _).neg
+      (qmarkNeAtSelf (k := cl) tagExpr (Arg.app cl φ) (Arg.app cl θ) θ).neg)))
 
-/-- nor for every ψ that is extensional in its first argument, although they do. -/
-theorem not_qthm_star54_44_without_ext_second (S : Sys tagModel.den) :
-    ¬ ∀ ψ : Sym tagModel.den cl → Sym tagModel.den cl → QF tagModel.den,
-        (∀ w, Kind.Ext (⟨S.compr, true, S.style⟩ : Sys tagModel.den) (Arg.el cl) fun z => ψ z w) →
-      ∀ φ θ : tagModel.den (Ty.pred1 .ind), QThm S (iff (symAll fun z => symAll fun w => imp
+/-- nor for every ψ, although they do, and ψ has equivalent values at identical pairs at (x, x), (x, y) and (y, y); -/
+theorem not_qthm_star54_44_without_pair_yx (S : Sys tagModel.den) :
+    ¬ ∀ (ψ : Sym tagModel.den cl → Sym tagModel.den cl → QF tagModel.den) (φ θ : tagModel.den (Ty.pred1 .ind)),
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl φ) (Arg.app cl φ) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl φ) (Arg.app cl θ) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl θ) (Arg.app cl θ) →
+      QThm S (iff (symAll fun z => symAll fun w => imp
           (symBothIn (Arg.app cl φ) (Arg.app cl θ) z w) (ψ z w))
         (QF.and (QF.and (QF.and (ψ (Arg.app cl φ) (Arg.app cl φ)) (ψ (Arg.app cl φ) (Arg.app cl θ)))
             (ψ (Arg.app cl θ) (Arg.app cl φ))) (ψ (Arg.app cl θ) (Arg.app cl θ)))) := fun h =>
   haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
-  not_coupleGives_markTurned (S := ⟨S.compr, true, S.style⟩) fun φ θ => qgives44 (qmarkSelf (k := cl) tagExpr _ _ φ)
-      (qmarkSelf (k := cl) tagExpr _ _ θ) (qiffSymm (qmarkSame (k := cl) tagExpr φ θ))
-    (qthm_withRed (h (fun z w => .neg (symMark (k := cl) tagExpr (Arg.app cl φ) (Arg.app cl θ) w z))
-        (fun z w w' => qsyl (qmarkExt (k := cl) tagExpr _ _ z w w') (qiffMp (QL.t4_11 _ _))) φ θ))
+  not_coupleGives_markSwapped (S := ⟨S.compr, true, S.style⟩) fun φ θ =>
+    qgives44 (qmarkNeSelf (k := cl) tagExpr _ _ φ)
+      (qmarkNeSelf (k := cl) tagExpr _ _ θ) (qiffSymm (qmarkNeSame (k := cl) tagExpr θ φ))
+    (qthm_withRed (h (fun z w => .neg (symMarkNe (k := cl) tagExpr (Arg.app cl θ) (Arg.app cl φ) z w))
+      φ θ
+      (qmarkNeAtSelf (k := cl) tagExpr (Arg.app cl θ) (Arg.app cl φ) φ).neg
+      (qmarkNeAtFirst (k := cl) tagExpr (Arg.app cl θ) (Arg.app cl φ) _).neg
+      (qmarkNeAtSelf (k := cl) tagExpr (Arg.app cl θ) (Arg.app cl φ) θ).neg))
+
+/-- nor for every ψ, although they do, and ψ has equivalent values at identical pairs at (x, x), (x, y) and (y, x). -/
+theorem not_qthm_star54_44_without_pair_yy (S : Sys tagModel.den) :
+    ¬ ∀ (ψ : Sym tagModel.den cl → Sym tagModel.den cl → QF tagModel.den) (φ θ : tagModel.den (Ty.pred1 .ind)),
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl φ) (Arg.app cl φ) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl φ) (Arg.app cl θ) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl θ) (Arg.app cl φ) →
+      QThm S (iff (symAll fun z => symAll fun w => imp
+          (symBothIn (Arg.app cl φ) (Arg.app cl θ) z w) (ψ z w))
+        (QF.and (QF.and (QF.and (ψ (Arg.app cl φ) (Arg.app cl φ)) (ψ (Arg.app cl φ) (Arg.app cl θ)))
+            (ψ (Arg.app cl θ) (Arg.app cl φ))) (ψ (Arg.app cl θ) (Arg.app cl θ)))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_selfGives_y (S := ⟨S.compr, true, S.style⟩) fun φ θ =>
+    have pxx := qselfMarkYY (S := (⟨S.compr, true, S.style⟩ : Sys tagModel.den)) (k := cl) tagExpr θ φ
+    have pxy := qselfMarkYX (S := (⟨S.compr, true, S.style⟩ : Sys tagModel.den)) (k := cl) tagExpr θ φ
+    have pyx := qselfMarkXY (S := (⟨S.compr, true, S.style⟩ : Sys tagModel.den)) (k := cl) tagExpr θ φ
+    .ofAll (qsyl (qcomp (qcomp (qput (qandI pxx.2 pxy.2)) (qput pyx.2)) (QL.t2_08 _))
+      (qiffMpr (qthm_withRed (h (fun z w => .neg (symSelfMark (k := cl) tagExpr (Arg.app cl θ) (Arg.app cl φ) z w))
+        φ θ pxx.1.neg pxy.1.neg pyx.1.neg))))
 
 /-- ✱54·441 is not a theorem for every Lean function x of a class, in any system, although ψ is extensional in both
     arguments and a predicative function gives y; -/
@@ -1362,26 +1637,11 @@ theorem not_qthm_star54_441_without_given_y (S : Sys tagModel.den) :
         (qiffMp (QL.t4_11 _ _)))
       (fun z w w' => qsyl (qoneGivenExt.2 z w w') (qiffMp (QL.t4_11 _ _))) taggedCls))) qgivenUniv)
 
-/-- nor for every ψ, although predicative functions give x and y, and ψ(z, w) is extensional in w and ψ(z, y) in z; -/
-theorem not_qthm_star54_441_without_ext_first_x (S : Sys tagModel.den) :
+/-- nor for every ψ, although predicative functions give x and y, and ψ has equivalent values at identical pairs at
+    (y, x); -/
+theorem not_qthm_star54_441_without_pair_xy (S : Sys tagModel.den) :
     ¬ ∀ (ψ : Sym tagModel.den cl → Sym tagModel.den cl → QF tagModel.den) (φ θ : tagModel.den (Ty.pred1 .ind)),
-        Kind.Ext (⟨S.compr, true, S.style⟩ : Sys tagModel.den) (Arg.el cl) (fun z => ψ z (Arg.app cl θ)) →
-          (∀ z, Kind.Ext (⟨S.compr, true, S.style⟩ : Sys tagModel.den) (Arg.el cl) (ψ z)) →
-      QThm S (iff (symAll fun z => symAll fun w => imp
-          (QF.and (symBothIn (Arg.app cl φ) (Arg.app cl θ) z w) (z ≠ₖ w)) (ψ z w))
-        (.or ((Arg.app cl φ) =ₖ (Arg.app cl θ)) (QF.and (ψ (Arg.app cl φ) (Arg.app cl θ))
-            (ψ (Arg.app cl θ) (Arg.app cl φ))))) := fun h =>
-  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
-  not_coupleGives_markSwapped (S := ⟨S.compr, true, S.style⟩) fun φ θ =>
-    qgives441 (qiffSymm (qmarkNeSame (k := cl) tagExpr θ φ))
-    (qthm_withRed (h (fun z w => .neg (symMarkNe (k := cl) tagExpr (Arg.app cl θ) (Arg.app cl φ) z w))
-      φ θ (qextNeg (qmarkNeExtAt (k := cl) tagExpr _ _)) fun z => qextNeg (qmarkNeExt (k := cl) tagExpr _ _ z)))
-
-/-- nor for every ψ, although they do, and ψ(z, w) is extensional in w and ψ(z, x) in z; -/
-theorem not_qthm_star54_441_without_ext_first_y (S : Sys tagModel.den) :
-    ¬ ∀ (ψ : Sym tagModel.den cl → Sym tagModel.den cl → QF tagModel.den) (φ θ : tagModel.den (Ty.pred1 .ind)),
-        Kind.Ext (⟨S.compr, true, S.style⟩ : Sys tagModel.den) (Arg.el cl) (fun z => ψ z (Arg.app cl φ)) →
-          (∀ z, Kind.Ext (⟨S.compr, true, S.style⟩ : Sys tagModel.den) (Arg.el cl) (ψ z)) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl θ) (Arg.app cl φ) →
       QThm S (iff (symAll fun z => symAll fun w => imp
           (QF.and (symBothIn (Arg.app cl φ) (Arg.app cl θ) z w) (z ≠ₖ w)) (ψ z w))
         (.or ((Arg.app cl φ) =ₖ (Arg.app cl θ)) (QF.and (ψ (Arg.app cl φ) (Arg.app cl θ))
@@ -1390,21 +1650,23 @@ theorem not_qthm_star54_441_without_ext_first_y (S : Sys tagModel.den) :
   not_coupleGives_mark (S := ⟨S.compr, true, S.style⟩) fun φ θ =>
     CoupleGives.ofNe (qgives441 (qmarkNeSame (k := cl) tagExpr φ θ)
     (qthm_withRed (h (fun z w => .neg (symMarkNe (k := cl) tagExpr (Arg.app cl φ) (Arg.app cl θ) z w))
-      φ θ (qextNeg (qmarkNeExtAt (k := cl) tagExpr _ _)) fun z => qextNeg (qmarkNeExt (k := cl) tagExpr _ _ z))))
+      φ θ
+      (qmarkNeAtFirst (k := cl) tagExpr (Arg.app cl φ) (Arg.app cl θ) _).neg)))
 
-/-- nor for every ψ that is extensional in its first argument, although they do. -/
-theorem not_qthm_star54_441_without_ext_second (S : Sys tagModel.den) :
-    ¬ ∀ ψ : Sym tagModel.den cl → Sym tagModel.den cl → QF tagModel.den,
-        (∀ w, Kind.Ext (⟨S.compr, true, S.style⟩ : Sys tagModel.den) (Arg.el cl) fun z => ψ z w) →
-      ∀ φ θ : tagModel.den (Ty.pred1 .ind), QThm S (iff (symAll fun z => symAll fun w => imp
+/-- nor for every ψ, although they do, and ψ has equivalent values at identical pairs at (x, y). -/
+theorem not_qthm_star54_441_without_pair_yx (S : Sys tagModel.den) :
+    ¬ ∀ (ψ : Sym tagModel.den cl → Sym tagModel.den cl → QF tagModel.den) (φ θ : tagModel.den (Ty.pred1 .ind)),
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl φ) (Arg.app cl θ) →
+      QThm S (iff (symAll fun z => symAll fun w => imp
           (QF.and (symBothIn (Arg.app cl φ) (Arg.app cl θ) z w) (z ≠ₖ w)) (ψ z w))
         (.or ((Arg.app cl φ) =ₖ (Arg.app cl θ)) (QF.and (ψ (Arg.app cl φ) (Arg.app cl θ))
             (ψ (Arg.app cl θ) (Arg.app cl φ))))) := fun h =>
   haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
-  not_coupleGives_markTurned (S := ⟨S.compr, true, S.style⟩) fun φ θ => qgives441
-      (qiffSymm (qmarkSame (k := cl) tagExpr φ θ))
-    (qthm_withRed (h (fun z w => .neg (symMark (k := cl) tagExpr (Arg.app cl φ) (Arg.app cl θ) w z))
-        (fun z w w' => qsyl (qmarkExt (k := cl) tagExpr _ _ z w w') (qiffMp (QL.t4_11 _ _))) φ θ))
+  not_coupleGives_markSwapped (S := ⟨S.compr, true, S.style⟩) fun φ θ =>
+    qgives441 (qiffSymm (qmarkNeSame (k := cl) tagExpr θ φ))
+    (qthm_withRed (h (fun z w => .neg (symMarkNe (k := cl) tagExpr (Arg.app cl θ) (Arg.app cl φ) z w))
+      φ θ
+      (qmarkNeAtFirst (k := cl) tagExpr (Arg.app cl θ) (Arg.app cl φ) _).neg))
 
 /-- ✱54·442 is not a theorem for every Lean function x of a class, in any system, although ψ is extensional in both
     arguments and a predicative function gives y; -/
@@ -1435,26 +1697,11 @@ theorem not_qthm_star54_442_without_given_y (S : Sys tagModel.den) :
         (qiffMp (QL.t4_11 _ _)))
       (fun z w w' => qsyl (qoneGivenExt.2 z w w') (qiffMp (QL.t4_11 _ _))) taggedCls))) qgivenUniv)
 
-/-- nor for every ψ, although predicative functions give x and y, and ψ(z, w) is extensional in w and ψ(z, y) in z; -/
-theorem not_qthm_star54_442_without_ext_first_x (S : Sys tagModel.den) :
+/-- nor for every ψ, although predicative functions give x and y, and ψ has equivalent values at identical pairs at
+    (y, x); -/
+theorem not_qthm_star54_442_without_pair_xy (S : Sys tagModel.den) :
     ¬ ∀ (ψ : Sym tagModel.den cl → Sym tagModel.den cl → QF tagModel.den) (φ θ : tagModel.den (Ty.pred1 .ind)),
-        Kind.Ext (⟨S.compr, true, S.style⟩ : Sys tagModel.den) (Arg.el cl) (fun z => ψ z (Arg.app cl θ)) →
-          (∀ z, Kind.Ext (⟨S.compr, true, S.style⟩ : Sys tagModel.den) (Arg.el cl) (ψ z)) →
-      QThm S (imp ((Arg.app cl φ) ≠ₖ (Arg.app cl θ))
-          (iff (symAll fun z => symAll fun w => imp (QF.and (symBothIn (Arg.app cl φ) (Arg.app cl θ) z w) (z ≠ₖ w))
-          (ψ z w))
-        (QF.and (ψ (Arg.app cl φ) (Arg.app cl θ)) (ψ (Arg.app cl θ) (Arg.app cl φ))))) := fun h =>
-  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
-  not_coupleGives_markSwapped (S := ⟨S.compr, true, S.style⟩) fun φ θ =>
-    qgives442 (qiffSymm (qmarkNeSame (k := cl) tagExpr θ φ))
-    (qthm_withRed (h (fun z w => .neg (symMarkNe (k := cl) tagExpr (Arg.app cl θ) (Arg.app cl φ) z w))
-      φ θ (qextNeg (qmarkNeExtAt (k := cl) tagExpr _ _)) fun z => qextNeg (qmarkNeExt (k := cl) tagExpr _ _ z)))
-
-/-- nor for every ψ, although they do, and ψ(z, w) is extensional in w and ψ(z, x) in z; -/
-theorem not_qthm_star54_442_without_ext_first_y (S : Sys tagModel.den) :
-    ¬ ∀ (ψ : Sym tagModel.den cl → Sym tagModel.den cl → QF tagModel.den) (φ θ : tagModel.den (Ty.pred1 .ind)),
-        Kind.Ext (⟨S.compr, true, S.style⟩ : Sys tagModel.den) (Arg.el cl) (fun z => ψ z (Arg.app cl φ)) →
-          (∀ z, Kind.Ext (⟨S.compr, true, S.style⟩ : Sys tagModel.den) (Arg.el cl) (ψ z)) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl θ) (Arg.app cl φ) →
       QThm S (imp ((Arg.app cl φ) ≠ₖ (Arg.app cl θ))
           (iff (symAll fun z => symAll fun w => imp (QF.and (symBothIn (Arg.app cl φ) (Arg.app cl θ) z w) (z ≠ₖ w))
           (ψ z w))
@@ -1463,21 +1710,23 @@ theorem not_qthm_star54_442_without_ext_first_y (S : Sys tagModel.den) :
   not_coupleGives_mark (S := ⟨S.compr, true, S.style⟩) fun φ θ =>
     CoupleGives.ofNe (qgives442 (qmarkNeSame (k := cl) tagExpr φ θ)
     (qthm_withRed (h (fun z w => .neg (symMarkNe (k := cl) tagExpr (Arg.app cl φ) (Arg.app cl θ) z w))
-      φ θ (qextNeg (qmarkNeExtAt (k := cl) tagExpr _ _)) fun z => qextNeg (qmarkNeExt (k := cl) tagExpr _ _ z))))
+      φ θ
+      (qmarkNeAtFirst (k := cl) tagExpr (Arg.app cl φ) (Arg.app cl θ) _).neg)))
 
-/-- nor for every ψ that is extensional in its first argument, although they do. -/
-theorem not_qthm_star54_442_without_ext_second (S : Sys tagModel.den) :
-    ¬ ∀ ψ : Sym tagModel.den cl → Sym tagModel.den cl → QF tagModel.den,
-        (∀ w, Kind.Ext (⟨S.compr, true, S.style⟩ : Sys tagModel.den) (Arg.el cl) fun z => ψ z w) →
-      ∀ φ θ : tagModel.den (Ty.pred1 .ind), QThm S (imp ((Arg.app cl φ) ≠ₖ (Arg.app cl θ))
+/-- nor for every ψ, although they do, and ψ has equivalent values at identical pairs at (x, y). -/
+theorem not_qthm_star54_442_without_pair_yx (S : Sys tagModel.den) :
+    ¬ ∀ (ψ : Sym tagModel.den cl → Sym tagModel.den cl → QF tagModel.den) (φ θ : tagModel.den (Ty.pred1 .ind)),
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl φ) (Arg.app cl θ) →
+      QThm S (imp ((Arg.app cl φ) ≠ₖ (Arg.app cl θ))
           (iff (symAll fun z => symAll fun w => imp (QF.and (symBothIn (Arg.app cl φ) (Arg.app cl θ) z w) (z ≠ₖ w))
           (ψ z w))
         (QF.and (ψ (Arg.app cl φ) (Arg.app cl θ)) (ψ (Arg.app cl θ) (Arg.app cl φ))))) := fun h =>
   haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
-  not_coupleGives_markTurned (S := ⟨S.compr, true, S.style⟩) fun φ θ => qgives442
-      (qiffSymm (qmarkSame (k := cl) tagExpr φ θ))
-    (qthm_withRed (h (fun z w => .neg (symMark (k := cl) tagExpr (Arg.app cl φ) (Arg.app cl θ) w z))
-        (fun z w w' => qsyl (qmarkExt (k := cl) tagExpr _ _ z w w') (qiffMp (QL.t4_11 _ _))) φ θ))
+  not_coupleGives_markSwapped (S := ⟨S.compr, true, S.style⟩) fun φ θ =>
+    qgives442 (qiffSymm (qmarkNeSame (k := cl) tagExpr θ φ))
+    (qthm_withRed (h (fun z w => .neg (symMarkNe (k := cl) tagExpr (Arg.app cl θ) (Arg.app cl φ) z w))
+      φ θ
+      (qmarkNeAtFirst (k := cl) tagExpr (Arg.app cl θ) (Arg.app cl φ) _).neg))
 
 /-- ✱54·443 is not a theorem for every Lean function x of a class, in any system, although ψ is extensional in both
     arguments and a predicative function gives y; -/
@@ -1508,26 +1757,11 @@ theorem not_qthm_star54_443_without_given_y (S : Sys tagModel.den) :
         (qiffMp (QL.t4_11 _ _)))
       (fun z w w' => qsyl (qoneGivenExt.2 z w w') (qiffMp (QL.t4_11 _ _))) taggedCls))) qgivenUniv)
 
-/-- nor for every ψ, although predicative functions give x and y, and ψ(z, w) is extensional in w and ψ(z, y) in z; -/
-theorem not_qthm_star54_443_without_ext_first_x (S : Sys tagModel.den) :
+/-- nor for every ψ, although predicative functions give x and y, and ψ has equivalent values at identical pairs at
+    (y, x); -/
+theorem not_qthm_star54_443_without_pair_xy (S : Sys tagModel.den) :
     ¬ ∀ (ψ : Sym tagModel.den cl → Sym tagModel.den cl → QF tagModel.den) (φ θ : tagModel.den (Ty.pred1 .ind)),
-        Kind.Ext (⟨S.compr, true, S.style⟩ : Sys tagModel.den) (Arg.el cl) (fun z => ψ z (Arg.app cl θ)) →
-          (∀ z, Kind.Ext (⟨S.compr, true, S.style⟩ : Sys tagModel.den) (Arg.el cl) (ψ z)) →
-      QThm S (imp (QF.and ((Arg.app cl φ) ≠ₖ (Arg.app cl θ))
-          (iff (ψ (Arg.app cl φ) (Arg.app cl θ)) (ψ (Arg.app cl θ) (Arg.app cl φ))))
-        (iff (symAll fun z => symAll fun w => imp (QF.and (symBothIn (Arg.app cl φ) (Arg.app cl θ) z w) (z ≠ₖ w))
-            (ψ z w)) (ψ (Arg.app cl φ) (Arg.app cl θ)))) := fun h =>
-  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
-  not_coupleGives_markSwapped (S := ⟨S.compr, true, S.style⟩) fun φ θ =>
-    qgives443 (qiffSymm (qmarkNeSame (k := cl) tagExpr θ φ))
-    (qthm_withRed (h (fun z w => .neg (symMarkNe (k := cl) tagExpr (Arg.app cl θ) (Arg.app cl φ) z w))
-      φ θ (qextNeg (qmarkNeExtAt (k := cl) tagExpr _ _)) fun z => qextNeg (qmarkNeExt (k := cl) tagExpr _ _ z)))
-
-/-- nor for every ψ, although they do, and ψ(z, w) is extensional in w and ψ(z, x) in z; -/
-theorem not_qthm_star54_443_without_ext_first_y (S : Sys tagModel.den) :
-    ¬ ∀ (ψ : Sym tagModel.den cl → Sym tagModel.den cl → QF tagModel.den) (φ θ : tagModel.den (Ty.pred1 .ind)),
-        Kind.Ext (⟨S.compr, true, S.style⟩ : Sys tagModel.den) (Arg.el cl) (fun z => ψ z (Arg.app cl φ)) →
-          (∀ z, Kind.Ext (⟨S.compr, true, S.style⟩ : Sys tagModel.den) (Arg.el cl) (ψ z)) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl θ) (Arg.app cl φ) →
       QThm S (imp (QF.and ((Arg.app cl φ) ≠ₖ (Arg.app cl θ))
           (iff (ψ (Arg.app cl φ) (Arg.app cl θ)) (ψ (Arg.app cl θ) (Arg.app cl φ))))
         (iff (symAll fun z => symAll fun w => imp (QF.and (symBothIn (Arg.app cl φ) (Arg.app cl θ) z w) (z ≠ₖ w))
@@ -1536,21 +1770,23 @@ theorem not_qthm_star54_443_without_ext_first_y (S : Sys tagModel.den) :
   not_coupleGives_mark (S := ⟨S.compr, true, S.style⟩) fun φ θ =>
     CoupleGives.ofNe (qgives443 (qmarkNeSame (k := cl) tagExpr φ θ)
     (qthm_withRed (h (fun z w => .neg (symMarkNe (k := cl) tagExpr (Arg.app cl φ) (Arg.app cl θ) z w))
-      φ θ (qextNeg (qmarkNeExtAt (k := cl) tagExpr _ _)) fun z => qextNeg (qmarkNeExt (k := cl) tagExpr _ _ z))))
+      φ θ
+      (qmarkNeAtFirst (k := cl) tagExpr (Arg.app cl φ) (Arg.app cl θ) _).neg)))
 
-/-- nor for every ψ that is extensional in its first argument, although they do. -/
-theorem not_qthm_star54_443_without_ext_second (S : Sys tagModel.den) :
-    ¬ ∀ ψ : Sym tagModel.den cl → Sym tagModel.den cl → QF tagModel.den,
-        (∀ w, Kind.Ext (⟨S.compr, true, S.style⟩ : Sys tagModel.den) (Arg.el cl) fun z => ψ z w) →
-      ∀ φ θ : tagModel.den (Ty.pred1 .ind), QThm S (imp (QF.and ((Arg.app cl φ) ≠ₖ (Arg.app cl θ))
+/-- nor for every ψ, although they do, and ψ has equivalent values at identical pairs at (x, y). -/
+theorem not_qthm_star54_443_without_pair_yx (S : Sys tagModel.den) :
+    ¬ ∀ (ψ : Sym tagModel.den cl → Sym tagModel.den cl → QF tagModel.den) (φ θ : tagModel.den (Ty.pred1 .ind)),
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl φ) (Arg.app cl θ) →
+      QThm S (imp (QF.and ((Arg.app cl φ) ≠ₖ (Arg.app cl θ))
           (iff (ψ (Arg.app cl φ) (Arg.app cl θ)) (ψ (Arg.app cl θ) (Arg.app cl φ))))
         (iff (symAll fun z => symAll fun w => imp (QF.and (symBothIn (Arg.app cl φ) (Arg.app cl θ) z w) (z ≠ₖ w))
             (ψ z w)) (ψ (Arg.app cl φ) (Arg.app cl θ)))) := fun h =>
   haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
-  not_coupleGives_markTurned (S := ⟨S.compr, true, S.style⟩) fun φ θ => qgives443
-      (qiffSymm (qmarkSame (k := cl) tagExpr φ θ))
-    (qthm_withRed (h (fun z w => .neg (symMark (k := cl) tagExpr (Arg.app cl φ) (Arg.app cl θ) w z))
-        (fun z w w' => qsyl (qmarkExt (k := cl) tagExpr _ _ z w w') (qiffMp (QL.t4_11 _ _))) φ θ))
+  not_coupleGives_markSwapped (S := ⟨S.compr, true, S.style⟩) fun φ θ =>
+    qgives443 (qiffSymm (qmarkNeSame (k := cl) tagExpr θ φ))
+    (qthm_withRed (h (fun z w => .neg (symMarkNe (k := cl) tagExpr (Arg.app cl θ) (Arg.app cl φ) z w))
+      φ θ
+      (qmarkNeAtFirst (k := cl) tagExpr (Arg.app cl θ) (Arg.app cl φ) _).neg))
 
 /-- ✱54·45 is not a theorem for every Lean function x of a class, in any system, although ψ is extensional in both
     arguments and a predicative function gives y; -/
@@ -1581,27 +1817,32 @@ theorem not_qthm_star54_45_without_given_y (S : Sys tagModel.den) :
     (qthm_withRed (h symOneGiven qoneGivenExt.1
       qoneGivenExt.2 taggedCls))) qgivenUniv)
 
-/-- nor for every ψ, although predicative functions give x and y, and ψ(z, w) is extensional in w and ψ(z, y) in z; -/
-theorem not_qthm_star54_45_without_ext_first_x (S : Sys tagModel.den) :
+/-- nor for every ψ, although predicative functions give x and y, and ψ has equivalent values at identical pairs at
+    (x, y), (y, x) and (y, y); -/
+theorem not_qthm_star54_45_without_pair_xx (S : Sys tagModel.den) :
     ¬ ∀ (ψ : Sym tagModel.den cl → Sym tagModel.den cl → QF tagModel.den) (φ θ : tagModel.den (Ty.pred1 .ind)),
-        Kind.Ext (⟨S.compr, true, S.style⟩ : Sys tagModel.den) (Arg.el cl) (fun z => ψ z (Arg.app cl θ)) →
-          (∀ z, Kind.Ext (⟨S.compr, true, S.style⟩ : Sys tagModel.den) (Arg.el cl) (ψ z)) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl φ) (Arg.app cl θ) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl θ) (Arg.app cl φ) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl θ) (Arg.app cl θ) →
       QThm S (iff (symEx fun z => symEx fun w => QF.and
           (symBothIn (Arg.app cl φ) (Arg.app cl θ) z w) (ψ z w))
         (.or (.or (.or (ψ (Arg.app cl φ) (Arg.app cl φ)) (ψ (Arg.app cl φ) (Arg.app cl θ)))
             (ψ (Arg.app cl θ) (Arg.app cl φ))) (ψ (Arg.app cl θ) (Arg.app cl θ)))) := fun h =>
   haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
-  not_coupleGives_markSwapped (S := ⟨S.compr, true, S.style⟩) fun φ θ =>
-    qgives45 (qmarkNeSelf (k := cl) tagExpr _ _ φ)
-      (qmarkNeSelf (k := cl) tagExpr _ _ θ) (qiffSymm (qmarkNeSame (k := cl) tagExpr θ φ))
-    (qthm_withRed (h (fun z w => symMarkNe (k := cl) tagExpr (Arg.app cl θ) (Arg.app cl φ) z w)
-      φ θ (qmarkNeExtAt (k := cl) tagExpr _ _) fun z => qmarkNeExt (k := cl) tagExpr _ _ z))
+  not_selfGives_x (S := ⟨S.compr, true, S.style⟩) fun φ θ =>
+    have pxy := qselfMarkXY (S := (⟨S.compr, true, S.style⟩ : Sys tagModel.den)) (k := cl) tagExpr φ θ
+    have pyx := qselfMarkYX (S := (⟨S.compr, true, S.style⟩ : Sys tagModel.den)) (k := cl) tagExpr φ θ
+    have pyy := qselfMarkYY (S := (⟨S.compr, true, S.style⟩ : Sys tagModel.den)) (k := cl) tagExpr φ θ
+    .ofEx (qsyl (qiffMp (qthm_withRed (h (symSelfMark (k := cl) tagExpr (Arg.app cl φ) (Arg.app cl θ))
+        φ θ pxy.1 pyx.1 pyy.1)))
+      (qleftOf (qleftOf (qleftOf (QL.t2_08 _) pxy.2) pyx.2) pyy.2))
 
-/-- nor for every ψ, although they do, and ψ(z, w) is extensional in w and ψ(z, x) in z; -/
-theorem not_qthm_star54_45_without_ext_first_y (S : Sys tagModel.den) :
+/-- nor for every ψ, although they do, and ψ has equivalent values at identical pairs at (x, x), (y, x) and (y, y); -/
+theorem not_qthm_star54_45_without_pair_xy (S : Sys tagModel.den) :
     ¬ ∀ (ψ : Sym tagModel.den cl → Sym tagModel.den cl → QF tagModel.den) (φ θ : tagModel.den (Ty.pred1 .ind)),
-        Kind.Ext (⟨S.compr, true, S.style⟩ : Sys tagModel.den) (Arg.el cl) (fun z => ψ z (Arg.app cl φ)) →
-          (∀ z, Kind.Ext (⟨S.compr, true, S.style⟩ : Sys tagModel.den) (Arg.el cl) (ψ z)) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl φ) (Arg.app cl φ) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl θ) (Arg.app cl φ) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl θ) (Arg.app cl θ) →
       QThm S (iff (symEx fun z => symEx fun w => QF.and
           (symBothIn (Arg.app cl φ) (Arg.app cl θ) z w) (ψ z w))
         (.or (.or (.or (ψ (Arg.app cl φ) (Arg.app cl φ)) (ψ (Arg.app cl φ) (Arg.app cl θ)))
@@ -1611,21 +1852,49 @@ theorem not_qthm_star54_45_without_ext_first_y (S : Sys tagModel.den) :
     CoupleGives.ofNe (qgives45 (qmarkNeSelf (k := cl) tagExpr _ _ φ)
       (qmarkNeSelf (k := cl) tagExpr _ _ θ) (qmarkNeSame (k := cl) tagExpr φ θ)
     (qthm_withRed (h (fun z w => symMarkNe (k := cl) tagExpr (Arg.app cl φ) (Arg.app cl θ) z w)
-      φ θ (qmarkNeExtAt (k := cl) tagExpr _ _) fun z => qmarkNeExt (k := cl) tagExpr _ _ z)))
+      φ θ
+      (qmarkNeAtSelf (k := cl) tagExpr (Arg.app cl φ) (Arg.app cl θ) φ)
+      (qmarkNeAtFirst (k := cl) tagExpr (Arg.app cl φ) (Arg.app cl θ) _)
+      (qmarkNeAtSelf (k := cl) tagExpr (Arg.app cl φ) (Arg.app cl θ) θ))))
 
-/-- nor for every ψ that is extensional in its first argument, although they do. -/
-theorem not_qthm_star54_45_without_ext_second (S : Sys tagModel.den) :
-    ¬ ∀ ψ : Sym tagModel.den cl → Sym tagModel.den cl → QF tagModel.den,
-        (∀ w, Kind.Ext (⟨S.compr, true, S.style⟩ : Sys tagModel.den) (Arg.el cl) fun z => ψ z w) →
-      ∀ φ θ : tagModel.den (Ty.pred1 .ind), QThm S (iff (symEx fun z => symEx fun w => QF.and
+/-- nor for every ψ, although they do, and ψ has equivalent values at identical pairs at (x, x), (x, y) and (y, y); -/
+theorem not_qthm_star54_45_without_pair_yx (S : Sys tagModel.den) :
+    ¬ ∀ (ψ : Sym tagModel.den cl → Sym tagModel.den cl → QF tagModel.den) (φ θ : tagModel.den (Ty.pred1 .ind)),
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl φ) (Arg.app cl φ) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl φ) (Arg.app cl θ) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl θ) (Arg.app cl θ) →
+      QThm S (iff (symEx fun z => symEx fun w => QF.and
           (symBothIn (Arg.app cl φ) (Arg.app cl θ) z w) (ψ z w))
         (.or (.or (.or (ψ (Arg.app cl φ) (Arg.app cl φ)) (ψ (Arg.app cl φ) (Arg.app cl θ)))
             (ψ (Arg.app cl θ) (Arg.app cl φ))) (ψ (Arg.app cl θ) (Arg.app cl θ)))) := fun h =>
   haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
-  not_coupleGives_markTurned (S := ⟨S.compr, true, S.style⟩) fun φ θ => qgives45 (qmarkSelf (k := cl) tagExpr _ _ φ)
-      (qmarkSelf (k := cl) tagExpr _ _ θ) (qiffSymm (qmarkSame (k := cl) tagExpr φ θ))
-    (qthm_withRed (h (fun z w => symMark (k := cl) tagExpr (Arg.app cl φ) (Arg.app cl θ) w z)
-        (fun z => qmarkExt (k := cl) tagExpr _ _ z) φ θ))
+  not_coupleGives_markSwapped (S := ⟨S.compr, true, S.style⟩) fun φ θ =>
+    qgives45 (qmarkNeSelf (k := cl) tagExpr _ _ φ)
+      (qmarkNeSelf (k := cl) tagExpr _ _ θ) (qiffSymm (qmarkNeSame (k := cl) tagExpr θ φ))
+    (qthm_withRed (h (fun z w => symMarkNe (k := cl) tagExpr (Arg.app cl θ) (Arg.app cl φ) z w)
+      φ θ
+      (qmarkNeAtSelf (k := cl) tagExpr (Arg.app cl θ) (Arg.app cl φ) φ)
+      (qmarkNeAtFirst (k := cl) tagExpr (Arg.app cl θ) (Arg.app cl φ) _)
+      (qmarkNeAtSelf (k := cl) tagExpr (Arg.app cl θ) (Arg.app cl φ) θ)))
+
+/-- nor for every ψ, although they do, and ψ has equivalent values at identical pairs at (x, x), (x, y) and (y, x). -/
+theorem not_qthm_star54_45_without_pair_yy (S : Sys tagModel.den) :
+    ¬ ∀ (ψ : Sym tagModel.den cl → Sym tagModel.den cl → QF tagModel.den) (φ θ : tagModel.den (Ty.pred1 .ind)),
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl φ) (Arg.app cl φ) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl φ) (Arg.app cl θ) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl θ) (Arg.app cl φ) →
+      QThm S (iff (symEx fun z => symEx fun w => QF.and
+          (symBothIn (Arg.app cl φ) (Arg.app cl θ) z w) (ψ z w))
+        (.or (.or (.or (ψ (Arg.app cl φ) (Arg.app cl φ)) (ψ (Arg.app cl φ) (Arg.app cl θ)))
+            (ψ (Arg.app cl θ) (Arg.app cl φ))) (ψ (Arg.app cl θ) (Arg.app cl θ)))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_selfGives_y (S := ⟨S.compr, true, S.style⟩) fun φ θ =>
+    have pxx := qselfMarkYY (S := (⟨S.compr, true, S.style⟩ : Sys tagModel.den)) (k := cl) tagExpr θ φ
+    have pxy := qselfMarkYX (S := (⟨S.compr, true, S.style⟩ : Sys tagModel.den)) (k := cl) tagExpr θ φ
+    have pyx := qselfMarkXY (S := (⟨S.compr, true, S.style⟩ : Sys tagModel.den)) (k := cl) tagExpr θ φ
+    .ofEx (qsyl (qiffMp (qthm_withRed (h (symSelfMark (k := cl) tagExpr (Arg.app cl θ) (Arg.app cl φ))
+        φ θ pxx.1 pxy.1 pyx.1)))
+      (QThm.mp (qandI (qleftOf (qleftOf (QThm.mp pxx.2 (QL.t2_21 _ _)) pxy.2) pyx.2) (QL.t2_08 _)) (QL.t3_44 _ _ _)))
 
 /-- ✱54·451 is not a theorem for every Lean function x of a class, in any system, although ψ is extensional in both
     arguments and a predicative function gives y; -/
@@ -1656,27 +1925,32 @@ theorem not_qthm_star54_451_without_given_y (S : Sys tagModel.den) :
     (qthm_withRed (h symOneGiven qoneGivenExt.1
       qoneGivenExt.2 taggedCls))) qgivenUniv)
 
-/-- nor for every ψ, although predicative functions give x and y, and ψ(z, w) is extensional in w and ψ(z, y) in z; -/
-theorem not_qthm_star54_451_without_ext_first_x (S : Sys tagModel.den) :
+/-- nor for every ψ, although predicative functions give x and y, and ψ has equivalent values at identical pairs at
+    (x, y), (y, x) and (y, y); -/
+theorem not_qthm_star54_451_without_pair_xx (S : Sys tagModel.den) :
     ¬ ∀ (ψ : Sym tagModel.den cl → Sym tagModel.den cl → QF tagModel.den) (φ θ : tagModel.den (Ty.pred1 .ind)),
-        Kind.Ext (⟨S.compr, true, S.style⟩ : Sys tagModel.den) (Arg.el cl) (fun z => ψ z (Arg.app cl θ)) →
-          (∀ z, Kind.Ext (⟨S.compr, true, S.style⟩ : Sys tagModel.den) (Arg.el cl) (ψ z)) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl φ) (Arg.app cl θ) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl θ) (Arg.app cl φ) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl θ) (Arg.app cl θ) →
       QThm S (imp (QF.and (.neg (ψ (Arg.app cl φ) (Arg.app cl φ)))
           (.neg (ψ (Arg.app cl θ) (Arg.app cl θ))))
         (iff (symEx fun z => symEx fun w => QF.and (symBothIn (Arg.app cl φ) (Arg.app cl θ) z w) (ψ z w))
             (.or (ψ (Arg.app cl φ) (Arg.app cl θ)) (ψ (Arg.app cl θ) (Arg.app cl φ))))) := fun h =>
   haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
-  not_coupleGives_markSwapped (S := ⟨S.compr, true, S.style⟩) fun φ θ =>
-    qgives451 (qmarkNeSelf (k := cl) tagExpr _ _ φ)
-      (qmarkNeSelf (k := cl) tagExpr _ _ θ) (qiffSymm (qmarkNeSame (k := cl) tagExpr θ φ))
-    (qthm_withRed (h (fun z w => symMarkNe (k := cl) tagExpr (Arg.app cl θ) (Arg.app cl φ) z w)
-      φ θ (qmarkNeExtAt (k := cl) tagExpr _ _) fun z => qmarkNeExt (k := cl) tagExpr _ _ z))
+  not_selfGives_x (S := ⟨S.compr, true, S.style⟩) fun φ θ =>
+    have pxy := qselfMarkXY (S := (⟨S.compr, true, S.style⟩ : Sys tagModel.den)) (k := cl) tagExpr φ θ
+    have pyx := qselfMarkYX (S := (⟨S.compr, true, S.style⟩ : Sys tagModel.den)) (k := cl) tagExpr φ θ
+    have pyy := qselfMarkYY (S := (⟨S.compr, true, S.style⟩ : Sys tagModel.den)) (k := cl) tagExpr φ θ
+    .ofCond (qcomp (QL.t2_08 _) (qput pyy.2)) (QThm.mp (qandI pxy.2 pyx.2) (qiffMp (QL.t4_56 _ _)))
+      (qthm_withRed (h (symSelfMark (k := cl) tagExpr (Arg.app cl φ) (Arg.app cl θ))
+        φ θ pxy.1 pyx.1 pyy.1))
 
-/-- nor for every ψ, although they do, and ψ(z, w) is extensional in w and ψ(z, x) in z; -/
-theorem not_qthm_star54_451_without_ext_first_y (S : Sys tagModel.den) :
+/-- nor for every ψ, although they do, and ψ has equivalent values at identical pairs at (x, x), (y, x) and (y, y); -/
+theorem not_qthm_star54_451_without_pair_xy (S : Sys tagModel.den) :
     ¬ ∀ (ψ : Sym tagModel.den cl → Sym tagModel.den cl → QF tagModel.den) (φ θ : tagModel.den (Ty.pred1 .ind)),
-        Kind.Ext (⟨S.compr, true, S.style⟩ : Sys tagModel.den) (Arg.el cl) (fun z => ψ z (Arg.app cl φ)) →
-          (∀ z, Kind.Ext (⟨S.compr, true, S.style⟩ : Sys tagModel.den) (Arg.el cl) (ψ z)) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl φ) (Arg.app cl φ) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl θ) (Arg.app cl φ) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl θ) (Arg.app cl θ) →
       QThm S (imp (QF.and (.neg (ψ (Arg.app cl φ) (Arg.app cl φ)))
           (.neg (ψ (Arg.app cl θ) (Arg.app cl θ))))
         (iff (symEx fun z => symEx fun w => QF.and (symBothIn (Arg.app cl φ) (Arg.app cl θ) z w) (ψ z w))
@@ -1686,21 +1960,49 @@ theorem not_qthm_star54_451_without_ext_first_y (S : Sys tagModel.den) :
     CoupleGives.ofNe (qgives451 (qmarkNeSelf (k := cl) tagExpr _ _ φ)
       (qmarkNeSelf (k := cl) tagExpr _ _ θ) (qmarkNeSame (k := cl) tagExpr φ θ)
     (qthm_withRed (h (fun z w => symMarkNe (k := cl) tagExpr (Arg.app cl φ) (Arg.app cl θ) z w)
-      φ θ (qmarkNeExtAt (k := cl) tagExpr _ _) fun z => qmarkNeExt (k := cl) tagExpr _ _ z)))
+      φ θ
+      (qmarkNeAtSelf (k := cl) tagExpr (Arg.app cl φ) (Arg.app cl θ) φ)
+      (qmarkNeAtFirst (k := cl) tagExpr (Arg.app cl φ) (Arg.app cl θ) _)
+      (qmarkNeAtSelf (k := cl) tagExpr (Arg.app cl φ) (Arg.app cl θ) θ))))
 
-/-- nor for every ψ that is extensional in its first argument, although they do. -/
-theorem not_qthm_star54_451_without_ext_second (S : Sys tagModel.den) :
-    ¬ ∀ ψ : Sym tagModel.den cl → Sym tagModel.den cl → QF tagModel.den,
-        (∀ w, Kind.Ext (⟨S.compr, true, S.style⟩ : Sys tagModel.den) (Arg.el cl) fun z => ψ z w) →
-      ∀ φ θ : tagModel.den (Ty.pred1 .ind), QThm S (imp (QF.and (.neg (ψ (Arg.app cl φ) (Arg.app cl φ)))
+/-- nor for every ψ, although they do, and ψ has equivalent values at identical pairs at (x, x), (x, y) and (y, y); -/
+theorem not_qthm_star54_451_without_pair_yx (S : Sys tagModel.den) :
+    ¬ ∀ (ψ : Sym tagModel.den cl → Sym tagModel.den cl → QF tagModel.den) (φ θ : tagModel.den (Ty.pred1 .ind)),
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl φ) (Arg.app cl φ) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl φ) (Arg.app cl θ) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl θ) (Arg.app cl θ) →
+      QThm S (imp (QF.and (.neg (ψ (Arg.app cl φ) (Arg.app cl φ)))
           (.neg (ψ (Arg.app cl θ) (Arg.app cl θ))))
         (iff (symEx fun z => symEx fun w => QF.and (symBothIn (Arg.app cl φ) (Arg.app cl θ) z w) (ψ z w))
             (.or (ψ (Arg.app cl φ) (Arg.app cl θ)) (ψ (Arg.app cl θ) (Arg.app cl φ))))) := fun h =>
   haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
-  not_coupleGives_markTurned (S := ⟨S.compr, true, S.style⟩) fun φ θ => qgives451 (qmarkSelf (k := cl) tagExpr _ _ φ)
-      (qmarkSelf (k := cl) tagExpr _ _ θ) (qiffSymm (qmarkSame (k := cl) tagExpr φ θ))
-    (qthm_withRed (h (fun z w => symMark (k := cl) tagExpr (Arg.app cl φ) (Arg.app cl θ) w z)
-        (fun z => qmarkExt (k := cl) tagExpr _ _ z) φ θ))
+  not_coupleGives_markSwapped (S := ⟨S.compr, true, S.style⟩) fun φ θ =>
+    qgives451 (qmarkNeSelf (k := cl) tagExpr _ _ φ)
+      (qmarkNeSelf (k := cl) tagExpr _ _ θ) (qiffSymm (qmarkNeSame (k := cl) tagExpr θ φ))
+    (qthm_withRed (h (fun z w => symMarkNe (k := cl) tagExpr (Arg.app cl θ) (Arg.app cl φ) z w)
+      φ θ
+      (qmarkNeAtSelf (k := cl) tagExpr (Arg.app cl θ) (Arg.app cl φ) φ)
+      (qmarkNeAtFirst (k := cl) tagExpr (Arg.app cl θ) (Arg.app cl φ) _)
+      (qmarkNeAtSelf (k := cl) tagExpr (Arg.app cl θ) (Arg.app cl φ) θ)))
+
+/-- nor for every ψ, although they do, and ψ has equivalent values at identical pairs at (x, x), (x, y) and (y, x). -/
+theorem not_qthm_star54_451_without_pair_yy (S : Sys tagModel.den) :
+    ¬ ∀ (ψ : Sym tagModel.den cl → Sym tagModel.den cl → QF tagModel.den) (φ θ : tagModel.den (Ty.pred1 .ind)),
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl φ) (Arg.app cl φ) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl φ) (Arg.app cl θ) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl θ) (Arg.app cl φ) →
+      QThm S (imp (QF.and (.neg (ψ (Arg.app cl φ) (Arg.app cl φ)))
+          (.neg (ψ (Arg.app cl θ) (Arg.app cl θ))))
+        (iff (symEx fun z => symEx fun w => QF.and (symBothIn (Arg.app cl φ) (Arg.app cl θ) z w) (ψ z w))
+            (.or (ψ (Arg.app cl φ) (Arg.app cl θ)) (ψ (Arg.app cl θ) (Arg.app cl φ))))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_selfGives_y (S := ⟨S.compr, true, S.style⟩) fun φ θ =>
+    have pxx := qselfMarkYY (S := (⟨S.compr, true, S.style⟩ : Sys tagModel.den)) (k := cl) tagExpr θ φ
+    have pxy := qselfMarkYX (S := (⟨S.compr, true, S.style⟩ : Sys tagModel.den)) (k := cl) tagExpr θ φ
+    have pyx := qselfMarkXY (S := (⟨S.compr, true, S.style⟩ : Sys tagModel.den)) (k := cl) tagExpr θ φ
+    .ofCond (qcomp (qput pxx.2) (QL.t2_08 _)) (QThm.mp (qandI pxy.2 pyx.2) (qiffMp (QL.t4_56 _ _)))
+      (qthm_withRed (h (symSelfMark (k := cl) tagExpr (Arg.app cl θ) (Arg.app cl φ))
+        φ θ pxx.1 pxy.1 pyx.1))
 
 /-- ✱54·452 is not a theorem for every Lean function x of a class, in any system, although ψ is extensional in both
     arguments and a predicative function gives y; -/
@@ -1731,28 +2033,33 @@ theorem not_qthm_star54_452_without_given_y (S : Sys tagModel.den) :
     (qthm_withRed (h symOneGiven qoneGivenExt.1
       qoneGivenExt.2 taggedCls))) qgivenUniv)
 
-/-- nor for every ψ, although predicative functions give x and y, and ψ(z, w) is extensional in w and ψ(z, y) in z; -/
-theorem not_qthm_star54_452_without_ext_first_x (S : Sys tagModel.den) :
+/-- nor for every ψ, although predicative functions give x and y, and ψ has equivalent values at identical pairs at
+    (x, y), (y, x) and (y, y); -/
+theorem not_qthm_star54_452_without_pair_xx (S : Sys tagModel.den) :
     ¬ ∀ (ψ : Sym tagModel.den cl → Sym tagModel.den cl → QF tagModel.den) (φ θ : tagModel.den (Ty.pred1 .ind)),
-        Kind.Ext (⟨S.compr, true, S.style⟩ : Sys tagModel.den) (Arg.el cl) (fun z => ψ z (Arg.app cl θ)) →
-          (∀ z, Kind.Ext (⟨S.compr, true, S.style⟩ : Sys tagModel.den) (Arg.el cl) (ψ z)) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl φ) (Arg.app cl θ) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl θ) (Arg.app cl φ) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl θ) (Arg.app cl θ) →
       QThm S (imp (QF.and
           (QF.and (.neg (ψ (Arg.app cl φ) (Arg.app cl φ))) (.neg (ψ (Arg.app cl θ) (Arg.app cl θ))))
           (iff (ψ (Arg.app cl φ) (Arg.app cl θ)) (ψ (Arg.app cl θ) (Arg.app cl φ))))
         (iff (symEx fun z => symEx fun w => QF.and (symBothIn (Arg.app cl φ) (Arg.app cl θ) z w) (ψ z w))
             (ψ (Arg.app cl φ) (Arg.app cl θ)))) := fun h =>
   haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
-  not_coupleGives_markSwapped (S := ⟨S.compr, true, S.style⟩) fun φ θ =>
-    qgives452 (qmarkNeSelf (k := cl) tagExpr _ _ φ)
-      (qmarkNeSelf (k := cl) tagExpr _ _ θ) (qiffSymm (qmarkNeSame (k := cl) tagExpr θ φ))
-    (qthm_withRed (h (fun z w => symMarkNe (k := cl) tagExpr (Arg.app cl θ) (Arg.app cl φ) z w)
-      φ θ (qmarkNeExtAt (k := cl) tagExpr _ _) fun z => qmarkNeExt (k := cl) tagExpr _ _ z))
+  not_selfGives_x (S := ⟨S.compr, true, S.style⟩) fun φ θ =>
+    have pxy := qselfMarkXY (S := (⟨S.compr, true, S.style⟩ : Sys tagModel.den)) (k := cl) tagExpr φ θ
+    have pyx := qselfMarkYX (S := (⟨S.compr, true, S.style⟩ : Sys tagModel.den)) (k := cl) tagExpr φ θ
+    have pyy := qselfMarkYY (S := (⟨S.compr, true, S.style⟩ : Sys tagModel.den)) (k := cl) tagExpr φ θ
+    .ofCond (qcomp (qcomp (QL.t2_08 _) (qput pyy.2)) (qput (QThm.mp (qandI pxy.2 pyx.2) (QL.t5_21 _ _)))) pxy.2
+      (qthm_withRed (h (symSelfMark (k := cl) tagExpr (Arg.app cl φ) (Arg.app cl θ))
+        φ θ pxy.1 pyx.1 pyy.1))
 
-/-- nor for every ψ, although they do, and ψ(z, w) is extensional in w and ψ(z, x) in z; -/
-theorem not_qthm_star54_452_without_ext_first_y (S : Sys tagModel.den) :
+/-- nor for every ψ, although they do, and ψ has equivalent values at identical pairs at (x, x), (y, x) and (y, y); -/
+theorem not_qthm_star54_452_without_pair_xy (S : Sys tagModel.den) :
     ¬ ∀ (ψ : Sym tagModel.den cl → Sym tagModel.den cl → QF tagModel.den) (φ θ : tagModel.den (Ty.pred1 .ind)),
-        Kind.Ext (⟨S.compr, true, S.style⟩ : Sys tagModel.den) (Arg.el cl) (fun z => ψ z (Arg.app cl φ)) →
-          (∀ z, Kind.Ext (⟨S.compr, true, S.style⟩ : Sys tagModel.den) (Arg.el cl) (ψ z)) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl φ) (Arg.app cl φ) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl θ) (Arg.app cl φ) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl θ) (Arg.app cl θ) →
       QThm S (imp (QF.and
           (QF.and (.neg (ψ (Arg.app cl φ) (Arg.app cl φ))) (.neg (ψ (Arg.app cl θ) (Arg.app cl θ))))
           (iff (ψ (Arg.app cl φ) (Arg.app cl θ)) (ψ (Arg.app cl θ) (Arg.app cl φ))))
@@ -1763,22 +2070,51 @@ theorem not_qthm_star54_452_without_ext_first_y (S : Sys tagModel.den) :
     CoupleGives.ofNe (qgives452 (qmarkNeSelf (k := cl) tagExpr _ _ φ)
       (qmarkNeSelf (k := cl) tagExpr _ _ θ) (qmarkNeSame (k := cl) tagExpr φ θ)
     (qthm_withRed (h (fun z w => symMarkNe (k := cl) tagExpr (Arg.app cl φ) (Arg.app cl θ) z w)
-      φ θ (qmarkNeExtAt (k := cl) tagExpr _ _) fun z => qmarkNeExt (k := cl) tagExpr _ _ z)))
+      φ θ
+      (qmarkNeAtSelf (k := cl) tagExpr (Arg.app cl φ) (Arg.app cl θ) φ)
+      (qmarkNeAtFirst (k := cl) tagExpr (Arg.app cl φ) (Arg.app cl θ) _)
+      (qmarkNeAtSelf (k := cl) tagExpr (Arg.app cl φ) (Arg.app cl θ) θ))))
 
-/-- nor for every ψ that is extensional in its first argument, although they do. -/
-theorem not_qthm_star54_452_without_ext_second (S : Sys tagModel.den) :
-    ¬ ∀ ψ : Sym tagModel.den cl → Sym tagModel.den cl → QF tagModel.den,
-        (∀ w, Kind.Ext (⟨S.compr, true, S.style⟩ : Sys tagModel.den) (Arg.el cl) fun z => ψ z w) →
-      ∀ φ θ : tagModel.den (Ty.pred1 .ind), QThm S (imp (QF.and
+/-- nor for every ψ, although they do, and ψ has equivalent values at identical pairs at (x, x), (x, y) and (y, y); -/
+theorem not_qthm_star54_452_without_pair_yx (S : Sys tagModel.den) :
+    ¬ ∀ (ψ : Sym tagModel.den cl → Sym tagModel.den cl → QF tagModel.den) (φ θ : tagModel.den (Ty.pred1 .ind)),
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl φ) (Arg.app cl φ) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl φ) (Arg.app cl θ) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl θ) (Arg.app cl θ) →
+      QThm S (imp (QF.and
           (QF.and (.neg (ψ (Arg.app cl φ) (Arg.app cl φ))) (.neg (ψ (Arg.app cl θ) (Arg.app cl θ))))
           (iff (ψ (Arg.app cl φ) (Arg.app cl θ)) (ψ (Arg.app cl θ) (Arg.app cl φ))))
         (iff (symEx fun z => symEx fun w => QF.and (symBothIn (Arg.app cl φ) (Arg.app cl θ) z w) (ψ z w))
             (ψ (Arg.app cl φ) (Arg.app cl θ)))) := fun h =>
   haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
-  not_coupleGives_markTurned (S := ⟨S.compr, true, S.style⟩) fun φ θ => qgives452 (qmarkSelf (k := cl) tagExpr _ _ φ)
-      (qmarkSelf (k := cl) tagExpr _ _ θ) (qiffSymm (qmarkSame (k := cl) tagExpr φ θ))
-    (qthm_withRed (h (fun z w => symMark (k := cl) tagExpr (Arg.app cl φ) (Arg.app cl θ) w z)
-        (fun z => qmarkExt (k := cl) tagExpr _ _ z) φ θ))
+  not_coupleGives_markSwapped (S := ⟨S.compr, true, S.style⟩) fun φ θ =>
+    qgives452 (qmarkNeSelf (k := cl) tagExpr _ _ φ)
+      (qmarkNeSelf (k := cl) tagExpr _ _ θ) (qiffSymm (qmarkNeSame (k := cl) tagExpr θ φ))
+    (qthm_withRed (h (fun z w => symMarkNe (k := cl) tagExpr (Arg.app cl θ) (Arg.app cl φ) z w)
+      φ θ
+      (qmarkNeAtSelf (k := cl) tagExpr (Arg.app cl θ) (Arg.app cl φ) φ)
+      (qmarkNeAtFirst (k := cl) tagExpr (Arg.app cl θ) (Arg.app cl φ) _)
+      (qmarkNeAtSelf (k := cl) tagExpr (Arg.app cl θ) (Arg.app cl φ) θ)))
+
+/-- nor for every ψ, although they do, and ψ has equivalent values at identical pairs at (x, x), (x, y) and (y, x). -/
+theorem not_qthm_star54_452_without_pair_yy (S : Sys tagModel.den) :
+    ¬ ∀ (ψ : Sym tagModel.den cl → Sym tagModel.den cl → QF tagModel.den) (φ θ : tagModel.den (Ty.pred1 .ind)),
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl φ) (Arg.app cl φ) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl φ) (Arg.app cl θ) →
+        PairExt (⟨S.compr, true, S.style⟩ : Sys tagModel.den) ψ (Arg.app cl θ) (Arg.app cl φ) →
+      QThm S (imp (QF.and
+          (QF.and (.neg (ψ (Arg.app cl φ) (Arg.app cl φ))) (.neg (ψ (Arg.app cl θ) (Arg.app cl θ))))
+          (iff (ψ (Arg.app cl φ) (Arg.app cl θ)) (ψ (Arg.app cl θ) (Arg.app cl φ))))
+        (iff (symEx fun z => symEx fun w => QF.and (symBothIn (Arg.app cl φ) (Arg.app cl θ) z w) (ψ z w))
+            (ψ (Arg.app cl φ) (Arg.app cl θ)))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_selfGives_y (S := ⟨S.compr, true, S.style⟩) fun φ θ =>
+    have pxx := qselfMarkYY (S := (⟨S.compr, true, S.style⟩ : Sys tagModel.den)) (k := cl) tagExpr θ φ
+    have pxy := qselfMarkYX (S := (⟨S.compr, true, S.style⟩ : Sys tagModel.den)) (k := cl) tagExpr θ φ
+    have pyx := qselfMarkXY (S := (⟨S.compr, true, S.style⟩ : Sys tagModel.den)) (k := cl) tagExpr θ φ
+    .ofCond (qcomp (qcomp (qput pxx.2) (QL.t2_08 _)) (qput (QThm.mp (qandI pxy.2 pyx.2) (QL.t5_21 _ _)))) pxy.2
+      (qthm_withRed (h (symSelfMark (k := cl) tagExpr (Arg.app cl θ) (Arg.app cl φ))
+        φ θ pxx.1 pxy.1 pyx.1))
 
 /-- ✱54·46 is not a theorem for every Lean function x of a class, in any system, although a predicative function gives
     y; -/

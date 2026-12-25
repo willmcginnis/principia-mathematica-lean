@@ -28,6 +28,10 @@ import PM.Star32
     κ̂α̂{κ = R̂(αDR)}. ✱21·08 for these arguments is `QF.relKC`, the identity of classes of relations is
     `QF.relClsEq`, and D⃖'α is a description of a class of relations (`QF.descRelCls`).
 
+  Types. In ✱33·28 and ✱33·29 the relations V̇ and Λ̇ of the first two members need only have the type of the class V
+  or Λ at one end; the print says nothing of the other. ✱33·29 is stated so. ✱33·28 is stated for one type, for which
+  nothing need be given, and `check_star33_28_three_types` has it for three, given a term of each of the other two.
+
   Scopes are those of PM/Star32.lean's header: an unmarked descriptive function has the smallest printed
   proposition it occurs in as its scope, and of several the one written first has the larger scope. So D'(R ∩̇
   S) ⊂ D'R ∩ D'S is one scope for all three, and in x ∈ D'R . y ∈ ᗡ'R each has its own factor. A chain of
@@ -837,7 +841,8 @@ theorem q33_272 [Reducibility S] (R : V a → V a → QF V) :
 /-- ✱33·28 `⊢ . D'V̇ = ᗡ'V̇ = C'V̇ = V`, stated as ✱33·272 is; the print has D'V and C'V, without the dots (the
     file header). PM's Dem., each line about D'V̇ and ᗡ'V̇ taken as two, ✱25·104 for the second with its
     variables exchanged (✱11·2), and the identities of (1) and (2) joined by ✱20·24: (∃y) . xV̇y is got from (y)
-    . xV̇y by ✱10·25, for which there is a term, x itself, since V̇ is homogeneous here; "[✱24·14]" is used for
+    . xV̇y by ✱10·25, for which there is a term, x itself, since V̇ is homogeneous here; for a V̇ between two
+    types see `check_star33_28_three_types`; "[✱24·14]" is used for
     descriptions (`qdescUniv`), and ✱33·16 puts V ∪ V for C'V̇. -/
 theorem q33_28 [Reducibility S] :
     QThm S (QF.and
@@ -869,28 +874,80 @@ theorem q33_28 [Reducibility S] :
     (qandI (QThm.mp (t e f) (qiffMpr (qdescEq2 (q33_111 U) (q33_112 U))))
       (QThm.mp f (qiffMpr (qdescEqL (q33_112 U) 𝐕))))
 
+/-- ✱33·28 where the other terms of the first V̇ are of a type b and those of the second of a type c, given a term of
+    each (as ✱24·52 is given one): D'V̇ and ᗡ'V̇ have members of the type of V, and the print does not say of what type
+    the other terms are. If there were nothing of type b, D'V̇ would be empty. `q33_28` is the case b = c = a, for
+    which no term is wanted. Lines (1) of the Dem. with the term given for x. -/
+theorem check_star33_28_three_types [Reducibility S] (y : V b) (z : V c) :
+    QThm S (QF.and
+      (descCls (𝐃 ʻ (𝐕̇ : V a → V b → QF V)) fun α => descCls (ᗡ ʻ (𝐕̇ : V c → V a → QF V)) fun β => clsEq α β)
+      (QF.and
+        (descCls (ᗡ ʻ (𝐕̇ : V c → V a → QF V)) fun β => descCls (𝐂 ʻ (𝐕̇ : V a → V a → QF V)) fun γ => clsEq β γ)
+        (descCls (𝐂 ʻ (𝐕̇ : V a → V a → QF V)) fun γ => clsEq γ 𝐕))) :=
+  let U : V a → V b → QF V := 𝐕̇
+  let W : V c → V a → QF V := 𝐕̇
+  let X : V a → V a → QF V := 𝐕̇
+  have d' : QThm S (.all fun x : V a => descCls (𝐃 ʻ U) fun α => x ∈ α) :=
+    QThm.mp (QThm.mp q25_104 (q10_11_27 fun x => q10_25 (fun y => relHolds x 𝐕̇ y) y))
+      (q10_11_27 fun x => qiffMpr (q33_13 U x))
+  have e' : QThm S (.all fun x : V a => descCls (ᗡ ʻ W) fun β => x ∈ β) :=
+    QThm.mp (QThm.mp (QThm.mp q25_104 (qiffMp (q11_2 _))) (q10_11_27 fun x => q10_25 (fun z => relHolds z 𝐕̇ x) z))
+      (q10_11_27 fun x => qiffMpr (q33_131 W x))
+  have d : QThm S (clsEq (domCls U) 𝐕) := QThm.mp (QThm.mp d' (qiffMp (qdescUniv (q33_11 U))))
+    (qiffMp (qdescEqL (q33_11 U) 𝐕))
+  have e : QThm S (clsEq (cdomCls W) 𝐕) := QThm.mp (QThm.mp e' (qiffMp (qdescUniv (q33_111 W))))
+    (qiffMp (qdescEqL (q33_111 W) 𝐕))
+  have f' : QThm S (descCls (𝐂 ʻ X) fun γ => clsEq γ 𝐕) := QThm.mp (QThm.mp q33_28 (QL.t3_27 _ _)) (QL.t3_27 _ _)
+  have f := QThm.mp f' (qiffMp (qdescEqL (q33_112 X) 𝐕))
+  have t : ∀ {α β : V a → QF V}, QThm S (clsEq α 𝐕) → QThm S (clsEq β 𝐕) → QThm S (clsEq α β) := fun h k =>
+    QThm.mp (qandI h k) (q20_24 _ _ _)
+  qandI (QThm.mp (t d e) (qiffMpr (qdescEq2 (q33_11 U) (q33_111 W))))
+    (qandI (QThm.mp (t e f) (qiffMpr (qdescEq2 (q33_111 W) (q33_112 X)))) f')
+
+/-- Line (1) of ✱33·24's Dem., `⊢ : ∃!D'R . ≡ . ∃̇!R`, for a relation R whose terms may be of two types: ✱33·24
+    contains C'R, and so is stated for one type. The steps are that line's: ✱33·13, ✱25·5. -/
+theorem qdomNonempty [Reducibility S] (R : V a → V b → QF V) :
+    QThm S (iff (descCls (𝐃 ʻ R) fun α => clsNonempty α) (relNonempty R)) :=
+  qiffTrans (qdescNonempty (q33_11 R)) (qiffTrans (q10_11_281 fun x => q33_13 R x) (qiffSymm (q25_5 R)))
+/-- Line (2), `⊢ : ∃!ᗡ'R . ≡ . ∃̇!R`, in the same way: ✱33·131, ✱11·23, ✱25·5. -/
+theorem qcdomNonempty [Reducibility S] (R : V a → V b → QF V) :
+    QThm S (iff (descCls (ᗡ ʻ R) fun β => clsNonempty β) (relNonempty R)) :=
+  qiffTrans (qdescNonempty (q33_111 R))
+    (qiffTrans (q10_11_281 fun y => q33_131 R y) (qiffTrans (q11_23 _) (qiffSymm (q25_5 R))))
+/-- `⊢ : D'R = Λ . ≡ . R = Λ̇` for a relation R whose terms may be of two types: ✱33·241 contains C'R, and so is stated
+    for one type. It is ✱33·241's own hint, Transp on ∃!D'R . ≡ . ∃̇!R (`qdomNonempty`, line (1) of
+    ✱33·24's Dem.), with ✱24·51 and ✱25·51. -/
+theorem qdomNull [Reducibility S] (R : V a → V b → QF V) :
+    QThm S (iff (descCls (𝐃 ʻ R) fun α => clsEq α Λ) (relEq R Λ̇)) :=
+  qiffTrans (qiffSymm (qdescNull (q33_11 R))) (qiffTrans (qiffNeg (qdomNonempty R)) (q25_51 R))
+/-- `⊢ : ᗡ'R = Λ . ≡ . R = Λ̇`, as `qdomNull`, from `qcdomNonempty`. -/
+theorem qcdomNull [Reducibility S] (R : V a → V b → QF V) :
+    QThm S (iff (descCls (ᗡ ʻ R) fun β => clsEq β Λ) (relEq R Λ̇)) :=
+  qiffTrans (qiffSymm (qdescNull (q33_111 R))) (qiffTrans (qiffNeg (qcdomNonempty R)) (q25_51 R))
+
 /-- ✱33·29 `⊢ . D'Λ̇ = ᗡ'Λ̇ = C'Λ̇ = Λ` [✱33·241 . ✱21·2], stated as ✱33·272 is; the print has D'Λ and ᗡ'Λ, without
-    the dots (the file header). ✱21·2, Λ̇ = Λ̇, is the last member of ✱33·241 for Λ̇, whose links (✱3·26, ✱3·27)
-    then give the three identities with Λ; the first two of the statement come from them by ✱20·24. -/
+    the dots (the file header). The other terms of the first Λ̇ and of the second may be of any types b and c, which the
+    print leaves open. ✱21·2, Λ̇ = Λ̇, is the last member of ✱33·241 for Λ̇, whose links then give the three
+    identities with Λ: for C'Λ̇ (✱3·27), and for D'Λ̇ and ᗡ'Λ̇ by the two steps of ✱33·241 that are about them alone
+    (`qdomNull`, `qcdomNull`). The first two of the statement come from them by ✱20·24. -/
 theorem q33_29 [Reducibility S] :
     QThm S (QF.and
-      (descCls (𝐃 ʻ (Λ̇ : V a → V a → QF V)) fun α => descCls (ᗡ ʻ (Λ̇ : V a → V a → QF V)) fun β => clsEq α β)
+      (descCls (𝐃 ʻ (Λ̇ : V a → V b → QF V)) fun α => descCls (ᗡ ʻ (Λ̇ : V c → V a → QF V)) fun β => clsEq α β)
       (QF.and
-        (descCls (ᗡ ʻ (Λ̇ : V a → V a → QF V)) fun β => descCls (𝐂 ʻ (Λ̇ : V a → V a → QF V)) fun γ => clsEq β γ)
+        (descCls (ᗡ ʻ (Λ̇ : V c → V a → QF V)) fun β => descCls (𝐂 ʻ (Λ̇ : V a → V a → QF V)) fun γ => clsEq β γ)
         (descCls (𝐂 ʻ (Λ̇ : V a → V a → QF V)) fun γ => clsEq γ Λ))) :=
-  let U : V a → V a → QF V := Λ̇
-  have h := q33_241 (S := S) U                                                    -- ✱33·241
-  have r := QThm.mp h (QL.t3_27 _ _)
-  have f := QThm.mp (q21_2 U) (qiffMpr (QThm.mp r (QL.t3_27 _ _)))                 -- ✱21·2
-  have e := QThm.mp f (qiffMpr (QThm.mp r (QL.t3_26 _ _)))
-  have d := QThm.mp e (qiffMpr (QThm.mp h (QL.t3_26 _ _)))
+  let U : V a → V b → QF V := Λ̇
+  let W : V c → V a → QF V := Λ̇
+  let X : V a → V a → QF V := Λ̇
+  have f := QThm.mp (q21_2 X) (qiffMpr (QThm.mp (QThm.mp (q33_241 X) (QL.t3_27 _ _)) (QL.t3_27 _ _)))
+                                                                                  -- ✱33·241.✱21·2
   have t : ∀ {α β : V a → QF V}, QThm S (clsEq α Λ) → QThm S (clsEq β Λ) → QThm S (clsEq α β) := fun h k =>
     QThm.mp (qandI h k) (q20_24 _ _ _)
-  have d' := QThm.mp d (qiffMp (qdescEqL (q33_11 U) Λ))
-  have e' := QThm.mp e (qiffMp (qdescEqL (q33_111 U) Λ))
-  have f' := QThm.mp f (qiffMp (qdescEqL (q33_112 U) Λ))
-  qandI (QThm.mp (t d' e') (qiffMpr (qdescEq2 (q33_11 U) (q33_111 U))))
-    (qandI (QThm.mp (t e' f') (qiffMpr (qdescEq2 (q33_111 U) (q33_112 U)))) f)
+  have d' := QThm.mp (QThm.mp (q21_2 U) (qiffMpr (qdomNull U))) (qiffMp (qdescEqL (q33_11 U) Λ))
+  have e' := QThm.mp (QThm.mp (q21_2 W) (qiffMpr (qcdomNull W))) (qiffMp (qdescEqL (q33_111 W) Λ))
+  have f' := QThm.mp f (qiffMp (qdescEqL (q33_112 X) Λ))
+  qandI (QThm.mp (t d' e') (qiffMpr (qdescEq2 (q33_11 U) (q33_111 W))))
+    (qandI (QThm.mp (t e' f') (qiffMpr (qdescEq2 (q33_111 W) (q33_112 X)))) f)
 
 /-! ## ✱33·3–✱33·352 -/
 

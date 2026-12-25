@@ -3193,7 +3193,7 @@
    "*20.15"
   ],
   "cited_unused": [],
-  "note": "the print has D'V and C'V, without the dot over V; stated as *33.272 is; takes [Reducibility S]",
+  "note": "the print has D'V and C'V, without the dot over V; stated as *33.272 is; V̇ relates terms of one type, and check_star33_28_three_types has it for three; takes [Reducibility S]",
   "fidelity": "pm-lines+extra",
   "pm_text": "dem",
   "tacit": [
@@ -3239,7 +3239,6 @@
   ],
   "extra_used": [
    "*3.27",
-   "*3.26",
    "*20.24",
    "*33.11",
    "*20.59",
@@ -3274,10 +3273,16 @@
    "*10.28",
    "*10.27",
    "*20.25",
-   "*20.15"
+   "*20.15",
+   "*33.13",
+   "*33.131",
+   "*25.5",
+   "*11.23",
+   "*24.51",
+   "*25.51"
   ],
   "cited_unused": [],
-  "note": "the print has D'Λ and converse-D'Λ, without the dot over Λ; stated as *33.272 is; takes [Reducibility S]",
+  "note": "the print has D'Λ and converse-D'Λ, without the dot over Λ; stated as *33.272 is; the other terms of the first Λ̇ and of the second may be of any types; takes [Reducibility S]",
   "fidelity": "pm-lines+extra",
   "pm_text": "hint",
   "tacit": [
@@ -3288,7 +3293,7 @@
    "definitions",
    "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)"
   ],
-  "reason": "The links of *33.241 are taken by *3.26 and *3.27. Two classes identical with the null-class are identical by *20.24. *33.11 gives the class that is put for D'Λ̇, *33.111 that for converse-D'Λ̇, *33.112 that for C'Λ̇. Among the helpers, with the propositions each brings beyond those named before it: qdescEqL: a class is put for the description in an identity with a class [*20.59, *20.57]; qdescEq2: classes are put for the two descriptions of an identity [*20.11, *4.2, *2.02, *4.11, *3.43, *4.39, *10.11, *10.21, *10.271, *4.3, *4.36, *10.281, *20.22, *3.3, *2.04, *3.22, *4.86, *20.21, *3.31, *10.23, *20.2, *20.13, *10.24, *12.1, *10.32, *10.28, *10.27, *20.25, *20.15]. Steps carried under an apparent variable inside a helper are under-exists glue.",
+  "reason": "The last link of *33.241, for C'Λ̇, is taken by *3.27. For D'Λ̇ and converse-D'Λ̇, whose Λ̇ may relate terms of two types, the steps of *33.241 that are about them alone are used (qdomNull, qcdomNull): *33.13 and *25.5 with *24.51 and *25.51, and *33.131 with *11.23. Two classes identical with the null-class are identical by *20.24. *33.11 gives the class that is put for D'Λ̇, *33.111 that for converse-D'Λ̇, *33.112 that for C'Λ̇. Among the helpers, with the propositions each brings beyond those named before it: qdescEqL: a class is put for the description in an identity with a class [*20.59, *20.57]; qdescEq2: classes are put for the two descriptions of an identity [*20.11, *4.2, *2.02, *4.11, *3.43, *4.39, *10.11, *10.21, *10.271, *4.3, *4.36, *10.281, *20.22, *3.3, *2.04, *3.22, *4.86, *20.21, *3.31, *10.23, *20.2, *20.13, *10.24, *12.1, *10.32, *10.28, *10.27, *20.25, *20.15]. Steps carried under an apparent variable inside a helper are under-exists glue.",
   "glue": [
    "*10.11",
    "*10.21",

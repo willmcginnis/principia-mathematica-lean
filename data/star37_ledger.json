@@ -7291,7 +7291,7 @@
   "cited_unused": [
    "*37.65"
   ],
-  "note": "the premise that kappa is extensional is not in the print; PM treats it as automatic (*20.11, p. 200); without it the statement is not a theorem for every Lean function kappa (not_qthm_star37_71_without_ext); Cnv'( ) has the identity as its scope; takes [Reducibility S]",
+  "note": "the premise that kappa is extensional is not in the print; PM treats it as automatic (*20.11, p. 200); without it the statement is not a theorem for every Lean function kappa (not_qthm_star37_71_without_ext); that some phi! gives kappa is enough (check_star37_71_given); Cnv'( ) has the identity as its scope; takes [Reducibility S]",
   "fidelity": "pm-lines+extra",
   "pm_text": "hint",
   "tacit": [
@@ -7385,7 +7385,7 @@
   "cited_unused": [
    "*37.65"
   ],
-  "note": "the premise that kappa is extensional is not in the print; PM treats it as automatic (*20.11, p. 200); without it the statement is not a theorem for every Lean function kappa (not_qthm_star37_711_without_ext); Cnv'( ) has the identity as its scope; takes [Reducibility S]",
+  "note": "the premise that kappa is extensional is not in the print; PM treats it as automatic (*20.11, p. 200); without it the statement is not a theorem for every Lean function kappa (not_qthm_star37_711_without_ext); that some phi! gives kappa is enough (check_star37_711_given); Cnv'( ) has the identity as its scope; takes [Reducibility S]",
   "fidelity": "pm-lines+extra",
   "pm_text": "hint",
   "tacit": [
@@ -7478,7 +7478,7 @@
   "cited_unused": [
    "*37.66"
   ],
-  "note": "the premise that kappa is extensional is not in the print; PM treats it as automatic (*20.11, p. 200); without it the statement is not a theorem for every Lean function kappa (not_qthm_star37_712_without_ext); takes [Reducibility S]",
+  "note": "the premise that kappa is extensional is not in the print; PM treats it as automatic (*20.11, p. 200); without it the statement is not a theorem for every Lean function kappa (not_qthm_star37_712_without_ext); that some phi! gives kappa is enough (check_star37_712_given); takes [Reducibility S]",
   "fidelity": "pm-lines+extra",
   "pm_text": "hint",
   "tacit": [
@@ -7571,7 +7571,7 @@
   "cited_unused": [
    "*37.66"
   ],
-  "note": "the premise that kappa is extensional is not in the print; PM treats it as automatic (*20.11, p. 200); without it the statement is not a theorem for every Lean function kappa (not_qthm_star37_713_without_ext); takes [Reducibility S]",
+  "note": "the premise that kappa is extensional is not in the print; PM treats it as automatic (*20.11, p. 200); without it the statement is not a theorem for every Lean function kappa (not_qthm_star37_713_without_ext); that some phi! gives kappa is enough (check_star37_713_given); takes [Reducibility S]",
   "fidelity": "pm-lines+extra",
   "pm_text": "hint",
   "tacit": [
