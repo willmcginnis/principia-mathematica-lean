@@ -15,7 +15,8 @@ import PM.KindEqualFactors
   `sorry`. PM's S and S' are `T` and `T'` in Lean, where S names the system, and PM's T and T' are `U` and `U'`.
 
   Types. P relates things of a kind k, Q things of a kind l, and R and the members M of (P ✱ Q)'R things of k to things
-  of l. (P ‖ Q)_✱ is ✱90·01 for a relation between such relations.
+  of l. (P ‖ Q)_✱ is ✱90·01 for a relation between such relations. In ✱95·33, ·351 and ·352 the letters among S, S', T
+  and T' that no hypothesis binds to P or Q have types of their own, m and n.
 
   Descriptions. (P ✱ Q)'R is R⃗'Y for the relation (P ‖ Q)_✱, and has the proposition for its scope. A proposition about
   it asserts that some φ! gives R (`qequiAt`).
@@ -65,7 +66,7 @@ end QF
 scoped infix:72 " ∗ₖ " => QF.symEqui
 open QF
 open Arg (Sym)
-variable {V : Ty → Type} {S : Sys V} {k l : Arg}
+variable {V : Ty → Type} {S : Sys V} {k l m n : Arg}
 
 /-! ## ✱95·1 to ✱95·24: the class (P ✱ Q)'R -/
 /-- P ✱ Q is sg'{(P ‖ Q)_✱}, as ✱95·01 has it. -/
@@ -260,9 +261,10 @@ theorem q95_32 [Reducibility S] (R : Sym V (.rel k l)) (P : Sym V (.rel k k)) (Q
       (symDesc (ᗡₖ ʻₖ R) fun α => symDesc (𝐃ₖ ʻₖ Q) fun β => α ⊂ₖ β)) (symDesc (𝐃ₖ ʻₖ P) fun α => symDesc
       (ᗡₖ ʻₖ P) fun β => α ⊂ₖ β)) (symDesc (𝐃ₖ ʻₖ R) fun α => symDesc (ᗡₖ ʻₖ P) fun β => α ⊂ₖ β)) (∃̇!ₖ R))
       (imp (symDesc ((P ∗ₖ Q) ʻₖ R) fun lam => M ∈ₖ lam) (∃̇!ₖ M))) := sorry
-/-- ✱95·33 `⊢ : ᗡ'R ⊂ B⃗'Q . ⊃ . ᗡ'(S | R | T) ⊂ T̆''B⃗'Q` -/
-theorem q95_33 [Reducibility S] (R : Sym V (.rel k l)) (Q : Sym V (.rel l l)) (T : Sym V (.rel k k))
-    (U : Sym V (.rel l l)) :
+/-- ✱95·33 `⊢ : ᗡ'R ⊂ B⃗'Q . ⊃ . ᗡ'(S | R | T) ⊂ T̆''B⃗'Q`. S may relate things of any type to those of R, and T those
+    of R to things of any type. -/
+theorem q95_33 [Reducibility S] (R : Sym V (.rel k l)) (Q : Sym V (.rel l l)) (T : Sym V (.rel m k))
+    (U : Sym V (.rel l n)) :
     QThm S (imp (symDesc (ᗡₖ ʻₖ R) fun α => symDesc (𝐁ₖ⃗ₖ ʻₖ Q) fun β => α ⊂ₖ β)
       (symDesc (ᗡₖ ʻₖ (T ❘ₖ R ❘ₖ U)) fun α => symDesc (𝐁ₖ⃗ₖ ʻₖ Q) fun β => α ⊂ₖ Ŭₖ ʻʻₖ β)) := sorry
 /-- ✱95·34 `⊢ : ᗡ'R ⊂ B⃗'Q . M ∈ (P ✱ Q)'R . ⊃ . (∃T) . T ∈ Potid'Q . ᗡ'M ⊂ T̆''B⃗'Q` [✱95·33·211] -/
@@ -277,17 +279,18 @@ theorem q95_35 [Reducibility S] (R : Sym V (.rel k l)) (P : Sym V (.rel k k)) (Q
     QThm S (imp (QF.and (QF.and (Q ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (ᗡₖ ʻₖ R) fun α => symDesc (𝐁ₖ⃗ₖ ʻₖ Q)
       fun β => α ⊂ₖ β)) (symDesc ((P ∗ₖ Q) ʻₖ R) fun lam => M ∈ₖ lam)) (symEx fun α => QF.and (α ∈ₖ 𝐠𝐞𝐧ʻQ)
       (symDesc (ᗡₖ ʻₖ M) fun β => β ⊂ₖ α))) := sorry
-/-- ✱95·351 `⊢ :. Q ∈ 1 → Cls . ᗡ'R ⊂ B⃗'Q . ⊃ : T, T' ∈ Potid'Q . ∃!ᗡ'(S | R | T) ∩ ᗡ'(S' | R | T') . ⊃ . T = T'` -/
-theorem q95_351 [Reducibility S] (R : Sym V (.rel k l)) (Q : Sym V (.rel l l)) (T T' : Sym V (.rel k k))
-    (U U' : Sym V (.rel l l)) :
+/-- ✱95·351 `⊢ :. Q ∈ 1 → Cls . ᗡ'R ⊂ B⃗'Q . ⊃ : T, T' ∈ Potid'Q . ∃!ᗡ'(S | R | T) ∩ ᗡ'(S' | R | T') . ⊃ . T = T'`. S
+    and S' may relate things of any two types to those of R. -/
+theorem q95_351 [Reducibility S] (R : Sym V (.rel k l)) (Q : Sym V (.rel l l)) (T : Sym V (.rel m k))
+    (T' : Sym V (.rel n k)) (U U' : Sym V (.rel l l)) :
     QThm S (imp (QF.and (Q ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (ᗡₖ ʻₖ R) fun α => symDesc (𝐁ₖ⃗ₖ ʻₖ Q) fun β => α ⊂ₖ β))
       (imp (QF.and (QF.and (symPotid Q fun lam => U ∈ₖ lam) (symPotid Q fun lam => U' ∈ₖ lam))
       (symDesc (ᗡₖ ʻₖ (T ❘ₖ R ❘ₖ U)) fun α => symDesc (ᗡₖ ʻₖ (T' ❘ₖ R ❘ₖ U')) fun β => ∃!ₖ (α ∩ₖ β)))
       (U =ₖ U'))) := sorry
 /-- ✱95·352 `⊢ :. P ∈ Cls → 1 . D'R ⊂ B⃗'P̆ . ⊃ : S, S' ∈ Potid'P . ∃!D'(S | R | T) ∩ D'(S' | R | T') . ⊃ . S = S'`
-    [Proof as in ✱95·351] -/
+    [Proof as in ✱95·351] T and T' may relate those of R to things of any two types. -/
 theorem q95_352 [Reducibility S] (R : Sym V (.rel k l)) (P : Sym V (.rel k k)) (T T' : Sym V (.rel k k))
-    (U U' : Sym V (.rel l l)) :
+    (U : Sym V (.rel l m)) (U' : Sym V (.rel l n)) :
     QThm S (imp (QF.and (P ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symDesc (𝐃ₖ ʻₖ R) fun α => symDesc (𝐁ₖ⃗ₖ ʻₖ P̆ₖ) fun β => α ⊂ₖ β))
       (imp (QF.and (QF.and (symPotid P fun lam => T ∈ₖ lam) (symPotid P fun lam => T' ∈ₖ lam))
       (symDesc (𝐃ₖ ʻₖ (T ❘ₖ R ❘ₖ U)) fun α => symDesc (𝐃ₖ ʻₖ (T' ❘ₖ R ❘ₖ U')) fun β => ∃!ₖ (α ∩ₖ β)))
