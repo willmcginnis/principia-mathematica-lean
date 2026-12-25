@@ -187,4 +187,56 @@ theorem qsubOneIff [Reducibility S] (lam : Sym V (.cls (.rel k l))) : QThm S (if
     (QF.and (lam ⊂ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (lam ⊂ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ))) :=
   qiffTrans (q10_11_271 fun _ => qiffTrans (qimpIffCongr (QL.t4_2 _) (q71_103 _)) (qiffSymm (QL.t4_76 _ _ _)))
     (q10_22 _ _)
+section Sides
+variable {H : QF V}
+/-- `(ᗡ'Q) ↿ P = (ᗡ'Q) ↿ P'`, for the class that ᗡ'Q is, follows from Q ∈ Cls → 1 . Q | P = Q | P', for any Q, P and
+    P'. -/
+theorem qcancelL [Reducibility S] (Q : Sym V (.rel k l)) (P P' : Sym V (.rel l m)) : QThm S (imp
+    (QF.and (Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (Q ❘ₖ P =ₖ Q ❘ₖ P')) (symCdomCls Q ↿ₖ P =ₖ symCdomCls Q ↿ₖ P')) :=
+  have back := fun X : Sym V (.rel l m) => qsyl (QL.t3_26 (Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (Q ❘ₖ P =ₖ Q ❘ₖ P'))
+    (qeqTransUnder (qeqTransUnder (qput (qsymEqSymm (qsym34_21 Q̆ₖ Q X)))
+      (qsyl (qprodCdom (S := S) Q) (Double.symRProd.2.1 _ _ X))) (qput (q50_61 (symCdomCls Q) X)))
+  qeqTransUnder (qturnUnder (back P)) (qeqTransUnder
+    (qsyl (QL.t3_27 _ _) ((Double.symRProd (S := S)).2.2 Q̆ₖ _ _)) (back P'))
+/-- Under H, `α ↿ R = R`, if H implies D'R ⊂ α, for the class that D'R is, and that some φ! gives R. -/
+theorem qlimAllDom [Reducibility S] {R : Sym V (.rel k l)} {α : Sym V (.cls k)} (hR : QThm S (imp H (symGiven R)))
+    (h : QThm S (imp H (symDomCls R ⊂ₖ α))) : QThm S (imp H (α ↿ₖ R =ₖ R)) :=
+  qrelEqUnder (qput (qgivenLimDom α R)) hR fun φ θ => qimpIffTransL (qiffTrans (qsym35_1 α R _ _) (QL.t4_3 _ _))
+    (qimpIffSymm (qsyl h (qsymDomIn R α φ θ)))
+/-- Under H, `A'X ⊂ B'Y`, if H implies FX ⊂ EY, that some φ! gives X and that some φ! gives Y, for the functions F and E
+    to which A and B belong. -/
+theorem qsubBothPut [Reducibility S] {A : Sym V (.rel (.cls k) m)} {F : Sym V m → Sym V (.cls k)} (hA : KRel S A F)
+    {B : Sym V (.rel (.cls k) n)} {E : Sym V n → Sym V (.cls k)} (hB : KRel S B E) {X : Sym V m} {Y : Sym V n}
+    (gX : QThm S (imp H (symGiven X))) (gY : QThm S (imp H (symGiven Y))) (h : QThm S (imp H (F X ⊂ₖ E Y))) :
+    QThm S (imp H (symDesc (A ʻₖ X) fun γ => symDesc (B ʻₖ Y) fun δ => γ ⊂ₖ δ)) :=
+  qmprIff h (hA.at2Under hB gX gY (fun _ => qextSubL _) fun _ => qextSubR _)
+/-- `s'A''λ ⊂ α . ⊃ : P ∈ λ . ⊃ . FP ⊂ α`, for the function F to which A belongs, any λ and α and the value P of a
+    variable. -/
+theorem qsideIn [Reducibility S] {A : Sym V (.rel (.cls k) j)} {F : Sym V j → Sym V (.cls k)} (hA : KRel S A F)
+    (lam : Sym V (.cls j)) (α : Sym V (.cls k)) (φ : V j.ty) :
+    QThm S (imp (sʻA ʻʻₖ lam ⊂ₖ α) (imp (Arg.app j φ ∈ₖ lam) (F (Arg.app j φ) ⊂ₖ α))) :=
+  qsyl (qiffMp (QThm.mp (hA.imgE lam) (q40_43 A lam α))) (qsyl (q10_1 _ φ)
+    (QThm.mp (hA.imp (Arg.app j φ) (qextSubL α)) (QL.t2_05 _ _ _)))
+/-- Under H, `ξ ⊂ ε`, if H implies ξ ⊂ α and α ⊂ δ, for an ε that is α ∩ δ and any ξ, α and δ. -/
+theorem qsubMeet [Reducibility S] {ξ α δ ε : Sym V (.cls k)} (a : QThm S (imp H (ξ ⊂ₖ α)))
+    (b : QThm S (imp H (α ⊂ₖ δ))) (e : QThm S (ε =ₖ α ∩ₖ δ)) : QThm S (imp H (ξ ⊂ₖ ε)) :=
+  qmprIff (qsyl (qcomp a (qsyl (qcomp a b) (qsym22_44 ξ α δ))) (qiffMp (qsym22_45 ξ α δ)))
+    (qput (QThm.mp e (qextSubR ξ _ _)))
+/-- Under H, `ᗡ'(Q | P) ⊂ δ`, if H implies ᗡ'P ⊂ δ, for the classes that ᗡ'(Q | P) and ᗡ'P are and any Q, P and δ. -/
+theorem qprodSubCdom [Reducibility S] (Q : Sym V (.rel k l)) {P : Sym V (.rel l m)} {δ : Sym V (.cls m)}
+    (h : QThm S (imp H (symCdomCls P ⊂ₖ δ))) : QThm S (imp H (symCdomCls (Q ❘ₖ P) ⊂ₖ δ)) :=
+  qmprIff (qsyl (qcomp (qput (qsym37_16 P (symCdomCls Q))) h) (qsym22_44 _ _ _))
+    (qput (QThm.mp (qsym37_32c Q P) (qextSubL δ _ _)))
+/-- Under H, `A ↾ λ ∈ (A''λ) s̄m̄ λ`, if H implies `P, P' ∈ λ . ⊃ : FP = FP' . ≡ . P = P'`, for the function F to which
+    A belongs and a λ that some φ! gives. -/
+theorem qsameCorr [Reducibility S] {A : Sym V (.rel m j)} {F : Sym V j → Sym V m} (hA : KRel S A F)
+    {lam : Sym V (.cls j)} (hlam : QThm S (symGiven lam)) (h : ∀ φ θ, QThm S (imp H (imp
+      (QF.and (Arg.app j φ ∈ₖ lam) (Arg.app j θ ∈ₖ lam))
+      (iff (F (Arg.app j φ) =ₖ F (Arg.app j θ)) (Arg.app j φ =ₖ Arg.app j θ))))) :
+    QThm S (imp H (A ↾ₖ lam ∈ₖ (A ʻʻₖ lam) 𝐬𝐦̄ₖ lam)) :=
+  qsyl (qsyl (q10_11_21 fun φ => q10_11_21 fun θ => qsyl (h φ θ) (QThm.mp (qiffLeft
+      (((hA.is ((Arg.isKind j).red_p φ))).at2 (hA.is ((Arg.isKind j).red_p θ))
+        (fun _ => Kind.ext_eqL (Arg.isKind _) _) fun _ => Kind.ext_eqR (Arg.isKind _) _)) (QL.t2_05 _ _ _)))
+    (q73_28 A hlam)) (QL.t3_27 _ _)
+end Sides
 end PM
