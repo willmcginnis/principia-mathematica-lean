@@ -161,7 +161,7 @@ leaves tacit), `pm-lines+extra` that it also uses at least one that PM does not 
 propositions in each that are proved as rules (✱20·62, ✱20·633, ✱21·62, ✱21·633, all `pm-lines`), less ✱20·59.
 ✱20·631, ✱20·632, ✱21·631 and ✱21·632 concern significance and are built into the syntax, so they are not counted.
 ✱20·4, ✱20·41, ✱21·4 and ✱21·41 use classes of classes (✱20·03, ✱20·08, ✱20·081, ✱21·03, ✱21·08–✱21·083), built
-as printed. Not done: ✱14·3 as printed; ✱30 onward (✱22–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62 and ✱70–✱73, proved after this row's commit `27b4f85`, are not
+as printed. Not done: ✱14·3 as printed; ✱30 onward (✱22–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62 and ✱70–✱74, proved after this row's commit `27b4f85`, are not
 counted in the row: [PROGRESS.md](PROGRESS.md)); whether, with comprehension and without reducibility, the matrix
 style with the p. 55 reading proves p. 171 (1)'s existential (in that system no two styles of predicativity prove the
 same formulas at every variable family, as schemas uniform in the variable family show: `styles_not_equiv`,
