@@ -1,9 +1,8 @@
 # Statement mutation: are statements tied to their proofs and to PM?
 
-A *mutant* is a statement with one change. The check rejected all 26,284 mutants of 2,469 statements against their original
-proof terms, and none was undecided ([Results](#results)). The last full run had 24,838 of them, of 2,281 statements. The other
-1,446 are of ✱72 and ✱73, which came after it and were checked alone. From ✱9 on this check makes no comparison with PM's text
-([below](#what-this-says-about-the-tie-to-pms-text)).
+A *mutant* is a statement with one change. The check rejected all 26,284 mutants of 2,469 statements against their
+original proof terms, and none was undecided ([Results](#results)). From ✱9 on this check makes no comparison with PM's
+text ([below](#what-this-says-about-the-tie-to-pms-text)).
 
 There are two commands ([How to run](#how-to-run), [Where it runs](#where-it-runs)):
 
@@ -492,9 +491,8 @@ module. In quick and full one that
 `scripts/mutation/expected.json` does not list under `undecided` makes the run fail, and so does, in `--full`,
 one listed there that is decided after all.
 
-**There are none**: 24,838 mutants and 2,281 controls of ✱1–✱5, ✱9–✱62, ✱70 and ✱71 are all decided, and so are the 1,446
-mutants and 188 controls of ✱72 and ✱73, and the list is empty (MEASURED, the full run on `cf35e1e` and a run on the two chapters
-alone, [Results](#results)).
+**There are none**: 26,284 mutants and 2,469 controls of ✱1–✱5, ✱9–✱62 and ✱70–✱73 are all decided, and the list is empty
+(MEASURED, the full run on `eadb13e`, [Results](#results)).
 
 What stops the kernel:
 
@@ -522,8 +520,9 @@ and do not use up the steps of the next one.
 
 ## Results
 
-The last full run is on the Lean code and scripts of `cf35e1e`, with ✱1–✱5, ✱9–✱62, ✱70 and ✱71. It exited 0, "statement
-mutation: no unexpected finding":
+The last full run is on the Lean code and scripts of `eadb13e`, with ✱1–✱5, ✱9–✱62 and ✱70–✱73. It was made for release
+14.0.0, whose Lean code differs from that commit in comments only. It exited 0, "statement mutation: no unexpected
+finding":
 
 | | Statements | Mutants | Rejected by the proof term | Accepted | Not decided |
 |---|---|---|---|---|---|
@@ -536,21 +535,27 @@ mutation: no unexpected finding":
 | ✱62 | 28 | 73 | 73 | 0 | 0 |
 | ✱70 | 43 | 341 | 341 | 0 | 0 |
 | ✱71 | 139 | 1032 | 1032 | 0 | 0 |
+| ✱72 | 114 | 841 | 841 | 0 | 0 |
+| ✱73 | 74 | 605 | 605 | 0 | 0 |
 
-The rows up to ✱62 have the counts of release 12.0.0's full run. Part 1 finds none of 8554 hypotheses unused in 7362
-theorems. It compiled 1135 copies, each with one hypothesis replaced by `True` or one class argument removed (883 in
-tactic proofs, 252 sampled from term proofs), and none is accepted; 279 hypotheses cannot be edited in the source. An
-earlier full run for release 13.0.0 had accepted one copy: the helper theorem `full_total` of PM/Types/TrueByShape.lean had
-a hypothesis that its proof handed on to itself and used nowhere else. It has been taken out. Of the ✱1–✱5 scripts, all
-193 controls compile, and none of 1155 tautological mutants and 439 others does. 58 numbered theorems with a suffix or in
-a namespace of their own are not taken. The run took 3589 s with 4 jobs, 1625 s of it in the meta-program, on a machine
-doing other work.
+The rows up to ✱71 have the counts of release 13.0.0's full run. Part 1 finds none of 9375 hypotheses unused in 7964
+theorems. It compiled 1233 copies, each with one hypothesis replaced by `True` or one class argument removed (949 in
+tactic proofs, 284 sampled from term proofs), and none is accepted; 288 hypotheses cannot be edited in the source. Of the
+✱1–✱5 scripts, all 193 controls compile, and none of 1155 tautological mutants and 439 others does. 58 numbered theorems
+with a suffix or in a namespace of their own are not taken. The run took 4056 s with 4 jobs, 1402 s of it in the
+meta-program, on a machine doing other work.
 
-The files on classes of p. 60, the map of ✱30 to ✱38, and PM/Types/, on typical ambiguity and on significance, that of ✱63 to
-✱65 included, have no statement that Part 2 takes. Part 1 takes their theorems. For release 11.0.0 the search for a hypothesis in a proof
-was changed: a subterm that occurs at many places is searched once. In the proofs of that map subterms are repeated so
-often that the quick run took 727 s without the change, and 31 s with it, on a machine doing other work. The 7519
-records of the two runs are the same but for their times.
+The files on classes of p. 60, the map of ✱30 to ✱38, and PM/Types/, on typical ambiguity, on significance, that of ✱63 to
+✱65 included, and on type indices, have no statement that Part 2 takes. Part 1 takes their theorems. For release 11.0.0
+the search for a hypothesis in a proof was changed: a subterm that occurs at many places is searched once. In the proofs
+of that map subterms are repeated so often that the quick run took 727 s without the change, and 31 s with it, on a
+machine doing other work. The 7519 records of the two runs are the same but for their times.
+
+The full run of release 13.0.0 is on `cf35e1e`, without ✱72, ✱73 and PM/Types/IndexArithmetic.lean: 7362 theorems with
+8554 hypotheses, 1135 such copies, and 24,838 mutants of 2,281 statements. It took 3589 s with 4 jobs, 1625 s of it in the
+meta-program. An earlier run for that release had accepted one copy: the helper theorem `full_total` of
+PM/Types/TrueByShape.lean had a hypothesis that its proof handed on to itself and used nowhere else. It has been taken
+out.
 
 The full run of release 12.0.0 is on `86fe081`, without ✱70, ✱71 and the files on ✱63 to ✱65: 6755 theorems with
 7690 hypotheses, 1034 such copies, and 23,465 mutants of 2,099 statements. It took 2583 s with 8 jobs, 912 s of it in the
@@ -635,12 +640,8 @@ on ✱55 alone, comparing directly, did not finish on seven (✱55·232, ✱55·
 ✱60, ✱61 and ✱62 were first run alone, on normal forms, before the full run at the head of this section, which has the same
 numbers of statements and mutants for them, and the same verdicts.
 
-✱70 and ✱71 too were first run alone in this way, before that full run, with the same numbers and the same verdicts.
-
-✱72 and ✱73 came after that full run. The comparison with the proof term was run on them alone, on normal forms: 114
-statements and 841 mutants of ✱72, and 74 statements and 605 mutants of ✱73. All were rejected and none was undecided. The
-term analysis of Part 1, on the whole library with them and with PM/Types/IndexArithmetic.lean, finds none of 9375
-hypotheses unused in 7964 theorems.
+✱70 and ✱71, and then ✱72 and ✱73, were first run alone in this way too, before that full run, with the same numbers and the
+same verdicts.
 
 Mutants by operator, with the number that are tautologies:
 
@@ -742,7 +743,7 @@ No fidelity problem was found.
 
 ```
 python3 scripts/mutation/mutate.py --quick   # 31 s in release 11.0.0, on a machine doing other work; in tests/run_all.sh
-python3 scripts/mutation/mutate.py --full    # about 60 minutes with 4 jobs, see Results (--jobs N); in scripts/release_check.sh
+python3 scripts/mutation/mutate.py --full    # about 68 minutes with 4 jobs, see Results (--jobs N); in scripts/release_check.sh
 python3 scripts/mutation/mutate.py --compare-methods [--modules M,…] [--only D,…] [--skip D,…]
 ```
 
@@ -782,7 +783,7 @@ normal forms' step counts (`normalStepsMax`) in the 13 statement records, and th
 the audit's node count (`auditNodes`, 0 under `direct`) in the timing record (10 s and 9 s; [measured
 code](#measured-code)).
 
-`--full` runs everything above. Its time with ✱71 is given under [Results](#results). With ✱1–✱25, comparing on
+`--full` runs everything above. Its time with ✱73 is given under [Results](#results). With ✱1–✱25, comparing on
 normal forms, it measured 703 s, 11 min 43 s,
 with `--jobs 8` (the default on an 8-core machine; [measured code](#measured-code)), on a machine doing
 nothing else. These are the figures of one run, not a bound:

@@ -135,10 +135,11 @@ The new page [docs/TYPE_INDICES.md](docs/TYPE_INDICES.md) has the results. They 
 
 ### Other changes, and what is not done
 
-- **The check by changed statements** ([docs/STATEMENT_MUTATION.md](docs/STATEMENT_MUTATION.md)). ✱72 and ✱73 were checked by themselves: all
-  1,446 changed statements ("mutants") of their 188 statements were rejected, and none was left undecided. The last full run, on
-  `cf35e1e`, was made without them. PM/Types/IndexArithmetic.lean has no statement that is changed for the mutants. The quick run finds
-  none of 9,375 hypotheses unused in the 7,964 theorems of the whole library.
+- **The check by changed statements** ([docs/STATEMENT_MUTATION.md](docs/STATEMENT_MUTATION.md)). The full run, on `eadb13e`, rejected all
+  26,284 changed statements ("mutants") of the 2,469 statements that the check takes, 1,446 mutants of the 188 statements of ✱72 and ✱73
+  among them, and left none undecided. After that commit only comments change in the Lean code. PM/Types/IndexArithmetic.lean has no
+  statement that is changed for the mutants. The run finds none of 9,375 hypotheses unused in 7,964 theorems. It compiled 1,233 copies,
+  each with one hypothesis replaced by `True` or one class argument removed, and none is accepted.
 - **docs/VERIFICATION.md names a new result of the companion project** proof-checking-across-foundations: "With ten times the usual work
   budget `proved-core verify` says yes, at the bound 4, to one file with 7,190 of the 7,235 theorems of release 12.0.0. All 1,844 numbered
   propositions of volume I that this release proves, by its own count, are in it." The page says what a yes gives and what it does not.
