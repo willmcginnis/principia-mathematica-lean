@@ -2,7 +2,8 @@ import PM.KindProductSteps
 /-!
   Classes that are hereditary with respect to a relation, for things of any kind: R̆''μ ⊂ μ, "if successors of μ's (with
   respect to R) are μ's" (p. 570), and the like with R for R̆. The proofs of ✱90 and of the later numbers of Section E
-  use them. No sign of ✱90 to ✱97 occurs, and no proposition of PM has its number here.
+  use them. At the end stand propositions of ✱33, ✱34 and ✱37 that these numbers cite and that the earlier files have
+  for terms only. No sign of ✱90 to ✱97 occurs, and no proposition of PM has its number here.
 -/
 namespace PM
 open QF
@@ -89,4 +90,44 @@ theorem KRel.here [Reducibility S] {R : Sym V (.rel l k)} {F : Sym V k → Sym V
   qgivenImp (G := fun X => symHolds (F X) R X) (fun X Y => qimpIffTrans (qsyl (h.1.2 X Y) (qextHoldsL R X _ _))
     (qextHoldsR R (F Y) X Y)) (fun φ => QThm.mp ((Arg.isKind l).reflX (h.1.1 _))
       (qiffMpr (h.val _ ((Arg.isKind k).red_p φ)))) X
+
+/-! ## Propositions of ✱33, ✱34 and ✱37 for things of any kind, for the classes and relations that the signs are -/
+/-- D'(R | T) ⊂ D'R (✱34·36). For ᗡ' it is `qprodCdomIn`. -/
+theorem qprodDomIn [Reducibility S] {j : Arg} (R : Sym V (.rel j k)) (T : Sym V (.rel k l)) :
+    QThm S (symDomCls (R ❘ₖ T) ⊂ₖ symDomCls R) :=
+  q10_11 fun _ => qexOut (qiffMp (qsym33_13 _ _)) fun _ =>
+    qprodOut (QL.t3_27 _ _) fun _ => qdomHas (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _))
+/-- C'P ⊂ C'Q under H, if P ⪽ Q under H (✱33·265). -/
+theorem qfieldMono [Reducibility S] {P Q : Sym V (.rel k k)} (h : QThm S (imp H (P ⪽ₖ Q))) :
+    QThm S (imp H (symFldCls P ⊂ₖ symFldCls Q)) :=
+  q10_11_21 fun _ => qded (qexOut (qsyl (QL.t3_27 _ _) (qiffMp (qsym33_132 P _))) fun _ =>
+    qorOut (QL.t3_27 _ _) (qfieldLeft (qrSubTake (qweak (qweak (qweak h))) (QL.t3_27 _ _)))
+      (qfieldRight (qrSubTake (qweak (qweak (qweak h))) (QL.t3_27 _ _))))
+/-- R | (P ⊍ Q) = R | P ⊍ R | Q (✱34·25), -/
+theorem qprodSumR [Reducibility S] {j : Arg} (R : Sym V (.rel j k)) (P Q : Sym V (.rel k l)) :
+    QThm S (R ❘ₖ (P ⊍ₖ Q) =ₖ R ❘ₖ P ⊍ₖ R ❘ₖ Q) :=
+  qsymEqRI (qgivenRProd _ _) (qgivenRUnion _ _) fun _ _ => qiffTrans (qiffTrans (qsym34_1 _ _ _ _)
+    (qiffTrans (q10_11_281 fun _ => qiffTrans (qandCongrR _ (qsym23_34 P Q _ _)) (QL.t4_4 _ _ _))
+      (qiffSymm (q10_42 _ _))))
+    (qiffSymm (qiffTrans (qsym23_34 _ _ _ _) (qorIffCongr (qsym34_1 _ _ _ _) (qsym34_1 _ _ _ _))))
+/-- and (P ⊍ Q) | R = P | R ⊍ Q | R (✱34·26). -/
+theorem qprodSumL [Reducibility S] {j : Arg} (P Q : Sym V (.rel j k)) (R : Sym V (.rel k l)) :
+    QThm S ((P ⊍ₖ Q) ❘ₖ R =ₖ P ❘ₖ R ⊍ₖ Q ❘ₖ R) :=
+  qsymEqRI (qgivenRProd _ _) (qgivenRUnion _ _) fun _ _ => qiffTrans (qiffTrans (qsym34_1 _ _ _ _)
+    (qiffTrans (q10_11_281 fun _ => qiffTrans (qandCongrL _ (qsym23_34 P Q _ _)) (qiffTrans (QL.t4_3 _ _)
+      (qiffTrans (QL.t4_4 _ _ _) (qorIffCongr (QL.t4_3 _ _) (QL.t4_3 _ _))))) (qiffSymm (q10_42 _ _))))
+    (qiffSymm (qiffTrans (qsym23_34 _ _ _ _) (qorIffCongr (qsym34_1 _ _ _ _) (qsym34_1 _ _ _ _))))
+/-- (P ⊍ Q)''α = P''α ∪ Q''α (✱37·221). -/
+theorem qimgSum [Reducibility S] (P Q : Sym V (.rel k l)) (α : Sym V (.cls l)) :
+    QThm S ((P ⊍ₖ Q) ʻʻₖ α =ₖ P ʻʻₖ α ∪ₖ Q ʻʻₖ α) :=
+  qsymEqI (qsymGivenImg _ _) (qgivenUnion _ _) fun _ => qiffTrans (qiffTrans (qsym37_1 _ _ _)
+    (qiffTrans (q10_11_281 fun _ => qiffTrans (qandCongrR _ (qsym23_34 P Q _ _)) (QL.t4_4 _ _ _))
+      (qiffSymm (q10_42 _ _))))
+    (qiffSymm (qiffTrans (qsym22_34 _ _ _) (qorIffCongr (qsym37_1 _ _ _) (qsym37_1 _ _ _))))
+/-- The things that have P | Q to z are P''Q⃗'z, for the classes (✱37·302). -/
+theorem qreferentsProd [Reducibility S] {j : Arg} (P : Sym V (.rel j k)) (Q : Sym V (.rel k l)) (z : Sym V l) :
+    QThm S (symRefCls (P ❘ₖ Q) z =ₖ P ʻʻₖ symRefCls Q z) :=
+  qsymEqI ((qkfunReferents _).1 z) (qsymGivenImg _ _) fun _ => qiffTrans (qmemReferents _ _ z) (qiffTrans
+    (qsym34_1 P Q _ z) (qiffSymm (qiffTrans (qsym37_1 P _ _) (q10_11_281 fun _ => qiffTrans
+      (qandCongrL _ (qmemReferents Q _ z)) (QL.t4_3 _ _)))))
 end PM
