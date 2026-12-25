@@ -1031,4 +1031,413 @@ theorem check_star74_761_whole_hp [Reducibility S] (Q : Sym V (.rel j k)) (R : S
     (iff (Q ❘ₖ P ❘ₖ R =ₖ Q ❘ₖ P' ❘ₖ R) (P =ₖ P'))) :=
   qsyl (qandMono (qandMono (qandMono (qandMono (QL.t3_26 _ _) (QL.t2_08 _)) (QL.t2_08 _)) (QL.t2_08 _)) (QL.t2_08 _))
     (q74_761 Q R P P')
+section CounterModels
+/-- the kind of the classes of individuals -/
+local notation "cl" => Arg.cls (Arg.ind Ty.ind)
+/-- ✱74·11 is not a theorem for every Lean function R of the type of a relation between classes, in any system: at β =
+    Λ the right member holds, and the left, which is about ᗡ'R, asserts that some φ! gives R. -/
+theorem not_qthm_star74_11_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (R : Sym tagModel.den (.rel cl cl)) (β : Sym tagModel.den (.cls cl)),
+      QThm S (iff (QF.and (R ↾ₖ β ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (ᗡₖ ʻₖ R) fun γ => β ⊂ₖ γ)) (E‼ₖ R ʻʻ β)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (QThm.mp (q10_11 fun φ => QThm.mp (qsym24_105 (Arg.app cl φ)) (QL.t2_21 _ _))
+      (qiffMpr (qthm_withRed (h taggedRel Λₖ)))) (qsyl (QL.t3_27 _ _) (qcdomGiven _ _)))
+/-- The same for ✱74·12. -/
+theorem not_qthm_star74_12_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (R : Sym tagModel.den (.rel cl cl)) (β : Sym tagModel.den (.cls cl)),
+      QThm S (iff (QF.and (R ↾ₖ β ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (ᗡₖ ʻₖ R) fun γ => β ⊂ₖ γ))
+          (symAll fun y => symAll fun z => imp (QF.and (y ∈ₖ β) (z ∈ₖ β))
+          (iff (symDesc (R ʻₖ y) fun u => symDesc (R ʻₖ z) fun v => u =ₖ v) (y =ₖ z)))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (QThm.mp
+      (q10_11 fun φ => q10_11 fun _ => qsyl (QL.t3_26 _ _) (QThm.mp (qsym24_105 (Arg.app cl φ)) (QL.t2_21 _ _)))
+      (qiffMpr (qthm_withRed (h taggedRel Λₖ)))) (qsyl (QL.t3_27 _ _) (qcdomGiven _ _)))
+/-- ✱74·15 is not a theorem for every Lean function Q of the type of a relation between classes, in any system: if no
+    φ! gives Q, then Q ↾ λ holds between no two things, the hypothesis holds at λ = Q̆''κ, and the consequent, which
+    is about D'Q, asserts that one does. -/
+theorem not_qthm_star74_15_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (Q : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl)) (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (QF.and (Q ↾ₖ lam ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (lam =ₖ Q̆ₖ ʻʻₖ κ))
+          (symDesc (𝐃ₖ ʻₖ Q) fun γ => κ ∩ₖ γ =ₖ Q ʻʻₖ lam)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (qneedImp (qthm_withRed (h taggedRel Λₖ (taggedRel̆ₖ ʻʻₖ Λₖ))) (qdomGiven _ _)
+      (qcomp (qoneL (qoneEmpty (qgivenLimCdom _ _) fun _ _ => QThm.mp
+      (qsyl (qiffMp (qsym35_101 taggedRel _ _ _)) (qsyl (QL.t3_26 _ _) (qholdsGivenM _ _ _))) (QL.t2_16 _ _)))
+      (qput ((Arg.isKind _).reflX (qsymGivenImg _ _)))))
+/-- The same for ✱74·151, at κ = Q''λ, with κ ↿ Q and ᗡ'Q. -/
+theorem not_qthm_star74_151_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (Q : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl)) (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (QF.and (κ ↿ₖ Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (κ =ₖ Q ʻʻₖ lam))
+          (symDesc (ᗡₖ ʻₖ Q) fun γ => lam ∩ₖ γ =ₖ Q̆ₖ ʻʻₖ κ)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (qneedImp (qthm_withRed (h taggedRel (taggedRel ʻʻₖ Λₖ) Λₖ)) (qcdomGiven _ _)
+      (qcomp (qoneR (qoneEmpty (qgivenLimDom _ _) fun _ _ => QThm.mp
+      (qsyl (qiffMp (qsym35_1 _ taggedRel _ _)) (qsyl (QL.t3_27 _ _) (qholdsGivenM _ _ _))) (QL.t2_16 _ _)))
+      (qput ((Arg.isKind _).reflX (qsymGivenImg _ _)))))
+/-- ✱74·16 is not a theorem for every Lean function κ of the type of a class of classes, in any system: at Q = Λ̇ and
+    λ = Q̆''κ, if no φ! gives κ, then κ ⊂ D'Q, and the consequent asserts that one does. -/
+theorem not_qthm_star74_16_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (Q : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl)) (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (QF.and (QF.and (Q ↾ₖ lam ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (𝐃ₖ ʻₖ Q) fun γ => κ ⊂ₖ γ)) (lam =ₖ Q̆ₖ ʻʻₖ κ))
+          (κ =ₖ Q ʻʻₖ lam)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedImp (qthm_withRed (h Λ̇ₖ taggedCls (Λ̇ₖ̆ₖ ʻʻₖ taggedCls))) (qeqGivenL _ _)
+      (qcomp (qcomp (qput (QThm.mp qnullOne.1 (q71_26 _ _))) (qoffSides _).1)
+      (qput ((Arg.isKind _).reflX (qsymGivenImg _ _)))))
+/-- The same for ✱74·161 and λ, at κ = Q''λ. -/
+theorem not_qthm_star74_161_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (Q : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl)) (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (QF.and (QF.and (κ ↿ₖ Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symDesc (ᗡₖ ʻₖ Q) fun γ => lam ⊂ₖ γ)) (κ =ₖ Q ʻʻₖ lam))
+          (lam =ₖ Q̆ₖ ʻʻₖ κ)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedImp (qthm_withRed (h Λ̇ₖ (Λ̇ₖ ʻʻₖ taggedCls) taggedCls)) (qeqGivenL _ _)
+      (qcomp (qcomp (qput (QThm.mp qnullOne.2.1 (q71_261 _ _))) (qoffSides _).2)
+      (qput ((Arg.isKind _).reflX (qsymGivenImg _ _)))))
+/-- The same as for ✱74·16, for ✱74·17. -/
+theorem not_qthm_star74_17_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (Q : Sym tagModel.den (.rel cl cl)) (κ : Sym tagModel.den (.cls cl)),
+      QThm S (imp (QF.and (Q ↾ₖ (Q̆ₖ ʻʻₖ κ) ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (𝐃ₖ ʻₖ Q) fun γ => κ ⊂ₖ γ))
+          (κ =ₖ Q ʻʻₖ Q̆ₖ ʻʻₖ κ)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedImp (qthm_withRed (h Λ̇ₖ taggedCls)) (qeqGivenL _ _)
+      (qcomp (qput (QThm.mp qnullOne.1 (q71_26 _ _))) (qoffSides _).1))
+/-- The same as for ✱74·161, for ✱74·171. -/
+theorem not_qthm_star74_171_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (Q : Sym tagModel.den (.rel cl cl)) (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (QF.and ((Q ʻʻₖ lam) ↿ₖ Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symDesc (ᗡₖ ʻₖ Q) fun γ => lam ⊂ₖ γ))
+          (lam =ₖ Q̆ₖ ʻʻₖ Q ʻʻₖ lam)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedImp (qthm_withRed (h Λ̇ₖ taggedCls)) (qeqGivenL _ _)
+      (qcomp (qput (QThm.mp qnullOne.2.1 (q71_261 _ _))) (qoffSides _).2))
+/-- ✱74·26 is not a theorem for every Lean function α of the type of a class of classes, in any system: at Q = Λ̇ and
+    β = Q̆''α, if no φ! gives α, then the left member holds, and the right asserts that one does. -/
+theorem not_qthm_star74_26_without_given_α (S : Sys tagModel.den) :
+    ¬ ∀ (Q : Sym tagModel.den (.rel cl cl)) (α : Sym tagModel.den (.cls cl)) (β : Sym tagModel.den (.cls cl)),
+      QThm S (iff (QF.and (QF.and (Q ↾ₖ β ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (𝐃ₖ ʻₖ Q) fun γ => α ⊂ₖ γ)) (β =ₖ Q̆ₖ ʻʻₖ α))
+          (QF.and (QF.and (α ↿ₖ Q ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (ᗡₖ ʻₖ Q) fun γ => β ⊂ₖ γ)) (α =ₖ Q ʻʻₖ β))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedImp (qiffMp (qthm_withRed (h Λ̇ₖ taggedCls (Λ̇ₖ̆ₖ ʻʻₖ taggedCls))))
+      (qsyl (QL.t3_27 _ _) (qeqGivenL _ _)) (qcomp
+      (qcomp (qput (QThm.mp qnullOne.2.2 (qlimBoth _ _))) (qoffSides _).1)
+      (qput ((Arg.isKind _).reflX (qsymGivenImg _ _)))))
+/-- The same for β, at α = Q''β, with left and right interchanged. -/
+theorem not_qthm_star74_26_without_given_β (S : Sys tagModel.den) :
+    ¬ ∀ (Q : Sym tagModel.den (.rel cl cl)) (α : Sym tagModel.den (.cls cl)) (β : Sym tagModel.den (.cls cl)),
+      QThm S (iff (QF.and (QF.and (Q ↾ₖ β ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (𝐃ₖ ʻₖ Q) fun γ => α ⊂ₖ γ)) (β =ₖ Q̆ₖ ʻʻₖ α))
+          (QF.and (QF.and (α ↿ₖ Q ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (ᗡₖ ʻₖ Q) fun γ => β ⊂ₖ γ)) (α =ₖ Q ʻʻₖ β))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedImp (qiffMpr (qthm_withRed (h Λ̇ₖ (Λ̇ₖ ʻʻₖ taggedCls) taggedCls)))
+      (qsyl (QL.t3_27 _ _) (qeqGivenL _ _)) (qcomp
+      (qcomp (qput (QThm.mp qnullOne.2.2 (qlimBothDom _ _))) (qoffSides _).2)
+      (qput ((Arg.isKind _).reflX (qsymGivenImg _ _)))))
+/-- ✱74·27 is not a theorem for every Lean function Q of the type of a relation between classes, in any system: at β =
+    Λ the left member holds, and the right, which is about ᗡ'Q, asserts that some φ! gives Q. -/
+theorem not_qthm_star74_27_without_given_Q (S : Sys tagModel.den) :
+    ¬ ∀ (Q : Sym tagModel.den (.rel cl cl)) (β : Sym tagModel.den (.cls cl)),
+      QThm S (iff (QF.and (Q ↾ₖ β ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (β =ₖ Q̆ₖ ʻʻₖ Q ʻʻₖ β))
+          (QF.and ((Q ʻʻₖ β) ↿ₖ Q ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (ᗡₖ ʻₖ Q) fun γ => β ⊂ₖ γ))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (QThm.mp
+      (qandI (qlimNull taggedRel) (qsymEqSymm (qsymEqTrans (QThm.mp (qsym37_29 taggedRel) (qmapImg taggedRel̆ₖ _ _))
+      (qsym37_29 taggedRel̆ₖ)))) (qiffMp (qthm_withRed (h taggedRel Λₖ)))) (qsyl (QL.t3_27 _ _) (qcdomGiven _ _)))
+/-- ✱74·27 is not a theorem for every Lean function β of the type of a class of classes, in any system: at Q = Λ̇, if
+    no φ! gives β, then the right member holds, and the left asserts that one does. -/
+theorem not_qthm_star74_27_without_given_β (S : Sys tagModel.den) :
+    ¬ ∀ (Q : Sym tagModel.den (.rel cl cl)) (β : Sym tagModel.den (.cls cl)),
+      QThm S (iff (QF.and (Q ↾ₖ β ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (β =ₖ Q̆ₖ ʻʻₖ Q ʻʻₖ β))
+          (QF.and ((Q ʻʻₖ β) ↿ₖ Q ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (ᗡₖ ʻₖ Q) fun γ => β ⊂ₖ γ))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedImp (qiffMpr (qthm_withRed (h Λ̇ₖ taggedCls))) (qsyl (QL.t3_27 _ _) (qeqGivenL _ _))
+      (qcomp (qput (QThm.mp qnullOne.2.2 (qlimBothDom _ _))) (qoffSides _).2))
+/-- The same as for ✱74·27 and Q, for ✱74·271, at α = Λ, the right member being about D'Q, -/
+theorem not_qthm_star74_271_without_given_Q (S : Sys tagModel.den) :
+    ¬ ∀ (Q : Sym tagModel.den (.rel cl cl)) (α : Sym tagModel.den (.cls cl)),
+      QThm S (iff (QF.and (α ↿ₖ Q ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (α =ₖ Q ʻʻₖ Q̆ₖ ʻʻₖ α))
+          (QF.and (Q ↾ₖ (Q̆ₖ ʻʻₖ α) ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (𝐃ₖ ʻₖ Q) fun γ => α ⊂ₖ γ))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (QThm.mp
+      (qandI (QThm.mp (qlimNull taggedRel̆ₖ) (qiffMpr (qlimTurn taggedRel Λₖ)))
+      (qsymEqSymm (qsymEqTrans (QThm.mp (qsym37_29 taggedRel̆ₖ) (qmapImg taggedRel _ _)) (qsym37_29 taggedRel))))
+      (qiffMp (qthm_withRed (h taggedRel Λₖ)))) (qsyl (QL.t3_27 _ _) (qdomGiven _ _)))
+/-- and as for ✱74·27 and β, for α. -/
+theorem not_qthm_star74_271_without_given_α (S : Sys tagModel.den) :
+    ¬ ∀ (Q : Sym tagModel.den (.rel cl cl)) (α : Sym tagModel.den (.cls cl)),
+      QThm S (iff (QF.and (α ↿ₖ Q ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (α =ₖ Q ʻʻₖ Q̆ₖ ʻʻₖ α))
+          (QF.and (Q ↾ₖ (Q̆ₖ ʻʻₖ α) ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (𝐃ₖ ʻₖ Q) fun γ => α ⊂ₖ γ))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedImp (qiffMpr (qthm_withRed (h Λ̇ₖ taggedCls))) (qsyl (QL.t3_27 _ _) (qeqGivenL _ _))
+      (qcomp (qput (QThm.mp qnullOne.2.2 (qlimBoth _ _))) (qoffSides _).1))
+/-- ✱74·31 is not a theorem for every Lean function Q of the type of a relation between classes, in any system: at β =
+    Λ the hypothesis holds, and the consequent, which is about ᗡ'Q, asserts that some φ! gives Q. -/
+theorem not_qthm_star74_31_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (Q : Sym tagModel.den (.rel cl cl)) (β : Sym tagModel.den (.cls cl)),
+      QThm S (imp (QF.and (Q ↾ₖ β ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (𝐃ₖ ʻₖ symEps Q̆ₖ) fun μ => β ∈ₖ μ))
+          (QF.and (QF.and (QF.and (β =ₖ Q̆ₖ ʻʻₖ Q ʻʻₖ β) (symDesc (ᗡₖ ʻₖ Q) fun γ => β ⊂ₖ γ))
+          (Q ↾ₖ β =ₖ (Q ʻʻₖ β) ↿ₖ Q)) ((Q ʻʻₖ β) ↿ₖ Q ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (QThm.mp
+      (qandI (QThm.mp (qlimNull taggedRel) (qoneL (QL.t2_08 _)))
+      (QThm.mp (QThm.mp (qsymEqSymm (qsym37_29 taggedRel̆ₖ))
+      (Kind.ex_at ((qmapImg _).ext (Kind.ext_eqR (Arg.isKind _) _)) qgivenNull)) (qiffMpr (qinDomEps _ _))))
+      (qthm_withRed (h taggedRel Λₖ))) (qsyl (QL.t3_26 _ _)
+      (qsyl (QL.t3_26 _ _) (qsyl (QL.t3_27 _ _) (qcdomGiven _ _)))))
+/-- The same for ✱74·311, at α = Λ, the consequent being about D'Q. -/
+theorem not_qthm_star74_311_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (Q : Sym tagModel.den (.rel cl cl)) (α : Sym tagModel.den (.cls cl)),
+      QThm S (imp (QF.and (α ↿ₖ Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symDesc (𝐃ₖ ʻₖ symEps Q) fun μ => α ∈ₖ μ))
+          (QF.and (QF.and (QF.and (α =ₖ Q ʻʻₖ Q̆ₖ ʻʻₖ α) (symDesc (𝐃ₖ ʻₖ Q) fun γ => α ⊂ₖ γ))
+          (α ↿ₖ Q =ₖ Q ↾ₖ (Q̆ₖ ʻʻₖ α))) (Q ↾ₖ (Q̆ₖ ʻʻₖ α) ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (QThm.mp
+      (qandI (QThm.mp (QThm.mp (qlimNull taggedRel̆ₖ) (qiffMpr (qlimTurn taggedRel Λₖ))) (qoneR (QL.t2_08 _)))
+      (QThm.mp (QThm.mp (qsymEqSymm (qsym37_29 taggedRel))
+      (Kind.ex_at ((qmapImg _).ext (Kind.ext_eqR (Arg.isKind _) _)) qgivenNull)) (qiffMpr (qinDomEps _ _))))
+      (qthm_withRed (h taggedRel Λₖ))) (qsyl (QL.t3_26 _ _)
+      (qsyl (QL.t3_26 _ _) (qsyl (QL.t3_27 _ _) (qdomGiven _ _)))))
+/-- ✱74·4 is not a theorem for every Lean function P of the type of a relation between classes, in any system: at Q =
+    Λ̇ and λ = Λ the left member holds, since Λ̇ ↾ Λ = Λ̇, and the right, which is about ᗡ'P, asserts that some φ!
+    gives P. -/
+theorem not_qthm_star74_4_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (Q : Sym tagModel.den (.rel cl cl)) (lam : Sym tagModel.den (.cls cl)),
+      QThm S (iff (P ❘ₖ (Q ↾ₖ lam) =ₖ P ❘ₖ Q) (symDesc (ᗡₖ ʻₖ P) fun γ => Q̆ₖ ʻʻₖ γ ⊂ₖ lam)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (QThm.mp
+      (QThm.mp (QThm.mp (QThm.mp (qsym22_42 Λₖ) (qiffMpr (QThm.mp qnullSides.1 (qextSubL _ _ _))))
+      (qiffMpr (qlimAllIff qgivenRNull Λₖ))) (Double.symRProd.2.2 taggedRel _ _))
+      (qiffMp (qthm_withRed (h taggedRel Λ̇ₖ Λₖ)))) (qcdomGiven _ _))
+/-- ✱74·43 is not a theorem for every Lean function Q of the type of a relation between classes, in any system: at P =
+    Λ̇ and λ = Λ the hypothesis holds, and the consequent, which is about ᗡ'Q, asserts that some φ! gives Q. -/
+theorem not_qthm_star74_43_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (Q : Sym tagModel.den (.rel cl cl)) (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (symDesc (ᗡₖ ʻₖ P) fun γ => Q ʻʻₖ lam ⊂ₖ γ)
+          (symDesc (ᗡₖ ʻₖ ((P ❘ₖ Q) ↾ₖ lam)) fun γ => symDesc (ᗡₖ ʻₖ Q) fun δ => γ =ₖ δ ∩ₖ lam)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (QThm.mp
+      (QThm.mp (QThm.mp (qsym24_12 _) (qiffMpr (QThm.mp (qsym37_29 taggedRel) (qextSubL _ _ _))))
+      (qiffMpr ((qrelCdom.is qgivenRNull).at (qextSubR _)))) (qthm_withRed (h Λ̇ₖ taggedRel Λₖ)))
+      (qdescOut _ fun _ => qcdomGiven _ _))
+/-- The same for ✱74·44. -/
+theorem not_qthm_star74_44_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (Q : Sym tagModel.den (.rel cl cl)) (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (symDesc (ᗡₖ ʻₖ P) fun γ => γ =ₖ Q ʻʻₖ lam)
+          (QF.and (symDesc (𝐃ₖ ʻₖ ((P ❘ₖ Q) ↾ₖ lam)) fun γ => symDesc (𝐃ₖ ʻₖ P) fun δ => γ =ₖ δ)
+          (symDesc (ᗡₖ ʻₖ ((P ❘ₖ Q) ↾ₖ lam)) fun γ => symDesc (ᗡₖ ʻₖ Q) fun δ => γ =ₖ δ ∩ₖ lam))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (QThm.mp
+      (QThm.mp (qsymEqTrans qnullSides.1 (qsymEqSymm (qsym37_29 taggedRel)))
+      (qiffMpr ((qrelCdom.is qgivenRNull).at (Kind.ext_eqL (Arg.isKind _) _)))) (qthm_withRed (h Λ̇ₖ taggedRel Λₖ)))
+      (qsyl (QL.t3_27 _ _) (qdescOut _ fun _ => qcdomGiven _ _)))
+/-- ✱74·6 is not a theorem for every Lean function κ of the type of a class of classes, in any system: at T = Λ̇ and λ
+    = (T̆)_∈''κ, if no φ! gives κ, then the hypothesis and the right member of the equivalence hold, and the left
+    asserts that one does. -/
+theorem not_qthm_star74_6_without_given_κ (S : Sys tagModel.den) :
+    ¬ ∀ (T : Sym tagModel.den (.rel (.ind .ind) (.ind .ind))) (κ : Sym tagModel.den (.cls cl))
+        (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (QF.and (QF.and (T ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (symFnVia 𝐂𝐥ₖ (fun γ => γ) (ᗡₖ ʻₖ T)) fun μ => lam ⊂ₖ μ))
+          (symDesc (symFnVia 𝐂𝐥ₖ (fun γ => γ) (𝐃ₖ ʻₖ T)) fun μ => κ ⊂ₖ μ))
+          (iff (κ =ₖ symEps T ʻʻₖ lam) (lam =ₖ symEps T̆ₖ ʻʻₖ κ))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedIff (qthm_withRed (h Λ̇ₖ taggedCls (symEps Λ̇ₖ̆ₖ ʻʻₖ taggedCls)))
+      ((Arg.isKind _).reflX (qsymGivenImg _ _)) (qeqGivenL _ _)
+      (qcomp (qcomp (qput qnullOne.2.2) (qput (QThm.mp (qimgInParts (qrelEps _) _ fun _ => qsym37_16 _ _)
+      (qiffMpr (QThm.mp qgivenRNull (qclCdomPut (QL.t2_08 _) (qextSubR _)))))))
+      (qsyl (qnoMembers _ _) (qiffMpr (QThm.mp qgivenRNull (qclDomPut (QL.t2_08 _) (qextSubR _)))))))
+/-- The same for λ, at κ = T_∈''λ, with left and right interchanged. -/
+theorem not_qthm_star74_6_without_given_lambda (S : Sys tagModel.den) :
+    ¬ ∀ (T : Sym tagModel.den (.rel (.ind .ind) (.ind .ind))) (κ : Sym tagModel.den (.cls cl))
+        (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (QF.and (QF.and (T ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (symFnVia 𝐂𝐥ₖ (fun γ => γ) (ᗡₖ ʻₖ T)) fun μ => lam ⊂ₖ μ))
+          (symDesc (symFnVia 𝐂𝐥ₖ (fun γ => γ) (𝐃ₖ ʻₖ T)) fun μ => κ ⊂ₖ μ))
+          (iff (κ =ₖ symEps T ʻʻₖ lam) (lam =ₖ symEps T̆ₖ ʻʻₖ κ))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedIffR (qthm_withRed (h Λ̇ₖ (symEps Λ̇ₖ ʻʻₖ taggedCls) taggedCls))
+      ((Arg.isKind _).reflX (qsymGivenImg _ _)) (qeqGivenL _ _)
+      (qcomp (qcomp (qput qnullOne.2.2) (qsyl (qnoMembers _ _)
+      (qiffMpr (QThm.mp qgivenRNull (qclCdomPut (QL.t2_08 _) (qextSubR _))))))
+      (qput (QThm.mp (qimgInParts (qrelEps _) _ fun _ => qsym37_15 _ _)
+      (qiffMpr (QThm.mp qgivenRNull (qclDomPut (QL.t2_08 _) (qextSubR _))))))))
+/-- The same for ✱74·61 and κ, -/
+theorem not_qthm_star74_61_without_given_κ (S : Sys tagModel.den) :
+    ¬ ∀ (T : Sym tagModel.den (.rel (.ind .ind) (.ind .ind))) (κ : Sym tagModel.den (.cls cl))
+        (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (T ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (iff (QF.and (symDesc (symFnVia 𝐂𝐥ₖ (fun γ => γ) (ᗡₖ ʻₖ T)) fun μ => lam ⊂ₖ μ)
+          (κ =ₖ T ʻʻʻₖ lam)) (QF.and (symDesc (symFnVia 𝐂𝐥ₖ (fun γ => γ) (𝐃ₖ ʻₖ T)) fun μ => κ ⊂ₖ μ)
+          (lam =ₖ T̆ₖ ʻʻʻₖ κ)))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedImp (qiffMpr
+      (QThm.mp qnullOne.2.2 (qthm_withRed (h Λ̇ₖ taggedCls (symEps Λ̇ₖ̆ₖ ʻʻₖ taggedCls)))))
+      (qsyl (QL.t3_27 _ _) (qeqGivenL _ _)) (qcomp
+      (qsyl (qnoMembers _ _) (qiffMpr (QThm.mp qgivenRNull (qclDomPut (QL.t2_08 _) (qextSubR _)))))
+      (qput ((Arg.isKind _).reflX (qsymGivenImg _ _)))))
+/-- and for λ. -/
+theorem not_qthm_star74_61_without_given_lambda (S : Sys tagModel.den) :
+    ¬ ∀ (T : Sym tagModel.den (.rel (.ind .ind) (.ind .ind))) (κ : Sym tagModel.den (.cls cl))
+        (lam : Sym tagModel.den (.cls cl)),
+      QThm S (imp (T ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (iff (QF.and (symDesc (symFnVia 𝐂𝐥ₖ (fun γ => γ) (ᗡₖ ʻₖ T)) fun μ => lam ⊂ₖ μ)
+          (κ =ₖ T ʻʻʻₖ lam)) (QF.and (symDesc (symFnVia 𝐂𝐥ₖ (fun γ => γ) (𝐃ₖ ʻₖ T)) fun μ => κ ⊂ₖ μ)
+          (lam =ₖ T̆ₖ ʻʻʻₖ κ)))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (qneedImp (qiffMp
+      (QThm.mp qnullOne.2.2 (qthm_withRed (h Λ̇ₖ (symEps Λ̇ₖ ʻʻₖ taggedCls) taggedCls))))
+      (qsyl (QL.t3_27 _ _) (qeqGivenL _ _)) (qcomp
+      (qsyl (qnoMembers _ _) (qiffMpr (QThm.mp qgivenRNull (qclCdomPut (QL.t2_08 _) (qextSubR _)))))
+      (qput ((Arg.isKind _).reflX (qsymGivenImg _ _)))))
+/-- ✱74·72 is not a theorem for every Lean function λ of the type of a class of relations between terms, in any
+    system: at Q = I the hypothesis holds, D'I being V, and the consequent asserts that some φ! gives λ. -/
+theorem not_qthm_star74_72_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (Q : Sym tagModel.den (.rel (.ind .ind) (.ind .ind)))
+        (lam : Sym tagModel.den (.cls (.rel (.ind .ind) (.ind .ind)))),
+      QThm S (imp (QF.and (Q ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symAll fun P => imp (P ∈ₖ lam)
+          (symDesc (ᗡₖ ʻₖ P) fun γ => symDesc (𝐃ₖ ʻₖ Q) fun δ => γ ⊂ₖ δ)))
+          (symProdR Q ↾ₖ lam ∈ₖ (symProdR Q ʻʻₖ lam) 𝐬𝐦̄ₖ lam)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_writtenRels_given _ (QThm.mp (QThm.mp
+      (qandI qidentOne.1 (q10_11 fun φ => qput (QThm.mp
+      (QThm.mp (qsym24_11 _) (qiffMpr (QThm.mp qdomIdent.1 (qextSubR _ _ _))))
+      (qiffMpr ((qrelCdom.is ((Arg.isKind _).red_p φ)).at2 (qrelDom.is qgivenIdent) (fun _ => qextSubL _) fun _ =>
+      qextSubR _))))) (qthm_withRed (h 𝐈ₖ writtenRels))) (qsyl (qcorrGiven _ _ _) (QL.t3_27 _ _)))
+/-- The same for ✱74·721. -/
+theorem not_qthm_star74_721_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (Q : Sym tagModel.den (.rel (.ind .ind) (.ind .ind)))
+        (lam : Sym tagModel.den (.cls (.rel (.ind .ind) (.ind .ind)))),
+      QThm S (imp (QF.and (Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symAll fun P => imp (P ∈ₖ lam)
+          (symDesc (𝐃ₖ ʻₖ P) fun γ => symDesc (ᗡₖ ʻₖ Q) fun δ => γ ⊂ₖ δ)))
+          (symProdL Q ↾ₖ lam ∈ₖ (symProdL Q ʻʻₖ lam) 𝐬𝐦̄ₖ lam)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_writtenRels_given _ (QThm.mp (QThm.mp
+      (qandI qidentOne.2 (q10_11 fun φ => qput (QThm.mp
+      (QThm.mp (qsym24_11 _) (qiffMpr (QThm.mp qdomIdent.2 (qextSubR _ _ _))))
+      (qiffMpr ((qrelDom.is ((Arg.isKind _).red_p φ)).at2 (qrelCdom.is qgivenIdent) (fun _ => qextSubL _) fun _ =>
+      qextSubR _))))) (qthm_withRed (h 𝐈ₖ writtenRels))) (qsyl (qcorrGiven _ _ _) (QL.t3_27 _ _)))
+/-- The same for ✱74·73, -/
+theorem not_qthm_star74_73_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (Q : Sym tagModel.den (.rel (.ind .ind) (.ind .ind)))
+        (lam : Sym tagModel.den (.cls (.rel (.ind .ind) (.ind .ind)))),
+      QThm S (imp (QF.and (Q ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (𝐃ₖ ʻₖ Q) fun γ => sʻᗡₖ ʻʻₖ lam ⊂ₖ γ))
+          (symProdR Q ↾ₖ lam ∈ₖ (symProdR Q ʻʻₖ lam) 𝐬𝐦̄ₖ lam)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_writtenRels_given _ (QThm.mp (QThm.mp
+      (qandI qidentOne.1 (QThm.mp (QThm.mp (qsym24_11 _) (qiffMpr (QThm.mp qdomIdent.1 (qextSubR _ _ _))))
+      (qiffMpr ((qrelDom.is qgivenIdent).at (qextSubR _))))) (qthm_withRed (h 𝐈ₖ writtenRels)))
+      (qsyl (qcorrGiven _ _ _) (QL.t3_27 _ _)))
+/-- ✱74·731, -/
+theorem not_qthm_star74_731_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (Q : Sym tagModel.den (.rel (.ind .ind) (.ind .ind)))
+        (lam : Sym tagModel.den (.cls (.rel (.ind .ind) (.ind .ind)))),
+      QThm S (imp (QF.and (Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symDesc (ᗡₖ ʻₖ Q) fun γ => sʻ𝐃ₖ ʻʻₖ lam ⊂ₖ γ))
+          (symProdL Q ↾ₖ lam ∈ₖ (symProdL Q ʻʻₖ lam) 𝐬𝐦̄ₖ lam)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_writtenRels_given _ (QThm.mp (QThm.mp
+      (qandI qidentOne.2 (QThm.mp (QThm.mp (qsym24_11 _) (qiffMpr (QThm.mp qdomIdent.2 (qextSubR _ _ _))))
+      (qiffMpr ((qrelCdom.is qgivenIdent).at (qextSubR _))))) (qthm_withRed (h 𝐈ₖ writtenRels)))
+      (qsyl (qcorrGiven _ _ _) (QL.t3_27 _ _)))
+/-- ✱74·74, -/
+theorem not_qthm_star74_74_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (Q : Sym tagModel.den (.rel (.ind .ind) (.ind .ind)))
+        (lam : Sym tagModel.den (.cls (.rel (.ind .ind) (.ind .ind)))),
+      QThm S (imp (QF.and (Q ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (ᗡₖ ʻₖ ṡʻlam) fun γ => symDesc (𝐃ₖ ʻₖ Q) fun δ => γ ⊂ₖ δ))
+          (symProdR Q ↾ₖ lam ∈ₖ (symProdR Q ʻʻₖ lam) 𝐬𝐦̄ₖ lam)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_writtenRels_given _ (QThm.mp (QThm.mp
+      (qandI qidentOne.1 (QThm.mp (QThm.mp (qsym24_11 _) (qiffMpr (QThm.mp qdomIdent.1 (qextSubR _ _ _))))
+      (qiffMpr ((qrelCdom.is (qgivenRSum _)).at2 (qrelDom.is qgivenIdent) (fun _ => qextSubL _) fun _ => qextSubR
+      _)))) (qthm_withRed (h 𝐈ₖ writtenRels))) (qsyl (qcorrGiven _ _ _) (QL.t3_27 _ _)))
+/-- ✱74·741, -/
+theorem not_qthm_star74_741_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (Q : Sym tagModel.den (.rel (.ind .ind) (.ind .ind)))
+        (lam : Sym tagModel.den (.cls (.rel (.ind .ind) (.ind .ind)))),
+      QThm S (imp (QF.and (Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symDesc (𝐃ₖ ʻₖ ṡʻlam) fun γ => symDesc (ᗡₖ ʻₖ Q) fun δ => γ ⊂ₖ δ))
+          (symProdL Q ↾ₖ lam ∈ₖ (symProdL Q ʻʻₖ lam) 𝐬𝐦̄ₖ lam)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_writtenRels_given _ (QThm.mp (QThm.mp
+      (qandI qidentOne.2 (QThm.mp (QThm.mp (qsym24_11 _) (qiffMpr (QThm.mp qdomIdent.2 (qextSubR _ _ _))))
+      (qiffMpr ((qrelDom.is (qgivenRSum _)).at2 (qrelCdom.is qgivenIdent) (fun _ => qextSubL _) fun _ => qextSubR
+      _)))) (qthm_withRed (h 𝐈ₖ writtenRels))) (qsyl (qcorrGiven _ _ _) (QL.t3_27 _ _)))
+/-- ✱74·75, at α = V, -/
+theorem not_qthm_star74_75_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (Q : Sym tagModel.den (.rel (.ind .ind) (.ind .ind)))
+        (lam : Sym tagModel.den (.cls (.rel (.ind .ind) (.ind .ind)))) (α : Sym tagModel.den (.cls (.ind .ind))),
+      QThm S (imp (QF.and (QF.and (α ↿ₖ Q ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (𝐃ₖ ʻₖ Q) fun γ => α ⊂ₖ γ)) (sʻᗡₖ ʻʻₖ lam ⊂ₖ α))
+          (symProdR Q ↾ₖ lam ∈ₖ (symProdR Q ʻʻₖ lam) 𝐬𝐦̄ₖ lam)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_writtenRels_given _ (QThm.mp (QThm.mp
+      (qandI (qandI (QThm.mp qidentOne.1 (q71_27 _ _))
+      (QThm.mp (QThm.mp (qsym24_11 _) (qiffMpr (QThm.mp qdomIdent.1 (qextSubR _ _ _))))
+      (qiffMpr ((qrelDom.is qgivenIdent).at (qextSubR _))))) (qsym24_11 _)) (qthm_withRed (h 𝐈ₖ writtenRels 𝐕ₖ)))
+      (qsyl (qcorrGiven _ _ _) (QL.t3_27 _ _)))
+/-- ✱74·751, at α = V, -/
+theorem not_qthm_star74_751_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (Q : Sym tagModel.den (.rel (.ind .ind) (.ind .ind)))
+        (lam : Sym tagModel.den (.cls (.rel (.ind .ind) (.ind .ind)))) (α : Sym tagModel.den (.cls (.ind .ind))),
+      QThm S (imp (QF.and (QF.and (Q ↾ₖ α ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symDesc (ᗡₖ ʻₖ Q) fun γ => α ⊂ₖ γ)) (sʻ𝐃ₖ ʻʻₖ lam ⊂ₖ α))
+          (symProdL Q ↾ₖ lam ∈ₖ (symProdL Q ʻʻₖ lam) 𝐬𝐦̄ₖ lam)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_writtenRels_given _ (QThm.mp (QThm.mp
+      (qandI (qandI (QThm.mp qidentOne.2 (q71_271 _ _))
+      (QThm.mp (QThm.mp (qsym24_11 _) (qiffMpr (QThm.mp qdomIdent.2 (qextSubR _ _ _))))
+      (qiffMpr ((qrelCdom.is qgivenIdent).at (qextSubR _))))) (qsym24_11 _)) (qthm_withRed (h 𝐈ₖ writtenRels 𝐕ₖ)))
+      (qsyl (qcorrGiven _ _ _) (QL.t3_27 _ _)))
+/-- ✱74·77, at Q = I and R = I, -/
+theorem not_qthm_star74_77_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (Q : Sym tagModel.den (.rel (.ind .ind) (.ind .ind))) (R : Sym tagModel.den (.rel (.ind .ind) (.ind .ind)))
+        (lam : Sym tagModel.den (.cls (.rel (.ind .ind) (.ind .ind)))),
+      QThm S (imp (QF.and (QF.and (QF.and (Q ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ))
+          (symDesc (𝐃ₖ ʻₖ Q) fun γ => sʻ𝐃ₖ ʻʻₖ lam ⊂ₖ γ)) (symDesc (𝐃ₖ ʻₖ R) fun γ => sʻᗡₖ ʻʻₖ lam ⊂ₖ γ))
+          (QF.and ((Q̆ₖ ‖ₖ R) ↾ₖ lam ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) ((Q̆ₖ ‖ₖ R) ↾ₖ lam ∈ₖ ((Q̆ₖ ‖ₖ R) ʻʻₖ lam) 𝐬𝐦̄ₖ lam))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_writtenRels_given _ (QThm.mp (QThm.mp
+      (qandI (qandI (qandI qidentOne.1 qidentOne.1)
+      (QThm.mp (QThm.mp (qsym24_11 _) (qiffMpr (QThm.mp qdomIdent.1 (qextSubR _ _ _))))
+      (qiffMpr ((qrelDom.is qgivenIdent).at (qextSubR _)))))
+      (QThm.mp (QThm.mp (qsym24_11 _) (qiffMpr (QThm.mp qdomIdent.1 (qextSubR _ _ _))))
+      (qiffMpr ((qrelDom.is qgivenIdent).at (qextSubR _))))) (qthm_withRed (h 𝐈ₖ 𝐈ₖ writtenRels)))
+      (qsyl (QL.t3_27 _ _) (qsyl (qcorrGiven _ _ _) (QL.t3_27 _ _))))
+/-- ✱74·771, at Q = I and R = I, -/
+theorem not_qthm_star74_771_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (Q : Sym tagModel.den (.rel (.ind .ind) (.ind .ind))) (R : Sym tagModel.den (.rel (.ind .ind) (.ind .ind)))
+        (lam : Sym tagModel.den (.cls (.rel (.ind .ind) (.ind .ind)))),
+      QThm S (imp (QF.and (QF.and (QF.and (Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ))
+          (symDesc (ᗡₖ ʻₖ Q) fun γ => sʻ𝐃ₖ ʻʻₖ lam ⊂ₖ γ)) (symDesc (ᗡₖ ʻₖ R) fun γ => sʻᗡₖ ʻʻₖ lam ⊂ₖ γ))
+          (QF.and ((Q ‖ₖ R̆ₖ) ↾ₖ lam ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) ((Q ‖ₖ R̆ₖ) ↾ₖ lam ∈ₖ ((Q ‖ₖ R̆ₖ) ʻʻₖ lam) 𝐬𝐦̄ₖ lam))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_writtenRels_given _ (QThm.mp (QThm.mp
+      (qandI (qandI (qandI qidentOne.2 qidentOne.2)
+      (QThm.mp (QThm.mp (qsym24_11 _) (qiffMpr (QThm.mp qdomIdent.2 (qextSubR _ _ _))))
+      (qiffMpr ((qrelCdom.is qgivenIdent).at (qextSubR _)))))
+      (QThm.mp (QThm.mp (qsym24_11 _) (qiffMpr (QThm.mp qdomIdent.2 (qextSubR _ _ _))))
+      (qiffMpr ((qrelCdom.is qgivenIdent).at (qextSubR _))))) (qthm_withRed (h 𝐈ₖ 𝐈ₖ writtenRels)))
+      (qsyl (QL.t3_27 _ _) (qsyl (qcorrGiven _ _ _) (QL.t3_27 _ _))))
+/-- ✱74·773, at Q = I, R = I, α = V and β = V, -/
+theorem not_qthm_star74_773_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (Q : Sym tagModel.den (.rel (.ind .ind) (.ind .ind))) (R : Sym tagModel.den (.rel (.ind .ind) (.ind .ind)))
+        (lam : Sym tagModel.den (.cls (.rel (.ind .ind) (.ind .ind)))) (α : Sym tagModel.den (.cls (.ind .ind)))
+        (β : Sym tagModel.den (.cls (.ind .ind))),
+      QThm S (imp (QF.and (QF.and (QF.and (QF.and (QF.and (Q ↾ₖ α ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (R ↾ₖ β ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ))
+          (symDesc (ᗡₖ ʻₖ Q) fun γ => α ⊂ₖ γ)) (symDesc (ᗡₖ ʻₖ R) fun γ => β ⊂ₖ γ)) (sʻ𝐃ₖ ʻʻₖ lam ⊂ₖ α))
+          (sʻᗡₖ ʻʻₖ lam ⊂ₖ β)) (QF.and ((Q ‖ₖ R̆ₖ) ↾ₖ lam ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)
+          ((Q ‖ₖ R̆ₖ) ↾ₖ lam ∈ₖ ((Q ‖ₖ R̆ₖ) ʻʻₖ lam) 𝐬𝐦̄ₖ lam))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_writtenRels_given _ (QThm.mp (QThm.mp
+      (qandI (qandI (qandI (qandI (qandI (QThm.mp qidentOne.2 (q71_271 _ _)) (QThm.mp qidentOne.2 (q71_271 _ _)))
+      (QThm.mp (QThm.mp (qsym24_11 _) (qiffMpr (QThm.mp qdomIdent.2 (qextSubR _ _ _))))
+      (qiffMpr ((qrelCdom.is qgivenIdent).at (qextSubR _)))))
+      (QThm.mp (QThm.mp (qsym24_11 _) (qiffMpr (QThm.mp qdomIdent.2 (qextSubR _ _ _))))
+      (qiffMpr ((qrelCdom.is qgivenIdent).at (qextSubR _))))) (qsym24_11 _)) (qsym24_11 _))
+      (qthm_withRed (h 𝐈ₖ 𝐈ₖ writtenRels 𝐕ₖ 𝐕ₖ))) (qsyl (QL.t3_27 _ _) (qsyl (qcorrGiven _ _ _) (QL.t3_27 _ _))))
+/-- and ✱74·775, at Q = I and R = I. -/
+theorem not_qthm_star74_775_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (Q : Sym tagModel.den (.rel (.ind .ind) (.ind .ind))) (R : Sym tagModel.den (.rel (.ind .ind) (.ind .ind)))
+        (lam : Sym tagModel.den (.cls (.rel (.ind .ind) (.ind .ind)))),
+      QThm S (imp (QF.and (QF.and (QF.and (Q ↾ₖ sʻ𝐃ₖ ʻʻₖ lam ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (R ↾ₖ sʻᗡₖ ʻʻₖ lam ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ))
+          (symDesc (ᗡₖ ʻₖ Q) fun γ => sʻ𝐃ₖ ʻʻₖ lam ⊂ₖ γ)) (symDesc (ᗡₖ ʻₖ R) fun γ => sʻᗡₖ ʻʻₖ lam ⊂ₖ γ))
+          (QF.and ((Q ‖ₖ R̆ₖ) ↾ₖ lam ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) ((Q ‖ₖ R̆ₖ) ↾ₖ lam ∈ₖ ((Q ‖ₖ R̆ₖ) ʻʻₖ lam) 𝐬𝐦̄ₖ lam))) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_writtenRels_given _ (QThm.mp (QThm.mp
+      (qandI (qandI (qandI (QThm.mp qidentOne.2 (q71_271 _ _)) (QThm.mp qidentOne.2 (q71_271 _ _)))
+      (QThm.mp (QThm.mp (qsym24_11 _) (qiffMpr (QThm.mp qdomIdent.2 (qextSubR _ _ _))))
+      (qiffMpr ((qrelCdom.is qgivenIdent).at (qextSubR _)))))
+      (QThm.mp (QThm.mp (qsym24_11 _) (qiffMpr (QThm.mp qdomIdent.2 (qextSubR _ _ _))))
+      (qiffMpr ((qrelCdom.is qgivenIdent).at (qextSubR _))))) (qthm_withRed (h 𝐈ₖ 𝐈ₖ writtenRels)))
+      (qsyl (QL.t3_27 _ _) (qsyl (qcorrGiven _ _ _) (QL.t3_27 _ _))))
+end CounterModels
 end PM
