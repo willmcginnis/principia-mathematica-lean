@@ -20,7 +20,7 @@ import PM.Types.RangeOfSignificance
     neither word is empty. `compat_words` is about two signs, v'x = w'y.
   - `replace_word`, `replace_back`: at fixed kinds, when w may be put for v, and v for w, so that what could be read
     still can and the two formulas are equivalent. `replace_iff`, `replace_both`: for a letter, what is necessary for
-    this if it is to hold at all kinds and in every formula. `everywhere_of_replace`: from the theorem with w at every
+    this if it is to hold at all kinds and in every `Form`. `everywhere_of_replace`: from the theorem with w at every
     reading to the theorem with v at every reading. `check_loss_of_truth`, `check_loss_of_truth_one`: two examples in
     which the step from v to w fails. `reduced_same`: a form of each word that asks for the same.
   - `index`, `index_add`, `word_index`: PM's law for any two integers, and for one or more indices. `law421` and
