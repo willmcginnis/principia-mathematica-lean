@@ -6,6 +6,7 @@
     python3 scripts/reducibility_map/relations_map.py --check --parts 33.1,34.2     # the same for the numbers that begin so
     python3 scripts/reducibility_map/relations_map.py --page     # no Lean: does the page agree with the data file?
     python3 scripts/reducibility_map/relations_map.py --tables   # no Lean: write the page's tables from the data file
+    python3 scripts/reducibility_map/relations_map.py --items    # no Lean: record that a reader has compared the items with their definitions
 
 Map.lean finds the labels, as it does for ✱12 to ✱25 (reducibility_map.py), here for each of the page's three readings. A label N or S
 is a theorem that Lean's kernel accepted, with no axiom, in that run. Where the searches find neither a proof nor a structure within
@@ -23,9 +24,14 @@ label the same run had Lean check that it is one in the extended systems too.
 A label is about every system that meets a condition. Map.lean reads the condition off its theorem (`asks`), and here it is compared with the
 second part of the page, where each condition is one numbered item with its Lean name, and one table says by these numbers which conditions the
 labels of a column rest on (`check_granted`). The run prints how often each condition occurs. The first part of the page names none of them.
+
+Without Lean the table has to have one entry for each label, and each list of propositions in it has to be the list of those whose label it is
+for (`check_entries`). Whether the words of an item say what its definition says, no program can tell. A reader compares them, and
+tests/expected_conditions.txt has a digest of the words and one of the definitions as they were then (`compared`).
 """
 import argparse
 import collections
+import hashlib
 import json
 import pathlib
 import re
@@ -64,6 +70,15 @@ ROWS = {"1, matrices": "P1", "1, with classes": "C1", "2, first-order for indivi
         "3, presupposed, where (k) says that it fails": "K", "Any function, 1": "L1", "Any function, 3": "L3", "Nothing granted": "0"}
 # what is a theorem by the second count on the second reading alone, in the words of that table
 SECOND_ALONE = re.compile(r"the (\d+) that are theorems in the column 2, with classes")
+# the columns in which the table of the propositions marks the bound of a refutation
+MARKED = ("P1", "P2", "P3", "L1", "L3")
+# the bounds that a system with nothing granted meets: each but `UpToTwo`, which asks for matrices. The test has this in Lean
+BARE = {"MatricesOnly", "MatrixIndividuals", "MatrixPairs", "IndividualsOnly .first", "IndividualsOnly .second", "FirstOrderOnly .first",
+        "FirstOrderOnly .second", "ClassesOnly", "IndividualClasses", "MatrixClasses", "WrittenOnly"}
+# the words of each item and the definitions in Lean, as a reader last compared them
+COMPARED = ROOT / "tests" / "expected_conditions.txt"
+HEADING = (f"# {PAGE.name}, the items of its second part: a digest of the words of each, and one of the definitions in Lean that it names, with those that\n"
+           "# these use. Written by scripts/reducibility_map/relations_map.py --items, when the words have been compared with the definitions by reading.")
 # what a system meets besides if it meets the condition named, by theorems of PM/WithoutRed/ (`ForClasses.statements`, `Presupposes.low` and the like)
 MEETS = {"LetteredLow": ["Low false"], "ForIndividuals": ["Low false"], "ForClasses": ["Low false", "ForStatements", "ForContexts"],
          "Presupposes .individuals": ["Low false", "ForIndividuals"], "Presupposes .presupposed": ["Low false", "ForIndividuals", "Presupposes .individuals"],
@@ -99,7 +114,7 @@ def items(text):
     found = re.findall(r"^- \*\*(\d+)\. (.+?)\*\*", second, re.M)
     if [int(n) for n, _ in found] != list(range(1, len(found) + 1)):
         raise SystemExit("the items of the page's second part are not numbered 1, 2, 3")
-    names = {int(n): title.split("`")[1] if title.startswith("`") else title for n, title in found}
+    names = {int(n): title.split("`")[1] if title.startswith("`") else title.rstrip(".") for n, title in found}
     if len(set(names.values())) != len(names):
         raise SystemExit("two items of the page's second part have the same name")
     for name in names.values():
@@ -109,6 +124,60 @@ def items(text):
         if int(n) not in names:
             raise SystemExit(f"the page has no item {n}")
     return names
+
+
+def numbered(names):
+    """What the page's own prose says with the number of an item in it."""
+    n = {name: number for number, name in names.items()}
+    return [f"are its items {n['The first reading']}, {n['The second reading']} and {n['The third reading']}, and the second count is item {n['The second count']}.",
+            f"(f), (x) and (e): the refutation allows what item {n['MatricesOnly']} names, or {n['MatrixIndividuals']} or {n['MatrixPairs']}, "
+            f"or one of {n['IndividualsOnly .first']} to {n['FirstOrderOnly .second']}. In the columns",
+            f"an N without a mark allows what {n['WrittenOnly']} names.",
+            f"(p) and (l): the proof asks for what item {n['Presupposes .presupposed']} names, and for what {n['Relettered']} names.",
+            f"and two that PM does not print (item {n['Double']}).", f"ask something of the supply of letters** for individuals (item {n['Relettered']})",
+            f"neither is a theorem on the first two readings (item {n['Named']}).", f"no label would change (item {n['Other collections']})."]
+
+
+def words(text):
+    """The items of the page's second part by their numbers, each with all that stands from it to the next item or heading."""
+    parts = re.split(r"^(?=- \*\*\d+\. |### )", text.split(f"\n{SECOND}\n")[1], flags=re.M)
+    return {int(part[4:].split(".")[0]): " ".join(part.split()) for part in parts if part.startswith("- **")}
+
+
+def definitions():
+    """The definitions of PM/Quant.lean, PM/Star38.lean and PM/WithoutRed/ by their names there, without comments."""
+    found = {}
+    for path in (ROOT / "PM" / "Quant.lean", ROOT / "PM" / "Star38.lean", *sorted((ROOT / "PM" / "WithoutRed").glob("*.lean"))):
+        source, spaces = re.sub(r"/-.*?-/|--[^\n]*", " ", path.read_text(encoding="utf-8"), flags=re.S), []
+        for block in re.split(r"\n(?=\S)", source):  # a command begins at the left edge, and its other lines do not
+            if m := re.match(r"(namespace|section|mutual|end)\b *(\S*)", block):
+                spaces = spaces[:-1] if m[1] == "end" else [*spaces, m[2] if m[1] == "namespace" else ""]
+            elif m := re.match(r"(?:(?:private|protected|@\[[^\]]*\])\s+)*(?:inductive|structure|def|abbrev) (\S+)", block):
+                name = ".".join([*filter(None, spaces), m[1]])
+                found[re.sub(r"^PM\.(WithoutRed\.)?", "", name)] = " ".join(block.split())
+    return found
+
+
+def compared(text, defs=None):
+    """For each item a digest of its words, and one of the definitions that it names, with those that these use."""
+    names, defs, lines = items(text), defs or definitions(), []
+    digest = lambda what: hashlib.sha256(what.encode()).hexdigest()[:16]
+    for n, said in words(text).items():
+        used, new = {}, [part for name in re.findall(r"`([^`]+)`", said) for part in name.split()]
+        while new:
+            if (name := new.pop()) in defs and name not in used:
+                used[name] = defs[name]
+                new += re.findall(r"[^\s()\[\]{}⟨⟩,:;|]+", defs[name])
+        lines.append(f"{n} {names[n]}: {digest(said)} {digest(chr(10).join(used[name] for name in sorted(used)))}")
+    return lines
+
+
+def check_compared(text, defs=None):
+    """Are the words of the items, and the definitions, those that a reader last compared?"""
+    now, was = compared(text, defs), [line for line in COMPARED.read_text(encoding="utf-8").splitlines() if not line.startswith("#")]
+    if now != was:
+        raise SystemExit("compare the words of these items of the page with their definitions in Lean again, and then run --items: "
+                         + ", ".join(sorted({line.split(":")[0] for line in {*now} ^ {*was}})))
 
 
 def bounds(text):
@@ -122,11 +191,11 @@ def bounds(text):
     if any(len(c) != 3 for c in cells) or [c[0] for c in cells] != list(ROWS):
         raise SystemExit("the page's table of the conditions has other rows")
 
-    def entry(part):
-        found = re.fullmatch(r"(?:(?P<who>.+): )?(?P<numbers>\d+(?: and \d+)*)(?: \((?P<mark>\w)\))?", part)
+    def entry(part, v):  # a refutation is under one condition, and proofs may be under several
+        found = re.fullmatch(rf"(?:(?P<who>.+): )?(?P<numbers>\d+{'(?: and \\d+)*' if v == 'S' else ''})(?: \((?P<mark>\w)\))?", part)
         if not found or any(int(n) not in names for n in re.findall(r"\d+", found["numbers"])):
             raise SystemExit(f"the page's table of the conditions has an entry of another form: {part}")
-        return found["who"], {names[int(n)] for n in re.findall(r"\d+", found["numbers"])}, found["mark"] or ""
+        return found["who"], frozenset(names[int(n)] for n in re.findall(r"\d+", found["numbers"])), found["mark"] or ""
 
     for first, proof, refutation in cells:
         key = ROWS[first]
@@ -135,21 +204,43 @@ def bounds(text):
             if proof != "nothing" or not between:
                 raise SystemExit("the page says something else of the columns with nothing granted")
             a, b, c = map(int, between.groups())
-            table[key] = {"S": [(None, {"nothing"}, "")], "N": [(None, {"nothing", *(names[n] for n in (*range(a, b + 1), c))}, "")]}
+            if {names.get(n) for n in (*range(a, b + 1), c)} != BARE:
+                raise SystemExit("the page names other conditions than those that a system with nothing granted meets")
+            table[key] = {"S": [(None, frozenset(["nothing"]), "")], "N": [(None, frozenset(["nothing", *BARE]), "")]}
         else:
-            table[key] = {v: [entry(part.strip()) for part in cell.split(";") if part.strip()] for v, cell in (("S", proof), ("N", refutation))}
+            table[key] = {v: [entry(part.strip(), v) for part in cell.split(";") if part.strip()] for v, cell in (("S", proof), ("N", refutation))}
     return table
 
 
-def fitting(entries, p, how, second):
-    """the entries of the table that are for a label: those with its proposition; else those with its mark, (l) before (p); else the rest"""
-    def special(who):
-        return who and (p in named(who.split(", ")) if who.startswith("✱") else SECOND_ALONE.fullmatch(who) and second)
-    marks = [m for m, holds in (("(l)", how.endswith("letters")), ("(p)", how.startswith("functions"))) if holds]
-    for chosen in ([e for e in entries if special(e[0])], *([e for e in entries if e[0] == m] for m in marks)):
-        if chosen:
-            return chosen
-    return [e for e in entries if e[0] is None]
+def entry_for(table, r, key):
+    """The one entry of the page's table for the label of the row r in the column key: that with its proposition; else that with its mark, for a proof (l)
+    before (p); else that with neither. If there is none, or two, the table does not say which condition is meant."""
+    p, v, how = number(r), r[key]["v"], r[key].get("how", "")
+    entries, second = table["0" if key in ("P0", "L0") else key][v], r.get("C2", {}).get("v") == "S"
+    mark = SIDES.get(how, "").strip(" ()") if v == "N" and key in MARKED else ""
+    chosen = [e for e in entries if e[0] and (p in named(e[0].split(", ")) if e[0].startswith("✱") else SECOND_ALONE.fullmatch(e[0]) and second)]
+    for m, holds in (("(l)", how.endswith("letters")), ("(p)", how.startswith("functions"))):
+        if v == "S" and holds:
+            chosen = chosen or [e for e in entries if e[0] == m]
+    chosen = chosen or [e for e in entries if e[0] is None and e[2] == mark]
+    if len(chosen) != 1 or chosen[0][2] != mark:
+        raise SystemExit(f"{p}: the page's table has {len(chosen)} entries for the label {v} in column {key}, or one with another mark")
+    return chosen[0]
+
+
+def check_entries(table, rows):
+    """Is there one entry for each label, does an entry list just the propositions that it is for, and is it for one at least?"""
+    found = collections.defaultdict(set)
+    for r in rows:
+        for key in r:
+            if key != "W" and isinstance(r[key], dict) and r[key].get("v", "O") != "O":
+                found["0" if key in ("P0", "L0") else key, r[key]["v"], entry_for(table, r, key)].add(number(r))
+    for key, sides in table.items():
+        for v, entries in sides.items():
+            for e in entries:
+                if not found[key, v, e] or e[0] and e[0].startswith("✱") and named(e[0].split(", ")) != found[key, v, e]:
+                    raise SystemExit(f"the page's table has an entry in column {key}, {v}, that is not for the propositions it names: "
+                                     f"{e[0] or 'no proposition'}, {' and '.join(sorted(e[1]))}")
 
 
 def unused(table, found):
@@ -169,18 +260,13 @@ def check_granted(rows, text, whole=False):
             raise SystemExit(f"{p}: a label without its theorem")
         for key, cond in asks.items():
             v, how = r[key]["v"], r[key].get("how", "")
-            nothing = key in ("P0", "L0")
-            entries = fitting(table["0" if nothing else key][v], p, how, r.get("C2", {}).get("v") == "S")
-            if v == "S":
-                asked = set().union(*({n, *MEETS.get(n, [])} for _, names, _ in entries for n in names))
-                special = any(who for who, _, _ in entries)  # then the theorem asks for just what the table says, and else it may ask for less
-                fits = cond in (set().union(*(names for _, names, _ in entries)) if special else asked | {"nothing"})
+            who, names, _ = entry_for(table, r, key)
+            fits = cond in names
+            if v == "S":  # with a proposition or a mark the theorem asks for just what the table says, and else it may ask for less
+                fits = fits or not who and (cond == "nothing" or any(cond in MEETS.get(n, []) for n in names))
                 # the marks (l) and (p) of the table of the propositions
                 fits = fits and how.endswith("letters") == (cond in ("LetteredLow", "Lettered"))
                 fits = fits and how.startswith("functions") == (cond in ("Presupposes .presupposed", "Lettered"))
-            else:  # the marks (f), (x) and (e), in the columns that have them
-                marked = SIDES.get(how, "").strip(" ()") if key in ("P1", "P2", "P3", "L1", "L3") else ""
-                fits = any(cond in names and mark == marked for _, names, mark in entries)
             if not fits:
                 raise SystemExit(f"{p}: the label {v} in column {key} is for systems with {cond}, and the page does not say so")
             found[key, v, cond].add(p)
@@ -297,7 +383,8 @@ def sentences(rows):
     more, both = gained["P1"], gained["P2"]
     return [f"In this library {len(rows)} propositions of these numbers are proved with the axioms",
             f"(p. 172) {cells['P1']} | **2.** ", f"(p. 174) {cells['P2']} | **3.** ", f"| {nso['P3'][0]} | {nso['P3'][1]} | none | |",
-            f"{len(fail)} of the {len(rows)} propositions are lost without them on the Introduction's, and {nso['P1'][0]} and {nso['P2'][0]} on the two",
+            f"{len(fail)} of the {len(rows)} propositions are lost without them on the Introduction's account, {nso['P1'][0]} on that of ✱12, "
+            f"and {nso['P2'][0]} on our reconstruction.",
             f"**On the third reading all but {len(fail)} are theorems.** [The {len(fail)}](#the-{len(fail)}-that-fail-on-the-third-reading) are six",
             f"## The {len(fail)} that fail on the third reading",
             *(f"| {group} |" for group in FAIL + ELSEWHERE),
@@ -323,9 +410,10 @@ def page(text, rows):
         text, n = pattern.subn(lambda m: m.group(1) + body + "\n" + m.group(2), text)
         if n != 1:
             raise SystemExit(f"{PAGE.name}: region {name} not found once")
-    bounds(text)
+    check_entries(bounds(text), rows)
+    check_compared(text)
     prose = " ".join(text.split())
-    for sentence in sentences(rows):
+    for sentence in [*numbered(items(text)), *sentences(rows)]:
         if sentence not in prose:
             raise SystemExit(f"{PAGE.name} does not say: {sentence}")
     return text
@@ -334,12 +422,15 @@ def page(text, rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     mode = parser.add_mutually_exclusive_group(required=True)
-    for flag in ("--update", "--check", "--page", "--tables"):
+    for flag in ("--update", "--check", "--page", "--tables", "--items"):
         mode.add_argument(flag, action="store_true")
     parser.add_argument("-j", type=int, default=2, help="parts at a time, each with up to 5 GB of memory (default: 2)")
     parser.add_argument("--parts", help="with --check or --update: these parts only, as 33.1,34.2,36")
     args = parser.parse_args()
     only = args.parts.split(",") if args.parts else None
+    if args.items:
+        COMPARED.write_text("\n".join([HEADING, *compared(PAGE.read_text(encoding="utf-8"))]) + "\n", encoding="utf-8")
+        return 0
     if args.update:
         rows = measure(args.j, only)
         if only:

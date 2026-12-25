@@ -678,8 +678,8 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   Lean for values. `Exchange.lean`: a structure for `IndividualsOnly` and `FirstOrderOnly`. `EveryReading.lean`: the
   propositions of ✱33, ✱37 and ✱38 that fail in it (`fails_37_351`). `Tagged.lean`: a structure for `UpToTwo`, in which
   ✱38·3 fails where x and y are functions (`fails_38_3_functions`). `Given.lean`: propositions of ✱37 and ✱38 proved by
-  hand under `Presupposes` (`pred_37_103`), four that fail there for the κ and R for which a statement about a class is
-  given (`given_37_71`), and ✱38·1 for ∩ between classes of individuals (`inter_38_1`). `Assigned.lean`: systems in which
+  hand under `Presupposes` (`pred_37_103`), proofs of four of ✱37 that fail on the third reading, for those κ and R for
+  which a statement about a class is given (`given_37_71`), and ✱38·1 for ∩ between classes of individuals (`inter_38_1`). `Assigned.lean`: systems in which
   F!(φ!ẑ, x), F and φ being assigned, is granted as a function of x (`sysAssigned`). `Supplied.lean` and `ByHand.lean`:
   what a description in a premiss makes given, and proofs with matrices. `Renaming.lean`: ✱38·22, ✱38·23 and ✱38·3 for
   individuals on the third reading, by putting other letters for letters (`pred_38_3`). `RenamingMatrices.lean`: ✱38·2 for

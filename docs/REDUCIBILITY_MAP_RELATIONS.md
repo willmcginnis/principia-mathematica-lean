@@ -4,8 +4,9 @@
 
 PM proves ✱30 to ✱38, on descriptive functions and on relations, with the help of its two axioms of reducibility, ✱12·1 and ✱12·11. Take
 both away, and grant only the functions that PM calls *predicative*. Which of the propositions are still theorems? That depends on what a
-predicative function is, and PM can be read on this in [three ways](#what-pm-says-and-where). PM has the axioms, and none of this is an
-objection to it.
+predicative function is. PM gives two accounts of it, one in the Introduction and one in ✱12, and its Preface says that the explanation of
+types in ✱12 "is stricter and is that which is assumed throughout the rest of the book" (p. viii). We compare the two, and with them a reading
+of our own ([the passages](#what-pm-says-and-where)). PM has the axioms, and none of this is an objection to it.
 
 In this library 471 propositions of these numbers are proved with the axioms. For each reading there is a formal system without them. It has
 the logic of ✱1 to ✱11 and PM's definitions, and in place of the axioms it grants that the formulas of a stated collection agree with
@@ -15,13 +16,13 @@ structure in which all theorems of the system are true and the proposition is fa
 
 | What a predicative function is | First count: not theorems | Theorems | [Second count](#why-there-are-two-counts): not theorems | Theorems |
 |---|---|---|---|---|
-| **1.** A matrix: "A function is said to be predicative when it is a matrix" (p. 172) | 336 | 135 | 297 | 174 |
-| **2.** A matrix, but for individuals a first-order function: "a predicative function of an individual is a first-order function" (p. 174) | 251 | 220 | 230 | 241 |
-| **3.** A function "which involves no totality except that of the possible values of the argument, and those that are presupposed by any one of the possible arguments" (Introduction, p. 57) | 14 | 457 | none | |
+| **1.** PM in ✱12: a matrix. "A function is said to be predicative when it is a matrix" (p. 172) | 336 | 135 | 297 | 174 |
+| **2.** Our reconstruction from pp. 171 and 174: a matrix, but for individuals a first-order function. "Thus a predicative function of an individual is a first-order function" (p. 174) | 251 | 220 | 230 | 241 |
+| **3.** PM in the Introduction: a function "which involves no totality except that of the possible values of the argument, and those that are presupposed by any one of the possible arguments" (p. 57) | 14 | 457 | none | |
 
-So how much of these chapters rests on the axioms depends on which of PM's accounts of "predicative" is taken. In our systems 14 of the 471
-propositions are lost without them on the Introduction's, and 336 and 251 on the two that we draw from ✱12. The second count grants more on
-these two, above all statements about classes and relations.
+So how much of these chapters rests on the axioms depends on what is taken for "predicative". In our systems 14 of the 471 propositions are
+lost without them on the Introduction's account, 336 on that of ✱12, and 251 on our reconstruction. The second count grants more on the first
+two readings, above all statements about classes and relations.
 
 - **On the third reading all but 14 are theorems.** [The 14](#the-14-that-fail-on-the-third-reading) are six propositions of ✱37, among them
   ✱37·351, and eight of ✱38, among them ✱38·1. The eight are for an operation ♀ on individuals, and not for PM's own signs ∩, ∪, |.
@@ -53,15 +54,18 @@ that of b₂ alone, and so on. That is how the sum s‘κ is defined (✱40·02)
 
 ## The 14 that fail on the third reading
 
-Each of these asks for a predicative function that agrees with a second-order function of an individual, one with an apparent variable for
-functions or classes: (∃φ) . f!(φ!ẑ, x) or (φ) . f!(φ!ẑ, x) (p. 56). An individual presupposes no functions, and so the Introduction does not
-count these as predicative (p. 57). Neither does ✱12 (p. 171, under (3)).
+The refutations of these 14 are alike. In each a second-order function of an individual agrees with no predicative function. It has an apparent
+variable for functions or classes, as in (∃φ) . f!(φ!ẑ, x) or (φ) . f!(φ!ẑ, x) (p. 56). An individual presupposes no functions, and so the
+Introduction does not count such a function as predicative (p. 57). Neither does ✱12 (p. 171, under (3)).
 
 | | The function of an individual that need not agree with a predicative one |
 |---|---|
 | ✱37·351·354 | (∃α) . α ∈ κ . xRα, for a relation of individuals to classes, R in ·351 and S in ·354 |
 | ✱37·71·711·712·713 | (∃α) . α ∈ κ . α = x̂(xRy), as a function of y; and likewise with R reversed |
 | ✱38·1·101·11·12·13·131·21·24 | u = x ♀ y, as a function of u, where the value of x ♀ y is an individual c: by ✱13·01, (φ) : φ!u . ⊃ . φ!c |
+
+✱37·712 and ✱37·713 ask only that there be some class γ with κ = R⃗‘‘γ, or κ = R⃖‘‘γ. The function in the second row is the one by which PM
+finds it (✱37·65·66). In the refutation no γ will do.
 
 - **There is a class.** In the first two rows the function says of an individual that there is a class of a certain kind. PM refers these six
   to ✱37·11, ✱37·35, ✱37·353, ✱37·65 and ✱37·66 (pp. 302, 303 and 309). For relations between individuals those five are theorems on the third
@@ -96,8 +100,8 @@ By the second count neither proposition is a theorem on the first two readings.
 
 - **On the second reading there is each such class, and need not be the relation D** (`not_D_onIndividuals`): the identity α = x̂{(∃y) . xRy} has
   apparent variables, and is no matrix as a function of α and R. The same holds of the definitions of Cnv (✱31·01), R⃗ and R⃖ (✱32·01·02), ᗡ and
-  C (✱33·02·03) and R_∈ (✱37·02). So on the first two readings it is not a theorem that P has a converse (✱31·13), though yPx is a matrix in x
-  and y if P is predicative.
+  C (✱33·02·03) and R_∈ (✱37·02). So on the first two readings E!Cnv‘P (✱31·13) is not a theorem, though for every predicative P there is a
+  predicative function of x and y that agrees with yPx (`conv_given`).
 - **On the first reading a product need not be given either.** R | S is x̂ẑ{(∃y) . xRy . ySz} (✱34·01), and the associative law
   (P | Q) | R = P | (Q | R) (✱34·21) is not a theorem, by either count. On the second reading it is one.
 
@@ -107,6 +111,7 @@ The quotations are from the first edition (1910).
 
 | Page | PM | Reading |
 |---|---|---|
+| viii | "The explanation of the hierarchy of types in the Introduction differs slightly from that given in ✱12 of the body of the work. The later explanation is stricter and is that which is assumed throughout the rest of the book" | 1, not 3 |
 | 54 | Functions such as (y) . ψ(x, y) and (∃y) . ψ(x, y) "involve no variables except individuals. Such functions we will call '*first-order* functions.'" "We will denote any first-order function by 'φ!x̂'" | 2, 3 |
 | 55 | "Among possible values of f!(φ!ẑ) will be φ!a (where a is constant), (x) . φ!x, (∃x) . φ!x, and so on." These are called "predicative functions of first-order functions" | 3 |
 | 55 | Of f!(φ!ẑ, x): "If our function contains no first-order function as apparent variable, we shall obtain a predicative function of x if we assign a value to φ!ẑ." If it contains one, the assignment "gives us a second-order function of x" | 2, 3 |
@@ -124,11 +129,18 @@ The quotations are from the first edition (1910).
 | 174 | "a predicative function of those variables, *i.e.* to a matrix", of functions of two variables | 1 |
 | 175 | "A predicative function is one which contains no apparent variables, *i.e.* is a matrix" | 1 |
 
-**The second reading is a reconstruction.** The sentences of pp. 171 and 174 on functions of individuals can be taken in two ways. If they say
-only that predicative functions are among the first-order functions, they agree with the first reading, and with the sentence that stands before
-the one on p. 174. If they say that the two are the same, they give the second; "take the place" on p. 174 suggests this. We apply it to
-functions of two individuals as well, although p. 174 says "to a matrix" of functions of two variables. This page does not choose between the
-readings.
+**The second reading is a reconstruction.** PM states the first (pp. 172 and 175) and the third (p. 57), and not the second. The sentences of
+pp. 171 and 174 on functions of individuals can be taken in two ways. If they say only that predicative functions are among the first-order
+functions, they agree with the first reading: with p. 169, where predicative functions of individuals are elementary, and with the sentence that
+stands before the one on p. 174. If they say that the two are the same, they give the part of the second reading that is about one individual.
+The rest of it is our choice. We apply it to functions of two individuals as well, although p. 174 says "to a matrix" of functions of two
+variables. And for functions of functions we keep to matrices, although "take the place" on p. 174 would then allow apparent variables there too,
+as p. 56 does.
+
+**Which reading is PM's?** The Preface puts ✱12 before the Introduction, and so the first reading before the third. How ✱12 is to be taken for
+functions of individuals it does not say. The page has the figures for all three.
+
+**P. 56 goes by order, and p. 57 by what is presupposed.** The third reading follows p. 57. If it followed p. 56, no label would change (item 31).
 
 **On the third, assigning κ and R leaves α apparent.** (∃α) . α ∈ κ . xRα, which ✱37·351 asks for, is a predicative function of κ, R and x
 together, by the second sentence quoted from p. 56: when R and x are assigned, it is one of κ. That does not make it a predicative function of
@@ -186,7 +198,7 @@ individuals (item 8). Then 39 of the 336 are theorems, and 21 of the 251.
   | ✱38·2·22·23 | x is a class, y an individual, and x ♀ y one individual c (`fails_38_2_class_double`, `fails_38_22_class`, `fails_38_23_class`) |
   | ✱38·3 | y is a function of functions φ!ẑ, x a function of such y, and x ♀ y is û(x!y) (`fails_38_3_functions`) |
 
-- **✱38 for PM's own signs.** But for the one theorem on ∩ named above, the table's results on ✱38 are for operations on individuals.
+- **✱38 for PM's own signs.** All the table's results on ✱38 are for operations on individuals. The theorem on ∩ named above is not in the table.
 - **Four proofs of ✱38 ask something of the supply of letters** for individuals (item 16): that of ✱38·2 on the first reading and those of
   ✱38·22·23·3 on the third.
 - **All this is about formal systems.** How a derivation in PM's notation would be carried over is argued, not proved in Lean, on
@@ -199,8 +211,8 @@ predicative functions, and "with classes" is the second count. In the next two t
 [the other page](REDUCIBILITY_MAP.md#what-the-labels-assert-and-what-they-do-not) explains, and in the last two nothing is granted in place of
 the axioms. N is "not a theorem", S "a theorem" and – "no result recorded". The other marks say on what a label rests:
 
-- (f), (x) and (e): the refutation allows what item 17 names, or 18 or 19, or one of 20 to 23. An N for any functions that has no mark allows
-  what 28 names.
+- (f), (x) and (e): the refutation allows what item 17 names, or 18 or 19, or one of 20 to 23. In the columns "Any function, 1" and "Any
+  function, 3" an N without a mark allows what 28 names.
 - (i): the proof is for individuals. The 88 propositions with S and no (i) in the first column have proofs for arbitrary types. The other
   proofs by the second count and on the third reading are for individuals.
 - (p) and (l): the proof asks for what item 13 names, and for what 16 names.
@@ -733,7 +745,8 @@ the headers of the Lean files, refer to it by its number or its name. A name is 
 
   As functions of x and y they are what ∼ and ∨ build from these:
   - matrices in x alone, and matrices in y alone;
-  - elementary propositions with x and y among their terms, x and y being individuals;
+  - elementary propositions, x and y being individuals, in which for each fixed y every term is x or a fixed letter, and for each fixed x every
+    term is y or a fixed letter;
   - F!(x, y) and F!(y, x), for a fixed letter F!;
   - x!y, x!(y, y), x!(y, w) and x!(w, y), for a fixed letter w, x being a predicative function; and the same with x and y exchanged.
 - **2. The restricted matrices** (`Built false`, `Built2 false`; `Basic.lean`). As functions of x they are the matrices of 1 with two limits. In
@@ -842,7 +855,8 @@ comprehension admits as a function that is not predicative.
   29.
 - **28. `WrittenOnly`** (`Constant.lean`). As functions of an individual, and as a function of an individual and anything else for each value of
   the other, the formulas (`Written true`) that ∼, ∨ and quantifiers over variables of any types build from what 1 names for functions of x and
-  from any formula without x. Functions without an individual argument are not limited.
+  from any formula without x. Under a quantifier the formula is to be of this kind for each value of the apparent variable. Functions without an
+  individual argument are not limited.
 
 ### The operation in ✱38
 
@@ -898,8 +912,8 @@ about every choice of systems, one for each family, that meet the condition in t
   places in any way.
   - `Named` asserts that the letter for ψx̂ has the values of ψx, (ψx̂)!x . ≡ₓ . ψx, and the like for ψ(x̂, ŷ), for the formulas of the wide kind;
     and that the letter for φ!x̂ is identical with φ!, and that for R!(x̂, ŷ) with R!.
-  - `withFunctions` grants what a system grants, and besides the formulas of the narrow kind, as functions of one and of two arguments of any
-    types.
+  - `withFunctions` changes a system only if it has comprehension. Then it grants what the system grants, and besides the formulas of the narrow
+    kind, as functions of one and of two arguments of any types.
 
   With `Named` asserted, ✱37·712 and ✱37·713 are not theorems for individuals in a system that has neither ✱12·1 nor ✱12·11 and grants at most the
   formulas of the wide kind (`FunctionsOnly`; `not_37_712_functions_only`, `not_37_713_functions_only`). The systems of 5 and 6 with
@@ -919,6 +933,7 @@ about every choice of systems, one for each family, that meet the condition in t
 | the same | 7 | what the first row says, and no more | `withStatements` |
 | F!{x̂((∃y) . xRy)} as a function of R, for every predicative F! | 8, on the second reading | ✱33·13 becomes a theorem, and so does every theorem of `sysWithin .individuals`, which grants just what 12 names. P. 172 permits (∃y) . xRy, a function of x, for the argument. It does not settle whether the statement is predicative in R | `back_33_13`; `empty_of_domains`, `ForClasses.under` |
 | as functions of one and of two individuals, all that 20 names, F!(φ!ẑ, x) for fixed F! and φ! among them | 6 | none | `sysAssigned false` |
+| the formulas written out with the apparent variables that p. 56 allows, those of no higher order than an argument (3, `orders`) | 7 | none | `sysWithin .orders`; `presupposed_orders`, `lettered_orders`, `individualsOnly_within`, `upToTwo_within`, `writtenOnly_within` |
 
 ### The structures
 
@@ -952,8 +967,9 @@ For what fails only where nothing is granted there are the [structures of the ot
 
 `scripts/reducibility_map/relations_map.py` runs the programs of [the other page](REDUCIBILITY_MAP.md#how-the-labels-are-found), extended, and
 writes `data/reducibility_map_relations.json` and the tables of this page. The searches are not trusted. Each result is a theorem, stated from
-the library's own statement of the proposition, that Lean's kernel checks and that uses no axiom of Lean. A search stops after a fixed number of
-steps, so that a run finds the same labels again. Where it found nothing there may be a proof or a refutation by hand; the data file says so. If
+the library's own statement of the proposition, that Lean's kernel checks and that uses no axiom of Lean. Whether the words of an item above say
+what its definition in Lean says, no program can tell. They were compared by reading, and the program stops if either has changed since. A
+search stops after a fixed number of steps, so that a run finds the same labels again. Where it found nothing there may be a proof or a refutation by hand; the data file says so. If
 there is no result, the data do not say why the search failed.
 
 ### Counts for the nine cases

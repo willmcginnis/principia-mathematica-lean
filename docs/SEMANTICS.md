@@ -91,10 +91,12 @@ What the soundness and consistency theorems show, and what they do not. These li
   from telling the two individuals apart by a comparison of variables, and in `Periodic.struct` they keep
   what is granted periodic; in `Entries.struct` functions of individuals are not restricted. So `constS`,
   with two truth values, validates such comprehension and not ✱12·1, which in the four styles no structure
-  with two truth values does at its own variables (`qsound_of_predicativeSound`). The other structures of
-  `PM/WithoutRed/` are for the conditions that
+  with two truth values does at its own variables (`qsound_of_predicativeSound`). For systems with no
+  comprehension at all `PM/WithoutRed/` has finite structures besides (`Few` in `NoComprehension.lean`,
+  `isOne` and the like in `Constant.lean`, `noPairs` in `RenamingMatrices.lean`). Its other structures are
+  for the conditions that
   [REDUCIBILITY_MAP_RELATIONS.md](REDUCIBILITY_MAP_RELATIONS.md#exactly-what-is-granted) lists, with the
-  one property of each that the refutations use. All are infinite; `Tagged.struct` has one individual, and
+  one property of each that the refutations use. These are infinite; `Tagged.struct` has one individual, and
   infinitely many functions with the same values. `Limit.struct`, with the truth values of the Cohen model
   too, is for `MatrixIndividuals`. The functions of the rest have propositions of Lean for values.
   `Exchange.struct` is for `IndividualsOnly` and `FirstOrderOnly`, and `Tagged.struct` for `UpToTwo`. Two

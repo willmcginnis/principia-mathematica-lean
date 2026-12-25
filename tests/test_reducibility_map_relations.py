@@ -66,6 +66,12 @@ example := matrices_38_2 (letteredLow_built (fun _ => Nat) letters_nat)
 example := not_37_71_functions (fun _ => sysMatrices) fun _ => matricesOnly_matrices
 example := not_37_71_functions (fun _ => sysOnIndividuals) fun _ => matricesOnly_onIndividuals
 example := not_37_711_functions (fun _ => sysOnIndividuals) fun _ => matricesOnly_onIndividuals
+-- the system that goes by order, as p. 56 does, meets what each label of the third reading asks of a system
+example {V : Ty → Type} (hV : Letters (V .ind)) : Presupposes .presupposed (sysWithin (V := V) .orders) ∧ Lettered (sysWithin (V := V) .orders) :=
+  ⟨presupposed_orders, lettered_orders V hV⟩
+example {V : Ty → Type} : IndividualsOnly .second (sysWithin (V := V) .orders) ∧ FirstOrderOnly .second (sysWithin (V := V) .orders) ∧
+    UpToTwo (sysWithin (V := V) .orders) ∧ WrittenOnly (sysWithin (V := V) .orders) :=
+  ⟨individualsOnly_within _, firstOrderOnly_within _, upToTwo_within _, writtenOnly_within _⟩
 """
 CONTEXTS = """import PM.WithoutRed.Given
 open PM PM.WithoutRed QF
@@ -220,6 +226,25 @@ example (hS : Presupposes .presupposed S) : Rep1 S fun φ : V (Ty.pred1 .ind) =>
     .all fun R : V (Ty.pred2 .ind .ind) => .all fun x : V .ind => .or (.app1 φ x) (.app2 R x x) := given% hS
 """
 
+def conditions():
+    """Lean for the two tables of the program: what a system meets that meets another condition, and what one with nothing granted meets"""
+    ways = " | ".join(f"exact h.{way}" for way in ("low", "forIndividuals", "individuals", "statements", "statements.contexts", "grants", "grants.low",
+                                                   "grants.individuals", "grants.forIndividuals"))
+    implied = "\n".join(f"example (h : {a} S) : {b} S := by first | {ways}" for a, meets in relations_map.MEETS.items() for b in meets)
+    return f"""import PM.WithoutRed.ClosedClasses
+import PM.WithoutRed.RenamingMatrices
+import PM.WithoutRed.Tagged
+open PM PM.WithoutRed
+variable {{V : Ty → Type}} {{S : Sys V}}
+{implied}
+example (hc : S.compr = false) (hr : S.red = false) : {" ∧ ".join(f"{name} S" for name in sorted(relations_map.BARE))} := by
+  have no {{P : Prop}} (h : S.compr = true) : P := by rw [hc] at h; cases h
+  repeat' constructor
+  all_goals first | exact hr | exact fun h => no h
+example (hc : S.compr = false) : ¬ UpToTwo S := fun h => Bool.noConfusion (hc.symm.trans h.low.compr)
+"""
+
+
 def lean(text):
     """(exit code, output) of Lean on a file with this text."""
     with tempfile.TemporaryDirectory() as tmp:
@@ -266,9 +291,11 @@ class TestRelationsMap(unittest.TestCase):
         check("q37_71", P1="IndividualsOnly .first", P3="IndividualsOnly .second")
         check("q38_3", P1="FirstOrderOnly .first", P3="Lettered", K="UpToTwo")
         less = page.replace("| 2, with classes | 10 and 11 |", "| 2, with classes | 11 |")  # the table as it stood once
-        self.assertNotEqual(less, page)
+        fewer = page.replace("18 (x); ✱34·351·361", "18 (x); ✱34·361")  # one left out of a list
+        self.assertTrue(page not in (less, fewer))
         for text, name, asks in (
                 (less, "q34_1", {"C2": "ForIndividuals"}),
+                (fewer, "q34_351", {"P1": "MatrixPairs"}),
                 (page, "q34_1", {"P2": "Presupposes .individuals"}),  # a proof that asks for more than the column's reading grants
                 (page, "q34_1", {"C1": "ClassesOnly .first"}),  # a condition that the page does not name
                 (page, "q37_71", {"P1": "FirstOrderOnly .first"}),  # one of the five for which the table names another
@@ -285,6 +312,47 @@ class TestRelationsMap(unittest.TestCase):
         more = page.replace("| 2, first-order for individuals | 10 |", "| 2, first-order for individuals | 12 |")
         self.assertNotIn(("P2", "S", "ForIndividuals"), relations_map.unused(relations_map.bounds(page), found))
         self.assertIn(("P2", "S", "Presupposes .individuals"), relations_map.unused(relations_map.bounds(more), found))
+
+    def test_wrong_tables(self):
+        """the page is refused, without Lean, if its table of the conditions does not say for each label which condition is meant, if a list in it has another
+        proposition than those with the label, and if a sentence gives an item by the wrong number"""
+        page = relations_map.PAGE.read_text(encoding="utf-8")
+        rows = json.loads((DATA / "reducibility_map_relations.json").read_text(encoding="utf-8"))
+        self.assertEqual(relations_map.page(page, rows), page)
+        first, second = "| 1, matrices | 9; ✱38·2: 14 | 17 (f); 18 (x); ✱34·", "| 2, first-order for individuals | 10 | 17 (f); 22 (e); "
+        for old, new, why in (
+                (first, first + "302·", "not for the propositions it names"),  # a theorem on the first reading
+                ("| 23; ✱38·3: 27 |", "| 23; ✱38·3·999: 27 |", "not for the propositions it names"),  # PM has no ✱38·999
+                ("| 23; ✱38·3: 27 |", "| 23; ✱38·3: 27; ✱38·3: 23 |", "has 2 entries"),
+                ("| 23; ✱38·3: 27 |", "| 23; ✱38·3: 23 and 27 |", "another form"),
+                (second + "✱37·71·711·712·713: 20 (e) |", second + "20 (e) |", "has 2 entries"),
+                (second, second + "22 (x); ", "not for the propositions it names"),  # no label there has the mark (x)
+                ("or one of 17 to 26 and 28, which", "or one of 17 to 27 and 28, which", "nothing granted"),  # 27 asks for matrices
+                ("or one of 17 to 26 and 28, which", "or one of 9 to 28 and 1, which", "nothing granted"),
+                ("what item 13 names, and for what 16 names", "what item 16 names, and for what 13 names", "does not say"),
+                ("are its items 5, 6 and 7", "are its items 6, 5 and 7", "does not say")):
+            with self.subTest(new=new), self.assertRaisesRegex(SystemExit, why):
+                self.assertEqual(page.count(old), 1)
+                relations_map.page(page.replace(old, new), rows)
+
+    def test_words_and_definitions(self):
+        """the page is refused if the words of an item, or a definition in Lean that it names, are not those which a reader last compared"""
+        page, defs = relations_map.PAGE.read_text(encoding="utf-8"), relations_map.definitions()
+        relations_map.check_compared(page, defs)
+        old = "- **17. `MatricesOnly`** (`Entries.lean`). With a function among"
+        self.assertEqual(page.count(old), 1)
+        with self.assertRaisesRegex(SystemExit, "17 MatricesOnly$"):
+            relations_map.check_compared(page.replace(old, old.replace("a function", "an individual")), defs)
+        # a definition that an item names, and one that such a definition uses
+        for name, old, new, items in (("MatrixPairs", "Written2 false", "Written2 true", "19 MatrixPairs"), ("brings", "brings a τ || brings b τ", "brings a τ", "3 Formulas written out")):
+            self.assertIn(old, defs[name])
+            with self.subTest(name=name), self.assertRaisesRegex(SystemExit, items):
+                relations_map.check_compared(page, {**defs, name: defs[name].replace(old, new)})
+
+    def test_conditions(self):
+        """which conditions a system meets with another, and with nothing granted, as the program has it"""
+        code, out = lean(conditions())
+        self.assertEqual(code, 0, out)
 
     def test_each_condition_once(self):
         """the page is refused if it names a condition twice, or in its first part, or refers to an item that it has not"""

@@ -17,6 +17,7 @@ request. Each test was checked to fail when its mistake is put back.
 | (the statements where the axiom of reducibility enters must change only deliberately: a Metamath export of ✱9–✱13·101 is checked against them) | `Checks/PinnedStatements.lean`: ✱12·1, ✱12·11 and ✱13·101 as stated, and ✱13·01's definition, on which ✱13·101's strength rests |
 | (the list of axiom users must change only deliberately) | `test_axiom_users.py` against `expected_axiom_users.txt` |
 | (the declarations used at a universe level above `Type` must change only deliberately) | `test_kernel_census.py` against `expected_levels.txt` |
+| (the words of the conditions in [docs/REDUCIBILITY_MAP_RELATIONS.md](../docs/REDUCIBILITY_MAP_RELATIONS.md) and their definitions in Lean must change only when a reader has compared them) | `test_reducibility_map_relations.py` against `expected_conditions.txt` |
 | Thirteen docstrings of PM/Star55.lean were broken: eleven formulas were cut at PM's sign "\|" by a step that split a table at it, and two docstrings were the labels "D122" and "D123" | `test_docstring_formulas.py`: in every Lean file, no code span of a docstring is cut, no stray "\|" stands beside one, and no docstring is a placeholder; each kind of fault, planted, is reported |
 | Descriptions of helper lemmas in the ledgers left out conditions. They were corrected three times from lists made by hand, and ✱55's ledger had old wording again, from a list outside the repository | `test_ledger_helper_descriptions.py`: from ✱38 on, a helper lemma has one description in all ledgers, and that description has the standard phrase ([data/README.md](../data/README.md#how-a-helper-lemma-is-described)) for each condition that the test reads in the lemma's signature, `variable` and `include` lines among it; a hypothesis of another form must be in a list of those that a reader has compared; the faults that the reviews found, planted, are reported |
 | (`scripts/kernel_census/type_as_term.lean` copies the census's module groups, which must stay equal) | `test_type_as_term_modules.py`: its `derivationModules`, `foundationModules` and `metatheoryModules` equal `KernelCensus.lean`'s, read as text |
@@ -119,9 +120,14 @@ Lean must find a part of ✱31 again. The programs that refute by a structure mu
 theorems where matrices are granted, and the one that proves with apparent variables on ✱31·1 and ✱20·3 for a letter
 of any order. A label must be refused if its theorem asks more of a system, or limits it more, than the second part of
 the page says for its column, or if its mark does not fit, and the page if it names a condition twice, or in its first
-part. The programs that refute must refute ✱34·3, ✱34·21 and ✱34·24, which take a step of their own. The refutation of
+part. The page must be refused too if its table of the conditions has two entries for one label or none, an entry that no
+label has, or a list with another proposition than those with the label; if it names other bounds than those that a system
+with nothing granted meets; if a sentence gives a condition by the wrong number; and if the words of a condition, or its
+definition in Lean, are not those that a reader last compared (`expected_conditions.txt`, written by
+`relations_map.py --items`). Lean checks which conditions the program takes to follow from others. The programs that refute must refute ✱34·3, ✱34·21 and ✱34·24, which take a step of their own. The refutation of
 ✱37·351 by hand, that of the page's example and that of F!{x̂(xRy)} as a function of y must apply to the systems of
-all three readings of "predicative" on the page. On the third ✱38·1 must fail for an operation on individuals and be a
+all three readings of "predicative" on the page, and the system that goes by order, as p. 56 does, must meet what the
+labels of the third ask. On the third ✱38·1 must fail for an operation on individuals and be a
 theorem for ∩ between classes of individuals. The refutations of ✱33·13, ✱38·2 and ✱38·3 for other arguments than
 individuals must apply to the third. That of ✱38·2, for a class x and x ♀ y = c, must apply to the second as well, and
 on the first ✱38·2 must be a theorem for this ♀. ✱37·71·711·712·713, which fail in the third, must be theorems of a
