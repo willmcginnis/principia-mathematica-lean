@@ -64,13 +64,14 @@ theorem T_reaches (hN : 0 < N) (T : denC g N (Ty.pred2 .ind .ind) → denC g N .
   cases N with
   | zero => exact (Nat.lt_irrefl 0 hN).elim
   | succ n =>
-    have hw : Wide g (n + 1) (n + 1 + 1) (Γ := [.ind]) fun v => T (next hN) (first g (n + 1)) v.1 :=
-      hT.put (Δ := [.ind]) (fun | _, .z => .con (next hN) | _, .s .z => .con (first g (n + 1)) | _, .s (.s .z) => .plc .z)
-    have ind := chains_sound (below_one g (n + 1)) (anc_rep (a := .ind) n (next hN) (first g (n + 1)) (lastD g (n + 1))
-      (T (next hN) (first g (n + 1))) (.compr1 rfl _ ⟨⟨_, _, _, hw⟩, fun _ => hw⟩))
-    have r := reached (g := g) (Nat.lt_succ_self n) hN
+    have h0 : 0 < n + 1 := hN
+    have hw : Wide g (n + 1) (n + 1 + 1) (Γ := [.ind]) fun v => T (next h0) (first g (n + 1)) v.1 :=
+      hT.put (Δ := [.ind]) (fun | _, .z => .con (next h0) | _, .s .z => .con (first g (n + 1)) | _, .s (.s .z) => .plc .z)
+    have ind := chains_sound (below_one g (n + 1)) (anc_rep (a := .ind) n (next h0) (first g (n + 1)) (lastD g (n + 1))
+      (T (next h0) (first g (n + 1))) (.compr1 rfl _ ⟨⟨_, _, _, hw⟩, fun _ => hw⟩))
+    have r := reached (g := g) (Nat.lt_succ_self n) h0
     have st := FV.valid_mp (fun s => ((chains g (n + 1)).and_elim (r s)).1)
-      (FV.valid_mp (next_oneOne (g := g) hN) fun s => h s (next hN) (first g (n + 1)))
+      (FV.valid_mp (next_oneOne (g := g) h0) fun s => h s (next h0) (first g (n + 1)))
     exact FV.valid_mp (fun s => have ⟨h1, h2⟩ := (chains g (n + 1)).and_elim (st s); (chains g (n + 1)).and_intro h2 h1)
       (FV.valid_mp r ind)
 
