@@ -13,9 +13,9 @@ of `tests/run_all.sh`, also need git, network access on their first run and Rust
 
 | Command | Expected result |
 |---|---|
-| `lake build` | builds every file under `PM/`, `Checks/PinnedStatements.lean` (the pinned statements) and `Checks/Canon.lean`, with no errors (154 jobs); the other check files are run by the commands below |
-| `lake env lean AxiomCheck.lean` | 7727 declarations, every public `theorem` declaration written in a file under `PM/` (check theorems included) and the public `def` and `abbrev` declarations written in the source whose full names contain "model", ignoring case; 7720 report "does not depend on any axioms", the other 7 are the three propositional metatheorems and the four declarations of the classical collapse model (below) |
-| `lake env lean AllAxioms.lean` | every declaration under `PM` (13685, with the check theorems of Checks/PinnedStatements.lean) and the 181 private declarations of the PM modules; it lists the 40 that use one of Lean's axioms |
+| `lake build` | builds every file under `PM/`, `Checks/PinnedStatements.lean` (the pinned statements) and `Checks/Canon.lean`, with no errors (155 jobs); the other check files are run by the commands below |
+| `lake env lean AxiomCheck.lean` | 7771 declarations, every public `theorem` declaration written in a file under `PM/` (check theorems included) and the public `def` and `abbrev` declarations written in the source whose full names contain "model", ignoring case; 7764 report "does not depend on any axioms", the other 7 are the three propositional metatheorems and the four declarations of the classical collapse model (below) |
+| `lake env lean AllAxioms.lean` | every declaration under `PM` (13733, with the check theorems of Checks/PinnedStatements.lean) and the 181 private declarations of the PM modules; it lists the 40 that use one of Lean's axioms |
 | `lake env lean RedCheck.lean` | which declarations use ✱12·1 / ✱12·11 or comprehension, from the proofs, compared with the signatures: 0 disagreements among the 2240 PM propositions. It must flag its own test `RedCheckTest.red_with_explicit_evidence`, and fails if it does not |
 | `lake env lean StyleCheck.lean` | every PM proposition instantiated under every style and named system: 2240 of 2240 pass in `Sys.full` of all four styles |
 | `lake env lean ClauseSearch.lean` | p. 56's second clause compared with the lowest-order rule on 2,784,780 cases: no disagreement (about 1 min) |
@@ -26,7 +26,7 @@ of `tests/run_all.sh`, also need git, network access on their first run and Rust
 | `python3 data/fidelity_counts.py` | the three fidelity counts per chapter ([FIDELITY.md](FIDELITY.md)); any other line it prints is an inconsistency in a ledger |
 | `lake env lean Checks/LedgerCheck.lean` | citations against proof terms: every proposition a `PM/Chain.lean` docstring cites is used by its proof (15 declarations), every PM proposition the proof of a ledger row of ✱11–✱62 and ✱70–✱73 uses is listed in the row (1982 rows), and, conversely, every proposition the row claims as used (`cited_used`, `extra_used`, `glue`) is used by the proof, through helpers (a definition counts where a declaration realizing it is referenced, a primitive proposition where its constructor is applied); the same both ways for the ledger of ✱9's own method, `data/star9f_ledger.json` (36 rows with a proof, for the working reading C and, for ✱9·31, also L and the cross-check B; 7 more, on types and significance, are not stated); 0 disagreements, and nothing left unresolved in `tests/ledger_unlisted_uses.txt` or `tests/ledger_unused_claims.txt`. `tests/ledger_negative.sh` (a step of run_all.sh) checks that a fabricated claim, a fabricated definition and a removed use each make it fail. The ✱2–✱5 ledgers are not checked against the proofs |
 | `lake env lean Checks/Star9Readings.lean` | ✱9 under its four readings (A as printed; C as printed + ✱8·13, the working reading; L, our formalization of Landini's ✱9+, a cross-check; B, the cross-check): for each ✱9 proposition the readings under which it is derived, read from the Lean statements, the one-variable cases of ✱1·2–✱1·6 left by each search, and the coverage with drinkers under A, C and L, and where C's proofs use ✱8·13 and L's use Switch (occurrences of `Thm9.exch` and `Thm9.switch` in the proof terms, ✱8·13's by the kinds of the quantifiers it exchanges; each combination of p. 142 searched again without and with the rule, and with drinkers, the drinkers counted); `scripts/star9_readings.py` writes them to [STAR9_READINGS.md](STAR9_READINGS.md), and `tests/test_star9_readings.py` pins them |
-| `python3 scripts/mutation/mutate.py --quick` | the quick tier of the statement mutation ([STATEMENT_MUTATION.md](STATEMENT_MUTATION.md)), a step of `run_all.sh` and a check an export must pass before upload; runs `lake build` first: no unused hypothesis in the theorems written in the source (the 573 check theorems included), the seven planted cases flagged; no proof term of 13 sampled ✱1–✱5 statements accepts any of their 469 one-change mutants; 31 s in release 11.0.0, on a machine doing other work |
+| `python3 scripts/mutation/mutate.py --quick` | the quick tier of the statement mutation ([STATEMENT_MUTATION.md](STATEMENT_MUTATION.md)), a step of `run_all.sh` and a check an export must pass before upload; runs `lake build` first: no unused hypothesis in the theorems written in the source (the 584 check theorems included), the seven planted cases flagged; no proof term of 13 sampled ✱1–✱5 statements accepts any of their 469 one-change mutants; 31 s in release 11.0.0, on a machine doing other work |
 | `python3 scripts/mutation/mutate.py --full` | run by hand, with `scripts/release_check.sh` ([below](#the-long-checks)): the same for all 198 ✱1–✱5 statements and the 2,271 theorems that it takes from ✱9–✱62 and ✱70–✱73, generated lifts and helpers among them, 26,284 mutants in all ([STATEMENT_MUTATION.md](STATEMENT_MUTATION.md#results)), copies of proofs recompiled (1,233 in the last run), each with one hypothesis replaced by `True` or one class argument removed, and the proof scripts re-elaborated against every tautological mutant of the ✱1–✱5 statements proved in the replay files (all but ✱1·2–✱1·6, `Thm`'s constructors, which have no script). No mutant survives, none is left undecided, and `scripts/mutation/expected.json` lists no finding. The kernel compares each proof's type with each mutant on normal forms, or, for 33 statements of ✱9, directly; a direct comparison stops after 20,000,000 steps, and a mutant left undecided fails the run ([STATEMENT_MUTATION.md](STATEMENT_MUTATION.md#how-a-mutant-is-compared)). The run fails too if the statements and mutants of a module are not those that this file lists, by their numbers and a digest; if whether a ✱1–✱5 mutant is a tautology is not known; and if Lean gives no verdict on a recompiled file. The last run, on the Lean code and scripts of `eadb13e`, took 4056 s with 4 jobs on a machine doing other work |
 | `python3 scripts/kernel_census/census.py --ratchet` | the features of Lean's kernel that the PM derivations and their closure use equal `tests/expected_kernel_features.txt`, the axiom users equal `tests/expected_axiom_users.txt`, and the declarations of those closures used at a universe level above `Type` equal `tests/expected_levels.txt` ([KERNEL_CENSUS.md](KERNEL_CENSUS.md)); about 15 s, run by `tests/test_kernel_census.py` |
 | `python3 scripts/kernel_census/census.py --check` | the full kernel census (the static walk of every declaration and its closure; the kernel's re-check of each theorem, definition and opaque constant, with its unfoldings recorded, inductive types, constructors, recursors and `partial` or `unsafe` definitions excepted; the check theorems included) agrees with the tables of [KERNEL_CENSUS.md](KERNEL_CENSUS.md); about 80 s, not part of `run_all.sh` |
@@ -93,6 +93,7 @@ and exits with 3.
 | `python3 scripts/external_checkers.py --nanoda-upstream require` | as in `run_all.sh` ([below](#external-checkers)), and nanoda's pin must be the head of its repository: `scripts/release_check.sh` checks that before anything else, and stops at once if it is not; the standing checks run without this step (`SKIP_EXTERNAL=1`), so it runs once |
 | `python3 scripts/mutation/mutate.py --full` | as above, with its time; "statement mutation: no unexpected finding". `mutate.py --compare-methods` (not part of the release check) runs both comparisons side by side and must report no disagreement; where the direct one is stopped there is nothing to compare ([STATEMENT_MUTATION.md](STATEMENT_MUTATION.md#how-a-mutant-is-compared)) |
 | `lake exe cache get`, then `lake env lean MathlibCounterparts.lean`, in `Checks/MathlibCounterparts/` | the 14 Mathlib counterparts of ✱1–✱5 (data/naming/counterparts.json) compiled against Mathlib `0df444a` with its Lean v4.33.1: each states PM's formula exactly, by the criterion of [NAMING.md](NAMING.md#counterparts), and its `classical` flag matches the axioms its proof uses; prints "Mathlib counterparts: 14 checked by Lean against Mathlib 0df444a". A Lake project of its own, so the repository's `lake build` needs no Mathlib; the first `lake exe cache get`, which `scripts/release_check.sh` runs before the standing checks because two of the Python tests need it, downloads Mathlib's build, a few GB |
+| `python3 scripts/second_statement.py --check` | the statements of the released chapters compared with those that another AI model wrote ([above](#the-statements-written-twice)): 1,470 propositions as `data/second_statement.tsv` says, 1,468 altered statements told apart; prints "passed" |
 | with `COUNTERPART_SOURCES=DIR`: `python3 scripts/export_names.py --check --verify-counterparts DIR` | each counterpart's file and line, and a Mathlib one's header and `variable` line, in checkouts of the pins at `DIR/<repository>-<commit>` |
 
 An export also runs its own checks before upload, with the platform's Lean
@@ -242,6 +243,107 @@ and `_private.*` then name them all.
 missing history on scratch git repositories. The check took 20 s and 0.95 GiB, measured as the replay was above.
 
 </details>
+
+## The statements, written twice
+
+A computer can check that a proof is right. It cannot check that the statement proved is the one that Whitehead and Russell
+printed. So we had the statements written a second time, by another AI model, not of the maker of the one that wrote ours. It
+put PM's numbered propositions into Lean, the language in which the computer checks our proofs. It worked from the Project
+Gutenberg text of the 1910 edition, and from a list of 107 slips in that text, which is ours and was made from images of the
+pages. The computer then compared the two statements of each proposition.
+
+**How far the second writing stands on its own.** The other model was told not to open our files of the chapters that it was
+writing, and the records of its sessions show that it was shown nothing of them but our definitions of ✱38. It had to learn
+how this library writes PM's signs. The files that say so state some propositions again, for classes and relations: 102 of the
+468 in ✱30 to ✱37. So we had a program go through all that it was given to read. A proposition counts as exposed if its
+number, or a line of our statement of it, stands there, or if our list of slips names it, and so do all of ✱38 and the nine
+that use a condition on φ taken from us. That makes 115 of the 1,470, and 68 of the 633 in ✱30 to ✱43. The other 1,355 are not
+exposed in this sense, but share our signs and conventions. (That the table below has the same number once more is chance.)
+[Checks/SecondStatement/](../Checks/SecondStatement/README.md#what-it-saw-of-our-work) has a table by chapters.
+
+<!-- second-statement:begin -->
+The table covers ✱30 to ✱38, ✱40 to ✱43, ✱50 to ✱56, ✱60 to ✱62, ✱70 to ✱73: 1,470 propositions. 20 of our numbered statements said less than the page: 8 have been widened, and 12 have a wider theorem beside them.
+
+| Chapter | Propositions | Same formula after definitions and proved conditions are supplied | Equivalent | Ours says more | Same as a second theorem of ours | The same but for a condition | Different | Widened, or a wider one beside it |
+|---|---|---|---|---|---|---|---|---|
+| ✱30 | 31 | 22 | 0 | 9 | 0 | 0 | 0 | 0 |
+| ✱31 | 25 | 23 | 2 | 0 | 0 | 0 | 0 | 0 |
+| ✱32 | 38 | 37 | 1 | 0 | 0 | 0 | 0 | 0 |
+| ✱33 | 69 | 63 | 5 | 0 | 0 | 1 | 0 | 2 |
+| ✱34 | 53 | 52 | 1 | 0 | 0 | 0 | 0 | 0 |
+| ✱35 | 97 | 88 | 5 | 0 | 0 | 4 | 0 | 4 |
+| ✱36 | 23 | 23 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ✱37 | 132 | 123 | 4 | 1 | 4 | 0 | 0 | 4 |
+| ✱38 | 13 | 12 | 0 | 0 | 1 | 0 | 0 | 1 |
+| ✱40 | 63 | 62 | 0 | 0 | 0 | 0 | 1 | 0 |
+| ✱41 | 43 | 43 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ✱42 | 9 | 8 | 1 | 0 | 0 | 0 | 0 | 0 |
+| ✱43 | 37 | 37 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ✱50 | 51 | 49 | 0 | 0 | 2 | 0 | 0 | 2 |
+| ✱51 | 51 | 51 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ✱52 | 35 | 35 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ✱53 | 53 | 53 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ✱54 | 32 | 32 | 0 | 0 | 0 | 0 | 0 | 7 |
+| ✱55 | 79 | 74 | 5 | 0 | 0 | 0 | 0 | 0 |
+| ✱56 | 47 | 47 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ✱60 | 47 | 47 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ✱61 | 44 | 44 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ✱62 | 28 | 28 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ✱70 | 43 | 43 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ✱71 | 139 | 136 | 2 | 1 | 0 | 0 | 0 | 0 |
+| ✱72 | 114 | 112 | 1 | 1 | 0 | 0 | 0 | 0 |
+| ✱73 | 74 | 11 | 63 | 0 | 0 | 0 | 0 | 0 |
+| All | 1,470 | 1,355 | 90 | 12 | 7 | 5 | 1 | 20 |
+<!-- second-statement:end -->
+
+What the columns mean:
+
+- **Same formula after definitions and proved conditions are supplied**: one formula, once the definitions of the signs are
+  written out, and once a condition that one side states and the other leaves out is supplied where it is a theorem (below).
+  It is not always the printed one. At ✱34·12, ✱35·89, ✱40·18, ✱43·491, ✱55·281, ✱55·35, ✱56·121 and ✱56·261, for example,
+  both depart from the 1910 print, where it has a slip. [FIDELITY.md](FIDELITY.md#what-the-proofs-found-in-the-text) says what
+  is printed.
+- **Equivalent**: written differently, and proved to say the same. Mostly it is a question of how far a phrase such as "the
+  domain of R" reaches in the formula, which PM does not always print.
+- **Ours says more**: the other statement follows from ours, and ours needs less. Ten of the twelve are proved without the
+  axiom of reducibility, and in ✱71·532 and ✱72·184 it has two letters where the print has one twice.
+- **Same as a second theorem of ours**, and **the same but for a condition**: our numbered theorem covers fewer types than the
+  page allows, or asks more of a letter than it needs to. Beside it stands a second theorem without that limit, and that one
+  is compared. In five of the twelve ours has a condition that the other statement lacks: that there is something of a certain
+  type.
+- **Different**: ✱40·69. Ours has the sign that is printed (p. 329). The other statement follows a slip of the Gutenberg text.
+- **Widened, or a wider one beside it**: here the comparison found our numbered statement to say less than the page. Nothing
+  that we had proved was false. ✱33·29 now allows the three types the print leaves open, reading the first two Λ as null
+  relations. Seven of ✱54, from ✱54·44 to ✱54·452, keep conditions that the page does not print, on x and y and on φ. The one
+  on φ is now weaker than it was. Where x and y are terms, these conditions can be proved. The other twelve still say less
+  than the page, and have a wider theorem beside them.
+
+**In ✱30 to ✱37 the two are compared only where both speak.** Ours are stated there for terms, of any type, and for classes of
+terms and relations between them. The other model's hold for relations between classes as well, and so on upwards. PM uses
+these chapters in that way later, and the library proves the higher cases as later chapters need them, not all of them
+([PROGRESS.md](PROGRESS.md)). This limit is not counted in the table. In these chapters the other model also states conditions
+that are theorems for terms. In 142 of the propositions counted as the same it asks that some predicative function give a
+class, a relation or a term. PM has that by the axiom of reducibility. In six others, ✱30·13, ✱30·141, ✱30·142, ✱30·19, ✱30·33
+and ✱37·63, it asks that a function of a term have equivalent values for identical terms, which is ✱13·12. Ours leaves both
+out.
+
+**What agreement shows.** Agreement shows that, at the types compared and with the stated allowances, two readings give the
+same proposition or provably equivalent ones. The comparison can expose a misreading peculiar to one reader. It cannot
+establish fidelity to the printed page. Both readers used the library’s signs and conventions, and sometimes shared its
+corrections or premises.
+
+One such premise is the condition on φ in ✱54·44 to ✱54·452. The other model took it from us, and we then changed ours to
+match. The other model worked from the Gutenberg text, not from the printed page. Our statements were read from images of the
+pages, as the header of each chapter's Lean file says. Both readers are AI models, and neither is a person.
+
+**To run it again:** `python3 scripts/second_statement.py --check`, after `lake build`. It takes about ten minutes. The other
+model's statements are in [Checks/SecondStatement/](../Checks/SecondStatement/README.md), with what was changed in them, and
+`data/second_statement.tsv` says of each proposition how the two compare. The script makes the comparison again, and where one
+statement gives the other it has Lean check a proof of that. It also tests itself. It alters one statement of the other model
+for each of 1,468 propositions, by one sign, such as "and" to "or", or by denying the whole, and the comparison must then
+fail. It must fail too for five statements of ours in which a fault is planted: two wrong letters, two types made one, a
+premise left out, and a printed hypothesis left out. Where a search does not come to an end, that shows nothing, and the check
+fails.
 
 ## External checkers
 

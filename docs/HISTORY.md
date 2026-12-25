@@ -17,11 +17,11 @@ here is measured from git by `scripts/progress.py` and written to
   or before the release's date ("newest entry" below), as it was at the update that stored it. Each
   release's commit is stored in data/progress_history.json and kept at every later update. Only the
   current release's point moves: at each update, to the last such commit that descends from the one
-  stored, until the next release heading appears; then it is frozen. So a frozen point can be an earlier
+  stored, until the next release heading, or an entry
+  under "Unreleased", appears; then it is frozen. So a frozen point can be an earlier
   commit of its day than the last one, where commits were made under its heading after the update that
   stored it. The snapshot is of a day, not of the release's own work: work committed on the release's
-  day, while its heading is the newest, is counted for it even where the changelog lists it under the next
-  release, and the date keeps work committed after that day out of it, except that a stored commit is kept
+  day, while the changelog has nothing for the next release, is counted for it, and the date keeps work committed after that day out of it, except that a stored commit is kept
   when its release's heading is later corrected to a date before the commit's. A change committed after the
   release's day counts for the next point even where the changelog lists it under this release, as the
   entry of 2026-11-28 does for changes committed on 2026-11-29 (UTC). Releases older than the first commit

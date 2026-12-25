@@ -876,8 +876,8 @@ theorem q33_28 [Reducibility S] :
 
 /-- ✱33·28 where the other terms of the first V̇ are of a type b and those of the second of a type c, given a term of
     each (as ✱24·52 is given one): D'V̇ and ᗡ'V̇ have members of the type of V, and the print does not say of what type
-    the other terms are. If there were nothing of type b, D'V̇ would be empty. `q33_28` is the case b = c = a, for
-    which no term is wanted. Lines (1) of the Dem. with the term given for x. -/
+    the other terms are. If there were nothing of type b, D'V̇ would be empty. `q33_28` is for b = c = a, and
+    wants no term. Lines (1) of the Dem. with the term given for x. -/
 theorem check_star33_28_three_types [Reducibility S] (y : V b) (z : V c) :
     QThm S (QF.and
       (descCls (𝐃 ʻ (𝐕̇ : V a → V b → QF V)) fun α => descCls (ᗡ ʻ (𝐕̇ : V c → V a → QF V)) fun β => clsEq α β)

@@ -65,6 +65,10 @@ request. Each test was checked to fail when its mistake is put back.
 | The first version of that test passed a principle's text copied from docs/PRINCIPLES.md into another page whenever the paragraph also named PRINCIPLES.md (a link appended, or the file's name alone), and its provenance pattern passed a note that a page was last modified by someone on a given date, and failed a line asking readers to contact the maintainer, named in parentheses | `test_doc_hygiene.py`: a paragraph is exempt only if a Markdown link in it resolves to docs/PRINCIPLES.md from its page and fewer than half of its runs of six words are shared, so each copied section fails with a link or the bare name and a linked summary passes; the maintainer in parentheses counts only next to an edit verb, and the verb list includes the one that was missing, so both sentences of the review are fixtures, the note failing and the contact line passing |
 | The line that opens every Prove2Me description called the entry a DRAFT that "may still change", which can be read as its statement changing; its rewording then promised a dated entry in the change log for every revision of a description, though a moderator of the platform may also edit one | `test_prove2me_lead_note.py`: the line (scripts/prove2me/metadata.py, `lead_note`) does not say DRAFT or "may still change", says the Lean statement is fixed on Prove2Me, promises a dated entry only for the revisions the project makes, links the change log of scripts/prove2me/config.json, and docs/EXPORT_LOG.md quotes it as written |
 
+`test_second_statement.py` compares the table of docs/VERIFICATION.md, "The statements, written twice", with
+`data/second_statement.tsv`, and the data with the statements on both sides. The comparison itself is
+`scripts/second_statement.py --check`, a step of `scripts/release_check.sh`.
+
 `test_statement_mutation.py` guards a tool rather than a past mistake: the source editor of the
 statement mutation (`scripts/mutation/mutate.py`, [docs/STATEMENT_MUTATION.md](../docs/STATEMENT_MUTATION.md)),
 which replaces one hypothesis by `True` on each binder form the repository uses; the driver's `lake build`

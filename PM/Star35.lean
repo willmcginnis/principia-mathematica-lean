@@ -1945,23 +1945,23 @@ theorem qcdomUnivArrow [Reducibility S] (y : V b) (α : V a → QF V) :
 
 /-- ✱35·93 for relations between terms of two types, given a term y of the second (as ✱24·52 is given one): α ↑ V,
     whose domain is α by ✱35·85, takes the place of α ↑ α. If there were nothing of the second type, the only D'R would
-    be Λ. `q35_93` is the case of one type, for which no term is wanted. -/
+    be Λ. `q35_93` is for one type, and wants no term. -/
 theorem check_star35_93_two_types [Reducibility S] (y : V b) (φ : (V a → QF V) → QF V) (hφ : ClsExt S φ) :
     QThm S (iff (relAll fun R : V a → V b → QF V => descCls (𝐃 ʻ R) φ) (clsAll φ)) :=
   qallDesc (fun R => q33_11 R) (fun R => q33_12 R) (fun R T => qdomCongr R T) (fun α => α ⇡ 𝐕) (qdomArrowUniv y) φ hφ
 
-/-- ✱35·931 likewise, by V ↑ α and ✱35·86; `q35_931` is the case of one type. -/
+/-- ✱35·931 likewise, by V ↑ α and ✱35·86; `q35_931` is for one type, and wants no term. -/
 theorem check_star35_931_two_types [Reducibility S] (y : V b) (φ : (V a → QF V) → QF V) (hφ : ClsExt S φ) :
     QThm S (iff (relAll fun R : V b → V a → QF V => descCls (ᗡ ʻ R) φ) (clsAll φ)) :=
   qallDesc (fun R => q33_111 R) (fun R => q33_121 R) (fun R T => qcdomCongr R T) (fun α => 𝐕 ⇡ α)
     (qcdomUnivArrow y) φ hφ
 
-/-- ✱35·94 likewise; `q35_94` is the case of one type. -/
+/-- ✱35·94 likewise; `q35_94` is for one type, and wants no term. -/
 theorem check_star35_94_two_types [Reducibility S] (y : V b) (φ : (V a → QF V) → QF V) :
     QThm S (iff (relEx fun R : V a → V b → QF V => descCls (𝐃 ʻ R) φ) (clsEx φ)) :=
   qexDescAny (fun R => q33_11 R) (fun R T => qdomCongr R T) (fun α => α ⇡ 𝐕) (qdomArrowUniv y) φ
 
-/-- ✱35·941 likewise; `q35_941` is the case of one type. -/
+/-- ✱35·941 likewise; `q35_941` is for one type, and wants no term. -/
 theorem check_star35_941_two_types [Reducibility S] (y : V b) (φ : (V a → QF V) → QF V) :
     QThm S (iff (relEx fun R : V b → V a → QF V => descCls (ᗡ ʻ R) φ) (clsEx φ)) :=
   qexDescAny (fun R => q33_111 R) (fun R T => qcdomCongr R T) (fun α => 𝐕 ⇡ α) (qcdomUnivArrow y) φ

@@ -10,6 +10,28 @@ when a claim is withdrawn, **minor** for new results (new figures, rows or pages
 changes no figure and no claim; a change to layout alone, with nothing withdrawn, is minor if it adds a page
 and a patch otherwise. The latest version and its date are also in [CITATION.cff](CITATION.cff).
 
+## Unreleased
+
+- **20 of our numbered statements said less than the page: 8 have been widened, and 12 have a wider theorem beside them.** We had the
+  numbered propositions of ✱30 to ✱43, ✱50 to ✱56, ✱60 to ✱62 and ✱70 to ✱73 written a second time by another AI model, and compared the two
+  in Lean. [docs/VERIFICATION.md](docs/VERIFICATION.md#the-statements-written-twice) says what it had seen of our work, and what the
+  comparison shows. For 1,355 of 1,470 propositions the two now have the same formula after definitions and proved conditions are supplied.
+  In the 20 ours covered fewer types than the page allows, or had a premise stronger than is needed. Nothing that was released is false, and
+  no claim is withdrawn.
+  - Eight are now proved in the wider form, under their numbers. ✱33·29 now allows the three types the print leaves open, reading the first
+    two Λ as null relations. ✱54·44, ✱54·441, ✱54·442, ✱54·443, ✱54·45, ✱54·451 and ✱54·452 keep conditions that the page does not print,
+    and the one on φ is now weaker: φ need only have equivalent values at identical pairs, at the pairs that they name.
+  - Twelve keep their form, and still say less than the page. A second theorem beside each has the wider one: ✱33·28, ✱35·93, ✱35·931,
+    ✱35·94, ✱35·941, ✱37·71, ✱37·711, ✱37·712, ✱37·713, ✱38·31, ✱50·76 and ✱50·761. In seven of them the wider theorem is given something of
+    a further type, and the numbered one is not, so that neither has the other for a case. The other five follow from the wider form. They
+    keep theirs because the map of what needs the axiom of reducibility (docs/REDUCIBILITY_MAP_RELATIONS.md) refers to them as they are.
+  - Counter-models show that each premise on φ in the seven of ✱54 is needed, one for each pair. They replace those for the old premises.
+- **The comparison can be run again**: `python3 scripts/second_statement.py --check`. The other model's statements are in
+  Checks/SecondStatement/.
+- In the history of releases (docs/HISTORY.md) the newest release keeps its commit once CHANGELOG.md has an entry for the next one
+  (scripts/progress.py 1.7.0).
+- Changed or removed statements: `PM.not_coupleGives_markTurned`, `PM.not_qthm_star54_441_without_ext_first_x`, `PM.not_qthm_star54_441_without_ext_first_y`, `PM.not_qthm_star54_441_without_ext_second`, `PM.not_qthm_star54_442_without_ext_first_x`, `PM.not_qthm_star54_442_without_ext_first_y`, `PM.not_qthm_star54_442_without_ext_second`, `PM.not_qthm_star54_443_without_ext_first_x`, `PM.not_qthm_star54_443_without_ext_first_y`, `PM.not_qthm_star54_443_without_ext_second`, `PM.not_qthm_star54_44_without_ext_first_x`, `PM.not_qthm_star54_44_without_ext_first_y`, `PM.not_qthm_star54_44_without_ext_second`, `PM.not_qthm_star54_451_without_ext_first_x`, `PM.not_qthm_star54_451_without_ext_first_y`, `PM.not_qthm_star54_451_without_ext_second`, `PM.not_qthm_star54_452_without_ext_first_x`, `PM.not_qthm_star54_452_without_ext_first_y`, `PM.not_qthm_star54_452_without_ext_second`, `PM.not_qthm_star54_45_without_ext_first_x`, `PM.not_qthm_star54_45_without_ext_first_y`, `PM.not_qthm_star54_45_without_ext_second`, `PM.q33_29`, `PM.q54_44`, `PM.q54_441`, `PM.q54_442`, `PM.q54_443`, `PM.q54_45`, `PM.q54_451`, `PM.q54_452`.
+
 ## 14.0.0 — 2026-12-25
 
 Two more chapters of Section C of Part II are new: ✱72, with further propositions on one-many, many-one and one-one relations, and

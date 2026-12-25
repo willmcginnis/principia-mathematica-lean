@@ -3193,7 +3193,7 @@
    "*20.15"
   ],
   "cited_unused": [],
-  "note": "the print has D'V and C'V, without the dot over V; stated as *33.272 is; V̇ relates terms of one type, and check_star33_28_three_types has it for three; takes [Reducibility S]",
+  "note": "the print has D'V and C'V, without the dot over V; stated as *33.272 is; V̇ relates terms of one type, and check_star33_28_three_types has it for three, given a term of each further type; takes [Reducibility S]",
   "fidelity": "pm-lines+extra",
   "pm_text": "dem",
   "tacit": [

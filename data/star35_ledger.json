@@ -5322,7 +5322,7 @@
   "cited_unused": [
    "*14.18"
   ],
-  "note": "the premise that phi, an expression of a class, is extensional is not in the print; PM treats it as automatic (*20.11, p. 200); without it the statement is not a theorem for every Lean function phi (not_qthm_star35_93_without_ext); the description has phi( ) as its scope; R relates terms of one type; a form for two types is check_star35_93_two_types; takes [Reducibility S]",
+  "note": "the premise that phi, an expression of a class, is extensional is not in the print; PM treats it as automatic (*20.11, p. 200); without it the statement is not a theorem for every Lean function phi (not_qthm_star35_93_without_ext); the description has phi( ) as its scope; R relates terms of one type; a form for two types, given a term of each further type, is check_star35_93_two_types; takes [Reducibility S]",
   "fidelity": "pm-lines+extra",
   "pm_text": "dem",
   "tacit": [
@@ -5411,7 +5411,7 @@
   "cited_unused": [
    "*14.18"
   ],
-  "note": "[Proof as in *35.93]: with *33.121 for *33.12; the premise that phi, an expression of a class, is extensional is not in the print; PM treats it as automatic (*20.11, p. 200); without it the statement is not a theorem for every Lean function phi (not_qthm_star35_931_without_ext); the description has phi( ) as its scope; R relates terms of one type; a form for two types is check_star35_931_two_types; takes [Reducibility S]",
+  "note": "[Proof as in *35.93]: with *33.121 for *33.12; the premise that phi, an expression of a class, is extensional is not in the print; PM treats it as automatic (*20.11, p. 200); without it the statement is not a theorem for every Lean function phi (not_qthm_star35_931_without_ext); the description has phi( ) as its scope; R relates terms of one type; a form for two types, given a term of each further type, is check_star35_931_two_types; takes [Reducibility S]",
   "fidelity": "pm-lines+extra",
   "pm_text": "analogue",
   "tacit": [
@@ -5591,7 +5591,7 @@
   "cited_unused": [
    "*35.93"
   ],
-  "note": "phi is any expression of a class; the description has phi( ) as its scope; R relates terms of one type; a form for two types is check_star35_94_two_types; takes [Reducibility S]",
+  "note": "phi is any expression of a class; the description has phi( ) as its scope; R relates terms of one type; a form for two types, given a term of each further type, is check_star35_94_two_types; takes [Reducibility S]",
   "fidelity": "pm-lines+extra",
   "pm_text": "hint",
   "tacit": [
@@ -5681,7 +5681,7 @@
   "cited_unused": [
    "*35.931"
   ],
-  "note": "phi is any expression of a class; the description has phi( ) as its scope; R relates terms of one type; a form for two types is check_star35_941_two_types; takes [Reducibility S]",
+  "note": "phi is any expression of a class; the description has phi( ) as its scope; R relates terms of one type; a form for two types, given a term of each further type, is check_star35_941_two_types; takes [Reducibility S]",
   "fidelity": "pm-lines+extra",
   "pm_text": "hint",
   "tacit": [

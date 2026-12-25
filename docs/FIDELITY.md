@@ -378,6 +378,9 @@ proofs of propositions concerning ᗡ and C are usually similar to those for D, 
 the proposition for D that its note names, and its citations are that proposition's, translated. ✱33·31, ✱33·33,
 ✱33·351, ✱33·46 and ✱33·48 ("Proof as in ✱33·…") are `analogue`.
 
+✱33·28 is stated for a V̇ that relates things of one type, and says less than the print, which leaves the type of the other terms
+open. `check_star33_28_three_types` proves it for three types, given a term of each of the two others.
+
 **✱34** (53 propositions; `star34_ledger.json`), as recorded: ✱34 4 / 49 of 53. Among the extras, all listed with their
 reasons in the ledger, are:
 - a class put for a description of it, as in ✱32 and ✱33, wherever a line treats D'R, ᗡ'R, C'R or R⃖'x as a class;
@@ -462,7 +465,8 @@ kind here, and the laws of a kind (PM/Kinds.lean), or for ✱38·12 and ✱38·2
 ✱38·1, ✱38·101, ✱38·11, ✱38·12, ✱38·22 and ✱38·23 have a premise that PM does not print, on some of their real letters. These and
 the other propositions but ✱38·2 have the condition on ♀, a part of which PM does not print: that x ♀ y = x' ♀ y when x = x',
 and the same for y. [Conditions that PM does not print](#conditions-that-pm-does-not-print) says on which letters the
-premise is, and for which letters and signs both are proved.
+premise is, and for which letters and signs both are proved. ✱38·31 also holds for any operation, without this condition
+(`check_star38_31_any_operation`).
 
 **✱40** (63 propositions; `star40_ledger.json`), as recorded: ✱40 1 / 62 of 63. PM gives a Dem. for 41 of them, a bracketed
 hint for 17, among them ✱40·36 and ✱40·41 ("[Similar proof]", above), and "Proof as in" an earlier number for five, ✱40·52,
