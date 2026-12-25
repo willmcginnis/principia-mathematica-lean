@@ -93,7 +93,7 @@ theorem qlessOne [Reducibility S] {β δ : Sym V (.cls k)} (u : QThm S (imp H (�
   qoneClsSub (qput (qgivenLimDom β R)) u (q10_11_21 fun φ => q10_11_21 fun θ =>
     qsyl (qsyl (qsyl s (q10_1 _ φ)) (QL.t3_45 _ _ _))
       (qiffMpr (qimpIffCongr (qsym35_1 β R _ (Arg.app l θ)) (qsym35_1 δ R _ _))))
-/-- `(β ∪ γ) ↿ R ∈ 1 → Cls . ≡ . β ↿ R, γ ↿ R ∈ 1 → Cls . R̆''(β − γ) ∩ R̆''γ = Λ`, for any R, β and γ. -/
+/-- `(β ∪ γ) ↿ R ∈ 1 → Cls . ≡ . β ↿ R, γ ↿ R ∈ 1 → Cls . R̆''(β − γ) ∩ R̆''γ = Λ`, for any R, β and γ: ✱74·82. -/
 theorem qtwoOne [Reducibility S] (β γ : Sym V (.cls k)) : QThm S (iff ((β ∪ₖ γ) ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)
     (QF.and (QF.and (β ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (γ ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ))
       (R̆ₖ ʻʻₖ (β −ₖ γ) ∩ₖ R̆ₖ ʻʻₖ γ =ₖ Λₖ))) :=
@@ -117,8 +117,8 @@ theorem qtwoOne [Reducibility S] (β γ : Sym V (.cls k)) : QThm S (iff ((β ∪
         (qsyl (qimpImpTrans (qput (QL.t3_22 _ _)) (qimpImpTrans (qmixedOne R β γ c d θ φ χ)
           (qput ((Arg.isKind k).symm _ _)))) (QL.t3_3 _ _ _))
         (qsyl (one γ c φ θ χ) (QL.t3_3 _ _ _)))) (qoneUnder (qput (qgivenLimDom _ R))))
-/-- `(s'κ) ↿ R ∈ 1 → Cls . ≡ : β ∈ κ . ⊃_β . β ↿ R ∈ 1 → Cls : β, γ ∈ κ . ⊃_{β,γ} . R̆''(β − γ) ∩ R̆''γ = Λ`, for any R
-    and κ. -/
+/-- `(s'κ) ↿ R ∈ 1 → Cls . ≡ : β ∈ κ . ⊃_β . β ↿ R ∈ 1 → Cls : β, γ ∈ κ . ⊃_{β,γ} . R̆''(β − γ) ∩ R̆''γ = Λ`, for
+    any R and κ: ✱74·84, with what ↿R''κ ⊂ 1 → Cls says of each member of κ written out. -/
 theorem qsumApartOne [Reducibility S] (κ : Sym V (.cls (.cls k))) : QThm S (iff ((sʻκ) ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)
     (QF.and (symAll fun β => imp (β ∈ₖ κ) (β ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)) (symAll fun β => symAll fun γ =>
       imp (QF.and (β ∈ₖ κ) (γ ∈ₖ κ)) (R̆ₖ ʻʻₖ (β −ₖ γ) ∩ₖ R̆ₖ ʻʻₖ γ =ₖ Λₖ)))) :=
@@ -154,7 +154,8 @@ theorem qsumApartOne [Reducibility S] (κ : Sym V (.cls (.cls k))) : QThm S (iff
             qimpMpH (qcomp (qcomp (qsyl ib (QL.t3_27 _ _)) (qsyl k0 (qsyl hx (QL.t3_27 _ _))))
               (qcomp (qsyl ic (QL.t3_27 _ _)) (qsyl k0 (qsyl hy (QL.t3_27 _ _)))))
               (qmixedOne R β γ u d φ θ χ)))) (QL.t3_3 _ _ _)) (qoneUnder (qput (qgivenLimDom _ R))))
-/-- `R ↾ s'κ ∈ 1 → Cls . ≡ : β ∈ κ . ⊃_β . R ↾ β ∈ 1 → Cls`, for any R and κ. -/
+/-- `R ↾ s'κ ∈ 1 → Cls . ≡ : β ∈ κ . ⊃_β . R ↾ β ∈ 1 → Cls`, for any R and κ: ✱74·81, with what R↾''κ ⊂ 1 → Cls says
+    of each member of κ written out. -/
 theorem qsumAllOne [Reducibility S] (κ : Sym V (.cls (.cls l))) : QThm S (iff (R ↾ₖ sʻκ ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)
     (symAll fun β => imp (β ∈ₖ κ) (R ↾ₖ β ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ))) :=
   let E := fun θ : V l.ty => symE (R ʻₖ Arg.app l θ)
@@ -190,7 +191,7 @@ theorem qsubOneIff [Reducibility S] (lam : Sym V (.cls (.rel k l))) : QThm S (if
 section Sides
 variable {H : QF V}
 /-- `(ᗡ'Q) ↿ P = (ᗡ'Q) ↿ P'`, for the class that ᗡ'Q is, follows from Q ∈ Cls → 1 . Q | P = Q | P', for any Q, P and
-    P'. -/
+    P': ✱74·701. -/
 theorem qcancelL [Reducibility S] (Q : Sym V (.rel k l)) (P P' : Sym V (.rel l m)) : QThm S (imp
     (QF.and (Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (Q ❘ₖ P =ₖ Q ❘ₖ P')) (symCdomCls Q ↿ₖ P =ₖ symCdomCls Q ↿ₖ P')) :=
   have back := fun X : Sym V (.rel l m) => qsyl (QL.t3_26 (Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (Q ❘ₖ P =ₖ Q ❘ₖ P'))
@@ -198,7 +199,7 @@ theorem qcancelL [Reducibility S] (Q : Sym V (.rel k l)) (P P' : Sym V (.rel l m
       (qsyl (qprodCdom (S := S) Q) (Double.symRProd.2.1 _ _ X))) (qput (q50_61 (symCdomCls Q) X)))
   qeqTransUnder (qturnUnder (back P)) (qeqTransUnder
     (qsyl (QL.t3_27 _ _) ((Double.symRProd (S := S)).2.2 Q̆ₖ _ _)) (back P'))
-/-- Under H, `α ↿ R = R`, if H implies D'R ⊂ α, for the class that D'R is, and that some φ! gives R. -/
+/-- Under H, `α ↿ R = R`, if H implies D'R ⊂ α, for the class that D'R is, and that some φ! gives R: ✱35·451. -/
 theorem qlimAllDom [Reducibility S] {R : Sym V (.rel k l)} {α : Sym V (.cls k)} (hR : QThm S (imp H (symGiven R)))
     (h : QThm S (imp H (symDomCls R ⊂ₖ α))) : QThm S (imp H (α ↿ₖ R =ₖ R)) :=
   qrelEqUnder (qput (qgivenLimDom α R)) hR fun φ θ => qimpIffTransL (qiffTrans (qsym35_1 α R _ _) (QL.t4_3 _ _))
@@ -271,8 +272,8 @@ theorem qimgInParts [Reducibility S] {A : Sym V (.rel (.cls k) j)} {F : Sym V j 
   QThm.mp (q10_11 fun θ => qput (QThm.mp (h θ) (qiffMpr (qsym20_3 (qextSubL δ) (hA.1.1 _)))))
     (qiffMpr (hA.allImg lam (qextMem _)))
 end Images
-/-- `y, z ∈ β . y ≠ z . ⊃_{y,z} . S⃗'y ∩ S⃗'z = Λ : ≡ . S ↾ β ∈ Cls → 1`, for the classes that S⃗'y and S⃗'z are and any
-    S and β. -/
+/-- `y, z ∈ β . y ≠ z . ⊃_{y,z} . S⃗'y ∩ S⃗'z = Λ : ≡ . S ↾ β ∈ Cls → 1`, for the classes that S⃗'y and S⃗'z are and
+    any S and β: ✱74·62. -/
 theorem qapartPairs [Reducibility S] (T : Sym V (.rel k l)) (β : Sym V (.cls l)) : QThm S (iff
     (symAll fun y => symAll fun z => imp (QF.and (QF.and (y ∈ₖ β) (z ∈ₖ β)) (y ≠ₖ z))
       (symRefCls T y ∩ₖ symRefCls T z =ₖ Λₖ)) (T ↾ₖ β ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ)) :=
