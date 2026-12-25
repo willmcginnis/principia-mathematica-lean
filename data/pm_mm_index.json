@@ -1,15 +1,15 @@
 {
  "tool": "scripts/pm_mm/pm_mm.py 0.3.1 (2026-11-29); ExportDerivations.lean 0.1.0",
  "lean": "4.34.1",
- "source_digest": "e36b8070c2d3bd3a7673bbf9413e830bfd4706b061723d0ecf8b682271183754",
+ "source_digest": "77773b79245aaa0e88374e690b4b1a9874a0f68924ab8df671697a512a6113f8",
  "source_commit": {
-  "commit": "068f834a2ccc6924b7ad6216e372298d0d50848d",
+  "commit": "80a32dced426ccba31d80bfbcf39622ad015f371",
   "means": "the last commit that changed a file the export reads (pm_mm.py's source_files: the Lean files, the two exporter files, the subject list, the data files); each of those files is, where the outputs were generated, what it is at that commit"
  },
  "databases": [
   {
    "file": "metamath/pm.mm",
-   "sha256": "84943fbd748c1c01cb602b6985003e47bd4f3493155a321c3e27e0f7f04c97e1",
+   "sha256": "b2935798b257aa86e3e18ebcfa772b217e76d77eb5df65af81b73bfe8a37e4ed",
    "theorems": 193,
    "assumed": 21,
    "assumed_by_class": {
@@ -44,7 +44,7 @@
   },
   {
    "file": "metamath/pm-unfolded.mm",
-   "sha256": "7d73941cbd92d61d82dd9c0dc04b6df7e27f8c4f915028d621649c926cb0c87f",
+   "sha256": "632c2ee49c339b192956843257f03f6ce283a97d0cdb62058ead2fcbe06c54f2",
    "theorems": 193,
    "assumed": 8,
    "assumed_by_class": {
@@ -2075,7 +2075,7 @@
     "t2_38"
    ],
    "proof_letters": 48,
-   "doc": "*2.4 — FAITHFUL",
+   "doc": "*2.4 — FAITHFUL. The implication chain uses Syll (✱2·05) tacitly.",
    "axioms": {
     "pm_primitive": [
      "ax-assoc",

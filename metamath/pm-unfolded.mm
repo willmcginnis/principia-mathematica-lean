@@ -2,8 +2,8 @@ $( pm-unfolded.mm: the theorems of pm.mm with every definition unfolded, generat
    scripts/pm_mm/pm_mm.py 0.3.1 in the same run as pm.mm, from the same proof trees. Do not
    edit: regenerate (docs/PM_MM.md).
 
-   Source digest (as in pm.mm): e36b8070c2d3bd3a7673bbf9413e830bfd4706b061723d0ecf8b682271183754.
-   Source commit: 068f834a2ccc6924b7ad6216e372298d0d50848d.
+   Source digest (as in pm.mm): 77773b79245aaa0e88374e690b4b1a9874a0f68924ab8df671697a512a6113f8.
+   Source commit: 80a32dced426ccba31d80bfbcf39622ad015f371.
    Theorems: 193 ($p), those of pm.mm, with the same labels and in the same order.
 
    What is asserted ($a): the syntax of -. and \/ (wn, wo), PM's rule *1.1 (ax-mp) and its
