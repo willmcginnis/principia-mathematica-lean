@@ -71,7 +71,8 @@ PROP = {"wn": "cv-neg", "wo": "cv-or", "wi": "cv-imp", "wa": "cv-and", "wb": "cv
 DEFS = {"wi": "df-imp", "wa": "df-and", "wb": "df-iff", "wex": "df-ex", "wex-p1": "df-ex-p1",
         "wex-p2": "df-ex-p2", "wfimp": "df-fimp", "wfimp-p1": "df-fimp-p1", "wfiff": "df-fiff",
         "wfiff-p1": "df-fiff-p1", "wall2": "df-all2", "wall3": "df-all3", "wex2": "df-ex2", "wex3": "df-ex3",
-        "wfimp2": "df-fimp2", "wfiff2": "df-fiff2", "wident": "df-ident"}
+        "wfimp2": "df-fimp2", "wfiff2": "df-fiff2", "wident": "df-ident",
+        "wdesc": "df-desc", "wdescex": "df-descex", "wdesc2": "df-desc2", "wcls": "df-cls", "wmem": "df-mem"}
 
 # the rules of PM.QThm: (label at individuals, at p1) and the frame variable of each formula argument
 RULES = {
@@ -107,8 +108,9 @@ class Built:
 class Eng:
     """Formula trees by the database's own syntax axioms, and the judgments between them."""
 
-    def __init__(self, db, avoid=None, reserved=frozenset()):
+    def __init__(self, db, avoid=None, reserved=frozenset(), proving=None):
         self.db = db
+        self.proving = proving                                    # the theorem proved, which its proof may not cite
         self.vt = dict(db.vartype)
         self.avoid = avoid if avoid is not None else set()       # never a new bound variable (shared, live)
         self.reserved = reserved                                  # the theorem's own variables
@@ -374,6 +376,12 @@ class Eng:
             return J(Step("cv-beta" + lv, **{xv: x, "p": self.S(p)}), red, p)
         if not self.occurs(x, p):
             return J(Step("cv-bvac" + lv, p=self.S(p), **XY), red, p)
+        if p.label == "wident" and s == "ind":
+            a, b = self.kv(p, "x"), self.kv(p, "y")
+            rule, z = ("bt-ident-l", b) if a == x else ("bt-ident-r", a)
+            if a != b and rule in self.db.labels and rule != self.proving:      # derived, in ramified_star13_20.py
+                rhs = self.mk("wident", x=y if a == x else a, y=y if b == x else b)
+                return J(Step(rule, z=z, **XY), red, rhs)
         h = self.head(p, xb=x, avoid={y})
         if h is not None:
             return self.trans(self.red(h, x, y), self.beta(x, y, h.rhs))

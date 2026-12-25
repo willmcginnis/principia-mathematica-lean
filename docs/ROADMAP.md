@@ -358,7 +358,7 @@ Done, and documented in this repository:
 - The features of Lean's kernel that the project uses, counted: [docs/KERNEL_CENSUS.md](KERNEL_CENSUS.md)
 - An export of the library checked again by con-leche and nanoda, two kernels other than Lean's: [docs/VERIFICATION.md#external-checkers](VERIFICATION.md#external-checkers)
 - ✱1–✱5 in Metamath, written from the Lean proof terms: [docs/PM_MM.md](PM_MM.md)
-- ✱9–✱13·101 in Metamath, at fixed types, with the axiom of reducibility; and a second file without it, with comprehension at the lowest order, in which ✱13·101 has no proof: [docs/PM_RAMIFIED.md](PM_RAMIFIED.md)
+- ✱9–✱13·101 in Metamath, at fixed types, with the axiom of reducibility, and 45 propositions of ✱13, ✱14 and ✱20 with proofs of their own; and a second file, with comprehension at the lowest order in the axiom's place, which proves 28 of the 45 and has no proof of ✱13·101: [docs/PM_RAMIFIED.md](PM_RAMIFIED.md)
 <!-- generated:plan:end -->
 
 ## What runs now, what waits, and why

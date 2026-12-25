@@ -26,6 +26,7 @@ import pm_ramified  # noqa: E402
 import ramified_compr as rc  # noqa: E402
 import ramified_models  # noqa: E402
 import ramified_sound  # noqa: E402
+import ramified_star13_20 as star  # noqa: E402
 
 # the assumptions of Part 7: (hypotheses, statement, `$d` pairs), written here by hand
 PINNED = {
@@ -113,8 +114,9 @@ class TestPmRamifiedCompr(unittest.TestCase):
         t = text()
         db = rc.read_db(t)
         self.assertEqual(not_as_pinned(db, THEOREMS), [])
-        base, read = rc.read_db(rc.base_text()), {u["label"] for u in lean()[0]["theorems"]}
-        rest = [lab for lab in db.order if db.labels[lab].kind == "$p" and lab not in base.labels and lab not in read]
+        base, read = rc.read_db(rc.parts_1_to_6(rc.base_text())), {u["label"] for u in lean()[0]["theorems"]}
+        rest = [lab for lab in db.order if db.labels[lab].kind == "$p" and lab not in base.labels and lab not in read
+                and lab not in star.labels(False)]
         self.assertEqual(rest, list(THEOREMS))
         swapped = rc.plant("left-for-right", t)
         self.assertEqual(problems(swapped), [])
@@ -147,7 +149,7 @@ class TestPmRamifiedCompr(unittest.TestCase):
         formula and on a proof's citations each fail here too; a label a proof lists and does not use is not
         counted as used."""
         t = text()
-        for kind, msg in (("syntax-dv", "wfiff-p1: a syntax statement with $d"),
+        for kind, msg in (("syntax-dv", "wap-p2: a syntax statement with $d"),
                           ("syntax-hypothesis", "wfiff-p1: a syntax statement with a hypothesis"),
                           ("syntax-sort", "wfiff-p1: the syntax statement"),
                           ("predicative-term", "tbad: a syntax axiom builds a term of sort p1"),
@@ -178,10 +180,59 @@ class TestPmRamifiedCompr(unittest.TestCase):
         fewer = {"theorems": [u for u in reader["theorems"] if u["label"] != "q9_2"]}
         self.assertEqual(problems(text(), trees=fewer), ["q9_2: a theorem of Part 6 the reader does not read"])
 
+    def test_part_9(self):
+        """Part 9 has the propositions of pm-ramified.mm's Part 7 but the 17 of BY_REDUCIBILITY, and ✱13·15 is in Part 8;
+        those that use comprehension are the ones the page names; Lean accepts the statements; a theorem taken out, or
+        one of the 17 put in as an assumption, is reported."""
+        t = text()
+        db = rc.read_db(t)
+        proved = {lab for lab in star.STATEMENTS if lab in db.labels}
+        self.assertEqual(proved, set(star.STATEMENTS) - set(star.BY_REDUCIBILITY))
+        self.assertEqual((len(proved), len(star.BY_REDUCIBILITY)), (28, 17))
+        self.assertEqual(ramified_sound.statement_problems(t)[0], [])
+        trace = pm_ramified.axiom_traces(t, db)
+        page = (ROOT / "docs" / "PM_RAMIFIED.md").read_text(encoding="utf-8")
+        for s in star.STATEMENTS.values():
+            verdict = ("no proof" if s.label not in proved else "comprehension" if "cmp-1" in trace[s.label] else "logic")
+            row = next(ln for ln in page.splitlines() if ln.startswith(f"| {s.number} |"))
+            self.assertTrue(row.split("|")[3].strip().startswith(verdict), row)
+        gone = pm_ramified._cut(t, "q20_52")
+        self.assertIn("q20_52: not proved in the file", problems(gone))
+        self.assertTrue(any("Part 9 is not what" in b for b in problems(t + "\n" + star._assumed(t, "q13_12", (
+            star.STATEMENTS["q13_12"].statement)))))
+
+    def test_back_to_13_101(self):
+        """In a copy with the 17 assumed, ✱13·101 is proved 17 times, each time from one of them and
+        with no `$d`, as pm-ramified.mm has it; in a copy with ✱13·101
+        assumed, the 14 of ✱13 and ✱14 are proved, and nothing else is assumed. TestVerifiers has both copies accepted."""
+        t = text()
+        for kind, assumed in (("back", star.BY_REDUCIBILITY), ("forth", ["q13_101"])):
+            more = rc.plant(kind, t)
+            db, trace = rc.read_db(more), pm_ramified.axiom_traces(more, rc.read_db(more))
+            old = rc.read_db(t).labels
+            new = [lab for lab in db.order if lab not in old]
+            self.assertEqual([lab for lab in new if db.labels[lab].kind == "$a"], assumed)
+            mine = [lab for lab in new if db.labels[lab].kind == "$p"]
+            if kind == "back":
+                self.assertEqual(mine, [f"13.101-{how}-{lab}" for lab in assumed for how in ("at", "by")])
+                for lab in assumed:
+                    a = db.labels[f"13.101-by-{lab}"]
+                    self.assertEqual((" ".join(a.toks), a.essentials, a.dvs), (star.Q13_101, [], set()))
+                    self.assertEqual(trace[f"13.101-by-{lab}"] & set(assumed), {lab})
+            else:
+                self.assertEqual({lab for lab in mine if lab != "desc-at"},
+                                 {lab for lab in star.BY_REDUCIBILITY if not lab.startswith("q20")})
+                self.assertEqual(len(mine), 15)
+                self.assertFalse([lab for lab in mine if "q13_101" not in trace[lab]])
+            for lab in assumed:
+                stmt = star.Q13_101 if lab == "q13_101" else star.STATEMENTS[lab].statement
+                self.assertEqual(" ".join(db.labels[lab].toks), stmt)
+
     def test_which_theorems_use_what(self):
-        """One theorem uses the clause for a quantifier over individuals, none the rule at two individuals; the
+        """Of the theorems of Part 8, one uses the clause for a quantifier over individuals, none the rule at two individuals; the
         two examples of the step for a quantifier, and ✱13·101 at f!(x, x), use beta into f!(x, x)."""
         t = text()
+        t = t[:t.index(rc.MARK9)]
         trace, cites = pm_ramified.axiom_traces(t, rc.read_db(t)), pm_ramified.cited(t, rc.read_db(t))
         self.assertEqual({lab for lab in cites if "bt-both" in cites[lab]}, {"c13.101-both", "c13.12-all", "c13.12-all-p1"})
         self.assertEqual({lab for lab in trace if "lo-all" in trace[lab]}, {"c13.101-all"})
@@ -193,7 +244,7 @@ class TestPmRamifiedCompr(unittest.TestCase):
         says = [a for a in map(db.labels.get, db.order) if a.kind == "$a" and a.toks[0] == "|-"]
         page = " ".join((ROOT / "docs" / "PM_RAMIFIED.md").read_text(encoding="utf-8").split())
         n = sum(1 for a in says for _ in ramified_sound.identifications(a.variables(), a.dvs))
-        self.assertIn(f"with which it has {len(says)} that assert something", page)
+        self.assertIn(f"with the five definitions of Part 9, it has {len(says)} that assert something", page)
         self.assertIn(f"has Lean prove that file's assumptions, as {n} Lean statements", page)
         used = set().union(*pm_ramified.cited(text(), db).values())
         base = rc.read_db(rc.base_text())
@@ -201,13 +252,13 @@ class TestPmRamifiedCompr(unittest.TestCase):
         unused = {a.label for a in says if a.label not in used}
         before = {lab for lab in base.order if lab.startswith(("df-", "cv-")) and base.labels[lab].kind == "$a"
                   and lab not in base_used}
-        self.assertEqual(unused & set(rc.ASSUMED), {"lo-or", "lo-conv", "cmp-2"})
+        self.assertEqual(unused & set(rc.ASSUMED), {"lo-conv", "cmp-2"})
         self.assertEqual(unused - set(rc.ASSUMED) - before, {"df-ex-p2", "cv-all-p2", "cv-red-p2"})
-        self.assertEqual(before - unused, {"df-fiff-p1", "cv-bap2b"})
-        self.assertEqual(len(before & unused), 10)
-        self.assertIn("In `pm-ramified-compr.mm` no proof uses `lo-or`, `lo-conv` or `cmp-2`, which complete the "
+        self.assertEqual(before - unused, {"cv-bap2b"})
+        self.assertEqual(len(before & unused), 6)
+        self.assertIn("In `pm-ramified-compr.mm` no proof uses `lo-conv` or `cmp-2`, which complete the "
                       "principle, nor, now that ✱12·11 is gone, `df-ex-p2`, `cv-all-p2` and `cv-red-p2`. Its proofs do use "
-                      "`df-fiff-p1` and `cv-bap2b`; the other ten rules unused in `pm-ramified.mm` are unused here too.", page)
+                      "`cv-bap2b`; the other six rules unused in `pm-ramified.mm` are unused here too.", page)
         for g in [rc.BETA] + rc.GLUE:
             self.assertIn(f"`{g[0]}`", page)
 
@@ -294,7 +345,7 @@ class TestVerifiers(unittest.TestCase):
         self.assertEqual(got, "accept", out[-2000:])
         with tempfile.TemporaryDirectory() as d:
             for kind, want in (("wrong-clause", "reject"), ("without-comprehension", None), ("left-for-right", "accept"),
-                               ("lowest-put-in", "accept")):
+                               ("lowest-put-in", "accept"), ("back", "accept"), ("forth", "accept")):
                 with self.subTest(kind):
                     p = pathlib.Path(d) / f"{kind}.mm"
                     p.write_bytes(rc.plant(kind, text()).encode("utf-8"))

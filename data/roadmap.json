@@ -103,7 +103,7 @@
         "where": "docs/PM_MM.md"
       },
       {
-        "what": "✱9–✱13·101 in Metamath, at fixed types, with the axiom of reducibility; and a second file without it, with comprehension at the lowest order, in which ✱13·101 has no proof",
+        "what": "✱9–✱13·101 in Metamath, at fixed types, with the axiom of reducibility, and 45 propositions of ✱13, ✱14 and ✱20 with proofs of their own; and a second file, with comprehension at the lowest order in the axiom's place, which proves 28 of the 45 and has no proof of ✱13·101",
         "where": "docs/PM_RAMIFIED.md"
       }
     ],

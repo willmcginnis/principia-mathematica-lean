@@ -1,7 +1,7 @@
 # What each statement of metamath/pm-ramified.mm and metamath/pm-ramified-compr.mm that builds a formula or a
 # term must be: its label, the sort it builds, its signs and variables in order, and the sort of each variable.
-# Kept by hand, apart from the generators: scripts/pm_mm/pm_ramified.py compares the 35 syntax statements of the
-# first file with this list, and scripts/pm_mm/ramified_compr.py the 36 of the second. Each requires that none
+# Kept by hand, apart from the generators: scripts/pm_mm/pm_ramified.py compares the 40 syntax statements of the
+# first file with this list, and scripts/pm_mm/ramified_compr.py the 41 of the second. Each requires that none
 # has an $e hypothesis or a $d condition (a $d here would forbid formulas PM and Lean allow, and no proof of the
 # file need show it).
 # label | sort built | signs and variables | the variables' sorts [ | the only file that has it ]
@@ -50,6 +50,14 @@ wex3      | wff   | ( ex3 ph3 )        | ph3 ab000
 wfimp2    | wff   | ( fimp2 ph2 ps2 )  | ph2 ab00, ps2 ab00
 wfiff2    | wff   | ( fiff2 ph2 ps2 )  | ph2 ab00, ps2 ab00
 wident    | wff   | ( x = y )          | x ind, y ind
+
+# the signs defined in ✱14·01, ✱14·02, ✱14·03, ✱20·01 and ✱20·02: a proposition about a description, E!, one about two
+# descriptions, one about a class, and membership in the class of a predicative function
+wdesc     | wff   | ( desc ph ps )     | ph ab0, ps ab0
+wdescex   | wff   | ( descex ph )      | ph ab0
+wdesc2    | wff   | ( desc2 ph ps ph2 ) | ph ab0, ps ab0, ph2 ab00
+wcls      | wff   | ( cls ph' ps )     | ph' ab1, ps ab0
+wmem      | wff   | ( x e. ph! )       | x ind, ph! p1
 
 # the formula p is of the lowest order: a condition on p, and no formula of PM
 wlow      | wff   | Lowest p           | p wff                | pm-ramified-compr.mm
