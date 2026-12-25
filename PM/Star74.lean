@@ -1,4 +1,5 @@
 import PM.Star73
+import PM.KindLimits
 /-!
   ✱74: one-many and many-one relations with limited fields (1910 print, pp. 490–499; summary pp. 490–491, numbered items
   pp. 491–499). The print has 86 numbered items, ✱74·1 to ✱74·843, and all are propositions. PM's S is `T` in Lean,
@@ -90,11 +91,17 @@ theorem q74_131 [Reducibility S] : QThm S (imp (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 
 /-- ✱74·14 `⊢ : R ∈ 1 → Cls . β = R̆''α . ⊃ . α ↿ R = R ↾ β = α ↿ R ↾ β` [✱72·55] -/
 theorem q74_14 [Reducibility S] (α : Sym V (.cls k)) (β : Sym V (.cls l)) :
     QThm S (imp (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (β =ₖ R̆ₖ ʻʻₖ α))
-      (QF.and (α ↿ₖ R =ₖ R ↾ₖ β) (R ↾ₖ β =ₖ symLimBoth α R β))) := sorry
+      (QF.and (α ↿ₖ R =ₖ R ↾ₖ β) (R ↾ₖ β =ₖ symLimBoth α R β))) :=
+  qchainPut R α (qturnUnder (QL.t3_27 _ _)) (qsyl (QL.t3_26 _ _) (q72_55 R α))
 /-- ✱74·141 `⊢ : R ∈ Cls → 1 . α = R''β . ⊃ . α ↿ R = R ↾ β = α ↿ R ↾ β` [✱72·551] -/
 theorem q74_141 [Reducibility S] (α : Sym V (.cls k)) (β : Sym V (.cls l)) :
     QThm S (imp (QF.and (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (α =ₖ R ʻʻₖ β))
-      (QF.and (α ↿ₖ R =ₖ R ↾ₖ β) (R ↾ₖ β =ₖ symLimBoth α R β))) := sorry
+      (QF.and (α ↿ₖ R =ₖ R ↾ₖ β) (R ↾ₖ β =ₖ symLimBoth α R β))) :=
+  have c := qsyl (QL.t3_26 _ (α =ₖ R ʻʻₖ β)) (q72_551 R β)
+  have e := qturnUnder (QL.t3_27 (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (α =ₖ R ʻʻₖ β))
+  have l := qeqTransUnder (qsyl c (QL.t3_26 _ _)) (qsyl e (Double.symLimDom.2.1 _ _ R))
+  qcomp (qturnUnder l) (qeqTransUnder (qsyl c (QL.t3_26 _ _)) (qeqTransUnder (qsyl c (QL.t3_27 _ _))
+    (qsyl e (qLimBothPutL R β _ _))))
 end Limited
 section Return
 variable (Q : Sym V (.rel k l))
@@ -120,22 +127,31 @@ theorem q74_151 [Reducibility S] {Q : Sym V (.rel k l)} (hQ : QThm S (symGiven Q
     φ! gives it, which PM does not print. -/
 theorem q74_16 [Reducibility S] {κ : Sym V (.cls k)} (hκ : QThm S (symGiven κ)) (lam : Sym V (.cls l)) :
     QThm S (imp (QF.and (QF.and (Q ↾ₖ lam ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (𝐃ₖ ʻₖ Q) fun γ => κ ⊂ₖ γ)) (lam =ₖ Q̆ₖ ʻʻₖ κ))
-      (κ =ₖ Q ʻʻₖ lam)) := sorry
+      (κ =ₖ Q ʻʻₖ lam)) :=
+  have s := qsyl (QL.t3_26 _ (lam =ₖ Q̆ₖ ʻʻₖ κ)) (qsyl (QL.t3_27 (Q ↾ₖ lam ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) _)
+    (qrelDom.imp Q (qextSubR κ)))
+  qeqTransUnder (qturnUnder (qmpIff s (qsym22_621 _ (qput hκ))))
+    (qsyl (qandMono (QL.t3_26 _ _) (QL.t2_08 _)) (qreturnDom Q κ lam))
 /-- ✱74·161 `⊢ : κ ↿ Q ∈ Cls → 1 . λ ⊂ ᗡ'Q . κ = Q''λ . ⊃ . λ = Q̆''κ`. λ, `lam` in Lean, has the premise that some φ!
     gives it, which PM does not print. -/
 theorem q74_161 [Reducibility S] (κ : Sym V (.cls k)) {lam : Sym V (.cls l)} (hlam : QThm S (symGiven lam)) :
     QThm S (imp (QF.and (QF.and (κ ↿ₖ Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symDesc (ᗡₖ ʻₖ Q) fun γ => lam ⊂ₖ γ)) (κ =ₖ Q ʻʻₖ lam))
-      (lam =ₖ Q̆ₖ ʻʻₖ κ)) := sorry
+      (lam =ₖ Q̆ₖ ʻʻₖ κ)) :=
+  have s := qsyl (QL.t3_26 _ (κ =ₖ Q ʻʻₖ lam)) (qsyl (QL.t3_27 (κ ↿ₖ Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) _) (qsubCdom Q lam))
+  qeqTransUnder (qturnUnder (qmpIff s (qsym22_621 _ (qput hlam))))
+    (qsyl (qandMono (QL.t3_26 _ _) (QL.t2_08 _)) (qreturnCdom Q κ lam))
 /-- ✱74·17 `⊢ : Q ↾ Q̆''κ ∈ 1 → Cls . κ ⊂ D'Q . ⊃ . κ = Q''Q̆''κ` [✱74·16] κ has the premise that some φ! gives it,
     which PM does not print. -/
 theorem q74_17 [Reducibility S] {κ : Sym V (.cls k)} (hκ : QThm S (symGiven κ)) :
     QThm S (imp (QF.and (Q ↾ₖ (Q̆ₖ ʻʻₖ κ) ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (𝐃ₖ ʻₖ Q) fun γ => κ ⊂ₖ γ))
-      (κ =ₖ Q ʻʻₖ Q̆ₖ ʻʻₖ κ)) := sorry
+      (κ =ₖ Q ʻʻₖ Q̆ₖ ʻʻₖ κ)) :=
+  qsyl (qcomp (QL.t2_08 _) (qput ((Arg.isKind _).reflX (qsymGivenImg Q̆ₖ κ)))) (q74_16 Q hκ (Q̆ₖ ʻʻₖ κ))
 /-- ✱74·171 `⊢ : (Q''λ) ↿ Q ∈ Cls → 1 . λ ⊂ ᗡ'Q . ⊃ . λ = Q̆''Q''λ`. λ, `lam` in Lean, has the premise that some φ!
     gives it, which PM does not print. -/
 theorem q74_171 [Reducibility S] {lam : Sym V (.cls l)} (hlam : QThm S (symGiven lam)) :
     QThm S (imp (QF.and ((Q ʻʻₖ lam) ↿ₖ Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symDesc (ᗡₖ ʻₖ Q) fun γ => lam ⊂ₖ γ))
-      (lam =ₖ Q̆ₖ ʻʻₖ Q ʻʻₖ lam)) := sorry
+      (lam =ₖ Q̆ₖ ʻʻₖ Q ʻʻₖ lam)) :=
+  qsyl (qcomp (QL.t2_08 _) (qput ((Arg.isKind _).reflX (qsymGivenImg Q lam)))) (q74_161 Q (Q ʻʻₖ lam) hlam)
 end Return
 
 /-! ## ✱74·2 to ✱74·271 -/
