@@ -14,7 +14,7 @@ import PM.KindMultipliable
   in general" (p. 561). It is a definition here as there, and no proposition has it as a premise of the proof; where PM
   uses it, it is a hypothesis in the formula.
 
-  State of the file: a draft. All 43 are stated; a proof that is still to be written is `sorry`. PM's S is `T` in Lean,
+  State of the file: all 43 are stated and proved. PM's S is `T` in Lean,
   where S names the system, and λ is `lam`.
 
   Types. Mult ax is a proposition without a real letter, and PM writes no type for it. `symMultAx k` is Mult ax for

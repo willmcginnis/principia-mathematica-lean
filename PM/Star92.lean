@@ -7,7 +7,7 @@ import PM.KindOneManyPowers
   What the number is for: if R ∈ 1 → Cls, a power of R multiplied by the converse of a power of R is contained in a
   power of R or in the converse of one. ✱92·31 and ✱92·311 give R_✱ | R̆_✱ and R̆_✱ | R_✱. ✱96 and ✱97 use the number.
 
-  State of the file: a draft. All 41 are stated; a proof that is still to be written is `sorry`.
+  State of the file: all 41 are stated and proved.
 
   Types. R, P, Q and T relate things of any one kind.
 

@@ -11,7 +11,7 @@ import PM.KindAncestrySteps
   What the number is for: xR_✱y is "x is an ancestor of y with respect to R", a term of C'R being its own ancestor (p.
   576). ✱90·112 is the principle of induction. PM's S is `T` in Lean, where S names the system.
 
-  State of the file: a draft. All 43 are stated; a proof that is still to be written is `sorry`.
+  State of the file: all 43 are stated and proved.
 
   Types. R relates things of any one kind k. μ, an apparent variable, is a class of such things, and as an apparent
   class it is one that a predicative function gives. So R_✱ is a relation of the type of R, and the same definition

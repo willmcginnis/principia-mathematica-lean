@@ -15,7 +15,7 @@ import PM.KindPowerSums
   by repeated multiplication with R. R_po is the sum of them. PM's S is `T` in Lean, where S names the system, and in
   ✱91·561 PM's T is `U`.
 
-  State of the file: a draft. All 113 are stated; a proof that is still to be written is `sorry`.
+  State of the file: all 113 are stated and proved.
 
   Types. R relates things of one kind. (| R)_✱ is ✱90·01 for a relation between relations, one type up, and not a new
   definition. In R_ts R relates things of a kind l and the relations P and Q things of any kind k to things of the kind
