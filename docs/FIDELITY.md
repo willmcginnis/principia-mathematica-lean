@@ -842,7 +842,7 @@ Larger departures:
 Thirty propositions of ✱74 have a condition that PM does not print ([below](#conditions-that-pm-does-not-print)). No proof of a
 numbered proposition takes a variable that the formula does not show.
 
-**✱80** (75 propositions; `star80_ledger.json`), as recorded: 1 / 74. PM gives 57 a Dem. and 18 a hint. The row that is `pm-lines`
+**✱80** (75 propositions; `star80_ledger.json`), as recorded: ✱80 1 / 74 of 75. PM gives 57 a Dem. and 18 a hint. The row that is `pm-lines`
 is ✱80·63. The first proofs of the chapter turn on one class: P_Δ'κ is the class of the relations R for which R ∈ 1 → Cls, R ⪽ P and
 ᗡ'R = κ, if predicative functions give P and κ (`qrelSels`). Many of the later proofs use an earlier proposition by its lines, with
 P_Δ'κ as that class, and not as it stands; the rows name each. Larger departures:
@@ -858,7 +858,7 @@ P_Δ'κ as that class, and not as it stands; the rows name each. Larger departur
 - ✱80·93 and ✱80·94: from right to left by couples and the lines of ✱80·651, and not by ✱80·69, which has premises. Nothing is asked
   of a letter in ✱80·93.
 
-**✱81** (18 propositions; `star81_ledger.json`), as recorded: 0 / 18. PM gives 15 a Dem. and three a hint. Larger departures:
+**✱81** (18 propositions; `star81_ledger.json`), as recorded: ✱81 0 / 18 of 18. PM gives 15 a Dem. and three a hint. Larger departures:
 - ✱81·12 and ✱81·13: from the equivalence of yR̆x, y ∈ κ . xPy and y(κ ↿ P̆)x for an x in D'R, at each y. PM goes by ✱71·361.
 - ✱81·212: two members of μ ∩ P⃗'y are identical, by ✱71·17 in the place of ✱71·1.
 - ✱81·221, the half from right to left: from ✱81·14 alone. PM uses ✱81·22 and ✱81·212.
