@@ -2,22 +2,18 @@ import PM.WithoutRed.Basic
 /-!
   Matrices and written formulas (docs/REDUCIBILITY_MAP.md).
 
-  `Written q ψ` says by clauses how the variable x may stand in ψx: as an argument of a predicative function variable of
-  one or two arguments, whatever the other argument is (φ!x, F!(x, z), F!(φ!ẑ, x), F!(x, x)), or, where x is itself a
-  function, as what is applied. With q = `false` there is no apparent variable: these are matrices as functions of x
-  (p. 169), and "a function is said to be predicative when it is a matrix" (p. 172). F!(φ!ẑ, x) is among them because F!
-  stands here for a matrix. Then PM says of it (p. 55): "If our function contains no first-order function as apparent
-  variable, we shall obtain a predicative function of x if we assign a value to φ!ẑ." With q = `true` there may be
-  apparent variables of every type: these are the functions of x written out from such matrices by ∼, ∨ and quantifiers.
-  No clause applies a variable for a non-predicative function to x.
+  `Written false` are the matrices as functions of x (p. 169), and "a function is said to be predicative when it is a
+  matrix" (p. 172). `Written true` are the functions of x written out from such matrices, with apparent variables of
+  every type. F!(φ!ẑ, x) is among them because F! stands here for a matrix. Then PM says of it (p. 55): "If our function
+  contains no first-order function as apparent variable, we shall obtain a predicative function of x if we assign a
+  value to φ!ẑ."
 
   An argument is a variable. The language has no term for a function given by a formula, such as χ!(ẑ, x) with χ and x
   assigned, and so no matrix with one for argument. In the form that ✱20·01 gives it, `f{ẑψ(z, x)}`, such a formula is
   written as a function of x (`Written.cls`).
 
-  `Matrices S`: the system S has comprehension at least for matrices, at every type. `iff_written`: in such a system, if
-  x = y then ψx ≡ ψy, for every ψ that can be written. So ✱13·101 and ✱13·12 need no axiom of reducibility there, except
-  for a real variable ψ whose order is not assigned.
+  `iff_written`: in a system that meets `Matrices`, if x = y then ψx ≡ ψy, for every ψ that can be written. So ✱13·101
+  and ✱13·12 need no axiom of reducibility there, except for a real variable ψ whose order is not assigned.
 -/
 namespace PM
 namespace WithoutRed

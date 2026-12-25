@@ -1,0 +1,33 @@
+# REDUCIBILITY_MAP_RELATIONS.md, the items of its second part: a digest of the words of each, and one of the definitions in Lean that it names, with those that
+# these use. Written by scripts/reducibility_map/relations_map.py --items, when the words have been compared with the definitions by reading.
+1 Matrices: c78e26f04704d72a 66b6066b78a54c16
+2 The restricted matrices: 9f7d80b62f7866a1 cb6a610f3a7d1563
+3 Formulas written out with apparent variables: a558e59a082d07e6 705ba795cf1767b8
+4 Formulas with statements about classes and relations: 560b6554872e715b 592af3c9e5518b28
+5 The first reading: ff9bc84681847ab6 e00f05304081d7d3
+6 The second reading: a21d1f771c4f7ae3 540e2723e98b7a05
+7 The third reading: ffd527f6d56aaed8 19094f9e70afc79f
+8 The second count: 5c6267a730973c32 9d831e3bedb4418c
+9 Low false: 33d7561e89faa3b6 dd2f395b970ac8c5
+10 ForIndividuals: 877a0d8a829e584c 21d9efe91d6a3909
+11 ForClasses: 1ac64c959a932648 5beb2d96becded10
+12 Presupposes .individuals: b33b50c7e4b24334 d405eca39cf782b4
+13 Presupposes .presupposed: 9dcbd37e7515bfec d405eca39cf782b4
+14 LetteredLow: a07bd4270b0e9daf 97d9c8c58b8c161f
+15 Lettered: abcae1b5a9e9fb69 8bd8f12186dd6170
+16 Relettered: 7a981eaa4c224323 9b3244ef2fae4cf5
+17 MatricesOnly: 3b2485c68e707c93 1da1b435886badf5
+18 MatrixIndividuals: b09fa1686522fdfb d07b0c8fc01b6327
+19 MatrixPairs: 6da633ba8c51e4a6 c410acb7f6f5cbfd
+20 IndividualsOnly .first: c2fde64355cb3951 90e3ecb96ccf7b7a
+21 IndividualsOnly .second: cf4a8d9f646745ef 90e3ecb96ccf7b7a
+22 FirstOrderOnly .first: 1cc64aa36f03e654 9bbd85a84dbc1afc
+23 FirstOrderOnly .second: af65a51656c68589 9bbd85a84dbc1afc
+24 ClassesOnly: a387a34d704afcf2 42dd39dd71153870
+25 IndividualClasses: b6da014dc017f148 0c7e27642e1d7539
+26 MatrixClasses: e5a581189a94e434 04e372e7dccc5f8d
+27 UpToTwo: 475ba98be56cdf2d 4cbd033cce255a20
+28 WrittenOnly: a4b370c7e7f98df2 e8c0c5647f5447b0
+29 Double: b35ce1595d1ca506 02e03f429cf2dd4c
+30 Named: fb34ed9bc3754343 372fd34483be13b4
+31 Other collections: 95e4b3219cd271b6 6a6950d11d249a6e

@@ -91,14 +91,32 @@ What the soundness and consistency theorems show, and what they do not. These li
   from telling the two individuals apart by a comparison of variables, and in `Periodic.struct` they keep
   what is granted periodic; in `Entries.struct` functions of individuals are not restricted. So `constS`,
   with two truth values, validates such comprehension and not ✱12·1, which in the four styles no structure
-  with two truth values does at its own variables (`qsound_of_predicativeSound`). A fifth structure,
-  `Limit.struct` ([REDUCIBILITY_MAP_RELATIONS.md](REDUCIBILITY_MAP_RELATIONS.md)), infinite and with the
-  truth values of the Cohen model too, is for systems whose predicative functions of individuals are
-  matrices. A sixth, `Exchange.struct`, infinite, whose functions have propositions of Lean for values,
-  is for systems whose predicative functions of individuals have no apparent variables but individuals. A
-  seventh, `Tagged.struct`, of the same kind, has one individual and many functions with the same values. It is
-  for systems in which a predicative function of arguments of order 2 at most has no apparent variable of
-  a higher order than an argument.
+  with two truth values does at its own variables (`qsound_of_predicativeSound`). For systems with no
+  comprehension at all `PM/WithoutRed/` has finite structures besides (`Few` in `NoComprehension.lean`,
+  `isOne` and the like in `Constant.lean`, `noPairs` in `RenamingMatrices.lean`). Its other structures are
+  for the conditions that
+  [REDUCIBILITY_MAP_RELATIONS.md](REDUCIBILITY_MAP_RELATIONS.md#exactly-what-is-granted) lists, with the
+  one property of each that the refutations use. These are infinite; `Tagged.struct` has one individual, and
+  infinitely many functions with the same values. `Limit.struct`, with the truth values of the Cohen model
+  too, is for `MatrixIndividuals`. The functions of the rest have propositions of Lean for values.
+  `Exchange.struct` is for `IndividualsOnly` and `FirstOrderOnly`, and `Tagged.struct` for `UpToTwo`. Two
+  kinds are made from data. `Far.struct`, for `MatricesOnly`, is given by what is far out among classes,
+  relations and classes of relations. A predicative function of these is in the end the same, that is, it
+  has one value for all that is far enough out, and functions of individuals are not restricted.
+  `Closed.struct`, for `MatrixIndividuals` and `MatrixPairs`, is given by which functions of one and of
+  two individuals are predicative, a choice closed under what a matrix can do; functions that take only
+  functions are not restricted in its first form, and in its second, for `MatrixClasses`, a function of a
+  class depends on the membership of finitely many individuals. `FiniteValues.struct` and
+  `CountableValues.struct` are for `ClassesOnly`. In them a predicative function of classes depends, near
+  each argument, on finitely many of its values, or on countably many. `FirstOrder.struct` and
+  `Uniform.struct` are for `IndividualClasses`. In the first the predicative functions of individuals, of
+  classes and of relations are defined by first-order formulas. The second has one individual to which
+  others come nearer and nearer. A predicative function F of a class and an individual has there the same
+  value for this individual and for all that are near enough to it, if the class does not divide them
+  either, and how near is near enough depends on F only. `Twofold.struct` is for `FunctionsOnly`. There
+  the letter chosen for a function ψx̂ of which `Named` speaks has a mark, except possibly for φ!x̂, so
+  that a predicative function can be true of φ!x̂ and false of ψx̂ where the two are true of the same
+  individuals.
 - For the systems that satisfy `Below g N` of `PM/WithoutRed/Induction/Formulas.lean`, which have neither ✱12·1 nor
   ✱12·11 and whose comprehension is bounded up to the order N, there is a structure for each order N (`chains`,
   `PM/WithoutRed/Induction/Structure.lean`; [MATHEMATICAL_INDUCTION.md](MATHEMATICAL_INDUCTION.md)): a value of a

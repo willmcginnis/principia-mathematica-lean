@@ -8,22 +8,19 @@ import PM.WithoutRed.Constant
   that is the totality of individuals, so that `(∃y) . xRy` is a predicative function of x; for φ!ẑ it is that of the
   individuals too, and that of the functions φ!ẑ. By pp. 172 and 175 a predicative function has no apparent variable at all.
 
-  `Frm V Γ` is a formula written out: built by ∼, ∨ and quantifiers from elementary propositions and applications, a term
-  being a place, one for each type in Γ, or a variable of V. Its value at values for the places is `Frm.den`. So no such
+  `Frm` is a formula written out, with places; `Frm.Ok` limits it, and `Apparent` says which apparent variables it may have; `Within`
+  and `Within2` say of a function that it is such a formula. What these grant is read off them in the second part of the page. No such
   formula compares variables, and it is one formula for all values of its apparent variables.
 
-  Which apparent variables a function may have (`Apparent`) is said by the types of its arguments: individuals only; those that an
-  argument presupposes, as p. 57 has it, which are of the type of an argument, or of the type of an argument of such a one, and so on
-  down to individuals (`brings`); or, more widely, all of no higher order than an argument, since p. 56 goes by order.
+  Of the three collections in `Apparent`, `presupposed` follows p. 57, and `orders`, which is wider, p. 56, where PM goes by order.
 
-  `Frm.Ok P n` limits a formula as a function of arguments of order n at most: P says of what types its apparent variables may be. What
-  is applied is of order n + 1 at most, and predicative if it is applied to a place. So F!(φ!ẑ, x), as a function of an individual
-  x, is left out, and what is proved with these formulas holds on both readings of F! (docs/REDUCIBILITY_MAP.md).
+  F!(φ!ẑ, x), as a function of an individual x, is left out. So what is proved with these formulas holds on both readings of F!
+  (docs/REDUCIBILITY_MAP.md).
 
-  `Presupposes w S`: the system S has comprehension at least for these. The style of the Introduction with real variables at
-  their own order has it (`presupposes_lowestOrder`), and so has `sysWithin w`, which grants exactly these. That system is
-  within the bounds under which propositions are shown to fail at a letter and at `x = a` (`writtenOnly_within`,
-  `firstOrderOnly_within`), and within that of PM/WithoutRed/Exchange.lean (`individualsOnly_within`).
+  `Presupposes w` is what the proofs ask of a system, and `sysWithin w` grants just that. The style of the Introduction with real
+  variables at their own order has it too (`presupposes_lowestOrder`). `sysWithin w` meets `WrittenOnly`, `FirstOrderOnly` and
+  `IndividualsOnly`, under which propositions are shown to fail (`writtenOnly_within`, `firstOrderOnly_within`,
+  `individualsOnly_within`).
 -/
 namespace PM
 namespace WithoutRed
@@ -158,6 +155,13 @@ theorem rep1_within {w : Apparent} (hS : Presupposes w S) (ψ : V a → QF V) (h
 theorem rep2_within {w : Apparent} (hS : Presupposes w S) (ψ : V a → V b → QF V) (h : Within2 w ψ) : Rep2 S ψ :=
   .compr2 hS.compr ψ (hS.b2 ψ h)
 
+/-- The system grants the restricted matrices (`Low false`), and, in functions of one or of two individuals, apparent variables for individuals too. That of the
+    second reading does (`forIndividuals_onIndividuals`, PM/WithoutRed/Domain.lean). -/
+structure ForIndividuals (S : Sys V) : Prop where
+  low : Low false S
+  b1 : ∀ ψ : V .ind → QF V, Within .individuals ψ → S.style.adm1 0 ψ
+  b2 : ∀ ψ : V .ind → V .ind → QF V, Within2 .individuals ψ → S.style.adm2 0 ψ
+
 /-! A test by computation, for the programs that look for proofs. -/
 def Term.isPlace {Γ : List Ty} {a : Ty} : Term V Γ a → Bool
   | .place _ => true
@@ -187,6 +191,12 @@ theorem rep1_frm {w : Apparent} (hS : Presupposes w S) (A : Frm V [a]) (h : A.ok
 theorem rep2_frm {w : Apparent} (hS : Presupposes w S) (A : Frm V [a, b])
     (h : A.ok (fun τ => w.at_ a τ || w.at_ b τ) (max a.ord b.ord) = true) : Rep2 S fun x y => A.den (x, y, ()) :=
   rep2_within hS _ ⟨A, Frm.ok_iff h, rfl⟩
+
+theorem rep1_ind (hS : ForIndividuals S) (A : Frm V [.ind]) (h : A.ok (Apparent.individuals.at_ .ind) (Ty.ord .ind) = true) :
+    Rep1 S fun x : V .ind => A.den (x, ()) := .compr1 hS.low.compr _ (hS.b1 _ ⟨A, Frm.ok_iff h, rfl⟩)
+theorem rep2_ind (hS : ForIndividuals S) (A : Frm V [.ind, .ind])
+    (h : A.ok (fun τ => Apparent.individuals.at_ .ind τ || Apparent.individuals.at_ .ind τ) (max (Ty.ord .ind) (Ty.ord .ind)) = true) :
+    Rep2 S fun x y : V .ind => A.den (x, y, ()) := .compr2 hS.low.compr _ (hS.b2 _ ⟨A, Frm.ok_iff h, rfl⟩)
 
 /-! A class context or a relation context with an equivalent defining function -/
 theorem iff_right_congr {p q r : QF V} (h : QThm S (iff q r)) : QThm S (iff (iff p q) (iff p r)) :=
@@ -344,6 +354,9 @@ theorem Built2.within {w : Apparent} {ψ : V a → V b → QF V} (h : Built2 fal
 theorem Presupposes.low {w : Apparent} (hS : Presupposes w S) : Low false S :=
   ⟨hS.compr, fun ψ h => hS.b1 ψ h.within, fun ψ h => hS.b2 ψ h.within⟩
 
+theorem Presupposes.forIndividuals {w : Apparent} (hS : Presupposes w S) : ForIndividuals S :=
+  ⟨hS.low, fun ψ h => hS.individuals.b1 ψ h, fun ψ h => hS.individuals.b2 ψ h⟩
+
 /-! ## Systems that have it -/
 theorem Frm.lvl {P : Ty → Bool} {n : Nat} (hP : ∀ τ, P τ = true → τ.ord ≤ n) : {Γ : List Ty} → {A : Frm V Γ} → A.Ok P n → ∀ e, Lvl (A.den e) (n + 1)
   | _, .atom _ _, _, _ => .atom (Nat.succ_pos _)
@@ -358,6 +371,8 @@ theorem presupposes_lowestOrder (w : Apparent) : Presupposes w (Sys.predicative 
 /-- The system that grants exactly these, without ✱12·1 and ✱12·11. -/
 abbrev sysWithin (w : Apparent) : Sys V := Sys.predicative ⟨fun k ψ => k = 0 ∧ Within w ψ, fun k ψ => k = 0 ∧ Within2 w ψ⟩
 theorem presupposes_within (w : Apparent) : Presupposes w (sysWithin (V := V) w) := ⟨rfl, fun _ h => ⟨rfl, h⟩, fun _ h => ⟨rfl, h⟩⟩
+/-- What an argument presupposes is of no higher order than the argument. So the system that goes by order, as p. 56 does, grants what the system for p. 57 grants. -/
+theorem presupposed_orders : Presupposes .presupposed (sysWithin (V := V) .orders) := ⟨rfl, fun _ h => ⟨rfl, h.wide⟩, fun _ h => ⟨rfl, h.wide⟩⟩
 
 /-! ## It is within the bounds under which propositions are shown to fail -/
 /-- a term as a function of x: a variable, or x itself -/

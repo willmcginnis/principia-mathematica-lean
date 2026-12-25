@@ -5,16 +5,12 @@ import PM.WithoutRed.Given
   "If our function contains no first-order function as apparent variable, we shall obtain a predicative function of x if we assign a value to
   φ!ẑ" (Introduction, p. 55); if it contains one, "the assignment of a value to φ!ẑ gives us a second-order function of x". The systems
   `sysOnIndividuals` (the second reading) and `sysWithin` (the third) do not grant F!(φ!ẑ, x) for every F (`not_assigned`). Here are two systems
-  that do (`assigned`), one to compare with each. As functions of individuals both grant formulas with apparent variables for individuals only,
-  F!(φ!ẑ, x) among them. Besides, by comprehension,
+  that do (`assigned`), `sysAssigned false` to compare with the first of these and `sysAssigned true` with the second. What they grant is said
+  in `adm1A` and `adm2A`.
 
-  `sysAssigned false`, for the second reading, grants matrices, as functions of φ!ẑ and x and as functions of functions;
-  `sysAssigned true`, for the third, grants as functions of φ!ẑ and x formulas with apparent variables for individuals only, and as functions of
-  functions those whose apparent variables the arguments presuppose (p. 57). So of functions of φ!ẑ and x it grants fewer than `sysWithin`.
-
-  What fails within the bound `IndividualsOnly .first` (PM/WithoutRed/EveryReading.lean) fails in both (`individualsOnly_assigned`), what fails
-  within `MatricesOnly` fails in the first (`matricesOnly_assigned`), and what is proved from matrices holds in both (`low_assigned`). What is
-  proved with apparent variables for individuals holds in the second (`presupposes_assigned`).
+  Both meet `IndividualsOnly .first` (`individualsOnly_assigned`), `Low false` (`low_assigned`) and `ForIndividuals`
+  (`forIndividuals_assigned`); the first meets `MatricesOnly` besides (`matricesOnly_assigned`), and the second `Presupposes .individuals`
+  (`presupposes_assigned`).
 -/
 namespace PM
 namespace WithoutRed
@@ -106,9 +102,9 @@ theorem assigned (third : Bool) (F : V (Ty.pred2 (Ty.pred1 .ind) .ind)) (φ : V 
 /-- In `sysOnIndividuals` and in `sysWithin` it need not be: F!(φ!ẑ, x) may be `x = c`. -/
 theorem not_assigned (Sf : (V : Ty → Type) → Sys V) (hS : ∀ V, IndividualsOnly .second (Sf V)) :
     ¬ ∀ (V : Ty → Type) (F : V (Ty.pred2 (Ty.pred1 .ind) .ind)) (φ : V (Ty.pred1 .ind)), Rep1 (Sf V) fun x => .app2 F φ x := fun h =>
-  let F : Exchange.den .second (Ty.pred2 (Ty.pred1 .ind) .ind) := ⟨fun _ x => (x : Limit.Pt) = .c, fun _ h => nomatch h⟩
-  Exchange.holds_ex.mp (Exchange.sound (hS _) (h _ F (Exchange.univ .second .ind))) fun ⟨ψ, k⟩ =>
-    Exchange.no_c (X := fun x => .app2 F (Exchange.univ .second .ind) x) ψ (fun _ => ⟨Exchange.pt_stable, fun h c => c h⟩) fun x => Exchange.holds_iff.mp (k x)
+  let F : Exchange.den true .second (Ty.pred2 (Ty.pred1 .ind) .ind) := ⟨fun _ x => (x : Limit.Pt) = .c, fun _ h => nomatch h⟩
+  Exchange.holds_ex.mp (Exchange.sound (hS _) (h _ F (Exchange.univ true .second .ind))) fun ⟨ψ, k⟩ =>
+    Exchange.no_c (X := fun x => .app2 F (Exchange.univ true .second .ind) x) ψ (fun _ => ⟨Exchange.pt_stable, fun h c => c h⟩) fun x => Exchange.holds_iff.mp (k x)
 
 /-! ## Their bounds -/
 theorem Mixed.first {third : Bool} {b : Ty} {ψ : V .ind → V b → QF V} (h : Mixed third ψ) (y : V b) : Fi .first 1 fun v => ψ v.1 y := match third, h with
@@ -142,21 +138,21 @@ theorem matricesOnly_assigned : MatricesOnly (sysAssigned (V := V) false) :=
      | .fn1 _ _, .fn2 _ _ _, _, _, h => h
      | .fn2 _ _ _, .fn1 _ _, _, _, h => h
      | .fn2 _ _ _, .fn2 _ _ _, _, _, h => h⟩
+theorem Within.fi {ψ : V .ind → QF V} (h : Within .individuals ψ) : Fi .first 1 fun v => ψ v.1 :=
+  (((individualsOnly_within .individuals).one rfl ψ ⟨rfl, h⟩ : Fi .second 1 _)).first
+theorem Within2.fi {ψ : V .ind → V .ind → QF V} (h : Within2 .individuals ψ) : Fi .first 2 fun v => ψ v.1 v.2.1 :=
+  (((individualsOnly_within .individuals).two rfl ψ ⟨rfl, h⟩ : Fi .second 2 _)).first
 /-- What is proved with apparent variables for individuals holds in the second of them. -/
 theorem presupposes_assigned : Presupposes .individuals (sysAssigned (V := V) true) :=
-  have one {ψ : V .ind → QF V} (h : Within .individuals ψ) : Fi .first 1 fun v => ψ v.1 :=
-    (((individualsOnly_within .individuals).one rfl ψ ⟨rfl, h⟩ : Fi .second 1 _)).first
-  have two {ψ : V .ind → V .ind → QF V} (h : Within2 .individuals ψ) : Fi .first 2 fun v => ψ v.1 v.2.1 :=
-    (((individualsOnly_within .individuals).two rfl ψ ⟨rfl, h⟩ : Fi .second 2 _)).first
   have fn {a : Ty} {ψ : V a → QF V} : Within .individuals ψ → Within .presupposed ψ := fun ⟨A, h, e⟩ => ⟨A, h.mono fun _ => Apparent.presupposed.narrow, e⟩
   have fn2 {a b : Ty} {ψ : V a → V b → QF V} : Within2 .individuals ψ → Within2 .presupposed ψ := fun ⟨A, h, e⟩ =>
     ⟨A, h.mono fun _ => or_imp Apparent.presupposed.narrow Apparent.presupposed.narrow, e⟩
   ⟨rfl, fun {a} ψ h => ⟨rfl, match a, ψ, h with
-      | .ind, _, h => one h
+      | .ind, _, h => h.fi
       | .fn1 _ _, _, h => fn h
       | .fn2 _ _ _, _, h => fn h⟩,
     fun {a b} ψ h => ⟨rfl, match a, b, ψ, h with
-      | .ind, .ind, _, h => two h
+      | .ind, .ind, _, h => h.fi
       | .ind, .fn1 _ _, _, h => h
       | .ind, .fn2 _ _ _, _, h => h
       | .fn1 _ _, .ind, _, h => h
@@ -181,6 +177,11 @@ theorem low_assigned : (third : Bool) → Low false (sysAssigned (V := V) third)
       | .fn1 _ _, .fn2 _ _ _, _, h => h.written
       | .fn2 _ _ _, .fn1 _ _, _, h => h.written
       | .fn2 _ _ _, .fn2 _ _ _, _, h => h.written⟩⟩
+
+/-- What is proved with apparent variables for individuals in functions of individuals only holds on the second reading with the step, and on the
+    third. -/
+theorem forIndividuals_assigned (third : Bool) : ForIndividuals (sysAssigned (V := V) third) :=
+  ⟨low_assigned third, fun _ h => ⟨rfl, h.fi⟩, fun _ h => ⟨rfl, h.fi⟩⟩
 
 /-! ## ✱38·2 -/
 open Arg (Sym)

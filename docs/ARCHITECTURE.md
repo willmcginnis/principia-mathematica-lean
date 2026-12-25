@@ -667,20 +667,44 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   using ✱12·1 into one that does not, where they can, or find a formula at which a proposition fails. `Selected.lean`:
   results stated in full. `Tableau.lean` and `NoComprehension.lean`: what ✱1–✱11 alone give, with neither the axioms nor
   comprehension: meta code that looks for a proof by tableaux, proofs such as that of ✱22·43 (`alt_22_43`), and finite
-  structures in which others fail (`Few`, `not_22_33`). For ✱30–✱38: `Presupposed.lean`, comprehension for formulas written
-  out, with apparent variables (`Frm`, `Presupposes`); `Limit.lean`, a structure for matrices alone in which the class
-  x̂{(∃y) . xRy} is given by no predicative function for some predicative R (`Limit.no_dom`); `Absent.lean`, the relations between classes
-  that are not there in `Entries.lean`'s structure; `Refute.lean`, meta code that refutes a proposition by either structure;
-  `Domain.lean`, ✱33·13 and the domain of a relation (`not_12_1_dom`, `dom_given`, `dom_33_13`), the systems for three readings
-  of "predicative", which agree if the axioms are added (`same_with_axioms`), and proofs and refutations by hand; `Symbols.lean`, what the
-  symbols for classes and relations come to in a structure whose functions have propositions of Lean for values; `Exchange.lean`, a
-  structure in which functions of individuals with apparent variables for individuals are predicative and others need not be;
-  `EveryReading.lean`, the propositions of ✱37 and ✱38 that fail in it, and so in the systems of all three readings (`fails_37_351`);
-  `Tagged.lean`, a structure in which ✱38·3 fails where x and y are functions (`fails_38_3_functions`);
-  `Given.lean`, propositions of ✱37 and ✱38 proved by hand where apparent variables are granted (`pred_37_103`), and four that fail there
-  proved for some κ and R: ✱37·71 and ✱37·712 for those for which κ!{x̂(xRy)} is given as a function of y (`given_37_71`), ✱37·711
-  and ✱37·713 for those for which κ!{ŷ(xRy)} is given as a function of x (`given_37_711`); `Assigned.lean`, systems in
-  which F!(φ!ẑ, x), F and φ being assigned, is granted as a function of x (`sysAssigned`).
+  structures in which others fail (`Few`, `not_22_33`). For ✱30–✱38 the conditions on a system of which the files speak
+  are listed, each once, on that page. `Presupposed.lean`: formulas written out, with apparent variables (`Frm`,
+  `Presupposes`). `Limit.lean`: a structure for `MatrixIndividuals`, in which the class x̂{(∃y) . xRy} is given by no
+  predicative function for some predicative R (`Limit.no_dom`). `Absent.lean`: the relations between classes that are not
+  there in the structure of `Entries.lean`. `Refute.lean`: meta code that refutes a proposition by either structure.
+  `Domain.lean`: ✱33·13 and the domain of a relation (`not_12_1_dom`, `dom_given`, `dom_33_13`), the systems for three
+  readings of "predicative", which agree if the axioms are added (`same_with_axioms`), and proofs and refutations by hand.
+  `Symbols.lean`: what the symbols for classes and relations come to in a structure whose functions have propositions of
+  Lean for values. `Exchange.lean`: a structure for `IndividualsOnly` and `FirstOrderOnly`. `EveryReading.lean`: the
+  propositions of ✱33, ✱37 and ✱38 that fail in it (`fails_37_351`). `Tagged.lean`: a structure for `UpToTwo`, in which
+  ✱38·3 fails where x and y are functions (`fails_38_3_functions`). `Given.lean`: propositions of ✱37 and ✱38 proved by
+  hand under `Presupposes` (`pred_37_103`), proofs of four of ✱37 that fail on the third reading, for those κ and R for
+  which a statement about a class is given (`given_37_71`), and ✱38·1 for ∩ between classes of individuals (`inter_38_1`). `Assigned.lean`: systems in which
+  F!(φ!ẑ, x), F and φ being assigned, is granted as a function of x (`sysAssigned`). `Supplied.lean` and `ByHand.lean`:
+  what a description in a premiss makes given, and proofs with matrices. `Renaming.lean`: ✱38·22, ✱38·23 and ✱38·3 for
+  individuals on the third reading, by putting other letters for letters (`pred_38_3`). `RenamingMatrices.lean`: ✱38·2 for
+  individuals under `LetteredLow` (`matrices_38_2`), and on the first reading for a class x, a predicative α and x ♀ y = c
+  (`matrices_38_2_class`). `Far.lean`, `FromFacts.lean`, `NotGiven.lean`, `NotGivenClasses.lean` and `NotGivenBoth.lean`:
+  53 refutations under `MatricesOnly`, in structures where some of D, ᗡ, C, F, sg, gs, R⃗ and R_∈ are given and others are
+  not. `Closed.lean`, `NoProduct.lean` and `NoImage.lean`: 47 under `MatrixIndividuals` or `MatrixPairs`, where a product
+  R | S or an image R‘‘β is not given. `Contexts.lean`: two extensions of the systems by statements about classes as
+  functions of individuals (`withContexts`, `withStatements`). `LimitContexts.lean`: refutations by meta code, for the
+  first reading so extended. `EmptyGiven.lean`: what follows in such systems if α = Λ is given as a function of α
+  (`ForContexts.under`, `ForStatements.under`). `WithContexts.lean`: the 22 propositions that the extensions make theorems
+  (`contexts_37_43`, `statements_34_35`). `Classes.lean`: a third extension, for the first two readings (`withClasses`),
+  what the proofs ask of it (`ForClasses`), and two bounds for refutations (`ClassesOnly`, `IndividualClasses`).
+  `WithClasses.lean`: what it makes a theorem, by the two cases in which α = Λ is given and in which it is not
+  (`classes%`, `classes_37_24`), and ✱33·13 on the second reading if still more is granted (`back_33_13`).
+  `RenamingClasses.lean`: ✱38·2 there (`classes_38_2_class`). `Uniform.lean`: a structure in which eleven propositions of
+  ✱38 fail there (`not_38_1_classes`). `FiniteValues.lean`, `FiniteValuesRelations.lean` and `FiniteValuesByHand.lean`:
+  one in which a predicative function of classes depends, near each argument, on finitely many values of it, with meta
+  code that refutes in it (`falls%`). `CountableValues.lean`: one in which it depends on countably many, so that D, R⃗ and
+  R_∈ are given and sg is not (`not_32_2_classes`). `FirstOrderFormulas.lean`, `FirstOrderStruct.lean` and
+  `FirstOrderImages.lean`: one in which it is defined by a first-order formula, so that P‘‘‘κ is not given for some P and
+  κ (`not_37_5_classes`). `ClosedClasses.lean`: the structures of `Closed.lean` under a third bound (`firstFails%`,
+  `MatrixClasses`). `Twofold.lean`: systems with functions of individuals for arguments and without the statements about
+  classes (`withFunctions`, `Named`), and a structure in which ✱37·712 and ✱37·713 fail there
+  (`not_37_712_functions_only`).
 - `PM/WithoutRed/Induction/`: mathematical induction without ✱12·1 and ✱12·11, and ✱89·29, ✱89·33 and ✱89·34 of the
   second edition ([MATHEMATICAL_INDUCTION.md](MATHEMATICAL_INDUCTION.md)). `Formulas.lean`: formulas written out, with the
   orders of their variables (`Wr`), and comprehension by orders (`Orders`, `sysOrders`, `sysOwn`). `Ancestral.lean`: R∗ with

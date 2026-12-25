@@ -107,6 +107,20 @@ import PM.WithoutRed.EveryReading
 import PM.WithoutRed.Given
 import PM.WithoutRed.Assigned
 import PM.WithoutRed.Tagged
+import PM.WithoutRed.Renaming
+import PM.WithoutRed.RenamingMatrices
+import PM.WithoutRed.NotGivenClasses
+import PM.WithoutRed.NotGivenBoth
+import PM.WithoutRed.NoProduct
+import PM.WithoutRed.LimitContexts
+import PM.WithoutRed.WithContexts
+import PM.WithoutRed.Uniform
+import PM.WithoutRed.RenamingClasses
+import PM.WithoutRed.FiniteValuesByHand
+import PM.WithoutRed.CountableValues
+import PM.WithoutRed.FirstOrderImages
+import PM.WithoutRed.ClosedClasses
+import PM.WithoutRed.Twofold
 -- mathematical induction without ✱12·1, ✱12·11 (docs/MATHEMATICAL_INDUCTION.md)
 import PM.WithoutRed.Induction.Page55
 import PM.WithoutRed.Induction.Grant

@@ -59,7 +59,9 @@ classes](#functions-of-classes), and for the F! in F!(φ!ẑ, x), which gives tw
 
 Page 55 has both as cases. If the function of φ!ẑ and x "contains no first-order function as apparent variable, we shall
 obtain a predicative function of x if we assign a value to φ!ẑ"; if it contains one, the assignment "gives us a second-order
-function of x". Each reading applies one of the two cases throughout. This page does not choose between them.
+function of x". Each reading applies one of the two cases throughout. The Preface says that the explanation of types in
+✱12 "is stricter and is that which is assumed throughout the rest of the book" (p. viii). That is for the first reading. The
+page has the results for both.
 
 The results do not all grant the same formulas.
 

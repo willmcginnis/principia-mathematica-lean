@@ -4,13 +4,12 @@ import PM.Star21
   What is left of ✱12–✱25 without the axiom of reducibility (✱12·1, ✱12·11): comprehension for finite formulas, and
   the lemmas from which proofs without the axiom are put together (docs/REDUCIBILITY_MAP.md).
 
-  Comprehension. The styles of PM/Pred/ admit a formula with a hole by looking at its values, so a formula may
-  compare variables (PM/Exotic.lean), which no formula of PM does. `Built q` admits by clauses instead: at a
-  predicative type, a formula built from elementary propositions, f!x, f!(x, z), f!(z, x), f!(x, x) (and, where x is
-  itself a function, x applied) and formulas without x, by ∼ and ∨. With q = `false` these are matrices (✱12, p. 172);
-  with q = `true` quantifiers over variables of no higher order than x are added (Introduction, p. 56). The order of a
-  real function variable is its own (p. 55). That PM has comprehension apart from the axiom of reducibility at all is
-  a reading: Landini (1998, p. 267) holds that its comprehension principles are its reducibility schemata.
+  Comprehension. The styles of PM/Pred/ admit a formula with a hole by looking at its values, so a formula may compare
+  variables (PM/Exotic.lean), which no formula of PM does. `Built q` admits by clauses instead. With q = `false` the
+  formulas are matrices (✱12, p. 172), though not all of them; with q = `true` there are quantifiers besides (Introduction,
+  p. 56). The order of a real function variable is its own (p. 55). That PM has comprehension apart from the axiom of
+  reducibility at all is a reading: Landini (1998, p. 267) holds that its comprehension principles are its reducibility
+  schemata.
 
   `Built` is less than all matrices: it leaves out f!(x, z) where z is of higher order than x, such as F!(x, φ!ẑ).
   PM/WithoutRed/Written.lean has these too, x standing only in variables for predicative functions, and what is proved here

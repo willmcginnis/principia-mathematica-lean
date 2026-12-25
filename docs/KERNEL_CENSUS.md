@@ -98,8 +98,8 @@ features of the derivations true, and the list of declarations used at a univers
   finite structure (all three are named under the dynamic tables below). The check theorems of PM/Statements.lean
   (`check_s2_01_tautology` …) evaluate the truth tables of ✱1–✱5 (`decide`). The bound `rfl` given to
   `PM.Pf.hy` computes `Nat.ble` on list lengths.
-- **In its re-checks, the kernel never unfolded an opaque constant, and in the closure of (a) no theorem.** Twelve
-  declarations of PM/WithoutRed/ and PM/Types/ (`constS_sound` among them) unfold one. Four of the twelve are in the closure
+- **In its re-checks, the kernel never unfolded an opaque constant, and in the closure of (a) no theorem.** Fourteen
+  declarations of PM/WithoutRed/ and PM/Types/ (`constS_sound` among them) unfold one. Four of the fourteen are in the closure
   of D: `fi_written`, `fi_written2`, and two that Lean generates for `PM.Signif.Reads.den_ofAt` and `PM.Signif.PReads.den_at`.
   The theorems that these four unfold are core's `Eq.symm` and `Eq.trans`, and `PM.Signif.Reads.kd_eq`. The kernel did unfold definitions that the
   elaborator treats as `@[irreducible]` (`Nat.modCore`, in core lemmas), and the Lean definitions behind
@@ -133,7 +133,9 @@ compiler's `_unsafe_rec` copies). Each module is in exactly one group. The lists
   theorems, which is why they are neither (a) nor (b).
 - **(b) The metatheorems and models:** Complete, Star2, Systems, Orders, Trap, Exotic, IdentLowest,
   WithoutRed/Basic, Written, Constant, Struct, Periodic, Entries, Steps, Selected, NoComprehension, Presupposed, Limit, Absent, Domain, Symbols,
-  Exchange, EveryReading, Tagged, Given and Assigned, WithoutRed/Induction/*, WithoutRed/AppendixB/*, Pred/*,
+  Exchange, EveryReading, Tagged, Given, Assigned, Supplied, ByHand, Renaming, RenamingMatrices, FromFacts, Far, NotGiven, NotGivenClasses, NotGivenBoth, Contexts,
+  Closed, NoProduct, NoImage, LimitContexts, EmptyGiven, WithContexts, Uniform, Classes, WithClasses, RenamingClasses, FiniteValues,
+  FiniteValuesRelations, FiniteValuesByHand, CountableValues, FirstOrderFormulas, FirstOrderStruct, FirstOrderImages, ClosedClasses and Twofold, WithoutRed/Induction/*, WithoutRed/AppendixB/*, Pred/*,
   StylesEquiv, StylesDiffer, Models/*, Found9/ToStar10, FromStar10, Equiv, Herbrand, Expr, Completeness, RepPrenex,
   RepOneVar, Found9/Orders, RepAll, NoDummy, Reducibility/*, Types/*, and Checks/PinnedStatements.lean.
 - **(m) Meta code and notation:** WithoutRed/Spare.lean, WithoutRed/Tableau.lean, WithoutRed/Refute.lean, Found9/SearchTactic.lean, Found9/DrinkerTactic.lean and
@@ -294,8 +296,8 @@ Declarations with each feature (static rows), or re-checks that show it (dynamic
 | … unfolded | · | · | · | · | · | · | · | dynamic |
 | `partial` definitions | · | 15 | 22 | 240 | · | · | · | static |
 | `unsafe` declarations | · | · | · | · | · | · | · | static |
-| `@[irreducible]` (the elaborator's attribute) | 2 | 2 | · | · | 2 | · | 2 | static |
-| … unfolded by the kernel all the same | 2 | 2 | · | · | 2 | · | 2 | dynamic |
+| `@[irreducible]` (the elaborator's attribute) | 2 | 2 | · | · | 3 | · | 2 | static |
+| … unfolded by the kernel all the same | 2 | 2 | · | · | 3 | · | 2 | dynamic |
 | `@[implemented_by]` (the compiler's) | · | · | · | · | · | · | · | static |
 | … unfolded | · | · | · | · | · | · | · | dynamic |
 | `@[extern]` (the compiler's) | 36 | 32 | · | · | 43 | · | 34 | static |
@@ -383,7 +385,7 @@ Declarations with each feature (static rows), or re-checks that show it (dynamic
 | names `Nat.lor` | · | · | · | · | · | · | · | · |
 | names `Nat.xor` | · | · | · | · | · | · | · | · |
 | names `Nat.shiftLeft` | · | · | · | · | · | · | · | · |
-| names `Nat.shiftRight` | · | · | · | · | · | · | · | · |
+| names `Nat.shiftRight` | · | · | 10 | 1 | · | · | · | · |
 | names `Nat.pow` | · | · | · | 2 | 2 | 2 | · | 2 |
 | names `Nat.log2` | · | · | · | · | · | · | · | · |
 | names `Decidable.decide` | 19 | · | 181 | 14 | 26 | 74 | 212 | 279 |
@@ -400,7 +402,7 @@ Declarations with each feature (static rows), or re-checks that show it (dynamic
 | names `Quot.lift` | · | · | · | 1 | · | · | · | 1 |
 | names `Quot.ind` | · | · | · | · | · | · | · | · |
 | **Axioms (named directly)** | | | | | | | | |
-| names `propext` | · | · | · | 8 | · | · | · | 2 |
+| names `propext` | · | · | · | 9 | · | · | · | 2 |
 | names `Quot.sound` | · | · | · | 1 | · | · | · | 1 |
 | names `Classical.choice` | · | · | · | 2 | · | · | · | · |
 | **Equality** | | | | | | | | |
@@ -496,7 +498,7 @@ Declarations of the closure of D with a node at a universe level of 2 or more (`
 | `HSub.hSub` | `outParam.{succ (succ w)}` | `outParam.{succ (succ w)}` | `PM.Signif.true_of_replace` → `PM.Signif.replace_word` → `PM.Signif.stands_word` → `PM.Signif.reads_of_need` → `PM.Signif.shift_eq_iff` → `Int.subNatNat` → `HSub.hSub` |
 | `HSub.mk` | `outParam.{succ (succ w)}` |  | `PM.Signif.true_of_replace` → `PM.Signif.replace_word` → `PM.Signif.stands_word` → `PM.Signif.reads_of_need` → `PM.Signif.shift_eq_iff` → `Int.subNatNat` → `instHSub` → `HSub.mk` |
 | `List.below` |  | `List.rec.{succ (max (succ u) u_1), u}` | `PM.F9.drinker_plus_aux` → `List.brecOn` → `List.below` |
-| `List.noConfusion` | `Eq.{succ (succ u)}` | `Eq.ndrec.{imax (succ u) u_1, succ (succ u)}`, `Eq.{succ (succ u)}` | `PM.F9.prove` → `PM.F9.prove._f` → `List.cons.noConfusion` → `List.noConfusion` |
+| `List.noConfusion` | `Eq.{succ (succ u)}` | `Eq.ndrec.{imax (succ u) u_1, succ (succ u)}`, `Eq.{succ (succ u)}` | `PM.WithoutRed.ForStatements.under` → `PM.WithoutRed.ForStatements.under.match_1_1` → `List.cons.noConfusion` → `List.noConfusion` |
 | `Membership.mem` | `outParam.{succ (succ u)}` | `outParam.{succ (succ u)}` | `PM.F9.exEx_complete` → `Membership.mem` |
 | `Membership.mk` | `outParam.{succ (succ u)}` |  | `PM.F9.exEx_complete` → `List.instMembership` → `Membership.mk` |
 | `Nat.below` |  | `Nat.rec.{succ (max 1 u)}` | `PM.F9.prove` → `Nat.brecOn` → `Nat.below` |
@@ -504,7 +506,7 @@ Declarations of the closure of D with a node at a universe level of 2 or more (`
 | `Prod.noConfusion` | `Eq.{succ (succ u)}`, `Eq.{succ (succ v)}` | `Eq.ndrec.{imax (max (succ u) (succ v)) u_1, succ (succ u)}`, `Eq.ndrec.{imax (max (succ u) (succ v)) u_1, succ (succ v)}`, `Eq.{succ (succ u)}`, `Eq.{succ (succ v)}` | `PM.F9.exch_plus` → `Prod.mk.noConfusion` → `Prod.noConfusion` |
 | `instDecidableEqProd._proof_2` |  | `rfl.{succ (succ u_1)}`, `rfl.{succ (succ u_2)}` | `PM.F9.exch_plus` → `instDecidableEqProd` → `instDecidableEqProd._proof_2` |
 | `instDecidableEqProd._proof_3` |  | `rfl.{succ (succ u_1)}`, `rfl.{succ (succ u_2)}` | `PM.F9.exch_plus` → `instDecidableEqProd` → `instDecidableEqProd._proof_3` |
-| `List.cons.noConfusion` |  | `Eq.refl.{succ (succ u)}` | `PM.F9.prove` → `PM.F9.prove._f` → `List.cons.noConfusion` |
+| `List.cons.noConfusion` |  | `Eq.refl.{succ (succ u)}` | `PM.WithoutRed.ForStatements.under` → `PM.WithoutRed.ForStatements.under.match_1_1` → `List.cons.noConfusion` |
 | `List.hasDecEq._f` |  | `rfl.{succ (succ u)}` | `PM.F9.WithSwitchDrinker.t1_6_aaa` → `instDecidableEqString` → `String.decEq` → `instDecidableEqList` → `List.hasDecEq` → `List.hasDecEq._f` |
 | `List.hasDecEq._proof_2` |  | `rfl.{succ (succ u_1)}` | `PM.F9.WithSwitchDrinker.t1_6_aaa` → `instDecidableEqString` → `String.decEq` → `instDecidableEqList` → `List.hasDecEq._proof_2` |
 | `List.hasDecEq._proof_3` |  | `rfl.{succ (succ u_1)}` | `PM.F9.WithSwitchDrinker.t1_6_aaa` → `instDecidableEqString` → `String.decEq` → `instDecidableEqList` → `List.hasDecEq._proof_3` |
@@ -564,12 +566,12 @@ Declarations re-checked, and among them those whose check unfolded a constant of
 | unfolded a definition with hint `abbrev` | 1453 (231) | 201 (147) | 5741 (1729) | 248 (98) | 1716 (273) | 2315 (636) | 398 (356) | 1878 (612) |
 | unfolded a definition with hint `regular` | 4343 (724) | 163 (40) | 5471 (1222) | 272 (80) | 4579 (745) | 5076 (921) | 513 (704) | 2848 (883) |
 | unfolded a definition with hint `opaque` | · | · | · | · | · | · | · | · |
-| unfolded a theorem | · | · | 12 (6) | · | · | 4 (3) | · | · |
+| unfolded a theorem | · | · | 14 (6) | · | · | 4 (3) | · | · |
 | unfolded an opaque constant | · | · | · | · | · | · | · | · |
 | unfolded a recursor (iota reduction) | 1125 (21) | 178 (16) | 4305 (91) | 151 (12) | 1313 (21) | 1629 (45) | 375 (34) | 1471 (39) |
 | unfolded a Quot primitive | · | · | · | 1 (1) | · | · | · | 1 (1) |
 | unfolded anything else | · | · | · | · | · | · | · | · |
-| unfolded a definition marked `@[irreducible]` | · | · | · | 2 (1) | 2 (1) | 2 (1) | · | 2 (1) |
+| unfolded a definition marked `@[irreducible]` | · | · | · | 3 (2) | 2 (1) | 2 (1) | · | 2 (1) |
 | unfolded a definition with `@[implemented_by]` | · | · | · | · | · | · | · | · |
 | unfolded a definition with `@[extern]` | 230 (18) | 32 (2) | 885 (25) | 61 (21) | 273 (27) | 468 (29) | 252 (17) | 515 (28) |
 | unfolded a constant of `String`, `Char` or `ByteArray` | 221 (16) | · | 79 (16) | 6 (10) | 224 (18) | 260 (18) | 193 (16) | 289 (18) |
@@ -627,8 +629,8 @@ Declarations of (a), (f), (b) and the checks, and separately of (m), whose closu
 
 | Axiom | (a), (f), (b), checks | of them in tests/expected_axiom_users.txt | the others | (m) |
 |---|---:|---:|---|---:|
-| `Classical.choice` | 6 | 5 | `PM.QModel.classical._proof_1` | 276 |
-| `Quot.sound` | 10 | 9 | `PM.QModel.classical._proof_1` | 277 |
-| `propext` | 44 | 40 | `PM.QModel.classical._proof_1`, `PM.instReprF.repr._f`, `PM.instReprF.repr._sunfold`, `PM.instReprF.repr._unsafe_rec` | 434 |
+| `Classical.choice` | 6 | 5 | `PM.QModel.classical._proof_1` | 333 |
+| `Quot.sound` | 10 | 9 | `PM.QModel.classical._proof_1` | 334 |
+| `propext` | 56 | 40 | `SpareRed.conj._sparseCasesOn_1`, `SpareRed.factsFor._sparseCasesOn_5`, `SpareRed.factsFor.match_5`, `SpareRed.failsFrom._sparseCasesOn_1`, `SpareRed.firstFails._sparseCasesOn_1`, `SpareRed.givens._sparseCasesOn_4`, `SpareRed.givensIn._sparseCasesOn_1`, `SpareRed.matrix2._sparseCasesOn_10`, `SpareRed.matrix2._sparseCasesOn_11`, `SpareRed.matrix2._sparseCasesOn_9`, `SpareRed.matrix2.match_9`, `SpareRed.refuteAny._sparseCasesOn_1`, `PM.QModel.classical._proof_1`, `PM.instReprF.repr._f`, `PM.instReprF.repr._sunfold`, `PM.instReprF.repr._unsafe_rec` | 533 |
 
 <!-- END GENERATED -->

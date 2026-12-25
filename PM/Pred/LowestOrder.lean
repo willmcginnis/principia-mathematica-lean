@@ -5,8 +5,8 @@ import PM.Quant
 
   Introduction p. 56: "We will define a function of one variable as *predicative* when it is of the next
   order above that of its argument, i.e. of the lowest order compatible with its having that argument."
-  p. 174 agrees in substance: "for higher types of arguments, predicative functions take the place that
-  first-order functions take in respect of individuals".
+  p. 174 can be taken in this sense: "for higher types of arguments, predicative functions take the
+  place that first-order functions take in respect of individuals".
 
   In this style comprehension at `fn1 a k` accepts every formula of order at most that of `fn1 a k`;
   at a predicative type (k = 0) that is the lowest order compatible with the argument. The order check

@@ -107,9 +107,9 @@ The project's design principles are in [docs/PRINCIPLES.md](docs/PRINCIPLES.md).
 where PM asserts something about its own system (that two methods are equivalent, that proofs
 carry over "by merely repeating previous proofs"), the project aims to check the assertion in Lean.
 [docs/PM_CLAIMS.md](docs/PM_CLAIMS.md) lists these claims, and says which are checked, which are assumed and
-which are still open. One does not hold as stated: PM's
-two definitions of "predicative" (p. 56 and p. 172) disagree on some functions PM writes, though with the
-axiom of reducibility they derive the same theorems (row B4).
+which are still open. One example is from the Preface: the explanation of types in the Introduction "differs
+slightly" from that in ✱12, which "is stricter" (p. viii). The two definitions of "predicative" (p. 56 and p. 172) do
+differ on some functions PM writes, though with the axiom of reducibility they derive the same theorems (row B4).
 
 Five pages are about the axioms of reducibility themselves:
 
@@ -121,8 +121,13 @@ Five pages are about the axioms of reducibility themselves:
   [docs/REDUCIBILITY_MAP_RELATIONS.md](docs/REDUCIBILITY_MAP_RELATIONS.md) for ✱30–✱38: of the propositions whose proofs
   here use the axioms, which ones we have shown to be theorems without them, and which we have shown not to be. In the
   axioms' place some functions that PM can be read to call predicative are granted, and the results depend on which. For
-  ✱30–✱38 three readings of "predicative" are compared. On them, with individuals for PM's terms and a predicative
-  function for each class or relation, this release's map records no result for 114, 155 and 3 of the 471 propositions.
+  ✱30–✱38 three readings of "predicative" are compared: a matrix, as PM has it in ✱12 and, by its Preface (p. viii), in the
+  rest of the book; for individuals any first-order function, which is our reconstruction; and, as PM has it in the
+  Introduction, a function whose apparent variables its arguments presuppose. In our systems for them, with individuals for
+  PM's terms and a variable for a predicative function in place of each letter for a class or a relation, 336, 251 and 14 of
+  the 471 propositions are not theorems. A second count for the first two readings grants more, above all statements about
+  classes and relations of individuals. Its numbers are 297 and 230. The page says
+  [exactly what is granted](docs/REDUCIBILITY_MAP_RELATIONS.md#exactly-what-is-granted).
 - [docs/MATHEMATICAL_INDUCTION.md](docs/MATHEMATICAL_INDUCTION.md): in the second edition (1925) Russell argues that
   mathematical induction can do without the axiom, if the classes in its definition are of the fifth order. For relations
   between individuals no order is enough in two systems that have the types of the first edition and in which we grant,

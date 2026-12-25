@@ -77,6 +77,8 @@ structure State where
   fuel : Nat
   /-- the count of heartbeats at which to stop, if not 0 -/
   stop : Nat := 0
+  /-- for each variable that a step (x)φx brought in, the number of the formula it brought in -/
+  brought : List (Expr × Nat) := []
 abbrev SearchM := StateT State MetaM
 
 /-- add a formula; a pair (p, ∼p) if the branch closes -/
@@ -127,6 +129,7 @@ partial def search (V : Expr) (b : Branch) : SearchM (Option Found) := do
       if b.vars.any fun (y, σ) => σ == τ && has (beta1 f y) then return ← search V b
       let y ← mkFreshFVarId
       modify fun s => { s with lctx := s.lctx.mkLocalDecl y `y (mkApp V τ) }
+      modify fun s => { s with brought := (.fvar y, s.forms.size) :: s.brought }
       one { b with vars := b.vars ++ [(.fvar y, τ)] } (beta1 f (.fvar y)) [i] (.all_ i (.fvar y))
     | _ => return none
   | [] =>
@@ -162,7 +165,8 @@ partial def search (V : Expr) (b : Branch) : SearchM (Option Found) := do
     let b := { b with rest := b.rest.map fun (j, p, used) => if j == i then (j, p, y :: used) else (j, p, used) }
     let p := neg (beta1 f y)
     if has p then return ← search V b
-    one b p [i] (.negAll i y)
+    -- where the variable is put for another, the step that brought it in is used, even if its formula is not
+    one b p (i :: ((← get).brought.lookup y).toList) (.negAll i y)
 
 /-- The proof term, g being the disjunction of the formulas `on`, the last first. -/
 partial def term (V S : Expr) (forms : Array Expr) (goal : Expr) (on : List (Nat × Expr)) (P : Proof) : MetaM Expr := do
@@ -222,19 +226,20 @@ def bare (c : Name) (m : Letters) (indOnly : Bool) (fuel : Nat := 4000) : MetaM 
       return (← mkForallFVars outer st, ← mkLambdaFVars outer pf)
 /-- the statement of a proposition for individuals, where comprehension is granted, for matrices or for the formulas of
     `Presupposes` (`more`), and a proof if one is found: it is simplified by `norm`, and what is left proved by ✱1 to ✱11 -/
-def normBare (c : Name) (m : Letters) (more : Option Bool) (fuel : Nat) : MetaM (Expr × Expr) := do
+def normBare (c : Name) (m : Letters) (more : Option Bool) (fuel : Nat) (ind : Bool := false) (supplied : Bool := false) : MetaM (Expr × Expr) := do
   let ci ← getConstInfo c
   withLocalDecl `V .implicit (mkForall `x .default (mkConst ``Ty) (mkSort 1)) fun V =>
   withLocalDecl `S .implicit (mkApp (mkConst ``Sys) V) fun S =>
-  withLocalDeclD `hS (condOf V S false (mkConst ``Bool.false) more) fun hS => do
+  withLocalDeclD `hS (if ind then mkApp2 (mkConst ``ForIndividuals) V S else condOf V S false (mkConst ``Bool.false) more) fun hS => do
     let stmt ← withLocalDeclD `inst (mkApp2 (mkConst ``Reducibility) V S) fun inst => do
       withLetters V m true (← instantiateForall ci.type #[V, S]) (fun _ => return inst) fun xs vals => do
         mkForallFVars xs (← inferType (mkAppN (mkConst c) (#[V, S] ++ vals))).headBeta
     forallTelescope stmt fun ys st => do
       unless st.isAppOf ``QThm do throwError "a premiss: {st}"
       let p := st.appArg!
-      let low ← if more.isSome then mkAppM ``Presupposes.low #[hS] else pure hS
-      let ((q, h), _) ← ((norm p).run { V := V, S := S, low := some low, q := mkConst ``Bool.false, more := more.map (·, hS) }).run {}
+      let low ← if ind then mkAppM ``ForIndividuals.low #[hS] else if more.isSome then mkAppM ``Presupposes.low #[hS] else pure hS
+      let ctx : Ctx := { V := V, S := S, low := some low, q := mkConst ``Bool.false, more := more.map (·, hS), supplied := supplied }
+      let ((q, h), _) ← ((norm p).run (if ind then { ctx with ind := some hS } else ctx)).run {}
       let pf ← if isT q then mkAppOptM ``PM.WithoutRed.T_thm #[V, S] else tableau V S q fuel 30
       let pf ← match h with | some h => mkAppM ``QThm.mp #[pf, ← mkAppM ``qiffMpr #[h]] | none => pure pf
       let outer := #[V, S, hS] ++ ys

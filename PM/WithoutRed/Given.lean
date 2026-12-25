@@ -1,8 +1,7 @@
 import PM.WithoutRed.EveryReading
 /-!
-  Propositions of ✱37 and ✱38 for predicative letters and individuals, proved where formulas with apparent variables for individuals and
-  for predicative functions of individuals are granted (`Presupposes`, PM/WithoutRed/Presupposed.lean; docs/REDUCIBILITY_MAP_RELATIONS.md).
-  The programs do not find proofs of them within their limits. No axiom of reducibility is used.
+  Propositions of ✱37 and ✱38 for predicative letters and individuals, proved under `Presupposes` (PM/WithoutRed/Presupposed.lean;
+  docs/REDUCIBILITY_MAP_RELATIONS.md). The programs do not find proofs of them within their limits. No axiom of reducibility is used.
 
   The proofs do not follow PM's. Each symbol for a class or a relation is brought to a formula without symbols, by the definitions, and what
   is left is proved by the logic of ✱1 to ✱11 (`byLogic%`). ✱20·01 and ✱21·08 eliminate a symbol by way of a predicative function that has
@@ -14,8 +13,9 @@ import PM.WithoutRed.EveryReading
   With a relation of classes R in place of one between individuals, R‘‘κ is a class of individuals whose defining function has an apparent
   class. That is why ✱37·352 is a theorem here, and ✱37·351 and ✱37·354 are not (PM/WithoutRed/EveryReading.lean).
 
-  ✱37·71·711·712·713 fail there as well. The last section proves them for the κ and R for which κ!{x̂(xRy)} is given as a function of y, or, with
-  R⃖ for R⃗, κ!{ŷ(xRy)} as a function of x.
+  ✱37·71·711·712·713 fail there as well. The last section but one proves them for the κ and R for which κ!{x̂(xRy)} is given as a function of y,
+  or, with R⃖ for R⃗, κ!{ŷ(xRy)} as a function of x. ✱38·1 fails there for an operation on individuals; the last section proves it for ∩ between
+  predicative classes of individuals.
 
   `ident_laws` has all that is used of the identity of individuals. Where x = y is `(φ) : φ!x . ⊃ . φ!y` and x is an individual, x = a is not
   granted as a function of x; identity is still reflexive, symmetrical and transitive, by matrices.
@@ -491,8 +491,9 @@ theorem pred_37_341 (P Q : V (Ty.pred2 .ind .ind)) :
       qsyl (q10_11_21 fun α : V (Ty.pred1 .ind) => q10_11_21 fun γ : V (Ty.pred1 .ind) =>
           QThm.mp (given% hS : Rep1 S fun y : V .ind => ex fun z : V .ind => QF.and (.app1 γ z) (q y z)) (k (letter θ) α γ))
         (qiffMpr (qiffTrans h (iff_all' _ _ fun α => iff_all' _ _ fun γ => qiffIffCongr (e α γ) (q10_11_281 fun β => qandIffCongr (hQ α β) (hP β γ)))))
-/-- ✱37·67 `z ∈ γ . ⊃_z . E!R‘S‘z : ⊃ . R‘‘S‘‘γ = x̂{(∃z) . z ∈ γ . x = R‘S‘z}` -/
-theorem pred_37_67 (R T : V (Ty.pred2 .ind .ind)) (γ : V (Ty.pred1 .ind)) :
+omit hS in
+/-- ✱37·67 `z ∈ γ . ⊃_z . E!R‘S‘z : ⊃ . R‘‘S‘‘γ = x̂{(∃z) . z ∈ γ . x = R‘S‘z}`, where functions of individuals may have apparent individuals -/
+theorem individuals_37_67 (hS : ForIndividuals S) (R T : V (Ty.pred2 .ind .ind)) (γ : V (Ty.pred1 .ind)) :
     QThm S (imp (fimp (fun z => z ∈ pf γ) fun z => exists1 (pf2 R ʻ pf2 T ʻ z))
       (clsEq (pf2 R ʻʻ pf2 T ʻʻ pf γ) fun x => ex fun z => QF.and (z ∈ pf γ) (desc (pf2 R ʻ pf2 T ʻ z) fun u => ident x u))) :=
   let F (z x : V .ind) : QF V := ex fun w => QF.and (.all fun u => iff (.app2 T u z) (ident u w)) (.app2 R x w)
@@ -511,8 +512,12 @@ theorem pred_37_67 (R T : V (Ty.pred2 .ind .ind)) (γ : V (Ty.pred1 .ind)) :
             iff (ex fun w => QF.and (.all fun u => iff (.app2 T u z) (E u w)) (.app2 R x' w)) (E x' u)) (E x u)))))) := byLogic% 100000
   qsyl (qiffMp hH) (qsyl (q10_11_21 fun x => qsyl (QThm.mp (ident_laws hS.low) (k _ x)) (qiffMpr (qiffIffCongr (hA x) (hB x))))
     (qiffMpr (clsEq_rep hS.low _ _ (rep1_congr _ _ hA (given% hS)))))
-/-- ✱37·68 `z ∈ γ . ⊃_z . P‘Q‘z = R‘z : ⊃ . P‘‘Q‘‘γ = R‘‘γ` -/
-theorem pred_37_68 (P Q R : V (Ty.pred2 .ind .ind)) (γ : V (Ty.pred1 .ind)) :
+theorem pred_37_67 (R T : V (Ty.pred2 .ind .ind)) (γ : V (Ty.pred1 .ind)) :
+    QThm S (imp (fimp (fun z => z ∈ pf γ) fun z => exists1 (pf2 R ʻ pf2 T ʻ z))
+      (clsEq (pf2 R ʻʻ pf2 T ʻʻ pf γ) fun x => ex fun z => QF.and (z ∈ pf γ) (desc (pf2 R ʻ pf2 T ʻ z) fun u => ident x u))) := individuals_37_67 hS.forIndividuals R T γ
+omit hS in
+/-- ✱37·68 `z ∈ γ . ⊃_z . P‘Q‘z = R‘z : ⊃ . P‘‘Q‘‘γ = R‘‘γ`, where functions of individuals may have apparent individuals -/
+theorem individuals_37_68 (hS : ForIndividuals S) (P Q R : V (Ty.pred2 .ind .ind)) (γ : V (Ty.pred1 .ind)) :
     QThm S (imp (fimp (fun z => z ∈ pf γ) fun z => desc2 (pf2 P ʻ pf2 Q ʻ z) (pf2 R ʻ z) fun u v => ident u v)
       (clsEq (pf2 P ʻʻ pf2 Q ʻʻ pf γ) (pf2 R ʻʻ pf γ))) :=
   have hA (x) := img_img (R := P) (T := Q) (γ := γ) (given% hS) x
@@ -533,6 +538,9 @@ theorem pred_37_68 (P Q R : V (Ty.pred2 .ind .ind)) (γ : V (Ty.pred1 .ind)) :
     byLogic% 100000
   qsyl (qiffMp hH) (qsyl (q10_11_21 fun x => qsyl (QThm.mp (ident_laws hS.low) (k _ x)) (qiffMpr (qiffIffCongr (hA x) (hB x))))
     (qiffMpr (clsEq_rep hS.low _ _ (rep1_congr _ _ hA (given% hS)))))
+theorem pred_37_68 (P Q R : V (Ty.pred2 .ind .ind)) (γ : V (Ty.pred1 .ind)) :
+    QThm S (imp (fimp (fun z => z ∈ pf γ) fun z => desc2 (pf2 P ʻ pf2 Q ʻ z) (pf2 R ʻ z) fun u v => ident u v)
+      (clsEq (pf2 P ʻʻ pf2 Q ʻʻ pf γ) (pf2 R ʻʻ pf γ))) := individuals_37_68 hS.forIndividuals P Q R γ
 /-- ✱37·72 `R = P | Q . ⊃ . R⃗‘‘γ = P‘‘‘Q⃗‘‘γ` -/
 theorem pred_37_72 (R P Q : V (Ty.pred2 .ind .ind)) (γ : V (Ty.pred1 .ind)) :
     QThm S (imp (relEq (pf2 R) (pf2 P ❘ pf2 Q)) (clsClsEq ((pf2 R)⃗ ʻʻ pf γ) (pf2 P ʻʻʻ ((pf2 Q)⃗ ʻʻ pf γ)))) :=
@@ -844,7 +852,7 @@ theorem pred_38_31 (op : Sym V I → Sym V I → Sym V I) (κ : V (Ty.pred1 (Ty.
       (qiffMpr (eqCC hS.low (fun θ χ => ext_of (h θ) (h χ) (ext_imgs _ N θ χ)) (rep1_congr _ _ h (rep_imgs_any J hS κ))))
   qandI (qandI (r _ _ e1 e2) (r _ _ e2 e2)) (r _ _ e2 e1)
 /-- ✱38·3 `α♀,,‘‘β = γ̂{(∃y) . y ∈ β . γ = α ♀,, y} = γ̂{(∃y) . y ∈ β . γ = ♀y‘‘α}` for individuals and for each ♀ for which γ = α ♀,, y is
-    given as a function of γ and y. In that function x ♀ y has the variable y. The map records no result for every ♀. -/
+    given as a function of γ and y. In that function x ♀ y has the variable y. For each ♀ that meets the condition of ✱38 see `rep_opImg` (PM/WithoutRed/Renaming.lean). -/
 theorem given_38_3 (op : Sym V I → Sym V I → Sym V I) (α β : V (Ty.pred1 .ind))
     (hW : Rep2 S fun (γ : V (Ty.pred1 .ind)) (y : V .ind) => symEq (k := K) (pf γ) (opImg op (Arg.app K α) y)) : QThm S (QF.and
       (symEq (symImg (opLeft (opImg op) (Arg.app K α)) (Arg.app K β)) fun γ => symEx fun y => QF.and (symMem y (Arg.app K β)) (symEq γ (opImg op (Arg.app K α) y)))
@@ -1060,6 +1068,24 @@ theorem given_37_713 (hs : Rep1 S fun x => cls (fun y => .app2 R x y) fun θ => 
     QThm S (iff (clsApp κ ⊂ (pf2 R)⃖ ʻʻ pf β) (clsEx fun γ => QF.and (γ ⊂ pf β) (clsClsEq (clsApp κ) ((pf2 R)⃖ ʻʻ γ)))) :=
   arrow_sub (G := fun y x => relHolds x (pf2 R) y) (N := fun y x => .app2 R x y) (fun y x => holds_letter R x y) hS (given% hS)
     (fun _ => given% hS) β κ hs
+end
+
+/-! ## ✱38·1 for ∩ between classes of individuals -/
+section
+open Arg (Sym)
+open Exchange (I K)
+/-- ✱38·1 `γ(α∩)β . ≡ . γ = α ∩ β`, ∩ standing for ♀, for predicative classes of individuals. For an operation on individuals ✱38·1 fails on the
+    third reading (`fails_38_1`, PM/WithoutRed/EveryReading.lean). -/
+theorem inter_38_1 (hS : Presupposes .individuals S) (α β γ : V (Ty.pred1 .ind)) :
+    QThm S (iff (symHolds (k := K) (l := K) (Arg.app K γ) (opLeft (k := K) (l := K) (m := K) (fun a b => a ∩ b) (Arg.app K α)) (Arg.app K β))
+      (symEq (k := K) (Arg.app K γ) (pf α ∩ pf β : V .ind → QF V))) :=
+  let W (c b : V .ind → QF V) : QF V := clsEq c (pf α ∩ b)
+  have m (b : V (Ty.pred1 .ind)) (x : V .ind) : QThm S (iff ((pf α ∩ pf b : V .ind → QF V) x) (QF.and (.app1 α x) (.app1 b x))) :=
+    qandIffCongr (spared_20_3 α x) (spared_20_3 b x)
+  have e (c b : V (Ty.pred1 .ind)) : QThm S (iff (W (pf c) (pf b)) (fiff (pf c) fun x => QF.and (.app1 α x) (.app1 b x))) :=
+    qiffTrans (clsEq_rep hS.low (pf c) _ (rep1_var c)) (iff_all' _ _ fun x => iff_right_congr (m b x))
+  holdsCC (W := W) (fun b θ χ => ext_of (e θ b) (e χ b) (byLogic% 10000)) (fun c θ χ => ext_of (e c θ) (e c χ) (byLogic% 10000))
+    (rep2_congr _ _ e (given% hS)) γ β
 end
 end WithoutRed
 end PM
