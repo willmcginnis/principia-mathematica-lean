@@ -167,8 +167,8 @@ The new page [docs/TYPE_INDICES.md](docs/TYPE_INDICES.md) has the results. They 
   that it follows, and where it departs from it, is in its docstring. In each of these files at least one docstring leaves out a departure
   that the ledger has. For example, PM cites ✱10·29 for ✱54·44. The proof here does not need it, and its docstring does not say so.
 - **What holds.** The ledgers record the departures, in a row for each proposition. The headers now say this, and that the docstrings have
-  the principal changes. README.md, which named the docstrings and the ledgers together, now says what each of them has. ✱30·5 is the one
-  docstring to which something is added: that ✱14·11 is applied in the place of ✱30·2.
+  the principal changes. README.md, which named the docstrings and the ledgers together, now says what each of them has. The docstring of
+  ✱30·5 now says that ✱14·11 is applied in the place of ✱30·2, and those of ✱34·35, ✱34·8 and ✱43·421 are corrected.
 
 ### Other changes, and what is not done
 
@@ -234,16 +234,16 @@ All 182 numbered propositions and the one definition.
   α. For each x that has R to something, the class of the things to which x has R is a member of β. None of these classes is empty, and so
   the null class makes no difference in α or in β.
 - **✱71, one-many relations and the like** (139 propositions). One-many relations are 1 → Cls, where 1 is the class of unit classes and
-  Cls the class of all classes; many-one relations are Cls → 1, and one-one relations 1 → 1. R is one-many if and only if xRz and
-  yRz together imply x = y, for all x, y and z (✱71·17). It is so too if and only if "the R of y" exists for just those y to
-  which something has R (✱71·163).
+  Cls the class of all classes; many-one relations are Cls → 1, and one-one relations 1 → 1. Let a predicative function give R. Then R
+  is one-many if and only if xRz and yRz together imply x = y, for all x, y and z (✱71·17). It is so too if and only if "the R of y"
+  exists for just those y to which something has R (✱71·163).
 - **Proofs that PM leaves out.** For 60 propositions of ✱71 PM prints neither proof nor hint, and the proofs are ours. All but one are on
   many-one or one-one relations. PM says that these follow from the propositions on one-many relations when a relation and its converse
   are interchanged, or by combining results (p. 446), and they are proved in these ways. The other is ✱71·612, which is ✱71·61 with the
   converse of Q for Q.
 - **✱71·25,** that the relative product of two one-many relations is one-many. The 1910 proof argues as if the two were many-one; for
-  many-one relations, with ✱71·171 cited for ✱71·17, its lines prove ✱71·251. The authors correct this in the errata of Volume II, and the
-  corrected proof is followed. PM's second proof, from ✱70·6, is proved as well.
+  many-one relations, with ✱71·171 cited for ✱71·17, its lines prove ✱71·251. The authors correct this in the errata to Volume I that
+  Volume II prints, and the corrected proof is followed. PM's second proof, from ✱70·6, is proved as well.
 - **69 of the 182 have a premise that PM does not print,** on one letter each (docs/FIDELITY.md, "Conditions that PM does not print"): 21
   of ✱70 and 48 of ✱71, ✱71·17 and ✱71·163 among them. Where the relations are between individuals or functions, and not between classes
   or relations, each premise is a theorem, and none of the 182 needs one. The 182 are stated for all these kinds at once. For each of the

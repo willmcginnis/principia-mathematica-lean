@@ -1104,7 +1104,8 @@ theorem reduced_ne {w : Word} (hw : w ≠ []) : w.reduced ≠ [] := fun h => by
   have e : (w.reduced).depth = w.depth := congrArg Prod.snd (nums_reduced hw)
   rw [h, hd] at e
   exact nomatch e
-/-- **Every word is some tʰ or some tʰ'tₘ, without loss**: it can be put for w in every formula, and w for it. -/
+/-- **Every word is some tʰ or some tʰ'tₘ, without loss**: it can be put for w in every formula expressible by `Form`,
+    and w for it. -/
 theorem reduced_same {w : Word} (hw : w ≠ []) (p : Form) (z : Nat) (x : Sign) :
     (Compat Γ (p.at z (w.on x)) ↔ Compat Γ (p.at z (w.reduced.on x))) ∧
       Everywhere (.eq (w.on x) (w.reduced.on x)) := by

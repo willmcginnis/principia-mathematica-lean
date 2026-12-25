@@ -592,8 +592,9 @@ theorem qnonemptySubset [Reducibility S] (α β : V a → QF V) :
   qimpMpH (QL.t3_26 _ _) (qsyl (QL.t3_27 _ _) (qsyl (qiffMp (q22_621 α β))
     (qsyl (qcls20_18 (fun γ => clsNonempty γ) (clsExpr_ext (.ex fun x => .clsMem x)) _ _) (QL.t3_27 _ _))))
 
-/-- ✱34·35 `⊢ : ∃̇!R . ᗡ'R ⊂ D'P . ⊃ . ∃̇!R | P`. PM's Dem.: (1) by ✱33·24 (`qcdomNonempty`); (2) and "(1).(2)" are
-    `qnonemptySubset`, the classes being put for ᗡ'R and D'P; `[✱34·3] ⊃ . ∃̇!R | P`. -/
+/-- ✱34·35 `⊢ : ∃̇!R . ᗡ'R ⊂ D'P . ⊃ . ∃̇!R | P`. PM's Dem.: (1) by line (2) of the proof of ✱33·24
+    (`qcdomNonempty`), since R may relate things of two types; (2) and "(1).(2)" are `qnonemptySubset`, the classes being
+    put for ᗡ'R and D'P; `[✱34·3] ⊃ . ∃̇!R | P`. -/
 theorem q34_35 [Reducibility S] (R : V a → V b → QF V) (P : V b → V c → QF V) :
     QThm S (imp (QF.and (relNonempty R) (descCls (ᗡ ʻ R) fun β => descCls (𝐃 ʻ P) fun α => β ⊂ α))
       (relNonempty (R ❘ P))) :=
@@ -1038,7 +1039,8 @@ theorem qrelEqAt2 [Reducibility S] (R T : V a → V b → QF V) (x : V a) (y : V
 
 /-- ✱34·8 `⊢ : R = R̆ . R² ⪽ R . ⊃ . R = R² = R | R̆`, the conclusion being R = R² . R² = R | R̆. PM's Dem., line by
     line, x and y real up to (4). In (2), ✱33·14 gives x ∈ D'R . y ∈ ᗡ'R, whose first factor is taken (✱3·26). In
-    "[✱4·7]" the factors xRy . xRx are put in the order xRx . xRy (✱3·22). -/
+    "[✱4·7]" the factors xRy . xRx are put in the order xRx . xRy (✱3·22). For ✱23·1 we use the definition ✱23·01 at (x, x)
+    by ✱11·1. -/
 theorem q34_8 [Reducibility S] (R : V a → V a → QF V) :
     QThm S (imp (QF.and (relEq R R̆) (R² ⪽ R)) (QF.and (relEq R R²) (relEq R² (R ❘ R̆)))) :=
   let H : QF V := QF.and (relEq R R̆) (R² ⪽ R)

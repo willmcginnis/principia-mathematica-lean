@@ -1,8 +1,8 @@
 {
  "meta": {
   "what": "Progress of the formalization at one commit, measured by scripts/progress.py from the files committed there (docs/PROGRESS.md). Every number is computed; none is entered by hand.",
-  "commit": "4faecdb111963f6229145701c55b21bd7c3a03e5",
-  "commit_date": "2026-12-24",
+  "commit": "7e2744a786233fd4f8a0dc0998b1170dea2283d2",
+  "commit_date": "2026-12-25",
   "measured_by": "scripts/progress.py 1.6.0",
   "totals_from": [
    "data/vol1_items.json",
@@ -11,13 +11,13 @@
  },
  "check_unit": {
   "lifted": 188,
-  "assertions": 1842,
-  "proved": 1838,
+  "assertions": 2030,
+  "proved": 2026,
   "restated": 4,
   "Pp": 7,
   "rules_in_words": 5,
   "helpers": 10,
-  "total": 2052,
+  "total": 2240,
   "proved_2_5": 188
  },
  "vol1": {
@@ -25,15 +25,15 @@
   "Df": 187,
   "Pp": 19,
   "rules_in_words": 13,
-  "stated": 2030,
-  "proved": 2026,
-  "followed": 1976,
+  "stated": 2218,
+  "proved": 2214,
+  "followed": 2164,
   "followed_not_recorded_ranges": [
    "9",
    "10"
   ],
   "items": 3454,
-  "proved_pct": 62.6,
+  "proved_pct": 68.4,
   "chapters": [
    1,
    97
@@ -84,12 +84,12 @@
    "Df": 62,
    "Pp": 0,
    "rules_in_words": 0,
-   "stated": 301,
-   "proved": 301,
-   "followed": 301,
+   "stated": 489,
+   "proved": 489,
+   "followed": 489,
    "followed_not_recorded_ranges": [],
    "items": 1542,
-   "proved_pct": 20.3
+   "proved_pct": 33.0
   }
  },
  "vol2": {
@@ -158,7 +158,9 @@
   "data/star61_ledger.json",
   "data/star62_ledger.json",
   "data/star70_ledger.json",
-  "data/star71_ledger.json"
+  "data/star71_ledger.json",
+  "data/star72_ledger.json",
+  "data/star73_ledger.json"
  ],
  "milestones": [
   {
@@ -245,7 +247,7 @@
    ],
    "volume": "I",
    "status": "in progress",
-   "proved": 2026,
+   "proved": 2214,
    "total": 3235
   },
   {
@@ -880,6 +882,36 @@
    "star10_method": false,
    "own_method": null,
    "subject": "one-many, many-one and one-one relations"
+  },
+  {
+   "chapter": 72,
+   "pages": [
+    464,
+    475
+   ],
+   "assertions": 114,
+   "stated": 114,
+   "proved": 114,
+   "followed": 114,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "miscellaneous propositions concerning one-many, many-one and one-one relations"
+  },
+  {
+   "chapter": 73,
+   "pages": [
+    478,
+    489
+   ],
+   "assertions": 74,
+   "stated": 74,
+   "proved": 74,
+   "followed": 74,
+   "ledger": true,
+   "star10_method": false,
+   "own_method": null,
+   "subject": "similarity of classes"
   }
  ],
  "checks": [
@@ -887,8 +919,8 @@
    "id": "axiomcheck",
    "file": "AxiomCheck.lean",
    "what": "theorems and models whose axioms it prints",
-   "total": 7125,
-   "count": 7118,
+   "total": 7727,
+   "count": 7720,
    "count_means": "use no axiom",
    "with_axiom": [
     "PM.QModel.classical",
@@ -912,9 +944,9 @@
   {
    "id": "ledgercheck",
    "file": "Checks/LedgerCheck.lean",
-   "what": "rows of the ✱11–✱71 ledgers checked against their proofs",
-   "count": 1794,
-   "count_means": "rows, every row of the 35 files data/star11_ledger.json to data/star71_ledger.json",
+   "what": "rows of the ✱11–✱73 ledgers checked against their proofs",
+   "count": 1982,
+   "count_means": "rows, every row of the 37 files data/star11_ledger.json to data/star73_ledger.json",
    "rows_by_ledger": {
     "data/star11_ledger.json": 55,
     "data/star12_ledger.json": 2,
@@ -950,7 +982,9 @@
     "data/star61_ledger.json": 44,
     "data/star62_ledger.json": 28,
     "data/star70_ledger.json": 43,
-    "data/star71_ledger.json": 139
+    "data/star71_ledger.json": 139,
+    "data/star72_ledger.json": 114,
+    "data/star73_ledger.json": 74
    },
    "source": "the rows of data/star<N>_ledger.json for N from 11"
   },
