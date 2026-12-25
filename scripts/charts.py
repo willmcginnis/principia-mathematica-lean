@@ -37,8 +37,8 @@ import datetime
 import xml.dom.minidom
 from html import escape
 
-VERSION = "1.2.1"
-RELEASED = "2026-12-03"
+VERSION = "1.3.0"
+RELEASED = "2026-12-25"
 
 WIDTH = 880
 FONT = "system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
@@ -552,15 +552,10 @@ def milestones_chart(roadmap: dict, theme: dict) -> str:
     leaves = roadmap_leaves(roadmap)
     ms = roadmap["milestones"]
     met = sum(milestone_state(m, leaves) == "done" for m in ms)
-    te = roadmap.get("tracked_elsewhere") or {}
-    other = te.get("milestones") or []
-    count = {1: "One", 2: "Two", 3: "Three", 4: "Four"}.get(len(other), str(len(other)))
-    note = (f" {count} more, " + "; ".join(e["milestone"]["name"] for e in other)
-            + f", are tracked on the board of {te['board']}.") if other else ""
     body, y = heading(f"Roadmap milestones: {met} of the {len(ms)} are met",
                       "A milestone is met when every task that reaches it is done, under way when one of "
                       "them is done or under way. From data/roadmap.json; each milestone's condition and "
-                      "tasks are in docs/ROADMAP.md." + note, theme)
+                      "tasks are in docs/ROADMAP.md.", theme)
     entries = [("glyph", s, f"milestone {s}") for s in STATES]
     entries += [("swatch", "done", "task done"), ("swatch", "in progress", "task in progress"),
                 ("swatch", "not started", "task not started")]

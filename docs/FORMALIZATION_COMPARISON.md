@@ -59,7 +59,7 @@ and searching the source, with nothing compiled;
 | Project | Measured | Prim. | Emb. | Check | Fits within PM | ✱2–✱5 | ✱9 | ✱10 | ✱11–✱14 | ✱20–✱56 | ✱60–✱97 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | **PM assertions (denominator)** | 2026-12-22, `data/vol1_items.json` at `363d9c5` | | | | | **188** | **28** | **48** | **123** | **1368** | **1480** |
-| [ours](../README.md) (Lean 4) | 2026-10-12, `27b4f85` | PM ✱1·1–✱1·6; ✱10 alt. method; ✱12·1/✱12·11 | deep | build | yes for its PM propositions (✱1–✱5, ✱9–✱21); has an extra comprehension rule that no numbered PM proposition uses⁶ | 188/188/177¹ | 6/4/ns | 48/46/ns | 123/123/123⁷ | 99/99/98⁷ | – |
+| [ours](../README.md) (Lean 4) | 2026-10-12, `27b4f85` | PM ✱1·1–✱1·6; ✱10 alt. method; ✱12·1/✱12·11 | deep | build | yes for its PM propositions (✱1–✱5, ✱9–✱21); has an extra comprehension rule that no numbered PM proposition uses⁶ | 188/188/ns (historical count 177¹) | 6/4/ns | 48/46/ns | 123/123/123⁷ | 99/99/98⁷ | – |
 | [l-pommeret](https://github.com/l-pommeret/Principia-Mathematica) (Lean 4) | 2026-10-11, `3fb187a` | PM ✱1·1–✱1·6, ✱1·11; ramified system | deep (shallow from ✱70) | build⁴ | yes for ✱1–✱5; not verified for its ramified ranges; no for its shallow ones⁵ | 188/188/171 | 28/26/21 | 35/34/34 | 71/68/66 | 183/128/88 | 160/151/98 (6 deep) |
 | [Neo-Principia](https://github.com/MudroadWhite/Neo-Principia) (Rocq) | 2026-12-22, `752b04e` | host logic (classical Coq with propositional extensionality; three counted ✱14 proofs also use functional extensionality); from ✱9 on also admitted constants: PM definitions, primitive propositions and rules, auxiliary constants, and PM assertions left unproved | shallow | build¹⁰ | no | 186/186/ns² | 28/28‡/ns | 48/47‡/ns | 123/66‡/ns | 51/1/ns | – |
 | [PrincipiaMathematica_Agda](https://github.com/yangg1g/PrincipiaMathematica_Agda) (Agda) | 2026-10-11, commit not recorded | Sheffer stroke; PM ✱1·1–✱1·6 | deep | static | partly (its primitive connective is the Sheffer stroke) | 188/188/ns | 28/0/ns | – | – | – | – |
@@ -114,10 +114,11 @@ We compiled all four derivations.
 
 </details>
 
-¹ ✱2–✱5 F = 177 proofs that our ledgers record as following PM's proof: 112 use only the propositions PM cites,
-and 65 also need at least one proposition PM does not cite (listed per proof in our ledgers). At the row's
-commit the other 11 were recorded as having no PM proof to follow, because our parsed transcription data had no
+¹ A historical figure. At `27b4f85` we counted 177 proofs of ✱2–✱5 as following PM's. That classification overstated what
+the ledgers establish. They recorded 112 proofs without additional propositions and 65 with them. The other 11 were recorded as having no PM proof to follow, because our parsed transcription data had no
 Dem. lines for them; PM prints a Dem. for each, and they now follow it ([FIDELITY.md](FIDELITY.md)). 112 + 65 + 11 = 188.
+The ledgers compare citations. Today six of the 188 proofs use none of the propositions PM cites
+([FIDELITY.md](FIDELITY.md#by-chapter) names them).
 
 ² The project also proves ✱4·8 and ✱4·81, under the names `n_8` and `n_81`. They are not counted, because S goes
 by the full PM number in the name.

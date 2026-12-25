@@ -3,11 +3,10 @@
 `metamath/pm.mm` is a Metamath database of Principia Mathematica's propositional calculus (✱1–✱5,
 Vol. I, 1910): PM's own primitive propositions, rule and definitions, and no `set.mm`. Each of its
 theorems is written mechanically from the Lean proof term of the theorem of the same name, so a Metamath
-verifier, a program that shares nothing with Lean, checks the same derivations again. This repository's
-roadmap planned, as its item mm-1, a pm.mm for ✱1–✱5 built from the finite propositional core; this export
-is built directly from the Lean proof terms instead. That item is now planned and tracked on the board of
-`proof-checking-across-foundations`, and kept in docs/ROADMAP.md as it stood when it moved; that page's
-section "Tracked elsewhere" says that this export exists. Its subject is the first subject of `proof-checking-across-foundations` (§ "Status").
+verifier, a program that shares nothing with Lean, checks the same derivations again. It is not
+built from a finite propositional core; such a pm.mm is among the plans listed on the board of
+`proof-checking-across-foundations` ([ROADMAP.md](ROADMAP.md#tracked-elsewhere)). Its subject is the first
+subject of that project (§ "Status").
 `metamath/pm-unfolded.mm`, written by the same exporter in the same run, has the same theorems
 and proofs with every definition unfolded (§ "What the verifiers show"). The generated index is
 [PM_MM_INDEX.md](PM_MM_INDEX.md) (and `data/pm_mm_index.json`).
@@ -29,9 +28,10 @@ the same acceptances and rejections for each of the six, and metamath-knife the 
 theorem's axioms; a check of pm.mm as committed at 7c9b1fa, by `proof-checking-across-foundations` with
 its own scripts and those six verifiers, gave the verdicts it expected (§ "Checking it").
 
-The derivations are those of this repository's Lean files at the source commit the index names, where no
-Lean file but the exporter (`scripts/pm_mm/ExportDerivations.lean`) differs from e17bcd9, not of 6b95af9:
-the statements of all 193 are the same at both, and 20 proofs differ (commit 1b3c4e6 rewrote them to
+The derivations are those of this repository's Lean files at the source commit the index names. Of the six Lean modules
+that the exporter (`scripts/pm_mm/ExportDerivations.lean`) imports, directly or through one another, only comments in
+`PM/Replay.lean` differ from e17bcd9. Compared with 6b95af9,
+the statements of all 193 are the same, and 20 proofs differ (commit 1b3c4e6 rewrote them to
 follow PM's lines): t2_08, t2_32, t2_38, t2_521, t2_56, t2_68, t3_27, t3_31, t4_1, t4_13, t4_21, t4_25,
 t4_3, t4_31, t4_33, t4_64, t4_8, t4_81, t5_25, t5_4 (measured by running the exporter on a
 `git archive` of 6b95af9 and comparing the trees; that database, not committed, was also accepted by all
@@ -254,7 +254,7 @@ the same by unfolding a definition), the two must be equal once ✱1·01, ✱3·
 the path from the root to each place where the two differ, on both sides, and nowhere else (the counts per
 theorem are the index's *definitional steps*). A difference that
 unfolding does not remove makes the theorem not exported, with the reason, and every theorem citing it. The exporter searches for nothing (many of the Lean terms it reads were themselves found by a search over
-PM's cited propositions, `PM/Replay.lean`'s header says). Proofs are written compressed; steps used twice
+PM's cited propositions). Proofs are written compressed; steps used twice
 are saved once.
 
 ### What is trusted

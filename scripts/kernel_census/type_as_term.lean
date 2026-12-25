@@ -1,5 +1,5 @@
 -- Types as terms and universe levels in the closure of the PM derivation theorems, the measurement
--- the roadmap's task (e) cites (docs/ROADMAP.md, "The fragment, grounded in ZF"). Run by hand:
+-- that docs/ROADMAP.md gives ("What a model of the fragment has to cover"). Run by hand:
 --
 --   lake env lean scripts/kernel_census/type_as_term.lean
 --

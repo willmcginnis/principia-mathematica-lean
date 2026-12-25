@@ -447,8 +447,6 @@ milestones in PM's text above: each is reached by several tasks of the roadmap.
 
 What each milestone needs, and its tasks: [docs/ROADMAP.md](ROADMAP.md#how-the-plan-is-organized).
 
-Tracked elsewhere: [Lean's kernel fragment verified](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#leans-kernel-fragment-verified) and [The derivations' fragment of Lean grounded in ZF](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#the-derivations-fragment-of-lean-grounded-in-zf), the milestones of [checking underneath](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#checking-work-for-the-principia-formalization), on the board of proof-checking-across-foundations.
-
 <sub>Generated from `data/roadmap.json` by `scripts/render.py`.</sub>
 <!-- generated:milestones-table:end -->
 

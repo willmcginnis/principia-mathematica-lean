@@ -34,9 +34,16 @@ Each ledger row has a `fidelity` field:
   primitive proposition), so the earlier proof is kept (here the two rows of ✱12).
 
 The ✱2–✱5 ledger of `PM/Replay.lean` is older and uses tags instead: `FAITHFUL` (only the propositions PM
-cites, and the tacit steps listed in the row's `tacit` where it has one) and `REPAIRED` (at least one more,
-listed in `extra`). See [data/README.md](../data/README.md) for how
+cites, and the tacit steps listed in the row's `tacit` where it has one) and `REPAIRED` (at least one that
+PM does not cite, listed in `extra`). See [data/README.md](../data/README.md) for how
 it combines with `replay2_ledger.json`.
+
+**What "use" means.** In both ledgers of ✱2–✱5 a proof *uses* a proposition if it refers to it, itself or through a
+derived rule of `PM/Derived.lean` that it names. What a proof writes out without referring to it is not counted. So the
+proof of ✱2·36 is not said to use Syll, although it writes out two instances of ✱2·05 from Sum; and that of ✱5·14 is not
+said to use Simp, although it writes out one of ✱2·02 from Add. PM gives three names to several propositions each, Simp,
+Syll and Transp. A citation by such a name counts as used if the proof uses one of them, and the row lists each one it uses,
+also where the proof uses it only for a step in `tacit`.
 
 ## Glue
 
@@ -90,8 +97,8 @@ declaration that realizes it (`QF.desc`).
 ✱70–✱73, and of ✱9's own ledger, in both directions: each proposition a proof uses is listed in its row, and each proposition a row
 claims as used (`cited_used`, `extra_used`, `glue`) is used by its proof, through helpers; a definition counts as used where its
 realizing declaration is referenced, and ✱1·2–✱1·6, ✱10·1, ✱10·11, ✱10·12, ✱12·1, ✱12·11 and the rule (✱1·1, ✱1·11) where their
-constructor is applied. A row lists ✱3·26 or ✱3·27 as extra or glue only if its proof uses it in one of the listed ways. The ✱2–✱5
-ledgers are not checked against the proofs this way.
+constructor is applied. A row lists ✱3·26 or ✱3·27 as extra or glue only if its proof uses it in one of the listed ways. LedgerCheck
+does not read the ✱2–✱5 ledgers. `tests/test_prove2me_explanations.py` compares those with the names in the Lean source.
 
 ## The three counts
 
@@ -181,15 +188,19 @@ release 14.2.0 (`python3 data/fidelity_counts.py`).
 
 **✱2–✱5** (188 propositions; `replay_ledger.json`, `replay2_ledger.json`).
 - 140 proofs use only the propositions PM cites: 94 in `PM/Replay.lean`, 46 in `PM/Replay2.lean`.
-- 48 are written from PM's proof and use at least one further proposition, each listed: 9 + 39. Three of them, ✱4·32,
-  ✱5·36 and ✱5·54, leave out one proposition that PM cites, for the reason their rows give.
+- 48 use at least one further proposition, each listed: 9 + 39. The 39 are written from PM's proof; three of them, ✱4·32,
+  ✱5·36 and ✱5·54, leave out one proposition that PM cites, for the reason their rows give. The 9 are not written from it:
+  a search found them, in the case of ✱3·2 with the proposition that Elkind's Rocq formalization uses there. Six of the 9 (✱4·51,
+  ✱4·54, ✱4·55, ✱4·67, ✱5·14 and ✱5·62) use none of the propositions PM cites, in the sense [above](#the-labels).
+- In `PM/Replay.lean`, ✱2·36, ✱2·85, ✱3·45 and ✱4·63 use some of the propositions PM cites and leave out others. Each row
+  has what PM prints (`pm_cites`) and what the proof does not use (`cited_unused`).
 - 0 are `unchanged`: the transcription's data (`data/vol1.jsonl`) recorded no Dem. lines for eleven rows,
   which were `unchanged` for that reason, but PM prints a Dem. for each (✱4·7, ✱4·71, ✱4·72, ✱4·78,
   ✱4·79, ✱5·15, ✱5·16, ✱5·17, ✱5·71, ✱5·74, ✱5·75), and the proofs now follow it. The parser now reads
   these Dems, which are set `\begin {array}` (with a space).
 
-`PM/Replay.lean` replays 103 propositions as explicit `Thm` terms built from PM's own cited propositions.
-Most were found by a search; 22 that the search could only prove with further propositions (`REPAIRED`)
+`PM/Replay.lean` replays 103 propositions as explicit `Thm` terms, in all but the six just named
+from propositions that PM cites, alone or with others. Most were found by a search; 22 that the search could only prove with further propositions (`REPAIRED`)
 have since been rewritten to follow PM's Dem. or hint with its citations alone and the tacit steps below
 (`FAITHFUL`). The 9 still `REPAIRED` need a step PM leaves tacit (✱3·2, ✱4·54, ✱5·13, ✱5·14) or a
 proposition proved only in `PM/Replay2.lean` (✱2·85, ✱4·51, ✱4·55, ✱4·67, ✱5·62).

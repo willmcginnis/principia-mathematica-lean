@@ -2,9 +2,16 @@
  {
   "id": "*2.01",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "Taut"
+  ],
   "cited": [
    "*1.2"
   ],
+  "cited_used": [
+   "*1.2"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -13,9 +20,16 @@
  {
   "id": "*2.02",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "Add"
+  ],
   "cited": [
    "*1.3"
   ],
+  "cited_used": [
+   "*1.3"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -24,9 +38,16 @@
  {
   "id": "*2.03",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "Perm"
+  ],
   "cited": [
    "*1.4"
   ],
+  "cited_used": [
+   "*1.4"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -35,9 +56,16 @@
  {
   "id": "*2.04",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "Assoc"
+  ],
   "cited": [
    "*1.5"
   ],
+  "cited_used": [
+   "*1.5"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -46,9 +74,16 @@
  {
   "id": "*2.05",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "Sum"
+  ],
   "cited": [
    "*1.6"
   ],
+  "cited_used": [
+   "*1.6"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -57,10 +92,19 @@
  {
   "id": "*2.06",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "Comm",
+   "*2.05"
+  ],
   "cited": [
    "*2.04",
    "*2.05"
   ],
+  "cited_used": [
+   "*2.04",
+   "*2.05"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -69,9 +113,16 @@
  {
   "id": "*2.07",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*1.3"
+  ],
   "cited": [
    "*1.3"
   ],
+  "cited_used": [
+   "*1.3"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -80,11 +131,22 @@
  {
   "id": "*2.08",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.05",
+   "Taut",
+   "*2.07"
+  ],
   "cited": [
    "*1.2",
    "*2.05",
    "*2.07"
   ],
+  "cited_used": [
+   "*1.2",
+   "*2.05",
+   "*2.07"
+  ],
+  "cited_unused": [],
   "extra": [],
   "tacit": [],
   "uses_unresolved": [],
@@ -94,9 +156,16 @@
  {
   "id": "*2.1",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "Id"
+  ],
   "cited": [
    "*2.08"
   ],
+  "cited_used": [
+   "*2.08"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -105,10 +174,19 @@
  {
   "id": "*2.11",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "Perm",
+   "*2.1"
+  ],
   "cited": [
    "*1.4",
    "*2.1"
   ],
+  "cited_used": [
+   "*1.4",
+   "*2.1"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -117,9 +195,16 @@
  {
   "id": "*2.12",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.11"
+  ],
   "cited": [
    "*2.11"
   ],
+  "cited_used": [
+   "*2.11"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -128,11 +213,22 @@
  {
   "id": "*2.13",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "Sum",
+   "*2.12",
+   "*2.11"
+  ],
   "cited": [
    "*1.6",
    "*2.11",
    "*2.12"
   ],
+  "cited_used": [
+   "*1.6",
+   "*2.11",
+   "*2.12"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -141,10 +237,19 @@
  {
   "id": "*2.14",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "Perm",
+   "*2.13"
+  ],
   "cited": [
    "*1.4",
    "*2.13"
   ],
+  "cited_used": [
+   "*1.4",
+   "*2.13"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -153,12 +258,25 @@
  {
   "id": "*2.15",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.05",
+   "*2.12",
+   "*2.03",
+   "*2.14"
+  ],
   "cited": [
    "*2.03",
    "*2.05",
    "*2.12",
    "*2.14"
   ],
+  "cited_used": [
+   "*2.03",
+   "*2.05",
+   "*2.12",
+   "*2.14"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -167,12 +285,25 @@
  {
   "id": "*2.16",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.12",
+   "*2.05",
+   "*2.03",
+   "Syll"
+  ],
   "cited": [
    "*2.03",
    "*2.05",
    "*2.06",
    "*2.12"
   ],
+  "cited_used": [
+   "*2.03",
+   "*2.05",
+   "*2.06",
+   "*2.12"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -181,12 +312,25 @@
  {
   "id": "*2.17",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.03",
+   "*2.14",
+   "*2.05",
+   "Syll"
+  ],
   "cited": [
    "*2.03",
    "*2.05",
    "*2.06",
    "*2.14"
   ],
+  "cited_used": [
+   "*2.03",
+   "*2.05",
+   "*2.06",
+   "*2.14"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -195,6 +339,13 @@
  {
   "id": "*2.18",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.12",
+   "*2.05",
+   "*2.01",
+   "Syll",
+   "*2.14"
+  ],
   "cited": [
    "*2.01",
    "*2.05",
@@ -202,6 +353,13 @@
    "*2.12",
    "*2.14"
   ],
+  "cited_used": [
+   "*2.01",
+   "*2.05",
+   "*2.12",
+   "*2.14"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -210,12 +368,23 @@
  {
   "id": "*2.2",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "Add",
+   "Perm",
+   "Syll"
+  ],
   "cited": [
    "*1.3",
    "*1.4",
    "*2.05",
    "*2.06"
   ],
+  "cited_used": [
+   "*1.3",
+   "*1.4",
+   "*2.06"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -224,9 +393,16 @@
  {
   "id": "*2.21",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.2"
+  ],
   "cited": [
    "*2.2"
   ],
+  "cited_used": [
+   "*2.2"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -235,10 +411,19 @@
  {
   "id": "*2.24",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.21",
+   "Comm"
+  ],
   "cited": [
    "*2.04",
    "*2.21"
   ],
+  "cited_used": [
+   "*2.04",
+   "*2.21"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -247,10 +432,19 @@
  {
   "id": "*2.25",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.1",
+   "Assoc"
+  ],
   "cited": [
    "*1.5",
    "*2.1"
   ],
+  "cited_used": [
+   "*1.5",
+   "*2.1"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -259,9 +453,16 @@
  {
   "id": "*2.26",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.25"
+  ],
   "cited": [
    "*2.25"
   ],
+  "cited_used": [
+   "*2.25"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -270,9 +471,16 @@
  {
   "id": "*2.27",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.26"
+  ],
   "cited": [
    "*2.26"
   ],
+  "cited_used": [
+   "*2.26"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -281,10 +489,19 @@
  {
   "id": "*2.3",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "Perm",
+   "Sum"
+  ],
   "cited": [
    "*1.4",
    "*1.6"
   ],
+  "cited_used": [
+   "*1.4",
+   "*1.6"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -293,6 +510,12 @@
  {
   "id": "*2.31",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "Syll",
+   "*2.3",
+   "Assoc",
+   "Perm"
+  ],
   "cited": [
    "*1.4",
    "*1.5",
@@ -300,7 +523,16 @@
    "*2.06",
    "*2.3"
   ],
+  "cited_used": [
+   "*1.4",
+   "*1.5",
+   "*2.05",
+   "*2.06",
+   "*2.3"
+  ],
+  "cited_unused": [],
   "extra": [],
+  "note": "PM names Syll just before its demonstration, in explaining how a chain of implications is written.",
   "uses_unresolved": [],
   "in_lean": true,
   "repair_src": []
@@ -308,11 +540,22 @@
  {
   "id": "*2.32",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "Perm",
+   "Assoc",
+   "*2.3"
+  ],
   "cited": [
    "*1.4",
    "*1.5",
    "*2.3"
   ],
+  "cited_used": [
+   "*1.4",
+   "*1.5",
+   "*2.3"
+  ],
+  "cited_unused": [],
   "extra": [],
   "tacit": [
    "Syll"
@@ -324,13 +567,27 @@
  {
   "id": "*2.36",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "Perm",
+   "Syll",
+   "Sum"
+  ],
   "cited": [
    "*1.4",
    "*1.6",
    "*2.05",
    "*2.06"
   ],
+  "cited_used": [
+   "*1.4",
+   "*1.6"
+  ],
+  "cited_unused": [
+   "*2.05",
+   "*2.06"
+  ],
   "extra": [],
+  "note": "In place of Syll it writes out two instances of ✱2·05 from Sum (✱1·6).",
   "uses_unresolved": [],
   "in_lean": true,
   "repair_src": []
@@ -338,12 +595,24 @@
  {
   "id": "*2.37",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "Perm",
+   "Syll",
+   "Sum"
+  ],
+  "analogue": "*2.36",
   "cited": [
    "*1.4",
    "*1.6",
    "*2.05",
    "*2.06"
   ],
+  "cited_used": [
+   "*1.4",
+   "*1.6",
+   "*2.06"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -352,12 +621,25 @@
  {
   "id": "*2.38",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "Perm",
+   "Syll",
+   "Sum"
+  ],
+  "analogue": "*2.36",
   "cited": [
    "*1.4",
    "*1.6",
    "*2.05",
    "*2.06"
   ],
+  "cited_used": [
+   "*1.4",
+   "*1.6",
+   "*2.05",
+   "*2.06"
+  ],
+  "cited_unused": [],
   "extra": [],
   "tacit": [],
   "uses_unresolved": [],
@@ -367,12 +649,26 @@
  {
   "id": "*2.4",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.31",
+   "Taut",
+   "*2.38"
+  ],
   "cited": [
    "*1.2",
    "*2.31",
    "*2.38"
   ],
+  "cited_used": [
+   "*1.2",
+   "*2.31",
+   "*2.38"
+  ],
+  "cited_unused": [],
   "extra": [],
+  "tacit": [
+   "Syll"
+  ],
   "uses_unresolved": [],
   "in_lean": true,
   "repair_src": []
@@ -380,11 +676,22 @@
  {
   "id": "*2.41",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "Assoc",
+   "Taut",
+   "Sum"
+  ],
   "cited": [
    "*1.2",
    "*1.5",
    "*1.6"
   ],
+  "cited_used": [
+   "*1.2",
+   "*1.5",
+   "*1.6"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -393,9 +700,16 @@
  {
   "id": "*2.42",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.4"
+  ],
   "cited": [
    "*2.4"
   ],
+  "cited_used": [
+   "*2.4"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -404,9 +718,16 @@
  {
   "id": "*2.43",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.42"
+  ],
   "cited": [
    "*2.42"
   ],
+  "cited_used": [
+   "*2.42"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -415,6 +736,10 @@
  {
   "id": "*2.45",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.2",
+   "Transp"
+  ],
   "cited": [
    "*2.03",
    "*2.15",
@@ -422,6 +747,12 @@
    "*2.17",
    "*2.2"
   ],
+  "cited_used": [
+   "*2.16",
+   "*2.17",
+   "*2.2"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -430,6 +761,10 @@
  {
   "id": "*2.46",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*1.3",
+   "Transp"
+  ],
   "cited": [
    "*1.3",
    "*2.03",
@@ -437,6 +772,13 @@
    "*2.16",
    "*2.17"
   ],
+  "cited_used": [
+   "*1.3",
+   "*2.15",
+   "*2.16",
+   "*2.17"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -445,12 +787,23 @@
  {
   "id": "*2.47",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.45",
+   "*2.2",
+   "Syll"
+  ],
   "cited": [
    "*2.05",
    "*2.06",
    "*2.2",
    "*2.45"
   ],
+  "cited_used": [
+   "*2.06",
+   "*2.2",
+   "*2.45"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -459,12 +812,23 @@
  {
   "id": "*2.48",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.46",
+   "*1.3",
+   "Syll"
+  ],
   "cited": [
    "*1.3",
    "*2.05",
    "*2.06",
    "*2.46"
   ],
+  "cited_used": [
+   "*1.3",
+   "*2.06",
+   "*2.46"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -473,12 +837,23 @@
  {
   "id": "*2.49",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.45",
+   "*2.2",
+   "Syll"
+  ],
   "cited": [
    "*2.05",
    "*2.06",
    "*2.2",
    "*2.45"
   ],
+  "cited_used": [
+   "*2.06",
+   "*2.2",
+   "*2.45"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -487,9 +862,16 @@
  {
   "id": "*2.5",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.47"
+  ],
   "cited": [
    "*2.47"
   ],
+  "cited_used": [
+   "*2.47"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -498,9 +880,16 @@
  {
   "id": "*2.51",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.48"
+  ],
   "cited": [
    "*2.48"
   ],
+  "cited_used": [
+   "*2.48"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -509,9 +898,16 @@
  {
   "id": "*2.52",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.49"
+  ],
   "cited": [
    "*2.49"
   ],
+  "cited_used": [
+   "*2.49"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -520,10 +916,19 @@
  {
   "id": "*2.521",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.52",
+   "*2.17"
+  ],
   "cited": [
    "*2.17",
    "*2.52"
   ],
+  "cited_used": [
+   "*2.17",
+   "*2.52"
+  ],
+  "cited_unused": [],
   "extra": [],
   "tacit": [
    "Syll"
@@ -535,10 +940,19 @@
  {
   "id": "*2.53",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.12",
+   "*2.38"
+  ],
   "cited": [
    "*2.12",
    "*2.38"
   ],
+  "cited_used": [
+   "*2.12",
+   "*2.38"
+  ],
+  "cited_unused": [],
   "extra": [],
   "tacit": [],
   "uses_unresolved": [],
@@ -548,10 +962,19 @@
  {
   "id": "*2.54",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.14",
+   "*2.38"
+  ],
   "cited": [
    "*2.14",
    "*2.38"
   ],
+  "cited_used": [
+   "*2.14",
+   "*2.38"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -560,10 +983,19 @@
  {
   "id": "*2.55",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.53",
+   "Comm"
+  ],
   "cited": [
    "*2.04",
    "*2.53"
   ],
+  "cited_used": [
+   "*2.04",
+   "*2.53"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -572,10 +1004,19 @@
  {
   "id": "*2.56",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.55",
+   "Perm"
+  ],
   "cited": [
    "*1.4",
    "*2.55"
   ],
+  "cited_used": [
+   "*1.4",
+   "*2.55"
+  ],
+  "cited_unused": [],
   "extra": [],
   "tacit": [
    "Syll"
@@ -587,12 +1028,24 @@
  {
   "id": "*2.6",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.38",
+   "Taut",
+   "Syll"
+  ],
   "cited": [
    "*1.2",
    "*2.05",
    "*2.06",
    "*2.38"
   ],
+  "cited_used": [
+   "*1.2",
+   "*2.05",
+   "*2.06",
+   "*2.38"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -601,10 +1054,19 @@
  {
   "id": "*2.61",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.6",
+   "Comm"
+  ],
   "cited": [
    "*2.04",
    "*2.6"
   ],
+  "cited_used": [
+   "*2.04",
+   "*2.6"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -613,12 +1075,23 @@
  {
   "id": "*2.62",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.53",
+   "*2.6",
+   "Syll"
+  ],
   "cited": [
    "*2.05",
    "*2.06",
    "*2.53",
    "*2.6"
   ],
+  "cited_used": [
+   "*2.06",
+   "*2.53",
+   "*2.6"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -627,10 +1100,19 @@
  {
   "id": "*2.621",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.62",
+   "Comm"
+  ],
   "cited": [
    "*2.04",
    "*2.62"
   ],
+  "cited_used": [
+   "*2.04",
+   "*2.62"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -639,9 +1121,16 @@
  {
   "id": "*2.63",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.62"
+  ],
   "cited": [
    "*2.62"
   ],
+  "cited_used": [
+   "*2.62"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -671,12 +1160,23 @@
  {
   "id": "*2.67",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.54",
+   "Syll",
+   "*2.24"
+  ],
   "cited": [
    "*2.05",
    "*2.06",
    "*2.24",
    "*2.54"
   ],
+  "cited_used": [
+   "*2.06",
+   "*2.24",
+   "*2.54"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -685,10 +1185,19 @@
  {
   "id": "*2.68",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.67",
+   "*2.54"
+  ],
   "cited": [
    "*2.54",
    "*2.67"
   ],
+  "cited_used": [
+   "*2.54",
+   "*2.67"
+  ],
+  "cited_unused": [],
   "extra": [],
   "tacit": [
    "Syll"
@@ -772,11 +1281,22 @@
  {
   "id": "*2.8",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.53",
+   "Perm",
+   "*2.38"
+  ],
   "cited": [
    "*1.4",
    "*2.38",
    "*2.53"
   ],
+  "cited_used": [
+   "*1.4",
+   "*2.38",
+   "*2.53"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -825,6 +1345,14 @@
  {
   "id": "*2.85",
   "tag": "REPAIRED",
+  "pm_cites": [
+   "Add",
+   "Syll",
+   "*2.55",
+   "*2.83",
+   "Comm",
+   "*2.54"
+  ],
   "cited": [
    "*1.3",
    "*2.04",
@@ -832,6 +1360,17 @@
    "*2.06",
    "*2.54",
    "*2.55",
+   "*2.83"
+  ],
+  "cited_used": [
+   "*1.3",
+   "*2.04",
+   "*2.05",
+   "*2.06",
+   "*2.54",
+   "*2.55"
+  ],
+  "cited_unused": [
    "*2.83"
   ],
   "extra": [
@@ -847,9 +1386,16 @@
  {
   "id": "*2.86",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.85"
+  ],
   "cited": [
    "*2.85"
   ],
+  "cited_used": [
+   "*2.85"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -858,9 +1404,16 @@
  {
   "id": "*3.1",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "Id"
+  ],
   "cited": [
    "*2.08"
   ],
+  "cited_used": [
+   "*2.08"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -869,9 +1422,16 @@
  {
   "id": "*3.11",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "Id"
+  ],
   "cited": [
    "*2.08"
   ],
+  "cited_used": [
+   "*2.08"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -880,9 +1440,16 @@
  {
   "id": "*3.12",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.11"
+  ],
   "cited": [
    "*2.11"
   ],
+  "cited_used": [
+   "*2.11"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -891,6 +1458,10 @@
  {
   "id": "*3.13",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*3.11",
+   "Transp"
+  ],
   "cited": [
    "*2.03",
    "*2.15",
@@ -898,6 +1469,13 @@
    "*2.17",
    "*3.11"
   ],
+  "cited_used": [
+   "*2.15",
+   "*2.16",
+   "*2.17",
+   "*3.11"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -906,6 +1484,10 @@
  {
   "id": "*3.14",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*3.1",
+   "Transp"
+  ],
   "cited": [
    "*2.03",
    "*2.15",
@@ -913,6 +1495,13 @@
    "*2.17",
    "*3.1"
   ],
+  "cited_used": [
+   "*2.15",
+   "*2.16",
+   "*2.17",
+   "*3.1"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -921,9 +1510,16 @@
  {
   "id": "*3.2",
   "tag": "REPAIRED",
+  "pm_cites": [
+   "*3.12"
+  ],
   "cited": [
    "*3.12"
   ],
+  "cited_used": [
+   "*3.12"
+  ],
+  "cited_unused": [],
   "extra": [
    "*2.32"
   ],
@@ -936,10 +1532,19 @@
  {
   "id": "*3.21",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*3.2",
+   "Comm"
+  ],
   "cited": [
    "*2.04",
    "*3.2"
   ],
+  "cited_used": [
+   "*2.04",
+   "*3.2"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -948,6 +1553,12 @@
  {
   "id": "*3.22",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*3.13",
+   "Perm",
+   "*3.14",
+   "Transp"
+  ],
   "cited": [
    "*1.4",
    "*2.03",
@@ -957,6 +1568,15 @@
    "*3.13",
    "*3.14"
   ],
+  "cited_used": [
+   "*1.4",
+   "*2.03",
+   "*2.16",
+   "*2.17",
+   "*3.13",
+   "*3.14"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -965,10 +1585,19 @@
  {
   "id": "*3.24",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.11",
+   "*3.14"
+  ],
   "cited": [
    "*2.11",
    "*3.14"
   ],
+  "cited_used": [
+   "*2.11",
+   "*3.14"
+  ],
+  "cited_unused": [],
   "extra": [],
   "tacit": [],
   "uses_unresolved": [],
@@ -978,11 +1607,22 @@
  {
   "id": "*3.26",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.02",
+   "*2.31",
+   "*2.53"
+  ],
   "cited": [
    "*2.02",
    "*2.31",
    "*2.53"
   ],
+  "cited_used": [
+   "*2.02",
+   "*2.31",
+   "*2.53"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -991,10 +1631,19 @@
  {
   "id": "*3.27",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*3.22",
+   "*3.26"
+  ],
   "cited": [
    "*3.22",
    "*3.26"
   ],
+  "cited_used": [
+   "*3.22",
+   "*3.26"
+  ],
+  "cited_unused": [],
   "extra": [],
   "tacit": [
    "Syll"
@@ -1031,11 +1680,22 @@
  {
   "id": "*3.31",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "Id",
+   "*2.31",
+   "*2.53"
+  ],
   "cited": [
    "*2.08",
    "*2.31",
    "*2.53"
   ],
+  "cited_used": [
+   "*2.08",
+   "*2.31",
+   "*2.53"
+  ],
+  "cited_unused": [],
   "extra": [],
   "tacit": [
    "Syll"
@@ -1047,11 +1707,20 @@
  {
   "id": "*3.33",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "Syll",
+   "Imp"
+  ],
   "cited": [
    "*2.05",
    "*2.06",
    "*3.31"
   ],
+  "cited_used": [
+   "*2.06",
+   "*3.31"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -1060,12 +1729,21 @@
  {
   "id": "*3.34",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "Syll",
+   "Imp"
+  ],
   "cited": [
    "*2.05",
    "*2.06",
    "*3.31",
    "*3.33"
   ],
+  "cited_used": [
+   "*2.05",
+   "*3.31"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -1074,10 +1752,19 @@
  {
   "id": "*3.35",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.27",
+   "Imp"
+  ],
   "cited": [
    "*2.27",
    "*3.31"
   ],
+  "cited_used": [
+   "*2.27",
+   "*3.31"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -1106,6 +1793,10 @@
  {
   "id": "*3.4",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.51",
+   "Transp"
+  ],
   "cited": [
    "*2.03",
    "*2.15",
@@ -1114,6 +1805,13 @@
    "*2.51",
    "*3.37"
   ],
+  "cited_used": [
+   "*2.15",
+   "*2.16",
+   "*2.17",
+   "*2.51"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -1122,6 +1820,10 @@
  {
   "id": "*3.41",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*3.26",
+   "Syll"
+  ],
   "cited": [
    "*2.05",
    "*2.06",
@@ -1129,6 +1831,11 @@
    "*3.33",
    "*3.34"
   ],
+  "cited_used": [
+   "*2.06",
+   "*3.26"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -1137,6 +1844,10 @@
  {
   "id": "*3.42",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*3.27",
+   "Syll"
+  ],
   "cited": [
    "*2.05",
    "*2.06",
@@ -1144,6 +1855,11 @@
    "*3.33",
    "*3.34"
   ],
+  "cited_used": [
+   "*2.06",
+   "*3.27"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -1184,6 +1900,11 @@
  {
   "id": "*3.45",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "Syll",
+   "Transp",
+   "Id"
+  ],
   "cited": [
    "*2.03",
    "*2.05",
@@ -1195,6 +1916,14 @@
    "*3.33",
    "*3.34",
    "*3.37"
+  ],
+  "cited_used": [
+   "*2.06",
+   "*2.16",
+   "*2.17"
+  ],
+  "cited_unused": [
+   "*2.08"
   ],
   "extra": [],
   "uses_unresolved": [],
@@ -1226,10 +1955,19 @@
  {
   "id": "*4.1",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.16",
+   "*2.17"
+  ],
   "cited": [
    "*2.16",
    "*2.17"
   ],
+  "cited_used": [
+   "*2.16",
+   "*2.17"
+  ],
+  "cited_unused": [],
   "extra": [],
   "tacit": [
    "*3.03"
@@ -1271,10 +2009,19 @@
  {
   "id": "*4.13",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.12",
+   "*2.14"
+  ],
   "cited": [
    "*2.12",
    "*2.14"
   ],
+  "cited_used": [
+   "*2.12",
+   "*2.14"
+  ],
+  "cited_unused": [],
   "extra": [],
   "tacit": [
    "*3.03"
@@ -1303,10 +2050,19 @@
  {
   "id": "*4.2",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "Id",
+   "*3.2"
+  ],
   "cited": [
    "*2.08",
    "*3.2"
   ],
+  "cited_used": [
+   "*2.08",
+   "*3.2"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -1315,9 +2071,16 @@
  {
   "id": "*4.21",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*3.22"
+  ],
   "cited": [
    "*3.22"
   ],
+  "cited_used": [
+   "*3.22"
+  ],
+  "cited_unused": [],
   "extra": [],
   "tacit": [
    "*3.03"
@@ -1339,11 +2102,22 @@
  {
   "id": "*4.24",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*3.26",
+   "*3.2",
+   "*2.43"
+  ],
   "cited": [
    "*2.43",
    "*3.2",
    "*3.26"
   ],
+  "cited_used": [
+   "*2.43",
+   "*3.2",
+   "*3.26"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -1352,10 +2126,19 @@
  {
   "id": "*4.25",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "Taut",
+   "Add"
+  ],
   "cited": [
    "*1.2",
    "*1.3"
   ],
+  "cited_used": [
+   "*1.2",
+   "*1.3"
+  ],
+  "cited_unused": [],
   "extra": [],
   "tacit": [
    "*3.03"
@@ -1367,9 +2150,16 @@
  {
   "id": "*4.3",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*3.22"
+  ],
   "cited": [
    "*3.22"
   ],
+  "cited_used": [
+   "*3.22"
+  ],
+  "cited_unused": [],
   "extra": [],
   "tacit": [
    "*3.03"
@@ -1381,9 +2171,16 @@
  {
   "id": "*4.31",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "Perm"
+  ],
   "cited": [
    "*1.4"
   ],
+  "cited_used": [
+   "*1.4"
+  ],
+  "cited_unused": [],
   "extra": [],
   "tacit": [
    "*3.03"
@@ -1404,10 +2201,19 @@
  {
   "id": "*4.33",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.31",
+   "*2.32"
+  ],
   "cited": [
    "*2.31",
    "*2.32"
   ],
+  "cited_used": [
+   "*2.31",
+   "*2.32"
+  ],
+  "cited_unused": [],
   "extra": [],
   "tacit": [
    "*3.03"
@@ -1620,9 +2426,16 @@
  {
   "id": "*4.5",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*4.2"
+  ],
   "cited": [
    "*4.2"
   ],
+  "cited_used": [
+   "*4.2"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -1631,7 +2444,16 @@
  {
   "id": "*4.51",
   "tag": "REPAIRED",
+  "pm_cites": [
+   "*4.5",
+   "*4.12"
+  ],
   "cited": [
+   "*4.12",
+   "*4.5"
+  ],
+  "cited_used": [],
+  "cited_unused": [
    "*4.12",
    "*4.5"
   ],
@@ -1695,7 +2517,16 @@
  {
   "id": "*4.54",
   "tag": "REPAIRED",
+  "pm_cites": [
+   "*4.5",
+   "*4.13"
+  ],
   "cited": [
+   "*4.13",
+   "*4.5"
+  ],
+  "cited_used": [],
+  "cited_unused": [
    "*4.13",
    "*4.5"
   ],
@@ -1715,7 +2546,16 @@
  {
   "id": "*4.55",
   "tag": "REPAIRED",
+  "pm_cites": [
+   "*4.54",
+   "*4.12"
+  ],
   "cited": [
+   "*4.12",
+   "*4.54"
+  ],
+  "cited_used": [],
+  "cited_unused": [
    "*4.12",
    "*4.54"
   ],
@@ -1766,9 +2606,16 @@
  {
   "id": "*4.6",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*4.2"
+  ],
   "cited": [
    "*4.2"
   ],
+  "cited_used": [
+   "*4.2"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -1796,9 +2643,16 @@
  {
   "id": "*4.62",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*4.6"
+  ],
   "cited": [
    "*4.6"
   ],
+  "cited_used": [
+   "*4.6"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -1807,9 +2661,21 @@
  {
   "id": "*4.63",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*4.62",
+   "*4.11",
+   "*4.5"
+  ],
   "cited": [
    "*4.11",
    "*4.5",
+   "*4.62"
+  ],
+  "cited_used": [
+   "*4.5"
+  ],
+  "cited_unused": [
+   "*4.11",
    "*4.62"
   ],
   "extra": [],
@@ -1820,10 +2686,19 @@
  {
   "id": "*4.64",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.53",
+   "*2.54"
+  ],
   "cited": [
    "*2.53",
    "*2.54"
   ],
+  "cited_used": [
+   "*2.53",
+   "*2.54"
+  ],
+  "cited_unused": [],
   "extra": [],
   "tacit": [
    "*3.03"
@@ -1855,9 +2730,16 @@
  {
   "id": "*4.66",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*4.64"
+  ],
   "cited": [
    "*4.64"
   ],
+  "cited_used": [
+   "*4.64"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -1866,7 +2748,18 @@
  {
   "id": "*4.67",
   "tag": "REPAIRED",
+  "pm_cites": [
+   "*4.66",
+   "*4.11",
+   "*4.54"
+  ],
   "cited": [
+   "*4.11",
+   "*4.54",
+   "*4.66"
+  ],
+  "cited_used": [],
+  "cited_unused": [
    "*4.11",
    "*4.54",
    "*4.66"
@@ -1993,12 +2886,21 @@
  {
   "id": "*4.8",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.01",
+   "Simp"
+  ],
   "cited": [
    "*2.01",
    "*2.02",
    "*3.26",
    "*3.27"
   ],
+  "cited_used": [
+   "*2.01",
+   "*2.02"
+  ],
+  "cited_unused": [],
   "extra": [],
   "tacit": [
    "*3.03"
@@ -2010,12 +2912,21 @@
  {
   "id": "*4.81",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.18",
+   "Simp"
+  ],
   "cited": [
    "*2.02",
    "*2.18",
    "*3.26",
    "*3.27"
   ],
+  "cited_used": [
+   "*2.02",
+   "*2.18"
+  ],
+  "cited_unused": [],
   "extra": [],
   "tacit": [
    "*3.03"
@@ -2156,10 +3067,19 @@
  {
   "id": "*5.11",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.5",
+   "*2.54"
+  ],
   "cited": [
    "*2.5",
    "*2.54"
   ],
+  "cited_used": [
+   "*2.5",
+   "*2.54"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -2168,10 +3088,19 @@
  {
   "id": "*5.12",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.51",
+   "*2.54"
+  ],
   "cited": [
    "*2.51",
    "*2.54"
   ],
+  "cited_used": [
+   "*2.51",
+   "*2.54"
+  ],
+  "cited_unused": [],
   "extra": [],
   "uses_unresolved": [],
   "in_lean": true,
@@ -2180,9 +3109,16 @@
  {
   "id": "*5.13",
   "tag": "REPAIRED",
+  "pm_cites": [
+   "*2.521"
+  ],
   "cited": [
    "*2.521"
   ],
+  "cited_used": [
+   "*2.521"
+  ],
+  "cited_unused": [],
   "extra": [
    "*1.2",
    "*1.3",
@@ -2197,7 +3133,26 @@
  {
   "id": "*5.14",
   "tag": "REPAIRED",
+  "pm_cites": [
+   "Simp",
+   "Transp",
+   "*2.21"
+  ],
   "cited": [
+   "*2.02",
+   "*2.03",
+   "*2.15",
+   "*2.16",
+   "*2.17",
+   "*2.21",
+   "*3.26",
+   "*3.27",
+   "*3.37",
+   "*4.1",
+   "*4.11"
+  ],
+  "cited_used": [],
+  "cited_unused": [
    "*2.02",
    "*2.03",
    "*2.15",
@@ -2216,6 +3171,7 @@
    "*2.2",
    "*2.32"
   ],
+  "note": "It writes out an instance of ✱2·02, one of those called Simp, from Add (✱1·3).",
   "uses_unresolved": [],
   "in_lean": true,
   "repair_src": [
@@ -2319,10 +3275,19 @@
  {
   "id": "*5.25",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "*2.62",
+   "*2.68"
+  ],
   "cited": [
    "*2.62",
    "*2.68"
   ],
+  "cited_used": [
+   "*2.62",
+   "*2.68"
+  ],
+  "cited_unused": [],
   "extra": [],
   "tacit": [
    "*3.03"
@@ -2415,12 +3380,21 @@
  {
   "id": "*5.4",
   "tag": "FAITHFUL",
+  "pm_cites": [
+   "Simp",
+   "*2.43"
+  ],
   "cited": [
    "*2.02",
    "*2.43",
    "*3.26",
    "*3.27"
   ],
+  "cited_used": [
+   "*2.02",
+   "*2.43"
+  ],
+  "cited_unused": [],
   "extra": [],
   "tacit": [
    "*3.03"
@@ -2577,7 +3551,14 @@
  {
   "id": "*5.62",
   "tag": "REPAIRED",
+  "pm_cites": [
+   "*4.7"
+  ],
   "cited": [
+   "*4.7"
+  ],
+  "cited_used": [],
+  "cited_unused": [
    "*4.7"
   ],
   "extra": [
