@@ -89,7 +89,7 @@ jobs (255); 17215 names in AxiomCheck.lean (12240), 17208 of them with no axioms
 (22062) and 2243 private ones (242) in AllAxioms.lean, of which 1,174 in the listed files use an axiom (none), and the same 40
 others. Declarations that are not PM propositions and use comprehension: 4948 (1601). The kernel census has 11520 derivation
 theorems (6653), which with all that they use are 17132 declarations (11174); 83 of these use a constant at a universe level above
-`Type` (74). The increase is all from PM/WithoutRed/. The counts of RedCheck.lean for PM propositions, of StyleCheck.lean, of the
+`Type` (74). The increase is all from PM/WithoutRed/, but for one lemma, `all_pieces` in PM/Types/Star63To65.lean. The counts of RedCheck.lean for PM propositions, of StyleCheck.lean, of the
 ledgers and of the statement mutation are unchanged, and so are the features of the kernel that the census lists.
 
 </details>

@@ -2,7 +2,8 @@
 # is not about what can be derived. Most have lemmas on what a proposition comes to in a structure; the programs of
 # PM/WithoutRed/FromModels.lean take such a proof as a pattern and write a derivation that uses no axiom.
 # The rule (Checks/StructureFiles.lean): a declaration of one of these files may use an axiom only if its statement
-# does not speak of a derivation, that is, does not name PM.QThm, itself or by way of a definition. So every result of a table (pred_…, identity_…,
+# does not speak of a derivation, that is, does not name one of the library's proof systems, itself or by way of a definition:
+# PM.Thm, PM.QThm, PM.QProof, PM.F9.Thm9, PM.F9.Thm9NoDummy, PM.CThm, PM.AppendixB.BThm. So every result of a table (pred_…, identity_…,
 # needs_…, fails_…, sums_…) must be free of axioms, in these files as elsewhere. AllAxioms.lean and the census apply
 # the rule; tests/test_axiom_users.py and tests/test_kernel_census.py fail if it is broken.
 # Add a file only deliberately, and say why in the commit.

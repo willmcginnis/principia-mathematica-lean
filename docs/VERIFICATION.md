@@ -604,8 +604,8 @@ a PM derivation, an axiom-free consistency theorem or a counter-model.
 **1,174 declarations** in the files listed in `tests/structure_files.txt`. They include lemmas about structures, which say what a
 proposition of PM comes to in a structure and are proved in Lean's classical logic. A program (PM/WithoutRed/FromModels.lean)
 uses such proofs as patterns for axiom-free derivations. Others are parts of programs and tactics. The count goes by file and by
-statement, not by use: a declaration of these files whose statement speaks of a derivation, by name or by way of a definition, may
-use no axiom (`Checks/StructureFiles.lean`; `tests/test_axiom_users.py`).
+statement, not by use: a declaration of these files whose statement speaks of a derivation in any of the library's proof systems
+(`Thm`, `QThm`, `QProof`, `Thm9`, `Thm9NoDummy`, `CThm`, `BThm`), by name or by way of a definition, may use no axiom (`Checks/StructureFiles.lean`; `tests/test_axiom_users.py`).
 
 **40 other declarations:**
 

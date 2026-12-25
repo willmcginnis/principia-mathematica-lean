@@ -4,6 +4,7 @@
 -- are reached through the declarations that use them, since `collectAxioms` is transitive.
 -- The pinned statements are imported too: their check theorems (`PM.check_pinned_…`) are under `PM`.
 -- A declaration in a file that tests/structure_files.txt lists is counted apart, unless its statement speaks of a derivation (Checks/StructureFiles.lean).
+-- What says that something is derived is looked at under any name, also outside `PM`; such names are not in the two counts.
 -- Run with `lake env lean AllAxioms.lean`; it reports how many were checked and lists any that use an axiom.
 import Lean
 import PM
@@ -20,7 +21,7 @@ open Lean Elab Command
   let files ← StructureFiles.listed
   let mut apart : Nat := 0
   let mut bad : Array (Name × Array Name) := #[]
-  for c in pub ++ priv do
+  for c in pub ++ priv ++ StructureFiles.derivationsOutside env do
     let axs ← liftCoreM (Lean.collectAxioms c)
     if axs.size > 0 then
       if StructureFiles.aboutStructures env files c then apart := apart + 1 else bad := bad.push (c, axs)
