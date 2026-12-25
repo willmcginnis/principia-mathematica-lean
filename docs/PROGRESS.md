@@ -243,10 +243,10 @@ here.
 Cls, etc. or in which such hypotheses are shown to be deducible from others" (p. 490). For example, R ↾ s'κ is one-many if and only
 if R ↾ β is, for each class β in κ (✱74·81).
 
-Where the letters stand for terms, functions of a term, classes of terms and relations between terms, each of the 162 premises on
-letters is a theorem, and the proposition holds as printed. ✱72·14 is about any sign ♀, with the condition on ♀ of ✱38, of which PM
-prints a part. In 23 propositions of ✱72 to ✱74 a letter stands for a class of classes or of relations at every type
-([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)).
+Of the 163 propositions with a premise, ✱72·14 is about any sign ♀, with the condition on ♀ of ✱38, of which PM prints a part. The
+other 162 have premises on letters. Where the letters stand for terms, functions of a term, classes of terms and relations between
+terms, each premise on a letter is a theorem, and the proposition holds as printed. In 23 propositions of ✱72 to ✱74 a letter stands
+for a class of classes or of relations at every type ([FIDELITY.md](FIDELITY.md#conditions-that-pm-does-not-print)).
 
 Three statements are corrected: ✱72·23, by us, which has z for the print's γ; ✱73·511, by the authors, which has α for its β; and
 ✱74·511, as in the second edition, which has β ↿ P̆ for the print's P̆ ↾ β. In

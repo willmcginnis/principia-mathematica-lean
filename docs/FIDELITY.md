@@ -825,6 +825,8 @@ the proposition before it with the two sides of the relation interchanged, and t
   Dem. uses it so, and goes through. From right to left it fails for some κ, R, x and z (`check_star74_84_line_3`, given a thing of
   the type). With x and z among the subscripts it would hold both ways. Whether this is a slip or a short way of writing is for the
   reader to judge.
+- **Three references** of the Dem.s, and one of a hint, are to another number than the step needs: at ✱74·71, ✱74·8, ✱74·82 and
+  ✱74·84 ([below](#what-the-proofs-found-in-the-text)). The proofs here use the numbers that are needed, and the rows say so.
 - **✱74·774, line (1),** has R̆ ∈ Cls → 1, by ✱71·166. That is true (`check_star74_774_line_1`), but ✱74·71, by which line (3)
   follows, asks R̆ ∈ 1 → Cls. The proof here has this from R ∈ Cls → 1 by ✱71·211. The rest is PM's.
 - **✱74·761** begins with "Hp ✱74·76". The hypothesis of ✱74·76 has three factors, of which the last, Q | P | R = Q | P' | R, is also
@@ -844,7 +846,7 @@ Larger departures:
 Thirty propositions of ✱74 have a condition that PM does not print ([below](#conditions-that-pm-does-not-print)). No proof of a
 numbered proposition takes a variable that the formula does not show.
 
-**✱80** (75 propositions; `star80_ledger.json`), as recorded: 1 / 74. PM gives 57 a Dem. and 18 a hint. The row that is `pm-lines`
+**✱80** (75 propositions; `star80_ledger.json`), as recorded: ✱80 1 / 74 of 75. PM gives 57 a Dem. and 18 a hint. The row that is `pm-lines`
 is ✱80·63. The first proofs of the chapter turn on one class: P_Δ'κ is the class of the relations R for which R ∈ 1 → Cls, R ⪽ P and
 ᗡ'R = κ, if predicative functions give P and κ (`qrelSels`). Many of the later proofs use an earlier proposition by its lines, with
 P_Δ'κ as that class, and not as it stands; the rows name each. Larger departures:
@@ -860,14 +862,14 @@ P_Δ'κ as that class, and not as it stands; the rows name each. Larger departur
 - ✱80·93 and ✱80·94: from right to left by couples and the lines of ✱80·651, and not by ✱80·69, which has premises. Nothing is asked
   of a letter in ✱80·93.
 
-**✱81** (18 propositions; `star81_ledger.json`), as recorded: 0 / 18. PM gives 15 a Dem. and three a hint. Larger departures:
+**✱81** (18 propositions; `star81_ledger.json`), as recorded: ✱81 0 / 18 of 18. PM gives 15 a Dem. and three a hint. Larger departures:
 - ✱81·12 and ✱81·13: from the equivalence of yR̆x, y ∈ κ . xPy and y(κ ↿ P̆)x for an x in D'R, at each y. PM goes by ✱71·361.
 - ✱81·212: two members of μ ∩ P⃗'y are identical, by ✱71·17 in the place of ✱71·1.
 - ✱81·221, the half from right to left: from ✱81·14 alone. PM uses ✱81·22 and ✱81·212.
 
 In ✱81·23 the Dem. is followed with R'y for R⃗'y in line (2) too, as the authors correct it.
 
-**✱82** (32 propositions; `star82_ledger.json`), as recorded: 0 / 32. PM gives 19 a Dem. and 13 a hint. Most of the proofs, as in
+**✱82** (32 propositions; `star82_ledger.json`), as recorded: ✱82 0 / 32 of 32. PM gives 19 a Dem. and 13 a hint. Most of the proofs, as in
 ✱80, use an earlier proposition by its lines, under the hypothesis. Larger departures:
 - ✱82·23, ✱82·231, ✱82·24, ✱82·241 and ✱82·41: at couples and their middle terms, where PM has identities of relations.
 - ✱82·272, ✱82·291: not from ✱82·27, but by ✱74·3 and the lines of ✱82·26.
@@ -876,7 +878,7 @@ In ✱81·23 the Dem. is followed with R'y for R⃗'y in line (2) too, as the au
 - ✱82·43: from ✱82·42, and from ✱82·27 with T | P for P and Cnv'(Q ↾ λ) for Q. PM uses ✱82·27 for λ ↿ Q̆ first.
 - ✱82·53: with ✱81·3 for ✱81·31, each of the two classes of domains being the one that ✱81·3 gives.
 
-**✱83** (54 propositions; `star83_ledger.json`), as recorded: 7 / 47. PM gives 23 a Dem. and 31 a hint. The seven rows that are
+**✱83** (54 propositions; `star83_ledger.json`), as recorded: ✱83 7 / 47 of 54. PM gives 23 a Dem. and 31 a hint. The seven rows that are
 `pm-lines` are ✱83·1, ✱83·22, ✱83·23, ✱83·25, ✱83·3, ✱83·31 and ✱83·902, each a proposition of ✱80 at ∈. Larger departures:
 - ✱83·11, ✱83·14, ✱83·26, ✱83·42, ✱83·71 and ✱83·903: not from the proposition that PM names, but from one of ✱80 or a lemma on κ ⊂ 1.
 - ✱83·43 and ✱83·72: ῐ ↾ κ is a selection from κ, and each selection is ῐ ↾ κ. PM has the two from ✱83·42 and ✱83·43.
@@ -887,14 +889,14 @@ In ✱81·23 the Dem. is followed with R'y for R⃗'y in line (2) too, as the au
 - ✱83·8 and ✱83·81: the class t₁₀'κ is made of a class and its complement, and so has every relation of the type for a member. PM goes by
   propositions of ✱63 and ✱64, which are not proved here.
 
-**✱84** (50 propositions; `star84_ledger.json`), as recorded: 0 / 50. PM gives 21 a Dem. and 29 a hint. Larger departures:
+**✱84** (50 propositions; `star84_ledger.json`), as recorded: ✱84 0 / 50 of 50. PM gives 21 a Dem. and 29 a hint. Larger departures:
 - ✱84·135, ✱84·14 and ✱84·43: the halves apart, where PM has a chain of equivalences.
 - ✱84·23: two members of ι'α are both α (✱84·11). PM takes it from ✱84·21.
 - ✱84·3 and ✱84·41: by the lines of ✱81·1 and ✱81·21, which have a premise on κ. Under the hypothesis κ is given.
 - ✱84·5, ✱84·51, ✱84·521 and ✱84·522: at a common member of two classes R⃗'y, by ✱84·14. PM goes by ✱84·11, ✱84·134 and ✱74·62.
 - ✱84·55: a common member of P_Δ'α and P_Δ'β has both α and β for its converse domain. PM goes by ✱80·82.
 
-**✱85** (46 propositions; `star85_ledger.json`), as recorded: 0 / 46. PM gives 28 a Dem. and 18 a hint. Larger departures:
+**✱85** (46 propositions; `star85_ledger.json`), as recorded: ✱85 0 / 46 of 46. PM gives 28 a Dem. and 18 a hint. Larger departures:
 - ✱85·11: at each class, by the lines of ✱82·23, ✱82·231 and ✱82·2. PM takes it from ✱82·32.
 - ✱85·22: the parts of PM's Dem., had at values. That one λ has one M ↾ α is had from the converse domain of a common member.
 - ✱85·243 to ✱85·25: at couples of ṡ'D'X and their relata. PM goes by ✱72·32, ✱50·17 and ✱41·44.
@@ -1341,7 +1343,9 @@ xRz . ⊃ . y = z` for all x, y and z, x ∈ α exactly if xRy for some y, and y
 **✱74.** 30 of the 86 propositions have a condition on a letter, on 35 letters in all: that some predicative function gives a class
 or a relation. For each letter there is a counter-model, for every system on the variables of one model, named as those of ✱72 and
 ✱73 are (`not_qthm_star74_11_without_given`, `not_qthm_star74_26_without_given_α`; λ is `lambda` in the names). It states that the
-proposition, without the conditions on any of its letters, is not a theorem for all Lean functions in their place.
+proposition, without the condition on that letter, is not a theorem for all Lean functions in its place. Where two letters have one
+(✱74·26, ✱74·27, ✱74·271, ✱74·6 and ✱74·61), the counter-model for the one keeps the condition on the other, and is for every
+system on those variables with ✱12·1 and ✱12·11.
 
 Where the letters stand for classes of terms and relations between terms, each condition is a theorem, and the proposition holds as
 printed. In 14 a letter stands for a class of classes or of relations at every type: ✱74·6 and ✱74·61, and the twelve from ✱74·72 to
@@ -1372,7 +1376,7 @@ asserts that predicative functions give P and κ. So nothing is asked of P and �
 propositions nothing is asked of any letter. For each of the 87 letters there is a counter-model, for every system on the variables of
 one model, named as those of ✱72 to ✱74 are (`not_qthm_star80_14_without_given`, `not_qthm_star80_11_without_given_κ`; λ is `lambda`
 in the names). It states that the proposition, without the conditions on any of its letters, is not a theorem for all Lean functions
-in their place.
+in their place. In each the values that the proof gives to the other letters meet their conditions, so that each condition is needed.
 
 Where the letters stand for terms, classes of terms and relations between terms, each condition is a theorem, and the proposition
 holds as printed. In ✱80·84 κ is a class of classes at every type. There the condition is proved for the classes that `ClsExpr`
@@ -1407,7 +1411,8 @@ For relations between terms and classes of terms, `check_star80_terms` has ✱80
 **✱82 to ✱85.** 27 of the 32 propositions of ✱82 have a condition on a letter, on 44 letters in all; 27 of the 54 of ✱83, on 34; 20 of
 the 50 of ✱84, on 28; and 27 of the 46 of ✱85, on 38: that some predicative function gives a class, a relation or a term. So 101 of the
 182 have one. In the other 81 nothing is asked of any letter. For each of the 144 letters there is a counter-model, for every system on the
-variables of one model, named as those of ✱80 are.
+variables of one model, named as those of ✱80 are. It states the same of the proposition as those do, and in each the values that the
+proof gives to the other letters meet their conditions, so that each condition is needed.
 
 Where the letters stand for terms, classes of terms and relations between terms, each condition is a theorem, and the proposition
 holds as printed. In 47 of the 101 a letter is a class of classes at every type (κ and λ in ✱83; κ, λ, γ and δ in ✱84; κ, and the λ of ✱85·45
@@ -1971,23 +1976,32 @@ more in Lean than in the print, as its "Hp" is read ([above](#by-chapter)). Thir
 
 <details><summary>Print and transcription differences in ✱74</summary>
 
-- **✱74** (pp. 490–499), each of the 86 numbered items and each Dem. read on the 1910 scan. The comparison found seven slips in the
-  print itself, counted as for ✱72 and ✱73. The equivalence with real x and z in the Dem. of ✱74·84 ([above](#by-chapter)) is not
-  counted. In the authors' lists of errata we found no entry for any of the seven:
+- **✱74** (pp. 490–499), each of the 86 numbered items and each Dem. read on the 1910 scan. The comparison found ten slips in the
+  print itself, counted as for ✱72 and ✱73: one in a statement, one in a hint and eight in the Dem.s. The equivalence with real x
+  and z in the Dem. of ✱74·84 ([above](#by-chapter)) is not counted. In the authors' lists of errata we found no entry for any of
+  the ten:
   - ✱74·511 (p. 494): "P̆ ↾ β" for "β ↿ P̆", twice. The hypothesis has P⃖'x ⊂ β, which makes β a class of things of the type of the
-    domain of P̆. In P̆ ↾ β it would be one of things of the type of x.
+    domain of P̆. In P̆ ↾ β it would be one of things of the type of x. Where the two types are one, the printed form has a meaning
+    and is false: let P be x ↓ y with x ≠ y, and β be ι'y. Then P⃖'x ⊂ β and P̆'x is y, but P̆ ↾ β relates nothing to x. (This is an
+    argument, not a theorem in Lean.)
+  - ✱74·71 (p. 496): the hint cites ✱34·28, R = R' . ⊃ . P | R = P | R', where ✱34·27, R = R' . ⊃ . R | P = R' | P, is what is
+    needed. The Dem. of ✱74·7, just before it, cites ✱34·27 for such a step.
   - ✱74·774 (p. 497), Dem., line (1): "R̆ ∈ Cls → 1", by ✱71·166. It is true, but line (3) needs R̆ ∈ 1 → Cls, by ✱71·211.
   - ✱74·8 (p. 498), Dem.: the first line begins with "⊢ :", where "⊢ :." is wanted, since ". ≡ :" and ": ≡ :" stand within what is
     asserted.
   - ✱74·8 (p. 498), Dem.: the second line refers to ✱10·41, which is about (x) . φx . ∨ . (x) . ψx. The step is from a sum in the
     hypothesis to the product of two implications, by ✱4·77 and ✱10·22.
+  - ✱74·82 (p. 498), Dem., the step to z ∈ R̆''(β − γ) in line (1): ✱10·28, which puts (∃x) on both sides, for ✱10·23. Here x is
+    not in the consequent, and for the like step in ✱74·84 PM cites ✱10·23.
   - ✱74·82 (p. 498), Dem., line (4): "ᗡ'(β − γ) ↿ R" for "ᗡ'{(β − γ) ↿ R}". In ᗡ'(γ ↿ R), in the same line, the brackets are there.
   - ✱74·84 (p. 499), Dem., the line after (3): "↿R''κ ∈ 1 → Cls" for "↿R''κ ⊂ 1 → Cls", which the statement has.
+  - ✱74·84 (p. 499), Dem., line (4): ✱37·1, which is about R''β, for ✱35·1, which is about α ↿ R. The step is to x{(s'κ) ↿ R}z,
+    and for x(γ ↿ R)z, three lines before, PM cites ✱35·1.
   - ✱74·84 (p. 499), Dem., line (4): "s'κ ↿ R" for "(s'κ) ↿ R", which the statement and the line before have.
 
-  In the scan of the second edition (1925) the places of these slips were read, on pp. 472 and 475 to 477. ✱74·511 is corrected, and
-  so is ⊂ in ✱74·84. The other five, and the equivalence with real x and z, are as they were. The numbered formulas of ✱74 have not
-  all been compared with that edition.
+  In the scan of the second edition (1925) the places of these slips were read, on pp. 472, 473 and 475 to 477. ✱74·511 is
+  corrected, and so is ⊂ in ✱74·84. The other eight, and the equivalence with real x and z, are as they were. The numbered formulas
+  of ✱74 have not all been compared with that edition.
 
   The lines of the 26 Dem.s were read for a hypothesis that is needed and not printed, on the page images, by an AI model, as for ✱72
   and ✱73. None was found beside the equivalence in ✱74·84. They have not been tried by a program.
@@ -1995,7 +2009,7 @@ more in Lean than in the print, as its "Hp" is read ([above](#by-chapter)). Thir
   In statements and hints the transcription differs from the print in these places, and the statements here follow the print: ✱74·7
   has P‘ for P' twice, and once more in its Dem.; ✱74·251 has a second ✱ in its hint; and the curly brackets of ✱74·775 do not show.
   Elsewhere one pair of curly brackets does not show in the Dem. of ✱74·53, and a bracket too many stands in its next line; and a full
-  stop is put for the raised point in the number ✱74·15, and in ✱37·1 in the Dem. of ✱74·52. The transcription has the seven slips of
+  stop is put for the raised point in the number ✱74·15, and in ✱37·1 in the Dem. of ✱74·52. The transcription has the ten slips of
   the print too. Awaiting a human check.
 
 </details>
