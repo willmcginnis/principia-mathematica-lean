@@ -6,10 +6,10 @@ import PM.WithoutRed.Induction.Structure
 
   In 1925 Russell tried to do without ✱12·1, and argued that induction survives if R∗ is defined with classes of the fifth order: ✱89·33
   `⊢ . R∗₍₅₊ₘ₎ = R∗₅`, and ✱89·34, where λ "is supposed to be of any order, however high" (Appendix B, p. 658). That no fixed order
-  is enough is, so far as we know, John Myhill's idea ("The undefinability of the set of natural numbers in the ramified Principia", 1974).
-  We have not read his paper, and know of it only from Linsky (The Evolution of Principia Mathematica, 2011, pp. 148 to 153, 168). The
-  proof here may be his, or may be known otherwise, and we claim no priority for it. docs/MATHEMATICAL_INDUCTION.md says what Linsky
-  reports of Myhill and of others.
+  is enough is not our idea. By the account of Linsky (The Evolution of Principia Mathematica, 2011, pp. 148 to 153, 168) John Myhill
+  proved it for the natural numbers in 1974 ("The undefinability of the set of natural numbers in the ramified Principia"). We have not
+  read his paper. The proof here may be his, or may be known otherwise, and we claim no priority for it. docs/MATHEMATICAL_INDUCTION.md
+  has more of what Linsky reports.
 
   Here R is any relation between individuals, and ✱13·101 for functions of every order and extensionality for functions of one type are
   granted (`Ext`, PM/WithoutRed/Induction/Extensional.lean). The axiom of infinity is not: in the structure below every chain is finite,

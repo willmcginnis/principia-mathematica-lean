@@ -19,8 +19,7 @@ import PM.WithoutRed.Induction.Predicative
   order and extensionality are added (`Ext`). `no_formula` has the main theorem in one sentence. It is about one formula for the
   properties of every order. A formula that changes with the order is not excluded: R∗ₖ has both for the properties of order k.
 
-  That no fixed order is enough is, so far as we know, John Myhill's idea (1974). We have not read his paper, and claim no priority for the
-  proof here (PM/WithoutRed/Induction/Refuted.lean).
+  That no fixed order is enough is not our idea, and we claim no priority for the proof here (PM/WithoutRed/Induction/Refuted.lean).
 -/
 namespace PM
 namespace WithoutRed

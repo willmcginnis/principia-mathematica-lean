@@ -126,8 +126,9 @@ Four pages are about the axioms of reducibility themselves:
 - [docs/MATHEMATICAL_INDUCTION.md](docs/MATHEMATICAL_INDUCTION.md): in the second edition (1925) Russell argues that
   mathematical induction can do without the axiom, if the classes in its definition are of the fifth order. In two systems
   that have the types of the first edition, and other grants in the axiom's place, no order is enough: this is proved for
-  relations between individuals. That no order is enough is, so far as we know, John Myhill's idea (1974). We have not read
-  his paper. Nothing is shown about the natural numbers, or about Appendix B on another reading of its types.
+  relations between individuals. The idea is not ours: by Bernard Linsky's account (2011) John Myhill proved in 1974, in a
+  paper that we have not read, that no order is enough for the natural numbers. Here nothing is shown about the natural
+  numbers, or about Appendix B on another reading of its types.
 
 Four pages are about types:
 

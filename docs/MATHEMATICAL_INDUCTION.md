@@ -26,16 +26,17 @@ place. The proof checker Lean has verified of both, for relations between indivi
   has both 1 and 2 as theorems when put for xR∗y, if 2 is asked for the properties of every order; not even for one-one relations
   (`no_formula`). For the properties of one order k, R∗ₖ has both.
 
-**Whose the idea is.** That no fixed order is enough is, so far as we know, John Myhill's idea (1974). We have not read his paper, and know
-of it only from Bernard Linsky's book *The Evolution of Principia Mathematica* (2011, pp. 148 to 153, 168). The proof here may be his, or
-may be known otherwise, and we claim no priority for it. [What Linsky reports of Myhill and of others](#whose-the-ideas-are) is below.
+**Whose the idea is.** That no fixed order is enough is not our idea. We know of it from Bernard Linsky's book *The Evolution of Principia
+Mathematica* (2011, pp. 148 to 153, 168). By his account John Myhill proved it for the natural numbers in 1974, after Hao Wang had asserted
+it (1962) and James Royse had sketched the argument (1969). We have not read these three. The proof here may be Myhill's, or may be known
+otherwise, and we claim no priority for it. [More of what Linsky reports](#whose-the-ideas-are) is below.
 
 **What is not shown.**
 
 - **Nothing is settled about Appendix B on another reading of its types.** These are in dispute. By Linsky's account Gödel, Hazen and
   Landini find in it a grammar in which functions of functions take arguments of any order (pp. 158 to 160, 166 to 168).
 - **Nothing is shown about the natural numbers.** In *Principia* they are classes of classes; the relations here are between individuals.
-  Nor is anything shown with the axiom of infinity. By Linsky's account Myhill's theorem is about the natural numbers (pp. 149, 150).
+  Nor is anything shown with the axiom of infinity.
 - **Induction need not fail wherever the axiom is lacking.** With the same three grants, a [wider comprehension](#a-wider-comprehension)
   brings it back, and with it both forms of the axiom for whatever can be written out, although neither is assumed.
 
@@ -157,9 +158,9 @@ structure in which everything is true that follows from the system with the gran
 
 The propositions of ✱89 are taken for relations between individuals. The entries named `anc_` hold for arguments of every type. The "not
 both" for T and the "no" for ✱89·29, ✱89·33 and ✱89·34 are collected in `NoOrderEnough`, and proved for `sysOrders` and `sysMatrices` too.
-The files are in `PM/WithoutRed/Induction/`. ✱89 and ✱90 are not formalized here as chapters; R∗ₖ is written out as in
-✱90·111. No theorem named on this page uses an axiom of Lean. The step from the notation of *Principia* to the systems is argued, not proved,
-as in [the map](REDUCIBILITY_MAP.md#from-pms-notation-to-these-systems).
+The files are in `PM/WithoutRed/Induction/`. ✱89 and ✱90 are not formalized here as chapters; R∗ₖ is written out as in ✱90·111. No theorem
+named on this page uses an axiom of Lean. The step from the notation of *Principia* to the systems is argued, not proved, as in
+[the map](REDUCIBILITY_MAP.md#from-pms-notation-to-these-systems).
 
 </details>
 
@@ -173,8 +174,9 @@ in it, except Landini's of 1996, and that only in an imperfect text.
 - **Wang** (1962) wrote that "what Russell tried to do cannot be done" (p. 150). **Royse**, in a dissertation of 1969, sketched the argument
   that Myhill was to publish, "apparently arrived at independently" (p. 151).
 - **Myhill** (1974), "The undefinability of the set of natural numbers in the ramified Principia", treats induction for the natural numbers
-  in the system of the first edition, without the axiom, and proves that no order is enough (pp. 148 to 150, 168). As Linsky quotes him, the
-  main purpose of the paper is to answer "in the negative" the question whether a correct proof of ✱89·29 could be given (p. 153).
+  in the system of the first edition, with a principle of extensionality and without the axiom, and proves that no order is enough (pp. 148
+  to 150, 168). As Linsky quotes him, the main purpose of the paper is to answer "in the negative" the question whether a correct proof of
+  ✱89·29 could be given (p. 153).
 - **The other grammar** was seen in Appendix B by Gödel, and by Hazen and Landini (pp. 158 to 160, 168). Landini (1996) proves there, by a
   further principle of extensionality, ✱89·17, which Russell drew from ✱89·16, and with it induction. Hazen and Davoren (2000) derive the
   axiom from that principle. Landini grants this, and holds that his principle is the "further axiom" Russell looked for. Linsky leaves open
