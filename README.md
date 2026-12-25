@@ -20,8 +20,8 @@ follows PM's argument, which PM says "is due to Zermelo" (pp. 478 and 487). The 
 for each proof, compares the citations. It and the comments describe some differences of steps. PM's formula is proved
 as it is printed, with no added premise. The proof uses PM's axiom of reducibility, and no axiom of choice. Without the
 axiom ✱73·88 is not a theorem of our systems for classes of individuals, if all the relations that pair their members
-off have to be predicative. It is one, with the pairing written out, if the given correlations are
-predicative and the relation asserted may be of the second order ([docs/SCHROEDER_BERNSTEIN.md](docs/SCHROEDER_BERNSTEIN.md)).
+off have to be predicative. It is one, with the pairing written out, if the given correlations are predicative and the
+relation asserted may be of the second order ([docs/SCHROEDER_BERNSTEIN.md](docs/SCHROEDER_BERNSTEIN.md)).
 
 Many other statements have a premise that PM does not print, and some correct the print.
 [docs/FIDELITY.md](docs/FIDELITY.md#what-the-proofs-found-in-the-text) records 42 cases in the 1910 print, 23 of them false
@@ -152,13 +152,14 @@ Ten pages are about the axioms of reducibility themselves:
   correlations and the one asserted are all predicative, it is a theorem of none of our systems for the three readings. For
   correlations of higher orders the answer depends on the order, and on how "correlates" is said: written out, or by PM's
   signs 1 → 1, D and ᗡ.
-- [docs/REDUCIBILITY_AT_ALL_TYPES.md](docs/REDUCIBILITY_AT_ALL_TYPES.md): what some of PM's propositions say
-  about the axioms if they are asserted for all types. Where "predicative" goes by order, as in the Introduction (p. 56), ✱34·1, on
-  the relative product, is then equivalent to ✱12·11 for every binary function of bounded order. Where it means a matrix, as in ✱12, five
-  propositions together (✱32·11, ✱33·11, ✱33·111, ✱34·1, ✱42·12) give what the axioms give for individuals, for formulas
-  built from membership, relations applied and identity. Both assume that what PM calls predicative is a value of φ!, which
-  PM does not state as a general rule; the first assumes it for every family of formulas within the bound of order, even for
-  families that PM could not write. For classes, with predicative union in place of the relative product, the first result is in substance due to Marcel Crabbé.
+- [docs/REDUCIBILITY_AT_ALL_TYPES.md](docs/REDUCIBILITY_AT_ALL_TYPES.md): what some of PM's propositions say about the
+  axioms if they are asserted for all types. Where "predicative" goes by order, as in the Introduction (p. 56), ✱34·1,
+  on the relative product, is then equivalent to ✱12·11 for every binary function of bounded order. Where it means a
+  matrix, as in ✱12, five propositions together (✱32·11, ✱33·11, ✱33·111, ✱34·1, ✱42·12) give what the axioms give for
+  individuals, for formulas built from membership, relations applied and identity. Both assume that what PM calls
+  predicative is a value of φ!, which PM does not state as a general rule; the first assumes it for every family of
+  formulas within the bound of order, even for families that PM could not write. For classes, with predicative union
+  in place of the relative product, the first result is in substance due to Marcel Crabbé.
 - [docs/PM_RAMIFIED.md](docs/PM_RAMIFIED.md): 36 selected propositions of ✱13 and ✱14, on identity and descriptions. 22
   can still be proved when the axiom is replaced by what it says of the simplest formulas only. The other 14 cannot, if
   their letters stand for functions whose order is not stated. What the 14 have in common is ✱13·101: if x = y, then
@@ -402,8 +403,8 @@ only at a major milestone ([docs/MAINTAINING.md](docs/MAINTAINING.md)).
 - Every PM theorem, and the ✱1–✱5 completeness theorem, reports
   "does not depend on any axioms" under `#print axioms`.
 - An exhaustive check finds that 1,174 declarations in the files listed in
-  [tests/structure_files.txt](tests/structure_files.txt) use Lean's standard axioms, and 40 other
-  declarations (release 16.1.0). None is a PM derivation. The 1,174 include lemmas about structures whose proofs a
+  [tests/structure_files.txt](tests/structure_files.txt) use Lean's standard axioms, and so
+  do 40 others (release 16.1.0). None is a PM derivation. The 1,174 include lemmas about structures whose proofs a
   program uses as patterns for axiom-free derivations. The 40 are 29 compiler-generated lemmas (14 of them for
   the syntax of ✱9's method), an instance for printing formulas with its function, three
   propositional metatheorems, the check theorem that pins one of them, and a general classical

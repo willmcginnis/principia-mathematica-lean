@@ -24,7 +24,7 @@ from common import ROOT, run
 
 # Where the docs give the number of axiom users, and of compiler-generated `injEq` lemmas among them.
 COUNT_CITED = [
-    ("README.md", r"use Lean's standard axioms, and (\d+) other declarations"),
+    ("README.md", r"use Lean's standard axioms, and so do (\d+) others"),
     ("CONTRIBUTING.md", r"still (\d+) declarations using an axiom"),
     ("docs/VERIFICATION.md", r"and lists the (\d+) other declarations that do"),
     ("docs/VERIFICATION.md", r"\*\*(\d+) other declarations:\*\*"),
