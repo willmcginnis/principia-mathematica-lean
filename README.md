@@ -323,7 +323,7 @@ The limits matter as much
 
 The work here is split into three groups that run side by side. Each group is split into subgroups, and each subgroup into chapter-sized or stage-sized tasks. Each task lists the prior work found for it, or says that it has not yet been searched. The full plan, with every task and its status, and the reason each task waits (a dependency or a choice), is in [docs/ROADMAP.md](docs/ROADMAP.md), with the [dependency view](docs/ROADMAP.md#dependency-view).
 
-**Checking underneath.** Checks of these derivations by independent Lean kernels, by Metamath and Rocq checkers and in ZFC, and the verification of the part of Lean's kernel that the derivations use, are planned and tracked on the board of [proof-checking-across-foundations](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#checking-work-for-the-principia-formalization).
+**Checking underneath.** The board of [proof-checking-across-foundations](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#checking-work-for-the-principia-formalization) lists our original plans for independent checks in Lean, Metamath, Rocq and ZFC, and for verifying the part of Lean's kernel that the derivations use. It keeps the tasks' original statuses and links them to its own work.
 <!-- generated:roadmap:end -->
 
 ## Build and check

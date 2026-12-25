@@ -227,7 +227,7 @@ class Roadmap(unittest.TestCase):
         leaves["v1-ext"]["status"] = "in progress"
         self.claims_fail(leaves, "v1-ext: every claim it covers is checked")
 
-    # Checks planned on another board ("tracked_elsewhere"): a sentence with one link, and what is done here.
+    # Plans for checks listed on another board ("tracked_elsewhere"): what it has, one link, and what is done here.
 
     def test_tracked_elsewhere_is_a_sentence_and_a_link(self):
         """The board's address is in the data once; the sentence with its link is on docs/ROADMAP.md and
@@ -246,6 +246,13 @@ class Roadmap(unittest.TestCase):
         self.assertTrue(te["done_here"])
         for x in te["done_here"]:
             self.assertIn(f"- {x['what']}: [{x['where']}](", section)
+
+    def test_help_from_another_board_is_shown(self):
+        """The task that a plan of the companion board would help says so where the page lists what helps a task."""
+        _, leaves, _ = roadmap_chart.load()
+        lf = leaves["x-ml-1"]
+        row = next(l for l in PAGE.read_text(encoding="utf-8").splitlines() if l.startswith(f"| {lf['name']} |"))
+        self.assertEqual(row.split(" | ")[4], "a model of PM's types in ZFC (companion board)")
 
     def test_a_done_here_page_that_is_not_there_fails(self):
         d, leaves, _ = roadmap_chart.load()

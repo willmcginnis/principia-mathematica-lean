@@ -114,11 +114,10 @@ We compiled all four derivations.
 
 </details>
 
-¹ ✱2–✱5 F = 177 proofs that our ledgers record as following PM's proof: 112 use only the propositions PM cites,
-and 65 also need at least one proposition PM does not cite (listed per proof in our ledgers). At the row's
-commit the other 11 were recorded as having no PM proof to follow, because our parsed transcription data had no
+¹ A historical figure. At `27b4f85` we counted 177 proofs of ✱2–✱5 as following PM's. That classification overstated what
+the ledgers establish. They recorded 112 proofs without additional propositions and 65 with them. The other 11 were recorded as having no PM proof to follow, because our parsed transcription data had no
 Dem. lines for them; PM prints a Dem. for each, and they now follow it ([FIDELITY.md](FIDELITY.md)). 112 + 65 + 11 = 188.
-Our ledgers compare citations. Six of the 188 proofs use none of the propositions PM cites
+The ledgers compare citations. Today six of the 188 proofs use none of the propositions PM cites
 ([FIDELITY.md](FIDELITY.md#by-chapter) names them).
 
 ² The project also proves ✱4·8 and ✱4·81, under the names `n_8` and `n_81`. They are not counted, because S goes

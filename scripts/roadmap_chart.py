@@ -349,15 +349,15 @@ def fill_all(obj, facts, where="data"):
 
 
 def elsewhere(d):
-    """data/roadmap.json's "tracked_elsewhere": checks planned and tracked on another repository's board."""
+    """data/roadmap.json's "tracked_elsewhere": plans for checks, listed on another repository's board."""
     return d["tracked_elsewhere"]
 
 
 def elsewhere_sentence(d, linked=True):
-    """The one sentence on that work, with the board's address as a Markdown link, or plain (for a chart)."""
+    """What that board has of that work, with its address as a Markdown link, or plain (for a chart)."""
     te = elsewhere(d)
     board = f"[{te['board']}]({te['url']})" if linked else te["board"]
-    return f"{te['summary']} are planned and tracked on the board of {board}."
+    return f"The board of {board} {te['summary']}"
 
 
 def load(path=DATA):
@@ -617,7 +617,7 @@ def overview(d, leaves, owner, W=900):
     cv.text(M, y, "Roadmap", 24, bold=True)
     intro = (f"{count_words(len(d['groups'])).capitalize()} groups of work run side by side. Each is split into "
              "subgroups and chapter-sized or stage-sized tasks, each with the prior work found for it so far. "
-             "Further checks of the derivations are planned on another repository's board.")
+             "Plans for further checks of the derivations are listed on another repository's board.")
     y = cv.para(M, y + 26, intro, 14, W - 2 * M, "t2") + 20
     colw, gap = (W - 2 * M - 16) / 2, 16
     cards = [("group", gi, g) for gi, g in enumerate(d["groups"])] + [("elsewhere", None, None)]
@@ -1026,6 +1026,12 @@ def names(leaves, ids):
     return ", ".join(leaves[x]["short"] for x in ids) or "nothing"
 
 
+def helped_by(leaves, lf):
+    """The tasks that help one, and the help it would have from work on another board (`helped_elsewhere`)."""
+    out = ([names(leaves, lf["soft_deps"])] if lf["soft_deps"] else []) + lf.get("helped_elsewhere", [])
+    return ", ".join(out) or "nothing"
+
+
 def status_counts(c):
     return ", ".join(f"{c[st]} {st}" for st in ("done", "in progress", "not started") if c[st])
 
@@ -1125,7 +1131,7 @@ def md_tables(d, leaves, owner):
                 if lf.get("claims"):
                     status += ("" if status.endswith(".") else ".") + f" Claims of [PM_CLAIMS.md](PM_CLAIMS.md): {', '.join(lf['claims'])}."
                 out.append(f"| {lf['name']} | {status} | {lf['size']}: {lf['size_reason']} | "
-                           f"{names(leaves, lf['hard_deps'])} | {names(leaves, lf['soft_deps'])} | {order} |")
+                           f"{names(leaves, lf['hard_deps'])} | {helped_by(leaves, lf)} | {order} |")
             out += ["", "Prior work:", ""] + md_prior_work(sg, d.get("sources", {})) + [""]
     out += [md_elsewhere(d), ""]
     return "\n".join(out).rstrip("\n")

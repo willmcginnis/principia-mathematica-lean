@@ -2,8 +2,8 @@
   "meta": {
     "title": "Roadmap: Principia Mathematica in Lean 4",
     "status_source": "Statuses are read from the repository at the commit that contains this file: docs/PROGRESS.md (whose tables name the commit they measure), docs/PM_CLAIMS.md, docs/STAR9_FOUNDATION.md and data/star9f_ledger.json; counts in the notes are cited with {...} and filled in from those files by scripts/roadmap_chart.py. 'in progress' means some of the task's work is in the repository or under way in the companion text audit.",
-    "structure": "Three groups, each split into subgroups, each split into leaves (tasks). A leaf is a chapter-sized or stage-sized task. Checks of the derivations underneath Lean are planned on another repository's board: tracked_elsewhere.",
-    "deps": "hard_deps: leaves whose results this leaf's deliverable needs; these edges are the gates. soft_deps: leaves that help (shared infrastructure, comparisons, experience) but are not needed. Dependencies are on particular leaves, not on whole volumes or phases.",
+    "structure": "Three groups, each split into subgroups, each split into leaves (tasks). A leaf is a chapter-sized or stage-sized task. Plans for checks of the derivations underneath Lean are listed on another repository's board: tracked_elsewhere.",
+    "deps": "hard_deps: leaves whose results this leaf's deliverable needs; these edges are the gates. soft_deps: leaves that help (shared infrastructure, comparisons, experience) but are not needed. Dependencies are on particular leaves, not on whole volumes or phases. helped_elsewhere: help from work on another repository's board, in words.",
     "order": "'by dependency': the task is placed as early as its hard dependencies allow. 'by choice': it is placed later than they require, after the tasks in placed_after, by the maintainer's order of priorities; order_reason says why. The order is a plan and can change.",
     "prior_work": "Prior work is searched for task by task, with several independent search tools whose findings are compared. Each entry has an evidence level: 'measured' (its source was inspected at a pinned commit, given in 'source' as repository, commit and file, with lines where useful; the repositories and their commits are listed once in 'sources'; nothing was built unless said), 'documented' (a paper or README says so; 'cite' gives the place where one is recorded), 'unverified' (reported, not checked), or 'from memory' (listed before the search reached this task). 'effect' says what the search found it good for: reuse (licensed code or data to import or depend on), ideas (read it, write our own), check against (an independent result to compare with), nothing found, or not yet searched. 'Not found' means not found by the searches so far, not that nothing exists. Code is never copied from unlicensed sources.",
     "sizes": "S: days to a few weeks; M: weeks to a few months; L: several months or more.",
@@ -84,9 +84,9 @@
     }
   ],
   "tracked_elsewhere": {
-    "what": "Checks of this repository's derivations that are planned and tracked on another repository's board: their name, what they are, the board and its address, and what this repository has done of them, each with the page that documents it.",
+    "what": "Checks of this repository's derivations that are listed on another repository's board: their name, what the board has, the board and its address, and what this repository has done of them, each with the page that documents it.",
     "name": "Checking underneath",
-    "summary": "Checks of these derivations by independent Lean kernels, by Metamath and Rocq checkers and in ZFC, and the verification of the part of Lean's kernel that the derivations use,",
+    "summary": "lists our original plans for independent checks in Lean, Metamath, Rocq and ZFC, and for verifying the part of Lean's kernel that the derivations use. It keeps the tasks' original statuses and links them to its own work.",
     "board": "proof-checking-across-foundations",
     "url": "https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#checking-work-for-the-principia-formalization",
     "done_here": [
@@ -1774,11 +1774,14 @@
               "size": "M",
               "size_reason": "The first bridge, with the package: theorems about the collapse model's denotations; typical ambiguity as a family of bridges that commute with type raising.",
               "status": "not started",
-              "status_note": "A semantic agreement, not a conservativity result about the proof system, and labelled so. Bridges start at ✱100, where PM's cardinals start, and go through the collapse model, which already reads function types as Lean function spaces, so reading classes there is part of this bridge. They live in a separate package that depends on Mathlib, because the core depends on nothing. A model of PM's types in ZFC, planned on the companion board, would help.",
+              "status_note": "A semantic agreement, not a conservativity result about the proof system, and labelled so. Bridges start at ✱100, where PM's cardinals start, and go through the collapse model, which already reads function types as Lean function spaces, so reading classes there is part of this bridge. They live in a separate package that depends on Mathlib, because the core depends on nothing.",
               "hard_deps": [
                 "v2-100-126"
               ],
               "soft_deps": [],
+              "helped_elsewhere": [
+                "a model of PM's types in ZFC (companion board)"
+              ],
               "order": "by dependency",
               "prior_work": {
                 "effect": [

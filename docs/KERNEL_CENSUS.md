@@ -202,7 +202,7 @@ What can be said statically: every derivation is a proof (`Thm`, `QThm` and `Thm
 proof irrelevance *may* apply anywhere in them. The structure-like types and the K-like recursors in the
 closure are listed, so the places where structure eta and K *may* apply are known. Counting the actual
 uses needs an instrumented kernel: an instrumented independent checker that counts what this census
-cannot is planned on the board of
+cannot is among the plans listed on the board of
 [proof-checking-across-foundations](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#other-checking-work)
 ([ROADMAP.md](ROADMAP.md#tracked-elsewhere)).
 

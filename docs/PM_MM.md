@@ -4,7 +4,7 @@
 Vol. I, 1910): PM's own primitive propositions, rule and definitions, and no `set.mm`. Each of its
 theorems is written mechanically from the Lean proof term of the theorem of the same name, so a Metamath
 verifier, a program that shares nothing with Lean, checks the same derivations again. It is not
-built from a finite propositional core; such a pm.mm is planned on the board of
+built from a finite propositional core; such a pm.mm is among the plans listed on the board of
 `proof-checking-across-foundations` ([ROADMAP.md](ROADMAP.md#tracked-elsewhere)). Its subject is the first
 subject of that project (§ "Status").
 `metamath/pm-unfolded.mm`, written by the same exporter in the same run, has the same theorems
@@ -29,7 +29,8 @@ theorem's axioms; a check of pm.mm as committed at 7c9b1fa, by `proof-checking-a
 its own scripts and those six verifiers, gave the verdicts it expected (§ "Checking it").
 
 The derivations are those of this repository's Lean files at the source commit the index names, where no
-Lean file but the exporter (`scripts/pm_mm/ExportDerivations.lean`) differs from e17bcd9, not of 6b95af9:
+Lean file but the exporter (`scripts/pm_mm/ExportDerivations.lean`) differs from e17bcd9, but for comments in
+`PM/Replay.lean`, not of 6b95af9:
 the statements of all 193 are the same at both, and 20 proofs differ (commit 1b3c4e6 rewrote them to
 follow PM's lines): t2_08, t2_32, t2_38, t2_521, t2_56, t2_68, t3_27, t3_31, t4_1, t4_13, t4_21, t4_25,
 t4_3, t4_31, t4_33, t4_64, t4_8, t4_81, t5_25, t5_4 (measured by running the exporter on a

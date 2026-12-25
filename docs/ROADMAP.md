@@ -35,7 +35,7 @@ The work here is in three **groups** that run side by side:
    proofs come back to be checked here.
 3. **Results about PM**: adequacy, incompleteness, the finitist audit, WKL₀ and decision procedures.
 
-Further checks of the derivations, underneath Lean, are planned on another repository's board: see
+Plans for further checks of the derivations, underneath Lean, are listed on another repository's board: see
 [Tracked elsewhere](#tracked-elsewhere). What this repository has done of them is documented here.
 
 Each group is split into **subgroups**, and each subgroup into **tasks** the size of a chapter block or of
@@ -226,7 +226,7 @@ Prior work:
 
 | Task | Status | Size | Needs | Helped by | Order |
 |---|---|---|---|---|---|
-| Cardinal arithmetic (✱100–✱126) agrees with Mathlib's Nat and Cardinal | not started. A semantic agreement, not a conservativity result about the proof system, and labelled so. Bridges start at ✱100, where PM's cardinals start, and go through the collapse model, which already reads function types as Lean function spaces, so reading classes there is part of this bridge. They live in a separate package that depends on Mathlib, because the core depends on nothing. A model of PM's types in ZFC, planned on the companion board, would help. | M: The first bridge, with the package: theorems about the collapse model's denotations; typical ambiguity as a family of bridges that commute with type raising. | ✱100–✱126 | nothing | by dependency |
+| Cardinal arithmetic (✱100–✱126) agrees with Mathlib's Nat and Cardinal | not started. A semantic agreement, not a conservativity result about the proof system, and labelled so. Bridges start at ✱100, where PM's cardinals start, and go through the collapse model, which already reads function types as Lean function spaces, so reading classes there is part of this bridge. They live in a separate package that depends on Mathlib, because the core depends on nothing. | M: The first bridge, with the package: theorems about the collapse model's denotations; typical ambiguity as a family of bridges that commute with type raising. | ✱100–✱126 | a model of PM's types in ZFC (companion board) | by dependency |
 | Relation-numbers (✱150–✱186) agree with Mathlib's order types, and with Ordinal for well-orders | not started | M: PM's relation-numbers cover relations that are not well-orders; Mathlib's Ordinal covers well-orders only. | ✱150–✱186, Mathlib: cardinals | nothing | by dependency |
 | Series, ordinals and real numbers (Vol III) agree with Mathlib | not started | M: Order types, ordinals and PM's reals mapped to Mathlib's; the last step is easy once a complete ordered field is in hand. | ✱250–✱276, ✱300–✱375, Mathlib: cardinals | Mathlib: relation-numbers | by dependency |
 
@@ -349,7 +349,7 @@ Prior work:
 
 ### Tracked elsewhere
 
-**Checking underneath.** Checks of these derivations by independent Lean kernels, by Metamath and Rocq checkers and in ZFC, and the verification of the part of Lean's kernel that the derivations use, are planned and tracked on the board of [proof-checking-across-foundations](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#checking-work-for-the-principia-formalization).
+**Checking underneath.** The board of [proof-checking-across-foundations](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#checking-work-for-the-principia-formalization) lists our original plans for independent checks in Lean, Metamath, Rocq and ZFC, and for verifying the part of Lean's kernel that the derivations use. It keeps the tasks' original statuses and links them to its own work.
 
 The prior work found for the tasks planned there is on [this page as it stood when they moved to that board](https://github.com/willmcginnis/principia-mathematica-lean/blob/e17bcd9/docs/ROADMAP.md#2-checking-underneath).
 
@@ -559,7 +559,7 @@ proofs. Flypitch, in Lean 3, proves its encoded ZFC consistent
 ([`ZFC_is_consistent`](https://github.com/flypitch/flypitch/blob/d72904c17fbb874f01ffe168667ba12663a7b853/src/summary.lean#L77)).
 Metalean, in Lean 4, proves an idealized form of Lean's type theory consistent, assuming ω inaccessible cardinals
 ([`consistency`](https://github.com/intgrah/metalean/blob/2172d5a20f65229e262c915ca1fbaec70c9124d4/Metalean/SetSemantics/Consistency/Main.lean#L42)).
-Neither was built here. Checking them again is planned on the companion board ([Tracked elsewhere](#tracked-elsewhere)).
+Neither was built here. Checking them again is among the plans listed on the companion board ([Tracked elsewhere](#tracked-elsewhere)).
 
 A model of Lean's type theory is a model of a calculus; it does not verify the program that checks proofs.
 That is the separate work on Lean's kernel.
@@ -567,12 +567,13 @@ That is the separate work on Lean's kernel.
 **Lean's kernel.** Two kernels other than Lean's, con-leche (`--verified`) and nanoda, re-check an export of the
 library and the pinned statements, Lean's core library included, in `tests/run_all.sh` and in
 `scripts/release_check.sh` ([VERIFICATION.md](VERIFICATION.md#external-checkers)). Con-leche has a
-machine-checked theorem that every environment it accepts has a set model. CI runs `tests/run_all.sh` on every
+machine-checked theorem that, under its stated set-theoretic assumptions, every environment it accepts in verified mode has a
+model. CI runs `tests/run_all.sh` on every
 push with `SKIP_EXTERNAL=1`, which leaves these two checkers out; they are run by hand, with either script or on
 their own. Releases 1.0.0 to 4.0.0 were pushed without a passing run of `scripts/release_check.sh`; from 5.0.0
 on, a release is pushed only after that script has passed on the commit pushed. Which features of Lean's kernel
 this project uses is in the census ([KERNEL_CENSUS.md](KERNEL_CENSUS.md)). Checkers of other families, and a
-review of what con-leche's theorem covers, are planned on the companion board
+review of what con-leche's theorem covers, are among the plans listed on the companion board
 ([Tracked elsewhere](#tracked-elsewhere)).
 
 Two things can be re-checked, and they differ. The PM theorems (✱2–✱5, ✱9–✱25, ✱30–✱38, ✱40–✱43 and ✱50–✱56, ✱9 by its
@@ -588,7 +589,7 @@ export at release 3.0.0 (`11fd166`; [VERIFICATION.md](VERIFICATION.md#external-c
 Mathlib is not used, and is not part of either.
 
 **What a model of the fragment has to cover.** Grounding the fragment of Lean that the derivations use in set
-theory is planned on the companion board ([Tracked elsewhere](#tracked-elsewhere)). Such a model has
+theory is among the plans listed on the companion board ([Tracked elsewhere](#tracked-elsewhere)). Such a model has
 to cover the types and universe levels that occur in the fragment. Measured on `8dbf6e2` by
 `scripts/kernel_census/type_as_term.lean`, over the kernel census's 1,289 derivation theorems and their
 closure of 2,727 constants, with every universe parameter set to zero (a syntactic measurement, not a
@@ -689,7 +690,7 @@ Out of scope:
   [PRINCIPLES.md](PRINCIPLES.md) §8).
 - Lean as a whole, beyond the kernel fragment this project exercises (not features or library axioms it
   does not use): of that fragment, this repository records the census and the external re-check.
-  Verification of the fragment is planned on the companion board ([Tracked elsewhere](#tracked-elsewhere)).
+  Verification of the fragment is among the plans listed on the companion board ([Tracked elsewhere](#tracked-elsewhere)).
 
 ## Where the prior work was read
 

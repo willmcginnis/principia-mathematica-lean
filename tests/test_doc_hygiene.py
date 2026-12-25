@@ -501,7 +501,7 @@ class DocHygiene(unittest.TestCase):
         """A date in a heading, a sentence, a list item, a range or a month-name form is found in Markdown, and
         in a Python comment or docstring, a shell or workflow comment and a Lean docstring; so are a month with
         a year, an abbreviated month and a year with a month, a day with an ordinal suffix, a date broken across
-        a line break within a paragraph, a date in a generated region outside the frozen copy, a code span that
+        a line break within a paragraph, a date in a generated region, "Tracked elsewhere" included, a code span that
         holds only a date (in a heading or a sentence), a second date on a line marked `source-date`, a date
         on a line that names the marker without the comment or holds it inside a code span broken across a
         line break, a date in a quotation broken across its lines, and dated rows that are not a table's (the
@@ -581,14 +581,13 @@ class DocHygiene(unittest.TestCase):
                 self.assertTrue(prose_dates(lean.split("\n"), "x.lean", markdown=False))
 
     def test_allowed_dates_pass(self):
-        """A date in a table row, fenced or inline code, the frozen generated section, the decisions log, a
+        """A date in a table row, fenced or inline code, the decisions log, a
         link's destination, a URL or on a marked line passes (one date on a marked line, in any form); so do
         years, year ranges of the printings, proposition numbers, page ranges, versions, times and words that
         begin like a month's abbreviation; so does a date in a Python string literal, which is code, not a
         comment; so do a table without outer pipes, a table's row with fewer cells and no pipe, a table in a
         quotation, worked examples in inline code (a code span holding more than a date, also when broken
-        across a line break), a date beside a heading level below the frozen copy's, and the frozen copy
-        itself. The files the check does not read pass although a dated text in their place would fail
+        across a line break). The files the check does not read pass although a dated text in their place would fail
         elsewhere."""
         for fine in ["| Project | Measured |\n|---|---|\n| ours | 2026-10-12, `27b4f85` |",
                      "| Project | Measured |\n|---|---|\n| ours | October 2026, Oct 15, 2026, 2026-10 |",
