@@ -756,8 +756,8 @@ theorem q73_51 [Reducibility S] {α : Sym V (.cls k)} (hα : QThm S (symGiven α
   qsimOf (qimgCorrIn (qrelRelata R) hα (qsyl (QL.t3_26 _ _) (qrelataOne1 R))
       (qsyl (QL.t3_27 _ _) (qrelDom.imp R (qextSubR α))))
 /-- ✱73·511 `⊢ : R ∈ Cls → 1 . α ⊂ ᗡ'R . ⊃ . R⃗''α sm α` [✱73·51 with R̆ for R . ✱71·211 . ✱33·2 . ✱32·241] The print
-    has β for the first α. The authors correct it in a list of errata, and the corrected statement stands here. The
-    lines of ✱73·51, with ✱72·71 for ✱72·7. α has the premise that some φ! gives it, which PM does not print
+    has β for the first α, and is false so (`check_star73_511_as_printed`). The authors correct it in a list of errata, and
+    the corrected statement stands here. The lines of ✱73·51, with ✱72·71 for ✱72·7. α has the premise that some φ! gives it, which PM does not print
     (`not_qthm_star73_511_without_given`). -/
 theorem q73_511 [Reducibility S] {α : Sym V (.cls l)} (hα : QThm S (symGiven α)) : QThm S
     (imp (QF.and (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symDesc (ᗡₖ ʻₖ R) fun γ => α ⊂ₖ γ)) (symHolds (R⃗ₖ ʻʻₖ α) 𝐬𝐦ₖ α)) :=

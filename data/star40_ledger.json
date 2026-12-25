@@ -4904,7 +4904,7 @@
    "*40.62",
    "*40.6"
   ],
-  "note": "the three arrows that the print has wrong in the Dem. (p. 329) are corrected in \"Additional Errata to Volume I\"; P is any Lean function; takes [Reducibility S]",
+  "note": "the three arrows that the print has wrong in the Dem. (p. 329) are corrected in \"Additional Errata to Volume I\"; line (1) is false as printed (check_star40_69_line_1); P is any Lean function; takes [Reducibility S]",
   "fidelity": "pm-lines+extra",
   "pm_text": "dem",
   "tacit": [

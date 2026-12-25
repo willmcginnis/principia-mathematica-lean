@@ -126,7 +126,8 @@ compiler's `_unsafe_rec` copies). Each module is in exactly one group. The lists
   Star60–Star62, Star70–Star74, Star80–Star85, MixedRelations, Kinds, KindCalculus, KindRelations, KindProducts, KindUnits, KindCouples, KindPairs,
   KindPairClasses, KindParts, KindReferents, KindSides, KindImages, KindLimits,
   KindCorrelates, KindSubrelations, KindLimitSums, KindRemainders, KindProductSteps, KindProductMaps,
-  KindTypeClasses, KindSelectedClasses, KindExclusiveImages, KindRelationSums, KindCoupleClasses, KindSubclassSelections, Chain) and ✱9 by its own method
+  KindTypeClasses, KindSelectedClasses, KindExclusiveImages, KindRelationSums, KindCoupleClasses, KindSubclassSelections, Chain), AsPrinted (the printed
+  formulas that are refuted) and ✱9 by its own method
   (Found9/Base, Star9, Star9_31Printed, Switch, Exch, Simul, Drinker, SimulDrinker).
 - **(f) The foundations:** the syntaxes and proof systems the derivations are built in (Basic, Quant,
   Rules/Reducibility, Rules/Comprehension, Found9/Syntax, Found9/System). These files also hold soundness

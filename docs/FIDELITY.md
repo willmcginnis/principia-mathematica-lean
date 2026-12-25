@@ -63,6 +63,12 @@ moves PM leaves unstated, each with its kind (`glue_kind`):
 is in a chain of implications (✱2·31, pp. 109–110; Introduction p. 9). `PM/Chain.lean`'s header gives these
 passages.
 
+**A hypothesis carried along a chain.** PM explains "a . ⊃ . b . ⊃ . c" as the assertions a ⊃ b and b ⊃ c (✱2·31, pp. 109–110). In
+some chains that begin with "Hp . ⊃" a link holds under Hp and not by itself. At ✱37·68, ✱40·42 and ✱40·45 PM writes Hp in the
+reference of such a step. At ✱30·41 (2), ✱60·38 (4) and ✱71·58 (2) it cites an earlier line that has Hp, and at ✱37·353, ✱37·69,
+✱62·51 and ✱71·53 it does neither. These last two lists have eight links in seven Dem.s, since ✱71·53 has two. We understand these
+links as retaining Hp. This is an interpretation of the proofs, beyond the chain convention of ✱2·31. The list may be incomplete.
+
 The `fidelity` field counts chain glue as tacit and the other glue as extra. So `extra_used` lists neither
 chain glue nor a step in the row's `tacit` list; `data/fidelity_counts.py` reports any row that does.
 
@@ -833,7 +839,7 @@ the proposition before it with the two sides of the relation interchanged, and t
   subscripts are β and γ alone, so that the right member is about one x and one z. From left to right the equivalence holds, and the
   Dem. uses it so, and goes through. From right to left it fails for some κ, R, x and z (`check_star74_84_line_3`, given a thing of
   the type). With x and z among the subscripts it would hold both ways. Whether this is a slip or a short way of writing is for the
-  reader to judge.
+  reader to judge. It is among the 25 counted [below](#what-the-proofs-found-in-the-text), read as it is printed.
 - **Three references** of the Dem.s, and one of a hint, are to another number than the step needs: at ✱74·71, ✱74·8, ✱74·82 and
   ✱74·84 ([below](#what-the-proofs-found-in-the-text)). The proofs here use the numbers that are needed, and the rows say so.
 - **✱74·774, line (1),** has R̆ ∈ Cls → 1, by ✱71·166. That is true (`check_star74_774_line_1`), but ✱74·71, by which line (3)
@@ -1616,10 +1622,18 @@ Which theorem needs which rule is in [VERIFICATION.md](VERIFICATION.md).
 
 ## What the proofs found in the text
 
-Following PM's lines line by line turned up the points below, except for the reused letter in ✱10·23,
-which Neo-Principia's audit identified, and the two points at ✱35·89, found earlier by comparison
-([below](#found-in-the-text-by-comparison-not-by-a-proof)). The errata themselves are kept in the
-[text audit](https://github.com/willmcginnis/principia-mathematica-text-audit).
+The notes below record differences from the print, slips of the print, and earlier corrections where known. Many turned up in
+following PM's lines. The reused letter in ✱10·23 was identified by Neo-Principia's audit, and the two points at ✱35·89 were found
+earlier by comparison ([below](#found-in-the-text-by-comparison-not-by-a-proof)). The errata themselves are kept in the [text
+audit](https://github.com/willmcginnis/principia-mathematica-text-audit).
+
+**False formulas in the print.** We examine 25 propositions of ✱14 to ✱85 in the 1910 print. In twelve the statement is false, and in
+eleven a line of the Dem. (at ✱20·703 if two different predicative functions can have one extension). At ✱34·6 a step between lines
+fails, taken alone. At ✱34·12 the printed braces lack z; read as constant in z, the equality is false. Not counted: later chapters,
+and what wants only "Hp" or a dot. The authors' errata correct nine, the second edition four more, which Linsky (2011, p. 25) lists
+among Boskovitz's suggestions. Eleven stand in both; ✱14·111 is still false. A language model's list was the lead; the page images
+decided. All 25 are proved as stated or corrected, some with further premises. List: PM/AsPrinted.lean (19), ✱82 to ✱85 below (5),
+✱74·84.
 
 - **✱1·4.** Gutenberg #78050 has `p ∨ q . ⊃ . p ∨ p`; the 1910 print has `q ∨ p`. The transcribed form
   is not a theorem: it is false when p is false and q is true, and the system is sound
@@ -1646,8 +1660,8 @@ which Neo-Principia's audit identified, and the two points at ✱35·89, found e
   pointed ∨ in both, distinct from the rounded ∪ of ✱22·86 and ✱22·87, so the transcription follows the
   print and this is a slip of the print, not of the transcription. The statements are formalized with ∪
   (`PM/Star22.lean`), a repair recorded in their docstrings and ledger rows: a disjunction of two classes
-  is not a formula. The second edition prints the same: ∨ in ✱22·84 and ✱22·85, ∪ in ✱22·86 and ✱22·87
-  (p. 211 of the 1963 impression described below).
+  is not a formula. We found no published erratum for them. The second edition prints the same: ∨ in ✱22·84 and ✱22·85, ∪ in
+  ✱22·86 and ✱22·87 (p. 211 of the 1963 impression described below).
 - **Apparent slips in the 1910 print itself** (the ebook follows the print):
   - ✱4·32 (p. 123): line (1) cites ✱4·12 for a step that is in fact ✱2·03 taken both ways. Awaiting a
     human check. The second edition prints the same line (p. 118).
@@ -1671,11 +1685,30 @@ which Neo-Principia's audit identified, and the two points at ✱35·89, found e
   the [✱10·11] and [✱10·21] steps between (1) and (2) as one (`q10_11_21`), so the line is not written
   out in Lean, whose binders keep the two variables apart. The published erratum to ✱10·23 corrects its
   enunciation in the summary on p. 144, not this proof.
+- **✱14·111** (p. 184), the last line of the Dem. The print has `φx . ≡ₓ . x = c : ψx . ≡ₓ . x = c`, with x = c twice, and the
+  line is false so: for two different terms p and q, take x = p for φx, x = q for ψx, and `b = p . c = q` for f(b, c)
+  (`check_star14_111_last_line`). The first x = c of the line must be x = b. The "Additional Errata to Volume I" (Vol II, 1912, p.
+  [viii]) say: last line of Dem., for second "x = c" read "x = b". Counted from the beginning of the Dem. that is the right place.
+  Counted within the line it is not, and the second edition (1925, p. 176) changes it there, which leaves the line false
+  (`check_star14_111_second_edition`). `q14_111` has x = b in the first. Landini ("Typos of *Principia Mathematica*", *History and
+  Philosophy of Logic* 34, 2013, pp. 7 to 10 of the article) holds that ✱14·21 has false instances in PM's own language, and
+  ✱14·18 and ✱14·22 where contexts that are not truth-functional are allowed, for want of a mark of scope. That is another matter
+  than a misprint, and is not treated here.
+- **✱20·703** (p. 208), line (2) of the Dem. The print has g!{φ!ẑ, ψ!ẑ} on the right, functions where the statement and line (3)
+  have the classes ẑ(φ!z) and ẑ(ψ!z). So printed, the line fails for some f and g, if there are two different predicative
+  functions with the same extension (`check_star20_703_line_2`). The witness in Lean is `u = φ` for f(u, v), and `u = φ . v = φ`,
+  which has both arguments, serves as well: at χ and φ the classes have it through φ and φ, and g! has not. With the classes the
+  line holds (`check_star20_703_line_2_mended`). The second edition prints it as here (1925, p. 198), and we found no published
+  erratum for it.
+- **✱20·111** (p. 200), line (1) of the Dem.: the print has ẑ(φ!x) twice, for ẑ(φ!z). The second edition has the same (1925, p. 191).
+- **✱21·111** (p. 213), the hypothesis: the print has g{φ!(x, y)}, without the circumflexes that f{φ!(x̂, ŷ)} has. The argument of g is a
+  function, and φ!(x, y) is none, so that the formula has no meaning. g{φ!(x̂, ŷ)} is read. The second edition has the same
+  (1925, p. 202), and we found no published erratum for it.
 - **✱23·02** (p. 226). The print has `R ∩̇ S = x̂ŷ(xRy . xSy)`; Gutenberg #78050 drops the R. The print is
   followed (`QF.relInter`, PM/Star23.lean). It is on the text audit's Vol I list, checked against
   the scan.
 - **✱23·81** (p. 228), checked against the scan: the 1910 print has
-  `R ⪽ S . ≡ . ∸R ⪽ ∸S`, which is not a theorem (it fails when R is empty and S is not). The ebook applies
+  `R ⪽ S . ≡ . ∸R ⪽ ∸S`, which is false (it fails for Λ̇ and V̇: `check_star23_81_as_printed`). The ebook applies
   a correction, `R ⪽ S . ≡ . ∸S ⪽ ∸R`, the analogue of ✱22·81, and that is the statement proved. The
   correction was published by Whitehead and Russell in Vol II and is applied in the Gutenberg
   transcription: Whitehead and Russell's own "Additional Errata to Volume I", printed in Vol II (1912),
@@ -1687,7 +1720,7 @@ which Neo-Principia's audit identified, and the two points at ✱35·89, found e
   follows p. vii (DjVu page 13), and the next printed number, x, is on DjVu page 16. The Errata page bound
   into the 1910 print of Vol I (the Vol I scan, DjVu page 15) has no entry for p. 228; the Vol I ebook's
   Transcriber's Note says "All items in the Errata, from all three volumes, have been added and corrected
-  accordingly."
+  accordingly." The second edition has the corrected form (1925, p. 214).
 - **✱23·45** (p. 227). The print has `R ⪽ S . R ⪽ T . ⊃ . R ⪽ S ∩̇ T`, an implication, where its analogue
   ✱22·45 (p. 221) has ≡. Checked against the scan; the ebook follows the print, so this is not
   a transcription error. The statement follows the print (`q23_45`). The equivalence is proved as a variant,
@@ -1697,14 +1730,16 @@ which Neo-Principia's audit identified, and the two points at ✱35·89, found e
   analogue. The transcription leaves out none of the 70 propositions. The statements follow the print at
   ✱25·47 (the transcription's brackets `(P ∩̇ Q)` are not printed; no change to the statement) and ✱25·56
   (`∃̇!(R ⊍ S)`, bracketed), both on the text audit's Vol I list. At ✱25·37 and ✱25·412
-  (p. 242) the 1910 print has `xRy . zRw` and the hypothesis `R ⪽ Q`, neither a theorem (✱25·37 fails when
-  S = Λ̇ and R is not null; ✱25·412 fails when Q = R = Λ̇ and P = S = V̇, its printed hypothesis not
-  mentioning the S of its conclusion). The ebook applies corrections, `xRy . zSw` and `S ⪽ Q`, the
+  (p. 242) the 1910 print has `xRy . zRw` and the hypothesis `R ⪽ Q`, and both propositions are false so
+  (✱25·37 fails for R = V̇ and S = Λ̇, `check_star25_37_as_printed`; ✱25·412 fails for Q = R = Λ̇ and
+  P = S = V̇, `check_star25_412_as_printed`, its printed hypothesis not mentioning the S of its
+  conclusion). The ebook applies corrections, `xRy . zSw` and `S ⪽ Q`, the
   analogues of ✱24·37 and ✱24·412, and those are the statements proved, as at ✱23·81. As there, the
   corrections were published by Whitehead and Russell in Vol II and are applied in the Gutenberg
   transcription: Whitehead and Russell's own "Additional Errata to Volume I", printed in Vol II (1912),
   p. [viii], change `zRw` to `zSw` at ✱25·37 and `R` to `S` at ✱25·412 (both p. 242; checked as described
-  at ✱23·81). The Errata page bound into the 1910 print has no entry for p. 242. ✱25·313 is printed
+  at ✱23·81). The Errata page bound into the 1910 print has no entry for p. 242. The second edition has both
+  corrected (1925, p. 229). ✱25·313 is printed
   `R ∩̇ S = Λ̇ . ≡ . R ∸ S = R`, the identity turned from ✱24·313's α = α − β; it is formalized as printed.
 - **✱30** (pp. 245–250), each numbered statement checked against the 1910 scan. The transcription has ∃!R'y
   for the print's E!R'y at ✱30·12, ✱30·13, ✱30·14, ✱30·141, ✱30·142 and ✱30·18 (p. 248), and in the summary at
@@ -1739,9 +1774,11 @@ without the sign ⊢, is taken as an assertion. The notes in full:
   - after ✱32·35 (p. 259), "The proofs of the above propositions are similar to that of ✱32·2" is corrected to
     ✱32·3 by Whitehead and Russell's "Additional Errata to Volume I" (Vol II, 1912, p. [viii]); the transcription
     applies the correction, and the rows take ✱32·3 as the reference.
-  - ✱32·24 (p. 258): the lines of the Dem. that cite ✱32·101 and ✱32·211 have αR⃖x and α(gs'R)x, where the variable is
-    the y of the two lines before (x is apparent in x̂(yRx)). Neither that list nor the Errata page bound into
-    Vol I has an entry for it, and the transcription follows the print. Awaiting a human check.
+  - ✱32·24 (p. 258): the lines of the Dem. that cite ✱32·101 and ✱32·211 have αR⃖x and α(gs'R)x, where the variable is the y of
+    the two lines before (x is apparent in x̂(yRx)). With x the step that cites ✱32·101 fails, and so does the equivalence of the
+    third member of (1) and the last: take I for R, Λ for x, V for y and ι'V for α (`check_star32_24_line_1`). The final step,
+    which cites ✱32·211, holds. The second edition prints them in the same way (1925, p. 245). Neither that list nor the Errata
+    page bound into Vol I has an entry for it, and the transcription follows the print. Awaiting a human check.
   - ✱32·41 (p. 259): the Dem. cites ✱32·18·181 for R⃗'y = S⃗'y; the proof here uses ✱32·18 alone, ✱32·181 being about R⃖.
 - **✱33** (pp. 260–268), each numbered statement checked against the 1910 scan. The transcription has β̂ for the
   print's second β in ✱33·02 (p. 262), and leaves out "α =" in the second members of ✱33·61 and ✱33·62 (p. 268; both
@@ -1753,7 +1790,8 @@ without the sign ⊢, is taken as an assertion. The notes in full:
     R ∩̇ S = Λ, each without the dot of V̇ or Λ̇. D' takes a relation, and V and Λ are classes, so the statements here
     have V̇ and Λ̇. The Errata page bound into Vol I corrects Λ to Λ̇ on p. 218 and says that "owing to brittleness
     of the type, the same error is liable to occur elsewhere". Neither it nor the "Additional Errata" has an
-    entry for these places, and the transcription follows the print. Awaiting a human check.
+    entry for these places, and the transcription follows the print. The second edition has the dots at all of them (1925, pp. 252
+    and 253). Awaiting a human check.
   - Citations that are not the step taken here, for which neither the Errata page of Vol I nor the "Additional
     Errata" has an entry: ✱33·125 (p. 263) cites ✱32·123, a number ✱32 does not have (✱33·122 is used); ✱33·25
     (p. 264) cites ✱21·33 twice, where ✱23·33 and ✱22·33 are used; ✱33·263 (p. 265) cites ✱23·1 on its last
@@ -1766,13 +1804,19 @@ without the sign ⊢, is taken as an assertion. The notes in full:
   line (2) of ✱34·34, and two inverted commas on the first line of ✱34·7. It puts ✱34·5 on p. 275; in the print it stands
   at the foot of p. 274. In the print itself:
   - ✱34·6 (p. 275) has `(∃z) . xRz . zSy : (∃z) . xSz . zSy` on the fourth line of the Dem. The "Additional Errata" read R for its
-    first S: `(∃z) . xRz . zRy`. The transcription applies the correction, and the proof follows it.
-  - ✱34·12 (p. 270) has S⃗'x where ✱34·11, which its hint cites, has S⃗'z, so that the braces after x̂ẑ do not contain
-    z. The statement here has S⃗'z.
+    first S: `(∃z) . xRz . zRy`. The transcription applies the correction, and the proof follows it. As it is printed, the line is
+    true, since it follows from the one before, but it does not give the next one, xR²y . xS²y (`check_star34_6_fourth_line`). The
+    second edition has the correction (1925, p. 262).
+  - ✱34·12 (p. 270) has S⃗'x where ✱34·11, which its hint cites, has S⃗'z, so that the braces after x̂ẑ do not contain z. PM's
+    "φ(x, y)" is a proposition that contains both variables (✱11, p. 157), and ✱21·01 (p. 211) puts such a one after x̂ŷ. The
+    statement here has S⃗'z. Read as constant in z, the printed equality is false: take Λ ↓ Λ for R and Λ ↓ V for S
+    (`check_star34_12_as_printed`). The second edition prints it in the same way (1925, p. 257).
   - ✱34·301, ✱34·32 (twice) and the last line of the Dem. of ✱34·302 (all p. 272) have Λ without the dot of Λ̇ for the null
     relation; the statements here have Λ̇. What the Errata page bound into Vol I says of Λ and Λ̇, quoted at ✱33 above,
-    bears on these too.
-  - ✱34·36 (p. 273): line (2) of the Dem. ends `z ∈ ᗡ'P`, where the statement has ᗡ'Q; the proof here gives ᗡ'Q.
+    bears on these too. The second edition has Λ̇ in all of them (1925, p. 259).
+  - ✱34·36 (p. 273): line (2) of the Dem. ends `z ∈ ᗡ'P`, where the statement has ᗡ'Q; the proof here gives ᗡ'Q. With ᗡ'P the line is
+    false: take Λ ↓ Λ for P, Λ ↓ V for Q and V for z (`check_star34_36_line_2`). The second edition prints it in the same way (1925,
+    p. 260).
   - Citations: ✱34·34 (p. 273) cites ✱11·2 . ✱10·1·41 on its second line, where ✱10·41 is about (x) . φx . ∨ . (x) . ψx and the step
     is on a product (the proof here uses ✱10·14); ✱34·37 (p. 274) cites ✱33·161, D'R ⊂ C'R . ᗡ'R ⊂ C'R, where the proof here uses
     ✱33·16; ✱34·51 (p. 275) cites ✱11·2, about (x, y), for a step on (∃w, z), which is ✱11·23.
@@ -1786,10 +1830,12 @@ without the sign ⊢, is taken as an assertion. The notes in full:
   x{∸(α ↑ β)}y on the first line of ✱35·831 (p. 287), and the brackets of ∼(∃!β) on the last line of ✱35·89 (p. 289). In the print
   itself:
   - ✱35·89 (p. 289) has (β ↑ γ) for the second member of its first identity. The "Additional Errata" read α ↑ γ. The
-    transcription applies the correction, and the statement here has it.
+    transcription applies the correction, and the statement here has it. As it is printed, the first identity is false for α = Λ and
+    β = γ = V (`check_star35_89_as_printed`). The second edition has the correction (1925, p. 275).
   - ✱35·9 (p. 289): (1) of the Dem. has D'(α ↑ α) = α twice, where ✱35·86, which it cites, gives ᗡ'(α ↑ α) = α; so has the
-    transcription.
-  - ✱35·832 (p. 288) has no sign of assertion; it is asserted here, and its hint is followed.
+    transcription. The second edition has ᗡ'(α ↑ α) for the second (1925, p. 275).
+  - ✱35·832 (p. 288) has no sign of assertion; it is asserted here, and its hint is followed. The second edition has the sign
+    (1925, p. 274).
   - A citation: ✱35·881 (p. 288) cites ✱4·73, q . ⊃ : p . ≡ . p . q, for the step from xRz . ⊃ . z ∈ α to xRz . ≡ . xRz . z ∈ α, which is
     ✱4·71. The transcription follows the print.
   - Dots: in ✱35·22's Dem. (p. 281) the line of ✱10·35 ends in one dot where the two lines above it have a colon, and
@@ -1817,8 +1863,11 @@ without the sign ⊢, is taken as an assertion. The notes in full:
   - ✱37·354 (p. 303) has "⊢ ." where ✱37·353 and ✱37·355, of the same form, have "⊢ :". The statement is not affected.
   - ✱37·38 (p. 303) has the arrow over R only, with ² after it. It is read as the arrow of R², (R²)⃗'x = R''R⃗'x, which is what
     its hint, ✱37·3, gives; (R⃗)² is not significant, since R⃗ relates classes to terms.
-  - ✱37·67 (p. 308): line (3) of the Dem. has x = (R | S)'γ and x = R'S'γ, where z ∈ γ and the statement has x = R'S'z.
-  - ✱37·68 (p. 308): the last line of the Dem. has R''z, where the statement has R''γ.
+  - ✱37·67 (p. 308): line (3) of the Dem. has x = (R | S)'γ and x = R'S'γ, where z ∈ γ and the statement has x = R'S'z. With
+    γ the line has no meaning: S would relate things both to γ and to its members, which the theory of types forbids.
+  - ✱37·68 (p. 308): the last line of the Dem. has R''z, where the statement has R''γ. That z is outside the scope of (∃z), and so
+    real. Taken as R'' asks, for a class, it makes the line false: take I for P, Q and R, ι'Λ for γ, and Λ for z
+    (`check_star37_68_last_line`). If it stood for a member of γ, the line would have no meaning.
 
   The transcription follows the print in these four, and neither the Errata page of Vol I nor the lists in Vol II and Vol III
   have an entry for pp. 293–310. In a scan of the second edition (1925, pp. 281–295) every numbered statement of ✱37 has been
@@ -1847,7 +1896,8 @@ In ✱40 one statement has another sign than the print: ✱40·18, which the aut
   - ✱40·27 (p. 324): the fourth line of the Dem. cites ✱40·1, where the step is ✱40·11. None of the published lists has an entry
     for it. The statement is not affected.
   - ✱40·69 (p. 329): in the Dem. the arrow over P is → for ← in line (1), at the last P, and in line (2), at both. The
-    "Additional Errata" correct the three.
+    "Additional Errata" correct the three. Line (1) is false as it is printed: take Λ ↓ V for P and ι'Λ for α
+    (`check_star40_69_line_1`).
 
   In statements the transcription differs from the print in these places, and the statements here follow the print:
   "⊢ : = V" for "⊢ : V" in ✱40·221; :: for : in ✱40·22; no s in the conclusion of ✱40·24; a Latin a for the α under the circumflex
@@ -1864,20 +1914,22 @@ In ✱40 one statement has another sign than the print: ✱40·18, which the aut
 
 </details>
 
-In ✱41 to ✱43 one statement has another letter than the print, by a correction of our own: ✱43·491, whose printed statement
-is refuted in Lean. It has β for the printed α, as the second edition has.
+In ✱41 to ✱43 one statement has another letter than the print. At ✱43·491 we use the second edition's β for the α of 1910, a
+correction that Alfred Boskovitz suggested. The printed statement is refuted in Lean.
 
 <details><summary>Print and transcription differences in ✱41 to ✱43</summary>
 
 - **✱41, ✱42, ✱43** (pp. 331–342), each of the 92 numbered items and each Dem. read on the 1910 scan. In the print itself:
-  - **✱43·491** (p. 342) is printed "⊢ : s'ᗡ''λ ⊂ β . ⊃ . (❘R) ↾ λ = {❘(α ↿ R)} ↾ λ", where the second edition has β ↿ R
-    (1925, p. 326). The hypothesis does not have α. The printed statement is refuted in Lean, for classes and relations
-    of individuals and for every system on the variables of one model (`not_qthm_star43_491_printed`, `tagModel.den`):
-    with α = Λ, β = V, R = V̇ and λ = V it gives V̇ ❘ V̇ = V̇ ❘ (Λ ↿ V̇), of which the first holds between any two
-    individuals and the second between none. With β it follows from ✱43·481, as "Proof as in ✱43·49" asks, and that is
-    the statement here. PM uses it so: the Dem. of ✱74·75 (p. 496) has s'ᗡ''λ ⊂ α among its hypotheses and takes (❘Q)
-    ↾ λ = {❘(α ↿ Q)} ↾ λ from ✱43·491, with one class in both places. We found no entry for it in the authors' errata
-    lists. Both readings of the print were made by an AI model on page images, and await a person's check.
+  - **✱43·491** (p. 342) is printed "⊢ : s'ᗡ''λ ⊂ β . ⊃ . (❘R) ↾ λ = {❘(α ↿ R)} ↾ λ", where the second edition has β ↿ R (1925, p.
+    326). The hypothesis does not have α. The printed statement is refuted in Lean, for classes and relations of individuals and
+    for every system on the variables of one model (`not_qthm_star43_491_printed`, `tagModel.den`): with α = Λ, β = V, R = V̇ and
+    λ = V it gives V̇ ❘ V̇ = V̇ ❘ (Λ ↿ V̇), of which the first holds between any two individuals and the second between none. One
+    case of its negation is also proved, from the axiom of reducibility: R is Λ ↓ Λ, λ has this R alone, α = Λ and β = V
+    (`check_star43_491_as_printed`). With β it follows from ✱43·481, as "Proof as in ✱43·49" asks, and that is the statement here.
+    PM uses it so: the Dem. of ✱74·75 (p. 496) has s'ᗡ''λ ⊂ α among its hypotheses and takes (❘Q) ↾ λ = {❘(α ↿ Q)} ↾ λ from
+    ✱43·491, with one class in both places. We found no entry for it in the authors' errata lists. Linsky (*The Evolution of
+    Principia Mathematica*, 2011, pp. 25 and 27) has the change among those that A. Boskovitz suggested to Russell, and in a short
+    list in Russell's hand. Both readings of the print were made by an AI model on page images, and await a person's check.
   - ✱41·35 (p. 333): the last line of the Dem. has = for ≡. ✱41·5 (p. 334): the third line of the Dem. opens "(∃y" and does not
     close the bracket. The statements are not affected, and the published lists have no entry for either.
 
@@ -1921,7 +1973,10 @@ In ✱53 and ✱54 every formula is the printed one. Some have a premise that PM
   - ✱54·4 (p. 378): line (5) cites ✱34·8, a proposition on relations with R = R̆ and R² ⪽ R. The step is ✱3·48, which line (4)
     cites.
   - ✱54·41 (p. 378): "11·11·35" has no star. Line (3) has "β ⊂ α : β = Λ" where the assertion before it has "β ⊂ α . ⊃ : β = Λ",
-    and it begins "⊢ :." where the two before it, with the same ":." after their first ⊃, begin "⊢ ::".
+    and it begins "⊢ :." where the two before it, with the same ":." after their first ⊃, begin "⊢ ::". With "⊢ ::" for its "⊢
+    :.", line (3) as printed makes β ⊂ α a factor of what follows from "α is a couple", and it is false: take a class of two
+    things for α, and ι'z for β, where z is a third (`check_star54_41_line_3`). With "⊃ :" it holds
+    (`check_star54_41_line_3_mended`).
   - ✱54·441 (p. 379): "[✱13·15" has no closing bracket.
   - The second edition has all but the last as they are here (1925, p. 361), and it has the bracket (p. 362).
 
@@ -1948,8 +2003,10 @@ stands for the printed Λ. Some have a premise that PM does not print ([above](#
   - ✱55·341 (p. 389), Dem.: "R = Λ" for "R = Λ̇" in the second line.
   - ✱55·5 (p. 391), Dem.: Λ for Λ̇ in line (2) and in the line before it.
   - ✱55·42 (p. 390), Dem., line [✱4·4]: "(∃a, b) : a = x . b = y . φ(a, b) : ∨ : a = z . b = w . φ(a, b)". By the rule for dots
-    (p. 10) the scope of (∃a, b) ends at ": ∨ :", so that a and b would be free in the second term. "(∃a, b) :." is wanted, as
-    in the line before.
+    (p. 10) the scope of (∃a, b) ends at ": ∨ :", so that a and b would be free in the second term. "(∃a, b) :." is wanted, as in
+    the line before. By the strict rule for dots the line is false for some values for which the line before it and the line after
+    it are true (`check_star55_42_line_of_star4_4`). It wants no more than a dot, and is not among the 25 counted at the head of
+    this section. With "(∃a, b) :." it is equivalent to both (`check_star55_42_line_of_star4_4_mended`).
   - The second edition has the others right (1925, pp. 369–374) and keeps the last (p. 372).
 
   In statements the transcription differs from the print in these places, and the statements here follow the print: "↓ι'x" for
@@ -1993,8 +2050,9 @@ premise that PM does not print ([above](#conditions-that-pm-does-not-print)).
 
 - **✱60 and ✱61** (pp. 406–413), each of the 51 and 48 numbered items and each Dem. read on the 1910 scan. The comparison found three
   slips in the print itself, of which the last two are in statements:
-  - ✱60·53 (p. 410), Dem., last line: "γ ∈ p'Cl''κ", where β is wanted. Whitehead and Russell's "Additional Errata to Volume I" (Vol II,
-    1912, p. [viii]) correct it, and the second edition has β (1925, p. 392).
+  - ✱60·53 (p. 410), Dem., last line: "γ ∈ p'Cl''κ", where β is wanted. With γ, which is real there, the line is false: take
+    Λ for β, ι'Λ for κ and V for γ (`check_star60_53_last_line`). Whitehead and Russell's "Additional Errata to Volume I"
+    (Vol II, 1912, p. [viii]) correct it, and the second edition has β (1925, p. 392).
   - ✱61·55 and ✱61·56 (p. 413) begin with "⊢ .", where "⊢ :" is wanted, since ". ≡ ." comes after. The second edition keeps them (1925,
     p. 394), and the published lists of the authors have no entry for them.
 
@@ -2037,7 +2095,9 @@ that PM does not print ([above](#conditions-that-pm-does-not-print)).
   - ✱70·21 (p. 441), Dem., line (2): "(β − ι'Λ) ∪ β = β", where ι'Λ is wanted for the second β.
   - ✱70·3 (p. 442) begins with "⊢ .", where "⊢ :" is wanted, since ". ⊃ ." comes after.
   - ✱71·19 (p. 451), Dem., lines (1) and (2): "⊢ ." for "⊢ :", since ". ≡ ." comes after.
-  - ✱71·25 (p. 453), Dem.: under a hypothesis about one-many relations it has the lines that prove ✱71·251 for many-one ones.
+  - ✱71·25 (p. 453), Dem.: under a hypothesis about one-many relations it has lines that prove ✱71·251 if the hypothesis is
+    many-one and ✱71·171 stands for ✱71·17. Under the one-many hypothesis its first line and its line (2) are false: take Λ ↓ Λ ⊍
+    Λ ↓ V for R and for S (`check_star71_25_first_line`, `check_star71_25_line_2`).
   - ✱71·25, where the summary quotes it (p. 448): "⊢ ." for "⊢ :". On p. 453 it has "⊢ :".
 
   In ✱70·53 (p. 443) line (1) of the Dem. cites ✱70·5·51 for what ✱70·51 and ✱70·52 give at once.
@@ -2070,16 +2130,18 @@ one letter for the two they are the printed formulas. Sixty-four have a premise 
   - ✱72·23 (p. 466): x = R'S'γ for x = R'S'z in the statement, and in the Dem. (R | S)'γ and R'S'γ for (R | S)'z and R'S'z. With γ,
     the apparent variable z stands in z ∈ γ alone, and S relates things both to γ and to its members, which the theory of types
     forbids. ✱71·4 and ✱72·2, which PM cites, give z.
-  - ✱72·243 (p. 467), Dem., line (2): ψ(R'w) for φ(R'w), which the statement has. As printed the line has φ in its consequent alone,
-    and does not hold for every φ and ψ, though it has "Hp": given a thing of the type, take I for R, for ψ a function that nothing
-    satisfies, and for φ one that everything satisfies. (This is an argument, not a theorem in Lean.) With φ the line holds.
+  - ✱72·243 (p. 467), Dem., line (2): ψ(R'w) for φ(R'w), which the statement has. As printed the line has φ in its consequent
+    alone, and does not hold for every φ and ψ, though it has "Hp": take I for R, for ψ a function that nothing satisfies, and for
+    φ one that everything satisfies (`check_star72_243_line_2`). With φ the line holds under the premises of `q72_243`, that
+    identical things have equivalent φ, and equivalent ψ.
   - ✱72·4 (p. 469), Dem.: "≡ R'y ∈ α ∩ β", with no dot after ≡.
   - ✱72·43 (p. 470), Dem.: the first line has no ⊢ before Hp.
   - ✱72·47 (p. 470), Dem.: the last line has ":" after ⊂ α, where ":." is wanted, since it begins with "⊢ :.".
   - ✱73·2 (p. 480), Dem.: "⊃ . D'R̆ sm ᗡ'R̆" has no dot at its end, though the next line goes on with ⊃.
   - ✱73·44 (p. 483), Dem.: "β = ι'y" for "β = ι'x" in the first line.
   - ✱73·48 (p. 484): the hint cites ✱73·46, Λ sm Λ, where ✱73·47, β sm Λ . ≡ . β = Λ, is what is needed.
-  - ✱73·511 (p. 485): "β ⊂ ᗡ'R" for "α ⊂ ᗡ'R".
+  - ✱73·511 (p. 485): "β ⊂ ᗡ'R" for "α ⊂ ᗡ'R". As printed the proposition is false: with Λ̇ for R and Λ for β the hypothesis holds
+    whatever α is, and R⃗''α is ι'Λ for α = ι'Λ ∪ ι'V, which has two members (`check_star73_511_as_printed`).
   - ✱73·71 (p. 486): the hint is "[73·701·04]", without ✱.
   - Before ✱73·8 (p. 487) PM refers for an explanation to the summary of ✱95. It is in the summary of ✱94.
   - ✱73·86 (p. 489), Dem., line (2): "⊢ :" for "⊢ .".
@@ -2119,10 +2181,11 @@ more in Lean than in the print, as its "Hp" is read ([above](#by-chapter)). Thir
   print itself, counted as for ✱72 and ✱73: one in a statement, one in a hint and eight in the Dem.s. The equivalence with real x
   and z in the Dem. of ✱74·84 ([above](#by-chapter)) is not counted. In the authors' lists of errata we found no entry for any of
   the ten:
-  - ✱74·511 (p. 494): "P̆ ↾ β" for "β ↿ P̆", twice. The hypothesis has P⃖'x ⊂ β, which makes β a class of things of the type of the
-    domain of P̆. In P̆ ↾ β it would be one of things of the type of x. Where the two types are one, the printed form has a meaning
-    and is false: let P be x ↓ y with x ≠ y, and β be ι'y. Then P⃖'x ⊂ β and P̆'x is y, but P̆ ↾ β relates nothing to x. (This is an
-    argument, not a theorem in Lean.)
+  - ✱74·511 (p. 494): "P̆ ↾ β" for "β ↿ P̆", twice. The hypothesis has P⃖'x ⊂ β, which makes β a class of things of the type of
+    the domain of P̆. In P̆ ↾ β it would be one of things of the type of x. The printed form is false where the types on the two
+    sides are one, and without meaning where they are not. For the first, let P be x ↓ y with x ≠ y, and β be ι'y. Then P⃖'x ⊂ β
+    and P̆'x is y, but P̆ ↾ β relates nothing to x (`check_star74_511_as_printed`). Linsky (2011, p. 25) has the change of the
+    second edition among those that Boskovitz suggested.
   - ✱74·71 (p. 496): the hint cites ✱34·28, R = R' . ⊃ . P | R = P | R', where ✱34·27, R = R' . ⊃ . R | P = R' | P, is what is
     needed. The Dem. of ✱74·7, just before it, cites ✱34·27 for such a step.
   - ✱74·774 (p. 497), Dem., line (1): "R̆ ∈ Cls → 1", by ✱71·166. It is true, but line (3) needs R̆ ∈ 1 → Cls, by ✱71·211.
@@ -2201,10 +2264,15 @@ the axiom of reducibility. In the authors' lists of errata we found no entry for
 | ✱85·72 (p. 559) | (S''β) ↿ S ∈ 1 → 1 | (S''λ) ↿ S ∈ 1 → 1 | as in 1910, p. 534 | `check_star85_72_as_printed` |
 | ✱84·422 (p. 546) | μ ∈ D''∈_Δ'α at the end | μ ∈ D''∈_Δ'κ | corrected, p. 522 | none: α is a member of κ, and so ∈_Δ'α is of too low a type |
 
-- **✱82·23 and ✱82·231.** Take λ = ι'Λ, the couples Λ ↓ Λ and V ↓ Λ for Q, and Λ ↓ Λ for P and for R. Then Q ↾ λ ∈ Cls → 1 and
-  R ∈ (P | Q)_Δ'λ. But R | Q̆ has the couple Λ ↓ V, which P has not. So R | Q̆ is no selection. The Dem. of ✱82·23 uses ✱71·25, which needs
-  Cls → 1, and also ✱72·59, which needs 1 → Cls. The second factor of ✱82·231 holds as printed. The note after ✱85·13 (p. 552) says
-  that ✱82·231 needs only Cls → 1. That is wrong, and the note is gone in the second edition (p. 527).
+- **✱82·23 and ✱82·231.** Take λ = ι'Λ, the couples Λ ↓ Λ and V ↓ Λ for Q, and Λ ↓ Λ for P and for R. Then Q ↾ λ ∈ Cls → 1 and R ∈
+  (P | Q)_Δ'λ. But R | Q̆ has the couple Λ ↓ V, which P has not. So R | Q̆ is no selection. The Dem. of ✱82·23 uses ✱71·25, which
+  needs Cls → 1, and also ✱72·59, which needs 1 → Cls. The second factor of ✱82·231 holds as printed. The note after ✱85·13 (p.
+  552) says that ✱82·231 requires as to Q⃗ only Q⃗ ↾ λ ∈ Cls → 1. That is right for Q⃗, which is itself in 1 → Cls. For Q in
+  general the weaker hypothesis does not suffice in ✱82·231. The note is gone in the second edition (p. 527). Linsky (2011, pp. 25
+  and 26) has both changes, and that of the note, among those that Boskovitz suggested. He says that there were over 162
+  suggestions, of which 44 were adopted, lists the adopted ones, whose identification he credits to Seyed Mousavian (n. 16), and
+  prints some of the rejected. We have not seen Boskovitz's full letter, and do not know whether ✱82·41, ✱82·411, ✱85·72 or others
+  of our list are in it.
 - **✱82·41 and ✱82·411.** Take that Q for T, and Λ ↓ Λ for P and for M. Then M ∈ (T | P)_Δ'λ, but T | T̆ | M is T and not M. The first factor
   of ✱82·41, T̆ | M ∈ P_Δ'λ, holds as printed, and no line of the Dem. is about the second.
 - **✱85·72.** The β of the first factor is not the β bound after it. Take Λ for it, and an S that has one class to two terms. Lines (3) and (4)
@@ -2350,17 +2418,17 @@ of their hypotheses, which the second edition drops (p. 575), and ✱92·13 and 
 
 ## Found in the text by comparison, not by a proof
 
-The points below were not found by a proof. ✱35·89 and ✱81·23 are formalized here, and the points on them are also
-among the notes on ✱35 and ✱81 above. They came out of
-comparing the Gutenberg transcription (#78050) with Linsky's list of changes made in the second edition (B.
-Linsky, *The Evolution of Principia Mathematica*, 2011, p. 28), and reading each place in the 1910 print. How
-this was checked: an AI model read each place on the page images of the Wikimedia Commons scan
+The points below were not found by a proof. ✱35·89 and ✱81·23 are formalized here, and the points on them are
+also among the notes on ✱35 and ✱81 above. They came out of comparing the Gutenberg transcription (#78050)
+with Linsky's list of changes made in the second edition (B. Linsky, *The Evolution of Principia Mathematica*,
+2011, p. 28; he credits the comparison of the editions to Shaheen Islam, n. 18), and reading each place in the
+1910 print. How this was checked: an AI model read each place on the page images of the Wikimedia Commons scan
 "Russell, Whitehead - Principia Mathematica, vol. I, 1910.djvu" (DjVu page = printed page + 22), and the
 corrections on the page image of the Vol II errata described at ✱23·81 above (DjVu page 14 of the Vol II
 scan). The Vol I scan is of one copy, from the University of Michigan library (title page 1910), in which a
 reader has written by hand (on p. 14, "states" is struck through); the readings below are of the print, not of
-the handwriting. The second edition's reading of ✱35·89 is as Linsky gives it, and no copy was consulted for it. That of
-✱81·23 was also read in a scan (p. 499).
+the handwriting. The second edition's readings of ✱35·89 and ✱81·23 are as Linsky gives them, and were also
+read in a scan (1925, pp. 275 and 499).
 
 - **✱35·89** (p. 289, DjVu page 311), the enunciation. The 1910 print has
   `⊢ : ∃ ! β . ⊃ . (α ↑ β) | (β ↑ γ) = (β ↑ γ) : ∼∃ ! β . ⊃ . (α ↑ β) | (β ↑ γ) = Λ̇`. The transcription
@@ -2370,10 +2438,11 @@ the handwriting. The second edition's reading of ✱35·89 is as Linsky gives it
   ends `x(α ↑ γ)z`. `data/vol1.jsonl` takes the enunciation from the transcription, so it has `(α ↑ γ)`.
 - **✱35·89**, the last line of the Dem. The print has `∼(∃ ! β) . ⊃ : ∼[x {(α ↑ β) | (β ↑ γ)} z]`; the
   transcription has `∼∃!β`, without the brackets. Neither the Errata page bound into Vol I (DjVu page 15) nor
-  the Vol II list has an entry for p. 289's Dem. (Linsky, p. 24, reports one further erratum to Vol I, printed
-  in Vol III and not for this page; that list was not read here), and Linsky's list on p. 28 gives no change
-  to this line, so this is a difference of the transcription from the print. The enunciation on the same page
-  prints the same hypothesis without brackets, `∼∃ ! β`.
+  the Vol II list has an entry for p. 289's Dem. (Vol III, p. x, has one further erratum to Vol I, for p.
+  574), and Linsky's list on p. 28 gives no change to this line, so this is a difference of the transcription
+  from the print. The enunciation on the same page prints the same hypothesis without brackets, `∼∃ ! β`.
+  Landini (2013, p. 14 of the article) points out the brackets as a typo in the proof, and finds them of no
+  effect on the scope. The second edition has them too (1925, p. 275).
 - **✱81·23** (p. 522, DjVu page 544). The 1910 print has `ι'R⃗'y`, with an arrow over R, both in the
   enunciation (`… ⊃ . D'R − P⃗'y = D'R − ι'R⃗'y`) and in line (2) of the Dem. The Vol II list corrects both:
   p. 522, in ✱81·23, enunciation and 2nd line of *Dem.*, *for* "R⃗" *read* "R." The transcription applies

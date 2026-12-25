@@ -166,9 +166,10 @@ theorem q14_11 (φ : V α → QF V) : QThm S (iff (exists1 φ) (ex fun b => fiff
 
 /-- ✱14·111 `⊢ :. [(ιx)(ψx)] . f{(ιx)(φx), (ιx)(ψx)} . ≡ : (∃b, c) : φx . ≡ₓ . x = b : ψx . ≡ₓ . x = c :
     f(b, c)`. The first three lines are definitional (✱4·2, ✱14·04·03, ✱14·1 twice). ✱11·55 gives
-    `(∃c, b) . ψx ≡ₓ x = c . φx ≡ₓ x = b . f(b, c)`; PM's last line (whose transcription has "x = c" twice)
-    has (∃b, c) and the factors in the order of the statement: the variables are interchanged by ✱11·23
-    and the factors permuted by ✱4·32, ✱4·3 (with ✱4·36), under (b, c) by ✱11·11·341. -/
+    `(∃c, b) . ψx ≡ₓ x = c . φx ≡ₓ x = b . f(b, c)`; PM's last line has (∃b, c) and the factors
+    in the order of the statement: the variables are interchanged by ✱11·23 and the factors permuted by ✱4·32,
+    ✱4·3 (with ✱4·36), under (b, c) by ✱11·11·341. The print has "x = c" twice in that line (p. 184), and it is
+    false so (`check_star14_111_last_line`). The first must be "x = b". -/
 theorem q14_111 (φ : V α → QF V) (ψ : V β → QF V) (f : V α → V β → QF V) :
     QThm S (iff (desc2r φ ψ f) (ex2 fun b c => QF.and (fiff φ fun x => ident x b)
       (QF.and (fiff ψ fun x => ident x c) (f b c)))) :=

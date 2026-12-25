@@ -4201,7 +4201,7 @@
    "*33.2",
    "*32.241"
   ],
-  "note": "alpha has a premise that PM does not print: that some predicative function gives it; takes [Reducibility S]",
+  "note": "alpha has a premise that PM does not print: that some predicative function gives it; the print has β for the first alpha (p. 485), and is false so (check_star73_511_as_printed); the correction is in the authors' Additional Errata to Volume I (Vol II, 1912, p. [viii]); takes [Reducibility S]",
   "fidelity": "pm-lines+extra",
   "pm_text": "hint",
   "tacit": [

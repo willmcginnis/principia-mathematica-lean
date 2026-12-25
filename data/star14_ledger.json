@@ -110,7 +110,7 @@
    "*10.11 + *10.27/271/28/281 pattern (pp. 161-162)",
    "chaining ⊃ and ≡ lines under a hypothesis, as in 'Hp . ⊃ : A . ≡ . B . [*x] ≡ . C' (a calc block with PM/Chain.lean's Trans instances; the propositions they use beyond Syll and *4.22 are listed in glue)"
   ],
-  "reason": "*11.55 gives (Ec, b) . psi x ==_x x = c . phi x ==_x x = b . f(b, c); PM's last line (whose transcription has 'x = c' twice) has (Eb, c) and the factors in the order of the statement: the variables are interchanged by *11.23 and the factors permuted by *4.32, *4.3 (with *4.36), under (b, c) by *11.11.341. *14.1 is not used: the *14.1 line is the definition (*14.01, a macro in Lean).",
+  "reason": "*11.55 gives (Ec, b) . psi x ==_x x = c . phi x ==_x x = b . f(b, c); PM's last line (in which the print has 'x = c' twice, p. 184, and is false so: check_star14_111_last_line) has (Eb, c) and the factors in the order of the statement: the variables are interchanged by *11.23 and the factors permuted by *4.32, *4.3 (with *4.36), under (b, c) by *11.11.341. *14.1 is not used: the *14.1 line is the definition (*14.01, a macro in Lean).",
   "glue": [
    "*11.23",
    "*4.32",

@@ -1799,7 +1799,7 @@
    "*10.311",
    "*20.1"
   ],
-  "note": "the first class has the larger scope; takes [Reducibility S]",
+  "note": "the first class has the larger scope; line (2) of the print has g!{phi!z^, psi!z^}, functions for the classes (p. 208), and does not hold so for every f and g if two different functions have one extension (check_star20_703_line_2); the line proved has the classes; takes [Reducibility S]",
   "fidelity": "pm-lines+extra",
   "pm_text": "dem",
   "tacit": [

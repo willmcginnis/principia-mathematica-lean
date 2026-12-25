@@ -1518,7 +1518,7 @@
    "*21.33",
    "*21.43"
   ],
-  "note": "each description has the identity as its scope; the print has x for y in the lines of *32.101 and *32.211 (p. 258); takes [Reducibility S]",
+  "note": "each description has the identity as its scope; the print has x for y in the lines of *32.101 and *32.211 (p. 258), and the step that cites *32.101 fails so, as does the equivalence of the third and the last member of line (1), while the final step, by *32.211, holds (check_star32_24_line_1); takes [Reducibility S]",
   "fidelity": "pm-lines+extra",
   "pm_text": "dem",
   "tacit": [

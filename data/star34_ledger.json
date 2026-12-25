@@ -124,7 +124,7 @@
    "*11.11"
   ],
   "cited_unused": [],
-  "note": "the print has S-referents'x in the braces (p. 270, and so the transcription); *34.11 has S-referents'z, which is what is stated here; takes [Reducibility S]",
+  "note": "the print has S-referents'x in the braces (p. 270, and so the transcription); *34.11 has S-referents'z, which is what is stated here, and the printed braces lack z, contrary to the convention of *11 (p. 157): read as constant in z, the equality is false (check_star34_12_as_printed); takes [Reducibility S]",
   "fidelity": "pm-lines+extra",
   "pm_text": "hint",
   "tacit": [
@@ -1382,7 +1382,7 @@
    "*33.111"
   ],
   "cited_unused": [],
-  "note": "the print has converse-D'P at the end of line (2) (p. 273, and so the transcription), where the statement has converse-D'Q; takes [Reducibility S]",
+  "note": "the print has converse-D'P at the end of line (2) (p. 273, and so the transcription), where the statement has converse-D'Q, and is false so (check_star34_36_line_2); takes [Reducibility S]",
   "fidelity": "pm-lines+extra",
   "pm_text": "dem",
   "tacit": [
@@ -2216,7 +2216,7 @@
    "*4.36"
   ],
   "cited_unused": [],
-  "note": "the fourth line is followed as corrected by Whitehead and Russell's Additional Errata to Volume I (Vol II, 1912, p. [viii]): the print has (Ez) . xRz . zSy : (Ez) . xSz . zSy (p. 275), for whose first S the correction reads R; the transcription has the corrected line; takes [Reducibility S]",
+  "note": "the fourth line is followed as corrected by Whitehead and Russell's Additional Errata to Volume I (Vol II, 1912, p. [viii]): the print has (Ez) . xRz . zSy : (Ez) . xSz . zSy (p. 275), for whose first S the correction reads R; the printed line does not give the next (check_star34_6_fourth_line); the transcription has the corrected line; takes [Reducibility S]",
   "fidelity": "pm-lines+extra",
   "pm_text": "dem",
   "tacit": [
