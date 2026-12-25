@@ -298,8 +298,8 @@ theorem q74_3 [Reducibility S] : QThm S (imp
     let α := Arg.app (V := V) (.cls k) θ
     qeqTransUnder (qsyl (qturnUnder (qreturnDom Q α β)) (qmapImg Q̆ₖ _ _))
       (qeqTransUnder (qput (qimgDomWithin Q α)) (qturnUnder (QL.t3_27 _ _)))
-/-- ✱74·301 `⊢ :. α ↿ Q ∈ Cls → 1 : (∃β) . α = Q''β : ⊃ . Q''Q̆''α = α` [Similar proof] So it is here, with ✱72·57 for
-    Q̆ (`qreturnCdom`) and ✱37·26. -/
+/-- ✱74·301 `⊢ :. α ↿ Q ∈ Cls → 1 : (∃β) . α = Q''β : ⊃ . Q''Q̆''α = α` [Similar proof] Similar to that of ✱74·3 here
+    too, with ✱72·57 for Q̆ (`qreturnCdom`) and ✱37·26. -/
 theorem q74_301 [Reducibility S] : QThm S (imp
     (QF.and (α ↿ₖ Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symEx fun β => α =ₖ Q ʻʻₖ β)) (Q ʻʻₖ Q̆ₖ ʻʻₖ α =ₖ α)) :=
   qexR fun θ =>
@@ -318,8 +318,8 @@ theorem q74_31 [Reducibility S] {Q : Sym V (.rel k l)} (hQ : QThm S (symGiven Q)
   qcomp (qcomp (qcomp a (qimgSubCdom Q (qput hQ) (Q ʻʻₖ β) β a)) c)
     (qmpIff (QL.t3_26 _ _) (qsyl c (qextMem _ _ _)))
 /-- ✱74·311 `⊢ : α ↿ Q ∈ Cls → 1 . α ∈ D'Q_∈ . ⊃ . α = Q''Q̆''α . α ⊂ D'Q . α ↿ Q = Q ↾ Q̆''α . Q ↾ Q̆''α ∈ Cls → 1`
-    [Similar proof] So it is here, from ✱74·301, ✱37·15 and ✱74·23. Q has the premise that some φ! gives it, which PM
-    does not print (`not_qthm_star74_311_without_given`). -/
+    [Similar proof] Similar to that of ✱74·31 here too, from ✱74·301, ✱37·15 and ✱74·23. Q has the premise that some
+    φ! gives it, which PM does not print (`not_qthm_star74_311_without_given`). -/
 theorem q74_311 [Reducibility S] {Q : Sym V (.rel k l)} (hQ : QThm S (symGiven Q)) (α : Sym V (.cls k)) :
     QThm S (imp (QF.and (α ↿ₖ Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symDesc (𝐃ₖ ʻₖ symEps Q) fun μ => α ∈ₖ μ))
       (QF.and (QF.and (QF.and (α =ₖ Q ʻʻₖ Q̆ₖ ʻʻₖ α) (symDesc (𝐃ₖ ʻₖ Q) fun γ => α ⊂ₖ γ))
@@ -449,9 +449,9 @@ theorem q74_51 [Reducibility S] (α : Sym V (.cls k)) (y : Sym V l) : QThm S (im
       (iff (symE ((α ↿ₖ P) ʻₖ y)) (symE (P ʻₖ y)))
       (iff (symE (P ʻₖ y)) (symDesc (P ʻₖ y) fun u => symDesc ((α ↿ₖ P) ʻₖ y) fun v => u =ₖ v)))) :=
   qsyl ((qrelReferents P).imp y (qextSubL α)) (qsameValueIn P α y)
-/-- ✱74·511 `⊢ :. P⃖'x ⊂ β . ⊃ : E!(β ↿ P̆)'x . ≡ . E!P̆'x . ≡ . P̆'x = (β ↿ P̆)'x` [Proof as in ✱74·51] So it is
-    here, for P̆ (`qsameValueIn`). The print has P̆ ↾ β for β ↿ P̆ in both places, and the statement is corrected
-    here. The second edition has β ↿ P̆. -/
+/-- ✱74·511 `⊢ :. P⃖'x ⊂ β . ⊃ : E!(β ↿ P̆)'x . ≡ . E!P̆'x . ≡ . P̆'x = (β ↿ P̆)'x` [Proof as in ✱74·51] It is that of
+    ✱74·51 here too, for P̆ (`qsameValueIn`). The print has P̆ ↾ β for β ↿ P̆ in both places, and the statement is
+    corrected here. The second edition has β ↿ P̆. -/
 theorem q74_511 [Reducibility S] (β : Sym V (.cls l)) (x : Sym V k) : QThm S (imp
     (symDesc (P⃖ₖ ʻₖ x) fun γ => γ ⊂ₖ β) (QF.and
       (iff (symE ((β ↿ₖ P̆ₖ) ʻₖ x)) (symE (P̆ₖ ʻₖ x)))
