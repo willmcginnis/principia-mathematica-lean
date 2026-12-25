@@ -239,4 +239,66 @@ theorem qsameCorr [Reducibility S] {A : Sym V (.rel m j)} {F : Sym V j → Sym V
         (fun _ => Kind.ext_eqL (Arg.isKind _) _) fun _ => Kind.ext_eqR (Arg.isKind _) _)) (QL.t2_05 _ _ _)))
     (q73_28 A hlam)) (QL.t3_27 _ _)
 end Sides
+
+section Images
+variable {H : QF V} {A : Sym V (.rel m j)} {F : Sym V j → Sym V m} {B : Sym V (.rel j m)} {G : Sym V m → Sym V j}
+/-- Under H, `B''A''λ = λ`, if H implies `θ ∈ λ . ⊃ . GFθ = θ`, for the functions F and G to which A and B belong and a
+    λ that some φ! gives. -/
+theorem qimgReturns [Reducibility S] (hA : KRel S A F) (hB : KRel S B G) {lam : Sym V (.cls j)}
+    (hlam : QThm S (symGiven lam)) (h : ∀ θ, QThm S (imp H (imp (Arg.app j θ ∈ₖ lam)
+      (G (F (Arg.app j θ)) =ₖ Arg.app j θ)))) : QThm S (imp H (B ʻʻₖ A ʻʻₖ lam =ₖ lam)) :=
+  qsymEqH (qsymGivenImg B _) hlam fun ξ =>
+    let X := Arg.app (V := V) j ξ
+    qimpIffTransL (qiffTrans (hB.mem X _) (hA.exImg lam (G := fun Y => X =ₖ G Y)
+      (KMap.ext hB.1.2 (Kind.ext_eqR (Arg.isKind _) X)))) (qimpIffTransR (Kind.qimpEx fun θ =>
+        qsyl (qsyl (h θ) (QThm.mp ((Arg.isKind j).congrR _ _ X) (QL.t2_05 _ _ _))) (qiffMp (QL.t5_32 _ _ _)))
+      (qiffI (QThm.mp (q10_11 fun θ => qmprIff (QL.t3_26 _ _) (qsyl (QL.t3_27 _ _) (qextMem lam X (Arg.app j θ))))
+          (qiffMp (q10_23 _ _)))
+        (qsyl (qcomp (QL.t2_08 _) (qput ((Arg.isKind j).refl ξ)))
+          (q10_24 (fun θ => QF.and (Arg.app j θ ∈ₖ lam) (X =ₖ Arg.app j θ)) ξ))))
+/-- `κ = A''λ . ⊃ . λ = B''κ` under H, if H implies `θ ∈ λ . ⊃ . GFθ = θ`, for the functions F and G to which A and B
+    belong, a λ that some φ! gives and any κ. -/
+theorem qimgTurn [Reducibility S] (hA : KRel S A F) (hB : KRel S B G) {κ : Sym V (.cls m)} {lam : Sym V (.cls j)}
+    (hlam : QThm S (symGiven lam)) (h : ∀ θ, QThm S (imp H (imp (Arg.app j θ ∈ₖ lam)
+      (G (F (Arg.app j θ)) =ₖ Arg.app j θ)))) : QThm S (imp H (imp (κ =ₖ A ʻʻₖ lam) (lam =ₖ B ʻʻₖ κ))) :=
+  QThm.mp (qturnUnder (qeqTransUnder (qsyl (QL.t3_27 _ _) (qmapImg B _ _))
+    (qsyl (QL.t3_26 _ _) (qimgReturns hA hB hlam h)))) (QL.t3_3 _ _ _)
+/-- `A''λ ⊂ Cl'δ`, for the class that Cl'δ is, if Fθ ⊂ δ for each θ, for the function F to which A belongs and any λ and
+    δ. -/
+theorem qimgInParts [Reducibility S] {A : Sym V (.rel (.cls k) j)} {F : Sym V j → Sym V (.cls k)} (hA : KRel S A F)
+    (lam : Sym V (.cls j)) {δ : Sym V (.cls k)} (h : ∀ θ, QThm S (F (Arg.app j θ) ⊂ₖ δ)) :
+    QThm S (A ʻʻₖ lam ⊂ₖ symParts (fun β α => β ⊂ₖ α) δ) :=
+  QThm.mp (q10_11 fun θ => qput (QThm.mp (h θ) (qiffMpr (qsym20_3 (qextSubL δ) (hA.1.1 _)))))
+    (qiffMpr (hA.allImg lam (qextMem _)))
+end Images
+/-- `y, z ∈ β . y ≠ z . ⊃_{y,z} . S⃗'y ∩ S⃗'z = Λ : ≡ . S ↾ β ∈ Cls → 1`, for the classes that S⃗'y and S⃗'z are and any
+    S and β. -/
+theorem qapartPairs [Reducibility S] (T : Sym V (.rel k l)) (β : Sym V (.cls l)) : QThm S (iff
+    (symAll fun y => symAll fun z => imp (QF.and (QF.and (y ∈ₖ β) (z ∈ₖ β)) (y ≠ₖ z))
+      (symRefCls T y ∩ₖ symRefCls T z =ₖ Λₖ)) (T ↾ₖ β ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ)) :=
+  let N := fun θ χ : V l.ty => QF.ex fun φ : V k.ty =>
+    QF.and (symHolds (Arg.app k φ) T (Arg.app l θ)) (symHolds (Arg.app k φ) T (Arg.app l χ))
+  let W := QF.all fun θ : V l.ty => QF.all fun χ : V l.ty => imp (QF.and (QF.and (Arg.app l θ ∈ₖ β) (Arg.app l χ ∈ₖ β))
+    (N θ χ)) (Arg.app l θ =ₖ Arg.app l χ)
+  qiffTrans (q10_11_271 fun θ => q10_11_271 fun χ => qiffTrans (qimpIffCongr (QL.t4_2 _) (qiffTrans
+      (qiffSymm (qsym24_51n (qgivenInter _ _))) (qiffNeg (qmeetEx (symRefCls T (Arg.app l θ))
+        (symRefCls T (Arg.app l χ)) (fun φ => qmemReferents T (Arg.app k φ) _)
+          fun φ => qmemReferents T (Arg.app k φ) _))))
+      (qiffSymm (QL.t4_14 _ (N θ χ) _)))
+    (qiffTrans (b := W) (QL.t4_2 _) (qiffTrans (qiffI
+      (q10_11_21 fun φ => q10_11_21 fun θ => q10_11_21 fun χ => qimpImpTrans
+        (qput (qsyl (qandMono (qiffMp (qsym35_101 T β (Arg.app k φ) (Arg.app l θ)))
+          (qiffMp (qsym35_101 T β (Arg.app k φ) (Arg.app l χ)))) (qcomp
+            (qandMono (QL.t3_27 _ _) (QL.t3_27 _ _)) (qsyl (qandMono (QL.t3_26 _ _) (QL.t3_26 _ _)) (q10_24
+              (fun φ => QF.and (symHolds (Arg.app k φ) T (Arg.app l θ)) (symHolds (Arg.app k φ) T (Arg.app l χ))) φ)))))
+        (qsyl (q10_1 _ θ) (q10_1 _ χ)))
+      (q10_11_21 fun θ => q10_11_21 fun χ => QThm.mp (qsyl (qiffMpr (QL.t4_32 _ _ _)) (qexR fun φ =>
+        qimpMpH (qsyl (qcomp
+            (qcomp (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _)) (qsyl (QL.t3_26 _ _) (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _))))
+            (qcomp (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)) (qsyl (QL.t3_26 _ _) (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)))))
+          (qandMono (qiffMpr (qsym35_101 T β (Arg.app k φ) (Arg.app l θ)))
+            (qiffMpr (qsym35_101 T β (Arg.app k φ) (Arg.app l χ)))))
+          (qsyl (QL.t3_26 _ _) (qsyl (QL.t3_26 (symUniqR (T ↾ₖ β)) _) (qsyl (q10_1 _ φ) (qsyl (q10_1 _ θ)
+            (q10_1 _ χ))))))) (QL.t3_3 _ _ _)))
+      (qiffSymm (q71_171 (qgivenLimCdom T β)))))
 end PM

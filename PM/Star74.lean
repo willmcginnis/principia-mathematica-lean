@@ -486,33 +486,82 @@ include hκ hlam
 theorem q74_6 [Reducibility S] : QThm S (imp (QF.and (QF.and (T ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)
     (symDesc (symFnVia 𝐂𝐥ₖ (fun γ => γ) (ᗡₖ ʻₖ T)) fun μ => lam ⊂ₖ μ))
       (symDesc (symFnVia 𝐂𝐥ₖ (fun γ => γ) (𝐃ₖ ʻₖ T)) fun μ => κ ⊂ₖ μ))
-    (iff (κ =ₖ symEps T ʻʻₖ lam) (lam =ₖ symEps T̆ₖ ʻʻₖ κ))) := sorry
+    (iff (κ =ₖ symEps T ʻʻₖ lam) (lam =ₖ symEps T̆ₖ ʻʻₖ κ))) :=
+  let H := QF.and (QF.and (T ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (symFnVia 𝐂𝐥ₖ (fun γ => γ) (ᗡₖ ʻₖ T)) fun μ => lam ⊂ₖ μ))
+    (symDesc (symFnVia 𝐂𝐥ₖ (fun γ => γ) (𝐃ₖ ʻₖ T)) fun μ => κ ⊂ₖ μ)
+  have o : QThm S (imp H (T ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)) := qsyl (QL.t3_26 _ _) (QL.t3_26 _ _)
+  have g := qsyl o (qmemGiven T _)
+  have sl := qmpIff (qsyl (QL.t3_26 (QF.and (T ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (symFnVia 𝐂𝐥ₖ (fun γ => γ) (ᗡₖ ʻₖ T))
+    fun μ => lam ⊂ₖ μ)) _) (QL.t3_27 _ _)) (qclCdomPut g (qextSubR lam))
+  have sk := qmpIff (QL.t3_27 (QF.and (T ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (symFnVia 𝐂𝐥ₖ (fun γ => γ) (ᗡₖ ʻₖ T))
+    fun μ => lam ⊂ₖ μ)) _) (qclDomPut g (qextSubR κ))
+  qiffUnder
+    (qimgTurn (qrelEps T) (qrelEps T̆ₖ) hlam fun θ => QThm.mp (qsyl (qcomp (qsyl (QL.t3_26 _ _) (qoneR o))
+        (qcdomPut (qsyl (QL.t3_26 _ _) g) (qextSubR _) (qpartMemUnder
+          (qsyl (qcomp (QL.t3_27 _ _) (qsyl (QL.t3_26 _ _) sl)) (qsym22_46 lam _ _)))))
+      (q72_503 T ((Arg.isKind _).red_p θ))) (QL.t3_3 _ _ _))
+    (qimgTurn (qrelEps T̆ₖ) (qrelEps T) hκ fun φ => QThm.mp (qsyl (qcomp (qsyl (QL.t3_26 _ _) (qoneL o))
+        (qdomPut (qsyl (QL.t3_26 _ _) g) (qextSubR _) (qpartMemUnder
+          (qsyl (qcomp (QL.t3_27 _ _) (qsyl (QL.t3_26 _ _) sk)) (qsym22_46 κ _ _)))))
+      (q72_502 T ((Arg.isKind _).red_p φ))) (QL.t3_3 _ _ _))
 /-- ✱74·61 `⊢ :. T ∈ 1 → 1 . ⊃ : λ ⊂ Cl'ᗡ'T . κ = T'''λ . ≡ . κ ⊂ Cl'D'T . λ = T̆'''κ`. κ and λ (`lam` in Lean) have the
     premise that some φ! gives each, which PM does not print. -/
 theorem q74_61 [Reducibility S] : QThm S (imp (T ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (iff
     (QF.and (symDesc (symFnVia 𝐂𝐥ₖ (fun γ => γ) (ᗡₖ ʻₖ T)) fun μ => lam ⊂ₖ μ) (κ =ₖ T ʻʻʻₖ lam))
-    (QF.and (symDesc (symFnVia 𝐂𝐥ₖ (fun γ => γ) (𝐃ₖ ʻₖ T)) fun μ => κ ⊂ₖ μ) (lam =ₖ T̆ₖ ʻʻʻₖ κ)))) := sorry
+    (QF.and (symDesc (symFnVia 𝐂𝐥ₖ (fun γ => γ) (𝐃ₖ ʻₖ T)) fun μ => κ ⊂ₖ μ) (lam =ₖ T̆ₖ ʻʻʻₖ κ)))) :=
+  have g := qmemGiven (S := S) T (𝟏ₖ ⟶ₖ 𝟏ₖ)
+  have m := fun θ => qsym37_15 (S := S) T (Arg.app (.cls l) θ)
+  have m' := fun φ => qsym37_16 (S := S) T (Arg.app (.cls k) φ)
+  qiffUnder
+    (QThm.mp (
+      have k := qmprIff (qmprIff (qput (qimgInParts (qrelEps T) lam m))
+          (qsyl (qsyl (QL.t3_27 (T ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) _) (QL.t3_27 _ _)) (qextSubL _ _ _)))
+        (qclDomPut (qsyl (QL.t3_26 _ _) g) (qextSubR κ))
+      qcomp k (qimpMpH (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)) (qsyl (qsyl (qcomp (qcomp (QL.t3_26 _ _)
+        (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _))) k) (q74_6 T hκ hlam)) (QL.t3_26 _ _)))) (QL.t3_3 _ _ _))
+    (QThm.mp (
+      have k := qmprIff (qmprIff (qput (qimgInParts (qrelEps T̆ₖ) κ m'))
+          (qsyl (qsyl (QL.t3_27 (T ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) _) (QL.t3_27 _ _)) (qextSubL _ _ _)))
+        (qclCdomPut (qsyl (QL.t3_26 _ _) g) (qextSubR lam))
+      qcomp k (qimpMpH (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)) (qsyl (qsyl (qcomp (qcomp (QL.t3_26 _ _) k)
+        (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _))) (q74_6 T hκ hlam)) (QL.t3_27 _ _)))) (QL.t3_3 _ _ _))
 end Families
 /-- ✱74·62 `⊢ :. y, z ∈ β . y ≠ z . ⊃_{y,z} . S⃗'y ∩ S⃗'z = Λ : ≡ . S ↾ β ∈ Cls → 1`. -/
 theorem q74_62 [Reducibility S] (T : Sym V (.rel k l)) (β : Sym V (.cls l)) : QThm S (iff
     (symAll fun y => symAll fun z => imp (QF.and (QF.and (y ∈ₖ β) (z ∈ₖ β)) (y ≠ₖ z))
       (symDesc (T⃗ₖ ʻₖ y) fun γ => symDesc (T⃗ₖ ʻₖ z) fun δ => γ ∩ₖ δ =ₖ Λₖ))
-    (T ↾ₖ β ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ)) := sorry
+    (T ↾ₖ β ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ)) :=
+  qiffTrans (q10_11_271 fun θ => q10_11_271 fun χ => qimpIffCongr (QL.t4_2 _)
+    (((qrelReferents T).is ((Arg.isKind _).red_p θ)).at2 ((qrelReferents T).is ((Arg.isKind _).red_p χ))
+      (fun δ => (qmapInterL δ).ext (Kind.ext_eqL (Arg.isKind _) _))
+      fun γ => (qmapInterR γ).ext (Kind.ext_eqL (Arg.isKind _) _))) (qapartPairs T β)
+/-- ✱74·62 with a relation A of classes to things for S⃗, if A = S⃗, for any S and β. -/
+theorem qapartSame [Reducibility S] {A : Sym V (.rel (.cls k) l)} {T : Sym V (.rel k l)} (e : QThm S (A =ₖ T⃗ₖ))
+    (β : Sym V (.cls l)) : QThm S (iff
+    (symAll fun y => symAll fun z => imp (QF.and (QF.and (y ∈ₖ β) (z ∈ₖ β)) (y ≠ₖ z))
+      (symDesc (A ʻₖ y) fun γ => symDesc (A ʻₖ z) fun δ => γ ∩ₖ δ =ₖ Λₖ)) (T ↾ₖ β ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ)) :=
+  qiffTrans (q10_11_271 fun θ => q10_11_271 fun χ => qimpIffCongr (QL.t4_2 _) (qiffTrans
+    (QThm.mp e (qextValueRel (Arg.app l θ) (fun γ => symDesc (A ʻₖ Arg.app l χ) fun δ => γ ∩ₖ δ =ₖ Λₖ) A T⃗ₖ))
+    (qdescIff _ fun φ => QThm.mp e (qextValueRel (Arg.app l χ) (fun δ => Arg.app (.cls k) φ ∩ₖ δ =ₖ Λₖ) A T⃗ₖ))))
+    (q74_62 T β)
 /-- ✱74·63 `⊢ :. P, Q ∈ λ . P ≠ Q . ⊃_{P,Q} . D'P ∩ D'Q = Λ : ≡ . ∈ | D ↾ λ ∈ Cls → 1` [✱74·62 . ✱72·27] -/
 theorem q74_63 [Reducibility S] (lam : Sym V (.cls (.rel k l))) : QThm S (iff
     (symAll fun P => symAll fun Q => imp (QF.and (QF.and (P ∈ₖ lam) (Q ∈ₖ lam)) (P ≠ₖ Q))
       (symDesc (𝐃ₖ ʻₖ P) fun γ => symDesc (𝐃ₖ ʻₖ Q) fun δ => γ ∩ₖ δ =ₖ Λₖ))
-    ((ϵₖ ❘ₖ 𝐃ₖ) ↾ₖ lam ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ)) := sorry
+    ((ϵₖ ❘ₖ 𝐃ₖ) ↾ₖ lam ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ)) :=
+  qapartSame (QThm.mp q72_27 (QL.t3_26 _ _)) lam
 /-- ✱74·631 `⊢ :. P, Q ∈ λ . P ≠ Q . ⊃_{P,Q} . ᗡ'P ∩ ᗡ'Q = Λ : ≡ . ∈ | ᗡ ↾ λ ∈ Cls → 1` [✱74·62 . ✱72·27] -/
 theorem q74_631 [Reducibility S] (lam : Sym V (.cls (.rel k l))) : QThm S (iff
     (symAll fun P => symAll fun Q => imp (QF.and (QF.and (P ∈ₖ lam) (Q ∈ₖ lam)) (P ≠ₖ Q))
       (symDesc (ᗡₖ ʻₖ P) fun γ => symDesc (ᗡₖ ʻₖ Q) fun δ => γ ∩ₖ δ =ₖ Λₖ))
-    ((ϵₖ ❘ₖ ᗡₖ) ↾ₖ lam ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ)) := sorry
+    ((ϵₖ ❘ₖ ᗡₖ) ↾ₖ lam ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ)) :=
+  qapartSame (QThm.mp q72_27 (QL.t3_27 _ _)) lam
 /-- ✱74·632 `⊢ :. P, Q ∈ λ . P ≠ Q . ⊃_{P,Q} . C'P ∩ C'Q = Λ : ≡ . F ↾ λ ∈ Cls → 1` [✱74·62 . ✱33·5] -/
 theorem q74_632 [Reducibility S] (lam : Sym V (.cls (.rel k k))) : QThm S (iff
     (symAll fun P => symAll fun Q => imp (QF.and (QF.and (P ∈ₖ lam) (Q ∈ₖ lam)) (P ≠ₖ Q))
       (symDesc (𝐂ₖ ʻₖ P) fun γ => symDesc (𝐂ₖ ʻₖ Q) fun δ => γ ∩ₖ δ =ₖ Λₖ))
-    (𝐅ₖ ↾ₖ lam ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ)) := sorry
+    (𝐅ₖ ↾ₖ lam ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ)) :=
+  qapartSame qsym33_5 lam
 
 /-! ## ✱74·7 to ✱74·751: |Q and Q| -/
 section Cancel
