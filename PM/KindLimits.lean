@@ -41,14 +41,14 @@ theorem qLimBothPutL [Reducibility S] : KMap S fun α => symLimBoth α Q β := f
   qsymEqRH (qgivenLimBoth α Q β) (qgivenLimBoth γ Q β) fun φ _ => qimpIffTransL (qsym35_102 α Q β _ _)
     (qimpIffTransR (Kind.qimpAndIffCongr (Kind.qimpAndIffCongr (qextMemCls (Arg.app k φ) α γ) (qput (QL.t4_2 _)))
       (qput (QL.t4_2 _))) (qiffSymm (qsym35_102 γ Q β _ _)))
-/-- Under H, if H implies Q̆''α ⊂ β, then α ↿ Q = α ↿ Q ↾ β, for any Q, α and β. -/
+/-- Under H, if H implies Q̆''α ⊂ β, then α ↿ Q = α ↿ Q ↾ β, for any Q, α and β: ✱74·2 under H. -/
 theorem qbothOfDom [Reducibility S] (h : QThm S (imp H (Q̆ₖ ʻʻₖ α ⊂ₖ β))) :
     QThm S (imp H (α ↿ₖ Q =ₖ symLimBoth α Q β)) :=
   qsymEqRH (H := H) (qgivenLimDom α Q) (qgivenLimBoth α Q β) fun φ θ => qimpIffTransL (qsym35_1 α Q _ _)
     (qimpIffTransR (qsyl (qsyl h (qsyl (qiffMp (qsym37_171 Q α β)) (q11_1 (fun φ θ => imp (QF.and (Arg.app k φ ∈ₖ α)
       (symHolds (Arg.app k φ) Q (Arg.app l θ))) (Arg.app l θ ∈ₖ β)) φ θ))) (qiffMp (QL.t4_71 _ _)))
       (qiffSymm (qsym35_102 α Q β _ _)))
-/-- Under H, if H implies Q''β ⊂ α, then Q ↾ β = α ↿ Q ↾ β, for any Q, α and β. -/
+/-- Under H, if H implies Q''β ⊂ α, then Q ↾ β = α ↿ Q ↾ β, for any Q, α and β: ✱74·201 under H. -/
 theorem qbothOfCdom [Reducibility S] (h : QThm S (imp H (Q ʻʻₖ β ⊂ₖ α))) :
     QThm S (imp H (Q ↾ₖ β =ₖ symLimBoth α Q β)) :=
   qsymEqRH (H := H) (qgivenLimCdom Q β) (qgivenLimBoth α Q β) fun φ θ => qimpIffTransL (qsym35_101 Q β _ _)
@@ -66,7 +66,7 @@ end Limits
 
 section Back
 variable (Q : Sym V (.rel k l)) (κ : Sym V (.cls k)) (lam : Sym V (.cls l))
-/-- `κ ↿ Q ∈ Cls → 1 . κ = Q''λ . ⊃ . λ ∩ ᗡ'Q = Q̆''κ`, for the class that ᗡ'Q is and any Q, κ and λ. -/
+/-- `κ ↿ Q ∈ Cls → 1 . κ = Q''λ . ⊃ . λ ∩ ᗡ'Q = Q̆''κ`, for the class that ᗡ'Q is and any Q, κ and λ: ✱74·151. -/
 theorem qreturnCdom [Reducibility S] : QThm S (imp (QF.and (κ ↿ₖ Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (κ =ₖ Q ʻʻₖ lam))
     (lam ∩ₖ symCdomCls Q =ₖ Q̆ₖ ʻʻₖ κ)) :=
   let H := QF.and (κ ↿ₖ Q ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (κ =ₖ Q ʻʻₖ lam)
@@ -76,7 +76,8 @@ theorem qreturnCdom [Reducibility S] : QThm S (imp (QF.and (κ ↿ₖ Q ∈ₖ �
   have b : QThm S (imp H (κ =ₖ Q̆ₖ̆ₖ ʻʻₖ lam)) := qeqTransUnder (QL.t3_27 _ _) (qput (qsymEqSymm (qimgConvTwice Q lam)))
   have c := qsyl (qsyl (qcomp a b) (q72_57 (qkfunConv.1 Q) κ lam)) (qiffMp ((qrelDom.is (qkfunConv.1 Q)).at (eL _)))
   qsyl c (qiffMp (QThm.mp (qsym33_2 Q) (eL _ _ _)))
-/-- `Q ↾ λ ∈ 1 → Cls . λ = Q̆''κ . ⊃ . κ ∩ D'Q = Q''λ`, for the class that D'Q is and any Q, κ and λ. -/
+/-- `Q ↾ λ ∈ 1 → Cls . λ = Q̆''κ . ⊃ . κ ∩ D'Q = Q''λ`, for the class that D'Q is and any Q, κ and λ: ✱72·57, which
+    ✱74·15 repeats. -/
 theorem qreturnDom [Reducibility S] : QThm S (imp (QF.and (Q ↾ₖ lam ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (lam =ₖ Q̆ₖ ʻʻₖ κ))
     (κ ∩ₖ symDomCls Q =ₖ Q ʻʻₖ lam)) :=
   have a := qmpIff (qsyl (QL.t3_26 _ (lam =ₖ Q̆ₖ ʻʻₖ κ)) (qiffMp (q71_21 (qgivenLimCdom Q lam))))
@@ -105,7 +106,7 @@ theorem qcdomOver [Reducibility S] (R : Sym V (.rel k l)) (T : Sym V (.rel l m))
     (h : QThm S (imp H (symDomCls T ⊂ₖ symCdomCls R))) : QThm S (imp H (symCdomCls (R ❘ₖ T) =ₖ symCdomCls T)) :=
   qeqTransUnder (qput (qsym37_32c R T)) (qeqTransUnder (qsym37_27 T̆ₖ
     (qmpIff h (qput (QThm.mp (qsym33_21 T) (qextSubL _ _ _))))) (qput (qsym33_2 T)))
-/-- `α ∈ D'R_∈ . ≡ . (∃β) . α = R''β`, for any R and α. -/
+/-- `α ∈ D'R_∈ . ≡ . (∃β) . α = R''β`, for any R and α: ✱37·23 for one α. -/
 theorem qinDomEps [Reducibility S] (R : Sym V (.rel k l)) (α : Sym V (.cls k)) :
     QThm S (iff (symDesc (𝐃ₖ ʻₖ symEps R) fun μ => α ∈ₖ μ) (symEx fun β => α =ₖ R ʻʻₖ β)) :=
   qiffTrans (qinDom (symEps R) α) (qiffTrans (qsym33_13 (symEps R) α)
