@@ -4,7 +4,7 @@
 -- are reached through the declarations that use them, since `collectAxioms` is transitive.
 -- The pinned statements are imported too: their check theorems (`PM.check_pinned_…`) are under `PM`.
 -- A declaration in a file that tests/structure_files.txt lists is counted apart, unless its statement speaks of a derivation (Checks/StructureFiles.lean).
--- What says that something is derived is looked at under any name, also outside `PM`; such names are not in the two counts.
+-- Other non-internal names in those modules are looked at if their statements speak of derivations; they are not in the two counts.
 -- Run with `lake env lean AllAxioms.lean`; it reports how many were checked and lists any that use an axiom.
 import Lean
 import PM

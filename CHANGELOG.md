@@ -15,11 +15,12 @@ and a patch otherwise. The latest version and its date are also in [CITATION.cff
 Four new pages ask what *Principia* loses without the axiom of reducibility. Leave ✱12·1 and ✱12·11 out, and grant only that the functions
 which we read as predicative are *given*, that is, that each agrees with a predicative function. Then the Schröder-Bernstein theorem, ✱73·88,
 is not a theorem for the relations of which PM's (∃R) speaks. Of 1,168 propositions of ✱40 to ✱81, at the lowest types, 743 remain theorems
-and 397 do not. Of 1,649 numbered assertions of ✱30 to ✱81, 439 are not theorems at these types on one of our two readings, and 411 on the
-other. The 411 are all theorems if and only if two relative products are given; the 439, if and only if these and similarity are. Eleven of
-them we take in a special case: for x ♀ y we take only x, y and a fixed individual as values. And if ✱34·1 is asserted at all compatible
-types, and predicative means what p. 56 says, it gives back ✱12·11 for functions of any given order. There we grant a predicative function
-for every family of formulas within the bound of order, even for families that PM could not write.
+and 397 do not. The other 28 hold on our reading of p. 56 and fail on that of p. 57. Of 1,649 numbered assertions of ✱30 to ✱81, 439 are not
+theorems at these types on our reading of p. 57, and 411 on that of p. 56. In any system granting at least the corresponding rule, the 411 are
+all theorems if and only if two relative products are given; the 439, if and only if these and similarity are. Eleven of them we take in a
+special case: for x ♀ y we take only x, y and a fixed individual as values. And if ✱34·1 is asserted at all compatible types, and predicative
+means what p. 56 says, it gives back ✱12·11 for functions of any given order. There we grant a predicative function for every family of
+formulas within the bound of order, even for families that PM could not write.
 
 All this is about our reconstruction of PM's system. That what is predicative is a value of φ! is our rule; PM does not state it as a
 general one. Functions have one or two arguments here. PM has the axiom, and none of this is an objection to it. No numbered proposition is
@@ -51,8 +52,8 @@ added, none changes, and nothing is withdrawn.
   are all theorems if and only if two relative products are given: P | Q through relations between individuals, and the same one type up. All
   439 are theorems exactly when both products and "sm" between classes of individuals are given; "sm" does not follow from the products.
   ✱73·88 follows from the first product alone. For eleven of the 439 we take only x, y and a fixed individual as values of x ♀ y; none of
-  PM's examples on p. 311 is of this kind. Three of the others, ✱38·22, ✱38·23 and ✱38·3, are proved without the axiom only on a condition on
-  the supply and renaming of letters. Of higher types this says nothing.
+  PM's examples on p. 311 is of this kind. Three of the 1,200 other theorems without the axiom, ✱38·22, ✱38·23 and ✱38·3, are proved here
+  under a condition on the supply and renaming of letters. Of higher types this says nothing.
 - **R∗ and the powers of a relation.** For a predicative relation R between individuals, R∗, Pot‘R, Potid‘R, R_po and R_ts, in PM's own signs,
   are given if two sums of relations are given (`PM/WithoutRed/TwoSteps/Signs.lean`). The two products imply these sums.
 
@@ -89,8 +90,8 @@ jobs (255); 17215 names in AxiomCheck.lean (12240), 17208 of them with no axioms
 (22062) and 2243 private ones (242) in AllAxioms.lean, of which 1,174 in the listed files use an axiom (none), and the same 40
 others. Declarations that are not PM propositions and use comprehension: 4948 (1601). The kernel census has 11520 derivation
 theorems (6653), which with all that they use are 17132 declarations (11174); 83 of these use a constant at a universe level above
-`Type` (74). The increase is all from PM/WithoutRed/, but for one lemma, `all_pieces` in PM/Types/Star63To65.lean. The counts of RedCheck.lean for PM propositions, of StyleCheck.lean, of the
-ledgers and of the statement mutation are unchanged, and so are the features of the kernel that the census lists.
+`Type` (74). All nine are from PM/WithoutRed/. Of the new names in AxiomCheck.lean, only `all_pieces` in PM/Types/Star63To65.lean is
+from elsewhere. The counts of RedCheck.lean for PM propositions, of StyleCheck.lean, of the ledgers and of the statement mutation are unchanged, and so are the features of the kernel that the census lists.
 
 </details>
 

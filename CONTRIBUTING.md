@@ -84,7 +84,8 @@ mutation, and the Mathlib counterparts, which download Mathlib. The maintainer r
 from release 5.0.0 on before a release is pushed; a pull request does not need it.
 
 If you add theorems, also run `python3 scripts/gen_axiomcheck.py`, so that `AxiomCheck.lean` covers them
-(all but those written in the files that `tests/structure_files.txt` lists; AllAxioms.lean covers these).
+(all but those written in the files that `tests/structure_files.txt` lists; AllAxioms.lean checks these if their names are under `PM`, or if
+their statements speak of derivations).
 Then follow [docs/MAINTAINING.md](docs/MAINTAINING.md#a-routine-update), *A routine update*: the work, then
 the record. Pages say what is true now, with no dates in running text or headings and nothing kept at an
 old place; when, by whom and why something changed goes in the commit message, and what changed in CHANGELOG.md

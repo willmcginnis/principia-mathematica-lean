@@ -1,4 +1,4 @@
-"""The declarations that use an axiom are exactly those of tests/expected_axiom_users.txt, each with its
+"""The axiom users listed individually by AllAxioms are exactly those of tests/expected_axiom_users.txt, each with its
 known axioms, and the docs give their number.
 
 Guards against a new axiom user going unnoticed (e.g. a PM derivation picking up `propext` or
@@ -80,7 +80,7 @@ class AxiomUsers(unittest.TestCase):
         a listed file, and neither a result in one nor a lemma of another file: with the axiom user
         `PM.QModel.classical` and a result that names `PM.QThm` it says no. A statement by way of `FollowsFrom`, a definition
         that comes to `PM.QThm`, counts as one that names it. A statement is planted for each proof system of the rule's list, and
-        for the predicates that come to one of them; each predicate of the library whose rules make a proof system is one of these."""
+        for two predicates that come to one of them."""
         src = """import PM
 import Checks.StructureFiles
 open Lean Elab Command

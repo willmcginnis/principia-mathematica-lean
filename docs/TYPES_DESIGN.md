@@ -812,7 +812,8 @@ itself. The per-proposition ledgers have the format of `data/star11_ledger.json`
 ## 4. Axioms
 
 In release 16.1.0, `AxiomCheck.lean` lists 17215 names: every public theorem written under `PM/`, check theorems
-included, except in the files that `tests/structure_files.txt` lists; the results made there and elsewhere by commands; and
+included, except in the files that `tests/structure_files.txt` lists; the results made there and elsewhere by the commands listed in
+`scripts/gen_axiomcheck.py`; and
 the public definitions whose names contain "model" ([VERIFICATION.md](VERIFICATION.md)); 17208
 report no axioms. The other 7 are the
 three propositional metatheorems and four declarations of the classical collapse model (below). Every PM

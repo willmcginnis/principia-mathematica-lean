@@ -147,7 +147,8 @@ Ten pages are about the axioms of reducibility themselves:
   ✱30–✱81 (without ✱63–✱65) are not theorems without the axiom, on our reading of p. 57, and 411 on that of p. 56. The
   411 are all theorems if and only if two relative products are given, that is, agree with predicative functions; the 439,
   if and only if these and similarity are. For eleven assertions we take only x, y and a fixed individual as values of
-  x ♀ y. Three of those that are theorems, ✱38·22, ✱38·23 and ✱38·3, need a condition on the supply and renaming of letters.
+  x ♀ y. Three of those that are theorems, ✱38·22, ✱38·23 and ✱38·3, are proved here under a condition on the supply and
+  renaming of letters.
 - [docs/SCHROEDER_BERNSTEIN.md](docs/SCHROEDER_BERNSTEIN.md): ✱73·88 without the axiom, for classes of individuals. If the given
   correlations and the one asserted are all predicative, it is a theorem of none of our systems for the three readings. For
   correlations of higher orders the answer depends on the order, and on how "correlates" is said: written out, or by PM's
@@ -466,7 +467,7 @@ out, as CI does.
 ```
 lake build                      # builds and checks every file under PM/, and the pinned statements
 lake env lean AxiomCheck.lean   # which theorems, and some model definitions, use an axiom
-lake env lean AllAxioms.lean    # every declaration; counts the declarations set apart and lists the other axiom users
+lake env lean AllAxioms.lean    # names under PM, and derivations under other names; counts those set apart, lists the other axiom users
 lake env lean RedCheck.lean     # which rules each theorem uses, vs its signature
 lake env lean StyleCheck.lean   # every PM proposition, every style and system
 python3 data/fidelity_counts.py # fidelity counts from the ledgers
