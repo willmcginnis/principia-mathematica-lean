@@ -43,6 +43,15 @@ theorem qnoneSub [Reducibility S] (α : Sym V (.cls k)) (β : Sym V (.cls l)) :
     QThm S (symDomCls (Λ̇ₖ : Sym V (.rel k l)) ⊂ₖ α) ∧ QThm S (symCdomCls (Λ̇ₖ : Sym V (.rel k l)) ⊂ₖ β) :=
   ⟨q10_11 fun _ => qdomOut (QL.t2_08 _) fun _ => qclash (QL.t3_27 _ _) (qput (qrnone _ _)),
     q10_11 fun _ => qcdomOut (QL.t2_08 _) fun _ => qclash (QL.t3_27 _ _) (qput (qrnone _ _))⟩
+/-- (∃φ) . Dφ implies what every Dφ implies, -/
+theorem qassertsEx {τ : Ty} {D : V τ → QF V} {C : QF V} (h : ∀ x, QThm S (imp (D x) C)) : QThm S (imp (ex D) C) :=
+  QThm.mp (q10_11 h) (qiffMp (q10_23 _ _))
+/-- and G(ιX)(ΦX) what every ΦX implies. -/
+theorem qassertsDesc [Reducibility S] {Φ G : Sym V k → QF V} {C : QF V} (h : ∀ φ, QThm S (imp (Φ (Arg.app k φ)) C)) :
+    QThm S (imp (symDesc Φ G) C) := qsyl (qsyl (Kind.descE _) (Arg.isKind _).exOf) (qassertsEx h)
+/-- A proposition about R'x asserts that some φ! gives x. -/
+theorem qassertsFn [Reducibility S] (R : Sym V (.rel k l)) (x : Sym V l) (G : Sym V k → QF V) :
+    QThm S (imp (symDesc (R ʻₖ x) G) (symGiven x)) := qsyl (Kind.descE _) (qfnGiven R x)
 section Swap
 variable {x y : Sym V k}
 /-- a(x ↓ y ⊍ y ↓ x)b . ≡ : a = x . b = y . ∨ . a = y . b = x -/

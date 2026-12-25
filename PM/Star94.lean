@@ -8,8 +8,7 @@ import PM.KindPowerProducts
   are similar if one of the two is one-one and the other fits it (✱94·53·54). With ✱95·71 this is a second proof of the
   Schröder-Bernstein theorem (✱73·88). Only ✱94·64 is used later, in ✱95·23.
 
-  State of the file: all 27 are stated and proved. PM's S is `T` in Lean,
-  where S names the system, and PM's T is `U`.
+  All 27 are proved here. PM's S is `T` in Lean, where S names the system, and PM's T is `U`.
 
   Types. In ✱94·12 to ✱94·54 R relates things of a kind k to things of a kind l, and S things of l to things of k; so R
   | S relates things of k, and S | R things of l. In ✱94·6 to ✱94·64 both relate things of one kind, since R | S = S |
@@ -29,6 +28,9 @@ import PM.KindPowerProducts
   The print. The statements, hints and Dem.s were read on the page images of a scan of the 1910 print and compared with
   the Gutenberg #78050 transcription. No difference in a statement was found. In lines (2) and (3) of the Dem. of ✱94·12
   the print has T' where the transcription has T. No slip of the print was found.
+
+  What each proof has in common with PM's Dem. or hint, and where it departs, is recorded in
+  `data/star94_ledger.json`, with a row for each, and the principal changes are in its docstring too.
 
   Names: `q94_1` is ✱94·1, and so on.
 -/

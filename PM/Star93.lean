@@ -14,8 +14,7 @@ import PM.KindGenerations
   one step from it and no more, and so on. The terms of C'P that belong to no generation are those of p'ᗡ''Pot'P
   (✱93·274·275). ✱93·1 to ✱93·12 are "also used in the theory of series" (p. 609).
 
-  State of the file: all 57 are stated and proved. PM's S is `T` in Lean,
-  where S names the system, and where S and T both occur PM's T is `U`.
+  All 57 are proved here. PM's S is `T` in Lean, where S names the system, and where S and T both occur PM's T is `U`.
 
   Types. P relates things of one kind k. B is a relation of things to relations, so that B'P and B⃗'P are descriptive
   functions of P, and min_P a relation of things to classes, so that min_P'α is one of α. T of ✱93·132 and ✱93·31 may
@@ -32,6 +31,10 @@ import PM.KindGenerations
   - On T: ✱93·31.
   - On P and T: ✱93·132.
   - On P and α: ✱93·111, ·113, ·116 and ·118.
+  In each the proposition implies, for some values of the other letters, that some φ! gives the letter; the other 32
+  ask no such thing of their letters. Without the premises on any of its letters none of the 25 is a theorem for every
+  Lean function in their place (the counter-models at the end, one for each of the 30 letters). For relations between
+  terms and classes of terms each of the premises is a theorem; three such cases are in `check_star93_terms`.
 
   Scope, as in PM/Star51.lean and PM/Star80.lean: each printed description has the smallest printed proposition around
   it as its scope, and the one written first has the larger scope. A chain of identities or of ≡ is the product of its
@@ -42,6 +45,9 @@ import PM.KindGenerations
   the Gutenberg #78050 transcription. The transcription numbers ✱93·12 and ✱93·2 as ✱92·12 and ✱92·2 and loses the ∼ in
   the Dem. of ✱93·27. Two statements are mended here, as in the second edition: ✱93·132 is false in the print
   (`check_star93_132_as_printed`), and ✱93·31 lacks a ᗡ'.
+
+  What each proof has in common with PM's Dem. or hint, and where it departs, is recorded in
+  `data/star93_ledger.json`, with a row for each, and the principal changes are in its docstring too.
 
   Names: `q93_1` is ✱93·1, and so on.
 -/
@@ -126,7 +132,8 @@ theorem qbegAt [Reducibility S] (x : Sym V k) (P : Sym V (.rel k k)) :
 theorem qrelBeg [Reducibility S] : KRel S (𝐁ₖ⃗ₖ : Sym V (.rel (.cls k) (.rel k k))) symBegCls :=
   (qrelReferents 𝐁ₖ).congr qkfunBeg fun P => qsymEqI ((qkfunReferents _).1 P) (qkfunBeg.1 P) fun _ =>
     qiffTrans (qmemReferents 𝐁ₖ _ P) (qbegAt _ P)
-/-- ✱93·101 `⊢ . B⃗'P = D'P − ᗡ'P` [✱93·1 . ✱32·18] P has the premise that some φ! gives it, which PM does not print. -/
+/-- ✱93·101 `⊢ . B⃗'P = D'P − ᗡ'P` [✱93·1 . ✱32·18] P has the premise that some φ! gives it, which PM does not print
+    (`not_qthm_star93_101_without_given`). -/
 theorem q93_101 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
     QThm S (symDesc (𝐁ₖ⃗ₖ ʻₖ P) fun α => symDesc (𝐃ₖ ʻₖ P) fun β => symDesc (ᗡₖ ʻₖ P) fun γ => α =ₖ β −ₖ γ) :=
   QThm.mp ((Arg.isKind _).reflX (qkfunBeg.1 P)) (qiffMpr ((qrelBeg.is hP).at3 (qrelDom.is hP) (qrelCdom.is hP) (G :=
@@ -158,7 +165,8 @@ theorem q93_102 [Reducibility S] (x : Sym V k) (P : Sym V (.rel k k)) :
           (G := fun α β => symDesc (ιₖ̆ₖ ʻₖ (α −ₖ β)) fun z => x =ₖ z)
           (fun β => (qmapDiffL β).ext e) fun α => (qmapDiffR α).ext e))))
   qandI (qiffTrans a b) (qiffSymm b)
-/-- ✱93·103 `⊢ . B⃗'P = C'P − ᗡ'P`. P has the premise that some φ! gives it, which PM does not print. -/
+/-- ✱93·103 `⊢ . B⃗'P = C'P − ᗡ'P`. P has the premise that some φ! gives it, which PM does not print
+    (`not_qthm_star93_103_without_given`). -/
 theorem q93_103 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
     QThm S (symDesc (𝐁ₖ⃗ₖ ʻₖ P) fun α => symDesc (𝐂ₖ ʻₖ P) fun β => symDesc (ᗡₖ ʻₖ P) fun γ => α =ₖ β −ₖ γ) :=
   QThm.mp (qsymEqSymm (qsymEqTrans ((qmapDiffL _).put (qsym33_16 P)) (qsumDiff _ _)))
@@ -206,7 +214,7 @@ theorem qrelMin [Reducibility S] (P : Sym V (.rel k k)) : KRel S (𝐦𝐢𝐧�
   (qrelReferents (𝐦𝐢𝐧ₖ P)).congr (qkfunMin P) fun α => qsymEqI ((qkfunReferents _).1 α) ((qkfunMin P).1 α) fun _ =>
     qiffTrans (qmemReferents (𝐦𝐢𝐧ₖ P) _ α) (qminAt _ P α)
 /-- ✱93·111 `⊢ . min⃗_P'α = α ∩ C'P − P̆''α` [✱93·11 . ✱32·18] P and α have the premise that some φ! gives each, which
-    PM does not print. -/
+    PM does not print (`not_qthm_star93_111_without_given_P`, `not_qthm_star93_111_without_given_α`). -/
 theorem q93_111 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P))
     {α : Sym V (.cls k)} (hα : QThm S (symGiven α)) :
     QThm S (symDesc (((𝐦𝐢𝐧ₖ P)⃗ₖ) ʻₖ α) fun β => symDesc (𝐂ₖ ʻₖ P) fun γ => β =ₖ (α ∩ₖ γ) −ₖ (P̆ₖ ʻʻₖ α)) :=
@@ -224,7 +232,8 @@ theorem qminBeg [Reducibility S] (P : Sym V (.rel k k)) :
   ⟨qsymEqTrans ((qmapDiffL _).put e) ((qmapDiffR _).put (qsym37_25c P)),
     qsymEqTrans ((qmapDiffL _).put c) (qsymEqTrans ((qmapDiffR _).put (qsymEqTrans i (qsym33_2 P)))
       (qsymEqTrans ((qmapDiffL _).put (qsym33_16 P)) (qsumDiff _ _)))⟩
-/-- ✱93·112 `⊢ . B⃗'P = min⃗_P'D'P = min⃗_P'C'P`. P has the premise that some φ! gives it, which PM does not print. -/
+/-- ✱93·112 `⊢ . B⃗'P = min⃗_P'D'P = min⃗_P'C'P`. P has the premise that some φ! gives it, which PM does not print
+    (`not_qthm_star93_112_without_given`). -/
 theorem q93_112 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
     QThm S (QF.and (symDesc (𝐁ₖ⃗ₖ ʻₖ P) fun α => symDesc (symFnVia ((𝐦𝐢𝐧ₖ P)⃗ₖ) (fun γ => γ) (𝐃ₖ ʻₖ P))
       fun β => α =ₖ β) (symDesc (symFnVia ((𝐦𝐢𝐧ₖ P)⃗ₖ) (fun γ => γ) (𝐃ₖ ʻₖ P)) fun α => symDesc
@@ -233,8 +242,8 @@ theorem q93_112 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P
   have e := qminBeg (S := S) P
   qandI ((qrelBeg.is hP).eq d KMap.id KMap.id (qsymEqSymm e.1))
     (d.eq ((qrelMin P).via1 (qrelField.is hP)) KMap.id KMap.id (qsymEqTrans e.1 (qsymEqSymm e.2)))
-/-- ✱93·113 `⊢ . min⃗_P'α ⊂ α ∩ C'P` [✱93·111] P and α have the premise that some φ! gives each, which PM does not
-    print. -/
+/-- ✱93·113 `⊢ . min⃗_P'α ⊂ α ∩ C'P` [✱93·111] P and α have the premise that some φ! gives each, which PM does not print
+    (`not_qthm_star93_113_without_given_P`, `not_qthm_star93_113_without_given_α`). -/
 theorem q93_113 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P))
     {α : Sym V (.cls k)} (hα : QThm S (symGiven α)) :
     QThm S (symDesc (((𝐦𝐢𝐧ₖ P)⃗ₖ) ʻₖ α) fun β => symDesc (𝐂ₖ ʻₖ P) fun γ => β ⊂ₖ α ∩ₖ γ) :=
@@ -259,7 +268,7 @@ theorem q93_115 [Reducibility S] (x : Sym V k) (P : Sym V (.rel k k)) (α : Sym 
     (qsyl (qmeetR (qmeetL (QL.t2_08 _))) (qsyl (qiffMpr (qinField P x)) (qfieldGiven P _)))
     (qrelField.atUnder (QL.t2_08 _) ((KMap.comp (qmapDiffL _) (qmapInterR α)).ext (qextMemCls x)))))
 /-- ✱93·116 `⊢ . max⃗_P'α = α ∩ C'P − P''α` [✱93·115 . ✱32·18] P and α have the premise that some φ! gives each, which
-    PM does not print. -/
+    PM does not print (`not_qthm_star93_116_without_given_P`, `not_qthm_star93_116_without_given_α`). -/
 theorem q93_116 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P))
     {α : Sym V (.cls k)} (hα : QThm S (symGiven α)) :
     QThm S (symDesc (((𝐦𝐚𝐱ₖ P)⃗ₖ) ʻₖ α) fun β => symDesc (𝐂ₖ ʻₖ P) fun γ => β =ₖ (α ∩ₖ γ) −ₖ (P ʻʻₖ α)) :=
@@ -267,7 +276,7 @@ theorem q93_116 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P
     (G := fun β γ => β =ₖ (α ∩ₖ γ) −ₖ (P ʻʻₖ α)) (fun _ => Kind.ext_eqL (Arg.isKind _) _)
       fun _ => (KMap.comp (qmapDiffL _) (qmapInterR α)).ext (Kind.ext_eqR (Arg.isKind _) _)))
 /-- ✱93·117 `⊢ . B⃗'P̆ = max⃗_P'ᗡ'P = max⃗_P'C'P` [✱93·112·114] P has the premise that some φ! gives it, which PM does
-    not print. -/
+    not print (`not_qthm_star93_117_without_given`). -/
 theorem q93_117 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
     QThm S (QF.and (symDesc (𝐁ₖ⃗ₖ ʻₖ P̆ₖ) fun α => symDesc (symFnVia ((𝐦𝐚𝐱ₖ P)⃗ₖ) (fun γ => γ) (ᗡₖ ʻₖ P))
       fun β => α =ₖ β) (symDesc (symFnVia ((𝐦𝐚𝐱ₖ P)⃗ₖ) (fun γ => γ) (ᗡₖ ʻₖ P)) fun α => symDesc
@@ -282,8 +291,8 @@ theorem q93_117 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P
   have b := qsymEqTrans (qsymEqSymm e.2) (KMap.put (qkfunMin P̆ₖ).2 turn)
   qandI ((qrelBeg.is (qkfunConv.1 P)).eq d KMap.id KMap.id a)
     (d.eq ((qrelMin P̆ₖ).via1 (qrelField.is hP)) KMap.id KMap.id (qsymEqTrans (qsymEqSymm a) b))
-/-- ✱93·118 `⊢ . max⃗_P'α ⊂ α ∩ C'P` [✱93·116] P and α have the premise that some φ! gives each, which PM does not
-    print. -/
+/-- ✱93·118 `⊢ . max⃗_P'α ⊂ α ∩ C'P` [✱93·116] P and α have the premise that some φ! gives each, which PM does not print
+    (`not_qthm_star93_118_without_given_P`, `not_qthm_star93_118_without_given_α`). -/
 theorem q93_118 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P))
     {α : Sym V (.cls k)} (hα : QThm S (symGiven α)) :
     QThm S (symDesc (((𝐦𝐚𝐱ₖ P)⃗ₖ) ʻₖ α) fun β => symDesc (𝐂ₖ ʻₖ P) fun γ => β ⊂ₖ α ∩ₖ γ) :=
@@ -291,7 +300,7 @@ theorem q93_118 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P
     (qiffMpr (((qrelMin P̆ₖ).is hα).at2 (qrelField.is hP)
       (G := fun β γ => β ⊂ₖ α ∩ₖ γ) (fun _ => qextSubL _) fun _ => (qmapInterR α).ext (qextSubR _)))
 /-- ✱93·12 `⊢ . B⃗'P̆ = ᗡ'P − D'P = C'P − D'P` [✱93·101·103 . ✱33·2·21·22] P has the premise that some φ! gives it,
-    which PM does not print. -/
+    which PM does not print (`not_qthm_star93_12_without_given`). -/
 theorem q93_12 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
     QThm S (QF.and (symDesc (𝐁ₖ⃗ₖ ʻₖ P̆ₖ) fun α => symDesc (ᗡₖ ʻₖ P) fun β => symDesc (𝐃ₖ ʻₖ P)
       fun γ => α =ₖ β −ₖ γ) (symDesc (ᗡₖ ʻₖ P) fun α => symDesc (𝐃ₖ ʻₖ P) fun β => symDesc (𝐂ₖ ʻₖ P)
@@ -318,7 +327,7 @@ theorem qminFirst [Reducibility S] (P : Sym V (.rel k k)) :
   qsymEqTrans (KMap.put (qkfunMin P).2 (qsymEqTrans (KMap.put qkfunCdom.2 (qsymEqSymm (qlimIdent _)))
     (qdomLimIdent (qkfunField.1 P)).2)) (qminBeg P).2
 /-- ✱93·13 `⊢ . min⃗_P'ᗡ'(I ↾ C'P) = B⃗'P` [✱50·5·52 . ✱93·112] P has the premise that some φ! gives it, which PM does
-    not print. -/
+    not print (`not_qthm_star93_13_without_given`). -/
 theorem q93_13 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
     QThm S (symDesc (symFnVia ((𝐦𝐢𝐧ₖ P)⃗ₖ) (fun γ => γ) (symFnVia ᗡₖ (fun γ => 𝐈ₖ ↾ₖ γ) (𝐂ₖ ʻₖ P)))
       fun α => symDesc (𝐁ₖ⃗ₖ ʻₖ P) fun β => α =ₖ β) :=
@@ -327,7 +336,7 @@ theorem q93_13 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)
 
 /-! ## ✱93·131 to ✱93·275: gen'P -/
 /-- ✱93·131 `⊢ . min⃗_P'ᗡ'P = ᗡ'P − ᗡ'P²`. P² is P | P (✱34·02). P has the premise that some φ! gives it, which PM does
-    not print. -/
+    not print (`not_qthm_star93_131_without_given`). -/
 theorem q93_131 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
     QThm S (symDesc (symFnVia ((𝐦𝐢𝐧ₖ P)⃗ₖ) (fun γ => γ) (ᗡₖ ʻₖ P)) fun α => symDesc (ᗡₖ ʻₖ P) fun β => symDesc
       (ᗡₖ ʻₖ (P ❘ₖ P)) fun γ => α =ₖ β −ₖ γ) :=
@@ -343,7 +352,8 @@ theorem qminCdom [Reducibility S] (P : Sym V (.rel k k)) (T : Sym V (.rel l k)) 
   qsymEqTrans ((qmapDiffL _).put (qsym22_51 _ _)) ((qmapDiffR _).put (qsymEqSymm (qsym37_32c T P)))
 /-- ✱93·132 `⊢ . min⃗_P'ᗡ'T = C'P ∩ ᗡ'T − ᗡ'(T | P)`. The print (p. 611) lacks the factor C'P. It is false then, as for
     P = Λ̇ and T = I: `check_star93_132_as_printed`. The second edition has the factor (p. 582). P and T have the
-    premise that some φ! gives each, which PM does not print. -/
+    premise that some φ! gives each, which PM does not print (`not_qthm_star93_132_without_given_P`,
+    `not_qthm_star93_132_without_given_T`). -/
 theorem q93_132 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P))
     {T : Sym V (.rel l k)} (hT : QThm S (symGiven T)) :
     QThm S (symDesc (symFnVia ((𝐦𝐢𝐧ₖ P)⃗ₖ) (fun γ => γ) (ᗡₖ ʻₖ T)) fun α => symDesc (𝐂ₖ ʻₖ P) fun β => symDesc
@@ -412,12 +422,13 @@ theorem qgenZero [Reducibility S] {H : QF V} {P : Sym V (.rel k k)} (g : QThm S 
 theorem qgenBeg [Reducibility S] {H : QF V} {P : Sym V (.rel k k)} (g : QThm S (imp H (symGiven P))) :
     QThm S (imp H (symBegCls P ∈ₖ 𝐠𝐞𝐧ʻP)) :=
   qgenIn (qgenZero g) (qput (qsymEqSymm (qminFirst P)))
-/-- ✱93·22 `⊢ . B⃗'P ∈ gen'P` [✱93·2·13 . ✱91·35] P has the premise that some φ! gives it, which PM does not print. -/
+/-- ✱93·22 `⊢ . B⃗'P ∈ gen'P` [✱93·2·13 . ✱91·35] P has the premise that some φ! gives it, which PM does not print
+    (`not_qthm_star93_22_without_given`). -/
 theorem q93_22 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
     QThm S (symDesc (𝐁ₖ⃗ₖ ʻₖ P) fun α => α ∈ₖ 𝐠𝐞𝐧ʻP) :=
   QThm.mp (QThm.mp hP (qgenBeg (QL.t2_08 _))) (qiffMpr ((qrelBeg.is hP).at (qextMem _)))
 /-- ✱93·221 `⊢ . ᗡ'P − ᗡ'P² ∈ gen'P` [✱93·2·131 . ✱91·351·23] P has the premise that some φ! gives it, which PM does not
-    print. -/
+    print (`not_qthm_star93_221_without_given`). -/
 theorem q93_221 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
     QThm S (symDesc (ᗡₖ ʻₖ P) fun α => symDesc (ᗡₖ ʻₖ (P ❘ₖ P)) fun β => α −ₖ β ∈ₖ 𝐠𝐞𝐧ʻP) :=
   have h := qpotToId (S := S) (QL.t2_08 (symPot P fun lam => P ∈ₖ lam))
@@ -428,7 +439,8 @@ theorem q93_221 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P
 /-- Some φ! gives gen'P for any P. -/
 theorem qgivenGen [Reducibility S] (P : Sym V (.rel k k)) : QThm S (symGiven (𝐠𝐞𝐧ʻP)) :=
   Arg.given_of_ext (Kind.ext_desc (F := fun lam α => α ∈ₖ (𝐦𝐢𝐧ₖ P)⃗ₖ ʻʻₖ ᗡₖ ʻʻₖ lam) _ fun _ => qextMem _)
-/-- ✱93·23 `⊢ . gen'P = ι'B⃗'P ∪ min⃗_P''ᗡ''Pot'P`. P has the premise that some φ! gives it, which PM does not print. -/
+/-- ✱93·23 `⊢ . gen'P = ι'B⃗'P ∪ min⃗_P''ᗡ''Pot'P`. P has the premise that some φ! gives it, which PM does not print
+    (`not_qthm_star93_23_without_given`). -/
 theorem q93_23 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
     QThm S (symDesc (symFnVia ιₖ (fun γ => γ) (𝐁ₖ⃗ₖ ʻₖ P)) fun κ => symPot P fun lam => 𝐠𝐞𝐧ʻP =ₖ κ ∪ₖ
       (𝐦𝐢𝐧ₖ P)⃗ₖ ʻʻₖ ᗡₖ ʻʻₖ lam) :=
@@ -593,7 +605,7 @@ theorem qallPowId [Reducibility S] {H : QF V} {P T : Sym V (.rel k k)} {x : Sym 
     (qallPowTake (qweak m) (qpotIn (qextGet (G := fun Q => symHolds T P₍ₜₛ₎ₖ Q) (qextHoldsR _ _)
       (qweak (qlimAtField g (qput (qsym22_42 _))).2) (QL.t3_27 _ _))))
 /-- ✱93·261 `⊢ . p'ᗡ''Pot'P = p'ᗡ''Potid'P . p'ᗡ''Pot'P ⊂ ᗡ'P`. P has the premise that some φ! gives it, which PM does
-    not print. -/
+    not print (`not_qthm_star93_261_without_given`). -/
 theorem q93_261 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
     QThm S (QF.and (symPot P fun lam => symPotid P fun ρ => pʻᗡₖ ʻʻₖ lam =ₖ pʻᗡₖ ʻʻₖ ρ)
       (symPot P fun lam => symDesc (ᗡₖ ʻₖ P) fun α => pʻᗡₖ ʻʻₖ lam ⊂ₖ α)) :=
@@ -665,7 +677,8 @@ theorem qgenRest [Reducibility S] {H : QF V} {P : Sym V (.rel k k)} (g : QThm S 
         (q93_27 P x))) (qweak p))
       (have f := qsubTake (qput (QThm.mp (qsym33_161 P) (QL.t3_27 _ _))) (qallPowBase (qweak g) (QL.t3_27 _ _))
        qlessIn f (qmprIff (qmprIff (QL.t3_27 _ _) (qweak p)) (qsyl (qmprIff f (qweak d)) (q93_27 P x))))
-/-- ✱93·271 `⊢ . C'P − s'gen'P = p'ᗡ''Pot'P`. P has the premise that some φ! gives it, which PM does not print. -/
+/-- ✱93·271 `⊢ . C'P − s'gen'P = p'ᗡ''Pot'P`. P has the premise that some φ! gives it, which PM does not print
+    (`not_qthm_star93_271_without_given`). -/
 theorem q93_271 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
     QThm S (symDesc (𝐂ₖ ʻₖ P) fun α => symPot P fun lam => α −ₖ (sʻ𝐠𝐞𝐧ʻP) =ₖ pʻᗡₖ ʻʻₖ lam) :=
   QThm.mp (QThm.mp hP (qgenRest (QL.t2_08 _))) (qiffMpr ((qrelField.is hP).at2 (qpotIs hP)
@@ -674,12 +687,13 @@ theorem q93_271 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P
 /-- For every P the sum of its generations is contained in its field, for the class. -/
 theorem qgenField [Reducibility S] (P : Sym V (.rel k k)) : QThm S (sʻ𝐠𝐞𝐧ʻP ⊂ₖ symFldCls P) :=
   q10_11 fun _ => qgenSumOut (QL.t2_08 _) fun _ => qmeetR (qmeetL (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)))
-/-- ✱93·272 `⊢ . s'gen'P ⊂ C'P`. P has the premise that some φ! gives it, which PM does not print. -/
+/-- ✱93·272 `⊢ . s'gen'P ⊂ C'P`. P has the premise that some φ! gives it, which PM does not print
+    (`not_qthm_star93_272_without_given`). -/
 theorem q93_272 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
     QThm S (symDesc (𝐂ₖ ʻₖ P) fun α => sʻ𝐠𝐞𝐧ʻP ⊂ₖ α) :=
   QThm.mp (qgenField P) (qiffMpr ((qrelField.is hP).at (qextSubR _)))
 /-- ✱93·273 `⊢ . C'P − p'ᗡ''Pot'P = s'gen'P` [✱93·271·272 . ✱24·492] P has the premise that some φ! gives it, which PM
-    does not print. -/
+    does not print (`not_qthm_star93_273_without_given`). -/
 theorem q93_273 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
     QThm S (symDesc (𝐂ₖ ʻₖ P) fun α => symPot P fun lam => α −ₖ (pʻᗡₖ ʻʻₖ lam) =ₖ sʻ𝐠𝐞𝐧ʻP) :=
   have e := QThm.mp hP (qgenRest (QL.t2_08 _))
@@ -698,13 +712,13 @@ theorem qgenSplit [Reducibility S] {H : QF V} {P : Sym V (.rel k k)} (g : QThm S
   qeqTransUnder (qturnUnder (qlessBack (qput (qkfunField.1 P)) (qput (qgenField P))))
     (qeqTransUnder (qput (qsym22_57 _ _)) (qsyl (qgenRest g) (qmapUnionR _ _ _)))
 /-- ✱93·274 `⊢ . C'P = s'gen'P ∪ p'ᗡ''Pot'P` [✱24·411 . ✱93·271·272] P has the premise that some φ! gives it, which PM
-    does not print. -/
+    does not print (`not_qthm_star93_274_without_given`). -/
 theorem q93_274 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
     QThm S (symDesc (𝐂ₖ ʻₖ P) fun α => symPot P fun lam => α =ₖ sʻ𝐠𝐞𝐧ʻP ∪ₖ pʻᗡₖ ʻʻₖ lam) :=
   (qrelField.is hP).eq (qpotIs hP) KMap.id ((qmapUnionR _).comp (KMap.comp qproductCongr (qmapImg ᗡₖ)))
     (QThm.mp hP (qgenSplit (QL.t2_08 _)))
 /-- ✱93·275 `⊢ . s'gen'P ∩ p'ᗡ''Pot'P = Λ` [✱93·271 . ✱24·21] P has the premise that some φ! gives it, which PM does not
-    print. -/
+    print (`not_qthm_star93_275_without_given`). -/
 theorem q93_275 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
     QThm S (symPot P fun lam => sʻ𝐠𝐞𝐧ʻP ∩ₖ pʻᗡₖ ʻʻₖ lam =ₖ Λₖ) :=
   (qpotIs hP).eqL ((qmapInterR _).comp (KMap.comp qproductCongr (qmapImg ᗡₖ)))
@@ -755,7 +769,7 @@ theorem qminNext [Reducibility S] {H : QF V} {P : Sym V (.rel k k)} {T : Sym V (
     (qput (KMap.put (qkfunMin P).2 (qsymEqSymm (qsym37_32c T P)))))
 /-- ✱93·31 `⊢ : P ∈ 1 → Cls . ⊃ . P̆''min⃗_P'ᗡ'T = min⃗_P'ᗡ'(T | P)`. The print (p. 613) lacks the ᗡ' before (T | P),
     and the formula has no meaning then. The Dem. has it, and so has the second edition (p. 585). T has the premise that
-    some φ! gives it, which PM does not print. -/
+    some φ! gives it, which PM does not print (`not_qthm_star93_31_without_given`). -/
 theorem q93_31 [Reducibility S] (P : Sym V (.rel k k)) {T : Sym V (.rel l k)} (hT : QThm S (symGiven T)) :
     QThm S (imp (P ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (symFnVia ((𝐦𝐢𝐧ₖ P)⃗ₖ) (fun γ => γ) (ᗡₖ ʻₖ T)) fun α => symDesc
       (symFnVia ((𝐦𝐢𝐧ₖ P)⃗ₖ) (fun γ => γ) (ᗡₖ ʻₖ (T ❘ₖ P))) fun β => P̆ₖ ʻʻₖ α =ₖ β)) :=
@@ -1011,7 +1025,8 @@ theorem qallPowHer [Reducibility S] {H : QF V} {P : Sym V (.rel k k)} (g : QThm 
         (qcdomOut (qallPowId (qweak (qweak (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _))))
           (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _))) fun _ =>
           qcdomHas (qprodIn (QL.t3_27 _ _) (qweak (qweak (qweak (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)))))))
-/-- ✱93·412 `⊢ . P̆''p'ᗡ''Pot'P ⊂ p'ᗡ''Pot'P`. P has the premise that some φ! gives it, which PM does not print. -/
+/-- ✱93·412 `⊢ . P̆''p'ᗡ''Pot'P ⊂ p'ᗡ''Pot'P`. P has the premise that some φ! gives it, which PM does not print
+    (`not_qthm_star93_412_without_given`). -/
 theorem q93_412 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
     QThm S (symPot P fun lam => symPot P fun ρ => P̆ₖ ʻʻₖ pʻᗡₖ ʻʻₖ lam ⊂ₖ pʻᗡₖ ʻʻₖ ρ) :=
   QThm.mp (QThm.mp hP (qallPowHer (QL.t2_08 _))) (qiffMpr ((qpotIs hP).at2 (qpotIs hP)
@@ -1042,7 +1057,8 @@ theorem q93_42 [Reducibility S] (P : Sym V (.rel k k)) :
   qmprIff e (qimpIffTrans (qdescIffUnder _ fun _ =>
     qpotUnder g ((KMap.comp qproductCongr (qmapImg ᗡₖ)).ext (Kind.ext_eqR (Arg.isKind _) _)))
     (qpotUnder g (((qmapImg P̆ₖ).comp (KMap.comp qproductCongr (qmapImg ᗡₖ))).ext (Kind.ext_eqL (Arg.isKind _) _))))
-/-- ✱93·431 `⊢ . p'ᗡ''Pot'P = p'ᗡ''| P''Pot'P`. P has the premise that some φ! gives it, which PM does not print. -/
+/-- ✱93·431 `⊢ . p'ᗡ''Pot'P = p'ᗡ''| P''Pot'P`. P has the premise that some φ! gives it, which PM does not print
+    (`not_qthm_star93_431_without_given`). -/
 theorem q93_431 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
     QThm S (symPot P fun lam => symPot P fun ρ => pʻᗡₖ ʻʻₖ lam =ₖ pʻᗡₖ ʻʻₖ symProdR P ʻʻₖ ρ) :=
   have a := qpotIs hP
@@ -1220,7 +1236,8 @@ theorem qloopAt [Reducibility S] {H : QF V} {P : Sym V (.rel k k)} {x : Sym V k}
       (qsyl (qrMeetR (QL.t3_27 _ _)) (qiffMp (q50_1 _ _))) (qrMeetL (QL.t3_27 _ _)))
     (qextGet (G := fun y => symHolds y P₍ₚₒ₎ₖ x) (qextHoldsL _ _)
       (qsyl (qrMeetR (QL.t3_27 _ _)) (qiffMp (q50_1 _ _))) (qrMeetL (QL.t3_27 _ _)))
-/-- ✱93·55 `⊢ . C'(P_po ∩̇ I) ⊂ p'ᗡ''Pot'P`. P has the premise that some φ! gives it, which PM does not print. -/
+/-- ✱93·55 `⊢ . C'(P_po ∩̇ I) ⊂ p'ᗡ''Pot'P`. P has the premise that some φ! gives it, which PM does not print
+    (`not_qthm_star93_55_without_given`). -/
 theorem q93_55 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
     QThm S (symDesc (𝐂ₖ ʻₖ (P₍ₚₒ₎ₖ ∩̇ₖ 𝐈ₖ)) fun α => symPot P fun lam => α ⊂ₖ pʻᗡₖ ʻʻₖ lam) :=
   QThm.mp (q10_11 fun _ => qexOut (qsyl (qloopAt (P := P) (QL.t2_08 _)) (qiffMp (qrpoAt P _ _))) fun _ =>
@@ -1264,4 +1281,250 @@ theorem refute93_132 [Reducibility S] {x : Sym V k} (hx : QThm S (symGiven x)) :
     here classes, of which Λ is one. -/
 theorem check_star93_132_as_printed [Reducibility S] :
     QThm S (.neg (QF.printed93_132 (Λ̇ₖ : Sym V (.rel (.cls k) (.cls k))) 𝐈ₖ)) := refute93_132 qgivenNull
+/-- For relations between terms ✱93·132, ✱93·22 and ✱93·274 hold as printed, ✱93·132 with its mended right side: each
+    premise on a letter is a theorem there. -/
+theorem check_star93_terms [Reducibility S] {a b : Ty} (P : Sym V (.rel (.ind a) (.ind a)))
+    (T : Sym V (.rel (.ind b) (.ind a))) :
+    QThm S (symDesc (symFnVia ((𝐦𝐢𝐧ₖ P)⃗ₖ) (fun γ => γ) (ᗡₖ ʻₖ T)) fun α => symDesc (𝐂ₖ ʻₖ P) fun β => symDesc
+      (ᗡₖ ʻₖ T) fun γ => symDesc (ᗡₖ ʻₖ (T ❘ₖ P)) fun δ => α =ₖ (β ∩ₖ γ) −ₖ δ) ∧
+    QThm S (symDesc (𝐁ₖ⃗ₖ ʻₖ P) fun α => α ∈ₖ 𝐠𝐞𝐧ʻP) ∧
+    QThm S (symDesc (𝐂ₖ ʻₖ P) fun α => symPot P fun lam => α =ₖ sʻ𝐠𝐞𝐧ʻP ∪ₖ pʻᗡₖ ʻʻₖ lam) :=
+  ⟨q93_132 (Arg.given_rel P) (Arg.given_rel T),
+    q93_22 (Arg.given_rel P),
+    q93_274 (Arg.given_rel P)⟩
+section CounterModels
+/-- the kind of the classes of individuals -/
+local notation "cl" => Arg.cls (Arg.ind Ty.ind)
+/-- ✱93·101 is not a theorem for every Lean function P of the type of a relation between classes, in any system: it is
+    about B⃗'P, and so asserts that some φ! gives P. -/
+theorem not_qthm_star93_101_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)),
+      QThm S (symDesc (𝐁ₖ⃗ₖ ʻₖ P) fun α => symDesc (𝐃ₖ ʻₖ P) fun β => symDesc (ᗡₖ ʻₖ P) fun γ => α =ₖ β −ₖ γ) :=
+        fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (qthm_withRed (h taggedRel)) (qassertsFn _ _ _))
+/-- ✱93·103 is not a theorem for every Lean function P of the type of a relation between classes, in any system: it is
+    about B⃗'P, and so asserts that some φ! gives P. -/
+theorem not_qthm_star93_103_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)),
+      QThm S (symDesc (𝐁ₖ⃗ₖ ʻₖ P) fun α => symDesc (𝐂ₖ ʻₖ P) fun β => symDesc (ᗡₖ ʻₖ P) fun γ => α =ₖ β −ₖ γ) :=
+        fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (qthm_withRed (h taggedRel)) (qassertsFn _ _ _))
+/-- ✱93·111 is not a theorem for every Lean function P of the type of a relation between classes, in any system: it is
+    about C'P, and so asserts that some φ! gives P. -/
+theorem not_qthm_star93_111_without_given_P (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (α : Sym tagModel.den (.cls cl)),
+      QThm S (symDesc (((𝐦𝐢𝐧ₖ P)⃗ₖ) ʻₖ α) fun β => symDesc (𝐂ₖ ʻₖ P) fun γ => β =ₖ (α ∩ₖ γ) −ₖ (P̆ₖ ʻʻₖ α)) :=
+        fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (qthm_withRed (h taggedRel Λₖ)) (qdescOut _ fun _ => qfieldGiven _ _))
+/-- ✱93·111 is not a theorem for every Lean function α of the type of a class of classes, in any system: it is about
+    min⃗_P'α, and so asserts that some φ! gives α. -/
+theorem not_qthm_star93_111_without_given_α (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (α : Sym tagModel.den (.cls cl)),
+      QThm S (symDesc (((𝐦𝐢𝐧ₖ P)⃗ₖ) ʻₖ α) fun β => symDesc (𝐂ₖ ʻₖ P) fun γ => β =ₖ (α ∩ₖ γ) −ₖ (P̆ₖ ʻʻₖ α)) :=
+        fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (QThm.mp (qthm_withRed (h Λ̇ₖ taggedCls)) (qassertsFn _ _ _))
+/-- ✱93·112 is not a theorem for every Lean function P of the type of a relation between classes, in any system: it is
+    about B⃗'P, and so asserts that some φ! gives P. -/
+theorem not_qthm_star93_112_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)),
+      QThm S (QF.and (symDesc (𝐁ₖ⃗ₖ ʻₖ P) fun α => symDesc (symFnVia ((𝐦𝐢𝐧ₖ P)⃗ₖ) (fun γ => γ) (𝐃ₖ ʻₖ P))
+        fun β => α =ₖ β) (symDesc (symFnVia ((𝐦𝐢𝐧ₖ P)⃗ₖ) (fun γ => γ) (𝐃ₖ ʻₖ P)) fun α => symDesc
+        (symFnVia ((𝐦𝐢𝐧ₖ P)⃗ₖ) (fun γ => γ) (𝐂ₖ ʻₖ P)) fun β => α =ₖ β)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (qthm_withRed (h taggedRel)) (qsyl (QL.t3_26 _ _) (qassertsFn _ _ _)))
+/-- ✱93·113 is not a theorem for every Lean function P of the type of a relation between classes, in any system: it is
+    about C'P, and so asserts that some φ! gives P. -/
+theorem not_qthm_star93_113_without_given_P (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (α : Sym tagModel.den (.cls cl)),
+      QThm S (symDesc (((𝐦𝐢𝐧ₖ P)⃗ₖ) ʻₖ α) fun β => symDesc (𝐂ₖ ʻₖ P) fun γ => β ⊂ₖ α ∩ₖ γ) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (qthm_withRed (h taggedRel Λₖ)) (qdescOut _ fun _ => qfieldGiven _ _))
+/-- ✱93·113 is not a theorem for every Lean function α of the type of a class of classes, in any system: it is about
+    min⃗_P'α, and so asserts that some φ! gives α. -/
+theorem not_qthm_star93_113_without_given_α (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (α : Sym tagModel.den (.cls cl)),
+      QThm S (symDesc (((𝐦𝐢𝐧ₖ P)⃗ₖ) ʻₖ α) fun β => symDesc (𝐂ₖ ʻₖ P) fun γ => β ⊂ₖ α ∩ₖ γ) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (QThm.mp (qthm_withRed (h Λ̇ₖ taggedCls)) (qassertsFn _ _ _))
+/-- ✱93·116 is not a theorem for every Lean function P of the type of a relation between classes, in any system: it is
+    about C'P, and so asserts that some φ! gives P. -/
+theorem not_qthm_star93_116_without_given_P (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (α : Sym tagModel.den (.cls cl)),
+      QThm S (symDesc (((𝐦𝐚𝐱ₖ P)⃗ₖ) ʻₖ α) fun β => symDesc (𝐂ₖ ʻₖ P) fun γ => β =ₖ (α ∩ₖ γ) −ₖ (P ʻʻₖ α)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (qthm_withRed (h taggedRel Λₖ)) (qdescOut _ fun _ => qfieldGiven _ _))
+/-- ✱93·116 is not a theorem for every Lean function α of the type of a class of classes, in any system: it is about
+    max⃗_P'α, and so asserts that some φ! gives α. -/
+theorem not_qthm_star93_116_without_given_α (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (α : Sym tagModel.den (.cls cl)),
+      QThm S (symDesc (((𝐦𝐚𝐱ₖ P)⃗ₖ) ʻₖ α) fun β => symDesc (𝐂ₖ ʻₖ P) fun γ => β =ₖ (α ∩ₖ γ) −ₖ (P ʻʻₖ α)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (QThm.mp (qthm_withRed (h Λ̇ₖ taggedCls)) (qassertsFn _ _ _))
+/-- ✱93·117 is not a theorem for every Lean function P of the type of a relation between classes, in any system: it is
+    about ᗡ'P, and so asserts that some φ! gives P. -/
+theorem not_qthm_star93_117_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)),
+      QThm S (QF.and (symDesc (𝐁ₖ⃗ₖ ʻₖ P̆ₖ) fun α => symDesc (symFnVia ((𝐦𝐚𝐱ₖ P)⃗ₖ) (fun γ => γ) (ᗡₖ ʻₖ P))
+        fun β => α =ₖ β) (symDesc (symFnVia ((𝐦𝐚𝐱ₖ P)⃗ₖ) (fun γ => γ) (ᗡₖ ʻₖ P)) fun α => symDesc
+        (symFnVia ((𝐦𝐚𝐱ₖ P)⃗ₖ) (fun γ => γ) (𝐂ₖ ʻₖ P)) fun β => α =ₖ β)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (qthm_withRed (h taggedRel)) (qsyl (QL.t3_26 _ _)
+      (qdescOut _ fun _ => qassertsDesc fun _ => qassertsFn _ _ _)))
+/-- ✱93·118 is not a theorem for every Lean function P of the type of a relation between classes, in any system: it is
+    about C'P, and so asserts that some φ! gives P. -/
+theorem not_qthm_star93_118_without_given_P (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (α : Sym tagModel.den (.cls cl)),
+      QThm S (symDesc (((𝐦𝐚𝐱ₖ P)⃗ₖ) ʻₖ α) fun β => symDesc (𝐂ₖ ʻₖ P) fun γ => β ⊂ₖ α ∩ₖ γ) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (qthm_withRed (h taggedRel Λₖ)) (qdescOut _ fun _ => qfieldGiven _ _))
+/-- ✱93·118 is not a theorem for every Lean function α of the type of a class of classes, in any system: it is about
+    max⃗_P'α, and so asserts that some φ! gives α. -/
+theorem not_qthm_star93_118_without_given_α (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (α : Sym tagModel.den (.cls cl)),
+      QThm S (symDesc (((𝐦𝐚𝐱ₖ P)⃗ₖ) ʻₖ α) fun β => symDesc (𝐂ₖ ʻₖ P) fun γ => β ⊂ₖ α ∩ₖ γ) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_tagExpr_given _ (QThm.mp (qthm_withRed (h Λ̇ₖ taggedCls)) (qassertsFn _ _ _))
+/-- ✱93·12 is not a theorem for every Lean function P of the type of a relation between classes, in any system: it is
+    about ᗡ'P, and so asserts that some φ! gives P. -/
+theorem not_qthm_star93_12_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)),
+      QThm S (QF.and (symDesc (𝐁ₖ⃗ₖ ʻₖ P̆ₖ) fun α => symDesc (ᗡₖ ʻₖ P) fun β => symDesc (𝐃ₖ ʻₖ P) fun γ => α =ₖ β −ₖ
+        γ) (symDesc (ᗡₖ ʻₖ P) fun α => symDesc (𝐃ₖ ʻₖ P) fun β => symDesc (𝐂ₖ ʻₖ P) fun γ => symDesc (𝐃ₖ ʻₖ P)
+        fun δ => α −ₖ β =ₖ γ −ₖ δ)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (qthm_withRed (h taggedRel)) (qsyl (QL.t3_26 _ _)
+      (qdescOut _ fun _ => qassertsFn _ _ _)))
+/-- ✱93·13 is not a theorem for every Lean function P of the type of a relation between classes, in any system: it is
+    about C'P, and so asserts that some φ! gives P. -/
+theorem not_qthm_star93_13_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)),
+      QThm S (symDesc (symFnVia ((𝐦𝐢𝐧ₖ P)⃗ₖ) (fun γ => γ) (symFnVia ᗡₖ (fun γ => 𝐈ₖ ↾ₖ γ) (𝐂ₖ ʻₖ P))) fun α => symDesc
+        (𝐁ₖ⃗ₖ ʻₖ P) fun β => α =ₖ β) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (qthm_withRed (h taggedRel)) (qassertsDesc fun _ => qassertsDesc
+      fun _ => qfieldGiven _ _))
+/-- ✱93·131 is not a theorem for every Lean function P of the type of a relation between classes, in any system: it is
+    about ᗡ'P, and so asserts that some φ! gives P. -/
+theorem not_qthm_star93_131_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)),
+      QThm S (symDesc (symFnVia ((𝐦𝐢𝐧ₖ P)⃗ₖ) (fun γ => γ) (ᗡₖ ʻₖ P)) fun α => symDesc (ᗡₖ ʻₖ P) fun β => symDesc
+        (ᗡₖ ʻₖ (P ❘ₖ P)) fun γ => α =ₖ β −ₖ γ) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (qthm_withRed (h taggedRel)) (qassertsDesc fun _ => qassertsFn _ _ _))
+/-- ✱93·132 is not a theorem for every Lean function P of the type of a relation between classes, in any system: it is
+    about C'P, and so asserts that some φ! gives P. -/
+theorem not_qthm_star93_132_without_given_P (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (T : Sym tagModel.den (.rel cl cl)),
+      QThm S (symDesc (symFnVia ((𝐦𝐢𝐧ₖ P)⃗ₖ) (fun γ => γ) (ᗡₖ ʻₖ T)) fun α => symDesc (𝐂ₖ ʻₖ P) fun β => symDesc
+        (ᗡₖ ʻₖ T) fun γ => symDesc (ᗡₖ ʻₖ (T ❘ₖ P)) fun δ => α =ₖ (β ∩ₖ γ) −ₖ δ) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (qthm_withRed (h taggedRel Λ̇ₖ)) (qdescOut _ fun _ => qfieldGiven _ _))
+/-- ✱93·132 is not a theorem for every Lean function T of the type of a relation between classes, in any system: it is
+    about ᗡ'T, and so asserts that some φ! gives T. -/
+theorem not_qthm_star93_132_without_given_T (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (T : Sym tagModel.den (.rel cl cl)),
+      QThm S (symDesc (symFnVia ((𝐦𝐢𝐧ₖ P)⃗ₖ) (fun γ => γ) (ᗡₖ ʻₖ T)) fun α => symDesc (𝐂ₖ ʻₖ P) fun β => symDesc
+        (ᗡₖ ʻₖ T) fun γ => symDesc (ᗡₖ ʻₖ (T ❘ₖ P)) fun δ => α =ₖ (β ∩ₖ γ) −ₖ δ) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (qthm_withRed (h Λ̇ₖ taggedRel)) (qassertsDesc fun _ => qassertsFn _ _ _))
+/-- ✱93·22 is not a theorem for every Lean function P of the type of a relation between classes, in any system: it is
+    about B⃗'P, and so asserts that some φ! gives P. -/
+theorem not_qthm_star93_22_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)),
+      QThm S (symDesc (𝐁ₖ⃗ₖ ʻₖ P) fun α => α ∈ₖ 𝐠𝐞𝐧ʻP) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (qthm_withRed (h taggedRel)) (qassertsFn _ _ _))
+/-- ✱93·221 is not a theorem for every Lean function P of the type of a relation between classes, in any system: it is
+    about ᗡ'P, and so asserts that some φ! gives P. -/
+theorem not_qthm_star93_221_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)),
+      QThm S (symDesc (ᗡₖ ʻₖ P) fun α => symDesc (ᗡₖ ʻₖ (P ❘ₖ P)) fun β => α −ₖ β ∈ₖ 𝐠𝐞𝐧ʻP) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (qthm_withRed (h taggedRel)) (qassertsFn _ _ _))
+/-- ✱93·23 is not a theorem for every Lean function P of the type of a relation between classes, in any system: it is
+    about B⃗'P, and so asserts that some φ! gives P. -/
+theorem not_qthm_star93_23_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)),
+      QThm S (symDesc (symFnVia ιₖ (fun γ => γ) (𝐁ₖ⃗ₖ ʻₖ P)) fun κ => symPot P fun lam => 𝐠𝐞𝐧ʻP =ₖ κ ∪ₖ
+        (𝐦𝐢𝐧ₖ P)⃗ₖ ʻʻₖ ᗡₖ ʻʻₖ lam) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (qthm_withRed (h taggedRel)) (qassertsDesc fun _ => qassertsFn _ _ _))
+/-- ✱93·261 is not a theorem for every Lean function P of the type of a relation between classes, in any system: it is
+    about Pot'P, and so asserts that some φ! gives P. -/
+theorem not_qthm_star93_261_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)),
+      QThm S (QF.and (symPot P fun lam => symPotid P fun ρ => pʻᗡₖ ʻʻₖ lam =ₖ pʻᗡₖ ʻʻₖ ρ) (symPot P fun lam => symDesc
+        (ᗡₖ ʻₖ P) fun α => pʻᗡₖ ʻʻₖ lam ⊂ₖ α)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (qthm_withRed (h taggedRel)) (qsyl (QL.t3_26 _ _) (qpotGiven _ _)))
+/-- ✱93·271 is not a theorem for every Lean function P of the type of a relation between classes, in any system: it is
+    about C'P, and so asserts that some φ! gives P. -/
+theorem not_qthm_star93_271_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)),
+      QThm S (symDesc (𝐂ₖ ʻₖ P) fun α => symPot P fun lam => α −ₖ (sʻ𝐠𝐞𝐧ʻP) =ₖ pʻᗡₖ ʻʻₖ lam) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (qthm_withRed (h taggedRel)) (qfieldGiven _ _))
+/-- ✱93·272 is not a theorem for every Lean function P of the type of a relation between classes, in any system: it is
+    about C'P, and so asserts that some φ! gives P. -/
+theorem not_qthm_star93_272_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)),
+      QThm S (symDesc (𝐂ₖ ʻₖ P) fun α => sʻ𝐠𝐞𝐧ʻP ⊂ₖ α) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (qthm_withRed (h taggedRel)) (qfieldGiven _ _))
+/-- ✱93·273 is not a theorem for every Lean function P of the type of a relation between classes, in any system: it is
+    about C'P, and so asserts that some φ! gives P. -/
+theorem not_qthm_star93_273_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)),
+      QThm S (symDesc (𝐂ₖ ʻₖ P) fun α => symPot P fun lam => α −ₖ (pʻᗡₖ ʻʻₖ lam) =ₖ sʻ𝐠𝐞𝐧ʻP) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (qthm_withRed (h taggedRel)) (qfieldGiven _ _))
+/-- ✱93·274 is not a theorem for every Lean function P of the type of a relation between classes, in any system: it is
+    about C'P, and so asserts that some φ! gives P. -/
+theorem not_qthm_star93_274_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)),
+      QThm S (symDesc (𝐂ₖ ʻₖ P) fun α => symPot P fun lam => α =ₖ sʻ𝐠𝐞𝐧ʻP ∪ₖ pʻᗡₖ ʻʻₖ lam) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (qthm_withRed (h taggedRel)) (qfieldGiven _ _))
+/-- ✱93·275 is not a theorem for every Lean function P of the type of a relation between classes, in any system: it is
+    about Pot'P, and so asserts that some φ! gives P. -/
+theorem not_qthm_star93_275_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)),
+      QThm S (symPot P fun lam => sʻ𝐠𝐞𝐧ʻP ∩ₖ pʻᗡₖ ʻʻₖ lam =ₖ Λₖ) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (qthm_withRed (h taggedRel)) (qpotGiven _ _))
+/-- ✱93·31 is not a theorem for every Lean function T of the type of a relation between classes, in any system: at P =
+    Λ̇ the hypothesis holds, and the consequent, which is about ᗡ'T, asserts that some φ! gives T. -/
+theorem not_qthm_star93_31_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)) (T : Sym tagModel.den (.rel cl cl)),
+      QThm S (imp (P ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (symFnVia ((𝐦𝐢𝐧ₖ P)⃗ₖ) (fun γ => γ) (ᗡₖ ʻₖ T)) fun α => symDesc
+        (symFnVia ((𝐦𝐢𝐧ₖ P)⃗ₖ) (fun γ => γ) (ᗡₖ ʻₖ (T ❘ₖ P))) fun β => P̆ₖ ʻʻₖ α =ₖ β)) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (QThm.mp qnullOne.1 (qthm_withRed (h Λ̇ₖ taggedRel)))
+      (qassertsDesc fun _ => qassertsFn _ _ _))
+/-- ✱93·412 is not a theorem for every Lean function P of the type of a relation between classes, in any system: it is
+    about Pot'P, and so asserts that some φ! gives P. -/
+theorem not_qthm_star93_412_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)),
+      QThm S (symPot P fun lam => symPot P fun ρ => P̆ₖ ʻʻₖ pʻᗡₖ ʻʻₖ lam ⊂ₖ pʻᗡₖ ʻʻₖ ρ) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (qthm_withRed (h taggedRel)) (qpotGiven _ _))
+/-- ✱93·431 is not a theorem for every Lean function P of the type of a relation between classes, in any system: it is
+    about Pot'P, and so asserts that some φ! gives P. -/
+theorem not_qthm_star93_431_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)),
+      QThm S (symPot P fun lam => symPot P fun ρ => pʻᗡₖ ʻʻₖ lam =ₖ pʻᗡₖ ʻʻₖ symProdR P ʻʻₖ ρ) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (qthm_withRed (h taggedRel)) (qpotGiven _ _))
+/-- ✱93·55 is not a theorem for every Lean function P of the type of a relation between classes, in any system: it is
+    about Pot'P, and so asserts that some φ! gives P. -/
+theorem not_qthm_star93_55_without_given (S : Sys tagModel.den) :
+    ¬ ∀ (P : Sym tagModel.den (.rel cl cl)),
+      QThm S (symDesc (𝐂ₖ ʻₖ (P₍ₚₒ₎ₖ ∩̇ₖ 𝐈ₖ)) fun α => symPot P fun lam => α ⊂ₖ pʻᗡₖ ʻʻₖ lam) := fun h =>
+  haveI : Reducibility (⟨S.compr, true, S.style⟩ : Sys tagModel.den) := ⟨rfl⟩
+  not_qthm_taggedRel_given _ (QThm.mp (qthm_withRed (h taggedRel)) (qdescOut _ fun _ => qpotGiven _ _))
+end CounterModels
 end PM
