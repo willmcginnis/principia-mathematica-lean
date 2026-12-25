@@ -37,7 +37,7 @@ def claims():
         ("✱20, ✱21 proved", r"\| ✱20, ✱21 \| (\d+) of \d+; (\d+) of \d+", (proved("star20"), proved("star21"))),
         ("✱13–✱21 formalized", r"Of the (\d+) formalized ✱13, ✱14, ✱20 and ✱21 propositions \(counting one variant of ✱14·21\)",
          (sum(proved(c) for c in ["star13", "star14", "star20", "star21"]) + 1,)),
-        ("✱11 fidelity", r"All \d+ follow PM's Dem\. lines or bracketed hint: (\d+)\s+`pm-lines`, (\d+) `pm-lines\+extra`",
+        ("✱11 fidelity", r"All \d+ are written from PM's Dem\. or bracketed hint:\s+(\d+)\s+`pm-lines`, (\d+) `pm-lines\+extra`",
          fidelity("star11", "assertion")),
         ("✱13 fidelity", r"✱13 (\d+) / (\d+) of (\d+)", fidelity("star13") + (proved("star13"),)),
         ("✱14 fidelity", r"✱14\s+(\d+) / (\d+) of (\d+)", fidelity("star14") + (proved("star14"),)),
