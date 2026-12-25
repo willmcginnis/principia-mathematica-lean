@@ -68,6 +68,7 @@ import PM.KindCouples
 import PM.Star53
 import PM.Star54
 import PM.KindPairs
+import PM.WiderStatements
 import PM.Star55
 import PM.KindPairClasses
 import PM.Star56
