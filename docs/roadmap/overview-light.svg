@@ -92,8 +92,8 @@ text{font-family:system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-se
 <text x="478.0" y="460.3" font-size="13.5" class="t2">Checks of these derivations by independent</text>
 <text x="478.0" y="478.1" font-size="13.5" class="t2">Lean kernels, by Metamath and Rocq checkers</text>
 <text x="478.0" y="495.9" font-size="13.5" class="t2">and in ZFC, and the verification of the part</text>
-<text x="478.0" y="513.7" font-size="13.5" class="t2">of Lean's kernel that they use, are planned</text>
-<text x="478.0" y="531.6" font-size="13.5" class="t2">and tracked on the board of</text>
+<text x="478.0" y="513.7" font-size="13.5" class="t2">of Lean's kernel that the derivations use,</text>
+<text x="478.0" y="531.6" font-size="13.5" class="t2">are planned and tracked on the board of</text>
 <text x="478.0" y="549.4" font-size="13.5" class="t2">proof-checking-across-foundations.</text>
 <text x="24.0" y="608.6" font-size="18" font-weight="700" class="t1">Milestones</text>
 <text x="24.0" y="630.6" font-size="13" class="t2">Each is named by what is true when it is reached. They are not walls between phases: the gates are</text>

@@ -406,8 +406,8 @@ It has also given the whole export of release 3.0.0, 168,558 declaration records
 what it accepts: con-leche, con-ron, which is written in Rust, and con-agua, in x86-64 assembly. Each accepted the export, and each rejected
 a copy in which one theorem has the proof of another ([its
 report](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/verification.md)). By their own accounts con-ron's
-and con-agua's theorems go back to con-leche's, so these are three programs and not three separate proofs of soundness; and the version of
-con-ron that was run takes one axiom besides Lean's three.
+and con-agua's theorems go back to con-leche's, so these are three programs and not three separate proofs of soundness; and the proof of
+con-ron's theorem, in the version that was run, uses one axiom besides Lean's three. Con-ron's authors have since removed it.
 
 On release 12.0.0 it has published this ([its
 report](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#release-1200-of-the-principia-formalization)),
@@ -433,9 +433,16 @@ read this rightly:
   declaration records is the same, field for field, as in the release's export, once the numbers by which records refer to each
   other are looked up.
 
+For two chapters of release 11.0.0, ✱2 and ✱54, each with all that it uses, no run of a program is needed: it is proved, and Lean's own
+kernel has checked the proof, that they pass con-leche's rules, and so have a model in set theory at a limited range of universe levels
+([its report](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#two-chapters-with-a-proof-that-leans-own-kernel-checked)).
+Trusted are that kernel, with its three axioms and its universes; that these rules are Lean's; and the programs that made the two lists of
+declarations from our export. The lists match our 67 and 32 propositions by name only. Again a model is no derivation in PM's system. The 32
+of ✱54 assume the axiom of reducibility, as they do here, and no other chapter is covered.
+
 The same project has derived the 28 numbered propositions of ✱9 once more, from checked certificates ([its
-page](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/derivation-certificates/star9/README.md)). They are the
-propositions as release 2.0.0 (`757ca2d`) states them, under one of our four readings: A, the definitions as printed with no rule
+page](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/derivation-certificates/star9/README.md)). This is
+alpha work, and it neither uses the checker described above nor says anything of it. They are the propositions as release 2.0.0 (`757ca2d`) states them, under one of our four readings: A, the definitions as printed with no rule
 added ([STAR9_READINGS.md](STAR9_READINGS.md)). A certificate is a list of steps in a small first-order copy of the rules that ✱9 uses,
 ✱1·2–✱1·6, ✱9·1, ✱9·11, ✱9·12 and ✱9·13. A program checks the list; that whatever it accepts can be derived in the copy is a theorem
 proved in Lean. A second theorem carries each derivation over to `Thm9`, our system for ✱9, and gives the proposition in the very form

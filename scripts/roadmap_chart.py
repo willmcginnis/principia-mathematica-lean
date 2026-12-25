@@ -1166,7 +1166,9 @@ def md_elsewhere(d):
     """The section of docs/ROADMAP.md on the checks tracked elsewhere: a sentence with the link, and what
     this repository has done of them."""
     te = elsewhere(d)
+    pw = te["prior_work"]
     out = ["### Tracked elsewhere", "", f"**{te['name']}.** {elsewhere_sentence(d)}", "",
+           f"{pw['what']} [{pw['page']}]({pw['url']}).", "",
            "Done, and documented in this repository:", ""]
     for x in te["done_here"]:
         link = x["where"][len("docs/"):] if x["where"].startswith("docs/") else "../" + x["where"]

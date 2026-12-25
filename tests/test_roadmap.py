@@ -236,12 +236,13 @@ class Roadmap(unittest.TestCase):
         self.assertEqual(data.count("proof-checking-across-foundations/blob/"), 1)
         d = roadmap_chart.load()[0]
         te = roadmap_chart.elsewhere(d)
-        self.assertEqual(set(te), {"what", "name", "summary", "board", "url", "done_here"})
+        self.assertEqual(set(te), {"what", "name", "summary", "board", "url", "done_here", "prior_work"})
         sentence = roadmap_chart.elsewhere_sentence(d)
         self.assertIn(f"]({te['url']})", sentence)
         section = PAGE.read_text(encoding="utf-8").split("### Tracked elsewhere", 1)[1].split("\n## ", 1)[0]
         for text in (section, (ROOT / "README.md").read_text(encoding="utf-8")):
             self.assertIn(sentence, text)
+        self.assertIn(f"]({te['prior_work']['url']})", section)
         self.assertTrue(te["done_here"])
         for x in te["done_here"]:
             self.assertIn(f"- {x['what']}: [{x['where']}](", section)

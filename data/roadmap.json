@@ -86,7 +86,7 @@
   "tracked_elsewhere": {
     "what": "Checks of this repository's derivations that are planned and tracked on another repository's board: their name, what they are, the board and its address, and what this repository has done of them, each with the page that documents it.",
     "name": "Checking underneath",
-    "summary": "Checks of these derivations by independent Lean kernels, by Metamath and Rocq checkers and in ZFC, and the verification of the part of Lean's kernel that they use,",
+    "summary": "Checks of these derivations by independent Lean kernels, by Metamath and Rocq checkers and in ZFC, and the verification of the part of Lean's kernel that the derivations use,",
     "board": "proof-checking-across-foundations",
     "url": "https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/docs/progress.md#checking-work-for-the-principia-formalization",
     "done_here": [
@@ -103,10 +103,15 @@
         "where": "docs/PM_MM.md"
       },
       {
-        "what": "✱9–✱13·101 in Metamath, at fixed types, with the axiom of reducibility and without it",
+        "what": "✱9–✱13·101 in Metamath, at fixed types, with the axiom of reducibility; and a second file without it, with comprehension at the lowest order, in which ✱13·101 has no proof",
         "where": "docs/PM_RAMIFIED.md"
       }
-    ]
+    ],
+    "prior_work": {
+      "what": "The prior work found for the tasks planned there is on",
+      "page": "this page as it stood when they moved to that board",
+      "url": "https://github.com/willmcginnis/principia-mathematica-lean/blob/e17bcd9/docs/ROADMAP.md#2-checking-underneath"
+    }
   },
   "companions": [
     {
@@ -324,6 +329,21 @@
                       {
                         "in": "setmm",
                         "path": "set.mm"
+                      },
+                      {
+                        "in": "setmm",
+                        "path": "LICENSE"
+                      }
+                    ]
+                  },
+                  {
+                    "work": "Metamath nf.mm states that all 194 of PM's ✱1·2–✱5·75 are axioms or proved in it (CC0)",
+                    "evidence": "measured",
+                    "source": [
+                      {
+                        "in": "setmm",
+                        "path": "nf.mm",
+                        "lines": "437-438"
                       },
                       {
                         "in": "setmm",
@@ -1754,7 +1774,7 @@
               "size": "M",
               "size_reason": "The first bridge, with the package: theorems about the collapse model's denotations; typical ambiguity as a family of bridges that commute with type raising.",
               "status": "not started",
-              "status_note": "A semantic agreement, not a conservativity result about the proof system, and labelled so. Bridges start at ✱100, where PM's cardinals start, and go through the collapse model, which already reads function types as Lean function spaces, so reading classes there is part of this bridge. They live in a separate package that depends on Mathlib, because the core depends on nothing.",
+              "status_note": "A semantic agreement, not a conservativity result about the proof system, and labelled so. Bridges start at ✱100, where PM's cardinals start, and go through the collapse model, which already reads function types as Lean function spaces, so reading classes there is part of this bridge. They live in a separate package that depends on Mathlib, because the core depends on nothing. A model of PM's types in ZFC, planned on the companion board, would help.",
               "hard_deps": [
                 "v2-100-126"
               ],
