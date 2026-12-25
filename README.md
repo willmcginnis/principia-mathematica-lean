@@ -142,8 +142,8 @@ Six pages are about the axioms of reducibility themselves:
 - [docs/APPENDIX_B_INDUCTION.md](docs/APPENDIX_B_INDUCTION.md): three systems of ours use a grammar that, by Linsky's account,
   others find in Appendix B: a function of classes takes classes of every order. For relations of the first order between
   individuals the larger proves induction by R∗ₘ, that is by classes of order m, for every m from 2 up, granting ✱13·101 at
-  every type. In the smaller, which grants it for individuals alone, no m suffices. The third adds induction to the smaller
-  system. By Linsky's account Landini proved induction with a stronger principle in 1996.
+  every type. In the smaller, which grants it for individuals alone, no m suffices. The third adds induction to the
+  smaller system, for m from 2 up. By Linsky's account Landini proved induction with a stronger principle in 1996.
 
 Four pages are about types:
 

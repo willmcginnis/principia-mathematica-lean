@@ -65,7 +65,7 @@ here is measured from git by `scripts/progress.py` and written to
 <!-- generated:history-table:start -->
 | Release | Commit, and its date (UTC) | Commit chosen by | Vol I: stated / proved / proofs compared with PM | Proved by range (✱1–✱5; ✱9–✱14; ✱20–✱56; ✱60–✱97) |
 |---|---|---|---|---|
-| 14.2.0 (2026-12-25) | `0de6ef5`, 2026-12-25 | newest entry | 2,218 / 2,214 / 2,164 | 188; 173; 1,364; 489 |
+| 14.2.0 (2026-12-25) | `507a90f`, 2026-12-25 | newest entry | 2,218 / 2,214 / 2,164 | 188; 173; 1,364; 489 |
 | 14.1.0 (2026-12-25) | `5ed3c98`, 2026-12-25 | newest entry | 2,218 / 2,214 / 2,164 | 188; 173; 1,364; 489 |
 | 14.0.0 (2026-12-25) | `7e2744a`, 2026-12-25 | newest entry | 2,218 / 2,214 / 2,164 | 188; 173; 1,364; 489 |
 | 13.0.0 (2026-12-24) | `4faecdb`, 2026-12-24 | newest entry | 2,030 / 2,026 / 1,976 | 188; 173; 1,364; 301 |
@@ -104,7 +104,7 @@ here is measured from git by `scripts/progress.py` and written to
 
 | History through commit | Releases measured |
 |---|---|
-| `0de6ef5` | 34 of 36 |
+| `507a90f` | 34 of 36 |
 
 The commit of each release is chosen by one of these rules, as `scripts/progress.py` states them in `data/progress_history.json`:
 
