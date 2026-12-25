@@ -78,12 +78,12 @@ theorem raise_13_101 [Reducibility S] (ψ : V a → QF V) (x y : V a) :
   QThm.raise (A := fun _ xs => match xs with | x :: _ => ψ x | [] => .atom "" []) (S' := redOnly _) rfl
     (fun _ => Reducibility.red) (q13_101 (V := Raised V a) (a := .ind) (fun x => .atom "ψ" [x]) x y)
 /-- ✱54·43 for any classes α and β of things of any type, from its proof for classes of individuals given by predicate
-    letters α and β. -/
+    letters α and β. The letter β is written with its argument twice, so that the number of arguments tells the two apart. -/
 theorem raise_54_43 [Reducibility S] (α β : Sym V (.cls (.ind a))) :
     QThm S (imp (QF.and (α ∈ₖ 𝟏ₖ) (β ∈ₖ 𝟏ₖ)) (iff (α ∩ₖ β =ₖ Λₖ) (α ∪ₖ β ∈ₖ 𝟐ₖ))) :=
-  QThm.raise (A := fun P xs => match xs with | x :: _ => if P = "α" then α x else β x | [] => .atom "" [])
+  QThm.raise (A := fun _ xs => match xs with | [] => .atom "" [] | [x] => α x | x :: _ :: _ => β x)
     (S' := redOnly _) rfl (fun _ => Reducibility.red)
-    (q54_43 (V := Raised V a) (k := .ind .ind) (fun x => .atom "α" [x]) (fun x => .atom "β" [x]))
+    (q54_43 (V := Raised V a) (k := .ind .ind) (fun x => .atom "α" [x]) (fun x => .atom "β" [x, x]))
 /-- ✱24·52, ∃!V, at every type, from its proof at individuals. PM's proof has a real variable y, and "The assumption
     that there is something is involved in the use of the real variable" (p. 239). The variable is raised too: y is now
     a variable of the type a. -/
@@ -153,7 +153,8 @@ theorem raise_needs_every_family :
     ∀ (S : Sys oneModel.den) (A : String → List (oneModel.den (.pred1 .ind)) → QF oneModel.den),
       ¬ QThm S (QF.raise (.pred1 .ind) A
         (.all fun x : Raised oneModel.den (.pred1 .ind) .ind => .all fun y => ident x y)) :=
-  ⟨fun _ => .gen fun x => .gen fun _ => q13_15 x, fun _ _ => not_qthm_of_countermodel oneModel rfl⟩
+  ⟨fun _ => .gen fun x => .gen fun y => match x, y with | (), () => q13_15 _,
+    fun _ _ => not_qthm_of_countermodel oneModel rfl⟩
 /-- ∃!2 for predicative functions of things of the type b, x being such a thing. "Suppose there is only one individual,
     x. Then ŷ = x, ŷ ≠ x are two different functions, which, by the axiom of reducibility, are equivalent to two
     different predicative functions" (Vol. II, pp. xii and xiii). -/

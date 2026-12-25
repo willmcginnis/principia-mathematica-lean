@@ -50,8 +50,8 @@ import PM.KindUnits
   of ✱50·56 the sign ! is missing after ∃̇. Both are so in the second edition too (1925, p. 338), which changes no
   statement of the chapter (pp. 334–339). The authors' published lists have no entry for these pages.
 
-  What each proof has in common with PM's Dem. or hint, and where it departs, is in its docstring, and
-  `data/star50_ledger.json` has a row for each. Names: `q50_1` is ✱50·1, and so on.
+  What each proof has in common with PM's Dem. or hint, and where it departs, is recorded in `data/star50_ledger.json`,
+  with a row for each, and the principal changes are in its docstring too. Names: `q50_1` is ✱50·1, and so on.
 -/
 namespace PM
 open QF

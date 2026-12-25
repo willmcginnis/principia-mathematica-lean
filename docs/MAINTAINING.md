@@ -173,7 +173,8 @@ The README changes only at a major milestone:
 - **a change to what the proofs establish or to their limits**: the README's section of that name,
   including the number of declarations that use an axiom (`tests/test_axiom_users.py` compares it with
   `tests/expected_axiom_users.txt`), and the foundations described under *What this is*;
-- **a change to the chapter coverage summarized in the README**, as when a chapter is added, with the count of proved
+- **a change to the chapter coverage summarized in the README** (its opening and *What is formalized*), as when a chapter is
+  added, with the count of proved
   assertions in its opening;
 - **a claim withdrawn** from the README's text (a major version, below).
 

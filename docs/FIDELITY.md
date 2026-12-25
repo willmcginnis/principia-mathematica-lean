@@ -13,7 +13,8 @@ the note after ✱32·35 for ✱32·31 to ✱32·35), the comparison is with tha
 PM prints no proof, hint or reference. Thirty-two rows compare the proof with that of an earlier proposition, and
 ✱43·102's with that of the later ✱43·2. The other four record how ✱35·473, ✱35·474, ✱43·1 and ✱43·101 are derived from
 ✱35·471, ✱35·472, ✱38·1 and ✱38·101 respectively. A Lean step may combine several printed steps, and a printed step
-may require several Lean steps; the docstrings and ledgers record the differences. Steps that PM leaves tacit
+may require several Lean steps; the ledgers record the differences, and the docstrings describe the principal ones.
+Steps that PM leaves tacit
 throughout are done silently, and a file header lists them: `PM/Replay2.lean`'s for ✱2–✱5, and `PM/Star11.lean`'s from
 ✱11 on (Syll, ✱3·2, ✱4·21, ✱4·22, the definitions, and ✱10·11 with ✱10·27/271/28/281, pp. 161–162). Every other
 proposition a proof needs is recorded per proposition, in a ledger, with the reason. ✱9–✱10 name their tacit steps in
@@ -40,9 +41,8 @@ it combines with `replay2_ledger.json`.
 ## Glue
 
 `glue` is a separate field of the ✱11, ✱13, ✱14, ✱20, ✱21, ✱22, ✱23, ✱24, ✱25, ✱30–✱38, ✱40–✱43,
-✱50–✱56, ✱60–✱62, ✱70 and ✱71 ledgers. It leaves `fidelity` unchanged and
-lists the propositions a proof uses only for structural moves PM leaves unstated, each with its kind
-(`glue_kind`):
+✱50–✱56, ✱60–✱62 and ✱70–✱73 ledgers. It leaves `fidelity` unchanged and lists the propositions a proof uses only for structural
+moves PM leaves unstated, each with its kind (`glue_kind`):
 
 - **`chain`**: joining the lines of a displayed chain. These are the `Trans` instances of `PM/Chain.lean`:
   ✱4·22 for two ≡ lines; ✱3·43, ✱2·02, ✱2·83 or ✱2·05 under a hypothesis; ✱3·26 where a ≡ line is followed
@@ -86,20 +86,19 @@ same Lean statement as the line before, and the proof uses nothing for it. Such 
 definition itself (✱14·01) is listed in `cited_used` only where the proof states or uses the Lean
 declaration that realizes it (`QF.desc`).
 
-`Checks/LedgerCheck.lean` applies these rules to every row of the ledgers of ✱11–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70 and ✱71, and of ✱9's own ledger,
-in both directions: each proposition a proof uses is listed in its row, and each proposition a row claims
-as used (`cited_used`, `extra_used`, `glue`) is used by its proof, through helpers; a definition counts as
-used where its realizing declaration is referenced, and ✱1·2–✱1·6, ✱10·1, ✱10·11, ✱10·12, ✱12·1, ✱12·11
-and the rule (✱1·1, ✱1·11) where their constructor is applied. A row lists ✱3·26 or ✱3·27 as extra or
-glue only if its proof uses it in one of the listed ways. The ✱2–✱5 ledgers are not checked against the
-proofs this way.
+`Checks/LedgerCheck.lean` applies these rules to every row of the ledgers of ✱11–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62 and
+✱70–✱73, and of ✱9's own ledger, in both directions: each proposition a proof uses is listed in its row, and each proposition a row
+claims as used (`cited_used`, `extra_used`, `glue`) is used by its proof, through helpers; a definition counts as used where its
+realizing declaration is referenced, and ✱1·2–✱1·6, ✱10·1, ✱10·11, ✱10·12, ✱12·1, ✱12·11 and the rule (✱1·1, ✱1·11) where their
+constructor is applied. A row lists ✱3·26 or ✱3·27 as extra or glue only if its proof uses it in one of the listed ways. The ✱2–✱5
+ledgers are not checked against the proofs this way.
 
 ## The three counts
 
 Since counting glue one way or the other is a choice, `data/fidelity_counts.py` gives three counts of
 `pm-lines` / `pm-lines+extra` for each chapter with a ledger. All three are shown here; that is the
 maintainer's decision ([TYPES_DESIGN.md](TYPES_DESIGN.md) §5, Q7). The counts are for
-release 13.0.0 (`python3 data/fidelity_counts.py`).
+release 14.0.0 (`python3 data/fidelity_counts.py`).
 
 | Chapter | strict (all glue extra) | as recorded (`fidelity`) | all glue tacit |
 |---|---|---|---|
@@ -137,6 +136,8 @@ release 13.0.0 (`python3 data/fidelity_counts.py`).
 | ✱62 (28) | 0 / 28 | 0 / 28 | 0 / 28 |
 | ✱70 (43) | 1 / 42 | 1 / 42 | 1 / 42 |
 | ✱71 (139) | 21 / 118 | 21 / 118 | 24 / 115 |
+| ✱72 (114) | 0 / 114 | 0 / 114 | 0 / 114 |
+| ✱73 (74) | 3 / 71 | 3 / 71 | 4 / 70 |
 
 - ✱11 is counted without its four numbered rules (✱11·07, ✱11·11, ✱11·13, ✱11·311). ✱20 and ✱21 are
   counted without their two rules each (✱20·62, ✱20·633, ✱21·62, ✱21·633, all `pm-lines`).
@@ -174,6 +175,7 @@ release 13.0.0 (`python3 data/fidelity_counts.py`).
 - In ✱60, ✱61 and ✱62, whose proofs also came after it, the three counts agree.
 - In ✱70 the three counts agree. In ✱71 the last column differs from the recorded one at ✱71·24, ✱71·241 and ✱71·243, whose only extra
   exchanges the factors of the hypothesis (✱3·22).
+- In ✱72 the three counts agree. In ✱73 the last column differs from the recorded one at ✱73·27, whose only extra does the same.
 
 ## By chapter
 
@@ -763,10 +765,52 @@ with 1, or 1 and Cls, for α and β. Larger departures:
 Sixty-nine propositions of ✱70 and ✱71 have a condition that PM does not print ([below](#conditions-that-pm-does-not-print)). No proof
 takes a variable that the formula does not show.
 
+**✱72 and ✱73** (114 and 74 propositions; `star72_ledger.json`, `star73_ledger.json`), as recorded: ✱72 0 / 114 of 114,
+✱73 3 / 71 of 74. In ✱72 PM gives 43 a Dem., 36 a hint and four "Proof as in" an earlier number (`analogue`). The other 31 are `none`: PM
+prints nothing. But for ✱72·72, which is ✱72·71 and ✱72·7 together, each is the like of a proposition before it, with R̆ for R, or
+with Cls → 1 or 1 → 1 for 1 → Cls, or both, and the row names that one. In ✱73 PM gives 42 a Dem., 28 a hint and four a reference
+(`analogue`).
+
+- **Two lines that need the hypothesis of their proposition.** PM lets "Hp" stand for "the hypothesis of the proposition to be
+  proved" (after ✱5·71). Line (4) of the Dem. of ✱72·57 and line (2) of that of ✱72·7 are printed without it, each as an assertion
+  of its own. If they are read with only the hypotheses that are printed on them, both are false. Under the hypothesis of the
+  proposition both hold, and both Dem.s go through. Whether the omission is a slip or a short way of writing is for
+  the reader to judge.
+  - ✱72·57, line (4): Q ↾ λ ∈ 1 → Cls . ⊃ . (Q ↾ λ)''(λ ↿ Q̆)''μ = μ ∩ D'Q. ✱72·5, which the line cites, gives μ ∩ D'(Q ↾ λ) for the
+    right member. The proposition supposes λ = Q̆''μ, and then μ ∩ D'(Q ↾ λ) and μ ∩ D'Q are one class, since anything in μ that has
+    Q to something has Q to a member of λ. Without that supposition the line fails for Q = I, λ = Λ and μ = V
+    (`check_star72_57_line_4`, given a thing of the type). The proof here goes another way, member by member.
+  - ✱72·7, line (2): y, z ∈ D'R . R⃖'y = R⃖'z . ⊃ . y = z. ✱71·18, which the line cites, has the hypothesis R ∈ 1 → Cls, and so has
+    the proposition. Without it the line fails for R = V̇ between classes, since R⃖'y and R⃖'z are then both V, for every y and z
+    (`check_star72_7_line_2`, given a thing of the type of their members). The proof here goes by PM's lines, with R ∈ 1 → Cls in
+    line (2).
+  - A third line, ✱72·243 (2), has "Hp" and does not hold even so, because of a wrong letter
+    ([below](#what-the-proofs-found-in-the-text)).
+- **✱72·65 and ✱72·66** say `(∃R) . R ∈ Cls → 1 . S = R | R̆`. The type of this R is open in PM. Here R is a relation of things to
+  classes of such things, the things being those of the type that S is about, as the R that ✱72·64 gives is.
+- **✱73·01** has two descriptions, D⃖'α and ᗡ⃖'β. Each has here the smallest scope. With the largest the class has the same members
+  (`check_star73_01_scope`).
+- **✱73·8 to ✱73·88**, the Schröder-Bernstein theorem (`q73_88` in [PM/Star73.lean](../PM/Star73.lean)), follow PM's argument. The
+  ledger records where steps and citations are changed. In line (3) of ✱73·841, for example, that p'κ and ᗡ'R − R̆''p'κ have no
+  common member is had from the two parts of p'κ (✱73·83, ✱22·59), and not by ✱24·492. "Hp ✱73·8", PM's own abbreviation, is a
+  definition in Lean (`symHpChains`).
+
+The rows that are `pm-lines` are ✱73·1, ✱73·53 and ✱73·531. Larger departures:
+- ✱72·184: by ✱71·172, with no condition on x. PM's hint, by ✱71·57, would assert E!x ↓ y.
+- ✱72·243: by one implication, had for R and for R̆, and not by ✱72·242.
+- ✱72·48: from the lines of ✱72·44, and not from ✱72·46.
+- ✱73·5: lines (4) and (5) with ι'x for α.
+- ✱73·14, ✱73·141: by ✱71·55 for each R.
+- ✱73·61, ✱73·611: from ✱72·184 and ✱73·26, and not from ✱73·27.
+
+Sixty-four propositions of ✱72 and ✱73 have a condition that PM does not print, or prints only in part
+([below](#conditions-that-pm-does-not-print)). No proof of a numbered proposition takes a variable that the formula does not show,
+so that none assumes that there is something of a type. The two refutations of lines above do.
+
 **Where the print is unclear,** the docstring says so. For example, ✱14·144 and ✱14·145 cite ✱14·111 where
 the unmarked form is ✱14·112, and ✱14·272 cites ✱10·414 for a ✱10·271 step. [ARCHITECTURE.md](ARCHITECTURE.md)
 lists such places for some files, and [What the proofs found in the text](#what-the-proofs-found-in-the-text)
-those of ✱30–✱43, ✱50–✱56, ✱60–✱62, ✱70 and ✱71.
+those of ✱30–✱43, ✱50–✱56, ✱60–✱62 and ✱70–✱73.
 
 ## Conditions that PM does not print
 
@@ -797,7 +841,9 @@ Of the 91 propositions of ✱60 and ✱61, 46 have one. They come after those of
 
 Of the 28 propositions of ✱62, six have one. They come after those of ✱60 and ✱61.
 
-Of the 182 propositions of ✱70 and ✱71, 69 have one. They come last.
+Of the 182 propositions of ✱70 and ✱71, 69 have one. They come after those of ✱62.
+
+Of the 188 propositions of ✱72 and ✱73, 64 have one: 63 on a letter, and ✱72·14 on the sign ♀. They come last.
 
 **✱22 and ✱23.** ✱22·94, ✱22·95, ✱23·94 and ✱23·95 have the premise that f, a function of a class or of a relation, is
 extensional (`ClsExt`, `RelExt`).
@@ -1121,6 +1167,73 @@ Where R and S relate terms, that is, individuals or functions, and the classes a
 theorems, and none of the 182 propositions needs an added premise. As examples, `check_star70_terms` has ✱70·11 and
 ✱70·13 without the condition, for a relation between terms, and `check_star71_terms` has ✱71·17, ✱71·33 and ✱71·46, for a relation
 between terms, any function of a term, and classes of terms.
+
+**✱72 and ✱73.** 22 of the 114 propositions of ✱72 and 41 of the 74 of ✱73 have a condition on a letter, on 29 and 46 letters: that
+some predicative function gives a term, a class or a relation, or, in ✱72·242 and ✱72·243, that identical things have equivalent φ
+and equivalent ψ. For each letter there is a counter-model, for every system on the variables of one model. Its name is
+`not_qthm_star72_502_without_given` and so on, with the letter at the end where there are two
+(`not_qthm_star72_44_without_given_α`), or `not_qthm_star72_242_without_ext_φ` for a condition on φ.
+
+What a counter-model states is that the proposition, without the conditions on any of its letters, is not a theorem for all Lean
+functions in their place. Its proof gives the letter in the name a value that does not meet the condition. Where two letters have
+one, the proof gives the other letter a value that does, but not in ✱72·242: there both proofs take one function, which is not
+extensional, for φ and for ψ, and each uses one of the two parts of the conclusion.
+
+✱72·14, x ♀, ♀ x ∈ 1 → Cls, has the condition on ♀ of ✱38, `Double`, of which PM prints one part. PM's part alone is not enough for
+every Lean function (`not_qthm_star72_14_tagged`): the sign ♀ of that counter-model gives different values for identical x. Nothing
+is shown there of the like part on y. The whole condition is proved for the signs named above for ✱38.
+
+In 54 of these 63 propositions each letter with a condition can stand for a term, a function of a term, a class of terms or a
+relation between terms. When it does, the condition is a theorem, and the proposition holds without it, ✱73·511 with the
+authors' correction. In the other nine the letter stands for a class of classes or of relations at every type: ✱72·504, ✱73·4,
+✱73·42, ✱73·52, ✱73·521, ✱73·53, ✱73·531, ✱73·62 and ✱73·621. There the condition is proved for the classes that `ClsExpr` or
+`RelExpr` builds, if their members are classes of terms or relations between terms.
+
+With the 69 of ✱70 and ✱71, 132 of the 370 propositions of ✱70 to ✱73 have a condition on a letter, on 144 letters: 123 of the
+first sort, and these nine.
+
+In the table, "asserts it" is short for "implies that a predicative function gives the letter".
+
+| Proposition | Letter | What fails without the condition | Proved for |
+|---|---|---|---|
+| ✱72·182, ✱73·43 | x, y | the proposition is about x ↓ y and asserts it of both | terms (`Arg.given_ind`) |
+| ✱72·185 | x | if no predicative function gives x, (↓ x)''β is Λ for every β | terms |
+| ✱72·242, ✱72·243 | φ, ψ | for R = I, identical things would have equivalent φ, or equivalent ψ | functions of terms (✱13·12) |
+| ✱72·44, ✱72·441 | α, β | for R = Λ̇ and Λ for the other letter, the hypothesis holds if none gives the letter, and α = β asserts it | classes of terms (`Arg.given_cls`) |
+| ✱72·52, ✱72·53 | α, β | for R = Λ̇: if none gives α, α ⊂ D'R holds and β = R̆''α for some β, and α = R''β asserts it of α; the like of β, with the sides exchanged | classes of terms |
+| ✱72·502, ✱72·503, ✱72·51 | α | for R = Λ̇ the hypothesis holds if none gives α (in ✱72·51 for β = R̆''α), and the conclusion asserts it | classes of terms |
+| ✱72·511 | β | the same of β, for α = R''β | classes of terms |
+| ✱72·504 | λ | for R = Λ̇, λ ⊂ D'R_∈ holds if none gives λ, and the conclusion asserts it | classes that `ClsExpr` builds (`Arg.given_clsExpr`) |
+| ✱72·49, ✱72·491 | P, Q | ✱72·49 for Q = Λ̇: the right member asserts it of P, and the left holds; ✱72·491 for P = Λ̇: the same of Q | relations between terms (`Arg.given_rel`) |
+| ✱72·57 | Q | the conclusion asserts it; if none gives Q, Q ↾ λ holds between no two things, and the hypothesis holds for λ = Q̆''μ | relations between terms |
+| ✱72·91, ✱72·911, ✱72·92, ✱72·921 | S | for R = Λ̇ the hypothesis holds if none gives S, and the conclusion asserts it | relations between terms |
+| ✱72·93, ✱72·931 | R | the left member asserts it; the right holds if none gives R | relations between terms |
+| ✱73·11, ✱73·131, ✱73·141 | α | α sm β asserts it; for β = Λ̇̆''α the right member holds, with Λ̇ for R, if none gives α | classes of terms |
+| ✱73·12, ✱73·13, ✱73·14, ✱73·15 | β | the same of β, for α = Λ̇''β | classes of terms |
+| ✱73·142 | R, β | β ⊂ ᗡ'R asserts it of R, and R ↾ β ∈ α s̄m̄ β of β; the other member holds for β = Λ, or for R = Λ̇ | relations between terms; classes of terms |
+| ✱73·21, ✱73·231, ✱73·241, ✱73·51, ✱73·511 | α | the conclusion asserts it; the hypothesis holds for R = Λ̇ if none gives α | classes of terms |
+| ✱73·22, ✱73·23, ✱73·24, ✱73·28 | β | the same of β | classes of terms |
+| ✱73·25, ✱73·26, ✱73·27 | β | the same for R = I | classes of terms |
+| ✱73·52, ✱73·53; ✱73·521, ✱73·531 | α; β | the same, for R = Λ̇ | classes that `ClsExpr` builds |
+| ✱73·3, ✱73·41 | α | α sm α, or ι''α sm α, asserts it | classes of terms |
+| ✱73·4 | λ | Cnv''λ sm λ asserts it | classes of relations that `RelExpr` builds (`Arg.given_relExpr`) |
+| ✱73·42 | α | α sm ῐ''α asserts it; α ⊂ 1 holds if none gives α | classes that `ClsExpr` builds |
+| ✱73·301 | R | the left member asserts it; R̆ ∈ Λ s̄m̄ Λ holds if none gives R | relations between terms |
+| ✱73·45 | x | the proposition is about ι'x | terms |
+| ✱73·61, ✱73·611 | x, α | x ↓''α sm α (✱73·61) and ↓ x''α sm α (✱73·611) assert it of α; if none gives x, x ↓''V and ↓ x''V are Λ, which is not similar to V | terms; classes of terms |
+| ✱73·62, ✱73·621 | λ | the conclusion asserts it; the hypothesis, λ ⊂ D'x ↓ (✱73·62) or λ ⊂ D'↓ x (✱73·621), holds if none gives λ | classes of relations that `RelExpr` builds |
+| ✱73·72 | α, β | for x = y = Λ and β = Λ the hypothesis holds if none gives α, and α sm β asserts it; the same of β, for α = Λ | classes of terms |
+| ✱73·812, ✱73·82 | x | for R = Λ̇, β = Λ and the κ that they determine, the hypothesis holds if none gives x, and the conclusion, which is about ι'x, asserts it | terms |
+| ✱73·84, ✱73·841, ✱73·85 | β | for R = Λ̇ (in the first two with the κ that is determined) the hypothesis holds if none gives β, and the conclusion asserts it | classes of terms |
+
+R ∈ α s̄m̄ β and α sm β each assert that predicative functions give α and β. So nothing is asked of α or β in ✱73·31, ✱73·32,
+✱73·36, ✱73·37, ✱73·7, ✱73·71 or ✱73·88, whose hypotheses have it or whose members both do. ✱73·72 has α ∪ ι'x sm β ∪ ι'y instead,
+which asserts it of the sums alone.
+
+`check_star72_terms` has the first part of ✱72·242, ✱72·44 and ✱72·92 without the conditions, for relations between terms, any
+function of a term and classes of terms, and `check_star73_terms` has ✱73·12 and the first part of ✱73·61 for classes of terms. The
+latter begins with what α sm β comes to for them, with no sign defined from ✱30 on: some R has `xRz . yRz . ⊃ . x = y` and `xRy .
+xRz . ⊃ . y = z` for all x, y and z, x ∈ α exactly if xRy for some y, and y ∈ β exactly if xRy for some x.
 
 ## Reducibility
 
@@ -1579,6 +1692,63 @@ that PM does not print ([above](#conditions-that-pm-does-not-print)).
   ✱70·6 it has ⊃ for ⊂ in four places and ⊃⊢ twice over. In that of ✱71·25 it has the authors' correction, but "vRv" for vRz. It
   has a full stop for the raised point in the numbers ✱71·23, ✱71·28 and ✱71·166. In the scan of the second edition (1925, pp.
   420–440) no numbered statement is changed. Awaiting a human check.
+
+</details>
+
+In ✱72 and ✱73 two statements have another letter than the print. ✱72·23 has z for the print's γ in R'S'γ, by a correction of our
+own, and ✱73·511 has α for its first β, by the authors' published correction. In ✱72·132 the dots after ⊢ are corrected. Three say
+more in Lean than in the print: ✱72·14 and ✱72·184 have two letters for one printed x, and ✱72·242 has two for z and two for φ. With
+one letter for the two they are the printed formulas. Sixty-four have a premise that PM does not print, or prints only in part
+([above](#conditions-that-pm-does-not-print)).
+
+<details><summary>Print and transcription differences in ✱72 and ✱73</summary>
+
+- **✱72 and ✱73** (pp. 462–489), each of the 114 and 76 numbered items and each Dem. read on the 1910 scan. The comparison found 14
+  slips in the print itself. A place is counted where a sign, a letter, a number or a dot is missing or is not the one that is
+  wanted. The two lines that hold only under the hypothesis of their proposition, and do not print it, are not counted; they come
+  after the list. The authors correct four of the 14: the Errata page of Volume I the reference before ✱73·8, and the "Additional
+  Errata to Volume I" (Vol II, 1912, p. [viii]) those of ✱72·16, ✱73·44 and ✱73·511. We found no entry for the others:
+  - ✱72·132 (p. 464) begins with "⊢ :", where "⊢ ." is wanted, since no other dots come after.
+  - ✱72·16 (p. 465), Dem.: "κ ∈ α" for "x ∈ α" in the first line.
+  - ✱72·23 (p. 466): x = R'S'γ for x = R'S'z in the statement, and in the Dem. (R | S)'γ and R'S'γ for (R | S)'z and R'S'z. With γ,
+    the apparent variable z stands in z ∈ γ alone, and S relates things both to γ and to its members, which the theory of types
+    forbids. ✱71·4 and ✱72·2, which PM cites, give z.
+  - ✱72·243 (p. 467), Dem., line (2): ψ(R'w) for φ(R'w), which the statement has. As printed the line has φ in its consequent alone,
+    and does not hold for every φ and ψ, though it has "Hp": given a thing of the type, take I for R, for ψ a function that nothing
+    satisfies, and for φ one that everything satisfies. (This is an argument, not a theorem in Lean.) With φ the line holds.
+  - ✱72·4 (p. 469), Dem.: "≡ R'y ∈ α ∩ β", with no dot after ≡.
+  - ✱72·43 (p. 470), Dem.: the first line has no ⊢ before Hp.
+  - ✱72·47 (p. 470), Dem.: the last line has ":" after ⊂ α, where ":." is wanted, since it begins with "⊢ :.".
+  - ✱73·2 (p. 480), Dem.: "⊃ . D'R̆ sm ᗡ'R̆" has no dot at its end, though the next line goes on with ⊃.
+  - ✱73·44 (p. 483), Dem.: "β = ι'y" for "β = ι'x" in the first line.
+  - ✱73·48 (p. 484): the hint cites ✱73·46, Λ sm Λ, where ✱73·47, β sm Λ . ≡ . β = Λ, is what is needed.
+  - ✱73·511 (p. 485): "β ⊂ ᗡ'R" for "α ⊂ ᗡ'R".
+  - ✱73·71 (p. 486): the hint is "[73·701·04]", without ✱.
+  - Before ✱73·8 (p. 487) PM refers for an explanation to the summary of ✱95. It is in the summary of ✱94.
+  - ✱73·86 (p. 489), Dem., line (2): "⊢ :" for "⊢ .".
+
+  The two lines that need the hypothesis of their proposition and do not print it ([above](#by-chapter)) are ✱72·57 (p. 472), Dem.,
+  line (4), and ✱72·7 (p. 474), Dem., line (2).
+
+  In the scan of the second edition (1925, pp. 441–467) ✱72·16, ✱72·4, ✱73·44, ✱73·511, ✱73·71 and the reference to ✱94 are
+  corrected. The others, and the two lines, are as they were. Of the numbered formulas ✱73·511 is corrected; ✱73·01 has brackets
+  round 1 → 1, which is how the definition is read here, and ✱73·241 has them round R̆''α; and in this scan ✱72·921 has lost the dot
+  before ⊃. We found no other difference in the numbered formulas.
+
+  **The search for lines that need a hypothesis they do not print.** The two lines came up one at a time, so each line of the 85
+  Dem.s was read once more on the page images for this alone, by an AI model: does what the line prints before ⊃ suffice for what it
+  prints after? "Hp" was taken for the whole hypothesis of the proposition. The lines about particular values of R, S, α, β and so
+  on were then tried by a program, not kept here, at every such value with two things of each type, and at random ones with three.
+  Reading and program found the same three lines that do not hold as they are printed: the two, and, by its wrong letter, ✱72·243
+  (2). In none of the others was a hypothesis found missing. The search is no proof that none is: lines about signs such as sg, ι
+  and x ↓ y were read and not tried.
+
+  In statements the transcription differs from the print in these places, and the statements here follow the print: ✱72·25, which
+  has lost several signs; ∈ · ᗡ for ∈ | ᗡ in ✱72·27; ᗡ'S' for ᗡ'S in ✱72·61; Cls'D'R for Cl'D'R in ✱73·52; a bracket too many in
+  ✱73·8; and no ⊂ in ✱73·801. It has the authors' four corrections, the ✱ of ✱73·71's hint, and the dot after ≡ that the print lacks
+  in the Dem. of ✱72·4. Elsewhere it has ✱72✱32 for the number ✱72·32, ✱72·62 for ✱73·62 in the note after ✱72·8, ✱73·030 for ✱73·03
+  in the Dem. of ✱73·701, "Such relation" for "Such a relation" (p. 477), and a full stop for the raised point in ✱50·2 in the Dem.
+  of ✱72·17. Awaiting a human check.
 
 </details>
 

@@ -54,8 +54,8 @@ import PM.KindPairClasses
   second edition changes no statement but ✱56·261 (pp. 377–385). In statements the transcription agrees with the
   print, except that its summary has ✱56·13 in the place of ✱56·113.
 
-  What each proof has in common with PM's Dem. or hint, and where it departs, is in its docstring, and
-  `data/star56_ledger.json` has a row for each. Names: `q56_1` is ✱56·1, and so on.
+  What each proof has in common with PM's Dem. or hint, and where it departs, is recorded in `data/star56_ledger.json`,
+  with a row for each, and the principal changes are in its docstring too. Names: `q56_1` is ✱56·1, and so on.
 -/
 namespace PM
 open QF
