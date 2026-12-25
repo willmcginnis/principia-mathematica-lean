@@ -38,6 +38,9 @@ import PM.KindFamilies
   the Gutenberg #78050 transcription. The transcription has Cls² excl for the Cls ex² excl of the print in ✱97·16, and a
   ∼ too many in ✱97·41. ✱97·402 is false in the print (`check_star97_402_as_printed`) and is mended here, as in the
   second edition. Line (1) of the Dem. of ✱97·231 is false as it stands, in both editions.
+  Every line of the Dem.s was also read, once, for a line that is false or needs a hypothesis that is not printed.
+  Beside line (1) of the Dem. of ✱97·231 and the Dem. of ✱97·402 none was found. The formula before ✱97·3 (p. 660)
+  lacks ∈_Δ' and has no meaning without; the second edition has it (p. 628). No program tried the lines.
 
   What each proof has in common with PM's Dem. or hint, and where it departs, is recorded in
   `data/star97_ledger.json`, with a row for each, and the principal changes are in its docstring too.
@@ -133,7 +136,7 @@ theorem qmemFam [Reducibility S] (R : Sym V (.rel k k)) (x y : Sym V k) : QThm S
       ((qextMem (symFldCls R)) y x) (QL.t2_08 _)) (qiffMp (QL.t5_32 _ _ _))) (qandCongrR _ (qiffSymm (qinField R
         x)))))))) 
     (qmemRelata R x y))
-/-- ✱97·1 `⊢ :. y ∈ R⃡'x . ≡ : yRx . ∨ . y = x . x ∈ C'R . ∨ . xRy` -/
+/-- ✱97·1 `⊢ :. y ∈ R⃡'x . ≡ : yRx . ∨ . y = x . x ∈ C'R . ∨ . xRy`. The hint (`qmemFam`). -/
 theorem q97_1 [Reducibility S] (R : Sym V (.rel k k)) (x y : Sym V k) :
     QThm S (iff (symDesc (R⃡ₖ ʻₖ x) fun α => y ∈ₖ α) (.or (.or (symHolds y R x) (QF.and (y =ₖ x)
       (symDesc (𝐂ₖ ʻₖ R) fun α => x ∈ₖ α))) (symHolds x R y))) :=
@@ -143,7 +146,7 @@ theorem q97_1 [Reducibility S] (R : Sym V (.rel k k)) (x y : Sym V k) :
         (qeqGivenR _ _))))
       (qcomp (qsyl (QL.t3_27 _ _) (qholdsGivenM _ _ _)) (qsyl (QL.t3_27 _ _) (qholdsLeft _ _ _))))
     (qimpIffTransR (qfamUnder (QL.t3_26 _ _) (QL.t3_27 _ _) (qextMemCls y)) (qmemFam R x y))
-/-- ✱97·101 `⊢ : y ∈ R⃡'x . ≡ . x ∈ R⃡'y` -/
+/-- ✱97·101 `⊢ : y ∈ R⃡'x . ≡ . x ∈ R⃡'y`. The hint. ✱97·1. -/
 theorem q97_101 [Reducibility S] (R : Sym V (.rel k k)) (x y : Sym V k) :
     QThm S (iff (symDesc (R⃡ₖ ʻₖ x) fun α => y ∈ₖ α) (symDesc (R⃡ₖ ʻₖ y) fun α => x ∈ₖ α)) :=
   have t : ∀ x y : Sym V k, QThm S (imp
@@ -154,7 +157,8 @@ theorem q97_101 [Reducibility S] (R : Sym V (.rel k k)) (x y : Sym V k) :
           (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)))) (qorIn _ _)) (QL.t2_2 _ _)))
       (qsyl (qsyl (QL.t3_27 _ _) (QL.t2_2 _ _)) (QL.t2_2 _ _))
   qiffTrans (q97_1 R x y) (qiffTrans (qiffI (t x y) (t y x)) (qiffSymm (q97_1 R y x)))
-/-- ✱97·11 `⊢ . s'R⃡''C'R = C'R`. R has the premise that some φ! gives it, which PM does not print
+/-- ✱97·11 `⊢ . s'R⃡''C'R = C'R`. PM's Dem. Every term of the field is in its own family, and every family is in the
+    field (`qmemFam`). R has the premise that some φ! gives it, which PM does not print
     (`not_qthm_star97_11_without_given`). -/
 theorem q97_11 [Reducibility S] {R : Sym V (.rel k k)} (hR : QThm S (symGiven R)) :
     QThm S (symDesc (𝐂ₖ ʻₖ R) fun α => symDesc (𝐂ₖ ʻₖ R) fun β => sʻR⃡ₖ ʻʻₖ α =ₖ β) :=
@@ -180,7 +184,7 @@ theorem q97_11 [Reducibility S] {R : Sym V (.rel k k)} (hR : QThm S (symGiven R)
 theorem qfamBoth [Reducibility S] (R : Sym V (.rel k k)) (x : Sym V k) :
     QThm S (imp (x ∈ₖ symFamCls R x) (QF.and (symGiven R) (symGiven x))) :=
   qsyl (qsyl (qiffMp (qmemFam R x x)) (qiffMpr (q97_1 R x x))) (qfamDescGiven R x _)
-/-- ✱97·111 `⊢ : x ∈ C'R . ≡ . x ∈ R⃡'x . ≡ . ∃!R⃡'x` -/
+/-- ✱97·111 `⊢ : x ∈ C'R . ≡ . x ∈ R⃡'x . ≡ . ∃!R⃡'x`. The hint. ✱97·1, x being in C'R or its family null. -/
 theorem q97_111 [Reducibility S] (R : Sym V (.rel k k)) (x : Sym V k) :
     QThm S (QF.and (iff (symDesc (𝐂ₖ ʻₖ R) fun α => x ∈ₖ α) (symDesc (R⃡ₖ ʻₖ x) fun α => x ∈ₖ α))
       (iff (symDesc (R⃡ₖ ʻₖ x) fun α => x ∈ₖ α) (symDesc (R⃡ₖ ʻₖ x) fun α => ∃!ₖ α))) :=
@@ -199,8 +203,8 @@ theorem q97_111 [Reducibility S] (R : Sym V (.rel k k)) (x : Sym V k) :
       qorOut (qsyl (QL.t3_27 _ _) (qiffMp (qmemFam R x _))) (qorOut (QL.t3_27 _ _) (qfieldRight (QL.t3_27 _ _))
         (qsyl (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)) (qiffMp (qinField R x)))) (qfieldLeft (QL.t3_27 _ _))))
       (qsyl (qiffMpr (qinField R x)) (qiffMp a))))
-/-- ✱97·12 `⊢ . Λ ∼∈ R⃡_✱''C'R`. R has the premise that some φ! gives it, which PM does not print
-    (`not_qthm_star97_12_without_given`). -/
+/-- ✱97·12 `⊢ . Λ ∼∈ R⃡_✱''C'R`. The hint. The lemma of ✱97·101: x is in its own family. R has the premise that some φ!
+    gives it, which PM does not print (`not_qthm_star97_12_without_given`). -/
 theorem q97_12 [Reducibility S] {R : Sym V (.rel k k)} (hR : QThm S (symGiven R)) :
     QThm S (symDesc (𝐂ₖ ʻₖ R) fun α => Λₖ ∼∈ₖ R✱ₖ⃡ₖ ʻʻₖ α) :=
   QThm.mp (QThm.mp (qexOut (C := .neg (Λₖ ∈ₖ R✱ₖ⃡ₖ ʻʻₖ symFldCls R)) (qiffMp ((qrelFam (qgivenAncestral R)).mem Λₖ
@@ -209,8 +213,9 @@ theorem q97_12 [Reducibility S] {R : Sym V (.rel k k)} (hR : QThm S (symGiven R)
         (QL.t3_27 _ _))) (qsyl (qsyl (qsyl (qancSelf (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _))) (QL.t2_2 _ _)) (QL.t2_2 _ _))
           (qiffMpr (qmemFam R✱ₖ _ _)))) (qput (qsym24_105 _))) (QL.t2_01 _))
     (qiffMpr ((qrelField.is hR).at ((qmapImg R✱ₖ⃡ₖ).ext (qextNeg (qextMemCls Λₖ)))))
-/-- ✱97·13 `⊢ . R⃡_✱'x = R⃗_✱'x ∪ R⃖_✱'x`. R⃡_✱ is R⃡ of R_✱ and not (R⃡)_✱, which "is unmeaning, since R⃡ is never a
-    homogeneous relation" (p. 657). x has the premise that some φ! gives it, which PM does not print
+/-- ✱97·13 `⊢ . R⃡_✱'x = R⃗_✱'x ∪ R⃖_✱'x`. The hint. At a member, x being its own ancestor if it is in the field
+    (`qancSelf`), for ✱97·1. R⃡_✱ is R⃡ of R_✱ and not (R⃡)_✱, which "is unmeaning, since R⃡ is never a homogeneous
+    relation" (p. 657). x has the premise that some φ! gives it, which PM does not print
     (`not_qthm_star97_13_without_given`). -/
 theorem q97_13 [Reducibility S] (R : Sym V (.rel k k)) {x : Sym V k} (hx : QThm S (symGiven x)) :
     QThm S (symDesc (R✱ₖ⃡ₖ ʻₖ x) fun α => symDesc (R✱ₖ⃗ₖ ʻₖ x) fun β => symDesc (R✱ₖ⃖ₖ ʻₖ x)
@@ -257,7 +262,8 @@ theorem qfamEqAt [Reducibility S] {H : QF V} (R : Sym V (.rel k k)) {x y : Sym V
       (symFamCls R✱ₖ x =ₖ symFamCls R✱ₖ y))) :=
   have f := qrelFam (qgivenAncestral (S := S) R)
   f.at2Under f gx gy (G := symEq) (fun _ => Kind.ext_eqL (Arg.isKind _) _) fun _ => Kind.ext_eqR (Arg.isKind _) _
-/-- ✱97·14 `⊢ : R ∈ 1 → 1 . xR_✱y . ⊃ . R⃡_✱'x = R⃡_✱'y` [✱96·32 . ✱97·13] -/
+/-- ✱97·14 `⊢ : R ∈ 1 → 1 . xR_✱y . ⊃ . R⃡_✱'x = R⃡_✱'y` [✱96·32 . ✱97·13] PM's Dem. By ✱96·32, with ✱97·13 for the
+    class (`qfamAncUnion`). -/
 theorem q97_14 [Reducibility S] (R : Sym V (.rel k k)) (x y : Sym V k) :
     QThm S (imp (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symHolds x R✱ₖ y)) (symDesc (R✱ₖ⃡ₖ ʻₖ x) fun α => symDesc
       (R✱ₖ⃡ₖ ʻₖ y) fun β => α =ₖ β)) :=
@@ -290,7 +296,8 @@ theorem qfamSame [Reducibility S] {H : QF V} {R : Sym V (.rel k k)} {x y : Sym V
 theorem qfamMemAt [Reducibility S] (R : Sym V (.rel k k)) (x y : Sym V k) :
     QThm S (iff (symDesc (R⃡ₖ ʻₖ x) fun α => y ∈ₖ α) (y ∈ₖ symFamCls R x)) :=
   qiffTrans (q97_1 R x y) (qiffSymm (qmemFam R x y))
-/-- ✱97·15 `⊢ : R ∈ 1 → 1 . x ∈ R⃡_✱'y . ⊃ . R⃡_✱'x = R⃡_✱'y` -/
+/-- ✱97·15 `⊢ : R ∈ 1 → 1 . x ∈ R⃡_✱'y . ⊃ . R⃡_✱'x = R⃡_✱'y`. PM's Dem. By ✱97·14 in each of the two cases
+    (`qfamSame`). -/
 theorem q97_15 [Reducibility S] (R : Sym V (.rel k k)) (x y : Sym V k) :
     QThm S (imp (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (R✱ₖ⃡ₖ ʻₖ y) fun α => x ∈ₖ α)) (symDesc (R✱ₖ⃡ₖ ʻₖ x)
       fun α => symDesc (R✱ₖ⃡ₖ ʻₖ y) fun β => α =ₖ β)) :=
@@ -305,7 +312,8 @@ theorem qfamOfMember [Reducibility S] {H : QF V} {R : Sym V (.rel k k)} {α β :
   qexOut (qsyl a (qiffMp ((qrelFam (qgivenAncestral R)).mem α β))) fun _ =>
     qeqTransUnder (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _))
       (qturnUnder (qfamSame (qweak o) (qeqTake (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)) (qweak m))))
-/-- ✱97·16 `⊢ : R ∈ 1 → 1 . ⊃ . R⃡_✱''C'R ∈ Cls ex² excl` -/
+/-- ✱97·16 `⊢ : R ∈ 1 → 1 . ⊃ . R⃡_✱''C'R ∈ Cls ex² excl`. PM's Dem. By ✱84·132: a family is the family of each of its
+    members (`qfamOfMember`). -/
 theorem q97_16 [Reducibility S] (R : Sym V (.rel k k)) :
     QThm S (imp (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (𝐂ₖ ʻₖ R) fun α => R✱ₖ⃡ₖ ʻʻₖ α ∈ₖ 𝐂𝐥𝐬𝐞𝐱²𝐞𝐱𝐜𝐥ₖ)) :=
   let F := R✱ₖ⃡ₖ ʻʻₖ symFldCls R
@@ -349,8 +357,9 @@ theorem qfamPo [Reducibility S] (R : Sym V (.rel k k)) (x : Sym V k) :
           (qextPut (G := fun z => symHolds z R✱ₖ x) (qextHoldsL _ _) (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _))
             (qancSelf (qsyl (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)) (qiffMpr c))))) (QL.t2_2 _ _))
         (qsyl (qrSubTake (qput (qrpoAnc R)) (QL.t3_27 _ _)) (qorIn _ _)))) (qiffSymm (qmemFam _ _ _)))
-/-- ✱97·17 `⊢ . R⃡_✱'x = R⃡_po'x = R⃗_✱'x ∪ R⃖_po'x = R⃗_po'x ∪ R⃖_✱'x`. x has the premise that some φ! gives it, which
-    PM does not print (`not_qthm_star97_17_without_given`). -/
+/-- ✱97·17 `⊢ . R⃡_✱'x = R⃡_po'x = R⃗_✱'x ∪ R⃖_po'x = R⃗_po'x ∪ R⃖_✱'x`. PM's Dem. At a member, by ✱91·54 for the class
+    (`qfamPo`, `qpostCases`). x has the premise that some φ! gives it, which PM does not print
+    (`not_qthm_star97_17_without_given`). -/
 theorem q97_17 [Reducibility S] (R : Sym V (.rel k k)) {x : Sym V k} (hx : QThm S (symGiven x)) :
     QThm S (QF.and (QF.and (symDesc (R✱ₖ⃡ₖ ʻₖ x) fun α => symDesc (R₍ₚₒ₎ₖ⃡ₖ ʻₖ x) fun β => α =ₖ β)
       (symDesc (R₍ₚₒ₎ₖ⃡ₖ ʻₖ x) fun α => symDesc (R✱ₖ⃗ₖ ʻₖ x) fun β => symDesc (R₍ₚₒ₎ₖ⃖ₖ ʻₖ x)
@@ -393,8 +402,9 @@ theorem q97_17 [Reducibility S] (R : Sym V (.rel k k)) {x : Sym V k} (hx : QThm 
         (G := fun γ δ => symRefCls R✱ₖ x ∪ₖ symRelCls R₍ₚₒ₎ₖ x =ₖ γ ∪ₖ δ)
         (fun _ => (qmapUnionL _).ext (Kind.ext_eqR (Arg.isKind _) _))
         fun _ => (qmapUnionR _).ext (Kind.ext_eqR (Arg.isKind _) _)))))
-/-- ✱97·18 `⊢ . C'(R ⥏ R⃡'x) = R⃡'x`. R and x have the premise that some φ! gives each, which PM does not print
-    (`not_qthm_star97_18_without_given_R`, `not_qthm_star97_18_without_given_x`). -/
+/-- ✱97·18 `⊢ . C'(R ⥏ R⃡'x) = R⃡'x`. PM's Dem. At a member of the field of R ⥏ R⃡'x, by ✱33·132 and ✱35·102. R and x
+    have the premise that some φ! gives each, which PM does not print (`not_qthm_star97_18_without_given_R`,
+    `not_qthm_star97_18_without_given_x`). -/
 theorem q97_18 [Reducibility S] {R : Sym V (.rel k k)} (hR : QThm S (symGiven R))
     {x : Sym V k} (hx : QThm S (symGiven x)) :
     QThm S (symDesc (symFnVia 𝐂ₖ (fun α => R ⥏ₖ α) (R⃡ₖ ʻₖ x)) fun α => symDesc (R⃡ₖ ʻₖ x) fun β => α =ₖ β) :=
@@ -436,7 +446,7 @@ theorem qfamBeg [Reducibility S] {H : QF V} {R : Sym V (.rel k k)} {x : Sym V k}
           (qsyl (qeqTake (qweak (qweak e)) (qsyl (QL.t3_27 _ _) (qiffMpr (qmemReferents _ _ _))))
             (qiffMp (qmemUnit _ _))) (qancSelf (qancRight (QL.t3_27 _ _))))
         (QL.t3_27 _ _)) (qsyl (QL.t3_27 _ _) (qorIn _ _))) (qiffSymm (qmemRelata _ _ _)))
-/-- ✱97·2 `⊢ : xBR . ⊃ . R⃡_✱'x = R⃖_✱'x` -/
+/-- ✱97·2 `⊢ : xBR . ⊃ . R⃡_✱'x = R⃖_✱'x`. The hint. x of B⃗'R has no ancestor but itself, by ✱93·104 (`qfamBeg`). -/
 theorem q97_2 [Reducibility S] (R : Sym V (.rel k k)) (x : Sym V k) :
     QThm S (imp (symHolds x 𝐁ₖ R) (symDesc (R✱ₖ⃡ₖ ʻₖ x) fun α => symDesc (R✱ₖ⃖ₖ ʻₖ x) fun β => α =ₖ β)) :=
   have g := qholdsLeft (S := S) x 𝐁ₖ R
@@ -477,12 +487,14 @@ theorem qfamGenImg [Reducibility S] {H : QF V} {R : Sym V (.rel k k)} (o : QThm 
           (qsyl (qcomp (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _)) (qconvIn (qancSelf
             (qsubTake (qput (QThm.mp (qsym33_161 R) (QL.t3_26 _ _))) (qmeetL (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _)))))))
             (qimgHas _ _ _ _)))))) (qput (qfamBegImg R))
-/-- ✱97·21 `⊢ : R ∈ 1 → 1 . ⊃ . R⃡_✱''s'gen'R = R⃖_✱''B⃗'R` -/
+/-- ✱97·21 `⊢ : R ∈ 1 → 1 . ⊃ . R⃡_✱''s'gen'R = R⃖_✱''B⃗'R`. PM's Dem. By ✱97·14·2 for the classes and ✱93·36
+    (`qfamGenImg`). -/
 theorem q97_21 [Reducibility S] (R : Sym V (.rel k k)) :
     QThm S (imp (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (𝐁ₖ⃗ₖ ʻₖ R) fun α => R✱ₖ⃡ₖ ʻʻₖ sʻ𝐠𝐞𝐧ʻR =ₖ R✱ₖ⃖ₖ ʻʻₖ α)) :=
   qmprIff (qfamGenImg (QL.t2_08 _)) (qrelBeg.atUnder (qmemGiven _ _)
     ((qmapImg _).ext (Kind.ext_eqR (Arg.isKind _) _)))
-/-- ✱97·22 `⊢ : R ∈ 1 → 1 . ⊃ . R⃖_✱''B⃗'R ∪ R⃡_✱''p'ᗡ''Pot'R = R⃡_✱''C'R` [✱97·21 . ✱93·37] -/
+/-- ✱97·22 `⊢ : R ∈ 1 → 1 . ⊃ . R⃖_✱''B⃗'R ∪ R⃡_✱''p'ᗡ''Pot'R = R⃡_✱''C'R` [✱97·21 . ✱93·37] The hint. By ✱97·21 and
+    ✱93·37 for the classes. -/
 theorem q97_22 [Reducibility S] (R : Sym V (.rel k k)) :
     QThm S (imp (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (𝐁ₖ⃗ₖ ʻₖ R) fun α => symPot R fun lam => symDesc (𝐂ₖ ʻₖ R)
       fun β => (R✱ₖ⃖ₖ ʻʻₖ α) ∪ₖ (R✱ₖ⃡ₖ ʻʻₖ pʻᗡₖ ʻʻₖ lam) =ₖ R✱ₖ⃡ₖ ʻʻₖ β)) :=
@@ -555,8 +567,9 @@ theorem qfamAll [Reducibility S] {R T : Sym V (.rel k k)} (hR : QThm S (symGiven
     (q10_11_21 fun φ => qded (qsymEqH (qkfunField.1 R) ((qkfunFam T).1 _) fun θ =>
       qiffIn (qimpMpH (qcomp (qsyl (QL.t3_27 _ _) (qiffMpr (qinField R _))) (qweak (QL.t3_27 _ _)))
         (qweak (qsyl (QL.t3_26 _ _) (q11_1 _ θ φ)))) (qeqTake (qput e) (qsyl (QL.t3_27 _ _) (qfamField T _ _))))))
-/-- ✱97·23 `⊢ :: R⃡''C'R ∈ 0 ∪ 1 . ≡ :. x, y ∈ C'R . ⊃_{x,y} : x = y . ∨ . xRy . ∨ . yRx`. R has the premise that some
-    φ! gives it, which PM does not print (`not_qthm_star97_23_without_given`). -/
+/-- ✱97·23 `⊢ :: R⃡''C'R ∈ 0 ∪ 1 . ≡ :. x, y ∈ C'R . ⊃_{x,y} : x = y . ∨ . xRy . ∨ . yRx`. PM's Dem. By ✱52·4: all
+    families are one if each has every term of the field for a member (`qfamAll`). R has the premise that some φ! gives
+    it, which PM does not print (`not_qthm_star97_23_without_given`). -/
 theorem q97_23 [Reducibility S] {R : Sym V (.rel k k)} (hR : QThm S (symGiven R)) :
     QThm S (iff (symDesc (𝐂ₖ ʻₖ R) fun α => symDesc 𝟎ₖ fun κ => R⃡ₖ ʻʻₖ α ∈ₖ κ ∪ₖ 𝟏ₖ)
       (symAll fun x => symAll fun y => imp (QF.and (symDesc (𝐂ₖ ʻₖ R) fun α => x ∈ₖ α) (symDesc (𝐂ₖ ʻₖ R)
@@ -572,9 +585,11 @@ theorem q97_23 [Reducibility S] {R : Sym V (.rel k k)} (hR : QThm S (symGiven R)
           (qsyl (qcomp (QL.t3_27 _ _) (qweak (qweak (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _))))) (qorIn _ _))
           (qsyl (QL.t3_27 _ _) (QL.t2_2 _ _))) (QL.t2_2 _ _))
         (qsyl (QL.t3_27 _ _) (qorIn _ _))) (qiffMpr (qmemFam R _ _)))))
-/-- ✱97·231 `⊢ :. R⃡''C'R ∈ 0 ∪ 1 . ≡ : x ∈ C'R . ⊃_x . C'R = R⃗'x ∪ ι'x ∪ R⃖'x`. Line (1) of the Dem. has ⊃ for ⊃_x,
-    and is false so, in both editions. R has the premise that some φ! gives it, which PM does not print
-    (`not_qthm_star97_231_without_given`). -/
+/-- ✱97·231 `⊢ :. R⃡''C'R ∈ 0 ∪ 1 . ≡ : x ∈ C'R . ⊃_x . C'R = R⃗'x ∪ ι'x ∪ R⃖'x`. The hint. By ✱52·4 at once
+    (`qfamSingle`), and not from ✱97·23. The Dem. cites ✱97·23 and goes on in line (1) (p. 659) without the general x of
+    the statement. As it stands the line is false: for R = x ↓ y ⊍ x ↓ z with three things its right side holds of x,
+    and its left does not. The second edition prints the same (p. 627). R has the premise that some φ! gives it, which
+    PM does not print (`not_qthm_star97_231_without_given`). -/
 theorem q97_231 [Reducibility S] {R : Sym V (.rel k k)} (hR : QThm S (symGiven R)) :
     QThm S (iff (symDesc (𝐂ₖ ʻₖ R) fun α => symDesc 𝟎ₖ fun κ => R⃡ₖ ʻʻₖ α ∈ₖ κ ∪ₖ 𝟏ₖ) (symAll fun x => imp
       (symDesc (𝐂ₖ ʻₖ R) fun α => x ∈ₖ α) (symDesc (𝐂ₖ ʻₖ R) fun α => symDesc (R⃗ₖ ʻₖ x) fun β => symDesc
@@ -601,8 +616,9 @@ theorem q97_231 [Reducibility S] {R : Sym V (.rel k k)} (hR : QThm S (symGiven R
       (qsyl (QL.t3_27 _ _) e)) (qiffMpr d)))
       (qded (qeqTransUnder (qsyl (qimpMpH (QL.t3_27 _ _) (QL.t3_26 _ _)) (qiffMp d))
         (qturnUnder (qsyl (QL.t3_27 _ _) e)))))
-/-- ✱97·24 `⊢ :. R⃡_✱''C'R ∈ 0 ∪ 1 . ≡ : x ∈ C'R . ⊃_x . C'R = R⃗_✱'x ∪ R⃖_✱'x`. R has the premise that some φ! gives
-    it, which PM does not print (`not_qthm_star97_24_without_given`). -/
+/-- ✱97·24 `⊢ :. R⃡_✱''C'R ∈ 0 ∪ 1 . ≡ : x ∈ C'R . ⊃_x . C'R = R⃗_✱'x ∪ R⃖_✱'x`. The hint. By the lemma of ✱97·231 for
+    R_✱, C'R_✱ being C'R by ✱90·14. R has the premise that some φ! gives it, which PM does not print
+    (`not_qthm_star97_24_without_given`). -/
 theorem q97_24 [Reducibility S] {R : Sym V (.rel k k)} (hR : QThm S (symGiven R)) :
     QThm S (iff (symDesc (𝐂ₖ ʻₖ R) fun α => symDesc 𝟎ₖ fun κ => R✱ₖ⃡ₖ ʻʻₖ α ∈ₖ κ ∪ₖ 𝟏ₖ) (symAll fun x => imp
       (symDesc (𝐂ₖ ʻₖ R) fun α => x ∈ₖ α) (symDesc (𝐂ₖ ʻₖ R) fun α => symDesc (R✱ₖ⃗ₖ ʻₖ x) fun β => symDesc
@@ -617,8 +633,9 @@ theorem q97_24 [Reducibility S] {R : Sym V (.rel k k)} (hR : QThm S (symGiven R)
         (G := fun α β γ => α =ₖ β ∪ₖ γ) (fun _ _ => Kind.ext_eqL (Arg.isKind _) _)
         (fun _ _ => (qmapUnionL _).ext (Kind.ext_eqR (Arg.isKind _) _))
         fun _ _ => (qmapUnionR _).ext (Kind.ext_eqR (Arg.isKind _) _)))))
-/-- ✱97·241 `⊢ :: R⃡_✱''C'R ∈ 0 ∪ 1 . ≡ :. x, y ∈ C'R . ⊃_{x,y} : xR_✱y . ∨ . yR_✱x`. R has the premise that some φ!
-    gives it, which PM does not print (`not_qthm_star97_241_without_given`). -/
+/-- ✱97·241 `⊢ :: R⃡_✱''C'R ∈ 0 ∪ 1 . ≡ :. x, y ∈ C'R . ⊃_{x,y} : xR_✱y . ∨ . yR_✱x`. The hint. By the lemma of ✱97·23
+    for R_✱ (`qfamAll`), and not from ✱97·24. R has the premise that some φ! gives it, which PM does not print
+    (`not_qthm_star97_241_without_given`). -/
 theorem q97_241 [Reducibility S] {R : Sym V (.rel k k)} (hR : QThm S (symGiven R)) :
     QThm S (iff (symDesc (𝐂ₖ ʻₖ R) fun α => symDesc 𝟎ₖ fun κ => R✱ₖ⃡ₖ ʻʻₖ α ∈ₖ κ ∪ₖ 𝟏ₖ)
       (symAll fun x => symAll fun y => imp (QF.and (symDesc (𝐂ₖ ʻₖ R) fun α => x ∈ₖ α) (symDesc (𝐂ₖ ʻₖ R)
@@ -628,8 +645,9 @@ theorem q97_241 [Reducibility S] {R : Sym V (.rel k k)} (hR : QThm S (symGiven R
   qiffTrans (qfamAll hR g e) (q10_11_271 fun _ => q10_11_271 fun _ =>
     qimpIffCongr (QL.t4_2 _) (qfamAncAt R _ _))
 /-- ✱97·242 `⊢ :: R⃡_✱''C'R ∈ 0 ∪ 1 . ≡ :. x, y ∈ C'R . ⊃_{x,y} : x = y . ∨ . xR_poy . ∨ . yR_pox :. ≡ :. R⃡_po''C'R ∈ 0
-    ∪ 1` [✱91·542 . ✱97·23 . ✱91·504] R has the premise that some φ! gives it, which PM does not print
-    (`not_qthm_star97_242_without_given`). -/
+    ∪ 1` [✱91·542 . ✱97·23 . ✱91·504] PM's Dem. By ✱97·23 for R_po, ✱91·504 and ✱90·14, R⃡_✱'x and R⃡_po'x being one
+    (`qfamPo`). R has the premise that some φ! gives it, which PM does not print (`not_qthm_star97_242_without_given`).
+    -/
 theorem q97_242 [Reducibility S] {R : Sym V (.rel k k)} (hR : QThm S (symGiven R)) :
     QThm S (QF.and (iff (symDesc (𝐂ₖ ʻₖ R) fun α => symDesc 𝟎ₖ fun κ => R✱ₖ⃡ₖ ʻʻₖ α ∈ₖ κ ∪ₖ 𝟏ₖ)
       (symAll fun x => symAll fun y => imp (QF.and (symDesc (𝐂ₖ ʻₖ R) fun α => x ∈ₖ α) (symDesc (𝐂ₖ ʻₖ R)
@@ -672,13 +690,14 @@ theorem qfamBegOne [Reducibility S] (R : Sym V (.rel k k)) :
     qorOut (qpostCases r) (QL.t3_27 _ _) (qprodOut (qrEqTake (qput (qrpoLast R)) (QL.t3_27 _ _)) fun _ =>
       qclash (qcdomHas (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _))) (qweak (qweak (qlessNot n)))))
     (qiffMpr (QThm.mp f.one (q71_55 _ _)))
-/-- ✱97·3 `⊢ . R⃖_✱ ↾ B⃗'R ∈ 1 → 1`. R has the premise that some φ! gives it, which PM does not print
+/-- ✱97·3 `⊢ . R⃖_✱ ↾ B⃗'R ∈ 1 → 1`. PM's Dem. By ✱71·55. If two terms of B⃗'R have the same posterity, each leads to
+    the other, and by the last step they are one. R has the premise that some φ! gives it, which PM does not print
     (`not_qthm_star97_3_without_given`). -/
 theorem q97_3 [Reducibility S] {R : Sym V (.rel k k)} (hR : QThm S (symGiven R)) :
     QThm S (symDesc (𝐁ₖ⃗ₖ ʻₖ R) fun α => R✱ₖ⃖ₖ ↾ₖ α ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) :=
   QThm.mp (qfamBegOne R) (qiffMpr ((qrelBeg.is hR).at ((qmapLim _).ext (qextMem _))))
-/-- ✱97·301 `⊢ . I ↾ B⃗'R ∈ (R̆_✱)_Δ'B⃗'R`. R has the premise that some φ! gives it, which PM does not print
-    (`not_qthm_star97_301_without_given`). -/
+/-- ✱97·301 `⊢ . I ↾ B⃗'R ∈ (R̆_✱)_Δ'B⃗'R`. PM's Dem. By ✱90·15 for a term, and ✱80·14 (`qselsMake`). R has the premise
+    that some φ! gives it, which PM does not print (`not_qthm_star97_301_without_given`). -/
 theorem q97_301 [Reducibility S] {R : Sym V (.rel k k)} (hR : QThm S (symGiven R)) :
     QThm S (symDesc (𝐁ₖ⃗ₖ ʻₖ R) fun α => symDesc (symFnVia R✱ₖ̆ₖ𝚫ₖ (fun γ => γ) (𝐁ₖ⃗ₖ ʻₖ R)) fun μ => 𝐈ₖ ↾ₖ
       α ∈ₖ μ) :=
@@ -726,9 +745,10 @@ theorem qfamBegSel [Reducibility S] (R : Sym V (.rel k k)) :
   have h := QThm.mp (QThm.mp o (qiffMp (QThm.mp e (qextMem _ _ _))))
     (qselsMake (qput qgivenMembership) (QL.t2_08 _) (qput s) (qput c))
   ⟨QThm.mp h (qiffMp (((qrelSels qgivenMembership).is (qsymGivenImg _ _)).at (qextMemCls _))), d⟩
-/-- ✱97·31 `⊢ . (B⃗'R) ↿ Cnv'R⃖_✱ ∈ ∈_Δ'R⃖_✱''B⃗'R . D'{(B⃗'R) ↿ Cnv'R⃖_✱} = B⃗'R`. In the second formula both
-    descriptions under D' have the scope of ✱30·02, written out. R has the premise that some φ! gives it, which PM does
-    not print (`not_qthm_star97_31_without_given`). -/
+/-- ✱97·31 `⊢ . (B⃗'R) ↿ Cnv'R⃖_✱ ∈ ∈_Δ'R⃖_✱''B⃗'R . D'{(B⃗'R) ↿ Cnv'R⃖_✱} = B⃗'R`. PM's Dem. By ✱80·14 for the converse
+    of the relation of ✱97·3 (`qfamBegSel`). PM applies ✱85·13 to ✱97·301. In the second formula both descriptions under
+    D' have the scope of ✱30·02, written out. R has the premise that some φ! gives it, which PM does not print
+    (`not_qthm_star97_31_without_given`). -/
 theorem q97_31 [Reducibility S] {R : Sym V (.rel k k)} (hR : QThm S (symGiven R)) :
     QThm S (QF.and (symDesc (𝐁ₖ⃗ₖ ʻₖ R) fun α => symDesc (𝐂𝐧𝐯ₖ ʻₖ R✱ₖ⃖ₖ) fun N => symDesc (symFnVia ϵₖ𝚫ₖ
       (fun β => R✱ₖ⃖ₖ ʻʻₖ β) (𝐁ₖ⃗ₖ ʻₖ R)) fun μ => α ↿ₖ N ∈ₖ μ) (symDesc (fun X => symDesc (𝐁ₖ⃗ₖ ʻₖ R)
@@ -748,8 +768,8 @@ theorem q97_31 [Reducibility S] {R : Sym V (.rel k k)} (hR : QThm S (symGiven R)
   qandI (QThm.mp h.1 (qiffMpr (b.at3 c s (G := fun α N μ => α ↿ₖ N ∈ₖ μ)
     (fun _ _ => (qmapLeftRestriction _).ext (qextMem _))
     (fun _ _ => KMap.ext (Double.symLimDom.2.2 _) (qextMem _)) fun _ _ => qextMemCls _))) (d.eq b .id .id h.2)
-/-- ✱97·32 `⊢ . B⃗'R ∈ D''∈_Δ'R⃖_✱''B⃗'R` [✱97·31] R has the premise that some φ! gives it, which PM does not print
-    (`not_qthm_star97_32_without_given`). -/
+/-- ✱97·32 `⊢ . B⃗'R ∈ D''∈_Δ'R⃖_✱''B⃗'R` [✱97·31] The hint. By the lemma of ✱97·31. R has the premise that some φ!
+    gives it, which PM does not print (`not_qthm_star97_32_without_given`). -/
 theorem q97_32 [Reducibility S] {R : Sym V (.rel k k)} (hR : QThm S (symGiven R)) :
     QThm S (symDesc (𝐁ₖ⃗ₖ ʻₖ R) fun α => symDesc (symFnVia ϵₖ𝚫ₖ (fun β => R✱ₖ⃖ₖ ʻʻₖ β) (𝐁ₖ⃗ₖ ʻₖ R))
       fun μ => α ∈ₖ 𝐃ₖ ʻʻₖ μ) :=
@@ -771,7 +791,8 @@ theorem qfamImgSub [Reducibility S] {H : QF V} {R : Sym V (.rel k k)} {α β : S
         (qeqTransUnder (qweak (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)))
           (qfamSame (qweak (qweak (qweak o))) (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _))))
         (qfunImgIn f (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _))))
-/-- ✱97·33 `⊢ : R ∈ 1 → 1 . α ⊂ s'R⃡_✱''β . β ⊂ s'R⃡_✱''α . ⊃ . R⃡_✱''α = R⃡_✱''β` -/
+/-- ✱97·33 `⊢ : R ∈ 1 → 1 . α ⊂ s'R⃡_✱''β . β ⊂ s'R⃡_✱''α . ⊃ . R⃡_✱''α = R⃡_✱''β`. PM's Dem. By ✱97·15 for the class
+    (`qfamSame`), once in each direction (`qfamImgSub`). -/
 theorem q97_33 [Reducibility S] (R : Sym V (.rel k k)) (α β : Sym V (.cls k)) :
     QThm S (imp (QF.and (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (α ⊂ₖ sʻR✱ₖ⃡ₖ ʻʻₖ β)) (β ⊂ₖ sʻR✱ₖ⃡ₖ ʻʻₖ α))
       (R✱ₖ⃡ₖ ʻʻₖ α =ₖ R✱ₖ⃡ₖ ʻʻₖ β)) :=
@@ -779,7 +800,7 @@ theorem q97_33 [Reducibility S] (R : Sym V (.rel k k)) (α β : Sym V (.cls k)) 
   have o := qsyl a (QL.t3_26 _ _)
   qmpIff (qcomp (qfamImgSub o (qsyl a (QL.t3_27 _ _))) (qfamImgSub o (QL.t3_27 _ _)))
     (qsym22_41 (qput (qsymGivenImg _ _)) (qput (qsymGivenImg _ _)))
-/-- ✱97·34 `⊢ : R ∈ 1 → 1 . β ∈ D''∈_Δ'R⃡_✱''α . ⊃ . R⃡_✱''α = R⃡_✱''β` -/
+/-- ✱97·34 `⊢ : R ∈ 1 → 1 . β ∈ D''∈_Δ'R⃡_✱''α . ⊃ . R⃡_✱''α = R⃡_✱''β`. PM's Dem. By ✱83·6·62 and ✱97·33. -/
 theorem q97_34 [Reducibility S] (R : Sym V (.rel k k)) (α β : Sym V (.cls k)) :
     QThm S (imp (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (ϵₖ𝚫ₖ ʻₖ (R✱ₖ⃡ₖ ʻʻₖ α)) fun μ => β ∈ₖ 𝐃ₖ ʻʻₖ μ))
       (R✱ₖ⃡ₖ ʻʻₖ α =ₖ R✱ₖ⃡ₖ ʻʻₖ β)) :=
@@ -810,7 +831,8 @@ theorem qfamSelsAt [Reducibility S] {H : QF V} {R : Sym V (.rel k k)} (g : QThm 
     QThm S (imp H (iff (symDesc (symFnVia ϵₖ𝚫ₖ (fun β => R✱ₖ⃖ₖ ʻʻₖ β) (𝐁ₖ⃗ₖ ʻₖ R)) G)
       (G (symSelectionCls ϵₖ (R✱ₖ⃖ₖ ʻʻₖ symBegCls R))))) :=
   qviaPut (qrelSels qgivenMembership) (qkfunImg _) (qfamBegIs g) hG
-/-- ✱97·341 `⊢ : R ∈ 1 → 1 . β ∈ D''∈_Δ'R⃖_✱''B⃗'R . ⊃ . R⃡_✱''β = R⃖_✱''B⃗'R` [✱97·34 B⃗'R/α . ✱97·2] -/
+/-- ✱97·341 `⊢ : R ∈ 1 → 1 . β ∈ D''∈_Δ'R⃖_✱''B⃗'R . ⊃ . R⃡_✱''β = R⃖_✱''B⃗'R` [✱97·34 B⃗'R/α . ✱97·2] The hint. By
+    ✱97·34, with ✱97·2 for the class. -/
 theorem q97_341 [Reducibility S] (R : Sym V (.rel k k)) (β : Sym V (.cls k)) :
     QThm S (imp (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (symFnVia ϵₖ𝚫ₖ (fun γ => R✱ₖ⃖ₖ ʻʻₖ γ) (𝐁ₖ⃗ₖ ʻₖ R))
       fun μ => β ∈ₖ 𝐃ₖ ʻʻₖ μ)) (symDesc (𝐁ₖ⃗ₖ ʻₖ R) fun α => R✱ₖ⃡ₖ ʻʻₖ β =ₖ R✱ₖ⃖ₖ ʻʻₖ α)) :=
@@ -856,7 +878,8 @@ theorem qfamDomAt [Reducibility S] {H : QF V} {R T : Sym V (.rel k k)}
       (symBegCls R ⊂ₖ symDomCls T))) :=
   qrelBeg.at2Under qrelDom g t (G := symSub) qextSubL qextSubR
 /-- ✱97·35 `⊢ : R ∈ Cls → 1 . T ∈ Potid'R . B⃗'R ⊂ D'T . ⊃ . Cnv'{(R⃖_✱ ↾ B⃗'R) | T} ∈ ∈_Δ'R⃖_✱''B⃗'R . ᗡ'{(R⃖_✱ ↾ B⃗'R)
-    | T} = T̆''B⃗'R` -/
+    | T} = T̆''B⃗'R`. PM's Dem. By ✱80·14 for the relation Cnv'{(B⃗'R) ↿ R⃖_✱} | T (`qfamStepSel`), with ✱92·101 and
+    ✱91·58. -/
 theorem q97_35 [Reducibility S] (R : Sym V (.rel k k)) (T : Sym V (.rel k k)) :
     QThm S (imp (QF.and (QF.and (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symPotid R fun lam => T ∈ₖ lam)) (symDesc (𝐁ₖ⃗ₖ ʻₖ R)
       fun α => symDesc (𝐃ₖ ʻₖ T) fun β => α ⊂ₖ β)) (QF.and (symDesc (symFnVia 𝐂𝐧𝐯ₖ (fun α => R✱ₖ⃖ₖ ↾ₖ α ❘ₖ T)
@@ -888,7 +911,8 @@ theorem qfamStepDom [Reducibility S] {H : QF V} {R T : Sym V (.rel k k)}
     (qturnUnder (qeqTransUnder (qput (qsym33_2 _)) (qsyl h (QL.t3_27 _ _)))))
     (qselsUnder (qput qgivenMembership) (qput (qsymGivenImg _ _))
       (G := fun μ => T̆ₖ ʻʻₖ symBegCls R ∈ₖ 𝐃ₖ ʻʻₖ μ) ((qmapImg _).ext (qextMemCls _)))
-/-- ✱97·36 `⊢ : R ∈ Cls → 1 . T ∈ Potid'R . B⃗'R ⊂ D'T . ⊃ . T̆''B⃗'R ∈ D''∈_Δ'R⃖_✱''B⃗'R` [✱97·35] -/
+/-- ✱97·36 `⊢ : R ∈ Cls → 1 . T ∈ Potid'R . B⃗'R ⊂ D'T . ⊃ . T̆''B⃗'R ∈ D''∈_Δ'R⃖_✱''B⃗'R` [✱97·35] The hint. By the
+    lemma of ✱97·35. -/
 theorem q97_36 [Reducibility S] (R : Sym V (.rel k k)) (T : Sym V (.rel k k)) :
     QThm S (imp (QF.and (QF.and (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symPotid R fun lam => T ∈ₖ lam)) (symDesc (𝐁ₖ⃗ₖ ʻₖ R)
       fun α => symDesc (𝐃ₖ ʻₖ T) fun β => α ⊂ₖ β)) (symDesc (𝐁ₖ⃗ₖ ʻₖ R) fun α => symDesc (symFnVia ϵₖ𝚫ₖ
@@ -902,7 +926,8 @@ theorem q97_36 [Reducibility S] (R : Sym V (.rel k k)) (T : Sym V (.rel k k)) :
   qmprIff (qmprIff h (qfamSelsAt g (G := fun μ => T̆ₖ ʻʻₖ symBegCls R ∈ₖ 𝐃ₖ ʻʻₖ μ)
     ((qmapImg _).ext (qextMemCls _)))) (qrelBeg.atUnder g
       (Kind.ext_desc (F := fun μ α => T̆ₖ ʻʻₖ α ∈ₖ 𝐃ₖ ʻʻₖ μ) _ fun _ => (qmapImg T̆ₖ).ext (qextMem _)))
-/-- ✱97·37 `⊢ : R ∈ 1 → 1 . ᗡ'R ⊂ D'R . ⊃ . gen'R ⊂ D''∈_Δ'R⃖_✱''B⃗'R` -/
+/-- ✱97·37 `⊢ : R ∈ 1 → 1 . ᗡ'R ⊂ D'R . ⊃ . gen'R ⊂ D''∈_Δ'R⃖_✱''B⃗'R`. PM's Dem. By ✱93·32 and ✱97·36 for the classes,
+    D'T being D'R for each power (✱92·142). The Dem. cites ✱92·14, on Pot'R, where ✱92·142 is meant. -/
 theorem q97_37 [Reducibility S] (R : Sym V (.rel k k)) :
     QThm S (imp (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (ᗡₖ ʻₖ R) fun α => symDesc (𝐃ₖ ʻₖ R) fun β => α ⊂ₖ β))
       (symDesc (symFnVia ϵₖ𝚫ₖ (fun β => R✱ₖ⃖ₖ ʻʻₖ β) (𝐁ₖ⃗ₖ ʻₖ R)) fun μ => 𝐠𝐞𝐧ʻR ⊂ₖ 𝐃ₖ ʻʻₖ μ)) :=
@@ -944,7 +969,8 @@ theorem qfamRecip [Reducibility S] {H : QF V} {R : Sym V (.rel k k)} {lam : Sym 
   qmpIff (qmprIff t (qsyl (qcomp (qcomp a l) u) (q84_43 A lam)))
     (qselsUnder (qput qgivenMembership) (qsyl l (qmemGiven _ _))
       (G := fun ν => A ⊂ₖ 𝐃ₖ ʻʻₖ ν) ((qmapImg _).ext (qextSubR _)))
-/-- ✱97·38 `⊢ : R ∈ 1 → 1 . ᗡ'R ⊂ D'R . ⊃ . R⃖_✱''B⃗'R ⊂ D''∈_Δ'gen'R` -/
+/-- ✱97·38 `⊢ : R ∈ 1 → 1 . ᗡ'R ⊂ D'R . ⊃ . R⃖_✱''B⃗'R ⊂ D''∈_Δ'gen'R`. PM's Dem. By ✱84·43 (`qfamRecip`), with ✱97·37,
+    ✱93·25 and ✱97·16. -/
 theorem q97_38 [Reducibility S] (R : Sym V (.rel k k)) :
     QThm S (imp (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (ᗡₖ ʻₖ R) fun α => symDesc (𝐃ₖ ʻₖ R) fun β => α ⊂ₖ β))
       (symDesc (𝐁ₖ⃗ₖ ʻₖ R) fun β => symDesc (ϵₖ𝚫ₖ ʻₖ 𝐠𝐞𝐧ʻR) fun μ => R✱ₖ⃖ₖ ʻʻₖ β ⊂ₖ 𝐃ₖ ʻʻₖ μ)) :=
@@ -965,7 +991,8 @@ theorem qfamEnd [Reducibility S] (R : Sym V (.rel k k)) (x : Sym V k) :
       (qrefute (qeqTake (qput (qsym33_21 R)) (QL.t3_27 _ _)) (qweak (qlessNot (QL.t2_08 _)))))
     (qlessIn (qeqTakeR (qput (qsym33_2 R)) (QL.t3_26 _ _))
       (qrefute (qeqTakeR (qput (qsym33_21 R)) (QL.t3_27 _ _)) (qweak (QL.t3_27 _ _))))
-/-- ✱97·4 `⊢ : S ∈ Pot'R . ⊃ . S̆''B⃗'R̆ = Λ` -/
+/-- ✱97·4 `⊢ : S ∈ Pot'R . ⊃ . S̆''B⃗'R̆ = Λ`. PM's Dem. A term of B⃗'R whose T-successor is not in D'R (`qfamEnd`), by
+    ✱91·271 and ✱37·105. -/
 theorem q97_4 [Reducibility S] (R : Sym V (.rel k k)) (T : Sym V (.rel k k)) :
     QThm S (imp (symPot R fun lam => T ∈ₖ lam) (symDesc (𝐁ₖ⃗ₖ ʻₖ R̆ₖ) fun α => T̆ₖ ʻʻₖ α =ₖ Λₖ)) :=
   have h := QL.t2_08 (S := S) (symPot R fun lam => T ∈ₖ lam)
@@ -978,7 +1005,8 @@ theorem q97_4 [Reducibility S] (R : Sym V (.rel k k)) (T : Sym V (.rel k k)) :
         (qsyl (qsyl (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _)) (qiffMp (qfamEnd R _))) (QL.t3_27 _ _))))
       (qiffMp (qsym24_51n (qsymGivenImg _ _))))
     (qput ((qrelBeg.is (qkfunConv.1 R)).at ((qmapImg T̆ₖ).ext (Kind.ext_eqL (Arg.isKind _) _))))
-/-- ✱97·401 `⊢ :. x ∈ D'R : S ∈ Pot'R . xSy . ⊃_{S,y} . y ∈ D'R : ⊃ : S ∈ Pot'R . ⊃_S . x ∈ D'S` -/
+/-- ✱97·401 `⊢ :. x ∈ D'R : S ∈ Pot'R . xSy . ⊃_{S,y} . y ∈ D'R : ⊃ : S ∈ Pot'R . ⊃_S . x ∈ D'S`. PM's Dem. By ✱91·373
+    under the hypothesis (`qtsCriterion`). -/
 theorem q97_401 [Reducibility S] (R : Sym V (.rel k k)) (x : Sym V k) :
     QThm S (imp (QF.and (symDesc (𝐃ₖ ʻₖ R) fun α => x ∈ₖ α) (symAll fun T => symAll fun y => imp
       (QF.and (symPot R fun lam => T ∈ₖ lam) (symHolds x T y)) (symDesc (𝐃ₖ ʻₖ R) fun α => y ∈ₖ α)))
@@ -1013,9 +1041,10 @@ theorem qfamEndValue [Reducibility S] {H : QF V} {R T : Sym V (.rel k k)} {x y :
       (qextMemDesc _) (qsyl r (qholdsRight _ _ _)) fun _ =>
         qiffIn (qmanyOut (qweak m) (qconvOut (QL.t3_27 _ _)) (qweak r))
           (qconvIn (qextPut (G := symHolds x T) (qextHoldsR _ _) (QL.t3_27 _ _) (qweak r))))
-/-- ✱97·402 `⊢ :. R ∈ Cls → 1 . x ∈ D'R : (∃S) . S ∈ Pot'R . x ∼∈ D'S : ⊃ . (∃S) . S ∈ Pot'R . S̆'x ∈ B⃗'R̆`. The print
-    (p. 662) lacks x ∈ D'R, and is false for every x outside D'R, as for R = Λ̇: `check_star97_402_as_printed`. The
-    second edition has the condition (p. 631). -/
+/-- ✱97·402 `⊢ :. R ∈ Cls → 1 . x ∈ D'R : (∃S) . S ∈ Pot'R . x ∼∈ D'S : ⊃ . (∃S) . S ∈ Pot'R . S̆'x ∈ B⃗'R̆`. PM's Dem.
+    By ✱97·401 and ✱92·101; x ∈ D'R, which the print lacks, is the case T = I ↾ C'R. The print (p. 662) lacks x ∈ D'R,
+    and is false for every x outside D'R, as for R = Λ̇: `check_star97_402_as_printed`. The second edition has the
+    condition (p. 631). -/
 theorem q97_402 [Reducibility S] (R : Sym V (.rel k k)) (x : Sym V k) :
     QThm S (imp (QF.and (QF.and (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symDesc (𝐃ₖ ʻₖ R) fun α => x ∈ₖ α)) (symEx fun T => QF.and
       (symPot R fun lam => T ∈ₖ lam) (symDesc (𝐃ₖ ʻₖ T) fun α => x ∼∈ₖ α))) (symEx fun T => QF.and
@@ -1053,7 +1082,8 @@ theorem qfamEndEqAt [Reducibility S] {H : QF V} {R : Sym V (.rel k k)} (T : Sym 
       (symBegCls R̆ₖ =ₖ T̆ₖ ʻʻₖ symBegCls R))) :=
   qrelBeg.at2Under qrelBeg (qput (qkfunConv.1 R)) g (G := fun α β => α =ₖ T̆ₖ ʻʻₖ β)
     (fun _ => Kind.ext_eqL (Arg.isKind _) _) fun _ => (qmapImg _).ext (Kind.ext_eqR (Arg.isKind _) _)
-/-- ✱97·403 `⊢ : R ∈ Cls → 1 . x ∈ B⃗'R . T ∈ Pot'R . B⃗'R̆ = T̆''B⃗'R . ⊃ . (∃S) . S ∈ Pot'R . x ∼∈ D'S` -/
+/-- ✱97·403 `⊢ : R ∈ Cls → 1 . x ∈ B⃗'R . T ∈ Pot'R . B⃗'R̆ = T̆''B⃗'R . ⊃ . (∃S) . S ∈ Pot'R . x ∼∈ D'S`. PM's Dem. The
+    one relation T | R serves for every term, since no T-successor of a term of B⃗'R has a successor. -/
 theorem q97_403 [Reducibility S] (R : Sym V (.rel k k)) (T : Sym V (.rel k k)) (x : Sym V k) :
     QThm S (imp (QF.and (QF.and (QF.and (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symDesc (𝐁ₖ⃗ₖ ʻₖ R) fun α => x ∈ₖ α))
       (symPot R fun lam => T ∈ₖ lam)) (symDesc (𝐁ₖ⃗ₖ ʻₖ R̆ₖ) fun α => symDesc (𝐁ₖ⃗ₖ ʻₖ R)
@@ -1076,7 +1106,7 @@ theorem q97_403 [Reducibility S] (R : Sym V (.rel k k)) (T : Sym V (.rel k k)) (
     (qput (qgivenRProd T R)) (qcomp (qsyl p (q91_282 R T))
       (qdomPut (qput (qgivenRProd T R)) (qextNeg (qextMemCls _)) n))
 /-- ✱97·41 `⊢ : R ∈ Cls → 1 . x ∈ B⃗'R . T ∈ Pot'R . B⃗'R̆ = T̆''B⃗'R . ⊃ . (∃S) . S ∈ Pot'R . S̆'x ∈ B⃗'R̆`
-    [✱97·402·403] -/
+    [✱97·402·403] The hint. ✱97·402·403. -/
 theorem q97_41 [Reducibility S] (R : Sym V (.rel k k)) (T : Sym V (.rel k k)) (x : Sym V k) :
     QThm S (imp (QF.and (QF.and (QF.and (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symDesc (𝐁ₖ⃗ₖ ʻₖ R) fun α => x ∈ₖ α))
       (symPot R fun lam => T ∈ₖ lam)) (symDesc (𝐁ₖ⃗ₖ ʻₖ R̆ₖ) fun α => symDesc (𝐁ₖ⃗ₖ ʻₖ R)
@@ -1089,7 +1119,8 @@ theorem q97_41 [Reducibility S] (R : Sym V (.rel k k)) (T : Sym V (.rel k k)) (x
   have b := qsyl (qsyl (qsyl a (QL.t3_26 _ _)) (QL.t3_27 _ _)) (qrelBeg.imp R (qextMemCls x))
   qsyl (qcomp (qcomp o (qdomPut (qsyl o (qmemGiven _ _)) (qextMemCls _) (qmeetL b))) (q97_403 R T x))
     (q97_402 R x)
-/-- ✱97·42 `⊢ : R ∈ 1 → 1 . x ∈ B⃗'R . S, T ∈ Pot'R . B⃗'R̆ = T̆''B⃗'R . S̆'x ∈ B⃗'R̆ . ⊃ . S = T` -/
+/-- ✱97·42 `⊢ : R ∈ 1 → 1 . x ∈ B⃗'R . S, T ∈ Pot'R . B⃗'R̆ = T̆''B⃗'R . S̆'x ∈ B⃗'R̆ . ⊃ . S = T`. PM's Dem. By ✱93·24
+    and ✱93·3 for the classes. The Dem. cites ✱37·6, which asks that R'y be there for every y. -/
 theorem q97_42 [Reducibility S] (R : Sym V (.rel k k)) (T U : Sym V (.rel k k)) (x : Sym V k) :
     QThm S (imp (QF.and (QF.and (QF.and (QF.and (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (𝐁ₖ⃗ₖ ʻₖ R) fun α => x ∈ₖ α))
       (symPot R fun lam => T ∈ₖ lam)) (symPot R fun lam => U ∈ₖ lam)) (symDesc (𝐁ₖ⃗ₖ ʻₖ R̆ₖ) fun α => symDesc
@@ -1117,7 +1148,8 @@ theorem q97_42 [Reducibility S] (R : Sym V (.rel k k)) (T U : Sym V (.rel k k)) 
   qsyl (qrefute (qweak v) (qsyl (qmpIff (qsyl (qcomp (qweak (qcomp t u)) (QL.t3_27 _ _)) (q93_24 R T U))
     (qminMeetAt R (qweak (qsyl (qpotidOut t) (qholdsLeft _ _ _))) (qweak (qsyl (qpotidOut u) (qholdsLeft _ _ _)))))
     (qsym24_51 _))) (QL.t2_14 _)
-/-- ✱97·43 `⊢ : R ∈ 1 → 1 . T ∈ Pot'R . B⃗'R̆ = T̆''B⃗'R . ⊃ . B⃗'R ⊂ D'T` -/
+/-- ✱97·43 `⊢ : R ∈ 1 → 1 . T ∈ Pot'R . B⃗'R̆ = T̆''B⃗'R . ⊃ . B⃗'R ⊂ D'T`. PM's Dem. By ✱97·42 and ✱97·41, at a common
+    member. -/
 theorem q97_43 [Reducibility S] (R : Sym V (.rel k k)) (T : Sym V (.rel k k)) :
     QThm S (imp (QF.and (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symPot R fun lam => T ∈ₖ lam)) (symDesc (𝐁ₖ⃗ₖ ʻₖ R̆ₖ)
       fun α => symDesc (𝐁ₖ⃗ₖ ʻₖ R) fun β => α =ₖ T̆ₖ ʻʻₖ β)) (symDesc (𝐁ₖ⃗ₖ ʻₖ R) fun α => symDesc (𝐃ₖ ʻₖ T)
@@ -1180,7 +1212,8 @@ theorem qfamFullDom [Reducibility S] {H : QF V} {R T U : Sym V (.rel k k)}
          have f := qeqTransUnder (qsyl e (qmapImgRel B _ _)) (qput (qsym37_33 V'̆ₖ Ŭₖ B))
          have v := qeqTransUnder f (qsyl (qturnUnder (qweak (qweak (qweak a)))) (qmapImg V'̆ₖ _ _))
          qclash (qweak (qweak (qweak n))) (qsyl (qeqTransUnder v (qweak z)) (qsym24_51 _))))
-/-- ✱97·44 `⊢ : R ∈ 1 → 1 . S, T ∈ Pot'R . B⃗'R̆ = T̆''B⃗'R . ∃!S̆''B⃗'R . ⊃ . B⃗'R ⊂ D'S` -/
+/-- ✱97·44 `⊢ : R ∈ 1 → 1 . S, T ∈ Pot'R . B⃗'R̆ = T̆''B⃗'R . ∃!S̆''B⃗'R . ⊃ . B⃗'R ⊂ D'S`. PM's Dem. By ✱97·43 and
+    ✱97·4, the two powers being compared by ✱91·73, for ✱91·45. -/
 theorem q97_44 [Reducibility S] (R : Sym V (.rel k k)) (T U : Sym V (.rel k k)) :
     QThm S (imp (QF.and (QF.and (QF.and (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symPot R fun lam => T ∈ₖ lam))
       (symPot R fun lam => U ∈ₖ lam)) (symDesc (𝐁ₖ⃗ₖ ʻₖ R̆ₖ) fun α => symDesc (𝐁ₖ⃗ₖ ʻₖ R)
@@ -1207,7 +1240,8 @@ theorem qfamNonemptyAt [Reducibility S] {H : QF V} {R : Sym V (.rel k k)} (g : Q
     (fun β => R✱ₖ⃖ₖ ʻʻₖ β) (𝐁ₖ⃗ₖ ʻₖ R)) fun μ => (𝐠𝐞𝐧ʻR) −ₖ κ ⊂ₖ 𝐃ₖ ʻʻₖ μ)
     (Kind.ext_desc _ fun _ => (qmapDiffR _).ext (qextSubL _)))
     (qfamSelsAt g (G := fun μ => (𝐠𝐞𝐧ʻR) −ₖ symUnit Λₖ ⊂ₖ 𝐃ₖ ʻʻₖ μ) ((qmapImg _).ext (qextSubR _)))
-/-- ✱97·45 `⊢ : R ∈ 1 → 1 . B⃗'R̆ ∈ gen'R . ⊃ . gen'R − ι'Λ ⊂ D''∈_Δ'R⃖_✱''B⃗'R` -/
+/-- ✱97·45 `⊢ : R ∈ 1 → 1 . B⃗'R̆ ∈ gen'R . ⊃ . gen'R − ι'Λ ⊂ D''∈_Δ'R⃖_✱''B⃗'R`. PM's Dem. By ✱93·32 and ✱97·36 for the
+    classes, and the lemma of ✱97·44 (`qfamFullDom`). The Dem. does not name the case of I ↾ C'R, which ✱97·32 gives. -/
 theorem q97_45 [Reducibility S] (R : Sym V (.rel k k)) :
     QThm S (imp (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (𝐁ₖ⃗ₖ ʻₖ R̆ₖ) fun α => α ∈ₖ 𝐠𝐞𝐧ʻR)) (symDesc (ιₖ ʻₖ Λₖ)
       fun κ => symDesc (symFnVia ϵₖ𝚫ₖ (fun β => R✱ₖ⃖ₖ ʻʻₖ β) (𝐁ₖ⃗ₖ ʻₖ R)) fun μ => (𝐠𝐞𝐧ʻR) −ₖ κ ⊂ₖ 𝐃ₖ ʻʻₖ μ)) :=
@@ -1252,14 +1286,17 @@ theorem qfamNonemptyRecip [Reducibility S] {H : QF V} {R : Sym V (.rel k k)} (o 
   qmprIff r (qimpIffTransR (qrelBeg.atUnder (qsyl o (qmemGiven _ _))
     (G := fun β => symDesc (symFnVia ϵₖ𝚫ₖ (fun κ => (𝐠𝐞𝐧ʻR) −ₖ κ) (ιₖ ʻₖ Λₖ)) fun μ => R✱ₖ⃖ₖ ʻʻₖ β ⊂ₖ 𝐃ₖ ʻʻₖ μ)
     (Kind.ext_desc _ fun _ => (qmapImg _).ext (qextSubL _))) (s.at ((qmapImg _).ext (qextSubR _))))
-/-- ✱97·46 `⊢ : R ∈ 1 → 1 . B⃗'R̆ ∈ gen'R . ⊃ . R⃖_✱''B⃗'R ⊂ D''∈_Δ'(gen'R − ι'Λ)` -/
+/-- ✱97·46 `⊢ : R ∈ 1 → 1 . B⃗'R̆ ∈ gen'R . ⊃ . R⃖_✱''B⃗'R ⊂ D''∈_Δ'(gen'R − ι'Λ)`. PM's Dem. By ✱84·43, with ✱97·45,
+    ✱93·25 and ✱97·16 (`qfamRecip`). -/
 theorem q97_46 [Reducibility S] (R : Sym V (.rel k k)) :
     QThm S (imp (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (𝐁ₖ⃗ₖ ʻₖ R̆ₖ) fun α => α ∈ₖ 𝐠𝐞𝐧ʻR)) (symDesc (𝐁ₖ⃗ₖ ʻₖ R)
       fun β => symDesc (symFnVia ϵₖ𝚫ₖ (fun κ => (𝐠𝐞𝐧ʻR) −ₖ κ) (ιₖ ʻₖ Λₖ)) fun μ => R✱ₖ⃖ₖ ʻʻₖ β ⊂ₖ 𝐃ₖ ʻʻₖ μ)) :=
   have o := QL.t3_26 (S := S) (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (𝐁ₖ⃗ₖ ʻₖ R̆ₖ) fun α => α ∈ₖ 𝐠𝐞𝐧ʻR)
   qfamNonemptyRecip o (qmpIff (q97_45 R) (qfamNonemptyAt (qsyl o (qmemGiven _ _))))
 /-- ✱97·47 `⊢ : R ∈ 1 → 1 . B⃗'R̆ ∈ gen'R ∪ ι'Λ . ⊃ . gen'R − ι'Λ ⊂ D''∈_Δ'R⃖_✱''B⃗'R . R⃖_✱''B⃗'R ⊂ D''∈_Δ'(gen'R −
-    ι'Λ)`. The print (p. 664) has a stray mark before gen'R in the conclusion; the second edition has nothing there (p.
+    ι'Λ)`. PM's Dem. By ✱97·45 or ✱97·37, as the last class is not null or is, and the lemma of ✱97·38·46
+    (`qfamNonemptyRecip`). Line (1) of the Dem. cites ✱93·32 without its hypothesis R ∈ 1 → Cls, which the proposition
+    has. The print (p. 664) has a stray mark before gen'R in the conclusion; the second edition has nothing there (p.
     632). -/
 theorem q97_47 [Reducibility S] (R : Sym V (.rel k k)) :
     QThm S (imp (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (𝐁ₖ⃗ₖ ʻₖ R̆ₖ) fun α => symDesc (ιₖ ʻₖ Λₖ)
@@ -1291,7 +1328,8 @@ theorem q97_47 [Reducibility S] (R : Sym V (.rel k k)) :
   qcomp (qmprIff d (qfamNonemptyAt g)) (qfamNonemptyRecip o d)
 
 /-! ## ✱97·5 to ✱97·58: circular families -/
-/-- ✱97·5 `⊢ : R ∈ Cls → 1 . xR_pox . xR_poy . ⊃ . yR_pox` -/
+/-- ✱97·5 `⊢ : R ∈ Cls → 1 . xR_pox . xR_poy . ⊃ . yR_pox`. PM's Dem. By ✱92·111 and an induction on R_✱: the way back
+    from x is had for each term on it. The Dem. cites ✱91·171, where ✱91·373 is what it needs. -/
 theorem q97_5 [Reducibility S] (R : Sym V (.rel k k)) (x y : Sym V k) :
     QThm S (imp (QF.and (QF.and (R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symHolds x R₍ₚₒ₎ₖ x)) (symHolds x R₍ₚₒ₎ₖ y))
       (symHolds y R₍ₚₒ₎ₖ x)) :=
@@ -1304,7 +1342,8 @@ theorem q97_5 [Reducibility S] (R : Sym V (.rel k k)) (x y : Sym V k) :
         (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _)))))
         (qextPut (G := fun z => symHolds z R₍ₚₒ₎ₖ x) (qextHoldsL _ _) (QL.t3_27 _ _) (qweak (qweak b)))
         (QL.t3_27 _ _)) b
-/-- ✱97·501 `⊢ : R ∈ 1 → Cls . xR_pox . yR_pox . ⊃ . xR_poy` [Proof as in ✱97·5] -/
+/-- ✱97·501 `⊢ : R ∈ 1 → Cls . xR_pox . yR_pox . ⊃ . xR_poy` [Proof as in ✱97·5] ✱97·5 for the converse, by ✱91·53. PM
+    asks for the proof of ✱97·5 again. -/
 theorem q97_501 [Reducibility S] (R : Sym V (.rel k k)) (x y : Sym V k) :
     QThm S (imp (QF.and (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symHolds x R₍ₚₒ₎ₖ x)) (symHolds y R₍ₚₒ₎ₖ x))
       (symHolds x R₍ₚₒ₎ₖ y)) :=
@@ -1330,7 +1369,8 @@ theorem qfamLoopAt [Reducibility S] {H : QF V} {R : Sym V (.rel k k)} {x y : Sym
       (qextGet (G := fun z => symHolds z R✱ₖ x) (qextHoldsL _ _) (QL.t3_27 _ _) (qweak (qweak b)))
       (qrSubTake (qput (qrpoAnc R)) (qsyl (qcomp (qweak (qweak (qcomp (qoneR o) p))) (QL.t3_27 _ _))
         (q97_5 R x y)))) (QL.t3_27 _ _))
-/-- ✱97·51 `⊢ : R ∈ 1 → 1 . xR_pox . ⊃ . R⃡_✱'x = R⃗_✱'x = R⃖_✱'x = R⃖_✱'x ∩ R⃗_✱'x` [✱97·5·501·17] -/
+/-- ✱97·51 `⊢ : R ∈ 1 → 1 . xR_pox . ⊃ . R⃡_✱'x = R⃗_✱'x = R⃖_✱'x = R⃖_✱'x ∩ R⃗_✱'x` [✱97·5·501·17] PM's Dem. By
+    ✱97·5·501 at each member of the family (`qfamLoopAt`). -/
 theorem q97_51 [Reducibility S] (R : Sym V (.rel k k)) (x : Sym V k) :
     QThm S (imp (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symHolds x R₍ₚₒ₎ₖ x))
       (QF.and (QF.and (symDesc (R✱ₖ⃡ₖ ʻₖ x) fun α => symDesc (R✱ₖ⃗ₖ ʻₖ x) fun β => α =ₖ β)
@@ -1361,7 +1401,8 @@ theorem q97_51 [Reducibility S] (R : Sym V (.rel k k)) (x : Sym V k) :
       (qthreeUnder b b a g g g (G := fun α β γ => α =ₖ β ∩ₖ γ)
         (fun _ _ => Kind.ext_eqL (Arg.isKind _) _) (fun _ _ => (qmapMeetL _).ext (Kind.ext_eqR (Arg.isKind _) _))
         fun _ _ => (qmapInterR _).ext (Kind.ext_eqR (Arg.isKind _) _)))
-/-- ✱97·52 `⊢ : R ∈ 1 → 1 . xR_pox . xR_poy . ⊃ . R⃡_✱'x = R⃖_✱'x ∩ R⃗_✱'y` [✱97·5·501·51·14] -/
+/-- ✱97·52 `⊢ : R ∈ 1 → 1 . xR_pox . xR_poy . ⊃ . R⃡_✱'x = R⃖_✱'x ∩ R⃗_✱'y` [✱97·5·501·51·14] The hint. By the lemma of
+    ✱97·51. -/
 theorem q97_52 [Reducibility S] (R : Sym V (.rel k k)) (x y : Sym V k) :
     QThm S (imp (QF.and (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symHolds x R₍ₚₒ₎ₖ x)) (symHolds x R₍ₚₒ₎ₖ y))
       (symDesc (R✱ₖ⃡ₖ ʻₖ x) fun α => symDesc (R✱ₖ⃖ₖ ʻₖ x) fun β => symDesc (R✱ₖ⃗ₖ ʻₖ y) fun γ => α =ₖ β ∩ₖ γ)) :=
@@ -1382,7 +1423,8 @@ theorem q97_52 [Reducibility S] (R : Sym V (.rel k k)) (x y : Sym V k) :
       (G := fun α β γ => α =ₖ β ∩ₖ γ) (fun _ _ => Kind.ext_eqL (Arg.isKind _) _)
       (fun _ _ => (qmapMeetL _).ext (Kind.ext_eqR (Arg.isKind _) _))
       fun _ _ => (qmapInterR _).ext (Kind.ext_eqR (Arg.isKind _) _))
-/-- ✱97·53 `⊢ : R ∈ 1 → 1 . P ∈ Pot'R . xPx . y ∈ R⃡_✱'x . ⊃ . yPy` [✱92·132·133] -/
+/-- ✱97·53 `⊢ : R ∈ 1 → 1 . P ∈ Pot'R . xPx . y ∈ R⃡_✱'x . ⊃ . yPy` [✱92·132·133] PM's Dem. By ✱92·132·133, for a member
+    before x and for one after it. -/
 theorem q97_53 [Reducibility S] (R : Sym V (.rel k k)) (P : Sym V (.rel k k)) (x y : Sym V k) :
     QThm S (imp (QF.and (QF.and (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symPot R fun lam => P ∈ₖ lam)) (symHolds x P x))
       (symDesc (R✱ₖ⃡ₖ ʻₖ x) fun α => y ∈ₖ α)) (symHolds y P y)) :=
@@ -1410,7 +1452,8 @@ theorem q97_53 [Reducibility S] (R : Sym V (.rel k k)) (P : Sym V (.rel k k)) (x
       have s := qsyl (qcomp (qcomp (qweak (qweak (qoneR o))) q) (qweak (qweak p))) (q92_133 R Q P)
       qrSubTake s (qprodIn (qprodIn (qconvIn (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _))) (qweak (qweak r)))
         (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _))))
-/-- ✱97·54 `⊢ : R ∈ 1 → 1 . xR_pox . ⊃ . (∃P) . P ∈ Pot'R . P ↾ R⃡_✱'x = I ↾ R⃡_✱'x` [✱97·53] -/
+/-- ✱97·54 `⊢ : R ∈ 1 → 1 . xR_pox . ⊃ . (∃P) . P ∈ Pot'R . P ↾ R⃡_✱'x = I ↾ R⃡_✱'x` [✱97·53] PM's Dem. By ✱97·53 and
+    ✱92·102: the power that leads from x to x leads from each member of the family to itself. -/
 theorem q97_54 [Reducibility S] (R : Sym V (.rel k k)) (x : Sym V k) :
     QThm S (imp (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symHolds x R₍ₚₒ₎ₖ x)) (symEx fun P => QF.and
       (symPot R fun lam => P ∈ₖ lam) (symDesc (R✱ₖ⃡ₖ ʻₖ x) fun α => symDesc (R✱ₖ⃡ₖ ʻₖ x) fun β => P ↾ₖ
@@ -1454,7 +1497,8 @@ theorem qfamLoopPass [Reducibility S] {H : QF V} {R : Sym V (.rel k k)} {x y : S
     qrpoIn (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _))
       (qsyl (qcomp (qcomp (qcomp (qweak o) (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _)))
         (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _))) (qweak m)) (q97_53 R P x y))
-/-- ✱97·55 `⊢ :: R ∈ 1 → 1 . ⊃ :. y ∈ R⃡_✱'x . ⊃_y . yR_poy : ∨ : y ∈ R⃡_✱'x . ⊃_y . ∼(yR_poy)` -/
+/-- ✱97·55 `⊢ :: R ∈ 1 → 1 . ⊃ :. y ∈ R⃡_✱'x . ⊃_y . yR_poy : ∨ : y ∈ R⃡_✱'x . ⊃_y . ∼(yR_poy)`. PM's Dem. By ✱97·53 for
+    a member, and back to x (`qfamLoopPass`). -/
 theorem q97_55 [Reducibility S] (R : Sym V (.rel k k)) (x : Sym V k) :
     QThm S (imp (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (.or (symAll fun y => imp (symDesc (R✱ₖ⃡ₖ ʻₖ x) fun α => y ∈ₖ α)
       (symHolds y R₍ₚₒ₎ₖ y)) (symAll fun y => imp (symDesc (R✱ₖ⃡ₖ ʻₖ x) fun α => y ∈ₖ α)
@@ -1466,7 +1510,8 @@ theorem q97_55 [Reducibility S] (R : Sym V (.rel k k)) (x : Sym V k) :
       (qfamLoopPass (qweak (qweak (QL.t3_26 _ _))) (QL.t3_27 _ _)
         (qweak (qsyl (QL.t3_27 _ _) (qiffMp (q97_101 R✱ₖ x _)))))
       (qweak (qweak (QL.t3_27 _ _))))) (qorIn _ _))
-/-- ✱97·56 `⊢ :. R ∈ 1 → 1 . x ∈ B⃗'R . ⊃ : y ∈ R⃡_✱'x . ⊃_y . ∼(yR_poy)` [✱96·23·1 . ✱97·55] -/
+/-- ✱97·56 `⊢ :. R ∈ 1 → 1 . x ∈ B⃗'R . ⊃ : y ∈ R⃡_✱'x . ⊃_y . ∼(yR_poy)` [✱96·23·1 . ✱97·55] If xR_pox, then yR_poy for
+    each y of the family (`qfamLoopPass`), and a term of B⃗'R has no predecessor. PM has ✱96·23 and ✱97·55. -/
 theorem q97_56 [Reducibility S] (R : Sym V (.rel k k)) (x : Sym V k) :
     QThm S (imp (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (𝐁ₖ⃗ₖ ʻₖ R) fun α => x ∈ₖ α)) (symAll fun y => imp
       (symDesc (R✱ₖ⃡ₖ ʻₖ x) fun α => y ∈ₖ α) (.neg (symHolds y R₍ₚₒ₎ₖ y)))) :=
@@ -1478,7 +1523,8 @@ theorem q97_56 [Reducibility S] (R : Sym V (.rel k k)) (x : Sym V k) :
       (qweak (qsyl (QL.t3_27 _ _) (qiffMp (q97_101 R✱ₖ x _)))))) fun _ =>
         qcdomHas (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)))
     (qweak (qweak (qlessNot b))))
-/-- ✱97·57 `⊢ :. R ∈ 1 → 1 . x ∈ s'gen'R . ⊃ : y ∈ R⃡_✱'x . ⊃_y . ∼(yR_poy)` [✱97·21·56] -/
+/-- ✱97·57 `⊢ :. R ∈ 1 → 1 . x ∈ s'gen'R . ⊃ : y ∈ R⃡_✱'x . ⊃_y . ∼(yR_poy)` [✱97·21·56] The hint. ✱97·56, with ✱93·36
+    for the class. -/
 theorem q97_57 [Reducibility S] (R : Sym V (.rel k k)) (x : Sym V k) :
     QThm S (imp (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (x ∈ₖ sʻ𝐠𝐞𝐧ʻR)) (symAll fun y => imp (symDesc (R✱ₖ⃡ₖ ʻₖ x)
       fun α => y ∈ₖ α) (.neg (symHolds y R₍ₚₒ₎ₖ y)))) :=
@@ -1507,9 +1553,10 @@ theorem qfamGenClosed [Reducibility S] {H : QF V} {R : Sym V (.rel k k)} {x y : 
     have r := qsyl (qcomp (qcomp (qcomp (qweak o) (qsyl t (qiffMpr (qbegAt z R)))) (qsyl a (QL.t3_27 _ _)))
       (qweak c)) (q96_25 R z x y)
     qsyl (qcomp t (qconvIn r)) (qimgHas _ _ _ _))
-/-- ✱97·58 `⊢ :. R ∈ 1 → Cls . ⊃ : x ∈ s'gen'R . ⊃ . R⃡_✱'x ⊂ s'gen'R : x ∈ p'ᗡ''Pot'R . ⊃ . R⃡_✱'x ⊂ p'ᗡ''Pot'R`. In
-    the last two formulas of the Dem. the print has R⃡_✱''s'gen'R ⊂ s'gen'R and the like, where the left side is a class
-    of classes; the second edition puts s' before it (p. 634). -/
+/-- ✱97·58 `⊢ :. R ∈ 1 → Cls . ⊃ : x ∈ s'gen'R . ⊃ . R⃡_✱'x ⊂ s'gen'R : x ∈ p'ᗡ''Pot'R . ⊃ . R⃡_✱'x ⊂ p'ᗡ''Pot'R`. By
+    ✱96·25 and ✱93·36 for the class: s'gen'R is closed along the family, and so is the rest of the field, which is
+    p'ᗡ''Pot'R. PM shows the second part first. In the last two formulas of the Dem. the print has R⃡_✱''s'gen'R ⊂
+    s'gen'R and the like, where the left side is a class of classes; the second edition puts s' before it (p. 634). -/
 theorem q97_58 [Reducibility S] (R : Sym V (.rel k k)) (x : Sym V k) :
     QThm S (imp (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (QF.and (imp (x ∈ₖ sʻ𝐠𝐞𝐧ʻR) (symDesc (R✱ₖ⃡ₖ ʻₖ x) fun α => α ⊂ₖ sʻ𝐠𝐞𝐧ʻR))
       (imp (symPot R fun lam => x ∈ₖ pʻᗡₖ ʻʻₖ lam) (symPot R fun lam => symDesc (R✱ₖ⃡ₖ ʻₖ x)

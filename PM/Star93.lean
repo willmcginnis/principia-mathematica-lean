@@ -45,6 +45,9 @@ import PM.KindGenerations
   the Gutenberg #78050 transcription. The transcription numbers ✱93·12 and ✱93·2 as ✱92·12 and ✱92·2 and loses the ∼ in
   the Dem. of ✱93·27. Two statements are mended here, as in the second edition: ✱93·132 is false in the print
   (`check_star93_132_as_printed`), and ✱93·31 lacks a ᗡ'.
+  Every line of the Dem.s was also read, once, for a line that is false or needs a hypothesis that is not printed.
+  Beside the first line of the Dem. of ✱93·132, which drops the factor C'P, none was found. No program tried the
+  lines.
 
   What each proof has in common with PM's Dem. or hint, and where it departs, is recorded in
   `data/star93_ledger.json`, with a row for each, and the principal changes are in its docstring too.
@@ -118,7 +121,7 @@ theorem qextMin [Reducibility S] (P : Sym V (.rel k k)) : (∀ α, Kind.Ext S (A
 /-- so that some φ! gives min_P, whatever P is. -/
 theorem qgivenMin [Reducibility S] (P : Sym V (.rel k k)) : QThm S (symGiven (𝐦𝐢𝐧ₖ P)) :=
   qgivenRel (qextMin P).1 (qextMin P).2
-/-- ✱93·1 `⊢ : xBP . ≡ . x ∈ D'P − ᗡ'P` [✱21·3 . (✱93·01)] -/
+/-- ✱93·1 `⊢ : xBP . ≡ . x ∈ D'P − ᗡ'P` [✱21·3 . (✱93·01)] The hint. -/
 theorem q93_1 [Reducibility S] (x : Sym V k) (P : Sym V (.rel k k)) :
     QThm S (iff (symHolds x 𝐁ₖ P) (symDesc (𝐃ₖ ʻₖ P) fun α => symDesc (ᗡₖ ʻₖ P) fun β => x ∈ₖ α −ₖ β)) :=
   qsymHoldsAny (ψ := 𝐁ₖ) qextBeg.1 qextBeg.2 (qcomp (qdescOut (𝐃ₖ ʻₖ P) fun _ => qdescOut (ᗡₖ ʻₖ P) fun _ =>
@@ -132,15 +135,16 @@ theorem qbegAt [Reducibility S] (x : Sym V k) (P : Sym V (.rel k k)) :
 theorem qrelBeg [Reducibility S] : KRel S (𝐁ₖ⃗ₖ : Sym V (.rel (.cls k) (.rel k k))) symBegCls :=
   (qrelReferents 𝐁ₖ).congr qkfunBeg fun P => qsymEqI ((qkfunReferents _).1 P) (qkfunBeg.1 P) fun _ =>
     qiffTrans (qmemReferents 𝐁ₖ _ P) (qbegAt _ P)
-/-- ✱93·101 `⊢ . B⃗'P = D'P − ᗡ'P` [✱93·1 . ✱32·18] P has the premise that some φ! gives it, which PM does not print
-    (`not_qthm_star93_101_without_given`). -/
+/-- ✱93·101 `⊢ . B⃗'P = D'P − ᗡ'P` [✱93·1 . ✱32·18] The class of the definition, put for B⃗'P (`qrelBeg`). P has the
+    premise that some φ! gives it, which PM does not print (`not_qthm_star93_101_without_given`). -/
 theorem q93_101 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
     QThm S (symDesc (𝐁ₖ⃗ₖ ʻₖ P) fun α => symDesc (𝐃ₖ ʻₖ P) fun β => symDesc (ᗡₖ ʻₖ P) fun γ => α =ₖ β −ₖ γ) :=
   QThm.mp ((Arg.isKind _).reflX (qkfunBeg.1 P)) (qiffMpr ((qrelBeg.is hP).at3 (qrelDom.is hP) (qrelCdom.is hP) (G :=
     fun α β γ => α =ₖ β −ₖ γ)
     (fun _ _ => Kind.ext_eqL (Arg.isKind _) _) (fun _ γ => (qmapDiffL γ).ext (Kind.ext_eqR (Arg.isKind _) _))
     fun _ β => (qmapDiffR β).ext (Kind.ext_eqR (Arg.isKind _) _)))
-/-- ✱93·102 `⊢ : x = B'P . ≡ . x = ῐ'(D'P − ᗡ'P) . ≡ . D'P − ᗡ'P ∈ 1 . x ∈ D'P − ᗡ'P` [✱93·101 . ✱53·4] -/
+/-- ✱93·102 `⊢ : x = B'P . ≡ . x = ῐ'(D'P − ᗡ'P) . ≡ . D'P − ᗡ'P ∈ 1 . x ∈ D'P − ᗡ'P` [✱93·101 . ✱53·4] From ✱53·4 at
+    the class D'P − ᗡ'P (`qrelBeg`). That some φ! gives P follows from either side. -/
 theorem q93_102 [Reducibility S] (x : Sym V k) (P : Sym V (.rel k k)) :
     QThm S (QF.and (iff (symDesc (𝐁ₖ ʻₖ P) fun z => x =ₖ z) (symDesc (𝐃ₖ ʻₖ P) fun α => symDesc (ᗡₖ ʻₖ P)
       fun β => symDesc (ιₖ̆ₖ ʻₖ (α −ₖ β)) fun z => x =ₖ z)) (iff (symDesc (𝐃ₖ ʻₖ P) fun α => symDesc (ᗡₖ ʻₖ P)
@@ -165,7 +169,8 @@ theorem q93_102 [Reducibility S] (x : Sym V k) (P : Sym V (.rel k k)) :
           (G := fun α β => symDesc (ιₖ̆ₖ ʻₖ (α −ₖ β)) fun z => x =ₖ z)
           (fun β => (qmapDiffL β).ext e) fun α => (qmapDiffR α).ext e))))
   qandI (qiffTrans a b) (qiffSymm b)
-/-- ✱93·103 `⊢ . B⃗'P = C'P − ᗡ'P`. P has the premise that some φ! gives it, which PM does not print
+/-- ✱93·103 `⊢ . B⃗'P = C'P − ᗡ'P`. PM's Dem. Shown for the classes: C'P is D'P ∪ ᗡ'P by ✱33·16, and the second term
+    falls away (`qsumDiff`). P has the premise that some φ! gives it, which PM does not print
     (`not_qthm_star93_103_without_given`). -/
 theorem q93_103 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
     QThm S (symDesc (𝐁ₖ⃗ₖ ʻₖ P) fun α => symDesc (𝐂ₖ ʻₖ P) fun β => symDesc (ᗡₖ ʻₖ P) fun γ => α =ₖ β −ₖ γ) :=
@@ -173,7 +178,8 @@ theorem q93_103 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P
     (qiffMpr ((qrelBeg.is hP).at3 (qrelField.is hP) (qrelCdom.is hP) (G := fun α β γ => α =ₖ β −ₖ γ)
       (fun _ _ => Kind.ext_eqL (Arg.isKind _) _) (fun _ γ => (qmapDiffL γ).ext (Kind.ext_eqR (Arg.isKind _) _))
       fun _ β => (qmapDiffR β).ext (Kind.ext_eqR (Arg.isKind _) _)))
-/-- ✱93·104 `⊢ : xBR . ⊃ . R⃗_✱'x = ι'x . R⃗_po'x = Λ` -/
+/-- ✱93·104 `⊢ : xBR . ⊃ . R⃗_✱'x = ι'x . R⃗_po'x = Λ`. PM's Dem. The two factors x ∈ D'P and x ∼∈ ᗡ'P are read off R_✱
+    and P_po by their last steps (`qancLast`, `qrpoLast`), for ✱91·504·542. -/
 theorem q93_104 [Reducibility S] (x : Sym V k) (R : Sym V (.rel k k)) :
     QThm S (imp (symHolds x 𝐁ₖ R) (QF.and (symDesc (R✱ₖ⃗ₖ ʻₖ x) fun α => symDesc (ιₖ ʻₖ x) fun β => α =ₖ β)
       (symDesc (R₍ₚₒ₎ₖ⃗ₖ ʻₖ x) fun α => α =ₖ Λₖ))) :=
@@ -196,7 +202,7 @@ theorem q93_104 [Reducibility S] (x : Sym V k) (R : Sym V (.rel k k)) :
         fun _ => qcdomHas (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _))) (qweak n))
       (qiffMp (qsym24_15 ((qkfunReferents _).1 _))))
       ((qrelReferents R₍ₚₒ₎ₖ).atUnder g (Kind.ext_eqL (Arg.isKind _) Λₖ)))
-/-- ✱93·11 `⊢ : x min_P α . ≡ . x ∈ α ∩ C'P − P̆''α` [(✱93·02)] -/
+/-- ✱93·11 `⊢ : x min_P α . ≡ . x ∈ α ∩ C'P − P̆''α` [(✱93·02)] The hint. -/
 theorem q93_11 [Reducibility S] (x : Sym V k) (P : Sym V (.rel k k)) (α : Sym V (.cls k)) :
     QThm S (iff (symHolds x (𝐦𝐢𝐧ₖ P) α) (symDesc (𝐂ₖ ʻₖ P) fun γ => x ∈ₖ (α ∩ₖ γ) −ₖ (P̆ₖ ʻʻₖ α))) :=
   qsymHoldsAny (ψ := 𝐦𝐢𝐧ₖ P) (qextMin P).1 (qextMin P).2 (qdescOut (𝐂ₖ ʻₖ P) fun _ => qcomp (qmemGiven x _)
@@ -213,8 +219,9 @@ theorem qminAt [Reducibility S] (x : Sym V k) (P : Sym V (.rel k k)) (α : Sym V
 theorem qrelMin [Reducibility S] (P : Sym V (.rel k k)) : KRel S (𝐦𝐢𝐧ₖ P)⃗ₖ (symMinCls P) :=
   (qrelReferents (𝐦𝐢𝐧ₖ P)).congr (qkfunMin P) fun α => qsymEqI ((qkfunReferents _).1 α) ((qkfunMin P).1 α) fun _ =>
     qiffTrans (qmemReferents (𝐦𝐢𝐧ₖ P) _ α) (qminAt _ P α)
-/-- ✱93·111 `⊢ . min⃗_P'α = α ∩ C'P − P̆''α` [✱93·11 . ✱32·18] P and α have the premise that some φ! gives each, which
-    PM does not print (`not_qthm_star93_111_without_given_P`, `not_qthm_star93_111_without_given_α`). -/
+/-- ✱93·111 `⊢ . min⃗_P'α = α ∩ C'P − P̆''α` [✱93·11 . ✱32·18] The class of the definition, put for min⃗_P'α
+    (`qrelMin`). P and α have the premise that some φ! gives each, which PM does not print
+    (`not_qthm_star93_111_without_given_P`, `not_qthm_star93_111_without_given_α`). -/
 theorem q93_111 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P))
     {α : Sym V (.cls k)} (hα : QThm S (symGiven α)) :
     QThm S (symDesc (((𝐦𝐢𝐧ₖ P)⃗ₖ) ʻₖ α) fun β => symDesc (𝐂ₖ ʻₖ P) fun γ => β =ₖ (α ∩ₖ γ) −ₖ (P̆ₖ ʻʻₖ α)) :=
@@ -232,8 +239,9 @@ theorem qminBeg [Reducibility S] (P : Sym V (.rel k k)) :
   ⟨qsymEqTrans ((qmapDiffL _).put e) ((qmapDiffR _).put (qsym37_25c P)),
     qsymEqTrans ((qmapDiffL _).put c) (qsymEqTrans ((qmapDiffR _).put (qsymEqTrans i (qsym33_2 P)))
       (qsymEqTrans ((qmapDiffL _).put (qsym33_16 P)) (qsumDiff _ _)))⟩
-/-- ✱93·112 `⊢ . B⃗'P = min⃗_P'D'P = min⃗_P'C'P`. P has the premise that some φ! gives it, which PM does not print
-    (`not_qthm_star93_112_without_given`). -/
+/-- ✱93·112 `⊢ . B⃗'P = min⃗_P'D'P = min⃗_P'C'P`. PM's Dem. Shown for the classes: ᗡ'P is P̆''D'P and P̆''C'P by ✱37·25
+    and ✱37·27. P has the premise that some φ! gives it, which PM does not print (`not_qthm_star93_112_without_given`).
+    -/
 theorem q93_112 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
     QThm S (QF.and (symDesc (𝐁ₖ⃗ₖ ʻₖ P) fun α => symDesc (symFnVia ((𝐦𝐢𝐧ₖ P)⃗ₖ) (fun γ => γ) (𝐃ₖ ʻₖ P))
       fun β => α =ₖ β) (symDesc (symFnVia ((𝐦𝐢𝐧ₖ P)⃗ₖ) (fun γ => γ) (𝐃ₖ ʻₖ P)) fun α => symDesc
@@ -242,14 +250,15 @@ theorem q93_112 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P
   have e := qminBeg (S := S) P
   qandI ((qrelBeg.is hP).eq d KMap.id KMap.id (qsymEqSymm e.1))
     (d.eq ((qrelMin P).via1 (qrelField.is hP)) KMap.id KMap.id (qsymEqTrans e.1 (qsymEqSymm e.2)))
-/-- ✱93·113 `⊢ . min⃗_P'α ⊂ α ∩ C'P` [✱93·111] P and α have the premise that some φ! gives each, which PM does not print
-    (`not_qthm_star93_113_without_given_P`, `not_qthm_star93_113_without_given_α`). -/
+/-- ✱93·113 `⊢ . min⃗_P'α ⊂ α ∩ C'P` [✱93·111] By dropping the last factor of the class (✱22·43). P and α have the
+    premise that some φ! gives each, which PM does not print (`not_qthm_star93_113_without_given_P`,
+    `not_qthm_star93_113_without_given_α`). -/
 theorem q93_113 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P))
     {α : Sym V (.cls k)} (hα : QThm S (symGiven α)) :
     QThm S (symDesc (((𝐦𝐢𝐧ₖ P)⃗ₖ) ʻₖ α) fun β => symDesc (𝐂ₖ ʻₖ P) fun γ => β ⊂ₖ α ∩ₖ γ) :=
   QThm.mp (qsym22_43 _ _) (qiffMpr (((qrelMin P).is hα).at2 (qrelField.is hP)
     (G := fun β γ => β ⊂ₖ α ∩ₖ γ) (fun _ => qextSubL _) fun _ => (qmapInterR α).ext (qextSubR _)))
-/-- ✱93·114 `⊢ . max_P = min(P̆)` [(✱93·021)] -/
+/-- ✱93·114 `⊢ . max_P = min(P̆)` [(✱93·021)] The hint. The definition itself. -/
 theorem q93_114 [Reducibility S] (P : Sym V (.rel k k)) : QThm S (𝐦𝐚𝐱ₖ P =ₖ 𝐦𝐢𝐧ₖ P̆ₖ) :=
   (Arg.isKind _).reflX (qgivenMin P̆ₖ)
 /-- The minima of α for P̆ are α ∩ C'P − P''α for the classes, whatever α and P are. -/
@@ -260,23 +269,26 @@ theorem qmaxClass [Reducibility S] (P : Sym V (.rel k k)) (α : Sym V (.cls k)) 
       (qiffTrans (q10_11_281 fun _ => qiffTrans (qorIffCongr (qsym31_11 P _ _) (qsym31_11 P _ _)) (QL.t4_31 _ _))
         (qiffSymm (qsym33_132 P _)))
   qsymEqTrans ((qmapDiffL _).put ((qmapInterR α).put turn)) ((qmapDiffR _).put (qimgConvTwice P α))
-/-- ✱93·115 `⊢ : x max_P α . ≡ . x ∈ α ∩ C'P − P''α` [✱93·11·114] -/
+/-- ✱93·115 `⊢ : x max_P α . ≡ . x ∈ α ∩ C'P − P''α` [✱93·11·114] From the formula of min at P̆ (`qminAt`), P̆̆''α being
+    P''α (`qmaxClass`). -/
 theorem q93_115 [Reducibility S] (x : Sym V k) (P : Sym V (.rel k k)) (α : Sym V (.cls k)) :
     QThm S (iff (symHolds x (𝐦𝐚𝐱ₖ P) α) (symDesc (𝐂ₖ ʻₖ P) fun γ => x ∈ₖ (α ∩ₖ γ) −ₖ (P ʻʻₖ α))) :=
   have e := QThm.mp (qmaxClass (S := S) P α) (qextMemCls x _ _)
   qiffTrans (qiffTrans (qminAt x P̆ₖ α) e) (qiffSymm (qiffOfBoth (qfieldGiven P _)
     (qsyl (qmeetR (qmeetL (QL.t2_08 _))) (qsyl (qiffMpr (qinField P x)) (qfieldGiven P _)))
     (qrelField.atUnder (QL.t2_08 _) ((KMap.comp (qmapDiffL _) (qmapInterR α)).ext (qextMemCls x)))))
-/-- ✱93·116 `⊢ . max⃗_P'α = α ∩ C'P − P''α` [✱93·115 . ✱32·18] P and α have the premise that some φ! gives each, which
-    PM does not print (`not_qthm_star93_116_without_given_P`, `not_qthm_star93_116_without_given_α`). -/
+/-- ✱93·116 `⊢ . max⃗_P'α = α ∩ C'P − P''α` [✱93·115 . ✱32·18] The hint. As a class: max_P is min at P̆ (`qmaxClass`). P
+    and α have the premise that some φ! gives each, which PM does not print (`not_qthm_star93_116_without_given_P`,
+    `not_qthm_star93_116_without_given_α`). -/
 theorem q93_116 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P))
     {α : Sym V (.cls k)} (hα : QThm S (symGiven α)) :
     QThm S (symDesc (((𝐦𝐚𝐱ₖ P)⃗ₖ) ʻₖ α) fun β => symDesc (𝐂ₖ ʻₖ P) fun γ => β =ₖ (α ∩ₖ γ) −ₖ (P ʻʻₖ α)) :=
   QThm.mp (qmaxClass P α) (qiffMpr (((qrelMin P̆ₖ).is hα).at2 (qrelField.is hP)
     (G := fun β γ => β =ₖ (α ∩ₖ γ) −ₖ (P ʻʻₖ α)) (fun _ => Kind.ext_eqL (Arg.isKind _) _)
       fun _ => (KMap.comp (qmapDiffL _) (qmapInterR α)).ext (Kind.ext_eqR (Arg.isKind _) _)))
-/-- ✱93·117 `⊢ . B⃗'P̆ = max⃗_P'ᗡ'P = max⃗_P'C'P` [✱93·112·114] P has the premise that some φ! gives it, which PM does
-    not print (`not_qthm_star93_117_without_given`). -/
+/-- ✱93·117 `⊢ . B⃗'P̆ = max⃗_P'ᗡ'P = max⃗_P'C'P` [✱93·112·114] The hint. The two identities for min at P̆ (`qminBeg`),
+    with ✱33·2·21. P has the premise that some φ! gives it, which PM does not print
+    (`not_qthm_star93_117_without_given`). -/
 theorem q93_117 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
     QThm S (QF.and (symDesc (𝐁ₖ⃗ₖ ʻₖ P̆ₖ) fun α => symDesc (symFnVia ((𝐦𝐚𝐱ₖ P)⃗ₖ) (fun γ => γ) (ᗡₖ ʻₖ P))
       fun β => α =ₖ β) (symDesc (symFnVia ((𝐦𝐚𝐱ₖ P)⃗ₖ) (fun γ => γ) (ᗡₖ ʻₖ P)) fun α => symDesc
@@ -291,16 +303,18 @@ theorem q93_117 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P
   have b := qsymEqTrans (qsymEqSymm e.2) (KMap.put (qkfunMin P̆ₖ).2 turn)
   qandI ((qrelBeg.is (qkfunConv.1 P)).eq d KMap.id KMap.id a)
     (d.eq ((qrelMin P̆ₖ).via1 (qrelField.is hP)) KMap.id KMap.id (qsymEqTrans (qsymEqSymm a) b))
-/-- ✱93·118 `⊢ . max⃗_P'α ⊂ α ∩ C'P` [✱93·116] P and α have the premise that some φ! gives each, which PM does not print
-    (`not_qthm_star93_118_without_given_P`, `not_qthm_star93_118_without_given_α`). -/
+/-- ✱93·118 `⊢ . max⃗_P'α ⊂ α ∩ C'P` [✱93·116] By dropping the last factor, as ✱93·113. P and α have the premise that
+    some φ! gives each, which PM does not print (`not_qthm_star93_118_without_given_P`,
+    `not_qthm_star93_118_without_given_α`). -/
 theorem q93_118 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P))
     {α : Sym V (.cls k)} (hα : QThm S (symGiven α)) :
     QThm S (symDesc (((𝐦𝐚𝐱ₖ P)⃗ₖ) ʻₖ α) fun β => symDesc (𝐂ₖ ʻₖ P) fun γ => β ⊂ₖ α ∩ₖ γ) :=
   QThm.mp (QThm.mp (qsym22_43 _ _) (qiffMpr (QThm.mp (qmaxClass P α) (qextSubL _ _ _))))
     (qiffMpr (((qrelMin P̆ₖ).is hα).at2 (qrelField.is hP)
       (G := fun β γ => β ⊂ₖ α ∩ₖ γ) (fun _ => qextSubL _) fun _ => (qmapInterR α).ext (qextSubR _)))
-/-- ✱93·12 `⊢ . B⃗'P̆ = ᗡ'P − D'P = C'P − D'P` [✱93·101·103 . ✱33·2·21·22] P has the premise that some φ! gives it,
-    which PM does not print (`not_qthm_star93_12_without_given`). -/
+/-- ✱93·12 `⊢ . B⃗'P̆ = ᗡ'P − D'P = C'P − D'P` [✱93·101·103 . ✱33·2·21·22] The hint. For the classes, with ✱33·2·21; C'P
+    for ᗡ'P by ✱33·16. P has the premise that some φ! gives it, which PM does not print
+    (`not_qthm_star93_12_without_given`). -/
 theorem q93_12 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
     QThm S (QF.and (symDesc (𝐁ₖ⃗ₖ ʻₖ P̆ₖ) fun α => symDesc (ᗡₖ ʻₖ P) fun β => symDesc (𝐃ₖ ʻₖ P)
       fun γ => α =ₖ β −ₖ γ) (symDesc (ᗡₖ ʻₖ P) fun α => symDesc (𝐃ₖ ʻₖ P) fun β => symDesc (𝐂ₖ ʻₖ P)
@@ -326,8 +340,9 @@ theorem qminFirst [Reducibility S] (P : Sym V (.rel k k)) :
     QThm S (symMinCls P (symCdomCls (𝐈ₖ ↾ₖ symFldCls P)) =ₖ symBegCls P) :=
   qsymEqTrans (KMap.put (qkfunMin P).2 (qsymEqTrans (KMap.put qkfunCdom.2 (qsymEqSymm (qlimIdent _)))
     (qdomLimIdent (qkfunField.1 P)).2)) (qminBeg P).2
-/-- ✱93·13 `⊢ . min⃗_P'ᗡ'(I ↾ C'P) = B⃗'P` [✱50·5·52 . ✱93·112] P has the premise that some φ! gives it, which PM does
-    not print (`not_qthm_star93_13_without_given`). -/
+/-- ✱93·13 `⊢ . min⃗_P'ᗡ'(I ↾ C'P) = B⃗'P` [✱50·5·52 . ✱93·112] The hint. ᗡ'(I ↾ C'P) is C'P (`qdomLimIdent`), and then
+    ✱93·112 for the class (`qminBeg`). P has the premise that some φ! gives it, which PM does not print
+    (`not_qthm_star93_13_without_given`). -/
 theorem q93_13 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
     QThm S (symDesc (symFnVia ((𝐦𝐢𝐧ₖ P)⃗ₖ) (fun γ => γ) (symFnVia ᗡₖ (fun γ => 𝐈ₖ ↾ₖ γ) (𝐂ₖ ʻₖ P)))
       fun α => symDesc (𝐁ₖ⃗ₖ ʻₖ P) fun β => α =ₖ β) :=
@@ -335,8 +350,9 @@ theorem q93_13 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)
     KMap.id KMap.id (qminFirst P)
 
 /-! ## ✱93·131 to ✱93·275: gen'P -/
-/-- ✱93·131 `⊢ . min⃗_P'ᗡ'P = ᗡ'P − ᗡ'P²`. P² is P | P (✱34·02). P has the premise that some φ! gives it, which PM does
-    not print (`not_qthm_star93_131_without_given`). -/
+/-- ✱93·131 `⊢ . min⃗_P'ᗡ'P = ᗡ'P − ᗡ'P²`. PM's Dem. The factor C'P falls away by ✱33·161 and ✱22·621, and P̆''ᗡ'P is
+    ᗡ'P² by ✱37·32. P² is P | P (✱34·02). P has the premise that some φ! gives it, which PM does not print
+    (`not_qthm_star93_131_without_given`). -/
 theorem q93_131 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
     QThm S (symDesc (symFnVia ((𝐦𝐢𝐧ₖ P)⃗ₖ) (fun γ => γ) (ᗡₖ ʻₖ P)) fun α => symDesc (ᗡₖ ʻₖ P) fun β => symDesc
       (ᗡₖ ʻₖ (P ❘ₖ P)) fun γ => α =ₖ β −ₖ γ) :=
@@ -350,10 +366,10 @@ theorem q93_131 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P
 theorem qminCdom [Reducibility S] (P : Sym V (.rel k k)) (T : Sym V (.rel l k)) :
     QThm S (symMinCls P (symCdomCls T) =ₖ (symFldCls P ∩ₖ symCdomCls T) −ₖ (symCdomCls (T ❘ₖ P))) :=
   qsymEqTrans ((qmapDiffL _).put (qsym22_51 _ _)) ((qmapDiffR _).put (qsymEqSymm (qsym37_32c T P)))
-/-- ✱93·132 `⊢ . min⃗_P'ᗡ'T = C'P ∩ ᗡ'T − ᗡ'(T | P)`. The print (p. 611) lacks the factor C'P. It is false then, as for
-    P = Λ̇ and T = I: `check_star93_132_as_printed`. The second edition has the factor (p. 582). P and T have the
-    premise that some φ! gives each, which PM does not print (`not_qthm_star93_132_without_given_P`,
-    `not_qthm_star93_132_without_given_T`). -/
+/-- ✱93·132 `⊢ . min⃗_P'ᗡ'T = C'P ∩ ᗡ'T − ᗡ'(T | P)`. P̆''ᗡ'T is ᗡ'(T | P) by ✱37·32 (`qminCdom`). The print (p. 611)
+    lacks the factor C'P. It is false then, as for P = Λ̇ and T = I: `check_star93_132_as_printed`. The second edition
+    has the factor (p. 582). P and T have the premise that some φ! gives each, which PM does not print
+    (`not_qthm_star93_132_without_given_P`, `not_qthm_star93_132_without_given_T`). -/
 theorem q93_132 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P))
     {T : Sym V (.rel l k)} (hT : QThm S (symGiven T)) :
     QThm S (symDesc (symFnVia ((𝐦𝐢𝐧ₖ P)⃗ₖ) (fun γ => γ) (ᗡₖ ʻₖ T)) fun α => symDesc (𝐂ₖ ʻₖ P) fun β => symDesc
@@ -382,7 +398,8 @@ theorem qgenAt [Reducibility S] (P : Sym V (.rel k k)) (α : Sym V (.cls k)) : Q
           ((qkfunMin P).ext (Kind.ext_eqR (Arg.isKind _) α)))))
         (Kind.qimpEx fun φ => qsyl (qimpIffSymm (qpotidUnder (QL.t2_08 _) (qextMemCls (Arg.app (.rel k k) φ))))
           (QL.t4_36 _ _ _))))
-/-- ✱93·2 `⊢ : α ∈ gen'P . ≡ . (∃T) . T ∈ Potid'P . α = min⃗_P'ᗡ'T` [✱37·67 . (✱93·03)] -/
+/-- ✱93·2 `⊢ : α ∈ gen'P . ≡ . (∃T) . T ∈ Potid'P . α = min⃗_P'ᗡ'T` [✱37·67 . (✱93·03)] The hint. The members of gen'P
+    are read off with the scope of its definition (`qgenAt`). -/
 theorem q93_2 [Reducibility S] (P : Sym V (.rel k k)) (α : Sym V (.cls k)) :
     QThm S (iff (α ∈ₖ 𝐠𝐞𝐧ʻP) (symEx fun T => QF.and (symPotid P fun lam => T ∈ₖ lam)
       (symDesc (symFnVia ((𝐦𝐢𝐧ₖ P)⃗ₖ) (fun γ => γ) (ᗡₖ ʻₖ T)) fun β => α =ₖ β))) :=
@@ -395,7 +412,8 @@ theorem qminPower [Reducibility S] {H : QF V} {P T : Sym V (.rel k k)}
   have s := qsubTrans (qput (QThm.mp (qsym33_161 T) (QL.t3_27 _ _))) (qpotidField h)
   qeqTransUnder (qput (qminCdom P T)) (qsyl (qeqTransUnder (qput (qsym22_51 _ _))
     (qmpIff s (qsym22_621 _ (qput (qkfunCdom.1 T))))) (qmapDiffL _ _ _))
-/-- ✱93·21 `⊢ : α ∈ gen'P . ≡ . (∃T) . T ∈ Potid'P . α = ᗡ'T − ᗡ'(T | P)` [✱93·2·132] -/
+/-- ✱93·21 `⊢ : α ∈ gen'P . ≡ . (∃T) . T ∈ Potid'P . α = ᗡ'T − ᗡ'(T | P)` [✱93·2·132] PM's Dem. ᗡ'T is in C'P for a T of
+    Potid'P (`qpotidField`), so that the factor C'P in the class of ✱93·132 falls away. -/
 theorem q93_21 [Reducibility S] (P : Sym V (.rel k k)) (α : Sym V (.cls k)) :
     QThm S (iff (α ∈ₖ 𝐠𝐞𝐧ʻP) (symEx fun T => QF.and (symPotid P fun lam => T ∈ₖ lam) (symDesc (ᗡₖ ʻₖ T)
       fun β => symDesc (ᗡₖ ʻₖ (T ❘ₖ P)) fun γ => α =ₖ β −ₖ γ))) :=
@@ -422,13 +440,15 @@ theorem qgenZero [Reducibility S] {H : QF V} {P : Sym V (.rel k k)} (g : QThm S 
 theorem qgenBeg [Reducibility S] {H : QF V} {P : Sym V (.rel k k)} (g : QThm S (imp H (symGiven P))) :
     QThm S (imp H (symBegCls P ∈ₖ 𝐠𝐞𝐧ʻP)) :=
   qgenIn (qgenZero g) (qput (qsymEqSymm (qminFirst P)))
-/-- ✱93·22 `⊢ . B⃗'P ∈ gen'P` [✱93·2·13 . ✱91·35] P has the premise that some φ! gives it, which PM does not print
+/-- ✱93·22 `⊢ . B⃗'P ∈ gen'P` [✱93·2·13 . ✱91·35] The hint. I ↾ C'P is a member of Potid'P (`qgenZero`), and `qminFirst`
+    is ✱93·13 for the class. P has the premise that some φ! gives it, which PM does not print
     (`not_qthm_star93_22_without_given`). -/
 theorem q93_22 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
     QThm S (symDesc (𝐁ₖ⃗ₖ ʻₖ P) fun α => α ∈ₖ 𝐠𝐞𝐧ʻP) :=
   QThm.mp (QThm.mp hP (qgenBeg (QL.t2_08 _))) (qiffMpr ((qrelBeg.is hP).at (qextMem _)))
-/-- ✱93·221 `⊢ . ᗡ'P − ᗡ'P² ∈ gen'P` [✱93·2·131 . ✱91·351·23] P has the premise that some φ! gives it, which PM does not
-    print (`not_qthm_star93_221_without_given`). -/
+/-- ✱93·221 `⊢ . ᗡ'P − ᗡ'P² ∈ gen'P` [✱93·2·131 . ✱91·351·23] The hint. P is a member of Potid'P by ✱91·351, and
+    `qminPower` is the class form of ✱93·21. P has the premise that some φ! gives it, which PM does not print
+    (`not_qthm_star93_221_without_given`). -/
 theorem q93_221 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
     QThm S (symDesc (ᗡₖ ʻₖ P) fun α => symDesc (ᗡₖ ʻₖ (P ❘ₖ P)) fun β => α −ₖ β ∈ₖ 𝐠𝐞𝐧ʻP) :=
   have h := qpotToId (S := S) (QL.t2_08 (symPot P fun lam => P ∈ₖ lam))
@@ -439,7 +459,8 @@ theorem q93_221 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P
 /-- Some φ! gives gen'P for any P. -/
 theorem qgivenGen [Reducibility S] (P : Sym V (.rel k k)) : QThm S (symGiven (𝐠𝐞𝐧ʻP)) :=
   Arg.given_of_ext (Kind.ext_desc (F := fun lam α => α ∈ₖ (𝐦𝐢𝐧ₖ P)⃗ₖ ʻʻₖ ᗡₖ ʻʻₖ lam) _ fun _ => qextMem _)
-/-- ✱93·23 `⊢ . gen'P = ι'B⃗'P ∪ min⃗_P''ᗡ''Pot'P`. P has the premise that some φ! gives it, which PM does not print
+/-- ✱93·23 `⊢ . gen'P = ι'B⃗'P ∪ min⃗_P''ᗡ''Pot'P`. The hint. By ✱91·23, the image of a sum being the sum of the images
+    (✱37·22). ✱53·31 is had for the class. P has the premise that some φ! gives it, which PM does not print
     (`not_qthm_star93_23_without_given`). -/
 theorem q93_23 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
     QThm S (symDesc (symFnVia ιₖ (fun γ => γ) (𝐁ₖ⃗ₖ ʻₖ P)) fun κ => symPot P fun lam => 𝐠𝐞𝐧ʻP =ₖ κ ∪ₖ
@@ -482,7 +503,8 @@ theorem qgenSubAt [Reducibility S] {H : QF V} (P : Sym V (.rel k k)) {U T : Sym 
       (symCdomCls U ⊂ₖ P̆ₖ ʻʻₖ symCdomCls T))) :=
   qrelCdom.at2Under qrelCdom u t (G := fun α β => α ⊂ₖ P̆ₖ ʻʻₖ β)
     (fun _ => qextSubL _) fun α => (qmapImg _).ext (qextSubR α)
-/-- ✱93·231 `⊢ :. S, T ∈ Potid'P . S ≠ T . ⊃ : ᗡ'S ⊂ P̆''ᗡ'T . ∨ . ᗡ'T ⊂ P̆''ᗡ'S` -/
+/-- ✱93·231 `⊢ :. S, T ∈ Potid'P . S ≠ T . ⊃ : ᗡ'S ⊂ P̆''ᗡ'T . ∨ . ᗡ'T ⊂ P̆''ᗡ'S`. PM's Dem. For U = S | T and for T = S
+    | U. The Dem. has ✱91·732 and ✱91·3. -/
 theorem q93_231 [Reducibility S] (P : Sym V (.rel k k)) (T U : Sym V (.rel k k)) :
     QThm S (imp (QF.and (QF.and (symPotid P fun lam => T ∈ₖ lam) (symPotid P fun lam => U ∈ₖ lam)) (T ≠ₖ U))
       (.or (symDesc (ᗡₖ ʻₖ T) fun α => symDesc (ᗡₖ ʻₖ U) fun β => α ⊂ₖ P̆ₖ ʻʻₖ β) (symDesc (ᗡₖ ʻₖ U)
@@ -518,7 +540,8 @@ theorem qminApart [Reducibility S] {H : QF V} {P : Sym V (.rel k k)} {α β : Sy
     (s : QThm S (imp H (α ⊂ₖ P̆ₖ ʻʻₖ β))) : QThm S (imp H (symMinCls P α ∩ₖ symMinCls P β =ₖ Λₖ)) :=
   qapartUnder fun _ => qrefute (qweak (qsubTake (qweak s) (qmeetL (qmeetL (QL.t3_27 _ _)))))
     (qlessNot (QL.t3_27 _ _))
-/-- ✱93·24 `⊢ : S, T ∈ Potid'P . S ≠ T . ⊃ . min⃗_P'ᗡ'S ∩ min⃗_P'ᗡ'T = Λ` -/
+/-- ✱93·24 `⊢ : S, T ∈ Potid'P . S ≠ T . ⊃ . min⃗_P'ᗡ'S ∩ min⃗_P'ᗡ'T = Λ`. PM's Dem. By ✱93·231: if ᗡ'S ⊂ ᗡ'(T | P), a
+    common member would be in P̆''ᗡ'T (`qapartUnder`). -/
 theorem q93_24 [Reducibility S] (P : Sym V (.rel k k)) (T U : Sym V (.rel k k)) :
     QThm S (imp (QF.and (QF.and (symPotid P fun lam => T ∈ₖ lam) (symPotid P fun lam => U ∈ₖ lam)) (T ≠ₖ U))
       (symDesc (symFnVia ((𝐦𝐢𝐧ₖ P)⃗ₖ) (fun γ => γ) (ᗡₖ ʻₖ T)) fun α => symDesc (symFnVia ((𝐦𝐢𝐧ₖ P)⃗ₖ)
@@ -530,7 +553,8 @@ theorem q93_24 [Reducibility S] (P : Sym V (.rel k k)) (T U : Sym V (.rel k k)) 
   qmprIff (qorOut (q93_231 P T U)
     (qminApart (qmpIff (QL.t3_27 _ _) (qweak (qgenSubAt P t u))))
     (qmeetTurn (qminApart (qmpIff (QL.t3_27 _ _) (qweak (qgenSubAt P u t)))))) (qminMeetAt P t u)
-/-- ✱93·25 `⊢ . gen'P ∈ Cls² excl` -/
+/-- ✱93·25 `⊢ . gen'P ∈ Cls² excl`. PM's Dem. From ✱93·24 and ✱84·1, two members of gen'P being put for the two T that
+    give them. -/
 theorem q93_25 [Reducibility S] (P : Sym V (.rel k k)) : QThm S (𝐠𝐞𝐧ʻP ∈ₖ 𝐂𝐥𝐬²𝐞𝐱𝐜𝐥ₖ) :=
   QThm.mp (q10_11 fun χ => q10_11 fun ψ =>
     let α := Arg.app (.cls k) χ
@@ -563,7 +587,8 @@ theorem qpotFactor [Reducibility S] {H : QF V} {P T : Sym V (.rel k k)}
     qsyl (qcomp p (qeqTransUnder (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)) (qsyl p (q91_3 P M))))
       (q10_24 (fun σ => let U := Arg.app (.rel k k) σ
                        QF.and (symPotid P fun lam => U ∈ₖ lam) (T =ₖ U ❘ₖ P)) τ)
-/-- ✱93·26 `⊢ : S, T ∈ Potid'P . T ∈ | S''Pot'P . ⊃ . min⃗_P'ᗡ'S ∩ min⃗_P'ᗡ'T = Λ` -/
+/-- ✱93·26 `⊢ : S, T ∈ Potid'P . T ∈ | S''Pot'P . ⊃ . min⃗_P'ᗡ'S ∩ min⃗_P'ᗡ'T = Λ`. PM's Dem. T | P = P | T by ✱91·3
+    (`qpotFactor`), and P̆''ᗡ'T contains no member of the minimum (`qminApart`). -/
 theorem q93_26 [Reducibility S] (P : Sym V (.rel k k)) (T U : Sym V (.rel k k)) :
     QThm S (imp (QF.and (QF.and (symPotid P fun lam => T ∈ₖ lam) (symPotid P fun lam => U ∈ₖ lam))
       (symPot P fun lam => U ∈ₖ symProdR T ʻʻₖ lam)) (symDesc (symFnVia ((𝐦𝐢𝐧ₖ P)⃗ₖ) (fun γ => γ) (ᗡₖ ʻₖ T))
@@ -604,8 +629,9 @@ theorem qallPowId [Reducibility S] {H : QF V} {P T : Sym V (.rel k k)} {x : Sym 
       (qweak (qsubTake (qput (QThm.mp (qsym33_161 P) (QL.t3_27 _ _))) (qallPowBase g m))))
     (qallPowTake (qweak m) (qpotIn (qextGet (G := fun Q => symHolds T P₍ₜₛ₎ₖ Q) (qextHoldsR _ _)
       (qweak (qlimAtField g (qput (qsym22_42 _))).2) (QL.t3_27 _ _))))
-/-- ✱93·261 `⊢ . p'ᗡ''Pot'P = p'ᗡ''Potid'P . p'ᗡ''Pot'P ⊂ ᗡ'P`. P has the premise that some φ! gives it, which PM does
-    not print (`not_qthm_star93_261_without_given`). -/
+/-- ✱93·261 `⊢ . p'ᗡ''Pot'P = p'ᗡ''Potid'P . p'ᗡ''Pot'P ⊂ ᗡ'P`. PM's Dem. p'ᗡ''Potid'P is C'P ∩ p'ᗡ''Pot'P (✱91·212,
+    ✱40·14), and ᗡ'P is one of the classes. P has the premise that some φ! gives it, which PM does not print
+    (`not_qthm_star93_261_without_given`). -/
 theorem q93_261 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
     QThm S (QF.and (symPot P fun lam => symPotid P fun ρ => pʻᗡₖ ʻʻₖ lam =ₖ pʻᗡₖ ʻʻₖ ρ)
       (symPot P fun lam => symDesc (ᗡₖ ʻₖ P) fun α => pʻᗡₖ ʻʻₖ lam ⊂ₖ α)) :=
@@ -639,7 +665,8 @@ theorem qallPowIn [Reducibility S] {H : QF V} {P : Sym V (.rel k k)} {x : Sym V 
     (G := fun x => iff (x ∈ₖ pʻᗡₖ ʻʻₖ symPotCls P) (symAll fun T => imp (T ∈ₖ symPotCls P) (x ∈ₖ symCdomCls T)))
     (Kind.ext_iff (qextMem _) (Kind.ext_all fun _ => Kind.ext_imp (Kind.ext_const _) (qextMem _)))
     (qrelCdom.productAt _) x))
-/-- ✱93·27 `⊢ :. x ∈ C'P . ⊃ : x ∼∈ s'gen'P . ≡ . x ∈ p'ᗡ''Pot'P` -/
+/-- ✱93·27 `⊢ :. x ∈ C'P . ⊃ : x ∼∈ s'gen'P . ≡ . x ∈ p'ᗡ''Pot'P`. PM's Dem. The induction is `qtsInd` on ᗡ'T, by which
+    x is in every ᗡ'T if it is in no minimum. -/
 theorem q93_27 [Reducibility S] (P : Sym V (.rel k k)) (x : Sym V k) :
     QThm S (imp (symDesc (𝐂ₖ ʻₖ P) fun α => x ∈ₖ α) (iff (x ∼∈ₖ sʻ𝐠𝐞𝐧ʻP)
       (symPot P fun lam => x ∈ₖ pʻᗡₖ ʻʻₖ lam))) :=
@@ -677,7 +704,8 @@ theorem qgenRest [Reducibility S] {H : QF V} {P : Sym V (.rel k k)} (g : QThm S 
         (q93_27 P x))) (qweak p))
       (have f := qsubTake (qput (QThm.mp (qsym33_161 P) (QL.t3_27 _ _))) (qallPowBase (qweak g) (QL.t3_27 _ _))
        qlessIn f (qmprIff (qmprIff (QL.t3_27 _ _) (qweak p)) (qsyl (qmprIff f (qweak d)) (q93_27 P x))))
-/-- ✱93·271 `⊢ . C'P − s'gen'P = p'ᗡ''Pot'P`. P has the premise that some φ! gives it, which PM does not print
+/-- ✱93·271 `⊢ . C'P − s'gen'P = p'ᗡ''Pot'P`. The hint. At each member. That p'ᗡ''Pot'P is in C'P is had from ᗡ'P
+    (`qallPowBase`), for ✱93·261. P has the premise that some φ! gives it, which PM does not print
     (`not_qthm_star93_271_without_given`). -/
 theorem q93_271 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
     QThm S (symDesc (𝐂ₖ ʻₖ P) fun α => symPot P fun lam => α −ₖ (sʻ𝐠𝐞𝐧ʻP) =ₖ pʻᗡₖ ʻʻₖ lam) :=
@@ -687,13 +715,14 @@ theorem q93_271 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P
 /-- For every P the sum of its generations is contained in its field, for the class. -/
 theorem qgenField [Reducibility S] (P : Sym V (.rel k k)) : QThm S (sʻ𝐠𝐞𝐧ʻP ⊂ₖ symFldCls P) :=
   q10_11 fun _ => qgenSumOut (QL.t2_08 _) fun _ => qmeetR (qmeetL (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)))
-/-- ✱93·272 `⊢ . s'gen'P ⊂ C'P`. P has the premise that some φ! gives it, which PM does not print
-    (`not_qthm_star93_272_without_given`). -/
+/-- ✱93·272 `⊢ . s'gen'P ⊂ C'P`. PM's Dem. Each member of gen'P is in C'P by the factor of its formula (`qgenSumOut`). P
+    has the premise that some φ! gives it, which PM does not print (`not_qthm_star93_272_without_given`). -/
 theorem q93_272 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
     QThm S (symDesc (𝐂ₖ ʻₖ P) fun α => sʻ𝐠𝐞𝐧ʻP ⊂ₖ α) :=
   QThm.mp (qgenField P) (qiffMpr ((qrelField.is hP).at (qextSubR _)))
-/-- ✱93·273 `⊢ . C'P − p'ᗡ''Pot'P = s'gen'P` [✱93·271·272 . ✱24·492] P has the premise that some φ! gives it, which PM
-    does not print (`not_qthm_star93_273_without_given`). -/
+/-- ✱93·273 `⊢ . C'P − p'ᗡ''Pot'P = s'gen'P` [✱93·271·272 . ✱24·492] The hint. At each value, by the lemmas of ✱93·271
+    and ✱93·272 (`qgenRest`, `qgenField`). P has the premise that some φ! gives it, which PM does not print
+    (`not_qthm_star93_273_without_given`). -/
 theorem q93_273 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
     QThm S (symDesc (𝐂ₖ ʻₖ P) fun α => symPot P fun lam => α −ₖ (pʻᗡₖ ʻʻₖ lam) =ₖ sʻ𝐠𝐞𝐧ʻP) :=
   have e := QThm.mp hP (qgenRest (QL.t2_08 _))
@@ -711,14 +740,16 @@ theorem qgenSplit [Reducibility S] {H : QF V} {P : Sym V (.rel k k)} (g : QThm S
     QThm S (imp H (symFldCls P =ₖ sʻ𝐠𝐞𝐧ʻP ∪ₖ pʻᗡₖ ʻʻₖ symPotCls P)) :=
   qeqTransUnder (qturnUnder (qlessBack (qput (qkfunField.1 P)) (qput (qgenField P))))
     (qeqTransUnder (qput (qsym22_57 _ _)) (qsyl (qgenRest g) (qmapUnionR _ _ _)))
-/-- ✱93·274 `⊢ . C'P = s'gen'P ∪ p'ᗡ''Pot'P` [✱24·411 . ✱93·271·272] P has the premise that some φ! gives it, which PM
-    does not print (`not_qthm_star93_274_without_given`). -/
+/-- ✱93·274 `⊢ . C'P = s'gen'P ∪ p'ᗡ''Pot'P` [✱24·411 . ✱93·271·272] The hint. By the lemmas of ✱93·271 and ✱93·272 and
+    ✱24·411 for the class (`qlessBack`). P has the premise that some φ! gives it, which PM does not print
+    (`not_qthm_star93_274_without_given`). -/
 theorem q93_274 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
     QThm S (symDesc (𝐂ₖ ʻₖ P) fun α => symPot P fun lam => α =ₖ sʻ𝐠𝐞𝐧ʻP ∪ₖ pʻᗡₖ ʻʻₖ lam) :=
   (qrelField.is hP).eq (qpotIs hP) KMap.id ((qmapUnionR _).comp (KMap.comp qproductCongr (qmapImg ᗡₖ)))
     (QThm.mp hP (qgenSplit (QL.t2_08 _)))
-/-- ✱93·275 `⊢ . s'gen'P ∩ p'ᗡ''Pot'P = Λ` [✱93·271 . ✱24·21] P has the premise that some φ! gives it, which PM does not
-    print (`not_qthm_star93_275_without_given`). -/
+/-- ✱93·275 `⊢ . s'gen'P ∩ p'ᗡ''Pot'P = Λ` [✱93·271 . ✱24·21] The hint. By the lemma of ✱93·271 (`qgenRest`): α − β and
+    β have no common member. P has the premise that some φ! gives it, which PM does not print
+    (`not_qthm_star93_275_without_given`). -/
 theorem q93_275 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
     QThm S (symPot P fun lam => sʻ𝐠𝐞𝐧ʻP ∩ₖ pʻᗡₖ ʻʻₖ lam =ₖ Λₖ) :=
   (qpotIs hP).eqL ((qmapInterR _).comp (KMap.comp qproductCongr (qmapImg ᗡₖ)))
@@ -742,7 +773,9 @@ theorem qgenImage [Reducibility S] {H : QF V} {P T : Sym V (.rel k k)}
   qeqTransUnder (qminPower t) (qeqTransUnder (qsyl (qturnUnder a) (qmapDiffL _ _ _))
     (qeqTransUnder (qsyl b (qmapDiffR _ _ _)) (qeqTransUnder
       (qturnUnder (qsyl o (q71_38 T (symFldCls P) (symCdomCls P)))) (qput ((qmapImg T̆ₖ).put c)))))
-/-- ✱93·3 `⊢ : P ∈ 1 → Cls . T ∈ Potid'P . ⊃ . min⃗_P'ᗡ'T = T̆''B⃗'P` -/
+/-- ✱93·3 `⊢ : P ∈ 1 → Cls . T ∈ Potid'P . ⊃ . min⃗_P'ᗡ'T = T̆''B⃗'P`. PM's Dem. P̆''T̆'' of a difference is the
+    difference by ✱71·38, T being one-many by ✱92·1, which serves for I ↾ C'P too, so that PM's two cases are one. ✱91·3
+    exchanges T and P. -/
 theorem q93_3 [Reducibility S] (P : Sym V (.rel k k)) (T : Sym V (.rel k k)) :
     QThm S (imp (QF.and (P ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symPotid P fun lam => T ∈ₖ lam)) (symDesc (symFnVia ((𝐦𝐢𝐧ₖ P)⃗ₖ)
       (fun γ => γ) (ᗡₖ ʻₖ T)) fun α => symDesc (𝐁ₖ⃗ₖ ʻₖ P) fun β => α =ₖ T̆ₖ ʻʻₖ β)) :=
@@ -767,16 +800,18 @@ theorem qminNext [Reducibility S] {H : QF V} {P : Sym V (.rel k k)} {T : Sym V (
   qeqTransUnder (qsyl h (q71_38 P (α ∩ₖ symFldCls P) β)) (qeqTransUnder
     (qsyl (qeqTransUnder (qput e) (qturnUnder (qmpIff s (qsym22_621 _ (qput (qsymGivenImg _ _)))))) (qmapDiffL _ _ _))
     (qput (KMap.put (qkfunMin P).2 (qsymEqSymm (qsym37_32c T P)))))
-/-- ✱93·31 `⊢ : P ∈ 1 → Cls . ⊃ . P̆''min⃗_P'ᗡ'T = min⃗_P'ᗡ'(T | P)`. The print (p. 613) lacks the ᗡ' before (T | P),
-    and the formula has no meaning then. The Dem. has it, and so has the second edition (p. 585). T has the premise that
-    some φ! gives it, which PM does not print (`not_qthm_star93_31_without_given`). -/
+/-- ✱93·31 `⊢ : P ∈ 1 → Cls . ⊃ . P̆''min⃗_P'ᗡ'T = min⃗_P'ᗡ'(T | P)`. PM's Dem. By ✱71·38 and ✱37·32, for any T and not
+    only a power. P̆''(ᗡ'T ∩ C'P) is ᗡ'(T | P) by ✱37·16. The print (p. 613) lacks the ᗡ' before (T | P), and the
+    formula has no meaning then. The Dem. has it, and so has the second edition (p. 585). T has the premise that some φ!
+    gives it, which PM does not print (`not_qthm_star93_31_without_given`). -/
 theorem q93_31 [Reducibility S] (P : Sym V (.rel k k)) {T : Sym V (.rel l k)} (hT : QThm S (symGiven T)) :
     QThm S (imp (P ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (symFnVia ((𝐦𝐢𝐧ₖ P)⃗ₖ) (fun γ => γ) (ᗡₖ ʻₖ T)) fun α => symDesc
       (symFnVia ((𝐦𝐢𝐧ₖ P)⃗ₖ) (fun γ => γ) (ᗡₖ ʻₖ (T ❘ₖ P))) fun β => P̆ₖ ʻʻₖ α =ₖ β)) :=
   qsyl (qminNext (T := T) (P := P) (QL.t2_08 _)) (qiffMpr (((qrelMin P).via1 (qrelCdom.is hT)).at2
     ((qrelMin P).via1 (qrelCdom.is (qgivenRProd T P))) (G := fun α β => P̆ₖ ʻʻₖ α =ₖ β)
     (fun _ => (qmapImg _).ext (Kind.ext_eqL (Arg.isKind _) _)) fun _ => Kind.ext_eqR (Arg.isKind _) _))
-/-- ✱93·32 `⊢ :. P ∈ 1 → Cls . ⊃ : α ∈ gen'P . ≡ . (∃T) . T ∈ Potid'P . α = T̆''B⃗'P` [✱93·2·3] -/
+/-- ✱93·32 `⊢ :. P ∈ 1 → Cls . ⊃ : α ∈ gen'P . ≡ . (∃T) . T ∈ Potid'P . α = T̆''B⃗'P` [✱93·2·3] The hint. By the lemma
+    of ✱93·3 under the existential (`qgenImage`). -/
 theorem q93_32 [Reducibility S] (P : Sym V (.rel k k)) (α : Sym V (.cls k)) :
     QThm S (imp (P ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (iff (α ∈ₖ 𝐠𝐞𝐧ʻP) (symEx fun T => QF.and (symPotid P fun lam => T ∈ₖ lam)
       (symDesc (𝐁ₖ⃗ₖ ʻₖ P) fun β => α =ₖ T̆ₖ ʻʻₖ β)))) :=
@@ -786,7 +821,8 @@ theorem q93_32 [Reducibility S] (P : Sym V (.rel k k)) (α : Sym V (.cls k)) :
     qsyl (qded (qimpIffTrans (qsyl (qgenImage (QL.t3_26 _ _) (QL.t3_27 _ _)) (Kind.ext_eqR (Arg.isKind _) α _ _))
       (qimpIffSymm (qrelBeg.atUnder (qweak g) ((qmapImg T̆ₖ).ext (Kind.ext_eqR (Arg.isKind _) α))))))
       (qiffMp (QL.t5_32 _ _ _)))
-/-- ✱93·33 `⊢ : P ∈ 1 → Cls . α ∈ gen'P . ⊃ . P̆''α ∈ gen'P` [✱93·2·31 . ✱91·28·281] -/
+/-- ✱93·33 `⊢ : P ∈ 1 → Cls . α ∈ gen'P . ⊃ . P̆''α ∈ gen'P` [✱93·2·31 . ✱91·28·281] PM's Dem. By ✱91·28 and the lemma
+    of ✱93·31 (`qminNext`). -/
 theorem q93_33 [Reducibility S] (P : Sym V (.rel k k)) (α : Sym V (.cls k)) :
     QThm S (imp (QF.and (P ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (α ∈ₖ 𝐠𝐞𝐧ʻP)) (P̆ₖ ʻʻₖ α ∈ₖ 𝐠𝐞𝐧ʻP)) :=
   have h := QL.t3_26 (S := S) (P ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (α ∈ₖ 𝐠𝐞𝐧ʻP)
@@ -794,13 +830,14 @@ theorem q93_33 [Reducibility S] (P : Sym V (.rel k k)) (α : Sym V (.cls k)) :
     let T := Arg.app (.rel k k) τ
     qgenIn (qpotToId (qsyl (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _)) (q91_28 P T)))
       (qeqTransUnder (qsyl (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)) (qmapImg P̆ₖ _ _)) (qminNext (qweak h)))
-/-- ✱93·34 `⊢ : P ∈ 1 → Cls . ⊃ . P̆''B⃗'P ∈ gen'P` [✱93·22·33] -/
+/-- ✱93·34 `⊢ : P ∈ 1 → Cls . ⊃ . P̆''B⃗'P ∈ gen'P` [✱93·22·33] The hint. ✱93·33 at α = B⃗'P. -/
 theorem q93_34 [Reducibility S] (P : Sym V (.rel k k)) :
     QThm S (imp (P ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (𝐁ₖ⃗ₖ ʻₖ P) fun α => P̆ₖ ʻʻₖ α ∈ₖ 𝐠𝐞𝐧ʻP)) :=
   have g := qmemGiven (S := S) P (𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)
   qmprIff (qsyl (qcomp (QL.t2_08 _) (qgenBeg g)) (q93_33 P (symBegCls P)))
     (qrelBeg.atUnder g ((qmapImg P̆ₖ).ext (qextMem _)))
-/-- ✱93·35 `⊢ : P ∈ 1 → Cls . α ∈ gen'P . T ∈ Potid'P . ⊃ . T̆''α ∈ gen'P` -/
+/-- ✱93·35 `⊢ : P ∈ 1 → Cls . α ∈ gen'P . T ∈ Potid'P . ⊃ . T̆''α ∈ gen'P`. PM's Dem. By ✱91·341, with ✱93·32 for the
+    class (`qgenImage`). -/
 theorem q93_35 [Reducibility S] (P : Sym V (.rel k k)) (α : Sym V (.cls k)) (T : Sym V (.rel k k)) :
     QThm S (imp (QF.and (QF.and (P ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (α ∈ₖ 𝐠𝐞𝐧ʻP)) (symPotid P fun lam => T ∈ₖ lam))
       (T̆ₖ ʻʻₖ α ∈ₖ 𝐠𝐞𝐧ʻP)) :=
@@ -836,12 +873,14 @@ theorem qgenAnc [Reducibility S] {H : QF V} {P : Sym V (.rel k k)} (h : QThm S (
           (qsyl (qcomp (qweak (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _)))
             (qconvIn (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)))) (qimgHas _ _ _ _)))
           (q40_141 _ _ _))
-/-- ✱93·36 `⊢ : P ∈ 1 → Cls . ⊃ . s'gen'P = P̆_✱''B⃗'P` -/
+/-- ✱93·36 `⊢ : P ∈ 1 → Cls . ⊃ . s'gen'P = P̆_✱''B⃗'P`. PM's Dem. By ✱93·32 for the class, ✱37·105 and ✱41·11;
+    ṡ'Potid'P is P_✱ (`qancPotidSum`). -/
 theorem q93_36 [Reducibility S] (P : Sym V (.rel k k)) :
     QThm S (imp (P ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (𝐁ₖ⃗ₖ ʻₖ P) fun α => sʻ𝐠𝐞𝐧ʻP =ₖ P✱ₖ̆ₖ ʻʻₖ α)) :=
   qmprIff (qgenAnc (QL.t2_08 _)) (qrelBeg.atUnder (qmemGiven P _)
     ((qmapImg P✱ₖ̆ₖ).ext (Kind.ext_eqR (Arg.isKind _) _)))
-/-- ✱93·37 `⊢ : P ∈ 1 → Cls . ⊃ . C'P = P̆_✱''B⃗'P ∪ p'ᗡ''Pot'P` [✱93·274·36] -/
+/-- ✱93·37 `⊢ : P ∈ 1 → Cls . ⊃ . C'P = P̆_✱''B⃗'P ∪ p'ᗡ''Pot'P` [✱93·274·36] The hint. By the lemmas of ✱93·274 and
+    ✱93·36 (`qgenSplit`, `qgenAnc`). -/
 theorem q93_37 [Reducibility S] (P : Sym V (.rel k k)) :
     QThm S (imp (P ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (𝐂ₖ ʻₖ P) fun α => symDesc (𝐁ₖ⃗ₖ ʻₖ P) fun β => symPot P
       fun lam => α =ₖ P✱ₖ̆ₖ ʻʻₖ β ∪ₖ pʻᗡₖ ʻʻₖ lam)) :=
@@ -871,7 +910,8 @@ theorem qancCdomTest [Reducibility S] {H : QF V} {P : Sym V (.rel k k)}
       qclash (qsubTake (qweak (qweak (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _))))
         (qsyl (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)) (qiffMpr (qmemReferents _ _ _))))
           (qlessNot (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _)))))))
-/-- ✱93·38 `⊢ :. P ∈ 1 → Cls . ⊃ : x ∈ p'ᗡ''Pot'P . ≡ . P⃗_✱'x ⊂ ᗡ'P . x ∈ C'P` -/
+/-- ✱93·38 `⊢ :. P ∈ 1 → Cls . ⊃ : x ∈ p'ᗡ''Pot'P . ≡ . P⃗_✱'x ⊂ ᗡ'P . x ∈ C'P`. PM's Dem. x is in p'ᗡ''Pot'P if it is
+    in C'P and no z of B⃗'P has zP_✱x (`qancCdomTest`). ✱93·36 is not used by itself. -/
 theorem q93_38 [Reducibility S] (P : Sym V (.rel k k)) (x : Sym V k) :
     QThm S (imp (P ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (iff (symPot P fun lam => x ∈ₖ pʻᗡₖ ʻʻₖ lam) (QF.and (symDesc (P✱ₖ⃗ₖ ʻₖ x)
       fun α => symDesc (ᗡₖ ʻₖ P) fun β => α ⊂ₖ β) (symDesc (𝐂ₖ ʻₖ P) fun α => x ∈ₖ α)))) :=
@@ -902,7 +942,8 @@ theorem qancDomTest [Reducibility S] {H : QF V} {P : Sym V (.rel k k)}
   qimpIffTransR (qancCdomTest (qconvOne 𝐂𝐥𝐬ₖ 𝟏ₖ h) x)
     (qandIffCongr (qiffTrans (QThm.mp e (qextSubL _ _ _)) (QThm.mp (qsymEqSymm (qsym33_21 P)) (qextSubR _ _ _)))
       (QThm.mp turn (qextMemCls x _ _)))
-/-- ✱93·381 `⊢ :. P ∈ Cls → 1 . ⊃ : x ∈ p'ᗡ''Pot'P̆ . ≡ . P⃖_✱'x ⊂ D'P . x ∈ C'P` -/
+/-- ✱93·381 `⊢ :. P ∈ Cls → 1 . ⊃ : x ∈ p'ᗡ''Pot'P̆ . ≡ . P⃖_✱'x ⊂ D'P . x ∈ C'P`. PM prints no proof. ✱93·38 for the
+    converse (`qancCdomTest`), with ✱90·132 and ✱33·21. -/
 theorem q93_381 [Reducibility S] (P : Sym V (.rel k k)) (x : Sym V k) :
     QThm S (imp (P ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (iff (symPot P̆ₖ fun lam => x ∈ₖ pʻᗡₖ ʻʻₖ lam) (QF.and (symDesc (P✱ₖ⃖ₖ ʻₖ x)
       fun α => symDesc (𝐃ₖ ʻₖ P) fun β => α ⊂ₖ β) (symDesc (𝐂ₖ ʻₖ P) fun α => x ∈ₖ α)))) :=
@@ -946,7 +987,8 @@ theorem qancCoverAt [Reducibility S] {H : QF V} {P : Sym V (.rel k k)} {x : Sym 
     ((qrelReferents P✱ₖ).at2Under (qrelRelata P✱ₖ) u u (G := fun α β => α ∪ₖ β ⊂ₖ symDomCls P ∩ₖ symCdomCls P)
       (fun β => (qmapUnionL β).ext (qextSubL _)) fun α => (qmapUnionR α).ext (qextSubL _))
 /-- ✱93·382 `⊢ :. P ∈ 1 → 1 . ⊃ : x ∈ p'ᗡ''Pot'P ∩ p'ᗡ''Pot'P̆ . ≡ . P⃗_✱'x ∪ P⃖_✱'x ⊂ D'P ∩ ᗡ'P . x ∈ C'P`
-    [✱93·38·381·261 . ✱90·31·311] -/
+    [✱93·38·381·261 . ✱90·31·311] The hint. By the two tests of ✱93·38 and ✱93·381, x being its own ancestor and
+    descendant. -/
 theorem q93_382 [Reducibility S] (P : Sym V (.rel k k)) (x : Sym V k) :
     QThm S (imp (P ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (iff (symPot P fun lam => symPot P̆ₖ fun ρ => x ∈ₖ pʻᗡₖ ʻʻₖ lam ∩ₖ pʻᗡₖ ʻʻₖ ρ)
       (QF.and (symDesc (P✱ₖ⃗ₖ ʻₖ x) fun α => symDesc (P✱ₖ⃖ₖ ʻₖ x) fun β => symDesc (𝐃ₖ ʻₖ P) fun γ => symDesc
@@ -972,7 +1014,8 @@ theorem q93_382 [Reducibility S] (P : Sym V (.rel k k)) (x : Sym V k) :
          (qweak a))
        (qmprIff (qcomp (q10_11_21 fun _ => qded (qmeetL (qsubTake (qweak u) (qjoinR (QL.t3_27 _ _))))) f)
          (qweak b))))
-/-- ✱93·4 `⊢ : P ∈ 1 → Cls . ᗡ'P ⊂ D'P . ∃!B⃗'P . T ∈ Potid'P . ⊃ . ∃!min⃗_P'ᗡ'T` -/
+/-- ✱93·4 `⊢ : P ∈ 1 → Cls . ᗡ'P ⊂ D'P . ∃!B⃗'P . T ∈ Potid'P . ⊃ . ∃!min⃗_P'ᗡ'T`. PM's Dem. The induction is `qtsInd`
+    on ∃!min⃗_P'ᗡ'T, with the lemma of ✱93·31 for the step. -/
 theorem q93_4 [Reducibility S] (P : Sym V (.rel k k)) (T : Sym V (.rel k k)) :
     QThm S (imp (QF.and (QF.and (QF.and (P ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (ᗡₖ ʻₖ P) fun α => symDesc (𝐃ₖ ʻₖ P)
       fun β => α ⊂ₖ β)) (symDesc (𝐁ₖ⃗ₖ ʻₖ P) fun α => ∃!ₖ α)) (symPotid P fun lam => T ∈ₖ lam))
@@ -999,7 +1042,8 @@ theorem q93_4 [Reducibility S] (P : Sym V (.rel k k)) (T : Sym V (.rel k k)) :
                 (qexOfMem _ _)))
     (qextPut (G := fun α => ∃!ₖ α) qextNonempty (qput (qminFirst P)) b))
     (qminUnder P (qsyl t (qholdsLeft _ _ _)) qextNonempty)
-/-- ✱93·41 `⊢ : P ∈ 1 → Cls . ᗡ'P ⊂ D'P . ∃!B⃗'P . ⊃ . gen'P ∈ Cls ex² excl` [✱93·2·4·25 . ✱84·13 . ✱24·63] -/
+/-- ✱93·41 `⊢ : P ∈ 1 → Cls . ᗡ'P ⊂ D'P . ∃!B⃗'P . ⊃ . gen'P ∈ Cls ex² excl` [✱93·2·4·25 . ✱84·13 . ✱24·63] PM's Dem. By
+    ✱93·4·25 and ✱84·13. That Λ is not a member is had from ✱93·4 by ✱24·54. -/
 theorem q93_41 [Reducibility S] (P : Sym V (.rel k k)) :
     QThm S (imp (QF.and (QF.and (P ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (ᗡₖ ʻₖ P) fun α => symDesc (𝐃ₖ ʻₖ P)
       fun β => α ⊂ₖ β)) (symDesc (𝐁ₖ⃗ₖ ʻₖ P) fun α => ∃!ₖ α)) (𝐠𝐞𝐧ʻP ∈ₖ 𝐂𝐥𝐬𝐞𝐱²𝐞𝐱𝐜𝐥ₖ)) :=
@@ -1025,15 +1069,17 @@ theorem qallPowHer [Reducibility S] {H : QF V} {P : Sym V (.rel k k)} (g : QThm 
         (qcdomOut (qallPowId (qweak (qweak (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _))))
           (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _))) fun _ =>
           qcdomHas (qprodIn (QL.t3_27 _ _) (qweak (qweak (qweak (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)))))))
-/-- ✱93·412 `⊢ . P̆''p'ᗡ''Pot'P ⊂ p'ᗡ''Pot'P`. P has the premise that some φ! gives it, which PM does not print
-    (`not_qthm_star93_412_without_given`). -/
+/-- ✱93·412 `⊢ . P̆''p'ᗡ''Pot'P ⊂ p'ᗡ''Pot'P`. PM's Dem. A member of P̆''p'ᗡ''Pot'P is one step on from a member of
+    every ᗡ'T, and ᗡ'(T | P) is in ᗡ'T by exchange (`qpotFactor`). P has the premise that some φ! gives it, which PM
+    does not print (`not_qthm_star93_412_without_given`). -/
 theorem q93_412 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
     QThm S (symPot P fun lam => symPot P fun ρ => P̆ₖ ʻʻₖ pʻᗡₖ ʻʻₖ lam ⊂ₖ pʻᗡₖ ʻʻₖ ρ) :=
   QThm.mp (QThm.mp hP (qallPowHer (QL.t2_08 _))) (qiffMpr ((qpotIs hP).at2 (qpotIs hP)
     (G := fun lam ρ => P̆ₖ ʻʻₖ pʻᗡₖ ʻʻₖ lam ⊂ₖ pʻᗡₖ ʻʻₖ ρ)
     (fun _ => ((qmapImg P̆ₖ).comp (KMap.comp qproductCongr (qmapImg ᗡₖ))).ext (qextSubL _))
       fun _ => (KMap.comp qproductCongr (qmapImg ᗡₖ)).ext (qextSubR _)))
-/-- ✱93·42 `⊢ : P ∈ 1 → Cls . ⊃ . P̆''p'ᗡ''Pot'P = p'ᗡ''Pot'P` -/
+/-- ✱93·42 `⊢ : P ∈ 1 → Cls . ⊃ . P̆''p'ᗡ''Pot'P = p'ᗡ''Pot'P`. PM's Dem. y ∈ ᗡ'(T | P) gives a z with zPy, and P ∈ 1 →
+    Cls makes z the x of the hypothesis (`qoneOut`). -/
 theorem q93_42 [Reducibility S] (P : Sym V (.rel k k)) :
     QThm S (imp (P ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symPot P fun lam => symPot P fun ρ => P̆ₖ ʻʻₖ pʻᗡₖ ʻʻₖ lam =ₖ pʻᗡₖ ʻʻₖ ρ)) :=
   let D := pʻᗡₖ ʻʻₖ symPotCls P
@@ -1057,8 +1103,9 @@ theorem q93_42 [Reducibility S] (P : Sym V (.rel k k)) :
   qmprIff e (qimpIffTrans (qdescIffUnder _ fun _ =>
     qpotUnder g ((KMap.comp qproductCongr (qmapImg ᗡₖ)).ext (Kind.ext_eqR (Arg.isKind _) _)))
     (qpotUnder g (((qmapImg P̆ₖ).comp (KMap.comp qproductCongr (qmapImg ᗡₖ))).ext (Kind.ext_eqL (Arg.isKind _) _))))
-/-- ✱93·431 `⊢ . p'ᗡ''Pot'P = p'ᗡ''| P''Pot'P`. P has the premise that some φ! gives it, which PM does not print
-    (`not_qthm_star93_431_without_given`). -/
+/-- ✱93·431 `⊢ . p'ᗡ''Pot'P = p'ᗡ''| P''Pot'P`. PM's Dem. The powers of P are P and the relations T | P, and ᗡ'(T | P)
+    is in ᗡ'P by ✱91·3, so that ᗡ'P may be left out (✱91·283, ✱40·14). P has the premise that some φ! gives it, which PM
+    does not print (`not_qthm_star93_431_without_given`). -/
 theorem q93_431 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
     QThm S (symPot P fun lam => symPot P fun ρ => pʻᗡₖ ʻʻₖ lam =ₖ pʻᗡₖ ʻʻₖ symProdR P ʻʻₖ ρ) :=
   have a := qpotIs hP
@@ -1096,8 +1143,9 @@ theorem qrefPower [Reducibility S] {H : QF V} {P T : Sym V (.rel k k)}
           (qtsCommute (QL.t3_27 _ _) (qweak (qweak e)) (qput r)) (qsyl (QL.t3_27 _ _) (q91_2 P T _)))
         (qancSelf (qweak (qsyl g (qfieldAll (qrelProdR P) _))))))
       (qiffSymm (qmemReferents _ _ _)))
-/-- ✱93·5 `⊢ : T ∈ Potid'P . ⊃ . P⃗_ts'T = P⃗_st'T = T |''Potid'P = | T''Potid'P`. PM prints ✱93·5 to ✱93·56 "without
-    proof, merely for the sake of their intrinsic interest" (p. 616). -/
+/-- ✱93·5 `⊢ : T ∈ Potid'P . ⊃ . P⃗_ts'T = P⃗_st'T = T |''Potid'P = | T''Potid'P`. PM prints no proof. By induction on
+    both sides (`qtsImageId`), with ✱91·34. PM prints ✱93·5 to ✱93·56 "without proof, merely for the sake of their
+    intrinsic interest" (p. 616). -/
 theorem q93_5 [Reducibility S] (P : Sym V (.rel k k)) (T : Sym V (.rel k k)) :
     QThm S (imp (symPotid P fun lam => T ∈ₖ lam) (QF.and (QF.and (symDesc (P₍ₜₛ₎ₖ⃗ₖ ʻₖ T) fun lam => symDesc
       (P₍ₛₜ₎ₖ⃗ₖ ʻₖ T) fun ρ => lam =ₖ ρ) (symDesc (P₍ₛₜ₎ₖ⃗ₖ ʻₖ T) fun lam => symPotid P
@@ -1138,7 +1186,8 @@ theorem qpowerRange [Reducibility S] {H : QF V} {P T : Sym V (.rel k k)}
   qcomp (qmpIff a (qpotUnder t (qextSubL _))) (q10_11_21 fun τ => qded
     (qmpIff (qsyl (qcomp (qweak h) (qsyl (QL.t3_27 _ _) (qiffMp (qmemReferents _ _ _)))) (q91_43 P T _))
       (qpotUnder (qweak g) (qextMemCls (Arg.app (.rel k k) τ)))))
-/-- ✱93·51 `⊢ : T ∈ Pot'P . ⊃ . Pot'T ⊂ P⃗_ts'T ⊂ Pot'P`. The chain is the product of its two links. -/
+/-- ✱93·51 `⊢ : T ∈ Pot'P . ⊃ . Pot'T ⊂ P⃗_ts'T ⊂ Pot'P`. PM prints no proof. The first inclusion by ✱91·241·2
+    (`qpotSub`), the second by ✱91·43. The chain is the product of its two links. -/
 theorem q93_51 [Reducibility S] (P : Sym V (.rel k k)) (T : Sym V (.rel k k)) :
     QThm S (imp (symPot P fun lam => T ∈ₖ lam) (QF.and (symPot T fun lam => symDesc (P₍ₜₛ₎ₖ⃗ₖ ʻₖ T)
       fun ρ => lam ⊂ₖ ρ) (symDesc (P₍ₜₛ₎ₖ⃗ₖ ʻₖ T) fun lam => symPot P fun ρ => lam ⊂ₖ ρ))) :=
@@ -1185,7 +1234,8 @@ theorem qallPowLift [Reducibility S] {H : QF V} {P T : Sym V (.rel k k)} {x : Sy
           (qsyl (qcomp (qweak (qweak u)) (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _))) (q91_34 P U N))
         qsubTake (qput (qprodCdomIn N U)) (qeqTake (qsyl e (qkfunCdom.2 _ _))
           (qallPowTake (qweak (qweak (qweak m))) (qpotIn (qweak (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _))))))
-/-- ✱93·52 `⊢ : T ∈ Pot'P . ⊃ . p'ᗡ''Pot'T = p'ᗡ''P⃗_ts'T = p'ᗡ''Pot'P` -/
+/-- ✱93·52 `⊢ : T ∈ Pot'P . ⊃ . p'ᗡ''Pot'T = p'ᗡ''P⃗_ts'T = p'ᗡ''Pot'P`. PM prints no proof. A power of T is reached
+    from every power of P (`qtsFactor`), with ✱91·34 and ✱40·16. -/
 theorem q93_52 [Reducibility S] (P : Sym V (.rel k k)) (T : Sym V (.rel k k)) :
     QThm S (imp (symPot P fun lam => T ∈ₖ lam) (QF.and (symPot T fun lam => symDesc (P₍ₜₛ₎ₖ⃗ₖ ʻₖ T)
       fun ρ => pʻᗡₖ ʻʻₖ lam =ₖ pʻᗡₖ ʻʻₖ ρ) (symDesc (P₍ₜₛ₎ₖ⃗ₖ ʻₖ T) fun lam => symPot P
@@ -1216,13 +1266,15 @@ theorem qloopPowers [Reducibility S] {H : QF V} {P T : Sym V (.rel k k)} {x : Sy
   qallPowLift t (qallPowMake (qsyl r (qholdsGivenM _ _ _)) (qsyl r (qholdsLeft _ _ _)) fun _ =>
     qcdomHas (qtsInd (φ := fun U => symHolds x U x) (qextHoldsAny x x) (qpotOut (QL.t3_27 _ _))
       (fun _ => qprodIn (QL.t3_27 _ _) (qweak (qweak r))) (qweak r)))
-/-- ✱93·53 `⊢ : S, T ∈ Pot'P . xSx . ⊃ . (∃y) . y(S | T)x` -/
+/-- ✱93·53 `⊢ : S, T ∈ Pot'P . xSx . ⊃ . (∃y) . y(S | T)x`. PM prints no proof. S | T is a power by ✱91·343, and x is in
+    the converse domain of every power if xSx (`qloopPowers`). -/
 theorem q93_53 [Reducibility S] (P : Sym V (.rel k k)) (T U : Sym V (.rel k k)) (x : Sym V k) :
     QThm S (imp (QF.and (QF.and (symPot P fun lam => T ∈ₖ lam) (symPot P fun lam => U ∈ₖ lam))
       (symHolds x T x)) (symEx fun y => symHolds y (T ❘ₖ U) x)) :=
   qsyl (qallPowTake (qloopPowers (qsyl (QL.t3_26 _ _) (QL.t3_26 _ _)) (QL.t3_27 _ _))
     (qsyl (QL.t3_26 _ _) (q91_343 P T U))) (qiffMp (qsym33_131 _ _))
-/-- ✱93·54 `⊢ : S ∈ Pot'P . xSx . ⊃ . x ∈ p'ᗡ''Pot'P` -/
+/-- ✱93·54 `⊢ : S ∈ Pot'P . xSx . ⊃ . x ∈ p'ᗡ''Pot'P`. PM prints no proof. xTx holds for every power T of S, by
+    induction; so x is in p'ᗡ''Pot'S, and the lemma of ✱93·52 takes that to the powers of P (`qallPowLift`). -/
 theorem q93_54 [Reducibility S] (P : Sym V (.rel k k)) (T : Sym V (.rel k k)) (x : Sym V k) :
     QThm S (imp (QF.and (symPot P fun lam => T ∈ₖ lam) (symHolds x T x))
       (symPot P fun lam => x ∈ₖ pʻᗡₖ ʻʻₖ lam)) :=
@@ -1236,7 +1288,8 @@ theorem qloopAt [Reducibility S] {H : QF V} {P : Sym V (.rel k k)} {x : Sym V k}
       (qsyl (qrMeetR (QL.t3_27 _ _)) (qiffMp (q50_1 _ _))) (qrMeetL (QL.t3_27 _ _)))
     (qextGet (G := fun y => symHolds y P₍ₚₒ₎ₖ x) (qextHoldsL _ _)
       (qsyl (qrMeetR (QL.t3_27 _ _)) (qiffMp (q50_1 _ _))) (qrMeetL (QL.t3_27 _ _)))
-/-- ✱93·55 `⊢ . C'(P_po ∩̇ I) ⊂ p'ᗡ''Pot'P`. P has the premise that some φ! gives it, which PM does not print
+/-- ✱93·55 `⊢ . C'(P_po ∩̇ I) ⊂ p'ᗡ''Pot'P`. PM prints no proof. xP_pox gives a power with xTx (`qrpoAt`), and then
+    `qloopPowers`. P has the premise that some φ! gives it, which PM does not print
     (`not_qthm_star93_55_without_given`). -/
 theorem q93_55 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
     QThm S (symDesc (𝐂ₖ ʻₖ (P₍ₚₒ₎ₖ ∩̇ₖ 𝐈ₖ)) fun α => symPot P fun lam => α ⊂ₖ pʻᗡₖ ʻʻₖ lam) :=
@@ -1244,7 +1297,8 @@ theorem q93_55 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)
     qloopPowers (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _)) (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)))
     (qiffMpr ((qrelField.is (qgivenRInter _ _)).at2 (qpotIs hP) (G := fun α lam => α ⊂ₖ pʻᗡₖ ʻʻₖ lam)
       (fun _ => qextSubL _) fun α => (KMap.comp qproductCongr (qmapImg ᗡₖ)).ext (qextSubR α)))
-/-- ✱93·56 `⊢ : ∃̇!(P_po ∩̇ I) . ⊃ . ∃!p'ᗡ''Pot'P` -/
+/-- ✱93·56 `⊢ : ∃̇!(P_po ∩̇ I) . ⊃ . ∃!p'ᗡ''Pot'P`. PM prints no proof. From ✱93·54 at a point and a power that ✱33·24
+    and the definition of P_po give. -/
 theorem q93_56 [Reducibility S] (P : Sym V (.rel k k)) :
     QThm S (imp (∃̇!ₖ (P₍ₚₒ₎ₖ ∩̇ₖ 𝐈ₖ)) (symPot P fun lam => ∃!ₖ (pʻᗡₖ ʻʻₖ lam))) :=
   qexOut (qiffMpr (qsym33_24 _)) fun φ =>
