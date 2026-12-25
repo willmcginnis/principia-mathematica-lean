@@ -217,7 +217,8 @@ Four pages are about types:
 - [docs/TYPE_INDICES.md](docs/TYPE_INDICES.md): PM writes t²'x for t't'x and t₂'κ for t₁'t₁'κ, and on p. 421 states without proof the
   law tᵐ'tⁿ'κ = tᵐ⁺ⁿ'κ, with suffixes counted as negative indices. Lean proves it for all indices: wherever the identity can be read,
   it is a theorem, under conditions on the values of the letters that the page states. The two sides do not always ask the same of
-  κ, and the page says when one may be put for the other.
+  κ, and the page says when one may be put for the other. It also says which rows with ι, s and Cl in them, such as Cl't₁'κ, are
+  still types.
 
 What comes next is in the [roadmap](#roadmap) below and in [docs/ROADMAP.md](docs/ROADMAP.md).
 
