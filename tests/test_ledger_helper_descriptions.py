@@ -165,17 +165,24 @@ CONDITIONS = [
 READ = set("""
     KIs.eq KIs.eqL KIs.eqR KIs.outL KRel.partDown KRel.partJoin KRel.partJoinIn KRel.partNone KRel.partOnly
     KRel.partSelf Kind.IsKind.descPut Kind.qimpAll Kind.qimpAndIffCongr Kind.qimpEx qacrossAt qandCongrL
-    qandIffCongr qandMono qapartLess qapartSame qbackAt qbackFn qbackLim qbothOfCdom qbothOfDom qcaseIn qcdomOver
-    qcdomPut qchainAbove qchainApart qchainBack qchainCover qchainDom qchainLeast qchainNone qchainPut qchainRest
-    qchainSim qchainSmaller qchainTurn qchainWhole qcomp qconvOne qcorrImgL qcorrImgR qcorrIn qcorrL qcorrOne
-    qcorrSubL qcorrTurn qcoupleMono qdisjointOf qdomOver qdomOverAny qdomPut qdomsSim qepsOne qexDivers qfourCases
-    qiffNeg qimgBeyond qimgCorr qimgCorrIn qimgIn qimgNullOff qimgReturn qimgReturnSub qimgSubCdom qimgSubDom
-    qimpIffCongr qimpIffTrans qimpIffTransL qimpIffTransR qimpImpTrans qinterAll qinvUnit qlimAll qlimAllDom
-    qlimCorr qlimCorrDom qlimOneOne qlimOneOneDom qlimSim qlimSimDom qmpIff qmprIff qnegUnder qnullPut qoneBoth
-    qoneClsSub qoneClsSubR qoneGives qoneGivesR qoneL qoneR qonlyFirst qorIffCongr qparCorr qparLeft qparRight
-    qpartAt qprodPutR qprodReturn qprodReturnAll qprodSubCdom qput qrlSubsets qsameImg qsameImgIff qsameSides
-    qsameSub qsidedJoin qsidedLinks qsimOf qsubBothPut qsubMeet qsubOfEq qsubTrans qsumCorr qsym24_411 qsym24_48
-    qsym33_18 qsymEqSymm qthreeOfFour qturnUnder qunderBoth qunionAll
+    qandIffCongr qandMono qapartLess qapartSame qapartSub qbackAt qbackFn qbackLim qbothOfCdom qbothOfDom qcaseIn
+    qcases qcdomOver qcdomPut qchainAbove qchainApart qchainBack qchainCover qchainDom qchainLeast qchainNone
+    qchainPut qchainRest qchainSim qchainSmaller qchainTurn qchainWhole qclash qcomp qconvOne qcorrImgL qcorrImgR
+    qcorrIn qcorrL qcorrOne qcorrSubL qcorrTurn qcoupleMono qdescHas qdescHasOut qdisjointOf qdomOver qdomOverAny
+    qdomPut qdomsIn qdomsSim qepsOne qexDivers qfourCases qhalf qhalfR qiffIn qiffNeg qimgBeyond qimgCorr qimgCorrIn
+    qimgIn qimgNullOff qimgReturn qimgReturnSub qimgSubCdom qimgSubDom qimpIffCongr qimpIffTrans qimpIffTransL
+    qimpIffTransR qimpImpTrans qinterAll qinvUnit qjoinL qjoinOut qjoinR qjoinedIn qlessBack qlessIn qlessSum
+    qlimAll qlimAllDom qlimCdom qlimCorr qlimCorrDom qlimL qlimOneOne qlimOneOneDom qlimOther qlimShort qlimSim
+    qlimSimDom qmpIff qmprIff qnegUnder qnullPut qoneBoth qoneClsSub qoneClsSubR qoneGives qoneGivesR qoneL qoneR
+    qonlyFirst qorIffCongr qparCorr qparLeft qparRight qpartAt qprodPutR qprodReturn qprodReturnAll qprodSubCdom
+    qput qrJoinL qrJoinR qrSubTake qrefute qrlSubsets qsameImg qsameImgIff qsameSides qsameSub qselsAdd qselsApart
+    qselsArg qselsArgSub qselsAtDom qselsBack qselsBackR qselsCdom qselsDomEq qselsDrop qselsFromDom qselsGivenCls
+    qselsGivenRel qselsHalf qselsIsLim qselsIsPair qselsLess qselsLessValue qselsLim qselsMake qselsMany
+    qselsMeetOne qselsMinus qselsMove qselsOfCls qselsOne qselsOver qselsPair qselsPart qselsRest qselsSame
+    qselsSplit qselsSub qselsSum qselsSumOf qselsTurn qselsTwoHas qselsTwoIs qselsTwoOut qselsUnitOut qselsValue
+    qselsValueIs qselsViaIn qselsViaMem qselsViaOut qselsWhole qsidedJoin qsidedLinks qsimOf qsubBothPut qsubMeet
+    qsubOfEq qsubTrans qsumCorr qsumLess qsym24_411 qsym24_48 qsym33_18 qsymEqSymm qthreeOfFour qturnUnder
+    qunderBoth qunionAll
 """.split())
 
 
