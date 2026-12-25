@@ -660,6 +660,24 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
     (D'R) ↿ P ↾ κ (`qselsIsLim`).
   - ✱81·23 has the authors' correction. Eight of the 18 have a condition on two or three letters, and each letter has a counter-model
     without it.
+- `PM/KindProductSteps.lean` and `PM/KindProductMaps.lean`: for ✱82, relative products and images under a hypothesis.
+- `PM/Star82.lean`: all 32 numbered propositions of ✱82, on selections from P | Q. It defines no sign of PM's.
+  - ✱82·23, ✱82·231, ✱82·41 and ✱82·411 are false as printed. They are stated with 1 → 1 for Cls → 1, and `check_star82_23_as_printed` and
+    three theorems like it refute the printed forms.
+  - 27 of the 32 have a condition on one or two letters, and each letter has a counter-model without it.
+- `PM/KindTypeClasses.lean`: t'x, t₀'α, t₁'κ and t₁₀'α (✱63·01, ✱63·02, ✱63·03 and ✱64·021), for ✱83·8 and ✱83·81. It has no proposition of ✱63
+  or ✱64.
+- `PM/KindSelectedClasses.lean`: for ✱83, classes and domains under a hypothesis.
+- `PM/Star83.lean`: all 54 numbered propositions of ✱83, on ∈_Δ'κ. It defines no sign of PM's.
+  - ✱83·54, ✱83·56, ✱83·57 and ✱83·73 hold without their factor κ ∩ λ = Λ (`check_star83_54_without_factor` and the like).
+  - 27 of the 54 have a condition on one or two letters, and each letter has a counter-model without it.
+- `PM/KindExclusiveImages.lean`: for ✱84, membership and images under a hypothesis.
+- `PM/Star84.lean`: Cls² excl, Cl excl'γ and Cls ex² excl (✱84·01, ✱84·02 and ✱84·03), and all 50 numbered propositions of ✱84. ✱84·422 has the
+  correction of the second edition. 20 of the 50 have a condition on one or two letters, and each letter has a counter-model without it.
+- `PM/KindRelationSums.lean`, `PM/KindCoupleClasses.lean` and `PM/KindSubclassSelections.lean`: for ✱85, the sums ṡ'λ of classes of relations, classes
+  and relations that nothing gives, and classes of referents.
+- `PM/Star85.lean`: P ↧ y (✱85·5) and all 46 numbered propositions of ✱85. ✱85·72 is false as printed, and is stated with λ for the first β
+  (`check_star85_72_as_printed`). 27 of the 46 have a condition on one or two letters, and each letter has a counter-model without it.
 - `PM/Trap.lean`: two degenerate variable families at which every formula is a theorem
   ([SEMANTICS.md](SEMANTICS.md)), with ✱12·1, and at the one-element family also with comprehension alone
   (`trap_unit_compr`).

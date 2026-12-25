@@ -40,7 +40,7 @@ it combines with `replay2_ledger.json`.
 ## Glue
 
 `glue` is a separate field of the ✱11, ✱13, ✱14, ✱20, ✱21, ✱22, ✱23, ✱24, ✱25, ✱30–✱38, ✱40–✱43,
-✱50–✱56, ✱60–✱62, ✱70–✱74, ✱80 and ✱81 ledgers. It leaves `fidelity` unchanged and lists the propositions a proof uses only for structural
+✱50–✱56, ✱60–✱62, ✱70–✱74 and ✱80–✱85 ledgers. It leaves `fidelity` unchanged and lists the propositions a proof uses only for structural
 moves PM leaves unstated, each with its kind (`glue_kind`):
 
 - **`chain`**: joining the lines of a displayed chain. These are the `Trans` instances of `PM/Chain.lean`:
@@ -85,8 +85,8 @@ same Lean statement as the line before, and the proof uses nothing for it. Such 
 definition itself (✱14·01) is listed in `cited_used` only where the proof states or uses the Lean
 declaration that realizes it (`QF.desc`).
 
-`Checks/LedgerCheck.lean` applies these rules to every row of the ledgers of ✱11–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70–✱74,
-✱80 and ✱81, and of ✱9's own ledger, in both directions: each proposition a proof uses is listed in its row, and each proposition a row
+`Checks/LedgerCheck.lean` applies these rules to every row of the ledgers of ✱11–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70–✱74 and
+✱80–✱85, and of ✱9's own ledger, in both directions: each proposition a proof uses is listed in its row, and each proposition a row
 claims as used (`cited_used`, `extra_used`, `glue`) is used by its proof, through helpers; a definition counts as used where its
 realizing declaration is referenced, and ✱1·2–✱1·6, ✱10·1, ✱10·11, ✱10·12, ✱12·1, ✱12·11 and the rule (✱1·1, ✱1·11) where their
 constructor is applied. A row lists ✱3·26 or ✱3·27 as extra or glue only if its proof uses it in one of the listed ways. The ✱2–✱5
@@ -140,6 +140,10 @@ release 12.0.0 (`python3 data/fidelity_counts.py`).
 | ✱74 (86) | 5 / 81 | 5 / 81 | 5 / 81 |
 | ✱80 (75) | 1 / 74 | 1 / 74 | 1 / 74 |
 | ✱81 (18) | 0 / 18 | 0 / 18 | 0 / 18 |
+| ✱82 (32) | 0 / 32 | 0 / 32 | 0 / 32 |
+| ✱83 (54) | 7 / 47 | 7 / 47 | 7 / 47 |
+| ✱84 (50) | 0 / 50 | 0 / 50 | 0 / 50 |
+| ✱85 (46) | 0 / 46 | 0 / 46 | 0 / 46 |
 
 - ✱11 is counted without its four numbered rules (✱11·07, ✱11·11, ✱11·13, ✱11·311). ✱20 and ✱21 are
   counted without their two rules each (✱20·62, ✱20·633, ✱21·62, ✱21·633, all `pm-lines`).
@@ -179,7 +183,7 @@ release 12.0.0 (`python3 data/fidelity_counts.py`).
   exchanges the factors of the hypothesis (✱3·22).
 - In ✱72 the three counts agree. In ✱73 the last column differs from the recorded one at ✱73·27, whose only extra does the same.
 - In ✱74 the three counts agree.
-- In ✱80 and ✱81 the three counts agree.
+- In ✱80 to ✱85 the three counts agree.
 
 ## By chapter
 
@@ -863,14 +867,50 @@ P_Δ'κ as that class, and not as it stands; the rows name each. Larger departur
 
 In ✱81·23 the Dem. is followed with R'y for R⃗'y in line (2) too, as the authors correct it.
 
-Of the propositions of ✱80, 37 have a condition that PM does not print, and of those of ✱81 eight
-([below](#conditions-that-pm-does-not-print)). No proof of a numbered proposition of ✱80 or ✱81 takes a variable that the formula does
-not show.
+**✱82** (32 propositions; `star82_ledger.json`), as recorded: 0 / 32. PM gives 19 a Dem. and 13 a hint. Most of the proofs, as in
+✱80, use an earlier proposition by its lines, under the hypothesis. Larger departures:
+- ✱82·23, ✱82·231, ✱82·24, ✱82·241 and ✱82·41: at couples and their middle terms, where PM has identities of relations.
+- ✱82·272, ✱82·291: not from ✱82·27, but by ✱74·3 and the lines of ✱82·26.
+- ✱82·32: D'(M | Q ↾ λ) is D'M for each M, so that the two classes of domains are one image. PM shows two inclusions.
+- ✱82·33: from ✱82·291 as ✱82·32 is from ✱82·271. PM applies ✱82·32 to some λ for which κ = Q''λ. ✱82·52 has Q̆''κ for the λ of the Dem.
+- ✱82·43: from ✱82·42, and from ✱82·27 with T | P for P and Cnv'(Q ↾ λ) for Q. PM uses ✱82·27 for λ ↿ Q̆ first.
+- ✱82·53: with ✱81·3 for ✱81·31, each of the two classes of domains being the one that ✱81·3 gives.
+
+**✱83** (54 propositions; `star83_ledger.json`), as recorded: 7 / 47. PM gives 23 a Dem. and 31 a hint. The seven rows that are
+`pm-lines` are ✱83·1, ✱83·22, ✱83·23, ✱83·25, ✱83·3, ✱83·31 and ✱83·902, each a proposition of ✱80 at ∈. Larger departures:
+- ✱83·11, ✱83·14, ✱83·26, ✱83·42, ✱83·71 and ✱83·903: not from the proposition that PM names, but from one of ✱80 or a lemma on κ ⊂ 1.
+- ✱83·43 and ✱83·72: ῐ ↾ κ is a selection from κ, and each selection is ῐ ↾ κ. PM has the two from ✱83·42 and ✱83·43.
+- ✱83·54: by ✱80·65 with ῐ ↾ λ as a selection from 1 ∩ λ, so that nothing is asked of λ.
+- ✱83·55, ✱83·56 and ✱83·57: S and M are limited to κ. PM takes them apart by ✱80·66 and ∸.
+- ✱83·64 and ✱83·641: the halves apart, and κ ∩ λ = Λ from ∃!∈_Δ'κ in ✱83·641, where PM takes two cases by ✱53·25.
+- ✱83·73: from ✱83·64. PM goes by ✱83·56.
+- ✱83·8 and ✱83·81: the class t₁₀'κ is made of a class and its complement, and so has every relation of the type for a member. PM goes by
+  propositions of ✱63 and ✱64, which are not proved here.
+
+**✱84** (50 propositions; `star84_ledger.json`), as recorded: 0 / 50. PM gives 21 a Dem. and 29 a hint. Larger departures:
+- ✱84·135, ✱84·14 and ✱84·43: the halves apart, where PM has a chain of equivalences.
+- ✱84·23: two members of ι'α are both α (✱84·11). PM takes it from ✱84·21.
+- ✱84·3 and ✱84·41: by the lines of ✱81·1 and ✱81·21, which have a premise on κ. Under the hypothesis κ is given.
+- ✱84·5, ✱84·51, ✱84·521 and ✱84·522: at a common member of two classes R⃗'y, by ✱84·14. PM goes by ✱84·11, ✱84·134 and ✱74·62.
+- ✱84·55: a common member of P_Δ'α and P_Δ'β has both α and β for its converse domain. PM goes by ✱80·82.
+
+**✱85** (46 propositions; `star85_ledger.json`), as recorded: 0 / 46. PM gives 28 a Dem. and 18 a hint. Larger departures:
+- ✱85·11: at each class, by the lines of ✱82·23, ✱82·231 and ✱82·2. PM takes it from ✱82·32.
+- ✱85·22: the parts of PM's Dem., had at values. That one λ has one M ↾ α is had from the converse domain of a common member.
+- ✱85·243 to ✱85·25: at couples of ṡ'D'X and their relata. PM goes by ✱72·32, ✱50·17 and ✱41·44.
+- ✱85·31: that M'z = N'z is had by Q ⪽ Q' and Q' ⪽ Q for the two values. ✱85·32, ✱85·33 and ✱85·34 come from it by one lemma.
+- ✱85·56: ✱85·55 at P ⊍ Λ̇ and α ∪ Λ, which predicative functions give, so that nothing is asked of P and α.
+- ✱85·601: ∈↧ ∈ Cls → 1 is had at α = Λ from ✱24·51. PM goes by ✱73·47.
+- ✱85·72: PM's Dem., with (S''λ) ↿ S in lines (3) and (4), as in the statement.
+
+Of the propositions of ✱80, 37 have a condition that PM does not print, of those of ✱81 eight, of those of ✱82 and ✱83 27 each, of those
+of ✱84 20 and of those of ✱85 27 ([below](#conditions-that-pm-does-not-print)). No proof of a numbered proposition of ✱80 to ✱85 takes a
+variable that the formula does not show.
 
 **Where the print is unclear,** the docstring says so. For example, ✱14·144 and ✱14·145 cite ✱14·111 where
 the unmarked form is ✱14·112, and ✱14·272 cites ✱10·414 for a ✱10·271 step. [ARCHITECTURE.md](ARCHITECTURE.md)
 lists such places for some files, and [What the proofs found in the text](#what-the-proofs-found-in-the-text)
-those of ✱30–✱43, ✱50–✱56, ✱60–✱62, ✱70–✱74, ✱80 and ✱81.
+those of ✱30–✱43, ✱50–✱56, ✱60–✱62, ✱70–✱74 and ✱80–✱85.
 
 ## Conditions that PM does not print
 
@@ -908,7 +948,9 @@ those of ✱70 and ✱71.
 
 Of the 86 propositions of ✱74, 30 have one. They come after those of ✱72 and ✱73.
 
-Of the 93 propositions of ✱80 and ✱81, 45 have one. They come last.
+Of the 93 propositions of ✱80 and ✱81, 45 have one. They come after those of ✱74.
+
+Of the 182 propositions of ✱82 to ✱85, 101 have one. They come last.
 
 **✱22 and ✱23.** ✱22·94, ✱22·95, ✱23·94 and ✱23·95 have the premise that f, a function of a class or of a relation, is
 extensional (`ClsExt`, `RelExt`).
@@ -1361,6 +1403,50 @@ builds, if their members are classes of terms.
 
 For relations between terms and classes of terms, `check_star80_terms` has ✱80·12, ✱80·14 and ✱80·53 without the conditions, and
 ✱80·84 with the one on κ, and `check_star81_terms` has ✱81·21 and ✱81·22 without them.
+
+**✱82 to ✱85.** 27 of the 32 propositions of ✱82 have a condition on a letter, on 44 letters in all; 27 of the 54 of ✱83, on 34; 20 of
+the 50 of ✱84, on 28; and 27 of the 46 of ✱85, on 38: that some predicative function gives a class, a relation or a term. So 101 of the
+182 have one. In the other 81 nothing is asked of any letter. For each of the 144 letters there is a counter-model, for every system on the
+variables of one model, named as those of ✱80 are.
+
+Where the letters stand for terms, classes of terms and relations between terms, each condition is a theorem, and the proposition
+holds as printed. In 47 of the 101 a letter is a class of classes at every type (κ and λ in ✱83; κ, λ, γ and δ in ✱84; κ, and the λ of ✱85·45
+and ✱85·7 to ✱85·71, in ✱85). There the condition is proved for the classes that `ClsExpr` builds, if their members are classes of terms.
+In ✱83·27, ✱83·271 and ✱85·11 a letter is a relation of things to classes at every type.
+
+| Proposition | Letter | What fails without the condition |
+|---|---|---|
+| ✱82·23, ✱82·231, ✱82·24, ✱82·25, ✱82·251, ✱82·26, ✱82·261, ✱82·27, ✱82·271, ✱82·272, ✱82·28, ✱82·29, ✱82·291, ✱82·32, ✱82·33, ✱82·45, ✱82·5, ✱82·51, ✱82·52 | P | for Q = R = Λ̇, κ = λ = Λ the hypothesis holds, and in ✱82·26, ✱82·261 and ✱82·28 the left member of the equivalence too; the rest, which is about P_Δ'κ or P_Δ'Q''λ, asserts it |
+| ✱82·4, ✱82·41, ✱82·411, ✱82·42, ✱82·43 | P | for T = Λ̇ and λ = Λ, and Λ and Λ̇ for the other letters, the hypothesis holds, in ✱82·41 that of the first factor; the consequent, which is about P_Δ'λ, asserts it |
+| ✱82·53 | P, R | for Λ̇ in the place of the other relations and κ = Λ the hypothesis holds; the consequent, which is about P_Δ'κ and R_Δ'κ, asserts it |
+| ✱82·24, ✱82·25, ✱82·26, ✱82·27 | κ | for P = Q = R = Λ̇ and λ = Λ the hypothesis holds if none gives κ; the rest asserts it |
+| ✱82·21, ✱82·221, ✱82·261, ✱82·271, ✱82·28, ✱82·29, ✱82·32, ✱82·4, ✱82·411, ✱82·42, ✱82·43, ✱82·45, ✱82·5, ✱82·51 | λ | for Λ̇ in the place of the relations and κ = Λ the hypothesis holds if none gives λ; the rest, which is about a selection from λ, asserts it |
+| ✱83·27, ✱83·271 | R | the right member of the equivalence holds if none gives R; the left asserts it |
+| ✱83·4, ✱83·41, ✱83·7, ✱83·71, ✱84·23 | α | the proposition is about ι'α and has no hypothesis, and so asserts it |
+| ✱83·12, ✱83·58, ✱83·8, ✱83·81, ✱85·61 | κ | the proposition is about ∈_Δ'κ and has no hypothesis, and so asserts it |
+| ✱83·13, ✱83·43, ✱83·44, ✱83·72 | κ | the hypothesis, in ✱83·13 for Q = Λ̇, holds if none gives κ; the consequent, which is about ∈_Δ'κ, asserts it |
+| ✱83·3, ✱83·31, ✱83·63, ✱83·64, ✱83·641, ✱83·65, ✱83·902 | κ, λ | with Λ for the other class, and Λ and Λ̇ for the remaining letters, the hypothesis, or one member of the equivalence, holds if none gives the letter; the rest, which is about a selection from it, asserts it |
+| ✱83·55, ✱83·56, ✱83·57, ✱83·73, ✱83·74, ✱85·45 | κ | for λ = Λ the hypothesis holds if none gives κ; in ✱83·56 and ✱83·73 the class on the left has then the member Λ̇ or Λ, and to be a member of the class on the right asserts it; in the others the consequent is about ∈_Δ'κ |
+| ✱83·904, ✱84·61 | κ | κ ∪ ι'β = ι'β if none gives κ, and so, for β = V in ✱83·904 and β = Λ in ✱84·61, the left member holds; the right asserts it |
+| ✱84·1, ✱84·11, ✱84·12, ✱84·121, ✱84·131, ✱84·132, ✱84·133, ✱84·134, ✱84·135, ✱84·14, ✱84·59, ✱84·6 | κ | the member of the equivalence that says what holds of the members of κ is true if none gives κ, with Λ for the other letters; the other member, κ ∈ Cls² excl or the like, asserts it |
+| ✱84·242, ✱84·411 | κ | the hypothesis holds if none gives κ; the consequent asserts it |
+| ✱84·12, ✱84·121, ✱84·28 | γ; δ | for κ = Λ the right member, or the hypothesis, holds; the rest, which is about Cl excl'γ or Cl excl'δ, asserts it |
+| ✱84·25, ✱84·26, ✱84·28, ✱84·59, ✱84·6 | λ | with Λ for the other letters the hypothesis, or one member, holds if none gives λ; the rest, which has λ ∈ Cls² excl or the like, asserts it |
+| ✱84·411 | μ | for κ = Λ the hypothesis holds if none gives μ; that μ is a member of a class asserts it |
+| ✱84·61 | β | for κ = Λ the right member holds if none gives β; the left, which is about ι'β, asserts it |
+| ✱84·62 | α, β | with Λ for the other class the hypothesis and the right member hold if none gives the letter; the left, which is about ι'α and ι'β, asserts it |
+| ✱85·11, ✱85·24, ✱85·25, ✱85·26, ✱85·27, ✱85·43, ✱85·51, ✱85·53, ✱85·54, ✱85·55 | P | with Λ for the class (in ✱85·51 for x), and Λ̇ for the other relations, the hypothesis holds, or there is none; the rest, which is about a P-selection, asserts it |
+| ✱85·241, ✱85·41 | P | for κ = V (✱85·241) and κ = ι'Λ ∪ ι'V (✱85·41) the hypothesis holds; the consequent, which is about P_Δ'Λ, asserts it |
+| ✱85·245, ✱85·52 | P | P_Δ''κ has no member if none gives P; so for κ = V and X = Λ̇ the hypothesis of ✱85·245 holds and ᗡ'ṡ'D'X = s'κ is false; and in ✱85·52, for α = V, P_Δ''ι''α is null and P↧''α is not |
+| ✱85·1, ✱85·112, ✱85·12, ✱85·14 | Q, λ | for λ = Λ (for the letter Q) or Q = Λ̇ (for λ) the hypothesis holds; the consequent, which is about Q_Δ'λ, asserts it |
+| ✱85·51 | x | for P = Λ̇ the proposition, which is about P_Δ'ι'x and has no hypothesis, asserts it |
+| ✱85·53, ✱85·54, ✱85·55, ✱85·601, ✱85·63 | α | for P = Λ̇ or κ = Λ the proposition, which is about P_Δ'α, ∈ ↧ α or Cl ex'α and has no hypothesis, asserts it |
+| ✱85·601, ✱85·62 | κ | in ✱85·601 a factor says that κ is similar to a class; in ✱85·62 the right member holds if none gives κ, and the left asserts it |
+| ✱85·11, ✱85·45, ✱85·7, ✱85·701, ✱85·702, ✱85·71 | λ | with Λ and Λ̇ for the other letters the hypothesis holds if none gives λ; the consequent, which is about a selection from λ, asserts it |
+
+For relations between terms and classes of terms, `check_star82_terms` has ✱82·27, ✱82·45 and ✱82·5 without the conditions,
+`check_star83_terms` ✱83·4, ✱83·41 and ✱83·7, `check_star84_terms` ✱84·23 and ✱84·62, and `check_star85_terms` ✱85·14, ✱85·27, ✱85·43 and
+✱85·54.
 
 ## Reducibility
 
@@ -1946,6 +2032,67 @@ The factor y ∈ κ in the hypothesis of ✱80·4 is not needed: it follows from
   curly brackets does not show. In that of ✱80·34 a full stop is put for the raised point in ✱80·14, in that of ✱80·511 a dot
   stands after "(1)" in line (2), and the paragraph before ✱80·92 has 80·9·91 for ✱80·9·91. In ✱81·23 the transcription has the authors' correction in the Dem. and not in
   the statement. Awaiting a human check.
+
+</details>
+
+In ✱82 to ✱85 six statements differ from the print. Five of the propositions are false as printed, and the sixth has no meaning. The
+second edition (1925) corrects three of the six. For each of the five the negation of one case of the printed form is proved here, from
+the axiom of reducibility. In the authors' lists of errata we found no entry for any of the six.
+
+| Proposition | The 1910 print | Stated here | Second edition | The printed form refuted |
+|---|---|---|---|---|
+| ✱82·23 (p. 525) | Q ↾ λ ∈ Cls → 1 | Q ↾ λ ∈ 1 → 1 | corrected, p. 502 | `check_star82_23_as_printed` |
+| ✱82·231 (p. 526) | Q ↾ λ ∈ Cls → 1 | Q ↾ λ ∈ 1 → 1 | corrected, p. 502 | `check_star82_231_as_printed` |
+| ✱82·41 (p. 528) | T ∈ Cls → 1, for both factors | T ∈ Cls → 1 for the first factor, T ∈ 1 → 1 for the second | as in 1910, p. 505 | `check_star82_41_as_printed` |
+| ✱82·411 (p. 529) | T ∈ Cls → 1 | T ∈ 1 → 1 | as in 1910, p. 505 | `check_star82_411_as_printed` |
+| ✱85·72 (p. 559) | (S''β) ↿ S ∈ 1 → 1 | (S''λ) ↿ S ∈ 1 → 1 | as in 1910, p. 534 | `check_star85_72_as_printed` |
+| ✱84·422 (p. 546) | μ ∈ D''∈_Δ'α at the end | μ ∈ D''∈_Δ'κ | corrected, p. 522 | none: α is a member of κ, and so ∈_Δ'α is of too low a type |
+
+- **✱82·23 and ✱82·231.** Take λ = ι'Λ, the couples Λ ↓ Λ and V ↓ Λ for Q, and Λ ↓ Λ for P and for R. Then Q ↾ λ ∈ Cls → 1 and
+  R ∈ (P | Q)_Δ'λ. But R | Q̆ has the couple Λ ↓ V, which P has not. So R | Q̆ is no selection. The Dem. of ✱82·23 uses ✱71·25, which needs
+  Cls → 1, and also ✱72·59, which needs 1 → Cls. The second factor of ✱82·231 holds as printed. The note after ✱85·13 (p. 552) says
+  that ✱82·231 needs only Cls → 1. That is wrong, and the note is gone in the second edition (p. 527).
+- **✱82·41 and ✱82·411.** Take that Q for T, and Λ ↓ Λ for P and for M. Then M ∈ (T | P)_Δ'λ, but T | T̆ | M is T and not M. The first factor
+  of ✱82·41, T̆ | M ∈ P_Δ'λ, holds as printed, and no line of the Dem. is about the second.
+- **✱85·72.** The β of the first factor is not the β bound after it. Take Λ for it, and an S that has one class to two terms. Lines (3) and (4)
+  of the Dem. fail too. They cite ✱74·53 and ✱74·171, which need (S''λ) ↿ S ∈ 1 → 1. In Vol. II (p. 94) ✱111·3 has that for the S to which it
+  applies ✱85·72.
+
+PM uses the first four at ✱82·24, ✱82·241, ✱82·251, ✱82·42 and ✱85·13, where the hypothesis is 1 → 1.
+
+101 of the 182 have a premise that PM does not print ([above](#conditions-that-pm-does-not-print)). In ✱83·54, ✱83·56, ✱83·57 and ✱83·73 the
+factor κ ∩ λ = Λ of the hypothesis is not needed (`check_star83_54_without_factor` and the three like it): where κ and λ have a common
+member, it is a unit class, and there is but one choice from it.
+
+<details><summary>Print and transcription differences in ✱82 to ✱85</summary>
+
+- **The print** (pp. 524–560), each of the 186 numbered items and each Dem. read on the 1910 scan. Beside the six statements above and the
+  two lines of ✱85·72, two lines of the Dem.s are not as is wanted. We found no published erratum for them:
+  - ✱82·43 (p. 529), Dem., line (2): the sign | before (λ ↿ Q̆)''P_Δ'λ is missing. The space for it is there. The scan of the second edition
+    has the same gap (p. 506).
+  - ✱83·74 (p. 539), Dem., the line before line (2): "μ, ν ∈ ∈_Δ'κ" for "μ, ν ∈ D''∈_Δ'κ", as the second edition has it (p. 515).
+
+  The Dem. of ✱82·45 (p. 529) has ᗡ'R ⊂ D'Q for the use of ✱74·72, which asks for ᗡ'R ⊂ D'(Q ↾ λ). Both hold there.
+
+  Two sentences of the summary of Section D are not true as they stand. The first (p. 502, and p. 480 of the second edition) says that
+  D''P_Δ'κ = D''∈_Δ'P⃗''κ if P⃗''κ is a class of mutually exclusive classes. ✱85·1 has the condition that is needed, P ↾ κ ∈ Cls → 1. If
+  two terms of κ have the same referents, P⃗''κ has one member for the two. The second (p. 504) says that D ↾ P_Δ'κ is a one-one
+  relation when κ ∈ Cls² excl. That is true for P = ∈, of which ✱84·41 says it.
+- **The Dem.s** of the four chapters were read once more for a line that is false and for a hypothesis that is needed and not printed, by
+  an AI model, as for ✱72 to ✱74. None was found beside those named here. The lines were not tried by a program. In the scan of the
+  second edition the places named here were read, and the other formulas of these chapters have not been compared with it.
+- **The transcription** differs from the print in these places, and the statements here follow the print:
+  - ✱82: the Dem. of ✱82·21 has no ✱ before 35·441, and the paragraph before ✱82·4 has ✱83·43 for ✱82·43.
+  - ✱83: in ✱83·8 a dot too many after ⊂; in the summary a ✱ too many before ·58; line (3) of ✱83·42 has no ι before the inverted
+    commas; in the Dem. of ✱83·52 a pair of curly brackets does not show; ✱83·74 has u for ν in two lines; and after ✱83·904 it has
+    "leads" for "lead".
+  - ✱84: "Cls² excl" for "Cls ex² excl" in ✱84·03, ✱84·13, ✱84·131 to ✱84·135, ✱84·35, ✱84·5 (with its Dem. and, twice, the remark after it) and
+    ✱84·52.
+  - ✱85: s̆ for ṡ in the summary (✱85·53, ✱85·61) and through ✱85·81; an inverted comma lost after ṡ in ✱85·245 and ✱85·33; a pair of curly
+    brackets that does not show in line (5) of ✱85·22 and in two lines of ✱85·81; ⊃ before ⊢ in line (4) of ✱85·31; a bracket too many
+    in line (3) of ✱85·45; ✱85·51 without its last x; and in the Dem. of ✱85·81 ∃! for E!, twice, ↾ for ⪽, and M̆ for M̂.
+
+  Awaiting a human check.
 
 </details>
 
