@@ -89,6 +89,7 @@ import PM.KindRemainders
 import PM.Star80
 import PM.Star81
 import PM.KindProductSteps
+import PM.KindProductMaps
 import PM.Star82
 import PM.KindTypeClasses
 import PM.Star83
