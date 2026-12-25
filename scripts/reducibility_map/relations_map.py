@@ -20,8 +20,9 @@ The key "with" of a row names the labels N of the three readings that become S w
 functions of individuals only (PM/WithoutRed/Contexts.lean): "contexts" in both extensions, "statements" in the wider alone. Of every other
 label the same run had Lean check that it is one in the extended systems too.
 
-A label is about every system that grants so much, or no more. Map.lean reads what it asks of a system off its theorem, and here this is compared
-with the page's table of what is granted (`check_granted`); the run prints how often each condition occurs.
+A label is about every system that meets a condition. Map.lean reads the condition off its theorem (`asks`), and here it is compared with the
+second part of the page, where each condition is one numbered item with its Lean name, and one table says by these numbers which conditions the
+labels of a column rest on (`check_granted`). The run prints how often each condition occurs. The first part of the page names none of them.
 """
 import argparse
 import collections
@@ -53,25 +54,20 @@ SIDES = {"functions": " (f)", "individuals": " (x)", "variables": " (e)", "order
 # what fails on the third reading: for individuals, as the page's table has it, and where a class or a function stands for one
 FAIL = ["✱37·351·354", "✱37·71·711·712·713", "✱38·1·101·11·12·13·131·21·24"]
 ELSEWHERE = ["✱33·13", "✱38·2·22·23", "✱38·3"]
-# counted under (x) and under (e), and refuted by (f) as well (not_37_31_functions to not_37_713_functions)
-BY_MATRICES_TOO = [("individuals", ["✱37·31·311"]), ("variables", ["✱37·351·354", "✱37·71·711·712·713"])]
 # where statements about classes are granted besides as functions of individuals: F!{x̂(xRy)} as a function of y and F!{ŷ(xRy)} as a function of
 # x, or all formulas of `St`
 EXTENSIONS = ["contexts", "statements"]
-# the page's table of what is granted: the row for each column of the data, by the words with which it begins
-GRANTED = {"P1": "**1**, matrices", "L1": "**1**, matrices", "P2": "**2**, for individuals", "C1": "**1**, if classes", "C2": "**2**, if classes",
-           "P3": "**3**, ", "L3": "**3**, ", "K": "**3**, "}
-# what a system meets besides, by theorems of PM/WithoutRed/, if it meets the condition named (`ForClasses.statements` and the like)
+# the second part of the page, and its table of the conditions on which the labels rest: the row for each column of the data
+SECOND = "## Exactly what is granted"
+BOUNDS = "| Column of the table | S: the proof asks for | N: the refutation allows |"
+ROWS = {"1, matrices": "P1", "1, with classes": "C1", "2, first-order for individuals": "P2", "2, with classes": "C2", "3, presupposed": "P3",
+        "3, presupposed, where (k) says that it fails": "K", "Any function, 1": "L1", "Any function, 3": "L3", "Nothing granted": "0"}
+# what is a theorem by the second count on the second reading alone, in the words of that table
+SECOND_ALONE = re.compile(r"the (\d+) that are theorems in the column 2, with classes")
+# what a system meets besides if it meets the condition named, by theorems of PM/WithoutRed/ (`ForClasses.statements`, `Presupposes.low` and the like)
 MEETS = {"LetteredLow": ["Low false"], "ForIndividuals": ["Low false"], "ForClasses": ["Low false", "ForStatements", "ForContexts"],
-         "Presupposes .individuals": ["Low false"], "Presupposes .presupposed": ["Low false", "Presupposes .individuals"],
-         "Lettered": ["Low false", "Presupposes .individuals", "Presupposes .presupposed"],
-         "IndividualsOnly .first": ["FirstOrderOnly .first"], "IndividualsOnly .second": ["FirstOrderOnly .second"]}
-# the conditions that the table names for these propositions only
-ONLY = {"LetteredLow": ["✱38·2"], "Lettered": ["✱38·22·23·3"], "MatrixPairs": ["✱34·351·361·73·84·841", "✱35·48·481", "✱37·321·322·323"],
-        "IndividualClasses": ["✱37·5·352", "✱38·1·101·11·12·13·131·21·22·23·24·3"], "UpToTwo": ["✱38·3"]}
-# the marks of the page's last table that say on what condition a label rests
-MARKED = {"functions": ["MatricesOnly"], "individuals": ["MatrixIndividuals", "MatrixPairs"], "orders": ["UpToTwo"],
-          "variables": ["IndividualsOnly .first", "FirstOrderOnly .first", "IndividualsOnly .second", "FirstOrderOnly .second"]}
+         "Presupposes .individuals": ["Low false", "ForIndividuals"], "Presupposes .presupposed": ["Low false", "ForIndividuals", "Presupposes .individuals"],
+         "Lettered": ["Low false", "ForIndividuals", "Presupposes .individuals", "Presupposes .presupposed"]}
 
 
 def order(row):
@@ -94,44 +90,102 @@ def measure(jobs, only=None):
     return rows
 
 
-def granted(text):
-    """What the page's table of what is granted names in each row, for a proof (S) and for a refutation (N)."""
-    lines = text[text.index("| Granted | "):].split("\n\n", 1)[0].splitlines()[2:]
-    cells = [line.strip("| ").split(" | ") for line in lines]
-    if any(len(c) != 3 for c in cells):
-        raise SystemExit("the page's table of what is granted has another form")
-    names = re.compile(r"`([A-Z]\w*(?: (?:false|\.\w+))?)`")  # `Low false`, `IndividualsOnly .first`; the names of theorems begin with small letters
-    return [(first, {"S": set(names.findall(proof)), "N": set(names.findall(refutation))}) for first, proof, refutation in cells]
+def items(text):
+    """The numbered items of the page's second part: the name in Lean with which an item begins, or its words. Each number and each name stands once,
+    and the first part of the page has none of the names."""
+    if text.count(f"\n{SECOND}\n") != 1:
+        raise SystemExit(f"the page has no second part, {SECOND}")
+    first, second = text.split(f"\n{SECOND}\n")
+    found = re.findall(r"^- \*\*(\d+)\. (.+?)\*\*", second, re.M)
+    if [int(n) for n, _ in found] != list(range(1, len(found) + 1)):
+        raise SystemExit("the items of the page's second part are not numbered 1, 2, 3")
+    names = {int(n): title.split("`")[1] if title.startswith("`") else title for n, title in found}
+    if len(set(names.values())) != len(names):
+        raise SystemExit("two items of the page's second part have the same name")
+    for name in names.values():
+        if f"`{name}`" in first:
+            raise SystemExit(f"the first part of the page names a condition, {name}, which belongs to the second")
+    for n in re.findall(r"\bitems? (\d+)", text):
+        if int(n) not in names:
+            raise SystemExit(f"the page has no item {n}")
+    return names
 
 
-def check_granted(rows, text, whole=True):
-    """Is each label a theorem about all the systems that the page's table names for its column? What the theorem asks of a system stands in the
-    row under "asks", and is taken out of it. Returned are the propositions by column, label and condition."""
-    table, found = granted(text), collections.defaultdict(set)
+def bounds(text):
+    """The page's table of the conditions on which the labels rest. For each column of the data, for a proof (S) and for a refutation (N), its entries:
+    for which propositions or marks, the conditions, and the mark that the table of the propositions gives. "9; ✱38·2: 14" is two entries."""
+    names, table = items(text), {}
+    if text.count(BOUNDS) != 1:
+        raise SystemExit("the page's table of the conditions has another form")
+    lines = text[text.index(BOUNDS):].split("\n\n", 1)[0].splitlines()[2:]
+    cells = [[c.strip() for c in line.strip()[1:-1].split("|")] for line in lines]
+    if any(len(c) != 3 for c in cells) or [c[0] for c in cells] != list(ROWS):
+        raise SystemExit("the page's table of the conditions has other rows")
+
+    def entry(part):
+        found = re.fullmatch(r"(?:(?P<who>.+): )?(?P<numbers>\d+(?: and \d+)*)(?: \((?P<mark>\w)\))?", part)
+        if not found or any(int(n) not in names for n in re.findall(r"\d+", found["numbers"])):
+            raise SystemExit(f"the page's table of the conditions has an entry of another form: {part}")
+        return found["who"], {names[int(n)] for n in re.findall(r"\d+", found["numbers"])}, found["mark"] or ""
+
+    for first, proof, refutation in cells:
+        key = ROWS[first]
+        if key == "0":  # a system that grants nothing is within each bound but the one that asks for matrices
+            between = re.fullmatch(r"no comprehension; or one of (\d+) to (\d+) and (\d+), which such a system meets", refutation)
+            if proof != "nothing" or not between:
+                raise SystemExit("the page says something else of the columns with nothing granted")
+            a, b, c = map(int, between.groups())
+            table[key] = {"S": [(None, {"nothing"}, "")], "N": [(None, {"nothing", *(names[n] for n in (*range(a, b + 1), c))}, "")]}
+        else:
+            table[key] = {v: [entry(part.strip()) for part in cell.split(";") if part.strip()] for v, cell in (("S", proof), ("N", refutation))}
+    return table
+
+
+def fitting(entries, p, how, second):
+    """the entries of the table that are for a label: those with its proposition; else those with its mark, (l) before (p); else the rest"""
+    def special(who):
+        return who and (p in named(who.split(", ")) if who.startswith("✱") else SECOND_ALONE.fullmatch(who) and second)
+    marks = [m for m, holds in (("(l)", how.endswith("letters")), ("(p)", how.startswith("functions"))) if holds]
+    for chosen in ([e for e in entries if special(e[0])], *([e for e in entries if e[0] == m] for m in marks)):
+        if chosen:
+            return chosen
+    return [e for e in entries if e[0] is None]
+
+
+def unused(table, found):
+    """the conditions that the page's table names for a column, and that no theorem of a label there asks for"""
+    asked = {(key, v, name) for (key, v, name), props in found.items() if props}
+    return sorted({(key, v, name) for key, row in table.items() if key != "0" for v, entries in row.items() for _, names, _ in entries for name in names} - asked)
+
+
+def check_granted(rows, text, whole=False):
+    """Is each label a theorem about all the systems that meet the conditions which the page's table names for its column? What the theorem asks of a
+    system stands in the row under "asks", and is taken out of it. If the rows are the whole map, does the table name nothing that no theorem asks for?
+    Returned are the propositions by column, label and condition."""
+    table, found = bounds(text), collections.defaultdict(set)
     for r in rows:
         p, asks = number(r), r.pop("asks")
         if set(asks) != {k for k in r if isinstance(r[k], dict) and r[k].get("v", "O") != "O"} - {"W"}:
             raise SystemExit(f"{p}: a label without its theorem")
         for key, cond in asks.items():
             v, how = r[key]["v"], r[key].get("how", "")
-            if key in ("P0", "L0"):  # a system that grants nothing is within each bound but the one that asks for matrices
-                fits = cond == "nothing" or v == "N" and cond != "UpToTwo"
-            else:
-                named_there = next(names for first, names in table if first.startswith(GRANTED[key]))[v]
-                fits = v == "S" and cond == "nothing" or any(cond == n or cond in MEETS.get(n, []) for n in named_there)
+            nothing = key in ("P0", "L0")
+            entries = fitting(table["0" if nothing else key][v], p, how, r.get("C2", {}).get("v") == "S")
             if v == "S":
+                asked = set().union(*({n, *MEETS.get(n, [])} for _, names, _ in entries for n in names))
+                special = any(who for who, _, _ in entries)  # then the theorem asks for just what the table says, and else it may ask for less
+                fits = cond in (set().union(*(names for _, names, _ in entries)) if special else asked | {"nothing"})
+                # the marks (l) and (p) of the table of the propositions
                 fits = fits and how.endswith("letters") == (cond in ("LetteredLow", "Lettered"))
-                fits = fits and (how.startswith("functions") == (cond in ("Presupposes .presupposed", "Lettered")))
-            elif how in MARKED:
-                fits = fits and cond in MARKED[how]
-            elif key == "C1":  # the narrowest bound is for what fails on the first reading alone
-                fits = fits and (cond == "MatrixClasses") == (r.get("C2", {}).get("v") == "S")
-            if not fits or p not in named(ONLY.get(cond, [p])):
+                fits = fits and how.startswith("functions") == (cond in ("Presupposes .presupposed", "Lettered"))
+            else:  # the marks (f), (x) and (e), in the columns that have them
+                marked = SIDES.get(how, "").strip(" ()") if key in ("P1", "P2", "P3", "L1", "L3") else ""
+                fits = any(cond in names and mark == marked for _, names, mark in entries)
+            if not fits:
                 raise SystemExit(f"{p}: the label {v} in column {key} is for systems with {cond}, and the page does not say so")
             found[key, v, cond].add(p)
-    for cond, groups in ONLY.items():
-        if whole and set().union(*(names for (_, _, c), names in found.items() if c == cond)) != named(groups):
-            raise SystemExit(f"the page names other propositions for {cond}")
+    if whole and unused(table, found):
+        raise SystemExit(f"the page's table names conditions that no theorem asks for: {unused(table, found)}")
     return found
 
 
@@ -171,13 +225,14 @@ def check_order(rows):
 
 def counts(rows):
     out = ["| Letters stand for | Granted as predicative | N | S | – |", "|---|---|---|---|---|"]
-    out += rows_of([letters, grant, *(count(rows, key, v) for v in "NSO")] for key, letters, grant in CASES)
-    out += ["", "By chapter, for predicative letters, on each of the three readings, and on the first two also with classes and relations as arguments:", "",
-            "| Chapter | Proofs that use the axioms | 1: N | 1: S | 1, with classes: N | S | 2: N | 2: S | 2, with classes: N | S | 3: N | 3: S |",
-            "|---|---|---|---|---|---|---|---|---|---|---|---|"]
-    out += rows_of([name, len(group), *(count(group, key, v) for key in COLUMNS for v in "NS")]
-                   for name, group in [(f"✱{c}", [r for r in rows if chapter(r) == c]) for c in CHAPTERS] + [("all", rows)])
-    return "\n".join(out)
+    return "\n".join(out + rows_of([letters, grant, *(count(rows, key, v) for v in "NSO")] for key, letters, grant in CASES))
+
+
+def chapters(rows):
+    out = ["| Chapter | Proofs that use the axioms | 1: N | 1: S | 1, with classes: N | S | 2: N | 2: S | 2, with classes: N | S | 3: N | 3: S |",
+           "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    return "\n".join(out + rows_of([name, len(group), *(count(group, key, v) for key in COLUMNS for v in "NS")]
+                                    for name, group in [(f"✱{c}", [r for r in rows if chapter(r) == c]) for c in CHAPTERS] + [("all", rows)]))
 
 
 def unrecorded(rows):
@@ -210,93 +265,65 @@ def named(groups):
 
 
 def sentences(rows):
-    """What the page's own prose says with a number in it."""
+    """What the page's own prose says with a number or a list of propositions in it."""
     is_, not_ = (lambda key: {number(r) for r in rows if r[key]["v"] == "S"}), (lambda key: {number(r) for r in rows if r[key]["v"] == "N"})
-    sides = collections.Counter(r["P1"].get("how") for r in rows if r["P1"]["v"] == "N")
+    of = lambda names: listed([r for r in rows if number(r) in names])
     fail = not_("P3")
     if fail != named(FAIL) or {number(r) for r in rows if "K" in r} != named(ELSEWHERE):
         raise SystemExit("the page has another list of what fails on the third reading")
     if any(count(rows, key, "O") for key in COLUMNS):
-        raise SystemExit("the page says that there is a result for every proposition on each of the three readings, by either count")
+        raise SystemExit("the page says that all are decided, on each of the three readings, by either count")
     if not fail <= not_("P1") & not_("P2") or fail & is_("C1") != named(["✱37·712·713"]) or fail & is_("C2") != named(["✱37·712·713"]):
         raise SystemExit("the page says which of what fails on the third reading fails on the first and on the second")
-    if not {"✱33·13"} <= not_("C1") & not_("C2") & is_("P3"):
-        raise SystemExit("the page says that ✱33·13 is a theorem on the third reading alone")
-    too = {how: named(groups) for how, groups in BY_MATRICES_TOO}
-    if any(not names <= {number(r) for r in rows if r["P1"].get("how") == how} for how, names in too.items()):
-        raise SystemExit("the page says that what fails by (f) as well is counted under (x) or under (e)")
-    second = is_("P2") - is_("P1")
-    if second != {number(r) for r in rows if r["P1"].get("how") == "individuals" and r["P1"]["v"] == "N"} - too["individuals"]:
-        raise SystemExit("the page says that what fails by (x) alone is a theorem on the second reading")
-    # these three fail where F!(φ!ẑ, x) is granted as a function of x and less as functions of functions
-    assigned = named(["✱38·22·23·3"])
+    # ✱33·12·13 and ✱31·13; the associative law; ✱33·123; the five of ✱37 from which PM has the six
+    says = {"NNNNS": ["✱31·13", "✱33·12·13", "✱37·11"], "NNSSS": ["✱34·21", "✱37·35·353·65·66"], "SSSSS": ["✱33·123", "✱38·2"]}
+    for labels, groups in says.items():
+        if any("".join(r[key]["v"] for key in COLUMNS) != labels for r in rows if number(r) in named(groups)):
+            raise SystemExit(f"the page says that the labels of {', '.join(groups)} are {labels}")
     letters = lambda key: {number(r) for r in rows if r[key]["v"] == "S" and r[key].get("how", "").endswith("letters")}
-    if letters("P3") != assigned or not letters("P1") == letters("C1") == letters("L1") == {"✱38·2"} or letters("P2") | letters("C2") | letters("L3"):
-        raise SystemExit("the page says which proofs put other letters for letters")
-    if {number(r) for r in rows if chapter(r) == "38"} & is_("P1") != {"✱38·2"}:
-        raise SystemExit("the page says what holds of ✱38 with matrices")
+    if letters("P3") != named(["✱38·22·23·3"]) or not letters("P1") == letters("C1") == letters("L1") == {"✱38·2"} or letters("P2") | letters("C2") | letters("L3"):
+        raise SystemExit("the page says which proofs ask something of the letters")
     nso = {k: [count(rows, k, v) for v in "NS"] for k in COLUMNS}
-    matrices = sides["functions"] + sum(map(len, too.values()))
-    third = [r for r in rows if r["P3"]["v"] == "S"]
-    wide = [r for r in third if r["P3"].get("how", "").startswith("functions")]
     general = [r for r in rows if r["P1"]["v"] == "S" and "individuals" not in r["P1"].get("how", "")]
-    kept = [r for r in rows if r["L1"]["v"] == "N" and r["L3"]["v"] == "S"]
-    cells = {k: "| {} | {} | {} | {} |".format(*nso[k], *nso[c]) for k, c in (("P1", "C1"), ("P2", "C2"))}
-    # what becomes a theorem if classes and relations may stand for arguments, and if statements about classes are granted for functions of individuals
+    # what the second count makes a theorem, and what statements about classes do as functions of individuals
     gained = {k: is_(c) - is_(k) for k, c in (("P1", "C1"), ("P2", "C2"))}
     changes = {(k, e): {number(r) for r in rows if r.get("with", {}).get(k) == e} for k in ("P1", "P2", "P3") for e in EXTENSIONS}
     of_individuals = changes["P1", "contexts"] | changes["P1", "statements"]
     if changes["P3", "contexts"] != named(["✱37·71·711·712·713"]) or any(changes[k, e] for k, e in (("P3", "statements"), ("P2", "contexts"), ("P2", "statements"))):
         raise SystemExit("the page says what becomes a theorem on the second and on the third reading where statements about classes are granted")
-    if gained["P1"] - gained["P2"] != of_individuals or not of_individuals <= second:
-        raise SystemExit("the page says what becomes a theorem on the first reading and not on the second where classes and relations may be arguments")
-    of = lambda names: listed([r for r in rows if number(r) in names])
-    found = {(v, how): sum(r["C2"] == {"v": v, "how": how} and r["P2"]["v"] == "N" for r in rows) for v in "NS" for how in ("found", "by hand")}
+    if gained["P1"] - gained["P2"] != of_individuals or not of_individuals <= is_("P2"):
+        raise SystemExit("the page says what becomes a theorem by the second count on the first reading and not on the second")
+    cells = {k: "| {} | {} | {} | {} |".format(*nso[k], *nso[c]) for k, c in (("P1", "C1"), ("P2", "C2"))}
+    more, both = gained["P1"], gained["P2"]
     return [f"In this library {len(rows)} propositions of these numbers are proved with the axioms",
-            f"{cells['P1']} | **2. ", f"{cells['P2']} | **3. ", f"| {nso['P3'][0]} | {nso['P3'][1]} | no second count ",
-            f"**On the third reading, that of the Introduction, all but {len(fail)} are theorems.** "
-            f"[The {len(fail)}](#the-{len(fail)}-that-fail-on-the-third-reading) are six",
-            f"In these systems {len(gained['P1'])} of the {nso['P1'][0]} are theorems, and {len(gained['P2'])} of the {nso['P2'][0]}.",
+            f"(p. 172) {cells['P1']} | **2.** ", f"(p. 174) {cells['P2']} | **3.** ", f"| {nso['P3'][0]} | {nso['P3'][1]} | none | |",
+            f"{len(fail)} of the {len(rows)} propositions are lost without them on the Introduction's, and {nso['P1'][0]} and {nso['P2'][0]} on the two",
+            f"**On the third reading all but {len(fail)} are theorems.** [The {len(fail)}](#the-{len(fail)}-that-fail-on-the-third-reading) are six",
             f"## The {len(fail)} that fail on the third reading",
             *(f"| {group} |" for group in FAIL + ELSEWHERE),
-            f"all {len(fail)} fail as well, if arguments are letters. If classes and relations may be arguments there, ✱37·712 and ✱37·713 are theorems "
-            f"and the other {len(fail) - 2} are not",
-            f"{len(general)} of the {len(third)} are proved for every type",
-            f"**All {nso['P1'][1]} theorems of the first reading are theorems of the second.**",
-            f"On the second reading {len(second)} propositions more are theorems",
-            f"{len(wide)} of the {len(third)} proofs use apparent variables for functions as well as for individuals",
-            f"None of the {len(third)} proofs uses such a variable. And the {len(fail)}, and",
-            f"The other {len(third) - len(wide)} use none but those for individuals",
-            f"{sides['functions']} of them by (f), {sides['individuals']} by (x) and {sides['variables']} by (e)",
-            f"The {sides['functions']}, the {sides['variables']} and ✱37·31·311 fail on the second reading too: the {nso['P2'][0]} of the table at the top.",
-            f"The other {len(second)} marked (x) are theorems there. The {sides['variables']} are the {len(fail)} of the third reading, and",
-            f"In this way {matrices} of the {nso['P1'][0]} fail, and {matrices} of the {nso['P2'][0]}",
-            f"in it the {nso['P2'][0]} and the {nso['P2'][1]} are the same",
-            f"In it the {len(fail)} fail as well",
-            f"and the {len(third) - len(wide)} proofs hold; of the other {len(wide) - len(assigned)} marked (p)",
-            f"On the second reading {len(gained['P2'])} of the {nso['P2'][0]}: {of(gained['P2'])}. On the first these {len(gained['P2'])} and {len(of_individuals)} more, "
-            f"which are theorems on the second by either count: {of(of_individuals)}.",
-            f"The {len(gained['P1'])} hold in both.", f"The {nso['C2'][0]} fail also if",
-            f"four of the {len(fail)} would be theorems", "The other ten would still fail.",
-            f"For two of the {len(gained['P1'])} propositions that the second count makes theorems",
-            f"which of the other {len(gained['P1']) - 2} are then theorems",
-            f"those {len(of_individuals)} are theorems on the first reading, and on the second none of the {nso['P2'][0]} is.",
-            f"seven of the {len(of_individuals)} are: {of(changes['P1', 'contexts'])}.",
-            f"and finds {found['S', 'found']} of the {len(gained['P2'])}. {found['N', 'found']} of the {nso['C2'][0]} refutations come from `FiniteValues`",
-            f"The other {found['S', 'by hand']} proofs and {found['N', 'by hand']} refutations are by hand.",
-            f"the proofs of the {len(of_individuals)} propositions that become theorems on the first reading alone",
-            f"{len(kept)} propositions that fail with matrices alone are then theorems for every function",
-            f"{sum('W' in r for r in rows)} of the {count(rows, 'L3', 'N')} fail also where one of the letters is x = a",
-            f"<summary>The {len(rows)} propositions, with their labels in the nine cases</summary>"]
+            f"all {len(fail)} fail as well, by the first count. By the second, ✱37·712 and ✱37·713 are theorems and the other {len(fail) - 2} are not",
+            f"Then {len(more)} of the {nso['P1'][0]} are theorems, and {len(both)} of the {nso['P2'][0]}.",
+            f"**On the second reading the {len(both)} are** {of(both)}.",
+            f"**On the first the {len(more)} are** these {len(both)} and {len(of_individuals)} more, which are theorems on the second by either count: {of(of_individuals)}.",
+            f"For the other {len(more) - 2} of the {len(more)} this has not been asked",
+            f"{len(general)} of the {nso['P3'][1]} are proved for arguments of any type",
+            f"The {len(general)} propositions with S and no (i) in the first column",
+            "that of ✱38·2 on the first reading and those of ✱38·22·23·3 on the third",
+            f"<summary>The {len(rows)} propositions, with their labels in the nine cases</summary>",
+            f"the {len(is_('C2') & not_('C1'))} that are theorems in the column 2, with classes",
+            f"The other {len(fail - changes['P3', 'contexts'])} of the {len(fail)} still fail",
+            f"seven of the {nso['P1'][0]} become theorems: {of(changes['P1', 'contexts'])} |",
+            f"the {len(of_individuals)} named [above](#why-there-are-two-counts) become theorems"]
 
 
 def page(text, rows):
     check_order(rows)
-    for name, body in (("counts", counts(rows)), ("unrecorded", unrecorded(rows)), ("propositions", table(rows))):
+    for name, body in (("propositions", table(rows)), ("chapters", chapters(rows)), ("counts", counts(rows)), ("unrecorded", unrecorded(rows))):
         pattern = re.compile(rf"(<!-- begin {name} -->\n).*?(<!-- end {name} -->)", re.S)
         text, n = pattern.subn(lambda m: m.group(1) + body + "\n" + m.group(2), text)
         if n != 1:
             raise SystemExit(f"{PAGE.name}: region {name} not found once")
+    bounds(text)
     prose = " ".join(text.split())
     for sentence in sentences(rows):
         if sentence not in prose:

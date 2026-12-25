@@ -712,8 +712,8 @@ def moreByHand (c : Name) : MetaM (Option Cell) := do
   return r.map fun x => if wide then { x with how := "functions, by hand" } else x
 /-! ## What a label asks of a system
 
-  The page's table of what is granted names, for each column, what a proof asks a system to grant at least and what a refutation asks it to grant at most. Here the condition is read
-  off the theorem of a label, and relations_map.py compares it with that table. -/
+  The second part of the page has the conditions on a system, each once, and says for each column on which of them its labels rest. Here the condition is read off the theorem of a
+  label, and relations_map.py compares it with the page. -/
 def conditions : List Name := [``Low, ``LetteredLow, ``ForIndividuals, ``Presupposes, ``Lettered, ``ForContexts, ``ForStatements, ``PresupposesContexts, ``ForClasses, ``MatricesOnly,
   ``MatrixIndividuals, ``MatrixPairs, ``MatrixContexts, ``IndividualsOnly, ``FirstOrderOnly, ``ClassesOnly, ``IndividualClasses, ``MatrixClasses, ``UpToTwo, ``WrittenOnly]
 /-- the condition on the system in the theorem t, as the page writes it, `Low false` or `IndividualsOnly .first`; or that it grants nothing; or that there is none -/
