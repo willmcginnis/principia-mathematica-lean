@@ -118,10 +118,11 @@ Each mutant gets two results:
   `Kernel.isDefEq` compares the normal forms. Otherwise the kernel checks `fun h => h` against the implication from the
   proof's type to the mutant, as for 33 of the 36 statements of ✱9 ([below](#how-a-mutant-is-compared)). The answer is *accepted*, *rejected*, or
   *not decided*, when the kernel is stopped before it has one ([below](#not-decided)).
-- **Is it a tautology?** This uses the repository's own test `F.isTaut`. It runs as compiled code in quick mode and by
+- **Is it a tautology?** This uses the repository's own test `F.isTaut`. For ✱1–✱5 it runs as compiled code in quick mode and by
   kernel reduction otherwise. From
   ✱9 on the test is run on the propositional skeleton: each subformula not built by a connective
-  (`(x).φx`, `φx`, …) becomes an atom.
+  (`(x).φx`, `φx`, …) becomes an atom. There it always runs as compiled code. Its result is a figure in the report and no
+  part of a verdict, and in the kernel the table doubles with each atom: ✱95 alone would take more than three hours.
 
 The control for each statement is the unchanged formula, rebuilt the way mutants are. The proof must check
 against it. A second seeded case is the ebook's ✱1·4: it must turn up among ✱1·4's mutants, not be a

@@ -556,7 +556,9 @@ partial def toF (e : Expr) : Option PM.F :=
   | _, _ => none
 
 /-- The repository's truth-table test `F.isTaut` on a closed formula: evaluated by the kernel (as by
-    `decide` in PM/Statements.lean), or with `fast` run as compiled code (the same definition). -/
+    `decide` in PM/Statements.lean), or with `fast` run as compiled code (the same definition). A skeleton from
+    ✱9 on is always run as compiled code: its result is a figure of the report and no part of a verdict, and in the
+    kernel the table doubles with each atom. -/
 def taut (fast : Bool) (g : Expr) : MetaM (Option Bool) := do
   if fast then return (toF g).map PM.F.isTaut
   match Kernel.whnf (← getEnv) {} (mkApp (.const ``PM.F.isTaut []) g) with
@@ -1231,7 +1233,7 @@ def analyse (out : IO.FS.Handle) (label : Name) (pmNum : String) (stmtTy proof :
       nfMax := max nfMax steps
       let (skel, _) ← (skeleton m).run #[]
       let taut ← if isF then taut fast (← ground m)
-        else if skel.hasFVar then pure none else taut fast skel
+        else if skel.hasFVar then pure none else taut true skel
       let c ← IO.monoMsNow
       dMs := dMs + ms1; nMs := nMs + ms2; tMs := tMs + (c - b)
       let src ← if isF then renderF m else pure ""
@@ -1246,7 +1248,7 @@ def analyse (out : IO.FS.Handle) (label : Name) (pmNum : String) (stmtTy proof :
       out.putStrLn j.compress
     let srcOrig ← if isF then renderF f else pure ""
     let (skel0, _) ← (skeleton f).run #[]
-    let t0 ← if isF then taut fast (← ground f) else if skel0.hasFVar then pure none else taut fast skel0
+    let t0 ← if isF then taut fast (← ground f) else if skel0.hasFVar then pure none else taut true skel0
     let vars ← xs.mapM fun x => return (← x.fvarId!.getDecl).userName.toString
     let j := Json.mkObj ([("part", jstr "stmt"), ("decl", jstr label.toString), ("pm", jstr pmNum)] ++
       (← whereOf label) ++ [("vars", toJson vars), ("stmtDef", jstr (f0.getAppFn.constName?.getD .anonymous).toString),
