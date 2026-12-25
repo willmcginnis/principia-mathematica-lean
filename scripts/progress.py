@@ -750,7 +750,7 @@ def checks():
          "total": len(printed), "count": len(printed) - len(with_axiom), "count_means": "use no axiom",
          "with_axiom": sorted(with_axiom),
          "source": "the #print axioms lines of AxiomCheck.lean; tests/expected_axiom_users.txt"},
-        {"id": "allaxioms", "file": "AllAxioms.lean", "what": "declarations that use one of Lean's axioms",
+        {"id": "allaxioms", "file": "AllAxioms.lean", "what": "axiom users outside the separately counted declarations in the structure files",
          "count": len(expected), "count_means": "declarations, each listed with its axioms in "
          "tests/expected_axiom_users.txt",
          "source": "tests/expected_axiom_users.txt, which tests/test_axiom_users.py compares with AllAxioms.lean"},

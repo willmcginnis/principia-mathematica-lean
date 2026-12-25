@@ -4,11 +4,11 @@ known axioms, and the docs give their number.
 Guards against a new axiom user going unnoticed (e.g. a PM derivation picking up `propext` or
 `Classical.choice` through a library lemma): AllAxioms.lean's report must equal
 tests/expected_axiom_users.txt, and every declaration AxiomCheck.lean prints as depending on axioms
-must be one of them, with the same axioms. The lemmas about structures in the files that
-tests/structure_files.txt names are counted apart, by a rule that a result about derivations does not pass; the
+must be one of them, with the same axioms. The declarations in the files that
+tests/structure_files.txt lists are counted apart, by a rule that a result about derivations does not pass; the
 rule is tried here on two of each kind. When the ✱9 foundation added eight `injEq` lemmas, the count
 cited in README.md, CONTRIBUTING.md and docs/ stayed at 25: each place that gives it is read here and
-compared with the list, and the number of the lemmas about structures with the report. A release review later found README.md still giving 8 `injEq` lemmas for the
+compared with the list, and the number of those counted apart with the report. A release review later found README.md still giving 8 `injEq` lemmas for the
 syntax of ✱9's method after there were 14, so that number is read and compared too. Runs `lake env lean`,
 so the project must be built.
 """
@@ -30,12 +30,13 @@ COUNT_CITED = [
     ("docs/VERIFICATION.md", r"\*\*(\d+) other declarations:\*\*"),
     ("docs/TYPES_DESIGN.md", r"and exactly (\d+) other declarations:"),
 ]
-# ... and of the lemmas about structures, which the report counts apart.
+# ... and of the declarations in the files of tests/structure_files.txt, which the report counts apart.
 APART_CITED = [
-    ("README.md", r"An exhaustive check finds ([\d,]+) lemmas about structures that use"),
-    ("docs/VERIFICATION.md", r"it counts the ([\d,]+) lemmas about structures that use one of Lean's axioms"),
-    ("docs/VERIFICATION.md", r"\*\*([\d,]+) lemmas about structures\*\*"),
-    ("docs/TYPES_DESIGN.md", r"\. ([\d,]+) lemmas about structures use an axiom"),
+    ("README.md", r"An exhaustive check finds that ([\d,]+) declarations in the files listed in"),
+    ("docs/VERIFICATION.md", r"it counts the ([\d,]+) declarations in the files listed in"),
+    ("docs/VERIFICATION.md", r"\*\*([\d,]+) declarations\*\* in the files listed in"),
+    ("docs/ROADMAP.md", r"and so do ([\d,]+) in the files listed in"),
+    ("docs/TYPES_DESIGN.md", r"\. ([\d,]+) declarations in the files listed in `tests/structure_files.txt` use an axiom"),
 ]
 INJEQ_CITED = [
     ("docs/VERIFICATION.md", r"(\d+) `injEq` lemmas"),
@@ -67,7 +68,7 @@ class AxiomUsers(unittest.TestCase):
                  for name, axs in re.findall(r"\(([^\s,()]+),\s*\[([^\]]*)\]\)", m.group(2))}
         self.assertEqual(int(m.group(1)), len(found), "could not parse every entry of the report")
         self.assertEqual(found, expected())
-        apart = re.search(r"; (\d+) lemmas about structures", out)
+        apart = re.search(r"; (\d+) declarations in the files listed in", out)
         self.assertIsNotNone(apart, f"unexpected AllAxioms output:\n{out}")
         for f, pat in APART_CITED:
             with self.subTest(file=f, pattern=pat):

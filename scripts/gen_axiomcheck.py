@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Generate AxiomCheck.lean: `#print axioms` for every public theorem of every file under PM/ (✱1–✱5,
+"""Generate AxiomCheck.lean: `#print axioms` for every public theorem of every file under PM/ that tests/structure_files.txt does not list (✱1–✱5,
 `complete`, ✱9–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70–✱74, ✱80–✱85, ✱88, ✱90–✱97, ✱9's own foundation in PM/Found9, the rule and style modules, the models, the order
 checker and the degenerate-family examples), and for the public `def` and `abbrev` declarations written in the
 source whose full names contain "model", ignoring case (not every definition of a model: AllAxioms.lean covers
 every declaration). Run `lake env lean AxiomCheck.lean`; every line should say "does not depend on any axioms",
 except the declarations listed in tests/expected_axiom_users.txt (docs/VERIFICATION.md says why).
 
-A theorem of a file that tests/structure_files.txt names is left out: it is about structures and may use an axiom
-(AllAxioms.lean covers it). The results that the commands of PM/WithoutRed/FoProofs.lean and InShuffle.lean make
+A theorem written in a file that tests/structure_files.txt lists is left out: it may use an axiom, unless its statement speaks of a
+derivation (AllAxioms.lean covers it). The results that the commands of PM/WithoutRed/FoProofs.lean and InShuffle.lean make
 (`granted q50_17 …`, `needs q50_1 …`) are printed, whatever the file, under the names the commands give them.
 
 Files are found by globbing PM/**/*.lean, so a new file is covered without editing this script;

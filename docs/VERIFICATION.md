@@ -2,7 +2,7 @@
 
 The proofs are checked by Lean's kernel when the project is built. This page covers what the extra check
 files report, which Lean axioms are used and by what, and which theorem uses which of PM's rules. Figures are
-for the commit named in [PROGRESS.md](PROGRESS.md), except where another commit is named.
+for release 16.1.0, except where another measurement is named.
 
 ## Commands and expected results
 
@@ -13,9 +13,9 @@ of `tests/run_all.sh`, also need git, network access on their first run and Rust
 
 | Command | Expected result |
 |---|---|
-| `lake build` | builds every file under `PM/`, `Checks/PinnedStatements.lean` (the pinned statements) and `Checks/Canon.lean`, with no errors (528 jobs); the other check files are run by the commands below |
-| `lake env lean AxiomCheck.lean` | 17215 declarations, every public `theorem` declaration written in a file under `PM/` (check theorems included) and the public `def` and `abbrev` declarations written in the source whose full names contain "model", ignoring case; 17208 report "does not depend on any axioms", the other 7 are the three propositional metatheorems and the four declarations of the classical collapse model (below) |
-| `lake env lean AllAxioms.lean` | every declaration under `PM` (34304, with the check theorems of Checks/PinnedStatements.lean) and the 2243 private declarations of the PM modules; it counts the 1,174 lemmas about structures that use one of Lean's axioms ([below](#leans-axioms)), and lists the 40 other declarations that do |
+| `lake build` | builds every file under `PM/`, `Checks/PinnedStatements.lean` (the pinned statements), `Checks/Canon.lean` and `Checks/StructureFiles.lean`, with no errors (528 jobs); the other check files are run by the commands below |
+| `lake env lean AxiomCheck.lean` | 17215 declarations: every public `theorem` declaration written in a file under `PM/` (check theorems included), except those written in the files that `tests/structure_files.txt` lists; the results that the commands listed in `scripts/gen_axiomcheck.py` make, in those files too; and the public `def` and `abbrev` declarations written in the source whose full names contain "model", ignoring case; 17208 report "does not depend on any axioms", the other 7 are the three propositional metatheorems and the four declarations of the classical collapse model (below) |
+| `lake env lean AllAxioms.lean` | every declaration under `PM` (34304, with the check theorems of Checks/PinnedStatements.lean) and the 2243 private declarations of the PM modules; it counts the 1,174 declarations in the files listed in `tests/structure_files.txt` that use one of Lean's axioms ([below](#leans-axioms)), and lists the 40 other declarations that do |
 | `lake env lean RedCheck.lean` | which declarations use ✱12·1 / ✱12·11 or comprehension, from the proofs, compared with the signatures: 0 disagreements among the 3123 PM propositions. It must flag its own test `RedCheckTest.red_with_explicit_evidence`, and fails if it does not |
 | `lake env lean StyleCheck.lean` | every PM proposition instantiated under every style and named system: 3123 of 3123 pass in `Sys.full` of all four styles |
 | `lake env lean ClauseSearch.lean` | p. 56's second clause compared with the lowest-order rule on 2,784,780 cases: no disagreement (about 1 min) |
@@ -29,7 +29,7 @@ of `tests/run_all.sh`, also need git, network access on their first run and Rust
 | `lake env lean Checks/Star9Readings.lean` | ✱9 under its four readings (A as printed; C as printed + ✱8·13, the working reading; L, our formalization of Landini's ✱9+, a cross-check; B, the cross-check): for each ✱9 proposition the readings under which it is derived, read from the Lean statements, the one-variable cases of ✱1·2–✱1·6 left by each search, and the coverage with drinkers under A, C and L, and where C's proofs use ✱8·13 and L's use Switch (occurrences of `Thm9.exch` and `Thm9.switch` in the proof terms, ✱8·13's by the kinds of the quantifiers it exchanges; each combination of p. 142 searched again without and with the rule, and with drinkers, the drinkers counted); `scripts/star9_readings.py` writes them to [STAR9_READINGS.md](STAR9_READINGS.md), and `tests/test_star9_readings.py` pins them |
 | `python3 scripts/mutation/mutate.py --quick` | the quick tier of the statement mutation ([STATEMENT_MUTATION.md](STATEMENT_MUTATION.md)), a step of `run_all.sh` and a check an export must pass before upload; runs `lake build` first: no unused hypothesis in the theorems written in the source (the 663 check theorems included), the seven planted cases flagged; no proof term of 13 sampled ✱1–✱5 statements accepts any of their 469 one-change mutants; 31 s in release 11.0.0, on a machine doing other work |
 | `python3 scripts/mutation/mutate.py --full` | run by hand, with `scripts/release_check.sh` ([below](#the-long-checks)): the same for all 198 ✱1–✱5 statements and the 3,147 theorems that it takes from ✱9–✱62, ✱70–✱74, ✱80–✱85, ✱88 and ✱90–✱97, generated lifts and helpers among them, 37,009 mutants in all ([STATEMENT_MUTATION.md](STATEMENT_MUTATION.md#results)), copies of proofs recompiled (1,233 in the last run), each with one hypothesis replaced by `True` or one class argument removed, and the proof scripts re-elaborated against every tautological mutant of the ✱1–✱5 statements proved in the replay files (all but ✱1·2–✱1·6, `Thm`'s constructors, which have no script). No mutant survives, none is left undecided, and `scripts/mutation/expected.json` lists no finding. The kernel compares each proof's type with each mutant on normal forms, or, for 33 statements of ✱9, directly; a direct comparison stops after 20,000,000 steps, and a mutant left undecided fails the run ([STATEMENT_MUTATION.md](STATEMENT_MUTATION.md#how-a-mutant-is-compared)). The run fails too if the statements and mutants of a module are not those that this file lists, by their numbers and a digest; if whether a ✱1–✱5 mutant is a tautology is not known; and if Lean gives no verdict on a recompiled file. The last run, on the Lean code and scripts of `eadb13e`, before ✱74 and the chapters after it, took 4056 s with 4 jobs on a machine doing other work |
-| `python3 scripts/kernel_census/census.py --ratchet` | the features of Lean's kernel that the PM derivations and their closure use equal `tests/expected_kernel_features.txt`, the axiom users equal `tests/expected_axiom_users.txt`, and the declarations of those closures used at a universe level above `Type` equal `tests/expected_levels.txt` ([KERNEL_CENSUS.md](KERNEL_CENSUS.md)); about seven minutes of processor time, run by `tests/test_kernel_census.py` |
+| `python3 scripts/kernel_census/census.py --ratchet` | the features of Lean's kernel that the PM derivations and their closure use equal `tests/expected_kernel_features.txt`, the axiom users equal `tests/expected_axiom_users.txt`, apart from the declarations counted separately under the rule of `Checks/StructureFiles.lean`, and the declarations of those closures used at a universe level above `Type` equal `tests/expected_levels.txt` ([KERNEL_CENSUS.md](KERNEL_CENSUS.md)); about seven minutes of processor time, run by `tests/test_kernel_census.py` |
 | `python3 scripts/kernel_census/census.py --check` | the full kernel census (the static walk of every declaration and its closure; the kernel's re-check of each theorem, definition and opaque constant, with its unfoldings recorded, inductive types, constructors, recursors and `partial` or `unsafe` definitions excepted; the check theorems included) agrees with the tables of [KERNEL_CENSUS.md](KERNEL_CENSUS.md); about 25 minutes of processor time, not part of `run_all.sh` |
 | `python3 scripts/external_checkers.py` | the proofs re-checked by two kernels independent of Lean's, con-leche and nanoda, on an export of `PM` and `Checks.PinnedStatements`, with a scan of the export, the checkers' counts reconciled with it, a check that no declaration of the repository has an implementation attribute, and ten negative controls ([below](#external-checkers)); a step of `run_all.sh`; the first run fetches and builds the tools (about 3 min more), later runs take about 3 min |
 | `tests/run_all.sh` | the regression tests of [tests/](../tests/README.md), the checks of the Metamath files ([PM_MM.md](PM_MM.md), [PM_RAMIFIED.md](PM_RAMIFIED.md)) among them, and all of the above but `mutate.py --full` and `census.py --check` (`SKIP_SLOW=1` leaves out ClauseSearch, `SKIP_EXTERNAL=1` the external checkers); ends with "all checks passed", or, if something was left out, a Python test that skipped itself included, says so and names it |
@@ -37,7 +37,9 @@ of `tests/run_all.sh`, also need git, network access on their first run and Rust
 
 `AxiomCheck.lean` is generated by `scripts/gen_axiomcheck.py` ([scripts/README.md](../scripts/README.md)).
 It covers every public `theorem` declaration written in a file under `PM/`, found by globbing, with its namespace (the ✱2–✱5
-theorems, `complete`, ✱9–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70–✱74, ✱80–✱85, ✱88, ✱90–✱97, ✱9's own foundation in `PM/Found9/`, the rule, style and model modules), and
+theorems, `complete`, ✱9–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70–✱74, ✱80–✱85, ✱88, ✱90–✱97, ✱9's own foundation in `PM/Found9/`, the rule, style and model modules), except for
+source declarations in the files that `tests/structure_files.txt` lists. The results generated by the commands listed in
+`scripts/gen_axiomcheck.py` are included even there, and AllAxioms.lean covers those files whole. It covers besides
 the public `def` and `abbrev` declarations written in the source whose full names contain "model", ignoring
 case (`finModel`, `twoModel`, `tagModel`, `QModel.collapse`, `QModel.classical` and others), not every
 definition of a model: `ordStruct`, `Cohen.den`, `Cohen.eval` and `Cohen.generic`, for example, are not
@@ -525,11 +527,13 @@ of release 14.0.0, all 2,214 numbered propositions that this release proves amon
 8,465, again with all 2,214.**
 
 *Structure eta* says that a value of a structure is the structure's constructor at its fields. It is one rule more than those of
-con-leche's published proof fragment. The project has proved that the rule is safe; con-leche's authors have not endorsed it. For the
-propositions con-leche's own rules are enough, as the second file shows. Left out of both files are 43 theorems that rest on nested
-inductive types or opaque constants, which the program does not read, and six that are or use `check_table_kinds63` or
-`check_table_kinds64`. In that release each of these two was one computation over a whole table. Now each is made in small pieces
-(PM/Types/Star63To65.lean); the program has not been run on that.
+con-leche's published proof fragment, to which the project has added it; con-leche's own checker, a larger program, has such a rule. The
+rule is proved sound within the stated universe bound; con-leche's authors have not endorsed that proof. For the
+propositions the rules of the fragment are enough, as the second file shows. Left out of both files are 43 theorems that rest on nested
+inductive types or opaque constants, which the program does not read, and six that are or use one of two generated helpers, which it
+declined: `check_table_kinds63._proof_1_1` and `check_table_kinds64._proof_1_1`. In that release each of these two was one computation
+over a whole table. The checks that they belong to, `check_table_kinds63` and `check_table_kinds64`, are now made in small pieces
+(PM/Types/Star63To65.lean). No result for the split checks is reported here.
 
 The theorems are theorem records of our own modules, generated lemmas and self-checks included. Both answers hold at the bound 4, a
 bound on universe levels. To read them rightly:
@@ -597,10 +601,11 @@ Lean axioms: they are the rules of the embedded proof systems (`Thm`, `QThm`, an
 The exhaustive check (`AllAxioms.lean`) finds two kinds of declarations that use Lean's standard axioms. None of either is
 a PM derivation, an axiom-free consistency theorem or a counter-model.
 
-**1,174 lemmas about structures**, in the files that `tests/structure_files.txt` names. They say what a proposition of ✱40 to ✱81
-comes to in a structure, and are proved in Lean's classical logic. A program (PM/WithoutRed/FromModels.lean) takes such a proof
-as a pattern, and writes a derivation that uses no axiom. A declaration of these files whose statement speaks of a derivation,
-by name or by way of a definition, may use none (`Checks/StructureFiles.lean`; `tests/test_axiom_users.py`).
+**1,174 declarations** in the files listed in `tests/structure_files.txt`. They include lemmas about structures, which say what a
+proposition of PM comes to in a structure and are proved in Lean's classical logic. A program (PM/WithoutRed/FromModels.lean)
+uses such proofs as patterns for axiom-free derivations. Others are parts of programs and tactics. The count goes by file and by
+statement, not by use: a declaration of these files whose statement speaks of a derivation, by name or by way of a definition, may
+use no axiom (`Checks/StructureFiles.lean`; `tests/test_axiom_users.py`).
 
 **40 other declarations:**
 

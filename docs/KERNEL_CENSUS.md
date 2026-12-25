@@ -106,7 +106,8 @@ features of the derivations true, and the list of declarations used at a univers
 - **Of the 15 Nat operations the kernel is said to compute on literals, the probes find 14 computed in
   Lean 4.34.1; `Nat.log2` is not** (its probe unfolds `Nat.log2`). The derivations' closure names `Nat.add`, `sub`,
   `mul`, `div`, `mod`, `beq`, `ble` and `pow`.
-- **Axioms**: none in the closure of the derivations. The declarations that depend on one are those of
+- **Axioms**: none in the closure of the derivations. Apart from the declarations counted separately under the rule of
+  `Checks/StructureFiles.lean`, the declarations that depend on one are those of
   `tests/expected_axiom_users.txt`, which [VERIFICATION.md](VERIFICATION.md) describes, with the same
   axioms. Beyond them there are only internal auxiliaries of those declarations and the meta code (last
   table).
@@ -114,8 +115,8 @@ features of the derivations true, and the list of declarations used at a univers
 ## What is counted
 
 **The declarations of the repository** are those of the modules of the two library targets in
-`lakefile.toml`: `PM` (every file under `PM/`) and `Checks` (its roots `Checks/PinnedStatements.lean` and
-`Checks/Canon.lean`; the other files of `Checks/` are check programs run by `lake env lean`, not built).
+`lakefile.toml`: `PM` (every file under `PM/`) and `Checks` (its roots `Checks/PinnedStatements.lean`,
+`Checks/Canon.lean` and `Checks/StructureFiles.lean`; the other files of `Checks/` are check programs run by `lake env lean`, not built).
 They include what Lean generates for them (recursors, `casesOn`, matchers, equation lemmas, `injEq`, the
 compiler's `_unsafe_rec` copies). Each module is in exactly one group. The lists are in
 `scripts/kernel_census/KernelCensus.lean`, and a module in none of them stops the run.
@@ -129,27 +130,18 @@ compiler's `_unsafe_rec` copies). Each module is in exactly one group. The lists
   KindSelectedClasses, KindExclusiveImages, KindRelationSums, KindCoupleClasses, KindSubclassSelections,
   KindMultipliable, KindHereditary, KindAncestrySteps, KindPowerSteps, KindPowerSums, KindOneManyPowers,
   KindGenerations, KindPowerProducts, KindEqualFactors, KindPosterity, KindJunctions, Chain), AsPrinted and
-  AsPrinted90 (the printed formulas that are refuted) and ✱9 by its own method (Found9/Base, Star9,
+  AsPrinted90 (the printed formulas that are refuted), WiderStatements and ✱9 by its own method (Found9/Base, Star9,
   Star9_31Printed, Switch, Exch, Simul, Drinker, SimulDrinker).
 - **(f) The foundations:** the syntaxes and proof systems the derivations are built in (Basic, Quant,
   Rules/Reducibility, Rules/Comprehension, Found9/Syntax, Found9/System). These files also hold soundness
   theorems, which is why they are neither (a) nor (b).
-- **(b) The metatheorems and models:** Complete, Star2, Systems, Orders, Trap, Exotic, IdentLowest,
-  WithoutRed/Basic, Written, Constant, Struct, Periodic, Entries, Steps, Selected, NoComprehension, Presupposed, Limit, Absent, Domain, Symbols,
-  Exchange, EveryReading, Tagged, Given, Assigned, Supplied, ByHand, Renaming, RenamingMatrices, FromFacts, Far, NotGiven, NotGivenClasses, NotGivenBoth, Contexts,
-  Closed, NoProduct, NoImage, LimitContexts, EmptyGiven, WithContexts, Uniform, Classes, WithClasses, RenamingClasses, FiniteValues,
-  FiniteValuesRelations, FiniteValuesByHand, CountableValues, FirstOrderFormulas, FirstOrderStruct, FirstOrderImages, ClosedClasses, Twofold,
-  TwoRows, Similar, Rows, SchroederBernstein, SchroederBernsteinSteps, SchroederBernsteinOrder, SchroederBernsteinAssigned, SchroederBernsteinRule, SchroederBernsteinAnyOrder,
-  SchroederBernsteinOrders, SimilarOrders, ManyRows, ManyRowsCount, SchroederBernsteinSecondOrder, SchroederBernsteinWeaker, SchroederBernsteinSupposed,
-  CorrelationsOfEachOrder, UnitClasses, AssignedSections, SchroederBernsteinSigns, ColouredRows, SchroederBernsteinPredicativeClasses, Families, SchroederBernsteinClasses,
-  AllTypes, AllTypesByOrder, AllTypesClasses, AllTypesKinds, AllTypesPrinted, IdentityByMatrices, MatrixStatement, MatrixOperations,
-  MatrixCalculus, MatrixFormulas, MatrixConverse and MatrixLetter, WithoutRed/Induction/*, WithoutRed/AppendixB/*, Pred/*,
-  StylesEquiv, StylesDiffer, Models/*, Found9/ToStar10, FromStar10, Equiv, Herbrand, Expr, Completeness, RepPrenex,
-  RepOneVar, Found9/Orders, RepAll, NoDummy, Reducibility/*, Types/*, and Checks/PinnedStatements.lean.
-- **(m) Meta code and notation:** WithoutRed/Spare.lean, WithoutRed/Tableau.lean, WithoutRed/Refute.lean, Found9/SearchTactic.lean, Found9/DrinkerTactic.lean and
-  Checks/Canon.lean, and, in any module, a declaration whose type names a constant of the `Lean` namespace: syntax,
-  macros, elaborators and what Lean generates for them. (m) is counted separately. Its closure in core (the elaborator's own; the first
-  line of the tables gives its size) is not tabled.
+- **(b) The metatheorems and models:** soundness, completeness and consistency, orders and styles, the models, the comparison of ✱9's method
+  with ✱10's, the forms of the axiom of reducibility and what fails without it, types and significance, and
+  Checks/PinnedStatements.lean. The modules are those of the list `metatheoryModules` in
+  [KernelCensus.lean](../scripts/kernel_census/KernelCensus.lean).
+- **(m) Meta code and notation:** the modules of the list `metaModules` there, and, in any module, a declaration whose type names a
+  constant of the `Lean` namespace: syntax, macros, elaborators and what Lean generates for them. (m) is counted separately. Its closure
+  in core (the elaborator's own; the first line of the tables gives its size) is not tabled.
 - **The check theorems:** every theorem named `check_…` ([NAMING.md](NAMING.md#check-theorems)), in any
   module of (a), (f) or (b), is in a group of its own instead: the truth-table checks of
   PM/Statements.lean, the notation checks, the order facts of PM/Orders.lean, the pinned statements. Every
@@ -252,8 +244,8 @@ closures (not the meta code) in about seven minutes of processor time. It fails 
 three columns *derivations*, *closure of (a)* and *closure of D* differs from
 `tests/expected_kernel_features.txt`. A new feature is reported with its chain of uses, and a vanished
 one is reported too. The second is when the declarations that depend on an axiom, excluding internal
-auxiliaries, differ from `tests/expected_axiom_users.txt` (lemmas about structures in the files of
-`tests/structure_files.txt` apart). The third is when the declarations of the
+auxiliaries, differ from `tests/expected_axiom_users.txt` (the declarations counted separately under the rule of
+`Checks/StructureFiles.lean` apart). The third is when the declarations of the
 closure of (a) and of the closure of D used at a universe level of 2 or more (what `census.py --levels`
 lists) differ from `tests/expected_levels.txt`. A new one is reported with the nodes at that level and
 its chain of uses, and a vanished one is reported too. The test runs with the other Python tests in
@@ -645,7 +637,7 @@ Each probe is a theorem `op a b = c` with literals of 130 to 400 bits, proved by
 
 Declarations of (a), (f), (b) and the checks, and separately of (m), whose closure contains the axiom.
 
-Lemmas about structures, in the files that tests/structure_files.txt names, are not in the first number: 1147 use `Classical.choice`, 1148 use `Quot.sound`, 1199 use `propext`.
+Declarations counted separately under the rule of Checks/StructureFiles.lean, in the files that tests/structure_files.txt lists, are not in the first number: 1147 use `Classical.choice`, 1148 use `Quot.sound`, 1199 use `propext`.
 
 | Axiom | (a), (f), (b), checks | of them in tests/expected_axiom_users.txt | the others | (m) |
 |---|---:|---:|---|---:|

@@ -4,8 +4,8 @@ The generator used to list its files by name, so the ✱9 foundation (PM/Found9/
 AxiomCheck.lean printing any of its theorems; and it ignored `namespace` blocks, so the lemmas of
 `namespace ClsExpr` were printed as `PM.and`, `PM.imp`, ..., which do not exist. Here: the generator
 globs every PM/**/*.lean file; every file under PM/ that declares a public theorem has each of them in
-AxiomCheck.lean, under its full name, except the files that tests/structure_files.txt names, whose theorems are
-about structures; the results that the commands `granted`, `needs`, … make are printed whatever the file; and
+AxiomCheck.lean, under its full name, except those written in the files that tests/structure_files.txt lists, which
+AllAxioms.lean covers; the results that the commands `granted`, `needs`, … make are printed whatever the file; and
 AxiomCheck.lean is up to date with the generator.
 """
 import importlib.util

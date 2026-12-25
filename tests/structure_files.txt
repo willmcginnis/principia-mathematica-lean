@@ -1,5 +1,5 @@
-# The files whose lemmas are about structures, not about what can be derived, and may use Lean's axioms
-# (propext, Classical.choice, Quot.sound). They prove what a proposition comes to in a structure; the programs of
+# The files in which a declaration may use Lean's axioms (propext, Classical.choice, Quot.sound), if its statement
+# is not about what can be derived. Most have lemmas on what a proposition comes to in a structure; the programs of
 # PM/WithoutRed/FromModels.lean take such a proof as a pattern and write a derivation that uses no axiom.
 # The rule (Checks/StructureFiles.lean): a declaration of one of these files may use an axiom only if its statement
 # does not speak of a derivation, that is, does not name PM.QThm, itself or by way of a definition. So every result of a table (pred_…, identity_…,

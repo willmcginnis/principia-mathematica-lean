@@ -69,7 +69,7 @@ and the labels in [docs/FIDELITY.md](docs/FIDELITY.md). When you add or change a
 ```
 lake build                       # no errors
 lake env lean AxiomCheck.lean    # the new theorems report "does not depend on any axioms"
-lake env lean AllAxioms.lean     # still 40 declarations using an axiom, lemmas about structures apart; none is a PM derivation
+lake env lean AllAxioms.lean     # still 40 declarations using an axiom, those of the files in tests/structure_files.txt apart; none is a PM derivation
 lake env lean RedCheck.lean      # 0 disagreements between signatures and proofs
 lake env lean StyleCheck.lean    # every PM proposition passes in Sys.full of all four styles
 python3 data/fidelity_counts.py  # only the count lines, no inconsistency lines
@@ -83,7 +83,8 @@ tests/run_all.sh                 # all of the above, ClauseSearch, the quick sta
 mutation, and the Mathlib counterparts, which download Mathlib. The maintainer runs it by hand, and
 from release 5.0.0 on before a release is pushed; a pull request does not need it.
 
-If you add theorems, also run `python3 scripts/gen_axiomcheck.py`, so that `AxiomCheck.lean` covers them.
+If you add theorems, also run `python3 scripts/gen_axiomcheck.py`, so that `AxiomCheck.lean` covers them
+(all but those written in the files that `tests/structure_files.txt` lists; AllAxioms.lean covers these).
 Then follow [docs/MAINTAINING.md](docs/MAINTAINING.md#a-routine-update), *A routine update*: the work, then
 the record. Pages say what is true now, with no dates in running text or headings and nothing kept at an
 old place; when, by whom and why something changed goes in the commit message, and what changed in CHANGELOG.md

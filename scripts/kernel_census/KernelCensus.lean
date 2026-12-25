@@ -691,7 +691,7 @@ open KernelCensus in
       let us := (ds.filter r.contains).qsort Name.lt
       unless us.isEmpty do m := m.insert a us
     return m
-  -- the lemmas about structures, in the files that tests/structure_files.txt names, are counted apart
+  -- the declarations that the rule of Checks/StructureFiles.lean sets apart, in the files that tests/structure_files.txt lists, are counted by themselves
   let files ← StructureFiles.listed
   let (gSt, gPm) := (gA ++ gF ++ gB ++ gC).partition (StructureFiles.aboutStructures env files)
   let uAFB := users gPm

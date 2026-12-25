@@ -811,8 +811,9 @@ itself. The per-proposition ledgers have the format of `data/star11_ledger.json`
 
 ## 4. Axioms
 
-In release 16.1.0, `AxiomCheck.lean` lists 17215 names: every public theorem under `PM/`, check theorems
-included, and the public definitions whose names contain "model" ([VERIFICATION.md](VERIFICATION.md)); 17208
+In release 16.1.0, `AxiomCheck.lean` lists 17215 names: every public theorem written under `PM/`, check theorems
+included, except in the files that `tests/structure_files.txt` lists; the results made there and elsewhere by commands; and
+the public definitions whose names contain "model" ([VERIFICATION.md](VERIFICATION.md)); 17208
 report no axioms. The other 7 are the
 three propositional metatheorems and four declarations of the classical collapse model (below). Every PM
 theorem (✱2–✱5, the `q…` theorems of ✱9–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62, ✱70–✱74, ✱80–✱85, ✱88 and ✱90–✱97, and ✱9 by its own method, `PM.F9.f…`), `complete`, `qsound`, `QThm.mono`,
@@ -824,12 +825,13 @@ PM/StylesDiffer.lean (`styles_not_equiv` among them), the theorems of PM/Found9/
 PM/Found9/Expr.lean, PM/Found9/Completeness.lean, PM/Found9/RepPrenex.lean, PM/Found9/Drinker.lean,
 PM/Found9/SimulDrinker.lean, PM/Found9/RepOneVar.lean, PM/Found9/Orders.lean, PM/Found9/RepAll.lean and
 PM/Found9/NoDummy.lean (`complete_AE_russell`, `drinker_russell`, `rep_iff_prenexAdm`, `rep_all`,
-`noDummy_iff` among them), the theorems of PM/Reducibility/ and PM/Models/Tables.lean, the exotic-term theorems of PM/Exotic.lean, the theorems of PM/IdentLowest.lean, PM/WithoutRed/ (but for its lemmas about structures, below) and PM/Types/, `restyle`, `styles_equiv` (and `styles_equiv_full`, `styles_equiv_real`), `curry_order`,
+`noDummy_iff` among them), the theorems of PM/Reducibility/ and PM/Models/Tables.lean, the exotic-term theorems of PM/Exotic.lean, the theorems of PM/IdentLowest.lean, PM/WithoutRed/ (but for the declarations set apart below) and PM/Types/, `restyle`, `styles_equiv` (and `styles_equiv_full`, `styles_equiv_real`), `curry_order`,
 `second_clause_iff_lowestOrder`, `anyLe_iff_le_maxL`, `lvl_iff_order`, `lvlArg_iff_orderArg`, the trap
 theorems and the golden theorems are axiom-free.
 
 `AllAxioms.lean`: all 34304 declarations under `PM` in release 16.1.0 and all 2243 private declarations of the PM modules
-(`_private.PM.…`, skipped before an external review). 1,174 lemmas about structures use an axiom
+(`_private.PM.…`, skipped before an external review). 1,174 declarations in the files listed in
+`tests/structure_files.txt` use an axiom
 ([VERIFICATION.md](VERIFICATION.md#leans-axioms)), and exactly 40 other declarations:
 
 | Declarations | Axioms | Why |

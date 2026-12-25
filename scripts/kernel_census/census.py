@@ -431,7 +431,7 @@ def report(c):
     out += ["", "### The three axioms: the declarations of the repository that depend on each", ""]
     exp = expected_axiom_users()
     out += ["Declarations of (a), (f), (b) and the checks, and separately of (m), whose closure contains "
-            "the axiom.", "", "Lemmas about structures, in the files that tests/structure_files.txt names, are not in the first number: "
+            "the axiom.", "", "Declarations counted separately under the rule of Checks/StructureFiles.lean, in the files that tests/structure_files.txt lists, are not in the first number: "
             + ", ".join(f"{v.get('structures', 0)} use `{a}`" for a, v in sorted(c["axiomUsers"].items())) + ".", "",
             "| Axiom | (a), (f), (b), checks | of them in tests/expected_axiom_users.txt | the others | (m) |",
             "|---|---:|---:|---|---:|"]
