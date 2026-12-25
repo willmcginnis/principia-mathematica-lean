@@ -278,7 +278,8 @@ Names: `PM.F9.f9_21` is ✱9·21 by ✱9's method; `PM.q9_21` (PM/Star10.lean) i
     Q_x = (∃z) : (y) . ∼(φx ∨ φy) ∨ φz; modus ponens gives Q_x, and ✱9·13 the proposition. The same
     proof gives ✱9·31 in C without ✱8·13 and in L without Switch (`f9_31_printed_any`,
     `f9_31_plus_any`). Its two qualifications are stated in [STAR9_READINGS.md](STAR9_READINGS.md)
-    (Notes).
+    (Notes). A companion project has derived all 28 numbered propositions again under A, from checked
+    certificates; what that shows is in [VERIFICATION.md](VERIFICATION.md#what-these-checks-show-and-what-they-do-not).
   - B: line (3) to line (4) is a definitional rewrite (`f9_31`).
 - **Landini's line numbers and PM's.** Landini writes ✱9·31's proof in six lines **[DOC] (2000, §4)**:
   1 "Ax v Ay .⊃. (∃z)Az" (✱9.11); 2 its (y) (UG); 3 "(∃y)(Ax v Ay) ⊃ (∃z)Az" (2, ✱9.02, ✱9.03); 4 its (x)

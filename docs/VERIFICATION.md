@@ -426,6 +426,17 @@ read this rightly:
   declaration records is the same, field for field, as in the release's export, once the numbers by which records refer to each
   other are looked up.
 
+The same project has derived the 28 numbered propositions of ✱9 once more, from checked certificates ([its
+page](https://github.com/willmcginnis/proof-checking-across-foundations/blob/main/derivation-certificates/star9/README.md)). They are the
+propositions as release 2.0.0 (`757ca2d`) states them, under one of our four readings: A, the definitions as printed with no rule
+added ([STAR9_READINGS.md](STAR9_READINGS.md)). A certificate is a list of steps in a small first-order copy of the rules that ✱9 uses,
+✱1·2–✱1·6, ✱9·1, ✱9·11, ✱9·12 and ✱9·13. A program checks the list; that whatever it accepts can be derived in the copy is a theorem
+proved in Lean. A second theorem carries each derivation over to `Thm9`, our system for ✱9, and gives the proposition in the very form
+in which this repository declares it. Lean reports no axiom for any of this. Trusted are Lean's kernel, and two things that a reader has
+to look at: that `757ca2d` is the code meant, and that `Reading.printed` is reading A. A derivation in the copy gives a theorem here, and
+nothing is claimed the other way. Nor is anything claimed about the other readings, about ✱10, or about whether `Thm9` is faithful to PM,
+and the certificates are not PM's own proofs. No check of this page runs any of it.
+
 The checks of this page do not show:
 
 - that the statements say what PM says: that is the business of the pinned statements, the ledgers and
