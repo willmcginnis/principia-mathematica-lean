@@ -67,7 +67,7 @@ Of Section C, "One-many, many-one, and one-one relations", all five chapters are
   converse domain. PM says that two similar classes "have the same cardinal number of terms" (p. 476); cardinal numbers are not
   reached here. The last proposition, ✱73·88, is the Schröder-Bernstein theorem;
 - **✱74:** one-many and many-one relations with limited fields. R ↾ β is R with its arguments limited to the class β, and β ↿ R is R
-  with its values limited to it. For example, if s'κ is the class of all members of the classes in κ, then R ↾ s'κ is one-many if and
+  with its values limited to β. For example, if s'κ is the class of all members of the classes in κ, then R ↾ s'κ is one-many if and
   only if R ↾ β is, for each β in κ (✱74·81).
 
 **The Schröder-Bernstein theorem** is PM's ✱73·88 (`q73_88` in [PM/Star73.lean](PM/Star73.lean)). In PM's words, "if α is similar to

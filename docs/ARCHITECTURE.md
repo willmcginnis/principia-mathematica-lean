@@ -643,7 +643,8 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
     (`check_star74_774_line_1`). In that of ✱74·84 the equivalence from which line (3) starts does not hold from right to left for
     every x and z (`check_star74_84_line_3`), and it is used from left to right.
   - "Hp ✱74·76" in ✱74·761 is read as the first two factors of that hypothesis (`check_star74_761_whole_hp`).
-  - 30 of the 86 have a condition on one or two letters, and each letter has a counter-model without it.
+  - 30 of the 86 have a condition on one or two letters. Each letter has a counter-model without its condition, which keeps the
+    condition on the other letter where there are two.
 - `PM/KindSubrelations.lean`: for ✱80 and ✱81, ✱33·263 and ✱33·264 for the classes that D'R and ᗡ'R are, ι'x under a hypothesis, and
   ∃!(ιμ)(Φμ) for any description.
 - `PM/KindLimitSums.lean`: for ✱80·1 to ✱80·69, inference under a hypothesis (products, cases, refutation, existence), and limited
@@ -654,12 +655,12 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
   - The class that P_Δ'κ is, R̂(R ∈ 1 → Cls . R ⪽ P . ᗡ'R = κ), is `symSelectionCls P κ`. `qselsMem` says that R ∈ P_Δ'κ is
     equivalent to membership of it, if some predicative function gives P. Most of the proofs work with that class under a hypothesis.
   - The factor y ∈ κ of ✱80·4 is not used (`check_star80_4_without_factor`).
-  - 37 of the 75 have a condition on one, two or three letters, and each letter has a counter-model without it.
+  - 37 of the 75 have a condition on one, two or three letters. Each letter has a counter-model, to the proposition without any of its
+    conditions.
 - `PM/Star81.lean`: all 18 numbered propositions of ✱81, on selections from κ when P ↾ κ is many-one. It defines no sign of PM's.
   - Most of them are had from two lemmas: for x in D'R, yR̆x is equivalent to y ∈ κ . xPy (`qselsAtDom`), and R is
     (D'R) ↿ P ↾ κ (`qselsIsLim`).
-  - ✱81·23 has the authors' correction. Eight of the 18 have a condition on two or three letters, and each letter has a counter-model
-    without it.
+  - ✱81·23 has the authors' correction. Eight of the 18 have a condition on two or three letters, with counter-models as in ✱80.
 - `PM/Trap.lean`: two degenerate variable families at which every formula is a theorem
   ([SEMANTICS.md](SEMANTICS.md)), with ✱12·1, and at the one-element family also with comprehension alone
   (`trap_unit_compr`).
