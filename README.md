@@ -4,9 +4,9 @@ This project formalizes Whitehead and Russell's *Principia Mathematica* (PM; fir
 a proof assistant. PM's formulas and rules of proof are represented inside Lean, which checks every
 derivation made with them. This is called a deep embedding.
 
-Of the 3,235 numbered assertions of Volume I, [2,214 are proved](docs/PROGRESS.md): those of Part I, ✱1–✱43, with some
-exceptions, and those of ✱50–✱56, ✱60–✱62 and ✱70–✱73 in Part II. Volume I runs to ✱97. The latest chapters are ✱72,
-with further propositions on one-many, many-one and one-one relations, and ✱73, on the similarity of classes.
+Of the 3,235 numbered assertions of Volume I, [2,214 are proved](docs/PROGRESS.md). They are those of Part I, ✱1–✱43,
+with some exceptions, and those of ✱50–✱56, ✱60–✱62 and ✱70–✱73 in Part II. Volume I runs to ✱97. The latest chapters
+are ✱72, with further propositions on one-many, many-one and one-one relations, and ✱73, on the similarity of classes.
 
 **The Schröder-Bernstein theorem** is the last proposition of ✱73, ✱73·88 (`q73_88` in
 [PM/Star73.lean](PM/Star73.lean)). In PM's words, "if α is similar to a part of β, and β is similar to a part of α, then
