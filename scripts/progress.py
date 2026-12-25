@@ -120,7 +120,16 @@ SUBJECT = {2: "immediate consequences of the primitive propositions", 3: "the lo
            82: "selections from relative products",
            83: "selections from classes of classes",
            84: "classes of mutually exclusive classes",
-           85: "miscellaneous propositions on selections"}
+           85: "miscellaneous propositions on selections",
+           88: "conditions for the existence of selections",
+           90: "the ancestral relation",
+           91: "powers of a relation",
+           92: "powers of one-many and many-one relations",
+           93: "inductive analysis of the field of a relation",
+           94: "powers of relative products",
+           95: "the equi-factor relation",
+           96: "the posterity of a term",
+           97: "analysis of the field of a relation into families"}
 
 # Chapters that the tables count by ✱10's method but that are also formalized by their own method, which the
 # tables do not count: the directory, the ledger and the page that reports the results by that method. Shown
@@ -631,7 +640,16 @@ PARTS = [("Propositional logic", (1, 2, 3, 4, 5), "range"),
          ("Selections from relative products", (82,), "chapters"),
          ("Selections from classes of classes", (83,), "chapters"),
          ("Classes of mutually exclusive classes", (84,), "chapters"),
-         ("Miscellaneous propositions on selections", (85,), "chapters")]
+         ("Miscellaneous propositions on selections", (85,), "chapters"),
+         ("Conditions for the existence of selections", (88,), "chapters"),
+         ("The ancestral relation", (90,), "chapters"),
+         ("Powers of a relation", (91,), "chapters"),
+         ("Powers of one-many and many-one relations", (92,), "chapters"),
+         ("Inductive analysis of the field of a relation", (93,), "chapters"),
+         ("Powers of relative products", (94,), "chapters"),
+         ("The equi-factor relation", (95,), "chapters"),
+         ("The posterity of a term", (96,), "chapters"),
+         ("Analysis of the field of a relation into families", (97,), "chapters")]
 WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
 
 

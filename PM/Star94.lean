@@ -89,8 +89,8 @@ theorem q94_13 [Reducibility S] (R : Sym V (.rel k l)) (T : Sym V (.rel l k)) (U
         (G := fun P => QF.and (symPot (R ❘ₖ T) fun lam => P ∈ₖ lam) (P ❘ₖ R =ₖ R ❘ₖ (T ❘ₖ R)))
         (Kind.ext_and (qextMemDesc _) ((qmapProdR R).ext (Kind.ext_eqL (Arg.isKind _) _)))
         (qput (qgivenRProd _ _)) (QL.t2_08 _))))
-/-- ✱94·14 `⊢ . | R''Pot'(R | S) = R |''Pot'(S | R)`. The hint. ✱94·12·13, read at a member of each class (`KRel.mem`).
-    -/
+/-- ✱94·14 `⊢ . | R''Pot'(R | S) = R |''Pot'(S | R)`. PM's Dem., by ✱94·12·13, read at a member of each class
+    (`KRel.mem`). -/
 theorem q94_14 [Reducibility S] (R : Sym V (.rel k l)) (T : Sym V (.rel l k)) :
     QThm S (symPot (R ❘ₖ T) fun lam => symPot (T ❘ₖ R) fun ρ => symProdR R ʻʻₖ lam =ₖ symProdL R ʻʻₖ ρ) :=
   have a := qpotIs (S := S) (qgivenRProd R T)
@@ -172,7 +172,7 @@ theorem q94_201 [Reducibility S] (R : Sym V (.rel k l)) (T : Sym V (.rel l k)) (
     (qexIn (e (T ❘ₖ R)) (qput qgivenIdent) (qcomp
       (qsyl (qsyl (qput ((Arg.isKind _).reflX qgivenIdent)) (qorIn _ _)) (qiffMpr (qpotOrIdent R T _)))
       (qput (qsymEqSymm (qprodIdentMid T R)))))
-/-- ✱94·21 `⊢ . Pot'(S | R) = (S ‖ R)''{Pot'(R | S) ∪ ι'I}`. The hint. ✱94·2·201, read at a member. -/
+/-- ✱94·21 `⊢ . Pot'(S | R) = (S ‖ R)''{Pot'(R | S) ∪ ι'I}`. PM's Dem., by ✱94·2·201, read at a member. -/
 theorem q94_21 [Reducibility S] (R : Sym V (.rel k l)) (T : Sym V (.rel l k)) :
     QThm S (symPot (T ❘ₖ R) fun ρ => symPot (R ❘ₖ T) fun lam => symDesc (ιₖ ʻₖ 𝐈ₖ)
       fun κ => ρ =ₖ (T ‖ₖ R) ʻʻₖ (lam ∪ₖ κ)) :=
@@ -359,8 +359,8 @@ theorem q94_41 [Reducibility S] (R : Sym V (.rel k l)) (T : Sym V (.rel l k)) :
   qsyl (qeqTransUnder (qsyl r (qmapImg T _ _))
       (qimgReturnSub (QL.t3_26 _ _) (qprodDom T) (qput (qgivenProduct K)) s))
     (qiffMpr (qmapDescEq a a (KMap.comp (qmapImg T) qmapCdomProduct) f))
-/-- ✱94·42 `⊢ : R ∈ 1 → Cls . ⊃ . R̆''p'ᗡ''Pot'(R | S) = p'ᗡ''| R''Pot'(R | S)`. The hint. The lines of ✱72·341 and
-    ✱94·4, by ✱72·34 and ✱43·411, at the class Pot'(R | S), which is not null by ✱91·351. -/
+/-- ✱94·42 `⊢ : R ∈ 1 → Cls . ⊃ . R̆''p'ᗡ''Pot'(R | S) = p'ᗡ''| R''Pot'(R | S)`. PM's Dem. By ✱72·34 and ✱43·411 at the
+    class Pot'(R | S), which is not null by ✱91·351. -/
 theorem q94_42 [Reducibility S] (R : Sym V (.rel k l)) (T : Sym V (.rel l k)) :
     QThm S (imp (R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symPot (R ❘ₖ T) fun lam => symPot (R ❘ₖ T)
       fun ρ => R̆ₖ ʻʻₖ pʻᗡₖ ʻʻₖ lam =ₖ pʻᗡₖ ʻʻₖ symProdR R ʻʻₖ ρ)) :=
@@ -414,7 +414,7 @@ theorem q94_442 [Reducibility S] (R : Sym V (.rel k l)) (T : Sym V (.rel l k)) :
   have e := a.out b (qmapImg _) (qmapImg _) (q94_14 R T)
   qsyl (qeqTransUnder (qsyl (q94_42 R T) (qiffMp (qmapDescEq a a r f))) (qput (qmapCdomProduct.put e)))
     (qiffMpr (qmapDescEq a b r h))
-/-- ✱94·5 `⊢ . p'ᗡ''Pot'(S | R) = p'ᗡ''R |''Pot'(S | R)`. The hint. ✱94·402 twice and ✱94·401 with the letters
+/-- ✱94·5 `⊢ . p'ᗡ''Pot'(S | R) = p'ᗡ''R |''Pot'(S | R)`. PM's Dem., by ✱94·402 twice and ✱94·401 with the letters
     exchanged. -/
 theorem q94_5 [Reducibility S] (R : Sym V (.rel k l)) (T : Sym V (.rel l k)) :
     QThm S (symPot (T ❘ₖ R) fun lam => symPot (T ❘ₖ R) fun ρ => pʻᗡₖ ʻʻₖ lam =ₖ pʻᗡₖ ʻʻₖ symProdL R ʻʻₖ ρ) :=
@@ -450,8 +450,8 @@ theorem q94_52 [Reducibility S] (R : Sym V (.rel k l)) (T : Sym V (.rel l k)) :
   have e := b.out b qmapCdomProduct h (q94_5 R T)
   qsyl (qeqTransUnder (qput e) (qturnUnder (qsyl (q94_441 R T) (qiffMp (qmapDescEq a b t h)))))
     (qiffMpr (qmapDescEq b a qmapCdomProduct t))
-/-- ✱94·53 `⊢ : R ∈ 1 → 1 . ᗡ'(R | S) ⊂ D'R . ⊃ . p'ᗡ''Pot'(R | S) sm p'ᗡ''Pot'(S | R)`. PM's Dem. By ✱94·51 and
-    ✱93·261, and by ✱73·21, on which ✱73·22 rests: R is one-one, and p'ᗡ''Pot'(R | S) is in D'R. -/
+/-- ✱94·53 `⊢ : R ∈ 1 → 1 . ᗡ'(R | S) ⊂ D'R . ⊃ . p'ᗡ''Pot'(R | S) sm p'ᗡ''Pot'(S | R)`. PM's Dem. By ✱94·51, ✱93·261
+    and ✱73·21, with their descriptions put as classes. -/
 theorem q94_53 [Reducibility S] (R : Sym V (.rel k l)) (T : Sym V (.rel l k)) :
     QThm S (imp (QF.and (R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (ᗡₖ ʻₖ (R ❘ₖ T)) fun α => symDesc (𝐃ₖ ʻₖ R) fun β => α ⊂ₖ β))
       (symPot (R ❘ₖ T) fun lam => symPot (T ❘ₖ R) fun ρ => symHolds (pʻᗡₖ ʻʻₖ lam) 𝐬𝐦ₖ (pʻᗡₖ ʻʻₖ ρ))) :=
@@ -540,7 +540,7 @@ theorem q94_61 [Reducibility S] (R : Sym V (.rel k k)) (T : Sym V (.rel k k)) (M
     qimpMpH (qcomp (qweak (QL.t3_27 _ _)) (QL.t3_27 _ _)) (qweak (qweak (q94_6 R T M P)))))
     (qded (qcommuteRpo N R fun P =>
       qturnUnder (qimpMpH (qcomp (QL.t3_27 _ _) (qweak (QL.t3_27 _ _))) (qweak (qweak (q94_6 R T P N))))))
-/-- ✱94·62 `⊢ : R | S = S | R . ⊃ . R_po | S_po = S_po | R_po`. The hint. ✱94·61 twice (`qcommuteRpo`). -/
+/-- ✱94·62 `⊢ : R | S = S | R . ⊃ . R_po | S_po = S_po | R_po`. PM's Dem., by ✱94·61 twice (`qcommuteRpo`). -/
 theorem q94_62 [Reducibility S] (R : Sym V (.rel k k)) (T : Sym V (.rel k k)) :
     QThm S (imp (R ❘ₖ T =ₖ T ❘ₖ R) (R₍ₚₒ₎ₖ ❘ₖ T₍ₚₒ₎ₖ =ₖ T₍ₚₒ₎ₖ ❘ₖ R₍ₚₒ₎ₖ)) :=
   qturnUnder (qcommuteRpo T₍ₚₒ₎ₖ R fun P => qturnUnder

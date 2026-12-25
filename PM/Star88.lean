@@ -313,7 +313,7 @@ theorem q88_26 [Reducibility S] (κ : Sym V (.cls (.cls k))) :
 /-! ## ✱88·3 to ✱88·39: forms of the multiplicative axiom -/
 /-- ✱88·3 `⊢ :: Mult ax . ≡ :. κ ∈ Cls ex² excl . ⊃_κ : (∃μ) : α ∈ κ . ⊃_α . μ ∩ α ∈ 1` [✱4·2 . (✱88·03)] k is the
     kind of the members of the α. The hint. -/
-theorem q88_3 [Reducibility S] :
+theorem q88_3 :
     QThm S (iff (symMultAx k) (symAll fun κ : Sym V (.cls (.cls k)) => imp (κ ∈ₖ 𝐂𝐥𝐬𝐞𝐱²𝐞𝐱𝐜𝐥ₖ)
       (symEx fun μ => symAll fun α => imp (α ∈ₖ κ) (μ ∩ₖ α ∈ₖ 𝟏ₖ)))) :=
   QL.t4_2 (symMultAx k)

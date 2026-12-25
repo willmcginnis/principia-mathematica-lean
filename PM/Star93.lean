@@ -412,7 +412,7 @@ theorem qminPower [Reducibility S] {H : QF V} {P T : Sym V (.rel k k)}
   have s := qsubTrans (qput (QThm.mp (qsym33_161 T) (QL.t3_27 _ _))) (qpotidField h)
   qeqTransUnder (qput (qminCdom P T)) (qsyl (qeqTransUnder (qput (qsym22_51 _ _))
     (qmpIff s (qsym22_621 _ (qput (qkfunCdom.1 T))))) (qmapDiffL _ _ _))
-/-- ✱93·21 `⊢ : α ∈ gen'P . ≡ . (∃T) . T ∈ Potid'P . α = ᗡ'T − ᗡ'(T | P)` [✱93·2·132] PM's Dem. ᗡ'T is in C'P for a T of
+/-- ✱93·21 `⊢ : α ∈ gen'P . ≡ . (∃T) . T ∈ Potid'P . α = ᗡ'T − ᗡ'(T | P)` [✱93·2·132] The hint. ᗡ'T is in C'P for a T of
     Potid'P (`qpotidField`), so that the factor C'P in the class of ✱93·132 falls away. -/
 theorem q93_21 [Reducibility S] (P : Sym V (.rel k k)) (α : Sym V (.cls k)) :
     QThm S (iff (α ∈ₖ 𝐠𝐞𝐧ʻP) (symEx fun T => QF.and (symPotid P fun lam => T ∈ₖ lam) (symDesc (ᗡₖ ʻₖ T)
@@ -459,7 +459,7 @@ theorem q93_221 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P
 /-- Some φ! gives gen'P for any P. -/
 theorem qgivenGen [Reducibility S] (P : Sym V (.rel k k)) : QThm S (symGiven (𝐠𝐞𝐧ʻP)) :=
   Arg.given_of_ext (Kind.ext_desc (F := fun lam α => α ∈ₖ (𝐦𝐢𝐧ₖ P)⃗ₖ ʻʻₖ ᗡₖ ʻʻₖ lam) _ fun _ => qextMem _)
-/-- ✱93·23 `⊢ . gen'P = ι'B⃗'P ∪ min⃗_P''ᗡ''Pot'P`. The hint. By ✱91·23, the image of a sum being the sum of the images
+/-- ✱93·23 `⊢ . gen'P = ι'B⃗'P ∪ min⃗_P''ᗡ''Pot'P`. PM's Dem. By ✱91·23, the image of a sum being the sum of the images
     (✱37·22). ✱53·31 is had for the class. P has the premise that some φ! gives it, which PM does not print
     (`not_qthm_star93_23_without_given`). -/
 theorem q93_23 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
@@ -704,7 +704,7 @@ theorem qgenRest [Reducibility S] {H : QF V} {P : Sym V (.rel k k)} (g : QThm S 
         (q93_27 P x))) (qweak p))
       (have f := qsubTake (qput (QThm.mp (qsym33_161 P) (QL.t3_27 _ _))) (qallPowBase (qweak g) (QL.t3_27 _ _))
        qlessIn f (qmprIff (qmprIff (QL.t3_27 _ _) (qweak p)) (qsyl (qmprIff f (qweak d)) (q93_27 P x))))
-/-- ✱93·271 `⊢ . C'P − s'gen'P = p'ᗡ''Pot'P`. The hint. At each member. That p'ᗡ''Pot'P is in C'P is had from ᗡ'P
+/-- ✱93·271 `⊢ . C'P − s'gen'P = p'ᗡ''Pot'P`. PM's Dem. At each member. That p'ᗡ''Pot'P is in C'P is had from ᗡ'P
     (`qallPowBase`), for ✱93·261. P has the premise that some φ! gives it, which PM does not print
     (`not_qthm_star93_271_without_given`). -/
 theorem q93_271 [Reducibility S] {P : Sym V (.rel k k)} (hP : QThm S (symGiven P)) :
@@ -821,7 +821,7 @@ theorem q93_32 [Reducibility S] (P : Sym V (.rel k k)) (α : Sym V (.cls k)) :
     qsyl (qded (qimpIffTrans (qsyl (qgenImage (QL.t3_26 _ _) (QL.t3_27 _ _)) (Kind.ext_eqR (Arg.isKind _) α _ _))
       (qimpIffSymm (qrelBeg.atUnder (qweak g) ((qmapImg T̆ₖ).ext (Kind.ext_eqR (Arg.isKind _) α))))))
       (qiffMp (QL.t5_32 _ _ _)))
-/-- ✱93·33 `⊢ : P ∈ 1 → Cls . α ∈ gen'P . ⊃ . P̆''α ∈ gen'P` [✱93·2·31 . ✱91·28·281] PM's Dem. By ✱91·28 and the lemma
+/-- ✱93·33 `⊢ : P ∈ 1 → Cls . α ∈ gen'P . ⊃ . P̆''α ∈ gen'P` [✱93·2·31 . ✱91·28·281] The hint. By ✱91·28 and the lemma
     of ✱93·31 (`qminNext`). -/
 theorem q93_33 [Reducibility S] (P : Sym V (.rel k k)) (α : Sym V (.cls k)) :
     QThm S (imp (QF.and (P ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (α ∈ₖ 𝐠𝐞𝐧ʻP)) (P̆ₖ ʻʻₖ α ∈ₖ 𝐠𝐞𝐧ʻP)) :=
@@ -1042,8 +1042,8 @@ theorem q93_4 [Reducibility S] (P : Sym V (.rel k k)) (T : Sym V (.rel k k)) :
                 (qexOfMem _ _)))
     (qextPut (G := fun α => ∃!ₖ α) qextNonempty (qput (qminFirst P)) b))
     (qminUnder P (qsyl t (qholdsLeft _ _ _)) qextNonempty)
-/-- ✱93·41 `⊢ : P ∈ 1 → Cls . ᗡ'P ⊂ D'P . ∃!B⃗'P . ⊃ . gen'P ∈ Cls ex² excl` [✱93·2·4·25 . ✱84·13 . ✱24·63] PM's Dem. By
-    ✱93·4·25 and ✱84·13. That Λ is not a member is had from ✱93·4 by ✱24·54. -/
+/-- ✱93·41 `⊢ : P ∈ 1 → Cls . ᗡ'P ⊂ D'P . ∃!B⃗'P . ⊃ . gen'P ∈ Cls ex² excl` [✱93·2·4·25 . ✱84·13 . ✱24·63] The hint. By
+    ✱93·4·25 and ✱84·13. That Λ is not a member is had from ✱93·4. -/
 theorem q93_41 [Reducibility S] (P : Sym V (.rel k k)) :
     QThm S (imp (QF.and (QF.and (P ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (ᗡₖ ʻₖ P) fun α => symDesc (𝐃ₖ ʻₖ P)
       fun β => α ⊂ₖ β)) (symDesc (𝐁ₖ⃗ₖ ʻₖ P) fun α => ∃!ₖ α)) (𝐠𝐞𝐧ʻP ∈ₖ 𝐂𝐥𝐬𝐞𝐱²𝐞𝐱𝐜𝐥ₖ)) :=

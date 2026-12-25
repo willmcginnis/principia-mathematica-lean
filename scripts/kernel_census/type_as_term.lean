@@ -34,6 +34,10 @@ def derivationModules : List Name := [`PM.Statements, `PM.Replay, `PM.Replay2, `
   `PM.KindLimitSums, `PM.KindRemainders, `PM.Star80, `PM.Star81, `PM.KindProductSteps, `PM.KindProductMaps, `PM.Star82,
   `PM.KindTypeClasses, `PM.KindSelectedClasses, `PM.Star83, `PM.KindExclusiveImages, `PM.Star84, `PM.KindRelationSums,
   `PM.KindCoupleClasses, `PM.KindSubclassSelections, `PM.Star85,
+  `PM.KindMultipliable, `PM.Star88, `PM.KindHereditary, `PM.KindAncestrySteps, `PM.Star90, `PM.KindPowerSteps,
+  `PM.KindPowerSums, `PM.Star91, `PM.KindOneManyPowers, `PM.Star92, `PM.KindGenerations, `PM.Star93,
+  `PM.KindPowerProducts, `PM.Star94, `PM.KindEqualFactors, `PM.Star95, `PM.KindPosterity, `PM.KindJunctions,
+  `PM.Star96, `PM.Star97,
   `PM.Chain, `PM.Found9.Base, `PM.Found9.Star9, `PM.Found9.Star9_31Printed, `PM.Found9.Switch,
   `PM.Found9.Exch, `PM.Found9.Simul, `PM.Found9.Drinker, `PM.Found9.SimulDrinker]
 def foundationModules : List Name := [`PM.Basic, `PM.Quant, `PM.Rules.Reducibility,
