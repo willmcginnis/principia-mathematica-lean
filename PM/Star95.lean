@@ -11,8 +11,8 @@ import PM.KindEqualFactors
   "without the use of numbers" (p. 626). ✱95·52 makes their sum one-one under conditions, and from it follow ✱95·63 and
   ✱95·71, which with ✱94·53 or ✱94·54 gives the Schröder-Bernstein theorem again.
 
-  State of the file: a draft. All 58 and the two without a number are stated; a proof that is still to be written is
-  `sorry`. PM's S and S' are `T` and `T'` in Lean, where S names the system, and PM's T and T' are `U` and `U'`.
+  State of the file: all 58 and the two without a number are stated and proved. PM's S and S' are `T` and `T'` in Lean,
+  where S names the system, and PM's T and T' are `U` and `U'`.
 
   Types. P relates things of a kind k, Q things of a kind l, and R and the members M of (P ✱ Q)'R things of k to things
   of l. (P ‖ Q)_✱ is ✱90·01 for a relation between such relations.

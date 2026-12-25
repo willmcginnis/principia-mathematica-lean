@@ -14,7 +14,7 @@ import PM.KindGenerations
   one step from it and no more, and so on. The terms of C'P that belong to no generation are those of p'ᗡ''Pot'P
   (✱93·274·275). ✱93·1 to ✱93·12 are "also used in the theory of series" (p. 609).
 
-  State of the file: a draft. All 57 are stated; a proof that is still to be written is `sorry`. PM's S is `T` in Lean,
+  State of the file: all 57 are stated and proved. PM's S is `T` in Lean,
   where S names the system, and where S and T both occur PM's T is `U`.
 
   Types. P relates things of one kind k. B is a relation of things to relations, so that B'P and B⃗'P are descriptive

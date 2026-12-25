@@ -1,8 +1,8 @@
 import PM.KindHereditary
 /-!
   Steps that the proofs of ✱93 use, for things of any kinds: classes α − β, α ∩ β and α ∩ γ − R''α as functions. No sign
-  that ✱88 to ✱97 define occurs, and no proposition of PM has its number here. State of the file: a draft; the proofs of
-  ✱93 add to it. The relations Λ̇ and x ↓ y ⊍ y ↓ x at the end are for the refutations of printed forms in ✱93 to ✱97.
+  that ✱88 to ✱97 define occurs, and no proposition of PM has its number here. State of the file: complete. The
+  relations Λ̇ and x ↓ y ⊍ y ↓ x at the end are for the refutations of printed forms in ✱93 to ✱97.
 -/
 namespace PM
 namespace QF

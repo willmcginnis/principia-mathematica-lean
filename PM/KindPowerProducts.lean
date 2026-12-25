@@ -2,7 +2,7 @@ import PM.KindGenerations
 /-!
   Steps that the proofs of ✱94 and of ✱95·1 to ✱95·383 use, for things of any kinds: the relative product as a function
   of one factor. No sign that ✱88 to ✱97 define occurs, and no proposition of PM has its number here. State of the file:
-  a draft; the proofs add to it.
+  complete.
 -/
 namespace PM
 open QF

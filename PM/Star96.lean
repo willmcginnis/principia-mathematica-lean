@@ -14,8 +14,8 @@ import PM.KindJunctions
   the tip of the tail" (p. 637). J_R'x is the tail and I_R'x the circle; one term at most has two predecessors in
   R⃖_✱'x, and it is where they meet (✱96·47·475). ✱120 to ✱122 use the number.
 
-  State of the file: a draft. All 82 and the five without a number are stated; a proof that is still to be written is
-  `sorry`. PM's S is `T` in Lean, where S names the system, and where S and T both occur PM's T is `U`.
+  State of the file: all 82 and the five without a number are stated and proved. PM's S is `T` in Lean, where S names
+  the system, and where S and T both occur PM's T is `U`.
 
   Types. R relates things of one kind, and x, y, z and w are such things.
 

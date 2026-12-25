@@ -8,7 +8,7 @@ import PM.KindPowerProducts
   are similar if one of the two is one-one and the other fits it (✱94·53·54). With ✱95·71 this is a second proof of the
   Schröder-Bernstein theorem (✱73·88). Only ✱94·64 is used later, in ✱95·23.
 
-  State of the file: a draft. All 27 are stated; a proof that is still to be written is `sorry`. PM's S is `T` in Lean,
+  State of the file: all 27 are stated and proved. PM's S is `T` in Lean,
   where S names the system, and PM's T is `U`.
 
   Types. In ✱94·12 to ✱94·54 R relates things of a kind k to things of a kind l, and S things of l to things of k; so R

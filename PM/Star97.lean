@@ -10,7 +10,7 @@ import PM.KindFamilies
   another, and are open or circular; the open ones that begin are selections from the generations of R, and the
   generations, if they do not run out, from them (✱97·37·38·47).
 
-  State of the file: a draft. All 51 are stated; a proof that is still to be written is `sorry`. PM's S is `T` in Lean,
+  State of the file: all 51 are stated and proved. PM's S is `T` in Lean,
   where S names the system, and where S and T both occur PM's T is `U`.
 
   Types. R relates things of one kind k, and R⃡ relates classes of such things to such things. R⃡_✱ is R⃡ for R_✱ (p.

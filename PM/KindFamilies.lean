@@ -1,7 +1,7 @@
 import PM.KindGenerations
 /-!
   Steps that the proofs of ✱97 use, for things of any kinds. No sign that ✱88 to ✱97 define occurs, and no
-  proposition of PM has its number here. State of the file: a draft, which has no step yet.
+  proposition of PM has its number here. State of the file: complete.
 -/
 namespace PM
 open QF
