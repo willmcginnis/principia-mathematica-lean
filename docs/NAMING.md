@@ -79,10 +79,10 @@ platform each card is a Lean `theorem`, and in this repository each is proved as
 | ✱10·11 | `PM.star10_11_rule` | `PM.q10_11`, [PM/Star10.lean:44](../PM/Star10.lean#L44) | the constructor `QThm.gen` |
 | ✱10·11, reading C | `PM.star10_11_rule_reading_russell` | `PM.F9.f10_11`, [PM/Found9/Star9.lean:487](../PM/Found9/Star9.lean#L487) | the constructor `Thm9.gen` |
 | ✱10·13 | `PM.star10_13_rule` | `PM.q10_13`, [PM/Star10.lean:51](../PM/Star10.lean#L51) | derived, as PM does, from ✱2·11, ✱2·32 and ✱9·12 |
-| ✱11·07 | `PM.star11_07_rule` | `PM.q11_07`, [PM/Star11.lean:106](../PM/Star11.lean#L106) | derived from ✱11·1 and ✱10·11 (PM takes it as primitive) |
-| ✱11·11 | `PM.star11_11_rule` | `PM.q11_11`, [PM/Star11.lean:111](../PM/Star11.lean#L111) | derived: ✱10·11 twice, PM's Dem. |
-| ✱11·13 | `PM.star11_13_rule` | `PM.q11_13`, [PM/Star11.lean:122](../PM/Star11.lean#L122) | derived from ✱10·13, as PM says |
-| ✱11·311 | `PM.star11_311_rule` | `PM.q11_311`, [PM/Star11.lean:213](../PM/Star11.lean#L213) | derived from ✱10·13 (it repeats ✱11·13) |
+| ✱11·07 | `PM.star11_07_rule` | `PM.q11_07`, [PM/Star11.lean:107](../PM/Star11.lean#L107) | derived from ✱11·1 and ✱10·11 (PM takes it as primitive) |
+| ✱11·11 | `PM.star11_11_rule` | `PM.q11_11`, [PM/Star11.lean:112](../PM/Star11.lean#L112) | derived: ✱10·11 twice, PM's Dem. |
+| ✱11·13 | `PM.star11_13_rule` | `PM.q11_13`, [PM/Star11.lean:123](../PM/Star11.lean#L123) | derived from ✱10·13, as PM says |
+| ✱11·311 | `PM.star11_311_rule` | `PM.q11_311`, [PM/Star11.lean:214](../PM/Star11.lean#L214) | derived from ✱10·13 (it repeats ✱11·13) |
 
 Why a rule proved as a theorem is sound:
 
