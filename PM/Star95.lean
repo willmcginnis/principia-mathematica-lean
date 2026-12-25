@@ -242,10 +242,6 @@ theorem q95_21 [Reducibility S] (R : Sym V (.rel k l)) (M : Sym V (.rel k l))
   have i := qfactorIdent (qsyl h (qsyl (Kind.descE _) (qfnGiven (P ∗ₖ Q) R)))
   qequiFactors (qextFactor P) (qextFactor Q) h (fun X => (qfactorStep hP X).1) (fun Y => (qfactorStep hQ Y).2)
     qgivenIdent qgivenIdent (qput (qfactorBase hP)) (qput (qfactorBase hQ)) i.1 i.2
-/-- If H gives P, then I ↾ C'P belongs to Potid'P under H, with the class in place of C'P. -/
-theorem qfactorZero [Reducibility S] {H : QF V} {P : Sym V (.rel k k)} (g : QThm S (imp H (symGiven P))) :
-    QThm S (imp H (symPotid P fun lam => 𝐈ₖ ↾ₖ symFldCls P ∈ₖ lam)) :=
-  qpotidIn g (qancSelf (qsyl (qput (qkfunLimIdent.1 _)) (qfieldAll (qrelProdR P) _)))
 /-- ✱95·211 `⊢ : ᗡ'R ⊂ C'Q . M ∈ (P ✱ Q)'R . ⊃ . (∃S, T) . S ∈ Pot'P ∪ ι'I . T ∈ Potid'Q . M = S | R | T`. P has the
     premise that some φ! gives it, which PM does not print. -/
 theorem q95_211 [Reducibility S] (R : Sym V (.rel k l)) (Q : Sym V (.rel l l)) (M : Sym V (.rel k l))
@@ -260,7 +256,7 @@ theorem q95_211 [Reducibility S] (R : Sym V (.rel k l)) (Q : Sym V (.rel l l)) (
   qequiFactors (A := fun X => symPot P fun lam => symDesc (ιₖ ʻₖ 𝐈ₖ) fun κ => X ∈ₖ lam ∪ₖ κ)
     (B := fun Y => symPotid Q fun lam => Y ∈ₖ lam) (qextFactor P) (qextMemDesc _) (QL.t3_27 _ _)
     (fun X => (qfactorStep hP X).1) (fun Y => qpotToId (q91_28 Q Y)) qgivenIdent (qkfunLimIdent.1 _)
-    (qput (qfactorBase hP)) (qfactorZero g) (qfactorIdent (qsyl h (qcdomGiven R _))).1
+    (qput (qfactorBase hP)) (qgenZero g) (qfactorIdent (qsyl h (qcdomGiven R _))).1
     (qsyl (qsyl h (qdescMono _ fun _ => qsubFieldClass (QL.t2_08 _))) (q50_62 R _))
 /-- ✱95·212 `⊢ : D'R ⊂ C'P . M ∈ (P ✱ Q)'R . ⊃ . (∃S, T) . S ∈ Potid'P . T ∈ Pot'Q ∪ ι'I . M = S | R | T` [Proof as in
     ✱95·211] Q has the premise that some φ! gives it, which PM does not print. -/
@@ -277,7 +273,7 @@ theorem q95_212 [Reducibility S] (R : Sym V (.rel k l)) (P : Sym V (.rel k k)) (
     (B := fun Y => symPot Q fun lam => symDesc (ιₖ ʻₖ 𝐈ₖ) fun κ => Y ∈ₖ lam ∪ₖ κ)
     (qextMemDesc _) (qextFactor Q) (QL.t3_27 _ _)
     (fun X => qextPut (qextMemDesc _) (q91_3 P X) (qpotToId (q91_28 P X))) (fun Y => (qfactorStep hQ Y).2)
-    (qkfunLimIdent.1 _) qgivenIdent (qfactorZero g) (qput (qfactorBase hQ))
+    (qkfunLimIdent.1 _) qgivenIdent (qgenZero g) (qput (qfactorBase hQ))
     (qsyl (qsyl h (qdescMono _ fun _ => qsubFieldClass (QL.t2_08 _))) (q50_63 R _))
     (qfactorIdent (qsyl h (qdomGiven R _))).2
 /-- ✱95·22 `⊢ : D'R ⊂ C'P . ᗡ'R ⊂ C'Q . M ∈ (P ✱ Q)'R . ⊃ . (∃S, T) . S ∈ Potid'P . T ∈ Potid'Q . M = S | R | T` [Proof
@@ -297,8 +293,8 @@ theorem q95_22 [Reducibility S] (R : Sym V (.rel k l)) (P : Sym V (.rel k k)) (Q
     (qextMemDesc _) (qextMemDesc _) (QL.t3_27 _ _)
     (fun X => qextPut (qextMemDesc _) (q91_3 P X) (qpotToId (q91_28 P X))) (fun Y => qpotToId (q91_28 Q Y))
     (qkfunLimIdent.1 _) (qkfunLimIdent.1 _)
-    (qfactorZero (qsyl d (qdescOut _ fun _ => qfieldGiven P _)))
-    (qfactorZero (qsyl c (qdescOut _ fun _ => qfieldGiven Q _)))
+    (qgenZero (qsyl d (qdescOut _ fun _ => qfieldGiven P _)))
+    (qgenZero (qsyl c (qdescOut _ fun _ => qfieldGiven Q _)))
     (qsyl (qsyl d (qdescMono _ fun _ => qsubFieldClass (QL.t2_08 _))) (q50_63 R _))
     (qsyl (qsyl c (qdescMono _ fun _ => qsubFieldClass (QL.t2_08 _))) (q50_62 R _))
 /-- ✱95·221 `⊢ : T ∈ Pot'Q . ⊃ . (∃S) . S ∈ Pot'P . S | R | T ∈ (P ✱ Q)'R`. R and P have the premise that some φ! gives
@@ -579,7 +575,7 @@ theorem q95_34 [Reducibility S] (R : Sym V (.rel k l)) (P : Sym V (.rel k k)) (Q
   have s := qsubTrans (qfactorCdomSub c) (qput (QThm.mp (qsym33_161 Q) (QL.t3_26 _ _)))
   have a := qequiFactors (P := P) (M := M) (A := symGiven) (B := fun Y => symPotid Q fun lam => Y ∈ₖ lam)
     qextGiven (qextMemDesc _) (QL.t3_27 _ _) (fun X => qput (qgivenRProd P X)) (fun Y => qpotToId (q91_28 Q Y))
-    qgivenIdent (qkfunLimIdent.1 _) (qput qgivenIdent) (qfactorZero g) (qfactorIdent r).1
+    qgivenIdent (qkfunLimIdent.1 _) (qput qgivenIdent) (qgenZero g) (qfactorIdent r).1
     (qsyl (qcdomPut r (qextSubL _) s) (q50_62 R _))
   let G := fun (X : Sym V (.rel k l)) (Y : Sym V (.rel l l)) =>
     symDesc (ᗡₖ ʻₖ X) fun α => symDesc (𝐁ₖ⃗ₖ ʻₖ Q) fun β => α ⊂ₖ Y̆ₖ ʻʻₖ β
@@ -1416,7 +1412,7 @@ theorem qequiStillR [Reducibility S] {H : QF V} {P T : Sym V (.rel k k)} {Q : Sy
   have g' : QThm S (imp H (symGiven Q)) := qsyl q (qmemGiven _ _)
   have r := qsyl n (qnonemptyRGiven R)
   have s := qequiPart p q a b (qbegConvField g r e) (qbegField g' r f) (qsyl (qbegMeets g' n f) (qorIn _ _)) t
-    (qfactorZero g) x w m (qequiMove m' (qprodSides R (qturnUnder (qpotidRightId t)) (qsyl (qcomp x w)
+    (qgenZero g) x w m (qequiMove m' (qprodSides R (qturnUnder (qpotidRightId t)) (qsyl (qcomp x w)
       (q91_34 Q X W))))
   qorOut (qpotidCases w) (qeqTransUnder (qsyl (QL.t3_27 _ _) (qmapProdL X _ _)) (qweak (qpotidRightId x)))
     (qequiNotR (qweak p) (qweak q) (qweak a) (qweak b) (qweak n) (qweak e) (qweak f) (QL.t3_27 _ _) (qweak
@@ -1441,7 +1437,7 @@ theorem qequiStillL [Reducibility S] {H : QF V} {P : Sym V (.rel k k)} {Q U : Sy
   have r := qsyl n (qnonemptyRGiven R)
   have y := qsyl (qcomp w x) (q91_34 P W X)
   have s := qequiPart p q a b (qbegConvField g r e) (qbegField g' r f) (qsyl (qbegMeets g' n f) (qorIn _ _)) x w u
-    (qfactorZero g') m (qequiMove m' (qprodSides R y (qturnUnder (qlimAtField (qsyl (qpotidOut u) (qholdsLeft _ _ _))
+    (qgenZero g') m (qequiMove m' (qprodSides R y (qturnUnder (qlimAtField (qsyl (qpotidOut u) (qholdsLeft _ _ _))
       (qpotidField u)).2)))
   qorOut (qpotidCases w) (qeqTransUnder (qweak y) (qeqTransUnder (qsyl (QL.t3_27 _ _) (qmapProdL X _ _))
       (qweak (qpotidRightId x))))
