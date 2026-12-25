@@ -420,20 +420,65 @@ theorem q74_511 [Reducibility S] (β : Sym V (.cls l)) (x : Sym V k) : QThm S (i
 /-- ✱74·52 `⊢ : (S''β) ↿ S ∈ 1 → Cls . β ⊂ ᗡ'S . y ∈ β . ⊃ . {(S''β) ↿ S}'y = S'y . E!S'y`. -/
 theorem q74_52 [Reducibility S] (β : Sym V (.cls l)) (y : Sym V l) : QThm S (imp
     (QF.and (QF.and ((T ʻʻₖ β) ↿ₖ T ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (ᗡₖ ʻₖ T) fun γ => β ⊂ₖ γ)) (y ∈ₖ β))
-    (QF.and (symDesc (((T ʻʻₖ β) ↿ₖ T) ʻₖ y) fun u => symDesc (T ʻₖ y) fun v => u =ₖ v) (symE (T ʻₖ y)))) := sorry
+    (QF.and (symDesc (((T ʻʻₖ β) ↿ₖ T) ʻₖ y) fun u => symDesc (T ʻₖ y) fun v => u =ₖ v) (symE (T ʻₖ y)))) :=
+  let L := (T ʻʻₖ β) ↿ₖ T
+  let H := QF.and (QF.and (L ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (ᗡₖ ʻₖ T) fun γ => β ⊂ₖ γ)) (y ∈ₖ β)
+  have iy : QThm S (imp H (y ∈ₖ β)) := QL.t3_27 _ _
+  have sub : QThm S (imp H (symRefCls T y ⊂ₖ T ʻʻₖ β)) := q10_11_21 fun φ =>
+    QThm.mp (qsyl (qandMono iy (qiffMp (qmemReferents T (Arg.app k φ) y))) (qimgHas T _ y β)) (QL.t3_3 _ _ _)
+  have ex := qsyl (qsyl (qcomp iy (qsyl (QL.t3_26 _ _) (qsyl (QL.t3_27 _ _) (qsubCdom T β))))
+    (qsym22_46 β (symCdomCls T) y)) (qiffMp (qsym33_131 T y))
+  have c : QThm S (imp H (y ∈ₖ symCdomCls L)) := qsyl (qcomp iy ex) (qexR fun φ =>
+    qsyl (qsyl (qcomp (qimgHas T _ y β) (QL.t3_27 _ _)) (qiffMpr (qsym35_1 (T ʻʻₖ β) T (Arg.app k φ) y)))
+      (qsyl (q10_24 (fun φ => symHolds (Arg.app k φ) L y) φ) (qiffMpr (qsym33_131 L y))))
+  have v := qsyl sub (qsameValueIn T (T ʻʻₖ β) y)
+  have e := qmpIff (qsyl (qcomp (qsyl (QL.t3_26 _ _) (QL.t3_26 _ _)) c) (qoneE L y)) (qsyl v (QL.t3_26 _ _))
+  qcomp (qsyl (qmpIff e (qsyl v (QL.t3_27 _ _))) (qdescTurn _ _)) e
+/-- `S ↾ S̆''β ∈ Cls → 1 . β ⊂ D'S . ⊃ . (S̆''β) ↿ S̆ ∈ 1 → Cls . β ⊂ ᗡ'S̆`, for any S and β. -/
+theorem qlimHypConv [Reducibility S] (β : Sym V (.cls k)) : QThm S (imp
+    (QF.and (T ↾ₖ (T̆ₖ ʻʻₖ β) ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symDesc (𝐃ₖ ʻₖ T) fun γ => β ⊂ₖ γ))
+    (QF.and ((T̆ₖ ʻʻₖ β) ↿ₖ T̆ₖ ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (ᗡₖ ʻₖ T̆ₖ) fun γ => β ⊂ₖ γ))) :=
+  qandMono (qmpIff (qconvMany (T ↾ₖ (T̆ₖ ʻʻₖ β))) (qput (QThm.mp (qsym35_52 T (T̆ₖ ʻʻₖ β)) (qextMem _ _ _))))
+    (qcdomPut (qput (qkfunConv.1 T)) (qextSubR β) (qsubDom T β))
 /-- ✱74·521 `⊢ : S ↾ S̆''β ∈ Cls → 1 . β ⊂ D'S . y ∈ β . ⊃ . {(S̆''β) ↿ S̆}'y = S̆'y . E!S̆'y` [✱74·52 with S̆ for S] -/
 theorem q74_521 [Reducibility S] (β : Sym V (.cls k)) (y : Sym V k) : QThm S (imp
     (QF.and (QF.and (T ↾ₖ (T̆ₖ ʻʻₖ β) ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symDesc (𝐃ₖ ʻₖ T) fun γ => β ⊂ₖ γ)) (y ∈ₖ β))
     (QF.and (symDesc (((T̆ₖ ʻʻₖ β) ↿ₖ T̆ₖ) ʻₖ y) fun u => symDesc (T̆ₖ ʻₖ y) fun v => u =ₖ v)
-      (symE (T̆ₖ ʻₖ y)))) := sorry
+      (symE (T̆ₖ ʻₖ y)))) :=
+  qsyl (qandMono (qlimHypConv T β) (QL.t2_08 _)) (q74_52 T̆ₖ β y)
+/-- Under H, `B'S'y = y`, if H implies the hypothesis of ✱74·52 and (S''β) ↿ S ∈ Cls → 1, for any S, β and y and for a
+    B with `zBx . ≡ . xSz`. -/
+theorem qbackLim [Reducibility S] {H : QF V} {T : Sym V (.rel k l)} {B : Sym V (.rel l k)} {β : Sym V (.cls l)}
+    {y : Sym V l}
+    (hB : ∀ φ θ, QThm S (iff (symHolds (Arg.app l θ) B (Arg.app k φ)) (symHolds (Arg.app k φ) T (Arg.app l θ))))
+    (h : QThm S (imp H (QF.and (QF.and ((T ʻʻₖ β) ↿ₖ T ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symDesc (ᗡₖ ʻₖ T) fun γ => β ⊂ₖ γ)) (y ∈ₖ β))))
+    (m : QThm S (imp H ((T ʻʻₖ β) ↿ₖ T ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ))) :
+    QThm S (imp H (symDesc (symFnVia B (fun x => x) (T ʻₖ y)) fun u => u =ₖ y)) :=
+  qbackValue hB (qsyl (qsyl h (q74_52 T β y)) (QL.t3_27 _ _)) fun φ θ => QThm.mp (
+    let x := Arg.app (V := V) k φ
+    let z := Arg.app (V := V) l θ
+    let K := QF.and H (QF.and (symHolds x T y) (symHolds x T z))
+    have xy : QThm S (imp K (symHolds x T y)) := qsyl (QL.t3_27 _ _) (QL.t3_26 _ _)
+    have ix := qsyl (qcomp (qsyl (QL.t3_26 _ _) (qsyl h (QL.t3_27 _ _))) xy) (qimgHas T x y β)
+    qimpMpH (qcomp (qsyl (qcomp ix (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _))) (qiffMpr (qsym35_1 (T ʻʻₖ β) T x z)))
+        (qsyl (qcomp ix xy) (qiffMpr (qsym35_1 (T ʻʻₖ β) T x y))))
+      (qsyl (qsyl (QL.t3_26 _ _) m) (qmanyAny _ x z y))) (QL.t3_3 _ _ _)
 /-- ✱74·53 `⊢ : (S''β) ↿ S ∈ 1 → 1 . β ⊂ ᗡ'S . y ∈ β . ⊃ . S̆'S'y = y`. -/
 theorem q74_53 [Reducibility S] (β : Sym V (.cls l)) (y : Sym V l) : QThm S (imp
     (QF.and (QF.and ((T ʻʻₖ β) ↿ₖ T ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (ᗡₖ ʻₖ T) fun γ => β ⊂ₖ γ)) (y ∈ₖ β))
-    (symDesc (symFnVia T̆ₖ (fun x => x) (T ʻₖ y)) fun u => u =ₖ y)) := sorry
+    (symDesc (symFnVia T̆ₖ (fun x => x) (T ʻₖ y)) fun u => u =ₖ y)) :=
+  qbackLim (fun φ θ => qsym31_11 T (Arg.app k φ) (Arg.app l θ))
+    (qandMono (qandMono (qoneL (QL.t2_08 _)) (QL.t2_08 _)) (QL.t2_08 _))
+    (qsyl (QL.t3_26 _ _) (qsyl (QL.t3_26 _ _) (qoneR (QL.t2_08 _))))
 /-- ✱74·531 `⊢ : S ↾ S̆''β ∈ 1 → 1 . β ⊂ D'S . y ∈ β . ⊃ . S'S̆'y = y` [✱74·53 with S̆ for S] -/
 theorem q74_531 [Reducibility S] (β : Sym V (.cls k)) (y : Sym V k) : QThm S (imp
     (QF.and (QF.and (T ↾ₖ (T̆ₖ ʻʻₖ β) ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symDesc (𝐃ₖ ʻₖ T) fun γ => β ⊂ₖ γ)) (y ∈ₖ β))
-    (symDesc (symFnVia T (fun x => x) (T̆ₖ ʻₖ y)) fun u => u =ₖ y)) := sorry
+    (symDesc (symFnVia T (fun x => x) (T̆ₖ ʻₖ y)) fun u => u =ₖ y)) :=
+  qbackLim (fun φ θ => qiffSymm (qsym31_11 T (Arg.app k θ) (Arg.app l φ)))
+    (qandMono (qsyl (qandMono (qoneR (QL.t2_08 _)) (QL.t2_08 _)) (qlimHypConv T β)) (QL.t2_08 _))
+    (qmpIff (qsyl (QL.t3_26 _ _) (qsyl (QL.t3_26 _ _) (qsyl (qoneL (QL.t2_08 _))
+      (qiffMp (q71_21 (qgivenLimCdom T (T̆ₖ ʻʻₖ β)))))))
+      (qput (QThm.mp (qsym35_52 T (T̆ₖ ʻʻₖ β)) (qextMem _ _ _))))
 end Values
 
 /-! ## ✱74·6 to ✱74·632 -/
