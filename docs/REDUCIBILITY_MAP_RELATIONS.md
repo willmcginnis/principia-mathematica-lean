@@ -141,7 +141,7 @@ as p. 56 does.
 functions of individuals it does not say. The page has the figures for all three.
 
 **P. 56 goes by order, and p. 57 by what is presupposed.** Our third system follows p. 57 and admits functions of one or two arguments. If its
-restriction on apparent variables were replaced by the order restriction of p. 56, no label would change (item 31), for any of the 471. PM also
+restriction on apparent variables were replaced by the order restriction of p. 56, no label would change (item 31). PM also
 allows functions of three arguments. An idle third argument can supply a totality the other two do not presuppose. We have not examined such functions.
 
 **On the third, assigning κ and R leaves α apparent.** (∃α) . α ∈ κ . xRα, which ✱37·351 asks for, is a predicative function of κ, R and x
