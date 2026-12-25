@@ -18,8 +18,8 @@ import PM.Types.IndexArithmetic
     break the form of the theorem: what they give has no kind, and nothing of the eight can stand before it. `says_iff`
     is the exact condition for any row of the eight signs before any sign x.
   - `Sign.described`: E! asks for a description. Which signs of the fragment are read as descriptions is a ruling of
-    this file: those that PM prints in the form R'y, and t'x, t₀'α and t₁'κ. `says_e_sign`: the answer goes by the whole
-    sign after E!, however it is divided into a row and an x.
+    this file: those that PM prints in the form R'y, and t'x, t₀'α and t₁'κ, which are written out as α ∪ −α.
+    `says_e_sign`: the answer goes by the whole sign after E!, however it is divided into a row and an x.
 
   What the rows stand for is in PM/Types/RowsCompared.lean. As in PM/Types/IndexArithmetic.lean all this is about signs,
   with the types that this library gives to them; no proposition of PM counts as proved by it, and orders are not
@@ -465,7 +465,8 @@ theorem says_unique {m : List Mark} {x : Sign} {q q' : Option Arg} (h : Says Γ 
       | nil => exact nomatch h
       | cons o w => exact nomatch h
 /-- Three examples. E!D'R can be read where D'R can (✱33·12). E!x can be read for no letter x. And if α is a letter for
-    a class, E!s'ι'α can be read, and with s'ι left out it cannot, though s'ι'α = α (✱53·02). -/
+    a class, E!s'ι'α can be read, and with s'ι left out it cannot, though s'ι'α = α (✱53·02). PM says that "E!x" is
+    "nonsense even when x = R'y and E!R'y" (p. 294). -/
 theorem check_e (R : Sign) (n : Nat) : (Says Γ (.dom R) [.e] none ↔ ∃ k, Nonempty (Reads Γ (.dom R) k)) ∧
     (¬ ∃ q, Says Γ (.letter n) [.e] q) ∧
     ((∃ j, Nonempty (Reads Γ (.letter n) (.cls j))) → Says Γ (.letter n) [.e, .op .s, .op .iota] none) :=

@@ -12,14 +12,15 @@ import PM.Types.RowsOfSigns
     ·31, ·32, ·34, ·61, ·65, ·66, ·661, ·67 and ·68 (`laws63_ops`). `check_sides63`: in ✱63·67 and ·68 the left side
     asks for a deeper class than the right, and PM's letter does not say so.
   - `Ops.red`: the row with each s'ι and each s'Cl left out (✱53·02, ✱60·5). `red_same`: it stands for the same,
-    wherever the first can be read, in every formula of the fragment. The fragment has no E!: E!s'ι'α can be read and
-    E!α cannot (`check_e`).
+    wherever the first can be read, in every formula of the fragment. The fragment has no E!, and there it fails: for a
+    letter α for a class, E!s'ι'α can be read and E!α cannot (`check_e`).
   - `covered_iff`: **which rows are covered by PM's indices**. A row before a letter stands for some word of one or more
-    of t, t₀ and t₁ if and only if its reduced form passes `isType`. If the reduced form is empty, as for s'Cl'α, the
-    row stands for the letter itself (`red_same`).
+    of t, t₀ and t₁ if and only if its reduced form passes `isType`. That the other rows stand for none holds even if
+    something of every type is granted. If the reduced form is empty, as for s'Cl'α, the row stands for the letter
+    itself (`red_same`).
   - `iota_new`, `sum_new`, `cl_new`: so none of ι'x, s'κ and Cl'α, before a letter, stands for a word of t, t₀ and t₁.
-    `iota_differs`: more than that, for every class α the identity ι'α = t'α is refuted, if there is something of the
-    kind of the members of α.
+    `iota_differs`: more than that, for a class α the identity ι'α = t'α is refuted for all admissible values, in every
+    system with ✱12·1 and ✱12·11, if there is something of the kind of the members of α.
 
   When two rows that are not types stand for the same is not settled here. `red_same` gives cases. They are not all:
   ι'Cl't'x = ι't²'x (`two_reduced`). Nor is a row that is no type and has the sum 0, as Cl's'κ, compared with the letter
