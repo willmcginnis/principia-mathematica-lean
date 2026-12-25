@@ -154,21 +154,10 @@ exit 0 only when every check ran and passed: a missing setting stops it, a step 
 that skipped itself is named in its last line, and a failed or killed step fails it.
 
 `test_regeneration.py` guards the tie of the generated files to the repository's data, which no proof checks
-(whether the data agrees with PM's text is a separate question): it runs every generator (`vol1_items.py`, `gen_lean.py`, `gen_generic.py`, `gen_quant_lift.py`, `gen_axiomcheck.py`, `export_names.py`) in
+(whether the data agrees with PM's text is a separate question): it runs every generator (`vol1_items.py`, `gen_lean.py`, `gen_quant_lift.py`, `gen_axiomcheck.py`, `export_names.py`) in
 a scratch copy, and each file they write must be the committed one, byte for byte; every Lean file whose
 head says it is generated must be listed with its generator. It fails on a line added by hand to each
 generated file, and on ✱2·02 changed in `data/vol1.jsonl` without regenerating.
-
-`test_generic_twin.py` guards the String-free twin of ✱1–✱5 (`PM/Generic/`,
-[docs/GENERIC_TWIN.md](../docs/GENERIC_TWIN.md)), a second copy of the statements and proofs of ✱1–✱5 that could
-otherwise drift from the released files with no proof failing. On scratch copies: a line added by hand to each file
-`scripts/gen_generic.py` writes, a file added to `PM/Generic/` and one deleted each fail its `--check`; a changed released
-proof reaches its twin; a source the generator has no rule for (a declaration added to `PM/Basic.lean`, `F` in another
-context, `nth` changed, a string literal or `String` in a proof) stops it; and a twin statement changed together with its
-proof, so that the twin still builds (✱4·66 as p ⊃ p, proved by ✱2·08), fails the build of the bridge
-`PM/GenericInstances.lean` there, while the unchanged copy builds. The bridge must have one check theorem for each of the
-193 released ✱1–✱5 propositions, each proved from the twin declaration of the same name, and the twin's code must name no
-`String` and hold no string literal.
 
 `test_statement_list.py` and `test_kernel_replay.py` test two steps of `run_all.sh` by planting the faults each is for in a
 small library of their own ([docs/VERIFICATION.md](../docs/VERIFICATION.md#the-kernel-replay)). The first changes statements

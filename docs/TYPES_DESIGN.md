@@ -751,12 +751,12 @@ itself. The per-proposition ledgers have the format of `data/star11_ledger.json`
     joined by Comp under ✱10·11·28). The elimination at the end is ✱10·23 plus Comm, 2 lines.
   - The remaining ✱13 proofs reach ✱12·1 only through ✱13·101, at no further cost (✱14·17, ✱14·171 and ✱20 cite ✱12·1 directly).
   - Each direct use in ✱20 costs 1–2 lines, mostly turning ψ ≡ₓ φ! into φ! ≡ₓ ψ (✱10·32 under ∃).
-- **Build:** `lake build`, 161 jobs.
+- **Build:** `lake build`, 154 jobs in release 14.0.0.
 
 ## 4. Axioms
 
-`AxiomCheck.lean` lists 8175 names: every public theorem under `PM/`, check theorems and the String-free twin of ✱1–✱5
-included, and the public definitions whose names contain "model" ([VERIFICATION.md](VERIFICATION.md)); 8168
+In release 14.0.0, `AxiomCheck.lean` lists 7727 names: every public theorem under `PM/`, check theorems
+included, and the public definitions whose names contain "model" ([VERIFICATION.md](VERIFICATION.md)); 7720
 report no axioms. The other 7 are the
 three propositional metatheorems and four declarations of the classical collapse model (below). Every PM
 theorem (✱2–✱5, the `q…` theorems of ✱9–✱25, ✱30–✱38, ✱40–✱43, ✱50–✱56, ✱60–✱62 and ✱70–✱73, and ✱9 by its own method, `PM.F9.f…`), `complete`, `qsound`, `QThm.mono`,
@@ -772,7 +772,7 @@ PM/Found9/NoDummy.lean (`complete_AE_russell`, `drinker_russell`, `rep_iff_prene
 `second_clause_iff_lowestOrder`, `anyLe_iff_le_maxL`, `lvl_iff_order`, `lvlArg_iff_orderArg`, the trap
 theorems and the golden theorems are axiom-free.
 
-`AllAxioms.lean`: all 14389 declarations under `PM` and all 181 private declarations of the PM modules
+`AllAxioms.lean`: all 13685 declarations under `PM` in release 14.0.0 and all 181 private declarations of the PM modules
 (`_private.PM.…`, skipped before an external review; none uses an axiom). Exactly 40 use an axiom:
 
 | Declarations | Axioms | Why |

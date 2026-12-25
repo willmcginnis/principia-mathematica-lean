@@ -76,22 +76,12 @@ def metatheoryModules : List Name := [`PM.Complete, `PM.Star2, `PM.Systems, `PM.
   `PM.Found9.Orders, `PM.Found9.RepAll, `PM.Found9.NoDummy,
   `Checks.PinnedStatements]
 
-/-- (g) The String-free twin of ✱1–✱5 (docs/GENERIC_TWIN.md): the files of (a) and (f) for ✱1–✱5, generated
-    again with the type of variable names a parameter. A group of its own, so that no figure of (a), (f),
-    (b) or their closures counts it. -/
-def twinModules : List Name := [`PM.Generic.Basic, `PM.Generic.Statements, `PM.Generic.Replay,
-  `PM.Generic.Derived, `PM.Generic.Replay2]
-
-/-- The bridge between the twin and the released ✱1–✱5, a check: its check theorems stay in it rather than
-    in the checks of (a), (f) and (b), and it is in no column; it is walked for the axioms only. -/
-def bridgeModules : List Name := [`PM.GenericInstances]
-
 /-- (m) Meta code: programs run by the elaborator or by the tools, part of no proof. -/
 def metaModules : List Name := [`PM.WithoutRed.Spare, `PM.WithoutRed.Tableau, `PM.WithoutRed.Refute, `PM.Found9.SearchTactic,
   `PM.Found9.DrinkerTactic, `Checks.Canon]
 
 /-- Entry files: imports only, no declarations. -/
-def entryModules : List Name := [`PM, `PM.Vol1, `PM.Found9, `PM.Generic]
+def entryModules : List Name := [`PM, `PM.Vol1, `PM.Found9]
 
 def isRepoModule (m : Name) : Bool := (`PM).isPrefixOf m || (`Checks).isPrefixOf m
 
@@ -106,8 +96,6 @@ def groupOf (m : Name) : Option String :=
   if derivationModules.contains m then some "derivations"
   else if foundationModules.contains m then some "foundations"
   else if metatheoryModules.contains m then some "metatheory"
-  else if twinModules.contains m then some "twin"
-  else if bridgeModules.contains m then some "bridge"
   else if metaModules.contains m then some "meta"
   else if entryModules.contains m then some "entry"
   else none
@@ -544,14 +532,14 @@ open KernelCensus in
     unless isRepoModule m do continue
     let some g := groupOf m | throwError "module {m} is in no group of the census (scripts/kernel_census/KernelCensus.lean)"
     let g := if g != "entry" && isNotation env c then "meta" else g
-    let g := if g != "entry" && g != "meta" && g != "bridge" && isCheck c then "checks" else g
+    let g := if g != "entry" && g != "meta" && isCheck c then "checks" else g
     groups := groups.insert g ((groups.getD g #[]).push c)
   unless (groups.getD "entry" #[]).isEmpty do
     throwError "entry files declare {groups.getD "entry" #[]}"
   -- every declaration's static information, for everything reachable from the repository (in mode
   -- `ratchet`, not from the meta code: two thirds of the walk, and not needed by the ratchet)
-  let walked := (if mode == "ratchet" then ["derivations", "foundations", "metatheory", "checks", "twin", "bridge"]
-    else ["derivations", "foundations", "metatheory", "checks", "twin", "bridge", "meta"]).foldl
+  let walked := (if mode == "ratchet" then ["derivations", "foundations", "metatheory", "checks"]
+    else ["derivations", "foundations", "metatheory", "checks", "meta"]).foldl
       (fun a g => a ++ groups.getD g #[]) #[]
   let infos ← match collectInfos env walked with
     | .ok i => pure i
@@ -564,8 +552,6 @@ open KernelCensus in
   let gB := groups.getD "metatheory" #[]
   let gM := groups.getD "meta" #[]
   let gC := groups.getD "checks" #[]
-  let gT := groups.getD "twin" #[]
-  let gG := groups.getD "bridge" #[]
   let pA := closureWithParents infos gA
   let clA := closure infos gA
   let pAFB := closureWithParents infos (gA ++ gF ++ gB)
@@ -574,8 +560,6 @@ open KernelCensus in
   let clM := closure infos gM
   let pC := closureWithParents infos gC
   let clC := closure infos gC
-  let pT := closureWithParents infos gT
-  let clT := closure infos gT
   let core := (sorted clAFB).filter (!isRepo ·)
   let metaCore := (sorted clM).filter fun c => !isRepo c && !clAFB.contains c
   -- the derivation theorems proper: a theorem of the repository concluding `Thm`, `QThm` or `Thm9`
@@ -615,7 +599,7 @@ open KernelCensus in
       let us := (ds.filter r.contains).qsort Name.lt
       unless us.isEmpty do m := m.insert a us
     return m
-  let uAFB := users (gA ++ gF ++ gB ++ gC ++ gT ++ gG)
+  let uAFB := users (gA ++ gF ++ gB ++ gC)
   let uM := users gM
   let axNames := ((uAFB.toList ++ uM.toList).map (·.1)).eraseDups.toArray.qsort Name.lt
   let axJson := Json.mkObj <| axNames.toList.map fun a => (a.toString, Json.mkObj [
@@ -626,7 +610,6 @@ open KernelCensus in
     ("derivations", gA, none), ("foundations", gF, none), ("metatheory", gB, none),
     ("core", core, some pAFB), ("derivationClosure", sorted clA, some pA),
     ("proofClosure", sorted clP, some pP), ("checks", gC, none), ("checksClosure", sorted clC, some pC),
-    ("twin", gT, none), ("twinClosure", sorted clT, some pT),
     ("meta", gM, none), ("metaCore", metaCore, some pM)]
   let colsJson := cols.map fun (k, ds, p) => (k, Json.mkObj [("declarations", toJson ds.size),
     ("kinds", kindCounts env ds), ("features", featureTable infos ds p)])
@@ -647,7 +630,7 @@ open KernelCensus in
   let mut recheckJson := Json.null
   let mut probes := Json.null
   if mode == "full" then
-    let r := recheck env (sorted ((sorted clT).foldl (·.insert ·) ((sorted clC).foldl (·.insert ·) clAFB)))
+    let r := recheck env (sorted ((sorted clC).foldl (·.insert ·) clAFB))
     recheckJson := Json.mkObj (cols.filterMap fun (k, ds, _) =>
       if k == "meta" || k == "metaCore" then none else some (k, unfoldTable env r ds))
     probes := natProbes env
@@ -656,18 +639,15 @@ open KernelCensus in
     ("modules", Json.mkObj [("derivations", toJson (derivationModules.map (·.toString))),
       ("foundations", toJson (foundationModules.map (·.toString))),
       ("metatheory", toJson (metatheoryModules.map (·.toString))),
-      ("twin", toJson (twinModules.map (·.toString))),
-      ("bridge", toJson (bridgeModules.map (·.toString))),
       ("meta", toJson (metaModules.map (·.toString))),
       ("entry", toJson (entryModules.map (·.toString)))]),
     ("proofTheorems", toJson proper.size),
     ("checksByModule", Json.mkObj (checksByModule.toList.map fun (m, n) => (m, toJson n))),
     ("closureCore", Json.mkObj [("derivationClosure", toJson ((sorted clA).filter (!isRepo ·)).size),
-      ("proofClosure", toJson ((sorted clP).filter (!isRepo ·)).size),
-      ("twinClosure", toJson ((sorted clT).filter (!isRepo ·)).size)]),
+      ("proofClosure", toJson ((sorted clP).filter (!isRepo ·)).size)]),
     ("metaReached", toJson (metaReached.map (·.toString))),
     ("columns", Json.mkObj colsJson), ("highLevels", highLevelsJson), ("axiomUsers", axJson),
     ("recheck", recheckJson), ("natProbes", probes),
     ("timing", Json.mkObj [("staticMs", toJson (t1 - t0)), ("totalMs", toJson (t2 - t0))])]
   IO.FS.writeFile path (j.pretty 120 ++ "\n")
-  logInfo m!"kernel census ({mode}): {gA.size + gF.size + gB.size + gC.size + gT.size + gG.size + gM.size} repository declarations ({gC.size} check theorems), {infos.size} walked with their closure; {proper.size} derivation theorems; written to {path}"
+  logInfo m!"kernel census ({mode}): {gA.size + gF.size + gB.size + gC.size + gM.size} repository declarations ({gC.size} check theorems), {infos.size} walked with their closure; {proper.size} derivation theorems; written to {path}"

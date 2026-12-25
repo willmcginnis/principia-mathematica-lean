@@ -7,8 +7,7 @@
 # negative tests (tests/ledger_negative.sh: a fabricated claim and a removed use must fail it), ✱9's
 # readings (Checks/Star9Readings.lean), the reader of the Lean proofs of ✱9–✱13·101 for metamath/pm-ramified.mm
 # (scripts/pm_mm/RamifiedSubject.lean, with its negative tests, tests/ramified_subject_negative.sh, and
-# scripts/pm_mm/ExportRamified.lean), the export names (scripts/export_names.py --check), the String-free
-# twin of ✱1–✱5 against the files it is generated from (scripts/gen_generic.py --check), the Lean
+# scripts/pm_mm/ExportRamified.lean), the export names (scripts/export_names.py --check), the Lean
 # core counterparts of ✱1–✱5 (Checks/Counterparts.lean), the quick tier of the statement mutation
 # (scripts/mutation/mutate.py --quick), the proofs re-checked by the external checkers con-leche and
 # nanoda (scripts/external_checkers.py; the first run fetches and builds them, about 3 min), and the
@@ -93,9 +92,6 @@ lean_check scripts/pm_mm/ExportRamified.lean 'declarations at their types read, 
 
 step "export names (docs/NAMING.md)"
 python3 scripts/export_names.py --check || fail "export names"
-
-step "String-free twin of ✱1–✱5 (scripts/gen_generic.py --check; docs/GENERIC_TWIN.md)"
-python3 scripts/gen_generic.py --check || fail "gen_generic.py --check"
 
 lean_check Checks/Counterparts.lean 'counterparts: 54 checked by Lean'
 
