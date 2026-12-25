@@ -1,0 +1,190 @@
+import PM.Star73
+import PM.KindLimits
+/-!
+  Correlators of classes of relations, and sums of classes, for ✱74·6 to ✱74·843 (PM/Star74.lean): what the proofs
+  there use beside the propositions of ✱70 to ✱73 and PM/KindLimits.lean.
+
+  From Cls → 1 to 1 → Cls by the converse; when (β ∪ γ) ↿ R and (s'κ) ↿ R are one-many; ✱74·701 for the class that ᗡ'Q
+  is; what s'D''λ ⊂ α says of each member of λ; the correlator A ↾ λ, from ✱73·28; a class of classes that comes back
+  from its images; and when S ↾ β is many-one. No sign of the system, no rule and no primitive is added.
+-/
+namespace PM
+open QF
+open Arg (Sym)
+variable {V : Ty → Type} {S : Sys V} {j k l m n : Arg}
+
+section Turn
+variable (R : Sym V (.rel k l))
+/-- `α ↿ R ∈ Cls → 1 . ≡ . R̆ ↾ α ∈ 1 → Cls`, for any R and α. -/
+theorem qmanyTurnDom [Reducibility S] (α : Sym V (.cls k)) :
+    QThm S (iff (α ↿ₖ R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (R̆ₖ ↾ₖ α ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)) :=
+  qiffTrans (q71_211 (qgivenLimDom α R)) (QThm.mp (qsym35_51 α R) (qextMem _ _ _))
+/-- `R ↾ β ∈ Cls → 1 . ≡ . β ↿ R̆ ∈ 1 → Cls`, for any R and β. -/
+theorem qmanyTurnCdom [Reducibility S] (β : Sym V (.cls l)) :
+    QThm S (iff (R ↾ₖ β ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (β ↿ₖ R̆ₖ ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)) :=
+  qiffTrans (q71_211 (qgivenLimCdom R β)) (QThm.mp (qsym35_52 R β) (qextMem _ _ _))
+/-- `R̆̆''(β − γ) ∩ R̆̆''γ = Λ . ≡ . R''(β − γ) ∩ R''γ = Λ`, for any R, β and γ. -/
+theorem qapartTurn [Reducibility S] (β γ : Sym V (.cls l)) :
+    QThm S (iff (R̆ₖ̆ₖ ʻʻₖ (β −ₖ γ) ∩ₖ R̆ₖ̆ₖ ʻʻₖ γ =ₖ Λₖ) (R ʻʻₖ (β −ₖ γ) ∩ₖ R ʻʻₖ γ =ₖ Λₖ)) :=
+  qiffTrans (QThm.mp (qimgConvTwice R (β −ₖ γ)) ((qmapInterL _).ext (Kind.ext_eqL (Arg.isKind _) _) _ _))
+    (QThm.mp (qimgConvTwice R γ) ((qmapInterR _).ext (Kind.ext_eqL (Arg.isKind _) _) _ _))
+end Turn
+
+section Apart
+variable {H : QF V} (R : Sym V (.rel k l))
+/-- `x ∈ β . xRz . y ∈ γ . yRz . ⊃ . x = y` under H, if H implies γ ↿ R ∈ 1 → Cls and R̆''(β − γ) ∩ R̆''γ = Λ, for any
+    R, β and γ and for the values x, y and z of variables. -/
+theorem qmixedOne [Reducibility S] (β γ : Sym V (.cls k)) (u : QThm S (imp H (γ ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)))
+    (d : QThm S (imp H (R̆ₖ ʻʻₖ (β −ₖ γ) ∩ₖ R̆ₖ ʻʻₖ γ =ₖ Λₖ))) (φ θ : V k.ty) (χ : V l.ty) :
+    QThm S (imp H (imp (QF.and (QF.and (Arg.app k φ ∈ₖ β) (symHolds (Arg.app k φ) R (Arg.app l χ)))
+      (QF.and (Arg.app k θ ∈ₖ γ) (symHolds (Arg.app k θ) R (Arg.app l χ)))) (Arg.app k φ =ₖ Arg.app k θ))) :=
+  QThm.mp (
+    let x := Arg.app (V := V) k φ
+    let y := Arg.app (V := V) k θ
+    let z := Arg.app (V := V) l χ
+    let K := QF.and H (QF.and (QF.and (x ∈ₖ β) (symHolds x R z)) (QF.and (y ∈ₖ γ) (symHolds y R z)))
+    have h : QThm S (imp K H) := QL.t3_26 _ _
+    have ix : QThm S (imp K (x ∈ₖ β)) := qsyl (QL.t3_27 _ _) (qsyl (QL.t3_26 _ _) (QL.t3_26 _ _))
+    have xz : QThm S (imp K (symHolds x R z)) := qsyl (QL.t3_27 _ _) (qsyl (QL.t3_26 _ _) (QL.t3_27 _ _))
+    have iy : QThm S (imp K (QF.and (y ∈ₖ γ) (symHolds y R z))) := qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)
+    have yes : QThm S (imp K (imp (x ∈ₖ γ) (x =ₖ y))) := QThm.mp (qimpMpH (qcomp
+      (qsyl (qcomp (QL.t3_27 _ _) (qsyl (QL.t3_26 _ _) xz)) (qiffMpr (qsym35_1 γ R x z)))
+      (qsyl (qsyl (QL.t3_26 _ _) iy) (qiffMpr (qsym35_1 γ R y z))))
+      (qsyl (qsyl (QL.t3_26 _ _) h) (qsyl (qoneGives u) (quniqAny (γ ↿ₖ R) x y z)))) (QL.t3_3 _ _ _)
+    have no : QThm S (imp K (imp (.neg (x ∈ₖ γ)) (x =ₖ y))) := QThm.mp (
+      have a := qsyl (qcomp (qsyl (qcomp (qsyl (QL.t3_26 _ _) ix) (QL.t3_27 K (.neg (x ∈ₖ γ))))
+        (qiffMpr (qsym22_32 β γ x))) (qsyl (QL.t3_26 _ _) xz)) (qsyl (q10_24 (fun φ =>
+          QF.and (Arg.app k φ ∈ₖ β −ₖ γ) (symHolds (Arg.app k φ) R z)) φ) (qiffMpr (qsym37_105 R (β −ₖ γ) z)))
+      have b := qsyl (qsyl (QL.t3_26 K (.neg (x ∈ₖ γ))) iy) (qsyl (q10_24 (fun θ =>
+          QF.and (Arg.app k θ ∈ₖ γ) (symHolds (Arg.app k θ) R z)) θ) (qiffMpr (qsym37_105 R γ z)))
+      have c := qimpMpH a (qsyl (qsyl (QL.t3_26 K (.neg (x ∈ₖ γ))) h) (qsyl (qsyl d (qiffMp (qsym24_39 _ _)))
+        (q10_1 _ χ)))
+      qimpMpH c (qsyl b (QL.t2_24 _ _))) (QL.t3_3 _ _ _)
+    qimpMpH yes (qsyl no (QL.t2_6 _ _))) (QL.t3_3 _ _ _)
+/-- Under H, `R̆''(β − γ) ∩ R̆''γ = Λ`, if H implies δ ↿ R ∈ 1 → Cls, β ⊂ δ and γ ⊂ δ, for any R, β, γ and δ. -/
+theorem qapartOf [Reducibility S] {β γ δ : Sym V (.cls k)} (u : QThm S (imp H (δ ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)))
+    (s : QThm S (imp H (β ⊂ₖ δ))) (t : QThm S (imp H (γ ⊂ₖ δ))) :
+    QThm S (imp H (R̆ₖ ʻʻₖ (β −ₖ γ) ∩ₖ R̆ₖ ʻʻₖ γ =ₖ Λₖ)) :=
+  qsyl (q10_11_21 fun χ => QThm.mp (
+    let z := Arg.app (V := V) l χ
+    qsyl (qandR (qiffMp (qsym37_105 R (β −ₖ γ) z))) (qexR fun φ =>
+      let x := Arg.app (V := V) k φ
+      let K := QF.and H (QF.and (x ∈ₖ β −ₖ γ) (symHolds x R z))
+      have dx : QThm S (imp K (QF.and (x ∈ₖ β) (x ∼∈ₖ γ))) :=
+        qsyl (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _)) (qiffMp (qsym22_32 β γ x))
+      have ix : QThm S (imp K (x ∈ₖ δ)) :=
+        qsyl (qcomp (qsyl dx (QL.t3_26 _ _)) (qsyl (QL.t3_26 _ _) s)) (qsym22_46 β δ x)
+      have xz : QThm S (imp K (symHolds x R z)) := qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)
+      have back : QThm S (imp K (imp (z ∈ₖ R̆ₖ ʻʻₖ γ) (x ∈ₖ γ))) := QThm.mp (qsyl (qandR (qiffMp (qsym37_105 R γ z)))
+        (qexR fun θ =>
+          let y := Arg.app (V := V) k θ
+          have iy : QThm S (imp (QF.and K (QF.and (y ∈ₖ γ) (symHolds y R z))) (y ∈ₖ γ)) :=
+            qsyl (QL.t3_27 _ _) (QL.t3_26 _ _)
+          have yd := qsyl (qcomp iy (qsyl (QL.t3_26 _ _) (qsyl (QL.t3_26 _ _) t))) (qsym22_46 γ δ y)
+          have e := qimpMpH (qcomp
+            (qsyl (qcomp (qsyl (QL.t3_26 _ _) ix) (qsyl (QL.t3_26 _ _) xz)) (qiffMpr (qsym35_1 δ R x z)))
+            (qsyl (qcomp yd (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _))) (qiffMpr (qsym35_1 δ R y z))))
+            (qsyl (qsyl (QL.t3_26 _ _) (QL.t3_26 _ _)) (qsyl (qoneGives u) (quniqAny (δ ↿ₖ R) x y z)))
+          qmprIff iy (qsyl e (qextMem γ x y)))) (QL.t3_3 _ _ _)
+      qimpMpH (qsyl dx (QL.t3_27 _ _)) (qsyl back (QL.t2_16 _ _)))) (QL.t3_3 _ _ _)) (qiffMpr (qsym24_39 _ _))
+/-- Under H, `β ↿ R ∈ 1 → Cls`, if H implies δ ↿ R ∈ 1 → Cls and β ⊂ δ, for any R, β and δ. -/
+theorem qlessOne [Reducibility S] {β δ : Sym V (.cls k)} (u : QThm S (imp H (δ ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)))
+    (s : QThm S (imp H (β ⊂ₖ δ))) : QThm S (imp H (β ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)) :=
+  qoneClsSub (qput (qgivenLimDom β R)) u (q10_11_21 fun φ => q10_11_21 fun θ =>
+    qsyl (qsyl (qsyl s (q10_1 _ φ)) (QL.t3_45 _ _ _))
+      (qiffMpr (qimpIffCongr (qsym35_1 β R _ (Arg.app l θ)) (qsym35_1 δ R _ _))))
+/-- `(β ∪ γ) ↿ R ∈ 1 → Cls . ≡ . β ↿ R, γ ↿ R ∈ 1 → Cls . R̆''(β − γ) ∩ R̆''γ = Λ`, for any R, β and γ. -/
+theorem qtwoOne [Reducibility S] (β γ : Sym V (.cls k)) : QThm S (iff ((β ∪ₖ γ) ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)
+    (QF.and (QF.and (β ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (γ ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ))
+      (R̆ₖ ʻʻₖ (β −ₖ γ) ∩ₖ R̆ₖ ʻʻₖ γ =ₖ Λₖ))) :=
+  have s := QThm.mp (qsym22_58 (S := S) β γ) (QL.t3_26 _ _)
+  have t := QThm.mp (qsym22_58 (S := S) β γ) (QL.t3_27 _ _)
+  let H := QF.and (QF.and (β ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (γ ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)) (R̆ₖ ʻʻₖ (β −ₖ γ) ∩ₖ R̆ₖ ʻʻₖ γ =ₖ Λₖ)
+  have b : QThm S (imp H (β ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)) := qsyl (QL.t3_26 _ _) (QL.t3_26 _ _)
+  have c : QThm S (imp H (γ ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)) := qsyl (QL.t3_26 _ _) (QL.t3_27 _ _)
+  have d : QThm S (imp H (R̆ₖ ʻʻₖ (β −ₖ γ) ∩ₖ R̆ₖ ʻʻₖ γ =ₖ Λₖ)) := QL.t3_27 _ _
+  have one := fun (δ : Sym V (.cls k)) (u : QThm S (imp H (δ ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ))) (φ θ : V k.ty) (χ : V l.ty) =>
+    qimpImpTrans (qput (qandMono (qiffMpr (qsym35_1 δ R (Arg.app k φ) (Arg.app l χ)))
+      (qiffMpr (qsym35_1 δ R (Arg.app k θ) (Arg.app l χ))))) (qsyl (qoneGives u) (quniqAny (δ ↿ₖ R) _ _ _))
+  have case := fun (φ : V k.ty) (χ : V l.ty) => qiffTrans (qsym35_1 (S := S) (β ∪ₖ γ) R (Arg.app k φ) (Arg.app l χ))
+    (qiffTrans (qandCongrL _ (qsym22_34 β γ _)) (qiffTrans (QL.t4_3 _ _) (qiffTrans (QL.t4_4 _ _ _)
+      (qorIffCongr (QL.t4_3 _ _) (QL.t4_3 _ _)))))
+  qiffI (qcomp (qcomp (qlessOne R (QL.t2_08 _) (qput s)) (qlessOne R (QL.t2_08 _) (qput t)))
+      (qapartOf R (QL.t2_08 _) (qput s) (qput t)))
+    (qmprIff (q10_11_21 fun φ => q10_11_21 fun θ => q10_11_21 fun χ => qimpImpTrans
+      (qput (qandMono (qiffMp (case φ χ)) (qiffMp (case θ χ)))) (qfourCases
+        (qsyl (one β b φ θ χ) (QL.t3_3 _ _ _)) (qsyl (qmixedOne R β γ c d φ θ χ) (QL.t3_3 _ _ _))
+        (qsyl (qimpImpTrans (qput (QL.t3_22 _ _)) (qimpImpTrans (qmixedOne R β γ c d θ φ χ)
+          (qput ((Arg.isKind k).symm _ _)))) (QL.t3_3 _ _ _))
+        (qsyl (one γ c φ θ χ) (QL.t3_3 _ _ _)))) (qoneUnder (qput (qgivenLimDom _ R))))
+/-- `(s'κ) ↿ R ∈ 1 → Cls . ≡ : β ∈ κ . ⊃_β . β ↿ R ∈ 1 → Cls : β, γ ∈ κ . ⊃_{β,γ} . R̆''(β − γ) ∩ R̆''γ = Λ`, for any R
+    and κ. -/
+theorem qsumApartOne [Reducibility S] (κ : Sym V (.cls (.cls k))) : QThm S (iff ((sʻκ) ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)
+    (QF.and (symAll fun β => imp (β ∈ₖ κ) (β ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)) (symAll fun β => symAll fun γ =>
+      imp (QF.and (β ∈ₖ κ) (γ ∈ₖ κ)) (R̆ₖ ʻʻₖ (β −ₖ γ) ∩ₖ R̆ₖ ʻʻₖ γ =ₖ Λₖ)))) :=
+  let A := symAll fun β => imp (β ∈ₖ κ) (β ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)
+  let B := symAll fun β => symAll fun γ => imp (QF.and (β ∈ₖ κ) (γ ∈ₖ κ)) (R̆ₖ ʻʻₖ (β −ₖ γ) ∩ₖ R̆ₖ ʻʻₖ γ =ₖ Λₖ)
+  qiffI
+    (qcomp (q10_11_21 fun _ => QThm.mp (qlessOne R (QL.t3_26 _ _) (qsyl (QL.t3_27 _ _) (q40_13 κ _))) (QL.t3_3 _ _ _))
+      (q10_11_21 fun _ => q10_11_21 fun _ => QThm.mp (qapartOf R (QL.t3_26 _ _)
+        (qsyl (QL.t3_27 _ _) (qsyl (QL.t3_26 _ _) (q40_13 κ _)))
+        (qsyl (QL.t3_27 _ _) (qsyl (QL.t3_27 _ _) (q40_13 κ _)))) (QL.t3_3 _ _ _)))
+    (qmprIff (q10_11_21 fun φ => q10_11_21 fun θ => q10_11_21 fun χ => QThm.mp (
+      let x := Arg.app (V := V) k φ
+      let y := Arg.app (V := V) k θ
+      let z := Arg.app (V := V) l χ
+      let K := QF.and (QF.and A B) (QF.and (symHolds x ((sʻκ) ↿ₖ R) z) (symHolds y ((sʻκ) ↿ₖ R) z))
+      have hx : QThm S (imp K _) := qsyl (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _)) (qiffMp (qsym35_1 (sʻκ) R x z))
+      have hy : QThm S (imp K _) := qsyl (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)) (qiffMp (qsym35_1 (sʻκ) R y z))
+      qsyl (qcomp (QL.t2_08 K) (qsyl (qsyl hx (QL.t3_26 _ _)) (qiffMp (q40_11 κ x)))) (qexR fun ξ =>
+        let β := Arg.app (V := V) (.cls k) ξ
+        let L := QF.and K (QF.and (β ∈ₖ κ) (x ∈ₖ β))
+        qsyl (qcomp (QL.t2_08 L) (qsyl (QL.t3_26 _ _) (qsyl (qsyl hy (QL.t3_26 _ _)) (qiffMp (q40_11 κ y)))))
+          (qexR fun η =>
+            let γ := Arg.app (V := V) (.cls k) η
+            let M := QF.and L (QF.and (γ ∈ₖ κ) (y ∈ₖ γ))
+            have k0 : QThm S (imp M K) := qsyl (QL.t3_26 _ _) (QL.t3_26 _ _)
+            have ib : QThm S (imp M (QF.and (β ∈ₖ κ) (x ∈ₖ β))) := qsyl (QL.t3_26 _ _) (QL.t3_27 _ _)
+            have ic : QThm S (imp M (QF.and (γ ∈ₖ κ) (y ∈ₖ γ))) := QL.t3_27 _ _
+            have u : QThm S (imp M (γ ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)) := qimpMpH (qsyl ic (QL.t3_26 _ _))
+              (qsyl k0 (qsyl (QL.t3_26 _ _) (qsyl (QL.t3_26 A B) (q10_1 _ η))))
+            have d : QThm S (imp M (R̆ₖ ʻʻₖ (β −ₖ γ) ∩ₖ R̆ₖ ʻʻₖ γ =ₖ Λₖ)) :=
+              qimpMpH (qcomp (qsyl ib (QL.t3_26 _ _)) (qsyl ic (QL.t3_26 _ _)))
+                (qsyl k0 (qsyl (QL.t3_26 _ _) (qsyl (QL.t3_27 A B) (qsyl (q10_1 _ ξ) (q10_1 _ η)))))
+            qimpMpH (qcomp (qcomp (qsyl ib (QL.t3_27 _ _)) (qsyl k0 (qsyl hx (QL.t3_27 _ _))))
+              (qcomp (qsyl ic (QL.t3_27 _ _)) (qsyl k0 (qsyl hy (QL.t3_27 _ _)))))
+              (qmixedOne R β γ u d φ θ χ)))) (QL.t3_3 _ _ _)) (qoneUnder (qput (qgivenLimDom _ R))))
+/-- `R ↾ s'κ ∈ 1 → Cls . ≡ : β ∈ κ . ⊃_β . R ↾ β ∈ 1 → Cls`, for any R and κ. -/
+theorem qsumAllOne [Reducibility S] (κ : Sym V (.cls (.cls l))) : QThm S (iff (R ↾ₖ sʻκ ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)
+    (symAll fun β => imp (β ∈ₖ κ) (R ↾ₖ β ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ))) :=
+  let E := fun θ : V l.ty => symE (R ʻₖ Arg.app l θ)
+  have within := fun (ξ : V (Arg.cls l).ty) (θ : V l.ty) =>
+    qsyl (qandMono (q40_13 (S := S) κ (Arg.app (.cls l) ξ)) (QL.t2_08 _)) (qsyl (QL.t3_22 _ _)
+      (qsym22_46 (Arg.app (.cls l) ξ) (sʻκ) (Arg.app l θ)))
+  qiffTrans (qlimOne R (sʻκ)) (qiffTrans (qiffI
+    (q10_11_21 fun ξ => QThm.mp (q10_11_21 fun θ => qimpImpTrans
+      (QThm.mp (qsyl (qcomp (qsyl (qcomp (qsyl (QL.t3_26 _ _) (QL.t3_27 _ _)) (qsyl (QL.t3_27 _ _)
+          (qsyl (qiffMp (qsym22_33 _ _ _)) (QL.t3_26 _ _)))) (within ξ θ))
+          (qsyl (QL.t3_27 _ _) (qsyl (qiffMp (qsym22_33 _ _ _)) (QL.t3_27 _ _))))
+        (qiffMpr (qsym22_33 (sʻκ) (symCdomCls R) (Arg.app l θ)))) (QL.t3_3 _ _ _))
+      (qsyl (QL.t3_26 _ _) (q10_1 (fun θ => imp (Arg.app l θ ∈ₖ sʻκ ∩ₖ symCdomCls R) (E θ)) θ))) (QL.t3_3 _ _ _))
+    (q10_11_21 fun θ => QThm.mp (qsyl (qcomp (QL.t2_08 _) (qsyl (QL.t3_27 _ _) (qsyl (qiffMp (qsym22_33 _ _ _))
+        (qsyl (QL.t3_26 _ _) (qiffMp (q40_11 κ (Arg.app l θ))))))) (qexR fun ξ =>
+      qimpMpH (qsyl (qcomp (qsyl (QL.t3_27 _ _) (QL.t3_27 _ _)) (qsyl (QL.t3_26 _ _) (qsyl (QL.t3_27 _ _)
+          (qsyl (qiffMp (qsym22_33 _ _ _)) (QL.t3_27 _ _))))) (qiffMpr (qsym22_33 _ (symCdomCls R) _)))
+        (qsyl (qimpMpH (qsyl (QL.t3_27 _ _) (QL.t3_26 _ _)) (qsyl (QL.t3_26 _ _) (qsyl (QL.t3_26 _ _) (q10_1
+          (fun ξ => imp (Arg.app (.cls l) ξ ∈ₖ κ) (.all fun θ => imp (Arg.app l θ ∈ₖ Arg.app (.cls l) ξ ∩ₖ symCdomCls R)
+            (E θ))) ξ)))) (q10_1 _ θ)))) (QL.t3_3 _ _ _)))
+    (q10_11_271 fun ξ => qimpIffCongr (QL.t4_2 _) (qiffSymm (qlimOne R (Arg.app (.cls l) ξ)))))
+/-- `α' ⊂ α . ⊃ : α ∩ γ = Λ . ⊃ . α' ∩ γ = Λ`, for any α, α' and γ, the first being a theorem. -/
+theorem qapartLess [Reducibility S] {α α' γ : Sym V (.cls k)} (s : QThm S (α' ⊂ₖ α)) :
+    QThm S (imp (α ∩ₖ γ =ₖ Λₖ) (α' ∩ₖ γ =ₖ Λₖ)) :=
+  qsyl (qiffMp (qsym24_39 α γ)) (qsyl (q10_11_27 fun φ => QThm.mp (QThm.mp s (q10_1 _ φ)) (QL.t2_06 _ _ _))
+    (qiffMpr (qsym24_39 α' γ)))
+end Apart
+/-- `λ ⊂ 1 → 1 . ≡ . λ ⊂ 1 → Cls . λ ⊂ Cls → 1`, for any class of relations λ. -/
+theorem qsubOneIff [Reducibility S] (lam : Sym V (.cls (.rel k l))) : QThm S (iff (lam ⊂ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)
+    (QF.and (lam ⊂ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (lam ⊂ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ))) :=
+  qiffTrans (q10_11_271 fun _ => qiffTrans (qimpIffCongr (QL.t4_2 _) (q71_103 _)) (qiffSymm (QL.t4_76 _ _ _)))
+    (q10_22 _ _)
+end PM

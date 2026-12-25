@@ -1,5 +1,6 @@
 import PM.Star73
 import PM.KindLimits
+import PM.KindCorrelates
 /-!
   ✱74: one-many and many-one relations with limited fields (1910 print, pp. 490–499; summary pp. 490–491, numbered items
   pp. 491–499). The print has 86 numbered items, ✱74·1 to ✱74·843, and all are propositions. PM's S is `T` in Lean,
@@ -686,60 +687,90 @@ theorem q74_8 [Reducibility S] (β γ : Sym V (.cls l)) : QThm S (iff (R ↾ₖ 
       (q10_22 _ _)) (qiffSymm (qandIffCongr (qlimOne R β) (qlimOne R γ))))
 /-- ✱74·801 `⊢ : (β ∪ γ) ↿ R ∈ Cls → 1 . ≡ . β ↿ R, γ ↿ R ∈ Cls → 1`. -/
 theorem q74_801 [Reducibility S] (β γ : Sym V (.cls k)) : QThm S (iff ((β ∪ₖ γ) ↿ₖ R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ)
-    (QF.and (β ↿ₖ R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (γ ↿ₖ R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ))) := sorry
+    (QF.and (β ↿ₖ R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (γ ↿ₖ R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ))) :=
+  qiffTrans (qmanyTurnDom R _) (qiffTrans (q74_8 R̆ₖ β γ)
+    (qiffSymm (qandIffCongr (qmanyTurnDom R β) (qmanyTurnDom R γ))))
 /-- ✱74·81 `⊢ : R ↾ s'κ ∈ 1 → Cls . ≡ . R↾''κ ⊂ 1 → Cls`. -/
 theorem q74_81 [Reducibility S] (κ : Sym V (.cls (.cls l))) : QThm S (iff (R ↾ₖ sʻκ ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)
-    (symLimCdomL R ʻʻₖ κ ⊂ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)) := sorry
+    (symLimCdomL R ʻʻₖ κ ⊂ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)) :=
+  qiffTrans (qsumAllOne R κ) (qiffSymm ((Double.symLimCdom.left R).allImg κ (qextMem _)))
 /-- ✱74·811 `⊢ : (s'κ) ↿ R ∈ Cls → 1 . ≡ . ↿R''κ ⊂ Cls → 1`. -/
 theorem q74_811 [Reducibility S] (κ : Sym V (.cls (.cls k))) : QThm S (iff ((sʻκ) ↿ₖ R ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ)
-    (symLimDomR R ʻʻₖ κ ⊂ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ)) := sorry
+    (symLimDomR R ʻʻₖ κ ⊂ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ)) :=
+  qiffTrans (qmanyTurnDom R _) (qiffTrans (qsumAllOne R̆ₖ κ) (qiffTrans
+    (q10_11_271 fun _ => qimpIffCongr (QL.t4_2 _) (qiffSymm (qmanyTurnDom R _)))
+    (qiffSymm ((Double.symLimDom.right R).allImg κ (qextMem _)))))
 /-- ✱74·82 `⊢ : (β ∪ γ) ↿ R ∈ 1 → Cls . ≡ . β ↿ R, γ ↿ R ∈ 1 → Cls . R̆''(β − γ) ∩ R̆''γ = Λ`. -/
 theorem q74_82 [Reducibility S] (β γ : Sym V (.cls k)) : QThm S (iff ((β ∪ₖ γ) ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)
     (QF.and (QF.and (β ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (γ ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ))
-      (R̆ₖ ʻʻₖ (β −ₖ γ) ∩ₖ R̆ₖ ʻʻₖ γ =ₖ Λₖ))) := sorry
+      (R̆ₖ ʻʻₖ (β −ₖ γ) ∩ₖ R̆ₖ ʻʻₖ γ =ₖ Λₖ))) :=
+  qtwoOne R β γ
 /-- ✱74·821 `⊢ : R ↾ (β ∪ γ) ∈ Cls → 1 . ≡ . R ↾ β, R ↾ γ ∈ Cls → 1 . R''(β − γ) ∩ R''γ = Λ`. -/
 theorem q74_821 [Reducibility S] (β γ : Sym V (.cls l)) : QThm S (iff (R ↾ₖ (β ∪ₖ γ) ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ)
     (QF.and (QF.and (R ↾ₖ β ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (R ↾ₖ γ ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ))
-      (R ʻʻₖ (β −ₖ γ) ∩ₖ R ʻʻₖ γ =ₖ Λₖ))) := sorry
+      (R ʻʻₖ (β −ₖ γ) ∩ₖ R ʻʻₖ γ =ₖ Λₖ))) :=
+  qiffTrans (qmanyTurnCdom R _) (qiffTrans (q74_82 R̆ₖ β γ) (qandIffCongr
+    (qiffSymm (qandIffCongr (qmanyTurnCdom R β) (qmanyTurnCdom R γ))) (qapartTurn R β γ)))
 /-- ✱74·822 `⊢ : (β ∪ γ) ↿ R ∈ 1 → 1 . ≡ . β ↿ R, γ ↿ R ∈ 1 → 1 . R̆''(β − γ) ∩ R̆''γ = Λ` [✱74·82·801] -/
 theorem q74_822 [Reducibility S] (β γ : Sym V (.cls k)) : QThm S (iff ((β ∪ₖ γ) ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)
     (QF.and (QF.and (β ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (γ ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ))
-      (R̆ₖ ʻʻₖ (β −ₖ γ) ∩ₖ R̆ₖ ʻʻₖ γ =ₖ Λₖ))) := sorry
+      (R̆ₖ ʻʻₖ (β −ₖ γ) ∩ₖ R̆ₖ ʻʻₖ γ =ₖ Λₖ))) :=
+  qiffTrans (q71_103 _) (qiffTrans (qandIffCongr (q74_82 R β γ) (q74_801 R β γ)) (qiffTrans (qandSwapR _ _ _)
+    (qandCongrL _ (qiffTrans (qandMid _ _ _ _) (qiffSymm (qandIffCongr (q71_103 _) (q71_103 _)))))))
 /-- ✱74·823 `⊢ : R ↾ (β ∪ γ) ∈ 1 → 1 . ≡ . R ↾ β, R ↾ γ ∈ 1 → 1 . R''(β − γ) ∩ R''γ = Λ` [✱74·8·821] -/
 theorem q74_823 [Reducibility S] (β γ : Sym V (.cls l)) : QThm S (iff (R ↾ₖ (β ∪ₖ γ) ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)
     (QF.and (QF.and (R ↾ₖ β ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (R ↾ₖ γ ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ))
-      (R ʻʻₖ (β −ₖ γ) ∩ₖ R ʻʻₖ γ =ₖ Λₖ))) := sorry
+      (R ʻʻₖ (β −ₖ γ) ∩ₖ R ʻʻₖ γ =ₖ Λₖ))) :=
+  qiffTrans (q71_103 _) (qiffTrans (qandIffCongr (q74_8 R β γ) (q74_821 R β γ)) (qiffTrans (qiffSymm (QL.t4_32 _ _ _))
+    (qandCongrL _ (qiffTrans (qandMid _ _ _ _) (qiffSymm (qandIffCongr (q71_103 _) (q71_103 _)))))))
 /-- ✱74·83 `⊢ :. R̆''β ∩ R̆''γ = Λ . ⊃ : (β ∪ γ) ↿ R ∈ 1 → Cls . ≡ . β ↿ R, γ ↿ R ∈ 1 → Cls` [✱74·82] -/
 theorem q74_83 [Reducibility S] (β γ : Sym V (.cls k)) : QThm S (imp (R̆ₖ ʻʻₖ β ∩ₖ R̆ₖ ʻʻₖ γ =ₖ Λₖ)
-    (iff ((β ∪ₖ γ) ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (QF.and (β ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (γ ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)))) := sorry
+    (iff ((β ∪ₖ γ) ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (QF.and (β ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (γ ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)))) :=
+  qimpIffTransL (q74_82 R β γ) (qimpIffSymm (qsyl
+    (qapartLess (QThm.mp (qsym22_43 β (−ₖγ)) (qsym37_2 R̆ₖ (β −ₖ γ) β))) (QL.t4_73 _ _)))
 /-- ✱74·831 `⊢ :. R''β ∩ R''γ = Λ . ⊃ : R ↾ (β ∪ γ) ∈ Cls → 1 . ≡ . R ↾ β, R ↾ γ ∈ Cls → 1`. -/
 theorem q74_831 [Reducibility S] (β γ : Sym V (.cls l)) : QThm S (imp (R ʻʻₖ β ∩ₖ R ʻʻₖ γ =ₖ Λₖ)
-    (iff (R ↾ₖ (β ∪ₖ γ) ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (QF.and (R ↾ₖ β ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (R ↾ₖ γ ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ)))) := sorry
+    (iff (R ↾ₖ (β ∪ₖ γ) ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (QF.and (R ↾ₖ β ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (R ↾ₖ γ ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ)))) :=
+  qimpIffTransL (q74_821 R β γ) (qimpIffSymm (qsyl
+    (qapartLess (QThm.mp (qsym22_43 β (−ₖγ)) (qsym37_2 R (β −ₖ γ) β))) (QL.t4_73 _ _)))
 /-- ✱74·832 `⊢ :. R̆''β ∩ R̆''γ = Λ . ⊃ : (β ∪ γ) ↿ R ∈ 1 → 1 . ≡ . β ↿ R, γ ↿ R ∈ 1 → 1` [✱74·83·801] -/
 theorem q74_832 [Reducibility S] (β γ : Sym V (.cls k)) : QThm S (imp (R̆ₖ ʻʻₖ β ∩ₖ R̆ₖ ʻʻₖ γ =ₖ Λₖ)
-    (iff ((β ∪ₖ γ) ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (QF.and (β ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (γ ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)))) := sorry
+    (iff ((β ∪ₖ γ) ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (QF.and (β ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (γ ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)))) :=
+  qimpIffTransL (q71_103 _) (qimpIffTransR (Kind.qimpAndIffCongr (q74_83 R β γ) (qput (q74_801 R β γ)))
+    (qiffTrans (qandMid _ _ _ _) (qiffSymm (qandIffCongr (q71_103 _) (q71_103 _)))))
 /-- ✱74·833 `⊢ :. R''β ∩ R''γ = Λ . ⊃ : R ↾ (β ∪ γ) ∈ 1 → 1 . ≡ . R ↾ β, R ↾ γ ∈ 1 → 1` [✱74·8·831] -/
 theorem q74_833 [Reducibility S] (β γ : Sym V (.cls l)) : QThm S (imp (R ʻʻₖ β ∩ₖ R ʻʻₖ γ =ₖ Λₖ)
-    (iff (R ↾ₖ (β ∪ₖ γ) ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (QF.and (R ↾ₖ β ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (R ↾ₖ γ ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)))) := sorry
+    (iff (R ↾ₖ (β ∪ₖ γ) ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (QF.and (R ↾ₖ β ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (R ↾ₖ γ ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)))) :=
+  qimpIffTransL (q71_103 _) (qimpIffTransR (Kind.qimpAndIffCongr (qput (q74_8 R β γ)) (q74_831 R β γ))
+    (qiffTrans (qandMid _ _ _ _) (qiffSymm (qandIffCongr (q71_103 _) (q71_103 _)))))
 
 /-! ## ✱74·84 to ✱74·843: the sum of a class of classes -/
 /-- ✱74·84 `⊢ :. (s'κ) ↿ R ∈ 1 → Cls . ≡ : ↿R''κ ⊂ 1 → Cls : β, γ ∈ κ . ⊃_{β,γ} . R̆''(β − γ) ∩ R̆''γ = Λ`. In the Dem.,
     after line (3), the print has "↿R''κ ∈ 1 → Cls" for "↿R''κ ⊂ 1 → Cls". -/
 theorem q74_84 [Reducibility S] (κ : Sym V (.cls (.cls k))) : QThm S (iff ((sʻκ) ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ)
     (QF.and (symLimDomR R ʻʻₖ κ ⊂ₖ 𝟏ₖ ⟶ₖ 𝐂𝐥𝐬ₖ) (symAll fun β => symAll fun γ => imp (QF.and (β ∈ₖ κ) (γ ∈ₖ κ))
-      (R̆ₖ ʻʻₖ (β −ₖ γ) ∩ₖ R̆ₖ ʻʻₖ γ =ₖ Λₖ)))) := sorry
+      (R̆ₖ ʻʻₖ (β −ₖ γ) ∩ₖ R̆ₖ ʻʻₖ γ =ₖ Λₖ)))) :=
+  qiffTrans (qsumApartOne R κ) (qandCongrL _ (qiffSymm ((Double.symLimDom.right R).allImg κ (qextMem _))))
 /-- ✱74·841 `⊢ :. R ↾ s'κ ∈ Cls → 1 . ≡ : R↾''κ ⊂ Cls → 1 : β, γ ∈ κ . ⊃_{β,γ} . R''(β − γ) ∩ R''γ = Λ`. -/
 theorem q74_841 [Reducibility S] (κ : Sym V (.cls (.cls l))) : QThm S (iff (R ↾ₖ sʻκ ∈ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ)
     (QF.and (symLimCdomL R ʻʻₖ κ ⊂ₖ 𝐂𝐥𝐬ₖ ⟶ₖ 𝟏ₖ) (symAll fun β => symAll fun γ => imp (QF.and (β ∈ₖ κ) (γ ∈ₖ κ))
-      (R ʻʻₖ (β −ₖ γ) ∩ₖ R ʻʻₖ γ =ₖ Λₖ)))) := sorry
+      (R ʻʻₖ (β −ₖ γ) ∩ₖ R ʻʻₖ γ =ₖ Λₖ)))) :=
+  qiffTrans (qmanyTurnCdom R _) (qiffTrans (qsumApartOne R̆ₖ κ) (qandIffCongr (qiffTrans
+      (q10_11_271 fun _ => qimpIffCongr (QL.t4_2 _) (qiffSymm (qmanyTurnCdom R _)))
+      (qiffSymm ((Double.symLimCdom.left R).allImg κ (qextMem _))))
+    (q10_11_271 fun _ => q10_11_271 fun _ => qimpIffCongr (QL.t4_2 _) (qapartTurn R _ _))))
 /-- ✱74·842 `⊢ :. (s'κ) ↿ R ∈ 1 → 1 . ≡ : ↿R''κ ⊂ 1 → 1 : β, γ ∈ κ . ⊃_{β,γ} . R̆''(β − γ) ∩ R̆''γ = Λ` [✱74·84·811] -/
 theorem q74_842 [Reducibility S] (κ : Sym V (.cls (.cls k))) : QThm S (iff ((sʻκ) ↿ₖ R ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)
     (QF.and (symLimDomR R ʻʻₖ κ ⊂ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symAll fun β => symAll fun γ => imp (QF.and (β ∈ₖ κ) (γ ∈ₖ κ))
-      (R̆ₖ ʻʻₖ (β −ₖ γ) ∩ₖ R̆ₖ ʻʻₖ γ =ₖ Λₖ)))) := sorry
+      (R̆ₖ ʻʻₖ (β −ₖ γ) ∩ₖ R̆ₖ ʻʻₖ γ =ₖ Λₖ)))) :=
+  qiffTrans (q71_103 _) (qiffTrans (qandIffCongr (q74_84 R κ) (q74_811 R κ)) (qiffTrans (qandSwapR _ _ _)
+    (qandCongrL _ (qiffSymm (qsubOneIff _)))))
 /-- ✱74·843 `⊢ :. R ↾ s'κ ∈ 1 → 1 . ≡ : R↾''κ ⊂ 1 → 1 : β, γ ∈ κ . ⊃_{β,γ} . R''(β − γ) ∩ R''γ = Λ` [✱74·81·841] -/
 theorem q74_843 [Reducibility S] (κ : Sym V (.cls (.cls l))) : QThm S (iff (R ↾ₖ sʻκ ∈ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ)
     (QF.and (symLimCdomL R ʻʻₖ κ ⊂ₖ 𝟏ₖ ⟶ₖ 𝟏ₖ) (symAll fun β => symAll fun γ => imp (QF.and (β ∈ₖ κ) (γ ∈ₖ κ))
-      (R ʻʻₖ (β −ₖ γ) ∩ₖ R ʻʻₖ γ =ₖ Λₖ)))) := sorry
+      (R ʻʻₖ (β −ₖ γ) ∩ₖ R ʻʻₖ γ =ₖ Λₖ)))) :=
+  qiffTrans (q71_103 _) (qiffTrans (qandIffCongr (q74_81 R κ) (q74_841 R κ)) (qiffTrans (qiffSymm (QL.t4_32 _ _ _))
+    (qandCongrL _ (qiffSymm (qsubOneIff _)))))
 end Two
 
 /-! ## Checks -/
