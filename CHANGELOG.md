@@ -10,6 +10,64 @@ when a claim is withdrawn, **minor** for new results (new figures, rows or pages
 changes no figure and no claim; a change to layout alone, with nothing withdrawn, is minor if it adds a page
 and a patch otherwise. The latest version and its date are also in [CITATION.cff](CITATION.cff).
 
+## 16.0.0 — 2026-12-25
+
+Every chapter of Volume I but ✱63 to ✱65 is now represented. 3,090 of the volume's 3,235 numbered assertions are proved in the
+main system, 2,214 before. The exceptions of Part I stand as before. The proofs are subject to restrictions of type, to premises
+that PM does not print, and to corrections of the print. New are ✱74, ✱80 to ✱85, ✱88 and ✱90 to ✱97 (pp. 490–568 and 576–666):
+876 numbered propositions, all proved, and seven that PM asserts without a number.
+
+Two small claims about the print are withdrawn: that the correction of ✱43·491 is our own, and that a slip in the proof of
+✱14·111 is one of the transcription.
+
+### Withdrawn
+
+- **That the correction of ✱43·491 is our own** (docs/PROGRESS.md, docs/PRINCIPLES.md, docs/FIDELITY.md, docs/ARCHITECTURE.md). It is
+  the second edition's: that edition prints β where the first has α, as we had noted beside our claim. Linsky (2011, p. 25) has the
+  change among those that Alfred Boskovitz suggested. README.md and docs/PROGRESS.md also said that we correct ✱55·35 and ✱56·261.
+  The second edition has both corrections. No statement in Lean changes.
+- **That "x = c", which stands twice in the last line of the proof of ✱14·111, is a slip of the transcription** (the comment at the
+  theorem, and its ledger row). It is in the print of 1910 (p. 184). With it the line is false.
+
+### Selections, the multiplicative axiom, and inductive relations
+
+- **✱74** collects propositions on one-many and many-one relations with limited fields.
+- **✱80 to ✱85, selections.** A selection from a class of classes picks one member from each. ✱85·44 is the source, as PM says, of
+  the associative law of multiplication.
+- **✱88, the multiplicative axiom.** It says that there is a selection from every class of mutually exclusive classes that are not
+  null. PM does not assume it, and neither do we. Where it is needed it stands as a hypothesis in the formula. PM proves other
+  statements equivalent to it, among them Zermelo's axiom (✱88·33). The equivalences are proved here as schemata, with the types
+  that each direction needs.
+- **✱90 to ✱92, the ancestral relation and the powers of a relation.** Here is mathematical induction without numbers (✱90·112).
+- **✱93 to ✱95, generations.** They lead to a second proof of the Schröder-Bernstein theorem, which PM calls "essentially the same
+  as Bernstein's" (p. 618).
+- **✱96 and ✱97** describe the descendants of a term under a many-one relation, and the families in the field of a relation, which
+  divide it if the relation is one-one.
+- **Premises that PM does not print.** 322 of the 883 new propositions have one; one of the 322 is without a number. Mostly it says
+  that a class or a relation is given by a predicative function, which PM holds of all of them by the axiom of reducibility. Where
+  the letters stand for terms, classes of terms and relations between terms, such a premise is a theorem. For each letter that has
+  one an example shows that it cannot simply be left out here ([docs/FIDELITY.md](docs/FIDELITY.md#conditions-that-pm-does-not-print)).
+
+### False formulas in the print of 1910
+
+- **42 propositions of Volume I have a false formula in the 1910 print, as we read it.** In 23 the statement is false, in 17 a line
+  of the demonstration, and ✱34·6 and ✱34·12 are apart. [docs/FIDELITY.md](docs/FIDELITY.md#what-the-proofs-found-in-the-text) lists
+  them and says who corrects each. Each printed form is refuted by a theorem, some under a hypothesis (PM/AsPrinted.lean,
+  PM/AsPrinted90.lean and the chapter files).
+- **Who corrects them.** The authors' errata correct twelve. The second edition corrects fifteen more, strikes one out, and changes
+  ✱14·111 in the wrong place. Thirteen stand in both editions, among them the statements ✱34·12, ✱82·41, ✱82·411 and ✱85·72. Linsky
+  (2011) lists most of the second edition's changes among the suggestions that Alfred Boskovitz sent to Russell in 1923.
+- **Some need infinitely many things.** Six of the false statements, ✱95·42 to ✱95·45 and ✱95·62, can fail only where there are
+  infinitely many things of some type. PM does not assert that, so the refutation has a hypothesis: that there is a relation such as
+  that of n + 1 to n. ✱74·511 is false where the types on the two sides are one, and without meaning where they are not.
+- **Four more of the new propositions are corrected for another reason.** ✱81·23, ✱84·422 and ✱93·31 have no meaning as printed, and
+  the hypothesis of ✱95·46 can never hold; ✱95·47, ✱95·471, ✱95·51 and ✱95·511 have the same hypothesis. The authors correct ✱81·23 in
+  their errata, and the second edition has the other three.
+
+### For those who run the checks
+
+CHECKS
+
 ## 15.0.0 — 2026-12-25
 
 Withdrawn are claims about how closely our proofs of ✱2–✱5 follow PM's, and our claim that PM takes its two definitions of
