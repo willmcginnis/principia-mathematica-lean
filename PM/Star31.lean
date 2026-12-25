@@ -64,8 +64,8 @@ import PM.Star30
   the print has ✱21·33 on the 2nd and 4th lines, where the step is ✱23·33 (✱21·33 is another proposition);
   that list has no entry for it.
 
-  Each proof is written from PM's Dem., with differences that its docstring describes in part (✱31·34, for
-  example, takes the last two steps in one), or, where PM gives only a bracketed hint, is built from the hint,
+  Each proof is written from PM's Dem., with differences that its docstring describes in part (✱31·34,
+  for example, takes the last two steps in one), or, where PM gives only a bracketed hint, is built from the hint,
   not always in its order; the comment on each Lean line gives PM's line or hint. For "Similar proof" (✱31·15,
   ✱31·22, ✱31·24) the proof followed is that of the proposition before, named in the docstring.
   `data/star31_ledger.json` records, per proposition, which cited propositions are used, which are not and what

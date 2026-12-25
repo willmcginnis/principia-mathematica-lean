@@ -54,8 +54,8 @@ import PM.Star32
     the Dem. of ✱33·263, where the step here is ✱22·1; ✱11·2 in the Dem. of ✱33·24, where it is ✱11·23; and
     ✱32·123 in the hint of ✱33·125, which is no number of ✱32 (✱33·122 is used).
 
-  Each proof is written from PM's Dem., with differences that its docstring describes in part (✱33·3, for
-  example, takes the lines from the last to the first), or, where PM gives only a bracketed hint, is built from
+  Each proof is written from PM's Dem., with differences that its docstring describes in part (✱33·3,
+  for example, takes the lines from the last to the first), or, where PM gives only a bracketed hint, is built from
   the hint, not always in its order; the comment on a Lean line gives PM's line or hint. "The proofs of
   propositions concerning ᗡ and C are usually similar to those for D, and are therefore often omitted" (p. 262):
   where PM prints nothing, "Similar proof" or "Proof as in" an earlier number, the proof followed is that of the
