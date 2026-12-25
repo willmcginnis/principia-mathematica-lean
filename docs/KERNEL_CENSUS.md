@@ -555,10 +555,10 @@ Declarations re-checked, and among them those whose check unfolded a constant of
 | not re-checked (inductive types, constructors, recursors, partial or unsafe) | 75 | 221 | 887 | 219 | 384 | 720 | 0 | 503 |
 | rejected | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | unfolded something | 4525 | 222 | 3656 | 315 | 4853 | 5259 | 498 | 2707 |
-| unfoldings in all | 828262 | 5215 | 490317 | 3430 | 835555 | 807640 | 582746 | 721788 |
+| unfoldings in all | 828252 | 5215 | 490317 | 3430 | 835545 | 807640 | 582746 | 721788 |
 | unfolded a constant of the repository | 4502 (790) | 191 (167) | 3136 (1722) | · | 4600 (810) | 4848 (1193) | 498 (729) | 2402 (983) |
 | unfolded a constant of Lean core | 1559 (186) | 155 (36) | 2422 (222) | 315 (180) | 1819 (229) | 1830 (244) | 259 (163) | 1018 (237) |
-| unfolded a definition with hint `abbrev` | 1489 (231) | 201 (147) | 3238 (1026) | 222 (93) | 1752 (273) | 2054 (512) | 376 (238) | 1417 (428) |
+| unfolded a definition with hint `abbrev` | 1487 (231) | 201 (147) | 3238 (1026) | 222 (93) | 1750 (273) | 2054 (512) | 376 (238) | 1417 (428) |
 | unfolded a definition with hint `regular` | 4471 (724) | 163 (40) | 3176 (859) | 245 (75) | 4707 (745) | 4941 (883) | 490 (626) | 2499 (759) |
 | unfolded a definition with hint `opaque` | · | · | · | · | · | · | · | · |
 | unfolded a theorem | · | · | 9 (1) | · | · | 2 (1) | · | · |

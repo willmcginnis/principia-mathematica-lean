@@ -643,7 +643,8 @@ with or without apparent variables, and ✱1's primitive propositions hold for a
     (`check_star74_774_line_1`). In that of ✱74·84 the equivalence from which line (3) starts does not hold from right to left for
     every x and z (`check_star74_84_line_3`), and it is used from left to right.
   - "Hp ✱74·76" in ✱74·761 is read as the first two factors of that hypothesis (`check_star74_761_whole_hp`).
-  - 30 of the 86 have a condition on one or two letters, and each letter has a counter-model without it.
+  - 30 of the 86 have a condition on one or two letters. Each letter has a counter-model without its condition, which keeps the
+    condition on the other letter where there are two.
 - `PM/Trap.lean`: two degenerate variable families at which every formula is a theorem
   ([SEMANTICS.md](SEMANTICS.md)), with ✱12·1, and at the one-element family also with comprehension alone
   (`trap_unit_compr`).
